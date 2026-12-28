@@ -122,8 +122,7 @@ def t_a_clean_replay_still_runs_checks(root):
     git(work, "update-ref", "HEAD", local, base)
     output = io.StringIO()
 
-    def ready_to_land(top, *, push_fence):
-        assert callable(push_fence), "clean replay lost the push fence"
+    def ready_to_land(top):
         assert git(top, "rev-parse", "HEAD") == local, "preflight moved HEAD"
         assert log.read_text().splitlines() == ["tree True", "pipeline True"], output.getvalue()
         return local

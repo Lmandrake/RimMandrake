@@ -48,7 +48,7 @@ def world():
 
 
 def start(db, unit):
-    run = C.admit(dict(unit=unit, family="codex_lane", item=ITEM), p=db)["run"]
+    run = C.admit(dict(unit=unit, family="detached", item=ITEM), p=db)["run"]
     assert C.condition(run, p=db)[0] == C.OK
     return run
 

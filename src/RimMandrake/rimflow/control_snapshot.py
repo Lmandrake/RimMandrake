@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Archmagi-to-SteveDesktop whole-copy snapshot of the control store (RIMMANDRAKE_PUSH_STORE_SNAPSHOT_TO_STEVEDESKTOP_STALE_STOPS).
 
-Archmagi's control store is the single authority for settings, owner holds and the advancing queue.
+Archmagi's control store is the single authority for settings and owner holds.
 At each act and each minute, `control_snapshot.py push` sends SteveDesktop ONE whole JSON file holding every
-declared setting, the store's revision, the send timestamp, owner holds, mod switches and advancing mods,
+declared setting, the store's revision, the send timestamp, owner holds and mod switches,
 written via temp file + fsync + atomic rename so no reader ever sees half a copy.
 
 On SteveDesktop, settings and hold readers read ONLY this copy (while SteveDesktop's own local control.db
@@ -136,10 +136,6 @@ def build(p=None, *, now=None):
                 for name, r in rows.items():
                     if name not in settings_map:
                         settings_map[name] = json.loads(r["value"])
-            qrows = C._queue_rows(conn)
-            base_adv = settings_map.get("mod_pipeline.advancing")
-            advancing = (C._queue_order(qrows, [C.key(m) for m in base_adv])
-                         if (qrows and isinstance(base_adv, list)) else list(base_adv) if isinstance(base_adv, list) else [])
             owner_holds = {}
             mod_switches = {}
             for r in conn.execute("SELECT * FROM switches WHERE scope LIKE 'mod:%'"):
@@ -155,8 +151,6 @@ def build(p=None, *, now=None):
                 else:
                     entry = {"mod": mod, "date": (r["at_pacific"] or "")[:10], "said": r["why"],
                              "control": True, "act": r["act"], "at_pacific": r["at_pacific"]}
-                    if extra.get("design_ok"):
-                        entry["design_ok"] = True
                     mod_switches[mod] = entry
             if "owner_holds.mods" in settings_map:
                 settings_map["owner_holds.mods"] = S._owner_holds_from_switches(conn)
@@ -186,7 +180,6 @@ def build(p=None, *, now=None):
         "all_switches": all_off,
         "switches": switches,
         "last_act_at": top["ts"] if top else None,
-        "advancing": advancing,
     }
 
 
@@ -379,18 +372,6 @@ def snapshot_holds(*, path=None, now=None, max_age_s=STALE_COPY_S):
         if isinstance(row, dict):
             out[C.key(mod)] = dict(row)
     return out
-
-
-def snapshot_advancing(*, path=None, now=None, max_age_s=STALE_COPY_S, doc=None):
-    """-> advancing mod list from the validated snapshot copy."""
-    if doc is None:
-        doc = read_copy(path=path, now=now, max_age_s=max_age_s)
-    if "mod_pipeline.advancing" not in doc["settings"]:
-        raise S._missing(S._declaration("mod_pipeline.advancing"))
-    adv = doc.get("advancing")
-    if not isinstance(adv, list):
-        raise S.SettingUnreadable("control snapshot: advancing is not a list")
-    return [C.key(m) for m in adv]
 
 
 def check_fresh(*, path=None, now=None, max_age_s=STALE_COPY_S):

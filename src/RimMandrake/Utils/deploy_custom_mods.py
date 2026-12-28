@@ -837,15 +837,9 @@ def _main(shape_state=None):
         targets = [(n, mod_dir(n)) for n in names]
     try:
         if args.apply:
-            # Each target's walk build stamp is removed under its lock before the writer runs (a composed target is
-            # stamped again after it): the Dispatch tick keeps a stamp only of bytes no deploy has changed since.
-            sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
-            from build_match import deploy_invalidates, stamp_composed_deploy
             with contextlib.ExitStack() as held:
                 for name in sorted(n for n, _ in targets):     # one lock order: two deploys never wait on each other
-                    folder = os.path.join(mods_dir, name)
-                    held.enter_context(stamp_composed_deploy(folder) if args.compose and name == args.compose_target
-                                       else deploy_invalidates(folder))
+                    held.enter_context(_one_writer(os.path.join(mods_dir, name)))
                 return _run(args, targets, holds, mods_dir, active)
         return _run(args, targets, holds, mods_dir, active)
     finally:
@@ -854,6 +848,23 @@ def _main(shape_state=None):
             shutil.rmtree(d, ignore_errors=True)
         if compose_tmp:
             shutil.rmtree(compose_tmp, ignore_errors=True)
+
+
+@contextlib.contextmanager
+def _one_writer(folder):
+    """Hold the deployed folder's lock while this apply writes it: two deploys of one mod never mix their files."""
+    import fcntl
+    try:
+        lock = open(os.path.join(os.path.dirname(folder), ".%s.walk-build.json.lock" % os.path.basename(folder)), "a")
+    except OSError:                     # no lock can be held here
+        lock = None
+    try:
+        if lock is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+    finally:
+        if lock is not None:
+            lock.close()
 
 
 _STAGED = []

@@ -17,7 +17,6 @@ for _p in (HERE, RIMFLOW):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import judge_certificate as JC  # noqa: E402
 import redgreen as RG  # noqa: E402
 
 TEST_PY = (
@@ -193,26 +192,6 @@ def t_overlay_applies_new_test_to_parent():
     assert r["parent"]["verdict"] == "red" and r["work"]["verdict"] == "green"
 
 
-def t_shares_planting_code_with_red_seen():
-    # Verify both redgreen and judge_certificate use judge_certificate.plant_and_run.
-    assert hasattr(JC, "plant_and_run") and callable(JC.plant_and_run)
-    calls = []
-    orig = JC.plant_and_run
-
-    def spy(*args, **kwargs):
-        calls.append(args[1])
-        return orig(*args, **kwargs)
-
-    d = _make_repo()
-    p = _make_patch(2, 9)
-    JC.plant_and_run = spy
-    try:
-        r = RG.redgreen(d, CMD, faults=[p])
-    finally:
-        JC.plant_and_run = orig
-    assert r["answer"] == "RED_THEN_GREEN" and calls == [p], (r, calls)
-
-
 def t_failing_lines_extracted_not_whole_output():
     d = _make_repo()
     r = RG.redgreen(d, CMD)
@@ -257,7 +236,6 @@ def main():
         t_each_leg_names_its_build,
         t_parent_red_work_green_gives_red_then_green,
         t_overlay_applies_new_test_to_parent,
-        t_shares_planting_code_with_red_seen,
         t_failing_lines_extracted_not_whole_output,
         t_live_check_refuses_game_loaded_faults,
     ]

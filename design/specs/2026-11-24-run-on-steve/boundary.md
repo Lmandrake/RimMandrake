@@ -103,15 +103,6 @@ Code: `src/RimMandrake/rimflow/run_host.py`
   none; each still gets its log line. A selftest posts to no real window. Four SteveDesktop ends of 2026-11-29 reached
   no window before this. Tests: `t_host_end_wakes_the_conductor_here_once`, `t_one_host_run_end_makes_one_wake`,
   `t_a_host_message_not_fetched_still_wakes_once`.
-- **host-room-for-the-lane.** `list_dispatch.py` places an offline lane run on a host first (`host_first`), under the
-  host's `max_live`, and while the host's live account has more than `min_left_pct` of the week left. An unread reading is
-  no room. Test: `t_host_room_for_the_lane`.
-- **host-room-reads-the-hosts-own-account-gate.** The lane gives a host room only while the host's own `./acct can-use`
-  (`run_host.host_gate`, the gate that the host's launcher asks) lets a new run start there. A NO (a drain, a stop) is no
-  room, and the reading names the host's line. A gate that cannot be read is no room. Measured 2026-11-26 3:38 AM to
-  7:11 AM PST: 27 bundle launches on SteveDesktop read `launch_failed`, each refused by the host's own gate ("the account
-  steven is draining"), while the lane read 50% left over its 5% line. Test:
-  `t_host_room_reads_the_hosts_own_account_gate`.
 
 ## LIMITS
 

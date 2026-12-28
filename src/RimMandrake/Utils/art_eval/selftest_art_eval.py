@@ -38,7 +38,6 @@ def facing_rescale_checks():
     from types import SimpleNamespace
     from unittest.mock import patch
 
-    import auto_judge as AJ
     import fauna_digest as DG
     import fauna_drive as FD
     from selftest_facing_truth_gate import Good, body
@@ -102,19 +101,11 @@ def facing_rescale_checks():
             dst.write_bytes(Path(p).read_bytes())
             base[f] = str(dst)
         (td / "RM_Rescale.spec.json").write_text(json.dumps(dict(spec, images=base)))
-        cmp_root = td / "fauna_cands/cmp"
-        cmp = cmp_root / "RM_Rescale_r1"
+        accepted = dict(rec, decision="ACCEPT")
+
+        cmp = FD.compare_dir(td / "fauna_cands/cmp", accepted)
         cmp.mkdir(parents=True)
         (cmp / "compare.json").write_text('{"winner": "B", "install_b": true}')
-        accepted = dict(rec, decision="ACCEPT")
-        cmds = AJ.install_cmds(accepted, "fauna", spec="raw.spec.json", cmp_root=cmp_root)
-        compare_spec = Path(cmds[0][cmds[0].index("--cand") + 1]) if len(cmds) == 2 else None
-        check("facing rescale: head-to-head compares the repaired candidate instead of reusing a raw verdict",
-              compare_spec and json.loads(compare_spec.read_text())["images"]["south"] == sources["south"])
-        if compare_spec:
-            cmp = Path(cmds[0][-1])
-            cmp.mkdir(parents=True, exist_ok=True)
-            (cmp / "compare.json").write_text('{"winner": "B", "install_b": true}')
 
         digest = td / "digest.md"
         first = dict(accepted, _run="fauna_first", candidate=None)
@@ -1023,20 +1014,6 @@ def canvas_size_checks():
               min(heights) > 0 and len(set(heights)) == 1, heights)
 
 
-def main():
-    from unittest.mock import patch
-    import round_series as RS
-
-    with tempfile.TemporaryDirectory() as td:
-        state = Path(td)
-        with patch.dict("os.environ", RM_DATA_ROOT=td, ART_EVAL_WORK=str(state / "work"),
-                        ARTPIPE_STATE_DIR=str(state / "artpipe"), ART_LEDGER_DIR=str(state / "art-ledger"),
-                        ARTSTORE=str(state / "artstore")), \
-                patch.object(RS, "RESETS", state / "round_resets.jsonl"), \
-                patch.object(RS, "ADOPTIONS", state / "fauna_run_adoptions.jsonl"):
-            return run_checks()
-
-
 def run_checks():
     load_spec_checks()
     policy_regression_checks()
@@ -1253,7 +1230,6 @@ def run_checks():
     finally:
         (C.build_card, C.source_files, P.load_template, P.card_facts, P.checklist_for, P.pre_route,
          R.banned_candidates, R.facing_truth) = saved
-
     facing_rescale_checks()
 
     # --- shadow streaks
@@ -1842,6 +1818,20 @@ def run_checks():
     fauna_digest_checks()
     print(f"{'PASS' if not FAILS else 'FAIL'}: art_eval selftest, {len(FAILS)} failure(s)")
     return 1 if FAILS else 0
+
+
+def main():
+    from unittest.mock import patch
+    import round_series as RS
+
+    with tempfile.TemporaryDirectory() as td:
+        state = Path(td)
+        with patch.dict("os.environ", RM_DATA_ROOT=td, ART_EVAL_WORK=str(state / "work"),
+                        ARTPIPE_STATE_DIR=str(state / "artpipe"), ART_LEDGER_DIR=str(state / "art-ledger"),
+                        ARTSTORE=str(state / "artstore")), \
+                patch.object(RS, "RESETS", state / "round_resets.jsonl"), \
+                patch.object(RS, "ADOPTIONS", state / "fauna_run_adoptions.jsonl"):
+            return run_checks()
 
 
 if __name__ == "__main__":

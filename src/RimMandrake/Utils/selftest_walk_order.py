@@ -33,7 +33,7 @@ class WalkOrder(unittest.TestCase):
         self.assertLess(len(stations), 51, "historical galleries still fill the walk")
         self.assertTrue(all(s.get("bars") or s.get("open") for s in stations))
         self.assertEqual([s.get("number") for s in stations], list(range(1, len(stations) + 1)))
-        labels, _ = W.walk_labels([("GimmeSomeSlack", cfg)], read=lambda m: (None, None, None))
+        labels, _ = W.walk_labels([("GimmeSomeSlack", cfg)])
         self.assertEqual(len(labels), len(stations))
         for label, station in zip(labels, stations):
             self.assertIn(station["question"], label["sub"].replace(W.SIGN_BREAK, " "))
@@ -66,8 +66,7 @@ class WalkOrder(unittest.TestCase):
         import selftest_walk_stage as legacy
         placed, sizes, side = [], [], []
         stations = [dict(name="one", rect=[1, 1, 10, 10])]
-        labels, _ = W.walk_labels([("GimmeSomeSlack", dict(stations=stations))],
-                                  read=lambda m: (None, None, None))
+        labels, _ = W.walk_labels([("GimmeSomeSlack", dict(stations=stations))])
         job.update(action="load", save="S", labels=labels, stations=stations)
         game = legacy._fake_label_game(placed, sizes, side)
         saved_titles = []

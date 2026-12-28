@@ -250,43 +250,6 @@ def t_give_back_touches_only_this_runs_hold():
     kill(o)
 
 
-def t_a_live_look_marks_its_game():
-    bx = Box()
-    import judge_beside as JB
-    import scene_world
-    seen = {}
-
-    class FakeBridge:
-        def close(self):
-            seen["closed"] = True
-
-    def runner_probe(*_a, **_k):
-        import driver_lock as D
-        seen["during"] = D.look_reading(bx.b)
-        raise RuntimeError("stop here: the probe saw the marker")
-
-    saved = (JB._held_game, JB.scene_contract_at, JB.look_store, JB.card_launch_runner, scene_world.bridge)
-    try:
-        JB._held_game = lambda game: ("b", "Steve2")
-        JB.scene_contract_at = lambda root, mod, pin, scene: {"bars": []}
-        JB.look_store = lambda: os.path.join(bx.d, "looks")
-        JB.card_launch_runner = runner_probe
-        scene_world.bridge = lambda g: FakeBridge()
-        with bx.inside():
-            try:
-                JB.live_look(REPO, "ModA", "0" * 40, "opus", None, "b", "sc_two")
-            except RuntimeError:
-                pass
-            import driver_lock as D
-            after = D.look_reading(bx.b)
-    finally:
-        JB._held_game, JB.scene_contract_at, JB.look_store, JB.card_launch_runner, scene_world.bridge = saved
-    during = seen.get("during") or {}
-    check(during.get("mod") == "ModA" and during.get("scene") == "sc_two",
-          "live_look holds its game's look marker while it runs", seen)
-    check(after is None and not os.path.exists(bx.b + ".look"), "the marker is removed when the look ends in error")
-
-
 # --- the held reading ---------------------------------------------------------------------------------------------
 def _reading(bx, journals=None):
     import held_idle as H
@@ -405,48 +368,6 @@ def t_the_held_reading_ends_no_hold():
     kill(looker)
 
 
-def t_now_and_the_idle_assets_record_carry_the_held_reading():
-    import now as N
-    import idle_assets_check as IA
-    check("held games" in N.readers(), "./now has the reader `held games`", list(N.readers()))
-    root = os.path.join(TMP, "ia")
-    os.environ["RM_IDLE_ASSETS_DIR"] = root
-    try:
-        held = "held games: Steve1 IDLE 47 min (BENCH for: LeaningScrub visit 1)"
-        base = {"account": (True, "ok"), "assets": [], "switches": [], "world": None, "pauses": {}, "lane": None,
-                "maturation": None, "whole_jobs": {"runs": [], "errors": {}}}
-        rc, lines = IA.tick(sources=dict(base, held=held), now=1797222000.0, root=root)
-        last = IA.load_state(root).get("last") or {}
-        check(held in lines and lines.index(held) < len(lines) - 1 and held in (last.get("lines") or [])
-              and last.get("verdict") == lines[-1], "tick prints the held line before the verdict and keeps it", lines)
-        rc2, lines2 = IA.tick(sources=dict(base), now=1797222100.0, root=root)
-        check(not any(x.startswith("held games:") for x in lines2), "without the held source no such line", lines2)
-        import io
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            IA.main(["read"], sources=dict(base, held=held), now=1797222200.0)
-        out = buf.getvalue().splitlines()
-        check(held in out and out.index(held) < len(out) - 1, "read prints the held line before the verdict", out)
-    finally:
-        os.environ.pop("RM_IDLE_ASSETS_DIR", None)
-
-
-def t_the_briefs_carry_give_back_and_take_back():
-    import maturation as M
-    lacks = []
-    rule = " ".join(M.FIX_IN_SITTING_RULE.split())
-    builder = " ".join(open(os.path.join(HERE, "roles", "builder.md"), encoding="utf-8").read().split())
-    for name, text in (("FIX_IN_SITTING_RULE", rule), ("builder.md", builder)):
-        for w in ("game_lock.py give-back", "game_lock.py take-back", "judge"):
-            if w not in text:
-                lacks.append("%s lacks %r" % (name, w))
-    check(not lacks, "the rule and builder.md name both commands and the judge's staged scene", lacks)
-    src = open(os.path.join(HERE, "maturation.py"), encoding="utf-8").read()
-    body = src[src.index("def ingame_brief_text"):]
-    body = body[:body.index("\ndef ", 10)]
-    check("FIX_IN_SITTING_RULE" in body, "the in-game driver's brief renders FIX_IN_SITTING_RULE")
-
-
 def t_query_all_names_the_other_machines_games():
     bx = Box()
     on_steve = bx.gl("query", "all", RM_HOST="stevedesktop")
@@ -459,20 +380,23 @@ def t_query_all_names_the_other_machines_games():
           "on Archmagi query all names the Steve games as not read from here", on_arch.stdout)
 
 
+def t_now_carries_the_held_reading():
+    import now as N
+    check("held games" in N.readers(), "./now has the reader `held games`", list(N.readers()))
+
+
 def main():
     tests = [t_give_back_releases_and_keeps_the_game_for_its_mod,
              t_the_same_run_takes_it_back_first_and_another_mod_waits,
              t_a_waiting_run_takes_the_game_when_the_reservation_lapses,
              t_a_staged_judge_look_is_not_given_back,
              t_give_back_touches_only_this_runs_hold,
-             t_a_live_look_marks_its_game,
              t_the_held_reading_tells_working_idle_and_undecided_holds,
              t_job_phases_judge_looks_and_his_holds_are_never_idle,
              t_the_held_reading_could_not_look_is_its_own_answer,
              t_the_held_reading_ends_no_hold,
-             t_now_and_the_idle_assets_record_carry_the_held_reading,
-             t_the_briefs_carry_give_back_and_take_back,
-             t_query_all_names_the_other_machines_games]
+             t_query_all_names_the_other_machines_games,
+                 t_now_carries_the_held_reading]
     for t in tests:
         try:
             t()

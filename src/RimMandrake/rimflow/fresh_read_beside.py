@@ -96,6 +96,20 @@ def _homed_mod(rel):
     return None
 
 
+DESIGN_SOURCE = (".py", ".sh", ".ps1", ".cs", ".js", ".ts")
+NO_CODE_DIRS = ("infrastructure/state/", "infrastructure/agents/outside_reviewer_log.md", "Transient/")
+NO_CODE_SUFFIXES = (".md", ".txt", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd", ".wav",
+                    ".ogg", ".mp3", ".mp4", ".dll", ".pdb", ".srchash")
+
+
+def is_code(path):
+    """Select source paths, including executable tests under design, for a published fix."""
+    rel = str(path or "").strip()
+    if rel.startswith("design/"):
+        return rel.lower().endswith(DESIGN_SOURCE)
+    return bool(rel) and not rel.startswith(NO_CODE_DIRS) and not rel.lower().endswith(NO_CODE_SUFFIXES)
+
+
 def _mod_of_rel(rel):
     import code_review_status
 
@@ -470,7 +484,7 @@ def read_fix(root, store, sha, paths, reader, repair=None):
             packet = build_packet(root, sha, targets)
             answered = reader(packet)
             session, verdict = answered[0], answered[1]
-            who = answered[2] if len(answered) > 2 else None    # {"provider", "model"} that read, and Gemini's "machine" when it is not the caller's; Codex's records had none
+            who = answered[2] if len(answered) > 2 else None    # {"provider", "model"} that read; Codex's records had none
             from review_identity import SESSION_ENVS, parse_makers
             stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", sha)
             if session in parse_makers(stamps)["session"] or session in {os.environ.get(key) for key in SESSION_ENVS}:
@@ -502,7 +516,6 @@ def read_fix(root, store, sha, paths, reader, repair=None):
                 raise CouldNotLook("the reader has not published its repair")
             changed = git(root, "diff-tree", "--no-commit-id", "-r", "-z", "--name-only",
                           "--diff-filter=ACMRT", repair_sha).split("\0")
-            from work_bundle import is_code
             receipt = {"decision_seal": record["seal_sha256"], "repair_commit": repair_sha,
                        "paths": [rel for rel in changed if is_code(rel)], "at": judge.iso()}
             if withdrawn:
@@ -692,36 +705,33 @@ def read_with_codex(store, packet, *, brief=BRIEF, name=None):
     return session, json.loads(text)
 
 
-def read_with_gemini(store, packet, *, brief=BRIEF, name=None, model=None, runner=None, machine=None):
+def read_with_gemini(store, packet, *, brief=BRIEF, name=None, model=None, runner=None):
     """One blind sealed read on Gemini (agy); delegates to fresh_read_gemini so every caller of this module gets it."""
     import fresh_read_gemini as gemini
     kw = {"brief": brief, "name": name, "model": model}
-    if machine is not None:
-        kw["machine"] = machine
     if runner is not None:
         kw["runner"] = runner
     return gemini.read_with_gemini(store, packet, **kw)
 
 
-def read_with_claude(store, packet, *, brief=BRIEF, name=None, model=None, runner=None, machine=None):
+def read_with_claude(store, packet, *, brief=BRIEF, name=None, model=None, runner=None):
     """One blind sealed read on Claude (`claude -p`); delegates to fresh_read_claude so every caller of this module gets it."""
     import fresh_read_claude as claude
-    kw = {"brief": brief, "name": name, "model": model, "machine": machine}
+    kw = {"brief": brief, "name": name, "model": model}
     if runner is not None:
         kw["runner"] = runner
     return claude.read_with_claude(store, packet, **kw)
 
 
-def read_sealed(store, packet, *, provider="codex", brief=BRIEF, name=None, model=None, runner=None, machine=None):
-    """Run one blind sealed read on `provider` ("codex", "gemini" or "claude"). `machine`: the router's machine for the
-    Gemini or the Claude read. -> (session, verdict dict)."""
+def read_sealed(store, packet, *, provider="codex", brief=BRIEF, name=None, model=None, runner=None):
+    """Run one blind sealed read on `provider` ("codex", "gemini" or "claude"). -> (session, verdict dict)."""
     who = str(provider or "codex").strip().lower()
     if who == "codex":
         return read_with_codex(store, packet, brief=brief, name=name)
     if who == "gemini":
-        return read_with_gemini(store, packet, brief=brief, name=name, model=model, runner=runner, machine=machine)
+        return read_with_gemini(store, packet, brief=brief, name=name, model=model, runner=runner)
     if who == "claude":
-        return read_with_claude(store, packet, brief=brief, name=name, model=model, runner=runner, machine=machine)
+        return read_with_claude(store, packet, brief=brief, name=name, model=model, runner=runner)
     raise CouldNotLook("no sealed reader on provider %r" % (provider,))
 
 
@@ -778,26 +788,20 @@ def read_answer(answer, findings):
     return sha, withdrawn, words
 
 
-READ_PASSES_ADVANCING = ("The advancing list does not stop this repair: a read of a published fix starts no game work, "
-                         "so a `NOT ADVANCING` line of `./pipe why` does not apply to it.")
-
-
 def stop_rule(stops):
     """-> the repair prompt's line on holds and stops. With an order that passed a stop (`stops`, check_stops's answer)
     the line carries that order: who gave it, why, what it passed and the act that recorded the pass. The repair session
     reads `pipe why` itself and sees the stop, which stays for all other work; without the order in its prompt it
     refused the ordered repair (2026-12-05, the read of 8c74c497b50e: "The repair session has no recorded ordered-fix
-    exception"). Item RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION. Every line also says that
-    the advancing list does not stop the repair (`pipe why` shows NOT ADVANCING for a waiting mod). Pure."""
+    exception"). Item RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION. Pure."""
     if not (stops and stops["passed"]):
-        return "Respect owner holds and pipe stops. " + READ_PASSES_ADVANCING
+        return "Respect owner holds and pipe stops."
     order = stops["order"]
     return ("%s %s ordered this fix, and so this repair, past the stop on %s (%s). Control recorded the pass of this "
             "repair as act %s (`./pipe log` shows it). That stop does not apply to this repair: repair, test and publish "
             "it. The stop stays for all other work, so `./pipe why` still shows it. His owner holds and every other "
-            "stop still bind. %s" % (ORDER_HEAD, "the owner" if order.get("by") == "owner" else "The Conductor window",
-                                  "; ".join(stops["passed"]), order["why"], stops.get("act") or "(unnumbered)",
-                                  READ_PASSES_ADVANCING))
+            "stop still bind." % (ORDER_HEAD, "the owner" if order.get("by") == "owner" else "The Conductor window",
+                                  "; ".join(stops["passed"]), order["why"], stops.get("act") or "(unnumbered)"))
 
 
 LAND_BY_PUBLISH = ("""Fetch again, then publish the repair and

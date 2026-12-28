@@ -666,25 +666,6 @@ def t_guard_requires_current_runner_and_successful_reading():
     ok(not VP.guarding(ROOT)[0], "a failed tip reading cannot guard the pointer")
 
 
-def t_one_setting_restores_today():
-    fresh_root()
-    make_guarding()
-    ok(TB.budget_on(ROOT)[0], "on before the setting")
-    TB.write_setting(False, "selftest", ROOT)
-    ok(not TB.setting(ROOT)[0] and not TB.budget_on(ROOT)[0], "the setting off turns the budget off")
-    with mock.patch.object(P, "RM_ROOT", ROOT):
-        b, _ = quiet(P.door_budget, TMP)
-    ok(b is None, "the setting off gives the door's full checks")
-    args = types.SimpleNamespace(remainder=False)
-    with mock.patch.dict(os.environ, {"PUBLISH_RM_ROOT": ROOT}):
-        plan, _ = quiet(RS.nightly_plan, RS.REPO_ROOT, args)
-    ok(plan is None, "the setting off gives today's nightly")
-    write(os.path.join(ROOT, TB.SETTING_REL), "{not json")
-    ok(not TB.setting(ROOT)[0], "an unreadable setting reads as off")
-    TB.write_setting(True, "selftest", ROOT)
-    ok(TB.budget_on(ROOT)[0], "on again")
-
-
 # ---- the tip check on a Git fixture ------------------------------------------------------------------------------
 
 CHECK_BODY = "v = open('a.txt').read().strip()\nprint('FAIL a is bad' if v == 'bad' else 'ok')\nsys.exit(1 if v == 'bad' else 0)"
@@ -856,7 +837,7 @@ BLIND_BODY = ("v = open('a.txt').read().strip()\n"
 
 def t_a_check_that_could_not_look_is_unmeasured_at_the_door():
     """tip_check_holds_the_pointer_on_a_check_that_could_not_look, the door's half: a check that prints the unmeasured
-    phrase and exits the could-not-look status reads UNMEASURED at the door and the nightly door, never a red and never
+    phrase and exits the could-not-look status reads UNMEASURED at the door, never a red and never
     green; the same status without the phrase is still a red."""
     import unmeasured_exit as UE
     fresh_root()
@@ -865,15 +846,14 @@ def t_a_check_that_could_not_look_is_unmeasured_at_the_door():
     write(os.path.join(tree, "a.txt"), "blind\n")
     blind = check_script(tree, "blind.py", BLIND_BODY % (UE.UNMEASURED_PHRASE, UE.UNMEASURED_RC))
     bare = check_script(tree, "bare.py", "print('no phrase'); sys.exit(%d)" % UE.UNMEASURED_RC)
-    for nightly in (False, True):
-        um, refused = set(), None
-        try:
-            _, out = quiet(P._run_tree_checks, tree, {"checks": [blind]}, nightly=nightly, unmeasured=um)
-        except P.Refuse as e:
-            refused, out = e, str(e)
-        ok(refused is None and um == {"blind.py"} and "could not look" in out,
-           "a check that could not look reads UNMEASURED, not refused (nightly=%s): refused=%r unmeasured=%s %s"
-           % (nightly, refused, sorted(um), out[-300:]))
+    um, refused = set(), None
+    try:
+        _, out = quiet(P._run_tree_checks, tree, {"checks": [blind]}, unmeasured=um)
+    except P.Refuse as e:
+        refused, out = e, str(e)
+    ok(refused is None and um == {"blind.py"} and "could not look" in out,
+       "a check that could not look reads UNMEASURED, not refused: refused=%r unmeasured=%s %s"
+       % (refused, sorted(um), out[-300:]))
     try:
         quiet(P._run_tree_checks, tree, {"checks": [bare]}, unmeasured=set())
         refused = False
@@ -905,41 +885,6 @@ def t_tip_check_holds_the_pointer_on_a_check_that_could_not_look():
     r2, out = run_tip(clone, alarms, tickets)
     ok(VP.sha(ROOT) == tip and not alarms and not tickets,
        "once the check looks and reads green the pointer moves: %s %s" % (r2, out[-400:]))
-
-
-def t_nightly_door_checks_results_row_reads_unmeasured_for_a_check_that_could_not_look():
-    """RIMMANDRAKE_MEASURE_THEN_REPAIR_THE_FIVE_SKIPPED_SUB_CHECKS: the nightly door's own results dict (the
-    `results[c["test"]] = (...)` ternary in publish.nightly_door_checks) must label a check that could not look
-    UNMEASURED, a green check PASS, and never fold either into a silent pass or a false fail. Exercises the real
-    function directly (no mock of nightly_door_checks itself), unlike selftest_tests_earn_their_place.py's door()
-    stub, which replaces the whole function and so never reads this ternary at all."""
-    import unmeasured_exit as UE
-    base = tempfile.mkdtemp(dir=TMP, prefix="nightly_door_")
-    origin, clone = os.path.join(base, "origin.git"), os.path.join(base, "clone")
-    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True)
-    subprocess.run(["git", "clone", "-q", origin, clone], check=True, capture_output=True)
-    git(clone, "config", "user.email", "t@t"), git(clone, "config", "user.name", "t")
-    # BLIND_BODY takes the could-not-look branch only when a.txt reads "blind" (as in the two existing BLIND_BODY
-    # tests above); a passing green check needs only the exit code below, so one shared a.txt serves both.
-    write(os.path.join(clone, "a.txt"), "blind\n")
-    blind = check_script(clone, "blind.py", BLIND_BODY % (UE.UNMEASURED_PHRASE, UE.UNMEASURED_RC))
-    passing = check_script(clone, "pass.py", "print('ok'); sys.exit(0)")
-    write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": [blind, passing]}))
-    git(clone, "add", "-A"), git(clone, "commit", "-qm", "one"), git(clone, "push", "-q", "origin", "main")
-    # a push to a bare remote does not by itself move the pusher's own refs/remotes/origin/main (plain git behaviour,
-    # confirmed empirically against a throwaway repo before writing this test): nightly_door_checks refuses to run
-    # without a checkout *of* origin/main, so the fixture must fetch to make that true, same as level()/origin_tip().
-    git(clone, "fetch", "-q", "origin")
-    ok(git(clone, "rev-parse", "HEAD") == git(clone, "rev-parse", "refs/remotes/origin/main"),
-       "the fixture is a checkout of origin/main before the door runs")
-    results = {}
-    rc, alarm = quiet(P.nightly_door_checks, clone, results=results)[0]
-    ok(rc == 0 and alarm is None, "a could-not-look check does not refuse the nightly door: rc=%r alarm=%r" % (rc, alarm))
-    ok(results.get("pass.py", (None,))[0] == "PASS", "the green check's results row reads PASS: %s" % (results,))
-    ok(results.get("blind.py", (None,))[0] == "UNMEASURED",
-       "the could-not-look check's results row reads UNMEASURED, never PASS or FAIL: %s" % (results,))
-    ok(isinstance(results.get("blind.py", (None, None))[1], (int, float)),
-       "the UNMEASURED row still carries its seconds, not a placeholder: %s" % (results,))
 
 
 def t_tip_check_resumes_pinned_pass():
@@ -1872,84 +1817,6 @@ def t_one_setting_restores_the_hold():
     ok(TE.setting(ROOT)[0], "tip_eject.py on turns it on again")
 
 
-def t_tip_check_rescues_a_held_pointer_at_once():
-    """tip_check_rescues_a_held_pointer_at_once: a new red that holds the pointer starts its fix run in the same pass
-    and writes a Conductor log line; a second reading with the pointer still held writes it again with the age
-    (2026-12-09: RIMMANDRAKE_FIX_TIP_CHECK_RED_29EC5267 sat with no run from 5:15 PM to 7:01 PM PST)."""
-    fresh_root()
-    origin, clone = tip_fixture()
-    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
-    land(clone, "bad", "a change that breaks the check")
-    calls = []
-    with mock.patch.object(TC, "rescue", side_effect=lambda top, root, t, item, pointer, first, say=print:
-                           calls.append((t, item, pointer, first))):
-        run_tip(clone, [])
-        ok(calls == [("check_a.py", TC.fix_item("check_a.py"), VP.sha(ROOT), True)],
-           "a new red that holds the pointer starts its rescue in the same pass, once as new: %s" % calls)
-        run_tip(clone, [])
-        ok(len(calls) == 2 and calls[1][3] is False, "a second reading still held rescues again, not as new: %s" % calls)
-        land(clone, "good", "the fix")
-        run_tip(clone, [])
-        ok(len(calls) == 2, "a green check that moved the pointer starts no rescue: %s" % calls)
-    # the rescue itself: clear and raise once, the run-now each reading, one Conductor log line each with the danger
-    log = os.path.join(TMP, "conductor.md")
-    argvs = []
-
-    def fake_run(argv, **k):
-        argvs.append(list(argv))
-        return types.SimpleNamespace(returncode=0, stdout="ok", stderr="")
-    at = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - 3 * 3600))
-    VP._write_json(os.path.join(ROOT, VP.POINTER_REL), {"sha": "c" * 40, "at": at})
-    item = TC.fix_item("check_a.py")
-    rf = os.path.join(HERE, "..", "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    import control as C
-    cdb = os.path.join(TMP, "rescue_control.db")
-    if os.path.exists(cdb):
-        os.unlink(cdb)
-    C.init(cdb, seed_settings=False, seed_owner_holds=False)
-    with mock.patch.dict(os.environ, {"RM_CONTROL_DB": cdb, "RM_CONTROL_UNSEEDED": "1"}):
-        quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, True, run=fake_run, log_path=log)
-        joined = [" ".join(a) for a in argvs]
-        ok(any("list_dispatch.py clear " + item in j for j in joined), "a new red lifts the ticket's stop: %s" % joined)
-        ok(any(" raise " + item in j for j in joined), "a new red raises the ticket: %s" % joined)
-        ok(any(j.startswith("systemd-run --user") and "tick --apply --only " + item in j for j in joined),
-           "the run-now starts in its own user unit: %s" % joined)
-        ok(any("ExecCondition=" in j and "ExecStopPost=" in j for j in joined),
-           "the rescue unit carries control.launch_unit hooks: %s" % joined)
-        argvs.clear()
-        quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
-        joined = [" ".join(a) for a in argvs]
-        ok(not any(" clear " in j or " raise " in j for j in joined) and any("--only " + item in j for j in joined),
-           "a later reading starts the run-now again, with no second clear or raise: %s" % joined)
-        lines = [ln for ln in open(log).read().splitlines() if "TIP CHECK RESCUE" in ln]
-        ok(len(lines) == 2, "one Conductor log line per reading: %s" % lines)
-        ok(lines and all("cccccccccccc" in ln and "3h" in ln and "danger" in ln.lower() for ln in lines),
-           "each line names the pointer, its age and the danger it guards: %s" % lines)
-        # control.launch_unit reuse_name: live unit refused as DUPLICATE; ended unit admitted again
-        unit = TC.RESCUE_UNIT + TC.hashlib.sha1(item.encode()).hexdigest()[:8]
-        st = C.run_state(unit, p=cdb)
-        C.condition(st["id"], p=cdb)
-        argvs.clear()
-        did_dup, _ = quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
-        ok(not argvs and "refused by control" in did_dup and "DUPLICATE" in did_dup,
-           "a live rescue unit refuses a duplicate before systemd-run: %r %s" % (did_dup, argvs))
-        C.ended(st["id"], "success/exited/0", p=cdb)
-        argvs.clear()
-        did_again, _ = quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
-        ok(len(argvs) == 1 and did_again.startswith("started "),
-           "after the previous rescue unit ends, reuse_name admits the next reading: %r" % did_again)
-        # pipe off scopes refuse before systemd-run runs
-        for scope in ("all", "family:list_dispatch", "item:" + item):
-            C.switch(scope, True, "test rescue off", p=cdb)
-            argvs.clear()
-            did_off, _ = quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
-            ok(not argvs and "refused by control" in did_off,
-               "pipe off %s refuses rescue before systemd-run: %r %s" % (scope, did_off, argvs))
-            C.switch(scope, False, "test rescue on", p=cdb)
-
-
 def t_tip_check_retries_failed_ticket_commands():
     """A failed spawn, reopen or note never counts as a filed ticket; successful paths still file once."""
     for failing in ("spawn", "live", "note"):
@@ -2167,38 +2034,6 @@ def t_tip_check_skips_redundant_fix_first():
     print("MEASURE fix-first probes without a pin or fallback target: %d" % probes.call_count)
     ok(probes.call_count == 0 and reading["moved"] and reading["tip"] == tip and VP.sha(ROOT) == tip,
        "ordinary newest pass advances without an extra fix-first checkout: %d" % probes.call_count)
-
-
-def t_tip_check_fallback_uses_landing_selection():
-    """The fallback obeys the landing's nightly-only and EVER RED OR CHEAP rules."""
-    fresh_root()
-    tree = tempfile.mkdtemp(dir=TMP)
-    names = ["cheap.py", "slow.py", "night.py"]
-    for t in names:
-        write(os.path.join(tree, t), "print('ok')")
-    cfg = {"checks": [{"test": t, **({"nightly_only": True} if t == "night.py" else {})} for t in names]}
-    rows = {c["test"]: ("tree check", c) for c in cfg["checks"] if not c.get("nightly_only")}
-    rec = rec_of({"cheap.py": (1, 1, 1), "slow.py": (20, 0, 30)})
-    for enabled in (True, False):
-        state = {"alarmed": {"night.py": "item"},
-                 "fallback": {"base": "base", "target": "target", "reds": ["cheap.py"]}}
-        ran = []
-
-        def run(tree, checks, *a, **k):
-            ran.extend(c["test"] for c in checks)
-            return {}, set(), []
-
-        with mock.patch.object(P, "full_head_tree", return_value=contextlib.nullcontext(tree)), \
-                mock.patch.object(TC, "_selected", side_effect=lambda *a: (dict(rows), cfg, None)), \
-                mock.patch.object(TC, "_diff", return_value=[]), mock.patch.object(TC, "_run", side_effect=run), \
-                mock.patch.object(TB, "setting", return_value=(enabled, "fixture")):
-            moved = TC._fallback(tree, ROOT, state, {}, time.monotonic() + 100, set(), print, False, rec=rec)
-        wanted = {"cheap.py"} if enabled else {"cheap.py", "slow.py"}
-        print("MEASURE fallback selection setting=%s: %s" % (enabled, ran))
-        ok(set(ran) == wanted and moved, "fallback runs the landing's selection, never nightly-only: %s" % ran)
-        if enabled:
-            deferred = TB.read_landing_left(ROOT)[0].get("tests", {})
-            ok("slow.py" in deferred, "fallback records the slow green check for the nightly: %s" % deferred)
 
 
 def t_tip_check_refreshes_timing_after_append():
@@ -3557,108 +3392,6 @@ def t_runner_sync_refusal_records_not_ok():
     ok(VP.guarding(ROOT)[0] is True, "guarding returns to True after passing retry: %s" % (VP.guarding(ROOT),))
 
 
-def t_nightly_ends_a_running_mod_test_at_the_deadline():
-    from pathlib import Path
-
-    with tempfile.TemporaryDirectory(dir=TMP) as d:
-        probe = Path(d, "selftest_slow.py")
-        probe.write_text("import time\ntime.sleep(1)\nprint('PASS')\n")
-        plan = {"deadline": time.monotonic() + 0.2}
-        with mock.patch.object(RS, "_NIGHTLY", [plan]), mock.patch.object(RS, "_HARNESS", None):
-            result = RS._run_one(probe)
-        ok(result[1] == "UNMEASURED" and result[2] < 0.9 and "deadline" in result[3],
-           "the nightly ends a running mod test at its deadline: %s" % (result[1:],))
-
-
-def t_nightly_does_not_start_a_test_the_hour_cannot_hold():
-    """2026-12-06 nightly: selftest_flowworks_stock (median ~1000 s) started with 59 s of the hour left and was cut:
-    UNMEASURED, a red alarm for a test that nothing was wrong with. A test whose median is longer than what the hour
-    has left is deferred to the weekly remainder pass instead of started; a test with no record still starts."""
-    rec = rec_of({"src/RimMandrake/Utils/m_long.py": (3, 0, 1000.0), "src/RimMandrake/Utils/m_short.py": (3, 0, 5.0)})
-    long_t, short_t, new_t = (RS.REPO_ROOT / ("src/RimMandrake/Utils/%s.py" % n) for n in ("m_long", "m_short", "m_new"))
-    too_short = getattr(RS, "_hour_too_short", lambda _path: False)   # a runner without it reads red here, not a crash
-    with mock.patch.object(RS, "_NIGHTLY", [{"deadline": time.monotonic() + 59, "rec": rec}]):
-        ok(too_short(long_t), "a 1000 s test with 59 s of the hour left is not started")
-        ok(not too_short(short_t), "a 5 s test with 59 s of the hour left is started")
-        ok(not too_short(new_t), "a test with no record is started (its length is not known)")
-    with mock.patch.object(RS, "_NIGHTLY", [None]):
-        ok(not too_short(long_t), "outside a nightly nothing is held back")
-
-
-def t_nightly_fits_one_hour():
-    rec = rec_of({"d_fast.py": (3, 0, 10.0), "m_huge.py": (3, 0, 4000.0), "m_mid.py": (3, 1, 1000.0)})
-    dk, mk, dl, ml = TB.nightly_plan(["d_fast.py"], ["m_huge.py", "m_mid.py"], rec, budget_s=3600)  # budget: fixture
-    ok(dk == ["d_fast.py"] and mk == ["m_mid.py"] and ml == ["m_huge.py"], "the hour keeps what fits: %s" %
-       ((dk, mk, dl, ml),))
-    fresh_root()
-    TB.write_left_out(dl, ml, "selftest", ROOT)
-    with mock.patch.object(TB, "rm_root", return_value=ROOT):
-        quiet(RS._nightly_left, [RS.REPO_ROOT / "src/RimMandrake/Utils/m_late.py"])
-        doc, _ = TB.read_left_out(ROOT)
-    ok("m_huge.py" in doc["mods"] and "src/RimMandrake/Utils/m_late.py" in doc["mods"],
-       "a test the hour ended before joins the left-out list: %s" % doc)
-
-
-def t_nightly_fits_on_the_check_line():
-    """nightly_fits_one_hour: door checks fit on the check line's workers, mod tests on the runner's; the hour counts
-    from the runner's start, less NIGHTLY_TAIL_S."""
-    rec = rec_of({"d1.py": (3, 0, 1000.0), "d2.py": (3, 0, 1000.0), "d3.py": (3, 0, 1000.0), "d4.py": (3, 0, 1000.0)})
-    dk, mk, dl, ml = TB.nightly_plan(["d1.py", "d2.py", "d3.py", "d4.py"], [], rec, budget_s=3600,  # budget: fixture
-                                     door_workers=1, mod_workers=6)
-    ok(len(dk) == 3 and len(dl) == 1, "one door check at a time: 3 of 4 checks of 1000 s fit the hour: %s" % ((dk, dl),))
-    fresh_root()
-    import nightly_scope as NS
-    args = types.SimpleNamespace(remainder=False, workers=None)
-    with mock.patch.object(P, "nightly_door_list", return_value={}), \
-            mock.patch.object(NS, "tests_for", return_value={"tests": []}), \
-            mock.patch.object(TB, "record", return_value=TB.Record()), \
-            mock.patch.object(TB, "workers_now", return_value=(1, "fixture")), \
-            mock.patch.object(RS, "_T0", time.monotonic() - 1000):
-        plan, out = quiet(RS.nightly_plan, RS.REPO_ROOT, args)
-    ok(plan is not None and abs(plan["deadline"] - (time.monotonic() - 1000 + TB.NIGHTLY_BUDGET_S - TB.NIGHTLY_TAIL_S))
-       < 5, "the nightly's hour counts from the runner's start, less its end reserve: %s %r"
-       % (plan and round(plan["deadline"] - time.monotonic()), out[-300:]))
-
-
-def t_left_out_goes_to_the_weekly_pass():
-    fresh_root()
-    TB.write_left_out(["d1.py"], ["m1.py"], "selftest", ROOT)
-    args = types.SimpleNamespace(remainder=True)
-    with mock.patch.object(TB, "rm_root", return_value=ROOT):
-        plan, _ = quiet(RS.nightly_plan, RS.REPO_ROOT, args)
-    ok(plan and plan["door"] == {"d1.py"} and plan["mods"] == {"m1.py"} and plan["deadline"] is None,
-       "the weekly pass runs only the left-out list, with no budget: %s" % plan)
-    unit = read(os.path.join(HERE, "systemd", "rm-selftests-weekly.service"))
-    ok("nightly_scope.py run --remainder" in unit,
-       "the weekly unit runs the remainder pass on the clean clone via nightly_scope.py run --remainder")
-
-
-def t_weekly_service_reports_failure():
-    unit = read(os.path.join(HERE, "systemd", "rm-selftests-weekly.service"))
-    exec_start = next(line.split("=", 1)[1] for line in unit.splitlines() if line.startswith("ExecStart="))
-    command = shlex.split(exec_start.replace("%%", "%"))
-    with tempfile.TemporaryDirectory(dir=TMP) as work:
-        fake_clone = os.path.join(work, "unit_nightly_clone")
-        write(os.path.join(work, "python3"), "#!/bin/sh\nexit 1\n", mode=0o755)
-        # Stub git and isolate RM_NIGHTLY_CLONE so this test never fetches or checks out the live nightly clone.
-        write(os.path.join(work, "git"), "#!/bin/sh\nprintf '%s\\n' \"$*\" >> git_args\nexit 0\n", mode=0o755)
-        env = dict(os.environ, PATH=work + os.pathsep + os.environ["PATH"], RM_NIGHTLY_CLONE=fake_clone)
-        result = subprocess.run(command, cwd=work, env=env, capture_output=True, text=True)
-        log = read(os.path.join(work, "Transient", "selftests_weekly.log"))
-        git_args = read(os.path.join(work, "git_args"))
-    ok("exit 1" in log and result.returncode == 0
-       and git_args.count(fake_clone) == 2 and "/home/mandrake/rm/nightly" not in git_args,
-       "the weekly wrapper logs the failed run's status and exits 0 without touching the live nightly clone: %s %r"
-       % (result.returncode, git_args))
-
-
-def t_weekly_reds_route_to_build_cop():
-    result = subprocess.run([sys.executable, os.path.join(HERE, "selftest_weekly_reds.py")],
-                            capture_output=True, text=True, timeout=900,  # budget: danger=selftest_weekly_reds subprocess hang; evidence=11.6s on Guardian at load 17 (disk waits of its sqlite file), over 60s at load 50, 2026-12-22; longest=61s
-                            stdin=subprocess.DEVNULL)
-    ok(result.returncode == 0, "selftest_weekly_reds failed:\n%s\n%s" % (result.stdout[-800:], result.stderr[-400:]))
-
-
 def t_record_skips_malformed_tip_line():
     fresh_root()
     path = os.path.join(ROOT, TB.TIP_RECORD_REL)
@@ -3666,52 +3399,6 @@ def t_record_skips_malformed_tip_line():
     rec = TB.Record()
     TB.read_tip(path, rec)
     ok(rec.skipped == 1 and rec.runs == {"good.py": 1}, "a malformed tip line is skipped and counted")
-
-
-def t_nightly_catch_requires_previous_night_pass():
-    fresh_root()
-    path = os.path.join(ROOT, TB.NIGHTLY_RECORD_REL)
-    write(path, '{"tests":{"deferred.py":["PASS",1]}}\n{"tests":{"other.py":["PASS",1]}}\n'
-                '{"tests":{"deferred.py":["FAIL",1],"other.py":["FAIL",1]}}\n')
-    rec = TB.Record()
-    TB.read_nightly(path, rec)
-    ok(rec.catches == {"deferred.py": 0, "other.py": 1}, "only a pass in the immediately preceding night earns a catch")
-
-
-def t_record_counts_catches_not_noise():
-    d = os.path.join(TMP, "logs")
-    os.makedirs(d, exist_ok=True)
-    door = os.path.join(d, "door.jsonl")
-    with open(door, "w") as f:
-        f.write(json.dumps({"result": "PUBLISHED abc", "checks": [{"test": "noisy.py", "rc": 1, "s": 2}]}) + "\n")
-        f.write(json.dumps({"result": "REFUSED: 2 reds", "checks": [
-            {"test": "catcher.py", "rc": 1, "s": 3},
-            {"test": "catcher.py", "rc": 0, "s": 3},
-            {"test": "second_red.py", "rc": 1, "s": 2},
-            {"test": "quiet.py", "rc": 0, "s": 1},
-        ]}) + "\n")
-        f.write("not json\n")
-    rec = TB.Record()
-    TB.read_door(door, rec)
-    ok(rec.catches["noisy.py"] == 0 and rec.runs["noisy.py"] == 1, "a red in a landed publish is no catch")
-    ok(rec.catches["catcher.py"] == rec.catches["second_red.py"] == 0.5,
-       "two distinct reds of a refused publish split one catch equally: %s" % rec.catches)
-    ok(rec.runs["catcher.py"] == 1, "a check listed twice in one publish counts as one run")
-    ok(rec.catches["quiet.py"] == 0 and rec.skipped == 1, "a green is no catch; a bad line is counted")
-    tip = os.path.join(d, "tip.jsonl")
-    with open(tip, "w") as f:
-        f.write(json.dumps({"checks": [{"test": "t.py", "rc": 1, "s": 1}], "new_reds": ["t.py"]}) + "\n")
-    TB.read_tip(tip, rec)
-    ok(rec.catches["t.py"] == 1, "a new red at the tip is a catch")
-    nightly = os.path.join(d, "nightly.jsonl")
-    with open(nightly, "w") as f:
-        f.write(json.dumps({"tests": {"n.py": ["PASS", 1], "s.py": ["FAIL", 1]}}) + "\n")
-        f.write(json.dumps({"tests": {"n.py": ["FAIL", 1], "s.py": ["FAIL", 1]}}) + "\n")
-    TB.read_nightly(nightly, rec)
-    ok(rec.catches["n.py"] == 1 and rec.catches["s.py"] == 0, "a FAIL after a PASS is a catch; a standing FAIL is not")
-    rec2 = TB.Record()
-    TB.read_door(os.path.join(d, "absent.jsonl"), rec2)
-    ok(rec2.sources[os.path.join(d, "absent.jsonl")] == "none yet", "a missing log reads as no record, not zero")
 
 
 def t_pointer_pull_copies_the_project_pointer():
@@ -3791,180 +3478,70 @@ def t_pointer_pull_copies_the_project_pointer():
     ok(rc == 1 and order == [("sync", "/clone")], "run gives the sync's failure: %r" % rc)
 
 
-def t_maturation_page_shows_door_time():
-    """maturation_page_shows_door_time: the line is right on a fixture log and reading; a source that cannot be read
-    says COULD NOT LOOK, never 0; the page carries the line."""
+def t_one_setting_restores_today():
     fresh_root()
-    log = os.path.join(TMP, "logs", "door_time.jsonl")
-    rows = [("on: 120 s", s) for s in (10, 20, 30, 40, 50, 60, 70, 80, 90, 100)]
-    rows += [("off: no runner clone synced", 999), (None, 888)]       # not under the budget: not in the line
-    write(log, "".join(json.dumps({"budget": b, "total_s": s, "result": "PUBLISHED x"}) + "\n" for b, s in rows)
-          + "not json\n" + json.dumps({"budget": "on: 120 s", "result": "ERROR: X"}) + "\n")   # no total_s: left out
-    write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"at": "2026-12-05T03:48:12+00:00", "seconds": 384.0}))
-    line = TB.door_time_line(root=ROOT, door_log=log)
-    ok(all(w in line for w in ("10 publishes", "median 55 s", "90th percentile 90 s", "worst 100 s", "budget 120 s",
-                               "384 s", "budget %d s" % TB.TIP_BUDGET_S)), "the line holds count, median, p90, worst, both budgets: %s" % line)
-    ok("COULD NOT LOOK" not in line and "999" not in line and "888" not in line, "a readable line has no COULD NOT LOOK: %s" % line)
-    # a missing log and a missing reading each say so, and print no 0
-    line = TB.door_time_line(root=os.path.join(TMP, "norm"), door_log=os.path.join(TMP, "nolog.jsonl"))
-    ok(line.count("COULD NOT LOOK") == 2 and " 0 " not in line and "median" not in line,
-       "a missing log and a missing reading each say COULD NOT LOOK, never 0: %s" % line)
-    # a log with no publish under the budget is a measured zero, said in words
-    write(log, json.dumps({"budget": "off: x", "total_s": 5}) + "\n")
-    line = TB.door_time_line(root=ROOT, door_log=log)
-    ok("no publish" in line and "COULD NOT LOOK" not in line.split("Tip check")[0], "an empty budgeted set is a measured zero: %s" % line)
-    # a reading with no number
-    write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"at": "x", "could_not_look": "git failed"}))
-    ok("COULD NOT LOOK" in TB.door_time_line(root=ROOT, door_log=log).split("Tip check")[1], "a reading with no seconds says COULD NOT LOOK")
-    # no log named at all (None) is COULD NOT LOOK too
-    ok("COULD NOT LOOK" in TB.door_time_line(root=ROOT, door_log=""), "no door log named: COULD NOT LOOK")
-    # the page carries the line, from the same module: the page's own door_time reads the fixtures, and its build puts
-    # that line in both the Markdown and the HTML. In-process on a page dict of no mod: a page gathered from this repo
-    # read every concept folder (306 files) and imported the page's whole closure, so an edit of any mod's record on
-    # main selected this 50 s test at the door (2026-12-14..20: 563 selections, 103 runs)
-    import datetime as dt
-    import maturation_now as MN
-    import maturation_nonmod as MNM
-    write(log, json.dumps({"budget": "on: 120 s", "total_s": 7}) + "\n")
-    write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"seconds": 33.0}))
-    with mock.patch.dict(os.environ, PUBLISH_TIMING_LOG=log, PUBLISH_RM_ROOT=ROOT):
-        line = MN.door_time(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
-    now = time.time()
-    d = {"mods": [], "others": [], "held": {"total": 0, "counted": 0, "counted_files": 0, "uncounted": [], "per_mod": {}},
-         "needs": {"mandrake": [], "conductor": [], "pipeline": []}, "now": now, "errors": [], "convergence": None,
-         "intake": {"count": 0, "questions_total": 0}, "nonmod": MNM.section(MNM.off_stores("fixture"), now),
-         "door_time": line}
-    md, page = MN.build(d, dt.datetime.fromtimestamp(now, dt.timezone.utc))
-    want = ("Publish door: 1 publish ran with the budget on: median 7 s",
-            "Tip check: its last pass took 33 s (budget %d s)" % TB.TIP_BUDGET_S)
-    ok(all(w in line and w in md and w in page for w in want),
-       "the Maturation page carries the door time line in its Markdown and HTML: %s" % line)
+    make_guarding()
+    ok(TB.budget_on(ROOT)[0], "on before the setting")
+    TB.write_setting(False, "selftest", ROOT)
+    ok(not TB.setting(ROOT)[0] and not TB.budget_on(ROOT)[0], "the setting off turns the budget off")
+    with mock.patch.object(P, "RM_ROOT", ROOT):
+        b, _ = quiet(P.door_budget, TMP)
+    ok(b is None, "the setting off gives the door's full checks")
+    write(os.path.join(ROOT, TB.SETTING_REL), "{not json")
+    ok(not TB.setting(ROOT)[0], "an unreadable setting reads as off")
+    TB.write_setting(True, "selftest", ROOT)
+    ok(TB.budget_on(ROOT)[0], "on again")
 
 
-def t_nightly_yields_to_the_machine_line():
-    """nightly_yields_to_the_machine_line: the nightly keeps one check running always, and starts another only while the
-    machine load plus one launch's room is under the launch line; the door phase and the mod pool both ask. 2026-12-14
-    3:30 AM PST: six at a time took 7.1 of Archmagi's 13.3 busy CPUs and held two mods' fix runs behind the line."""
-    import threading
-    import nightly_room as NR
-    cfg = {"machine_load_per_core": 1.25, "load_per_run": 2}
-    under = {"load1": 10.0, "load5": 15.0, "load15": 15.0, "cores": 14}         # 15 + 2 = 17 < 17.5
-    near = {"load1": 10.0, "load5": 15.6, "load15": 15.0, "cores": 14}          # 17.6: a launch would not fit
-    ok(NR.room(under, cfg)[0] is True and NR.room(near, cfg)[0] is False,
-       "room: under the line by one launch's room, else not: %s / %s" % (NR.room(under, cfg), NR.room(near, cfg)))
-    ok(NR.room({"could_not_look": "x"}, cfg)[0] is None and NR.room(under, {"machine_load_per_core": 1.25})[0] is None,
-       "room: a reading or a load_per_run that cannot be read is no verdict")
-    now = [0.0]
-    box = {"r": near}
-    y = NR.Yield(read=lambda: box["r"], cfg=cfg, clock=lambda: now[0], out=io.StringIO(), poll_s=0.01)
-    ok(y.may_start(0), "the floor: with nothing of its own running the sweep starts one even at the line")
-    ok(not y.may_start(1), "at the line the sweep starts no second check")
-    box["r"], now[0] = under, now[0] + NR.READ_S
-    ok(y.may_start(1) and y.may_start(5), "under the line by a launch's room the sweep starts more")
-    box["r"], now[0] = {"could_not_look": "fixture"}, now[0] + NR.READ_S
-    ok(y.may_start(3), "a load that cannot be read is said and the sweep runs on its own bound")
-    # the door phase: threads wait for their turn; the deadline defers
-    box["r"], now[0] = near, now[0] + NR.READ_S
-    y2 = NR.Yield(read=lambda: box["r"], cfg=cfg, out=io.StringIO(), poll_s=0.01)
-    ok(y2.enter(None), "the first door check enters at once")
-    ok(not y2.enter(time.monotonic() + 0.1), "a second door check at the line waits, and the deadline defers it")
-    y2.leave()
-    ok(y2.enter(time.monotonic() + 0.1), "when the first leaves, the next enters (the floor)")
-    y2.leave()
-    # A wait can wake late even if its sleep was capped. The floor must still respect the deadline.
-    now[0] = 99.0
-    waiting = NR.Yield(read=lambda: near, cfg=cfg, clock=lambda: now[0], out=io.StringIO())
-    ok(waiting.enter(None), "the fixture starts one door check at high load")
-    sleeps = []
+def t_record_counts_catches_not_noise():
+    d = os.path.join(TMP, "logs")
+    os.makedirs(d, exist_ok=True)
+    door = os.path.join(d, "door.jsonl")
+    with open(door, "w") as f:
+        f.write(json.dumps({"result": "PUBLISHED abc", "checks": [{"test": "noisy.py", "rc": 1, "s": 2}]}) + "\n")
+        f.write(json.dumps({"result": "REFUSED: 2 reds", "checks": [
+            {"test": "catcher.py", "rc": 1, "s": 3},
+            {"test": "catcher.py", "rc": 0, "s": 3},
+            {"test": "second_red.py", "rc": 1, "s": 2},
+            {"test": "quiet.py", "rc": 0, "s": 1},
+        ]}) + "\n")
+        f.write("not json\n")
+    rec = TB.Record()
+    TB.read_door(door, rec)
+    ok(rec.catches["noisy.py"] == 0 and rec.runs["noisy.py"] == 1, "a red in a landed publish is no catch")
+    ok(rec.catches["catcher.py"] == rec.catches["second_red.py"] == 0.5,
+       "two distinct reds of a refused publish split one catch equally: %s" % rec.catches)
+    ok(rec.runs["catcher.py"] == 1, "a check listed twice in one publish counts as one run")
+    ok(rec.catches["quiet.py"] == 0 and rec.skipped == 1, "a green is no catch; a bad line is counted")
+    tip = os.path.join(d, "tip.jsonl")
+    with open(tip, "w") as f:
+        f.write(json.dumps({"checks": [{"test": "t.py", "rc": 1, "s": 1}], "new_reds": ["t.py"]}) + "\n")
+    TB.read_tip(tip, rec)
+    ok(rec.catches["t.py"] == 1, "a new red at the tip is a catch")
+    rec2 = TB.Record()
+    TB.read_door(os.path.join(d, "absent.jsonl"), rec2)
+    ok(rec2.sources[os.path.join(d, "absent.jsonl")] == "none yet", "a missing log reads as no record, not zero")
 
-    def wake_late(seconds):
-        sleeps.append(seconds)
-        now[0] = max(now[0] + seconds, 101.0)
-        waiting.leave()
 
-    with mock.patch.object(NR.time, "sleep", side_effect=wake_late):
-        admitted = waiting.enter(100.0)
-    ok(not admitted and waiting.live == 0, "room opening after the deadline does not admit the waiting check")
-    ok(sleeps == [1.0], "the room wait sleeps only up to the time left: %s" % sleeps)
-
-    # An under-line sample that finishes after the deadline cannot admit a second check either.
-    now[0] = 99.0
-
-    def slow_read():
-        now[0] = 101.0
-        return under
-
-    sampling = NR.Yield(read=slow_read, cfg=cfg, clock=lambda: now[0], out=io.StringIO())
-    ok(sampling.enter(None), "the fixture starts one door check before the load sample")
-    ok(not sampling.enter(100.0) and sampling.live == 1, "a load sample crossing the deadline admits no check")
-    # the line comes from the store through nightly_scope, never from the runner's own (fixture) settings: 2026-12-14
-    # 4:01 AM PST the first hand sweep held at a line of 14 (the fixture's 1.0 per core) while the store said 17.5
-    with mock.patch.dict(os.environ, {NR.ENV: ""}):
-        blind = NR.Yield(read=lambda: under, out=io.StringIO())
-        got = blind.reading()
-        ok(got[0] is None and NR.ENV in got[1] and blind.may_start(3),
-           "with no line handed down the yield could not look and the sweep runs on its own bound: %s" % (got,))
-    with mock.patch.dict(os.environ, {NR.ENV: json.dumps({"machine_load_per_core": 1.25, "load_per_run": 2})}):
-        ok(NR.Yield(read=lambda: under, out=io.StringIO()).reading()[0] is True
-           and NR.Yield(read=lambda: near, out=io.StringIO()).reading()[0] is False,
-           "the yield reads the line handed down in %s" % NR.ENV)
-    store = {"ticket_lane.machine_load_per_core": 1.25, "ticket_lane.load_per_run": 2.0}
-    text, why = NR.line_env(setting=store.__getitem__)
-    ok(text is not None and json.loads(text) == {"machine_load_per_core": 1.25, "load_per_run": 2.0},
-       "line_env reads both numbers from the store: %s %s" % (text, why))
-    ok(NR.line_env(setting=lambda name: {}[name])[0] is None, "a store that cannot be read is no line")
-    import nightly_scope as NS
-    seen = []
-    with mock.patch.object(NS, "refresh_clone", return_value=None):
-        quiet(NS.run, ROOT, clone=os.path.join(TMP, "nightly_clone"), origin="/nonexistent", remainder=True,
-              runner=lambda argv, **kw: seen.append(kw["env"].get(NR.ENV)) or types.SimpleNamespace(returncode=0),
-              line_reader=lambda: ('{"machine_load_per_core": 1.25, "load_per_run": 2.0}', None))
-    ok(seen and seen[0] and json.loads(seen[0])["machine_load_per_core"] == 1.25,
-       "nightly_scope.run hands the store's line to the runner: %s" % seen)
-    # the log: a floor start says nothing; a hold and its end are said at most once a SAY_S
-    log = io.StringIO()
-    t = [0.0]
-    box2 = {"r": near}
-    y3 = NR.Yield(read=lambda: box2["r"], cfg=cfg, clock=lambda: t[0], out=log)
-    for i in range(6):
-        y3.may_start(0)
-        y3.may_start(1)
-        t[0] += NR.READ_S
-        box2["r"] = under if i % 2 else near
-        y3.may_start(1)
-        t[0] += NR.READ_S
-    ok(log.getvalue().count("\n") <= 2, "a flapping line says at most a hold and its end per SAY_S: %r" % log.getvalue())
-    # wiring: the mod pool asks the shared yield only in a nightly; the door phase of a nightly runs one at a time at
-    # the line
-    held = NR.Yield(read=lambda: near, cfg=cfg, out=io.StringIO(), poll_s=0.05)
-    room_to_start = getattr(RS, "_room_to_start", None)
-    ok(room_to_start is not None, "run_selftests has _room_to_start, the mod pool's question")
-    if room_to_start is not None:
-        with mock.patch.object(NR, "_SHARED", [held]), mock.patch.object(RS, "_NIGHTLY", [{"deadline": None}]):
-            ok(room_to_start(0) and not room_to_start(1), "the nightly's mod pool holds at one running at the line")
-        with mock.patch.object(NR, "_SHARED", [held]), mock.patch.object(RS, "_NIGHTLY", [None]):
-            ok(room_to_start(4), "outside a nightly the pool is not held by the line")
+def t_tip_check_rescues_a_held_pointer_at_once():
+    """tip_check_rescues_a_held_pointer_at_once: a new red that holds the pointer starts its fix run in the same pass
+    and writes a Conductor log line; a second reading with the pointer still held writes it again with the age
+    (2026-12-09: RIMMANDRAKE_FIX_TIP_CHECK_RED_29EC5267 sat with no run from 5:15 PM to 7:01 PM PST)."""
     fresh_root()
-    tree = os.path.join(TMP, "nightly_room")
-    os.makedirs(tree, exist_ok=True)
-    log = os.path.join(tree, "spans.log")
-    body = ("t0 = time.time(); time.sleep(0.4)\n"
-            "open(%r, 'a').write('%%f %%f\\n' %% (t0, time.time()))\n" % log)
-    checks = [check_script(tree, "n%d.py" % i, body) for i in range(3)]
-    for wide, yld in (("at the line", held), ("under the line", NR.Yield(read=lambda: under, cfg=cfg,
-                                                                           out=io.StringIO(), poll_s=0.05))):
-        if os.path.exists(log):
-            os.remove(log)
-        with mock.patch.object(NR, "_SHARED", [yld]), mock.patch.object(TS, "checks_n", return_value=3):
-            quiet(P._run_tree_checks, tree, {"checks": list(checks)}, nightly=True, max_workers=3)
-        spans = [tuple(map(float, ln.split())) for ln in open(log).read().split("\n") if ln.strip()]
-        most = max(sum(1 for a, b in spans if a <= s < b) for s, _e in spans) if spans else 0
-        if wide == "at the line":
-            ok(len(spans) == 3 and most == 1, "a nightly's door checks at the line run one at a time: %d ran, %d at "
-               "once" % (len(spans), most))
-        else:
-            ok(len(spans) == 3 and most >= 2, "a nightly's door checks under the line run beside each other: %d ran, "
-               "%d at once" % (len(spans), most))
+    origin, clone = tip_fixture()
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    land(clone, "bad", "a change that breaks the check")
+    calls = []
+    with mock.patch.object(TC, "rescue", side_effect=lambda top, root, t, item, pointer, first, say=print:
+                           calls.append((t, item, pointer, first))):
+        run_tip(clone, [])
+        ok(calls == [("check_a.py", TC.fix_item("check_a.py"), VP.sha(ROOT), True)],
+           "a new red that holds the pointer starts its rescue in the same pass, once as new: %s" % calls)
+        run_tip(clone, [])
+        ok(len(calls) == 2 and calls[1][3] is False, "a second reading still held rescues again, not as new: %s" % calls)
+        land(clone, "good", "the fix")
+        run_tip(clone, [])
+        ok(len(calls) == 2, "a green check that moved the pointer starts no rescue: %s" % calls)
 
 
 def main():
@@ -3972,19 +3549,17 @@ def main():
              t_door_runs_a_class_guard_first, t_door_never_defers_a_cheap_class_guard, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
-             t_nightly_fits_on_the_check_line,
-             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_a_check_that_could_not_look_is_unmeasured_at_the_door,
+             t_guard_requires_current_runner_and_successful_reading, t_tip_check_moves_the_pointer_on_green, t_a_check_that_could_not_look_is_unmeasured_at_the_door,
              t_tip_check_holds_the_pointer_on_a_check_that_could_not_look,
-             t_nightly_door_checks_results_row_reads_unmeasured_for_a_check_that_could_not_look, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_does_not_reopen_for_stale_tip, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
+             t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_does_not_reopen_for_stale_tip, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
-             t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_rescues_a_held_pointer_at_once,
-             t_tip_check_discards_a_fallback_without_held_reds,
+             t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_discards_a_fallback_without_held_reds,
              t_tip_check_holds_no_pointer_for_a_red_with_no_break, t_tip_check_confirms_every_red_of_a_pass,
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
-             t_tip_check_retries_failed_ticket_commands, t_tip_check_alone_uses_record_order, t_tip_check_reuses_revert_inputs_for_suspects, t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once, t_tip_check_refreshes_timing_after_append,
+             t_tip_check_retries_failed_ticket_commands, t_tip_check_alone_uses_record_order, t_tip_check_reuses_revert_inputs_for_suspects, t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_reads_timing_record_once, t_tip_check_refreshes_timing_after_append,
              t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_waits_for_code, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
@@ -3993,12 +3568,10 @@ def main():
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,
-             t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
-             t_nightly_does_not_start_a_test_the_hour_cannot_hold,
-             t_nightly_fits_one_hour, t_nightly_yields_to_the_machine_line, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
-             t_weekly_reds_route_to_build_cop,
-             t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,
-             t_pointer_pull_copies_the_project_pointer, t_maturation_page_shows_door_time]
+             t_runner_sync_reports_overlay_write_failure, t_record_skips_malformed_tip_line, t_pointer_pull_copies_the_project_pointer,
+                 t_one_setting_restores_today,
+                 t_record_counts_catches_not_noise,
+                 t_tip_check_rescues_a_held_pointer_at_once]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
     unknown = sorted(names - {t.__name__ for t in tests})
     if unknown:                         # a misspelt or absent case would otherwise run nothing and read OK

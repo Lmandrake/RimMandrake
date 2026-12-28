@@ -140,12 +140,12 @@ def test_inline():
     op = ops()
     alarm = _prompt(op, "alarm", "alarm")
     check("Do not open that file" in alarm and "## Alarm runs" in alarm and "## Run hygiene" in alarm
-          and "## The economy pass" not in alarm and "## The running check" not in alarm,
+          and "## Incident runs" not in alarm,
           "an alarm run gets its own sections inline and is told not to open the file")
     inc = _prompt(op, "run", "incident")
-    check("Do not open that file" in inc and "## The running check" in inc and "**Incident runs.**" in inc
-          and "## Alarm runs" not in inc and "## The economy pass" not in inc,
-          "an incident-only run gets the running check (step 0, Incident runs) inline, not the alarm or economy text")
+    check("Do not open that file" in inc and "## Incident runs" in inc
+          and "## Alarm runs" not in inc,
+          "an incident-only run gets Incident runs inline, not the alarm text")
     full = _prompt(op, "run", "run")
     check("Read %s and do what it says" % op["instructions"] in full and "## Run hygiene" not in full,
           "a full run is told to read the file, nothing inlined")

@@ -108,11 +108,6 @@ itself. Every live path of a mod (`range_live.py rehearse|visit|plant-fire`, the
 
 ### The gate
 
-- **the_offline_stage_check_holds_the_offline_card_and_the_live_gate** (`selftest_report_cards.py`): a complete Offline build card reads OPEN while the
-  check reads RED (or STALE or NOT RUN, which the gate's read does not give: it runs the check), and COULD NOT LOOK while
-  the check cannot be read; the live gate then refuses with the
-  check's command first in its path to pass. A fast add with a check that is not GREEN is refused. Danger: a game taken for
-  a scene that the offline check could have refused in seconds (LeaningScrub visit 1: 47 rehearsals).
 
 ## LeaningScrub visit 1, each fault in its SUMMARY, classed
 

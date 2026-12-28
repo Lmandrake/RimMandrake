@@ -33,13 +33,12 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         build_spans, copy_spans, errs = [], [], []
         mu = threading.Lock()
-        saved = {k: getattr(WB, k, None) for k in ("BUILD_ROOT", "LOCK_DIR", "needed_dirs", "win", "_ce_snapshot",
+        saved = {k: getattr(WB, k, None) for k in ("BUILD_ROOT", "LOCK_DIR", "needed_dirs", "win",
                                                    "rsync_stage", "source_sha", "run_dotnet", "built_outputs",
                                                    "_copy_back")}
         WB.BUILD_ROOT, WB.LOCK_DIR = os.path.join(td, "build"), os.path.join(td, "locks")
         WB.needed_dirs = lambda csproj, seen=None: {os.path.dirname(csproj)}
         WB.win = lambda p: p
-        WB._ce_snapshot = lambda scope=None: None
         WB.source_sha = lambda paths: ("0" * 40, False)
         WB.built_outputs = lambda tree, since: [os.path.join(tree, "Assemblies", "X.dll")]
         starts = {}
@@ -166,7 +165,6 @@ def main_clones_never_queue():
                 WB.BUILD_ROOT, WB.LOCK_DIR = os.path.join(td, "build"), os.path.join(td, "locks")
                 WB.needed_dirs = lambda csproj, seen=None: {os.path.dirname(csproj)}
                 WB.win = lambda p: p
-                WB._ce_snapshot = lambda scope=None: None
                 WB.source_sha = lambda paths: ("0" * 40, False)
                 WB.built_outputs = lambda tree, since: []
                 WB.run_dotnet = lambda csproj_win, cwd, config, extra: 0
@@ -227,7 +225,7 @@ def main_atmos_fresh_stage():
     kernel = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(kernel)
     with tempfile.TemporaryDirectory() as td:
-        names = ("BUILD_ROOT", "LOCK_DIR", "win", "_ce_snapshot", "run_dotnet", "built_outputs", "source_sha")
+        names = ("BUILD_ROOT", "LOCK_DIR", "win", "run_dotnet", "built_outputs", "source_sha")
         saved = {k: getattr(WB, k) for k in names}
         real_run = kernel.subprocess.run
 
@@ -238,7 +236,6 @@ def main_atmos_fresh_stage():
         WB.BUILD_ROOT, WB.LOCK_DIR = os.path.join(td, "build"), os.path.join(td, "locks")
         os.makedirs(WB.BUILD_ROOT)
         WB.win = lambda p: p
-        WB._ce_snapshot = lambda scope=None: None
         WB.run_dotnet = lambda csproj_win, cwd, config, extra: 0
         WB.built_outputs = lambda tree, since: []
         WB.source_sha = lambda paths: ("0" * 40, False)
@@ -283,13 +280,12 @@ def main_same_stage():
     """Two builds of one stage: rsync..build spans must not overlap."""
     with tempfile.TemporaryDirectory() as td:
         spans, mu = [], threading.Lock()
-        saved = {k: getattr(WB, k, None) for k in ("BUILD_ROOT", "LOCK_DIR", "needed_dirs", "win", "_ce_snapshot",
+        saved = {k: getattr(WB, k, None) for k in ("BUILD_ROOT", "LOCK_DIR", "needed_dirs", "win",
                                                    "rsync_stage", "source_sha", "run_dotnet", "built_outputs",
                                                    "_copy_back")}
         WB.BUILD_ROOT, WB.LOCK_DIR = os.path.join(td, "build"), os.path.join(td, "locks")
         WB.needed_dirs = lambda csproj, seen=None: {os.path.dirname(csproj)}
         WB.win = lambda p: p
-        WB._ce_snapshot = lambda scope=None: None
         WB.source_sha = lambda paths: ("0" * 40, False)
         WB.built_outputs = lambda tree, since: []
         WB._copy_back = lambda outs, stage, record, staged_in=None: None
@@ -362,15 +358,13 @@ def main_inplace():
     and Assemblies/ in that tree; they must not overlap."""
     with tempfile.TemporaryDirectory() as td:
         spans, mu = [], threading.Lock()
-        saved = {k: getattr(WB, k, None) for k in ("LOCK_DIR", "on_windows_drive", "find_csproj", "win", "_ce_snapshot",
-                                                   "run_dotnet", "pulse_report", "evidence_report")}
+        saved = {k: getattr(WB, k, None) for k in ("LOCK_DIR", "on_windows_drive", "find_csproj", "win",
+                                                   "run_dotnet", "pulse_report")}
         WB.LOCK_DIR = os.path.join(td, "locks")
         WB.on_windows_drive = lambda p: True
         WB.find_csproj = lambda t: os.path.join(WB.ROOT, "src", "RimMandrake", t, "Source", "%s.csproj" % t)
         WB.win = lambda p: p
-        WB._ce_snapshot = lambda scope=None: None
         WB.pulse_report = lambda *a, **k: None
-        WB.evidence_report = lambda *a, **k: None
 
         def dotnet(csproj_win, cwd, config, extra):
             t0 = time.time()

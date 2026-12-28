@@ -33,21 +33,13 @@ def edge(port,method,argument=''):
 
 
 def loaded_identity(port,manifest,frame):
-    """Use the judge's existing deployed/loaded comparison over this transport."""
-    import sys
-    root=Path(__file__).resolve().parents[3]
-    for directory in (root/'src/RimMandrake/rimflow',root/'src/RimMandrake/Utils'):
-        if str(directory) not in sys.path:sys.path.insert(0,str(directory))
-    import judge_beside as J
+    """The loaded mod assembly and mod list, from the running game over this transport."""
     require(manifest.get('published_sha') and manifest.get('game'),'published commit and named game absent')
     receipt=checked(port,'jawa/running_mods',assembly='RimMandrake.LeaningScrub',details=True,loadedOf='ours')
     assembly=receipt.get('assembly') or {};matches=assembly.get('matches') or []
     require(assembly.get('matchCount')==1 and len(matches)==1 and matches[0].get('mvid')==frame.get('assembly_mvid'),'native observer does not match the unique loaded mod assembly')
-    class SharedBridge:
-        def call(self,tool,args):return port.call(tool,**args)
-    evidence=J.LiveEvidence(str(root),'LeaningScrub',manifest['game'],{},None,SharedBridge(),manifest['published_sha'])
-    try:build,fingerprint=evidence.identity()
-    except (J.CouldNotLook,J.Refused) as error:raise Unmeasured('loaded identity refused: '+str(error))
+    build=matches[0]['mvid'];require(receipt.get('packageIds'),'loaded mod list absent')
+    fingerprint=hashlib.sha256(json.dumps(receipt['packageIds']).encode()).hexdigest()
     return dict(build=build,mod_list_hash=fingerprint,receipt=receipt,published_sha=manifest['published_sha'],game=manifest['game'])
 
 
@@ -719,8 +711,7 @@ class Producer:
             bad=collection_offences(kind,rows);failed=any('UNMEASURED' not in error and not error.startswith('unreadable:') for error in bad)
             return dict(kind=kind,scene=CHECK.SCENES[kind],identity=identity,identity_after=identity_after,materials=materials,observations=rows,raw=raw,missing=missing,
                 checks=bad,outcome='FAIL' if failed else 'UNMEASURED',worst=len(bad),limit=0,cases=len(rows),
-                why='; '.join(bad) if failed else 'fresh sealed live look required; original temporal captures are retained',
-                commands=judge_commands(kind,self.m.get('published_sha'),self.m.get('game')))
+                why='; '.join(bad) if failed else 'fresh sealed live look required; original temporal captures are retained')
         finally:self.restore_settings()
 
     def restore_settings(self):
@@ -729,12 +720,6 @@ class Producer:
             actual=checked(self,'jawa/mod_settings_field',typeName=typename,action='get',field=field).get('value')
             require(setting_true(actual)==setting_true(value) if str(value).lower() in ('true','false') else same_setting(actual,value),'prior actual setting did not restore: '+field)
         self.touched.clear()
-
-
-def judge_commands(kind,sha=None,game=None):
-    scene=CHECK.SCENES[kind];sha=sha or '<published-sha>';game=game or '<held-game>'
-    return [f'python3 src/RimMandrake/rimflow/judge_beside.py capture LeaningScrub --sha {sha} --scene {scene} --state {state} --game {game}' for state in STATES]+[
-        f'python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha {sha} --scene {scene} --game {game}'+' --restage "<the command that staged this scene>"']
 
 
 def write_record(directory,result):
@@ -750,7 +735,7 @@ def seal_collection(collection,look_id):
     import sys
     root=Path(__file__).resolve().parents[3]
     if str(root/'src/RimMandrake/rimflow') not in sys.path:sys.path.insert(0,str(root/'src/RimMandrake/rimflow'))
-    import judge_beside as J
+    import sealed_looks as J
     path=Path(collection).resolve();result=json.loads(path.read_text());kind=result['kind'];identity=result['identity']
     require(kind in CHECK.ARMS and not result['missing'] and not CHECK.offences(kind,result['observations']),'incomplete or failing native collection cannot be sealed')
     matches=[row for row in J.read_sealed_verdicts(str(root),'LeaningScrub') if J.valid_seal(row) and row.get('look_id')==look_id and row.get('kind')=='live_game' and row.get('scene')==CHECK.SCENES[kind] and J.picture_look_valid(row,identity['build'],identity['mod_list_hash'])]

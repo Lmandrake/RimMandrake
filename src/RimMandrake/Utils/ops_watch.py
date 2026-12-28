@@ -14,27 +14,20 @@ rimflow/dispatcher_schedule.json "measure":
                          and the points of burn the week ahead finds no account for before the first refill
                          (fleet_unserved_pts, fleet_unserved_reading)
              codex       sim/csuite_codex_limits.readings(): the weekly window's used %, reset, runway
-             steve       testq steward.json / steward_watch.json / done/*.json: state, fault, heartbeat, INVALID streak;
-                         idle_with_takeable_min (the lane idle or on filler while in-game visit checks the lane can
-                         take wait: the dispatch reading's ingame_testq `scripts` + running/ + pending/); a filing pass also runs testq/brake_release.py, which ACTS: one canary job on a known-cause brake
-             testing     testq done jobs (Steve lane, per job) + testing_metrics history (archmagi, per day):
-                         busy hours on runs that caught nothing (no FAIL, no finding, no close within 24 h)
+             steve       Guardian: its Claude seats, who holds and waits for its games, their memory, its work disk
+             testing     how long the runner clones have run older code than origin/main holds
              disk        free GB on / (WSL ext4), C:, D:; D: used GB (agent storage growth); scratch under the reaper
                          (the last line of rm-scratch-reap's runs.jsonl, written hourly: no 160 s dry run here)
                          clones outside the pool cap (scratch_outside: the reaper's sanity record, read only)
-                         machine load: each machine's 1/5/15 minute load averages (here, and each list_dispatch.json
-                         host over ssh) against its line (rimflow/machine_line.py), and how many stay over it
+                         machine load: each machine's 1/5/15 minute load averages (here, and each host of
+                         run_host.HOSTS over ssh) against its line (rimflow/machine_line.py), and how many stay over it
              timers      systemctl --user: failed units, timers overdue
-             flow        the rimflow ledger (the dispatch clone's local origin/main): untriaged findings,
+             flow        the rimflow ledger (the dispatch clone's local origin/main):
                          closes and verify passes in 24 h, lapsed leases
-             process     process-commit share (git log, the resp_register PROC regex) over 24 h and 7 d
              tps         tps_record.py --json: tick ratio, stalls, coverage
              production  every stream measure (rm-streams-collect's series.jsonl, reused, not recomputed)
-             v3          the section 6 success metrics no instrument measures yet, UNMEASURED with the reason
              seats       idle_with_work_min: how long a seat has sat idle through rings it did not answer with work, from
                          the Dispatcher's journal.jsonl and state.json (OP2); blind when either is missing or frozen
-             roles       RO1, report-only: roles.<role>.acted_share, runs, silent_days, weeks_under, from the ledger
-                         (role_use.py); class under rings nothing and lint refuses anything that would
    STORE   JSONL, one file per family: $RM_OPS_WATCH_DIR/series/<family>.jsonl (default
            D:\\ClaudeWork\\rimmandrake\\ops_watch), appended each pass and trimmed to series_days + 1 about once a
            day (trim_series). Every point is {v, m: MEASURED|ESTIMATE|UNMEASURED, why?, unit?}.
@@ -49,7 +42,7 @@ rimflow/dispatcher_schedule.json "measure":
            ({"factor": 2} doubling, {"add": 50}), measured from the worst value told (ALARM_REPEAT_FIX_BREAK_ON_WORSE).
    ALARM   a target with alarm true files ONE rimflow item when its condition is NEW (alarms.json dedupes; it re-arms
            only after the condition clears; a failed filing stays PENDING and is retried next pass). Filed as RUNNER
-           from the dispatch clone (its testq/ingest.py) under QHOME/ingest.lock. Only with --file-alarms.
+           from the dispatch clone (its ledger_publish.py) under QHOME/ingest.lock. Only with --file-alarms.
    HAND    status.json (every current point: slot_allocator.py reads it), digest.json and digest.md: per KPI the
    OVER    current value, its mark, the change over 24 h and 7 d, and its open flags; one cheap read for Operations.
            digest_blind.md: an ALLOW-LIST (BLIND_KEYS: machine health, disk, stalls, flow, production output
@@ -63,9 +56,7 @@ rimflow/dispatcher_schedule.json "measure":
     python3 src/RimMandrake/Utils/ops_watch.py backfill               seed production from rm-streams-collect' history
 """
 import argparse
-import calendar
 import fnmatch
-import glob
 import importlib.util
 import inspect
 import contextlib
@@ -75,7 +66,6 @@ import os
 
 os.environ.setdefault("RIMFLOW_MACHINE_MINT", "1")  # machine minter: fixed alarm prefixes, see rimflow/model.py mint_problems
 import re
-import shlex
 import shutil
 import signal
 import statistics
@@ -103,8 +93,8 @@ HOUR = 3600.0
 DAY = 24 * HOUR
 # the readings taken out on purpose: their old keys never read as silent and their alarms leave
 REMOVED_FAMILIES, REMOVED_KEYS, removed_key = RR.FAMILIES, RR.KEYS, RR.removed
-FAMILIES = ("accounts", "codex", "steve", "testing", "disk", "timers", "flow", "process", "tps", "production", "v3",
-            "evidence", "companion", "seats", "roles", "queues", "wrapup", "maturation", "pager")
+FAMILIES = ("accounts", "codex", "steve", "testing", "disk", "timers", "flow", "tps", "production",
+            "companion", "seats", "queues", "wrapup", "maturation", "pager")
 
 
 LIVE_OPS_DIR = "/mnt/d/ClaudeWork/rimmandrake/ops_watch"
@@ -138,10 +128,6 @@ def qhome() -> Path:
     return Path(os.environ.get("TESTQ_QUEUE", "/mnt/d/ClaudeWork/rimmandrake/testq"))
 
 
-def data_clone() -> Path:
-    return Path(os.environ.get("RM_STREAMS_BENCH", "/home/mandrake/rm/bench"))
-
-
 def nonfinite_at(x, at="rules"):
     """-> the path of the first nonfinite number in a parsed JSON value, or None."""
     if isinstance(x, dict):
@@ -151,10 +137,9 @@ def nonfinite_at(x, at="rules"):
     return at if isinstance(x, float) and not finite(x) else None
 
 
-CLASSES = ("idle", "sane", "under", "distressed", "emergency")     # OP1's vocabulary; a metric fills the ones it can act on
+CLASSES = ("idle", "sane", "distressed", "emergency")     # OP1's vocabulary; a metric fills the ones it can act on
 ALARMED = ("distressed", "emergency")
 SEVERITY = ("idle", "sane", "distressed", "emergency")      # the ranges classes, least to worst
-REPORT_ONLY = "roles."      # RO1: these metrics are read, never rung: only they may read under, and none may alarm
 
 
 def ranges_of(rules) -> dict:
@@ -184,10 +169,6 @@ def metric_problem(key, m, metrics):
     odd = sorted(set(cl) - set(CLASSES))
     if odd:
         return "%s fills unknown classes %s" % (key, odd)
-    if key.startswith(REPORT_ONLY) and any(c in cl for c in ALARMED):
-        return "%s is report-only (RO1) and may not fill distressed or emergency" % key
-    if "under" in cl and not key.startswith(REPORT_ONLY):
-        return "%s: under is the report-only class of %s*: this reading would ring nobody" % (key, REPORT_ONLY)
     if any(c in cl for c in ALARMED) and (not is_limit(m.get("ack_within_min")) or m["ack_within_min"] <= 0):
         return "%s can read distressed or emergency and has no ack_within_min" % key
     specs = list(cl.values())
@@ -224,11 +205,6 @@ def ranges_problems(rules):
     if not isinstance(r, dict):
         return ["no ranges block"]
     ms = ranges_of(rules)
-    ro = [k for k in ms if k.startswith(REPORT_ONLY)] + [REPORT_ONLY + "x.y"]   # every real report-only key, and one unborn
-    gating = sorted(str(t.get("key")) for t in rules.get("targets") or [] if isinstance(t, dict)
-                    and (str(t.get("key")).startswith(REPORT_ONLY) or any(fnmatch.fnmatchcase(k, str(t.get("key"))) for k in ro)))
-    if gating:
-        return ["a target on a report-only metric (RO1): %s" % ", ".join(gating)]
     return [p for p in (metric_problem(k, ms[k], ms) for k in sorted(ms)) if p] or ([] if ms else ["the ranges block is empty"])
 
 
@@ -937,239 +913,6 @@ def c_codex(now, rules, ctx):
     return out
 
 
-def done_jobs(since, bad=None, now=None):
-    """testq done records finished at or after `since` (epoch), oldest first, read by file mtime first. A record in the
-    window that cannot be read is appended to `bad` (when given), so a caller never mistakes the readable subset for all.
-    Given `now`, a record dated in the future is such a record: sorted last, it would pass as the newest result.
-    A record's mtime is never before its `finished` time, so one seen older than since - DAY is only older at any later
-    pass: its name and mtime are kept in done_old_cache.json and it is not statted again (1,966 files, 3 s of drvfs a
-    pass). A call for a wider window than a kept mtime was seen older than (since 0) stats it again. A record rewritten
-    in place under a kept name with a later `finished` is not seen (nothing writes one: ingest keeps `finished`)."""
-    out = []
-    edge = since - DAY
-    cpath = ops_dir() / "done_old_cache.json"
-    old = {n: m for n, m in _load_json_dict(cpath).items() if is_num(m)}
-    files = glob.glob(str(qhome() / "done" / "*.json"))
-    kept = {}
-    for f in files:
-        name = os.path.basename(f)
-        if name in old and old[name] < edge:
-            continue
-        try:
-            mt = os.path.getmtime(f)
-            if mt < edge:
-                kept[name] = mt
-                continue
-        except OSError:
-            if bad is not None:
-                bad.append(os.path.basename(f))     # cannot tell its age: count it as unseen, not as absent
-            continue
-        d = read_json(f)
-        whole = isinstance(d, dict) and isinstance(d.get("result") or {}, dict) and isinstance(d.get("job") or {}, dict)
-        fin = epoch(d.get("finished") or (d.get("result") or {}).get("finished")) if whole else None
-        if fin is None:
-            if bad is not None:
-                try:
-                    if os.path.getmtime(f) >= since:
-                        bad.append(os.path.basename(f))
-                except OSError:
-                    pass
-            continue
-        if now is not None and fin > now + 300:
-            if bad is not None:
-                bad.append(os.path.basename(f))
-            continue
-        if fin >= since:
-            out.append((fin, d))
-    listed = {os.path.basename(f) for f in files}
-    now_kept = {n: m for n, m in old.items() if n in listed}
-    now_kept.update(kept)
-    if now_kept != old:
-        _save_json(cpath, now_kept)
-    out.sort(key=lambda x: x[0])
-    return out
-
-
-OUTCOMES = ("DONE", "INVALID", "INTERRUPTED", "REFUSED")     # testq/schema.py's OUTCOMES; the selftest holds them equal
-
-
-def outcome_of(d):
-    """A done record's outcome, or None: one outside the schema's words is no outcome, never a known non-INVALID result."""
-    oc = (d.get("result") or {}).get("outcome")
-    return oc if isinstance(oc, str) and oc in OUTCOMES else None
-
-
-def incident_unowned(inc):
-    """True when this steward incident owns nobody: no item was filed, the item closed, or a readable ledger never heard
-    of it. An unreadable ledger is False: c_flow says that aloud."""
-    item = inc.get("item") if isinstance(inc, dict) else None
-    if not item:
-        return True
-    try:
-        import ops_ledger as pc
-        it = pc._model().replay(pc.read_ledger(origin=rerun_root())).items.get(item)
-    except Exception:  # noqa: BLE001
-        return False
-    return it is None or not it.open
-
-
-def ladder_blind(inc):
-    """True when a steward incident's ladder cannot run because the ledger is unreadable (testq/steward.py LEDGER_ERR,
-    a torn shard after an unclean stop: OPS_STEVE_UNSTICK_VHRP) and it holds no item: nobody is escalating."""
-    return isinstance(inc, dict) and not inc.get("item") and \
-        str(inc.get("error") or "").startswith("ledger unreadable: ")
-
-
-INVALID_SHARE_MIN_JOBS = 8     # fewer finished jobs in 24 h make a share an ESTIMATE: one death would read 50 %
-
-
-def invalid_class_mod():
-    """testq/invalid_class.py, loaded by path: putting testq/ on sys.path would shadow modules named like its own."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("testq_invalid_class", str(HERE / "testq" / "invalid_class.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def invalid_share(d24):
-    """RIMMANDRAKE_STOP_STEVEDESKTOP_INVALID_RUNS_REPEATING_UNFIXED: the share of the last 24 h of Steve-lane jobs that
-    died INVALID, split by whose fault (invalid_class: TEST, DELIVERY, GAME, UNKNOWN). Owner 2026-11-14: "So much
-    waste. And it just keeps happening." The streak alarm saw none of it: deaths came between passes."""
-    try:
-        IC = invalid_class_mod()
-    except Exception as e:  # noqa: BLE001 - an instrument that errors says so, never 0
-        return U("testq/invalid_class.py would not load: %s" % e)
-    s = IC.share(d24)
-    if not s["jobs"]:
-        # an idle lane is not a blind instrument: steve.jobs_24h (MEASURED 0) carries the reading, and an idle lane
-        # that should work rings steve.idle_with_takeable_min (incident ops_watch-20261204122255: 75 h of "silent")
-        return dict(U("no Steve-lane job finished in 24 h"), judged_by="steve.jobs_24h")
-    x = dict(jobs=s["jobs"], invalid=s["invalid"], **{k.lower(): v for k, v in sorted(s["by_class"].items())})
-    if s["jobs"] < INVALID_SHARE_MIN_JOBS:
-        return dict(E(s["share"], "only %d job(s) in 24 h (< %d): too few for a share"
-                      % (s["jobs"], INVALID_SHARE_MIN_JOBS), "share of jobs INVALID, 24 h", **x),
-                    judged_by="steve.jobs_24h")
-    return M(s["share"], "share of jobs INVALID, 24 h", **x)
-
-
-def c_steve(now, rules, ctx):
-    out = {}
-    sj = read_json(qhome() / "steward.json")
-    if not isinstance(sj, dict) or epoch(sj.get("epoch")) is None or "state" not in sj \
-            or not isinstance(sj.get("fault"), bool) or epoch(sj["epoch"]) > now + 300:
-        # a record with no state or fault, or from the future, says nothing about a stall: unknown, never a healthy 0
-        out["steve.state"] = U("steward.json missing or unreadable under %s" % qhome())
-        for k in ("heartbeat_age_min", "fault_min", "unowned_stall_min"):
-            out["steve." + k] = U("steward.json missing or unreadable")
-    else:
-        hb = (now - epoch(sj["epoch"])) / 60.0
-        wj = read_json(qhome() / "steward_watch.json")
-        wj = wj if isinstance(wj, dict) else {}
-        we = epoch(wj.get("epoch"))
-        wage = (now - we) / 60.0 if we is not None and we <= now + 300 else None     # from the future: no reading
-        st = sj.get("state")
-        if hb > 30:
-            out["steve.state"] = E(st, "steward.json is %.0f min old: its last word, not now" % hb, "steward state",
-                                   reason=str(sj.get("reason") or ""), since=sj.get("since"))
-        else:
-            out["steve.state"] = M(st, "steward state", reason=str(sj.get("reason") or ""), since=sj.get("since"))
-        out["steve.heartbeat_age_min"] = M(round(hb, 1), "min since steward.json")
-        out["steve.watch_age_min"] = M(round(wage, 1), "min since steward_watch.json") if wage is not None else \
-            U("steward_watch.json has no epoch")
-        since = epoch(sj.get("since"))
-        if hb > 30:
-            fault_min = None    # a stale steward's fault flag is its last word, not now: unknown, never 0
-            out["steve.fault_min"] = U("steward.json is %.0f min old: whether it is in a fault now is unknown" % hb)
-        elif sj.get("fault") and (since is None or since > now + 300):
-            fault_min = None
-            out["steve.fault_min"] = U("steward reports a fault with no readable `since`: duration unknown")
-        else:
-            fault_min = round((now - since) / 60.0, 1) if sj.get("fault") else 0.0
-            out["steve.fault_min"] = M(fault_min, "min in a fault state")
-        nobody = []
-        # a set `incident` is ownership whatever became of its item: the steward's ladder (testq/steward.py) keeps
-        # escalating it until RUNNING, so a closed item is re-raised, not abandoned
-        if fault_min and fault_min > 0 and not sj.get("incident"):
-            nobody.append(("fault %s for %.0f min with no steward incident" % (st, fault_min), fault_min))
-        elif fault_min and fault_min > 0 and ladder_blind(sj.get("incident")):
-            nobody.append(("fault %s for %.0f min, the steward's ladder blind: %s" % (
-                st, fault_min, str(sj["incident"]["error"])), fault_min))
-        # both silent, nothing is left to re-raise: here an unfiled, unknown or closed item owns nothing
-        if hb > 30 and (wage is None or wage > 30) and (not wj.get("incident") or incident_unowned(wj["incident"])):
-            nobody.append(("steward silent %.0f min and its watcher silent %s" % (
-                hb, "(never ran)" if wage is None else "%.0f min" % wage), hb))
-        elif hb > 30 and ladder_blind(wj.get("incident")):     # the watcher runs but cannot escalate
-            nobody.append(("steward silent %.0f min and its watcher's ladder blind: %s" % (
-                hb, str(wj["incident"]["error"])), hb))
-        if fault_min is None and not nobody:
-            out["steve.unowned_stall_min"] = U("steward state stale or a fault of unknown duration: whether a stall is "
-                                               "owned is unknown")
-        elif nobody:
-            why, v = max(nobody, key=lambda x: x[1])
-            out["steve.unowned_stall_min"] = M(round(v, 1), "min stalled with nobody escalating", why=why)
-        else:
-            out["steve.unowned_stall_min"] = M(0.0, "min stalled with nobody escalating",
-                                               why="the steward owns any stall" if fault_min else "no stall")
-    bad = []
-    jobs = done_jobs(now - 7 * DAY, bad, now)
-    # a record with no outcome cannot say INVALID or not: unseen, like an unreadable one
-    bad += [str((d.get("job") or {}).get("id") or "?") + " (no outcome)" for _, d in jobs
-            if not outcome_of(d)]
-    ctx["steve_jobs_bad"] = bad
-    if not jobs:
-        why = "no testq done record in 7 d under %s" % (qhome() / "done") + (
-            " (%d unreadable)" % len(bad) if bad else "")
-        for k in ("invalid_streak", "jobs_24h", "invalid_24h", "last_done_age_min"):
-            out["steve." + k] = U(why)
-        return out
-    def run_of_invalid(js):
-        """-> (length of the newest run, its oldest finish time, did a record with no outcome stop it)"""
-        n, start = 0, None
-        for fin, d in reversed(js):
-            oc = outcome_of(d)
-            if oc != "INVALID":
-                if not oc and str((d.get("job") or {}).get("id") or "?") + " (no outcome)" not in bad:
-                    bad.append(str((d.get("job") or {}).get("id") or "?") + " (no outcome)")   # the run's end is unknown
-                return n, start, not oc
-            n, start = n + 1, fin
-        return n, start, False
-    streak, run_start, stop_unknown = run_of_invalid(jobs)
-    if streak == len(jobs):
-        # every job in the week was INVALID: the run may start before the window, so read the whole done history
-        older_bad = []
-        streak, run_start, stop_unknown = run_of_invalid(done_jobs(0, older_bad, now))
-        bad += [b for b in older_bad if b not in bad]
-    last = jobs[-1]
-    out["steve.invalid_streak"] = M(streak, "INVALID results in a row", last_job=(last[1].get("job") or {}).get("id"),
-                                    last_cause=(last[1].get("result") or {}).get("cause"))
-    d24 = [d for f, d in jobs if f >= now - DAY]
-    out["steve.jobs_24h"] = M(len(d24), "jobs finished, 24 h")
-    out["steve.invalid_24h"] = M(sum(1 for d in d24 if (d.get("result") or {}).get("outcome") == "INVALID"),
-                                 "INVALID jobs, 24 h")
-    out["steve.last_done_age_min"] = M(round((now - last[0]) / 60.0, 1), "min since the last job finished")
-    out["steve.invalid_share_24h"] = invalid_share(d24)
-    def may_be_in_run(b):
-        """Could unseen record `b` sit inside the run? Only a record no older than the run can break it; an older
-        bad record leaves a run of readable INVALIDs certain, and must not turn the alarm off (it needs MEASURED)."""
-        if b.endswith(" (no outcome)"):
-            return False            # placed by its finish time: it stopped the run (stop_unknown) or is older
-        try:
-            return run_start is None or os.path.getmtime(qhome() / "done" / b) >= run_start
-        except OSError:
-            return True
-    streak_sure = not stop_unknown and not any(may_be_in_run(b) for b in bad)
-    if bad:
-        for k in ("invalid_streak", "jobs_24h", "invalid_24h", "last_done_age_min"):
-            if k == "invalid_streak" and streak_sure:
-                continue
-            p = out["steve." + k]
-            out["steve." + k] = E(p["v"], "%d done record(s) in the window unreadable (%s): counted over the readable "
-                                  "rest" % (len(bad), ", ".join(bad[:3])), p.get("unit"), **(p.get("x") or {}))
-    ctx["steve_jobs"] = jobs
-    return out
-
-
 # STEVE_SEATS_FIX_DIE_ON_REBOOT: are SteveDesktop's two Claude seats up AND connected? Each lives in a tmux session
 # (accounts/stevedesktop_fleet.ps1 in claude-remote-control), so its screen is readable over ssh. A live process is
 # not the test: on 2026-10-31 the Server sat alive at a trust prompt, never connected.
@@ -1308,160 +1051,6 @@ def c_steve_seats(now, rules, ctx, probed=None):
     said = "unreachable" if not reach else ", ".join(missing) + " absent"
     return {"steve.seats_absent_min": M(round((now - since) / 60.0, 1), "min a Steve seat has been absent", said=said,
                                         uptime_min=round(up / 60.0, 1) if reach else None)}
-
-
-STEVE_TAKEABLE_KEY = "steve.idle_with_takeable_min"
-FILLER_BY = "BENCH.filler"      # testq/archmagi_switch.py FILLER: the requester of a filler job
-
-
-def c_steve_takeable(now, rules, ctx):
-    """steve.idle_with_takeable_min (RIMMANDRAKE_WATCH_STEVE_LANE_IDLE_WHILE_VISIT_CHECKS_WAIT; page
-    design/specs/2026-11-22-steve-idle-takeable/boundary.md): minutes the SteveDesktop lane has sat idle, braked or on
-    filler while an in-game visit's check that the lane can take waits for it. Measured 2026-11-22: 5.5 h (21:14Z-02:45Z)
-    with 28 Pyrelands and 6 FlowWorks checks waiting, no reading fired. The lane can take a check the reading names in
-    `scripts` (it runs by its own script on its tier, so its row counts in the visit); a check whose testq block names
-    only modcheck chains is the visit driver's (`bridge_checks`; design/RimMandrake/could_not_look_census_2026-12-13.md)
-    and waits for no lane. A check is drained by a DONE job of the mod since the opening whose selector `checks` names
-    it. Four answers: 0 `busy` (a commissioned job, or any job whose selector `checks` names a waiting check, runs or is
-    ready); 0 `quiet` (nothing takeable waits); the minutes `waiting` since the later of the visit's opening and the last
-    finish of a commissioned or takeable job; UNMEASURED when the dispatch reading (maturation_dispatch ingame_testq),
-    the owner's hold or the queue could not be read."""
-    unit = "min idle with takeable checks waiting"
-    rf = str(HERE.parent / "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    import maturation_dispatch as MD
-    p = os.path.join(MD.sdir(), "reading.json")
-    rd = read_json(p)
-    if not isinstance(rd, dict):
-        return {STEVE_TAKEABLE_KEY: U("the dispatch reading %s missing or unreadable" % p, unit)}
-    at = epoch(rd.get("at"))
-    if at is None or now - at > MATURATION_READING_MAX_AGE_S or at > now + 300:
-        return {STEVE_TAKEABLE_KEY: U("the dispatch reading %s is %s old (the step is not ticking)" % (
-            p, "of unknown age" if at is None else "%d min" % ((now - at) / 60)), unit)}
-    blk = rd.get("ingame_testq")
-    if not isinstance(blk, dict):
-        return {STEVE_TAKEABLE_KEY: U("no ingame_testq block in %s (%s)" % (
-            p, rd.get("ingame_testq_error") or "the dispatch tick did not write it"), unit)}
-    # every mod the stage records put at in_game must be in the block: one missing is not read, never "nothing waits"
-    unread = []
-    for sr in sorted(glob.glob(str(data_clone() / "design" / "concepts" / "*" / "version" / "stage_record.json"))):
-        mod = Path(sr).parent.parent.name
-        rec = read_json(sr)
-        if not isinstance(rec, dict):
-            unread.append("%s (stage record unreadable)" % mod)
-        elif rec.get("stage") == "in_game" and mod not in blk:
-            unread.append("%s (at in_game, not in the dispatch reading)" % mod)
-    waiting, opened, counts = {}, {}, {}
-    for mod, e in sorted(blk.items()):
-        if not isinstance(e, dict) or e.get("error") or e.get("hold_unreadable"):
-            unread.append("%s (%s)" % (mod, (e or {}).get("error") if isinstance(e, dict) and e.get("error")
-                                       else "the owner's hold unreadable"))
-            continue
-        if e.get("held") or e.get("blocked") or e.get("owed") in ("exit met", "exit not met"):
-            continue        # his hold, a blocked visit, a visit whose exit is written: nothing to take
-        ch = {k for k in (e.get("scripts") or {}) if isinstance(k, str)} if isinstance(e.get("scripts"), dict) else set()
-        if not ch:
-            continue
-        t0 = epoch(e.get("opened"))
-        if t0 is None:
-            unread.append("%s (visit opening %r unreadable)" % (mod, e.get("opened")))
-            continue
-        waiting[mod], opened[mod] = ch, t0
-    # the queue: what runs on the lane and what waits ready for it
-    jobs = []
-    for state in ("running", "pending"):
-        d = qhome() / state
-        try:
-            names = sorted(n for n in os.listdir(d) if n.endswith(".json"))
-        except OSError as e:
-            return {STEVE_TAKEABLE_KEY: U("testq %s unreadable: %s" % (d, e), unit)}
-        for n in names:
-            r = read_json(d / n)
-            j = (r.get("job") if state == "running" else r) if isinstance(r, dict) else None
-            if not isinstance(j, dict):
-                if state == "running":      # an unreadable running job could be the lane's work: cannot say idle
-                    return {STEVE_TAKEABLE_KEY: U("testq running record %s unreadable" % n, unit)}
-                continue
-            host = (r.get("host") if state == "running" else j.get("host")) or "stevedesktop"   # testq.host_of
-            jobs.append((state, host, j))
-
-    def checks(j):
-        s = j.get("selector") if isinstance(j.get("selector"), dict) else {}
-        return {c for c in s.get("checks") or [] if isinstance(c, str)}
-
-    def on_waiting(j, w):
-        return w.get(j.get("mod"), set()) & checks(j)
-
-    def ready(j):           # testq.ready: no owner gate, its not_before passed, on the Steve lane
-        nb = epoch(j.get("not_before")) if j.get("not_before") else None
-        return not j.get("owner_gate") and (nb is None or nb <= now) and j.get("lane") in ("stevedesktop", "any")
-
-    # a check whose job waits on the owner's gate is his, not the lane's: it does not wait for the lane
-    for state, host, j in jobs:
-        if state == "pending" and j.get("owner_gate") and j.get("mod") in waiting:
-            waiting[j["mod"]] -= checks(j)
-    # The done history scan uses glob, which treats an unreadable directory as empty.
-    done_dir = qhome() / "done"
-    try:
-        with os.scandir(done_dir):
-            pass
-    except OSError as e:
-        return {STEVE_TAKEABLE_KEY: U("testq %s unreadable: %s" % (done_dir, e), unit)}
-    # a check is drained when a DONE job of the mod since the visit opened named it
-    bad = list(ctx.get("steve_jobs_bad") or [])
-    since = min(opened.values()) if opened else now - 7 * DAY
-    done = ctx.get("steve_jobs") if since >= now - 7 * DAY and ctx.get("steve_jobs") is not None else None
-    if done is None:
-        done = done_jobs(min(since, now - 7 * DAY), bad, now)
-    ran = {}
-    for fin, d in done:
-        j = d.get("job") or {}
-        if outcome_of(d) == "DONE" and j.get("mod") in opened and fin >= opened[j["mod"]]:
-            ran.setdefault(j["mod"], set()).update(checks(j))
-    for mod in list(waiting):
-        waiting[mod] -= ran.get(mod, set())
-        if not waiting[mod]:
-            del waiting[mod]
-    counts = {m: len(v) for m, v in waiting.items()}
-    sj = read_json(qhome() / "steward.json")
-    sj = sj if isinstance(sj, dict) else {}
-    steward = "%s%s" % (sj.get("state") or "unread", " (%s)" % sj["reason"] if sj.get("reason") else "")
-    # any of the lane's games (testq.STEVE_HOSTS): a visit job running on any of them is the lane's work
-    lane_hosts = game_names.keys_on("stevedesktop")
-    work = [(state, j) for state, host, j in jobs if host in lane_hosts and (state == "running" or ready(j))
-            and (j.get("requested_by") != FILLER_BY or on_waiting(j, waiting))]
-    if work:
-        state, j = work[0]
-        return {STEVE_TAKEABLE_KEY: M(0, unit, state="busy", job=j.get("id"), by=j.get("requested_by"),
-                                      job_mod=j.get("mod"), job_state=state, waiting=counts)}
-    if str(sj.get("state")).upper() == "PAUSED":     # the owner paused the lane on purpose: idle is ordered, nothing is takeable
-        return {STEVE_TAKEABLE_KEY: M(0, unit, state="quiet", steward=steward)}
-    if not waiting:
-        if unread:
-            return {STEVE_TAKEABLE_KEY: U("nothing known waits, but not read: %s" % "; ".join(unread[:4]), unit)}
-        return {STEVE_TAKEABLE_KEY: M(0, unit, state="quiet", steward=steward)}
-    # the clock: the later of the earliest waiting visit's opening and the last finish of a lane job that was work
-    start = min(opened[m] for m in waiting)
-    for fin, d in done:
-        j = d.get("job") or {}
-        h = d.get("host") or j.get("host") or "stevedesktop"
-        if h in lane_hosts and fin > start and (j.get("requested_by") != FILLER_BY or on_waiting(j, waiting)):
-            start = fin
-    v = round(max(0.0, now - start) / 60.0, 1)
-    run = [j for state, host, j in jobs if state == "running" and host in lane_hosts]
-    said = "Guardian %s for %.0f min, %s; %s lane checks waiting (%s)" % (
-        "on filler %s (%s)" % (run[0].get("id"), run[0].get("mod")) if run else "idle", v, steward,
-        sum(counts.values()), ", ".join("%s %d" % (m, n) for m, n in sorted(counts.items())))
-    x = dict(state="waiting", waiting=counts, steward=steward, running=run[0].get("id") if run else None,
-             since=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start)), said=said,
-             first={m: sorted(w)[:3] for m, w in sorted(waiting.items())})
-    if unread:
-        x["unread"] = unread[:6]
-    if bad:
-        return {STEVE_TAKEABLE_KEY: E(v, "%d done record(s) unreadable (%s): a check counted waiting may have run" % (
-            len(bad), ", ".join(bad[:3])), unit, **x)}
-    return {STEVE_TAKEABLE_KEY: M(v, unit, **x)}
 
 
 # steve.game_hold_max_h (RIMMANDRAKE_MEASURE_STEVE_GAME_HOLD_AGE_PER_HOLDER): the hours the longest current holder has
@@ -1635,11 +1224,11 @@ def c_steve_holds(now, probed):
 
 
 def c_steve_all(now, rules, ctx):
-    """The seat probe starts first, beside its siblings (STEVE_SEATS_FIX_SIBLINGS_EAT_THE_BEAT): run after them, a
-    c_steve that read testq's done history for the whole 15 s beat left it <SEAT_PROBE_MIN_S, so it returned no
-    reading every beat and STEVE_SEATS stayed quiet through an outage. Its budget is the beat's, not what is left."""
+    """The seat probe runs beside the hold probe (STEVE_SEATS_FIX_SIBLINGS_EAT_THE_BEAT): run after its siblings it had
+    less than SEAT_PROBE_MIN_S left of the 15 s beat, so STEVE_SEATS stayed quiet through an outage. Its budget is the
+    beat's, not what is left."""
     cfg = rules.get("steve_seats")
-    box, t = {}, None
+    out, box, t = {}, {}, None
     hold, th = {}, None
     if cfg:
         def run_hold():
@@ -1657,16 +1246,8 @@ def c_steve_all(now, rules, ctx):
                 box["e"] = e
         t = threading.Thread(target=run, name="steve_seat_probe", daemon=True)
         t.start()
-    try:
-        out = c_steve(now, rules, ctx)
-        try:        # after c_steve: it reads ctx["steve_jobs"], the week's done records c_steve already read
-            out.update(c_steve_takeable(now, rules, ctx))
-        except Exception as e:      # noqa: BLE001  this reading failing never costs the family's other points
-            out[STEVE_TAKEABLE_KEY] = U("%s: %s" % (type(e).__name__, e), "min")
-    finally:
-        if t is not None:
-            t.join()        # bounded: the probe's ssh times out inside the beat (or at 30 s outside one)
     if t is not None:
+        t.join()        # bounded: the probe's ssh times out inside the beat (or at 30 s outside one)
         if "e" in box:
             raise box["e"]
         out.update(c_steve_seats(now, rules, ctx, probed=box["r"]))
@@ -1688,170 +1269,8 @@ def is_num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
-def fail_count_unreadable(d):
-    """A FAIL count that is there and no number (a string "0" is truthy) cannot say whether the job caught anything."""
-    counts = (d.get("result") or {}).get("counts")
-    return isinstance(counts, dict) and counts.get("FAIL") is not None and not is_num(counts["FAIL"])
-
-
-def measured_catch(x):
-    """A day counter that surely says the day caught something: a MEASURED number over 0 (a bare number is MEASURED)."""
-    v = (x.get("v") if x.get("m", "MEASURED") == "MEASURED" else None) if isinstance(x, dict) else x
-    return bool(is_num(v) and finite(v) and v > 0)
-
-
-def caught(d, closes, close_after_h):
-    """A testq job caught something: a FAIL row, a finding it filed, or an item it ran closed within the window."""
-    res = d.get("result") or {}
-    counts, ing = res.get("counts"), d.get("ingested")
-    if isinstance(counts, dict) and is_num(counts.get("FAIL")) and counts["FAIL"] > 0:
-        return True
-    groups = ing.get("groups") if isinstance(ing, dict) else None
-    groups = groups if isinstance(groups, dict) else {}
-    if any(g.get("findings") for g in groups.values() if isinstance(g, dict)):
-        return True
-    fin = epoch(d.get("finished") or res.get("finished")) or 0
-    item = (d.get("job") or {}).get("item")
-    items = set(groups) | ({item} if isinstance(item, str) else set())
-    return any(fin <= c <= fin + close_after_h * HOUR for i in items if i for c in closes.get(i, ()))
-
-
 def c_testing(now, rules, ctx):
-    out = {}
-    jobs = ctx.get("steve_jobs")
-    bad = ctx.get("steve_jobs_bad")
-    if jobs is None:
-        bad = []
-        jobs = done_jobs(now - 7 * DAY, bad, now)
-    bad = bad or []
-    # RIMMANDRAKE_RENAME_INGEST_REPAIR_ITEMS_MINT_REFUSES_THEM: ingest stamps a record `ingested` with an `error` once it
-    # stops retrying; nothing read that, and 10 harness repairs were lost over 10 days without a sign
-    lost = sorted(((d.get("job") or {}).get("id") or "?", str(d["ingested"]["error"])) for _, d in jobs
-                  if isinstance(d.get("ingested"), dict) and d["ingested"].get("error"))
-    gave = [j for j, _ in lost]
-    said = "; ".join("%s: %s" % (j, err) for j, err in lost[:3])
-    if bad:
-        out["testing.ingest_gave_up_7d"] = E(len(gave), "%d done record(s) unreadable: a floor" % len(bad),
-                                             "testq records ingest gave up on, 7 d", said=said, jobs=gave)
-    else:
-        out["testing.ingest_gave_up_7d"] = M(len(gave), "testq records ingest gave up on, 7 d", said=said, jobs=gave)
-    closes = ctx.get("closes")
-    if closes is None:      # costs the Steve half only: Archmagi's day records do not need the ledger
-        out["testing.steve_nothing_h_7d"] = U("the ledger was not readable, so closes after a run are unknown")
-    else:
-        ch = rules["testing"]["close_after_h"]
-        steve_h, steve_n, unk, young, young_h, settled = 0.0, 0, 0, 0, 0.0, 0
-        for fin, d in jobs:
-            st = epoch((d.get("result") or {}).get("started"))
-            if st is None or fin - st <= 0 or not outcome_of(d) or fail_count_unreadable(d):
-                unk += 1        # no span, or no outcome to say whether it caught anything
-                continue
-            if now - fin < ch * HOUR:       # its close window is still open: told beside the reading, never summed into it
-                if not caught(d, closes, ch):
-                    young += 1
-                    young_h += (fin - st) / HOUR
-                continue
-            settled += 1
-            if not caught(d, closes, ch):
-                steve_h += (fin - st) / HOUR
-                steve_n += 1
-        if jobs and (unk or bad or not settled):
-            out["testing.steve_nothing_h_7d"] = E(round(steve_h, 2), "%d of %d jobs have no start time or outcome (not counted); %d "
-                                                  "settled, %d inside their %d h close window; %d unreadable" % (
-                                                      unk, len(jobs), settled, young, ch, len(bad)),
-                                                  "busy h on jobs that caught nothing, 7 d", jobs=len(jobs), settled=settled,
-                                                  nothing_jobs=steve_n, no_span=unk, young=young, young_h=round(young_h, 2))
-        elif jobs:
-            out["testing.steve_nothing_h_7d"] = M(round(steve_h, 2), "busy h on jobs that caught nothing, 7 d", jobs=len(jobs),
-                                                  nothing_jobs=steve_n, no_span=unk, settled=settled, young=young,
-                                                  young_h=round(young_h, 2),
-                                                  rule="no FAIL, no finding, no close of a run item within %d h" % ch)
-        else:
-            out["testing.steve_nothing_h_7d"] = U("no testq done record in 7 d")
-    hist = Path(os.environ.get("RM_TESTING_METRICS_DIR", "/mnt/d/ClaudeWork/rimmandrake/testing_metrics")) / "history.jsonl"
-    days, torn = {}, []
-    try:
-        with open(hist, encoding="utf-8") as fh:
-            for line in fh:
-                try:
-                    r = json.loads(line)
-                except ValueError:
-                    if line.strip():    # the day it names, if it still does: a torn row may have held that day's update
-                        m = re.search(r'"day":\s*"([^"]*)"', line)
-                        torn.append(m.group(1) if m else None)
-                    continue
-                if isinstance(r, dict) and isinstance(r.get("day"), str):
-                    days[r["day"]] = r          # the last record of each day wins
-    except OSError:
-        days = {}
-    lo = time.strftime("%Y-%m-%d", time.localtime(now - 7 * DAY))
-    today = time.strftime("%Y-%m-%d", time.localtime(now))
-    ah, adays, soft = 0.0, 0, 0
-    blind = sum(1 for d in torn if d is None or d > lo)
-    for day, r in sorted(days.items()):
-        if not day or day <= lo or not isinstance(r, dict):
-            continue
-        if day > today or not re.fullmatch(r"\d{4}-\d\d-\d\d", day):
-            blind += 1          # a day that has not happened, or is no date, cannot stand in for one that has
-            continue
-        a = _obj(_obj(r.get("machines")).get("archmagi"))      # a bad row reads as a blind day, the loop goes on
-        if any(measured_catch(x) for x in (a.get("findings"), a.get("closed_after_pass"), a.get("regressions"),
-                                           _obj(a.get("fail_split")).get("mod"))):
-            adays += 1          # it adds no hours whatever its busy time, which the bridge call log keeps for about 5 h only
-            continue
-        est = []
-
-        def val(x):
-            # a value the day record itself marks UNMEASURED is unknown, never a 0; ESTIMATE taints the day
-            if isinstance(x, dict):
-                m = x.get("m", "MEASURED")
-                if m == "ESTIMATE":
-                    est.append(1)
-                return x.get("v") if m in ("MEASURED", "ESTIMATE") else None
-            return x
-        vals = {k: val(a.get(k)) for k in ("busy_pct", "window_h", "findings", "closed_after_pass", "regressions")}
-        vals["mod_fails"] = val(_obj(a.get("fail_split")).get("mod"))
-        if not all(is_num(vals[k]) and finite(vals[k]) for k in ("busy_pct", "window_h")):
-            blind += 1
-            continue
-        sig = [vals[k] for k in ("findings", "closed_after_pass", "regressions", "mod_fails")]
-        if any(v is not None and not (is_num(v) and finite(v)) for v in sig):
-            blind += 1          # a counter that is no number (a string "0" is truthy) says nothing about the day
-            continue
-        if all(v is None for v in sig):
-            blind += 1          # busy but whether it caught anything is unknown: not "caught nothing"
-            continue
-        adays += 1
-        if not any(sig):
-            if any(v is None for v in sig) or est:
-                soft += 1       # a "caught nothing" day with an unseen or estimated counter is provisional
-            ah += vals["busy_pct"] / 100.0 * vals["window_h"]
-        elif est:
-            soft += 1
-    if adays and not blind and not soft and adays >= 7:
-        out["testing.archmagi_nothing_h_7d"] = M(round(ah, 2), "busy h on days that caught nothing, 7 d (day grain)",
-                                                 days=adays)
-    elif adays:
-        out["testing.archmagi_nothing_h_7d"] = E(round(ah, 2), "%d of 7 days readable (%d blind: counted 0; %d with an "
-                                                 "unseen or estimated counter)" % (adays, blind, soft),
-                                                 "busy h on days that caught nothing, 7 d (day grain)", days=adays,
-                                                 blind_days=blind, soft_days=soft)
-    else:
-        out["testing.archmagi_nothing_h_7d"] = U("no testing_metrics day record in 7 d (%s)" % hist)
-    parts = [out[k] for k in ("testing.steve_nothing_h_7d", "testing.archmagi_nothing_h_7d")]
-    if all(p["m"] == "MEASURED" for p in parts):
-        out["testing.nothing_h_7d"] = M(round(sum(p["v"] for p in parts), 2), "test h catching nothing, 7 d (v3 <= 18)")
-    elif all(p["m"] in ("MEASURED", "ESTIMATE") for p in parts):
-        out["testing.nothing_h_7d"] = E(round(sum(p["v"] for p in parts), 2), "; ".join(
-            p["why"] for p in parts if p["m"] == "ESTIMATE"), "test h catching nothing, 7 d (v3 <= 18)")
-    else:
-        out["testing.nothing_h_7d"] = U("a part is UNMEASURED: " + "; ".join(p.get("why", "") for p in parts
-                                                                              if p["m"] != "MEASURED"))
-    out.update(nightly_news(now, ctx))
-    out.update(nightly_catchup_reading())
-    out.update(vv_matrix_reading())
-    out.update(runner_code_lag_reading(now))
-    return out
+    return runner_code_lag_reading(now)
 
 
 RUNNER_LAG_KEY = "testing.runner_code_lag_min"
@@ -1886,501 +1305,9 @@ def runner_code_lag_reading(now, repo=None, root=None):
                               commits=lag["commits"])}
 
 
-def nightly_held():
-    """The owner, by card 2026-11-15: the nightly checks finished mods only and waits, stopped, until one has passed
-    (nightly_scope.py): while timers_guard's finished-mod hold waits. Pinned by RM_NIGHTLY_HELD=0|1 in the selftests."""
-    if os.environ.get("RM_NIGHTLY_HELD") in ("0", "1"):
-        return os.environ["RM_NIGHTLY_HELD"] == "1"
-    import timers_guard
-    return timers_guard.hold_waits("finished-mod")
-
-
-HELD_SAID = "nightly held: no mod has a passed Design Version (owner by card 2026-11-15, nightly_scope.py)"
-
-
-def held_nightly(keys, state=None):
-    """While the nightly waits: every nightly reading 0 (a held reading is no outage), and every build-cop group the
-    alarms still hold reads 0, so it clears."""
-    out = {k: M(0, "nightly held", said=HELD_SAID) for k in keys}
-    if state is None:
-        p = ops_dir() / "alarms.json"
-        state = read_json(p) if p.exists() else {}
-    for aid in (state if isinstance(state, dict) else {}):
-        if aid.startswith("NIGHTLY_RED:testing.red_"):
-            out["testing.red_" + aid.split(":testing.red_", 1)[1]] = M(0, "nightly reds with one first error line, no entry parking them",
-                                          said=HELD_SAID)
-    out["testing.nightly_reds_rerun_green"] = M(0, "nightly red groups green on one rerun", said=HELD_SAID)
-    return out
-
-
-def nightly_catchup_reading():
-    """nightly_catchup.py's verdict: 1 when a night stopped being retried, so what the nightly feeds is reading an old night.
-    Its age is deadman_check's; a reading that cannot be read holds the alarm."""
-    if nightly_held():
-        return {"testing.nightly_gave_up": M(0, "nights the sweep stopped being retried", said=HELD_SAID)}
-    p = ops_dir() / "nightly_catchup.json"
-    try:
-        r = json.loads(p.read_text(encoding="utf-8"))
-        st = r["state"]
-    except (OSError, ValueError, KeyError, TypeError) as e:
-        return {"testing.nightly_gave_up": U("%s: %s" % (type(e).__name__, str(e)))}
-    return {"testing.nightly_gave_up": M(1 if st in ("gave_up", "start_failed") else 0, "nights the sweep stopped being retried",
-                                         night=r.get("night"), said=r.get("why", ""))}
-
-
-def vv_matrix_reading():
-    """The vv matrix clock's last answer (vv_matrix_clock.py, rm-vv-matrix.timer): 1 when its matrix read FAIL or its law
-    proof printed a line with a non-zero exit, so a red verdict reaches its own alarm (VV_MATRIX_RED), never
-    timers.failed_units (OPS_TIMER_REPAIR_PRXC_XKGA). No reading, a torn one or an UNMEASURED verdict holds the alarm.
-    Its age is the deadman's (the clock's --live promise)."""
-    import vv_matrix_clock
-    k = "testing.vv_matrix_red"
-    try:
-        r = json.loads(Path(vv_matrix_clock.reading_path()).read_text(encoding="utf-8"))
-        verdict = str(r["matrix_verdict"])
-    except (OSError, ValueError, KeyError, TypeError) as e:
-        return {k: U("%s: %s" % (type(e).__name__, str(e)))}
-    if verdict not in ("PASS", "FAIL"):
-        return {k: U("the matrix gave no answer: %s" % verdict)}
-    line = str(r.get("prove_line") or "")
-    if line.startswith("UNMEASURED"):
-        return {k: U("the law proof gave no answer: %s" % line)}
-    prove_red = r.get("prove_rc") not in (None, 0) and not line.startswith("not run")
-    why = list(r.get("matrix_why") or []) + ([line] if prove_red else [])
-    return {k: M(1 if verdict == "FAIL" or prove_red else 0, "vv matrix runs red", when=r.get("when"),
-                 said="; ".join(str(x) for x in why), results=r.get("results"))}
-
-
-def nightly_news(now, ctx):
-    """TE1: the nightly's news, the only part of it that alarms (known_reds.py). A blind reading holds the alarm."""
-    import known_reds
-    keys = ("testing.nightly_news", "testing.nightly_known_reds", "testing.nightly_unparked_reds", "testing.nightly_reds_overdue")
-    if nightly_held():
-        return held_nightly(keys)
-    try:
-        v = known_reds.measure(ctx.get("open_ids"), now, with_cop=True)
-    except Exception as e:  # noqa: BLE001  a list that cannot be read costs these readings, not the family's
-        v = {"why": "%s: %s" % (type(e).__name__, str(e))}
-    if v.get("why"):
-        return {k: U(v["why"]) for k in keys}
-    c = v["cop"]
-    # news is the list's own faults (entries past their age, bad entries): a red no entry parks is a build-cop group
-    lnews = [n for n in v["news"] if not n.startswith("red, not listed: ")]
-    unparked = known_reds.uncovered(v)
-    # a compose pass (the metronome's sense beat, 15 s) never reruns: it reads the verdicts `rerun-reds` paid for, and
-    # a group not rerun yet reads "later" (held, files nothing), as a pass out of budget does
-    proven_green = set()
-    rg = red_groups(c, v["night"], budget=0 if ctx.get("no_reruns") else None, ctx=ctx, proven_green=proven_green,
-                    rerun=ctx.get("rerun", "default"))
-    overdue = [o for o in c["overdue"] if o.split(" ", 1)[0] not in proven_green]
-    overdue_said = "; ".join(overdue[:3]) + (" and %d more" % (len(overdue) - 3) if len(overdue) > 3 else "")
-    out = {keys[0]: M(len(lnews), "known-red list entries past their age, and bad entries", night=v["night"],
-                      said="; ".join(lnews[:3]), news=lnews[:30], reds=len(v["reds"])),
-           keys[1]: M(len(v["listed"]), "nightly reds on the known-red list", night=v["night"], cured=v["cured"][:30]),
-           keys[2]: M(len(unparked), "nightly reds no known-red entry parks", night=v["night"], groups=len(c["groups"]),
-                      detail_read=c["detail_read"], deleted=v.get("deleted", [])[:30]),
-           keys[3]: M(len(overdue), "nightly reds red past their fix deadline, owned or not", night=v["night"],
-                      said=overdue_said, news=overdue[:30])}
-    out.update(rg)
-    return out
-
-
-class _RerunOwed(BaseException):
-    """Raised by quiet_night's stand-in for the rerunner: a group has no verdict yet. Not an Exception, so RerunGate does
-    not take it for a rerun that died."""
-
-
-def quiet_night(now):
-    """-> the readings of nightly_news when this pass would rerun nothing and has no held group to verify, read without
-    the ledger; None when a rerun is owed or the ledger decides. 124 of 141 runs a day reran nothing, and each read and
-    replayed the whole ledger (4 CPU s) for the open items it holds. The open items decide the groups only through a
-    known-red list entry (its item must be open to park a red), and a held nightly-red alarm is verified against its
-    closed fix: with neither, the groups and their verdicts are the night's alone."""
-    import known_reds
-    state = ops_dir() / "alarms.json"
-    held = [a for a in _obj(read_json(state) if state.exists() else {}) if a.startswith("NIGHTLY_RED:testing.red_")]
-    entries, bad = known_reds.read_list()
-    if held or entries or bad:
-        return None
-
-    def owed(tests, timeout, **kw):
-        raise _RerunOwed()
-    try:
-        return nightly_news(now, {"open_ids": set(), "verify_held": True, "rerun": owed})
-    except _RerunOwed:
-        return None
-
-
-def rerun_reds(now=None, rules=None):
-    """`ops_watch.py rerun-reds` (rm-ops-reds.timer): the NIGHTLY_REDS_FIX_RERUN_BEFORE_PAYING reruns, out of the
-    metronome's sense beat, which cannot fit one (a group's rerun takes ~17 s). It reads the night and its red groups
-    as a pass does (the flow collector for the open ids) and reruns each group a pass would file, within
-    selftest.red_rerun_budget_s, then verifies one closed fix for a held group. A night with every group's verdict in
-    hand, no held group and no known-red list entry has nothing to do and reads no ledger (quiet_night). Each verdict
-    goes in nightly_rerun.json; it files nothing and writes no status.
-    Its own lock, so a sense pass is never Busy behind a rerun."""
-    import fcntl
-    if nightly_held():
-        return "rerun-reds: " + HELD_SAID
-    now = now or time.time()
-    rules = rules or load_rules()
-    ops_dir().mkdir(parents=True, exist_ok=True)
-    with open(ops_dir() / "rerun.lock", "w") as lk:
-        try:
-            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise Busy("another rerun-reds holds %s" % (ops_dir() / "rerun.lock"))
-        pts = quiet_night(now)
-        if pts is None:
-            ctx = {"verify_held": True}
-            c_flow(now, rules, ctx)
-            pts = nightly_news(now, ctx)
-    g = _obj(read_json(rerun_path()))
-    return "rerun-reds: night %s, %d group verdict(s) kept, %d green; %d group reading(s)" % (
-        g.get("night"), len(g.get("groups") or {}), sum(1 for e in (g.get("groups") or {}).values()
-                                                         if isinstance(e, dict) and e.get("verdict") == "green"),
-        sum(1 for k in pts if k.startswith("testing.red_")))
-
-
-def red_subject(tests):
-    """A group's item name words, from its first test's file: selftest_arena_judge.py -> ARENA_JUDGE; a bare
-    selftest.py takes its folder's name (skills/generating-rimworld-sprites/scripts/selftest.py -> GENERATING_...)."""
-    if not tests:
-        return None
-    path = Path(sorted(tests)[0])
-    stem = re.sub(r"^selftest_?|_?selftest$", "", path.stem)
-    if not stem:
-        stem = next((d for d in reversed(path.parent.parts) if d.lower() not in ("scripts", "selftest", "utils", "src")), "")
-    words = [w for w in re.sub(r"[^A-Za-z0-9]+", "_", stem).upper().split("_") if w][:4]
-    return "_".join(words) if words and words[0][0].isalpha() else None
-
-
-def rerun_path() -> Path:
-    return ops_dir() / "nightly_rerun.json"
-
-
-def _git(root, *args, timeout=60):
-    r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=timeout)
-    if r.returncode:
-        raise RuntimeError("git %s: rc %d %s" % (" ".join(args), r.returncode, (r.stderr or "").strip()))
-    return r.stdout.strip()
-
-
 def rerun_root() -> Path:
-    """The dispatch clone testq-tick already pulls, used for reruns and origin/main ledger reads."""
+    """The dispatch clone, which upkeep keeps level with origin/main: its ledger is read there."""
     return Path(os.environ.get("RM_OPS_RERUN_ROOT", "/home/mandrake/rm/dispatch"))
-
-
-def proof_root() -> Path:
-    """The clone the red reruns run in: no other program commits there, so a rerun's checkout holds through it.
-    Danger it guards: the dispatch clone takes a ledger commit every 2-4 min (MEASURED 2026-12-11, 51 commits in 2 h),
-    so a proof longer than that always read "checkout moved" and held a fixed red group until the next night."""
-    return Path(os.environ.get("RM_OPS_PROOF_ROOT", "/home/mandrake/rm/reds-proof"))
-
-
-def ensure_proof_clone(root, seed=None):
-    """Make the proof clone on first use: a local clone of the dispatch clone (hardlinked, fast), then pointed at the
-    dispatch clone's own origin so its pulls track origin/main."""
-    root = Path(root)
-    if (root / ".git").exists():
-        return
-    seed = Path(seed) if seed else rerun_root()
-    url = _git(seed, "remote", "get-url", "origin")
-    root.parent.mkdir(parents=True, exist_ok=True)
-    tmp = root.with_name(root.name + ".making")
-    shutil.rmtree(tmp, ignore_errors=True)
-    subprocess.run(["git", "clone", "-q", str(seed), str(tmp)], check=True, capture_output=True, timeout=600)
-    _git(tmp, "remote", "set-url", "origin", url)
-    _git(tmp, "fetch", "-q", "origin", timeout=300)
-    tmp.rename(root)
-
-
-def rerun_tree_dirty(root):
-    """-> why this checkout is not origin/main's code (None when it is). HEAD == origin/main is not the code that runs:
-    a tracked edit anywhere, an untracked file under src/, or an untracked *.py anywhere (a skill's selftest imports its
-    untracked sibling: CD3 #1) reruns the working tree, and a green from it would hide a red main. Other untracked
-    files (the ledger's item stubs the dispatch clone always carries) run nothing and do not count."""
-    try:
-        dirty = (_git(root, "status", "--porcelain", "--untracked-files=no") + "\n"
-                 + _git(root, "status", "--porcelain", "--untracked-files=all", "--", "src", ":(glob)**/*.py")
-                 ).split("\n")
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
-        return "git status: %s" % str(e)
-    dirty = sorted({ln.split(None, 1)[-1] for ln in dirty if ln.strip()})    # _git strips the first " M"
-    return "working tree differs from origin/main: %s" % ", ".join(dirty[:3]) if dirty else None
-
-
-def red_launch_checks(pt):
-    """-> the `## launch-checks` block a fixer item filed from a red group carries (`must-fail: <its rerun>`: a fixer whose
-    red already passes is refused at launch, GATE_FIRST, RIMMANDRAKE_RUN_LAUNCH_CHECKS_FIVE_STEWARDS_HIT_GATES), or None
-    for an alarm that names no tests."""
-    tests = ((pt or {}).get("x") or {}).get("tests")
-    if not tests or not isinstance(tests, list):
-        return None
-    rimflow = str(Path(__file__).resolve().parents[1] / "rimflow")
-    if rimflow not in sys.path:
-        sys.path.insert(0, rimflow)
-    import launch_checks
-    return launch_checks.block_for("fix_red", cmd="python3 src/RimMandrake/Utils/run_selftests.py --only "
-                                   + " ".join(shlex.quote(str(t)) for t in tests))
-
-
-# budget: danger=a hung git call holds rm-ops-reds until its unit limit of 1800 s; evidence=at 90 s a pull of a day's commits was
-# killed in its checkout (2026-12-25 10:18 PM) and left the clone unusable
-PROOF_PULL_S = 300
-
-
-def rerun_at_main(tests, timeout, root=None, *, fix=None):
-    """NIGHTLY_REDS_FIX_RERUN_BEFORE_PAYING: one plain rerun (run_selftests --only, no LLM) of a red group's tests in
-    the proof clone (proof_root(), made on first use; never the dispatch clone, whose ledger commits move its HEAD
-    every few minutes), brought to origin/main first by a fast-forward pull. -> (verdict, said, sha): verdict green
-    (every test ran and passed), red, gone (every test was deleted at origin/main: nothing left to be red, files
-    nothing) or unmeasured (could not rerun at origin/main: the group files as before).
-    Existence is judged AFTER the pull, at origin/main, and "gone" needs git to show the deletion: a path the history
-    never held (a parse bug) stays unmeasured. A group partly deleted reruns what is left (NIGHTLY_COP_FIX_RED_WARIWE_XVFM_WYEK:
-    the arena trial's selftest_arena_prompt_rewrites.py, deleted by owner card, refiled because the old check ran
-    before the pull and read the missing file as unmeasured). For a closed fix, require that commit and every test,
-    and force a fresh run."""
-    own = root is None
-    root = Path(root) if root else proof_root()
-    try:
-        ensure_proof_clone(root)
-        if own and rerun_tree_dirty(root):
-            # Only a killed pull writes here (proof_root). Its half-written tree refused every later pull for two days
-            # (2026-12-25 to 12-27), and the fixed reds stayed open. A clone that a caller names is never set back.
-            _git(root, "reset", "-q", "--hard", "HEAD", timeout=PROOF_PULL_S)
-            _git(root, "clean", "-fdq", timeout=PROOF_PULL_S)
-        _git(root, "pull", "-q", "--ff-only", "origin", "main", timeout=PROOF_PULL_S)
-        head, main = _git(root, "rev-parse", "HEAD"), _git(root, "rev-parse", "origin/main")
-        if fix:
-            _git(root, "merge-base", "--is-ancestor", fix, head)
-    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
-        return "unmeasured", "git: %s" % str(e), None
-    if head != main:
-        return "unmeasured", "checkout at %s, origin/main at %s" % (head[:10], main[:10]), None
-    dirty = rerun_tree_dirty(root)
-    if dirty:
-        return "unmeasured", dirty, head
-    missing = [t for t in tests if not (root / t).is_file()]
-    if fix and not tests:
-        return "unmeasured", "empty test group", head
-    if fix and missing:
-        return "unmeasured", "missing group tests: " + ", ".join(missing), head
-    deleted = {}
-    for t in missing:
-        try:
-            at = _git(root, "log", "-1", "--format=%h", "--diff-filter=D", head, "--", t)
-        except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
-            return "unmeasured", "git log %s: %s" % (t, str(e)), head
-        if not at:
-            return "unmeasured", "not at origin/main and never deleted there: %s" % t, head
-        deleted[t] = at
-    tests = [t for t in tests if t not in deleted]
-    if not tests:
-        return "gone", "deleted at origin/main: %s" % ", ".join(
-            "%s (%s)" % (Path(t).name, c) for t, c in sorted(deleted.items())[:3]), head
-    argv = [sys.executable, str(root / "src/RimMandrake/Utils/run_selftests.py")]
-    if fix:
-        argv += ["--no-cache", "--because", "verify closed nightly-red fix"]
-    argv += ["--only", *tests]
-    try:
-        r = subprocess.run(argv, cwd=str(root), capture_output=True, text=True, timeout=max(1, int(timeout)))
-    except subprocess.TimeoutExpired:
-        return "unmeasured", "rerun passed its %d s budget" % timeout, head
-    except OSError as e:
-        return "unmeasured", "rerun: %s" % e, head
-    out = r.stdout or ""
-    res = next((ln for ln in reversed(out.splitlines()) if ln.startswith("RESULT:")), "")
-    if not res:
-        return "unmeasured", "rerun printed no RESULT line (rc %d)" % r.returncode, head
-    # the checks above held when the run began, not through it: a testq pull (or an edit) mid-run mixes two revisions
-    # into one verdict (CD3 #2), so the same checks again, and a moved or dirtied checkout is never green
-    try:
-        after = _git(root, "rev-parse", "HEAD")
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
-        return "unmeasured", "git after the rerun: %s" % str(e), head
-    if after != head:
-        return "unmeasured", "checkout moved during the rerun: %s -> %s" % (head[:10], after[:10]), head
-    dirty = rerun_tree_dirty(root)
-    if dirty:
-        return "unmeasured", "after the rerun: " + dirty, head
-    if fix and (crash := re.search(r"^CRASH \(.*", out, re.M)):
-        return "unmeasured", crash[0], head
-    all_pass = not fix or sorted(re.findall(r"^PASS +[\d.]+s  (\S+)", out, re.M)) == sorted(tests)
-    if r.returncode == 0 and res.startswith("RESULT: GREEN") and all_pass and "UNMEASURED (" not in out and "DROPPED:" not in out:
-        return "green", res, head
-    if res.startswith("RESULT: GREEN"):
-        return "unmeasured", "green with tests that did not run their check", head
-    return "red", res, head
-
-
-# A proof rerun of a closed fix that came back UNMEASURED (the checkout moved under it, a timeout) is a system
-# failure, not a verdict, so a later rm-ops-reds pass retries it. Danger without the retry: one moved checkout holds
-# a fixed red group (and its incident) until the next night (2026-12-11 testing.red_wiaezy). Danger the gap and the
-# cap guard: each pass verifies ONE closed fix with a 600 s window, so a proof that can never measure would take
-# that slot every 10 min and starve the other closed fixes.
-HELD_UNMEASURED_RETRY_S = 20 * 60
-HELD_UNMEASURED_TRIES = 3
-
-
-class RerunGate:
-    """Each new group of a night is rerun once (the verdict kept in nightly_rerun.json for that night), within the
-    pass's budget. verdict(g): green / gone (files nothing), red / unmeasured (files as before), later (budget spent)."""
-
-    def __init__(self, night, run, budget, clock=time.monotonic, *, verify_held=False):
-        self.night, self.run, self.clock = night, run, clock
-        self.end = clock() + budget
-        self.verify_held = verify_held
-        st = read_json(rerun_path()) if rerun_path().exists() else {}
-        if isinstance(st, dict) and st.get("night") == night:
-            self.st = st
-        else:
-            # Weekly remainder reds span the week across nightly transitions: preserve their proofs until their
-            # seen_at advances (next Sunday) or the group clears (pruned in red_groups).
-            kept = {k: v for k, v in _obj(st.get("groups") if isinstance(st, dict) else None).items()
-                    if isinstance(v, dict) and v.get("source") == "weekly"}
-            self.st = {"night": night, "groups": kept}
-        self.dirty = False
-
-    def verdict(self, g, fix=None):
-        hit = self.st["groups"].get(g["key"])
-        g_seen = g.get("seen_at") or self.night
-        tries = 0
-        if (hit and (not fix or hit.get("fix") == fix)
-                and sorted(hit.get("tests", [])) == sorted(g["tests"])
-                and (hit.get("seen_at") or self.st.get("night")) == g_seen):
-            tries = int(hit.get("tries") or 1)
-            if not (fix and hit.get("verdict") == "unmeasured" and tries < HELD_UNMEASURED_TRIES
-                    and self._age_s(hit) >= HELD_UNMEASURED_RETRY_S):
-                return hit["verdict"]
-        if fix:
-            if not self.verify_held:
-                return "later"
-            # One full test window (run_selftests' default is 600 s), after the new-group budget.
-            self.verify_held = False
-            left, kwargs = 600, {"fix": fix}
-        else:
-            left, kwargs = self.end - self.clock(), {}
-            if left < 15:
-                return "later"
-        try:
-            v, said, sha = self.run(list(g["tests"]), int(left), **kwargs)
-        except Exception as e:  # noqa: BLE001  a broken rerun files the group as before
-            v, said, sha = "unmeasured", "%s: %s" % (type(e).__name__, str(e)), None
-        rec = {"verdict": v, "said": said, "sha": sha, "tests": list(g["tests"]),
-               "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **kwargs}
-        if fix:
-            rec["tries"] = tries + 1
-        if g.get("seen_at"):
-            rec["seen_at"] = g["seen_at"]
-        if g.get("source"):
-            rec["source"] = g["source"]
-        self.st["groups"][g["key"]] = rec
-        self.dirty = True
-        self.save()     # each verdict as it lands: a pass killed at its deadline keeps the reruns it paid for
-        return v
-
-    @staticmethod
-    def _age_s(hit):
-        try:
-            return time.time() - calendar.timegm(time.strptime(hit.get("at") or "", "%Y-%m-%dT%H:%M:%SZ"))
-        except (TypeError, ValueError):
-            return float("inf")
-
-    def prune_weekly(self, live_keys):
-        """Drop preserved weekly rerun entries whose group is no longer active."""
-        drop = [k for k, e in self.st["groups"].items()
-                if isinstance(e, dict) and e.get("source") == "weekly" and k not in live_keys]
-        for k in drop:
-            self.st["groups"].pop(k, None)
-            self.dirty = True
-
-    def green(self):
-        """Groups that filed nothing because origin/main has no red to fix: green on the rerun, or every test gone."""
-        return sorted((k, e) for k, e in self.st["groups"].items()
-                      if not e.get("fix") and e.get("verdict") in ("green", "gone"))
-
-    def save(self):
-        if self.dirty:
-            atomic_json(rerun_path(), self.st)
-            self.dirty = False
-
-
-def rerun_budget_s():
-    sys.path.insert(0, str(HERE.parent / "rimflow"))
-    import testing_policy as TP
-    return float(TP.param("selftest.red_rerun_budget_s"))
-
-
-# The rerunner red_groups uses when a caller passes none; a test swaps it for a fake (None turns the gate off).
-RERUN_REDS = rerun_at_main
-
-
-def red_groups(c, night, state=None, rerun="default", budget=None, ctx=None, proven_green=None):
-    """BUILD COP (known_reds.py): one testing.red_<id> reading per root-cause group of the night's unparked reds, for
-    the wildcard alarm NIGHTLY_COP_FIX (one raised item per group). An absent key holds its alarm, so a group gone from
-    a READ night reads 0 and clears; an unread night (the sweep is rewriting its output) emits no group and holds all.
-    New groups come at most selftest.red_new_items_per_pass a pass (the unit's deadline bounds the spawns), biggest
-    first; the rest are absent, so held, and come next pass.
-    NIGHTLY_REDS_FIX_RERUN_BEFORE_PAYING: before a new group files, its tests rerun once at origin/main (RerunGate);
-    a group green on that rerun is a flake or a launch drop and files nothing, counted in
-    testing.nightly_reds_rerun_green. A held group from before its fix item closed reads 0 on a matching green proof."""
-    import known_reds
-    if not c.get("detail_read"):
-        return {}
-    run = RERUN_REDS if rerun == "default" else rerun
-    ctx = ctx or {}
-    gate = RerunGate(night, run, rerun_budget_s() if budget is None else budget,
-                     verify_held=ctx.get("verify_held", False)) if run else None
-    if state is None:
-        p = ops_dir() / "alarms.json"
-        state = read_json(p) if p.exists() else {}
-    held = {aid.split(":", 1)[1]: row for aid, row in _obj(state).items()
-            if aid.startswith("NIGHTLY_RED:testing.red_")}
-    cap = known_reds.new_items_per_pass()
-    out, fresh = {}, 0
-    for g in c["groups"]:
-        if g["key"] not in held:
-            if fresh >= cap:
-                continue
-            if gate is not None:
-                gv = gate.verdict(g)
-                if gv in ("green", "gone"):
-                    if proven_green is not None:
-                        proven_green.update(g["tests"])
-                    continue
-                if gv == "later":
-                    continue
-            fresh += 1
-        g_night = g.get("seen_at") or night
-        extra = {"source": g["source"]} if g.get("source") else {}
-        out[g["key"]] = M(len(g["tests"]), "nightly reds with one first error line, no entry parking them", night=g_night,
-                          subject=red_subject(g["tests"]), said=g["said"], news=["%s (due %s)" % (t, g["due"]) for t in g["tests"][:30]], due=g["due"],
-                          titled={"%s (due %s)" % (t, g["due"]): Path(t).name for t in g["tests"][:30]},
-                          tests=list(g["tests"]), **extra)
-    live = {g["key"] for g in c["groups"]}
-    for k in sorted(held.keys() - live):
-        out[k] = M(0, "nightly reds with one first error line, no entry parking them", night=night, said="green or parked")
-    if gate is not None:
-        gate.prune_weekly(live)
-        for g in c["groups"]:
-            k = g["key"]
-            row = _obj(held.get(k))
-            item = row.get("item") or row.get("name")
-            fix = ctx.get("closed_fixes", {}).get(item) if isinstance(item, str) else None
-            if fix and stale_for_close(out[k], ctx["closes"].get(item)) and gate.verdict(g, fix) == "green":
-                sha = gate.st["groups"][k]["sha"]
-                if proven_green is not None:
-                    proven_green.update(g["tests"])
-                out[k] = M(0, out[k]["unit"], night=g.get("seen_at") or night, said="all group tests green at %s" % sha)
-        gate.save()
-        gr = gate.green()
-        out["testing.nightly_reds_rerun_green"] = M(
-            len(gr), "nightly red groups green on one rerun at origin/main (flaky or a launch drop) or deleted there, filed nothing",
-            night=night, said="; ".join("%s (%s)" % (", ".join(Path(t).name for t in e["tests"][:3]), (e.get("sha") or "")[:10])
-                                        for _, e in gr[:3]),
-            news=["%s at %s: %s" % (t, (e.get("sha") or "")[:10], e.get("said", "")) for _, e in gr for t in e["tests"]][:30])
-    return out
 
 
 def scratch_runs_path() -> Path:
@@ -2675,8 +1602,7 @@ def whea_quiet(now, hours=WHEA_QUIET_HOURS):
 # ---- machine load (RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP; page
 # design/specs/2026-11-29-machine-load-watch/boundary.md). 2026-11-29 Archmagi's load read 38 to 50 on 14 cores for hours
 # and nothing rang; under it rm-family-clean.service failed with ENOMEM on D: (4:02 AM PST) and a copy to D: ended a vv
-# matrix rerun (5:00 AM PST). The line is the lane's own (rimflow/machine_line.py: list_dispatch.json
-# machine_load_per_core times the cores).
+# matrix rerun (5:00 AM PST). The line: rimflow/machine_line.py.
 LOAD_KEY = "disk.load_over_line"
 LOAD_SSH_MAX_S = 30.0       # hang guard of one ssh reading, the seat probe's own bound through the same door: a hung host
                             # held the seat probe's ssh to the beat's kill every beat (steve_seat_probe's docstring)
@@ -2696,25 +1622,13 @@ def _machine_line():
 
 def load_hosts():
     """-> [(key part, display name, ssh target or None)]: this machine first ("here"), then each host of
-    list_dispatch.json `hosts` that has an ssh door (run_host.HOSTS) and is not this machine."""
-    ML = _machine_line()
+    run_host.HOSTS (the machines with an ssh door) that is not this machine."""
     import socket
-    me = (socket.gethostname() or "").strip().lower()
-    out = [("here", socket.gethostname() or "this machine", None)]
-    try:
-        cfg = ML.lane_cfg()
-    except (OSError, ValueError) as e:     # the hosts cannot be listed: one blind row says so, never a silent skip
-        return out + [("lanehosts", "the hosts of list_dispatch.json (%s)" % e, None)]
-    try:
-        import run_host
-        doors, show = run_host.HOSTS, run_host.show
-    except Exception:  # noqa: BLE001 - no door module: the hosts read blind below, never silently skipped
-        doors, show = {}, str
-    for name in sorted(cfg.get("hosts") or {}):
-        k = re.sub(r"[^a-z0-9]+", "", name.lower())
-        if k and k != re.sub(r"[^a-z0-9]+", "", me):
-            out.append((k, show(name), doors.get(name.lower())))
-    return out
+    _machine_line()                        # puts rimflow on the path
+    import run_host
+    me = re.sub(r"[^a-z0-9]+", "", (socket.gethostname() or "").lower())
+    return [("here", socket.gethostname() or "this machine", None)] + [
+        (k, run_host.show(k), door) for k, door in sorted(run_host.HOSTS.items()) if k != me]
 
 
 def load_text(key, target, budget_s):
@@ -3381,8 +2295,29 @@ def timer_cost_point():
              why=why + ("; NOT READ: " + "; ".join(unread) if unread else ""))
 
 
+PROMISE_STANDS_S = 1800     # a promise broken for two deadman passes (15 min each): one late reading rings nobody
+
+
+def promises_point(now, path=None):
+    """The live promises that the dead-man check (deadman_check.py) reads broken for PROMISE_STANDS_S. Its own phone
+    route is off, and its ticket waits for a worker that no program starts: one promise stood broken from Dec 25 to
+    Dec 28, 2026 and nobody was told."""
+    p = Path(path or ops_dir() / "live_sweep.json")
+    d = read_json(p)
+    if not isinstance(d, dict) or not isinstance(d.get("t"), (int, float)):
+        return U("no readable sweep at %s" % p)
+    if now - d["t"] > 4 * PROMISE_STANDS_S:
+        return M(1, "live promises broken for 30 min", units=["rm-deadman.timer"],
+                 why="the dead-man check last swept %d min ago" % ((now - d["t"]) // 60))
+    if d.get("blind"):
+        return U("the last sweep could not see systemd")
+    rows = [b for b in d.get("broken") or [] if now - b.get("since", now) >= PROMISE_STANDS_S]
+    return M(len(rows), "live promises broken for 30 min", units=[b["item"] for b in rows][:12],
+             why="; ".join("%s: %s" % (b["item"], b["why"]) for b in rows[:4]))
+
+
 def c_timers(now, rules, ctx):
-    out = {"timers.cost_over_line": timer_cost_point()}
+    out = {"timers.cost_over_line": timer_cost_point(), "timers.promises_broken": promises_point(now)}
     age, why = deploy_update_age(now)
     out["timers.deploy_update_age_min"] = (U(why, "min") if age is None
                                            else M(age, "min since the deploy checkout last fast-forwarded", why=why))
@@ -3414,35 +2349,6 @@ def c_timers(now, rules, ctx):
     return out
 
 
-# The daily findings judge's own wait (rm-findings-judge.timer, 07:20 PST daily; longest run 637 s, user journal to
-# 2026-11-24): a finding filed just after one judge run has no outcome until the next, by design. Danger it guards: the
-# alarm rang OPS_FINDINGS_DIAGNOSE every day on such waiting findings (alarms_log.jsonl 2026-11-22..24, filed and cleared
-# by the judge each day), each ring raising a helper. One day plus two hours of slack: a finding past it was missed.
-UNTRIAGED_GRACE_S = 26 * HOUR
-
-
-def untriaged_reading(events, now=None):
-    """Findings with no outcome past one judge cycle (findings design section 3). The fold's table is the one judge of an
-    outcome, a spawn --from, a retype, an item of that name or a decide, and of an undo of any of them
-    (findings_fold.no_outcome): this reading adds only the age (UNTRIAGED_GRACE_S from the finding's first event). A
-    finding whose time cannot be read counts. A bad table costs this reading alone: UNMEASURED, not a guess."""
-    try:
-        import findings_fold
-        untr = findings_fold.no_outcome(events)
-        types = findings_fold.load_rules()["finding_types"]
-    except Exception as e:  # noqa: BLE001  findings_fold.Unmeasured, or a fold that will not import
-        return U("findings fold table: %s: %s" % (type(e).__name__, str(e)))
-    now = time.time() if now is None else now
-    born, first = {}, {}
-    for e in events:          # the fold's own keys (finding_key over the same typed events, in ledger order)
-        if e.get("event") == "finding" and e.get("type") in types:
-            born.setdefault(findings_fold.finding_key(e, first), epoch(e.get("ts")))
-    waiting = {n for n in untr if born.get(n) is not None and now - born[n] < UNTRIAGED_GRACE_S}
-    late = untr - waiting
-    return M(len(late), "findings with no outcome past one judge cycle", first=sorted(late)[:5],
-             waiting_for_judge=len(waiting))
-
-
 def c_flow(now, rules, ctx):
     import ops_ledger as pc
     model = pc._model()
@@ -3464,15 +2370,10 @@ def c_flow(now, rules, ctx):
             v24 += 1
     ctx["closes"] = closes
     ctx["closed_fixes"] = {i: it.closed_sha for i, it in world.items.items() if it.state == "done" and it.closed_sha}
-    out = {"flow.untriaged_findings": untriaged_reading(events),
-           "flow.closes_24h": M(len(c24), "items closed, 24 h"),
+    out = {"flow.closes_24h": M(len(c24), "items closed, 24 h"),
            "flow.verify_pass_24h": M(v24, "verify pass events, 24 h (maker or not)")}
     lapsed = sum(1 for it in world.items.values() if it.open and model.lease_status(it, now) == "lapsed")
     out["flow.lapsed_leases"] = M(lapsed, "open items with a lapsed lease")
-    try:
-        out["steve.incident_unclaimed_min"] = steve_incident_unclaimed(world, model, now, rules, lane_fault_since(now))
-    except Exception as e:  # noqa: BLE001  a bad steve_incident rule costs this reading, not the family's
-        out["steve.incident_unclaimed_min"] = U("steve_incident: %s: %s" % (type(e).__name__, str(e)))
     out["flow.ghost_runs"] = ghost_runs_reading()
     return out
 
@@ -3495,229 +2396,6 @@ def ghost_runs_reading(p=None, now=None, unit_loaded=None):
     left = [r["unit"] for r in g["gone"]]
     return M(len(left), "runs the store holds started that systemd reads gone",
              gone=left, unreadable=[r["unit"] for r in g["unreadable"]], healed=sorted(before - set(left)))
-
-
-def lane_fault_since(now):
-    """-> the epoch the steward's current fault began, or None: no fault, a stale or unreadable steward.json, or the
-    machine down (an escalation blocked on the in-person step is waiting on the right thing then)."""
-    sj = read_json(qhome() / "steward.json")
-    if not isinstance(sj, dict) or not sj.get("fault") or sj.get("state") == "UNREACHABLE":
-        return None
-    hb, since = epoch(sj.get("epoch")), epoch(sj.get("since"))
-    return since if hb is not None and now - hb <= 30 * 60 and since is not None and since <= now else None
-
-
-def _lane_ticket():
-    """testq/lane_ticket.py, loaded by path: putting testq/ on sys.path would shadow modules named like its own."""
-    spec = importlib.util.spec_from_file_location("lane_ticket", os.path.join(HERE, "testq", "lane_ticket.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def steve_incident_unclaimed(world, model, now, rules, fault_since=None):
-    """steve.incident_unclaimed_min: the age of the oldest unclaimed incident, from its first rung.
-    Older incident records still use the ledger reading (id prefix
-    rules steve_incident.prefix) that no seat holds: still proposed/ready (not doing/built/validated) (claim/start), no live lease, not blocked. The steward
-    escalating a stall makes c_steve call it owned; this is the point that says nobody has picked the escalation up
-    (owner 2026-10-28: the lane sat paused 21 min with an open STEVE_LANE_UNSTICK item and no alarm). An OWNER rung
-    (an id holding rules steve_incident.owner_rung) is no seat's to claim, so it never counts; the steward has not filed
-    one since STEWARD_RUNG_FIX_ASKS_THE_WRONG_GROWNUP (its T+120 rung is a told row for Operations), so only an older
-    one matches (OPS_STEVE_UNSTICK_UNCLAIMED_ETBS: 2E27 read 35.9 and went on rising with a wake working the incident).
-    A `doing` item whose lease lapsed has no claimant either. A BLOCKED one has none once the lane is in a fault with the
-    machine up (FAULT_SINCE, lane_fault_since), for as long as that fault has stood: 2026-11-03 this read 0.0 for 75 min
-    of BRAKED, the only item blocked on the in-person step of the UNREACHABLE fault that had already ended."""
-    cfg = rules.get("steve_incident") or {}
-    pre, rung = cfg.get("prefix", "STEVE_LANE_UNSTICK_"), cfg.get("owner_rung", "_OWNER_")
-    lt = _lane_ticket()
-    ages, names, unread = [], [], []
-    active, legacy, seen = set(), set(), set()
-    for source in ("steward.json", "steward_watch.json"):
-        try:
-            state = json.loads((qhome() / source).read_text(encoding="utf-8"))
-            inc = state.get("incident")      # a record with no incident key holds none
-            if inc is not None and not isinstance(inc, dict):
-                raise ValueError("incident is not a record")
-        except FileNotFoundError:
-            continue
-        except (AttributeError, OSError, ValueError) as e:
-            unread.append("%s: %s" % (source, e))
-            continue
-        seen.add(source)
-        if not inc:
-            continue
-        item = inc.get("item")
-        if "opened" not in inc:
-            legacy.add(item)
-            continue
-        active.add(item)
-        it = world.items.get(item)
-        if it and it.open:
-            lease = model.lease_status(it, now)
-            waiting = it.blocked and not (getattr(it, "blocked_reason", None) or "").startswith(lt.WAIT)
-            if (lease == "live" or it.state not in ("proposed", "ready", "doing")
-                    or (waiting and fault_since is None)
-                    or (not it.blocked and it.state == "doing" and lease != "lapsed")):
-                continue
-        elif it and source == "steward.json" and not state.get("fault") and state.get("state") != "RUNNING":
-            # its item closed and the lane is out of fault: the record waits only for a green job to end it, and a
-            # lane held by an order runs none, so nothing is left to claim (READY_QWVYRZ, 2026-12-05: 1385 min)
-            continue
-        began = epoch(inc["opened"])
-        if began is None or began > now + 300:
-            unread.append("%s: incident has no readable first-rung time" % source)
-            continue
-        name = item or "Guardian " + inc.get("state", source)
-        ages.append(max(0.0, lt.unclaimed_s({name: {"open": {"began": began}}}, name, now) / 60.0))
-        names.append(name)
-    for it in world.items.values():
-        if it.id in active or not it.id.startswith(pre) or rung in it.id or it.state not in ("proposed", "ready", "doing"):
-            continue
-        cause = lt.CAUSE_ITEM.fullmatch(it.id)
-        if cause and it.id not in legacy:
-            source = "steward_watch.json" if cause[1].startswith("STALEHEARTBEAT_") else "steward.json"
-            if source in seen or (getattr(it, "blocked_reason", None) or "").startswith(lt.WAIT):
-                continue
-        lease = model.lease_status(it, now)
-        if lease == "live" or (it.blocked and fault_since is None):
-            continue
-        if not it.blocked and it.state == "doing" and lease != "lapsed":
-            continue
-        t = model.epoch(it.created_at)
-        if t is None:
-            return U("incident %s has no readable creation time" % it.id)
-        if t > now + 300:
-            return U("incident %s is dated %.0f min in the future" % (it.id, (t - now) / 60.0))
-        began = max(t, fault_since) if (it.blocked or fault_since is not None) else t     # the incident's clock, not the ticket's
-        ages.append(max(0.0, (now - began) / 60.0))
-        names.append(it.id)
-    if not ages:
-        if unread:
-            return U("could not look at lane incident: " + "; ".join(unread))
-        return M(0.0, "min the oldest unclaimed steward incident has waited", why="no unclaimed steward incident")
-    old = sorted(zip(ages, names), key=lambda an: (-an[0], an[1]))[:3]     # oldest first: the ones the alarm hands over
-    return M(round(old[0][0], 1), "min the oldest unclaimed steward incident has waited", first=[n for _, n in old],
-             ages={n: round(a, 1) for a, n in old}, **({"could_not_look": unread} if unread else {}))
-
-
-GIT_LOG_FMT = "--format=%x1e%ct%x1f"
-
-# RECORD_REGEX: the paths a program writes as a record of work, never work an agent chose over mod work. A commit whose
-# every file is here counts on neither side of process.share_*; a record file beside other files is dropped and the rest
-# decide (a mod change with its ledger line is mod work). Measured on origin/main's 7 days to 2026-12-17 8 PM PST: 8406
-# of 11821 commits touched these paths only (subject prefixes ledger 5061, outside-reviewer 743, maturation 557,
-# seat_dirt 487, said 353, conversations 160, control 131, modledger 121) and held the share at 91.5; without them it
-# read 73.8 (2519 process of 3415 chosen). Lessons, handoffs, facts, design pages and pipeline code stay process work:
-# an agent chose to write them. RIMMANDRAKE_REPAIR_OPS_READING_PROCESS_SHARE_7D_IT_COUNTS.
-RECORD_REGEX = (r"^(infrastructure/state/(ledger|items|said|control|code_review|judge_calibration|art|art_eval|delegated"
-                r"|evidence|testpilot)/|infrastructure/state/evidence_metrics\.jsonl$"
-                r"|infrastructure/agents/outside_reviewer_log\.md$|conversations/|chronicle/record/|observed/"
-                r"|design/concepts/[^/]+/(ledger/|journal\.md$|record\.json$|stage\.json$|version/(stage_record\.json"
-                r"|stage_check\.json|test_table\.(json|md)|run_spend\.jsonl|build_state\.md|walk_stage\.json"
-                r"|judge_look_scenes\.json|scene_runs\.jsonl|range_rehearsal\.json|range_saves\.json|evidence/"
-                r"|judge_looks/|walk_brief/|in_game/)))")
-_RECORD_RX = re.compile(RECORD_REGEX)
-
-
-def _git_log_commits(root, rx, *rev):
-    """-> [[ct, n_files, all_process]] for `git log <rev>`, oldest first. Record files (RECORD_REGEX) are not counted:
-    a record-only commit reads [ct, 0, False], and the share leaves it out."""
-    r = subprocess.run(["git", "-C", str(root), "log", "--no-renames", "--name-only", GIT_LOG_FMT] + list(rev),
-                       capture_output=True, text=True, timeout=120)
-    if r.returncode != 0:
-        raise RuntimeError("git log: " + r.stderr.strip())
-    out = []
-    for rec in r.stdout.split("\x1e")[1:]:
-        parts = rec.split("\x1f")
-        if len(parts) < 2:
-            continue
-        try:
-            ct = int(parts[0].strip())
-        except ValueError:
-            continue
-        files = [f.strip() for f in parts[1].split("\n") if f.strip() and not _RECORD_RX.match(f.strip())]
-        out.append([ct, len(files), bool(files) and all(rx.match(f) for f in files)])
-    out.reverse()
-    return out
-
-
-def git_window(since, rx_pattern, now=None):
-    """-> the commits of the data clone with commit time >= since, oldest first (as _git_log_commits). A 7-day
-    `git log` over ~8700 commits took 3-5 s (2026-11-22), so this reads once, caches by head in the ops store, and after
-    that reads only the commits since the cached head. A head
-    not descended from the cached one, a changed regex or root, or a window the cache does not cover reads whole."""
-    root = str(data_clone())
-    rx = re.compile(rx_pattern)
-    key = rx_pattern + "\n" + RECORD_REGEX        # a changed record set reads whole, as a changed process regex does
-    p = ops_dir() / "git_window_cache.json"
-    r = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=60)
-    if r.returncode != 0:
-        raise RuntimeError("git rev-parse: " + r.stderr.strip())
-    head = r.stdout.strip()
-    c = _load_json_dict(p)
-    ok = (c.get("v") == 2 and c.get("root") == root and c.get("rx") == key and isinstance(c.get("head"), str)
-          and is_num(c.get("from")) and c["from"] <= since and isinstance(c.get("commits"), list))
-    if ok and c["head"] != head:
-        anc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", c["head"], head],
-                             capture_output=True, text=True, timeout=60)
-        ok = anc.returncode == 0
-        if ok:
-            c["commits"] = c["commits"] + _git_log_commits(root, rx, "%s..%s" % (c["head"], head))
-    if not ok:
-        c = {"v": 2, "root": root, "rx": key, "from": since,
-             "commits": _git_log_commits(root, rx, "--since=@%d" % int(since), head)}
-    if c.get("head") != head or not ok:
-        c["head"] = head
-        c["commits"] = [x for x in c["commits"] if isinstance(x, list) and len(x) == 3 and x[0] >= since - DAY]
-        c["from"] = max(c["from"], since - DAY) if is_num(c.get("from")) else since
-        _save_json(p, c)
-    return [x for x in c["commits"] if x[0] >= since]
-
-
-def mods_at_once():
-    """-> (mod_pipeline.mods_at_once, None), or (None, why it could not be read)."""
-    try:
-        rf = str(HERE.parent / "rimflow")
-        if rf not in sys.path:
-            sys.path.insert(0, rf)
-        import control_settings as CS
-        return int(CS.setting("mod_pipeline.mods_at_once")), None
-    except Exception as e:  # noqa: BLE001  could not look: the target stays applicable, the cause rides on the reading
-        return None, "%s: %s" % (type(e).__name__, e)
-
-
-def c_process(now, rules, ctx):
-    """process.share_*: the share of chosen commits (record-only commits left out, RECORD_REGEX) that touch process
-    paths only. With no mod allowed to run (mod_pipeline.mods_at_once 0) mod work cannot happen, so the share's target
-    is not applicable: the point carries `na` (andon and target_state skip it; the digest row says why)."""
-    commits = git_window(now - 7 * DAY, rules["process_regex"], now=now)
-    n_mods, unread = mods_at_once()
-    out = {}
-    for key, span in (("share_24h", DAY), ("share_7d", 7 * DAY)):
-        win = [x for x in commits if x[0] >= now - span]
-        cs = [x for x in win if x[1]]
-        if not cs:
-            out["process." + key] = U("no chosen commit in the window (%d record-only commits left out)" % len(win))
-            continue
-        p = sum(1 for x in cs if x[2])
-        x = {"commits": len(cs), "process_only": p, "records_left_out": len(win) - len(cs)}
-        if unread:
-            x["mods_at_once_unread"] = unread
-        pt = M(round(100.0 * p / len(cs), 1), "% of chosen commits touching process paths only", **x)
-        if n_mods == 0:
-            pt["na"] = "mod_pipeline.mods_at_once is 0: no mod may run, so the share cannot move"
-        out["process." + key] = pt
-    try:  # the live lane's occupancy (FOUNDRY_THROUGHPUT_MEASURE_V2_GAP); a history that will not read must not cost the shares above
-        import bridge_hours as BH
-        rows, unread = BH.lock_histories(now, 7 * DAY)
-    except Exception as e:  # noqa: BLE001
-        rows, unread = {}, "%s: %s" % (type(e).__name__, e)
-    for key, span in (("bridge_h_24h", DAY), ("bridge_h_7d", 7 * DAY)):
-        out["process." + key] = U("hold history: " + unread) if unread else M(
-            BH.held_hours(rows.values(), now, span),
-            "hours at least one game of this machine was held (each hold cut at 6 h)",
-            by_game={g: BH.held_hours([r], now, span) for g, r in sorted(rows.items())})
-    return out
 
 
 def game_health(now):
@@ -3896,10 +2574,6 @@ def c_production(now, rules, ctx):
     return out
 
 
-def c_v3(now, rules, ctx):
-    return {"v3." + k: U(str(why)) for k, why in sorted(rules["v3_owed"].items())}
-
-
 # ================================================= the token word list (what the blind digest withholds a line for)
 def tt_regex(rules):
     """The rules' token_talk.terms as one case-insensitive whole-word regex (each term is a regex fragment)."""
@@ -3907,17 +2581,6 @@ def tt_regex(rules):
     if not terms:
         raise RuntimeError("rules token_talk.terms is empty: no word list, no line can be checked")
     return re.compile(r"(?<![A-Za-z0-9_])(?:" + "|".join(terms) + r")(?![A-Za-z0-9_])", re.I)
-
-
-def c_evidence(now, rules, ctx):
-    """close_evidence chain findings in its 30-day window (EVIDENCE_CUTOVER_CLONES_SYNC_CHECK): every tamper -- an
-    old-code append, a hand edit, a deleted line -- is counted and named (file, line, kind) so its alarm target files
-    it. close_evidence's own lookup() scopes the doubt; this is the loud half."""
-    import close_evidence as ce
-    fs = ce.tamper_findings()
-    first = ["%s line %s %s: %s" % (Path(f["file"]).name, f["line"] or "-", f["kind"], f["msg"]) for f in fs[:5]]
-    return {"evidence.tamper": M(len(fs), "close_evidence tamper findings (30-day window)", first=first,
-                                 kinds=sorted({f["kind"] for f in fs}))}
 
 
 def c_companion(now, rules, ctx):
@@ -3981,45 +2644,6 @@ def st_suppressed(points, fam):
 # ---------------------------------------------------------------- seats: idle with work ready, from the Dispatcher (OP2)
 ST_KEYS = ("seats.idle_with_work_min", "seats.paused", "seats.distressed", "seats.cause")
 ST_RANGES = ("seats.paused", "seats.tick_age_s", "seats.idle_with_work_min", "seats.blind")
-
-
-def role_use_module():
-    p = HERE.parent / "rimflow" / "role_use.py"
-    spec = importlib.util.spec_from_file_location("role_use", p)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def c_roles(now, rules, ctx):
-    """roles.<role>.* (RO1): report-only, from role_use.py over the ledger c_flow read. A share under range two weeks
-    running asks the Conductor for a named fix. Nothing here alarms; a ledger not seen is UNMEASURED, and so is a role
-    with no output, whose share does not exist."""
-    cfg = rules.get("roles")
-    if not isinstance(cfg, dict) or not isinstance(cfg.get("roles"), dict):
-        return {"roles._collector": U("ops_watch_rules.json has no roles block")}
-    RU = role_use_module()
-    events = ctx.get("events")
-    if events is None:
-        import ops_ledger as pc
-        events = pc.read_ledger(origin=rerun_root())
-    if not events:
-        return {"roles._collector": U("the ledger read empty")}
-    span, ms, pts = cfg["week_days"] * DAY, ranges_of(rules), {}
-    this, last = RU.read(events, cfg, now - span, now), RU.read(events, cfg, now - 2 * span, now - span)
-    for role, g in this.items():
-        key, m = "roles.%s.acted_share" % role, {"m": "MEASURED"}
-        detail = {k: g[k] for k in ("outputs", "acted", "items", "items_coarse")}
-        detail.update(untouched=len(g["untouched"]), untouched_coarse=len(g["untouched_coarse"]))
-        names = g["untouched"][:20]
-        pts[key] = M(g["acted_share"], "share", untouched_items=names, **detail) if g["outputs"] \
-            else U("%s has no output this week: runs and silent_days say why" % role, "share")
-        pts["roles.%s.runs" % role] = M(g["runs"], "runs")
-        pts["roles.%s.silent_days" % role] = M(g["silent_days"], "days of %d" % g["days"])
-        was = last[role]["acted_share"]
-        pts["roles.%s.weeks_under" % role] = M(RU.weeks_under(g["acted_share"], was, lambda v: base_class(ms[key], v) == "under"),
-                                               "weeks", last_week=was) if key in ms else U("no range for " + key, "weeks")
-    return pts
 
 
 def st_dir(cfg) -> Path:
@@ -4269,239 +2893,7 @@ def _q_dirs(q, now, pcache, cpath):
     return plist, alist, marks
 
 
-def _iso_epoch(s):
-    try:
-        return calendar.timegm(time.strptime(str(s)[:19], "%Y-%m-%dT%H:%M:%S"))
-    except (TypeError, ValueError):
-        return None
-
-
-def _q_designer(q, now, pcache, cpath):
-    """The Designer's concepts (DESIGNER_STALL_MONITOR_READY_AND_FORGOTTEN): the Designer is run-now only, so a concept
-    whose stage.json reads status=ready waits on someone launching it, and nothing else notices (FlowWorks sat at
-    stage 2 ready for 12 h+ on 2026-11-04). Each ready concept is pending since it last moved: the later of its last
-    history row (a run's open or close, an unblock, a reopen) and its open run's start. Pending times only, no marks,
-    so the stall is the OLDEST ready concept's (a run on one concept never hides another left behind); a run open
-    longer than the threshold with no close is a stall too (measured runs take 2 to 11 min). A concept at
-    waiting_owner whose owner has ANSWERED (designer_stage.owner_moved; DESIGNER_ANSWERED_MONITOR_WAITING_ON_NOBODY)
-    is pending too, since his answer (designer_stage.owner_answered_at): only a run's open moves it back to ready, so
-    it is forgotten the same way. One still waiting on him, blocked or locked is not pending, nor is a concept no run
-    has opened (role_launch.never_opened: it waits on a hand run-now, the sweep's rule), nor is a ready concept
-    whose rejected last result is PARKED (designer_stage.rejection_parked, the rule role_launch.chain_sweep retries
-    by; RELAPSE_QUEUES_FIX_DIED_TWICE), nor one whose open waits on his word (designer_stage.owner_parked: a standing
-    park, or the loop past its ceiling): the stall alarm counts exactly what the sweep should have moved. root: the concepts dir
-    (default designer_stage.concepts_root(), the Designer clone's design/concepts); repo: the clone whose OWNER shard
-    is read (default designer_stage.REPO; the concept's own clone is read too); a missing root, a stage.json that does
-    not parse, a ready concept with no readable time, or a waiting concept whose OWNER shard is unreadable is blind. A
-    ready concept the launcher holds on the per-concept daily chain cap (role_launch.chain_capped; the dispatcher's
-    state.json, RIMMANDRAKE_SKIP_CHAIN_CAPPED_CONCEPTS_IN_DESIGNER_STALL) is not pending either; an unreadable
-    dispatcher state is blind. Nor is a codex-lane concept whose asked DesignerCodex run the launcher holds at Codex's
-    leave line (role_launch.codex_held; queues-20261210073517), nor one that waits on a calibrated coverage brief
-    (role_launch.judge_wait: the calibration's own alarm stands)."""
-    rf = str(HERE.parent / "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    import designer_stage as DS
-    repo = q.get("repo") or DS.REPO
-    if q.get("root"):
-        root = Path(q["root"])
-    else:
-        root = Path(DS.concepts_root())
-    if not root.is_dir():
-        raise OSError("concepts dir missing: %s" % root)
-    runs_dir = Path(q.get("runs_dir") or os.path.join(
-        os.environ.get("RM_DISPATCHER_STATE", "/mnt/d/ClaudeWork/rimmandrake/dispatcher"), "roles"))
-    plist, alist, marks = [], [], []
-    import role_launch as RL
-    sdir = os.environ.get("RM_DISPATCHER_STATE", "/mnt/d/ClaudeWork/rimmandrake/dispatcher")
-    state_file = q.get("state_file") or os.path.join(sdir, "state.json")
-    dstate = []     # the dispatcher state, read once and only when a ready concept needs it (unreadable: blind)
-
-    def chain_capped(st_, folder):
-        """The launcher holds this ready concept on the daily chain cap (role_launch.chain_capped, the one rule). The
-        concept is matched to its chain_day key by folder name: the key is the path the launcher was given."""
-        if not dstate:
-            with open(state_file, encoding="utf-8") as fh:
-                d = json.load(fh)
-            if not isinstance(d, dict) or not isinstance(d.get("roles"), dict):
-                raise ValueError("dispatcher state has no roles object: %s" % state_file)
-            import dispatcher as D      # the role rows with their store caps (chain_max_per_day: step role-caps)
-            rows = {r.get("name"): r for r in D.load_schedule().get("roles") or [] if isinstance(r, dict)}
-            dstate.extend((d, rows))
-        role = "DesignerCodex" if st_.get("runner") == "codex" else "Designer"
-        rs = dstate[0]["roles"].get(role) or {}
-        cfg = dstate[1].get(role)
-        if not isinstance(cfg, dict):
-            raise ValueError("the schedule has no %s role row: its chain cap cannot be read" % role)
-        day = RL.day_of(now)
-        want = os.path.basename(os.path.normpath(str(folder)))
-        key = next((k[len(day) + 1:] for k in (rs.get("chain_day") or {})
-                    if k.startswith(day + " ") and os.path.basename(os.path.normpath(k[len(day) + 1:])) == want), None)
-        return key is not None and RL.chain_capped(rs, cfg, key, st_.get("stage"), now)
-
-    def codex_held(st_, folder):
-        """A codex-lane concept whose asked DesignerCodex run-now the launcher holds at Codex's leave line
-        (role_launch.codex_held, the one rule; role:DesignerCodex:codex_stop said so once): it waits on a real stop,
-        not on a forgotten chain (queues-20261210073517). Reads the same dispatcher state (unreadable: blind)."""
-        if st_.get("runner") != "codex":
-            return False
-        if not dstate:
-            chain_capped(st_, folder)       # loads dstate (and raises on an unreadable state)
-        return bool(RL.codex_held(dstate[0]["roles"].get("DesignerCodex") or {}, folder))
-    import mod_owner_hold as OH
-    holds = OH.load()       # a concept the owner holds is not pending (mod_owner_hold.py); an unreadable file is blind
-    for f in sorted(root.glob("*/stage.json")):
-        if OH.key(f.parent) in holds:
-            continue
-        with open(f, encoding="utf-8") as fh:
-            st = json.load(fh)
-        if not isinstance(st, dict):
-            raise ValueError("stage.json is not an object: %s" % f)
-        if st.get("runner") == "codex":     # the Codex lane's own marks (queues-20261116013824): a stage it landed ...
-            for h in (st.get("history") or []):
-                t = _iso_epoch(h.get("at")) if isinstance(h, dict) else None
-                if t is not None:
-                    marks.append(t)
-        run_id = (st.get("running") or {}).get("run") if isinstance(st.get("running"), dict) else None
-        if run_id and runs_dir.is_dir():    # ... and a live run's files (events, stderr, spend) in the dispatcher's roles dir
-            for rf_ in runs_dir.glob(glob.escape(str(run_id)) + ".*"):
-                try:
-                    marks.append(rf_.stat().st_mtime)
-                except OSError:
-                    pass
-        run_at = _iso_epoch((st.get("running") or {}).get("at")) if isinstance(st.get("running"), dict) else None
-        if run_at is not None:
-            alist.append(run_at)
-        if st.get("status") == "waiting_owner":
-            try:
-                ans = DS.owner_answered_at(st, str(f.parent), repo)
-            except DS.Refused as e:
-                raise OSError("%s: %s" % (f, e))
-            if ans is not None:
-                plist.append(max(t for t in (ans, run_at) if t is not None))
-            continue
-        if st.get("status") != "ready":
-            continue
-        if RL.never_opened(st):
-            continue      # the sweep's own rule: a new concept waits on a hand run-now, not on a stalled chain
-        if DS.rejection_parked(st, repo):
-            continue      # the sweep's own rule: a retry cannot help; role_launch.parked_record says so
-        if DS.owner_parked(st, str(f.parent), repo):
-            continue      # the sweep's own rule: its open waits on his word (roles-20261210041937)
-        if chain_capped(st, f.parent):
-            continue      # held on the daily chain cap: role:<Role>:chain_cap already said so once (the same rule)
-        if codex_held(st, f.parent):
-            continue      # held at Codex's leave line: role:DesignerCodex:codex_stop already said so once (the same rule)
-        if RL.judge_wait(str(f.parent)):
-            continue      # waits on a calibrated coverage brief (role_launch.judge_wait, the same rule): its alarm stands
-        hs = [h for h in (st.get("history") or []) if isinstance(h, dict)]
-        last = _iso_epoch(hs[-1].get("at")) if hs else None
-        if last is None and run_at is None:
-            raise ValueError("ready concept with no readable history or run time: %s" % f)
-        plist.append(max(t for t in (last, run_at) if t is not None))
-    return plist, alist, marks
-
-
-TESTQ_DOOR = None      # a selftest's stand-in for testq.pending_refusals; None asks the real door
-
-
-def testq_door():
-    """-> the testq queueing door asked of pending jobs: testq.pending_refusals ({job id: why} for each job it refuses
-    now), or the selftest's TESTQ_DOOR."""
-    if TESTQ_DOOR is not None:
-        return TESTQ_DOOR
-    before = list(sys.path)
-    tq = str(HERE / "testq")
-    if tq not in sys.path:
-        sys.path.append(tq)
-    try:
-        import testq
-    finally:    # testq puts its folder first; behind ours, its repeat_guard.py cannot shadow rimflow's
-        sys.path[:] = before + [x for x in sys.path if x not in before]
-    return testq.pending_refusals
-
-
-def testq_lane_held(q, now):
-    """True when the testq steward reads HELD with no fault, written within 5 min (steward.json beside the pending
-    dir): every Steve game is held outside testq by a live driver (a visit's own guard), so a pending job waits by
-    design and is no stall. The danger it leaves unwatched is a driver that never lets go; that stays watched by the
-    steward's own incident clock and maturation.ingame_visit_stuck_h. A file that is missing, stale or unreadable
-    is not HELD: every pending job counts (rings, never a calm 0)."""
-    try:
-        sj = json.loads((Path(q["pending"]).parent / "steward.json").read_text(encoding="utf-8"))
-        return (sj.get("state") == "HELD" and sj.get("fault") is False
-                and now - float(sj.get("written") or 0) <= 300)
-    except (OSError, ValueError, TypeError, KeyError, AttributeError):
-        return False
-
-
-def testq_held_end(q, tail_bytes=131072):
-    """Epoch of the newest steward state change out of a clean HELD (HELD entered with fault false), read from the tail
-    of steward.jsonl beside the pending dir, else None. A clean hold is a wait by design, so its end is a movement mark
-    like a pause's end: a pending job stalls from the moment the hold ended, not from its own start (2026-12-12 19:59Z:
-    a 6 min ssh blip to SteveDesktop rang QUEUE_STALLED at 256.8 min on a canary its own visit held since 15:48Z). A
-    hold end whose entry into HELD is not in the tail, a HELD that carried a fault, or a log that cannot be read gives
-    None: the job counts from its start (rings, never a calm 0)."""
-    try:
-        with open(Path(q["pending"]).parent / "steward.jsonl", "rb") as f:
-            f.seek(0, os.SEEK_END)
-            f.seek(max(0, f.tell() - tail_bytes))
-            lines = f.read().decode("utf-8", "replace").splitlines()
-    except OSError:
-        return None
-    end, prev = None, None
-    for line in lines:
-        if '"state"' not in line:
-            continue
-        try:
-            ev = json.loads(line)
-        except ValueError:
-            continue
-        if not isinstance(ev, dict) or ev.get("event") != "state":
-            continue
-        if (prev is not None and ev.get("from") == "HELD" and prev.get("state") == "HELD"
-                and prev.get("fault") is False):
-            try:
-                end = calendar.timegm(time.strptime(ev["ts"], "%Y-%m-%dT%H:%M:%SZ"))
-            except (KeyError, TypeError, ValueError):
-                pass
-        prev = ev
-    return end
-
-
-def _q_testq(q, now, pcache, cpath):
-    """The testq lane: the directory form (_q_dirs), less each pending job that its queueing door refuses now
-    (testq.pending_refusals: his hold, the one-mod rule, the host switch). Such a job waits in pending by design and is
-    admitted once the door lets it through, so its wait is no stall (OPS_TESTQ_UNSTICK_ECPK_LZZW, 2026-12-04: a Gimme
-    Some Slack guard job queued 2 s before the mod left the advancing list rang QUEUE_STALLED at 23 min). A job file
-    that does not parse stays counted, and a door that cannot be asked leaves every pending job counted: it rings,
-    never a calm 0."""
-    plist, alist, marks = _q_dirs(q, now, pcache, cpath)
-    if not plist:
-        return plist, alist, marks
-    if testq_lane_held(q, now):     # every Steve game is held by a live driver: the lane waits by design
-        return [], alist, marks
-    marks = list(marks) + [testq_held_end(q)]     # the end of a clean hold is movement; None is dropped by c_queues
-    pend, jobs = q["pending"], {}
-    for name in os.listdir(pend):
-        if not name.endswith(".json"):
-            continue
-        try:
-            with open(os.path.join(pend, name), encoding="utf-8") as f:
-                job = json.load(f)
-        except (OSError, ValueError):     # claimed meanwhile, or unreadable: it stays counted
-            continue
-        if isinstance(job, dict) and job.get("id"):
-            jobs[name] = job
-    try:
-        refused = testq_door()(list(jobs.values())) or {}
-    except Exception:  # noqa: BLE001 - a door that cannot be asked refuses nothing here: every job counts
-        refused = {}
-    held = {name for name, job in jobs.items() if job["id"] in refused}
-    return (_mtimes(pend, "*.json", skip=held) if held else plist), alist, marks
-
-
-QUEUE_READERS = {"dirs": _q_dirs, "designer_stage": _q_designer, "testq": _q_testq}
+QUEUE_READERS = {"dirs": _q_dirs}
 
 
 def c_queues(now, rules, ctx):
@@ -4613,302 +3005,12 @@ def c_wrapup(now, rules, ctx):
     return out
 
 
-from mod_next import READING_MAX_AGE_S as MATURATION_READING_MAX_AGE_S  # noqa: E402  one dead-tick age for page and alarm
-INGAME_VISIT_OWED_KEY = "maturation.ingame_visit_owed_no_driver_min"
 # budget: danger=a hung lock or unit query holds the sense pass; evidence=game_lock.py query all --json, a python start,
 # budget: took 0.134 s at load 4 on SteveDesktop (2026-12-14) and passed 0.25 s under run_selftests.py's six workers,
 # budget: so the visit read UNMEASURED; longest=0.134s, about 20x; beat_deadline still caps it inside a sense beat
 INGAME_LOCK_QUERY_S = 3.0
 
 
-def planned_stop(rd, mod):
-    """-> the dispatch row's planned stop of `mod`, or "": the pipeline's pause (of all or of the mod: the row's
-    pipeline_paused, klass planned) or `pipe off` (klass held). Such a visit has no driver by plan, not by a fault
-    (FlowWorks visit 15 sat 4 h under his PIPELINE PAUSED (all) of 2026-11-29 and INGAME_VISIT_NO_DRIVER rang)."""
-    row = _obj(_obj(rd.get("mods")).get(mod))
-    if row.get("pipeline_paused"):
-        return str(row["pipeline_paused"])
-    return str(row.get("why") or row.get("klass")) if row.get("klass") in ("planned", "held") else ""
-
-
-def account_stop(rd, mod):
-    """-> the dispatch row's account gate text when the fleet is stopped by the account plan (every Claude account at its
-    line; nothing starts until a reset), else "". Such a visit has no driver by plan, and accounts.fleet_stop_h and the
-    runway alarms already ring it; the visit clock starts again at the reset, so a stall after it still rings within
-    4 h (DirectSun visit 3, 2026-12-16: rang at 4.1 h with every Claude account at its line and 14 h to the first reset,
-    on the 49th outage of this alarm)."""
-    row = _obj(_obj(rd.get("mods")).get(mod))
-    why = str(row.get("why") or "")
-    if row.get("decision") == "account_hold" and "the fleet is stopped" in why:
-        return why
-    return ""
-
-
-def far_run(unit):
-    """True when this machine's run record puts `unit` on another host, still launching or running: that host's run,
-    which this machine's systemd never holds. The dispatch tick named it live after reading it through its host
-    (detached_helper.live_status, which copies a host's end into the record), so the sense beat runs no ssh. An
-    unreadable or absent record is False: the unit is then probed here as before. (FlowWorks visit 3, 2026-12-10: the
-    driver ran on SteveDesktop and the alarm rang "no driver" at 34 min.)"""
-    import detached_helper as DH
-    try:
-        rec = DH.read_record(unit, create=False)
-    except Exception:  # noqa: BLE001 - no record read: the local probe decides, as before
-        return False
-    return isinstance(rec, dict) and bool(rec.get("host")) and rec.get("status") in ("launching", "running")
-
-
-def ingame_visit_owed(now, rd, last, rules):
-    """Longest observed wait with bridge checks owed and no Arch lock holder or live pipeline driver. A visit under a
-    planned stop (`planned_stop`) waits by plan: it reads like a held one. A visit the tick holds at slots_full is driven
-    by the tick: with nothing else waiting it reads 0 `queued`, and so does a visit it holds `repairing` until the
-    verified pointer holds its repair's fix (maturation_dispatch.landing_wait), one it holds `bridge_held` with every game it
-    tried taken (the row's games_full), one whose driver the carry step holds waiting (`carry_waits`), and one whose named
-    unit is a whole job the lane holds queued (the row's whole_queued: maturation_dispatch.queued_whole_jobs). A named unit that runs on another host (`far_run`, or a whole job in
-    the row's far_live: maturation_dispatch.far_live) is a driver."""
-    unit = "min of visit with bridge checks owed"
-    at = epoch(rd.get("at"))
-    if at is None or at > now + 300 or now - at > MATURATION_READING_MAX_AGE_S:
-        return U("the dispatch reading has no current timestamp", unit)
-    entries = rd.get("ingame_testq")
-    if not isinstance(entries, dict):
-        return U("no in-game visit block: %s" % (rd.get("ingame_testq_error") or "dispatch has not written it"), unit)
-    waiting = {}
-    for mod, e in entries.items():
-        if not isinstance(e, dict) or e.get("hold_unreadable") or e.get("error"):
-            return U("%s: %s" % (mod, _obj(e).get("error") or "visit or hold unreadable"), unit)
-        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met" or planned_stop(rd, mod):
-            continue
-        checks = e.get("bridge_checks")
-        if not isinstance(checks, list):
-            return U("%s: %s" % (mod, e.get("bridge_checks_error") or "no bridge checks reading"), unit)
-        if checks:
-            opened = epoch(e.get("opened"))
-            if opened is None or opened > now:
-                return U("%s: visit opening unreadable (%r)" % (mod, e.get("opened")), unit)
-            waiting[mod] = opened, e.get("visit"), len(checks)
-    if not waiting:
-        return M(0, unit, state="quiet")
-
-    import game_names
-    if game_names.machine() != "archmagi":
-        return U("could not look at Arch locks on this host", unit)
-    deadline = beat_deadline()
-    timeout = INGAME_LOCK_QUERY_S if deadline is None else min(INGAME_LOCK_QUERY_S, deadline - time.time())
-    if timeout <= 0:
-        return U("could not look at Arch locks: sense beat out of time", unit)
-    query_until = time.monotonic() + timeout
-
-    def probe(cmd, *, timeout, **kw):
-        left = min(timeout, query_until - time.monotonic())
-        if left <= 0:
-            raise subprocess.TimeoutExpired(cmd, 0)
-        return subprocess.run(cmd, timeout=left, **kw)
-
-    cmd = [sys.executable, str(HERE.parent / "rimflow" / "game_lock.py"), "query", "all", "--json"]
-    try:
-        r = probe(cmd, capture_output=True, text=True, timeout=timeout)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return U("could not look at Arch locks: %s" % e, unit)
-    if r.returncode not in (0, 2):
-        return U("Arch lock query failed (exit %s): %s" % (r.returncode, r.stderr.strip()), unit)
-    locks = [g for g in json.loads(r.stdout)["games"] if g.get("game") in ("a", "b")]
-    if {g.get("game") for g in locks} != {"a", "b"}:
-        return U("could not look at both Arch locks", unit)
-    for g in locks:
-        if g.get("code") == 2 or g.get("state") not in ("FREE", "HELD", "HIS_HOLD"):
-            return U(g.get("line") or "could not look at an Arch lock", unit)
-    purposes = [g.get("purpose") or "" for g in locks if g["state"] == "HELD" or g.get("owner_hold")]
-    waiting = {mod: v for mod, v in waiting.items() if not any(
-        re.search(r"(?<![A-Za-z0-9])%s(?![A-Za-z0-9])" % re.escape(mod), purpose, re.I) for purpose in purposes)}
-    queued = []
-    for mod, (_, visit, _) in list(waiting.items()):
-        row = _obj(_obj(rd.get("mods")).get(mod))
-        live = row.get("live")
-        if row.get("stage") != "in_game" or not isinstance(live, list):
-            return U("%s: dispatch could not read the in-game running units" % mod, unit)
-        if row.get("visit") not in (None, visit):
-            continue
-        if row.get("decision") == "slots_full":
-            # the tick holds it for a Claude run slot under the live-run cap and launches it when one frees: the tick is
-            # its driver. A visit starved there is ingame_visit_stuck's (GimmeSomeSlack, Pyrelands and UtilityCreatures
-            # sat at slots_full on Archmagi's load 2026-12-09, and this alarm reopened OPS_INGAME_VISIT_DRIVE_DPOF again)
-            del waiting[mod]
-            queued.append(mod)
-            continue
-        if row.get("decision") == "repairing" and _obj(row.get("landing")).get("held") is False:
-            # its repair run ended done and the tick launches once the code it runs holds the fix: the tip check moves
-            # the verified pointer, the tick drives the rest. A pointer that never moves starves it: ingame_visit_stuck's
-            # (ExplosiveKnockback visit 1 rang "no driver" at 32 min on 2026-12-11, its pointer behind reds on main)
-            del waiting[mod]
-            queued.append(mod)
-            continue
-        if row.get("decision") == "bridge_held" and row.get("games_full"):
-            # every game the tick tried is held: it launches when one frees, so the tick is the driver. A game that
-            # never frees starves it: ingame_visit_stuck's (ExplosiveKnockback and LeaningScrub rang "no driver" on
-            # 2026-12-13 with ArchBig, ArchSmall, Steve1 and Steve2 all held by live runs)
-            del waiting[mod]
-            queued.append(mod)
-            continue
-        if row.get("decision") == "account_hold":
-            # the Dispatcher's account pick holds every Claude launch (the plan's pacing line, an account at runway 0, a
-            # planned account switch) and the tick launches the visit's driver when the gate lifts: the tick is the
-            # driver. A hold that never lifts starves it: ingame_visit_stuck's (DirectSun visit 3 rang "no driver" at
-            # 31 min on 2026-12-16 with its row at account_hold)
-            del waiting[mod]
-            queued.append(mod)
-            continue
-        if row.get("decision") == "carry_waits":
-            # the tick's carry step holds the visit's driver waiting (a free game, a switch, the account gate) and carries
-            # it on when the wait lifts: the tick is the driver. A wait that never lifts starves it: ingame_visit_stuck's
-            # (DirectSun visit 2's continuation found every game held on 2026-12-13 and this alarm rang "no driver")
-            del waiting[mod]
-            queued.append(mod)
-            continue
-        if row.get("decision") == "launched" and _obj(row.get("launch")).get("rule") == "decide_ingame":
-            live = live + [row.get("unit")]
-        # a gate that waits on a run names that unit in waits_on, not in live: its zero-token rerun or deploy, or a run
-        # that writes the mod's files and was placed on no mod (decide_ingame's visit_writers, a fast add). The unit is
-        # the driver of the wait (a rerun ran 5325 s; the alarm called such a wait "no driver")
-        live = live + re.findall(r"(?<![A-Za-z0-9._-])(rm-[A-Za-z0-9._-]+)", str(row.get("waits_on") or ""))
-        lane_queued = set(row.get("whole_queued") or ()) & set(live)
-        live = [name for name in live if name not in lane_queued]
-        if lane_queued and not live:
-            # a whole job the lane holds queued for a machine with room: the lane sends it, so it is the driver; no
-            # systemd holds it yet (GimmeSomeSlack visit 3's steward Gemini job, 2026-12-13, read "not found")
-            del waiting[mod]
-            queued.append(mod)
-            continue
-        if live:
-            import role_launch
-            import run_alive
-            far = set(row.get("far_live") or ())
-            lives = {name: "active" if name in far or far_run(name)
-                     else run_alive.unit_fact(role_launch.unit_state(name, runner=probe))
-                     for name in live if isinstance(name, str) and name}
-            if "active" in lives.values():
-                del waiting[mod]
-            elif lane_queued:
-                del waiting[mod]
-                queued.append(mod)
-            elif "unknown" in lives.values() or any(not isinstance(name, str) or not name for name in live):
-                return U("%s: could not read the life of an in-game run (%s)" % (mod, live), unit)
-    if not waiting:
-        return M(0, unit, state="queued" if queued else "busy", **({"queued": ",".join(sorted(queued))} if queued else {}))
-    prior = {}
-    last_at = epoch(last.get("t"))
-    if last_at is not None and 0 <= now - last_at <= compose_max_age_s(rules)[0]:
-        p = _obj(last["points"].get(INGAME_VISIT_OWED_KEY))
-        x = _obj(p.get("x"))
-        if p.get("m") == "MEASURED" and x.get("state") == "waiting":
-            prior = _obj(x.get("waiting_since"))
-    waiting_since = {}
-    for mod, (opened, visit, _) in waiting.items():
-        old = _obj(prior.get(mod))
-        start = epoch(old.get("at"))
-        if old.get("visit") != visit or old.get("opened") != opened or start is None or not opened <= start <= last_at:
-            start = now
-        waiting_since[mod] = {"visit": visit, "opened": opened, "at": start}
-    mod = min(waiting_since, key=lambda m: waiting_since[m]["at"])
-    _, visit, n = waiting[mod]
-    minutes = (now - waiting_since[mod]["at"]) / 60
-    return M(minutes, unit, state="waiting", waiting={m: v[2] for m, v in waiting.items()},
-             waiting_since=waiting_since,
-             said="%s visit %s has %d bridge check(s) owed and no driver (waiting %d min)" % (mod, visit, n, minutes))
-
-
-INGAME_VISIT_STUCK_KEY = "maturation.ingame_visit_stuck_h"
-VISIT_PROGRESS = "visit_progress.json"
-
-
-def ingame_visit_stuck(now, rd):
-    """INGAME_VISIT_STUCK_KEY: the hours since a check of an open in-game visit with owed bridge checks last ran (its
-    ran_in_visit grew or its owed list got shorter), the longest over the mods. The no-driver clock above restarts on any
-    run that touches the mod; this one restarts only on progress (design/specs/2026-11-24-ingame-visit-owed/boundary.md,
-    visit-stuck-*). The clock lives in ops_dir()/VISIT_PROGRESS, so an UNMEASURED pass keeps it; a torn file starts
-    it again."""
-    unit = "h since a check of an open visit last ran"
-    at = epoch(rd.get("at"))
-    if at is None or at > now + 300 or now - at > MATURATION_READING_MAX_AGE_S:
-        return U("the dispatch reading has no current timestamp", unit)
-    entries = rd.get("ingame_testq")
-    if not isinstance(entries, dict):
-        return U("no in-game visit block: %s" % (rd.get("ingame_testq_error") or "dispatch has not written it"), unit)
-    owed = {}
-    for mod, e in entries.items():
-        if not isinstance(e, dict) or e.get("hold_unreadable") or e.get("error"):
-            return U("%s: %s" % (mod, _obj(e).get("error") or "visit or hold unreadable"), unit)
-        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met" or planned_stop(rd, mod) or account_stop(rd, mod):
-            continue
-        checks = e.get("bridge_checks")
-        if not isinstance(checks, list):
-            return U("%s: %s" % (mod, e.get("bridge_checks_error") or "no bridge checks reading"), unit)
-        if checks:
-            ran = e.get("ran_in_visit")
-            owed[mod] = {"visit": e.get("visit"), "n": len(checks), "ran": len(ran) if isinstance(ran, list) else 0}
-    path = ops_dir() / VISIT_PROGRESS
-    try:
-        prior = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        prior = prior if isinstance(prior, dict) else {}
-    except (OSError, ValueError):
-        prior = {}                                  # a torn clock starts again: never an age it did not see
-    clock = {}
-    for mod, cur in owed.items():
-        old = _obj(prior.get(mod))
-        start = epoch(old.get("at"))
-        moved = (old.get("visit") != cur["visit"] or start is None or start > now
-                 or cur["n"] < (old.get("n") if isinstance(old.get("n"), int) else 0)
-                 or cur["ran"] > (old.get("ran") if isinstance(old.get("ran"), int) else 0))
-        clock[mod] = dict(cur, at=now if moved else start)
-    atomic_json(path, clock)
-    if not clock:
-        return M(0, unit, state="quiet")
-    mod = min(clock, key=lambda m: clock[m]["at"])
-    hours = round((now - clock[mod]["at"]) / 3600, 2)
-    return M(hours, unit, state="owed", mods=",".join(sorted(clock)),
-             said="%s visit %s: %d bridge check(s) owed and none run for %.1f h" % (
-                 mod, clock[mod]["visit"], clock[mod]["n"], hours))
-
-
-# danger: a dead list tick whose last streak still reads as now. rm-list-dispatch.timer ticks every 10 min; 6 missed ticks
-# is a dead tick. It ends no work: the metric reads UNMEASURED.
-LIST_READING_MAX_AGE_S = 3600
-LIST_BLIND_KEY = "maturation.list_gate_blind_passes"
-
-
-def list_gate_blind(now):
-    """LIST_BLIND_KEY: the applied list_dispatch ticks in a row that held work on a reading that could not be made
-    (list_dispatch.blind_hold), with the gate, the cause (it names the file) and the count of held items. Its alarm
-    OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK fires past the rules' line. A missing, torn or stale reading is
-    UNMEASURED, never 0 (RIMMANDRAKE_SCOPE_COULD_NOT_LOOK_ONE_STRAY_FILE_HELD_ELEVEN_TICKETS: 11 ready items held for
-    about a day on 123 unreadable sign-of-life files, and nothing told)."""
-    rf = str(HERE.parent / "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    try:
-        import list_dispatch as LD
-        p = os.path.join(LD.sdir(create=False), "reading.json")
-        with open(p, encoding="utf-8") as f:
-            rd = json.load(f)
-        age = now - float(rd.get("at") or 0)
-        if age > LIST_READING_MAX_AGE_S:
-            return U("list_dispatch reading %s is %d min old (the tick is not ticking)" % (p, age / 60), "passes")
-        if not rd.get("apply"):
-            return U("list_dispatch reading %s is a dry tick's" % p, "passes")
-        bh = rd.get("blind_hold")
-        if not isinstance(bh, dict) or not isinstance(bh.get("passes"), int):
-            return U("no blind_hold block in %s" % p, "passes")
-        if not bh["passes"]:
-            return M(0, "passes", held=0)
-        said = "%s held %s item(s) on a could-not-look for %d passes: %s" % (
-            bh.get("gate"), bh.get("held"), bh["passes"], bh.get("cause"))
-        return M(bh["passes"], "passes", held=bh.get("held"), gate=bh.get("gate"), cause=bh.get("cause"),
-                 items=",".join(bh.get("items") or []), said=said)
-    except Exception as e:  # noqa: BLE001  could not look is never "nothing held"
-        return U("%s: %s" % (type(e).__name__, e), "passes")
-
-
-LIST_IDLE_KEY = "maturation.list_idle_room_held"
 PLACEHOLDER_KEY = "maturation.placeholder_switches"
 PLACEHOLDER_WHYS = {"", "test", "testing", "tmp", "temp", "x", "xx", "xxx", "foo", "bar", "debug", "todo", "wip", "asdf"}
 
@@ -4937,88 +3039,8 @@ def placeholder_switches(now, rows=None, reader=None):
                             for r in bad[:4]))
 
 
-def list_idle_room(now):
-    """LIST_IDLE_KEY: the startable tickets that the newest applied list_dispatch tick held at a room gate for over 30
-    min while a free lane slot fitted them (list_dispatch.idle_room), with the free rooms, the gates and the tickets.
-    Its alarm OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM fires past 0. A missing, torn or stale reading, or a dry
-    tick's, is UNMEASURED, never 0."""
-    rf = str(HERE.parent / "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    try:
-        import list_dispatch as LD
-        p = os.path.join(LD.sdir(create=False), "reading.json")
-        with open(p, encoding="utf-8") as f:
-            rd = json.load(f)
-        age = now - float(rd.get("at") or 0)
-        if age > LIST_READING_MAX_AGE_S:
-            return U("list_dispatch reading %s is %d min old (the tick is not ticking)" % (p, age / 60), "tickets")
-        if not rd.get("apply"):
-            return U("list_dispatch reading %s is a dry tick's" % p, "tickets")
-        ir = rd.get("idle_room")
-        if not isinstance(ir, dict) or not isinstance(ir.get("n"), int):
-            return U("no idle_room block in %s" % p, "tickets")
-        if not ir["n"]:
-            return M(0, "tickets", free=",".join(ir.get("free") or []))
-        tk = ir.get("tickets") or []
-        said = "the Workshop lane held %d startable ticket(s) up to %s min while %s had a free slot: %s" % (
-            ir["n"], ir.get("minutes"), "+".join(ir.get("free") or []),
-            ", ".join("%s (%s)" % (t.get("item"), t.get("gate")) for t in tk[:4]))
-        return M(ir["n"], "tickets", free=",".join(ir.get("free") or []), key=ir.get("key"),
-                 items=",".join(t.get("item", "") for t in tk), said=said)
-    except Exception as e:  # noqa: BLE001  could not look is never "nothing held"
-        return U("%s: %s" % (type(e).__name__, e), "tickets")
-
-
-# The Dispatch tick's memory peak (rm-maturation-dispatch.service, MemoryMax=1G), read by the tick's outcome check from
-# the user journal (item RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). The holds file is rewritten only on a
-# HOLDS verdict, so a live promise on its age reopens the item when the peak comes back (rm-deadman).
-TICK_PEAK_KEY = "maturation.tick_peak_mb"
-TICK_PEAK_HOLDS = "tick_peak_holds.json"
-
-
-def tick_peak_reading(now, read=None):
-    """-> the highest memory peak of the newest Dispatch ticks (MB) with the outcome check's verdict over the launching
-    ticks the journal holds (up to the check's count: a day with few launches is no relapse); on a HOLDS verdict, the
-    holds file in ops_dir() is rewritten. A journal it cannot read, or one with too few ticks, is UNMEASURED and writes
-    nothing."""
-    acc = str(HERE.parent / "rimflow" / "acceptance")
-    if acc not in sys.path:
-        sys.path.insert(0, acc)
-    import tick_peak_accept as TPA
-    try:
-        rows = TPA.ticks((read or TPA.journal)())
-    except OSError as e:
-        return U("the tick journal: %s" % e, "MB")
-    code, lines = TPA.verdict(rows, min(TPA.LAUNCHES, len([r for r in rows if r[3]])))
-    if code == 2:
-        return U(lines[0], "MB")
-    recent, launch = rows[-TPA.RECENT:], [r for r in rows if r[3]][-TPA.LAUNCHES:]
-    if code == 0:
-        atomic_json(ops_dir() / TICK_PEAK_HOLDS, {"at": iso(now), "t": now, "line": lines[0]})
-    return M(round(max(r[1] for r in recent)), "MB, the highest memory peak of the newest %d Dispatch ticks" % len(recent),
-             verdict="holds" if code == 0 else "fails", lines=lines[:3], limit_mb=TPA.LIMIT_MB,
-             launch_peaks_mb=[round(r[1]) for r in launch])
-
-
-def paused_past_line(rd, rules):
-    """maturation.paused: the mods paused for at least the rule's paused_min line (OPS_MATURATION_MOD_PAUSED_FYEB_TQUY:
-    with no line, pauses the pipeline cleared itself within the hour rang it twice of five times on 2026-12-11;
-    selftest_paused_alarm_line.py). A mod's minutes are its paused_min, or its class clock for_min in a reading written
-    before paused_min; a paused mod with neither counts as past the line. `brief` counts the paused mods under it."""
-    row = next((t for t in (rules.get("targets") or []) if isinstance(t, dict) and t.get("key") == "maturation.paused"),
-               {}) if isinstance(rules, dict) else {}
-    line = row.get("paused_min") or 0
-    mods = rd.get("mods") or {}
-    long, brief = [], 0
-    for txt in rd.get("paused") or []:
-        m = mods.get(str(txt).partition(":")[0]) or {}
-        n = m.get("paused_min", m.get("for_min"))
-        if isinstance(n, (int, float)) and n < line:
-            brief += 1
-        else:
-            long.append("%s (%s min)" % (txt, n) if n is not None else txt)
-    return M(len(long), "mods", first=long[:4], brief=brief, line_min=line)
+# budget: danger=a dead metronome leaves an old "level" reading standing; ends no work: the alarm reads UNMEASURED
+UPKEEP_READING_MAX_AGE_S = 30 * 60
 
 
 def dispatch_clone_behind(now):
@@ -5030,7 +3052,7 @@ def dispatch_clone_behind(now):
         with open(p, encoding="utf-8") as f:
             rd = json.load(f)
         age = now - float(rd.get("at") or 0)
-        if age > MATURATION_READING_MAX_AGE_S:
+        if age > UPKEEP_READING_MAX_AGE_S:
             raise ValueError("reading %s is %d min old (the metronome's chores phase does not run)" % (p, age / 60))
         c = rd.get("clone") or {}
         if not c.get("measured"):
@@ -5042,58 +3064,9 @@ def dispatch_clone_behind(now):
 
 
 def c_maturation(now, rules, ctx):
-    """RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE: the longest an advancing mod at the offline build has
-    had work owed (build, a hand step, ready to advance) with nothing running on it, from maturation_dispatch.py's
-    reading (rm-maturation-dispatch.timer). Its alarm OPS_MATURATION_IDLE_ADVANCING_MOD fires over 60 min (the owner,
-    2026-11-14: four mods sat 6 to 9 h at Stage 3 unseen). A missing or stale reading is UNMEASURED, never 0."""
-    rf = str(HERE.parent / "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    out = {"maturation.clone_behind_min": dispatch_clone_behind(now)}
-    try:
-        import maturation_dispatch as MD
-        p = os.path.join(MD.sdir(), "reading.json")
-        with open(p, encoding="utf-8") as f:
-            rd = json.load(f)
-        age = now - float(rd.get("at") or 0)
-        if age > MATURATION_READING_MAX_AGE_S:
-            raise ValueError("reading %s is %d min old (the step is not ticking)" % (p, age / 60))
-        out["maturation.idle_owed_max_min"] = M(int(rd.get("idle_owed_max_min") or 0), "min",
-                                                mods=",".join(rd.get("idle_owed_mods") or []))
-        out["maturation.needs_conductor"] = M(len(rd.get("needs_conductor") or []), "lines",
-                                              first=(rd.get("needs_conductor") or [])[:4])
-        out["maturation.paused"] = paused_past_line(rd, rules)
-        out["maturation.stalled"] = M(len(rd.get("stalled") or []), "mods", mods=",".join(rd.get("stalled") or []))
-        h = rd.get("hand_acts")         # maturation_hands.observe: hand acts on the pipeline with no follow-up for a day
-        out["maturation.hand_acts_overdue"] = M(
-            h["overdue"], "acts", open=h.get("open"), oldest_h=h.get("oldest_h"), ids=",".join(h.get("ids") or [])
-        ) if isinstance(h, dict) and isinstance(h.get("overdue"), int) else U(
-            "no hand_acts block in %s (%s)" % (p, rd.get("hand_acts_error") or "maturation_hands.observe did not run"))
-    except Exception as e:  # noqa: BLE001
-        out[INGAME_VISIT_OWED_KEY] = U("%s: %s" % (type(e).__name__, e))
-        out[INGAME_VISIT_STUCK_KEY] = U("%s: %s" % (type(e).__name__, e), "h since a check of an open visit last ran")
-        out["maturation.hand_acts_overdue"] = U("%s: %s" % (type(e).__name__, str(e)))
-        out["maturation.idle_owed_max_min"] = U("%s: %s" % (type(e).__name__, str(e)))
-        out["maturation.needs_conductor"] = U("%s: %s" % (type(e).__name__, str(e)))
-        out["maturation.paused"] = U("%s: %s" % (type(e).__name__, str(e)))
-        out["maturation.stalled"] = U("%s: %s" % (type(e).__name__, str(e)))
-    else:
-        try:
-            out[INGAME_VISIT_OWED_KEY] = ingame_visit_owed(now, rd, ctx.get("last_record") or {}, rules)
-        except (ValueError, KeyError, AttributeError, TypeError) as e:
-            out[INGAME_VISIT_OWED_KEY] = U("in-game visit reading unreadable: %s: %s" % (type(e).__name__, e))
-        try:                                        # its own clock: a fault of the no-driver reading never blanks it
-            out[INGAME_VISIT_STUCK_KEY] = ingame_visit_stuck(now, rd)
-        except Exception as e:  # noqa: BLE001  one point's fault never stops the family
-            out[INGAME_VISIT_STUCK_KEY] = U("in-game visit progress unreadable: %s: %s" % (type(e).__name__, e))
-    out[LIST_BLIND_KEY] = list_gate_blind(now)      # its own reading: a fault of the mod step's reading never blanks it
-    out[LIST_IDLE_KEY] = list_idle_room(now)        # the same reading.json, its idle_room block
-    out[PLACEHOLDER_KEY] = placeholder_switches(now)  # its own reading: the control store's live switches
-    try:                                            # its own reading too: the journal, not the step's reading.json
-        out[TICK_PEAK_KEY] = tick_peak_reading(now)
-    except Exception as e:  # noqa: BLE001  one point's fault never stops the family
-        out[TICK_PEAK_KEY] = U("%s: %s" % (type(e).__name__, e), "MB")
-    return out
+    """The clone that every timer runs from, and the switches of the control store. Each reading stands alone: a fault
+    of one never blanks the other."""
+    return {"maturation.clone_behind_min": dispatch_clone_behind(now), PLACEHOLDER_KEY: placeholder_switches(now)}
 
 
 def c_pager(now, rules, ctx):
@@ -5112,12 +3085,12 @@ def c_pager(now, rules, ctx):
 
 
 COLLECTORS = {"accounts": c_accounts, "codex": c_codex, "steve": c_steve_all, "flow": c_flow, "testing": c_testing,
-              "disk": c_disk, "timers": c_timers, "process": c_process, "tps": c_tps, "production": c_production,
-              "v3": c_v3, "evidence": c_evidence, "companion": c_companion,
-              "seats": c_seats, "roles": c_roles,
+              "disk": c_disk, "timers": c_timers, "tps": c_tps, "production": c_production,
+              "companion": c_companion,
+              "seats": c_seats,
               "queues": c_queues, "wrapup": c_wrapup, "maturation": c_maturation, "pager": c_pager}
-ORDER = ("accounts", "codex", "steve", "flow", "testing", "disk", "timers", "process", "tps", "production", "v3",
-         "evidence", "companion", "seats", "roles", "queues", "wrapup", "maturation", "pager")
+ORDER = ("accounts", "codex", "steve", "flow", "testing", "disk", "timers", "tps", "production",
+         "companion", "seats", "queues", "wrapup", "maturation", "pager")
 
 
 # ==================================================================================================== storage
@@ -5324,10 +3297,6 @@ def andon(points, hist, last_measured, rules, now):
     # a removed collector's keys, in the history or still written, are its removal, not a blind instrument
     gone = {k: p for k, p in gone.items() if not removed_key(k)}
     points = {k: p for k, p in points.items() if not removed_key(k)}
-    # a nightly red group's key exists only while the group is red: gone while its collector still reports the night is
-    # the group cleared (fixed, deleted or parked), not a blind instrument (40 such silent flags, 2026-11-14)
-    if any(counts_as_measured(points.get(k) or {}) for k in ("testing.nightly_news", "testing.nightly_known_reds")):
-        gone = {k: p for k, p in gone.items() if not k.startswith("testing.red_")}
     def one(k, p):
         v = num(p)
         meas = p.get("m") == "MEASURED" and v is not None
@@ -5518,7 +3487,7 @@ def nobody_of(cache, conf, a):
     return cache[tag]
 
 
-RAISE_REASON = "alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)"
+RAISE_REASON = "alarm: first in the BENCH queue"
 
 
 def already_filed(out, name):
@@ -5551,16 +3520,22 @@ def beat_deadline():
     return t if math.isfinite(t) else None
 
 
+def ledger_publisher(clone):
+    """ledger_publish.py of the clone that files (its ledger and shard, not this checkout's)."""
+    spec = importlib.util.spec_from_file_location("filer_ledger_publish",
+                                                  str(Path(clone) / "src/RimMandrake/Utils/ledger_publish.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def real_filer(todo, conf):
     """todo: [{"name", "title"}] -> {name: None | error}, plus "_publish". Spawns as RUNNER from the dispatch clone
-    under QHOME/ingest.lock and publishes its RUNNER shard (testq ingest.py does both). Nothing is filed for a
+    under QHOME/ingest.lock and publishes its RUNNER shard (ledger_publish.py does both). Nothing is filed for a
     receiver nobody picks up (alarm_receiver_problem), and every alarm it files or reopens is raised (first in the
-    BENCH queue); build-cop red items are then launched on by rimflow/red_dispatch.py."""
+    BENCH queue)."""
     import fcntl
-    path = Path(conf["clone"]) / "src/RimMandrake/Utils/testq/ingest.py"
-    spec = importlib.util.spec_from_file_location("ops_watch_ingest", str(path))
-    ing = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(ing)
+    ing = ledger_publisher(conf["clone"])
     nobodies = {}       # per alarm tag: only a NEW item needs it, a note or a reopen goes to one already filed
     res = {}
     # inside a metronome beat (OPS_METRONOME_MIGRATE_CLOCKS_FENCED) the pass is killed at the deadline: a filing is
@@ -5628,7 +3603,6 @@ def real_filer(todo, conf):
                 else:
                     rc, out = ing.rimflow("spawn", "--from", conf["parent"], "--for", conf["for"], "--needs", conf["needs"],
                                           "--name", a["name"], "--title", a["title"],
-                                          *(["--spec", a["spec"]] if a.get("spec") else []),
                                           "--why", "ops_watch alarm (deterministic, no AI): " + a["aid"])
                     if rc != 0 and already_filed(out, a["name"]):
                         # the filing clone's ledger holds it: an earlier pass filed it and this tree's ledger read lags
@@ -5646,8 +3620,8 @@ def real_filer(todo, conf):
             n += rc == 0
             per = max(per, time.time() - began)
         if n and deadline is not None and time.time() + FILING_PUBLISH_RESERVE_S / 2 > deadline:
-            # no room left to push before the kill: testq's ingest keeps the lines and its next publish carries them
-            res["_publish"] = "deferred: no time left in this beat; the next testq publish carries it"
+            # no room left to push before the kill: the lines stay in the clone and the next publish carries them
+            res["_publish"] = "deferred: no time left in this beat; the next publish carries it"
             return res
         res["_publish"] = ing.publish(n, message="ledger: ops_watch alarm(s) %s" % ", ".join(
             a["name"] for a in todo if res.get(a["name"]) is None and a["name"] not in res.get("_already", []))) if n else "nothing to publish"
@@ -6044,7 +4018,7 @@ def run_alarms(points, rules, now, known_ids, filer, open_ids=None, closed_at=No
                 # real, so keep retrying the filing under the name and title it got when it crossed
                 todo.append({"aid": aid, "name": cur["name"], "title": cur["title"], "reopen": bool(cur.get("reopen")),
                              "conductor_log": cur.get("conductor_log"), "key": aid.split(":", 1)[1],
-                             "cause": cur.get("cause"), "spec": cur.get("spec")})
+                             "cause": cur.get("cause")})
             return
         key = aid.split(":", 1)[1]
         tag = aid.split(":", 1)[0]
@@ -6104,10 +4078,8 @@ def run_alarms(points, rules, now, known_ids, filer, open_ids=None, closed_at=No
         cur["title"] = title[:160]  # cut-ok: an item title (one line); a name the title cut is told in the first note (titled_names)
         cur["noted"] = titled_names(cur["title"], pt, tg)   # what the title shows is told; a name it cut, the first note says
         cur["conductor_log"] = tg.get("conductor_log")     # a retry that files later still owes the Conductor its line
-        cur["spec"] = red_launch_checks(pt)
         todo.append({"aid": aid, "name": cur["name"], "title": cur["title"], "conductor_log": tg.get("conductor_log"),
-                     "key": key, "reopen": bool(cur.get("reopen")), "cause": cur.get("cause"),
-                     "spec": cur["spec"]})
+                     "key": key, "reopen": bool(cur.get("reopen")), "cause": cur.get("cause")})
     for aid in sorted(set(ts) | set(state)):
         try:
             one(aid)
@@ -6189,7 +4161,7 @@ def settle_filing(state, todo, res, filer, now, log, said_causes, book=None):
                         if other != a["aid"] and isinstance(o, dict) and o.get("item") == old and old != a["name"]:
                             o.update(item=a["name"], name=a["name"])
                 # the item is in the RUNNER shard whatever _publish says: a publish that failed is retried by the
-                # next testq ingest (testq/ingest.py _publish keeps the lines), so OPEN is right either way
+                # next publish (ledger_publish.py keeps the lines), so OPEN is right either way
                 log.append({"ts": iso(now), "event": "found_filed" if a["name"] in (res.get("_already") or []) else "filed",
                             "aid": a["aid"], "item": a["name"], "publish": res.get("_publish")})
                 if (res.get("_raise") or {}).get(a["name"]):
@@ -6285,8 +4257,6 @@ def headline(points, flags, alarms):
         parts.append("%s %s h at %s %%/h" % ("no fleet stop inside" if capped else "fleet stop in",
                                              g("accounts.fleet_stop_h").strip(),
                                              g("accounts.fleet_burn_pct_h").strip()))
-    parts.append("steve %s, INVALID streak %s, unowned stall %s min" % (
-        g("steve.state").strip(), g("steve.invalid_streak").strip(), g("steve.unowned_stall_min").strip()))
     parts.append("disk free / %s GB, C: %s GB, D: %s GB, scratch %s GB, pool %s clones %s GB oldest %s h" % (
         g("disk.root_free_gb").strip(), g("disk.c_free_gb").strip(), g("disk.d_free_gb").strip(),
         g("disk.scratch_total_gb").strip(), g("disk.pool_clones").strip(), g("disk.pool_gb").strip(),
@@ -6367,8 +4337,7 @@ disk.scratch_outside_distressed disk.scratch_refused_gb disk.scratch_total_gb
 disk.pool_breach disk.pool_clones disk.pool_gb disk.pool_oldest_h disk.seat_dirt
 disk.whea_blind disk.whea_corrected_24h disk.whea_severe_24h disk.rimworld_version_off
 disk.load_over_line disk.load5_here disk.load5_stevedesktop
-flow.closes_24h flow.lapsed_leases flow.untriaged_findings flow.verify_pass_24h
-process.share_24h process.share_7d
+flow.closes_24h flow.lapsed_leases flow.verify_pass_24h
 production.A1 production.A2 production.A3 production.A4 production.A5
 production.D1 production.D2 production.D3 production.D4
 production.G1 production.G2 production.G3 production.G4 production.G5 production.G6 production.G7 production.G8
@@ -6377,12 +4346,9 @@ production.O1 production.O2 production.O3 production.O4
 production.P1 production.P2 production.P3 production.P4
 production.V0 production.W1 production.W2 production.W3 production.W4 production.record_age_min
 seats.blind seats.cause seats.distressed seats.idle_with_work_min seats.paused seats.tick_age_s
-steve.fault_min steve.heartbeat_age_min steve.invalid_24h steve.invalid_streak steve.jobs_24h steve.last_done_age_min
-steve.seats_absent_min steve.state steve.unowned_stall_min steve.watch_age_min
-testing.archmagi_nothing_h_7d testing.nothing_h_7d testing.steve_nothing_h_7d
-timers.failed_units timers.overdue_timers timers.cost_over_line
+steve.seats_absent_min
+timers.failed_units timers.overdue_timers timers.cost_over_line timers.promises_broken
 tps.driven_fps_min tps.health_age_h tps.health_breaches tps.health_sessions tps.ratio_median tps.stall_max_s tps.stalls
-v3.accepted_per_day v3.failure_signal_share v3.keep_going_per_day
 """.split())
 # the fields of an allowed point a blind role may see: value, mark, unit, the why of a non-MEASURED mark, the 24 h /
 # 7 d change. Never d24/d7 of a withheld key, never the full digest's headline (it names runway).
@@ -6415,9 +4381,7 @@ def blind_digest_md(dg, rules):
         r = kp.get(k) or {}
         return "%s%s" % (fmt(r.get("v")), "" if r.get("m") == "MEASURED" else " (%s)" % (r.get("m") or "absent"))
     opened = [a for a in al.values() if a.get("state") == "OPEN"]
-    hl = ["steve %s, INVALID streak %s, unowned stall %s min" % (
-              g("steve.state"), g("steve.invalid_streak"), g("steve.unowned_stall_min")),
-          "disk free / %s GB, C: %s GB, D: %s GB, scratch %s GB, pool %s clones %s GB oldest %s h" % (
+    hl = ["disk free / %s GB, C: %s GB, D: %s GB, scratch %s GB, pool %s clones %s GB oldest %s h" % (
               g("disk.root_free_gb"), g("disk.c_free_gb"), g("disk.d_free_gb"), g("disk.scratch_total_gb"),
               g("disk.pool_clones"), g("disk.pool_gb"), g("disk.pool_oldest_h")),
           "load here %s (5 min), machines over their load line %s" % (g("disk.load5_here"), g(LOAD_KEY)),
@@ -6497,7 +4461,7 @@ def _obj(x):
 
 def dead_targets(rules, points):
     """-> a bad_rule flag per target whose alarm cannot fire, read on a full pass. A literal key no reading carries (its
-    collector ran) is dead. A wildcard counts instances (testing.red_<group>): none this pass is a quiet night, not a
+    collector ran) is dead. A wildcard counts instances (disk.load5_<machine>): none this pass is not a
     dead rule, so only a wildcard on a family no collector reports is."""
     out = []
     for t in good_targets(rules):
@@ -6535,55 +4499,6 @@ def carry_last_measured(lastm, saved, points, now):
             keep[k] = now
     keep = {k: t for k, t in keep.items() if now - t <= LAST_MEASURED_RETIRE_DAYS * DAY}
     return merged, keep
-
-
-def steve_release_start():
-    """Start testq/brake_release.py, Operations' deterministic hand on the Steve lane, in its own process (its import of
-    testq reads TESTQ_QUEUE as this pass does) and its own session, output to ops_dir()/brake_release.out. -> the
-    started record for steve_release_finish. It starts BEFORE the collectors: inside a metronome beat (15 s) the
-    collectors of a steve beat took 8-15 s (2026-11-05), so a release started after them never fit and its reading
-    went stale for hours; started first it runs beside them (~2.5 s) and costs the beat nothing."""
-    out = ops_dir() / "brake_release.out"
-    try:
-        out.parent.mkdir(parents=True, exist_ok=True)
-        with open(out, "w", encoding="utf-8") as fh:
-            proc = subprocess.Popen([sys.executable, str(HERE / "testq" / "brake_release.py")], stdout=fh,
-                                    stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
-    except (OSError, subprocess.SubprocessError) as e:
-        return {"why": "%s: %s" % (type(e).__name__, str(e))}
-    return {"proc": proc, "out": out}
-
-
-def steve_release_finish(started):
-    """-> flags: the release costs a flag when it fails, never the pass. Inside a beat it is waited for only while the
-    beat leaves the filer its room; past that it runs on in its own session (no flag: nothing failed) and its reading,
-    QHOME/brake_release.json, says how it ended. Outside a beat it gets 240 s, then its whole process group is
-    killed."""
-    why = started.get("why")
-    proc = started.get("proc")
-    if proc is not None:
-        dl = beat_deadline()
-        budget = 240.0 if dl is None else min(240.0, dl - time.time() - FILING_FIRST_GUESS_S - FILING_PUBLISH_RESERVE_S - 2)
-        try:
-            rc = proc.wait(timeout=max(budget, 0.01))
-        except subprocess.TimeoutExpired:
-            if dl is not None:
-                return []
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except OSError:
-                pass
-            proc.wait()
-            rc = None
-            why = "TimeoutExpired: no end in %.0f s" % budget
-        if rc:
-            try:
-                tail = Path(started["out"]).read_text(encoding="utf-8", errors="replace").strip()
-            except OSError as e:
-                tail = "its output is unreadable: %s" % e
-            why = "exit %d: %s" % (rc, tail)
-    return [{"rule": "brake_release", "key": "steve.brake_release", "value": None, "window": "now",
-             "detail": "the brake release pass failed: " + why}] if why else []
 
 
 OLD_TIMER = "rm-ops-watch.timer"     # the clock the metronome's sense phase replaces (metronome_phases.json owns)
@@ -6795,16 +4710,12 @@ def run(now=None, rules=None, filer=None, families=None, compose=False, still_ow
             families = [COMPOSE_ALARM_FAMILY] + list(families)
     whole = not families or compose
     t0 = time.time()
-    ctx = {"no_reruns": True} if compose else {}
+    ctx = {}
     points = {}
     since = now - rules.get("series_days", 8) * DAY
     prev = {}
     sick = []
     unfit = []
-    release = None
-    if filer is real_filer and (not families or "steve" in families):      # acts only where alarms are really filed
-        fence("the steve release")
-        release = steve_release_start()     # before the collectors: it runs beside them (steve_release_start)
     for fam in ORDER:
         if families and fam not in families:
             continue
@@ -6821,8 +4732,7 @@ def run(now=None, rules=None, filer=None, families=None, compose=False, still_ow
             pts = {k: U(why, p.get("unit") if isinstance(p, dict) else None) for k, p in last.items()
                    if not k.endswith("._collector")}
             if fam == "flow":      # these ledger points are known even before the first successful read
-                for k in ("flow.untriaged_findings", "flow.closes_24h", "flow.verify_pass_24h", "flow.lapsed_leases",
-                          "steve.incident_unclaimed_min"):
+                for k in ("flow.closes_24h", "flow.verify_pass_24h", "flow.lapsed_leases"):
                     pts.setdefault(k, U(why))
             pts["%s._collector" % fam] = U(why)
         unfit += stamp_ranges(pts, rules)
@@ -6867,8 +4777,6 @@ def run(now=None, rules=None, filer=None, families=None, compose=False, still_ow
         points[BLIND_KEY] = blind_point(blind, max_age, unreadable)
     elif whole:     # a whole pass measures every family: none is blind, and the target still has its reading
         points[BLIND_KEY] = blind_point({}, compose_max_age_s(rules)[0])
-    if release is not None:
-        sick += steve_release_finish(release)
     for fam, key in (("seats", "seats.blind"), ("disk", "disk.scratch_outside_blind")):
         if (whole or fam in families) and not counts_as_measured(points.get(key)):
             # a carried family whose series could not be read: could not look, never a measured "not seen" that alarms
@@ -7051,7 +4959,6 @@ def main(argv=None):
     d = sub.add_parser("digest")
     d.add_argument("--blind", action="store_true", help="print digest_blind.md (the token-blind roles' digest)")
     sub.add_parser("backfill", help="seed an empty production series from rm-streams-collect' history")
-    sub.add_parser("rerun-reds", help="rerun new nightly-red groups and verify closed fixes at origin/main")
     sub.add_parser("census", help="read the pool, stranded-clone and seat-dirt censuses into census.json (rm-ops-census.timer)")
     wq = sub.add_parser("whea-quiet", help="exit 0 when no drive WHEA event in --hours, 1 when one, 2 when blind")
     wq.add_argument("--hours", type=int, default=WHEA_QUIET_HOURS)
@@ -7111,12 +5018,6 @@ def main(argv=None):
         print("census: %d part(s) read in %s s%s" % (len([k for k in CENSUS_PARTS if k in rec]), rec["took_s"],
                                                       ("; failed: " + "; ".join("%s %s" % kv for kv in sorted(rec["errors"].items())))
                                                       if rec["errors"] else ""))
-        return 0
-    if a.cmd == "rerun-reds":
-        try:
-            print(rerun_reds())
-        except Busy as e:
-            print("skipped: %s" % e)
         return 0
     if a.cmd == "backfill":
         print("production records backfilled: %d" % backfill_production())

@@ -66,12 +66,6 @@ def t_the_load_reader_refuses_under_the_door():
           "a stub set before machine_line is imported passes (%s)" % (r.stdout + r.stderr).strip()[-200:])
 
 
-def t_the_lane_reads_the_load_through_the_one_reader():
-    import list_dispatch as LD
-    with door():
-        check(refused(LD.load_now) is not None, "list_dispatch.load_now under the door's flag raises")
-
-
 def t_no_other_code_reads_the_load():
     """os.getloadavg is called only in machine_line: every reader of the load is guarded there."""
     root = HERE.parent
@@ -136,8 +130,7 @@ def t_the_door_sets_the_flag():
 
 
 def main():
-    for t in (t_the_load_reader_refuses_under_the_door, t_the_lane_reads_the_load_through_the_one_reader,
-              t_no_other_code_reads_the_load, t_the_account_reader_refuses_under_the_door,
+    for t in (t_the_load_reader_refuses_under_the_door, t_no_other_code_reads_the_load, t_the_account_reader_refuses_under_the_door,
               t_the_game_reader_refuses_under_the_door, t_the_door_sets_the_flag):
         try:
             t()

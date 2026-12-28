@@ -215,7 +215,7 @@ opportunity at the deciding moment (example: the carrier stands inside the blast
 | APPARATUS FAULT | our script, our tool or our staging spoiled the run | UNMEASURED; add class HARNESS or SITE only when the check or the scene itself is wrong |
 | UNRESOLVED | something went wrong and nobody knows why; or the mod could have spoiled the opportunity | UNMEASURED: the exit holds the pass, in any later visit too, until someone adds `classed` to the row: `{"outcome", "why" (six words at least), "by"}` |
 | COULD NOT LOOK | no reading | UNMEASURED |
-| TO HIS EYE | every program reading passes; no error or unresolved cause remains; his brief look decides the remaining taste, tuning, art or behaviour | verdict TO HIS EYE; only an independent judge or the Conductor grants it, with `to_his_eye.py grant` (`design/specs/2026-12-10-to-his-eye/boundary.md`) |
+| TO HIS EYE | every program reading passes; no error or unresolved cause remains; his brief look decides the remaining taste, tuning, art or behaviour | verdict TO HIS EYE; only an independent judge or the Conductor grants it, as the row's `to_his_eye` record (`src/RimMandrake/rimflow/to_his_eye.py` says its form) |
 
 - Only SUCCESS speaks for the mod. No other outcome needs a later pass to cancel it.
 - An ENVIRONMENT FAULT needs a record: the spoiling thing, and why the mod could not have caused it. No record means

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-r"""walk_stage.py - stage a mod's walk on a named game in ONE command; READY only after a fresh judge looked.
+r"""walk_stage.py - stage a mod's walk on a named game in ONE command.
 
-    python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR] [--despite-hold WHY] [--stage-only] [--keep-guard]
+    python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR] [--despite-hold WHY]
     python3 src/RimMandrake/Utils/walk_stage.py accept <Mod> --game ArchSmall     the item's live acceptance, recorded
     python3 src/RimMandrake/Utils/walk_stage.py verify <Mod>                       read that record (the item's check)
     python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game ArchSmall [--rebuild] [--save NAME] [--despite-hold WHY]
@@ -38,24 +38,20 @@ The steps, each timed and printed as one `step` line:
             (`test_now`) and OPEN (each deciding test-table row that is not PASS, and `open`); the save READY names gets
             them in its sign sidecar. A station with no test_now is a `note:` line, never NOT READY; a stale test_now
             (the mod's source changed after the commit that wrote it) is named on the READY line.
-  capture   one picture per station of walk_stage.json, into the capture folder, and close tiles of each station
-            (walk_look.plan: at most 12 x 9 cells at 96 px a cell, each one shot, under look/); the count printed is
-            the count of files on disk.
+  capture   one picture per station of walk_stage.json, into the capture folder. The quiet reading of every map
+            (site_watch.py, the config's `declared` list) is taken with them: a hostile, a lord, a fire or a downed
+            colonist that nobody declared is NOT READY.
   exception the first exception of the session (jawa/first_exception, armed before the load of the kept save; a rebuild
             re-arms it at its own load step) and of Player.log after a
             launch. One exception is not READY.
-  look      a fresh judge (walk_look.py judge) reads the close tiles of every station with its LOOK and TEST NOW lines;
-            an absent tile, a station with no verdict or one fault is NOT READY, each fault named with its tile, and
-            the verdicts go beside the captures (walk_look.json, walk_look.md). --stage-only skips this step and ends
-            on `STAGED`, never READY. Page: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md.
+No step judges the pictures: show the captures to a fresh judge (rm-judge) before the user walks the save.
 The last line is `READY <Mod> on <game>: save <name> | list <n> mods (<tier>) | captures <folder> | grid key <file> |
 labels <n> placed[; <k> note(s) above][; <Mod> TEST NOW is stale: ...] | ... | guard OFF ...` with
-exit 0 (the launch guard is off for his look: launch_behind.pause; it resumes at `pipe on game:<name>` or his hold's release;
-`--keep-guard`, the pipeline's own look before his walk (maturation_dispatch.walk_look_worker), leaves it on), or
+exit 0 (the launch guard is off for his look: launch_behind.pause; it resumes at `pipe on game:<name>` or his hold's release), or
 `NOT READY <Mod> on <game>: <step>: <why>` with exit 1 (a fault), 2 (could not look) or 75 (the game is held).
 
 Bridge calls run in python.exe (RimBridge binds Windows loopback; WSL2 has no route), as a child of this process:
-`walk_stage.py --bridge-phase <job.json>`. No staging step starts a model; the look step is the one model call.
+`walk_stage.py --bridge-phase <job.json>`. No step starts a model.
 Selftest: selftest_walk_stage.py.
 """
 import argparse
@@ -95,11 +91,6 @@ REBUILD_S = 2400
 # budget: danger=a bridge phase that never returns holds the lock for ever; measured need about 60 s (load, sweep, 38
 # budget: captures); 10x and more, plus the rebuild's own
 PHASE_S = 3600 + REBUILD_S
-# budget: danger=a judge look that never returns holds the game's lock for ever; each ask has its own time_budget.JUDGE_S
-# budget: hang guard, and up to 1 + judge.malformed_limit (2) asks run: four of them bound the whole; the passes run
-# budget: side by side (walk_look.pool_workers): two looks of FlowWorks run at once took 15 min each (2026-12-13)
-LOOK_S = 4 * time_budget.JUDGE_S
-
 WSL_FLAG = "/proc/sys/fs/binfmt_misc/WSLInterop"
 WSL_SOCKET = "/run/WSL/1_interop"
 WIN_PROBE = "/mnt/c/Windows/System32/cmd.exe"
@@ -757,9 +748,6 @@ LABEL_SIZE = "medium"
 LABEL_COLOUR = "#ffd27f"
 SIGN_BREAK = "\\n"          # the two characters backslash + n: one line break in a drawn sub (modcheck/reviewmap.py)
 SIGN_WIDTH = 60
-OPEN_ROW_CHARS = 100        # a row's `observes` is cut here on a label (the grid key holds the same cut text)
-
-
 def _wrap(text, width=SIGN_WIDTH):
     out, cur = [], ""
     for w in str(text).split():
@@ -775,74 +763,7 @@ def _one_line(text):
     return " ".join(str(text or "").split())
 
 
-def row_status(tid, row, carried):
-    """-> the result word of one deciding row: an offline row's runs_today result, an in-game row's carried verdict;
-    UNRUN when no run speaks for it, UNMEASURED when the in-game rows could not be read (carried None)."""
-    if (row or {}).get("kind") == "offline":
-        v = ((row or {}).get("runs_today") or {}).get("result")
-    elif carried is None:
-        return "UNMEASURED"
-    else:
-        v = (carried.get(tid) or {}).get("verdict")
-    return str(v).upper() if v else "UNRUN"
-
-
-def open_lines(station, tt, carried):
-    """-> the station's OPEN lines: one for each test-table row that decides one of its `bars` and is not PASS (the
-    walk's own look row excepted: the walk is that look), then each line of its `open` field."""
-    bars = {b.get("id"): b for b in (tt or {}).get("bars") or [] if isinstance(b, dict)}
-    tests = (tt or {}).get("tests") or {}
-    seen, out = set(), []
-    for bid in station.get("bars") or []:
-        b = bars.get(bid) or {}
-        held = set(b.get("held") or [])
-        for tid in list(b.get("decides") or []) + list(b.get("offline_decides") or []):
-            row = tests.get(tid) or {}
-            if tid in seen or tid in held or row.get("kind") == "look":
-                continue
-            seen.add(tid)
-            st = row_status(tid, row, carried)
-            import to_his_eye as E
-            import live_kinds as LK
-            standing = (carried or {}).get(tid) or {}
-            if LK.outcome(standing)[0] == LK.TO_HIS_EYE:
-                out.extend(E.walk_lines(tid, standing["to_his_eye"]))
-                continue
-            import conductor_assert as CA
-            if CA.is_asserted(standing):        # he knows which stations rest on an earlier pass (2026-12-10)
-                out.append("%s ASSERTED: asserted by the Conductor, not run again (passed on %s at %s)" % (
-                    tid, str(((standing["asserted"].get("carried_from") or {}).get("build")) or "?")[:12],
-                    CA.pac((standing["asserted"].get("carried_from") or {}).get("at"))))
-                continue
-            if st != "PASS":
-                obs = _one_line(row.get("observes"))
-                if len(obs) > OPEN_ROW_CHARS:
-                    obs = obs[:OPEN_ROW_CHARS - 3].rstrip() + "..."
-                out.append("%s %s%s" % (tid, st, (": " + obs) if obs else ""))
-    return out + [_one_line(x) for x in station.get("open") or [] if _one_line(x)]
-
-
-def read_rows(mod, root=REPO):
-    """-> (test_table, carried rows, None) or (table or None, carried or None, why it could not be read)."""
-    p = os.path.join(root, "design", "concepts", mod, "version", "test_table.json")
-    rel = os.path.relpath(p, root)
-    try:
-        with open(p, encoding="utf-8") as f:
-            tt = json.load(f)
-    except FileNotFoundError:
-        return None, None, "no %s" % rel
-    except (OSError, ValueError) as e:
-        return None, None, "%s cannot be read: %s" % (rel, e)
-    if not isinstance(tt, dict) or not isinstance(tt.get("tests"), dict) or not isinstance(tt.get("bars"), list):
-        return None, None, "%s holds no tests object and bars list" % rel
-    try:
-        import build_match as BM
-        return tt, BM.carried_rows(root, mod), None
-    except Exception as e:  # noqa: BLE001 - any failure to read the in-game rows is said on the label, never silence
-        return tt, None, "the in-game rows of %s cannot be read: %s: %s" % (mod, type(e).__name__, e)
-
-
-def walk_labels(cfgs, read=read_rows, joint=False):
+def walk_labels(cfgs, joint=False):
     """[(mod, walk_stage.json), ...] -> (labels, notes). One label per station: {mod, n, name, x, z, title, sub, size,
     look, test_now, open}, at the middle of the station's north edge, 2 cells out (or at the station's `label_at`
     [x, z], where a cluster of stations would otherwise stack their labels on each other). A note is a fault of form (no
@@ -853,14 +774,10 @@ def walk_labels(cfgs, read=read_rows, joint=False):
         if size not in LABEL_SIZES:
             notes.append("%s: label_size %r is not one of %s: %s is used" % (mod, size, "/".join(LABEL_SIZES), LABEL_SIZE))
             size = LABEL_SIZE
-        tt, carried, why = read(mod)
         for i, s in enumerate(cfg["stations"], 1):
             n = s.get("number", i)
             look, now = _one_line(s.get("look")), _one_line(s.get("test_now"))
-            opened = open_lines(s, tt, carried) if tt is not None else open_lines(
-                {"open": s.get("open")}, None, None)
-            if why:
-                opened = ["UNMEASURED: %s" % why] + opened
+            opened = [_one_line(x) for x in s.get("open") or [] if _one_line(x)]
             if not now:
                 notes.append("%s station %d %s has no test_now: its label is written from its name; write what "
                              "changed since his last walk in walk_stage.json" % (mod, n, s["name"]))
@@ -932,33 +849,6 @@ def labels_part(placed, notes, stale):
     """-> the READY line's label part: the count placed, the count of notes, each stale TEST NOW line."""
     part = "labels %d placed" % placed + ("; %d note(s) above" % len(notes) if notes else "")
     return part + "".join("; " + x for x in ([stale] if isinstance(stale, str) else stale or []) if x)
-
-
-def capture_line(shots, have):
-    """-> the capture step's line, counted on disk: the station pictures that exist, then the look's tile pictures that
-    exist of those planned (2026-12-13: the count must be the count of picture files, never of the calls' answers)."""
-    on_disk = sum(1 for p in (shots or {}).values() if p and os.path.isfile(p))
-    return "%d station picture(s) on disk; %d of %d close tile picture(s) on disk" % (
-        on_disk, (have or {}).get("files", 0), (have or {}).get("planned", 0))
-
-
-def look_entries(cfg, labels, joint=False):
-    """-> the look's station list for the bridge phase: each station's key, mod, number, name, rect, LOOK and TEST NOW
-    (from its label). Nothing else of the walk goes to the judge: no OPEN line, test row or note."""
-    by = {(l.get("mod"), l.get("name")): l for l in labels or []}
-    by_name = {l.get("name"): l for l in labels or []}
-    out = []
-    for i, s in enumerate(cfg["stations"], 1):
-        l = by.get((s.get("mod"), s["name"])) or (by_name.get(s["name"]) if not joint else None) or {}
-        out.append({"key": "%s/%s" % (s["mod"], s["name"]) if joint and s.get("mod") else s["name"],
-                    "mod": s.get("mod") or l.get("mod"), "n": s.get("n") or s.get("number") or l.get("n") or i,
-                    "name": s["name"], "rect": list(s["rect"]), "look": l.get("look") or "",
-                    "test_now": l.get("test_now") or "", "joint": bool(joint)})
-    return out
-
-
-def summary(rows):
-    return "\n".join("step %-9s %6.1fs  %s" % (r["step"], r["s"], r["what"]) for r in rows)
 
 
 # --- the WSL orchestrator ------------------------------------------------------------------------------------------
@@ -1158,7 +1048,6 @@ class Run:
             self.row("classes", "; ".join(check_loads(loads, saves)) or "the rebuild loads no save it did not write")
         job = stage_job(cfg, action, name, self.mod, game=self.game, despite=self.despite)
         job["labels"] = getattr(self, "labels", None) or []
-        job["look"] = look_entries(cfg, job["labels"], joint=bool(self.mods))
         t0 = time.time()
         r = self.phase(job)
         self.phase_result = r
@@ -1196,32 +1085,6 @@ class Run:
             if ex:
                 raise Stop("exception", "the cold load logged an exception: %s" % ex)
         return r
-
-    # look ---------------------------------------------------------------------------------------------------------
-    def look(self):
-        """The judge's look at the close tiles (walk_look.py, a separate process: the staging above starts no model).
-        -> the READY line's look part; Stop("look") with each fault printed first (exit 1), or COULD NOT LOOK (exit 2)."""
-        rc, text = self.sh("look", [sys.executable, os.path.join(RIMFLOW, "walk_look.py"), "judge", self.out,
-                                    "--mod", self.mod], timeout=LOOK_S)
-        with open(os.path.join(self.out, "walk_look.log"), "w", encoding="utf-8") as f:
-            f.write(text)
-        try:
-            with open(os.path.join(self.out, "walk_look.json"), encoding="utf-8") as f:
-                rec = json.load(f)
-        except (OSError, ValueError) as e:
-            raise Stop("look", "COULD NOT LOOK: the look wrote no record (exit %d): %s; %s" % (
-                rc, e, " | ".join(text.strip().splitlines()[-3:])), EX_BLIND)
-        table = _win(os.path.join(self.out, "walk_look.md"))
-        state = rec.get("state")
-        if state == "READY" and rc == 0:
-            self.row("look", "a fresh judge (%s) looked at every tile: no fault" % rec.get("model"))
-            return "look READY (%s)" % table
-        for line in rec.get("lines") or []:
-            print(line, flush=True)
-        if state == "NOT READY":
-            import walk_look as WL      # the look's size: its defects by named_by, never a fault count to compare
-            raise Stop("look", "%s (each above; %s)" % (WL.look_summary(rec), table), EX_FAULT)
-        raise Stop("look", "COULD NOT LOOK: %s (%s)" % (rec.get("why") or "exit %d" % rc, table), EX_BLIND)
 
 
 def _win(p):
@@ -1317,13 +1180,7 @@ def stage_main(a):
         R.deploy()
         R.game_up()
         r = R.stage(cfg)
-        if getattr(a, "stage_only", False):
-            _write_record(out, R, ok=True, result=r)
-            print("STAGED %s on %s (no look; never shown to him as READY): save %s | captures %s" % (
-                a.mod, game, r.get("save"), _win(out)), flush=True)
-            return EX_OK
-        looked = R.look()
-        guard = KEPT_GUARD if getattr(a, "keep_guard", False) else guard_off(letter)
+        guard = guard_off(letter)
     except Stop as e:
         fe = (getattr(R, "phase_result", None) or {}).get("first_exception")
         if fe:
@@ -1338,15 +1195,10 @@ def stage_main(a):
         f.write(grid_key_md(R.grid, r.get("save"), R.labels))
     for note in R.notes:
         print("note: %s" % note, flush=True)
-    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %s | %s | %.0f s | %s" % (
+    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %s | %.0f s | %s" % (
         a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk),
-        labels_part(r.get("labels") or 0, R.notes, R.stale), looked, total, guard), flush=True)
+        labels_part(r.get("labels") or 0, R.notes, R.stale), total, guard), flush=True)
     return EX_OK
-
-
-# the READY line's guard part under --keep-guard: the pipeline's look before his walk (design/specs/2026-12-13-walk-brief-
-# card-needs-the-look/boundary.md, the-pipeline-staging-keeps-the-guard); the walk is not offered to him yet
-KEPT_GUARD = "guard kept on (--keep-guard: the pipeline's look; the walk is not offered to him yet)"
 
 
 def guard_off(letter, pause=None):
@@ -1536,8 +1388,8 @@ def _stage(job, call, res, step):
         sx, sz = mi.get("sizeX"), mi.get("sizeZ")
         if not (isinstance(sx, int) and isinstance(sz, int)):
             fail("capture", "jawa/map_info gave no map size (%s, %s)" % (sx, sz), blind=True)
-        # Hide floating review_label banners while capturing whole.png and close tiles so adjacent station signs
-        # never occlude a station picture or leak OPEN lines to the judge, then restore them for the owner's walk.
+        # Hide floating review_label banners while capturing so adjacent station signs
+        # never occlude a station picture or leak OPEN lines to a judge, then restore them for the owner's walk.
         call("jawa/review_label", action="hide")
         try:
             shots, missing = {}, []
@@ -1561,52 +1413,15 @@ def _stage(job, call, res, step):
             res["captures"] = shots
             if missing:
                 fail("capture", "%d station(s) gave no picture: %s" % (len(missing), ", ".join(missing[:6])), blind=True)
-            # the close captures for the judge's look (walk_look.py; design/specs/2026-12-13-walk-needs-a-judged-look): each
-            # station shot in tiles of at most CAPTURE_W x CAPTURE_H cells at a measured CAPTURE_PPC px a cell
-            # (modcheck/play_zoom.py: a probe learns the zoom, each shot is checked on its reply), which walk_look cuts into
-            # the crops its judge reads; each station's own picture goes to its judge as the whole view. A tile that is not
-            # shot stays absent: walk_look reads it as a staging fault, never a pass.
-            import walk_look as WL
-            mc = os.path.join(HERE, "modcheck")
-            if mc not in sys.path:
-                sys.path.insert(0, mc)
-            import play_zoom
-            entries = [dict(e, overview=os.path.relpath(shots[e["key"]], job["out"]).replace("\\", "/"))
-                       if e.get("key") in shots else e for e in job.get("look") or []]
-            cal, session = play_zoom.Calibration(), _Session(call)
-            # each tile is one shot: the zoom and the screen are learned first, and the tiles shrink to what one shot
-            # holds (a stitched tile has seams that the judge reads as faults: Steve2, GimmeSomeSlack look arrival 2)
-            size, probe = None, next((c for c in (clamp_rect(e["rect"], sx, sz) for e in entries) if c), None)
-            if probe:
-                try:
-                    play_zoom.calibrate(session, cal, (probe[0], probe[1], min(probe[2], WL.CAPTURE_W),
-                                                       min(probe[3], WL.CAPTURE_H)), "walklook_zoom", _TileFail)
-                    size = WL.tile_size(*play_zoom.fit(cal, WL.CAPTURE_PPC))
-                except _TileFail as e:      # each tile's own shot probes again and names its failure
-                    res["zoom"] = str(e)
-            doc = WL.plan(entries, sx, sz, size)
-            for st in doc["stations"]:
-                for t in st["tiles"]:
-                    fname = "walklook_%s_%s_%d" % (re.sub(r"\W+", "_", st["key"]), t["name"], time.time_ns() // 1000000)
-                    try:
-                        src = play_zoom.local_path(play_zoom.shoot(session, cal, t["rect"], WL.PADDING, WL.CAPTURE_PPC, fname,
-                                                                   _TileFail, one_shot=True))
-                    except _TileFail as e:
-                        t["error"] = str(e)
-                        continue
-                    dst = os.path.join(job["out"], t["file"])
-                    os.makedirs(os.path.dirname(dst), exist_ok=True)
-                    if src and os.path.exists(src):
-                        shutil.copyfile(src, dst)
-            # the quiet reading of every map, taken with the tiles (site_watch.py): walk_look judges it before any judge
-            # starts, and a breach makes the look SITE (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED)
             import site_watch as SW
-            doc["site"] = SW.census(lambda tool, params: call(tool, **params), trigger="walk_stage capture")
-            doc["declared"] = list(WL.WALK_DECLARED) + list(job.get("declared") or [])
-            WL.write_stations(job["out"], doc)
-            have = WL.present(job["out"], doc)
-            res["tiles"] = {k: have[k] for k in ("files", "planned")}
-            step("capture", capture_line(shots, have))
+            site = SW.judge([SW.census(lambda tool, params: call(tool, **params), trigger="walk_stage capture")],
+                            list(SW.WALK_DECLARED) + list(job.get("declared") or []))
+            res["site"] = {"state": site["state"], "breaches": SW.lines(site["breaches"]), "unread": site["unread"][:10]}
+            if site["state"] == SW.BREACH:
+                fail("capture", "the site is not quiet: %s" % "; ".join(res["site"]["breaches"][:8]))
+            if site["state"] == SW.UNREAD:
+                fail("capture", "no quiet reading of the site: %s" % "; ".join(res["site"]["unread"]), blind=True)
+            step("capture", "%d station picture(s) on disk; the site is quiet" % len(shots))
         finally:
             call("jawa/review_label", action="show")
         c = call("rimworld/get_game_info").get("ticksGame")
@@ -1624,20 +1439,6 @@ def _stage(job, call, res, step):
         res["ok"] = True
     except _Done:
         pass
-
-
-class _TileFail(Exception):
-    """play_zoom.shoot's failure: a tile it could not shoot at the measured zoom stays absent (a staging fault)."""
-
-
-class _Session(object):
-    """play_zoom.shoot's session over the bridge phase's call(tool, **kw)."""
-
-    def __init__(self, call):
-        self._call = call
-
-    def call(self, tool, **kw):
-        return self._call(tool, **kw)
 
 
 class _Done(Exception):
@@ -1836,7 +1637,7 @@ def accept_main(a):
     rc, text, model = _watched(me + ["--spec", sp, "--out", os.path.join(d, "planted")], os.path.join(d, "planted.log"))
     rec["planted"] = {"exit": rc, "names_mod": "mandrake.rm.walkstageplantedmissing" in text.splitlines()[-1] if text else False,
                       "last": (text.strip().splitlines() or [""])[-1], "model_processes": model}
-    rc, text, model = _watched(me + ["--stage-only"] + (["--rebuild"] if a.rebuild else []), os.path.join(d, "real.log"))
+    rc, text, model = _watched(me + (["--rebuild"] if a.rebuild else []), os.path.join(d, "real.log"))
     last = (text.strip().splitlines() or [""])[-1]
     if rc == EX_HELD:                           # the game was taken between the caller's look and the claim: no record
         print("ACCEPT %s: COULD NOT RUN, %s is held: %s" % (a.mod, a.game, last))
@@ -1898,7 +1699,7 @@ def verdict(rec, cfg):
     rows = [
         ("planted_exits_nonzero", p.get("exit") not in (None, 0)),
         ("planted_names_the_mod", bool(p.get("names_mod"))),
-        ("real_exits_0_ready", r.get("exit") == 0 and str(r.get("last", "")).startswith(("READY", "STAGED"))),
+        ("real_exits_0_ready", r.get("exit") == 0 and str(r.get("last", "")).startswith("READY")),
         ("read_save_loaded", bool(rd.get("save")) and rd.get("programState") == "Playing"),
         ("read_paused", rd.get("paused") is True),
         ("read_zero_hostiles", rd.get("hostiles") == 0),
@@ -1978,17 +1779,6 @@ def main(argv=None):
             return 0
         bridge_phase(argv[1])
         return 0
-    if argv[:1] == ["tweaks"]:
-        ap = argparse.ArgumentParser(prog="walk_stage.py tweaks", description="show optional Tweak looks")
-        ap.add_argument("mod")
-        a = ap.parse_args(argv[1:])
-        import tweak
-        try:
-            print("\n".join(tweak.walk_lines(REPO, a.mod)) or "No gathered visual Tweaks")
-        except (OSError, ValueError, tweak.Refused, Stop) as e:
-            print(f"UNMEASURED: {e}", file=sys.stderr)
-            return 2
-        return 0
     if argv[:1] == ["joint-offer"]:
         return joint_offer_main()
     if argv[:1] == ["joint"]:
@@ -2020,10 +1810,6 @@ def main(argv=None):
     ap.add_argument("--out", default=None, help="the capture folder (default: <data root>/showings/walk_stage_<Mod>_<time>)")
     ap.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
                     help="stage onto a game held by `pipe off game:<g>`, on purpose: why")
-    ap.add_argument("--stage-only", action="store_true",
-                    help="stage with no judge's look and print STAGED, never READY (the stager's own acceptance)")
-    ap.add_argument("--keep-guard", action="store_true",
-                    help="leave the launch guard on at READY (the pipeline's look before his walk; not offered to him)")
     return stage_main(ap.parse_args(argv))
 
 

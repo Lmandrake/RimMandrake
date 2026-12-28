@@ -10,7 +10,7 @@ one runs. A detached run lives in its own transient systemd unit and survives th
   python3 src/RimMandrake/rimflow/detached_helper.py launch --seat BENCH --direct "<one line>" --brief-file F \
       --budget-usd USD --model M        (a known job: opens its direct line and starts its one worker; from the
                                          Conductor window the line is `mine`, from anywhere else it opens `open` and
-                                         the lane starts it once.
+                                         waits for the Conductor.
                                          Page: design/specs/2026-12-05-direct-launch/boundary.md)
   ... launch ... --said KEY            (his words of entry KEY go whole at the top of the brief, and the entry is bound to
                                          the run's unit and item once it starts: rimflow/said.py,
@@ -44,7 +44,7 @@ claude_bounded scope (claude-seat-<seat>-<unit>.scope): claude lives there, outs
 it running and billing (DETACHED_STOP_FIX_ORPHAN_KEEPS_BILLING, 2026-11-03: killed at 15:06:59, ran to ~15:13). It writes the outcome as a note
 on the item, publishes the seat's shard from the clone, and appends one line to the Conductor log. Once per run. A run
 that ends success with its item still open and no `LEFT OPEN:` note since it began gets one plain OWED line in that note,
-that log line and its record (`owed_close`, which MATURATION_NOW's Needs Conductor lists while the item stays open); it
+that log line and its record (`owed_close`, kept on the run's record while the item stays open); it
 closes nothing (RIMMANDRAKE_FLAG_DETACHED_SUCCESS_LEAVING_ITEM_OPEN, 2026-11-15: a run fixed 17 gaps, exited 0, and its
 item stayed `proposed` until a hand closed it).
 A run that ends success with work left (its item open with a `LEFT OPEN:` note since it began, or lane tickets of its
@@ -76,7 +76,7 @@ import copy
 import fcntl
 import glob
 import json
-import maturation_read_cache
+from enomem_read import read_json
 import tick_scope
 from enomem_read import retry_read
 import os
@@ -297,7 +297,7 @@ def record_path(unit, root=None, *, create=True):
 def read_record(unit, root=None, *, create=True):
     try:
         p = record_path(unit, root) if create else record_path(unit, root, create=False)
-        return maturation_read_cache.read_json(p)
+        return read_json(p)
     except (OSError, ValueError):
         return None
 
@@ -584,7 +584,7 @@ def remote_live_status(rec, runner=subprocess.run, root=None, now=None):
 
 # The run-record folder is shared: run_alive.py writes <unit>.alive.json there, finish <unit>.out.json, and .err, .log,
 # .md and .jsonl files sit beside them. A reader that took every *.json for a record read 123 sign-of-life files as
-# broken records, and list_dispatch then counted no spare room and held 11 ready items for about a day (2026-11-24).
+# broken records, and the program that started tickets then counted no spare room and held 11 ready items for about a day (2026-11-24).
 # So a reader names what a record is: the file <unit>.json, where a unit holds no dot (unit_name), and the record in
 # it names the same unit. Every other file is another writer's, and no reader of run records looks at it.
 # (RIMMANDRAKE_SCOPE_COULD_NOT_LOOK_ONE_STRAY_FILE_HELD_ELEVEN_TICKETS; design/specs/2026-11-24-record-readers/boundary.md)
@@ -609,7 +609,7 @@ def record_units(root=None, *, create=True):
     return sorted(u for u in map(record_unit, retry_read(os.listdir, d)) if u)
 
 
-# budget: danger=a tick's fact read (maturation_now.live_facts, maturation_autonomy.ticket_runs) sees a run record's status up
+# budget: danger=a tick's fact read sees a run record's status up
 # budget: to ALL_RECORDS_KEEP_S old: a run that ended reads live that long, so a road back that waits on its item waits one
 # budget: more tick; a new or deleted record is never missed (the snapshot is made again when the listing changes);
 # budget: evidence=a tick of 37 to 76 s read every record 3 times, 8,523 reads, each a stat on /mnt/d (cProfile, Archmagi
@@ -747,13 +747,6 @@ def clone_holders(dest, runner=subprocess.run, now=None, root=None, kept_ok=Fals
                                       "return --unit %s (it bundles what is left), or launch with --clone %s to take it "
                                       "as it stands" % (u, fulltext.clip(steps, 160, record_path(u, root)), me, u, dest)))
     return out
-
-
-def live_holders(dest, runner=subprocess.run, now=None, root=None):
-    """-> the units of the runs launching or running in the clone at `dest` (clone_holders' live ones; [] = none). A run
-    that is giving the clone back, or dead, is not listed: the launcher's own gate says what passes for those."""
-    return [u for u, wait, why in clone_holders(dest, runner, now, root)
-            if not wait and why.startswith("run %s is " % u) and " in it; " in why]
 
 
 CLONE_RETURNER = None   # a test's stand-in for return_clone; None = return_clone
@@ -1129,7 +1122,7 @@ def claude_routed():
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "Utils", "claude_routed.sh")
 
 
-INGAME_ITEM = re.compile(r"IN_GAME_(ACCEPTANCE|VISIT)", re.I)     # maturation_dispatch._is_ingame_item's names
+INGAME_ITEM = re.compile(r"IN_GAME_(ACCEPTANCE|VISIT)", re.I)
 
 
 def run_game(item, env):
@@ -1714,14 +1707,14 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
 
 
 def finish_argv(unit):
-    """-> the argv of a dead run's finish, as its unit's own ExecStopPost runs it (maturation_dispatch.reap_run's too)."""
+    """-> the argv of a dead run's finish, as its unit's own ExecStopPost runs it ."""
     return [sys.executable, os.path.abspath(__file__), "finish", "--unit", unit]
 
 
 def finish_dead(unit):
     """A dead run's finish in a process of its own (finish writes notes and the Conductor log, and may relaunch).
     -> (exit code, text)."""
-    # budget: class=publish (finish publishes its notes; the same deadline as maturation_dispatch.reap_run's finish)
+    # budget: class=publish (finish publishes its notes)
     r = subprocess.run(finish_argv(unit), capture_output=True, text=True, timeout=21600, stdin=subprocess.DEVNULL)
     return r.returncode, "finish exit %d%s" % (r.returncode, (": " + _tail(r, 200)) if r.returncode else "")
 
@@ -1901,10 +1894,7 @@ def session_of(unit, root=None, projects=None):
     """-> (session id, context tokens) of a finished run, from claude's result JSON and its transcript; (None, None)
     when unreadable."""
     rec = read_record(unit, root) or {}
-    segments = card_segment_records(rec)
-    if not isinstance(segments, list):
-        return None, None
-    sid = (segments and segments[-1].get("session")) or rec.get("session_id") or rec.get("session")
+    sid = rec.get("session_id") or rec.get("session")
     if not sid and rec.get("out"):
         try:
             with open(rec["out"], encoding="utf-8", errors="replace") as fh:
@@ -2061,7 +2051,7 @@ def launch_argv(rec, msg, claude):
            *JT.title_args("DETACHED %s %s" % (seat, rec["item"])),
            "--output-format", "json", "--dangerously-skip-permissions",
            "--settings", settings]     # its PostToolUse hook: the stop channel (`pipe stop --write-now`)
-    if rec.get("resume_session"):       # a mod's holder session (modledger.resume_plan), carried into this clone
+    if rec.get("resume_session"):       # a session to resume, carried into this clone
         cmd += ["--resume", rec["resume_session"]]
     if (rec.get("env") or {}).get(AGENT_ENV):   # its role file is the system prompt: no Read of it, ~15k fewer a request
         cmd += ["--agent", rec["env"][AGENT_ENV]]
@@ -2077,10 +2067,7 @@ def launch_argv(rec, msg, claude):
             cmd += ["--strict-mcp-config", "--mcp-config", mcp]
     # the spend cap is enforced from outside: the agent is never told its spend (owner 2026-11-16, spend_watchdog.py);
     # --budget-usd 0 launches with no cap at all
-    if (rec.get("env") or {}).get("RM_REPORT_CARDS") == "1":
-        cmd = [sys.executable, os.path.join(clone, "src", "RimMandrake", "rimflow", "detached_helper.py"),
-               "segments", "--unit", unit, "--", *cmd]
-    elif rec["budget_usd"] > 0:
+    if rec["budget_usd"] > 0:
         import spend_watchdog
         cmd = spend_watchdog.wrap(cmd, rec["budget_usd"], python="python3")
         mine = os.path.join(clone, "src", "RimMandrake", "rimflow", "spend_watchdog.py")
@@ -2115,195 +2102,6 @@ def launch_argv(rec, msg, claude):
             *(["--setenv", "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1", "--setenv", "CLAUDE_CODE_DISABLE_AUTO_MEMORY=1",
                "--setenv", "RM_BRIEF=" + rec["brief_file"]] if shared else []),
             "--setenv", "PATH=" + path, "--"] + cmd
-
-
-def card_segment_evidence(clone, mod, writer, since):
-    """Read the builder's recorded checkpoint and evidence in the clone that stays with the unit."""
-    import modledger
-
-    events = modledger.read(clone, mod)
-    current = [e for e in events if e.get("kind") != "session.checkpoint" or
-               ((not writer or e.get("writer") == writer)
-                and (when := _epoch(e.get("ts"))) is not None and when >= since)]
-    checkpoint = modledger.reduce(current).get("checkpoint") if writer else None
-    causes = [dict(cause, subject=subject) for subject, cause in modledger.reduce(events)["causes"].items()]
-    path = os.path.join(clone, "design", "concepts", mod, "version", "in_game", "early_rows.jsonl")
-    rows = []
-    try:
-        with open(path, encoding="utf-8") as fh:
-            rows = [json.loads(line) for line in fh if line.strip()]
-    except FileNotFoundError:
-        pass
-    return checkpoint, rows, causes
-
-
-def card_segment_path(rec):
-    return rec["out"] + ".segments.json"
-
-
-def card_segment_records(rec):
-    if (rec.get("env") or {}).get("RM_REPORT_CARDS") != "1" or not rec.get("out"):
-        return []
-    import probe_result as PR
-    try:
-        with open(card_segment_path(rec), encoding="utf-8") as fh:
-            rows = json.load(fh)
-    except FileNotFoundError:
-        rows = []
-    except (OSError, ValueError) as exc:
-        return PR.could_not_look("builder segment receipts: %s" % exc)
-    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
-        return PR.could_not_look("builder segment receipts are malformed")
-    return rows
-
-
-def run_card_unit(rec, argv, *, runner=subprocess.run):
-    """The body of one builder service. Its process owns any game a session claims."""
-    import game_lock as GL
-    import left_open_continue as LOC
-    import report_cards as RC
-    import role_launch as RL
-    import spend_watchdog as SW
-
-    unit, clone = rec["unit"], rec["clone"]
-    state_file = rec["brief_file"] + ".state.md"
-    env = dict(os.environ, RM_DRIVER_PID=str(os.getpid()), RM_CARDS_STATE=state_file)
-    mod = rec["env"]["RM_CONTROL_MOD"]
-    writer = rec["env"].get("RM_MODLEDGER_WRITER")
-    with open(rec["brief_file"], encoding="utf-8") as fh:
-        base = fh.read()
-    base += ("\nSave your segment state in the file named by $RM_CARDS_STATE before requesting a reload. "
-             "If this run has no mod-ledger writer and holds a game, write the same checkpoint fields "
-             "as JSON in the file named by $RM_CARDS_STATE with .json appended.\n")
-    stop = RC.unit_stop_check(unit)
-    receipts, last_out, last_rc = [], "", 0
-    remaining = rec["budget_usd"]
-    seen_rows, seen_reload_notes = set(), set()
-    began = time.time()
-
-    def locks():
-        return {g["game"]: g.get("generation") for g in GL.query_all(pipe=False)
-                if (g.get("holder") or {}).get("pid") == os.getpid()}
-
-    def session(*, segment, brief, game, **_):
-        nonlocal last_out, last_rc, remaining
-        begin = time.time()
-        order = stop()
-        if order and not RC._is_blind(order):
-            return {}
-        child_env = GL.aim_env(game, dict(env)) if game else dict(env)
-        if game:
-            generation = locks().get(game)
-            if generation is not None:
-                child_env.update({GL.GEN_ENV: str(generation), GL.GAME_ENV: game})
-                names = child_env.get("WSLENV", "").split(":")
-                names += [name for name in (GL.GEN_ENV, GL.GAME_ENV) if name not in names]
-                child_env["WSLENV"] = ":".join(name for name in names if name)
-        cmd = list(argv)
-        if segment > 1:
-            for option in ("--resume", "--session-id"):
-                if option in cmd:
-                    idx = cmd.index(option)
-                    del cmd[idx:idx + 2]
-        cmd, sid, resumed = SW.pin_session(cmd)
-        receipt = {"session": sid, "at": begin, "resume": resumed}
-        receipts.append(receipt)
-
-        def save_receipts():
-            path = card_segment_path(rec)
-            with open(path + ".tmp", "w", encoding="utf-8") as fh:
-                json.dump(receipts, fh)
-            os.replace(path + ".tmp", path)
-
-        save_receipts()
-        if rec.get("shared_start"):
-            # Preserve the shared prompt's bytes and point only this child at its segment brief.
-            child_env["RM_BRIEF"] = rec["brief_file"] + ".segment-%d" % segment
-            with open(child_env["RM_BRIEF"], "w", encoding="utf-8") as fh:
-                fh.write(brief)
-            brief = SHARED_PROMPT
-        if remaining > 0:
-            cmd = SW.wrap(cmd, remaining, python=sys.executable)
-        # The service's RuntimeMaxSec and the scope's bound cover the subprocess.
-        reply = runner(cmd, cwd=clone, env=child_env, input=brief, stdout=subprocess.PIPE, text=True)
-        last_out, last_rc = reply.stdout or "", reply.returncode
-        try:
-            result = json.loads(last_out)
-        except ValueError:
-            result = None
-        if not isinstance(result, dict):
-            if not last_rc:
-                print("Builder session returned no readable result", file=sys.stderr)
-                last_rc = 1
-            return {}
-        receipt["session"] = result.get("session_id") or sid
-        try:
-            tokens = RL.run_tokens(result, rec["model"])
-        except RL.UnknownModel:
-            tokens = None
-        tokens, dollars, _ = own_part({"resume_session": rec.get("resume_session"), "at": rec.get("at"), "unit": unit}
-                                      if resumed else {}, result, tokens, result_cost(result)[0])
-        receipt.update(tokens=tokens, dollars=dollars)
-        save_receipts()
-        if last_rc or result.get("is_error"):
-            return {}
-        got = read_item(clone, rec["item"])
-        notes = got.get("notes") if isinstance(got, dict) else None
-        # Notes have second resolution and reloading an older note would loop after an ordinary end.
-        note = LOC.last_reload_note(notes, rec["item"], int(begin))
-        left = LOC.last_left_open(notes, rec["item"], int(begin))
-        if note and left and _epoch(left["ts"]) > _epoch(note["ts"]):
-            return {}
-        reload_text = str(result.get("result") or "")
-        if note and (note["ts"], note["text"]) not in seen_reload_notes:
-            seen_reload_notes.add((note["ts"], note["text"]))
-            reload_text = note["text"]
-        if not RC.wants_reload(reload_text):
-            return {}
-        if remaining > 0:
-            if tokens is None:
-                print("Cannot reload: the segment's spend could not be read", file=sys.stderr)
-                last_rc = 1
-                return {}
-            remaining -= tokens * SW.rate(rec["model"]) / 1e6
-            if remaining <= 0:
-                print("Cannot reload: the unit's spend cap is reached", file=sys.stderr)
-                last_rc = 1
-                return {}
-        checkpoint, rows, causes = card_segment_evidence(clone, mod, writer, int(began))
-        if not checkpoint:
-            try:
-                if os.path.getmtime(state_file + ".json") >= began:
-                    with open(state_file + ".json", encoding="utf-8") as fh:
-                        checkpoint = json.load(fh)
-            except FileNotFoundError:
-                pass
-        new_rows = []
-        for row in rows:
-            key = json.dumps(row, sort_keys=True)
-            if key not in seen_rows:
-                seen_rows.add(key)
-                new_rows.append(row)
-        return {"note": reload_text, "session_id": receipt["session"], "rows": new_rows,
-                "checkpoint": checkpoint, "causes": causes}
-
-    def stop_segment(_index, _result):
-        order = stop()
-        return None if RC._is_blind(order) else order
-
-    try:
-        reading = RC.run_unit_segments(unit, clone, base, session, held_game_fn=lambda: next(iter(locks()), None),
-                                       stop_check_fn=stop_segment, state_file=state_file,
-                                       changed_files_since=lambda sha, paths: RC.git_touched(clone, paths)(sha, "HEAD"))
-    finally:
-        for game in locks():
-            GL.release(game)
-    if reading["checkpoint_errors"]:
-        print("Cannot reload: " + reading["checkpoint_errors"][0], file=sys.stderr)
-        last_rc = 1
-    if last_out:
-        print(last_out, end="" if last_out.endswith("\n") else "\n")
-    return last_rc
 
 
 # A brief that names a skill's folder (skills/<name>/ or skills\<name>\, in this repo or ~/dev): most project skills are not
@@ -2382,7 +2180,7 @@ def _account_plan():
     return account_plan
 
 
-GATE = "ACCOUNT GATE (./acct can-use)"      # the mark of this refusal: maturation_autonomy.WAIT_REFUSAL reads it
+GATE = "ACCOUNT GATE (./acct can-use)"      # the mark of this refusal
 
 
 def drain_refusal(now, extra=None, resume_session=None, path=None):
@@ -2469,22 +2267,6 @@ def own_meter(model):
         return AR.levels_for(model) is not None
     except Exception:  # noqa: BLE001
         return False
-
-
-def card_refusal(item, brief, events_dir=None):
-    """-> None, or the text naming what a brief on a by-card item lacks: a picked option's description verbatim. The launch
-    no longer refuses on it (card_repair adds the text);
-    (RIMMANDRAKE_RECORD_CARD_OPTION_TEXT_LABEL_LOST_THE_ART: "needs bigger art" was retold from memory as "check if the
-    sprite is blurry", and no art was made). Whitespace and quote style aside, the description must be in the brief."""
-    import card_capture
-    cards = card_capture.item_cards(item, events_dir=events_dir or os.path.join(REPO, EVENTS_REL))
-    missing = card_capture.brief_missing(brief, cards)
-    if not missing:
-        return None
-    return ("refused: %s was decided by card, and the brief does not carry the picked option's description verbatim:\n%s\n"
-            "Smallest fix: paste it into the brief, word for word (e.g. under \"What the card said\"); the card's whole "
-            "text: python3 src/RimMandrake/rimflow/card_capture.py show %s"
-            % (item, "\n".join("  \u00ab%s\u00bb" % d for d in missing), item))
 
 
 def card_repair(item, brief, events_dir=None):
@@ -2710,46 +2492,13 @@ def parse_max_s(v):
     return int(v)
 
 
-class _NoShadow(object):
-    """ticket_preflight could not be imported: every check below runs exactly as before."""
-
-    def __init__(self, why):
-        self.why, self.run_id = why, None
-
-    def run(self, **kw):
-        return self
-
-    def gate(self, gid, fn, *a, **kw):
-        kw.pop("judge", None)
-        return fn(*a, **kw)
-
-    def finish(self):
-        return "preflight did not run (%s); the launch carries on" % self.why
-
-
-def _refusal(res):
-    """A launch gate's answer (None, or refusal text) as an observation."""
-    return ("FAIL", str(res)) if res else ("PASS", "")
-
-
 def launch(seat, item, brief, model, max_s, budget, now=None, runner=subprocess.run, known=None, clone=None, sleep=time.sleep,
-           events_dir=None, skip_launch_checks=None, env=None, resume_session=None, projects=None, extra=None, admit=None):
+           events_dir=None, skip_launch_checks=None, env=None, resume_session=None, projects=None, extra=None):
     """-> (exit code, text). extra: fields the run's record carries from creation (`continue_on_cap`, a
-    continuation's chain: left_open_continue.py). admit(item) -> a refusal or None, read under work_bundle.admit_lock
-    just before the record is written (main passes work_bundle.hand_admit for a hand launch: boundary
-    design/specs/2026-11-24-work-bundles/boundary.md, a-hand-launch-and-a-bundle-never-take-one-ticket). Refuses an unknown item, one not filed on origin/main, a bad model or seat, an empty brief, and
+    continuation's chain: left_open_continue.py). Refuses an unknown item, one not filed on origin/main, a bad model or seat, an empty brief, and
     (a by-card brief missing its card's words is completed by card_repair, never refused)
     a clone another run still holds (after waiting for one that is being given back).
-    The ticket preflight runs here and refuses nothing (RIMMANDRAKE_BACKTEST_PREFLIGHT_OVER_REAL_PAST_TICKETS): its new
-    checks in the run's clone once there is one, and this door's own checks observed in place; its lines end the text.
-    The stop is the run's own claim or start (design/specs/2026-11-26-preflight-stops-at-pickup/boundary.md): no agent
-    is here yet to repair the ticket."""
-    try:
-        import ticket_preflight
-        pf = ticket_preflight.Shadow("helper_launch", item, seat,      # a test's fake runner records nothing real
-                                     runs_path=None if runner is subprocess.run else os.devnull)
-    except Exception as e:  # noqa: BLE001  a preflight that cannot load never stops a launch
-        pf = _NoShadow("%s: %s" % (type(e).__name__, e))
+    """
     code, text = 1, ""
     # the game it names is kept for this attempt first, before any other step of the launch (18 s of ledger read,
     # origin gate and clone hold came before it: a testq job took Steve2 inside them, 9:50:41 AM PST 2026-12-14)
@@ -2758,17 +2507,11 @@ def launch(seat, item, brief, model, max_s, budget, now=None, runner=subprocess.
         env, kept = keep_chosen_game(env, item, keep_notes)
     try:
         code, text = _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir,
-                             skip_launch_checks, pf, env, resume=(resume_session, projects), extra=extra, admit=admit)
+                             skip_launch_checks, env, resume=(resume_session, projects), extra=extra)
     finally:
         if kept and code != 0:      # no run will take it: the game is free again at once
             kept["unkeep"]()
-        try:
-            tail = pf.finish()
-        except Exception as e:  # noqa: BLE001
-            tail = "preflight did not run (%s: %s); the launch carries on" % (type(e).__name__, e)
     text = "\n".join([text] + keep_notes) if keep_notes else text
-    # a refusal's text stays exactly the gate's own (its line is still in runs.jsonl); a launch shows the preflight's lines
-    text = (text + "\n" + tail) if tail and code == 0 else text
     warn = skill_path_warning(brief) if code == 0 else None     # last, so it is the line a launcher's eye lands on
     return code, (text + "\n" + warn) if warn else text
 
@@ -2784,31 +2527,23 @@ def _RL():
 NOT_FILED = "refused: %s is not a ledger item; file it first (rimflow namecheck, then file)"
 
 
-def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir, skip_launch_checks, pf,
-            env=None, resume=(None, None), extra=None, admit=None):
+def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir, skip_launch_checks,
+            env=None, resume=(None, None), extra=None):
     now = now or time.time()
-    bad = pf.gate("I1", lambda: None if seat in SEATS else "refused: seat %r is not one of %s" % (seat, ", ".join(SEATS)),
-                  judge=_refusal)
-    if bad:
-        return 2, bad
+    if seat not in SEATS:
+        return 2, "refused: seat %r is not one of %s" % (seat, ", ".join(SEATS))
     RL = _RL()
     model = RL.tier(model)   # a full model id is a fault of form: repaired here, never refused
 
-    def h4():
-        if model not in RL.TIERS:
-            return "refused: model %r is not one of %s" % (model, ", ".join(RL.TIERS))
-        try:
-            RL.launch_model(model)
-        except RL.UnknownModel as e:
-            return "refused: %s" % e
-        return None
-    bad = pf.gate("H4", h4, judge=_refusal)
-    if bad:
-        return 2, bad
+    if model not in RL.TIERS:
+        return 2, "refused: model %r is not one of %s" % (model, ", ".join(RL.TIERS))
+    try:
+        RL.launch_model(model)
+    except RL.UnknownModel as e:
+        return 2, "refused: %s" % e
     if not (brief or "").strip():
         return 2, "refused: empty brief"
     brief, carded = card_repair(item, brief, events_dir)     # a by-card brief carries the card's words: added, never refused
-    pf.gate("I3", lambda: None, judge=_refusal)
     max_s = parse_max_s(max_s)
     if max_s is not None and max_s < MIN_MAX_S:
         return 2, "refused: --max-s %d is under %d (use none for no limit)" % (max_s, MIN_MAX_S)
@@ -2823,7 +2558,7 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
         draining = drain_refusal(now, extra, resume[0])
         if draining:
             return 2, draining
-    unpublished = pf.gate("I6", origin_gate, item, runner=runner, seat=seat, judge=_refusal)    # before a clone or a unit
+    unpublished = origin_gate(item, runner=runner, seat=seat)    # before a clone or a unit
     if unpublished:
         return 2, unpublished
     notes = []
@@ -2841,7 +2576,7 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
         return 2, held
     with clone_lock(dest):
         code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks,
-                                    pf, env, resume=resume, extra=extra, admit=admit)
+                                    env, resume=resume, extra=extra)
     return code, "\n".join([text] + notes) if notes else text
 
 
@@ -2880,8 +2615,6 @@ def control_spec(rec, unit, item, model, seat):
         spec["work"] = cenv["RM_CONTROL_WORK"]
     if cenv.get("RM_CONTROL_ROLE"):
         spec["role"] = cenv["RM_CONTROL_ROLE"]
-    if cenv.get("RM_REPORT_CARDS") == "1":
-        spec["report_cards"] = True
     if rec.get("game_mods"):
         spec["mods"] = list(rec["game_mods"])
     if rec.get("despite_off"):          # the Conductor's pass of `all` off: control admits it by its own act
@@ -2907,29 +2640,15 @@ def clone_can_start(clone):
     return os.path.isfile(os.path.join(clone, "src", "RimMandrake", "Utils", "claude_bounded.sh"))
 
 
-def router_claim_refusal(item, env):
-    import codex_lane
-    import start_check as SC
-
-    route = (env or {}).get(SC.ROUTE_ENV) or os.environ.get(SC.ROUTE_ENV)
-    if route == "%s: codex" % item:
-        return None
-    return codex_lane.claim_refusal(item)
-
-
-def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks=None, pf=None,
-                   env=None, resume=(None, None), extra=None, admit=None):
+def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks=None,
+                   env=None, resume=(None, None), extra=None):
     resume_session, projects = resume
-    pf = pf or _NoShadow("no preflight handed in")
     held = clone_holders(dest, runner, now, kept_ok=bool(clone))     # again, under the lock: no waiting now
     if held:
         return 2, "refused: clone %s was taken while this launch waited: %s" % (dest, " | ".join(h[2] for h in held))
     twin = item_held(item, remote_only=True, runner=runner, now=now)    # a run on a host holds no clone here
     if twin:
         return 2, twin
-    claim = router_claim_refusal(item, env) if runner is subprocess.run else None
-    if claim:
-        return 2, "REFUSED: " + claim
     clone_timing = {}
     if clone:
         how = "given " + clone
@@ -2945,12 +2664,8 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         if back:
             how += "; " + back
     notes = []
-    if runner is subprocess.run:    # the ticket's new checks, against the copy this run's clone holds (spec 6.2)
-        pf.run(root=clone)
     if not skip_launch_checks:      # the item's declared checks, in the clone the run will use (GATE_FIRST)
-        # observed as F14: the `## launch-checks` block, whose must-fail line is spec group F's added check (2026-11-15)
-        refused, notes = pf.gate("F14", launch_check_refusal, item_text(clone, item), clone,
-                                 judge=lambda r: _refusal(r[0]))
+        refused, notes = launch_check_refusal(item_text(clone, item), clone)
         if refused:
             return 2, refused + "\n(the Conductor's bypass: --skip-launch-checks \"<why>\")"
     env = env or {}
@@ -2970,7 +2685,7 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         line = direct_item(clone, item)
         if line:
             rec["direct"] = line
-    if parent_of(os.environ):        # launched from inside another detached run: it reports to that run (run_wakes)
+    if parent_of(os.environ):        # launched from inside another detached run: it reports to that run
         rec["parent_unit"] = parent_of(os.environ)
     rec["effort"] = effort_of(rec)      # the record keeps the effort its command states
     if skip_launch_checks:
@@ -2988,20 +2703,7 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         rec["resume_transcript"] = moved
     if notes:
         rec["launch_checks_did_not_run"] = notes
-    if getattr(pf, "run_id", None):
-        rec["preflight_run"] = pf.run_id
-    if admit is None:
-        unit = reserve_record(rec, root)    # a name no other run's record holds; never overwrites one
-    else:       # the check and the record under one lock: a bundle cannot take the ticket between them
-        import work_bundle as WB
-        lk = WB.admit_lock()
-        try:
-            refused = admit(item)
-            if refused:
-                return 2, refused
-            unit = reserve_record(rec, root)
-        finally:
-            lk.close()
+    unit = reserve_record(rec, root)    # a name no other run's record holds; never overwrites one
     try:    # past its record a launch never leaves it `launching` unasked (raised_launch)
         try:    # the brief as given, so a run a fleet stop killed can be relaunched without its transcript (stop_resume)
             rec["brief_src"] = os.path.join(runs_dir(root), unit + ".brief.src.md")
@@ -3102,7 +2804,6 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
             load_warn = record_despite_load_note(rec, unit, clone, root, runner)
             if load_warn:
                 notes.append(load_warn)
-        _journal_detached_start(rec, unit, now)
         return 0, ("DETACHED %s\n  item %s, model %s, bound %s, $%g\n  clone %s (%s)\n  record %s\n"
                    "  it ends with a note on %s and a line in the Conductor log; `detached_helper.py status` lists runs%s"
                    % (unit, item, model, ("%d s" % max_s) if max_s else "none", budget, clone, how, record_path(unit, root), item,
@@ -3135,101 +2836,6 @@ def _clean_why(value):
         return None
     text = " ".join(str(value).split()).strip()
     return text if text else None
-
-
-def _journal_detached_start(rec, unit, now, machine=None):
-    """Record a detached Claude launch in route_journal. Never raises or stops a launch."""
-    try:
-        import route_journal as RJ
-        env = rec.get("env") or {}
-        if machine is None:
-            try:
-                from whole_jobs import local_host
-                machine = local_host()
-            except Exception:  # noqa: BLE001
-                machine = "Archmagi"
-        by_prog = rec.get("by_program")
-        if env.get("RM_WORK_KIND"):
-            kind = env["RM_WORK_KIND"]
-        elif rec.get("direct"):
-            kind = "direct"
-        elif by_prog or rec.get("continued_from") or env.get("RM_CONTROL_WORK"):
-            kind = env.get("RM_CONTROL_WORK") or "build"
-        else:
-            kind = "hand_launch"
-        why = _clean_why(rec.get("why_chosen"))
-        if not why:
-            if rec.get("continued_from"):
-                why = "continuation from %s" % rec["continued_from"]
-            elif by_prog:
-                why = "program launch (%s)" % by_prog
-            elif rec.get("direct"):
-                why = "direct line launch"
-            else:
-                why = "hand launch by Conductor"
-        step = rec.get("climb_step") if rec.get("climb_step") is not None else (1 if rec.get("continued_from") else 0)
-        RJ.safe_record_start(
-            job=rec.get("item"),
-            kind=kind,
-            machine=machine,
-            harness="claude",
-            provider="claude",
-            model=rec.get("model"),
-            effort=rec.get("effort"),
-            account=rec.get("account"),
-            unit=unit,
-            why_chosen=why,
-            climb_step=step,
-            launch_source="detached_helper",
-            now=rec.get("at") or now,
-        )
-    except Exception as exc:  # noqa: BLE001
-        print("route_journal: detached start failed for %s: %s" % (unit, exc), file=sys.stderr)
-
-
-def _journal_detached_end(rec, unit, st, got, refused, left_open, capped, restart, owed, tokens, ended,
-                          res_file=None, rep_full=""):
-    """Complete the detached run's route_journal line on finish. Never raises or stops a finish."""
-    try:
-        import job_result as JR
-        import role_launch as RL
-        import route_journal as RJ
-        try:
-            rf = JR.read_for_end(result_path=res_file, result_text=rep_full)
-        except Exception:  # noqa: BLE001
-            rf = None
-        outcome, cause, sha = RJ.classify_detached_end(
-            rec, st, got, refused, left_open, capped, restart, owed=owed, result_fields=rf,
-        )
-        usage = {"tokens": tokens, "unit": RL.TOKEN_UNIT} if (isinstance(tokens, (int, float)) and tokens > 0) else RJ.UNMEASURED
-        try:
-            from whole_jobs import local_host
-            machine = rec.get("host") or local_host()
-        except Exception:  # noqa: BLE001
-            machine = rec.get("host") or "Archmagi"
-        env = rec.get("env") or {}
-        kind = env.get("RM_WORK_KIND") or ("direct" if rec.get("direct") else
-               (env.get("RM_CONTROL_WORK") or "build") if (rec.get("by_program") or rec.get("continued_from")) else "hand_launch")
-        RJ.safe_record_end(
-            unit=unit,
-            job=rec.get("item"),
-            kind=kind,
-            machine=machine,
-            harness="claude",
-            provider="claude",
-            model=rec.get("model"),
-            effort=rec.get("effort"),
-            account=rec.get("account"),
-            climb_step=rec.get("climb_step") if rec.get("climb_step") is not None else (1 if rec.get("continued_from") else 0),
-            outcome=outcome,
-            cause=cause,
-            landed_sha=sha,
-            usage=usage,
-            launch_source="detached_helper",
-            now=ended,
-        )
-    except Exception as exc:  # noqa: BLE001
-        print("route_journal: detached end failed for %s: %s" % (unit, exc), file=sys.stderr)
 
 
 def raised_launch(rec, unit, root, runner, e):
@@ -3557,26 +3163,6 @@ def park_to_mod(rec, got, runner, reader, now):
         return again, steps
     except Exception as e:  # noqa: BLE001  the finish goes on; the OWED line then says what is still owed
         return got, ["park on mod FAILED (%s: %s)" % (type(e).__name__, e)]
-
-
-def owed_lines(records, items, evs):
-    """The status page's lines: every finished run finish flagged (record `owed_close`) whose item is still open, does not
-    wait (no block, no dated wait ahead) and has no LEFT OPEN: note since, read against today's ledger (`items` {id: item
-    with .state})."""
-    out = []
-    now = time.time()
-    for rec in records or []:
-        it = items.get(rec.get("item"))
-        # an item that waits (a dated wait ahead, or a block) gave the run's end a home, as no_home.ended_runs reads it:
-        # on 2026-12-04 three of four such lines asked the Conductor for an act the runs had already done
-        wu = _epoch(getattr(it, "wait_until", None)) if getattr(it, "wait_until", None) else None
-        if getattr(it, "blocked", False) or (wu is not None and wu > now):
-            continue
-        if rec.get("owed_close"):
-            line = owed_close(rec, getattr(it, "state", None), evs)
-            if line:
-                out.append(line)
-    return out
 
 
 def conductor_log_path():
@@ -3910,15 +3496,6 @@ def own_part(rec, res, tokens, usd, root=None):
     watchdog stop already measured this launch's turns only. An unreadable earlier total leaves the part None
     (UNMEASURED), its cause in tokens_why."""
     sid = res.get("session_id") if isinstance(res, dict) else None
-    segments = card_segment_records(rec)
-    if not isinstance(segments, list):
-        return None, None, {"session": sid, "tokens_why": segments.cause}
-    if segments and segments[-1].get("session") == sid:
-        segment_tokens = [seg.get("tokens") for seg in segments]
-        segment_dollars = [seg.get("dollars") for seg in segments]
-        return (sum(segment_tokens) if all(_num(t) for t in segment_tokens) else None,
-                sum(segment_dollars) if all(_num(d) for d in segment_dollars) else None,
-                {"session": sid, "session_tokens": tokens, "session_cost_usd": usd})
     if not rec.get("resume_session"):
         sid = sid or rec.get("session")     # a killed run wrote no result: the session named at launch stays, and with
         #                                     it the cap that a resume by hand reads (earlier_cap)
@@ -4409,8 +3986,6 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
                cost_usd=usd if usd is not None else "UNMEASURED", cost_how=how, owed_close=owed,
                filing_refusals=refused, **split)
     write_record(rec)
-    _journal_detached_end(rec, unit, st, got, refused, left_open, capped, restart, owed, tokens, ended,
-                          res_file=res_file, rep_full=rep_full)
     if (form_fix or {}).get("second"):     # the second faulty form: logged on its own line, never hushed, not resumed
         try:
             conductor_line("%s on %s: %s. %s" % (unit, item, form_said, rec["result_form"]), now, log_path,
@@ -4552,12 +4127,6 @@ def filing_refusal_lines(unit):
         return ["filing refusals: could not look (%s: %s)" % (type(e).__name__, e)]
 
 
-def run_wakes(rec, owed=""):
-    """-> whether this run's end wakes the Conductor window. The standing scan's runs do not: each is routine, and a wake
-    costs the window tokens (quiet_scan.py says its own stop). One that owes something does."""
-    return bool(owed) or rec.get("next_act_owner") != "quiet_scan"
-
-
 def parent_of(env):
     """-> the detached run that this launch runs inside (its RM_DETACHED_UNIT), or None from a window or a timer."""
     return (env or {}).get("RM_DETACHED_UNIT") or None
@@ -4573,8 +4142,6 @@ def wake_skip(rec, owed=""):
         prec = read_record(parent)      # no record: read as ended, so the probe wakes (the page's DOES NOT SURVIVE)
         if isinstance(prec, dict) and prec.get("status") in ("launching", "running"):
             return "wake: none, its launching run %s still runs and reads it (the log line stands)" % parent
-    if not run_wakes(rec, owed):
-        return "wake: none for a scan run (the log line stands)"
     return None
 
 
@@ -4672,10 +4239,6 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None, origin=
             if twin:
                 print(twin)
                 return 2
-            claim = router_claim_refusal(args.item, env) if runner is subprocess.run else None
-            if claim:
-                print("REFUSED: " + claim)
-                return 2
             if origin is None and runner is subprocess.run:
                 origin = lambda item: origin_gate(item, seat=str(args.seat or "").upper() or None)  # noqa: E731
             unpublished = origin(args.item) if origin else None
@@ -4769,10 +4332,6 @@ def _launch_on_host(args, brief, env, runner, reader, extra=None):
             rec["why_chosen"] = why_chosen
         rec.update({k: (extra or {})[k] for k in HOST_RECORD_PASSES if (extra or {}).get(k)})
         write_record(rec)
-        jrec = dict(rec, effort=args.effort or effort_of(rec),
-                    **({"by_program": args.by_program} if getattr(args, "by_program", None) else {}),
-                    **({"direct": args.direct.strip()} if getattr(args, "direct", None) else {}))
-        _journal_detached_start(jrec, unit, rec.get("at") or time.time(), machine=args.host)
         pending_path.unlink(missing_ok=True)
         print("DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, game_names.show_machine(args.host), record_path(unit), out))
         return 0
@@ -4853,8 +4412,8 @@ def record_despite_load_note(rec, unit, clone, root, runner):
 
 def hand_load_hold(args, reader=None):
     """-> (held text or None, note or None, extra fields for the run's record). A hand launch (no --by-program) on this
-    machine holds while its load is at or over the machine's line (machine_line.hand_hold: list_dispatch.json
-    machine_load_per_core times the cores, the lane gate's own line); --despite-load WHY launches anyway, keeps WHY and
+    machine holds while its load is at or over the machine's line (machine_line.hand_hold: ticket_lane.machine_load_per_core
+    times the cores); --despite-load WHY launches anyway, keeps WHY and
     the reading on the run record, and writes one ledger note on the item (record_despite_load_note). A program's launch passed its own load gate and is never held here. A load that cannot be
     read is said and the launch goes on. With no stand-in reader, a test's stand-in launch() reads no machine.
     Page: design/specs/2026-11-29-hand-launch-load-hold/boundary.md."""
@@ -5069,14 +4628,13 @@ def hand_park_hold(args, reader=None, now=None, env=None):
 def hand_game_mods(args, env, reader=None, modset=None, prose=None):
     """-> (refusal or None, extra fields for the run's record). A hand launch (no --by-program) that names neither its
     mod (RM_CONTROL_MOD) nor its kind of work (RM_CONTROL_WORK) records the mods whose game work its ticket is
-    (list_dispatch.work_mods) as game_mods; control_spec hands them to control's one read (the one-mod rule, a hold, a
+    (mod_work.game_mods) as game_mods; control_spec hands them to control's one read (the one-mod rule, a hold, a
     `pipe off <Mod>`), which decides the launch. A ticket whose mod reading cannot be made is refused here, with its
     path to pass. Page: design/specs/2026-12-02-noon-holds-off/boundary.md, promise
     a-hand-launch-carries-its-ticket-mods-to-the-one-read."""
     env = env or {}
     if getattr(args, "by_program", None) or env.get("RM_CONTROL_MOD") or env.get("RM_CONTROL_WORK"):
         return None, {}
-    import list_dispatch as LD
     import mod_work as MW
     import start_check as SC
     try:
@@ -5089,7 +4647,7 @@ def hand_game_mods(args, env, reader=None, modset=None, prose=None):
         text, cause = (prose(args.item), None) if prose else MW.prose_of(args.item)
         if cause:
             raise ValueError("its prose could not be read (%s)" % cause)
-        mods = LD.work_mods(args.item, LD.work_of(it, MW.of(it, set(modset), prose=text or "")))
+        mods = MW.game_mods(args.item, it, MW.of(it, set(modset), prose=text or ""))
     except Exception as e:  # noqa: BLE001 - could not look is never "no mod's game work"
         return ("REFUSED: a hand launch of %s: which mods its game work is of could not be read (%s: %s). Say it: "
                 "--env RM_CONTROL_MOD=<Mod>, or --env RM_CONTROL_WORK=pipeline|art|design" % (
@@ -5097,14 +4655,10 @@ def hand_game_mods(args, env, reader=None, modset=None, prose=None):
     return None, ({"game_mods": mods} if mods else {})
 
 
-def order_hold(args, env, reader=None):
-    """-> (held text or None, note or None). Every launch (a hand launch, a program's, one for another host) of a
-    ticket ordered to a provider that is not this run's is refused: this launcher starts Claude runs, so its starter is
-    claude unless the launch's env carries the provider's route for this one ticket (start_check.ROUTE_ENV: the Codex
-    lane's lander). Neither --despite-park nor --skip-launch-checks passes an order. A launch on a host is refused here
-    and again by the host's own launcher after its ./sync. A ledger that cannot be read holds nothing here: a hand launch
-    is held by hand_park_hold, and a program's run meets the order at its own claim. Page:
-    design/specs/2026-11-30-one-start-check/boundary.md. Item RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES."""
+def order_hold(args, reader=None):
+    """-> (held text or None, note or None). A launch of a ticket that the user ordered to another provider is refused:
+    this launcher starts Claude runs. No flag passes his order. A ledger that cannot be read holds nothing here: the
+    run's own claim reads the order. Page: design/specs/2026-11-30-one-start-check/boundary.md."""
     import start_check as SC
     try:
         items = (reader or PARK_READER or SC.read_items)()
@@ -5115,7 +4669,8 @@ def order_hold(args, env, reader=None):
     if it is None:
         return None, None
     p = SC.ordered_park({"provider": getattr(it, "provider", None),
-                         "provider_reason": getattr(it, "provider_reason", None)}, SC.route_of(args.item, env))
+                         "provider_reason": getattr(it, "provider_reason", None),
+                         "provider_user": getattr(it, "provider_user", False)})
     return (None if p is None else SC.refusal(args.item, p, "a launch of a Claude run")), None
 
 
@@ -5134,16 +4689,6 @@ def _read_once(reader):
             raise v
         return v
     return once
-
-
-def hand_admit_of(args):
-    """-> work_bundle.hand_admit for a hand launch (no --by-program, no --skip-launch-checks), else None: a program
-    reads the bundles in its own sort, and the bypass is the Conductor's (boundary
-    design/specs/2026-11-24-work-bundles/boundary.md, a-hand-launch-and-a-bundle-never-take-one-ticket)."""
-    if getattr(args, "by_program", None) or getattr(args, "skip_launch_checks", None):
-        return None
-    import work_bundle as WB
-    return WB.hand_admit
 
 
 DIRECT_OPENER = None    # a test's stand-in for the rimflow call: (argv) -> (rc, text)
@@ -5191,11 +4736,32 @@ def open_line_of(line, reader=None):
     return next((i for i in same if getattr(i, "state", None) not in CLOSED_STATES), None)
 
 
+SWITCH_READER = None     # a test's stand-in for control.blocked on a hand launch
+
+
+def switch_refusal(args, env, extra):
+    """-> the refusal of a hand launch that a switch or a hold refuses now, read before its line opens or its ticket is
+    marked, or None. A closed machine (machine_closed.py) refuses here and has no pass. Admission (control.admit) reads
+    the control rows again at the start and binds; a store that cannot be read is left to it."""
+    import control as C
+    import machine_closed as MC
+    closed = MC.launch_refusal(getattr(args, "host", None))
+    if closed:
+        return "REFUSED: %s" % closed
+    spec = control_spec(dict(extra or {}, env=env or {}), "hand-launch", args.item, args.model, args.seat)
+    try:
+        why = (SWITCH_READER or C.blocked)(spec)
+    except C.Unreadable as e:
+        print("NOTE: the control store could not be read before the line opens (%s); the start reads it again" % e)
+        return None
+    return "REFUSED: %s" % why if why else None
+
+
 def open_direct(args, reader=None):
     """`launch --direct "<line>"`: open the line in the ledger (rimflow direct open, published) and -> (None, text, id)
-    to go on to the launch. From the Conductor window the line is `mine`: his own worker holds it, and no dispatcher ever
+    to go on to the launch. From the Conductor window the line is `mine`: his own worker holds it, and no program ever
     starts it. From anywhere else (a launched run, another seat) nothing starts here and nothing is refused: the line
-    opens `open`, and the list lane starts it once -> (0, text, id). --item names a filed ticket: it takes the mark
+    opens `open` and waits for the Conductor -> (0, text, id). --item names a filed ticket: it takes the mark
     instead (rimflow direct mark), so the Conductor can take a ticket into his window. A line of the Conductor's that is
     open already for this job is used as it stands (open_line_of). A rimflow call that failed ->
     (its rc, its text, None): no line, so nothing starts."""
@@ -5234,8 +4800,9 @@ def open_direct(args, reader=None):
     if rc not in (0, 4) or not iid:     # 4: written but not landed; the launch's own origin check then says so
         return rc or 1, "the direct line could not be opened (rimflow exit %s): %s" % (rc, text), None
     if not ok:
-        return 0, ("%s\n%s: nothing starts here. The line %s is `open`: the list lane starts it once, on the short path."
-                   % (text, why, iid)), iid
+        return 0, ("%s\n%s: nothing starts here. The line %s is `open`: no program starts it. The Conductor "
+                   "does: detached_helper.py launch --seat BENCH --direct \"<job>\" --item %s"
+                   % (text, why, iid, iid)), iid
     return None, text, iid
 
 
@@ -5273,7 +4840,7 @@ def caller_faults(args, brief, direct, reader, env=None):
 def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None):
     """-> (rc, text) for a hand launch refused with `text`. A refusal that room ends (machine load or full slots:
     hand_queue.capacity_wait) of a hand launch (no --by-program) is kept in the hand queue with its brief and flags and
-    exits hand_queue.QUEUED_RC; the list-dispatch tick starts it when a host has room, first come first served, so the
+    exits hand_queue.QUEUED_RC; upkeep.py starts it when a host has room, first come first served, so the
     Conductor never retries it by hand (owner 2026-12-15: "let the Router/Dispatcher handle machine load, you shouldn't
     have to do that"). A launch the drain runs again (hand_queue.ENTRY_ENV) that still waits exits QUEUED_RC and adds no
     entry. On a machine where no drain runs, the refusal stands with the reason. Any other refusal is unchanged (2).
@@ -5309,94 +4876,11 @@ def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None
     item = args.item if not opened or any(a.split("=")[0] == "--item" for a in raw_argv) else None
     e, replaced, ahead = HQ.put(raw_argv, brief, item, args.direct, text, environ=env, line=line)
     return HQ.QUEUED_RC, (
-        "QUEUED: kept as %s%s: %s\nThe list-dispatch tick (%s) starts it when a host has room, first come first served "
+        "QUEUED: kept as %s%s: %s\nThe metronome's upkeep (%s) starts it when a host has room, first come first served "
         "(%d ahead of it), and writes one line in the Conductor log when it starts; nothing to retry. See it: "
         "python3 src/RimMandrake/rimflow/hand_queue.py show; withdraw it: python3 src/RimMandrake/rimflow/hand_queue.py "
         "drop %s --why \"<why>\"" % (e["id"], " (replaces the queued launch of %s; it keeps its place)" % e["key"]
                                      if replaced else "", text, HQ.DRAINER_TIMER, ahead, e["id"]))
-
-
-HAND_ROUTER_FX = None      # a test's stand-in for router.binds / snapshot / holds / stops on hand launches
-
-
-def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
-    """Ask the work router for a hand-launch route when `router.binds` is on (Step 3).
-
-    Returns:
-      - None when `router.binds` is off (it reads off on SteveDesktop: work_router.router_binds_on), or when the caller already carries a router decision
-        (`RM_ROUTER_DECIDED=1` or a mod version run resume carrying `RM_MOD_VERSION_ROUTE`).
-      - `{"ok": True, "route": <route dict>}` when the router grants a route (keeping any stated `--model`).
-      - `{"ok": False, "why": <reason>, "route": <wait dict>}` when the router refuses/waits (hold, stop,
-        closed pinned machine/game, account line, unknown model).
-    """
-    env = env or {}
-    if env.get("RM_ROUTER_DECIDED") == "1":
-        return None
-    if getattr(args, "resume", None) and env.get("RM_MOD_VERSION_ROUTE"):
-        return None
-    rfx = dict(HAND_ROUTER_FX or {})
-    if router_fx:
-        rfx.update(router_fx)
-    import work_router as WR
-    fx_on = {k: rfx[k] for k in ("on_stevedesktop",) if k in rfx}
-    if "router_binds" in rfx:
-        value = rfx["router_binds"]
-        fx_on["router_binds"] = (lambda: bool(value() if callable(value) else value))
-    on, _ = WR.router_binds_on(fx_on or None)
-    if not on:
-        return None
-    pin_machine = getattr(args, "host", None)
-    if pin_machine and str(pin_machine).strip().lower() == "local":
-        pin_machine = WR.ARCH
-    pin_game = run_game(getattr(args, "item", None), env)
-    if pin_game and pin_machine and (env.get("RM_GAME_INSTANCE") or "").strip():
-        # a run told to start on a host with its game's letter there ('b' on SteveDesktop): the letter names that host's
-        # game, never this machine's (RIMMANDRAKE_FIND_OUT_WHETHER_A_LIVE_FIXER_MUST_STAY_ON)
-        import game_names as GN
-        if re.fullmatch("[a-zA-Z]", str(pin_game)) and str(pin_machine).strip().lower() in GN.MACHINES:
-            pin_game = GN.show(pin_game, str(pin_machine).strip().lower())
-    pin_session = getattr(args, "resume", None)
-    pins = {}
-    if pin_game:
-        pins["game"] = pin_game
-    if pin_machine:
-        pins["machine"] = pin_machine
-    if pin_session:
-        pins["session"] = pin_session
-    stated_model = getattr(args, "model", None) if model_stated else None
-    req = {
-        "item": getattr(args, "item", None) or "hand_launch",
-        "kind": env.get("RM_WORK_KIND") or "hand_launch",
-        "mod": env.get("RM_CONTROL_MOD"),
-        "stage": env.get("RM_CONTROL_STAGE"),
-        "needs": "bridge" if pin_game else "offline",
-        # this launcher starts Claude runs only, and the router cannot read what a hand brief needs (a sandboxed whole
-        # job cannot ssh, drive a game or close a direct line): the router is offered Claude alone. MEASURED 2026-12-13
-        # 1:33 PM PST: the router named gemini-4-neon-high and the launch was refused for the model name (boundary page
-        # design/specs/2026-12-01-work-router/boundary.md, hand_launch_is_offered_only_claude)
-        "provider_order": "claude",
-        "keep_model": bool(model_stated and stated_model),
-        "pins": pins,
-        "despite_off": getattr(args, "despite_off", None),
-        "ordered_fix": getattr(args, "ordered_fix", None),
-    }
-    if (getattr(args, "despite_load", None) or "").strip() and not getattr(args, "by_program", None):
-        req["despite_load"] = args.despite_load.strip()     # the hand launch's pass of the load line (hand_load_hold)
-    if stated_model:
-        req["model"] = stated_model
-    if getattr(args, "effort", None):
-        req["effort"] = args.effort
-    if "router_route" in rfx:
-        route = rfx["router_route"](req)
-    else:
-        route = WR.route_start(
-            req, snapshot=rfx.get("router_snapshot"), binds=True,
-            holds=rfx.get("holds"), stops=rfx.get("stops"), game_lock=rfx.get("game_lock"),
-        )
-    if not isinstance(route, dict) or not route.get("provider"):
-        why = (route or {}).get("why") if isinstance(route, dict) else "router returned no route"
-        return {"ok": False, "why": str(why or "no open route"), "route": route}
-    return {"ok": True, "route": route}
 
 
 def forget_queued(args, env=None):
@@ -5453,9 +4937,6 @@ def main(argv=None):
 def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    segments = sub.add_parser("segments", help=argparse.SUPPRESS)
-    segments.add_argument("--unit", required=True)
-    segments.add_argument("argv", nargs=argparse.REMAINDER)
     a = sub.add_parser("launch")
     a.add_argument("--seat", required=True)
     a.add_argument("--item", help="the ledger item (with --direct: an id for the new line, or a filed ticket the "
@@ -5463,7 +4944,7 @@ def _main(argv=None):
     a.add_argument("--direct", metavar="LINE",
                    help="a known job, in one line: opens it as a direct line (mine) and starts its one worker on the short "
                         "path (DIRECT_FOOTER: no claim, no PROGRESS, no relaunch; its end wakes the Conductor). From the "
-                        "Conductor window; from anywhere else the line opens `open` and the list lane starts it once")
+                        "Conductor window; from anywhere else the line opens `open` and waits for the Conductor")
     g = a.add_mutually_exclusive_group(required=True)
     g.add_argument("--brief")
     g.add_argument("--brief-file")
@@ -5486,7 +4967,7 @@ def _main(argv=None):
     a.add_argument("--resume", metavar="SESSION", help="resume this claude session (a mod's holder; its transcript is "
                                                         "carried into the run's clone)")
     a.add_argument("--planned-resume", action="store_true",
-                   help="the --resume was decided by its caller's own rule (a mod holder's modledger.resume_plan, his "
+                   help="the --resume was decided by its caller's own rule (his "
                         "400k card): launch it as given, outside left_open_continue's 150k resume rule")
     a.add_argument("--agent", metavar="NAME", help="start the run as `claude --agent NAME` (.claude/agents/NAME.md "
                                                     "is its system prompt); sets RM_CLAUDE_AGENT on the run")
@@ -5496,14 +4977,14 @@ def _main(argv=None):
     a.add_argument("--host", metavar="NAME", type=game_names.machine_id, help="start the run on this host (Guardian) as a systemd user unit in its "
                                                    "own clone under ~/rm/list/; default: this machine (run_host.py)")
     a.add_argument("--by-program", metavar="NAME",
-                   help="a program wrote the brief (work_bundle, maturation, list_dispatch, ...): its prose faults are "
+                   help="a program wrote the brief (hand_queue, scheduled_check, ...): its prose faults are "
                         "never returned before the start, even from the Conductor window; they print as a note after")
     a.add_argument("--despite-park", metavar="WHY",
                    help="a hand launch of a parked ticket (a block that holds, a dated wait ahead) is refused; WHY "
                         "launches it anyway (the Conductor window or the owner only), is kept on the run record, and "
                         "lets the run's own claim of that one ticket pass (start_check.py)")
     a.add_argument("--despite-load", metavar="WHY",
-                   help="a hand launch over the machine's load line (list_dispatch.json machine_load_per_core times the "
+                   help="a hand launch over the machine's load line (machine_load_per_core, `./pipe settings`, times the "
                         "cores) is held; WHY starts it anyway, is kept on the run record, and writes one ledger note "
                         "on the item with WHY and the three load readings")
     a.add_argument("--despite-off", metavar="WHY",
@@ -5517,8 +4998,8 @@ def _main(argv=None):
                         "fresh reader inside the run pass the same off by it. His owner hold and every narrow off still "
                         "refuse it")
     a.add_argument("--next-act-owner", metavar="NAME",
-                   help="the program that reads this run's LEFT OPEN: note and decides its next run (list_dispatch: the "
-                        "Workshop Pipeline's two-run rule); left_open_continue.py does not continue such a run")
+                   help="the program that reads this run's LEFT OPEN: note and decides its next run (the program's "
+                        "name); left_open_continue.py does not continue such a run")
     a.add_argument("--said", action="append", default=[], metavar="KEY",
                    help="an entry of his words (rimflow said list): his words go at the top of the brief, whole, and the "
                         "entry is bound to this run's unit and its item once it starts (said.py; page "
@@ -5542,16 +5023,8 @@ def _main(argv=None):
                                              "of each result file, UNMEASURED where nothing does")
     c.add_argument("--apply", action="store_true")
     args = ap.parse_args(argv)
-    if args.cmd == "segments":
-        rec = read_record(args.unit)
-        if not rec or (rec.get("env") or {}).get("RM_REPORT_CARDS") != "1" or args.argv[:1] != ["--"]:
-            print("Builder segment command has no matching unit record", file=sys.stderr)
-            return 2
-        code = run_card_unit(rec, args.argv[1:])
-        return 128 - code if code < 0 else code
     if args.cmd == "launch":
         raw_argv = list(sys.argv[1:] if argv is None else argv)    # a launch refused for room is queued as given
-        model_stated = args.model is not None
         if args.model is None:
             args.model = "sonnet"
         brief = args.brief
@@ -5603,6 +5076,10 @@ def _main(argv=None):
         def open_now():
             """-> None when the line is open (args.item names it), else the rc to return. Nothing is written before."""
             nonlocal open_later
+            held_now = switch_refusal(args, env, park_extra)
+            if held_now:
+                print(held_now)
+                return 2
             if not open_later:
                 return None
             open_later = False
@@ -5632,7 +5109,7 @@ def _main(argv=None):
         if rc_f:
             print(faults)
             return rc_f
-        order_held, order_note = order_hold(args, env, reader=once)
+        order_held, order_note = order_hold(args, reader=once)
         if order_held:
             print(order_held)
             return 2
@@ -5665,30 +5142,7 @@ def _main(argv=None):
             print(mods_held)
             return 2
         park_extra = dict(park_extra, **mods_extra, **off_extra)
-        routed = route_hand_launch(args, env, model_stated=model_stated)
-        if routed is not None:
-            if not routed["ok"]:
-                rc_q, text_q = capacity_queue(args, raw_argv, brief_given, "REFUSED: %s" % routed["why"], reader=once)
-                print(text_q)
-                return rc_q
-            r_choice = routed["route"]
-            if r_choice.get("model"):
-                args.model = r_choice["model"]
-            if r_choice.get("effort") and not args.effort:
-                args.effort = r_choice["effort"]
-            if r_choice.get("account"):
-                env.setdefault("RM_PICKED_ACCOUNT", str(r_choice["account"]))
-            if r_choice.get("machine") and not args.host and not args.resume:
-                if str(r_choice["machine"]).strip().lower() not in ("archmagi", "local"):
-                    args.host = r_choice["machine"]
-            if r_choice.get("why") and not args.why_chosen:
-                args.why_chosen = r_choice["why"]
-            park_extra = dict(park_extra, why_chosen=args.why_chosen or r_choice.get("why"), router_route=r_choice)
         if args.host and args.host.strip().lower() not in ("archmagi", "local"):
-            if routed is not None:
-                # the router decided here, where it can read every machine's facts; the host's launcher must not ask
-                # again (SteveDesktop cannot read them: every Claude start placed there was refused, 2026-12-08)
-                env["RM_ROUTER_DECIDED"] = "1"
             rc_o = open_now()
             if rc_o is not None:
                 return rc_o
@@ -5733,7 +5187,7 @@ def _main(argv=None):
             rc, text = launch({"CONDUCTOR": "BENCH"}.get(args.seat.upper(), args.seat.upper()), args.item, brief,
                               args.model, args.max_s, budget, clone=args.clone,
                               skip_launch_checks=args.skip_launch_checks, env=env, resume_session=session,
-                              extra=extra or None, admit=hand_admit_of(args))
+                              extra=extra or None)
             text = (first + "\n" if first else "") + carried + text
             if load_note:
                 text += "\n" + load_note
@@ -5754,11 +5208,8 @@ def _main(argv=None):
         elif args.all:
             rc, text = return_all(publish_ledger=not args.no_publish_ledger, grace_s=args.grace_s)
             import job_clone_return      # the sweep's second half: a stranded Codex clone (cx-*) gets the same return;
-            # its third: an ended job's clone that its own return kept (a borrower then) is returned once the gate reads clean
-            text = "\n".join([text] + job_clone_return.return_strays() + job_clone_return.return_ended())
-            import maturation_dispatch      # its fourth: a walk-look clone that a dead unit left dirty, with no run record
-            text = "\n".join([text] + maturation_dispatch.sweep_stranded_walk_look_clones([os.path.join(r, "clones") for r in pool_roots()], args.grace_s))
-            import scratch_clone      # its fifth: a clone of another repo that a run made by hand in the pool folder
+            text = "\n".join([text] + job_clone_return.return_strays())
+            import scratch_clone      # its third: a clone of another repo that a run made by hand in the pool folder
             text = "\n".join([text] + scratch_clone.return_foreign())
         else:
             rc, text = return_clone(args.unit, publish_ledger=not args.no_publish_ledger)

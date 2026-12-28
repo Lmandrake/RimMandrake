@@ -148,7 +148,6 @@ def t_classing_changes_no_delivery():
         src = open(os.path.join(HERE, "detached_helper.py")).read()
         check("_class_end(rec, st, got, owed, refused, left, restart, not hush)" in src,
               "the finish calls the hook with today's delivery (not hush)")
-        check("run_end_class" in open(os.path.join(HERE, "whole_jobs.py")).read(), "the job end calls the hook")
     finally:
         shutil.rmtree(t, ignore_errors=True)
 

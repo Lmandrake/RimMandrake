@@ -2,7 +2,7 @@
 """selftest_ops_watch_retired_alarm_item.py -- OPS_WATCH_FIX_RETIRED_ALARM_ITEM: an alarm whose one fixed item was
 dropped or superseded files a successor instead of failing "a retired item holds no promise" three times.
 
-Real ops_watch.real_filer against a fake ingest module (a fake clone) that refuses `live` on a retired name as the
+Real ops_watch.real_filer against a fake ledger_publish module (a fake clone) that refuses `live` on a retired name as the
 ledger does. Expect: the successor is spawned and raised, the filer reports the rename, run_alarms keeps the alarm
 OPEN on the successor, and the next repeat reopens the successor (not the retired item)."""
 import os
@@ -17,9 +17,9 @@ TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_retired_alarm_"))
 os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops")
 os.environ["RM_DATA_ROOT"] = str(TMP / "data")
 (TMP / "ops").mkdir()
-ing_dir = TMP / "clone" / "src/RimMandrake/Utils/testq"
+ing_dir = TMP / "clone" / "src/RimMandrake/Utils"
 ing_dir.mkdir(parents=True)
-(ing_dir / "ingest.py").write_text('''
+(ing_dir / "ledger_publish.py").write_text('''
 CALLS = []
 RETIRED = {"SCRATCH_DIRT_MEASURE_AT_END"}
 def rimflow(*a):

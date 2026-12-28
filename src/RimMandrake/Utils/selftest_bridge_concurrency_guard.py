@@ -71,14 +71,6 @@ check("export_lineage sets a token and carries it to python.exe via WSLENV", tok
 check("export_lineage keeps an existing token (nested driver stays in its parent's lineage)", G.export_lineage(env=e) == tok and e["WSLENV"].count(G.LINEAGE_ENV) == 1)
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rimbridge_client.py"), encoding="utf-8").read()
 check("rimbridge_client writes the lineage on each start row", '"lineage": os.environ.get("%s")' % G.LINEAGE_ENV in src)
-import subprocess as _sp
-rl = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow")
-out = _sp.run([sys.executable, "-c", "import sys, os; sys.path.insert(0, %r); os.environ.pop(%r, None); import proof_lint as L; "
-               "L.Fx(); print(os.environ.get(%r, ''), os.environ.get('WSLENV', ''))" % (rl, G.LINEAGE_ENV, G.LINEAGE_ENV)],
-              capture_output=True, text=True, timeout=120)
-w = (out.stdout.strip().split("\n") or [""])[-1].split(" ")
-check("proof_lint.Fx exports a lineage for its children (%s)" % (out.stderr.strip()[-200:] or "ok"),
-      out.returncode == 0 and len(w) == 2 and w[0] and G.LINEAGE_ENV in w[1].split(":"))
 # LIVETIER_PREFLIGHT_FIX_TRIPS_OWN_GUARD: the instance's two shapes. Log PROOF_HARNESS_BUILD_SAVELOAD_TRIPLET-A1-20261106T142756Z:
 # the supervisor's own ping (pid 39752) ended 1 s before validation.py's go_to_main_menu; a sibling tick's one-shot
 # jawa/running_mods (lineage ca88009edf7e, 2026-11-06T21:00:29Z) landed inside round f9bfdc62032a, under another lineage.

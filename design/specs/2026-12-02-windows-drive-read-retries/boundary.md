@@ -30,8 +30,5 @@ result, such as a refused state, an unreadable detached record or a blind sweep.
   returns its recorded state. Lasting ENOMEM and malformed JSON keep the existing failure policy.
 - **dispatcher-journal-recovers:** A transient ENOMEM during a journal read yields the recorded
   entries once each, including an entry already seen when a buffered read fails.
-- **concept-sweep-recovers-without-an-alarm:** The sweep reads past transient ENOMEM and clears
-  any blind-tick count. If its reads stay blind, the first blind tick is silent, the second
-  alarms once and a successful sweep resets the count.
 - **detached-records-recover:** ENOMEM on a record-folder listing or on a record read can recover
   within the call. A persistently unreadable record still reaches the caller's unreadable path.

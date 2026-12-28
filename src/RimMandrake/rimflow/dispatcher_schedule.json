@@ -97,16 +97,6 @@
    "_why": "the Dispatcher measures deterministically, Operations analyses (owner 2026-10-27, ledger OWNER 05:59:41Z: Operations \"should just have those things automatically gathered for it, so it's not constantly burning tokens gathering it all up for every question considered\"). The metronome's sense phase runs it, not dispatcher.py; listed here so the one schedule file names everything that runs."
   },
   {
-   "name": "findings_fold",
-   "enabled": true,
-   "every_s": 60,
-   "unit": "testq-tick.service",
-   "run": "python3 src/RimMandrake/Utils/findings_fold.py run",
-   "rules": "src/RimMandrake/Utils/findings_fold_rules.json",
-   "out": "D:\\ClaudeWork\\rimmandrake\\findings_fold",
-   "_why": "owner by card 2026-10-29: \"Program folds, FOUNDRY judges\" (design/RimMandrake/findings_curation_design_2026-10-29.md option B, FINDINGS_FOLD_BUILD_QUARRY_SAID_IT_23X). No AI: the last step of every testq tick, after ingest.py, in the dispatch clone (testq.py UNITS); it folds the ingest's UNTRIAGED findings into one file, findings_fold.md (the table is its last block), and writes no ledger line. Since FOUNDRY retired (owner by card 2026-11-02) the judge is rm-findings-judge.timer (src/RimMandrake/Utils/findings_judge.sh, a daily claude -p opus run on BENCH's clone, Fridays add the memory sweep). `out` mirrors the rules file's `out`, which the program reads."
-  },
-  {
    "name": "canon_sweep",
    "enabled": true,
    "every_s": 1800,
@@ -115,16 +105,6 @@
    "rules": "src/RimMandrake/Utils/check_canon.py",
    "out": "D:\\ClaudeWork\\rimmandrake\\canon_sweep",
    "_why": "CANON_BUILD_SWEEP_WHEN_CANON_MOVES (GPT r2, V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE orphan adjudication): check_canon.py ran only as the write/commit hook. truestore_sweep.py runs it in full when canon.yml or check_canon.py moved and at a 20 h backstop, else over the design docs changed since its last swept sha; new contradictions go to the Conductor log once (roles/conductor.md step 3b). A systemd user timer runs it, not dispatcher.py."
-  },
-  {
-   "name": "maturation_dispatch",
-   "enabled": true,
-   "every_s": 60,
-   "unit": "rm-maturation-dispatch.timer",
-   "run": "python3 src/RimMandrake/rimflow/maturation_dispatch.py tick --apply",
-   "rules": "src/RimMandrake/rimflow/maturation_dispatch.json",
-   "out": "D:\\ClaudeWork\\rimmandrake\\dispatcher\\maturation",
-   "_why": "owner 2026-11-14 ~9 PM PST (RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE): \"So can we wire up Operations/Dispatch such that they do advance on these offline builders?\" Capped offline builders for advancing mods at Stage 3 with build work owed, one per mod, at most max_live; stops on a run that did not reduce the refusals; its idle reading is ops_watch's maturation family; regenerates MATURATION_NOW. Its own timer so a slow ledger read never cuts a Dispatcher beat."
   }
  ],
  "roles": [
@@ -146,7 +126,6 @@
    "ledger_item": "RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM",
    "off_file": "D:\\ClaudeWork\\rimmandrake\\conductor\\CONDUCTOR_OFF",
    "window_name": "AGENT CONDUCTOR",
-   "after_role": "Operations",
    "pre_launch": [
     "python3",
     "src/RimMandrake/rimflow/delegated_digest.py",
@@ -155,11 +134,11 @@
     "/home/mandrake/rm/bench/Transient"
    ],
    "_pre_launch_why": "delegation_policy.md §5 + conductor_cards/scheduled_check.md (d) and card_for_owner.md: --out-dir keeps the page in the seat clone's Transient/, where the Conductor reads it, while the run works in its own clone (role_clones.py, RIMMANDRAKE_MOVE_SEAT_CLONE_WRITERS_INTO_OWN_POOL_CLONES). no AI builds the owner's daily digest of delegated calls (Transient/delegated_digest_<date>.md, since the previous digest's cut kept in D:\\ClaudeWork\\rimmandrake\\delegated_digest\\state.json) before claude starts; one per date, so the second check of the day finds it and does nothing. The page is token-blind by allow-list. --pre-launch always exits 0 (a failure writes delegated_digest_<date>.FAILED.md) so a broken digest never costs him the Conductor (DELEGATED_DIGEST_FIX_NEVER_WRITTEN)",
-   "_why": "role_launch.py runs quick_checks_local in every band (bands neutralised, d92c4c825e). The Conductor window's helpers are bounded by .claude/hooks/block_agent_over_slots.py (no limit for work started within 20 min of his last typed message, else two; slot_rules.json conductor_window) and helper_budget; its quick checks run no helper. after_role: a check launches only once an Operations run launched since the previous check has finished done and none is going (the Conductor role \"each after an Operations run\", the cheaper reading: no finished Operations run by slot_late_s = the check is missed; Operations not enabled = an alarm and no checks). His message is not a Dispatcher trigger, except his goodbye in the standing CONDUCTOR window (light close-out, then a seat_restart.py fresh window after ~120 s grace; conductor_briefing_2026-10-28.md Part B; the quick check does not launch beside a live CONDUCTOR window: window_name, role_launch holds with a journaled 'conductor window live'). Session mode is the BENCH seat window itself when the owner speaks. His presence is not a trigger. seat/clone are the builder's defaults of 2026-10-27, kept when the owner enabled the role (e35afe1dcc). model opus per infrastructure/agents/Agent_Policy.md, the one ladder (review T, F7)."
+   "_why": "role_launch.py runs quick_checks_local in every band (bands neutralised, d92c4c825e). The Conductor window's helpers are bounded by .claude/hooks/block_agent_over_slots.py (no limit for work started within 20 min of his last typed message, else two; slot_rules.json conductor_window) and helper_budget; its quick checks run no helper. His message is not a Dispatcher trigger, except his goodbye in the standing CONDUCTOR window (light close-out, then a seat_restart.py fresh window after ~120 s grace; conductor_briefing_2026-10-28.md Part B; the quick check does not launch beside a live CONDUCTOR window: window_name, role_launch holds with a journaled 'conductor window live'). Session mode is the BENCH seat window itself when the owner speaks. His presence is not a trigger. seat/clone are the builder's defaults of 2026-10-27, kept when the owner enabled the role (e35afe1dcc). model opus per infrastructure/agents/Agent_Policy.md, the one ladder (review T, F7)."
   },
   {
    "name": "Operations",
-   "trigger": "2x/day + alarms",
+   "trigger": "alarms and incidents only (his words, 2026-12-27: Alarms only)",
    "from": "v3.2",
    "degraded_reading_ok": true,
    "_degraded_reading_ok_why": "brief 2026-11-01 (CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM): Operations slot 07:30 was REFUSED seven times on 'accounts.system.runway is absent'; the role that reports a degraded reading must not be refused by it. role_launch launches it on the most cautious band, alarms, and tells it the reading is degraded. Every other role stays refused.",
@@ -194,7 +173,7 @@
     ],
     "incident": [
      "A Conductor instruction",
-     "The running check",
+     "Incident runs",
      "Run hygiene",
      "Start from what the seats already learned",
      "Decides alone"
@@ -202,48 +181,7 @@
    },
    "_inline_by_mode_why": "RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED (card option g, \"Trim waste inside a run\"): an alarm run or an incident-only run gets these sections of operations.md inline in its launch message (role_launch.prompt, doc_sections) and is told not to open the file: operations.md was read 165 times in 105 runs, 3.9% of the role's spend (analysis 2026-11-17). A heading the file lacks makes the launch say INLINE INSTRUCTIONS UNAVAILABLE and the run reads the whole file; selftest_role_start_package checks every heading here against the file. Replaces the alarm scope_by_mode text, which sent the run to read the file by sections.",
    "off_file": "D:\\ClaudeWork\\rimmandrake\\ops_watch\\OPERATIONS_OFF",
-   "_why": "role_launch.py runs runs_local (07:30 is the economy pass, economy_token_cap, and carries the morning running check: a band without the economy pass skips the whole 07:30 slot, the cheaper reading, operations.md) and once per OPEN ops_watch alarm crossing (alarm_runs): an alarm that clears runs again when it re-crosses, alarms open at first enable run once, one alarm run covers every unseen open alarm, alarm runs at least alarm_run_gap_s apart (review W, W1). caps and their basis: the role-caps declarations of control_settings.py; role_launch.py still understands the slots values quick (no economy pass) and quick_one (one running check, no economy pass, no alarm runs), but every band is slots all since d92c4c825e, so none applies (operations.md, Throttle). seat/clone are the builder's defaults of 2026-10-27, kept when the owner enabled the role (e35afe1dcc). model opus per infrastructure/agents/Agent_Policy.md, the one ladder (review T, F7)."
-  },
-  {
-   "name": "Designer",
-   "sweeps_runner": "claude",
-   "trigger": "on demand: `role_launch.py run-now --role Designer --concept design/concepts/<Mod>` starts a concept; each run works its recorded stage (designer_stage.py), and an accepted run that leaves it ready chains the next stage (chain_stages)",
-   "stage_machine": "designer_stage",
-   "_stage_machine_why": "DESIGNER_STAGES_REBUILD_LAUNCHER_HOLDS_LEASH: the launcher injects the stage packet (roles/designer_manifest.json), holds the task budget across stages, retries and helpers, and validates result.json before advancing",
-   "from": "v3.5",
-   "instructions": "src/RimMandrake/rimflow/roles/designer.md",
-   "reads": "design/concepts/<Mod>/",
-   "off_switch": "false for this role in the store setting role_schedule.roles_enabled (it is; ./pipe set), or the file D:\\ClaudeWork\\rimmandrake\\designer\\DESIGNER_OFF",
-   "seat": "BENCH",
-   "clone": "/home/mandrake/rm/roles/Designer",
-   "_model": "Live value: ./pipe model designer (role_models.py; the control store)",
-   "ledger_item": "CONCEPT_AGENT_DESIGN_ARGUES_BEFORE_BUILDING",
-   "_rename": "The owner is still choosing this role's final name (2026-11-01). The name lives in this row only: change name, instructions (git mv the role file) and off_file here; the selftest finds the row by ledger_item. Prose mentions in roles/*.md and docs are not load-bearing.",
-   "off_file": "D:\\ClaudeWork\\rimmandrake\\designer\\DESIGNER_OFF",
-   "_pre_launch_why": "CONCEPT_LOCK_UNBLOCK_SIGNER_NEVER_CALLED (owner 2026-11-05, \"Go ahead.\"): a run on a concept at stage 5 runs coverage_judge.py first in its unit (role_launch.coverage_pre), a fresh Opus coverage judge bounded at 1500 s (coverage_judge.TIMEOUT_S); The role's pre_launch_max_s (control store) holds that plus slack.",
-   "_why": "The Concept agent, renamed The Designer by card 2026-11-01; ledger ids keep CONCEPT_. The row exists only so run-now can find the role. No runs_local, enabled false, not in golive: no scheduled run, ever, until he says. Caps are a first guess: a stage's real cost is unmeasured."
-  },
-  {
-   "name": "DesignerCodex",
-   "runner": "codex",
-   "sweeps_runner": "codex",
-   "codex_sandbox": "danger-full-access",
-   "_codex_why": "The Designer on Codex, its own lane so a Codex concept never waits behind a Claude Designer run (one run per role at a time). Owner 2026-11-15 ~4:40 PM PST: \"Given its massive token pull, I think we DO want a Designer that can run on CODEX.\" Each lane sweeps only the concepts whose stage.json runner is its own (sweeps_runner; unset = claude); `designer_stage.py init --runner codex` puts a concept here. run_budget_usd is a Claude cap and binds no Codex run: the Codex weekly meter gates it (agent_runner.quota_gate). Its exam helpers stay Claude. Item RIMMANDRAKE_DRAFT_BIOME_DESIGNER_PASSES_WITH_CODEX_BEFORE_RESET.",
-   "trigger": "on demand: `role_launch.py run-now --role DesignerCodex --runner codex --concept design/concepts/<Mod>`, or a concept init'ed --runner codex, which the orphan sweep starts here; each run works its recorded stage (designer_stage.py), and an accepted run that leaves it ready chains the next stage (chain_stages)",
-   "stage_machine": "designer_stage",
-   "_stage_machine_why": "DESIGNER_STAGES_REBUILD_LAUNCHER_HOLDS_LEASH: the launcher injects the stage packet (roles/designer_manifest.json), holds the task budget across stages, retries and helpers, and validates result.json before advancing",
-   "from": "v3.5",
-   "instructions": "src/RimMandrake/rimflow/roles/designer.md",
-   "reads": "design/concepts/<Mod>/",
-   "off_switch": "false for this role in the store setting role_schedule.roles_enabled (it is; ./pipe set), or the file D:\\ClaudeWork\\rimmandrake\\designer\\DESIGNER_OFF",
-   "seat": "BENCH",
-   "clone": "/home/mandrake/rm/roles/DesignerCodex",
-   "model": "opus",
-   "ledger_item": "CONCEPT_AGENT_DESIGN_ARGUES_BEFORE_BUILDING",
-   "_rename": "The owner is still choosing this role's final name (2026-11-01). The name lives in this row only: change name, instructions (git mv the role file) and off_file here; the selftest finds the row by ledger_item. Prose mentions in roles/*.md and docs are not load-bearing.",
-   "off_file": "D:\\ClaudeWork\\rimmandrake\\designer\\DESIGNER_OFF",
-   "_pre_launch_why": "CONCEPT_LOCK_UNBLOCK_SIGNER_NEVER_CALLED (owner 2026-11-05, \"Go ahead.\"): a run on a concept at stage 5 runs coverage_judge.py first in its unit (role_launch.coverage_pre), a fresh Opus coverage judge bounded at 1500 s (coverage_judge.TIMEOUT_S); The role's pre_launch_max_s (control store) holds that plus slack.",
-   "_why": "The Concept agent, renamed The Designer by card 2026-11-01; ledger ids keep CONCEPT_. The row exists only so run-now can find the role. No runs_local, enabled false, not in golive: no scheduled run, ever, until he says. Caps are a first guess: a stage's real cost is unmeasured."
+   "_why": "role_launch.py runs it once per OPEN ops_watch alarm crossing (alarm_runs): an alarm that clears runs again when it re-crosses, alarms open at first enable run once, one alarm run covers every unseen open alarm, alarm runs at least alarm_run_gap_s apart (review W, W1). caps and their basis: the role-caps declarations of control_settings.py; seat/clone are the builder's defaults of 2026-10-27, kept when the owner enabled the role (e35afe1dcc). model opus per infrastructure/agents/Agent_Policy.md, the one ladder (review T, F7)."
   }
  ],
  "account_pick": {

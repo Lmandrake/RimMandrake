@@ -516,13 +516,6 @@ def t_a_humanlike_cast_is_the_fixed_cast():
     L.t_a_humanlike_cast_is_the_fixed_cast()
 
 
-def t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate():
-    sys.path.insert(0, os.path.join(HERE, '..', 'rimflow'))
-    import selftest_report_cards as RCT
-    if not RCT.t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate():
-        raise AssertionError('the offline stage check does not hold the offline card or the live gate')
-
-
 def main():
     tests = [
         t_test_never_run_then_green_then_stale_then_red,
@@ -547,8 +540,7 @@ def main():
         t_test_fix_reads_back_and_removes_traits_while_work_stays_disabled,
         t_test_fix_refuses_unread_disabled_work_types,
         t_a_humanlike_cast_is_the_fixed_cast,
-        t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate,
-    ]
+        ]
     failed = []
     for test in tests:
         try:

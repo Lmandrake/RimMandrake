@@ -28,14 +28,6 @@ Sources (each read whole; the window is decided centrally, below):
                records with an upper bound like every source (never marks_digest's prose); identity = event id.
   art_install  the art ledger's other `delegated:` live installs; identity = event id (else ts+sha+rel).
   leftovers    D:\\ClaudeWork\\backups\\leftovers\\acts.jsonl; identity = the line's sha1.
-  release      the maturation ceiling releases (maturation_dispatch.py release; the owner by card 2026-11-15: each
-               reaches this digest with the spend): <dispatcher state>/maturation/releases.jsonl: mod, stage, by.
-               The spend, the dollars released and the why stay off the page (token-blind: a money word is refused);
-               `maturation_dispatch.py releases` lists them. Identity = the line's sha1. No file in a readable
-               folder is measured and empty (no release yet).
-  deletion     the mod-ledger deletion monitor's FLAGGED rows (modledger.deletions: a deleted JUDGE or OWNER entry, a
-               deleted open finding): mod, shard class, entry kind, was open. No entry text, subject or commit subject
-               reaches the page. Identity = commit + entry id. A git failure reads UNMEASURED git_failed.
   store_act    every act of the control store (control.db; promise every-act-reaches-the-digest-with-its-undo of
                design/specs/2026-11-29-one-control-store/boundary.md). Identity = act id. The page shows only the count
                and where the acts are: each act (setting, before, after, who, its `./pipe undo` command) goes to the
@@ -93,15 +85,14 @@ LEFTOVERS = "/mnt/d/ClaudeWork/backups/leftovers/acts.jsonl"
 OWNER_DIR = "/mnt/d/ClaudeWork/rimmandrake/ops_watch/owner"     # the owner's folder: no launched agent is given it
 _DEFAULT_OWNER_DIR = OWNER_DIR
 ACT_ID = re.compile(r"ct_[0-9]{6,}")
-RELEASES = os.path.join(os.environ.get("RM_MATURATION_DISPATCH_DIR") or os.path.join(
-    os.environ.get("RM_DISPATCHER_STATE", "/mnt/d/ClaudeWork/rimmandrake/dispatcher"), "maturation"), "releases.jsonl")
 STATE_SCHEMA = "rimflow.delegated-digest-state/2"
 # `delegated:` is the rule (delegation_policy.md §3); the 29 Oct backlog triage wrote `delegated backlog triage:` and 20
 # calls never reached a digest (DIGEST_GAPS_FIX_TWENTY_CALLS_WENT_MISSING). Both are read; blind.class_of classes the second.
 DELEGATED_PREFIXES = ("delegated:", "delegated backlog triage")
 SKIP_VERBS = {"lease", "renew", "release"}    # lease bookkeeping a claim already shows
-SOURCES = ("ledger", "verdict", "commit", "marks", "art_install", "leftovers", "release", "deletion", "store_act")
-LATER_SOURCES = ("release", "deletion", "store_act")  # older state entries may lack these
+SOURCES = ("ledger", "verdict", "commit", "marks", "art_install", "leftovers", "store_act")
+RETIRED_SOURCES = ("release", "deletion")      # of the Maturation Pipeline: an older state entry holds them
+LATER_SOURCES = ("store_act",)  # older state entries may lack these
 FAILED_TEXT = ("# Delegated digest %s NOT BUILT\n\nThe program failed; the error is in Operations' log. The Conductor "
                "started anyway. The next digest carries every record this one would have.\n")
 
@@ -337,61 +328,6 @@ def leftovers_read(path=LEFTOVERS):
     return r
 
 
-def release_read(path=RELEASES):
-    if not os.path.exists(path):
-        return _read() if os.path.isdir(os.path.dirname(path)) else _read("unmeasured", "absent")
-    try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
-            lines = fh.read().splitlines()
-    except OSError:
-        return _read("unmeasured", "unreadable")
-    r = _read()
-    for line in lines:
-        if not line.strip():
-            continue
-        try:
-            raw = json.loads(line)
-        except ValueError:
-            raw = None
-        t = utc(raw.get("ts")) if isinstance(raw, dict) else None
-        if t is None:
-            r["malformed"] += 1
-            continue
-        r["items"].append(("R" + _h(line.strip()), t, dict({"source": "release", "t": t}, **{
-            k: raw.get(k) for k in ("mod", "stage", "by")})))
-    return r
-
-
-def deletion_read(root=ROOT, deletions=None, since=None):
-    """The mod-ledger deletion monitor's FLAGGED rows (modledger.deletions: a deleted JUDGE or OWNER entry, a deleted
-    finding that was open), one record each: mod, shard class, entry kind, was_open. Never the entry's text, subject or
-    the commit's subject. `deletions` injects the monitor's answer for the selftest; a git or ledger failure reads
-    UNMEASURED git_failed, never an empty page. No flagged deletion is measured and empty. `since` (ISO) bounds the
-    monitor's git read to the commits after it (its all-time count then covers only those): the selftest's bounded
-    real read; the digest itself reads all time."""
-    if deletions is None:
-        try:
-            import modledger
-            deletions = modledger.deletions(root, since=since)
-        except Exception:                      # noqa: BLE001 - the monitor never gates: its failure is UNMEASURED
-            return _read("unmeasured", "git_failed")
-    r = _read()
-    for row in (deletions or {}).get("flagged") or ():
-        t = utc(dt.datetime.fromtimestamp(row["time"], dt.timezone.utc).isoformat()) if isinstance(row, dict) and \
-            isinstance(row.get("time"), int) and row["time"] > 0 else None
-        if t is None or not row.get("id"):
-            r["malformed"] += 1
-            continue
-        r["items"].append(("X" + _h(row.get("commit"), row.get("id")), t, {
-            "source": "deletion", "t": t, "mod": row.get("mod"), "shard_class": _shard_class(row.get("shard")),
-            "kind": row.get("kind"), "was_open": row.get("was_open")}))
-    return r
-
-
-def _shard_class(shard):
-    return str(shard or "").split(".", 1)[0]
-
-
 def store_act_read(p=None):
     """Every act of the control store, read only. An unreadable store is UNMEASURED, never empty."""
     import control
@@ -419,14 +355,12 @@ def store_act_read(p=None):
 
 
 def gather(events, root=ROOT, ddir=DELEGATED_DIR, leftovers=LEFTOVERS, added=None, commits=None, art_events=None,
-           releases=RELEASES, deletions=None, store_acts=None, deletions_since=None):
-    """Every source read; each injectable for the selftest. events None = the ledger did not read. deletions_since:
-    deletion_read's `since`."""
+           store_acts=None):
+    """Every source read; each injectable for the selftest. events None = the ledger did not read."""
     marks, inst = art_reads(art_events)
     return {"ledger": ledger_read(events), "verdict": verdict_read(root, ddir, added),
             "commit": commit_read(root, commits), "marks": marks, "art_install": inst,
-            "leftovers": leftovers_read(leftovers), "release": release_read(releases),
-            "deletion": deletion_read(root, deletions, deletions_since),
+            "leftovers": leftovers_read(leftovers),
             "store_act": store_act_read() if store_acts is None else store_acts}
 
 
@@ -486,11 +420,11 @@ def _check_entry(date, e):
                 and isinstance(store["sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", store["sha256"])):
             raise ValueError("state entry %s: invalid store act page" % date)
     src = e["sources"]
-    if not (isinstance(src, dict) and set(SOURCES) - set(LATER_SOURCES) <= set(src) <= set(SOURCES)
+    if not (isinstance(src, dict) and set(SOURCES) - set(LATER_SOURCES) <= set(src) <= set(SOURCES + RETIRED_SOURCES)
             and all(v in SOURCE_STATES for v in src.values())):
         raise ValueError("state entry %s: sources must map every source to %s" % (date, "/".join(SOURCE_STATES)))
     seen = e["seen"]
-    if not isinstance(seen, dict) or any(k not in SOURCES for k in seen):
+    if not isinstance(seen, dict) or any(k not in SOURCES + RETIRED_SOURCES for k in seen):
         raise ValueError("state entry %s: seen is not a map of sources" % date)
     for ids in seen.values():
         if not isinstance(ids, list) or not all(isinstance(i, str) and i for i in ids):
@@ -590,17 +524,6 @@ def owner_asks(world, cut):
     return out
 
 
-# -------------------------------------------------------------------------------------------------- build -----
-def monitor_read():
-    """The Temporary Work Bundle Monitor's day (work_bundle_monitor.digest_fields), or None when it cannot be read: the
-    page then says UNMEASURED. Counts and the report path only (the blind page shows the path as a handle)."""
-    try:
-        import work_bundle_monitor as WBM
-        return WBM.digest_fields(WBM.latest())
-    except Exception:  # noqa: BLE001 - could not look: the section says UNMEASURED
-        return None
-
-
 def answer_read(date):
     """The answer-first line of the Pacific day before the digest (answer_first.digest_fields; item
     RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET, part 2), or None when it cannot be
@@ -612,11 +535,10 @@ def answer_read(date):
         return None
 
 
-def build(date, floor, cut, reads, seen_other=frozenset(), ids=None, resolve=None, asks=None, monitor=None,
+def build(date, floor, cut, reads, seen_other=frozenset(), ids=None, resolve=None, asks=None,
           store_floor=None, answer=None):
     """-> (page text, {source: [identities on the page]}). asks: owner_asks(); None = that section is UNMEASURED.
-    monitor: monitor_read(); None = the Temporary Work Bundle Monitor line reads UNMEASURED. answer: answer_read();
-    None = the answer-first line reads UNMEASURED."""
+    answer: answer_read(); None = the answer-first line reads UNMEASURED."""
     from contracts import blind as BL
     raw, seen, status = [], {}, {}
     for s in SOURCES:
@@ -633,7 +555,7 @@ def build(date, floor, cut, reads, seen_other=frozenset(), ids=None, resolve=Non
                 continue
             seen[s].append(ident)
             raw.append(rec)
-    page = BL.project_digest(date, floor, cut, raw, status, ids, resolve, asks, monitor, answer=answer)
+    page = BL.project_digest(date, floor, cut, raw, status, ids, resolve, asks, answer=answer)
     return BL.render_digest(page), seen
 
 
@@ -781,7 +703,7 @@ def run(a, sources=None):
                                "records would leave the page and its identities the state" % (date, ", ".join(lost)))
     store_floor = _store_floor(st)
     text, seen = build(date, floor, cut, reads, seen_elsewhere(st, date), ids, resolve, owner_asks(world, cut),
-                       monitor_read() if sources is None else None, store_floor=None if a.since else utc(store_floor),
+                       store_floor=None if a.since else utc(store_floor),
                        answer=answer_read(date) if sources is None else None)
     sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
     store = reads.get("store_act")

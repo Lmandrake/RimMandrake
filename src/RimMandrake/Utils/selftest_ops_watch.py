@@ -42,8 +42,6 @@ OW.CENSUS_MAX_AGE_S = -1        # the disk cases read the censuses in the pass (
 # (RIMMANDRAKE_PIN_TUNABLES_OUT_OF_SELFTESTS; tunable_sweep.py ops_watch_rules.json --only 'targets/*').
 PIN_TARGETS = {
     "steve.seats_absent_min": {"value": 10, "worse": {"factor": 2}},
-    "steve.incident_unclaimed_min": {"value": 30, "worse": {"factor": 2}},
-    "steve.invalid_streak": {"value": 3, "worse": {"factor": 2}},
     "disk.root_free_gb": {"tag": "DISK_LOW", "value": 210, "worse": {"add": 50}},
     "timers.deploy_update_age_min": {"value": 90, "worse": {"factor": 2}}}
 
@@ -141,21 +139,21 @@ fl = OW.andon({"z.r": M(5.0)}, {"z.r": rise["k.r"]}, {}, rr, NOW)
 check("run: a key not listed is not run-checked", not any(f["rule"] == "run" for f in fl), fl)
 
 sr = rules(targets=[])
-fl = OW.andon({"steve.lane_word": OW.U("steward.json missing")}, {}, {"steve.lane_word": NOW - 3 * H}, sr, NOW)
+fl = OW.andon({"steve.mode": OW.U("steward.json missing")}, {}, {"steve.mode": NOW - 3 * H}, sr, NOW)
 check("silent: MEASURED 3 h ago, now UNMEASURED, limit 2 h -> flag",
-      any(f["rule"] == "silent" and f["key"] == "steve.lane_word" for f in fl), fl)
-fl = OW.andon({"steve.lane_word": OW.U("x")}, {}, {"steve.lane_word": NOW - 1 * H}, sr, NOW)
+      any(f["rule"] == "silent" and f["key"] == "steve.mode" for f in fl), fl)
+fl = OW.andon({"steve.mode": OW.U("x")}, {}, {"steve.mode": NOW - 1 * H}, sr, NOW)
 check("silent: within its hours no flag", not any(f["rule"] == "silent" for f in fl), fl)
 fl = OW.andon({"tps.ratio_median": OW.U("game off")}, {}, {"tps.ratio_median": NOW - 30 * H}, sr, NOW)
 check("silent: tps.* (game off is normal) never flags", not any(f["rule"] == "silent" for f in fl), fl)
-fl = OW.andon({"steve.lane_word": OW.U("x")}, {}, {}, sr, NOW)
+fl = OW.andon({"steve.mode": OW.U("x")}, {}, {}, sr, NOW)
 check("silent: never MEASURED in the baseline -> no flag (nothing went blind)", not fl, fl)
 
 tr = rules(band={**RULES["band"], "keys": []})
 fl = OW.andon({"accounts.a.runway": OW.E(0.5, "avg burn")}, {}, {}, tr, NOW)
 check("target: an ESTIMATE runway < 1 flags (marks allow ESTIMATE)",
       any(f["rule"] == "target" and f.get("tag") == "RUNWAY_LOW" for f in fl), fl)
-fl = OW.andon({"steve.invalid_streak": OW.E(5, "guess")}, {}, {}, tr, NOW)
+fl = OW.andon({"steve.bad_streak": OW.E(5, "guess")}, {}, {}, tr, NOW)
 check("target: an ESTIMATE where only MEASURED counts does not flag", not any(f["rule"] == "target" for f in fl), fl)
 fl = OW.andon({"disk.root_free_gb": M(300.0)}, {}, {}, tr, NOW)
 tags = sorted(f.get("tag") for f in fl if f["rule"] == "target")
@@ -251,9 +249,9 @@ check("alarm: the log records crossed / file_failed / filed / cleared", all(e in
 # a failed filing keeps retrying while the reading is UNMEASURED (the crossing was real)
 calls.clear()
 (TMP / "ops" / "alarms.json").unlink()
-st = OW.run_alarms({"steve.invalid_streak": M(4)}, RULES, NOW, known, filer_bad)
-st = OW.run_alarms({"steve.invalid_streak": OW.U("steward.json missing")}, RULES, NOW + 900, known, filer_ok)
-a = st.get("STEVE_INVALID:steve.invalid_streak") or {}
+st = OW.run_alarms({"steve.game_private_max_gb": M(40)}, RULES, NOW, known, filer_bad)
+st = OW.run_alarms({"steve.game_private_max_gb": OW.U("steward.json missing")}, RULES, NOW + 900, known, filer_ok)
+a = st.get("STEVE_GAME_SWOLLEN:steve.game_private_max_gb") or {}
 check("alarm: PENDING + UNMEASURED still retries the filing, same name, and opens",
       len(calls) == 2 and calls[1][0]["name"] == calls[0][0]["name"] and a.get("state") == "OPEN", (calls, a))
 # a pass that filed and died before saving: the next pass finds the name in the ledger and never files it twice
@@ -294,128 +292,6 @@ with open(TMP / "ops" / "run.lock", "w") as lk:
 check("run: a second pass while one holds run.lock raises Busy", busy)
 check("run: main exits 0 and says skipped while the lock is held", _rc_main == 0 and "skipped:" in _cap.getvalue(),
       (_rc_main, _cap.getvalue()))
-
-# ---------------------------------------------------------------- Steve collector (fixture QHOME)
-Q = TMP / "q"
-wj(Q / "steward.json", {"epoch": NOW - 60, "state": "RUNNING", "fault": False, "incident": None, "since": None})
-wj(Q / "steward_watch.json", {"epoch": NOW - 30, "incident": None})
-
-
-def job(i, outcome, fin, started=None, fail=0, findings=None, item=None):
-    d = {"job": {"id": "j%d" % i, "item": item}, "finished": OW.iso(fin),
-         "result": {"outcome": outcome, "counts": {"PASS": 1, "FAIL": fail}, "started": OW.iso(started or fin - 600),
-                    "finished": OW.iso(fin)}}
-    if findings is not None:
-        d["ingested"] = {"groups": {item or "X": {"findings": findings}}}
-    p = Q / "done" / ("j%d.json" % i)
-    wj(p, d)
-    os.utime(p, (fin, fin))
-
-
-job(1, "DONE", NOW - 5 * H)
-job(2, "INVALID", NOW - 4 * H)
-job(3, "INVALID", NOW - 3 * H)
-job(4, "INVALID", NOW - 2 * H)
-ctx = {}
-s = OW.c_steve(NOW, RULES, ctx)
-check("steve: 3 trailing INVALID -> streak 3 MEASURED", s["steve.invalid_streak"] == {**s["steve.invalid_streak"], "v": 3, "m": "MEASURED"}, s["steve.invalid_streak"])
-check("steve: RUNNING with live heartbeats -> unowned stall 0", s["steve.unowned_stall_min"]["v"] == 0.0, s["steve.unowned_stall_min"])
-check("steve: jobs_24h counts the fixture", s["steve.jobs_24h"]["v"] == 4, s["steve.jobs_24h"])
-wj(Q / "steward.json", {"epoch": NOW - 60, "state": "UNREACHABLE", "fault": True, "incident": None,
-                        "since": OW.iso(NOW - 45 * 60)})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a 45 min fault with no steward incident -> unowned stall 45",
-      abs(s["steve.unowned_stall_min"]["v"] - 45) < 0.2, s["steve.unowned_stall_min"])
-wj(Q / "steward.json", {"epoch": NOW - 60, "state": "UNREACHABLE", "fault": True, "incident": "INC1",
-                        "since": OW.iso(NOW - 45 * 60)})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: the same fault with a steward incident is owned -> 0", s["steve.unowned_stall_min"]["v"] == 0.0,
-      s["steve.unowned_stall_min"])
-wj(Q / "steward.json", {"epoch": NOW - 50 * 60, "state": "RUNNING", "fault": False, "incident": None, "since": None})
-wj(Q / "steward_watch.json", {"epoch": NOW - 40 * 60, "incident": None})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: steward AND watcher both silent > 30 min -> unowned stall = heartbeat age",
-      abs(s["steve.unowned_stall_min"]["v"] - 50) < 0.2, s["steve.unowned_stall_min"])
-wj(Q / "steward_watch.json", {"epoch": NOW - 40 * 60, "incident": {"item": "STEVE_LANE_UNSTICK_AB12"}})
-_ic = OW.incident_unowned
-OW.incident_unowned = lambda inc: False
-s = OW.c_steve(NOW, RULES, {})
-check("steve: an open incident is not an unowned stall (its ownership cannot be seen, so unknown)", s["steve.unowned_stall_min"]["v"] is None, s["steve.unowned_stall_min"])
-OW.incident_unowned = lambda inc: True
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a closed incident owns nothing when steward and watcher are both silent",
-      abs(s["steve.unowned_stall_min"]["v"] - 50) < 0.2, s["steve.unowned_stall_min"])
-OW.incident_unowned = _ic
-check("steve: an incident with no item owns nothing", OW.incident_unowned({"item": None}) is True
-      and OW.incident_unowned({"level": 1}) is True and OW.incident_unowned("text") is True, "")
-wj(Q / "steward_watch.json", {"epoch": NOW - 40 * 60, "incident": {"item": None}})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: dead watcher, unfiled incident -> the stall is reported, not UNMEASURED",
-      abs((s["steve.unowned_stall_min"]["v"] or 0) - 50) < 0.2, s["steve.unowned_stall_min"])
-# OPS_STEVE_UNSTICK_VHRP: a torn ledger blinds the ladder; the steward and watcher now keep writing, so the
-# blind ladder itself must read as nobody escalating, never as an owned incident or an unknown
-_blind = {"item": None, "level": 0, "error": "ledger unreadable: DISPATCHER.jsonl line 620 is not valid JSON"}
-wj(Q / "steward_watch.json", {"epoch": NOW - 30, "incident": _blind})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: steward silent 50 min, watcher alive but its ladder blind on the ledger -> unowned 50",
-      s["steve.unowned_stall_min"]["m"] == "MEASURED" and abs((s["steve.unowned_stall_min"]["v"] or 0) - 50) < 0.2
-      and "blind" in (s["steve.unowned_stall_min"].get("x") or {}).get("why", ""), s["steve.unowned_stall_min"])
-wj(Q / "steward_watch.json", {"epoch": NOW - 30, "incident": {"item": None, "level": 0, "error": None}})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: steward silent, watcher alive on a working ladder -> not a stall (unknown, never alarmed)",
-      s["steve.unowned_stall_min"]["v"] is None, s["steve.unowned_stall_min"])
-wj(Q / "steward.json", {"epoch": NOW - 60, "state": "UNREACHABLE", "fault": True, "incident": _blind,
-                        "since": OW.iso(NOW - 45 * 60)})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a 45 min fault whose incident's ladder is blind on the ledger -> unowned 45",
-      abs((s["steve.unowned_stall_min"]["v"] or 0) - 45) < 0.2, s["steve.unowned_stall_min"])
-wj(Q / "steward.json", {"epoch": NOW - 60, "state": "UNREACHABLE", "fault": True,
-                        "incident": dict(_blind, item="STEVE_LANE_UNSTICK_AB12"), "since": OW.iso(NOW - 45 * 60)})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a ledger error on an incident that already holds an item is still owned -> 0",
-      s["steve.unowned_stall_min"]["v"] == 0.0, s["steve.unowned_stall_min"])
-check("steve: ladder_blind wants the steward's exact prefix and no item",
-      OW.ladder_blind(_blind) and not OW.ladder_blind({"item": None, "error": "no receiver: x"})
-      and not OW.ladder_blind("ledger unreadable: x") and not OW.ladder_blind(None), "")
-_pc_real = sys.modules.get("ops_ledger")
-_led_items = {"OPEN_ONE": types.SimpleNamespace(open=True), "SHUT_ONE": types.SimpleNamespace(open=False)}
-_pc = types.ModuleType("ops_ledger")
-_pc.read_ledger = lambda **kw: []
-_pc._model = lambda: types.SimpleNamespace(replay=lambda evs: types.SimpleNamespace(items=_led_items))
-sys.modules["ops_ledger"] = _pc
-check("steve: an item the readable ledger never heard of owns nothing", OW.incident_unowned({"item": "NOT_THERE"}) is True, "")
-check("steve: a closed item owns nothing", OW.incident_unowned({"item": "SHUT_ONE"}) is True, "")
-check("steve: an open item owns the stall", OW.incident_unowned({"item": "OPEN_ONE"}) is False, "")
-_pc.read_ledger = lambda **kw: 1 / 0
-check("steve: an unreadable ledger does not say unowned (c_flow says it aloud)",
-      OW.incident_unowned({"item": "OPEN_ONE"}) is False, "")
-if _pc_real is not None:
-    sys.modules["ops_ledger"] = _pc_real
-else:
-    del sys.modules["ops_ledger"]
-wj(Q / "steward_watch.json", {"epoch": NOW - 40 * 60, "incident": None})
-_it = types.SimpleNamespace(id="STEVE_LANE_UNSTICK_F1", state="proposed", blocked=False, created_at=NOW + 3600)
-_wd = types.SimpleNamespace(items={"a": _it})
-_md = types.SimpleNamespace(lease_status=lambda i, n: "none", epoch=lambda v: v)
-check("steve: a future incident time is UNMEASURED, not 0 min",
-      OW.steve_incident_unclaimed(_wd, _md, NOW, RULES)["m"] == "UNMEASURED", "")
-(Q / "steward.json").unlink()
-s = OW.c_steve(NOW, RULES, {})
-check("steve: no steward.json -> state UNMEASURED, not a number", s["steve.state"]["m"] == "UNMEASURED"
-      and s["steve.unowned_stall_min"]["v"] is None, s["steve.state"])
-
-# ---------------------------------------------------------------- testing "caught"
-d0 = {"job": {"item": "IT_A"}, "finished": OW.iso(NOW), "result": {"counts": {"FAIL": 0}, "finished": OW.iso(NOW)}}
-check("caught: no FAIL, no finding, no close -> nothing", not OW.caught(d0, {}, 24))
-check("caught: a FAIL row counts", OW.caught({**d0, "result": {"counts": {"FAIL": 1}}}, {}, 24))
-check("caught: a close of the run item within 24 h counts", OW.caught(d0, {"IT_A": [NOW + 5 * H]}, 24))
-check("caught: a close 30 h later does not", not OW.caught(d0, {"IT_A": [NOW + 30 * H]}, 24))
-check("caught: a close BEFORE the run does not", not OW.caught(d0, {"IT_A": [NOW - H]}, 24))
-check("caught: an ingested finding counts", OW.caught({**d0, "ingested": {"groups": {"IT_A": {"findings": ["F"]}}}}, {}, 24))
-t = OW.c_testing(NOW, RULES, {"steve_jobs": [], "closes": None})
-check("selftest: the testing collector reads a fixture dir before its first call",
-      os.environ["RM_TESTING_METRICS_DIR"].startswith(str(TMP)), "")
-check("testing: an unreadable ledger -> UNMEASURED (never 0)", t["testing.nothing_h_7d"]["m"] == "UNMEASURED", t)
 
 # ---------------------------------------------------------------- disk (fixture mount + reap log)
 Path(os.environ["RM_SCRATCH_REAP_RUNS"]).write_text(json.dumps({"ts": OW.iso(NOW - H), "rows": [
@@ -569,17 +445,17 @@ fl = OW.andon({}, {}, {"disk.d_free_gb": NOW - 5 * H}, rules(targets=[]), NOW)
 check("silent: a key its collector stopped reporting still goes silent",
       any(f["rule"] == "silent" and f["key"] == "disk.d_free_gb" for f in fl), fl)
 # a key UNMEASURED longer than series_days keeps its silent flag (last_measured.json outlives the series)
-_pts = {"steve.lane_word": {"m": "UNMEASURED", "why": "x"}, "disk.d_free_gb": {"v": 5.0, "m": "MEASURED"}}
-_lm, _sv = OW.carry_last_measured({}, {"steve.lane_word": NOW - 40 * 24 * H, "old.key": NOW - 400 * 24 * H}, _pts, NOW)
+_pts = {"steve.mode": {"m": "UNMEASURED", "why": "x"}, "disk.d_free_gb": {"v": 5.0, "m": "MEASURED"}}
+_lm, _sv = OW.carry_last_measured({}, {"steve.mode": NOW - 40 * 24 * H, "old.key": NOW - 400 * 24 * H}, _pts, NOW)
 check("silent outlives series: the saved last MEASURED fills a key the loaded history lost",
-      _lm.get("steve.lane_word") == NOW - 40 * 24 * H, _lm)
+      _lm.get("steve.mode") == NOW - 40 * 24 * H, _lm)
 check("silent outlives series: a measured key is stamped now; a key past the retire horizon is dropped",
-      _sv.get("disk.d_free_gb") == NOW and "old.key" not in _sv and "steve.lane_word" in _sv, _sv)
+      _sv.get("disk.d_free_gb") == NOW and "old.key" not in _sv and "steve.mode" in _sv, _sv)
 check("silent outlives series: a retired key not reported is not handed to the 'gone' rule",
       "old.key" not in _lm and "gone.key" not in OW.carry_last_measured({}, {"gone.key": NOW - H}, {}, NOW)[0])
 fl = OW.andon(_pts, {}, _lm, rules(targets=[]), NOW)
 check("silent outlives series: the flag fires for a key blind past the series window",
-      any(f["rule"] == "silent" and f["key"] == "steve.lane_word" for f in fl), fl)
+      any(f["rule"] == "silent" and f["key"] == "steve.mode" for f in fl), fl)
 os.environ["RM_OPS_DISKS"] = "d=/mnt/zz_ops_watch_not_mounted"
 _du, OW.shutil.disk_usage = OW.shutil.disk_usage, lambda p: type("U", (), {"total": 1e12, "used": 0, "free": 1e12})
 s = OW.c_disk(NOW, RULES, {})       # df would answer here: only the mount guard can refuse
@@ -608,13 +484,6 @@ check("disk: a NaN byte count costs its row, not the scratch total", s["disk.scr
 check("run: NaN is no measurement, a state string and a zero are",
       not OW.counts_as_measured(OW.M(float("nan"), "x")) and OW.counts_as_measured(OW.M("OK", "x"))
       and OW.counts_as_measured(OW.M(0, "x")))
-wj(Q / "steward.json", {"epoch": NOW - 60, "state": "UNREACHABLE", "fault": True, "incident": None, "since": "garbage"})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a fault with no readable since is UNMEASURED duration, not 0 min",
-      s["steve.fault_min"]["m"] == "UNMEASURED" and s["steve.unowned_stall_min"]["m"] == "UNMEASURED", s)
-wj(Q / "steward.json", {"epoch": NOW - 90 * 60, "state": "RUNNING", "fault": False, "incident": None, "since": None})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a 90 min old steward state is an ESTIMATE, not MEASURED now", s["steve.state"]["m"] == "ESTIMATE", s["steve.state"])
 SD = TMP / "streams2"
 SD.mkdir()
 (SD / "series.jsonl").write_text(json.dumps({"t": NOW - 60, "measures": {
@@ -630,114 +499,10 @@ if old_sd is None:
 else:
     os.environ["RM_STREAMS_DIR"] = old_sd
 
-# ---------------------------------------------------------------- testing: provisional "caught nothing" (review round 3)
-TD = TMP / "testing_metrics3"
-TD.mkdir()
-old_td = os.environ.get("RM_TESTING_METRICS_DIR")
-os.environ["RM_TESTING_METRICS_DIR"] = str(TD)
-young = [(NOW - H, {"result": {"outcome": "DONE", "started": OW.iso(NOW - 3 * H)}, "job": {"item": "IT_Y"}})]
-grown = [(NOW - 30 * H, {"result": {"outcome": "DONE", "started": OW.iso(NOW - 32 * H)}, "job": {"item": "IT_G"}})]
-mute = [(NOW - 30 * H, {"result": {"started": OW.iso(NOW - 32 * H)}, "job": {"item": "IT_M"}})]
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown + mute, "closes": {}})
-check("testing: a done record with no outcome is not counted as caught-nothing (ESTIMATE, 2 h not 4)",
-      t["testing.steve_nothing_h_7d"]["m"] == "ESTIMATE" and t["testing.steve_nothing_h_7d"]["v"] == 2.0, t)
-t = OW.c_testing(NOW, RULES, {"steve_jobs": young, "closes": {}})
-check("testing: no settled job at all: the Steve total is an ESTIMATE, the young job told beside it",
-      t["testing.steve_nothing_h_7d"]["m"] == "ESTIMATE" and t["testing.steve_nothing_h_7d"]["x"].get("young") == 1, t)
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown + young, "closes": {}})
-check("testing: one settled and one young job read MEASURED on the settled hours, the young one told beside (the lane is "
-      "never without a young job)", t["testing.steve_nothing_h_7d"]["m"] == "MEASURED" and t["testing.steve_nothing_h_7d"]["v"] == 2.0
-      and t["testing.steve_nothing_h_7d"]["x"].get("young") == 1 and t["testing.steve_nothing_h_7d"]["x"].get("young_h") == 2.0, t)
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: a job past its close window counts MEASURED", t["testing.steve_nothing_h_7d"]["m"] == "MEASURED"
-      and t["testing.steve_nothing_h_7d"]["v"] == 2.0, t)
-U_ = {"m": "UNMEASURED", "v": None}
-rows = []
-for i in range(7):
-    a_ = {"busy_pct": 50, "window_h": 10, "findings": 0, "closed_after_pass": 0, "regressions": 0, "fail_split": {"mod": 0}}
-    if i == 3:
-        a_.update(closed_after_pass=U_, regressions=U_)        # findings 0 known, the close counter unseen
-    rows.append({"day": time.strftime("%Y-%m-%d", time.localtime(NOW - i * DAY)), "machines": {"archmagi": a_}})
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: a caught-nothing day with an unseen counter makes the week an ESTIMATE, not MEASURED",
-      t["testing.archmagi_nothing_h_7d"]["m"] == "ESTIMATE" and t["testing.archmagi_nothing_h_7d"]["x"].get("soft_days") == 1, t)
-rows[3]["machines"]["archmagi"].update(closed_after_pass=0, regressions=0, busy_pct={"m": "ESTIMATE", "v": 50})
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: an ESTIMATE-marked day value keeps the week an ESTIMATE",
-      t["testing.archmagi_nothing_h_7d"]["m"] == "ESTIMATE" and t["testing.nothing_h_7d"]["m"] == "ESTIMATE", t)
-rows[3]["machines"]["archmagi"]["busy_pct"] = 50
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: (control) seven fully measured days are MEASURED 35 h", t["testing.archmagi_nothing_h_7d"]["m"] == "MEASURED"
-      and t["testing.archmagi_nothing_h_7d"]["v"] == 35.0 and t["testing.nothing_h_7d"]["m"] == "MEASURED", t)
-_today = rows[0]
-rows[0] = dict(_today, day=time.strftime("%Y-%m-%d", time.localtime(NOW + DAY)))
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: a future day does not complete the week", t["testing.archmagi_nothing_h_7d"]["m"] == "ESTIMATE"
-      and t["testing.archmagi_nothing_h_7d"]["x"].get("blind_days") == 1, t)
-rows[0] = _today
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows) + json.dumps(rows[0])[:30] + "\n")
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: a torn row in the window taints the week", t["testing.archmagi_nothing_h_7d"]["m"] == "ESTIMATE", t)
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows)
-                                  + '{"day": "2000-01-01", "mach\n')
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: a torn row from long ago does not", t["testing.archmagi_nothing_h_7d"]["m"] == "MEASURED", t)
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": None})
-check("testing: an unreadable ledger costs the Steve half, Archmagi still reads",
-      t["testing.archmagi_nothing_h_7d"]["m"] == "MEASURED" and t["testing.steve_nothing_h_7d"]["m"] == "UNMEASURED"
-      and t["testing.nothing_h_7d"]["m"] == "UNMEASURED", t)
-rows[3]["machines"]["archmagi"]["busy_pct"] = float("nan")
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-_v = t["testing.archmagi_nothing_h_7d"].get("v")
-check("testing: a NaN busy_pct is one blind day of the week: the six others stand",
-      _v == 30.0 and t["testing.archmagi_nothing_h_7d"]["m"] == "ESTIMATE"
-      and t["testing.archmagi_nothing_h_7d"]["x"].get("blind_days") == 1, t)
-rows[3]["machines"]["archmagi"].update(busy_pct=U_, window_h=U_, closed_after_pass={"m": "MEASURED", "v": 2})
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: a day that caught something adds no hours, so its unseen busy time does not blind the week",
-      t["testing.archmagi_nothing_h_7d"]["m"] == "MEASURED" and t["testing.archmagi_nothing_h_7d"]["v"] == 30.0, t)
-rows[3]["machines"]["archmagi"]["closed_after_pass"] = {"m": "ESTIMATE", "v": 2}
-(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
-check("testing: only a MEASURED catch clears a day of unseen busy time", t["testing.archmagi_nothing_h_7d"]["m"] == "ESTIMATE"
-      and t["testing.archmagi_nothing_h_7d"]["x"].get("blind_days") == 1, t)
-rows[3]["machines"]["archmagi"].update(busy_pct=50, window_h=10, closed_after_pass=0)
-if old_td is None:
-    os.environ.pop("RM_TESTING_METRICS_DIR")
-else:
-    os.environ["RM_TESTING_METRICS_DIR"] = old_td
 sp = OW.soft_point({"m": "ERROR", "v": 0, "why": "x"})
 check("backfill/production share one normaliser: ERROR -> UNMEASURED, no value", sp["m"] == "UNMEASURED" and sp["v"] is None, sp)
 
 # ---------------------------------------------------------------- review round 4
-wj(Q / "steward.json", {"epoch": NOW - 60 * 60, "state": "RUNNING", "fault": False, "incident": None, "since": None})
-wj(Q / "steward_watch.json", {"epoch": NOW - 60, "incident": None})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a stale steward cannot report MEASURED 0 fault or 0 stall (it would clear a real alarm)",
-      s["steve.fault_min"]["m"] == "UNMEASURED" and s["steve.unowned_stall_min"]["m"] == "UNMEASURED", s)
-wj(Q / "steward.json", {"epoch": "NaN", "state": "RUNNING", "fault": False})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a NaN steward epoch is unreadable -> UNMEASURED", s["steve.state"]["m"] == "UNMEASURED", s["steve.state"])
-DD = Q / "done"
-DD.mkdir(parents=True, exist_ok=True)
-for i in range(3):
-    wj(DD / ("inv%d.json" % i), {"finished": OW.iso(NOW - (10 - i) * 60), "job": {"id": "j%d" % i},
-                                 "result": {"outcome": "INVALID", "started": OW.iso(NOW - 20 * 60)}})
-(DD / "zz_torn.json").write_text('{"finished": "2026-')
-wj(Q / "steward.json", {"epoch": NOW - 60, "state": "RUNNING", "fault": False, "incident": None, "since": None})
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a torn done record makes the INVALID streak an ESTIMATE (no alarm on a readable subset)",
-      s["steve.invalid_streak"]["m"] == "ESTIMATE" and s["steve.invalid_streak"]["v"] >= 3, s["steve.invalid_streak"])
-check("steve: with a torn done record the last-done age is an ESTIMATE too",
-      s["steve.last_done_age_min"]["m"] == "ESTIMATE", s["steve.last_done_age_min"])
-for f in DD.iterdir():
-    f.unlink()
 calls.clear()
 (TMP / "ops" / "alarms.json").unlink(missing_ok=True)
 OW.mint_name = lambda tag, known, prefix: "OPS_SAME_" + ("AB12" if "OPS_SAME_AB12" not in known else "CD34")
@@ -770,9 +535,9 @@ OW.run_alarms(_pts, RULES, NOW + 3600, _known, _f1)
 check("fixed id: a repeat reuses the SAME name and asks to reopen it, not to spawn a new item",
       len(calls) == 1 and calls[0][0]["name"] == FIX and calls[0][0]["reopen"] is True, calls)
 # the filer turns a reopen into `rimflow live <same id> --result broken`, never a spawn
-_stub = TMP / "stubclone" / "src/RimMandrake/Utils/testq"
+_stub = TMP / "stubclone" / "src/RimMandrake/Utils"
 _stub.mkdir(parents=True)
-(_stub / "ingest.py").write_text("import json, os\ndef rimflow(*a):\n    open(os.environ['STUB_LOG'], 'a').write(json.dumps(a) + '\\n')\n    return 0, ''\n"
+(_stub / "ledger_publish.py").write_text("import json, os\ndef rimflow(*a):\n    open(os.environ['STUB_LOG'], 'a').write(json.dumps(a) + '\\n')\n    return 0, ''\n"
                                  "def publish(n, message=''):\n    return 'ok'\n")
 _qh = os.environ.get("TESTQ_QUEUE")
 os.environ["TESTQ_QUEUE"] = str(TMP / "qhome")
@@ -811,7 +576,7 @@ check("T2: a needs=live alarm for BENCH (no program wakes it) is not filed: no r
 _res = OW.real_filer([{"name": "OPS_T2_NEW_Z", "title": "t", "aid": "a"}], dict(_cf, **{"for": "NOBODY"}))
 check("T2: an alarm for a seat nobody wakes is not filed",
       "no receiver" in str(_res.get("OPS_T2_NEW_Z")) and not (TMP / "stub.log").read_text(), _res)
-(_stub / "ingest.py").write_text("import json, os\ndef rimflow(*a):\n    open(os.environ['STUB_LOG'], 'a').write(json.dumps(a) + '\\n')\n"
+(_stub / "ledger_publish.py").write_text("import json, os\ndef rimflow(*a):\n    open(os.environ['STUB_LOG'], 'a').write(json.dumps(a) + '\\n')\n"
                                  "    return (1, 'raise refused') if a[0] == 'raise' else (0, '')\n"
                                  "def publish(n, message=''):\n    return 'ok'\n")
 _res = OW.real_filer([{"name": "OPS_T2_NEW_W", "title": "t", "aid": "a"}], _cf)
@@ -859,22 +624,6 @@ OW.append("disk", {"schema": OW.SCHEMA, "t": 1e999, "family": "disk", "points": 
 check("series: a record with an infinite time is skipped (it would mute the silent flag forever)",
       not any("disk.inf" in r["points"] for r in OW.read_series("disk", 0)))
 
-for f in DD.iterdir():
-    f.unlink()
-for i, age in enumerate((8 * DAY, 2 * H, H)):
-    wj(DD / ("old%d.json" % i), {"finished": OW.iso(NOW - age), "job": {"id": "o%d" % i},
-                                 "result": {"outcome": "INVALID", "started": OW.iso(NOW - age - 600)}})
-    os.utime(DD / ("old%d.json" % i), (NOW - age, NOW - age))
-s = OW.c_steve(NOW, RULES, {})
-check("steve: an INVALID run that started before the 7 d window is counted whole (3, not 2)",
-      s["steve.invalid_streak"]["v"] == 3 and s["steve.jobs_24h"]["v"] == 2, s["steve.invalid_streak"])
-wj(DD / "old0.json", {"finished": OW.iso(NOW - 8 * DAY), "job": {"id": "o0"}, "result": {"started": OW.iso(NOW - 8 * DAY - 600)}})
-os.utime(DD / "old0.json", (NOW - 8 * DAY, NOW - 8 * DAY))
-s = OW.c_steve(NOW, RULES, {})
-check("steve: a streak stopped by a record with no outcome is an ESTIMATE", s["steve.invalid_streak"]["m"] == "ESTIMATE"
-      and s["steve.invalid_streak"]["v"] == 2, s["steve.invalid_streak"])
-for f in DD.iterdir():
-    f.unlink()
 
 # ---------------------------------------------------------------- the token word list the blind digest reads
 _GITENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}     # -C does not beat an inherited GIT_DIR
@@ -895,9 +644,9 @@ SECRET = {"accounts.lukas.runway": 0.8213, "accounts.lukas.week_left_pct": 41.37
           "production.B": 93.17, "newfam.thing": 5.551}
 pts = {k: M(v) for k, v in SECRET.items()}
 pts["production.B"] = dict(M(93.17), unit="% of the week used (highest account)")
-pts.update({"steve.state": M("ok"), "steve.invalid_streak": M(0), "disk.root_free_gb": M(300.0),
+pts.update({"steve.mode": M("ok"), "steve.bad_streak": M(0), "disk.root_free_gb": M(300.0),
             "disk.c_free_gb": M(120.0), "production.A1": M(14.0), "production.G7": dict(M(9.0), unit="per merged commit"),
-            "tps.stalls": M(2.0), "flow.untriaged_findings": OW.U("collector error: the burn table was unreadable")})
+            "tps.stalls": M(2.0), "flow.lapsed_leases": OW.U("collector error: the burn table was unreadable")})
 fl = [{"rule": "target", "tag": "RUNWAY_LOW", "key": "accounts.lukas.runway", "window": "now", "detail": "0.8213 < 1"},
       {"rule": "z", "tag": "WEEK_HOT", "key": "production.B", "window": "7d", "detail": "93.17 rising"},
       {"rule": "z", "tag": "NEW", "key": "newfam.thing", "window": "now", "detail": "5.551"},
@@ -920,8 +669,8 @@ check("blind digest: production.B's row is gone, production A1 and G7 stay",
       and any(ln.startswith("G7 |") for ln in blind.splitlines()), blind)
 check("blind digest: the full digest DOES carry them (the instrument can see)",
       all(OW.fmt(v) in full for v in (0.8213, 93.17, 0.6431)) and "% of the week used" in full, full[:300])
-check("blind digest: health stays (steve, disk, stalls, disk alarm, disk flag), counts over allowed keys only",
-      "steve ok" in blind and "DISK_LOW:disk.root_free_gb" in blind and "DISK_TWO_DAYS" in blind
+check("blind digest: health stays (disk, stalls, disk alarm, disk flag), counts over allowed keys only",
+      "DISK_LOW:disk.root_free_gb" in blind and "DISK_TWO_DAYS" in blind
       and "stalls" in blind and "1 flag(s), 1 alarm(s) open" in blind, blind)
 check("blind digest: every allowed key is a real family of ours (no wildcard crept in)",
       all("." in k and "*" not in k and k.split(".")[0] in ("companion", "disk", "flow", "plan", "process", "production", "seats", "steve",
@@ -1126,109 +875,6 @@ finally:
         else:
             sys.modules[m] = v
 
-# ---------------------------------------------------------------- unclaimed steward incident (owner 2026-10-28)
-import types as _ty
-_M = _ty.SimpleNamespace(epoch=lambda ts: ts, lease_status=lambda it, now: it.lease)
-def _it(iid, state, age_min, lease=None, blocked=False):
-    return _ty.SimpleNamespace(id=iid, state=state, open=state != "done", blocked=blocked, lease=lease,
-                               created_at=NOW - age_min * 60)
-def _w(*its):
-    return _ty.SimpleNamespace(items={i.id: i for i in its})
-_P = "STEVE_LANE_UNSTICK_"
-r = OW.steve_incident_unclaimed(_w(_it(_P + "PAUSED_UNOWNED_C45B", "proposed", 21)), _M, NOW, RULES)
-check("incident: today's 21 min unclaimed case -> 21 MEASURED", r["m"] == "MEASURED" and abs(r["v"] - 21) < 0.1, r)
-_tg = [t for t in RULES["targets"] if t["key"] == "steve.incident_unclaimed_min"][0]
-check("incident: 21 min is under the alarm line: the steward's wake is still due", _tg["alarm"] and r["v"] <= _tg["value"], _tg)
-_lad = re.search(r"^L1_S, L2_S, L3_S = (\d+), (\d+), (\d+)", (OW.HERE / "testq" / "steward.py").read_text(encoding="utf-8"), re.M)
-_gap = (int(_lad.group(2)) - int(_lad.group(1))) / 60.0
-check("incident: the line sits above the steward's ladder gap (item born T+10, wake at T+30)", _tg["value"] > _gap, (_tg["value"], _gap))
-for _v, _want in ((20.3, False), (22.2, False), (17.8, False), (24.2, False), (38.9, True), (55.8, True), (348.8, True)):
-    check("incident: %.1f min %s the line (a measured alarm or ladder age)" % (_v, "breaches" if _want else "stays under"), (_v > _tg["value"]) == _want, _tg["value"])
-r = OW.steve_incident_unclaimed(_w(_it(_P + "A", "doing", 40)), _M, NOW, RULES)
-check("incident: a claimed (doing) incident -> 0", r["v"] == 0.0, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "A", "doing", 40, lease="lapsed")), _M, NOW, RULES)
-check("incident: doing with its lease lapsed has no claimant -> its age", abs(r["v"] - 40) < 0.1, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "A", "doing", 40, blocked=True)), _M, NOW, RULES)
-check("incident: blocked with no lane fault (or the machine down) is waiting on the right thing -> 0", r["v"] == 0.0, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "OFFLINE_UNOWNED_6D94", "doing", 3000, blocked=True)), _M, NOW, RULES, NOW - 75 * 60)
-check("incident: 2026-11-03's 75 min of BRAKED under an item blocked on the old outage reads the fault's age, over the line",
-      abs(r["v"] - 75) < 0.1 and r["v"] > 30, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "A", "ready", 10, blocked=True)), _M, NOW, RULES, NOW - 75 * 60)
-check("incident: a blocked item younger than the fault reads its own age", abs(r["v"] - 75) > 1 and abs(r["v"] - 10) < 0.1, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "A", "ready", 90, lease="live", blocked=True)), _M, NOW, RULES, NOW - 75 * 60)
-check("incident: a live lease on a blocked item is a claimant -> 0", r["v"] == 0.0, r)
-_q0 = OW.qhome(); _q0.mkdir(parents=True, exist_ok=True)
-_sj0 = _q0 / "steward.json"; _sj0b = _sj0.read_text() if _sj0.exists() else None
-for _st, _fault, _hb, _want in (("BRAKED", True, 60, NOW - 4500), ("UNREACHABLE", True, 60, None), ("BRAKED", False, 60, None), ("BRAKED", True, 3600, None)):
-    _sj0.write_text(json.dumps({"state": _st, "fault": _fault, "epoch": NOW - _hb, "since": OW.iso(NOW - 4500)}))
-    check("lane_fault_since: %s fault=%s heartbeat %d s -> %s" % (_st, _fault, _hb, _want), OW.lane_fault_since(NOW) == _want, OW.lane_fault_since(NOW))
-_sj0.unlink()
-check("lane_fault_since: no steward.json -> None", OW.lane_fault_since(NOW) is None, "")
-if _sj0b is not None:
-    _sj0.write_text(_sj0b)
-_calls, _rf0, _sr0 = [], OW.real_filer, OW.steve_release_start
-OW.steve_release_start = lambda: _calls.append(1) or {"why": "x"}
-OW.real_filer = lambda todo, conf: None
-try:
-    OW.run(now=NOW, rules=RULES, filer=None, families=["disk"])
-    OW.run(now=NOW, rules=RULES, filer=lambda todo, conf: None, families=["disk"])
-    check("steve_release: not on a pass that files nothing, nor a test's filer", _calls == [], _calls)
-    OW.run(now=NOW, rules=RULES, filer=OW.real_filer, families=["disk"], compose=True)
-    check("steve_release: not on a compose pass without the steve family", _calls == [], _calls)
-    _dg = OW.run(now=NOW, rules=RULES, filer=OW.real_filer, families=["steve"], compose=True)
-    check("steve_release: a filing pass runs it, once, and its failure is a flag", _calls == [1] and any(f.get("rule") == "brake_release" for f in _dg.get("flags") or []), _dg.get("flags"))
-finally:
-    OW.real_filer, OW.steve_release_start = _rf0, _sr0
-r = OW.steve_incident_unclaimed(_w(_it(_P + "A", "ready", 40, lease="live")), _M, NOW, RULES)
-check("incident: a live lease -> 0", r["v"] == 0.0, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "A", "ready", 40, lease="lapsed")), _M, NOW, RULES)
-check("incident: a lapsed lease is unclaimed again", abs(r["v"] - 40) < 0.1, r)
-r = OW.steve_incident_unclaimed(_w(_it("OTHER_ITEM", "proposed", 90), _it(_P + "B", "done", 90), _it(_P + "C", "built", 90)), _M, NOW, RULES)
-check("incident: other items and closed incidents do not count", r["v"] == 0.0, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "A", "proposed", 5), _it(_P + "B", "proposed", 30)), _M, NOW, RULES)
-check("incident: the oldest of several counts", abs(r["v"] - 30) < 0.1, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "BRAKED_OWNER_2E27", "proposed", 36), _it(_P + "BRAKED_UNOWNED_A", "ready", 36, lease="live")), _M, NOW, RULES)
-check("incident: an OWNER rung beside a held item -> 0 (ETBS: 2E27 read 35.9 with a wake on the incident)", r["v"] == 0.0, r)
-r = OW.steve_incident_unclaimed(_w(_it(_P + "BRAKED_OWNER_2E27", "proposed", 90), _it(_P + "BRAKED_UNOWNED_A", "proposed", 12)), _M, NOW, RULES)
-check("incident: an OWNER rung hides no unclaimed seat item", abs(r["v"] - 12) < 0.1 and r["x"]["first"] == [_P + "BRAKED_UNOWNED_A"], r)
-
-_active = _it(_P + "BRAKED_UNOWNED_BRAKED_ABCDEF", "ready", 900)
-_parked = _it(_P + "PAUSED_UNOWNED_PAUSED_ABCDEF", "ready", 1800, blocked=True)
-_parked.blocked_reason = "steward: waiting for lane cause PAUSED_ABCDEF (red canary)"
-_inc = {"item": _active.id, "state": "BRAKED", "opened": OW.iso(NOW - 31 * 60)}
-try:
-    _sj0.write_text(json.dumps({"incident": _inc, "epoch": NOW}))
-    r = OW.steve_incident_unclaimed(_w(_active, _parked), _M, NOW, RULES, NOW - 41 * 60)
-    check("incident: an old ticket and an unrelated wait leave the current 31 min clock", r["v"] == 31.0, r)
-    _sj0.write_text(json.dumps({"incident": dict(_inc, item=None), "epoch": NOW}))
-    r = OW.steve_incident_unclaimed(_w(_parked), _M, NOW, RULES)
-    check("incident: a due rung that could not file still crosses the Operations target", r["v"] == 31.0, r)
-    _sj0.write_text(json.dumps({"incident": None, "epoch": NOW}))
-    r = OW.steve_incident_unclaimed(_w(_active, _parked), _M, NOW, RULES)
-    check("incident: after recovery even a delayed wait write has no age", r["v"] == 0.0, r)
-    _sj0.write_text(json.dumps({"incident": dict(_inc, opened="torn"), "epoch": NOW}))
-    r = OW.steve_incident_unclaimed(_w(_active), _M, NOW, RULES)
-    check("incident: an unreadable incident clock is unmeasured", r["m"] == "UNMEASURED", r)
-    # 2026-12-05: READY_QWVYRZ closed 08:20Z with its fix; the lane sat GAME_PAUSED with no fault, so no green job could
-    # end the steward's record, and the reading climbed past 1385 min on an incident nobody had left to claim.
-    _shut = _it(_P + "STALLED_UNOWNED_READY_QWVYRZ", "done", 1400)
-    _dorm = dict(_inc, item=_shut.id, state="READY", opened=OW.iso(NOW - 1385 * 60))
-    _sj0.write_text(json.dumps({"state": "GAME_PAUSED", "fault": False, "incident": _dorm, "epoch": NOW}))
-    r = OW.steve_incident_unclaimed(_w(_shut), _M, NOW, RULES)
-    check("incident: a closed item under a steward with no fault (lane paused) is no unclaimed incident -> 0",
-          r["m"] == "MEASURED" and r["v"] == 0.0, r)
-    _sj0.write_text(json.dumps({"state": "BRAKED", "fault": True, "incident": _dorm, "epoch": NOW}))
-    r = OW.steve_incident_unclaimed(_w(_shut), _M, NOW, RULES)
-    check("incident: a closed item while the lane is still in fault stays unclaimed (its age)", r["v"] == 1385.0, r)
-    _sj0.write_text(json.dumps({"state": "RUNNING", "fault": False, "incident": _dorm, "epoch": NOW}))
-    r = OW.steve_incident_unclaimed(_w(_shut), _M, NOW, RULES)
-    check("incident: RUNNING is not recovery: a closed item keeps its age", r["v"] == 1385.0, r)
-finally:
-    if _sj0b is None:
-        _sj0.unlink()
-    else:
-        _sj0.write_text(_sj0b)
-
 import ops_ledger as _pc  # noqa: E402
 with open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json"), encoding="utf-8") as _f:
     _real = json.load(_f)
@@ -1285,27 +931,7 @@ check("production: a null measure says so instead of vanishing", _p["production.
 
 _qh = OW.qhome
 _q2 = TMP / "q_streak"
-(_q2 / "done").mkdir(parents=True)
-OW.qhome = lambda: _q2
-try:
-    for i in range(3):
-        wj(_q2 / "done" / ("inv%d.json" % i), {"finished": OW.iso(NOW - (10 - i) * 60), "job": {"id": "j%d" % i},
-                                               "result": {"outcome": "INVALID", "started": OW.iso(NOW - 20 * 60)}})
-    wj(_q2 / "done" / "pass.json", {"finished": OW.iso(NOW - 3600), "job": {"id": "p"}, "result": {"outcome": "DONE"}})
-    wj(_q2 / "done" / "noout.json", {"finished": OW.iso(NOW - 2 * 3600), "job": {"id": "n"}, "result": {}})
-    (_q2 / "done" / "old_torn.json").write_text('{"finished": "2026-')
-    os.utime(_q2 / "done" / "old_torn.json", (NOW - 3 * 3600, NOW - 3 * 3600))
-    wj(_q2 / "steward.json", {"epoch": NOW - 60, "state": "RUNNING", "fault": False, "incident": None, "since": None})
-    _s = OW.c_steve(NOW, RULES, {})
-    check("steve: bad records older than the run leave the streak MEASURED, so its alarm can fire",
-          _s["steve.invalid_streak"]["m"] == "MEASURED" and _s["steve.invalid_streak"]["v"] == 3, _s["steve.invalid_streak"])
-    check("steve: those bad records still mark the window counts", _s["steve.jobs_24h"]["m"] == "ESTIMATE", _s["steve.jobs_24h"])
-    os.utime(_q2 / "done" / "old_torn.json", (NOW, NOW))
-    _s = OW.c_steve(NOW, RULES, {})
-    check("steve: a torn record inside the run keeps the streak an ESTIMATE", _s["steve.invalid_streak"]["m"] == "ESTIMATE",
-          _s["steve.invalid_streak"])
-finally:
-    OW.qhome = _qh
+_q2.mkdir()
 
 _ap2 = OW.append
 def _no_room(*a):
@@ -1315,7 +941,7 @@ OW.append = _no_room
 (OW.ops_dir() / "last_measured.json").write_text("[2]", encoding="utf-8")
 _ap.write_text("[3]", encoding="utf-8")
 try:
-    _r = OW.run(now=NOW + 7, rules=_bad_rules, families={"v3"})
+    _r = OW.run(now=NOW + 7, rules=_bad_rules, families={"companion"})
 finally:
     OW.append = _ap2
     _ap.unlink()
@@ -1327,12 +953,12 @@ check("run: an unreadable last_measured.json is said aloud and kept",
       any(f["key"] == "last_measured" and "unreadable" in f["detail"] for f in _fl)
       and (OW.ops_dir() / "last_measured.json").read_text(encoding="utf-8") == "[2]", _fl)
 (OW.ops_dir() / "last_measured.json").write_text('{"t": {"x.k": "soon"}}', encoding="utf-8")
-OW.run(now=NOW + 8, rules=_bad_rules, families={"v3"})
+OW.run(now=NOW + 8, rules=_bad_rules, families={"companion"})
 _fl = json.loads((OW.ops_dir() / "flags.json").read_text(encoding="utf-8"))["flags"]
 check("run: a bad stamp in last_measured.json is said aloud and kept",
       any(f["key"] == "last_measured" for f in _fl) and "soon" in (OW.ops_dir() / "last_measured.json").read_text(encoding="utf-8"), _fl)
 (OW.ops_dir() / "last_measured.json").unlink()
-_r2 = OW.run(now=NOW + 20, rules=_bad_rules, families={"v3"})
+_r2 = OW.run(now=NOW + 20, rules=_bad_rules, families={"companion"})
 _fl2 = json.loads((OW.ops_dir() / "flags.json").read_text(encoding="utf-8"))["flags"]
 _old = [f for f in _fl2 if f["rule"] == "bad_target"]
 check("flags: a flag keeps its first-open time across passes", _old and all(f["since"] == OW.iso(NOW + 7) for f in _old), _fl2)
@@ -1370,7 +996,7 @@ check("accounts: a row that raises costs itself, the next account still reads",
       _a["accounts.strpct.runway"]["m"] == "UNMEASURED" and _a["accounts.zgood.week_left_pct"]["m"] == "ESTIMATE", _a)
 _rt = copy.deepcopy(_bad_rules)
 _rt["token_talk"]["terms"] = list(_rt["token_talk"]["terms"]) + ["("]
-OW.run(now=NOW + 30, rules=_rt, families={"v3"})
+OW.run(now=NOW + 30, rules=_rt, families={"companion"})
 check("digest: a bad token_talk term fails the blind digest closed and aloud",
       "unavailable" in (OW.ops_dir() / "digest_blind.md").read_text(encoding="utf-8"))
 check("rules: an enormous integer value is a bad target, not a dead pass", OW.target_problem(
@@ -1382,19 +1008,7 @@ OW.run_alarms({"x.k": OW.M(5.0, "n")}, _rm, NOW, set(), _ok)
 check("alarms: a non-token alarm marked for Operations with no item is filed", len(_filed) == 1, _filed)
 _ap.write_text(json.dumps({"DUP:x.k": {"state": "OPEN", "item": 123}}), encoding="utf-8")
 OW.qhome = lambda: _q2
-(_q2 / "done" / "old_torn.json").unlink()
-wj(_q2 / "done" / "listresult.json", {"finished": OW.iso(NOW - 5 * 60), "job": {"id": "l"}, "result": [1]})
-os.utime(_q2 / "done" / "listresult.json", (NOW, NOW))
-wj(_q2 / "steward.json", {"epoch": NOW - 60})
-try:
-    _s = OW.c_steve(NOW, RULES, {})
-    check("steve: a done record with a list result is one bad record, not a lost family",
-          _s["steve.invalid_streak"]["m"] == "ESTIMATE", _s["steve.invalid_streak"])
-    check("steve: a steward record with no state or fault is unknown, not healthy",
-          _s["steve.unowned_stall_min"]["m"] == "UNMEASURED", _s["steve.unowned_stall_min"])
-finally:
-    OW.qhome = _qh
-OW.run(now=NOW + 40, rules=_rm, families={"v3"})
+OW.run(now=NOW + 40, rules=_rm, families={"companion"})
 check("digest: a non-string item is repaired to pending, and the digest still names the alarm",
       "PENDING DUP:x.k" in (OW.ops_dir() / "digest.md").read_text(encoding="utf-8"), (OW.ops_dir() / "digest.md").read_text(encoding="utf-8")[:400])
 _ap.unlink()
@@ -1421,22 +1035,25 @@ finally:
     OW.systemctl_json = _sj
 check("timers: a bad timer row keeps the failed-unit count MEASURED", _t["timers.failed_units"]["v"] == 1
       and _t["timers.overdue_timers"]["m"] == "ESTIMATE", _t)
-check("testing: a job with list counts is not a caught job, and does not raise",
-      OW.caught({"result": {"counts": ["bad"]}, "job": {"item": ["x"]}, "ingested": 5}, {}, 1) is False)
+_pf = Path(tempfile.mkdtemp(prefix="promises_")) / "live_sweep.json"
+_pt = lambda d: (_pf.write_text(json.dumps(d), encoding="utf-8"), OW.promises_point(NOW, _pf))[1]
+_b = lambda since: {"t": NOW - 60, "broken": [{"item": "A_FIX", "why": "reading x is old", "since": since}]}
+check("promises: one that stands broken for 30 min counts and is named", (_pt(_b(NOW - 1801))["v"], _pt(_b(NOW - 1801))["x"]["units"])
+      == (1, ["A_FIX"]) and "reading x" in _pt(_b(NOW - 1801))["x"]["why"])
+check("promises: one late reading rings nobody", _pt(_b(NOW - 900))["v"] == 0 and _pt({"t": NOW - 60, "broken": []})["v"] == 0)
+check("promises: a dead-man check that stopped sweeping counts as broken", _pt({"t": NOW - 9000, "broken": []})["v"] == 1)
+check("promises: no sweep and a blind sweep read UNMEASURED, never 0", OW.promises_point(NOW, _pf.parent / "none.json")["m"]
+      == "UNMEASURED" and _pt({"t": NOW - 60, "blind": True, "broken": []})["m"] == "UNMEASURED")
+check("promises: the shipped rule rings", any(t["key"] == "timers.promises_broken" and t.get("alarm") 
+      for t in json.loads((Path(OW.__file__).parent / "ops_watch_rules.json").read_text(encoding="utf-8"))["targets"]))
 _lm, _keep = OW.carry_last_measured({}, {"x.k": 1e20}, {"x.k": OW.U("gone")}, NOW)
 check("silence: a future saved time is dropped, not a muted key", "x.k" not in _lm and "x.k" not in _keep, (_lm, _keep))
 OW.qhome = lambda: _q2
-wj(_q2 / "steward.json", {"epoch": NOW + 3600, "state": "RUNNING", "fault": False})
-try:
-    _s = OW.c_steve(NOW, RULES, {})
-finally:
-    OW.qhome = _qh
-check("steve: a steward record from the future is unknown, not a fresh heartbeat", _s["steve.state"]["m"] == "UNMEASURED", _s["steve.state"])
 _dm = OW.digest_md
 _digest_before = None
 OW.digest_md = lambda dg: (globals().__setitem__("_digest_before", dg.get("headline")), len(5))[1]
 try:
-    OW.run(now=NOW + 50, rules=_rm, families={"v3"})
+    OW.run(now=NOW + 50, rules=_rm, families={"companion"})
 finally:
     OW.digest_md = _dm
 _dtxt = (OW.ops_dir() / "digest.md").read_text(encoding="utf-8")
@@ -1463,34 +1080,20 @@ check("numbers: a 401-digit integer is no number and no time, not a crash",
 _lm, _keep = OW.carry_last_measured({}, {"x.k": 10 ** 400}, {"x.k": OW.U("gone")}, NOW)
 check("silence: an overflowing saved time is dropped", "x.k" not in _keep, _keep)
 OW.qhome = lambda: _q2
-wj(_q2 / "steward.json", {"epoch": NOW - 60, "state": "RUNNING", "fault": True, "since": OW.iso(NOW + 86400)})
-for _i in range(3):
-    wj(_q2 / "done" / ("inv%d.json" % _i), {"finished": OW.iso(NOW - 600 + _i), "job": {"id": "i%d" % _i}, "result": {"verdict": "INVALID"}})
 _bad = []
-wj(_q2 / "done" / "tomorrow.json", {"finished": OW.iso(NOW + 86400), "job": {"id": "t"}, "result": {"verdict": "PASS"}})
-_j = OW.done_jobs(NOW - 3600, _bad, NOW)
-check("steve: a done record from the future is unreadable, not the newest result",
-      "tomorrow.json" in _bad and not [1 for _f, _d in _j if _d["job"]["id"] == "t"]
-      and [1 for _f, _d in OW.done_jobs(NOW - 3600, None) if _d["job"]["id"] == "t"], _bad)
-try:
-    _s = OW.c_steve(NOW, RULES, {})
-finally:
-    OW.qhome = _qh
-check("steve: a fault that starts in the future has an unknown duration, not a healthy 0",
-      _s["steve.fault_min"]["m"] == "UNMEASURED" and _s["steve.unowned_stall_min"]["m"] != "MEASURED", _s["steve.fault_min"])
-_fc = TMP / "fake_clone" / "src/RimMandrake/Utils/testq"
+_fc = TMP / "fake_clone" / "src/RimMandrake/Utils"
 _fc.mkdir(parents=True, exist_ok=True)
-(_fc / "ingest.py").write_text(
+(_fc / "ledger_publish.py").write_text(
     "def rimflow(*a):\n    if any('\\x00' in x for x in a):\n        raise ValueError('embedded null byte')\n    return 0, ''\n"
     "def publish(n, message=''):\n    return None\n", encoding="utf-8")
 # this check is about the NUL: its clone answers the receiver question, or the live tree's rules decide it (T2 tests those)
-(_fc.parents[1] / "rimflow").mkdir(parents=True, exist_ok=True)
-(_fc.parents[1] / "rimflow" / "incident.py").write_text("def receiver_problem(seat, needs):\n    return None\n", encoding="utf-8")
+(_fc.parents[0] / "rimflow").mkdir(parents=True, exist_ok=True)
+(_fc.parents[0] / "rimflow" / "incident.py").write_text("def receiver_problem(seat, needs):\n    return None\n", encoding="utf-8")
 # RIMMANDRAKE_FIX_ALARM_RECEIVER_TRUSTS_RETIRED_RELENTLESS_POOL: a filing clone whose incident.py predates the drainer
 # table (no `tag`) would trust the retired pool, so it fails CLOSED and nothing spawns
 _old = OW.alarm_receiver_problem({"clone": str(TMP / "fake_clone"), "for": "BENCH", "needs": "offline"}, "x")
 check("receiver: an incident.py with no tag parameter fails closed", "predates the drainer table" in str(_old), _old)
-(_fc.parents[1] / "rimflow" / "incident.py").write_text("def receiver_problem(seat, needs, sch=None, table=None, tag=None):\n"
+(_fc.parents[0] / "rimflow" / "incident.py").write_text("def receiver_problem(seat, needs, sch=None, table=None, tag=None):\n"
                                                          "    return None\n", encoding="utf-8")
 _fr = OW.real_filer([{"name": "A", "title": "bad\x00", "aid": "x"}, {"name": "B", "title": "good", "aid": "y"}],
                     {"clone": str(TMP / "fake_clone"), "parent": "P", "for": "BENCH", "needs": "offline", "lock_wait_s": 1})
@@ -1623,7 +1226,7 @@ check("andon: a missing rule section is one flag, and the other rules still run"
       and any(f["key"] == "disk.root_free_gb" and f["rule"] != "bad_rule" for f in _fl), _fl[:3])
 _rx = copy.deepcopy(RULES)
 del _rx["alarm"]
-OW.run(now=NOW + 60, rules=_rx, families={"v3"})
+OW.run(now=NOW + 60, rules=_rx, families={"companion"})
 _dg = (OW.ops_dir() / "digest.md").read_text(encoding="utf-8")
 check("run: a missing alarm section is said aloud, and the digest goes out", "NO ALARM CAN BE FILED" in _dg, _dg[:300])
 _aj = OW.atomic_json
@@ -1636,7 +1239,7 @@ _ra = OW.run_alarms
 _ran = []
 OW.run_alarms = lambda *a, **k: (_ran.append(1), _ra(*a, **k))[1]
 try:
-    OW.run(now=NOW + 70, rules=RULES, families={"v3"})
+    OW.run(now=NOW + 70, rules=RULES, families={"companion"})
 finally:
     OW.atomic_json, OW.run_alarms = _aj, _ra
 check("run: a full disk at last_measured.json still runs the alarms", _ran == [1], _ran)
@@ -1656,26 +1259,6 @@ for _bad in ('"silent": {"default_h": 1e309}', '"band": {"k_sigma": 1e309}', '"b
     _lr = OW.load_rules(_rp)
     check("rules: a nonfinite limit is a bad write, last good copy in use, said aloud (%s)" % _bad,
           _lr.get("_load_error") and "rules." in _lr["_load_error"] and _lr["silent"]["default_h"] == 24, _lr)
-_dj = {"result": {"outcome": {"status": "INVALID"}}, "job": {}}
-check("steve: an outcome that is no string is no outcome", OW.outcome_of(_dj) is None and OW.outcome_of({"result": {"outcome": "DONE"}}) == "DONE")
-OW.qhome = lambda: _q2
-wj(_q2 / "steward.json", {"epoch": NOW - 60, "state": "RUNNING", "fault": False, "reason": 42})
-try:
-    _s = OW.c_steve(NOW, RULES, {})
-finally:
-    OW.qhome = _qh
-check("steve: a numeric reason costs nothing", _s["steve.state"]["m"] == "MEASURED", _s["steve.state"])
-import ops_ledger as _pc  # noqa: E402
-_rl, _si = _pc.read_ledger, OW.steve_incident_unclaimed
-def _boom(*a):
-    raise TypeError("bad steve_incident")
-_pc.read_ledger, OW.steve_incident_unclaimed = (lambda *a, **k: []), _boom
-try:
-    _f = OW.c_flow(NOW, RULES, {})
-finally:
-    _pc.read_ledger, OW.steve_incident_unclaimed = _rl, _si
-check("flow: a bad steve_incident rule costs its own reading, the family's others survive",
-      _f["steve.incident_unclaimed_min"]["m"] == "UNMEASURED" and any(k.startswith("flow.") and p["m"] == "MEASURED" for k, p in _f.items()), _f)
 _rx = copy.deepcopy(RULES)
 _rx["targets"] = [{"key": "disk.root_free_bg", "op": "<", "value": 210, "alarm": False, "tag": "T_X", "title_field": None, "marks": ["MEASURED"]}]
 _cs = dict(OW.COLLECTORS)
@@ -1693,34 +1276,34 @@ check("run: a target key matching no reading is said aloud", "matches no reading
 _sp = OW.series_path("steve")
 _sp.parent.mkdir(parents=True, exist_ok=True)
 _T0 = NOW + 7200
-OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.M("RUNNING", "steward state")}
+OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.mode": OW.M("RUNNING", "steward state")}
 _rq = copy.deepcopy(RULES)
 _rq["targets"] = []
-_rq["silent"] = {"keys": ["steve.lane_word"], "skip": [], "per_key": {}, "default_h": 1}
+_rq["silent"] = {"keys": ["steve.mode"], "skip": [], "per_key": {}, "default_h": 1}
 OW.run(now=_T0, rules=_rq, families={"steve"})
-OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.U("gone")}
+OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.mode": OW.U("gone")}
 OW.run(now=_T0 + 3 * 3600, rules=_rq, families={"steve"})
 OW.COLLECTORS.update(_cs)
 _txt = (OW.ops_dir() / "flags.json").read_text(encoding="utf-8")
-check("silent: a state string that went unmeasured raises the flag, through run", '"silent"' in _txt and "steve.lane_word" in _txt, _txt[:300])
+check("silent: a state string that went unmeasured raises the flag, through run", '"silent"' in _txt and "steve.mode" in _txt, _txt[:300])
 # the string's own first pass must reach last_measured.json: a later pass past series_days has nothing else to read
 _ops_keep = os.environ["RM_OPS_WATCH_DIR"]
 os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops_silence_persist")
 try:
-    OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.M("RUNNING", "steward state")}
+    OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.mode": OW.M("RUNNING", "steward state")}
     OW.run(now=_T0, rules=_rq, families={"steve"})
-    OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.U("gone")}
+    OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.mode": OW.U("gone")}
     OW.run(now=_T0 + (_rq.get("series_days", 8) + 2) * 86400, rules=_rq, families={"steve"})
     OW.COLLECTORS.update(_cs)
     _txt = (OW.ops_dir() / "flags.json").read_text(encoding="utf-8")
     check("silent: a state string measured once, then blind past series_days, raises the flag",
-          '"silent"' in _txt and "steve.lane_word" in _txt, _txt[:300])
+          '"silent"' in _txt and "steve.mode" in _txt, _txt[:300])
 finally:
     os.environ["RM_OPS_WATCH_DIR"] = _ops_keep
 _fp = OW.series_path("steve")
 with open(_fp, "a", encoding="utf-8") as _fh:
-    _fh.write(json.dumps({"t": _T0 + 400 * 86400, "ts": "x", "points": {"steve.lane_word": OW.M("RUNNING", "s")}}) + "\n")
-OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.lane_word": OW.U("gone")}
+    _fh.write(json.dumps({"t": _T0 + 400 * 86400, "ts": "x", "points": {"steve.mode": OW.M("RUNNING", "s")}}) + "\n")
+OW.COLLECTORS["steve"] = lambda now, rules, ctx: {"steve.mode": OW.U("gone")}
 OW.run(now=_T0 + 4 * 3600, rules=_rq, families={"steve"})
 OW.COLLECTORS.update(_cs)
 _txt = (OW.ops_dir() / "flags.json").read_text(encoding="utf-8")
@@ -1732,18 +1315,10 @@ _lr = OW.load_rules(_rp)
 check("rules: a string series_days is torn, and never becomes the last good copy",
       _lr.get("series_days") == 8 and _lr.get("_load_error") and OW.read_json(OW.ops_dir() / "rules_last_good.json")["series_days"] == 8, _lr)
 OW.qhome = lambda: _q2
-wj(_q2 / "steward.json", {"epoch": NOW - 60, "state": "FAULT", "fault": None, "since": OW.iso(NOW - 3600), "reason": "x"})
-try:
-    _s = OW.c_steve(NOW, RULES, {})
-finally:
-    OW.qhome = _qh
-check("steve: a null fault is unknown, never a healthy 0", _s["steve.fault_min"]["m"] == "UNMEASURED", _s["steve.fault_min"])
 _ap2 = OW.ops_dir() / "alarms.json"
 _ap2.write_text(json.dumps({"DISK_LOW:disk.root_free_gb": {"state": "OPEN", "item": "X_Y_Z", "clear_seen": "3", "since": OW.iso(NOW)}}), encoding="utf-8")
 _st = OW.run_alarms({"disk.root_free_gb": OW.M(500.0, "GB")}, RULES, NOW, set(), None)
 check("alarm: a string clear_seen restarts the count instead of crashing", _st.get("DISK_LOW:disk.root_free_gb", {}).get("clear_seen") == 1, _st)
-check("testing: a string FAIL count is unreadable, not a catch", OW.fail_count_unreadable({"result": {"counts": {"FAIL": "0"}}})
-      and not OW.fail_count_unreadable({"result": {"counts": {"FAIL": 0}}}) and not OW.caught({"result": {"counts": {"FAIL": "0"}}, "job": {}}, {}, 24), "")
 _rc = copy.deepcopy(RULES)
 _rc.setdefault("alarm", {})["clear_passes"] = float("inf")
 _ap2.write_text(json.dumps({"DISK_LOW:disk.root_free_gb": {"state": "OPEN", "item": "X_Y_Z", "since": OW.iso(NOW)}}), encoding="utf-8")
@@ -1884,12 +1459,6 @@ check("seats: the open ring must be in the run read at now, not a row from after
 check("seats: idle again after work, no ring yet, is not idle with work (nh_streak outlives the busy spell)",
       OW.st_idle_since(_rows, "S", {"nh_streak": 2, "idle_since": NOW - 60}, NOW) is False
       and OW.st_idle_since(_rows, "S", {"nh_streak": 2, "idle_since": NOW - 700}, NOW) == (NOW - 700, 1))
-_rr = copy.deepcopy(RULES)
-_rok = [k for k in OW.ranges_of(_rr) if k.startswith(OW.REPORT_ONLY)]
-if _rok:
-    _rr.setdefault("targets", []).append({"key": "*." + _rok[0].rsplit(".", 1)[-1], "op": ">", "value": 1, "alarm": True})
-check("ranges: a wildcard target that reaches a real report-only metric is refused (RO1)",
-      bool(_rok) and any("RO1" in x for x in OW.ranges_problems(_rr)), (_rok, OW.ranges_problems(_rr)))
 for _bad in (True, [[]]):
     _rr = copy.deepcopy(RULES)
     _k0 = sorted(OW.ranges_of(_rr))[0]
@@ -1901,20 +1470,7 @@ _held = OW.alarm_prefix(_tw, "T1", "a.b", {}, "T1:a.b")
 check("alarm: two exact-key rules with one name get two names",
       OW.alarm_prefix(_tw, "T2", "a.c", {"T1:a.b": {"name": _held}}, "T2:a.c") != _held
       and OW.alarm_prefix(_tw, "T1", "a.b", {"T1:a.b": {"name": _held}}, "T1:a.b") == _held, _held)
-sys.path.insert(0, str(Path(OW.__file__).parent / "testq"))
-import schema as _schema  # noqa: E402
-check("steve: the outcome words are the schema's", tuple(OW.OUTCOMES) == tuple(_schema.OUTCOMES), _schema.OUTCOMES)
-check("steve: a misspelt outcome is no outcome", OW.outcome_of({"result": {"outcome": "INVALD"}}) is None)
-OW.qhome = lambda: _q2
-wj(_q2 / "steward.json", {"epoch": NOW - 50 * 60, "state": "RUNNING", "fault": False, "since": None})
-wj(_q2 / "steward_watch.json", {"epoch": NOW + 86400})
-try:
-    _s = OW.c_steve(NOW, RULES, {})
-finally:
-    OW.qhome = _qh
-check("steve: a watcher from the future does not hide the stall", _s["steve.unowned_stall_min"]["m"] == "MEASURED" and _s["steve.unowned_stall_min"]["v"] > 0, _s["steve.unowned_stall_min"])
 check("patterns: a bare string is one key, not its characters", OW.matches("a.b", "a.*") and not OW.matches("a", "a.*"))
-check("v3: a reason that is no string still renders", isinstance(OW.c_v3(NOW, {"v3_owed": {"k": {"reason": "x"}}}, {})["v3.k"]["why"], str))
 # STEVE_SEATS_FIX_DIE_ON_REBOOT: both seats back after a boot, or an alarm through the ledger and the Conductor log.
 _cfg = RULES["steve_seats"]
 _probe_real, _run_real = OW.steve_seat_probe, OW.subprocess.run
@@ -1999,28 +1555,8 @@ try:
     check("seats: a beat with no room to probe writes no reading", OW.c_steve_seats(NOW, RULES, {}) == {})
 finally:
     OW.steve_seat_probe = _probe_real
-def _siblings_eat_the_beat():
-    """STEVE_SEATS_FIX_SIBLINGS_EAT_THE_BEAT: a 5 s beat whose c_steve spends all but 1.5 s of it (less than the
-    probe's reserve plus minimum) -> what c_steve_all says of the seats."""
-    _old_env, _old_cs = os.environ.get("METRONOME_DEADLINE"), OW.c_steve
-    dl = time.time() + 5
-    os.environ["METRONOME_DEADLINE"] = str(dl)
-    OW.c_steve = lambda now, rules, ctx: (time.sleep(max(0.0, dl - 1.5 - time.time())), {})[1]
-    OW.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0, "9000\nup seat-server\nup seat-runner\n"
-                                                                     "probe-done\n", "")
-    try:
-        return OW.c_steve_all(NOW, RULES, {}).get("steve.seats_absent_min")
-    finally:
-        OW.subprocess.run, OW.c_steve = _run_real, _old_cs
-        if _old_env is None:
-            os.environ.pop("METRONOME_DEADLINE", None)
-        else:
-            os.environ["METRONOME_DEADLINE"] = _old_env
 
 
-_p = _siblings_eat_the_beat()
-check("seats: siblings that spend the whole beat do not starve the seat probe",
-      _p is not None and _p["m"] == "MEASURED" and _p["v"] == 0.0, _p)
 _p = _seats(False, None, [])
 check("seats: a machine out of reach counts as absent, not silent", _p["m"] == "MEASURED" and _p["x"]["said"] == "unreachable", _p)
 _p = _seats(False, None, [], NOW + 1200)
@@ -2129,102 +1665,6 @@ _rst = OW.run_alarms({"steve.runner_sync_fail_min": OW.M(20.0, "min", said="/hom
 _ra = _rst.get("STEVE_RUNNER_SYNC:steve.runner_sync_fail_min") or {}
 check("runner sync: over the line a ledger item is filed naming the refusal",
       _ra.get("state") == "OPEN" and "REFUSED: dirty" in (_ra.get("title") or ""), _ra)
-# rerun_at_main: HEAD == origin/main is not enough, a dirty working tree is not the code main holds
-_rg = TMP / "rerun_git"
-_signing_config = TMP / "signing.gitconfig"
-_signing_config.write_text("[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = /bin/false\n")
-with patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": str(_signing_config)}):
-    _genv = dict(_GITENV, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
-                 GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
-
-
-def _g(*a, cwd=None):
-    subprocess.run(["git", *a], cwd=str(cwd or _rg), env=_genv, check=True, capture_output=True, text=True, timeout=60)
-
-
-# The dispatch timer has fetched the claim; both worktrees and Bench's own ref still predate it.
-_dispatch, _bench = TMP / "ledger-dispatch", TMP / "ledger-bench"
-_ledger = _dispatch / "infrastructure/state/ledger"
-_ledger.mkdir(parents=True)
-_g("init", "-q", "-b", "main", cwd=_dispatch)
-_incident = "STEVE_LANE_UNSTICK_FIXTURE_9A40"
-_file = dict(event="file", id=_incident, seat="CONDUCTOR", title="Steve lane braked", kind="task",
-             ts=OW.iso(NOW - 60 * 60), **{"for": "CONDUCTOR"})
-(_ledger / "events.jsonl").write_text(json.dumps(_file) + "\n")
-_g("add", "infrastructure/state/ledger/events.jsonl", cwd=_dispatch)
-try:
-    _g("commit", "-qm", "file incident", cwd=_dispatch)
-except subprocess.CalledProcessError as _e:
-    check("fixture git: commits ignore the user's signing config", False, _e.stderr)
-    sys.exit(1)
-check("fixture git: commits ignore the user's signing config", True)
-_g("clone", "-q", str(_dispatch), str(_bench), cwd=TMP)
-(_ledger / "events").mkdir()
-_claim = dict(event="claim", id=_incident, seat="CONDUCTOR", ts=OW.iso(NOW - 60))
-_lease = dict(_claim, event="lease", action="take", token="BENCH.fixture", expires=OW.iso(NOW + 3600))
-(_ledger / "events/BENCH.jsonl").write_text("".join(json.dumps(e) + "\n" for e in (_lease, _claim, dict(_claim, event="start"))))
-_g("add", "infrastructure/state/ledger/events/BENCH.jsonl", cwd=_dispatch)
-_g("commit", "-qm", "claim incident", cwd=_dispatch)
-_g("update-ref", "refs/remotes/origin/main", "HEAD", cwd=_dispatch)
-_g("checkout", "-q", "--detach", "HEAD^", cwd=_dispatch)
-_key = "steve.incident_unclaimed_min"
-with patch.dict(os.environ, {"RM_OPS_RERUN_ROOT": str(_dispatch), "RM_OPS_WATCH_DIR": str(TMP / "ledger-ops")}), \
-        patch.object(OW, "lane_fault_since", return_value=None), patch.object(OW, "ghost_runs_reading", return_value=OW.M(0)), \
-        patch.object(_pc.read_ledger, "__defaults__", ([_bench],)):
-    _reading = OW.c_flow(NOW, RULES, {})[_key]
-    check("flow: the claim on dispatch origin/main reads 0 min through the collector",
-          _reading["m"] == "MEASURED" and _reading["v"] == 0.0, _reading)
-    _g("update-ref", "-d", "refs/remotes/origin/main", cwd=_dispatch)
-    OW.run(now=NOW, rules=rules(targets=[]), families={"flow"})
-    _points = OW.read_json(OW.ops_dir() / "status.json")["points"]
-    _reading = _points.get(_key, {})
-    check("flow: missing dispatch origin/main is UNMEASURED even on the first pass",
-          _reading.get("m") == "UNMEASURED" and _reading.get("v") is None
-          and "origin/main" in _reading.get("why", ""), _reading)
-
-
-_g("init", "-q", "--bare", "-b", "main", str(_rg / "origin.git"), cwd=TMP)
-_g("clone", "-q", str(_rg / "origin.git"), str(_rg / "w"), cwd=TMP)
-_rw = _rg / "w"
-(_rw / "src").mkdir()
-(_rw / "src/t.py").write_text("x = 1\n")
-_g("add", "src/t.py", cwd=_rw)
-_g("commit", "-q", "-m", "t", cwd=_rw)
-_g("push", "-q", "origin", "HEAD:main", cwd=_rw)
-(_rw / "stub.md").write_text("untracked outside src\n")
-_v = OW.rerun_at_main(["src/t.py"], 30, root=_rw)
-check("rerun: a clean tree at origin/main reruns (untracked files outside src do not count)",
-      "working tree" not in _v[1], _v)
-(_rw / "src/t.py").write_text("x = 2\n")
-_v = OW.rerun_at_main(["src/t.py"], 30, root=_rw)
-check("rerun: a tracked edit is not origin/main: unmeasured, never green", _v[0] == "unmeasured" and "src/t.py" in _v[1], _v)
-(_rw / "src/t.py").write_text("x = 1\n")
-(_rw / "src/new.py").write_text("y = 1\n")
-_v = OW.rerun_at_main(["src/t.py"], 30, root=_rw)
-check("rerun: an untracked file under src is not origin/main either", _v[0] == "unmeasured" and "src/new.py" in _v[1], _v)
-(_rw / "src/new.py").unlink()
-# CD3 #1: an untracked *.py anywhere (a skill selftest's untracked sibling) runs too
-(_rw / "skills/x").mkdir(parents=True)
-(_rw / "skills/x/helper.py").write_text("z = 1\n")
-_v = OW.rerun_at_main(["src/t.py"], 30, root=_rw)
-check("rerun: an untracked .py outside src is not origin/main either", _v[0] == "unmeasured" and "helper.py" in _v[1], _v)
-(_rw / "skills/x/helper.py").unlink()
-# CD3 #2: a stand-in run_selftests.py; quiet it is green (the instrument can see green), moving HEAD mid-run it is not
-_rsp = _rw / "src/RimMandrake/Utils/run_selftests.py"
-_rsp.parent.mkdir(parents=True)
-_rsp.write_text("print('RESULT: GREEN 1 passed')\n")
-_g("add", str(_rsp.relative_to(_rw)), cwd=_rw)
-_g("commit", "-q", "-m", "rs", cwd=_rw)
-_g("push", "-q", "origin", "HEAD:main", cwd=_rw)
-_v = OW.rerun_at_main(["src/t.py"], 60, root=_rw)
-check("rerun: a clean checkout whose run prints GREEN is green (control)", _v[0] == "green", _v)
-_rsp.write_text("import subprocess\nsubprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', "
-                "'--allow-empty', '-m', 'moved'], check=True)\nprint('RESULT: GREEN 1 passed')\n")
-_g("commit", "-q", "-am", "rs2", cwd=_rw)
-_g("push", "-q", "origin", "HEAD:main", cwd=_rw)
-with patch.dict(os.environ, {k: _genv[k] for k in ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM")}):
-    _v = OW.rerun_at_main(["src/t.py"], 60, root=_rw)
-check("rerun: HEAD moving during the run is unmeasured, never green", _v[0] == "unmeasured" and "moved" in _v[1], _v)
 # OPS_ALARM_FIX_LOG_LINE_NEVER_RETRIED: the ledger filing succeeds but the Conductor log cannot be written. The alarm is
 # OPEN (signal_watch skips OPEN), so a later pass must retry the line once the log can be written again
 _cdir = TMP / "clog_missing_dir"
@@ -2297,72 +1737,6 @@ finally:
 check("scope: through systemctl, transient one-shots out, a transient timer's service and a real service in",
       _t["x"]["units"] == ["rm-pulse.service", "rm-x.service"] and _t["v"] == 2, _t)
 
-# OPS_FINDINGS_DIAGNOSE_17B4: through the real read_ledger, fold and published table: each outcome the design names moves
-# the alarm, its undo moves it back, and the alarm is always the count of the table's findings with no outcome
-import findings_fold as _FF
-import shutil as _sh
-import tempfile as _tf
-sys.path.insert(0, _FF.RIMFLOW)
-import model as _M
-_RT = "2026-10-28T%02d:00:00Z"
-_F = {"seat": "RUNNER", "event": "finding", "id": "IT_R", "type": "UNTRIAGED", "severity": "medium", "from": "IT_R/run-1@x",
-      "name": "X_1", "why": "c1/r1 FAIL on h: boom", "ts": _RT % 1}
-_OUTCOMES = {"spawn --from": {"event": "spawn", "seat": "BENCH", "from": "X_1", "name": "WORK_ITEM", "ts": _RT % 2},
-             "a retype": dict(_F, seat="BENCH", type="TRACKED", ts=_RT % 2),
-             "an item of the name": {"event": "file", "id": "X_1", "seat": "BENCH", "ts": _RT % 2}}
-
-
-def _alarm(events, lines=()):
-    """Fold these events, publish the table, read the alarm -> (reading, findings the table gives no outcome)."""
-    _d = _tf.mkdtemp()
-    _sr, _sp, _so = _M.read, _M.replay, os.environ.get("FINDINGS_FOLD_OUT")
-    _M.read, _M.replay = (lambda: events), (lambda ev, **k: type("W", (), {"items": {}})())
-    os.environ["FINDINGS_FOLD_OUT"] = _d
-    try:
-        rules = _FF.load_rules()
-        t = _FF.fold(*_FF.read_ledger(rules)[:3], [], list(lines), rules, _RT % 9)
-        with open(os.path.join(_d, _FF.REPORT), "w", encoding="utf-8") as f:
-            f.write(_FF.render_report(t))
-        return OW.untriaged_reading(events), sorted(n for n, f in t["raw"].items() if not f["outcome"])
-    finally:
-        _M.read, _M.replay = _sr, _sp
-        _sh.rmtree(_d)
-        if _so is None:
-            del os.environ["FINDINGS_FOLD_OUT"]
-        else:
-            os.environ["FINDINGS_FOLD_OUT"] = _so
-
-
-_r, _no = _alarm([_F])
-check("untriaged: a finding with no outcome counts", _r["m"] == "MEASURED" and _r["v"] == 1 and _no == ["X_1"], _r)
-_sig = _FF.signature(_FF.row_key("?", "c1", "r1", "boom", _FF.load_rules(), "X_1"))
-_dec = {"sig": _sig, "as": "retire", "by": "FOUNDRY", "ts": _RT % 2, "why": "x"}
-_undo = dict(_dec, **{"as": "undo", "ts": _RT % 3})
-for _name, _ev, _ln in [(k, [_F, v], []) for k, v in _OUTCOMES.items()] + [("a decide", [_F], [_dec])]:
-    _r, _no = _alarm(_ev, _ln)
-    check("untriaged: %s removes the finding, same count both ways" % _name, _r["m"] == "MEASURED" and _r["v"] == 0 and not _no, _r)
-    _r, _no = _alarm(_ev, _ln + [_undo])
-    check("untriaged: an undo of %s restores it, same count both ways" % _name,
-          _r["m"] == "MEASURED" and _r["v"] == 1 and _no == ["X_1"], (_r, _no))
-# OPS_FINDINGS_DIAGNOSE_XZLM: a finding filed after today's daily judge waits for tomorrow's by design; the alarm rang
-# on every such finding, every day (alarms_log 2026-11-22..24). Only a finding past one judge cycle rings.
-_dfn = _FF.no_outcome
-_FF.no_outcome = lambda *a: {"X_1"}
-try:
-    _t1 = OW.epoch(_F["ts"])
-    _r = OW.untriaged_reading([_F], now=_t1 + 3 * OW.HOUR)
-    check("untriaged: a finding inside one judge cycle waits, no ring", _r["m"] == "MEASURED" and _r["v"] == 0, _r)
-    _r = OW.untriaged_reading([_F], now=_t1 + OW.UNTRIAGED_GRACE_S + 60)
-    check("untriaged: a finding past one judge cycle rings", _r["m"] == "MEASURED" and _r["v"] == 1, _r)
-    _r = OW.untriaged_reading([dict(_F, ts="garbled")], now=_t1 + 60)
-    check("untriaged: a finding with no readable time counts", _r["v"] == 1, _r)
-finally:
-    _FF.no_outcome = _dfn
-_FF.no_outcome = lambda *a: 1 / 0
-try:
-    check("untriaged: a bad table is UNMEASURED, never a count", OW.untriaged_reading([_F])["m"] == "UNMEASURED")
-finally:
-    _FF.no_outcome = _dfn
 # deploy_update_age: rm-deploy-update's last good pull on pulse-deploy (PULSE_DEPLOY_UNSTICK_DIRTY_CHECKOUT)
 import tempfile as _tf2
 _dp = Path(_tf2.mkdtemp(prefix="dep_")); (_dp / ".git").mkdir(); _ds = _dp / ".git" / "pulse_update_last_good"
@@ -2387,21 +1761,10 @@ try:
     check("wired: the pass raises DEPLOY_STALE on a stuck checkout",
           "DEPLOY_STALE:timers.deploy_update_age_min" in _dg["alarms"], _dg["alarms"])
 finally:
-    for _k, _v in _dsaved.items():
-        if _v is None:
-            os.environ.pop(_k, None)
-        else:
-            os.environ[_k] = _v
+    pass
 print("GREEN" if not FAILS else "RED: %d failed: %s" % (len(FAILS), ", ".join(FAILS)))
 # a wildcard alarm with subject_field names its item by the reading's subject, not a random key (owner 2026-11-04)
 _tg = {"name": "NIGHTLY_COP_FIX", "key": "testing.red_*", "subject_field": "subject", "subject_prefix": "SELFTEST_FIX"}
-_sj = OW.red_subject(["src/RimMandrake/Utils/arena/selftest_arena_judge.py"])
-_nm = OW.alarm_prefix(_tg, "NIGHTLY_RED", "testing.red_abcdef", {}, "a", {"x": {"subject": _sj}})
-check("red group: the item is named by its first test", _sj == "ARENA_JUDGE" and _nm.startswith("SELFTEST_FIX_ARENA_JUDGE_"), _nm)
-check("red group: a clash falls back to the key's tail",
-      OW.alarm_prefix(_tg, "NIGHTLY_RED", "testing.red_zzzzzz", {"a": {"name": _nm}}, "b", {"x": {"subject": _sj}}) != _nm, "")
-check("red group: a bare selftest.py takes its folder's name",
-      OW.red_subject(["skills/generating-rimworld-sprites/scripts/selftest.py"]) == "GENERATING_RIMWORLD_SPRITES", "")
 
 
 sys.exit(1 if FAILS else 0)

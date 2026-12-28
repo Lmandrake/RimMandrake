@@ -222,9 +222,8 @@ def t_the_load_series_reaches_the_digest():
 def t_the_line_is_the_lanes_own():
     check("line: per core times cores", ML.line_of(14, {"machine_load_per_core": 1})[0] == 14.0
           and ML.line_of(18, {"machine_load_per_core": 2})[0] == 36.0)
-    check("line: the shipped key is the lane gate's key (list_dispatch.machine_load reads machine_load_per_core)",
-          "machine_load_per_core" in (HERE.parent / "rimflow" / "list_dispatch.py").read_text(encoding="utf-8")
-          and ML.line_of(14)[0] == LAUNCH_PER * 14, ML.line_of(14))
+    check("line: the shipped line is the launch line per core times the cores", ML.line_of(14)[0] == LAUNCH_PER * 14,
+          ML.line_of(14))
     for bad in ({}, {"machine_load_per_core": 0}, {"machine_load_per_core": "two"}):
         ln, _p, why = ML.line_of(14, bad)
         check("line: %r is no line, with its cause" % (bad,), ln is None and why, why)

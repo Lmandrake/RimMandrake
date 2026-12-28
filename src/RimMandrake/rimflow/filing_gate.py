@@ -12,8 +12,7 @@ three ways: it files again with `--not-now "<class>: <evidence>"` (filed), it do
 `.claude/hooks/filing_refusal_before_stop.py` and the run-end text of `detached_helper.finish` name each refusal that
 is not resolved.
 
-The program checks the stated evidence for a work handoff. The set-down judge reads the filing run's transcript
-and binds only when its brief is calibrated. A refusal states the requirement the filing tried to meet.
+The program checks the stated evidence for a work handoff. A refusal states the requirement the filing tried to meet.
 """
 import collections
 import datetime
@@ -116,7 +115,7 @@ _ATTEMPT = re.compile(r"\b(?:tried|tested|ran|checked|replayed|investigated|prob
 
 def words_check(cls, evidence):
     """-> None when the words pass the program, or (why, missing) of the refusal. The checks that a program can decide
-    from the words alone; the judge reads the rest."""
+    from the words alone."""
     if _WORKAROUND.search(evidence):
         return ("the set-down says that the run worked around the fault. A hand workaround with no permanent fix is not "
                 "allowed: make the permanent fix in this run, test first."), ""
@@ -318,25 +317,6 @@ def read_refusals(unit, state_dir):
     return list(open_.values()), ""
 
 
-def refusals_of(unit, state_dir, iid):
-    """-> every refusal row of `iid` in this unit's record, oldest first ([] when the unit has no record): what each
-    earlier refusal asked for, which the set-down judge reads. Raises OSError when the record cannot be read (could not
-    look is never an empty record)."""
-    out = []
-    if not os.path.exists(refusals_path(unit, state_dir)):
-        return out
-    with open(refusals_path(unit, state_dir), encoding="utf-8") as f:
-        for line in f:
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            if (isinstance(row, dict) and row.get("id") == iid and not row.get("resolved")
-                    and row.get("door", "file") in FILING_DOORS):
-                out.append(row)
-    return out
-
-
 def unresolved(unit, state_dir):
     """-> the refusals not resolved, or None when the record cannot be read."""
     return read_refusals(unit, state_dir)[0]
@@ -373,12 +353,10 @@ def judge_did(sha, look):
 
 
 def at_door(door, iid, title, kind, unit, owner, program, not_now, did_it, not_worth_it, state_dir, facts_fn, look_sha,
-            now=None, judge_fn=None, binds=None):
+            now=None):
     """The one gate of both doors (door "file" or "spawn"). -> Door(go, rc, text, record, err).
     go: write the event (record: its `not_now` field, or None). Not go: print text, exit rc (0 when the run resolved the
-    ticket in another way: nothing is filed). err: a line for stderr (a record that could not be written).
-    judge_fn(setdown, earlier) -> the set-down judge's verdict (set_down_judge.door_judge), asked only of a set-down
-    that the program passed; binds() -> True when the judge's calibration row reads CALIBRATED."""
+    ticket in another way: nothing is filed). err: a line for stderr (a record that could not be written)."""
     unit = (unit or "").strip()
     ways = [f for f, v in (("--not-now", not_now), ("--did-it", did_it), ("--not-worth-it", not_worth_it))
             if v is not None]
@@ -413,56 +391,7 @@ def at_door(door, iid, title, kind, unit, owner, program, not_now, did_it, not_w
                     HOW_TO_RESOLVE + ".", None, _err(err))
     note = ("filing_gate: note: could not read the mod of run %s (%s), so other-mod was not checked against it"
             % (unit, own_why or "not read")) if (d.record or {}).get("own_mod") else ""
-    if judge_fn is not None and d.record and d.record.get("class"):
-        sd = {"door": door, "id": iid, "title": title or "", "kind": kind or "task", "class": d.record["class"],
-              "evidence": d.record["evidence"]}
-        stop = _judged(sd, unit, state_dir, judge_fn, binds, d.record, now)
-        if stop:
-            err = record_refusal(unit, state_dir, iid, title, kind, stop.splitlines()[0][len("REFUSED: "):], door=door,
-                                 now=now)
-            return Door(False, 6, stop + "\nThe refusal is recorded; this run must resolve it before it ends: " +
-                        HOW_TO_RESOLVE + ".", None, _err(err))
     return Door(True, 0, "", d.record, note)
-
-
-def judge_log_path(unit, state_dir):
-    return os.path.join(state_dir, "set_down_judge", re.sub(r"[^A-Za-z0-9_.@-]", "_", unit or "nounit") + ".jsonl")
-
-
-def _judged(sd, unit, state_dir, judge_fn, binds, record, now=None):
-    """Ask the judge; put its verdict on the record (`judge`) and in the judge log. -> the refusal text when a binding
-    judge refused, else None. A judge that raises is a judge that could not answer: the set-down passes."""
-    try:
-        earlier = refusals_of(unit, state_dir, sd["id"])
-    except OSError as e:
-        earlier = [{"at": "?", "why": "could not look: the record of earlier refusals of this run cannot be read (%s)" % e}]
-    try:
-        res = judge_fn(sd, earlier)
-        v = dict(res) if isinstance(res, dict) else {"verdict": "could not judge",
-                                                      "why": "the judge returned no verdict (%r)" % (res,)}
-    except Exception as e:  # noqa: BLE001 - a dead judge never stops filing (page, a-judge-that-cannot-answer...)
-        v = {"verdict": "could not judge", "why": "%s: %s" % (type(e).__name__, fulltext.fit(str(e), 300))}
-    if v.get("verdict") not in ("PASS", "REFUSED"):
-        v["verdict"] = "could not judge"
-        v.setdefault("why", "no verdict")
-    try:
-        bind = bool(binds()) if binds else False
-    except Exception:  # noqa: BLE001 - a calibration that cannot be read binds nothing
-        bind = False
-    v["binds"] = bind
-    record["judge"] = {k: v[k] for k in ("verdict", "binds", "requirement", "missing", "next_act", "why") if k in v}
-    path = judge_log_path(unit, state_dir)
-    try:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(dict(v, at=_now(now), unit=unit, id=sd["id"], door=sd["door"], cls=sd["class"],
-                                    evidence=sd["evidence"]), sort_keys=True) + "\n")
-    except OSError:
-        pass        # the log is a record of the shadow; the verdict on the event stands
-    if bind and v["verdict"] == "REFUSED":
-        return refusal("the set-down judge: %s" % v.get("missing", ""), sd["class"],
-                       "%s Next: %s" % (v.get("missing", ""), v.get("next_act", "")))
-    return None
 
 
 def _err(why):

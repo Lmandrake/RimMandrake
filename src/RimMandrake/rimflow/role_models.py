@@ -52,7 +52,7 @@ APPLIES = {
 }
 
 # A judge whose calibration was measured on one model: a new model leaves its calibration unmeasured for that model.
-_GATE = "the calibration gate (judge_calibration_watch.py) over %s"
+_GATE = "the calibration record of %s"
 
 
 def _role(kind, provider, reads, aliases=(), tiers=False, effort=True, calibration=None, models_ok=None, models_why=None):
@@ -60,14 +60,8 @@ def _role(kind, provider, reads, aliases=(), tiers=False, effort=True, calibrati
             "effort": effort, "calibration": calibration, "models_ok": models_ok, "models_why": models_why}
 
 
-# The roles whose runs are stopped by a cap priced for Opus 5.5 (list_dispatch.json <tier>_cap_usd, maturation_dispatch.json
-# cap_tokens): only Opus and Sonnet carry one.
-_CAPPED = ("opus", "sonnet")
-_CAPPED_WHY = ("its runs stop at a cap that exists only for Opus and Sonnet (ticket_lane.opus_cap_usd, sonnet_cap_usd) "
-               "and is priced for Opus 5.5 (mod_model.CAPS_PRICED_FOR): a Fable run would find no cap and be refused, or "
-               "stop at half the work; pin one mod to Fable with `./pipe model <Mod> fable`, which scales its caps")
 _JUDGES = ("opus", "fable")
-_JUDGES_WHY = ("a judging role runs on Opus or Fable: Agent_Policy forbids a cheaper tier for a judge (maturation.JUDGE_MODELS); "
+_JUDGES_WHY = ("a judging role runs on Opus or Fable: Agent_Policy forbids a cheaper tier for a judge; "
                "a cheaper judge passes what it cannot see")
 _MODES_WHY = "a mode run below Sonnet breaks the floor of Agent_Policy (Haiku banned 2026-10-31); role_launch.MODELS_OK"
 
@@ -87,30 +81,9 @@ ROLES = {
                               effort=False, models_ok=("opus", "sonnet"), models_why=_MODES_WHY),
     "operations-revisit": _role("scheduled", "claude", "Operations' revisit runs (model_by_mode.revisit)", tiers=True,
                                 effort=False, models_ok=("opus", "sonnet"), models_why=_MODES_WHY),
-    "designer": _role("scheduled", "claude", "dispatcher_schedule.json role Designer (dispatcher.load_schedule)",
-                      ("role:designer",), tiers=True),
-    "builder": _role("launched", "claude", "a Stage 3 mod build (maturation_dispatch.json model), a Workshop ticket "
-                     "that needs a judgement (list_dispatch), a work bundle, a fast add", ("mod-builder",), tiers=True, models_ok=_CAPPED, models_why=_CAPPED_WHY),
-    "fixer": _role("launched", "claude", "a Workshop ticket whose check runs a selftest (list_dispatch.pick_model)",
-                   tiers=True, models_ok=_CAPPED, models_why=_CAPPED_WHY),
-    "mod-steward": _role("launched", "claude", "a mod's steward, route-back and offline fix runs "
-                         "(maturation_dispatch steward_model)", ("steward",), tiers=True, models_ok=_CAPPED, models_why=_CAPPED_WHY),
-    "in-game-driver": _role("launched", "claude", "a mod's in-game visit driver (maturation_dispatch ingame_model)",
-                            ("driver",), tiers=True, models_ok=_CAPPED, models_why=_CAPPED_WHY),
-    "judge": _role("launched", "claude", "the blind judge and the judge beside the game (mod_model.judge_model, "
-                   "judge_beside.py look)", tiers=True, calibration=_GATE % "look_judge_calibration.py",
-                   models_ok=_JUDGES, models_why=_JUDGES_WHY),
     "scene-look-judge": _role("launched", "claude", "the north-star frame judge (northstar_driver/judge_cli.py)",
                               calibration=_GATE % "scene_look_calibration.py", models_ok=_JUDGES,
                               models_why=_JUDGES_WHY),
-    "coverage-judge": _role("launched", "claude", "coverage_judge.py",
-                            calibration=_GATE % "coverage_calibration.py", models_ok=_JUDGES,
-                            models_why=_JUDGES_WHY),
-    "set-down-judge": _role("launched", "claude", "set_down_judge.py (RM_SET_DOWN_JUDGE_MODEL still overrides one call)",
-                            calibration="refusal_contract.status, row set_down_judge of the judge calibration registry",
-                            models_ok=_JUDGES, models_why=_JUDGES_WHY),
-    "tweak-reader": _role("launched", "claude", "tweak.py's Claude reader"),
-    "codex-lander": _role("launched", "claude", "codex_lane.py's lander of a Codex job", tiers=True, models_ok=_CAPPED, models_why=_CAPPED_WHY),
     "guiding-prose-reader": _role("launched", "claude", "guiding_prose.py's reader",
                                   calibration="refusal_contract.status, row guiding_prose_reader"),
     "fresh-reader-claude": _role("launched", "claude", "fresh_read_claude.py (the Claude fresh reader of a fix, asked after "
@@ -118,9 +91,8 @@ ROLES = {
     "codex-art": _role("launched", "codex", "codex_art_model.py (every Codex art job: a picture call, a whole art job, "
                        "the art daemon's image call)", effort=False),
     "fresh-reader": _role("launched", "codex", "fresh_read_beside.py (the fresh reader of a fix)", effort=False),
-    "gemini-lane": _role("launched", "gemini", "gemini_lane.py's default model (whole jobs, tweak's Gemini reader)",
+    "gemini-lane": _role("launched", "gemini", "gemini_lane.py's default model (whole jobs)",
                          effort=False),
-    "outside-reviewer": _role("launched", "gemini", "outside_reviewer_keeper.py", effort=False),
     "art-image": _role("launched", "gemini-image", "artpiped.py's image call", effort=False),
     "rm-bridge": _role("agent", "claude", ".claude/agents/rm-bridge.md"),
     "rm-builder": _role("agent", "claude", ".claude/agents/rm-builder.md"),
@@ -213,7 +185,7 @@ def effort_for(role, model_name=None, p=None):
 def effort_override(role, model_name, p=None):
     """-> the role's stored effort when a launch of `role` on `model_name` must state it because it differs from the
     effort table's level for that model, else None (the launch states the table's level, as it did before the store).
-    For launchers whose rows carry an effort only when something chose one (list_dispatch's climb routes)."""
+    For launchers whose rows carry an effort only when something chose one."""
     lvl = effort_for(role, model_name, p)
     return lvl if lvl and lvl != EF.level(model_name) else None
 
@@ -227,12 +199,10 @@ def effort_args(role, model_name=None, p=None, hard=False):
 
 # ---------------------------------------------------------------- the Dispatcher's schedule
 
-# dispatcher_schedule.json role name -> (its role, {mode: the mode's role}). DesignerCodex is none: its codex runner
-# launches on codex_model, CODEX_MODEL or Codex's config (role_launch.py, the record's model_id), never on `model`.
+# dispatcher_schedule.json role name -> (its role, {mode: the mode's role}).
 SCHEDULE_ROLES = {
     "Conductor": ("conductor-check", {}),
     "Operations": ("operations", {"alarm": "operations-alarm", "revisit": "operations-revisit"}),
-    "Designer": ("designer", {}),
 }
 
 
@@ -262,36 +232,6 @@ def overlay_schedule(sch, p=None):
         if modes:
             row["model_by_mode"] = {mode: got[r]["model"] for mode, r in modes.items()}
     return out
-
-
-# ---------------------------------------------------------------- the mod pipeline's settings
-
-# maturation_dispatch's settings keys that name a role's model (their JSON keys are gone; the loaders fill them here).
-MOD_PIPELINE_KEYS = {"model": "builder", "ingame_model": "in-game-driver", "steward_model": "mod-steward",
-                     "_judge_model": "judge"}
-
-
-def overlay_mod_pipeline(cfg, p=None):
-    """Return cfg with the pipeline's role models and efforts from one store snapshot."""
-    names_by_role = {role: setting_names(role) for role in MOD_PIPELINE_KEYS.values()}
-    names = [name for pair in names_by_role.values() for name in pair]
-    try:
-        vals = CS.read_snapshot(names, p=p)
-    except (CS.SettingMissing, C.Unreadable) as exc:
-        raise RoleUnreadable("the mod pipeline's role models and efforts: cannot read %s from %s: %s"
-                             % (", ".join(names), _where(p), exc)) from exc
-    out = dict(cfg)
-    for key, role in MOD_PIPELINE_KEYS.items():
-        model_name, effort_name = names_by_role[role]
-        out[key] = vals[model_name]
-        out[key.removesuffix("model") + "effort"] = vals[effort_name]
-    return out
-
-
-def cfg_model(cfg, key):
-    """-> the model `cfg` (maturation_dispatch's settings) names under `key`, else its role's model from the store now
-    (a partial settings dict, as a test passes, carries none)."""
-    return cfg.get(key) or model(MOD_PIPELINE_KEYS[key])
 
 
 # ---------------------------------------------------------------- the guards of a value
@@ -530,17 +470,12 @@ def agents(write=False, root=None, p=None):
 _MODEL_LIT = re.compile(r"^(opus|sonnet|fable|claude-[a-z0-9.-]+|gemini-[a-z0-9.-]+|gpt-[a-z0-9.-]+)$")
 # The JSON keys that held a role's model before the migration; each must stay gone.
 GONE_JSON = (
-    ("src/RimMandrake/rimflow/maturation_dispatch.json", ("model",)),
-    ("src/RimMandrake/rimflow/maturation_dispatch.json", ("ingame_model",)),
-    ("src/RimMandrake/rimflow/maturation_dispatch.json", ("steward_model",)),
     ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("roles", "Conductor", "model")),
     ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("roles", "Operations", "model")),
     ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("roles", "Operations", "model_by_mode")),
-    ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("roles", "Designer", "model")),
 )
-# The `--model` defaults of the launchers that read a role; each takes its default from the store.
-ROLE_CLI = ("src/RimMandrake/rimflow/judge_beside.py", "src/RimMandrake/Utils/northstar_driver/judge_cli.py",
-            "src/RimMandrake/rimflow/fast_add.py", "src/RimMandrake/rimflow/maturation.py")
+# The folders of the launchers that read a role: a `--model` default there comes from the store.
+CLI_DIRS = ("src/RimMandrake/rimflow/", "src/RimMandrake/Utils/northstar_driver/")
 # Files that may name a model as a literal at module level, each with its reason: the migration seed, and catalogues.
 SEED_FILES = {
     "src/RimMandrake/rimflow/control_settings.py": "ROLE_SEEDS and the seat seeds: the migration seed, the one copy",
@@ -588,7 +523,7 @@ def copies(root=None, json_too=True):
                 text = f.read()
         except FileNotFoundError:
             continue
-        if "model" not in text.lower() and rel not in ROLE_CLI and '"codex"' not in text:
+        if "model" not in text.lower() and '"codex"' not in text:
             continue
         try:
             tree = ast.parse(text, filename=rel)
@@ -613,7 +548,7 @@ def copies(root=None, json_too=True):
                         if isinstance(target, ast.Name) and "model" in target.id.lower():
                             out.append("%s:%d: %s = %r is a second copy of a role's model; read role_models.model(<role>)"
                                        % (rel, node.lineno, target.id, val.value))
-        if rel in ROLE_CLI:
+        if rel.startswith(CLI_DIRS):
             for node in ast.walk(tree):
                 if (isinstance(node, ast.Call) and getattr(node.func, "attr", "") == "add_argument" and node.args
                         and isinstance(node.args[0], ast.Constant) and node.args[0].value == "--model"):

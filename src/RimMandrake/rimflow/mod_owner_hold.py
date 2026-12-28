@@ -1,19 +1,13 @@
 #!/usr/bin/env python3
-"""The owner's hold on mods in the Maturation Pipeline (item RIMMANDRAKE_HOLD_SIX_BIOME_MODS_ONLY_PYRELANDS_STAYS).
+"""The owner's hold on mods (item RIMMANDRAKE_HOLD_SIX_BIOME_MODS_ONLY_PYRELANDS_STAYS).
 
 The owner, 2026-11-16 ~5:20 PM PST: "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are
 poorly defined builds right now and the system choked at their lack of precision I think."
 
-One list of held mods, kept in the control store (below). A mod on it:
-  - the Dispatch tick (maturation_dispatch._tick) launches nothing on it: no builder, judge, live driver, steward, fixer
-    or holder; its row reads decision owner_hold, klass held, status HELD BY OWNER with his words, date and the lift
-    command, and it counts toward no idle, paused or stalled list;
-  - the Designer and DesignerCodex chain (role_launch.chain_sweep, chain_ask) asks no run for it, and a run-now already
-    pending on it is refused at launch (said once, no alarm);
-  - ops_watch's queues.designer stall reader skips it.
+One list of held mods, kept in the control store (below). `./pipe show` and the Conductor's reports name a held mod.
 Design text written by a helper on a held mod is allowed (owner, by card 2026-11-19: "Design text is allowed, and we WILL
 return to the mods... they're not going to be deprecated, don't worry."); builds, tests and live runs stay held and the
-held mods are not deprecated. This file governs what the pipeline launches, nothing else.
+held mods are not deprecated.
 A run already live on a held mod is allowed to finish: nothing here stops, kills or reaps anything, and its spend and
 ledger rows are still recorded by the tick. Names match by the last path part, so design/concepts/Cauldron,
 RimMandrake/Cauldron and Cauldron are one mod. An unreadable or malformed file raises Unreadable: a reader launches
@@ -39,10 +33,6 @@ stands.
       (per_ruling that item, never his words); the mirror's `lifted` row says lifted_by CONDUCTOR. A lifted mod still
       does not run while its readiness list is not READY (owner 2026-11-19, No mod runs forward on a broken pipeline).
   mod_owner_hold.py mirror          rewrite the file from the store (after an alarm; pipe doctor shows drift)
-  mod_owner_hold.py allow-design <Mod> --said "<his words>"   the hold stays on builds; his words on the row allow a
-      design-only pass (designer_cleanse.py run refuses a held mod without them; item
-      RIMMANDRAKE_UPGRADE_DESIGNER_CLEANSE_SIXTY_FOUR_BARS_LOCKED). Nothing else reads the field: no build, chain or
-      Dispatch launch changes.
 Selftest: selftest_mod_owner_hold.py.
 """
 import argparse
@@ -211,9 +201,8 @@ def status(h):
         return "CONTROL UNREADABLE: %s: nothing launches on %s until it can be read (pipe doctor)" % (h.get("said"),
                                                                                                    h["mod"])
     if h.get("control"):
-        return "OFF by pipe (act %s at %s%s): %s (on: pipe on %s --why \"...\")" % (
-            h.get("act"), h.get("at_pacific"), "; its Designer runs, design text only" if h.get("design_ok") else "",
-            h.get("said"), h["mod"])
+        return "OFF by pipe (act %s at %s): %s (on: pipe on %s --why \"...\")" % (
+            h.get("act"), h.get("at_pacific"), h.get("said"), h["mod"])
     return "HELD BY OWNER %s: \"%s\" (lift: %s)" % (h["date"], h["said"], LIFT % h["mod"])
 
 
@@ -249,7 +238,6 @@ def lift(mod, said=None, path=None, per_ruling=None, why=None):
             raise KeyError("%s is not held" % mod)
         if env_file:
             _mirror_or_alarm(env_file, "lift %s" % key(mod))
-        C.page_now()
         return f or gone
 
     def change(doc):
@@ -281,7 +269,6 @@ def hold(mod, said, date=None):
     C.hold_owner(key(mod), said, date=date)
     if env_file:
         _mirror_or_alarm(env_file, "hold %s" % key(mod))
-    C.page_now()
     return C.mod_holds()[key(mod)]
 
 
@@ -408,34 +395,6 @@ def design_allowed(h):
     return d if isinstance(d, dict) and isinstance(d.get("said"), str) and d["said"].strip() else None
 
 
-def allow_design(mod, said, path=None, date=None):
-    """Write his words allowing a design-only pass on the held `mod` onto its hold row. -> the row. Raises KeyError when
-    it is not held, ValueError on empty words. The hold itself stays: every build reader is unchanged."""
-    import datetime
-    if not (isinstance(said, str) and said.strip()):
-        raise ValueError("allow-design needs his words")
-    if date is not None and not (isinstance(date, str) and date.strip()):
-        raise ValueError("allow-design's date must be a non-blank date string")
-    env_file = _explicit_file()
-    if path is None:
-        import control as C
-        if env_file:
-            C.import_owner(load_file(env_file))
-        C.allow_design_owner(key(mod), said, date or datetime.date.today().isoformat())
-        if env_file:
-            _mirror_or_alarm(env_file, "allow-design %s" % key(mod))
-            return [h for h in load_file(env_file).values() if key(h["mod"]) == key(mod)][0]
-        return C.mod_holds()[key(mod)]
-
-    def change(doc):
-        rows = [h for h in doc["holds"] if key(h.get("mod")) == key(mod)]
-        if not rows:
-            raise KeyError("%s is not held" % mod)
-        rows[0]["design_allowed"] = {"said": said.strip(), "date": date or datetime.date.today().isoformat()}
-        return rows[0]
-    return _rewrite(path, change)
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -445,10 +404,6 @@ def main(argv=None):
     lp.add_argument("--said", default=None, help="his words lifting it")
     lp.add_argument("--per-ruling", default=None, help="the Conductor's lift: %s" % CONDUCTOR_LIFT)
     lp.add_argument("--why", default=None, help="the Conductor's reason (with --per-ruling)")
-    ap_ = sub.add_parser("allow-design")
-    ap_.add_argument("mod")
-    ap_.add_argument("--said", required=True, help="his words allowing a design-only pass")
-    ap_.add_argument("--date", default=None, help="the day he said it (default today)")
     hp = sub.add_parser("hold")
     hp.add_argument("mod")
     hp.add_argument("--said", required=True, help="his words holding it")
@@ -497,18 +452,6 @@ def _run(o):
         for m, h in sorted(hs.items()):
             d = design_allowed(h)
             print("%-18s %s%s" % (m, status(h), "; design pass allowed %s: \"%s\"" % (d["date"], d["said"]) if d else ""))
-        return 0
-    if o.cmd == "allow-design":
-        try:
-            allow_design(o.mod, o.said, date=o.date)
-        except (KeyError, ValueError, C.Refused) as e:
-            print(str(e), file=sys.stderr)
-            return 1
-        if not explicit:
-            print("design pass allowed on held %s in control store (binds at once)" % key(o.mod))
-        else:
-            print("design pass allowed on held %s; publish it: ./publish -m \"owner hold: allow design %s\" "
-                  "src/RimMandrake/rimflow/mod_owner_hold.json" % (key(o.mod), key(o.mod)))
         return 0
     try:
         lift(o.mod, o.said, per_ruling=o.per_ruling, why=o.why)

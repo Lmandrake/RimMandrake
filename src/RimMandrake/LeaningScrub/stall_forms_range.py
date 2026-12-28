@@ -245,7 +245,7 @@ def read(session,staged):
         except (P.Unmeasured,ValueError,KeyError,TypeError) as error:
             if producer is not None:producer.restore_settings()
             result=dict(kind=kind,scene=P.CHECK.SCENES[kind],outcome='UNMEASURED',why=str(error),observations=[],raw=[],
-                missing=[dict(why=str(error))],commands=P.judge_commands(kind,m.get('published_sha'),m.get('game')))
+                missing=[dict(why=str(error))])
         finally:
             if kind in ('stall_predation','ix_conceal_hunt'):
                 port.reload(baseline)

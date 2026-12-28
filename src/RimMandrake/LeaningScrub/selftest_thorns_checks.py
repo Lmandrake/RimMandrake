@@ -225,7 +225,7 @@ class Instruments(unittest.TestCase):
             judge=types.SimpleNamespace(valid_seal=lambda r:r.get('seal_ok',True),
                 picture_look_valid=lambda r,b,m:b=='build1' and m=='list1',
                 read_sealed_verdicts=lambda *a:records)
-            with patch.dict(sys.modules,judge_beside=judge):
+            with patch.dict(sys.modules,sealed_looks=judge):
                 self.assertTrue(C.sealed_look(kind,packet))
                 for field,value in dict(look_id='other',kind='offline',scene='sc_other',scene_fp='other',
                         scope=[],passed=[],void=True,seal_ok=False).items():

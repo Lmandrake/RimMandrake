@@ -47,9 +47,6 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
 - **clone-and-landing-children-use-it.** `take_clone` (a sync and a new clone), `land_spend` and the tick's clone sync
   (`maturation_dispatch.seat_sync`: 240-314 MB private and up to 133 MB of file pages in the tick's cgroup, Archmagi
   2026-11-29) go through `run`; a test's own runner is used as given.
-- **history-reads-and-the-filing-use-it.** `_git_log`, `read_nudges`, `source_sha` and the ledger write of `ingest.rimflow`
-  go through `run`; `_git_log` names `--since` to git, so git does not walk older history, and its answer stays that of a
-  whole walk when a commit's clock is up to a day back. A test's own runner is used as given.
 - **check-children-use-it.** A `cmd:` outcome check (`list_effect.run`, which `check_once` and the list_effect beat call)
   and an adoption script that the list tick times (`list_dispatch.time_script`, from `timed_accept`) go through `run`,
   so their memory is never the list tick's or the beat's; the verdict is read from the exit as before. A test's own
@@ -58,24 +55,3 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
   `acceptance/list_tick_slim_accept.py children`: in a 768M service with no swap, four 250 MB checks and one 250 MB
   adoption script peaked at 275 MB with the adoption script in the service, 768 MB with all five, and 27 MB through
   `run`.)
-- **launch-and-lint-children-use-it.** The ledger lint of a landing (`ingest.lint_refusal`) and the
-  `detached_helper.py launch` child of a launch (`maturation.launch_mod` and `maturation_autonomy.launch_brief`, through
-  `maturation.launcher`) go through `run`; the lint's verdict and the launch's `DETACHED` unit are read as before. The
-  helper itself runs in a systemd-run unit of its own, so the scope's end does not end it. A test's own runner is used
-  as given. (Measured on Archmagi at 3:00 AM PST 2026-12-05: a launching tick at 1024 MB held its own 357 MB beside
-  `ledger_lint.py --rev` at 333-382 MB and `detached_helper.py launch` at 382 MB, both in its cgroup.)
-- **launch-preflight-runs-apart.** At the `helper_launch` door (`detached_helper.launch`, which the tick calls) the
-  ticket preflight runs as a process of its own through `run` (`ticket_preflight.run_item_apart`), so its whole-ledger
-  fold never sits in the caller's heap or cgroup, and its report is the one an in-process run gives. A process that
-  gives no report reads "preflight did not run", as a crash did; the launch carries on. (Measured 2026-11-30: in a
-  4G user service with a 483 MB heap, the in-process preflight added 261 MB to the peak and kept 126 MB; through
-  `run`, 1 MB and 0. The two launching ticks after the fork fix peaked at 918 and 952 MB.)
-- **tick-peak-reading-rewrites-its-holds-file-only-while-it-holds.** `ops_watch`'s point `maturation.tick_peak_mb` is the
-  highest memory peak of the newest ticks, with the outcome check's verdict and the launching ticks' peaks. The check reads a
-  week of the journal, filtered to the lines it parses (2026-11-30: no launch in 29 h, 81 in 7 days; a day's look could
-  not see three launching ticks). The verdict
-  judges the launching ticks the journal holds, up to the check's three: a week with few launches is no relapse. On a
-  HOLDS verdict it rewrites `tick_peak_holds.json` in the ops_watch store; on a failing verdict it leaves the file as it was;
-  a journal it cannot read, or one with too few ticks, is UNMEASURED and writes nothing. So a live promise on the file's
-  age (`rimflow close --live`) reopens the item when the peak comes back. (2026-11-25 to 2026-11-28: the earlier item's
-  promise watched only the status page's age, and the tick sat at its 1 GB limit for days unseen.)

@@ -84,64 +84,24 @@ def t_a_negated_mention_is_not_a_conductor_wait():
         assert O.names_conductor(r), r
 
 
-def t_a_window_act_note_keeps_the_wait_for_the_window():
-    w_at = "2026-11-22T08:00:00Z"
-    win = item("WIN", wait_until="2026-11-23T08:00:00Z", wait_at=w_at,
-               window_note=("2026-11-22T09:00:00Z", "WINDOW ACT: looser bar: the bar loses its long-play words"))
-    stale = item("STALE_NOTE", wait_until="2026-11-23T08:00:00Z", wait_at=w_at,
-                 window_note=("2026-11-21T09:00:00Z", "WINDOW ACT: an earlier wait"))
-    run = item("RUN", wait_until="2026-11-23T08:00:00Z", wait_at=w_at, window_note=None)
-    assert O.window_act(win) and not O.window_act(stale) and not O.window_act(run)
-    out = O.view(world(win, stale, run), "BENCH", NOW, show_all=True)
-    k = next(n for n, x in enumerate(out) if x.startswith("YOURS BY A WAIT (3)"))
-    assert "1 window act" in out[k], out[k]
-    line = {x.split()[2]: x for x in out[k + 1:k + 4]}
-    assert "WINDOW ACT" in line["WIN"] and "a run takes it" in line["RUN"] and "a run takes it" in line["STALE_NOTE"], line
+def t_a_dated_wait_that_names_the_conductor_is_the_windows():
+    late = item("LATE", wait_until="2026-11-23T08:00:00Z")
+    out = O.view(world(late), "BENCH", NOW, show_all=True)
+    k = next(n for n, x in enumerate(out) if x.startswith("YOURS BY A WAIT (1)"))
+    assert "no program starts it" in out[k] and "PASSED" in out[k + 1] and "LATE" in out[k + 1], out[k:k + 2]
 
 
-def _lane(tmp, attempts):
-    d = os.path.join(tmp, "lane")
-    os.makedirs(d, exist_ok=True)
-    import json
-    with open(os.path.join(d, "state.json"), "w") as f:
-        json.dump({"items": {k: {"attempts": v} for k, v in attempts.items()}}, f)
-    return d
-
-
-def t_take_check_reads_red_on_a_passed_conductor_wait():
+def t_a_missing_ledger_is_could_not_look():
+    import subprocess
     import tempfile
-    tmp = tempfile.mkdtemp(prefix="owed_take_")
-    late = item("LATE", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
-    ahead = item("AHEAD", wait_at="2026-11-22T08:00:00Z", window_note=None)
-    win = item("WIN", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z",
-               window_note=("2026-11-22T09:00:00Z", "WINDOW ACT: user acts: a live flight test"))
-    took = item("TOOK", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
-    t_took = O.model.iso_epoch("2026-11-23T09:00:00Z")
-    st = {"TOOK": [{"at": t_took, "unit": "u1", "failed": None}], "LATE": [{"at": t_took - 86400 * 3, "unit": "u0"}]}
-    assert [i.id for i in O.take_late(world(late, ahead, win, took), st, "BENCH", NOW)] == ["LATE"]
-    assert O.take_late(world(ahead, win, took), st, "BENCH", NOW) == []
-    d = _lane(tmp, st)
-    rc = O.take_check_main(world=world(late, took), lane_dir=d, now=NOW)
-    assert rc == 1, rc
-    assert O.take_check_main(world=world(took), lane_dir=d, now=NOW) == 0
-    assert O.take_check_main(world=world(took), lane_dir=os.path.join(tmp, "absent"), now=NOW) == 2, "could not look"
-    voided = item("VOIDED", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
-    st_void = {"VOIDED": [{"at": t_took, "unit": "u_void", "failed": None, "void": "killed"}]}
-    assert [i.id for i in O.take_late(world(voided), st_void, "BENCH", NOW)] == ["VOIDED"], "voided attempt spends nothing"
-    other = item("OTHER_SEAT_LATE", owner="OWNER", wait_until="2026-11-23T08:00:00Z")
-    assert sorted(i.id for i in O.take_late(world(other, late), {}, None, NOW)) == ["LATE", "OTHER_SEAT_LATE"], \
-        "the take check (seat None) reads every seat's wait, as the lane's take row does"
-    import inspect
-    assert inspect.signature(O.take_check_main).parameters["seat"].default is None, "take_check.py reads every seat"
+    tmp = tempfile.mkdtemp(prefix="owed_blind_")
     saved_led, saved_ev = os.environ.get("RIMFLOW_LEDGER"), O.model.EVENTS
     try:
         os.environ["RIMFLOW_LEDGER"] = os.path.join(tmp, "no_ledger_here", "events.jsonl")
-        assert O.take_check_main(world=None, lane_dir=d, now=NOW) == 2, "missing ledger is could-not-look (2), never 0"
         hp = os.path.join(tmp, "handoff.md")
         with open(hp, "w") as f:
             f.write("# HANDOFF\n- `RIMMANDRAKE_OWED_ACT_TEST` — proposed; NEXT: tell him\n")
         assert O.check_pointers_main(hp) == 2, "check-pointers with missing ledger is could-not-look (2), never 1"
-        import subprocess
         r = subprocess.run([sys.executable, O.__file__], env=dict(os.environ), capture_output=True, text=True, timeout=30)
         assert r.returncode == 2 and "OWED 0" not in r.stdout, (r.returncode, r.stdout, r.stderr)
     finally:
@@ -156,8 +116,8 @@ def main():
     failed = 0
     for t in (t_a_wait_that_names_the_conductor_is_in_the_view, t_only_an_open_wait_of_this_seat_that_names_the_conductor,
               t_a_passed_date_is_said, t_the_first_line_says_the_count_even_when_the_lines_are_cut,
-              t_a_negated_mention_is_not_a_conductor_wait, t_a_window_act_note_keeps_the_wait_for_the_window,
-              t_take_check_reads_red_on_a_passed_conductor_wait):
+              t_a_negated_mention_is_not_a_conductor_wait, t_a_dated_wait_that_names_the_conductor_is_the_windows,
+              t_a_missing_ledger_is_could_not_look):
         try:
             t()
             print("PASS", t.__name__)

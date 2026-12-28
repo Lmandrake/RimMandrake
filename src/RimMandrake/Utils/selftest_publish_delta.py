@@ -47,8 +47,8 @@ def t_tree_checks_follow_their_inputs():
 def t_historical_catches_keep_their_check():
     cfg = json.loads((ROOT / P.TREE_CHECKS).read_text())
     cases = json.loads((PAGE / "refusal_paths.json").read_text())
-    assert len(cases) == 8
-    # one import closure per check for all eight cases: the tree does not change between them, and the closure of each
+    assert len(cases) == 6
+    # one import closure per check for all six cases: the tree does not change between them, and the closure of each
     # check, built again for each case, was 21 s of a 35 s run (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     memo, real = {}, P.door_inputs
 

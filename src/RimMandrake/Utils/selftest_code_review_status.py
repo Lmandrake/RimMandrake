@@ -358,7 +358,7 @@ _r = _last_rec("rev.py")
 eq(_r.get("reviewer"), {"kind": "self"}, "a plain mark-clean records the recorder as the reviewer")
 eq((_r.get("recorder") or {}).get("seat"), "FOUNDRY", "the recorder is whoami()'s seat")
 eq((_r.get("recorder") or {}).get("bridge_session"), "session_01Rec", "the recorder carries its bridge session")
-eq(RI.identity(_r, RI.ce._key()), ("self", "FOUNDRY", "session_01Rec"), "the self review block verifies")
+eq(RI.identity(_r, RI._key()), ("self", "FOUNDRY", "session_01Rec"), "the self review block verifies")
 eq(run("mark-clean", os.path.join(TMP, "rev.py"), "--reviewer-seat", "CHECK", "--reviewer-session", "session_01C"),
    0, "mark-clean naming another agent as reviewer succeeds")
 _r = _last_rec("rev.py")
@@ -378,7 +378,7 @@ eq(run("mark-clean", os.path.join(TMP, "rev.py"), "--gpt-job", "consult-ok"), 0,
 _r = _last_rec("rev.py")
 eq(_r.get("reviewer"), {"kind": "external", "tool": "gpt_consult", "job": "consult-ok", "model": "m9"},
    "an external reviewer names the gpt_consult job and model")
-eq(RI.identity(_r, RI.ce._key()), ("external", "gpt_consult:consult-ok", None), "the external review verifies")
+eq(RI.identity(_r, RI._key()), ("external", "gpt_consult:consult-ok", None), "the external review verifies")
 eq(_r.get("sha256"), _rev_hash, "the record still names the reviewed content")
 eq(run("reopen", os.path.join(TMP, "rev.py"), "--reason", "selftest"), 0, "reopen after a reviewed mark")
 eq("reviewer" in _last_rec("rev.py"), False, "a dirty record carries no reviewer")

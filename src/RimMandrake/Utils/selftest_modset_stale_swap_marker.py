@@ -6,7 +6,7 @@ Five runs on 2026-11-25 deleted such a marker by hand (ArchBig, ArchSmall, Steve
 names the process that holds the swap; take_before_copy sets a marker aside (renamed, with a note) when that process is
 dead, or when an old marker names no holder; it still refuses when the holder lives, and names it; when it cannot see
 the holder's process (another host, another pid namespace, a Windows process) it refuses and says "could not look",
-never "dead". The preflight on SteveDesktop must not move aside a marker whose holder lives. Temp dirs only.
+never "dead". Temp dirs only.
 """
 import contextlib
 import glob
@@ -178,31 +178,6 @@ for hold, rc_want, what in ((None, 0, "--clear-stale, holderless 3 days old"), (
               and ("SET ASIDE" in r.stdout if rc_want == 0 else "alive" in r.stdout),
               "%s: rc %d, marker %s, list untouched (%s)" % (what, r.returncode, "moved" if moved else "kept",
                                                               r.stdout.strip()[-160:]))
-
-# the SteveDesktop preflight moves a refusing marker aside: never one whose holder lives
-sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "infrastructure", "stevedesktop"))
-sys.path.insert(0, os.path.join(HERE, "testq"))
-try:
-    import preflight as P
-except Exception as e:      # noqa: BLE001
-    check(False, "infrastructure/stevedesktop/preflight.py imports (%s)" % e)
-    P = None
-if P is not None:
-    with tempfile.TemporaryDirectory() as d:
-        cfg, bk, marker = stranded(d, holder(os.getpid()))
-        why, note = P.check_swap_marker({"profile": "tier:new"}, mb, cfg, bk, fix=True)
-        check(why is not None and note is None and os.path.exists(marker),
-              "preflight: a live holder's marker is refused, not moved aside (%r, %r)" % (why, note))
-    with tempfile.TemporaryDirectory() as d:
-        cfg, bk, marker = stranded(d, holder(dead_pid()))
-        why, note = P.check_swap_marker({"profile": "tier:new"}, mb, cfg, bk, fix=True)
-        check(why is None, "preflight: a dead holder's marker does not refuse the job (%r)" % why)
-        check(note and "moved aside" in note and not os.path.exists(marker) and glob.glob(marker + ".stale-*"),
-              "preflight: and it moves the real marker aside, for a job pinned before the fix (%r)" % note)
-    with tempfile.TemporaryDirectory() as d:
-        cfg, bk, marker = stranded(d, holder(dead_pid()), live=TIER)      # mid-swap: nothing to set aside
-        r = P.check_swap_marker({"profile": "tier:new"}, mb, cfg, bk, fix=True)
-        check(r == (None, None) and os.path.exists(marker), "preflight: a mid-swap marker is left alone (%r)" % (r,))
 
 print("\n%s" % ("FAIL: %d" % len(FAILS) if FAILS else "PASS"))
 sys.exit(1 if FAILS else 0)

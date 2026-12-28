@@ -8,8 +8,7 @@
     "src/RimMandrake/rimflow/control.py",
     "src/RimMandrake/rimflow/left_open_continue.py",
     "src/RimMandrake/rimflow/selftest_detached_end_record.py",
-    "src/RimMandrake/rimflow/selftest_detached_helper.py",
-    "src/RimMandrake/rimflow/selftest_joint_checks_red.py"
+    "src/RimMandrake/rimflow/selftest_detached_helper.py"
   ],
   "_why": "a run whose RESULT is faulty in form is resumed once, for the form only (census gap 6)"
 }

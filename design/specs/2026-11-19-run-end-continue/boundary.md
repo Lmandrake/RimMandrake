@@ -78,19 +78,6 @@ The continuation's shared switch promise and test are on the [report-card bounda
   refused set-down that the run did not resolve are continued as before.
   Measured 2026-12-04: runs `...1796390058` and `...1796394895` wrote `LEFT FOR THE CONDUCTOR:` and exited 0, and both
   were continued as `owed`.
-- **an-offline-fixer-whose-item-needs-the-game-starts-no-continuation.** A run that ended success, its item open
-  with a `LEFT OPEN:` note, whose brief forbids a live test (it holds `maturation.NO_LIVE_MARK`: the offline
-  road-back fixer's brief, and every continuation of it) and whose item now needs the game (its ledger `needs` is
-  in `maturation.LIVE_NEEDS`), starts no continuation. The why names the item, its need and the Maturation tick:
-  the rest is Stage 6 work, which the tick gives to a run that holds a game (a holder or a Test Pilot sitting).
-  The offline fixer's brief (`maturation_autonomy.offline_close`) tells it to end exactly so. A live brief, an item
-  that needs no game, a run that said nothing (owed), a context reload, another open lane ticket, a refused
-  set-down and a run the spend watchdog stopped are continued as before.
-  Measured 2026-12-11: the road-back fixer `...1797034227` on RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES ended so,
-  and was continued one effort step up as `...1797037100` with the same brief, which could not run the one live
-  criterion left, while the Maturation tick already held the mod's road back. Over both machines' run records, 2
-  continuations of a brief that holds the mark were found: this one, and one work-bundle restart on Archmagi, which
-  follows the bundle's rule and is not changed here.
 - **the-first-line-of-a-relaunch-brief-says-what-the-record-shows.** The first line of every relaunch brief, a blind
   role's included, says what the record of the previous run shows: was interrupted, was stopped, ended with work left,
   or ended with its item still open and nothing said. A run that exited 0 is never called interrupted. The line never
@@ -134,31 +121,6 @@ The continuation's shared switch promise and test are on the [report-card bounda
   be read is the same alarm, its why naming it UNMEASURED. A chain's first run is not a continuation and is continued
   once whatever it landed. A stuck continuation climbs the effort ladder instead (the ladder's own end is the
   Conductor), and a context reload is never held by this guard.
-- **a-continuation-that-had-no-game-is-not-landed-nothing.** An in-game run (its item names `IN_GAME_VISIT` or
-  `IN_GAME_ACCEPTANCE`: a visit's driver or share) needs a game for its work. A continuation of one that landed no work
-  commit is not the alarm when it had no game in its whole life (`no_game`): the hold history of every game it may take
-  (`driver_lock.holds`) holds no take of its own in its life (its `role_unit` or its clone; a take that names no run may
-  be its own), and no game was free for it: its launch read none free (`continue_games_free`), or each game it read
-  free was taken by another holder before it ended, or it was launched before that reading existed. It is continued,
-  and its continuation step waits for a free game. A continuation that took a game, or had a free game that no other
-  holder took, and landed nothing stays the alarm; so does one whose hold history cannot be read. The alarm's plan
-  carries that reading in `game`. (2026-12-13: DirectSun's continuation 1, `...1797217044`, started at 6:57 PM PST with
-  ArchBig and ArchSmall both held, wrote "Rehearsal 9 did not run", landed nothing, and the alarm closed the visit's
-  chain; the tick then read `visit_unfinished` until the Conductor's hand.)
-- **an-in-game-continuation-starts-only-when-a-game-is-free.** The continuation step (`recheck`, last) of an in-game
-  run on its own item launches only when a game it may take is free (`free_games`: the game its record or launch names,
-  else every game of this machine; free by `game_lock.query`, not kept for another mod's visit, this machine not
-  closed). It records the free games on the new run (`continue_games_free`). With none free it writes `continue_waits`
-  on `game` and launches nothing; the tick's carry step (`carry`, which answers `waits`) or the account plan's timed
-  pass (`kick_waiting`, which kicks it only when a game is free) starts it later. A reading it could not make is a
-  named no (no launch, no wait). A run that is not in-game reads no game.
-- **a-later-driver-of-the-same-visit-stops-the-continuation.** The continuation step (`recheck`, through
-  `relaunched`) of a visit's driver (an in-game run that is not a share run, `_IN_GAME_VISIT_<N>_SHARE`) launches
-  nothing when a driver of the same mod's visit (`RM_CONTROL_MOD`) was launched after the run began under another item
-  (the Dispatch step's next `RUN_<N>`): one visit takes one driver. Its why names that unit, as for a later run of the
-  run's own item. A later share run of the visit, or a later driver of another mod, does not stop it. (2026-12-14:
-  Pyrelands visit 6, `RUN_FOUR` drove the visit on Steve3 from 9:13 AM PST, and `RUN_THREE`'s continuation launched at
-  9:50 with Steve2 kept for it.)
 - **an-alarm-whose-log-write-failed-is-retried.** When the Conductor-log write fails, the record does not get
   `continue_alarm`, so the next pass raises the alarm again; the step's answer is `alarm_failed`, with the cause.
 - **the-run-end-note-carries-no-spend-sentence.** `finish`'s item note quotes the run's result text with every spend
@@ -181,11 +143,6 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-stopped-run-waits-for-its-stop-switch-to-lift.** A stop on a scope (`pipe stop item:X`) leaves its switch on:
   the step waits and the timed pass starts nothing until the switch is lifted (`pipe on`); the next pass then starts
   the continuation.
-- **a-bundle-restart-line-claims-no-daily-limit.** The Conductor line of a launched continuation (`continued_line`)
-  names no daily count. A continuation's line names its number and its guard ("continuation N; the next one starts
-  only if this one lands a work commit"); a work bundle's restart names its restart and its guard ("restart N of work
-  bundle X; a bundle has no daily limit, its guard is progress"). The FlowWorks bundle WB-mod-FlowWorks-20261126-113858
-  logged "5 of at most 3 today", a limit it did not have.
 - **a-blind-role-never-resumes.** A run whose role is to read without the maker's context starts fresh, every time: a
   blind judge (stage `blind_challenge`, or an item named BLIND with a judge's verb), a fresh or second reader, an
   examiner, a challenger, a coverage judge, or any brief that declares itself a judge, reviewer or reader. The why
@@ -200,11 +157,6 @@ The continuation's shared switch promise and test are on the [report-card bounda
   same boot as its launch, plan none.
 - **an-unreadable-boot-is-a-named-no.** When the boot time cannot be read, a killed run plans none, and the why names
   the boot reading that failed.
-- **the-tick-finishes-a-restart-killed-run-at-once.** A dead run launched before the boot cannot have its own finish
-  still running (that finish died with the machine). So `maturation_dispatch.reap_dead` finishes it without the
-  `DEAD_WAIT_S` wait, and `slow_chores` finishes it at the first tick that sees it dead, not at the next `CHORES_S`
-  pass. Measured 2026-12-04: boot 4:30:50 AM PST, first tick 4:34:04 AM PST; the chore pass that would have finished
-  the Ignition builder ran at 4:47:10 AM PST, 16 min 20 s after the boot.
 - **the-continuation-carries-the-machine-settings.** The kick's own unit (`kick_argv`) carries each machine setting
   that its process holds (`detached_helper.MACHINE_ENV`, through `machine_setenv`), because the continuation's launch
   passes the kick's environment to the continuation's unit. Evidence: on SteveDesktop, 2026-12-10, a resumed run

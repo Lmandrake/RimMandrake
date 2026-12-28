@@ -7,6 +7,7 @@ shipped Operations and Conductor roles. Only launching a process is stubbed (rec
 role_launch action the real decide_roles made. The real doorbell inbox, told.jsonl and incidents.json are in temp dirs.
 """
 import fnmatch
+import glob
 import json
 import os
 import re
@@ -23,7 +24,6 @@ TMP = tempfile.mkdtemp(prefix="selftest_incident_")
 os.environ["RM_OPS_WATCH_DIR"] = os.path.join(TMP, "ops")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "Utils"), os.path.join(HERE, "..", "Utils", "ops_core")]
-import alarm_census as AC  # noqa: E402
 import dispatcher as D  # noqa: E402
 import doorbell  # noqa: E402
 import incident as IN  # noqa: E402
@@ -523,95 +523,6 @@ def test_ledger_unwritable():
     check("a pass that cannot write alarms on the next tick", "could not be written" in open(r.log).read(), open(r.log).read())
 
 
-FORMS = """
-K = "module_k:v"
-def a(seat, kind, run, st):
-    act(do="alarm", kind="lit:one")
-    act(do="alarm", kind="dead:" + seat)
-    act(do="alarm", kind="role:%s:cap" % run["n"])
-    act(do="alarm", kind="r:%s:%s" % (seat, run))
-    act(do="alarm", kind=f"fs:{seat}:z")
-    key = "var:one" if st else "var:two"
-    act(do="alarm", kind=key)
-    act(do="alarm", kind=K)
-    rec = {"do": "alarm", "kind": "dict:one", "why": "w"}
-    return {"at": 1, "do": "alarm", "kind": key + ":tail"}
-def b(x):
-    def alarm(kind, why):
-        acts.append({"do": "alarm", "kind": "%s:%s" % (kind, x)})
-    alarm("param", "w")
-    alarms.append({"kind": "appended:one", "why": "w"})
-def c(fx, key):
-    import incident as IN
-    sig = getattr(fx, "alarm_signal", None)
-    sig({"kind": "attention_" + key, "why": "w"})
-    fx.alarm_signal({"kind": "direct:one"})
-    IN.signal({}, "signalled:one", "w", 1)
-    fx.told({"metric": "told.row", "told_at": 1})
-    signal_alarm({}, {}, "forwarded:one", "w", 1)
-    signal_alarm({}, {}, a["kind"], "w", 1)
-def c2():
-    c(None, "spend:%s" % who)
-"""
-
-POINTS = """
-KEYS = ("a.one", "a.two")
-MORE = KEYS + ("a.three",)
-def c_q(rules):
-    out, pts = {}, {}
-    for q in rules:
-        k = "queues.%s." % q["name"]
-        out[k + "stalled_min"] = M(1, "min")
-        out[k + "pending"] = U("blind") if q else M(1)
-    key, m = "roles.%s.share" % q, {}
-    pts[key] = M(1)
-    out["f.%s" % q] = E(1)
-    out.update({k: U("w") for k in ("c.one", "c.two")})
-    for k in MORE:
-        pts[k] = U("w")
-    keep = {"plain": 1}
-    return {"d.one": M(1), **{k: U("w") for k in KEYS}}
-"""
-
-
-def source_kinds():
-    """The census of the real tree, with what it could not read."""
-    return AC.census(os.path.join(HERE, ".."))
-
-
-def test_census_forms():
-    k, bad = AC.of_source(FORMS)
-    want = {"lit:one", "dead:x", "role:x:cap", "r:x:x", "fs:x:z", "var:one", "var:two", "module_k:v", "dict:one",
-            "var:one:tail", "var:two:tail", "param:x", "appended:one", "attention_spend:x", "direct:one", "signalled:one",
-            "told.row", "forwarded:one"}
-    check("the census reads every form a kind is written in", k == want and not bad, (sorted(k ^ want), bad))
-    for src, name in (('def f(a):\n    act(do="alarm", kind=a["kind"])\n', "a subscript"),
-                      ('def f(k):\n    act(do="alarm", kind=k)\n', "a parameter nobody passes"),
-                      ('def f(q):\n    act(do="alarm", kind=g(q))\n', "a call"),
-                      ('def f(a):\n    act(do="alarm", kind="%s" % a)\n', "a format with no literal")):
-        check("the census fails loudly on " + name, AC.of_source(src)[1], src)
-    src = 'def f(left, right):\n    act(do="alarm", kind=f"{left}.{right}")\n'
-    k, bad = AC.of_source(src)
-    check("the census rejects a dynamic kind joined only by punctuation", not k and bad, (k, bad))
-    for src, name in (('import incident as IN\ndef f(q):\n    IN.signal({}, q["kind"], "w", 1)\n', "a signal it cannot name"),
-                      ('def f(x):\n    sig = getattr(x, "alarm_signal", None)\n    sig(g(x))\n', "a record it cannot name")):
-        check("the census fails loudly on " + name, AC.of_source(src)[1], src)
-    src = ('import inc as I\ndef f(q, kind=None):\n    act(do="alarm", kind=kind or ("or:one" if q else "or:two"))\n'
-           'def g(q):\n    f(q, kind=I.K if q else None)\n')
-    k, bad = AC.of_source(src, sibling=lambda m: 'K = "mod:k"\n' if m == "inc" else None)
-    check("the census reads `a or b`, a sibling module's constant, and skips a None branch",
-          k == {"or:one", "or:two", "mod:k"} and not bad, (sorted(k), bad))
-    check("the census fails loudly on a module constant it cannot read", AC.of_source(src)[1], src)
-    k, bad = AC.points_of_source(POINTS)
-    want = {"queues.x.stalled_min", "queues.x.pending", "roles.x.share", "f.x", "c.one", "c.two", "a.one", "a.two", "a.three", "d.one"}
-    check("the census reads every form a point name is built in", k == want and not bad, (sorted(k ^ want), bad))
-    for src, name in (('def f(a):\n    out[a["k"]] = M(1)\n', "a point key from a record"),
-                      ('def f(a):\n    out["%s" % a] = M(1)\n', "a point key with no literal")):
-        check("the census fails loudly on " + name, AC.points_of_source(src)[1], src)
-    k, _ = AC.of_source('def other():\n    k = "not:this"\ndef f(k):\n    act(do="alarm", kind=k)\n')
-    check("another function's local is not a name's value", "not:this" not in k, k)
-
-
 def test_alarms_reach_ledger():
     r = Rig("publish")
     r.sch["publish"], r.sch["publish_stuck_s"] = True, 0
@@ -644,29 +555,16 @@ def test_alarms_reach_ledger():
 
 
 def test_routes():
-    found, unread, files = source_kinds()
-    check("no alarm site in the tree is unreadable by the census", not unread, unread)
-    named = {"publish:index_lock", "publish:stuck", "budget:failed", "dry:live_runs_unsupervised", "dead:x",
-             "queues.x.stalled_min", "queues.x.pending", "queues.blind", "selftest_false_hit", "testing.red_x"}
-    check("the census sees the variable and dict forms", named <= found, sorted(named - found))
-    check("the census walked every module that raises one", {os.path.basename(f) for f in files} >= {
-        "dispatcher.py", "helper_budget.py", "role_launch.py", "signal_watch.py", "login_watch.py",
-        "seat_restart.py"}, files)
-    qd = os.path.join(TMP, "census_queue")
-    os.makedirs(qd, exist_ok=True)
-    built = set(OW.c_queues(T0, {"queues": [{"name": "censusprobe", "pending": qd, "active": qd}]}, {}))
-    families = [k.replace(".x.", ".*.") for k in found]
-    check("the census's queue family is what the collector really builds",
-          built and all(any(fnmatch.fnmatchcase(k, q) for q in families) for k in built), sorted(built))
-    literal = set()
-    for f in files:
-        literal |= {m for m in re.findall(r'kind="([a-z_]+:[a-z_:]+)"', open(f, encoding="utf-8").read())
-                    if not m.endswith(":")}
-    check("every plain kind= literal is in the census", literal <= found, sorted(literal - found))
-    kinds = found | {t["key"].replace("*", "x") for t in RULES["targets"] if t.get("alarm")} | set(OW.ranges_of(RULES))
+    files = [f for d in ("rimflow", "Utils") for f in glob.glob(os.path.join(HERE, "..", d, "*.py"))
+             if not os.path.basename(f).startswith("selftest")]
+    found = {m for f in files for m in re.findall(r'kind="([a-z_]+:[a-z_:]+)"', open(f, encoding="utf-8").read())
+             if not m.endswith(":")}
+    check("the plain kind= literals of the tree are read", {"login:switch", "incident:step"} <= found, sorted(found))
+    kinds = found | {"publish:stuck", "budget:failed", "dead:x"} | {t["key"].replace("*", "x") for t in RULES["targets"] if t.get("alarm")} | set(
+        OW.ranges_of(RULES))
     missing = [k for k in sorted(kinds) if IN.route_of(TABLE, k) is None]
     check("every alarm kind is in the routing table", not missing, missing)
-    for kind in ("dead:x", "publish:stuck", "budget:failed", "queues.x.stalled_min", "queues.x.pending", "process.x"):
+    for kind in ("dead:x", "publish:stuck", "login:switch"):
         t2 = dict(TABLE, routes=[x for x in TABLE["routes"] if not fnmatch.fnmatchcase(kind, x["match"])])
         check("%s dropped from the table is seen missing" % kind, kind in [k for k in sorted(kinds) if IN.route_of(t2, k) is None])
     # tip_check.py builds its kind as "tip:red:" + test, a form the census cannot read; unrouted-20261205200006 fell
@@ -697,9 +595,6 @@ def test_routes():
           IN.receiver_problem("BENCH", "offline") is None and IN.receiver_problem("BENCH", "offline", tag="ANY") is None
           and any("Conductor" in d["by"] and not d.get("tags") for d in TABLE.get("drainers") or [])
           and not hasattr(IN, "RELENTLESS_RULES"))
-    check("T2: the real table names red_dispatch as the drainer of the build cop's NIGHTLY_RED items",
-          IN.receiver_problem("BENCH", "offline", tag="NIGHTLY_RED") is None
-          and any("red_dispatch" in d["by"] for d in TABLE.get("drainers") or []))
     check("T2: a drainer with tags takes only those tags",
           IN.receiver_problem("BENCH", "offline", table=drain, tag="NIGHTLY_RED") is None
           and "tag NIGHTLY_RED_OVERDUE" in str(IN.receiver_problem("BENCH", "offline", table=drain, tag="NIGHTLY_RED_OVERDUE"))
@@ -1587,25 +1482,7 @@ def replay_batch():
 # Role alarms reviewed as faults an Operations incident should hold (cause roles, via the role:* fallthrough).
 # RELAPSE_ROLES_FIX_DIED_TWICE: a role_launch alarm kind not on this list and not routed by its own row fails below, so
 # a new doorbell or self-retrying state cannot fall into cause roles unseen and reopen it as a "dead fix".
-ROLE_INCIDENT_SUFFIXES = {"supervise", "unit", "overtime", "stop_failed", "stage_rejected", "stage_close", "stage_land", "failed",
-                          "after", "schedule", "ops", "stage_refused",
-                          # the Designer chain (e24689bad0, 42647172c7): unreadable stage.json, a looping chain, a blind sweep
-                          "chain", "chain_cap", "chain_sweep",
-                          # the owner hold file unreadable: every concept is held until it reads (mod_owner_hold.py)
-                          "mod_owner_hold",
-                          # the pipeline pause store unreadable: everything is held until it reads (pipeline_pause.py,
-                          # b206c0d34f), alarmed once per outage
-                          "pipeline_pause",
-                          # a run the machine killed is void_system (4fe2af3f9e): stage_void says one was voided or could not
-                          # be marked; system_fault says SYSTEM_FAULT_LIMIT runs on one concept died of a system cause and
-                          # nothing chains until it is read. Both name a machinery fault, none a self-retrying doorbell
-                          "stage_void", "system_fault",
-                          # the stage-5 judge's look (b9b7c121bb): judge_look is its role_stage note, as stage_rejected's ok
-                          # path is; stage_judge_look says the look could not be marked, a machinery fault
-                          "judge_look", "stage_judge_look",
-                          # an idle role clone that ./sync could not level, or a comparison that could not read its
-                          # files (level_idle_clone): once per distinct difference or outage, a machinery fault
-                          "clone_level",
+ROLE_INCIDENT_SUFFIXES = {"supervise", "unit", "overtime", "stop_failed", "failed", "after", "schedule", "ops",
                           # a role run that ended at its clone's ./sync refusal, told by name (e3d695070d): a machinery
                           # fault; for Operations itself the incident climbs past its dead reader at its ack time
                           # (an-unread-quiet-event-incident-still-climbs)
@@ -1625,8 +1502,8 @@ def test_role_relapse_kinds_do_not_reopen():
         check("%s still reaches an Operations incident" % kind, r is not None and r.get("route") == "role", r)
     src = open(os.path.join(HERE, "role_launch.py"), encoding="utf-8").read()
     emitted = set(re.findall(r'kind="role:%s:([a-z_]+)"', src))
-    check("role_launch alarm kinds are read (sanity: scope, waiting_owner, overtime among them)",
-          {"scope", "waiting_owner", "overtime"} <= emitted, sorted(emitted))
+    check("role_launch alarm kinds are read (sanity: scope, overtime among them)",
+          {"scope", "overtime"} <= emitted, sorted(emitted))
     fall = {x for x in emitted if (IN.route_of(table, "role:Any:" + x) or {}).get("match") == "role:*"}
     check("every role_launch alarm falling through to cause roles is a reviewed fault (new: %s; gone: %s)" % (
           sorted(fall - ROLE_INCIDENT_SUFFIXES), sorted(ROLE_INCIDENT_SUFFIXES - fall)), fall == ROLE_INCIDENT_SUFFIXES)
@@ -1723,34 +1600,15 @@ def test_retired_belt_keys_read_sane():
     check("control: an absent key of a family still collected is unknown and the incident stays open", "sane" not in evs, evs)
 
 
-def test_cleared_red_group_keys_read_sane():
-    """A nightly red group's key exists only while the group is red: absent while testing.nightly_known_reds is MEASURED
-    (the collector reports the night, or the held nightly reads 0) is the group cleared, so the incident holding it
-    closes on its readings (testing-20261101162433: 145 such keys, at his rung for good after the nightly hold);
-    with the collector blind the absent key stays unknown (the check can fail)."""
-    table, rev, rows = at_his_rung("tr-1")
-    key = "testing.red_abcdef"
-    rows[0]["metrics"] = {key: {"class": "distressed", "event": False}}
-    rows[0]["revisit_read"] = {}
-    now = T0 + 2 * M
-    gone = {"t": now, "points": {"testing.nightly_known_reds": {"m": "MEASURED", "v": 0}}, "alarms": {}}
-    evs = [x["ev"] for x in IN.step(table, rows, gone, now)["rows"] if x["id"] == "tr-1"]
-    check("cleared: an absent red group key reads sane while the nightly's collector reports", "sane" in evs, evs)
-    blind = {"t": now, "points": {"testing.nightly_known_reds": {"m": "UNMEASURED", "v": None}}, "alarms": {}}
-    evs = [x["ev"] for x in IN.step(table, rows, blind, now)["rows"] if x["id"] == "tr-1"]
-    check("control: with the collector blind the absent red key is unknown and the incident stays open", "sane" not in evs, evs)
-
-
 if "--replay-batch" in sys.argv:
     sys.exit(replay_batch())
 for t in (test_standing_source_holds_incident_open, test_silent_reader, test_chain_dedupe, test_emergency_all_dead, test_ack_then_killed, test_ring_or_read_is_no_ack, test_one_outage,
-          test_batched_run_held_and_covers_slot, test_denied_goes_to_conductor_first, test_relapse, test_blind_and_signal, test_ledger_unwritable, test_census_forms, test_alarms_reach_ledger, test_routes, test_spend_alarms_do_not_buy_runs,
+          test_batched_run_held_and_covers_slot, test_denied_goes_to_conductor_first, test_relapse, test_blind_and_signal, test_ledger_unwritable, test_alarms_reach_ledger, test_routes, test_spend_alarms_do_not_buy_runs,
           test_owner_rung_revisited, test_revisits_batched, test_revisit_quiet, test_quiet_on_the_real_path,
           test_escalation_clear_through_step, test_chains_through_step, test_each_field_of_a_reading, test_signal_through_step, test_news_each_state_event, test_batch_text_and_quiet_pulls_nothing,
           test_incidents_verb_says_the_news, test_replay_recorded, test_relapse_tamed, test_tamed_filer_waits_and_retries,
           test_disjoint_reopen_is_new_incident, test_role_relapse_kinds_do_not_reopen,
-          test_seat_relapse_kinds_do_not_reopen, test_retired_belt_keys_read_sane,
-          test_cleared_red_group_keys_read_sane):
+          test_seat_relapse_kinds_do_not_reopen, test_retired_belt_keys_read_sane):
     t()
 print("selftest_incident: %s (%d fails)" % ("FAIL" if FAILS else "OK", len(FAILS)))
 sys.exit(1 if FAILS else 0)

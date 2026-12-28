@@ -50,10 +50,6 @@ Offline simulation: yes. The test runs the real `detached_helper.main` with the 
   `selftest_detached_load_hold.py::t_the_load_note_waits_for_no_publish` and
   `selftest_detached_helper.py::t_a_despite_load_launch_notes_the_item_in_the_ledger`.
 - **a-programs-launch-is-never-held.** A launch with `--by-program` starts at the same load.
-- **the-mod-ticks-own-launch-is-a-programs-launch.** The Maturation tick's launch
-  (`maturation_autonomy.launch_brief`, a local one and a `--host` one) names `--by-program maturation`, so a steward or
-  fixer that the tick's own load gate placed is never held here (Pyrelands's road-back fixer was held at 14.9 on 14
-  cores, 2026-11-29).
 - **under-the-line-a-hand-launch-starts.** Under the line the launch starts with no note.
 - **a-load-that-cannot-be-read-is-said-and-the-launch-goes-on.** A reading that could not look starts the launch and
   says so.

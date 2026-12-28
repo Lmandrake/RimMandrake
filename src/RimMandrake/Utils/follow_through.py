@@ -55,7 +55,7 @@ FIRST_WEEK = "2026-11-29"   # the plan's first reading (plan §The measurement);
 N = 20                      # needs per stream: the plan's number. Danger: too few to show a difference, too many to judge
 RIPE_S = 86400              # a debt is a drop when ripe over a day (census of 2026-11-22); younger reads as in flight
 HOMELESS_S = 3 * 86400      # typed messages with no home are read over 3 days (the census's window)
-READER_CAP_USD = 12         # runaway reader spend, stopped from outside (list_dispatch.json opus_cap_usd); never in a brief
+READER_CAP_USD = 12         # runaway reader spend, stopped from outside; never in a brief
 LAUNCH_TIMEOUT_S = 10800      # hang guard: one detached_helper.py launch (a clone sync, a fetch) # budget: class=launch
 CLI_TIMEOUT_S = 21600         # hang guard: one rimflow write with --publish # budget: class=publish
 VERDICTS = ("outcome", "disposed", "moved", "nothing", "not_a_need")
@@ -678,9 +678,9 @@ def _gates(iid, now):
         b = C.blocked({"family": FAMILY, "item": iid})
         if b:
             return "pipe off: %s" % (b,)
-        import maturation_dispatch as MD
-        go, why = MD.account_gate()
-        if not go:
+        import account_plan
+        rc, why, _ = account_plan.launch_gate(now)
+        if rc != account_plan.OK:
             return why
     except Exception as e:                                   # noqa: BLE001 - a gate that cannot look holds
         return "a gate could not be read (%s: %s)" % (type(e).__name__, e)
@@ -708,7 +708,7 @@ def plan_tick(date, world, runs, gate):
     elif runs["live"]:
         acts.append(("reader_live", ", ".join(runs["live"])))
     elif runs["n"]:
-        acts.append(("reader_ran", "%d run(s) ended with the item open: the Workshop Pipeline works it now" % runs["n"]))
+        acts.append(("reader_ran", "%d run(s) ended with the item open: the Conductor reads it now" % runs["n"]))
     elif gate:
         acts.append(("held", gate))
     else:
@@ -722,7 +722,7 @@ def next_week(date):
 
 def plant(date, apply, cli=None):
     """File the planted need that the audit of the week ending `date` reads: a harmless item with an outcome check,
-    worked by the Workshop Pipeline like any other. -> (rc, text)."""
+    worked like any other. -> (rc, text)."""
     return (cli or _cli)(["file", planted_id(date), "--for", SEAT, "--kind", "task", "--title",
                           "Planted need of the follow-through audit, week ending %s: write %s holding the line '%s', "
                           "land it with ./publish, close this item with its sha" % (date, planted_path(date),

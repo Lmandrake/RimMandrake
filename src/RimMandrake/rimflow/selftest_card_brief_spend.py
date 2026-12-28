@@ -81,22 +81,12 @@ def t_every_needs_x_reaches_the_brief():
               and "needs the throw art redrawn" in text, text)
 
 
-def t_the_launch_asks_only_for_spend_free_text():
-    brief = SR.with_card_text(ITEM, "Rescue Explosive Knockback.\n", REPO)
-    check("the-launch-asks-only-for-spend-free-text: the spend-free brief launches",
-          DH.card_refusal(ITEM, brief, events_dir=EV_DIR) is None, DH.card_refusal(ITEM, brief, events_dir=EV_DIR))
-    why = DH.card_refusal(ITEM, "Rescue Explosive Knockback.", events_dir=EV_DIR)
-    check("the-launch-asks-only-for-spend-free-text: a refusal quotes spend-free text",
-          bool(why) and "needs a live visit" in why and not TALK.search(why), why)
-
-
 def main():
     os.makedirs(EV_DIR)
     with open(os.path.join(EV_DIR, "OWNER.jsonl"), "w", encoding="utf-8") as f:
         f.write(json.dumps({"event": "file", "id": ITEM, "tsn": 1, "card": CARD}) + "\n")
     for t in (t_show_gives_the_brief_text_without_spend, t_show_whole_keeps_the_whole_card,
-              t_with_card_text_adds_no_spend_sentence, t_every_needs_x_reaches_the_brief,
-              t_the_launch_asks_only_for_spend_free_text):
+              t_with_card_text_adds_no_spend_sentence, t_every_needs_x_reaches_the_brief):
         try:
             t()
         except Exception as e:  # noqa: BLE001

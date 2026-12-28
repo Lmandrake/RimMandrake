@@ -208,7 +208,7 @@ def offences(kind, arms):
 def sealed_look(kind, packet):
     path=str(ROOT/'src/RimMandrake/rimflow')
     if path not in sys.path:sys.path.insert(0,path)
-    import judge_beside as J
+    import sealed_looks as J
     bars=set(BARS[kind])
     return any(J.valid_seal(r) and not r.get('void') and r.get('look_id')==packet['look_id'] and
         r.get('kind')=='live_game' and r.get('scene')==SCENES[kind] and r.get('scene_fp')==packet['scene_fp'] and

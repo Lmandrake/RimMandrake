@@ -414,33 +414,6 @@ def t_share_is_opt_in():
             LI.share(False)
 
 
-def t_observer_without_fold():
-    pairs = fixture()
-    with Ledger() as L:
-        write(L.base, pairs)
-        evs, w = today()
-        a, b = [], []
-        model.replay(evs, observe=lambda ev, world, ok: a.append((dict(ev), ok)))
-        model.replay_observer(evs, w, lambda ev, world, ok: b.append((dict(ev), ok)))
-        check(a == b and any(not ok for _, ok in a) and w.tolerated,
-              "replay_observer calls an observer as replay(observe=) does, refusals and stripped fields included "
-              "(%d calls, %d refused, %d stripped)" % (len(a), sum(1 for _, ok in a if not ok), len(w.tolerated)))
-        import list_dispatch as LD
-        o1, o2 = LD.Openings(), LD.Openings()
-        model.replay(evs, observe=o1.observe)
-        model.replay_observer(evs, w, o2.observe)
-        check(vars(o1) == vars(o2), "list_dispatch.Openings is the same without a fold")
-        import list_effect as LE
-        o3 = LD.Openings()
-        LI.share()
-        try:
-            w3 = LE._world(observe=o3.observe)
-        finally:
-            LI.share(False)
-        check(vars(o1) == vars(o3) and not world_diff(w3, w), "with share(), list_effect._world(observe=Openings) gives the kept World and the "
-              "same Openings (list_dispatch.gather)")
-
-
 def t_git_source_equals_read_ledger_origin():
     import ops_ledger
     from pathlib import Path
@@ -678,6 +651,28 @@ def t_real_ledger_growth_with_unchanged_steps():
         real_ledger(L.tmp)
 
 
+def t_observer_without_fold():
+    pairs = fixture()
+    with Ledger() as L:
+        write(L.base, pairs)
+        evs, w = today()
+        a, b = [], []
+        model.replay(evs, observe=lambda ev, world, ok: a.append((dict(ev), ok)))
+        model.replay_observer(evs, w, lambda ev, world, ok: b.append((dict(ev), ok)))
+        check(a == b and any(not ok for _, ok in a) and w.tolerated,
+              "replay_observer calls an observer as replay(observe=) does, refusals and stripped fields included "
+              "(%d calls, %d refused, %d stripped)" % (len(a), sum(1 for _, ok in a if not ok), len(w.tolerated)))
+        import list_effect as LE
+        c = []
+        LI.share()
+        try:
+            w3 = LE._world(observe=lambda ev, world, ok: c.append((dict(ev), ok)))
+        finally:
+            LI.share(False)
+        check(a == c and not world_diff(w3, w), "with share(), list_effect._world(observe=) gives the kept World and calls the "
+              "observer the same")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", help="also compare on a frozen copy of this clone's ledger")
@@ -693,13 +688,13 @@ def main(argv=None):
                t_a_record_that_cannot_be_read_is_made_again,
                t_cannot_look_is_never_empty,
                t_share_is_opt_in,
-               t_observer_without_fold,
                t_git_source_equals_read_ledger_origin,
                t_a_union_of_clones_equals_read_ledger,
                t_the_state_folder_is_reaped,
                t_a_tail_update_writes_only_the_recent_record,
                t_a_reader_that_does_not_use_the_kept_state_says_why,
-               t_real_ledger_growth_with_unchanged_steps):
+               t_real_ledger_growth_with_unchanged_steps,
+                 t_observer_without_fold):
         print("--", fn.__name__[2:].replace("_", "-"))
         fn()
     if a.ledger:

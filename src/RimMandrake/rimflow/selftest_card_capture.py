@@ -320,22 +320,18 @@ def main():
         bad = "Raise the furnace-beast's body size to 9. Check the sprite; if it is blurry, file an art item."
         good = bad + "\n\nWhat the card said: " + FURNACE_DESC
         shards = os.path.join(tmp, "events")
-        why = DH.card_refusal(A, bad, events_dir=shards)
-        check(bool(why) and "needs bigger art" in why and "paste" in why.lower() and "card_capture.py show" in why,
-              "card_refusal: a brief missing the description is named, with the text and the fix (%r)" % (why or "")[:120])
-        check(DH.card_refusal(A, good, events_dir=shards) is None, "launch: a brief holding the description verbatim passes")
-        check(DH.card_refusal(A, good.replace(". Costs", ".   Costs").replace("'", "’"), events_dir=shards) is None,
-              "launch: whitespace and curly quotes do not refuse a verbatim paste")
         try:
             rc, text = DH.launch("BENCH", A, bad, "opus", None, 1, known={A},
                                  runner=lambda *a, **k: subprocess.CompletedProcess(a, 1, "", "fake runner"),
                                  events_dir=shards)
-        except Exception as e:  # noqa: BLE001  the fake runner stops it later; only the card refusal matters here
+        except Exception as e:  # noqa: BLE001  the fake runner stops it later; only the exit matters here
             rc, text = 1, "%s: %s" % (type(e).__name__, e)
         check(not (rc == 2 and "decided by card" in text), "launch: launch() never refuses a short brief for its card "
               "text (owner 2026-11-20); card_repair adds it (%d %s)" % (rc, text[-120:]))
         fixed, added = DH.card_repair(A, bad, events_dir=shards)
-        check(added and DH.card_refusal(A, fixed, events_dir=shards) is None, "launch: card_repair adds the card's words")
+        check(added and FURNACE_DESC in fixed, "launch: card_repair adds the card's words")
+        check(DH.card_repair(A, good.replace(". Costs", ".   Costs").replace("'", "’"), events_dir=shards)[1] is False,
+              "launch: a verbatim paste is not added twice, whitespace and curly quotes aside")
         check("needs bigger art" in DH.card_footer(A, events_dir=shards),
               "launch: the footer tells the builder each consequence is work owed at close")
 
@@ -356,14 +352,14 @@ def main():
               "empty: a card with no description still stamps (%d %s)" % (rc, err.strip()[-160:]))
         check("## What the card said" in prose(tmp, B) and "Its description" not in prose(tmp, B),
               "empty: its prose section has no empty description line")
-        check(DH.card_refusal(B, "delete the files", events_dir=shards) is None, "empty: nothing to paste, launch passes")
+        check(DH.card_repair(B, "delete the files", events_dir=shards) == ("delete the files", False), "empty: nothing to paste, launch passes")
 
         C = "RIMMANDRAKE_PROBE_PLAIN_ITEM_NO_CARD_FIXTURE"
         rc, out, err = run(tmp, "file", C, "--for", "BUILD", "--title", "t")
         evc = last_for(tmp, C) or {}
         check(rc == 0 and "card" not in evc and "byCard" not in evc, "plain: a non-card item carries no card")
         check("What the card said" not in prose(tmp, C), "plain: no card section in its prose")
-        check(DH.card_refusal(C, "anything", events_dir=shards) is None, "plain: launch is not refused")
+        check(DH.card_repair(C, "anything", events_dir=shards) == ("anything", False), "plain: launch is not refused")
         rc, out, err = run(tmp, "close", C, "--no-code", "nothing", "--why", "done")
         check(closed(tmp, C), "plain: close unaffected (%d %s)" % (rc, err.strip()[-160:]))
 

@@ -56,12 +56,10 @@ ALLOW = (
     ("src/RimMandrake/rimflow/era_text.py", "*", "the retired-era text rule names the eras it refuses"),
     ("src/RimMandrake/Utils/era_reach.py", "*", "the era call-graph instrument names the era modules it measures"),
     ("src/RimMandrake/Utils/retired_loops_check.py", "*", "the deadman guard names the units and folders it keeps gone"),
-    ("src/RimMandrake/rimflow/entrypoint_inventory.py", "*", "the inventory keeps the deleted era modules unreached"),
     ("src/RimMandrake/rimflow/live_retired.txt", "*", "deadman skips the promises of closed items that named these units"),
     ("src/RimMandrake/Utils/systemd/ops_clocks.json", "*", "the clock census names the retired clocks so it never calls them unknown"),
     (".claude/settings.json", "relentless-pipeline", "hides the MandrakeWorkflows skill of that name from this repo's sessions"),
     ("src/RimMandrake/Utils/worldmap_effects.py", "relentless sandstorms", "the English word in a biome's lore text"),
-    ("src/RimMandrake/rimflow/roles/designer_examples.md", "relentless build and validate", "the owner's own words, quoted"),
     # READ ONLY history readers: each reads a record written before 2026-11-30 under the old name, and writes nothing.
     ("src/RimMandrake/rimflow/model.py", '"RELENTLESS"', "RETIRED_RUN_SEAT: folds the seat name on old ledger lines"),
     (".claude/hooks/queue_lint.py", '"RELENTLESS"', "its copy of model's fold of old ledger seat names (selftest_seat_write_names)"),
@@ -69,9 +67,6 @@ ALLOW = (
     ("src/RimMandrake/rimflow/incident.py", '"RELENTLESS"', "old ledger lines of that seat are no reader's acts"),
     ("src/RimMandrake/Utils/removed_readings.py", '"relentless"', "purges old alarm ids of the removed collector family"),
     ("src/RimMandrake/rimflow/wrapup.py", "relentless supervisor takes the item", "TICK_START_WHY: old start lines are no window's claim"),
-    ("src/RimMandrake/rimflow/modledger_backfill.py", "relentless:", "strips the old note prefix when it mines old ledger text"),
-    ("src/RimMandrake/rimflow/delivery_metrics.py", "rm-relentless-", "prices old runs from spend records keyed by their unit names"),
-    ("src/RimMandrake/rimflow/proof_cost.py", "rm-relentless-stage-", "times old proof runs from their unit names"),
     ("src/RimMandrake/Utils/deadman_check.py", "/home/mandrake/rm/relentless/store/timer_guard_reading",
      "MOVED_READINGS: closed items' live lines name the guard's old reading path"),
 )

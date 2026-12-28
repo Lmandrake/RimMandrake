@@ -7,19 +7,13 @@ import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 import unittest
 from unittest.mock import call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "rimflow"))
 
-import designer_stage
 import detached_helper
 import dispatcher
-import doorbell
-import list_dispatch
-import maturation_autonomy
-import maturation_dispatch
 import ops_watch
 import restart_reconcile
 import role_launch
@@ -66,7 +60,6 @@ class ReadRetries(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.sleep = self.enterContext(patch("time.sleep"))
-        self.enterContext(patch.object(maturation_dispatch.RV, "sync_dispatch", lambda state: state))
 
     def write(self, name, text):
         path = self.root / name
@@ -101,8 +94,6 @@ def t_dispatcher_state_recovers(self):
 
     readers = {
         "Dispatcher": lambda: dispatcher.load_state(self.root),
-        "Maturation": lambda: maturation_dispatch.read_state(state),
-        "Workshop": lambda: list_dispatch._read(state, {}),
         "Operations": lambda: ops_watch.read_json(state),
     }
     for name, read in readers.items():
@@ -142,60 +133,6 @@ def t_dispatcher_journal_recovers(self):
         self.assertEqual(ops_watch.tail_json_lines(journal), rows)
     self.assertEqual(len(attempts), 2)
 
-    launched = {"do": "launched", "concept": "design/concepts/Fixture",
-                "blind": {"role": "Designer", "unit": "rm-role-designer-test"}}
-    journal.write_text(json.dumps(launched) + "\n", encoding="utf-8")
-    fault, attempts = self.inject(journal, stage="read")
-    with fault, patch.object(doorbell, "state_dir", return_value=str(self.root)), patch.object(
-            maturation_autonomy.subprocess, "run", return_value=SimpleNamespace(stdout="active")):
-        self.assertEqual(maturation_autonomy.designer_unit("Fixture"), launched["blind"]["unit"])
-    self.assertEqual(len(attempts), 2)
-
-
-def t_concept_sweep_recovers_without_an_alarm(self):
-    stage = self.write("Fixture/stage.json", '{"status":"ready"}')
-    acts, state = [], {}
-
-    def sweep():
-        role_launch.chain_sweep("Designer", state, {"chain_stages": True}, 0,
-                                lambda **act: acts.append(act), role_launch.stage_concepts)
-
-    with patch.object(designer_stage, "concepts_root", return_value=str(self.root)):
-        fault, _ = self.inject(stage, failures=None)
-        with fault:
-            sweep()
-            self.assertEqual(acts, [])
-            self.assertEqual(state.get("sweep_blind_n"), 1)
-            sweep()
-            self.assertEqual([act["kind"] for act in acts], ["role:Designer:chain_sweep"])
-            sweep()
-            self.assertEqual(len(acts), 1)
-
-        fault, attempts = self.inject(stage, stage="read", failures=2)
-        with fault:
-            sweep()
-        self.assertEqual(len(attempts), 3)
-        self.assertNotIn("sweep_blind", state)
-        self.assertNotIn("sweep_blind_n", state)
-        self.assertEqual(len(acts), 1)
-
-
-def t_concept_sweep_recovers_without_an_alarm_on_listing(self):
-    stage = self.write("Fixture/stage.json", '{"status":"ready"}')
-    scandir = os.scandir
-    attempts = []
-
-    def refused_once(path):
-        attempts.append(path)
-        if len(attempts) == 1:
-            raise OSError(errno.ENOMEM, "Cannot allocate memory")
-        return scandir(path)
-
-    with patch.object(designer_stage, "concepts_root", return_value=str(self.root)), patch.object(
-            role_launch.os, "scandir", side_effect=refused_once):
-        self.assertEqual([row[0] for row in role_launch.stage_concepts()], [str(stage.parent)])
-    self.assertEqual(len(attempts), 2)
-
 
 def t_detached_records_recover(self):
     path = self.write("detached/fixture.json", '{"unit":"fixture","status":"running"}')
@@ -222,8 +159,6 @@ def main():
         t_dispatcher_state_recovers,
         t_dispatcher_state_recovers_exhaustion_and_other_errors,
         t_dispatcher_journal_recovers,
-        t_concept_sweep_recovers_without_an_alarm,
-        t_concept_sweep_recovers_without_an_alarm_on_listing,
         t_detached_records_recover,
     )
     suite = unittest.TestSuite(ReadRetries(test) for test in tests)

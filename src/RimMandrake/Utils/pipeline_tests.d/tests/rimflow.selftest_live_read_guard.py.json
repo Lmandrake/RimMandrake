@@ -7,8 +7,7 @@
     "src/RimMandrake/rimflow/machine_line.py",
     "src/RimMandrake/Utils/account_live.py",
     "src/RimMandrake/Utils/rimbridge_client.py",
-    "src/RimMandrake/Utils/publish.py",
-    "src/RimMandrake/rimflow/list_dispatch.py"
+    "src/RimMandrake/Utils/publish.py"
   ],
   "_why": "RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR: a door check that reads the live load, account or game is red at its first run"
 }

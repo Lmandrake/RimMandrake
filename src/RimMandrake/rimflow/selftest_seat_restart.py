@@ -477,7 +477,7 @@ def test_transcript_readers():
         f.write("\n".join(json.dumps(r) for r in main) + "\n")
     s = SR.tx_summary(os.path.join(proj, "sid-x.jsonl"))
     check(s["last_kind"] == "assistant_end" and s["ctx_tokens"] == 95_005
-          and s["last_user_at"] == D.S.parse_ts("2026-10-28T01:00:00Z"),
+          and s["last_user_at"] == SR._ts("2026-10-28T01:00:00Z"),
           "tx_summary: end_turn, context = last usage, a tool_result is not user input (%s)" % s)
     with open(os.path.join(sub, "agent-done.jsonl"), "w") as f:
         f.write("\n".join(json.dumps(r) for r in main) + "\n")
@@ -1279,7 +1279,7 @@ def test_v2_only_a_human_prompt_counts_as_new_input():
     ]
     names = ["CONDUCTOR", "AGENT BENCH", "AGENT FOUNDRY"]
     s = SR.tx_summary(_tx_file("machine", [human, end] + machine + [end]), peers=names)
-    check(s["last_user_at"] == D.S.parse_ts("2026-10-29T04:20:00Z"),
+    check(s["last_user_at"] == SR._ts("2026-10-29T04:20:00Z"),
           "V2 rings, task notifications, seat peers (CONDUCTOR / AGENT BENCH), [RimFlow] prompts, sdk and scheduled "
           "input are not new input (last_user_at %s)" % SR._iso(s["last_user_at"] or 0))
     for i, h in enumerate([
@@ -1290,13 +1290,13 @@ def test_v2_only_a_human_prompt_counts_as_new_input():
                'from-mode="bypass">\nGame is up\n</cross-session-message>', origin={"kind": "peer", "name": "OWNER"},
                promptSource="system", turnOrigin="peer")]):
         s = SR.tx_summary(_tx_file("human%d" % i, [human, end] + machine + [h, end]), peers=names)
-        check(s["last_user_at"] == D.S.parse_ts("2026-10-29T04:30:00Z"),
+        check(s["last_user_at"] == SR._ts("2026-10-29T04:30:00Z"),
               "V2 a human prompt still counts as new input (%d: %s)" % (i, h["message"]["content"][:30]))
     dflt = SR.peer_names()
     check("CONDUCTOR" in dflt and "AGENT BENCH" in dflt,
           "V2 the default peer names come from the schedule and include the Conductor's (%s)" % dflt)
     s = SR.tx_summary(_tx_file("dflt", [human, end] + machine + [end]))
-    check(s["last_user_at"] == D.S.parse_ts("2026-10-29T04:20:00Z"),
+    check(s["last_user_at"] == SR._ts("2026-10-29T04:20:00Z"),
           "V2 tx_summary with no peers argument still ignores the Conductor")
 
 
@@ -1321,7 +1321,7 @@ def test_v2_a_launched_run_is_not_his_input():
                                      ("SOLO: Ignition review", False), ("OWNER", True), ("HESTIA", True)]):
         p = _tx_file("run%d" % i, [human, end, queued(name), end])
         s = SR.tx_summary(p, peers=names)
-        check(s["last_user_at"] == D.S.parse_ts("2026-10-29T04:30:00Z" if his else start),
+        check(s["last_user_at"] == SR._ts("2026-10-29T04:30:00Z" if his else start),
               "V2 %s: a queued message %s his input (last_user_at %s)"
               % (name, "is" if his else "is not", SR._iso(s["last_user_at"] or 0)))
         got = len(SR.cursor_scan(p, 0, peers=names)["human"])
@@ -2300,8 +2300,7 @@ def test_j4_no_clock_filter_after_the_cursor():
     check(bstate(st) is None, "J4 an unreadable transcript gives no backstop (fail closed)")
 
 
-WORDS_HEADS = ("PASSES SINCE THE PREVIOUS WAKE", "PASSED SINCE THE PREVIOUS WAKE", "HIS WORDS", "EACH MOD NOW",
-               "HIS TYPED MESSAGES WITH NO HOME")
+WORDS_HEADS = ("HIS WORDS", "HIS TYPED MESSAGES WITH NO HOME")
 
 
 def _replay_only(o):

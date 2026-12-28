@@ -56,7 +56,6 @@ check("1 the binding has a live-proof A1", bool(proof))
 own_site = RR.proof_lines(text, RR.SITE_LINE).get("A1") or ""
 check("1 A1 has its own live-site line (AerialProbe answers only on Find.CurrentMap)", bool(own_site))
 check("1 the site asks for a game with a map", "--game" in own_site.split())
-check("1 the site command is one the lane accepts", bool(own_site) and RL.refused_site(own_site) is None)
 check("1 site_for hands the lane that line", RR.site_for(text, "A1") == own_site)
 check("1 GimmeSomeSlack is the deployed mod", "GimmeSomeSlack" in " ".join(
     m.group("mods") for m in map(RR.LIVE_MODS.match, text.splitlines()) if m))
@@ -129,10 +128,8 @@ GREEN = {"rows": [{"id": ROW, "status": "PASS", "class": "MOD", "detail": {}}]}
 if proof:
     rc, out = scene("PASS")
     check("2 a PASS row in a folder that did not exist reads exit 0", rc == 0, "rc=%s %s" % (rc, out[-200:]))
-    check("2 the lane reads a PASS as the last verdict line", RL.VERDICT_LINE.match(out.splitlines()[-1] if out.strip() else "") is not None, out[-200:])
     rc, out = scene("FAIL")
     check("2 a FAIL row reads exit 1", rc == 1, "rc=%s %s" % (rc, out[-200:]))
-    check("2 the lane reads the FAIL as charged to the mod", RL.MOD_ROW.match(out.splitlines()[-1] if out.strip() else "") is not None, out[-200:])
     for mode, label in (("UNMEASURED", "an UNMEASURED row"), ("aborted", "a dead probe channel (15:01Z, no map)"),
                         ("other_rows", "a run without the row"), ("scene_failed", "a scene that never built"),
                         ("crash", "a script that wrote nothing"), ("truncated", "a half-written JSON"),

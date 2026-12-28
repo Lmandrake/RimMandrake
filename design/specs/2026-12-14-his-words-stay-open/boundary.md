@@ -90,8 +90,6 @@ words) and binds it. A direct line marked mine is the Conductor's: no pipeline l
 - **only-answered-and-noted-release-by-hand.** `answered` and `noted` take several keys and keep the reason;
   `list --released` shows them; no other verb clears an entry.
 - **bind-with-no-target-opens-a-direct-line-marked-mine.** The line is filed, marked mine and bound.
-- **a-direct-line-of-said-bind-is-never-offered-to-a-lane.** `list_home.offer` leaves a direct line marked mine (any
-  ticket that `list_shape.filer_owns` names) out of its offer.
 - **the-reply-end-prints-an-unbound-entry-then-holds-it.** At the first Stop that finds an entry of this session
   unbound, the hook records it and the next prompt prints it with the command that binds it; at a later Stop with the
   same entry still unbound, `said_stop.py` holds the reply (exit 2) with that command, while the switch is ON.

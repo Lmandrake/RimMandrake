@@ -59,19 +59,9 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_contin
   launches fresh: no `--resume`, the brief is the given brief, a fresh-session header, the progress record and the
   previous run's brief, and the output's first line says it went fresh and why. A small session, or one with no
   progress record, resumes as before.
-- **a-holder-resume-is-not-turned-fresh.** `launch --resume SESSION --planned-resume` resumes as given, whatever the
-  context and the progress record. The holder launchers (`maturation.launch_mod`, `maturation_autonomy.launch_brief`)
-  pass `--planned-resume` with every `--resume` (found by the fresh reader of this fix: without it, every holder session
-  between 150k and 400k with a `PROGRESS:` note was turned fresh, against his 400k card).
 - **the-briefs-require-a-progress-note.** The detached footer (`FOOTER`), the pilot's sitting brief and the builder
   role `src/RimMandrake/rimflow/roles/builder.md` (which `.claude/agents/rm-testpilot.md` points at) each tell the run to write a `PROGRESS:` note on its item after each experiment or
   step, with its theory, experiment, reading and next action.
-- **the-token-estimate-is-the-measured-ratio.** `modledger.tokens(text)` is the character count divided by
-  `chars_per_token` in `modledger.json` (1.8, measured), rounded up; a config without it fails by name.
-- **the-packet-bound-counts-real-tokens.** A packet built under a budget of 15000 holds at most 27,000 characters (it
-  held up to 60,000 bytes under `bytes / 4`), or says OVER BUDGET. The config's `packet_budget_tokens` is 25,000 real
-  tokens (about 45,000 characters); measured 2026-11-21, the three pilot mods' launch packets fell from 49,324-59,820
-  characters to 41,477-43,177, and FlowWorks' never-dropped part (about 22.4k tokens with the holder lines) still fits.
 - **a-pilot-sitting-launches-with-its-agent.** The Maturation tick's Test Pilot step launches with `RM_CLAUDE_AGENT`
   `rm-testpilot` in its env; `launch_argv` then passes `--agent rm-testpilot`; the sitting brief says the role file is
   the system prompt and does not ask for a Read of it. `launch --agent NAME` sets the same env.

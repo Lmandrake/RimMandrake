@@ -41,8 +41,8 @@ def range_mods(root, mod, spec):
     """The mod folders the range loads: the mod's own folder, or, for a mod built inside other mods' folders
     (design/concepts/<Mod>/code_home.json), the folder of each home; then each scene's needs_mods. A homed mod has no
     package of its own, and scene.open resolves only mod folders (DirectSun, 2026-12-12: MOD_NOT_LOADED: DirectSun)."""
-    import rerun_relation
-    homes = None if (Path(root) / 'src' / 'RimMandrake' / mod).is_dir() else rerun_relation.code_homes(mod, str(root))
+    import mod_built
+    homes = None if (Path(root) / 'src' / 'RimMandrake' / mod).is_dir() else mod_built.named_homes(str(root), mod)
     own = [h['folder'].rstrip('/').rsplit('/', 1)[-1] for h in homes] if homes else [mod]
     return own + sorted({name for row in spec['scenes'] for name in row.get('needs_mods', [])} - set(own))
 
@@ -1397,11 +1397,6 @@ def main(argv=None):
         if args.speed and args.verb not in ('rehearse', 'visit'):
             ap.error('--speed is for rehearsal and visits only')
         if args.verb in ('rehearse', 'visit', 'plant-fire'):
-            import report_cards
-            # rehearse makes the standing save, and plant-fire probes the range itself: neither is refused for its absence
-            gate = report_cards.live_gate(str(ROOT), args.mod, makes_save=args.verb in ('rehearse', 'plant-fire'))
-            if gate['state'] != report_cards.GATE_OPEN:
-                raise R.RangeFault('live gate: ' + '; '.join(gate['why']))
             if args.verb == 'visit':
                 saved = read_gate(ROOT, args.mod, purpose='visit', scene_name=args.scene)
                 if saved['state'] != 'FIXTURE_READY':

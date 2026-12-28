@@ -25,12 +25,9 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
                     changed FOLLOWED module or a launch it cannot read owes the whole row)
   source escapes    selftest_source_escapes.warns (changed .py files compile with no SyntaxWarning; its probe first)
   call sites        control.sites_in (changed src/RimMandrake .py files: a systemd-run call on neither list of control.py)
-  work starters     work_starters.start_calls (changed rimflow and Utils .py files; a start that NOT_STARTERS does not
-                    name runs the census here, and the faults of the changed files are this lint's)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
-which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
-the nightly and refuses nothing (part 3 of the page).
+which the door then runs with no deadline (publish._STYLE["whole"]).
 
   style_door.py --files <path>...       judge these changed paths in this tree (the tree of this file)
   style_door.py --files-from <file>     the same, one path a line
@@ -209,7 +206,7 @@ def trap(repo, changed):
 def restore(repo, changed):
     """proof_restore_check on the changed proofs: a new settings or def write with no restore on a throw, and a baseline
     entry of a changed file that its fix left too high. The whole tree is read when the check or its harness changes
-    (the selftest's row), and in the nightly."""
+    (the selftest's row)."""
     L = _imp("proof_restore_check")
     paths = [p for p in changed if p.startswith("src/") and p.endswith((".py", ".cs")) and _exists(repo, p)]
     if not paths:
@@ -245,7 +242,7 @@ def live_settings(repo, changed):
 
 def retired_era(repo, changed):
     """selftest_retired_era_gone on the changed paths: an era path, an era text line, a retired role or thing. An allow
-    row that matches nothing, and installed units, are read whole (its row, and the nightly)."""
+    row that matches nothing, and installed units, are read whole (its row)."""
     L = _imp("selftest_retired_era_gone", RIMFLOW)
     paths = [p for p in changed if _exists(repo, p)]
     _materialise(repo, L.INDEX)       # design/RimMandrake/ is outside the sparse door tree
@@ -352,24 +349,6 @@ def call_sites(repo, changed):
             if L.call_site_file(p[len(SRC):]) for s in L.sites_in(p[len(SRC):], t) if not s["routed"]]
 
 
-def work_starts(repo, changed):
-    """work_starters.census for the changed files. Most changes make no start call, or one that NOT_STARTERS names, and
-    build no call graph; else the census (14 s) says whether a starter on the list reaches the call."""
-    mine = [p[len(SRC):] for p in changed if p.startswith((R, U)) and p.endswith(".py") and _exists(repo, p)]
-    if not mine:
-        return []
-    L = _imp("work_starters", RIMFLOW)
-    try:
-        g = L.Graph(os.path.join(repo, SRC.rstrip("/")))
-        if not any("%s::%s" % (rel, q) not in L.NOT_STARTERS for rel in mine
-                   if rel in g.paths and rel not in L.NOT_STARTERS for q, _line, _what in L.start_calls(g, rel)):
-            return []
-        bad = L.census(g.root, graph=g)
-    except L.Unreadable as e:
-        raise OSError("the census of work starters could not look: %s" % e)
-    return [SRC + b for b in bad if b.split(":", 1)[0] in mine]
-
-
 def def_dump(repo, changed):
     L = _imp("lint_def_existence")
     baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
@@ -399,7 +378,7 @@ LINTS = (
     Lint("trap", [U + "trap_lint.py"], [U + "trap_lint.py", U + "trap_lint_baseline.json"], trap,
          "follow the rule's route named on the line, or allow the line on purpose with a `# trap-ok: <why>` comment"),
     # whole-tree audits whose rows read every proof or every test (28 s and 17 s a door, 2026-12-14..20): the door reads
-    # the change's own files here; the row runs when the check itself changes, and in the nightly. rows=[]: no row is
+    # the change's own files here; the row runs when the check itself changes. rows=[]: no row is
     # judged out by them, their rows are selected by their own inputs only
     Lint("restore", [], [U + "proof_restore_check.py", U + "modcheck/suite.py"], restore,
          "put each settings or def write back to the PRIOR value on every exit path (a try whose finally writes it "
@@ -424,13 +403,13 @@ LINTS = (
          [U + "selftest_biome_twins_retired.py"], ("src/*.xml", "src/*.cs", "src/*.py")),
     # the effort and title scans of every launch (two pipeline tests of 12 s and 9 s on each Python publish, 0 reds in
     # 692 doors 2026-12-14..20): the change's own launches here; the row reads the tree when the reader or a module the
-    # launches call into changes, and in the nightly
+    # launches call into changes
     Lint("launches", [], [U + "launch_permissions.py"], launches,
          "add EF.effort_args(model) and JT.title_args(\"<Intention>\", <detail>) to the launch named "
          "(design/specs/2026-11-25-effort-ladder/boundary.md, design/specs/2026-12-04-job-titles/boundary.md)",
          [U + "launch_permissions.py"], ("*",)),
     # every tracked .py compiled at each Python publish (5.3 s at 661 doors 2026-12-14..20, never red): the change's own
-    # .py files here; the row reads the tree when the check changes, and in the nightly
+    # .py files here; the row reads the tree when the check changes
     Lint("source escapes", [], [U + "selftest_source_escapes.py"], source_escapes,
          "write the backslash as a raw string (r\"...\") or double it, or repair the syntax the compiler names",
          [U + "selftest_source_escapes.py"], ("*.py",)),
@@ -440,9 +419,6 @@ LINTS = (
          "start the unit through control.launch_unit, or name the file in control.NOT_PIPELINE (or the function in "
          "control.BOOKKEEPING) with its reason (src/RimMandrake/rimflow/control.py)", [R + "selftest_control.py"],
          ("src/RimMandrake/*.py",)),
-    Lint("work starters", [], [R + "work_starters.py"], work_starts,
-         "name it in STARTERS or NOT_STARTERS of src/RimMandrake/rimflow/work_starters.py",
-         [R + "selftest_work_starters_census.py"], (R + "*.py", U + "*.py")),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),

@@ -860,11 +860,6 @@ def is_named_id(iid):
 PROJECT_SLOT = "RIMMANDRAKE"    # current project Name; the stable registry Id remains rimmaster
 
 
-def with_project_slot(name):
-    """A machine-minted name gets slot 1 if it lacks one: OPS_FIX_X -> RIMMANDRAKE_OPS_FIX_X. Idempotent."""
-    return name if str(name).split("_")[0] in project_slots()[0] else PROJECT_SLOT + "_" + name
-
-
 # Machine-generated id families whose FORMAT other code parses (first_touch.SUFFIX, owner_queue):
 # the machines that mint them predate the owner's 2026-11-05 grammar and their regexes would all have to move with a rename.
 # Closed list, each entry a whole shape; a human-chosen name never matches one. Move a family out by changing its minter
@@ -1517,13 +1512,6 @@ def game_a_lock_record(g="a", machine=None):
             "role_unit": r.get("role_unit"), "alive": bool(r.get("alive"))}
 
 
-def touched_age_seconds(d):
-    try:
-        return max(0, int(time.time() - calendar.timegm(time.strptime(d["touched"], "%Y-%m-%dT%H:%M:%SZ"))))
-    except (KeyError, TypeError, ValueError):
-        return None
-
-
 def append(ev, path=None):
     """Validate, then write ONE line under an exclusive lock. Returns the byte offset.
 
@@ -1995,7 +1983,7 @@ class Item(object):
 
     __slots__ = ("id", "title", "kind", "owner", "row", "target", "needs", "state",
                  "blocked", "blocked_reason", "blocked_on", "blocked_until", "blocked_kind", "blocked_also",
-                 "blocked_lift_at", "wait_until", "wait_reason", "wait_at", "window_note", "wakes", "started_at",
+                 "blocked_lift_at", "wait_until", "wait_reason", "wakes", "started_at",
                  "provider", "provider_reason", "provider_user",
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
@@ -2022,8 +2010,6 @@ class Item(object):
         self.wait_until = self.wait_reason = None   # a dated wait (RO2)
         self.provider = self.provider_reason = None  # the mark "this runs on <provider>" (start_check: PROVIDERS)
         self.provider_user = False  # True: the mark's event carries his words (ownerSaid / byCard) = an ORDER; else a preference
-        self.wait_at = None         # when the current wait was set (owed.window_act reads a WINDOW ACT: note against it)
-        self.window_note = None     # (ts, text) of the newest note starting WINDOW ACT: (owed.WINDOW_NOTE)
         self.wakes = None           # an owed line's timer or class: `file --wakes`, then the newest WAKES: note (owed.py)
         # the direct line (boundary 2026-12-05-direct-line): (ts, text, mark, unit). mark "mine" (the Conductor works it;
         # no lane starts it), "open" (one free worker may start it on the short path), "taken" (a run started an open
@@ -2661,9 +2647,8 @@ def as_true_reading(item):
 
 def _provider_is_order(ev, provider):
     """-> True when a provider mark is an ORDER: its event carries his words (`ownerSaid`) or his card (`byCard`). Any
-    other mark (a filer's, a program's, a standing ruling's `perRuling`) is a preference that the router leaves when its
-    provider has been out of room for over a day (work_router.stale_order). Page: standing_rulings.md §Any provider can do
-    any pipeline job."""
+    other mark (a filer's, a program's, a standing ruling's `perRuling`) is a preference and parks nothing
+    (start_check.ordered_park)."""
     return bool(provider) and bool(ev.get("ownerSaid") or ev.get("byCard"))
 
 
@@ -3040,9 +3025,9 @@ def _apply_item_verb(ev, index, item, seat, world):
         if item.state not in ("proposed", "ready", "doing"):
             raise TransitionError("%s is `%s`: only open, unfinished work waits (proposed, ready or doing)."
                                   % (item.id, item.state))
-        item.wait_until, item.wait_reason, item.wait_at = ev["until"], ev["reason"], ev.get("ts")
+        item.wait_until, item.wait_reason = ev["until"], ev["reason"]
     elif verb == "unwait":
-        item.wait_until = item.wait_reason = item.wait_at = None
+        item.wait_until = item.wait_reason = None
     elif verb == "block":
         # 🔑 TERMINAL MEANS TERMINAL, and this guard named ONE of the three terminal
         # states. `block` does not route through `_transition` (blocked is a flag, not a
@@ -3214,8 +3199,6 @@ def _apply_item_verb(ev, index, item, seat, world):
             item.ring_clear = True
             item.ring_clear_note = (ev.get("ts"), str(ev.get("text") or "").strip())
         _fold_direct_note(item, ev)
-        if str(ev.get("text") or "").lstrip().startswith("WINDOW ACT:"):     # owed.WINDOW_NOTE (boundary
-            item.window_note = (ev.get("ts"), str(ev["text"]).strip())      # 2026-11-29-conductor-waits-taken-by-run)
         if str(ev.get("text") or "").lstrip().startswith("WAKES:"):          # owed.WAKES_NOTE: the line's timer or
             item.wakes = str(ev["text"]).strip()                            # class, read by owed.wakes_of
     elif verb == "reconcile":

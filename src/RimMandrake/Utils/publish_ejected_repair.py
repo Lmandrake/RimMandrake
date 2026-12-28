@@ -89,6 +89,12 @@ def restore(P, top, up, head, requested, say=print):
     return tip
 
 
+def door_list(P, tree):
+    """-> every check of the publish door in `tree`, keyed by (test, args): the pipeline tests and the tree checks."""
+    rows = list((P.pipeline_cfg(tree) or {}).get("tests", ())) + list((P._committed(tree, P.TREE_CHECKS) or {}).get("checks", ()))
+    return {(c["test"], tuple(c.get("args") or ())): c for c in rows}
+
+
 def validate(P, top, head, up, requested=None):
     import tip_eject as E
     restores = markers(P, top, up, head)
@@ -99,14 +105,14 @@ def validate(P, top, head, up, requested=None):
     if len(restores) != len(set(restores)):
         raise P.Refuse('the candidate repeats an automatic ejection restoration')
     with P.full_head_tree(top, head, what='automatic-ejection repair') as tree:
-        final_checks = P.nightly_door_list(tree)
+        final_checks = door_list(P, tree)
         for revert in restores:
             row = record(P, top, revert, up)
             paths, why = E.revert_paths(top, row['commit'])
             if why or not P.run(top, 'diff', '--quiet', revert + '^', head, '--', *paths, check=False).returncode:
                 raise P.Refuse('restoring the ejected unit requires a real repair to that unit')
             with P.selection_tree(top, row.get('tip') or row['commit']) as old:
-                old_checks = P.nightly_door_list(old)
+                old_checks = door_list(P, old)
             for check in dict.fromkeys(row.get('checks') or [row['check']]):
                 previous = [(key, c) for key, c in old_checks.items() if key[0] == check]
                 if not previous or any(key not in final_checks for key, _ in previous):

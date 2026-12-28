@@ -54,8 +54,7 @@ def test_request_validated():
     r = req()
     check(r["by"] == "BENCH" and r["why"] == "v3 trial" and r["mode"] == "run" and r["at"] == T - 60
           and set(r) == {"at", "by", "why", "mode"}, "request: the defaults (mode run for a run_token_cap role)")
-    for kw, text in (({"role": "Nobody"}, "no role"), ({"by": ""}, "--by"), ({"why": " "}, "--why"),
-                     ({"mode": "alarm"}, "mode"), ({"mode": "event"}, "mode"), ({"mode": "quick"}, "mode")):
+    for kw, text in (({"role": "Nobody"}, "no role"), ({"mode": "alarm"}, "mode"), ({"mode": "event"}, "mode"), ({"mode": "quick"}, "mode")):
         try:
             req(**kw)
             check(False, "request %r refused" % kw)
@@ -113,19 +112,6 @@ def test_waits_keep_request():
     acts = decide(st2)
     check(not launches(acts) and "run_now" not in st2["roles"]["Arbiter"]
           and any("expired" in x.get("why", "") for x in acts), "a request older than RUN_NOW_TTL_S expires, said")
-
-
-def test_missing_role_clone_is_named():
-    """RIMMANDRAKE_REMOVE_RETIRED_V3_ROLES_FROM_ACTIVE_RULES_STILL_LISTED: DesignerCodex's clone had been removed, and the
-    run-now said the concept has no stage.json (init it first), which is false: the clone it looked in was missing."""
-    clone = os.path.join(RL.role_clones.ROOT, "NoSuchRole")
-    sch = SD.sched(roles=[SD.arbiter(enabled=False, stage_machine="designer_stage", clone=clone)])
-    try:
-        RL.run_now_request(sch, {"role": "Arbiter", "by": "BENCH", "why": "x", "mode": None,
-                                 "concept": "design/concepts/Cauldron"}, T)
-        check(False, "a run-now on a role whose clone is missing is refused")
-    except ValueError as e:
-        check("role_clones.py ensure NoSuchRole" in str(e), "the refusal names the missing clone and its repair: %s" % e)
 
 
 def test_enabled_role_slot_untouched():
@@ -191,30 +177,8 @@ def test_execute_launches_disabled_role():
     check(not got and rs.get("run_now"), "PAUSE at launch: not launched, the request given back")
 
 
-def test_cli_writes_request():
-    root = tempfile.mkdtemp(prefix="run_now_cli_")
-    sch_path = os.path.join(root, "sched.json")
-    with open(sch_path, "w") as f:
-        json.dump(SD.SF.fill({"seats": {}, "roles": [SD.arbiter(enabled=False)], "alarm_item": "X"}), f)
-    base = ["run-now", "--schedule", sch_path, "--root", root, "--role", "Arbiter", "--by", "BENCH", "--why", "trial"]
-    rc = RL.main(base)
-    check(rc == 0 and not os.path.exists(os.path.join(root, "state.json")), "run-now without --apply writes nothing")
-    rc = RL.main(base + ["--apply"])
-    st = json.load(open(os.path.join(root, "state.json")))
-    r = st["roles"]["Arbiter"]["run_now"]
-    check(rc == 0 and r["by"] == "BENCH" and r["why"] == "trial",
-          "run-now --apply writes the request into the state")
-    check(RL.main(base + ["--apply"]) == 1, "a second request while one is pending is refused (cancel it first)")
-    check(RL.main(["run-now", "--schedule", sch_path, "--root", root, "--role", "Arbiter", "--cancel", "--apply"]) == 0
-          and "run_now" not in json.load(open(os.path.join(root, "state.json")))["roles"]["Arbiter"],
-          "--cancel withdraws it")
-    check(RL.main(base + ["--mode", "alarm", "--apply"]) == 2, "a bad request exits 2")
-    check(RL.main(["run-status", "--root", root, "--role", "Arbiter"]) == 0, "run-status reads it")
-
-
 TESTS = (test_request_validated, test_launch_disabled_role_once, test_refusals_consume, test_waits_keep_request,
-         test_enabled_role_slot_untouched, test_missing_role_clone_is_named, test_launch_role_override, test_execute_launches_disabled_role,
-         test_cli_writes_request)
+         test_enabled_role_slot_untouched, test_launch_role_override, test_execute_launches_disabled_role)
 
 
 def main():

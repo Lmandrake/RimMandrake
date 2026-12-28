@@ -68,20 +68,13 @@ class SavedEmpty(unittest.TestCase):
    (root/'src/RimMandrake'/mod/'saved_range.py').write_text("def read(session,staged):return {'value':'ERROR','evidence':{'family':'PASS'}}\n")
    rows=[];missing=[];E.certificate_rows(root,mod,table,{'check_one':[('bar_one','check_one')]},lambda *args:rows.append(args),missing,timeout=30);self.assertEqual(len(rows),1);self.assertTrue(missing)
 
- def test_actual_certificate_routes_public_reader_instead_of_suite_fallback(self):
-  sys.path.insert(0,str(HERE.parent/'rimflow'));import judge_certificate as J
-  with tempfile.TemporaryDirectory(prefix='empty-range-') as tmp:
-   root=Path(tmp);mod,_,table,_=self.fixture(root,"def read(session,staged):return {'bar_one':{'evidence':{'outcome':'PASS'}}}\n");rows=[];missing=[]
-   J._asks_on_empty_game(str(root),table,lambda *args:rows.append(args),missing)
-   self.assertEqual(len(rows),1);self.assertEqual(rows[0][2:4],('asks_on_empty_game','REFUSED'));self.assertFalse(missing)
-
 
 def t_actual_public_reader():SavedEmpty().test_actual_public_reader_and_nested_pass_mutant()
 def t_strict_mapping_and_absence():
  t=SavedEmpty();t.test_mapping_arity_missing_and_returned_errors_never_complete();t.test_actual_leaningscrub_public_reader_errors_before_any_side_effect()
 def t_sandbox_stays_closed():SavedEmpty().test_sandbox_refuses_import_call_process_socket_and_caught_write()
 def t_certificate_conserves_errors():
- t=SavedEmpty();t.test_certificate_call_helper_refuses_nested_pass_and_preserves_errors();t.test_certificate_malformed_partial_timeout_and_mixed_pass_error_never_complete();t.test_actual_certificate_routes_public_reader_instead_of_suite_fallback()
+ t=SavedEmpty();t.test_certificate_call_helper_refuses_nested_pass_and_preserves_errors();t.test_certificate_malformed_partial_timeout_and_mixed_pass_error_never_complete()
 def main():
  try:
   for test in (t_actual_public_reader,t_strict_mapping_and_absence,t_sandbox_stays_closed,t_certificate_conserves_errors):test()

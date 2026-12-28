@@ -83,20 +83,6 @@ def t_refusals():
     ok(MB.tier_def("gimmesomeslack") is MB.TIERS["gimmesomeslack"], "a TIERS key is still its own record")
 
 
-def t_sides_agree():
-    ok(LR.MODS_TIER == MB.MODS_TIER_PREFIX and LR.MODS_TIER_BASE == MB.MODS_TIER_BASE
-       and tuple(LR.MODS_TIER_ALWAYS) == tuple(MB.MODS_TIER_ALWAYS) and LR.MODS_TIER_MAX == MB.MODS_TIER_MAX,
-       "proof_lines and modset_builder agree on the mods__ form")
-    ok(hasattr(MB, LR.MODS_TIER_MARK), "the marker the round reads at a build's sha (%s) is modset_builder's" % LR.MODS_TIER_MARK)
-    import testq
-    import tier_load
-    ok(testq.tier_problem("mods__mandrake_rm_flowworks") is None and testq.tier_problem("mods__A") is not None,
-       "testq accepts a mods__ tier at submit and refuses a malformed one")
-    ok("tier_def(tier) is None" in open(tier_load.__file__, encoding="utf-8").read(),
-       "tier_load measures a mods__ tier instead of calling it unknown")
-    ok(MB.tier_arg("mods__base") == "mods__base", "--tier takes a mods__ name")
-
-
 def t_cherry_picker():
     """Every tier carries Cherry Picker when it is installed, so the full list's cut beasts stay cut
     (RIMMANDRAKE_KEEP_CUT_BEASTS_OFF_TEST_TIERS); not installed is no quieter list: it is simply absent here, and
@@ -226,7 +212,6 @@ def main():
     t_scan_shares_folders()
     t_round_trip()
     t_refusals()
-    t_sides_agree()
     print("selftest_modset_builder_mods_tier: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
     return 1 if FAILS else 0
 

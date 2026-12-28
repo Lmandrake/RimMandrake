@@ -7,7 +7,6 @@
     "src/RimMandrake/Utils/ops_watch_rules.json",
     "design/specs/2026-12-15-timer-cost/boundary.md",
     "src/RimMandrake/Utils/systemd/rm-.service.d/50-timer-cost.conf",
-    "src/RimMandrake/Utils/systemd/testq-.service.d/50-timer-cost.conf",
     "src/RimMandrake/Utils/systemd/account-plan.service.d/50-timer-cost.conf",
     "src/RimMandrake/Utils/systemd/timer-guard.service.d/50-timer-cost.conf",
     "src/RimMandrake/Utils/systemd/*.timer",

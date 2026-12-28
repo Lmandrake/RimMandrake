@@ -38,7 +38,7 @@ ACCEPTED_MAPS = ("settlement",)  # the map kinds a bar accepts when its test nam
 OVERLAY_STAMPS = ("TUNED", "SAVE_DIRTY")
 OVERLAY_STAMP = re.compile(r"^(\S+) [0-9a-f]{12}$")
 ACCEPT_SCRIPT = re.compile(r"scene\.py\s+accept\s+(\S+?\.py)(?:\s|$)")
-HUNT_PARTS = ("what", "why_it_matters", "next_step", "cost")    # hunt_open.py's FIELDS (standing_rulings.md §Live tests, 5)
+HUNT_PARTS = ("what", "why_it_matters", "next_step", "cost")    # standing_rulings.md §Live tests, 5
 # the four answers a summary gives besides a verdict; each has its own exit code
 READ, ZERO, NONE, NO_LOOK, FAILED = "READ", "ZERO", "NONE", "COULD NOT LOOK", "FAILED"
 EXIT = {READ: 0, ZERO: 3, NONE: 4, NO_LOOK: 5, FAILED: 6}
@@ -238,8 +238,8 @@ def _fold(members, scene, build, spec):
 
 def hunts(runs):
     """-> [notice]: a hunt opens on an UNRESOLVED run that is serious (one sighting is enough) or whose symptom is seen
-    again. A notice names the four parts the policy asks (a part the run did not write is named missing) and the
-    hunt_open.py command that tells the Conductor; this module writes no log and no note."""
+    again. A notice names the four parts the policy asks (a part the run did not write is named missing) and
+    the words that tell the Conductor; this module writes no log and no note."""
     open_ = [h for h in runs if h["now"] == LK.UNRESOLVED]
     seen = {}
     for h in open_:
@@ -263,8 +263,6 @@ def hunts(runs):
             line.get("scene"), line["run"], n["opened"], " ".join("%s: %s." % (k.replace("_", " "), parts.get(k) or
                                                                                "MISSING, the run's writer owes it")
                                                                    for k in HUNT_PARTS))
-        n["command"] = ["python3", "src/RimMandrake/rimflow/hunt_open.py", "<the mod's item>"] + [
-            a for k in HUNT_PARTS for a in ("--" + k.replace("_", "-"), str(parts.get(k) or ""))]
         out.append(n)
     return out
 

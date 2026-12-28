@@ -105,12 +105,6 @@ def play(contract):
 def main():
     fails = []
     contract = json.load(open(CONTRACT, encoding="utf-8"))["scenes"][SCENE]
-    try:
-        sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
-        import judge_beside
-        judge_beside.check_scene_contract(contract)
-    except Exception as exc:   # a malformed contract is refused by the look itself
-        fails.append("the committed contract is refused: %s" % exc)
     states, look, fake, rows = play(contract)
     caps, reads = list(contract["captures"]), list(contract.get("state_reads") or ())
     scene_bad = [r["id"] for r in rows if r["class"] != "LOOK" and r["status"] != "PASS"]

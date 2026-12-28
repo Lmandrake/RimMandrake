@@ -1,4 +1,4 @@
-"""contracts.jsonl -- the one JSONL line policy. STDLIB ONLY: the dispatcher tick, close_evidence (imported by every
+"""contracts.jsonl -- the one JSONL line policy. STDLIB ONLY: the dispatcher tick (imported by every
 recording tool) and the SteveDesktop worker import this without paying for pydantic.
 
 Every physical line becomes exactly one of:

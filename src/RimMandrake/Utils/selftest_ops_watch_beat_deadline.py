@@ -3,7 +3,7 @@
 killed at METRONOME_DEADLINE, so ops_watch's real filer starts a filing only when it and the publish still fit.
 
 Beat 1749 (2026-11-05, the first real sense beat) met 13 pending alarm filings and was killed at 15 s mid-filing.
-Real ops_watch.real_filer against a fake ingest module whose spawn takes 0.4 s. Expect: with no deadline every alarm
+Real ops_watch.real_filer against a fake ledger_publish module whose spawn takes 0.4 s. Expect: with no deadline every alarm
 is filed; with a deadline near, the late ones come back FILING_DEFERRED, the publish still runs, and run_alarms counts
 no try and logs no file_failed for a deferred one, leaving it PENDING for the next pass."""
 import os
@@ -20,9 +20,9 @@ os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops")
 os.environ["RM_DATA_ROOT"] = str(TMP / "data")
 os.environ.pop("METRONOME_DEADLINE", None)
 (TMP / "ops").mkdir()
-ing_dir = TMP / "clone" / "src/RimMandrake/Utils/testq"
+ing_dir = TMP / "clone" / "src/RimMandrake/Utils"
 ing_dir.mkdir(parents=True)
-(ing_dir / "ingest.py").write_text('''
+(ing_dir / "ledger_publish.py").write_text('''
 import time
 CALLS = []
 PUBLISHED = []
@@ -96,22 +96,5 @@ lk.close()
 
 # 6. the brake release starts before the collectors; with no room left in the beat it is not waited for (no flag:
 # it runs on in its own session and its reading says how it ended); outside a beat its failure is a flag
-import subprocess  # noqa: E402
-os.environ["METRONOME_DEADLINE"] = "%.3f" % (time.time() + 2)
-_p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(4)"], start_new_session=True)
-_t = time.time()
-_r = OW.steve_release_finish({"proc": _p, "out": TMP / "rel_a.out"})
-ok(_r == [] and time.time() - _t < 1.0 and _p.poll() is None,
-   "brake release: no room in the beat -> not waited for, no flag, still running (%s, %.1f s)" % (_r, time.time() - _t))
-_p.kill()
-_p.wait()
-os.environ.pop("METRONOME_DEADLINE", None)
-with open(TMP / "rel_b.out", "w") as _fh:
-    _p = subprocess.Popen([sys.executable, "-c", "import sys; print('boom'); sys.exit(2)"], stdout=_fh,
-                          stderr=subprocess.STDOUT, start_new_session=True)
-_r = OW.steve_release_finish({"proc": _p, "out": TMP / "rel_b.out"})
-ok(len(_r) == 1 and _r[0]["rule"] == "brake_release" and "exit 2" in _r[0]["detail"] and "boom" in _r[0]["detail"],
-   "brake release outside a beat: waited for, a failing exit is a flag naming its output: %s" % _r)
-
 print("FAIL (%d)" % len(FAILS) if FAILS else "PASS")
 sys.exit(1 if FAILS else 0)

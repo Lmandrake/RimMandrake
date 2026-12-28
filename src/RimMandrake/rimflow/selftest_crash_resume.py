@@ -496,14 +496,8 @@ def t_finish_keeps_the_session_and_says_who_resumes():
         "continue" in s and "kicked" in s for s in rec.get("steps") or []), rec.get("steps"))
 
 
-    ln = {k: SR.crash_line(dict(rec, status="running", result=None, **v), boots()()) for k, v in (
-        ("bundle", {"env": {"RM_WORK_BUNDLE": "WB-x"}}), ("silent", {"at": 0, "clone": "/none"}))}
-    check(name + ": a bundle's run and a long silent run are not promised", not ln["bundle"][0] and not ln["silent"][0]
-          and "not resumed by itself" in ln["silent"][1], ln)
-    write(os.path.join(STATE, "maturation", "state.json"), json.dumps({"mods": {"M": {"ingame_auto": [{"unit": unit}]}}}))
-    got = SR.crash_line(rec, boots()())
-    check(name + ": a run in the tick's books is the tick's", not got[0] and "tick retries it" in got[1], got)
-    os.remove(os.path.join(STATE, "maturation", "state.json"))
+    silent = SR.crash_line(dict(rec, status="running", result=None, at=0, clone="/none"), boots()())
+    check(name + ": a long silent run is not promised", not silent[0] and "not resumed by itself" in silent[1], silent)
     for what, w in (("closed", {"closed": lambda item: True}), ("voided", {"gate": lambda r, i: ("voided", "the run is voided")})):
         got = SR.crash_line(rec, boots()(), world=fakes(**w))
         check(name + ": a %s run is not promised" % what, not got[0] and what in got[1], got)

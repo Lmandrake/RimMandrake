@@ -224,8 +224,8 @@ def t_a_census_lint_judges_the_changed_files():
 
 def t_the_trap_lint_judges_the_changed_files():
     """style-lints-judge-the-changes-own-files, the trap lint: a whole-tree parse of every tracked script took 27 s at each
-    Python-touching door (796b998b42). The style door reads the changed scripts and the case twins they take part in; the
-    whole-tree row is nightly_only, and a change to the lint's baseline owes it at the door."""
+    Python-touching door (796b998b42). The style door reads the changed scripts and the case twins they take part in;
+    a change to the lint's baseline owes the whole-tree reading."""
     script = "src/RimMandrake/WreckedMachines/art_source/Redraw_x/wait_probe.py"
     T = "src/RimMandrake/Utils/trap_lint.py"
     with fixture() as fx:
@@ -247,29 +247,26 @@ def t_the_trap_lint_judges_the_changed_files():
         got, err, out = gate(fx, rev4, [base])
         check(err is None and got and T in got["whole"], "a change to the lint's baseline owes its whole-tree row",
               (err, got, out))
-    rows = {c["test"]: c for c in json.load(open(os.path.join(REPO, P.TREE_CHECKS)))["checks"]}
-    check(rows[T].get("nightly_only") and T not in [c["test"] for c in P.tree_selection(REPO, [script], {"checks": [rows[T]]})],
-          "the whole-tree trap row is nightly_only: no door or tip check selects it", rows[T])
 
 
 def t_whole_tree_audits_judge_the_changed_files():
     """style-lints-judge-the-changes-own-files, the two whole-tree audits that cost the most door seconds (2026-12-14..20:
     proof_restore 28 s at 482 doors, live settings 17 s at 646): the style door reads the changed proof or test with the
-    audit's own scanner, and the audit's row is selected only by its own files (and runs whole in the nightly)."""
+    audit's own scanner, and the audit's row is selected only by its own files."""
     proof = "src/RimMandrake/WreckedMachines/proof/restore_probe.py"
     test = "src/RimMandrake/WreckedMachines/selftest_settings_probe.py"
     leak = 'def run(b):\n    b.call("jawa/mod_settings_field", action="set", field="enabled", value="false")\n'
     kept = ('def run(b):\n    prior = b.call("jawa/mod_settings_field", action="get", field="enabled")\n    try:\n'
             '        b.call("jawa/mod_settings_field", action="set", field="enabled", value="false")\n    finally:\n'
             '        b.call("jawa/mod_settings_field", action="set", field="enabled", value=prior)\n')
-    live = 'from pathlib import Path\nHERE = Path(__file__).parent\nopen(HERE / "list_dispatch.json")\n'
-    fixture_read = 'from pathlib import Path\nHERE = Path(__file__).parent\nopen(HERE / "fixtures" / "list_dispatch.json")\n'
+    live = 'from pathlib import Path\nHERE = Path(__file__).parent\nopen(HERE / "dispatcher_schedule.json")\n'
+    fixture_read = 'from pathlib import Path\nHERE = Path(__file__).parent\nopen(HERE / "fixtures" / "dispatcher_schedule.json")\n'
     with fixture() as fx:
         rev = commit(fx, {proof: leak, test: live})
         got, err, out = gate(fx, rev, [proof, test])
         check(err is not None and "REPAIR: restore: %s:2: unrestored-on-throw raw" % proof in str(err),
               "a changed proof that writes a setting with no restore on a throw is a REPAIR line", (err, out))
-        check(err is not None and "REPAIR: live settings: %s:3: list_dispatch.json read live" % test in str(err),
+        check(err is not None and "REPAIR: live settings: %s:3: dispatcher_schedule.json read live" % test in str(err),
               "a changed test that reads a live settings file is a REPAIR line", (err, out))
         rev2 = commit(fx, {proof: kept, test: fixture_read})
         got, err, out = gate(fx, rev2, [proof, test])
@@ -277,7 +274,7 @@ def t_whole_tree_audits_judge_the_changed_files():
     rows = {c["test"]: c for c in json.load(open(os.path.join(REPO, P.TREE_CHECKS)))["checks"]}
     audits = ["src/RimMandrake/Utils/selftest_proof_restore_check.py",
               "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py"]
-    picked = {c["test"] for c in P.tree_selection(REPO, [proof, test, "src/RimMandrake/rimflow/list_dispatch.py"],
+    picked = {c["test"] for c in P.tree_selection(REPO, [proof, test, "src/RimMandrake/rimflow/finished_tickets.py"],
                                                   {"checks": [rows[a] for a in audits]})}
     check(not picked, "a change to a proof or a test selects neither whole-tree audit row", picked)
     own = {c["test"] for c in P.tree_selection(REPO, ["src/RimMandrake/Utils/proof_restore_check.py"],
@@ -289,7 +286,7 @@ def t_name_rules_judge_the_changed_files():
     """style-lints-judge-the-changes-own-files, the three name rules whose rows read every tracked file (2026-12-14..20:
     retired era 8.1 s at 941 doors, one path seam 5.9 s at 705, retired word 36 s at 73): the style door reads the
     changed paths with each rule's own scanner; each row is selected only by its own files, and reads whole (an allow
-    row that matches nothing, an installed unit) in the nightly."""
+    row that matches nothing, an installed unit)."""
     seam = "src/RimMandrake/WreckedMachines/art_source/Redraw_x/seam_probe.py"
     word = "src/RimMandrake/rimflow/zz_probe_tool.py"
     page = "src/RimMandrake/rimflow/roles/zz_probe.md"
@@ -316,10 +313,10 @@ def t_name_rules_judge_the_changed_files():
 
 def t_a_change_reader_that_cannot_look_owes_its_row():
     """style-lints-judge-the-changes-own-files: a reader whose whole-tree row is selected only by its own files (restore,
-    live settings, retired era, retired word, one path seam, biome twins, launches, source escapes, call sites, work starters) that cannot look leaves its row OWED at this
+    live settings, retired era, retired word, one path seam, biome twins, launches, source escapes, call sites) that cannot look leaves its row OWED at this
     door (WHOLE), so the change is read by the whole row instead of by nothing."""
     picked = [x for x in SD.LINTS if not x.rows]
-    check(len(picked) == 10 and all(x.whole and x.scope for x in picked),
+    check(len(picked) == 9 and all(x.whole and x.scope for x in picked),
           "each change reader names the row it stands in for and the paths it reads", [(x.name, x.whole) for x in picked])
     saved = [(x, x.judge) for x in picked]
 
@@ -333,7 +330,7 @@ def t_a_change_reader_that_cannot_look_owes_its_row():
         for x, j in saved:
             x.judge = j
     owed = {row for _n, row in res["whole"]}
-    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 10,
+    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 9,
           "a reader that cannot look owes its whole-tree row, and says it could not look", res)
 
 
@@ -400,10 +397,10 @@ def t_source_escapes_read_on_the_change():
 
 def t_an_inputs_only_row_is_not_picked_by_the_import_graph():
     """style-lints-judge-the-changes-own-files: a row marked inputs_only is selected by its inputs and its own file only.
-    The import graph follows every file a check names as text and that file's imports (steering_numbers reads
-    maturation.py as text; its closure was 689 files), so without the mark the row ran at nearly every landing."""
-    row = {"test": "src/RimMandrake/rimflow/steering_numbers.py", "inputs": ["src/RimMandrake/rimflow/roles/*.md"]}
-    near = ["src/RimMandrake/rimflow/list_dispatch.py"]
+    The import graph follows every file a check names as text and that file's imports (one closure was 689 files), so
+    without the mark the row ran at nearly every landing."""
+    row = {"test": "src/RimMandrake/rimflow/upkeep.py", "inputs": ["src/RimMandrake/rimflow/roles/*.md"]}
+    near = ["src/RimMandrake/rimflow/mod_owner_hold.py"]
     plain = P.tree_selection(REPO, near, {"checks": [row]})
     marked = P.tree_selection(REPO, near, {"checks": [dict(row, inputs_only=True)]})
     own = P.tree_selection(REPO, [row["test"]], {"checks": [dict(row, inputs_only=True)]})
@@ -535,7 +532,7 @@ def t_the_door_does_not_run_a_lint_row_twice():
           "the-door-does-not-run-a-lint-row-twice: a lint row read green on the change leaves the door's selection", kept)
     with patch.dict(P._STYLE, judged=frozenset(), whole=frozenset()):
         check(P.style_judged_out(list(rows)) == rows,
-              "the-door-does-not-run-a-lint-row-twice: outside a door (a tip check, a nightly) every row stays")
+              "the-door-does-not-run-a-lint-row-twice: outside a door (a tip check) every row stays")
     with fixture() as fx:
         rev = commit(fx, {"src/RimMandrake/Utils/time_budget_lint.py":
                           open(os.path.join(fx, "src/RimMandrake/Utils/time_budget_lint.py")).read() + "\n"})
@@ -543,57 +540,6 @@ def t_the_door_does_not_run_a_lint_row_twice():
         check(err is None and "src/RimMandrake/Utils/time_budget_lint.py" not in got["judged"]
               and "src/RimMandrake/Utils/time_budget_lint.py" in got["whole"],
               "the-door-does-not-run-a-lint-row-twice: a change that edits a lint row's own file keeps that row", got)
-
-
-def t_the_could_not_look_lint_reports_and_does_not_block():
-    """Part 3: the could-not-look lint's row is nightly-only with --report; the door's and the tip check's selection
-    never takes it (a change that edits it included, and an unknown change set); the nightly's list keeps it."""
-    import json
-    cfg = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
-    rows = [c for c in cfg["checks"] if c["test"].endswith("could_not_look_lint.py")]
-    check(len(rows) == 1 and str(rows[0].get("nightly_only") or "").strip() and "--report" in rows[0].get("args", ()),
-          "the-could-not-look-lint-reports-and-does-not-block: its row is nightly-only, with --report, and names why", rows)
-    lint = "src/RimMandrake/Utils/could_not_look_lint.py"
-    for changed in ([lint], None, [P.TREE_CHECKS], ["src/RimMandrake/rimflow/maturation.py"]):
-        got = [c["test"] for c in P.tree_selection(REPO, changed, cfg)]
-        check(lint not in got, "the-could-not-look-lint-reports-and-does-not-block: the door's and the tip check's "
-              "selection never takes it (changed=%s)" % (changed if changed is None else changed[0]), got[:5])
-    check(any(c["test"] == lint and "--report" in (c.get("args") or ()) for c in P.nightly_door_list(REPO).values()),
-          "the-could-not-look-lint-reports-and-does-not-block: the nightly runs it, as a report")
-    import tip_check as TC
-    # Read the actual alarm selector. Its equivalent refactoring must not fail
-    # this check, while a real widening of nightly-only tree checks must fail.
-    with tempfile.TemporaryDirectory(prefix="tests-earn-alarm-") as alarm_root:
-        for state_field in ("alarmed", "ejected"):
-            with patch.object(TC, "_selected", return_value=({}, {"checks": rows}, None)), \
-                    patch.object(TC.TB, "setting", return_value=(False, "fixture")):
-                selected, _, _ = TC._range_selected(REPO, [], "base", "tip",
-                                                {state_field: {lint: "fixture alarm"}}, None, alarm_root)
-            check(lint not in selected,
-                  "the-could-not-look-lint-reports-and-does-not-block: %s does not select the nightly report" % state_field,
-                  selected)
-        ordinary = {"test": "fixture_pipeline.py"}
-        with patch.object(TC, "_selected", return_value=({}, None, {"tests": [ordinary]})), \
-                patch.object(TC.TB, "setting", return_value=(False, "fixture")):
-            selected, _, _ = TC._range_selected(REPO, [], "base", "tip",
-                                            {"alarmed": {ordinary["test"]: "fixture alarm"}}, None, alarm_root)
-        check(ordinary["test"] in selected,
-              "the-could-not-look-lint-reports-and-does-not-block: a real alarm still selects its pipeline check", selected)
-    with tempfile.TemporaryDirectory(prefix="tests-earn-report-") as rdir:
-        plant = os.path.join(rdir, "planted.py")
-        _put(rdir, "planted.py", "def probe():\n    return read_file() or []\n")
-        r = subprocess.run([sys.executable, os.path.join(HERE, "could_not_look_lint.py"), "--files",
-                            plant, "--report"], env=dict(os.environ, PUBLISH_RM_ROOT=rdir),
-                           capture_output=True, text=True, timeout=600)
-        report = os.path.join(rdir, "could-not-look", "new_places.json")
-        try:
-            with open(report, encoding="utf-8") as f:
-                new = json.load(f)["new"]
-        except (OSError, ValueError, KeyError) as e:
-            new = str(e)
-        check(r.returncode == 0 and "REPORT:" in r.stdout and new == ["NEW %s:2 or-empty in probe" % plant],
-              "the-could-not-look-lint-reports-and-does-not-block: --report exits 0 and writes the planted finding "
-              "to the default report", (new, r.stdout[-300:]))
 
 
 def _py(fx, rel, *args):
@@ -641,7 +587,7 @@ def _rec(rows, reds=()):
 
 
 def t_record_holds_every_red():
-    """record-holds-every-red: a tip check run with a red rc, a red of a REFUSED publish and a nightly FAIL each enter
+    """record-holds-every-red: a tip check run with a red rc, and a red of a REFUSED publish each enter
     Record.reds; a red of a publish that landed and a green run do not."""
     TB = P._test_budget()
     d = tempfile.mkdtemp(prefix="tests-earn-rec-")
@@ -658,9 +604,8 @@ def t_record_holds_every_red():
         TB.read_door(lines("door", [{"result": "REFUSED: x", "checks": [{"test": "door_red.py", "s": 9, "rc": 1}]},
                                     {"result": "PUBLISHED abc", "checks": [{"test": "landed_red.py", "s": 9, "rc": 1}]}]),
                      rec)
-        TB.read_nightly(lines("night", [{"tests": {"night_fail.py": ["FAIL", 9], "night_pass.py": ["PASS", 9]}}]), rec)
-        check(rec.reds == {"tip_red.py", "tip_new_red.py", "door_red.py", "night_fail.py"},
-              "record-holds-every-red: tip rc red, new_reds entry, refused door red and nightly FAIL are reds; a landed "
+        check(rec.reds == {"tip_red.py", "tip_new_red.py", "door_red.py"},
+              "record-holds-every-red: tip rc red, new_reds entry, and refused door red are reds; a landed "
               "red and greens are not", sorted(rec.reds))
     finally:
         shutil.rmtree(d, ignore_errors=True)
@@ -697,7 +642,7 @@ def t_a_landing_runs_the_tests_that_earn_their_place():
 
 def t_the_door_runs_the_same_rule():
     """the-door-runs-the-same-rule: under the budget the door runs only the tests that earn their place, prints the
-    rest and notes them `to_nightly` in its timing record; the fit never sees them."""
+    rest and notes them `unearned` in its timing record; the fit never sees them."""
     TB = P._test_budget()
     rec = _rec({"red.py": 60.0, "slow.py": 60.0, "cheap.py": 1.0, "edited.py": 60.0}, reds={"red.py"})
     prows = [{"test": t} for t in ("red.py", "slow.py", "cheap.py", "edited.py")]
@@ -719,17 +664,16 @@ def t_the_door_runs_the_same_rule():
     check(names == ["cheap.py", "edited.py", "red.py"] and "slow.py" not in fitted.get("tests", ()),
           "the-door-runs-the-same-rule: the door runs the red, the cheap and the edited test, never fits the slow one",
           (names, fitted))
-    check("1 go to the nightly: slow.py" in out.getvalue(), "the-door-runs-the-same-rule: the door says what goes to "
-          "the nightly", out.getvalue())
-    check(notes.get("to_nightly") == ["slow.py"] and "slow.py" not in (notes.get("deferred") or ()),
-          "the-door-runs-the-same-rule: the door notes left tests `to_nightly` (not `deferred`) in its timing record",
+    check("not run: slow.py" in out.getvalue(), "the-door-runs-the-same-rule: the door says what does "
+          "not run", out.getvalue())
+    check(notes.get("unearned") == ["slow.py"] and "slow.py" not in (notes.get("deferred") or ()),
+          "the-door-runs-the-same-rule: the door notes left tests `unearned` (not `deferred`) in its timing record",
           notes)
 
 
-def t_the_tip_check_leaves_the_rest_to_the_nightly():
-    """the-tip-check-leaves-the-rest-to-the-nightly: on a landing the tip check runs the tests that earn their place,
-    records today's count and the left tests, logs both counts, moves the pointer on them, and adds the left tests to the
-    day's list with the range; with the one setting off it runs today's selection."""
+def t_the_tip_check_runs_the_same_rule():
+    """the-tip-check-runs-the-same-rule: on a landing the tip check runs the tests that earn their place,
+    records today's count and the left tests, logs both counts, moves the pointer on them, with the one setting off it runs today's selection."""
     saved = {k: os.environ.get(k) for k in ("PUBLISH_RM_ROOT", "RM_UNDER_SELFTEST")}
     import selftest_test_budgets as STB
     TB, TC, VP = STB.TB, STB.TC, STB.VP
@@ -751,23 +695,19 @@ def t_the_tip_check_leaves_the_rest_to_the_nightly():
         clone, first = two_checks()
         tip = STB.land(clone, "good again", "a green change")
         reading, out = STB.run_tip(clone, [])
-        check(reading.get("read_rule_selected") == 2 and reading.get("to_nightly") == ["check_b.py"]
+        check(reading.get("read_rule_selected") == 2 and reading.get("unearned") == ["check_b.py"]
               and reading["selected"] == 1 and reading["ran"] == ["check_a.py"] and reading["moved"],
-              "the-tip-check-leaves-the-rest-to-the-nightly: the red check runs, the slow green one is left, the pointer "
+              "the-tip-check-runs-the-same-rule: the red check runs, the slow green one is left, the pointer "
               "moves", (reading, out[-600:]))
-        check("read rule 2, 1 to the nightly" in out, "the-tip-check-leaves-the-rest-to-the-nightly: the journal line "
+        check("read rule 2, 1 not run" in out, "the-tip-check-runs-the-same-rule: the journal line "
               "says both counts", out[-400:])
-        doc, _why = TB.read_landing_left(STB.ROOT)
-        e = (doc.get("tests") or {}).get("check_b.py") or {}
-        check(e.get("base") == first and e.get("tip") == tip, "the-tip-check-leaves-the-rest-to-the-nightly: the day's "
-              "list holds the left test with its range", doc)
         # the one setting off: today's selection
         clone, first = two_checks()
         TB.write_setting(False, "selftest", STB.ROOT)
         STB.land(clone, "good again", "a green change")
         reading, out = STB.run_tip(clone, [])
-        check(sorted(reading["ran"]) == ["check_a.py", "check_b.py"] and not reading.get("to_nightly"),
-              "the-tip-check-leaves-the-rest-to-the-nightly: with the one setting off every selected check runs",
+        check(sorted(reading["ran"]) == ["check_a.py", "check_b.py"] and not reading.get("unearned"),
+              "the-tip-check-runs-the-same-rule: with the one setting off every selected check runs",
               (reading, out[-400:]))
         # an edit of the slow check's own file: it runs
         clone, first = two_checks()
@@ -775,7 +715,7 @@ def t_the_tip_check_leaves_the_rest_to_the_nightly():
         STB.git(clone, "commit", "-qam", "edit b"), STB.git(clone, "push", "-q", "origin", "main")
         STB.land(clone, "good again", "a green change")
         reading, out = STB.run_tip(clone, [])
-        check("check_b.py" in reading["ran"], "the-tip-check-leaves-the-rest-to-the-nightly: a test the change edits "
+        check("check_b.py" in reading["ran"], "the-tip-check-runs-the-same-rule: a test the change edits "
               "runs", (reading, out[-400:]))
         # an alarmed check runs whatever the rule says
         clone, first = two_checks()
@@ -783,8 +723,8 @@ def t_the_tip_check_leaves_the_rest_to_the_nightly():
             f.write(__import__("json").dumps({"alarmed": {"check_b.py": TC.fix_item("check_b.py")}}))
         STB.land(clone, "good again", "a green change")
         reading, out = STB.run_tip(clone, [])
-        check("check_b.py" in reading["ran"] and not reading.get("to_nightly"),
-              "the-tip-check-leaves-the-rest-to-the-nightly: an alarmed check runs whatever the rule says",
+        check("check_b.py" in reading["ran"] and not reading.get("unearned"),
+              "the-tip-check-runs-the-same-rule: an alarmed check runs whatever the rule says",
               (reading, out[-400:]))
     finally:
         for k, v in saved.items():
@@ -794,134 +734,6 @@ def t_the_tip_check_leaves_the_rest_to_the_nightly():
                 os.environ[k] = v
 
 
-def t_the_nightly_runs_what_the_landings_left_first():
-    """the-nightly-runs-what-the-landings-left-first: the nightly's plan places the day's left tests before the record
-    order; a test the nightly ran leaves the day's list; a red the list held comes back with its range."""
-    TB = P._test_budget()
-    rec = _rec({"best.py": 1.0, "left.py": 100.0})
-    rec.catches["best.py"] = 5.0
-    dk, _mk, dl, _ml = TB.nightly_plan(["best.py", "left.py"], [], rec, budget_s=100.0, door_workers=1, mod_workers=1,
-                                       first=["left.py"])
-    check(dk == ["left.py"] and dl == ["best.py"], "the-nightly-runs-what-the-landings-left-first: a left test goes "
-          "before a better score", (dk, dl))
-    root = tempfile.mkdtemp(prefix="tests-earn-ll-")
-    try:
-        TB.note_landing_left(["a.py", "b.py"], "base1", "tip1", root)
-        TB.note_landing_left(["a.py"], "base2", "tip2", root)
-        doc, _ = TB.read_landing_left(root)
-        check(doc["tests"]["a.py"]["base"] == "base1" and doc["tests"]["a.py"]["tip"] == "tip2",
-              "the-nightly-runs-what-the-landings-left-first: the day's list keeps the first base and the newest tip",
-              doc)
-        fired = TB.settle_landing_left({"a.py"}, ["a.py", "z.py"], root)
-        doc, _ = TB.read_landing_left(root)
-        check(set(fired) == {"a.py"} and fired["a.py"]["base"] == "base1" and set(doc["tests"]) == {"b.py"},
-              "the-nightly-runs-what-the-landings-left-first: a ran test leaves the list; its red comes back with the "
-              "range", (fired, doc))
-    finally:
-        shutil.rmtree(root, ignore_errors=True)
-
-
-def _nightly_runner_cases():
-    """the runner's side: run_selftests.nightly_plan puts the day's list first; nightly_publish_door settles it."""
-    import pathlib
-    import run_selftests as RS
-    import nightly_scope
-    TB = P._test_budget()
-    root = os.environ["PUBLISH_RM_ROOT"]
-    tree = tempfile.mkdtemp(prefix="tests-earn-rs-")
-    try:
-        os.makedirs(os.path.join(tree, os.path.dirname(P.TREE_CHECKS)), exist_ok=True)
-        open(os.path.join(tree, P.TREE_CHECKS), "w").write('{"checks": []}')
-        TB.note_landing_left(["left.py"], "b", "t", root)
-        rec = _rec({"best.py": 3000.0, "left.py": 3000.0})
-        rec.catches["best.py"] = 9.0
-        with patch.object(P, "nightly_door_list", return_value={("best.py", ()): {"test": "best.py"},
-                                                                ("left.py", ()): {"test": "left.py"}}), \
-                patch.object(nightly_scope, "tests_for", return_value={"tests": []}), \
-                patch.object(TB, "record", return_value=rec), \
-                patch.object(TB, "workers_now", return_value=(1, "fixture")), \
-                patch.object(TB, "setting", return_value=(True, "fixture")), \
-                contextlib.redirect_stdout(io.StringIO()):
-            plan = RS.nightly_plan(pathlib.Path(tree), __import__("types").SimpleNamespace(remainder=False, workers=1))
-        check(plan["door"] == {"left.py"}, "the-nightly-runs-what-the-landings-left-first: the runner's plan runs the "
-              "day's left test before a better score", plan["door"])
-
-        def door(top, only=None, deadline=None, results=None, estimate=None):
-            results.update({"left.py": ("FAIL", 1.0)})
-            return 1, ("s" * 40, ["left.py"])
-        RS._NIGHTLY[0] = dict(plan, results={})
-        try:
-            with patch.object(P, "nightly_door_checks", side_effect=door), contextlib.redirect_stdout(io.StringIO()):
-                RS.nightly_publish_door(pathlib.Path(tree))
-            fired = RS._NIGHTLY[0].get("fired") or {}
-        finally:
-            RS._NIGHTLY[0] = None
-        doc, _ = TB.read_landing_left(root)
-        check(set(fired) == {"left.py"} and fired["left.py"]["base"] == "b" and "left.py" not in (doc.get("tests") or {}),
-              "a-nightly-red-files-the-tip-check-alarm: the runner settles the day's list and keeps the red with its "
-              "range for the alarm", (fired, doc))
-    finally:
-        shutil.rmtree(tree, ignore_errors=True)
-
-
-def t_a_nightly_red_files_the_tip_check_alarm():
-    """a-nightly-red-files-the-tip-check-alarm: a nightly red of a test the landings left files tip_check.alarm with the
-    day's range and the revert of the range's commits that touch it; the runner hands the list up to nightly_scope."""
-    import json
-    import run_selftests as RS
-    d = tempfile.mkdtemp(prefix="tests-earn-alarm-")
-    try:
-        repo = os.path.join(d, "repo")
-        os.makedirs(repo)
-        git(repo, "init", "-q", "-b", "main")
-        with open(os.path.join(repo, "a.txt"), "w") as f:
-            f.write("one\n")
-        with open(os.path.join(repo, "check_a.py"), "w") as f:
-            f.write("print('ok')\n")
-        os.makedirs(os.path.join(repo, os.path.dirname(P.TREE_CHECKS)), exist_ok=True)
-        with open(os.path.join(repo, P.TREE_CHECKS), "w") as f:
-            json.dump({"checks": [{"test": "check_a.py", "inputs": ["a.txt"]}]}, f)
-        git(repo, "add", "-A"), git(repo, "commit", "-qm", "base")
-        base = git(repo, "rev-parse", "HEAD")
-        with open(os.path.join(repo, "a.txt"), "w") as f:
-            f.write("two\n")
-        git(repo, "commit", "-qam", "touch the input")
-        tip = git(repo, "rev-parse", "HEAD")
-        got = []
-        P.landing_left_alarms(repo, {"check_a.py": {"base": base, "tip": tip, "since": "today"}},
-                              alarm=lambda top, t, why, revert, tip=None: got.append((t, why, revert, tip)))
-        check(len(got) == 1 and got[0][0] == "check_a.py" and "%s..%s" % (base[:12], tip[:12]) in got[0][1]
-              and got[0][2] == "git revert --no-edit %s" % tip[:12] and got[0][3] == tip,
-              "a-nightly-red-files-the-tip-check-alarm: the alarm names the day's range and offers the revert", got)
-        up = os.path.join(d, "up.json")
-        RS._NIGHTLY[0] = {"fired": {"check_a.py": {"base": base, "tip": tip}}}
-        try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                RS.nightly_publish_alarm(repo, ("sha", ["check_a.py"]), {"RM_NIGHTLY_ALARM_OUT": up})
-        finally:
-            RS._NIGHTLY[0] = None
-        check(json.load(open(up)).get("left", {}).get("check_a.py", {}).get("tip") == tip,
-              "a-nightly-red-files-the-tip-check-alarm: the runner hands the left reds up to nightly_scope", open(up).read())
-        left = {"check_a.py": {"base": base, "tip": tip}}
-        with patch.object(P, "landing_left_alarms") as lla, \
-                patch.object(P.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")), \
-                contextlib.redirect_stdout(io.StringIO()):
-            P.nightly_red_alarm(repo, "a" * 40, ["check_a.py"], {}, left=left)
-        check(lla.called and lla.call_args.args[1] == left, "a-nightly-red-files-the-tip-check-alarm: the nightly's "
-              "alarm files the tip check's alarm of each left red", lla.call_args_list)
-        _nightly_runner_cases()
-        src = open(os.path.join(HERE, "nightly_scope.py"), encoding="utf-8").read()
-        check('left=got.get("left")' in src, "a-nightly-red-files-the-tip-check-alarm: nightly_scope passes them on")
-    finally:
-        shutil.rmtree(d, ignore_errors=True)
-
-
-def _jc():
-    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
-    import judge_certificate as J
-    return J
-
-
 def _put(root, rel, text):
     full = os.path.join(root, rel)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -929,154 +741,38 @@ def _put(root, rel, text):
         f.write(text)
 
 
-def t_a_shared_helper_is_no_input_of_a_mod_check():
-    """Part 4: a mod check's stamp covers the mod's own files and the shared helpers its row names in `reads_decide` with
-    the result each decides; a helper named only in `reads` is no input, so a repair of its form stales no mod check."""
-    J = _jc()
-    root = tempfile.mkdtemp(prefix="tests-earn-helper-")
-    try:
-        U, R, M = "src/RimMandrake/Utils/", "src/RimMandrake/rimflow/", "src/RimMandrake/Mod/"
-        for rel, text in ((M + "About/About.xml", "<ModMetaData/>"), (M + "Source/K.cs", "class K {}"),
-                          (M + "selftest_m.py", "print(1)"), (U + "helper.py", "x = 1"), (R + "harness.py", "y = 1"),
-                          (U + "selftest_ds.py", "print(2)"), (U + "lint_rules.py", "RULES = 1")):
-            _put(root, rel, text)
-        row = {"file": M + "selftest_m.py", "reads": [M + "Source/K.cs", U + "helper.py", R + "harness.py",
-                                                      U + "selftest_ds.py", U + "lint_rules.py"]}
-        paths = J.test_paths(root, row)
-        check(U + "helper.py" not in paths and R + "harness.py" not in paths,
-              "part 4: a Utils or rimflow helper named only in reads is no input of the stamp", paths)
-        check(M + "Source/K.cs" in paths and M + "selftest_m.py" in paths and U + "selftest_ds.py" in paths,
-              "part 4: the mod's own files and a test script kept in Utils stay inputs", paths)
-        b0 = J.test_build(root, row)
-        _put(root, U + "helper.py", "x = 1  # a repair of form, longer")
-        _put(root, R + "harness.py", "y = 1  # a repair of form, longer")
-        check(J.test_build(root, row) == b0, "part 4: a change to an unstated helper leaves the mod check's build")
-        stated = dict(row, reads_decide={U + "lint_rules.py": "every FAIL line comes from a rule here"})
-        b1 = J.test_build(root, stated)
-        check(U + "lint_rules.py" in J.test_paths(root, stated) and b1 != b0,
-              "part 4: a helper named in reads_decide with the result it decides is an input", J.test_paths(root, stated))
-        _put(root, U + "lint_rules.py", "RULES = 2  # a rule changed")
-        check(J.test_build(root, stated) != b1, "part 4: a change to a stated helper stales the check")
-        check(U + "lint_rules.py" not in J.test_paths(root, dict(row, reads_decide={U + "lint_rules.py": " "})),
-              "part 4: a reads_decide entry with no stated result states nothing")
-        check("src/RimMandrake/Utils" not in J.test_paths(root, dict(row, reads=row["reads"] + ["src/RimMandrake/Utils/"])),
-              "part 4: a read of the whole Utils folder is a helper too")
-        own = {"file": U + "helper.py", "reads": []}
-        check(U + "helper.py" in J.test_paths(root, own), "part 4: a row's own file is an input wherever it lies")
-    finally:
-        shutil.rmtree(root, True)
-
-
-def t_a_move_alone_keeps_a_red_proof():
-    """Part 4: a red proof or a grandfather of a test moved out of Utils stands for the moved file when the move alone
-    changed it (its paths written back and the one shim line dropped give the proven bytes); any other edit owes it again."""
-    J = _jc()
-    root = tempfile.mkdtemp(prefix="tests-earn-move-")
-    try:
-        git(root, "init", "-q")
-        old_rel, new_rel = "src/RimMandrake/Utils/selftest_m_fuzz.py", "src/RimMandrake/Mod/selftest_m_fuzz.py"
-        body = ('"""run: python3 src/RimMandrake/Utils/selftest_m_fuzz.py"""\nimport sys\nimport winbuild\n'
-                'sys.exit(winbuild.run("Utils/selftest_m_fuzz.py"))\n')
-        _put(root, old_rel, body)
-        _put(root, "src/RimMandrake/Mod/About/About.xml", "<ModMetaData/>")
-        git(root, "add", "-A")
-        git(root, "commit", "-qm", "base")
-        old_blob = git(root, "rev-parse", "HEAD:" + old_rel)
-        shim = "import os as _os, sys as _sys; _sys.path.insert(0, 'Utils')  # shim"
-        _put(root, J.TEST_MOVES, '{"shim": %s, "moves": [{"from": "%s", "to": "%s"}]}' % (
-            __import__("json").dumps(shim), old_rel, new_rel))
-        os.remove(os.path.join(root, old_rel))
-        moved = body.replace("Utils/selftest_m_fuzz.py", "Mod/selftest_m_fuzz.py").replace("import sys\n", shim + "\nimport sys\n", 1)
-        _put(root, new_rel, moved)
-        old_cmd = "python3 " + old_rel + " --fuzz-only a"
-        seen = {"rc": 1, "command": old_cmd, "test_blob": old_blob, "file": old_rel}
-        row = {"file": new_rel, "command": "python3 " + new_rel + " --fuzz-only a"}
-        blob = J.test_blob(root, row)
-        check(J.moved_only(root, old_blob, new_rel), "part 4: the moved file differs from the proven bytes by the move alone")
-        check(J._red_proof_matches(root, row, seen, blob), "part 4: the red proof of the old path and command stands for the move")
-        check(not J._red_proof_matches(root, dict(row, command=row["command"] + " --more"), seen, blob),
-              "part 4: a command that differs by more than the move owes the proof again")
-        check(J.grandfather_stands(root, old_blob, blob, new_rel), "part 4: a grandfather of the old bytes stands for the move")
-        _put(root, new_rel, moved.replace("sys.exit(", "sys.exit(0 and "))
-        check(not J.moved_only(root, old_blob, new_rel) and not J._red_proof_matches(root, row, seen, J.test_blob(root, row)),
-              "part 4: an edit beyond the move owes the proof again")
-        check(not J.grandfather_stands(root, old_blob, J.test_blob(root, row), new_rel),
-              "part 4: an edit beyond the move ends the grandfather")
-        _put(root, new_rel, moved)
-        os.remove(os.path.join(root, J.TEST_MOVES))
-        check(not J._red_proof_matches(root, row, seen, blob), "part 4: with no move recorded nothing carries")
-    finally:
-        shutil.rmtree(root, True)
-
-
-def t_the_selftest_preserves_the_inherited_rm_root():
-    TB = P._test_budget()
-    with tempfile.TemporaryDirectory(prefix="tests-earn-inherited-") as root:
-        TB.note_landing_left(["left.py"], "pending-base", "pending-tip", root)
-        before, _ = TB.read_landing_left(root)
-        probe = (
-            "import runpy, sys\n"
-            "test = runpy.run_path(sys.argv[1])\n"
-            "test['_nightly_runner_cases']()\n"
-            "sys.exit(bool(test['BAD']))\n"
-        )
-        r = subprocess.run([sys.executable, "-B", "-c", probe, __file__],
-                           env=dict(os.environ, PUBLISH_RM_ROOT=root), capture_output=True, text=True, timeout=600)
-        after, _ = TB.read_landing_left(root)
-        check(r.returncode == 0 and after == before,
-              "the nightly runner fixture leaves the inherited root's pending test and range intact",
-              (before, after, r.stdout, r.stderr))
-
-
 def t_unit_starts_read_on_the_change():
-    """style-lints-judge-the-changes-own-files, call sites and work starters: a new systemd-run call in a file that neither
-    list names went red on main after the door deferred both censuses (door_cgroup.py, tip_check.py, design_triage.py at
-    f0a1d22a94a, tip_red-20261224052216). The style door reads the changed files with the two censuses' own rules."""
+    """style-lints-judge-the-changes-own-files, call sites: a new systemd-run call in a file that the list does not name
+    went red on main after the door deferred the census (door_cgroup.py, tip_check.py at f0a1d22a94a,
+    tip_red-20261224052216). The style door reads the changed files with the census's own rule."""
     plant = "src/RimMandrake/Utils/zz_unit_probe.py"
-    path = os.path.join(REPO, plant)
     src = 'import subprocess\n\n\ndef main():\n    subprocess.run(["systemd-run", "--user", "true"], timeout=60)\n'
     real_text, real_exists = SD._text, SD._exists
-    CT, WS = SD._imp("control", SD.RIMFLOW), SD._imp("work_starters", SD.RIMFLOW)
-    if os.path.exists(path):
-        raise RuntimeError("%s exists: the plant would hide it" % path)
-    real_files = WS.files
-    with tempfile.TemporaryDirectory() as d:
-        probe = os.path.join(d, "zz_unit_probe.py")
-        with open(probe, "w", encoding="utf-8") as fh:
-            fh.write(src)
-        SD._text = lambda repo, rel: src if rel == plant else real_text(repo, rel)
-        SD._exists = lambda repo, rel: rel == plant or real_exists(repo, rel)
-        WS.files = lambda root: dict(real_files(root), **{"Utils/zz_unit_probe.py": probe})
-        try:
-            red = SD.judge(REPO, [plant])["red"]
-            check(len([x for x in red if x.startswith("REPAIR: call sites: %s:5: main() UNROUTED" % plant)]) == 1,
-                  "a changed file with an unlisted systemd-run call is a call sites REPAIR line", red)
-            check(len([x for x in red if x.startswith("REPAIR: work starters: %s:5 main() starts work" % plant)]) == 1,
-                  "the same file is a work starters REPAIR line", red)
-            CT.NOT_PIPELINE["Utils/zz_unit_probe.py"] = WS.NOT_STARTERS["Utils/zz_unit_probe.py"] = "a planted probe"
-            red = SD.judge(REPO, [plant])["red"]
-            check(not [x for x in red if "call sites" in x or "work starters" in x],
-                  "the file named on both lists is green", red)
-        finally:
-            SD._text, SD._exists, WS.files = real_text, real_exists, real_files
-            CT.NOT_PIPELINE.pop("Utils/zz_unit_probe.py", None)
-            WS.NOT_STARTERS.pop("Utils/zz_unit_probe.py", None)
-    listed = "src/RimMandrake/Utils/design_triage.py"
-    red = SD.judge(REPO, [listed])["red"]
-    check(not [x for x in red if "call sites" in x or "work starters" in x], "a listed file of the tree is green", red)
-    res = SD.judge(REPO, ["src/RimMandrake/rimflow/work_starters.py"])
-    check(("work starters", "src/RimMandrake/rimflow/selftest_work_starters_census.py") in res["whole"],
-          "a change to the starters list owes the whole census", res)
+    CT = SD._imp("control", SD.RIMFLOW)
+    if os.path.exists(os.path.join(REPO, plant)):
+        raise RuntimeError("%s exists: the plant would hide it" % plant)
+    SD._text = lambda repo, rel: src if rel == plant else real_text(repo, rel)
+    SD._exists = lambda repo, rel: rel == plant or real_exists(repo, rel)
+    try:
+        red = SD.judge(REPO, [plant])["red"]
+        check(len([x for x in red if x.startswith("REPAIR: call sites: %s:5: main() UNROUTED" % plant)]) == 1,
+              "a changed file with an unlisted systemd-run call is a call sites REPAIR line", red)
+        CT.NOT_PIPELINE["Utils/zz_unit_probe.py"] = "a planted probe"
+        red = SD.judge(REPO, [plant])["red"]
+        check(not [x for x in red if "call sites" in x], "the file named on the list is green", red)
+    finally:
+        SD._text, SD._exists = real_text, real_exists
+        CT.NOT_PIPELINE.pop("Utils/zz_unit_probe.py", None)
+    red = SD.judge(REPO, ["src/RimMandrake/Utils/tip_check.py"])["red"]
+    check(not [x for x in red if "call sites" in x], "a listed file of the tree is green", red)
 
 
 def main():
-    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_biome_twins_read_on_the_change, t_launches_read_on_the_change, t_source_escapes_read_on_the_change, t_unit_starts_read_on_the_change, t_an_inputs_only_row_is_not_picked_by_the_import_graph, t_style_lints_are_never_deferred,
+    for t in (t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_biome_twins_read_on_the_change, t_launches_read_on_the_change, t_source_escapes_read_on_the_change, t_unit_starts_read_on_the_change, t_an_inputs_only_row_is_not_picked_by_the_import_graph, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
-              t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
+              t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,
-              t_the_nightly_runs_what_the_landings_left_first, t_a_nightly_red_files_the_tip_check_alarm,
-              t_the_tip_check_leaves_the_rest_to_the_nightly, t_a_shared_helper_is_no_input_of_a_mod_check,
-              t_a_move_alone_keeps_a_red_proof):
+              t_the_tip_check_runs_the_same_rule):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0

@@ -22,7 +22,7 @@ Each row is a Water terrain the biome paints (its BiomeDef's terrains, or a Wate
 | RM_Miasma | 22 | RM_WaterBrineShallow | RM_Liquid_Brine | BreakOnly | drinks (Q12 native rule, BreakOnly) |
 | RM_Pyrelands | 9 | Riverbank | RM_Liquid_FreshWater | Potable | drinks (potable for everyone) |
 | RM_Pyrelands | 9 | WaterShallow | RM_Liquid_FreshWater | Potable | drinks (potable for everyone) |
-| RM_Stillsand | 16 | RM_DeepSand | RM_Liquid_NotDrinkable | Never | not water: deep sand; Water-tagged for wading only (DEEP_SAND_FIX_READS_AS_FRESHWATER) |
+| RM_Stillsand | 14 | RM_DeepSand | RM_Liquid_NotDrinkable | Never | not water: deep sand; Water-tagged for wading only (DEEP_SAND_FIX_READS_AS_FRESHWATER) |
 | RM_TheChill | 10 | RM_PropaneDeep | RM_Liquid_Propane | Never | drinks (home water, nativeWater) |
 | RM_TheChill | 10 | RM_PropaneShallow | RM_Liquid_Propane | Never | drinks (home water, nativeWater) |
 | RM_TheChill | 10 | RM_SolidPropane | RM_Liquid_Propane | Never | not water: frozen propane, a solid |

@@ -22,10 +22,9 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils"), os.path.join
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
-_TMP_DIRS = [tempfile.mkdtemp(prefix="fr_ld_"), tempfile.mkdtemp(prefix="fr_wb_")]
-atexit.register(lambda: [shutil.rmtree(d, ignore_errors=True) for d in _TMP_DIRS])
-os.environ["RM_LIST_DISPATCH_DIR"], os.environ["RM_WORK_BUNDLE_DIR"] = _TMP_DIRS
-SHA, PATH, MAKER = "44c696d883", "src/RimMandrake/rimflow/list_effect.py", "rm-detached-bench-a-fix-1795700000"
+# The check that the reader tickets of the ledger carry: no program writes it now, and `holds` still answers it.
+HISTORIC = "cmd:python3 src/RimMandrake/rimflow/fresh_reader.py holds %s %s"
+SHA, PATH = "44c696d883", "src/RimMandrake/rimflow/list_effect.py"
 
 
 def FR():
@@ -33,29 +32,15 @@ def FR():
     return fresh_reader
 
 
-def fixture_ticket():
-    """An existing reader ticket as the lane reads it."""
-    f = FR()
-    return {"state": "proposed", "blocked": False, "effect": f.effect(SHA, [PATH]), "verdict": "fails", "depth": 0,
-            "waits_on": [], "out": "DIRTY %s (never marked clean)" % PATH, "title": f.title(SHA, [PATH], MAKER)}
-
-
 def t_existing_reader_checks_still_work():
-    it = fixture_ticket()
     f = FR()
-    assert f.parse_title(it["title"]) == ([PATH], SHA, MAKER)
-    assert f.is_reader(it) and not f.is_reader({"title": "Fix the pump"})
-    # tickets filed by hand wrote a comma where title() writes ";": they stand in the ledger, so they are historic too
-    typed = {"title": it["title"].replace("; the reader", ", the reader")}
-    assert f.parse_title(typed["title"]) == ([PATH], SHA, MAKER), f.parse_title(typed["title"])
     # the check is `fresh_reader.py holds <sha> <paths>`, and its words reach `holds` with that sha and those files (a
     # check that drops the files exits 2 at the parser, so the ticket could never close; no test read it before)
     import shlex
     import contextlib
     import io
     from unittest.mock import patch
-    assert it["effect"].startswith("cmd:"), it["effect"]
-    words = shlex.split(it["effect"][len("cmd:"):])
+    words = shlex.split((HISTORIC % (SHA, PATH))[len("cmd:"):])
     assert words[:3] == ["python3", "src/RimMandrake/rimflow/fresh_reader.py", "holds"], words
     # Exercise both routes without consulting this checkout's live sealed-read store.
     for sealed in (False, True):
@@ -72,7 +57,7 @@ def t_existing_reader_checks_still_work():
         assert rc == 0 and seen == expected, "wrong historic check route (sealed=%s): %s %s" % (sealed, rc, seen)
 
     second = "src/b.py"
-    words = shlex.split(f.effect(SHA, [PATH, second])[len("cmd:"):])
+    words = shlex.split((HISTORIC % (SHA, PATH + " " + second))[len("cmd:"):])
     for sealed in (False, True):
         expected = [second] if sealed else [PATH, second]
         with patch.object(f, "current_completed", side_effect=lambda root, path: sealed and path == PATH), \
@@ -81,46 +66,6 @@ def t_existing_reader_checks_still_work():
             rc = f.main(words[2:])
         holds.assert_called_once_with(SHA, expected)
         assert rc == 1, "a dirty second file must keep the historic ticket open"
-
-
-
-def t_the_lane_offers_the_reader_ticket():
-    import list_dispatch as LD
-    it = fixture_ticket()
-    cfg = {"enabled": True, "max_live": 2, "max_chain_depth": 2, "max_runs_per_item": 2, "max_never_started": 2,
-           "sonnet_cap_usd": 5, "opus_cap_usd": 12, "seat": "BENCH"}
-    rows, launches = LD.decide(cfg, {"items": {}}, {"items": {"R": it}, "runs": {}, "other_live": 0}, 1_800_000_000.0,
-                               account=(True, ""))
-    row = {r["item"]: r for r in rows}["R"]
-    assert row["decision"] == "launch" and launches, row
-    fake = lambda paths: [("CLEAN", p, "design/specs/2026-11-22-list-outcome-checks/boundary.md: promises covered 18 "
-                                        "of 18, src/RimMandrake/rimflow/selftest_list_effect.py passes") for p in paths]
-    # the lane's own brief reads the pages through the fake too: the real code_review_status.page_states ran
-    # list_effect.py's tests, twice (6 child runs, 42 s of a 43 s run; item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
-    real_pages = FR().pages
-    from unittest.mock import patch
-    with patch.object(FR(), "pages", lambda paths, runner=None: real_pages(paths, runner or fake)):
-        lane = LD.brief_text("R", it, row)
-    assert "FRESH READER" in lane, "the lane's brief has no reader part"
-    assert "design/specs/2026-11-22-list-outcome-checks/boundary.md" in lane and "selftest_list_effect.py" in lane, lane
-    assert "Do NOT read the diff" in lane and "You are not %s" % MAKER in lane, lane
-    assert "do not read the findings" in " ".join(lane.lower().split()), \
-        "the lane's reader brief lacks the prohibition on reading earlier findings"
-    # a window has no unit: `file` then names the maker "a window" (its default), and the brief still names the files
-    wt = {"title": FR().title(SHA, [PATH, "src/b.py"], "a window")}
-    assert FR().parse_title(wt["title"]) == ([PATH, "src/b.py"], SHA, "a window"), FR().parse_title(wt["title"])
-    references = {
-        PATH: ("design/specs/2026-11-22-list-outcome-checks/boundary.md", "src/RimMandrake/rimflow/selftest_list_effect.py"),
-        "src/b.py": ("design/specs/second/boundary.md", "src/selftest_b.py"),
-    }
-
-    def two_pages(paths):
-        return [("CLEAN", path, "%s: %s passes" % references[path]) for path in paths]
-
-    wb = FR().brief_block(wt, runner=two_pages)
-    assert "You are not a window" in wb, wb
-    for path, (page, tests) in references.items():
-        assert any(path in line and page in line and tests in line for line in wb.splitlines()), (path, wb)
 
 
 def t_the_check_holds_on_a_review_record():
@@ -176,15 +121,14 @@ def t_the_check_holds_on_a_review_record():
             fp = os.path.join(tmp, "src", "a.cs")
             with open(fp, "w") as fh:
                 fh.write("one")
-            assert f.flagged_on_bytes(fp) is False, "no flag shard: not flagged"
+            assert f.flag_kind(fp) is None, "no flag shard: not flagged"
             os.makedirs(CRS.flag_dir())
             with open(os.path.join(CRS.flag_dir(), "BENCH.jsonl"), "w") as fh:
                 fh.write(json.dumps({"event": "flag", "path": "src/a.cs", "why": "w", "ts": "t", "seat": "BENCH",
                                      "sha256": CRS.file_hash("src/a.cs")}) + "\n")
-            assert f.flagged_on_bytes(fp) is True, "a flag on the present bytes"
+            assert f.flag_kind(fp) == "present", "a flag on the present bytes"
             with open(fp, "w") as fh:
                 fh.write("two")
-            assert f.flagged_on_bytes(fp) is False, "a flag on older bytes is no record of the present bytes"
             # a file FLAGGED before a later fix changed it: nobody reviews it again (code_review.md: "If you are the
             # reader of a FLAGGED file, stop"), so its reader ticket holds; the weekly examination reads it (seen
             # 2026-11-27: list_dispatch.py, flagged 2026-11-25, changed by 3318e30be0, kept its reader ticket red)
@@ -213,8 +157,7 @@ def mutation_checks():
 
     plants = [
         ("holds", "for p in paths:", "for p in paths[:1]:", t_the_check_holds_on_a_review_record),
-        ("brief_block", "and do NOT read the findings, notes\nor tickets that led to it: ", ": ",
-         t_the_lane_offers_the_reader_ticket),
+        ("brief_block", "and do NOT read the findings, notes\nor tickets that led to it: ", ": "),
     ]
     failed = 0
     for name, before, after, check in plants:
@@ -378,8 +321,7 @@ def t_a_read_with_wait_never_retries_a_stopped_mod():
 
 def main():
     failed = 0
-    tests = [t_existing_reader_checks_still_work, t_the_lane_offers_the_reader_ticket,
-             t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
+    tests = [t_existing_reader_checks_still_work, t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
              t_a_read_with_wait_waits_for_a_reader_and_then_reads,
              t_a_read_with_wait_never_retries_a_packet_over_the_cap,
              t_a_read_with_wait_never_retries_an_unstamped_repair, t_a_read_with_wait_never_retries_a_stopped_mod]

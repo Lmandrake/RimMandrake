@@ -80,11 +80,6 @@ def t_units_name_their_scripts():
     check("units_name_their_scripts", got == ["src/x/a.sh", "b.sh"], got)
 
 
-def t_tree_finds_the_judge():
-    found = tree_targets()
-    check("tree_finds_the_judge", "src/RimMandrake/Utils/findings_judge.sh" in found, sorted(found))
-
-
 def t_run_scripts_keep_exec_bit():
     want = dict(tree_targets())
     want.update(DIRECT)
@@ -101,9 +96,8 @@ def main(argv=None):
         print("usage: selftest_exec_bits.py [--rev <commit>]")
         return 2
     t_units_name_their_scripts()
-    t_tree_finds_the_judge()
     t_run_scripts_keep_exec_bit()
-    print("%s selftest_exec_bits: %d checks, %d failed" % ("FAIL" if BAD else "PASS", 3, len(BAD)))
+    print("%s selftest_exec_bits: %d checks, %d failed" % ("FAIL" if BAD else "PASS", 2, len(BAD)))
     return 1 if BAD else 0
 
 

@@ -1,17 +1,6 @@
-"""contracts.compat -- the COMPAT acceptance rules, STDLIB ONLY (the dispatcher tick imports these; the testq tick
-runs every 60 s). Each reproduces, exactly, the rule its reader applied before contracts existed, so wiring changes no
-decision. The strict contracts are in contracts.models (pydantic);
-contracts.replay runs both over real stores and lists every disagreement.
-"""
+"""contracts.compat -- which records the dispatcher tick accepts, STDLIB ONLY (the tick imports these)."""
 import datetime
 import re
-
-TESTQ_RESULT_SCHEMA = "testq.result/1"
-
-
-def testq_result_readable(res):
-    """testq.py's rule before it uses a worker result: only the schema tag (testq.py collect / orphans)."""
-    return isinstance(res, dict) and res.get("schema") == TESTQ_RESULT_SCHEMA
 
 
 def sessions_ok(data):
@@ -40,8 +29,7 @@ _ISO_OFFSET = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\
 
 
 def iso_ts_ok(ts):
-    """True when ts is an ISO-8601 instant with a Z/offset that is a real date and time (the contracts.models.IsoOffset
-    rule, stdlib only). fullmatch: a trailing newline is not ISO."""
+    """True when ts is an ISO-8601 instant with a Z/offset that is a real date and time (stdlib only). fullmatch: a trailing newline is not ISO."""
     if not isinstance(ts, str) or not _ISO_OFFSET.fullmatch(ts):
         return False
     if ts[11:13] == "24" or (ts[-1] != "Z" and not ts[-2:] < "60"):

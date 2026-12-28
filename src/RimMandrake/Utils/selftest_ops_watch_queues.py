@@ -94,81 +94,6 @@ check("queues: a switched-off queue (armed_file absent) reads 0 even when its di
       _qoff["queues.blind"]["v"] == 0 and _qoff["queues.q.stalled_min"]["v"] == 0.0
       and _qoff["queues.q.stalled_min"]["m"] == "MEASURED", _qoff)
 _qr["queues"][0].pop("armed_file")
-# a testq job that its queueing door refuses now (his hold, the one-mod rule, the host switch) waits by design in
-# pending and is never a stall (OPS_TESTQ_UNSTICK_ECPK_LZZW, 2026-12-04: a Gimme Some Slack guard job queued 2 s before
-# the mod left the advancing list rang QUEUE_STALLED at 23 min). The fixture door stands in for testq.pending_refusals.
-_td = _TMP / "tq"
-for _x in ("pending", "running", "done"):
-    (_td / _x).mkdir(parents=True)
-_tr = {"queues": [{"name": "t", "reader": "testq", "pending": str(_td / "pending"), "active": str(_td / "running"),
-                   "progress": [str(_td / "done")]}]}
-def _ts(): return OW.c_queues(_qn, _tr, {})["queues.t.stalled_min"]
-(_td / "pending" / "J1.json").write_text(json.dumps({"id": "J1", "mod": "Held"}))
-os.utime(_td / "pending" / "J1.json", (_qn - 3600, _qn - 3600))
-for _x in ("running", "done"):
-    os.utime(_td / _x, (_qn - 7200, _qn - 7200))
-_asked = []
-OW.TESTQ_DOOR = lambda jobs: (_asked.append(sorted(j["id"] for j in jobs))
-                              or {j["id"]: "not advancing" for j in jobs if j.get("mod") == "Held"})
-check("queues/testq: a pending job its door refuses now reads 0, not a stall", _ts()["v"] == 0.0
-      and _ts()["m"] == "MEASURED" and _asked and _asked[-1] == ["J1"], (_ts(), _asked))
-(_td / "pending" / "J2.json").write_text(json.dumps({"id": "J2", "mod": "Free"}))
-os.utime(_td / "pending" / "J2.json", (_qn - 1800, _qn - 1800))
-check("queues/testq: a job beside it that the door lets through still stalls from its own start",
-      29 <= (_ts()["v"] or 0) <= 31, _ts())
-(_td / "pending" / "J2.json").unlink()
-def _door_down(jobs):
-    raise OSError("control store unreadable")
-OW.TESTQ_DOOR = _door_down
-check("queues/testq: a door that cannot be asked counts every pending job (rings, never a calm 0)",
-      59 <= (_ts()["v"] or 0) <= 61, _ts())
-OW.TESTQ_DOOR = None
-# the lane HELD by live drivers (steward.json state HELD, fault false, fresh): a pending job waits by design (2026-12-12
-# 23 min QUEUE_STALLED: Steve1 and Steve2 both held by BENCH visit guards, the visit's own canary pending)
-OW.TESTQ_DOOR = lambda jobs: {}
-_sj = _td / "steward.json"
-_sj.write_text(json.dumps({"state": "HELD", "fault": False, "written": _qn - 60}))
-check("queues/testq: a lane the steward reads HELD (no fault, fresh) is no stall", _ts()["v"] == 0.0, _ts())
-_sj.write_text(json.dumps({"state": "HELD", "fault": False, "written": _qn - 900}))
-check("queues/testq: a stale HELD reading counts the pending job (rings)", 59 <= (_ts()["v"] or 0) <= 61, _ts())
-_sj.write_text(json.dumps({"state": "HELD", "fault": True, "written": _qn - 60}))
-check("queues/testq: a HELD reading with a fault counts the pending job", 59 <= (_ts()["v"] or 0) <= 61, _ts())
-_sj.write_text("{not json")
-check("queues/testq: an unreadable steward file counts the pending job", 59 <= (_ts()["v"] or 0) <= 61, _ts())
-# the lane left a clean HELD 6 min ago (2026-12-12 19:59Z: a 6 min ssh blip to SteveDesktop rang QUEUE_STALLED at 256.8
-# min, the held canary counted from its 15:48Z file time): the stall counts from the moment the hold ended, not before
-_sl = _td / "steward.jsonl"
-def _iso(t): return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
-def _ev(frm, to, fault, t): return json.dumps({"event": "state", "from": frm, "state": to, "fault": fault, "ts": _iso(t)})
-_sj.write_text(json.dumps({"state": "UNREACHABLE", "fault": True, "written": _qn - 30}))
-_sl.write_text("\n".join([_ev("IDLE_EMPTY", "HELD", False, _qn - 5000), '{"event": "retired_publish"}',
-                          _ev("HELD", "UNREACHABLE", True, _qn - 360)]) + "\n")
-check("queues/testq: a lane that left a clean HELD stalls from the hold's end, not the job's start",
-      5 <= (_ts()["v"] or 0) <= 7, _ts())
-_sl.write_text("\n".join([_ev("IDLE_EMPTY", "HELD", True, _qn - 5000), _ev("HELD", "UNREACHABLE", True, _qn - 360)]) + "\n")
-check("queues/testq: a HELD that carried a fault was no wait by design: the job counts from its start",
-      59 <= (_ts()["v"] or 0) <= 61, _ts())
-_sl.write_text(_ev("HELD", "UNREACHABLE", True, _qn - 360) + "\n")
-check("queues/testq: a hold end whose entry into HELD is not in the log counts the job from its start (rings)",
-      59 <= (_ts()["v"] or 0) <= 61, _ts())
-_sl.write_text("{torn\n")
-check("queues/testq: a torn steward log counts the job from its start (rings)", 59 <= (_ts()["v"] or 0) <= 61, _ts())
-_sl.unlink()
-_sj.unlink()
-OW.TESTQ_DOOR = None
-_path0 = list(sys.path)
-_door = getattr(OW, "testq_door", lambda: None)()
-check("queues/testq: the real door is testq.pending_refusals", getattr(_door, "__name__", "") == "pending_refusals", _door)
-check("queues/testq: asking the real door leaves our import path first (testq's repeat_guard.py shadows no other)",
-      sys.path[:len(_path0)] == _path0 and str(HERE / "testq") in sys.path, sys.path[:4])
-OW.TESTQ_DOOR = lambda jobs: {}     # no later fixture asks the live control store
-_live_q = json.loads((HERE.parent / "rimflow/fixtures/settings/Utils/ops_watch_rules.json")
-                     .read_text(encoding="utf-8"))["queues"]
-check("queues/testq: the fixture testq queue is read by the door-aware reader",
-      [q.get("reader") for q in _live_q if q["name"] == "testq"] == ["testq"], [q for q in _live_q if q["name"] == "testq"])
-check("queues/testq: the fixture testq queue reads the lane resume marker",
-      [q.get("resumed_file") for q in _live_q if q["name"] == "testq"]
-      == ["/mnt/d/ClaudeWork/rimmandrake/testq/lane_resumed.json"])
 _rl = OW.load_rules()
 check("queues: artpipe is wired with one fixed alarm id", any(t["key"] == "queues.artpipe.stalled_min" and t["alarm"]
       and t["name"] == "OPS_ARTPIPE_UNSTICK" for t in _rl["targets"]))
@@ -227,8 +152,7 @@ check("queues: every wired queue has exactly one fixed-id alarm target and a ran
       and all(("queues.%s.stalled_min" % n) in _rlq["ranges"] for n in _qnames)
       and len(set(_ids.values())) == len(_ids) and "queues.blind" in _ids, (_qnames, _ids))
 # census (QUEUE_STALL_ALARM_FINISH_THE_STRAGGLERS): the claim/lease queues are exactly these; a new one joins the census here
-_CENSUS = {"artpipe", "testq",
-           "designer"}   # DESIGNER_STALL_MONITOR_READY_AND_FORGOTTEN: ready concepts wait on a run-now launch
+_CENSUS = {"artpipe"}
 check("queues: the wired set is exactly the claim/lease census (none dropped, none unaccounted)",
       set(_qnames) == _CENSUS and len(_qnames) == len(_CENSUS), sorted(set(_qnames) ^ _CENSUS))
 # Fleet Watch is not a queue: the owner retired it 2026-11-04, so no queue or alarm target may name it

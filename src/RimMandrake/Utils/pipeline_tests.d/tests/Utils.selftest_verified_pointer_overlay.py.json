@@ -4,8 +4,7 @@
   "inputs": [
     "design/specs/2026-12-15-dispatch-sync-cost/boundary.md",
     "src/RimMandrake/Utils/verified_pointer.py",
-    "src/RimMandrake/Utils/seat_sync.py",
-    "src/RimMandrake/rimflow/maturation_dispatch.py"
+    "src/RimMandrake/Utils/seat_sync.py"
   ],
   "_why": "RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE: new file held out of overlay, verified_pointer show names overlaid paths, and stale_clone names sync cause"
 }

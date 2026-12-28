@@ -18,8 +18,6 @@ FAILS = []
 
 # the renderer of each RimMandrake page, and the call that must be in it (FLEET_NOW is Augur's: its config links)
 RENDERERS = {
-    "maturation": ("src/RimMandrake/Utils/maturation_now.py", ['crossref_md("maturation")', 'crossref_html("maturation")']),
-    "detail": ("src/RimMandrake/Utils/maturation_now.py", ['crossref_md("detail")', 'crossref_html("detail")']),
     "codebase": ("src/RimMandrake/Utils/codebase_now.py", ['crossref_html("codebase")']),
     "ops": ("src/RimMandrake/Utils/ops_watch.py", ['crossref_md("ops")']),
 }
@@ -62,7 +60,7 @@ def t_fleet_config_links_the_others():
         print("UNMEASURED t_fleet_config_links_the_others: cannot read %s (%s)" % (AUGUR_CONFIG, e))
         return
     for o, (lab, path, _q) in P.KEPT.items():
-        if o != "fleet" and o != "detail":
+        if o != "fleet":
             check(path in links, "Augur's FLEET_NOW config links %s" % lab, sorted(links))
 
 

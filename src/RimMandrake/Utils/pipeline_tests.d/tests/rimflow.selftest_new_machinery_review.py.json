@@ -3,10 +3,8 @@
   "inputs": [
     "src/RimMandrake/rimflow/new_machinery_review.py",
     "src/RimMandrake/rimflow/fresh_reader.py",
-    "src/RimMandrake/rimflow/list_dispatch.py",
     "src/RimMandrake/rimflow/detached_helper.py",
     "src/RimMandrake/rimflow/fixer_rule.py",
-    "src/RimMandrake/rimflow/brief_new.py",
     "src/RimMandrake/rimflow/roles/code_review.md",
     "design/specs/2026-11-28-new-machinery-review/boundary.md"
   ],
