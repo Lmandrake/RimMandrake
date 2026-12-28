@@ -303,12 +303,14 @@ def t_malformed():
     for name, script in cases.items():
         tail = [] if name.startswith("EOF") else [(0.0, frame(reply("RID1", 1)))] * 3   # EOF: the script ends
         b, clock = client(script + tail, timeout=30.0)
+        sock = b.sock
         t0 = clock.t
         e = err_of(lambda: b._request("x"))
-        check(e is not None and clock.t - t0 < 30.0 and b.sock is None,
+        check(e is not None and clock.t - t0 < 30.0 and b.sock is None and sock.closed,
               "%s: bounded RimBridgeError, connection closed (%r)" % (name, (e or "")[:70]))
+        sent = len(sock.sent)
         e2 = err_of(lambda: b._request("y"))
-        check(e2 is not None and "closed" in e2, "%s: the next request refuses without sending (%r)" % (name, (e2 or "")[:50]))
+        check(e2 is not None and "closed" in e2 and len(sock.sent) == sent, "%s: the next request refuses without sending (%r)" % (name, (e2 or "")[:50]))
     b, _ = client([(0.0, b"Content-Length: 3\r\n\r\n")])
     check("closed the connection" in (err_of(lambda: b._request("x")) or ""), "EOF after a header: 'closed', no result")
 

@@ -157,7 +157,14 @@ def four_games(W, t=None):
 
 def t_a_game_name_reads_that_games_rows_and_no_others(W):
     four_games(W)
+    for i, key in enumerate(W.dirs):
+        s = f"{i}{i}aaaaaa{key.replace('.', '')}"
+        w(W.seg(key, s, 11 * (i + 1)), [
+            {"kind": "flight", "utc": iso(W.now - 5), "session": s, "seq": i, "trigger": f"flight-{i}"}])
+    W.step()
     for i, n in enumerate(NAMES):
+        rc, o = W.cli("flight", "--game", n.lower())
+        check(f"flight --game {n}: its flight only", rc == 0 and re.findall(r"trigger (flight-\d+)", o) == [f"flight-{i}"], o)
         for typed in (n, n.lower(), n.upper()):
             rc, o = W.cli("query", "rm_game_tps", "--game", typed)
             check(f"query --game {typed} reads {n} only", rc == 0 and f"last={100 + i}" in o

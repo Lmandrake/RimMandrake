@@ -6,6 +6,7 @@ Sections run by name; GI_ONLY=stop,sites runs some (selftest_second_game_mutants
 import tempfile
 import os
 import re
+import shlex
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -312,7 +313,7 @@ def sites(w):
         check("taskkill" not in text, "%s has no taskkill of its own" % rel)
         got = [ln.split(";")[0].strip() for ln in text.splitlines() if re.search(r"game_instance\.py.* stop", ln)]
         check(len(got) == 1, "%s has one stop line: %s" % (rel, got))
-        script = "%s=%s; %s" % (var, os.path.join(w.repo, base), got[0] if got else "false")
+        script = "%s=%s; %s" % (var, shlex.quote(os.path.join(w.repo, base)), got[0] if got else "false")
         for inst, mine, other in ((None, "a", "b"), ("b", "b", "a")):
             pids = {"a": w.start_a(), "b": w.start_b()}
             w.run(["bash", "-c", script], instance=inst)

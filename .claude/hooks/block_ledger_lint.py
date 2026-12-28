@@ -113,10 +113,12 @@ def git_pre_push(stdin_lines, cwd):
         parts = line.split()
         if len(parts) < 4 or parts[1] == ZERO:
             continue
-        if already_on_base(cwd, parts[1], parts[2]):
+        existing = parts[3] != ZERO
+        replaces_branch = parts[2] in BASE_BRANCH or (existing and parts[2].startswith("refs/heads/"))
+        if not replaces_branch and already_on_base(cwd, parts[1], parts[2]):
             continue
-        base = parts[3] if parts[3] != ZERO else "origin/main"
-        replaces = ["--replaces"] if parts[2] in BASE_BRANCH else []
+        base = parts[3] if existing else "origin/main"
+        replaces = ["--replaces"] if replaces_branch else []
         r = subprocess.run([sys.executable or "python3", script, "--rev", parts[1],
                             "--root", root, "--base", base] + replaces,
                            capture_output=True, text=True, timeout=40)

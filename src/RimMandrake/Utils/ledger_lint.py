@@ -111,7 +111,11 @@ def identity(ev):
     # tsn (nanoseconds, stamped at write) is in the identity: two writers' events in one second carry different tsn and
     # are two events, while an edit in place keeps its tsn (2026-11-22: two helpers' `./game` stamps, seat CONDUCTOR)
     subj = ev.get("id") or ev.get("name") or ev.get("system") or ev.get("path") or ""
-    return (ev.get("seat"), ev.get("event"), subj, ev.get("ts"), ev.get("tsn"))
+    key = (ev.get("seat"), ev.get("event"), subj, ev.get("ts"), ev.get("tsn"))
+    fields = ("seat", "event", "id", "name", "system", "path", "ts", "tsn")
+    if any(isinstance(ev.get(field), (dict, list)) for field in fields):
+        raise ValueError("event identity fields must be scalar")
+    return key
 
 
 def lint_blob(path, data, base_data=None):
@@ -138,7 +142,6 @@ def lint_blob(path, data, base_data=None):
             out.append(("NOT_APPEND", path, 0,
                         "line on the base is gone (edited or removed in place): %s"
                         % l))
-    by_ident = collections.defaultdict(set)
     parsed = []
     for i, raw in enumerate(lines, 1):
         if not raw.strip():
@@ -147,32 +150,33 @@ def lint_blob(path, data, base_data=None):
             ev = json.loads(raw)
             if not isinstance(ev, dict):
                 raise ValueError("not an object")
+            key = identity(ev)
         except ValueError as e:
             out.append(("MALFORMED", path, i, "%s: %s" % (e, raw)))
             continue
         canon = json.dumps(ev, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-        by_ident[identity(ev)].add(canon)
-        parsed.append((i, raw, ev, canon))
+        parsed.append((i, raw, key, canon))
     remaining_base = collections.Counter(base_ct)
     base_idents = collections.defaultdict(set)
     for l in base_ct:
         try:
             bev = json.loads(l)
+            if not isinstance(bev, dict):
+                continue
+            key = identity(bev)
         except ValueError:
             continue
-        if isinstance(bev, dict):
-            base_idents[identity(bev)].add(
-                json.dumps(bev, sort_keys=True, separators=(",", ":"), ensure_ascii=False))
-    for i, raw, ev, canon in parsed:
+        base_idents[key].add(json.dumps(bev, sort_keys=True, separators=(",", ":"), ensure_ascii=False))
+    for i, raw, key, canon in parsed:
         if remaining_base[raw] > 0:          # already on the base: not re-judged
             remaining_base[raw] -= 1
             continue
-        if base_idents.get(identity(ev)) and canon not in base_idents[identity(ev)]:
+        if base_idents.get(key) and canon not in base_idents[key]:
             out.append(("DUP_DIFFERENT", path, i,
                         "same (seat, event, subject, ts, tsn) %r as another line with "
                         "different content — an in-place edit after a union merge? "
                         "Re-append a corrected event with a fresh ts instead"
-                        % (identity(ev),)))
+                        % (key,)))
     return out
 
 

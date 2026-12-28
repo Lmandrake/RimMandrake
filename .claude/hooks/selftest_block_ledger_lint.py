@@ -96,6 +96,12 @@ def ancestor_cases(tmp, results):
                             % (old, git(work, "rev-parse", "origin/main")))
     results.append(("git-native: rewind of main to the ancestor is REFUSED",
                     rc == 1 and "NOT_APPEND" in err))
+    main_tip = git(work, "rev-parse", "origin/main")
+    write(work, SHARD, a + b + '{"seat":"T","event":"note","id":"C","ts":"3"}\n')
+    feature_tip = commit(work, "feature-only append")
+    rc, err = pre_push_line(work, "refs/heads/main %s refs/heads/feature %s" % (main_tip, feature_tip))
+    results.append(("git-native: rewind of an existing feature branch preserves its ledger",
+                    rc == 1 and "NOT_APPEND" in err and '"id":"C"' in err))
     # a ticket name's claim: an orphan commit that holds no file, pushed to a ref that nothing merges
     empty = git(work, "hash-object", "-t", "tree", "-w", "/dev/null")
     claim = git(work, "commit-tree", empty, "-m", "ticket claim X")
@@ -148,6 +154,12 @@ def main():
         rc, err = pre_push(work, bad, good)
         results.append(("torn line REFUSED with the finding",
                         rc == 1 and "REFUSED" in err and "MALFORMED" in err))
+        write(work, SHARD, '{"seat":"T","event":"note","id":"A","ts":"1"}\n'
+                           '{"seat":"T","event":"note","id":["A"],"ts":"1"}\n')
+        bad_identity = commit(work, "non-scalar identity")
+        rc, err = pre_push(work, bad_identity, base)
+        results.append(("a non-scalar identity is REFUSED with a finding",
+                        rc == 1 and "MALFORMED" in err))
         # lint exits 2 (could not run): fail open, but loudly
         write(work, LINT, 'import sys\nprint("ledger_lint: could not run: boom")\nsys.exit(2)\n')
         rc, err = pre_push(work, bad, good)
@@ -166,7 +178,7 @@ def main():
         fails += not ok
         print(("PASS " if ok else "FAIL ") + name)
     print("selftest_block_ledger_lint: %d/%d passed" % (len(results) - fails, len(results)))
-    return 1 if fails or len(results) != 16 else 0
+    return 1 if fails or len(results) != 18 else 0
 
 
 if __name__ == "__main__":

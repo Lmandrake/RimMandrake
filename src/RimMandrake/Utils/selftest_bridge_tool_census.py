@@ -108,7 +108,7 @@ if T is not None:
     old = {"started": "2026-12-01T00:00:00Z", "finished": "2026-12-01T00:01:00Z", "calls": 5, "client": "x"}
     new1 = {"started": "2026-12-15T00:00:00Z", "finished": "2026-12-15T00:01:00Z", "calls": 3, "client": "x",
             "tools": {"jawa/a": 2, "rimworld/ping": 1}}
-    write([old, new1])
+    write([old, dict(old, calls=1, tools={"jawa/b": 1}), new1])
     code, out = run("2026-12-14", [log])
     zero = [l.strip() for l in out.split("zero calls")[-1].splitlines()[1:] if l.startswith("  ")]
     case("census lists exactly the tools with zero calls, exit 0", code == 0 and zero == ["jawa/b", "jawa/c"], (code, out))

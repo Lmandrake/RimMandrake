@@ -357,10 +357,11 @@ def t_a_start_needs_the_callers_own_hold():
 def t_a_start_of_another_rimworld_version_is_refused():
     fresh()
     claim()
-    write(os.path.join(J, "game", "Version.txt"), "1.7.5028 rev1000\n", OLD)
-    rc, out = cli("game_instance", "launch", "NomadH1")
-    check(rc == 3 and "1.7.5028" in out and "1.7.5041" in out and "NOMAD_TRIAL.md" in out and not mac()[0],
-          "an older game is refused with its repair", (rc, out))
+    for version in ("1.7.5028 rev1000", "1.7.5041 rev1064"):
+        write(os.path.join(J, "game", "Version.txt"), version + "\n", OLD)
+        rc, out = cli("game_instance", "launch", "NomadH1")
+        check(rc == 3 and version in out and VERSION.strip() in out and "NOMAD_TRIAL.md" in out and not mac()[0],
+              f"a game at {version} is refused with its repair", (rc, out))
 
 
 def t_a_start_copies_only_what_changed():

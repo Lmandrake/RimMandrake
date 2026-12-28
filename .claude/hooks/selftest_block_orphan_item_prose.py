@@ -140,9 +140,13 @@ def pre_tool_use_scenarios(fx):
         expect('"deny"' in said and "DONE_ITEM" in said, "PreToolUse denies %r with the waiting orphan: %s" % (cmd, said[-200:] if '"deny"' not in said else ""))
     for cmd in ("git status", "grep publish notes.txt", "echo git push"):
         expect(tool_use(fx, cmd) == "", "PreToolUse leaves %r alone" % cmd)
-    git(fx.work, "fetch", "-q", "origin")
-    git(fx.work, "checkout", "-q", "-B", "clean", "origin/main")
-    expect(tool_use(fx, "git push origin main") == "", "PreToolUse lets a clone with no orphan waiting push")
+    git(fx.work, "checkout", "-q", "-b", "orphan-feature")
+    git(fx.work, "branch", "-f", "main", "origin/main")
+    expect(tool_use(fx, "git push origin main") == "",
+           "PreToolUse allows clean main when the checked-out feature has an orphan")
+    git(fx.work, "checkout", "-q", "main")
+    expect('"deny"' in tool_use(fx, "git push origin orphan-feature"),
+           "PreToolUse refuses an explicit orphan ref when HEAD is clean")
 
 
 def wired():

@@ -116,8 +116,8 @@ def git_pre_push(lines, cwd):
     return 0
 
 
-def landing_dir(cmd, cwd):
-    """-> the directory a `git push` or `publish` in this command acts on, or None when it has neither."""
+def landing(cmd, cwd):
+    """Yield the directory and push arguments of each landing. Publish uses HEAD."""
     for seg in re.split(r"&&|\|\||[;|\n]", cmd):
         try:
             tok = shlex.split(seg.strip())
@@ -128,19 +128,70 @@ def landing_dir(cmd, cwd):
         if tok[0] == "cd" and len(tok) > 1:
             cwd = os.path.join(cwd, os.path.expanduser(tok[1]))
         elif os.path.basename(tok[0]) == "publish" or (tok[0].startswith("python") and tok[1:2] and tok[1].endswith("publish.py")):
-            return cwd
-        elif tok[0] == "git" and "push" in tok[1:]:
-            return os.path.join(cwd, tok[tok.index("-C") + 1]) if "-C" in tok[:-1] else cwd
-    return None
+            yield cwd, []
+        elif tok[0] == "git":
+            rest = iter(tok[1:])
+            where = cwd
+            for arg in rest:
+                if arg == "-C":
+                    where = os.path.join(where, next(rest, ""))
+                elif arg in ("-c", "--git-dir", "--work-tree", "--namespace"):
+                    next(rest, None)
+                elif not arg.startswith("-"):
+                    if arg == "push":
+                        yield where, list(rest)
+                    break
+
+
+def push_targets(root, args):
+    """Yield locally resolvable (base, source) pairs for an early check."""
+    positional = []
+    options = True
+    rest = iter(args)
+    for arg in rest:
+        if options and arg == "--":
+            options = False
+        elif options and arg in ("--force", "-f", "--force-with-lease", "--quiet", "-q", "--atomic", "--verbose", "-v"):
+            continue
+        elif options and arg.startswith("--force-with-lease="):
+            continue
+        elif options and arg.startswith("-"):
+            return                       # Git's hook sees the actual refs for other push forms
+        else:
+            positional.append(arg)
+    if len(positional) < 2:
+        yield "origin/main", "HEAD"
+        return
+    remote, *specs = positional
+    for spec in specs:
+        source, _, dest = spec.lstrip("+").partition(":")
+        if not source or "*" in spec:
+            continue
+        resolved = subprocess.run(
+            ["git", "-C", root, "rev-parse", "--verify", "-q", "--end-of-options", source + "^{commit}"],
+            capture_output=True, text=True, timeout=8,
+        )
+        if resolved.returncode:
+            continue
+        if not dest:
+            dest = git(root, "rev-parse", "--symbolic-full-name", source).strip()
+        branch = dest.removeprefix("refs/heads/")
+        tracking = "refs/remotes/%s/%s" % (remote, branch)
+        base = base_of(root, tracking)
+        if base:
+            yield base, resolved.stdout.strip()
 
 
 def pre_tool_use(payload):
     """Deny the landing when commits already waiting in the clone would be refused at pre-push anyway."""
-    where = landing_dir(payload.get("tool_input", {}).get("command", ""), payload.get("cwd") or os.getcwd())
-    if not where:
-        return
-    root = git(where, "rev-parse", "--show-toplevel").strip()
-    bad = orphans(root, "origin/main", "HEAD")
+    cmd = payload.get("tool_input", {}).get("command", "")
+    cwd = payload.get("cwd") or os.getcwd()
+    bad = []
+    for where, args in landing(cmd, cwd):
+        root = git(where, "rev-parse", "--show-toplevel").strip()
+        for base, head in push_targets(root, args):
+            if git(root, "rev-parse", head + "^{tree}").strip() != EMPTY_TREE:
+                bad.extend(orphans(root, base, head))
     if bad:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse", "permissionDecision": "deny",

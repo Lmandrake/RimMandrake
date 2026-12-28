@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import traceback
 import types
 import unittest
@@ -331,14 +332,18 @@ def t_a_roll_loses_no_row_of_many_programs(self):
 
 
 def t_a_rolled_log_stays_bounded_and_names_what_it_dropped(self):
-    write_rolled(self.p, 1, 200, 2000)
+    start = 1_700_000_000
+    for i in range(200):
+        S.append_rolled(self.p, row(1, i), 2000)
+        os.utime(self.p, (start + i, start + i))
     sizes = [os.path.getsize(x) for x in S.parts(self.p)]
     self.assertEqual(len(sizes), 2)
     self.assertLess(max(sizes), 2000 + 800, sizes)
     got = sorted(both(self.p)[0])
     self.assertEqual(got, [(1, i) for i in range(200 - len(got), 200)], "the newest rows, each once")
     self.assertEqual(S.parts(self.p), [self.p, self.p + ".1"], "the live file is read first: a roll in between repeats rows")
-    self.assertRegex(S.dropped_before(self.p), r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+    newest_dropped = start + got[0][1] - 1
+    self.assertEqual(S.dropped_before(self.p), time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(newest_dropped)))
 
 
 def t_a_lock_that_a_dead_writer_left_does_not_stop_the_log(self):

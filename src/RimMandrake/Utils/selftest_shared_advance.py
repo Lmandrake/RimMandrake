@@ -15,6 +15,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, UT)
 sys.path.insert(1, os.path.join(UT, "modcheck"))
 os.environ["RM_BRIDGE_SPLIT"] = "0"
+os.environ.pop("RM_STEP_PATH", None)
 import rimbridge_client as RB  # noqa: E402
 import tickburst_step as TS  # noqa: E402
 
