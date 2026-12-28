@@ -212,10 +212,10 @@ def t_a_list_that_starts_no_game_is_a_reading(self):
     g, r = Dead(), {}
     Y.play(g, "RM_A", days=10, row=r)
     self.assertTrue(r["ended"].startswith("NO NEW GAME: Exception from asynchronous"))
-    self.assertEqual((g.n, len(r["messages"]), r["messages"][0]["count"]), (Y.STARTS, 2, Y.STARTS - 1))
+    self.assertEqual((g.n, len(r["messages"]), r["messages"][0]["count"]), (8, 2, 7))
     self.assertEqual(r["did"]["failedStarts"],
                      ["Exception from asynchronous event: " + ("other" if i == 3 else "null")
-                      for i in range(1, Y.STARTS + 1)])
+                      for i in range(1, 9)])
     self.assertEqual(r["ended"], "NO NEW GAME: Exception from asynchronous event: null")
     g, r = Dead(good=[3]), {}                           # chance let the third start through: the play goes on, and the row keeps the two
     with unittest.mock.patch.object(Y, "days_of", lambda *a, **_k: a[4]):
