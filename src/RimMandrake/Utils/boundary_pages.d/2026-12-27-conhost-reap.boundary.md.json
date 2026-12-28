@@ -1,0 +1,4 @@
+{
+ "page": "design/specs/2026-12-27-conhost-reap/boundary.md",
+ "tests": "src/RimMandrake/Utils/selftest_conhost_reap.py"
+}

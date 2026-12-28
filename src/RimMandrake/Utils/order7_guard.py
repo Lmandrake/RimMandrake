@@ -212,7 +212,8 @@ def read_dmesg():
 def as_root(cmd):
     """Run a shell command as root through wsl.exe (interop); returns (rc, text)."""
     try:
-        r = subprocess.run(["wsl.exe", "-u", "root", "--", "sh", "-c", cmd],
+        # stdin off the terminal: from a terminal that nobody answers this call hangs and leaves a spinning console host
+        r = subprocess.run(["wsl.exe", "-u", "root", "--", "sh", "-c", cmd], stdin=subprocess.DEVNULL,
                            capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired) as e:
         return 99, "wsl.exe: %s" % e.__class__.__name__

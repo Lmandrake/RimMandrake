@@ -1,0 +1,4 @@
+{
+ "page": "design/specs/2026-12-27-agy-no-tty/boundary.md",
+ "tests": "src/RimMandrake/rimflow/selftest_agy_no_tty.py"
+}

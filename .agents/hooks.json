@@ -6,5 +6,18 @@
         "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 src/RimMandrake/rimflow/stop_hold.py --harness agy"
       }
     ]
+  },
+  "windows_stdin": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 src/RimMandrake/rimflow/agy_no_tty.py"
+          }
+        ]
+      }
+    ]
   }
 }
