@@ -192,8 +192,9 @@ def fork_point(root, rev, base):
                   % (rev or "the worktree", base, fork[:12]))
 
 
-def lint(root=REPO_ROOT, rev=None, base="origin/main"):
-    """-> (findings, notes). rev None = worktree. A rev that is no commit (unknown, or a tree) cannot run: RuntimeError."""
+def lint(root=REPO_ROOT, rev=None, base="origin/main", replaces=False):
+    """-> (findings, notes). rev None = worktree. A rev that is no commit (unknown, or a tree) cannot run: RuntimeError.
+    replaces: rev is to take base's place (a forced push of main), so every base line must be in it: no fork point."""
     notes = []
     if rev is not None:
         r = _git(root, "rev-parse", "--verify", "-q", "--end-of-options", rev + "^{commit}")
@@ -204,7 +205,7 @@ def lint(root=REPO_ROOT, rev=None, base="origin/main"):
     if not have_base:
         notes.append("no base ref %r — NOT_APPEND/FROZEN checks UNMEASURED, structure only"
                      % base)
-    if have_base:
+    if have_base and not replaces:
         base, why = fork_point(root, rev, base)
         if why:
             notes.append(why)
@@ -232,9 +233,11 @@ def main(argv=None):
     ap.add_argument("--rev", default=None, help="lint this commit instead of the worktree")
     ap.add_argument("--base", default="origin/main")
     ap.add_argument("--root", default=REPO_ROOT)
+    ap.add_argument("--replaces", action="store_true",
+                    help="--rev is to take --base's place (a push of main): a rewind then reads NOT_APPEND")
     a = ap.parse_args(argv)
     try:
-        findings, notes = lint(a.root, a.rev, a.base)
+        findings, notes = lint(a.root, a.rev, a.base, a.replaces)
     except Exception as e:                       # noqa: BLE001 — say so, exit 2
         print("ledger_lint: could not run: %s" % e)
         return 2

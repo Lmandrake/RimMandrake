@@ -12,11 +12,13 @@ O_DIRECT, which passes the kernel's copy), and writes at that place.
 
     import shared_append
     shared_append.append(path, json.dumps(row) + "\\n")      # one record or several, each with its line end
+    shared_append.append_rolled(path, record, max_bytes)     # a log with a bound: `path` and `path.1`
     python3 src/RimMandrake/Utils/shared_append.py add|torn|drop-torn <file>
 """
 import argparse
 import json
 import os
+import random
 import sys
 import time
 
@@ -28,6 +30,11 @@ except ImportError:                     # Windows Python: see append()
 O_DIRECT = getattr(os, "O_DIRECT", 0)     # the way past the copy of the file that the kernel keeps
 BLOCK = 1 << 18                         # one read
 _FS = {}                                # st_dev -> file system type
+# budget: danger=a writer that died holding a rolled log's lock file stops its roll and slows each record; ends no work:
+# one lock file that stays the same this long is taken away (a holder writes one record, which takes milliseconds)
+LOCK_STALE_S = 5.0
+# budget: danger=a program held back by its own log; ends no work: past it the record is appended without the lock
+LOCK_WAIT_S = 10.0
 
 
 def fs_type(st_dev):
@@ -73,9 +80,9 @@ def _open_locked(path, flags):
         try:
             fd = os.open(path, flags, 0o644)
         except FileNotFoundError:
-            # on 9p, os.replace(tmp, path) can briefly make open(..., O_CREAT) return ENOENT while the folder exists;
+            # on 9p, os.replace(tmp, path) can briefly make an open, with or without O_CREAT, return ENOENT;
             # budget: danger=an infinite spin on a broken mount (a real 9p replace finishes in milliseconds)
-            if not (flags & os.O_CREAT) or missing >= 50 or not os.path.isdir(os.path.dirname(os.path.abspath(path))):
+            if missing >= 50 or not os.path.isdir(os.path.dirname(os.path.abspath(path))):
                 raise
             missing += 1
             time.sleep(0.01)
@@ -179,6 +186,117 @@ def rewrite(path, change):
         return True
     finally:
         os.close(fd)
+
+
+def _take(lock):
+    """Make the lock file, which Windows Python and Linux both honour (flock does not cross from one to the other). -> held"""
+    begin = time.monotonic()
+    seen, since = None, begin
+    while True:
+        try:
+            os.close(os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644))
+            return True
+        except (FileExistsError, PermissionError):     # PermissionError: Windows, the last holder's file is still going away
+            pass
+        except OSError:
+            return False
+        try:
+            stamp = os.stat(lock).st_mtime_ns
+        except OSError:
+            stamp = None
+        now = time.monotonic()
+        if stamp != seen:                              # another holder since the last look. No clock of the file is read:
+            seen, since = stamp, now                   # the Windows and the Linux clock can differ
+        elif now - since > LOCK_STALE_S:
+            if stamp is None:                          # no lock file and none can be made: the folder refuses
+                return False
+            try:
+                os.remove(lock)
+            except OSError:
+                pass
+            seen = None
+        if now - begin > LOCK_WAIT_S:
+            return False
+        time.sleep(random.uniform(0.001, 0.005))
+
+
+def _release(lock):
+    for _ in range(100):                               # Windows refuses while another program looks at the file
+        try:
+            os.remove(lock)
+            return
+        except FileNotFoundError:
+            return
+        except OSError:
+            time.sleep(0.002)
+
+
+def _past(path, at):
+    """Is there a byte at `at`? The file is read: the size that the kernel keeps can be of the file before the last roll."""
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0))
+    try:
+        if fcntl is not None:
+            _past_the_copy(fd, os.fstat(fd))
+        os.lseek(fd, at, os.SEEK_SET)
+        return bool(os.read(fd, 1))
+    finally:
+        os.close(fd)
+
+
+def _roll(path, max_bytes):
+    """Move `path` to `path.1` once it is past `max_bytes`; only the holder of the lock calls it. It never raises: a roll
+    that the system refuses (Windows, another program holds the file open) is made by a later record."""
+    old = path + ".1"
+    try:
+        # the size is the cheap look, at each record; the read confirms it, at the roll alone (a kept size that is too
+        # large would move a new file over the full `.1`)
+        if os.path.getsize(path) <= max_bytes or not _past(path, max_bytes):
+            return
+        try:
+            newest = os.stat(old).st_mtime             # the records of the old `.1` go away: note how new they were
+        except FileNotFoundError:
+            newest = None
+        os.replace(path, old)
+        if newest is not None:
+            with open(path + ".trimmed", "w", encoding="utf-8") as f:
+                f.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(newest)) + "\n")
+    except OSError:
+        pass
+
+
+def append_rolled(path, data, max_bytes):
+    """append() to a log with a bound: past `max_bytes` the file moves to `path.1` (which replaces the earlier `.1`), so
+    the log holds at most about twice `max_bytes`. Every writer of the log must use this function: the lock file beside the
+    log is what keeps a roll and the records of Windows and Linux writers apart. It raises OSError when the record was not
+    written; a lock or a roll that fails never raises."""
+    path = os.fspath(path)
+    if os.path.dirname(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+    lock = path + ".lock"
+    held = _take(lock)
+    try:
+        if held:
+            _roll(path, max_bytes)
+        append(path, data)
+    finally:
+        if held:
+            _release(lock)
+
+
+def parts(path):
+    """The files of a rolled log that exist, the live one first: what a reader reads. In that order a roll between the two
+    reads gives it some records twice; in the other order it would miss them."""
+    return [p for p in (path, path + ".1") if os.path.exists(p)]
+
+
+def dropped_before(path):
+    """The time up to which a rolled log has dropped records (UTC, YYYY-MM-DDTHH:MM:SSZ), or None when it has dropped none.
+    A reader of an earlier span has not measured it."""
+    try:
+        with open(path + ".trimmed", encoding="utf-8") as f:
+            return f.read().strip() or None
+    except FileNotFoundError:
+        return None
 
 
 def split_torn(data):

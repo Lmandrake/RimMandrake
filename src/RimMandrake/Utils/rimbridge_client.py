@@ -105,6 +105,7 @@ import time
 import uuid
 
 import load_policy  # noqa: E402  (Utils/ is on sys.path above: the ONE deadline policy)
+import shared_append  # noqa: E402  (the append of every bridge log: several programs write them, and each has a bound)
 import time_budget  # noqa: E402  (the one home of the call limit: BRIDGE_CALL_S)
 
 __all__ = ["RimBridge", "RimBridgeError", "discover_from_log", "DEFAULT_PLAYER_LOG"]
@@ -175,6 +176,10 @@ WSL_NO_ROUTE = "cannot reach the bridge from WSL"
 SESSION_LOG = (os.environ["RIMBRIDGE_SESSION_LOG"] if "RIMBRIDGE_SESSION_LOG" in os.environ
                else rm_win("scratch", "bridge_sessions.jsonl") if os.name == "nt"
                else rm_str("scratch", "bridge_sessions.jsonl"))
+# budget: danger=a log that grows without end fills the work disk; ends no work: past it the file moves to .1, so the log
+# holds at most about twice this. The busiest day measured wrote 40 MB (161,346 rows, 2026-12-25), so .1 alone holds 16
+# days at that rate: more than the two counted weeks that bridge_tool_census.py reads.
+SESSION_MAX_BYTES = 640 * 1024 * 1024
 
 
 def _log_session(started, calls, client, tools=None, unclosed=False):
@@ -188,8 +193,7 @@ def _log_session(started, calls, client, tools=None, unclosed=False):
                "script": os.path.basename(sys.argv[0]) if sys.argv else "", "tools": dict(tools or {})}
         if unclosed:
             row["unclosed"] = True
-        with open(SESSION_LOG, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row) + "\n")
+        shared_append.append_rolled(SESSION_LOG, json.dumps(row) + "\n", SESSION_MAX_BYTES)
     except Exception:
         pass
 
@@ -314,13 +318,7 @@ def write_split_row():
                "reads": round(cat["reads"] / 1000.0, 3), "other": round(cat["other"] / 1000.0, 3),
                "outside": round(max(0.0, wall - inside), 3), "calls": sum(v[0] for v in _TOOL_STATS.values()),
                "top": [[tool, n, round(ms / 1000.0, 3)] for tool, (n, ms, _k) in top]}
-        try:
-            if os.path.getsize(path) > SPLIT_MAX_BYTES:
-                os.replace(path, path + ".1")
-        except OSError:
-            pass
-        with open(path, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row) + "\n")
+        shared_append.append_rolled(path, json.dumps(row) + "\n", SPLIT_MAX_BYTES)
     except Exception:  # noqa: BLE001 - a record is never a crash at exit
         pass
 
@@ -461,20 +459,11 @@ def _inflight_dir():
 
 
 def _evidence(row, required=False):
-    """Append one row; rotate past EVIDENCE_MAX_BYTES. required=True raises OSError instead of swallowing it."""
+    """Append one row; roll past EVIDENCE_MAX_BYTES. required=True raises OSError instead of swallowing it."""
     if not EVIDENCE_LOG:
         return
     try:
-        d = os.path.dirname(EVIDENCE_LOG)
-        if d:
-            os.makedirs(d, exist_ok=True)
-        try:
-            if os.path.getsize(EVIDENCE_LOG) > EVIDENCE_MAX_BYTES:
-                os.replace(EVIDENCE_LOG, EVIDENCE_LOG + ".1")
-        except OSError:
-            pass
-        with open(EVIDENCE_LOG, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row, sort_keys=True) + "\n")
+        shared_append.append_rolled(EVIDENCE_LOG, json.dumps(row, sort_keys=True) + "\n", EVIDENCE_MAX_BYTES)
     except OSError:
         if required:
             raise
@@ -994,6 +983,7 @@ READ_ONLY_TOOLS = ("jawa/companion_handshake", "jawa/site_census", "jawa/section
                    "jawa/time_date_at", "jawa/time_perf", "jawa/type_probe",
                    "jawa/pawn_stats", "jawa/thing_stats", "jawa/room_get", "jawa/projectile_damage",
                    "jawa/manhunter_preview", "jawa/glow_at", "jawa/thing_ambient_temp", "jawa/pawn_break_thresholds",
+                   "jawa/raid_catalog", "jawa/screen_cells",
                    "deepfire/glow_at",
                    "deepfire/comp_coats")
 # jawa/static_call runs ANY static method, so it is mutating by default. These (type, method) pairs are reviewed getters:

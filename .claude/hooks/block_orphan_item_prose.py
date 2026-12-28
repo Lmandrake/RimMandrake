@@ -24,6 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ZERO = "0" * 40
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"       # git's tree with no file
 ITEMS = "infrastructure/state/items"
 LEDGER_HISTORY = "infrastructure/state/ledger/events.jsonl"
 LEDGER_SHARDS = "infrastructure/state/ledger/events"
@@ -103,6 +104,8 @@ def git_pre_push(lines, cwd):
         parts = line.split()
         if len(parts) < 4 or parts[1] == ZERO:
             continue
+        if git(root, "rev-parse", parts[1] + "^{tree}").strip() == EMPTY_TREE:
+            continue        # a commit with no file (a ticket name's claim) adds no prose and shares no history to diff
         base = base_of(root, parts[3])
         if base is None:
             continue

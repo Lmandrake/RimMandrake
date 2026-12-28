@@ -506,6 +506,20 @@ class Far:
         had, has = (int(x) * 1024 / 1e9 for x in out.split())
         return "its disk had %.1f GB free: the texture cache was deleted, %.1f GB are free now" % (had, has)
 
+    def _room_or_restart(self, say):
+        """_make_room(), which works in a container; a full disk refuses every new container, so nothing could ever be
+        deleted. Then the machine of this game is stopped and started: its disk grows to VM's size at a start, and no
+        container of the game is up here."""
+        try:
+            return self._make_room()
+        except Fault as e:
+            if NO_SPACE.lower() not in str(e).lower():
+                raise
+        say("its disk was full and no container could be made: the virtual machine was stopped and started, to grow it")
+        self.far("c stop 1>&2", timeout=CALL_S * 4)
+        self._up_profile("stopped", say)
+        return self._make_room()
+
     def _full_disk(self, told):
         """-> the cause and the repair when the game's disk is full, else None. told: the log says so. Raises NoAnswer."""
         try:
@@ -613,7 +627,7 @@ class Far:
             learn_lan(self.far("for i in 0 1 2 3 4 5 6 7 8 9; do ipconfig getifaddr en$i 2>/dev/null; done; true"))
             self._up_profile(s["profile"], say)
             self.far("d rm -f %s >/dev/null 2>&1; true" % self.container)
-            room = self._make_room()
+            room = self._room_or_restart(say)
             if room:
                 say(room)
             n, size, gone = self.push()

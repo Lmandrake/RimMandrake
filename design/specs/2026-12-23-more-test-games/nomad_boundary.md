@@ -77,6 +77,8 @@ The promises below say NomadH1 and hold for each of them.
   for a port line that could not come (2026-12-25).
 - **a-start-with-little-room-deletes-the-texture-cache.** A start that finds less than 4 GB free on the game's disk deletes
   `/rw/save/TextureCache` before the copy, and its line says so. No save and no game file is deleted. The game makes the cache again.
+- **a-start-on-a-full-disk-restarts-the-machine-and-goes-on.** A full disk refuses every new container, and the step that makes
+  room runs in one. The start then stops the game's virtual machine and starts it, so its disk grows to the size in `VM`.
 - **the-log-is-a-file-on-archmagi.** `<instances root>/j/Player.log` grows while the game runs, goes on at the right byte
   after a lost connection, and is whole after the stop.
 - **a-stop-brings-back-what-the-game-wrote.** A stop copies back each setting and save that the game wrote, but never over a

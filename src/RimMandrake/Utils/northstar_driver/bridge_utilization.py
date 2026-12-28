@@ -15,6 +15,8 @@ ACTIVE = union of driver run intervals:
            session log (`D:\ClaudeWork\rimmandrake\scratch\bridge_sessions.jsonl`, UTC; ADHOC_BRIDGE_CALL_LOG_1,
            rows only exist from 2026-10-04). Tick advance is a bridge call (`step_game_ticks`), so the call log's
            total already includes it — a lower bound, since gaps between calls are not counted.
+           The log has a size bound (it moves to `.1`): hold time before the rows that the bound dropped is not measured,
+           and is left out of HELD.
 Utilization = |ACTIVE ∩ HELD| / |HELD|. Idle gaps over --gap-min inside a hold are listed with the
 holder, the hold's stated purpose, and any `game` state event inside the gap (LOADING/DOWN = a cold
 load or the game being down, the usual cause).
@@ -24,6 +26,7 @@ Owner, 2026-10-01: "Live bridge usage. In fact that's a great metric to track."
 import sys as _rm_sys, pathlib as _rm_pl  # noqa: E401
 _rm_sys.path.insert(0, str(_rm_pl.Path(__file__).resolve().parents[4] / "src" / "RimMandrake" / "Utils"))
 from rmpaths import rm_path, rm_str, rm_win  # noqa: E402,F401  (data root: rmpaths.py)
+import shared_append  # noqa: E402  (the session log is rolled: parts() and dropped_before())
 import argparse
 import datetime as dt
 import glob
@@ -89,8 +92,8 @@ def held_intervals(evs, now, *, include_host=False):
 
 def active_intervals(modcheck_globs, northstar_glob, tz, session_log=None):
     out = []
-    if session_log and os.path.isfile(session_log):
-        with open(session_log, encoding="utf-8") as fh:
+    for part in shared_append.parts(session_log) if session_log else []:
+        with open(part, encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 try:
                     r = json.loads(line)
@@ -196,11 +199,19 @@ def main(argv=None):
     held = held_intervals(evs, now, include_host=True)
     active = active_intervals(mc, a.northstar, tz, a.sessions)
     day = dt.date.fromisoformat(a.day) if a.day else None
+    dropped = shared_append.dropped_before(a.sessions) if a.sessions else None
+    if dropped:          # before this time the sessions are gone: that span is not measured, not idle
+        cut = _utc(dropped)
+        held = [(max(start, cut), end, *rest) for start, end, *rest in held if end > cut]
     r = report(held, active, [e for e in evs if e["event"] == "game"], day, a.gap_min)
+    if dropped:
+        r["sessions_dropped_up_to"] = dropped
     if a.json:
         print(json.dumps(r, indent=1))
         return 0
     u = "n/a" if r["utilization"] is None else "%.1f%%" % (100 * r["utilization"])
+    if dropped:
+        print("UNMEASURED before %s: the session log's size bound dropped those rows; hold time before it is left out" % dropped)
     print("bridge utilization %s: held %.1f min, active %.1f min, utilization %s, %d idle gaps > %g min"
           % (a.day or "all-time", r["held_min"], r["active_min"], u, len(r["gaps"]), a.gap_min))
     for g in r["gaps"]:

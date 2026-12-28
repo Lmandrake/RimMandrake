@@ -96,6 +96,17 @@ def ancestor_cases(tmp, results):
                             % (old, git(work, "rev-parse", "origin/main")))
     results.append(("git-native: rewind of main to the ancestor is REFUSED",
                     rc == 1 and "NOT_APPEND" in err))
+    # a ticket name's claim: an orphan commit that holds no file, pushed to a ref that nothing merges
+    empty = git(work, "hash-object", "-t", "tree", "-w", "/dev/null")
+    claim = git(work, "commit-tree", empty, "-m", "ticket claim X")
+    rc, err = pre_push_line(work, "%s %s refs/tickets/claims/X %s" % (claim, claim, ZERO))
+    results.append(("git-native: the claim of a ticket name (no file, not main) is ALLOWED",
+                    rc == 0 and "REFUSED" not in err))
+    results.append(("PreToolUse: the same claim push is ALLOWED",
+                    not pre_tool(work, "git push origin %s:refs/tickets/claims/X" % claim)))
+    rc, err = pre_push_line(work, "%s %s refs/heads/main %s" % (claim, claim, git(work, "rev-parse", "origin/main")))
+    results.append(("git-native: a commit with no file pushed to main is REFUSED",
+                    rc == 1 and "NOT_APPEND" in err))
     write(work, SHARD, b)                       # a NEW commit that drops line A
     drop = commit(work, "drops a line")
     git(work, "branch", "feat", drop)
@@ -155,7 +166,7 @@ def main():
         fails += not ok
         print(("PASS " if ok else "FAIL ") + name)
     print("selftest_block_ledger_lint: %d/%d passed" % (len(results) - fails, len(results)))
-    return 1 if fails or len(results) != 13 else 0
+    return 1 if fails or len(results) != 16 else 0
 
 
 if __name__ == "__main__":

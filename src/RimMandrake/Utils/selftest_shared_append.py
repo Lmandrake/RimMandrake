@@ -167,6 +167,22 @@ def t_a_rewrite_loses_no_record_of_a_writer(self):
         self.assertEqual(f.read(), before, "a crash while writing leaves the old file")
 
 
+def t_a_rewrite_waits_out_a_file_that_is_briefly_gone(self):
+    """On 9p an open without O_CREAT, right after a replace, can say that there is no file (measured 2026-12-28)."""
+    S.append(self.p, row(1, 0))
+    real, gone = os.open, [3]
+
+    def briefly(path, flags, *rest):
+        if path == self.p and gone[0]:
+            gone[0] -= 1
+            raise FileNotFoundError(2, "No such file or directory", path)
+        return real(path, flags, *rest)
+    with mock.patch.object(S.os, "open", briefly):
+        self.assertTrue(S.rewrite(self.p, lambda old: old + row(1, 1).encode()))
+    self.assertEqual(rows(self.p), ([(1, 0), (1, 1)], 0))
+    self.assertRaises(FileNotFoundError, S.rewrite, os.path.join(self.d, "none.jsonl"), lambda old: old)
+
+
 def t_a_size_that_lags_covers_no_record(self):
     self.windows_drive()
     for i in range(5):
@@ -283,6 +299,72 @@ def t_every_writer_of_the_conductor_log_goes_this_way(self):
     self.assertEqual(bare, [])
 
 
+def write_rolled(path, k, n, most):
+    for i in range(n):
+        S.append_rolled(path, row(k, i), most)
+
+
+def both(path):
+    """-> (the rows of `path` and `path.1`, the torn lines)"""
+    got, torn = [], 0
+    for part in S.parts(path):
+        g, t = rows(part)
+        got, torn = got + g, torn + t
+    return got, torn
+
+
+def t_a_roll_loses_no_row_of_many_programs(self):
+    """The bound is passed once while eight programs write: `.1` and the file together hold every row."""
+    writers, each = 8, 60
+    total = sum(len(row(k, i)) for k in range(writers) for i in range(each))
+    for turn in range(3):
+        p = os.path.join(self.d, "r%d.jsonl" % turn)
+        work = [MP.Process(target=write_rolled, args=(p, k, each, total * 6 // 10)) for k in range(writers)]
+        for x in work:
+            x.start()
+        for x in work:
+            x.join()
+        got, torn = both(p)
+        self.assertEqual((len(set(got)), len(got), torn), (writers * each, writers * each, 0), turn)
+        self.assertTrue(os.path.exists(p + ".1"), "the bound was passed")
+        self.assertIsNone(S.dropped_before(p), "one roll drops nothing")
+
+
+def t_a_rolled_log_stays_bounded_and_names_what_it_dropped(self):
+    write_rolled(self.p, 1, 200, 2000)
+    sizes = [os.path.getsize(x) for x in S.parts(self.p)]
+    self.assertEqual(len(sizes), 2)
+    self.assertLess(max(sizes), 2000 + 800, sizes)
+    got = sorted(both(self.p)[0])
+    self.assertEqual(got, [(1, i) for i in range(200 - len(got), 200)], "the newest rows, each once")
+    self.assertEqual(S.parts(self.p), [self.p, self.p + ".1"], "the live file is read first: a roll in between repeats rows")
+    self.assertRegex(S.dropped_before(self.p), r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+
+
+def t_a_lock_that_a_dead_writer_left_does_not_stop_the_log(self):
+    open(self.p + ".lock", "w").close()
+    with mock.patch.object(S, "LOCK_STALE_S", 0.05):
+        S.append_rolled(self.p, row(1, 0), 10 ** 6)
+    self.assertEqual((rows(self.p)[0], os.path.exists(self.p + ".lock")), ([(1, 0)], False))
+
+
+def t_a_lock_that_stays_held_costs_no_row(self):
+    S.append(self.p, row(1, 0))
+    open(self.p + ".lock", "w").close()
+    with mock.patch.object(S, "LOCK_STALE_S", 60.0), mock.patch.object(S, "LOCK_WAIT_S", 0.05):
+        S.append_rolled(self.p, row(1, 1), 10)
+    self.assertEqual((rows(self.p)[0], os.path.exists(self.p + ".1"), os.path.exists(self.p + ".lock")),
+                     ([(1, 0), (1, 1)], False, True), "appended, not rolled, and the other's lock is left")
+
+
+def t_a_roll_that_the_system_refuses_costs_no_row(self):
+    """Windows refuses to rename a file that another program holds open."""
+    S.append_rolled(self.p, row(1, 0), 10)
+    with mock.patch.object(S.os, "replace", side_effect=PermissionError("held open")):
+        S.append_rolled(self.p, row(1, 1), 10)
+    self.assertEqual(rows(self.p)[0], [(1, 0), (1, 1)])
+
+
 def main():
     print("the drive of the agent storage root: %s, file system %s%s" % (
         ROOT, DRIVE or "unknown", "" if DRIVE == "9p" else ": UNMEASURED on a Windows drive, which is the one that loses records"))
@@ -291,6 +373,7 @@ def main():
                      (True, t_no_record_is_lost_among_threads_of_one_program),
                      (True, t_a_write_on_the_drive_passes_the_kernels_copy),
                      (True, t_a_rewrite_loses_no_record_of_a_writer),
+                     (False, t_a_rewrite_waits_out_a_file_that_is_briefly_gone),
                      (False, t_a_size_that_lags_covers_no_record),
                      (False, t_a_read_goes_to_the_real_end),
                      (False, t_torn_lines_are_counted_once_and_taken_out),
@@ -299,7 +382,12 @@ def main():
                      (False, t_a_replaced_file_gets_the_record),
                      (False, t_a_write_that_is_cut_short_goes_on),
                      (False, t_a_file_and_its_folder_are_made),
-                     (False, t_every_writer_of_the_conductor_log_goes_this_way)):
+                     (False, t_every_writer_of_the_conductor_log_goes_this_way),
+                     (True, t_a_roll_loses_no_row_of_many_programs),
+                     (False, t_a_rolled_log_stays_bounded_and_names_what_it_dropped),
+                     (False, t_a_lock_that_a_dead_writer_left_does_not_stop_the_log),
+                     (False, t_a_lock_that_stays_held_costs_no_row),
+                     (False, t_a_roll_that_the_system_refuses_costs_no_row)):
         c = Case()
         c.start(drive)
         try:

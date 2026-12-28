@@ -83,6 +83,12 @@ def scenarios(fx):
     r = fx.push()
     expect(r.returncode == 0, "a base push with no new prose passes: %s" % r.stderr[-200:])
 
+    empty = git(fx.work, "hash-object", "-t", "tree", "-w", "/dev/null").stdout.strip()
+    claim = git(fx.work, "commit-tree", empty, "-m", "ticket claim X").stdout.strip()
+    r = git(fx.work, "push", "-q", "origin", claim + ":refs/tickets/claims/X", check=False)
+    expect(r.returncode == 0 and "crashed" not in r.stderr, "the claim of a ticket name (a commit with no file, no shared "
+           "history) passes with no crashed guard: %s" % r.stderr[-300:])
+
     fx.prose("ORPHAN_NO_ROW")
     fx.commit(ITEMS)
     r = fx.push()

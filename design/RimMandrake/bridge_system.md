@@ -678,7 +678,7 @@ marked otherwise.
 | exports / PNGs | various tools | `SaveData\DefDump\world_tiles_*`, `world_neighbors.csv`, artboard PNGs, `GenFilePaths.ScreenshotFolderPath` | on call | overwritten or unbounded | `worldview.py`, humans |
 | def dumps | `DefDumper` (RimDefDump mod) | `SaveData\DefDump\captures\<stamp>\` | `dump_request.txt` armed, then launch | `.keep` protects; the rest is UNVERIFIED | `refresh.py`, `game_paths.DEF_DUMP` |
 | dump registry | `refresh.py` | `infrastructure/state/dumps/REGISTRY.jsonl` (git) | the user's freeze | append-only, line-sealed | `refresh.py` |
-| bridge session log | `rimbridge_client._log_session` | `D:\ClaudeWork\rimmandrake\scratch\bridge_sessions.jsonl` | every client session | **append, no rotation**; carries no seat | `northstar_driver/bridge_utilization.py` |
+| bridge session log | `rimbridge_client._log_session` | `D:\ClaudeWork\rimmandrake\scratch\bridge_sessions.jsonl` | every client session | rolls to `.1` at its bound (`rimbridge_client.SESSION_MAX_BYTES`, `shared_append.append_rolled`); carries no seat | `northstar_driver/bridge_utilization.py`, `bridge_tool_census.py` |
 | shared lease | rimflow | `D:\ClaudeWork\rimmandrake\scratch\BRIDGE_SHARED.json` | take, release, emit | overwritten | rimflow |
 | lease / game ledger | rimflow | `infrastructure/state/ledger/events/<SEAT>.jsonl` (git, `merge=union`) | events | append; git history | rimflow |
 | BRIDGE mirror | rimflow | `infrastructure/state/BRIDGE` (git) | take, release, who | overwritten | humans, seats |
@@ -694,8 +694,7 @@ marked otherwise.
   `tps\logs` therefore hold old tokens. They are useless after relaunch and loopback-only.
 - `Transient/` is pushed to GitHub (private repo), so anything a bridge script prints there
   is published to origin.
-- The largest unbounded writers are `bridge_sessions.jsonl`, `observer.jsonl`, the playtest
-  journals and `Saves`.
+- The largest unbounded writers are `observer.jsonl`, the playtest journals and `Saves`.
 
 ---
 

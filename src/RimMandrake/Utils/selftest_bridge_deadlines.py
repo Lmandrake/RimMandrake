@@ -374,6 +374,11 @@ ALLOW = {
     "src/RimMandrake/Utils/game_watch_tick.py": "stops a game in a named broken state (game_watcher.py), which "
                                                "game_instance.stop(broken=True) confirms again; a clock alone never stops",
 }
+# Lines that only SAY how a game is stopped (a docstring, a repair or fix message): the line passes, the file does not.
+SAID_ONLY = {
+    "src/RimMandrake/Utils/nomad_game.py": ("| stop --instance NomadH1", "REPAIR: python3 "),
+    "src/RimMandrake/Utils/trap_lint.py": ("Fix: taskkill /PID <pid>", '"taskkill-im": "kill by PID:'),
+}
 
 
 def t_no_clock_kill():
@@ -390,7 +395,8 @@ def t_no_clock_kill():
                 except OSError:
                     continue
                 for i, ln in enumerate(lines):
-                    if GAME_KILL.search(ln) and not ln.lstrip().startswith(("#", "def ")):
+                    said = SAID_ONLY.get(os.path.relpath(p, REPO).replace(os.sep, "/"), ())
+                    if GAME_KILL.search(ln) and not ln.lstrip().startswith(("#", "def ")) and not any(x in ln for x in said):
                         hits.setdefault(os.path.relpath(p, REPO).replace(os.sep, "/"), []).append((i, lines))
     check(len(hits) >= 3 and "src/RimMandrake/bridgetools/launch_ready.py" in hits,
           "sanity: the scan sees the known kill sites (%d files)" % len(hits))

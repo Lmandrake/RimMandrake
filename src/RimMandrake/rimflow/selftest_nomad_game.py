@@ -91,9 +91,12 @@ if me == "colima":
         print('{"name":"default","status":"Running"}')
         for n in ("", "2"):
             n and not os.path.exists(os.path.join(box, "made2")) or print('{"name":"rimtest%s","status":"%s"}' % (n, "Running" if os.path.exists(os.path.join(box, "up" + n)) else "Stopped"))
-    elif a[0] == "start": open(UP, "w").close(); open(os.path.join(box, "made" + end_), "w").close()
+    elif a[0] == "start":
+        open(UP, "w").close(); open(os.path.join(box, "made" + end_), "w").close()
+        if os.path.exists(os.path.join(box, "stopped" + end_)) and os.path.exists(os.path.join(box, "full_disk")):
+            os.remove(os.path.join(box, "full_disk"))           # the disk grows when its virtual machine starts
     elif a[0] == "stop":
-        end(); os.path.exists(UP) and os.remove(UP)
+        end(); os.path.exists(UP) and os.remove(UP); open(os.path.join(box, "stopped" + end_), "w").close()
     sys.exit(0)
 if not os.path.exists(UP): sys.stderr.write("no engine\n"); sys.exit(1)
 a = a[2:]
@@ -106,6 +109,9 @@ elif a[0] == "stop":
     if pid(): os.kill(pid(), signal.SIGTERM); time.sleep(0.3)
     end()
 elif a[0] == "exec": os.execvp("sh", a[2:])
+elif a[0] == "run" and os.path.exists(os.path.join(box, "full_disk")):     # no container can be made on a full disk
+    sys.stderr.write("docker: Error response from daemon: failed to set up container networking: write "
+                     "/var/lib/docker/containers/x/.tmp-resolv.conf.hash1: no space left on device\n"); sys.exit(125)
 elif a[0] == "run" and a[1] == "--rm": os.execvp("sh", a[a.index("sh"):])
 elif a[0] == "run":
     os.environ["PORT"] = a[a.index("-p") + 1].split(":")[1]
@@ -229,7 +235,7 @@ def fresh():
             pass
     if os.path.exists(os.path.join(INST, "nomad_answer.json")):
         os.remove(os.path.join(INST, "nomad_answer.json"))
-    for f in ("free_kb", "cache_kb", "full_at_load", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
+    for f in ("free_kb", "cache_kb", "full_at_load", "full_disk", "stopped", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -431,6 +437,18 @@ def t_a_start_with_little_room_deletes_the_texture_cache():
         check(rc == 0 and os.path.exists(cache) == stays and ("texture cache was deleted" in text) != stays,
               "%d KB free: the cache %s" % (free, "stays" if stays else "goes, and the line says so"), text)
         check(read(save) == "one" and os.path.exists(os.path.join(BOX, "rw/game/RimWorld")), "the saves and the game stay")
+
+
+def t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on():
+    """NomadH3, 2026-12-28: its running machine had the old 6 GB disk, full to the last byte; the step that makes room runs
+    in a container, no container could be made, and the game never started again."""
+    fresh()
+    claim()
+    write(os.path.join(BOX, "up"), "")                  # the machine runs, so a start alone would not start it again
+    write(os.path.join(BOX, "full_disk"), "")
+    rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+    check(rc == 0 and "disk was full" in text, "the start goes on after a restart of the machine, and says so", (rc, text))
+    check(not os.path.exists(os.path.join(BOX, "full_disk")), "the machine was stopped and started")
 
 
 def t_the_log_is_a_file_on_archmagi():
@@ -768,6 +786,7 @@ def main():
               t_a_start_copies_only_what_changed,
               t_a_full_disk_ends_the_launch_wait_with_its_cause,
               t_a_start_with_little_room_deletes_the_texture_cache,
+              t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on,
               t_the_log_is_a_file_on_archmagi,
               t_a_stop_brings_back_what_the_game_wrote,
               t_no_hold_no_game_on_the_mac,

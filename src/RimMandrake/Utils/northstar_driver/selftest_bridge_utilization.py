@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Selftest for bridge_utilization.py: fixture ledger + two fake results files."""
+import io
 import json
 import os
 import sys
 import tempfile
+from contextlib import redirect_stdout
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bridge_utilization as U  # noqa: E402
@@ -84,5 +86,32 @@ check("game down only explains gaps on that game",
       [(g["holder"], g["game_events"]) for g in r["gaps"] if g["game_events"]] == [("BENCH@stevedesktop", ["DOWN"])],
       str(r["gaps"]))
 
-print("%d/%d" % (12 - len(fails), 12))
+# the size bound of the session log: the older rows are in .1, and time before the dropped rows is not measured
+with tempfile.TemporaryDirectory() as d:
+    led = os.path.join(d, "ledger")
+    os.makedirs(led)
+    with open(os.path.join(led, "F.jsonl"), "w") as fh:
+        fh.write("\n".join(json.dumps({"seat": "F", "event": "bridge", "state": s, "ts": t}) for s, t in
+                           (("taken", "2026-10-01T10:00:00Z"), ("released", "2026-10-01T12:00:00Z"))) + "\n")
+    sess = os.path.join(d, "s.jsonl")
+    for path, a, b in ((sess + ".1", "11:10", "11:20"), (sess, "11:30", "11:40")):
+        with open(path, "w") as fh:
+            fh.write(json.dumps({"started": "2026-10-01T%s:00Z" % a, "finished": "2026-10-01T%s:00Z" % b}) + "\n")
+
+    def run():
+        out = io.StringIO()
+        with redirect_stdout(out):
+            U.main(["--json", "--ledger", led, "--sessions", sess, "--modcheck", os.path.join(d, "none*"),
+                    "--northstar", os.path.join(d, "none*")])
+        return json.loads(out.getvalue())
+
+    r = run()
+    check("rows of .1 and of the live file count", (r["held_min"], r["active_min"]) == (120.0, 20.0), str(r))
+    with open(sess + ".trimmed", "w") as fh:
+        fh.write("2026-10-01T11:00:00Z\n")
+    r = run()
+    check("hold time before the dropped rows is not counted",
+          (r["held_min"], r["active_min"], r.get("sessions_dropped_up_to")) == (60.0, 20.0, "2026-10-01T11:00:00Z"), str(r))
+
+print("%d/%d" % (14 - len(fails), 14))
 sys.exit(1 if fails else 0)

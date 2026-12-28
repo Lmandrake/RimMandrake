@@ -288,9 +288,10 @@ def rw_game(w):
     check(r.returncode == 0 and b2.isdigit() and "bridge on port 5175" in r.stdout and F.alive(a), "up --wait under b starts b beside a: %s %s" % (r.stdout, r.stderr[-100:]))
     r = w.run([sh, "down"], RW_GAME_GUARDED="1", timeout=120)
     check(r.returncode == 0 and F.wait_dead(a), "down, nothing set, stops a")
-    check(F.alive(int(b2)), "down, nothing set: b lives")
+    lives = lambda: b2.isdigit() and F.alive(int(b2))       # a wrong `up` leaves no pid: a FAIL above, never a crash here
+    check(lives(), "down, nothing set: b lives")
     r = w.run([sh, "down"], RW_GAME_GUARDED="1", FAKE_PS_MODE="fail")
-    check(r.returncode == 2 and "could not be read" in r.stdout and F.alive(int(b2)), "down while blind refuses: %s" % r.stdout)
+    check(r.returncode == 2 and "could not be read" in r.stdout and lives(), "down while blind refuses: %s" % r.stdout)
     w.clear()
 
 

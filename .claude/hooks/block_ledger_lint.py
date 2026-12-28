@@ -62,16 +62,23 @@ def push_dst(refspec):
 
 
 BASE_BRANCH = ("main", "refs/heads/main")
+# git's tree with no file. A commit of it is a name's claim (refs/tickets/claims/*, Lodestar's ticket.py): linted against
+# main, every ledger line read as removed, and no ticket could be filed.
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 
 
 def already_on_base(cwd, rev, dst, base="origin/main"):
     """True when the push cannot drop a ledger line: it does not write main, and its
-    commit is an ancestor of the base, so every line it carries is already on the base
-    and was linted when it landed. Linting such a commit against the base instead reads
+    commit holds no file at all, or is an ancestor of the base, so every line it carries
+    is already on the base and was linted when it landed. Linting such a commit against the base instead reads
     every LATER base line as NOT_APPEND (the false refusal of an older pass tag).
     A push that writes main is never skipped: rewinding main really drops lines."""
     if dst in ("", "HEAD") or dst in BASE_BRANCH:
         return False
+    tree = subprocess.run(["git", "-C", cwd, "rev-parse", "--verify", "-q", rev + "^{tree}"],
+                          capture_output=True, text=True, timeout=8)
+    if tree.stdout.strip() == EMPTY_TREE:
+        return True
     r = subprocess.run(["git", "-C", cwd, "merge-base", "--is-ancestor",
                         rev + "^{commit}", base], capture_output=True, text=True, timeout=8)
     return r.returncode == 0
@@ -109,8 +116,9 @@ def git_pre_push(stdin_lines, cwd):
         if already_on_base(cwd, parts[1], parts[2]):
             continue
         base = parts[3] if parts[3] != ZERO else "origin/main"
+        replaces = ["--replaces"] if parts[2] in BASE_BRANCH else []
         r = subprocess.run([sys.executable or "python3", script, "--rev", parts[1],
-                            "--root", root, "--base", base],
+                            "--root", root, "--base", base] + replaces,
                            capture_output=True, text=True, timeout=40)
         kind, found = verdict(r)
         if kind == "blind":
@@ -163,8 +171,12 @@ def main():
             rev = pushed_head(where, spec)
             if already_on_base(where, rev, push_dst(spec)):
                 continue
+            # git refuses an unforced rewind itself; a forced push of main drops whatever main has and this lacks
+            forced = any(a in ("-f", "--force") or a.startswith("--force-with-lease") for a in tok) \
+                or (spec or "").startswith("+")
+            replaces = ["--replaces"] if forced and push_dst(spec) in BASE_BRANCH else []
             r = subprocess.run([sys.executable or "python3", script, "--rev", rev,
-                                "--root", root, "--base", "origin/main"],
+                                "--root", root, "--base", "origin/main"] + replaces,
                                capture_output=True, text=True, timeout=40)
         except Exception:
             return 0

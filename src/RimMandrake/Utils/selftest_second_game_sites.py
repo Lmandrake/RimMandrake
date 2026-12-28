@@ -68,7 +68,8 @@ def picks(w):
 
 def any_game(w):
     rows = [("modset_builder.game_running", "import modset_builder as M; print(M.game_running())"),
-            ("load_policy.game_alive", "import load_policy as M; print(M.game_alive())")]
+            ("load_policy.game_alive", "import load_policy as M; print(M.game_alive())"),
+            ("preflight_bridge.win_processes", "import preflight_bridge as M; print(bool(M.win_processes()))")]
     for name, code in rows:
         for inst, mine, other in ((None, "a", "b"), ("b", "b", "a")):
             w.start_b() if other == "b" else w.start_a()

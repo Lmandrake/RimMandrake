@@ -151,5 +151,62 @@ if T is not None:
          discovery_error is None and logs == [SESS, os.path.join(fallback, "scratch", "bridge_sessions.jsonl")],
          (logs, discovery_error))
 
+# the size bound of the session log (RIMMANDRAKE_GIVE_THE_BRIDGE_CLIENT_S_SESSION_LOG_A_SIZE)
+blog = os.path.join(tmp, "bounded.jsonl")
+with patch.object(C, "SESSION_LOG", blog), patch.object(C, "SESSION_MAX_BYTES", 600, create=True):
+    for i in range(12):
+        C._log_session(1.0 * i + 1, i, "x", {"jawa/a": 1})
+    sizes = [os.path.getsize(x) for x in (blog, blog + ".1") if os.path.exists(x)]
+    case("the session log is bounded: past the limit it moves to .1", len(sizes) == 2 and max(sizes) < 900, sizes)
+    with open(blog, encoding="utf-8") as fh:
+        last = [json.loads(l) for l in fh][-1]
+    case("the newest session row is in the live file", last["calls"] == 11, last)
+    with patch.object(C, "SESSION_LOG", tmp):          # a folder: no row can be written
+        try:
+            C._log_session(1.0, 1, "x")
+            case("a session log that cannot be written never raises", True)
+        except Exception as e:  # noqa: BLE001
+            case("a session log that cannot be written never raises", False, e)
+
+if T is not None:
+    catalog = {"jawa/a": set(), "jawa/b": set(), "jawa/c": set()}
+
+    def row_at(day, tool):
+        return json.dumps({"started": day + "T00:00:00Z", "finished": day + "T00:01:00Z", "calls": 1, "tools": {tool: 1}})
+
+    part = os.path.join(tmp, "parts.jsonl")
+    with open(part + ".1", "w", encoding="utf-8") as fh:
+        fh.write(row_at("2026-12-15", "jawa/a") + "\n")
+    with open(part, "w", encoding="utf-8") as fh:
+        fh.write(row_at("2026-12-20", "jawa/b") + "\n")
+
+    def census(*args):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = T.main(["--since", "2026-12-14"] + list(args), catalog=catalog)
+        text = out.getvalue()
+        return code, [l.strip() for l in text.split("zero calls")[-1].splitlines()[1:] if l.startswith("  ")], text
+
+    fake_bin = os.path.join(tmp, "bin")
+    os.makedirs(fake_bin)
+    with open(os.path.join(fake_bin, "ssh"), "w") as fh:          # "ssh ... host command" runs the command here
+        fh.write('#!/bin/sh\nfor last; do :; done\nexec sh -c "$last"\n')
+    os.chmod(os.path.join(fake_bin, "ssh"), 0o755)
+    for way, args in (("local", ["--log", part]), ("over ssh", ["--remote", "box=" + part])):
+        with patch.dict(os.environ, PATH=fake_bin + os.pathsep + os.environ["PATH"]):
+            if os.path.exists(part + ".trimmed"):
+                os.remove(part + ".trimmed")
+            code, zero, text = census(*args)
+            case("census reads .1 and the live file, %s" % way, code == 0 and zero == ["jawa/c"], (code, text))
+            with open(part + ".trimmed", "w") as fh:
+                fh.write("2026-12-13T00:00:00Z\n")
+            code, zero, text = census(*args)
+            case("rows dropped before --since keep the census COMPLETE, %s" % way, code == 0, (code, text))
+            with open(part + ".trimmed", "w") as fh:
+                fh.write("2026-12-14T12:00:00Z\n")
+            code, zero, text = census(*args)
+            case("rows dropped since --since read PARTIAL, exit 2, %s" % way,
+                 code == 2 and "PARTIAL" in text and "2026-12-14T12:00:00Z" in text, (code, text))
+
 print("selftest_bridge_tool_census: %s" % ("PASS" if not bad else "FAIL"))
 sys.exit(1 if bad else 0)

@@ -15,17 +15,21 @@ deepfire/ method in JawaBench.BridgeTools) that no counted session called. Retir
 
 Exit 0 = every session row since the date carries per-tool counts and every log was read: the zero list is complete.
 Exit 2 = it is not: PARTIAL (some rows since the date carry only a total, written by a client from before the counts),
-COULD NOT READ (a log or its location), or UNMEASURED (no row carries counts). The zero list is then printed but is not proof of disuse.
+COULD NOT READ (a log or its location, or rows since the date that the log's size bound dropped), or UNMEASURED (no row carries counts). The zero list is then printed but is not proof of disuse.
 """
 import argparse
 import datetime as dt
 import json
 import os
+import shlex
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS_DIR = os.path.join(HERE, "..", "bridgetools")
+sys.path.insert(0, HERE)
+import shared_append  # noqa: E402  (a session log is rolled: parts() and dropped_before())
 
 
 def companion_tools():
@@ -60,30 +64,39 @@ def own_logs():
     return logs, None
 
 
-def read_rows(src):
-    """-> (rows, None) or (None, why). src is a local path or (host, path)."""
+def read_rows(src, take):
+    """Give take() every row of one session log, the live file and then `.1`. src is a local path or (host, path).
+    -> (why it could not be read, or None; the time up to which the log's size bound dropped rows, or None)"""
+    def rows(lines):
+        for line in lines:
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(r, dict):
+                take(r)
     try:
-        if isinstance(src, tuple):
-            host, path = src
-            p = subprocess.run(["ssh", "-o", "BatchMode=yes", host, "cat", path], capture_output=True, text=True,
-                               timeout=600)   # a 4 MB log reads in seconds; the limit guards a hung ssh
+        if not isinstance(src, tuple):
+            for part in shared_append.parts(src) or [src]:       # no part at all: the open below says why
+                with open(part, encoding="utf-8", errors="replace") as fh:
+                    rows(fh)
+            return None, shared_append.dropped_before(src)
+        host, path = src
+        script = ('p=%s; cat -- "$p" || exit 3; if [ -f "$p.1" ]; then cat -- "$p.1" || exit 3; fi; '
+                  'if [ -f "$p.trimmed" ]; then cat -- "$p.trimmed" >&2; fi') % shlex.quote(path)      # the live file first
+        with tempfile.TemporaryFile() as out:     # the log can be a gigabyte: it is read line by line, not held
+            # budget: danger=a hung ssh; ends one box's read, which then says COULD NOT READ (1.3 GB at 1 MB/s is 22 min)
+            p = subprocess.run(["ssh", "-C", "-o", "BatchMode=yes", host, script], stdout=out, stderr=subprocess.PIPE,
+                               timeout=3600)
+            err = p.stderr.decode("utf-8", "replace").strip()
             if p.returncode != 0:
-                return None, "ssh %s cat %s exited %d: %s" % (host, path, p.returncode, p.stderr.strip()[:200])  # cut-ok: a one-line reason printed to a person
-            text = p.stdout
-        else:
-            with open(src, encoding="utf-8", errors="replace") as fh:
-                text = fh.read()
+                return "ssh %s exited %d: %s" % (host, p.returncode, err[:200]), None  # cut-ok: a one-line reason printed to a person
+            out.seek(0)
+            rows(line.decode("utf-8", "replace") for line in out)
+        mark = [l for l in err.splitlines() if len(l) == 20 and l[10:11] == "T" and l.endswith("Z")]
+        return None, mark[-1] if mark else None
     except (OSError, subprocess.SubprocessError) as e:
-        return None, "%s: %s" % (type(e).__name__, e)
-    out = []
-    for line in text.splitlines():
-        try:
-            r = json.loads(line)
-        except ValueError:
-            continue
-        if isinstance(r, dict):
-            out.append(r)
-    return out, None
+        return "%s: %s" % (type(e).__name__, e), None
 
 
 def main(argv=None, catalog=None):
@@ -111,22 +124,28 @@ def main(argv=None, catalog=None):
     calls, counted, uncounted, first = {}, 0, 0, None
     for src in srcs:
         name = "%s:%s" % src if isinstance(src, tuple) else src
-        rows, why = read_rows(src)
-        if rows is None:
-            blind.append("%s (%s)" % (name, why))
-            continue
         n_c = n_u = 0
-        for r in rows:
+
+        def take(r):
+            nonlocal n_c, n_u, first
             if str(r.get("finished", "")) < since:
-                continue
+                return
             tools = r.get("tools")
             if not isinstance(tools, dict):
                 n_u += 1
-                continue
+                return
             n_c += 1
             first = min(first or r.get("started", ""), r.get("started", ""))
             for t, n in tools.items():
                 calls[t] = calls.get(t, 0) + (n if isinstance(n, int) else 0)
+
+        why, dropped = read_rows(src, take)
+        if why:                          # what it did give stays counted: a tool it names was called
+            blind.append("%s (%s)" % (name, why))
+        if dropped and dropped >= since:
+            blind.append("%s (its size bound dropped the rows that ended up to %s)" % (name, dropped))
+        if why and not n_c + n_u:
+            continue
         counted += n_c
         uncounted += n_u
         print("read %s: %d session(s) since %s, %d with per-tool counts" % (name, n_c + n_u, a.since, n_c))
@@ -145,7 +164,7 @@ def main(argv=None, catalog=None):
     if uncounted or blind:
         print("PARTIAL: %d of %d session(s) since %s carry per-tool counts (first counted session %s)%s; a tool in the "
               "zero list may have been called in the others" % (
-                  counted, counted + uncounted, a.since, first, "; %d log(s) not read" % len(blind) if blind else ""))
+                  counted, counted + uncounted, a.since, first, "; %d log(s) not read whole" % len(blind) if blind else ""))
         return 2
     print("COMPLETE: all %d session(s) since %s carry per-tool counts, on %d log(s)" % (counted, a.since, len(srcs)))
     return 0

@@ -651,16 +651,17 @@ def t_no_machine_path_or_game_is_hard_wired(W):
             if re.search(r"[\"'](ArchBig|ArchSmall|Steve\d+|stevedesktop)\b|sjlewis|RimTest|SteamLibrary", code):
                 bad.append(f"{f}:{i}: {line.strip()}")
     check("no game, machine or path of another machine is written in the code", not bad, bad)
-    keep = game_names.GAMES
+    keep, keep_all = game_names.GAMES, game_names.ALL
     try:
-        game_names.GAMES = keep + (("Steve8", "stevedesktop.h", "stevedesktop", "h"),)
+        row = ("Steve8", "stevedesktop.z", "stevedesktop", "z")
+        game_names.GAMES, game_names.ALL = keep + (row,), keep_all + (row,)
         check("a new game gets a source", any(s.game == "Steve8" for s in ingest.make_sources()))
         rc, o = W.cli("games", "Steve8")
         check("a new game gets a reading", rc in (3, 4) and "Steve8" in o, (rc, o))
         rc, o = W.cli("games", "Steve9")
         check("and a place in the refusal", rc == 2 and "Steve8" in o, (rc, o))
     finally:
-        game_names.GAMES = keep
+        game_names.GAMES, game_names.ALL = keep, keep_all
     check("each game has exactly one record source", sorted(s.game for s in ingest.make_sources() if s.game)
           == sorted(n for n, _k, _m, _l in game_names.GAMES))
     check("a third game's port reads as its key, never as another game's name",

@@ -7,6 +7,7 @@ without) jawa/safe_advance. SELFTEST_SHARED_ADVANCE_UTILS points the imports at 
 import os
 import re
 import sys
+import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UT = os.environ.get("SELFTEST_SHARED_ADVANCE_UTILS") or HERE
@@ -48,10 +49,15 @@ class Recorder(object):
         return {"success": True}
 
 
+# the site watch reads the maps after a clock call (selftest_site_watch.py): here only the step's own route is recorded
+NO_SITE_WATCH = types.SimpleNamespace(wants=lambda *a: False)
+
+
 def bridge(has_safe=True):
     b = RB.RimBridge.__new__(RB.RimBridge)
     rec = Recorder(has_safe)
     b._call_one = rec
+    b._site_watch = NO_SITE_WATCH
     return b, rec
 
 
