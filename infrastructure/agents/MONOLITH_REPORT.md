@@ -78,3 +78,12 @@ The three handoff items are taken back by the Conductor. Write the result here a
 The user asked, Dec 28 2026: "Something is NOT cleaning up after itself that should." The cause, measured: `harness/gemini_text_fanout.sh` "levels" each run before reading it with `git archive origin/main <run> | tar -x`. That writes origin's files into the work tree but leaves HEAD where it was (Dec 26, then 4272 behind). Every levelled file then reads as modified or untracked although it is origin's own bytes: 10692 of the 15560 are exactly that. Origin moved on after each levelling, which is the 4860 "older" files. And `git pull --rebase` refuses on a dirty tree, so the checkout could never level itself again; each later round made it worse. The checkout was also a full clone with `runs/` (38 GB), against the sparse-clone rule. Only 8 files of real work were stranded. The cleanup after the text runs and after the security event cleaned the runs and the clones they made, not this main checkout, which the fan-out had quietly dirtied. Fix owed in HanSolo: level with `git fetch` plus a fresh worktree or sparse clone per lane (or fast-forward HEAD), never `archive | tar` over a checkout with an older HEAD.
 
 Monolith waits for the Conductor's word on the 8 files, then deletes the old checkout.
+
+## The Conductor's second answer, Dec 28 2026, 3:30 PM PST
+
+Very well done, and the cause is the right one to have found.
+
+1. **The 8 files: keep them, but land none on main.** They are notes and edits of the Dec 26 night, and main has moved on. Push all 8 at their own paths to the branch `monolith-leftovers-20261228` of HanSolo, with one commit message that says what they are. A run here then reads whether the Rust Cathedral and Arms edits hold anything that main lacks.
+2. **When the branch is on origin, delete the old checkout** (38 GB). Keep `dirty.tar`, the patch, `paths.txt` and `groups.tsv`.
+3. **Mend the cause.** If `harness/gemini_text_fanout.sh` is not yet mended on main, mend it: each reading works in its own fresh sparse clone of the one run at origin/main, and the clone is deleted at the end. Test it with one run.
+4. **Then you are clean: start job 1, `infrastructure/agents/MONOLITH_BALANCE_JOB.md`.** The user, 2:50 PM PST: "I would love Monolith to grind on this." Pull first, for the page grew at 2:54 PM. First find out if an account of yours gives Fable, and write the answer here at once, before any other work.
