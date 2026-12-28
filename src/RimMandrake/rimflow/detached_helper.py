@@ -161,7 +161,7 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
 - Work only in that clone. Land code with `./publish` and explicit paths (never git add -A, never --force). The command
   lines named below (claim, note, wait, finish, close, publish) stand filled in at the end of this brief.
 - Land pipeline code once in a run, at the end of the work: each landing of pipeline code starts a pass of the tip check,
-  which runs the tests that the code touches. Text and notes (`--publish`) land at any time. While the door budget is on
+  which runs the tests that the code touches. Text and notes (`--publish`) land at any time. While the door defers tests
   (`./publish` prints it), no publish waits for a tree-check slot, on any machine.
 - A commit to HanSolo: commit your named paths in `~/hansolo`, then run `systemctl --user start hansolo-sync.service`,
   which merges and pushes. Never clone HanSolo (23 GB) and never push it by hand.
