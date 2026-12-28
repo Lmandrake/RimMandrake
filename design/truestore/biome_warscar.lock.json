@@ -58,9 +58,9 @@
    }
   },
   {
-   "statement": "**What its poison is:** the classic pollution of the game: \"toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons\". [RULINGS:159]",
+   "statement": "**What its poison is:** the classic pollution of the game: \"toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons\". [RULINGS:160]",
    "sources": {
-    "RULINGS:159": {
+    "RULINGS:160": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
@@ -69,15 +69,15 @@
    }
   },
   {
-   "statement": "**What its poison is not:** radiation and heavy metals are the mark of the Wastes and not of the Warscar. [RULINGS:159] [RULINGS:168]",
+   "statement": "**What its poison is not:** radiation and heavy metals are the mark of the Wastes and not of the Warscar. [RULINGS:160] [RULINGS:169]",
    "sources": {
-    "RULINGS:159": {
+    "RULINGS:160": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
      ]
     },
-    "RULINGS:168": {
+    "RULINGS:169": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "| the Warscar | an army that died violently | the game's own pollution: toxins, poisonous byproducts, spent fuel; a touch of bioweapons, mostly neutered. Radiation is not its mark |"
@@ -86,9 +86,9 @@
    }
   },
   {
-   "statement": "The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:157-174]",
+   "statement": "The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:158-175]",
    "sources": {
-    "RULINGS:157-174": {
+    "RULINGS:158-175": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "The user's card answers of 2026-12-28, 1:45 PM PST, whole. He took no offered option. These words beat every older line on these four places.",

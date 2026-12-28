@@ -150,7 +150,8 @@ Cross-biome rules (each biome's own per-biome answers, signature picks and draws
 
 ## The picks and the card answers of a biome
 
-- They stand on the biome's Truestore page (`design/truestore/biome_<name>.md`) and, word for word, in `design/truestore/his_words/`. A biome has no other design page. Enforced by: `src/RimMandrake/Utils/one_home.py` (at `./publish`).
+- They stand on the biome's Truestore page (`design/truestore/biome_<name>.md`) and, word for word, in `design/truestore/his_words/`. A biome has no other design page.
+- Enforced by: `src/RimMandrake/Utils/one_home.py` (at `./publish`).
 
 ## What poisons each place: the Wastes, the Warscar, the Rust Cathedral and the Cauldron
 

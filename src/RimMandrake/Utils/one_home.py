@@ -93,7 +93,7 @@ def wrong_marks(data, page, text):
 
 def mark_finding(where, n, s, mark, data):
     return "%s:%d claims %s, the mark of %s:\n    %s\n    the truth: %s (%s/%s)\n    REPAIR: say what is true there, or name %s in the sentence" % (
-        where, n, mark["name"], data["places"][mark["belongs_to"]]["names"][0], s[:300], mark["truth"], TP.PAGES, mark["page"],
+        where, n, mark["name"], data["places"][mark["belongs_to"]]["names"][0], s, mark["truth"], TP.PAGES, mark["page"],
         data["places"][mark["belongs_to"]]["names"][0])
 
 
@@ -189,8 +189,8 @@ def concept(mod, folder, root):
     late = []
     for p in pages:
         old = then.get(p, {})
-        late += ["%s now says: %s" % (p, t[:300]) for h, t in now[p].items() if h not in old]
-        late += ["%s no longer says: %s" % (p, t[:300]) for h, t in old.items() if h not in now[p]]
+        late += ["%s now says: %s" % (p, t) for h, t in now[p].items() if h not in old]
+        late += ["%s no longer says: %s" % (p, t) for h, t in old.items() if h not in now[p]]
     return marks, late, now
 
 
