@@ -1,0 +1,7 @@
+RM_Pick_LiquidDrill | OK | A is a stout, rusty four-legged derrick with a motor, screw and outlet pipe, and B is a thin grey drilling tripod; both are whole and read as drills, but the sisters are not shown, so that claim is unchecked.
+RM_Pick_BleedWell | BROKEN | Both are whole and read as a well pipe with a spout, but the sentence is wrong about B: the top faces of its handwheel and base flange are visible, so it is seen from slightly above and not flat from the side.
+RM_Pick_ChemfuelAdapter | OK | A is a round, riveted, orange-banded body with a wheel and two pipe ends, and B is a flat orange-striped valve block with the same parts; the sisters are not shown.
+RM_Pick_PropaneAdapter | OK | A is a round body with a blue flame on a white band, and B is a flat valve block with the same flame; B's right-hand pipe has an odd dark, hard-edged section but is still recognisable, and the sisters are not shown.
+RM_Pick_IceMelter | OK | A is an unlit grey trough with ice lumps and a hopper, and B is the same machine glowing orange and steaming with heavy black outlines, as the sentence says.
+RM_Pick_GasIntake | BROKEN | Both are whole and show the same caged fan, A gunmetal and B bronze, but I see no white leftovers between B's spokes; the white patches are in the handwheel of the gas vent's picture B, so the note seems to be on the wrong row.
+RM_Pick_GasVent | OK | Both are the same domed, slotted vent on a footed base, A gunmetal and B bronze as stated, but B has white leftovers between its handwheel spokes that this row's sentence does not mention.

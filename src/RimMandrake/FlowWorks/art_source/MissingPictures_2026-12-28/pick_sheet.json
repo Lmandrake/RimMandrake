@@ -1,0 +1,317 @@
+{
+ "lead_html": "<p>Seven FlowWorks machines have a new design. Pick the picture you want for each. If you skip this page, the new pictures are used, except for the bleed well and the two adapters: there the picture that you kept on October 23 stays in the Scrapper look.</p>",
+ "rows": [
+  {
+   "key": "RM_Pick_LiquidDrill",
+   "label": "Liquid drill, Scrapper",
+   "part": "RM_Pick_LiquidDrill",
+   "look": "one look",
+   "variant": "",
+   "section": "FlowWorks",
+   "resources": [
+    "FlowWorksPick/Drill/Drill"
+   ],
+   "reopen": true,
+   "description": "New: a stout derrick that matches its Industrial, Modern and Futuristic sisters. Now: a thin one with no sisters.",
+   "slot": {
+    "label": "Liquid drill, Scrapper",
+    "desc": "New: a stout derrick that matches its Industrial, Modern and Futuristic sisters. Now: a thin one with no sisters."
+   },
+   "size": {
+    "drawSize": [
+     2,
+     2
+    ],
+    "footprint": [
+     2,
+     2
+    ],
+    "source": "the size in the FlowWorks def"
+   },
+   "candidates": [
+    {
+     "label": "NEW, drawn December 28",
+     "source": "drawn for FlowWorks, passed by the judge",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/out/RimMandrake/FlowWorks/Machines/Scrapper/RM_LiquidDrill.png"
+     }
+    },
+    {
+     "label": "IN THE MOD NOW",
+     "source": "the picture in FlowWorks 0.5.1",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_LiquidDrill.png"
+     }
+    }
+   ]
+  },
+  {
+   "key": "RM_Pick_BleedWell",
+   "label": "Bleed well, Scrapper",
+   "part": "RM_Pick_BleedWell",
+   "look": "one look",
+   "variant": "",
+   "section": "FlowWorks",
+   "resources": [
+    "FlowWorksPick/Well/Well"
+   ],
+   "reopen": true,
+   "description": "New: a capped well with a wide spout, as its Industrial, Modern and Futuristic sisters. Now: a thin pipe with a wheel, and no sisters.",
+   "slot": {
+    "label": "Bleed well, Scrapper",
+    "desc": "New: a capped well with a wide spout, as its Industrial, Modern and Futuristic sisters. Now: a thin pipe with a wheel, and no sisters."
+   },
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "the size in the FlowWorks def"
+   },
+   "candidates": [
+    {
+     "label": "NEW, drawn December 28",
+     "source": "drawn for FlowWorks, passed by the judge",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/waiting_for_his_pick/RM_LiquidTap.png"
+     }
+    },
+    {
+     "label": "IN THE MOD NOW, you kept it on October 23",
+     "source": "the picture in FlowWorks 0.5.1",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_LiquidTap.png"
+     }
+    }
+   ]
+  },
+  {
+   "key": "RM_Pick_ChemfuelAdapter",
+   "label": "Chemfuel adapter, Scrapper",
+   "part": "RM_Pick_ChemfuelAdapter",
+   "look": "one look",
+   "variant": "",
+   "section": "FlowWorks",
+   "resources": [
+    "FlowWorksPick/ChemfuelAdapter/ChemfuelAdapter"
+   ],
+   "reopen": true,
+   "description": "New: a round body, as its Industrial, Modern and Futuristic sisters. Now: a flat valve seen from the side.",
+   "slot": {
+    "label": "Chemfuel adapter, Scrapper",
+    "desc": "New: a round body, as its Industrial, Modern and Futuristic sisters. Now: a flat valve seen from the side."
+   },
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "the size in the FlowWorks def"
+   },
+   "candidates": [
+    {
+     "label": "NEW, drawn December 28",
+     "source": "drawn for FlowWorks, passed by the judge",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/waiting_for_his_pick/RM_PipeAdapter_Chemfuel.png"
+     }
+    },
+    {
+     "label": "IN THE MOD NOW, you kept it on October 23",
+     "source": "the picture in FlowWorks 0.5.1",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_PipeAdapter_Chemfuel.png"
+     }
+    }
+   ]
+  },
+  {
+   "key": "RM_Pick_PropaneAdapter",
+   "label": "Propane adapter, Scrapper",
+   "part": "RM_Pick_PropaneAdapter",
+   "look": "one look",
+   "variant": "",
+   "section": "FlowWorks",
+   "resources": [
+    "FlowWorksPick/PropaneAdapter/PropaneAdapter"
+   ],
+   "reopen": true,
+   "description": "New: a round body, as its Industrial, Modern and Futuristic sisters. Now: a flat valve seen from the side.",
+   "slot": {
+    "label": "Propane adapter, Scrapper",
+    "desc": "New: a round body, as its Industrial, Modern and Futuristic sisters. Now: a flat valve seen from the side."
+   },
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "the size in the FlowWorks def"
+   },
+   "candidates": [
+    {
+     "label": "NEW, drawn December 28",
+     "source": "drawn for FlowWorks, passed by the judge",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/waiting_for_his_pick/RM_PipeAdapter_Propane.png"
+     }
+    },
+    {
+     "label": "IN THE MOD NOW, you kept it on October 23",
+     "source": "the picture in FlowWorks 0.5.1",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_PipeAdapter_Propane.png"
+     }
+    }
+   ]
+  },
+  {
+   "key": "RM_Pick_IceMelter",
+   "label": "Ice melter, Industrial",
+   "part": "RM_Pick_IceMelter",
+   "look": "one look",
+   "variant": "",
+   "section": "FlowWorks",
+   "resources": [
+    "FlowWorksPick/Melter/Melter"
+   ],
+   "reopen": true,
+   "description": "New: switched off, so the game can add glow and steam when it runs. Now: always lit and steaming, with black outlines.",
+   "slot": {
+    "label": "Ice melter, Industrial",
+    "desc": "New: switched off, so the game can add glow and steam when it runs. Now: always lit and steaming, with black outlines."
+   },
+   "size": {
+    "drawSize": [
+     3.5,
+     1.5
+    ],
+    "footprint": [
+     3,
+     1
+    ],
+    "source": "the size in the FlowWorks def"
+   },
+   "candidates": [
+    {
+     "label": "NEW, drawn December 28",
+     "source": "drawn for FlowWorks, passed by the judge",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/out/RimMandrake/FlowWorks/Machines/Industrial/RM_IceMelter_south.png",
+      "north": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/out/RimMandrake/FlowWorks/Machines/Industrial/RM_IceMelter_north.png",
+      "east": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/out/RimMandrake/FlowWorks/Machines/Industrial/RM_IceMelter_east.png"
+     }
+    },
+    {
+     "label": "IN THE MOD NOW",
+     "source": "the picture in FlowWorks 0.5.1",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_IceMelter_south.png",
+      "north": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_IceMelter_north.png",
+      "east": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_IceMelter_east.png"
+     }
+    }
+   ]
+  },
+  {
+   "key": "RM_Pick_GasIntake",
+   "label": "Gas intake, Industrial",
+   "part": "RM_Pick_GasIntake",
+   "look": "one look",
+   "variant": "",
+   "section": "FlowWorks",
+   "resources": [
+    "FlowWorksPick/Intake/Intake"
+   ],
+   "reopen": true,
+   "description": "New: dark gunmetal, as the Industrial pump. Now: bronze.",
+   "slot": {
+    "label": "Gas intake, Industrial",
+    "desc": "New: dark gunmetal, as the Industrial pump. Now: bronze."
+   },
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "the size in the FlowWorks def"
+   },
+   "candidates": [
+    {
+     "label": "NEW, drawn December 28",
+     "source": "drawn for FlowWorks, passed by the judge",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/out/RimMandrake/FlowWorks/GasPipes/Industrial/RM_GasIntake.png"
+     }
+    },
+    {
+     "label": "IN THE MOD NOW",
+     "source": "the picture in FlowWorks 0.5.1",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_GasIntake.png"
+     }
+    }
+   ]
+  },
+  {
+   "key": "RM_Pick_GasVent",
+   "label": "Gas vent, Industrial",
+   "part": "RM_Pick_GasVent",
+   "look": "one look",
+   "variant": "",
+   "section": "FlowWorks",
+   "resources": [
+    "FlowWorksPick/Vent/Vent"
+   ],
+   "reopen": true,
+   "description": "New: dark gunmetal, as the Industrial pump. Now: bronze, with white leftovers between the spokes of the wheel.",
+   "slot": {
+    "label": "Gas vent, Industrial",
+    "desc": "New: dark gunmetal, as the Industrial pump. Now: bronze, with white leftovers between the spokes of the wheel."
+   },
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "the size in the FlowWorks def"
+   },
+   "candidates": [
+    {
+     "label": "NEW, drawn December 28",
+     "source": "drawn for FlowWorks, passed by the judge",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/out/RimMandrake/FlowWorks/GasPipes/Industrial/RM_GasVent.png"
+     }
+    },
+    {
+     "label": "IN THE MOD NOW",
+     "source": "the picture in FlowWorks 0.5.1",
+     "faces": {
+      "south": "/home/mandrake/rm/bench/src/RimMandrake/FlowWorks/art_source/MissingPictures_2026-12-28/was_in_the_mod/RM_GasVent.png"
+     }
+    }
+   ]
+  }
+ ]
+}

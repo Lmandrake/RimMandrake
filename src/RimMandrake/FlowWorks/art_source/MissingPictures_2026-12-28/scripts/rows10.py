@@ -1,0 +1,4 @@
+import json, rows2 as Q
+R = Q.R; src = Q.src; R.rows.clear(); R.nodef.clear()
+R.row('PoweredStill_Modern_r6', "The attached picture shows an electric still. Draw the SAME still again, with the same boiler, copper coil and posts, coil guard, side stubs, dial, feet, colours, size and camera, with one change: the front water pipe with its round bolted flange grows straight out of the middle of the boiler's wall through a bolted steel ring, and the black cable box sits well away from it, high on the boiler's left side next to the dial, with its cable running down the left side to the guard. The blue is a soft, worn sky blue. " + R.CAM + 'Draw only this one machine.', 512, 2, 11, R.board('PoweredStill_Modern_r6', None, 'Modern', [src('PoweredStill_Modern_r5')]), 'RM_PoweredStill', oversize=R.O2)
+json.dump(R.rows, open(f'{R.W}/rows10_def.json', 'w'), indent=1)

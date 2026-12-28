@@ -1,0 +1,25 @@
+"""Second round: sun stills (from the finished field stills), ice melter east and north (from the finished south), redraws."""
+import json, glob, sys
+import rows as R
+A = '/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/'
+def src(i): return sorted(glob.glob(f'{A}fwpic_{i}/fwpic_{i}_source_*.png'))[-1]
+R.rows.clear(); R.nodef.clear()
+ARM = {'Scrapper': 'a crooked timber post lashed with rope, the lens in a ring of beaten copper', 'Industrial': 'a thick cast gunmetal arm with a hinge bolt, the lens in a heavy bolted iron ring',
+       'Modern': 'a clean sky-blue steel arm with a stainless hinge, the lens in a stainless ring', 'Futuristic': 'a slim white arm, the lens in a smooth white and silver ring with one thin cyan line'}
+for l in R.LOOKS:
+    R.row(f'SunStill_{l}', "The attached picture shows a field still. Draw its sister, a sun still, by the same maker: the SAME pot, lid, handles, coil and glass jar, in the same materials and from the same camera, but with no fire place and no logs: the pot stands on three short plain feet. "
+          f"Above the pot stands its great new part: one very large round burning lens of thick clear glass, almost as wide as the pot, leaning over the pot's lid and aimed down at it, held up from behind by {ARM[l]}. The lens is the first thing that the eye sees: a wide clear ellipse with a bright rim, through which the things behind it show. "
+          "The lens takes the upper left, the pot the lower left, the coil and the jar the right. " + R.CAM + 'Draw only this one still.', 512, 1.6, 11, R.board(f'SunStill_{l}', None, l, [src(f'FieldStill_{l}')]), None)
+    for side, how in (('east', "its long side running away from the viewer, up the picture: the hand wheel end is far, at the top, and the ice hopper end is near, at the bottom, as the old bench on the right shows. The near end shows its full front panel; the bath is seen from above"),
+                      ('north', "from behind: the plain back panels face the viewer, with a cable socket and a slotted vent, the ice hopper is now at the right end and the hand wheel at the left end, as the old bench on the right shows")):
+        b = R.Image.new('RGBA', (1536, 1024), (150, 146, 138, 255)); R.put(b, R.load(src(f'IceMelter_{l}')), (30, 40, 880, 944)); R.put(b, R.load(R.M + f'RM_IceMelter_{side}'), (960, 40, 540, 944))
+        b.paste((95, 92, 86, 255), (930, 0, 938, 1024)); f = f'{R.W}/boards/IceMelter_{l}_{side}.png'; b.convert('RGB').save(f)
+        R.row(f'IceMelter_{l}_{side}', "The attached image is a board. On its LEFT stands a new ice melter bench seen from its front. On its RIGHT stands an old bench of another make that only shows how a bench lies when it is turned. Draw the bench on the LEFT, the same bench in every part, material and colour, "
+              f"turned so that we see {how}. The same dark, cold heating bars and the same blocks of ice lie in the bath. Everything is switched off, dry and still, with no steam and no light. " + R.CAM + 'Draw only one bench.', (192, 448) if side == 'east' else (448, 192), 3.5, 14, f, 'RM_IceMelter')
+B = " In this style nothing is lashed: every strut, bracket and joint is bolted metal in the maker's own finish, and the arching pipe is one clean pipe with bolted collars."
+what = "a wood-fired still: a round pot boiler on a firebox, a thick pipe that arches from the boiler's top over to a coil, and the coil going down into an open catch keg. The firebox grate is dark and cold, with grey ash behind the bars."
+for l in R.NEW:
+    R.row(f'FueledStill_{l}_r2', "The attached picture shows a wood-fired still. Draw the SAME machine again, with the same parts, colours, size and camera, but in a cleaner build." + B + " The firebox grate stays dark and cold. " + f"The style: {R.LOOK[l]}. " + R.CAM + 'Draw only this one machine.', 512, 2, 12, R.board(f'FueledStill_{l}_r2', None, l, [src(f'FueledStill_{l}')]), 'RM_FueledStill', oversize=R.O2)
+R.row('LiquidDrill_Modern_r2', "The attached picture shows a drill rig. Draw the SAME rig again, with the same frame, colours, size and camera, but with another part in its middle: in place of the white liquid tank hangs a big round electric drill motor, an upright steel drum in sky-blue paint with cooling fins and a cable box, which turns the drill pipe below it. " + R.CAM + 'Draw only this one machine.', 512, 2, 13, R.board('LiquidDrill_Modern_r2', None, 'Modern', [src('LiquidDrill_Modern')]), 'RM_LiquidDrill', oversize=R.O2)
+R.row('PoweredStill_Modern_r2', "The attached picture shows an electric still. Draw the SAME still again, with the same boiler, coil guard, stubs, cable box, colours, size and camera, but with another top: in place of the white tank with the black cap sits a condenser, a brushed stainless steel drum with broad flat cooling fins and a plain bolted lid. " + R.CAM + 'Draw only this one machine.', 512, 2, 11, R.board('PoweredStill_Modern_r2', None, 'Modern', [src('PoweredStill_Modern')]), 'RM_PoweredStill', oversize=R.O2)
+for n, r in (('rows2_def', R.rows), ('rows2_nodef', R.nodef)): json.dump(r, open(f'{R.W}/{n}.json', 'w'), indent=1); print(n, len(r))

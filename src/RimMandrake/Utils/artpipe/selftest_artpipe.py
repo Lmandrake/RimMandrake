@@ -1272,6 +1272,10 @@ def test_fill_queue_binds_every_job_to_its_subject():
            jobs["north"]["prompt"].startswith(fill_queue.DERIVE_PROMPT_PREFIX), jobs["north"]["prompt"][:80])
         ok("daemon: canon_attachment returns the first existing canon image",
            common.canon_attachment(e) == img.resolve(), common.canon_attachment(e))
+        free = fill_queue.row_to_jobs(dict(base, id="free", canon_reference=[str(img)]), no_subject="no def yet",
+                                      world=False)[0]
+        ok("fill_queue bind: a row with no subject keeps its canon_reference picture (it was drawn without it)",
+           common.canon_attachment(free) == img.resolve(), free)
         p = Path(td) / "bound_east.json"
         p.write_text(json.dumps(e))
         try:

@@ -1,0 +1,803 @@
+{
+ "FieldStill_Scrapper": {
+  "job": "fwpic_FieldStill_Scrapper",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_FieldStill.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1.3
+ },
+ "SunStill_Scrapper": {
+  "job": "fwpic_SunStill_Scrapper_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_SunStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 1.6
+ },
+ "PoweredStill_Scrapper": {
+  "job": "fwpic_PoweredStill_Scrapper_r5",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_PoweredStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "LiquidDrill_Scrapper": {
+  "job": "fwpic_LiquidDrill_Scrapper_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_LiquidDrill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "LiquidTap_Scrapper": {
+  "job": "fwpic_LiquidTap_Scrapper_r3",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_LiquidTap.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "GasIntake_Scrapper": {
+  "job": "fwpic_GasIntake_Scrapper",
+  "file": "RimMandrake/FlowWorks/GasPipes/Scrapper/RM_GasIntake.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "GasVent_Scrapper": {
+  "job": "fwpic_GasVent_Scrapper",
+  "file": "RimMandrake/FlowWorks/GasPipes/Scrapper/RM_GasVent.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PipeAdapter_Chemfuel_Scrapper": {
+  "job": "fwpic_PipeAdapter_Chemfuel_Scrapper",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_PipeAdapter_Chemfuel.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PipeAdapter_Propane_Scrapper": {
+  "job": "fwpic_PipeAdapter_Propane_Scrapper",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_PipeAdapter_Propane.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "IceMelter_Scrapper": {
+  "job": "fwpic_IceMelter_Scrapper",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_IceMelter_south.png",
+  "size": [
+   448,
+   192
+  ],
+  "cells": 3.5
+ },
+ "IceMelter_Scrapper_north": {
+  "job": "fwpic_IceMelter_Scrapper_north",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_IceMelter_north.png",
+  "size": [
+   448,
+   192
+  ],
+  "cells": 3.5
+ },
+ "IceMelter_Scrapper_east": {
+  "job": "fwpic_IceMelter_Scrapper_east_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Scrapper/RM_IceMelter_east.png",
+  "size": [
+   192,
+   448
+  ],
+  "cells": 1.5
+ },
+ "BucketSnow_Scrapper": {
+  "job": "fwpic_BucketSnow_Scrapper",
+  "file": "Things/Item/Resource/FlowWorks/Scrapper/RM_BucketSnow.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "FieldStill_Industrial": {
+  "job": "fwpic_FieldStill_Industrial_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_FieldStill.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1.3
+ },
+ "SunStill_Industrial": {
+  "job": "fwpic_SunStill_Industrial_r4",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_SunStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 1.6
+ },
+ "PoweredStill_Industrial": {
+  "job": "fwpic_PoweredStill_Industrial_r5",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_PoweredStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "FueledStill_Industrial": {
+  "job": "fwpic_FueledStill_Industrial_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_FueledStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "SunPanStill_Industrial": {
+  "job": "fwpic_SunPanStill_Industrial",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_SunPanStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "DripFilter_Industrial": {
+  "job": "fwpic_DripFilter_Industrial",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_DripFilter.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "ReactionVat_Industrial": {
+  "job": "fwpic_ReactionVat_Industrial",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_ReactionVat.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "LiquidDrill_Industrial": {
+  "job": "fwpic_LiquidDrill_Industrial_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_LiquidDrill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "LiquidTap_Industrial": {
+  "job": "fwpic_LiquidTap_Industrial_r3",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_LiquidTap.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "GasIntake_Industrial": {
+  "job": "fwpic_GasIntake_Industrial",
+  "file": "RimMandrake/FlowWorks/GasPipes/Industrial/RM_GasIntake.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "GasVent_Industrial": {
+  "job": "fwpic_GasVent_Industrial",
+  "file": "RimMandrake/FlowWorks/GasPipes/Industrial/RM_GasVent.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PipeAdapter_Chemfuel_Industrial": {
+  "job": "fwpic_PipeAdapter_Chemfuel_Industrial",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_PipeAdapter_Chemfuel.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PipeAdapter_Propane_Industrial": {
+  "job": "fwpic_PipeAdapter_Propane_Industrial",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_PipeAdapter_Propane.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "IceMelter_Industrial": {
+  "job": "fwpic_IceMelter_Industrial",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_IceMelter_south.png",
+  "size": [
+   448,
+   192
+  ],
+  "cells": 3.5
+ },
+ "IceMelter_Industrial_north": {
+  "job": "fwpic_IceMelter_Industrial_north",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_IceMelter_north.png",
+  "size": [
+   448,
+   192
+  ],
+  "cells": 3.5
+ },
+ "IceMelter_Industrial_east": {
+  "job": "fwpic_IceMelter_Industrial_east_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Industrial/RM_IceMelter_east.png",
+  "size": [
+   192,
+   448
+  ],
+  "cells": 1.5
+ },
+ "BucketSnow_Industrial": {
+  "job": "fwpic_BucketSnow_Industrial",
+  "file": "Things/Item/Resource/FlowWorks/Industrial/RM_BucketSnow.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "FieldStill_Modern": {
+  "job": "fwpic_FieldStill_Modern_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_FieldStill.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1.3
+ },
+ "SunStill_Modern": {
+  "job": "fwpic_SunStill_Modern_r4",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_SunStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 1.6
+ },
+ "PoweredStill_Modern": {
+  "job": "fwpic_PoweredStill_Modern_r6",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_PoweredStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "FueledStill_Modern": {
+  "job": "fwpic_FueledStill_Modern_r3",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_FueledStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "SunPanStill_Modern": {
+  "job": "fwpic_SunPanStill_Modern",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_SunPanStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "DripFilter_Modern": {
+  "job": "fwpic_DripFilter_Modern",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_DripFilter.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "ReactionVat_Modern": {
+  "job": "fwpic_ReactionVat_Modern",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_ReactionVat.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "LiquidDrill_Modern": {
+  "job": "fwpic_LiquidDrill_Modern_r3",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_LiquidDrill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "LiquidTap_Modern": {
+  "job": "fwpic_LiquidTap_Modern_r3",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_LiquidTap.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "GasIntake_Modern": {
+  "job": "fwpic_GasIntake_Modern",
+  "file": "RimMandrake/FlowWorks/GasPipes/Modern/RM_GasIntake.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "GasVent_Modern": {
+  "job": "fwpic_GasVent_Modern",
+  "file": "RimMandrake/FlowWorks/GasPipes/Modern/RM_GasVent.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PipeAdapter_Chemfuel_Modern": {
+  "job": "fwpic_PipeAdapter_Chemfuel_Modern",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_PipeAdapter_Chemfuel.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PipeAdapter_Propane_Modern": {
+  "job": "fwpic_PipeAdapter_Propane_Modern",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_PipeAdapter_Propane.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "IceMelter_Modern": {
+  "job": "fwpic_IceMelter_Modern",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_IceMelter_south.png",
+  "size": [
+   448,
+   192
+  ],
+  "cells": 3.5
+ },
+ "IceMelter_Modern_north": {
+  "job": "fwpic_IceMelter_Modern_north",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_IceMelter_north.png",
+  "size": [
+   448,
+   192
+  ],
+  "cells": 3.5
+ },
+ "IceMelter_Modern_east": {
+  "job": "fwpic_IceMelter_Modern_east",
+  "file": "RimMandrake/FlowWorks/Machines/Modern/RM_IceMelter_east.png",
+  "size": [
+   192,
+   448
+  ],
+  "cells": 1.5
+ },
+ "BucketSnow_Modern": {
+  "job": "fwpic_BucketSnow_Modern",
+  "file": "Things/Item/Resource/FlowWorks/Modern/RM_BucketSnow.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "FieldStill_Futuristic": {
+  "job": "fwpic_FieldStill_Futuristic_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_FieldStill.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1.3
+ },
+ "SunStill_Futuristic": {
+  "job": "fwpic_SunStill_Futuristic_r3",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_SunStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 1.6
+ },
+ "PoweredStill_Futuristic": {
+  "job": "fwpic_PoweredStill_Futuristic_r5",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_PoweredStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "FueledStill_Futuristic": {
+  "job": "fwpic_FueledStill_Futuristic_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_FueledStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "SunPanStill_Futuristic": {
+  "job": "fwpic_SunPanStill_Futuristic",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_SunPanStill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "DripFilter_Futuristic": {
+  "job": "fwpic_DripFilter_Futuristic",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_DripFilter.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "ReactionVat_Futuristic": {
+  "job": "fwpic_ReactionVat_Futuristic",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_ReactionVat.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "LiquidDrill_Futuristic": {
+  "job": "fwpic_LiquidDrill_Futuristic_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_LiquidDrill.png",
+  "size": [
+   512,
+   512
+  ],
+  "cells": 2
+ },
+ "LiquidTap_Futuristic": {
+  "job": "fwpic_LiquidTap_Futuristic_r3",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_LiquidTap.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "GasIntake_Futuristic": {
+  "job": "fwpic_GasIntake_Futuristic",
+  "file": "RimMandrake/FlowWorks/GasPipes/Futuristic/RM_GasIntake.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "GasVent_Futuristic": {
+  "job": "fwpic_GasVent_Futuristic",
+  "file": "RimMandrake/FlowWorks/GasPipes/Futuristic/RM_GasVent.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PipeAdapter_Chemfuel_Futuristic": {
+  "job": "fwpic_PipeAdapter_Chemfuel_Futuristic_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_PipeAdapter_Chemfuel.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PipeAdapter_Propane_Futuristic": {
+  "job": "fwpic_PipeAdapter_Propane_Futuristic",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_PipeAdapter_Propane.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "IceMelter_Futuristic": {
+  "job": "fwpic_IceMelter_Futuristic",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_IceMelter_south.png",
+  "size": [
+   448,
+   192
+  ],
+  "cells": 3.5
+ },
+ "IceMelter_Futuristic_north": {
+  "job": "fwpic_IceMelter_Futuristic_north",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_IceMelter_north.png",
+  "size": [
+   448,
+   192
+  ],
+  "cells": 3.5
+ },
+ "IceMelter_Futuristic_east": {
+  "job": "fwpic_IceMelter_Futuristic_east_r2",
+  "file": "RimMandrake/FlowWorks/Machines/Futuristic/RM_IceMelter_east.png",
+  "size": [
+   192,
+   448
+  ],
+  "cells": 1.5
+ },
+ "BucketSnow_Futuristic": {
+  "job": "fwpic_BucketSnow_Futuristic",
+  "file": "Things/Item/Resource/FlowWorks/Futuristic/RM_BucketSnow.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 1
+ },
+ "PumpingStation_Kludged": {
+  "job": "fwpic_PumpingStation_Kludged_r3",
+  "file": "Things/Building/FlowWorks/Machinery/RM_PumpingStation_Kludged.png",
+  "size": [
+   768,
+   768
+  ],
+  "cells": 3
+ },
+ "PumpingStation_Repaired": {
+  "job": "fwpic_PumpingStation_Repaired_r2",
+  "file": "Things/Building/FlowWorks/Machinery/RM_PumpingStation_Repaired.png",
+  "size": [
+   768,
+   768
+  ],
+  "cells": 3
+ },
+ "BankStake_Modern": {
+  "job": "fwpic_BankStake_Modern_r2",
+  "file": "RimMandrake/FlowWorks/Rivers/Modern/RM_BankStake.png",
+  "size": [
+   256,
+   256
+  ],
+  "cells": 0.8
+ },
+ "StrandedFish": {
+  "job": "fwpic_StrandedFish",
+  "file": "RimMandrake/FlowWorks/LakeLife/StrandedFish.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 0.75
+ },
+ "SunLens": {
+  "job": "fwpic_SunLens_r2",
+  "file": "Things/Item/Resource/FlowWorks/RM_Lens.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "ResidueCrust_a": {
+  "job": "fwpic_ResidueCrust_a_r2",
+  "file": "Things/Filth/RM_ResidueCrust/RM_ResidueCrust_a.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "ResidueSkin_a": {
+  "job": "fwpic_ResidueSkin_a_r2",
+  "file": "Things/Filth/RM_ResidueSkin/RM_ResidueSkin_a.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "FloodMud_a": {
+  "job": "fwpic_FloodMud_a_r2",
+  "file": "Things/Filth/RM_FloodMud/RM_FloodMud_a.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "FilthTar_a": {
+  "job": "fwpic_FilthTar_a",
+  "file": "Things/Filth/RM_FilthTar/RM_FilthTar_a.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "ResidueCrust_b": {
+  "job": "fwpic_ResidueCrust_b",
+  "file": "Things/Filth/RM_ResidueCrust/RM_ResidueCrust_b.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "ResidueSkin_b": {
+  "job": "fwpic_ResidueSkin_b_r3",
+  "file": "Things/Filth/RM_ResidueSkin/RM_ResidueSkin_b.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "FloodMud_b": {
+  "job": "fwpic_FloodMud_b",
+  "file": "Things/Filth/RM_FloodMud/RM_FloodMud_b.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "FilthTar_b": {
+  "job": "fwpic_FilthTar_b",
+  "file": "Things/Filth/RM_FilthTar/RM_FilthTar_b.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "ResidueCrust_c": {
+  "job": "fwpic_ResidueCrust_c",
+  "file": "Things/Filth/RM_ResidueCrust/RM_ResidueCrust_c.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "ResidueSkin_c": {
+  "job": "fwpic_ResidueSkin_c_r2",
+  "file": "Things/Filth/RM_ResidueSkin/RM_ResidueSkin_c.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "FloodMud_c": {
+  "job": "fwpic_FloodMud_c",
+  "file": "Things/Filth/RM_FloodMud/RM_FloodMud_c.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "FilthTar_c": {
+  "job": "fwpic_FilthTar_c",
+  "file": "Things/Filth/RM_FilthTar/RM_FilthTar_c.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "Icon_TankTakes": {
+  "job": "fwpic_Icon_TankTakes_r3",
+  "file": "UI/Commands/FlowWorks/RM_TankTakes.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "Icon_TankValveOpen": {
+  "job": "fwpic_Icon_TankValveOpen",
+  "file": "UI/Commands/FlowWorks/RM_TankValveOpen.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "Icon_TankValveShut": {
+  "job": "fwpic_Icon_TankValveShut",
+  "file": "UI/Commands/FlowWorks/RM_TankValveShut.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "Icon_TankEmpty": {
+  "job": "fwpic_Icon_TankEmpty",
+  "file": "UI/Commands/FlowWorks/RM_TankEmpty.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "Icon_FountainOverflow": {
+  "job": "fwpic_Icon_FountainOverflow",
+  "file": "UI/Commands/FlowWorks/RM_FountainOverflow.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "Icon_CoatPitWalls": {
+  "job": "fwpic_Icon_CoatPitWalls",
+  "file": "UI/Commands/FlowWorks/RM_CoatPitWalls.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "Icon_StripPitWalls": {
+  "job": "fwpic_Icon_StripPitWalls_r2",
+  "file": "UI/Commands/FlowWorks/RM_StripPitWalls.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ },
+ "Icon_TossFlame": {
+  "job": "fwpic_Icon_TossFlame",
+  "file": "UI/Commands/FlowWorks/RM_TossFlame.png",
+  "size": [
+   128,
+   128
+  ],
+  "cells": 1
+ }
+}

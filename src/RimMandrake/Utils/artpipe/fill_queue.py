@@ -207,6 +207,19 @@ def _world():
 _WORLD = None
 
 
+def _existing_canon(base_id: str, imgs: list[str]) -> list[str]:
+    """The pictures a row attaches as guidance, as whole paths. A path with no file is refused."""
+    resolved = []
+    for im in imgs:
+        ip = Path(im).expanduser()
+        if not ip.is_absolute():
+            ip = Path.cwd() / ip
+        if not ip.is_file():
+            raise ValueError(f"row {base_id!r} canon_reference does not exist: {ip}")
+        resolved.append(str(ip.resolve()))
+    return resolved
+
+
 def bind_subject(row: dict, no_subject: str | None = None, world=None) -> dict:
     """The binding fields for a row's jobs (ART_SUBJECT_RESOLVER_1). Refuses a row with no target_def
     unless a no-subject reason is given. WORLD (art/subject.World) resolves originals, texPath and canon;
@@ -219,7 +232,9 @@ def bind_subject(row: dict, no_subject: str | None = None, world=None) -> dict:
             raise ValueError(f"row {base_id!r} has no target_def — every render must name the defName it "
                              f"is a picture of (ART_SUBJECT_RESOLVER_1); give target_def, or no_subject "
                              f"/ --no-subject \"<why>\" for art that is no creature/plant/thing")
-        return {"no_subject": why}
+        out = {"no_subject": why}
+        imgs = _existing_canon(base_id, _split_names(row.get("canon_reference")))
+        return dict(out, canon_reference=imgs) if imgs else out
     originals = _split_names(row.get("target_original"))
     texpath = str(row.get("target_texpath") or "").strip() or None
     canon_slug, canon_imgs = None, _split_names(row.get("canon_reference"))
@@ -246,14 +261,7 @@ def bind_subject(row: dict, no_subject: str | None = None, world=None) -> dict:
             canon_imgs = sorted(str(p) for p in d.iterdir() if p.suffix.lower() in
                                 (".png", ".jpg", ".jpeg", ".webp") and not p.name.startswith("donor_")) \
                 if d.is_dir() else []
-    resolved = []
-    for im in canon_imgs:
-        ip = Path(im).expanduser()
-        if not ip.is_absolute():
-            ip = Path.cwd() / ip
-        if not ip.is_file():
-            raise ValueError(f"row {base_id!r} canon_reference does not exist: {ip}")
-        resolved.append(str(ip.resolve()))
+    resolved = _existing_canon(base_id, canon_imgs)
     out = {"target_def": target, "target_original": originals}
     if texpath:
         out["target_texpath"] = texpath
