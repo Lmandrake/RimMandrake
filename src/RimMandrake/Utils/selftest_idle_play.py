@@ -149,6 +149,10 @@ def t_a_list_that_starts_no_game_is_a_reading(self):
     self.assertNotIn(c["key"], [x["key"] for x in cells([row(c, ended="NO NEW GAME: NullReferenceException")])])
 
     class Dead:
+        """A game whose new games fail with an exception, but for the ones that `good` names; with no `boom` it only stays dead."""
+        def __init__(self, good=(), boom=True):
+            self.good, self.boom, self.n = good, boom, 0
+
         def log(self):
             return "/nowhere"
 
@@ -157,18 +161,21 @@ def t_a_list_that_starts_no_game_is_a_reading(self):
 
         def call(self, tool, **_k):
             if tool == "jawa/drain_log":
-                self.n = getattr(self, "n", 0) + 1
-                return {"success": True, "messages": [{"type": "Error", "text": "Exception from asynchronous event: null", "repeats": 1}] if self.n > 1 and self.bad else []}
-            return {"status": "entry"} if tool == "rimworld/get_game_info" else {"success": False}
+                return {"success": True, "messages": [{"type": "Error", "text": "Exception from asynchronous event: null", "repeats": 1}] if self.n and self.boom else []}
+            if tool == "rimworld/start_debug_game_ready":
+                self.n += 1
+                return {"success": self.n in self.good}
+            return {"status": "entry"}
     g, r = Dead(), {}
-    g.bad = True
     Y.play(g, "RM_A", days=10, row=r)
     self.assertTrue(r["ended"].startswith("NO NEW GAME: Exception from asynchronous"))
-    self.assertEqual(len(r["messages"]), 1)
-    g, r = Dead(), {}
-    g.bad = False                                   # no exception of the list: the machine's fault, and a row that can be tried again
-    self.assertRaises(G.Fault, Y.play, g, "RM_A", days=10, row=r)
-    self.assertEqual(r["messages"], [])
+    self.assertEqual((g.n, len(r["messages"]), r["messages"][0]["count"]), (Y.STARTS, 1, Y.STARTS))
+    g, r = Dead(good=[3]), {}                           # chance let the third start through: the play goes on, and the row keeps the two
+    with unittest.mock.patch.object(Y, "days_of", lambda *a, **_k: a[4]):
+        Y.play(g, "RM_A", days=10, row=r)
+    self.assertEqual((len(r["did"]["failedStarts"]), r["ended"]), (2, None))
+    with unittest.mock.patch.object(Y.time, "sleep", lambda _s: None):      # no exception of the list: the machine's fault, to be tried again
+        self.assertRaises(G.Fault, Y.play, Dead(boom=False), "RM_A", days=10, row=r)
 
 
 def t_a_fault_is_proved_twice(self):
@@ -244,7 +251,7 @@ def t_no_play_passes_ten_days(self):
 
 def t_a_waiting_run_gets_the_game(self):
     calm = {"advance": lambda _g, n: {"executed": n, "state": "done", "stepMs": 1, "maxFrameMs": 1}, "heap": lambda _g: {"usedMB": 1},
-            "pawns": lambda _g: {"colonists": 5, "all": 5, "downed": 0, "jobs": []}, "fresh": lambda _g: None, "site": lambda *_a: {}, "settle": lambda _g: {}}
+            "pawns": lambda _g: {"colonists": 5, "all": 5, "downed": 0, "jobs": []}, "fresh": lambda *_a: [], "site": lambda *_a: {}, "settle": lambda _g: {}}
 
     class Quiet:
         def log(self):

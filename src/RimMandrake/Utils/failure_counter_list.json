@@ -5,6 +5,14 @@
    "n": 1,
    "why": "counts the plays of one cell that a fault of the game or the bridge cut short, so that a cell that never works does not hold the idle games for ever; no work item is judged or spent by it, and the table keeps each try"
   },
+  "src/RimMandrake/Utils/idle_play/play.py::fresh::len(failed) >= STARTS": {
+   "n": 1,
+   "why": "counts new games that a mod's own exception stopped, never a fault of the machine (that raises Fault); no work item is judged or spent by it, and the row keeps each exception"
+  },
+  "src/RimMandrake/Utils/idle_play/play.py::play::len(failed) >= STARTS": {
+   "n": 1,
+   "why": "counts new games that a mod's own exception stopped, never a fault of the machine (that raises Fault); no work item is judged or spent by it, and the row keeps each exception"
+  },
   "src/RimMandrake/rimflow/walk_look.py::cut_again::for k in range(CUT_TRIES)": {
    "n": 1,
    "why": "retries one picture cut on a machine's want of memory (ENOMEM or MemoryError); the last try reads COULD NOT LOOK for its station, which spends no walk attempt"
@@ -297,7 +305,7 @@
    "n": 1,
    "why": "deaths of a settled fix read by the promise sweep; a shared outage charges its host only (shared_outage), and a true-reading close takes back its rings (_take_back_true_rings)"
   },
-  "src/RimMandrake/rimflow/modledger_backfill.py::fit_said::len(' \u00b7 '.join((sents[j] for j in sorted(trial)))) <= cap": {
+  "src/RimMandrake/rimflow/modledger_backfill.py::fit_said::len(' · '.join((sents[j] for j in sorted(trial)))) <= cap": {
    "n": 1,
    "why": "length of a text"
   },

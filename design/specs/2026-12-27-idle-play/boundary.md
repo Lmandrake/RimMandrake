@@ -1,6 +1,7 @@
 # BOUNDARY: idle play, the filler of the idle headless games, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/idle_play/` (`builds.py`, `owners.py`, `plan.py`, `game.py`, `play.py`, `fill.py`).
+Code: `src/RimMandrake/Utils/idle_play/builds.py`, `src/RimMandrake/Utils/idle_play/owners.py`, `src/RimMandrake/Utils/idle_play/plan.py`,
+`src/RimMandrake/Utils/idle_play/game.py`, `src/RimMandrake/Utils/idle_play/play.py`, `src/RimMandrake/Utils/idle_play/fill.py`.
 Tests: `src/RimMandrake/Utils/selftest_idle_play.py`. Units: `src/RimMandrake/Utils/systemd/rm-idle-play.{service,timer}`.
 Line: `RIMMANDRAKE_PLAY_ALL_FINISHED_MODS_TOGETHER_ON_IDLE_GAMES`.
 
@@ -43,8 +44,9 @@ run them on small repositories and records. A play itself needs a live headless 
 - **the-next-missing-cell-plays.** Each cell plays until it has one whole play, at most two tries. A play that was given back is no try.
 - **a-fault-is-proved-twice.** A page of findings holds an error only when two plays of the same build show it, or the error comes while the
   list loads. An error that the list shows without the mod is never on it.
-- **a-list-that-starts-no-game-is-a-reading.** When a mod's fault lets no new game start, the row says `NO NEW GAME` with the exception. It is
-  no fault of the machine and is not tried again.
+- **a-list-that-starts-no-game-is-a-reading.** A new game that fails is started again, up to eight times, because a fault may
+  hang on what the first people drew; the row keeps the exceptions of the failed starts, and each counts as a fault. When all eight fail,
+  the row says `NO NEW GAME` with the exception. That is no fault of the machine, and the cell is not played again.
 - **the-mods-behind-a-shared-fault-are-found.** Halving the list ends at a smallest set that shows the error.
 - **the-games-own-list-names-the-double-owners.** After a whole-list play, the pairs come from the Harmony list of the running game. The source
   says only what a patch does there.

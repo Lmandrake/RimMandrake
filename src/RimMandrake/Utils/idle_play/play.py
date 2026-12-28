@@ -21,9 +21,12 @@ STOPS = "modal_stuck"               # what ends a stretch early. A death is the 
 CREW = 5
 LAST = 45000                        # ticks of the last day: the client counts every tick to its line of 10 days, the timing's too
 NO_GAME = "NO NEW GAME"
+STARTS = 8                          # tries of a new game: a fault that stops half of the starts stops all eight in 1 of 256
+START_MS = 60000                    # the first look at a start: its exception came 3 s after it (2026-12-27), and a slow start is waited for
 MAX_DAYS = 10                       # one colony plays no more (the user, 2026-12-25: "NEVER do a long wait like that.")
 # The headless game draws nothing and says so; those lines are the machine's and no mod's.
-STUB = re.compile(r"Stub! You may not|Brutal Graphics|is not supported yet; affected draws|probably needs a StaticConstructorOnStartup")
+STUB = re.compile(r"Stub! You may not|Brutal Graphics|is not supported yet; affected draws|probably needs a StaticConstructorOnStartup|"
+                  r"\(id only\) did not load any content")
 OURS_NOT = re.compile(r"^(Verse|RimWorld|UnityEngine|Unity|System|HarmonyLib|Waylith|RimWorldWaylith|MonoMod|Mono|JawaBench\w*|"
                       r"RimBridge\w*|Lib|LudeonTK|Steamworks|KTrie|DelaunatorSharp)\b")
 STUFF = {"Metallic": "Steel", "Stony": "BlocksGranite", "Woody": "WoodLog", "Fabric": "Cloth", "Leathery": "Leather_Plain"}
@@ -136,12 +139,31 @@ def brings(folder):
 
 
 # -------------------------------------------------------------------- the site and the colony
-def fresh(g):
-    """A new debug game, paused at its first ticks. `start_debug_game_ready` waits its whole time when a game is still loaded, so the
-    old one goes first."""
+def fresh(g, log):
+    """A new debug game, paused at its first ticks -> why each earlier start failed, []. `start_debug_game_ready` waits its whole time when a
+    game is still loaded, so the old one goes first. A mod's fault may stop only some starts (the first colonists are drawn by
+    chance), so an exception of the start gets STARTS tries."""
+    failed = []
+
+    def stops():
+        return [m for m in log.rows() if m["text"].startswith("Exception from asynchronous event") for _ in range(m["count"])]
+    before = len(stops())
     if g.call("rimworld/get_game_info", _timeout=LONG_S).get("status") == "game_loaded":
         g.call("rimworld/go_to_main_menu", _timeout=LONG_S)
-    ok(g.call("rimworld/start_debug_game_ready", _timeout=LONG_S, readiness="playable", timeoutMs=LONG_MS, pauseIfNeeded=True), "no new game")
+    while True:
+        r = g.call("rimworld/start_debug_game_ready", _timeout=LONG_S, readiness="playable", timeoutMs=START_MS, pauseIfNeeded=True)
+        for _ in range(LONG_S // 5):
+            if r.get("success") or g.call("rimworld/get_game_info", _timeout=LONG_S).get("status") == "game_loaded":
+                return failed
+            log.look("start of a game")
+            if len(stops()) > before + len(failed):
+                failed.append(stops()[-1]["text"])
+                break
+            time.sleep(5)
+        else:
+            raise G.Fault("no new game: %s" % json.dumps(r)[:400])
+        if len(failed) >= STARTS:
+            return failed
 
 
 def ok(r, what):
@@ -312,14 +334,11 @@ def play(g, biome, days=MAX_DAYS, row=None, **how):
     try:
         log.look("start")
         row["messages"] = log.rows()
-        try:
-            fresh(g)
-        except G.Fault as e:
-            log.look("start of a game")
-            why = [m["text"] for m in log.rows() if "start of a game" in m["days"] and m["kind"] == "Error" and "Exception" in m["text"]]
-            if not why:
-                raise
-            row["ended"] = "%s: %s" % (NO_GAME, " ".join(why[0].split())[:500])        # the list's own fault, not the machine's
+        failed = fresh(g, log)
+        if failed:
+            row["did"]["failedStarts"] = [" ".join(x.split())[:500] for x in failed]
+        if len(failed) >= STARTS:
+            row["ended"] = "%s: %s" % (NO_GAME, " ".join(failed[-1].split())[:500])        # the list's own fault, not the machine's
             return row
         return days_of(g, biome, days, log, row, **how)
     finally:
