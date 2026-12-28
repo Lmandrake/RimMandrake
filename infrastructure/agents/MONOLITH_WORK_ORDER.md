@@ -1,8 +1,8 @@
 # Work order for Monolith, to Dec 31 2026
 
-**HOLD since 2:47 PM PST, Dec 28 2026. The user: "I asked Monolith to stop for now." Start nothing on this page until the user himself says go in the window on Monolith. Push work that is already made to a branch.**
+**Job 1, and the only one now: `infrastructure/agents/MONOLITH_BALANCE_JOB.md`.** Start it when the user says go in the window on Monolith. At 2:47 PM PST on Dec 28 he said "I asked Monolith to stop for now", and at 2:50 PM "I would love Monolith to grind on this" of that job.
 
-The user's words, Dec 28 2026: "it can safely ssh out to Archmagi and chat through the repo just fine. So what kinds of work could we give it to help out? Those accounts it has access to reset at the end of the month, so we have time to benefit from them. [...] Give it some big, tasty chunks of work if you can that are mostly independent."
+**The list of chunks below is on hold.** Take none of it until he or the Conductor says so on this page. Push work that is already made to a branch.
 
 ## How we talk
 - Nobody connects in to Monolith. Monolith pulls this repository and HanSolo, works in its own clones, and pushes. It may connect out to Archmagi.
