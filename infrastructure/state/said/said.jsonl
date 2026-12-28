@@ -2588,3 +2588,4 @@
 {"at": "2026-12-28T18:29:03Z", "by": "BENCH", "eid": "S20261228T182741Z-a033-a", "ev": "answered", "key": "S20261228T182741Z-a033", "why": ""}
 {"at": "2026-12-28T18:29:12Z", "by": "BENCH", "eid": "S20261228T182659Z-4691-n", "ev": "noted", "key": "S20261228T182659Z-4691", "why": "walk ended with his words as verdict; ArchSmall free"}
 {"at": "2026-12-28T18:41:36Z", "eid": "S20261228T184136Z-c6ec", "ev": "said", "host": "Archmagi", "key": "S20261228T184136Z-c6ec", "session": "dcc652f9-28be-4667-8bf4-51a976f665a7", "source": "typed", "words": "[Image #6] the font used on the interface with the expert is crude, it should look more like the smooth font on the left. (walking expert question mod continues...)"}
+{"at": "2026-12-28T18:41:55Z", "by": "BENCH", "eid": "S20261228T184136Z-c6ec-n", "ev": "noted", "key": "S20261228T184136Z-c6ec", "why": "in the Expert Offers inbox: smooth font everywhere"}
