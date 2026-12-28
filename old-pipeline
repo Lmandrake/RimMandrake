@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# old-pipeline — bring back the retired Maturation Pipeline and its machinery, or any part of it, from the git tag
+# `old-pipeline` (Dec 27, 2026). It changes nothing that runs and nothing in this clone.
+#     ./old-pipeline                 what it is, and where to read more
+#     ./old-pipeline find WORD       files of the old pipeline whose name or text holds WORD
+#     ./old-pipeline show PATH       print one file as it stood
+#     ./old-pipeline open [FOLDER]   the whole of it, without art, with its settings, history and timers, in a folder of its own
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+T=old-pipeline
+git rev-parse -q --verify "refs/tags/$T" >/dev/null || git fetch -q origin "refs/tags/$T:refs/tags/$T" || {
+  echo "old-pipeline: could not fetch the tag $T from origin (no network?). Nothing was changed." >&2; exit 2; }
+case "${1:-}" in
+  "") git show "$T:OLD_PIPELINE/RESTORE.md" ;;
+  find) w="${2:?old-pipeline find WORD}"
+    echo "== names"; git ls-tree -r --name-only "$T" | grep -iF -- "$w" | grep -vE '\.(png|dds|ogg|wav|psd)$' | head -40 || echo "(no file name)"
+    echo "== text in code and rules"; git grep -liF -e "$w" "$T" -- '*.py' '*.sh' '*.md' '*.service' '*.timer' ':(exclude)infrastructure/state/items' | sed "s/^$T://" | head -60 || echo "(no text)" ;;
+  show) git show "$T:${2:?old-pipeline show PATH}" ;;
+  open) d="${2:-$HOME/rm/scratch/old-pipeline}"
+    [ ! -e "$d" ] || { echo "old-pipeline: $d exists already; name another folder" >&2; exit 2; }
+    mkdir -p "$d"
+    git archive "$T" -- . ':(exclude)*.png' ':(exclude)*.dds' ':(exclude)*.ogg' ':(exclude)*.wav' ':(exclude)*.psd' ':(exclude)*.dll' ':(exclude)*.gz' | tar xf - -C "$d"
+    tar xJf "$d/OLD_PIPELINE/state.tar.xz" -C "$d/OLD_PIPELINE"
+    echo "The old pipeline is in $d"
+    echo "How to run it again: $d/OLD_PIPELINE/RESTORE.md" ;;
+  *) sed -n '2,7s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac
