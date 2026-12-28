@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"A frozen highway that nobody stays on. You cross it, dig into it, or go under it.\" [DESIGN:42]",
    "sources": {
     "DESIGN:42": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "> *\"A frozen highway that nobody stays on. You cross it, dig into it, or go under it.\"*"
      ]
@@ -96,7 +96,7 @@
    "statement": "The ice is dirty white, never blue: hard ground to every edge, with no plant, no water in any form, no wind and no weather at its heart. [DESIGN:380]",
    "sources": {
     "DESIGN:380": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "- The land: hard dirty-white ice, no plants, no water, no weather, the aurora overhead. (built) Hoarfrost forms as"
      ]
@@ -129,7 +129,7 @@
    "statement": "The full dark gives a ship one step of cover from orbit, and this place has no other cover (his card of 2026-11-19). [DESIGN:78-82]",
    "sources": {
     "DESIGN:78-82": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "",
       "**Cover from orbit: one step, from the dark.** His card of 2026-11-19: *\"Full dark is one step, like fog; canopy,",
@@ -144,7 +144,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): ice as hard as quartzite lies on the highest ground of the night, white with everything that the sky ever dropped, under stars and aurora and with no wind. Nothing grows and there is no water in any form. Sensing here is by heat, and the crew is the loudest thing on the hemisphere: a camp that is insulated and runs cold draws nothing, and a warm one is a flare on a dark plain. Everything that ever landed here is still where it landed, and nothing rusts. [DESIGN:35-38] [DESIGN:46-47] [DESIGN:58-59]",
    "sources": {
     "DESIGN:35-38": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "Ice as hard as quartzite, white because it is full of everything the sky ever dropped, under stars and aurora, with",
       "no wind at all. *\"The ground rings when you strike it and fractures in slabs.\"* Nothing grows. There is no water in",
@@ -153,14 +153,14 @@
      ]
     },
     "DESIGN:46-47": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "> *\"Sensing is thermal, and the player is the loudest thing on the hemisphere... Insulate, run cold, and nothing",
       "> comes. Heat the base to a comfortable temperature and you have lit a flare on a dark plain.\"*"
      ]
     },
     "DESIGN:58-59": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "*\"Everything that ever landed here is still exactly where it landed\"*, and *\"nothing on the nightside rusts and",
       "nobody comes out here to strip it, so whatever was bolted inside is still bolted inside.\"*"
@@ -183,7 +183,7 @@
    "statement": "PROPOSED (the design): whatever was in the cylinders; catalyst crust, a building stock; hexplate from the shell of the tellurox, a deck floor both sterile and beautiful; tame zhissa for milk; and a larder that kept. [DESIGN:309-320]",
    "sources": {
     "DESIGN:309-320": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "- **Whatever was in the cylinders.**",
       "- **Catalyst crust** from the ridge: a building stock, nothing more promised.",
@@ -205,7 +205,7 @@
    "statement": "PROPOSED (the design): the wrecks are few and nothing replaces them. A frozen cylinder may hold some fuel, and that is the only fuel here; the droids lower down, at the propane lakes, sell it. [DESIGN:254-263]",
    "sources": {
     "DESIGN:254-263": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "biome allows has almost nothing to work on here, because there are no plants; it runs on carcasses and on what the",
       "crew carried in. The one local find is salvage: a frost-locked cylinder can hold chemfuel (the tank salvage table in",
@@ -255,7 +255,7 @@
      ]
     },
     "DESIGN:437-441": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "- The kesshet and the Keel-Press stay down by his answer of 2026-11-19 on declined ship ideas; he can bring either",
       "  back by name.",
@@ -270,7 +270,7 @@
    "statement": "The shivven, the hunters under the ice, are blind and hairless and as big as a dog. They travel inside the ice, where only a moving seam and a low grumble show them. [DESIGN:137-140]",
    "sources": {
     "DESIGN:137-140": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "- **The shivven.** Blind, dog-sized, hairless tunnelers that travel *inside* the ice. The player never sees one",
       "  travel. What shows is a seam running across the ice with a low grumble under it, heading for the warmest thing it",
@@ -284,7 +284,7 @@
    "statement": "The first crack that they open is taught by a letter; each later one comes with no time and no direction. A crew that breaks a crack, or lays a floor over it, stops what would come out. [DESIGN:132-136]",
    "sources": {
     "DESIGN:132-136": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "- **The first crack.** Somewhere in the open ice beside the ship, a crack appears, and a letter explains it once:",
       "  the ship's warmth has softened the ice around it, something below is coming up through that crack, and there is a",
@@ -310,7 +310,7 @@
    "statement": "The zhissa is a pale goat with six eyes that sees nothing and reads the world by heat, with a pale blue aura round it. It gives milk, and it shocks whoever handles it roughly. [DESIGN:123-125] [ROSTER:130]",
    "sources": {
     "DESIGN:123-125": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "- **The pale goat.** A zhissa or two cross the plain, six-eyed and seeing nothing, reading the world by heat. They",
       "  give milk. They discharge static when handled roughly, and a Jawa is rough with everything. The shock is built",
@@ -329,7 +329,7 @@
    "statement": "The tellurox is a beast of burden that the crew can own, and the plates of its shell make the floor. [DESIGN:387] [OFF:57-58]",
    "sources": {
     "DESIGN:387": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "- The zhissa with its milk; the tellurox as a pack beast the crew can own; the campaign's dying visitors where the"
      ]
@@ -347,7 +347,7 @@
    "statement": "The hessarund is the ridge: one living thing that never moves, wakes or answers, and that is mined like stone for a rose-grey crust. [DESIGN:120-122] [WORDS:13]",
    "sources": {
     "DESIGN:120-122": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "- **The ridge is alive and does not care.** The hessarund is *\"a ridge, by every measure you can take of it. It is",
       "  also one living thing.\"* It mines like stone and gives a chalky, rose-tinted catalyst crust. It never moves and",
@@ -529,7 +529,7 @@
    "statement": "PROPOSED: the hessarn, the watcher of this place, is a small thing with a pitted face that sits in the cracks, turns toward warm bodies, and draws down when somebody comes near. [DESIGN:189-193]",
    "sources": {
     "DESIGN:189-193": {
-     "file": "design/concepts/SleepingIce/design.md",
+     "file": "old-designs:design/concepts/SleepingIce/design.md",
      "text": [
       "12. *(0.2.0)* **Faces in the cracks.** *On screen:* along a fracture line, small pit-faced things sit half out of",
       "    the ice, and every one of them is turned toward the Jawa walking past; when the Jawa steps closer they draw",

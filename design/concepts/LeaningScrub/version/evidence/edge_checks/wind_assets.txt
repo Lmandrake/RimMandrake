@@ -1,1 +1,0 @@
-selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK

@@ -1,9 +1,0 @@
-CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
-{
-  "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
-  "build": "8c8d33be54e65e484524",
-  "at": "2026-12-12T02:09:42Z",
-  "rc": 0,
-  "result": "PASS",
-  "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 23 planted breaks)"
-}

@@ -6,7 +6,7 @@
    "statement": "The user's line for it: \"A frigid alien sea with unspeakable beauty and strangeness. All is fuel yet nothing burns.\" [DESIGN:50-51]",
    "sources": {
     "DESIGN:50-51": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "> *\"A frigid alien sea with unspeakable beauty and strangeness. All is fuel yet nothing burns.\"*",
       "> (owner, typed, 2026-10-20)"
@@ -18,7 +18,7 @@
    "statement": "Its floor is eerily beautiful, alien, strange and mildly wonderful; delicate, entrancing and precious; shocking when it defends itself, but it can be overcome. It is totally unlike the day side. [DESIGN:63-64]",
    "sources": {
     "DESIGN:63-64": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "> *\"eerily beautiful, alien and strange and mildly wonderful\"* · *\"delicate, entrancing, precious, shocking when it",
       "> can actually defend itself but quite overcomable\"* · *\"totally unlike the dayside.\"* (owner, typed, 2026-09-27)"
@@ -30,7 +30,7 @@
    "statement": "There is no oxygen on the sea floor, so nothing there explodes. [DESIGN:68-69]",
    "sources": {
     "DESIGN:68-69": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "from inside, *\"the most fireproof place on the planet\"*. *\"So there's no oxygen down in the sea floor so it's not",
       "explosive.\"* (owner, typed, 2026-09-27.)"
@@ -64,7 +64,7 @@
    "statement": "The garden is beautiful so that the player truly feels the choice, later, to blow it up or not in order to reach the ancient war lab. [DESIGN:71-72]",
    "sources": {
     "DESIGN:71-72": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "**Why the garden is beautiful at all.** He said why, the same day: the whole aesthetic exists *\"so that the player",
       "really feels the choice later to blow it up or not to get to the ancient war lab.\"* The lab under this lake is the"
@@ -76,7 +76,7 @@
    "statement": "Wonder comes before extraction. [DESIGN:75-77]",
    "sources": {
     "DESIGN:75-77": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "**Seen from the ship, this is the stop where the hull is the only warm thing in the world.** His answer of",
       "2026-11-10 to \"what draws an expedition beyond the ship\" is the order of the whole visit: *\"Wonder before",
@@ -120,9 +120,9 @@
    }
   },
   {
-   "statement": "Its life is hydrocarbon life: nothing of ours can eat it. [RULES:103]",
+   "statement": "Its life is hydrocarbon life: nothing of ours can eat it. [RULES:104]",
    "sources": {
-    "RULES:103": {
+    "RULES:104": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life."
@@ -151,7 +151,7 @@
      ]
     },
     "DESIGN:339-342": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "12. **The wake** (beach). *On screen:* hoses run across black ice, pumps thudding, and a V of parted fuel coming",
       "    over the mirror toward the hose. His ruling: *\"it should be seen moving around the lake as a submerged V-shaped",
@@ -165,14 +165,14 @@
    "statement": "The creature of the lake comes \"Not guaranteed, but often\", and only while a pump runs loud. \"Stop pumping and withdraw\": its approach can be seen in time for the crew to get clear, while the pipe and the gear left out stay at risk. [DESIGN:377-378] [DESIGN:285-287] [DESIGN:446]",
    "sources": {
     "DESIGN:377-378": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "- **The lake creature,** at the beach, when the pumps run. *\"Not guaranteed, but often... NOT the reason the",
       "  propane lake is there, they just dwell within it.\"* Its home in today's build is `UNSETTLED`: it was taken off"
      ]
     },
     "DESIGN:285-287": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "- *The price.* His three answers of 2026-11-10 for the shore are the three things a fuel stop here has to be.",
       "  The stop itself: *\"A dangerous place worth exploring.\"* The lake creature: *\"Stop pumping and withdraw. Noticing",
@@ -180,7 +180,7 @@
      ]
     },
     "DESIGN:446": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "| Pumping draws the lake creature, with warning enough to stop and get people clear; the pipe may be lost. | A pump left running and a pump stopped at the first sign of the wake. | A silent pump on the same lake draws nothing. |"
      ]
@@ -191,7 +191,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): at the point of the planet farthest from the sun, the haze of hydrocarbons has pooled into one lake of liquid propane, the planet's fuel tank. From the beach it is a black mirror under the strongest aurora in the world; from inside it is clear as water. Water here is a mineral: ice is the bedrock, wax is flesh, and fuel is the water. [DESIGN:56-60] [DESIGN:66-67]",
    "sources": {
     "DESIGN:56-60": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "At the antistellar point, where the cold is far below the temperature at which propane turns liquid, the planet's",
       "hydrocarbon haze has pooled into one lake. The sheet calls it *\"the planet's fuel tank\"* and its handle for the",
@@ -201,7 +201,7 @@
      ]
     },
     "DESIGN:66-67": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "The chemistry is upside down, and the flora pass put it in one line: *\"Water here is a mineral, not a solvent.\"*",
       "Ice is the bedrock. Wax is flesh. Fuel is the water. And because there is no oxygen below, the sea of fuel is,"
@@ -210,9 +210,665 @@
    }
   },
   {
-   "statement": "Its frozen beach has fuel without end. [RULES:139]",
+   "statement": "It is a sea of liquid propane, and it is a biome of its own. The land round it, with the beach, is the Auroral Umbra (`biome_auroral_umbra.md`). [DESIGN:15-16] [DESIGN:20-22]",
    "sources": {
-    "RULES:139": {
+    "DESIGN:15-16": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "**Kind, checked against the sheet's own header and his rulings:** a sea. *\"Umbra is a region not a biome. The",
+      "Propane Lake is an ocean-biome made of propane, definitely its own biome.\"* (owner, 2026-09-21.) So two rulings"
+     ]
+    },
+    "DESIGN:20-22": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "2026-10-01: *\"Now the ship just flies to a new planetary layer called sea floor\"*), lands there, and is the only",
+      "way back. The beach is the land beside the lake, which is the Auroral Umbra (`RUT_Umbra`); this design covers the",
+      "beach only as the place a ship stands to fuel and fish, and leaves the Umbra's own land to its own design."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only a ship goes there: a crew stands on the floor or on the beach, and there is no place \"on the surface\" (his words of 2026-09-26 and 2026-11-01). [DESIGN:17-20]",
+   "sources": {
+    "DESIGN:17-20": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "shape every section. *\"You can't 'dive' as an individual pawn nor return as one. It's ship or nothing.\"* (owner,",
+      "2026-09-26.) And *\"You are either on their sea floor, or you are on their beach. There is no 'on their surface'",
+      "location.\"* (owner, 2026-11-01.) The ship flies to the floor as its own planet layer (`RM_SeabedLayer`; owner,",
+      "2026-10-01: *\"Now the ship just flies to a new planetary layer called sea floor\"*), lands there, and is the only"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Until the ship came, nothing hot had touched the lake since the war. [DESIGN:141-143]",
+   "sources": {
+    "DESIGN:141-143": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "hydrocarbon life\"*. Before the ramp is down the sea around the hull is boiling: a shroud of bubbles on every cell",
+      "of liquid that touches warm plate, because the ship is the hottest thing to arrive here in ten thousand years.",
+      "The sheet: *\"nothing hot has touched that lake since; a spacecraft's thruster is the first.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lake is still, without waves, and ominously dark beside every other water of the planet (his words of 2026-10-24). [HISWORDS:2249] [HISWORDS:2252]",
+   "sources": {
+    "HISWORDS:2249": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792858227619006201:ownerSaid\", \"at\": \"2026-10-24T16:10:27Z\", \"kind\": \"ledger\", \"words\": \"Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies. The Twilight Sea has this concept of a stained glass window-like layer of life growing just below it's surface everywhere, so adding subtle large patches of beautiful primary colors in organic shapes would be welcome and unique too.\", \"subjects\": [\"biome_twilight_sea\", \"biome_the_chill\", \"biome_grey_sea\", \"biome_the_scald\", \"art_and_look\"], \"about\": \"How each sea looks: stained glass, dark still Chill, light Grey Sea\", \"context\": \"He was choosing how the seas look on the world map.\", \"ticket\": \"WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP\"}"
+     ]
+    },
+    "HISWORDS:2252": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792860782539472620:ownerSaid\", \"at\": \"2026-10-24T16:53:02Z\", \"kind\": \"ledger\", \"words\": \"Stained glass, panes: organic panes ~7 tiles, about half of them lit, plain sea between is good, but the panels need to be 1/4th the size and x4 in number. They should be roughly 4-5 cells in area. The Chill, still water, 'abyss' (face value 22; today's Chill row is ~93). Others confirm. Yes mountains can bleed into other hex's. Soft Hex edges. Grey sea looking bluish is ok.\", \"subjects\": [\"biome_twilight_sea\", \"biome_the_chill\", \"the_world\", \"art_and_look\"], \"about\": \"Stained glass panes four times smaller and more, Chill still and black\", \"context\": \"He was answering on how the seas and mountains look on the world map.\", \"ticket\": \"WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The light of the floor comes in two layers: a drowned aurora, dim curtains that fall through the clear fuel and move with the sky above, over small fixed points of living light (his card of 2026-09-27). The floor is violet and teal (his card of 2026-09-27). [CFLORA:539-543] [CFLORA:515]",
+   "sources": {
+    "CFLORA:539-543": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md",
+     "text": [
+      "**The floor's light is layered** (ruled by card, sitting of 2026-09-27): a **drowned",
+      "aurora** above — dim shifting curtains falling through the clear liquid, rising and",
+      "dying with the aurora weather overhead, so the whole floor breathes with the sky it",
+      "cannot see — over the **constant bioluminescent points** below: the fuselight's tiny",
+      "glow and the ghostpane's aurora-caught edges, fixed stars under a moving sky. That is"
+     ]
+    },
+    "CFLORA:515": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md",
+     "text": [
+      "**Floor palette RULED (decision taken by question card 2026-09-27): violet-teal"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No fire burns anywhere on the floor, not even inside the ship, and heat there is electric. One powered oxygen pump in a sealed, roofed room makes that one room a place where a stove lights. [DESIGN:167-172]",
+   "sources": {
+    "DESIGN:167-172": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **Nothing burns.** Campfires fizzle, chemfuel will not light, incendiaries *\"splash inert\"*, torches die. *\"Heat",
+      "  is electric only.\"* This is true inside the hull as well as outside it: the rule covers the whole floor map, every",
+      "  cell that is not supplied with air (`RM_ChillFireGate`). Fire",
+      "  exists below *\"only where someone pumps air down\"*: an ordinary oxygen pump, powered, in a sealed and roofed",
+      "  room, makes that one room a place where a stove will light (built and validated: `CHILL_AIR_PUMP_1`). A crew of",
+      "  scavengers who want a hot meal at the bottom of a sea of fuel have to build a room for the fire."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The cold is brutal and the same everywhere on the floor. A ship with too little power freezes room by room, and it can always launch. [DESIGN:173-176] [DESIGN:272]",
+   "sources": {
+    "DESIGN:173-176": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The ship is losing heat as fast as it can make it.** *\"There should be a MASSIVE cooling load on the ship down",
+      "  there requiring extensive ship heating.\"* (owner, typed, 2026-09-27.) Brutal and the same everywhere on the",
+      "  floor, by his card; no gentle shallows. *\"An underpowered ship freezes room by room — a real, plannable fail",
+      "  state.\"*"
+     ]
+    },
+    "DESIGN:272": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- *It never traps.* Launching always ends it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The suit runs on one charge, which it takes from the ship. When it is empty, the cold comes fast, but there is time to walk back (his card of 2026-09-27). [DESIGN:163-166]",
+   "sources": {
+    "DESIGN:163-166": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The suit is the clock.** One gauge, by his card (the two-clock version and the no-clock version were",
+      "  declined): a battery. Full charge, a crew member works outside. Empty, hypothermia comes fast, and *\"the walk",
+      "  back to the airlock is the horror beat, not instant death.\"* The suit charges aboard, out of the same power the",
+      "  ship is heating with. Unsuited outside is immediate, severe cold."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is a late stop because of its price, not because of a lock: the crossing to the night side and the warmth of the ship keep a poor crew away. [DESIGN:121-125]",
+   "sources": {
+    "DESIGN:121-125": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "**The Chill is a late stop by cost, not by lock.** The crossing to the night side is itself an engineering price",
+      "(the sheet's R-H10: the ship must be excellently heated to survive it), and his ruling of 2026-09-07 names this",
+      "lake *\"the one real source — and inaccessible until very late game: terminator shock passage, extreme-cold",
+      "safety\"*, adding that by the time a crew can reach it, fuel scarcity *\"SHOULD NOT be the driving limiter — the",
+      "player is getting ready to win.\"* Nothing here gates the landing. A cold-seized ship is the gate."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The floor has the top level of cover from the Empire, and the bright beach has none (his word of 2026-11-18). [DESIGN:589-591] [DESIGN:115-119]",
+   "sources": {
+    "DESIGN:589-591": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "2. **Is the Chill's floor \"full dark\"?** *His ruling:* his word of 2026-11-18 (4:09 PM PST): *\"Going under the ocean",
+      "   is like the Dark... VERY concealed. But nowhere pauses it indefinitely.\"* The Chill's floor is the top level of",
+      "   cover, like the Abyss's Dark. **This changes the design's default.** Was: *One step, like the other floors*."
+     ]
+    },
+    "DESIGN:115-119": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- *The beach: none.* The sheet's hard ban 3 is *\"No visibility penalty as the standing state\"*, on the owner's",
+      "  ruling of an aurora-clear sky with *\"no visibility blockage\"*. His later word on the land (2026-10-19) is that it",
+      "  is *\"totally dark except for the utterly beautiful and wildly active aurora\"*, and he made the aurora perpetual.",
+      "  A place lit at every hour by the brightest sky on the planet is not dark, and a pumping operation is loud. A",
+      "  ship on the beach is in the open."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An ordinary bombardment never lights the lake (his card of 2026-11-02). [DESIGN:587-588]",
+   "sources": {
+    "DESIGN:587-588": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "   the fewest new things and is the same in all four seas (the design's default). An ordinary bombardment never lights",
+      "   the lake (his card of 2026-11-02). *Delegated call.*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Return Comb is a black horseshoe as large as a building, cut with metal bars: a bare junction of the unfinished planetary dynamo. It is scenery and lore only (his card of 2026-10-02). [DESIGN:223-226]",
+   "sources": {
+    "DESIGN:223-226": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The landmark.** The Return Comb: *\"a vast horseshoe of ice-rock cut by black busbars — the exposed return",
+      "  junction of the unfinished planetary dynamo.\"* Scenery and lore only, by his card; the tracing puzzle was not",
+      "  taken. It is the one place on the floor a crew navigates by, and it is the sheet's *\"the machine is under",
+      "  everything\"* made into something that can be walked up to."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The garden is sparse, and every plant of it is wax, frozen gas, tar or crystal. Slackwax is a kelp of living paraffin that goes stiff in air. Skyharp is a fan of strings, each tuned to one colour of the aurora. The panes of the ghostpane vanish when they are warmed. The pitchpearl bears glossy black beads. The tarspool is banded from black to amber to violet. [DESIGN:177-182]",
+   "sources": {
+    "DESIGN:177-182": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The garden.** Nine crystal and wax plants of the flora pass and one hummer rehomed from the Greentide, sparse",
+      "  on purpose. Slackwax, a kelp of living paraffin that the scrapers' shacks are furnished with. Skyharp, strung",
+      "  for the aurora, lighting *\"string by string as the sky runs through its registers.\"* Ghostpane, leaves of frozen",
+      "  gas that cannot wilt, only vanish. Tarspool, banded black to amber to violet, *\"a chromatography column that is",
+      "  also an organism.\"* Pitchpearl, hung with glossy black beads. Stonewater, bone-white: *\"a plant whose stone is",
+      "  water, in a sea whose water is fuel.\"* Stillbloom, which is mostly not there. Eldspar, a finger's width a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stonewater is bone-white, \"a plant whose stone is water, in a sea whose water is fuel\". The stillbloom is a pale flower that forms out of the still liquid and comes apart when it is disturbed. The fuselight is a dark stalk with a row of small glowing ampoules. The thalquith is the one plant taller than a man. [DESIGN:182-184] [THALQUITH:421]",
+   "sources": {
+    "DESIGN:182-184": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "  water, in a sea whose water is fuel.\"* Stillbloom, which is mostly not there. Eldspar, a finger's width a",
+      "  decade, *\"the oldest living structure anyone on Ash'karr can visit.\"* Fuselight, of which every scraper is told",
+      "  the same thing before a first dive: *\"the pretty one is a grenade.\"*"
+     ]
+    },
+    "THALQUITH:421": {
+     "file": "src/RimMandrake/Greentide/Defs/ThingDefs_Plants/RM_Greentide_TreeRoster.xml",
+     "text": [
+      "    <description>Aquamarine, and the only thing on the Chill's deep floor that grows taller than a man. No cell of it would survive a drop of water: its body is a lattice of waxy hydrocarbon tubes, and its sap is a cold solution of ethane in propane, moved not by a heart or by evaporation but by freezing and thawing a fraction of a degree at a time. Its branches meet overhead in a flat interlocking lattice rather than a crown, sieving the lake's slow currents for dissolved acetylene, which it combines with the hydrogen seeping from the floor: chemistry that would be a fire anywhere warmer, and here is only a living. The lattice hums faintly as the liquid moves through it. It grows over centuries, and a warm hand laid on its trunk boils a pit into it that never heals.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The eldspar is a crystal garden that grows a finger's width in ten years, the oldest living thing that anyone can visit. Aurora glass grows in its heart: \"the planet's prettiest treasure lives inside the oldest living thing\" (his card of 2026-09-27). [DESIGN:183-184] [CFLORA:168-170]",
+   "sources": {
+    "DESIGN:183-184": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "  decade, *\"the oldest living structure anyone on Ash'karr can visit.\"* Fuselight, of which every scraper is told",
+      "  the same thing before a first dive: *\"the pretty one is a grenade.\"*"
+     ]
+    },
+    "CFLORA:168-170": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md",
+     "text": [
+      "  item, market value modest) — and its smoke-grey heart yields **AuroraGlass**: the",
+      "  planet's prettiest treasure lives inside the oldest living thing. (By card, sitting",
+      "  of 2026-09-27: AuroraGlass moves into the garden — it comes OFF the RM-tier"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The animals are small and few, none of them is a true fish, and each catch of the beach is alive below: the fessu, a drifting crystal flake; the krellik, a crab in plates of frost; the oddu; the oovu, a bell of frozen jelly; the heemin, seen only as a distortion; the oovanam, a flat crawler dark as soot; the zhiil; the iliss, a wire-thin eel; and the tarnn. [DESIGN:185-193]",
+   "sources": {
+    "DESIGN:185-193": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The cast is small, sparse and none of it is a fish.** A visit meets a few animals drawn by weight, not one of",
+      "  each (the number is his to set on a live walk; three is the provisional). The fessu, a paper-thin crystal flake",
+      "  drifting edge-on. The krellik, a crab in frost plates regrown nightly. The oddu, a bivalve that never moves and",
+      "  opens with the aurora and closes when it fades. The oovu, a bell riding high in the fuel. The heemin, *\"visible only as distortion.\"* The",
+      "  oovanam, soot-dark, leaving a clean wake through pale dust. The zhiil, hand-long, black, thrashing. The iliss,",
+      "  a wire eel on the ground currents. The tarnn, a lattice that might be a plant, that never moves as a whole: *\"a fascinating fusion of",
+      "  traditional biochemistry and hydrocarbon-based chemistry living like a lichen in harmony as a colony\"* (his words,",
+      "  2026-12-05). Every one of them can be caught",
+      "  on a line from the beach, and by his ruling of 2026-09-26 every catch is alive down here."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A visit meets a few of them, drawn by weight, and not one of each (his card of 2026-10-02). [CHOICES:321]",
+   "sources": {
+    "CHOICES:321": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_rewrite_choices.md",
+     "text": [
+      "| A dive meets a few animals by weight, not one of each; the number set on a live walk | floor agenda Q6; ledger (`CHILL_DIVE_DENSITY_SAMPLER_1`) | kept; the walk is still owed | His card, 2026-10-02. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The oddu is a bivalve that never moves; it only opens and closes, and its shells are goods (his words of 2026-12-05). [HISWORDS:3144]",
+   "sources": {
+    "HISWORDS:3144": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"typed:a8332525:1591\", \"at\": \"2026-12-05T18:11:38.631Z\", \"kind\": \"typed\", \"words\": \"Something is VERY broken with the Oddu in our art pipeline / game dev then. It says it is a bivalve that never moves. It says it opens and closes. So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings. So take the current r4:south, and re-render it with the beautiful details of r5 as open or closed. Make three such renderings as variants. No facings. Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\" This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane. No snake body.\", \"subjects\": [\"creatures\", \"art_and_look\", \"biome_the_chill\", \"trade_fuel_and_water\"], \"about\": \"the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us\", \"passages\": {\"creatures\": [\"It says it is a bivalve that never moves. It says it opens and closes. So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings.\", \"Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\" This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane. No snake body.\"], \"art_and_look\": [\"So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings. So take the current r4:south, and re-render it with the beautiful details of r5 as open or closed. Make three such renderings as variants. No facings.\"], \"biome_the_chill\": [\"This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane.\"], \"trade_fuel_and_water\": [\"Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\"\", \"We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane.\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tarnn is a lattice of clear crystal, two chemistries that live as one colony, like a lichen. Whether it is an animal or a kind of eldspar stays unsettled on purpose. [DESIGN:190-192] [CFLORA:567-568]",
+   "sources": {
+    "DESIGN:190-192": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "  a wire eel on the ground currents. The tarnn, a lattice that might be a plant, that never moves as a whole: *\"a fascinating fusion of",
+      "  traditional biochemistry and hydrocarbon-based chemistry living like a lichen in harmony as a colony\"* (his words,",
+      "  2026-12-05). Every one of them can be caught"
+     ]
+    },
+    "CFLORA:567-568": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md",
+     "text": [
+      "7. **Tarnn/eldspar boundary — RULED kept unsettled on purpose.** The two defs'",
+      "   disagreement is canon; do not fix it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The zhiil is hand-long, black and thrashing. It is the young of the giant of the lake, and it lives on the floor too (his card of 2026-10-02). [CHOICES:315] [DESIGN:346-348]",
+   "sources": {
+    "CHOICES:315": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_rewrite_choices.md",
+     "text": [
+      "| The zhiil gets a living floor body | floor agenda Q3 | kept | His card, 2026-10-02. | |"
+     ]
+    },
+    "DESIGN:346-348": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "14. **Pull the line and leave** (beach). *On screen:* a line comes up with something hand-long, black and",
+      "    thrashing on it. The description: *\"Scrapers who have fished up a zhiil pull the line and leave, because the",
+      "    parent is a thing that attacks pipe on sight and has a fairly clear idea of where its young went.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The giant of the floor is the hesuun: a slow file of wax colonies, each as large as a wagon, that eats what has settled. When the file pauses, each colony sheds a dead, clean filter sheet. It never fights and nobody tames it; kill one and its sheet spoils (his card of 2026-10-02). [DESIGN:217-222]",
+   "sources": {
+    "DESIGN:217-222": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The procession.** A slow file of wax colonies each *\"the size of a wagon\"* crosses the floor eating what has",
+      "  settled. *\"Now and then the file stops, and each colony sheds an exhausted filter sheet, dead and clean, that a",
+      "  crew can carry home before the file walks on. It does not fight and cannot be tamed. Kill one and its sheets",
+      "  spoil.\"* The built first pause comes about a day and a half into a file's walk, so a week's stop sees it. This",
+      "  is the floor's giant by his card of 2026-10-02, and it is the most Jawa thing in the sea: a herd of enormous",
+      "  strangers that leaves salvage behind it, and the only way to get the salvage is to trot after them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Warmth makes the garden flower: a parked ship wears a ring of bloom round a ring that is boiled bare (his card of 2026-09-27). [DESIGN:194-197] [CFLORA:308-314]",
+   "sources": {
+    "DESIGN:194-197": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The ship paints a ring.** *\"Warm bloom, both edges\"* (his card, 2026-09-27). Around a heat plume the",
+      "  stillbloom and its kin flower in the outer ring while the innermost cells boil bare. *\"A parked ship therefore",
+      "  wears a halo of bloom around a ring of harm: the prettiest thing a crew will see down here is the ring their own",
+      "  engines painted.\"*"
+     ]
+    },
+    "CFLORA:308-314": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md",
+     "text": [
+      "And heat, which un-happens most of this biome, makes stillbloom happen: **warm bloom,",
+      "both edges** (ruled by card, sitting of 2026-09-27). Around a heat plume the stillbloom",
+      "and its kin flower in the plume's *outer ring* — warmth driving the dissolved chemistry",
+      "out of solution faster than stillness ever could — while the innermost cells boil bare,",
+      "too hot for anything to hold together. A parked ship therefore wears a halo of bloom",
+      "around a ring of harm: the prettiest thing a crew will see down here is the ring their",
+      "own engines painted, and the bare scald inside it is the same signature."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Everything warm marks the ice: a crew's walks and a parked machine stay written on the floor. [DESIGN:198-200]",
+   "sources": {
+    "DESIGN:198-200": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **Their own tracks.** Everything warm marks the ice. A walking crew member's melt-prints refreeze glossy; a",
+      "  parked warm machine leaves a polished shadow. By the end of the first day the crew's errands are written on the",
+      "  floor."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The one thing that this sea is remembered for is that the garden answers warmth (his card of 2026-11-20). [DESIGN:497-500]",
+   "sources": {
+    "DESIGN:497-500": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "**The one signature (his card of 2026-11-20): the garden answers warmth.** The ship's warmth flowers a ring of plants",
+      "round the hull and leaves trails; harming the garden brings warning arcs, then the lattices wake. *Why a normal stop",
+      "is sure to see it:* the parked ship is warm, so the bloom and the trails come to every stop; the defence comes only",
+      "if the crew harms the garden. The wax procession and the fuselight's explosion are extras and are in 0.2.0."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The garden defends itself in two steps. First arcs jump from the iliss round the offender: a warning, and they end when the crew withdraws. If the crew goes on, the lattices that looked like scenery stand up for one hard fight, which is not a raid. A prepared crew beats either step (his answer of 2026-11-10). [DESIGN:204-211]",
+   "sources": {
+    "DESIGN:204-211": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The garden answers.** It has an immune system in two steps, and his answer of 2026-11-10 says what the first",
+      "  step is for: *\"Stop disturbing it and withdraw. Electrical defence reveals that the delicate garden can protect",
+      "  itself and offers a useful opportunity to back off, abandoning work before further escalation.\"* Harvest past a",
+      "  point, kill floor life, or turn heat on it, and the wire eels come: *\"literal electric arc-discharges through",
+      "  the conductive frost around the offender. Stinging, eerie, survivable.\"* Keep going and the second step wakes:",
+      "  *\"things catalogued as scenery stand up and fight, several at once. Sized like a hard skirmish, NOT a raid — one",
+      "  genuinely frightening fight, then the stillness returns.\"* A prepared crew beats either step; that was ruled a",
+      "  requirement, not a hope."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The garden remembers: its defence gathers along old warm trails, so a second visit finds the first one waiting (his answer of 2026-11-10). [DESIGN:212-216]",
+   "sources": {
+    "DESIGN:212-216": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The floor remembers the route.** His third answer: *\"Return ready for resistance. Repeated exploitation and",
+      "  thermal traces make familiar disturbed routes more confrontational, a persistent consequence that can cost",
+      "  peaceful reuse after extraction.\"* The defence weights where it gathers along old warm trails, *\"so a second",
+      "  visit finds the first visit waiting.\"* The floor stays generated between visits (his card, 2026-09-25), so this",
+      "  is true across stops and not only within one."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing native lives through the crossing to the day side. [DESIGN:385]",
+   "sources": {
+    "DESIGN:385": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **Nothing native follows the ship.** *\"Nothing native survives the crossing dayside.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The life of the Chill and the crystal life of the Lantern Deeps are one lineage (his card of 2026-09-10). [CHOICES:351]",
+   "sources": {
+    "CHOICES:351": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_rewrite_choices.md",
+     "text": [
+      "| One crystal lineage with the Lantern Deeps' life | lakebed commission, rulings | kept as lore | His card, 2026-09-10. | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No crystal here is kyber. [DESIGN:565]",
+   "sources": {
+    "DESIGN:565": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- Kyber in the crystals. An eldspar that never regrows. A fishing-thins-the-wakes loop (flavour only by card)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-11-19): two kinds from his seed of 2026-09-10 still stand and are not built: the bottlearm, a trap that stings, and the lakestar, one organism in a swimming and a rooted stage. [DESIGN:595-596] [CHOICES:350-352]",
+   "sources": {
+    "DESIGN:595-596": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "4. **Does the lakebed he seeded on 2026-09-10 still stand?** Yes: the stinger and the lakestar pair come into 0.2.0",
+      "   beside the present cast (the design's default). *Delegated call.*"
+     ]
+    },
+    "CHOICES:350-352": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_rewrite_choices.md",
+     "text": [
+      "| The aviir, \"lakestar\", and its rooted crown; one organism in two stages | lakebed commission §3 | moved (no bucket → 0.2.0, pending `NEEDS HIM` 4) | His own seed, orphaned; his to say. | |",
+      "| One crystal lineage with the Lantern Deeps' life | lakebed commission, rulings | kept as lore | His card, 2026-09-10. | |",
+      "| The vhaal, \"bottlearm\" | lakebed commission §4 | moved (no bucket → 0.2.0, pending `NEEDS HIM` 4); flagged above | His own seed. | Drop it: the floor loses its only trap. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The guardian of one place at the lake is a Burner of the polar kind, always in flame when it moves: a crew goes to it, and it does not come to them (his card of 2026-09-27). OPEN: which place. [DESIGN:382-384] [DESIGN:597]",
+   "sources": {
+    "DESIGN:382-384": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The guardian of one place** (0.2.0): the Burner in its polar form, *\"always in flame when moving... the most",
+      "  beautiful killer on the ice\"*, ruled by card on 2026-09-27 as *\"a set-piece encounter you go to, not one that",
+      "  comes to you.\"* The place has not been picked."
+     ]
+    },
+    "DESIGN:597": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "6. **Where does the polar Burner stand?** The Conductor picks the place in the shore's design. *Delegated call.*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship stands away from the water, and long flexible pipes run from it to the lake, \"because of your thrusters\" (his ruling of 2026-09-02). There are no tanker runs. [GAS:35] [DESIGN:281-283]",
+   "sources": {
+    "GAS:35": {
+     "file": "old-designs:design/Jawa/proposals/propane_gas_deep_design.md",
+     "text": [
+      "| ~~tanker-economy~~ | ⛔ **CUT** (was v2) | You're not extra flammable on the way home, just right next to that explosive lake... and you have to run long flexible pipes from your ship to the lake, because of your thrusters. |"
+     ]
+    },
+    "DESIGN:281-283": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- *The pipe.* The sheet: *\"Fuel by the pipe-length — a single vast deposit, refueled in place (ruled), priced",
+      "  entirely in cold survival.\"* Refuelling is by long flexible pipes from the grounded ship; tanker runs were cut",
+      "  on 2026-09-02. Pipes, pumps, valves, rupture and the lake creature's answer to pumping are built in the campaign"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The creature of the lake attacks people and pipe that it sees. It is not the reason for the lake: the creatures \"just dwell within it\" (his ruling of 2026-09-02). [GAS:36]",
+   "sources": {
+    "GAS:36": {
+     "file": "old-designs:design/Jawa/proposals/propane_gas_deep_design.md",
+     "text": [
+      "| lake-creature | v2→**v1** | Of course it might! Not guaranteed, but often. And it should be seen moving around the lake as a submerged V-shaped wake trailing around, just to add suspense. If it sees the pawns/pipe, it approaches and attacks. But the loud pumping agitates them and makes them start to look around more swiftly. NOT the reason the propane lake is there, they just dwell within it. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every catch of the shore burns and none is food; it renders to fuel, a second source beside the pipe (his card of 2026-09-24). A rare line brings up a sac of frozen fuel. [DESIGN:227-230]",
+   "sources": {
+    "DESIGN:227-230": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **Fishing for fuel, at the beach.** *\"The one sea on the planet where the catch is worth more burned than",
+      "  eaten.\"* Every catch is flammable and none of it is food (the rule is under *Out, before the Empire*). By his card of 2026-09-24 the catch as fuel is a mechanic:",
+      "  ten catches render to chemfuel at an ordinary refinery, *\"a second fuel source beside the pipe.\"* The rare line",
+      "  brings up *\"a sac of pooled fuel, frozen round the line.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It rains propane on the beach, which is as good as chemfuel, and the rain gathers in pools (his words of 2026-10-19). [DESIGN:290-291]",
+   "sources": {
+    "DESIGN:290-291": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- *The rain.* On the land beside the lake it rains propane, *\"equivalent with chemfuel\"* (owner, 2026-10-19), and",
+      "  the rain pools."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In a gas emergency people come first and the equipment is uncertain: the crew can still leave, to shut the valve is dangerous work, and part of the operation may be lost (his answer of 2026-11-10). [DESIGN:288-289]",
+   "sources": {
+    "DESIGN:288-289": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "  A gas emergency: *\"People first, equipment uncertain. Evacuation remains practical; shutting the valve is",
+      "  dangerous work, and parts of the operation may have to be abandoned.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Where propane gas puffs from the ground it sometimes lights itself, but the vent never runs dry until somebody pumps it. To take the pump away sets off a violent release over the whole map, which burns at a spark until the wind clears it (his ruling of 2026-09-02). [GAS:32]",
+   "sources": {
+    "GAS:32": {
+     "file": "old-designs:design/Jawa/proposals/propane_gas_deep_design.md",
+     "text": [
+      "| vents | v1 | Puffing gas sometimes self-ignites, but doesn't deplete until the player starts actively pumping it out. That explains why the natural ones are even still there when the player arrives. removing the pumping apparatus should trigger a violent release map-wide that's very dangerously flammable until it clears by the wind. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Such gas passes after a release, but it stays for ever in some caverns and in the dungeon of a dead Sarlacc, there together with rot stink (his ruling of 2026-09-02). [GAS:34]",
+   "sources": {
+    "GAS:34": {
+     "file": "old-designs:design/Jawa/proposals/propane_gas_deep_design.md",
+     "text": [
+      "| saturation | v1 | Absolutely! During the massive gas release event it should be a transient condition. But there should be caverns where this is just perpetually true (a common occurrance on Earth in mines anyway). Also true witin the \"dead sarlacc\" type dungeons, along with rotstink gas. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pipelines of the factions have valves that a person can shut. To break one and leave it so costs much goodwill, or earns it when that was the mission (his ruling of 2026-09-02). [GAS:33]",
+   "sources": {
+    "GAS:33": {
+     "file": "old-designs:design/Jawa/proposals/propane_gas_deep_design.md",
+     "text": [
+      "| pipe-rupture | v2→**v1** | There should be some valves that can be accessed to manually shut the pipe down on the map, or else the player just \"leaves it that way\" and wonders what happens. Huge negative faction relationship from this. (or positive if it was your mission to do so) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Gunfire in the gas makes a fireball at the shooter, so raiders who come to fight in it carry sonic weapons, javelins, catapults or vibro-blades, and nothing that burns, heats or explodes (his ruling of 2026-09-02). [GAS:38] [DESIGN:361-363]",
+   "sources": {
+    "GAS:38": {
+     "file": "old-designs:design/Jawa/proposals/propane_gas_deep_design.md",
+     "text": [
+      "| saturation-heist | dream→**v1** | Give them better weapons. Sonic from the genosians, for example. Or primitive javelains and catapults. Strictly non-flammable, non-temperature-based, non explosives. Vibro-weaponry. |"
+     ]
+    },
+    "DESIGN:361-363": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **On the beach, their own rifles are the hazard.** Where pumping or a rupture has put gas over the map, ranged",
+      "  fire risks a fireball at the shooter. The ruled answer for raiders who mean to fight in gas is the owner's:",
+      "  *\"Give them better weapons... Strictly non-flammable, non-temperature-based, non explosives. Vibro-weaponry.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Scrapers live on the shore, in shacks furnished with set wax. They fish the lake for the oddu, burn its jelly in lamps and trade the empty shells. OPEN: who they are, and whether they trade with the crew. [DESIGN:296-300]",
+   "sources": {
+    "DESIGN:296-300": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- *Buying and selling.* Nobody sells fuel here because nobody needs to. The people of this shore are in the",
+      "  descriptions only: *\"scrapers\"* who furnish shacks with set wax, fish the lake for the oddu, pry it open for the",
+      "  jelly that renders to lamp fuel, and keep the empty valves to trade to people who have never seen the nightside",
+      "  (owner, 2026-12-05: *\"nobody is 'taking this home in mittens and heating it.'\"*). Who they are,",
+      "  and whether they trade, is `UNSETTLED`. The very Jawa thought, that a crew with full tanks should fill the hold"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether a crew may carry drums of fuel away as cargo. [DESIGN:300-302]",
+   "sources": {
+    "DESIGN:300-302": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "  and whether they trade, is `UNSETTLED`. The very Jawa thought, that a crew with full tanks should fill the hold",
+      "  with drums and sell fuel everywhere else, runs into a cut he made by name. The cut stands (`Answered on 2026-11-19` 5);",
+      "  whether drums of ordinary fuel may still go aboard as cargo is `UNSETTLED`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its frozen beach has fuel without end. [RULES:140]",
+   "sources": {
+    "RULES:140": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete."
@@ -235,7 +891,7 @@
    "statement": "PROPOSED (the design): fuel rendered from the catch; dead filter sheets; cut wax, the sea's only timber; lamp jelly and oddu shells; pitch pearls; salvage that never spoils; and nothing alive. [DESIGN:411-425]",
    "sources": {
     "DESIGN:411-425": {
-     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
      "text": [
       "- **Fuel by the basket:** catch rendered at a refinery, and the frozen sacs off the rare line.",
       "- **Dead filter sheets** from behind the procession: *\"inert and clean... a refinery input that crews haul back",
@@ -252,6 +908,19 @@
       "  particular to this one: the dead of the Blue Desert arrive here, and nothing that sinks in an airless, frozen,",
       "  lightless sea ever spoils.",
       "- **Nothing alive.** *\"Slackwax sets, ghostpane sublimes, stillbloom dissolves, fuselight detonates — the roster"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wrecks lie on this floor as on the floor of every sea, and the dead of the Blue Desert arrive here; nothing that sinks in it ever spoils. [DESIGN:422-424]",
+   "sources": {
+    "DESIGN:422-424": {
+     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **Salvage.** By the standing wreckage ruling every sea floor carries wrecks densely. The sheet adds what is",
+      "  particular to this one: the dead of the Blue Desert arrive here, and nothing that sinks in an airless, frozen,",
+      "  lightless sea ever spoils."
      ]
     }
    }

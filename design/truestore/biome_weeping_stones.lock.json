@@ -35,12 +35,20 @@
    }
   },
   {
-   "statement": "The one tree here, the rockfinger, is scarce, very scraggly and hardy, and it throws long, terrible shadows from the rims of tall rocks (2026-09-24). [HISWORDS:1164]",
+   "statement": "Timber is scarce. The rockfinger is very scraggly and hardy, and it throws long, terrible shadows from the rims of tall rocks (2026-09-24). The other tree is the talvessar, with leaves the colour of embers; he placed it here on 2026-10-19. [HISWORDS:1164] [DESIGN:173-175]",
    "sources": {
     "HISWORDS:1164": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:15.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes scarce but rename to Rimclaw due to its tendency to cast long terrible shadows from the rims of tall rocks. Make it look very scraggly and hardy.\", \"subjects\": [\"biome_weeping_stones\", \"art_and_look\"], \"about\": \"a scarce, scraggly tree casts long terrible shadows from rock rims\", \"context\": \"He was speaking of the tree of the Weeping Stones; he then changed its name to Rockfinger.\"}"
+     ]
+    },
+    "DESIGN:173-175": {
+     "file": "design/concepts/WeepingStones/design.md",
+     "text": [
+      "- **Timber is scarce.** Two trees, both thin on the ground: the rockfinger, from his own brief (*\"long terrible",
+      "  shadows from the rims of tall rocks… very scraggly and hardy\"*; the roster adds *\"you meet the shadow before",
+      "  the tree\"*), and the talvessar, an ember-leaf tree he placed here on 2026-10-19."
      ]
     }
    }
@@ -57,7 +65,7 @@
    }
   },
   {
-   "statement": "Anyone who fights near the water, raiders who attack the crew included, is punished by the animals. A crew that does not fight back is fought for. [WORDS:8]",
+   "statement": "Anyone who fights near the water, raiders who attack the crew included, is punished by the animals. \"Don't fight back and the creatures will fight for you.\" [WORDS:8]",
    "sources": {
     "WORDS:8": {
      "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
@@ -68,12 +76,147 @@
    }
   },
   {
-   "statement": "The life in the pools is nasty and far too active, and some of it is not fish but alien beasts that a crew wonders whether to eat. [WORDS:9]",
+   "statement": "Predators do not start a hunt at the water, and the crew's own tamed predators do not either (his card of 2026-09-24). [FAUNA:18-22]",
+   "sources": {
+    "FAUNA:18-22": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "3. **Water truce v1 ACCEPTED as the cheap build** (card): predators never",
+      "   start hunts near full water, and the side effect — the player's tamed",
+      "   predators also refuse to hunt near the pools — is accepted for v1. The",
+      "   honest per-animal behavior model is v2. Build shape per row §2f.",
+      "4. **The RM_ tier gets its own sky-presence ridge-flier** (decision taken by"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The wild pools are gentle; the pen breeds the nastiness (his card of 2026-09-24). [POOL:5-8]",
+   "sources": {
+    "POOL:5-8": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_stocked_pool_2026-09-24.md",
+     "text": [
+      "1. **Wild gentle, stocked nasty** (decision taken by question card) — the",
+      "   2026-09-18 gentle six-species wild table stands untouched; nastiness is",
+      "   what STOCKED pools breed. Domestication concentrates them and turns them",
+      "   mean: the shore line stays serene, the pens are where the trouble lives."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The stock in the pens is nasty and far too active, and some of it is not fish but alien beasts that a crew wonders whether to eat. Who eats one remembers it, and a callous person does not care. [WORDS:9] [POOL:9-11]",
    "sources": {
     "WORDS:9": {
      "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
      "text": [
       "- 2026-09-24, on the pool stock (design): \"Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.\""
+     ]
+    },
+    "POOL:9-11": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_stocked_pool_2026-09-24.md",
+     "text": [
+      "2. **Doubt-meat is a real mood economy** (card) — per-beast `Ate X` thoughts",
+      "   (no new C#), squeamish/callous divergence, ideoligion bless/ban hook left",
+      "   open for the ideo passes."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vhakk is low and lurking: it lies in the water and watches, like a cross between a flounder and a badger, with its eyes on short stalks. It drinks in turn like all the others, and it hunts on the ways to the water, never at the water. [HISWORDS:143] [FAUNA:169-170]",
+   "sources": {
+    "HISWORDS:143": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:353.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Make something low and lurking that lays in the water and watches, same niche as an alligator but looking more like a cross between a flounder and a badger. Eyes on short stalks. New description, same name.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the vhakk: low water lurker, flounder crossed with badger\", \"context\": \"The vhakk of the Weeping Stones, on the art sheet.\"}"
+     ]
+    },
+    "FAUNA:169-170": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "| look, one line | The margin made flesh: it never hunts at water — by design, not restraint; it drinks in strict rotation like everything else — and owns the approaches instead. Its patrol is the oasis's outermost wall. |",
+      "| ring / niche | **The margin; the one native apex.** §6's ambush ban satisfied structurally: its hunting story IS the approaches. A predator special on the def is legal (the JSON's Dewback note establishes this reading). |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The huldu is an alien otter with gripping arms, a tail like a whale's and a splendid fur that is a trade good. The skarrin is a thin silver eel like a knife, with a mouth that sucks and fins that cut, and it is delicious. The murrin is a fast, odd, colourful fish with two comb fins on its back and small fins like hands near its head. [HISWORDS:144-146]",
+   "sources": {
+    "HISWORDS:144-146": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:354.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"an alien otter-equivalent with gripping arms and a whale-like tail, covering in luxurious fur. Hunts in the water but can drag itself onto land as needed ... Very beautiful fur that is a trading commodity.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the huldu: alien otter with gripping arms and whale tail\", \"context\": \"The huldu of the Weeping Stones, on the art sheet.\"}",
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:355.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"a slender knife-like silver eel-thing with a cruel suction-like mouth for sucking water, blood, and flesh away. Sharp fins emit regularly from its body that can be flexed into painfully cutting lines. Extremely delicious.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the skarrin: silver knife-eel with suction mouth and cutting fins, delicious\", \"context\": \"The skarrin of the Weeping Stones, on the art sheet.\"}",
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:356.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"A fast alien fish with twin dorsal comb-fins and small hand-like fins near its head. Colorful and odd.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the murrin: fast colorful fish with comb-fins and hand-like fins\", \"context\": \"The murrin of the Weeping Stones, on the art sheet.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tirbak's wind intakes draw water from the damp in the air and howl low in a strong gust; it is a pack animal. The vellak has a neck and head like a furred snake and is sometimes a pack animal. [HISWORDS:148-149]",
+   "sources": {
+    "HISWORDS:148-149": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:358.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Flexible wind intakes constantly drain moisture from any dampness in the breeze and make a low howling sound in a strong gust. Pack animal.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\", \"sound\"], \"about\": \"the tirbak's wind intakes drain moisture and howl low\", \"context\": \"The tirbak of the Weeping Stones, on the art sheet.\"}",
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:358.2\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"less recognizably camel, more like a furred snake for a neck/head. Sometimes used for pack animals.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the vellak: less camel, a furred snake for neck and head\", \"context\": \"The vellak of the Weeping Stones, on the art sheet.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vellak are the pilgrims: tall striders with a sail comb on the back, that walk in single file from pool to pool (his card of 2026-09-24). [FAUNA:10-14]",
+   "sources": {
+    "FAUNA:10-14": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "1. **The RM_ tier gets its own pilgrim herd** (decision taken by question",
+      "   card), shaped as **tall sail-comb striders** (card): long-legged, single",
+      "   file down the caravan roads, dorsal sail-combs fanned as they come —",
+      "   pilgrimage made visible. Row §2h (`RM_Vellak`, working name, BENCH",
+      "   coinage, collision-checked clean)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sky is not empty. The dewglider is an alien flier with trailing combs on its wings; it drinks as it glides on the moist updraft, and it soars along the tall stone. [HISWORDS:1634] [FAUNA:23-26]",
+   "sources": {
+    "HISWORDS:1634": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:352.1\", \"at\": \"2026-10-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"an alien comb-flier, slotted trailing teeth-like combs that flow from its 'wings' as it glides on the moist updraft to drink. Quasi-avian bird thing\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the dewglider: alien comb-flier gliding on moist updraft to drink\", \"context\": \"The dewglider of the Weeping Stones, on the art sheet.\"}"
+     ]
+    },
+    "FAUNA:23-26": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "   question card, 2026-09-24) — a comb-winged cliff soarer riding the",
+      "   updrafts off the tall stone. Row §2i (`RM_Kirruk`, working name, BENCH",
+      "   coinage, collision-checked clean).",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The burra burra digs basins that catch water. The very big old one is the same species, not another animal (his card of 2026-09-24). [FAUNA:15-17] [FAUNA:156-157]",
+   "sources": {
+    "FAUNA:15-17": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "2. **Burrak/burradar: ONE species, two roles** (card) — one def; the",
+      "   sentinel-elder is what the biggest one does. §2e rewritten; burradar",
+      "   stays as the elder's *name in fiction*, not a second def."
+     ]
+    },
+    "FAUNA:156-157": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "| look, one line | A bear-sized wallower that digs catch-basins that outlive it — abandoned burrak digs are how new micro-oases start; a working oasis tolerates its one huge elder the way a town tolerates its engineer. |",
+      "| ring / niche | **Resident; the biome's terraformer.** Its digs are the natural bottom rung of the succession ladder (§8 rung 1); the elder is the rare landmark individual, half-sacred. |"
      ]
     }
    }
@@ -209,12 +352,144 @@
    }
   },
   {
-   "statement": "Anyone who fights near the water, raiders who attack the crew too, gets the retribution of the animals: \"Don't fight back and the creatures will fight for you.\" [WORDS:8]",
+   "statement": "PROPOSED (the rosters of 2026-09-24): the plants show where the water is. A weep-mat marks a wet face, a shadefern marks the cold side of a rock, and a dripfringe over a dark mouth means water below. The steamfrond grows only at the hot seeps, and its crust gives a spice. [DESIGN:169-172] [FLORA:123]",
    "sources": {
-    "WORDS:8": {
-     "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
+    "DESIGN:169-172": {
+     "file": "design/concepts/WeepingStones/design.md",
      "text": [
-      "- 2026-09-24, on the truce (design): \"I like that anyone fighting including raiders attacking you near the water get animal retribution. That's cool ... Don't fight back and the creatures will fight for you.\""
+      "- **The plants are a map of the water.** *\"The flora is also the biome's plumbing diagram.\"* A weep-mat marks a",
+      "  wet face (*\"a face without one is a face that has gone dry\"*); a shadefern *\"marks which side of a rock is the",
+      "  cold side\"*; *\"a dripfringe curtain over a dark mouth means water below.\"* A crew that has watered at these",
+      "  pools all its life reads them without being told."
+     ]
+    },
+    "FLORA:123": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md",
+     "text": [
+      "| 8 | `RM_Steamfrond` | steamfrond | **spiral of pale fronds around a central vent-hole, crusted white at the rim** | A rosette of mineral-pale fronds spiraled around a breathing vent, rims crusted with white salt bloom. Grows ONLY at the seep oases (§2b) — the green eye in open nothing is a steamfrond ring before it is anything else. | 🔑 **The seep-oasis signature.** Where the water rises from below, the flora is fed from below too — mineral-tasting, wrong-colored, magical. Harvest scrapes **seep-salt** (sheet §11: preservative and spice with the underworld's taste; only source, the magical ones). | small-med / 0.1, seep-oasis cells only | placement keyed to seep/vent features (`VAPOR_EMITTER_PLACEMENT_1` siting is CLOSED — the cells exist to key on); salt yield is an item def | **OWED** |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the rosters): the sillik, the smallest and most common animal, lives on the wet faces and licks the film. The mirrik is a swarm like smoke over the pools, and its cocoons give the dewsilk. The ssurr, a harmless reptile with one great fan, courts at the pools. [FAUNA:103-105] [FAUNA:116-117] [FAUNA:130-131]",
+   "sources": {
+    "FAUNA:103-105": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "| look, one line | A palm-sized silver-grey licker that lives ON the vertical weep-faces themselves, spread flat against the rock, muzzle-comb combing the water film — whole faces stippled with them at wind-hour. |",
+      "| ring / niche | **Resident; the prey base** (sheet §10). It harvests the thinnest water in the biome — the film itself — so it needs no pool and never joins the crowd: the one native the truce barely touches. |",
+      "| size band / commonality | tiny (bs ~0.2) / **0.8** — the most common animal here |"
+     ]
+    },
+    "FAUNA:116-117": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "| look, one line | Thumb-sized insects with water-combing mesh wings that mist-dance over the pools at wind-hour — from any distance, smoke rising off the water that flows the wrong way. |",
+      "| ring / niche | **Resident; pollinator and industry.** Pollinates the blade-flora; its cocoons are the **dewsilk** source (sheet §11 — the biome's signature trade good). The swarm at wind-hour is the biome doing its actual living (§10b). |"
+     ]
+    },
+    "FAUNA:130-131": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md",
+     "text": [
+      "| look, one line | A hound-sized crest-fan reptile whose breeding displays happen at the pools — harmless, spectacular, beloved; the fan doubles as its dew-comb at wind-hour, so courtship and drinking are the same gesture. |",
+      "| ring / niche | **Resident; the romance-and-ritual ruling (§4) made animal.** The pools are places of play, bonding, and breeding — the ssurr is that sentence with legs, and the tamable charmer of the biome. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the old sheet): the ancient vane arrays sing in the wind, each oasis with its own chord. A dead oasis is silent. [CHOICES:124-127]",
+   "sources": {
+    "CHOICES:124-127": {
+     "file": "old-designs:design/concepts/WeepingStones/rewrite_choices.md",
+     "text": [
+      "6. **The sound.** *\"Each array is its own chord, so each oasis has a name in sound before it has one in words;",
+      "   pilgrims navigate the last miles by ear ... A dead oasis is silent — the first thing a traveler notices, and",
+      "   the worst.\"* Never ratified, never built, and the cheapest beauty in the biome. 0.2.0.",
+      "7. **The oasis-maker.** His own redirect, built, 1,400 lines, and by his own words *\"not very important for the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The droids commit no sacrilege here: they would never take an oasis that people can drink from. They want to be left alone, so they prefer toxic and salt water: there is less reason for anyone to come (his correction of 2026-09-06). [CARRIED:46-53]",
+   "sources": {
+    "CARRIED:46-53": {
+     "file": "old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md",
+     "text": [
+      "- **Free Droid Enclaves** — 🔑 **corrected by the owner, 2026-09-06: no sacrilege.**",
+      "  The droids don't want hostility; they want to be left alone. **They would never",
+      "  take a potable oasis** — the toxic and saline waters crack for fuel just as well,",
+      "  and they *prefer* them: less reason for anyone to come. So the enclaves sit on",
+      "  poisoned pans and brine sinks, electrolysis stacks humming over water nothing",
+      "  could ever drink — the one kind of \"oasis\" where the truce is moot because there",
+      "  was never anything to share. The desert's darkest fear about the thirstless turns",
+      "  out to be wrong; the droids are the most careful neighbors the water has."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the old sheet, \"the claim law\"): a people may wall off water where it settles and defends it, and the Jawa pay there and understand. To make somebody pay for water that you do not live on is forbidden, alien and cruel. Nobody here keeps a toll. [CARRIED:79-83]",
+   "sources": {
+    "CARRIED:79-83": {
+     "file": "old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md",
+     "text": [
+      "**The claim law.** Walling off access is valid — *if you settle it*. Building a",
+      "settlement on the water and defending it is legitimate to everyone, Jawa included; the",
+      "Jawa rarely settle, so they pay for access and understand this. But **making someone",
+      "pay for water you do NOT live on is forbidden, alien, even cruel. Barbaric.** No",
+      "toll-keepers, no absentee water-lords — the map and factions must never present one."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the old sheet): the Jawa park the crawler at the edge, open the comb sails, hold market day and claim nothing. The Deepwater Compact sells only water that it lives on. The Deep Desert Tribes never live here; they drink in silence, leave chimes of bone and vane, and kill toll keepers. A Geonosian column walks past and does not drink. The Empire meters the water, and all despise it for that. The Helix camps at a dead oasis and tries to wake its machine. The Blackstar kill on the road, never at the pool. [CARRIED:21-24] [CARRIED:31-33] [CARRIED:40-45] [CARRIED:54-64]",
+   "sources": {
+    "CARRIED:21-24": {
+     "file": "old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md",
+     "text": [
+      "- **The Jawa** — pay-and-go, by doctrine and temperament. The crawler parks at the",
+      "  margin, unfurls its comb-sails, and market-day happens at the water's edge; nothing",
+      "  they raise claims the ground. They pay at settled oases and understand why. Rare",
+      "  settled exceptions exist and are notable *because* they are exceptions."
+     ]
+    },
+    "CARRIED:31-33": {
+     "file": "old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md",
+     "text": [
+      "- **Deepwater Compact** — the stewards. Austere warden posts, ledgers of draw, the",
+      "  truce made institutional. The legitimate water-sellers: they live on every tile they",
+      "  charge for, which is the whole difference."
+     ]
+    },
+    "CARRIED:40-45": {
+     "file": "old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md",
+     "text": [
+      "- **Deep Desert Tribes** — the taboo (Forbid): they never dwell, water in silence,",
+      "  and leave bone-and-vane chimes as offerings. The truce's zealots — the ones who",
+      "  execute toll-keepers. Their reverence is the fiercest and the least visible.",
+      "- **Geonosian Foundry Hive** — arid-adapted (Forbid): they don't stop. A Geonosian",
+      "  column marching past an oasis without drinking is the worst omen on any road — it",
+      "  means the one leash everything else wears isn't on them."
+     ]
+    },
+    "CARRIED:54-64": {
+     "file": "old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md",
+     "text": [
+      "- **Galactic Empire** — supplied (Allow), needs nothing local — and meters the water",
+      "  anyway where it garrisons. Breaking the one law even enemies keep, *as policy*, is",
+      "  what makes the occupation legible at an oasis: the metering station near the",
+      "  spaceport is despised past politics.",
+      "- **Ascendant Helix** — buys its water in bulk and camps at a **dead ring**, trying",
+      "  to wake the silent machine. The only face more interested in the condenser than the",
+      "  pool; natural holder of the AncientUplink loadout's attention.",
+      "- **Blackstar Company** — water-clock hunters (Allow): oases are their rendezvous and",
+      "  their caches (the Stockpile loadout). Iron truce discipline — the kill happens on",
+      "  the road, never at the pool. A Blackstar team watering quietly means someone nearby",
+      "  is being hunted."
      ]
     }
    }
@@ -242,6 +517,29 @@
       "- **Medicine and keeping food:** salvecomb, bladder-fruit, a dewgourd.",
       "- **A tirbak,** if one can be bought or tamed: a pack animal that carries its own water for days. (Tirbak and",
       "  vellak walk in traders' caravans as pack beasts, which is where a crew buys one.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Never here: a wind hour, water that is born and dies by a clock, and ambrosia. [CHOICES:215] [CHOICES:230] [DESIGN:442]",
+   "sources": {
+    "CHOICES:215": {
+     "file": "old-designs:design/concepts/WeepingStones/rewrite_choices.md",
+     "text": [
+      "| Fog at wind-hour | sheet §10b, shine options | lost (dead by his word: \"nah.\") | | |"
+     ]
+    },
+    "CHOICES:230": {
+     "file": "old-designs:design/concepts/WeepingStones/rewrite_choices.md",
+     "text": [
+      "| The born and the dying water | shine options, option 2 | lost (dead by his word: \"nah too much.\") | | |"
+     ]
+    },
+    "DESIGN:442": {
+     "file": "design/concepts/WeepingStones/design.md",
+     "text": [
+      "- Ambrosia at the pools (cut by his card, 2026-10-19, after his art note of 2026-10-10 had asked for it to be"
      ]
     }
    }

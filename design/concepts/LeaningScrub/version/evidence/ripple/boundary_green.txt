@@ -1,2 +1,0 @@
-promises covered 4 of 4  (design/specs/2026-12-12-grounded-ripple/boundary.md)
-promises covered 1 of 1  (design/specs/2026-12-12-grounded-ripple/targeting.md)

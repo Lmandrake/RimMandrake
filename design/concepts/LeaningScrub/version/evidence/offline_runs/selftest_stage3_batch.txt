@@ -1,9 +1,0 @@
-CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
-{
-  "command": "python3 src/RimMandrake/LeaningScrub/selftest_stage3_batch.py",
-  "build": "cf5d3f2a52dc4069be41",
-  "at": "2026-12-12T02:09:57Z",
-  "rc": 0,
-  "result": "PASS",
-  "last": "stage3 batch worst=0 missing entries or undetected observation faults; limit=0; cases=5 deciders"
-}
