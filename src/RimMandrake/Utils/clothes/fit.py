@@ -425,11 +425,16 @@ def show_neck(im, throat=None):
     a[..., 3] = al * (1 - N.gaussian_filter((gone & (x >= l) & (x <= r)).astype(np.float32), .8)); return Image.fromarray(a, "RGBA")
 
 
-def no_lining(im):
-    """From the side: the inside of a wide neck opening, which on other men lies under the beard, stands open beside the neck of the painted Hulk. Take it out up to the bright rolled edge: his skin is there."""
+def no_lining(im, dark=False):
+    """From the side: the inside of a wide neck opening, which on other men lies under the beard, stands open beside the neck of the painted Hulk. Take it out up to the bright rolled edge: his skin is there.
+    dark: the opening shows as a dark hole in the cloth; it goes, and the far edge over it."""
     a = np.asarray(im).copy(); al, lum = a[..., 3], a[..., :3] @ np.array([.299, .587, .114]); _, top, l, r = trunk("east"); y, x = np.mgrid[0:S, 0:S]
+    if dark:
+        lab, n = N.label((lum < 135) & (al > 128) & (x > l - 20) & (x < r + 60) & (y < top[r] + 60)); hole = lab == 1 + int(np.argmax(np.bincount(lab.ravel(), minlength=n + 1)[1:])); hole = N.binary_dilation(hole, iterations=3); c = np.where(hole.any(0))[0]
+        low = np.where(hole.any(0), S - 1 - np.argmax(hole[::-1], 0), -1).astype(float); low[c[-1]:c[-1] + 60] = low[c[-1]]; low[:c[0] + 8] = -1; gone = hole | (y <= low[None])
+        a[..., 3] = al * (1 - N.gaussian_filter(gone.astype(np.float32), .8)); return Image.fromarray(a, "RGBA")
     free = (al < 128) & (y >= top[None]) & (y < top[r] + 90) & (x > l) & (x < r + 90); lab, _ = N.label(free); hole = lab == np.argmax(np.bincount(lab[free])); end = np.where(hole[int(top[r]) + 40])[0].max()
-    lab, _ = N.label((hole | N.binary_opening((lum < 200) & (al > 128), iterations=2)) & (x > l) & (x < end) & (y < top[r] + 90)); gone = lab == lab[hole & (x < end)][0]
+    lab, _ = N.label((hole | N.binary_opening((lum < 200) & (al > 128), iterations=2)) & (x > l) & (x < end) & (y < top[r] + 90)); gone = (lab == lab[hole & (x < end)][0]) & (x < end - 8)
     a[..., 3] = al * (1 - N.gaussian_filter(N.binary_dilation(gone, iterations=2).astype(np.float32), .8)); return Image.fromarray(a, "RGBA")
 
 
@@ -507,7 +512,7 @@ def painted_people(slug, out, g=None):
             if name and not file.stem.endswith("m"):
                 a = np.asarray(p).copy(); a[cut | (sy < 0) | (sy > S - 1) | (sx < 0) | (sx > S - 1), 3] = 0; p = Image.fromarray(a, "RGBA")      # beside the canvas there is no cloth
                 if "_south" in file.name and not look.get("hood"): p = show_neck(p, look.get("throat"))
-                if "_east" in file.name and look.get("lining"): p = no_lining(p)
+                if "_east" in file.name and look.get("lining"): p = no_lining(p, look["lining"] == "dark")
             o = Path(out) / SLIM / (file.relative_to(out) if not name else file.relative_to(out).with_name(file.name.replace("_Male_", f"_{name}_"))); o.parent.mkdir(parents=True, exist_ok=True)
             p.save(o, optimize=True); nonlocal n; n += 1
     x = np.broadcast_to(np.arange(S)[None], (S, S)); y = np.broadcast_to(np.arange(S)[:, None], (S, S))
@@ -533,11 +538,13 @@ def painted_people(slug, out, g=None):
             if body == "Hulk" and (man := f.with_name(f"{Path(r['path']).name}_Male_{facing}.png")).exists():
                 sy, sx = hulk(facing, look.get("hood"), look.get("collar", True), 1.12 if facing == "north" and look.get("back_collar") else .92); cut = False
                 Y, X = np.mgrid[0:S, 0:S].astype(float); again = lambda rows, columns: [N.map_coordinates(q, (rows, columns), order=1, mode="nearest") for q in (sy, sx)]; now = lambda: remap(Image.open(man), sy, sx)
-                if facing == "north" and look.get("back_collar"): low = look["back_collar"] * np.clip((104 - np.abs(X - 254)) / 36, 0, 1); low = N.gaussian_filter1d(low[0], 5)[None]; sy, sx = again(Y + low * np.clip(1 - (Y - 250) / 150, 0, 1), X)      # it stands at his neck
+                if facing == "north" and look.get("back_collar"): low = look["back_collar"] * np.clip((88 - np.abs(X - 254)) / 26, 0, 1); low = N.gaussian_filter1d(low[0], 5)[None]; sy, sx = again(Y + low * np.clip(1 - (Y - 250) / 150, 0, 1), X)      # it stands at his neck
+                if look.get("longer"): base = trunk(facing)[1].min(); sy, sx = again(np.minimum(Y, base + (Y - base) * look["longer"]), X)      # what ends above the hips
                 if look.get("straps"):
-                    if facing != "east": base = trunk(facing)[1].min(); sy, sx = again(np.minimum(Y, base + (Y - base) * .93), 255 + (X - 255) * .91)      # a vest is as wide and long on him as on others
+                    if facing != "east": sy, sx = again(Y, 255 + (X - 255) * .91)      # a vest is as wide on him as on others
                     sy, sx = again(lift_straps(now(), facing), X)
-                elif not look.get("hood"): sy, sx = again(np.broadcast_to(to_the_hem(Image.open(man), facing)[:, None], (S, S)), X)
+                elif not look.get("hood"): 
+                    far = to_the_hem(Image.open(man), facing)[:, None]; sy, sx = again(np.broadcast_to(far, (S, S)), X); sy = sy + np.maximum(far - S + 1, 0) * 1.05          # a long hem ends beyond the measured canvas (254 / 240 rows)
                 if facing != "east" and look.get("collar", True) and not look.get("hood") and not look.get("straps"): sy, sx = again(cover_shoulders(now(), facing), X); sy, sx = again(Y, cover_sides(now(), facing))
                 if facing == "east" and (look.get("sleeves") or look.get("vest")) or facing == "east" and look.get("stuff") in ("plate", "fabric and shell") or facing == "north" and look.get("low_back"):
                     rows, cut = raise_neckline(now(), facing); sy, sx = again(rows, X)
