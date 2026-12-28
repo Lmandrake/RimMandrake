@@ -15,7 +15,7 @@
 - The headless quick checks of the Conductor role run on Opus. Their model is the role `conductor-check` in the control store.
 - The control store holds every role's model and effort, and the code holds no second copy: `./pipe model` lists them, and `./pipe model <role> <model> [--effort <level>] --why "..."` sets one without a publish (`design/specs/2026-12-11-role-models-in-store/boundary.md`).
 - The user and the Conductor window do the divergent part of design together, in the window (`src/RimMandrake/rimflow/roles/conductor_cards/design_talk.md`).
-- When a concept becomes commissioned work, the Designerᴸ does the formal pass (`src/RimMandrake/rimflow/roles/designer.md`).
+- When a concept becomes commissioned work, a HanSolo run does the formal pass (`src/RimMandrake/rimflow/roles/conductor_cards/hansolo.md`).
 - Send other design work to an **Opus** helper or a **Fable** helper. The Conductor keeps the conclusion.
 - Never use Fable for fan-out helpers: run parallel design helpers on Opus (`model: opus`).
 - Send design work that starts from a blank page to Fable.

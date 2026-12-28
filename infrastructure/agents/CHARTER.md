@@ -124,7 +124,8 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 - Use instruments in this order: **RimSage** (`mcp__rimsage__*`, defs and engine C# with no load), then **`measure`/the def dump** (post-patch truth; every answer is `MEASURED`, `UNMEASURED` or `REFUSED`, never a bare scan number), then **quicktest via bridge**, then **cold load**.
 - Dump/harvest currency and re-freezing the frozen `official` dump: see `design/RimMandrake/standing_rulings.md` §Facts you cannot guess and `design/RimMandrake/delegation_policy.md` §2.
-- Engine and patch silent-failure traps: `design/RimMandrake/standing_rulings.md` §Facts you cannot guess. Test selection policy: `design/RimMandrake/testing_policy_2026-10-28.md` (`src/RimMandrake/rimflow/testing_policy.json`).
+- Engine and patch silent-failure traps: `design/RimMandrake/standing_rulings.md` §Facts you cannot guess. Test selection policy: `design/RimMandrake/testing_policy_2026-10-28.md`.
+- Enforcement: none, this section is a list of instruments and the order to try them in.
 
 ## How we debug
 
