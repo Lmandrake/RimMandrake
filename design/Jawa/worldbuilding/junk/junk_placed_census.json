@@ -135,10 +135,10 @@
    "seen_on_maps": {}
   },
   "AncientATM": {
-   "label": "ancient ATM",
+   "label": "dead credit terminal",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientATM",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientATM",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -150,7 +150,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -171,10 +171,10 @@
    }
   },
   "AncientAirConditioner": {
-   "label": "ancient air conditioner",
+   "label": "broken climate unit",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AirConditioner",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientAirConditioner",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -186,7 +186,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -208,7 +208,7 @@
   "AncientAmmoStack": {
    "label": "munitions box",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/MilitaryCompound/AncientAmmoStack",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientAmmoStack",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -221,7 +221,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -267,10 +267,10 @@
    "seen_on_maps": {}
   },
   "AncientArmchair": {
-   "label": "ancient armchair",
+   "label": "wrecked lounge seat",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/House/AncientArmchair",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientArmchair",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -282,7 +282,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "PrefabDef:GR_Prefab_LargeCraft3",
@@ -361,7 +361,7 @@
   "AncientBarrel": {
    "label": "waste barrel",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientBarrel",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientBarrel",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -374,7 +374,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -508,10 +508,10 @@
    "seen_on_maps": {}
   },
   "AncientBathtub": {
-   "label": "cracked bathtub",
+   "label": "cracked soak tub",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/House/CrackedBathtub",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientBathtub",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     2
@@ -523,7 +523,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "PrefabDef:BathtubWithStool"
@@ -732,9 +732,9 @@
    }
   },
   "AncientCardboardBox": {
-   "label": "old cardboard box",
+   "label": "crushed ration case",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Shop/OldCardboardBox",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientCardboardBox",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -747,7 +747,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "LayoutDef:AncientWarehouse",
@@ -766,7 +766,7 @@
   "AncientChembarrel": {
    "label": "old fuel drum",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Chemfuel/AncientChembarrel",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientChembarrel",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -779,7 +779,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -809,7 +809,7 @@
   "AncientChembarrelPallet": {
    "label": "fuel drum pallet",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Chemfuel/AncientChembarrelPallet",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientChembarrelPallet",
    "graphic": "Graphic_Random",
    "size": [
     2,
@@ -822,7 +822,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -844,10 +844,10 @@
    }
   },
   "AncientChemfuelCanister": {
-   "label": "chemfuel canister",
+   "label": "fuel cell case",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/OpenableContainers/OldChemfuelCanister_Close",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientChemfuelCanister",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -859,7 +859,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "PrefabDef:AncientChemfuelCanister_Cluster",
@@ -880,10 +880,10 @@
    }
   },
   "AncientChemtruck": {
-   "label": "ancient chemtruck",
+   "label": "fuel bowser hulk",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Chemfuel/AncientChemtrack",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientChemtruck",
+   "graphic": "Graphic_Random",
    "size": [
     2,
     4
@@ -895,7 +895,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -1146,7 +1146,7 @@
   "AncientCratePallet": {
    "label": "crate pallet",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Shipping/AncientCratePallet",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientCratePallet",
    "graphic": "Graphic_Random",
    "size": [
     2,
@@ -1159,7 +1159,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -1867,10 +1867,10 @@
    }
   },
   "AncientFilingCabinet": {
-   "label": "rusted filing cabinet",
+   "label": "datacard cabinet",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/House/RustedFilingCabinet",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientFilingCabinet",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -1882,7 +1882,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "PrefabDef:AncientDestroyedConsole_Large",
@@ -1897,10 +1897,10 @@
    "seen_on_maps": {}
   },
   "AncientForklift": {
-   "label": "ruined forklift",
+   "label": "wrecked cargo loader",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Shipping/RustedForklift",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientForklift",
+   "graphic": "Graphic_Random",
    "size": [
     2,
     4
@@ -1912,7 +1912,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "LayoutRoomDef:AncientRuinsChemfuelBarrelRoom",
@@ -2343,8 +2343,8 @@
   "AncientHydrant": {
    "label": "dry standpipe",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientHydrant",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientHydrant",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -2356,7 +2356,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:AncientOpenPitMiningSite_A",
@@ -2410,10 +2410,10 @@
    }
   },
   "AncientIndustrialTruck": {
-   "label": "rusted industrial truck",
+   "label": "cargo speeder hulk",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Shipping/RustedIndustrialTruck",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/CargoSpeederLong",
+   "graphic": "Graphic_Random",
    "size": [
     2,
     4
@@ -2425,7 +2425,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -2486,10 +2486,10 @@
    }
   },
   "AncientKitchenSink": {
-   "label": "ancient kitchen sink",
+   "label": "cracked wash basin",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/KitchenSink",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientKitchenSink",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -2501,7 +2501,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -2530,8 +2530,8 @@
   "AncientLamp": {
    "label": "glow lamp",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientLamp",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientLamp",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -2543,7 +2543,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -2635,9 +2635,9 @@
    }
   },
   "AncientLamppost": {
-   "label": "ancient lamppost",
+   "label": "broken light mast",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientLamppost",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientLamppost",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -2650,7 +2650,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "PrefabDef:Exterior_AncientRoad_Long",
@@ -2688,8 +2688,8 @@
   "AncientLargeContainer": {
    "label": "large shipping container",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientContainer",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientLargeContainer",
+   "graphic": "Graphic_Random",
    "size": [
     3,
     5
@@ -2701,7 +2701,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -3080,7 +3080,7 @@
   "AncientMediumContainer": {
    "label": "shipping container",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Shipping/AncientContainer",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientMediumContainer",
    "graphic": "Graphic_Random",
    "size": [
     2,
@@ -3093,7 +3093,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -3224,10 +3224,10 @@
    }
   },
   "AncientMicrowave": {
-   "label": "ancient microwave",
+   "label": "dead nanowave stove",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientMicrowave",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientMicrowave",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -3239,7 +3239,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -3295,7 +3295,7 @@
   "AncientMilitaryCrate": {
    "label": "military supply crate",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientMilitaryCrate",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientMilitaryCrate",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -3308,7 +3308,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -3334,8 +3334,8 @@
   "AncientMilitaryGeneratorSmall": {
    "label": "field power generator",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/MilitaryCompound/AncientMilitaryGeneratorSmall",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientMilitaryGeneratorSmall",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -3347,7 +3347,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -3461,7 +3461,7 @@
   "AncientOpenContainer": {
    "label": "open shipping container",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Shipping/RustedOpenContainer",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientOpenContainer",
    "graphic": "Graphic_Random",
    "size": [
     4,
@@ -3474,7 +3474,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -3535,10 +3535,10 @@
    "seen_on_maps": {}
   },
   "AncientOven": {
-   "label": "ancient oven",
+   "label": "dead thermal cooker",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientOven",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientOven",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -3550,7 +3550,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -3791,10 +3791,10 @@
    }
   },
   "AncientPostbox": {
-   "label": "ancient postbox",
+   "label": "dead comm pillar",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/Postbox",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientPostbox",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -3806,7 +3806,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -3821,10 +3821,10 @@
    "seen_on_maps": {}
   },
   "AncientRazorWire": {
-   "label": "rusted razor wire",
+   "label": "rusted scrap entanglement",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/RustedBarbedWireFence_Atlas",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientRazorWire",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -3836,7 +3836,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": true,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "PrefabDef:Exterior_AncientContainerForklift",
@@ -3865,10 +3865,10 @@
    }
   },
   "AncientRefrigerator": {
-   "label": "ancient refrigerator",
+   "label": "dead cold locker",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/Fridge",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientRefrigerator",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -3880,7 +3880,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -4521,9 +4521,9 @@
    }
   },
   "AncientShoppingCart": {
-   "label": "ancient shopping cart",
+   "label": "dead luggage sled",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/ShoppingCart",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientShoppingCart",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -4536,7 +4536,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -4555,10 +4555,10 @@
    }
   },
   "AncientShower": {
-   "label": "cracked shower",
+   "label": "cracked sonic shower",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/House/CrackedShower",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientShower",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -4570,7 +4570,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "PrefabDef:ShowerAndToilet_Edge"
@@ -4650,7 +4650,7 @@
   "AncientSmallContainer": {
    "label": "small shipping container",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Shipping/SmallAncientContainer",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientSmallContainer",
    "graphic": "Graphic_Random",
    "size": [
     2,
@@ -4663,7 +4663,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -4869,10 +4869,10 @@
    }
   },
   "AncientStove": {
-   "label": "ancient stove",
+   "label": "rusted heating coil",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/Stove",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientStove",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -4884,7 +4884,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -4947,10 +4947,10 @@
    }
   },
   "AncientTV": {
-   "label": "busted television",
+   "label": "smashed holoviewer",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/House/BustedTV",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientTV",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -4962,7 +4962,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "PrefabDef:GR_Prefab_LargeCraft3",
@@ -5045,10 +5045,10 @@
    }
   },
   "AncientTableStoveElectric": {
-   "label": "ancient electric stove",
+   "label": "wrecked galley counter",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Workbenches/AncientTableStoveElectric",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientTableStoveElectric",
+   "graphic": "Graphic_Random",
    "size": [
     3,
     1
@@ -5060,7 +5060,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -5077,10 +5077,10 @@
    }
   },
   "AncientTableTailorElectric": {
-   "label": "ancient electric tailor bench",
+   "label": "dead garment fabricator",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Workbenches/AncientTableTailorElectric",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientTableTailorElectric",
+   "graphic": "Graphic_Random",
    "size": [
     3,
     1
@@ -5092,7 +5092,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -5106,10 +5106,10 @@
    "seen_on_maps": {}
   },
   "AncientTableTailorHand": {
-   "label": "ancient hand tailor bench",
+   "label": "old robe-maker's bench",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Workbenches/AncientTableTailorHand",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientTableTailorHand",
+   "graphic": "Graphic_Random",
    "size": [
     3,
     1
@@ -5121,7 +5121,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters"
@@ -5315,10 +5315,10 @@
    "seen_on_maps": {}
   },
   "AncientToilet": {
-   "label": "ancient toilet",
+   "label": "broken refresher seat",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/AncientToilet",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientToilet",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -5330,7 +5330,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -5565,10 +5565,10 @@
    "seen_on_maps": {}
   },
   "AncientVendingMachine": {
-   "label": "ancient vending machine",
+   "label": "looted food dispenser",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/VendingMachine",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientVendingMachine",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -5580,7 +5580,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters"
@@ -5812,9 +5812,9 @@
    }
   },
   "AncientWashingMachine": {
-   "label": "ancient washing machine",
+   "label": "dead garment cleaner",
    "mod": "ludeon.rimworld",
-   "picture": "Things/Building/Ruins/RustedWashingMachine",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientWashingMachine",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -5827,7 +5827,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:AncientJunkClusters",
@@ -5887,10 +5887,10 @@
    }
   },
   "AncientWindTurbineBody": {
-   "label": "ancient wind turbine",
+   "label": "fallen vaporator tower",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Workbenches/AncientWindTurbineBody",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientWindTurbineBody",
+   "graphic": "Graphic_Random",
    "size": [
     5,
     2
@@ -5902,7 +5902,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters"
@@ -5915,9 +5915,9 @@
    "seen_on_maps": {}
   },
   "AncientWoodenCrate": {
-   "label": "old wooden crate",
+   "label": "slatted salvage crate",
    "mod": "ludeon.rimworld.odyssey",
-   "picture": "Things/Building/Ancient/Shipping/OldWoodenCrate",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientWoodenCrate",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -5930,7 +5930,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "GenStepDef:ScarlandsJunkClusters",
@@ -6955,10 +6955,10 @@
    "seen_on_maps": {}
   },
   "BreadMoAM_AncientIndoorFireHydrants": {
-   "label": "ancient indoor fire hydrants",
+   "label": "fire foam cabinet",
    "mod": "xmb.ancientminingindustry.mo",
-   "picture": "Things/Building/Props/AncientIndoorFireHydrants",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/WallValveBox",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -6970,7 +6970,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:AbandonedUraniumMiningSite",
@@ -7193,10 +7193,10 @@
    "seen_on_maps": {}
   },
   "BreadMoAM_AncientRustedTruck": {
-   "label": "ancient rusted truck",
+   "label": "mine hauler hulk",
    "mod": "xmb.ancientminingindustry.mo",
-   "picture": "Things/Building/Props/RustedTruck",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/CargoSpeederWide",
+   "graphic": "Graphic_Random",
    "size": [
     4,
     2
@@ -7208,7 +7208,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:AbandonedMine_Uranium",
@@ -7228,10 +7228,10 @@
    "seen_on_maps": {}
   },
   "BreadMoAM_AncientSemiTrailer": {
-   "label": "ancient semi trailer",
+   "label": "ore trailer hulk",
    "mod": "xmb.ancientminingindustry.mo",
-   "picture": "Things/Building/Props/AncientSemiTrailers",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/CargoSledWide",
+   "graphic": "Graphic_Random",
    "size": [
     4,
     2
@@ -7243,7 +7243,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:AbandonedPlasteelMineSite",
@@ -7298,10 +7298,10 @@
    "seen_on_maps": {}
   },
   "BreadMoAM_AncientTruckCompartment": {
-   "label": "ancient truck compartment",
+   "label": "dropped ore trailer",
    "mod": "xmb.ancientminingindustry.mo",
-   "picture": "Things/Building/Props/AncientTruckCompartment",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/CargoSledWide",
+   "graphic": "Graphic_Random",
    "size": [
     4,
     2
@@ -7313,7 +7313,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:AbandonedMine_Plasteel",
@@ -7801,10 +7801,10 @@
    "seen_on_maps": {}
   },
   "BreadMoAM_WarningBoard": {
-   "label": "warning board",
+   "label": "hazard marker",
    "mod": "xmb.ancientminingindustry.mo",
-   "picture": "Things/Building/Props/WarningBoard",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/WarningSign",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -7816,7 +7816,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:AbandonedUraniumMiningSite"
@@ -9021,10 +9021,10 @@
    "seen_on_maps": {}
   },
   "DeepOilWell": {
-   "label": "deep oil well",
+   "label": "deep tar derrick",
    "mod": "dubwise.rimefeller",
-   "picture": "Rimefeller/Things/Building/OilDerrickDeep",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/TarDerrick",
+   "graphic": "Graphic_Random",
    "size": [
     3,
     3
@@ -9036,7 +9036,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "template:tar_refinery"
@@ -11908,10 +11908,10 @@
    "seen_on_maps": {}
   },
   "GR_RuinedBarrelDouble": {
-   "label": "ancient ruined lab barrels",
+   "label": "ruined waste canisters",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_RuinedBarrelDouble",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientBarrel",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     2
@@ -11923,7 +11923,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabAlpha",
@@ -12271,9 +12271,9 @@
    "seen_on_maps": {}
   },
   "GR_RuinedLabBarrel": {
-   "label": "ancient ruined lab barrel",
+   "label": "ruined waste canister",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_RuinedLabBarrel",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientBarrel",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -12286,7 +12286,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabAlpha",
@@ -12778,10 +12778,10 @@
    "seen_on_maps": {}
   },
   "GR_SignA": {
-   "label": "ancient sign",
+   "label": "dead company sign",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_SignA",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/StreetSignTall",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     2
@@ -12793,7 +12793,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabEpsilon"
@@ -12806,10 +12806,10 @@
    "seen_on_maps": {}
   },
   "GR_SignB": {
-   "label": "ancient sign",
+   "label": "dead company sign",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_SignB",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/StreetSignTall",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     2
@@ -12821,7 +12821,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabBeta"
@@ -12834,10 +12834,10 @@
    "seen_on_maps": {}
   },
   "GR_SignC": {
-   "label": "ancient sign",
+   "label": "dead company sign",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_SignC",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/StreetSignTall",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     2
@@ -12849,7 +12849,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabAlpha"
@@ -12862,10 +12862,10 @@
    "seen_on_maps": {}
   },
   "GR_SignD": {
-   "label": "ancient sign",
+   "label": "dead company sign",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_SignD",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/StreetSignTall",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     2
@@ -12877,7 +12877,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabDelta"
@@ -12890,10 +12890,10 @@
    "seen_on_maps": {}
   },
   "GR_SignE": {
-   "label": "ancient sign",
+   "label": "dead entrance sign",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_SignE",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/StreetSignWide",
+   "graphic": "Graphic_Random",
    "size": [
     2,
     1
@@ -12905,7 +12905,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabGamma"
@@ -12918,10 +12918,10 @@
    "seen_on_maps": {}
   },
   "GR_SignF": {
-   "label": "ancient sign",
+   "label": "dead entrance sign",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_SignF",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/StreetSignWide",
+   "graphic": "Graphic_Random",
    "size": [
     2,
     1
@@ -12933,7 +12933,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabIota",
@@ -12947,10 +12947,10 @@
    "seen_on_maps": {}
   },
   "GR_SignG": {
-   "label": "ancient sign",
+   "label": "dead company sign",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_SignG",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/StreetSignTall",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     2
@@ -12962,7 +12962,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabEta"
@@ -12975,10 +12975,10 @@
    "seen_on_maps": {}
   },
   "GR_SignH": {
-   "label": "ancient sign",
+   "label": "dead company sign",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_SignH",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/StreetSignTall",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     2
@@ -12990,7 +12990,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabKappa",
@@ -13004,10 +13004,10 @@
    "seen_on_maps": {}
   },
   "GR_Sink": {
-   "label": "ancient sink",
+   "label": "cracked wash basin",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_Sink",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientKitchenSink",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -13019,7 +13019,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabAlpha",
@@ -13136,10 +13136,10 @@
    "seen_on_maps": {}
   },
   "GR_Toilet": {
-   "label": "ancient toilet",
+   "label": "broken refresher seat",
    "mod": "vanillaexpanded.vgeneticse",
-   "picture": "Things/Building/Ruined/GR_Toilet",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientToilet",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -13151,7 +13151,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:GR_AbandonedLabAlpha",
@@ -15030,10 +15030,10 @@
    "seen_on_maps": {}
   },
   "OilWell": {
-   "label": "oil well",
+   "label": "tar derrick",
    "mod": "dubwise.rimefeller",
-   "picture": "Rimefeller/Things/Building/OilDerrick",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/TarDerrick",
+   "graphic": "Graphic_Random",
    "size": [
     3,
     3
@@ -15045,7 +15045,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "template:tar_refinery"
@@ -20941,8 +20941,8 @@
   "Spaceports_ShuttleF": {
    "label": "shuttle",
    "mod": "zal.spaceports",
-   "picture": "Buildings/Shuttles/ShuttleF",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/VisitorShuttleF",
+   "graphic": "Graphic_Random",
    "size": [
     5,
     3
@@ -20954,7 +20954,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "TransportShipDef:Spaceports_ShuttleF"
@@ -20997,8 +20997,8 @@
   "Spaceports_ShuttleH": {
    "label": "shuttle",
    "mod": "zal.spaceports",
-   "picture": "Buildings/Shuttles/ShuttleH",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/VisitorShuttleH",
+   "graphic": "Graphic_Random",
    "size": [
     5,
     3
@@ -21010,7 +21010,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "TransportShipDef:Spaceports_ShuttleH"
@@ -21025,8 +21025,8 @@
   "Spaceports_ShuttleI": {
    "label": "shuttle",
    "mod": "zal.spaceports",
-   "picture": "Buildings/Shuttles/ShuttleI",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/VisitorShuttleI",
+   "graphic": "Graphic_Random",
    "size": [
     5,
     3
@@ -21038,7 +21038,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "TransportShipDef:Spaceports_ShuttleI"
@@ -21081,8 +21081,8 @@
   "Spaceports_ShuttleJ": {
    "label": "shuttle",
    "mod": "zal.spaceports",
-   "picture": "Buildings/Shuttles/ShuttleJ",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/VisitorShuttleJ",
+   "graphic": "Graphic_Random",
    "size": [
     5,
     3
@@ -21094,7 +21094,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "TransportShipDef:Spaceports_ShuttleJ"
@@ -22884,9 +22884,9 @@
    "seen_on_maps": {}
   },
   "VEE_RadioactiveBarrel": {
-   "label": "radioactive barrel",
+   "label": "leaking waste canister",
    "mod": "vanillaexpanded.vexploratione",
-   "picture": "Things/Building/RadioactiveWasteBarrel",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientBarrel",
    "graphic": "Graphic_Random",
    "size": [
     1,
@@ -22899,7 +22899,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "TileMutatorDef:VEE_ContaminatedCoast",
@@ -23411,62 +23411,6 @@
     2
    ],
    "rotatable": false,
-   "player_builds": false,
-   "linked": false,
-   "ours": false,
-   "our_def": false,
-   "placers": [
-    "template:tar_refinery"
-   ],
-   "placer_mods": [
-    "ours"
-   ],
-   "named_in_our_code": [],
-   "could_not_read": [],
-   "seen_on_maps": {}
-  },
-  "VFEPD_DecalWordReactor": {
-   "label": "reactor decal",
-   "mod": "vanillaexpanded.vfepropsanddecor",
-   "picture": "Things/Building/Decals/DecalWordReactor",
-   "graphic": "Graphic_Single",
-   "size": [
-    2,
-    2
-   ],
-   "drawSize": [
-    2,
-    2
-   ],
-   "rotatable": true,
-   "player_builds": false,
-   "linked": false,
-   "ours": false,
-   "our_def": false,
-   "placers": [
-    "template:gas_station"
-   ],
-   "placer_mods": [
-    "ours"
-   ],
-   "named_in_our_code": [],
-   "could_not_read": [],
-   "seen_on_maps": {}
-  },
-  "VFEPD_DecalWordRefinery": {
-   "label": "refinery decal",
-   "mod": "vanillaexpanded.vfepropsanddecor",
-   "picture": "Things/Building/Decals/DecalWordRefinery",
-   "graphic": "Graphic_Single",
-   "size": [
-    2,
-    2
-   ],
-   "drawSize": [
-    2,
-    2
-   ],
-   "rotatable": true,
    "player_builds": false,
    "linked": false,
    "ours": false,
@@ -25227,9 +25171,9 @@
    "seen_on_maps": {}
   },
   "VQE_AncientChainlinkFence": {
-   "label": "ancient chainlink fence",
+   "label": "duracrete site fence",
    "mod": "vanillaquestsexpanded.generator",
-   "picture": "Things/AncientJunk/AncientChainlinkFence/AncientChainlinkFence_Atlas",
+   "picture": "Things/Building/Linked/AncientFence_Atlas",
    "graphic": "Graphic_Single",
    "size": [
     1,
@@ -25288,10 +25232,10 @@
    "seen_on_maps": {}
   },
   "VQE_AncientConstructionCrane": {
-   "label": "ancient construction crane",
+   "label": "wrecked crane walker",
    "mod": "vanillaquestsexpanded.generator",
-   "picture": "Things/AncientJunk/AncientGenetronCrane",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/HeavyCraneWide",
+   "graphic": "Graphic_Random",
    "size": [
     7,
     4
@@ -25303,7 +25247,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:VQE_Quest1Map_Alpha",
@@ -25330,9 +25274,9 @@
    "seen_on_maps": {}
   },
   "VQE_AncientConstructionTruck": {
-   "label": "ancient construction truck",
+   "label": "wrecked heavy hauler",
    "mod": "vanillaquestsexpanded.generator",
-   "picture": "Things/AncientJunk/AncientGenetronConstructionTruck",
+   "picture": "Things/Building/Ruins/RSW_Junk/HeavyHaulerWide",
    "graphic": "Graphic_Random",
    "size": [
     6,
@@ -25345,7 +25289,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:VQE_Quest1Map_Alpha",
@@ -25373,10 +25317,10 @@
    "seen_on_maps": {}
   },
   "VQE_AncientDigger": {
-   "label": "ancient digger",
+   "label": "wrecked excavator crawler",
    "mod": "vanillaquestsexpanded.generator",
-   "picture": "Things/AncientJunk/AncientGenetronDigger",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/HeavyDiggerWide",
+   "graphic": "Graphic_Random",
    "size": [
     7,
     4
@@ -25388,7 +25332,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:VQE_Quest1Map_Alpha",
@@ -25539,10 +25483,10 @@
    "seen_on_maps": {}
   },
   "VQE_AncientResearchFiles": {
-   "label": "ancient research files",
+   "label": "research datacards",
    "mod": "vanillaquestsexpanded.generator",
-   "picture": "Things/AncientJunk/AncientFilingCabinet/AncientFilingCabinet_Full",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientFilingCabinet",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -25554,7 +25498,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:VQE_Quest2Map_Alpha",
@@ -25570,10 +25514,10 @@
    "seen_on_maps": {}
   },
   "VQE_AncientResearchFiles_Off": {
-   "label": "ancient filing cabinet",
+   "label": "dead datacard cabinet",
    "mod": "vanillaquestsexpanded.generator",
-   "picture": "Things/AncientJunk/AncientFilingCabinet/AncientFilingCabinet_Empty",
-   "graphic": "Graphic_Multi",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientFilingCabinet",
+   "graphic": "Graphic_Random",
    "size": [
     1,
     1
@@ -25585,7 +25529,7 @@
    "rotatable": true,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:VQE_Quest2Map_Alpha",
@@ -25784,10 +25728,10 @@
    "seen_on_maps": {}
   },
   "VQE_ConstructionPallet_Chemfuel": {
-   "label": "construction pallet with jerrycans",
+   "label": "pallet of fuel canisters",
    "mod": "vanillaquestsexpanded.generator",
-   "picture": "Things/AncientJunk/ConstructionPallet_Chemfuel",
-   "graphic": "Graphic_Single",
+   "picture": "Things/Building/Ruins/RSW_Junk/AncientChembarrelPallet",
+   "graphic": "Graphic_Random",
    "size": [
     2,
     2
@@ -25799,7 +25743,7 @@
    "rotatable": false,
    "player_builds": false,
    "linked": false,
-   "ours": false,
+   "ours": true,
    "our_def": false,
    "placers": [
     "StructureLayoutDef:VQE_Quest2Map_Alpha",

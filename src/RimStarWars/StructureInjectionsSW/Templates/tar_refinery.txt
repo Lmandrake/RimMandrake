@@ -1,5 +1,5 @@
 # rimplace flat plan v2
-# template  tar_refinery (sha 7d12cd3596df1b58)
+# template  tar_refinery (sha 55255a7a679868b7)
 # min_rect  26x22   baked at 34x28
 FOOTPRINT	0	0	34	28
 CLEAR	-1	-1	36	30	soft
@@ -397,7 +397,6 @@ THING	FilthOil	26	21	0	-
 THING	Filth_OilSlick	29	18	0	-
 THING	FilthOil	29	18	0	-
 THING	CrudeCracker	15	6	0	-
-THING	VFEPD_DecalWordRefinery	9	10	0	-
 THING	Filth_OilSmear	20	4	0	-
 THING	Filth_OilSmear	13	7	0	-
 THING	Wall	26	3	0	WoodLog

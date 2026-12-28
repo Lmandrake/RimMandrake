@@ -40,7 +40,7 @@ namespace RimMandrake.StarWars.Patches
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
 
             const string title = "Star Wars junk";
-            const string label = "Reskin vanilla ancient junk as Star Wars wrecks";
+            const string label = "Reskin Earth junk as Star Wars wrecks";
             const string cutLabel = "Leave earth junk out of the scatter";
             bool searching = !string.IsNullOrWhiteSpace(searchQuery);
             if (!searching || RimMandrake.Shared.SettingsKitCore.Matches(title, searchQuery)
@@ -53,9 +53,11 @@ namespace RimMandrake.StarWars.Patches
                 list.Label("[restart] changes take effect the next time the game starts");
                 RimMandrake.Shared.SettingsKitDrawer.ResetButton(list, () => { junkReskin = DefaultJunkReskin; junkRosterCut = DefaultJunkRosterCut; });
                 list.CheckboxLabeled(label, ref junkReskin,
-                    "On: the ancient cars, trucks, tanks, warwalker parts, wheels, engines, dropships and mega-cannon pieces "
-                    + "scattered on maps are drawn as many different Star Wars wrecks (landspeeders, walkers, starfighters, "
-                    + "droids) and carry matching names and descriptions. Off: they look and read exactly as vanilla. "
+                    "On: every abandoned thing on a map that looks like twentieth-century Earth is drawn and named as a Star Wars one: "
+                    + "cars, trucks and tanks as landspeeders, haulers and walkers, shipping containers and oil drums as cargo pods "
+                    + "and fuel canisters, kitchen and bathroom fittings, cash machines, signs and barbed wire as their "
+                    + "counterparts out there. This covers the base game, the expansions and the quest maps of other mods. "
+                    + "Off: they look and read exactly as their authors made them. "
                     + "Size, hit points, passability and salvage are identical either way. Takes effect the next time the game starts.");
                 list.CheckboxLabeled(cutLabel, ref junkRosterCut,
                     "On: the game's junk scatter no longer lays down things with no place on a Star Wars scrapworld: shopping carts, "

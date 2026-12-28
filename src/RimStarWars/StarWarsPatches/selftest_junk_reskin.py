@@ -4,8 +4,9 @@ Checks Patches/AncientJunk_StarWarsReskin.xml against the 24 Core defs of the sp
 (design/RimMandrake/starwars_junk_reskin_2026-10-03.md section 2), the judge's verdict file
 (infrastructure/state/delegated/2026-11-03/STARWARS_JUNK_RESKIN_1.json) and the texture folders:
 
-  * every operation sits inside ONE RSW_PatchOperationStarWarsPatchesSetting gate on `junkReskin`, and that
-    setting exists in the C# switch and the settings class (default on);
+  * every operation sits inside an RSW_PatchOperationStarWarsPatchesSetting gate on `junkReskin`, and that
+    setting exists in the C# switch and the settings class (default on). The first gate holds the 24 defs of the spec;
+    a later gate (the fallen assault walker, 2026-12-09) may only point a def at a folder that holds a picture of ours;
   * each of the 24 defs gets texPath -> Things/Building/Ruins/RSW_Junk/<def>, a label and a description, and
     graphicClass -> Graphic_Random exactly when Core's is not already Graphic_Random;
   * nothing else is touched (appearance only: no size/drawSize/HP/passability/killedLeavings);
@@ -50,6 +51,8 @@ DEFS = {
     "AncientMegaCannonTripod": (3, 3), "AncientRustedTruck": (2, 4),
 }
 ALLOWED = {"graphicData/texPath", "graphicData/graphicClass", "label", "description"}
+# Installed in 2026-11-03, taken out later by a judge (f2a8ea4b79f, 2026-12-09): these are not missing.
+RETIRED = {"Things/Building/Ruins/RSW_Junk/AncientTank/RSW_Junk_AncientTank_02.png"}
 FAILS = []
 
 
@@ -76,8 +79,16 @@ def ops_of(root):
     """[(defName, field, value element)] for every Replace in the gate, plus problems with the gate itself."""
     probs, out = [], []
     top = root.findall("Operation")
-    if len(top) != 1 or top[0].get("Class") != GATE:
-        return ["expected exactly one top-level %s, found %s" % (GATE, [t.get("Class") for t in top])], out
+    if not top or any(t.get("Class") != GATE for t in top):
+        return ["expected only top-level %s, found %s" % (GATE, [t.get("Class") for t in top])], out
+    for later in top[1:]:
+        if (later.findtext("setting") or "").strip() != "junkReskin" or later.find("nomatch") is not None:
+            probs.append("a later gate is not on junkReskin, or has a nomatch branch")
+        for t in later.iter("texPath"):
+            folder = os.path.join(TEX, os.path.basename(t.text))
+            if t.text != "Things/Building/Ruins/RSW_Junk/" + os.path.basename(t.text) or not os.path.isdir(folder) \
+                    or not any(f.endswith(".png") for f in os.listdir(folder)):
+                probs.append("%s: no picture of ours in that folder" % t.text)
     g = top[0]
     if (g.findtext("setting") or "").strip() != "junkReskin":
         probs.append("gate setting is %r, not 'junkReskin'" % g.findtext("setting"))
@@ -111,7 +122,7 @@ def core_doc():
 def main():
     root = etree.parse(PATCH).getroot()
     probs, ops = ops_of(root)
-    check("one junkReskin gate wraps every operation, no nomatch, plain Replaces", not probs, probs[:5])
+    check("the junkReskin gate wraps every operation, no nomatch, plain Replaces", not probs, probs[:5])
 
     by_def = {}
     for d, field, xp, val in ops:
@@ -165,8 +176,8 @@ def main():
             if im.mode != "RGBA" or im.size != canvas(w, h):
                 bad.append("%s %s %s, want RGBA %s" % (f, im.mode, im.size, canvas(w, h)))
         check("%s: %d variant PNG(s), all judged KEEP, RGBA at canvas" % (d, len(pngs)), pngs and not bad, bad[:3])
-    check("every verdict install is on disk", all(os.path.isfile(os.path.join(HERE, "Textures", r)) for r in inst),
-          [r for r in inst if not os.path.isfile(os.path.join(HERE, "Textures", r))][:3])
+    gone = [r for r in inst if r not in RETIRED and not os.path.isfile(os.path.join(HERE, "Textures", r))]
+    check("every verdict install is on disk, but the retired ones", not gone, gone[:3])
     check("PodCarIsLandspeeder.xml folded in and removed", not os.path.exists(os.path.join(HERE, "Patches", "PodCarIsLandspeeder.xml")))
     check("WreckedLandspeeder.png moved, not duplicated",
           not os.path.exists(os.path.join(HERE, "Textures", "Things", "Building", "Ruins", "WreckedLandspeeder.png")))

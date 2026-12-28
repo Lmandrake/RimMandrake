@@ -1,0 +1,1461 @@
+{
+ "judge": "picture_judge.py (Gemini, then Claude): a fresh judge that did not draw them; the drawer is the Codex art queue",
+ "brief": "design/RimMandrake/art_judge_brief.md, faults named in the question",
+ "subject": "placed junk of twentieth-century Earth redrawn as Star Wars wrecks",
+ "verdicts": [
+  {
+   "picture": "a8c76a33adca96640164ab06852aa9aca019eba0a996a39b5a0176052988c0c6",
+   "job": "RSW_Junk_AncientLargeContainer_01",
+   "verdict": "KEEP",
+   "notes": "Clear armoured cargo pod, orange band, no Earth cues"
+  },
+  {
+   "picture": "35e00e6cb3cf0196c5054189e1e987bb0f5a0d624f9c80a48413d040ef7f6be2",
+   "job": "RSW_Junk_AncientLargeContainer_02",
+   "verdict": "KEEP",
+   "notes": "Clear grey angular pod with torn hull"
+  },
+  {
+   "picture": "7b4856aa59a95c9e94ce69772ae551c82fc0bebfdc937acba4d342b1635005ac",
+   "job": "RSW_Junk_AncientLargeContainer_03",
+   "verdict": "KEEP",
+   "notes": "Clear ribbed tan capsule, round hatch, torn holes"
+  },
+  {
+   "picture": "0fdf98d98dfbc24747eb352fe10104bff159a0fde83d42d8aa49380cd3715800",
+   "job": "RSW_Junk_AncientMediumContainer_01",
+   "verdict": "KEEP",
+   "notes": "Clear blue armoured crate, sci-fi hatch"
+  },
+  {
+   "picture": "326f90165ba827bd3a8bdbcbded02efb86a3fa71df86320ecb690b59d3c6d399",
+   "job": "RSW_Junk_AncientMediumContainer_02",
+   "verdict": "KEEP",
+   "notes": "Clear pod with engines, red and white plating"
+  },
+  {
+   "picture": "ba7a9d0cdeab2cf8f0a910c7a7cc3180405e1c93ae62f8465894a7d27acdb482",
+   "job": "RSW_Junk_AncientMediumContainer_03",
+   "verdict": "KEEP",
+   "notes": "Clear ribbed capsule, yellow hazard marks, no letters"
+  },
+  {
+   "picture": "92fbe8b70b9ff95fa8890ceef20f6c350f4173d7d8c0051c65e2e836add320c5",
+   "job": "RSW_Junk_AncientSmallContainer_01",
+   "verdict": "KEEP",
+   "notes": "Red armoured crate, clear shape, no Earth markings"
+  },
+  {
+   "picture": "88e006a5edd31ea5f84e713995ecad4a8597a49d5aafdb4af8d14a6875e75f3c",
+   "job": "RSW_Junk_AncientSmallContainer_02",
+   "verdict": "KEEP",
+   "notes": "Octagonal domed pod, strongly Star Wars"
+  },
+  {
+   "picture": "17402c5eede938416b9a0f5f01c518690f72e622c0fac8172c3349c5e2f486c6",
+   "job": "RSW_Junk_AncientSmallContainer_03",
+   "verdict": "KEEP",
+   "notes": "Torn tan crate, dark edges separate it from sand"
+  },
+  {
+   "picture": "9df04093b64c85d2f5c35f571ae4035fe0089230ce09a8d318a8fd6c76779cb0",
+   "job": "RSW_Junk_AncientOpenContainer_01",
+   "verdict": "KEEP",
+   "notes": "Clear open blue hull, ribbed interior"
+  },
+  {
+   "picture": "2c4be5ca1045711bd8dcb96afb63414dcd4a583ce1652b337923513f364a59f6",
+   "job": "RSW_Junk_AncientOpenContainer_02",
+   "verdict": "KEEP",
+   "notes": "Clear open red skip with end lugs"
+  },
+  {
+   "picture": "cf581b4b6ebd51b3dd4b5b7fff29fc70e64e8567605e10760991271623e43f0e",
+   "job": "RSW_Junk_AncientOpenContainer_03",
+   "verdict": "KEEP",
+   "notes": "Clear torn-open pod with engines and cobwebs"
+  },
+  {
+   "picture": "e80b30989352a6130b639690720ad840d63e720588a12a6fef0811949cd2878c",
+   "job": "RSW_Junk_AncientOpenContainer_04",
+   "verdict": "KEEP",
+   "notes": "Clear orange pod, open doors, visible interior"
+  },
+  {
+   "picture": "75cf43b94ffb260c44fae088d3feecada3f0730c6a25d0b8f0915b31d04ed17f",
+   "job": "RSW_Junk_AncientChembarrel_01",
+   "verdict": "KEEP",
+   "notes": "Ribbed red pressure cylinder, clear upright shape"
+  },
+  {
+   "picture": "0f130a8eb74196fac68c68a49b49535c48e1396a506257abdf5c9339d79db19a",
+   "job": "RSW_Junk_AncientChembarrel_02",
+   "verdict": "KEEP",
+   "notes": "Faceted red canister on its side, clear"
+  },
+  {
+   "picture": "90267940689a7e5ebffc67733af7cf6f7a0572b4eebd98afa2ae35e7e2be42b4",
+   "job": "RSW_Junk_AncientChembarrel_03",
+   "verdict": "KEEP",
+   "notes": "Banded capsule tank, reads as sci-fi container"
+  },
+  {
+   "picture": "3833dde8451d5537a20b3cc098951313e6178f83b1afc81f1f03802f4a233aa4",
+   "job": "RSW_Junk_AncientChembarrel_04",
+   "verdict": "KEEP",
+   "notes": "Tilted, torn canister with valve cap, clear"
+  },
+  {
+   "picture": "01872c2a34758b7b2ae1183b1951bdc4b903868131c2a2e135564e6f2137b897",
+   "job": "RSW_Junk_AncientBarrel_01",
+   "verdict": "KEEP",
+   "notes": "Green faceted drum, not an Earth oil drum"
+  },
+  {
+   "picture": "d34111de327dbbfd3ff1a4c4143d5402ae9e237ebdcedc9a9431544b620ff1c4",
+   "job": "RSW_Junk_AncientBarrel_02",
+   "verdict": "KEEP",
+   "notes": "Tipped open drum with lid, clear plated shape"
+  },
+  {
+   "picture": "ae154ae3b964f51b27831e8744595d375ae6498a784a85dff7e4acf2633b1c81",
+   "job": "RSW_Junk_AncientBarrel_03",
+   "verdict": "KEEP",
+   "notes": "Domed, lugged vessel, clearly off-world"
+  },
+  {
+   "picture": "67f0d44889817229233797f6b77c3c7f5b5f37fe1f0167ef72dd1fc9fe14d67c",
+   "job": "RSW_Junk_AncientChembarrelPallet_01",
+   "verdict": "KEEP",
+   "notes": "Racked red canisters, reads as chemical pallet"
+  },
+  {
+   "picture": "fe0e2e9522747bd84997bb357fb1e3c2c47dfb0e619a4f171c2f81d6cd1e1093",
+   "job": "RSW_Junk_AncientChembarrelPallet_02",
+   "verdict": "KEEP",
+   "notes": "Hexagonal canister rack, clear and alien"
+  },
+  {
+   "picture": "455d69480d0a09b8ca835beb441370b3f84d8ee27a204026f6910c15d54f1016",
+   "job": "RSW_Junk_AncientChembarrelPallet_03",
+   "verdict": "KEEP",
+   "notes": "Four ribbed tanks in frame, clear"
+  },
+  {
+   "picture": "4c6e9e7d084cae8f189f8eb62d1eded4baa77a40c1a9124475b68a4069504d9f",
+   "job": "RSW_Junk_AncientChemfuelCanister_01",
+   "verdict": "KEEP",
+   "notes": "Red plated fuel case with gauge, clear"
+  },
+  {
+   "picture": "7239412da96dd27a5249c6b66c843eb3c720d919ee12ba41d48e696591d943f2",
+   "job": "RSW_Junk_AncientChemfuelCanister_02",
+   "verdict": "KEEP",
+   "notes": "Twin red tanks in frame, reads as fuel"
+  },
+  {
+   "picture": "2f2831485f5f5b2eeda4c0be35b5136250b7904cf16241b9015b5e09f53041c1",
+   "job": "RSW_Junk_AncientWoodenCrate_01",
+   "verdict": "KEEP",
+   "notes": "Slatted orange crate, metal frame, clear"
+  },
+  {
+   "picture": "7785d1901192b7f8e27d253fb32ee7dcb0016a4b68a0c5d1fa59556bf5285b14",
+   "job": "RSW_Junk_AncientWoodenCrate_02",
+   "verdict": "KEEP",
+   "notes": "Woven-strap crate, rounded frame, clear"
+  },
+  {
+   "picture": "63d840f093bdb826cf7753b9a32ca8b6f302aedab34f54a8f03aa6f56fe28d03",
+   "job": "RSW_Junk_AncientWoodenCrate_03",
+   "verdict": "KEEP",
+   "notes": "Latched, plated cargo case, clear"
+  },
+  {
+   "picture": "426215c06340f4848530a3104d11fb8ebc084afa84e7c03bb3edf8ad26b8fcb7",
+   "job": "RSW_Junk_AncientCratePallet_01",
+   "verdict": "KEEP",
+   "notes": "Netted mixed crates on pallet, readable"
+  },
+  {
+   "picture": "4b64470e61b48c242b09d7b4c1e6edd15a2ee4c780d1b233c0f8bbca0b6eff05",
+   "job": "RSW_Junk_AncientCratePallet_02",
+   "verdict": "KEEP",
+   "notes": "Octagonal canisters and case on pallet, clear"
+  },
+  {
+   "picture": "9a431f01b0c28b078c87101862c337acb0f69d014e8860eeec5e5e6955fcc7fd",
+   "job": "RSW_Junk_AncientCardboardBox_01",
+   "verdict": "KEEP",
+   "notes": "Grey dented cargo box, clear"
+  },
+  {
+   "picture": "04b84eecec73c51d69e1db474cc6537b557cc5c245ed815f78f19fe43af4a706",
+   "job": "RSW_Junk_AncientCardboardBox_02",
+   "verdict": "KEEP",
+   "notes": "Strapped pale parcel box, clear"
+  },
+  {
+   "picture": "dfb096f4bda667df49c75ca50f09733c2c92f0ed7bc6dbede5d9dd9ad5090344",
+   "job": "RSW_Junk_AncientMilitaryCrate_01",
+   "verdict": "KEEP",
+   "notes": "Dark octagonal armoured crate, strong shape"
+  },
+  {
+   "picture": "36f1213744c8e2cea739360a4d22bcc0f9bd4b900b2061279c5c78607b11e810",
+   "job": "RSW_Junk_AncientMilitaryCrate_02",
+   "verdict": "KEEP",
+   "notes": "Open olive locker, clear"
+  },
+  {
+   "picture": "96439f4ea844b689cb1a298d14e0606ac2ff2ac6f0f4431b7cbda94225d80e88",
+   "job": "RSW_Junk_AncientMilitaryCrate_03",
+   "verdict": "KEEP",
+   "notes": "Dark ribbed strongbox, clear"
+  },
+  {
+   "picture": "a3970e9227f0b5c6ab9e933d883dca73b0b6974e084e675c3735bdefce3687d8",
+   "job": "RSW_Junk_AncientMilitaryGeneratorSmall_01",
+   "verdict": "KEEP",
+   "notes": "Clear broken generator box, ribbed top, tank at side, no glow"
+  },
+  {
+   "picture": "849efcfc48dca6e05360f76cd86fcccc4a9aa7acbe12516afd5f672e3c1acad2",
+   "job": "RSW_Junk_AncientMilitaryGeneratorSmall_02",
+   "verdict": "KEEP",
+   "notes": "Clear domed round generator, torn panels, sci-fi look, no glow"
+  },
+  {
+   "picture": "9e72b816938327907053958024c7d6315f5d9406bbc04a473c1c69b5e32d60b5",
+   "job": "RSW_Junk_AncientAmmoStack_01",
+   "verdict": "KEEP",
+   "notes": "Stacked cases with shells beside, clear"
+  },
+  {
+   "picture": "7c35655f1c7b0c098c3fd87ffad7c5ff1acbae9d6f9d22470935280088147056",
+   "job": "RSW_Junk_AncientAmmoStack_02",
+   "verdict": "KEEP",
+   "notes": "Open case showing power cells, clear"
+  },
+  {
+   "picture": "7ca0a9af1e714853c276ca3f9b6097b23692622d630cb78d6758a10a4de26818",
+   "job": "RSW_Junk_AncientRazorWire_01",
+   "verdict": "KEEP",
+   "notes": "Spiked scrap barricade, dense but readable"
+  },
+  {
+   "picture": "d3db86b00d6a38eba4c8994edc025a56998e13ea4c9282205fe7a94b77669068",
+   "job": "RSW_Junk_AncientRazorWire_02",
+   "verdict": "REDO",
+   "notes": "Mud: square tangle, no clear shape or barbs"
+  },
+  {
+   "picture": "a55aae9c11abf68be3db5993455b2000af9a3784f9cf352255f5fd329ec80d8f",
+   "job": "RSW_Junk_AncientRazorWire_03",
+   "verdict": "KEEP",
+   "notes": "Spiked star obstacle, very clear shape"
+  },
+  {
+   "picture": "a4b416e26cf6459e91b428a9388f7f2435b8aeb468d98142076fafaf5c6ca40a",
+   "job": "RSW_Junk_AncientRazorWire_04",
+   "verdict": "KEEP",
+   "notes": "Coiled jagged metal band, reads as barrier"
+  },
+  {
+   "picture": "dc23670128dc17ff55989a7608a2b036549bae67803405a99d36f5f3ff411341",
+   "job": "RSW_Junk_AncientRazorWire_05",
+   "verdict": "KEEP",
+   "notes": "Low heap of jagged plates, reads as barrier"
+  },
+  {
+   "picture": "65158f2e98552b31da63578845a20acb6ebf1072a1381d5f95c4b161d926c707",
+   "job": "RSW_Junk_AncientHydrant_01",
+   "verdict": "KEEP",
+   "notes": "Hydrant-like outline, but drooping hoses look droid-like"
+  },
+  {
+   "picture": "363b8b41aba46537da913bc0b5d9d32ecd0cae0afe9fb0519f0f02379153bde3",
+   "job": "RSW_Junk_AncientHydrant_02",
+   "verdict": "KEEP",
+   "notes": "Domed plated standpipe, not an Earth hydrant"
+  },
+  {
+   "picture": "7f22a6dd0be08fffcf7a29949aff238705b2ae1d7123e9e8bf78a0168e6ff459",
+   "job": "RSW_Junk_AncientLamp_01",
+   "verdict": "KEEP",
+   "notes": "Slim unlit lamp post, clear"
+  },
+  {
+   "picture": "fb6c0f1d464e534e51a5eccb60af0b65baaf030088f6febc0af86455c4f700f0",
+   "job": "RSW_Junk_AncientLamp_02",
+   "verdict": "KEEP",
+   "notes": "Unlit domed lamp on splayed legs, clear"
+  },
+  {
+   "picture": "ca2c293cfe2df177bdd63f19a49087d3cee879c572f48bc78232110a5c7c39e1",
+   "job": "RSW_Junk_AncientLamppost_01",
+   "verdict": "KEEP",
+   "notes": "Broken lamp pylon, unlit, distinct silhouette"
+  },
+  {
+   "picture": "c7e57da61531bf23cae6d940e7f172a637ea792afb38e3fdb9f17e19d43a215f",
+   "job": "RSW_Junk_AncientLamppost_02",
+   "verdict": "KEEP",
+   "notes": "Bent lamp arm, unlit, greebled base, readable"
+  },
+  {
+   "picture": "cb48109280e934715b260e089316acee6127936b505833c7d73e849caceadcef",
+   "job": "RSW_Junk_AncientATM_01",
+   "verdict": "KEEP",
+   "notes": "Tapered terminal with dead screen, clear"
+  },
+  {
+   "picture": "f6dc56ced2441f320224d5031be0f99b0ca166a308b446586c1e21b05ebd0b7c",
+   "job": "RSW_Junk_AncientATM_02",
+   "verdict": "KEEP",
+   "notes": "Rounded kiosk terminal, unlit, clear"
+  },
+  {
+   "picture": "421cf321bfc8eb4490de264b7ec956961ddb2a67aacf4f8fe05f9d8dec9cfdc9",
+   "job": "RSW_Junk_AncientAirConditioner_01",
+   "verdict": "KEEP",
+   "notes": "Round grille is familiar, but plating looks off-world"
+  },
+  {
+   "picture": "8ee715fa26fc7fbca1c382d3807cb6928e2eb72a443ad87b6985e1fb2706976f",
+   "job": "RSW_Junk_AncientAirConditioner_02",
+   "verdict": "KEEP",
+   "notes": "Broken cooling unit with fan, clear"
+  },
+  {
+   "picture": "88e5992fc9e006f99c90f052ca5e2f375d6142c56fb4eef56d755d3cf0523fec",
+   "job": "RSW_Junk_AncientVendingMachine_01",
+   "verdict": "KEEP",
+   "notes": "Round dispenser with open bay, clear"
+  },
+  {
+   "picture": "b673951fdafd0285a537be492a9856cbf9392feb329d217e73f857270923fbee",
+   "job": "RSW_Junk_AncientVendingMachine_02",
+   "verdict": "KEEP",
+   "notes": "Six-port dispenser, clear and off-world"
+  },
+  {
+   "picture": "7bf3c24051a0674ed9af4aedd46457fe686bd878fc718956e53d31bb3dc4de6d",
+   "job": "RSW_Junk_AncientPostbox_01",
+   "verdict": "KEEP",
+   "notes": "Bell-shaped message pod, clear"
+  },
+  {
+   "picture": "62c61946606d4f8d480c99be48ba627d10def5c584f71ccfded07c882ba7ed36",
+   "job": "RSW_Junk_AncientPostbox_02",
+   "verdict": "KEEP",
+   "notes": "Faceted drop box with slot, clear"
+  },
+  {
+   "picture": "4076767c1ddb2b30187d064658b39ab3b2e47af73c9bdac17a917f104b177a3d",
+   "job": "RSW_Junk_AncientShoppingCart_01",
+   "verdict": "KEEP",
+   "notes": "Low cargo sled with handle, clear"
+  },
+  {
+   "picture": "d1493fbf6580d0a7c25ae320e0a2620e76967d0e5ebf05c6520d35f2c9443d25",
+   "job": "RSW_Junk_AncientShoppingCart_02",
+   "verdict": "KEEP",
+   "notes": "Railed cargo carrier on pads, clear"
+  },
+  {
+   "picture": "cade52ebcc3de89021c6a6904b3d302379f3512cc17cf51eeafb91374a6c1593",
+   "job": "RSW_Junk_AncientShoppingCart_03",
+   "verdict": "KEEP",
+   "notes": "Broken flat cargo sled, readable"
+  },
+  {
+   "picture": "bc058f1186bc949207c666f441471ff2c5e26b70b3d7c50f685f79fd95ebbb45",
+   "job": "RSW_Junk_AncientTV_01",
+   "verdict": "KEEP",
+   "notes": "Round holoprojector table, strongly Star Wars"
+  },
+  {
+   "picture": "80724860412c7e34cea497c189668ffae686b4535ff1a52ca4884ef246c44497",
+   "job": "RSW_Junk_AncientTV_02",
+   "verdict": "KEEP",
+   "notes": "Rounded viewer, dead cracked screen, off-world casing"
+  },
+  {
+   "picture": "e21a613efd35e2b26194be0c2c96347543ceca2135118fbc4eba5ac1da6fd635",
+   "job": "RSW_Junk_AncientArmchair_01",
+   "verdict": "KEEP",
+   "notes": "Spherical pod seat, clear"
+  },
+  {
+   "picture": "680b185bcd2d879860bfa1629b29b2102fbf4a01a6996df3f98a0de73e84e327",
+   "job": "RSW_Junk_AncientArmchair_02",
+   "verdict": "KEEP",
+   "notes": "Plated pedestal seat, like a ship's chair"
+  },
+  {
+   "picture": "9657bc8dc68ce7fb867da86a9633f325d1c299fe78c17f102199b2560c64b71d",
+   "job": "RSW_Junk_AncientFilingCabinet_01",
+   "verdict": "KEEP",
+   "notes": "Tall data-rack cabinet, clear"
+  },
+  {
+   "picture": "de3ad560d28d1c28c3e7f00837a583175abdcac714e41e3bb2cdb2f668baeb7f",
+   "job": "RSW_Junk_AncientFilingCabinet_02",
+   "verdict": "KEEP",
+   "notes": "Open record rack with upright slots, clear"
+  },
+  {
+   "picture": "458c897d4d01bf3335beac82f128ecb4877fd9e48fce39840aec86ce10bc60bc",
+   "job": "RSW_Junk_AncientKitchenSink_01",
+   "verdict": "KEEP",
+   "notes": "Basin and spout in plated unit, clear"
+  },
+  {
+   "picture": "3fc4218d706ffdcfc3a577437626987f5e67bcf11518ce0fc2d07871289dba20",
+   "job": "RSW_Junk_AncientKitchenSink_02",
+   "verdict": "KEEP",
+   "notes": "Hexagonal basin with pipe tap, clear"
+  },
+  {
+   "picture": "c5171c46ea530e5026df81261e94c942812036901552c0d9ebc6aa9a71746002",
+   "job": "RSW_Junk_AncientMicrowave_01",
+   "verdict": "KEEP",
+   "notes": "Round-hatched heating unit, not Earth microwave"
+  },
+  {
+   "picture": "8ec354b57593272d0a3b497ff7c976bc11269f4fd71d812f88b1e3d32c335c02",
+   "job": "RSW_Junk_AncientOven_01",
+   "verdict": "KEEP",
+   "notes": "Round vault-like oven hatch, clear"
+  },
+  {
+   "picture": "f345373d9bcce8842a1ccaf035348f9d556d204a203a8368e2c3aac8b2b5ec7f",
+   "job": "RSW_Junk_AncientRefrigerator_01",
+   "verdict": "KEEP",
+   "notes": "Capsule cooler with door ajar, clear"
+  },
+  {
+   "picture": "36a7459a2d568d26ca1f2f86aa5a78eeea8199c63468d6ba65bb5f3de2179061",
+   "job": "RSW_Junk_AncientRefrigerator_02",
+   "verdict": "KEEP",
+   "notes": "Blue chest cooler, clear, stands out well"
+  },
+  {
+   "picture": "2601107ca89ad7402c48a40f367abb594513c171558f7f275e00e0d4c8375865",
+   "job": "RSW_Junk_AncientStove_01",
+   "verdict": "KEEP",
+   "notes": "Coil burner is familiar, but body looks off-world"
+  },
+  {
+   "picture": "304f632a8c787830d58f3ee10e11cc24d0a36c55151dcba0277fe2968fdcfaeb",
+   "job": "RSW_Junk_AncientStove_02",
+   "verdict": "KEEP",
+   "notes": "Burner unit with flue pipe, clear"
+  },
+  {
+   "picture": "2274d574cdad23e850d1e67e860b63139d72f681b131bc5abba8d2cdab7f705c",
+   "job": "RSW_Junk_AncientTableStoveElectric_01",
+   "verdict": "KEEP",
+   "notes": "Readable galley counter with burners and pipe, sci-fi styling"
+  },
+  {
+   "picture": "fc224524726e0b36538fd1c3d861c17c78a32a83cd2298dbe84638c5e4c71148",
+   "job": "RSW_Junk_AncientTableStoveElectric_02",
+   "verdict": "KEEP",
+   "notes": "Readable counter with domed cookers and piping"
+  },
+  {
+   "picture": "dcc8a3c1c43fda8198b9044d21dd299347f6b9c79a2f11440237f14a1211e3d7",
+   "job": "RSW_Junk_AncientToilet_01",
+   "verdict": "KEEP",
+   "notes": "Piped bowl on wall unit, recognisable use"
+  },
+  {
+   "picture": "aa274a4a073ea731954b543322a46c60546a193b77db089b8b14041435c6dfdc",
+   "job": "RSW_Junk_AncientToilet_02",
+   "verdict": "KEEP",
+   "notes": "Faceted bowl with raised lid, clear"
+  },
+  {
+   "picture": "41377d4ce84bbd43f9e8e4c8b910913d69e8e765bcd09f42abe1c9a970646dcb",
+   "job": "RSW_Junk_AncientShower_01",
+   "verdict": "KEEP",
+   "notes": "Arched wash stall with drain, clear"
+  },
+  {
+   "picture": "1943bc8bf4c36a0385d19c6d466feff007753ad143d0fe4034be114029bb08e8",
+   "job": "RSW_Junk_AncientBathtub_01",
+   "verdict": "KEEP",
+   "notes": "Clear tub shape with sci-fi fittings"
+  },
+  {
+   "picture": "5be08d3aa5907c601db53e43ac537e649fd69a070935ccdbb107cf3c039baf43",
+   "job": "RSW_Junk_AncientWashingMachine_01",
+   "verdict": "KEEP",
+   "notes": "Plated washer with small hatch and pipe"
+  },
+  {
+   "picture": "11c18525023f2606d7a37158806673598ed7bc786b5054003988d8e176264fae",
+   "job": "RSW_Junk_AncientWashingMachine_02",
+   "verdict": "KEEP",
+   "notes": "Hexagonal frame, round hatch, off-world washer"
+  },
+  {
+   "picture": "28cd2506ae2f53807040ad1b9295744af04a65c596502a1fa7de54d919506c71",
+   "job": "RSW_Junk_AncientWindTurbineBody_01",
+   "verdict": "KEEP",
+   "notes": "Clear torn-bell spire wreck, no Earth reading"
+  },
+  {
+   "picture": "654863f90677260041edcb627093a56e1adaa25c2bdaa2fe6d6b11785d185f53",
+   "job": "RSW_Junk_AncientWindTurbineBody_02",
+   "verdict": "KEEP",
+   "notes": "Clear dish-petal machine, blue paint traces, unlit"
+  },
+  {
+   "picture": "a91daa3f3b6155b4693ec012e2537327cead6bea34f36bdb81232c03cdeb0a64",
+   "job": "RSW_Junk_AncientTableTailorElectric_01",
+   "verdict": "KEEP",
+   "notes": "Workbench with arm, cloth and roller, clear"
+  },
+  {
+   "picture": "74be8b950eed6445a4a70400792c5e8c73833ed03d7bb89a63728f2d4a17f510",
+   "job": "RSW_Junk_AncientTableTailorHand_01",
+   "verdict": "KEEP",
+   "notes": "Bench with thread roller and cloth, readable"
+  },
+  {
+   "picture": "b075311d38d5db16f3a4d38d4845df37c5e41ab4fd13776b54dc3b0d16732fd9",
+   "job": "RSW_Junk_AncientForklift_01",
+   "verdict": "KEEP",
+   "notes": "Side pods and no wheels make it a repulsor loader"
+  },
+  {
+   "picture": "177bec93aecbb33de2c95820ec174a73582f31a890c99d0aa1051329e8053dfe",
+   "job": "RSW_Junk_AncientForklift_02",
+   "verdict": "KEEP",
+   "notes": "Clear loader droid with claws"
+  },
+  {
+   "picture": "dfcabb3732761b0bd9d6207e3ff5b366b8959d7786f0e32f58111bdecf224405",
+   "job": "RSW_Junk_AncientForklift_03",
+   "verdict": "KEEP",
+   "notes": "Clear walker with claw and broken leg"
+  },
+  {
+   "picture": "25ab09f5d30123ada2d09ccebbd7e7657ec1b6003b9231745649fb1787631ba2",
+   "job": "RSW_Junk_AncientChemtruck_01",
+   "verdict": "KEEP",
+   "notes": "Tank speeder with side pods, no wheels"
+  },
+  {
+   "picture": "ce360bd885a4bdf5fda6620a1c2ba2fb0731725f3d8c4fedd6f2b91ad11f8d7b",
+   "job": "RSW_Junk_AncientChemtruck_02",
+   "verdict": "KEEP",
+   "notes": "Three sphere tanks with hoses, clear"
+  },
+  {
+   "picture": "b1ade458a045c0c53393bb6c5f57c2dbc12e486dc0e78e6c3ddcc1199e5ac1a3",
+   "job": "RSW_Junk_AncientChemtruck_03",
+   "verdict": "KEEP",
+   "notes": "Twin-tank hauler, clear shape"
+  },
+  {
+   "picture": "8d2f1a038d45d990c2bc8bec3b84fb12829e7ea86cecbef5f38d9f7905aecfa9",
+   "job": "RSW_Junk_CargoSpeederWide_01",
+   "verdict": "KEEP",
+   "notes": "Open-bed speeder with twin pods, clear"
+  },
+  {
+   "picture": "0b8c70b09a741ca5444796fe62b3645f369c73412f1f4908c621000617589592",
+   "job": "RSW_Junk_CargoSpeederWide_02",
+   "verdict": "KEEP",
+   "notes": "Green skeletal hauler with engine, clear"
+  },
+  {
+   "picture": "bb07d119fe449de4d0fba47c567047a7c76baa47ad61802e22fdf6c807369d9b",
+   "job": "RSW_Junk_CargoSpeederWide_03",
+   "verdict": "KEEP",
+   "notes": "Clear wrecked speeder, cockpit and twin engines, no glow"
+  },
+  {
+   "picture": "0a895602b8decbbc864866ed196a75b08b2a809b4ef194303a2ff01d3bbdb611",
+   "job": "RSW_Junk_CargoSledWide_01",
+   "verdict": "KEEP",
+   "notes": "Clear open cargo sled with hitch, reads as sci-fi"
+  },
+  {
+   "picture": "df2377c485671d37d03cc6af6b7a01843de0be4a07f04f66194df01f64a3d25e",
+   "job": "RSW_Junk_CargoSledWide_02",
+   "verdict": "KEEP",
+   "notes": "Clear tapered sled, hitch and engines, dirt stays inside bed"
+  },
+  {
+   "picture": "686cbc993feeb470074eed93fd7b77530360635cbd9b883a8319627acc5922d9",
+   "job": "RSW_Junk_HeavyHaulerWide_01",
+   "verdict": "KEEP",
+   "notes": "Truck-like cab, but repulsor pads and engine cargo read Star Wars"
+  },
+  {
+   "picture": "2afb7412a47803137b3035e137a951283978ffdd81565d364aba7e4bfc7ed640",
+   "job": "RSW_Junk_HeavyHaulerWide_02",
+   "verdict": "KEEP",
+   "notes": "Tracked hauler with sandcrawler-style prow, clearly wrecked"
+  },
+  {
+   "picture": "0b289c2872b6a366c9adce4f26e4f7b0ba28fa3c4a5aaffbb35ebb6f793d707d",
+   "job": "RSW_Junk_HeavyHaulerWide_03",
+   "verdict": "KEEP",
+   "notes": "Repulsor freighter with triple engines and cable-drum cargo"
+  },
+  {
+   "picture": "f06bc35d473a17194e3916b489c814612df9896aaa52b94c8e44c7ca29d5f410",
+   "job": "RSW_Junk_HeavyCraneWide_01",
+   "verdict": "KEEP",
+   "notes": "Lattice boom and claw on legged alien hull, clear crane"
+  },
+  {
+   "picture": "8edd6706a8956da904c7e4c741fa2a89730d2753b542f5dee18fc24fa18e6960",
+   "job": "RSW_Junk_HeavyCraneWide_02",
+   "verdict": "KEEP",
+   "notes": "Jointed crane arm on footed platform, clear wreck"
+  },
+  {
+   "picture": "5ad48c12601d538eb90003cd679ecdd8a454a6791e648fd2570ce98e370b37e5",
+   "job": "RSW_Junk_HeavyDiggerWide_01",
+   "verdict": "KEEP",
+   "notes": "Excavator arm is earthly, but sandcrawler hull dominates"
+  },
+  {
+   "picture": "a0c482083d7164e633f55f178a813dc39d1db94aaff354a81e5259090182f705",
+   "job": "RSW_Junk_HeavyDiggerWide_02",
+   "verdict": "KEEP",
+   "notes": "Tracked digger with toothed cutting wheel, clear and wrecked"
+  },
+  {
+   "picture": "f25a8df973aa333c897c5c4cc5aca0bbfdd00e9cfcb2c0baec20115827c844d4",
+   "job": "RSW_Junk_StreetSignTall_01",
+   "verdict": "REDO",
+   "notes": "Large emblem reads as Earth letter \"G\""
+  },
+  {
+   "picture": "1dcbdacc6f30761803ec958563a9ad51deab0c7549e373ce0bc1c2df9d7f52bc",
+   "job": "RSW_Junk_StreetSignTall_02",
+   "verdict": "KEEP",
+   "notes": "Broken ring-topped sign, alien glyphs"
+  },
+  {
+   "picture": "7fe7434de30a99d27b4a5811cb91248095beaea23fda52d69eb4fa7928132b1a",
+   "job": "RSW_Junk_StreetSignTall_03",
+   "verdict": "KEEP",
+   "notes": "Swirl and alien glyphs, clear sign pylon"
+  },
+  {
+   "picture": "1a1b9828e6eabbec858181e12865ce8aeb31acb19f130d6b3b68dd35ab9c7a6d",
+   "job": "RSW_Junk_StreetSignWide_01",
+   "verdict": "KEEP",
+   "notes": "Low curved sign, alien glyphs"
+  },
+  {
+   "picture": "d65097215ae0da49802e3c1b78f4a29d0d57fb9b734377c9c45a5b1b7056523b",
+   "job": "RSW_Junk_StreetSignWide_03",
+   "verdict": "KEEP",
+   "notes": "Clear torn sign on two feet; glyphs alien, ring emblem generic"
+  },
+  {
+   "picture": "e2e21b182ebc66ed420aebb1bcab4c6db453610edfc838ee7aef9bed3cf4637f",
+   "job": "RSW_Junk_TarDerrick_01",
+   "verdict": "KEEP",
+   "notes": "Whole tapered tower with pumps and antennas; clear, no backdrop"
+  },
+  {
+   "picture": "5326b10a54d5cfd2bfda65655e492a875c5087de55babc057c7cc24367d118bb",
+   "job": "RSW_Junk_TarDerrick_02",
+   "verdict": "KEEP",
+   "notes": "Whole tiered tower with crane arm and legs; clear, uncut"
+  },
+  {
+   "picture": "89c0178fe0926dfb5edbc8c2f085c04f499406f13e24a93752655498ddeaa1e4",
+   "job": "RSW_Junk_WarningSign_02",
+   "verdict": "KEEP",
+   "notes": "Clear hazard-striped beacon post, dome lamp dark, broken front"
+  },
+  {
+   "picture": "58014b587e3a885a94450f55ef458174df372aec5df4378847282e391ea39ab5",
+   "job": "RSW_Junk_WallValveBox_02",
+   "verdict": "KEEP",
+   "notes": "Clear valve box with pipes; small gauge has no readable letters"
+  },
+  {
+   "picture": "84cfcc1ecd8d1ac059c4ff21b2b82b4fff71e0095d712695c68fb7efcabad555",
+   "job": "RSW_Junk_VisitorShuttleF_01",
+   "verdict": "KEEP",
+   "notes": "Whole winged shuttle, red stripes, no emblem"
+  },
+  {
+   "picture": "202c20fd37fe755a0cf07faa92bbc68fc5cb66c070383f4558ba8e0a5edfbbe7",
+   "job": "RSW_Junk_VisitorShuttleH_01",
+   "verdict": "KEEP",
+   "notes": "Whole chrome Naboo-style ship, clean silhouette"
+  },
+  {
+   "picture": "352758e442e8ea56e4660252670ddb8bbccdd3e6f82f8b431bd6a657361a60b2",
+   "job": "RSW_Junk_VisitorShuttleI_01",
+   "verdict": "KEEP",
+   "notes": "Whole Corellian-style freighter, offset cockpit, orange stripes"
+  },
+  {
+   "picture": "c4d30416af3e0ac7a459f759dbe29c5d3821c1d46b36ac5a4bdc65a84dc7131c",
+   "job": "RSW_Junk_VisitorShuttleJ_01",
+   "verdict": "KEEP",
+   "notes": "Whole landed transport on feet, dark red panels, no emblem"
+  },
+  {
+   "picture": "100c42abde6d234741d26c9437a9c60af3c8507d533f364096b51f8246d9844d",
+   "job": "RSW_Junk_AncientLargeContainer_01_side",
+   "verdict": "KEEP",
+   "notes": "Same hatch, band and colours; ribbed front face correctly at bottom"
+  },
+  {
+   "picture": "e6d6771790f6e2a5ae87aef2fa62d5b7130177abf5b6618d61f79d7be737d4d6",
+   "job": "RSW_Junk_AncientLargeContainer_02_side",
+   "verdict": "KEEP",
+   "notes": "Same grey pod; front face properly drawn below top"
+  },
+  {
+   "picture": "962d941ab2944e632e52da08ccf4ef83f9456140f9debb9c81e6e8e1e7bcc3c2",
+   "job": "RSW_Junk_AncientLargeContainer_03_side",
+   "verdict": "KEEP",
+   "notes": "Same hatch, ribs and colours; redrawn, not simply rotated"
+  },
+  {
+   "picture": "819fa5d51b2dfaa3973d27868372631b1af04326dc50f4ed2225fbb5b846dd6a",
+   "job": "RSW_Junk_AncientMediumContainer_01_side",
+   "verdict": "KEEP",
+   "notes": "Same blue crate; front face correctly along bottom"
+  },
+  {
+   "picture": "344f755684d258087ca82ca08731dc6d6283468a32bb4de44f17b42a8d9a7f69",
+   "job": "RSW_Junk_AncientMediumContainer_02_side",
+   "verdict": "KEEP",
+   "notes": "Same engines, nose and colours; side machinery shown"
+  },
+  {
+   "picture": "7ae02e78a766f1864385d2d505715fcadd8c36e56b5b6b35f30cb896263e508c",
+   "job": "RSW_Junk_AncientMediumContainer_03_side",
+   "verdict": "REDO",
+   "notes": "Mate merely rotated: chevron, stripes, holes, cylinder all match quarter turn"
+  },
+  {
+   "picture": "06c5fc399adb63b25a9407e011495b68247fd64d73de78b149d84a5512452115",
+   "job": "RSW_Junk_AncientOpenContainer_01_side",
+   "verdict": "KEEP",
+   "notes": "Same blue hull; end face correctly at bottom"
+  },
+  {
+   "picture": "741458d473ab1c33a5f2b122002937920ee88c7135ee7e1e49b7e2ef628969e6",
+   "job": "RSW_Junk_AncientOpenContainer_02_side",
+   "verdict": "KEEP",
+   "notes": "Same lugs and red paint; slightly shorter, end face correct"
+  },
+  {
+   "picture": "1a8c1aef73b2031ab412c62b3b5c0c7dc48bea2fc901836deaa35113fdf6a1d7",
+   "job": "RSW_Junk_AncientOpenContainer_03_side",
+   "verdict": "REDO",
+   "notes": "Mate merely rotated: cobwebs, torn panel, rim match quarter turn"
+  },
+  {
+   "picture": "eb8c67c1e7b734d89e73b0a5124b71b045e1ae780d8c26158a29eaf1f881d912",
+   "job": "RSW_Junk_AncientOpenContainer_04_side",
+   "verdict": "KEEP",
+   "notes": "Same orange pod; doors correctly open to the side"
+  },
+  {
+   "picture": "f6fc1f0e3084310202eb11bcc67103c975a0e6403018393f89d51994d3d706dc",
+   "job": "RSW_Junk_AncientTableStoveElectric_01_side",
+   "verdict": "KEEP",
+   "notes": "Same burners, pipe and colours; end face at bottom"
+  },
+  {
+   "picture": "d542c745852f874797f87d35f80921491cf895bc50c909142be31a10de38c946",
+   "job": "RSW_Junk_AncientTableStoveElectric_02_side",
+   "verdict": "KEEP",
+   "notes": "Same domes, pipes and colours; end face at bottom"
+  },
+  {
+   "picture": "1c796ccfd3cd0b19ebabdf86730772b3d60501c8216f0ba97e3cd8befd543cc6",
+   "job": "RSW_Junk_AncientBathtub_01_side",
+   "verdict": "KEEP",
+   "notes": "Same tub and fittings; front wall correctly shown"
+  },
+  {
+   "picture": "045d56b686f664c2ff5bf0bb0f0e5ceff1da6fee5e705502f2b930084c6b18bf",
+   "job": "RSW_Junk_AncientWindTurbineBody_01_side",
+   "verdict": "KEEP",
+   "notes": "Same bell, ribs and spire, properly redrawn"
+  },
+  {
+   "picture": "6c4777a6875e8c9667a636f735228d7d669babfbd961ffcd8d5eaf55db819acb",
+   "job": "RSW_Junk_AncientWindTurbineBody_02_side",
+   "verdict": "KEEP",
+   "notes": "Same petals, ribbed neck and blue patches"
+  },
+  {
+   "picture": "2bed6fdef897deb8373a7afd1002a1d1c12e40cf4de8e654f59e1e1ea3163d89",
+   "job": "RSW_Junk_AncientTableTailorElectric_01_side",
+   "verdict": "KEEP",
+   "notes": "Same arm, cloth and roller, matching length"
+  },
+  {
+   "picture": "30459dc216dabd4e214cdf0595f358c7076d0a99a06e5f80757d7f9c3ed99231",
+   "job": "RSW_Junk_AncientTableTailorHand_01_side",
+   "verdict": "KEEP",
+   "notes": "Same cloth, spools and end cabinets"
+  },
+  {
+   "picture": "8525d4c5f797cf427c0b58915a236307f95ee2a7b2c6338d2291eb9640b7a5ef",
+   "job": "RSW_Junk_AncientForklift_01_side",
+   "verdict": "REDO",
+   "notes": "Steering wheel, seat, forks read as Earth forklift; far pod missing"
+  },
+  {
+   "picture": "51068a5151fc2564db05812ac3713c1d8c288cf908efc5f2c99e2f7506c116b4",
+   "job": "RSW_Junk_AncientForklift_02_side",
+   "verdict": "KEEP",
+   "notes": "Same droid, redrawn with near shoulder larger"
+  },
+  {
+   "picture": "5764aad6c43d56c0e532eb732761d750c9aaa7f41623dd275784b54152243a4e",
+   "job": "RSW_Junk_AncientForklift_03_side",
+   "verdict": "KEEP",
+   "notes": "Same walker, claw and bent leg match"
+  },
+  {
+   "picture": "29a9b78a8c036c0a6c7e2caa2270e5f920c827aad05fb68f74806127524060a5",
+   "job": "RSW_Junk_AncientChemtruck_01_side",
+   "verdict": "KEEP",
+   "notes": "Same tank, cab, near pod and colours"
+  },
+  {
+   "picture": "67dcbc9e303a4c0cb6dc6273d71a19f5dab8e6f0627745a1dd1982c5d9824ffc",
+   "job": "RSW_Junk_AncientChemtruck_02_side",
+   "verdict": "KEEP",
+   "notes": "Same spheres and hoses; nose somewhat more pointed"
+  },
+  {
+   "picture": "1b6bc6abde589b20758a1d7cf769bf1df0b9e15c0ffbaaa9b2981f6554f37081",
+   "job": "RSW_Junk_AncientChemtruck_03_side",
+   "verdict": "KEEP",
+   "notes": "Same twin tanks, torn tank on correct side"
+  },
+  {
+   "picture": "026b391ee56106abb426aff10b0b769843226194b0c43e43b21099474bb31157",
+   "job": "RSW_Junk_CargoSpeederWide_01_side",
+   "verdict": "KEEP",
+   "notes": "Same parts; slightly shorter and more orange"
+  },
+  {
+   "picture": "50cb069b6d39551162c3fffe36bd6bc9ccacb7c57aea570be88c4718530381d5",
+   "job": "RSW_Junk_CargoSpeederWide_02_side",
+   "verdict": "KEEP",
+   "notes": "Same cab, open frame and engine"
+  },
+  {
+   "picture": "78fa94f4d3dc7e3586cc4ea31d7629f6f80c63c466ea0926b6a7b20a5c240709",
+   "job": "RSW_Junk_CargoSpeederWide_03_side",
+   "verdict": "KEEP",
+   "notes": "Same camo, cockpit, engines and torn hull, properly redrawn"
+  },
+  {
+   "picture": "2cbb50258ef76a92c79e2828a4aef334295bbcf9509f0abdce5f1e42e98d66d6",
+   "job": "RSW_Junk_CargoSledWide_01_side",
+   "verdict": "KEEP",
+   "notes": "Same ribs, hitch, panels and rust; size matches"
+  },
+  {
+   "picture": "ee548496cf8497f83c4f3601104cd4d2dc2d3105cc21f3759e453475637672c0",
+   "job": "RSW_Junk_CargoSledWide_02_side",
+   "verdict": "KEEP",
+   "notes": "Same sled, properly redrawn: hitch, engines, rust, hull gap and size match."
+  }
+ ],
+ "installed": {
+  "AncientLargeContainer01_north.png": {
+   "job": "RSW_Junk_AncientLargeContainer_01",
+   "sha": "a8c76a33adca96640164ab06852aa9aca019eba0a996a39b5a0176052988c0c6"
+  },
+  "AncientLargeContainer02_north.png": {
+   "job": "RSW_Junk_AncientLargeContainer_02",
+   "sha": "35e00e6cb3cf0196c5054189e1e987bb0f5a0d624f9c80a48413d040ef7f6be2"
+  },
+  "AncientLargeContainer03_north.png": {
+   "job": "RSW_Junk_AncientLargeContainer_03",
+   "sha": "7b4856aa59a95c9e94ce69772ae551c82fc0bebfdc937acba4d342b1635005ac"
+  },
+  "AncientMediumContainer01_north.png": {
+   "job": "RSW_Junk_AncientMediumContainer_01",
+   "sha": "0fdf98d98dfbc24747eb352fe10104bff159a0fde83d42d8aa49380cd3715800"
+  },
+  "AncientMediumContainer02_north.png": {
+   "job": "RSW_Junk_AncientMediumContainer_02",
+   "sha": "326f90165ba827bd3a8bdbcbded02efb86a3fa71df86320ecb690b59d3c6d399"
+  },
+  "RSW_Junk_AncientSmallContainer_01.png": {
+   "job": "RSW_Junk_AncientSmallContainer_01",
+   "sha": "92fbe8b70b9ff95fa8890ceef20f6c350f4173d7d8c0051c65e2e836add320c5"
+  },
+  "RSW_Junk_AncientSmallContainer_02.png": {
+   "job": "RSW_Junk_AncientSmallContainer_02",
+   "sha": "88e006a5edd31ea5f84e713995ecad4a8597a49d5aafdb4af8d14a6875e75f3c"
+  },
+  "RSW_Junk_AncientSmallContainer_03.png": {
+   "job": "RSW_Junk_AncientSmallContainer_03",
+   "sha": "17402c5eede938416b9a0f5f01c518690f72e622c0fac8172c3349c5e2f486c6"
+  },
+  "AncientOpenContainer01_north.png": {
+   "job": "RSW_Junk_AncientOpenContainer_01",
+   "sha": "9df04093b64c85d2f5c35f571ae4035fe0089230ce09a8d318a8fd6c76779cb0"
+  },
+  "AncientOpenContainer02_north.png": {
+   "job": "RSW_Junk_AncientOpenContainer_02",
+   "sha": "2c4be5ca1045711bd8dcb96afb63414dcd4a583ce1652b337923513f364a59f6"
+  },
+  "AncientOpenContainer04_north.png": {
+   "job": "RSW_Junk_AncientOpenContainer_04",
+   "sha": "e80b30989352a6130b639690720ad840d63e720588a12a6fef0811949cd2878c"
+  },
+  "RSW_Junk_AncientChembarrel_01.png": {
+   "job": "RSW_Junk_AncientChembarrel_01",
+   "sha": "75cf43b94ffb260c44fae088d3feecada3f0730c6a25d0b8f0915b31d04ed17f"
+  },
+  "RSW_Junk_AncientChembarrel_02.png": {
+   "job": "RSW_Junk_AncientChembarrel_02",
+   "sha": "0f130a8eb74196fac68c68a49b49535c48e1396a506257abdf5c9339d79db19a"
+  },
+  "RSW_Junk_AncientChembarrel_03.png": {
+   "job": "RSW_Junk_AncientChembarrel_03",
+   "sha": "90267940689a7e5ebffc67733af7cf6f7a0572b4eebd98afa2ae35e7e2be42b4"
+  },
+  "RSW_Junk_AncientChembarrel_04.png": {
+   "job": "RSW_Junk_AncientChembarrel_04",
+   "sha": "3833dde8451d5537a20b3cc098951313e6178f83b1afc81f1f03802f4a233aa4"
+  },
+  "RSW_Junk_AncientBarrel_01.png": {
+   "job": "RSW_Junk_AncientBarrel_01",
+   "sha": "01872c2a34758b7b2ae1183b1951bdc4b903868131c2a2e135564e6f2137b897"
+  },
+  "RSW_Junk_AncientBarrel_02.png": {
+   "job": "RSW_Junk_AncientBarrel_02",
+   "sha": "d34111de327dbbfd3ff1a4c4143d5402ae9e237ebdcedc9a9431544b620ff1c4"
+  },
+  "RSW_Junk_AncientBarrel_03.png": {
+   "job": "RSW_Junk_AncientBarrel_03",
+   "sha": "ae154ae3b964f51b27831e8744595d375ae6498a784a85dff7e4acf2633b1c81"
+  },
+  "RSW_Junk_AncientChembarrelPallet_01.png": {
+   "job": "RSW_Junk_AncientChembarrelPallet_01",
+   "sha": "67f0d44889817229233797f6b77c3c7f5b5f37fe1f0167ef72dd1fc9fe14d67c"
+  },
+  "RSW_Junk_AncientChembarrelPallet_02.png": {
+   "job": "RSW_Junk_AncientChembarrelPallet_02",
+   "sha": "fe0e2e9522747bd84997bb357fb1e3c2c47dfb0e619a4f171c2f81d6cd1e1093"
+  },
+  "RSW_Junk_AncientChembarrelPallet_03.png": {
+   "job": "RSW_Junk_AncientChembarrelPallet_03",
+   "sha": "455d69480d0a09b8ca835beb441370b3f84d8ee27a204026f6910c15d54f1016"
+  },
+  "RSW_Junk_AncientChemfuelCanister_01.png": {
+   "job": "RSW_Junk_AncientChemfuelCanister_01",
+   "sha": "4c6e9e7d084cae8f189f8eb62d1eded4baa77a40c1a9124475b68a4069504d9f"
+  },
+  "RSW_Junk_AncientChemfuelCanister_02.png": {
+   "job": "RSW_Junk_AncientChemfuelCanister_02",
+   "sha": "7239412da96dd27a5249c6b66c843eb3c720d919ee12ba41d48e696591d943f2"
+  },
+  "RSW_Junk_AncientWoodenCrate_01.png": {
+   "job": "RSW_Junk_AncientWoodenCrate_01",
+   "sha": "2f2831485f5f5b2eeda4c0be35b5136250b7904cf16241b9015b5e09f53041c1"
+  },
+  "RSW_Junk_AncientWoodenCrate_02.png": {
+   "job": "RSW_Junk_AncientWoodenCrate_02",
+   "sha": "7785d1901192b7f8e27d253fb32ee7dcb0016a4b68a0c5d1fa59556bf5285b14"
+  },
+  "RSW_Junk_AncientWoodenCrate_03.png": {
+   "job": "RSW_Junk_AncientWoodenCrate_03",
+   "sha": "63d840f093bdb826cf7753b9a32ca8b6f302aedab34f54a8f03aa6f56fe28d03"
+  },
+  "RSW_Junk_AncientCratePallet_01.png": {
+   "job": "RSW_Junk_AncientCratePallet_01",
+   "sha": "426215c06340f4848530a3104d11fb8ebc084afa84e7c03bb3edf8ad26b8fcb7"
+  },
+  "RSW_Junk_AncientCratePallet_02.png": {
+   "job": "RSW_Junk_AncientCratePallet_02",
+   "sha": "4b64470e61b48c242b09d7b4c1e6edd15a2ee4c780d1b233c0f8bbca0b6eff05"
+  },
+  "RSW_Junk_AncientCardboardBox_01.png": {
+   "job": "RSW_Junk_AncientCardboardBox_01",
+   "sha": "9a431f01b0c28b078c87101862c337acb0f69d014e8860eeec5e5e6955fcc7fd"
+  },
+  "RSW_Junk_AncientCardboardBox_02.png": {
+   "job": "RSW_Junk_AncientCardboardBox_02",
+   "sha": "04b84eecec73c51d69e1db474cc6537b557cc5c245ed815f78f19fe43af4a706"
+  },
+  "RSW_Junk_AncientMilitaryCrate_01.png": {
+   "job": "RSW_Junk_AncientMilitaryCrate_01",
+   "sha": "dfb096f4bda667df49c75ca50f09733c2c92f0ed7bc6dbede5d9dd9ad5090344"
+  },
+  "RSW_Junk_AncientMilitaryCrate_02.png": {
+   "job": "RSW_Junk_AncientMilitaryCrate_02",
+   "sha": "36f1213744c8e2cea739360a4d22bcc0f9bd4b900b2061279c5c78607b11e810"
+  },
+  "RSW_Junk_AncientMilitaryCrate_03.png": {
+   "job": "RSW_Junk_AncientMilitaryCrate_03",
+   "sha": "96439f4ea844b689cb1a298d14e0606ac2ff2ac6f0f4431b7cbda94225d80e88"
+  },
+  "RSW_Junk_AncientMilitaryGeneratorSmall_01.png": {
+   "job": "RSW_Junk_AncientMilitaryGeneratorSmall_01",
+   "sha": "a3970e9227f0b5c6ab9e933d883dca73b0b6974e084e675c3735bdefce3687d8"
+  },
+  "RSW_Junk_AncientMilitaryGeneratorSmall_02.png": {
+   "job": "RSW_Junk_AncientMilitaryGeneratorSmall_02",
+   "sha": "849efcfc48dca6e05360f76cd86fcccc4a9aa7acbe12516afd5f672e3c1acad2"
+  },
+  "RSW_Junk_AncientAmmoStack_01.png": {
+   "job": "RSW_Junk_AncientAmmoStack_01",
+   "sha": "9e72b816938327907053958024c7d6315f5d9406bbc04a473c1c69b5e32d60b5"
+  },
+  "RSW_Junk_AncientAmmoStack_02.png": {
+   "job": "RSW_Junk_AncientAmmoStack_02",
+   "sha": "7c35655f1c7b0c098c3fd87ffad7c5ff1acbae9d6f9d22470935280088147056"
+  },
+  "RSW_Junk_AncientRazorWire_01.png": {
+   "job": "RSW_Junk_AncientRazorWire_01",
+   "sha": "7ca0a9af1e714853c276ca3f9b6097b23692622d630cb78d6758a10a4de26818"
+  },
+  "RSW_Junk_AncientRazorWire_03.png": {
+   "job": "RSW_Junk_AncientRazorWire_03",
+   "sha": "a55aae9c11abf68be3db5993455b2000af9a3784f9cf352255f5fd329ec80d8f"
+  },
+  "RSW_Junk_AncientRazorWire_04.png": {
+   "job": "RSW_Junk_AncientRazorWire_04",
+   "sha": "a4b416e26cf6459e91b428a9388f7f2435b8aeb468d98142076fafaf5c6ca40a"
+  },
+  "RSW_Junk_AncientRazorWire_05.png": {
+   "job": "RSW_Junk_AncientRazorWire_05",
+   "sha": "dc23670128dc17ff55989a7608a2b036549bae67803405a99d36f5f3ff411341"
+  },
+  "RSW_Junk_AncientHydrant_01.png": {
+   "job": "RSW_Junk_AncientHydrant_01",
+   "sha": "65158f2e98552b31da63578845a20acb6ebf1072a1381d5f95c4b161d926c707"
+  },
+  "RSW_Junk_AncientHydrant_02.png": {
+   "job": "RSW_Junk_AncientHydrant_02",
+   "sha": "363b8b41aba46537da913bc0b5d9d32ecd0cae0afe9fb0519f0f02379153bde3"
+  },
+  "RSW_Junk_AncientLamp_01.png": {
+   "job": "RSW_Junk_AncientLamp_01",
+   "sha": "7f22a6dd0be08fffcf7a29949aff238705b2ae1d7123e9e8bf78a0168e6ff459"
+  },
+  "RSW_Junk_AncientLamp_02.png": {
+   "job": "RSW_Junk_AncientLamp_02",
+   "sha": "fb6c0f1d464e534e51a5eccb60af0b65baaf030088f6febc0af86455c4f700f0"
+  },
+  "RSW_Junk_AncientLamppost_01.png": {
+   "job": "RSW_Junk_AncientLamppost_01",
+   "sha": "ca2c293cfe2df177bdd63f19a49087d3cee879c572f48bc78232110a5c7c39e1"
+  },
+  "RSW_Junk_AncientLamppost_02.png": {
+   "job": "RSW_Junk_AncientLamppost_02",
+   "sha": "c7e57da61531bf23cae6d940e7f172a637ea792afb38e3fdb9f17e19d43a215f"
+  },
+  "RSW_Junk_AncientATM_01.png": {
+   "job": "RSW_Junk_AncientATM_01",
+   "sha": "cb48109280e934715b260e089316acee6127936b505833c7d73e849caceadcef"
+  },
+  "RSW_Junk_AncientATM_02.png": {
+   "job": "RSW_Junk_AncientATM_02",
+   "sha": "f6dc56ced2441f320224d5031be0f99b0ca166a308b446586c1e21b05ebd0b7c"
+  },
+  "RSW_Junk_AncientAirConditioner_01.png": {
+   "job": "RSW_Junk_AncientAirConditioner_01",
+   "sha": "421cf321bfc8eb4490de264b7ec956961ddb2a67aacf4f8fe05f9d8dec9cfdc9"
+  },
+  "RSW_Junk_AncientAirConditioner_02.png": {
+   "job": "RSW_Junk_AncientAirConditioner_02",
+   "sha": "8ee715fa26fc7fbca1c382d3807cb6928e2eb72a443ad87b6985e1fb2706976f"
+  },
+  "RSW_Junk_AncientVendingMachine_01.png": {
+   "job": "RSW_Junk_AncientVendingMachine_01",
+   "sha": "88e5992fc9e006f99c90f052ca5e2f375d6142c56fb4eef56d755d3cf0523fec"
+  },
+  "RSW_Junk_AncientVendingMachine_02.png": {
+   "job": "RSW_Junk_AncientVendingMachine_02",
+   "sha": "b673951fdafd0285a537be492a9856cbf9392feb329d217e73f857270923fbee"
+  },
+  "RSW_Junk_AncientPostbox_01.png": {
+   "job": "RSW_Junk_AncientPostbox_01",
+   "sha": "7bf3c24051a0674ed9af4aedd46457fe686bd878fc718956e53d31bb3dc4de6d"
+  },
+  "RSW_Junk_AncientPostbox_02.png": {
+   "job": "RSW_Junk_AncientPostbox_02",
+   "sha": "62c61946606d4f8d480c99be48ba627d10def5c584f71ccfded07c882ba7ed36"
+  },
+  "RSW_Junk_AncientShoppingCart_01.png": {
+   "job": "RSW_Junk_AncientShoppingCart_01",
+   "sha": "4076767c1ddb2b30187d064658b39ab3b2e47af73c9bdac17a917f104b177a3d"
+  },
+  "RSW_Junk_AncientShoppingCart_02.png": {
+   "job": "RSW_Junk_AncientShoppingCart_02",
+   "sha": "d1493fbf6580d0a7c25ae320e0a2620e76967d0e5ebf05c6520d35f2c9443d25"
+  },
+  "RSW_Junk_AncientShoppingCart_03.png": {
+   "job": "RSW_Junk_AncientShoppingCart_03",
+   "sha": "cade52ebcc3de89021c6a6904b3d302379f3512cc17cf51eeafb91374a6c1593"
+  },
+  "RSW_Junk_AncientTV_01.png": {
+   "job": "RSW_Junk_AncientTV_01",
+   "sha": "bc058f1186bc949207c666f441471ff2c5e26b70b3d7c50f685f79fd95ebbb45"
+  },
+  "RSW_Junk_AncientTV_02.png": {
+   "job": "RSW_Junk_AncientTV_02",
+   "sha": "80724860412c7e34cea497c189668ffae686b4535ff1a52ca4884ef246c44497"
+  },
+  "RSW_Junk_AncientArmchair_01.png": {
+   "job": "RSW_Junk_AncientArmchair_01",
+   "sha": "e21a613efd35e2b26194be0c2c96347543ceca2135118fbc4eba5ac1da6fd635"
+  },
+  "RSW_Junk_AncientArmchair_02.png": {
+   "job": "RSW_Junk_AncientArmchair_02",
+   "sha": "680b185bcd2d879860bfa1629b29b2102fbf4a01a6996df3f98a0de73e84e327"
+  },
+  "RSW_Junk_AncientFilingCabinet_01.png": {
+   "job": "RSW_Junk_AncientFilingCabinet_01",
+   "sha": "9657bc8dc68ce7fb867da86a9633f325d1c299fe78c17f102199b2560c64b71d"
+  },
+  "RSW_Junk_AncientFilingCabinet_02.png": {
+   "job": "RSW_Junk_AncientFilingCabinet_02",
+   "sha": "de3ad560d28d1c28c3e7f00837a583175abdcac714e41e3bb2cdb2f668baeb7f"
+  },
+  "RSW_Junk_AncientKitchenSink_01.png": {
+   "job": "RSW_Junk_AncientKitchenSink_01",
+   "sha": "458c897d4d01bf3335beac82f128ecb4877fd9e48fce39840aec86ce10bc60bc"
+  },
+  "RSW_Junk_AncientKitchenSink_02.png": {
+   "job": "RSW_Junk_AncientKitchenSink_02",
+   "sha": "3fc4218d706ffdcfc3a577437626987f5e67bcf11518ce0fc2d07871289dba20"
+  },
+  "RSW_Junk_AncientMicrowave_01.png": {
+   "job": "RSW_Junk_AncientMicrowave_01",
+   "sha": "c5171c46ea530e5026df81261e94c942812036901552c0d9ebc6aa9a71746002"
+  },
+  "RSW_Junk_AncientOven_01.png": {
+   "job": "RSW_Junk_AncientOven_01",
+   "sha": "8ec354b57593272d0a3b497ff7c976bc11269f4fd71d812f88b1e3d32c335c02"
+  },
+  "RSW_Junk_AncientRefrigerator_01.png": {
+   "job": "RSW_Junk_AncientRefrigerator_01",
+   "sha": "f345373d9bcce8842a1ccaf035348f9d556d204a203a8368e2c3aac8b2b5ec7f"
+  },
+  "RSW_Junk_AncientRefrigerator_02.png": {
+   "job": "RSW_Junk_AncientRefrigerator_02",
+   "sha": "36a7459a2d568d26ca1f2f86aa5a78eeea8199c63468d6ba65bb5f3de2179061"
+  },
+  "RSW_Junk_AncientStove_01.png": {
+   "job": "RSW_Junk_AncientStove_01",
+   "sha": "2601107ca89ad7402c48a40f367abb594513c171558f7f275e00e0d4c8375865"
+  },
+  "RSW_Junk_AncientStove_02.png": {
+   "job": "RSW_Junk_AncientStove_02",
+   "sha": "304f632a8c787830d58f3ee10e11cc24d0a36c55151dcba0277fe2968fdcfaeb"
+  },
+  "AncientTableStoveElectric01_north.png": {
+   "job": "RSW_Junk_AncientTableStoveElectric_01",
+   "sha": "2274d574cdad23e850d1e67e860b63139d72f681b131bc5abba8d2cdab7f705c"
+  },
+  "AncientTableStoveElectric02_north.png": {
+   "job": "RSW_Junk_AncientTableStoveElectric_02",
+   "sha": "fc224524726e0b36538fd1c3d861c17c78a32a83cd2298dbe84638c5e4c71148"
+  },
+  "RSW_Junk_AncientToilet_01.png": {
+   "job": "RSW_Junk_AncientToilet_01",
+   "sha": "dcc8a3c1c43fda8198b9044d21dd299347f6b9c79a2f11440237f14a1211e3d7"
+  },
+  "RSW_Junk_AncientToilet_02.png": {
+   "job": "RSW_Junk_AncientToilet_02",
+   "sha": "aa274a4a073ea731954b543322a46c60546a193b77db089b8b14041435c6dfdc"
+  },
+  "RSW_Junk_AncientShower_01.png": {
+   "job": "RSW_Junk_AncientShower_01",
+   "sha": "41377d4ce84bbd43f9e8e4c8b910913d69e8e765bcd09f42abe1c9a970646dcb"
+  },
+  "AncientBathtub01_north.png": {
+   "job": "RSW_Junk_AncientBathtub_01",
+   "sha": "1943bc8bf4c36a0385d19c6d466feff007753ad143d0fe4034be114029bb08e8"
+  },
+  "RSW_Junk_AncientWashingMachine_01.png": {
+   "job": "RSW_Junk_AncientWashingMachine_01",
+   "sha": "5be08d3aa5907c601db53e43ac537e649fd69a070935ccdbb107cf3c039baf43"
+  },
+  "RSW_Junk_AncientWashingMachine_02.png": {
+   "job": "RSW_Junk_AncientWashingMachine_02",
+   "sha": "11c18525023f2606d7a37158806673598ed7bc786b5054003988d8e176264fae"
+  },
+  "AncientWindTurbineBody01_north.png": {
+   "job": "RSW_Junk_AncientWindTurbineBody_01",
+   "sha": "28cd2506ae2f53807040ad1b9295744af04a65c596502a1fa7de54d919506c71"
+  },
+  "AncientWindTurbineBody02_north.png": {
+   "job": "RSW_Junk_AncientWindTurbineBody_02",
+   "sha": "654863f90677260041edcb627093a56e1adaa25c2bdaa2fe6d6b11785d185f53"
+  },
+  "AncientTableTailorElectric01_north.png": {
+   "job": "RSW_Junk_AncientTableTailorElectric_01",
+   "sha": "a91daa3f3b6155b4693ec012e2537327cead6bea34f36bdb81232c03cdeb0a64"
+  },
+  "AncientTableTailorHand01_north.png": {
+   "job": "RSW_Junk_AncientTableTailorHand_01",
+   "sha": "74be8b950eed6445a4a70400792c5e8c73833ed03d7bb89a63728f2d4a17f510"
+  },
+  "AncientForklift02_north.png": {
+   "job": "RSW_Junk_AncientForklift_02",
+   "sha": "177bec93aecbb33de2c95820ec174a73582f31a890c99d0aa1051329e8053dfe"
+  },
+  "AncientForklift03_north.png": {
+   "job": "RSW_Junk_AncientForklift_03",
+   "sha": "dfcabb3732761b0bd9d6207e3ff5b366b8959d7786f0e32f58111bdecf224405"
+  },
+  "AncientChemtruck01_north.png": {
+   "job": "RSW_Junk_AncientChemtruck_01",
+   "sha": "25ab09f5d30123ada2d09ccebbd7e7657ec1b6003b9231745649fb1787631ba2"
+  },
+  "AncientChemtruck02_north.png": {
+   "job": "RSW_Junk_AncientChemtruck_02",
+   "sha": "ce360bd885a4bdf5fda6620a1c2ba2fb0731725f3d8c4fedd6f2b91ad11f8d7b"
+  },
+  "AncientChemtruck03_north.png": {
+   "job": "RSW_Junk_AncientChemtruck_03",
+   "sha": "b1ade458a045c0c53393bb6c5f57c2dbc12e486dc0e78e6c3ddcc1199e5ac1a3"
+  },
+  "CargoSpeederWide01_north.png": {
+   "job": "RSW_Junk_CargoSpeederWide_01",
+   "sha": "8d2f1a038d45d990c2bc8bec3b84fb12829e7ea86cecbef5f38d9f7905aecfa9"
+  },
+  "CargoSpeederLong01_west.png": {
+   "job": "RSW_Junk_CargoSpeederWide_01",
+   "sha": "8d2f1a038d45d990c2bc8bec3b84fb12829e7ea86cecbef5f38d9f7905aecfa9"
+  },
+  "CargoSpeederWide02_north.png": {
+   "job": "RSW_Junk_CargoSpeederWide_02",
+   "sha": "0b8c70b09a741ca5444796fe62b3645f369c73412f1f4908c621000617589592"
+  },
+  "CargoSpeederLong02_west.png": {
+   "job": "RSW_Junk_CargoSpeederWide_02",
+   "sha": "0b8c70b09a741ca5444796fe62b3645f369c73412f1f4908c621000617589592"
+  },
+  "CargoSpeederWide03_north.png": {
+   "job": "RSW_Junk_CargoSpeederWide_03",
+   "sha": "bb07d119fe449de4d0fba47c567047a7c76baa47ad61802e22fdf6c807369d9b"
+  },
+  "CargoSpeederLong03_west.png": {
+   "job": "RSW_Junk_CargoSpeederWide_03",
+   "sha": "bb07d119fe449de4d0fba47c567047a7c76baa47ad61802e22fdf6c807369d9b"
+  },
+  "CargoSledWide01_north.png": {
+   "job": "RSW_Junk_CargoSledWide_01",
+   "sha": "0a895602b8decbbc864866ed196a75b08b2a809b4ef194303a2ff01d3bbdb611"
+  },
+  "CargoSledWide02_north.png": {
+   "job": "RSW_Junk_CargoSledWide_02",
+   "sha": "df2377c485671d37d03cc6af6b7a01843de0be4a07f04f66194df01f64a3d25e"
+  },
+  "RSW_Junk_HeavyHaulerWide_01.png": {
+   "job": "RSW_Junk_HeavyHaulerWide_01",
+   "sha": "686cbc993feeb470074eed93fd7b77530360635cbd9b883a8319627acc5922d9"
+  },
+  "RSW_Junk_HeavyHaulerWide_02.png": {
+   "job": "RSW_Junk_HeavyHaulerWide_02",
+   "sha": "2afb7412a47803137b3035e137a951283978ffdd81565d364aba7e4bfc7ed640"
+  },
+  "RSW_Junk_HeavyHaulerWide_03.png": {
+   "job": "RSW_Junk_HeavyHaulerWide_03",
+   "sha": "0b289c2872b6a366c9adce4f26e4f7b0ba28fa3c4a5aaffbb35ebb6f793d707d"
+  },
+  "RSW_Junk_HeavyCraneWide_01.png": {
+   "job": "RSW_Junk_HeavyCraneWide_01",
+   "sha": "f06bc35d473a17194e3916b489c814612df9896aaa52b94c8e44c7ca29d5f410"
+  },
+  "RSW_Junk_HeavyCraneWide_02.png": {
+   "job": "RSW_Junk_HeavyCraneWide_02",
+   "sha": "8edd6706a8956da904c7e4c741fa2a89730d2753b542f5dee18fc24fa18e6960"
+  },
+  "RSW_Junk_HeavyDiggerWide_01.png": {
+   "job": "RSW_Junk_HeavyDiggerWide_01",
+   "sha": "5ad48c12601d538eb90003cd679ecdd8a454a6791e648fd2570ce98e370b37e5"
+  },
+  "RSW_Junk_HeavyDiggerWide_02.png": {
+   "job": "RSW_Junk_HeavyDiggerWide_02",
+   "sha": "a0c482083d7164e633f55f178a813dc39d1db94aaff354a81e5259090182f705"
+  },
+  "RSW_Junk_StreetSignTall_02.png": {
+   "job": "RSW_Junk_StreetSignTall_02",
+   "sha": "1dcbdacc6f30761803ec958563a9ad51deab0c7549e373ce0bc1c2df9d7f52bc"
+  },
+  "RSW_Junk_StreetSignTall_03.png": {
+   "job": "RSW_Junk_StreetSignTall_03",
+   "sha": "7fe7434de30a99d27b4a5811cb91248095beaea23fda52d69eb4fa7928132b1a"
+  },
+  "RSW_Junk_StreetSignWide_01.png": {
+   "job": "RSW_Junk_StreetSignWide_01",
+   "sha": "1a1b9828e6eabbec858181e12865ce8aeb31acb19f130d6b3b68dd35ab9c7a6d"
+  },
+  "RSW_Junk_StreetSignWide_03.png": {
+   "job": "RSW_Junk_StreetSignWide_03",
+   "sha": "d65097215ae0da49802e3c1b78f4a29d0d57fb9b734377c9c45a5b1b7056523b"
+  },
+  "RSW_Junk_TarDerrick_01.png": {
+   "job": "RSW_Junk_TarDerrick_01",
+   "sha": "e2e21b182ebc66ed420aebb1bcab4c6db453610edfc838ee7aef9bed3cf4637f"
+  },
+  "RSW_Junk_TarDerrick_02.png": {
+   "job": "RSW_Junk_TarDerrick_02",
+   "sha": "5326b10a54d5cfd2bfda65655e492a875c5087de55babc057c7cc24367d118bb"
+  },
+  "RSW_Junk_WarningSign_02.png": {
+   "job": "RSW_Junk_WarningSign_02",
+   "sha": "89c0178fe0926dfb5edbc8c2f085c04f499406f13e24a93752655498ddeaa1e4"
+  },
+  "RSW_Junk_WallValveBox_02.png": {
+   "job": "RSW_Junk_WallValveBox_02",
+   "sha": "58014b587e3a885a94450f55ef458174df372aec5df4378847282e391ea39ab5"
+  },
+  "RSW_Junk_VisitorShuttleF_01.png": {
+   "job": "RSW_Junk_VisitorShuttleF_01",
+   "sha": "84cfcc1ecd8d1ac059c4ff21b2b82b4fff71e0095d712695c68fb7efcabad555"
+  },
+  "RSW_Junk_VisitorShuttleH_01.png": {
+   "job": "RSW_Junk_VisitorShuttleH_01",
+   "sha": "202c20fd37fe755a0cf07faa92bbc68fc5cb66c070383f4558ba8e0a5edfbbe7"
+  },
+  "RSW_Junk_VisitorShuttleI_01.png": {
+   "job": "RSW_Junk_VisitorShuttleI_01",
+   "sha": "352758e442e8ea56e4660252670ddb8bbccdd3e6f82f8b431bd6a657361a60b2"
+  },
+  "RSW_Junk_VisitorShuttleJ_01.png": {
+   "job": "RSW_Junk_VisitorShuttleJ_01",
+   "sha": "c4d30416af3e0ac7a459f759dbe29c5d3821c1d46b36ac5a4bdc65a84dc7131c"
+  },
+  "AncientLargeContainer01_east.png": {
+   "job": "RSW_Junk_AncientLargeContainer_01_side",
+   "sha": "100c42abde6d234741d26c9437a9c60af3c8507d533f364096b51f8246d9844d"
+  },
+  "AncientLargeContainer02_east.png": {
+   "job": "RSW_Junk_AncientLargeContainer_02_side",
+   "sha": "e6d6771790f6e2a5ae87aef2fa62d5b7130177abf5b6618d61f79d7be737d4d6"
+  },
+  "AncientLargeContainer03_east.png": {
+   "job": "RSW_Junk_AncientLargeContainer_03_side",
+   "sha": "962d941ab2944e632e52da08ccf4ef83f9456140f9debb9c81e6e8e1e7bcc3c2"
+  },
+  "AncientMediumContainer01_east.png": {
+   "job": "RSW_Junk_AncientMediumContainer_01_side",
+   "sha": "819fa5d51b2dfaa3973d27868372631b1af04326dc50f4ed2225fbb5b846dd6a"
+  },
+  "AncientMediumContainer02_east.png": {
+   "job": "RSW_Junk_AncientMediumContainer_02_side",
+   "sha": "344f755684d258087ca82ca08731dc6d6283468a32bb4de44f17b42a8d9a7f69"
+  },
+  "AncientOpenContainer01_east.png": {
+   "job": "RSW_Junk_AncientOpenContainer_01_side",
+   "sha": "06c5fc399adb63b25a9407e011495b68247fd64d73de78b149d84a5512452115"
+  },
+  "AncientOpenContainer02_east.png": {
+   "job": "RSW_Junk_AncientOpenContainer_02_side",
+   "sha": "741458d473ab1c33a5f2b122002937920ee88c7135ee7e1e49b7e2ef628969e6"
+  },
+  "AncientOpenContainer04_east.png": {
+   "job": "RSW_Junk_AncientOpenContainer_04_side",
+   "sha": "eb8c67c1e7b734d89e73b0a5124b71b045e1ae780d8c26158a29eaf1f881d912"
+  },
+  "AncientTableStoveElectric01_east.png": {
+   "job": "RSW_Junk_AncientTableStoveElectric_01_side",
+   "sha": "f6fc1f0e3084310202eb11bcc67103c975a0e6403018393f89d51994d3d706dc"
+  },
+  "AncientTableStoveElectric02_east.png": {
+   "job": "RSW_Junk_AncientTableStoveElectric_02_side",
+   "sha": "d542c745852f874797f87d35f80921491cf895bc50c909142be31a10de38c946"
+  },
+  "AncientBathtub01_east.png": {
+   "job": "RSW_Junk_AncientBathtub_01_side",
+   "sha": "1c796ccfd3cd0b19ebabdf86730772b3d60501c8216f0ba97e3cd8befd543cc6"
+  },
+  "AncientWindTurbineBody01_east.png": {
+   "job": "RSW_Junk_AncientWindTurbineBody_01_side",
+   "sha": "045d56b686f664c2ff5bf0bb0f0e5ceff1da6fee5e705502f2b930084c6b18bf"
+  },
+  "AncientWindTurbineBody02_east.png": {
+   "job": "RSW_Junk_AncientWindTurbineBody_02_side",
+   "sha": "6c4777a6875e8c9667a636f735228d7d669babfbd961ffcd8d5eaf55db819acb"
+  },
+  "AncientTableTailorElectric01_east.png": {
+   "job": "RSW_Junk_AncientTableTailorElectric_01_side",
+   "sha": "2bed6fdef897deb8373a7afd1002a1d1c12e40cf4de8e654f59e1e1ea3163d89"
+  },
+  "AncientTableTailorHand01_east.png": {
+   "job": "RSW_Junk_AncientTableTailorHand_01_side",
+   "sha": "30459dc216dabd4e214cdf0595f358c7076d0a99a06e5f80757d7f9c3ed99231"
+  },
+  "AncientForklift02_east.png": {
+   "job": "RSW_Junk_AncientForklift_02_side",
+   "sha": "51068a5151fc2564db05812ac3713c1d8c288cf908efc5f2c99e2f7506c116b4"
+  },
+  "AncientForklift03_east.png": {
+   "job": "RSW_Junk_AncientForklift_03_side",
+   "sha": "5764aad6c43d56c0e532eb732761d750c9aaa7f41623dd275784b54152243a4e"
+  },
+  "AncientChemtruck01_east.png": {
+   "job": "RSW_Junk_AncientChemtruck_01_side",
+   "sha": "29a9b78a8c036c0a6c7e2caa2270e5f920c827aad05fb68f74806127524060a5"
+  },
+  "AncientChemtruck02_east.png": {
+   "job": "RSW_Junk_AncientChemtruck_02_side",
+   "sha": "67dcbc9e303a4c0cb6dc6273d71a19f5dab8e6f0627745a1dd1982c5d9824ffc"
+  },
+  "AncientChemtruck03_east.png": {
+   "job": "RSW_Junk_AncientChemtruck_03_side",
+   "sha": "1b6bc6abde589b20758a1d7cf769bf1df0b9e15c0ffbaaa9b2981f6554f37081"
+  },
+  "CargoSpeederWide01_east.png": {
+   "job": "RSW_Junk_CargoSpeederWide_01_side",
+   "sha": "026b391ee56106abb426aff10b0b769843226194b0c43e43b21099474bb31157"
+  },
+  "CargoSpeederLong01_north.png": {
+   "job": "RSW_Junk_CargoSpeederWide_01_side",
+   "sha": "026b391ee56106abb426aff10b0b769843226194b0c43e43b21099474bb31157"
+  },
+  "CargoSpeederWide02_east.png": {
+   "job": "RSW_Junk_CargoSpeederWide_02_side",
+   "sha": "50cb069b6d39551162c3fffe36bd6bc9ccacb7c57aea570be88c4718530381d5"
+  },
+  "CargoSpeederLong02_north.png": {
+   "job": "RSW_Junk_CargoSpeederWide_02_side",
+   "sha": "50cb069b6d39551162c3fffe36bd6bc9ccacb7c57aea570be88c4718530381d5"
+  },
+  "CargoSpeederWide03_east.png": {
+   "job": "RSW_Junk_CargoSpeederWide_03_side",
+   "sha": "78fa94f4d3dc7e3586cc4ea31d7629f6f80c63c466ea0926b6a7b20a5c240709"
+  },
+  "CargoSpeederLong03_north.png": {
+   "job": "RSW_Junk_CargoSpeederWide_03_side",
+   "sha": "78fa94f4d3dc7e3586cc4ea31d7629f6f80c63c466ea0926b6a7b20a5c240709"
+  },
+  "CargoSledWide01_east.png": {
+   "job": "RSW_Junk_CargoSledWide_01_side",
+   "sha": "2cbb50258ef76a92c79e2828a4aef334295bbcf9509f0abdce5f1e42e98d66d6"
+  },
+  "CargoSledWide02_east.png": {
+   "job": "RSW_Junk_CargoSledWide_02_side",
+   "sha": "ee548496cf8497f83c4f3601104cd4d2dc2d3105cc21f3759e453475637672c0"
+  }
+ }
+}

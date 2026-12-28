@@ -9,18 +9,27 @@ It also writes Patches/AncientJunk_RosterText.xml from the roster's `text` rows:
 every kept def that keeps its vanilla picture, inside the `junkReskin` setting (the same switch as the art reskin:
 "Star Wars junk ... carry matching names and descriptions").
 
-    python3 gen_junk_roster_cut.py           write both patches
+It also writes Patches/AncientJunk_RosterReskin.xml from the roster's `reskins` rows (the objects that read as Earth):
+picture folder, size, label and description, in place, in the same `junkReskin` setting. A row whose picture folder holds
+no picture of ours yet is left out and named, so no def ever points at a picture that does not exist.
+
+    python3 gen_junk_roster_cut.py           write the patches
     python3 gen_junk_roster_cut.py --check   exit 1 if a committed patch differs from what the roster makes
 """
 import json
 import os
+import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ROSTER = os.path.join(REPO, "design", "Jawa", "worldbuilding", "junk", "junk_roster.json")
 OUT = os.path.join(HERE, "Patches", "AncientJunk_RosterCut.xml")
 OUT_TEXT = os.path.join(HERE, "Patches", "AncientJunk_RosterText.xml")
+OUT_RESKIN = os.path.join(HERE, "Patches", "AncientJunk_RosterReskin.xml")
+FIRST_RESKIN = os.path.join(HERE, "Patches", "AncientJunk_StarWarsReskin.xml")
+RUINS = "Things/Building/Ruins/"
 GATE = "RimMandrake.StarWars.Patches.RSW_PatchOperationStarWarsPatchesSetting"
 
 HEAD = """<?xml version="1.0" encoding="utf-8"?>
@@ -131,10 +140,101 @@ def build_text(roster):
     return TEXT_HEAD + "".join(body) + TAIL
 
 
+RESKIN_HEAD = """<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AncientJunk_RosterReskin.xml        RIMMANDRAKE_REPLACE_ALL_EARTH_JUNK_WITH_STAR_WARS_WRECKS        GENERATED, do not edit.
+  Source: the `reskins` rows of design/Jawa/worldbuilding/junk/junk_roster.json via gen_junk_roster_cut.py.
+
+  Every placed object that reads as twentieth- or twenty-first-century Earth gets a picture of ours, a label and a
+  description, in place: its size in cells, its loot and its behaviour stay. Each graphicData is replaced whole
+  (Inherit="False"), so the old picture's shadow box, wire joining and draw size go with it. Objects of other authors'
+  mods sit in a Conditional, so a list without that mod loads clean.
+  Second part: the first reskin (AncientJunk_StarWarsReskin.xml) changed the pictures and kept the shadow boxes of the
+  cars and tanks, which drew a dark rectangle behind each wreck. They are removed here.
+  Inside the Mod Settings gate "Star Wars junk" (junkReskin, default on), the same switch as the first reskin.
+-->
+<Patch>
+  <Operation Class="%s">
+    <setting>junkReskin</setting>
+    <match Class="PatchOperationSequence">
+      <operations>
+""" % GATE
+
+
+def pictures():
+    """{folder under Ruins/: picture count} of the pictures that this mod holds, committed or new. git answers, so a slim
+    clone without the media on disk reads the same."""
+    r = subprocess.run(["git", "-C", HERE, "ls-files", "--cached", "--others", "--exclude-standard",
+                        "Textures/" + RUINS + "RSW_Junk"], capture_output=True, text=True, check=True)
+    out = {}
+    for p in r.stdout.splitlines():
+        if p.endswith(".png"):
+            k = os.path.dirname(p).split("/Ruins/", 1)[1]
+            out[k] = out.get(k, 0) + 1
+    return out
+
+
+def waiting(roster, have):
+    """The reskin rows whose picture folder is still empty."""
+    return sorted(d for d, r in roster.get("reskins", {}).items() if "art" in r and not have.get(r["art"]))
+
+
+def reskin_op(d, r, field_ops):
+    base = '/Defs/ThingDef[defName="%s"]' % d
+    tex = r.get("base_game_art") or RUINS + r["art"]
+    cls = "Graphic_Single" if "base_game_art" in r else "Graphic_Random"
+    link = "<linkType>Basic</linkType><linkFlags><li>Fences</li></linkFlags>" if "base_game_art" in r else ""
+    # a square object keeps its picture upright however it stands; a long one has a picture of its own for each way
+    up = "" if r["draw"][0] != r["draw"][1] or "base_game_art" in r else "<drawRotated>false</drawRotated>"
+    graphic = ('<graphicData Inherit="False"><texPath>%s</texPath><graphicClass>%s</graphicClass><drawSize>(%s,%s)</drawSize>'
+               '%s%s</graphicData>') % (tex, cls, r["draw"][0], r["draw"][1], up, link)
+    return ("        <!-- %s: %s -->\n"
+            "        <li Class=\"PatchOperationConditional\">\n"
+            "          <xpath>%s</xpath>\n"
+            "          <match Class=\"PatchOperationSequence\">\n"
+            "            <operations>\n"
+            "              <li Class=\"PatchOperationConditional\">\n"
+            "                <xpath>%s/graphicData</xpath>\n"
+            "                <match Class=\"PatchOperationRemove\"><xpath>%s/graphicData</xpath></match>\n"
+            "              </li>\n"
+            "              <li Class=\"PatchOperationAdd\">\n"
+            "                <xpath>%s</xpath>\n"
+            "                <value>%s</value>\n"
+            "              </li>\n"
+            "%s"
+            "            </operations>\n"
+            "          </match>\n"
+            "        </li>\n") % (d, r["why"], base, base, base, base, graphic, field_ops)
+
+
+def build_reskin(roster, have):
+    body, skip = [], set(waiting(roster, have))
+    for d, r in sorted(roster.get("reskins", {}).items()):
+        if d in skip:
+            continue
+        words = "".join(field_op(d, k, r[k]) for k in ("label", "description") if r.get(k))
+        body.append(reskin_op(d, r, words))
+        for extra in r.get("also", []):                 # the same picture in flight: a ship that lands and leaves
+            body.append(reskin_op(extra, r, ""))
+    shadows = []
+    for li in ET.parse(FIRST_RESKIN).getroot().iter("li"):
+        v = li.findtext("value/texPath")
+        if v:
+            shadows.append(li.findtext("xpath").strip().replace("/texPath", "/shadowData"))
+    body.append("        <!-- the shadow boxes of the pictures that the first reskin replaced -->\n")
+    for xp in sorted(set(shadows)):
+        body.append("        <li Class=\"PatchOperationConditional\">\n          <xpath>%s</xpath>\n"
+                    "          <match Class=\"PatchOperationRemove\"><xpath>%s</xpath></match>\n        </li>\n" % (xp, xp))
+    return RESKIN_HEAD + "".join(body) + TAIL
+
+
 def main():
     roster = json.load(open(ROSTER, encoding="utf-8"))
     text = build(roster)
-    pairs = [(OUT, text), (OUT_TEXT, build_text(roster))]
+    have = pictures()
+    pairs = [(OUT, text), (OUT_TEXT, build_text(roster)), (OUT_RESKIN, build_reskin(roster, have))]
+    for d in waiting(roster, have):
+        print("WAITING FOR ART %s: no picture in Textures/%s%s" % (d, RUINS, roster["reskins"][d]["art"]))
     if "--check" in sys.argv:
         bad = 0
         for path, want in pairs:
@@ -151,6 +251,8 @@ def main():
     print("WROTE %s (%d cut defs, %d cut prefabs) and %s (%d re-texted defs)" % (
         os.path.relpath(OUT, REPO), len(roster["cut"]), len(roster.get("cut_prefabs", [])),
         os.path.relpath(OUT_TEXT, REPO), len(roster.get("text", {}))))
+    print("WROTE %s (%d of %d reskin rows have their picture)" % (os.path.relpath(OUT_RESKIN, REPO),
+          len(roster["reskins"]) - len(waiting(roster, have)), len(roster["reskins"])))
     return 0
 
 

@@ -174,7 +174,7 @@
       "was": "freight: shipping containers, crates of every make, fuel barrels and pallets",
       "yields": "nothing; emptied long ago",
       "risks": "nothing",
-      "skin": "vanilla",
+      "skin": "ours for AncientMilitaryCrate, AncientBarrel, AncientLargeContainer, AncientSmallContainer, AncientMediumContainer, AncientOpenContainer, AncientCratePallet, AncientWoodenCrate, AncientChembarrel, AncientChembarrelPallet, AncientAmmoStack (`reskins`); the base game's picture, judged neutral at play zoom, for the rest",
       "defs": [
         "AncientSmallCrate",
         "AncientLargeCrate",
@@ -206,7 +206,7 @@
       "was": "cranes, fortified wall stubs, pipes, shelving, generators, lockers, lamps, turrets, a squatter's rotted bunk in a cave",
       "yields": "nothing",
       "risks": "nothing",
-      "skin": "vanilla",
+      "skin": "ours for AncientMilitaryGeneratorSmall, AncientLamp (`reskins`); the base game's picture, judged neutral at play zoom, for the rest",
       "defs": [
         "AncientCraneBase",
         "AncientCraneColumn",
@@ -233,7 +233,7 @@
       "was": "checkpoint lines: concrete fences, razor wire, blast barriers",
       "yields": "nothing",
       "risks": "nothing: the wire is old and only slows a walker down; the barriers are cover",
-      "skin": "vanilla",
+      "skin": "ours for AncientRazorWire (`reskins`); the base game's picture, judged neutral at play zoom, for the rest",
       "defs": [
         "AncientFence",
         "AncientRazorWire",
@@ -252,7 +252,7 @@
       "was": "beacons, cryptosleep caskets, pipeline sections, pollution machinery, a standpipe, a parts box, mechanoid slag, a sealed hermetic crate",
       "yields": "what vanilla gives: a sealed casket may hold a sleeper, a parts box holds components, smashed machinery leaves steel slag",
       "risks": "a casket's sleeper may come out shooting (vanilla); the rest is inert",
-      "skin": "vanilla",
+      "skin": "ours for AncientHydrant (`reskins`); the base game's picture, judged neutral at play zoom, for the rest",
       "defs": [
         "AncientCryptosleepCasket",
         "AncientShipBeacon",
@@ -687,8 +687,8 @@
       "description": "A freight pallet with a few crates still lashed to it. Scavengers went through them long ago and left only empty boxes. Breaking it down yields nothing worth taking."
     },
     "AncientWoodenCrate": {
-      "label": "old wooden crate",
-      "description": "A weathered wooden crate, a rare thing on a world this dry, but the wood has gone brittle and grey. It is empty. Breaking it down yields nothing worth taking. It burns like kindling."
+      "label": "slatted salvage crate",
+      "description": "A salvage crate lashed together from slats, straps and scrap plate by someone who had nothing better. It is empty. Breaking it down yields nothing worth taking. The dry slats burn like kindling."
     },
     "AncientChembarrel": {
       "label": "old fuel drum",
@@ -759,8 +759,8 @@
       "description": "An old fence of duracrete posts joined by duracrete panels. Animals still cannot get through it, while people pick their way through slowly. When it breaks it leaves nothing, and breaking it down yields nothing worth taking."
     },
     "AncientRazorWire": {
-      "label": "rusted razor wire",
-      "description": "A stretch of old razor wire, rusted for so many years that it no longer cuts anyone. It only slows anyone pushing through it. Breaking it down yields nothing worth taking."
+      "label": "rusted scrap entanglement",
+      "description": "A tangle of spiked scrap and torn hull strip that some old garrison laid to slow attackers, so rusted that it no longer cuts anyone. It only slows anyone pushing through it. Breaking it down yields nothing worth taking."
     },
     "AncientMilitaryBarrier": {
       "label": "checkpoint barrier",
@@ -804,7 +804,7 @@
     },
     "AncientHydrant": {
       "label": "dry standpipe",
-      "description": "A red-capped standpipe from some old water line. It has been dry for generations, and no one can say why it is out here. Breaking it down yields nothing worth taking."
+      "description": "A squat standpipe from some old water line, its taps seized shut. It has been dry for generations, and no one can say why it is out here. Breaking it down yields nothing worth taking."
     },
     "AncientPallet_SteelSlag": {
       "label": "scrap metal pallet",
@@ -825,6 +825,1273 @@
     "AncientExostriderCannon": {
       "label": "fallen walker cannon",
       "description": "The back-mounted heavy cannon of a great assault walker, its barrel fused shut by the strike that felled it. Breaking it up yields steel slag."
+    }
+  },
+  "decisions_how_to_read": "One decision for each object that a placer of the campaign list can lay, whose picture is not ours and that the player does not build (junk_placed_census.json). KEEP: neutral at play zoom, judged from the picture (2026-12-27), not from the name. RESKIN: `reskins` says which picture folder, size and words it gets, in place, for the base game and for other authors' mods alike. CUT: taken out of the placer. REPLACE is not used: the quest maps of other authors' mods name their objects cell by cell in the hundreds (KCSG layouts), so a swap in their tables would be a copy of each map that goes stale at each update; one patch on the object fixes every map that names it, and one switch turns it off. The older `cut` list stands beside this: it keeps those objects out of the junk scatter, and because quest sites and other authors' maps still lay them, each also has a reskin.",
+  "decisions": [
+    {
+      "do": "KEEP",
+      "why": "Our own placed thing. Its picture is borrowed from the base game (hull wall, sealed casket, computer core) and reads as an old machine or as rock; a picture of its own belongs to its own mod's art, not to the junk.",
+      "defs": [
+        "RM_AncientBloodRainVent",
+        "RM_AncientFreezingVent",
+        "RM_AncientGrayPallVent",
+        "RM_CaveDriftPlug",
+        "RM_CrecheMarker",
+        "RM_FeverTrunkCore",
+        "RM_GreatboleCore",
+        "RM_SacredWall_Conduit",
+        "RUT_AshfallSpecimenCell",
+        "RUT_SentinelGraveWard",
+        "RUT_SpireCommandConsole",
+        "RUT_SpireControlConsole",
+        "RUT_SpireHullWall",
+        "RUT_SpireSeal",
+        "RUT_VaultHeart",
+        "RUT_WarLabArchive",
+        "RUT_WarLabContainmentCell",
+        "RUT_WarLabReactorCore"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Our fresh wreck. The repo has two pictures of ours for it since 2026-10-07; StructureInjectionsSW points at them (patched 2026-12-27).",
+      "defs": [
+        "RSW_FreshLandspeederWreck",
+        "RSW_FreshTIEPanelWreck"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Anomaly's horror things (flesh, void metal, gray rooms, obelisks): alien by design, nothing of Earth.",
+      "defs": [
+        "EndlessPit2x2c",
+        "EndlessPit3x2c",
+        "EndlessPit3x3c",
+        "FleshSack",
+        "Fleshbulb",
+        "Fleshmass",
+        "FleshmassHeart",
+        "FloorEtching",
+        "FloorEtchingRambling",
+        "GrayBox",
+        "GrayDoor",
+        "GrayStatueDeadlifeDust",
+        "GrayStatueTeleporter",
+        "GrayWall",
+        "Noctolith",
+        "PitBurrow",
+        "PitGate",
+        "TwistedArchotechSupport_Large",
+        "TwistedArchotechSupport_Small",
+        "TwistedArchotechSupport_Vertical",
+        "VoidMonolith",
+        "VoidMonolithAttachmentBottomLeft",
+        "VoidMonolithAttachmentBottomRight",
+        "VoidMonolithAttachmentLeft",
+        "VoidMonolithAttachmentRight",
+        "VoidMonolithAttachmentTop",
+        "VoidNode",
+        "VoidStructure",
+        "VoidmetalMassLarge",
+        "VoidmetalMassMedium",
+        "VoidmetalMassSmall",
+        "VoidmetalWall",
+        "WarpedObelisk_Abductor",
+        "WarpedObelisk_Duplicator",
+        "WarpedObelisk_Labyrinth",
+        "WarpedObelisk_Mutator"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Rock, crater, vent, geyser, cave mouth, sinkhole, hive or rubble: nature, not made by anyone.",
+      "defs": [
+        "BurrowWall",
+        "CaveExit",
+        "ChunkGranite",
+        "ChunkLimestone",
+        "ChunkMarble",
+        "ChunkSandstone",
+        "ChunkSlate",
+        "CollapsedRocks",
+        "CraterLarge",
+        "CraterMedium",
+        "CraterSmall",
+        "EggSac",
+        "GeothermalVent",
+        "GlowPod",
+        "Hive",
+        "InsectLairEntrance",
+        "RubblePile",
+        "SteamGeyser",
+        "VEE_Cenote",
+        "VEE_Cenote_Small",
+        "VEE_DeadlifeVent",
+        "VEE_DryWheat",
+        "VEE_InertPitGate",
+        "VEE_RotstinkVent",
+        "VEE_Sinkhole",
+        "VEE_SmokeVent",
+        "VEE_SulfurVent",
+        "VEE_ToxicVent",
+        "VHGE_GasGeyser"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Mechanoid or archotech make, or a mech cluster's machine: smooth alien armour or heavy war machinery with no Earth model.",
+      "defs": [
+        "AM_RaidSpawner",
+        "ActivatorCountdown",
+        "ActivatorProximity",
+        "AnticraftBeam",
+        "ArchonexusCore",
+        "ArchotechTower",
+        "BasicRecharger",
+        "CerebrexCore",
+        "CerebrexStabilizer",
+        "ChunkMechanoidSlag",
+        "ClimateAdjuster",
+        "DefoliatorShipPart",
+        "EMIDynamo",
+        "GaussCannon",
+        "Gloomlight",
+        "GrandArchotechStructure",
+        "MajorArchotechStructure",
+        "MajorArchotechStructureStudiable",
+        "MechPylon",
+        "MechRelay",
+        "MechStabilizer",
+        "MechanoidDropPod",
+        "MechanoidProcessor",
+        "MechhiveAssembler",
+        "PsychicDroner",
+        "PsychicDronerShipPart",
+        "PsychicSuppressor",
+        "ShieldGeneratorBullets",
+        "ShieldGeneratorMortar",
+        "ShipChunk_Mech",
+        "SmokeSpewer",
+        "Spacedrone",
+        "StandardRecharger",
+        "SunBlocker",
+        "ToxicSpewer",
+        "Turret_AutoChargeBlaster",
+        "Turret_AutoInferno",
+        "Turret_AutoMiniTurret",
+        "Turret_AutoMortar",
+        "Turret_Autocannon",
+        "VGE_HeavyChargeAnnihilator",
+        "VGE_LargeMechanoidThruster",
+        "VGE_MassDriver",
+        "VGE_MechanoidAstrofuelNode",
+        "VGE_MechanoidGravEngine",
+        "VGE_MechanoidResourceProcessor",
+        "WaspDroneTrap",
+        "WeatherController"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "A ship, a piece of a ship or a drop pod: reads as a starship part of any space setting.",
+      "defs": [
+        "AncientCryptosleepCasket",
+        "AncientCryptosleepPod",
+        "AncientGravEngine",
+        "AncientGravReactor",
+        "AncientTransportPod",
+        "ChunkSlagSteel",
+        "GR_CombatShuttle",
+        "GR_EnemyGravshipCore",
+        "GR_RaidCommsConsole",
+        "LifeSupportUnit",
+        "MalfunctioningTransportPod",
+        "ShipChunk",
+        "Shuttle",
+        "ShuttleCrashed",
+        "ShuttleCrashed_Exitable",
+        "ShuttleCrashed_Exitable_Mechanitor",
+        "Spaceports_RoyaltyShuttle",
+        "Spaceports_ShuttleA",
+        "Spaceports_ShuttleB",
+        "Spaceports_ShuttleC",
+        "Spaceports_ShuttleD",
+        "Spaceports_ShuttleE",
+        "Spaceports_ShuttleG",
+        "Spaceports_ShuttleInert",
+        "Spaceports_ShuttleK",
+        "Spaceports_ShuttleSkip",
+        "Spaceports_SurpriseShuttle",
+        "VFEPD_SpaceJunk",
+        "VQEA_DestroyedLargeThruster",
+        "VQEA_DestroyedSmallAstrofuelTank",
+        "VQEA_DestroyedSmallHeatsink",
+        "VQEA_DestroyedSmallOxygenTank",
+        "VQEA_DestroyedSmallThruster",
+        "VQE_OvergrownCryptosleepCasket"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Broken or live twin of a turret that the player builds; the picture is a plain gun mount, and both must look alike.",
+      "defs": [
+        "AncientAutocannonTurret",
+        "AncientMortar",
+        "AncientSecurityTurret",
+        "AncientUraniumSlugTurret",
+        "BreadMoAM_Turret_LargeShotgun",
+        "BreadMoAM_Turret_ShotgunTurret",
+        "Turret_AncientArmoredTurret",
+        "Turret_MiniTurret",
+        "Turret_Mortar"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Plain cargo box, sled or sealed container of grey metal: chamfered, unlabelled, the box that every ship carries.",
+      "defs": [
+        "AncientBox_ComponentIndustrial",
+        "AncientBox_ComponentSpacer",
+        "AncientBox_SteelSlag",
+        "AncientCrate",
+        "AncientExplosivesCrate",
+        "AncientHermeticCrate",
+        "AncientLargeCrate",
+        "AncientLongCrate",
+        "AncientMetalCrate",
+        "AncientMiningCharge",
+        "AncientPallet_SteelSlag",
+        "AncientSafe",
+        "AncientSealedContainer",
+        "AncientSealedContainer_GravshipUpgrade",
+        "AncientSealedCrate",
+        "AncientSealedCrate_Gravlite",
+        "AncientSealedCrate_Shells",
+        "AncientSecurityCrate",
+        "AncientSmallCrate",
+        "AncientSpacerCrate",
+        "Pallet_Medicine",
+        "Pallet_SurvivalMeals",
+        "SealedCrate",
+        "VFEPD_WoodenChest",
+        "VQE_ConstructionPallet_Boxes",
+        "VQE_ConstructionPallet_Components",
+        "VQE_ConstructionPallet_Scrap",
+        "VQE_ConstructionPallet_Wood",
+        "VQE_EmptyConstructionPallet"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Plain wall, fence, barrier, pipe, door or hatch: concrete and metal shapes with no period.",
+      "defs": [
+        "AncientBarrierLong",
+        "AncientBlastDoor",
+        "AncientConcreteBarrier",
+        "AncientFence",
+        "AncientFortifiedWall",
+        "AncientHatch",
+        "AncientHatchExit",
+        "AncientMilitaryBarrier",
+        "AncientPipe",
+        "AncientPipelineSection",
+        "AncientPipes",
+        "BreadMoAM_AncientBarrierGate",
+        "BreadMoAM_AncientTunnelStructuralSupport_a",
+        "BreadMoAM_AncientTunnelStructuralSupport_b",
+        "GR_LabDoor",
+        "GR_MechLabWall",
+        "GR_RustedWallA",
+        "GR_RustedWallB",
+        "OrbitalAncientFortifiedWall",
+        "VFEPD_AncientTunnelStructuralSupport_a",
+        "VFEPD_AncientTunnelStructuralSupport_b"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Furniture or statue that reads as any crew's: bunk, locker, shelf, plant pot, urn, statue, bones.",
+      "defs": [
+        "AncientBed",
+        "AncientDoubleBed",
+        "AncientIndustrialShelf",
+        "AncientLockerBank",
+        "AncientLockers",
+        "AncientOperatingTable",
+        "AncientPlantPot",
+        "AncientShelf",
+        "AncientSingleBed",
+        "SculptureGrand",
+        "SculptureSmall",
+        "Statue",
+        "Urn",
+        "VFEPD_FilthBones"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "A working machine of a refinery that our own tar refinery and gas station sites lay ready built (the player cannot build it: Doctrine FoundNotForged.xml). Pipes, tanks and pumps; the picture has no period.",
+      "defs": [
+        "CrudeCracker",
+        "Filth_OilSlick",
+        "OilStorage",
+        "RefineryLoadingBay",
+        "VHGE_HelixienPump"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Laboratory wreckage of the genetics mod: dark ribbed vats, tanks, consoles and racks; reads as a cloner's or a separatist laboratory.",
+      "defs": [
+        "GR_AncientBioBattery",
+        "GR_AncientCrate",
+        "GR_AncientCrateDouble",
+        "GR_AncientCratePile",
+        "GR_AncientCryofreezer",
+        "GR_AncientElectrowomb",
+        "GR_AncientElectrowombLarge",
+        "GR_AncientElectrowombSpawner",
+        "GR_AncientGeneticsTinkeringTable",
+        "GR_AncientGenomeExtractor",
+        "GR_AncientGenomeRecombinator",
+        "GR_AncientGenomorpher",
+        "GR_AncientTechCrate",
+        "GR_AncientTissueGrinder",
+        "GR_ArchoWomb",
+        "GR_ArchocentipedeFormer",
+        "GR_BioLight",
+        "GR_CommsTable",
+        "GR_DNAStorageBank",
+        "GR_LabLockerBank",
+        "GR_LooseCables",
+        "GR_Mechafuse",
+        "GR_Mechahybridizer",
+        "GR_MonitorBank",
+        "GR_Rack",
+        "GR_RandomBooster",
+        "GR_RandomExcavator",
+        "GR_RandomGenoframe",
+        "GR_RandomGenome",
+        "GR_RuinedAncientBioBattery",
+        "GR_RuinedAncientGeneTailoringPod",
+        "GR_RuinedAnimalControlHub",
+        "GR_RuinedAnimalEnrichmentCenter",
+        "GR_RuinedArchotechPlatform",
+        "GR_RuinedGeneDuplicator",
+        "GR_RuinedGenePod",
+        "GR_RuinedGeneRecombinator",
+        "GR_RuinedGeneticDatabase",
+        "GR_RuinedGeneticExtractionTable",
+        "GR_RuinedGeneticStorage",
+        "GR_RuinedGenomeSequencer",
+        "GR_RuinedHexagelPlant",
+        "GR_RuinedIncubator",
+        "GR_RuinedLabShelf",
+        "GR_RuinedMechanoidTinkeringTable",
+        "GR_RuinedMutaniteCentrifuge",
+        "GR_RuinedNutrientVat",
+        "GR_RuinedPulpRecycler",
+        "GR_RuinedPulper",
+        "GR_RuinedRefrigeratedCoils",
+        "GR_RuinedTissueGrowingVat",
+        "GR_RuinedVials",
+        "GR_Ruined_Mechahybrid_Antenna",
+        "GR_Ruined_Mechahybridizer",
+        "GR_SmallBioLight"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Mine wreckage of the mining mod: ore carriages, bucket wheel, borer, dresser, conveyor. Greebled rust with no maker's mark; reads as a spice or ore mine.",
+      "defs": [
+        "BreadMoAM_AncientAutomaticDrillingRig",
+        "BreadMoAM_AncientElectricalEquipment",
+        "BreadMoAM_AncientEmptyMiningCar",
+        "BreadMoAM_AncientExcavatorBucketWheel",
+        "BreadMoAM_AncientExcavatorPowerFacilities",
+        "BreadMoAM_AncientGiantRockExcavator",
+        "BreadMoAM_AncientMineralConveyor",
+        "BreadMoAM_AncientMineralExports",
+        "BreadMoAM_AncientMudCarriage",
+        "BreadMoAM_AncientOreDressingMachine",
+        "BreadMoAM_AncientPlasteelMiningCars",
+        "BreadMoAM_AncientRockMiningCar",
+        "BreadMoAM_AncientSteelMiningCars",
+        "BreadMoAM_AncientTunnelBoringMachine",
+        "BreadMoAM_AncientUraniumMiningCars",
+        "BreadMoAM_DiscardedRadiationSuit",
+        "BreadMoAM_PickAxe",
+        "BreadMoAM_Shovel",
+        "VFEPD_AncientElectricalEquipment",
+        "VFEPD_AncientEmptyMiningCar",
+        "VFEPD_AncientOreDressingMachine",
+        "VFEPD_AncientRockMiningCar",
+        "VFEPD_ChemfuelTank_Prop"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "The generator quest's own machine and its parts: an original design (a reactor), overgrown.",
+      "defs": [
+        "VQE_AncientARCPart",
+        "VQE_AncientARCPrototype_One",
+        "VQE_AncientARCPrototype_Three",
+        "VQE_AncientARCPrototype_Two",
+        "VQE_AncientGenetron",
+        "VQE_AncientGeothermalGenetron",
+        "VQE_AncientOvergrownGenetron",
+        "VQE_AncientResearchTerminal",
+        "VQE_AncientResearchTerminal_Cracked",
+        "VQE_AncientResearchTerminal_Off",
+        "VQE_ExperimentalARCPart",
+        "VQE_GenetronJunk",
+        "VQE_NuclearGenetronHusk"
+      ]
+    },
+    {
+      "do": "KEEP",
+      "why": "Old machine, console, light or beacon of the base game: ribbed grey boxes with vents and dead screens, already the used-future look.",
+      "defs": [
+        "AncientAntenna",
+        "AncientBandNode",
+        "AncientBasicRecharger",
+        "AncientCommsConsole",
+        "AncientCraneArm",
+        "AncientCraneBase",
+        "AncientCraneColumn",
+        "AncientDestroyedConsole",
+        "AncientDestroyedConsoleLarge",
+        "AncientDisplayBank",
+        "AncientDrillPlatform",
+        "AncientEmergencyLight_Blue",
+        "AncientEmergencyLight_Green",
+        "AncientEmergencyLight_Red",
+        "AncientEnemyTerminal",
+        "AncientEquipmentBlocks",
+        "AncientExcavator",
+        "AncientFuelNode",
+        "AncientGenerator",
+        "AncientHeatVent",
+        "AncientLargeMechGestator",
+        "AncientMachine",
+        "AncientMechDropBeacon",
+        "AncientMechGestator",
+        "AncientMechGestatorTank",
+        "AncientSecurityTerminal",
+        "AncientShipBeacon",
+        "AncientSimpleResearchBench",
+        "AncientSmokeVent",
+        "AncientStandardRecharger",
+        "AncientStorageCylinder",
+        "AncientSystemRack",
+        "AncientTableDrugLab",
+        "AncientTableMachining",
+        "AncientTerminal",
+        "AncientTerminal_Worshipful",
+        "AncientTerraformer",
+        "AncientToxVent",
+        "AncientToxifierGenerator",
+        "AncientTunnelerClaw",
+        "AncientTunnelerHusk",
+        "AncientUplink",
+        "SurveyScanner"
+      ]
+    },
+    {
+      "do": "CUT",
+      "why": "Painted English words on a floor. Only two site templates of ours laid them, and the lines are taken out there; the campaign has no other placer for them.",
+      "defs": [
+        "VFEPD_DecalWordReactor",
+        "VFEPD_DecalWordRefinery"
+      ]
+    },
+    {
+      "do": "RESKIN",
+      "why": "Reads as an object of twentieth- or twenty-first-century Earth at play zoom. What it is and what it becomes stand in `reskins`.",
+      "defs": [
+        "AncientATM",
+        "AncientAirConditioner",
+        "AncientAmmoStack",
+        "AncientArmchair",
+        "AncientBarrel",
+        "AncientBathtub",
+        "AncientCardboardBox",
+        "AncientChembarrel",
+        "AncientChembarrelPallet",
+        "AncientChemfuelCanister",
+        "AncientChemtruck",
+        "AncientCratePallet",
+        "AncientFilingCabinet",
+        "AncientForklift",
+        "AncientHydrant",
+        "AncientIndustrialTruck",
+        "AncientKitchenSink",
+        "AncientLamp",
+        "AncientLamppost",
+        "AncientLargeContainer",
+        "AncientMediumContainer",
+        "AncientMicrowave",
+        "AncientMilitaryCrate",
+        "AncientMilitaryGeneratorSmall",
+        "AncientOpenContainer",
+        "AncientOven",
+        "AncientPostbox",
+        "AncientRazorWire",
+        "AncientRefrigerator",
+        "AncientShoppingCart",
+        "AncientShower",
+        "AncientSmallContainer",
+        "AncientStove",
+        "AncientTV",
+        "AncientTableStoveElectric",
+        "AncientTableTailorElectric",
+        "AncientTableTailorHand",
+        "AncientToilet",
+        "AncientVendingMachine",
+        "AncientWashingMachine",
+        "AncientWindTurbineBody",
+        "AncientWoodenCrate",
+        "BreadMoAM_AncientIndoorFireHydrants",
+        "BreadMoAM_AncientRustedTruck",
+        "BreadMoAM_AncientSemiTrailer",
+        "BreadMoAM_AncientTruckCompartment",
+        "BreadMoAM_WarningBoard",
+        "DeepOilWell",
+        "GR_RuinedBarrelDouble",
+        "GR_RuinedLabBarrel",
+        "GR_SignA",
+        "GR_SignB",
+        "GR_SignC",
+        "GR_SignD",
+        "GR_SignE",
+        "GR_SignF",
+        "GR_SignG",
+        "GR_SignH",
+        "GR_Sink",
+        "GR_Toilet",
+        "OilWell",
+        "Spaceports_ShuttleF",
+        "Spaceports_ShuttleH",
+        "Spaceports_ShuttleI",
+        "Spaceports_ShuttleJ",
+        "VEE_RadioactiveBarrel",
+        "VQE_AncientChainlinkFence",
+        "VQE_AncientConstructionCrane",
+        "VQE_AncientConstructionTruck",
+        "VQE_AncientDigger",
+        "VQE_AncientResearchFiles",
+        "VQE_AncientResearchFiles_Off",
+        "VQE_ConstructionPallet_Chemfuel"
+      ]
+    }
+  ],
+  "reskins": {
+    "AncientATM": {
+      "art": "RSW_Junk/AncientATM",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "dead credit terminal",
+      "description": "A credit exchange terminal from the days when somebody out here had credits. It was cracked open long ago and every chip is gone. Breaking it down yields nothing worth taking.",
+      "why": "a bank machine"
+    },
+    "AncientAirConditioner": {
+      "art": "RSW_Junk/AncientAirConditioner",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "broken climate unit",
+      "description": "A climate unit that kept some outpost's air fit to breathe. The coolant is gone and the coils were pulled. Breaking it down yields nothing worth taking.",
+      "why": "a window air conditioner"
+    },
+    "AncientAmmoStack": {
+      "art": "RSW_Junk/AncientAmmoStack",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "a 1940s cartridge box with brass"
+    },
+    "AncientArmchair": {
+      "art": "RSW_Junk/AncientArmchair",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "wrecked lounge seat",
+      "description": "A moulded seat from a lounge or a ship's cabin. The padding is split and something has nested in it. Breaking it down yields nothing worth taking.",
+      "why": "a twentieth-century armchair"
+    },
+    "AncientBarrel": {
+      "art": "RSW_Junk/AncientBarrel",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "a 55-gallon oil drum"
+    },
+    "AncientBathtub": {
+      "art": "RSW_Junk/AncientBathtub",
+      "draw": [
+        1,
+        2
+      ],
+      "label": "cracked soak tub",
+      "description": "A soak tub from some spaceport inn, from a time when somebody had water to waste. Breaking it down yields nothing worth taking.",
+      "why": "a bathtub"
+    },
+    "AncientCardboardBox": {
+      "art": "RSW_Junk/AncientCardboardBox",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "crushed ration case",
+      "description": "A thin plastoid case that once held somebody's rations. It is crushed, split and empty. Breaking it down yields nothing worth taking.",
+      "why": "a cardboard box"
+    },
+    "AncientChembarrel": {
+      "art": "RSW_Junk/AncientChembarrel",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "a 55-gallon oil drum"
+    },
+    "AncientChembarrelPallet": {
+      "art": "RSW_Junk/AncientChembarrelPallet",
+      "draw": [
+        2,
+        2
+      ],
+      "why": "oil drums on a wooden pallet"
+    },
+    "AncientChemfuelCanister": {
+      "art": "RSW_Junk/AncientChemfuelCanister",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "fuel cell case",
+      "description": "A sealed carrying case for fuel cells. The seals look good; there may still be something in it.",
+      "why": "a jerrycan"
+    },
+    "AncientChemtruck": {
+      "art": "RSW_Junk/AncientChemtruck",
+      "draw": [
+        2,
+        4
+      ],
+      "label": "fuel bowser hulk",
+      "description": "A repulsor tanker that carried fuel out to ships and settlements. Its holds split long ago and everything in them soaked away; the smell never quite did. Smashing it leaves steel slag.",
+      "why": "a road tanker"
+    },
+    "AncientCratePallet": {
+      "art": "RSW_Junk/AncientCratePallet",
+      "draw": [
+        2,
+        2
+      ],
+      "why": "plank crates on a wooden pallet"
+    },
+    "AncientFilingCabinet": {
+      "art": "RSW_Junk/AncientFilingCabinet",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "datacard cabinet",
+      "description": "A cabinet of datacard trays: shipping lists, debts, names. Most of the cards are gone and the rest are blank. Breaking it down yields nothing worth taking.",
+      "why": "an office filing cabinet"
+    },
+    "AncientForklift": {
+      "art": "RSW_Junk/AncientForklift",
+      "draw": [
+        2,
+        4
+      ],
+      "label": "wrecked cargo loader",
+      "description": "A dock loader that spent its life stacking freight, tipped over and left where it broke down. Its power cell is long gone. Smashing it leaves steel slag.",
+      "why": "a warehouse forklift"
+    },
+    "AncientHydrant": {
+      "art": "RSW_Junk/AncientHydrant",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "a red city fire hydrant"
+    },
+    "AncientIndustrialTruck": {
+      "art": "RSW_Junk/CargoSpeederLong",
+      "draw": [
+        2,
+        4
+      ],
+      "label": "cargo speeder hulk",
+      "description": "A freight hauler that ran cargo between spaceports, dead on its repulsors for generations. The bed is empty, the coils were pulled, and the cab was stripped down to the frame. Smashing it leaves steel slag.",
+      "why": "a lorry"
+    },
+    "AncientKitchenSink": {
+      "art": "RSW_Junk/AncientKitchenSink",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "cracked wash basin",
+      "description": "A galley wash basin with its water recycler torn out. Breaking it down yields nothing worth taking.",
+      "why": "a kitchen sink"
+    },
+    "AncientLamp": {
+      "art": "RSW_Junk/AncientLamp",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "a bare light bulb"
+    },
+    "AncientLamppost": {
+      "art": "RSW_Junk/AncientLamppost",
+      "draw": [
+        1,
+        2
+      ],
+      "label": "broken light mast",
+      "description": "The stump of a light mast from some old landing field. The power line was pulled out for its metal long ago. Breaking it down yields nothing worth taking.",
+      "why": "a street lamp"
+    },
+    "AncientLargeContainer": {
+      "art": "RSW_Junk/AncientLargeContainer",
+      "draw": [
+        3,
+        5
+      ],
+      "why": "a steel sea container of Earth"
+    },
+    "AncientMediumContainer": {
+      "art": "RSW_Junk/AncientMediumContainer",
+      "draw": [
+        2,
+        4
+      ],
+      "why": "a steel sea container of Earth"
+    },
+    "AncientMicrowave": {
+      "art": "RSW_Junk/AncientMicrowave",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "dead nanowave stove",
+      "description": "A small galley nanowave stove. The door hangs open and the emitter is gone. Breaking it down yields nothing worth taking.",
+      "why": "a microwave oven"
+    },
+    "AncientMilitaryCrate": {
+      "art": "RSW_Junk/AncientMilitaryCrate",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "an army crate with a white United States star"
+    },
+    "AncientMilitaryGeneratorSmall": {
+      "art": "RSW_Junk/AncientMilitaryGeneratorSmall",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "an army petrol generator with a white star"
+    },
+    "AncientOpenContainer": {
+      "art": "RSW_Junk/AncientOpenContainer",
+      "draw": [
+        4,
+        2
+      ],
+      "why": "a steel sea container of Earth; 84 of them lie in the start yard"
+    },
+    "AncientOven": {
+      "art": "RSW_Junk/AncientOven",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "dead thermal cooker",
+      "description": "A galley cooker, scorched inside and cold for generations. Breaking it down yields nothing worth taking.",
+      "why": "a kitchen oven"
+    },
+    "AncientPostbox": {
+      "art": "RSW_Junk/AncientPostbox",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "dead comm pillar",
+      "description": "A public comm pillar, where travellers once left messages for each other. It answers nobody now. Breaking it down yields nothing worth taking.",
+      "why": "a red letter box"
+    },
+    "AncientRazorWire": {
+      "art": "RSW_Junk/AncientRazorWire",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "concertina barbed wire; it was a linked picture, ours is a tangle that needs no joining"
+    },
+    "AncientRefrigerator": {
+      "art": "RSW_Junk/AncientRefrigerator",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "dead cold locker",
+      "description": "A cold locker that kept somebody's food and blue milk. The coolant leaked out long ago, and nobody should open the door. Breaking it down yields nothing worth taking.",
+      "why": "a kitchen refrigerator"
+    },
+    "AncientShoppingCart": {
+      "art": "RSW_Junk/AncientShoppingCart",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "dead luggage sled",
+      "description": "A porter's hand sled from some busy spaceport, its repulsors burnt out and its frame bent. Breaking it down yields nothing worth taking.",
+      "why": "a supermarket trolley"
+    },
+    "AncientShower": {
+      "art": "RSW_Junk/AncientShower",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "cracked sonic shower",
+      "description": "A sonic shower stall. The emitters are cracked and the grate is full of sand. Breaking it down yields nothing worth taking.",
+      "why": "a bathroom shower"
+    },
+    "AncientSmallContainer": {
+      "art": "RSW_Junk/AncientSmallContainer",
+      "draw": [
+        2,
+        2
+      ],
+      "why": "a steel sea container of Earth"
+    },
+    "AncientStove": {
+      "art": "RSW_Junk/AncientStove",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "rusted heating coil",
+      "description": "A homestead cooktop with its heating coils rusted through. Breaking it down yields nothing worth taking.",
+      "why": "a kitchen stove"
+    },
+    "AncientTV": {
+      "art": "RSW_Junk/AncientTV",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "smashed holoviewer",
+      "description": "A holonet viewer for the home. The lens is smashed and the power lead was cut off for its wire. Breaking it down yields nothing worth taking.",
+      "why": "a television set"
+    },
+    "AncientTableStoveElectric": {
+      "art": "RSW_Junk/AncientTableStoveElectric",
+      "draw": [
+        3,
+        1
+      ],
+      "label": "wrecked galley counter",
+      "description": "The galley counter of a ship or a cantina, stripped of every part that still worked. Breaking it down yields nothing worth taking.",
+      "why": "a domestic electric cooker"
+    },
+    "AncientTableTailorElectric": {
+      "art": "RSW_Junk/AncientTableTailorElectric",
+      "draw": [
+        3,
+        1
+      ],
+      "label": "dead garment fabricator",
+      "description": "A garment fabricator with its needle arm seized over the last robe it never finished. Breaking it down yields nothing worth taking.",
+      "why": "an electric sewing machine table"
+    },
+    "AncientTableTailorHand": {
+      "art": "RSW_Junk/AncientTableTailorHand",
+      "draw": [
+        3,
+        1
+      ],
+      "label": "old robe-maker's bench",
+      "description": "A robe-maker's bench with a broken hand loom and a few rags of brown cloth. Breaking it down yields nothing worth taking.",
+      "why": "a sewing table"
+    },
+    "AncientToilet": {
+      "art": "RSW_Junk/AncientToilet",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "broken refresher seat",
+      "description": "A refresher unit. The recycler was pulled out of it long ago, which was brave of somebody. Breaking it down yields nothing worth taking.",
+      "why": "a water closet"
+    },
+    "AncientVendingMachine": {
+      "art": "RSW_Junk/AncientVendingMachine",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "looted food dispenser",
+      "description": "A food and drink dispenser. Every hatch has been forced and every ration is gone. Breaking it down yields nothing worth taking.",
+      "why": "a vending machine"
+    },
+    "AncientWashingMachine": {
+      "art": "RSW_Junk/AncientWashingMachine",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "dead garment cleaner",
+      "description": "A garment cleaner with its drum seized. Breaking it down yields nothing worth taking.",
+      "why": "a washing machine"
+    },
+    "AncientWindTurbineBody": {
+      "art": "RSW_Junk/AncientWindTurbineBody",
+      "draw": [
+        5,
+        2
+      ],
+      "label": "fallen vaporator tower",
+      "description": "A moisture vaporator tower, toppled off its footing. The condensers were stripped the day it fell. Breaking it down yields nothing worth taking.",
+      "why": "a wind turbine"
+    },
+    "AncientWoodenCrate": {
+      "art": "RSW_Junk/AncientWoodenCrate",
+      "draw": [
+        1,
+        1
+      ],
+      "why": "a nailed plank crate"
+    },
+    "BreadMoAM_AncientIndoorFireHydrants": {
+      "art": "RSW_Junk/WallValveBox",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "fire foam cabinet",
+      "description": "A wall cabinet for fire foam, its pressure bottle empty. Breaking it down yields nothing worth taking.",
+      "why": "a fire hose cabinet with Earth lettering"
+    },
+    "BreadMoAM_AncientRustedTruck": {
+      "art": "RSW_Junk/CargoSpeederWide",
+      "draw": [
+        4,
+        2
+      ],
+      "label": "mine hauler hulk",
+      "description": "A cargo speeder that worked a mine until the mine or the speeder gave out. The repulsor coils are gone. Breaking it down yields nothing worth taking.",
+      "why": "a lorry chassis"
+    },
+    "BreadMoAM_AncientSemiTrailer": {
+      "art": "RSW_Junk/CargoSledWide",
+      "draw": [
+        4,
+        2
+      ],
+      "label": "ore trailer hulk",
+      "description": "A towed repulsor trailer for ore, dropped where its hauler died. The hold is full of dried mud. Breaking it down yields nothing worth taking.",
+      "why": "a road trailer"
+    },
+    "BreadMoAM_AncientTruckCompartment": {
+      "art": "RSW_Junk/CargoSledWide",
+      "draw": [
+        4,
+        2
+      ],
+      "label": "dropped ore trailer",
+      "description": "A towed repulsor trailer for ore, dropped where its hauler died. The hold is full of dried mud. Breaking it down yields nothing worth taking.",
+      "why": "a road trailer"
+    },
+    "BreadMoAM_WarningBoard": {
+      "art": "RSW_Junk/WarningSign",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "hazard marker",
+      "description": "A hazard marker. Nobody remembers what it warned about, which is not a comfort.",
+      "why": "a road warning triangle"
+    },
+    "DeepOilWell": {
+      "art": "RSW_Junk/TarDerrick",
+      "draw": [
+        4,
+        7
+      ],
+      "label": "deep tar derrick",
+      "why": "a red lattice oil derrick of a Texas field; the player cannot build it (Doctrine FoundNotForged.xml), only our tar refinery site lays it"
+    },
+    "GR_RuinedBarrelDouble": {
+      "art": "RSW_Junk/AncientBarrel",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "ruined waste canisters",
+      "description": "A canister of laboratory waste that lost its seal long ago.",
+      "why": "a 55-gallon drum"
+    },
+    "GR_RuinedLabBarrel": {
+      "art": "RSW_Junk/AncientBarrel",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "ruined waste canister",
+      "description": "A canister of laboratory waste that lost its seal long ago.",
+      "why": "a 55-gallon drum"
+    },
+    "GR_SignA": {
+      "art": "RSW_Junk/StreetSignTall",
+      "draw": [
+        1,
+        2
+      ],
+      "label": "dead company sign",
+      "description": "A company's sign from some laboratory that thought well of itself. The display is dark and the name means nothing now. Breaking it down yields nothing worth taking.",
+      "why": "a glowing sign with an English brand name"
+    },
+    "GR_SignB": {
+      "art": "RSW_Junk/StreetSignTall",
+      "draw": [
+        1,
+        2
+      ],
+      "label": "dead company sign",
+      "description": "A company's sign from some laboratory that thought well of itself. The display is dark and the name means nothing now. Breaking it down yields nothing worth taking.",
+      "why": "a glowing sign with an English brand name"
+    },
+    "GR_SignC": {
+      "art": "RSW_Junk/StreetSignTall",
+      "draw": [
+        1,
+        2
+      ],
+      "label": "dead company sign",
+      "description": "A company's sign from some laboratory that thought well of itself. The display is dark and the name means nothing now. Breaking it down yields nothing worth taking.",
+      "why": "a glowing sign with an English brand name"
+    },
+    "GR_SignD": {
+      "art": "RSW_Junk/StreetSignTall",
+      "draw": [
+        1,
+        2
+      ],
+      "label": "dead company sign",
+      "description": "A company's sign from some laboratory that thought well of itself. The display is dark and the name means nothing now. Breaking it down yields nothing worth taking.",
+      "why": "a glowing sign with an English brand name"
+    },
+    "GR_SignE": {
+      "art": "RSW_Junk/StreetSignWide",
+      "draw": [
+        2,
+        1
+      ],
+      "label": "dead entrance sign",
+      "description": "The entrance sign of some old laboratory. The display is dark and the name means nothing now. Breaking it down yields nothing worth taking.",
+      "why": "a glowing sign with an English brand name"
+    },
+    "GR_SignF": {
+      "art": "RSW_Junk/StreetSignWide",
+      "draw": [
+        2,
+        1
+      ],
+      "label": "dead entrance sign",
+      "description": "The entrance sign of some old laboratory. The display is dark and the name means nothing now. Breaking it down yields nothing worth taking.",
+      "why": "a glowing sign with an English brand name"
+    },
+    "GR_SignG": {
+      "art": "RSW_Junk/StreetSignTall",
+      "draw": [
+        1,
+        2
+      ],
+      "label": "dead company sign",
+      "description": "A company's sign from some laboratory that thought well of itself. The display is dark and the name means nothing now. Breaking it down yields nothing worth taking.",
+      "why": "a glowing sign with an English brand name"
+    },
+    "GR_SignH": {
+      "art": "RSW_Junk/StreetSignTall",
+      "draw": [
+        1,
+        2
+      ],
+      "label": "dead company sign",
+      "description": "A company's sign from some laboratory that thought well of itself. The display is dark and the name means nothing now. Breaking it down yields nothing worth taking.",
+      "why": "a glowing sign with an English brand name"
+    },
+    "GR_Sink": {
+      "art": "RSW_Junk/AncientKitchenSink",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "cracked wash basin",
+      "description": "A wash basin with its water recycler torn out. Breaking it down yields nothing worth taking.",
+      "why": "a bathroom sink"
+    },
+    "GR_Toilet": {
+      "art": "RSW_Junk/AncientToilet",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "broken refresher seat",
+      "description": "A refresher unit with its recycler pulled out. Breaking it down yields nothing worth taking.",
+      "why": "a water closet"
+    },
+    "OilWell": {
+      "art": "RSW_Junk/TarDerrick",
+      "draw": [
+        4,
+        7
+      ],
+      "label": "tar derrick",
+      "why": "a red lattice oil derrick of a Texas field; the player cannot build it (Doctrine FoundNotForged.xml), only our tar refinery site lays it"
+    },
+    "Spaceports_ShuttleF": {
+      "art": "RSW_Junk/VisitorShuttleF",
+      "draw": [
+        6,
+        3
+      ],
+      "why": "a hydrogen airship",
+      "also": [
+        "ShuttleF_Incoming",
+        "ShuttleF_Leaving"
+      ]
+    },
+    "Spaceports_ShuttleH": {
+      "art": "RSW_Junk/VisitorShuttleH",
+      "draw": [
+        6,
+        3
+      ],
+      "why": "a shuttle out of another franchise",
+      "also": [
+        "ShuttleH_Incoming",
+        "ShuttleH_Leaving"
+      ]
+    },
+    "Spaceports_ShuttleI": {
+      "art": "RSW_Junk/VisitorShuttleI",
+      "draw": [
+        6,
+        3
+      ],
+      "why": "a hydrogen airship",
+      "also": [
+        "ShuttleI_Incoming",
+        "ShuttleI_Leaving"
+      ]
+    },
+    "Spaceports_ShuttleJ": {
+      "art": "RSW_Junk/VisitorShuttleJ",
+      "draw": [
+        6,
+        3
+      ],
+      "why": "a hydrogen airship",
+      "also": [
+        "ShuttleJ_Incoming",
+        "ShuttleJ_Leaving"
+      ]
+    },
+    "VEE_RadioactiveBarrel": {
+      "art": "RSW_Junk/AncientBarrel",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "leaking waste canister",
+      "description": "A canister of reactor waste that somebody dumped here instead of paying to be rid of it. It still leaks.",
+      "why": "a 55-gallon drum"
+    },
+    "VQE_AncientChainlinkFence": {
+      "base_game_art": "Things/Building/Linked/AncientFence_Atlas",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "duracrete site fence",
+      "description": "A duracrete fence around a building site that was never finished. Animals still cannot get through it.",
+      "why": "wire mesh fence of an Earth building site; the base game's own duracrete fence picture replaces it"
+    },
+    "VQE_AncientConstructionCrane": {
+      "art": "RSW_Junk/HeavyCraneWide",
+      "draw": [
+        7,
+        4
+      ],
+      "label": "wrecked crane walker",
+      "description": "A crane that lifted reactor parts into place. It folded up over its own load and nobody came back for either. Breaking it down yields nothing worth taking.",
+      "why": "a road-going mobile crane"
+    },
+    "VQE_AncientConstructionTruck": {
+      "art": "RSW_Junk/HeavyHaulerWide",
+      "draw": [
+        6,
+        3
+      ],
+      "label": "wrecked heavy hauler",
+      "description": "A heavy hauler that was bringing parts to a building site when the work stopped. Breaking it down yields nothing worth taking.",
+      "why": "a building-site lorry"
+    },
+    "VQE_AncientDigger": {
+      "art": "RSW_Junk/HeavyDiggerWide",
+      "draw": [
+        7,
+        4
+      ],
+      "label": "wrecked excavator crawler",
+      "description": "A digging machine, dead at the edge of the pit it was digging. Breaking it down yields nothing worth taking.",
+      "why": "a tracked building-site digger"
+    },
+    "VQE_AncientResearchFiles": {
+      "art": "RSW_Junk/AncientFilingCabinet",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "research datacards",
+      "description": "A cabinet of research datacards. Some of them can still be read.",
+      "why": "an office filing cabinet"
+    },
+    "VQE_AncientResearchFiles_Off": {
+      "art": "RSW_Junk/AncientFilingCabinet",
+      "draw": [
+        1,
+        1
+      ],
+      "label": "dead datacard cabinet",
+      "description": "A cabinet of research datacards. Everything that could be read has been read. Breaking it down yields nothing worth taking.",
+      "why": "an office filing cabinet"
+    },
+    "VQE_ConstructionPallet_Chemfuel": {
+      "art": "RSW_Junk/AncientChembarrelPallet",
+      "draw": [
+        2,
+        2
+      ],
+      "label": "pallet of fuel canisters",
+      "description": "A cargo sled of fuel canisters, still strapped down. Some may still be full.",
+      "why": "jerrycans on a wooden pallet"
     }
   }
 }

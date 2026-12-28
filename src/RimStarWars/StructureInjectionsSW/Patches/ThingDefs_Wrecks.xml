@@ -5,7 +5,8 @@
   mandrake.rm.biomes; MayRequire guards each def), Fresh weathering: these are what the wreck fall
   delivers, not field scatter. The Fall Line's list (RUT layer) names them through
   Patches/WreckList_FallLine.xml. Close-but-not-quite canon replicas (owner ruling 2026-10-03 (2)).
-  Art: on the vanilla ShipChunk placeholder until wreck_freshtiepanelwreck_* / wreck_freshlandspeederwreck_* land.
+  Art: two pictures of ours each, Textures/Things/Building/Wrecks/<defName>/ (in the repo since 2026-10-07; the defs
+  drew the base game's ship chunk until 2026-12-27).
   ALL NUMBERS PROVISIONAL (family + weathering rows).
   Shipped as a PATCH, not a Defs file (2026-10-07): the RM_WreckFamily_* parents live in
   mandrake.rm.biomes, which loads AFTER this mod, and XmlInheritance.GetBestParentFor only accepts a parent
@@ -23,6 +24,9 @@
             <defName>RSW_FreshTIEPanelWreck</defName>
             <label>fallen TIE wing panel</label>
             <description>A hexagonal solar wing panel torn off a TIE starfighter on the way down, its collector cells cracked, the strut stub still bolted to one edge. It came down recently; the scorch is fresh and nothing has been taken. Deconstruct it for valuable resources.</description>
+            <graphicData>
+              <texPath>Things/Building/Wrecks/RSW_FreshTIEPanelWreck</texPath>
+            </graphicData>
             <modExtensions>
               <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
                 <weathering>RM_WreckWeathering_Fresh</weathering>
@@ -34,6 +38,9 @@
             <defName>RSW_FreshLandspeederWreck</defName>
             <label>crashed landspeeder</label>
             <description>An open-cockpit landspeeder that lost its repulsors and ploughed into the ground nose first. One turbine is crumpled, the windscreen is gone, and the seat padding is still smoking. Deconstruct it for valuable resources.</description>
+            <graphicData>
+              <texPath>Things/Building/Wrecks/RSW_FreshLandspeederWreck</texPath>
+            </graphicData>
             <modExtensions>
               <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
                 <weathering>RM_WreckWeathering_Fresh</weathering>

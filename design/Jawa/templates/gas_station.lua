@@ -25,8 +25,8 @@
 --     (2026-11-02): the hall runs one or two VHGE_HelixienGenerator only.
 --   * AM_Wall_Atlas_Glass (spec window) is not in the dump either:
 --     MUS_SpaceBase_Window (1x1, present) is the window.
---   * OuterRim_AurebeshWordReactor/Warning are absent: VFEPD_DecalWordReactor
---     (2x2 floor decal, isEdifice false) is painted on the yard.
+--   * OuterRim_AurebeshWordReactor/Warning are absent, and the props mod's
+--     decal is the English word REACTOR: no word is painted (junk_roster.json).
 --   * CanisterA is not in the def index: not used.
 --   * The spec's Column "every 6-8 cells" along the line belongs to the RUN,
 --     which the GenStep extends off-plan; a plan cannot post columns on cells
@@ -281,10 +281,6 @@ function build(ctx)
 
   -- ---- 5. the yard dressing and the fence -----------------------------------
   do
-    -- the reactor word painted on the pad, a floor decal
-    local r = fr.rect(pu, hv - 2, 2, 2)
-    local dx, dz = origin_for(r.x, r.z, 2, 2, 0)
-    ctx:place("VFEPD_DecalWordReactor", dx, dz, 0, nil, "SIGN", true)
     place_local(ctx, fr, "VFEPD_AncientElectricalEquipment", "WRECK", 2, 1, 4, 1)
     -- the gas lights burn from the pipe: each stands beside a pipe cell
     -- (the floodlight on the pump's outlet row, the lamp on the hall row)

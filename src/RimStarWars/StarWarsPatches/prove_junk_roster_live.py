@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 
 FALL_TYPE = "RimMandrake.Utinni.FallLineArrivals.FallLineOldJunk"
 EARTH = re.compile(r"\b(car|cars|truck|trucks|tank|tanks|jeep|apc)\b", re.I)
-PATCH_ERR = re.compile(r"AncientJunk_Roster(Cut|Text)", re.I)
+PATCH_ERR = re.compile(r"AncientJunk_Roster(Cut|Text|Reskin)", re.I)
 # The sanity floor: a vanilla quicktest map with Ideology carries dozens of AncientJunkClusters things; under 5 the
 # map (or the instrument) saw too little to decide anything.
 MIN_JUNK = 5

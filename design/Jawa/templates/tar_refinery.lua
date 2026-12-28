@@ -27,8 +27,8 @@
 -- def-unverified): Alpha Biomes, HMC and VFE Furniture are not loaded, so
 --   AB_Tar -> palette TAR (RM_TarShallow, our own FlowWorks tar),
 --   HMC_Wall_Tool_Cabinet -> VGE_WallToolCabinet, VFE_DeskLamp ->
---   RH2_DeskLamplight, OuterRim_AurebeshWordRefinery (absent) ->
---   VFEPD_DecalWordRefinery (2x2 decal).
+--   RH2_DeskLamplight, no painted word: OuterRim_AurebeshWordRefinery
+--   is absent and the props mod's decal is the English word REFINERY (junk_roster.json).
 -- 🔴 F4 DOCTRINE, not a template matter: a placed OilWell is "found" only if
 -- the player cannot BUILD one. The Rimefeller buildability strip
 -- (required_mods.md, Rimefeller "Authoring step: place pre-built + strip
@@ -241,11 +241,6 @@ function build(ctx)
     -- the word painted on the pad's free back rows (v 10-11; every cracker
     -- read ends by v 9). A floor decal (isEdifice false, Standable - read
     -- from the def dump), so it goes down as an overlay.
-    do
-      local r = fr.rect(pad_u0, 10, 2, 2)
-      local sx, sz = origin_for(r.x, r.z, 2, 2, 0)
-      ctx:place("VFEPD_DecalWordRefinery", sx, sz, 0, nil, "SIGN", true)
-    end
     for _ = 1, rng.int(2, 4) do
       local x, z = fr.cell(rng.int(pad_u0, pad_u1), rng.int(3, 11))
       if not ctx:occupied(x, z) then filth(ctx, "Filth_OilSmear", x, z) end

@@ -535,11 +535,11 @@
           <xpath>/Defs/ThingDef[defName="AncientHydrant"]/description</xpath>
           <match Class="PatchOperationReplace">
             <xpath>/Defs/ThingDef[defName="AncientHydrant"]/description</xpath>
-            <value><description>A red-capped standpipe from some old water line. It has been dry for generations, and no one can say why it is out here. Breaking it down yields nothing worth taking.</description></value>
+            <value><description>A squat standpipe from some old water line, its taps seized shut. It has been dry for generations, and no one can say why it is out here. Breaking it down yields nothing worth taking.</description></value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>/Defs/ThingDef[defName="AncientHydrant"]</xpath>
-            <value><description>A red-capped standpipe from some old water line. It has been dry for generations, and no one can say why it is out here. Breaking it down yields nothing worth taking.</description></value>
+            <value><description>A squat standpipe from some old water line, its taps seized shut. It has been dry for generations, and no one can say why it is out here. Breaking it down yields nothing worth taking.</description></value>
           </nomatch>
         </li>
         <!-- AncientIndustrialShelf -->
@@ -938,22 +938,22 @@
           <xpath>/Defs/ThingDef[defName="AncientRazorWire"]/label</xpath>
           <match Class="PatchOperationReplace">
             <xpath>/Defs/ThingDef[defName="AncientRazorWire"]/label</xpath>
-            <value><label>rusted razor wire</label></value>
+            <value><label>rusted scrap entanglement</label></value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>/Defs/ThingDef[defName="AncientRazorWire"]</xpath>
-            <value><label>rusted razor wire</label></value>
+            <value><label>rusted scrap entanglement</label></value>
           </nomatch>
         </li>
         <li Class="PatchOperationConditional">
           <xpath>/Defs/ThingDef[defName="AncientRazorWire"]/description</xpath>
           <match Class="PatchOperationReplace">
             <xpath>/Defs/ThingDef[defName="AncientRazorWire"]/description</xpath>
-            <value><description>A stretch of old razor wire, rusted for so many years that it no longer cuts anyone. It only slows anyone pushing through it. Breaking it down yields nothing worth taking.</description></value>
+            <value><description>A tangle of spiked scrap and torn hull strip that some old garrison laid to slow attackers, so rusted that it no longer cuts anyone. It only slows anyone pushing through it. Breaking it down yields nothing worth taking.</description></value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>/Defs/ThingDef[defName="AncientRazorWire"]</xpath>
-            <value><description>A stretch of old razor wire, rusted for so many years that it no longer cuts anyone. It only slows anyone pushing through it. Breaking it down yields nothing worth taking.</description></value>
+            <value><description>A tangle of spiked scrap and torn hull strip that some old garrison laid to slow attackers, so rusted that it no longer cuts anyone. It only slows anyone pushing through it. Breaking it down yields nothing worth taking.</description></value>
           </nomatch>
         </li>
         <!-- AncientSecurityTurret -->
@@ -1122,22 +1122,22 @@
           <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]/label</xpath>
           <match Class="PatchOperationReplace">
             <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]/label</xpath>
-            <value><label>old wooden crate</label></value>
+            <value><label>slatted salvage crate</label></value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]</xpath>
-            <value><label>old wooden crate</label></value>
+            <value><label>slatted salvage crate</label></value>
           </nomatch>
         </li>
         <li Class="PatchOperationConditional">
           <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]/description</xpath>
           <match Class="PatchOperationReplace">
             <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]/description</xpath>
-            <value><description>A weathered wooden crate, a rare thing on a world this dry, but the wood has gone brittle and grey. It is empty. Breaking it down yields nothing worth taking. It burns like kindling.</description></value>
+            <value><description>A salvage crate lashed together from slats, straps and scrap plate by someone who had nothing better. It is empty. Breaking it down yields nothing worth taking. The dry slats burn like kindling.</description></value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]</xpath>
-            <value><description>A weathered wooden crate, a rare thing on a world this dry, but the wood has gone brittle and grey. It is empty. Breaking it down yields nothing worth taking. It burns like kindling.</description></value>
+            <value><description>A salvage crate lashed together from slats, straps and scrap plate by someone who had nothing better. It is empty. Breaking it down yields nothing worth taking. The dry slats burn like kindling.</description></value>
           </nomatch>
         </li>
       </operations>

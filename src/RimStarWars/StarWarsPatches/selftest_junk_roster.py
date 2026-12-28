@@ -12,6 +12,9 @@ Checks, offline, against the base game's own def files (all five DLC):
   * junk_spawn_census.py with the reskin and cut patches applied: every def the scatter and the Zeddo's Yard
     template can place is in a kept kind, none is on the cut list;
   * every junk def a live map showed (junk_live_seen.json, prove_junk_roster_live.py readings) is kept or cut;
+  * the wide census (junk_placed_census.json, every placer of the campaign list): each placed object whose picture is not
+    ours and that the player does not build has one decision in the roster; each RESKIN has a picture of ours in its
+    folder and is in the generated patch; no RESKIN or CUT is an object that the player builds; no CUT is still laid;
   * the Fall Line: FallLineArrivals ships noOldJunk = true, sets RUT_FallLine's junkDensityFactor from it, and its
     DLL matches its .srchash; StarWarsPatches' DLL matches its .srchash.
 Sanity probes prove the instruments can see: a planted unknown def must be refused, a planted car label caught, a
@@ -201,6 +204,36 @@ def srchash_stale(dll, src):
     return stale
 
 
+def decision_errors(census, roster, have):
+    """The placed objects that the roster fails: undecided, decided twice, a player's own building, or a reskin with no art."""
+    errs, done = [], {}
+    for g in roster.get("decisions", []):
+        if g["do"] not in ("KEEP", "RESKIN", "REPLACE", "CUT") or not g.get("why"):
+            errs.append("a group with no known decision or no reason: %s" % g.get("do"))
+        for d in g["defs"]:
+            if d in done:
+                errs.append("%s decided twice" % d)
+            done[d] = g["do"]
+    skins = roster.get("reskins", {})
+    for d, x in census["objects"].items():
+        if x["player_builds"]:
+            if done.get(d) in ("RESKIN", "CUT", "REPLACE"):
+                errs.append("%s: the player builds it, so it is never changed" % d)
+        elif not x["ours"] and d not in done:
+            errs.append("%s (%s, %s): placed on our maps, no decision" % (d, x["label"], x["mod"]))
+    for d, do in done.items():
+        if (do == "RESKIN") != (d in skins):
+            errs.append("%s: decisions says %s, reskins %s it" % (d, do, "has" if d in skins else "lacks"))
+    for d, r in skins.items():
+        if "art" in r and not have.get(r["art"]):
+            errs.append("%s: RESKIN with no picture of ours in %s" % (d, r["art"]))
+        if d not in roster.get("text", {}) and not r.get("label") and "also" not in r:
+            errs.append("%s: RESKIN with no label" % d)
+        if EARTH.search((r.get("label") or "") + " " + (r.get("description") or "")):
+            errs.append("%s: Earth word in its text" % d)
+    return errs
+
+
 def main():
     root = data_root()
     check("base game Data is readable", root is not None, DATA_ROOTS)
@@ -365,6 +398,33 @@ def main():
         check("every prevented step exists in the base game", not unknown, unknown)
     else:
         check("junk_spawn_census.py exists", False, CENSUS)
+
+    # every placer of the campaign list, not only the scatter
+    placed = json.load(open(os.path.join(os.path.dirname(ROSTER), "junk_placed_census.json"), encoding="utf-8"))
+    have = gen.pictures()
+    errs = decision_errors(placed, roster, have)
+    check("every placed junk object (%d placed) has a decision, and every RESKIN its picture" % len(placed["objects"]),
+          len(placed["objects"]) > 500 and not errs, "%d: %s" % (len(errs), errs[:12]))
+    probe = copy.deepcopy(placed)
+    probe["objects"]["AncientParkingMeter"] = dict(probe["objects"]["AncientATM"], label="ancient parking meter", ours=False)
+    check("probe: a new placed object with no decision is caught", len(decision_errors(probe, roster, have)) == len(errs) + 1)
+    check("probe: a RESKIN whose folder is empty is caught",
+          any("no picture" in e for e in decision_errors(placed, roster, {})))
+    check("AncientJunk_RosterReskin.xml == gen_junk_roster_cut.py output (art that landed since needs one run of it)",
+          os.path.isfile(gen.OUT_RESKIN) and open(gen.OUT_RESKIN, encoding="utf-8").read() == gen.build_reskin(roster, have))
+    sroot = ET.parse(gen.OUT_RESKIN).getroot()
+    check("the roster reskin sits in the junkReskin gate", len(sroot) == 1 and sroot[0].findtext("setting") == "junkReskin")
+    lone = [e.text for e in sroot.iter("texPath") if e.text.startswith(gen.RUINS) and not have.get(e.text[len(gen.RUINS):])]
+    check("no reskin points at a folder with no picture", not lone, lone)
+    cut_all = {d for g in roster["decisions"] if g["do"] == "CUT" for d in g["defs"]}
+    laid = []
+    for dp, _, fs in os.walk(os.path.join(REPO, "src")):
+        if os.path.basename(dp) == "Templates":
+            for f in fs:
+                for ln in open(os.path.join(dp, f), encoding="utf-8", errors="replace"):
+                    if ln.startswith("THING\t") and ln.split("\t")[1].strip() in cut_all:
+                        laid.append("%s in %s" % (ln.split("\t")[1], f))
+    check("no site template of ours lays a CUT object", not laid, laid)
 
     # the Fall Line carries no old junk
     fl = open(os.path.join(FL_SRC, "FallLineArrivalsMod.cs")).read()

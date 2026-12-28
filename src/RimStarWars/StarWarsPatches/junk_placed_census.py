@@ -194,6 +194,10 @@ def overlay(objs):
             m = rx.match((e.findtext("xpath") or "").strip())
             if m and e.find("value") is not None and len(e.find("value")) and m.group(1) in objs:
                 objs[m.group(1)][keys[m.group(2)]] = e.find("value")[0].text.strip()
+            whole = re.match(r'/Defs/ThingDef\[defName="(\w+)"\]$', (e.findtext("xpath") or "").strip())
+            if whole and e.find("value/graphicData") is not None and whole.group(1) in objs:   # the roster reskin adds it whole
+                g = e.find("value/graphicData")
+                objs[whole.group(1)].update(picture=g.findtext("texPath"), graphic=g.findtext("graphicClass"))
 
 
 def ours_path(tex):
@@ -205,7 +209,7 @@ def our_textures(cache=[]):
     """Each texPath that the repo's pictures answer: the picture itself, its folder, and its name without a _south suffix. git lists them, so a slim clone with no media answers the same."""
     if not cache:
         import subprocess
-        ls = subprocess.run(["git", "-C", REPO, "ls-files", "src/*/Textures/*.png"], capture_output=True, text=True, check=True)
+        ls = subprocess.run(["git", "-C", REPO, "ls-files", "--cached", "--others", "--exclude-standard", "src/*/Textures/*.png"], capture_output=True, text=True, check=True)
         got = set()
         for p in ls.stdout.splitlines():
             t = p.split("/Textures/", 1)[1][:-4]
@@ -311,7 +315,7 @@ def main(argv=None):
     rows = c["objects"]
     if a.undecided:
         with open(ROSTER, encoding="utf-8") as fh:
-            done = json.load(fh).get("decisions", {})
+            done = {d for g in json.load(fh).get("decisions", []) for d in g["defs"]}
         rows = {d: r for d, r in rows.items() if needs_decision(r) and d not in done}
     for d, r in rows.items():
         print("%-42s %-34s %-28s %-8s %s" % (d, (r["label"] or "")[:34], r["mod"][:28],
