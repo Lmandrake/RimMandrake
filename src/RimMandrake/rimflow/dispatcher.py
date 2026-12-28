@@ -22,8 +22,8 @@ Every tick (the metronome's dispatch phase) it, for each seat in the schedule:
      line (`recover_argv`, default `claude_bounded.sh --bg --resume <session> --dangerously-skip-permissions --name …
      --model … --remote-control …`), then checks that SAME session reappears.
   5. RECORDS: every action to state/journal.jsonl; verified hand-offs, give-ups and recoveries as `rimflow note`s by
-     seat DISPATCHER (note-only, model.DISPATCHER_VERBS), committed and pushed with the testq RUNNER's publisher
-     (ingest.publish, given the DISPATCHER shard).
+     seat DISPATCHER (note-only, model.DISPATCHER_VERBS), committed and pushed with the RUNNER's publisher
+     (ledger_publish.publish, given the DISPATCHER shard).
 
 It never calls the bridge, `./game` or a deploy itself. The owner's presence at the machine is NOT an input
 (owner 2026-10-30: "I really, really need you to strip "when I come back to the machine" as an event for anything
@@ -48,14 +48,14 @@ and alarms; HOLD (the machine is on a lent account under its limit and nothing e
 alarms once per hold, again every HOLD_ALARM_EVERY_S. The pick reads ops_watch with the schedule's `ops_stale_s`.
 Each change of the pick is a ledger note on `ledger_item` (default the alarm item).
 
-Ledger notes and their publish run under testq's ingest.lock (the RUNNER ingest commits/pulls/pushes in the same
+Ledger notes and their publish run under the ledger writers' ingest.lock (the RUNNER ingest commits/pulls/pushes in the same
 dispatch clone). A side effect that raises never skips the state save (the caps live there); an unreadable state
 file stops the tick instead of resetting the caps.
 
 Dry-run is the DEFAULT. Without --apply it rings nobody, recovers nothing, writes no ledger, and keeps its own
 bookkeeping under state/dry/ only, so a dry week shows what it would have done.
 
-Reused, not copied: testq's tick.lock flock pattern (testq.cmd_tick), schema.dump/utcnow, ingest.publish (commit +
+Reused, not copied: ledger_publish.publish (commit +
 pull --rebase + ledger lint + push of one shard), lease.py's leases via `rimflow next`.
 
     dispatcher.py tick [--apply] [--schedule PATH] [--json]
@@ -75,6 +75,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 if __package__:
     from .settings_source import settings_path
@@ -83,10 +84,8 @@ else:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-TESTQ = os.path.join(REPO, "src", "RimMandrake", "Utils", "testq")
-for _d in (HERE, TESTQ):
-    if _d not in sys.path:
-        sys.path.insert(0, _d)
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 if os.path.dirname(HERE) not in sys.path:
     sys.path.append(os.path.dirname(HERE))          # src/RimMandrake, for contracts (stdlib-only modules)
 from contracts import blind_core as BC, compat as CC, jsonl as CJ  # noqa: E402
@@ -105,13 +104,11 @@ import signal_watch as SW  # noqa: E402
 import incident as IN  # noqa: E402
 import account_pick as AP  # noqa: E402
 import helper_budget as HB  # noqa: E402
-import schema as S  # noqa: E402  (testq: dump, utcnow, parse_ts)
 
 DEFAULT_SCHEDULE = os.path.join(HERE, "dispatcher_schedule.json")
 _DEFAULT_SCHEDULE_REAL = os.path.realpath(DEFAULT_SCHEDULE)
 _SCHED_SOURCE = "src/RimMandrake/rimflow/dispatcher_schedule.json"
 SHARD_REL = os.path.join("infrastructure", "state", "ledger", "events", "DISPATCHER.jsonl")
-GAME_NEEDS = ("bridge", "game-up", "deploy")
 OPEN_STATES = ("proposed", "ready", "doing", "built", "validated")   # model.OPEN_STATES (selftest pins them equal)
 HANDOFF = ("claim", "start")            # plus a lease event with action take
 
@@ -157,10 +154,6 @@ STEPS_MAX_BYTES = 2 * 1024 * 1024
 
 class Fenced(Exception):
     """The metronome generation this tick acts for is no longer the live one: it starts nothing more."""
-
-
-class BeatSpent(Exception):
-    """The metronome beat's deadline is too close to start another act: the rest waits for the next beat."""
 
 
 class StepCut(BaseException):
@@ -249,6 +242,18 @@ DEFAULT_RECOVER = ["{clone}/src/RimMandrake/Utils/claude_bounded.sh", "--bg", "-
 
 class ScheduleInvalid(Exception):
     pass
+
+
+def dump(obj, path):
+    """Write JSON atomically and synced before the rename (a machine crash seconds after an unsynced write left a
+    state file unreadable, 2026-12-25). The temp name is per thread: two writers sharing one lose it to each other."""
+    tmp = "%s.tmp.%d.%d" % (path, os.getpid(), threading.get_ident())
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, indent=1, sort_keys=True, default=str)
+        fh.write("\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
 
 
 def load_schedule(path=None):
@@ -557,9 +562,6 @@ def incident_step(sch, st, obs, now, act, gate=None):
         act(do="alarm", kind="incident:ledger", note=True, conductor_log=True, why="told.jsonl does not read: no incident moved",
             raise_first="The incident ledger is torn.")
         return
-    if any(str(r.get("metric") or r.get("cause") or "").startswith("reserve-work:") for r in rows):
-        import reserve_work as RW
-        stand(st, "reserve-work", RW.standing(now), now)
     cursor = (st.get("incident") or {}).get("cursor", 0)
     handoffs = reader["handoffs"]() if reader.get("handoffs") else None
     res = IN.step(reader["table"](), rows, reader["status"](), now, cursor=cursor if cursor <= len(rows) else 0,
@@ -1753,17 +1755,17 @@ def route_note(sch, item, text, rx=None, blind_text=None):
 
 
 def publish(n):
-    import ingest
-    if not n and not ingest.unpublished(SHARD_REL):
+    import ledger_publish
+    if not n and not ledger_publish.unpublished(SHARD_REL):
         return None
-    return ingest.publish(n, shard_rel=SHARD_REL, message="ledger: DISPATCHER notes (%d)" % n)
+    return ledger_publish.publish(n, shard_rel=SHARD_REL, message="ledger: DISPATCHER notes (%d)" % n)
 
 
 # budget: danger=a child that does not die holds the Dispatcher's tick; its reach leaves no record; no record of its run
 def publish_bounded(n, timeout, argv=None, kill_wait=10, env=None):
-    """publish(n) in a child process (its own process group) killed when it outlives timeout: ingest.publish's git
+    """publish(n) in a child process (its own process group) killed when it outlives timeout: ledger_publish.publish's git
     calls each wait up to 300 s, and a hung push must not carry the tick past the service's 600 s. A killed
-    publish leaves its commit local; the next tick's publish retries it (ingest.unpublished), and a rebase it left
+    publish leaves its commit local; the next tick's publish retries it (ledger_publish.unpublished), and a rebase it left
     half done is aborted there (review round R, A)."""
     if timeout <= 0:
         return "publish skipped: tick budget spent (the next tick retries)"
@@ -1812,12 +1814,12 @@ def publish_bounded(n, timeout, argv=None, kill_wait=10, env=None):
 
 # budget: danger=a peer that holds ingest.lock holds the tick; ends no work: the notes and the publish wait for the next beat
 def git_lock(wait_s=90):
-    """testq's ingest.lock: the RUNNER ingest commits, pull --rebases and pushes in this same dispatch clone. Our note
+    """the ledger writers' ingest.lock: the RUNNER ingest commits, pull --rebases and pushes in this same dispatch clone. Our note
     appends (an unstaged DISPATCHER.jsonl) and our publish must not interleave with its pull --rebase, or each makes
     the other's rebase refuse. -> an open locked file, or None when it stayed busy for wait_s."""
-    import testq
-    testq.ensure_dirs()
-    lk = open(testq.q("ingest.lock"), "w")
+    folder = os.environ.get("TESTQ_QUEUE", "/mnt/d/ClaudeWork/rimmandrake/testq")   # the ledger writers' one lock folder
+    os.makedirs(folder, exist_ok=True)
+    lk = open(os.path.join(folder, "ingest.lock"), "w")
     end = time.time() + wait_s
     while True:
         try:
@@ -1894,7 +1896,7 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
         its starvation and stuck bookkeeping and the stuck alarm."""
         t0 = time.time()
         try:
-            out = do_publish(n)       # also retries an earlier publish that stopped (ingest.unpublished)
+            out = do_publish(n)       # also retries an earlier publish that stopped (ledger_publish.unpublished)
         except Exception as e:  # noqa: BLE001
             out = "error: %s: %s" % (type(e).__name__, str(e))
         took = time.time() - t0
@@ -2116,14 +2118,7 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                         # the off switch and PAUSE again, now: decide() read them before the ingest.lock wait
                         off = do_off(RL.wsl_path(role.get("off_file") or ""))
                         paused = do_paused()
-                        held_alarms = RL.alarm_switch_holds(a.get("seen") or ()) if a.get("mode") == "alarm" else {}
-                        if held_alarms:
-                            for item, why in held_alarms.items():
-                                actions.append(dict(RL.alarm_switch_note(a["role"], item, why), at=iso(now)))
-                            a["note"] = False
-                            res = "held at launch: " + ", ".join(held_alarms)
-                            RL.unlaunch(st.setdefault("roles", {}).setdefault(a["role"], {}), a["unit"])
-                        elif off is not None or paused or not role.get("enabled"):
+                        if off is not None or paused or not role.get("enabled"):
                             res = "held at launch: %s" % (
                                 ("PAUSE (%s)" % paused) if paused else ("off switch %s (%s)" % (
                                     role.get("off_file"), off or "no reason given")) if off is not None
@@ -2146,17 +2141,6 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                             refused_early = bool((role.get("_prepared") or {}).get("refused"))
                             # the run is recorded BEFORE systemd-run: a raise after the unit started (a timeout, a
                             # failed MainPID query) must not leave a launched role untracked (review round Q 4)
-                            if a.get("concept") and not refused_early:
-                                # the stage machine opens the run now (decide only previewed it): the packet hashes
-                                # and the budget reservation are written before the run exists, so a refusal here is
-                                # a launch that never happened (the except below gives the slot back)
-                                # without a second fetch: decide's preview fetched origin this tick (2 git fetches,
-                                # ~1.2 s each, in the beat: RIMMANDRAKE_FIT_DISPATCH_TICK_IN_ITS_BEAT)
-                                parent = (a.get("run_now") or {}).get("parent")    # RL.with_parent
-                                fx.get("stage_open", RL.stage_open)(a["concept"], a["unit"], a["budget"], commit=True,
-                                                                    sync=False, **({"parent": parent} if parent else {}))
-                                if role.get("runner") == "codex":
-                                    RL.stage_runner(a["concept"], a["unit"], "codex")
                             out_p, err_p = RL.run_paths(root, a["unit"])
                             runs = st.setdefault("roles", {}).setdefault(a["role"], {}).setdefault("runs", [])
                             # the scope and the marker are known before systemd-run and persisted with the run:
@@ -2168,15 +2152,12 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                                        mode=a["mode"], budget=a["budget"], slot=a["slot"],
                                        item=a["ticket"], seat=seat, runner=role.get("runner", "claude"),
                                        run_max_s=a.get("run_max_s"), state="running", tokens=None,
-                                       **({"concept": a["concept"]} if a.get("concept") else {}),
-                                       # the alarm items an alarm run works: red_dispatch reads them on runs.json
+                                       # the alarm items an alarm run works, for a reader of runs.json
                                        **({"seen": list(a["seen"])} if a.get("seen") else {}),
                                        # the act record it owes, read at its end (act_record.py): its kind, and for
                                        # the scheduled check the Conductor log's size now (a resume carries its first)
                                        **({"act_kind": a["act_kind"]} if a.get("act_kind") else {}),
                                        **AR.launch_marks(a.get("act_kind"), conductor_log_path(sch), a.get("log_at")),
-                                       **({"parent": a["run_now"]["parent"]} if (a.get("run_now") or {}).get("parent")
-                                          else {}),
                                        # a resume (role_launch.resume_due): its chain, so a resumed death counts on
                                        **({"resume_of": a["resume_of"], "resume_n": a.get("resume_n"),
                                            "resume_error": a.get("resume_error")}
@@ -2216,14 +2197,6 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                                         a["note"] = False
                                     rs["held_control_key"] = a["slot"]
                                     RL.unlaunch(rs, a["unit"])
-                                    if a.get("concept"):
-                                        # never launched: the stage's open run is dropped, uncharged, and its open
-                                        # row taken back: a held start leaves no stage entry (22 refused starts left
-                                        # 44 rows: RIMMANDRAKE_FIX_ROLE_START_CHECK_RUNS_STALE_CLONE_CODE)
-                                        try:
-                                            fx.get("stage_unopen", RL.stage_unopen)(a["concept"], a["unit"])
-                                        except Exception:  # noqa: BLE001 - the next open charges it instead
-                                            pass
                                 elif not ok:
                                     # the note says the true outcome (review V, V4); a retry of the same job that
                                     # fails again is noted once: the journal and the rate-limited alarm keep the rest
@@ -2238,11 +2211,6 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                                     # or event is given back so the next tick retries it; a raise leaves the run
                                     # tracked (it may have started) and keeps the mark, so it is not launched twice.
                                     back = run not in runs and RL.unlaunch(rs, a["unit"])
-                                    if run not in runs and a.get("concept"):
-                                        try:     # never launched: the stage's open run is dropped, uncharged
-                                            fx.get("stage_abort", RL.stage_abort)(a["concept"], a["unit"])
-                                        except Exception:  # noqa: BLE001 - the next open charges it instead
-                                            pass
                                     actions.append(launch_failed_action(a, out, back, iso(now)))
                                 else:
                                     rs.pop("launch_failed_key", None)
@@ -2305,32 +2273,25 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                                 a.get("role"), a.get("unit"), res, "its slot/event stays due and is retried"
                                 if back else "no reservation to give back")))
                 if a.get("note") and sch.get("ledger_notes"):
-                    if a.get("switch_wait"):
-                        item, text = a["ticket"], a["why"]
-                    else:
-                        who = (a["do"], a.get("seat") or a.get("role") or "")
-                        item, text = route_note(sch, SR.note_item(a.get("ticket")) or sch.get("alarm_item"),
-                                                "dispatcher %s %s: %s" % (
-                            who + (a.get("evidence") or a.get("why") or a.get("ring_id") or "",)),
-                            blind_text=RL.blind_note(a.get("blind")))
+                    who = (a["do"], a.get("seat") or a.get("role") or "")
+                    item, text = route_note(sch, SR.note_item(a.get("ticket")) or sch.get("alarm_item"),
+                                            "dispatcher %s %s: %s" % (
+                        who + (a.get("evidence") or a.get("why") or a.get("ring_id") or "",)),
+                        blind_text=RL.blind_note(a.get("blind")))
                     if item and item != (a.get("ticket") or sch.get("alarm_item")):
                         a["noted_on"] = item
                     if not item:
                         if a.get("ticket") or sch.get("alarm_item"):
                             a["ledger"] = "not noted: token values on a token-blind item and no token_notes_item"
                     elif not ledger_ok:
-                        a["ledger"] = "not noted: testq ingest.lock busy (the journal holds it)"
+                        a["ledger"] = "not noted: ingest.lock busy (the journal holds it)"
                     elif time.time() >= deadline or (beat and deadline - time.time() < beat_cost(st, "note") + (
                             beat_cost(st, "publish") if st.get("publish_starved") else 0.0)):
                         a["ledger"] = "not noted: tick budget spent (the journal holds it)"
                     else:
                         t0 = time.time()
                         try:
-                            if a.get("switch_wait"):
-                                import report_cards as RC
-                                ok, out = RC.note_switch_wait(item, text, do_note)
-                            else:
-                                ok, out = do_note(item, text)
+                            ok, out = do_note(item, text)
                         except Exception as e:  # noqa: BLE001 - a rimflow timeout
                             ok, out = False, "%s: %s" % (type(e).__name__, str(e))
                         took = time.time() - t0
@@ -2340,7 +2301,7 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                             measure_cost(st, "note", took)
                         else:           # killed at the deadline: it took at least that long
                             measure_cost(st, "note", max(took, beat_cost(st, "note")))
-                        notes += ok and not (a.get("switch_wait") and out == "already noted")
+                        notes += ok
                         a["ledger"] = "noted" if ok else "note failed: " + out
             if stamped:      # a stamp means somebody was told: an alarm no destination took is retried next tick
                 told = a.get("ledger") == "noted" or (a.get("conductor_log") and str(res).startswith("conductor log appended"))
@@ -2699,9 +2660,9 @@ def running_runs(st):
 
 def save(st, root):
     """state.json, then the registry. The registry write never fails the state save."""
-    S.dump(st, os.path.join(root, "state.json"))
+    dump(st, os.path.join(root, "state.json"))
     try:
-        S.dump({"roles": running_runs(st), "saved_at": time.time()}, runs_path(root))
+        dump({"roles": running_runs(st), "saved_at": time.time()}, runs_path(root))
     except Exception:  # noqa: BLE001 - the next save retries; state.json above is the authority
         pass
 
@@ -2741,7 +2702,7 @@ def supervise_registry(sch, root, apply, now, obs, fx, why):
     try:
         execute(acts, sch, stub, root, apply, now, fx)
     finally:
-        S.dump({"roles": running_runs(stub), "alarms": stub["alarms"], "saved_at": time.time()}, runs_path(root))
+        dump({"roles": running_runs(stub), "alarms": stub["alarms"], "saved_at": time.time()}, runs_path(root))
     return acts
 
 
@@ -2840,7 +2801,7 @@ def tick(sch, apply, obs=None, now=None, fx=None, still_owner=None, beat_end=Non
     beat_end = beat_deadline() if beat_end is None else beat_end
     root = state_root(apply)
     os.makedirs(root, exist_ok=True)
-    with open(os.path.join(root, "tick.lock"), "w") as lk:        # testq.cmd_tick's pattern
+    with open(os.path.join(root, "tick.lock"), "w") as lk:
         try:
             fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

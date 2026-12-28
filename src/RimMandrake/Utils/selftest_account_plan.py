@@ -2131,71 +2131,6 @@ def NEW(p=None):
 LVL = {"steven": R(90, 100), "system": R(80, 110), "lukas": R(18, 120)}
 
 
-def t_can_use_is_the_one_answer_for_a_new_run():
-    n = "can_use_is_the_one_answer_for_a_new_run"
-    p = NEW()
-    rc, text = AP.can_use(p, F("lukas", LVL), "lukas")
-    check(n + ": the live account above its line, no notice: yes", rc == AP.OK and text.startswith("yes"), text)
-    rc, text = AP.can_use(p, F("lukas", LVL), "steven")
-    check(n + ": an account that is not live on this machine: NO, and the line names the live one",
-          rc == AP.NO and "lukas is" in text, text)
-    rc, text = AP.can_use(p, F(None, LVL, live_why="the switcher is silent"), "lukas")
-    check(n + ": the live account unknown: COULD NOT LOOK, never yes", rc == AP.COULD_NOT_LOOK and "COULD NOT LOOK" in text, text)
-    rc, text = AP.can_use(p, F("lukas", LVL, notice=NT("stop")), "lukas")
-    check(n + ": the actuator's fresh stop notice: NO", rc == AP.NO and "stopped" in text, text)
-    rc, text = AP.can_use(p, F("lukas", LVL, notice=NT("soft", drain=True)), "lukas")
-    check(n + ": the actuator's fresh drain notice: NO", rc == AP.NO and "draining" in text, text)
-    rc, text = AP.can_use(p, F("lukas", LVL, notice=NT("soft", drain=True, age_s=21 * 60)), "lukas")
-    check(n + ": a drain notice older than 20 min refuses nothing: the plan decides now", rc == AP.OK and "decided now" in text, text)
-    rc, text = AP.can_use(p, F("lukas", LVL, notice=NT("none", warning="ACCOUNT WARNING, not a stop")), "lukas")
-    check(n + ": the warning zone's notice refuses nothing", rc == AP.OK, text)
-    zone = {**LVL, "lukas": R(2, 120)}
-    d = AP.decide(p, F("lukas", zone))
-    rc, text = AP.can_use(p, F("lukas", zone), "lukas")
-    check(n + ": inside the warning zone a new run starts", d.get("warning") and rc == AP.OK, (d, text))
-    line = {**LVL, "lukas": R(1, 120)}
-    rc, text = AP.can_use(p, F("lukas", line, runs=RUN), "lukas")
-    check(n + ": at its line with a run live (decided now): NO, with the reason line", rc == AP.NO and "line" in text, text)
-    near = {**LVL, "lukas": R(4, 120, age=30.0)}
-    rc, text = AP.can_use(p, F("lukas", near, runs=RUN), "lukas")
-    check(n + ": a level not confirmed near the line, decided now: NO", rc == AP.NO and "confirm" in text, text)
-    pub = {"at": AP.iso(NOW - 120), "shadow": False, "rev": p.get("rev"), "account": "lukas", "do": "normal",
-           "why": "lukas live at 4%: it stays (the pass read it after its poll)"}
-    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published=pub), "lukas")
-    check(n + ": the decision that the last pass published is the answer while it is fresh", rc == AP.OK and "the pass of" in text, text)
-    rc, text = AP.can_use(p, F("lukas", LVL, published={**pub, "do": "soft", "why": "planted soft"}), "lukas")
-    check(n + ": a published soft decision: NO", rc == AP.NO and "planted soft" in text, text)
-    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published={**pub, "at": AP.iso(NOW - 21 * 60)}), "lukas")
-    check(n + ": a published decision older than 20 min is not the answer", rc == AP.NO and "decided now" in text, text)
-    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published={**pub, "account": "steven"}), "lukas")
-    check(n + ": nor one for another account", rc == AP.NO, text)
-    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published={**pub, "shadow": True}), "lukas")
-    check(n + ": nor a shadow pass's", rc == AP.NO, text)
-    rc, text = AP.can_use(p, F("lukas", near, runs=RUN, published={**pub, "rev": 999}), "lukas")
-    check(n + ": nor one of another plan revision (a write binds at the next read)", rc == AP.NO, text)
-    rc, text = AP.can_use(copy.deepcopy(OPEN), F("lukas", line, runs=RUN, notice=NT("soft", drain=True)), "lukas")
-    check(n + ": the actuator's fresh notice of a drain refuses", rc == AP.NO and "draining" in text, text)
-    fresh(NEW(), F("lukas", line, runs=RUN))
-    rc, text = acct("can-use")
-    check(n + ": `./acct can-use` with no account asks for the live account of this machine: exit 1 at its line",
-          rc == AP.NO and text.startswith("NO"), (rc, text))
-    rc, text = acct("can-use", frame=F("lukas", LVL))
-    check(n + ": and exit 0 above it", rc == AP.OK and text.startswith("yes"), (rc, text))
-    import detached_helper as DH
-    (TMP / "frame.json").write_text(json.dumps(F(None, LVL, live_why="the switcher is silent")))
-    rc, text, role = AP.launch_gate(NOW)
-    check(n + ": on the deciding machine a gate that cannot look says so (exit 2) and its launcher refuses nothing",
-          rc == AP.COULD_NOT_LOOK and role == "decider" and DH.drain_refusal(NOW, {}, None) is None, (rc, text, role))
-    (TMP / "frame.json").write_text(json.dumps(F("lukas", line, runs=RUN)))
-    r = DH.drain_refusal(NOW, {}, None)
-    check(n + ": the launcher refuses a new run at the line, with the gate's mark and the reason",
-          bool(r) and r.startswith("refused: ACCOUNT GATE (./acct can-use): ") and "line" in r, r)
-    import maturation_autonomy as MA
-    check(n + ": and the pipeline reads that refusal as a wait that ends by itself, no fault", bool(MA.WAIT_REFUSAL.search(r or "")), r)
-    check(n + ": the launcher's gate has no notice reader of its own (one definition)",
-          "notice_refusal" in Path(DH.__file__).read_text() and '"draining"' not in Path(DH.__file__).read_text())
-
-
 def t_a_carried_run_goes_until_the_line():
     n = "a_carried_run_goes_until_the_line"
     p = NEW()
@@ -3224,17 +3159,10 @@ def t_scan_tick_publishes_agy(measure_cost=False):
     p["steps"].append({"name": "agy", "use": "agy", "leave": 0})
     rows = {"steven": R(90, 100), "system": R(80, 110), "lukas": R(60, 120)}
     slow = F("lukas", rows, slow_at=NOW, agy={**AP.reading(R(80, 2), NOW), "burn_h": 1})
-    bms = []
 
     def one_pass(decider, numbers, **kw):
         decider(rows, "lukas", NOW, {}, {}, {}, polled=True, live_runs=[])
         return AP.OK
-
-    class Demand:
-        timed_pass = staticmethod(lambda **kw: None)
-
-    class Count:
-        timed_pass = staticmethod(lambda **kw: bms.append(kw["bm"]))
 
     with patch.dict(os.environ), contextlib.ExitStack() as stack:
         if measure_cost:
@@ -3245,8 +3173,6 @@ def t_scan_tick_publishes_agy(measure_cost=False):
         gather = stack.enter_context(patch.object(AP, "gather", return_value=slow))
         srev = stack.enter_context(patch.object(AP, "plan_store_rev", return_value=7))
         stack.enter_context(patch.object(AP, "_store_read_plan", return_value={"ok": True, "plan": p, "store_rev": 7}))
-        stack.enter_context(patch.object(AP, "_demand_mod", return_value=Demand))
-        stack.enter_context(patch.object(AP, "_live_count_mod", return_value=Count))
         stack.enter_context(patch.object(AP, "flush_ledger"))
         stack.enter_context(patch.object(AP, "agy_reading", return_value=slow["agy"]))
         stack.enter_context(patch.object(AP.os, "cpu_count", return_value=14))
@@ -3266,8 +3192,7 @@ def t_scan_tick_publishes_agy(measure_cost=False):
                   (codex.call_count, genai.call_count, cache))
     published = AP.read_json(AP.plan_dir() / "burn_mode.json")
     check(n + ": published pool agrees with the direct burn-mode answer", published == AP.burn_mode(p, slow), published)
-    check(n + ": both published and live-count burn mode include agy on", "agy" in published["on"]
-          and bms == [published], (published, bms))
+    check(n + ": the published burn mode includes agy on", "agy" in published["on"], published)
 
 
 def t_scan_requested_target_outside_choices():
@@ -3361,14 +3286,11 @@ def t_scan_history_reads_only_owed_or_latest():
     check(n + ": history for undo stays complete and ordered", len(full) == 1002
           and [r["rev"] for r in full] == list(range(1, 1003)), len(full))
     check(n + ": owed suffix has the same records as full history", AP.history(after_rev=1000) == full[-2:])
-    import importlib.util
     from types import SimpleNamespace
     notes = []
     ing = SimpleNamespace(rimflow=lambda *a: (notes.append(a) or (0, "noted")), publish=lambda *a, **k: "published")
-    spec = SimpleNamespace(loader=SimpleNamespace(exec_module=lambda module: None))
     AP.write_atomic(AP.plan_dir() / "ledger_sent.json", {"rev": 1000})
-    with patch.object(importlib.util, "spec_from_file_location", return_value=spec), \
-         patch.object(importlib.util, "module_from_spec", return_value=ing):
+    with patch.dict(sys.modules, ledger_publish=ing):
         AP.flush_ledger({**p, "ledger_item": "fixture"})
     check(n + ": owed note survives and unowned revisions are marked sent", len(notes) == 1
           and "rev 1001" in notes[0][3] and AP.read_json(AP.plan_dir() / "ledger_sent.json")["rev"] == 1002, notes)
@@ -3500,17 +3422,6 @@ def t_scan_cli_gathers_only_when_needed():
         {"account": "lukas", "source": "MEASURED", "measured_at": AP.iso(r1 + 600), "week_pct_used": 10, "week_resets_at": AP.iso(r1 + AP.WEEK)},
     ]
 
-    class FakeDemand:
-        reading = {"at": AP.iso(NOW), "accounts": {}}
-        read_demand = classmethod(lambda cls, d: cls.reading)
-        build_demand_line = staticmethod(lambda pl, f, snap, now=None: {"at": AP.iso(now), "built": True})
-        format_demand = staticmethod(lambda r, now=None: "DEMAND ok")
-
-    class FakeCount:
-        LIVE_COUNT_FILE = "live_count.json"
-        read_live_count = staticmethod(lambda d: {"status": "MEASURED", "max_live": 3})
-        format_live_count = staticmethod(lambda r, now=None: "MOD LIVE COUNT 3")
-
     with patch.dict(os.environ), contextlib.ExitStack() as stack:
         os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None)
         stack.enter_context(patch.object(AP, "load_plan", return_value=(p, None)))
@@ -3526,8 +3437,6 @@ def t_scan_cli_gathers_only_when_needed():
         genai = stack.enter_context(patch.object(AU, "read_genai_status", return_value=["absent", None]))
         gather = stack.enter_context(patch.object(AP, "gather", wraps=AP.gather))
         srows = stack.enter_context(patch.object(AP, "series_rows", return_value=series))
-        stack.enter_context(patch.object(AP, "_demand_mod", return_value=FakeDemand))
-        stack.enter_context(patch.object(AP, "_live_count_mod", return_value=FakeCount))
 
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -3537,25 +3446,6 @@ def t_scan_cli_gathers_only_when_needed():
               and codex.call_count == 0 and genai.call_count == 0 and agy.call_count == 1
               and not frame_file.exists(),
               (rc, buf.getvalue(), gather.call_count, codex.call_count, genai.call_count, agy.call_count, frame_file.exists()))
-
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            rc = AP.run(["live-count"])
-        check(n + ": live-count answers without gather", rc == AP.OK and "MOD LIVE COUNT 3" in buf.getvalue()
-              and gather.call_count == 0, (rc, buf.getvalue(), gather.call_count))
-
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            rc = AP.run(["demand"])
-        check(n + ": cached demand answers without gather", rc == AP.OK and "DEMAND ok" in buf.getvalue()
-              and gather.call_count == 0, (rc, buf.getvalue(), gather.call_count))
-
-        FakeDemand.reading = None
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            rc = AP.run(["demand"])
-        check(n + ": missing demand falls back to gather once", rc == AP.COULD_NOT_LOOK and gather.call_count == 1,
-              (rc, gather.call_count))
 
         srows.reset_mock()
         buf = io.StringIO()
@@ -4016,7 +3906,7 @@ def main():
               t_fault_preference_switch_drained_at_eighteen_percent, t_fault_plan_change_needed_edit_publish_pull,
               t_fault_hand_hold_six_seconds_before_a_pass, t_fault_stop_and_undo_crossed,
               t_fault_met_request_never_refires,
-              t_can_use_is_the_one_answer_for_a_new_run, t_a_carried_run_goes_until_the_line,
+              t_a_carried_run_goes_until_the_line,
               t_each_machine_on_the_account_gets_its_decision, t_a_machine_at_its_end_is_switched_when_its_runs_end,
               t_a_failed_switch_of_another_machine_is_asked_again_at_the_next_pass,
               t_status_on_a_following_machine_says_its_notice,

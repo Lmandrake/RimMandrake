@@ -114,7 +114,7 @@ class Tests(unittest.TestCase):
 
     def test_audio_requires_real_listening_seal(self):
         sys.path.insert(0,str(HERE.parent/'rimflow'))
-        import judge_beside as J
+        import sealed_looks as J
         with tempfile.TemporaryDirectory() as tmp:
             path,p=packet(Path(tmp))
             good=dict(kind='live_game',scene='sc_wind_audio',look_id='look1',scene_fp='scene1',
@@ -134,7 +134,7 @@ class Tests(unittest.TestCase):
 
     def test_listening_seal_binds_original_audio_manifest(self):
         sys.path.insert(0,str(HERE.parent/'rimflow'))
-        import judge_beside as J
+        import sealed_looks as J
         with tempfile.TemporaryDirectory() as tmp:
             path,p=packet(Path(tmp))
             row=dict(kind='live_game',scene='sc_wind_audio',look_id='look1',scene_fp='scene1',

@@ -89,14 +89,6 @@
    "n": 1,
    "why": "the page shows every run of the stage; nothing is escalated by it"
   },
-  "src/RimMandrake/Utils/nightly_catchup.py::decide::tries >= cap": {
-   "n": 1,
-   "why": "machine brake: starts of the nightly sweep itself; no test or mod is charged"
-  },
-  "src/RimMandrake/Utils/nightly_catchup.py::one_pass::for _ in range(SETTLE_TRIES)": {
-   "n": 1,
-   "why": "polls a unit's state after a start"
-  },
   "src/RimMandrake/Utils/publish.py::_fetch::attempt < 2": {
    "n": 1,
    "why": "the last-try test of the same git fetch ref-lock race loop; no work trial is charged"
@@ -308,10 +300,6 @@
   "src/RimMandrake/rimflow/modledger_backfill.py::fit_said::len(' · '.join((sents[j] for j in sorted(trial)))) <= cap": {
    "n": 1,
    "why": "length of a text"
-  },
-  "src/RimMandrake/rimflow/outside_review_lander.py::tick::for attempt in range(2)": {
-   "n": 1,
-   "why": "re-plans once when origin/main moves while leveling the review plan; on a second move tick returns COULD_NOT_LOOK without charging any review branch or trial, and the next tick runs again"
   },
   "src/RimMandrake/rimflow/judge_calibration_watch.py::tick::b['tries'] >= TRIES": {
    "n": 1,

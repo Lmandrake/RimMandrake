@@ -21,12 +21,9 @@ KEEP_RM_VARS = frozenset((
     # Test-process and publish-door live-read guard markers
     "RM_UNDER_SELFTEST",
     "RM_DOOR_NO_LIVE_READS",
-    # Runner-internal nesting, shared derived cache, and trace/hook plumbing
+    # Runner-internal nesting, shared derived cache, and hook plumbing
     "RM_SELFTEST_NESTED",
     "RM_SELFTEST_CACHE_DIR",
-    "RM_SELFTEST_ARM",
-    "RM_SELFTEST_TRACE",
-    "RM_SELFTEST_TRACE_COVERS",
     "RM_DOOR_READS",
     "RM_DOOR_READS_ROOT",
     "RM_TEST_LIVE_SETTINGS_REPORT",

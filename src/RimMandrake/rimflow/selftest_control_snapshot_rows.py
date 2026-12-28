@@ -24,8 +24,8 @@ import control as C  # noqa: E402
 import control_settings as S  # noqa: E402
 import control_snapshot as SNAP  # noqa: E402
 
-NAME = "ticket_lane.codex_lane.max_live"     # a declared int row that the seeded store holds
-OTHER = "ticket_lane.codex_lane.max_live_reviews"
+NAME = "ticket_lane.opus_cap_usd"     # a declared int row that the seeded store holds
+OTHER = "ticket_lane.load_lag_s"
 
 
 def check(ok, msg, got=None):
@@ -111,7 +111,7 @@ def t_pipe_settings_on_steve_shows_the_copy_its_readers_read():
         conn.execute("UPDATE settings SET value=? WHERE name=?", (json.dumps(other), NAME))
     want = stored(archmagi, NAME)
     doc = SNAP.build(p=archmagi)
-    doc["settings"].pop("ticket_lane.codex_lane.max_live_reviews", None)
+    doc["settings"].pop("ticket_lane.load_lag_s", None)
     copy = os.path.join(TMP, "snapshot.json")
     SNAP.write_local(doc, copy)
     local = store("steve_local")                      # SteveDesktop's own db: its settings rows are nobody's reading
@@ -123,7 +123,7 @@ def t_pipe_settings_on_steve_shows_the_copy_its_readers_read():
             check("%s = %s" % (NAME, json.dumps(want)) in shown and "revision %d" % doc["rev"] in shown,
                   "pipe settings shows the copy's value and revision", shown)
             check("copy" in shown.split("\n")[0], "its first line says it reads Archmagi's copy", shown)
-            gone = "\n".join(S.settings("ticket_lane.codex_lane.max_live_reviews"))
+            gone = "\n".join(S.settings("ticket_lane.load_lag_s"))
             check("MISSING" in gone, "a row the copy lacks reads MISSING from the copy", gone)
             alias = next(iter(S.SETTING_ALIASES), None)
             if alias is not None:

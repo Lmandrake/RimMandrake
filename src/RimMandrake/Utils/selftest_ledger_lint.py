@@ -260,21 +260,6 @@ finally:
     import shutil
     shutil.rmtree(_root, ignore_errors=True)
 
-_cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish_tree_checks.json"),
-                      encoding="utf-8"))
-_rows = [c for c in _cfg["checks"] if c["test"] == "src/RimMandrake/Utils/ledger_lint.py"]
-check("the nightly runs ledger_lint.py over the whole ledger (one nightly_only row, no --rev)",
-      [(bool(str(c.get("nightly_only") or "").strip()), "--rev" in (c.get("args") or ())) for c in _rows],
-      [(True, False)])
-import publish as _P                                               # noqa: E402
-check("the nightly's door list holds the row", ("src/RimMandrake/Utils/ledger_lint.py", ()) in _P.nightly_door_list(
-    os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))), True)
-check("no door or tip-check selection takes the row (it is no per-push cost)",
-      "src/RimMandrake/Utils/ledger_lint.py" in [c["test"] for c in _P.tree_selection(
-          os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), None, _cfg)],
-      False)
-
-
 findings, notes = L.lint()
 for n in notes:
     print("note: " + n)

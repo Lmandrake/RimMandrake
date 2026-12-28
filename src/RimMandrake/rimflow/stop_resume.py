@@ -15,8 +15,7 @@ a hand relaunched it at 05:57). Forensics: D:\\ClaudeWork\\rimmandrake\\conducto
 A run is resumed when detached_helper.killed() says it was killed (a run that wrote its result never is, nor one that
 `pipe stop --kill` killed: detached_helper.stop_resume_may_carry), its end
 falls on a stop (or it has no end and a stop came after its launch), no later run of its item exists, its item is
-still open, it is not the maturation tick's (that tick retries the runs in its own books,
-RIMMANDRAKE_RETRY_RUN_KILLED_BY_ACCOUNT_SWITCH_CYCLE_KEPT) and its return step is done. A note never states spend,
+still open and its return step is done. A note never states spend,
 a limit or what is left of one (Conductor brief 2026-11-17).
 
 A run that a crash of this machine killed is resumed too (page design/specs/2026-12-28-crash-resume/boundary.md): its
@@ -189,41 +188,6 @@ def recent_records(root, now):
     return out
 
 
-TICK_BOOKS = ("ingame_auto", "blind_auto")    # the books whose killed runs the tick retries (maturation_dispatch.retriable)
-
-
-def tick_book_units():
-    """-> the units of the Maturation tick's books on this machine (<state>/maturation/state.json, maturation_dispatch.
-    sdir), each entry's unit and the kills it carries; none when the file is absent or unreadable (the tick then
-    retries nothing of this machine's here, and stop_resume carries the run on)."""
-    d = os.environ.get("RM_MATURATION_DISPATCH_DIR") or os.path.join(DH.state_dir(), "maturation")
-    try:
-        with open(os.path.join(d, "state.json"), encoding="utf-8") as f:
-            st = json.load(f)
-    except (OSError, ValueError):
-        return []
-    out = []
-    for m in (st.get("mods") or {}).values() if isinstance(st, dict) else ():
-        for book in TICK_BOOKS:
-            for e in (m.get(book) or []) if isinstance(m, dict) else ():
-                if isinstance(e, dict):
-                    out += [u for u in [e.get("unit")] + list(e.get("killed_before") or []) if isinstance(u, str) and u]
-    return out
-
-
-def maturation_units(repo):
-    """-> the text of every maturation book: a unit named in one is the maturation tick's to retry. The tick's books are
-    its state.json (tick_book_units); the stage records' runs are read too (the books of before)."""
-    texts = list(tick_book_units())
-    for p in glob.glob(os.path.join(repo, "design", "concepts", "*", "version", "stage_record.json")):
-        try:
-            with open(p, encoding="utf-8", errors="replace") as f:
-                texts.append(f.read())
-        except OSError:
-            continue
-    return "\n".join(texts)
-
-
 def item_closed(repo, item):
     items = os.path.join(repo, "infrastructure", "state", "items")
     if os.path.isfile(os.path.join(items, item + ".md")) or not os.path.isfile(os.path.join(items, "closed", item + ".md")):
@@ -377,10 +341,6 @@ def crash_stop(rec, boot, projects=None, cutoff=CRASH_CUTOFF):
 
 def crash_line(rec, boot, projects=None, world=None):
     """What detached_helper.finish says of a run that a machine restart killed. -> (stop_resume resumes it, the line)."""
-    if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
-        return False, ""        # work_bundle.py decides, and says so itself
-    if rec["unit"] in maturation_units(REPO):
-        return False, "The Maturation tick retries it (named in its books)"
     stop, why = crash_stop(rec, boot, projects)
     if stop:
         world = world or crash_world(REPO)
@@ -537,13 +497,9 @@ def classify(rec, stops, siblings, ctx, now):
     later = relaunch_of(rec, stop, siblings, victim)
     if later:
         return {**base, "act": "mark", "why": "already relaunched as %s" % later, "by": later}
-    if unit in ctx["books"]:
-        return {**base, "act": "skip", "why": "the maturation tick retries it (named in its books)"}
     if item_closed(ctx["repo"], item):
         return {**base, "act": "skip", "why": "%s is closed" % item}
     if crash:
-        if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
-            return {**base, "act": "skip", "why": "its work bundle decides (work_bundle.py)"}
         gate, no = world["gate"](rec, item)
         if no:
             return {**base, "act": "skip" if gate == "voided" else "wait", "why": no}
@@ -598,7 +554,7 @@ def scan(now=None, root=None, plan_dir=None, acct_log=None, repo=None, projects=
     by_item = {}
     for r in recs:
         by_item.setdefault(r["item"], []).append(r)
-    ctx = {"runner": runner, "repo": repo or REPO, "projects": projects, "books": maturation_units(repo or REPO),
+    ctx = {"runner": runner, "repo": repo or REPO, "projects": projects,
            "headroom": headroom(plan_dir, now), "all": sorted(recs, key=lambda x: x.get("at") or 0),
            "crash": crash_world(repo or REPO, crash)}
     ctx["boot"] = functools.lru_cache(maxsize=None)(ctx["crash"]["boot"])      # read once, and only when a run was killed

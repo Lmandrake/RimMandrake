@@ -31,7 +31,7 @@ def level(st, now):
 def t_upkeep_one_fault_never_costs_the_others(d):
     ran = []
     acts = [("clone_sync", boom), ("temporary_stops_lifted", lambda now: (ran.append("stops") or ["mod:X (act 1)"], None)),
-            ("pipe_offs_lifted", lambda now: (None, "store locked")), ("pauses_ended", lambda now: (ran.append("pauses") or [], None))]
+            ("pipe_offs_lifted", lambda now: (None, "store locked")), ("guardian_games", lambda now: (ran.append("pauses") or [], None))]
     rd = U.run("/x", acts, level, now=100.0, d=d)
     check(ran == ["stops", "pauses"], "each act runs although the one before failed: %s" % ran)
     check(rd["faults"] == {"clone_sync": "OSError: disk gone", "pipe_offs_lifted": "store locked"},
@@ -58,7 +58,7 @@ def t_upkeep_a_blind_clone_is_unmeasured(d):
 def t_upkeep_does_the_live_acts(d):
     """The names that the metronome's phase must do; the two ticks they came from are retired."""
     names = [n for n, _ in U.live_acts("/x")]
-    check(names == ["clone_sync", "temporary_stops_lifted", "pipe_offs_lifted", "pauses_ended", "guardian_games",
+    check(names == ["clone_sync", "temporary_stops_lifted", "pipe_offs_lifted", "guardian_games",
                      "queued_launches", "finished_tickets"], "the live acts: %s" % names)
     here = os.path.join(HERE, "..", "Utils", "systemd")
     argv = json.load(open(os.path.join(here, "metronome_phases.json"), encoding="utf-8"))["phases"]["chores"]["argv"]

@@ -1,8 +1,7 @@
 # Boundary: the hand-off record, its journal and its router
 
 Code: `src/RimMandrake/rimflow/handoff_record.py` and its table `src/RimMandrake/rimflow/handoff_routes.json`. Tests: each
-promise has a test of its name in `src/RimMandrake/rimflow/selftest_handoff_record.py`; the replay promise is the
-command `handoff_record.py replay --check`. Design: `design.md` beside this page (Design Version 0.1.1, locked
+promise has a test of its name in `src/RimMandrake/rimflow/selftest_handoff_record.py`. Design: `design.md` beside this page (Design Version 0.1.1, locked
 2026-12-07; 0.1.1 changes §7 steps 2 and 3). The writer switch promises have tests of their names in
 `selftest_handoff_record.py` and `selftest_handoff_record_writers.py` (items
 `RIMMANDRAKE_BUILD_HANDOFF_FORM_ONE_WRITER_ONE_TABLE`, `RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY`). Item `RIMMANDRAKE_BUILD_HANDOFF_FORM_ONE_WRITER_ONE_TABLE`.
@@ -11,7 +10,7 @@ The failure it repairs: the programs of the pipeline write their results as free
 program reads them, so tickets wait for a hand (`measurement.md`: 982 asking lines in two weeks; medians of 200 h and
 more for four kinds) [measured].
 
-Offline simulation: yes (`design.md` §8). The replay runs the real `write` and `route` over the two measured weeks.
+Offline simulation: yes, the tests run the real `write` and `route` on a temporary journal.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -21,10 +20,8 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
   `settle`), or no journal yet.
 - **the-table-in-the-repo.** `handoff_routes.json` as it is committed: `reasons`, `kinds`, `writers` (each `shadow` or
   `live`), `receivers`, `rows`, `inbox_limit_h`, `conductor_reads_journal`.
-- **the-measured-period.** For `replay`: the Conductor log, the ledger and the incident store of Archmagi, read with
-  the rules of `measure.py`. For `census` and `assess`: the Conductor log since each writer's own start.
 - **a-writer-state-file-of-its-own.** `handoff_writers.json` beside the journal (or `RM_HANDOFF_WRITERS`), written only
-  by `set_writer` and `assess`, or absent (no switch yet).
+  by `set_writer`, or absent (no switch yet).
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -35,18 +32,13 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **a-lock-on-a-filesystem-without-flock.** The journal lock is `fcntl.flock` on `handoffs.jsonl.lock`. Two machines
   that write one journal over a share are not serialised; SteveDesktop writes its record into its run record instead
   (`design.md` §7).
-- **an-old-line-that-names-no-subject.** In `replay`, an old line with no item, incident, seat, mod or clone gets the
-  subject `run:<writer>`, so its lines of one kind fold into one case while it is unsettled.
 
 - **a-torn-writer-state-file.** A writer state file that does not parse is read as no switch: each writer has the
   table's start state (its old lines stay, shadow records are not delivered) until the file is repaired. A message
-  says so on stderr; `assess` stops with COULD NOT LOOK (exit 3).
+  says so on stderr.
 
 ## LIMITS
 
-- **switch_rule.events (3) and switch_rule.rare_after_days (3).** Danger and evidence beside the numbers in
-  `handoff_routes.json` and `design.md` §7 step 3: a shadow call on one branch only would switch on one lucky event;
-  a wrong switch is caught by the next assessment.
 - **inbox_limit_h (24 h).** Danger: a record stays forever in the inbox of a program that has stopped. Evidence:
   tickets waited 200 h and more at the median with no program reading them (`measurement.md`, the twenty kinds, rows 1,
   2, 4, 5) [measured]. 24 h until the receivers' longest tick or run is measured; then 10 times that. A row whose act is
@@ -89,6 +81,8 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **each-example-of-section-3-routes-as-written.** Each of the twenty examples of `design.md` §3 routes to the receiver
   that the page names; a third kept-clone try goes to Operations; an Operations refusal goes to the Conductor.
 - **a-shadow-writer-delivers-nothing.** `inbox` holds only the records of live writers.
+- **a-receiver-that-is-gone-leaves-no-call-to-repair-it.** An old record to a program that is no longer in the table's
+  `receivers` is in no inbox and makes no late line.
 - **a-late-record-gives-one-conductor-entry-per-receiver.** Records past their limit stay in their own inbox, marked
   late; the Conductor's inbox holds one entry for each late receiver with the count; a record whose row has no limit is
   never late; nothing is late before its limit.
@@ -97,33 +91,12 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **a-test-never-writes-the-live-journal.** A test process that names the live journal is refused (`test_process.py`).
 - **a-line-that-does-not-parse-is-could-not-look.** A journal line that does not parse raises COULD NOT LOOK; an absent
   journal reads as empty.
-- **the-census-reads-each-writer.** `census` reads `none`, `old`, `partial`, `both`, `cutover` or `form` for each writer,
-  matching old lines to the text of records and of their repeats. `census --check` holds only when each writer reads
-  `form`, `cutover` or `none` and is live (a silent writer still in shadow has not moved).
-- **the-census-counts-each-writer-from-its-own-start.** A line or record from before the writer's start (its
-  `writers_since`, or its last switch) is not counted; `--days` only cuts the count shorter.
-- **a-writer-with-enough-events-switches-and-one-unmatched-holds-only-it.** `assess --apply` switches a shadow writer
-  with `switch_rule.events` events and no fault, and holds a writer with a fault, writing one record that names it;
-  no other writer is held.
-- **a-held-writer-starts-its-own-repair.** A hold files the writer's repair ticket (a note when its ticket is open;
-  the next number after a close) with the check `assess --writer <writer> --check`, which exits 1 while the writer is
-  held and 0 when it is not; the hold's record then names the ticket and routes to nobody. A hold whose ticket cannot be
-  filed routes its record to the Conductor. A test never files on the real ledger.
-- **a-rare-writer-and-a-silent-writer-switch-after-three-days.** After `rare_after_days` of shadow, a writer with at
-  least one event and no fault switches; a writer with none switches only when the replay holds for it.
-- **a-live-writer-whose-record-fails-goes-back-to-shadow.** A live writer with an old line and no record, a record that
-  routes to a gap, or a record settled `refused:` goes back to shadow, its count starting again; `writer <w> shadow`
-  does the same by hand.
-- **the-daily-assessment-run-twice-changes-nothing-the-second-time.** A second `assess --apply` with nothing new
-  writes no record and leaves the writer state file as it was.
 - **a-switch-is-data-and-delivers-only-what-it-wrote-live.** `live()` and `old_line_owed()` read the writer state file;
   a live writer's old line is owed only for a record to the Conductor or the user, or one that was not written; `inbox`
   delivers only records written after the writer switched to live.
 - **a-machine-failure-with-no-ticket-goes-to-the-conductor.** A no-tool or launch-failed record with no ticket (row
   `elsewhere-no-ticket`) routes to the Conductor: the work router's act moves a ticket, and has none to move. The same
   record with a ticket still routes `elsewhere`, to the work router.
-- **the-replay-checks-hold.** `handoff_record.py replay --check` exits 0 only when the replay checks of `design.md` §5
-  hold (tested by the command itself, ticket `RIMMANDRAKE_REPLAY_MEASURED_TWO_WEEKS_THROUGH_HANDOFF_ROUTER`).
 - **shadow-write-records-or-skips-safely.** `shadow_write` normalises epoch/ISO times, falls back to `about` when a
   named ticket is absent from the ledger, skips silently when a test points at the real journal, and never raises to
   break its caller.
@@ -133,24 +106,14 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 Each promise below exercises the §7 writer call sites across the pipeline and has a test of its name in
 `src/RimMandrake/rimflow/selftest_handoff_record_writers.py`.
 
-- **a-line-that-measure-leaves-unclassified-counts-by-its-tag.** A `NEEDS CONDUCTOR (<writer>)` line that `measure.py`
-  does not classify counts for that writer in `census` and `assess` (not in `replay`).
-- **a-live-writer-writes-no-old-line-off-the-conductor.** Each §7 writer site writes its record first and its old line
-  only while `old_line_owed` (the `_live` tests of `selftest_handoff_record_writers.py`).
 - **relay-ends-reads-the-journal-for-a-run-end-with-no-old-line.** `run_host.relay_ends` counts a run end that the
   journal holds as already written (its `_live` test).
 - **a-relayed-run-end-carries-the-hosts-own-record.** `run_host._ENDS_PY` gives each host run end the host's own
   hand-off record (`END_FIELDS`), and `relay_ends` copies it into this journal beside the relayed line: the host's kind,
-  outcome, reason and ticket state, the relayed line as its text, settled at once (the host's receiver acts there), so
-  the census matches the line (`t_relay_copies_the_hosts_end_record_and_the_census_matches_it`,
-  `t_host_ends_script_carries_the_hosts_end_record`).
-- **a-lane-look-line-is-the-lane-looks-not-hands.** Each `NEEDS CONDUCTOR` line of `run_alive`'s lane look (a local
-  hang, a local unowned freeze, a relayed one) carries a record of the writer `run_alive` with the line's text, and
-  `measure.py` classes the line `lane look (run_alive.py)`, so the census counts it for `run_alive` and never for the
-  writer `hand` (`t_run_alive_lane_lines_shadow_and_match_census`; page `design/specs/2026-11-23-run-alive/boundary.md`).
+  outcome, reason and ticket state, the relayed line as its text, settled at once (the host's receiver acts there) (`t_host_ends_script_carries_the_hosts_end_record`).
 - **a-run-end-that-names-a-clone-return-is-still-a-run-end.** `detached_helper._shadow_run_end_line` takes a line for a
   clone return only in `clone_return_text`'s own shape; a killed run whose words say "once its clone is returned" keeps
-  its record (`t_detached_helper_run_ends_and_clone_kept_match_census`).
+  its record.
 
 ## END OF A DETACHED RUN (`selftest_detached_end_record.py`; item `RIMMANDRAKE_FIND_WHY_THE_END_OF_A_DETACHED_RUN_STILL`)
 
@@ -167,11 +130,11 @@ last words are evidence only. Each promise has a test of its name in `selftest_d
   to `nobody`, and writes no log line and no wake.
 - **a-clone-with-unlanded-work-is-named-in-the-record.** The evidence names the clone, its commits ahead and its changed
   files (a ledger shard that finish publishes is not unlanded work). The clone return step acts on the clone.
-- **a-run-that-exits-with-an-error-goes-to-the-work-lane-not-the-conductor.** `failed` with a reason from the status; the
-  Conductor is not told while a program has the record.
+- **a-run-that-exits-with-an-error-is-told-to-the-conductor.** `failed` with a reason from the status; the Conductor
+  log gets the line and the window is woken, for no program launches a ticket again.
 - **a-run-left-open-goes-to-its-continuation-not-the-conductor.** Kind `run ended: work set down (LEFT OPEN)` to `nobody`
   (`left_open_continue` plans the one continuation in the same step and writes its own records).
-- **a-system-kill-goes-to-the-void-lane.** A timeout, a signal or a machine restart is `killed-system`; a pipe stop is
+- **a-system-kill-is-told-to-the-conductor.** A timeout, a signal or a machine restart is `killed-system`; a pipe stop is
   `killed-by-stop`; the evidence says who ended the run.
 - **a-spend-stop-is-told-apart-from-a-failure.** Kind `a stopped run resumed or parked`.
 - **an-end-with-no-final-message-still-gets-a-correct-record.** With no result file or unparsable prose the facts alone
@@ -179,10 +142,6 @@ last words are evidence only. Each promise has a test of its name in `selftest_d
 - **a-filing-refusal-left-unanswered-reaches-the-conductor-by-the-table.** Reason `filing-refused`, no program, so the
   Conductor; the old line stays for a record to the Conductor.
 - **a-direct-line-end-reaches-the-conductor.** Kind `direct line run ended`.
-- **each-run-end-log-line-matches-its-record-in-the-daily-assessment.** Every old line written by `finish` uses the
-  same text as its one hand-off record, including a killed direct run, an unanswered filing refusal and a failed run
-  in shadow. The structured facts stay in `evidence`; the census matches the line and assessment does not hold the
-  writer for a missing record. A line without a matching record still fails the census.
 - **a-ticket-that-could-not-be-read-is-could-not-look-and-still-routed.** Reason `no-result`, to `run_end_class`.
 - **a-record-the-form-would-refuse-is-repaired-and-written.** The end step checks the form first; a refused record is
   written as an end whose outcome is unknown, with the refusal named. A run end is never dropped.

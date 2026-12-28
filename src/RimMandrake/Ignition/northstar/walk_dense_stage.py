@@ -118,9 +118,8 @@ def verify_quiet_site(c, say):
     """Read jawa/site_census across every loaded map (green room map 0 and stage map 1) and refuse if any hostile,
     dormant, fogged, lord, threat structure, fire, downed/mental colonist or foreign game condition remains."""
     import site_watch as SW
-    import walk_look as WL
     reading = SW.census(lambda tool, params: stage_map.call(c, tool, **params), trigger="walk_dense_stage")
-    j = SW.judge([reading], list(WL.WALK_DECLARED))
+    j = SW.judge([reading], list(SW.WALK_DECLARED))
     if j["state"] == SW.BREACH:
         raise stage_map.Stop(1, "dense stage is not quiet after make: %s" % "; ".join(SW.lines(j["breaches"])[:8]))
     if j["state"] == SW.UNREAD:

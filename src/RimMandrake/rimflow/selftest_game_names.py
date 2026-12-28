@@ -76,82 +76,6 @@ def _model():
     return model
 
 
-# --- (a) readers --------------------------------------------------------------------------------------------------
-def t_every_reader_prints_the_games_name_never_a_bare_letter():
-    want = {"a": "ArchBig", "b": "ArchSmall"}
-    for g, name in want.items():
-        for st in ({"state": "FREE"}, {"state": "HELD", "seat": "BENCH", "holder": "BENCH"},
-                   {"state": "UNKNOWN", "cause": "x"}, {"state": "HIS_HOLD", "pipe_hold": "walk"}):
-            line = GL.line(dict(st, game=g))
-            check(name in line and not BARE.search(line), "game_lock line %s %s names %s" % (g, st["state"], name), line)
-        r = GL._res(False, 75, g, "HELD by X")
-        check(name in r["line"] and not BARE.search(r["line"]), "game_lock refusal for %s names %s" % (g, name),
-              r["line"])
-    with host("stevedesktop"):
-        check(GL.line({"game": "a", "state": "FREE"}).startswith("Steve1"), "on SteveDesktop game_lock says Steve1",
-              GL.line({"game": "a", "state": "FREE"}))
-        check(GN.show("b") == "Steve2", "on SteveDesktop letter b is Steve2", GN.show("b"))
-
-    # game_instance status and brief, with the process list and locks stubbed
-    saved = GI.games, GL.query
-    try:
-        GI.games = lambda *a, **k: [{"instance": "b", "pid": 42}]
-        GL.query = lambda g, pipe=True, path=None: {"game": g, "state": "FREE", "line": GL.line({"game": g,
-                                                                                              "state": "FREE"})}
-        lines = GI.status_lines()
-        text = "\n".join(lines)
-        check("ArchBig" in text and "ArchSmall" in text and not BARE.search(text),
-              "game_instance status names ArchBig and ArchSmall", text)
-        check(lines[0].startswith("ArchBig") and lines[1].startswith("ArchSmall"),
-              "game_instance status rows start with the game's name", text)
-    finally:
-        GI.games, GL.query = saved
-    b = GI.brief("b", full_list=["full_check"])
-    check("ArchSmall" in b and "ArchBig" in b and not BARE.search(b), "the run brief for ArchSmall names both games",
-          [m.group(0) for m in BARE.finditer(b)])
-    a = GI.brief("a")
-    check("ArchBig" in a and not BARE.search(a), "the run brief for ArchBig names it", a[:300])
-
-    # ./pipe show's per-game lines and a switch's description
-    saved = GL.games, GL.lock_path, GL.query
-    try:
-        GL.games = lambda: ["a", "b"]
-        GL.lock_path = lambda g: "/x/%s" % g
-        GL.query = lambda g, pipe=True, path=None: {"game": g, "state": "HELD", "seat": "BENCH",
-                                                    "line": GL.line({"game": g, "state": "HELD", "holder": "BENCH"})}
-        for short in (True, False):
-            text = "\n".join(C.game_lines(short=short))
-            check("ArchBig" in text and "ArchSmall" in text and not BARE.search(text),
-                  "pipe show game lines (short=%s) name both games" % short, text)
-    finally:
-        GL.games, GL.lock_path, GL.query = saved
-    d = C.describe({"layer": "owner", "scope": "game:b", "date": "2026-11-22", "said": "walk", "why": ""})
-    check("ArchSmall" in d and not BARE.search(d), "a game switch's description names ArchSmall", d)
-    # `pipe undo` of a game's OFF names the game (polish line of 2026-11-22, taken 2026-11-26)
-    C.init(os.environ["RM_CONTROL_DB"])
-    off = C.switch("game:b", True, "selftest: undo names the game")
-    u = C.undo(off["act"]["id"] if isinstance(off.get("act"), dict) else off.get("act"), "selftest: undo names the game")
-    check(u["ok"] and "ArchSmall" in u["line"] and not BARE.search(u["line"]), "pipe undo of a game OFF names ArchSmall",
-          u["line"])
-
-    # the tick's reasons per game
-    import maturation_dispatch as MD
-    games, whys = MD.pick_game({"game_instances": ["a", "b"]}, lambda p, game="a": (False, "busy"), "visit",
-                               hold=lambda g: "his walk" if g == "a" else None)
-    text = "; ".join(whys)
-    check(games is None and "ArchBig" in text and "ArchSmall" in text and not BARE.search(text),
-          "the tick's reasons name ArchBig and ArchSmall", text)
-
-    # rimflow bridge who for another game
-    import cli
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        cli._who_lines({"state": "FREE", "game": "b", "line": GL.line({"game": "b", "state": "FREE"})}, "archmagi.b")
-    text = out.getvalue()
-    check("ArchSmall" in text and "archmagi.b bridge" not in text and not BARE.search(text),
-          "bridge who for archmagi.b names ArchSmall", text)
-
-
 # --- (b) inputs ---------------------------------------------------------------------------------------------------
 def t_every_input_takes_a_name_in_any_case_and_the_old_keys_and_both_reach_one_lock():
     forms = {"a": ("ArchBig", "archbig", "ARCHBIG", "a", "A", "game:a", "archmagi", "archmagi.a", "game:ArchBig"),
@@ -285,8 +209,7 @@ def run_all(tests):
 
 def main():
     global QUIET
-    tests = (t_every_reader_prints_the_games_name_never_a_bare_letter,
-             t_every_input_takes_a_name_in_any_case_and_the_old_keys_and_both_reach_one_lock,
+    tests = (t_every_input_takes_a_name_in_any_case_and_the_old_keys_and_both_reach_one_lock,
              t_an_unknown_name_is_refused_by_name_never_a_default_game,
              t_another_machines_game_is_its_key_never_a_letter_here,
              t_a_refusal_names_every_game_of_this_machine,

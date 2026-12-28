@@ -165,10 +165,7 @@ def t_a_record_never_changes_what_a_non_record_selects():
 # file in a clone of the tree and running the 65 + 43 tests that table-only and verdicts-only publishes had selected:
 # only these changed verdict. Their rows declare what they read, so a record-only change still runs them.
 LIVE_READERS = {
-    "src/RimMandrake/rimflow/selftest_scene_size.py": "design/concepts/Pyrelands/version/test_table.json",
-    "src/RimMandrake/Utils/testq/selftest_stage6_checks.py": "design/concepts/GimmeSomeSlack/version/test_table.json",
     "src/RimMandrake/WreckedMachines/selftest_wm_range.py": "design/concepts/WreckedMachines/version/test_table.json",
-    "src/RimMandrake/rimflow/selftest_certificate_media_entry.py": "design/concepts/LeaningScrub/version/test_table.json",
     "src/RimMandrake/Utils/selftest_scene_empty_range.py": "design/concepts/LeaningScrub/version/test_table.json",
 }
 

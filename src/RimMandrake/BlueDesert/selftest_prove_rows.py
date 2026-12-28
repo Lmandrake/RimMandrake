@@ -12,7 +12,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prove_rows as P  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
-import proof_lint as L  # noqa: E402
 
 ZOMBIE = "get_game_info answered with no ticksGame -- loaded-looking ZOMBIE state (aborted load); success flags prove nothing"
 IDS = ["flora_harvest.site_ready_flora", "flora_harvest.harvest_yields_Chemfuel_from_RM_Wartshrub"]
@@ -28,13 +27,7 @@ def run(doc, ids=IDS):
     finally:
         os.unlink(fh.name)
     lines = buf.getvalue().splitlines()
-    log = tempfile.NamedTemporaryFile("w", suffix=".log", delete=False, encoding="utf-8")
-    log.write(buf.getvalue())
-    log.close()
-    try:
-        asked = L.asked_reload(log.name)
-    finally:
-        os.unlink(log.name)
+    asked = lines[-1] if lines and lines[-1].startswith(P.RELOAD) else None
     return code, lines, asked
 
 
@@ -62,7 +55,7 @@ def main():
     # two different refusals are two different causes to the live tier
     z = run({"bars": [], "refused": "game_loaded FAIL", "preflight": [
         {"name": "game_loaded", "status": "FAIL", "evidence": ZOMBIE}]})[1][-1]
-    check("causes differ", L.cause(z) != L.cause(lines[-1]), (z, lines[-1]))
+    check("causes differ", z != lines[-1], (z, lines[-1]))
 
     # ran, but a named row absent
     code, lines, asked = run({"bars": [{"id": IDS[0], "status": "PASS", "evidence": "PASS"}], "preflight": []})

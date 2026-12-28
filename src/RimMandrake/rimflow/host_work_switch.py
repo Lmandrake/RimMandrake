@@ -7,12 +7,6 @@ a fault after 60 min, an Operations run wrote an expiry into it, a Conductor rol
 PST 2026-11-25 the idle filler started a DivingInteraction guard job on SteveDesktop (item
 RIMMANDRAKE_VET_WORK_BOUND_FOR_STEVEDESKTOP_HE_SAW_FIREHAWK_AGAIN).
 
-The owner's card of 2026-11-25 11:02 PM PST ("Tests of live mods", his words: "(1) as well as pipeline updates/upgrades.")
-set the line between the two kinds of work. The switch binds Claude work: a Claude run that builds or fixes a mod is not
-sent to the machine. A scripted in-game test job (no model call) of a LIVE mod runs on the machine's games all the same.
-A live mod is in the Maturation Pipeline's advancing list, is not on the owner's hold and is not switched off (`pipe show`
-reads it ON). A test job of any other mod stays refused (testq/pipeline_admit.live_mod is the one reader).
-
 The switch lives in the control store (`host_work_switch.switches`, item
 RIMMANDRAKE_MOVE_HOLDS_AND_PAUSES_INTO_STORE_ONE_HOME): a set or a lift is a store act with its authority and binds at
 once; SteveDesktop reads Archmagi's pushed store snapshot. host_work_switch.json keeps only the lifted history from
@@ -25,16 +19,7 @@ names a switch file instead of the store, for tests; only then does --publish la
   python3 src/RimMandrake/rimflow/host_work_switch.py lift SteveDesktop --per-ruling \
       RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<act and reason>"   (Conductor window only)
 
-Readers (each refuses mod work for a switched host, and names the lift):
-  testq pipeline_admit.switch_refusal(job)   submit, the fault-window rerun: a test job (chains, rows, --full, a
-                                              stage-6 checks job) of a mod that is not live, for the SteveDesktop lane; a
-                                              job of a live mod and a --proofs job pass
-  testq fill_plan                             verdict "switched": the idle filler queues nothing for a mod that is not live
-  testq steward                               SWITCHED is intentional and settled, never a fault
-  work_bundle                                 a mod bundle is not sent to, or launched on, a switched host
-  list_dispatch.switch_refuses                a ticket of a mod gets no room on a switched host (whole_jobs, codex_host,
-                                              stage_host and work_router reach it)
-  maturation_now                              the status page shows the switch
+Readers: idle_play/fill.py (no idle play of a game on a switched host) and machine_closed.py (its authority rule).
 
 An unreadable switch (store or file) reads as SWITCHED for every host (could not look): nothing is admitted that cannot be shown
 allowed.
@@ -45,7 +30,7 @@ import json
 import os
 import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:    # before any sibling import: testq's pipeline_admit loads this file by path (JZIADU)
+if HERE not in sys.path:    # before any sibling import: a program may load this file by path
     sys.path.insert(0, HERE)
 if __package__:
     from .settings_source import settings_path
@@ -58,7 +43,7 @@ import game_names as GN
 HOSTS = {k: names[1] for k, names in GN.MACHINE_NAMES.items()}      # key -> the stored name
 SHOW = {k: names[0] for k, names in GN.MACHINE_NAMES.items()}       # key -> the name a person reads
 LIFT = 'python3 src/RimMandrake/rimflow/host_work_switch.py lift %s --said "<his words>"'
-MODE = "pipeline"      # the one mode: Claude work is pipeline improvements only; test jobs of live mods still run
+MODE = "pipeline"      # the one mode: Claude work is pipeline improvements only
 UNREADABLE = "could not look: the host work switch cannot be read"     # the text of an unreadable file, matched by readers
 
 
@@ -131,7 +116,7 @@ def switched(host, path=None):
         return None
     by = ("his words, %s: \"%s\"" % (row.get("date"), row.get("said")) if row.get("said") else
           "the Conductor's act, %s: %s" % (row.get("date"), row.get("why")))
-    return ("%s: Claude work is pipeline improvements only, and its games run test jobs of live mods (%s); lift: %s"
+    return ("%s: Claude work is pipeline improvements only (%s); lift: %s"
             % (SHOW[k], by, LIFT % SHOW[k]))
 
 

@@ -5,7 +5,7 @@ Item RIMMANDRAKE_CLASS_EACH_OWED_LINE_OR_NAME_ITS_WAKING_PROGRAM. Page: design/s
 boundary.md (each t_ function is one promise there, by name).
 
 DANGER GUARDED. On 2026-12-10 34 owed lines sat on the Conductor window, 19 of them 7 to 24 days late: an owed line is its
-filer's own act (list_shape.filer_owns), so no program works it, and a line that names no trigger waits for nobody. Eleven
+filer's own act, so no program works it, and a line that names no trigger waits for nobody. Eleven
 of them waited on an owner hold that the store no longer listed (design/RimMandrake/owed_list_worked_2026-12-10.md).
 
 RED on the base (seen 2026-12-11): a launched run filed an owed line with no trigger, and the view printed no STALE HOLD.

@@ -177,11 +177,9 @@ def t_verbs():
             ("on", ["on", "Graffiti", "--why", "test on"], 0),
             ("off-all", ["off", "all", "--why", "test all"], 0),
             ("on-all", ["on", "all", "--why", "test all on"], 0),
-            ("off-stage", ["off", "stage:blind_challenge", "--why", "t"], 0),
             ("off-item", ["off", "item:RIMMANDRAKE_X_Y_Z_W", "--why", "t"], 0),
-            ("off-family", ["off", "family:testq", "--why", "t"], 0),
-            ("void", ["void", "rm-probe-v1", "--why", "test void"], 0),
-            ("grant", ["grant", "Graffiti", "look", "+1", "--why", "t", "--owner-said", "give it one more"], 0)):
+            ("off-family", ["off", "family:job_watch", "--why", "t"], 0),
+            ("void", ["void", "rm-probe-v1", "--why", "test void"], 0)):
         ts = []
         for _ in range(5 if v in ("show", "why", "log") else 1):
             # `why` of a REAL mod reads that mod's in-game state from the real repo (a mod mid-visit costs ~70 git
@@ -189,14 +187,14 @@ def t_verbs():
             kw = {"env": {"RM_CONTROL_MODS": os.environ["RM_CONTROL_MODS"] + ",ProbeMod"}} if v == "why" else {}
             rc, out, el = pipe_own(*args, **kw)
             for _ in range(4):  # a stall that run_delay does not show (disk, a lock): time it again, keep the fastest
-                if el < 1.0 or v == "grant":
+                if el < 1.0:
                     break
                 el = min(el, pipe_own(*args, **kw)[2])
             ts.append(el)
         times[v] = ts
         lines = [x for x in out.splitlines() if x.strip()]
         check(rc == want, "pipe %s exits %d" % (" ".join(args[:2]), want), (rc, out[-300:]))
-        if v in ("off", "on", "off-all", "on-all", "off-stage", "off-item", "off-family", "void", "grant"):
+        if v in ("off", "on", "off-all", "on-all", "off-item", "off-family", "void"):
             check(len(lines) <= 3, "pipe %s prints at most 3 lines" % v, lines)
     allt = sorted(x for ts in times.values() for x in ts)
     worst = max(times, key=lambda v: p95_of(times[v]))
@@ -216,20 +214,11 @@ def t_verbs():
     check(rc == 2 and "Graffiti" in out, "a wrong mod is refused (2) with the nearest name", (rc, out))
     rc, out, _ = pipe("off", "Graffiti")
     check(rc == 2, "a write without --why is refused (2)", (rc, out))
-    rc, out, _ = pipe("grant", "Graffiti", "look", "+1", "--why", "no words")
-    check(rc == 2 and "his" in out, "a granted look without his words is refused (2)", (rc, out))
     rc, out, _ = pipe("stop", "Graffiti", "--write-now", "--kill", "--why", "two modes")
     check(rc == 2, "two stop modes are refused (2)", (rc, out))
     rc, out, _ = pipe("show", env={"RM_CONTROL_DB": os.path.join(TMP, "absent.db")})
     check(rc == 3 and out.startswith("CONTROL UNREADABLE:"), "an absent store: show says CONTROL UNREADABLE, exit 3",
           (rc, out))
-    with open(os.path.join(os.environ["RM_MATURATION_DISPATCH_DIR"], "reading.json"), "w") as f:
-        json.dump({"at_pac": "2026-11-18 1:05 PM PST", "mods": {"Graffiti": {"decision": "owner_hold",
-                                                                             "stage": "blind_challenge"}}}, f)
-    out = "\n".join(C.show())
-    check("tick: owner_hold" in out and "blind_challenge" in out, "show reads the tick's reading (mods by name)", out)
-    check("owner_hold" in C.why("Graffiti"), "why reads the tick's row for the mod")
-    os.unlink(os.path.join(os.environ["RM_MATURATION_DISPATCH_DIR"], "reading.json"))
     # in-process: the verbs themselves, without python start
     t0 = time.monotonic()
     for _ in range(20):
@@ -256,14 +245,11 @@ def t_scope():
     rc, out, _ = pipe("on", "Graffiti", "--why", "try")
     check(rc == 0 and "HELD BY OWNER" in out, "`pipe on <Mod>` under his hold says it is still held", out)
     check(C.blocked(spec("u2", mod="Cauldron")) is None, "another mod is not blocked")
-    C.switch("stage:in_game", True, "no live")
-    check(C.blocked(spec("u3", mod="Cauldron", stage="in_game")), "a stage switch blocks that stage")
-    check(C.blocked(spec("u4", mod="Cauldron", stage="designer")) is None, "a stage switch blocks no other stage")
     C.switch("item:RIMMANDRAKE_A_B_C_D", True, "item off")
     check(C.blocked(spec("u5", item="RIMMANDRAKE_A_B_C_D")), "an item switch blocks that item")
-    C.switch("family:testq", True, "family off")
-    check(C.blocked({"family": "testq", "unit": "u6"}), "a family switch blocks that family")
-    for fam in ("follow_through", "game_watch", "art_judge"):
+    C.switch("family:job_watch", True, "family off")
+    check(C.blocked({"family": "job_watch", "unit": "u6"}), "a family switch blocks that family")
+    for fam in ("follow_through", "game_watch", "job_watch"):
         rc, out, _ = pipe("off", "family:" + fam, "--why", fam + " off")
         check(rc == 0 and C.blocked({"family": fam}) and ("family:" + fam) in C.blocked({"family": fam}),
               "pipe off family:%s blocks that timed unit's gate" % fam, (rc, out))
@@ -289,104 +275,8 @@ def t_scope():
 
 # ---------------------------------------------------------------- the pause race, both orderings
 
-def t_race():
-    fresh()
-    a = C.admit(spec("rm-probe-r1", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w", "base": 1}]))
-    check(a["ok"], "admit reserves")
-    check(C.account("Graffiti", C.LOOK, "w", 1)["held"] == 1, "the look is held after admit")
-    r = C.switch("all", True, "pause between admit and start")
-    check(r["cancelled"] == ["rm-probe-r1"], "pipe off cancels the unstarted run in the same transaction", r)
-    code, line = C.condition(a["run"])
-    check(code == 1 and "REFUSED" in line, "its unit's condition then refuses it", (code, line))
-    check(C.run_state(a["run"])["state"] == "cancelled", "the run reads cancelled, never running")
-    check(C.account("Graffiti", C.LOOK, "w", 1)["held"] == 0, "its reservation is released")
-    C.switch("all", False, "resume")
-    b = C.admit(spec("rm-probe-r2", mod="Graffiti"))
-    code, _ = C.condition(b["run"])
-    check(code == 0, "a run whose condition passed before the pause starts")
-    C.switch("all", True, "pause after start")
-    check(C.run_state(b["run"])["state"] == "started", "a pause after start leaves the started run reported live")
-    rc, out, _ = pipe("off", "all", "--why", "again")
-    check("1 run(s) live" in out and "pipe stop" in out, "pipe off names the live run and the three stop commands", out)
-    if not systemd_ok():
-        UNRUN.append("race with a real unit: no user systemd here")
-        return
-    fresh()
-    mark = os.path.join(TMP, "race-mark")
-
-    def runner_pausing(argv, **kw):     # the pause lands after admit, before systemd-run starts the unit
-        C.switch("all", True, "pause inside the launch")
-        return subprocess.run(argv, **kw)
-    res = C.launch_unit(["--user", "--quiet", "--collect",
-                         "--", "/bin/sh", "-c", "touch " + mark], spec("rm-probe-race-a"), runner=runner_pausing,
-                        capture_output=True, text=True, timeout=30)
-    time.sleep(0.3)
-    check(res.refused and res.returncode == C.LAUNCH_REFUSED_RC, "real unit, pause before start: the launcher gets "
-                                                                   "REFUSED, never rc 0", (res.returncode, res.stderr))
-    check(not os.path.exists(mark), "real unit, pause before start: its payload never ran")
-    C.switch("all", False, "resume")
-    res = C.launch_unit(["--user", "--quiet", "--collect",
-                         "--", "/bin/sh", "-c", "touch %s; sleep 2" % mark], spec("rm-probe-race-b"), capture_output=True,
-                        text=True, timeout=30)
-    check(res.returncode == 0 and not res.refused, "real unit, no pause: it starts", (res.returncode, res.stderr))
-    wait_for(lambda: os.path.exists(mark), 5)
-    C.switch("all", True, "pause after start")
-    check(os.path.exists(mark) and C.run_state("rm-probe-race-b")["state"] == "started",
-          "real unit, pause after start: its payload ran and it reads started (live)")
-    wait_for(lambda: C.run_state("rm-probe-race-b")["state"] == "ended", 10)
-    check(C.run_state("rm-probe-race-b")["state"] == "ended", "its ExecStopPost records it ended")
-
 
 # ---------------------------------------------------------------- one look, two callers; settle and void once
-
-def t_look():
-    fresh()
-    got = []
-    barrier = threading.Barrier(8)
-
-    def one(i):
-        barrier.wait()
-        ok, _ = C.reserve("Graffiti", C.LOOK, "judge-%d" % i, win="w1", base=1, pid=os.getpid())
-        got.append(ok)
-    ts = [threading.Thread(target=one, args=(i,)) for i in range(8)]
-    [t.start() for t in ts]
-    [t.join() for t in ts]
-    check(got.count(True) == 1, "eight callers race for one look: exactly one reserves", got)
-    procs = [subprocess.Popen([PY, "-c", "import sys; sys.path.insert(0, %r); import control as C, os; "
-                                         "ok, _ = C.reserve('Cauldron', C.LOOK, 'p%%d' %% os.getpid(), win='w2', "
-                                         "base=1, pid=1); print(ok)" % HERE],
-                              stdout=subprocess.PIPE, text=True) for _ in range(6)]
-    outs = [p.communicate()[0].strip() for p in procs]
-    check(outs.count("True") == 1, "six processes race for one look: exactly one reserves", outs)
-    winner = [r for r in C._q("SELECT * FROM reservations WHERE mod='Graffiti'")][0]["run"]
-    n1 = C.settle(winner, True, "verdict not_covered")
-    n2 = C.settle(winner, True, "again")
-    a = C.account("Graffiti", C.LOOK, "w1", 1)
-    check(n1 == 1 and n2 == 0 and a["charged"] == 1 and a["available"] == 0, "settle charges once; a second settle "
-                                                                              "changes nothing", (n1, n2, a))
-    v1 = C.void(winner, "system fault after all")
-    v2 = C.void(winner, "again")
-    a = C.account("Graffiti", C.LOOK, "w1", 1)
-    check(not v1["replayed"] and v2["replayed"] and a["charged"] == 0 and a["available"] == 1 and a["voided"] == 1,
-          "void gives the look back once; a second void changes nothing", a)
-    check(C.settle(winner, True, "late") == 0 and C.account("Graffiti", C.LOOK, "w1", 1)["charged"] == 0,
-          "a voided run is never charged afterwards")
-    ok, _ = C.reserve("Graffiti", C.LOOK, "judge-next", win="w1", base=1, pid=os.getpid())
-    check(ok, "the given-back look can be reserved again")
-    ok2, why = C.reserve("Graffiti", C.LOOK, "judge-next2", win="w1", base=1, pid=os.getpid())
-    check(not ok2 and "none available" in why, "and not twice", why)
-    C.grant("Graffiti", C.LOOK, 1, "his exception", win="w1", owner_said="one more")
-    ok3, _ = C.reserve("Graffiti", C.LOOK, "judge-next2", win="w1", base=1, pid=os.getpid())
-    check(ok3, "a grant adds one")
-    ok4, _ = C.reserve("Pyrelands", C.LOOK, "dead-holder", win="w3", base=1, pid=2 ** 22 + 7)
-    ok5, _ = C.reserve("Pyrelands", C.LOOK, "live-holder", win="w3", base=1, pid=os.getpid())
-    check(ok4 and ok5, "a reservation whose holder died is released (fail_system) before the next reserve")
-    check(C.faults("Pyrelands") == 1, "and counted once on the system-fault meter", C.faults("Pyrelands"))
-    for i in range(3):
-        C.reserve("Cauldron", "x", "f%d" % i, base=9, pid=os.getpid())
-        C.settle("f%d" % i, False, "no result file")
-    check(C.faults("Cauldron") == 3, "every fail_system settlement counts on the meter (runs, not rows)")
-    check(C.account("Cauldron", "x", "", 9)["charged"] == 0, "and charges nothing")
 
 
 # ---------------------------------------------------------------- unreadable stores fail closed
@@ -441,47 +331,12 @@ def t_unreadable():
 
 # ---------------------------------------------------------------- crash before and after the unit starts
 
-def t_crash():
-    fresh()
-    child = ("import sys, os; sys.path.insert(0, %r); import control as C; "
-             "a = C.admit({'family': 'probe', 'unit': 'rm-probe-crash1', 'mod': 'Graffiti', "
-             "'resources': [{'resource': C.LOOK, 'win': 'wc', 'base': 1}]}); os._exit(0)" % HERE)
-    subprocess.run([PY, "-c", child], timeout=30)
-    check(C.account("Graffiti", C.LOOK, "wc", 1)["held"] == 1, "a launcher that died after admit left its intent "
-                                                                 "admitted and held")
-    gone = C.reconcile(min_age_s=0, unit_loaded=lambda u: False)
-    a = C.account("Graffiti", C.LOOK, "wc", 1)
-    check(gone == ["rm-probe-crash1"] and a["held"] == 0 and a["charged"] == 0, "reconcile abandons it: no run, no "
-                                                                                 "charge", (gone, a))
-    code, _ = C.condition("run_rm-probe-crash1")
-    check(code == 1, "an abandoned run's unit, if it ever starts, is refused (fenced)")
-    check(C.reconcile(min_age_s=0, unit_loaded=lambda u: None) == [], "a blind systemd read abandons nothing")
-    if not systemd_ok():
-        UNRUN.append("crash after start with a real unit: no user systemd here")
-        return
-    child2 = ("import sys, os, subprocess; sys.path.insert(0, %r); import control as C\n"
-              "def run(argv, **kw):\n    r = subprocess.run(argv, **kw); os._exit(0)\n"
-              "C.launch_unit(['--user', '--quiet', '--collect', '--', '/bin/sleep',"
-              " '1'], {'family': 'probe', 'unit': 'rm-probe-crash2', 'mod': 'Graffiti', 'resources': [{'resource': "
-              "C.LOOK, 'win': 'wc2', 'base': 1}]}, runner=run, capture_output=True, text=True, timeout=30)" % HERE)
-    subprocess.run([PY, "-c", child2], timeout=60)
-    wait_for(lambda: (C.run_state("rm-probe-crash2") or {}).get("state") == "ended", 10)
-    rows = C._q("SELECT * FROM runs WHERE unit='rm-probe-crash2'")
-    a = C.account("Graffiti", C.LOOK, "wc2", 1)
-    check(len(rows) == 1 and rows[0]["state"] == "ended", "a launcher that died after the unit started: exactly one "
-                                                          "run, recorded ended by its unit", rows)
-    check(a["charged"] == 0 and a["held"] == 0, "and no charge (it never settled: released)", a)
-    res = C.launch_unit(["--user", "--", "true"], spec("rm-probe-crash2"),
-                        runner=lambda *x, **k: (_ for _ in ()).throw(AssertionError("ran")))
-    check(res.refused and "DUPLICATE" in res.stderr, "a retry under the same unit is refused as DUPLICATE, never run",
-          res.stderr)
-
 
 def t_a_unit_a_test_launches_carries_the_test_mark():
     """A unit a test launches is a test too: its start check and end receipt run under systemd, outside the test's
     process tree, so they carry RM_UNDER_SELFTEST. Without it, on SteveDesktop the start check read Archmagi's live
     copy of the switches for the test's store and refused the probes on the live mod:Graffiti OFF (act ct_000781):
-    t_crash, t_stop and the trap fixture failed there and passed on Archmagi (2026-12-09)."""
+    t_stop and the trap fixture failed there and passed on Archmagi (2026-12-09)."""
     fresh()
     seen = []
 
@@ -499,71 +354,17 @@ def t_a_unit_a_test_launches_carries_the_test_mark():
           "a live launcher's unit carries no test mark", seen[-1:])
 
 
-def t_dead_holders_do_not_keep_a_reservation_or_an_admission():
-    fresh()
-    with C.txn(DB) as conn:
-        conn.execute("ALTER TABLE runs DROP COLUMN pid_identity")
-        conn.execute("ALTER TABLE reservations DROP COLUMN pid_identity")
-    fixture = """
-import sys
-import control as C
-assert C.reserve('Graffiti', C.LOOK, 'dead-holder', base=1)[0]
-for name in ('rm-probe-dead-reconcile', 'rm-probe-dead-retry'):
-    assert C.admit({'family': 'probe', 'unit': name})['ok']
-print('ready', flush=True)
-sys.stdin.read()
-"""
-    child = subprocess.Popen([PY, "-c", fixture], cwd=HERE, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
-    try:
-        check(child.stdout.readline().strip() == "ready", "the launcher wrote to an older store")
-        check(not C.reserve("Graffiti", C.LOOK, "next-holder", base=1)[0], "a live holder keeps its look")
-        check(not C.admit(spec("rm-probe-dead-retry"))["ok"], "a live launcher keeps its admission")
-        child.stdin.close()
-        exited = os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOWAIT)
-        check(exited.si_status == 0 and os.path.exists("/proc/%d" % child.pid),
-              "the fixture process exited and still has a proc entry")
-        check(C.reserve("Graffiti", C.LOOK, "next-holder", base=1)[0], "a zombie holder does not keep its look")
-        retry = C.admit(spec("rm-probe-dead-retry"))
-        check(retry["ok"], "a zombie launcher does not block readmission", retry)
-        gone = C.reconcile(min_age_s=0, unit_loaded=lambda u: False)
-        check(gone == ["rm-probe-dead-reconcile"], "reconcile abandons the zombie launcher's unstarted run", gone)
-    finally:
-        child.stdin.close()
-        child.stdout.close()
-        child.wait()
-
-    fresh()
-    child = subprocess.Popen([PY, "-c", fixture], cwd=HERE, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
-    try:
-        check(child.stdout.readline().strip() == "ready", "a second launcher and reservation holder are live")
-        with C.txn(DB) as conn:
-            identity = conn.execute("SELECT pid_identity FROM reservations WHERE run='dead-holder'").fetchone()[0]
-            boot, start = identity.split(":")
-            conn.execute("UPDATE reservations SET pid_identity=? WHERE run='dead-holder'", (f"{boot}:{int(start) - 1}",))
-            conn.execute("UPDATE runs SET pid_identity=? WHERE pid=?", (f"previous-boot:{start}", child.pid))
-        check(C.reserve("Graffiti", C.LOOK, "next-holder", base=1)[0], "a reused PID does not keep the old owner's look")
-        retry = C.admit(spec("rm-probe-dead-retry"))
-        check(retry["ok"], "the same PID from another boot does not block readmission", retry)
-        gone = C.reconcile(min_age_s=0, unit_loaded=lambda u: False)
-        check(gone == ["rm-probe-dead-reconcile"], "reconcile abandons the previous boot's unstarted run", gone)
-    finally:
-        child.stdin.close()
-        child.stdout.close()
-        child.wait()
-
-
 # ---------------------------------------------------------------- two clones read one status
 
 def t_clones():
     fresh()
     C.switch("mod:Graffiti", True, "his hold", layer="owner", said="stop Graffiti")
-    C.switch("stage:in_game", True, "no live today")
     outs = []
     for n in ("a", "b"):
         d = os.path.join(TMP, "clone-" + n, "src", "RimMandrake", "rimflow")
         os.makedirs(d)
         shutil.copy(TOOL, d)
-        for sib in ("probe_result.py", "pinned_py.py", "mod_next.py", "settings_source.py", "test_process.py", "temporary_stop.py"):     # a clone holds control.py's siblings
+        for sib in ("probe_result.py", "pinned_py.py", "settings_source.py", "test_process.py", "temporary_stop.py"):     # a clone holds control.py's siblings
             shutil.copy(os.path.join(os.path.dirname(TOOL), sib), d)
         r = subprocess.run([PY, os.path.join(d, "control.py"), "show"], capture_output=True, text=True, timeout=30)
         outs.append((r.returncode, r.stdout))
@@ -571,75 +372,7 @@ def t_clones():
           "pipe show from two clones over one store prints the same bytes", outs)
 
 
-# ---------------------------------------------------------------- a void never moves a stage
-
-def t_void_stage():
-    fresh()
-    d = os.path.join(os.environ["RM_CONTROL_CONCEPTS"], "Graffiti")
-    os.makedirs(d, exist_ok=True)
-    st = {"stage": "in_game", "history": [{"at": "2026-11-18T18:00:00Z", "from": "blind_challenge", "to": "in_game",
-                                           "run": "rm-detached-bench-graffiti-judge-1"}]}
-    with open(os.path.join(d, "stage.json"), "w", encoding="utf-8") as f:
-        json.dump(st, f)
-    before = open(os.path.join(d, "stage.json"), "rb").read()
-    rc, out, _ = pipe("void", "rm-detached-bench-graffiti-judge-1", "--why", "killed by us", "--mod", "Graffiti")
-    check(rc == 0 and "no stage moved" in out, "pipe void says no stage moved", out)
-    check(open(os.path.join(d, "stage.json"), "rb").read() == before, "the stage record is untouched by a void")
-    rc, out, _ = pipe("show", "Graffiti")
-    check("stage advanced on a voided run" in out, "pipe show flags the stage advanced on a voided run", out)
-
-
 # ---------------------------------------------------------------- the owner hold: import, lift, mirror
-
-def t_owner_import():
-    fresh()
-    hf = os.path.join(TMP, "holds.json")
-    with open(hf, "w", encoding="utf-8") as f:
-        json.dump({"holds": [{"mod": "Graffiti", "date": "2026-11-18", "said": "stop Graffiti now"},
-                             {"mod": "Cauldron", "date": "2026-11-16", "said": "stop the new biome mods work",
-                              "design_allowed": {"said": "design only", "date": "2026-11-17"}}]}, f)
-    lines = C.import_live(DB, hold_file=hf, concepts=[("Graffiti", TMP, {"coverage_release_granted": {
-        "at": "2026-11-17T18:45:12Z"}})], voids_file=os.path.join(TMP, "novoids.jsonl"))
-    check(any("look Graffiti window grant:2026-11-17T18:45:12Z" in x for x in lines), "a grant still waiting on its fixes "
-                                                                               "imports as an opening balance", lines)
-    rev1 = C._q("SELECT v FROM meta WHERE k='rev'", one=True)["v"]
-    lines2 = C.import_live(DB, hold_file=hf, concepts=[], voids_file=os.path.join(TMP, "novoids.jsonl"))
-    check(C._q("SELECT v FROM meta WHERE k='rev'", one=True)["v"] == rev1, "a second import writes no act (revision "
-                                                                           "unchanged)")
-    holds = C.mod_holds()
-    check(set(holds) == {"Graffiti", "Cauldron"} and holds["Graffiti"]["said"] == "stop Graffiti now",
-          "the import holds every mod of the file with his words", holds)
-    check(holds["Cauldron"].get("design_allowed", {}).get("said") == "design only", "his design-only words travel")
-    check(all("already" in x or "OFF" in x or "voids" in x or "nothing to import" in x for x in lines2),
-          "a second import changes nothing", lines2)
-    check("relentless" not in C.FAMILIES and not any("relentless" in x for x in lines + lines2),
-          "no launch family of the retired tick is left, and the import writes none")
-    import mod_owner_hold as OH
-    os.environ.pop("RM_OWNER_HOLD_FILE", None)
-    real_path = OH.PATH
-    OH.PATH = hf
-    try:
-        got = OH.load()
-        check(set(got) >= {"Graffiti", "Cauldron"}, "mod_owner_hold.load reads his holds (file and store)", got)
-        C.lift_owner("Graffiti", "go on Graffiti", date="2026-11-18", held_said="stop Graffiti now")
-        got = OH.load()
-        check("Graffiti" not in got and "Cauldron" in got, "a store lift binds at once though the file still holds "
-                                                           "the row (the mirror waits for its publish)", list(got))
-        OH.lift("Cauldron", "go on Cauldron")
-        check("Cauldron" not in OH.load() and "Cauldron" not in OH.load_file(hf), "mod_owner_hold.py lift lifts "
-                                                                                   "store and file")
-        C.switch("mod:Pyrelands", True, "pipe off")
-        check(OH.load()["Pyrelands"].get("control"), "`pipe off <Mod>` reads as a hold to every hold reader")
-        os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "gone.db")
-        try:
-            OH.load()
-            check(False, "an unreadable store makes mod_owner_hold.load raise Unreadable")
-        except OH.Unreadable:
-            check(True, "an unreadable store makes mod_owner_hold.load raise Unreadable")
-        finally:
-            os.environ["RM_CONTROL_DB"] = DB
-    finally:
-        OH.PATH = real_path
 
 
 # ---------------------------------------------------------------- stopping: kill, write-now, the hook
@@ -711,8 +444,7 @@ def t_stop():
     os.chmod(trap, 0o755)
     pidf = os.path.join(TMP, "child.pid")
     res = C.launch_unit(["--user", "--quiet", "--collect", "--", trap, pidf],
-                        spec("rm-probe-kill1", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "wk",
-                                                                           "base": 1}]),
+                        spec("rm-probe-kill1", mod="Graffiti"),
                         capture_output=True, text=True, timeout=30)
     check(res.returncode == 0, "the trap fixture starts", res.stderr)
     wait_for(lambda: os.path.exists(pidf) and open(pidf).read().strip(), 5)
@@ -730,8 +462,6 @@ def t_stop():
     check(not C._alive(child) and not C._alive(main), "the unit and its child are dead")
     check(el < 3.0 and time.monotonic() - t0 < 3.0, "within the command (well under 3 s with python start)", el)
     check(C.run_state("rm-probe-kill1")["state"] == "killed", "the run reads killed")
-    a = C.account("Graffiti", C.LOOK, "wk", 1)
-    check(a["held"] == 0 and a["charged"] == 0, "its trial is released", a)
     check(C.blocked(spec("rm-probe-next", mod="Graffiti")) is not None, "new launches on the scope are blocked")
     # --write-now through the hook into a running stub agent
     C.switch("mod:Graffiti", False, "on again")
@@ -741,8 +471,7 @@ def t_stop():
     note, calls = os.path.join(TMP, "note.txt"), os.path.join(TMP, "calls.txt")
     res = C.launch_unit(["--user", "--quiet", "--collect",
                          "--setenv", "RM_ROLE_UNIT=rm-probe-stub1", "--", PY, stub, TOOL, DB, note, calls],
-                        spec("rm-probe-stub1", mod="Graffiti", item="RIMMANDRAKE_PROBE_STOP_CHANNEL_STUB",
-                             resources=[{"resource": C.LOOK, "win": "ws", "base": 1}]),
+                        spec("rm-probe-stub1", mod="Graffiti", item="RIMMANDRAKE_PROBE_STOP_CHANNEL_STUB"),
                         capture_output=True, text=True, timeout=30)
     check(res.returncode == 0, "the stub agent starts", res.stderr)
     wait_for(lambda: hook_calls(calls), 5)
@@ -763,8 +492,6 @@ def t_stop():
     check(C.run_state("rm-probe-stub1")["state"] == "ended", "the unit ended after writing")
     srow = C._q("SELECT * FROM stops WHERE unit='rm-probe-stub1'", one=True)
     check(srow["state"] == "done" and srow["seen_at"], "the stop order reads seen, then done", srow)
-    a = C.account("Graffiti", C.LOOK, "ws", 1)
-    check(a["held"] == 0 and a["charged"] == 0, "its trial is released", a)
     # the deadline: an agent that ignores the order is killed
     C.switch("mod:Graffiti", False, "on again")
     res = C.launch_unit(["--user", "--quiet", "--collect", "--", "/bin/sleep",
@@ -812,41 +539,6 @@ def t_an_account_end_kill_is_carried_on():
           got and got[0][2:])
 
 
-def t_stop_review_fixes():
-    """Codex review, 2026-11-18: a kill with a survivor is never recorded killed (its clone kept); a stopped run is
-    voided in the dispatch books too; `pipe init` in a test process never creates the live store."""
-    fresh()
-    a = C.admit(spec("rm-detached-probe-survivor-1", mod="Graffiti"))
-    C.condition(a["run"])
-    reaped = []
-    r = C.stop("Graffiti", "kill", "survivor test", killer=lambda us: [
-        {"unit": u, "dead": False, "ms": 1000, "survivors": [4242], "said": "SURVIVED: pids [4242]"} for u in us],
-        reaper=lambda *x: reaped.append(x) or "reaped")
-    check(not r["units"][0]["ok"] and C.run_state(a["run"])["state"] == "started" and not reaped,
-          "a kill that leaves a survivor is not recorded killed and its clone is not returned", r["units"])
-    vf = os.path.join(TMP, "voids-test.jsonl")
-    os.environ["RM_RUN_VOIDS_FILE"] = vf
-    try:
-        C.switch("mod:Graffiti", False, "on")
-        b = C.admit(spec("rm-probe-books-1", mod="Graffiti"))
-        C.condition(b["run"])
-        C.stop("Graffiti", "at_easy_spot", "books test", escalator=lambda *x: "-")
-        import run_void as RV
-        check("rm-probe-books-1" in RV.active(vf), "a stopped run is voided in the dispatch books too (voids.jsonl)")
-    finally:
-        os.environ.pop("RM_RUN_VOIDS_FILE", None)
-    init_tmp = os.path.join(TMP, "init_tmp")
-    os.makedirs(init_tmp, exist_ok=True)
-    env = {k: v for k, v in os.environ.items() if k != "RM_CONTROL_DB"}
-    env["RM_UNDER_SELFTEST"] = "1"
-    env["TMPDIR"] = init_tmp
-    r2 = subprocess.run([PY, TOOL, "init"], capture_output=True, text=True, env=env, timeout=30)
-    check(r2.returncode == 0 and C.DEFAULT_DB not in r2.stdout and "rm-control-selftest" in r2.stdout,
-          "pipe init in a test process makes a test store, never the live one", r2.stdout)
-    check(os.listdir(init_tmp) == [],
-          "a test process's auto-created control store leaves its TMPDIR empty on exit", os.listdir(init_tmp))
-
-
 def t_kill_bookkeeping():
     """A killed detached run: its record is finished/killed at once and its clone is not held, so a relaunch needs no
     hand step (the Conductor measured 2026-11-18 11:30 AM PST that a bare SIGKILL left both)."""
@@ -878,54 +570,6 @@ def _kill_bookkeeping(DH, st):
     held = DH.clone_holders(clone, now=time.time(), root=st)
     check(not [h for h in held if not h[1]], "the clone is no longer held hard: a relaunch waits for the return at most",
           held)
-
-
-def t_coverage_look():
-    """The owner-granted coverage look through coverage_judge: reserved before the judge runs, one of two racing judges
-    gets it, a run with no valid verdict releases it (fail_system, metered), a valid one charges it, a grant adds one."""
-    fresh()
-    import coverage_judge as CJ
-    d = os.path.join(TMP, "looks", "ModLook")
-    os.makedirs(d)
-    win = "grant:2026-11-17T18:45:12Z"
-    with open(os.path.join(d, "stage.json"), "w") as f:
-        json.dump({"mod": "ModLook", "stage": "designer", "coverage_rounds": [],
-                   "coverage_releases": [{"at": "2026-11-18T10:00:00Z", "rounds_at": 0, "judges_at": [],
-                                          "granted_at": win[6:]}]}, f)
-    a, b = CJ.reserve_look(d, "rm-coverage-judge-a"), CJ.reserve_look(d, "rm-coverage-judge-b")
-    check(a["ok"] and not b["ok"] and "none available" in b["why"], "two judges for one granted look: one reserves",
-          (a, b))
-    CJ.settle_look(a, None, "no answer file")
-    acc = C.account("ModLook", C.LOOK, win, 1)
-    check(acc["held"] == 0 and acc["charged"] == 0 and C.faults("ModLook") == 1, "a judge with no valid verdict "
-                                                                                 "releases the look as a system fault",
-          acc)
-    c = CJ.reserve_look(d, "rm-coverage-judge-c")
-    CJ.settle_look(c, {"verdict": "not_covered", "error": None}, "ok")
-    check(C._q("SELECT state FROM reservations WHERE run='rm-coverage-judge-c'", one=True)["state"] == "charged",
-          "a valid verdict charges the look at settlement")
-    check(C.look_window({"coverage_release_granted": {"at": win[6:]}}) == win, "a grant still waiting on its fixes keys "
-                                                                           "the same window as its release")
-    C.grant("ModLook", C.LOOK, 1, "his exception", win=win, owner_said="one more")
-    check(CJ.look_balance(CJ.DS.load_state(d), d)["lim"] == 2, "a pipe grant adds one to the look's limit")
-    e1, e2 = CJ.reserve_look(d, "rm-coverage-judge-e"), CJ.reserve_look(d, "rm-coverage-judge-f")
-    check(e1["ok"] and not e2["ok"], "a grant of one adds exactly one look, never two (it is counted once)", (e1, e2))
-    CJ.settle_look(e1, {"verdict": "covered", "error": None}, "ok")
-    g = CJ.reserve_look(d, "rm-coverage-judge-g")
-    check(not g["ok"], "a look charged on a covered verdict stays spent though no refusal round shows it", g)
-    # RIMMANDRAKE_SPARE_JUDGE_FIX_LOOK_FOR_FRESH_REPAIR_CHECK: a not_covered look that counts as no refusal (the judge's
-    # own fix, or inputs moved under it: is_refusal False) gives its look back, uncharged and unmetered, so the fresh look
-    # that checks the fix can run (PyrelandsMechanics 2026-12-21: charged, 'look 0 left', a Designer run on nothing)
-    C.grant("ModLook", C.LOOK, 1, "test: one more", win=win, owner_said="one more again")
-    h = CJ.reserve_look(d, "rm-coverage-judge-h")
-    faults0 = C.faults("ModLook")
-    CJ.settle_look(h, {"verdict": "not_covered", "error": None, "stale_inputs": ["scenes.json"],
-                       "judge_fixed": {"files": ["scenes.json"]}}, "ok")
-    st_h = C._q("SELECT state FROM reservations WHERE run='rm-coverage-judge-h'", one=True)["state"]
-    check(h["ok"] and st_h == "released" and C.faults("ModLook") == faults0,
-          "a judge's own fix (stale_inputs) releases its look with no charge and no fault", (h, st_h))
-    i = CJ.reserve_look(d, "rm-coverage-judge-i")
-    check(i["ok"], "the fresh look that checks the judge's fix can reserve", i)
 
 
 # ---------------------------------------------------------------- every launch site is routed; a mutant is caught
@@ -970,31 +614,6 @@ def t_sites():
     m = C.call_sites(os.path.dirname(root))
     check([s for s in m if not s["routed"] and s["func"] == "launch_argv"], "a builder called outside launch_unit "
                                                                             "turns it red", m)
-
-
-def t_void_books_by_run_id():
-    """RIMMANDRAKE_BOOK_PIPE_VOID_BY_UNIT_NOT_RUN_ID (Codex review 2026-11-18): `pipe void <run id>` gives back the
-    store's reservations by id or unit, and the dispatch books must learn the UNIT (their runs are units), with the
-    Conductor's route recorded beside it."""
-    fresh()
-    import types
-    import run_void as RV
-    vf = os.path.join(TMP, "voids-byid.jsonl")
-    os.environ["RM_RUN_VOIDS_FILE"] = vf
-    try:
-        C.switch("mod:Graffiti", False, "on")
-        a = C.admit(spec("rm-probe-books-2", mod="Graffiti"))
-        o = types.SimpleNamespace(run=a["run"], why="books by id", mod=None, owner_said=None,
-                                  per_ruling="CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", idem=None)
-        C.cmd_void(o)
-        act = RV.active(vf)
-        rows = [json.loads(x) for x in open(vf, encoding="utf-8")] if os.path.exists(vf) else []
-        check(a["run"] != "rm-probe-books-2" and "rm-probe-books-2" in act and a["run"] not in act,
-              "pipe void <run id> books the run's unit in voids.jsonl, not its id", sorted(act))
-        check(any(r.get("per_ruling") == "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM" for r in rows),
-              "the dispatch books record the Conductor's route", rows)
-    finally:
-        os.environ.pop("RM_RUN_VOIDS_FILE", None)
 
 
 def t_hooks_in_run_clone():
@@ -1070,307 +689,6 @@ def t_hooks_in_run_clone():
         check(r.returncode != 0 and "no stop-step script" in r.stderr, "control: with no control.py left it fails "
               "loudly, naming the candidates", (r.returncode, r.stderr[-200:]))
 
-def t_review_claims_eight():
-    """The eight Codex claims on control.py (RIMMANDRAKE_SPLIT_CONTROL_STORE_REVIEW_CLAIMS_EIGHT_UNTRIED), each a red
-    case on the base it was filed against; claim 4 did not reproduce and is kept as a guard with a real unit."""
-    fresh()
-    real_sc, real_alarm = C._systemctl, C._fault_alarm
-    # 1. a failed `systemctl show` is "could not look", never "nothing was running"
-    C._systemctl = lambda args, timeout=10: (1, "Failed to connect to bus: No such file or directory")
-    try:
-        res = C.kill_units(["rm-probe-claim1"], wait_s=0)
-    finally:
-        C._systemctl = real_sc
-    check(res[0]["dead"] is None and "nothing was running" not in res[0]["said"] and "UNVERIFIED" in res[0]["said"],
-          "claim 1: a failed cgroup read is death UNVERIFIED, never nothing was running", res)
-    # 2. an emergency kill (store unreadable) still finds the run's claude scope by its name
-    calls = []
-    C._systemctl = lambda args, timeout=10: (0, "claude-seat-BENCH-rm-role-probe-claim2.scope loaded active running x\n"
-                                             if args[0] == "list-units" else "")
-    try:
-        r = C.stop("rm-role-probe-claim2", "kill", "claim 2", p=os.path.join(TMP, "nostore.db"),
-                   killer=lambda us: calls.append(list(us)) or [
-                       {"unit": u, "dead": True, "ms": 1, "survivors": [], "said": "1 process(es) killed"} for u in us])
-    finally:
-        C._systemctl = real_sc
-    check(calls and "claude-seat-BENCH-rm-role-probe-claim2.scope" in calls[0] and not r["store"],
-          "claim 2: an emergency kill with the store unreadable kills the run's claude scope too", calls)
-    C._systemctl = lambda args, timeout=10: (1, "Failed to connect to bus") if args[0] == "list-units" else (0, "")
-    try:
-        r = C.stop("rm-role-probe-claim2b", "kill", "claim 2b", p=os.path.join(TMP, "nostore.db"),
-                   killer=lambda us: [{"unit": u, "dead": None, "ms": 1, "survivors": [],
-                                       "said": "nothing was running in it"} for u in us])
-    finally:
-        C._systemctl = real_sc
-    check(not r["units"][0]["ok"] and "UNVERIFIED" in r["units"][0]["said"],
-          "claim 2: a claude scope that cannot be listed leaves the kill UNVERIFIED, never ok", r["units"])
-    # 3. a unit-targeted stop fences an admitted (unstarted) run: its later start check refuses it
-    fresh()
-    a = C.admit(spec("rm-probe-claim3", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w3", "base": 1}]))
-    C.stop("rm-probe-claim3", "kill", "claim 3", killer=lambda us: [
-        {"unit": u, "dead": None, "ms": 1, "survivors": [], "said": "nothing was running in it"} for u in us],
-        reaper=lambda *x: "-")
-    code, line = C.condition(a["run"])
-    check(code == 1 and C.account("Graffiti", C.LOOK, "w3", 1)["held"] == 0,
-          "claim 3: after `pipe stop <unit> --kill` an admitted run's unit is refused at start, its trial released",
-          (code, line))
-    # 5. a failed launch with a reservation can be admitted again under its name
-    fresh()
-    sp = spec("rm-probe-claim5", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w5", "base": 2}])
-    a = C.admit(sp)
-    C._mark(a["run"], "fail_launch", "claim 5", fault=True)
-    try:
-        b = C.admit(sp)
-        got = b["ok"]
-    except C.Unreadable as e:
-        got = "Unreadable: %s" % e
-    check(got is True and C.account("Graffiti", C.LOOK, "w5", 2)["held"] == 1,
-          "claim 5: a fail_launch run with a released reservation is re-admitted (not an unreadable store)", got)
-    # 6. escalate acts only on an order whose deadline has passed, and names that order
-    fresh()
-    a = C.admit(spec("rm-probe-claim6", mod="Graffiti"))
-    C.condition(a["run"])
-    t0 = time.time()
-    C.stop("rm-probe-claim6", "write_now", "claim 6 first", deadline_s=60, now=t0, escalator=lambda *x: "-")
-    C.stop("rm-probe-claim6", "at_easy_spot", "claim 6 second", now=t0 + 1, escalator=lambda *x: "-")
-    killed = []
-    kill_ok = lambda us: killed.append(us) or [{"unit": u, "dead": True, "ms": 1, "survivors": [], "said": "killed"}
-                                               for u in us]
-    early = C.escalate("rm-probe-claim6", now=t0 + 10, killer=kill_ok, reaper=lambda *x: "-")
-    check(not killed and "ESCALATED" not in early, "claim 6: an escalation before any order's deadline kills nothing",
-          early)
-    C.escalate("rm-probe-claim6", now=t0 + 61, killer=kill_ok, reaper=lambda *x: "-")
-    rows = {r["why"]: r["state"] for r in C._q("SELECT why, state FROM stops WHERE unit='rm-probe-claim6'")}
-    check(killed and rows.get("claim 6 first") == "escalated" and rows.get("claim 6 second") != "escalated",
-          "claim 6: the escalation names the order whose deadline passed, not the newest", rows)
-    # 7. every fault-metered release sounds the fault alarm (_mark fault=True, _reap)
-    fresh()
-    alarms = []
-
-    def spy(run, p=None):   # through its own connection, as the real alarm reads: only a committed fault counts
-        if C._q("SELECT COUNT(*) n FROM faults WHERE run=?", (run,), p, one=True)["n"]:
-            alarms.append(run)
-    C._fault_alarm = spy
-    try:
-        a = C.admit(spec("rm-probe-claim7", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w7", "base": 3}]))
-        C._mark(a["run"], "fail_launch", "claim 7", fault=True)
-        check(a["run"] in alarms, "claim 7: _mark(fault=True) sounds the fault alarm", alarms)
-        dead = subprocess.Popen([PY, "-c", "pass"])
-        dead.wait()
-        C.reserve("Graffiti", C.LOOK, "run_claim7_holder", win="w7", base=3, pid=dead.pid)
-        C.reserve("Graffiti", C.LOOK, "run_claim7_next", win="w7", base=3)
-        check("run_claim7_holder" in alarms, "claim 7: _reap (a dead holder's look released) sounds the fault alarm",
-              alarms)
-        C.switch("mod:Graffiti", False, "on")
-        b = C.admit(spec("rm-probe-claim7-stop", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w7b",
-                                                                            "base": 1}]))
-        C.condition(b["run"])
-        C.stop("rm-probe-claim7-stop", "at_easy_spot", "claim 7 stop", escalator=lambda *x: "-")
-        check(b["run"] in alarms, "claim 7: a stop that releases a live run's trial as a fault sounds the alarm", alarms)
-    finally:
-        C._fault_alarm = real_alarm
-    # 8. a unit skipped at its start check (store unreadable) and then ended is not left admitted
-    fresh()
-    a = C.admit(spec("rm-probe-claim8", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w8", "base": 1}]))
-    code, _ = C.condition(a["run"], p=os.path.join(TMP, "nostore.db"))
-    C.ended(a["run"], "success/exited/0")
-    C.ended(a["run"], "success/exited/0")
-    st = C.run_state(a["run"])["state"]
-    nf = C._q("SELECT COUNT(*) n FROM faults WHERE run=?", (a["run"],), one=True)["n"]
-    check(code == 2 and st == "refused" and C.account("Graffiti", C.LOOK, "w8", 1)["held"] == 0 and nf == 1,
-          "claim 8: a unit skipped unreadable then ended reads refused, its trial released as one fault (twice ended: "
-          "still one)", (code, st, nf))
-    # a unit-targeted cooperative stop of a run that had not started: cancelled, and no order or timer is left for it
-    fresh()
-    a = C.admit(spec("rm-probe-claim3b", mod="Graffiti"))
-    timers = []
-    r = C.stop("rm-probe-claim3b", "write_now", "claim 3b", deadline_s=60, escalator=lambda *x: timers.append(x) or "-")
-    left = C._q("SELECT * FROM stops WHERE unit='rm-probe-claim3b' AND state IN ('pending','seen')")
-    check(r["cancelled"] == ["rm-probe-claim3b"] and not left and not timers,
-          "a write-now stop of an unstarted run cancels it and leaves no order or escalation timer", (r, left, timers))
-    # a run recorded killed finishes its earlier stop orders (an escalation timer then finds nothing to do)
-    fresh()
-    a = C.admit(spec("rm-probe-claim6b", mod="Graffiti"))
-    C.condition(a["run"])
-    C.stop("rm-probe-claim6b", "write_now", "claim 6b order", deadline_s=60, escalator=lambda *x: "-")
-    C.stop("rm-probe-claim6b", "kill", "claim 6b kill", killer=kill_ok, reaper=lambda *x: "-")
-    left = C._q("SELECT * FROM stops WHERE unit='rm-probe-claim6b' AND state IN ('pending','seen')")
-    check(C.run_state(a["run"])["state"] == "killed" and not left,
-          "a run recorded killed leaves no pending stop order behind", left)
-    # 4 (not reproduced; kept as a guard): re-admitting an ambiguous admission while its old unit is still queued:
-    # systemd refuses the second transient unit under that name, so the new admission is fail_launch and the old unit's
-    # start check refuses it; the old payload never runs on the new admission
-    if not systemd_ok():
-        UNRUN.append("claim 4 guard with a queued real unit: no user systemd here")
-        return
-    fresh()
-    u = "rm-probe-claim4-%d" % os.getpid()
-    marker = os.path.join(TMP, "claim4.ran")
-    argv = ["--user", "--quiet", "--collect", "--on-active=2",
-            "--timer-property=AccuracySec=1s", "--", "/usr/bin/touch", marker]   # the default accuracy is a minute
-    r1 = C.launch_unit(argv, spec(u, mod="Graffiti"), capture_output=True, text=True, timeout=30)
-    r2 = C.launch_unit(argv, spec(u, mod="Cauldron"), capture_output=True, text=True, timeout=30)
-    fired = wait_for(lambda: unit_state(u + ".timer") in ("inactive", "failed", ""), 10)
-    done = wait_for(lambda: unit_state(u) in ("inactive", "failed", ""), 10)
-    row = C.run_state(u)
-    check(r1.returncode == 0 and r2.returncode != 0 and fired and done and not os.path.exists(marker)
-          and row["state"] == "fail_launch" and not row["started_at"],
-          "claim 4 guard: the old queued unit's payload never runs on the re-admission",
-          (r1.returncode, r2.returncode, fired, done, os.path.exists(marker), dict(row)))
-
-
-def t_review_claims_round_two():
-    """Codex's round-two claims on control.py (RIMMANDRAKE_SPLIT_CONTROL_REVIEW_ROUND_TWO_NINE_UNTRIED), each red on base
-    19d3e29026 (D:\\ClaudeWork\\scratch\\control_claims_round2_20261118\\probe_base.log). Claims 8 and 9 sit in t_sites and
-    t_verbs. Children: RIMMANDRAKE_FENCE_LAUNCH_IDENTITY_ONE_ID_TWO_PAYLOADS (1, 2),
-    RIMMANDRAKE_HARDEN_EMERGENCY_KILL_LOCK_FORK_AND_END_RACE (3, 4, 5), RIMMANDRAKE_KEEP_STOP_DEADLINES_TWO_TIMERS_ONE_NAME
-    (6, 7)."""
-    dead = lambda us: [{"unit": u, "dead": True, "ms": 1, "survivors": [], "said": "1 process(es) killed"} for u in us]
-    # 1. two admissions of one unit in one process: the first one's unit never starts on the second's admission
-    fresh()
-    a = C.admit(spec("rm-probe-r2c1", mod="Graffiti"))
-    b = C.admit(spec("rm-probe-r2c1", mod="Cauldron"))
-    C.switch("mod:Graffiti", True, "round two claim 1")
-    code, line = C.condition(a["run"])
-    check(b["ok"] and a["run"] != b["run"] and code == 1,
-          "claim r2-1: a re-admission gets its own run id; the replaced admission's unit is refused at start",
-          (a["run"], b["run"], code, line))
-    check(C.condition(b["run"])[0] == 0, "claim r2-1: the re-admission's own unit starts on its own admission")
-    fresh()
-    s = spec("rm-probe-r2c1b", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w", "base": 9}])
-    for _ in range(3):
-        r = C.admit(s)
-        C._mark(r["run"], "fail_launch", "round two claim 1b", fault=True)
-    check(C.faults("Graffiti") == 3, "claim r2-1: three failed launches under one name meter three faults",
-          C.faults("Graffiti"))
-    check(C.account("Graffiti", C.LOOK, "w", 9)["held"] == 0, "claim r2-1: no failed attempt keeps its reservation held")
-    # 2. the unit launched is the unit admitted
-    fresh()
-    seen = []
-
-    def runner(argv, **kw):
-        seen.append(list(argv))
-        return subprocess.CompletedProcess(argv, 0, "", "")
-    C.launch_unit(["--user", "--", "/bin/true"], spec("rm-probe-r2c2"), runner=runner)
-    sent = seen[0] if seen else []
-    check(sent[sent.index("--") - 6:sent.index("--") - 4] == ["--unit", "rm-probe-r2c2"] if "--" in sent else False,
-          "claim r2-2: the spec's unit is the last --unit among systemd-run's options", sent)
-    seen.clear()
-    r = C.launch_unit(["systemd-run", "--user", "--unit", "rm-probe-r2c2-other", "/bin/true"], spec("rm-probe-r2c2b"),
-                      runner=runner)
-    check(not seen and r.refused and r.returncode == C.LAUNCH_REFUSED_RC and "launch-through-one-door" in r.stderr,
-          "launch-through-one-door: a systemd-run line of the caller's own is refused by name, never run",
-          (seen, r.stderr))
-    r = C.launch_unit(["--user", "/bin/true"], spec("rm-probe-r2c2c"), runner=runner)
-    check(not seen and r.refused and "--" in r.stderr, "launch-through-one-door: a launch with no `--` before its "
-                                                       "payload is refused by name, never run", (seen, r.stderr))
-    r = C.launch_unit(["--user", "--", "/bin/true"], spec("rm-probe-dollar"), runner=runner,
-                      p=os.path.join(TMP, "${HOME}", "control.db"))
-    check(not seen and r.refused and "plain-paths" in r.stderr, "plain-paths: a store path with $ is refused by name "
-                                                                "before admission, never run", (seen, r.stderr))
-    # 3. an emergency kill on a locked store kills at once and records the kill when the store frees
-    fresh()
-    a = C.admit(spec("rm-probe-r2c3", mod="Graffiti"))
-    C.condition(a["run"])
-    locked = threading.Event()
-
-    def holder():   # another writer holds the store for 1.2 s
-        hold = C.connect(DB)
-        hold.execute("BEGIN IMMEDIATE")
-        locked.set()
-        time.sleep(1.2)
-        hold.execute("ROLLBACK")
-        hold.close()
-    th = threading.Thread(target=holder)
-    killed_at = []
-    th.start()
-    locked.wait(5)
-    t0 = time.monotonic()
-    try:
-        r = C.stop("rm-probe-r2c3", "kill", "round two claim 3",
-                   killer=lambda us: killed_at.append(time.monotonic() - t0) or dead(us), reaper=lambda *x: "-")
-    finally:
-        th.join()
-    st = C.run_state(a["run"])["state"]
-    check(killed_at and killed_at[0] < 1.0, "claim r2-3: a unit kill on a locked store kills within 1 s", killed_at)
-    check(st == "killed" and r["units"][0]["ok"], "claim r2-3: the kill is recorded once the store frees", (st, r))
-    # 4. a process that entered the cgroup after the snapshot, when systemctl's kill failed: killed or a survivor
-    p1 = subprocess.Popen(["sleep", "300"])
-    p2 = subprocess.Popen(["sleep", "300"])
-    real_cg, real_sc, real_procs = C._cgroup_pids, C._systemctl, getattr(C, "_procs", None)
-    C._cgroup_pids = lambda u: (P.value([p1.pid]), "probe.slice/rm-probe-r2c4.service")
-    C._procs = lambda cg: P.value([x for x in (p1.pid, p2.pid) if C._alive(x)])
-    C._systemctl = lambda args, timeout=10: (1, "Failed to kill unit: timeout") if args[0] == "kill" else (0, "")
-    try:
-        res = C.kill_units(["rm-probe-r2c4"], wait_s=0.5)
-    finally:
-        C._cgroup_pids, C._systemctl = real_cg, real_sc
-        if real_procs is None:
-            del C._procs
-        else:
-            C._procs = real_procs
-    time.sleep(0.05)
-    alive2 = p2.poll() is None
-    for x in (p1, p2):
-        x.kill()
-        x.wait(5)
-    check(not (res[0]["dead"] is True and alive2),
-          "claim r2-4: a late cgroup member after a failed systemctl kill is killed or named, never 'dead'",
-          (res, alive2))
-    # 5. an end receipt landing while the kill verifies: still killed
-    fresh()
-    a = C.admit(spec("rm-probe-r2c5", mod="Graffiti"))
-    C.condition(a["run"])
-    C.stop("rm-probe-r2c5", "kill", "round two claim 5", killer=lambda us: C.ended(a["run"], "signal/KILL/9") and dead(us),
-           reaper=lambda *x: "-")
-    check(C.run_state(a["run"])["state"] == "killed", "claim r2-5: an end receipt during the kill's verify reads killed",
-          C.run_state(a["run"])["state"])
-    a = C.admit(spec("rm-probe-r2c5b", mod="Graffiti"))
-    C.condition(a["run"])
-    C.stop("rm-probe-r2c5b", "kill", "nothing running", killer=lambda us: C.ended(a["run"], "success/exited/0") and [
-        {"unit": u, "dead": None, "ms": 1, "survivors": [], "said": "nothing was running in it"} for u in us],
-        reaper=lambda *x: "-")
-    check(C.run_state(a["run"])["state"] == "ended", "claim r2-5: a run that ended on its own (nothing killed) stays ended",
-          C.run_state(a["run"])["state"])
-    # 6. two deadlines on one unit: two timers; a timer not set reads not ok
-    fresh()
-    a = C.admit(spec("rm-probe-r2c6", mod="Graffiti"))
-    C.condition(a["run"])
-    loaded = []
-
-    def trunner(argv, **kw):
-        n = argv[argv.index("--unit") + 1]
-        if n in loaded:
-            return subprocess.CompletedProcess(argv, 1, "", "Unit %s.timer already exists." % n)
-        loaded.append(n)
-        return subprocess.CompletedProcess(argv, 0, "", "")
-    esc = lambda *x: C.schedule_escalation(*x, runner=trunner)
-    C.stop("rm-probe-r2c6", "write_now", "one hour", deadline_s=3600, escalator=esc)
-    C.stop("rm-probe-r2c6", "write_now", "five s", deadline_s=5, escalator=esc)
-    check(len(set(loaded)) == 2, "claim r2-6: two deadlines on one unit set two escalation timers", loaded)
-    r = C.stop("rm-probe-r2c6", "write_now", "not set", deadline_s=5,
-               escalator=lambda *x: "escalation timer NOT set (exit 1: probe)")
-    check(not r["units"][0]["ok"], "claim r2-6: a stop whose escalation timer was not set is not ok", r["units"])
-    # 7. pipe stop --idem: a replay writes nothing
-    fresh()
-    a = C.admit(spec("rm-probe-r2c7", mod="Graffiti"))
-    C.condition(a["run"])
-    real_esc = C.schedule_escalation
-    C.schedule_escalation = lambda *x, **k: "-"
-    outs = []
-    try:
-        for _ in range(2):
-            buf = io.StringIO()
-            with contextlib.redirect_stdout(buf):
-                rc = C.main(["stop", "rm-probe-r2c7", "--write-now", "--why", "round two claim 7", "--idem", "k-r2c7"])
-            outs.append((rc, buf.getvalue()))
-    finally:
-        C.schedule_escalation = real_esc
-    n = C._q("SELECT COUNT(*) n FROM stops WHERE unit='rm-probe-r2c7'", one=True)["n"]
-    m = C._q("SELECT COUNT(*) n FROM acts WHERE kind='stop'", one=True)["n"]
-    check(n == 1 and m == 1 and outs[1][0] == 0 and "already" in outs[1][1],
-          "claim r2-7: a second pipe stop with the same --idem writes no order and no act, and says so", (n, m, outs))
-
 
 def t_review_claims_round_three():
     """Codex's round-three claims on the round-two fix (RIMMANDRAKE_SPLIT_CONTROL_REVIEW_ROUND_THREE_ELEVEN_UNTRIED),
@@ -1400,35 +718,15 @@ def t_review_claims_round_three():
         th.start()
         ev.wait(5)
         return th
-    # 1. a re-admission refused on a resource keeps the first admission; a replacement frees the old held look
+    # 1. a replacement of an admission fences the first
     fresh()
     a = C.admit(spec("rm-probe-r3c1"))
-    b = C.admit(spec("rm-probe-r3c1", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w", "base": 0}]))
-    a_kept = (C._q("SELECT state FROM runs WHERE id=?", (a["run"],), one=True) or {"state": None})["state"] == "admitted"
     c = C.admit(spec("rm-probe-r3c1"))
-    check(not b["ok"] and a_kept and c["ok"] and c["run"] != a["run"] and C.condition(a["run"])[0] == 1,
-          "claim r3-1: a refused re-admission leaves the first in place; the next replacement still gets its own id",
-          (a["run"], b, c))
-    fresh()
-    s1 = spec("rm-probe-r3c1b", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w", "base": 1}])
-    a = C.admit(s1)
-    b = C.admit(s1)
-    check(b["ok"] and C.account("Graffiti", C.LOOK, "w", 1)["held"] == 1 and C.condition(a["run"])[0] == 1,
-          "claim r3-1: a replacement takes the last look its own first try held, releases that try's, and fences it",
-          (b, C.account("Graffiti", C.LOOK, "w", 1)))
-    # 6. a payload's own --unit is the payload's; the spec's unit goes into systemd-run's options
-    fresh()
-    seen = []
-    runner = lambda argv, **kw: seen.append(list(argv)) or subprocess.CompletedProcess(argv, 0, "", "")
-    r = C.launch_unit(["--user", "--", "/bin/echo", "--unit", "payload"], spec("rm-probe-r3c6"), runner=runner)
-    sent = seen[0] if seen else []
-    cmd = sent.index("/bin/echo") if "/bin/echo" in sent else -1
-    check(not r.refused and "rm-probe-r3c6" in sent and 0 < sent.index("rm-probe-r3c6") < cmd
-          and sent[cmd:] == ["/bin/echo", "--unit", "payload"],
-          "claim r3-6: a payload --unit is not systemd-run's; the spec's unit goes before the command", sent)
+    check(c["ok"] and c["run"] != a["run"] and C.condition(a["run"])[0] == 1,
+          "claim r3-1: a replacement gets its own id and fences the first", (a["run"], c))
     # 2. a locked emergency kill whose run ended first books that run (void, killed), not a stand-in
     fresh()
-    a = started("rm-probe-r3c2", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w", "base": 1}])
+    a = started("rm-probe-r3c2", mod="Graffiti")
     th = lock_for(1.0)
     try:
         C.stop("rm-probe-r3c2", "kill", "claim r3-2", killer=lambda us: C.ended(a["run"], "signal/KILL/9") and dead(us),
@@ -1568,209 +866,6 @@ def t_review_claims_round_three():
     check(len(m) == 5 and not any(s_["routed"] for s_ in m), "claim r3-7: a builder's literal, an alias and two "
           "literals on one line are each unrouted", [(s_["func"], s_["line"], s_["routed"]) for s_ in m])
 
-def t_accounts():
-    """Slice 2 (RIMMANDRAKE_TYPE_EVERY_CONSUMABLE_AS_ACCOUNT_OLD_COUNTERS_GO): the consumable counts and limits are
-    typed accounts in this store. `set` is an adjustment at a revision (critique 8); `undo` is a compensating act,
-    refused with the later acts it would break (critique 16); pipeline_control's readers read this store."""
-    fresh()
-    # the item's acceptance command
-    C.set_account("Graffiti", "blind_cycles_visit", 0, "t")
-    r = C.undo(C.log(1)[0].split()[0], "t")
-    check(r["ok"], "acceptance: set_account then undo of its act", r)
-    # critique 8: set while another run completes (the adjustment is at a revision: later runs still count)
-    fresh()
-    C.set_account("Graffiti", "blind_cycles_total", 0, "back to zero", measured=2)
-    check(C.used("Graffiti", "blind_cycles_total", 2) == 0, "set 0 at measured 2 reads 0")
-    check(C.used("Graffiti", "blind_cycles_total", 3) == 1, "critique 8: a run completing after the set still counts",
-          C.used("Graffiti", "blind_cycles_total", 3))
-    check(C.used("Graffiti", "blind_cycles_total", C.UNM) == C.UNM, "an UNMEASURED count stays UNMEASURED")
-    check(C.used("Cauldron", "blind_cycles_total", 4) == 4, "another mod's account is its own")
-    check("Graffiti" in C.subjects("blind_cycles_total") and "Cauldron" not in C.subjects("blind_cycles_total")
-          and C.subjects("no_such_account") == set(), "subjects() lists the accounts holding a live adjustment only")
-    # critique 8: void a run from a previous visit: its window is given back, the current one is untouched
-    C.grant("Graffiti", C.LOOK, 0, "open w1", win="w1")
-    ok, _ = C.reserve("Graffiti", C.LOOK, "run_prev_visit", win="w1", base=1)
-    C.settle("run_prev_visit", True, "a covered verdict")
-    C.void("run_prev_visit", "a system fault after all")
-    check(C.account("Graffiti", C.LOOK, "w1", 1)["available"] == 1 and C.account("Graffiti", C.LOOK, "w2", 1)[
-        "available"] == 1, "critique 8: voiding a previous visit's run gives back that window only")
-    # critique 16: set -> set -> undo first is refused (with the later act named) and keeps the later set
-    fresh()
-    a1 = C.set_account("Graffiti", "coverage_runs", 5, "first", measured=0)
-    a2 = C.set_account("Graffiti", "coverage_runs", 2, "second", measured=0)
-    r = C.undo(a1["act"]["id"], "undo first")
-    check(not r["ok"] and a2["act"]["id"] in r["why"] and C.used("Graffiti", "coverage_runs", 0) == 2,
-          "critique 16: set -> set -> undo first is refused naming the later set, which stands", r)
-    r = C.undo(a2["act"]["id"], "undo second")
-    check(r["ok"] and C.used("Graffiti", "coverage_runs", 0) == 5, "undoing the latest set puts back the one before",
-          (r, C.used("Graffiti", "coverage_runs", 0)))
-    r = C.undo(a2["act"]["id"], "again")
-    check(not r["ok"] and "already undone" in r["why"], "critique 16: a repeated undo is refused", r)
-    # adds commute: undoing an earlier add keeps a later add
-    fresh()
-    b1 = C.set_account("Graffiti", "coverage_malformed", 1, "add one", verb="add", measured=0)
-    C.set_account("Graffiti", "coverage_malformed", 2, "add two", verb="add", measured=0)
-    r = C.undo(b1["act"]["id"], "undo the first add")
-    check(r["ok"] and C.used("Graffiti", "coverage_malformed", 0) == 2, "undoing an earlier add keeps a later add",
-          C.used("Graffiti", "coverage_malformed", 0))
-    # limits: set -> set -> undo first refused; undo second restores the first; `default` clears it
-    l1 = C.set_limit("Graffiti", "blind_cycles_total", 5, "five")
-    l2 = C.set_limit("Graffiti", "blind_cycles_total", 2, "two")
-    check(C.limit("Graffiti", "blind_cycles_total", 3) == 2, "the latest limit binds")
-    check(not C.undo(l1["act"]["id"], "x")["ok"], "an earlier limit under a later one is not undone")
-    C.undo(l2["act"]["id"], "back to five")
-    check(C.limit("Graffiti", "blind_cycles_total", 3) == 5, "undoing the later limit restores the earlier")
-    C.set_limit("Graffiti", "blind_cycles_total", None, "default")
-    check(C.limit("Graffiti", "blind_cycles_total", 3) == 3, "limit default reads the pipeline's own setting")
-    # critique 16: grant -> consume -> undo grant shows the deficit
-    fresh()
-    g = C.grant("Graffiti", C.LOOK, 1, "one more look", win="w", owner_said="give it one more", base=1)
-    for run in ("run_g1", "run_g2"):
-        C.reserve("Graffiti", C.LOOK, run, win="w", base=1)
-        C.settle(run, True, "a covered verdict")
-    r = C.undo(g["act"]["id"], "the grant was a mistake", base=1)
-    check(r["ok"] and r["after"]["available"] == -1 and "deficit" in r["line"],
-          "critique 16: grant -> consume -> undo grant shows the deficit", r)
-    # an off act is undone by identity; an act a later one replaced is refused
-    o1 = C.switch("mod:Graffiti", True, "off one")
-    C.switch("mod:Graffiti", True, "off two")
-    check(not C.undo(o1["act"]["id"], "x")["ok"], "an off a later off replaced is not undone")
-    # the readers: pipeline_control reads this store, fails closed on an unreadable one
-    import pipeline_control as PC
-    fresh()
-    C.set_account("Graffiti", "granted_look", 0, "spent", measured=1)
-    C.set_limit("Graffiti", "coverage_runs", 7, "seven")
-    check(PC.used("Graffiti", "granted_look", 1) == 0 and PC.limit("Graffiti", "coverage_runs", 3) == 7,
-          "pipeline_control.used/limit read the control store", (PC.used("Graffiti", "granted_look", 1),
-                                                                   PC.limit("Graffiti", "coverage_runs", 3)))
-    old = os.environ["RM_CONTROL_DB"]
-    os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "absent-acc.db")
-    try:
-        PC.used("Graffiti", "granted_look", 1)
-        got = "no raise"
-    except PC.Unreadable as e:
-        got = "Unreadable: %s" % e
-    finally:
-        os.environ["RM_CONTROL_DB"] = old
-    check(got.startswith("Unreadable"), "an unreadable control store fails pipeline_control's readers closed", got)
-    # opening balances from the old journal, imported once
-    pcd = os.path.join(TMP, "pc-old")
-    os.makedirs(pcd, exist_ok=True)
-    with open(os.path.join(pcd, "control.jsonl"), "w") as f:
-        for i, (sec, name, after) in enumerate((("counts", "Cauldron/coverage_runs", -1),
-                                               ("limits", "Cauldron/coverage_runs", 9))):
-            f.write(json.dumps({"id": "pc_old%d" % i, "verb": "set", "sec": sec, "name": name, "before": None,
-                                "after": after, "why": "old", "who": "t", "at": "x", "at_pacific": "x", "ts": 1}) + "\n")
-    for _ in range(2):
-        C.import_accounts(pcd)
-    check(C.used("Cauldron", "coverage_runs", 3) == 2 and C.limit("Cauldron", "coverage_runs", 4) == 9,
-          "the old journal's counts and limits are imported as opening balances, once",
-          (C.used("Cauldron", "coverage_runs", 3), C.limit("Cauldron", "coverage_runs", 4)))
-    rc, out, _ = pipe("set", "Graffiti", "coverage_runs", "4", "--why", "cli set")
-    check(rc in (0, 2), "pipe set still answers (0 done or 2 refused for an unknown mod)", (rc, out))
-    # slice review 7 and 8 (RIMMANDRAKE_FIX_SLICE_REVIEW_TWENTY_FINDINGS_QUEUE_FIRST): a typed look count binds at
-    # admission as it reads, and an undone grant reports the balance admission reads (base 1)
-    fresh()
-    C.reserve("Graffiti", C.LOOK, "sr7-a", "w", base=1, used=0)
-    C.settle("sr7-a", True, "a refusing verdict")
-    C.set_account("Graffiti", C.LOOK, 0, "give the look back", measured=1, verb="set")
-    u = C.used("Graffiti", C.LOOK, 1)
-    ok, why = C.reserve("Graffiti", C.LOOK, "sr7-b", "w", base=1, used=u)
-    check(u == 0 and ok, "slice review 7: a look given back by pipe set is reserved, not refused on its old charge",
-          (u, ok, why))
-    fresh()
-    C.reserve("Graffiti", C.LOOK, "sr8-a", "w", base=1, used=0)
-    C.settle("sr8-a", True, "a refusing verdict")
-    g = C.grant("Graffiti", C.LOOK, 1, "one more", win="w", per_ruling="probe", base=1)
-    line = PC.do_undo(g["act"]["id"], "undo the grant")[0]
-    check("available 0" in line and "deficit" not in line,
-          "slice review 8: undoing a look grant reports available 0 on its base-1 account", line)
-
-
-def t_queue():
-    """Slice 3 (RIMMANDRAKE_ADD_PIPE_QUEUE_VERBS_QUEUE_VIEW_PRINTS_MEGABYTES): `pipe queue` keeps order and membership
-    apart (critique 23) in this store, and the tick's advancing list reads it."""
-    fresh()
-    import control_settings as CS
-    CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
-    ship = ["Pyrelands", "Graffiti", "Cauldron"]
-    check(C.queue_apply(ship) == ship, "no queue act: the shipped advancing order, unchanged")
-    C.queue_act("top", "Cauldron", "first", mods=ship)
-    check(C.queue_apply(ship) == ["Cauldron", "Pyrelands", "Graffiti"], "queue top moves a mod first",
-          C.queue_apply(ship))
-    C.queue_act("bottom", "Pyrelands", "last", mods=ship)
-    check(C.queue_apply(ship) == ["Cauldron", "Graffiti", "Pyrelands"], "queue bottom moves a mod last",
-          C.queue_apply(ship))
-    C.queue_act("move", "Pyrelands", "second", n=2, mods=ship)
-    check(C.queue_apply(ship) == ["Cauldron", "Pyrelands", "Graffiti"], "queue move puts a mod at a position",
-          C.queue_apply(ship))
-    C.queue_act("drop", "Pyrelands", "out of the queue", mods=ship)
-    check(C.queue_apply(ship) == ["Cauldron", "Graffiti"], "queue drop takes a mod out (membership)", C.queue_apply(ship))
-    C.queue_act("add", "Pyrelands", "back in", mods=ship)
-    check(C.queue_apply(ship) == ["Cauldron", "Pyrelands", "Graffiti"],
-          "queue add puts it back where its order said (membership and order are separate)", C.queue_apply(ship))
-    r = C.queue_act("top", "Cauldron", "retried", mods=ship, idem="q-retry")
-    r2 = C.queue_act("top", "Cauldron", "retried", mods=ship, idem="q-retry")
-    check(r2["replayed"] and r2["act"]["id"] == r["act"]["id"], "a retried queue act with one key changes nothing")
-    try:
-        C.queue_act("move", "Graffiti", "bad", n=0, mods=ship)
-        got = "accepted"
-    except C.Refused:
-        got = "refused"
-    check(got == "refused", "a position under 1 is refused", got)
-    rc, out, _ = pipe("queue", "top", "Graffiti", "--why", "cli")
-    check(rc == 0 and len([x for x in out.splitlines() if x.strip()]) <= 3 and "Graffiti" in out,
-          "pipe queue top answers in at most 3 lines", (rc, out))
-    rc, out, _ = pipe("queue")
-    check(rc == 0 and out.splitlines()[0].startswith("queue"), "pipe queue lists the order", (rc, out))
-    rc, out, _ = pipe("queue", "top", "Grafiti", "--why", "typo")
-    check(rc == 2 and "Graffiti" in out, "a wrong mod is refused with the nearest name", (rc, out))
-    # the tick reads it: maturation_dispatch's advancing list goes through queue_apply
-    import maturation_dispatch as MD
-    import inspect
-    src = inspect.getsource(MD)
-    check("queue_apply(" in src, "the tick's advancing list reads the store's queue (maturation_dispatch)")
-    # an unreadable store: queue_apply raises (the tick keeps the shipped order and admits nothing on it)
-    old = os.environ["RM_CONTROL_DB"]
-    os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "absent-q.db")
-    try:
-        C.queue_apply(ship)
-        got = "no raise"
-    except C.Unreadable:
-        got = "Unreadable"
-    finally:
-        os.environ["RM_CONTROL_DB"] = old
-    check(got == "Unreadable", "an unreadable store's queue read is Unreadable, never the shipped order as fact", got)
-    # the compact `rimflow queue` default: running or touched today, at most 25, each cut to what to do
-    import types
-    sys.path.insert(0, os.path.dirname(HERE)) if os.path.dirname(HERE) not in sys.path else None
-    from rimflow import cli as RC
-    now = time.time()
-    today = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))
-    old_ts = "2020-01-01T00:00:00Z"
-    ev = [{"ts": today}, {"ts": old_ts}]
-    items = {"RUN_%d" % i: types.SimpleNamespace(state="doing", history=[1]) for i in range(30)}
-    items.update({"OLD_ONE": types.SimpleNamespace(state="ready", history=[1]),
-                  "NEW_ONE": types.SimpleNamespace(state="ready", history=[0])})
-    w = types.SimpleNamespace(items=items)
-    body = "".join("## %s title\nstate:    x\nsummary:  %s\n\n" % (k, "y" * 2000) for k in ["NEW_ONE", "OLD_ONE"] +
-                   ["RUN_%d" % i for i in range(30)])
-    text = "# HEAD\nas-of: now\n\n# NEXT\n" + body
-    out = RC.compact_queue(text, w, ev, "rimflow queue BENCH --full", now=now)
-    check("## NEW_ONE" in out and "## OLD_ONE" not in out and out.count("## ") == 25 and "y" * 50 not in out
-          and "--full" in out.splitlines()[-1] and "# NEXT" in out and len(out) < 4000,
-          "the compact queue view: running or touched today, at most 25, no prose, says --full",
-          (out.count("## "), len(out), out[-200:]))
-    import pipeline_control as PC     # slice review 18: the retained `pipeline_control.py show` reads this store's queue
-    import control_settings as CS
-    fresh()
-    CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
-    ship = C.shipped_advancing()
-    C.queue_act("top", ship[-1], "queue probe", mods=ship)
-    q = [x for x in PC.do_show(PC.Ctx()) if x.startswith("queue")]
-    check(q and "store" in q[0] and q[0].split(": ", 1)[1].startswith(ship[-1]),
-          "slice review 18: pipeline_control.py show prints the store's queue, not the old journal's", q)
-
 
 def t_review_round_four_p1():
     """Codex's review of the round-three fix (RIMMANDRAKE_SPLIT_CONTROL_REVIEW_ROUND_FOUR_FIFTEEN_UNTRIED): its three P1s
@@ -1840,164 +935,6 @@ def t_review_round_four_p1():
           (code, lines))
 
 
-def t_slice4():
-    """Slice 4 (RIMMANDRAKE_FORECAST_ON_SHARED_PLANNER_DROPIN_MIRROR_DEADMAN): `pipe next` runs the dispatch tree's own
-    forecast; export_acts writes the store's acts as JSONL; a prefix drop-in gates a unit on the store-written permit
-    (proved on a private rm-probe- prefix only: the live prefixes' install is the Conductor's, UNRUN here)."""
-    fresh()
-    C.switch("mod:Graffiti", True, "slice 4 export")
-    out = os.path.join(TMP, "export", "acts.jsonl")
-    n = C.export_acts(out)
-    with open(out) as f:
-        rows = [json.loads(x) for x in f]
-    check(n == 1 and rows[0]["kind"] == "off" and rows[0]["scope"] == "mod:Graffiti",
-          "export_acts writes every act as one JSON line", (n, rows))
-    check(C.export_acts(out) == 1, "a second export rewrites the same file, no duplicates")
-    tree, argv = C.forecast_cmd("30m")
-    check(argv[-3:] == ["next", "--within", "30m"] and os.path.isfile(argv[1]) and tree,
-          "pipe next runs maturation_dispatch next from the dispatch tree (or this one, named)", (tree, argv))
-    try:
-        C.forecast_cmd("soon")
-        got = "accepted"
-    except C.Refused:
-        got = "refused"
-    check(got == "refused", "pipe next refuses a window it cannot read", got)
-    permit = os.path.join(TMP, "permit")
-    txt = C.dropin_text(permit)
-    check("ConditionPathExists=%s" % permit in txt and "[Unit]" in txt, "the drop-in gates on the permit file", txt)
-    fresh()
-    C.permit_sync(permit)
-    check(os.path.exists(permit), "permit_sync writes the permit while nothing blocks all")
-    C.switch("all", True, "slice 4 all off")
-    C.permit_sync(permit)
-    check(not os.path.exists(permit), "pipe off all removes the permit")
-    C.switch("all", False, "slice 4 on")
-    C.permit_sync(permit, p=os.path.join(TMP, "absent-permit.db"))
-    check(not os.path.exists(permit), "an unreadable store leaves no permit (closed)")
-    if not systemd_ok():
-        UNRUN.append("slice 4 drop-in on a real probe unit: no user systemd here")
-        return
-    prefix = "rm-probe-r4dropin%d-" % os.getpid()
-    unit = prefix + "x"
-    marker = os.path.join(TMP, "dropin.ran")
-    d = C.install_dropin(prefix, permit)
-    try:
-        r1 = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--unit", unit, "/usr/bin/touch", marker],
-                            capture_output=True, text=True, timeout=30)
-        wait_for(lambda: unit_state(unit) in ("inactive", "failed", ""), 10)
-        ran_closed = os.path.exists(marker)
-        C.permit_sync(permit)
-        r2 = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--unit", unit + "2", "/usr/bin/touch",
-                             marker], capture_output=True, text=True, timeout=30)
-        wait_for(lambda: os.path.exists(marker), 10)
-        ran_open = os.path.exists(marker)
-    finally:
-        C.remove_dropin(prefix)
-    check(r1.returncode == 0 and not ran_closed and ran_open and not os.path.isdir(d),
-          "a probe-prefix unit is skipped with no permit and runs with one; the drop-in is removed after",
-          (r1.returncode, r1.stderr[-200:], ran_closed, ran_open, os.path.isdir(d)))
-
-
-def t_permit_never_ghosts():
-    """Promise permit-never-ghosts (RIMMANDRAKE_FORECAST_ON_SHARED_PLANNER_DROPIN_MIRROR_DEADMAN): the permit follows
-    every `all` switch, the CLI's or a caller's, and a timed all-off that expires by itself is caught at the next
-    admitted launch, so a drop-in-gated unit is never skipped while its run sits `admitted` (a ghost)."""
-    fresh()
-    permit = C.permit_path(DB)
-    open(permit, "w").close()
-    now = time.time()
-    C.switch("all", True, "permit probe: timed", until=now + 60, now=now)
-    check(not os.path.exists(permit), "a Python-level switch on all removes the permit (no CLI needed)")
-    C.switch("all", False, "permit probe: on")
-    check(os.path.exists(permit), "a Python-level switch back on writes the permit")
-    C.switch("all", True, "permit probe: timed again", until=time.time() + 1)
-    time.sleep(1.2)
-    ran = []
-    C.launch_unit(["--", "true"], spec("rm-probe-permit-a"),
-                  runner=lambda a, **k: ran.append(a) or subprocess.CompletedProcess(a, 0, "", ""))
-    check(ran and os.path.exists(permit), "after a timed all-off expires, the next admitted launch re-writes the permit",
-          (ran, os.path.exists(permit)))
-    fresh()     # slice review 13: `pipe stop all` and an undone `off all` move the permit too
-    C.permit_sync(p=DB)
-    C.stop("all", "at_easy_spot", "permit probe: stop all")
-    check(not os.path.exists(permit), "slice review 13: pipe stop all removes the permit")
-    fresh()
-    C.permit_sync(p=DB)
-    r = C.switch("all", True, "permit probe: off all")
-    C.undo(r["act"]["id"], "permit probe: undo the off")
-    check(os.path.exists(permit), "slice review 13: undoing off all writes the permit back")
-    fresh()     # 2026-12-21: `pipe off all --provider codex --except-kind art` removed the permit; every Claude launch skipped
-    C.permit_sync(p=DB)
-    C.switch("all", True, "permit probe: codex art only", extra={"provider": "codex", "except_kind": ["art"]})
-    C.permit_sync(p=DB)
-    check(os.path.exists(permit), "a provider-scoped off all keeps the permit (only that provider's door closes)")
-    if not systemd_ok():
-        UNRUN.append("permit ghost probe on a real probe unit: no user systemd here")
-        return
-    os.unlink(permit)       # the state a timed all-off left behind before the fix
-    prefix = "rm-probe-r4ghost%d-" % os.getpid()
-    unit = prefix + "a"
-    marker = os.path.join(TMP, "ghost.ran")
-    d = C.install_dropin(prefix, permit)
-    try:
-        r = C.launch_unit(["--user", "--quiet", "--collect", "--", "/usr/bin/touch", marker], spec(unit),
-                          capture_output=True, text=True, timeout=30)
-        wait_for(lambda: os.path.exists(marker), 10)
-        st = C.run_state(r.run, DB) if getattr(r, "run", None) else None
-    finally:
-        C.remove_dropin(prefix)
-    check(os.path.exists(marker) and st and st["state"] != "admitted" and not os.path.isdir(d),
-          "an admitted launch on a gated prefix runs (the permit is written at admission), never a ghost",
-          (os.path.exists(marker), st and st["state"], r.returncode, getattr(r, "why", None)))
-
-
-def t_slices_review():
-    """Codex's review of slices 2-4 (RIMMANDRAKE_FIX_SLICE_REVIEW_TWENTY_FINDINGS_QUEUE_FIRST), findings 1-6, each red
-    on 1b79ae76b0; 7-20 are filed on that item."""
-    ship = ["A", "B", "C"]
-    fresh()
-    C.queue_act("drop", "B", "out", mods=ship)
-    C.queue_act("top", "B", "move a dropped one", mods=ship)
-    check(C.queue_apply(ship) == ["A", "C"], "slice review 1: moving a dropped mod keeps it out", C.queue_apply(ship))
-    fresh()
-    C.queue_act("add", "D", "a new member", mods=ship)
-    check(C.queue_apply(ship) == ["A", "B", "C", "D"], "slice review 2: adding a member keeps the others' order",
-          C.queue_apply(ship))
-    C.queue_act("drop", "D", "out again", mods=ship)
-    c = C.read()
-    try:
-        full = C._queue_order(C._queue_rows(c), ship, members_only=False)
-    finally:
-        c.close()
-    check("D" in full and "D" not in C.queue_apply(ship), "slice review 3: a dropped unshipped mod stays listed", full)
-    o = types_ns(op="add", mod="all", n=None, why="x", owner_said=None, per_ruling=None, idem=None)
-    try:
-        C.cmd_queue(o)
-        got = "accepted"
-    except C.Refused:
-        got = "refused"
-    check(got == "refused", "slice review 4: pipe queue add all is refused (a mod only)", got)
-    o = types_ns(mod="all", resource="look", n="+1", why="x", owner_said=None, per_ruling="probe", idem=None)
-    try:
-        C.cmd_grant(o)
-        got = "accepted"
-    except C.Refused:
-        got = "refused"
-    check(got == "refused", "slice review 20: pipe grant all look is refused (a mod only)", got)
-    import control_settings as CS
-    fresh()
-    CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
-    CS.set_values({"mod_pipeline.advancing": ["X", "Y", "Z"]}, "slice review 5 test", p=DB)
-    base = C.shipped_advancing()
-    check(base == ["X", "Y", "Z"], "slice review 5: queue verbs read the store's advancing list", base)
-    fresh()
-    C.set_account("Graffiti", "coverage_runs", -5, "forgive", verb="add", measured=1)
-    r = C.set_account("Graffiti", "coverage_runs", 1, "one more", verb="add", measured=1)
-    check(C.used("Graffiti", "coverage_runs", 1) == 1 and r["after"] == 1,
-          "slice review 6: add -5 at 1 reads 0, then add +1 reads 1 (no hidden debt)",
-          C.used("Graffiti", "coverage_runs", 1))
-
-
 def types_ns(**k):
     import types
     return types.SimpleNamespace(**k)
@@ -2005,64 +942,6 @@ def types_ns(**k):
 
 # ---------------------------------------------------------------- promises of the boundary page, by name
 # design/specs/2026-11-18-pipeline-control-surface/boundary.md: a test here carries its promise's name.
-
-def t_his_hold_refuses_launch():
-    """Promise his-hold-refuses-launch: a new hold after a lift holds again, even on the same day with other words
-    (round-four claim 10: the import's key had no words, so the new hold was read as already imported)."""
-    fresh()
-    hf = os.path.join(TMP, "holds_again.json")
-    nov = os.path.join(TMP, "novoids.jsonl")
-
-    def write(said):
-        with open(hf, "w", encoding="utf-8") as f:
-            json.dump({"holds": [{"mod": "Graffiti", "date": "2026-11-18", "said": said}]}, f)
-    write("stop Graffiti")
-    C.import_live(DB, hold_file=hf, concepts=[], voids_file=nov)
-    check("HELD BY OWNER" in (C.blocked(spec("h1", mod="Graffiti")) or ""), "his hold refuses the launch")
-    rev1 = C._q("SELECT v FROM meta WHERE k='rev'", one=True)["v"]
-    C.import_live(DB, hold_file=hf, concepts=[], voids_file=nov)
-    check(C._q("SELECT v FROM meta WHERE k='rev'", one=True)["v"] == rev1, "the same hold imported twice writes nothing")
-    C.lift_owner("Graffiti", "go on", date="2026-11-18", held_said="stop Graffiti")
-    check(C.blocked(spec("h2", mod="Graffiti")) is None, "his lift opens it at once")
-    C.import_live(DB, hold_file=hf, concepts=[], voids_file=nov)
-    check(C.blocked(spec("h3", mod="Graffiti")) is None, "a stale file row of the lifted hold does not hold again")
-    write("no, stop it again")
-    C.import_live(DB, hold_file=hf, concepts=[], voids_file=nov)
-    b = C.blocked(spec("h4", mod="Graffiti")) or ""
-    check("no, stop it again" in b, "a new hold the same day, with other words, holds again with his new words", b)
-    # the same words again, the same day, after a lift: still a new hold (the hold's own replay key once matched it)
-    C.hold_owner("Graffiti", "pause Graffiti", date="2026-11-28")
-    C.hold_owner("Graffiti", "pause Graffiti", date="2026-11-28")
-    n1 = C._q("SELECT COUNT(*) AS n FROM acts WHERE kind='hold' AND scope='mod:Graffiti'", one=True)["n"]
-    C.lift_owner("Graffiti", "go on again", date="2026-11-28")
-    r = C.hold_owner("Graffiti", "pause Graffiti", date="2026-11-28")
-    b = C.blocked(spec("h5", mod="Graffiti")) or ""
-    check(not r.get("replayed") and "pause Graffiti" in b and C.mod_holds().get("Graffiti", {}).get("store"),
-          "a new hold after a lift, the same day with the same words, holds again", (r, b))
-    C.hold_owner("Graffiti", "pause Graffiti", date="2026-11-28")
-    n2 = C._q("SELECT COUNT(*) AS n FROM acts WHERE kind='hold' AND scope='mod:Graffiti'", one=True)["n"]
-    check(n2 == n1 + 1, "the same hold sent twice while it holds is written once (before and after a lift)", (n1, n2))
-
-
-def t_void_never_moves_a_stage():
-    """Promise void-never-moves-a-stage: `pipe show` flags the voided run and no other (round-four claim 13: a run was
-    matched by substring, so voiding a judge flagged a stage its `-reader` run advanced)."""
-    fresh()
-    d = os.path.join(os.environ["RM_CONTROL_CONCEPTS"], "Graffiti")
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "stage.json"), "w", encoding="utf-8") as f:
-        json.dump({"history": [{"to": "in_game", "run": "rm-coverage-judge-17-reader"}]}, f)
-    C.void("rm-coverage-judge-17", "voided by us", mod="Graffiti")
-    c = C.read()
-    try:
-        check(C._stage_advanced_on_voided(c) == [], "a run whose name only begins with the voided run's is not flagged",
-              C._stage_advanced_on_voided(c))
-        with open(os.path.join(d, "stage.json"), "w", encoding="utf-8") as f:
-            json.dump({"history": [{"to": "in_game", "run": "rm-coverage-judge-17"}]}, f)
-        check(len(C._stage_advanced_on_voided(c)) == 1, "the voided run itself is flagged, once",
-              C._stage_advanced_on_voided(c))
-    finally:
-        c.close()
 
 
 def t_reused_name_runs_again():
@@ -2088,10 +967,8 @@ def t_reused_name_runs_again():
     C.ended(r3.run, "success/exited/0")
     r4 = C.launch_unit(once, spec("rm-probe-once"), runner=fake)
     check(r4.refused and "DUPLICATE" in r4.stderr, "a name that ran, not marked reused, is still refused", r4.stderr)
-    for f, site in (("stop_resume.py", "SWEEP_UNIT"), (os.path.join("..", "Utils", "testq", "steward.py"), "WAKE_UNIT")):
-        with open(os.path.join(HERE, f), encoding="utf-8") as fh:
-            src = fh.read()
-        check('"unit": %s, "reuse_name": True' % site in src, "%s launches %s with reuse_name" % (f, site))
+    with open(os.path.join(HERE, "stop_resume.py"), encoding="utf-8") as fh:
+        check('"unit": SWEEP_UNIT, "reuse_name": True' in fh.read(), "stop_resume.py launches its sweep with reuse_name")
 
 
 def t_end_receipt_outlives_its_clone():
@@ -2250,8 +1127,6 @@ def t_killed_run_needs_no_hand_step():
                      "model": "opus", "at": time.time() - 60, "state": st, "status": "running",
                      "clone_how": "given " + clone, "out": os.path.join(st, "detached", unit + ".out.json"),
                      "err": os.path.join(st, "detached", unit + ".err")}, st)
-    import control_settings as S        # an unseeded store: the advancing list the one-mod rule reads (Graffiti is on it)
-    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
     a = C.admit(spec(unit, family="detached", mod="Graffiti"))
     C.condition(a["run"])
     started, real_run = [], subprocess.run
@@ -2318,43 +1193,6 @@ def t_killed_run_return_unit_finds_a_big_root_clone():
           "the return unit of a killed run gets RM_BIG_ROOT from the clone its record names", sets)
 
 
-def t_stopped_run_spends_no_trial():
-    """A stopped or voided run charges nothing, in the store and in the dispatch books: every stop mode releases the
-    run's held trial and voids one already charged; a void gives a charged look back."""
-    fresh()
-    vf = os.path.join(TMP, "voids-spend.jsonl")
-    os.environ["RM_RUN_VOIDS_FILE"] = vf
-    try:
-        import run_void as RV
-        for mode in C.STOP_MODES:
-            for charged in (False, True):
-                u = "rm-probe-spend-%s-%s" % (mode.replace("_", ""), "charged" if charged else "held")
-                w = "w-" + u
-                a = C.admit(spec(u, mod="Graffiti", resources=[{"resource": C.LOOK, "win": w, "base": 1}]))
-                C.condition(a["run"])
-                if charged:
-                    C.settle(a["run"], True, "a verdict before the stop")
-                pre = C.account("Graffiti", C.LOOK, w, 1)
-                C.stop(u, mode, "spend test", deadline_s=60 if mode == "write_now" else None,
-                       escalator=lambda *x: "-", killer=_dead, reaper=lambda *x: "-")
-                acc = C.account("Graffiti", C.LOOK, w, 1)
-                check((pre["held"], pre["charged"]) == ((0, 1) if charged else (1, 0)) and acc["held"] == 0 and
-                      acc["charged"] == 0 and acc["available"] == 1,
-                      "pipe stop --%s: a run whose trial was %s charges nothing" % (
-                          mode.replace("_", "-"), "charged" if charged else "held"), (pre, acc))
-                check(u in RV.active(vf), "pipe stop --%s: the run is void in the dispatch books" % mode.replace(
-                    "_", "-"))
-        a = C.admit(spec("rm-probe-spend-void", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "wv",
-                                                                           "base": 1}]))
-        C.condition(a["run"])
-        C.settle(a["run"], True, "a verdict")
-        C.void(a["run"], "a system fault after all")
-        acc = C.account("Graffiti", C.LOOK, "wv", 1)
-        check(acc["charged"] == 0 and acc["available"] == 1, "a voided run charges nothing", acc)
-    finally:
-        os.environ.pop("RM_RUN_VOIDS_FILE", None)
-
-
 def t_probe_never_lies():
     """A failed `systemctl` call and an unreadable cgroup.procs read as "could not look", never as "nothing there"."""
     real_sc, real_root = C._systemctl, C.CGROUP_ROOT
@@ -2397,107 +1235,180 @@ def t_probe_never_lies():
           "locked, never ok", (code, lines[:1]))
 
 
-def t_same_command_twice():
-    """A void, a settlement or a keyed command sent twice has the effect of once (the import's twice is
-    t_owner_import's): the keyed ones by their --idem key, from Python and from the `pipe` command line."""
+def t_race():
     fresh()
-    n = lambda kind: len(C._q("SELECT id FROM acts WHERE kind=?", (kind,)))
-    r1 = C.switch("mod:Cauldron", True, "twice off", idem="k-off")
-    r2 = C.switch("mod:Cauldron", True, "twice off", idem="k-off")
-    check(n("off") == 1 and r2["replayed"] and r2["act"]["id"] == r1["act"]["id"], "an off sent twice is one act",
-          (n("off"), r2.get("replayed")))
-    C.grant("Graffiti", C.LOOK, 1, "twice grant", win="wg", idem="k-grant")
-    C.grant("Graffiti", C.LOOK, 1, "twice grant", win="wg", idem="k-grant")
-    check(C.account("Graffiti", C.LOOK, "wg", 1)["available"] == 2 and n("grant") == 1,
-          "a grant of +1 sent twice adds one", C.account("Graffiti", C.LOOK, "wg", 1))
-    C.set_account("Graffiti", "blind_cycles_total", 1, "twice add", measured=0, verb="add", idem="k-add")
-    C.set_account("Graffiti", "blind_cycles_total", 1, "twice add", measured=0, verb="add", idem="k-add")
-    check(C.used("Graffiti", "blind_cycles_total", 0) == 1, "an add of 1 sent twice adds one",
-          C.used("Graffiti", "blind_cycles_total", 0))
-    a = C.admit(spec("rm-probe-twice1", mod="Graffiti"))
+    a = C.admit(spec("rm-probe-r1", mod="Graffiti"))
+    check(a["ok"], "admit reserves")
+    r = C.switch("all", True, "pause between admit and start")
+    check(r["cancelled"] == ["rm-probe-r1"], "pipe off cancels the unstarted run in the same transaction", r)
+    code, line = C.condition(a["run"])
+    check(code == 1 and "REFUSED" in line, "its unit's condition then refuses it", (code, line))
+    check(C.run_state(a["run"])["state"] == "cancelled", "the run reads cancelled, never running")
+    C.switch("all", False, "resume")
+    b = C.admit(spec("rm-probe-r2", mod="Graffiti"))
+    code, _ = C.condition(b["run"])
+    check(code == 0, "a run whose condition passed before the pause starts")
+    C.switch("all", True, "pause after start")
+    check(C.run_state(b["run"])["state"] == "started", "a pause after start leaves the started run reported live")
+    rc, out, _ = pipe("off", "all", "--why", "again")
+    check("1 run(s) live" in out and "pipe stop" in out, "pipe off names the live run and the three stop commands", out)
+    if not systemd_ok():
+        UNRUN.append("race with a real unit: no user systemd here")
+        return
+    fresh()
+    mark = os.path.join(TMP, "race-mark")
+
+    def runner_pausing(argv, **kw):     # the pause lands after admit, before systemd-run starts the unit
+        C.switch("all", True, "pause inside the launch")
+        return subprocess.run(argv, **kw)
+    res = C.launch_unit(["--user", "--quiet", "--collect",
+                         "--", "/bin/sh", "-c", "touch " + mark], spec("rm-probe-race-a"), runner=runner_pausing,
+                        capture_output=True, text=True, timeout=30)
+    time.sleep(0.3)
+    check(res.refused and res.returncode == C.LAUNCH_REFUSED_RC, "real unit, pause before start: the launcher gets "
+                                                                   "REFUSED, never rc 0", (res.returncode, res.stderr))
+    check(not os.path.exists(mark), "real unit, pause before start: its payload never ran")
+    C.switch("all", False, "resume")
+    res = C.launch_unit(["--user", "--quiet", "--collect",
+                         "--", "/bin/sh", "-c", "touch %s; sleep 2" % mark], spec("rm-probe-race-b"), capture_output=True,
+                        text=True, timeout=30)
+    check(res.returncode == 0 and not res.refused, "real unit, no pause: it starts", (res.returncode, res.stderr))
+    wait_for(lambda: os.path.exists(mark), 5)
+    C.switch("all", True, "pause after start")
+    check(os.path.exists(mark) and C.run_state("rm-probe-race-b")["state"] == "started",
+          "real unit, pause after start: its payload ran and it reads started (live)")
+    wait_for(lambda: C.run_state("rm-probe-race-b")["state"] == "ended", 10)
+    check(C.run_state("rm-probe-race-b")["state"] == "ended", "its ExecStopPost records it ended")
+
+
+# ---------------------------------------------------------------- one look, two callers; settle and void once
+
+def t_stop_review_fixes():
+    """Codex review, 2026-11-18: a kill with a survivor is never recorded killed (its clone kept); `pipe
+    init` in a test process never creates the live store."""
+    fresh()
+    a = C.admit(spec("rm-detached-probe-survivor-1", mod="Graffiti"))
     C.condition(a["run"])
-    C.stop("rm-probe-twice1", "at_easy_spot", "twice stop", escalator=lambda *x: "-", idem="k-stop")
-    r = C.stop("rm-probe-twice1", "at_easy_spot", "twice stop", escalator=lambda *x: "-", idem="k-stop")
-    check(r["replayed"] and len(C._q("SELECT id FROM stops WHERE unit='rm-probe-twice1'")) == 1,
-          "a stop sent twice writes one order", r)
-    outs = [pipe("off", "Pyrelands", "--why", "twice cli", "--idem", "k-cli") for _ in range(2)]
-    check([o[0] for o in outs] == [0, 0] and len(C._q("SELECT id FROM acts WHERE idem='k-cli'")) == 1,
-          "pipe off --idem sent twice from the command line is one act", [o[1][-120:] for o in outs])
-    C.grant("Graffiti", C.LOOK, 0, "open wt", win="wt")
-    C.reserve("Graffiti", C.LOOK, "run_twice_look", win="wt", base=1)
-    C.settle("run_twice_look", True, "verdict")
-    C.settle("run_twice_look", True, "verdict again")
-    check(C.account("Graffiti", C.LOOK, "wt", 1)["charged"] == 1, "a settlement sent twice charges once")
-    C.void("run_twice_look", "void")
-    C.void("run_twice_look", "void again")
-    acc = C.account("Graffiti", C.LOOK, "wt", 1)
-    check(acc["charged"] == 0 and acc["available"] == 1, "a void sent twice gives back once", acc)
+    reaped = []
+    r = C.stop("Graffiti", "kill", "survivor test", killer=lambda us: [
+        {"unit": u, "dead": False, "ms": 1000, "survivors": [4242], "said": "SURVIVED: pids [4242]"} for u in us],
+        reaper=lambda *x: reaped.append(x) or "reaped")
+    check(not r["units"][0]["ok"] and C.run_state(a["run"])["state"] == "started" and not reaped,
+          "a kill that leaves a survivor is not recorded killed and its clone is not returned", r["units"])
+    init_tmp = os.path.join(TMP, "init_tmp")
+    os.makedirs(init_tmp, exist_ok=True)
+    env = {k: v for k, v in os.environ.items() if k != "RM_CONTROL_DB"}
+    env["RM_UNDER_SELFTEST"] = "1"
+    env["TMPDIR"] = init_tmp
+    r2 = subprocess.run([PY, TOOL, "init"], capture_output=True, text=True, env=env, timeout=30)
+    check(r2.returncode == 0 and C.DEFAULT_DB not in r2.stdout and "rm-control-selftest" in r2.stdout,
+          "pipe init in a test process makes a test store, never the live one", r2.stdout)
+    check(os.listdir(init_tmp) == [],
+          "a test process's auto-created control store leaves its TMPDIR empty on exit", os.listdir(init_tmp))
 
 
-def t_why_names_a_list_tickets_row():
-    """`pipe why <ticket>` says the ticket lane's newest row for a list ticket (item
-    RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS: a ticket held for Gemini room says so there); a name
-    with no row is read as a mod, as before; a reading that cannot be read leaves the mod reading."""
-    d = os.path.join(TMP, "ld-why")
-    os.makedirs(d, exist_ok=True)
-    iid = "RIMMANDRAKE_FIX_SOME_TOOL_LANE_HOLDS"
-    held = "Claude for mod builds: waits for Gemini room (load average 25.6 on 14 cores is at or over the line)"
-    with patch.dict(os.environ, {"RM_LIST_DISPATCH_DIR": d}):
-        with open(os.path.join(d, "reading.json"), "w") as f:
-            json.dump({"at": 1796544317.0, "at_pac": "2026-12-06 12:05 AM PST",
-                       "items": {iid: {"decision": "gemini_waits", "why": held}}}, f)
-        out = C.why(iid)
-        check(out.startswith(iid + ": ticket lane") and "gemini_waits" in out and held in out
-              and "12:05 AM PST" in out, "why <ticket> says the ticket lane's row, its why and its time", out)
-        check("ticket lane" not in C.why("Graffiti"), "a name with no row in the reading is read as a mod",
-              C.why("Graffiti"))
-        with open(os.path.join(d, "reading.json"), "w") as f:
-            f.write("{not json")
-        out = C.why("Graffiti")
-        check(out.startswith("Graffiti:") and "ticket lane" not in out, "an unreadable ticket reading leaves a mod's why",
-              out)
+def t_crash():
+    fresh()
+    child = ("import sys, os; sys.path.insert(0, %r); import control as C; "
+             "a = C.admit({'family': 'probe', 'unit': 'rm-probe-crash1', 'mod': 'Graffiti'}); os._exit(0)" % HERE)
+    subprocess.run([PY, "-c", child], timeout=30)
+    gone = C.reconcile(min_age_s=0, unit_loaded=lambda u: False)
+    check(gone == ["rm-probe-crash1"], "a launcher that died after admit: reconcile abandons its run", gone)
+    code, _ = C.condition("run_rm-probe-crash1")
+    check(code == 1, "an abandoned run's unit, if it ever starts, is refused (fenced)")
+    check(C.reconcile(min_age_s=0, unit_loaded=lambda u: None) == [], "a blind systemd read abandons nothing")
+    if not systemd_ok():
+        UNRUN.append("crash after start with a real unit: no user systemd here")
+        return
+    child2 = ("import sys, os, subprocess; sys.path.insert(0, %r); import control as C\n"
+              "def run(argv, **kw):\n    r = subprocess.run(argv, **kw); os._exit(0)\n"
+              "C.launch_unit(['--user', '--quiet', '--collect', '--', '/bin/sleep',"
+              " '1'], {'family': 'probe', 'unit': 'rm-probe-crash2', 'mod': 'Graffiti'}, "
+              "runner=run, capture_output=True, text=True, timeout=30)" % HERE)
+    subprocess.run([PY, "-c", child2], timeout=60)
+    wait_for(lambda: (C.run_state("rm-probe-crash2") or {}).get("state") == "ended", 10)
+    rows = C._q("SELECT * FROM runs WHERE unit='rm-probe-crash2'")
+    check(len(rows) == 1 and rows[0]["state"] == "ended", "a launcher that died after the unit started: exactly one "
+                                                          "run, recorded ended by its unit", rows)
+    res = C.launch_unit(["--user", "--", "true"], spec("rm-probe-crash2"),
+                        runner=lambda *x, **k: (_ for _ in ()).throw(AssertionError("ran")))
+    check(res.refused and "DUPLICATE" in res.stderr, "a retry under the same unit is refused as DUPLICATE, never run",
+          res.stderr)
+
+
+def t_his_hold_refuses_launch():
+    """Promise his-hold-refuses-launch: a new hold after a lift holds again, even on the same day with other words
+    (round-four claim 10: the import's key had no words, so the new hold was read as already imported)."""
+    fresh()
+    hf = os.path.join(TMP, "holds_again.json")
+
+    def OH_import(path):
+        with open(path, encoding="utf-8") as f:
+            C.import_owner({h["mod"]: h for h in json.load(f)["holds"]}, p=DB)
+
+    def write(said):
+        with open(hf, "w", encoding="utf-8") as f:
+            json.dump({"holds": [{"mod": "Graffiti", "date": "2026-11-18", "said": said}]}, f)
+    write("stop Graffiti")
+    OH_import(hf)
+    check("HELD BY OWNER" in (C.blocked(spec("h1", mod="Graffiti")) or ""), "his hold refuses the launch")
+    rev1 = C._q("SELECT v FROM meta WHERE k='rev'", one=True)["v"]
+    OH_import(hf)
+    check(C._q("SELECT v FROM meta WHERE k='rev'", one=True)["v"] == rev1, "the same hold imported twice writes nothing")
+    C.lift_owner("Graffiti", "go on", date="2026-11-18", held_said="stop Graffiti")
+    check(C.blocked(spec("h2", mod="Graffiti")) is None, "his lift opens it at once")
+    OH_import(hf)
+    check(C.blocked(spec("h3", mod="Graffiti")) is None, "a stale file row of the lifted hold does not hold again")
+    write("no, stop it again")
+    OH_import(hf)
+    b = C.blocked(spec("h4", mod="Graffiti")) or ""
+    check("no, stop it again" in b, "a new hold the same day, with other words, holds again with his new words", b)
+    # the same words again, the same day, after a lift: still a new hold (the hold's own replay key once matched it)
+    C.hold_owner("Graffiti", "pause Graffiti", date="2026-11-28")
+    C.hold_owner("Graffiti", "pause Graffiti", date="2026-11-28")
+    n1 = C._q("SELECT COUNT(*) AS n FROM acts WHERE kind='hold' AND scope='mod:Graffiti'", one=True)["n"]
+    C.lift_owner("Graffiti", "go on again", date="2026-11-28")
+    r = C.hold_owner("Graffiti", "pause Graffiti", date="2026-11-28")
+    b = C.blocked(spec("h5", mod="Graffiti")) or ""
+    check(not r.get("replayed") and "pause Graffiti" in b and C.mod_holds().get("Graffiti", {}).get("store"),
+          "a new hold after a lift, the same day with the same words, holds again", (r, b))
+    C.hold_owner("Graffiti", "pause Graffiti", date="2026-11-28")
+    n2 = C._q("SELECT COUNT(*) AS n FROM acts WHERE kind='hold' AND scope='mod:Graffiti'", one=True)["n"]
+    check(n2 == n1 + 1, "the same hold sent twice while it holds is written once (before and after a lift)", (n1, n2))
 
 
 def t_every_change_is_an_act():
     """Each change is one record: who, when (Pacific), why, before, after. A write prints at most 3 lines; `pipe undo`
-    reverses an act or refuses naming the later acts in its way. `before` is the state the change replaced: the OFF
-    row a second off overwrote (its why and act), the account before a grant, the limit before a new limit."""
+    reverses an act or refuses naming the later acts in its way. `before` is the OFF row a second off
+    overwrote (its why and act)."""
     fresh()
     act = lambda aid: C._q("SELECT * FROM acts WHERE id=?", (aid,), one=True)
     o1 = C.switch("mod:Graffiti", True, "first off")["act"]
     o2 = C.switch("mod:Graffiti", True, "second off")["act"]
     on = C.switch("mod:Graffiti", False, "on again")["act"]
-    g = C.grant("Graffiti", C.LOOK, 2, "two looks", win="wa", base=1)["act"]
-    l1 = C.set_limit("Graffiti", "blind_cycles_total", 5, "limit five")["act"]
-    l2 = C.set_limit("Graffiti", "blind_cycles_total", 7, "limit seven")["act"]
-    s = C.set_account("Graffiti", "blind_cycles_total", 0, "back to zero", measured=2)["act"]
-    rows = [act(x["id"]) for x in (o1, o2, on, g, l1, l2, s)]
-    check(len(C._q("SELECT id FROM acts")) == 7, "seven changes are seven acts", len(C._q("SELECT id FROM acts")))
+    rows = [act(x["id"]) for x in (o1, o2, on)]
+    check(len(C._q("SELECT id FROM acts")) == 3, "three changes are three acts", len(C._q("SELECT id FROM acts")))
     check(all(r["who"] == C.who() and r["at_pacific"] == C.pac(r["ts"]) and r["why"] for r in rows),
           "every act records who, when in Pacific, and why", [(r["who"], r["at_pacific"], r["why"]) for r in rows])
     b = [json.loads(r["before"]) for r in rows]
     check(b[0] is None and (b[1] or {}).get("why") == "first off" and (b[1] or {}).get("act") == o1["id"] and
           (b[2] or {}).get("why") == "second off", "an off's and an on's before is the switch row they replaced", b[:3])
-    check((b[3] or {}).get("available") == 1 and b[4] == {"limit": None} and b[5] == {"limit": 5} and
-          b[6] == {"used": 2, "measured": 2}, "a grant's, a limit's and a set's before is the state they changed",
-          b[3:])
     af = [json.loads(r["after"]) for r in rows]
-    check(af[1].get("why") == "second off" and af[3] == {"grant": 2} and af[5] == {"limit": 7},
-          "and their after is what they wrote", af)
+    check(af[1].get("why") == "second off", "and their after is what they wrote", af)
     rc, out, _ = pipe("off", "Cauldron", "--why", "three lines")
     lines = [x for x in out.splitlines() if x.strip()]
     last = C._q("SELECT * FROM acts ORDER BY rev DESC LIMIT 1", one=True)
     check(rc == 0 and len(lines) <= 3 and last["id"] in out and last["why"] == "three lines",
           "a write prints at most 3 lines, naming its act", lines)
-    u = C.undo(l1["id"], "undo the first limit")
-    check(not u["ok"] and l2["id"] in u["why"], "undo refuses an act with a later act in its way, naming it", u)
-    check(C.undo(l2["id"], "undo the second")["ok"] and C.undo(l1["id"], "then the first")["ok"] and
-          C.limit("Graffiti", "blind_cycles_total", 9) == 9, "latest first, both undo back to the default")
+    a1 = C.switch("mod:Pyrelands", True, "one")["act"]
+    a2 = C.switch("mod:Pyrelands", True, "two")["act"]
+    u = C.undo(a1["id"], "undo the first")
+    check(not u["ok"] and a2["id"] in u["why"], "undo refuses an act with a later act in its way, naming it", u)
 
 
 def t_before_is_read():
     """`pipe log` prints each act's before beside its after; `pipe undo` of an OFF laid over an earlier OFF puts that
-    earlier OFF back (its why and act), not ON; a lone OFF undoes to ON; a limit undoes by a compensating act."""
+    earlier OFF back (its why and act), not ON; a lone OFF undoes to ON."""
     fresh()
     o1 = C.switch("mod:Graffiti", True, "first off: the earlier reason")["act"]
     o2 = C.switch("mod:Graffiti", True, "second off laid over it")["act"]
@@ -2514,12 +1425,329 @@ def t_before_is_read():
     u1 = C.undo(o1["id"], "undo the restored first off")
     check(u1["ok"] and C._q("SELECT * FROM switches WHERE scope='mod:Graffiti' AND layer='control'", one=True) is None,
           "undo of the restored lone off leaves the scope ON", u1)
-    l1 = C.set_limit("Graffiti", "blind_cycles_total", 5, "limit five")["act"]
-    C.set_account("Graffiti", "blind_cycles_total", 3, "count three", measured=0)
-    ul = C.undo(l1["id"], "undo the limit")
-    check(ul["ok"] and C.limit("Graffiti", "blind_cycles_total", 9) == 9 and
-          sum(r["delta"] or 0 for r in C._q("SELECT * FROM adjustments WHERE kind='count' AND state='live'")) == 3,
-          "a limit undoes by a compensating act: the count set after it still counts", ul)
+
+
+def t_same_command_twice():
+    """A void or a keyed command sent twice has the effect of once: the keyed ones by their --idem key, from Python and from the `pipe` command line."""
+    fresh()
+    n = lambda kind: len(C._q("SELECT id FROM acts WHERE kind=?", (kind,)))
+    r1 = C.switch("mod:Cauldron", True, "twice off", idem="k-off")
+    r2 = C.switch("mod:Cauldron", True, "twice off", idem="k-off")
+    check(n("off") == 1 and r2["replayed"] and r2["act"]["id"] == r1["act"]["id"], "an off sent twice is one act",
+          (n("off"), r2.get("replayed")))
+    a = C.admit(spec("rm-probe-twice1", mod="Graffiti"))
+    C.condition(a["run"])
+    C.stop("rm-probe-twice1", "at_easy_spot", "twice stop", escalator=lambda *x: "-", idem="k-stop")
+    r = C.stop("rm-probe-twice1", "at_easy_spot", "twice stop", escalator=lambda *x: "-", idem="k-stop")
+    check(r["replayed"] and len(C._q("SELECT id FROM stops WHERE unit='rm-probe-twice1'")) == 1,
+          "a stop sent twice writes one order", r)
+    outs = [pipe("off", "Pyrelands", "--why", "twice cli", "--idem", "k-cli") for _ in range(2)]
+    check([o[0] for o in outs] == [0, 0] and len(C._q("SELECT id FROM acts WHERE idem='k-cli'")) == 1,
+          "pipe off --idem sent twice from the command line is one act", [o[1][-120:] for o in outs])
+    C.void("run_twice", "void")
+    C.void("run_twice", "void again")
+    check(C._q("SELECT COUNT(*) n FROM voids WHERE run='run_twice'", one=True)["n"] == 1, "a void sent twice is one void")
+
+
+def t_permit_never_ghosts():
+    """Promise permit-never-ghosts (RIMMANDRAKE_FORECAST_ON_SHARED_PLANNER_DROPIN_MIRROR_DEADMAN): the permit follows
+    every `all` switch, the CLI's or a caller's, and a timed all-off that expires by itself is caught at the next
+    admitted launch, so a drop-in-gated unit is never skipped while its run sits `admitted` (a ghost)."""
+    fresh()
+    permit = C.permit_path(DB)
+    open(permit, "w").close()
+    now = time.time()
+    C.switch("all", True, "permit probe: timed", until=now + 60, now=now)
+    check(not os.path.exists(permit), "a Python-level switch on all removes the permit (no CLI needed)")
+    C.switch("all", False, "permit probe: on")
+    check(os.path.exists(permit), "a Python-level switch back on writes the permit")
+    C.switch("all", True, "permit probe: timed again", until=time.time() + 1)
+    time.sleep(1.2)
+    ran = []
+    C.launch_unit(["--", "true"], spec("rm-probe-permit-a"),
+                  runner=lambda a, **k: ran.append(a) or subprocess.CompletedProcess(a, 0, "", ""))
+    check(ran and os.path.exists(permit), "after a timed all-off expires, the next admitted launch re-writes the permit",
+          (ran, os.path.exists(permit)))
+    fresh()     # slice review 13: `pipe stop all` and an undone `off all` move the permit too
+    C.permit_sync(p=DB)
+    C.stop("all", "at_easy_spot", "permit probe: stop all")
+    check(not os.path.exists(permit), "slice review 13: pipe stop all removes the permit")
+    fresh()
+    C.permit_sync(p=DB)
+    r = C.switch("all", True, "permit probe: off all")
+    C.undo(r["act"]["id"], "permit probe: undo the off")
+    check(os.path.exists(permit), "slice review 13: undoing off all writes the permit back")
+    fresh()     # 2026-12-21: `pipe off all --provider codex --except-kind art` removed the permit; every Claude launch skipped
+    C.permit_sync(p=DB)
+    C.switch("all", True, "permit probe: codex art only", extra={"provider": "codex", "except_kind": ["art"]})
+    C.permit_sync(p=DB)
+    check(os.path.exists(permit), "a provider-scoped off all keeps the permit (only that provider's door closes)")
+
+
+def t_review_claims_eight():
+    """The eight Codex claims on control.py (RIMMANDRAKE_SPLIT_CONTROL_STORE_REVIEW_CLAIMS_EIGHT_UNTRIED), each a red
+    case on the base it was filed against; claim 4 did not reproduce and is kept as a guard with a real unit."""
+    fresh()
+    real_sc = C._systemctl
+    # 1. a failed `systemctl show` is "could not look", never "nothing was running"
+    C._systemctl = lambda args, timeout=10: (1, "Failed to connect to bus: No such file or directory")
+    try:
+        res = C.kill_units(["rm-probe-claim1"], wait_s=0)
+    finally:
+        C._systemctl = real_sc
+    check(res[0]["dead"] is None and "nothing was running" not in res[0]["said"] and "UNVERIFIED" in res[0]["said"],
+          "claim 1: a failed cgroup read is death UNVERIFIED, never nothing was running", res)
+    # 2. an emergency kill (store unreadable) still finds the run's claude scope by its name
+    calls = []
+    C._systemctl = lambda args, timeout=10: (0, "claude-seat-BENCH-rm-role-probe-claim2.scope loaded active running x\n"
+                                             if args[0] == "list-units" else "")
+    try:
+        r = C.stop("rm-role-probe-claim2", "kill", "claim 2", p=os.path.join(TMP, "nostore.db"),
+                   killer=lambda us: calls.append(list(us)) or [
+                       {"unit": u, "dead": True, "ms": 1, "survivors": [], "said": "1 process(es) killed"} for u in us])
+    finally:
+        C._systemctl = real_sc
+    check(calls and "claude-seat-BENCH-rm-role-probe-claim2.scope" in calls[0] and not r["store"],
+          "claim 2: an emergency kill with the store unreadable kills the run's claude scope too", calls)
+    C._systemctl = lambda args, timeout=10: (1, "Failed to connect to bus") if args[0] == "list-units" else (0, "")
+    try:
+        r = C.stop("rm-role-probe-claim2b", "kill", "claim 2b", p=os.path.join(TMP, "nostore.db"),
+                   killer=lambda us: [{"unit": u, "dead": None, "ms": 1, "survivors": [],
+                                       "said": "nothing was running in it"} for u in us])
+    finally:
+        C._systemctl = real_sc
+    check(not r["units"][0]["ok"] and "UNVERIFIED" in r["units"][0]["said"],
+          "claim 2: a claude scope that cannot be listed leaves the kill UNVERIFIED, never ok", r["units"])
+    # 3. a unit-targeted stop fences an admitted (unstarted) run: its later start check refuses it
+    fresh()
+    a = C.admit(spec("rm-probe-claim3", mod="Graffiti"))
+    C.stop("rm-probe-claim3", "kill", "claim 3", killer=lambda us: [
+        {"unit": u, "dead": None, "ms": 1, "survivors": [], "said": "nothing was running in it"} for u in us],
+        reaper=lambda *x: "-")
+    code, line = C.condition(a["run"])
+    check(code == 1,
+          "claim 3: after `pipe stop <unit> --kill` an admitted run's unit is refused at start",
+          (code, line))
+    # 5. a failed launch can be admitted again under its name
+    fresh()
+    sp = spec("rm-probe-claim5", mod="Graffiti")
+    a = C.admit(sp)
+    C._mark(a["run"], "fail_launch", "claim 5")
+    try:
+        b = C.admit(sp)
+        got = b["ok"]
+    except C.Unreadable as e:
+        got = "Unreadable: %s" % e
+    check(got is True,
+          "claim 5: a fail_launch run is re-admitted (not an unreadable store)", got)
+    # 6. escalate acts only on an order whose deadline has passed, and names that order
+    fresh()
+    a = C.admit(spec("rm-probe-claim6", mod="Graffiti"))
+    C.condition(a["run"])
+    t0 = time.time()
+    C.stop("rm-probe-claim6", "write_now", "claim 6 first", deadline_s=60, now=t0, escalator=lambda *x: "-")
+    C.stop("rm-probe-claim6", "at_easy_spot", "claim 6 second", now=t0 + 1, escalator=lambda *x: "-")
+    killed = []
+    kill_ok = lambda us: killed.append(us) or [{"unit": u, "dead": True, "ms": 1, "survivors": [], "said": "killed"}
+                                               for u in us]
+    early = C.escalate("rm-probe-claim6", now=t0 + 10, killer=kill_ok, reaper=lambda *x: "-")
+    check(not killed and "ESCALATED" not in early, "claim 6: an escalation before any order's deadline kills nothing",
+          early)
+    C.escalate("rm-probe-claim6", now=t0 + 61, killer=kill_ok, reaper=lambda *x: "-")
+    rows = {r["why"]: r["state"] for r in C._q("SELECT why, state FROM stops WHERE unit='rm-probe-claim6'")}
+    check(killed and rows.get("claim 6 first") == "escalated" and rows.get("claim 6 second") != "escalated",
+          "claim 6: the escalation names the order whose deadline passed, not the newest", rows)
+    # 8. a unit skipped at its start check (store unreadable) and then ended is not left admitted
+    fresh()
+    a = C.admit(spec("rm-probe-claim8", mod="Graffiti"))
+    code, _ = C.condition(a["run"], p=os.path.join(TMP, "nostore.db"))
+    C.ended(a["run"], "success/exited/0")
+    C.ended(a["run"], "success/exited/0")
+    st = C.run_state(a["run"])["state"]
+    check(code == 2 and st == "refused",
+          "claim 8: a unit skipped unreadable then ended reads refused", (code, st))
+    # a unit-targeted cooperative stop of a run that had not started: cancelled, and no order or timer is left for it
+    fresh()
+    a = C.admit(spec("rm-probe-claim3b", mod="Graffiti"))
+    timers = []
+    r = C.stop("rm-probe-claim3b", "write_now", "claim 3b", deadline_s=60, escalator=lambda *x: timers.append(x) or "-")
+    left = C._q("SELECT * FROM stops WHERE unit='rm-probe-claim3b' AND state IN ('pending','seen')")
+    check(r["cancelled"] == ["rm-probe-claim3b"] and not left and not timers,
+          "a write-now stop of an unstarted run cancels it and leaves no order or escalation timer", (r, left, timers))
+    # a run recorded killed finishes its earlier stop orders (an escalation timer then finds nothing to do)
+    fresh()
+    a = C.admit(spec("rm-probe-claim6b", mod="Graffiti"))
+    C.condition(a["run"])
+    C.stop("rm-probe-claim6b", "write_now", "claim 6b order", deadline_s=60, escalator=lambda *x: "-")
+    C.stop("rm-probe-claim6b", "kill", "claim 6b kill", killer=kill_ok, reaper=lambda *x: "-")
+    left = C._q("SELECT * FROM stops WHERE unit='rm-probe-claim6b' AND state IN ('pending','seen')")
+    check(C.run_state(a["run"])["state"] == "killed" and not left,
+          "a run recorded killed leaves no pending stop order behind", left)
+    # 4 (not reproduced; kept as a guard): re-admitting an ambiguous admission while its old unit is still queued:
+    # systemd refuses the second transient unit under that name, so the new admission is fail_launch and the old unit's
+    # start check refuses it; the old payload never runs on the new admission
+    if not systemd_ok():
+        UNRUN.append("claim 4 guard with a queued real unit: no user systemd here")
+        return
+    fresh()
+    u = "rm-probe-claim4-%d" % os.getpid()
+    marker = os.path.join(TMP, "claim4.ran")
+    argv = ["--user", "--quiet", "--collect", "--on-active=2",
+            "--timer-property=AccuracySec=1s", "--", "/usr/bin/touch", marker]   # the default accuracy is a minute
+    r1 = C.launch_unit(argv, spec(u, mod="Graffiti"), capture_output=True, text=True, timeout=30)
+    r2 = C.launch_unit(argv, spec(u, mod="Cauldron"), capture_output=True, text=True, timeout=30)
+    fired = wait_for(lambda: unit_state(u + ".timer") in ("inactive", "failed", ""), 10)
+    done = wait_for(lambda: unit_state(u) in ("inactive", "failed", ""), 10)
+    row = C.run_state(u)
+    check(r1.returncode == 0 and r2.returncode != 0 and fired and done and not os.path.exists(marker)
+          and row["state"] == "fail_launch" and not row["started_at"],
+          "claim 4 guard: the old queued unit's payload never runs on the re-admission",
+          (r1.returncode, r2.returncode, fired, done, os.path.exists(marker), dict(row)))
+
+
+def t_review_claims_round_two():
+    """Codex's round-two claims on control.py (RIMMANDRAKE_SPLIT_CONTROL_REVIEW_ROUND_TWO_NINE_UNTRIED), each red on base
+    19d3e29026 (D:\\ClaudeWork\\scratch\\control_claims_round2_20261118\\probe_base.log). Claims 8 and 9 sit in t_sites and
+    t_verbs. Children: RIMMANDRAKE_FENCE_LAUNCH_IDENTITY_ONE_ID_TWO_PAYLOADS (1, 2),
+    RIMMANDRAKE_HARDEN_EMERGENCY_KILL_LOCK_FORK_AND_END_RACE (3, 4, 5), RIMMANDRAKE_KEEP_STOP_DEADLINES_TWO_TIMERS_ONE_NAME
+    (6, 7)."""
+    dead = lambda us: [{"unit": u, "dead": True, "ms": 1, "survivors": [], "said": "1 process(es) killed"} for u in us]
+    # 1. two admissions of one unit in one process: the first one's unit never starts on the second's admission
+    fresh()
+    a = C.admit(spec("rm-probe-r2c1", mod="Graffiti"))
+    b = C.admit(spec("rm-probe-r2c1", mod="Cauldron"))
+    C.switch("mod:Graffiti", True, "round two claim 1")
+    code, line = C.condition(a["run"])
+    check(b["ok"] and a["run"] != b["run"] and code == 1,
+          "claim r2-1: a re-admission gets its own run id; the replaced admission's unit is refused at start",
+          (a["run"], b["run"], code, line))
+    check(C.condition(b["run"])[0] == 0, "claim r2-1: the re-admission's own unit starts on its own admission")
+    # 2. the unit launched is the unit admitted
+    fresh()
+    seen = []
+
+    def runner(argv, **kw):
+        seen.append(list(argv))
+        return subprocess.CompletedProcess(argv, 0, "", "")
+    C.launch_unit(["--user", "--", "/bin/true"], spec("rm-probe-r2c2"), runner=runner)
+    sent = seen[0] if seen else []
+    check(sent[sent.index("--") - 6:sent.index("--") - 4] == ["--unit", "rm-probe-r2c2"] if "--" in sent else False,
+          "claim r2-2: the spec's unit is the last --unit among systemd-run's options", sent)
+    seen.clear()
+    r = C.launch_unit(["systemd-run", "--user", "--unit", "rm-probe-r2c2-other", "/bin/true"], spec("rm-probe-r2c2b"),
+                      runner=runner)
+    check(not seen and r.refused and r.returncode == C.LAUNCH_REFUSED_RC and "launch-through-one-door" in r.stderr,
+          "launch-through-one-door: a systemd-run line of the caller's own is refused by name, never run",
+          (seen, r.stderr))
+    r = C.launch_unit(["--user", "/bin/true"], spec("rm-probe-r2c2c"), runner=runner)
+    check(not seen and r.refused and "--" in r.stderr, "launch-through-one-door: a launch with no `--` before its "
+                                                       "payload is refused by name, never run", (seen, r.stderr))
+    r = C.launch_unit(["--user", "--", "/bin/true"], spec("rm-probe-dollar"), runner=runner,
+                      p=os.path.join(TMP, "${HOME}", "control.db"))
+    check(not seen and r.refused and "plain-paths" in r.stderr, "plain-paths: a store path with $ is refused by name "
+                                                                "before admission, never run", (seen, r.stderr))
+    # 3. an emergency kill on a locked store kills at once and records the kill when the store frees
+    fresh()
+    a = C.admit(spec("rm-probe-r2c3", mod="Graffiti"))
+    C.condition(a["run"])
+    locked = threading.Event()
+
+    def holder():   # another writer holds the store for 1.2 s
+        hold = C.connect(DB)
+        hold.execute("BEGIN IMMEDIATE")
+        locked.set()
+        time.sleep(1.2)
+        hold.execute("ROLLBACK")
+        hold.close()
+    th = threading.Thread(target=holder)
+    killed_at = []
+    th.start()
+    locked.wait(5)
+    t0 = time.monotonic()
+    try:
+        r = C.stop("rm-probe-r2c3", "kill", "round two claim 3",
+                   killer=lambda us: killed_at.append(time.monotonic() - t0) or dead(us), reaper=lambda *x: "-")
+    finally:
+        th.join()
+    st = C.run_state(a["run"])["state"]
+    check(killed_at and killed_at[0] < 1.0, "claim r2-3: a unit kill on a locked store kills within 1 s", killed_at)
+    check(st == "killed" and r["units"][0]["ok"], "claim r2-3: the kill is recorded once the store frees", (st, r))
+    # 4. a process that entered the cgroup after the snapshot, when systemctl's kill failed: killed or a survivor
+    p1 = subprocess.Popen(["sleep", "300"])
+    p2 = subprocess.Popen(["sleep", "300"])
+    real_cg, real_sc, real_procs = C._cgroup_pids, C._systemctl, getattr(C, "_procs", None)
+    C._cgroup_pids = lambda u: (P.value([p1.pid]), "probe.slice/rm-probe-r2c4.service")
+    C._procs = lambda cg: P.value([x for x in (p1.pid, p2.pid) if C._alive(x)])
+    C._systemctl = lambda args, timeout=10: (1, "Failed to kill unit: timeout") if args[0] == "kill" else (0, "")
+    try:
+        res = C.kill_units(["rm-probe-r2c4"], wait_s=0.5)
+    finally:
+        C._cgroup_pids, C._systemctl = real_cg, real_sc
+        if real_procs is None:
+            del C._procs
+        else:
+            C._procs = real_procs
+    time.sleep(0.05)
+    alive2 = p2.poll() is None
+    for x in (p1, p2):
+        x.kill()
+        x.wait(5)
+    check(not (res[0]["dead"] is True and alive2),
+          "claim r2-4: a late cgroup member after a failed systemctl kill is killed or named, never 'dead'",
+          (res, alive2))
+    # 5. an end receipt landing while the kill verifies: still killed
+    fresh()
+    a = C.admit(spec("rm-probe-r2c5", mod="Graffiti"))
+    C.condition(a["run"])
+    C.stop("rm-probe-r2c5", "kill", "round two claim 5", killer=lambda us: C.ended(a["run"], "signal/KILL/9") and dead(us),
+           reaper=lambda *x: "-")
+    check(C.run_state(a["run"])["state"] == "killed", "claim r2-5: an end receipt during the kill's verify reads killed",
+          C.run_state(a["run"])["state"])
+    a = C.admit(spec("rm-probe-r2c5b", mod="Graffiti"))
+    C.condition(a["run"])
+    C.stop("rm-probe-r2c5b", "kill", "nothing running", killer=lambda us: C.ended(a["run"], "success/exited/0") and [
+        {"unit": u, "dead": None, "ms": 1, "survivors": [], "said": "nothing was running in it"} for u in us],
+        reaper=lambda *x: "-")
+    check(C.run_state(a["run"])["state"] == "ended", "claim r2-5: a run that ended on its own (nothing killed) stays ended",
+          C.run_state(a["run"])["state"])
+    # 6. two deadlines on one unit: two timers; a timer not set reads not ok
+    fresh()
+    a = C.admit(spec("rm-probe-r2c6", mod="Graffiti"))
+    C.condition(a["run"])
+    loaded = []
+
+    def trunner(argv, **kw):
+        n = argv[argv.index("--unit") + 1]
+        if n in loaded:
+            return subprocess.CompletedProcess(argv, 1, "", "Unit %s.timer already exists." % n)
+        loaded.append(n)
+        return subprocess.CompletedProcess(argv, 0, "", "")
+    esc = lambda *x: C.schedule_escalation(*x, runner=trunner)
+    C.stop("rm-probe-r2c6", "write_now", "one hour", deadline_s=3600, escalator=esc)
+    C.stop("rm-probe-r2c6", "write_now", "five s", deadline_s=5, escalator=esc)
+    check(len(set(loaded)) == 2, "claim r2-6: two deadlines on one unit set two escalation timers", loaded)
+    r = C.stop("rm-probe-r2c6", "write_now", "not set", deadline_s=5,
+               escalator=lambda *x: "escalation timer NOT set (exit 1: probe)")
+    check(not r["units"][0]["ok"], "claim r2-6: a stop whose escalation timer was not set is not ok", r["units"])
+    # 7. pipe stop --idem: a replay writes nothing
+    fresh()
+    a = C.admit(spec("rm-probe-r2c7", mod="Graffiti"))
+    C.condition(a["run"])
+    real_esc = C.schedule_escalation
+    C.schedule_escalation = lambda *x, **k: "-"
+    outs = []
+    try:
+        for _ in range(2):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = C.main(["stop", "rm-probe-r2c7", "--write-now", "--why", "round two claim 7", "--idem", "k-r2c7"])
+            outs.append((rc, buf.getvalue()))
+    finally:
+        C.schedule_escalation = real_esc
+    n = C._q("SELECT COUNT(*) n FROM stops WHERE unit='rm-probe-r2c7'", one=True)["n"]
+    m = C._q("SELECT COUNT(*) n FROM acts WHERE kind='stop'", one=True)["n"]
+    check(n == 1 and m == 1 and outs[1][0] == 0 and "already" in outs[1][1],
+          "claim r2-7: a second pipe stop with the same --idem writes no order and no act, and says so", (n, m, outs))
 
 
 # Each remaining promise's name, bound to the test its "Tested by" line names (the most specific one where it names
@@ -2528,13 +1756,9 @@ t_off_blocks_starts = t_race
 t_one_admission_point = t_sites
 t_three_named_stops = t_stop
 t_kill_works_without_the_store = t_review_claims_round_two
-t_look_charged_only_on_a_verdict = t_coverage_look
-t_void_gives_back_once = t_look
 t_unreadable_store_launches_nothing = t_unreadable
 t_binds_at_once_from_any_clone = t_clones
 t_verbs_answer_in_a_second = t_verbs
-t_queue_order_is_the_stores = t_queue
-t_counts_and_limits_are_adjustments = t_accounts
 t_a_test_never_touches_the_live_store = t_stop_review_fixes
 t_ended_run_is_recorded_ended = t_end_receipt_outlives_its_clone
 
@@ -2678,7 +1902,7 @@ def file_holds(hf):
 
 
 def t_hold_file_mirrors_the_store():
-    """Promise hold-file-mirrors-the-store: hold, lift and allow-design write the store first; the file is then
+    """Promise hold-file-mirrors-the-store: hold and lift write the store first; the file is then
     rewritten from the store's rows; a file row the store lacks is learned into the store, never dropped."""
     import mod_owner_hold as OH
     with hold_fixture([{"mod": "Graffiti", "date": "2026-11-18", "said": "stop Graffiti now"},
@@ -2693,11 +1917,6 @@ def t_hold_file_mirrors_the_store():
         check(list(fh) == ["Graffiti", "Cauldron", "Pyrelands"] and fh["Pyrelands"]["said"] == "hold Pyrelands too",
               "the file is rewritten from the store: his rows in their order, the new hold after them", list(fh))
         check(json.load(open(hf))["_doc"] == "kept as written", "the mirror keeps the file's _doc")
-        rc, out = ohcli("allow-design", "Pyrelands", "--said", "design it", "--date", "2026-11-19")
-        st = C.mod_holds()
-        check(rc == 0 and st["Pyrelands"].get("design_allowed") == {"said": "design it", "date": "2026-11-19"}
-              and file_holds(hf)["Pyrelands"].get("design_allowed") == {"said": "design it", "date": "2026-11-19"},
-              "allow-design writes the store's row, then the mirror", (rc, out, st.get("Pyrelands")))
         rc, out = ohcli("lift", "Cauldron", "--said", "go on Cauldron")
         doc = json.load(open(hf))
         check(rc == 0 and "Cauldron" not in C.mod_holds() and "Cauldron" not in file_holds(hf)
@@ -2784,59 +2003,6 @@ def ledger_notes(d):
 CONDUCTOR_ARGS = ("--per-ruling", LIFT_RULING, "--why", "Pyrelands needs it now")
 
 
-def t_his_hold_lifts_by_him_or_the_conductor():
-    """Promise his-hold-lifts-by-him-or-the-conductor: only `mod_owner_hold.py lift <Mod>` lifts his hold, with his
-    words (--said) or as the Conductor's lift (--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE
-    --why). `pipe on <Mod>`, `pipe on all`, `pipe undo` of the hold, a lift without words, with blank words, citing
-    another ruling, with no reason or with both his words and the ruling, a hand edit deleting the file's row and
-    `pipe init --import` of that edited file each leave it held."""
-    import mod_owner_hold as OH
-    with hold_fixture([], "lift_only") as hf, conductor_ledger():
-        rc, out = ohcli("hold", "Graffiti", "--said", "stop Graffiti", "--date", "2026-11-19")
-        act = C.mod_holds()["Graffiti"]["act"]
-
-        def held(what):
-            b = C.blocked(spec("lw-" + what.split()[0], mod="Graffiti")) or ""
-            check("HELD BY OWNER" in b and "Graffiti" in OH.load(), "after %s Graffiti is still held by him" % what, b)
-        check(rc == 0, "the hold is written", out)
-        held("the hold")
-        for args in (("on", "Graffiti"), ("on", "mod:Graffiti"), ("on", "all")):
-            rc, out, _ = pipe(*args, "--why", "try to lift it")
-            if args[1] != "all":
-                check("still HELD BY OWNER" in out, "`pipe %s` says his hold stays" % " ".join(args), out)
-            held("pipe " + " ".join(args))
-        rc, out, _ = pipe("undo", act, "--why", "try to undo his hold")
-        check(rc != 0, "`pipe undo` of his hold act is refused", (rc, out))
-        held("pipe undo")
-        rc, out = ohcli("lift", "Graffiti")
-        check(rc != 0, "a lift without --said is refused", rc)
-        held("lift-without-words")
-        rc, out = ohcli("lift", "Graffiti", "--said", "  ")
-        check(rc != 0, "a lift with blank words is refused", (rc, out))
-        held("lift-with-blank-words")
-        json.dump({"holds": []}, open(hf, "w"))
-        held("hand-edit deleting the row")
-        C.import_live(DB, hold_file=hf, concepts=[], voids_file=os.path.join(TMP, "novoids.jsonl"))
-        held("import of the edited file")
-        OH.mirror()
-        check("Graffiti" in file_holds(hf), "the next mirror writes the deleted row back from the store")
-        for bad, what in ((("--per-ruling", "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", "--why", "go"), "another ruling"),
-                          (("--per-ruling", LIFT_RULING), "the ruling with no reason"),
-                          (("--per-ruling", LIFT_RULING, "--why", "  "), "the ruling with a blank reason"),
-                          (("--said", "go on", *CONDUCTOR_ARGS), "his words and the ruling both")):
-            rc, out = ohcli("lift", "Graffiti", *bad)
-            check(rc != 0, "a lift citing %s is refused" % what, (rc, out))
-            held("lift-citing-" + what.replace(" ", "-"))
-        rc, out = ohcli("lift", "Graffiti", "--said", "go on Graffiti")
-        check(rc == 0 and C.blocked(spec("lw-z", mod="Graffiti")) is None and "Graffiti" not in OH.load(),
-              "`mod_owner_hold.py lift Graffiti --said` lifts it", (rc, out))
-        ohcli("hold", "Cauldron", "--said", "stop Cauldron", "--date", "2026-11-19")
-        rc, out = ohcli("lift", "Cauldron", *CONDUCTOR_ARGS)
-        check(rc == 0 and C.blocked(spec("lw-c", mod="Cauldron")) is None and "Cauldron" not in OH.load(),
-              "the Conductor's lift (`--per-ruling %s --why`) lifts it" % LIFT_RULING, (rc, out))
-        check("READY" in out, "the Conductor's lift says the mod still waits for its readiness list", out)
-
-
 def t_conductor_lift_only_from_its_window():
     """Promise conductor-lift-only-from-its-window: the Conductor's lift is refused, and the mod stays held, from a
     launched run (RM_ROLE_UNIT set: a detached helper, a role run), from another seat, and with no seat; from the
@@ -2907,10 +2073,6 @@ def t_mirror_failure_is_an_alarm():
               "the alarm control:owner_hold_mirror is raised", alarms)
         check("HELD BY OWNER" in (C.blocked(spec("mf1", mod="Stillsand")) or "") and "Stillsand" in OH.load(),
               "the new hold holds from the store though its mirror failed")
-        rc, out = ohcli("allow-design", "Cauldron", "--said", "let Cauldron design", "--date", "2026-11-19")
-        check(rc == 5 and OH.design_allowed(OH.load()["Cauldron"]) == {
-            "said": "let Cauldron design", "date": "2026-11-19"},
-            "the store's design allowance binds though the mirror still has the old hold", (rc, out))
         check(open(hf, "rb").read() == before, "the failed mirror leaves the file whole")
         rc, out = ohcli("lift", "Graffiti", "--said", "go on Graffiti")
         check(rc == 5 and set(OH.load()) == {"Cauldron", "Stillsand"},
@@ -2948,55 +2110,6 @@ def t_held_stays_held_across_the_mirror():
         check(all(after_store[m]["said"] == before[m]["said"] and after_store[m]["date"] == before[m]["date"]
                   and after_store[m].get("design_allowed") == before[m].get("design_allowed") for m in before),
               "each store row carries his words, date and design allowance")
-
-
-def t_next_fits_a_screen():
-    """next-fits-a-screen: `pipe next` without --full prints under 1,500 characters: each start with when and its rule,
-    every waiting mod named on one line per reason; --full prints the tree's text whole (3,894-4,937 characters on the
-    live tree, 2026-11-19)."""
-    long_why = 'HELD BY OWNER 2026-11-16: "%s" (lift: python3 src/RimMandrake/rimflow/mod_owner_hold.py lift X)' % (
-        "And stop the new biome mods work. " * 6)
-    fc = {"at": 1000.0, "at_pac": "6:48 AM PST", "within_s": 1800.0, "step_s": 60,
-          "launches": [{"mod": "StartMod%d" % i, "at": 1000.0 + 60 * i, "at_pac": "6:5%d AM PST" % i,
-                        "launch": {"kind": "build", "model": "opus", "rule": "rule_%d" % i}} for i in range(3)],
-          "blocked": [{"mod": "WaitMod%02d" % i, "decision": "owner_hold",
-                       "why": long_why if i % 2 else "OFF by pipe (act ct_%06d at 4:40 PM): %s" % (i, "slow " * 40)}
-                      for i in range(14)] + [{"mod": "SettleMod", "decision": "settle", "why": "x" * 400}],
-          "unmeasured": ["Mod%d: UNMEASURED after its live run(s) %s end" % (i, "rm-detached-" + "y" * 90)
-                         for i in range(3)],
-          "roles": ["Designer: no scheduled slot (the role is disabled); %s" % ("z" * 300), "red_dispatch: UNMEASURED"]}
-    text_full = "\n".join("line %d %s" % (i, "w" * 200) for i in range(25))
-
-    class R:
-        def __init__(self, out, rc=0):
-            self.stdout, self.returncode, self.stderr = out, rc, ""
-
-    def runner(argv, **kw):
-        if argv[0] == "git":
-            return R("abc1234\n")
-        return R(json.dumps(fc) if argv[-1] == "--json" else text_full)
-    code, lines = C.forecast("30m", runner=runner)
-    out = "\n".join(lines)
-    check(code == C.OK and len(out) < C.NEXT_BRIEF_MAX <= 1500, "pipe next fits under 1,500 characters",
-          (len(out), C.NEXT_BRIEF_MAX, out))
-    for x in fc["launches"]:
-        check(any(x["mod"] in ln and x["at_pac"] in ln and x["launch"]["rule"] in ln and "WILL START" in ln
-                  for ln in lines), "pipe next names each start, its time and its rule", (x["mod"], out))
-    for b in fc["blocked"]:
-        check(b["mod"] in out, "pipe next names every waiting mod", (b["mod"], out))
-    waits = [ln for ln in lines if ln.startswith("waits,")]
-    check(len(waits) <= len(fc["blocked"]) and len(waits) == 3, "one line per reason the mods wait (3 reasons here)",
-          waits)
-    code, lines = C.forecast("30m", runner=runner, full=True)
-    check(code == C.OK and "\n".join(lines[1:]) == text_full, "pipe next --full prints the tree's text whole",
-          len("\n".join(lines)))
-    fc["launches"] = [dict(fc["launches"][0], mod="Many%d" % i) for i in range(9)]
-    code, lines = C.forecast("30m", runner=runner)
-    check(len("\n".join(lines)) < C.NEXT_BRIEF_MAX <= 1500 and "and 4 more start(s): pipe next --full" in lines,
-          "past five starts, the rest are counted and pointed at --full", lines)
-    code, lines = C.forecast("30m", runner=lambda a, **k: R("abc\n") if a[0] == "git" else R("not json"))
-    check(code == C.FAILED and "cannot be read" in lines[-1], "unreadable forecast JSON is a failure named, never an "
-          "empty forecast", lines)
 
 
 def t_deadline_is_wall_clock():
@@ -3097,8 +2210,8 @@ def t_an_off_over_a_live_switch_names_the_one_it_replaces():
     """2026-11-23 4:02 AM PST: a helper's proof ran `pipe off family:list_dispatch` over the Conductor's live switch
     (ct_000112, machine load) and then `pipe on`; the output said only "OFF -> OFF", and the Conductor's switch was gone."""
     fresh()
-    rc, out1, _ = pipe("off", "family:testq", "--why", "the first reason")
-    rc, out, _ = pipe("off", "family:testq", "--why", "a second reason")
+    rc, out1, _ = pipe("off", "family:job_watch", "--why", "the first reason")
+    rc, out, _ = pipe("off", "family:job_watch", "--why", "a second reason")
     check(rc == 0 and "REPLACES" in out and "the first reason" in out and "pipe on" in out,
           "an off over a live switch names the act and reason it replaces, and that `pipe on` lifts both", out)
     rc, out, _ = pipe("off", "family:stop_resume", "--why", "fresh")
@@ -3120,9 +2233,6 @@ def t_an_unseeded_mod_can_be_switched_off():
     check(rc == 0 and C.blocked(spec("w2", mod="Wrecked")) is None, "`pipe on` lifts it", out)
     rc, out, _ = pipe("off", "Nowhere", "--why", "x", env=env)
     check(rc != 0 and "no mod 'Nowhere'" in out, "a name with neither a concept nor a shipping folder is refused", out)
-    for verb in (["queue", "top", "Wrecked"], ["grant", "Wrecked", "look", "+1", "--owner-said", "go"]):
-        rc, out, _ = pipe(*(verb + ["--why", "x"]), env=env)
-        check(rc != 0 and "no mod 'Wrecked'" in out, "`pipe %s` still refuses an unseeded mod" % verb[0], out)
 
 
 def t_a_write_now_order_says_write_then_end():
@@ -3152,63 +2262,6 @@ def t_a_write_now_order_says_write_then_end():
     check(m and "longest=599s" in m.group(1) and C.WRITE_NOW_DEADLINE_S >= 10 * 599,
           "the deadline is at least 10 times the longest measured order-to-end time (599 s), written beside it",
           C.WRITE_NOW_DEADLINE_S)
-
-
-def t_a_design_only_switch_admits_the_designer_alone():
-    """Item RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS: `pipe off <Mod> --design-ok` keeps every build,
-    test and in-game run of the mod off and admits its Designer (role Designer or DesignerCodex). Without the allowance a
-    `pipe off` refuses both; his owner hold is never opened by it. Red on the parent (no --design-ok; the Designer is
-    refused)."""
-    fresh()
-    designer = lambda u, m="Graffiti", r="Designer": {"family": "role", "unit": u, "role": r, "mod": m}  # noqa: E731
-    build = lambda u, m="Graffiti": spec(u, family="detached", mod=m, stage="offline_build")  # noqa: E731
-    rc, out, _ = pipe("off", "Graffiti", "--design-ok", "--why", "design text only, builds off")
-    check(rc == 0 and "design" in out.lower(), "pipe off <Mod> --design-ok is taken and says so", out)
-    a = C.admit(designer("rm-role-designer-probe-1"))
-    check(a["ok"], "a Designer run-now on a mod off with the allowance is admitted", a)
-    check(C.condition(a["run"])[0] == 0, "and its start check passes", C.condition(a["run"]))
-    a2 = C.admit(designer("rm-role-designercodex-probe-1", r="DesignerCodex"))
-    check(a2["ok"], "the Codex Designer lane is admitted too", a2)
-    b = C.admit(build("rm-detached-build-probe-1"))
-    check(not b["ok"] and "OFF" in (b["why"] or ""), "a build-stage launch on the same mod is refused", b)
-    g = C.admit({"family": "game_deploy", "unit": "rm-game-deploy-probe-1", "mod": "Graffiti"})
-    check(not g["ok"], "a game deploy of the same mod is refused", g)
-    o = C.admit({"family": "role", "unit": "rm-role-steward-probe-1", "role": "Steward", "mod": "Graffiti"})
-    check(not o["ok"], "a role run that is not the Designer is refused", o)
-    h = C.mod_holds().get("Graffiti") or {}
-    check(h.get("control") and h.get("design_ok"), "the hold row a reader sees carries the allowance", h)
-    import mod_owner_hold as OH
-    check("Designer runs" in OH.status(h), "the status line of the mod says its Designer runs", OH.status(h))
-    q = C.admit(designer("rm-role-designer-probe-q"))
-    C.switch("mod:Graffiti", True, "off again, builds and design", idem=None)
-    check(C.run_state(q["run"])["state"] == "cancelled", "an off without the allowance cancels an admitted Designer",
-          C.run_state(q["run"]))
-    check(not (C.mod_holds().get("Graffiti") or {}).get("design_ok"), "a plain off over it drops the allowance")
-    c = C.admit(designer("rm-role-designer-probe-2"))
-    d = C.admit(build("rm-detached-build-probe-2"))
-    check(not c["ok"] and not d["ok"], "a mod that is off without the allowance refuses both", (c, d))
-    rc, out, _ = pipe("off", "Cauldron", "--design-ok", "--why", "design only")
-    C.switch("mod:Cauldron", True, "his hold", layer="owner", said="hold Cauldron")
-    e = C.admit(designer("rm-role-designer-probe-3", m="Cauldron"))
-    check(not e["ok"] and "HELD BY OWNER" in (e["why"] or ""), "his owner hold is never opened by the allowance", e)
-    C.switch("mod:Cauldron", True, "his hold", layer="owner", said="hold Cauldron", extra={"design_ok": {"why": "x"}})
-    f = C.admit(designer("rm-role-designer-probe-4", m="Cauldron"))
-    check(not f["ok"], "an owner row that carries the allowance's key still refuses the Designer", f)
-    rc, out, _ = pipe("off", "all", "--design-ok", "--why", "x")
-    check(rc != 0 and "mod" in out, "--design-ok is refused on a scope that is not one mod", out)
-    import role_launch as RL
-    acts = []
-    C.switch("mod:Pyrelands", True, "design only", extra={"design_ok": {"why": "design only"}})
-    check(not RL.owner_held("Designer", {}, "design/concepts/Pyrelands", time.time(), lambda **k: acts.append(k)),
-          "role_launch: the Designer is not held on a mod off with the allowance")
-    check(RL.owner_held("Steward", {}, "design/concepts/Pyrelands", time.time(), lambda **k: acts.append(k)),
-          "role_launch: another role is still held there")
-    import pipeline_pause as PP
-    check(PP.blocks("Pyrelands") is not None, "pipeline_pause still reads the mod paused for its builds")
-    k = C.admit(designer("rm-role-designer-probe-k", m="Pyrelands"))
-    C.switch("mod:Pyrelands", True, "again, design only", extra={"design_ok": {"why": "design only"}})
-    check(C.run_state(k["run"])["state"] == "admitted", "an off with the allowance keeps an admitted Designer",
-          C.run_state(k["run"]))
 
 
 def _as(role_unit):
@@ -3287,9 +2340,6 @@ def t_an_ordered_fix_passes_its_mod_off_by_its_own_act():
     owner hold, a narrow off (an item, a game) and a launched run's own order are refused. Red on the parent
     (ordered_fix is not read: the launch is refused by mod:Pyrelands)."""
     fresh()
-    import control_settings as S
-    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
-    S.set_values({"mod_pipeline.advancing": ["Graffiti"]}, "ordered fix test", p=DB)
     C.switch("mod:Pyrelands", True, "his word: Pyrelands does not start yet")
     order = {"why": "Conductor: the owner ordered the guard landed now", "by": "conductor",
              "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"}
@@ -3298,21 +2348,19 @@ def t_an_ordered_fix_passes_its_mod_off_by_its_own_act():
     check(not n["ok"] and "mod:Pyrelands" in (n["why"] or ""), "planted: a launch with no order is refused by the off", n)
     with _as(None):
         a = C.admit(spec("rm-detached-bench-ordered-probe-1", family="detached", mod="Pyrelands", ordered_fix=order))
-    check(a["ok"], "with Pyrelands off and off the advancing list, the ordered launch is admitted", a)
+    check(a["ok"], "with Pyrelands off, the ordered launch is admitted", a)
     check(a["ok"] and C.condition(a["run"])[0] == 0, "and its start check passes", a["ok"] and C.condition(a["run"]))
     acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix'")]
     check(len(acts) == 1 and acts[0]["scope"] == "unit:rm-detached-bench-ordered-probe-1" and acts[0]["why"] == order["why"]
           and acts[0]["per_ruling"] == order["per_ruling"] and "mod:Pyrelands" in acts[0]["before"]
-          and "NOT ADVANCING" in acts[0]["before"] and '"by": "conductor"' in acts[0]["after"]
+          and '"by": "conductor"' in acts[0]["after"]
           and '"gate": "launch"' in acts[0]["after"],
           "the pass is one act naming the unit, who ordered it, why, the off and the rule it passed", acts)
     check([r["scope"] for r in C.switches()] == ["mod:Pyrelands"], "no switch moved", [dict(r) for r in C.switches()])
-    with _as(None):
-        r = C.admit(spec("rm-detached-bench-noorder-probe-2", family="detached", mod="Cauldron"))
-    check(not r["ok"] and "NOT ADVANCING" in (r["why"] or ""), "planted: the one-mod rule refuses a run with no order", r)
+    C.switch("mod:Cauldron", True, "Cauldron off")
     with _as(None):
         r2 = C.admit(spec("rm-detached-bench-ordered-probe-2", family="detached", mod="Cauldron", ordered_fix=order))
-    check(r2["ok"], "the one-mod rule passes an ordered run", r2)
+    check(r2["ok"], "the order passes the off of its own mod only by name", r2)
     with _as("rm-detached-bench-some-helper-1796035934"):
         h = C.admit(spec("rm-detached-bench-helper-probe-3", family="detached", mod="Pyrelands", ordered_fix=order))
     check(not h["ok"] and "launched run" in (h["why"] or ""), "a launched run's own order is refused at admission", h)
@@ -3381,8 +2429,6 @@ def t_an_order_covers_the_mods_its_brief_names():
     The launcher's half (the WARNING at launch) is t_a_brief_naming_an_off_mod_is_said_at_launch in
     selftest_detached_helper.py. Red on the parent: gate_order returns None for the brief's mod."""
     fresh()
-    import control_settings as S
-    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
     C.switch("mod:Pyrelands", True, "pipe off Pyrelands")
     order = {"why": "Conductor: fix it now", "by": "conductor", "mods": ["Pyrelands"]}
     with _as(None):
@@ -3411,8 +2457,6 @@ def t_a_conductor_launch_is_its_own_order():
     passes an off that carries his words, while an explicit order is unchanged. Red on the parent: gate_order returns
     None."""
     fresh()
-    import control_settings as S
-    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
     C.switch("mod:Pyrelands", True, "pipe off Pyrelands")
     lo = {"why": "Conductor launch: fix the heat sum", "by": "conductor", "mods": ["Pyrelands"]}
     with _as(None):
@@ -3459,109 +2503,18 @@ def t_a_conductor_launch_is_its_own_order():
         c.close()
 
 
-def t_every_gate_reads_the_run_order_and_says_what_it_covers():
-    """Item RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE: three ordered runs on 2026-12-15 had their
-    judge_beside.py looks refused by the mod's pipe off (the look never read the run's order), and every gate's refusal
-    told them to launch with --ordered-fix, which they had. A look inside a run whose order covers the mod passes the
-    mod's control off by one ordered_fix act (blocked_with_order); a gate inside a run whose order covers another mod
-    names what that order covers (order_gap); a run with no order gets no such line. Red on the parent: neither
-    function exists."""
-    fresh()
-    import control_settings as S
-    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
-    C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack")
-    for unit, mods in (("rm-detached-bench-look-order-1", ["GimmeSomeSlack"]),
-                       ("rm-detached-bench-look-order-2", ["Ignition"])):
-        with _as(None):
-            a = C.admit(spec(unit, family="detached",
-                             ordered_fix={"why": "his walk fault of 7:25", "by": "conductor", "mods": mods}))
-        check(a["ok"], "control admits the ordered run %s" % unit, a)
-    look = {"family": "card_look", "mod": "GimmeSomeSlack", "game": None, "stage": None}
-    before = len(C._q("SELECT * FROM acts WHERE kind='ordered_fix'"))
-    got = C.blocked_with_order(look, "judge_beside", env={"RM_ROLE_UNIT": "rm-detached-bench-look-order-1"})
-    acts = C._q("SELECT * FROM acts WHERE kind='ordered_fix'")
-    check(got is None and len(acts) == before + 1, "a look inside a run whose order covers the mod passes its off by "
-          "one ordered_fix act", (got, len(acts) - before))
-    got = C.blocked_with_order(look, "judge_beside", env={"RM_ROLE_UNIT": "rm-detached-bench-look-order-2"})
-    check(got and "OFF" in got and "covers Ignition, not GimmeSomeSlack" in got and "--ordered-fix" not in got,
-          "planted: an order of another mod passes nothing, and the refusal says what it covers", got)
-    got = C.blocked_with_order(look, "judge_beside", env={"RM_ROLE_UNIT": "rm-detached-bench-no-order-1"})
-    check(got and "OFF" in got and "carries" not in got, "planted: a run with no order is refused as before", got)
-
-
-def t_a_look_gives_the_router_its_runs_order():
-    """Line RIMMANDRAKE_GIMME_SOME_SLACK_LIVE_CAPTURE_AND_FRESH_JUDGE_OF (2026-12-15): a run launched with an ordered fix
-    for GimmeSomeSlack (pipe off) ran walk_look.py judge, and the look read "COULD NOT LOOK ... no judge route:
-    GimmeSomeSlack is held: OFF by pipe". The work router passes a control off for a request that carries an ordered fix
-    (work_router._passed_by_order), but judge_beside.look_route never put the run's order on its request. A look inside
-    a run whose order covers the mod gives the router that order, and the walk look passes the off by one ordered_fix
-    act named for walk_look; a run with no order gives none and the walk look is refused before any route. Red on the
-    parent: the router's request carries no ordered_fix and the walk look records no act."""
-    fresh()
-    import control_settings as S
-    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
-    C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack")
-    unit = "rm-detached-bench-walk-look-order-1"
-    with _as(None):
-        a = C.admit(spec(unit, family="detached",
-                         ordered_fix={"why": "his order for thinner lines", "by": "conductor", "mods": ["GimmeSomeSlack"]}))
-    check(a["ok"], "control admits the ordered run", a)
-    import judge_beside as JB
-    import walk_look as WL
-    root = tempfile.mkdtemp(dir=TMP)        # no judge_route.json: the mod names no judge provider
-    seen = []
-
-    def router(req):
-        seen.append(req)
-        return {"provider": "Claude", "model": "opus"}
-    for u, want in ((unit, True), ("rm-detached-bench-no-order-2", False)):
-        seen.clear()
-        with patch.dict(os.environ, {"RM_DETACHED_UNIT": u, "RM_ROLE_UNIT": u}):
-            JB.look_route("GimmeSomeSlack", "walk_look", "opus", rfx={"root": root, "binds": True, "router_route": router})
-        got = (seen[0].get("ordered_fix") or {}) if seen else None
-        if want:
-            check(got and got.get("why") == "his order for thinner lines" and "GimmeSomeSlack" in (got.get("mods") or []),
-                  "a look inside an ordered run gives the router its order", seen)
-        else:
-            check(seen and not got, "planted: a look inside a run with no order gives the router none", seen)
-    routed = []
-    with patch.object(JB, "look_route", lambda mod, kind, model, **kw: routed.append(kw) or {"model": "opus"}):
-        before = len(C._q("SELECT * FROM acts WHERE kind='ordered_fix'"))
-        with patch.dict(os.environ, {"RM_DETACHED_UNIT": unit, "RM_ROLE_UNIT": unit}):
-            WL._route("GimmeSomeSlack")
-        acts = C._q("SELECT * FROM acts WHERE kind='ordered_fix'")
-        check(len(acts) == before + 1 and "walk_look" in json.dumps([dict(x) for x in acts[before:]]),
-              "the walk look passes the mod's off by one ordered_fix act named for walk_look", len(acts) - before)
-        refused = None
-        with patch.dict(os.environ, {"RM_DETACHED_UNIT": "rm-detached-bench-no-order-2",
-                                     "RM_ROLE_UNIT": "rm-detached-bench-no-order-2"}):
-            try:
-                WL._route("GimmeSomeSlack")
-            except Exception as e:      # noqa: BLE001 - the refusal's text is the reading
-                refused = str(e)
-        check(refused and "OFF" in refused and len(routed) == 1,
-              "planted: a walk look in a run with no order is refused before any route", (refused, len(routed)))
-
-
 def t_a_refusal_names_the_ordered_fix_path():
     """Item RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND: on 2026-12-05 the launcher
-    refused a fix that the owner had ordered, twice (FlowWorks "OFF", the Oddu "NOT ADVANCING"), and each refusal named
+    refused a fix that the owner had ordered, twice (FlowWorks "OFF"), and each refusal named
     only the way to switch the mod on. The order's own path (--ordered-fix, ac5ca8b0c949) stood in no refusal and on no
     Conductor card, so the next window could not find it. A refusal that an ordered fix would pass names that path; a
     refusal that no order passes (his owner hold, a narrow off) does not name it. Red on the parent (no path named)."""
     fresh()
-    import control_settings as S
-    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
-    S.set_values({"mod_pipeline.advancing": ["Graffiti"]}, "order path test", p=DB)
     C.switch("mod:Pyrelands", True, "his word: Pyrelands does not start yet")
     with _as(None):
         off = C.admit(spec("rm-detached-bench-path-probe-1", family="detached", mod="Pyrelands"))
     check(not off["ok"] and "mod:Pyrelands" in (off["why"] or "") and "--ordered-fix" in (off["why"] or ""),
           "a launch refused by its mod's off names the ordered-fix path", off)
-    with _as(None):
-        rule = C.admit(spec("rm-detached-bench-path-probe-2", family="detached", mod="Cauldron"))
-    check(not rule["ok"] and "NOT ADVANCING" in (rule["why"] or "") and "--ordered-fix" in (rule["why"] or ""),
-          "a launch refused by the one-mod rule names the ordered-fix path", rule)
     C.switch("item:RIMMANDRAKE_PROBE_PATH", True, "this one item off")
     with _as(None):
         item = C.admit(spec("rm-detached-bench-path-probe-3", family="detached", mod="Graffiti",
@@ -3582,13 +2535,11 @@ def t_a_refusal_names_the_ordered_fix_path():
           "order_path: a run that carries an order is told nothing")
     check(C.order_path({"layer": "control", "scope": "mod:Cauldron"}, {"family": "detached", "mod": "Pyrelands"}) == "",
           "order_path: another mod's off is not passed by this run's order, so no path")
-    check(C.order_path({"layer": "rule", "scope": "mod:Cauldron", "why": "NOT ADVANCING"}, {"mod": "Cauldron"})
-          == C.ORDER_PATH, "order_path: the one-mod rule's row -> the path")
 
 
 def _stale_clone(name):
-    """-> (clone root, its control.py): a role clone whose rimflow is this one, except a control.py that predates the
-    design-only allowance (design_passes always False: the grammar before f7ed85ef64)."""
+    """-> (clone root, its control.py): a role clone whose rimflow is this one, except an older control.py whose start
+    check refuses every run."""
     rc = os.path.join(TMP, name)
     shutil.rmtree(rc, ignore_errors=True)
     rim = os.path.join(rc, "src", "RimMandrake", "rimflow")
@@ -3597,11 +2548,10 @@ def _stale_clone(name):
         if x not in ("control.py", "__pycache__"):
             os.symlink(os.path.join(HERE, x), os.path.join(rim, x))
     src = open(os.path.join(HERE, "control.py"), encoding="utf-8").read()
-    head = "def design_passes(r, spec):\n"
-    check(head in src, "the stale copy can be made (design_passes is in control.py)")
-    stale = src.replace(head, head + "    return False  # stale: no design-only allowance\n", 1)
+    head = "def condition(run, p=None, now=None):\n"
+    check(head in src, "the stale copy can be made (condition is in control.py)")
     with open(os.path.join(rim, "control.py"), "w", encoding="utf-8") as f:
-        f.write(stale)
+        f.write(src.replace(head, head + "    return 1, 'REFUSED: stale'\n", 1))
     return rc, os.path.join(rim, "control.py")
 
 
@@ -3616,7 +2566,7 @@ def t_start_check_runs_the_admitting_code():
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
     import time_budget as TB
     rc, stale = _stale_clone("staleclone")
-    designer = lambda u, m="Graffiti": {"family": "role", "unit": u, "role": "Designer", "mod": m}  # noqa: E731
+    role = lambda u, m="Graffiti": {"family": "role", "unit": u, "role": "Operations", "mod": m}  # noqa: E731
 
     def start(sp):
         """-> (run id, the run's state after its unit's ExecCondition command really ran, the command)."""
@@ -3629,19 +2579,18 @@ def t_start_check_runs_the_admitting_code():
         if r.run:
             subprocess.run(shlex.split(cmd), capture_output=True, text=True, timeout=TB.CALL_S)
         return r.run, (C.run_state(r.run, DB) or {}).get("state") if r.run else "refused-at-admit", cmd
-    # case 1: a stale role clone, a design-ok switch on the mod: the admitted Designer run starts
+    # case 1: a stale role clone: the admitted role run starts
     fresh()
-    C.switch("mod:Graffiti", True, "design only, builds off", extra={"design_ok": {"why": "design only"}}, p=DB)
-    rid, st, cmd = start(designer("rm-role-designer-stale-1"))
-    check(st == "started", "case 1: a stale role clone's admitted Designer run on a design-ok mod starts", (st, cmd))
+    rid, st, cmd = start(role("rm-role-operations-stale-1"))
+    check(st == "started", "case 1: a stale role clone's admitted role run starts", (st, cmd))
     check(stale not in shlex.split(cmd)[3:4], "case 1: the start check does not run the clone's control.py first", cmd)
-    # case 3: a mod that is plain off still refuses its Designer at the start (green before and after)
+    # case 3: a mod that is off still refuses its role run at the start (green before and after)
     fresh()
-    rid, st, cmd = start(designer("rm-role-designer-stale-3"))
-    check(st == "started", "case 3 control: with no switch the Designer run starts", (st, cmd))
+    rid, st, cmd = start(role("rm-role-operations-stale-3"))
+    check(st == "started", "case 3 control: with no switch the role run starts", (st, cmd))
     fresh()
     got = []
-    r = C.launch_unit(["--user", "--", "true"], designer("rm-role-designer-stale-3b"), p=DB, clone=rc,
+    r = C.launch_unit(["--user", "--", "true"], role("rm-role-operations-stale-3b"), p=DB, clone=rc,
                       runner=lambda a, **k: got.append(list(a)) or types.SimpleNamespace(returncode=0, stdout="",
                                                                                          stderr="", args=a))
     cmd = {a.split("=", 1)[0]: a.split("=", 1)[1] for a in got[0] if a.startswith("Exec")}["ExecCondition"]
@@ -3650,12 +2599,12 @@ def t_start_check_runs_the_admitting_code():
                   ("mod:Graffiti", "control", "plain off", "ct_test", "now"))
     x = subprocess.run(shlex.split(cmd), capture_output=True, text=True, timeout=TB.CALL_S)
     st = (C.run_state(r.run, DB) or {}).get("state")
-    check(x.returncode != 0 and st == "refused", "case 3: a plain `pipe off` mod refuses its Designer at the start",
+    check(x.returncode != 0 and st == "refused", "case 3: a plain `pipe off` mod refuses its role run at the start",
           (x.returncode, st, x.stderr[-300:]))
     fresh()
-    q = C.admit(designer("rm-role-designer-stale-3c"), DB)
+    q = C.admit(role("rm-role-operations-stale-3c"), DB)
     C.switch("mod:Graffiti", True, "plain off", p=DB)
-    check(C.condition(q["run"], DB)[0] == 1, "case 3: a plain off after admission refuses the Designer at start",
+    check(C.condition(q["run"], DB)[0] == 1, "case 3: a plain off after admission refuses the role run at start",
           C.run_state(q["run"], DB))
 
 
@@ -3666,10 +2615,9 @@ def t_show_on_stevedesktop_reads_archmagis_copy():
     copy = os.path.join(TMP, "snapshot.json")
     now = time.time()
     doc = {"schema": 1, "rev": 658, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi", "settings": {},
-           "owner_holds": {}, "advancing": [], "all_switches": [], "last_act_at": now,
+           "owner_holds": {}, "all_switches": [], "last_act_at": now,
            "mod_switches": {"Cauldron": {"mod": "Cauldron", "said": "waits for its readiness list", "control": True,
-                                         "act": "ct_000259", "at_pacific": "2026-11-26 10:45:18 PM PST",
-                                         "design_ok": True}},
+                                         "act": "ct_000259", "at_pacific": "2026-11-26 10:45:18 PM PST"}},
            "switches": [{"scope": "mod:Cauldron", "layer": "control", "why": "waits for its readiness list",
                          "said": None, "date": "2026-11-27", "until": None, "act": "ct_000259",
                          "at_pacific": "2026-11-26 10:45:18 PM PST"}]}
@@ -3686,17 +2634,13 @@ def t_show_on_stevedesktop_reads_archmagis_copy():
         js = json.loads(C.show(as_json=True)[0])
         check([s["scope"] for s in js["switches"]] == ["mod:Cauldron"] and js["rev"] == 658,
               "show --json gives the copy's switches and revision", js)
-        check("design text only" in C.show("Cauldron")[-2] or "design text only" in "\n".join(C.show("Cauldron")),
-              "a design-only off in the copy still reads design-only", C.show("Cauldron"))
         doc["sent_at"] = now - 86400
         with open(copy, "w") as f:
             json.dump(doc, f)
         def check_unmeasured(state):
             out = "\n".join(C.show())
-            line = next((x for x in out.splitlines() if x.startswith("Cauldron ")), "")
-            switch = line.split("tick:")[0]
-            check("UNMEASURED" in switch and "ON" not in switch,
-                  "a %s copy: the mod's switch reads UNMEASURED, never ON" % state, out)
+            check(out.startswith("control switches UNMEASURED") and "Cauldron" not in out,
+                  "a %s copy: the switches read UNMEASURED, no mod reads ON" % state, out)
 
         check_unmeasured("stale")
         os.unlink(copy)
@@ -3709,101 +2653,6 @@ def t_show_on_stevedesktop_reads_archmagis_copy():
             os.environ.pop("RM_CONTROL_SNAPSHOT", None)
         else:
             os.environ["RM_CONTROL_SNAPSHOT"] = old
-
-
-def t_gates_on_stevedesktop_read_archmagis_copy():
-    """The switch read of every door (blocked, `pipe why`, admission) and the one-mod rule read Archmagi's copy on
-    SteveDesktop, never the local store's stale holds or advancing list; the local store's own run stops (item:, unit:)
-    still bind. 2026-12-05: SteveDesktop's store kept his Graffiti hold (ct_000030, a 2026-12-02 mirror) after the
-    Conductor lifted it on Archmagi (ct_000630), so the fresh reader and a launch were refused there."""
-    fresh()
-    import control_settings as CS
-    C.hold_owner("Graffiti", "Stop that Graffiti work.", date="2026-11-18", p=DB)
-    C.switch("mod:Graffiti", True, "stopped (kill): force kill test", p=DB)
-    C.switch("item:LOCAL_STOPPED_ITEM", True, "stopped (at_easy_spot): local run", p=DB)
-    CS.seed_fixture_store(DB, steps=("mod-pipeline-steering",))
-    CS.set_values({"mod_pipeline.advancing": ["Graffiti", "Pyrelands"]}, "the local store's old list", p=DB)
-    copy = os.path.join(TMP, "snapshot.json")
-    now = time.time()
-    doc = {"schema": 1, "rev": 671, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi",
-           "settings": {"mod_pipeline.advancing": ["Graffiti", "Ignition"]}, "owner_holds": {},
-           "advancing": ["Graffiti", "Ignition"], "all_switches": [], "last_act_at": now, "mod_switches": {},
-           "switches": [{"scope": "mod:Cauldron", "layer": "owner", "why": "his hold", "said": "stop Cauldron",
-                         "date": "2026-11-16", "until": None, "act": "ct_000001", "at_pacific": "x"}]}
-
-    def write(d):
-        with open(copy, "w") as f:
-            json.dump(d, f)
-    write(doc)
-    old = os.environ.get("RM_CONTROL_SNAPSHOT")
-    os.environ["RM_CONTROL_SNAPSHOT"] = copy
-    try:
-        b = C.blocked(spec("g1", family="detached", mod="Graffiti"))
-        check(b is None, "a hold and an off that only the local store keeps refuse nothing on SteveDesktop", b)
-        b = C.blocked(spec("g2", family="detached", mod="Cauldron")) or ""
-        check("HELD BY OWNER" in b and "stop Cauldron" in b, "his hold in Archmagi's copy refuses the launch", b)
-        admitted = C.admit(spec("rm-probe-copy-graffiti", family="detached", mod="Graffiti"))
-        check(admitted["ok"], "admission ignores the local hold and off lifted in Archmagi's copy", admitted)
-        if admitted["ok"]:
-            code, line = C.condition(admitted["run"])
-            check(code == 0, "the start check also ignores the local hold and off", (code, line))
-        refused = C.admit(spec("rm-probe-copy-cauldron", family="detached", mod="Cauldron"))
-        why = refused["why"] or ""
-        check(not refused["ok"] and "HELD BY OWNER" in why and "stop Cauldron" in why,
-              "admission refuses with his hold reason from Archmagi's copy", refused)
-        b = C.blocked(spec("g3", family="detached", item="LOCAL_STOPPED_ITEM")) or ""
-        check("at_easy_spot" in b, "the local store's stop of its own run still binds", b)
-        b = C.blocked(spec("g4", family="detached", mod="Ignition"))
-        check(b is None, "the one-mod rule reads the copy's advancing list (Ignition is on it, not on the local one)",
-              b)
-        b = C.blocked(spec("g5", family="detached", mod="FlowWorks")) or ""
-        check("NOT ADVANCING" in b, "a mod on neither list waits", b)
-        b = C.blocked(spec("g8", family="detached", mod="Pyrelands")) or ""
-        check("NOT ADVANCING" in b and "Pyrelands" in b, "a mod on only the local advancing list waits", b)
-        import pipeline_pause as PP
-        pz = os.path.join(TMP, "no_pause.json")
-        oldpz = os.environ.get("RM_PIPELINE_PAUSE_FILE")
-        os.environ["RM_PIPELINE_PAUSE_FILE"] = pz
-        try:
-            b = PP.blocks("Graffiti")
-            check(b is None, "the pause reader on SteveDesktop ignores an off that only the local store keeps", b)
-            doc["switches"].append({"scope": "mod:ColdStorage", "layer": "control", "why": "waits for its list",
-                                    "said": None, "date": "2026-12-05", "until": None, "act": "ct_000664",
-                                    "at_pacific": "x"})
-            write(doc)
-            b = PP.blocks("ColdStorage") or ""
-            check("waits for its list" in b, "the pause reader on SteveDesktop reads an off in Archmagi's copy", b)
-        finally:
-            if oldpz is None:
-                os.environ.pop("RM_PIPELINE_PAUSE_FILE", None)
-            else:
-                os.environ["RM_PIPELINE_PAUSE_FILE"] = oldpz
-        doc["sent_at"] = now - 86400
-        write(doc)
-        try:
-            b = C.blocked(spec("g6", family="detached", mod="Graffiti"))
-            check(False, "a stale copy refuses, never reads the local store", b)
-        except C.Unreadable as e:
-            check("stale" in str(e), "a stale copy: the read says UNMEASURED with its cause", str(e))
-        import one_mod_rule as OMR
-        with contextlib.closing(C.read()) as c:
-            try:
-                row = OMR.not_advancing(c, spec("g9", family="detached", mod="Ignition"))
-                check(False, "the one-mod rule raises Unreadable on a stale copy", row)
-            except C.Unreadable as e:
-                check("stale" in str(e), "the one-mod rule keeps the stale copy's cause", str(e))
-        try:
-            got_pp = PP.store_entries()
-            check(False, "the pause reader raises Unreadable on a stale copy", got_pp)
-        except C.Unreadable as e:
-            check("stale" in str(e), "the pause reader keeps the stale copy's cause", str(e))
-    finally:
-        if old is None:
-            os.environ.pop("RM_CONTROL_SNAPSHOT", None)
-        else:
-            os.environ["RM_CONTROL_SNAPSHOT"] = old
-    b = C.blocked(spec("g7", family="detached", mod="Graffiti")) or ""
-    check("HELD BY OWNER" in b, "on Archmagi (no copy) the store's own hold binds", b)
 
 
 def t_archmagis_game_hold_never_binds_on_stevedesktop():
@@ -3819,8 +2668,8 @@ def t_archmagis_game_hold_never_binds_on_stevedesktop():
     copy = os.path.join(TMP, "snapshot_game_scope.json")
     now = time.time()
     doc = {"schema": 1, "rev": 944, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi",
-           "settings": {"mod_pipeline.advancing": ["LeaningScrub", "Cauldron"]}, "owner_holds": {},
-           "advancing": ["LeaningScrub", "Cauldron"], "all_switches": [], "last_act_at": now, "mod_switches": {},
+           "settings": {}, "owner_holds": {},
+           "all_switches": [], "last_act_at": now, "mod_switches": {},
            "switches": [
                {"scope": "game:a", "layer": "control", "why": "the user's walk: Ignition 0.2.0",
                 "said": None, "date": "2026-12-11", "until": None, "act": "ct_000944",
@@ -4034,7 +2883,7 @@ def t_pipeline_pause_snapshot_import_fails_closed():
             check("control_snapshot" in str(e),
                   "pipeline_pause: explicit RM_CONTROL_SNAPSHOT without control_snapshot names control_snapshot", str(e))
         b = PP.blocks(None) or ""
-        check("PIPELINE PAUSED" in b and "control_snapshot" in b,
+        check("PAUSED" in b and "control_snapshot" in b,
               "pipeline_pause.blocks fails closed when RM_CONTROL_SNAPSHOT is set without control_snapshot", b)
 
     # 3. Transitive ModuleNotFoundError inside control_snapshot import -> Unreadable / PIPELINE PAUSED
@@ -4053,7 +2902,7 @@ def t_pipeline_pause_snapshot_import_fails_closed():
             check("control_settings" in str(e),
                   "pipeline_pause: transitive ModuleNotFoundError keeps missing dependency name in Unreadable", str(e))
         b = PP.blocks(None) or ""
-        check("PIPELINE PAUSED" in b and "control_settings" in b,
+        check("PAUSED" in b and "control_settings" in b,
               "pipeline_pause.blocks fails closed on transitive ModuleNotFoundError in control_snapshot", b)
 
     # 4. Non-missing ImportError (e.g. broken symbol) inside control_snapshot -> Unreadable / PIPELINE PAUSED
@@ -4072,7 +2921,7 @@ def t_pipeline_pause_snapshot_import_fails_closed():
             check("cannot import name" in str(e),
                   "pipeline_pause: ImportError keeps its cause in Unreadable", str(e))
         b = PP.blocks(None) or ""
-        check("PIPELINE PAUSED" in b and "cannot import name" in b,
+        check("PAUSED" in b and "cannot import name" in b,
               "pipeline_pause.blocks fails closed on ImportError in control_snapshot", b)
 
 
@@ -4104,7 +2953,7 @@ def t_a_provider_stop_is_no_pipeline_pause():
         now = time.time()
         with open(copy, "w") as f:
             json.dump({"schema": 1, "rev": 1203, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi",
-                       "settings": {}, "owner_holds": {}, "advancing": [], "all_switches": [], "last_act_at": now,
+                       "settings": {}, "owner_holds": {}, "all_switches": [], "last_act_at": now,
                        "mod_switches": {},
                        "switches": [{"scope": "all", "layer": "control", "why": "codex at its leave line", "said": None,
                                      "date": "2026-12-16", "until": None, "act": "ct_001203", "at_pacific": "x",
@@ -4141,30 +2990,28 @@ def main():
         print("selftest_control: waiting for %s: another clone's run holds it" % lock.name, flush=True)
         fcntl.flock(lock, fcntl.LOCK_EX)
     only = [a for a in sys.argv[1:] if a.startswith("t_")]
-    for t in (t_a_provider_stop_is_no_pipeline_pause, t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_a_unit_a_test_launches_carries_the_test_mark, t_clones, t_void_stage, t_owner_import, t_stop,
-              t_dead_holders_do_not_keep_a_reservation_or_an_admission,
-              t_stop_review_fixes, t_an_account_end_kill_is_carried_on, t_kill_bookkeeping, t_coverage_look, t_sites,
-              t_hooks_in_run_clone, t_review_claims_eight, t_review_claims_round_two, t_review_claims_round_three,
-              t_accounts, t_queue, t_review_round_four_p1,
-              t_slice4, t_slices_review, t_his_hold_refuses_launch, t_void_never_moves_a_stage,
+    for t in (t_race, t_stop_review_fixes, t_crash, t_his_hold_refuses_launch, t_every_change_is_an_act, t_before_is_read,
+              t_same_command_twice, t_permit_never_ghosts, t_review_claims_eight, t_review_claims_round_two,
+              t_a_provider_stop_is_no_pipeline_pause, t_verbs, t_scope, t_unreadable, t_a_unit_a_test_launches_carries_the_test_mark, t_clones, t_stop,
+              t_an_account_end_kill_is_carried_on, t_kill_bookkeeping, t_sites,
+              t_hooks_in_run_clone, t_review_claims_round_three,
+              t_review_round_four_p1,
               t_reused_name_runs_again, t_end_receipt_outlives_its_clone, t_start_check_runs_the_admitting_code,
               t_stop_reaches_the_agent, t_kill_verified_dead, t_killed_run_needs_no_hand_step,
               t_killed_run_return_unit_finds_a_big_root_clone,
-              t_stopped_run_spends_no_trial, t_probe_never_lies, t_same_command_twice, t_every_change_is_an_act,
-              t_why_names_a_list_tickets_row,
-              t_permit_never_ghosts, t_before_is_read, t_hold_file_mirrors_the_store,
-              t_his_hold_lifts_by_him_or_the_conductor, t_conductor_lift_only_from_its_window,
+              t_probe_never_lies, 
+              t_hold_file_mirrors_the_store,
+              t_conductor_lift_only_from_its_window,
               t_conductors_lift_is_its_own_act, t_mirror_failure_is_an_alarm, t_held_stays_held_across_the_mirror,
-              t_next_fits_a_screen, t_deadline_is_wall_clock, t_undo_disarms_escalation, t_an_unseeded_mod_can_be_switched_off,
+              t_deadline_is_wall_clock, t_undo_disarms_escalation, t_an_unseeded_mod_can_be_switched_off,
               t_an_off_over_a_live_switch_names_the_one_it_replaces,
               t_a_test_process_starts_no_real_unit, t_a_test_process_never_writes_the_real_ledger,
               t_a_write_now_order_says_write_then_end,
               t_a_conductor_launch_passes_all_off_by_its_own_act,
               t_an_ordered_fix_passes_its_mod_off_by_its_own_act, t_an_order_covers_the_mods_its_brief_names,
               t_a_conductor_launch_is_its_own_order,
-              t_every_gate_reads_the_run_order_and_says_what_it_covers, t_a_look_gives_the_router_its_runs_order,
               t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
-              t_gates_on_stevedesktop_read_archmagis_copy, t_archmagis_game_hold_never_binds_on_stevedesktop,
+              t_archmagis_game_hold_never_binds_on_stevedesktop,
               t_on_copy_host_and_import_probe, t_pipeline_pause_snapshot_import_fails_closed):
         if only and t.__name__ not in only:
             continue

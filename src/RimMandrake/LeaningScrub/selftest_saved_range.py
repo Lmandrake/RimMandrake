@@ -6,22 +6,6 @@ from unittest.mock import patch
 import saved_range as R
 
 class SavedRange(unittest.TestCase):
-    def test_prior_save_preparation_asks_the_save_makers_gate(self):
-        """Steve3, 2026-12-14 19:53 and 20:26: every rehearse of LeaningScrub stopped at prior-save preparation on
-        'LeaningScrub is under development and has no standing save', the refusal that range_live.py rehearse itself
-        lifts (makes_save=True) because rehearse makes that save. The preparation is a step of making the save, so it
-        asks the same gate; a closed gate for any other reason still stops it."""
-        import sys as _sys
-        _sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'rimflow'))
-        import prior_save_acquisition as A,report_cards
-        seen=[]
-        def gate(root,mod,**kw):
-            seen.append(kw);return dict(state='OPEN' if kw.get('makes_save') else 'REFUSED',why=['no standing save'])
-        with patch.object(report_cards,'live_gate',side_effect=gate):A._gate()
-        self.assertTrue(seen[0].get('makes_save'))
-        with patch.object(report_cards,'live_gate',return_value=dict(state='REFUSED',why=['offline card open'])):
-            with self.assertRaises(Exception):A._gate()
-
     def test_stage_hands_the_scene_library_cells_as_tuples(self):
         """Steve1, 2026-12-13: the library refuses a list cell ('at is a cell (x, z) ... not [20, 24]') and a list rect;
         the scene modules build cells as lists. Every scene's staging goes through one tuple conversion."""
@@ -122,9 +106,9 @@ class SavedRange(unittest.TestCase):
             session=SimpleNamespace(run_dir=str(root/'run'));spec=dict(preparation=dict(inputs=['prior.json']))
             installed=dict(path='actual_native_Saves/disposable.rws',sha256='a'*64);raw=dict(source=record,original_identity_readings=['actual native original census'])
             order=[]
-            with patch.object(R,'HERE',here),patch.object(A,'_gate',side_effect=lambda:order.append('gate')),patch.object(A,'install_source',side_effect=lambda *a:order.append('install') or installed) as install,patch.object(A,'add_to_loaded_small',side_effect=lambda *a:order.append('actual add') or raw) as addition:
+            with patch.object(R,'HERE',here),patch.object(A,'install_source',side_effect=lambda *a:order.append('install') or installed) as install,patch.object(A,'add_to_loaded_small',side_effect=lambda *a:order.append('actual add') or raw) as addition:
                 result=R.prepare(session,spec)
-            self.assertEqual(order,['gate','install','actual add']);self.assertEqual(install.call_args.args[:2],(session,record));self.assertEqual(addition.call_args.args[:2],(session,installed))
+            self.assertEqual(order,['install','actual add']);self.assertEqual(install.call_args.args[:2],(session,record));self.assertEqual(addition.call_args.args[:2],(session,installed))
             self.assertEqual(result['prior_addition'],raw)
 
     def test_prior_transport_reads_the_real_get_game_info_shape_and_still_refuses_failures(self):
@@ -229,57 +213,6 @@ class SavedRange(unittest.TestCase):
         self.assertEqual(out['bloom']['evidence']['grounded_observations']['evidence'],{'ground':'real'})
         self.assertTrue(out['bloom']['evidence']['command'])
 
-    def test_saved_read_enters_real_fresh_hook_before_native_work_and_teardown(self):
-        import selftest_saved_family_hooks as T
-        from types import SimpleNamespace
-        with T.fixture() as (session,hook):
-            session.run_dir=str(session.folder);session.game='FixtureGame'
-            staged=dict(T.STAGED,scene='weather_plain',original_map=T.OWNED[0])
-            def native_read(s,m):
-                s.run(until=5,limit=5);s._end_hand('close',s.id)
-                return {'weather_calendar':dict(value='CAPTURED',evidence={'original':'native fixture'})}
-            with patch.object(R,'family_hooks',return_value=hook),patch.object(R,'_module',return_value=SimpleNamespace(read=native_read)),patch.object(R,'_scene',return_value=dict(bars=['weather_calendar'])):
-                out=R.read(session,staged)
-            names=[e[0] for e in session.events];self.assertLess(names.index('judge'),names.index('ended'));self.assertEqual(names.count('judge'),1);self.assertEqual(out['weather_calendar']['value'],'CAPTURED')
-
-    def test_guarded_original_hunter_preflight_uses_native_bound_and_all_maps(self):
-        import selftest_saved_family_hooks as T
-        from scene import cond as c
-        import json
-        edge='RimMandrake.LeaningScrub.RM_StallFormsObservation'
-        original=dict(mapId=1,tile=11,size=[250,250],biome='FixtureBiome')
-        staged=dict(scene='runway_ecology',stall_map=original,parts=dict(stall=dict(manifest=dict(hunter_variant=dict(map=1,hunter='HunterOriginal',removed_from_main=True,capture_stopped=True,save='SealedOriginal',sha='f'*64)))))
-        frame=dict(map=1,tick=10,game_version='1.7.5028',game_assembly_mvid='6f7d697f-4f6a-4a0f-8b3d-f49f2df13554',objects=[dict(id='HunterOriginal',**{'def':'RM_Zellik'},pawn=True,grounded=True,flight_capable=True)])
-        capture=dict(schema=1,source='native_stall_forms',capture='original_capture',active=True,complete=True,failure=None,install_errors=[],hunt_guard_ok=True,hunt_guard_fault=None,roles=dict(actor='HunterOriginal'),frame=frame,events=[])
-        global_read=dict(schema=1,source='native_loaded_map_flights',complete=True,current_map=1,tick=10,maps=[dict(mapId=1,tile=11,size=[250,250],pawns=[dict(id='HunterOriginal',**{'def':'RM_Zellik'},flying=False,flight_capable=True)])])
-        class Session:
-            def __init__(self):self.calls=[]
-            def _look(self,tool,**kw):
-                self.calls.append((tool,kw))
-                if tool=='jawa/static_call':return dict(success=True,result=json.dumps(capture if kw['type']==edge else global_read))
-                if tool=='jawa/map_info':return dict(success=True,mapId=1,tile=11,sizeX=250,sizeZ=250,mapBiome='FixtureBiome')
-                if tool=='rimworld/get_game_info':return dict(success=True,ticksGame=10)
-                raise AssertionError(tool)
-        session=Session();root='static:'+edge;guard=c.value(root,'Active.HuntGuardOkay')==False
-        until=(c.value(root,'Active.HuntAttempts')>0)|guard
-        self.assertEqual(R.family_flight_check(staged)(session,until=until,limit=6000,speed='Normal')['source'],'native_loaded_map_flights')
-        mutants=[('native active',lambda:capture.update(active=False)),('guard false',lambda:capture.update(hunt_guard_ok=False)),('guard fault',lambda:capture.update(hunt_guard_fault='birthday enters bound')),('capture incomplete',lambda:capture.update(complete=False)),('failure',lambda:capture.update(failure='overflow')),('install',lambda:capture.update(install_errors=['missing edge'])),('wrong actor',lambda:capture['roles'].update(actor='Substitute')),('wrong frame map',lambda:frame.update(map=2)),('wrong tick',lambda:frame.update(tick=11)),('already flying',lambda:global_read['maps'][0]['pawns'][0].update(flying=True)),('foreign flyer',lambda:global_read['maps'].append(dict(mapId=2,tile=22,size=[250,250],pawns=[dict(id='Foreign',flying=False,flight_capable=True)]))),('wrong def',lambda:frame['objects'][0].update(**{'def':'Hare'})),('ungrounded',lambda:frame['objects'][0].update(grounded=False))]
-        original_capture=copy.deepcopy(capture);original_global=copy.deepcopy(global_read)
-        for label,mutate in mutants:
-            mutate()
-            with self.assertRaises((ValueError,R.FLIGHTS.Unmeasured),msg=label):R.family_flight_check(staged)(session,until=until,limit=6000,speed='Normal')
-            capture.clear();capture.update(copy.deepcopy(original_capture));frame=capture['frame'];global_read.clear();global_read.update(copy.deepcopy(original_global))
-        for label,version,mvid in [('foreign assembly','1.7.5028','00000000-0000-0000-0000-000000000000'),('unlisted game version','1.7.9999','6f7d697f-4f6a-4a0f-8b3d-f49f2df13554')]:
-            frame.update(game_version=version,game_assembly_mvid=mvid)
-            with self.assertRaises(ValueError,msg=label):R.family_flight_check(staged)(session,until=until,limit=6000,speed='Normal')
-            capture.clear();capture.update(copy.deepcopy(original_capture));frame=capture['frame']
-        for field,value in [('removed_from_main',False),('capture_stopped',False),('save',''),('sha','')]:
-            unsealed=copy.deepcopy(staged);unsealed['parts']['stall']['manifest']['hunter_variant'][field]=value
-            with self.assertRaises(ValueError,msg='unsealed sidecar: '+field):R.family_flight_check(unsealed)(session,until=until,limit=6000,speed='Normal')
-        for request in [dict(until=1,limit=1),dict(until=guard & (c.game.tick>10),limit=6000),dict(until=~guard,limit=6000),dict(until=until,limit=6001),dict(until=until,limit=6000,speed='Fast')]:
-            with self.assertRaises(ValueError):R.family_flight_check(staged)(session,**request)
-        with self.assertRaises(R.FLIGHTS.Unmeasured):R.family_flight_check(dict(scene='weather_plain'))(session,until=until,limit=6000)
-
     def test_original_family_map_registry_requires_saved_native_ids_and_auxiliaries(self):
         from types import SimpleNamespace
         session=SimpleNamespace();primary=dict(name='weather_plain',mapId=4,tile=44,size=[250,250],biome='RM_LeaningScrub');aux=dict(name='wind',mapId=7,tile=77,size=[100,100],biome='RM_LeaningScrub')
@@ -295,15 +228,6 @@ class SavedRange(unittest.TestCase):
             with self.assertRaises(ValueError):R.family_maps(session,bad)
             del bad['original_map']
             with self.assertRaises(ValueError):R.family_maps(session,bad)
-
-    def test_factory_resolves_current_published_sha_actual_game_and_original_registry(self):
-        import saved_family_hooks as H
-        from types import SimpleNamespace
-        session=SimpleNamespace(game='ActualNamedFixtureGame',run_dir='/fixture/output')
-        staged=dict(scene='weather_plain');native=[dict(mapId=4,tile=44,size=[250,250],biome='Fixture')];sha='a'*40
-        with patch.object(R.subprocess,'check_output',return_value=sha+'\n') as git,patch.object(H.L.J,'published_commit',return_value=sha) as published,patch.object(R,'family_maps',return_value=native),patch.object(H,'SavedFamilyHooks',return_value='actual-context') as context:
-            self.assertEqual(R.family_hooks(session,staged),'actual-context')
-        self.assertEqual(git.call_args.args[0],['git','rev-parse','HEAD']);self.assertEqual(published.call_args.args,(str(R.HERE.parents[2]),sha));self.assertEqual(context.call_args.args[3:7],(sha,session.game,'weather_plain',staged));self.assertEqual(context.call_args.args[-1],native);self.assertTrue(callable(context.call_args.kwargs['flight_check']))
 
     def test_actual_public_empty_reader_refuses_missing_fixture_before_process_or_output(self):
         from types import SimpleNamespace
@@ -326,27 +250,14 @@ class SavedRange(unittest.TestCase):
             result=port.hunt_until(mode,dict(hunt_attempts=0,hunt_attacks=0,hunt_passes=0,ripple_passes=0),actor='original_actor',prey='original_prey',limit=6000,target_tick=12)
             self.assertEqual(result['mode'],mode);self.assertEqual(result['tick'],11)
 
-    def test_generator_excludes_remapped_owner_flights_but_retains_grounded_shared_bars(self):
-        import saved_family_frames as G
-        import json
-        table=json.loads((R.HERE.parents[2]/'design/concepts/LeaningScrub/version/test_table.json').read_text())
-        made=G.generate(table,['RimMandrake.LeaningScrub.RM_LeaningScrubSettings'],exclude_checks=set(R.OWNER_FLIGHT.values()),exclude_bars=R.OWNER_FLIGHT)
-        self.assertEqual(len(made['scenes']),7)
-        for scene in made['scenes'].values():
-            self.assertFalse(set(scene['bars'])&set(R.OWNER_FLIGHT));self.assertFalse(set(scene['saved_family']['checks'])&set(R.OWNER_FLIGHT.values()))
-        old=dict(mod='LeaningScrub',scenes=dict(owner_legacy={'captures':{'legacy':[100,100,50,50]}},saved_family_obsolete={}))
-        merged=G.merge_document(old,made);self.assertEqual(merged['scenes']['owner_legacy'],old['scenes']['owner_legacy']);self.assertNotIn('saved_family_obsolete',merged['scenes']);self.assertEqual(len([s for s in merged['scenes'] if s.startswith('saved_family_')]),7)
-        runway=made['scenes']['saved_family_runway_ecology'];self.assertIn('sc_concealment',runway['saved_family']['checks']);self.assertIn('ribbonwhip_wind_concealment',runway['bars'])
-
-
 def t_composition_readings():
     t=SavedRange();t.test_merge_keeps_every_independent_fault_and_missing_evidence();t.test_fire_native_parts_cannot_hide_behind_whole_family_pass();t.test_actual_plan_has_no_unbound_family_bar();t.test_missing_reading_never_becomes_an_acceptance();t.test_loaded_subparts_preserve_unmeasured_and_faults_independently();t.test_payload_floors_and_raw_native_readings_survive_bar_binding()
 def t_original_map_and_lifecycle():
-    t=SavedRange();t.test_original_map_registry_rejects_substitution_before_cleanup();t.test_source_preparation_uses_one_unchanged_install_before_real_addition();t.test_workload_timer_wraps_one_real_native_phase_before_any_reload();t.test_runway_stages_ripple_before_globally_last_sealed_stall();t.test_runway_reads_original_ripple_and_keeps_its_independent_fault();t.test_loaded_exception_restores_original_session_inputs();t.test_original_family_map_registry_requires_saved_native_ids_and_auxiliaries();t.test_factory_resolves_current_published_sha_actual_game_and_original_registry();t.test_actual_public_empty_reader_refuses_missing_fixture_before_process_or_output();t.test_saved_read_enters_real_fresh_hook_before_native_work_and_teardown()
+    t=SavedRange();t.test_original_map_registry_rejects_substitution_before_cleanup();t.test_source_preparation_uses_one_unchanged_install_before_real_addition();t.test_workload_timer_wraps_one_real_native_phase_before_any_reload();t.test_runway_stages_ripple_before_globally_last_sealed_stall();t.test_runway_reads_original_ripple_and_keeps_its_independent_fault();t.test_loaded_exception_restores_original_session_inputs();t.test_original_family_map_registry_requires_saved_native_ids_and_auxiliaries();t.test_actual_public_empty_reader_refuses_missing_fixture_before_process_or_output()
 def t_grounded_native_bound():
-    t=SavedRange();t.test_guarded_original_hunter_preflight_uses_native_bound_and_all_maps();t.test_all_six_actual_native_hunt_predicates_pass_the_same_strict_hook_gate()
+    t=SavedRange();t.test_all_six_actual_native_hunt_predicates_pass_the_same_strict_hook_gate()
 def t_no_owner_flight_acceptance():
-    t=SavedRange();t.test_deferred_scope_is_preserved_without_acceptance_or_guessed_authority();t.test_no_grounded_fact_can_become_a_prohibited_flight_pass();t.test_generator_excludes_remapped_owner_flights_but_retains_grounded_shared_bars()
+    t=SavedRange();t.test_deferred_scope_is_preserved_without_acceptance_or_guessed_authority();t.test_no_grounded_fact_can_become_a_prohibited_flight_pass()
 
 def main():
     # The count printed is the count run: the SavedRange cases ran nowhere before 2026-12-13 while main() printed their number.

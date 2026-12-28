@@ -141,7 +141,6 @@ def prepare(session,spec):
     """Gated prior-source load before the driver's original maps exist."""
     import prior_save_acquisition as A
     import uuid
-    A._gate()
     inputs=spec['preparation']['inputs'];need(len(inputs)==1,'source preparation needs its one declared original source record')
     record=json.loads((HERE.parents[2]/inputs[0]).read_text())
     folder=Path(session.run_dir);folder.mkdir(parents=True,exist_ok=True)
@@ -305,52 +304,9 @@ def family_maps(session,staged):
     return rows
 
 
-def family_flight_check(staged):
-    """Keep the native per-tick grounded hunt contract; all other clocks clear."""
-    import stall_forms_producer as P
-    from scene import cond as c
-    variant=staged.get('parts',{}).get('stall',{}).get('manifest',{}).get('hunter_variant') if staged.get('scene')=='runway_ecology' else None
-    def check(session,until=None,limit=None,speed='Normal',record=None,rand=None):
-        class Port:
-            def call(self,tool,**args):return session._look(tool,**args)
-        port=Port();native=FLIGHTS.census(port);bad=FLIGHTS.unsafe(native)
-        if not bad or variant is None:return FLIGHTS.require_clear(port)
-        need(isinstance(variant,dict) and variant.get('removed_from_main') is True and variant.get('capture_stopped') is True and variant.get('save') and variant.get('sha'),'unsafe native actor has no original sealed grounded sidecar')
-        actor=variant.get('hunter');map_id=variant.get('map');original=staged.get('stall_map',{})
-        need(type(map_id) is int and original.get('mapId')==map_id and native['current_map']==map_id and bad==[(map_id,actor)],'global unsafe census differs from sole original guarded hunter')
-        info=port.call('jawa/map_info');need((info.get('mapId'),info.get('tile'),[info.get('sizeX'),info.get('sizeZ')],info.get('mapBiome'))==(map_id,original.get('tile'),original.get('size'),original.get('biome')),'guarded hunter original map changed')
-        try:packet=P.edge(port,'Read')
-        except P.Unmeasured as error:raise ValueError('native grounded capture unread: '+str(error)) from error
-        frame=packet.get('frame',{});objects=frame.get('objects',[]);hunter=[r for r in objects if r.get('id')==actor]
-        need(packet.get('active') is True and packet.get('capture') and packet.get('complete') is True and packet.get('failure') is None and packet.get('install_errors')==[] and packet.get('hunt_guard_ok') is True and packet.get('hunt_guard_fault') is None and packet.get('roles',{}).get('actor')==actor,'actual native HuntGuardOkay capture is not active/complete for original actor')
-        need(frame.get('map')==map_id and frame.get('tick')==native['tick']==port.call('rimworld/get_game_info').get('ticksGame'),'guarded native map/clock channels differ')
-        version=str(frame.get('game_version','')).split(' ')[0]
-        need(version in P.NATIVE_HUNT_SOURCES and frame.get('game_assembly_mvid')==P.NATIVE_HUNT_SOURCES[version],'guarded native source identity is outside checked contract')
-        need(len(hunter)==1 and hunter[0].get('def')=='RM_Zellik' and hunter[0].get('pawn') is True and hunter[0].get('grounded') is True and hunter[0].get('flight_capable') is True,'original guarded hunter is absent, changed or airborne')
-        actual=[p for m in native['maps'] if m['mapId']==map_id for p in m['pawns'] if p['id']==actor]
-        need(len(actual)==1 and actual[0].get('flying') is False and actual[0].get('flight_capable') is True,'global original hunter is already airborne or changed')
-        need(isinstance(packet.get('events'),list) and not any(e.get('kind')=='flight_start' for e in packet['events']),'native flight violation already observed')
-        tree,ticks=c.compile_until(until);guard=c.compile_until(c.value('static:'+P.EDGE,'Active.HuntGuardOkay')==False)[0]
-        need(type(limit) is int and 0<limit<=6000 and speed=='Normal' and rand is None and ticks is None and isinstance(tree,dict) and isinstance(tree.get('any'),list) and guard in tree['any'],'clock lacks exact existing per-tick HuntGuardOkay OR stop and6000-tick bound')
-        return native
-    return check
-
-
-def family_hooks(session,staged):
-    owned=family_maps(session,staged)
-    import saved_family_hooks as H
-    root=HERE.parents[2];sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
-    published=H.L.J.published_commit(str(root),sha)
-    need(isinstance(session.game,str) and session.game,'actual named Scene game absent')
-    folder=Path(session.run_dir)/'saved_family_looks'/staged['scene']/uuid.uuid4().hex
-    return H.SavedFamilyHooks(session,root,'LeaningScrub',published,session.game,staged['scene'],staged,folder,owned,flight_check=family_flight_check(staged))
-
-
 def read(session,staged):
-    import saved_look_join as JOIN
-    hooks=family_hooks(session,staged)
-    with hooks:rows=_read(session,staged)
-    return JOIN.join(hooks,rows)
+    family_maps(session,staged)
+    return _read(session,staged)
 
 
 SPLIT_READ={'runway_ecology':'ecology, ripple and stall read apart; a part that raises loses only its own bars',

@@ -15,9 +15,7 @@
     "src/RimMandrake/rimflow/roles/conductor_cards/hansolo_steward.md",
     "src/RimMandrake/rimflow/roles/conductor_cards/pipeline.md",
     "src/RimMandrake/rimflow/roles/conductor_cards/restart.md",
-    "src/RimMandrake/rimflow/roles/conductor_cards/router.md",
     "src/RimMandrake/rimflow/roles/conductor_cards/scheduled_check.md",
-    "src/RimMandrake/rimflow/roles/conductor_cards/troubleshooter.md",
     "src/RimMandrake/rimflow/roles/conductor_cards/walk.md",
     "design/specs/2026-12-22-conductor-window-small/boundary.md"
   ]

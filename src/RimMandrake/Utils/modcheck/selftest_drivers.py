@@ -200,17 +200,6 @@ def t_need_s():
        "thirst_live / sprinkler_live are sized from their measured walls (<= 1090 s / 203 s seen), not padded to 2700")
 
 
-def t_worker_passes_flag():
-    p = os.path.join(ROOT, "infrastructure", "stevedesktop", "worker.py")
-    spec = importlib.util.spec_from_file_location("steve_worker_probe", p)
-    w = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(w)
-    ok("--drivers on" in getattr(w, "RUN_BASE", ""), "SteveDesktop worker run command passes --drivers on")
-    ok("MODCHECK_DRIVERS_BUDGET_S=1350 " in w.driver_budget_export(2700)
-       and "MODCHECK_DRIVERS_BUDGET_S=7200 " in w.driver_budget_export(14400),
-       "the driver budget is half the job timeout, capped at 7200 s")
-
-
 def _fw_suite():
     spec = importlib.util.spec_from_file_location("modcheck_validation_FlowWorks_probe", os.path.join(FW, "validation.py"))
     v = importlib.util.module_from_spec(spec)
@@ -323,7 +312,7 @@ def t_pyrelands_river_site():
 
 
 def main():
-    for t in (t_flag_and_plan, t_call_utf8, t_cli_flag, t_need_s, t_worker_passes_flag, t_flowworks_table, t_river_wrapper, t_steam_chain_on_river_site, t_pyrelands_river_site):
+    for t in (t_flag_and_plan, t_call_utf8, t_cli_flag, t_need_s, t_flowworks_table, t_river_wrapper, t_steam_chain_on_river_site, t_pyrelands_river_site):
         try:
             t()
         except Exception as ex:     # noqa: BLE001 - one broken test must not hide the others

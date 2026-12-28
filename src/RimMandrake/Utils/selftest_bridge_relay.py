@@ -171,25 +171,6 @@ def test_wsl_picks_the_relay_windows_the_socket():
     assert made == [("relay", "b"), ("real", "b")], made
 
 
-def test_live_look_opens_the_bridge_through_the_chooser():
-    from unittest.mock import patch
-
-    import judge_beside as JB
-
-    # Stop at bridge open so the selected game is checked without a live game or card run.
-    with tempfile.TemporaryDirectory() as store, \
-            patch.object(JB, "look_store", return_value=store), \
-            patch.object(JB, "scene_contract_at", return_value={}), \
-            patch.object(SW, "bridge", side_effect=Fault("NO_GAME", detail="offline test")) as connector:
-        try:
-            JB.live_look(".", "test-mod", "test-commit", None, None, "b", "test-scene")
-        except JB.CouldNotLook:
-            pass
-        else:
-            raise AssertionError("live look continued after bridge open failed")
-        connector.assert_called_once_with("b")
-
-
 def test_relay_env_crosses_the_take():
     env = SW.relay_env("a", base={"RM_HOST_GUARD_GEN": "7", "RM_HOST_GUARD_GAME": "a", "RIMFLOW_SEAT": "BENCH",
                                    "GABP_TOKEN": "stale", "WSLENV": "FOO"})

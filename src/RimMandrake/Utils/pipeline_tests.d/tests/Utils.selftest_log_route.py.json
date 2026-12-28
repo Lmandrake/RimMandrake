@@ -6,7 +6,6 @@
     "src/RimMandrake/Utils/game_paths.py",
     "src/RimMandrake/Utils/game_instance.py",
     "src/RimMandrake/Utils/rimbridge_client.py",
-    "infrastructure/stevedesktop/worker.py",
     "infrastructure/stevedesktop/rw_game.sh",
     "src/RimMandrake/Utils/game_version.py",
     "src/RimMandrake/rimflow/game_names.py"

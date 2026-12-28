@@ -51,15 +51,16 @@ class World:
     """The stood-in machine: the router's answer, the load reading, and the starts launch() was asked for."""
 
     def __init__(self):
-        self.route_why = None       # None: the router routes to Archmagi; text: it refuses with that text
+        self.route_why = None       # None: the hold is over to Archmagi; text: it refuses with that text
         self.load = LOW
+        self.asked = 0
         self.starts = []
         self.drainer = True
 
-    def route(self, req):
-        if self.route_why:
-            return {"provider": None, "machine": None, "why": self.route_why}
-        return {"provider": "claude", "machine": "Archmagi", "model": req.get("model") or "sonnet", "why": "the host has room"}
+    def hold(self):
+        """-> the launcher's own hold with the wait or the refusal that the test states, or None (the real load line)."""
+        self.asked += 1
+        return ("REFUSED: " + self.route_why, "", {}) if self.route_why else None
 
 
 W = World()
@@ -78,12 +79,21 @@ def reset():
 def cli(argv, env_extra=None, own=None):
     """The real detached_helper.main(argv) in the stood-in world -> (rc, printed text). own: a launch() that main takes
     for its own, so the caller's checks run."""
-    saved = (DH.launch, DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER, HQ.DRAINER_CHECK)
+    saved = (DH.launch, DH.LOAD_READER, DH.hand_load_hold, DH.launch_on_host, DH.PARK_READER, HQ.DRAINER_CHECK)
     DH.launch = lambda *a, **k: W.starts.append((a, k)) or (0, "DETACHED rm-detached-bench-%s-1 started" % a[1].lower())
     if own:
         DH.launch = DH.OWN_LAUNCH = own     # _checked puts OWN_LAUNCH back
     DH.LOAD_READER = lambda: dict(W.load)
-    DH.HAND_ROUTER_FX = {"router_binds": True, "router_route": W.route}
+    load_hold, on_host = DH.hand_load_hold, DH.launch_on_host
+    DH.hand_load_hold = lambda args: W.hold() or load_hold(args)
+
+    def host(args, brief, env, **k):
+        held = W.hold()
+        if not held:
+            return on_host(args, brief, env, **k)
+        args.host_refusal = held[0]
+        return 2
+    DH.launch_on_host = host
     DH.PARK_READER = lambda: {}
     HQ.DRAINER_CHECK = lambda: (W.drainer, "the stood-in drainer" if W.drainer else "no drainer timer runs here")
     keep = {k: os.environ.get(k) for k in (env_extra or {})}
@@ -96,7 +106,7 @@ def cli(argv, env_extra=None, own=None):
             except SystemExit as e:
                 rc = e.code
     finally:
-        DH.launch, DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER, HQ.DRAINER_CHECK = saved
+        DH.launch, DH.LOAD_READER, DH.hand_load_hold, DH.launch_on_host, DH.PARK_READER, HQ.DRAINER_CHECK = saved
         for k, v in keep.items():
             if v is None:
                 os.environ.pop(k, None)
@@ -141,12 +151,7 @@ def t_a_capacity_refused_hand_launch_is_queued():
 def t_the_load_hold_is_queued():
     reset()
     W.load = HIGH
-    saved = DH.route_hand_launch
-    DH.route_hand_launch = lambda *a, **k: None      # the router does not bind here (SteveDesktop reads it off)
-    try:
-        rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD"))
-    finally:
-        DH.route_hand_launch = saved
+    rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD"))
     q = HQ.entries()
     check(rc == HQ.QUEUED_RC and not W.starts and len(q) == 1 and "HELD: the load on" in text,
           "load hold: this machine's own load hold queues the launch (rc %s, %d entries, %r)" % (rc, len(q), text[:200]))
@@ -165,7 +170,7 @@ def t_other_refusals_are_not_queued():
 def t_a_programs_launch_is_not_queued():
     reset()
     W.route_why = REAL_WAIT
-    rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD", extra=["--by-program", "list_dispatch"]))
+    rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD", extra=["--by-program", "upkeep"]))
     check(rc == 2 and not HQ.entries(), "program: a --by-program launch keeps its refusal; its program retries (rc %s)" % rc)
 
 
@@ -189,7 +194,7 @@ def t_a_queued_launch_starts_when_the_load_drops():
     check(len(HQ.entries()) == 1 and not W.starts and "STARTED" not in log_text(),
           "drain: while the router still waits the entry stays and nothing starts (%d entries, %r)" % (
               len(HQ.entries()), out[-200:]))
-    W.route_why = None          # the load reading drops: the router routes
+    W.route_why = None          # the load reading drops: the hold is over
     envs = []
 
     def seen(argv, env=None, **k):
@@ -386,32 +391,8 @@ def t_capacity_reading():
               [HQ.capacity_wait(t) for t in yes], [HQ.capacity_wait(t) for t in no]))
 
 
-def t_the_list_tick_drains_first():
-    import list_dispatch as LD
-    order = []
-    saved = (LD.tick, LD.drain_hand_queue, LD.load_cfg, LD._print)
-    LD._print = lambda rd: None
-    LD.tick = lambda cfg, apply, only=None, **k: order.append(("tick", apply, only)) or {}
-    LD.load_cfg = lambda *a, **k: {}
-    real_drain = saved[1]
-    LD.drain_hand_queue = lambda: order.append("drain") or "hand queue: empty"
-    try:
-        with contextlib.redirect_stdout(io.StringIO()):
-            LD.main(["tick", "--apply"])
-            LD.main(["tick"])
-            LD.main(["tick", "--apply", "--only", "SOME_ITEM_TO_BUILD"])
-    finally:
-        LD.tick, LD.drain_hand_queue, LD.load_cfg, LD._print = saved
-    check(order == ["drain", ("tick", True, None), ("tick", False, None), ("tick", True, ["SOME_ITEM_TO_BUILD"])],
-          "tick: an applied lane tick drains the hand queue before its own starts; a dry tick and a run-now do not (%r)"
-          % (order,))
-    got = real_drain(drain=lambda: 1 / 0)
-    check("DRAIN FAILED" in got and "ZeroDivisionError" in got,
-          "tick: a drain that raises is said and the lane tick goes on (%r)" % got)
-
-
 HOST_HELD = ("HELD: the load on Guardian (1.34 per CPU (load 24.06, 18 CPUs); averages 1 min 24.1, 5 min 21.0, 15 min 19.0) "
-             "is at or over its line of 22.5 (1.25 per core, list_dispatch.json machine_load_per_core), and a hand launch "
+             "is at or over its line of 22.5 (1.25 per core, ticket_lane.machine_load_per_core), and a hand launch "
              "waits while it is.\nNOTE: not queued: no dispatcher drains the hand queue on this machine")
 
 
@@ -419,8 +400,8 @@ def _host_world(answers, opened):
     """Stand-ins for a --host launch: the host's launcher answers with each of `answers` in turn (rc, text), and each
     call that would write the direct line in the ledger is kept in `opened`. -> an undo function."""
     import run_host
-    saved = (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH._launch_on_host, DH.origin_gate, DH.item_held, DH.router_claim_refusal)
-    saved_rh = (run_host.plan, run_host.read_facts, run_host.record, DH.write_record, DH._journal_detached_start)
+    saved = (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH._launch_on_host, DH.origin_gate, DH.item_held)
+    saved_rh = (run_host.plan, run_host.read_facts, run_host.record, DH.write_record)
     real = DH._launch_on_host
 
     def opener(argv):
@@ -437,16 +418,15 @@ def _host_world(answers, opened):
         return real(args, brief, env, lambda *a, **k: type("R", (), {"returncode": rc, "stdout": text, "stderr": ""})(),
                     lambda *a, **k: {"account": None}, extra=extra)
     DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH._launch_on_host = opener, (lambda: {"A_FILED_TICKET"}), host
-    DH.origin_gate = DH.item_held = DH.router_claim_refusal = lambda *a, **k: None
+    DH.origin_gate = DH.item_held = lambda *a, **k: None
     run_host.plan = lambda *a, **k: {"verdict": "REMOTE", "why": "launch on Guardian", "argv": ["ssh"]}
     run_host.read_facts = lambda *a, **k: {}
     run_host.record = lambda host_, item, unit, *a, **k: {"unit": unit, "item": item, "host": host_, "at": 1}
     DH.write_record = lambda rec, *a, **k: None
-    DH._journal_detached_start = lambda *a, **k: None
 
     def undo():
-        (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH._launch_on_host, DH.origin_gate, DH.item_held, DH.router_claim_refusal) = saved
-        (run_host.plan, run_host.read_facts, run_host.record, DH.write_record, DH._journal_detached_start) = saved_rh
+        (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH._launch_on_host, DH.origin_gate, DH.item_held) = saved
+        (run_host.plan, run_host.read_facts, run_host.record, DH.write_record) = saved_rh
     return undo
 
 
@@ -555,7 +535,7 @@ def t_a_line_closed_while_its_launch_waits_is_not_started():
             if case.endswith("again"):
                 W.route_why = REAL_WAIT
                 with_items(argv)
-                check([e.get("line") for e in HQ.entries()] == [None], "closed line: a new order of the job that waits "
+                check("OPENED_DIRECT_LINE" not in [e.get("line") for e in HQ.entries()] and HQ.entries(), "closed line: a new order of the job that waits "
                       "keeps no closed line (%r)" % [e.get("line") for e in HQ.entries()])
                 W.route_why = None
                 HQ.drain(runner=drained)
@@ -583,7 +563,7 @@ def _checked(argv, items=("A_FILED_TICKET",), faults="", env=None, gate=None, ca
     """cli() from the Conductor window with the caller's checks on (they are off for a stand-in launch): the ledger holds
     `items`, origin/main holds `on_origin` beside them, the prose check returns `faults`. gate: origin_gate's stand-in."""
     calls = {} if calls is None else calls
-    saved = (DH.OWN_LAUNCH, DH._read_once, DH.prose_before, DH.prose_after, DH.origin_gate, DH.origin_check, W.route)
+    saved = (DH.OWN_LAUNCH, DH._read_once, DH.prose_before, DH.prose_after, DH.origin_gate, DH.origin_check, W.hold)
     calls.update(prose=0, gate=[], routed=0)
 
     def before(brief, item):
@@ -594,19 +574,19 @@ def _checked(argv, items=("A_FILED_TICKET",), faults="", env=None, gate=None, ca
         calls["gate"].append(item)
         return gate(item) if gate else None
 
-    def route(req):
+    def hold():
         calls["routed"] += 1
-        return saved[6](req)
+        return saved[6]()
     DH._read_once = lambda reader: (lambda: {i: None for i in items})
     DH.prose_before, DH.prose_after = before, (lambda b, i, r=None: faults and "NOTE after the start: " + faults)
     DH.origin_gate = gated
     DH.origin_check = lambda item, **k: None if item in on_origin else "refused: %s is not on origin/main" % item
-    W.route = route
+    W.hold = hold
     starts = lambda *a, **k: W.starts.append((a, k)) or (0, "DETACHED rm-x-1 started")
     try:
         return _conductor(argv, env, own=starts)
     finally:
-        (DH.OWN_LAUNCH, DH._read_once, DH.prose_before, DH.prose_after, DH.origin_gate, DH.origin_check, W.route) = saved
+        (DH.OWN_LAUNCH, DH._read_once, DH.prose_before, DH.prose_after, DH.origin_gate, DH.origin_check, W.hold) = saved
 
 
 PROSE = "GUIDING PROSE: RETURNED BEFORE THE START: 1 fault(s) in 3 new sentence(s) of the brief."
@@ -745,7 +725,6 @@ def main():
     _run(t_replay_timeout_keeps_the_queue_and_stops_the_drain)
     _run(t_a_relaunch_from_the_queue_adds_no_entry)
     _run(t_capacity_reading)
-    _run(t_the_list_tick_drains_first)
     _run(t_a_hosts_own_load_hold_keeps_the_queued_launch)
     _run(t_a_hand_launch_held_by_its_host_is_queued)
     _run(t_a_line_closed_while_its_launch_waits_is_not_started)

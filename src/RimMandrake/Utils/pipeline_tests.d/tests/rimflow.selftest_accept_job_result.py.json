@@ -3,7 +3,6 @@
   "seconds": 30,
   "inputs": [
     "src/RimMandrake/rimflow/job_result.py",
-    "src/RimMandrake/rimflow/whole_jobs.py",
     "src/RimMandrake/rimflow/detached_helper.py",
     "design/specs/2026-12-07-one-decider/result_template.md"
   ],

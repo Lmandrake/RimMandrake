@@ -162,13 +162,10 @@ def open_items(world, seat, now):
 
 
 def owner_pending(world, evs):
-    """owner_queue.needs_you over the ledger and the run store's holds: the status board's own answer."""
+    """owner_queue.needs_you over the ledger."""
     try:
         import owner_queue
-        import fleet_mods
-        rel = fleet_mods.run_store_states()
-        n = owner_queue.needs_you(world.items, rel, questions=owner_queue.load_questions(), evs=evs,
-                                  turns=owner_queue.designer_turns())
+        n = owner_queue.needs_you(world.items, questions=owner_queue.load_questions(), evs=evs)
     except Exception as e:      # noqa: BLE001  a reader that fails says so; it never reads as "nothing waits"
         return ["", "## Owner-pending — UNMEASURED (%s)" % clip(e, 100)]
     rows = []

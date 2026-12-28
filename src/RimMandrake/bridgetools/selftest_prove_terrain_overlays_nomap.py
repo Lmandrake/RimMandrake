@@ -33,7 +33,6 @@ SITE = "python.exe src/RimMandrake/Utils/live_site.py --game"
 check("A1 has a live-site line: %r" % sites.get("A1"), sites.get("A1") == SITE)
 check("A1's proof line is still there", "prove_terrain_overlays_cleared.py" in proofs.get("A1", ""))
 check("A2 has no site line (proof_hose makes its own map)", "A2" not in sites)
-check("the lane accepts the site command", proof_lint.refused_site(SITE) is None)
 
 # the proof against a no-map bridge: exit 2, NO VERDICT, nothing but map_info called
 NOMAP = {"success": False, "message": "No current map. These tools are map-scoped; use the planet-scoped world tool family instead."}

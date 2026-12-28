@@ -5,8 +5,7 @@ Boundary page: design/specs/2026-11-23-one-test-call/boundary.md
 Acceptance:    design/specs/2026-11-23-agent-work-to-code/acceptance/rank4_one_test_call_accept.py
 Item:          RIMMANDRAKE_BUILD_ONE_TEST_CALL_PARENT_FIX_AND_FAULT
 
-Shares fault-planting and signal/plant_record restoration with `judge_certificate.red_seen` via
-`judge_certificate.plant_and_run`.
+plant_and_run plants the fault and restores the tree, also after a signal (plant_record.py).
 
 CLI:
     python3 src/RimMandrake/Utils/redgreen.py [--root DIR] [--parent REF] [--overlay PATH]...
@@ -27,8 +26,139 @@ for _p in (HERE, RIMFLOW):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import judge_certificate as JC  # noqa: E402
 import plant_record as PR  # noqa: E402
+
+# what a game loads only from a build and a deploy, never from the tree (red_seen refuses an in-game check planted there)
+GAME_LOADED_EXT = (".cs", ".csproj", ".xml", ".dll")
+
+
+# budget: danger=a hung git apply holds red-seen with its fault planted; longest=1s (a one-file plant and its reverse,
+# budget: the selftest fixtures, 2026-11-27)
+GIT_APPLY_TIMEOUT_S = 60
+
+
+def _patch_paths(root, patch):
+    """-> (the repo-relative paths the patch touches, None) or (None, why); NUL-delimited, so no path is quoted."""
+    r = subprocess.run(["git", "apply", "--numstat", "-z", patch], cwd=root, capture_output=True, timeout=60)
+    if r.returncode != 0:
+        return None, "the patch does not parse: %s" % (r.stderr.decode("utf-8", "replace").strip()
+                                                       or "rc %s" % r.returncode)
+    paths, recs = [], r.stdout.decode("utf-8", "surrogateescape").split("\0")
+    i = 0
+    while i < len(recs):
+        rec = recs[i]
+        if rec.count("\t") >= 2:
+            name = rec.split("\t", 2)[2]
+            if name:
+                paths.append(name)
+            else:                       # a rename: "added\tdeleted\t" then the old and new paths
+                paths += [x for x in recs[i + 1:i + 3] if x]
+                i += 2
+        i += 1
+    return (sorted(set(paths)), None) if paths else (None, "the patch touches no file")
+
+
+def _snapshot(root, paths):
+    out = {}
+    for p in paths:
+        fp = os.path.join(root, p)
+        if os.path.isfile(fp):
+            with open(fp, "rb") as fh:
+                out[p] = fh.read()
+        else:
+            out[p] = None
+    return out
+
+
+def _snapshot_changes(root, before):
+    """-> [(path, its bytes before)] for every snapshotted path whose bytes differ now."""
+    now = _snapshot(root, list(before))
+    return [(p, old) for p, old in before.items() if now[p] != old]
+
+
+def _hold_signals():
+    """SIGTERM and SIGHUP raise SystemExit(128 + n) until _release_signals; {} off the main thread (no handler can be set)."""
+    import signal as _sig
+
+    def _raise(n, _frame):
+        raise SystemExit(128 + n)
+    held = {}
+    for s in (_sig.SIGTERM, _sig.SIGHUP):
+        try:
+            held[s] = _sig.signal(s, _raise)
+        except (ValueError, OSError):
+            pass
+    return held
+
+
+def _release_signals(held):
+    import signal as _sig
+    for s, h in held.items():
+        try:
+            _sig.signal(s, h)
+        except (ValueError, OSError):
+            pass
+
+
+def plant_and_run(root, patch, run_fn, *, mod="", test_id="", watched=None, git_timeout_s=GIT_APPLY_TIMEOUT_S):
+    """Plant a fault, run, restore.
+    Records original bytes in `plant_record`, guards SIGTERM/SIGHUP, applies `patch`, executes `run_fn()`,
+    reverses `patch` in `finally`, byte-restores any watched file that still differs, and clears `plant_record`.
+    -> {"applied", "apply_err", "result", "restored_by_hand", "rev_rc", "paths", "patch_text"}."""
+    abs_patch = os.path.abspath(patch)
+    with open(abs_patch, encoding="utf-8", errors="replace") as fh:
+        patch_text = fh.read()
+    paths, perr = _patch_paths(root, abs_patch)
+    if paths is None:
+        return {"applied": False, "apply_err": perr, "result": None, "restored_by_hand": [],
+                "rev_rc": None, "paths": None, "patch_text": patch_text}
+    watch = sorted(set(watched or ()) | set(paths))
+    before = _snapshot(root, watch)
+    try:
+        rec = PR.write(root, mod, test_id, patch_text, {p: before.get(p) for p in paths})
+    except (OSError, PR.Unreadable) as e:
+        return {"applied": False, "apply_err": "the plant record cannot be written before the plant: %s" % e,
+                "result": None, "restored_by_hand": [], "rev_rc": None, "paths": paths, "patch_text": patch_text}
+    held = _hold_signals()
+    try:
+        a = subprocess.run(["git", "apply", abs_patch], cwd=root, capture_output=True, text=True, timeout=git_timeout_s)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        PR.clear(root, rec)
+        _release_signals(held)
+        return {"applied": False, "apply_err": "git apply could not run: %s" % e,
+                "result": None, "restored_by_hand": [], "rev_rc": None, "paths": paths, "patch_text": patch_text}
+    if a.returncode != 0:
+        PR.clear(root, rec)
+        _release_signals(held)
+        return {"applied": False, "apply_err": "the fault does not apply: %s" % a.stderr.strip(),
+                "result": None, "restored_by_hand": [], "rev_rc": None, "paths": paths, "patch_text": patch_text}
+    rev_rc = None
+    bad = []
+    res = None
+    try:
+        res = run_fn()
+    finally:
+        try:
+            rev = subprocess.run(["git", "apply", "-R", abs_patch], cwd=root, capture_output=True, text=True,
+                                 timeout=git_timeout_s)
+            rev_rc = rev.returncode
+        except (OSError, subprocess.TimeoutExpired):
+            rev_rc = -1
+        for p, old in _snapshot_changes(root, before):  # not restored (the reverse, or the test's own writes): by hand
+            fp = os.path.join(root, p)
+            if old is None:
+                if os.path.exists(fp):
+                    os.remove(fp)
+            else:
+                os.makedirs(os.path.dirname(fp) or ".", exist_ok=True)
+                with open(fp, "wb") as fh:
+                    fh.write(old)
+            bad.append(p)
+        PR.clear(root, rec)     # every watched file holds its bytes from before: the plant is gone
+        _release_signals(held)
+    return {"applied": True, "apply_err": "", "result": res, "restored_by_hand": bad,
+            "rev_rc": rev_rc, "paths": paths, "patch_text": patch_text}
+
 
 # budget: danger=a hung test holds the caller and leaves a planted fault in the tree; evidence=rank4_one_test_call_accept.py contract deadline_s=600; longest=5s (single offline Python selftest run, 2026-12-18)
 DEFAULT_DEADLINE_S = 600
@@ -270,7 +400,7 @@ def redgreen(root, command, parent="HEAD", overlay=(), faults=(), reads_build=()
     work_label = "work:%s" % abs_root
     work_leg = _run_leg(abs_root, work_label, command, builds_list, deadline_s)
 
-    # 3. Run each planted fault on the working tree using judge_certificate.plant_and_run.
+    # 3. Run each planted fault on the working tree with plant_and_run.
     fault_legs = []
     for patch_path in faults_list:
         if not patch_path or not os.path.isfile(patch_path):
@@ -285,8 +415,8 @@ def redgreen(root, command, parent="HEAD", overlay=(), faults=(), reads_build=()
             })
             continue
         if live_check:
-            paths, perr = JC._patch_paths(abs_root, os.path.abspath(patch_path))
-            unloaded = [p for p in (paths or ()) if os.path.splitext(p)[1].lower() in JC.GAME_LOADED_EXT]
+            paths, perr = _patch_paths(abs_root, os.path.abspath(patch_path))
+            unloaded = [p for p in (paths or ()) if os.path.splitext(p)[1].lower() in GAME_LOADED_EXT]
             if perr or unloaded:
                 fault_legs.append({
                     "patch": patch_path,
@@ -299,7 +429,7 @@ def redgreen(root, command, parent="HEAD", overlay=(), faults=(), reads_build=()
                 })
                 continue
 
-        planted = JC.plant_and_run(
+        planted = plant_and_run(
             abs_root,
             patch_path,
             lambda: _run_leg(abs_root, "fault:%s" % os.path.basename(patch_path), command, builds_list, deadline_s),

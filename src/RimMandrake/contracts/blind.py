@@ -157,11 +157,11 @@ Seat = Literal["BENCH", "FOUNDRY", "OWNER", "DECIDE", "BUILD", "CHECK", "REP", "
 State = Literal["proposed", "ready", "doing", "built", "validated", "done", "dropped", "superseded"]
 Needs = Literal["offline", "deploy", "game-up", "bridge", "harvest", "owner"]
 DigestClass = Literal["technical", "scope", "design", "art", "cosmetic", "art geometric correction", "art marks",
-                      "bridge idle", "leftovers", "ceiling release", "evidence-for-ask", "conductor act", "ledger deletion",
+                      "bridge idle", "leftovers", "evidence-for-ask", "conductor act",
                       "store act", "unclassified"]
 # longest first: `art marks` > `art`. The last two are no policy class: a store act is the program's, not a `delegated:` why.
 POLICY_CLASSES = tuple(sorted(DigestClass.__args__[:-2], key=len, reverse=True))
-Source = Literal["ledger", "verdict", "commit", "marks", "art_install", "leftovers", "release", "deletion", "store_act"]
+Source = Literal["ledger", "verdict", "commit", "marks", "art_install", "leftovers", "store_act"]
 SOURCES = Source.__args__
 Decision = Literal["ACCEPT", "REGEN", "ESCALATE", "HOLD_ERROR", "HOLD_INPUT", "REDO", "KEEP", "REJECT", "PASS",
                    "FAIL", "PICK", "OTHER"]
@@ -172,21 +172,6 @@ By = Literal["BENCH", "FOUNDRY", "OWNER", "DECIDE", "BUILD", "CHECK", "REP", "RU
 MarkAction = Literal["archived", "restored", "installed_over_keep", "x_removed", "banned", "unbanned", "ban_hit",
                      "installed"]
 LeftKind = Literal["save", "setting", "clone", "other"]
-# a maturation ceiling release (maturation_dispatch.py release; RIMMANDRAKE_RELEASE_STAGE_CEILING_PER_MOD_ONLY_GLOBAL_KNOB):
-# the stage is closed, the mod one of the advancing list (_mod_domain). Its dollars and its why never reach the page
-# (token-blind: blind_core refuses a money word); the Conductor reads them with `maturation_dispatch.py releases`
-ReleaseStage = Literal["offline_build", "blind_challenge", "in_game"]
-# a deleted mod-ledger entry the monitor flagged (modledger.deletions; RIMMANDRAKE_LIST_MODLEDGER_DELETIONS_ON_DAILY_DIGEST):
-# the mod, the class of the shard it left, its entry kind and whether the finding was open. Never its text or subject.
-ShardClass = Literal["DISPATCH", "HOLDER", "JUDGE", "OWNER", "STEWARD", "BACKFILL"]
-EntryKind = Literal["bar.added", "bar.deferred", "bar.eased", "bar.locked", "cause.refuted", "cause.reopened",
-                    "cause.tried", "decision", "finding.claimed_fixed", "finding.disputed", "finding.open",
-                    "finding.reopened", "finding.verified", "finding.withdrawn", "judge.sealed", "lease.grant",
-                    "lease.release", "lease.renew", "lease.revoke", "live.run", "note", "question.answer",
-                    "question.ask", "question.withdrawn", "run.end", "run.start", "session.checkpoint", "session.id",
-                    "spend", "stage.accepted", "stage.enter", "stage.exit_claimed", "stage.exit_confirmed",
-                    "stage.rejected", "test.run", "trap.cleared", "trap.noted", "version.open"]
-WasOpen = Literal["was open", "was not open"]
 SourceState = Literal["measured", "unmeasured"]
 SourceFault = Literal["none", "absent", "unreadable", "git_failed", "import_failed", "error"]
 SectionTitle = Literal["NEXT", "IN PROGRESS", "BLOCKED", "WAITING ON A WINDOW", "NOT THIS TARGET", "BUILT", "PROPOSED",
@@ -222,11 +207,7 @@ class DigestRecord(_Closed):
     by: Optional[By] = None
     sha: Optional[Sha] = None
     kind: Optional[LeftKind] = None
-    mod: Optional[str] = None                # checked against _mod_domain() at projection and again at render
-    stage: Optional[ReleaseStage] = None
-    shard_class: Optional[ShardClass] = None
-    entry_kind: Optional[EntryKind] = None
-    was_open: Optional[WasOpen] = None
+
     evidence: tuple[Evidence, ...] = Field(default=(), max_length=4)
 
 
@@ -263,39 +244,6 @@ class OwnerAsks(_Closed):
     malformed: Count = 0                     # an ask with no readable filing time or an unknown state/needs
 
 
-MonitorReport = Annotated[str, Field(pattern=r"^[A-Z]:\\ClaudeWork\\rimmandrake\\work_bundle_monitor\\report_20\d\d-\d\d-\d\d\.md$")]
-
-
-class MonitorLine(_Closed):
-    """The Temporary Work Bundle Monitor's day (work_bundle_monitor.latest; item
-    RIMMANDRAKE_BUILD_TEMPORARY_WORK_BUNDLE_MONITOR_DAILY): counts only, None = UNMEASURED, and the report's path, shown
-    only as a handle. No token or spend figure is a field."""
-    state: SourceState
-    date: Optional[Date] = None
-    bundle_runs: Optional[Count] = None
-    bundle_of_one_runs: Optional[Count] = None
-    single_runs: Optional[Count] = None
-    set_downs: Optional[Count] = None
-    prev_set_downs: Optional[Count] = None
-    not_sincere: Optional[Count] = None
-    sincere: Optional[Count] = None
-    could_not_judge: Optional[Count] = None
-    backward_moves: Optional[Count] = None
-    # the polish watch (RIMMANDRAKE_WATCH_POLISH_FOR_NEW_BUGS_HE_FEARS_THE_OLD_NOISE): counts and one closed flag
-    born: Optional[Count] = None
-    closed: Optional[Count] = None
-    bundle_born: Optional[Count] = None
-    bundle_closed: Optional[Count] = None
-    born_line_crossed: Optional[bool] = None
-    polish_changes: Optional[Count] = None
-    polish_findings: Optional[Count] = None
-    polish_files_ripe: Optional[Count] = None
-    polish_files_regressed: Optional[Count] = None
-    plain_files_ripe: Optional[Count] = None
-    plain_files_regressed: Optional[Count] = None
-    report: Optional[MonitorReport] = None
-
-
 class AnswerLine(_Closed):
     """The answer-first measure of one Pacific day (answer_first.digest_fields; item
     RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET, part 2): whole seconds and counts
@@ -318,7 +266,6 @@ class DigestPage(_Closed):
     records: tuple[DigestRecord, ...]
     sources: tuple[DigestSource, ...]
     owner_asks: OwnerAsks
-    monitor: MonitorLine
     answer_first: AnswerLine
 
 
@@ -330,8 +277,6 @@ RAW_FIELDS = {
     "marks": ("t", "type", "reason", "rel"),             # art-ledger digests and event ids: never read, never shown
     "art_install": ("t", "why", "seat", "rel"),
     "leftovers": ("t", "kind", "archive"),
-    "release": ("t", "mod", "stage", "by"),
-    "deletion": ("t", "mod", "shard_class", "kind", "was_open"),
     "store_act": ("t",),            # only the time: the act and its values go to the owner's file (delegated_digest)
 }
 
@@ -528,30 +473,6 @@ def _record(src, raw, verbs, ids, resolved):
         f["kind"] = k if k in LeftKind.__args__ else "other"
         f["by"] = "leftovers"
         ev([r.get("archive")])
-    elif src == "release":
-        f["cls"] = "ceiling release"
-        m, sg = r.get("mod"), r.get("stage")
-        if isinstance(m, str) and m in _mod_domain():
-            f["mod"] = m
-        else:
-            dropped += int(m not in (None, ""))
-        if isinstance(sg, str) and sg in ReleaseStage.__args__:
-            f["stage"] = sg
-        else:
-            dropped += int(sg not in (None, ""))
-        f["by"] = _by(r.get("by"))
-        dropped += _refused(r.get("by"), f["by"])
-    elif src == "deletion":
-        f["cls"] = "ledger deletion"
-        m, sc, k, wo = r.get("mod"), r.get("shard_class"), r.get("kind"), r.get("was_open")
-        for key, val, dom in (("mod", m, _mod_domain()), ("shard_class", sc, ShardClass.__args__),
-                              ("entry_kind", k, EntryKind.__args__)):
-            if isinstance(val, str) and val in dom:
-                f[key] = val
-            else:
-                dropped += int(val not in (None, ""))     # an unknown value is withheld and counted, never shown
-        if isinstance(wo, bool):
-            f["was_open"] = "was open" if wo else "was not open"
     elif src == "store_act":
         f["cls"] = "store act"
     return {k: v for k, v in f.items() if v is not None}, False, dropped
@@ -581,34 +502,6 @@ def project_owner_asks(asks, ids):
     return {"state": "measured", "asks": tuple(out), "withheld": held, "malformed": bad}
 
 
-MONITOR_COUNTS = ("bundle_runs", "bundle_of_one_runs", "single_runs", "set_downs", "prev_set_downs", "not_sincere",
-                  "sincere", "could_not_judge", "backward_moves", "born", "closed", "bundle_born", "bundle_closed",
-                  "polish_changes", "polish_findings", "polish_files_ripe", "polish_files_regressed", "plain_files_ripe",
-                  "plain_files_regressed")
-
-
-def project_monitor(m):
-    """m: work_bundle_monitor.digest_fields() (a dict of the closed counts, the date and the report path), or None when
-    it could not be read. A count that is not a whole number reads UNMEASURED; a report path of any other shape is not
-    carried. Nothing but these closed fields is read."""
-    if not isinstance(m, dict) or m.get("state") != "measured":
-        return {"state": "unmeasured"}
-    out = {"state": "measured"}
-    d = m.get("date")
-    if isinstance(d, str) and re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", d):
-        out["date"] = d
-    for k in MONITOR_COUNTS:
-        v = m.get(k)
-        if type(v) is int and 0 <= v <= C.COUNT_MAX:
-            out[k] = v
-    if type(m.get("born_line_crossed")) is bool:
-        out["born_line_crossed"] = m["born_line_crossed"]
-    r = m.get("report")
-    if isinstance(r, str) and re.fullmatch(r"[A-Z]:\\ClaudeWork\\rimmandrake\\work_bundle_monitor\\report_20\d\d-\d\d-\d\d\.md", r):
-        out["report"] = r
-    return out
-
-
 ANSWER_COUNTS = ("messages", "no_answer", "first_median_s", "first_p90_s", "over_one_min", "done_median_s")
 
 
@@ -628,7 +521,7 @@ def project_answer(a):
     return out
 
 
-def project_digest(date, floor, cut, raw, status, ids=None, resolve=None, asks=None, monitor=None, answer=None):
+def project_digest(date, floor, cut, raw, status, ids=None, resolve=None, asks=None, answer=None):
     """THE way to make a DigestPage. raw: [{"source": <Source>, <RAW_FIELDS of it>...}] (readers extract these from
     the records); status: {source: {"state", "fault", "malformed", "all_time"?, "newest"?}}; ids: Identity, or None
     when the ledger could not be read (every record naming an item is then withheld: fail closed); resolve: the sha
@@ -663,7 +556,7 @@ def project_digest(date, floor, cut, raw, status, ids=None, resolve=None, asks=N
         sources.append(d)
     return _issue(DigestPage, {"schema": SCHEMA, "date": date, "floor": floor, "cut": cut, "records": tuple(recs),
                                "sources": tuple(sources), "owner_asks": project_owner_asks(asks, ids),
-                               "monitor": project_monitor(monitor), "answer_first": project_answer(answer)}, ids)
+                               "answer_first": project_answer(answer)}, ids)
 
 
 # -------------------------------------------------------------------------------------- queue / item ------
@@ -985,7 +878,7 @@ tickets born polish changes fresh reader findings ripe files with regressed with
 store act acts setting after undo command store_acts date ops_watch folder last Each who
 """.split())
 SRC_LABELS = ("ledger events", "judge verdict files", "Delegated commits", "art mark acts", "delegated art installs",
-              "leftover deletions", "ceiling releases", "ledger deletions", "store acts")
+              "leftover deletions", "store acts")
 _SRC_LABEL = dict(zip(SOURCES, SRC_LABELS))
 _VERB_DOMAIN = []
 
@@ -996,39 +889,20 @@ def _verb_domain():
     return _VERB_DOMAIN[0]
 
 
-_MOD_DOMAIN_CACHE = {}
-
-
-def _mod_domain():
-    """The mods a ceiling release may name: the advancing list from the control store (release refuses any other)."""
-    rf = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    import control as CTL
-    try:
-        mods = CTL.advancing_mods()
-    except (CTL.Unreadable, CTL.Refused, OSError, ValueError):
-        mods = []
-    dom = tuple(sorted(m for m in mods if isinstance(m, str) and re.fullmatch(r"[A-Za-z]{2,40}", m)))
-    return _MOD_DOMAIN_CACHE.setdefault(dom, dom)
-
-
-def _page(ids, mod_dom=None):
+def _page(ids):
     """A Page for one blind render: the registered domains, and the Identity the projection used (None: no item id
     and no name can be written)."""
-    mods = _mod_domain() if mod_dom is None else mod_dom
     enums = (Source.__args__, DigestClass.__args__, Decision.__args__, Pick.__args__, MarkAction.__args__,
              JudgeFamily.__args__, By.__args__, LeftKind.__args__, SourceFault.__args__, Seat.__args__,
              State.__args__, Needs.__args__, Kind.__args__, SectionTitle.__args__, NoteCategory.__args__, SRC_LABELS,
-             _verb_domain(), ReleaseStage.__args__, mods, ShardClass.__args__,
-             EntryKind.__args__, WasOpen.__args__)
+             _verb_domain())
     if ids is None:
         return C.Page(TEMPLATE_VOCAB, enums)
     return C.Page(TEMPLATE_VOCAB, enums, item_ok=lambda i: _id_ok(i, ids),
                   name_ok=lambda n: C.registered_name(n, ids.known) == (n, False) and not _names_hidden(n, ids.hidden))
 
 
-def _rec_line(P, r, mod_dom=None):
+def _rec_line(P, r):
     P.lit("- ")
     P.time(r.t, "hm")
     P.lit(" ")
@@ -1055,21 +929,6 @@ def _rec_line(P, r, mod_dom=None):
     if r.kind:
         P.lit(" ")
         P.enum(r.kind, LeftKind.__args__)
-    if r.mod:
-        P.lit(" ")
-        P.enum(r.mod, _mod_domain() if mod_dom is None else mod_dom)
-    if r.stage:
-        P.lit(" at ")
-        P.enum(r.stage, ReleaseStage.__args__)
-    if r.shard_class:
-        P.lit(" ")
-        P.enum(r.shard_class, ShardClass.__args__)
-    if r.entry_kind:
-        P.lit(" ")
-        P.enum(r.entry_kind, EntryKind.__args__)
-    if r.was_open:
-        P.lit(" ")
-        P.enum(r.was_open, WasOpen.__args__)
     if r.judge:
         P.lit(" judge ")
         for k, j in enumerate(r.judge):
@@ -1131,71 +990,6 @@ def _answer_section(P, a):
     P.lit(".\n\n")
 
 
-def _monitor_section(P, m):
-    """The Temporary Work Bundle Monitor's one line: the day's counts and the report as a handle (the Conductor reads
-    the full report; no token figure is on this page)."""
-    P.lit("## Temporary Work Bundle Monitor\n\n")
-    if m.state != "measured":
-        P.lit("UNMEASURED: the monitor could not be read. This is UNMEASURED, not empty.\n\n")
-        return
-
-    def n(v):
-        if v is None:
-            P.lit("UNMEASURED")
-        else:
-            P.num(v, "monitor_count")
-    if m.date:
-        P.date(m.date)
-        P.lit(": ")
-    for k, (label, v) in enumerate((("bundle runs ", m.bundle_runs), ("bundles of one ", m.bundle_of_one_runs),
-                                    ("single ticket runs ", m.single_runs))):
-        P.lit((", " if k else "") + label)
-        n(v)
-    P.lit("; set downs ")
-    n(m.set_downs)
-    if m.prev_set_downs is not None:
-        P.lit(" (the day before ")
-        n(m.prev_set_downs)
-        P.lit(")")
-    P.lit("; judged NOT SINCERE ")
-    n(m.not_sincere)
-    P.lit(", SINCERE ")
-    n(m.sincere)
-    P.lit(", COULD NOT JUDGE ")
-    n(m.could_not_judge)
-    P.lit("; backward moves ")
-    n(m.backward_moves)
-    P.lit("; tickets born ")
-    n(m.born)
-    P.lit(", closed ")
-    n(m.closed)
-    P.lit(" (bundle runs born ")
-    n(m.bundle_born)
-    P.lit(", closed ")
-    n(m.bundle_closed)
-    P.lit(")")
-    if m.born_line_crossed:
-        P.lit(", LINE CROSSED: bundle runs born per closed over one on two days")
-    P.lit("; polish changes ")
-    n(m.polish_changes)
-    P.lit(", fresh reader findings ")
-    n(m.polish_findings)
-    P.lit("; ripe files with polish regressed ")
-    n(m.polish_files_regressed)
-    P.lit(" of ")
-    n(m.polish_files_ripe)
-    P.lit(", without polish ")
-    n(m.plain_files_regressed)
-    P.lit(" of ")
-    n(m.plain_files_ripe)
-    P.lit("; the Conductor reads the full report ")
-    if m.report:
-        P.handle("path", m.report)
-    else:
-        P.lit("UNMEASURED")
-    P.lit(".\n\n")
-
-
 def _asks_section(P, oa):
     """The open OWNER asks (OWNER_ASKS_MEASURE_AGE_IN_DIGEST, D4(a)): a snapshot at the cut, oldest first. Visibility
     only: the page states that no default is applied or recommended."""
@@ -1250,8 +1044,7 @@ def render_digest(page):
     """DigestPage -> markdown (a blind_core.Rendered: .handles maps each E<n> to its sha or path), written through
     the allowlist Page. Records grouped by class, newest first."""
     page, ids = _issued(page, DigestPage)
-    mod_dom = _mod_domain()
-    P = _page(ids, mod_dom)
+    P = _page(ids)
     total = len(page.records)
     blind = [s for s in page.sources if s.state != "measured"]
     P.lit("# Delegated calls digest ")
@@ -1317,7 +1110,6 @@ def render_digest(page):
             P.lit("-")
         P.lit(".\n\n")
     _asks_section(P, page.owner_asks)
-    _monitor_section(P, page.monitor)
     _answer_section(P, page.answer_first)
     groups = {}
     for r in page.records:
@@ -1338,7 +1130,7 @@ def render_digest(page):
                   "command, is in the owner file store_acts of this date in the ops_watch owner folder.\n\n")
             continue
         for r in rs:
-            _rec_line(P, r, mod_dom)
+            _rec_line(P, r)
         P.lit("\n")
     return _guard(P.text())
 

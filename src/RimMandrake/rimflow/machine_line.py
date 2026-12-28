@@ -4,8 +4,8 @@
 Page: design/specs/2026-11-29-machine-load-watch/boundary.md. Item:
 RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP.
 
-The line is list_dispatch.json `machine_load_per_core` times the machine's cores: the same key that the lane's own gate
-(list_dispatch.machine_load) reads, so the lane, ops watch and a hand launch hold at one line. A reading is
+The line is the control store's `ticket_lane.machine_load_per_core` times the machine's cores, so ops watch, the checks
+and a hand launch hold at one line. A reading is
 {"load1", "load5", "load15", "cores"}, or {"could_not_look": why}: a load that cannot be read is said, never read as 0.
 
   hand_hold(reading, cfg)   -> (held text or None, note or None): a hand launch holds while the larger of the 1 and 5
@@ -22,14 +22,9 @@ import base64
 import json
 import math
 import os
-if __package__:
-    from .settings_source import settings_path
-else:
-    from settings_source import settings_path
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_DEFAULT_CFG = os.path.join(HERE, "list_dispatch.json")
-CFG = _DEFAULT_CFG
 # The whole machine's load (the user, 2026-12-10: "We need total machine load now just wsl load. That is not a valuable
 # number."). Each machine runs its games on the Windows side and its runs inside WSL. /proc/loadavg sees only WSL, and
 # counts tasks that wait on the disk. Read 2026-12-10 9:36 PM PST: SteveDesktop WSL load 0.35 per CPU while the machine
@@ -93,58 +88,22 @@ CACHE_S = 30
 FLAG = "--despite-load"
 
 
-def _is_default_cfg(path):
-    return os.path.abspath(os.fspath(path)) == os.path.abspath(_DEFAULT_CFG)
-
-
-def _store_settings():
-    import sys
+def lane_cfg():
+    """-> {"machine_load_per_core", "alarm_load_per_core"} from the control store. Raises SettingMissing or
+    SettingUnreadable when a line cannot be read."""
     if HERE not in sys.path:
         sys.path.insert(0, HERE)
     import control_settings as S
-    return S
-
-
-def _load_json_file(path):
-    with open(settings_path(path), encoding="utf-8") as fh:
-        d = json.load(fh)
-    if not isinstance(d, dict):
-        raise ValueError("%s holds %s, not an object" % (path, type(d).__name__))
-    return d
-
-
-def lane_cfg(path=None):
-    """-> list_dispatch settings as a dict (steering keys from the control store for the default path).
-    Raises OSError, ValueError, SettingMissing or SettingUnreadable when it cannot be read."""
-    target = CFG if path is None else path
-    if not _is_default_cfg(target):
-        return _load_json_file(target)
-    with open(settings_path(_DEFAULT_CFG), encoding="utf-8") as fh:
-        d = json.load(fh)
-    if not isinstance(d, dict):
-        raise ValueError("%s holds %s, not an object" % (_DEFAULT_CFG, type(d).__name__))
-    store = _store_settings()
-    d = store.overlay_step("ticket-lane-steering", d)
-    d["alarm_load_per_core"] = store.setting("ticket_lane.alarm_load_per_core")
-    return d
+    return {k.partition(".")[2]: S.setting(k)
+            for k in ("ticket_lane.machine_load_per_core", "ticket_lane.alarm_load_per_core")}
 
 
 def line_of(cores, cfg=None):
     """-> (line, per core, why not). The line is machine_load_per_core times cores; None with the cause when either
     cannot be read. Pure when cfg is given."""
-    if cfg is None:
-        if _is_default_cfg(CFG):
-            per = _store_settings().setting("ticket_lane.machine_load_per_core")
-        else:
-            try:
-                cfg = lane_cfg()
-            except (OSError, ValueError) as e:
-                return None, None, "list_dispatch.json could not be read: %s" % e
-            per = cfg.get("machine_load_per_core")
-    else:
-        per = cfg.get("machine_load_per_core")
+    per = (lane_cfg() if cfg is None else cfg).get("machine_load_per_core")
     if not isinstance(per, (int, float)) or isinstance(per, bool) or per <= 0 or not math.isfinite(per):
-        return None, None, "list_dispatch.json machine_load_per_core is %r, not a finite number over 0" % (per,)
+        return None, None, "ticket_lane.machine_load_per_core is %r, not a finite number over 0" % (per,)
     if not isinstance(cores, int) or isinstance(cores, bool) or cores <= 0:
         return None, per, "the core count could not be read (%r)" % (cores,)
     return float(per) * cores, float(per), None
@@ -155,20 +114,19 @@ def alarm_line_of(cores, cfg=None):
     launch line (line_of). A key that is not a finite number at or over machine_load_per_core is no line, with its cause: an
     alarm under the launch line rings on a load that the gates do not yet hold. Pure when cfg is given."""
     if cfg is None:
-        import sys
         if HERE not in sys.path:
             sys.path.insert(0, HERE)
         import control as C
         try:
             cfg = lane_cfg()
         except (OSError, ValueError, C.Unreadable, C.Refused) as e:
-            return None, None, "control store / list_dispatch.json could not be read: %s" % e
+            return None, None, "the control store could not be read: %s" % e
     line, launch_per, why = line_of(cores, cfg)
     if line is None or "alarm_load_per_core" not in cfg:
         return line, launch_per, why
     per = cfg.get("alarm_load_per_core")
     if not isinstance(per, (int, float)) or isinstance(per, bool) or per < launch_per or not math.isfinite(per):
-        return None, None, ("list_dispatch.json alarm_load_per_core is %r, not a finite number at or over machine_load_per_core "
+        return None, None, ("ticket_lane.alarm_load_per_core is %r, not a finite number at or over machine_load_per_core "
                             "(%g)" % (per, launch_per))
     return float(per) * cores, float(per), None
 
@@ -498,20 +456,19 @@ def sustained_over(reading, cfg=None):
     if "could_not_look" in reading:
         return None, reading["could_not_look"]
     if cfg is None:
-        import sys
         if HERE not in sys.path:
             sys.path.insert(0, HERE)
         import control as C
         try:
             cfg = lane_cfg()
         except (OSError, ValueError, C.Unreadable, C.Refused) as e:
-            return None, "control store / list_dispatch.json could not be read: %s" % e
+            return None, "the control store could not be read: %s" % e
     line, per, why = alarm_line_of(reading.get("cores"), cfg)
     if line is None:
         return None, why
     key = "alarm_load_per_core" if "alarm_load_per_core" in cfg else "machine_load_per_core"
     over = reading["load5"] >= line and reading["load15"] >= line
-    return over, "%s: %s the alarm line of %g (%g per core, list_dispatch.json %s)" % (
+    return over, "%s: %s the alarm line of %g (%g per core, ticket_lane.%s)" % (
         _loads(reading, min(reading["load5"], reading["load15"])),
         "the 5 and 15 minute loads are at or over" if over else "under", line, per, key)
 
@@ -526,7 +483,7 @@ def over_line(reading, cfg=None):
     if line is None:
         return None, why
     over = max(reading["load1"], reading["load5"]) >= line
-    return over, "%s: %s the line of %g (%g per core, list_dispatch.json machine_load_per_core)" % (
+    return over, "%s: %s the line of %g (%g per core, ticket_lane.machine_load_per_core)" % (
         _loads(reading), "at or over" if over else "under", line, per)
 
 
@@ -542,7 +499,7 @@ def hand_hold(reading, cfg=None, host="this machine"):
     if max(reading["load1"], reading["load5"]) < line:
         return None, None
     import game_names
-    return ("HELD: the load on %s (%s) is at or over its line of %g (%g per core, list_dispatch.json "
+    return ("HELD: the load on %s (%s) is at or over its line of %g (%g per core, ticket_lane."
             "machine_load_per_core), and a hand launch waits while it is. "
             "Launch it later, start it on a machine under its line (--host NAME), or, if it must start now, name why: "
             "%s \"<why it cannot wait>\"" % (game_names.show_machine(host), _loads(reading), line, per, FLAG)), None

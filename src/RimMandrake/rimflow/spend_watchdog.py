@@ -16,7 +16,7 @@ captured, and every poll reads the session's transcripts (role_launch.transcript
 subagents; a resume counts only turns from its launch on) into weighted_v2 tokens (role_launch.run_tokens, each
 message at its own model's list prices) and those into ≈ list dollars (USD_PER_M). At the cap it stops the child's process group (TERM, KILL after grace) and writes the
 result claude itself writes at --max-budget-usd: subtype `error_max_budget_usd`, is_error, session_id, usage, with
-`stopped_by: spend_watchdog` and the estimate, so every reader of that result (finish, maturation_now, the Dispatcher)
+`stopped_by: spend_watchdog` and the estimate, so every reader of that result (finish, the Dispatcher)
 handles it as before and the session stays resumable. An unreadable, empty or malformed transcript measures nothing and
 never stops a run. Under cap, the child's stdout is passed through whole and its exit code returned. It spends no
 tokens.

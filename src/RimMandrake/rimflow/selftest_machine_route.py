@@ -122,38 +122,10 @@ SNAP = {"machines": {"Archmagi": {"live_account": "steven", "load_open": True, "
         "accounts": {}, "lanes": {}, "route_marks": [], "reservations": []}
 
 
-def _route(host):
-    import detached_helper as DH
-    a = argparse.Namespace(host=host, item="X_Y", resume=None, model=None, effort=None, despite_off=None, ordered_fix=None)
-    return DH.route_hand_launch(a, {}, router_fx={"on_stevedesktop": False, "router_binds": True, "router_snapshot": SNAP,
-                                                  "holds": {}, "stops": {}, "game_lock": {}})
-
-
-def t_a_machine_pin_in_any_case_is_that_machine():
-    for h in ("archmagi", "Archmagi", "ARCHMAGI", "local"):
-        why = (_route(h) or {}).get("why") or ""
-        assert "absent from router snapshot" not in why and "unavailable" not in why, (h, why)
-        assert "pinned machine Archmagi" in why or _route(h)["ok"], (h, why)
-    assert "unavailable" in _route("steve9")["why"], "a name that is no machine stays unavailable"
-    assert "unavailable" not in _route("stevedesktop")["why"], "SteveDesktop is a machine of the router"
-    assert MR.canonical_machine("archmagi") == "Archmagi" and MR.canonical_machine("stevedesktop") == "SteveDesktop"
-    assert MR.canonical_machine("local") == "Archmagi" and MR.canonical_machine("steve9") == "steve9"
-    # a closed machine still waits: a pin never opens a machine the load line or the account closed
-    closed = {"machines": {"Archmagi": dict(SNAP["machines"]["Archmagi"], load_open=False, load_why="load over the line"),
-                           "SteveDesktop": {}}, "accounts": {}, "lanes": {}, "route_marks": [], "reservations": []}
-    import detached_helper as DH
-    a = argparse.Namespace(host="archmagi", item="X_Y", resume=None, model=None, effort=None, despite_off=None,
-                           ordered_fix=None)
-    r = DH.route_hand_launch(a, {}, router_fx={"on_stevedesktop": False, "router_binds": True,
-                                               "router_snapshot": closed, "holds": {}, "stops": {}, "game_lock": {}})
-    assert not r["ok"] and "unavailable" not in r["why"], r
-
-
 def main():
     tests = (t_a_steve_run_is_told_the_route_to_archmagi, t_an_archmagi_run_is_told_the_route_to_steve,
              t_the_route_check_gives_one_of_four_answers, t_a_closed_route_never_refuses_the_launch,
-             t_the_check_runs_once_and_only_on_steve, t_the_launch_puts_the_text_in_the_footer,
-             t_a_machine_pin_in_any_case_is_that_machine)
+             t_the_check_runs_once_and_only_on_steve, t_the_launch_puts_the_text_in_the_footer)
     bad = 0
     for f in tests:
         try:

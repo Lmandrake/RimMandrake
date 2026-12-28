@@ -106,7 +106,6 @@ import contextlib, io
 def _rep(states):
     rows = [(Path(f"/x/t{i}.py"), s, 0.1, "why") for i, s in enumerate(states)]
     buf = io.StringIO()
-    rs._OUTER[0] = False   # do not overwrite the real last_run.json
     with contextlib.redirect_stdout(buf):
         rc = rs.report([r for r in rows if r[1] != "SKIPPED"], [r for r in rows if r[1] == "SKIPPED"],
                        len(rows), 0.0, "fixture")
@@ -194,15 +193,6 @@ err, rep = rs._split_marker("checking..." + rs._MARKER + '{"ok": true, "oom_kill
 eq(rep, {"ok": True, "oom_kill": 0}, "a marker appended to an unterminated stderr line still parses")
 eq(err.strip(), "checking...", "...and the test's own unterminated text is kept")
 
-# A quarantined test is never skipped by a saved quick PASS (Codex round 4, finding 1).
-_qp = [Path("/r/a/selftest_slow.py"), Path("/r/a/selftest_other.py")]
-_qs = {"a/selftest_slow.py": {"state": "PASS", "secs": 99.0, "hash": "h"},
-       "a/selftest_other.py": {"state": "PASS", "secs": 99.0, "hash": "h"}}
-_kept, _skipped = rs.quick_select(_qp, _qs, 1.0, rel=lambda t: "a/" + t.name, hash_of=lambda t: "h",
-                                  jail={"a/selftest_slow.py"})
-eq([t.name for t in _kept], ["selftest_slow.py"], "a quarantined test stays in the run despite a quick PASS")
-eq([t.name for t, _ in _skipped], ["selftest_other.py"], "an unquarantined slow PASS is still skipped")
-
 # A FAIL line above the output's tail survives into the detail, after the tail; a FAIL inside the tail is not doubled.
 with tempfile.TemporaryDirectory() as tmp:
     long = Path(tmp) / "long.py"
@@ -249,9 +239,7 @@ with tempfile.TemporaryDirectory() as tmp:
     outside = Path(tmp) / "selftest_outside_fixture.py"
     outside.write_text("print('ok')\n")
     r = _sp.run([sys.executable, rs.__file__, "--only", str(outside)], capture_output=True, text=True, timeout=120,
-                env={**os.environ, "RM_SELFTEST_NO_HARNESS": "1", "RM_SELFTEST_NESTED": "1",
-                     "SELFTEST_TIMINGS_FILE": str(Path(tmp) / "timings.json"),
-                     "RM_SELFTEST_STATE_DIR": str(Path(tmp) / "state")})
+                env={**os.environ, "RM_SELFTEST_NO_HARNESS": "1", "RM_SELFTEST_NESTED": "1"})
     eq((r.returncode, "PASS 1/1" in r.stdout, "Traceback" in r.stderr), (0, True, False),
        "--only on a file outside the repo runs it and reports N/N (no relative_to crash)")
 # (b) two pool threads building scope argv at once must get DIFFERENT unit names (the old `_SEQ[0] += 1` then a
@@ -303,11 +291,11 @@ with tempfile.TemporaryDirectory() as _td:
                      "print('ok', tempfile.gettempdir())\n"
                      "sys.exit(int(os.environ.get('LEAK_RC', '0')))\n")
     try:
-        _st = rs._run_one(_leak)[1]
+        _st = rs.run_one(_leak)[1]
         eq(_st, "PASS", "the leak probe passes")
         eq(sorted(p.name for p in _base.iterdir()), ["selftest_leak_probe.py"], "a passing test's TMPDIR is removed")
         os.environ["LEAK_RC"] = "1"
-        rs._run_one(_leak)
+        rs.run_one(_leak)
         eq(sorted(p.name for p in _base.iterdir()), ["selftest_leak_probe.py"], "a failing test's TMPDIR is removed")
     finally:
         os.environ.pop("LEAK_RC", None)
@@ -327,17 +315,17 @@ _p = Path(HERE) / "selftest_run_selftests.py"
 _drop, _real, _ok = (_p, "FAIL", 1.0, "rc 1\n<3>WSL (9) ERROR: UtilAcceptVsock:273: accept4 failed 110"), (_p, "FAIL", 1.0, "rc 1\nassert"), (_p, "PASS", 1.0, "")
 try:
     _s = _scripted(_drop, _ok)
-    eq(rs._run_one(_p)[1], "PASS", "a dropped launch that passes on rerun is PASS")
+    eq(rs.run_one(_p)[1], "PASS", "a dropped launch that passes on rerun is PASS")
     eq(len(_s), 2, "a dropped launch ran twice")
     eq(rs._INTEROP_RERUN.get(rs._rel(_p)), 1, "the rerun is counted for the summary")
     _s = _scripted(_real, _ok)
-    eq(rs._run_one(_p)[1], "FAIL", "a real FAIL is never rerun into a PASS")
+    eq(rs.run_one(_p)[1], "FAIL", "a real FAIL is never rerun into a PASS")
     eq(len(_s), 1, "a real FAIL ran once")
     _s = _scripted(_drop)
-    eq(rs._run_one(_p)[1], "FAIL", "a launch dropped every time stays red")
+    eq(rs.run_one(_p)[1], "FAIL", "a launch dropped every time stays red")
     eq(len(_s), rs.INTEROP_RERUNS + 1, "the reruns are bounded")
     _s = _scripted(_drop, _real, _ok)
-    eq(rs._run_one(_p)[1], "FAIL", "a real FAIL after a dropped launch stops there")
+    eq(rs.run_one(_p)[1], "FAIL", "a real FAIL after a dropped launch stops there")
     eq(len(_s), 2, "...without another rerun")
 finally:
     rs._run_one_in, rs.INTEROP_WAIT_S = _saved_in, _saved_wait

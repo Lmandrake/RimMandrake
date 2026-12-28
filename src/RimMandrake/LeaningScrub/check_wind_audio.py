@@ -31,7 +31,7 @@ def manifest_sha256(packet):
 def sealed(packet):
     path=str(ROOT/'src/RimMandrake/rimflow')
     if path not in sys.path:sys.path.insert(0,path)
-    import judge_beside as J
+    import sealed_looks as J
     for r in J.read_sealed_verdicts(str(ROOT),'LeaningScrub'):
         passed={p.get('clause') if isinstance(p,dict) else p for p in r.get('passed',[])}
         if (J.valid_seal(r) and not r.get('void') and r.get('kind')=='live_game' and r.get('scene')=='sc_wind_audio'

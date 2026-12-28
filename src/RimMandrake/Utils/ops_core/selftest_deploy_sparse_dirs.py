@@ -121,9 +121,7 @@ ENTRIES = entries()
 check("the units name pulse-deploy entry points (instrument can see)", len(ENTRIES) >= 2, sorted(map(str, ENTRIES)))
 ENTRIES.add(R / "Utils" / "ops_watch.py")
 SEEN, OUTSIDE = walk(ENTRIES)
-check("the walk reaches close_evidence.py from ops_watch.py (instrument can see)",
-      R / "Utils" / "close_evidence.py" in SEEN, len(SEEN))
-check("the walk sees close_evidence's path load of contracts/jsonl.py (instrument can see)",
+check("the walk sees the dispatcher's import of contracts/jsonl.py (instrument can see)",
       R / "contracts" / "jsonl.py" in SEEN or R / "contracts" / "jsonl.py" in OUTSIDE)
 check("SPARSE_DIRS holds src/RimMandrake/contracts (the instance)", "src/RimMandrake/contracts" in CONE, CONE)
 

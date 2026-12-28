@@ -146,45 +146,6 @@ def t_the_plan_reading_carries_the_burn_rate():
     assert r["ok"] and r["left"] == 25.5 and abs(r["burn_h"] - 4.5 / ((NOW - 60 - t0) / 3600)) < 1e-6, r
 
 
-def t_the_demand_line_reads_each_agy_pools_burn_from_the_history():
-    d = Path(_TMP, "plan_dir")
-    d.mkdir()
-    t0 = NOW - 2 * 3600
-    (d / GL.HISTORY_NAME).write_text("".join(
-        json.dumps({"pool": GL.CLAUDE_POOL, "at": t0 + i * 3600, "week": 60.0 - 3.0 * i, "week_resets_at": RESET})
-        + "\n" for i in range(3)))
-    old = os.environ.get("RM_ACCOUNT_PLAN_DIR")
-    os.environ["RM_ACCOUNT_PLAN_DIR"] = str(d)
-    try:
-        import demand_line as DL
-        snap = {"accounts": {GL.CLAUDE_POOL: {"state": "MEASURED", "left": 54.0, "reset": RESET, "age_min": 1.0,
-                                              "provider": "agy"}}}
-        rd = DL._account_readings({"accounts": {}}, {"now": NOW}, snap, NOW)
-    finally:
-        if old is None:
-            os.environ.pop("RM_ACCOUNT_PLAN_DIR", None)
-        else:
-            os.environ["RM_ACCOUNT_PLAN_DIR"] = old
-    assert rd[GL.CLAUDE_POOL]["burn_h"] == 3.0, rd
-
-
-def t_an_unused_pools_week_has_not_started_and_nothing_expires():
-    """2026-12-08..11: the agy claude+gpt pool read 100% with its reset 168.0 h after each reading (445 readings), and
-    the Gemini pool did the same until its first use began its week (2026-12-05 17:23): the reset moves with the clock."""
-    import demand_line as DL
-    snap = {"at": NOW, "accounts": {
-        GL.CLAUDE_POOL: {"state": "MEASURED", "left": 100.0, "reset": NOW - 120 + AP.WEEK, "age_min": 2.0,
-                         "burn_h": 0.5, "provider": "agy"},
-        GL.POOL: {"state": "MEASURED", "left": 100.0, "reset": NOW + 40 * 3600, "age_min": 2.0, "burn_h": 0.5,
-                  "provider": "agy"}}, "offers": [], "waits": []}
-    accts = DL.build_demand_line({"accounts": {}}, {"now": NOW}, snap, now=NOW)["accounts"]
-    unused = accts[GL.CLAUDE_POOL]
-    assert unused["expiring_status"] == "MEASURED" and unused["expiring_unused_pts"] == 0.0, unused
-    assert "not started" in unused["expiring_why"], unused
-    started = accts[GL.POOL]      # a started week at 100% still expires what its burn will not use
-    assert started["expiring_unused_pts"] == 80.0, started
-
-
 def t_the_history_file_stays_bounded():
     snap, hist = _paths("bound")
     old = NOW - 30 * 86400
@@ -232,8 +193,6 @@ def main():
              t_a_reading_past_the_limit_is_stale_and_keeps_its_last_level_and_age,
              t_a_missing_block_holds_the_last_reading_with_its_age, t_each_reading_is_recorded_once,
              t_the_history_gives_a_burn_rate, t_the_plan_reading_carries_the_burn_rate,
-             t_the_demand_line_reads_each_agy_pools_burn_from_the_history,
-             t_an_unused_pools_week_has_not_started_and_nothing_expires,
              t_the_history_file_stays_bounded,
              t_the_census_counts_a_window_with_no_weekly_rows,
              t_the_census_reports_one_measurement_without_a_gap,

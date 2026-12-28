@@ -20,7 +20,6 @@ For other kinds of work, read `skills/BY_WORK.md`.
 
 ## Split of work
 
-- `rm-findings-judge.timer` runs the daily findings judgment and the Friday memory sweep. That is a model judgment, not a Dispatcher measure.
 - **The Dispatcher measures** (no AI). `src/RimMandrake/Utils/ops_watch.py` gathers every KPI family into `D:\ClaudeWork\rimmandrake\ops_watch\series\<family>.jsonl`. `rm-metronome.timer` drives `ops_watch.py` in a round robin of KPI families.
 - Before the run starts, the readings of `ops_watch.py` already feed the slot allocator.
 - `ops_watch.py` raises an Andon flag when a series breaks a rule of `ops_watch_rules.json`. `ops_watch.py` files an alarm item once per NEW crossing.
@@ -28,11 +27,6 @@ For other kinds of work, read `skills/BY_WORK.md`.
 - **You analyse.** Never gather again what the watch already holds.
 - Every run, read `D:\ClaudeWork\rimmandrake\ops_watch\digest.md` first. The digest is one screen: headline, open alarms, open flags, and per KPI now / mark / Δ24h / Δ7d.
 - Open a series file only to answer a question that the digest raises.
-- **The Steve lane is retired: its timers stopped on 2026-12-27 (`src/RimMandrake/Utils/removed_readings.py`), so its brake needs no act.** The lines on the brake below tell how it worked. The Steve lane was the test queue (`testq`) on Guardian. The filler fed jobs to the Steve lane. A filler brake stopped the filler after failed jobs.
-- Every filing pass of `ops_watch` runs `src/RimMandrake/Utils/testq/brake_release.py`. If every job of a filler brake has a recorded non-fault cause, `brake_release.py` gives that brake one canary job.
-- The result of `brake_release.py` is in `D:\ClaudeWork\rimmandrake\testq\brake_release.json`. Its state is `none`, `wait`, `released`, `refused` or `escalate`.
-- A deliberate cancel never counts toward the brake. The recorded causes are a cancel, and a window in `testq\lane_windows.jsonl` that a killed job overlaps. A window is a resumed `testq.py pause --hours`, a `testq.py maintenance --since --until` for a maintenance reboot or a known crash, or an ssh outage.
-- Any other cause escalates.
 - **Live promises.** A live promise is the `--live` line of a closed operational item. The line names what must stay alive. `rm-deadman.timer` makes the sweep every 15 min, with no AI. `live_sweep.json` beside the digest holds the last sweep.
 - A dead promise reopens its own item. For a promise with no item, the fixed id is `LIVE_RESTORE_<NAME>`. A repeat outage counts on that item.
 - At two outages, `rimflow show` prints NEEDS FOLD. Then build the fold yourself, in this run: the check, hook, rule or live line that stops a third outage. File it only with the test-2 evidence (`CLAUDE.md` §Touching code has a cost). Raise it ahead of new work (`rimflow raise`). The rule is in skill `using-rimflow`, "Done means running".
@@ -43,11 +37,12 @@ For other kinds of work, read `skills/BY_WORK.md`.
 - Each run is one `claude -p` call, and the run ends by itself.
 - Never use `seat_restart.py request --now`. It is for long-lived seat windows.
 
+- You run on an alarm or an incident only. The user took out the runs by the clock (2026-12-27: "Alarms only").
+
 | trigger | what you do | budget |
 |---|---|---|
-| 19:30 local (`runs_local`) | the running check: alarms, flags, anything UNMEASURED that was MEASURED yesterday | `run_token_cap` |
 | an ops_watch alarm that is OPEN and not yet run (the alarm trigger, below) | diagnose each alarm that the trigger names: cause, owner, fix or a filed item | `run_token_cap` |
-| 07:30 local (`runs_local`, `economy_pass_local`) | the running check, then the economy pass | `economy_token_cap` |
+| `INCIDENT RUN for <ids>` | the incidents that the trigger names | `incident_token_cap` |
 
 The alarm trigger:
 
@@ -60,8 +55,8 @@ The alarm trigger:
 The caps:
 
 - Every cap and budget is in weighted tokens, unit `weighted_v2`. Each usage field counts at its model's list price over one uncached Opus 5.5 input token. The one table is `role_launch.MODEL_PRICES`.
-- Read the cap values from the control store (`./pipe settings role_schedule.roles.<name>`): `run_token_cap`, `incident_token_cap`, `economy_token_cap`, `daily_token_cap`.
-- `daily_token_cap` is the EXPECTED day: the 07:30 economy run, the 19:30 run, alarm runs and incident runs.
+- Read the cap values from the control store (`./pipe settings role_schedule.roles.<name>`): `run_token_cap`, `incident_token_cap`, `daily_token_cap`.
+- `daily_token_cap` is the EXPECTED day of alarm runs and incident runs.
 - Your caps are ADVISORY (`caps_advisory`). No band, budget, daily cap or daily alarm-run count refuses, delays, skips or shrinks your run.
 - Each of these raises an immediate alarm, with a RAISE FIRST line in the Conductor log: a run over its budget (`role:Operations:overbudget`); repeated overruns (`overbudget_repeat`), where 3 or more runs, and at least `role_launch.OVER_RATE` of your measured runs in 7 days, overran; a day past the expected total (`role:Operations:overspend_day`).
 - The cost is then fixed fast, and you keep your runs cheap.
@@ -97,11 +92,10 @@ How the caps bind in the code (`role_launch.py`):
 - **The act record:** end your final message with the `ACT RECORD` block whose form your launch message gives. The block has one line per alarm that the trigger names: `alarm: <key> | read: <what you read> | decided: <FIXED, FILED, NOTED, NOT REAL or NOT WORTH THE TOUCH> <why> | started: <the fix sha, the item id, or NONE>`. A fix by a ledger or control act (a fold, an ack, a clear, a timer restart) makes no commit; for it, `started` names the item id that the act was on.
 - At your run's end a program reads the block against the alarms that you were given. Each of these is a fault: an alarm with no line, a line for an alarm that you were not given, FIXED with neither a sha nor an item id, FILED with no item id, or NOT WORTH THE TOUCH with something started. The fault goes to the Conductor window as a RAISE FIRST line.
 - Enforced by: `src/RimMandrake/rimflow/act_record.py` (`role_launch` runs it when the run ends; `selftest_act_record.py`)
-- Do not do the running check or the economy pass in an alarm run.
 
 ## Run hygiene (every run)
 
-- **Alarm and incident runs carry their instructions inline** in the launch message (`inline_by_mode` in the schedule). On those runs, do not open this file. The 07:30 and 19:30 runs read this file.
+- **Alarm and incident runs carry their instructions inline** in the launch message (`inline_by_mode` in the schedule). On those runs, do not open this file.
 - **Cap what a command prints.** Pipe a long output through `tail -40` or `head -40`.
 - Count before you list (`wc -l`).
 - Read a series file by tail, never whole.
@@ -123,9 +117,9 @@ How the caps bind in the code (`role_launch.py`):
 - The first switch is `Operations` false in the store setting `role_schedule.roles_enabled`. The user or the Conductor sets it.
 - The second switch is the file `D:\ClaudeWork\rimmandrake\ops_watch\OPERATIONS_OFF`. Anyone may create it. Its first line says why.
 
-## The running check
+## Incident runs
 
-0. **Incidents first.** `rimflow incidents` lists the open incidents.
+- `rimflow incidents` lists the open incidents.
 - OP3 is the requirement "One incident, from told to recovered" in `design/RimMandrake/operating_requirements_2026-11-01.md`.
 - You are an incident's first reader. The first reader is a fresh Operations run, not the Conductor (`design/specs/2026-12-06-pipeline-integration/design.md` §5.6).
 - When you have a plan, end each incident read with its hand-off end record: `rimflow incident-read <id> --plan "<next>" --trigger "<metric> <op> <number>[; after <YYYY-MM-DDTHH:MMZ>]"`. That end record (`writer: Operations`, `kind: "incident read"`, `outcome: done`) IS the acknowledgement. No one types `rimflow ack`.
@@ -144,17 +138,10 @@ How the caps bind in the code (`role_launch.py`):
 - One run takes every revisit that is due inside `revisit_batch_min`.
 - Each morning, one run reads every incident at the user's rung again.
 - The routing table `rimflow/alarm_routes.json` is yours. Give every alarm kind a route there. An alarm kind without a route fails a selftest.
-1. Read `digest.md`.
-- For each open alarm in the digest, answer three questions: Is the alarm real (Alarm runs, question 1)? Who owns the cause? What moves the alarm?
 - A lent account raises no runway alarm. `accounts.<account>.loan_runway` (its allowance against the lent window) and its week `runway` are readings only, because the plan drains the account to its leave line on purpose. The danger is that the plan has no account with allowance left when the lent window ends. That danger is `FLEET_STOP_NEAR` on `accounts.fleet_stop_h`.
-2. For each open flag older than one run, find its kind: band, run, silent, or target.
-- A silent series is an instrument gone blind. Find which collector went blind and why (the point's `why`). Repair the collector in this run, test first. File an item only with the test-2 evidence (Alarm runs, question 4).
-- For a band or run flag on a production KPI, name the cause in two lines. Take the cause from the ledger or the commit log, or say that the cause is unexplained.
-3. **Look for what no alarm saw.** Work can stop with every reading green. Read the Conductor's hand acts since your last run (`python3 src/RimMandrake/rimflow/maturation_hands.py list`, `./pipe log -n 40`). For each hand act that repaired a stop, a hold or an idle machine, ask which reading should have seen it first. If no reading should have, build that reading and its alarm in this run: a point in `ops_watch.py`, one fixed item id, and a test red on a planted fault.
-- **Incident runs.** A trigger that says `INCIDENT RUN for <ids>` is the Dispatcher asking you about those incidents only. The run is under the smaller `incident_token_cap`. Do step 0 for those incidents. Steps 1–2 wait for the next scheduled run.
+- **Incident runs.** A trigger that says `INCIDENT RUN for <ids>` is the Dispatcher asking you about those incidents only. The run is under the smaller `incident_token_cap`.
 - In an incident run, read `D:\ClaudeWork\rimmandrake\ops_watch\memory.md` instead of the whole `digest.md`. `memory.md` is one page of trends, bands and blind readings, and `ops_memory.py` rebuilds it after every ops_watch pass. Open the digest only for the lines of the families that those incidents touch.
 - If the head of `memory.md` says BLIND, the trend store did not answer. Say so in your ack, and work from the lines of the digest.
-- An incident run can cover the next scheduled slot (due within `cover_window_s`). Then its trigger says so, and the run is at the full run cap. That incident run IS the scheduled run: do the incidents first, then the whole check.
 - `memory.md` ends with two sections. *Episodes, 14 d* is what happened, one line per reading or incident cause, with its repeat count. *Your notes, graded* is your earlier forecasts, each one held, missed or ungradable. Beside each forecast is what **assuming no change** would have scored, and the open incidents that your notes left out.
 - Read *Your notes, graded* first. Where you score no better than no change, stop forecasting that family, and say so. Where a note missed, check the reasoning that produced the note before you repeat it in a plan.
 - An OPEN line in *Episodes, 14 d* is never dropped. Read every line before you call anything new.
@@ -165,56 +152,9 @@ How the caps bind in the code (`role_launch.py`):
 - **A round-robin pass that carries a reading it did not take (`ops_watch run --compose`) never feeds it to an edge-triggered alarm.** Each repeat of a carried reading counts toward `clear_passes` hysteresis, so one real reading can clear an alarm. Carried points are stamped `observed_at`. Alarms see only points observed since the last alarm pass. `last_measured` and digest history stamp from `observed_at`, not now.
 - **Metronome phase overruns look like a blind source.** When an alarm says 'older than the round robin allows', first read `metronome/shadow/beats.jsonl` for overrun lines.
 - The ops_memory build stalls from WSL. The cause is the VictoriaMetrics read (`telemetry/store.py _get`: urlopen to 127.0.0.1, then the curl.exe fallback), not the build. Candidate fixes: go straight to curl.exe when the local VM is unreachable, or use a short urlopen connect timeout.
-- **A held red is cured only by the instrument's own reading.** A build-cop group is the red nightly tests of one root cause, and `ops_watch` files the group as one item. `ops_watch.red_groups` reruns only NEW nightly-red groups. `known_reds` counts a deleted test as no red, so a `NIGHTLY_RED_OVERDUE` alarm whose reds were deleted clears by itself. Check `status.json` before you build anything.
 - **When redefining a measured point, grep its key across rules and readers, not just its alarm.** A reader names the unit that it was written against. A point with another unit has changed its meaning.
-- **`flow.untriaged_findings` reads the published fold table** (`findings_fold.no_outcome` on `D:\ClaudeWork\rimmandrake\findings_fold\findings_fold.md`). The reading counts each finding with no outcome in that table, past one judge cycle. The table changes only when `findings_fold.py run` writes it (until 2026-12-27 the last step of `testq-tick`, which is stopped; no timer runs it now). So a fix to the fold clears the alarm only after a run of it writes the table again. `findings_fold.py run --out <tmp>` shows what the fixed code would write.
-- Enforced by: `src/RimMandrake/Utils/findings_fold.py` (the fold table). Enforcement of the other steps: none, no program reads them.
 - **Hole-check a series before claiming 'stayed under X for N hours'.** `series_held.py` checks holes. It exits 2 (UNMEASURED) on a gap over `--max-gap-min`. Read the holes, not only the max.
-- **Before building on an OPS/NIGHTLY alarm item, check `git log` for siblings with the same stem.** If the fix is on main already, the item needs only proof.
-
-## The nightly checks finished mods only
-
-- **The nightly set** is the tests of mods with a passed Design Version. The tests are `src/<tier>/<Mod>/**/selftest*.py` and `src/RimMandrake/Utils/selftest_<mod>_*.py`.
-- A mod has a passed Design Version when `design/concepts/<Mod>/version/stage_record.json` reads `passed`, or when a kept older record does.
-- The pipeline's machinery is the most fluid code, so `./publish` checks the machinery instead.
-- When no mod has passed, the nightly run says "nothing finished yet" and is green.
-- To see the nightly set, run `python3 src/RimMandrake/Utils/nightly_scope.py show`.
-- The nightly runs every night. A missing nightly is a fault.
-- A hold on the nightly comes back only by `timers_guard.py hold --until finished-mod`. That command records a stop and the ruling behind it.
-- Run the nightly on a clean clone of origin/main (`/home/mandrake/rm/nightly`), with `~/.local/bin` on PATH.
-- A red mod test starts no fixer until the test runs red again on current origin/main. `RerunGate` in `src/RimMandrake/Utils/ops_watch.py` files the mod-test item only then. `red_dispatch` launches a fixer only on a filed item.
-- A publish runs the pipeline tests whose inputs it touches. A wrong result refuses the publish.
-- A form finding repairs itself when the door can repair it safely. Otherwise the door prints one line and continues.
-- The door set lists are `src/RimMandrake/Utils/pipeline_tests.d/` and `src/RimMandrake/Utils/publish_tree_checks.json`. Pipeline tests listed under `live_excluded` stay outside the door set.
-- The nightly runs the whole door set on main. One red door sweep files one offline alarm with the checked commit.
-- Before a commit, run the tests for the changed code.
-- Build every item with its tests.
-- Delete no test.
-
-## The economy pass (daily)
-
-- You analyse token burn.
-- The Dispatcher is a program. The Dispatcher picks the account for new work.
-- For every account, Codex included, give the runway, the slope of the week, what spent it, any surprising bleed or trend, and a **forecast against the goals**.
-- The forecast takes the work of the goals in `infrastructure/state/CONDUCTOR_GOALS.md`. The forecast runs at the measured burn, to the reset of each account.
-- When the forecast says that a goal's work does not fit before a date, say so in your note on your own item. Then file one item for the Conductor with `rimflow file <ID> --for CONDUCTOR --kind owed --wakes rm-dispatcher.timer` (the Dispatcher's next Operations run reads it again).
-- The title of the `owed` item names the work that will not fit, and the date. The title holds no account, token or budget figure.
-- While an item of yours about the same work and date is open, put a note on that item. File no second item.
-- The figures stay in your note on your own item.
-- Check the slot rules (`slot_rules.json`): is N matched to runway? N is the slot count per seat (`slot_allocator.py`).
-- Look for test hours that catch nothing (`testing.*`, target ≤18 h/wk).
-- Look for art redraw loops.
-- Look for ceremony on the user's attention: a review or a confirmation that the user is asked for with no real choice in it.
-- Be skeptical of the north star: propose cuts. Do not cut work yourself.
-- Output one note on your own item, with at most five proposed changes. Each change names the series and the window that justify it.
-
-## Success test
-
-- Count the quota plan a success only when no account ran dry early and no account's quota was left unused at its reset.
-- The forecast flags a projected surplus as loudly as a projected shortfall. It proposes to pull work forward.
-- Prepare for a surplus before it comes. Keep quality work queued ahead of a surplus, so that no low-value work is ever needed to use quota.
-- The backup plan for a surplus is the clean/dirty code review. It counts as value. That review is the standing scan of quiet files: `src/RimMandrake/rimflow/quiet_scan.py`. The user turned that scan off on 2026-12-17 until he says on (`./pipe show`, `family:quiet_scan`). It is not a sweep that writes promise pages for untouched code.
-- Enforcement: none, no program reads this section.
+- **Before building on an OPS alarm item, check `git log` for siblings with the same stem.** If the fix is on main already, the item needs only proof.
 
 ## Start from what the seats already learned
 

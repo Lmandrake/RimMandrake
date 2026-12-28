@@ -577,13 +577,6 @@ static class RM_StallFormsObservation {
         self.assertEqual(got['growth_before'],.375);self.assertEqual(got['growth_after'],.375)
         self.assertEqual(got['final_growth'],.42);self.assertEqual(got['initial_growth'],.37);Protocol.cases+=4
 
-    def test_capture_and_look_commands_retained(self):
-        for kind in P.CHECK.ARMS:
-            commands=P.judge_commands(kind,'deadbeef','ArchSmall')
-            self.assertEqual(len(commands),5)
-            self.assertTrue(all('--scene '+P.CHECK.SCENES[kind] in c and '--sha deadbeef' in c and '--game ArchSmall' in c for c in commands))
-            self.assertEqual([c.split('--state ')[1].split()[0] for c in commands[:-1]],list(P.STATES));Protocol.cases+=5
-
     def test_material_lineage_reads_actual_harvest_and_products(self):
         source=dict(worker='worker',blankets=['blanket1','blanket2'],fuzz=['fuzz1'],trees=['tree1','tree2'],
             economy=dict(schema=1,source='production'),policy=dict(default_days=120,min_days=120,max_days=600),

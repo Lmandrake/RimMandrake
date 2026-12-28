@@ -764,13 +764,11 @@ def t_a_repeated_sleep_marks_the_end_wrong(self):
 
 
 def t_hand_starts_are_recorded(self):
-    os.makedirs(os.path.join(self.d, "dispatcher"))
-    rows = [{"launch_source": "detached_helper", "kind": "direct", "unit": "u%d" % i, "job": "RIMMANDRAKE_X", "machine": "Archmagi",
-             "started_at": at} for i, at in enumerate((None, iso(NOW - 60)[:19] + "Z", iso(NOW + 9e6)[:19] + "Z"))]
-    with open(os.path.join(self.d, "dispatcher", "route_journal.jsonl"), "w") as fh:
-        fh.write("".join(json.dumps(r) + "\n" for r in rows + [dict(rows[1], kind="build", unit="u9")]))
-    keep, W.DATA, W.ROOT = (W.DATA, W.ROOT), self.d, self.d
-    self.addCleanup(lambda: (setattr(W, "DATA", keep[0]), setattr(W, "ROOT", keep[1])))
+    import detached_helper as DH
+    recs = [{"unit": "u%d" % i, "item": "RIMMANDRAKE_X", "at": at} for i, at in enumerate((None, NOW - 60, NOW + 9e6))]
+    keep, W.DATA, W.ROOT, DH.all_records = (W.DATA, W.ROOT, DH.all_records), self.d, self.d, lambda *a, **k: recs + [
+        dict(recs[1], by_program="job_watch", unit="u9")]
+    self.addCleanup(lambda: (setattr(W, "DATA", keep[0]), setattr(W, "ROOT", keep[1]), setattr(DH, "all_records", keep[2])))
     got = W.real_fx(lambda a, *r, **k: subprocess.CompletedProcess(a, 1, "", ""), act=False)["hands"](NOW)
     self.assertEqual([(h["unit"], h["router"]) for h in got], [("u1", "no")])
     row = {"job": "RIMMANDRAKE_X", "kind": "hand_launch", "machine": "Archmagi", "unit": "u", "started_at": iso(NOW)[:19] + "Z"}

@@ -50,7 +50,6 @@ def root(**kw):
     put("ops_watch/status.json", kw.get("status", {"at": ago(1), "points": {
         "disk.whea_severe_24h": pt(kw.get("whea", 0)), "disk.root_free_gb": pt(kw.get("gb", 450)),
         "disk.c_free_gb": pt(kw.get("gb", 450)), "disk.d_free_gb": pt(kw.get("gb", 450))}}))
-    put("testq/fault_state.json", {"at": ago(kw.get("age", 5)), "phase": kw.get("phase", "CLEAN")})
     put("switching_plan/state.json", kw.get("state", {"last_poll": ago(5)}))
     os.makedirs(os.path.join(r, "switching_plan", "markers"))
     for n, m in kw.get("markers", {"use_a_to_b_20261125": {"phase": "done", "at": ago(9000)}}).items():
@@ -81,7 +80,6 @@ def t_each_trigger_fires_on_its_line():
     for n in T.TRIGGERS:
         check(v(n, root()) == T.CLEAR, "%s is CLEAR on a quiet estate: %r" % (n, T.read(n, root(), NOW)))
     check(v("whea_severe", root(whea=1)) == T.FIRES, "one fatal WHEA event fires")
-    check(v("steve_stuck", root(phase="STUCK")) == T.FIRES, "phase STUCK fires")
     for n in ("disk_root", "disk_c", "disk_d"):
         check(v(n, root(gb=49.9)) == T.FIRES and v(n, root(gb=50)) == T.CLEAR, "%s fires under 50 GB only" % n)
     f = {"use_a_to_b_20261125": {"phase": "failed", "at": ago(30)}}
@@ -108,12 +106,10 @@ def t_could_not_look_is_never_clear():
         check(v(n, root(status={"points": {}})) == T.COULD_NOT_LOOK, "%s missing could not look" % n)
         check(v(n, root(status=[])) == T.COULD_NOT_LOOK, "%s wrong shape could not look" % n)
         check(v(n, os.path.join(TMP, "nowhere")) == T.COULD_NOT_LOOK, "%s no file could not look" % n)
-    check(v("steve_stuck", root(phase="PASSIVE")) == T.COULD_NOT_LOOK, "a passive monitor cannot see STUCK")
-    check(v("steve_stuck", root(phase="STUCK", age=46)) == T.COULD_NOT_LOOK, "a stale phase could not look")
     check(v("fleet_stop", root(state='{"torn')) == T.COULD_NOT_LOOK, "a torn plan state could not look")
     check(v("switch_failed", root(markers={"m": '{"torn'})) == T.COULD_NOT_LOOK, "a torn marker could not look")
     check(v("switch_failed", root(markers={"m": {"phase": "failed", "at": None}})) == T.COULD_NOT_LOOK, "a failed marker with no time")
-    for n in ("steve_stuck", "switch_failed", "fleet_stop"):
+    for n in ("switch_failed", "fleet_stop"):
         check(v(n, os.path.join(TMP, "nowhere")) == T.COULD_NOT_LOOK, "%s no file could not look" % n)
 
 
@@ -165,7 +161,7 @@ def t_a_fired_page_passes_the_pager():
     """The real pager.send takes every trigger's class, cause, reading and why (dry run, an Operations caller)."""
     u = "rm-role-operations-1795138643"
     env, cg = {"AGENT_SEAT": "BENCH", "RM_ROLE_UNIT": u}, "0::/%s.service\n" % u
-    r = root(whea=2, gb=1, phase="STUCK", markers={"use_a_to_b_20261125": {"phase": "failed", "at": ago(3)}},
+    r = root(whea=2, gb=1, markers={"use_a_to_b_20261125": {"phase": "failed", "at": ago(3)}},
              state={"stopped": {"account": "a", "at": ago(3)}})
     switch(*T.TRIGGERS)
     seen = []

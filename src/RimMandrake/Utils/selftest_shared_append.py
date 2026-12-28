@@ -270,14 +270,14 @@ def t_every_writer_of_the_conductor_log_goes_this_way(self):
     own = re.compile(r"\.refuse_if_test\(([\w.]+)\)(?:(?!\ndef ).)*?open\(\1, [\"']a|open\((?:conductor_log\(\)|[\w.]*REAL_LOG), [\"']a|cat >>[^\n]*REAL_LOG",
                      re.S)
     bare, seen = [], 0
-    for folder in ("rimflow", "Utils", os.path.join("Utils", "testq")):
+    for folder in ("rimflow", "Utils"):
         for name in sorted(os.listdir(os.path.join(top, folder))):
             if name.endswith(".py") and not name.startswith("selftest"):
                 with open(os.path.join(top, folder, name), encoding="utf-8") as f:
                     text = f.read()
                 seen += bool(re.search(r"(?:conductor_log_guard|CLG|conductor_guard\(\))\.append\(", text))
                 bare += [name] if own.search(text) else []
-    self.assertGreater(seen, 12, "the writers were found")
+    self.assertGreater(seen, 6, "the writers were found")
     self.assertEqual(bare, [])
 
 

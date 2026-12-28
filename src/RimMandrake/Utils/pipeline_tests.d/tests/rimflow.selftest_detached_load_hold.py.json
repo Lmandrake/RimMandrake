@@ -5,9 +5,7 @@
     "design/specs/2026-11-29-hand-launch-load-hold/boundary.md",
     "src/RimMandrake/rimflow/machine_line.py",
     "src/RimMandrake/rimflow/detached_helper.py",
-    "src/RimMandrake/rimflow/run_host.py",
-    "src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json",
-    "src/RimMandrake/rimflow/maturation_autonomy.py"
+    "src/RimMandrake/rimflow/run_host.py"
   ],
   "_why": "RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP: a hand launch holds at or over its machine's load line, with --despite-load as its path to pass"
 }

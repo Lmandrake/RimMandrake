@@ -68,7 +68,6 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Give an old ticket any class only after you read it against the code of now (`standing_rulings.md` §Old work is filtered before any process takes it).
 - Close ALREADY FIXED tickets with the fixing commit.
 - Drop a stale, wrong or NOT WORTH THE TOUCH ticket with a reason. Drop a stale ticket only with proof that its target is gone or its check holds. A probe that proves nothing leaves the ticket open.
-- For Workshop work, follow the intake steps in `src/RimMandrake/rimflow/roles/list_shape.md`.
 - Before the fix, use `rimflow shape` to record the checks or routes of each retained ticket that has no check or split, or whose filing shows `TEST SCOPE:`. Work any independent parts in this run.
 - Group REAL tickets that have one cause or the same files.
 - Put investigations first, so that what one teaches is used by the next.
@@ -261,8 +260,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - **Hard limits at the bridge.** Never force a bridge. The user's OWNER hold stays refused.
 - Never restore the user's mod list. Parse `ModsConfig.xml`; never grep it.
 - Only canonical world saves are protected. A review save stays until its look is done.
-- On Guardian, drive by `ssh "$STEVE_WSL"`. Treat `~/rm/runner` as read-only. Deploy only with `infrastructure/stevedesktop/remote_modcheck.sh --sync --no-run <Mod>`.
-- Treat a running testq job as holding its host's guard.
+- On Guardian, drive by `ssh "$STEVE_WSL"`. Treat `~/rm/runner` as read-only. Deploy from your run's own clone there with `src/RimMandrake/Utils/deploy_custom_mods.py --mod <Mod> --apply`.
 - No worldgen of any kind.
 
 Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the nightly) for the quiet reading: a breach in a row's run makes the row SITE whatever the run says; the section's older lines keep their own checks.

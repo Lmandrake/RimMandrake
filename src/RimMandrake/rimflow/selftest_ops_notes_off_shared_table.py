@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guard for OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE (review U N2), run against the REAL
-dispatcher_schedule.json and ops_watch_rules.json, not a fixture: the token-aware Operations role's launch, done and
-economy notes, and every dispatcher note bound for an item that a token-blind role reads (the Designer's), land on
+dispatcher_schedule.json and ops_watch_rules.json: the token-aware Operations role's launch, done and
+economy notes, and every dispatcher note bound for an item that a token-blind role reads, land on
 Operations' own item; only a closed-type blind note may reach the shared item.
 
 A fixture test cannot catch the schedule drifting (Operations' row pointed back at the shared item, its token_aware
@@ -36,8 +36,11 @@ def main():
     check(ops.get("ledger_item") == OPS_ITEM, "Operations' ledger_item is its own item: %r" % ops.get("ledger_item"))
     check(ops.get("token_aware") is True, "Operations is token_aware")
     check(sch.get("token_notes_item") == OPS_ITEM, "token_notes_item is Operations' item: %r" % sch.get("token_notes_item"))
+    # no shipped role is token-blind today: a planted one shows that its item is guarded
+    check(D.blind_items(sch) == set(), "every shipped role is token-aware: %r" % D.blind_items(sch))
+    sch = dict(sch, roles=list(sch["roles"]) + [{"name": "Reader", "ledger_item": SHARED}])
     blind = D.blind_items(sch)
-    check(SHARED in blind, "the Designer's item is read by a token-blind role (so it is guarded)")
+    check(SHARED in blind, "the item of a token-blind role is guarded")
     check(OPS_ITEM not in blind, "no token-blind role reads Operations' item")
     readers = sorted(n for n, r in roles.items() if r.get("ledger_item") == OPS_ITEM)
     check(readers == ["Operations"], "only Operations reads its item: %r" % readers)
@@ -78,19 +81,6 @@ def main():
     check(bool(bn) and D.route_note(sch, SHARED, "why with budget 1", blind_text=bn) == (SHARED, bn),
           "a closed-type blind note reaches the shared item: %r" % bn)
     check(bool(bn) and "1793241004" not in bn and not rx.search(bn), "the blind note carries no unit digits or token term")
-
-    # a forecast miss is an item the Conductor sees at its wake (RIMMANDRAKE_REVIVE_FIVE_PROMISED_THINGS_SILENTLY_NOT_
-    # HAPPENING): seven REPLAN REQUEST notes had no reader, and a `task` is one line in about 1,600
-    import re
-    import owed
-    import types
-    ops_md = " ".join(open(os.path.join(HERE, "roles", "operations.md"), encoding="utf-8").read().split())
-    i = ops_md.find("a goal's work does not fit before a date")
-    m = re.search(r"`rimflow file <ID> --for (\w+) --kind (\w+)(?: [^`]*)?`", ops_md[i:i + 600]) if i >= 0 else None
-    check(bool(m), "operations.md says how to file a forecast miss")
-    it = types.SimpleNamespace(kind=m.group(2) if m else None)
-    check(bool(m) and m.group(1) in ("CONDUCTOR", "BENCH") and owed.is_owed(it),
-          "a forecast miss is filed as an act the Conductor owes: the wake prints it (%s)" % (m.groups() if m else None,))
 
     print("%d failed" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0

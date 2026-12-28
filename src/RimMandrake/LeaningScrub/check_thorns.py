@@ -211,7 +211,7 @@ def offences(kind, arms):
 def sealed_look(kind, packet):
     path=str(ROOT/'src/RimMandrake/rimflow')
     if path not in sys.path:sys.path.insert(0,path)
-    import judge_beside as J
+    import sealed_looks as J
     bars=set(BARS[kind])
     for r in J.read_sealed_verdicts(str(ROOT),'LeaningScrub'):
         passed={p.get('clause') if isinstance(p,dict) else p for p in r.get('passed',[])}

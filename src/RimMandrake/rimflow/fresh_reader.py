@@ -24,93 +24,11 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils"), os.path.join
 
 import fresh_read_beside as beside
 
-PREFIX = "Fresh read of a fix: "
 CRS = os.path.join(REPO, "src", "RimMandrake", "Utils", "code_review_status.py")
-PAGE_RX = re.compile(r"(design/specs/[^\s:()]+/boundary\.md)")
-TESTS_RX = re.compile(r"((?:src|infrastructure|\.claude)/[^\s:(),]*selftest_[^\s:(),]+\.py)")
 
 
 def ticket_id(sha):
     return "RIMMANDRAKE_READ_FIX_%s_WITH_FRESH_EYES" % re.sub(r"[^0-9A-Fa-f]", "", str(sha))[:10].upper()
-
-
-def effect(sha, paths):
-    return "cmd:python3 src/RimMandrake/rimflow/fresh_reader.py holds %s %s" % (sha, " ".join(paths))
-
-
-def title(sha, paths, maker):
-    return "%s%s at %s (made by %s; the reader is never that run)" % (PREFIX, ", ".join(paths), sha, maker or "unknown")
-
-
-def reader_tickets():
-    """-> {id: [path]} of every reader ticket in this repo's ledger, in any state. Raises when the ledger cannot be read."""
-    import model
-    return {i: parse_title(x.title)[0] for i, x in model.replay(model.read()).items.items() if is_reader(x)}
-
-
-def is_reader(it):
-    return str((it or {}).get("title") if isinstance(it, dict) else getattr(it, "title", "") or "").startswith(PREFIX)
-
-
-def parse_title(t):
-    """-> (paths, sha, maker) from a reader ticket's title."""
-    m = re.match(re.escape(PREFIX) + r"(.+) at ([0-9a-f]{7,40}) \(made by (.+?)[;,] the reader is never that run\)",
-                 str(t or ""))    # the maker may hold a space: `file` names a window with no unit "a window"
-    if not m:
-        return [], None, None
-    return [p.strip() for p in m.group(1).split(",") if p.strip()], m.group(2), m.group(3)
-
-
-def pages(paths, runner=None):
-    """-> {path: (page or None, tests or None, state)} from code_review_status.page_states."""
-    try:
-        import code_review_status as CR
-        states = CR.page_states(paths) if runner is None else runner(paths)
-    except Exception:       # noqa: BLE001 - the brief then says the page could not be read, never "none"
-        states = [("UNREADABLE", p, "code_review_status could not be read") for p in paths]
-    out = {}
-    for state, rel, detail in states:
-        pg, ts = PAGE_RX.search(detail or ""), TESTS_RX.search(detail or "")
-        out[rel] = (pg.group(1) if pg else None, ts.group(1) if ts else None, state)
-    return out
-
-
-def brief_block(it, runner=None):
-    """-> the reader part of the lane's Work brief for a reader ticket."""
-    paths, sha, maker = parse_title(it.get("title") if isinstance(it, dict) else getattr(it, "title", ""))
-    pg = pages(paths, runner)
-    rows = []
-    for p in paths:
-        page, tests, state = pg.get(p, (None, None, "UNREADABLE"))
-        rows.append("   - %s; its page: %s; its tests: %s (%s)" % (p, page or "no page reads it (NO PAGE or could not "
-                                                                     "look)", tests or "none named", state))
-    import visit_fix_reads as VFR
-    extra = VFR.brief(it.get("effect") if isinstance(it, dict) else getattr(it, "effect", None))
-    return """
-You are the FRESH READER of a fix (CLAUDE.md §Code is clean when its promises are tested). You are not {maker}, the run
-that made the fix. Read only these, as they stand on origin/main:
-{rows}
-Do NOT read the diff of the fix (no `git show`, `git diff` or `git log -p` of {sha}) and do NOT read the findings, notes
-or tickets that led to it: judge each file against its page and its tests. Read each file once.
-- Nothing significant: `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path>` for each file.
-- A significant finding (measured, or a concrete case: this input, this wrong result): write a test and see it fail,
-  fix, see it pass, then `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "..."`. There is no
-  third read. A nit goes on the page's polish.md, never a ticket.
-- A test gap does not flag a file: when the code keeps the promise and only a test was missing (or could not go red),
-  write the test, see it FAIL on a planted fault and PASS on the real code, then `mark-clean` each file that you read.
-  Flag a file only when you changed it for a broken promise or for a page line or test that read wrong.
-- Selftest hygiene flags a file only when a concrete case shows its harm: the test writes live state (a ledger, the
-  control store, the dispatcher or dispatch state, a repo file) or reads red on correct code. A leaked temporary
-  folder, an isolation with no named effect, or a weak assert is polish or a test gap: repair it and `mark-clean`.
-- A rare input flags no file: an absent ledger, a malformed argument or a missing /proc root that no call site and no
-  documented command makes is polish. Flag only when you can name the call site, the command or the failure that
-  happened that makes the input; else keep the hardening and `mark-clean`.
-- A form-only repair of a boundary page or selftest wiring flags no file: a heading, promise section, `boundary_pages.d`
-  registration, stray `t_` prefix, retired-era word, `t_*` wrapper, `main()` wiring, `getattr` in `main()`,
-  `# budget: fixture` tag, or renamed-word pin is a fault of form, not instability. Repair the form fault and
-  `mark-clean`; flag Reason 3 only for a false page claim or a substantive test failure.
-Publish the changed review record shard under `infrastructure/state/code_review/` before closing the reader ticket.
-""".format(maker=maker or "unknown", sha=sha or "?", rows="\n".join(rows) or "   (the title names no file)") + extra
 
 
 @contextlib.contextmanager
@@ -139,11 +57,6 @@ def flag_kind(rel):
     if not rec:
         return None
     return "present" if rec.get("sha256") is not None and rec.get("sha256") == CRS.file_hash(rec["path"]) else "older"
-
-
-def flagged_on_bytes(rel):
-    """-> True when `rel` is FLAGGED now and the flag was made on its present bytes."""
-    return flag_kind(rel) == "present"
 
 
 def holds(sha, paths, runner=None, flagged=None):
@@ -186,60 +99,12 @@ def holds(sha, paths, runner=None, flagged=None):
     return worst
 
 
-def _sealed_look(sha, paths):
-    return sealed_look(REPO, sha, paths)
-
-
-def owed_paths(sha, paths, holds_fn=None, look_fn=None):
-    """-> the paths that still owe a fresh read: those whose `holds` is not 0 and that have no sealed verdict of a
-    judge_beside look. A file READ-CLEAN on its present bytes, FLAGGED (nobody reviews it again), or covered by a
-    sealed look verdict owes none, and a ticket for it is refused by the filing gate (its check holds)."""
-    chk_look = look_fn or _sealed_look
-    if chk_look(sha, paths):
-        return []
-    return [p for p in paths if not chk_look(sha, [p]) and (holds_fn or holds)(sha, [p]) != 0]
-
-
-def sealed_look(root, sha, paths, mod=None):
-    import judge_beside as JB
-
-    return JB.has_sealed_look(sha, paths, root=root, mod=mod)
-
-
-def covered_elsewhere(root, sha, path):
-    path = beside.clean_rel(path, root)
-    parts = path.split("/")
-    if len(parts) < 4 or parts[:2] not in beside.MOD_ROOTS or parts[2] in beside.NON_MOD_SRC or parts[2].startswith("_"):
-        return False
-    mod = parts[2]
-    if not Path(root, "design", "concepts", mod).is_dir():
-        return False
-    if sealed_look(root, sha, [path], mod=mod):
-        return True
-    if not beside.git(root, "log", "-1", "--format=%s", sha).startswith(("tweak:", "polish:")):
-        return False
-    # Tweak receipts already bind the reviewed paths to the landed bytes.
-    from tweak import Refused, reviewed_commit
-    try:
-        return reviewed_commit(root, mod, sha, path=path)
-    except Refused as error:
-        raise beside.CouldNotLook(str(error)) from error
-
-
 def _paths_to_read(root, store, sha, paths):
     normed = list(dict.fromkeys(beside.clean_rel(path, root) for path in paths))
     with _with_crs_root(root):
         return [path for path in normed if not beside.completed(store, sha, [path])
                 and not beside.blob_read_complete(root, store, sha, path)
-                and not flag_kind(path) and not covered_elsewhere(root, sha, path)]
-
-
-def read_owed(root, sha, paths):
-    """-> the paths of `paths` that still owe a fresh read of the published `sha`: the one decider that `read` acts on
-    (a completed read, a read of the same bytes, a FLAGGED file and a read elsewhere owe none). The fast add's seal check
-    asks this too, so a flagged file that `read` will never read again does not hold a fast add open."""
-    root = Path(root)
-    return _paths_to_read(root, beside.record_store(), beside.published_sha(root, sha), paths)
+                and not flag_kind(path)]
 
 
 def current_completed(root, path):
@@ -272,77 +137,11 @@ def holds_current(root, paths, legacy_sha=None):
         return holds(legacy_sha, legacy)
 
 
-def unread_fix_commands(root, store, session):
-    """On Stop, show the run's uncovered published fixes while it can still call its reader."""
-    from review_identity import MAKER_SESSION, parse_makers
-    from work_bundle import is_code
-
-    trailer = f"{MAKER_SESSION}: {session}"
-    rows = beside.git(root, "log", "--fixed-strings", "--grep=" + trailer,
-                     "--format=%H%x1f%(trailers:only,unfold)%x1e", "origin/main")
-    commits = []
-    all_code = set()
-    for row in rows.split("\x1e"):
-        if not row.strip():
-            continue
-        sha, stamps = row.strip().split("\x1f", 1)
-        if session not in parse_makers(stamps)["session"]:
-            continue
-        names = beside.git(root, "-c", "core.quotePath=false", "diff-tree", "--root", "--no-commit-id",
-                          "--name-only", "-r", "-z", "--diff-filter=ACMRT", sha).split("\0")
-        code_paths = [beside.clean_rel(path, root) for path in names if path and is_code(path)]
-        if code_paths:
-            commits.append((sha, code_paths))
-            all_code.update(code_paths)
-    if not commits:
-        return []
-    for sha, _ in commits:
-        beside.index_read_blobs(root, store, sha)
-    live_entries = beside.git(root, "-c", "core.quotePath=false", "--literal-pathspecs", "ls-tree", "-rz",
-                              "--name-only", "origin/main", "--", *sorted(all_code))
-    live_on_main = {p for p in live_entries.split("\0") if p}
-    seen = set()
-    commands = []
-    for sha, code_paths in commits:
-        candidates = []
-        for path in code_paths:
-            if path in seen or path not in live_on_main:
-                continue
-            seen.add(path)
-            candidates.append(path)
-        paths = _paths_to_read(root, store, sha, candidates)
-        still_owed = []
-        for path in paths:
-            later_shas = beside.git(root, "log", "--format=%H", sha + "..origin/main", "--", ":(literal)" + path).splitlines()
-            if any(beside.completed(store, later.strip(), [path]) or covered_elsewhere(root, later.strip(), path)
-                   for later in later_shas if later.strip()):
-                continue
-            still_owed.append(path)
-        if still_owed:
-            commands.append(shlex.join(["python3", "src/RimMandrake/rimflow/fresh_reader.py", "read", "--fix", sha, *still_owed]))
-    return list(reversed(commands))
-
-
-def stop_check(stdin):
-    if os.environ.get("RM_INLINE_READER_REPAIR"):
-        return 0
-    payload = json.loads(stdin or "{}")
-    session = payload.get("session_id") if isinstance(payload, dict) else None
-    if not session:
-        return 0
-    commands = unread_fix_commands(Path(REPO), beside.record_store(), session)
-    if commands:
-        reason = "Your published fixes still owe a sealed fresh read. Run these commands beside this run:\n"
-        print(json.dumps({"decision": "block", "reason": reason + "\n".join(commands)}))
-    return 0
-
-
 def completed_paths(root, sha, paths):
     full = beside.published_sha(root, sha)
     store = beside.record_store()
     normed = [beside.clean_rel(path, root) for path in paths]
-    return all(beside.completed(store, full, [path]) or beside.blob_read_complete(root, store, full, path)
-               or covered_elsewhere(root, full, path) for path in normed)
+    return all(beside.completed(store, full, [path]) or beside.blob_read_complete(root, store, full, path) for path in normed)
 
 
 NO_READER = "none of the three readers could look -- "
@@ -382,16 +181,11 @@ def _plan_answer(account):
         return AP.COULD_NOT_LOOK, "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)
 
 
-def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=None, router_fx=None, provider="codex"):
-    """Ask the work router for a blind fresh-reader route of `provider` ("codex", "gemini" or "claude") when `router.binds` is on
-    (Step 3).
-
-    With `router.binds` off, returns the unbound reader route of that provider without calling the router.
-    With `router.binds` on, excludes all maker sessions (commit trailers + current env + explicit), checks holds/stops,
-    and raises `beside.CouldNotLook` if no route is open. `order`: the ordered fix `check_stops` resolved (a launched
-    run's own order, which `hand` never carries); the router passes a mod's pipe off by it, never his hold.
-    """
-    import work_router as WR
+def route_fresh_read(root, sha, paths, *, maker_sessions=None, router_fx=None, provider="codex"):
+    """-> the blind reader of `provider` ("codex", "gemini" or "claude") for this read, on this machine, with every maker
+    session named (commit trailers + current env + explicit). Raises `beside.CouldNotLook` when the account plan closes
+    that provider: at or under its account's leave line the read goes to the next provider (17 fresh reads ran on Codex
+    on 2026-12-13 while `./acct can-use codex` read NO). A plan that cannot be read is no verdict: the route stays open."""
     from review_identity import SESSION_ENVS, parse_makers
 
     if provider not in PROVIDERS:
@@ -417,73 +211,19 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
         except Exception:  # noqa: BLE001 - unreadable stamps still keep env/explicit makers
             pass
 
-    if "router_binds" in rfx:
-        on = bool(rfx["router_binds"]() if callable(rfx["router_binds"]) else rfx["router_binds"])
-        why = "on" if on else "router.binds is off"
-    else:
-        on, why = WR.router_binds_on({k: rfx[k] for k in ("on_stevedesktop",) if k in rfx} or None)
-    if not on:
-        # No router decides here, so the account plan's own answer does: an unbound Codex or Gemini route at or under
-        # its account's leave line is closed, and the read goes to the next provider. On SteveDesktop the router never
-        # binds (router_binds_on), and 17 fresh reads ran on Codex there on 2026-12-13, 1:08 to 5:08 AM PST, while
-        # `./acct can-use codex` read NO (1% left, line 25%). A plan that cannot be read is no verdict: the route stays
-        # open. A caller that injects `router_binds` and no `plan_answer` (a test) reads no live plan.
-        account = {"codex": "codex", "gemini": "agy"}.get(provider)
-        ask = rfx.get("plan_answer") or (None if "router_binds" in rfx else _plan_answer)
-        if account and ask:
-            import account_plan as AP
-            rc, line = ask(account)
-            if rc == AP.NO:
-                raise beside.CouldNotLook("%s is closed by the account plan with the router off (%s): %s" % (
-                    provider.capitalize(), why, line))
-        return {
-            "bound": False, "provider": provider.capitalize(), "model": model, "effort": None,
-            "machine": None, "account": {"codex": "codex", "gemini": "agy"}.get(provider), "session": None, "blind": True,
-            "excluded_sessions": makers, "why": why,
-        }
-
-    normed = [beside.clean_rel(path, root) for path in paths]
-    mods = sorted({mod for path in normed if (mod := beside._mod_of_rel(path))})
-    req = {
-        "item": ticket_id(sha),
-        "kind": "fresh_reader",
-        "provider_order": provider,
-        "model": model,
-        "keep_model": True,
-        "blind_judge": True,
-        "fresh_reader": True,
-        "read_only": True,
-        "needs": "offline",
-        "mod": mods[0] if mods else None,
-        "mods": mods,
-        "maker_session": makers,
-        "ordered_fix": order or hand,
-    }
-    if "router_route" in rfx:
-        route = rfx["router_route"](req)
-    else:
-        route = WR.route_start(
-            req, snapshot=rfx.get("router_snapshot"), binds=True,
-            holds=rfx.get("holds"), stops=rfx.get("stops"), game_lock=rfx.get("game_lock"),
-        )
-    if not isinstance(route, dict) or not route.get("provider"):
-        reason = (route or {}).get("why") if isinstance(route, dict) else "router returned no reader route"
-        raise beside.CouldNotLook(str(reason or "no open route for fresh reader"))
-    if route.get("session") and route["session"] in makers:
-        raise beside.CouldNotLook("blind boundary: router returned maker session %s for fresh reader" % route["session"])
-    if str(route.get("provider")).lower() != provider or route.get("model") != model:
-        raise beside.CouldNotLook("the prepared %s reader requires %s %s; router returned %s %s" % (
-            provider.capitalize(), provider.capitalize(), model, route.get("provider"), route.get("model")))
-    route.setdefault("excluded_sessions", list(makers))
-    route["blind"] = True
-    return route
+    account = {"codex": "codex", "gemini": "agy"}.get(provider)
+    if account:
+        import account_plan as AP
+        rc, line = (rfx.get("plan_answer") or _plan_answer)(account)
+        if rc == AP.NO:
+            raise beside.CouldNotLook("%s is closed by the account plan: %s" % (provider.capitalize(), line))
+    return {"bound": False, "provider": provider.capitalize(), "model": model, "effort": None,
+            "account": account, "session": None, "blind": True, "excluded_sessions": makers, "why": "the account plan is open"}
 
 
 def reader_call(provider, packet, route, store, name):
-    """Run the reader of `provider` on the packet through fresh_read_beside. -> (session, verdict). The Gemini and the
-    Claude reader run on the machine the router named."""
-    extra = {"machine": route.get("machine")} if provider in ("gemini", "claude") else {}
-    return beside.read_sealed(store, packet, provider=provider, name=name, model=route.get("model"), **extra)
+    """Run the reader of `provider` on the packet through fresh_read_beside. -> (session, verdict)."""
+    return beside.read_sealed(store, packet, provider=provider, name=name, model=route.get("model"))
 
 
 def repair_for(root, store, records, hand=None):
@@ -515,7 +255,7 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
         """-> the route, or False after its cause went to `reasons` (a closed route is no empty answer: it has a cause)."""
         cause, route = None, None
         try:
-            route = route_fresh_read(root, full, owed, hand=hand, order=order, router_fx=router_fx, provider=provider)
+            route = route_fresh_read(root, full, owed, router_fx=router_fx, provider=provider)
         except beside.CouldNotLook as error:
             cause = error
         if cause is not None:
@@ -545,10 +285,6 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
                 reasons.append("%s: %s" % (provider.capitalize(), error))
                 continue
             who = {"provider": provider.capitalize(), "model": route.get("model")}
-            if provider == "gemini":        # its conversation lives where it ran: the repair resumes it there
-                import fresh_read_gemini as G
-                if G.carried_host(route.get("machine")):
-                    who["machine"] = route["machine"]
             return session, verdict, who
         raise no_reader(reasons)
 
@@ -561,8 +297,8 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
 
 
 # The pause between two tries of `read --wait`. It ends no work: the read goes on until a reader looks.
-# The danger of a shorter pause: each try asks the router and the machines' load, about 5 s of work.
-WAIT_S = 60  # budget: danger=tries back to back load the router and the machines' load readings; evidence=one try of 2026-12-12 11:46 PM PST took about 5 s; longest=5s (one measured run)
+# The danger of a shorter pause: each try asks the account plan, about 5 s of work.
+WAIT_S = 60  # budget: danger=tries back to back load the account plan; evidence=one try of 2026-12-12 11:46 PM PST took about 5 s; longest=5s (one measured run)
 
 
 def main(argv=None):
@@ -582,14 +318,11 @@ def main(argv=None):
     h = sub.add_parser("holds")
     h.add_argument("sha")
     h.add_argument("paths", nargs="+")
-    sub.add_parser("stop-check", help="read the Stop hook's session id from stdin")
     a = ap.parse_args(argv)
     if a.cmd == "holds":
         return holds_current(REPO, a.paths, legacy_sha=a.sha)
 
     try:
-        if a.cmd == "stop-check":
-            return stop_check(sys.stdin.read())
         while True:
             try:
                 return read_published(REPO, a.fix, a.paths, hand=a.ordered)

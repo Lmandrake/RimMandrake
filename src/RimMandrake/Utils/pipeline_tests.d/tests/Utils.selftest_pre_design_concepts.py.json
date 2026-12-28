@@ -3,7 +3,6 @@
   "seconds": 10,
   "inputs": [
     "src/RimMandrake/Utils/pre_design_concepts.py",
-    "src/RimMandrake/Utils/maturation_now.py",
     "design/pre_design_concepts/*.md",
     "design/specs/2026-11-26-pre-design-concepts/boundary.md"
   ],

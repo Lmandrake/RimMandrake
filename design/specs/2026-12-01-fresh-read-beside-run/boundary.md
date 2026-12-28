@@ -87,14 +87,12 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   Found 2026-12-05: the read of the FlowWorks guard 8c74c497b50e that he ordered was refused "OFF by pipe". Item
   RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD.
 - **a-run-order-is-kept-when-no-switch-stands.** `check_stops` returns the reading run's order also when no off stands
-  to pass (`passed` empty, no act), so the router gets it, and the repair prompt then carries no `ORDERED FIX` line.
-  Found 2026-12-25: run 1798222959 was launched `--ordered-fix` on SouthDrawsFront, which no `pipe off` held; the
-  order was dropped and all three readers refused the read of d65b2dec3150 as `NOT ADVANCING`.
-- **a-published-fix-is-read-off-the-advancing-list-and-offs-still-refuse.** A fresh read needs a commit on origin/main,
-  so it starts no game work and changes no plan of a mod: the one-mod rule (`mod_pipeline.advancing`) does not stop it,
-  with or without an order, and the repair prompt says so. The router's spec names the role `fresh_reader` for it. His
-  owner hold, `pipe off <Mod>` (without an order) and `pipe off role:fresh_reader` still refuse, at `check_stops` or at
-  the router. Found 2026-12-25: three runs could not have their published fixes read because the mod waits.
+  to pass (`passed` empty, no act), and the repair prompt then carries no `ORDERED FIX` line.
+  Found 2026-12-25: run 1798222959 was launched `--ordered-fix` on SouthDrawsFront, which no `pipe off` held, and its
+  order was dropped.
+- **a-published-fix-is-read-and-offs-still-refuse.** A fresh read needs a commit on origin/main, so it starts no game
+  work. His owner hold, `pipe off <Mod>` (without an order) and `pipe off role:fresh_reader` still refuse it, at
+  `check_stops`.
 - **an-ordered-read-carries-its-order-into-the-repair-session.** When an order passed a stop before the reader's
   repair, the repair session's prompt carries that order on a line that starts `ORDERED FIX:`: who gave it, why, the
   stops it passed and the id of the `ordered_fix` act that recorded the pass. The line says that the stop does not apply
@@ -106,11 +104,6 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   `pipe why FlowWorks` and answered "BLOCKED: ... The repair session has no recorded ordered-fix exception". The Tweak's
   review repair has no such session: its readers have no repo or tools, and `tweak.py` applies their repair patch
   itself after its own control read passed the order. Item RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION.
-- **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published
-  fixes that still owe a read, including executable tests in design folders. A built DLL and its stamp
-  travel with the fix and the reader sees the source. A flag, a Tweak receipt or an existing sealed read clears the debt.
-  The Stop handler works while the producer is alive. The existing role briefs call the reader before finishing.
-  Bundle finish has no filing or launch step.
 - **every-codex-call-carries-a-name-in-words-for-the-fleet-page.** Each Codex call of the read sets
   `AUGUR_JOB_NAME` to what it reads: `Fresh read: <files> for fix <sha7>`, `Fresh reader: prepared session (brief
   only)`, `Fresh read repair: <files> for fix <sha7>`, or `Tweak review: <files>`. Augur's FLEET_NOW draws that name,
@@ -118,12 +111,12 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 - **a-failed-codex-call-names-its-cause.** A Codex call that fails or returns no reader result reads COULD NOT
   LOOK with the error messages of its JSON events (a usage limit, a refusal) beside its stderr, never an empty cause.
 
-- **the-read-goes-to-the-other-reader-with-no-wait.** The router is asked for Codex first. When its route is closed (spent,
+- **the-read-goes-to-the-other-reader-with-no-wait.** Codex is asked first. When its route is closed (spent,
   an owner hold, a pipe stop) or its call cannot look (a usage limit, a refusal, no result), the read goes to Gemini at
   once: no wait for the Codex reset. Gemini is asked only when Codex cannot read, and Claude only when Codex and Gemini both
   cannot (the order of asking is `fresh_reader.PROVIDERS`: Codex, Gemini, Claude). When none of the three can look the read
   is COULD NOT LOOK and names the three causes (`none of the three readers could look -- Codex: <why>; Gemini: <why>;
-  Claude: <why>`); nothing is sealed. With `router.binds` off, the unbound routes are Codex, then Gemini, then Claude. A
+  Claude: <why>`); nothing is sealed. A
   route of another provider than the one asked, or that names the maker's session, authorizes no read. Found 2026-12-09:
   Codex was spent from about 1:20 PM to 11:36 PM PST and two fixes waited. Item
   RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX; `src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py`
@@ -141,14 +134,6 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   files, the page and the tests, never the diff. A session id equal to the maker's is refused as for the other readers.
   Design choice (a question the page left open): Claude reads with no tools at all, as the Codex reader does, so the
   blindness rests on the call's contents and not on a one-file rule in a prompt as it does for agy.
-- **the-claude-reader-runs-on-the-machine-the-router-names.** The router is asked for provider `claude` with the Claude
-  reader's model kept (`keep_model`, a blind read-only fresh reader that needs only offline work). It may name SteveDesktop
-  or Archmagi; a machine over its load line, a hold of the owner, a pipe stop
-  and the account plan bind as for every route, and the account is the host's live plan account that the router names
-  (`route["account"]`): no account, key or login is named in code, and the call runs with the machine's own login.
-  When the routed machine is another machine than the caller's, the read is carried there by `judge_remote.run` (the empty
-  room and the packet on stdin go over ssh, the transcript comes back to this machine so the repair resumes it here). The
-  model is the role `fresh-reader-claude` of the control store (`./pipe model fresh-reader-claude`): Sonnet class by seed.
 - **the-claude-repair-resumes-the-claude-session.** A record sealed with `reader.provider` Claude is repaired by
   `fresh_read_claude.repair_with_claude`: it copies the sealed transcript into the caller's clone project folder
   (`detached_helper.carry_session`), resumes that session (`claude -p --resume`, which keeps the session id) with tools in
@@ -173,12 +158,6 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   the finding stays sealed. Only the contract lines of the reader's answer count (a full sha, `WITHDRAWN <path>:` lines):
   agy's reply holds the narration between its tool calls too. The model is `FRESH_READER_GEMINI_MODEL`, else the
   Gemini lane's default.
-- **the-gemini-reader-runs-on-the-machine-the-router-names.** agy is on Archmagi and, from 2026-12-23, on Guardian (the
-  user: "If Gemini isn't installed on Guardian, it should be made to be."). A bound route that names the other one of the
-  two sends the read there over ssh, though agy is here too, and the sealed record's `reader` then holds `machine`; the
-  repair resumes the conversation on that machine and the caller lands its patch. A route on this machine, on the Work
-  Desktop or with no machine (the router off: every read on Guardian) runs here. The room on Guardian is under
-  `/home/mandrake/rmbig/scratch`, on its fast disk, never in its `/tmp` (the hard disk).
 - **the-gemini-repair-resumes-in-the-read-room.** A resumed agy conversation runs its commands in the directory where
   it began (measured on Archmagi 2026-12-19). So the Gemini read's room is named by the sealed packet's digest
   (`room_path`: `/tmp/rm-gemini-room-<digest>` on the agy host, the same name under the fresh-read store with agy local),

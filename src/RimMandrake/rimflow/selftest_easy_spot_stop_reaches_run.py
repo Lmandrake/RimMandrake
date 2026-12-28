@@ -63,49 +63,6 @@ def tool_call(db, copy, unit):
         )
 
 
-def t_a_remote_stop_reaches_the_next_tool_call():
-    with stop_world() as (arch, steve, copy):
-        assert C.run_state(UNIT, arch) is None
-        assert detached.read_record(UNIT, create=False) is None
-        order = Namespace(target=UNIT, why=WHY, at_easy_spot=True, write_now=False, kill=False,
-                          deadline=None, owner_said=None, per_ruling=None, idem="pause-redraw", end=False)
-        code, lines = C.cmd_stop(order)
-        assert code == C.OK, lines
-        reply = tool_call(steve, copy, UNIT)
-        assert reply.returncode == 2, f"SteveDesktop hook saw no stop. Archmagi said {lines!r}"
-        for expected in (ITEM, WHY, "start no other", "write where you are", "then end your turn", "LEFT OPEN"):
-            assert expected in reply.stderr, reply.stderr
-        assert C.run_stop(UNIT, steve) is not None
-        assert not C._q("SELECT id FROM stops WHERE unit=?", (UNIT,), arch)
-        assert C.cmd_stop(order)[0] == C.OK
-        assert len(C._q("SELECT id FROM stops WHERE unit=?", (UNIT,), steve)) == 1
-
-
-def t_an_ended_run_reports_an_unseen_order():
-    with stop_world() as (arch, steve, _copy):
-        local = "rm-detached-bench-flowworks-probe"
-        run = start_run(arch, local)
-        C.stop(local, "at_easy_spot", WHY, p=arch)
-        assert f"stop order at_easy_spot on {local}: pending (seen not yet)" in C.show(p=arch)
-        C.ended(run, "success", p=arch)
-        late = C.order_runs([local], "at_easy_spot", "a report card raced the end", p=arch, kind="stop")
-        with C.txn(arch) as db:
-            # The old cross-host miss had no run ID and no hook receipt.
-            act = C._act(db, "stop", "unit:" + UNIT, None, {}, WHY)
-            db.execute("INSERT INTO stops (unit, mode, act, why, at, state) VALUES (?,?,?,?,?,'pending')",
-                       (UNIT, "at_easy_spot", act["id"], WHY, act["at"]))
-        assert f"stop order at_easy_spot on {UNIT}: delivery unconfirmed (no run receipt)" in C.show(p=arch)
-        C.ended(C.run_state(UNIT, steve)["id"], "success", p=steve)
-        assert not [x for x in C.show(p=arch) if x.startswith("stop order ")], C.show(p=arch)
-        lines = C.show(p=arch, all_stops=True)
-        for unit, count in ((local, 2), (UNIT, 1)):
-            status = [line for line in lines if line.startswith(f"stop order at_easy_spot on {unit}:")]
-            assert len(status) == count and all(ENDED in line for line in status), status
-        assert not C.stop_order_active(late["id"], local, p=arch)
-        for db, unit in ((arch, local), (steve, UNIT)):
-            assert C.hook(p=db, unit=unit) == (0, "")
-
-
 def t_a_state_reading_hides_an_order_on_an_ended_run():
     with stop_world() as (arch, _steve, _copy):
         ended = []
@@ -174,8 +131,7 @@ def t_a_reason_starting_with_dashes_reaches_the_host():
 
 
 def main():
-    for test in (t_a_remote_stop_reaches_the_next_tool_call, t_an_ended_run_reports_an_unseen_order,
-                 t_a_state_reading_hides_an_order_on_an_ended_run, t_no_count_line_when_no_order_is_kept,
+    for test in (t_a_state_reading_hides_an_order_on_an_ended_run, t_no_count_line_when_no_order_is_kept,
                  t_a_warn_order_on_a_run_ended_elsewhere_reads_as_ended,
                  t_a_relay_with_no_run_fails, t_a_reason_starting_with_dashes_reaches_the_host):
         test()

@@ -68,8 +68,8 @@ def guard_problems(tmp):
     """Run the door hook on planted reads in a fake checkout and fake home."""
     root = tmp / "checkout"
     home = tmp / "home"
-    live = root / "src/RimMandrake/rimflow" / "list_dispatch.json"
-    fixture = root / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / "list_dispatch.json"
+    live = root / "src/RimMandrake/rimflow" / "dispatcher_schedule.json"
+    fixture = root / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / "dispatcher_schedule.json"
     database = home / ".local/state/rimmandrake" / "control" / "control.db"
     for path in (live, fixture, database):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -78,7 +78,7 @@ def guard_problems(tmp):
     alias.symlink_to(live)
     for target, program, red, catches in (
         (live, "open(sys.argv[1]).read()", True, False),
-        (live, "open('src/RimMandrake/rimflow/list_dispatch.json').read()", True, False),
+        (live, "open('src/RimMandrake/rimflow/dispatcher_schedule.json').read()", True, False),
         (alias, "Path(sys.argv[1]).read_text()", True, False),
         (alias, "Path('settings-alias').read_text()", True, False),
         (database, "sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True)", True, False),
@@ -144,11 +144,11 @@ def late_binding_problems():
         "bad = []\n"
         "with patch.object(test_process, 'under_test', return_value=False):\n"
         "    import settings_source, conductor_log_guard\n"
-        "    live = settings_source.SOURCE / 'rimflow/list_dispatch.json'\n"
-        "    fixture = settings_source.PIPELINE_FIXTURE / 'rimflow/list_dispatch.json'\n"
+        "    live = settings_source.SOURCE / 'rimflow/dispatcher_schedule.json'\n"
+        "    fixture = settings_source.PIPELINE_FIXTURE / 'rimflow/dispatcher_schedule.json'\n"
         "    if Path(settings_source.settings_path(live)) != fixture: bad.append('settings_source_during_patch')\n"
         "if Path(settings_source.settings_path(live)) != fixture: bad.append('settings_source')\n"
-        "sandbox = Path('/tmp/selftest_settings_source_sandbox/list_dispatch.json')\n"
+        "sandbox = Path('/tmp/selftest_settings_source_sandbox/dispatcher_schedule.json')\n"
         "if Path(settings_source.settings_path(sandbox)) != sandbox: bad.append('settings_source_sandbox')\n"
         "with patch.object(test_process, 'is_test_process', return_value=False):\n"
         "    if Path(settings_source.settings_path(live)) != live: bad.append('settings_source_non_test')\n"
@@ -167,14 +167,13 @@ def late_binding_problems():
 
 
 def _unhooked_env(base_env=None):
-    """Drop outer door hooks, suite tracers, and hook paths so a child measures only the module this test loads."""
+    """Drop outer door hooks and hook paths so a child measures only the module this test loads."""
     env = dict(os.environ if base_env is None else base_env)
-    for key in ("RM_DOOR_READS", "RM_DOOR_READS_ROOT", "RM_TEST_LIVE_SETTINGS_REPORT", "RM_DOOR_CACHE_TRACE",
-                "RM_SELFTEST_TRACE", "RM_SELFTEST_ARM"):
+    for key in ("RM_DOOR_READS", "RM_DOOR_READS_ROOT", "RM_TEST_LIVE_SETTINGS_REPORT", "RM_DOOR_CACHE_TRACE"):
         env.pop(key, None)
     pp = [
         p for p in (env.get("PYTHONPATH") or "").split(os.pathsep)
-        if p and not door_reads._is_door_reads_hook(p) and os.path.basename(os.path.normpath(p)) != "suite_trace"
+        if p and not door_reads._is_door_reads_hook(p)
     ]
     if pp:
         env["PYTHONPATH"] = os.pathsep.join(pp)
@@ -242,10 +241,10 @@ def unmatched_open_cost_problems(tmp):
 
 def main():
     probes = (
-        ('open(HERE / "list_dispatch.json")', [(1, "list_dispatch.json")]),
+        ('open(HERE / "dispatcher_schedule.json")', [(1, "dispatcher_schedule.json")]),
         ('(HERE.parent / "rimflow" / "mod_owner_hold.json").read_text()', [(1, "mod_owner_hold.json")]),
         ('open(tmp / "mod_owner_hold.json")', []),
-        ('open(HERE / "fixtures" / "list_dispatch.json")', []),
+        ('open(HERE / "fixtures" / "dispatcher_schedule.json")', []),
         ('open(D.DEFAULT_SCHEDULE)', [(1, "DEFAULT_SCHEDULE")]),
         ('sqlite3.connect(C.DEFAULT_DB)', [(1, "DEFAULT_DB")]),
         ('sqlite3.connect(Path.home() / ".local/state/rimmandrake/control/control.db")',

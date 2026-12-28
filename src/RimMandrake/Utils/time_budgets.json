@@ -19,94 +19,6 @@
     574.0
    ]
   },
-  "infrastructure/stevedesktop/selftest_steve_worker.py::main.w::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    60.0,
-    120.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_companion.py::main.run::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_contract.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_contract_mutants.py::run::timeout": {
-   "in_test": true,
-   "values": [
-    180.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_outer_copy.py::main.g::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_outer_copy.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_reset_repair.py::main.run::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_stale_lock.py::main.start::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_stale_lock.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "infrastructure/stevedesktop/selftest_steve_worker_tier.py::main.run::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "infrastructure/stevedesktop/worker.py::cmd_stop::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.014,
-   "record": "30 calls sampled, 2026-11-24"
-  },
-  "infrastructure/stevedesktop/worker.py::git::timeout": {
-   "values": [
-    300.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "infrastructure/stevedesktop/worker.py::save_dirty::timeout": {
-   "values": [
-    300.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
   "src/RimMandrake/Utils/account_end_mutants.py::run::timeout": {
    "in_test": true,
    "values": [
@@ -329,20 +241,6 @@
    "longest_s": 42.5,
    "record": "user journal, 14 d (2 runs)"
   },
-  "src/RimMandrake/Utils/systemd/rm-guiding-prose.service::<unit>::TimeoutStartSec": {
-   "values": [
-    900.0
-   ],
-   "longest_s": 2.5,
-   "record": "user journal, 14 d (3 runs)"
-  },
-  "src/RimMandrake/Utils/systemd/rm-host-facts.service::<unit>::TimeoutStartSec": {
-   "values": [
-    600.0
-   ],
-   "longest_s": 4.1,
-   "record": "user journal, 14 d (11 runs)"
-  },
   "src/RimMandrake/Utils/systemd/rm-launch-permissions.service::<unit>::TimeoutStartSec": {
    "values": [
     600.0
@@ -364,13 +262,6 @@
    "longest_s": 0.4,
    "record": "user journal, 14 d (1344 runs)"
   },
-  "src/RimMandrake/Utils/systemd/rm-quiet-scan.service::<unit>::TimeoutStartSec": {
-   "values": [
-    2400.0
-   ],
-   "longest_s": 30.5,
-   "record": "user journal, 14 d (34 runs)"
-  },
   "src/RimMandrake/Utils/systemd/rm-run-alive.service::<unit>::TimeoutStartSec": {
    "values": [
     600.0
@@ -384,13 +275,6 @@
    ],
    "longest_s": 79.8,
    "record": "user journal, 14 d (162 runs)"
-  },
-  "src/RimMandrake/Utils/systemd/rm-selftests-nightly-catchup.service::<unit>::TimeoutStartSec": {
-   "values": [
-    180.0
-   ],
-   "longest_s": 0.5,
-   "record": "user journal, 14 d (217 runs)"
   },
   "src/RimMandrake/Utils/systemd/rm-telemetry-pull.service::<unit>::TimeoutStartSec": {
    "values": [
@@ -406,488 +290,16 @@
    "longest_s": 20.1,
    "record": "user journal, 14 d (2016 runs)"
   },
-  "src/RimMandrake/Utils/testq/brake_release.py::submit::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/companion_stage.py::decide::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/ingest.py::_publish.git::timeout": {
-   "values": [
-    300.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/ingest.py::_publish_locked.git::timeout": {
-   "values": [
-    300.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/ingest.py::rebase_left.git::timeout": {
-   "values": [
-    300.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/ingest.py::replay_onto_origin::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/ingest.py::unpublished.git::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/ingest.py::unpublished::timeout": {
-   "values": [
-    60.0,
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/lane_stop.py::unit_active::timeout": {
-   "values": [
-    20.0
-   ],
-   "longest_s": 0.014,
-   "record": "30 calls sampled, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/repeat_guard.py::git::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/selftest_fault_monitor_route.py::run_with::timeout": {
-   "in_test": true,
-   "values": [
-    5.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::fresh_lock_checks::timeout": {
-   "in_test": true,
-   "values": [
-    60.0,
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::leftover_checks.sh::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::leftover_checks::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::main.ingest::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    300.0,
-    300.0,
-    300.0,
-    300.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::peer_dirty_checks.sh::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::publish_prose_checks.sh::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::publish_sandbox.sh::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::review_r1_checks::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::template_checks::timeout": {
-   "in_test": true,
-   "values": [
-    60.0,
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_ingest.py::window_and_proofs_checks::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_lane_stop.py::mutants::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_stage6_checks.py::mutants::timeout": {
-   "in_test": true,
-   "values": [
-    600.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_stage6_checks.py::t_a_passed_guard_stands_on_the_one_relation::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::main.tq::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::t_bad_selection::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::t_driver_sizing::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::t_forward_submit::timeout": {
-   "in_test": true,
-   "values": [
-    120.0,
-    120.0,
-    120.0,
-    120.0,
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::t_sweep_split::cap_s": {
-   "in_test": true,
-   "values": [
-    3200.0,
-    7200.0,
-    7200.0,
-    7200.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::t_sweep_split::timeout": {
-   "in_test": true,
-   "values": [
-    240.0,
-    240.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::t_worker_schema_refresh.git::timeout": {
-   "in_test": true,
-   "values": [
-    30.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq.py::t_worker_schema_refresh.remote::timeout": {
-   "in_test": true,
-   "values": [
-    30.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_archmagi.py::Rig.call::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_archmagi.py::Rig.tq::timeout": {
-   "in_test": true,
-   "values": [
-    180.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_archmagi.py::t_gate::timeout": {
-   "in_test": true,
-   "values": [
-    30.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_archmagi.py::t_keep_modlist::timeout": {
-   "in_test": true,
-   "values": [
-    60.0,
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_archmagi.py::t_phases.ph::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_archmagi_switch.py::t_pure::useful_oldest_wait_s": {
-   "in_test": true,
-   "values": [
-    600.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_archmagi_switch.py::t_report::load_s": {
-   "in_test": true,
-   "values": [
-    900.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_blocks.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_blocks.py::run_checks::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_fault_monitor.py::ingest_checks.ingest::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_fault_monitor.py::ingest_checks::timeout": {
-   "in_test": true,
-   "values": [
-    120.0,
-    120.0,
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_invalid_guard.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_pipeline_admit.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_pipeline_admit.py::ns::timeout": {
-   "in_test": true,
-   "values": [
-    7200.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_steve2.py::Rig.py::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_steve2.py::Rig.tq::timeout": {
-   "in_test": true,
-   "values": [
-    240.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_steward.py::main.cli::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_steward.py::main.git::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_steward.py::main::LOCK_WAIT_S": {
-   "in_test": true,
-   "values": [
-    0.3,
-    30.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_steward.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    30.0,
-    30.0,
-    60.0,
-    120.0,
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/selftest_testq_tier.py::tq::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/Utils/testq/steward.py::restart_tick::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.014,
-   "record": "30 calls sampled, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/steward.py::tick_timer_state::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.014,
-   "record": "30 calls sampled, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/steward.py::wake_active::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.014,
-   "record": "30 calls sampled, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/testq.py::cmd_ask::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/testq.py::cmd_sweep::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/testq.py::fill_once::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/testq.py::follow_main::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/testq.py::forward_submit::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/Utils/testq/visit_feed.py::_send::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
   "src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py::run_test::timeout": {
    "in_test": true,
    "values": [
     300.0
    ]
   },
-  "src/RimMandrake/rimflow/acceptance/game_only_exit_guards_break_accept.py::run::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
-  "src/RimMandrake/rimflow/acceptance/list_effect_mutants.py::run_test::timeout": {
-   "in_test": true,
-   "values": [
-    900.0
-   ]
-  },
   "src/RimMandrake/rimflow/acceptance/list_shape_mutants.py::run::timeout": {
    "in_test": true,
    "values": [
     900.0
-   ]
-  },
-  "src/RimMandrake/rimflow/acceptance/list_stage_view_mutants.py::run::timeout": {
-   "in_test": true,
-   "values": [
-    900.0
-   ]
-  },
-  "src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py::one::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/rimflow/acceptance/step1_outcome_check_accept.py::<module>::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/rimflow/acceptance/tick_peak_accept.py::main::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
-   ]
-  },
-  "src/RimMandrake/rimflow/acceptance/wake_his_words_accept.py::run_child::timeout": {
-   "in_test": true,
-   "values": [
-    600.0
    ]
   },
   "src/RimMandrake/rimflow/build_match.py::source_sha::timeout": {
@@ -928,65 +340,6 @@
   "src/RimMandrake/rimflow/control_acts_export.py::run::timeout": {
    "values": [
     30.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/coverage_calibration.py::_stage_pyrelands::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/coverage_judge.py::<module>::READER_TIMEOUT_S": {
-   "longest_s": 13,
-   "record": "17 second readers, agent transcripts, 14 days to 2026-11-24",
-   "values": [
-    600.0
-   ]
-  },
-  "src/RimMandrake/rimflow/coverage_judge.py::<module>::TIMEOUT_S": {
-   "longest_s": 462,
-   "record": "2 COVERAGE JUDGE sessions, agent transcripts, 14 days to 2026-11-24",
-   "stays": "the file is the calibrated brief of the judge; the launcher passes --timeout 5400 (role_launch.JUDGE_TIMEOUT_S)",
-   "values": [
-    1500.0
-   ]
-  },
-  "src/RimMandrake/rimflow/designer_stage.py::_git::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/designer_stage.py::_git_rc::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/designer_stage.py::land_state::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/designer_stage.py::on_origin_main::timeout": {
-   "values": [
-    20.0,
-    20.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/designer_stage.py::state_paths::timeout": {
-   "values": [
-    120.0,
-    120.0
    ],
    "longest_s": 0.9,
    "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
@@ -1033,28 +386,6 @@
    "longest_s": 3.8,
    "record": "210 local git calls sampled at load 20 to 52, 2026-11-24"
   },
-  "src/RimMandrake/rimflow/judge_certificate.py::_git_dirty::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/judge_certificate.py::_patch_paths::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/judge_certificate.py::red_seen::timeout": {
-   "values": [
-    60.0,
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
   "src/RimMandrake/rimflow/ledger_landing.py::<module>::GIT_TIMEOUT_S": {
    "values": [
     60.0
@@ -1065,224 +396,6 @@
   "src/RimMandrake/rimflow/list_effect.py::_git::timeout": {
    "values": [
     60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::_commit_paths::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::_git_blob::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::_git_log::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 3.8,
-   "record": "30 path logs sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::_git_show::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::_named_in_repo::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::_not_own_repo::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::_record_time::timeout": {
-   "values": [
-    60.0,
-    60.0,
-    60.0
-   ],
-   "longest_s": 3.8,
-   "record": "30 path logs sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::_remote_tag::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::blind_brief_text::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::cycle_open_sha::timeout": {
-   "values": [
-    60.0,
-    60.0
-   ],
-   "longest_s": 3.8,
-   "record": "30 path logs sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::evaluate::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::pass_tag_taken::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation.py::run_diff::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_autonomy.py::_move_and_land::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_autonomy.py::autolock_and_land::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_autonomy.py::designer_unit::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.014,
-   "record": "30 calls sampled, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::_commit_time::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 3.8,
-   "record": "30 path logs sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::clone_head::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::land_spend::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::origin_views::timeout": {
-   "values": [
-    120.0,
-    120.0,
-    120.0
-   ],
-   "longest_s": 3.7,
-   "record": "15 fetches sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::pipeline_code::timeout": {
-   "values": [
-    30.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::rerun_landed::timeout": {
-   "values": [
-    60.0,
-    60.0,
-    60.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::stop_live::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.014,
-   "record": "30 calls sampled, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::views_differ::timeout": {
-   "values": [
-    120.0,
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/maturation_rescue.py::_git::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/modledger_backfill.py::_base::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 3.8,
-   "record": "30 path logs sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/modledger_backfill.py::_commit_info::timeout": {
-   "values": [
-    300.0
-   ],
-   "longest_s": 3.8,
-   "record": "30 path logs sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/modledger_sample.py::main::timeout": {
-   "values": [
-    60.0
-   ],
-   "longest_s": 3.8,
-   "record": "30 path logs sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/quiet_scan.py::<module>::GIT_TIMEOUT_S": {
-   "values": [
-    300.0
-   ],
-   "longest_s": 3.8,
-   "record": "210 local git calls sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/rerun_relation.py::Git._git::timeout": {
-   "values": [
-    120.0
    ],
    "longest_s": 0.9,
    "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
@@ -1321,21 +434,6 @@
    ],
    "longest_s": 0.014,
    "record": "30 calls sampled, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/run_void.py::landable::timeout": {
-   "values": [
-    120.0
-   ],
-   "longest_s": 0.9,
-   "record": "180 local git calls of 6 kinds sampled at load 20 to 52, 2026-11-24"
-  },
-  "src/RimMandrake/rimflow/run_void.py::swap_verdict::timeout": {
-   "values": [
-    60.0,
-    60.0
-   ],
-   "longest_s": 3.8,
-   "record": "30 path logs sampled at load 20 to 52, 2026-11-24"
   },
   "src/RimMandrake/rimflow/seat_restart.py::_git_lines::timeout": {
    "values": [
@@ -1629,12 +727,6 @@
     10.0
    ]
   },
-  "src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py::t_about_read_waits_out_enomem::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
   "src/RimMandrake/rimflow/selftest_list_effect.py::_git::timeout": {
    "in_test": true,
    "values": [
@@ -1653,12 +745,6 @@
     0.5
    ]
   },
-  "src/RimMandrake/rimflow/selftest_list_home.py::cli::timeout": {
-   "in_test": true,
-   "values": [
-    180.0
-   ]
-  },
   "src/RimMandrake/rimflow/selftest_list_shape.py::cli::timeout": {
    "in_test": true,
    "values": [
@@ -1669,42 +755,6 @@
    "in_test": true,
    "values": [
     180.0
-   ]
-  },
-  "src/RimMandrake/rimflow/selftest_maturation_pass_tag.py::git::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/rimflow/selftest_maturation_record.py::t_stage_spend_unmeasured_when_no_row_measured::wall_s": {
-   "in_test": true,
-   "values": [
-    20.0
-   ]
-  },
-  "src/RimMandrake/rimflow/selftest_mod_next.py::t_cli_next_reads_the_one_home::timeout": {
-   "in_test": true,
-   "values": [
-    300.0
-   ]
-  },
-  "src/RimMandrake/rimflow/selftest_mod_next_equivalence.py::old_source::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
-  "src/RimMandrake/rimflow/selftest_owed_sources.py::t_no_step_in_the_dispatcher::deadline": {
-   "in_test": true,
-   "values": [
-    1000000000000.0
-   ]
-  },
-  "src/RimMandrake/rimflow/selftest_owed_sources.py::t_old_command_is_refused::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
    ]
   },
   "src/RimMandrake/rimflow/selftest_own_cgroup.py::service::timeout": {
@@ -1725,12 +775,6 @@
     60.0
    ]
   },
-  "src/RimMandrake/rimflow/selftest_rerun_relation.py::Tree.git::timeout": {
-   "in_test": true,
-   "values": [
-    60.0
-   ]
-  },
   "src/RimMandrake/rimflow/selftest_run_end_wake_result.py::t_a_reader_never_holds_the_wake::deadline_s": {
    "in_test": true,
    "values": [
@@ -1743,12 +787,6 @@
     4.0,
     5.0,
     6.0
-   ]
-  },
-  "src/RimMandrake/rimflow/selftest_tick_names.py::run::timeout": {
-   "in_test": true,
-   "values": [
-    120.0
    ]
   }
  }

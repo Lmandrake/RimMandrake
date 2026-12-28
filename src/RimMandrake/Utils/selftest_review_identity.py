@@ -33,7 +33,7 @@ def ok(name, got, want):
         print("FAIL  %s\n      got  %r\n      want %r" % (name, got, want))
 
 
-key = RI.ce._key(create=True)
+key = RI._key(create=True)
 H = RI.sha256_bytes(b"code v1\n")
 
 # receipts

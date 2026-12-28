@@ -334,17 +334,6 @@ def main():
     check("verdict: all PASS 0, a FAIL 1, UNMEASURED without FAIL 2",
           (G.verdict([{"status": "PASS"}]), G.verdict([{"status": "PASS"}, {"status": "FAIL"}, {"status": "UNMEASURED"}]),
            G.verdict([{"status": "PASS"}, {"status": "UNMEASURED"}])) == (0, 1, 2))
-    # the live proof line must carry a wall the lane honours (proof_budget = max-seconds + 120 over the 600 s default)
-    root = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
-    sys.path.insert(0, os.path.join(root, "src", "RimMandrake", "rimflow"))
-    import re
-    import proof_lint as RL
-    lp = os.path.join(root, "infrastructure", "state", "live_proofs", "GLOWTANK_CROP_FIX_FROZEN_FRESH_MAP.txt")
-    lines = [ln for ln in open(lp, encoding="utf-8") if ln.startswith("live-proof ") and "glow_tank_live.py" in ln]
-    walls = [int(m.group(1)) for ln in lines for m in [re.search(r"--max-seconds (\d+)", ln)] if m]
-    check("the GLOWTANK live proof carries --max-seconds >= 1500 and the lane allows it + 120 s",
-          lines and len(walls) == len(lines) and all(w >= 1500 and RL.proof_budget(ln, 600) == w + 120
-                                                     for w, ln in zip(walls, lines)), (walls, lines[:1]))
 
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0

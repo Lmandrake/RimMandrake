@@ -46,7 +46,6 @@
   "account_plan": "shadow",
   "pager": "shadow",
   "overmeasure": "shadow",
-  "red_dispatch": "shadow",
   "work_desktop_door": "shadow",
   "repairs_told": "shadow",
   "rimflow_file": "live",
@@ -57,9 +56,6 @@
   "run_alive": "shadow"
  },
  "receivers": [
-  "list_dispatch",
-  "list_effect",
-  "work_router",
   "run_end_class",
   "detached_helper",
   "seat_restart",
@@ -370,8 +366,8 @@
     ],
     "try_min": 3
    },
-   "to": "list_dispatch",
-   "act": "rimflow pilot <ID> (the Test Pilot)"
+   "to": "Conductor",
+   "act": "the ticket failed three runs: launch the Test Pilot (rimflow pilot <ID>)"
   },
   {
    "id": "fix-unknown-consult",
@@ -382,8 +378,8 @@
     "try_min": 2,
     "try_max": 2
    },
-   "to": "list_dispatch",
-   "act": "one consult run that reads the earlier runs' notes"
+   "to": "Conductor",
+   "act": "the ticket failed two runs: launch one consult run that reads the earlier runs' notes"
   },
   {
    "id": "fix-unknown-first",
@@ -392,8 +388,8 @@
      "fix-unknown"
     ]
    },
-   "to": "list_dispatch",
-   "act": "one work run of its own on Opus; its brief holds the earlier run's notes"
+   "to": "Conductor",
+   "act": "read the run's notes, then launch one more run or leave the ticket in the list"
   },
   {
    "id": "elsewhere-no-ticket",
@@ -415,8 +411,8 @@
      "launch-failed"
     ]
    },
-   "to": "work_router",
-   "act": "give the ticket another machine, provider or game"
+   "to": "Conductor",
+   "act": "launch the ticket again on another machine, provider or game"
   },
   {
    "id": "files-held-ticket",
@@ -426,9 +422,8 @@
     ],
     "ticket": "any"
    },
-   "to": "list_dispatch",
-   "act": "launch again when the run that holds the files ends",
-   "limit_h": null
+   "to": "nobody",
+   "act": "none: the ticket stays in the list; launch it again when the run that holds the files ends"
   },
   {
    "id": "files-held-self",
@@ -449,8 +444,8 @@
     ],
     "ticket": "any"
    },
-   "to": "list_dispatch",
-   "act": "a dated wait on the ticket that names the act; the ticket shows on the user's review page"
+   "to": "Conductor",
+   "act": "put a dated wait on the ticket that names the act of the user"
   },
   {
    "id": "owner-act",
@@ -470,8 +465,8 @@
      "held"
     ]
    },
-   "to": "list_dispatch",
-   "act": "block the ticket on the hold that it names; it is offered again when the hold lifts; nobody is told"
+   "to": "nobody",
+   "act": "none: the ticket stays in the list, on the hold that it names"
   },
   {
    "id": "next-version",
@@ -480,8 +475,8 @@
      "next-version"
     ]
    },
-   "to": "list_dispatch",
-   "act": "put the ticket on its mod's next-version list and block it until that version opens; nobody is told"
+   "to": "nobody",
+   "act": "none: the ticket stays in the list, for its mod's next version"
   },
   {
    "id": "other-mod",
@@ -490,8 +485,8 @@
      "other-mod"
     ]
    },
-   "to": "list_dispatch",
-   "act": "move the ticket to the mod whose code changes (the one-home rule), then offer it again"
+   "to": "Conductor",
+   "act": "move the ticket to the mod whose code changes (the one-home rule)"
   },
   {
    "id": "other-unit",
@@ -500,8 +495,8 @@
      "other-unit"
     ]
    },
-   "to": "list_dispatch",
-   "act": "offer the ticket on its own, outside the bundle that refused it"
+   "to": "Conductor",
+   "act": "the run refused the ticket for its unit of work: launch the ticket on its own"
   },
   {
    "id": "independent",
@@ -510,8 +505,8 @@
      "independent"
     ]
    },
-   "to": "list_dispatch",
-   "act": "one run that did not make the work reads it"
+   "to": "Conductor",
+   "act": "launch one run that did not make the work, to read it"
   },
   {
    "id": "no-check",
@@ -520,8 +515,8 @@
      "no-check"
     ]
    },
-   "to": "list_dispatch",
-   "act": "one work run that shapes the ticket (rimflow shape) and then does the work"
+   "to": "nobody",
+   "act": "none: the ticket stays in the list; the run that takes it shapes it first (rimflow shape)"
   },
   {
    "id": "close-refused-no-ticket",
@@ -544,8 +539,8 @@
      "close-refused"
     ]
    },
-   "to": "list_dispatch",
-   "act": "one close-fix run whose brief is the refusal's own repair"
+   "to": "nobody",
+   "act": "none: the closer reads the refusal and does its repair"
   },
   {
    "id": "killed-by-stop",
@@ -554,9 +549,8 @@
      "killed-by-stop"
     ]
    },
-   "to": "list_dispatch",
-   "act": "void the run; launch again when pipe on lifts the stop",
-   "limit_h": null
+   "to": "nobody",
+   "act": "none: the stop killed the run; launch it again when pipe on lifts the stop"
   },
   {
    "id": "killed-system",
@@ -565,8 +559,8 @@
      "killed-system"
     ]
    },
-   "to": "list_dispatch",
-   "act": "void the run (no try is spent); launch once again"
+   "to": "Conductor",
+   "act": "the cause was not the work: launch the run again"
   },
   {
    "id": "no-result",
@@ -630,16 +624,6 @@
    "act": "none"
   },
   {
-   "id": "lane-idle-alarm",
-   "match": {
-    "kind": [
-     "lane idle while a machine is free"
-    ]
-   },
-   "to": "Conductor",
-   "act": "inspect why the Workshop lane holds ready tickets while a machine is free"
-  },
-  {
    "id": "dropped-dependency",
    "match": {
     "kind": [
@@ -673,27 +657,6 @@
    },
    "to": "Conductor",
    "act": "read the Ops dispatcher escalation and act on its RAISE FIRST line"
-  },
-  {
-   "id": "maturation-alarms",
-   "match": {
-    "kind": [
-     "stage ceiling spent while a game sits free",
-     "hunt opened"
-    ]
-   },
-   "to": "Conductor",
-   "act": "read the Maturation Pipeline alarm and decide whether to release the ceiling or inspect the hunt"
-  },
-  {
-   "id": "whole-jobs-alarm",
-   "match": {
-    "kind": [
-     "no listed job active"
-    ]
-   },
-   "to": "Conductor",
-   "act": "check why no listed provider job is active"
   },
   {
    "id": "ops-watch-alarms",
@@ -758,7 +721,6 @@
   "account_plan": "2026-12-07T11:35:22Z",
   "pager": "2026-12-07T11:35:22Z",
   "overmeasure": "2026-12-07T11:35:22Z",
-  "red_dispatch": "2026-12-07T11:35:22Z",
   "work_desktop_door": "2026-12-07T11:35:22Z",
   "repairs_told": "2026-12-07T11:35:22Z",
   "rimflow_file": "2026-12-07T11:35:22Z",

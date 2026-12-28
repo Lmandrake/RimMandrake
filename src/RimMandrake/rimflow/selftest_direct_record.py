@@ -3,12 +3,10 @@
 boundary.md, part C).
 
 Owner 2026-12-05: "Known work is done directly; the pipeline is for what must be found out." A direct commit is not
-refused for form; the check prints what it still owes (open tickets that name its files, the mod's version, test rows
-and rerun, the boundary pages of pipeline code, the fresh read a code change owes), and a part it could not read is
+refused for form; the check prints what it still owes (open tickets that name its files, the boundary pages of pipeline code, the fresh read a code change owes), and a part it could not read is
 printed COULD NOT LOOK, never nothing owed.
 
-Each t_ function is one promise, by name. Offline: a throwaway git repo built here; the ledger, prose, test rows,
-rerun relation and fresh-read records are handed in. Seen failing on the base (no direct_record.py, no
+Each t_ function is one promise, by name. Offline: a throwaway git repo built here; the ledger, prose and fresh-read records are handed in. Seen failing on the base (no direct_record.py, no
 publish.direct_after).
 """
 import contextlib
@@ -103,8 +101,7 @@ def item(state, title=""):
     return types.SimpleNamespace(state=state, title=title)
 
 
-NO_READ = {"read_owed": lambda root, sha: (sha, []), "events": [], "items": {}, "prose": lambda iid: ("", None),
-           "page_state": lambda mod: ("CLEAN", "bars green 3 of 3"), "rerun": lambda mod: []}
+NO_READ = {"read_owed": lambda root, sha: (sha, []), "events": [], "items": {}, "prose": lambda iid: ("", None)}
 
 
 def run(root, args, **over):
@@ -147,7 +144,7 @@ def t_a_word_that_is_not_a_commit_is_printed_and_the_rest_are_checked(root, c):
 
 def t_a_doc_change_owes_nothing_and_exits_0(root, c):
     rc, out = run(root, [c["doc"]])
-    chk(lambda: rc == 0 and [part(out, p) for p in ("changed", "tickets", "mods", "pipeline")] == ["NOTHING OWED"] * 4,
+    chk(lambda: rc == 0 and [part(out, p) for p in ("changed", "tickets", "pipeline")] == ["NOTHING OWED"] * 3,
         "a commit that changes one doc, named by no ticket, owes nothing: rc %s, %r" % (rc, out))
 
 
@@ -203,60 +200,6 @@ def t_unreadable_prose_or_ledger_is_could_not_look(root, c):
         LM.read = real
     chk(lambda: rc == 2 and part(out, "tickets") == "COULD NOT LOOK" and "shard torn" in text(out),
         "a ledger that cannot be read is COULD NOT LOOK, never no ticket: rc %s" % rc)
-
-
-# ---- mods -----------------------------------------------------------------------------------------------------------
-def t_a_fix_on_a_passed_version_owes_its_patch_version(root, c):
-    rc, out = run(root, [c["pass_fix"]])
-    t = text(out)
-    chk(lambda: rc == 1 and part(out, "mods") == "OWED" and "Pass 0.3.0 passed" in t and "version 0.3.1 is owed" in t,
-        "a shipping change to a passed version, VERSION.json unchanged since, owes 0.3.1: rc %s %r" % (rc, out[-8:]))
-    rc, out = run(root, [c["toy_patch"]])
-    chk(lambda: rc == 0 and "a fix on a passed version" not in text(out) and "Toy 0.2.1 passed" in text(out),
-        "the same fix that changes VERSION.json owes no patch: rc %s %r" % (rc, out[-8:]))
-    rc, out = run(root, [c["toy_fix"]])
-    chk(lambda: rc == 0 and "a fix on a passed version" not in text(out),
-        "a fix whose patch version a later commit made owes no patch any more: rc %s %r" % (rc, out[-8:]))
-    rc, out = run(root, [c["toy_design"]])
-    chk(lambda: rc == 0 and "a fix on a passed version" not in text(out) and "(0 shipping)" in text(out),
-        "a design-only change to a passed mod owes no patch: rc %s %r" % (rc, out[-8:]))
-
-
-def t_a_range_with_a_later_fix_on_a_passed_version_owes_a_patch():
-    root, c = toy()
-    version = "design/concepts/Lock/version/VERSION.json"
-    source = "src/RimMandrake/Lock/Source/B.cs"
-    commit(root, "Fix Lock while locked", {source: "b3\n"})
-    commit(root, "Lock passes", {version: json.dumps({"version": "0.1.0", "state": "passed"})})
-    fix = commit(root, "Fix Lock after it passed", {source: "b4\n"})
-    rc, out = run(root, [c["toy_design"] + ".." + fix])
-    chk(lambda: rc == 1 and part(out, "mods") == "OWED" and "version 0.1.1 is owed" in text(out),
-        "a range that first fixes Lock while locked still owes 0.1.1 for its later fix: rc %s" % rc)
-
-
-def t_a_locked_version_owes_no_patch_and_shows_its_rows(root, c):
-    rc, out = run(root, [c["lock_fix"]])
-    t = text(out)
-    chk(lambda: rc == 0 and "Lock 0.1.0 locked" in t and "a fix on a passed version" not in t
-        and "test rows: CLEAN" in t
-        and "no in-game check runs again" in t,
-        "a locked version: no patch owed, its rows and rerun shown: rc %s %r" % (rc, out[-8:]))
-    rc, out = run(root, [c["lock_fix"]], page_state=lambda m: ("DIRTY", "bar b1 is red"),
-                  rerun=lambda m: ["sc_b (its last row is FAIL)"])
-    chk(lambda: rc == 1 and part(out, "mods") == "OWED" and "bar b1 is red" in text(out)
-        and "runs 1 in-game checks again: sc_b (its last row is FAIL)" in text(out),
-        "a DIRTY row and an in-game check to rerun are OWED: rc %s" % rc)
-
-
-def t_unreadable_rows_or_rerun_are_could_not_look(root, c):
-    rc, out = run(root, [c["lock_fix"]], page_state=lambda m: ("UNREADABLE", "the in-game runs cannot be read"))
-    chk(lambda: rc == 2 and part(out, "mods") == "COULD NOT LOOK", "UNREADABLE rows are COULD NOT LOOK: rc %s" % rc)
-
-    def blind(m):
-        raise FileNotFoundError("scene_runs.jsonl")
-    rc, out = run(root, [c["lock_fix"]], rerun=blind)
-    chk(lambda: rc == 2 and part(out, "mods") == "COULD NOT LOOK" and "rerun: COULD NOT LOOK" in text(out),
-        "a rerun relation that cannot be read is COULD NOT LOOK, never nothing to rerun: rc %s" % rc)
 
 
 # ---- pipeline -------------------------------------------------------------------------------------------------------
@@ -401,132 +344,22 @@ def t_count_takes_trailer_commits_and_closed_direct_lines_once_each(root, c):
         "a direct line closed on a sha this clone cannot read is COULD NOT LOOK, never left out quietly")
 
 
-def _ev(iid, event, ts, **k):
-    return dict(id=iid, event=event, ts=ts, **k)
-
-
-def _rec(item, at, status="finished", why="", **k):
-    return dict(unit="u-%s-%d" % (item, at), item=item, at=at, status=status,
-                continue_plan={"act": "none", "why": why} if why else None, **k)
-
-
-def table_fixture():
-    it = lambda state, kind="fix": types.SimpleNamespace(state=state, kind=kind, title="t", home=None)
-    items = {"WS_A": it("done"), "WS_MOD": it("done"), "WS_OLD": it("done"), "WS_DIRECT": it("done", "direct"),
-             "WS_BLIND": it("done"), "WS_OPEN": it("ready")}
-    events = ([_ev("WS_A", "file", "2026-12-01T00:00:00Z")] + [_ev("WS_A", "note", "2026-12-02T00:00:0%dZ" % i)
-                                                                 for i in range(3)]
-              + [_ev("WS_A", "close", "2026-12-03T00:00:00Z")]
-              + [_ev("WS_MOD", "file", "2026-12-01T00:00:00Z"), _ev("WS_MOD", "close", "2026-12-02T00:00:00Z")]
-              + [_ev("WS_OLD", "file", "2026-11-01T00:00:00Z"), _ev("WS_OLD", "close", "2026-11-02T00:00:00Z")]
-              + [_ev("WS_DIRECT", "file", "2026-12-04T00:00:00Z"), _ev("WS_DIRECT", "close", "2026-12-04T01:00:00Z")]
-              + [_ev("WS_BLIND", "file", "2026-12-01T00:00:00Z"), _ev("WS_BLIND", "close", "2026-12-02T00:00:00Z")]
-              + [_ev("WS_OPEN", "file", "2026-12-01T00:00:00Z")])
-    records = [_rec("WS_A", 10, status="refused"), _rec("WS_A", 20, why="LEFT OPEN note"),
-               _rec("WS_A", 30, why="its next act belongs to list_dispatch, which launched it",
-                    cost_usd=39.0, budget_usd=40.0),
-               _rec("WS_A", 40), _rec("WS_MOD", 10), _rec("WS_MOD", 20, why="LEFT OPEN note")]
-    of = lambda item, modset, prose: {"mod": "Toy" if item is items["WS_MOD"] else None}
-    prose = lambda iid: (None, "no such file") if iid == "WS_BLIND" else ("", None)
-    return items, events, records, of, prose
-
-
-def _table(**over):
-    import direct_record as DR
-    items, events, records, of, prose = table_fixture()
-    kw = dict(items=items, events=events, records=records, of=of, prose=prose, modset=TOY_MODS)
-    kw.update(over)
-    return DR.workshop_table("2026-11-21", "2026-12-05T23:59:59Z", **kw)
-
-
-def _row(lines, name):
-    return next((ln.split() for ln in lines if ln.strip().startswith(name)), None)
-
-
-def t_the_table_reads_closed_workshop_tickets_in_the_window(root, c):
-    rc, lines = _table()
-    t = text(lines)
-    chk(lambda: _row(lines, "pipeline tickets")[2:3] == ["1"],
-        "one pipeline ticket: WS_A (not the mod one, not the old one, not the open one): %r"
-        % _row(lines, "pipeline tickets"))
-    chk(lambda: _row(lines, "direct lines")[2:3] == ["1"], "one direct line: WS_DIRECT")
-    chk(lambda: "1 could not be placed" in t and "WS_BLIND" in t, "a ticket whose prose cannot be read is named and "
-        "counted apart, never put in or out quietly")
-    chk(lambda: "1 in a mod" in t, "the mod ticket is counted as left out")
-    chk(lambda: rc == 2, "a ticket that could not be placed makes the table exit 2")
-
-
-def t_the_table_counts_events_runs_and_restarts_by_cause(root, c):
-    rc, lines = _table()
-    a = _row(lines, "pipeline tickets")
-    # columns: pipeline tickets | n | events med mean max | runs med mean max | with-restart | restarts
-    chk(lambda: a[3:6] == ["5", "5.0", "5"], "WS_A has 5 ledger events: %r" % a)
-    chk(lambda: a[6:9] == ["4", "4.0", "4"], "WS_A has 4 runs: %r" % a)
-    chk(lambda: a[9:11] == ["1", "3"], "1 ticket ran again, 3 times: %r" % a)
-    d = _row(lines, "direct lines")
-    chk(lambda: d[3:11] == ["2", "2.0", "2", "0", "0.0", "0", "0", "0"], "the direct line: 2 events, no run: %r" % d)
-    t = text(lines)
-    for cause in ("the launch was refused or failed", "the run left it open (LEFT OPEN note)",
-                  "spend stop (its cost reached 95% of its budget)"):
-        chk(lambda: any(cause in ln and ln.split()[-2:] == ["1", "1"] for ln in lines),
-            "restart cause %r: 1 ticket, 1 restart" % cause)
-    chk(lambda: "WS_MOD" not in t, "the mod ticket's restart is not in the Workshop table")
-
-
-def t_the_restart_causes_are_read_from_the_record(root, c):
-    import direct_record as DR
-    for prev, want in ((dict(status="dead"), "the run died"),
-                       (dict(status="finished", result="killed: killed by pipe stop --kill (ct_1): x"),
-                        "killed by pipe stop --kill"),
-                       (dict(status="finished", result="timeout (killed TERM)"), "killed or failed exit (timeout)"),
-                       (dict(status="finished", result="killed: exit-code (exited 1)", cost_usd=40.0, budget_usd=40.0),
-                        "spend stop (its cost reached 95% of its budget)"),
-                       (dict(status="finished", continue_plan={"why": "the run is voided"}), "the run was voided"),
-                       (dict(status="finished", continue_plan={"why": "it waits until 2026-11-25 (rimflow wait)"}),
-                        "it waited (rimflow wait), then ran again"),
-                       (dict(status="finished", continue_plan={"why": "its next act belongs to quiet_scan, which l"}),
-                        "relaunched by quiet_scan"),
-                       (dict(status="finished"), "ran again; its record names no cause")):
-        got = DR.restart_cause(prev)
-        chk(lambda: got == want, "cause %r: %r" % (want, got))
-
-
-def t_unreadable_run_records_are_could_not_look(root, c):
-    def boom():
-        raise OSError("no folder")
-    rc, lines = _table(records=boom)
-    chk(lambda: rc == 2 and "COULD NOT LOOK" in text(lines) and _row(lines, "pipeline tickets")[6] == "?",
-        "records that cannot be listed print COULD NOT LOOK and '?' runs, never 0: %r"
-        % _row(lines, "pipeline tickets"))
-
-
 def t_the_count_subcommand_is_wired(root, c):
     from unittest.mock import patch
 
     import direct_record as DR
 
     count_line = "2 direct commits"
-    table_line = "pipeline tickets 1"
-    buf = io.StringIO()
-    with patch.object(DR, "count", autospec=True, return_value=(0, [count_line])) as m_count, \
-         patch.object(DR, "workshop_table", autospec=True, return_value=(0, [table_line])) as m_table, \
-         contextlib.redirect_stdout(buf):
-        rc = DR.main(["count", "--root", root, "--since", "2026-11-21", "--until", "2026-12-05"])
-    out = buf.getvalue()
-    chk(lambda: rc == 0 and count_line in out.splitlines() and table_line in out.splitlines(),
-        "direct_record.py count prints the direct count and the Workshop table: rc %s, %r" % (rc, out))
-    chk(lambda: m_count.call_args.args == (root, "2026-11-21", "2026-12-05T23:59:59Z") and not m_count.call_args.kwargs
-        and m_table.call_args.args == ("2026-11-21T00:00:00Z", "2026-12-05T23:59:59Z") and not m_table.call_args.kwargs,
-        "direct_record.py count forwards --root, --since and --until: count=%r table=%r"
-        % (m_count.call_args, m_table.call_args))
-    for rc1, rc2 in ((2, 0), (0, 2)):
-        with patch.object(DR, "count", autospec=True, return_value=(rc1, [count_line])), \
-             patch.object(DR, "workshop_table", autospec=True, return_value=(rc2, [table_line])), \
-             contextlib.redirect_stdout(io.StringIO()):
+    for want in (0, 2):         # 2: a part could not be looked at
+        buf = io.StringIO()
+        with patch.object(DR, "count", autospec=True, return_value=(want, [count_line])) as m_count, \
+             contextlib.redirect_stdout(buf):
             rc = DR.main(["count", "--root", root, "--since", "2026-11-21", "--until", "2026-12-05"])
-        chk(lambda rc=rc: rc == 2,
-            "direct_record.py count preserves COULD NOT LOOK exit 2 from (%d, %d): rc %s" % (rc1, rc2, rc))
-
+        out = buf.getvalue()
+        chk(lambda: rc == want and count_line in out.splitlines(),
+            "direct_record.py count prints the direct count and keeps its exit %d: rc %s, %r" % (want, rc, out))
+        chk(lambda: m_count.call_args.args == (root, "2026-11-21", "2026-12-05T23:59:59Z") and not m_count.call_args.kwargs,
+            "direct_record.py count forwards --root, --since and --until: count=%r" % (m_count.call_args,))
 
 
 def main():
@@ -539,24 +372,16 @@ def main():
         t_a_shared_bare_name_does_not_match,
         t_a_built_file_does_not_match_alone,
         t_unreadable_prose_or_ledger_is_could_not_look,
-        t_a_fix_on_a_passed_version_owes_its_patch_version,
-        t_a_locked_version_owes_no_patch_and_shows_its_rows,
-        t_unreadable_rows_or_rerun_are_could_not_look,
         t_pipeline_code_names_its_page_or_no_page,
         t_a_code_change_owes_its_fresh_read,
         t_landed_direct_takes_only_trailer_commits,
         t_publish_prints_the_direct_record_and_never_fails,
         t_a_path_maps_to_its_mod_or_pipeline_component,
         t_count_takes_trailer_commits_and_closed_direct_lines_once_each,
-        t_the_table_reads_closed_workshop_tickets_in_the_window,
-        t_the_table_counts_events_runs_and_restarts_by_cause,
-        t_the_restart_causes_are_read_from_the_record,
-        t_unreadable_run_records_are_could_not_look,
         t_the_count_subcommand_is_wired,
     )   # named in main(), so boundary_check.py ties each promise of the page to its test
     for fn in tests:
         fn(root, c)
-    t_a_range_with_a_later_fix_on_a_passed_version_owes_a_patch()
     print("%s: %d cases, %d failed" % ("PASS" if not FAILS else "FAIL", CASES[0], len(FAILS)))
     return 1 if FAILS else 0
 

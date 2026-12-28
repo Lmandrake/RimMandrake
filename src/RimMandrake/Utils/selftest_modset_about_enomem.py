@@ -18,7 +18,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
 import modset_builder as MB     # noqa: E402
-import build_match as BM        # noqa: E402
 
 FAILS = []
 REAL = (MB.ET.parse, MB.os.listdir)
@@ -67,17 +66,6 @@ def main():
         MB.ET.parse = blind(REAL[0], [10 ** 6], "Biotech")
         got = scan()
         ok(got == "AboutUnreadable", "a read that keeps failing is could-not-look, never a missing DLC: %s" % got)
-        real_def, MB.tier_def = MB.tier_def, lambda *a, **k: {"want": [], "dlc": True}
-        try:
-            why = BM._resolve_tier("t", [])
-            raised = None
-        except Exception as e:      # noqa: BLE001
-            why, raised = None, e
-        MB.tier_def = real_def
-        ok(raised is not None and BM.could_not_look(raised),
-           "build_match passes it on as could-not-look: returned %s, raised %r" % (why, raised))
-        ok(not BM.could_not_look(ValueError("x")) if hasattr(BM, "could_not_look") else False,
-           "another error is not could-not-look")
         MB.ET.parse = REAL[0]
         MB.os.listdir = blind(REAL[1], [2], "Data")
         ok(scan() == both, "a folder listing that fails twice is listed again")

@@ -37,11 +37,6 @@ CODEX_SPENT = "Codex is spent until 11:36 PM PST (usage limit)"
 GEMINI_SPENT = "agy has 0% weekly allowance left"
 
 
-def open_route(provider, model):
-    return {"provider": provider, "model": model, "machine": "Host", "account": provider.lower(), "effort": None,
-            "session": None, "bound": True}
-
-
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -62,8 +57,7 @@ class Fixture(unittest.TestCase):
             p = patch.object(B, name, return_value=value)
             p.start()
             self.addCleanup(p.stop)
-        for target, name, value in ((B, "page_inputs", {"code.py": []}), (FR, "flag_kind", None),
-                                    (FR, "covered_elsewhere", False)):
+        for target, name, value in ((B, "page_inputs", {"code.py": []}), (FR, "flag_kind", None)):
             p = patch.object(target, name, return_value=value)
             p.start()
             self.addCleanup(p.stop)
@@ -72,20 +66,17 @@ class Fixture(unittest.TestCase):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
 
     def read(self, closed=(), reader_errors=None):
-        """Run the real read_published. `closed`: providers whose router route is closed (value = why). `reader_errors`:
-        providers whose reader raises CouldNotLook when called. -> (rc or the CouldNotLook, [(provider, model) asked of
-        the router], [providers whose reader ran])."""
+        """Run the real read_published. `closed`: providers that the account plan reads NO (value = why). `reader_errors`:
+        providers whose reader raises CouldNotLook when called. -> (rc or the CouldNotLook, accounts asked of the plan,
+        [providers whose reader ran])."""
+        import account_plan as AP
         asked, ran = [], []
         closed, reader_errors = dict(closed), dict(reader_errors or {})
-        models = {"codex": B.READER_MODEL, "gemini": "gemini-4-neon-high", "claude": "sonnet"}
 
-        def router(req):
-            who = req["provider_order"]
+        def plan(account):
+            who = {"agy": "gemini"}.get(account, account)
             asked.append(who)
-            if who in closed:
-                return {"provider": None, "why": closed[who], "bound": True}
-            return dict(open_route(who.capitalize(), req.get("model") or models[who]),
-                        machine=getattr(self, "machine", "Host"))
+            return (AP.NO, closed[who]) if who in closed else (AP.OK, "open")
 
         def reader(packet, route):
             who = route["provider"].lower()
@@ -94,7 +85,7 @@ class Fixture(unittest.TestCase):
                 raise B.CouldNotLook(reader_errors[who])
             return who + "-reader-session", {p: {"decision": "PASS"} for p in packet["requested"]}
 
-        fx = {"router_binds": True, "router_route": router, "skip_git_makers": True, "reader": reader}
+        fx = {"plan_answer": plan, "skip_git_makers": True, "reader": reader}
         with patch.object(B, "published_sha", side_effect=lambda root, sha: sha), \
                 contextlib.redirect_stdout(io.StringIO()):
             try:
@@ -120,21 +111,6 @@ class RouteCases(Fixture):
         self.assertNotIn("machine", record["reader"], "a read on this machine names none")
         self.assertEqual(record["session"], "gemini-reader-session")
 
-    def test_the_sealed_record_names_the_other_machine_that_read(self):
-        import machine_route as MR
-        self.machine = MR.STEVE
-        with patch.object(MR, "this_machine", return_value=MR.ARCH):
-            self.read(closed={"codex": CODEX_SPENT})
-        record, = self.sealed()
-        self.assertEqual(record["reader"], {"provider": "Gemini", "model": "gemini-4-neon-high", "machine": MR.STEVE})
-
-    def test_the_sealed_record_omits_machine_when_the_route_names_this_machine(self):
-        import machine_route as MR
-        self.machine = MR.ARCH
-        with patch.object(MR, "this_machine", return_value=MR.ARCH):
-            self.read(closed={"codex": CODEX_SPENT})
-        record, = self.sealed()
-        self.assertEqual(record["reader"], {"provider": "Gemini", "model": "gemini-4-neon-high"})
 
     def test_with_gemini_spent_the_read_takes_the_codex_route(self):
         out, asked, ran = self.read(closed={"gemini": GEMINI_SPENT})
@@ -145,18 +121,19 @@ class RouteCases(Fixture):
         self.assertEqual(record["reader"], {"provider": "Codex", "model": B.READER_MODEL})
 
     def test_with_both_spent_the_read_is_could_not_look_and_names_both(self):
-        # Claude, asked last, is closed too: this case is "no reader left" (the Claude cases: selftest_fresh_reader_claude_route.py)
-        out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT, "claude": "Claude has no room"})
+        # Claude, asked last, cannot look: "no reader left" (the Claude cases: selftest_fresh_reader_claude_route.py)
+        out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT},
+                                    reader_errors={"claude": "Claude has no room"})
         self.assertIsInstance(out, B.CouldNotLook)
         text = str(out)
         self.assertIn(CODEX_SPENT, text)
         self.assertIn(GEMINI_SPENT, text)
-        self.assertEqual(ran, [])
+        self.assertEqual(ran, ["claude"])
         self.assertEqual(self.sealed(), [])
         self.assertFalse(B.completed(self.store, self.sha, self.paths))
 
     def test_a_reader_that_cannot_look_hands_the_read_to_the_other_provider_with_no_wait(self):
-        # the router had room on Codex, but the call itself said usage limit: the read goes to Gemini at once
+        # the account plan had room on Codex, but the call itself said usage limit: the read goes to Gemini at once
         out, asked, ran = self.read(reader_errors={"codex": "Codex reader exited 1: usage limit"})
         self.assertEqual(out, 0)
         self.assertEqual(ran, ["codex", "gemini"])
@@ -171,42 +148,15 @@ class RouteCases(Fixture):
         self.assertIn("agy signed out", str(out))
         self.assertEqual(self.sealed(), [])
 
-    def test_a_route_naming_the_makers_session_is_never_a_reader(self):
-        bad = {"provider": "Gemini", "model": "gemini-4-neon-high", "session": "maker-1"}
-        with self.assertRaises(B.CouldNotLook):
-            FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini", maker_sessions=["maker-1"],
-                                router_fx={"router_binds": True, "skip_git_makers": True,
-                                           "router_route": lambda req: dict(bad)})
 
-    def test_a_route_of_another_provider_than_asked_is_refused(self):
-        with self.assertRaises(B.CouldNotLook):
-            FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini",
-                                router_fx={"router_binds": True, "skip_git_makers": True,
-                                           "router_route": lambda req: open_route("Codex", B.READER_MODEL)})
-        with self.assertRaises(B.CouldNotLook):
-            FR.route_fresh_read(self.root, self.sha, self.paths, provider="codex",
-                                router_fx={"router_binds": True, "skip_git_makers": True,
-                                           "router_route": lambda req: open_route("Gemini", "gemini-4-neon-high")})
-
-    def test_with_the_router_off_the_unbound_route_is_codex_first_then_gemini(self):
-        fx = {"router_binds": False}
+    def test_the_route_is_codex_first_then_gemini(self):
+        fx = {"skip_git_makers": True}
         first = FR.route_fresh_read(self.root, self.sha, self.paths, router_fx=fx)
         second = FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini", router_fx=fx)
         self.assertEqual((first["provider"], first["model"]), ("Codex", B.READER_MODEL))
         self.assertEqual(second["provider"], "Gemini")
         self.assertTrue(second["model"].startswith("gemini-"))
         self.assertTrue(first["blind"] and second["blind"])
-
-    def test_the_gemini_request_to_the_router_asks_for_gemini_and_a_blind_read_only_reader(self):
-        seen = {}
-        FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini",
-                            router_fx={"router_binds": True, "skip_git_makers": True,
-                                       "router_route": lambda req: seen.update(req) or open_route("Gemini", req["model"])})
-        self.assertEqual(seen["provider_order"], "gemini")
-        self.assertTrue(seen["model"].startswith("gemini-"))
-        for key in ("blind_judge", "fresh_reader", "read_only", "keep_model"):
-            self.assertTrue(seen[key], key)
-        self.assertEqual(seen["kind"], "fresh_reader")
 
 
 class RepairGoesToTheReader(Fixture):
@@ -381,33 +331,6 @@ class GeminiTransport(Fixture):
         self.assert_blind_prompt(shlex.split(seen["argv"][-1]))
         self.assertEqual(json.loads(seen["input"]), self.PACKET)
 
-    def test_a_read_routed_to_the_other_machine_runs_there_though_agy_is_here(self):
-        """agy is on Archmagi and on Guardian (2026-12-23): the router's machine decides where the read runs."""
-        import fresh_read_gemini as G
-        import machine_route as MR
-        reply = json.dumps({"conversation_id": "c-6", "status": "SUCCESS",
-                            "response": json.dumps({"code.py": {"decision": "PASS"}})})
-
-        def read(here, machine):
-            argvs = []
-            with tempfile.TemporaryDirectory() as t, patch.object(G, "local_agy", return_value="/x/agy"), \
-                    patch.object(MR, "this_machine", return_value=here):
-                out = B.read_sealed(Path(t), self.PACKET, provider="gemini", model="gemini-4-neon-high", machine=machine,
-                                    runner=lambda argv, **kw: argvs.append(argv) or
-                                    subprocess.CompletedProcess(argv, 0, reply, ""))
-            self.assertEqual(out[0], "c-6")
-            return argvs[0]
-
-        argv = read(MR.ARCH, MR.STEVE)
-        self.assertEqual(argv[0], "ssh")
-        self.assertIn(MR.PROBE_TARGET[MR.STEVE], argv)
-        self.assertIn(G.GUARDIAN_ROOM_BASE + "/rm-gemini-room-", argv[-1], "never on Guardian's hard disk")
-        arch_argv = read(MR.STEVE, MR.ARCH)
-        self.assertIn(MR.PROBE_TARGET[MR.ARCH], arch_argv)
-        self.assertNotIn(G.GUARDIAN_ROOM_BASE, arch_argv[-1], "Archmagi uses its own room base, not Guardian's")
-        for here, machine in ((MR.ARCH, MR.ARCH), (MR.STEVE, MR.STEVE), (MR.ARCH, None), (MR.STEVE, None),
-                              (MR.ARCH, "Work Desktop")):
-            self.assertEqual(read(here, machine)[0], "/x/agy", (here, machine))
 
     def test_no_agy_and_no_host_is_could_not_look_with_the_cause(self):
         import fresh_read_gemini as G
@@ -531,21 +454,6 @@ class GeminiRepair(unittest.TestCase):
             G.parse_reply(subprocess.CompletedProcess([], 0, reply, ""))
         self.assertIn("quota", str(raised.exception))
 
-    def test_a_record_naming_this_machine_repairs_locally_when_agy_is_here(self):
-        import machine_route as MR
-        self.RECORD = dict(self.RECORD, reader={"provider": "Gemini", "model": "gemini-4-neon-high", "machine": MR.STEVE})
-        seen = []
-
-        def runner(argv, **kw):
-            seen.append(argv)
-            reply = json.dumps({"conversation_id": "conv-7", "status": "SUCCESS", "response": "b" * 40})
-            return subprocess.CompletedProcess(argv, 0, reply, "")
-
-        with patch.object(MR, "this_machine", return_value=MR.STEVE):
-            out, _ = self.repair(runner, agy="/x/agy")
-        self.assertEqual(out, "REPAIRED")
-        self.assertEqual(seen[0][0], "/x/agy")
-
 
 class GeminiPatchBack(unittest.TestCase):
     """The repair of a host with no local agy: agy works on its host in a throwaway checkout and the patch comes back."""
@@ -621,19 +529,6 @@ class GeminiPatchBack(unittest.TestCase):
         self.assertEqual(record_args[4], "conv-7")
         self.assertTrue(record_args[5].splitlines()[0] == "c" * 40, "the answer of the repair is the published sha")
 
-    def test_a_read_that_ran_on_the_other_machine_is_repaired_there_though_agy_is_here(self):
-        import fresh_read_gemini as G
-        import machine_route as MR
-        self.RECORD = dict(self.RECORD, packet_sha256="e" * 64,
-                           reader={"provider": "Gemini", "model": "gemini-4-neon-high", "machine": MR.STEVE})
-        self.agy = "/x/agy"
-        with patch.object(MR, "this_machine", return_value=MR.ARCH):
-            out, calls, _ = self.run_repair(self.remote_output(self.reply(), self.patch))
-        self.assertEqual(out, "REPAIRED")
-        self.assertEqual(calls[0][0][0], "ssh")
-        self.assertIn(MR.PROBE_TARGET[MR.STEVE], calls[0][0])
-        self.assertIn(G.GUARDIAN_ROOM_BASE + "/rm-gemini-room-", calls[0][0][-1])
-        self.assertEqual((self.root / "code.py").read_text(), "print('two')\n")
 
     def test_a_temp_dir_the_reader_makes_on_the_agy_host_goes_with_the_room(self):
         # 2026-12-22: four 7.6 GB copies made with mktemp during a repair outlived it in /tmp.
@@ -863,20 +758,6 @@ class GeminiChoices(unittest.TestCase):
             self.assertEqual(G.agy_host(), live_line.HOSTS["archmagi"][1])
             self.assertTrue(G.agy_host())
 
-    def test_the_agy_clone_is_the_named_one_else_the_clone_of_the_gemini_door_script(self):
-        import fresh_read_gemini as G
-        import gemini_worker as GW
-        with patch.dict(os.environ, {"RM_FRESH_READER_AGY_CLONE": "/custom/clone"}):
-            self.assertEqual(G.agy_clone(), "/custom/clone")
-        for blank in ("", "  "):
-            with patch.dict(os.environ, {"RM_FRESH_READER_AGY_CLONE": blank}):
-                self.assertEqual(str(Path(G.agy_clone()) / "src/RimMandrake/Utils/work_desktop_door.sh"),
-                                 GW.DEFAULT_DOOR_CMD[-1])
-        with patch.dict(os.environ):
-            os.environ.pop("RM_FRESH_READER_AGY_CLONE", None)
-            self.assertEqual(str(Path(G.agy_clone()) / "src/RimMandrake/Utils/work_desktop_door.sh"),
-                             GW.DEFAULT_DOOR_CMD[-1])
-
 
 class NoDeadCode(unittest.TestCase):
     """Waste read 88 (2026-12-16): `import shutil` and `MARKS` were left unread when 9df214e5ec replaced split_remote's
@@ -974,125 +855,15 @@ class SealedCallers(Fixture):
     def test_fresh_reader_caller_uses_beside_sealed_read_and_repair(self):
         packet = {"requested": ["code.py"], "inputs": {"code.py": []}, "files": {"code.py": "print('fixed')\n"}}
         with patch.object(B, "read_sealed", return_value=("s-1", {"code.py": {"decision": "PASS"}})) as read_s:
-            out = FR.reader_call("gemini", packet, {"model": "gemini-4-neon-high", "machine": "SteveDesktop"}, self.store,
+            out = FR.reader_call("gemini", packet, {"model": "gemini-4-neon-high"}, self.store,
                                  "Fresh read: code.py")
         self.assertEqual(out[0], "s-1")
         read_s.assert_called_once_with(self.store, packet, provider="gemini", name="Fresh read: code.py",
-                                       model="gemini-4-neon-high", machine="SteveDesktop")
+                                       model="gemini-4-neon-high")
         records = [{"reader": {"provider": "Gemini", "model": "gemini-4-neon-high"}}]
         with patch.object(B, "repair_sealed", return_value="REPAIRED") as rep_s:
             self.assertEqual(FR.repair_for(self.root, self.store, records, hand="order"), "REPAIRED")
         rep_s.assert_called_once_with(self.root, self.store, records, hand="order")
-
-    def test_tweak_caller_uses_beside_sealed_gemini_route_for_snapshot_reads(self):
-        import fresh_read_gemini as G
-        import tweak as T
-
-        snapshot = {"files": {"src/RimMandrake/Example/Defs/Rate.xml": "<Defs><Rate>3</Rate></Defs>"},
-                    "checks": {"RATE": "assert True"}, "requested": ["src/RimMandrake/Example/Defs/Rate.xml"]}
-        seen = {}
-
-        def fake_agy(argv, **kw):
-            seen["argv"] = argv
-            cwd = kw.get("cwd")
-            seen["room"] = sorted(os.listdir(cwd))
-            seen["packet"] = json.loads((Path(cwd) / "packet.json").read_text())
-            reply = json.dumps({"conversation_id": "g-tweak-1", "status": "SUCCESS",
-                                "response": json.dumps({"decision": "pass"})})
-            return subprocess.CompletedProcess(argv, 0, reply, "")
-
-        # When Codex is spent, pick_reader chooses Gemini and tweak.read_repair uses fresh_read_beside's Gemini route
-        # (never read_with_codex and never raw tweak.reader_process).
-        codex_spent = lambda p: (False, CODEX_SPENT) if p == "codex" else (True, f"yes: {p}")
-        self.assertEqual(T.pick_reader("claude", allowed=codex_spent), "gemini")
-        with patch.object(B, "read_with_codex", side_effect=AssertionError("called codex when gemini was picked")), \
-                patch.object(T, "reader_process", side_effect=AssertionError("tweak bypassed fresh_read_beside for gemini")), \
-                patch.object(G, "local_agy", return_value="/x/agy"), \
-                patch.object(G, "run_agy", side_effect=lambda _r, argv, _who, **kw: fake_agy(argv, **kw)):
-            verdict, receipt = T.read_repair(self.root, "gemini", snapshot)
-        self.assertEqual(verdict, {"decision": "pass"})
-        self.assertEqual(receipt["provider"], "gemini")
-        self.assertTrue(B.sealed(receipt))
-        self.assertEqual(seen["room"], ["packet.json"])
-        self.assertEqual(seen["packet"], snapshot)
-        base = {"schema": 1, "id": "rec1", "mod": "Example", "subject": "Tune",
-                "paths": ["src/RimMandrake/Example/Defs/Rate.xml"], "offline": {}}
-        self.assertTrue(T.valid_receipt({**base, "reads": ["codex", "gemini"], "fresh_read": receipt}, "Example", "rec1"))
-
-    def test_fast_add_caller_accepts_a_gemini_sealed_read_and_repair(self):
-        import fast_add as FA
-        import fresh_read_gemini as G
-
-        mod = "Example"
-        cs_rel = f"src/RimMandrake/{mod}/Source/Behavior.cs"
-        vdir = self.root / "design" / "concepts" / mod / "version"
-        (vdir / "in_game").mkdir(parents=True)
-        (self.root / cs_rel).parent.mkdir(parents=True)
-        (self.root / cs_rel).write_text("class Behavior { int x = 1; }\n")
-        (vdir / "locked_bars.json").write_text(json.dumps({"ids": ["B1"]}))
-        (vdir / "test_table.json").write_text(json.dumps({"tests": {}}))
-        self.git("add", ".")
-        self.git("commit", "-qm", "fast add code fix")
-        sha = self.git("rev-parse", "HEAD")
-        self.git("update-ref", "refs/remotes/origin/main", sha)
-        rec = {"id": "FA_1", "mod": mod, "parts": {"bar_id": "B1", "fix_sha": sha}}
-
-        with patch.object(B, "page_inputs", return_value={cs_rel: []}):
-            # Unread fix: fast_add sees no sealed read.
-            self.assertFalse(FA._sealed_look(self.root, sha, mod))
-            missing, _ = FA.parts(self.root, rec, tickets=lambda: {})
-            self.assertTrue(any("MISSING fresh reader" in m for m in missing), missing)
-
-            # Case 1: Codex spent -> fresh_reader seals PASS via Gemini -> fast_add accepts it.
-            def router(req):
-                if req["provider_order"] == "codex":
-                    return {"provider": None, "why": CODEX_SPENT, "bound": True}
-                return open_route("Gemini", req["model"])
-
-            fx = {"router_binds": True, "router_route": router, "skip_git_makers": True,
-                  "reader": lambda pkt, route: ("gm-fa-pass", {p: {"decision": "PASS"} for p in pkt["requested"]})}
-            with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(FR.read_published(self.root, sha, [cs_rel], router_fx=fx), 0)
-            self.assertTrue(FA._sealed_look(self.root, sha, mod))
-            missing, _ = FA.parts(self.root, rec, tickets=lambda: {})
-            self.assertFalse(any("MISSING fresh reader" in m for m in missing), missing)
-
-            # Case 2: Gemini seals FIX on a second fix commit -> fast_add stays false until Gemini repairs it.
-            (self.root / cs_rel).write_text("class Behavior { int x = 2; }\n")
-            self.git("add", cs_rel)
-            self.git("commit", "-qm", "second fast add fix")
-            sha2 = self.git("rev-parse", "HEAD")
-            self.git("update-ref", "refs/remotes/origin/main", sha2)
-            rec2 = {"id": "FA_2", "mod": mod, "parts": {"bar_id": "B1", "fix_sha": sha2}}
-            verdict = {cs_rel: {"decision": "FIX", "case": "x must be 3", "repair": "set x = 3"}}
-            with self.assertRaises(B.CouldNotLook):
-                B.read_fix(self.root, self.store, sha2, [cs_rel],
-                           lambda _: ("gm-fa-fix", verdict, {"provider": "Gemini", "model": "gemini-4-neon-high"}))
-            self.assertFalse(FA._sealed_look(self.root, sha2, mod), "unrepaired Gemini FIX must not satisfy fast_add")
-
-            def repair_runner(argv, **kw):
-                fixed = "class Behavior { int x = 3; }\n"
-                (self.root / cs_rel).write_text(fixed)
-                flag = self.root / "infrastructure/state/code_review/flags/UNSEATED.jsonl"
-                flag.parent.mkdir(parents=True, exist_ok=True)
-                flag.write_text(json.dumps({
-                    "path": cs_rel, "event": "flag", "sha256": hashlib.sha256(fixed.encode()).hexdigest(),
-                }) + "\n")
-                self.git("add", cs_rel, str(flag.relative_to(self.root)))
-                self.git("commit", "-qm", "gemini fast_add repair", "-m", "Made-in-session: gm-fa-fix")
-                landed = self.git("rev-parse", "HEAD")
-                self.git("update-ref", "refs/remotes/origin/main", landed)
-                reply = json.dumps({"conversation_id": "gm-fa-fix", "status": "SUCCESS", "response": landed})
-                return subprocess.CompletedProcess(argv, 0, reply, "")
-
-            with patch.object(G, "local_agy", return_value="/x/agy"):
-                B.read_fix(self.root, self.store, sha2, [cs_rel],
-                           lambda _: self.fail("already sealed"),
-                           repair=lambda recs: B.repair_sealed(self.root, self.store, recs, runner=repair_runner))
-            self.assertTrue(FA._sealed_look(self.root, sha2, mod))
-            missing2, _ = FA.parts(self.root, rec2, tickets=lambda: {})
-            self.assertFalse(any("MISSING fresh reader" in m for m in missing2), missing2)
-
 
 
 FAKE_AGY = r"""#!/usr/bin/env python3

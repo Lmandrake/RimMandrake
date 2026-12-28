@@ -4,7 +4,6 @@
   "inputs": [
     "src/RimMandrake/Utils/modcheck/runner.py",
     "src/RimMandrake/rimflow/codex_lane.py",
-    "src/RimMandrake/rimflow/selftest_codex_lane.py",
     "src/RimMandrake/rimflow/game_lock.py",
     "design/specs/2026-11-26-modcheck-restart-onto-list/boundary.md"
   ]

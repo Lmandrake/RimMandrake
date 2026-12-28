@@ -1,5 +1,4 @@
-# STATUS_MIRROR (Utils/status_mirror.py; item RIMMANDRAKE_MIRROR_STATUS_PAGES_TO_DRIVE_FOR_HIS_LAPTOP): copies FLEET_NOW.md,
-# MATURATION_NOW.md and MATURATION_NOW.html to G:\My Drive\Sync\RimMandrake_status, which the user's laptop syncs. No model,
+# STATUS_MIRROR (Utils/status_mirror.py; item RIMMANDRAKE_MIRROR_STATUS_PAGES_TO_DRIVE_FOR_HIS_LAPTOP): copies FLEET_NOW.md to G:\My Drive\Sync\RimMandrake_status, which the user's laptop syncs. No model,
 # no tokens. Archmagi only (the pages and the Drive are there). Exit 1 = a page is missing, 3 = the Drive is not reachable.
 # Reading: the Drive copy's content equals the source page (the program prints copied / unchanged per page).
 # Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-status-mirror --apply --enable
@@ -12,7 +11,7 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-Environment=RM_STATUS_MIRROR_SOURCES=/mnt/d/ClaudeWork/augur/dashboard/FLEET_NOW.md:/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md:/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.html
+Environment=RM_STATUS_MIRROR_SOURCES=/mnt/d/ClaudeWork/augur/dashboard/FLEET_NOW.md
 Environment="RM_STATUS_MIRROR_TARGET=G:\\My Drive\\Sync\\RimMandrake_status"
 ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/Utils/status_mirror.py
 Nice=10

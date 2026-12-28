@@ -3,7 +3,7 @@
 
     python3 src/RimMandrake/rimflow/job_result.py check <file> [--repo <clone>]
     python3 src/RimMandrake/rimflow/job_result.py read <file> [--classify]
-    python3 src/RimMandrake/rimflow/job_result.py check-record --kind <handoff|end|status_line|wait_reason> --json <obj>
+    python3 src/RimMandrake/rimflow/job_result.py check-record --kind <handoff|end|wait_reason> --json <obj>
 
 Design: design/specs/2026-12-07-one-decider/result_template.md,
 design/specs/2026-12-07-one-decider/tickets.md (RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END), and
@@ -104,58 +104,12 @@ ENDED_BY_VALUES = (
 
 YES_NO_VALUES = ("yes", "no")
 
-LIST_DISPATCH_DECISIONS = (
-    "account_hold", "adopt", "adopt_refused", "adopt_too_heavy", "adopted",
-    "alarm_clear_wait", "blind", "blocked", "bundle_hold", "bundle_live",
-    "bundled", "chain_stop", "claimed", "climb_tried", "climb_waits",
-    "close", "close_refused", "closed", "closed_by_check", "codex_built",
-    "codex_claim", "codex_land", "codex_lander_failed", "codex_landing",
-    "codex_launch_failed", "codex_live", "codex_order_waits", "codex_parked",
-    "codex_rebuild", "codex_return_retry", "codex_return_to_claude",
-    "codex_returned", "codex_returned_to_claude", "codex_send", "codex_sent",
-    "codex_stopped", "codex_void", "codex_waits", "disabled",
-    "gemini_handoff_note_failed", "gemini_live", "gemini_send", "gemini_sent",
-    "gemini_waits", "handoff_park", "handoff_wait", "held", "host_left_out",
-    "host_refused", "in_bundle", "judge", "judge_waits_game", "kind_ready",
-    "launch", "launch_failed", "launched", "line_freeze", "line_freeze_blind",
-    "line_freeze_failed", "line_hold_blind", "line_thaw", "line_thaw_failed",
-    "line_thaw_gone", "live", "machine_load", "mod_work", "no_bundle",
-    "no_cap", "no_effect", "not_found", "off", "onboard", "ordered", "owed",
-    "pipeline_paused", "pool_full", "pool_wait", "provider_waits", "queued",
-    "refused", "rehomed", "reshape", "routed", "router_queued", "router_send",
-    "router_sent", "router_waits", "slots_full", "stopped", "system_wait",
-    "unknown", "unseen", "waiting", "waits_game", "waits_on", "walk_wait",
-    "withdrawn", "would_adopt", "would_close", "would_codex", "would_gemini",
-    "would_judge", "would_land", "would_launch", "would_return_to_claude",
-    "would_route", "would_withdraw",
-)
-
-CODEX_LANE_STATES = (
-    "built", "queued", "sent", "done", "returned", "whole_returned", "void",
-    "void_seen", "refused", "failed", "judging", "landing", "gone",
-    "handed_back", "stopped", "unknown", "withdrawn",
-)
-
-WORK_ROUTER_STATUSES = (
-    "WOULD", "WAIT", "launching", "running", "recorded live", "reported",
-    "finished", "ended", "queued", "sent", "done", "built", "whole_returned",
-    "refused", "judging", "void", "stalled", "error", "failed", "killed",
-    "hang guard",
-)
-
-LANE_STATUSES = {
-    "list_dispatch": LIST_DISPATCH_DECISIONS,
-    "codex_lane": CODEX_LANE_STATES,
-    "gemini_lane": CODEX_LANE_STATES,
-    "work_router": WORK_ROUTER_STATUSES,
-}
-
 WAIT_KINDS = (
     "date", "block", "hold", "account", "machine", "game", "route",
     "bundle", "dependency", "owner", "pause", "capacity", "provider",
 )
 
-RECORD_KINDS = ("result", "done", "handoff", "end", "status_line", "wait_reason")
+RECORD_KINDS = ("result", "done", "handoff", "end", "wait_reason")
 
 KEY_RX = re.compile(
     r"^(" + "|".join(re.escape(k) for k in sorted(KEYS, key=len, reverse=True)) + r"):(.*)$"
@@ -568,23 +522,6 @@ def format_evidence(fields):
     clean = {key: (fields.get(key, COULD_NOT_LOOK) if isinstance(fields, dict) else COULD_NOT_LOOK) for key in KEYS}
     encoded = json.dumps(clean, ensure_ascii=False).replace(";", "\\u003b")
     return EVIDENCE_PREFIX + encoded
-
-
-def parse_evidence(evidence):
-    """Extract the result_fields JSON dict from a hand-off record's evidence string; absent or unreadable fields read COULD NOT LOOK."""
-    if not isinstance(evidence, str):
-        return _empty_result()
-    idx = evidence.find(EVIDENCE_PREFIX)
-    if idx < 0:
-        return _empty_result()
-    start = idx + len(EVIDENCE_PREFIX)
-    try:
-        obj, _ = json.JSONDecoder().raw_decode(evidence, start)
-    except ValueError:
-        return _empty_result()
-    if not isinstance(obj, dict):
-        return _empty_result()
-    return {key: obj.get(key, COULD_NOT_LOOK) for key in KEYS}
 
 
 # ---- strict writer check for RESULT.md / DONE.md -------------------------------------------------------------------
@@ -1088,31 +1025,6 @@ def check_end_record(rec, table=None):
     return errors
 
 
-def check_status_line(rec):
-    """Strict writer check for a lane status line: fixed status/decision list, NOT READ: <plain cause>, guiding_prose on why."""
-    if not isinstance(rec, dict):
-        return ["MALFORMED status_line: record must be a JSON object; repair: pass a status line dict"]
-    errors = []
-    lane = str(rec.get("lane") or "").strip()
-    if lane not in LANE_STATUSES:
-        errors.extend(check_enum("lane", lane, sorted(LANE_STATUSES)))
-        allowed_statuses = sorted({s for vals in LANE_STATUSES.values() for s in vals})
-    else:
-        allowed_statuses = LANE_STATUSES[lane]
-    status = rec.get("status") if "status" in rec else rec.get("decision")
-    errors.extend(check_enum("status", status, allowed_statuses))
-    item = str(rec.get("item") or "").strip()
-    if not item:
-        errors.append("MALFORMED item: subject item id is missing; repair: include `item` on the status line")
-    why = str(rec.get("why") or "").strip()
-    if why:
-        if NOT_READ_RX.match(why) or COULD_NOT_LOOK in why or RAW_FATAL_RX.search(why):
-            errors.extend(check_not_read_text("why", why))
-        else:
-            errors.extend(check_free_text(why, label="why"))
-    return errors
-
-
 def check_wait_reason(rec):
     """Strict writer check for a wait reason: fixed wait kind, NOT READ: <plain cause>, guiding_prose on reason."""
     if not isinstance(rec, dict):
@@ -1148,8 +1060,6 @@ def check_record(kind, rec, table=None):
         return check_handoff_record(rec, table=table)
     if kind == "end":
         return check_end_record(rec, table=table)
-    if kind == "status_line":
-        return check_status_line(rec)
     if kind == "wait_reason":
         return check_wait_reason(rec)
     return check_enum("kind", kind, RECORD_KINDS)
@@ -1321,7 +1231,7 @@ def main(argv=None):
     rd.add_argument("file")
     rd.add_argument("--classify", action="store_true", help="return reading class (not-read / value) and cause per field")
     cr = sub.add_parser("check-record", help="check a component record against fixed lists and guiding_prose.py")
-    cr.add_argument("--kind", required=True, choices=("handoff", "end", "status_line", "wait_reason"))
+    cr.add_argument("--kind", required=True, choices=("handoff", "end", "wait_reason"))
     cr_src = cr.add_mutually_exclusive_group(required=True)
     cr_src.add_argument("--json", help="JSON object of the record")
     cr_src.add_argument("--file", help="path to JSON file of the record")

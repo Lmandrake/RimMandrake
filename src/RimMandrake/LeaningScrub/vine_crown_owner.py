@@ -91,7 +91,7 @@ def collect(session,seal):
 def main(argv=None):
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--game',required=True);ap.add_argument('--manifest',required=True);ap.add_argument('--with-owner',required=True);args=ap.parse_args(argv)
  import vine_startup as S
- S.gate();S.stop_order();V.need(args.with_owner.strip(),'quote his actual attendance words')
+ S.stop_order();V.need(args.with_owner.strip(),'quote his actual attendance words')
  seal=json.loads(Path(args.manifest).read_text());V.need(seal.get('removed_from_main') is True and seal.get('capture_stopped') is True,'original sidecar lifecycle is incomplete')
  current=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();V.need(current==seal['published_sha'],'same published original Crown build is required')
  contract=json.loads((ROOT/'design/concepts/LeaningScrub/version/judge_look_scenes.json').read_text())
@@ -101,10 +101,8 @@ def main(argv=None):
   try:
    V.need(session.fixture.get('sha256')==seal['sha'],'owner sidecar native bytes changed')
    data=collect(session,seal);path=(Path(session.run_dir)/'crown_owner_native.json').resolve();path.write_text(json.dumps(data,sort_keys=True,indent=2,default=str)+'\n');print(str(path),flush=True)
-   # The fresh reader sees committed contract + native scene/captures. The
-   # builder's numerical reading never supplies that reader's verdict.
-   judged=subprocess.run([sys.executable,str(ROOT/'src/RimMandrake/rimflow/judge_beside.py'),'look','LeaningScrub','live_game','--sha',current,'--scene','sc_crown','--no-restage','the owner-attended Crown flight lives in this process: no command stages it again'],cwd=ROOT)
-   return 1 if data['faults'] else judged.returncode
+   print('next: a fresh judge (rm-judge) reads the captures named in that file; these numbers are no verdict',flush=True)
+   return 1 if data['faults'] else 0
   finally:
    # Owner scene/judge finish before the original full flyer-free range is
    # restored. Never leave an inactive live flyer behind for another range.

@@ -108,17 +108,6 @@ def t_a_non_python_brief_counts_whole():
               and h(SRC, name) != h(sub(SRC, ("module doc: one", "two")), name))
 
 
-def t_the_docstring_commit_of_2026_11_24_keeps_the_hash():
-    # the real edit of 6cfd21b97c, on today's file
-    with open(os.path.join(HERE, "coverage_judge.py"), encoding="utf-8") as f:
-        cj = f.read()
-    new, old = "and only his\nword or the Conductor's act on the item lifts it.", "and only his own\nword on the item lifts it."
-    flips = cj.replace(new, old, 1) if new in cj else cj.replace('"""', '"""planted words ', 1)
-    check("the-docstring-commit-of-2026-11-24-keeps-the-hash", flips != cj and h(flips) == h(cj))
-    check("the-docstring-commit-of-2026-11-24-keeps-the-hash: a prompt edit moves it",
-          h(sub(cj, ("You are the coverage judge", "You are a coverage judge"))) != h(cj))
-
-
 def t_an_edited_docstring_leaves_the_row_calibrated():
     with tempfile.TemporaryDirectory() as root:
         path, reg = os.path.join(root, "b.py"), os.path.join(root, "cal.json")
@@ -291,7 +280,6 @@ def main():
     t_a_docstring_the_program_reads_counts()
     t_a_file_that_does_not_parse_counts_whole()
     t_a_non_python_brief_counts_whole()
-    t_the_docstring_commit_of_2026_11_24_keeps_the_hash()
     t_an_edited_docstring_leaves_the_row_calibrated()
     t_an_edit_the_look_never_reaches_keeps_the_hash()
     t_an_edit_the_look_reaches_moves_the_hash()

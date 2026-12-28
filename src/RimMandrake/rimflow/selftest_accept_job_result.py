@@ -155,105 +155,6 @@ def status_outside_the_three_is_named():
               f"status_outside_the_three_is_named: output must name STATUS and valid values: {out!r}")
 
 
-def free_text_end_still_routes():
-    import detached_helper as DH
-    import handoff_record as HR
-    import job_result as JR
-    import model as LM
-    import whole_jobs as WJ
-
-    with tempfile.TemporaryDirectory(prefix="accept_job_result_route_") as tmp:
-        root = Path(tmp)
-        ledger = root / "ledger.jsonl"
-        journal = root / "handoffs.jsonl"
-        writers = root / HR.WRITERS_FILE
-        log = root / "conductor.log"
-        job_dir = root / "job_prose"
-        job_dir.mkdir()
-        prose_file = job_dir / "RESULT.md"
-        prose_file.write_text("I fixed the thing and ran some checks. Looks good to me!\n", encoding="utf-8")
-
-        table = HR.load_routes()
-        writers.write_text(json.dumps({
-            "writers": {w: {"state": "live", "since": HR.iso(HR.utcnow()), "why": "test", "by": "selftest"}
-                        for w in table["writers"]},
-            "last": {},
-        }), encoding="utf-8")
-
-        ledger.write_text(json.dumps({
-            "event": "file", "id": ITEM, "seat": "BENCH", "ts": LM.stamp(NOW),
-            "title": "Fixture ticket", "kind": "task", "for": "BENCH",
-        }) + "\n", encoding="utf-8")
-
-        with patch.multiple(LM, EVENTS=str(ledger), ITEMS=str(root / "items"), CLOSED=str(root / "items/closed")), \
-                patch.dict(os.environ, RIMFLOW_LEDGER=str(ledger), RIMFLOW_ITEMS=str(root / "items"),
-                           RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers),
-                           RM_CONDUCTOR_LOG=str(log), RM_DISPATCHER_STATE=str(root), RM_UNDER_SELFTEST="1"):
-            # 1) Baseline expected receiver for whole_jobs on an open ticket, done outcome
-            expected_wj_to, _, _ = HR.route({
-                "writer": "whole_jobs", "ticket": ITEM, "ticket_state": "open",
-                "about": "run:rm-gemini-job-prose", "kind": "job ended: done",
-                "outcome": "done", "reason": "-",
-            }, table)
-
-            rec = {"unit": "rm-gemini-job-prose", "host": WJ.ARCH, "job": str(job_dir),
-                   "request": {"provider": "gemini", "model": "gemini-4-neon-high", "effort": "high"}}
-            result = {"outcome": "done", "state": "whole_returned", "result_path": str(job_dir)}
-            WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
-
-            wj_records = [r for r in HR.state(HR.read_events(journal)).values()
-                          if r.get("writer") == "whole_jobs" and r.get("about") == "run:rm-gemini-job-prose"]
-            check(len(wj_records) == 1, f"free_text_end_still_routes (whole_jobs): expected 1 record, got {wj_records}")
-            if wj_records:
-                wrec = wj_records[0]
-                check(wrec["to"] == expected_wj_to,
-                      f"free_text_end_still_routes (whole_jobs): routed to {wrec['to']!r}, expected {expected_wj_to!r}")
-                check(JR.EVIDENCE_PREFIX in (wrec.get("evidence") or ""),
-                      f"free_text_end_still_routes (whole_jobs): evidence missing {JR.EVIDENCE_PREFIX!r}")
-                fields = JR.parse_evidence(wrec.get("evidence") or "")
-                check(isinstance(fields, dict) and set(fields.keys()) == set(JR.KEYS),
-                      f"free_text_end_still_routes (whole_jobs): missing fields in evidence: {fields!r}")
-                check(fields and all(v == JR.COULD_NOT_LOOK for v in fields.values()),
-                      f"free_text_end_still_routes (whole_jobs): plain prose fields must read COULD NOT LOOK: {fields!r}")
-
-            # 2) Detached helper end step on plain prose
-            raw = DH.end_raw(
-                {"unit": "rm-detached-bench-prose-1", "item": ITEM},
-                "success (exited 0)",
-                {"state": "open", "notes": [], "rest": {}},
-                [], False, False, None, "none",
-                "I fixed it in prose.", NOW,
-            )
-            expected_dh_to, _, _ = HR.route(raw, table)
-            end_rec, step = DH.write_end_record(raw, HR.parse_iso(LM.stamp(NOW)), result_path=str(prose_file))
-            check(end_rec is not None, f"free_text_end_still_routes (detached): record not written: {step}")
-            if end_rec is not None:
-                check(end_rec["to"] == expected_dh_to,
-                      f"free_text_end_still_routes (detached): routed to {end_rec['to']!r}, expected {expected_dh_to!r}")
-                check(JR.EVIDENCE_PREFIX in (end_rec.get("evidence") or ""),
-                      f"free_text_end_still_routes (detached): evidence missing {JR.EVIDENCE_PREFIX!r}")
-                fields = JR.parse_evidence(end_rec.get("evidence") or "")
-                check(isinstance(fields, dict) and set(fields.keys()) == set(JR.KEYS),
-                      f"free_text_end_still_routes (detached): missing fields in evidence: {fields!r}")
-                check(fields and all(v == JR.COULD_NOT_LOOK for v in fields.values()),
-                      f"free_text_end_still_routes (detached): plain prose fields must read COULD NOT LOOK: {fields!r}")
-
-            # 3) Prompts/footers tell runs to use result_template.md and run job_result.py check
-            prompt = WJ.job_prompt({"item": ITEM, "title": "T", "effect": "cmd:true", "brief": "B", "provider": "gemini"})
-            for name, instructions, result_path in (
-                ("whole_jobs.job_prompt", prompt, "{job}/RESULT.md"),
-                ("detached_helper.FOOTER", DH.FOOTER, "Transient/RESULT.md"),
-                ("detached_helper.DIRECT_FOOTER", DH.DIRECT_FOOTER, "Transient/RESULT.md"),
-            ):
-                words = " ".join(instructions.split())
-                check("Write your final result in the form of `design/specs/2026-12-07-one-decider/"
-                      f"result_template.md` as `{result_path}`" in words,
-                      f"{name} must tell the job to write {result_path} using the result template")
-                check("Before you end, check it with "
-                      f"`python3 src/RimMandrake/rimflow/job_result.py check {result_path}`" in words,
-                      f"{name} must tell the job to check {result_path} before ending")
-
-
 def coined_status_value_is_named():
     with tempfile.TemporaryDirectory(prefix="accept_job_result_coined_") as tmp:
         lines = [
@@ -309,7 +210,6 @@ def main():
         complete_result_passes,
         missing_untested_line_is_named,
         green_without_red_is_named,
-        free_text_end_still_routes,
         status_outside_the_three_is_named,
         coined_status_value_is_named,
         pronoun_without_subject_is_named,

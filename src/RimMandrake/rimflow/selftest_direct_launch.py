@@ -113,7 +113,7 @@ def t_a_lane_launch_of_a_direct_line_gets_the_short_brief():
 
 # ---- the launch ---------------------------------------------------------------------------------------------------
 
-def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, load=None, items=None, launcher=None):
+def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, switch=None, load=None, items=None, launcher=None):
     """-> (rc, printed, opener calls, launch calls)."""
     calls, launched = [], []
 
@@ -130,10 +130,10 @@ def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, l
             return launcher(*a, **k)
         return 0, "DETACHED stub"
     saved = (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH.launch, DH.OWN_LAUNCH, DH.prose_before, DH.prose_after,
-             os.environ.get("RM_ROLE_UNIT"), DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER)
+             os.environ.get("RM_ROLE_UNIT"), DH.LOAD_READER, DH.PARK_READER, DH.SWITCH_READER)
+    DH.SWITCH_READER = switch or (lambda spec: None)
     DH.PARK_READER = items or (lambda: {})  # no provider order or park in these fixtures
     DH.LOAD_READER = load or (lambda: {"cores": 16, "load1": 0.0, "load5": 0.0})   # the machine's load is no fixture
-    DH.HAND_ROUTER_FX = router if router is not None else {"router_binds": False}
     DH.DIRECT_OPENER, DH.DIRECT_KNOWN = opener, (lambda: set(known))
     DH.launch = DH.OWN_LAUNCH = stub_launch
     DH.prose_before = (lambda b, i: (None, prose or ""))
@@ -146,7 +146,7 @@ def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, l
             rc = DH.main(argv)
     finally:
         (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH.launch, DH.OWN_LAUNCH, DH.prose_before, DH.prose_after, ru,
-         DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER) = saved
+         DH.LOAD_READER, DH.PARK_READER, DH.SWITCH_READER) = saved
         os.environ.pop("RM_ROLE_UNIT", None)
         if ru is not None:
             os.environ["RM_ROLE_UNIT"] = ru
@@ -253,7 +253,7 @@ def t_a_direct_retry_refuses_while_the_line_has_a_live_remote_run():
 def t_a_worker_never_launches_it_opens_an_open_line():
     rc, out, calls, launched = _main(BASE + ["--direct", "fix the smoke sign"], env_unit="rm-detached-bench-x-1")
     check(rc == 0 and calls and calls[0][:3] == ["direct", "open", "open"] and not launched
-          and "list lane starts it once" in out,
+          and "no program starts it" in out,
           "from a launched run nothing starts and nothing is refused: the line opens open for the lane", (rc, calls, out))
     rc, out, calls, launched = _main(["launch", "--seat", "STEVE", "--brief", "b", "--budget-usd", "1",
                                       "--direct", "fix the smoke sign"])
@@ -279,29 +279,14 @@ def t_a_refused_launch_writes_no_mark():
     """A Conductor-window --direct launch that the router, the machine's load line or a missing cap refuses writes no
     ledger event: the line opens (or the ticket is marked mine) only after every refusal has passed. 2026-12-12: fifteen
     refused hand launches each published a `direct mark ... mine` (RIMMANDRAKE_FIX_DISPATCHER_CLONES_RUN_OLD_CODE_FILES_REWRITTEN)."""
-    shut = {"router_binds": True,
-            "router_route": lambda req: {"provider": None, "why": "pinned machine Archmagi is closed: over its line"}}
-    rc, out, calls, launched = _main(BASE + ["--direct", "fix the smoke sign"], router=shut)
-    check(rc == 2 and not calls and not launched and "pinned machine" in out,
-          "a router refusal writes no line and starts nothing", (rc, calls, out[-200:]))
-    rc, out, calls, launched = _main(BASE + ["--direct", "take it", "--item", TICKET_ID], known={TICKET_ID}, router=shut)
-    check(rc == 2 and not calls and not launched, "a router refusal marks no filed ticket mine", (rc, calls))
-    snapshot = {"machines": {}, "accounts": {}, "lanes": {}, "waiting_policy": {"enabled": False}}
-    for label, extra_args, known, holds, stops, reason in (
+    for label, extra_args, known, switch, reason in (
         ("the filed ticket", ["--direct", "take it", "--item", TICKET_ID], {TICKET_ID},
-         {"Pyrelands": {"why": "owner hold"}}, "", "owner hold"),
-        ("the filed ticket", ["--direct", "take it", "--item", TICKET_ID], {TICKET_ID},
-         {}, lambda spec: "pipe off item:" + TICKET_ID if spec["item"] == TICKET_ID else None, "pipe off item:"),
+         lambda spec: "pipe off item:" + TICKET_ID if spec["item"] == TICKET_ID else None, "pipe off item:"),
         ("a new direct line", ["--direct", "fix the smoke sign"], (),
-         {"Pyrelands": {"why": "owner hold"}}, "", "owner hold"),
-        ("a new direct line", ["--direct", "fix the smoke sign"], (),
-         {}, lambda spec: "pipe off mod:Pyrelands" if spec["mod"] == "Pyrelands" else None, "pipe off mod:Pyrelands"),
+         lambda spec: "pipe off mod:Pyrelands" if spec["mod"] == "Pyrelands" else None, "pipe off mod:Pyrelands"),
     ):
-        rc, out, calls, launched = _main(
-            BASE + extra_args + ["--env", "RM_CONTROL_MOD=Pyrelands"],
-            known=known,
-            router={"router_binds": True, "router_snapshot": snapshot, "holds": holds, "stops": stops},
-        )
+        rc, out, calls, launched = _main(BASE + extra_args + ["--env", "RM_CONTROL_MOD=Pyrelands"], known=known,
+                                         switch=switch)
         check(rc == 2 and reason in out and not calls and not launched,
               "%s refuses %s before any mark or start" % (reason, label), (rc, calls, out[-200:]))
     heavy = (lambda: {"cores": 2, "load1": 90.0, "load5": 90.0, "load15": 90.0})

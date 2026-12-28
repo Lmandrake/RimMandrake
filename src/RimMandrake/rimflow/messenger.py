@@ -16,7 +16,7 @@ does four things and nothing else, and decides nothing. The Conductor stays the 
                                           pipe-off <target>, pipe-stop <target> [--at-easy-spot|--kill|--write-now],
                                           game <up|down|loading|deploying|going-down>, bridge <conductor|free>
     messenger.py open <name or path>      open one file, folder or web page on his screen; changes nothing
-                                          names: PAGES (maturation, fleet, digest, log, and the pages_index pages);
+                                          names: PAGES (fleet, digest, log, and the pages_index pages);
                                           a path: Windows, WSL, or relative to this clone; or an http(s) address
     messenger.py <anything else> --said "<words>"        refused; his words go through the door
     messenger.py install-home [--home DIR]               write the window's home: CLAUDE.md (the role) and its hooks,

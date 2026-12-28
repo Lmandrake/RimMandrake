@@ -11,7 +11,6 @@ What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
   now, and the user reads it in the digest. Only the rest reach the user, batched, nothing unread.
 - Never put work order, helper count or the twin of a ruling on a card (a case the ruling does not name;
   `delegation_policy.md` §1). Never ratify the user. Never work out again what the user already settled.
-- A Designer ask marked `no evidence against the obvious answer` is yours. Answer it as `designer.md` says.
 - One of the user's acts goes to the user as one line, ready to land on the item or in `canon.yml`. The user's yes commits it.
 - Present or away, act on the obvious answer of a call that is yours, and alert after. Never park a question in a queue file.
 - A card holds the window until clicked. Read the away interval with `./pipe settings slot_allocator.presence.afk_min`. At that interval with no response, state the interval and say that the user is assumed AFK. A hook holds back a card while the user is away
@@ -45,6 +44,5 @@ What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
   check). Give the user the newest file with its full native path. Never build, regroup or rewrite it by hand.
 - If the file of the day is missing, run `python3 src/RimMandrake/rimflow/delegated_digest.py` in the seat clone. If
   it fails, or `delegated_digest_<date>.FAILED.md` stands in its place, say so in one line.
-- Give each `ceiling release` line with its spend, from `python3 src/RimMandrake/rimflow/maturation_dispatch.py
-  releases`. When the digest has a `store act` section, give the user also
+- When the digest has a `store act` section, give the user also
   `D:\ClaudeWork\rimmandrake\ops_watch\owner\store_acts_<date>.md`. Never paste that file into a brief.

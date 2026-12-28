@@ -2,7 +2,7 @@
 
 Code: `src/RimMandrake/rimflow/game_lock.py` (all of it), `src/RimMandrake/rimflow/cli.py` (`lock_reading`, `lock_holder`, `_mirror_bridge`, `_who_lines`, `_bridge_who`, `_lock_view`, `_live_other`, the take, idle and release decisions of `bridge` for ArchBig and for `--host`), `src/RimMandrake/rimflow/host_guard.py` (`acquire`, `crossing`), `src/RimMandrake/rimflow/maturation.py` (`bridge_idle`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`lock_says`, the driven-game line of `pick_game`), `src/RimMandrake/Utils/game_instance.py` (`status_lines`, `_driver`), `src/RimMandrake/rimflow/control.py` (`game_lines`, the game lines of `show` and `why`), `src/RimMandrake/Utils/rmpaths.py` (the data-root cache), `src/RimMandrake/rimflow/model.py` (`game_a_lock_path`,
 `game_a_lock_record`, `bridge_gate`), `src/RimMandrake/rimflow/driver_lock.py` (`process_alive` of a WSL holder seen from Windows, `my_identity` of a Windows process, `clone_key`, the `clone` and `role_unit` a take
-records), and the ArchBig readers `testq.bridge_holder`, `bridgetools/build.py` `bridge_holder`,
+records), and the ArchBig readers `bridgetools/build.py` `bridge_holder`,
 `seat_restart.bridge_reading` and `wrapup.World.game_a_hold`; the readers of who drives each game
 `game_lock.query_all` (MATURATION_NOW's games line), `preflight_bridge.c_bridge_lease` (check O02, item
 `RIMMANDRAKE_MOVE_GAME_DRIVER_READERS_OFF_BRIDGE_FILE_TWO_LEFT`), `handoff.bridge_lines`
@@ -145,7 +145,7 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   free the moment it is gone.
 
 - **the-old-shared-file-is-neither-written-nor-read.** A take or release writes no `BRIDGE_SHARED.json`, and one left
-  on disk names no holder anywhere. `model.bridge_gate`, `testq`, `seat_restart` and `wrapup` name ArchBig's holder from
+  on disk names no holder anywhere. `model.bridge_gate`, `seat_restart` and `wrapup` name ArchBig's holder from
   its lock, with the unit and clone that took it, and read it free the moment its process is gone.
 
 - **bridge-gate-reads-each-local-games-lock.** `model.bridge_gate` judges any game on the local machine (ArchBig and
@@ -169,26 +169,5 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   The timed calls start no process (counted at `subprocess.Popen`; a per-call spawn was the 233 ms defect), on every
   run. When the load average passes half the cores, a wall reading over 50 ms is printed UNMEASURED and the spawn count
   decides (measured 2026-11-21: 36-43 ms quiet; 109-130 ms inside `./publish`'s side-by-side door tests).
-
-- **the-two-last-glance-file-readers-read-every-game-from-the-lock.** `preflight_bridge.c_bridge_lease` reads the lock
-  of its own process's game (`RM_GAME_INSTANCE`, ArchBig by default) and `game_lock.query_all` reads every game
-  of this machine, each through `game_lock.query`; neither opens the BRIDGE glance file. With no glance file anywhere,
-  a held ArchBig and a free ArchSmall read as `game_lock.py query all` reads them. An unreadable lock reads UNMEASURED
-  by its cause, never FREE and never held. A free game under `pipe off game:<g>` is his hold, never FREE. The
-  equivalence run `selftest_game_driver_readers.py` compares the old readers (frozen copies, fed the glance file that
-  a frozen copy of the retired printer writes from the same lock) with the new on fixture cases, and with `--recorded`
-  on every lock kept on this machine. Measured 2026-11-22: 227 kept locks and 4 clone glance files, no unclassed
-  difference; 8 planted faults in the new readers, 8 caught.
-
-- **the-handoff-and-flowworks-p-b1-read-the-lock-and-nothing-prints-a-glance-file.** The handoff's `- Bridge:` lines
-  (`handoff.bridge_lines`) are `game_lock.query_all`'s lines, one per game; a lock that cannot be read is its game's
-  COULD NOT LOOK line, never `unknown` and never FREE. FlowWorks's P-B1 (`preflight_flowworks.p_b1`) PASSes only when
-  this seat or this process tree holds the lock of its own process's game, read with `game_lock.query(pipe=False)`
-  (his `pipe off` is O02's question, not P-B1's); a holder whose process is gone holds nothing; an unreadable lock is
-  UNMEASURED. Neither opens a BRIDGE glance file, and `rimflow` has no printer of one (`cli._mirror_bridge`,
-  `model.write_bridge_file` are gone). The same equivalence run covers both (item
-  `RIMMANDRAKE_MOVE_TWO_MORE_GLANCE_READERS_CENSUS_MISSED`). Measured 2026-11-22: red on 2d45788d5c (16 FAIL); green
-  after; `--recorded` 227 kept locks, 3719 reader verdicts, no unclassed difference; 9 planted faults in the two new
-  readers, 9 caught (`glance_reader_mutations.py` beside this page).
 
 Later lists beside this page: `polish.md`, `next_version.md`.

@@ -52,7 +52,6 @@ check("1 the binding has a live-proof A1", bool(proof))
 own_site = RR.proof_lines(text, RR.SITE_LINE).get("A1") or ""
 check("1 A1 has its own live-site line (AerialProbe answers only on Find.CurrentMap)", bool(own_site))
 check("1 the site asks for a game with a map", "--game" in own_site.split())
-check("1 the site command is one the lane accepts", bool(own_site) and RL.refused_site(own_site) is None)
 check("1 site_for hands the lane that line", RR.site_for(text, "A1") == own_site)
 check("1 GimmeSomeSlack is the deployed mod", "GimmeSomeSlack" in " ".join(
     m.group("mods") for m in map(RR.LIVE_MODS.match, text.splitlines()) if m))

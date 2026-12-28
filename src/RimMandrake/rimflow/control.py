@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""control: the ONE control store of the Maturation Pipeline, and `pipe`, its one-line command surface.
+"""control: the ONE control store of every launch, and `pipe`, its one-line command surface.
 
 Item RIMMANDRAKE_BUILD_PIPELINE_CONTROL_ONE_LINERS_NO_BUILD_PROCESS; design
 design/specs/2026-11-18-pipeline-control-surface/03-merged.md (option M: SQLite, a library, no daemon).
@@ -19,9 +19,9 @@ The store is one SQLite file (WAL) on ext4, outside every clone: ~/.local/state/
 publish, a clone or git: an act binds the moment its transaction commits, because every launch reads the store at the
 moment of launch (admit) and again when the unit itself starts (its ExecCondition, the `condition` verb).
 
-  switches      one row per (scope, layer). scope: all | mod:<M> | stage:<S> | item:<ID> | family:<F> | role:<R> |
+  switches      one row per (scope, layer). scope: all | mod:<M> | item:<ID> | family:<F> | role:<R> |
                 game:<G> (one game: an in-game run's spec names its game).
-                layer: control (`pipe off`, `pipe stop`, `maturation_dispatch.py pause`) or owner (his hold, imported
+                layer: control (`pipe off`, `pipe stop`) or owner (his hold, imported
                 from mod_owner_hold.json with his words). Any live row on one of a run's scopes refuses it. `pipe on`
                 lifts the control row only: his owner row stays (`mod_owner_hold.py lift` lifts it, with his words or as the
                 Conductor's lift, CONDUCTOR_LIFT).
@@ -29,16 +29,7 @@ moment of launch (admit) and again when the unit itself starts (its ExecConditio
                 state: admitted -> started (its ExecCondition passed) -> ended | killed; or cancelled (a `pipe off`
                 committed first), refused (the condition found it no longer authorised), fail_launch (systemd-run said
                 no), abandoned (reconcile: it never started and its launcher is gone).
-  reservations  a consumable held for a run: held -> charged at VALIDATED settlement, or released; charged -> voided.
-  grants        more of a consumable for a mod in one accounting window (`pipe grant <Mod> look +N`).
-  queue         the advancing order (`pipe queue top|bottom|move|drop|add`): a position per mod and, apart from it, its
-                membership (critique 23); the tick's advancing list reads it (queue_apply).
-  mod_models    one mod's builder launches pinned to a model (`pipe model <Mod> fable|default`; mod_model.py).
-  adjustments   the typed counts and limits (`pipe set|add|reset|limit`): a count's delta at a revision, a limit's
-                value; `pipe undo <act>` is a compensating act, refused with the later acts it would break.
-  voids         one row per voided run; voiding twice changes nothing. A void never moves a stage.
-  faults        the system-fault meter: every fail_system settlement (its own alarm, FAULT_LIMIT a day per mod). A void
-                or a system fault charges nothing and its spend is not the mod's (card, 2026-11-18).
+  voids         one row per voided run; voiding twice changes nothing.
   stops         a stop order for a live run (`pipe stop --write-now | --at-easy-spot`), delivered INTO the running agent
                 by its Claude Code PostToolUse hook (`hook` verb: one indexed lookup, silent when there is none).
   acts          the append-only audit: id, revision, who, UTC and Pacific time, why, his words, before, after.
@@ -46,26 +37,24 @@ moment of launch (admit) and again when the unit itself starts (its ExecConditio
 The pause ordering contract (critique 2 of 02-gpt.md): `pipe off` commits a new revision AND cancels every
 admitted-but-unstarted run in its scope in ONE transaction; every unit launch_unit starts carries
 `ExecCondition=control.py condition <run>`, which in one transaction either marks the run started (still admitted, no
-switch blocks it) or marks it refused and releases its reservations. So after `pipe off` returns, nothing that had not
+switch blocks it) or marks it refused. So after `pipe off` returns, nothing that had not
 already passed its condition can begin; one that had is reported live, and `pipe stop` stops it.
 
 An unreadable, missing, corrupt or locked store: admit refuses everything (CONTROL UNREADABLE: <cause>), the condition
 skips the unit, `pipe show` prints `CONTROL UNREADABLE: <cause>` (never "nothing is off"), and `pipe doctor` names the
-fix. `pipe init --import` is the only thing that creates the production store. `pipe stop <unit> --kill` still kills by
+fix. `pipe init` is the only thing that creates the production store. `pipe stop <unit> --kill` still kills by
 unit name when the store cannot be read (emergency stopping never waits on it).
 
-  pipe on|off <all|Mod|stage|item|family:F|role:R|game:G> --why ... [--owner-said ...]
+  pipe on|off <all|Mod|item|family:F|role:R|game:G> --why ... [--owner-said ...]
                          game:ArchBig holds one game (any game name, any case; game:a still works): no run starts
                          on it; in-game runs go to the other game
   pipe stop <scope|unit> --write-now|--at-easy-spot|--kill --why ... [--deadline 5m]
   pipe show [Mod] [--json]   pipe why <Mod>   pipe log [-n N]
-  pipe void <run> --why ...   pipe grant <Mod> look +N --why ... --owner-said ...|--per-ruling ...
+  pipe void <run> --why ...
   pipe settings [name]   pipe set <name> <value> --why ... [--rev N]
-  pipe set|add|reset|limit|queue ...   (consumable counts, limits and the queue: pipeline_control.py)
   pipe undo <act> --why ...
-  pipe model <Mod> <fable|default> --why ...   that mod's builders on that model, their caps scaled to its price
   pipe model <conductor|messenger> <model> [effort] [--effort <lvl>] --why ...   seat window model/effort (applies at next restart, no publish)
-  pipe init [--import]   pipe doctor
+  pipe init   pipe doctor
 Exit codes: 0 done, 2 refused, 3 could not look (the store is unreadable), 4 failed (an error that is neither).
 Every write prints at most 3 lines (before -> after; act id + revision; the undo command). Selftest: selftest_control.py.
 """
@@ -105,39 +94,20 @@ OK, REFUSED, UNREADABLE, FAILED = 0, 2, 3, 4
 LAUNCH_REFUSED_RC = 75              # the rc launch_unit returns for a refused launch (systemd-run was never called)
 LAUNCH_EXEC_ABSENT_RC = 76          # ... when an executable the unit names is absent here (systemd-run was never called)
 LAUNCH_EXEC_FAILED_RC = 77          # ... when the unit's start check never ran (systemd failed it at EXEC): nothing ran
-FAULT_LIMIT = 3                     # fail_system settlements per mod in 24 h before the system-fault alarm
 LAYERS = ("control", "owner")
 FAMILIES = {                        # the launch families of the re-measure (02m-remeasure.md) and later, plus the test probe
     "detached": "detached_helper.launch (rm-detached-*): builders, stewards, fixers, holders, judges",
-    "role": "role_launch.launch (rm-role-*): the Dispatcher's scheduled roles and the Designer chain",
-    "designer_cleanse": "designer_cleanse.py fleet unit",
-    "cert_rerun": "maturation_dispatch.cert_rerun_unit",
-    "card_look": "maturation_dispatch.launch_card_look (rm-card-look-*): judge beside a mod version",
-    "look_cal": "maturation_dispatch.look_cal_unit (rm-look-cal-*): the look judges' brief calibrated before a card look",
-    "game_deploy": "maturation_dispatch.game_deploy_unit (rm-game-deploy-*): a mod's game copy deployed, zero tokens",
-    "preflight": "maturation_dispatch.preflight_unit (rm-preflight-*): a mod version's Stage 2 preflight, zero tokens",
-    "walk_look": "maturation_dispatch.walk_look_unit (rm-walk-look-*): a mod's walk staged on a free game and a fresh judge's look before his walk",
-    "visit_read_queue": "visit_fix_reads.launch_helper: records visit read jobs beside the live visit, zero tokens",
+    "role": "role_launch.launch (rm-role-*): the Dispatcher's scheduled roles",
     "stop_resume": "stop_resume.py sweep unit",
     "left_open_continue": "left_open_continue.py run unit (<run>-continue): a run that ended with work left",
     "result_form_repair": "result_form_repair.py run unit (<run>-form): a run whose RESULT was faulty in form, resumed once for the form",
-    "testq": "testq/steward.py wake unit",
     "probe": "selftest probes (rm-probe-*)",
     "job_watch": "job_watch.py tick (rm-job-watch): ends a run's long sleep, starts a stopped art queue, tells the Conductor of other waste; launches nothing",
-    "idle_play": "idle_play/fill.py tick (rm-idle-play): long plays of the finished mods on idle headless games, zero tokens",
-    "list_effect": "list_effect.py tick (rm-list-effect): runs list items' outcome checks, closes what holds; launches nothing",
-    "list_dispatch": "list_dispatch.py tick (rm-list-dispatch): one detached helper per list item whose outcome check fails",
-    "codex_lane": "codex_lane.py work unit (rm-codex-lane-*): one Codex try of one test-proven list ticket, in its own scratch clone",
-    "quiet_scan": "quiet_scan.py tick (rm-quiet-scan): one Sonnet run that reads quiet files while no mod step is live",
-    "outside_review_land": "outside_review_lander.py tick (rm-outside-review-land): lands the outside reviewer's records-only branches; launches nothing",
-    "outside_reviewer_keep": "outside_reviewer_keeper.py tick (rm-outside-reviewer-keep): keeps the Archmagi Gemini outside reviewer running in a scratch clone",
     "follow_through": "follow_through.py tick (rm-follow-through): files and launches the week's fresh follow-through audit reader",
     "game_watch": "game_watch_tick.py tick (rm-game-watch): stops a local game whose broken episode is old enough; launches nothing",
-    "art_judge": "art_eval/auto_judge.py run (rm-arteval-autojudge): judges finished art-eval renders",
+    "idle_play": "idle_play/fill.py tick (rm-idle-play): long plays of the finished mods on idle headless games, zero tokens",
     "chronicle_scan": "chronicle/tools/full_scan.py run (rm-chronicle-scan): the chronicle's full scan, Gemini and GPT readers",
 }
-STAGES = ("intake", "designer", "preflight", "offline_build", "blind_challenge", "in_game", "pre_human", "his_walk",
-          "passed")
 STOP_MODES = ("write_now", "at_easy_spot", "kill")
 # what a writing stop leaves behind: "continue" (the default) carries the run on in a fresh run once the cause of the
 # stop is gone (its scope switch lifted, the account gate open to a new run: left_open_continue); "end" ends the work
@@ -167,14 +137,6 @@ SETTINGS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS settings (
   name TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL, rev INTEGER NOT NULL, act TEXT NOT NULL REFERENCES acts(id))
 """
-ROUTE_MARKS_SQL = """
-CREATE TABLE IF NOT EXISTS route_marks (
-  machine TEXT NOT NULL, harness TEXT NOT NULL, account TEXT NOT NULL,
-  state TEXT NOT NULL, cause TEXT NOT NULL, reason_kind TEXT NOT NULL, probe TEXT NOT NULL,
-  marked_at REAL NOT NULL, last_failure_at REAL NOT NULL, failures INTEGER NOT NULL DEFAULT 1,
-  last_probe_at REAL, last_probe_result TEXT, cleared_at REAL, cleared_why TEXT,
-  alarm_subject TEXT, act TEXT, PRIMARY KEY (machine, harness, account))
-"""
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS acts (id TEXT PRIMARY KEY, rev INTEGER NOT NULL UNIQUE, ts REAL NOT NULL, at TEXT,
@@ -185,27 +147,15 @@ CREATE TABLE IF NOT EXISTS switches (scope TEXT NOT NULL, layer TEXT NOT NULL, w
 CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, family TEXT NOT NULL, mod TEXT,
   item TEXT, stage TEXT, role TEXT, model TEXT, state TEXT NOT NULL, rev INTEGER, admitted_at REAL, started_at REAL,
   ended_at REAL, result TEXT, why TEXT, pid INTEGER, host TEXT, spec TEXT, pid_identity TEXT);
-CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY AUTOINCREMENT, run TEXT NOT NULL, mod TEXT NOT NULL,
-  resource TEXT NOT NULL, win TEXT NOT NULL DEFAULT '', qty INTEGER NOT NULL, state TEXT NOT NULL, at REAL,
-  settled_at REAL, why TEXT, pid INTEGER, host TEXT, pid_identity TEXT, UNIQUE (run, mod, resource, win));
-CREATE TABLE IF NOT EXISTS grants (id INTEGER PRIMARY KEY AUTOINCREMENT, mod TEXT NOT NULL, resource TEXT NOT NULL,
-  win TEXT NOT NULL DEFAULT '', qty INTEGER NOT NULL, act TEXT, why TEXT, owner_said TEXT, at REAL);
 CREATE TABLE IF NOT EXISTS voids (run TEXT PRIMARY KEY, mod TEXT, act TEXT, why TEXT, owner_said TEXT, at REAL);
-CREATE TABLE IF NOT EXISTS faults (id INTEGER PRIMARY KEY AUTOINCREMENT, run TEXT, mod TEXT, resource TEXT, why TEXT,
-  at REAL);
 CREATE TABLE IF NOT EXISTS refusals (id INTEGER PRIMARY KEY AUTOINCREMENT, at REAL, unit TEXT, family TEXT, mod TEXT,
   why TEXT);
 CREATE TABLE IF NOT EXISTS stops (id INTEGER PRIMARY KEY AUTOINCREMENT, unit TEXT NOT NULL, run TEXT, mode TEXT NOT NULL,
   act TEXT, why TEXT, at REAL, deadline REAL, state TEXT NOT NULL, seen_at REAL, seen_n INTEGER DEFAULT 0,
   ended_at REAL, said TEXT);
-CREATE TABLE IF NOT EXISTS adjustments (id INTEGER PRIMARY KEY AUTOINCREMENT, act TEXT NOT NULL, mod TEXT NOT NULL,
-  res TEXT NOT NULL, kind TEXT NOT NULL, verb TEXT, delta INTEGER, value INTEGER, state TEXT NOT NULL DEFAULT 'live',
-  undone_by TEXT, at REAL);
-CREATE TABLE IF NOT EXISTS queue (mod TEXT PRIMARY KEY, pos REAL, member INTEGER NOT NULL DEFAULT 1, act TEXT, at REAL);
 CREATE INDEX IF NOT EXISTS runs_state ON runs (state);
-CREATE INDEX IF NOT EXISTS res_acct ON reservations (mod, resource, win, state);
 CREATE INDEX IF NOT EXISTS stops_unit ON stops (unit, state);
-""" + SETTINGS_SCHEMA + ";" + ROUTE_MARKS_SQL + ";"
+""" + SETTINGS_SCHEMA + ";"
 
 
 class Unreadable(Exception):
@@ -302,7 +252,7 @@ def connect(p=None, timeout=3.0, *, read_only=False):
     """-> an open connection to an initialised store. Raises Unreadable (with its cause) on anything else."""
     p = p or db_path()
     if not os.path.exists(p):
-        raise Unreadable("not initialised: %s does not exist (create it with `pipe init --import`)" % p)
+        raise Unreadable("not initialised: %s does not exist (create it with `pipe init`)" % p)
     if not os.access(p, os.R_OK if read_only else os.R_OK | os.W_OK):
         raise Unreadable("permission denied on %s" % p)
     try:
@@ -459,60 +409,16 @@ def concepts_dir():
     return os.environ.get("RM_CONTROL_CONCEPTS") or os.path.join(REPO, "design", "concepts")
 
 
-def _mod_stage(mod, concepts=None):
-    """-> the mod's stage string from <concepts_dir>/<mod>/version/stage_record.json, or None when absent or unreadable.
-    Reads the stage record JSON directly so `pipe show` respects RM_CONTROL_CONCEPTS and never imports maturation.py
-    (which is absent in minimal-clone tests and adds heavy startup imports to a fast verb)."""
-    p = os.path.join(concepts or concepts_dir(), key(mod), "version", "stage_record.json")
-    try:
-        with open(p, encoding="utf-8") as f:
-            rec = json.load(f)
-    except (OSError, ValueError):
-        return None
-    return rec.get("stage") if isinstance(rec, dict) else None
-
-
-def advancing_mods(p=None):
-    """-> the advancing mods from their one home in the control store: `mod_pipeline.advancing` ordered and filtered
-    by any `pipe queue` acts in `queue`, read from one SQLite snapshot (or from SteveDesktop's pushed snapshot copy).
-    Raises Unreadable or SettingMissing when absent."""
-    if p is None:
-        import control_snapshot as SNAP
-        if SNAP.use_snapshot():
-            return SNAP.snapshot_advancing()
-    c = read(p)
-    try:
-        c.execute("BEGIN")
-        import control_settings as S
-        base = [key(m) for m in S.setting("mod_pipeline.advancing", conn=c)]
-        rows = _queue_rows(c)
-        return _queue_order(rows, base) if rows else base
-    except sqlite3.Error as e:
-        raise Unreadable(_err(e))
-    finally:
-        c.close()
-
-
-def known_mods(advancing_only=False):
-    """-> the pipeline's mods: the store's advancing list, then (unless advancing_only) every concept folder
-    (this tree's). RM_CONTROL_MODS="A,B" names them for a test."""
+def known_mods():
+    """-> every concept folder of this tree. RM_CONTROL_MODS="A,B" names them for a test."""
     env = os.environ.get("RM_CONTROL_MODS")
     if env is not None:
         return [m for m in env.split(",") if m]
-    out = []
-    try:
-        out = advancing_mods()
-    except (Unreadable, Refused):
-        pass
-    if advancing_only:
-        return out
     d = concepts_dir()
     try:
-        out += sorted(x for x in os.listdir(d) if os.path.isdir(os.path.join(d, x)) and x not in out
-                      and not x.startswith(("_", ".")))
+        return sorted(x for x in os.listdir(d) if os.path.isdir(os.path.join(d, x)) and not x.startswith(("_", ".")))
     except OSError:
-        pass
-    return out
+        return []
 
 
 def mod_folders():
@@ -532,7 +438,7 @@ def mod_folders():
 
 
 def scope_of(t, strict=True, unseeded=False):
-    """'all' | 'Mod' | 'mod:M' | 'stage:S' | 'item:ID' | a RIMMANDRAKE_/RIMMASTER_ id | 'family:F' | a family name |
+    """'all' | 'Mod' | 'mod:M' | 'item:ID' | a RIMMANDRAKE_/RIMMASTER_ id | 'family:F' | a family name |
     'role:R' -> the canonical scope. Raises Refused with the nearest names. unseeded: a mod with a shipping folder
     and no place in the pipeline yet is a mod too (`pipe off|on`: an admitted mod is switched off before its seed;
     RIMMANDRAKE_HOLD_NEW_CONCEPT_DISABLED_DESIGNER_CHAINS)."""
@@ -548,11 +454,6 @@ def scope_of(t, strict=True, unseeded=False):
         return "unit:" + (name[:-len(".service")] if name.endswith(".service") else name)
     if kind == "item" or (kind is None and (name.startswith("RIMMANDRAKE_") or name.startswith("RIMMASTER_"))):
         return "item:" + name
-    if kind == "stage" or (kind is None and name in STAGES):
-        if name not in STAGES:
-            raise Refused("no stage %r; stages: %s" % (name, ", ".join(difflib.get_close_matches(name, STAGES, 3, .3)
-                                                                       or STAGES)))
-        return "stage:" + name
     if kind == "family" or (kind is None and name in FAMILIES):
         if name not in FAMILIES:
             raise Refused("no launch family %r; families: %s" % (name, ", ".join(FAMILIES)))
@@ -566,7 +467,7 @@ def scope_of(t, strict=True, unseeded=False):
         except game_names.GameNameError as e:
             raise Refused(str(e))
     if kind not in (None, "mod"):
-        raise Refused("no scope kind %r (all, mod:, stage:, item:, family:, role:, game:, unit:)" % kind)
+        raise Refused("no scope kind %r (all, mod:, item:, family:, role:, game:, unit:)" % kind)
     m = key(name)
     if strict:
         mods = known_mods()
@@ -587,8 +488,6 @@ def run_scopes(spec):
         out.append("mod:" + key(spec["mod"]))
     for m in spec.get("mods") or []:    # a fleet over several mods: any one held or off refuses it
         out.append("mod:" + key(m))
-    if spec.get("stage"):
-        out.append("stage:" + spec["stage"])
     if spec.get("item"):
         out.append("item:" + spec["item"])
     if spec.get("role"):
@@ -632,7 +531,7 @@ def _live(row, now):
 # `pipe off game:`): they bind there beside Archmagi's copy. A `game:` letter is machine-local (`game:a` on Archmagi
 # is ArchBig; on SteveDesktop it is Steve1), so Archmagi's copy's `game:` switches never bind on SteveDesktop
 # (HARNESS_REPAIR_CAUSE_4847DE7F, 2026-12-11: `pipe off game:ArchBig` act ct_000944 refused Steve1's `rw_game.sh down`).
-# Every other switch there (his holds; mod, all, family, stage and role offs) is the copy's. 2026-12-05: SteveDesktop's
+# Every other switch there (his holds; mod, all, family and role offs) is the copy's. 2026-12-05: SteveDesktop's
 # store kept his Graffiti hold (ct_000030) after the Conductor lifted it on Archmagi (ct_000630), and the launcher and
 # the fresh reader there refused Graffiti work for it.
 LOCAL_SCOPES = ("item:", "unit:", "game:")
@@ -701,14 +600,6 @@ def blocking(c, scopes, now=None):
     return sorted(rows, key=lambda r: (0 if r["layer"] == "owner" else 1, scopes.index(r["scope"])))
 
 
-# The design-only allowance (item RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS): `pipe off <Mod>
-# --design-ok` keeps every build, test, deploy and in-game run of the mod off and admits its Designer, as
-# `mod_owner_hold.py allow-design` does for a designer_cleanse pass on his hold. Why: a switch on the whole mod refused the
-# Designer too (DirectSun, admission_proposal.md), and the Conductor lifted the switch by hand for design text (act
-# ct_000302). It never opens his owner hold. The Designer's roles, as maturation_autonomy.DESIGNER_ROLES names them.
-DESIGNER_ROLES = ("Designer", "DesignerCodex")
-
-
 def _extra(r):
     try:
         return json.loads(r["extra"]) if r["extra"] else {}
@@ -716,28 +607,12 @@ def _extra(r):
         return {}
 
 
-def design_passes(r, spec):
-    """-> True when switch row `r` is a control `pipe off <Mod> --design-ok` and `spec` is that mod's Designer run
-    (family role, a role of DESIGNER_ROLES): the allowance lets it through. Pure."""
-    return (r["layer"] == "control" and str(r["scope"]).startswith("mod:") and bool(_extra(r).get("design_ok"))
-            and (spec or {}).get("family") == "role" and (spec or {}).get("role") in DESIGNER_ROLES)
-
-
-def cert_rerun_passes(r, spec):
-    """-> True when switch row `r` is a control `pipe off <Mod>` and `spec` is a zero-token `cert_rerun` for that
-    mod: spends zero tokens, drives no game, edits no mod code. Never passes his owner hold (`layer == 'owner'`),
-    `all` off, `family:cert_rerun` off, or any other switch. Pure."""
-    return (r["layer"] == "control" and str(r["scope"]).startswith("mod:")
-            and (spec or {}).get("family") == "cert_rerun"
-            and str(r["scope"])[4:] == key((spec or {}).get("mod") or ""))
-
-
 # The Conductor's pass of a broad off (item RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO): a hand launch
 # was refused by `all` off (2026-11-29 12:03 PM PST), so the Conductor switched `all` on, launched and switched it off;
 # in those two gaps the ticket lane started two runs his order had stopped. A launch spec that carries `despite_off`
 # (the Conductor's WHY: `detached_helper.py launch --despite-off`) passes the control-layer off of `all` and of its own
 # family, and no switch moves. His owner hold, the one-mod rule and every narrow off (a mod, a game, an item, a unit, a
-# stage, a role) still refuse it. A launched run (RM_ROLE_UNIT set) that gives it is refused at admission.
+# role) still refuse it. A launched run (RM_ROLE_UNIT set) that gives it is refused at admission.
 def despite_off_passes(r, spec):
     """-> True when switch row `r` is a control off of `all` or of the run's own family and `spec` carries the
     Conductor's despite_off WHY. Pure."""
@@ -751,7 +626,7 @@ def despite_off_passes(r, spec):
 # reader each refused it (2026-12-05). A spec that carries `ordered_fix` ({why, by, per_ruling|owner_said}: the
 # Conductor window's or the owner's order, from `detached_helper.py launch --ordered-fix`, or a hand gate's --ordered)
 # passes the control-layer off of the mods it names, of `all` and of its own family, and the one-mod rule. His owner
-# hold and every narrow off (an item, a unit, a game, a stage, a role) still refuse it. Each pass is an act of kind
+# hold and every narrow off (an item, a unit, a game, a role) still refuse it. Each pass is an act of kind
 # ordered_fix that names who ordered it, why and what it passed. Rules: root CLAUDE.md §A fault of form is repaired
 # where it is found, "His word and the Conductor's act are not refused".
 HAND_ORDER = "detached_helper.py launch --ordered-fix \"<why>\" (the Conductor window or the owner)"
@@ -877,79 +752,16 @@ def except_kind_passes(r, spec):
 
 
 def run_passes(r, spec):
-    """-> True when an allowance of the run lets it through switch row `r` (design-only, zero-token cert_rerun on a
-    mod switched OFF, the Conductor's despite_off, an ordered fix, or a despite_hold on its own game). Pure."""
+    """-> True when an allowance of the run lets it through switch row `r` (the Conductor's despite_off, an ordered fix, or a despite_hold on its own game). Pure."""
     provider = _extra(r).get("provider")
     return ((r["layer"] == "control" and provider in ("claude", "codex", "gemini")
              and (provider != run_provider(spec) or except_kind_passes(r, spec)))
-            or design_passes(r, spec) or cert_rerun_passes(r, spec)
             or despite_off_passes(r, spec) or ordered_fix_passes(r, spec) or despite_hold_passes(r, spec))
 
 
-STAGE3_NON_BUILDER_ROLES = ("steward", "fixer", "repair", "judge")
-
-
-def _is_claude_stage3_builder(spec):
-    """-> True when `spec` is a Claude Stage 3 offline builder launch (tick autobuild, certificate red-decider builder,
-    report-cards builder, `maturation.py launch` at offline_build, or a continuation of one). Stewards, fixers, judges
-    and non-mod work return False. Pure."""
-    spec = spec or {}
-    if spec.get("family") != "detached" or spec.get("stage") != "offline_build":
-        return False
-    if spec.get("work") in ("art", "design", "pipeline"):
-        return False
-    if spec.get("role") in STAGE3_NON_BUILDER_ROLES:
-        return False
-    prov = spec.get("provider")
-    if prov and str(prov).strip().lower() != "claude":
-        return False
-    if spec.get("role") == "builder" or spec.get("report_cards"):
-        return True
-    item = str(spec.get("item") or "").upper()
-    return (item.startswith("RIMMANDRAKE_AUTOBUILD_")
-            or (item.startswith("RIMMANDRAKE_GREEN_") and item.endswith("_RED_DECIDER"))
-            or (item.startswith("RIMMANDRAKE_PROVE_") and item.endswith("_RED_SEEN_OWED")))
-
-
-def _build_provider_refusal(c, spec):
-    """-> a rule row {layer: 'rule', scope, why} when `spec` is a Claude Stage 3 builder and `mod_pipeline.build_provider`
-    in the control store routes Stage 3 builds away from Claude (or cannot be read), else None. Runs inside the
-    admission / start-check transaction so stale runners, mid-tick races, continuations and hand launches cannot start a
-    Claude Stage 3 builder while build_provider is gemini or codex."""
-    if not _is_claude_stage3_builder(spec):
-        return None
-    import control_settings as S
-    mod = spec.get("mod")
-    scope = ("mod:" + key(mod)) if mod else "stage:offline_build"
-    try:
-        raw = S.setting("mod_pipeline.build_provider", conn=c)
-    except Exception as e:  # noqa: BLE001 - a missing or unreadable setting fails closed, never falls back to Claude
-        return {"layer": "rule", "scope": scope,
-                "why": "BUILD PROVIDER UNREADABLE: could not read mod_pipeline.build_provider (%s: %s); refusing "
-                       "Claude Stage 3 builder launch" % (type(e).__name__, e)}
-    prov = raw.strip().lower() if isinstance(raw, str) and raw.strip() else "claude"
-    if prov == "claude":
-        return None
-    return {"layer": "rule", "scope": scope,
-            "why": "BUILD PROVIDER: mod_pipeline.build_provider is %s; Stage 3 offline builds go to %s as whole jobs, "
-                   "not Claude (item %s). Undo: ./pipe set mod_pipeline.build_provider claude --why \"...\""
-                   % (prov, prov, spec.get("item") or "-")}
-
-
 def blocking_run(c, spec, now=None):
-    """-> blocking() over a run's scopes, less the rows whose design-only allowance, despite_off or ordered-fix pass
-    lets this run through, then the Stage 3 build-provider rule (_build_provider_refusal) and the one-mod rule's row
-    (one_mod_rule.not_advancing: layer `rule`, its why is its text) when the run is game work of a mod that is not on
-    the advancing list and carries no ordered fix."""
-    rows = [r for r in blocking(c, run_scopes(spec), now) if not run_passes(r, spec)]
-    bp = _build_provider_refusal(c, spec)
-    if bp:
-        rows = rows + [bp]
-    if valid_order((spec or {}).get("ordered_fix")):
-        return rows
-    import one_mod_rule     # the one reader of "may game work of this mod start now" (his ruling of 2026-12-02)
-    rule = one_mod_rule.not_advancing(c, spec)
-    return rows + [rule] if rule else rows
+    """-> blocking() over a run's scopes, less the rows that an allowance of the run lets it through (run_passes)."""
+    return [r for r in blocking(c, run_scopes(spec), now) if not run_passes(r, spec)]
 
 
 def own_unit(env=None):
@@ -1076,23 +888,12 @@ def describe(r):
         until = " TEMPORARY STOP, ages out in %s" % ("%d h" % (left // 3600) if left >= 3600 else "%d min" % (left // 60))
     else:
         until = " until %s" % pac(r["until"]) if r["until"] else ""
-    ok = "; its Designer runs (design text only)" if _extra(r).get("design_ok") else ""
+    ok = ""
     if _extra(r).get("provider"):
         ok += "; provider=%s" % _extra(r)["provider"]
         if _extra(r).get("except_kind"):
             ok += ", except kind %s" % "/".join(_extra(r)["except_kind"])
     return "OFF (%s, act %s at %s%s%s): %s" % (sc, r["act"], r["at_pacific"], until, ok, r["why"])
-
-
-def _release(c, where, args, why, now, fault=False):
-    """Release every held reservation matching `where` (and meter it as a system fault). -> count."""
-    rows = c.execute("SELECT * FROM reservations WHERE state='held' AND " + where, args).fetchall()
-    for r in rows:
-        c.execute("UPDATE reservations SET state='released', settled_at=?, why=? WHERE id=?", (now, why, r["id"]))
-        if fault:
-            c.execute("INSERT INTO faults (run, mod, resource, why, at) VALUES (?,?,?,?,?)",
-                      (r["run"], r["mod"], r["resource"], why, now))
-    return len(rows)
 
 
 def _in_scope(r, scope):
@@ -1104,13 +905,11 @@ def _in_scope(r, scope):
 
 
 def _cancel_in_scope(c, scope, why, now, keep=None):
-    """Cancel every admitted (unstarted) run in `scope`, releasing its reservations. keep(spec) -> True keeps one (the
-    Designer under a design-only allowance). -> [unit]."""
+    """Cancel every admitted (unstarted) run in `scope`, releasing its reservations. keep(spec) -> True keeps one. -> [unit]."""
     out = []
     for r in c.execute("SELECT * FROM runs WHERE state='admitted'").fetchall():
         if _in_scope(r, scope) and not (keep and keep(json.loads(r["spec"] or "{}"))):
             c.execute("UPDATE runs SET state='cancelled', ended_at=?, why=? WHERE id=?", (now, why, r["id"]))
-            _release(c, "run=?", (r["id"],), "cancelled before start: " + why, now)
             out.append(r["unit"])
     return out
 
@@ -1269,36 +1068,6 @@ def blocked(spec, p=None, now=None):
     return (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) if rows else None
 
 
-def blocked_with_order(spec, gate, p=None, env=None, now=None):
-    """blocked() for a gate inside a run (judge_beside.py's look): the run's own admitted order (gate_order over the
-    spec's mods) passes the control off of those mods, `all` and the one-mod rule, and the pass is one ordered_fix act
-    named for `gate`; a refusal names what the run's order covers when it does not cover the mods (order_gap). The
-    look of three ordered runs on 2026-12-15 was refused by the mod's off: its spec never carried the order
-    (RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE). -> why refused, or None. Raises Unreadable."""
-    mods = spec_mods(spec)
-    c = read(p)
-    try:
-        order = gate_order(c, mods, env=env) if mods else None
-        gap = "" if order or not mods else order_gap(c, mods, env=env)
-        if order:
-            import one_mod_rule
-            spec = dict(spec, ordered_fix=order)
-            passed = [r["scope"] for r in blocking(c, run_scopes(spec), now) if ordered_fix_passes(r, spec)]
-            rule = one_mod_rule.not_advancing(c, dict(spec, ordered_fix=None))
-            passed += [rule["why"]] if rule else []
-    except sqlite3.Error as e:
-        raise Unreadable(_err(e))
-    finally:
-        c.close()
-    why = blocked(spec, p=p, now=now)
-    if why:
-        return why + gap
-    if order and passed:
-        record_order_pass(order, gate, passed, "mod:" + ",".join(mods), p=p, now=now)
-        print("NOTE: ordered fix (%s: %s) passes %s" % (order["by"], order["why"], "; ".join(passed)), file=sys.stderr)
-    return None
-
-
 def mod_holds(p=None, now=None):
     """-> {mod: hold-shaped row} for every live switch on a mod scope (mod_owner_hold.load merges it, so every hold
     reader honours it). His owner rows carry his words and date; `pipe off <Mod>` rows read control=True."""
@@ -1315,9 +1084,8 @@ def mod_holds(p=None, now=None):
                 pass
             out[m] = row
         else:
-            out.setdefault(m, dict({"mod": m, "date": (s["date"] or ""), "said": s["why"], "control": True,
-                                    "act": s["act"], "at_pacific": s["at_pacific"], "until": s["until"]},
-                                   **({"design_ok": _extra(s)["design_ok"]} if _extra(s).get("design_ok") else {})))
+            out.setdefault(m, {"mod": m, "date": (s["date"] or ""), "said": s["why"], "control": True,
+                               "act": s["act"], "at_pacific": s["at_pacific"], "until": s["until"]})
     return out
 
 
@@ -1379,12 +1147,6 @@ def said_binding_line(s):
         "ON" if s["on"] else "OFF", s["who"] or "nobody (shipped state)", s["at"] or "-", s["why"])
 
 
-def note(kind, scope, why, after=None, p=None, now=None):
-    """One act that records without switching (a stop-live list, say). -> the act."""
-    with txn(p) as c:
-        return _act(c, kind, scope, None, after, why, now=now)
-
-
 # The Conductor may lift his hold too (owner, by card 2026-11-19: "yes... but Conductor should also be able to lift a
 # Hold. We work together, don't use me as a bottleneck alone."): cited by this item id, with the Conductor's reason.
 CONDUCTOR_LIFT = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE"
@@ -1433,14 +1195,6 @@ def lifted_owner(p=None):
     return out
 
 
-def owner_lifted_at(mod, p=None):
-    """-> epoch seconds of the latest lift of his hold on `mod` through the store (his words or the Conductor's lift),
-    or None when the store records no lift of it. Raises Unreadable. The Designer's loop brakes count from it
-    (design/specs/2026-12-10-designer-loop-brakes/boundary.md)."""
-    r = _q("SELECT MAX(ts) AS ts FROM acts WHERE kind='lift' AND scope=?", ("mod:" + key(mod),), p=p, one=True)
-    return float(r["ts"]) if r and r.get("ts") is not None else None
-
-
 def owner_lifts(p=None):
     """-> [(mod, date, his held words, his lifting words, the Conductor's reason)] of every lift of his hold through
     the store, oldest first: the mirror's `lifted` record (mod_owner_hold.mirror). His lift has the Conductor's reason
@@ -1458,6 +1212,30 @@ def owner_lifts(p=None):
     return out
 
 
+def import_owner(holds, p=None, now=None):
+    """Learn every row of his hold file the store lacks (mod_owner_hold.mirror before it
+    writes): a row of a hold he lifted is not learned, and a mod the store already holds keeps the store's row (the
+    store is the writer; the file is its mirror). Never removes a hold. -> lines."""
+    import hashlib
+    now = time.time() if now is None else now
+    out = []
+    lifted, held = lifted_owner(p), mod_holds(p, now)
+    for m, h in sorted(holds.items()):
+        if (m, h.get("date") or "", h["said"]) in lifted:   # a stale mirror row of a hold he lifted never holds again
+            out.append("owner hold %s already lifted: not imported" % m)
+            continue
+        if held.get(m, {}).get("store"):
+            out.append("owner hold %s already imported" % m)
+            continue
+        # the key carries his words: a new hold after a lift, same mod and day, is a new hold (round-four claim 10)
+        r = switch("mod:" + m, True, "his hold (mod_owner_hold.json): " + h["said"], layer="owner", said=h["said"],
+                   date=h.get("date"), idem="import:owner:%s:%s:%s" % (m, h.get("date"), hashlib.sha1(
+                       h["said"].encode("utf-8")).hexdigest()[:12]), p=p, now=now, per_ruling="mod_owner_hold.json",
+                   extra={k: v for k, v in h.items() if k == "design_allowed"} or None)
+        out.append("owner hold %s %s" % (m, "already imported" if r["replayed"] else "imported (%s)" % r["act"]["id"]))
+    return out
+
+
 def hold_owner(mod, said, date=None, p=None, now=None, extra=None):
     """Write his hold on `mod` into the store, with his words (the one writer of his hold; mod_owner_hold.py hold, then
     its mirror). The same words held again while the hold stands change nothing; after a lift they hold again.
@@ -1466,9 +1244,6 @@ def hold_owner(mod, said, date=None, p=None, now=None, extra=None):
         raise Refused("his hold carries his words (--said)")
     now = time.time() if now is None else now
     d = date or utc(now)[:10]
-    if extra is None:       # a hold held again keeps the design pass he allowed on it
-        da = mod_holds(p, now).get(key(mod), {})
-        extra = {"design_allowed": da["design_allowed"]} if da.get("store") and da.get("design_allowed") else None
     import hashlib
     idem = "hold:owner:%s:%s:%s" % (key(mod), d, hashlib.sha1(said.strip().encode("utf-8")).hexdigest()[:12])
     # the key replays only a hold that still stands: after a lift the same words, the same day, hold again
@@ -1480,772 +1255,43 @@ def hold_owner(mod, said, date=None, p=None, now=None, extra=None):
                   owner_said=said.strip(), date=d, extra=extra, p=p, now=now, idem=idem)
 
 
-def allow_design_owner(mod, said, date, p=None, now=None):
-    """Write his words allowing a design-only pass onto the store's row of his hold on `mod`. The hold stays. -> the
-    allowance. Raises KeyError when the store holds no row for it."""
-    if not (isinstance(said, str) and said.strip()):
-        raise Refused("allow-design takes his words (--said)")
-    now = time.time() if now is None else now
-    with txn(p) as c:
-        old = c.execute("SELECT * FROM switches WHERE scope=? AND layer='owner'", ("mod:" + key(mod),)).fetchone()
-        if not old:
-            raise KeyError("%s is not held" % mod)
-        try:
-            ex = json.loads(old["extra"]) if old["extra"] else {}
-        except ValueError:
-            ex = {}
-        ex["design_allowed"] = {"said": said.strip(), "date": date}
-        _act(c, "allow_design", "mod:" + key(mod), dict(old), {"design_allowed": ex["design_allowed"]},
-             "design pass allowed on his hold: %s" % said.strip(), owner_said=said.strip(), now=now)
-        c.execute("UPDATE switches SET extra=? WHERE scope=? AND layer='owner'", (json.dumps(ex), "mod:" + key(mod)))
-        out = ex["design_allowed"]
-    import control_snapshot as SNAP
-    SNAP.notify_act(p)
-    return out
-
-
-# ---------------------------------------------------------------- accounts (reserve, settle, void, grant)
-
-def _account(c, mod, resource, win, base, exclude_run=None, used=None):
-    """-> {base, granted, charged, voided, held, available} for one typed account. `used` (when the caller's own
-    records count the validated results, as the coverage judge's rounds do) stands in for the store's charges."""
-    g = c.execute("SELECT COALESCE(SUM(qty),0) FROM grants WHERE mod=? AND resource=? AND win=?",
-                  (mod, resource, win)).fetchone()[0]
-    rows = c.execute("SELECT state, run, qty FROM reservations WHERE mod=? AND resource=? AND win=?",
-                     (mod, resource, win)).fetchall()
-    charged = sum(r["qty"] for r in rows if r["state"] == "charged")
-    voided = sum(r["qty"] for r in rows if r["state"] == "voided")
-    held = sum(r["qty"] for r in rows if r["state"] == "held" and r["run"] != exclude_run)
-    if used is not None:    # the caller's own validated count, or the store's charges where it holds more (a look
-        # charged on a covered verdict counts though no refusal round shows it); the store's charges carry the same
-        # typed adjustments as `used`, so a look `pipe set|add` gives back can be reserved (slice review 7)
-        charged = max(used, _used(c, mod, resource, charged))
-    return {"base": base, "granted": g, "charged": charged, "voided": voided, "held": held,
-            "available": base + g - charged - held}
-
-
-def account(mod, resource, win="", base=0, p=None, used=None):
-    c = read(p)
-    try:
-        return _account(c, key(mod), resource, win, base, used=used)
-    except sqlite3.Error as e:
-        raise Unreadable(_err(e))
-    finally:
-        c.close()
-
-
-def _ensure_pid_identity(c, table):
-    # Upgrade older stores on the first write to this table. Old rows retain their PID-only reading.
-    if not any(col["name"] == "pid_identity" for col in c.execute("PRAGMA table_info(%s)" % table)):
-        c.execute("ALTER TABLE %s ADD COLUMN pid_identity TEXT" % table)
-
-
-def _reap(c, now):
-    """Release held reservations whose holder process is gone (same host; fenced by /proc): a crashed judge never
-    keeps its look. -> [run] released (metered as faults: the caller sounds _fault_alarm after its commit)."""
-    out = []
-    host = socket.gethostname()
-    for r in c.execute("SELECT * FROM reservations WHERE state='held' AND pid IS NOT NULL AND host=?",
-                       (host,)).fetchall():
-        if not _holder_alive(dict(r)):
-            if _release(c, "id=?", (r["id"],), "fail_system: its holder (pid %d) died before settling" % r["pid"],
-                        now, True):
-                out.append(r["run"])
-    return out
-
-
-def reserve(mod, resource, run, win="", base=0, qty=1, p=None, now=None, pid=None, used=None):
-    """Hold `qty` of one account for `run`, in one transaction: exactly one of two callers racing for the last unit
-    gets it. -> (True, account) or (False, why). Raises Unreadable (fail closed: the caller runs nothing)."""
-    now = time.time() if now is None else now
-    mod = key(mod)
-    reaped = []
-    out = _reserve(mod, resource, run, win, base, qty, p, now, pid, used, reaped)
-    for x in dict.fromkeys(reaped):     # after the commit: a dead holder's look released is a metered fault
-        _fault_alarm(x, p)
-    return out
-
-
-def _reserve(mod, resource, run, win, base, qty, p, now, pid, used, reaped):
-    with txn(p) as c:
-        reaped += _reap(c, now)
-        mine = c.execute("SELECT state FROM reservations WHERE run=? AND mod=? AND resource=? AND win=?",
-                         (run, mod, resource, win)).fetchone()
-        if mine:
-            if mine["state"] == "held":
-                return True, _account(c, mod, resource, win, base, used=used)
-            return False, "%s %s: run %s already settled this reservation (%s)" % (mod, resource, run, mine["state"])
-        acc = _account(c, mod, resource, win, base, used=used)
-        if acc["available"] < qty:
-            return False, "%s %s: none available (%s)" % (mod, resource, fmt_acct(acc))
-        _ensure_pid_identity(c, "reservations")
-        holder = pid or os.getpid()
-        identity = _pid_identity(holder)
-        c.execute("INSERT INTO reservations (run, mod, resource, win, qty, state, at, pid, host, pid_identity) VALUES "
-                  "(?,?,?,?,?, 'held', ?,?,?,?)", (run, mod, resource, win, qty, now, holder, socket.gethostname(),
-                                                    identity.value if identity.ok else None))
-        return True, _account(c, mod, resource, win, base, used=used)
-
-
-def settle(run, valid, why, p=None, now=None):
-    """Settle every reservation of `run` exactly once: valid -> charged (the run ended and its result counts on the
-    mod's merits); otherwise released and metered as a system fault. A second settle changes nothing. -> count."""
-    now = time.time() if now is None else now
-    with txn(p) as c:
-        if valid:
-            if c.execute("SELECT 1 FROM voids WHERE run=?", (run,)).fetchone():
-                return 0        # a voided run is never charged afterwards
-            return c.execute("UPDATE reservations SET state='charged', settled_at=?, why=? WHERE run=? AND "
-                             "state='held'", (now, why, run)).rowcount
-        n = _release(c, "run=?", (run,), "fail_system: " + why, now, fault=True)
-    if n:
-        _fault_alarm(run, p)
-    return n
-
-
-def give_back(run, why, p=None, now=None):
-    """Release every held reservation of `run` with no charge and no fault: its result is valid but used none of the
-    resource (a coverage look whose verdict counts as no refusal). A settled reservation changes nothing. -> count."""
-    now = time.time() if now is None else now
-    with txn(p) as c:
-        return _release(c, "run=?", (run,), "given back: " + why, now)
-
-
-def faults(mod, since_s=86400, p=None, now=None):
-    now = time.time() if now is None else now
-    r = _q("SELECT COUNT(DISTINCT run) n FROM faults WHERE mod=? AND at>=?", (key(mod), now - since_s), p, one=True)
-    return r["n"]
-
-
-def _fault_alarm(run, p=None):
-    """The system-fault meter's own alarm: FAULT_LIMIT fail_system runs on one mod in a day raise
-    control:system_faults:<mod> (refusal_contract's alarm store), so a relaunch loop that never charges is still seen.
-    Only the live store raises it (a test store's faults are its own)."""
-    try:
-        mods = [r["mod"] for r in _q("SELECT DISTINCT mod FROM faults WHERE run=?", (run,), p)]
-        for m in mods:
-            n = faults(m, p=p)
-            if n >= FAULT_LIMIT and is_live(p):
-                sys.path.insert(0, HERE) if HERE not in sys.path else None
-                import refusal_contract as RC
-                RC.alarm("control:system_faults:%s" % m, "%d runs on %s ended as system faults in 24 h (limit %d): they "
-                         "charge nothing, so find the fault (pipe log; pipe show %s)" % (n, m, FAULT_LIMIT, m),
-                         family="control")
-    except Exception as e:      # noqa: BLE001  the alarm is the meter's voice; a dead one is said, never fatal
-        print("control: the system-fault alarm could not be raised: %s" % e, file=sys.stderr)
-
-
-# ---------------------------------------------------------------- route-down marks & unknown runs
-# RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM; boundary: design/specs/2026-12-07-one-decider/route_down_boundary.md.
-
-ROUTE_MARKS_SETTING = "router.route_marks"
-ROUTE_HARNESSES = ("claude", "codex", "agy")
-ROUTE_REASON_KINDS = ("missing_program", "missing_signin", "canary_failed")
-# budget: danger=probing a sick machine on every tick (60 s or faster) adds repeated process/SSH load to a machine
-# budget: already in trouble; 300 s spaces probes per marked route while reopening promptly once repaired.
-ROUTE_PROBE_SPACING_S = 300
-
-_HARNESS_MAP = {
-    "agy": "agy",
-    "gemini": "agy",
-    "codex": "codex",
-    "claude": "claude",
-}
-
-
-def normalize_harness(name):
-    """Normalise a provider or harness name ('gemini' -> 'agy') to one of ROUTE_HARNESSES."""
-    key_name = str(name or "").strip().lower()
-    if key_name in _HARNESS_MAP:
-        return _HARNESS_MAP[key_name]
-    raise Refused("unknown harness %r (expected one of %s)" % (name, ", ".join(ROUTE_HARNESSES)))
-
-
-def route_alarm_subject(machine, harness, account):
-    return "route_down:%s:%s:%s" % (machine, normalize_harness(harness), account)
-
-
-def unknown_run_alarm_subject(unit):
-    return "unknown_run:%s" % unit
-
-
-def _claude_vault_account(account):
-    """-> named Claude account vault key (excluding generic 'claude' or invalid names), else None."""
-    import re
-    acct = str(account or "").strip()
-    if acct and acct.lower() != "claude" and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", acct) and ".." not in acct:
-        return acct
-    return None
-
-
-def route_probe_spec(harness, account=None):
-    """Cheap probe description for one harness (program answers its version; sign-in file is present)."""
-    h = normalize_harness(harness)
-    if h == "agy":
-        return "agy --version && test -f ~/.gemini/antigravity-cli/antigravity-oauth-token"
-    if h == "codex":
-        return "codex --version && test -f ~/.codex/auth.json"
-    acct = _claude_vault_account(account)
-    if acct:
-        return "claude --version && test -f ~/.claude-accounts/%s/.credentials.json" % acct
-    return "claude --version && test -f ~/.claude/.credentials.json"
-
-
-def route_marks_enabled(p=None, *, fx=None):
-    """-> (on, why) for control setting router.route_marks (shipped ON). Off or unreadable: lanes behave as before."""
-    fx = fx or {}
-    try:
-        if "route_marks" in fx:
-            val = fx["route_marks"]()
-        else:
-            sys.path.insert(0, HERE) if HERE not in sys.path else None
-            import control_settings as S
-            val = S.setting(ROUTE_MARKS_SETTING, p=p)
-    except Exception as e:  # noqa: BLE001
-        return False, "COULD NOT LOOK at %s (%s: %s)" % (ROUTE_MARKS_SETTING, type(e).__name__, e)
-    if val is True:
-        return True, "on"
-    return False, "the switch %s is off" % ROUTE_MARKS_SETTING
-
-
-def _rc_alarm_allowed():
-    """Under a test process, never mutate live RC.REAL_DIR unless RM_REFUSAL_DIR points elsewhere."""
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import refusal_contract as RC
-    if not test_process():
-        return True
-    return os.path.realpath(RC.state_dir()) != os.path.realpath(RC.REAL_DIR)
-
-
-def _ring_alarm(subject, why, *, now=None, family="route_down", detail=None, alarm_fn=None):
-    if alarm_fn is not None:
-        return alarm_fn(subject, why, now=now, family=family, detail=detail)
-    if not _rc_alarm_allowed():
-        return None
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import refusal_contract as RC
-    return RC.alarm(subject, why, now=now, family=family, detail=detail)
-
-
-def _clear_alarm(subject, why, *, now=None, by="probe", clear_fn=None):
-    if clear_fn is not None:
-        return clear_fn(subject, why, now=now, by=by)
-    if not _rc_alarm_allowed():
-        return None
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import refusal_contract as RC
-    return RC.clear(subject, why, now=now, by=by)
-
-
-def classify_route_failure(why, *, harness=None, canary=None, state=None, outcome=None,
-                           refused=False, quota_refusal=False):
-    """Classify a start failure as one of ROUTE_REASON_KINDS -> (reason_kind, cause) or (None, None).
-
-    A failed check of the work, a quota refusal, or a leave-line refusal NEVER classifies as a route failure.
-    """
-    import re
-    if refused or quota_refusal:
-        return None, None
-    if state in ("failed", "built", "whole_returned") or outcome in ("fails", "holds", "done"):
-        return None, None
-    text = str(why or "").strip()
-    low = text.lower()
-    h = normalize_harness(harness) if harness else None
-
-    if isinstance(canary, dict) and canary.get("ok") is False:
-        detail = str(canary.get("why") or text or "start canary failed")
-        return "canary_failed", "start canary not refused: %s" % detail
-    if "canary failed" in low or ("start canary" in low and ("not refused" in low or "failed" in low)):
-        return "canary_failed", text
-
-    # Sign-in of the account is absent (checked before missing_program so 'agy sign-in missing' classifies as signin).
-    if any(tok in low for tok in (
-        "sign-in", "signin", "not logged in", "no readable login", "oauth-token", "credentials.json",
-        "authentication required", "unauthenticated", "login status", "auth.json",
-    )) and any(tok in low for tok in ("missing", "absent", "not found", "no readable", "required",
-                                      "unauthenticated", "not logged in", "failed", "expired")):
-        return "missing_signin", text
-
-    # Program of the harness is absent.
-    missing_prog_patterns = (
-        # `(?<![.\w])` keeps a config folder (`.claude`, `.codex`) in a git or clone error from reading as the program.
-        (r"(?<![.\w])agy\b.*(?:not found|no such file|enoent|missing)|no agy at\b|gemini cli.*missing", "agy"),
-        (r"(?<![.\w])codex\b.*(?:not found|no such file|enoent|missing)|codex cli.*missing", "codex"),
-        (r"(?<![.\w])claude\b.*(?:not found|no such file|enoent|missing)|claude cli.*missing", "claude"),
-    )
-    for pat, prog in missing_prog_patterns:
-        if re.search(pat, low):
-            return "missing_program", "%s program not found" % prog
-    # The generic words name a missing program only when the program's own name is in the text (the real agy words are
-    # `[Errno 2] No such file or directory: 'agy'`); a git error of a scratch clone says the same words about a folder.
-    if h and re.search(r"(?<![.\w])%s\b" % re.escape(h), low) and any(
-            tok in low for tok in ("no such file or directory", "command not found", "program not found",
-                                   "executable file not found")):
-        return "missing_program", "%s program not found" % h
-
-    return None, None
-
-
-def mark_route_down(machine, harness, account, cause, *, reason_kind="missing_program", probe=None,
-                    p=None, now=None, alarm_fn=None):
-    """Mark `(machine, harness, account)` down once in the control store and ring ONE alarm on first failure.
-
-    A second failure on an already-marked route updates failure count/time only and rings nothing.
-    """
-    now = time.time() if now is None else now
-    on, why_off = route_marks_enabled(p=p)
-    if not on:
-        return {"enabled": False, "marked": False, "fresh": False, "alarm_rung": False, "why": why_off}
-    h = normalize_harness(harness)
-    if reason_kind not in ROUTE_REASON_KINDS:
-        raise Refused("unknown route reason_kind %r (expected one of %s)" % (reason_kind, ", ".join(ROUTE_REASON_KINDS)))
-    machine = _machine_id(str(machine or "").strip())
-    account = str(account or "").strip()
-    cause = str(cause or "").strip()
-    if not (machine and account and cause):
-        raise Refused("mark_route_down needs machine, account and cause")
-    probe_text = str(probe or route_probe_spec(h, account))
-    subject = route_alarm_subject(machine, h, account)
-
-    with txn(p) as c:
-        c.execute(ROUTE_MARKS_SQL)
-        prev = c.execute(
-            "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
-            (machine, h, account),
-        ).fetchone()
-        already_down = bool(prev and prev["state"] == "down")
-        if already_down:
-            failures = int(prev["failures"] or 1) + 1
-            c.execute(
-                "UPDATE route_marks SET last_failure_at=?, failures=? WHERE machine=? AND harness=? AND account=?",
-                (now, failures, machine, h, account),
-            )
-            row = dict(c.execute(
-                "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
-                (machine, h, account),
-            ).fetchone())
-        else:
-            scope = "route:%s:%s:%s" % (machine, h, account)
-            before = dict(prev) if prev else None
-            after = {"state": "down", "cause": cause, "reason_kind": reason_kind, "probe": probe_text}
-            act = _act(c, "route_down", scope, before, after,
-                       "route down (%s/%s/%s): %s" % (_machine(machine), h, account, cause), now=now)
-            c.execute(
-                "INSERT OR REPLACE INTO route_marks "
-                "(machine, harness, account, state, cause, reason_kind, probe, marked_at, last_failure_at, "
-                " failures, last_probe_at, last_probe_result, cleared_at, cleared_why, alarm_subject, act) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                (machine, h, account, "down", cause, reason_kind, probe_text, now, now, 1,
-                 None, None, None, None, subject, act["id"]),
-            )
-            row = dict(c.execute(
-                "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
-                (machine, h, account),
-            ).fetchone())
-
-    alarm_row = None
-    if not already_down:
-        alarm_why = "Route down (%s/%s/%s): %s (probe: %s)" % (_machine(machine), h, account, cause, probe_text)
-        alarm_row = _ring_alarm(subject, alarm_why, now=now, family="route_down",
-                                detail={"machine": machine, "harness": h, "account": account,
-                                        "reason_kind": reason_kind, "cause": cause, "probe": probe_text},
-                                alarm_fn=alarm_fn)
-    return {
-        "enabled": True,
-        "marked": True,
-        "fresh": not already_down,
-        "alarm_rung": not already_down,
-        "alarm_subject": subject,
-        "alarm": alarm_row,
-        "route": row,
-    }
-
-
-def route_marks(p=None, *, only_down=True):
-    """-> list of route mark dicts from the control store (empty when table not yet created)."""
-    c = read(p)
-    try:
-        exists = c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='route_marks'").fetchone()
-        if not exists:
-            return []
-        sql = "SELECT * FROM route_marks WHERE state='down' ORDER BY marked_at, machine, harness, account" if only_down \
-            else "SELECT * FROM route_marks ORDER BY machine, harness, account"
-        return [dict(r) for r in c.execute(sql).fetchall()]
-    finally:
-        c.close()
-
-
-def route_down_mark(machine, harness, account=None, *, p=None, marks=None):
-    """-> matching down mark dict for `(machine, harness, account)`, else None.
-
-    A `missing_program` or `canary_failed` mark on `(machine, harness)` covers every account on that harness/machine.
-    """
-    h = normalize_harness(harness)
-    machine = _machine_id(str(machine or "").strip())
-    if marks is None:
-        on, _ = route_marks_enabled(p=p)
-        if not on:
-            return None
-        marks = route_marks(p=p, only_down=True)
-    for m in marks:
-        if m.get("state") != "down" or _machine_id(m.get("machine")) != machine or m.get("harness") != h:
-            continue
-        if account is None or m.get("account") == account or m.get("reason_kind") in ("missing_program", "canary_failed"):
-            return m
-    return None
-
-
-def clear_route_down(machine, harness, account, why="probe passed", *, p=None, now=None, by="probe", clear_fn=None):
-    """Clear a marked-down route, record the clearing act in `acts`, and close its alarm."""
-    now = time.time() if now is None else now
-    h = normalize_harness(harness)
-    machine = _machine_id(str(machine or "").strip())
-    subject = route_alarm_subject(machine, h, account)
-    cleared_row = None
-    act_id = None
-    with txn(p) as c:
-        c.execute(ROUTE_MARKS_SQL)
-        prev = c.execute(
-            "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
-            (machine, h, account),
-        ).fetchone()
-        if not prev or prev["state"] != "down":
-            return {"cleared": False, "alarm_closed": False, "alarm_subject": subject}
-        scope = "route:%s:%s:%s" % (machine, h, account)
-        act = _act(c, "route_up", scope, dict(prev), {"state": "up", "cleared_why": why},
-                   "route cleared (%s/%s/%s): %s" % (_machine(machine), h, account, why), now=now)
-        act_id = act["id"]
-        c.execute(
-            "UPDATE route_marks SET state='up', cleared_at=?, cleared_why=?, last_probe_at=?, "
-            "last_probe_result='ok', act=? WHERE machine=? AND harness=? AND account=?",
-            (now, str(why), now, act_id, machine, h, account),
-        )
-        cleared_row = dict(c.execute(
-            "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
-            (machine, h, account),
-        ).fetchone())
-    alarm_row = _clear_alarm(subject, why, now=now, by=by, clear_fn=clear_fn)
-    return {
-        "cleared": True,
-        "alarm_closed": True,
-        "alarm_subject": subject,
-        "alarm": alarm_row,
-        "act": act_id,
-        "route": cleared_row,
-    }
-
-
-def _machine_id(m):
-    """-> the stored machine name (`SteveDesktop` for `Guardian`), matching cmd_routes."""
-    import game_names
-    return game_names.machine_id(m)
-
-
-def _is_local_machine(machine, local_machine=None):
-    """-> True when `machine` names the local host (empty/None counts as local)."""
-    import game_names
-    if not machine:
-        return True
-    here = local_machine if local_machine is not None else socket.gethostname()
-    mk = game_names.machine_key(machine)
-    hk = game_names.machine_key(here)
-    if mk and hk:
-        return mk == hk
-    return str(machine).strip().lower() == str(here).strip().lower()
-
-
-def _default_signin_paths(harness, account=None):
-    h = normalize_harness(harness)
-    home = os.path.expanduser("~")
-    if h == "agy":
-        return (os.path.join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token"),)
-    if h == "codex":
-        return (os.path.join(home, ".codex", "auth.json"),)
-    acct = _claude_vault_account(account)
-    if acct:
-        vault_root = os.environ.get("RM_ACCOUNTS_DIR") or os.path.join(home, ".claude-accounts")
-        return (os.path.join(vault_root, acct, ".credentials.json"),)
-    return (os.path.join(home, ".claude", ".credentials.json"),)
-
-
-def _remote_signin_shell(harness, account=None):
-    h = normalize_harness(harness)
-    if h == "agy":
-        return 'test -f "$HOME/.gemini/antigravity-cli/antigravity-oauth-token"'
-    if h == "codex":
-        return 'test -f "$HOME/.codex/auth.json"'
-    acct = _claude_vault_account(account)
-    if acct:
-        return 'test -f "$HOME/.claude-accounts/%s/.credentials.json"' % acct
-    return 'test -f "$HOME/.claude/.credentials.json"'
-
-
-def _default_program(harness):
-    import shutil
-    h = normalize_harness(harness)
-    if h == "agy":
-        local = os.path.expanduser("~/.local/bin/agy")
-        return shutil.which("agy") or (local if os.path.exists(local) else "agy")
-    return shutil.which(h) or h
-
-
-def _probe_remote_route(mark, h, run_cmd, canary_fn, timeout_s):
-    import shlex
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import run_host
-
-    machine = _machine_id(mark.get("machine"))
-    shown = _machine(machine)
-    target = run_host.door(machine)
-    if not target:
-        return False, "cannot probe %s remotely (no ssh door)" % shown
-
-    signin_expr = _remote_signin_shell(h, account=mark.get("account"))
-    remote_cmd = (
-        'ver=$(%s --version 2>&1) || { printf "PROBE_PROG_FAIL:%%s\\n" "$ver"; exit 11; }; '
-        '{ %s; } || { echo "PROBE_SIGNIN_FAIL"; exit 12; }; '
-        'printf "%%s\\n" "$ver"' % (h, signin_expr)
-    )
-    try:
-        res = run_cmd(run_host._ssh(target, remote_cmd), stdin=subprocess.DEVNULL,
-                      capture_output=True, text=True, timeout=timeout_s)
-    except (OSError, subprocess.SubprocessError) as exc:
-        return False, "remote probe on %s failed (%s)" % (shown, exc)
-    rc = getattr(res, "returncode", 1)
-    if rc == 11:
-        detail = " ".join(((getattr(res, "stdout", "") or getattr(res, "stderr", "")) or "").split())
-        detail = detail.removeprefix("PROBE_PROG_FAIL:").strip()
-        return False, "%s program check failed on %s: %s" % (h, shown, detail or "missing")
-    if rc == 12:
-        return False, "%s sign-in file missing on %s" % (h, shown)
-    if rc != 0:
-        detail = " ".join(((getattr(res, "stderr", "") or getattr(res, "stdout", "")) or "").split())
-        return False, "remote probe on %s exited %s: %s" % (shown, rc, detail)
-
-    if mark.get("reason_kind") == "canary_failed":
-        if canary_fn is not None:
-            try:
-                cres = canary_fn(h, machine)
-            except Exception as exc:  # noqa: BLE001
-                return False, "start canary still failing on %s: %s" % (shown, exc)
-        else:
-            py = ("import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); "
-                  "import stop_hold; print(json.dumps(stop_hold.start_canary(%r, '.', host=%r)))" % (h, machine))
-            canary_cmd = "cd %s && python3 -c %s" % (run_host.BENCH, shlex.quote(py))
-            try:
-                rc_res = run_cmd(run_host._ssh(target, canary_cmd), stdin=subprocess.DEVNULL,
-                                 capture_output=True, text=True, timeout=timeout_s)
-            except (OSError, subprocess.SubprocessError) as exc:
-                return False, "start canary probe on %s failed: %s" % (shown, exc)
-            if getattr(rc_res, "returncode", 1) != 0:
-                detail = " ".join(((getattr(rc_res, "stderr", "") or getattr(rc_res, "stdout", "")) or "").split())
-                return False, "start canary still failing on %s: %s" % (shown, detail or "exit %s" % rc_res.returncode)
-            lines = [ln.strip() for ln in (getattr(rc_res, "stdout", "") or "").splitlines() if ln.strip()]
-            try:
-                cres = json.loads(lines[-1]) if lines else None
-            except ValueError as exc:
-                return False, "start canary probe on %s returned unreadable output: %s" % (shown, exc)
-        if not (isinstance(cres, dict) and cres.get("ok")):
-            return False, "start canary still failing on %s: %s" % (shown, (cres or {}).get("why") or "not refused")
-
-    ver = (((getattr(res, "stdout", "") or "").strip().splitlines() or ["ok"])[0]).strip()
-    return True, "probe passed (%s on %s: %s)" % (h, shown, ver)
-
-
-def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=None, local_machine=None):
-    """Run one cheap probe for a marked route: program answers its version and sign-in file exists.
-
-    Local routes run directly; remote routes with an SSH door (`run_host.door`) run over SSH; remote routes with no SSH
-    door return False rather than probing locally. -> (True, detail) if healthy, else (False, cause).
-    """
-    if timeout_s is None:
-        utils = os.path.abspath(os.path.join(HERE, "..", "Utils"))
-        sys.path.insert(0, utils) if utils not in sys.path else None
-        import time_budget
-        timeout_s = time_budget.CALL_S
-    h = normalize_harness(mark["harness"])
-    run_cmd = runner or subprocess.run
-    machine = _machine_id(mark.get("machine"))
-    if not _is_local_machine(machine, local_machine=local_machine):
-        return _probe_remote_route(mark, h, run_cmd, canary_fn, timeout_s)
-    has_file = stat_fn or os.path.isfile
-    prog = h if runner is not None else _default_program(h)
-    try:
-        res = run_cmd([prog, "--version"], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout_s)
-    except (OSError, subprocess.SubprocessError) as exc:
-        return False, "%s program not found (%s)" % (h, exc)
-    if getattr(res, "returncode", 1) != 0:
-        detail = " ".join(((getattr(res, "stderr", "") or getattr(res, "stdout", "")) or "").split())
-        return False, "%s --version exited %s: %s" % (h, res.returncode, detail)
-
-    signin_paths = _default_signin_paths(h, account=mark.get("account"))
-    if not any(has_file(path) for path in signin_paths):
-        return False, "%s sign-in file missing (%s)" % (h, signin_paths[0])
-
-    if mark.get("reason_kind") == "canary_failed":
-        if canary_fn is None:
-            sys.path.insert(0, HERE) if HERE not in sys.path else None
-            import stop_hold
-            canary_fn = lambda harness, mach: stop_hold.start_canary(harness, REPO, host=mach)
-        try:
-            cres = canary_fn(h, machine)
-        except Exception as exc:  # noqa: BLE001
-            return False, "start canary still failing: %s" % exc
-        if not (isinstance(cres, dict) and cres.get("ok")):
-            return False, "start canary still failing: %s" % ((cres or {}).get("why") or "not refused")
-
-    ver = (((getattr(res, "stdout", "") or "").strip().splitlines() or ["ok"])[0]).strip()
-    return True, "probe passed (%s: %s)" % (h, ver)
-
-
-def probe_marked_routes(*, p=None, now=None, spacing_s=ROUTE_PROBE_SPACING_S, probe_fn=None, clear_fn=None):
-    """Timed pass over marked-down routes. Respects ROUTE_PROBE_SPACING_S so sick machines are not hammered."""
-    now = time.time() if now is None else now
-    on, _ = route_marks_enabled(p=p)
-    if not on:
-        return []
-    marks = route_marks(p=p, only_down=True)
-    results = []
-    for m in marks:
-        last_at = m.get("last_probe_at")
-        if last_at is not None and (now - float(last_at)) < float(spacing_s):
-            results.append({
-                "machine": m["machine"], "harness": m["harness"], "account": m["account"],
-                "action": "skipped_spacing", "next_in_s": round(float(spacing_s) - (now - float(last_at)), 1),
-            })
-            continue
-        ok, detail = (probe_fn or probe_route)(m)
-        if ok:
-            cleared = clear_route_down(m["machine"], m["harness"], m["account"], why=detail,
-                                       p=p, now=now, by="probe", clear_fn=clear_fn)
-            results.append({
-                "machine": m["machine"], "harness": m["harness"], "account": m["account"],
-                "action": "cleared", "detail": detail, "act": cleared.get("act"),
-            })
-        else:
-            with txn(p) as c:
-                c.execute(ROUTE_MARKS_SQL)
-                c.execute(
-                    "UPDATE route_marks SET last_probe_at=?, last_probe_result=? "
-                    "WHERE machine=? AND harness=? AND account=? AND state='down'",
-                    (now, str(detail), m["machine"], m["harness"], m["account"]),
-                )
-            results.append({
-                "machine": m["machine"], "harness": m["harness"], "account": m["account"],
-                "action": "still_down", "detail": detail,
-            })
-    return results
-
-
-def mark_run_unknown(unit, item, machine, why, *, p=None, now=None, alarm_fn=None):
-    """Ring ONE alarm for a started run that gives no sign of life. Never kills and never releases its claim."""
-    now = time.time() if now is None else now
-    on, why_off = route_marks_enabled(p=p)
-    if not on:
-        return {"enabled": False, "alarm_rung": False, "why": why_off}
-    subject = unknown_run_alarm_subject(unit)
-    # Check if already open in refusal_contract so custom alarm_fn is also called at most once.
-    already_open = False
-    if _rc_alarm_allowed():
-        sys.path.insert(0, HERE) if HERE not in sys.path else None
-        import refusal_contract as RC
-        row = RC._read(RC.alarms_path()).get(subject)
-        already_open = bool(isinstance(row, dict) and row.get("open"))
-    if already_open:
-        return {"enabled": True, "alarm_rung": False, "alarm_subject": subject}
-    msg = "Run %s (%s on %s) has no sign of life (unknown; claim kept, not killed): %s" % (
-        unit, item, _machine(machine) or "local", why)
-    alarm_row = _ring_alarm(subject, msg, now=now, family="unknown_run",
-                            detail={"unit": unit, "item": item, "machine": machine, "why": str(why)},
-                            alarm_fn=alarm_fn)
-    return {"enabled": True, "alarm_rung": True, "alarm_subject": subject, "alarm": alarm_row}
-
-
-def clear_run_unknown(unit, why="run confirmed", *, now=None, clear_fn=None):
-    """Close the unknown-run alarm once the owning machine confirms the run is alive or ended."""
-    now = time.time() if now is None else now
-    subject = unknown_run_alarm_subject(unit)
-    return _clear_alarm(subject, why, now=now, by="confirm", clear_fn=clear_fn)
-
-
-def _machine(m):
-    """-> the name of a machine that a person reads (Guardian), of its stored name."""
-    import game_names
-    return game_names.show_machine(m)
-
-
-def cmd_routes(o):
-    import game_names                   # a machine is stored as SteveDesktop; people read and type Guardian
-    o.machine = game_names.machine_id(o.machine)
-    if o.op == "probe":
-        res = probe_marked_routes()
-        if not res:
-            return ["routes: no marked-down routes to probe"]
-        return ["route %s/%s/%s: %s (%s)" % (_machine(r["machine"]), r["harness"], r["account"], r["action"],
-                                             r.get("detail") or "next in %ss" % r.get("next_in_s")) for r in res]
-    if o.op == "clear":
-        if not (o.machine and o.harness and o.account and o.why):
-            raise Refused("routes clear needs <machine> <harness> <account> --why <reason>")
-        r = clear_route_down(o.machine, o.harness, o.account, why=o.why, by="manual")
-        return ["route %s/%s/%s: %s" % (_machine(o.machine), o.harness, o.account,
-                                        "cleared (%s)" % r["act"] if r["cleared"] else "was not marked down")]
-    marks = route_marks(only_down=not o.all)
-    if not marks:
-        return ["routes: none marked down"]
-    return ["%s/%s/%s %s: %s (failures=%d, since %s)" % (
-        _machine(m["machine"]), m["harness"], m["account"], m["state"], m["cause"],
-        int(m.get("failures") or 0), pac(m["marked_at"])) for m in marks]
-
+# ---------------------------------------------------------------- voids
 
 def void(run, why, mod=None, owner_said=None, per_ruling=None, idem=None, p=None, now=None):
-    """Void one run: its charges are given back and its held reservations released, exactly once. A void never moves a
-    stage (`pipe show` flags a stage advanced on a voided run). -> dict."""
+    """Void one run, exactly once: its result counts for nothing and it is not carried on. -> dict."""
     now = time.time() if now is None else now
     with txn(p) as c:
         old = c.execute("SELECT * FROM voids WHERE run=?", (run,)).fetchone()
         if old:
             a = c.execute("SELECT * FROM acts WHERE id=?", (old["act"],)).fetchone()
-            return {"replayed": True, "act": dict(a) if a else {"id": old["act"], "rev": "?"}, "given": 0,
+            return {"replayed": True, "act": dict(a) if a else {"id": old["act"], "rev": "?"},
                     "mod": old["mod"]}
         rr = c.execute("SELECT * FROM runs WHERE id=? OR unit=?", (run, run)).fetchone()
         rids = {run} | ({rr["id"], rr["unit"]} if rr else set())
-        q = "SELECT * FROM reservations WHERE run IN (%s) AND state IN ('held','charged')" % ",".join("?" * len(rids))
-        res = c.execute(q, list(rids)).fetchall()
-        mod = key(mod) if mod else (rr["mod"] if rr else (res[0]["mod"] if res else None))
-        a = _act(c, "void", "run:" + run, {"charged": sum(r["qty"] for r in res if r["state"] == "charged"),
-                                           "held": sum(r["qty"] for r in res if r["state"] == "held")},
-                 {"void": True}, why, owner_said, per_ruling, idem, now=now)
+        mod = key(mod) if mod else (rr["mod"] if rr else None)
+        a = _act(c, "void", "run:" + run, None, {"void": True}, why, owner_said, per_ruling, idem, now=now)
         for x in rids:
             c.execute("INSERT OR IGNORE INTO voids VALUES (?,?,?,?,?,?)", (x, mod, a["id"], why.strip(), owner_said,
                                                                            now))
-        given = 0
-        for x in rids:
-            given += c.execute("UPDATE reservations SET state='voided', settled_at=? WHERE run=? AND state='charged'",
-                               (now, x)).rowcount
-            given += _release(c, "run=?", (x,), "voided: " + why, now)
-        # the dispatch books key runs by unit: a void by run id books the unit (RIMMANDRAKE_BOOK_PIPE_VOID_BY_UNIT_NOT_RUN_ID)
-        return {"replayed": False, "act": a, "given": given, "mod": mod, "unit": rr["unit"] if rr else run}
+        return {"replayed": False, "act": a, "mod": mod, "unit": rr["unit"] if rr else run}
 
 
 def voided(runs=None, p=None):
-    """-> the set of voided run ids (of `runs`, when given). Raises Unreadable."""
-    allv = {r["run"] for r in _q("SELECT run FROM voids", p=p)}
+    """-> the set of voided runs, by run id and by unit name (of `runs`, when given). A stop books its void under the run
+    id, and a reader asks by the unit: both names answer. Raises Unreadable."""
+    rows = _q("SELECT v.run, r.unit FROM voids v LEFT JOIN runs r ON r.id = v.run", p=p)
+    allv = {x for r in rows for x in (r["run"], r["unit"]) if x}
     return allv if runs is None else allv & set(runs)
 
 
-def carry_stop(unit, books=None, p=None):
+def carry_stop(unit, p=None):
     """-> the stop that voided `unit` and leaves it to be carried on ({act, mode, scope, then, why}), or None. Yes only
-    when EVERY void of the unit (the store's, by unit or run id, and the dispatch books' standing line `books`, from
-    run_void.active()) comes from a writing stop act (at_easy_spot or write_now) that does not end the work
-    (stop_then). A kill, a hand void (`pipe void`, `maturation_dispatch.py void`) or a stop with --end is None: that
+    when EVERY void of the unit (by unit or run id) comes from a writing stop act (at_easy_spot or write_now) that does not end the work
+    (stop_then). A kill, a hand void (`pipe void`) or a stop with --end is None: that
     run stays void and is not carried on. No void at all is None too. Raises Unreadable."""
     rr = _q("SELECT id FROM runs WHERE unit=? OR id=?", (unit, unit), p=p, one=True)
     ids = sorted({unit, "run_" + unit} | ({rr["id"]} if rr else set()))
     acts = {r["act"] for r in _q("SELECT act FROM voids WHERE run IN (%s)" % ",".join("?" * len(ids)), ids, p=p)}
-    if books and books.get("act") == "void":
-        if not books.get("control_act"):
-            return None     # a void by hand in the books, with no act of the store behind it
-        acts.add(books["control_act"])
     out = None
     for aid in sorted(acts):
         a = _q("SELECT * FROM acts WHERE id=?", (aid,), p=p, one=True)
@@ -2262,202 +1308,7 @@ def carry_stop(unit, books=None, p=None):
     return out
 
 
-def grant(mod, resource, n, why, win="", owner_said=None, per_ruling=None, idem=None, p=None, now=None, base=0,
-          used=None):
-    now = time.time() if now is None else now
-    mod = key(mod)
-    with txn(p) as c:
-        hit = _idem_hit(c, idem)
-        if hit:
-            return {"replayed": True, "act": hit, "before": None, "after": _account(c, mod, resource, win, base, used=used)}
-        before = _account(c, mod, resource, win, base, used=used)
-        a = _act(c, "grant", "mod:%s/%s@%s" % (mod, resource, win), before, {"grant": n}, why, owner_said,
-                 per_ruling, idem, now=now)
-        c.execute("INSERT INTO grants (mod, resource, win, qty, act, why, owner_said, at) VALUES (?,?,?,?,?,?,?,?)",
-                  (mod, resource, win, n, a["id"], why.strip(), owner_said, now))
-        return {"replayed": False, "act": a, "before": before, "after": _account(c, mod, resource, win, base, used=used)}
-
-
-# ---------------------------------------------------------------- typed counts and limits (slice 2), and undo
-# The consumables the pipeline counts from its own records (coverage looks, runs and verdicts, blind cycles) are typed
-# accounts here: an adjustment row per `pipe set|add|reset` (a delta written at a revision, so a run that completes
-# after a set still counts: critique 8) and per `pipe limit` (the latest live row binds; NULL = the pipeline's own
-# default). `undo` is a compensating act, refused with the later acts it would break (critique 16). Item
-# RIMMANDRAKE_TYPE_EVERY_CONSUMABLE_AS_ACCOUNT_OLD_COUNTERS_GO; readers: pipeline_control.used / .limit.
-
-ADJ_SQL = ("CREATE TABLE IF NOT EXISTS adjustments (id INTEGER PRIMARY KEY AUTOINCREMENT, act TEXT NOT NULL, mod TEXT "
-           "NOT NULL, res TEXT NOT NULL, kind TEXT NOT NULL, verb TEXT, delta INTEGER, value INTEGER, state TEXT NOT NULL "
-           "DEFAULT 'live', undone_by TEXT, at REAL)")
-
-
-def _has_adj(c):
-    """A store initialised before slice 2 has no adjustments table: it has no adjustment (empty, not unreadable)."""
-    return bool(c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='adjustments'").fetchone())
-
-
-def _adj(c, mod, res, kind):
-    if not _has_adj(c):
-        return []
-    return [dict(r) for r in c.execute("SELECT * FROM adjustments WHERE mod=? AND res=? AND kind=? AND state='live' "
-                                       "ORDER BY id", (mod, res, kind)).fetchall()]
-
-
-def _numeric(v):
-    return isinstance(v, int) and not isinstance(v, bool)
-
-
-def _used(c, mod, res, measured):
-    off = sum(r["delta"] or 0 for r in _adj(c, mod, res, "count"))
-    return max(0, measured + off) if _numeric(measured) else measured
-
-
-def _limit(c, mod, res, default):
-    rows = _adj(c, mod, res, "limit")
-    return default if not rows or rows[-1]["value"] is None else rows[-1]["value"]
-
-
-def used(mod, res, measured, p=None):
-    """The count a reader compares with its limit: the pipeline's own `measured` count plus every live adjustment,
-    never below 0 (a non-number, e.g. UNMEASURED, is returned as it is). Raises Unreadable."""
-    c = read(p)
-    try:
-        return _used(c, key(mod), res, measured)
-    except sqlite3.Error as e:
-        raise Unreadable(_err(e))
-    finally:
-        c.close()
-
-
-def limit(mod, res, default, p=None):
-    """The most allowed: the latest live `pipe limit`, else `default` (the pipeline's own setting). Raises Unreadable."""
-    c = read(p)
-    try:
-        return _limit(c, key(mod), res, default)
-    except sqlite3.Error as e:
-        raise Unreadable(_err(e))
-    finally:
-        c.close()
-
-
-def subjects(res, p=None):
-    """-> {account key}: every subject holding a live adjustment (a count or a limit) of `res`. One read for a reader that
-    judges many subjects (testpilot_route.routed: every open item), so a subject outside it reads its pipeline count and
-    default limit unasked. Raises Unreadable."""
-    c = read(p)
-    try:
-        if not _has_adj(c):
-            return set()
-        return {r[0] for r in c.execute("SELECT DISTINCT mod FROM adjustments WHERE res=? AND state='live'", (res,))}
-    except sqlite3.Error as e:
-        raise Unreadable(_err(e))
-    finally:
-        c.close()
-
-
-def set_account(mod, res, n, why, measured=None, verb="set", owner_said=None, per_ruling=None, idem=None, p=None,
-                now=None):
-    """`pipe set|add|reset <Mod> <res> <N>`: one adjustment at this revision. set/reset: the count reads N (0) now,
-    given the pipeline's own `measured` count (None or UNMEASURED: the adjustment total is pinned to N); add: moves it
-    by N. -> {"act", "before", "after", "replayed"}."""
-    if verb not in ("set", "add", "reset"):
-        raise Refused("a count is set, add or reset, not %r" % verb)
-    if not str(res or "").strip():
-        raise Refused("a count names its consumable")
-    n = 0 if verb == "reset" else int(n)
-    now = time.time() if now is None else now
-    mod = key(mod)
-    with txn(p) as c:
-        hit = _idem_hit(c, idem)
-        if hit:
-            return {"act": hit, "before": None, "after": _used(c, mod, res, measured), "replayed": True}
-        c.execute(ADJ_SQL)
-        off = sum(r["delta"] or 0 for r in _adj(c, mod, res, "count"))
-        raw = (measured + off) if _numeric(measured) else off
-        if _numeric(measured):  # the count it reads lands exactly on the clamped target: no hidden debt below 0
-            delta = max(0, (max(0, raw) + n) if verb == "add" else n) - raw
-        else:
-            delta = n if verb == "add" else n - raw
-        before = _used(c, mod, res, measured)
-        a = _act(c, verb, "mod:%s/%s" % (mod, res), {"used": before, "measured": measured},
-                 {"delta": delta, "reads": None}, why, owner_said, per_ruling, idem, now=now)
-        c.execute("INSERT INTO adjustments (act, mod, res, kind, verb, delta, at) VALUES (?,?,?, 'count', ?,?,?)",
-                  (a["id"], mod, res, verb, delta, now))
-        return {"act": a, "before": before, "after": _used(c, mod, res, measured), "replayed": False, "delta": delta}
-
-
-def set_limit(mod, res, n, why, owner_said=None, per_ruling=None, idem=None, p=None, now=None):
-    """`pipe limit <Mod> <res> <N|default>` (n None = the pipeline's own default). -> {"act", "before", "after"}."""
-    now = time.time() if now is None else now
-    mod = key(mod)
-    n = None if n in (None, "default") else int(n)
-    with txn(p) as c:
-        hit = _idem_hit(c, idem)
-        if hit:
-            return {"act": hit, "before": None, "after": _limit(c, mod, res, None), "replayed": True}
-        c.execute(ADJ_SQL)
-        before = _limit(c, mod, res, None)
-        a = _act(c, "limit", "mod:%s/%s" % (mod, res), {"limit": before}, {"limit": n}, why, owner_said, per_ruling,
-                 idem, now=now)
-        c.execute("INSERT INTO adjustments (act, mod, res, kind, verb, value, at) VALUES (?,?,?, 'limit', 'limit', ?,?)",
-                  (a["id"], mod, res, n, now))
-        return {"act": a, "before": before, "after": n, "replayed": False}
-
-
-# One mod's builder launches on a pinned model (`pipe model <Mod> fable|default`; mod_model.py, its boundary page
-# design/specs/2026-11-19-mod-model-pin/boundary.md). A row per pinned mod; lifting the pin deletes it. A store made before
-# the table existed has no pin (empty, not unreadable), as with the adjustments above.
-MODEL_SQL = "CREATE TABLE IF NOT EXISTS mod_models (mod TEXT PRIMARY KEY, model TEXT NOT NULL, act TEXT, at REAL)"
-
-
-def _has_models(c):
-    return bool(c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mod_models'").fetchone())
-
-
-def mod_models(p=None):
-    """-> {mod: model alias} of every pinned mod ({} when none is). Raises Unreadable: could not look is never none."""
-    c = read(p)
-    try:
-        if not _has_models(c):
-            return {}
-        return {r["mod"]: r["model"] for r in c.execute("SELECT mod, model FROM mod_models").fetchall()}
-    except sqlite3.Error as e:
-        raise Unreadable(_err(e))
-    finally:
-        c.close()
-
-
-def set_model(mod, model, why, owner_said=None, per_ruling=None, idem=None, p=None, now=None):
-    """`pipe model <Mod> <alias|default>`: pin the mod's builder launches to `model` (default: lift the pin). Refused,
-    naming it, for a model mod_model cannot pin or price. -> {"act", "before", "after", "replayed"}."""
-    now = time.time() if now is None else now
-    m = key(mod)
-    if not m:
-        raise Refused("pipe model names a mod")
-    after = None if model in (None, "default") else str(model).strip()
-    if after is not None:
-        sys.path.insert(0, HERE) if HERE not in sys.path else None
-        import mod_model as MM
-        try:
-            MM.pin_id(after)
-            MM.cap_scale(after)
-        except KeyError as e:   # role_launch.UnknownModel: named, nothing written
-            raise Refused(str(e))
-    with txn(p) as c:
-        hit = _idem_hit(c, idem)
-        if hit:
-            return {"act": hit, "before": None, "after": after, "replayed": True}
-        c.execute(MODEL_SQL)
-        r = c.execute("SELECT model FROM mod_models WHERE mod=?", (m,)).fetchone()
-        before = r["model"] if r else None
-        a = _act(c, "model", "mod:%s/model" % m, {"model": before}, {"model": after}, why, owner_said, per_ruling, idem,
-                 now=now)
-        if after is None:
-            c.execute("DELETE FROM mod_models WHERE mod=?", (m,))
-        else:
-            c.execute("INSERT OR REPLACE INTO mod_models (mod, model, act, at) VALUES (?,?,?,?)", (m, after, a["id"], now))
-        return {"act": a, "before": before, "after": after, "replayed": False}
-
-
+# ---------------------------------------------------------------- models and undo
 def cmd_model(o):
     sys.path.insert(0, HERE) if HERE not in sys.path else None
     import role_models as RM
@@ -2489,41 +1340,17 @@ def cmd_model(o):
                               owner_said=o.owner_said, per_ruling=o.per_ruling,
                               by_card=getattr(o, "by_card", None), idem=o.idem)
         return SEAT_M.format_write_lines(res)
-    if o.effort_pos is not None or o.effort_flag is not None:
-        raise Refused("pipe model: effort applies only to roles and seat windows (./pipe model lists them), not mod %r"
-                      % o.mod)
-    if o.model is None:
-        raise Refused("pipe model <Mod> <model> --why ... requires a model (fable, opus, sonnet, or default)")
-    if not (isinstance(o.why, str) and o.why.strip()):
-        raise Refused("--why is required")
-    sc = scope_of(o.mod, unseeded=True)     # a wrong name is refused with the nearest names, as `pipe off` does
-    if not sc.startswith("mod:"):
-        raise Refused("pipe model takes a role, a seat window or a mod (./pipe model lists the roles), not %s" % sc)
-    m = sc[4:]
-    r = set_model(m, o.model, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem)
-    if r["replayed"]:
-        return ["%s model: already applied as %s (idempotency key %s): nothing changed" % (m, r["act"]["id"], o.idem)]
-    page_now()
-    if r["after"]:
-        import mod_model as MM
-        now_ = "%s (%s), its builder caps x%g" % (r["after"], MM.pin_id(r["after"]), float(MM.cap_scale(r["after"])))
-    else:
-        now_ = "the shipped models and caps"
-    return ["%s builder model: %s -> %s; judges and the in-game driver keep theirs" % (
-                m, r["before"] or "the shipped models and caps", now_),
-            _who_line(r["act"]) + "; binds at the next launch",
-            "undo: pipe model %s %s --why \"...\"" % (m, r["before"] or "default")]
+    raise Refused("pipe model takes a role or a seat window, not %r (./pipe model lists them)" % o.mod)
 
 
-def undo(act_id, why, owner_said=None, per_ruling=None, p=None, now=None, base=0, *, by_card=None):
-    """`pipe undo <act>`: a compensating act (critique 16). A count or limit adjustment stops counting; a grant gets
-    its negative (a look already consumed shows as a deficit); an OFF is lifted only while it is still the switch's
+def undo(act_id, why, owner_said=None, per_ruling=None, p=None, now=None, *, by_card=None):
+    """`pipe undo <act>`: a compensating act (critique 16). A setting goes back to its value before; an OFF is lifted only while it is still the switch's
     own act. Refused, naming why, when a later act depends on it, when it was already undone, or for an act no undo
     inverts (void, import, hold: their own commands). A stop is withdrawn while its run has not obeyed it; an obeyed one
     says so and names the resume command; his stop (--owner-said) is withdrawn only by his word. -> {"ok", "why", "act",
     "line", "after"}."""
     now = time.time() if now is None else now
-    r = _undo(act_id, why, owner_said, per_ruling, p, now, base, by_card=by_card)
+    r = _undo(act_id, why, owner_said, per_ruling, p, now, by_card=by_card)
     if r["ok"] and r["act"]["scope"] == "all":   # the permit follows an undone all-switch too (permit-never-ghosts)
         permit_sync(p=p, now=now)
     for unit, order in r.pop("timers", ()):   # after withdrawal commits, even an already-fired timer sees it
@@ -2542,7 +1369,7 @@ def _shown(scope):
     return game_names.show_scope(scope)
 
 
-def _undo(act_id, why, owner_said, per_ruling, p, now, base, *, by_card=None):
+def _undo(act_id, why, owner_said, per_ruling, p, now, *, by_card=None):
     no = lambda w: {"ok": False, "why": w, "act": None, "line": "NOT undone: " + w, "after": None}
     with txn(p) as c:
         a = c.execute("SELECT * FROM acts WHERE id=?", (act_id,)).fetchone()
@@ -2564,41 +1391,6 @@ def _undo(act_id, why, owner_said, per_ruling, p, now, base, *, by_card=None):
             return {"ok": True, "why": None, "act": u, "after": json.loads(u["after"]), "line": S.write_lines(u)[0]}
         if by_card is not None:
             return no("--by-card is supported for settings acts")
-        adj = c.execute("SELECT * FROM adjustments WHERE act=?", (act_id,)).fetchone() if _has_adj(c) else None
-        if adj:
-            adj = dict(adj)
-            later = [dict(r) for r in c.execute(
-                "SELECT * FROM adjustments WHERE mod=? AND res=? AND kind=? AND state='live' AND id>? ORDER BY id",
-                (adj["mod"], adj["res"], adj["kind"], adj["id"])).fetchall()]
-            if adj["kind"] == "count" and adj["verb"] == "add":    # adds commute; a later set or reset pinned the count
-                later = [r for r in later if r["verb"] in ("set", "reset")]
-            if later:
-                return no("%s %s/%s is under later act(s) %s: undo those first (latest first)" % (
-                    act_id, adj["mod"], adj["res"], ", ".join(r["act"] for r in later)))
-            u = _act(c, "undo", a["scope"], {"undoes": act_id}, {"stops_counting": adj["id"]}, why, owner_said,
-                     per_ruling, undoes=act_id, now=now)
-            c.execute("UPDATE adjustments SET state='undone', undone_by=? WHERE id=?", (u["id"], adj["id"]))
-            after = (_limit(c, adj["mod"], adj["res"], None) if adj["kind"] == "limit"
-                     else sum(r["delta"] or 0 for r in _adj(c, adj["mod"], adj["res"], "count")))
-            return {"ok": True, "why": None, "act": u, "after": after, "line": "%s %s/%s: %s undone (%s now %s)" % (
-                adj["kind"], adj["mod"], adj["res"], act_id, "limit" if adj["kind"] == "limit" else "adjustment total",
-                "the pipeline default" if after is None else after)}
-        gs = [dict(r) for r in c.execute("SELECT * FROM grants WHERE act=?", (act_id,)).fetchall()]
-        if gs:
-            u = _act(c, "undo", a["scope"], {"undoes": act_id}, {"grant": -sum(g["qty"] for g in gs)}, why, owner_said,
-                     per_ruling, undoes=act_id, now=now)
-            for g in gs:
-                c.execute("INSERT INTO grants (mod, resource, win, qty, act, why, owner_said, at) VALUES (?,?,?,?,?,?,?,?)",
-                          (g["mod"], g["resource"], g["win"], -g["qty"], u["id"], why.strip(), owner_said, now))
-            g = gs[0]
-            # a look's base is its limit (1 unless `pipe limit` moved it), charges as admission reads them (slice
-            # review 8: undo reported the base-0 balance, a false deficit)
-            acc = (_account(c, g["mod"], LOOK, g["win"], _limit(c, g["mod"], LOOK, 1), used=0)
-                   if g["resource"] == LOOK else _account(c, g["mod"], g["resource"], g["win"], base))
-            return {"ok": True, "why": None, "act": u, "after": acc, "line": "%s %s (window %s): grant %s undone, "
-                    "available %d%s" % (g["mod"], g["resource"], g["win"] or "none", act_id, acc["available"],
-                                        " (a deficit: %d already consumed past it)" % -acc["available"]
-                                        if acc["available"] < 0 else "")}
         if a["kind"] == "off":
             sw = c.execute("SELECT * FROM switches WHERE scope=? AND layer='control'", (a["scope"],)).fetchone()
             if not sw or sw["act"] != act_id:
@@ -2656,268 +1448,11 @@ def _undo(act_id, why, owner_said, per_ruling, p, now, base, *, by_card=None):
                 if told else "",
                 "; each run for %s remains VOID and needs a fresh run for a counted result" % ", ".join(voided)
                 if voided else "")}
-        return no("a %s act is not inverted by undo: use its own command (pipe on/off, pipe model, maturation_dispatch.py "
-                  "unvoid, mod_owner_hold.py lift)" % a["kind"])
+        return no("a %s act is not inverted by undo: use its own command (pipe on/off, pipe model, "
+                  "mod_owner_hold.py lift)" % a["kind"])
 
 
-def import_accounts(pc_dir, p=None, now=None):
-    """Opening balances: the old pipeline_control journal's counts and limits (control.jsonl, folded) become
-    adjustments here, once each (idempotency key per key and value). -> lines."""
-    path = os.path.join(pc_dir, "control.jsonl")
-    try:
-        with open(path, encoding="utf-8") as f:
-            lines = [json.loads(x) for x in f if x.strip()]
-    except FileNotFoundError:
-        return ["old counters: no journal at %s ([] nothing to import)" % path]
-    except (OSError, ValueError) as e:
-        raise Unreadable("the old counter journal %s: %s" % (path, e))
-    st = {"counts": {}, "limits": {}}
-    for x in lines:
-        if x.get("sec") in st:
-            if x.get("after") is None:
-                st[x["sec"]].pop(x.get("name"), None)
-            else:
-                st[x["sec"]][x["name"]] = x["after"]
-    out = []
-    for sec, rows in sorted(st.items()):
-        for k, v in sorted(rows.items()):
-            mod, _, res = k.partition("/")
-            idem = "import:pc:%s:%s:%s" % (sec, k, v)
-            why = "opening balance from %s (%s)" % (path, sec)
-            r = (set_account(mod, res, int(v), why, verb="add", idem=idem, per_ruling="import", p=p, now=now)
-                 if sec == "counts" else set_limit(mod, res, v, why, idem=idem, per_ruling="import", p=p, now=now))
-            out.append("%s %s = %s %s" % (sec, k, v, "already imported" if r["replayed"] else "imported (%s)" %
-                                          r["act"]["id"]))
-    return out or ["old counters: the journal holds no count or limit ([] nothing to import)"]
-
-
-# ---------------------------------------------------------------- the queue (slice 3)
-# Item RIMMANDRAKE_ADD_PIPE_QUEUE_VERBS_QUEUE_VIEW_PRINTS_MEGABYTES. The shipped advancing list
-# (maturation_dispatch.json) is the base; a row here gives a mod a position, or takes it out (member 0) or adds it
-# (member 1, a mod the list does not ship). Order and membership are separate: a dropped mod keeps its position.
-
-Q_SQL = ("CREATE TABLE IF NOT EXISTS queue (mod TEXT PRIMARY KEY, pos REAL, member INTEGER NOT NULL DEFAULT 1, act TEXT, "
-         "at REAL)")
-QUEUE_OPS = ("top", "bottom", "move", "drop", "add")
-
-
-def _queue_rows(c):
-    if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='queue'").fetchone():
-        return {}
-    return {r["mod"]: dict(r) for r in c.execute("SELECT * FROM queue").fetchall()}
-
-
-def _queue_order(rows, mods, members_only=True):
-    mods = [key(m) for m in mods]
-    allm = mods + sorted(m for m, r in rows.items() if m not in mods and (r["member"] or not members_only))
-    keep = [m for m in allm if not members_only or (rows.get(m) or {}).get("member", 1)]
-    base = {m: i for i, m in enumerate(allm)}
-    # a positioned mod sorts by its position; an unpositioned one keeps its shipped place after them
-    return sorted(keep, key=lambda m: ((rows.get(m) or {}).get("pos") is None,
-                                       (rows.get(m) or {}).get("pos") or 0, base[m]))
-
-
-def queue_apply(mods, p=None):
-    """-> the advancing list `mods` in the store's queue order and membership (no queue act: `mods` unchanged).
-    Raises Unreadable (the tick then keeps the shipped order; admission refuses everything on that store anyway)."""
-    c = read(p)
-    try:
-        return _queue_order(_queue_rows(c), mods)
-    except sqlite3.Error as e:
-        raise Unreadable(_err(e))
-    finally:
-        c.close()
-
-
-def queue_act(op, mod, why, n=None, mods=None, owner_said=None, per_ruling=None, idem=None, p=None, now=None):
-    """`pipe queue top|bottom|move <N>|drop|add <Mod>` -> {"act", "before", "after", "replayed"} (orders of members).
-    top/bottom/move renumber every member's position in the new order; drop/add change membership only."""
-    if op not in QUEUE_OPS:
-        raise Refused("queue takes %s, not %r" % ("|".join(QUEUE_OPS), op))
-    if op == "move":
-        try:
-            n = int(n)
-        except (TypeError, ValueError):
-            raise Refused("queue move <Mod> <position>: a whole number, got %r" % (n,))
-        if n < 1:
-            raise Refused("a queue position is 1 or more, got %d" % n)
-    mod = key(mod)
-    mods = list(mods or [])
-    now = time.time() if now is None else now
-    with txn(p) as c:
-        hit = _idem_hit(c, idem)
-        if hit:
-            return {"act": hit, "before": None, "after": _queue_order(_queue_rows(c), mods), "replayed": True}
-        c.execute(Q_SQL)
-        rows = _queue_rows(c)
-        before = _queue_order(rows, mods)
-        a = _act(c, "queue", "mod:" + mod, {"order": before}, {"op": op, "n": n}, why, owner_said, per_ruling, idem,
-                 now=now)
-        unshipped = mod not in [key(m) for m in mods]
-        if op == "drop" or (op == "add" and not (unshipped and (rows.get(mod) or {}).get("pos") is None)):
-            # membership only: a dropped mod keeps its position, an added one returns to it (critique 23)
-            c.execute("INSERT OR REPLACE INTO queue (mod, pos, member, act, at) VALUES (?,?,?,?,?)",
-                      (mod, (rows.get(mod) or {}).get("pos"), 1 if op == "add" else 0, a["id"], now))
-        else:
-            # a position: every member (and the target, member or not) is renumbered in the new order, so an
-            # unshipped mod added at the end leaves the others where they were; membership is never changed here
-            order = [m for m in _queue_order(rows, mods, members_only=False) if m != mod]
-            at = 0 if op == "top" else len(order) if op in ("bottom", "add") else min(n - 1, len(order))
-            order.insert(at, mod)
-            for i, m in enumerate(order):
-                r0 = rows.get(m) or {}
-                member = 1 if (m == mod and op == "add") else r0.get("member", 1)
-                c.execute("INSERT OR REPLACE INTO queue (mod, pos, member, act, at) VALUES (?,?,?,?,?)",
-                          (m, i + 1, member, a["id"] if m == mod else r0.get("act"), now))
-        out = {"act": a, "before": before, "after": _queue_order(_queue_rows(c), mods), "replayed": False}
-    import control_snapshot as SNAP
-    SNAP.notify_act(p)
-    return out
-
-
-def shipped_advancing(p=None):
-    """-> the base advancing list from `mod_pipeline.advancing` in the control store (before `pipe queue` acts)."""
-    import control_settings as S
-    return [key(m) for m in S.setting("mod_pipeline.advancing", p=p)]
-
-
-def cmd_queue(o):
-    if not o.op or o.op == "list":
-        mods = shipped_advancing()
-        c = read()
-        try:
-            rows = _queue_rows(c)
-        finally:
-            c.close()
-        order = _queue_order(rows, mods)
-        out = _queue_order(rows, mods, members_only=False)
-        dropped = [m for m in out if m not in order]
-        return ["queue (%s): %s" % ("the shipped advancing order, no queue act" if not rows else "store",
-                                     " > ".join(order) or "[] empty"),
-                "dropped (kept in order, out of the queue): %s" % (", ".join(dropped) or "[] none"),
-                "shipped list: %s" % " > ".join(mods)]
-    if not o.mod:
-        raise Refused("pipe queue %s <Mod>" % o.op)
-    sc = scope_of(o.mod)
-    if not sc.startswith("mod:"):
-        raise Refused("pipe queue takes a mod, not %s" % sc)
-    m = sc[4:]
-    mods = shipped_advancing()
-    r = queue_act(o.op, m, o.why or "", n=o.n, mods=mods, owner_said=o.owner_said, per_ruling=o.per_ruling,
-                  idem=o.idem)
-    if r["replayed"]:
-        return ["queue %s %s: already done as %s (idempotency key %s): nothing changed" % (o.op, m, r["act"]["id"],
-                                                                                         o.idem)]
-    page_now()
-    return ["queue %s %s: %s -> %s" % (o.op, m, " > ".join(r["before"]) or "[]", " > ".join(r["after"]) or "[]"),
-            _who_line(r["act"]), "undo: pipe queue <top|bottom|move|drop|add> <Mod> --why \"...\" (a queue act is "
-                                 "changed by the next one)"]
-
-
-# ---------------------------------------------------------------- slice 4: forecast, export, containment permit
-# Item RIMMANDRAKE_FORECAST_ON_SHARED_PLANNER_DROPIN_MIRROR_DEADMAN.
-
-DEFAULT_DISPATCH_ROOT = "/home/mandrake/rm/dispatch"
-DISPATCH_ROOT = DEFAULT_DISPATCH_ROOT           # rm-maturation-dispatch.service's tree: `pipe next` runs ITS code
-PERMIT_NAME = "permit"
-DROPIN_NAME = "50-rm-control-permit.conf"
-
-
-def forecast_cmd(within="30m"):
-    """-> (the tree named, argv): `maturation_dispatch.py next --within W` from the tree the live tick runs (its own
-    decide/prioritise/admit, dry, on a moving clock: critique 19's limit, an agent's result is not forecast), else
-    this tree, said so."""
-    w = str(within or "30m").strip()
-    if not (w[:-1] if w[-1:] in "smhd" else w).isdigit():
-        raise Refused("pipe next takes a window like 30m, 2h, 1d, got %r" % within)
-    own = os.path.join(DISPATCH_ROOT, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")
-    py = _pinned_py.interpreter()
-    if os.path.isfile(own):
-        return "%s (the live tick's tree)" % DISPATCH_ROOT, [py, own, "next", "--within", w]
-    return "%s (this tree: the tick's tree has no maturation_dispatch.py)" % REPO, [
-        py, os.path.join(HERE, "maturation_dispatch.py"), "next", "--within", w]
-
-
-NEXT_BRIEF_MAX = 1500      # next-fits-a-screen: `pipe next` without --full prints fewer characters than this
-NEXT_STARTS_SHOWN = 5
-
-
-def _cut(s, n):
-    s = " ".join(str(s or "").split())
-    return s if len(s) <= n else s[:n - 1] + "…"
-
-
-def _reason_head(why):
-    """A waiting mod's reason, up to its first ` (` or `: ` (`HELD BY OWNER 2026-11-16`, `OFF by pipe`), at most 70
-    characters: mods that wait for the same reason share one line."""
-    s = " ".join(str(why or "no reason given").split())
-    cuts = [i for i in (s.find(" ("), s.find(": ")) if i >= 8]
-    return _cut(s[:min(cuts)] if cuts else s, 70)
-
-
-def forecast_brief(fc, head, limit=NEXT_BRIEF_MAX):
-    """The dispatch forecast (maturation_dispatch.forecast's JSON) in under `limit` characters: what starts, when and
-    by which rule; one line per reason the other mods wait, naming every mod; each UNMEASURED part and role cut to one
-    short line. A start is never cut; any other line past the limit is, and a last line says how many and where."""
-    mins = int(float(fc.get("within_s") or 0) // 60)
-    t0 = fc.get("at") or 0
-    out = ["%s, from %s, the next %d min (pipe next --full: every reason in full)" % (head, fc.get("at_pac", UNM), mins)]
-    starts = fc.get("launches") or []
-    for x in starts[:NEXT_STARTS_SHOWN]:
-        k = x.get("launch") or {}
-        out.append(_cut("WILL START %s (+%d min): %s %s, model %s, by %s" % (
-            x.get("at_pac", UNM), (float(x.get("at") or t0) - t0) // 60, x.get("mod"), k.get("kind", "run"),
-            k.get("model", UNM), k.get("rule", UNM)), 160))
-    if len(starts) > NEXT_STARTS_SHOWN:
-        out.append("and %d more start(s): pipe next --full" % (len(starts) - NEXT_STARTS_SHOWN))
-    if not starts:
-        out.append("NOTHING WILL START in the next %d min%s" % (mins, " (but see UNMEASURED below)"
-                                                               if fc.get("unmeasured") else ""))
-    keep = len(out)
-    groups = {}
-    for b in fc.get("blocked") or []:
-        groups.setdefault((b.get("decision"), _reason_head(b.get("why"))), []).append(str(b.get("mod")))
-    for (dec, why), mods in groups.items():
-        out.append("waits, %s, %s (%d): %s" % (dec, why, len(mods), ", ".join(mods)))
-    out += [_cut(u, 140) for u in fc.get("unmeasured") or []]
-    out += [_cut(str(r).split(";")[0], 120) for r in fc.get("roles") or []]
-    cut = 0
-    while len("\n".join(out)) > limit - 50 and len(out) > keep:
-        out.pop()
-        cut += 1
-    if cut:
-        out.append("+%d line(s) cut to fit: pipe next --full" % cut)
-    return out
-
-
-def forecast(within="30m", runner=subprocess.run, full=False):
-    """`pipe next [30m] [--full]` -> (rc, lines): the dispatch tree's own forecast, headed by the tree and its HEAD.
-    Without --full, forecast_brief of the tree's JSON (next-fits-a-screen); --full prints the tree's text whole."""
-    tree, argv = forecast_cmd(within)
-    root = tree.split(" ", 1)[0]
-    try:
-        h = runner(["git", "-C", root, "rev-parse", "--short", "HEAD"], capture_output=True, text=True, timeout=10)
-        head = h.stdout.strip() if h.returncode == 0 else "HEAD UNMEASURED (git exit %d)" % h.returncode
-        # budget: danger=a hung forecast holds the pipe command; never reached in the 14 days to 2026-11-24; no record of its
-        # budget: run
-        r = runner(argv + ([] if full else ["--json"]), capture_output=True, text=True, timeout=300)
-    except (OSError, subprocess.SubprocessError) as e:
-        return FAILED, ["pipe next: the forecast could not run (%s: %s)" % (type(e).__name__, e)]
-    if r.returncode:
-        return FAILED, ["forecast by %s at %s" % (tree, head)] + (r.stdout or "").rstrip("\n").splitlines()[-5:] + [
-            "pipe next: the forecast exited %d: %s" % (r.returncode, (r.stderr or "").strip()[-200:])]  # cut-ok: terminal display
-    if full:
-        return OK, ["forecast by %s at %s" % (tree, head)] + (r.stdout or "").rstrip("\n").splitlines()
-    try:
-        fc = json.loads(r.stdout or "")
-        if not isinstance(fc, dict):
-            raise ValueError("not an object")
-    except ValueError as e:
-        return FAILED, ["forecast by %s at %s" % (tree, head), "pipe next: the forecast's JSON cannot be read (%s); "
-                        "pipe next --full prints its text" % e]
-    return OK, forecast_brief(fc, "forecast by %s at %s" % (tree.split(" (", 1)[0], head))
-
-
+# ---------------------------------------------------------------- the acts file and the containment permit
 def export_acts(path, p=None):
     """Write every act, in revision order, as one JSON line each to `path` (replaced whole, atomically): the store's
     audit as a file a belt can commit. -> count."""
@@ -2934,6 +1469,11 @@ def export_acts(path, p=None):
         os.fsync(f.fileno())
     os.replace(tmp, path)
     return len(rows)
+
+
+# ---------------------------------------------------------------- admission and the launch primitive
+
+PERMIT_NAME = "permit"
 
 
 def permit_path(p=None):
@@ -2970,61 +1510,6 @@ def permit_sync(permit=None, p=None, now=None):
     return "permit written (%s, rev %s)" % (permit, r)
 
 
-def dropin_text(permit):
-    return ("# rm-control containment (control.py, slice 4): a unit of this prefix starts only while the control\n"
-            "# store's permit exists (permit_sync; `pipe off all` or an unreadable store removes it).\n"
-            "[Unit]\nConditionPathExists=%s\n" % permit)
-
-
-def install_dropin(prefix, permit, root=None):
-    """Write <prefix>.service.d/50-rm-control-permit.conf and daemon-reload. -> the directory. The live prefixes
-    (rm-detached-, rm-role-) are the Conductor's to install; a test uses a private rm-probe- prefix."""
-    root = root or os.path.join(os.path.expanduser("~"), ".config", "systemd", "user")
-    d = os.path.join(root, prefix + ".service.d")
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, DROPIN_NAME), "w", encoding="utf-8") as f:
-        f.write(dropin_text(permit))
-    rc, out = _systemctl(["daemon-reload"], 30)
-    if rc:
-        raise RuntimeError("daemon-reload failed (rc %d): %s" % (rc, out.strip()[:120]))  # cut-ok: exception message
-    return d
-
-
-def remove_dropin(prefix, root=None):
-    root = root or os.path.join(os.path.expanduser("~"), ".config", "systemd", "user")
-    d = os.path.join(root, prefix + ".service.d")
-    try:
-        os.unlink(os.path.join(d, DROPIN_NAME))
-        os.rmdir(d)
-    except FileNotFoundError:
-        pass
-    _systemctl(["daemon-reload"], 30)
-
-
-def fmt_acct(a):
-    return "available %d = %d base + %d granted - %d charged - %d held%s" % (
-        a["available"], a["base"], a["granted"], a["charged"], a["held"],
-        ", %d voided" % a["voided"] if a["voided"] else "")
-
-
-# ---------------------------------------------------------------- the granted coverage look
-
-LOOK = "granted_look"
-
-
-def look_window(st):
-    """-> the accounting window of a concept's granted look: the grant's time (a release applied from a grant keeps
-    its granted_at; a plain release its own time; a grant still waiting on its fixes its time), or None."""
-    rel = [x for x in (st or {}).get("coverage_releases") or [] if isinstance(x, dict)]
-    if rel:     # keyed by kind, so a plain release and a grant in the same second are two windows
-        r = rel[-1]
-        return "grant:%s" % r["granted_at"] if r.get("granted_at") else "release:%s#%d" % (r.get("at") or "", len(rel))
-    g = (st or {}).get("coverage_release_granted")
-    return "grant:%s" % (g.get("at") or "") if isinstance(g, dict) else None
-
-
-# ---------------------------------------------------------------- admission and the launch primitive
-
 def admit(spec, p=None, now=None):
     """The one admission point. In ONE transaction: refuse on any live switch in the run's scopes, on a unit already
     admitted, or on any account without enough; else reserve every resource and write the run (state admitted) with
@@ -3037,9 +1522,8 @@ def admit(spec, p=None, now=None):
         raise Refused("a launch spec names its family (%s) and its unit: %r" % (", ".join(FAMILIES), spec))
     if spec.get("mod"):
         spec["mod"] = key(spec["mod"])
-    reaped = []
     try:
-        out = _admit(spec, now, p, reaped)
+        out = _admit(spec, now, p)
     except Unreadable as e:
         if not spec.get("settings"):
             raise
@@ -3048,8 +1532,6 @@ def admit(spec, p=None, now=None):
             raise
         names = ", ".join(spec["settings"])
         raise S.SettingUnreadable(f"{names}: {e}") from e
-    for x in dict.fromkeys(reaped):     # after the commit: a dead holder's look released is a metered fault
-        _fault_alarm(x, p)
     if out.get("ok") and spec.get("despite_off_act"):  # the pass is an act: the snapshot carries it like a switch
         out["despite_off_act"] = spec["despite_off_act"]
         import control_snapshot as SNAP
@@ -3057,7 +1539,7 @@ def admit(spec, p=None, now=None):
     return out
 
 
-def _admit(spec, now, p, reaped):
+def _admit(spec, now, p):
     with txn(p) as c:
         why = None
         if spec.get("settings"):
@@ -3071,8 +1553,7 @@ def _admit(spec, now, p, reaped):
                    "gives one; path to pass: %s" % (os.environ["RM_ROLE_UNIT"].strip(), HAND_ORDER))
         if not why:
             rows = blocking_run(c, spec, now)
-            why = ((rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) + order_path(rows[0], spec)
-                   if rows else None)
+            why = describe(rows[0]) + order_path(rows[0], spec) if rows else None
         rid = "run_%s" % spec["unit"]
         replaced = None
         if not why:
@@ -3092,14 +1573,6 @@ def _admit(spec, now, p, reaped):
             elif old:
                 why = ("DUPLICATE: unit %s is already admitted (state %s): an ambiguous start is investigated, never "
                        "relaunched under the same name" % (spec["unit"], old["state"]))
-        if not why:
-            reaped += _reap(c, now)
-            for res in spec.get("resources") or []:     # the try it replaces does not hold against it
-                acc = _account(c, key(res.get("mod") or spec.get("mod")), res["resource"], res.get("win", ""),
-                               int(res.get("base", 0)), exclude_run=replaced, used=res.get("used"))
-                if acc["available"] < int(res.get("qty", 1)):
-                    why = "%s: none available (%s)" % (res["resource"], fmt_acct(acc))
-                    break
         if why:
             c.execute("INSERT INTO refusals (at, unit, family, mod, why) VALUES (?,?,?,?,?)",
                       (now, spec["unit"], spec["family"], spec.get("mod"), why))
@@ -3107,7 +1580,6 @@ def _admit(spec, now, p, reaped):
             return {"ok": False, "run": None, "why": why, "rev": rev(c)}
         if replaced:
             c.execute("DELETE FROM runs WHERE id=?", (replaced,))
-            _release(c, "run=?", (replaced,), "replaced by its re-admission %s" % rid, now)
         passed = [x for x in blocking(c, run_scopes(spec), now) if despite_off_passes(x, spec)]
         if passed:      # the pass is a control act of its own, in the digest like every act; no switch moves
             a = _act(c, "despite_off", "unit:" + spec["unit"], {"passed": [{"scope": x["scope"], "act": x["act"]}
@@ -3115,26 +1587,18 @@ def _admit(spec, now, p, reaped):
                      {"admitted": rid}, spec["despite_off"], now=now)
             spec["despite_off_act"] = a["id"]
         if valid_order(spec.get("ordered_fix")):
-            import one_mod_rule
-            rule = one_mod_rule.not_advancing(c, spec)
             passed = [x["scope"] for x in blocking(c, run_scopes(spec), now) if ordered_fix_passes(x, spec)]
-            passed += [rule["why"]] if rule else []
             if passed:  # the pass is a control act of its own: who ordered it, why, and what it passed
                 order = dict(spec["ordered_fix"], mods=spec_mods(spec), unit=spec["unit"])
                 a = _order_act(c, order, "launch", passed, "unit:" + spec["unit"], now, admitted=rid)
                 spec["ordered_fix_act"] = a["id"]
         r = rev(c)
-        _ensure_pid_identity(c, "runs")
         identity = _pid_identity(os.getpid())
         c.execute("INSERT INTO runs (id, unit, family, mod, item, stage, role, model, state, rev, admitted_at, pid, host, "
                   "spec, pid_identity) VALUES (?,?,?,?,?,?,?,?, 'admitted', ?,?,?,?,?,?)",
                   (rid, spec["unit"], spec["family"], spec.get("mod"), spec.get("item"), spec.get("stage"),
                    spec.get("role"), spec.get("model"), r, now, os.getpid(), socket.gethostname(),
                    json.dumps(spec, sort_keys=True, default=str), identity.value if identity.ok else None))
-        for res in spec.get("resources") or []:
-            c.execute("INSERT INTO reservations (run, mod, resource, win, qty, state, at) VALUES (?,?,?,?,?, 'held', ?)",
-                      (rid, key(res.get("mod") or spec.get("mod")), res["resource"], res.get("win", ""),
-                       int(res.get("qty", 1)), now))
         return {"ok": True, "run": rid, "why": None, "rev": r}
 
 
@@ -3161,10 +1625,9 @@ def condition(run, p=None, now=None):
             if not why:
                 rows = blocking_run(c, spec, now)
                 if rows:
-                    why = (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0]))
+                    why = describe(rows[0])
             if why:
                 c.execute("UPDATE runs SET state='refused', ended_at=?, why=? WHERE id=?", (now, why, run))
-                _release(c, "run=?", (run,), "refused at start: " + why, now)
                 return 1, "REFUSED %s at start: %s" % (run, why)
             c.execute("UPDATE runs SET state='started', started_at=? WHERE id=?", (now, run))
             return 0, "START %s (rev %d)" % (run, rev(c))
@@ -3189,10 +1652,6 @@ def ended(run, result=None, p=None, now=None):
                       (now, result, "its unit ended before its start check passed (unreadable store, or never run)",
                        run))
         c.execute("UPDATE stops SET state='done', ended_at=? WHERE run=? AND state IN ('pending','seen')", (now, run))
-        n = _release(c, "run=?", (run,), "ended (%s) with no validated settlement" % result, now,
-                     fault=r["state"] in LIVE_STATES)
-    if n:
-        _fault_alarm(run, p)
     return "ENDED %s %s" % (run, result)
 
 
@@ -3206,11 +1665,8 @@ def _mark(run, state, why, p=None, now=None, fault=False, frm=("admitted",)):
     with txn(p) as c:
         n = c.execute("UPDATE runs SET state=?, ended_at=?, why=? WHERE id=? AND state IN (%s)" % ",".join("?" * len(frm)),
                       (state, now, why, run) + tuple(frm)).rowcount
-        k = _release(c, "run=?", (run,), "%s: %s" % (state, why), now, fault) if n else 0
         if n:   # a run that reached a terminal state owes no stop order (an escalation then finds nothing to do)
             c.execute("UPDATE stops SET state='done', ended_at=? WHERE run=? AND state IN ('pending','seen')", (now, run))
-    if fault and k:
-        _fault_alarm(run, p)
     return bool(n)
 
 
@@ -3512,20 +1968,6 @@ STOP_THEN_TEXT = {      # (the order's last sentence, the head of the note it as
 }
 
 
-def run_stop(unit, p=None):
-    """-> the last stop order that reached `unit` and that the run obeyed, {id, act, kind, mode, then, seen_at, why},
-    or None. Obeyed: its hook delivered it (seen_n > 0) and it was not taken back (state done, or still seen when the
-    store never heard the run end). A warning (mode warn) asks no end; a withdrawn order is not the run's end; an
-    escalated one killed the run, which its record says. Read after the run's end. Raises Unreadable."""
-    s = _q("SELECT s.id, s.act, s.mode, s.why, s.seen_at, a.kind, a.after FROM stops s LEFT JOIN acts a ON a.id=s.act "
-           "WHERE s.unit=? AND s.mode!='warn' AND s.seen_n>0 AND s.state IN ('done','seen') ORDER BY s.id DESC LIMIT 1",
-           (unit,), p=p, one=True)
-    if not s:
-        return None
-    return {"id": s["id"], "act": s["act"], "kind": s["kind"], "mode": s["mode"], "then": stop_then(s),
-            "seen_at": s["seen_at"], "why": s["why"]}
-
-
 def stop_then(act):
     """-> "continue" | "end": what a stop act (an `acts` row as a dict) leaves behind. An act written before --end
     existed reads "continue", the writing modes' default."""
@@ -3714,12 +2156,6 @@ def _extra_units(run):
 ORDER_KINDS = ("account_end", "stop")   # the account's end; a real stop of the report cards (report_cards.py)
 
 
-def stop_order_active(act, unit, p=None):
-    """Whether a stop is still actionable. A withdrawn order can no longer cut the run."""
-    return bool(_q("SELECT id FROM stops WHERE act=? AND unit=? AND state IN ('pending','seen')",
-                   (act, unit), p, one=True))
-
-
 def order_runs(units, mode, why, deadline=None, p=None, now=None, kind="account_end", scope="all"):
     """One order for each unit of `units` and nothing else: no OFF switch, no void, no reservation released, no kill
     timer (the account's end, account_end.py: the switch itself ends what is left, and a run that finishes in time keeps
@@ -3781,12 +2217,10 @@ def stop(target, mode, why, deadline_s=None, owner_said=None, per_ruling=None, p
     if deadline_s is None and mode == "write_now":
         deadline_s = WRITE_NOW_DEADLINE_S
     emergency = unit_target and mode == "kill"
-    faulted = []
 
     def book(c, ended_run=None):
         """The stop's store half, inside one transaction. -> (act, cancelled, runs, replayed act or None).
         `ended_run`: the id of a run this stop's own kill ended before its booking (a locked store: claim r3-2)."""
-        del faulted[:]
         hit = _idem_hit(c, idem)
         if hit:
             return hit, [], [], hit
@@ -3833,10 +2267,6 @@ def stop(target, mode, why, deadline_s=None, owner_said=None, per_ruling=None, p
             if r["id"]:     # its trials released: a stopped run is void and charges nothing (fail_system)
                 c.execute("INSERT OR IGNORE INTO voids VALUES (?,?,?,?,?,?)",
                           (r["id"], r["mod"], act["id"], "stopped (%s): %s" % (mode, why.strip()), owner_said, now))
-                if _release(c, "run=?", (r["id"],), "fail_system: stopped (%s): %s" % (mode, why), now, True):
-                    faulted.append(r["id"])
-                c.execute("UPDATE reservations SET state='voided', settled_at=? WHERE run=? AND state='charged'",
-                          (now, r["id"]))
             if mode != "kill":
                 r["order"] = c.execute(
                     "INSERT INTO stops (unit, run, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?, "
@@ -3897,36 +2327,21 @@ def stop(target, mode, why, deadline_s=None, owner_said=None, per_ruling=None, p
                 runs = runs2
             except Unreadable as e:
                 out["store_err"] = "%s; recording the kill after it failed too: %s" % (store_err, e)
-        if store:
-            for x in faulted:   # after the commit: a live run's trial released by the stop is a metered fault
-                _fault_alarm(x, p)
         for r in runs:
-            books = _books(r, mode, why, owner_said, act, p, per_ruling) if store else ""
-            out["units"].append(_finish_kill(r, res_of[r["unit"]], act, why, store, p, reaper, books))
+            out["units"].append(_finish_kill(r, res_of[r["unit"]], act, why, store, p, reaper))
     else:
-        for x in faulted:   # after the commit: a live run's trial released by the stop is a metered fault
-            _fault_alarm(x, p)
         for r in runs:
             if r.get("ended_at") is not None:
                 out["units"].append({"unit": r["unit"], "ok": True, "said": "the run ended before it saw the order"})
                 continue
-            books = _books(r, mode, why, owner_said, act, p, per_ruling) if store else ""
             esc = (escalator or schedule_escalation)(r["unit"], deadline_s, p, r.get("order")) if deadline_s else None
             unset = bool(esc) and "NOT set" in esc
-            out["units"].append({"unit": r["unit"], "ok": not unset, "said": "stop order written (%s)%s%s" % (
+            out["units"].append({"unit": r["unit"], "ok": not unset, "said": "stop order written (%s)%s" % (
                 mode, "; escalates to --kill at %s (%s)" % (pac(now + deadline_s), esc) if deadline_s else
-                "; no deadline", books)})
+                "; no deadline")})
     if scope == "all":      # `pipe stop all` writes an all-switch: the permit follows it (slice review 13)
         permit_sync(p=p, now=now)
     return out
-
-
-def _books(r, mode, why, owner_said, act, p, per_ruling):
-    """A stopped run spends no trial in the dispatch books either (run_void.py; card 2026-11-18)."""
-    if not r.get("id"):
-        return ""
-    return void_books(r["unit"], r.get("mod"), "stopped (%s): %s" % (mode, why), owner_said, act["id"], p,
-                      per_ruling=per_ruling)
 
 
 def _kill_checked(r, killer):
@@ -3944,7 +2359,7 @@ def _verdict(res):
     return not bad, bad
 
 
-def _finish_kill(r, res, act, why, store, p, reaper, books):
+def _finish_kill(r, res, act, why, store, p, reaper):
     """-> one killed unit's row: its run recorded killed (from ended too when the kill killed something: its own end
     receipt may land while the kill verifies, round-two claim 5) and its bookkeeping."""
     ok, _bad = _verdict(res)
@@ -3963,7 +2378,7 @@ def _finish_kill(r, res, act, why, store, p, reaper, books):
     else:
         row["bookkeeping"] = (reaper or reap_detached)(r, act, why) if r.get("family") == "detached" or \
             str(r["unit"]).startswith("rm-detached-") else "no bookkeeping owed (family %s)" % r.get("family")
-    row["bookkeeping"] += books + r.get("late", "")
+    row["bookkeeping"] += r.get("late", "")
     return row
 
 
@@ -4184,9 +2599,8 @@ NOT_PIPELINE = {
     "Utils/design_triage.py": "the web server of one review page (no model)",
     "Utils/door_cgroup.py": "a publish door check's transient cgroup scope (no model)",
     "Utils/nomad_game.py": "the keeper of one start of the test game on Nomad (no model)",
-    "Utils/run_selftests.py": "the selftest harness scope (no model)",
     "Utils/idle_play/fill.py": "a lane of long plays on one idle headless game (no model); its tick asks family idle_play itself",
-    "Utils/mutation/run_mutation.py": "mutation-test workers (no model)",
+    "Utils/run_selftests.py": "the selftest harness scope (no model)",
     "rimflow/own_cgroup.py": "a git child's own memory scope (no model)",
     "rimflow/login_watch.py": "the account login switch (no model)",
     "rimflow/seat_restart.py": "a seat restart timer (no model)",
@@ -4199,8 +2613,6 @@ BOOKKEEPING = {
     "rimflow/role_launch.py:stoppost_handoff": "a finished run's wrap-up step, an ExecStopPost (starts no model)",
     "rimflow/role_clones.py:make_in_background": "makes a missing role clone (`role_clones.py ensure`, a scratch "
                                                  "clone copy; starts no model)",
-    "rimflow/role_launch.py:catch_up_fetch": "a clone too far behind fetches origin outside the beat (a `git fetch` "
-                                             "unit; starts no model)",
 }
 
 
@@ -4271,145 +2683,7 @@ def call_sites(root=None):
     return out
 
 
-# ---------------------------------------------------------------- the import (cutover)
-
-def import_owner(holds, p=None, now=None):
-    """Learn every row of his hold file the store lacks (`pipe init --import`, and mod_owner_hold.mirror before it
-    writes): a row of a hold he lifted is not learned, and a mod the store already holds keeps the store's row (the
-    store is the writer; the file is its mirror). Never removes a hold. -> lines."""
-    import hashlib
-    now = time.time() if now is None else now
-    out = []
-    lifted, held = lifted_owner(p), mod_holds(p, now)
-    for m, h in sorted(holds.items()):
-        if (m, h.get("date") or "", h["said"]) in lifted:   # a stale mirror row of a hold he lifted never holds again
-            out.append("owner hold %s already lifted: not imported" % m)
-            continue
-        if held.get(m, {}).get("store"):
-            out.append("owner hold %s already imported" % m)
-            continue
-        # the key carries his words: a new hold after a lift, same mod and day, is a new hold (round-four claim 10)
-        r = switch("mod:" + m, True, "his hold (mod_owner_hold.json): " + h["said"], layer="owner", said=h["said"],
-                   date=h.get("date"), idem="import:owner:%s:%s:%s" % (m, h.get("date"), hashlib.sha1(
-                       h["said"].encode("utf-8")).hexdigest()[:12]), p=p, now=now, per_ruling="mod_owner_hold.json",
-                   extra={k: v for k, v in h.items() if k == "design_allowed"} or None)
-        out.append("owner hold %s %s" % (m, "already imported" if r["replayed"] else "imported (%s)" % r["act"]["id"]))
-    return out
-
-
-def import_live(p=None, now=None, hold_file=None, concepts=None, voids_file=None):
-    """Seed the store from today's records, idempotently (each import act carries an idempotency key): his owner holds
-    (mod_owner_hold.json, his words and date), the pipeline pause (pause.json), the
-    granted coverage look of every concept with a standing release as an opening balance (charges = the refusing looks
-    since that release), and run_void's standing voids (voids.jsonl). -> lines."""
-    now = time.time() if now is None else now
-    out = []
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import mod_owner_hold as OH
-    if hold_file is not None or OH.PATH != OH._DEFAULT_PATH:
-        out += import_owner(OH.load_file(hold_file or OH.PATH), p=p, now=now)
-    else:
-        out.append("owner holds: control store is the one home (%d hold(s))"
-                   % sum(1 for r in mod_holds(p, now).values() if r.get("store")))
-    try:
-        import pipeline_pause as PP
-        pz = PP.load_file() if hasattr(PP, "load_file") else PP.load()
-    except Exception as e:      # noqa: BLE001
-        pz = None
-        out.append("pause.json: could not be read (%s): not imported" % e)
-    if pz:
-        for scope, e in ([("all", pz["all"])] if pz.get("all") else []) + sorted((pz.get("mods") or {}).items()):
-            if not e or not PP.live(e, now):
-                continue
-            sc = "all" if scope == "all" else "mod:" + scope
-            switch(sc, True, e["why"], until=e.get("until"), idem="import:pause:%s:%s" % (sc, e.get("at")), p=p,
-                   now=now, per_ruling="pause.json")
-            out.append("pause %s imported" % sc)
-    for m, d, st in concepts if concepts is not None else _concepts():
-        win = look_window(st)
-        if win is None:
-            continue
-        import coverage_judge as CJ
-        rs = CJ.rounds(st, d)
-        rels = [x for x in st.get("coverage_releases") or [] if isinstance(x, dict)]
-        spent = [r.get("judge") for r in CJ._looks(CJ.released_rounds(st, d, rs, rels[-1]))
-                 if r.get("verdict") == "not_covered" and r.get("judge")] if rels else []     # a grant not yet applied
-        with txn(p) as c:
-            if _idem_hit(c, "import:look:%s:%s" % (m, win)):
-                out.append("look %s already imported" % m)
-                continue
-            _act(c, "import", "mod:%s/%s@%s" % (m, LOOK, win), None, {"base": 1, "charged": spent},
-                 "opening balance from %s coverage_releases (one look per release)" % m, per_ruling="import",
-                 idem="import:look:%s:%s" % (m, win), now=now)
-        out.append("look %s window %s: base 1, %d refusing look(s) since (counted from its rounds)" % (m, win,
-                                                                                                    len(spent)))
-    try:
-        import run_void as RV
-        act_v = RV.active(voids_file)
-    except Exception as e:      # noqa: BLE001
-        act_v = None
-        out.append("voids.jsonl: could not be read (%s): not imported" % e)
-    if act_v is not None:
-        n = 0
-        for u, v in sorted(act_v.items()):
-            r = void(u, "imported from run_void (%s, %s): %s" % (v.get("id"), v.get("kind"), v.get("why")),
-                     mod=v.get("mod"), owner_said=v.get("owner_said"), per_ruling="run_void",
-                     idem="import:void:%s" % v.get("id"), p=p, now=now)
-            n += 0 if r["replayed"] else 1
-        out.append("voids: %d standing in voids.jsonl, %d newly imported" % (len(act_v), n))
-    try:    # the old pipeline_control counters and limits, as opening balances (slice 2)
-        import pipeline_control as PC
-        out += import_accounts(PC.control_dir(), p=p, now=now)
-    except Exception as e:      # noqa: BLE001
-        out.append("old counters: could not be imported (%s: %s)" % (type(e).__name__, e))
-    return out
-
-
-def _concepts():
-    d = concepts_dir()
-    for m in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-        p = os.path.join(d, m, "stage.json")
-        try:
-            with open(p, encoding="utf-8") as f:
-                yield m, os.path.join(d, m), json.load(f)
-        except (OSError, ValueError):
-            continue
-
-
 # ---------------------------------------------------------------- reads for people
-
-def _stage_advanced_on_voided(c, mods=None):
-    """-> lines: a voided run named in its concept's history after which the stage moved. The void never moves the
-    stage back; the flag asks for the explicit decision (critique 17)."""
-    out = []
-    for v in c.execute("SELECT * FROM voids").fetchall():
-        m = v["mod"]
-        if not m or (mods and m not in mods):
-            continue
-        p = os.path.join(concepts_dir(), m, "stage.json")
-        try:
-            with open(p, encoding="utf-8") as f:
-                st = json.load(f)
-        except (OSError, ValueError):
-            continue
-        hs = [h for h in st.get("history") or [] if isinstance(h, dict)]
-        import re   # the whole name: rm-judge-1 is not named by rm-judge-10 or rm-judge-1-reader (round-four claim 13)
-        named = re.compile(r"(?<![\w.~-])%s(?![\w.~-])" % re.escape(v["run"]))
-        if any(named.search(json.dumps(h)) and (h.get("to") or h.get("stage") or h.get("what") in (
-                "advance", "signed", "locked", "covered")) for h in hs) or any(
-                isinstance(r, dict) and r.get("judge") == v["run"] and r.get("verdict") == "covered"
-                for r in st.get("coverage_rounds") or []):
-            out.append("FLAG %s: stage advanced on a voided run %s (the void moved nothing back; decide the stage "
-                       "explicitly)" % (m, v["run"]))
-    return out
-
-
-def label(s):
-    """A switch row's short cell: HELD BY OWNER / OFF, then its reason."""
-    if s["layer"] == "owner":
-        return "HELD BY OWNER: %s" % (s.get("said") or s["why"])
-    return "OFF: %s" % s["why"]
-
 
 def _switches_of_copy(now):
     """-> (switch rows, rev, None) from Archmagi's pushed copy, or (None, None, cause) when the copy cannot be read or is
@@ -4422,10 +2696,6 @@ def _switches_of_copy(now):
         doc = SNAP.read_copy(now=now)
     except Exception as e:      # noqa: BLE001  SettingUnreadable or SettingMissing: the switches are UNMEASURED
         return None, None, str(e)
-    design = {m for m, r in (doc.get("mod_switches") or {}).items() if isinstance(r, dict) and r.get("design_ok")}
-    # his words allowing a design pass ride on the copy's owner hold, not on its switch row (control_snapshot.build)
-    allowed = {m: r["design_allowed"] for m, r in (doc.get("owner_holds") or {}).items()
-               if isinstance(r, dict) and r.get("design_allowed")}
     rows = []
     for s in doc.get("switches") or []:
         if not isinstance(s, dict) or not _live({"until": s.get("until")}, now):
@@ -4442,25 +2712,12 @@ def _switches_of_copy(now):
         except (ValueError, TypeError):
             pass
         r["extra"] = json.dumps(cls) if cls else None
-        if sc.startswith("mod:") and r["layer"] == "owner" and sc[4:] in allowed:
-            r["extra"] = json.dumps(dict(cls, design_allowed=allowed[sc[4:]]))
-        elif sc.startswith("mod:") and r["layer"] != "owner" and sc[4:] in design:
-            r["extra"] = json.dumps(dict(cls, design_ok=True))
         rows.append(r)
     return rows, doc["rev"], None
 
 
-def tick_detail_lines(tr):
-    """-> the tick row's reason and live list for `show <Mod>`, whole: a cut at 200 characters hid the release command
-    and the true cause (2026-11-20: FlowWorks read as waiting for a game while it was stuck at an offline stage)."""
-    out = ["  tick why: %s" % tr["why"]] if tr.get("why") else []
-    if tr.get("live"):
-        out.append("  live (tick): %s" % ", ".join(str(x) for x in tr["live"]))
-    return out
-
-
 def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
-    """-> lines (one screen): every live switch, the live runs, the look accounts and the tick's last decision. A stop
+    """-> lines (one screen): every live switch, the live runs and the drivers of the games. A stop
     order prints only while it can still act (its run is live, or its end is not yet known); orders on ended runs are
     kept in the store and counted in one line, and `all_stops` prints each (page 2026-12-03-easy-spot-stop-delivery)."""
     now = time.time() if now is None else now
@@ -4474,21 +2731,12 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
         sw = [dict(r) for r in c.execute("SELECT * FROM switches ORDER BY scope, layer").fetchall() if _live(r, now)]
         live =[dict(r) for r in c.execute("SELECT * FROM runs WHERE state IN ('admitted','started') ORDER BY "
                                            "admitted_at").fetchall()]
-        looks = [dict(r) for r in c.execute("SELECT DISTINCT mod, win FROM reservations WHERE resource=? UNION "
-                                            "SELECT DISTINCT mod, win FROM grants WHERE resource=?",
-                                            (LOOK, LOOK)).fetchall()]
-        accts = {(x["mod"], x["win"]): _account(c, x["mod"], LOOK, x["win"], 1) for x in looks}
-        flags = _stage_advanced_on_voided(c, [key(mod)] if mod else None)
-        nf = [dict(r) for r in c.execute("SELECT mod, COUNT(DISTINCT run) n FROM faults WHERE at>=? GROUP BY mod",
-                                         (now - 86400,)).fetchall()]
         # Legacy rows may still be pending after the run's end. Keep unseen writing orders in the display.
         stops = [dict(r) for r in c.execute(
             "SELECT s.*, r.ended_at AS run_ended_at FROM stops s LEFT JOIN runs r "
             "ON r.id=s.run OR (s.run IS NULL AND r.unit=s.unit) "
             "WHERE s.state IN ('pending','seen') OR (s.state='done' AND s.seen_at IS NULL AND s.mode!='warn') "
             "ORDER BY s.id")]
-        pins = ({r["mod"]: r["model"] for r in c.execute("SELECT mod, model FROM mod_models").fetchall()}
-                if _has_models(c) else {})
         lock = None
         try:        # WAL: a reader sees the last committed state; a writer holding the lock makes every act wait
             c.execute("PRAGMA busy_timeout=50")
@@ -4526,22 +2774,12 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
             sw, r0, copy_why = _switches_of_copy(now)
             have = {(r["scope"], r["layer"]) for r in (sw or ())}
             sw = list(sw or ()) + [r for r in local_sw if (r["scope"], r["layer"]) not in have]
-    import mod_next as MN       # the one reader of the tick's reading
-    rd, _, rd_why = MN.tick_reading()
-    tickmods = MN.tick_rows(rd)
-    if mod:
-        mods = [key(mod)]
-    else:   # the pipeline's mods: the tick's, the shipped advancing list, then any mod a switch names
-        mods = list(tickmods)
-        mods += [m for m in known_mods(advancing_only=True) if m not in mods]
-        mods += sorted({s["scope"][4:] for s in sw if s["scope"].startswith("mod:")} - set(mods))
+    mods = [key(mod)] if mod else sorted({s["scope"][4:] for s in sw if s["scope"].startswith("mod:")})
     kept = [s for s in stops if s["state"] == "done"]      # an order on an ended run: kept in the store, not shown
     if not all_stops:
         stops = [s for s in stops if s["state"] != "done"]
     if as_json:
         return [json.dumps({"rev": r0, "switches": sw, "live": live, "stops": stops,
-                            "looks": {"%s@%s" % k: v for k, v in accts.items()}, "flags": flags,
-                            "faults": {r["mod"]: r["n"] for r in nf}, "tick": rd.get("at_pac") if rd else None,
                             "said_binding": said_sw, "switches_from": "archmagi_copy" if on_copy else "store",
                             "switches_unmeasured": copy_why},
                            sort_keys=True, default=str)]
@@ -4563,41 +2801,11 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     import temporary_stop as TS
     if not copy_why:
         out += TS.lists([s for s in sw if s["scope"] != "all" or TS.kind(s) != "unclassed"], now)
-    # the count of mods at once (a control parameter, never a stop): a mod it does not admit reads WAITING
-    count, count_why = TS.read_count(p)
-    stopped = {s["scope"][4:] for s in sw if s["scope"].startswith("mod:")}
-    advancing = known_mods(advancing_only=True)
-    stages = {m: _mod_stage(m) for m in dict.fromkeys(advancing + mods)}
-    order = TS.count_order(advancing, stopped, count, stages=stages)
-    out.append("COUNT OF MODS AT ONCE: %s (%s); worked: %s; waiting: %s" % (
-        count if count is not None else UNM, "./pipe set %s N --why \"<evidence>\"" % TS.COUNT_SETTING
-        if count is not None else count_why,
-        ", ".join(m for m, st in order.items() if st[0] == "worked") or "none",
-        ", ".join(m for m, st in order.items() if st[0] == "waiting") or "none"))
     for m in mods:
         ms = [s for s in sw if s["scope"] == "mod:" + m]
-        state = ("UNMEASURED (no readable copy)" if copy_why else TS.mod_label(ms, now) if ms else
-                 "PASSED (takes no count place)" if stages.get(m) == "passed" else
-                 TS.count_label(order[m], count) if m in order else "ON (not in the advancing order)")
-        tr = tickmods.get(m) or {}
-        look = [a for (am, _w), a in accts.items() if am == m]
-        line = "%-18s %-15s %-44s tick: %s" % (m, str(tr.get("stage") or "-")[:15], state[:44],
-                                                str(tr.get("decision") or "-") if rd else "UNMEASURED (%s)" % rd_why)
-        if look:
-            line += "  look %d left" % look[-1]["available"]
-        if pins.get(m):
-            line += "  builders on %s" % pins[m]
-        out.append(line)
+        out.append("%-18s %s" % (m, "UNMEASURED (no readable copy)" if copy_why else TS.mod_label(ms, now) if ms else "ON"))
         if mod:
             out += ["  %s" % describe(s) for s in ms]
-            out += ["  look window %s: %s" % (w, fmt_acct(a)) for (am, w), a in accts.items() if am == m]
-            out += tick_detail_lines(tr)
-            try:    # each consumable's count and limit (pipeline_control.py's census)
-                sys.path.insert(0, HERE) if HERE not in sys.path else None
-                import pipeline_control as PC
-                out += [x for x in PC.do_show(PC.Ctx(), m) if x.startswith("  ")]
-            except Exception as e:      # noqa: BLE001  a census that cannot read is UNMEASURED, never empty
-                out.append("  consumables: UNMEASURED (%s: %s)" % (type(e).__name__, e))
     lv = [r for r in live if not mod or r["mod"] == key(mod)]
     out.append("runs in flight: %s" % (", ".join("%s %s(%s)" % (r["unit"], r["state"], r["mod"] or r["family"])
                                                  for r in lv[:6]) + (" +%d" % (len(lv) - 6) if len(lv) > 6 else "")
@@ -4612,19 +2820,6 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
         out.append("stop order %s on %s: %s" % (s["mode"], s["unit"], status))
     if kept and not all_stops:
         out.append("stop orders kept, not shown: %d on ended runs (./pipe show --all prints each)" % len(kept))
-    for r in nf:
-        if not mod or r["mod"] == key(mod):
-            out.append("system faults 24 h: %s %d (alarm at %d; void spend is not the mod's)" % (r["mod"], r["n"],
-                                                                                                 FAULT_LIMIT))
-    try:
-        for rm in route_marks(p=p, only_down=True):
-            out.append("route down: %s/%s/%s: %s (since %s; probe: %s)" % (
-                _machine(rm["machine"]), rm["harness"], rm["account"], rm["cause"], pac(rm["marked_at"]), rm["probe"]))
-    except Exception as e:  # noqa: BLE001
-        out.append("routes down: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e))
-    out += flags
-    if rd:
-        out.append("tick last read %s" % rd.get("at_pac", UNM))
     return out
 
 
@@ -4659,176 +2854,13 @@ def game_lines(short=False):
     return out
 
 
-def _overlay_pointer(dispatch_root):
-    """-> short sha from `<dispatch_root>/.git/rm-verified-overlay.json` when present and readable, else None."""
-    ov = os.path.join(dispatch_root, ".git", "rm-verified-overlay.json")
-    if not os.path.isfile(ov):
-        return None
-    try:
-        with open(ov, encoding="utf-8") as fh:
-            doc = json.load(fh)
-        sha = doc.get("pointer") if isinstance(doc, dict) else None
-        return str(sha)[:12] if isinstance(sha, str) and sha.strip() else None
-    except (OSError, ValueError):
-        return "unreadable-overlay"
-
-
-def dispatch_build_provider_gap(dispatch_root=None):
-    """-> warning string when the live dispatch tree's working-tree `maturation_dispatch.py` predates
-    `mod_pipeline.build_provider` (e.g. a runner clone overlaid by verified_pointer.py with an older commit), else
-    None. Returns None when the dispatch tree does not exist."""
-    root = dispatch_root or DISPATCH_ROOT
-    md_path = os.path.join(root, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")
-    if not os.path.isfile(md_path):
-        return None
-    try:
-        with open(md_path, encoding="utf-8", errors="replace") as fh:
-            text = fh.read()
-    except OSError as e:
-        return "NOT ACTIVE ON LIVE TICK (could not read %s: %s)" % (md_path, e)
-    if "BUILD_PROVIDER_SETTING" in text:
-        return None
-    ptr = _overlay_pointer(root)
-    return ("NOT ACTIVE ON LIVE TICK YET: %s runs code%s without mod_pipeline.build_provider; verified_pointer.py show"
-            % (root, " (%s)" % ptr if ptr else ""))
-
-
-def dispatch_steward_provider_gap(dispatch_root=None):
-    """-> warning string when the live dispatch tree's working-tree `maturation_dispatch.py` predates
-    `mod_pipeline.steward_provider`, else None. Returns None when the dispatch tree does not exist."""
-    root = dispatch_root or DISPATCH_ROOT
-    md_path = os.path.join(root, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")
-    if not os.path.isfile(md_path):
-        return None
-    try:
-        with open(md_path, encoding="utf-8", errors="replace") as fh:
-            text = fh.read()
-    except OSError as e:
-        return "NOT ACTIVE ON LIVE TICK (could not read %s: %s)" % (md_path, e)
-    if "STEWARD_PROVIDER_SETTING" in text:
-        return None
-    ptr = _overlay_pointer(root)
-    return ("NOT ACTIVE ON LIVE TICK YET: %s runs code%s without mod_pipeline.steward_provider; verified_pointer.py show"
-            % (root, " (%s)" % ptr if ptr else ""))
-
-
-def steward_provider_text(mod, p=None):
-    """-> ' | steward provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.steward_provider)."""
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import maturation_dispatch as MD
-    ans = MD.read_steward_provider(p=p)
-    if not ans.ok:
-        return " | steward provider: UNMEASURED (%s)" % ans.cause
-    raw = ans.value if ans.kind == "value" else None
-    prov = MD.steward_provider({"steward_provider": raw}, mod)
-    gap = dispatch_steward_provider_gap() if prov != "claude" and is_live(p) else None
-    if gap:
-        return " | steward provider: %s (%s)" % (prov, gap)
-    return " | steward provider: %s" % prov
-
-
-def dispatch_blind_provider_gap(dispatch_root=None):
-    """-> warning string when the live dispatch tree's working-tree `maturation_dispatch.py` predates
-    `mod_pipeline.blind_provider`, else None. Returns None when the dispatch tree does not exist."""
-    root = dispatch_root or DISPATCH_ROOT
-    md_path = os.path.join(root, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")
-    if not os.path.isfile(md_path):
-        return None
-    try:
-        with open(md_path, encoding="utf-8", errors="replace") as fh:
-            text = fh.read()
-    except OSError as e:
-        return "NOT ACTIVE ON LIVE TICK (could not read %s: %s)" % (md_path, e)
-    if "BLIND_PROVIDER_SETTING" in text:
-        return None
-    ptr = _overlay_pointer(root)
-    return ("NOT ACTIVE ON LIVE TICK YET: %s runs code%s without mod_pipeline.blind_provider; verified_pointer.py show"
-            % (root, " (%s)" % ptr if ptr else ""))
-
-
-def blind_provider_text(mod, p=None):
-    """-> ' | blind provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.blind_provider)."""
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import maturation_dispatch as MD
-    ans = MD.read_blind_provider(p=p)
-    if not ans.ok:
-        return " | blind provider: UNMEASURED (%s)" % ans.cause
-    raw = ans.value if ans.kind == "value" else None
-    prov = MD.blind_provider({"blind_provider": raw}, mod)
-    gap = dispatch_blind_provider_gap() if prov != "claude" and is_live(p) else None
-    if gap:
-        return " | blind provider: %s (%s)" % (prov, gap)
-    return " | blind provider: %s" % prov
-
-
-def dispatch_in_game_provider_gap(dispatch_root=None):
-    """-> warning string when the live dispatch tree's working-tree `maturation_dispatch.py` predates
-    `mod_pipeline.in_game_provider`, else None. Returns None when the dispatch tree does not exist."""
-    root = dispatch_root or DISPATCH_ROOT
-    md_path = os.path.join(root, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")
-    if not os.path.isfile(md_path):
-        return None
-    try:
-        with open(md_path, encoding="utf-8", errors="replace") as fh:
-            text = fh.read()
-    except OSError as e:
-        return "NOT ACTIVE ON LIVE TICK (could not read %s: %s)" % (md_path, e)
-    if "IN_GAME_PROVIDER_SETTING" in text:
-        return None
-    ptr = _overlay_pointer(root)
-    return ("NOT ACTIVE ON LIVE TICK YET: %s runs code%s without mod_pipeline.in_game_provider; verified_pointer.py show"
-            % (root, " (%s)" % ptr if ptr else ""))
-
-
-def in_game_provider_text(mod, p=None):
-    """-> ' | in-game provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.in_game_provider)."""
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import maturation_dispatch as MD
-    ans = MD.read_in_game_provider(p=p)
-    if not ans.ok:
-        return " | in-game provider: UNMEASURED (%s)" % ans.cause
-    raw = ans.value if ans.kind == "value" else None
-    prov = MD.in_game_provider({"in_game_provider": raw}, mod)
-    gap = dispatch_in_game_provider_gap() if prov != "claude" and is_live(p) else None
-    if gap:
-        return " | in-game provider: %s (%s)" % (prov, gap)
-    return " | in-game provider: %s" % prov
-
-
-def build_provider_text(mod, p=None):
-    """-> ' | build provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.build_provider). When a non-Claude
-    provider is configured on the live store and the live dispatch clone's overlaid code predates build_provider, says
-    so explicitly rather than implying the live tick is using it."""
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import maturation_dispatch as MD
-    ans = MD.read_build_provider(p=p)
-    if not ans.ok:
-        return " | build provider: UNMEASURED (%s)" % ans.cause
-    raw = ans.value if ans.kind == "value" else None
-    prov = MD.build_provider({"build_provider": raw}, mod)
-    gap = dispatch_build_provider_gap() if prov != "claude" and is_live(p) else None
-    if gap:
-        return " | build provider: %s (%s)" % (prov, gap)
-    return " | build provider: %s" % prov
-
-
-def why(mod, p=None, now=None):
-    """-> one line: may the pipeline run this mod now, and why (mod_next.next_for, the one home, without the stage
-    record's exit tests), then the tick's row, the Stage 3 build provider, the game holds and drivers, and the checks
-    owed at Stage 6. A list ticket's id with a row in the ticket lane's newest reading gets that row instead
-    (list_dispatch.ticket_line, the lane's one reader of its reading)."""
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import list_dispatch as LD
-    line = LD.ticket_line(mod)
-    if line:
-        return "%s: %s" % (mod, line)
-    m = key(mod)
-    sys.path.insert(0, HERE) if HERE not in sys.path else None
-    import mod_next as MN
-    import maturation as M
-    r = MN.next_for(M.REPO, m, now=now, gate=False, src={"blocked": lambda spec: blocked(spec, p, now)})
-    res, rwhy = r["may_run"]["result"], r["may_run"]["why"]
-    head = ("BLOCKED " + rwhy) if res in ("held", "off", "paused") else "may run: %s (%s)" % (res, rwhy)
+def why(target, p=None, now=None):
+    """-> one line: may a run on this mod or ticket start now, and what stops it; then the game holds and drivers."""
+    now = time.time() if now is None else now
+    sc = scope_of(target, strict=False)
+    kind, _, name = sc.partition(":")
+    spec = dict({"family": "detached"}, **({kind: name} if kind in ("mod", "item", "role", "game") else {}))
+    off = blocked(spec, p, now)
     try:
         gh = game_holds(p, now)
         games = " | games held: %s" % "; ".join("%s %s" % kv for kv in sorted(gh.items())) if gh else ""
@@ -4836,53 +2868,7 @@ def why(mod, p=None, now=None):
         games = " | game holds UNMEASURED (%s)" % e
     drivers = game_lines(short=True)
     games += " | drivers now: %s" % "; ".join(drivers) if drivers else ""
-    # the whole why, never cut: a cut hid which game a wait was for (RIMMANDRAKE_DEFINE_BOTH_GAMES_EVERYWHERE_WAITING_SAID_AGAIN)
-    return "%s: %s | %s%s%s%s%s%s%s" % (m, head, r["tick"]["line"], build_provider_text(m, p=p),
-                                        steward_provider_text(m, p=p), blind_provider_text(m, p=p),
-                                        in_game_provider_text(m, p=p),
-                                        games, to_run_text(mod) + asserted_text(mod))
-
-
-def asserted_text(mod, root=None):
-    """-> ' | Conductor assertions: N stand (not run again), K lapsed since' when the mod has any
-    (conductor_assert.count_line), else ''. A record that cannot be read says so, never nothing."""
-    try:
-        sys.path.insert(0, HERE) if HERE not in sys.path else None
-        import conductor_assert as CA
-        import maturation as M
-        root = root or M.REPO
-        name = next((d for d in os.listdir(os.path.join(root, "design", "concepts")) if key(d) == key(mod)), mod)
-        line = CA.count_line(root, name)
-        return " | " + line if line else ""
-    except Exception as e:      # noqa: BLE001  a reading that cannot run is UNMEASURED, never nothing
-        return " | Conductor assertions UNMEASURED (%s: %s)" % (type(e).__name__, e)
-
-
-def to_run_text(mod, root=None):
-    """-> ' | in-game visit N runs K of M checks: ...' for a mod at Stage 6, else '': only the checks the change touches
-    run again (owner, 2026-11-21; maturation.ingame_to_run). A reading that fails says UNMEASURED, never nothing."""
-    try:
-        sys.path.insert(0, HERE) if HERE not in sys.path else None
-        import maturation as M
-        root = root or M.REPO
-        name = next((d for d in os.listdir(os.path.join(root, "design", "concepts")) if key(d) == key(mod)), mod)
-        rec = M.load(root, name) or {}
-        if rec.get("stage") != "in_game":
-            return ""
-        n = max(1, len(M.ingame_openings(rec)))
-        tt, _ = M.read_json(root, name, "version/test_table.json")
-        why = {}
-        run, counted = M.ingame_to_run(root, name, n, tt, reasons=why)
-        import raid_pause as RP
-        raids = RP.said(RP.read_scenes(root, name, n, tt))
-        groups = {}     # one reason, its scenes: a change that touches 16 scenes reads as one line, not 16
-        for k in run:
-            groups.setdefault(why.get(k, "no reason recorded"), []).append(k)
-        said = "; ".join("%s (%s)" % (", ".join(ks), w) for w, ks in groups.items())
-        return " | in-game visit %d runs %d of %d checks: %s; %d keep their PASS%s" % (
-            n, len(run), len(run) + len(counted), said or "none", len(counted), " | " + raids if raids else "")
-    except Exception as e:      # noqa: BLE001  a reading that cannot run is UNMEASURED, never an empty list
-        return " | checks to run UNMEASURED (%s: %s)" % (type(e).__name__, e)
+    return "%s: %s%s" % (_shown(sc), ("BLOCKED " + off) if off else "nothing stops a start", games)
 
 
 def log(n=10, p=None):
@@ -4909,29 +2895,6 @@ def _brief(raw, n=60):
     return t if len(t) <= n else t[:n - 3] + "..."
 
 
-def tick_now():
-    """An enabling act asks for a tick at once (non-blocking) instead of waiting up to 60 s. -> line or None (a test
-    store asks for no tick unless RM_CONTROL_TICK_UNIT names one)."""
-    unit = os.environ.get("RM_CONTROL_TICK_UNIT", "rm-maturation-dispatch.service" if is_live() else "")
-    if not unit:
-        return None
-    rc, said = _systemctl(["start", "--no-block", unit], 5)
-    return ("tick started now: `pipe why <Mod>` in ~5 s says what it decided" if rc == 0
-            else "tick NOT started (exit %d: %s); the timer runs it within 60 s" % (rc, said.strip()[:80]))
-
-
-def page_now():
-    """An act that changes pipeline or mod state asks for MATURATION_NOW at once (non-blocking) instead of waiting up
-    to 15 min (RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS). -> line or None (a test store asks for
-    none unless RM_CONTROL_PAGE_UNIT names one)."""
-    unit = os.environ.get("RM_CONTROL_PAGE_UNIT", "rm-maturation-page.service" if is_live() else "")
-    if not unit:
-        return None
-    rc, said = _systemctl(["start", "--no-block", unit], 5)
-    return ("page build started" if rc == 0
-            else "page build NOT started (exit %d: %s); the timer runs it within 15 min" % (rc, said.strip()[:80]))
-
-
 # ---------------------------------------------------------------- the command line
 
 def _who_line(a):
@@ -4954,17 +2917,12 @@ def cmd_switch(o, off, p=None, now=None):
             extra["except_kind"] = [k.strip() for k in o.except_kind.split(",") if k.strip()]
     elif off and getattr(o, "except_kind", None):
         raise Refused("--except-kind needs --provider (it names the kinds of that provider's jobs that the stop lets through)")
-    if off and getattr(o, "end", None):     # its end condition: the Maturation tick lifts the off when it reads true
+    if off and getattr(o, "end", None):     # its end condition: the upkeep pass lifts the off when it reads true
         import pipe_off_end as POE
         try:
             extra = dict(extra or {}, end=POE.parse(o.end))
         except POE.Refused as e:
             raise Refused(str(e))
-    if off and getattr(o, "design_ok", False):
-        if not all(sc.startswith("mod:") for sc in scopes):
-            raise Refused("--design-ok is for one mod (pipe off <Mod> --design-ok): %s has no Designer of its own; "
-                          "switch the mod off with it instead" % ", ".join(scopes))
-        extra = dict(extra or {}, design_ok={"why": o.why.strip()})
     if off and getattr(o, "standing", None):
         extra = dict(extra or {}, standing={"rule": o.standing.strip()})
     elif off:
@@ -5011,8 +2969,6 @@ def _switch_one(o, off, target, scope, extra, p, now, idem=None):
         lines0 = []
     after = ("STANDING HOLD" if (extra or {}).get("standing") else "TEMPORARY STOP") if off else (
         "still " + r["still"][0][:120] if r["still"] else "ON")  # cut-ok: terminal display
-    if off and (extra or {}).get("design_ok"):
-        after += " (design text allowed: its Designer runs; every build, test, deploy and in-game run stays off)"
     lines = ["%s %s -> %s%s" % (shown, r["before"], after,
                                 "; cancelled before start: %s" % ", ".join(r["cancelled"]) if r["cancelled"] else "")]
     lines += glines
@@ -5032,10 +2988,7 @@ def _switch_one(o, off, target, scope, extra, p, now, idem=None):
                     % (len(live), target)) if live else "; new starts only (no run is live in it)"
         lines.append(_who_line(r["act"]) + tail)
     else:
-        t = tick_now() if p is None else None
-        lines.append(_who_line(r["act"]) + ("; " + t if t else ""))
-    if p is None:
-        page_now()
+        lines.append(_who_line(r["act"]))
     lines.append("undo: pipe %s %s --why \"...\"" % ("on" if off else "off", target))
     return lines0 + lines
 
@@ -5219,8 +3172,6 @@ def cmd_stop(o):
     undo_line = ["undo: pipe undo %s --why \"...\" (withdraws the order while the run has not obeyed it)" %
                  r["act"]["id"]] if r["act"] else []
     missing_run = mode != "kill" and r["act"] is None and not far
-    if r["act"] is not None:
-        page_now()
     return (FAILED if bad or not far_ok or missing_run else OK), [head[:400]] + far + [l2[:400]] + then_line + undo_line  # cut-ok: terminal display
 
 
@@ -5240,69 +3191,7 @@ def cmd_void(o):
     r = void(o.run, o.why, mod=o.mod, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem)
     if r["replayed"]:
         return ["%s is already void (%s): nothing changed" % (o.run, r["act"]["id"])]
-    extra = _void_books(o, r)
-    page_now()
-    return ["%s: void; %d reservation(s) given back%s; no stage moved%s" % (
-        o.run, r["given"], " (mod %s)" % r["mod"] if r["mod"] else "", extra),
-            _who_line(r["act"]),
-            "undo: maturation_dispatch.py unvoid %s --why \"...\" (the dispatch books); the store's void stands" % o.run]
-
-
-def _void_books(o, r):
-    return void_books(r.get("unit") or o.run, r["mod"], o.why, o.owner_said, r["act"]["id"], per_ruling=getattr(o, "per_ruling", None))
-
-
-def void_books(unit, mod, why, owner_said, act_id, p=None, per_ruling=None):
-    """The dispatch books (run_void.py's voids.jsonl) learn the void too, so every counter reader there honours it at
-    once (a test store tells no books: RM_RUN_VOIDS_FILE names a test's). -> "; <what happened>"."""
-    if not (is_live(p) or os.environ.get("RM_RUN_VOIDS_FILE")):
-        return ""
-    try:
-        sys.path.insert(0, HERE) if HERE not in sys.path else None
-        import run_void as RV
-        if unit in RV.active():
-            return "; dispatch books: already void"
-        rec = {"act": "void", "ts": utc(time.time()), "unit": unit, "mod": mod, "item": None, "why": why.strip(),
-               "by": who(), "kind": "hand", "result": UNM, "cost_usd": UNM, "control_act": act_id}
-        if owner_said:
-            rec["owner_said"] = owner_said
-        if per_ruling:      # the Conductor's route travels with it (selftest_conductor_authority)
-            rec["per_ruling"] = per_ruling
-        RV._append(rec)
-        return "; dispatch books: voids.jsonl line written"
-    except Exception as e:      # noqa: BLE001
-        return "; dispatch books NOT told (%s: %s): maturation_dispatch.py void %s --why ..." % (type(e).__name__, e,
-                                                                                                unit)
-
-
-def cmd_grant(o):
-    if o.resource not in ("look", LOOK):
-        raise Refused("grant takes `look` in this slice (other consumables: pipe add <Mod> <res> <N>)")
-    if not (o.owner_said or o.per_ruling):
-        raise Refused("a granted look is his: pass --owner-said \"<his words>\" (or --per-ruling <id>)")
-    try:
-        n = int(o.n)
-    except ValueError:
-        raise Refused("grant needs +N, got %r" % o.n)
-    sc = scope_of(o.mod)
-    if not sc.startswith("mod:"):   # slice review 20: `all`[4:] was the mod ""
-        raise Refused("pipe grant takes a mod, not %s" % sc)
-    m = sc[4:]
-    st = None
-    try:
-        with open(os.path.join(concepts_dir(), m, "stage.json"), encoding="utf-8") as f:
-            st = json.load(f)
-    except (OSError, ValueError):
-        pass
-    win = (look_window(st) if st else None) or ""
-    r = grant(m, LOOK, n, o.why, win=win, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem, base=1)
-    if r["replayed"]:
-        return ["%s look: already granted as %s (idempotency key %s): nothing changed" % (m, r["act"]["id"], o.idem)]
-    t = tick_now()
-    page_now()
-    return ["%s look (window %s): granted %d -> %d" % (m, win or "none", r["before"]["granted"], r["after"]["granted"]),
-            _who_line(r["act"]) + ("; " + t if t else ""),
-            "undo: pipe grant %s look %+d --why \"...\" --per-ruling %s" % (m, -n, r["act"]["id"])]
+    return ["%s: void%s" % (o.run, " (mod %s)" % r["mod"] if r["mod"] else ""), _who_line(r["act"])]
 
 
 def doctor():
@@ -5335,11 +3224,11 @@ def doctor():
         return OK, lines
     except Unreadable as e:
         return UNREADABLE, ["CONTROL UNREADABLE: %s" % e,
-                            "fix: missing -> `pipe init --import`; permission -> chmod u+rw; corrupt -> move it aside "
-                            "(keep it) and `pipe init --import`; locked -> find the writer (fuser %s)" % db_path()]
+                            "fix: missing -> `pipe init`; permission -> chmod u+rw; corrupt -> move it aside "
+                            "(keep it) and `pipe init`; locked -> find the writer (fuser %s)" % db_path()]
 
 
-COPY_WRITE_VERBS = ("on", "off", "void", "grant", "queue", "model", "add", "reset", "limit", "undo")
+COPY_WRITE_VERBS = ("on", "off", "void", "model", "undo")
 
 
 def copy_write_refusal(av):
@@ -5356,8 +3245,6 @@ def copy_write_refusal(av):
         return None
     rest = [a for a in av[1:] if not a.startswith("-")]
     if verb in ("on", "off") and rest and all(a.startswith(LOCAL_SCOPES) for a in rest[:1]):
-        return None
-    if verb == "queue" and (not rest or rest[0] == "list"):
         return None
     if verb == "model" and len(rest) < 2 and not any(a.split("=")[0] in ("--effort",) for a in av):
         return None         # `pipe model` and `pipe model <role>` only read
@@ -5377,14 +3264,6 @@ def main(argv=None):
         import control_settings as S
         if av[0] == "settings" or S.handles_set(av[1:]):
             return S.pipe(av)
-    if av[:1] in (["set"], ["add"], ["reset"], ["limit"], ["undo"]):
-        sys.path.insert(0, HERE) if HERE not in sys.path else None
-        import pipeline_control as PC
-        return PC.main(av)
-    if av[:1] == ["bundle"]:    # ./pipe bundle <home | Mod | ID...> --why "...": one work bundle (work_bundle.py)
-        sys.path.insert(0, HERE) if HERE not in sys.path else None
-        import work_bundle as WB
-        return WB.main(["launch"] + av[1:])
     if av[:1] == ["hook"]:      # the run's PostToolUse hook: as fast and as quiet as possible
         db = av[av.index("--db") + 1] if "--db" in av else None
         code, text = hook(db)
@@ -5422,10 +3301,8 @@ def main(argv=None):
                                               "(default: 1 day from now)")
             p.add_argument("--standing", metavar="RULE", help="a standing hold under this long-standing rule, never "
                                                              "a Temporary Stop; it never ages out")
-            p.add_argument("--end", help="the end condition the Maturation tick reads (pipe_off_end.py): "
-                                         "closed:<ITEM> | ready:<Mod> | cmd:<command>")
-            p.add_argument("--design-ok", action="store_true", help="one mod only: its Designer (design text) still "
-                                                                    "runs; every build, test, deploy and in-game run stays off")
+            p.add_argument("--end", help="the end condition the upkeep pass reads (pipe_off_end.py): "
+                                         "closed:<ITEM> | cmd:<command>")
     p = w(sub.add_parser("stop"))
     p.add_argument("target")
     p.add_argument("--write-now", action="store_true", help="stop now, write where you are, end")
@@ -5447,10 +3324,6 @@ def main(argv=None):
     p = w(sub.add_parser("void"))
     p.add_argument("run")
     p.add_argument("--mod")
-    p = w(sub.add_parser("grant"))
-    p.add_argument("mod")
-    p.add_argument("resource")
-    p.add_argument("n")
     p = sub.add_parser("model", help="every role's model and effort (no argument: the listing); a role's, a seat "
                                      "window's or a mod's builder pin")
     p.add_argument("mod", nargs="?", help="a role (role_models.py ROLES: builder, judge, gemini-lane, rm-testpilot, ...), "
@@ -5467,36 +3340,21 @@ def main(argv=None):
     p.add_argument("--by-card")
     p.add_argument("--per-ruling")
     p.add_argument("--idem", help="idempotency key: a retried command with the same key changes nothing")
-    p = sub.add_parser("next")
-    p.add_argument("within", nargs="?", default="30m")
-    p.add_argument("--full", action="store_true", help="every reason in full (default: under 1,500 characters)")
     p = sub.add_parser("export")
     p.add_argument("--to", default=os.path.join(REPO, "infrastructure", "state", "control", "acts.jsonl"))
     sub.add_parser("permit")
-    p = sub.add_parser("queue")
-    p.add_argument("op", nargs="?", choices=("list",) + QUEUE_OPS)
-    p.add_argument("mod", nargs="?")
-    p.add_argument("n", nargs="?")
-    p.add_argument("--why")
-    p.add_argument("--owner-said")
-    p.add_argument("--per-ruling")
-    p.add_argument("--idem")
     p = sub.add_parser("init")
-    p.add_argument("--import", action="store_true", dest="do_import")
     sub.add_parser("doctor")
     for v in ("condition", "ended", "escalate"):
         p = sub.add_parser(v)
         p.add_argument("run")
         p.add_argument("--db")
+    p = w(sub.add_parser("undo", help="a compensating act: a setting goes back to its value before; an OFF or an "
+                                      "unobeyed stop is withdrawn"))
+    p.add_argument("act")
+    p.add_argument("--by-card", dest="by_card")
     p = sub.add_parser("reap")
     p.add_argument("unit")
-    p = sub.add_parser("routes")
-    p.add_argument("op", nargs="?", default="list", choices=("list", "probe", "clear"))
-    p.add_argument("machine", nargs="?")
-    p.add_argument("harness", nargs="?")
-    p.add_argument("account", nargs="?")
-    p.add_argument("--all", action="store_true")
-    p.add_argument("--why")
     try:
         o = ap.parse_args(av)
     except SystemExit as e:
@@ -5527,8 +3385,6 @@ def main(argv=None):
             c = read(p)
             lines = ["store %s initialised (rev %d)" % (p, rev(c))]
             c.close()
-            if o.do_import:
-                lines += import_live(p)
         elif o.verb == "doctor":
             code, lines = doctor()
         elif o.verb in ("on", "off"):
@@ -5541,22 +3397,17 @@ def main(argv=None):
             lines = [why(o.mod)]
         elif o.verb == "log":
             lines = log(o.n)
+        elif o.verb == "undo":
+            r = undo(o.act, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, by_card=o.by_card)
+            code, lines = OK if r["ok"] else REFUSED, [r["line"]]
         elif o.verb == "void":
             lines = cmd_void(o)
-        elif o.verb == "grant":
-            lines = cmd_grant(o)
         elif o.verb == "model":
             lines = cmd_model(o)
-        elif o.verb == "queue":
-            lines = cmd_queue(o)
-        elif o.verb == "next":
-            code, lines = forecast(o.within, full=o.full)
-        elif o.verb == "export":
-            lines = ["%d act(s) exported to %s" % (export_acts(o.to), o.to)]
         elif o.verb == "permit":
             lines = [permit_sync()]
-        elif o.verb == "routes":
-            lines = cmd_routes(o)
+        elif o.verb == "export":
+            lines = ["%d act(s) exported to %s" % (export_acts(o.to), o.to)]
     except Refused as e:
         print("pipe: REFUSED: %s" % e)
         return REFUSED

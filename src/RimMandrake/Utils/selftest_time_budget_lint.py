@@ -127,9 +127,7 @@ def t_a_call_that_waits_for_a_long_unit_is_held_to_that_unit_not_to_a_small_call
     the longest, detached_helper.STOP_S) and stood at 120 s the same way. Each carries a tag of its own now, with the
     longest run of the thing it waits for."""
     root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-    want = (("src/RimMandrake/rimflow/seat_restart.py", "rm-dispatcher.service", 100.0),
-            ("src/RimMandrake/rimflow/maturation_dispatch.py", '"stop", u]', 500.0),
-            ("infrastructure/stevedesktop/worker.py", '"stop", st["unit"]]', 500.0))
+    want = (("src/RimMandrake/rimflow/seat_restart.py", "rm-dispatcher.service", 100.0),)
     for rel, needle, floor in want:
         text = open(os.path.join(root, rel), encoding="utf-8").read()
         lines = text.splitlines()

@@ -2,7 +2,6 @@
   "test": "src/RimMandrake/rimflow/selftest_rule_homes_in_briefs.py",
   "seconds": 0.3,
   "inputs": [
-    "src/RimMandrake/rimflow/roles/designer.md",
     "design/specs/2026-11-19-rule-homes-in-briefs/boundary.md"
   ]
 }

@@ -11,11 +11,11 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.join(HERE, "..", "Utils")):
     sys.path.insert(0, os.path.abspath(p))
-import selftest_wrong_check_fixed_in_sitting as S  # noqa: E402  its temp roots, rows and stubbed build match
+import selftest_own_dirs  # noqa: E402
 import walk_twins as WT  # noqa: E402
 from modcheck import reviewmap as RM  # noqa: E402
 
-M, MOD = S.M, S.MOD
+TMP = selftest_own_dirs.own_dir_for_run("walk_twins", redirect_tmp=False)
 BAD, N = [], [0]
 
 
@@ -48,7 +48,7 @@ def rws(ops, game="", meta=""):
 
 
 def put_save(ops, name="w", game="", meta=""):
-    p = os.path.join(tempfile.mkdtemp(dir=S.TMP), name + ".rws")
+    p = os.path.join(tempfile.mkdtemp(dir=TMP), name + ".rws")
     with open(p, "w", encoding="utf-8") as f:
         f.write(rws(ops, game, meta))
     return p
@@ -103,7 +103,7 @@ class FakeB:
 
 
 def keep(signs):
-    saves, d = {}, tempfile.mkdtemp(dir=S.TMP)
+    saves, d = {}, tempfile.mkdtemp(dir=TMP)
     b = FakeB(saves, "K")
     return RM.save_keeper(b, "K", saves=os.path.join(d, "Saves"), stat=lambda _: dict(saves), sleep=lambda s: None, wait_s=0, signs=signs), b
 
@@ -116,25 +116,10 @@ def t_save_keeper_refuses_before_the_save():
         check(r["ok"] and b.calls == ["rimworld/save_game"], "...and a save with nothing lacking is made: %s" % str(signs)[:40])
 
 
-def exit_of(ops, name, game="", meta=""):
-    root = S.visit(name, S.ALL_PASS)
-    with open(os.path.join(root, "saves", "w.rws"), "w", encoding="utf-8") as f:
-        f.write(rws(ops, game, meta))
-    return M.read_ingame_exit(root, MOD, 1)
-
-
-def t_the_exit_refuses_it():
-    ex = exit_of(OLD, "twins_old")
-    check(ex["state"] == "not_met" and any("start-state twin" in w for w in ex["why"]), "the-exit-refuses-it (%s)" % ex["why"])
-    for ops, what in (([AFTER, START], "twins"), ([ACT], "no aftermath"), ([], "no sign")):
-        ex = exit_of(ops, "twins_ok")
-        check(ex["state"] == "met", "...and is met with %s (%s)" % (what, ex["state"] if ex["state"] == "met" else ex["why"]))
-
-
 def t_a_save_that_cannot_be_read_is_said():
-    p = os.path.join(S.TMP, "empty.rws")
+    p = os.path.join(TMP, "empty.rws")
     open(p, "w").close()
-    for q in (p, os.path.join(S.TMP, "absent.rws")):
+    for q in (p, os.path.join(TMP, "absent.rws")):
         check("could not be read" in (WT.save_why(q) or ""), "a-save-that-cannot-be-read-is-said: %s" % os.path.basename(q))
 
 
@@ -151,16 +136,9 @@ def t_a_truncated_save_cannot_be_read():
 
 
 def t_could_not_look_exits_two():
-    for q in (os.path.join(S.TMP, "absent.rws"), put_save([])):
+    for q in (os.path.join(TMP, "absent.rws"), put_save([])):
         rc, out = run("check", q)
         check(rc == 2 and out.startswith("COULD NOT LOOK"), "could-not-look-exits-two (%s: %s)" % (rc, out[:60]))
-
-
-def t_the_driver_brief_says_the_rule():
-    root = S.visit("twins_brief", S.ALL_PASS)
-    r = M.ingame_brief_text(root, MOD)
-    txt = r[0] if isinstance(r, tuple) else r
-    check("START twin beside it" in txt and "walk_twins.py check" in txt, "the-driver-brief-says-the-rule")
 
 
 # as on FLOWWORKS_WALK_V020_VISIT3_20261210 (2026-12-10): staged on a process that an earlier scene's settings set had tuned
@@ -183,9 +161,6 @@ def t_a_tuned_save_is_refused():
         rc, out = run("check", p)
         check(rc == 1, "...and check exits 1: %s" % what)
         check(says_tuned_repair(out), "...and check gives all three repair steps: %s" % what)
-    ex = exit_of([AFTER, START], "twins_tuned", game=TUNED)
-    check(ex["state"] == "not_met" and any("tuned" in w for w in ex["why"]), "...and the exit refuses it (%s)" % ex["state"])
-    check(any(says_tuned_repair(w) for w in ex["why"]), "...and the exit gives all three repair steps")
     for game in ("", FALSE_MARKS):
         check(WT.save_why(put_save([AFTER, START], game=game)) is None, "...and a clean save passes: %r" % game[:30])
 
@@ -194,15 +169,13 @@ def t_a_mark_outside_the_game_does_not_count():
     p = put_save([AFTER, START], game=FALSE_MARKS, meta=TUNED)
     rc, out = run("check", p)
     check(rc == 0, "a-mark-outside-the-game-does-not-count in check (%s: %s)" % (rc, out.strip()))
-    ex = exit_of([AFTER, START], "twins_meta_marks", game=FALSE_MARKS, meta=TUNED)
-    check(ex["state"] == "met", "...or in the exit (%s)" % ex["why"])
 
 
 def main():
     for t in (t_a_tuned_save_is_refused, t_a_mark_outside_the_game_does_not_count, t_a_truncated_save_cannot_be_read, t_an_aftermath_with_no_twin_is_refused, t_an_aftermath_with_its_twin_passes,
               t_a_finished_scene_is_an_aftermath_without_the_tag, t_a_station_he_acts_on_needs_no_twin,
               t_a_twin_of_another_station_does_not_count, t_the_save_itself_is_read, t_save_keeper_refuses_before_the_save,
-              t_the_exit_refuses_it, t_a_save_that_cannot_be_read_is_said, t_could_not_look_exits_two, t_the_driver_brief_says_the_rule):
+              t_a_save_that_cannot_be_read_is_said, t_could_not_look_exits_two):
         t()
     print("%s  walk_twins: %d of %d" % ("FAIL" if BAD else "ok  ", N[0] - len(BAD), N[0]))
     return 1 if BAD else 0

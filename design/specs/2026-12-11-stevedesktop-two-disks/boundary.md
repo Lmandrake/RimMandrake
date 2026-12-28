@@ -53,9 +53,6 @@ decided each job type: `measurements.md` beside this page.
 - **a-clone-is-found-in-either-root.** A run's clone named `<ITEM>.det` is found in the root that holds it.
 - **a-run-owns-its-clone-in-either-root.** `owns_clone` is true for a made clone in the big root, and the return step
   evicts it through that root's own store.
-- **the-refusal-names-the-disk.** When the host's clone room is 0, the router's wait text is the host's disk-floor
-  words, never "no free Claude slots".
-
 - **a-scratch-clone-is-returned-from-either-root.** `work_disk.scratch_roots()` names both scratch folders (or
   `RM_SCRATCH_ROOT` alone when set), and the return of a Codex job clone (`job_clone_return.return_clone`) and of an
   outside reviewer's clone (`outside_reviewer_keeper`) accepts a clone under either.

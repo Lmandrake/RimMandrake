@@ -11,8 +11,7 @@ The reading words are the strings and attribute names of the code of tracked Pyt
 selftest_ / test_ name, not under fixtures/ or acceptance/, not control_settings.py, where the declarations are);
 docstrings and comments are not code. A tracked shell script, systemd unit or timer adds each full setting name that
 a line of it which is not a # comment holds (`./pipe settings x.y`). A setting is read when the reading words hold:
-  - its full name (setting("x.y"), read_snapshot([...])), or the short name of the testing_policy.json param whose
-    store_setting it is (TP.param("mutation.workers"));
+  - its full name (setting("x.y"), read_snapshot([...]));
   - every part of its key path in its old file, for a setting a migration step overlays on that file's shape
     (overlay_step: rules["presence"]["afk_min"]); the parts may sit in different files (the dispatcher reads
     sch["account_pick"], account_pick.py reads rule["rank"]);
@@ -29,7 +28,6 @@ purpose (a common last part such as "enabled"), passes unread.
     python3 src/RimMandrake/Utils/selftest_store_keys_have_readers.py --planted   the planted cases only (a few seconds)
 """
 import ast
-import json
 import os
 import subprocess
 import sys
@@ -85,14 +83,6 @@ def _names_in_code(text, filename):
     return strings, attrs, starts
 
 
-def short_names(root):
-    """{store setting: testing_policy.json param name} for the params whose value lives in the store."""
-    from settings_source import settings_path       # a test reads the frozen fixture copy, never the live file
-    raw = json.loads(Path(settings_path(root / "src/RimMandrake/rimflow/testing_policy.json")).read_text(encoding="utf-8"))
-    return {p["store_setting"]: n for n, p in raw.get("params", {}).items()
-            if isinstance(p, dict) and "store_setting" in p}
-
-
 # A setting that no program reads by design, each with the reason and its evidence. An entry here is a decision, not
 # a repair: an unread setting is wired or deleted.
 EXEMPT = {
@@ -112,16 +102,16 @@ def _family_prefixes(name):
     return out
 
 
-def unread(root, decls, shorts, exempt=None):
+def unread(root, decls, exempt=None):
     """-> the names of decls that no production file of root reads, in name order. A setting is read when a file holds
-    its full name or its testing_policy.json short name; when a file gives a .startswith() call a prefix of its name
+    its full name; when a file gives a .startswith() call a prefix of its name
     that ends at a dot or an underscore (a family read) and some file holds the word after its last dot; or when
     every part of its key path in its old file (an overlaid step: rules["presence"]["afk_min"]) is held by some file.
     An alias (control_settings.SETTING_ALIASES) is read when its canonical setting is: a set of the alias writes it."""
     exempt = EXEMPT if exempt is None else exempt
     words = set()
     for d in decls.values():
-        words |= {d.name, shorts.get(d.name, d.name), d.name.rsplit(".", 1)[-1]} | set(d.key) | _family_prefixes(d.name)
+        words |= {d.name, d.name.rsplit(".", 1)[-1]} | set(d.key) | _family_prefixes(d.name)
     seen = set()          # every string and attribute name of the production code that is one of the words
     started = set()       # every prefix that the production code gives to a .startswith() call
     for path in tracked(root):
@@ -146,7 +136,7 @@ def unread(root, decls, shorts, exempt=None):
             seen |= {w for w in present if "." in w and w in code}
 
     def read(d):
-        if d.name in seen or shorts.get(d.name) in seen or all(part in seen for part in d.key):
+        if d.name in seen or all(part in seen for part in d.key):
             return True
         return bool(started & _family_prefixes(d.name)) and d.name.rsplit(".", 1)[-1] in seen
 
@@ -172,11 +162,8 @@ def planted():
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         (root / "src/RimMandrake/rimflow").mkdir(parents=True)
-        (root / "src/RimMandrake/rimflow/testing_policy.json").write_text(json.dumps({"params": {
-            "pl.short": {"store_setting": "testing.pl.short_key"}}}))
         files = {
             "src/RimMandrake/rimflow/reader.py": 'import control_settings as S\nN = S.setting("plant.read_by_name")\n',
-            "src/RimMandrake/rimflow/tp_reader.py": 'import testing_policy as TP\nN = TP.param("pl.short")\n',
             "src/RimMandrake/rimflow/overlay_reader.py": 'r = load()\nn = r["plant_shape"]["leaf"]\n',
             "src/RimMandrake/rimflow/family_reader.py": 'n = [k for k in NAMES if k.startswith("plant.family.")]\n',
             "src/RimMandrake/rimflow/not_a_family.py": 'GROUP = "loose."\nWORKERS = "workers"\n',
@@ -198,7 +185,6 @@ def planted():
 
         decls = {n: decl(n, k) for n, k in (
             ("plant.read_by_name", ("plant.read_by_name",)),
-            ("testing.pl.short_key", ("testing.pl.short_key",)),
             ("plant.overlaid", ("plant_shape", "leaf")),
             ("plant.read_by_shell", ("plant.read_by_shell",)),
             ("plant.only_in_docstring", ("plant.only_in_docstring",)),
@@ -213,7 +199,7 @@ def planted():
             ("plant.exempt", ("plant.exempt",)),
             ("plant.only_in_a_unit_comment", ("plant.only_in_a_unit_comment",)),
         )}
-        got = unread(root, decls, short_names(root), exempt={"plant.exempt": "planted"})
+        got = unread(root, decls, exempt={"plant.exempt": "planted"})
         want = ["loose.workers", "plant.family.other_leaf", "plant.only_in_a_fixture", "plant.only_in_a_test", "plant.only_in_comment",
                 "plant.only_in_a_unit_comment", "plant.only_in_docstring", "plant.overlaid_half"]
         ok &= check(got == sorted(want), "planted: the unread settings are named, the read ones are not (got %s)" % got)
@@ -225,7 +211,7 @@ def main():
     if "--planted" in sys.argv[1:]:          # the door's half (selftest_control_settings.py); the tree scan is the row's
         return 0 if ok else 1
     try:
-        names = unread(ROOT, CS.DECLARATIONS, short_names(ROOT))
+        names = unread(ROOT, CS.DECLARATIONS)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print("COULD NOT LOOK: %s" % exc)
         return 2

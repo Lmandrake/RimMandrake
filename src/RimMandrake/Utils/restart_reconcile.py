@@ -404,7 +404,10 @@ def run_pass(now, root, sch, state, filer, out_dir, progress=None):
 def OW_atomic(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(json.dumps(obj, indent=1, sort_keys=True))
+        f.flush()
+        os.fsync(f.fileno())    # without it a crash of the machine leaves the renamed file full of NUL bytes
     os.replace(tmp, path)
 
 
@@ -440,7 +443,12 @@ def main(argv=None, filer=None):
             return 0
         saved = OW.read_json(sp) if sp.exists() else {}
         if not isinstance(saved, dict):
-            raise SystemExit("restart_reconcile: %s is unreadable: refusing to forget open incidents" % sp)
+            # a crash of the machine leaves this file full of NUL bytes. Refusing here stopped every pass from Dec 25 to
+            # Dec 28, 2026 and nobody was told of a lost restart; the open incidents are in the ledger, so start anew.
+            aside = sp.with_name(sp.name + ".unreadable-%d" % time.time())
+            os.replace(sp, aside)
+            print("restart_reconcile: %s was unreadable, kept as %s; this pass starts a new state" % (sp, aside.name))
+            saved = {}
         sched_override = os.environ.get("RM_RESTART_RECONCILE_SCHEDULE")
         if sched_override or Path(SCHEDULE).resolve() != (HERE.parent / "rimflow" / "dispatcher_schedule.json").resolve():
             sch = json.loads(Path(settings_path(sched_override or SCHEDULE)).read_text(encoding="utf-8"))

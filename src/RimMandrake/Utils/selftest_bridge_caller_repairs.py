@@ -130,11 +130,6 @@ class Repairs(unittest.TestCase):
         with patch.object(m, "_live_ids", side_effect=ConnectionRefusedError):
             self.assertEqual(m.main([]), 2)
 
-    def test_preflight(self):
-        import preflight_bridge as m
-        with patch.object(m, "intended", return_value=(["full"], "requested")), patch.object(m, "active_ids", return_value=["minimal"]):
-            self.assertEqual(m.c_modsconfig({"live": True}).status, "NOTE")
-            self.assertEqual(m.c_modsconfig({"live": False}).status, "FAIL")
 
     def test_repaint(self):
         from remake import repaint_stamp as m
@@ -167,16 +162,6 @@ class Repairs(unittest.TestCase):
             paid.assert_not_called()
         self.assertEqual(scene.debt, "owed")
 
-    def test_archmagi(self):
-        from testq import archmagi_phases as m
-        with patch.dict(sys.modules, {"game_instance": None}), patch.dict(os.environ, {}, clear=True), patch.object(
-                m.subprocess, "run", return_value=SimpleNamespace(stdout="", returncode=1)):
-            self.assertEqual(m.cmd_status(), 2)
-
-    def test_stage6(self):
-        from testq import stage6_site as m
-        self.bridge(lambda tool, p: {"mapBiome": "X"} if tool == "jawa/map_info" else {"success": False})
-        self.assertEqual(m.main(["--biome", "X"]), 2)
 
     def test_tickburst(self):
         import tickburst_bench as m

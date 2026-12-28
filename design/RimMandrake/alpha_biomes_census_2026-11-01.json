@@ -1451,9 +1451,7 @@
   "AB_WildRadagast": "donor_def",
   "AB_WitchesOyster": "donor_def",
   "AB_X": "fragment",
-  "AB_Y": "fragment",
-  "AB_build": "fragment",
-  "AB_test": "fragment"
+  "AB_Y": "fragment"
  },
  "live_allowed": [
   {

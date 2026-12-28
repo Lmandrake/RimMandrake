@@ -23,7 +23,7 @@ lesson. `LESSONS_INBOX.md` is a gitignored rendered view (listed in .gitignore, 
 tracked): rebuilt by `render` on demand; never edit it — an edit there is lost on
 the next render. A lesson's last line may be `home: <skill|doc path|NONE>`, its
 proposed durable home. Before it may come `item: <ID|NONE>`, the item the lesson was learned on: --item, else the
-session's item from the environment (RIMFLOW_ITEM, which close_evidence also reads). Only the footer counts: the `item:`/`home:` lines at the end of the file,
+session's item from the environment (RIMFLOW_ITEM). Only the footer counts: the `item:`/`home:` lines at the end of the file,
 never a line of that shape inside the lesson text.
 """
 import argparse

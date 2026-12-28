@@ -74,7 +74,7 @@ def passed(rules=None, **kw):
 
 # ---------------------------------------------------------------- lint
 rc, out = lint(RULES)
-check("the shipped block is clean, and it has metrics (the instrument can see)", rc == 0 and len(OW.ranges_of(RULES)) >= 12, out)
+check("the shipped block is clean, and it has metrics (the instrument can see)", rc == 0 and len(OW.ranges_of(RULES)) >= 5, out)
 for key in sorted(OW.ranges_of(RULES)):
     bad = copy.deepcopy(RULES)
     del bad["ranges"][key]["owner"]

@@ -340,8 +340,8 @@ def test_dispatcher_breaks_on_worse():
 STATED_STEPS = {
     "codex.runway",
     "disk.c_free_gb", "disk.d_free_gb", "disk.pool_breach", "disk.root_free_gb", "disk.scratch_ok_age_h", "disk.tmp_free_gb",
-    "disk.tmp_used_pct", "flow.untriaged_findings", "queues.artpipe.stalled_min",
-    "steve.invalid_streak", "steve.seats_absent_min", "timers.failed_units", "tps.health_breaches"}
+    "disk.tmp_used_pct", "queues.artpipe.stalled_min",
+    "steve.seats_absent_min", "timers.failed_units", "tps.health_breaches"}
 
 
 def test_every_stated_step_stays():
