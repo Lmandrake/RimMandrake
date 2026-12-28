@@ -120,6 +120,9 @@ def t_pass_is_the_first_line():
     first = w.first()
     check(first and first[0].startswith("== PASSED SINCE THE PREVIOUS WAKE: GimmeSomeSlack 0.1.1"),
           "pass-is-the-first-line: a pass since the previous wake is line 1", first)
+    passed_at = "2026-11-22 10:00 PM PST" if WW.PAC else "2026-11-23 6:00 AM UTC"
+    check(first and passed_at in first[0] and "his walk passed" in first[0],
+          "pass-is-the-first-line: line 1 includes the move time and reason", first)
     check(not any("Older" in x for x in first), "pass-is-the-first-line: a pass before the previous wake is not", first)
     c2 = clone("nopass", mods={"Pyrelands": stage("Pyrelands", "in_game")})
     w2 = wake(c2, old_tx=transcript(c2, "old-np", [u(T0, "hi")]))

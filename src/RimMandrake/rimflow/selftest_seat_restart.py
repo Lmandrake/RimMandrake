@@ -72,25 +72,29 @@ def t_dispatcher_ticks_use_wall_clock_slots():
         check(not calls, "dispatcher-ticks-use-wall-clock-slots: SEAT_RESTART_NO_TICK issues no commands")
         with patch.dict(os.environ, SEAT_RESTART_NO_TICK=""), patch.object(SR.time, "time", return_value=T0 + 0.5) as now:
             SR._tick_soon(1, 31)
+            rearm_at = len(calls)
             now.return_value += 5
-            SR._tick_soon(1)
+            SR._tick_soon(1, 31)
 
-    launches = [argv for argv in calls if argv[0] == "systemd-run"]
+    launches = [(i, argv) for i, argv in enumerate(calls) if argv[0] == "systemd-run"]
     expected = ["--on-calendar=" + time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(T0 + offset))
-                for offset in (2, 32, 7)]
-    check(len(launches) == 3 and all(due in argv and not any(x.startswith("--on-active") for x in argv)
-                                    for due, argv in zip(expected, launches)),
+                for offset in (2, 32, 7, 37)]
+    check(len(launches) == 4 and all(due in argv and not any(x.startswith("--on-active") for x in argv)
+                                    for due, (_, argv) in zip(expected, launches)),
           "dispatcher-ticks-use-wall-clock-slots: every arm uses its absolute wall-clock due time")
-    units = [[x for x in argv if x.startswith("--unit=")] for argv in launches]
-    check(units == [["--unit=rm-dispatcher-soon-1"], ["--unit=rm-dispatcher-soon-31"], ["--unit=rm-dispatcher-soon-1"]],
+    units = [[x for x in argv if x.startswith("--unit=")] for _, argv in launches]
+    check(units == [["--unit=rm-dispatcher-soon-%d" % delay] for delay in (1, 31, 1, 31)],
           "dispatcher-ticks-use-wall-clock-slots: rearming reuses the fixed unit for that delay")
-    stop = ["systemctl", "--user", "stop", "rm-dispatcher-soon-1.timer", "rm-dispatcher-soon-1.service"]
-    check(len(launches) == 3 and stop in calls[calls.index(launches[0]) + 1:calls.index(launches[2])],
-          "dispatcher-ticks-use-wall-clock-slots: rearming stops the previous timer and its helper before arming")
-    check(len(launches) == 3 and all(argv[-4:] == ["systemctl", "--user", "start", "rm-dispatcher.service"]
+    for delay in (1, 31):
+        unit = "rm-dispatcher-soon-%d" % delay
+        stop = ["systemctl", "--user", "stop", unit + ".timer", unit + ".service"]
+        rearm = [i for i, argv in launches if i >= rearm_at and "--unit=" + unit in argv]
+        check(len(rearm) == 1 and stop in calls[rearm_at:rearm[0]],
+              "dispatcher-ticks-use-wall-clock-slots: rearming delay %d stops its timer and helper first" % delay)
+    check(len(launches) == 4 and all(argv[-4:] == ["systemctl", "--user", "start", "rm-dispatcher.service"]
                                     and "--collect" in argv and "--timer-property=AccuracySec=1s" in argv
                                     and "--timer-property=RemainAfterElapse=no" in argv
-                                    for argv in launches),
+                                    for _, argv in launches),
           "dispatcher-ticks-use-wall-clock-slots: the one-shot starts the Dispatcher and unloads after elapse")
 
 
