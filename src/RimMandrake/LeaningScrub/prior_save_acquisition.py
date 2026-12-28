@@ -299,7 +299,13 @@ def main():
     p=sub.add_parser('inspect');p.add_argument('source',type=Path);p.add_argument('--output',required=True,type=Path)
     p=sub.add_parser('acquire');p.add_argument('source',type=Path);p.add_argument('destination',type=Path);p.add_argument('--output',required=True,type=Path)
     p=sub.add_parser('plan');p.add_argument('--game',required=True);p.add_argument('--output',required=True,type=Path)
-    args=parser.parse_args();result=scan(args.folders) if args.verb=='scan' else inspect_source(args.source) if args.verb=='inspect' else acquire_disposable(args.source,args.destination) if args.verb=='acquire' else preparation_plan(args.game,args.output)
+    args=parser.parse_args()
+    output=args.output.resolve()
+    for save in (getattr(args,'source',None),getattr(args,'destination',None)):
+        if save is not None and (output==save.resolve() or
+                                 output.exists() and save.exists() and output.samefile(save)):
+            parser.error('--output must be separate from the source and destination saves')
+    result=scan(args.folders) if args.verb=='scan' else inspect_source(args.source) if args.verb=='inspect' else acquire_disposable(args.source,args.destination) if args.verb=='acquire' else preparation_plan(args.game,args.output)
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(result,indent=2)+'\n');print(str(args.output.resolve()))
     return 0
 

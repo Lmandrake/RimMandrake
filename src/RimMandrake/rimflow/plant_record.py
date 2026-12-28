@@ -144,7 +144,14 @@ def check(root):
     if _alive(rec):
         return {"state": RUNNING, "files": sorted(files), "line": "plant: running: %s is still running on this clone "
                 "and its planted fault is in %s now; wait for it to end" % (who, ", ".join(sorted(files)))}
-    differ = sorted(k for k, v in files.items() if _read(root, k) != v)
+    differ = []
+    for rel, before in sorted(files.items()):
+        try:
+            if _read(root, rel) != before:
+                differ.append(rel)
+        except OSError as e:
+            return {"state": COULD_NOT_LOOK, "files": [rel],
+                    "line": "plant: could not look: cannot read %s (%s). Record kept at %s" % (rel, e, p)}
     if not differ:
         clear(root, p)
         return {"state": CLEAN, "files": [], "line": "plant: clean: the record of %s, which did not end, was found; "
@@ -162,8 +169,16 @@ def check(root):
         return {"state": NOT_RESTORED, "files": differ, "line": "plant: not restored: %s did not end, and its planted "
                 "fault may still be in %s; its reverse does not apply (%s); restore each file by hand from its "
                 "original bytes (base64) in %s, then delete the record" % (who, ", ".join(differ), err, p)}
+    still = []
+    for rel, before in sorted(files.items()):
+        try:
+            if _read(root, rel) != before:
+                still.append(rel)
+        except OSError as e:
+            return {"state": COULD_NOT_LOOK, "files": [rel],
+                    "line": "plant: could not look: cannot verify %s after reversing (%s). Record kept at %s" % (
+                        rel, e, p)}
     clear(root, p)
-    still = sorted(k for k, v in files.items() if _read(root, k) != v)
     return {"state": RESTORED, "files": differ, "line": "plant: restored: %s did not end and left its planted fault "
             "in %s; the fault is reversed%s" % (who, ", ".join(differ), "; %s also holds later changes, kept" %
                                                  ", ".join(still) if still else "")}

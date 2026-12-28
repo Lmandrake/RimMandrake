@@ -24,7 +24,7 @@ def parse(text):
     out, inside = [], False
     for raw in (text or "").splitlines():
         s = raw.strip()
-        if s.startswith("## "):
+        if re.match(r"^#{1,2}(?:[ \t]|$)", s):
             inside = s.lower() == HEAD
             continue
         if not inside or not s or s.startswith("<!--"):

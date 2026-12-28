@@ -132,6 +132,8 @@ def red_problem(rc, out):
         return "it passed: a guard shown failing on the instance fails there (run it before the fix lands, or replay the instance with --instance)"
     if rc < 0 or rc >= 124:
         return "it died (exit %d), which shows nothing about the instance: %s" % (rc, out)
+    if rc == 2 and re.search(r"^usage:", out, re.M) and re.search(r"^.+: error:", out, re.M):
+        return "it rejected its arguments before its checks ran: %s" % out
     if "Traceback (most recent call last)" in out and CRASH.search(out.rsplit("Traceback (most recent call last)", 1)[1]):
         return "it crashed before its checks ran: %s" % out
     return None

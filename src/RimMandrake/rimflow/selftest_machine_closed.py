@@ -84,8 +84,9 @@ def t_his_pass_does_not_open_it():
     try:
         _close()
         for flags in ({"despite_load": "why"}, {"despite_off": "why"}, {"despite_load": "why", "despite_off": "why"}):
-            got = _launch(STEVE, **flags)
-            assert got and MC.CLOSED_MARK in got, (flags, got)
+            for host, here in ((STEVE, ARCH), (None, STEVE)):
+                got = _launch(host, here=here, **flags)
+                assert got and MC.CLOSED_MARK in got, (host, here, flags, got)
     finally:
         _clean()
 

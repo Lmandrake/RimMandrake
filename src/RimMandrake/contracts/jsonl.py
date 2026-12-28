@@ -164,8 +164,13 @@ def scan(lines, strict=False, need_object=True, start=1):
 def scan_bytes(fh_or_bytes, strict=False, need_object=True, start=1):
     """A binary stream (or bytes) -> (rows, faults), split into physical lines on b"\\n" BEFORE decoding, so every
     line is accounted whatever its bytes (an empty tail after the last newline is not a line)."""
-    data = fh_or_bytes if isinstance(fh_or_bytes, (bytes, bytearray)) else fh_or_bytes.read()
-    parts = bytes(data).split(b"\n")
+    if not isinstance(fh_or_bytes, (bytes, bytearray)):
+        def physical_lines():
+            while line := fh_or_bytes.readline():
+                yield line[:-1] if line.endswith(b"\n") else line
+
+        return scan(physical_lines(), strict=strict, need_object=need_object, start=start)
+    parts = bytes(fh_or_bytes).split(b"\n")
     if parts and parts[-1] == b"":
         parts.pop()
     return scan(parts, strict=strict, need_object=need_object, start=start)

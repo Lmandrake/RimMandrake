@@ -156,7 +156,13 @@ def run(argv, cap_usd, poll_s=POLL_S, grace_s=GRACE_S, projects=RL.PROJECTS, out
             hit = (usd, tok, u)
             _stop(proc, grace_s)
             break
+    if hit is None:
+        over, usd, tok, u = over_cap(sid, cap_usd, model, projects, since)
+        if over:
+            hit = (usd, tok, u)
     reader.join(timeout=min(grace_s, 5))
+    if not reader.is_alive():
+        proc.stdout.close()
     child_out = b"".join(buf)
     if hit is None:
         out.buffer.write(child_out) if hasattr(out, "buffer") else out.write(child_out.decode("utf-8", "replace"))

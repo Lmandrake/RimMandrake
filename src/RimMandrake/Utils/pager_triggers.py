@@ -21,6 +21,7 @@ import argparse
 import datetime as _dt
 import glob
 import json
+import math
 import os
 import sys
 
@@ -75,6 +76,8 @@ def _point(root, now, key):
     v = p.get("v")
     if p.get("m") != "MEASURED" or isinstance(v, bool) or not isinstance(v, (int, float)):
         raise CannotLook("%s is %s" % (key, p.get("m")))
+    if isinstance(v, float) and not math.isfinite(v):
+        raise CannotLook("%s has a non-finite reading" % key)
     _fresh((p.get("x") or {}).get("observed_at") or d.get("at"), now, key)
     return v
 

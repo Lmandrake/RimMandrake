@@ -202,7 +202,7 @@ def next_lines(world, evs, seat, now):
     has moved since (a later note, block, needs, verify...) or when the action is cut, and the heading says what to do."""
     mine = {i.id: i for i in world.items.values() if i.owner == seat and i.open}
     last, later = {}, {}
-    for e in evs:       # model.read() is in ledger order (ts, tsn): the last NEXT read is the newest
+    for position, e in enumerate(evs):  # model.read() orders by (ts, tsn)
         iid = e.get("id")
         if iid not in mine:
             continue
@@ -211,12 +211,12 @@ def next_lines(world, evs, seat, now):
             for x in NEXT_RE.finditer(str(e.get("text") or "")):
                 m = x if x.group(2).strip() else m
         if m:
-            last[iid] = (e.get("ts") or "", next_phrase(str(e.get("text")), m), e.get("seat") or "?")
+            last[iid] = (position, e.get("ts") or "", next_phrase(str(e.get("text")), m), e.get("seat") or "?")
             later[iid] = 0
         elif iid in last and e.get("event") not in QUIET:
             later[iid] += 1
     rows = []
-    for iid, (ts, nxt, who) in sorted(last.items(), key=lambda kv: kv[1][0], reverse=True):
+    for iid, (_, ts, nxt, who) in sorted(last.items(), key=lambda kv: kv[1][0], reverse=True):
         # line 1: the item, how it stands now, when and by whom the NEXT was written, and whether the ledger moved on;
         # line 2: the action, which alone is cut to fit. The stamp and the warning are what make an old NEXT safe to read.
         tail = " (NEXT %s by %s%s)" % (local(ts)[5:16], who, "; ⚠ %d later event%s" % (later[iid], "" if later[iid] == 1 else "s")

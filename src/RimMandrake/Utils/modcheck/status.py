@@ -280,6 +280,12 @@ def test_closure(script, mod_dir):
                     unresolved.append("%s:%d relative import %s%s unresolved" % (
                         os.path.basename(path), node.lineno, "." * node.level, node.module or ""))
                 todo.extend(got)
+                for mod in mods:
+                    parts = mod.split(".")
+                    for k in range(1, len(parts)):
+                        parent = os.path.join(base, *parts[:k], "__init__.py")
+                        if os.path.isfile(parent):
+                            todo.append(os.path.abspath(parent))
                 init = os.path.join(base, "__init__.py")
                 if os.path.isfile(init):
                     todo.append(os.path.abspath(init))

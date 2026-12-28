@@ -295,7 +295,8 @@ def clear_leftovers(git, now=None, procs=git_procs_in_repo):
             notes.append("waited %.1f s for another git's index.lock" % (time.time() - t0))
     if os.path.exists(lock):
         try:
-            age = (now if now is not None else time.time()) - os.path.getmtime(lock)
+            original = os.stat(lock)
+            age = (now if now is not None else time.time()) - original.st_mtime
         except OSError:
             age = 0
         if age >= STALE_LOCK_S:
@@ -303,6 +304,11 @@ def clear_leftovers(git, now=None, procs=git_procs_in_repo):
             if live:
                 return "publish stopped: index.lock is %d s old and git process(es) %s hold the clone" % (age, live)
             try:
+                current = os.stat(lock)
+                if (not os.path.samestat(original, current)
+                        or original.st_mtime_ns != current.st_mtime_ns
+                        or original.st_ctime_ns != current.st_ctime_ns):
+                    return "publish stopped: index.lock changed while checking it"
                 os.remove(lock)
                 notes.append("removed stale index.lock (%d s old, no live git process)" % age)
             except OSError as e:
