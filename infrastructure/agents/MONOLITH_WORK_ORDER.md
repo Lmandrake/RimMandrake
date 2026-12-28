@@ -1,5 +1,7 @@
 # Work order for Monolith, to Dec 31 2026
 
+**HOLD since 2:47 PM PST, Dec 28 2026. The user: "I asked Monolith to stop for now." Start nothing on this page until the user himself says go in the window on Monolith. Push work that is already made to a branch.**
+
 The user's words, Dec 28 2026: "it can safely ssh out to Archmagi and chat through the repo just fine. So what kinds of work could we give it to help out? Those accounts it has access to reset at the end of the month, so we have time to benefit from them. [...] Give it some big, tasty chunks of work if you can that are mostly independent."
 
 ## How we talk
