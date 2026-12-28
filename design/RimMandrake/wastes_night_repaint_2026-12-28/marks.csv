@@ -1,0 +1,96 @@
+tile,new_biome,marks_that_need_a_dry_or_sunny_place,place,region
+48,RM_SleepingIce,VEE_DeadlifeVents,Raisa's Arrogance,Ashen Wastes
+105,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Abeneiro Blasted Expanse,Sinkground
+220,RM_Abyss,VEE_DeadlifeVents,,Ashen Wastes
+221,RM_Abyss,VEE_QuicksandPits;VEE_Sandstorms,Seahorse Quicksand Pits,Sinkground
+282,RM_TheRot,VEE_QuicksandPits,,Sinkground
+451,RM_Abyss,VEE_SaltPlains,,Grey Sea
+456,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+519,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Graymantis Blasted Expanse,Sinkground
+520,RM_Abyss,VEE_QuicksandPits,,Sinkground
+994,RM_Abyss,RM_TarLakes,Delfunbo Lake,Nightspill
+996,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+1344,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+1345,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+1412,RM_TheRot,VEE_QuicksandPits,,Sinkground
+1415,RM_Abyss,RM_QuicksandPits,Guagalgalcroi Salt Flat,Nightspill
+1430,RM_Abyss,VEE_QuicksandPits,,Sinkground
+1435,RM_Abyss,VEE_QuicksandPits,,Sinkground
+1856,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+1857,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+2224,RM_FloodedCanyon,VEE_SaltPlains,,Damp
+2578,RM_LeaningScrub,VEE_SaltPlains,,Damp
+2613,RM_Abyss,SunnyMutator,Henbo Water-Filled Cenotes,Nightspill
+2961,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+2964,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+2965,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+3476,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+4558,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+4565,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+4567,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+4825,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Hedani Blasted Expanse,The Verge
+4922,RM_FloodedCanyon,VEE_SaltPlains,,Damp
+5156,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+5157,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+5158,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+5159,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+5160,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+5161,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+5162,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+5614,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Asxovas Blasted Expanse,Sunshelf
+6843,RM_SleepingIce,VEE_SaltPlains,Blacksalmon Saline Flats,Sunreach
+7244,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+7437,RM_FloodedCanyon,VEE_SaltPlains,,Damp
+7821,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+7825,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+7897,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Osamu's Blasted Expanse,Sinkground
+8973,RM_TheRot,VEE_DustBowl;VEE_DustStorms,Falconleg Dust Bowl,Sinkground
+9427,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+9804,RM_Abyss,VEE_SaltPlains,,Salt
+10016,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+10017,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+10018,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+10019,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+10020,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+10021,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+10468,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Penguin Fang Dust Bowl,Sunshelf
+12936,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Icyechidna Scorched Dustplain,The Verge
+13016,RM_FloodedCanyon,VEE_SaltPlains,,Damp
+13021,RM_FloodedCanyon,VEE_SaltPlains,,Salt
+13256,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+13257,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+13258,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+13259,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+13260,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+13562,RM_TheRot,VEE_DryRiver;VEE_SaltPlains,Coorlia Sand Lake,Sunreach
+13563,RM_Abyss,VEE_DryRiver,,Sunreach
+13564,RM_TheRot,VEE_SaltPlains,,Sunreach
+15344,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15345,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15346,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15348,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15349,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15350,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15351,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15352,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15353,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+15770,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Vasilisa's Depression,Nightspill
+18416,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18417,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18421,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18422,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18423,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18424,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18425,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18426,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18427,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18468,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18469,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18473,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+18474,RM_Abyss,VEE_SaltPlains,,Twilight Sea
+19934,RM_Abyss,VEE_DustBowl;VEE_DustStorms,Comdue Depression,Sunshelf
+20018,RM_SleepingIce,ToxicLake,Roxigotolgo Toxic Lake,Ashen Wastes
+20032,RM_Abyss,DryLake,Blue Echidna Sand Lake,The Verge
+20625,RM_FloodedCanyon,VEE_SaltPlains,,Damp
+20627,RM_FloodedCanyon,VEE_SaltPlains,,Damp
+20765,RM_Abyss,VEE_SaltPlains,,Salt

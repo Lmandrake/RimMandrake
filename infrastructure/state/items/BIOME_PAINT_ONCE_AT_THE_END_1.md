@@ -155,6 +155,16 @@ mutator with that page's table, and take these off:
 - `SteamGeysers_Increased` on tile 70 (the Stillsand), 8153 (the Pyrelands) and 10527 (the Rot).
 - `VEE_DeadlifeVents` on ten tiles (48, 220, 138, 216, 2373 to 2377, 2380): no vent raises the dead.
 
+## Paint list addition 2026-12-28 — the Wastes leave the night side
+
+The user, Dec 28 2026: the Wastes come from "a Drying Process", so they lie by day only, and the night ones become "cooler icier
+climes" (`design/RimMandrake/biome_rulings.md`, last section). The plan page is `design/RimMandrake/wastes_night_repaint_plan_2026-12-28.md`.
+- `design/RimMandrake/wastes_night_repaint_2026-12-28/tiles.csv` names the new biome of each of the 1,265 tiles; 588 Wastes tiles stay.
+  Before the paint, run `python3 design/RimMandrake/wastes_night_repaint_2026-12-28/make_plan.py check`: it must print GREEN.
+- `marks.csv` beside it names the 95 repainted tiles that carry a mark for dry or sunny ground: take the mark off or give another.
+- The mark `RM_AmbientRadiation` stands on 104 tiles, all in the Rust Cathedral and none in the Wastes, and `VEE_ToxicVents` stands on
+  84 Rust Cathedral tiles. The Wastes now own the radiation, so rebuild the plan that placed both marks before the paint.
+
 ## facts from the 2026-08-21 paint rehearsal, for the one paint (its file was deleted 2026-11-23)
 
 The full text: `git show de64ce0db7:infrastructure/state/WORLDPAINT_REHEARSAL.md`. What the paint must remember:
