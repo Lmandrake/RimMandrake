@@ -614,7 +614,10 @@ def provenance(path, lines, since=None, stale_ok=False):
             hh, mm = (int(x) for x in since.split(":"))
         except ValueError:
             sys.exit(f"--since wants HH:MM, got {since!r}")
-        launch = log_mtime.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        now = datetime.datetime.now()
+        launch = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if launch > now:
+            launch -= datetime.timedelta(days=1)
         print(f"  --since        {launch:%Y-%m-%d %H:%M:%S} (asserted launch)")
         if log_mtime < launch:
             problems.append(

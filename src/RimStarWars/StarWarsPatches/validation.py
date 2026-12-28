@@ -200,27 +200,18 @@ def gamorrean_pawnkinds_spawn_armed(t):
             row = (r.get("pawns") or [{}])[0]
             apparel_defs = {a.get("def") for a in (row.get("apparel") or [])}
             equipment_defs = {e.get("def") for e in (row.get("equipment") or [])}
-            # apparelRequired names guy762_HvyArmor_gamorrean/guy762_Hat_gamorrean;
-            # weaponTags names HC_gamorreanaxe/Jawa_GamorreanAxe. Both lists have
-            # no MayRequire guard (module docstring) -- if KotOR content is absent,
-            # this pawn is expected to generate BARE, which is exactly the risk this
-            # suite exists to surface, not hide.
-            if not apparel_defs:
+            required_apparel = {"guy762_HvyArmor_gamorrean", "guy762_Hat_gamorrean"}
+            # The Arg'garok and the two vibroaxes tagged by WeaponTags_Renormalise.xml.
+            axes = {"guy762_gamorreanaxe", "guy762_vaxe", "guy762_vaxe_hutt"}
+            missing = required_apparel - apparel_defs
+            if missing:
                 raise ExpectationFailed(
-                    "%s generated with NO worn apparel at all -- apparelRequired "
-                    "[guy762_HvyArmor_gamorrean, guy762_Hat_gamorrean] could not be "
-                    "satisfied. Most likely guy762.MM.KotORCore is absent from "
-                    "this run's mod list (see module docstring's environment risk)."
-                    % enforcer)
-            if not equipment_defs:
+                    "%s is missing required apparel %r (worn: %r)"
+                    % (enforcer, sorted(missing), sorted(apparel_defs)))
+            if not equipment_defs & axes:
                 raise ExpectationFailed(
-                    "%s generated with NO equipped weapon -- weaponTags "
-                    "[HC_gamorreanaxe, Jawa_GamorreanAxe] found nothing to "
-                    "equip. Most likely guy762.MM.KotORCore/guy762.KotORWeapons "
-                    "is absent from this run's mod list (see module docstring's "
-                    "environment risk) -- this is also the exact historical bug "
-                    "(weapon_tag_audit.py, 2026-08-19) this pawnkind's own "
-                    "comments say Jawa_GamorreanAxe was added to fix." % enforcer)
+                    "%s is missing a Gamorrean axe (equipped: %r, expected one of %r)"
+                    % (enforcer, sorted(equipment_defs), sorted(axes)))
         t.screenshot()
 
 

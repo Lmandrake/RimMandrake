@@ -41,6 +41,130 @@ def run_csharp(program, *sources):
 
 
 class ClothesRegressions(unittest.TestCase):
+    def test_hat_lift_leaves_closed_helmets_and_back_views_in_place(self):
+        code = (selftest.HERE / "Source/RM_Figure.cs").read_text()
+
+        def section(start, end):
+            return start + code.split(start, 1)[1].split(end, 1)[0]
+
+        figure = "".join((
+            section("public class ClosedHelmet", "    // The rules of the figure"),
+            "static class Figure {",
+            section("private static readonly Dictionary<HeadTypeDef", "            MethodInfo garment"),
+            "}",
+            section("public static float HatUp", "        public static bool HeadShutIn"),
+            "}",
+        ))
+        run = run_csharp("""
+using System;
+using System.Collections.Generic;
+
+public class DefModExtension { }
+class HeadTypeDef
+{
+    public HatsSitHigher Rule;
+    public T GetModExtension<T>() where T : DefModExtension => Rule as T;
+}
+public class ThingDef
+{
+    public ApparelProperties apparel = new();
+    public ClosedHelmet Extension;
+    public bool HasModExtension<T>() where T : DefModExtension => Extension is T;
+}
+public class ApparelProperties { public List<int> bodyPartGroups = new(); }
+static class BodyPartGroupDefOf { public const int FullHead = 1, Eyes = 2, UpperHead = 3; }
+static class DefDatabase<T> { public static List<T> AllDefsListForReading = new(); }
+enum Rot4 { South, North }
+class Story { public HeadTypeDef headType; }
+class Apparel { public ThingDef def; }
+class ApparelTracker { public List<Apparel> WornApparel = new(); }
+class Pawn { public Story story = new(); public ApparelTracker apparel = new(); }
+class PawnDrawParms { public Pawn pawn = new(); public Rot4 facing; }
+
+static class Test
+{
+    static void Main()
+    {
+        var parms = new PawnDrawParms();
+        var head = new HeadTypeDef { Rule = new HatsSitHigher { up = .2f } };
+        var hat = new ThingDef();
+        var helmet = new ThingDef { Extension = new ClosedHelmet() };
+        foreach (var def in new[] { hat, helmet })
+        {
+            def.apparel.bodyPartGroups.Add(BodyPartGroupDefOf.UpperHead);
+            DefDatabase<ThingDef>.AllDefsListForReading.Add(def);
+        }
+        DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(head);
+        parms.pawn.story.headType = head;
+        var worn = new Apparel { def = hat };
+        parms.pawn.apparel.WornApparel.Add(worn);
+        Figure.Install();
+        if (Figure.HatUp(parms) != .2f) throw new Exception("The open hat should rise from the front");
+        parms.facing = Rot4.North;
+        if (Figure.HatUp(parms) != 0) throw new Exception("The open hat should stay from behind");
+        parms.facing = Rot4.South;
+        worn.def = helmet;
+        if (Figure.HatUp(parms) != 0) throw new Exception("The closed UpperHead helmet should stay");
+    }
+}
+""" + figure)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_between_uses_the_painted_source_body(self):
+        import numpy as np
+        from own_cuts import between
+
+        vanilla_y, _ = between(("Hulk", "south"), ("Male", "south"))
+        painted_y, _ = between(("Hulk", "south", True), ("Male", "south"))
+        self.assertFalse(np.array_equal(vanilla_y, painted_y))
+
+    def test_refit_keeps_the_armhole_repair_when_narrowing_the_same_coat(self):
+        import numpy as np
+        import refit
+
+        path = "SWApparel/CharacterOutfits/Jolee/Apparel_Fat_east"
+        before = Image.new("RGBA", (512, 512))
+        ImageDraw.Draw(before).rectangle((90, 180, 420, 420), fill="blue")
+        after = Image.new("RGBA", (512, 512))
+        ImageDraw.Draw(after).rectangle((90, 180, 420, 420), fill="red")
+        body = np.zeros((512, 512), bool)
+        body[180:421, 150:360] = True
+
+        def armholes():
+            yield "Armoury", path, after
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(refit, "ALL", (armholes, refit.snug)), patch.object(refit, "armholes", armholes), \
+                 patch.object(refit, "SNUG", {"CharacterOutfits/Jolee/Apparel": (None, 9, ("Fat",))}), \
+                 patch.object(refit, "VIEWS", ("east",)), patch.object(refit, "get", return_value=before), \
+                 patch.object(refit, "body_mask", return_value=body):
+                refit.main(tmp)
+            with Image.open(Path(tmp) / "Armoury" / "Textures" / f"{path}.png") as result:
+                self.assertEqual(result.getpixel((255, 300)), (255, 0, 0, 255))
+                self.assertEqual(result.getpixel((100, 300))[3], 0)
+
+    def test_harvest_since_accepts_a_launch_before_midnight(self):
+        import datetime as dt
+        import harvest_log
+
+        class Clock(dt.datetime):
+            @classmethod
+            def now(cls):
+                return cls(2026, 12, 27, 0, 30)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "Player.log"
+            log.touch()
+            when = dt.datetime(2026, 12, 27, 0, 20).timestamp()
+            os.utime(log, (when, when))
+            with patch.object(harvest_log.datetime, "datetime", Clock), \
+                 patch.object(harvest_log, "DEFAULT_MODSCONFIG", Path(tmp) / "ModsConfig.xml"), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(harvest_log.provenance(log, [harvest_log.EXITED_MARKER], since="23:50"), [])
+                with self.assertRaises(SystemExit) as refusal:
+                    harvest_log.provenance(log, [harvest_log.EXITED_MARKER], since="00:25")
+                self.assertEqual(refusal.exception.code, 2)
+
     def test_our_own_outlines_fit_every_body(self):
         """Each of our own garments has an outline in each view, inside the canvas; what stands above the shoulders keeps its width on every body."""
         import numpy as np

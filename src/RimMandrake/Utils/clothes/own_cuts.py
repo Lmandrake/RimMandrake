@@ -58,7 +58,9 @@ HEAD_HALF = dict(south=100., north=100., east=84.)
 def between(first, second, shoulders="", onto=None):
     """For each point of the canvas of the second body (body, facing, faces) the point (rows, columns) of the canvas of the first with the same t and u.
     onto: the measure of the second alone, for a painting whose own body has no neck."""
-    (_, y0, h, mid, half), (_, Y0, H, Mid, Half) = frame(*first, False, shoulders), frame(*second[:2], second[2] if len(second) > 2 else False, shoulders if onto is None else onto); Y, X = np.mgrid[0:512, 0:512].astype(float)
+    _, y0, h, mid, half = frame(*first[:2], first[2] if len(first) > 2 else False, shoulders)
+    _, Y0, H, Mid, Half = frame(*second[:2], second[2] if len(second) > 2 else False, shoulders if onto is None else onto)
+    Y, X = np.mgrid[0:512, 0:512].astype(float)
     u = np.where(Y > Y0, (Y - Y0) / H, (Y - Y0) / 254.); y = y0 + u * np.where(u > 0, h, 254.); at = np.clip(y, 0, 511)
     dx, w = X - Mid[:, None], Half[:, None]; t = np.where(np.abs(dx) <= w, dx / w, np.sign(dx) * (1 + (np.abs(dx) - w) / HEAD_HALF[first[1]])); row = np.arange(512)
     return y, np.interp(at, row, mid) + beside(t, np.interp(at, row, half), first[1])

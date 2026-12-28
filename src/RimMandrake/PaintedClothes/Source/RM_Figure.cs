@@ -41,7 +41,7 @@ namespace RimMandrake.PaintedClothes
         {
             foreach (HeadTypeDef head in DefDatabase<HeadTypeDef>.AllDefsListForReading) if (head.GetModExtension<HatsSitHigher>() is HatsSitHigher rule) higher[head] = rule;
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
-                if (d.apparel != null && (d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead) || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes))) masks.Add(d);
+                if (d.apparel != null && (d.HasModExtension<ClosedHelmet>() || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead) || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes))) masks.Add(d);
             MethodInfo garment = AccessTools.Method(typeof(PawnRenderNodeWorker_Apparel_Body), nameof(PawnRenderNodeWorker_Apparel_Body.ScaleFor));
             if (made == null || garment == null) { Log.Error(Wardrobe.LogTag + " the game's drawing of people has changed; people keep their painted width, and heads show through closed helmets."); return; }
             new Harmony(Wardrobe.HarmonyId + ".figure").Patch(garment, postfix: new HarmonyMethod(typeof(Figure), nameof(AfterGarmentScale)));
@@ -87,14 +87,17 @@ namespace RimMandrake.PaintedClothes
             return s == 1 ? (side ? WomanSide : WomanFront) : s == 2 ? (side ? ThinSide : ThinFront) : 1f;
         }
 
-        // A garment cut for the game's own woman is wide enough already: it keeps its width on the wider body.
+        // A garment cut for the game's own woman is nearly wide enough already: on the wider body it needs this much, or her sides show beside it.
+        public const float CutForHerFront = 1.1f, CutForHerSide = 1.04f;
+
         internal static void AfterGarmentScale(PawnRenderNode n, PawnDrawParms parms, ref Vector3 __result)
         {
             string path = n.PrimaryGraphic?.path;
             if (path == null || !gameWide.GetOrAdd(path, p => p.EndsWith("_Female") && !p.StartsWith(Wardrobe.Slim))) return;
             PawnRenderNode body = n.parent;
             while (body != null && !(body is PawnRenderNode_Body)) body = body.parent;
-            if (body != null) __result.x /= Width(body, parms.facing);
+            float wide = body == null ? 1f : Width(body, parms.facing);
+            if (wide > 1f) __result.x *= (parms.facing.IsHorizontal ? CutForHerSide : CutForHerFront) / wide;
         }
 
         public static float HatUp(PawnDrawParms parms)

@@ -42,8 +42,10 @@ class WornPictures(unittest.TestCase):
         for _, d in defs("Armoury"):
             if d.tag != "ThingDef" or d.find("apparel") is None: continue
             path = d.findtext("apparel/wornGraphicPath"); layers = {x.text for x in d.findall("apparel/layers/li")}
-            if not path or layers & {"Overhead", "EyeCover", "Belt"} or not (TEX / f"{path}_Male_south.png").exists(): continue
-            seen += 1; missing += [f"{path}_{b}_{v}" for b in BODIES for v in VIEWS[:2] if not (TEX / f"{path}_{b}_{v}.png").exists()]
+            if not path or layers & {"Overhead", "EyeCover", "Belt"}: continue
+            pictures = {(b, v) for b in BODIES for v in VIEWS if (TEX / f"{path}_{b}_{v}.png").exists()}
+            if not pictures: continue
+            seen += 1; missing += [f"{path}_{b}_{v}" for b in BODIES for v in VIEWS[:2] if (b, v) not in pictures]
         # without a back view the game shows the front from behind: right for a cross belt
         self.assertGreater(seen, 50); self.assertEqual(missing, [])
 

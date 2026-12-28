@@ -187,12 +187,16 @@ def belly():
 SNUG = {"Accessories/jacket_smuggler/Apparel": (None, 5, ("Male", "Female", "Thin", "Fat", "Hulk")), "CharacterOutfits/Jolee/Apparel": (None, 9, ("Fat", "Hulk")), "MidBattleArmor/cinnagar/Apparel": (4, None, ("Fat",)), "CharacterOutfits/Juhani/Apparel": (4, None, ("Fat",))}
 
 
-def snug():
+def snug(armhole_repairs=None):
     """Each row of a garment ends at least `low` and at most `high` points beside the body: the gunman's vest stood out like a board, the hermit's coat had a shelf behind the neck, and two suits left a rim of a fat man's skin."""
     for p, (low, high, bodies) in SNUG.items():
         for b in bodies:
             for v in VIEWS:
-                path = f"SWApparel/{p}_{b}_{v}"; im = get("Armoury", path); on = np.asarray(im)[..., 3] > 90; (l, r), (bl, br) = (map(fill, ends(q)) for q in (on, body_mask(b, v))); y, x = np.mgrid[0:S, 0:S].astype(float); rows = np.where(on.any(1))[0]
+                path = f"SWApparel/{p}_{b}_{v}"
+                im = armhole_repairs.get(path) if armhole_repairs is not None else None
+                if im is None:
+                    im = get("Armoury", path)
+                on = np.asarray(im)[..., 3] > 90; (l, r), (bl, br) = (map(fill, ends(q)) for q in (on, body_mask(b, v))); y, x = np.mgrid[0:S, 0:S].astype(float); rows = np.where(on.any(1))[0]
                 if high is not None: mid = (bl + br) / 2; L, R = np.maximum(l, np.minimum(bl - high, mid - 50)), np.minimum(r, np.maximum(br + high, mid + 50))      # the neck keeps its width
                 else: k = np.clip((np.arange(S) - rows[0] - 60) / 30, 0, 1); L, R = l + k * (np.minimum(l, bl - low) - l), r + k * (np.maximum(r, br + low) - r)
                 L, R = N.gaussian_filter1d(L, 6), N.gaussian_filter1d(R, 6); at = slice(rows[0] + 12, rows[-1] - 12)
@@ -217,14 +221,26 @@ def weapons():
 ALL = (caps, cloaks, straps, gaunt, pack, ground, armholes, belly, snug, weapons)
 
 
+def pictures():
+    armhole_repairs = {}
+    for repair in ALL:
+        if repair is armholes:
+            for mod, path, im in repair():
+                armhole_repairs[path] = im
+                yield mod, path, im
+        elif repair is snug:
+            yield from snug(armhole_repairs)
+        else:
+            yield from repair()
+
+
 def main(out):
     if out != "--install":
-        for f in ALL:
-            for mod, path, im in f(): o = Path(out) / mod / "Textures" / f"{path}.png"; o.parent.mkdir(parents=True, exist_ok=True); im.save(o, optimize=True)
+        for mod, path, im in pictures(): o = Path(out) / mod / "Textures" / f"{path}.png"; o.parent.mkdir(parents=True, exist_ok=True); im.save(o, optimize=True)
         return
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art"))
     from artwrite import TextureWriter
-    tw = TextureWriter(__file__); done = [x for f in ALL for x in f()]                    # all are made before the first is written: some are read again
+    tw = TextureWriter(__file__); done = list(pictures())                    # all are made before the first is written: some are read again
     for mod, path, im in done: b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), SRC / mod / "Textures" / f"{path}.png")
     tw.report()
 
