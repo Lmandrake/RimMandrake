@@ -15,6 +15,7 @@ import os
 import sys
 import tempfile
 from contextlib import redirect_stdout
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
@@ -112,7 +113,7 @@ def t_a_lane_launch_of_a_direct_line_gets_the_short_brief():
 
 # ---- the launch ---------------------------------------------------------------------------------------------------
 
-def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, load=None, items=None):
+def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, load=None, items=None, launcher=None):
     """-> (rc, printed, opener calls, launch calls)."""
     calls, launched = [], []
 
@@ -125,6 +126,8 @@ def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, l
 
     def stub_launch(*a, **k):
         launched.append((a, k))
+        if launcher is not None:
+            return launcher(*a, **k)
         return 0, "DETACHED stub"
     saved = (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH.launch, DH.OWN_LAUNCH, DH.prose_before, DH.prose_after,
              os.environ.get("RM_ROLE_UNIT"), DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER)
@@ -201,6 +204,50 @@ def t_a_second_launch_of_an_open_job_uses_its_line():
     with redirect_stdout(io.StringIO()) as o:
         got = DH.open_line_of("fix the smoke sign", broken)
     check(got is None and "could not be read" in o.getvalue(), "a ledger that does not read is said, never read as no line in silence", o.getvalue())
+
+
+
+def t_a_direct_retry_refuses_while_the_line_has_a_live_remote_run():
+    import run_host
+
+    it = model.Item(LINE_ID, 0)
+    it.title, it.kind, it.state = "fix the smoke sign", "direct", "proposed"
+    it.direct = ("2026-12-28T08:20:38Z", it.title, "mine", None)
+    unit = "rm-detached-bench-remote-smoke-1800000010"
+    DH.write_record({"unit": unit, "item": LINE_ID, "host": "SteveDesktop", "at": T0, "status": "running"})
+    utils = os.path.join(CLONE, "src", "RimMandrake", "Utils")
+    os.makedirs(utils, exist_ok=True)
+    open(os.path.join(utils, "claude_bounded.sh"), "a").close()
+    filed = json.dumps({"seat": "BENCH", "event": "file", "id": LINE_ID, "kind": "direct",
+                        "title": it.title, "for": "BENCH"}, separators=(",", ":"))
+    starts = []
+    real_launch = DH.launch
+
+    def run(argv, **kw):
+        if argv[:2] == ["git", "fetch"]:
+            return R()
+        if argv[:2] == ["git", "grep"]:
+            needle = argv[argv.index("-e") + 1]
+            return R(0, filed) if needle in filed else R(1)
+        if argv[0] == "systemd-run":
+            starts.append(argv)
+        return R()
+
+    def launch(*a, **kw):
+        return real_launch(*a, now=T0 + 11, runner=run, known={LINE_ID}, **kw)
+
+    try:
+        with patch.object(run_host, "remote_status", return_value=("running", None)):
+            rc, out, calls, _ = _main(
+                BASE + ["--direct", it.title, "--clone", CLONE, "--skip-launch-checks", "offline fixture"],
+                items=lambda: {it.id: it}, launcher=launch,
+            )
+    finally:
+        os.unlink(DH.record_path(unit))
+
+    check(rc == 2 and DH.ONE_RUN in out and unit in out and LINE_ID in out and not calls and not starts,
+          "a direct retry meets the live remote run and writes no ledger event or unit start",
+          (rc, calls, len(starts), out[-300:]))
 
 
 def t_a_worker_never_launches_it_opens_an_open_line():
@@ -342,6 +389,7 @@ def main():
         t_the_conductor_opens_a_mine_line_and_launches_it,
         t_an_id_or_a_filed_ticket_is_taken,
         t_a_second_launch_of_an_open_job_uses_its_line,
+        t_a_direct_retry_refuses_while_the_line_has_a_live_remote_run,
         t_a_worker_never_launches_it_opens_an_open_line,
         t_the_wording_check_prints_notes_only_on_a_direct_line,
         t_a_failed_open_starts_nothing,
