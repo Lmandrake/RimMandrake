@@ -111,7 +111,15 @@ class ClothesRegressions(unittest.TestCase):
         import numpy as np
         from looks import LOOKS
         from own_cuts import body_mask, frame
-        root = selftest.HERE / "Textures/RM_PaintedClothes"; looks = json.loads((selftest.HERE / "worn_looks.json").read_text()); garments = dress.garments(); by_path = {garments[v["name"]]["path"]: v for k, v in LOOKS.items() if v["name"] in garments and not v.get("head")}
+        root = selftest.HERE / "Textures/RM_PaintedClothes"
+        looks = json.loads((selftest.HERE / "worn_looks.json").read_text())
+        garments = dress.garments()
+        # Batch fitting skips shirt_bare, which shares the basic shirt's worn path.
+        by_path = {
+            garments[look["name"]]["path"]: look
+            for slug, look in LOOKS.items()
+            if slug != "shirt_bare" and look["name"] in garments and not look.get("head")
+        }
         last = lambda m: 511 - np.argmax(m[::-1].any(1)); wrong, seen = [], 0
         for path, bodies in looks.items():
             look = by_path.get(path)
