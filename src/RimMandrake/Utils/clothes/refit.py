@@ -108,6 +108,7 @@ def hung(im, b, v, faces=False):
     return edge(out)
 
 
+THROAT = 256                                                                 # below the jaw of every head, on the canvas of a body
 OVER = 12                                                                    # so far above the skin the cloth lies on a shoulder
 
 
@@ -123,12 +124,14 @@ def shoulder_line(b, v, faces=False):
 
 
 def on_shoulders(im, b, v, faces=False):
-    """From the front and from behind the cloth stood up beside the head like two humps, highest on a stout man and a Gamorrean: it comes down on the shoulders."""
-    if v == "east": return im
+    """The cloth stood up beside the head like two humps, highest on a stout man and a Gamorrean: it comes down on the shoulders. From the side its throat with the
+    clasp lay behind the face: it comes down below the jaw."""
     on = np.asarray(im)[..., 3] > 128; Y, X = np.mgrid[0:S, 0:S].astype(float); rows = np.flatnonzero(on.any(1)); first, last = rows[0], rows[-1]; line = shoulder_line(b, v, faces); down = np.zeros(S)
     for sign in (-1, 1):                                                       # as much as the shoulder needs, and the flank below it goes the same way
         c = np.arange(256, S if sign > 0 else 0, sign); top = np.where(on[:, c].any(0), np.argmax(on[:, c], 0), S); flat = np.r_[True, np.diff(N.gaussian_filter1d(np.minimum(top, 999).astype(float), 3)) < 1.6]; end = int(np.argmin(flat)) or len(c)
         need = np.maximum.accumulate(np.clip(line[c] - top, 0, None)[:end]); down[c[:end]] = need; down[c[end:]] = need[-1]
+    if v == "east":
+        front = int(np.flatnonzero(on[first:first + 120].any(0))[-1]) - 6; down = np.maximum(down, max(0, THROAT - int(np.argmax(on[:, front]))) * np.clip((np.arange(S) - 170) / 60, 0, 1))
     down = N.gaussian_filter1d(down, 9, mode="nearest"); t = np.clip((Y - first - 40) / (last - 20 - first - 40), 0, 1); t = t * t * (3 - 2 * t); y = np.arange(S, dtype=float); out = np.empty((S, S))
     for x in range(S): out[:, x] = np.interp(y, np.maximum.accumulate(y + down[x] * (1 - t[:, x])), y)
     return edge(remap(im, out, X))

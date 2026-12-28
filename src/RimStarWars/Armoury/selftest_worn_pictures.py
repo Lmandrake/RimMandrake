@@ -71,6 +71,13 @@ class WornPictures(unittest.TestCase):
                     cloth, skin = np.asarray(refit.get("Armoury", p))[..., 3] > 128, refit.body_mask(b, "south", faces); wide = np.flatnonzero(skin.sum(0) > 0); near, far = 75, int((wide[-1] - wide[0]) / 2) - 25
                     for x in [256 + s * k for s in (-1, 1) for k in range(near, far)]: self.assertGreater(np.argmax(cloth[:, x]), np.argmax(skin[:, x]) - 45, f"{p} at {x}")
 
+    def test_a_cloak_closes_below_the_jaw_from_the_side(self):
+        """Its clasp lay behind the face, so its front edge ran up to the mouth like a board."""
+        for f in sorted(TEX.glob("**/Capes/*/apparel_*_east.png")):
+            if f.parent.name not in refit.CLOAKS: continue
+            on = np.asarray(Image.open(f).convert("RGBA").resize((512, 512)))[..., 3] > 128; first = int(np.argmax(on.any(1))); front = int(np.flatnonzero(on[first:first + 120].any(0))[-1]) - 6
+            self.assertGreater(int(np.argmax(on[:, front])), 240, str(f.relative_to(TEX)))
+
     def test_no_repainted_weapon_and_no_gaunt_body_has_the_black_line(self):
         for f in [TEX / f"{w}.png" for w in refit.WEAPONS] + [RSW / "StarWarsRaces/Textures" / f"{refit.GAUNT}_{v}.png" for v in VIEWS]: self.assertGreater(rim(f), 25, f.name)
 

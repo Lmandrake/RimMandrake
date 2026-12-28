@@ -44,9 +44,9 @@ LOW = "Rebel/PaoHat/PaoHat",                                               # its
 FRONT = {"Headbands/bandana": (322, .25), "Helmets/MilitaryHelmet": (322, .62), "Helmets/TotJMilHelmet/MilitaryHelmet": (322, .62), "Helmets/RepPilotHelmet/MilitaryHelmet": (322, .55)}
 #   from the side the front end stood far out before the brow: what lies beyond the first number comes back to that part
 CHINCLOTH = {"RebelEngineer/hat": 0, "headwrap/openheadwrap": 16}           # from the side the cloth at the chin goes down by so much, under the chin and off the mouth
-BROAD = {"GenericMilitaryFatigues/hat": (1.10, 20), "Headbands/bandana": (1.04, 10, .72), "Republic/officer/hat": (1.08, 0), "Sith/uniform/hat": (1.08, 0), "Sith/uniform/ensign/hat": (1.08, 0)}
+BROAD = {"GenericMilitaryFatigues/hat": (1.10, 20, 1, 24), "Headbands/bandana": (1.04, 10, .72), "Republic/officer/hat": (1.08, 0, 1, 18), "Sith/uniform/hat": (1.08, 0, 1, 20), "Sith/uniform/ensign/hat": (1.08, 0, 1, 18)}
 #   a head with the highest brow is broad too: there the cap is wider by the first number, and from behind it sits lower by the second; the band is narrower by the
-#   third, so that the horns and the crown stand above it
+#   third, so that the horns and the crown stand above it; and from the front and the side it goes up by the fourth, or his eyes were gone under the brim
 PEAKS = {"Republic/officer/hat": (33, 26), "Sith/uniform/hat": (12, 14)}  # from the side: its tip, that hung before the eye, goes up by so much more, and its back by so much, or the cap stood tipped back
 
 
@@ -136,9 +136,9 @@ def profile(path, im):
 
 
 def broad(path, ims):
-    wide, low, thin = (*BROAD.get(path, (1, 0)), 1)[:3]; y, x = grid(); mid = dict(south=256, east=250, north=256)
+    wide, low, thin, more = (*BROAD.get(path, (1, 0)), 1, 0)[:4] if len(BROAD.get(path, (1, 0))) != 3 else (*BROAD[path], 0); y, x = grid(); mid = dict(south=256, east=250, north=256)
     foot = 206 if thin < 1 else 0; up = lambda y: np.where(y < foot, foot - (foot - y) / thin, y)
-    return ims if wide == 1 else {v: remap(im, np.clip(up(y - (low if v == "north" else 0)), 0, S - 1), np.clip(mid[v] + (x - mid[v]) / wide, 0, S - 1)) for v, im in ims.items()}
+    return ims if wide == 1 else {v: remap(im, np.clip(up(y - (low if v == "north" else -more)), 0, S - 1), np.clip(mid[v] + (x - mid[v]) / wide, 0, S - 1)) for v, im in ims.items()}
 
 
 def under_the_chin(ims):

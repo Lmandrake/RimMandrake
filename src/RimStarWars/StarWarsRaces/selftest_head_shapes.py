@@ -107,6 +107,11 @@ class Hats(unittest.TestCase):
                     columns = np.flatnonzero(skull[:brow].any(0) & on.any(0)); low = on.shape[0] - 1 - np.argmax(on[::-1], 0); top = np.argmax(skull, 0)
                     self.assertLess((low[columns] < top[columns]).mean(), .05, f"{name} {v}: air between hat and skull")
 
+    def test_a_cap_leaves_the_eyes_of_the_highest_brow_free(self):
+        """A Gamorrean's eyes lie at 210 to 222, 26 to 62 from the middle."""
+        for name in hats.CAPS:
+            on = hat("OnHighBrows/", name, "south"); self.assertEqual((on[215:235, 194:230] | on[215:235, 282:318]).sum(), 0, f"{name}: over the eyes")
+
     def test_the_masks_that_leave_no_room_for_a_snout_are_marked(self):
         marked = {d.findtext("defName") for f in (ARM / "Defs").rglob("*.xml") for d in ET.parse(f).getroot() for x in d.findall("modExtensions/li") if x.get("Class", "").endswith(".OverTheMouth")}
         self.assertEqual(marked, MASKS)
