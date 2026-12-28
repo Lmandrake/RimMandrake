@@ -1554,7 +1554,7 @@ def t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows():
         return (LAUNCHES[-1]["brief"].splitlines() or [""])[0] if LAUNCHES else "(no launch)"
 
     ok, died = "success (exited 0)", "killed: unknown (- -)"
-    stop = {"act": "ct_000001", "mode": "write_now"}
+    stop = {"act": "ct_000001", "mode": "write_now", "why": "hold for the operator swap"}
     cases = (("work left", ok, {}, "ended with work left"),
              ("owed", ok, {"kind": "owed"}, "ended with its item still open"),
              ("stopped", ok, {"stopped": stop}, "was stopped"),
@@ -1575,6 +1575,8 @@ def t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows():
             line = first_line(rec, **extra)
             check("%s: %s, %s" % (name, who, what), want in line and ("interrupted" in line) == (want ==
                   "was interrupted") and not SPEND.search(line), repr(line))
+            if extra.get("stopped"):
+                check("%s: %s, %s leaves out the stop reason" % (name, who, what), stop["why"] not in line, repr(line))
 
 
 # ---------------------------------------------------------------- an offline fixer whose item now needs the game

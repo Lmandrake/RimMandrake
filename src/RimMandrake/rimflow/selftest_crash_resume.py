@@ -239,6 +239,8 @@ def t_a_run_whose_finish_never_ran_is_finished_as_killed_first():
     L = Launcher()
     out = sweep(L, finish=lambda u: (1, "NOT FINISHED"))
     check(name + ": a finish that fails starts nothing and is said", not L.calls and out and "NOT FINISHED" in out[0]["why"], out)
+    attempts = DH.read_record(unit, STATE).get("resume_attempts")
+    check(name + ": a failed finish counts as one refused try", attempts == 1, attempts)
 
 
 def t_a_run_that_was_stopped_or_ended_is_never_resumed():
