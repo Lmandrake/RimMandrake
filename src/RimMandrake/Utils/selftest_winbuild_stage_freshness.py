@@ -69,6 +69,7 @@ class Freshness(unittest.TestCase):
                 (Path(record["stage"]) / "BUILD_SOURCE.json").write_text('{"source_sha":"legacy"}')
                 rc, migrated = W.stage_build(str(project))
                 self.assertEqual(rc, 0)
+                dll = Path(migrated["stage"]) / "src/Probe/bin/Release/net8.0/Probe.dll"
                 executed = W.run_interop_captured([W.dotnet_exe(), W.win(str(dll))],
                                                   capture_output=True, text=True, timeout=60)
                 self.assertEqual(executed.returncode, 0, executed.stderr)

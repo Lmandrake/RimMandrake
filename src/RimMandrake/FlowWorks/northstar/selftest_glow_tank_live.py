@@ -250,7 +250,11 @@ def main():
     unpinned = [i for i in steps[1:] if "jawa/room_heat" not in tools[max(0, i - 8):i]]
     check("every stepped chunk after setup follows a pin", not unpinned and len(steps) >= 1 + 60000 // G.CHUNK, (len(steps), unpinned[:3]))
     check("no step longer than a chunk", all(int(c[1]["ticks"]) <= G.CHUNK for c in f.calls if c[0] == "rimworld/step_game_ticks"))
-    check("each room opens exactly the glow tank's 4 cells", [len(r["open"]) for r in f.rooms] == [4, 4, 4], [len(r["open"]) for r in f.rooms])
+    openings = [r["open"] for r in f.rooms]
+    footprints = [{(t["x"] + dx, t["z"] + dz) for dx in range(2) for dz in range(2)}
+                  for t in f.things.values() if t["d"] == "RM_GlowTank"]
+    check("each room opens exactly the glow tank's 4 cells",
+          len(footprints) == 3 and openings == footprints, (openings, footprints))
     check("rooms are built before the scene", tools.index("jawa/make_empty_room") < tools.index("jawa/build_batch"))
 
     rc, rows, _ = run(Fake(room_ok=False))

@@ -270,6 +270,9 @@ def t_river_wrapper():
                 fns[c](_T())
             except Exception:   # noqa: BLE001
                 pass
+            if c == "works":
+                ok(len(calls) == 1 and calls[0][0][1].endswith("river_site.py"),
+                   "works alone settles the river site before the other chains")
         ok(len(calls) == 1 and calls[0][0][1].endswith("river_site.py"),
            "flag on: the first river chain settles the river site, once (%d calls)" % len(calls))
     finally:

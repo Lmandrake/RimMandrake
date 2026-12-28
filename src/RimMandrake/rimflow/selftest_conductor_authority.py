@@ -252,7 +252,11 @@ with tempfile.TemporaryDirectory() as tmp:
     d = Path(tmp) / "dv.json"
     d.write_text(json.dumps({"savedBy": "x", "writeCount": 1, "decisions": {}}), encoding="utf-8")
     dv2 = UTILS / "art/decisions_v2.py"
-    check(run(dv2, d, "--returned", *BARE, "--apply").returncode != 0, "decisions_v2 --returned refuses a bare reason")
+    before = d.read_bytes()
+    for flags, reason in ((BARE, "a bare reason"), (WRONG, "another ruling")):
+        refused = run(dv2, d, "--returned", *flags, "--apply")
+        check(refused.returncode != 0 and d.read_bytes() == before,
+              "decisions_v2 --returned refuses %s without changing decisions" % reason)
     check(run(dv2, d, "--returned", *RIGHT, "--apply").returncode == 0 and CA.RULING in d.read_text(encoding="utf-8"), "decisions_v2 --returned takes the Conductor's instruction")
     snapshot = Path(tmp) / "snapshot.json"
     snapshot.write_text(json.dumps({"rows": {"r1": {

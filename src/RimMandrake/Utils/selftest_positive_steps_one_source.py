@@ -65,8 +65,20 @@ def problems(root, texts=None):
         if text is None:
             out.append("%s: could not be read" % name)
             continue
-        t = flat(text)
-        out += ["%s: lacks his line %r" % (name, l[:40] + "...") for l in lines if l not in t]
+        # Markdown wraps stay inside a paragraph. Strip only the carrier's known
+        # labels before comparing the start of each block to the source text.
+        text = re.sub(r"^#+ .*?$", "", text, flags=re.MULTILINE)
+        blocks = []
+        for paragraph in re.split(r"\n[ \t]*\n|\n(?=[ \t]*- )", text):
+            block = flat(paragraph).removeprefix("- ")
+            for label in ("Positive steps: ", "The user's positive steps: ",
+                          "The owner's positive steps: ", "**The offline model.** "):
+                block = block.removeprefix(label)
+            blocks.append(block)
+        for i, line in enumerate(lines):
+            # The second source line is also the lead sentence of a longer bullet.
+            if not any(block == line or (i == 1 and block.startswith(line + " ")) for block in blocks):
+                out.append("%s: lacks his line %r" % (name, line[:40] + "..."))
     return out
 
 
@@ -102,6 +114,10 @@ def t_an_edited_copy_is_refused():
     t = planted(lambda r: edit(r, FILES[2], "Create instruments to prove", "Create instrument to prove"))
     p = file_problems(t)
     check(len(p) == 1 and FILES[2] in p[0], "an-edited-copy-is-refused (one word, only that file)")
+    shutil.rmtree(t, ignore_errors=True)
+    t = planted(lambda r: edit(r, FILES[2], "Get inventive.", "Never Get inventive."))
+    p = file_problems(t)
+    check(len(p) == 1 and FILES[2] in p[0], "an-edited-copy-is-refused (inserted negation)")
     shutil.rmtree(t, ignore_errors=True)
     t = planted(lambda r: edit(r, FILES[0], "Get inventive.", "Be inventive."))
     check(any(FILES[0] in x for x in file_problems(t)), "an-edited-copy-is-refused (the builder role)")

@@ -47,6 +47,24 @@ def scan():
         return type(e).__name__
 
 
+def check_repo_list(tmp):
+    import build_match as BM
+
+    about = os.path.join(tmp, "src", "RimMandrake", "Biotech", "About", "About.xml")
+    os.makedirs(os.path.dirname(about))
+    shutil.copyfile(os.path.join(MB.DATA, "Biotech", "About", "About.xml"), about)
+    got = BM.list_repo_mods(tmp, "Biotech")
+    ok([m["pid"] for m in got] == ["ludeon.rimworld.biotech"], "build_match normally lists Biotech")
+    BM.ET.parse = blind(REAL[0], [10 ** 6], about)
+    try:
+        got = BM.list_repo_mods(tmp, "Biotech")
+    except BM.ListUnreadable as error:
+        ok(about in str(error) and "Cannot allocate memory" in str(error),
+           "build_match names the unreadable Biotech About.xml")
+    else:
+        ok(False, "build_match returned a list after persistent ENOMEM: %r" % got)
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="about_enomem_")
     MB.DATA, MB.WORKSHOP, MB.LOCAL_MODS = (os.path.join(tmp, x) for x in ("Data", "ws", "Mods"))
@@ -72,6 +90,8 @@ def main():
         MB.os.listdir = blind(REAL[1], [10 ** 6], "Data")
         got = scan()
         ok(got == "AboutUnreadable", "a listing that keeps failing is could-not-look: %s" % got)
+        MB.os.listdir = REAL[1]
+        check_repo_list(tmp)
     finally:
         MB.ET.parse, MB.os.listdir = REAL
         shutil.rmtree(tmp, ignore_errors=True)

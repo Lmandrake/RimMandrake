@@ -290,6 +290,20 @@ def t_hear_reads_a_leading_zero_name(tmp):
           "hear 7 prints message 08 and its LAST", (r.returncode, out, r.stderr.decode("utf-8", "replace")))
 
 
+def t_hear_reads_a_leading_zero_cursor(tmp):
+    root = tmp / "door_padded_cursor"
+    out = root / "from_conductor"
+    out.mkdir(parents=True)
+    (out / "8.md").write_text("old message", encoding="utf-8")
+    (out / "9.md").write_text("next message", encoding="utf-8")
+    env = base_env(root, tmp / "padded_cursor.log", tmp / "missing.db")
+
+    r = run_door(["hear", "08"], env)
+    check(r.returncode == 0 and b"old message" not in r.stdout and b"next message" in r.stdout
+          and r.stdout.endswith(b"LAST 9\n"),
+          "hear 08 reads only message 9", (r.returncode, r.stdout, r.stderr))
+
+
 def t_leading_zero_message_number_no_octal_crash(tmp):
     root = tmp / "door_octal"
     (root / "from_conductor").mkdir(parents=True)
@@ -321,6 +335,7 @@ def main():
         t_leading_zero_message_number_no_octal_crash(tmp)
         t_follow_never_repeats_a_concurrent_message(tmp)
         t_hear_reads_a_leading_zero_name(tmp)
+        t_hear_reads_a_leading_zero_cursor(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))

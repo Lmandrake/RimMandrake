@@ -390,6 +390,21 @@ def t_an_entry_bound_to_a_run_clears_only_when_its_result_reads_done():
         return (running, left, done) == ("OPEN", "OPEN", "DONE"), (running, left, done)
 
 
+def t_all_bound_targets_must_finish():
+    with Box() as box:
+        item = "RIMMANDRAKE_FIX_GRASS_CODE"
+        box.led({"seat": "BENCH", "event": "file", "id": item, "kind": "bug",
+                 "title": "grass", "for": "BENCH"},
+                {"seat": "BENCH", "event": "note", "id": item,
+                 "text": "DETACHED run %s ended success (exited 0) after 9 s (model opus). "
+                         "Result: RESULT: X STATUS: DONE SUMMARY: it regrows." % UNIT})
+        waiting = _rows(box, "unit:" + UNIT, "item:" + item)["state"]
+        box.led({"seat": "BENCH", "event": "close", "id": item, "sha": "abc1234def",
+                 "uncheckedLifted": True, "reason": "landed fix"})
+        done = S.entry_rows(S.events(), ledger_of(box))[0]["state"]
+        return (waiting, done) == ("WAITING", "DONE"), (waiting, done)
+
+
 def t_a_closed_direct_line_clears_its_entry_with_its_outcome():
     with Box() as box:
         box.led({"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_SHOW_HIM_THE_GRASS", "kind": "direct",
@@ -717,7 +732,7 @@ def main():
              t_a_run_s_message_is_not_his_words, t_pasted_text_is_kept_apart_from_his_words, t_the_hook_never_blocks_a_turn, t_the_hook_adds_under_300_ms,
              t_a_failed_landing_loses_nothing_and_retries, t_a_queued_message_is_captured_at_the_reply_end,
              t_an_entry_bound_to_a_run_clears_only_when_its_result_reads_done,
-             t_a_closed_direct_line_clears_its_entry_with_its_outcome, t_a_filed_ticket_never_clears_an_entry,
+             t_all_bound_targets_must_finish, t_a_closed_direct_line_clears_its_entry_with_its_outcome, t_a_filed_ticket_never_clears_an_entry,
              t_only_answered_and_noted_release_by_hand, t_bind_with_no_target_opens_a_direct_line_marked_mine,
              t_the_reply_end_prints_an_unbound_entry_then_holds_it,
              t_a_wake_prints_every_open_entry_of_any_window, t_the_list_for_him_is_plain_words,

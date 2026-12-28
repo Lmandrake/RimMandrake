@@ -259,6 +259,22 @@ def t_a_result_is_kept_until_a_read_file_changes():
         % (vs1, vs2, runs("keep_tmpdir_sib")))
 
 
+def t_a_read_changed_while_the_check_runs_invalidates_the_result():
+    co = CO()
+    store = fresh_store()
+    put("data/mid_run.txt", "no")
+    put("data/mid_run.next", "yes")
+    t = fake("mid_run", "value = open(os.path.join(here, 'data', 'mid_run.txt')).read()\n"
+             "if value == 'no':\n"
+             "    os.replace(os.path.join(here, 'data', 'mid_run.next'), os.path.join(here, 'data', 'mid_run.txt'))\n"
+             "rc = 0 if value == 'yes' else 1")
+    v1 = co.run_many([t], X["root"], store=store)[0][t][0]
+    v2 = co.run_many([t], X["root"], store=store)[0][t][0]
+    chk((v1, v2) == ("fails", "holds") and runs("mid_run") == 2,
+        "kept: a replacement after the first read invalidates that result (%s %s, %d runs)" %
+        (v1, v2, runs("mid_run")))
+
+
 def t_a_check_whose_reads_cannot_be_named_runs_every_time():
     co = CO()
     store = fresh_store()
@@ -476,7 +492,8 @@ def main():
             chk(False, "check_once imports (%s: %s)" % (type(e).__name__, e))
             return 1
         for t in (t_both_timers_in_one_window_run_each_check_once, t_checks_run_in_parallel_under_a_bound,
-                  t_a_result_is_kept_until_a_read_file_changes, t_a_check_whose_reads_cannot_be_named_runs_every_time,
+                  t_a_result_is_kept_until_a_read_file_changes, t_a_read_changed_while_the_check_runs_invalidates_the_result,
+                  t_a_check_whose_reads_cannot_be_named_runs_every_time,
                   t_a_slow_check_with_no_named_reads_is_kept_while_the_code_stands, t_unmeasured_stays_unmeasured, t_the_hook_and_the_beat_key_a_path_alike,
                   t_a_shape_check_is_answered_in_the_beat_with_its_parts_in_the_batch):
             try:
