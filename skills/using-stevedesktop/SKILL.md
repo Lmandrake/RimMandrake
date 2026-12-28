@@ -1,6 +1,6 @@
 ---
 name: using-stevedesktop
-description: "Use before ANY act on Guardian (the second machine; games Steve1 to Steve4) that is not a plain test-lane submit: before you move, grow, shrink, mount, delete, relocate or 'free room for' anything there (a clone, the pool, store.git, a check tree, rm.vhdx, a folder on C: or D:), before you answer a disk, room, pool or 'SHORT' alarm of Guardian (rm-pool-room, rm-ssd-check, LIVE_RESTORE_RM_POOL_ROOM), before you run a command there over ssh, and whenever a plan says 'put it on D:, it has 9 TB free'. Covers the two disks and why D: is forbidden for work, the owner's order that was broken once and undone, where room is found instead, what is Steve's and never ours to delete, and the ssh doors."
+description: "Use before ANY act on Guardian (the second machine; games Steve1 to Steve4) that is not a plain detached launch: before you move, grow, shrink, mount, delete, relocate or 'free room for' anything there (a clone, the pool, store.git, a check tree, rm.vhdx, a folder on C: or D:), before you answer a disk, room, pool or 'SHORT' alarm of Guardian (rm-pool-room, rm-ssd-check, LIVE_RESTORE_RM_POOL_ROOM), before you run a command there over ssh, and whenever a plan says 'put it on D:, it has 9 TB free'. Covers the two disks and why D: is forbidden for work, the owner's order that was broken once and undone, where room is found instead, what is Steve's and never ours to delete, and the ssh doors."
 ---
 
 # Using Guardian
@@ -84,7 +84,7 @@ compress. Ours on `C:` is only `C:\WSL\rmssd\` and `C:\SteveDesktop\`. The check
 - The SSH session has no Windows administrator right. The RUNBOOK names the one elevated route.
 - An unmount of `~/rm`, a `wsl --shutdown` or a reboot ends every run on the machine. Read
   `detached_helper.py status` there first, and act only when no run holds the machine.
-- Test work goes through the test lane (`testq submit`), not through a hand at ssh.
+- Test work goes to a detached run on this machine (`detached_helper.py launch --host Guardian`), not through a hand at ssh.
 
 ## Live tests and offline tests run here differ from Archmagi
 
@@ -97,10 +97,10 @@ compress. Ours on `C:` is only `C:\WSL\rmssd\` and `C:\SteveDesktop\`. The check
 - The decompiled RimWorld source (`/mnt/d/ClaudeWork/build/rimworld-source`) exists only on Archmagi. Offline tests that
   read it (three LeaningScrub tests: T_NATIVE_HATCHER_PROGRESS, T_RIPPLE_TARGETING, T_HOME_WALK_NATIVE) read FAIL here
   for that gap.
-- `maturation.py certificate <Mod> --run` here rebuilds mod DLLs with different bytes from the same sources (only the
+- A build of a mod here makes DLLs with different bytes from the same sources (only the
   srchash dll line changes). Restore the committed DLL and `.srchash` before you commit.
-- A Steve game can stand on another mod's list that an earlier lane job left (Steve2: 37 mods without
-  ExplosiveKnockback; `scene.open` refused MOD_NOT_LOADED). Before the first scene, read the list
-  (`testq/tier_load.py check --tier <tier>`); if it is wrong, stop the game, run `modset_builder.py --tier <tier>
-  --apply` and relaunch. Another run's landing on origin/main can also change a listed mod's DLL during a visit (`scene.py` refused WRONG_BUILD), and
-  `maturation.py game-repair` redeploys it.
+- A Steve game can stand on another mod's list that an earlier job left (Steve2: 37 mods without
+  ExplosiveKnockback; `scene.open` refused MOD_NOT_LOADED). Before the first scene, read the loaded list
+  through the bridge (`jawa/running_mods`); if it is wrong, stop the game, run `modset_builder.py --tier <tier>
+  --apply` and relaunch. Another run's landing on origin/main can also change a listed mod's DLL during a visit (`scene.py` refused WRONG_BUILD):
+  deploy that mod again.

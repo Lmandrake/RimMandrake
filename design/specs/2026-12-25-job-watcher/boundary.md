@@ -16,7 +16,7 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 - Transcripts of live runs on Archmagi and Guardian: HanSolo runs (`~/hansolo/runs/*/metrics`), and detached runs from their records.
 - What others already decide, never decided again: `long_wait.py` (what is a long wait), `game_lock.py query` (who holds
   which game), `next_step.py`'s last tick (due steps, claims, active mods), `shared_queue.look` (a run that waits while a
-  game on the other machine is free), `./acct demand` (allowance that ends unused), the art daemon's folders.
+  game on the other machine is free), `./acct burn-mode` (allowance that ends unused), the art daemon's folders.
 - `scratch/scene_telemetry/port_<port>/`: the bridge client writes one record for each process that calls a game, with the game's
   clock at its last call. The watcher reads the newest; it makes no call of its own.
 - `./pipe off family:job_watch` is the off switch.

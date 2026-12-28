@@ -92,7 +92,7 @@ python3 selftest_art_eval.py                            # pure parts + a mocked 
     - The job ids carry the series (`arteval_<DEF>_s1r1_south`).
   - Then run `fauna_drive.py rows <source run> --only <DEF>... --out <rows.json> --file`. That command files round 1.
   - The user's prompt text for a creature is used VERBATIM inside the template's style sentences, never reworded. Only
-    `fauna_drive.py rows` uses the text; `--file-regens` and `auto_judge.py run` do not. The text has two sources:
+    `fauna_drive.py rows` uses the text; `--file-regens` does not. The text has two sources:
     `fauna_drive.py owner-prompt <DEF> --text … --owner-said …`, or a `prompt` field on an `owner_escalations_*` sheet row.
   - A free sheet `note` is never a prompt, because the user's notes are complaints and instructions. Record a note with
     `owner-prompt` only when the note really is prompt text.

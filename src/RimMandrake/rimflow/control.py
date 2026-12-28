@@ -622,7 +622,7 @@ def despite_off_passes(r, spec):
 
 
 # The ordered fix (item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD): the owner ordered a two-line
-# FlowWorks guard landed now while `pipe off FlowWorks` (act ct_000395) stood, and the launcher, ./tweak and the fresh
+# FlowWorks guard landed now while `pipe off FlowWorks` (act ct_000395) stood, and the launcher and the fresh
 # reader each refused it (2026-12-05). A spec that carries `ordered_fix` ({why, by, per_ruling|owner_said}: the
 # Conductor window's or the owner's order, from `detached_helper.py launch --ordered-fix`, or a hand gate's --ordered)
 # passes the control-layer off of the mods it names, of `all` and of its own family, and the one-mod rule. His owner
@@ -673,7 +673,7 @@ def ordered_fix_passes(r, spec):
 # The path to pass that a refusal owes when an ordered fix would pass it. On 2026-12-05 the launcher refused two fixes
 # that the owner had ordered and named only how to switch the mod on; the flag stood in no refusal and on no card.
 ORDER_PATH = (" A fix that the owner or the Conductor window orders passes this stop, and the stop stays: "
-              "detached_helper.py launch --ordered-fix \"<why>\" (from the Conductor window: ./tweak --ordered \"<why>\", "
+              "detached_helper.py launch --ordered-fix \"<why>\" (from the Conductor window: "
               "fresh_reader.py read --ordered \"<why>\").")
 
 
@@ -706,7 +706,7 @@ def despite_hold_passes(r, spec):
 
 def provider_scoped(r):
     """-> True when switch row `r` holds one model provider only (`pipe off ... --provider codex`). A gate that decides
-    whether a piece of work may run at all (the fresh reader, ./tweak, a report card) never reads such a row as a stop of
+    whether a piece of work may run at all (the fresh reader) never reads such a row as a stop of
     its own: the provider's own door refuses that provider's calls (codex_art_only.py), and the work goes on another
     provider. Reading it as a full stop made `fresh_reader.py read` refuse every read under the art-only Codex stop
     (2026-12-20). Pure."""
@@ -772,13 +772,13 @@ def own_unit(env=None):
 
 
 def gate_order(c, mods, hand=None, env=None, own_fix=False):
-    """-> the ordered fix that lets a gate (./tweak, the fresh reader) pass a control off of `mods`, or None.
+    """-> the ordered fix that lets a gate (the fresh reader) pass a control off of `mods`, or None.
     A launched run's order is read from its own admitted spec in the store (a run never gives itself one): it covers
     the mods that spec names. A spec with no ordered_fix but a `launch_order` (the Conductor window's or the owner's hand
     launch, detached_helper.launch_order) gives the same order marked `auto`: it never passes a stop with his words
     (ordered_fix_passes). A principal's (the Conductor window's, the owner's) `hand` WHY covers `mods`. Raises
     Refused when a launched run or another seat gives `hand`, with the path to pass. `own_fix`: the gate reads the
-    run's own landed fix (the fresh reader, never ./tweak): an order whose spec and brief name no mod covers `mods`,
+    run's own landed fix (the fresh reader): an order whose spec and brief name no mod covers `mods`,
     so a direct line whose brief names no repo path gets its fix read (line
     RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E)."""
     import principal
@@ -856,7 +856,7 @@ def order_gap(c, mods, env=None):
         return ""
     return (" This run (%s) carries %s (%s: %s) that covers %s, not %s: the launch takes the order's mods from the "
             "brief's paths and names. Path to pass: the Conductor window runs fresh_reader.py read --ordered \"<why>\" "
-            "(or ./tweak --ordered \"<why>\") for this fix." % (
+            "for this fix." % (
                 unit, "a launch order" if order.get("auto") else "an ordered fix", order.get("by"), order.get("why"),
                 ", ".join(covered) if covered else "no mod", ", ".join(missing)))
 

@@ -199,8 +199,7 @@ opportunity at the deciding moment (example: the carrier stands inside the blast
   itself: `needed`, the scene does not pass (MOD FAILURE); `guard`, the shortfall is recorded and the scene's other
   readings decide. Do not change X or Y.
 - Only a scene with no `x_of_y_mark` that ends short of its X of Y escalates to the Conductor. Stop running the scene and
-  tell the Conductor yourself, because the pipeline that reported it is retired. The scene's pass is held until the Conductor records one of two calls
-  with `src/RimMandrake/rimflow/shortfall.py call`: the mod needs X of Y (the scene reads MOD FAILURE), or X was a guess (a new X goes on the scene, the scene is judged again, and the opportunities already run on the same build count).
+  tell the Conductor yourself, because the pipeline that reported it is retired. The scene's pass is held until the Conductor makes one of two calls: the mod needs X of Y (the scene reads MOD FAILURE), or X was a guess (a new X goes on the scene, the scene is judged again, and the opportunities already run on the same build count).
 - Tag C names the symptom, how often it was seen in how many opportunities, and where the trace is.
 - A tag never removes a recorded run. Never tag B on a guess.
 
@@ -231,11 +230,8 @@ on), use a smaller mod list, use a bridge tool, or build a bridge tool. Lean tow
 cost of many later scenes. What still cannot be controlled is the reason for tag B.
 
 **A hunt never opens silently.** Open a hunt when the fault is serious (one sighting is enough) or is seen again. The
-run that opens the hunt gives one command, which writes the note on the item and the line in the Conductor log:
-
-```
-python3 src/RimMandrake/rimflow/hunt_open.py <your item> --what "..." --why-it-matters "..." --next-step "<the step that tells two causes apart>" --cost "<what that step costs>"
-```
+run that opens the hunt writes one note on its item (`rimflow note`) and says it in its result: what was seen, why it
+matters, the step that tells two causes apart, and what that step costs.
 
 - Each hunt step answers a named question. Before the step, write what the answer could change and what the step may
   spend. Count opportunities, not runs.
@@ -453,10 +449,10 @@ How to tell the classes apart, the 2026-10-11 tally and the modcheck/walk traps:
   differ in their history. Before the look, a script had changed one of the two games: a plain world view logged 250 cloud-layer errors in 4 s on the
   DirectSun game and none on the minimal list, and the cause was a scene's `jawa/world_commit`, not a mod of the list.
   Start both arms from the main menu on the same list, change one thing, and name that thing in the note.
-- **Rows count only on the build that the game loaded.** Before you write rows, read `build_match.py loaded` and the
-  list (`testq/tier_load.py check --tier <tier>`): a list-mate's DLL rebuild mid-visit made a whole pass of SUCCESS rows
-  not count (Ignition). After a change to a mod's shared scene code, deploy (`maturation.py game-repair`) and take a
-  fresh build identity (`build_match.py identity`) before the rerun batch: 27 Pyrelands reruns on the old deploy counted only after the next deploy. When
+- **Rows count only on the build that the game loaded.** Before you write rows, read the loaded list and builds
+  through the bridge (`jawa/running_mods` with `loadedOf=ours`): a list-mate's DLL rebuild mid-visit made a whole pass of SUCCESS rows
+  not count (Ignition). After a change to a mod's shared scene code, deploy
+  (`deploy_custom_mods.py --mod <Mod> --apply`) before the rerun batch: 27 Pyrelands reruns on the old deploy counted only after the next deploy. When
   the deploy is unchanged and only the scene file changed after the identity was taken, re-record the run with the
   scene commit as `mod_sha` (ExplosiveKnockback visit 6).
 - **A first-pass FAIL written before diagnosis carries outcome UNRESOLVED**, never MOD FAILURE: the Stage 6 reader counts
@@ -479,10 +475,9 @@ More traps for this section: [references/traps.md](references/traps.md) § Befor
 - Never file a live-flight bar that only a screenshot hunt could close.
 - The proof-line lint (`rimflow/proof_lint.py`) no longer refuses a proof line for flyer words.
 
-## Write it so Lightspeed can run it
+## Write it so a script can run it
 
-Lightspeed is the testq lane that runs proofs with no LLM (Guardian). 93% of test units qualify, but only if the
-proof is written for Lightspeed:
+A proof runs with no LLM when it is written for a script:
 
 - Exit 0/1/2 means PASS/FAIL/UNMEASURED.
 - Print one deterministic row per criterion, with the verdict last.
@@ -493,14 +488,11 @@ proof is written for Lightspeed:
 - Declare the smallest tier (the smallest mod-list tier that holds the mod).
 - `hot_reload_defs` is not a speed path.
 
-After submitting a lane job, wait on Archmagi with `python3 src/RimMandrake/Utils/testq/testq.py wait JOB [--timeout S]`.
-
 `rimflow file`/`close` print a warning for each proof line that the proof-line lint marks as refused
-(`rimflow/proof_lint.py`). The warning does not stop the filing or the close. `rimflow lint --proofs <ID>` runs the same lint, and
-exits 1 on a bad line. The full rules, their reasons, and the PLANNED tools with today's fallback are in
+(`rimflow/proof_lint.py`). The warning does not stop the filing or the close. The full rules, their reasons, and the PLANNED tools with today's fallback are in
 `references/lightspeed-authoring.md`.
 
-More traps for this section: [references/traps.md](references/traps.md) § Write it so Lightspeed can run it.
+More traps for this section: [references/traps.md](references/traps.md) § Write it so Lightspeed can run it (the old name of this section).
 
 ## Writing the plan before the run
 

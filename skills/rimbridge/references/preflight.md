@@ -15,8 +15,7 @@ python3 src/RimMandrake/Utils/preflight_bridge.py --tier full --live     # after
 
 Exit **0 GREEN**, **1 NO-GO** (a FAIL), **2 NOT-GREEN** (no FAIL, but a required check is UNMEASURED or
 was skipped by fail-fast). Each line: `STATUS id name req|opt seconds reason`. Report:
-`D:\ClaudeWork\rimmandrake\scratch\preflight\last_preflight.json` (also `--json <path>`); `experiment_manifest.py
-complete` reads it.
+`D:\ClaudeWork\rimmandrake\scratch\preflight\last_preflight.json` (also `--json <path>`).
 
 - **Cheapest first, fail-fast.** A required FAIL stops the run; `--all` runs everything.
 - **"Could not ask" is UNMEASURED, never PASS.** GREEN needs no FAIL and no required UNMEASURED. A NOTE names a

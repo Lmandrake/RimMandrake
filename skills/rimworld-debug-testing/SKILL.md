@@ -302,7 +302,7 @@ More traps for this section: [references/traps.md](references/traps.md) § 4. A 
 - the interference playbook (naming dialogs, focus theft, late replies, extra maps);
 - the time ledger of a live pass.
 
-A proof that runs unattended (a `live-proof` line, a testq/Lightspeed job) follows
+A proof that runs unattended (a `live-proof` line, a scripted job) follows
 `skills/live-debugging-proof-harness/references/lightspeed-authoring.md`:
 
 - exit 0/1/2, and deterministic rows;

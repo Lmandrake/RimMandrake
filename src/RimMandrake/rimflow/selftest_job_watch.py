@@ -2,6 +2,7 @@
 """Tests of job_watch.py, one or more for each promise of design/specs/2026-12-25-job-watcher/boundary.md."""
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -99,7 +100,7 @@ class Case(unittest.TestCase):
     def fx(self, **k):
         self.told, self.started = [], []
         base = {"off": lambda: None, "here": lambda now: [], "far": lambda now: [], "art": lambda: ART, "away": lambda: AWAY,
-                "accounts": lambda: ({}, {"window_h": 24, "min_at_risk_pts": 5}), "queue": lambda: [],
+                "accounts": lambda: {}, "queue": lambda: [],
                 "steps": lambda now: [], "torn": lambda: [], "hands": lambda now: [], "tell": lambda text, now: self.told.append(text),
                 "start": lambda unit: self.started.append(unit)}
         return dict(base, **k)
@@ -566,13 +567,19 @@ def t_a_guardian_that_draws_nothing_is_named(self):
 
 
 def t_quota_near_its_reset_is_named(self):
-    a = {"hours_to_reset": 23.9, "expiring_unused_pts": 5.0, "expiring_status": "MEASURED", "reset": NOW + 86000}
-    near = lambda **k: W.account_cases({"agy": dict(a, **k)}, {"window_h": 24.0, "min_at_risk_pts": 5.0}, NOW)  # noqa: E731
+    a = {"state": "on", "ends": "2026-12-26T18:00:00-08:00", "at_risk_pts": 5.0}
+    near = lambda **k: W.account_cases({"agy": dict(a, **k)}, NOW)  # noqa: E731
     self.assertEqual([c["kind"] for c in near()], ["ACCOUNT"])
-    self.assertEqual(near(hours_to_reset=24.1), [])
-    self.assertEqual(near(expiring_unused_pts=4.9), [])
-    self.assertEqual(near(expiring_status="COULD NOT LOOK", expiring_unused_pts=None), [])
-    self.assertEqual(near()[0]["key"], near(hours_to_reset=3, reset=NOW + 86100)[0]["key"], "one reset, one line")
+    self.assertIn("about 5 points", near()[0]["text"])
+    self.assertEqual(near(state="off"), [])
+    self.assertEqual(near(state="unmeasured", at_risk_pts=None), [])
+    self.assertEqual(near()[0]["key"], near(ends="2026-12-26T18:01:40-08:00")[0]["key"], "one reset, one line")
+    ran = []
+    out = json.dumps({"accounts": {"agy": a}})
+    fx = W.real_fx(lambda v, *r, **k: ran.append(v) or subprocess.CompletedProcess(v, 0, out, ""), act=False)
+    self.assertEqual(fx["accounts"](), {"agy": a})
+    verbs = subprocess.run([ran[0][0], "--help"], capture_output=True, text=True, timeout=120).stdout
+    self.assertIn(ran[0][1], re.findall(r"[\w-]+", verbs), "acct has the command that the watcher asks for")
 
 
 def t_a_free_game_is_named_once(self):
