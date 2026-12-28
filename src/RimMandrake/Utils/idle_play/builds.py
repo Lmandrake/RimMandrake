@@ -13,6 +13,7 @@ Page: design/specs/2026-12-27-idle-play/boundary.md. Tests: selftest_idle_play.p
 """
 import argparse
 import collections
+import errno
 import json
 import os
 import re
@@ -310,8 +311,12 @@ def export(b, store):
     if "<li>1.7</li>" not in text and "<li>1.6</li>" in text:         # as HanSolo's kit does at each deploy
         with open(os.path.join(tmp, "About", "About.xml"), "w", encoding="utf-8") as fh:
             fh.write(text.replace("<li>1.6</li>", "<li>1.6</li><li>1.7</li>", 1))
-    shutil.rmtree(to, ignore_errors=True)
-    os.replace(tmp, to)
+    try:
+        os.rename(tmp, to)
+    except OSError as e:
+        if e.errno not in (errno.EEXIST, errno.ENOTEMPTY) or not os.path.isfile(os.path.join(to, "About", "About.xml")):
+            raise
+        shutil.rmtree(tmp)
     return to
 
 

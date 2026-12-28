@@ -16,6 +16,7 @@ balance pass), outbox/findings/ (one page a mod), patches.json, owners.json, lan
 Page: design/specs/2026-12-27-idle-play/boundary.md. Tests: selftest_idle_play.py.
 """
 import argparse
+from collections import Counter
 import csv
 import fcntl
 import json
@@ -153,7 +154,7 @@ class Lists:
 
     def lst(self, cell):
         """-> (builds in the game's order, ids that nobody has, the builds under test) of one cell."""
-        if cell["kind"] == "alone":
+        if cell["kind"] in ("alone", "again"):
             lst, miss = self.of_run(cell["name"])
             r = self.inv["runs"][cell["name"]]["folders"]
             return lst, miss, [b for b in lst if b["folder"] in r]
@@ -215,14 +216,15 @@ def double_owners(g, lists, lst):
     import owners as O
     trees = sorted("%s@%s" % (b["folder"], b["tree"]) for b in lst)
     path = os.path.join(home(), "patches.json")
-    if read_json(path, {}).get("trees") == trees:
+    previous = read_json(path, {})
+    if previous.get("trees") == trees and previous.get("separateOverloads"):
         return
     ours = [b for b in lst if b["run"] != "workshop"]
     got = dict(patches(g, O.type_names([B.sources(b, store()) for b in ours])), trees=trees)
-    write_json(path, got)
     owner = {b["folder"]: lists.owner.get(b["folder"], "main:" + b["folder"]) for b in ours}
     found, _dyn = O.look({b["folder"]: B.export(b, store()) for b in ours}, {b["folder"]: B.sources(b, store()) for b in ours}, owner, got["methods"])
     write_json(os.path.join(home(), "owners.json"), {"found": found, "owner": owner, "pairs": O.pairs(found, owner), "patches": "patches.json"})
+    write_json(path, dict(got, separateOverloads=True))
 
 
 def read_json(path, none=None):
@@ -549,10 +551,14 @@ def patches(g, types):
     out, seen = [], set()
     for t in types:
         r = g.call("jawa/harmony_patches", typeName=t)
+        occurrences = Counter()
         for x in r.get("methods") or []:
             by = [{"kind": k[:-2] if k.endswith("xes") else k[:-1], "assembly": p["patchAssembly"], "patch": p["patchMethod"], "priority": p["priority"]}
                   for k in ("prefixes", "postfixes", "transpilers", "finalizers") for p in x.get(k) or []]
-            mark = (x["declaringType"], x["method"], json.dumps(by))
+            # The bridge returns one row per overload, even when their patch lists match.
+            contents = (x["declaringType"], x["method"], json.dumps(by))
+            occurrences[contents] += 1
+            mark = (contents, occurrences[contents])
             if mark not in seen:
                 seen.add(mark)
                 out.append({"type": x["declaringType"], "method": x["method"], "by": by})

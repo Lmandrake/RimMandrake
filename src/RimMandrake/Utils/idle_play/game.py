@@ -235,7 +235,10 @@ class Game:
             except Exception:  # noqa: BLE001 - the game goes away with it
                 pass
             self.rb = None
-        return self._gi("stop", "--instance", self.letter)
+        rc, text = self._gi("stop", "--instance", self.letter)
+        if rc:
+            raise Fault("%s did not stop: %s" % (self.name, text[-600:]))
+        return rc, text
 
     # ---------------------------------------------------------------- bridge
     def connect(self):

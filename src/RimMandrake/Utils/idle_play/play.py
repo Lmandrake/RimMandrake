@@ -80,6 +80,7 @@ class Log:
 
     def __init__(self, g):
         self.g, self.at, self.seen = g, 0, {}
+        self.start_errors = []
 
     def look(self, day):
         """-> how many errors are new to this play. Reads the queue, then empties it and lifts the game's own cap on messages."""
@@ -102,6 +103,8 @@ class Log:
         for kind, body, times, stack in told:
             if kind not in ("Error", "Warning") or STUB.search(body):
                 continue
+            if day == "start of a game" and kind == "Error" and body.startswith("Exception from asynchronous event"):
+                self.start_errors.append(body[:1500])
             key = kind + " " + signature(body)
             row = self.seen.get(key)
             if row is None:
@@ -145,19 +148,17 @@ def fresh(g, log):
     chance), so an exception of the start gets STARTS tries."""
     failed = []
 
-    def stops():
-        return [m for m in log.rows() if m["text"].startswith("Exception from asynchronous event") for _ in range(m["count"])]
-    before = len(stops())
     if g.call("rimworld/get_game_info", _timeout=LONG_S).get("status") == "game_loaded":
         g.call("rimworld/go_to_main_menu", _timeout=LONG_S)
     while True:
+        before = len(log.start_errors)
         r = g.call("rimworld/start_debug_game_ready", _timeout=LONG_S, readiness="playable", timeoutMs=START_MS, pauseIfNeeded=True)
         for _ in range(LONG_S // 5):
             if r.get("success") or g.call("rimworld/get_game_info", _timeout=LONG_S).get("status") == "game_loaded":
                 return failed
             log.look("start of a game")
-            if len(stops()) > before + len(failed):
-                failed.append(stops()[-1]["text"])
+            if len(log.start_errors) > before:
+                failed.append(log.start_errors[-1])
                 break
             time.sleep(5)
         else:

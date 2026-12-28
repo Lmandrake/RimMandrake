@@ -119,22 +119,30 @@ def assemblies(folders):
 
 
 def from_game(methods, asm):
-    """methods: `methods` of patches.json -> {(type, method): {folder: [(how, patch, "game")]}}, the shape of the source scan."""
-    out = collections.defaultdict(dict)
-    for m in methods:
+    """Group each runtime method row separately. The frozen bridge omits signatures, but emits one row per MethodBase."""
+    out = {}
+    for i, m in enumerate(methods):
         name = re.sub(r"^([gs]et)_(\w+)$", lambda x: "%s %s" % (x.group(2), x.group(1)), m["method"])
+        by = collections.defaultdict(list)
         for p in m["by"]:
             if p["assembly"] in asm:
-                out[(m["type"].rsplit(".", 1)[-1], name)].setdefault(asm[p["assembly"]], []).append(
+                by[asm[p["assembly"]]].append(
                     ("transpiler" if p["kind"] == "transpiler" else "beside", p["patch"], "game"))
+        out[(m["type"], name, i)] = by
     return out
 
 
 def merged(game, scan):
     """The game's list says who patches a method. The source says what the patch may do there, when it knows the same patch."""
     out = {}
-    for k, by in game.items():
-        out[k] = {n: v + [x for x in scan.get(k, {}).get(n, []) if WEIGHT[x[0]] > 1] for n, v in by.items()}
+    for (type_name, method, index), by in game.items():
+        short = type_name.rsplit(".", 1)[-1]
+        candidates = scan.get((short, method), {})
+        out[(short, method, index)] = {
+            n: v + [x for x in candidates.get(n, []) if WEIGHT[x[0]] > 1 and
+                    any((patch or "").rsplit(".", 2)[-2:-1] == [x[1]] for _, patch, _ in v)]
+            for n, v in by.items()
+        }
     return out
 
 
@@ -150,7 +158,8 @@ def look(folders, source, owner, patched=None):
             fields[k][n] = v
     if patched:
         methods = merged(from_game(patched, assemblies(folders)), methods)
-    for (t, m), by in methods.items():
+    for method, by in methods.items():
+        t, m = method[:2]
         if len({owner[n] for n in by}) > 1:
             kinds = {n: max((x[0] for x in v), key=WEIGHT.get) for n, v in by.items()}
             top = sorted((WEIGHT[k] for k in kinds.values()), reverse=True)

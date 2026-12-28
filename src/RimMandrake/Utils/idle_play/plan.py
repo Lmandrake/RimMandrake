@@ -75,6 +75,7 @@ def proved(a, by):
     error of the loading list comes at every start, so one play shows it. The most harmful first."""
     base = by.get(cell("without", a["name"], [], a["without"], PLAIN, days=3)["key"], [])
     plays = [r for b in a["biomes"] or [PLAIN] for k in ("alone", "again") for r in by.get(cell(k, a["name"], a["units"], a["trees"], b)["key"], [])]
+    plays = [r for r in plays if whole(r)]
     out = []
     for s, m in own_faults(plays, base).items():
         at = [r for r in plays if s in faults(r)]

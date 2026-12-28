@@ -108,6 +108,29 @@ def t_together_plays_the_newest_copy(self):
     self.assertEqual(B.one_copy(inv, when=lambda x: age[x["tree"]])["Demo"]["tree"], "own")
 
 
+def t_concurrent_export_keeps_published_build(self):
+    with tempfile.TemporaryDirectory() as d:
+        git(d, "init", "-q")
+        about = ABOUT % ("x.demo", "1.0")
+        put(d, "Demo/About/About.xml", about)
+        git(d, "add", "-A")
+        git(d, "commit", "-qm", "build")
+        build = B.build(d, "HEAD", "Demo", "main")
+        store = os.path.join(d, "store")
+        published = os.path.join(store, "Demo@" + build["tree"])
+        shipped_parts = B.shipped_parts
+
+        def competing_export(*args):
+            put(published, "About/About.xml", about)
+            put(published, "Defs/winner.xml", "<Defs/>")
+            return shipped_parts(*args)
+
+        with unittest.mock.patch.object(B, "shipped_parts", competing_export):
+            self.assertEqual(B.export(build, store), published)
+        self.assertTrue(os.path.isfile(os.path.join(published, "Defs", "winner.xml")))
+        self.assertEqual(os.listdir(store), [os.path.basename(published)])
+
+
 def t_the_load_order_keeps_what_the_mods_ask(self):
     ids = [x["pid"] for x in B.order([b("Beast", after=["x.plants"]), b("Plants", deps=["x.lib"]), b("Lib"), b("First", before=["x.lib"])])]
     self.assertEqual(ids, ["x.first", "x.lib", "x.plants", "x.beast"])
@@ -144,6 +167,20 @@ def t_the_next_missing_cell_plays(self):
     self.assertEqual([c["name"] for c in cells([row(cs[0]), row(cs[1])], alone=newer) if c["kind"] == "alone"], ["A"])
 
 
+def t_again_replays_original_builds(self):
+    original = b("A", tree="original", run="A-run", deps=["x.lib"])
+    lib = b("Lib", run="A-run")
+    other_lib = b("Lib", tree="other", run="Lib-run")
+    newest = b("A", tree="newest")
+    inv = {"runs": {"A": {"folders": {"A": original, "Lib": lib}},
+                    "Lib": {"folders": {"Lib": other_lib}}}, "main": {"A": newest}}
+    with unittest.mock.patch.object(B, "one_copy", return_value={"A": newest, "Lib": other_lib}), \
+            unittest.mock.patch.object(B, "workshop", return_value={}):
+        lists = F.Lists(inv)
+    again = P.cell("again", "A", ["A"], [("A", "original"), ("Lib", "t1")], P.PLAIN)
+    self.assertEqual(lists.lst(again), ([lib, original], [], [lib, original]))
+
+
 def t_a_list_that_starts_no_game_is_a_reading(self):
     c = cells()[0]
     self.assertNotIn(c["key"], [x["key"] for x in cells([row(c, ended="NO NEW GAME: NullReferenceException")])])
@@ -161,7 +198,7 @@ def t_a_list_that_starts_no_game_is_a_reading(self):
 
         def call(self, tool, **_k):
             if tool == "jawa/drain_log":
-                return {"success": True, "messages": [{"type": "Error", "text": "Exception from asynchronous event: null", "repeats": 1}] if self.n and self.boom else []}
+                return {"success": True, "messages": [{"type": "Error", "text": "Exception from asynchronous event: " + ("other" if self.n == 3 else "null"), "repeats": 1}] if self.n and self.boom else []}
             if tool == "rimworld/start_debug_game_ready":
                 self.n += 1
                 return {"success": self.n in self.good}
@@ -169,7 +206,11 @@ def t_a_list_that_starts_no_game_is_a_reading(self):
     g, r = Dead(), {}
     Y.play(g, "RM_A", days=10, row=r)
     self.assertTrue(r["ended"].startswith("NO NEW GAME: Exception from asynchronous"))
-    self.assertEqual((g.n, len(r["messages"]), r["messages"][0]["count"]), (Y.STARTS, 1, Y.STARTS))
+    self.assertEqual((g.n, len(r["messages"]), r["messages"][0]["count"]), (Y.STARTS, 2, Y.STARTS - 1))
+    self.assertEqual(r["did"]["failedStarts"],
+                     ["Exception from asynchronous event: " + ("other" if i == 3 else "null")
+                      for i in range(1, Y.STARTS + 1)])
+    self.assertEqual(r["ended"], "NO NEW GAME: Exception from asynchronous event: null")
     g, r = Dead(good=[3]), {}                           # chance let the third start through: the play goes on, and the row keeps the two
     with unittest.mock.patch.object(Y, "days_of", lambda *a, **_k: a[4]):
         Y.play(g, "RM_A", days=10, row=r)
@@ -185,6 +226,8 @@ def t_a_fault_is_proved_twice(self):
     again = [c for c in cells([one, base]) if c["kind"] == "again"]
     self.assertEqual([c["name"] for c in again], ["A"])
     self.assertEqual(P.proved(ALONE[0], P.done([one, base])), [])
+    interrupted = row(again[0], [error("boom")], ended="FAULT: the bridge")
+    self.assertEqual(P.proved(ALONE[0], P.done([one, base, interrupted])), [])
     two = row(again[0], [error("boom"), error("once only")])
     self.assertEqual([x[0] for x in P.proved(ALONE[0], P.done([one, base, two]))], ["boom"])
     load = row(cs[0], [error("a def has no class", days=["start"])])
@@ -227,6 +270,28 @@ def t_the_games_own_list_names_the_double_owners(self):
                               [{"type": "Verse.Pawn", "method": "Kill", "by": by}])
         self.assertEqual([(r["what"], sorted(r["by"]), r["weight"]) for r in found], [("Pawn.Kill", ["A", "B"], 4)])
         self.assertEqual(O.pairs(found, {"A": "A", "B": "B"}), [(4, "A", "B", ["Pawn.Kill"])])
+
+
+def t_harmony_overloads_have_separate_owners(self):
+    class Bridge:
+        def sc(self, *_args):
+            return {"result": "(2 total)"}
+
+        def call(self, *_args, **_kwargs):
+            return {"methods": [
+                {"declaringType": "Verse.Pawn", "method": "Foo", "prefixes": [
+                    {"patchAssembly": assembly, "patchMethod": assembly + ".Prefix", "priority": 400}]}
+                for assembly in ("AsmA", "AsmB")]}
+
+    recorded = F.patches(Bridge(), ["Pawn"])
+    with tempfile.TemporaryDirectory() as d:
+        for n in "AB":
+            put(d, "%s/Assemblies/Asm%s.dll" % (n, n), "")
+        folders = {n: os.path.join(d, n) for n in "AB"}
+        with unittest.mock.patch.object(O, "twins", return_value=[]):
+            found, _ = O.look(folders, folders, {"A": "A", "B": "B"}, recorded["methods"])
+    self.assertEqual(recorded["read"], 2)
+    self.assertEqual(found, [])
 
 
 def t_the_log_file_gives_every_message(self):
@@ -354,6 +419,15 @@ def t_the_game_goes_back_as_it_was(self):
             self.assertIn("another run's", fh.read())
 
 
+def t_stop_failure_blocks_mod_changes(self):
+    g = G.Game.__new__(G.Game)
+    g.name, g.letter, g.rb = "SteveH1", "x", None
+    g._gi = unittest.mock.Mock(return_value=(1, "stop refused"))
+    with self.assertRaisesRegex(G.Fault, "stop refused"):
+        g.down()
+    g._gi.assert_called_once_with("stop", "--instance", "x")
+
+
 def t_a_page_is_in_the_form_of_a_fix_pass(self):
     c = cells()[0]
     r1, r2 = row(c, [error("boom #1. (x)", count=40)]), row(c, [error("boom #1. (x)", count=3)])
@@ -372,14 +446,17 @@ def main():
     bad = 0
     for f in (t_a_build_is_a_commit,
               t_together_plays_the_newest_copy,
+              t_concurrent_export_keeps_published_build,
               t_the_load_order_keeps_what_the_mods_ask,
               t_biomes_stands_after_its_parts,
               t_the_next_missing_cell_plays,
+              t_again_replays_original_builds,
               t_a_list_that_starts_no_game_is_a_reading,
               t_a_fault_is_proved_twice,
               t_the_mods_behind_a_shared_fault_are_found,
               t_a_new_fault_of_the_whole_list_asks_for_a_part,
               t_the_games_own_list_names_the_double_owners,
+              t_harmony_overloads_have_separate_owners,
               t_the_log_file_gives_every_message,
               t_a_tick_that_the_bridge_drives_is_the_mods,
               t_no_play_passes_ten_days,
@@ -390,6 +467,7 @@ def main():
               t_the_off_switch_stops_the_tick,
               t_both_machines_play_different_cells,
               t_the_game_goes_back_as_it_was,
+              t_stop_failure_blocks_mod_changes,
               t_a_page_is_in_the_form_of_a_fix_pass,
               t_the_table_reads_a_row_of_any_end,):
         c = unittest.TestCase()
