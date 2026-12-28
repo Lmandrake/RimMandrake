@@ -79,8 +79,12 @@ if [ -n "$EDITION" ] && ! [[ "$EDITION" =~ ^Core ]]; then
     if timeout 5 bash -c "</dev/tcp/${WIN#*@}/3389" 2>/dev/null; then say PASS rdp "3389 open ($EDITION)"; else say WARN rdp "3389 closed ($EDITION)"; fi
 else say SKIP rdp "Home edition (no RDP server) or edition unknown"; fi
 
-out=$(win "\$b=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime; '{0} since {1:yyyy-MM-dd HH:mm}' -f ((Get-Date)-\$b).ToString('d\.hh\:mm'), \$b")
-say PASS uptime "$out"
+if out=$(win "\$b=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime; '{0} since {1:yyyy-MM-dd HH:mm}' -f ((Get-Date)-\$b).ToString('d\.hh\:mm'), \$b") && [ -n "$out" ]; then
+    say PASS uptime "$out"
+else
+    detail=${out##*$'\n'}
+    say FAIL uptime "${detail:-no boot time returned}"
+fi
 
 out=$(win "(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon').AutoAdminLogon")
 [ "$out" = 1 ] && say PASS autologon "AutoAdminLogon=1" || say FAIL autologon "AutoAdminLogon=${out:-unset} (RUNBOOK step 7)"
@@ -97,8 +101,13 @@ out=$(win "[math]::Round((Get-PSDrive C).Free/1GB,1)")
 if [[ "$out" =~ ^[0-9.]+$ ]]; then
     if awk "BEGIN{exit !($out < 20)}"; then say FAIL disk_c "${out} GB free (<20)"; else say PASS disk_c "${out} GB free"; fi
 else say FAIL disk_c "$out"; fi
-out=$(win "wsl.exe -d Ubuntu -- df -P -BG / | Select-Object -Last 1")
-say PASS disk_wsl "$(echo "$out" | awk '{print $4" free of "$2" on /"}')"
+if out=$(win "wsl.exe -d Ubuntu -- df -P -BG /; exit \$LASTEXITCODE") &&
+   disk=$(awk '$2 ~ /^[0-9]+G$/ && $4 ~ /^[0-9]+G$/ && $6 == "/" {print $4 " free of " $2 " on /"; found=1} END {exit !found}' <<< "$out"); then
+    say PASS disk_wsl "$disk"
+else
+    detail=${out##*$'\n'}
+    say FAIL disk_wsl "${detail:-no disk usage returned}"
+fi
 
 out=$(win "wsl.exe -d Ubuntu -- test -d /home/$WSL_USER/rm/runner/.git; if (\$LASTEXITCODE -eq 0) { 'yes' } else { 'no' }")
 [ "$out" = yes ] && say PASS runner_clone "~/rm/runner present" || say WARN runner_clone "missing (RUNBOOK step A3)"

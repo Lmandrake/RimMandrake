@@ -46,9 +46,19 @@ def main():
         rc, out = ask(reg, rrc, sc)
         F.check("faulty_driver: " + name, rc == (0 if refused else 1) and word in out and bool(out.strip()) == bool(word),
                 "rc=%s out=%r" % (rc, out))
-    body = F.extract_fn("up")
-    F.check("up asks faulty_driver before it starts Steam or a game",
-            0 < body.find("faulty_driver") < body.find("steam_up ||"), "not called before steam_up")
+    script = """
+set -uo pipefail
+NAMED=Steve1
+GI=/stub/game_instance.py
+pid_of() { return 0; }
+python3() { [ "$*" = "/stub/game_instance.py session-check Steve1" ]; }
+faulty_driver() { echo "driver loaded"; return 0; }
+steam_up() { echo "Steam reached"; return 1; }
+""" + F.extract_fn("up") + "\nup"
+    r = subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+    F.check("up refuses a loaded driver before Steam",
+            r.returncode == 3 and r.stdout.strip() == "driver loaded",
+            "rc=%s stdout=%r stderr=%r" % (r.returncode, r.stdout, r.stderr))
     print("%d failed" % len(F.FAILS))
     return 1 if F.FAILS else 0
 

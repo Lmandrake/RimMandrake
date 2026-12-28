@@ -110,6 +110,7 @@ class Case(unittest.TestCase):
 
 
 def t_a_sleep_of_ten_minutes_is_a_case_after_ten_minutes(self):
+    self.assertEqual(self.kinds([(NOW - 600, None, "sleep 600")]), ["SLEEP"])
     self.assertEqual(self.kinds([(NOW - 601, None, "sleep 2700; tail log")]), ["SLEEP"])
     self.assertEqual(self.kinds([(NOW - 599, None, "sleep 2700; tail log")]), [])
     self.assertEqual(self.kinds([(NOW - 900, None, "sleep 540; tail log")]), [])
