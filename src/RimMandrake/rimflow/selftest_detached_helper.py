@@ -2317,6 +2317,7 @@ def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
     import contextlib
     import io
     import control as C
+    import control_settings as S
     import run_host as RH
     seen = []
 
@@ -2340,6 +2341,8 @@ def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
             rc = e.code
         return rc, buf.getvalue()
     try:
+        C.init(db)                # Guardian reads its closure (machine_closed) from this store at each launch
+        S.seed_fixture_store(db, steps={"machine-closed"})
         os.environ["RM_ROLE_UNIT"] = "rm-detached-bench-some-helper-1796035934"
         rc, out = main_out(argv + ["--despite-off", "a helper tries it"])
         check(rc == 2 and not seen and "launched run" in out, "a helper's launch with --despite-off is refused "
@@ -2355,7 +2358,6 @@ def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
         rec = dict(seen[0]["extra"] if seen else {}, env={})
         sp = DH.control_spec(rec, "rm-detached-bench-conductor-probe-1", "SOME_ITEM_TO_BUILD", "sonnet", "BENCH")
         check(sp.get("despite_off") == why, "the control spec carries the pass (%r)" % sp)
-        C.init(db)
         C.switch("all", True, "his order: the lanes stop", p=db)
         a = C.admit(sp, p=db)
         check(a["ok"] and a.get("despite_off_act"), "with all off, control admits the Conductor's launch by its own "
@@ -2386,6 +2388,7 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
     import contextlib
     import io
     import control as C
+    import control_settings as S
     import run_host as RH
     seen = []
 
@@ -2410,6 +2413,8 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
             rc = e.code
         return rc, buf.getvalue()
     try:
+        C.init(db)                # Guardian reads its closure (machine_closed) from this store at each launch
+        S.seed_fixture_store(db, steps={"machine-closed"})
         os.environ["RM_ROLE_UNIT"] = "rm-detached-bench-some-helper-1796035934"
         rc, out = main_out(argv + ["--ordered-fix", "a helper orders itself"])
         check(rc == 2 and not seen and "launched run" in out, "a helper's launch with --ordered-fix is refused "
@@ -2426,9 +2431,6 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
         rec = dict(seen[0]["extra"] if seen else {}, env={"RM_CONTROL_MOD": "Pyrelands"})
         sp = DH.control_spec(rec, "rm-detached-bench-ordered-probe-1", "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
         check(sp.get("ordered_fix") == order, "the control spec carries the order (%r)" % sp)
-        C.init(db)
-        import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
         C.switch("mod:Pyrelands", True, "his word: Pyrelands does not start yet", p=db)
         a = C.admit(sp, p=db)
         check(a["ok"], "with Pyrelands off, control admits the ordered launch (%r)" % a)
@@ -2521,7 +2523,7 @@ def t_a_brief_naming_an_off_mod_is_said_at_launch():
     try:
         C.init(db)
         import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        S.seed_fixture_store(db, steps={"machine-closed"})
         C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
         rc, out = main_out(argv)
         check(rc == 0 and len(seen) == 1 and "NOTE: the brief names files of Pyrelands" in out,
@@ -2607,7 +2609,7 @@ def t_a_conductor_launch_carries_its_own_order_for_its_gates():
     try:
         C.init(db)
         import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        S.seed_fixture_store(db, steps={"machine-closed"})
         C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
         rc, out = main_out(argv)
         lo = seen[-1]["extra"].get("launch_order") if seen else None
@@ -2773,7 +2775,7 @@ def t_a_launch_on_another_host_carries_the_order_of_its_caller():
     try:
         C.init(db)
         import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        S.seed_fixture_store(db, steps={"machine-closed"})
         C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
         rc, extra = host_launch({})
         lo = (extra or {}).get("launch_order")
@@ -2882,7 +2884,7 @@ def t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record(
     try:
         C.init(db)
         import control_settings as S
-        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        S.seed_fixture_store(db, steps={"machine-closed"})
         C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack", p=db)
         unit = "rm-detached-bench-order-gap-probe-1"
         rec2 = {"env": {}, "ordered_fix": {"why": "his walk fault", "by": "conductor"}}
