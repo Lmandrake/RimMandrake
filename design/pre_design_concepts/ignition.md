@@ -7,7 +7,7 @@
 - **Gets:** the player gets fire that runs with the wind, smoke and gas that move through one air, ash that buries like snow, and the tools to fight, use and read all of it.
 - **Added:** 2026-11-29
 - **From ticket:** `RIMMANDRAKE_EXPLORE_IGNITION_FIRE_SMOKE_GAS_MOD_DIVERGENT_WITH_HIM` (caused by `RIMMANDRAKE_CENSUS_SMOKE_EVERY_PLACE_BEFORE_ENTITY_DESIGN`)
-- **Code:** no mod named Ignition exists. Measured 2026-11-29 with `ls src/RimMandrake src/RimStarWars src/RimUtinni | grep -i ignit`: no folder. Parts of it exist inside other mods; section 6 lists each part and its file.
+- **Code:** `src/RimMandrake/Ignition`. On 2026-11-29, before it was built, parts of it stood inside other mods; section 6 lists each part and its file.
 - **Last offered:** never
 - **His answer:** none yet
 - **Went to:** [Ignition, Design Version 0.1.0](../concepts/Ignition/version/VERSION.json)
@@ -169,7 +169,7 @@ What these words settle:
 
 - **The next fire and wind work is designed in Ignition, not in Pyrelands 0.3.0.** Neither Pyrelands 0.3.0 nor Explosive
   Knockback 0.3.0 is opened. Their scope pages are input to Ignition's design: the upwind Burn, fire that grows in the
-  wind, visible smoke and plumes, the ash storm (`design/concepts/Pyrelands/version/next_version/scope_proposal_0.3.0.md`),
+  wind, visible smoke and plumes, the ash storm (`old-designs:design/concepts/Pyrelands/version/next_version/scope_proposal_0.3.0.md`),
   and the wave of air from a large fire (`design/concepts/ExplosiveKnockback/version/next_version/scope_proposal_0.3.0.md`).
 - His earlier ruling still binds: nothing that Pyrelands ships today leaves Pyrelands until Ignition is a sound home.
 
@@ -249,7 +249,7 @@ Earlier words that this page builds on. Each is quoted from the file named besid
   as well, with smoke plumes you don't want to breathe. Ambient smoke enters the screen during events like Choking
   smoke. So smoke as an entity needs to enter the game. I suspect it's all part of FlowWorks myself ... Next version I'd
   also like to watch an ash storm bury everything like snow."*
-- The same walk (`design/concepts/Pyrelands/version/next_version/README.md`, "From his walk of 0.2.0"): *"the fire is
+- The same walk (`old-designs:design/concepts/Pyrelands/version/next_version/README.md`, "From his walk of 0.2.0"): *"the fire is
   still lethargic and unimpressive. It burns out rather than growing ... fire should expand rather than contract on its
   own in the direction of the wind."* And: *"the Burn event needs to read the wind and have it approach from upwind or
   else it's a non-event"*.
@@ -260,7 +260,7 @@ Earlier words that this page builds on. Each is quoted from the file named besid
 - His walk of FlowWorks, 2026-11-29, station 84 (`design/concepts/FlowWorks/version/next_version/README.md`): *"We need
   to add an animation of "tossing a flame" as a small burning object trailing cinders/smoke rather than just having
   fire simply appear at the indicated spot. (next version)."*
-- His review sheet of 2026-09-02 (`design/Jawa/proposals/fire_ecology_deep_design.md`, the RULED table):
+- His review sheet of 2026-09-02 (`old-designs:design/Jawa/proposals/fire_ecology_deep_design.md`, the RULED table):
   - on ash and black rain: *"Having thick ash like snow that piles up, covers things, creates health problems, chokes
     plants, and blows around in the wind would be fantastic! That blowing around in the wind is a really cool idea,
     especially if we could get some vortex-like action to look like real whipping wind around structures and mountains
@@ -274,7 +274,7 @@ Earlier words that this page builds on. Each is quoted from the file named besid
     just start to slowly appear in places, and the temperature rapidly raises and smoke reduces sight and ambient
     light. Tints the light orange dimly."*
   - one cut that this page honours: the silhouette-hunter, *"Too nightmarish and magical for Star Wars."*
-- The same sheet (`design/Jawa/proposals/tar_pits_deep_design.md`), on a lit tar moat: *"Not kill outright, just burns
+- The same sheet (`old-designs:design/Jawa/proposals/tar_pits_deep_design.md`), on a lit tar moat: *"Not kill outright, just burns
   like normal fire. But yes, toxic thick smoke that obscures and produces coughing and stinging eyes and stink."*
 - On Pyrelands ash, 2026-11-08 (`src/RimMandrake/Pyrelands/Source/PyrelandsAshSand.cs`, header): *"It seems like it's
   accumulating very slowly. If this were snow, I would have expected it to get thicker much faster."*
@@ -462,7 +462,7 @@ The slagback, the cinderclutch and the ember swarm, ruled in on 2026-09-02, are 
   Deep Desert Tribes.
 - **A muzzle flash in gas** (medium). **Sees:** a gunshot, a grenade, an electrical short or a turret in flammable gas
   lights it. When a drafted pawn aims through such gas, the cells show a warning tint before the shot. **Why:** "a
-  firefight in vent haze is a firefight in fuel" (`design/concepts/Cauldron/design.md`, via the census); the player
+  firefight in vent haze is a firefight in fuel" (`old-designs:design/concepts/Cauldron/design.md`, via the census); the player
   must choose blades, or wait, or use it. **Size:** a hook where a shot starts and where it lands, read against the
   gas. **Needs:** *Gas kinds as data*, *The flammable window*. **Risk:** deaths that feel unfair; the warning tint and
   the smell (*The smell comes first*) come first.
@@ -1530,11 +1530,8 @@ Each fork has its options, and what each gains and costs. Where I have a lean, i
   burning house beside a burning moat makes no smoke, which reads false. *My lean:* yes, with a strength dial.
 - **Can smoke and gas kill.** Yes, after signs that can be read, with a setting to stop at collapse: the sealed room
   is a real danger. No: safer, and the danger is soft. The census and the draft both lean yes.
-- **Which way does the planet's wind blow.** Two of our texts disagree. Moving Dunes' locked wind blows away from
-  the sun by default, along the shadows (`DuneWindBearing.cs`). The weather proposal says the cold air of the night
-  side flows back along the surface toward the day side (`design/Jawa/proposals/weather_suite_deep_design.md` §4).
-  A third option: the wind wanders and the planet only biases it. This fixes where smoke, ash and dunes go on every
-  map, so it should be ruled once. No lean: it is his world.
+- **Which way does the planet's wind blow.** Settled: the wind at the ground blows toward the point under the sun, on
+  both sides of the planet (`design/truestore/the_world.md`). Smoke, ash and dunes follow it on every map.
 - **Which engine. Answered 2026-12-01.** “Moving edge + plumes (Recommended)” on the card. Pairing E keeps
   the Kernel moving edge with Plumes and Rooms.
 - **What long embers do at first. Answered 2026-12-01.** Every fire throws visible embers. Heat and wind carry them farther.
@@ -1617,7 +1614,6 @@ Each fork has its options, and what each gains and costs. Where I have a lean, i
   its smoke is "choking the lungs". It releases vanilla `BlindSmoke`, which does no harm to the body (census §3). The
   text promises a harm that is not there. The fix is known under any map here: the geyser declares a real smoke, or
   the text loses the words.
-- The planet's wind has two directions in our texts (section 8, the fork "Which way does the planet's wind blow").
 - The brief of this run names `~/dev/MandrakeWorkflows/skills/chatgpt-consult/SKILL.md`. That file does not exist;
   the skill is `~/dev/Dispatch/skills/chatgpt-consult/SKILL.md` (MEASURED, `ls`, 2026-11-29). The same path is in
   older launcher briefs. The fix is in the launcher's text, which this run does not change.

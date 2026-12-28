@@ -325,7 +325,7 @@
    "statement": "It is the high-risk, high-reward land: the best soil on the planet, on a schedule that nobody controls. [WORLD:42-44]",
    "sources": {
     "WORLD:42-44": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "built from shipped weather mechanics, not simulated. The Pyrelands are the",
       "high-risk/high-reward tile: the planet's best soil (ash), on a schedule you do",
@@ -349,7 +349,7 @@
    "statement": "No fixed foothold outlasts the cycle of burns, so everyone who works here moves with the burns, the Empire too. A sandcrawler is a wall that moves. [WORLD:48-51]",
    "sources": {
     "WORLD:48-51": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "holding on — a third way to die, after absence and fire [owner 2026-08-15]. Pyrelands fires destroy flammable structures and stored harvests; stone and metal walls do not burn and are not breached by fire, but a fierce fire against a wall heats it significantly until the far side is dangerously hot and can ignite what sits against it [owner 2026-12-01, HIS-5: *\"If fierce fire is against a wall, the wall should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough to ignite something...\"*]. Combined with smoke and over-wall embers, fixed footholds cannot outlast the burn cycle, so everyone",
       "who works here must move with the burns, including the Empire. Tuskens camp in",
@@ -363,7 +363,7 @@
    "statement": "Tar pits lie scattered along the margin of the Pyrelands, never in a band. Tar kills by holding on, and it keeps what it catches. [WORLD:44-48]",
    "sources": {
     "WORLD:44-48": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "not control. The **tar pits** are the receipt — eons of ash-and-flood churned",
       "into biologically rich tar at the margin, preserving what they catch",

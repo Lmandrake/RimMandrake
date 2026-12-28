@@ -21,8 +21,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Magma vents stand only in a volcanic crater. [REVIEW:195-196]
 - Green gas is helixien, a fuel gas; the campaign calls it Sumpgas. Its vents stand only at Junker and wreck sites in the Cauldron (older pages call it the Poison Forest) and in the Rot. They are never on volcanic ground and never in the deep desert. [OWNER:11034] [REVIEW:201-205]
 - The green gas geyser is "a cool thing to find" on a map, "not as an infinite source, because we must always keep moving." (2026-08-10) [HISWORDS:255]
-- An older word of his, of 2026-09-24, put green gas geysers "near the terminator right where the sump tends to be". His card of 2026-12-01 is newer and names only the Cauldron and the Rot, so no green gas vent stands wild in the Sump. There the crew makes the gas, from tar and weak acid. [SUMPOLD:412] [OWNER:11034] [SUMP:189-190]
-- A still older rule, of 2026-08-15, put helixien on volcanic and deep-desert ground. It is dead. [FORGE:440]
+- No green gas vent stands wild in the Sump. There the crew makes the gas, from tar and weak acid. [OWNER:11034] [SUMP:189-190]
 - An ancient vent (heat, smoke, toxic gas, freezing air, gray pall, blood rain) is a machine of a ruin. It stands only where an ancient ruin stands, and it needs no mountain and no water. [REVIEW:192-194]
 - Gas geysers with no heat follow their biome: rot stink in the swamps, toxic gas in the ruins of dead machines, toxic gas and green gas in the Cauldron. [REVIEW:197-200]
 - No vent raises the dead. [NODEAD:12-13]
@@ -85,7 +84,7 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | REVIEW | `design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md` |
-| WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| WORLD | `old-designs:design/Jawa/reconciled_lore/02_world.md` |
 | NODEAD | `src/RimMandrake/EnvironmentalHazards/Defs/RetiredMutatorPorts/RM_RetiredMutatorPorts_Vents.xml` |
 | FORGE | `old-designs:design/concepts/TheForge/design.md` |
 | FSHEET | `old-designs:/home/mandrake/hansolo/concepts/TheForge/inspiration/the_forge.md` |
@@ -98,5 +97,4 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 | GREY | `old-designs:design/Jawa/worldbuilding/biomes/the_grey_deep.md` |
 | GREEN | `old-designs:design/concepts/Greentide/design.md` |
 | SUMP | `old-designs:design/concepts/TheSump/design.md` |
-| SUMPOLD | `old-designs:design/concepts/TheSump/rewrite_choices.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

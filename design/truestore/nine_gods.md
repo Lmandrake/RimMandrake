@@ -93,6 +93,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - PROPOSED (the letters of 2026-08-30, not his words): each god has a country, and a landing there is read as his. Oomo: water, oasis and lakeshore. Ohm: machine-haunted ground. Rekko: ruin fields. Mob'Unloo: the living roads. Ta'Baa: the open Dune Sea. Zizzik: wasteland and poisoned ground. Sh'kaar: the deep day side. Ishko: the cold dark. Ozzik: the dead highway and the grand ruins. The terminator belongs to no god: there the Council convenes. [JUDGE:37-76]
 - PROPOSED: some ground is claimed by several gods at once, and a landing there lets each of them claim it. The Scald is Oomo's water and Sh'kaar's fire. The Rust Cathedral is Ohm's, Zizzik's and Sh'kaar's. One old launch site is Ohm's and another is Ta'Baa's. The Kiln is Zizzik's first, then Mob'Unloo's. [SITES:88-117]
 - PROPOSED: each god has its own pattern in the ship's lamps. Ishko: pairs of eyes that open in the black. Ohm: pulses that run along the real wiring. Oomo: a slow tide and one trembling bead. Mob'Unloo: a tally on a strict beat. Rekko: one slow visitor that mends lamp after lamp. Ta'Baa: waves that go only toward the door. Zizzik: a writhe when awake, one wrong lamp when asleep. Sh'kaar: the whole field at once. Ozzik: tiers of purple and gold with one tarnished crown. [PATTERNS:136-250]
+- The first thing that the lamps and sounds of a base with gods in it must give is presence: the feeling that somebody lives in the wiring. When another god takes the lead, it is unmistakable. When a hunter makes the land fall silent, each god answers on purpose in its own way: silent, going on, or with a changed voice (his answers of 2026-11-11). [HISWORDS:2510]
 - A colony of The Salvation cannot learn the rites of other faiths. Those rites stay with their own faiths and factions. (Card of 2026-10-01) [RITES:70]
 - PROPOSED: other rites of the faith are the rite of a launch, "The Reckoning", for Ta'Baa, which offends Ishko; the funeral of a machine, for Ohm; the Seating of a relic into the hull, for Rekko; the Unburdening, in which wealth is destroyed, for Ozzik; and the waking of Zizzik at a moment that the clan chooses. [RITES:118-126]
 
@@ -122,9 +123,9 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 |---|---|
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | GODS | `old-designs:design/Jawa/divine_satiation_engine.md` |
-| SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
+| SHIP | `old-designs:design/Jawa/reconciled_lore/06_the_ship.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
-| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
+| CAMPAIGN | `old-designs:design/Jawa/reconciled_lore/01_campaign.md` |
 | SVISION | `/home/mandrake/hansolo/concepts/ShipStory/VISION.md` |
 | JUDGE | `design/Jawa/narrator_corpus/judgement_and_council.md` |
 | NAMES | `old-designs:design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` |

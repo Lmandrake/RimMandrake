@@ -19,6 +19,12 @@
     "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/About/About.xml",
     "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/LanternDeepsMod.cs"
    ]
+  },
+  {
+   "at": "2026-12-28T23:48:12Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md"
+   ]
   }
  ],
  "statements": [
@@ -189,7 +195,7 @@
    "statement": "The Cathedral's mind keeps a factory of sentries here, in reserve. [HISTORY:200-201]",
    "sources": {
     "HISTORY:200-201": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "downstream of that. Its two unspent reserves: the Lantern Deeps' sentry",
       "factory on the night side (`MECHANOID_ORIGIN_CANON_1`), and the sealed"
@@ -922,7 +928,7 @@
      "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
      "text": [
       "- Orun-Ghal: from one in every cave to one in the world, met through a suit wherever his standing reaches",
-      "  (question 2)."
+      "  (`QUESTIONS_DEEP.md`)."
      ]
     }
    }
@@ -1097,7 +1103,7 @@
    "statement": "Deep under the Lantern Deeps the stone listens: the miners call it mindstone. Droids will not go near it: a machine sent down a mindstone gallery slows, stutters and stops, or refuses at the mouth of the shaft. [LEGENDS:16-33]",
    "sources": {
     "LEGENDS:16-33": {
-     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
      "text": [
       "",
       "> Dig deep enough under the Lantern Deeps and the stone begins to listen. The",
@@ -1125,7 +1131,7 @@
    "statement": "In the mindstone galleries dead droid bodies work of their own accord. A droid that leaves comes out with its mind wiped, goes its own way, and drifts to the neutral factions. This goes on today. [LEGENDS:146-148]",
    "sources": {
     "LEGENDS:146-148": {
-     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
      "text": [
       "2. **Zombie droids**: in the mindstone galleries, dead droid chassis work of",
       "   their own accord. Droids that leave come out effectively mind-wiped, go",
@@ -1138,7 +1144,7 @@
    "statement": "Nobody mines the crystals today, except \"maybe a very rare Junker with a death wish\". [LEGENDS:128-130]",
    "sources": {
     "LEGENDS:128-130": {
-     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
      "text": [
       "- **Nobody mines the crystals today** — except \"maybe a very rare Junker with",
       "  a death wish\" (owner verbatim). Entries I and IV are ages-past voices",
@@ -1151,7 +1157,7 @@
    "statement": "Five legends are written with him, to be told in the voice of whoever speaks: the Mindstone, the Working Dead, the Forgotten Sentinels, the Enslaved One, the Making War. Everyone knows the last; travellers know the Sentinels; the free droid camps know the Working Dead; the Mindstone and the Enslaved One are an ancient record in the computer of the Spire, the one tower of the story (`the_story.md`, \"The tower\"), and the Junkers hold fragments. No legend tells of the factory or of the Kindled. [LEGENDS:4-7] [LEGENDS:118-126] [LEGENDS:136-137]",
    "sources": {
     "LEGENDS:4-7": {
-     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
      "text": [
       "owner line by line at a phone sitting; tone ruled (\"speak like a traveler, not",
       "like Claude\"). Core lore is voice-neutral here — **re-voiced per teller when",
@@ -1160,7 +1166,7 @@
      ]
     },
     "LEGENDS:118-126": {
-     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
      "text": [
       "## Scoping — who knows what, and how the player gets each entry",
       "",
@@ -1174,7 +1180,7 @@
      ]
     },
     "LEGENDS:136-137": {
-     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
      "text": [
       "- **The True Children / the factory: NO legend exists.** Cut by the owner —",
       "  pure in-play discovery."

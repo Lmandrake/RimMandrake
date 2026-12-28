@@ -76,7 +76,7 @@
    "statement": "The mountains of the day side are volcanic. They are the heat below. The sun, a grass fire and rotting matter are not heat below. [WORLD:26-29] [SAID:1444]",
    "sources": {
     "WORLD:26-29": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "- **The mountains are VOLCANIC, and there are many ranges** — a tectonically",
       "  dead world with stationary hotspots builds Olympus-class peaks, keeps its",
@@ -211,14 +211,8 @@
    }
   },
   {
-   "statement": "An older word of his, of 2026-09-24, put green gas geysers \"near the terminator right where the sump tends to be\". His card of 2026-12-01 is newer and names only the Cauldron and the Rot, so no green gas vent stands wild in the Sump. There the crew makes the gas, from tar and weak acid. [SUMPOLD:412] [OWNER:11034] [SUMP:189-190]",
+   "statement": "No green gas vent stands wild in the Sump. There the crew makes the gas, from tar and weak acid. [OWNER:11034] [SUMP:189-190]",
    "sources": {
-    "SUMPOLD:412": {
-     "file": "old-designs:design/concepts/TheSump/rewrite_choices.md",
-     "text": [
-      "| The gaslight ruling in full, with green gas geysers \"supposed to be present near the terminator right where the sump tends to be\" | items (`SUMP_GASLIGHT_1`) | kept in 0.2.0; whether a geyser stands on a Sump map is `UNSETTLED` | | |"
-     ]
-    },
     "OWNER:11034": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
@@ -230,17 +224,6 @@
      "text": [
       "- **Solvent is the currency.** The cleaner is a weak acid, and cleaning works by turning tar into green gas. The",
       "  local acid renders from seepwax, and seepwax comes out of the warm hives under the tar (see the mound, below)."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "A still older rule, of 2026-08-15, put helixien on volcanic and deep-desert ground. It is dead. [FORGE:440]",
-   "sources": {
-    "FORGE:440": {
-     "file": "old-designs:design/concepts/TheForge/design.md",
-     "text": [
-      "> **REPLACED 2026-12-01** (OR-08, “Junker sites only”). His 2026-08-15 fuel list said *\"helixien gas (volcanic/deep-desert tiles)\"*."
      ]
     }
    }
@@ -439,7 +422,7 @@
      ]
     },
     "WORLD:26-29": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "- **The mountains are VOLCANIC, and there are many ranges** — a tectonically",
       "  dead world with stationary hotspots builds Olympus-class peaks, keeps its",

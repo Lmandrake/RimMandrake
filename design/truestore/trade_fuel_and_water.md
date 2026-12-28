@@ -75,8 +75,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
-| WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| CAMPAIGN | `old-designs:design/Jawa/reconciled_lore/01_campaign.md` |
+| WORLD | `old-designs:design/Jawa/reconciled_lore/02_world.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | ZWORDS | `/home/mandrake/hansolo/concepts/Bazaar/WORDS.md` |
 | CWORDS | `/home/mandrake/hansolo/concepts/Cuisine/WORDS.md` |

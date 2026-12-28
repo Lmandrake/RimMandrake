@@ -50,7 +50,7 @@
    "statement": "There are thirteen factions. Twelve hold settlements; the thirteenth, the Forgotten Arsenal, is hidden and holds none. The Unbound Hive was cut as a faction, and its insects remain in the world. [FACTIONS:3-7]",
    "sources": {
     "FACTIONS:3-7": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "Canon count: **13** — 8 authored `Jawa_*` FactionDefs + 5 vessels reskinned",
       "(`Empire`, `OutlanderCivil`, `TribeCivil`, `Pirate`, `Mechanoid`)",
@@ -95,7 +95,7 @@
    "statement": "On a world with one face always to the sun, every religion is a position on the light. [FACTIONS:12-13]",
    "sources": {
     "FACTIONS:12-13": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "The organising idea of the faiths [2026-08-14]: **on a world with a face that",
       "never turns from the sun, every religion is a position on the light.**"
@@ -213,7 +213,7 @@
    "statement": "Feuds between factions show on the clan's own ground: the player sees the feud at the door, and helping one side cools its enemy. The result is shown before the player acts. [FACTIONS:208-210] [FANSWERS:13]",
    "sources": {
     "FACTIONS:208-210": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "- Inter-faction hostilities named in dossiers (Homestead↔Tribes, Wildsteam↔",
       "  Hutt, Moot↔Junkers, etc.) show on the clan's own ground, and helping one side",
@@ -311,7 +311,7 @@
    "statement": "The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]",
    "sources": {
     "FACTIONS:62-64": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "a survivor of the broken Rebel cell. **The Rebel Alliance exists here only in",
       "the past tense** [owner 2026-08-12]: no Rebel faction, settlements or raids; its",
@@ -324,7 +324,7 @@
    "statement": "The Force powers are not in the game; Jedi and Sith people appear and use none. Lightsabers are in, as weapons. Miraluka are gone for good. [FACTIONS:217-221]",
    "sources": {
     "FACTIONS:217-221": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "- **Force powers are v2 in their entirety** (VPE out of the list); Jedi/Sith",
       "  pawn kinds still ship and field no powers. The pale tree grants no Force ability",
@@ -339,7 +339,7 @@
    "statement": "Each faction has its faith. The Empire: the Rising Order. The Hutts: the Reckoning of Debts. The Homestead: the Covenant of Free Wells. The Tribes: the Sun-Debt. The Free Droids: the Continuity Protocol. The Wildsteam: the Green Oath. The Deepwater Compact: the Balance. The Hive: Meckgin. The Helix: the Ascendant Genome. The Blackstar: the Contract. The Trade Moot: The Salvation, shared with the clan. The Junkers: the Weight, which has no doctrine, only the ladder. The Forgotten Arsenal has none. [FACTIONS:17-29]",
    "sources": {
     "FACTIONS:17-29": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "| 1 | **Galactic Empire** (vessel `Empire`) | The Rising Order | they face it; proof of a fixed centre | *\"The sun does not move. Neither will we.\"* |",
       "| 2 | **Hutt Cartel** | the Reckoning of Debts | irrelevant — both faces are markets | *\"The desert forgets. The book does not.\"* |",
@@ -512,7 +512,7 @@
    "statement": "Twelve casts of named people are written, one for each faction with settlements: who works at a place, with traits, a past and a hook. The places of a cast are not all on the painted world. [FACTIONS:10]",
    "sources": {
     "FACTIONS:10": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "Named casts: `bridge/INHABITED_CAST_*.md` (12 rosters, Deepwater authored last)."
      ]
@@ -694,7 +694,7 @@
    "statement": "The occupier: procedural, not hateful. One Empire, one Emperor. It is always the clan's enemy. [FACTIONS:33-37]",
    "sources": {
     "FACTIONS:33-37": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**1 · Galactic Empire.** The occupier: procedural, not hateful. Vanilla `Empire`",
       "reskinned — one Empire, one Emperor (Palpatine, `Jawa_Empire_Leader`);",
@@ -715,7 +715,7 @@
      ]
     },
     "FACTIONS:38-39": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "fiction; reach is mostly orbital (the pursuit timer, `01_campaign.md`). Holds",
       "the subsolar ground. Ion EMPLACEMENTS are Imperial anti-ship tech"
@@ -798,7 +798,7 @@
    "statement": "It pays no ransom: it retrieves or erases. [FACTIONS:40]",
    "sources": {
     "FACTIONS:40": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "[owner 2026-08-29]. Capture economy: no ransom — retrieves or erases."
      ]
@@ -862,7 +862,7 @@
    "statement": "Wealthy, decentralised, transactional; a cutthroat place. A palace of a greater Hutt stands beside an oasis, never on it, so a raider can reach the well without besieging the town. [FACTIONS:43-47] [FWORDS:94]",
    "sources": {
     "FACTIONS:43-47": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**2 · Hutt Cartel.** Wealthy, decentralised, transactional; owns the oases: of the eight greater Hutts (Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient,",
       "Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) four have a palace",
@@ -883,7 +883,7 @@
    "statement": "The greater Hutts are eight: Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid. Four of them have a palace on the frozen world, named for its lord: Gorga, Hurgo, Rulla and Mokka. Mokka's palace has no well. [FACTIONS:43-47] [FWORDS:90] [SEATS:27] [SEATS:29-30] [SEATS:80]",
    "sources": {
     "FACTIONS:43-47": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**2 · Hutt Cartel.** Wealthy, decentralised, transactional; owns the oases: of the eight greater Hutts (Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient,",
       "Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) four have a palace",
@@ -923,7 +923,7 @@
    "statement": "The other eight Hutt holdings hold no water and sell a service: Vexxa's Casino and Spicehouse, Hurgo's Kennels and Waystation, Zeddo's Toll and Station, Bloatu's Market, Norba's Vault. [FACTIONS:47-50] [SEATS:28] [SEATS:73-79]",
    "sources": {
     "FACTIONS:47-50": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "the Unpaid is the one palace with no well; the 8 lesser holdings hold no water",
       "and sell a service (a toll, a market, kennels, a waystation, a station, a vault, the casino,",
@@ -955,7 +955,7 @@
    "statement": "They own the only door off the world that is not Imperial. [FACTIONS:50-52]",
    "sources": {
     "FACTIONS:50-52": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "2026-08-24]. They also own and the only non-Imperial orbital",
       "node — the door off-world. The Jawa took the Utinni from their salvage yard (they came to strip it, and it woke by itself [owner 2026-12-26]; to the Hutts it is stolen):",
@@ -968,7 +968,7 @@
    "statement": "The clan took the ship from their yard, where it had come only to strip it (`the_story.md`, \"The opening\"). To the Hutts it is stolen. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54] [HISWORDS:4036]",
    "sources": {
     "FACTIONS:51-54": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "node — the door off-world. The Jawa took the Utinni from their salvage yard (they came to strip it, and it woke by itself [owner 2026-12-26]; to the Hutts it is stolen):",
       "strongly negative, recoverable — they want the ship back and they want paying.",
@@ -999,7 +999,7 @@
    "statement": "They keep slaves for good, and always pay ransom for their own. [FACTIONS:53-55]",
    "sources": {
     "FACTIONS:53-55": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "A Hutt never appears in a raid group. **Permanent slavers** (the Jawa are slave",
       "*traders* — the moral separation, both ways [owner 2026-08-19]). Always pays",
@@ -1173,7 +1173,7 @@
    "statement": "The most numerous people and the least organised: decent, tired, badly armed moisture farmers, libertarian by temper. They never raid. [FACTIONS:57-59] [FWORDS:15-16]",
    "sources": {
     "FACTIONS:57-59": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**3 · Homestead Defense League.** The most numerous, least centralised: decent,",
       "tired, badly armed moisture farmers on vaporator trickle (manufactured water —",
@@ -1193,7 +1193,7 @@
    "statement": "Their faith is guilt: the water was given, then withdrawn, and they deserved it. [FACTIONS:60-61]",
    "sources": {
     "FACTIONS:60-61": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "guilt-theology: the water was withdrawn, and the withdrawal was deserved.",
       "Capture: morally ugly excellence. A rare Jedi may quietly shelter among them —"
@@ -1218,7 +1218,7 @@
    "statement": "A rare Jedi may shelter quietly among them. He teaches nothing about lightsabers; nobody does. [FACTIONS:61-62] [FWORDS:113-114]",
    "sources": {
     "FACTIONS:61-62": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "Capture: morally ugly excellence. A rare Jedi may quietly shelter among them —",
       "a survivor of the broken Rebel cell. **The Rebel Alliance exists here only in"
@@ -1338,7 +1338,7 @@
    "statement": "Offworld technology is abhorrent to them: they destroy it and do not use it. They descend from people who flew between stars. [FACTIONS:74-75]",
    "sources": {
     "FACTIONS:74-75": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "farming sacrilege, **offworld technology abhorrent — destroyed, not used**",
       "(doctrinal, not primitive: they descend from a spacefaring people). Short raid"
@@ -1408,7 +1408,7 @@
    "statement": "Battle droids who woke and decided that they belong to themselves. All are escaped droids. They repair each other and cannot build more. [FACTIONS:89-90] [FWORDS:181-183]",
    "sources": {
     "FACTIONS:89-90": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "dependency that feels like having a master again. Battle droids who woke up and decided they belong",
       "to themselves. Settle where organics cannot: Cathedral ground, volcanic seats,"
@@ -1483,7 +1483,7 @@
      ]
     },
     "FACTIONS:92-93": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "at a source they cannot drink. **Restraining bolts are slavery; memory erasure",
       "is worse than killing** — the goodwill mechanic. They judge rather than raid: they raid you only when you are in their territory and already their enemy [owner 2026-09-06]."
@@ -1541,7 +1541,7 @@
    "statement": "A forest people on the wrong planet, bound to a few springs, who hold every living thing as kin. The name is the mist off cool springs, never steam machines. [FACTIONS:98-101]",
    "sources": {
     "FACTIONS:98-101": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**6 · Wildsteam Clan.** ⚠️ The name is the mist off cool upland springs — NOT",
       "steam tech [owner 2026-08-29]. A forest people on the wrong planet, hard-sited",
@@ -1555,7 +1555,7 @@
    "statement": "Terrible at home and nearly useless far from water. They raid slavers to free slaves. They are a friendly ally. [FACTIONS:102-104]",
    "sources": {
     "FACTIONS:102-104": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "near-useless expeditionary (elevated thirst is the leash). Runs Liberation",
       "raids against slavers — keeping Wildsteam slaves invites them. Friendly ally.",
@@ -1628,7 +1628,7 @@
    "statement": "Amphibian holders of the deep water that renews: the aquifers. They sell to everyone, the Empire too, and cutting off anyone's water costs their goodwill. They never raid. [FACTIONS:106-110]",
    "sources": {
     "FACTIONS:106-110": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**7 · Deepwater Compact.** Amphibian water monopolists; the Balance is secular",
       "and enforced — **they sell to everyone, the Empire included**, and interrupting",
@@ -1643,7 +1643,7 @@
    "statement": "Their doctrine of Balance is a Mon Calamari doctrine that the Quarren are made to hold. [FACTIONS:111-112]",
    "sources": {
     "FACTIONS:111-112": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "dehydrate off-water and both of you know it. Internal fracture: the Balance is",
       "a Mon Calamari doctrine the Quarren are required to hold. Prompt, capped,"
@@ -1666,7 +1666,7 @@
    "statement": "One faction on two sites. At the Ore Seams the queen would not leave when the mining company pulled out: a hive whose work is unfinished cannot stop. On the Plateau a splinter colony worships the machinery of the Rust Cathedral and has failed for nine years to reach it. [FACTIONS:115-121]",
    "sources": {
     "FACTIONS:115-121": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**8 · Geonosian Foundry Hive.** One faction, two sites [owner 2026-08-17]: the",
       "**Ore Seams** (bought whole by a silicax concern a century ago; when the",
@@ -1699,7 +1699,7 @@
    "statement": "It fails because they are organic and the Cathedral is not. They are worshippers cast off by a god that prefers its pets, the droids. [FACTIONS:121-126]",
    "sources": {
     "FACTIONS:121-126": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "2026-09-04]: **they are organic, and the Cathedral is not.** It has no time",
       "for any other race, period; it favors the Droids as echoes of itself. The",
@@ -1715,7 +1715,7 @@
    "statement": "They are formally allied with the Free Droid Enclaves, and trade with them. They do not trade with the clan at the start. Prisoners become labour. [FACTIONS:129-134]",
    "sources": {
     "FACTIONS:129-134": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "the end of the world. **Formally ALLIED with the Free Droid Enclaves, with",
       "trade** — the cruellest ground on the planet is the one place with a",
@@ -1749,7 +1749,7 @@
    "statement": "A small, very rich gene cult: the body is a rough draft. It does not raid; it retrieves. It sits on the weapon's biomes because the living residue there is the only specimen left of the Assailant's craft. [FACTIONS:139-143]",
    "sources": {
     "FACTIONS:139-143": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**9 · Ascendant Helix.** A small, obscenely wealthy gene-cult: the body is a",
       "rough draft, the species a project, and the supremacy points INWARD at its own",
@@ -1764,7 +1764,7 @@
    "statement": "Refused by the woken Rakata in the battle for the ship, they threaten to turn to what destroyed the Rakata: \"If you will not share your wisdom and power, then I will learn from what destroyed you.\" The Rakatans open fire on them for it, and the alliance is over (2026-12-26; `deep_history.md`, \"The Reclamation\"). [FACTIONS:150-153] [RECL:7]",
    "sources": {
     "FACTIONS:150-153": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "denied, distant grandchildren** — and the rejection is the wound that turns",
       "them, in the battle of the Reclamation (owner 2026-12-26; before that date: after it fails), to the Assailants' residue in so many",
@@ -1801,7 +1801,7 @@
    "statement": "They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]",
    "sources": {
     "FACTIONS:153-155": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "what destroyed you.\"* They buy every antiquity offered, paying MORE for",
       "unread pieces (a child would want the reading), brute-forcing a canon",
@@ -1855,7 +1855,7 @@
    "statement": "PROPOSED: at that base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. The older pages put it inside the Spire. [FACTIONS:156-161]",
    "sources": {
     "FACTIONS:156-161": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "group. Escaped Assets are hunted alive. The Director is an Arkanian [owner card 2026-12-27]. **The Overdrive** [owner 2026-09-06,",
       "`OCULAR_OVERDRIVE_SITE_1`]: their in-faction name for the Contagion and their",
@@ -1969,7 +1969,7 @@
    "statement": "One outfit, never a word for all pirates: professionals under a Code, hostile when someone paid them and never otherwise. [FACTIONS:165-170]",
    "sources": {
     "FACTIONS:165-170": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "**10 · Blackstar Company.** One dangerous person with a name — **one outfit,",
       "never a genus** [ruled 2026-08-22]; the vanilla `Pirate` vessel keeps",
@@ -1985,7 +1985,7 @@
    "statement": "They exchange prisoners and take no money for them. To capture a Mandalorian bounty hunter and then free him is the way to their regard. [FACTIONS:169-170] [FWORDS:200]",
    "sources": {
     "FACTIONS:169-170": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "prisoner EXCHANGES; freeing a Named Hunter is the only lever on a permanent",
       "enemy. Hostile when someone paid them; never otherwise."
@@ -2043,7 +2043,7 @@
    "statement": "The player's own people at the scale of a nation. Its Jawa are kin: to enslave one is the clan's own taboo. The Moot ransoms generously and remembers. [FACTIONS:173-175]",
    "sources": {
     "FACTIONS:173-175": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "`05_the_clan.md`. Trade Moot pawns are kin: enslaving them is the taboo the",
       "colony itself feels; the Moot ransoms generously and REMEMBERS, both ways.",
@@ -2056,7 +2056,7 @@
    "statement": "On the ship the Moot is torn in public: \"Look, you're kin, but WTF are you doing in that huge ship attracting Empire and Hutt hatred?! Stay away please... unless it's safe right now?\" In secret it finds ways to trade with the ship all the same. [FACTIONS:176-179]",
    "sources": {
     "FACTIONS:176-179": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "but WTF are you doing in that huge ship attracting Empire and Hutt hatred?!",
       "Stay away please... unless it's safe right now?\" — and then, secretly, the",
@@ -2120,7 +2120,7 @@
    "statement": "When the clan's work on the urns is known, the Moot becomes the network that finds urns. [FACTIONS:181-185]",
    "sources": {
     "FACTIONS:181-185": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "clan's urn project becomes known, the Moot is the **urn-finders' network** —",
       "kin caravans surface pieces below market (\"a page in strange hands is a debt",
@@ -2197,7 +2197,7 @@
    "statement": "Only Junkers have caskets. A Jawa could wear only a scavenged one. [FACTIONS:200-201] [FWORDS:221]",
    "sources": {
     "FACTIONS:200-201": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "SALVAGERS_FOLD_JUNKERS`); caskets are Junker-exclusive by construction.",
       "Dedicated Turrets quartet + big flamers are theirs [owner 2026-08-29]."
@@ -2301,7 +2301,7 @@
    "statement": "Ion emplacements are the Empire's. Tesla and railgun are the Helix's. Big flamers and the dedicated turrets are the Junkers'. Gravitic pieces belong to Rakatan ruins and vaults. Bio spitters are the Hive's, the ballista the Tribes', the uranium slug the Homestead's, beam and incinerator complexes the Hutts'. The anticraft caster is the ship's. [FACTIONS:222-227]",
    "sources": {
     "FACTIONS:222-227": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "- Turret ownership at normalization [owner 2026-08-29]: ion emplacements =",
       "  Empire; tesla + railgun = Ascendant Helix; Dedicated Turrets quartet =",
@@ -2916,6 +2916,28 @@
       "including the seven contested-flagged inventions; the review sheet stays open",
       "for later passes but nothing waits on it. Build proceeds on this roster.",
       ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (gathered on 2026-08-22), how each people builds: the Homestead behind sandbags and not full walls, with vaporators and cisterns as the heart of the place; the Tribes in stone huts, caves and bedrolls that they can leave; the Moot, the Hive and the Junkers under the ground; the Wildsteam open, without walls, in the trees; the Free Droids with a charging hall and with no beds and no food stores; the Compact behind layered walls around its cistern halls; the Helix in clean labs and sealed vaults; the Hutts with a throne room and a walled cistern; Blackstar in small guarded compounds that buy their food and water. [STRUCT:326-337]",
+   "sources": {
+    "STRUCT:326-337": {
+     "file": "old-designs:design/Jawa/bridge/STRUCTURE_TEMPLATE_ENGINE_SPEC.md",
+     "text": [
+      "| Galactic Empire | `Empire` *(patch)* | Ultra | *\"heavily fortified installations\"*, perimeter turrets, kill corridors, **water condensers and reservoir bunkers**; *\"wide sterile scars visible from orbit\"* |",
+      "| Hutt Cartel | `Jawa_HuttCartel` | Industrial | drug labs, prisons, barracks, throne room, warehouse, **walled cistern**; sited *beside* an oasis, never on it |",
+      "| Homestead Defense League | `OutlanderCivil` *(patch)* | Industrial | **vaporator arrays and cistern storage — *\"the faction's defining infrastructure\"***; ⭐ **sandbags rather than full walls**; ⛔ no spacer chrome |",
+      "| Deep Desert Tribes | `TribeCivil` *(patch)* | ⚠️ **Neolithic vs Industrial — contested** | **stone huts, caves, bedrolls, animal pens, concealed cisterns**; *\"traps and natural chokepoints instead of turret grids\"*; fire answer is **move** — *\"no permanent structures at all\"* |",
+      "| Jawa Trade Moot | `Jawa_IndigenousTribes` | ⚠️ **Neolithic vs Industrial — contested** | **subterranean**; *\"canyon fortresses, sandcrawler circuits, salvage markets\"*; condensers on the crawler spine, buried cisterns at circuit nodes; **never sites on open water** |",
+      "| the Junkers | `Jawa_Junkers` | Industrial, degraded | **warrens** dug into wreck fields and tailings; squatters who *\"manufacture nothing\"*; wealth is *\"in what they are wearing\"* |",
+      "| Geonosian Foundry Hive | `Jawa_GeonosianFoundryHive` | Spacer | **subterranean** — *\"ancient factories under the rock\"*; fabrication halls, arena; fire answer is **burrow**: *\"surface entrances only\"* |",
+      "| Deepwater Compact | `Jawa_DeepwaterCompact` | Industrial | **layered walls, sandbags, turrets, EMP traps**; purification and cistern halls. *\"Inside our walls no one raises a hand.\"* |",
+      "| Wildsteam Clan | `Jawa_WildsteamClan` | Industrial | ⭐ **open, tree-integrated, unwalled**; communal halls, animal shelters; *\"minimal turrets due to ideology; defenders fight directly\"* |",
+      "| Blackstar Company | `Pirate` *(patch)* | Industrial | *\"small high-security compounds\"*; food and water **bought in** |",
+      "| Free Droid Enclaves | `Jawa_FreeDroidEnclaves` | Spacer | charging hall, fabrication, battery bunker; ⭐ **no food stores and no beds** |",
+      "| Ascendant Helix | `Jawa_AscendantHelix` | Spacer | *\"sterile labs and secure vaults; no large food or textile economy\"*; cryptosleep, gene banks |"
      ]
     }
    }

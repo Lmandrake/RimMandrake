@@ -80,7 +80,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 |---|---|
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | SAID | `infrastructure/state/said/said.jsonl` |
-| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
+| CAMPAIGN | `old-designs:design/Jawa/reconciled_lore/01_campaign.md` |
 | PRINCIPLES | `GUIDING_PRINCIPLES.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | RULINGS | `design/RimMandrake/standing_rulings.md` |

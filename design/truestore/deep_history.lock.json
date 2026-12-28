@@ -44,6 +44,12 @@
     "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
     "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md"
    ]
+  },
+  {
+   "at": "2026-12-28T23:49:02Z",
+   "changed": [
+    "design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md"
+   ]
   }
  ],
  "statements": [
@@ -51,7 +57,7 @@
    "statement": "The ancients called themselves Rakata. Everyone alive calls them the Forsaken or the Forgotten. Only a Rakata, a scholar or a sleeper says \"Rakata\"; a Jawa, a Hutt or an Imperial clerk says \"the Forsaken\". All written text of the game follows this. [HIST:5-8]",
    "sources": {
     "HIST:5-8": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**`Rakata` is the ENDONYM; `the Forsaken` / `the Forgotten` is the EXONYM.**",
       "Nobody alive says \"Rakata\" except a Rakata, a scholar, or a sleeper — a Jawa, a",
@@ -65,7 +71,7 @@
    "statement": "\"They were terraformers and mega builders.\" The ship is their technology. [HIST:13-15] [OWNER:13403]",
    "sources": {
     "HIST:13-15": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**\"They were terraformers and mega builders\"** (his words, 2026-08-20). An agent",
       "wrote the rest, PROPOSED: the metal from the asteroids, the vaults, the works of",
@@ -117,7 +123,7 @@
    "statement": "\"Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt\" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:334]",
    "sources": {
     "HIST:13-15": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**\"They were terraformers and mega builders\"** (his words, 2026-08-20). An agent",
       "wrote the rest, PROPOSED: the metal from the asteroids, the vaults, the works of",
@@ -136,7 +142,7 @@
    "statement": "They were also tyrants: \"destructive, self-destroying, dark force wielding megastructure-building tyrants bent on conquest and domination. Until they met something so awful that it, in turn, ate them alive.\" Victims and tyrants; neither cancels the other. [HIST:15-18]",
    "sources": {
     "HIST:15-18": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "the Geonosians. The Utinni is their technology (his words). **And they were tyrants**: *\"destructive,",
       "self-destroying, dark force wielding megastructure-building tyrants bent on",
@@ -161,7 +167,7 @@
    "statement": "The tyranny is something the player finds out. Before that, no biography, label or tooltip shows it. [HIST:23-24]",
    "sources": {
     "HIST:23-24": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "vessel is tyrant technology. ⚠️ **Register guard: tyranny is revealed content —",
       "never ambient in a pre-reveal bio, label or tooltip.**"
@@ -173,7 +179,7 @@
    "statement": "Archotech is Rakatan technology. [FACTIONS:84-85]",
    "sources": {
     "FACTIONS:84-85": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "Rakatan — archotech IS Rakatan tech, canon `archotech_is_rakatan` — which is",
       "also what their Archotech charge turret is)"
@@ -353,7 +359,7 @@
    "statement": "What destroyed the Rakata has no name and cannot be known in the world: its technology rots and leaves little to study. A rumour, never confirmed anywhere in the game, says Sith. [HIST:28-31]",
    "sources": {
     "HIST:28-31": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Unnamed, unknowable **in-world**: *\"their technology literally rots and leaves",
       "little trace to study.\"* The rumour — never more than a rumour, never confirmed",
@@ -367,7 +373,7 @@
    "statement": "Because the enemy's works rotted, the ancient salvage that can be found is Rakatan. [HIST:31-32]",
    "sources": {
     "HIST:31-32": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "to the Sithspawn tradition. The rot explains everything at once: why the author",
       "is unknown, why **the ancient technological remains available as salvage are Rakatan**, why the Ascendant"
@@ -379,7 +385,7 @@
    "statement": "The Assailant never becomes sympathetic. The point is that something could do this to the Rakata. [HIST:35-36]",
    "sources": {
     "HIST:35-36": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "*victims'* machines. The Assailant must **never become sympathetic** — the",
       "point is that something could do this TO the Rakata [owner 2026-08-29]."
@@ -391,7 +397,7 @@
    "statement": "Its weapon was flesh that copies itself, and the weapon still runs: broken out of breached vaults, and gone wild in the strange biomes at the terminator and beyond. The genetics of those biomes are what is left of the weapon. [HIST:39-42]",
    "sources": {
     "HIST:39-42": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The **self-replicating flesh** was the Assailant's weapon. It is still running:",
       "contained in breached vaults, escaped and naturalised in the poison forest, the",
@@ -493,7 +499,7 @@
    "statement": "The Rot grew out of the weapon. A player can work that out from what is found; no text of the game says it. [HIST:42-43]",
    "sources": {
     "HIST:42-43": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "genetics are bioweapon residue). The Rot grew out of the ancient weapon. Players",
       "can infer that connection from what they find. Player-facing text never states it. The night-side creatures are the war's"
@@ -505,7 +511,7 @@
    "statement": "The creatures of the night side are the war's escapees, adapted to cold: things that the weapon made, or made from, that walked into the dark where nothing hunts them. [HIST:43-45]",
    "sources": {
     "HIST:43-45": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "can infer that connection from what they find. Player-facing text never states it. The night-side creatures are the war's",
       "cold-adapted escapees — things the weapon made, or made from, that walked into",
@@ -518,7 +524,7 @@
    "statement": "The Abyss is not part of this. Its life is a chemistry that was always there. [HIST:46-48]",
    "sources": {
     "HIST:46-48": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "this content is load-bearing canon, not garnish]. Do not weld this to the",
       "Abyss — the crags read as chemistry that was always here; two alien",
@@ -531,7 +537,7 @@
    "statement": "On the night side the weapon's forms are its \"spore forms\": hardened for siege, building and vehicle attack, not the fleshy infectious forms of the warm sides. They emerge after thawing or on a trigger. [REMNANTS:29-31]",
    "sources": {
     "REMNANTS:29-31": {
-     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
      "text": [
       "  who no longer exists). 🔴 Owner, 2026-09-06: these are the weapon's **\"spore forms\" —",
       "  hardened for siege, building and vehicle attack**, not the fleshy infectious forms of",
@@ -544,7 +550,7 @@
    "statement": "There it is \"A semi-live version of the weapon slowly operating on the frozen darkside, showing its complex, alien, weaponized behavior far from the dayside\". [REMNANTS:32-34]",
    "sources": {
     "REMNANTS:32-34": {
-     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
      "text": [
       "  proximity from stored energy — the ice's own butane chemistry). *Mining is warming.* *\"A semi-live version of the",
       "  weapon slowly operating on the frozen darkside, showing its complex, alien, weaponized",
@@ -557,7 +563,7 @@
    "statement": "Every interaction with the Assailants taught them to adapt and evolve, and to become more efficient at destroying those who studied them. [REMNANTS:39-41]",
    "sources": {
     "REMNANTS:39-41": {
-     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
      "text": [
       "🔑 **Mutual learning, mutual destruction** (owner, 2026-09-06, `the_propane_lakes.md` §3):",
       "every interaction with the Assailants taught them to adapt and evolve to become more",
@@ -570,14 +576,14 @@
    "statement": "The Horrors are a raiding faction and not a settlement faction: no bases and no settlements on the world. A crew that lands on the night side meets them. Their lairs belong in night-side dungeons. [REMNANTS:55-56] [REMNANTS:60-62]",
    "sources": {
     "REMNANTS:55-56": {
-     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
      "text": [
       "2. **The Horrors become a RAIDING faction, not a settlement faction** — no bases, no",
       "   settlements on the world. Players who land on the night side *encounter* them: the"
      ]
     },
     "REMNANTS:60-62": {
-     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
      "text": [
       "3. **Horror lairs belong in nightside dungeons** — hives, dens, burrows, the sinkhole into",
       "   the cave network, the molting crysalises, the mite-nest larders: injected onto",
@@ -590,7 +596,7 @@
    "statement": "The Rust Cathedral hates the weapon in frenzy: a mechanoid cathedral and a biological weapon are natural enemies. [REMNANTS:69-70]",
    "sources": {
     "REMNANTS:69-70": {
-     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
      "text": [
       "5. **The Rust Cathedral hates it** (owner): a mechanoid cathedral and a biological weapon",
       "   in frenzy are natural enemies. ⚠️ MEASURED: the Overdrive sits **45.5° of arc** from"
@@ -628,7 +634,7 @@
    "statement": "The red slime of the Contagion is what that weapon became, a living remnant of it. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]",
    "sources": {
     "HIST:52-55": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The red slime of the Contagion is a living remnant of the weapon. It is **not acidic**. It is violently biologically",
       "active: it infests a person at the genetic level, mutates them, and converts them steadily into part of the weapon. The",
@@ -642,7 +648,7 @@
    "statement": "Bright sunlight, over a good length of time, cleanses the red slime. So it lives only in sealed containers and under the standing storm clouds of the Contagion's mountains. [HIST:66-67]",
    "sources": {
     "HIST:66-67": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Bright sunlight cleanses the slime when the exposure lasts for a significant time. So the slime exists only in sealed",
       "containers, or under the perpetual stormclouds of the Contagion's tall mountain sites. The register guard below applies:"
@@ -654,7 +660,7 @@
    "statement": "The game shows what the slime does and never says that it is a weapon. [HIST:67-68]",
    "sources": {
     "HIST:67-68": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "containers, or under the perpetual stormclouds of the Contagion's tall mountain sites. The register guard below applies:",
       "player-facing text shows what the slime does and never states that it is a weapon."
@@ -666,7 +672,7 @@
    "statement": "The Assailant beat armies, and it beat records too. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:72-75]",
    "sources": {
     "HIST:72-75": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The Assailant defeated armies, and it defeated *records* too — it was built to",
       "read, to infest datastores, replay authentication, speak in the voices of the",
@@ -680,7 +686,7 @@
    "statement": "Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:76-81]",
    "sources": {
     "HIST:76-81": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Knowledge lived in two places only — in minds, and in **art**, the one thing",
       "the weapon provably could not parse. Everything that mattered — liturgy,",
@@ -696,7 +702,7 @@
    "statement": "The world itself is therefore the archive, read back one piece at a time. [HIST:82-83]",
    "sources": {
     "HIST:82-83": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "tree** (`design/Jawa/antiquities_design.md`): the world itself is the archive,",
       "read back one piece at a time."
@@ -730,7 +736,7 @@
    "statement": "All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:85-88]",
    "sources": {
     "HIST:85-88": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "⚠️ **Register guard, extended**: everything above about the Assailant's",
       "capabilities is the *Rakata's own testimony*, fired into clay by the losing",
@@ -744,7 +750,7 @@
    "statement": "The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:92-96]",
    "sources": {
     "HIST:92-96": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**The reversal now arrives through re-reading** [owner 2026-09-04]: the urn",
       "corpus's sympathetic interpretation is the easy, naive one. As fluency",
@@ -759,7 +765,7 @@
    "statement": "The fall took nearly a generation of fighting and losing. [HIST:102]",
    "sources": {
     "HIST:102": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The fall took **nearly a generation** of fighting and losing. The casket"
      ]
@@ -770,7 +776,7 @@
    "statement": "The sleepers in the caskets are the war generation: hardened, scarred survivors, superb at research and at frightening weapons, and violently against genetic change and the technology that makes it. [HIST:102-108]",
    "sources": {
     "HIST:102-108": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The fall took **nearly a generation** of fighting and losing. The casket",
       "sleepers are the **war generation** — adult grandchildren of the last true Rakatan empire",
@@ -787,7 +793,7 @@
    "statement": "PROPOSED: the enemy took some Rakata alive and shaped their flesh. The patients in the old vaults that carry archite genes are these. [HIST:108-109]",
    "sources": {
     "HIST:108-109": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "technology that births such things** (trauma from the flesh-weapon; the VQE",
       "\"patients\" carrying archite genes are Rakata the enemy TOOK and flesh-shaped)."
@@ -799,7 +805,7 @@
    "statement": "They wake believing that the war is still on, because nobody told them it ended. [HIST:110-111]",
    "sources": {
     "HIST:110-111": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "They wake believing the war is still on, because nobody ever told them it was",
       "over. **And they were deliberately never taught the full canon** [owner"
@@ -811,7 +817,7 @@
    "statement": "They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:111-115]",
    "sources": {
     "HIST:111-115": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "over. **And they were deliberately never taught the full canon** [owner",
       "2026-09-04]: children were the most likely thing the Assailant would wear as",
@@ -826,7 +832,7 @@
    "statement": "PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:116-118]",
    "sources": {
     "HIST:116-118": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "ancients; the right ones exist only distributed, on the urns. PROPOSED (an",
       "agent's sentence): the machines and the sleepers that the Forsaken left behind",
@@ -839,7 +845,7 @@
    "statement": "The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say \"Forsaken\". [HIST:120-122]",
    "sources": {
     "HIST:120-122": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Sleepers are an APPEARANCE + encounter surface, not a faction: vanilla ancients",
       "patched to xenotype `RimMandrakeRakata`, labels using the exonym (\"Forsaken",
@@ -852,7 +858,7 @@
    "statement": "The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:239-241]",
    "sources": {
     "HIST:239-241": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "> His words: *The original Rakatan are already in Star Wars canon as a violent and conquering race",
       "> of cruelty. The war children's trauma of losing and losing and losing have crushed their pride",
@@ -865,7 +871,7 @@
    "statement": "A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:241-242] [CANON:1977-1981]",
    "sources": {
     "HIST:241-242": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "> but not their self centered callous nature. They do not respect the Jawa or any modern race, but",
       "> they are pragmatic and will try to simply leave and strike out on their own. But eventually when"
@@ -887,7 +893,7 @@
    "statement": "Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:242-244]",
    "sources": {
     "HIST:242-244": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "> they are pragmatic and will try to simply leave and strike out on their own. But eventually when",
       "> communicating them is possible, then some of their own questions come out about \"why are you",
@@ -906,7 +912,7 @@
      ]
     },
     "HIST:244-245": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "> flying around one of our ancient colonizer ships?\" But the original rakatan makers would be far",
       "> more hostile. \"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\"*"
@@ -957,7 +963,7 @@
    "statement": "The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]",
    "sources": {
     "FACTIONS:143-149": {
-     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "specimen of the Assailant's craft. **Their blood is real and their kinship is",
       "forged** [owner 2026-09-04]: a diluted thread of genuine descent persists —",
@@ -1013,7 +1019,7 @@
      ]
     },
     "THAW:27": {
-     "file": "design/Jawa/worldbuilding/vault_thaw_quest_family.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vault_thaw_quest_family.md",
      "text": [
       "| **BUILT this pass (XML, validated offline)** | six vault quests on FIXED tiles; site content through `SitePartDef` → `GenStepDef` → KCSG; the V6 thaw as a real vanilla mechanism (a dead power plant fed one `AIPersonaCore`); V6's three branches wired to named signals; the Claim-Conflict quest; the Reclamation quest with the Helix flip and both scenes, fired by `GameComponent_WokenAncients` when the woken-ancients count reaches a Mod Settings threshold (default 10, provisional; `RECLAMATION_TRIGGER_REWIRE_WOKEN_COUNT`); eight `HistoryEventDef`s as the memory substrate; a GiveQuest incident per quest for deterministic firing |"
      ]
@@ -1198,7 +1204,7 @@
    "statement": "Afterwards the woken go to the Rust Cathedral, and it refuses them: \"I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me.\" [ARCS:37-42]",
    "sources": {
     "ARCS:37-42": {
-     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "   In the battle itself (owner 2026-12-26) the two allies break: the Helix demand Archon's secrets, Archon exposes their \"theft of blood\", and the Helix threaten to turn to the Assailant weapon: their true",
       "   heart (*\"If you will not share your wisdom and power, then I will learn",
@@ -1305,7 +1311,7 @@
    "statement": "Built now, not yet as he ruled: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]",
    "sources": {
     "THAW:222-229": {
-     "file": "design/Jawa/worldbuilding/vault_thaw_quest_family.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vault_thaw_quest_family.md",
      "text": [
       "3. **Two waves** — the woken (`AncientsHostile`, points floored at 2500,",
       "   `canTimeoutOrFlee false`: a concentrated effort), then the Helix a day and",
@@ -1323,7 +1329,7 @@
    "statement": "PROPOSED (never put to him): after the event, ancients from any casket opened later also come out neutral. Nothing builds this. [THAW:231-240]",
    "sources": {
     "THAW:231-240": {
-     "file": "design/Jawa/worldbuilding/vault_thaw_quest_family.md",
+     "file": "old-designs:design/Jawa/worldbuilding/vault_thaw_quest_family.md",
      "text": [
       "**What \"permanently neutral / dominated\" cannot be in XML, and is proposed",
       "instead:** `AncientsHostile` is a permanent enemy and future casket contents",
@@ -1343,7 +1349,7 @@
    "statement": "A vault holds one of three things. Most hold a garrison of machines: the vault did its work. Some hold the enemy's flesh, out of control: the vault was breached and lost. A rare one holds frozen Rakata who still believe in their war: a scene, not a fight. [HIST:140-142]",
    "sources": {
     "HIST:140-142": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "| ① mechanoid garrisons (the bulk) | the vault did its job; everything still switched on |",
       "| ② the enemy's flesh weapons, out of control | the vault was breached and lost; what killed the defenders is still multiplying |",
@@ -1356,7 +1362,7 @@
    "statement": "The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:127-130]",
    "sources": {
     "HIST:127-130": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "`FactionDef Mechanoid`, relabelled — **a class of thing, not an army**:",
       "self-replicating Rakatan defensive systems, buried by sand, still guarding",
@@ -1400,7 +1406,7 @@
    "statement": "Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:132-134]",
    "sources": {
     "HIST:132-134": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Lore wall: Arsenal mechanoids are ancient self-replicating tech, **utterly",
       "incompatible with modern droid parts** — the boundary between mechanoids and",
@@ -1596,7 +1602,7 @@
    "statement": "How long ago the war was, nobody knows. The usual answer is ten thousand years, \"said with the usual shrug\". [LEGENDS:112-113]",
    "sources": {
     "LEGENDS:112-113": {
-     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
      "text": [
       "> When was it? The usual answer is ten thousand years, said with the usual",
       "> shrug. Little enough is known. The only sure thing is that nobody won — or"
@@ -1610,7 +1616,7 @@
     "MECH:15-17": {
      "file": "design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md",
      "text": [
-      "The ANCIENT column below is **RimWorld's own ubiquitous \"ancient danger\"** — the sealed",
+      "The ANCIENT column below began as **RimWorld's own ubiquitous \"ancient danger\"** — the sealed",
       "sub-structures the engine scatters across most biome maps, holding **sleeping ancients +",
       "guardians (mechanoids OR Assailant flesh creatures)**. **We are reskinning that standard"
      ]
@@ -1648,7 +1654,7 @@
    "statement": "Whatever the ancients made is named once, in one register. A claim that \"the ancients made it\" which is not in the register is either new and must be added with its ruling, or is wrong. [LEGACY:3-8] [LEGACY:20-23]",
    "sources": {
     "LEGACY:3-8": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "_Commissioned at the 2026-09-07 freeze review (`RAKATAN_LEGACY_INDEX_1`): the",
       "register of everything on Ash'karr that is canonically a Rakatan artifact or",
@@ -1659,7 +1665,7 @@
      ]
     },
     "LEGACY:20-23": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "**The rule this file enforces:** an engineered-legacy claim is made in exactly",
       "one sheet's §GM (or ruled item), and INDEXED here. Anything claiming Rakatan",
@@ -1673,7 +1679,7 @@
    "statement": "Quickgrass: an engineered forage crop gone feral, on which the fire of the Pyrelands is built (`biome_pyrelands.md`). [LEGACY:12]",
    "sources": {
     "LEGACY:12": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "| 1 | **Quickgrass** | Engineered forage crop gone feral: roots driven deep, sprint-regrowth after burn — the Pyrelands' fire ecology is built on it. | ✅ RULED | `biomes/the_pyrelands.md` §flora; FireEcology mod |"
      ]
@@ -1684,7 +1690,7 @@
    "statement": "Scaria: a madness that they wrote into the wildlife. Half the animals of the Scarlands carry it, and the Cathedral's strays die mad with it. [LEGACY:13]",
    "sources": {
     "LEGACY:13": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "| 2 | **Scaria** | Their invention — a madness written into the wildlife (endemic at 50% in the Scarlands; the Cathedral's strays die mad with it). | ✅ RULED | `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §GM; `biomes/the_rust_cathedral.md` |"
      ]
@@ -1695,7 +1701,7 @@
    "statement": "Orichalc, which older texts call smart metal: the substance of the Rust Cathedral, of their war machines and, in a similar metal, of the Utinni. It acts and heals only inside the field of special emitters (`the_ship.md`, \"Its metal and the emitters\"). [LEGACY:14] [WORDS:86]",
    "sources": {
     "LEGACY:14": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "| 3 | **Orichalc** (\"smart metal\", \"smartsteel\" in older texts) | The Cathedral's substance, and the metal of their war machines; the Utinni is of similar metal. It assembled and healed itself only inside the field of special emitters; with no emitter it is only metal (owner, 2026-12-25). With it: the magnetic dynamos. | ✅ RULED (nature, name, emitters); the emitters are not designed | `design/truestore/the_ship.md` §Its metal and the emitters; `biomes/the_rust_cathedral.md` §the metal; `RUST_CATHEDRAL_MECHANICS_1` |"
      ]
@@ -1712,7 +1718,7 @@
    "statement": "The dark tower of the Scald, which is the Spire and the Forge's Tall Tower: their high command on the ground, with the engineered shape of the Scald itself (`the_story.md`). [LEGACY:15]",
    "sources": {
     "LEGACY:15": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "| 4 | **The Scald's makers** | The dark tower — the Rakatan ground-based high command, and the Scald's engineered geometry with it. The tower IS the Spire: one building, in the mountains, visible from the Scald's lake (owner 2026-10-10, story sitting card 6: *\"They are the same building. It's in the mountains, visible from the huge sea/lake of the Scald\"*). It is also the Forge's Tall Tower (owner 2026-12-24: *\"The tower in the forge is the same as the spire. Same thing.\"*). | ✅ RULED (tower); dungeon built, not yet placed | `biomes/the_scald.md` §the tower; `ashfall_research_base.md` §7 |"
      ]
@@ -1723,7 +1729,7 @@
    "statement": "Terramanufacture: the planet was to be one factory, with the dynamo at the point under the sun, the Cathedral as what is left of it, and the unplanned war lab at the point farthest from the sun. [LEGACY:17]",
    "sources": {
     "LEGACY:17": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "| 6 | **Terramanufacture** | The planet-scale project: the dynamo at the substellar pole, the Cathedral as remnant, the unplanned war lab at the antistellar point. | ✅ RULED (arc); propagation owed | `TERRAMANUFACTURE_CANON_1`; `biomes/the_rust_cathedral.md` |"
      ]
@@ -1734,7 +1740,7 @@
    "statement": "The spiders of the Webwork are not their work: they are the wyyyschokk of Kashyyyk, somehow on Ash'karr. [LEGACY:16]",
    "sources": {
     "LEGACY:16": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "| 5 | **The Webwork question** | Are the Shokk engineered? RULED: **no — they are the wyyyschokk of Kashyyyk** (owner, 2026-09-08), canon Star Wars fauna (web-casting giant spiders; *Han Solo and the Lost Legacy*, re-canonized in *Jedi: Fallen Order*), somehow on Ash'karr. NOT a Rakatan product — this row stays as the ruled negative so the claim is never re-litigated. | ✅ RULED (negative) | `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) §Shokkweave; `SHOKKWEAVE_SOLE_SOURCE_1` |"
      ]
@@ -1745,7 +1751,7 @@
    "statement": "The Brine Elders of the Grey Sea are the one witness of the making. \"The Reshapers\" is the Elders' own name for the Rakata, and no new people. [LEGACY:18]",
    "sources": {
     "LEGACY:18": {
-     "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
+     "file": "old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
       "| 7 | **The Grey Elders' memory of the Reshapers** | Not a thing they left — the one witness that watched them leave it: the Brine Elders (older than every faction) remember the Reshapers' arrival, \"the Reshapers\" being the Elders' own exonym for the Rakata (RULED 2026-09-26 — a description, not a new faction). The planet's only eyewitness to the terramanufacture; Elder text reports what changed in the water, never who or why. | ✅ RULED | `biomes/the_grey_deep.md` §4e; `GREYSEA_FLOOR_PASS_1` rulings 2026-09-26/27; `ANCIENTS_AS_RAKATA_SPEC.md` |"
      ]

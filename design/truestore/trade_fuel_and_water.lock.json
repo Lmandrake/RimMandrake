@@ -6,7 +6,7 @@
    "statement": "The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:100-104]",
    "sources": {
     "CAMPAIGN:100-104": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "**Many paths to fuel, or the ship starves** [owner 2026-08-15]: helixien gas",
       "(junker and wreck sites in the Poison Forest and the Rot [owner 2026-09-12]: \"They are junker",
@@ -46,7 +46,7 @@
    "statement": "Helixien gas (green gas; Sumpgas in the campaign) is found and finite only: no plant to extract it can be built. [WORLD:121-123]",
    "sources": {
     "WORLD:121-123": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "whose threat bounds the dwell. So helixien gas is found and finite only — the",
       "mod's infinite starting pocket is removed and its extraction plant is never",
@@ -401,7 +401,7 @@
    "statement": "In the fiction water is the master resource. Thirst is real, and the ship carries stored water and makes none. [WORLD:100-102]",
    "sources": {
     "WORLD:100-102": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "Layer discipline: in fiction water is the master resource; in the v1 engine it",
       "is DBH-Lite Thirst-only (real need, no plumbing, no free-water generator; the",
@@ -469,7 +469,7 @@
    "statement": "Purifying water is costly technology for the player. The Deepwater Compact's monopoly and the Jawa's salvage stills already exist. [WORLD:94-96]",
    "sources": {
     "WORLD:94-96": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "3. **Most desert water is saline or contaminated**; purification is expensive",
       "   v2 tech *for the player* — the Deepwater monopoly and Jawa salvage stills",

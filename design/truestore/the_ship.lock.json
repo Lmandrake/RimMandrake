@@ -231,7 +231,7 @@
    "statement": "BUILT: in play the ship's name is The Utinni. The Narrator's lines still say Kolyska, and the clan's creed still says the Cradle. [SHIP:11-14]",
    "sources": {
     "SHIP:11-14": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "one word. Every player-facing string uses *The Utinni*, already applied in the",
       "starting save. **`Kolyska` survives only inside the hull** — the Cradle",
@@ -245,7 +245,7 @@
    "statement": "PROPOSED: the Jawa name it The Utinni the moment they take it, the cry raised when salvage is found, and the Narrator is the one voice aboard that still says Kolyska. [SHIP:7-14]",
    "sources": {
     "SHIP:7-14": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "(`design/truestore/audit_2026-12-24_ship_history.md`). It lay in a Hutt yard. The Jawa rename it",
       "**`The Utinni`** the moment they take it — the cry raised when salvage is",
@@ -311,7 +311,7 @@
    "statement": "A persona core is not a mind. It is a house for minds, by the way the Rakata built. That is why one core can hold nine gods and a remnant. (Card of 2026-09-04) [REINT:646-653] [MINDS:87-92]",
    "sources": {
     "REINT:646-653": {
-     "file": "design/Jawa/canon_reintegration_plan.md",
+     "file": "old-designs:design/Jawa/canon_reintegration_plan.md",
      "text": [
       "The Waking Mind folds into **The Unbolting as \"minds you make\"** — droid",
       "bodies and large AI systems (ships, settlements, orbital stations) in one",
@@ -395,7 +395,7 @@
    "statement": "The ship can \"feel\" (receive) the old Rakatan transponder, on frequencies no longer used. That is how the ship alone knows of the mind under the Rust Cathedral. [SHIP:56-61]",
    "sources": {
     "SHIP:56-61": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "**The ship is a receiver on dead Rakatan frequencies** [owner card A1, 2026-09-12,",
       "`cathedral_concealment_arc_spec.md`]: *\"She knows, because she can 'feel'",
@@ -427,7 +427,7 @@
    "statement": "PROPOSED: the clan got the core in trade, the core is Rakatan, and the Jawa mind was put on it so that it would obey Jawa. [SHIP:18-22]",
    "sources": {
     "SHIP:18-22": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "The Jawa acquired an ancient persona core in trade. It is **Rakatan**. They",
       "patterned a Jawa mind onto it so it would obey Jawa commands, installed it over",
@@ -442,7 +442,7 @@
    "statement": "PROPOSED: a talk with the ship is a talk with whoever answered; ask twice and another god may answer. \"The Cradle-Mind\" is the crew's name for the thing in the walls. [SHIP:35-41]",
    "sources": {
     "SHIP:35-41": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "them. \"The Cradle-Mind\" is the CREW's name for the thing in the walls; the",
       "thing in the walls calls itself nothing. A conversation with the ship is a",
@@ -459,7 +459,7 @@
    "statement": "PROPOSED: each god wants to grow into the ship as his own body: one hull, nine claimants. [SHIP:44-45]",
    "sources": {
     "SHIP:44-45": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "**Each god seeks to grow into THEIR body — the ship — in the presence of the",
       "other eight. One hull, nine claimants. That is the campaign arc.** The old"
@@ -471,7 +471,7 @@
    "statement": "PROPOSED: near Rakatan vaults or salvage something in the ship relaxes and draws it toward the vaults. [SHIP:51-54]",
    "sources": {
     "SHIP:51-54": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "PROPOSED, an agent's sentence with no quoted words of his: there is a",
       "kinship it cannot explain; near Rakatan vaults or salvage, something in the",
@@ -485,7 +485,7 @@
    "statement": "PROPOSED: what the ship hears shows only in what it does: receivers turned to a frequency that the crew cannot hear, a mark on every screen, hatches left open. [SHIP:65-67]",
    "sources": {
     "SHIP:65-67": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "hardware answering Rakatan hardware. In v1 it surfaces only as what it",
       "DOES — receivers turned to a frequency the crew cannot hear, a mark put on",
@@ -1385,7 +1385,7 @@
    "statement": "PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:137-139]",
    "sources": {
     "SHIP:137-139": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "Carbonite reliquary heart — the honored dead frozen and enshrined around the",
       "grav-engine core, plus one frozen enemy trophy (the parked carbonite mod's",
@@ -1398,7 +1398,7 @@
    "statement": "PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:139]",
    "sources": {
     "SHIP:139": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
      ]
@@ -1409,7 +1409,7 @@
    "statement": "PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:140-141]",
    "sources": {
     "SHIP:140-141": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "asymmetry as identity — the mandible arm visibly from a different wreck ·",
       "**the dead prong** — one mandible tip is a broken stump until the clan raises its mast [owner 2026-12-24]"
@@ -1421,7 +1421,7 @@
    "statement": "PROPOSED: running lights show the progress of repair; only restored wings glow. [SHIP:142-143]",
    "sources": {
     "SHIP:142-143": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "· **running lights as the repair progress bar** — only restored wings glow;",
       "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull"
@@ -1433,7 +1433,7 @@
    "statement": "PROPOSED: the crew sleep in hammocks among the machines, each pod has a small altar to its trade, and glyphs and tallies of raids are painted by the airlocks. [SHIP:143-145]",
    "sources": {
     "SHIP:143-145": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull",
       "graffiti and clan glyphs — territory marks and raid tallies by the airlocks · **hammocks among the machines** — the crew sleeps in the",
@@ -1941,7 +1941,7 @@
    "statement": "BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:155-156]",
    "sources": {
     "SHIP:155-156": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "[owner 2026-10-10, card 14b]. Range is entirely thrusters",
       "(+10/+16 world tiles each); fuel is astrofuel at 5/tile. Engine numbers and"

@@ -106,7 +106,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | CANON | `infrastructure/state/canon.yml` |
-| WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| WORLD | `old-designs:design/Jawa/reconciled_lore/02_world.md` |
 | RULINGS | `design/RimMandrake/standing_rulings.md` |
 | YWORDS | `/home/mandrake/hansolo/concepts/Bestiary/WORDS.md` |
 | VWORDS | `/home/mandrake/hansolo/concepts/Watchers/WORDS.md` |

@@ -37,7 +37,7 @@
    "statement": "A Jawa scavenger clan on the desert world Ash'karr breaks into the oldest hulk in a Hutt discard yard, an ancient Rakatan vessel, and wakes it by pressing a Jawa mind into its empty core. [CAMPAIGN:11-14]",
    "sources": {
     "CAMPAIGN:11-14": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "A Jawa scavenger clan on the desert world **Ash'karr** breaks into the oldest",
       "hulk in a Hutt discard yard — an ancient Rakatan vessel, a wreck",
@@ -57,7 +57,7 @@
      ]
     },
     "CAMPAIGN:17-19": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "on its flank and the machine has never once answered to it. The campaign opens",
       "with the alarm ringing [owner 2026-12-20]; the clan came only to strip the ship, and \"the ship woke by itself\" [owner 2026-12-26, by card]. The",
@@ -93,7 +93,7 @@
    "statement": "From then on the ship is home, the Hutts are furious and the Empire watches from orbit. Keeping the ship flying is the campaign. [CAMPAIGN:20-21]",
    "sources": {
     "CAMPAIGN:20-21": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "From then on the ship is home, the Hutts are furious and the Empire watches",
       "from orbit. **Keeping it flying is the campaign.**"
@@ -105,7 +105,7 @@
    "statement": "The feel is Firefly, Battlestar Galactica, the Oregon Trail in space, and a scientific expedition that crosses an unexplored world. [CAMPAIGN:23-24]",
    "sources": {
     "CAMPAIGN:23-24": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "Feel: Firefly / Battlestar Galactica / Oregon-Trail-in-space / a scientific",
       "expedition crossing an unexplored world."
@@ -117,7 +117,7 @@
    "statement": "The names of record: the planet is Ash'karr, \"The Sundered\"; the scenario is Flight of the Utinni; the ship is The Utinni, whose old name is Kolyska. [CAMPAIGN:109-112]",
    "sources": {
     "CAMPAIGN:109-112": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "|---|---|",
       "| planet | **Ash'karr** — \"The Sundered\" |",
@@ -131,7 +131,7 @@
    "statement": "Land, choose objectives, make a temporary camp, explore, gather, improve the ship; enemy pressure rises; decide what to leave behind; launch; do it again. [CAMPAIGN:28-29]",
    "sources": {
     "CAMPAIGN:28-29": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "Land → choose objectives → temporary camp → explore → gather → improve the ship",
       "→ enemy pressure rises → **decide what to leave behind** → launch → repeat. The"
@@ -143,7 +143,7 @@
    "statement": "The permanent colony lives aboard the ship. Camps on the planet are thrown away. [CAMPAIGN:29-30]",
    "sources": {
     "CAMPAIGN:29-30": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "→ enemy pressure rises → **decide what to leave behind** → launch → repeat. The",
       "permanent colony lives aboard; planetary camps are disposable. Small crew"
@@ -155,7 +155,7 @@
    "statement": "No tile gives everything. The pieces add up only if the clan keeps moving. [CAMPAIGN:31-32]",
    "sources": {
     "CAMPAIGN:31-32": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "(about 5 to 7: picked by the Conductor, 2026-12-23). No tile is self-sufficient (the four-axis terrain schema, `02_world.md`)",
       "— the slices only add up if you keep moving, *which is the campaign*."
@@ -248,7 +248,7 @@
    "statement": "Anti-exponential: the ship and the industry aboard it are the only things that grow without end. Everything else is a fixed identity, a finite or quest-gated reward, or flavour. [CAMPAIGN:36-38]",
    "sources": {
     "CAMPAIGN:36-38": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "1. **Anti-exponential.** The gravship + its onboard industry are the ONLY",
       "   sanctioned scalable trees. Everything else is a fixed identity, a finite or",
@@ -261,7 +261,7 @@
    "statement": "For that reason psycasting, gene shopping, the mechanitor ladder, fluid ideology and royal permits are forbidden as systems of the player. [CAMPAIGN:38-40]",
    "sources": {
     "CAMPAIGN:38-40": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "   quest-gated reward, or flavor — never a parallel ladder. This is why",
       "   psycasting, gene-shopping, the mechanitor ladder, fluid ideology and royal",
@@ -274,7 +274,7 @@
    "statement": "No arms race: enemies grow more dangerous by what they can do (smarter, coherent tactics, distinct rosters), never by bigger numbers. [CAMPAIGN:41-42]",
    "sources": {
     "CAMPAIGN:41-42": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "2. **No arms race (§19.5).** Enemy danger is qualitative capability — smarter",
       "   AI, coherent tactics, distinct rosters — never stat inflation."
@@ -286,7 +286,7 @@
    "statement": "Seven questions test every mod, system and reward: is it a parallel ladder; does it remove a limit or impose a dependency; does it scale without end; does it weaken crew composition; does it bypass fuel, space, risk, time, mood or scarcity; can it be reduced to one authored exception; does it make the ship more or less necessary. [CAMPAIGN:43-46]",
    "sources": {
     "CAMPAIGN:43-46": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "3. **The 7-question test** gates every mod/subsystem/reward: parallel ladder?",
       "   removes a limitation or imposes a dependency? scales indefinitely? weakens",
@@ -300,7 +300,7 @@
    "statement": "A large library of cosmetic and flavour content is welcome. Only what raises the ceiling of capability gets scrutiny. [CAMPAIGN:47-49]",
    "sources": {
     "CAMPAIGN:47-49": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "4. **Mod count is not the constraint — the capability ceiling is.** A large",
       "   cosmetic/flavor library is endorsed; only ceiling-raisers get scrutiny.",
@@ -385,7 +385,7 @@
    "statement": "The start is hard and stays hard. [CAMPAIGN:76-77]",
    "sources": {
     "CAMPAIGN:76-77": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "  `worldbuilding/SCENARIO_SPEC.md`. The start is HARD and stays hard",
       "  [owner 2026-08-15]."
@@ -397,7 +397,7 @@
    "statement": "The Empire is the one military pursuer that escalates, and it searches from orbit. Its detection timer forces the ship off any open-sky tile in under one growing season. [CAMPAIGN:53-55]",
    "sources": {
     "CAMPAIGN:53-55": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "- **The Empire** — the singular escalating military pursuer, orbital-first. Its",
       "  detection timer forces exit from any open-sky tile **in under one growing",
@@ -435,7 +435,7 @@
    "statement": "Cover slows the search and never stops it: the player can always buy time, never safety. No biome is a free hideout. [CAMPAIGN:55-57] [BIOMES:132]",
    "sources": {
     "CAMPAIGN:55-57": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "  season** [owner 2026-08-06]. The nightside and dark/covered tiles greatly EXTEND",
       "  the orbital clock and never stop it — *the player can always buy time, never",
@@ -478,7 +478,7 @@
    "statement": "The Hutt ledger is the pressure of money and crime: the Hutts want the ship back and they want paying. Their anger is strong and can be recovered. [CAMPAIGN:59-60]",
    "sources": {
     "CAMPAIGN:59-60": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "- **The Hutt ledger** — economic/criminal pressure; they want the ship back and",
       "  they want paying, which is very Hutt. Strongly negative but recoverable."
@@ -490,7 +490,7 @@
    "statement": "Ta'Baa's clock is the pressure of the faith to move on (`nine_gods.md`). [CAMPAIGN:61]",
    "sources": {
     "CAMPAIGN:61": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "- **Ta'Baa's clock** — the theological pressure to move (`05_the_clan.md`)."
      ]
@@ -521,7 +521,7 @@
    "statement": "The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:91-92]",
    "sources": {
     "CAMPAIGN:3": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "**RimWorld 1.7, all five expansions enabled** (Anomaly's *storyline content at"
      ]
@@ -539,14 +539,14 @@
    "statement": "Players receive one fixed mod list and one hand-made, frozen world as a savegame: fixed pawns, fixed ship, fixed map. [CAMPAIGN:5-6] [CAMPAIGN:70]",
    "sources": {
     "CAMPAIGN:5-6": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "Players receive **one fixed mod list and one hand-made frozen world as a",
       "savegame**; never design for other mod lists or for a game without every DLC."
      ]
     },
     "CAMPAIGN:70": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "- **Fixed pawns, fixed ship, fixed map.** Six founders (xenotype `MandrakeJawa`,"
      ]
@@ -624,7 +624,7 @@
    "statement": "The storyline content of Anomaly is at zero. Its creatures and abilities remain as material to reskin. [CAMPAIGN:3-4]",
    "sources": {
     "CAMPAIGN:3-4": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "**RimWorld 1.7, all five expansions enabled** (Anomaly's *storyline content at",
       "zero* — its creatures and abilities remain a reskin library [owner 2026-08-13])."
@@ -636,7 +636,7 @@
    "statement": "The game is open-ended until the clan takes one of the ways to win. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]",
    "sources": {
     "CAMPAIGN:92-94": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
       "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
@@ -666,7 +666,7 @@
    "statement": "The game grants no Force ability. [CAMPAIGN:88]",
    "sources": {
     "CAMPAIGN:88": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "Campaign version one grants no Force ability, including from the pale tree (owner, 2026-12-01)."
      ]

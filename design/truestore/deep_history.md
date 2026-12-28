@@ -149,18 +149,18 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| HIST | `design/Jawa/reconciled_lore/03_deep_history.md` |
-| ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
-| THAW | `design/Jawa/worldbuilding/vault_thaw_quest_family.md` |
+| HIST | `old-designs:design/Jawa/reconciled_lore/03_deep_history.md` |
+| ARCS | `old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
+| THAW | `old-designs:design/Jawa/worldbuilding/vault_thaw_quest_family.md` |
 | CANON | `infrastructure/state/canon.yml` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
-| FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |
+| FACTIONS | `old-designs:design/Jawa/reconciled_lore/04_factions.md` |
 | MECH | `design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md` |
 | ORIGIN | `old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |
-| LEGACY | `design/Jawa/worldbuilding/rakatan_legacy_index.md` |
-| LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |
-| REMNANTS | `design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md` |
+| LEGACY | `old-designs:design/Jawa/worldbuilding/rakatan_legacy_index.md` |
+| LEGENDS | `old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md` |
+| REMNANTS | `old-designs:design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md` |
 | DUNGEONS | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |
 | LOOK | `design/RimStarWars/canon_references/rakata/technology/README.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |

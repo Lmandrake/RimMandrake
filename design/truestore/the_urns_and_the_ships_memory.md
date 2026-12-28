@@ -94,11 +94,11 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 
 | key | file |
 |---|---|
-| HIST | `design/Jawa/reconciled_lore/03_deep_history.md` |
-| SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
+| HIST | `old-designs:design/Jawa/reconciled_lore/03_deep_history.md` |
+| SHIP | `old-designs:design/Jawa/reconciled_lore/06_the_ship.md` |
 | DESIGN | `design/Jawa/antiquities_design.md` |
 | CANON | `infrastructure/state/canon.yml` |
-| CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
+| CARDS | `old-designs:design/Jawa/story_sitting_cards_2026-10-10.md` |
 | KNOWING | `design/Jawa/narrator_corpus/the_knowing.md` |
 | ANSWERS | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
 | EMIT | `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md` |

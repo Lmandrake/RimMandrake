@@ -84,7 +84,7 @@
    "statement": "Why Archon wants it. The originals frozen in the lab are fully armed and could infect the whole planet again: \"The rust cathedral wants to complete its revenge: destroy them once and for all.\" There is also the fear that the Empire could take them for a weapon (2026-10-10). [CARDS:246]",
    "sources": {
     "CARDS:246": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 1 (lab prize), typed:** *\"The assailants have effectively been neutralized by time and the slow efforts of the rust cathedral over millennia already. The Rakatan lost the war, but the rust cathedral ensured the assailants also lost over time too. Except the original assailants left in the war lab. They remain fully armed and capable of reinfecting the entire planet just like before and starting it all over again. The rust cathedral wants to complete its revenge: destroy them once and for all. Only the sad shattered remains of the assailants will survive as homages to patient hatred. Then there is the fear that the empire might get ahold of it and use it against civilian populations like they did with the Death Star.\"*"
      ]
@@ -117,7 +117,7 @@
    "statement": "The trust comes first: \"Earning the Cathedral's trust allows you to enter the Spire\" (2026-10-10). [CARDS:257]",
    "sources": {
     "CARDS:257": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 7 (Spire vs Cathedral order), typed:** *\"Earning the Cathedral's trust allows you to enter the Spire to obtain the codes needed to get into the War Lab\"* ⇒ hard order: Cathedral trust → Spire entry → codes → War Lab. (The Cathedral still does not GRANT the codes; it grants entry to the Spire.)"
      ]
@@ -354,13 +354,13 @@
    "statement": "Everybody notices. The scene shows the planet reacting, region by region, and then the crater (2026-10-10). The ship feels the lake open on the old Rakatan band, the Narrator says it, and the map changes (2026-10-10). [CARDS:249] [CARDS:262]",
    "sources": {
     "CARDS:249": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 4 (crater cut-scene):** option B, the planet reacting (every region notices, then cut to the crater). Decision taken by question card."
      ]
     },
     "CARDS:262": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 9 (learning the lake opened), typed:** *\"1+2+map change\"* ⇒ all three: the Utinni feels it on the Rakatan band and the ship reacts, the narrator says it, AND a map feature appears."
      ]
@@ -371,7 +371,7 @@
    "statement": "The great creature under the Fever Wood, the sekkulaath, rises in rage in the same event (2026-10-10). [CARDS:281]",
    "sources": {
     "CARDS:281": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 19 re-asked from `design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md`** (the creature is the sekkulaath / dianoga; the whole-animal rising was the open reserve), **typed:** *\"(1) appears rageful and dangerous, harms local Wildsteam sites, makes certain world sites no longer accessible. Shows \"the whole world is now upset and more dangerous\" and this is merely the shadow of the Assailants re-arrival.\"* ⇒ the whole sekkulaath rises in the crater event; it damages Wildsteam sites and closes some world sites; it reads as the shadow of the Assailants' return. Story docs call it the sekkulaath, not \"the Tenant\" (name collision with the ship's nine tenants)."
      ]
@@ -382,7 +382,7 @@
    "statement": "A crew that blows the lake in another way than with Archon's bomb before it holds the key sees the War Lab and cannot open it. The Empire's heat rises sharply, and a small Imperial force camps outside the lab and must be beaten first (2026-10-10). [CARDS:258]",
    "sources": {
     "CARDS:258": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 8 (lake ends before the codes), typed:** *\"Blowing up the lake early (harder than you think, but possible) will reveal the War Lab even if it cannot be opened yet. Then the Empire's heat will significantly increase,and a small Imperial force will garrison outside the War Lab that must be defeated to enter and use the codes.\"*"
      ]
@@ -411,7 +411,7 @@
    "statement": "Inside, \"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail\" (2026-10-10). [CARDS:248]",
    "sources": {
     "CARDS:248": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 3 (specimens), typed:** *\"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail.\"* By his word this overrides the card's \"no new mechanism\" recommendation: a containment decision, a breakout, and a recover-or-fail beat are now owed design."
      ]
@@ -637,7 +637,7 @@
      ]
     },
     "CARDS:264": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 11 (the Cradle's strike target):** the war lab — the frozen original Assailants. Decision taken by question card. Owed: reconcile the Cradle strike with the player's own lab dive (the strike destroys what the player might enter)."
      ]
@@ -1319,7 +1319,7 @@
    "statement": "Who holds the key. 2026-10-10, by card: a machine that does not care who holds it. 2026-12-26: a military mind that must be confronted; since 2026-12-28 its name is the war mind of the Spire. The newer holds. [CARDS:263] [LAB:34] [HISWORDS:4093]",
    "sources": {
     "CARDS:263": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 10 (taking the Spire's codes):** \"Cold access\" — a machine that does not care who holds it. Decision taken by question card."
      ]
@@ -1411,7 +1411,7 @@
    "statement": "Recover or fail. 2026-10-10: after the breakout \"a chance to recover or fail\". 2026-12-26: to take the drive causes \"the release on the world\", and no bomb afterwards undoes it. A crew that leaves the drive alone can still win cleanly, with the bomb planted by hand. The newer holds. [CARDS:248] [LAB:69] [LAB:89] [LAB:91]",
    "sources": {
     "CARDS:248": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 3 (specimens), typed:** *\"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail.\"* By his word this overrides the card's \"no new mechanism\" recommendation: a containment decision, a breakout, and a recover-or-fail beat are now owed design."
      ]
@@ -1440,7 +1440,7 @@
    "statement": "Ice or fuel. 2026-10-10: the propane filled in over the lab. 2026-12-26: \"sealed under all that ice\". Both hold: the lake is fuel, and its bed is ice. [CARDS:255] [LAB:34] [CHILL:66-67]",
    "sources": {
     "CARDS:255": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 5 (where the Assailant first struck), typed:** *\"It's the same location. It landed, secretly, and unfortunately immediately sent out some scouts that infected other regions. The Rakata thought they came and contained it immediately, built the war lab over it, and eventually excavated a huge site around the impact crater in their efforts to study, control, and contain it. But before that could ever succeed or fail it became clear the original scouts were replicating all over the planet and the war was on. Eventually containment breach in the War Lab triggered emergency statis systems that froze them there, and they waited out armageddon in suspended animation. Eventually the Chill propane liquid body filled in over the War Lab and forgot their story from the world... until now.\"* ⇒ the flesh complex and the war lab are ONE impact site (the excavated crater around the lab); the Umbra placement of the flesh complex in `dungeons_arc_spec.md` §2.1 now contradicts this and is owed a correction."
      ]

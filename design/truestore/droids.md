@@ -133,8 +133,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| DROIDS | `design/Jawa/reconciled_lore/08_droids.md` |
-| WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| DROIDS | `old-designs:design/Jawa/reconciled_lore/08_droids.md` |
+| WORLD | `old-designs:design/Jawa/reconciled_lore/02_world.md` |
 | DWORDS | `/home/mandrake/hansolo/concepts/Droidworks/WORDS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T011348Z_owner_card_monolith.md` |
 | CARDB | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md` |

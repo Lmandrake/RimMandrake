@@ -96,13 +96,13 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
-| PATHS | `design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md` |
+| PATHS | `old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
 | GDEEP | `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md` |
-| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
-| ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
-| CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
+| CAMPAIGN | `old-designs:design/Jawa/reconciled_lore/01_campaign.md` |
+| ARCS | `old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
+| CARDS | `old-designs:design/Jawa/story_sitting_cards_2026-10-10.md` |
 | CONCEAL | `old-designs:design/Jawa/cathedral_concealment_arc_spec.md` |
 | GODS | `old-designs:design/Jawa/divine_satiation_engine.md` |
 | REVIEW | `old-designs:design/Jawa/salvation_engine_review.md` |

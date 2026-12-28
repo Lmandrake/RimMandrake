@@ -25,6 +25,11 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Jawa do not farm. [OWNER:11713]
 - "Jawa SCAVENGE. It's what they do, and they're good at it." (2026-10-03) A droid found in the field is taken apart there and carried back "rather than try to make it operational there" (2026-12-25). [HISWORDS:1475]
 - "the Jawa are VERY big into traps" (2026-08-30). Droids lay them over an area, and to take them back is just as easy, with "lots of opportunities for hilarity when things go wrong". They also steal enemy traps: "We can steal their traps rather than setting them off" (2026-08-31). [HISWORDS:501]
+- Every Jawa sees the traps of other peoples and is good at disarming them: "I will profit from your preparations". It is in the blood; the favour of Ishko makes such a trap likelier to come away whole, and never makes the hand faster. (his pick of 2026-08-30) [TRAPS:24] [TRAPS:37-42]
+- What a Jawa takes from an enemy he sets up again as his own: traps, sandbags, fences, unstable fuel cells, turrets. A stolen gun "is never as good as the day it was theirs" (his card of 2026-08-31). [TRAPS:62-65] [HISWORDS:542]
+- Nothing that Jawa own is ever left behind whole, so there are no Jawa ruins: they would salvage a thing long before they gave it up (2026-08-16). [WDEF:430-432]
+- The clan keeps its prisoners in a covered pit, for it digs a hole and builds no locked barracks. The cover is the mercy: under it a fed and tended captive can be held for long. Left open, the sun beats straight down into the hole, and that is cruel by design and feeds Sh'kaar. (his ruling of 2026-08-30) [PITS:103-111]
+- The floor of a covered pit may hold "Spikes, flammable oil, poison, water (can't climb out at all perhaps if deep)." (2026-08-30) [PITS:80-81]
 - Secret rooms for Jawas only, which can be reached only through a duct, are wanted if the pathfinding works with them. (2026-12-25) [HISWORDS:3884]
 - The order of work on Jawa homes is "1 then 2 then 3 then 4": the warren home, the piles of storage, scavenging in the field, their own gear. Also: "the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones." (2026-12-25) [HISWORDS:3910]
 - By nature every Jawa likes a small, cramped room with bed, food, work and goods in reach, and a big empty hall is daunting. A belief makes this stronger and spreads it to other races. (his card of 2026-12-25) [HISWORDS:3908]
@@ -62,6 +67,8 @@ A droid is stock with a soul: the clan deals in droids, and each find gets a num
 - "Jawas love graffiti. All the various kinds." [LEDGER:3336]
 - The root of graffiti, which he approved on 2026-11-14: walls become a record of the colony's people. Tags and sigils of the faith take their quality from the painter's skill in art; marks about people (mockery, tribute, memorials, insults) move mood and opinion and now and then start a confrontation; raiders leave threats and marks for later attacks. All of it reads at play zoom. [GVISION:3-6]
 - A mark in luminous pigment by a skilled painter is "luminous, shimmering, and much more beautiful... and permanent". A raider's mark is never luminous or permanent. Crossing out a raider's lure does not stop it; scrubbing it or painting over it does. [GVISION:19-24]
+- The marks of the Jawa are also a script: outsiders see a faint scrawl and never what it means. A sacred mark need not be beautiful, and those of Zizzik, Sh'kaar and Ozzik may disturb. (his cards of 2026-08-31) [MARKS:22-25] [MARKS:236-251]
+- PROPOSED (the design of 2026-08-31): each god has a mark of its own with a place, such as the eyes of Ishko beside a door and the scarred open hand of Rekko on a mended thing; signs of the script point to a cache, to water, to a trap or to the way home. [MARKS:38-48] [MARKS:126-140]
 - PROPOSED (the cast of the Trade Moot, 2026-08-20; not his words): a Jawa's age is counted in hems. The robe is given when a child first walks and is let down as he grows: five or six hems is an adult, nine is very old. Under the Trade Talk the Jawa speak by scent, the hood-talk, which outsiders cannot read. [MOOTCAST:7-8] [MOOTCAST:129]
 
 ## Keys
@@ -74,10 +81,10 @@ A droid is stock with a soul: the clan deals in droids, and each find gets a num
 | LEDGER | `infrastructure/state/ledger/events.jsonl` |
 | RULED | `old-designs:design/Jawa/worldbuilding/ideoligion/APPROVED.md` |
 | FAITH | `src/Jawa/ideoligion/The Salvation.rid` |
-| CLAN | `design/Jawa/reconciled_lore/05_the_clan.md` |
-| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
+| CLAN | `old-designs:design/Jawa/reconciled_lore/05_the_clan.md` |
+| CAMPAIGN | `old-designs:design/Jawa/reconciled_lore/01_campaign.md` |
 | GODS | `old-designs:design/Jawa/divine_satiation_engine.md` |
-| START | `design/Jawa/worldbuilding/SCENARIO_SPEC.md` |
+| START | `old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md` |
 | FACESANSWERS | `/home/mandrake/hansolo/concepts/Faces/ANSWERS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md` |
 | GVISION | `/home/mandrake/hansolo/concepts/Graffiti/VISION.md` |
@@ -87,3 +94,7 @@ A droid is stock with a soul: the clan deals in droids, and each find gets a num
 | PEOPLES | `/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md` |
 | CREW | `/home/mandrake/hansolo/concepts/Peoples/CREW.md` |
 | GATE | `src/RimUtinni/Doctrine/Source/DoctrineCore/CrewGatePatches.cs` |
+| TRAPS | `old-designs:design/Jawa/trap_renaissance_spec.md` |
+| PITS | `old-designs:design/Jawa/covered_pit_traps_spec.md` |
+| MARKS | `old-designs:design/Jawa/graffiti_spec.md` |
+| WDEF | `old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md` |

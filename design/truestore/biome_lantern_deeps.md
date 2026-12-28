@@ -107,14 +107,14 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |
-| HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| HISTORY | `old-designs:design/Jawa/reconciled_lore/03_deep_history.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T232332Z_owner_card_monolith.md` |
 | CARDB | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T030317Z_owner_card_answer_light.md` |
 | CARDC | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T201400Z_owner_card_answers.md` |
 | CARDD | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T194329Z_owner_card_answers.md` |
 | CARDE | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T230709Z_owner_card_monolith.md` |
-| LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |
+| LEGENDS | `old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md` |
 | AIR | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/About/About.xml` |
 | AIRCODE | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/LanternDeepsMod.cs` |
 | SEAL | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/RM_LeakingCold.cs` |

@@ -12,7 +12,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - It is "a complex, almost circuit-board maze of walls, structures and designs that scream of meaningful complexity and intention" (his words). [HISWORDS:23]
 - There is no cover from orbit: the sky is empty and white, and only the walls break a line of sight. There is nothing to eat that the crew did not bring. Almost nothing can be rendered into fuel, so fuel is bought from the Free Droid Enclaves. [DESIGN:95-101] [DESIGN:298-309]
 - The river that the map calls Rustwave flows out of the Scald, runs through the city as its coolant canals, and is a river again below the plate, where the Jawa will not drink it. "But it is a river" (his words of 2026-09-10). [HISWORDS:758] [SHEET:247-252]
-- High above it hangs a station on repulsorlifts with a tapering tower under it, "an old research station turned into a cargo redistribution center". The Empire has taken it over. An armed ship there can shoot at whoever leaves the planet, but it cannot enter the air, so the Utinni stays out of its reach (his words of 2026-09-02). [HISWORDS:606]
+- High above it hangs a station on repulsorlifts with a tapering tower under it, "an old research station turned into a cargo redistribution center". The Empire has taken it over. An armed ship there can shoot at whoever leaves the planet, but it cannot enter the air, so the Utinni stays out of its reach (his words of 2026-09-02). Stations of this kind are called Repulsor Spires (his card of 2026-09-02); they are not the Spire of the Forge. [HISWORDS:606] [REPULSOR:4]
 - It is an ancient, rusted, abandoned city of unfathomable and mostly looted technology, with blowing rust, endless rusty corridors, odd markings, and ancient guardians of which nobody can tell whether they are active. [WALK:29]
 - Droid-built shrines, "standing out as different", are strewn about and worship the ancient machine mind. Crashed ships and ruins of "those foolish enough to defy the place too much or too long" are where offerings can be left. Places that are dangerous to attack carry "a sense of dread and ominous importance" and more defenders; to take from a half-destroyed ruin costs less (his words of 2026-12-23). [HISWORDS:3657]
 - The city has "a strange, sacred geometry or sacred architectural vibe". Its streets "should still read as clear streets PLUS parts of a great machine both". Mesas rise with stairways and ramps, "almost like religious structures and pyramids" (his words of 2026-12-23). [HISWORDS:3657]
@@ -132,7 +132,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | SECOND | `/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md` |
 | ANSWERS2 | `/home/mandrake/hansolo/concepts/RustCathedral/ANSWERS_2.md` |
 | THIRD | `/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_3.md` |
-| HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| HISTORY | `old-designs:design/Jawa/reconciled_lore/03_deep_history.md` |
 | WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | RCNAME | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T182121Z_owner_walk_words_part3.md` |
 | RCWALK | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T183041Z_owner_walk_words_part6.md` |
@@ -144,3 +144,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CANON | `infrastructure/state/canon.yml` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| REPULSOR | `old-designs:design/Jawa/proposals/skyhook_deep_design.md` |

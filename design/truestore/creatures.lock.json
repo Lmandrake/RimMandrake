@@ -86,7 +86,7 @@
    "statement": "The night side's creatures love the cold and die if they cross to the day; the day's creatures die going the other way. [WORLD:63-65]",
    "sources": {
     "WORLD:63-65": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "**The nightside is as cold as the dayside is hot** (R-H10): nightside biomes'",
       "temperatures are forced down; nightside creatures ENJOY frigid cold and die",

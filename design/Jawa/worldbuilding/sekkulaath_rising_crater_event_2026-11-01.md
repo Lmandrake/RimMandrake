@@ -58,7 +58,7 @@ Four findings shape the rest.
 - **`tile.feature` cannot be the region test alone**, because Sporefall is off the label. The event
   therefore names its sites and does not sweep the region.
 - **The Wildsteam's map-level places are not world objects.** The herd-groves, wood-roads and mirrors
-  (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) §8) have no world tile and no persistent state, so there is nothing to
+  (`design/truestore/biome_fever_wood.md`) have no world tile and no persistent state, so there is nothing to
   damage. "Wildsteam sites" here means their two world settlements.
 
 ## 2. The event
@@ -193,10 +193,10 @@ Raid frequency does not change: that would be a new schedule, and the ruling ask
 dangerous", not more often. No new incident is added, no faction relation moves and no tile outside
 the region changes.
 
-**This is a deliberate exception to `colony_visibility_stat.md` §4.3,** which says not to patch this
-method. §4.3 governs Visibility, a replacement for the wealth term that non-raid systems were never
-designed to read. The rising is one flat multiplier, fired once and meant for all of them, so §4.3's
-"double-billing by accident" does not apply, and §4.3 now records the exception. It adds one duty:
+**This is a deliberate exception to the rule of the Visibility stat (`src/RimMandrake/Visibility`),** which is not to patch this
+method. That rule governs Visibility, a replacement for the wealth term that non-raid systems were never
+designed to read. The rising is one flat multiplier, fired once and meant for all of them, so
+"double-billing by accident" does not apply. It adds one duty:
 F12's `RaidThreatPointsNow` will bypass this method at the four raid call sites, so it must apply the
 factor itself. The factor is one public read on `GameComponent_SekkulaathRising`.
 
@@ -228,7 +228,7 @@ driving off the limbs is how it is driven off. **The rising brings no `RM_Sekkul
 Bloom carries `RM_CompTentacleEye`, whose severe branch calls `KillPermanentlyOnThisMap`; the whole
 body offers no small eye to hit, so the rising's own limbs hold no way to end it for good. An ordinary
 Bloom already up, or one that ambient emergence brings during the two days, stays under the ruled
-ladder (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28) §2b). Beating it clears the map's limbs, so the mass
+ladder (`design/truestore/biome_fever_wood.md`). Beating it clears the map's limbs, so the mass
 sinks with the second letter below. Colonists are grabbed under the
 Snare's existing rescue window, which outlives the mass, so nobody vanishes without a sign. When the
 mass sinks, the map's player gets a second letter: *"It has gone down again. It has not gone back to
@@ -344,8 +344,8 @@ The owner's KEEP on the two card-19 clauses was recorded by the Conductor on 202
 `infrastructure/state/delegated/2026-11-01/sekkulaath_rising_judge_brief.md`.
 
 Round 1 defects: the six-limb set included the Bloom, whose severe branch ended the rising for good,
-and a map already won was unhandled (§6). The threat patch contradicted `colony_visibility_stat.md`
-§4.3 unacknowledged, and §10 cited a postfix that does not exist (§5).
+and a map already won was unhandled (§6). The threat patch contradicted the rule of the
+Visibility stat unacknowledged, and §10 cited a postfix that does not exist (§5).
 
 Pre-review only, by GPT (not a valid §4 judge for this class): one round, REDO, six defects, all fixed
 in this text. They were a tank left standing on a loaded map, a closure with a permanent exemption, a

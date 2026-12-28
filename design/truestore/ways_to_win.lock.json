@@ -36,13 +36,13 @@
    "statement": "Victory has no single track. There are several endings, and each is shut by standing, a quest or a threat, never by a growth of power. [PATHS:28] [PATHS:34]",
    "sources": {
     "PATHS:28": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**3. Alternate win path(s) — NOW A BRANCHING WEB (user, 2026-08-06 expansion).** Victory is explicitly *not* single-track. The Hutt-alliance route above is the fleshed-out primary; the full set of branches (Droid alliance, Droid-manufacture raid, Hutt debt-bondage repayment, Homestead/Jedi trading-rights) plus the shipyard-strike aspirational alternate are enumerated and given anti-exponential guardrails in the dedicated **\"SHIP ORIGIN + BRANCHING ENDGAME PATHS\"** section immediately below. That section supersedes this bullet's earlier \"still thinking / only the shipyard floated\" status. **Design intent captured:** multiple viable endings, each a threat/quest/standing gate, none a power ramp."
      ]
     },
     "PATHS:34": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "Design goal: **several viable victory/escape routes**, each a standing/quest/threat gate, none a power ramp. The player commits to a path by their play (who they quest for, who they raid). Delivery leans on CQF quest-lines + Faction Territories & Vassalage + the accepted tribute/goodwill mods."
      ]
@@ -53,7 +53,7 @@
    "statement": "The player commits to a way by play: by whom the clan serves and whom it raids. [PATHS:34]",
    "sources": {
     "PATHS:34": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "Design goal: **several viable victory/escape routes**, each a standing/quest/threat gate, none a power ramp. The player commits to a path by their play (who they quest for, who they raid). Delivery leans on CQF quest-lines + Faction Territories & Vassalage + the accepted tribute/goodwill mods."
      ]
@@ -64,7 +64,7 @@
    "statement": "The clan leaves in the end. Even a clan that drives the Empire off the surface cannot stay: the win of the three paths of 2026-08-06 is always to leave. [PATHS:45]",
    "sources": {
     "PATHS:45": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "The user reorganized the six branches above into **three player-facing PATHS**, each now a *multi-stage sequence* rather than a single gate. The mechanical detail in C.1–6 (esp. the path-4 brain-gate anti-exponential reasoning) still stands; this subsection is the **canonical structure** the branches fold into. **Two new invariants apply to ALL paths:** (i) **the Empire holds only ONE outpost/station on the planet SURFACE** — so \"drive the Empire off the surface\" is a militarily achievable objective, not a fantasy; (ii) **you can never stay — even after driving the Empire off the surface, the win condition is always to LEAVE.** Escape, never settle. This is the fixed end-state of every path."
      ]
@@ -75,7 +75,7 @@
    "statement": "The game is open-ended until the clan takes a way. No arc rolls credits by itself. [CAMPAIGN:92-94]",
    "sources": {
     "CAMPAIGN:92-94": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
       "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
@@ -88,13 +88,13 @@
    "statement": "The door of every way off the planet is the sky. The ship starts unfit for space and has to be made fit, and the Empire holds the space round the planet, except for one station of the Hutts. [PATHS:22] [PATHS:24]",
    "sources": {
     "PATHS:22": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "Sharpens the 3-act arc above with the concrete *why* and the primary path to victory. The through-line: **the ship needs to be repaired until it is space-worthy, then get off-world and away from the Empire — but it is NOT even space-worthy right now, and the orbital space is Imperial-controlled except for the single Hutt/pirate station.** So escaping is two gated problems, not one."
      ]
     },
     "PATHS:24": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**1. Physical repair gate (the hulk arc).** The ship starts a non-spaceworthy derelict; the whole 7-phase repair-as-progression spine (`ship_deck_plan.md`) is now explicitly *in service of* eventually leaving orbit. Restoring the hull/factory wings is the *precondition* — a spaceworthy ship — not the finish line. The finish line is surviving what's *above* you once you can fly."
      ]
@@ -105,7 +105,7 @@
    "statement": "The word that put the authored endings off to a \"version two\" no longer binds: \"There is no \"version 2\" necessarily... Go as far as you can now.\" None of the endings is in the game now. [CAMPAIGN:92-96] [SHIPSTORYANSWERS:6]",
    "sources": {
     "CAMPAIGN:92-96": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
       "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
@@ -126,7 +126,7 @@
    "statement": "What the clan does: it takes on a debt as large as the worth of the stolen ship and pays it off. Then it earns the favour of the Hutts by quests. Then it does special jobs against the Empire. [PATHS:47-50]",
    "sources": {
     "PATHS:47-50": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**PATH 1 — The Hutt ledger (three sequenced stages; folds in C.1 + C.2).** Not \"favor OR debt\" as alternatives — it's a *sequence*:",
       "1. **Debt-bondage first** — take on the massive debt equal to the assessed value of the stolen ship and **pay it off** (silver/goods sink; Debt Collector / Tribute Demand / Raid Protection Fee reskinned to a Hutt ledger). This clears the *theft grievance* and buys you back to workable standing.",
@@ -140,13 +140,13 @@
    "statement": "What it costs: the debt in silver and goods, and the wrath of the Empire. The jobs make the clan so hunted that the Empire looks at the clan and away from the Hutts, and that is what the Hutts pay for with the passage. [PATHS:48] [PATHS:50]",
    "sources": {
     "PATHS:48": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "1. **Debt-bondage first** — take on the massive debt equal to the assessed value of the stolen ship and **pay it off** (silver/goods sink; Debt Collector / Tribute Demand / Raid Protection Fee reskinned to a Hutt ledger). This clears the *theft grievance* and buys you back to workable standing."
      ]
     },
     "PATHS:50": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "3. **Then special \"hits\" to earn the right to leave** — high-stakes jobs *against the Empire*. ⭐ **The clever twist (user):** doing these hits makes *you* \"legitimately, legally hot\" — you've now committed enough real crimes against the Empire that Imperial attention swings onto *you* and *away from the Hutts*. So the Hutts spring you off-world not out of warmth but because you've become a **useful heat-sink** — your notoriety gives them cover. Preserves the \"bought and conditional, never warm\" Hutt tone perfectly, and gives the Imperial Heat gauge a diegetic *payoff* (your accumulated Heat is the currency that buys the corridor)."
      ]
@@ -157,13 +157,13 @@
    "statement": "How it ends: the Hutts let the ship out past the one station that is not Imperial. It is a business deal and never warm. [PATHS:26] [PATHS:50]",
    "sources": {
     "PATHS:26": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**2. Orbital blockade gate — PRIMARY PATH = win the Hutts over as an ally (a long quest-line).** Because the Empire owns orbit except for the one Hutt \"pirate\" station (§4-Orbital), the sanctioned primary route off-world runs *through* the Hutts: **a long series of quests to slowly earn Hutt faction goodwill AND, separately, a favor of the magnitude required to get a ship through the blockade / dock at the one non-Imperial station.** Two distinct thresholds, both required: (a) grind standing from the −35 starting goodwill up through neutral into genuine alliance; (b) on top of that, complete a specific high-stakes favor big enough that the Hutts will spend real capital to open the corridor for you. This gives the Hutt Cartel dossier (`faction_roster_v2.md` §1 — already \"hostile enough to raid, pragmatic enough to become an ally\") its endgame purpose: the alliance is not flavor, it is *the way out*. Delivery = CQF quest-line + tribute/goodwill mods already accepted (Tribute Demand / Raid Protection Fee / More Slavery Stuff romance-and-trade hooks feed the \"pay your way into favor\" texture). **Tension to preserve:** the Hutts are neutral-treacherous, so the alliance should feel bought and conditional, never warm."
      ]
     },
     "PATHS:50": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "3. **Then special \"hits\" to earn the right to leave** — high-stakes jobs *against the Empire*. ⭐ **The clever twist (user):** doing these hits makes *you* \"legitimately, legally hot\" — you've now committed enough real crimes against the Empire that Imperial attention swings onto *you* and *away from the Hutts*. So the Hutts spring you off-world not out of warmth but because you've become a **useful heat-sink** — your notoriety gives them cover. Preserves the \"bought and conditional, never warm\" Hutt tone perfectly, and gives the Imperial Heat gauge a diegetic *payoff* (your accumulated Heat is the currency that buys the corridor)."
      ]
@@ -187,7 +187,7 @@
    "statement": "What the clan does: it raises an army of its own droids, drives the Empire off the surface with it, and then takes one of the Empire's stations in orbit. [PATHS:52]",
    "sources": {
     "PATHS:52": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**PATH 2 — Droid army by oppression (the dark-military route; folds in C.4 + a droid-powered version of C.6).** Amass a droid army by **oppressing the Droids and taking their brains + manufacturing tech** to build your own (brain-gated per C.4 — scarce fought-for/quested input, no self-replication, no research shortcut; the anti-exponential guardrail is intact). With that army you **drive the Empire off the surface** (their single outpost, invariant i), **then assault one of their orbital stations** to force your way out. This is the \"take it by force, alone\" ending — the morally darker mirror of Path 3."
      ]
@@ -198,7 +198,7 @@
    "statement": "The station is a weapon platform whose guns point outward for good, to kill whatever leaves. No ship stands behind it, because the platform was trusted to hold that direction. The clan takes the platform and leaves through its blind side. [PATHS:54]",
    "sources": {
     "PATHS:54": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "⭐ **The Path 2 finale set-piece (user, 2026-08-06):** the target is an **orbital weapon platform whose guns are aimed permanently OUTWARD, away from the planet** — an escape-denial battery meant to kill anything trying to leave. The clever geometry: because that platform *is* the Empire's exit-denial coverage for its vector, **there are no ships stationed behind it to intercept you** — the direction it guards was assumed already covered by the platform itself. So you **assault and take the platform first**, then run the exact corridor it was built to seal, straight out through the undefended vector behind it. Like Paths 1 and 3, this is an **authored assault map** (a boarding/siege of the platform), not an emergent orbital-combat layer — and it's the diegetic answer to the §4-Orbital \"can't fly up\" wall for the by-force route: you don't evade the blockade, you **capture the one gun that could stop you and leave through its own blind spot.**"
      ]
@@ -209,13 +209,13 @@
    "statement": "What it costs: it is the dark road. The clan makes droids its servants and takes brains from others. A droid brain is never made, only fought for or won. [PATHS:39] [PATHS:52]",
    "sources": {
     "PATHS:39": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "4. **Droid manufacture — raid them for the secret (DECIDED: we DO make droids; gated by DROID BRAINS).** **Attack the Droids to seize the secret of their manufacture** and **begin making their own droids to populate the vessel.** **User ruling 2026-08-06 (overrides the earlier \"acquisition/reskin only\" guardrail): we ARE making our own droids — but each droid requires a DROID BRAIN, a scarce component the crew must either *fight for* (raid droid forces, salvage battlefields) or *acquire through quests* (trade, faction rewards).** [inference — and a good one] this brain-gate is *itself* the anti-exponential mechanism, and a cleaner one than a chassis-roster cap: the crew can fabricate hulls freely from salvage, but population growth is hard-capped by an **externally-sourced, finite, non-craftable input** the player can never self-manufacture. There is **no self-replication** (a droid cannot make another droid's brain) and **no research shortcut** (you can't tech your way to brains) — so the growth curve is bounded by how many brains you can win off the map, exactly the flat, effort-priced scaling the pillar wants. Passes the `forbidden_mods.md` 7-question test *as configured*: the multiplier is gated on a scarce fought-for/quested resource, not on time or research. **Build implication:** brains must be modeled as a real item (a scarce quest/raid drop + rare trade good), and droid assembly must *consume* one per unit with no crafting recipe for the brain itself. *(This remains the morally darker mirror of path 3 — befriend droids vs. enslave/harvest them — which is good, on-theme branching, and it ties the \"droid brains\" hunt directly into the Free Droid Enclaves grievance.)*"
      ]
     },
     "PATHS:52": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**PATH 2 — Droid army by oppression (the dark-military route; folds in C.4 + a droid-powered version of C.6).** Amass a droid army by **oppressing the Droids and taking their brains + manufacturing tech** to build your own (brain-gated per C.4 — scarce fought-for/quested input, no self-replication, no research shortcut; the anti-exponential guardrail is intact). With that army you **drive the Empire off the surface** (their single outpost, invariant i), **then assault one of their orbital stations** to force your way out. This is the \"take it by force, alone\" ending — the morally darker mirror of Path 3."
      ]
@@ -250,13 +250,13 @@
    "statement": "How it ends: by force and alone, through the hole that the clan made. [PATHS:52] [PATHS:60]",
    "sources": {
     "PATHS:52": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**PATH 2 — Droid army by oppression (the dark-military route; folds in C.4 + a droid-powered version of C.6).** Amass a droid army by **oppressing the Droids and taking their brains + manufacturing tech** to build your own (brain-gated per C.4 — scarce fought-for/quested input, no self-replication, no research shortcut; the anti-exponential guardrail is intact). With that army you **drive the Empire off the surface** (their single outpost, invariant i), **then assault one of their orbital stations** to force your way out. This is the \"take it by force, alone\" ending — the morally darker mirror of Path 3."
      ]
     },
     "PATHS:60": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**The clean moral geometry:** Path 1 = *transactional* (buy your way out, become the Hutts' heat-sink); Path 2 = *tyrannical* (enslave droids, take everything by force, leave alone); Path 3 = *solidary* (earn allies, free the droids as equal colonists, lead a revolt, leave as a people who lifted others). Paths 2 and 3 are deliberate mirrors on the *same* brain-gated droid-manufacture mechanic — **neither builds brains**; both source them externally (Path 2 steals from the oppressed, Path 3 is handed liberation quests by allies). All three terminate in the same forced departure — and Paths 1 and 3 each resolve the \"can't just fly up\" wall with an authored beat (Hutt heat-sink corridor / stuck-hull boarding duel) rather than an orbital-combat system."
      ]
@@ -285,7 +285,7 @@
    "statement": "What the clan does: it becomes the firm ally of the Deepwater Compact, the Homestead farmers and the Free Droids. The allies give it quests to win back droid brains or to free enslaved droids. Then it leads a revolt of the planet that drives the Empire off the surface. [PATHS:56]",
    "sources": {
     "PATHS:56": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**PATH 3 — Grand coalition & planetary revolt (the light-alliance route; folds in C.3 + C.5 + the Aquifer League).** **Ally firmly with the Aquifer League + Moisture Farmers (Homestead) + Droids.** At the end of the Droid questline you **EARN the right to build droids legitimately** — but ⚠️ **NOT the right to build brains** (user, 2026-08-06). The \"earned right\" is concretely: **the coalition gives you QUESTS to retrieve droid brains from their enemies (or to liberate whole enslaved droids)**, and you may then use those recovered brains/droids to build more, *to help continue the noble work* — **on the moral condition that the droids are treated as equal colony members** (no enforcement *mechanic* for now — it's a role-played covenant, not a coded constraint). This keeps the brain-gate identical to Path 2: brains are always scarce, externally-sourced, never manufactured. The *only* difference between the two droid routes is **acquisition and consent** — Path 2 rips brains from the oppressed, Path 3 is *handed* brain-recovery quests by allies and builds droids as freed equals. Same guardrail, opposite morality. Secure genuine faction/alliance with all three, then **lead a planetary revolt** to drive the Empire off the surface **with their combined assistance**, and escape under the cover of **a blockade of lesser allied ships** screening your run. Even here — invariant ii — **you still can't stay**; the revolt buys the exit, not a home."
      ]
@@ -296,13 +296,13 @@
    "statement": "What it costs: the droids aboard are equals of the clan, not servants, against all that the clan's trade rests on. [PATHS:56] [PATHS:38]",
    "sources": {
     "PATHS:56": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**PATH 3 — Grand coalition & planetary revolt (the light-alliance route; folds in C.3 + C.5 + the Aquifer League).** **Ally firmly with the Aquifer League + Moisture Farmers (Homestead) + Droids.** At the end of the Droid questline you **EARN the right to build droids legitimately** — but ⚠️ **NOT the right to build brains** (user, 2026-08-06). The \"earned right\" is concretely: **the coalition gives you QUESTS to retrieve droid brains from their enemies (or to liberate whole enslaved droids)**, and you may then use those recovered brains/droids to build more, *to help continue the noble work* — **on the moral condition that the droids are treated as equal colony members** (no enforcement *mechanic* for now — it's a role-played covenant, not a coded constraint). This keeps the brain-gate identical to Path 2: brains are always scarce, externally-sourced, never manufactured. The *only* difference between the two droid routes is **acquisition and consent** — Path 2 rips brains from the oppressed, Path 3 is *handed* brain-recovery quests by allies and builds droids as freed equals. Same guardrail, opposite morality. Secure genuine faction/alliance with all three, then **lead a planetary revolt** to drive the Empire off the surface **with their combined assistance**, and escape under the cover of **a blockade of lesser allied ships** screening your run. Even here — invariant ii — **you still can't stay**; the revolt buys the exit, not a home."
      ]
     },
     "PATHS:38": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "3. **Droid alliance — befriend the wildcard.** Do **quests for the Free Droid Enclaves**, earn faction, and be rewarded with their **alliance and military support to attack the Hutts and the Empire.** This is the \"common enemy overrides old grievance\" route — the Jawa must first prove they'll treat droids as people (thematic tension with Jawa slaver identity → a genuine roleplay choice / possible ideoligion strain). Payoff: droid muscle cracks a path the Jawa can't force alone."
      ]
@@ -313,13 +313,13 @@
    "statement": "How it ends: lesser ships of the allies screen the flight. A hidden Imperial ship collides with the blockade, and the two hulls stick together. The crews fight aboard to settle who remains and who leaves. [PATHS:56] [PATHS:58]",
    "sources": {
     "PATHS:56": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "**PATH 3 — Grand coalition & planetary revolt (the light-alliance route; folds in C.3 + C.5 + the Aquifer League).** **Ally firmly with the Aquifer League + Moisture Farmers (Homestead) + Droids.** At the end of the Droid questline you **EARN the right to build droids legitimately** — but ⚠️ **NOT the right to build brains** (user, 2026-08-06). The \"earned right\" is concretely: **the coalition gives you QUESTS to retrieve droid brains from their enemies (or to liberate whole enslaved droids)**, and you may then use those recovered brains/droids to build more, *to help continue the noble work* — **on the moral condition that the droids are treated as equal colony members** (no enforcement *mechanic* for now — it's a role-played covenant, not a coded constraint). This keeps the brain-gate identical to Path 2: brains are always scarce, externally-sourced, never manufactured. The *only* difference between the two droid routes is **acquisition and consent** — Path 2 rips brains from the oppressed, Path 3 is *handed* brain-recovery quests by allies and builds droids as freed equals. Same guardrail, opposite morality. Secure genuine faction/alliance with all three, then **lead a planetary revolt** to drive the Empire off the surface **with their combined assistance**, and escape under the cover of **a blockade of lesser allied ships** screening your run. Even here — invariant ii — **you still can't stay**; the revolt buys the exit, not a home."
      ]
     },
     "PATHS:58": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "⭐ **The Path 3 finale twist (user, 2026-08-06):** the allied blockade screening your lift **collides with a STEALTHED Imperial vessel lying in wait** — the two ships get physically **stuck together**, and the escape resolves as a **final boarding duel**: the crews (yours vs. the Imperials) **fight it out to see who remains — and thus who leaves.** This is the diegetic answer to the §4-Orbital \"you can't just fly up\" wall on Path 3: the exit isn't a clean flight, it's won by surviving one last forced engagement, ship-to-ship. Design-wise this is a **scripted set-piece map** (two locked hulls, an Imperial boarding party), not an emergent orbital-combat layer — keep it as authored content."
      ]
@@ -568,7 +568,7 @@
      ]
     },
     "ARCS:43-45": {
-     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "3. **The nine-claimant ship** — feeding a god grows a tenant; the endgame is",
       "   which program wins the Body, and \"keep all nine small\" is the most Jawa",
@@ -622,7 +622,7 @@
    "statement": "The nine compete for the ship's future to the last: which god's programme wins the hull is the other half of each way. [ARCS:43-45]",
    "sources": {
     "ARCS:43-45": {
-     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "3. **The nine-claimant ship** — feeding a god grows a tenant; the endgame is",
       "   which program wins the Body, and \"keep all nine small\" is the most Jawa",
@@ -635,7 +635,7 @@
    "statement": "The Reclamation, the destruction of the War Lab and the crater of the lake are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]",
    "sources": {
     "CAMPAIGN:92-94": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
       "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
@@ -744,7 +744,7 @@
    "statement": "His ruling of 2026-08-06, written down by an agent, few words quoted: the Hutt ledger, the droid army, the grand coalition. The record was lost from the lore pages on 2026-08-26 and was found again on 2026-12-24. [PATHS:5-7]",
    "sources": {
     "PATHS:5-7": {
-     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "file": "old-designs:design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
      "text": [
       "This is the record of his ruling of 2026-08-06 on how the game is won. An agent wrote it down as he gave it; few of",
       "the words are quotations. It stood in `infrastructure/archive/context.md`, which commit d3487d7b3fe removed on",

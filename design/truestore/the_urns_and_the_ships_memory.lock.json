@@ -13,7 +13,7 @@
    "statement": "The enemy, the Assailant, beat armies, and it beat records too. It was built to read: it infested every store of data, used the makers' own pass-words, and spoke in the voices of the dead. Every library was a weapon in its hand. [HIST:72-74] [DESIGN:44-47]",
    "sources": {
     "HIST:72-74": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The Assailant defeated armies, and it defeated *records* too — it was built to",
       "read, to infest datastores, replay authentication, speak in the voices of the",
@@ -35,7 +35,7 @@
    "statement": "So the makers, the Rakata, burned their own libraries. Their rule from then on is called the Doctrine of the Unwritten: nothing stored, nothing listed, nothing that a machine can read. [HIST:74-75] [DESIGN:47-49]",
    "sources": {
     "HIST:74-75": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "dead. So the Rakata burned their own libraries and adopted the **Doctrine of",
       "the Unwritten**: nothing stored, nothing indexed, nothing machine-readable."
@@ -55,7 +55,7 @@
    "statement": "Knowledge lived on in two places: in minds, and in art. Art was the one thing that the weapon could not read. The weapon could take a store of data apart in seconds, and \"stare at a glazed urn forever\" (words of the design). [HIST:76-77] [DESIGN:52-56]",
    "sources": {
     "HIST:76-77": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Knowledge lived in two places only — in minds, and in **art**, the one thing",
       "the weapon provably could not parse. Everything that mattered — liturgy,"
@@ -77,7 +77,7 @@
    "statement": "All of this is what the losing side says of itself, painted on clay. No label, tooltip or talk in the game states as plain fact what the Assailant could do. The urns say it. [HIST:85-90]",
    "sources": {
     "HIST:85-90": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "⚠️ **Register guard, extended**: everything above about the Assailant's",
       "capabilities is the *Rakata's own testimony*, fired into clay by the losing",
@@ -93,7 +93,7 @@
    "statement": "Everything that mattered went into the art: rites, family lines, ways in, and the places of the vaults. Every decorated thing is a sentence, and only a person who knows the culture can read it. [HIST:77-80] [DESIGN:56-59]",
    "sources": {
     "HIST:77-80": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "the weapon provably could not parse. Everything that mattered — liturgy,",
       "genealogy, access, the coordinates of the vaults — went into a",
@@ -116,7 +116,7 @@
    "statement": "The knowledge was spread over ten thousand urns on purpose, so that no one mind and no one object was worth taking. The world itself is the library, and it is read back one piece at a time. [HIST:80-83] [DESIGN:66-68]",
    "sources": {
     "HIST:80-83": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "sentence, distributed across ten thousand urns on purpose so that no single",
       "mind or object was worth capturing. This is the ground of the **Antiquities",
@@ -138,7 +138,7 @@
    "statement": "The makers' children were not taught it. A child was the likeliest skin for the enemy to wear, so each fortress taught its children one fragment and no more. A maker who wakes from a casket today can fight, grieve and leave; it cannot say where the vaults are. What the ancients knew as a whole people is found only on the urns. [HIST:111-116] [DESIGN:61-66]",
    "sources": {
     "HIST:111-116": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "over. **And they were deliberately never taught the full canon** [owner",
       "2026-09-04]: children were the most likely thing the Assailant would wear as",
@@ -264,7 +264,7 @@
    "statement": "The makers have the reader's sympathy through the first two stages, language and religion. The sympathy turns at the third stage, culture. A few urns may sound cruel earlier, as a warning. The flesh dungeon, the place in the story where the crew meets the enemy's flesh, stays the strongest shock of all. [HIST:92-98]",
    "sources": {
     "HIST:92-98": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**The reversal now arrives through re-reading** [owner 2026-09-04]: the urn",
       "corpus's sympathetic interpretation is the easy, naive one. As fluency",
@@ -419,7 +419,7 @@
      ]
     },
     "CARDS:272": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "file": "old-designs:design/Jawa/story_sitting_cards_2026-10-10.md",
      "text": [
       "- **Card 15 (ladder stages):** the ship's mind reacts at each of the five stages (the ladder becomes the ship's character arc). Decision taken by question card."
      ]
@@ -713,7 +713,7 @@
      ]
     },
     "SHIP:82-86": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "",
       "**What the substrate actually holds** [owner 2026-09-04, canon.yml",
@@ -728,7 +728,7 @@
    "statement": "So the ship remembers THAT it was whole. The ship does not remember WHAT it held. [SHIP:87-88]",
    "sources": {
     "SHIP:87-88": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "fragments and incomprehensible garbage. It remembers THAT it was whole,",
       "not WHAT it held. Each urn read into it (the Antiquities loop) offers"
@@ -769,7 +769,7 @@
      ]
     },
     "SHIP:96-100": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "**Two kinds of forgetting**: trauma-sealed rooms open by RECOGNITION — the",
       "Memory-Core event (`ShipMemory` mod: show it a chained beast, or carry the",
@@ -921,7 +921,7 @@
    "statement": "**May a memory that returns be false, or be the enemy's? `unknown`: no source says.** Searched on 2026-12-26: the lore files, the design of Antiquities, `canon.yml`, the Truestore, and the concept pages `ShipStory` and `ShipRestoration` in `/home/mandrake/hansolo/concepts/`. Three things stand near it and none answers it: the enemy could speak in the voices of the dead through records; by the makers' own word it could not read art; and a returned record is incomplete, so the Jawa test it. No page may turn these into a rule. [HIST:72-77] [HIST:85-88] [CANON:2131-2134]",
    "sources": {
     "HIST:72-77": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The Assailant defeated armies, and it defeated *records* too — it was built to",
       "read, to infest datastores, replay authentication, speak in the voices of the",
@@ -932,7 +932,7 @@
      ]
     },
     "HIST:85-88": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "⚠️ **Register guard, extended**: everything above about the Assailant's",
       "capabilities is the *Rakata's own testimony*, fired into clay by the losing",

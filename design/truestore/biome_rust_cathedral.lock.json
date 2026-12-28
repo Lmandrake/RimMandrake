@@ -101,7 +101,7 @@
      ]
     },
     "HISTORY:146-149": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The one mega-structure patch (`AB_MechanoidIntrusion`, 236 tiles by the",
       "substellar point): the Forsakens' asteroid-fed factory complexes, ground to a",
@@ -190,12 +190,18 @@
    }
   },
   {
-   "statement": "High above it hangs a station on repulsorlifts with a tapering tower under it, \"an old research station turned into a cargo redistribution center\". The Empire has taken it over. An armed ship there can shoot at whoever leaves the planet, but it cannot enter the air, so the Utinni stays out of its reach (his words of 2026-09-02). [HISWORDS:606]",
+   "statement": "High above it hangs a station on repulsorlifts with a tapering tower under it, \"an old research station turned into a cargo redistribution center\". The Empire has taken it over. An armed ship there can shoot at whoever leaves the planet, but it cannot enter the air, so the Utinni stays out of its reach (his words of 2026-09-02). Stations of this kind are called Repulsor Spires (his card of 2026-09-02); they are not the Spire of the Forge. [HISWORDS:606] [REPULSOR:4]",
    "sources": {
     "HISWORDS:606": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/proposals/skyhook_deep_design.md:6.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Skyhooks in this context can no longer be traditional space elevator type geostationary objects due to the tidally locked nature. So instead these are going to have to be very high altitude stations with a tapering tower beneath them, Bespin style technology using repulsorlifts. This one should likely actually be over the Rust Cathedral, an old research station turned into a cargo redistribution center. High above the scorching temperature, the rare gases emitted from the planet are being harvested industrially. But the stations automated manufacturing has been taken over by the Empire. Each one has a ship handed upon it with weapons capable of shooting anyone leaving the planet or approaching. They cannot go into the atmosphere either, hence why the Utinni remains outside their attack range.\", \"subjects\": [\"the_world\", \"factions\", \"the_ship\", \"technology_and_arms\", \"biome_rust_cathedral\"], \"about\": \"the skyhook is a high repulsor station the Empire has taken\"}"
+     ]
+    },
+    "REPULSOR:4": {
+     "file": "old-designs:design/Jawa/proposals/skyhook_deep_design.md",
+     "text": [
+      "✅ **\"Repulsor Spires\" RULED as the name** (owner, 2026-09-02, question card)."
      ]
     }
    }
@@ -411,7 +417,7 @@
    "statement": "It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:152-157]",
    "sources": {
     "HISTORY:152-157": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "terrain exists in the stack) + Arsenal garrisons at their densest + **sacrilege**",
       "— it is sacred to the Free Droid Enclaves (8 of their 12 settlements stand on",
@@ -830,14 +836,14 @@
    "statement": "The Cathedral is a mind: a machine made by the Rakata, with no time for any other race. Its name is Archon. Everyone alive says the Rust Cathedral, a name that it dislikes. [HISTORY:159-160] [HISTORY:210-212]",
    "sources": {
     "HISTORY:159-160": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**And the Cathedral is a MIND** [owner 2026-09-04]: a machine, made by",
       "Rakatans, with no time for any other race, period — a **free agent now**,"
      ]
     },
     "HISTORY:210-212": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**Its name is Archon** (owner, 2026-09-12; the sheet's §1): the name that the",
       "Rakata gave it, or would have if it had been completed. Rakatan systems say",
@@ -850,7 +856,7 @@
    "statement": "It was to run the factory of the whole planet. It does not grieve: \"All it feels now is utter hatred of the ancient enemy\" (2026-12-26). Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]",
    "sources": {
     "HISTORY:212-215": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Archon; everyone alive says the Rust Cathedral, a name that it dislikes. It was",
       "to run the whole planetary factory. \"All it feels now is utter hatred of the ancient enemy\" (owner, 2026-12-26; it replaces his card of 2026-12-23,",
@@ -907,7 +913,7 @@
    "statement": "It is a free agent now. It refuses even the woken Rakata: \"I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me.\" [HISTORY:160-163]",
    "sources": {
     "HISTORY:160-163": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Rakatans, with no time for any other race, period — a **free agent now**,",
       "and it refuses even the woken Rakata: *\"I am bound to an Empire that no",
@@ -921,7 +927,7 @@
    "statement": "It favours the droids as amusing pets, simple echoes of itself. The voices that the Enclaves hear in the old machinery are its real attention. Organics get silence. [HISTORY:163-167]",
    "sources": {
     "HISTORY:163-167": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "broke me.\"* It obeys no living maker either: it *\"saw itself AS the Rakatan Empire\"*, it *\"doesn't even hate them\"*, and all it feels now is *\"utter hatred of the ancient enemy\"* [owner 2026-12-26]. It favors the Droids — in them it sees simple echoes of itself",
       "and its own past, and regards them like favored pets: not pampered, not",
@@ -936,14 +942,14 @@
    "statement": "It sleeps on purpose. It has great capacity and no resupply, and it judges that a fight with the Empire is already lost; so it hides, looks dull, gives boring answers, and for that reason lets its metal be salvaged. [HISTORY:171-172] [HISTORY:186-192]",
    "sources": {
     "HISTORY:171-172": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "despises the Empire too, but is in no position to oust them — it wants to",
       "survive, so **it slumbers**, deliberately dormant, to draw no attention."
      ]
     },
     "HISTORY:186-192": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "why it slumbers, in full.** The Cathedral is a finite resource looking out",
       "over eternity — great capacity, no resupply, in a slowed decline below",
@@ -960,7 +966,7 @@
    "statement": "Its canals are the cooling of a greater mind-factory that was never finished, and cool nothing. A second circuit, cut through the Scald, cools the mind that survives, and a boiling sea hides the heat. [HISTORY:192-197]",
    "sources": {
     "HISTORY:192-197": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "salvage. **Two coolant systems:** the visible canals are the original loop for",
       "the never-finished megamind-factory (still cooling nothing); a second circuit,",
@@ -994,7 +1000,7 @@
    "statement": "It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:169-172] [HISTORY:197-199]",
    "sources": {
     "HISTORY:169-172": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "what it was built not to do. It **hates the Helix** from the moment they",
       "side with the Assailants, urging Forgotten Sentinels against them. It",
@@ -1003,7 +1009,7 @@
      ]
     },
     "HISTORY:197-199": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "concealment. What it waits FOR is the Assailants — emergent hatred, real",
       "programming, and the last orders of the Rakatan command (the Scald's dark",
@@ -1016,7 +1022,7 @@
    "statement": "It never told anyone the secret of the urns. [HISTORY:167-169]",
    "sources": {
     "HISTORY:167-169": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "silence — see `04_factions.md` for the Geonosians it will not answer.) It",
       "never revealed the urns' secret to anyone: revealing secrets is precisely",
@@ -1029,7 +1035,7 @@
    "statement": "It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that the mind is there: the ship hears it on Rakatan frequencies that nobody else listens to. The mind mistrusts the ship too. [HISTORY:173-180]",
    "sources": {
     "HISTORY:173-180": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The player Jawa are tolerated **only because the Utinni vouches for them**",
       "— and the ship can vouch because it alone KNOWS the mind is there: it receives the",
@@ -1075,7 +1081,7 @@
    "statement": "Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:223-226]",
    "sources": {
     "HISTORY:223-226": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The ship's receivers still hear the old Rakatan frequencies: on them the mind",
       "under the Rust Cathedral is audible to it, and to nobody else (card A1). It makes",

@@ -144,7 +144,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
-| HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| HISTORY | `old-designs:design/Jawa/reconciled_lore/03_deep_history.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T024025Z_owner_card_answers.md` |
 | CARDB | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T194532Z_owner_card_answers.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |

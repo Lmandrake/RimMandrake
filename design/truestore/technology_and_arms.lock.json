@@ -28,7 +28,7 @@
    "statement": "Harm has seven forms: kinetic, thermal, cutting plasma, ionic, neural, chemical, gravitic. None is best everywhere: each decides somewhere and is useless somewhere else. [ARMS:9-11]",
    "sources": {
     "ARMS:9-11": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "Kinetic · Thermal · Cutting-plasma · Ionic · Neural · Chemical · Gravitic.",
       "**No form is universally best** — every one decisive somewhere, useless",
@@ -41,7 +41,7 @@
    "statement": "Blasters wear a target away: supreme against people, poor against material. [ARMS:15-16]",
    "sources": {
     "ARMS:15-16": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "Load-bearing laws, one line each: blasters ablate, supreme anti-personnel and",
       "poor anti-material (L1); slugs punch through energy-armour — the peasant's"
@@ -75,7 +75,7 @@
    "statement": "Slugs punch through energy armour. They are the poor man's answer, and they never grow stronger. [ARMS:16-17]",
    "sources": {
     "ARMS:16-17": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "poor anti-material (L1); slugs punch through energy-armour — the peasant's",
       "answer that never power-creeps (L2); a lightsaber melts, so it beats anything"
@@ -87,7 +87,7 @@
    "statement": "A lightsaber melts. It beats anything that can be worn and stalls against a vehicle; the great hides stop it (\"Weapons\"). [ARMS:17-18]",
    "sources": {
     "ARMS:17-18": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "answer that never power-creeps (L2); a lightsaber melts, so it beats anything",
       "wearable and stalls a vehicle (L3), and the great hides stop it [owner card 2026-12-27]; shields are worn plasma that slow things"
@@ -99,7 +99,7 @@
    "statement": "A shield is worn plasma, and slow things pass through it. Mines, rolled grenades and torpedoes are its counters. [ARMS:18-20]",
    "sources": {
     "ARMS:18-20": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "wearable and stalls a vehicle (L3), and the great hides stop it [owner card 2026-12-27]; shields are worn plasma that slow things",
       "walk through — mines, rolled grenades and torpedoes are the counters, missiles",
@@ -223,7 +223,7 @@
    "statement": "Armour is three unrelated technologies. Armour of the beskar class is gained only through quests. [ARMS:20-21]",
    "sources": {
     "ARMS:20-21": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "barely exist (L6/L13); armour is three unrelated technologies and beskar-class",
       "cheats stay quest-gated (L7/L8); ship weapons are a different category of"
@@ -325,7 +325,7 @@
    "statement": "The great beasts of the desert shrug off blaster fire, so the common blaster is the wrong tool for the wildlife. [ARMS:22-23]",
    "sources": {
     "ARMS:22-23": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "event (L9); desert megafauna are naturally ablative, so the standard blaster",
       "is the WRONG tool for the local wildlife (L11); the environment participates —"
@@ -337,7 +337,7 @@
    "statement": "The land takes part: sand fouls, heat is a weapon, storms are ionic. [ARMS:23-24]",
    "sources": {
     "ARMS:23-24": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "is the WRONG tool for the local wildlife (L11); the environment participates —",
       "sand fouls, heat weaponizes, storms are ionic (L12); explosives have no hard"
@@ -349,7 +349,7 @@
    "statement": "Explosives have no hard counter. Only their scarcity balances them. [ARMS:24-25]",
    "sources": {
     "ARMS:24-25": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "sand fouls, heat weaponizes, storms are ionic (L12); explosives have no hard",
       "counter and are balanced by scarcity ALONE (L13); the Force is verbs, never"
@@ -361,13 +361,13 @@
    "statement": "The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. The Rakata carry no more than a hint of the Force, in a line of text (`deep_history.md`). [ARMS:25] [ARMS:84-86] [HISWORDS:4050]",
    "sources": {
     "ARMS:25": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "counter and are balanced by scarcity ALONE (L13); the Force is verbs, never"
      ]
     },
     "ARMS:84-86": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "Powers are **v2 entirely** (VPE out of the list); lightsabers are v1 weapons.",
       "Any power expressible as \"X damage\" is mis-specified — rewrite as a verb or",
@@ -386,7 +386,7 @@
    "statement": "Everything explodes: enormous power, little safety. How big the blast is follows how much energy is packed in, not size. A lightsaber is the most violent thing a person can carry, and a blade recovered whole is a prize. [ARMS:26-29]",
    "sources": {
     "ARMS:26-29": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "damage (L15); **everything explodes — enormous power, minimal safety** (L17),",
       "and detonation scale tracks **energy density, not size**: a lightsaber is the",
@@ -649,7 +649,7 @@
    "statement": "Ion is the campaign's own verb. An ion weapon stuns one target, and how hard depends on the target: strongest against machines, strong against droids and vehicles, weakest against flesh, where stacked fire still downs a person alive. [ARMS:33-35]",
    "sources": {
     "ARMS:33-35": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "**LOCKED SPEC D1** [owner 2026-08-08]: a single-target stun gun **tiered by",
       "target class** — strongest vs machines, strong vs droids/vehicles, weakest but",
@@ -662,7 +662,7 @@
    "statement": "Ion leaves its target fit to salvage. That is why a clan carries a weapon that does no damage: it wants the thing afterwards. [ARMS:40-41]",
    "sources": {
     "ARMS:40-41": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "other route exists). Ion leaves the target SALVAGEABLE: the economic answer to",
       "\"why carry a zero-damage weapon\" — because you want the thing afterwards."
@@ -716,7 +716,7 @@
    "statement": "Fixed ion emplacements are the Empire's weapons against ships. Ion that a person can carry is the Jawa's invention and their mark: crude copies of a ship-killer, turned to stealing droids and stunning people. [ARMS:43-46]",
    "sources": {
     "ARMS:43-46": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "**Ion doctrine** [owner 2026-08-29, canon.yml > weapons]: ion EMPLACEMENTS are",
       "Imperial anti-ship technology; **personal, carryable ion is the Jawa",
@@ -730,7 +730,7 @@
    "statement": "The faith agrees: Ozzik loves the weapon that disables and takes, and despises the loud folly that destroys what could be taken. [CLAN:115-117]",
    "sources": {
     "CLAN:115-117": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "Weapon doctrine from the faith: **ion over explosives** — Ozzik loves the",
       "disable-and-take, despises the loud folly that destroys what could be taken;",
@@ -743,14 +743,14 @@
    "statement": "Personal weapons are meant to kill an unarmoured person in one or two shots. In the running game of 2026-12-20 a blaster bolt did 8 to 58 damage (the middle one 33), a lightsaber cut 24 to 35, a vibro weapon 22 to 52. [ARMS:50-51] [ARMS:53-54]",
    "sources": {
     "ARMS:50-51": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "`Jawa_Armoury` restretched the compressed ladder [built 2026-08-10/11, live]",
       "so that a personal weapon kills an unarmoured person in one or two shots. Its generator aimed at"
      ]
     },
     "ARMS:53-54": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of",
       "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52. Since 2026-12-27 each gun keeps its own strength, so no band binds a blaster [owner card]."
@@ -828,7 +828,7 @@
    "statement": "PROPOSED (an agent's targets of August 2026, never ruled by the user): blasters 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. For the blasters this band ends with his answer of 2026-12-27 above. [ARMS:52-54]",
    "sources": {
     "ARMS:52-54": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "blasters 24–34, heavy 52–72, slugthrowers 18–36, lightsabers 80–120, vibro 35–52. Those bands are an",
       "agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of",
@@ -841,7 +841,7 @@
    "statement": "The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns, and the Junkers their warcasket guns. [ARMS:55-57] [HISWORDS:4055]",
    "sources": {
     "ARMS:55-57": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "**The vanilla industrial firearm line stays CUT** — theme beat",
       "balance, knowingly; v1's floor is neolithic + cheap blasters",
@@ -860,7 +860,7 @@
    "statement": "A turret does the damage of the largest like personal weapon, times the square of its count of cells: a turret on 2 by 2 cells does 16 times, 3 by 3 does 81 times, 5 by 5 does 625 times. The scale is meant to awe. [ARMS:61-63]",
    "sources": {
     "ARMS:61-63": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "**A turret's damage is (# squares)² × the largest similar personal weapon** —",
       "2x2 = 16×, 3x3 = 81×, 5x5 = 625×, 7x7 = 2401×; the scale is meant to be",
@@ -913,7 +913,7 @@
    "statement": "Power density explodes, not the fact that a thing is a machine. A drained wreck cannot explode; a charged one does, by what it holds. [ARMS:74-76]",
    "sources": {
     "ARMS:74-76": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "**\"POWER DENSITY explodes, not the fact it's a machine\"** [owner 2026-08-12]:",
       "a drained wreck cannot explode; a charged one does, scaled by what it actually",
@@ -926,7 +926,7 @@
    "statement": "A machine that is downed is not dead. A machine taken by ion never detonates, and that is the whole reason to use ion. [ARMS:77-78]",
    "sources": {
     "ARMS:77-78": {
-     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "deconstruct). Downed is not dead — ion-captured machines never detonate, which",
       "is the whole incentive. The full energy-density model is v2"
@@ -1175,7 +1175,7 @@
    "statement": "Factories and grav technology are researched only through quests. [ARCS:164-165]",
    "sources": {
     "ARCS:164-165": {
-     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "research unlocks nothing since the turret cuts. Configurable Techprints keeps",
       "factory/gravtech research quest-gated."

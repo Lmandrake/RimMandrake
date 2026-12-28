@@ -42,37 +42,37 @@
    "statement": "They are Nekko Vok, Captain, the oldest; Tobb Nkik, Keeper of the Articles; Griz Utinn, the Hands, who builds; Yeku, First-Hatched, the youngest and the only good shot; Sekki Vosh, the Long Pot, who cooks; and Wim Ateeka, the Twice-Kin, the medic. [START:154] [START:170] [START:181] [START:192] [START:204] [START:233]",
    "sources": {
     "START:154": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "### Nekko Vok — \"Captain of the Opened Hull\" · age 47"
      ]
     },
     "START:170": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "### Tobb Nkik — \"Keeper of the Articles\" · age 38"
      ]
     },
     "START:181": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "### Griz Utinn — \"The Hands\" · age 34"
      ]
     },
     "START:192": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "### Yeku — \"First-Hatched\" · age 19"
      ]
     },
     "START:204": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "### Sekki Vosh — \"The Long Pot\" · age 29 · THE SIXTH FOUNDER"
      ]
     },
     "START:233": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "### Wim Ateeka — \"The Twice-Kin\" · age 31"
      ]
@@ -83,7 +83,7 @@
    "statement": "PROPOSED: the sheet of the six gives each one an age, skills, traits, a past and a voice. Nekko is 47, Tobb 38, Griz 34, Wim 31, Sekki 29 and Yeku 19. Nekko does not dig, Griz does not talk to outsiders, and Tobb and Wim do not fight. [START:147-319]",
    "sources": {
     "START:147-319": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "## The six founders",
       "",
@@ -277,7 +277,7 @@
    "statement": "A Jawa is small and hooded, with ink-black skin. The glow under the hood is the gems that he wears before his eyes. [CLAN:5-8] [FACESANSWERS:16]",
    "sources": {
     "CLAN:5-8": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "**`MandrakeJawa` is the only active Jawa xenotype** [owner 2026-08-14; measured",
       "2026-08-19 — it strictly contains what the alternatives offered]. Small, hooded,",
@@ -297,7 +297,7 @@
    "statement": "Jawa lay eggs. An egg is ruined above 32 °C, and an adult is comfortable to 46 °C, so the clan cannot raise young in the open desert. Eggs need a burrow, a crawler hold or a cooled chamber. [CLAN:17-21]",
    "sources": {
     "CLAN:17-21": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "**🔴 The Cold Nursery** [owner 2026-08-22]: a laid egg ruins above **32 °C**,",
       "and adults are comfortable to 46 °C — a fourteen-degree window in which the",
@@ -412,7 +412,7 @@
    "statement": "The clan does not recruit. A member is hatched, or is a Jawa slave who is loved into the clan. Wim Ateeka was born to another clan, taken as a slave, and made kin that way. [CLAN:26-28] [START:241-242]",
    "sources": {
     "CLAN:26-28": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- **The clan does not recruit, and only Jawas are crew.** Membership is hatched, or earned by a",
       "  Jawa slave through love (the love-gate — romance is the naturalization ceremony). Wim Ateeka is",
@@ -420,7 +420,7 @@
      ]
     },
     "START:241-242": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "Born to another clan, taken as a slave, made kin through the love-gate — the",
       "living precedent that the mechanic exists before the player ever meets it."
@@ -432,7 +432,7 @@
    "statement": "A slave who is not a Jawa is worked and then sold soon; that haste is roleplay, and no rule of the game enforces it. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan. The Jawa trade slaves; the Hutts keep them. [CLAN:29-35] [RULED:34-37]",
    "sources": {
     "CLAN:29-35": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- **Slavery is core and load-bearing.** Non-Jawa slaves are inventory — worked,",
       "  then sold (the Hutts are the buyer). Jawa slaves are NEVER sold: kin are",
@@ -458,7 +458,7 @@
    "statement": "The death of any Jawa grieves the clan, an enemy's too. [CLAN:41-43]",
    "sources": {
     "CLAN:41-43": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- **The mood economy**: any Jawa's death grieves the clan (even an enemy's,",
       "  scaled); every Jawa acquired is a celebration. Bespoke ThoughtDefs, still",
@@ -471,7 +471,7 @@
    "statement": "They are proud of poor gear and do not mind a dead man's clothes, but gear in disrepair bothers them. [CLAN:44-48]",
    "sources": {
     "CLAN:44-48": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- **Materiel doctrine — three axes, never conflated**: LOW QUALITY is tolerated",
       "  as doctrine (proud to run junk); TAINTED is ignored entirely (scoped to the",
@@ -540,7 +540,7 @@
    "statement": "They keep the body covered. A hood removes the mood penalty of daylight; a Jawa who loses his hood suffers it. [CLAN:49] [OWNER:13341]",
    "sources": {
     "CLAN:49": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- Never-Nudes: the body is covered; mating happens in total darkness (Ishko)."
      ]
@@ -582,6 +582,92 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-08-30T18:08:10Z@3165:ownerSaid\", \"at\": \"2026-08-30T18:08:10Z\", \"kind\": \"ledger\", \"words\": \"the Jawa are VERY big into traps... we should do a trap audit and think deeply on how they can be made more fun. Droids that auto-deploy them in an area procedurally would certainly help. Reclaiming them with similar ease would also help. And lots of opportunities for hilarity when things go wrong.\", \"subjects\": [\"jawa_clan\", \"technology_and_arms\", \"droids\"], \"about\": \"Jawas love traps, droids lay them, and things go wrong\", \"ticket\": \"JAWA_TRAP_RENAISSANCE_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every Jawa sees the traps of other peoples and is good at disarming them: \"I will profit from your preparations\". It is in the blood; the favour of Ishko makes such a trap likelier to come away whole, and never makes the hand faster. (his pick of 2026-08-30) [TRAPS:24] [TRAPS:37-42]",
+   "sources": {
+    "TRAPS:24": {
+     "file": "old-designs:design/Jawa/trap_renaissance_spec.md",
+     "text": [
+      "## 2. Jawa trap-sense — \"I will profit from your preparations\" (owner ruling)"
+     ]
+    },
+    "TRAPS:37-42": {
+     "file": "old-designs:design/Jawa/trap_renaissance_spec.md",
+     "text": [
+      "- **Option C — both, layered — ✅ RULED (owner, 2026-08-30)**: the gene gives sight + a solid",
+      "  disarm bonus always (paranoia is biology); Ishko's favor makes a",
+      "  disarmed trap a little likelier to come away whole (\"the dark shows its teeth to",
+      "  its own\"); it gives no disarm speed or yield, because a god's favour never raises",
+      "  a stat (owner, 2026-10-01; the boon test in `divine_satiation_engine.md`). Mob'Unloo books each",
+      "  disarmed-trap salvage as a small `↑` (profit from another's preparation is the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What a Jawa takes from an enemy he sets up again as his own: traps, sandbags, fences, unstable fuel cells, turrets. A stolen gun \"is never as good as the day it was theirs\" (his card of 2026-08-31). [TRAPS:62-65] [HISWORDS:542]",
+   "sources": {
+    "TRAPS:62-65": {
+     "file": "old-designs:design/Jawa/trap_renaissance_spec.md",
+     "text": [
+      "- **Turrets — ✅ RULED (owner card, 2026-08-31): REDEPLOY, DEGRADED.** A",
+      "  captured turret reinstalls at reduced condition/quality — battlefield",
+      "  capture is real, but a stolen gun is never as good as the day it was",
+      "  theirs. (Prices the original no-superweapon worry into the loop.)"
+     ]
+    },
+    "HISWORDS:542": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/trap_renaissance_spec.md:51.w1\", \"at\": \"2026-08-31T20:00:00Z\", \"kind\": \"concept\", \"words\": \"We can steal their traps rather than setting them off... maybe also their sandbags, anti-tank traps, fences, etc. Yes to turrets, yes to unstable fuel nodes and other unconventional 'trap' nodes.\", \"subjects\": [\"jawa_clan\", \"technology_and_arms\"], \"about\": \"Jawa steal enemy traps, sandbags, fences and turrets\", \"context\": \"He was speaking of the trapcraft of the Jawa.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing that Jawa own is ever left behind whole, so there are no Jawa ruins: they would salvage a thing long before they gave it up (2026-08-16). [WDEF:430-432]",
+   "sources": {
+    "WDEF:430-432": {
+     "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
+     "text": [
+      "⛔ **The Crawler Graveyard is DROPPED** — owner, 2026-08-16: the Jawa would salvage anything",
+      "long before abandoning it. 🔑 Keep the reasoning, it characterises them: **nothing Jawa-owned",
+      "is ever abandoned intact.** There are no Jawa ruins."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan keeps its prisoners in a covered pit, for it digs a hole and builds no locked barracks. The cover is the mercy: under it a fed and tended captive can be held for long. Left open, the sun beats straight down into the hole, and that is cruel by design and feeds Sh'kaar. (his ruling of 2026-08-30) [PITS:103-111]",
+   "sources": {
+    "PITS:103-111": {
+     "file": "old-designs:design/Jawa/covered_pit_traps_spec.md",
+     "text": [
+      "- ✅ **RULED severity (owner, 2026-08-30): the COVER is the mercy.** Gated/",
+      "  covered pit cell = grim-but-usable — real mood/weather penalties, real Oomo",
+      "  stakes, but a fed and tended pit is a legitimate long-term hold (the",
+      "  hole-then-hearth conversion story works). **Uncovered = actively harsh: the",
+      "  unsetting sun beats straight down into the hole — gruesome by design.** A",
+      "  captive left open to the sky degrades fast (heatstroke, burn, despair), and",
+      "  **an occupied pit left open to the sun FEEDS `▲Sh'kaar`** — the Searer",
+      "  gorging on the one who cannot hide. Closing the gate is thus both cruelty's",
+      "  limit and Ishko's small kindness (the captive, too, is hidden)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The floor of a covered pit may hold \"Spikes, flammable oil, poison, water (can't climb out at all perhaps if deep).\" (2026-08-30) [PITS:80-81]",
+   "sources": {
+    "PITS:80-81": {
+     "file": "old-designs:design/Jawa/covered_pit_traps_spec.md",
+     "text": [
+      "_Floor fittings ✅ RULED expanded (owner, 2026-08-30): \"Spikes, flammable oil,",
+      "poison, water (can't climb out at all perhaps if deep).\"_"
      ]
     }
    }
@@ -640,7 +726,7 @@
    "statement": "Any Jawa can father on any other, and the one who conceives lays the egg. The young grow fast and age fast, and learn by following working adults. [CLAN:10-15]",
    "sources": {
     "CLAN:10-15": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "**Reproduction**: all-male, homosexual, egg-laying. Every Jawa carries both",
       "organs (`SEX_AlwaysAphrodor` — Intimacy's ovipositor route is what actually",
@@ -656,7 +742,7 @@
    "statement": "The clan mates freely, with many partners and with jealousy. The churn is meant. Births have no limit, and neither has the number aboard: the clan grows as far as the ship can feed it (his card of 2026-12-24, HanSolo `concepts/Droidworks/ANSWERS.md`). Jawa age fast. [CLAN:36-40]",
    "sources": {
     "CLAN:36-40": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- **The breeding colony** [owner 2026-08-07]: unlimited-partner polyamory with",
       "  **jealousy ON** — chaos, not harmony; the churn is the feature. Births are",
@@ -671,7 +757,7 @@
    "statement": "Every Jawa gained is a celebration. [CLAN:42-43]",
    "sources": {
     "CLAN:42-43": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "  scaled); every Jawa acquired is a celebration. Bespoke ThoughtDefs, still",
       "  hand-authored work."
@@ -694,7 +780,7 @@
    "statement": "The comedy of the Jawa lives in their precepts: reverence for working scrap, haggling as devotion, a funeral for a dead droid. A comic precept is identity and mood only; it never makes goods or gives a bonus. [CLAN:50-55]",
    "sources": {
     "CLAN:50-55": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- **Comedy lives in the precepts** [owner 2026-08-05]: reverence for working",
       "  scrap (wasting a repairable part is sin), haggling as a devotional act,",
@@ -710,7 +796,7 @@
    "statement": "Mating happens in total darkness. [CLAN:49]",
    "sources": {
     "CLAN:49": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- Never-Nudes: the body is covered; mating happens in total darkness (Ishko)."
      ]
@@ -721,7 +807,7 @@
    "statement": "Many strange, gross little creatures live underfoot as pets. No creature becomes a source of endless meat or wealth. [CLAN:58-59]",
    "sources": {
     "CLAN:58-59": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "- Pets: MANY strange gross little creatures underfoot — pets, not herds; no",
       "  creature becomes a meat/wealth printer."
@@ -744,7 +830,7 @@
    "statement": "The clan's walking eye is the ikee, bonded to Yeku. More can be found in the wild. [CAMPAIGN:78-79]",
    "sources": {
     "CAMPAIGN:78-79": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "- **The ikee** (`AA_Eyeling` reskinned): the clan's walking eye, bonded to",
       "  Yeku, findable in the wild. *The Utinni is named for the find, the ikee for"
@@ -784,7 +870,7 @@
    "statement": "It is a secular faith of scrappers and traders, not a faith of the Force. Its roles are the Captain and the Keeper of the Articles. [CLAN:71-72]",
    "sources": {
     "CLAN:71-72": {
-     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "animist scrapper culture — NOT a Force faith. Roles: Chief/Captain + Keeper of",
       "the Articles; cohesion-only rituals; `NutrientPasteEating_Disgusting` (Jawas"
@@ -824,7 +910,7 @@
      ]
     },
     "START:222-223": {
-     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "file": "old-designs:design/Jawa/worldbuilding/SCENARIO_SPEC.md",
      "text": [
       "The approved ideoligion ships **`NutrientPasteEating_Disgusting`**: Jawas prize",
       "delicacies and merely *tolerate* paste because of the world they live on. So the"
@@ -931,6 +1017,82 @@
       "   - **Luminous marks.** With luminous pigment (the Luminous Pigments mod's material, when present; a plain luminous",
       "     paint otherwise), a skilled painter's mark shimmers, is much more beautiful, and lasts: his words of 2026-11-07,",
       "     \"luminous, shimmering, and much more beautiful... and permanent\". Raider marks are never luminous or permanent."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The marks of the Jawa are also a script: outsiders see a faint scrawl and never what it means. A sacred mark need not be beautiful, and those of Zizzik, Sh'kaar and Ozzik may disturb. (his cards of 2026-08-31) [MARKS:22-25] [MARKS:236-251]",
+   "sources": {
+    "MARKS:22-25": {
+     "file": "old-designs:design/Jawa/graffiti_spec.md",
+     "text": [
+      "**Ruling the assessment asked for, adopted here: SACRED and BEAUTIFUL are",
+      "orthogonal.** Zizzik's, Sh'kaar's, and Ozzik's marks are devotional AND",
+      "unsettling (negative Beauty, sacred meaning) — reverence is carried by",
+      "mechanics and description, never by the Beauty sign."
+     ]
+    },
+    "MARKS:236-251": {
+     "file": "old-designs:design/Jawa/graffiti_spec.md",
+     "text": [
+      "✅ ALL FOUR RULED (owner cards, 2026-08-31):",
+      "1. Orthogonality CONFIRMED — sacred ≠ beautiful; the fall-triad's marks are",
+      "   allowed to be disturbing.",
+      "2. **SUPERSEDE NOW — overriding this spec's companion recommendation.** We",
+      "   absorb the vandal-spree mechanic into our own framework C# and RETIRE",
+      "   Mlie.GraffitiMod from the mod list at build time. Build implications:",
+      "   our JobDriver/JoyGiver own the spree (no Harmony redirect needed after",
+      "   all), the base mod's six vandal textures are replaced or re-licensed",
+      "   (VERIFY the mod's license before any asset reuse — flag in the build",
+      "   item), and the whole family ships as one mod: `mandrake.rm.graffiti`",
+      "   plus RimUtinni's `mandrake.rut.sacredgraffiti` mod.",
+      "3. Taunt funneling is V1 — breach-at-the-taunt ships with the family; the",
+      "   raid-AI breach-bias hook is built once and shared with the engine's",
+      "   Ishko-delivers work.",
+      "4. Cant renders as a FAINT SCRAWL to outsiders — they see that marks exist,",
+      "   never what they mean."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-08-31): each god has a mark of its own with a place, such as the eyes of Ishko beside a door and the scarred open hand of Rekko on a mended thing; signs of the script point to a cache, to water, to a trap or to the way home. [MARKS:38-48] [MARKS:126-140]",
+   "sources": {
+    "MARKS:38-48": {
+     "file": "old-designs:design/Jawa/graffiti_spec.md",
+     "text": [
+      "| Mark | God · placement | The whisper it carries |",
+      "|---|---|---|",
+      "| **The Threshold Eyes** | Ishko · beside any exterior door | two orange eyes at the lintel; pawns passing get a moment of the folk doorframe-touch for free (tiny mood tick); a raid breaching a marked door is a slightly larger Ishko grievance — *they broke his gaze* |",
+      "| **The Knuckle-Trace** | Ohm · on a machine's housing | a circuit-line spiral; the machine's first breakdown roll each season shifts a hair in its favor — the current knows a friendly hand |",
+      "| **The Drop That Stays** | Oomo · on cisterns, kitchens, med beds | a single painted droplet that never falls; +1 comfort-adjacent mood to patients/diners in the room, Oomo drip on tending done under it |",
+      "| **The Tally-Blessing** | Mob'Unloo · over trade/storage doors | rows of tallies with two eyes above; a caravan deal struck in a tally-marked room books a faint Mob'Unloo drip — the ledger witnessed |",
+      "| **The Righted Hand** | Rekko · on a REPAIRED building | a scarred hand, palm open; painting it is the mourning-made-thanks after a restoration; now and then a thing left lying near it is found under cover by morning |",
+      "| **The Receding Line** | Ta'Baa · at the ship ramp, map exits | a dune-line always pointing away; a caravan that leaves past it is a hair less likely to be ambushed (send-off blessing); erodes his rooted-clock drip-slow while fresh |",
+      "| **The Ward Askew** | Zizzik · near the decoy heap, on hazard rooms | a spark-glyph painted DELIBERATELY crooked (a straight ward would insult him); pairs with the decoy — a warded decoy room passes its breakdown luck a shade further |",
+      "| **The Shade Line** | Sh'kaar · painted across light boundaries | formalizes the folk pause: a literal painted line where shade meets glare; pawns hesitate AT THE MARK (the animation gets an anchor), and the line is the one Sh'kaar mark that PLEASES by existing — his border acknowledged |",
+      "| **The Buried Crown** | Ozzik · in workshops and great rooms | a half-buried crown; every masterwork finished in the room gets the maker's-flaw convention narrated; grief-valve drip when the clan is living small |"
+     ]
+    },
+    "MARKS:126-140": {
+     "file": "old-designs:design/Jawa/graffiti_spec.md",
+     "text": [
+      "### ⑤ CANT — the scavenger written language (enemy-invisible wayfinding)",
+      "",
+      "The family the culture begs for: **marks that DO things and only the clan",
+      "can read** — rendered for the player and Jawa, invisible or meaningless to",
+      "raiders (trap-sense §2 is the in-fiction reader):",
+      "- **The Cache Cross** — marks a hidden stockpile; Jawa hauling treats it as",
+      "  home-adjacent; raiders path past it blind.",
+      "- **Water-Below** — marks wells/moisture lines; a survival hint that renders",
+      "  on the player's map like a permanent note.",
+      "- **The Teeth Glyph** — the trap-warning: painted at pit edges and trap",
+      "  lanes; formalizes \"Jawa never trip their own craft\" (§6 anti-frustration:",
+      "  the immunity has a diegetic anchor) while enemies read nothing.",
+      "- **The Way Home** — route arrows at map exits toward the ship; fleeing",
+      "  pawns pathing via marked exits move a touch faster (the practiced",
+      "  evacuation, Ta'Baa's blessing on the painted line)."
      ]
     }
    }

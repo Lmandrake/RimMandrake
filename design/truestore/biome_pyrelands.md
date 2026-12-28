@@ -59,7 +59,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| WORLD | `old-designs:design/Jawa/reconciled_lore/02_world.md` |
 | VISION | `old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md` |
 | FIRE | `old-designs:design/Jawa/proposals/fire_ecology_deep_design.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |

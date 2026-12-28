@@ -25,7 +25,7 @@
    "statement": "Ash'karr, \"The Sundered\", is a desert world locked to its star. One face is always under its one sun, which never sets; one face is always dark; life is in the band between. [WORLD:3-4]",
    "sources": {
     "WORLD:3-4": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "A tidally locked desert world: one face forever under its one sun that never sets",
       "[owner 2026-08-30, card V.3], one forever dark, life in the band between. **The axis of everything is ARC from the"
@@ -37,7 +37,7 @@
    "statement": "The world does not spin. It has no day, no season and no gradient by latitude. Everything is measured by arc from the point under the sun. [WORLD:4-6]",
    "sources": {
     "WORLD:4-6": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "[owner 2026-08-30, card V.3], one forever dark, life in the band between. **The axis of everything is ARC from the",
       "substellar point, never latitude** — this world does not spin, so there is no",
@@ -61,7 +61,7 @@
    "statement": "The name is true three ways: the world split by the lock, the world broken by the unfinished work of the Forsaken, and the people sundered by the war. [WORLD:12-13]",
    "sources": {
     "WORLD:12-13": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "The name reads three true ways at once: the world split by the lock; the world",
       "broken by the Forsakens' failed terramanufacture; the people sundered by the war."
@@ -85,7 +85,7 @@
      ]
     },
     "WORLD:132-133": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "- Do not reopen geometry, water fraction, sea count, or the temperature curve —",
       "  accepted, not merely current [owner 2026-08-20/22/23]."
@@ -237,7 +237,7 @@
    "statement": "The night side is as cold as the day side is hot. Creatures of the night enjoy the cold and die when they cross the terminator, and creatures of the day die going the other way. [WORLD:63-65]",
    "sources": {
     "WORLD:63-65": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "**The nightside is as cold as the dayside is hot** (R-H10): nightside biomes'",
       "temperatures are forced down; nightside creatures ENJOY frigid cold and die",
@@ -250,7 +250,7 @@
    "statement": "No Jawa has a gene for cold. In the dark the clan lives on the heat of its own factory, so hiding there costs fuel, and heating is a real tier of progress. [WORLD:68-70]",
    "sources": {
     "WORLD:68-70": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "which makes it valuable. No Jawa carries a cold-tolerance gene: in the dark the",
       "clan lives on the heat its own factory throws, so hiding costs fuel hauled from",
@@ -490,7 +490,7 @@
    "statement": "Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]",
    "sources": {
     "WORLD:19-21": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "| **the high peaks** | water, violently | flash floods, brief fierce green, rivers, the hypersaline seas — and gigantism |",
       "| **the terminator seam** | water, as a trace | the stunted, toxin-hoarding poison forest |",
@@ -503,7 +503,7 @@
    "statement": "It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]",
    "sources": {
     "WORLD:23-25": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "- **It rains only where there is an excuse** [owner 2026-09-18]: the great",
       "  mountains, the Blackrain of the Pyrelands, brief intense rain in the steaming",
@@ -536,10 +536,53 @@
    }
   },
   {
+   "statement": "DELEGATED (the redraw of 2026-10-20, for his words \"I would also like to make the world's mountains make sense\"): each range has a cause. The Dew Horn is a set of broken spurs that the impact at the Scald threw outward, not a second ring. The crags of the night side are narrow wrinkle ridges, squeezed up as the cold crust shrank. Only the crest of the Cratercrown, the rim of the Scald, cannot be crossed; every range has foothills, and every river is born in high ground. [HISWORDS:2007] [MOUNTAINS:43-60] [MOUNTAINS:65-68]",
+   "sources": {
+    "HISWORDS:2007": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/mountain_system_2026-10-20.md:4.w1\", \"at\": \"2026-10-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I would also like to make the world's mountains make sense. They are currently almost arbitrarily placed. That is the single most distracting feature of the new world.\", \"subjects\": [\"the_world\"], \"about\": \"the mountains of the world must make sense\"}"
+     ]
+    },
+    "MOUNTAINS:43-60": {
+     "file": "old-designs:design/Jawa/worldbuilding/mountain_system_2026-10-20.md",
+     "text": [
+      "## The design: what belongs where, and why",
+      "",
+      "- **Cratercrown — the Scald's impact rim.** It stays a ring, because the Scald is ruled round.",
+      "  Impassable remains only here (62 tiles) and nowhere else.",
+      "- **Dew Horn — ejecta spurs, not a second ring.** Ridges thrown outward from an impact run",
+      "  *radially* from the crater (Copernicus, the Imbrium sculpture), and they are broken. The arc is",
+      "  rebuilt as 6 spurs at 15–88° to the old ring line, each a different length. The Contagion's",
+      "  tiles keep their Mountainous peaks (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28): the biome lives *on* the peaks).",
+      "- **Twilight, Gray and South Crags — nightside compression ridges.** The cold hemisphere",
+      "  contracts against the hot one. That squeezes the crust into wrinkle ridges and lobate scarps",
+      "  (as on Mercury and the Moon): narrow, sinuous and **en-echelon**, each segment tens of tiles",
+      "  long, stepping across the belt rather than running along one circle. Each belt is rebuilt as",
+      "  5–8 ridges. Their lengths, their angle off the old line (−45° to +40°) and their lateral offsets",
+      "  (±3°) were authored by hand, per range. Each crest moves up to 1° toward the higher smoothed",
+      "  ground. Each ridge's core is about 2–3 tiles wide, tapers at both ends and widens over high",
+      "  ground. It carries a LargeHills skirt and a SmallHills apron. The rest of the old band becomes",
+      "  broken SmallHills crag country (the §12.7 crags floor). The names and the labels stay where the",
+      "  canon puts them."
+     ]
+    },
+    "MOUNTAINS:65-68": {
+     "file": "old-designs:design/Jawa/worldbuilding/mountain_system_2026-10-20.md",
+     "text": [
+      "- **River heads are high ground.** All 106 sources are now LargeHills or rougher (65 LargeHills,",
+      "  41 Mountainous+), so the streams fall *out of* the hills. No river tile's elevation changed, and",
+      "  0 of the 1,309 river links changed downhill direction.",
+      "- **Hills with a purpose (the 57% overlay).** Some SmallHills tiles have no relief of their own"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]",
    "sources": {
     "WORLD:26-29": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "- **The mountains are VOLCANIC, and there are many ranges** — a tectonically",
       "  dead world with stationary hotspots builds Olympus-class peaks, keeps its",
@@ -559,7 +602,7 @@
      ]
     },
     "WORLD:30-32": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "- **The seas are impossibly salty** — not the Dead Sea; what the Dead Sea",
       "  becomes. Food and mass, not drink. Exactly three: **The Scald** (painted",
@@ -572,7 +615,7 @@
    "statement": "Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]",
    "sources": {
     "WORLD:87-89": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "1. **Thirst is DIFFERENTIAL**: Jawa and desert-natives need much less; offworld",
       "   xenotypes normal; aquatics/heavy-bodied ELEVATED (a leash, not a penalty);",
@@ -585,7 +628,7 @@
    "statement": "Natural drinking water is always defended, and the water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93]",
    "sources": {
     "WORLD:91-93": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "2. **Natural potable water is always DEFENDED** — the defenders' presence is",
       "   explained by the water. Manufactured/stored water (vaporator farms, the",
@@ -598,7 +641,7 @@
    "statement": "Most desert water is salt or fouled. [WORLD:94]",
    "sources": {
     "WORLD:94": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "3. **Most desert water is saline or contaminated**; purification is expensive"
      ]
@@ -621,7 +664,7 @@
    "statement": "Plants grow freakishly fast wherever they have water and enough light, desert plants too. At the terminator, weak light holds growth back. On the night side nothing grows fast. [WORLD:80-83]",
    "sources": {
     "WORLD:80-83": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "Unusually fast plant growth needs water and enough light. Even desert plants",
       "grow freakishly fast when a crew spills water on them or irrigates them in",
@@ -674,7 +717,7 @@
    "statement": "Water in bottles as the currency, with silver made rare, is his idea and is not in the game now. [WORLD:97-98]",
    "sources": {
     "WORLD:97-98": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "4. **v2: water bottles become the currency and silver goes rare.** The most",
       "   transformative and highest-risk item; wants its own build slot."
@@ -874,7 +917,7 @@
    "statement": "Freakish growth, no rain and dry thunderstorms make a standing burn that crosses the savanna for ever. That savanna is the Pyrelands. [WORLD:39-42]",
    "sources": {
     "WORLD:39-42": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "Freakish plant growth where there is water and enough light",
       "+ no rain + dry thunderstorms = **a standing burn that migrates across the",
@@ -888,7 +931,7 @@
    "statement": "Fire destroys what can burn, and stored harvests with it. Stone and metal walls do not burn and fire does not breach them, but a fierce fire against a wall heats the wall until the far side is dangerous and can set light to what touches it. [WORLD:48]",
    "sources": {
     "WORLD:48": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "holding on — a third way to die, after absence and fire [owner 2026-08-15]. Pyrelands fires destroy flammable structures and stored harvests; stone and metal walls do not burn and are not breached by fire, but a fierce fire against a wall heats it significantly until the far side is dangerously hot and can ignite what sits against it [owner 2026-12-01, HIS-5: *\"If fierce fire is against a wall, the wall should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough to ignite something...\"*]. Combined with smoke and over-wall embers, fixed footholds cannot outlast the burn cycle, so everyone"
      ]
@@ -899,7 +942,7 @@
    "statement": "The night side is a gradient of decay, not one biome. From the terminator inward it runs: the poison forest, the fungus jungle, patches of slime (never a band), the propane lakes and the Lantern Deeps, the last glowing land, and then total darkness. [WORLD:55-58]",
    "sources": {
     "WORLD:55-58": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "Sequence, fading spatially: poison forest (the seam) → mycotic jungle →",
       "gelatinous superorganism (**patches only, never a band**) → propane lakes,",
@@ -924,7 +967,7 @@
    "statement": "The total darkness is full of life with an alien chemistry. Most of it attacks on sight and none of it can be eaten. It is the opposite of the deep desert: absence kills there, presence kills here. [WORLD:58-61]",
    "sources": {
     "WORLD:58-61": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "crags** — total darkness, an alien chemistry that is oddly FULL of life and",
       "deeply hostile: most creatures manhunt on arrival, **nothing is edible**. The",
@@ -938,7 +981,7 @@
    "statement": "The world is made of regions, not noise: a volcanic fire coast, vast unbroken desert seas, one cluster of ancient works (the Rust Cathedral), and forests on mountains that bleed rivers. [WORLD:125-128]",
    "sources": {
     "WORLD:125-128": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "find — and then have to leave behind\" [owner 2026-08-12]. The world is REGIONALIZED, not noise: a volcanic",
       "\"fire coast,\" vast unbroken desert seas, one Shipyards-like cluster (now the",
@@ -949,10 +992,120 @@
    }
   },
   {
+   "statement": "Named lands beside the biomes (2026-08-16): the Nightspill, a tongue of cold that reaches onto the day side by the Twilight Sea; the Sunreach, a gulf of warmth that reaches into the night on the Grey side; the Dew Belt, a long, low, still very dry land from the terminator sunward, where cool air lets fog form far into the day side and moisture farmers live; and the Salt, the retreating shore of the Grey Sea with its salt flats, a lawless place. [WDEF:230-233] [WDEF:397-409] [DEFINITION:201-210]",
+   "sources": {
+    "WDEF:230-233": {
+     "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
+     "text": [
+      "| region | what it is | where |",
+      "|---|---|---|",
+      "| **the Nightspill** | the **cold tongue** — night spilling sunward. Lets travel push closer to the substellar core than the arc should allow | reaches inward across the terminator, dayside |",
+      "| **the Sunreach** | the **warm gulf** — sun reaching into the dark. The only early-plausible beachhead on the nightside frontier | reaches outward past 90°, nightside |"
+     ]
+    },
+    "WDEF:397-409": {
+     "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
+     "text": [
+      "**The Dew Belt** — a **broad, canyon-like region of LOW elevation** running from the",
+      "terminator near the **Twilight Sea**, abutting one flank of the **Nightspill**.",
+      "🔑 **Two cooling mechanisms stack here**: the cold intrusion, and the elevation drop. Together",
+      "they pull temperature down out of the blistering surrounds **and let the rich fog form far",
+      "farther sunward than it has any right to.**",
+      "Well settled by the **moisture farmers** — their crops, their animals. Little industry, metal",
+      "or defence, but **many trading settlements** supplying the remote farmers who fill their",
+      "territory.",
+      "",
+      "**The Salt** — the Gray Sea's retreating shore and its evaporite flats.",
+      "*Abundant:* salts and chemicals. *Denies:* food, water, law. *Exotic:* rare evaporite",
+      "reagents. *Threat:* lawlessness, and a coastline that walks away from your buildings.",
+      ""
+     ]
+    },
+    "DEFINITION:201-210": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "### Troughs and lows",
+      "**Salt** (34,288)→(71,320) · **The Ember Sink** (36,96)→(68,74) ·",
+      "**Dew Belt** (38,184)→(89,180) · **the Scald Gate** (49,180)→(39,184), the breach.",
+      "",
+      "### Regions",
+      "Anvil (arc<20, flat-topped substellar plateau) · Dune Sea (20–40) ·",
+      "**Rust Cathedral** (arc<12.5, bear within 118° of 40 — mechanoids, permanently at",
+      "war) · **Scorch** (12.5–17, broken arcs) · Pyrelands · Nightspill ·",
+      "Sunreach · The Ash Verge · The Long Dark · **Umbra** (>152) ·",
+      "Ammonia Flats · Salt Gate (the deltas)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The night side has the place of space in this campaign, because the Empire holds the orbit: a far country to explore. A colony can live there only late, with a ship heavily fitted with heaters, weapons and gear for survival. Its air can be breathed: the cold kills, and nobody needs a vacuum suit (2026-08-16). [WDEF:131-138] [WDEF:154-155]",
+   "sources": {
+    "WDEF:131-138": {
+     "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
+     "text": [
+      "- **Almost precisely 50%** of land is nightside. Not a wasteland to pad the map.",
+      "- **It gets its own internal geography** — outer twilight fringe, deep dark, antistellar core.",
+      "  It is a campaign exploration path, certainly.",
+      "- ⭐ **It takes the place of space/asteroids in this playthrough**, because orbit is heavily",
+      "  Empire-held. That is its structural role.",
+      "- 🔑 **You CAN stay and farm it** — as a difficult **end-game** goal, once the ship is very",
+      "  heavily equipped with heaters, weapons and survival gear. It is gated by preparation,",
+      "  not forbidden."
+     ]
+    },
+    "WDEF:154-155": {
+     "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
+     "text": [
+      "- ✅ **All other atmospheric gases stay gaseous across the whole frozen range** — the",
+      "  nightside is **breathable**. No vac suits. Insulation only. This is a deliberate scope cut."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Settlements stand in tight groups, by the seas, by the rivers and on the old industrial ground, with enormous empty land between them. Some springs and oases have no explanation at all. Great fields of solar collectors stand near many large settlements, and rusted, broken ones at the abandoned mines (2026-08-16). [WDEF:363-368] [WDEF:379-381]",
+   "sources": {
+    "WDEF:363-368": {
+     "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
+     "text": [
+      "- **Mostly tight clusters with enormous emptiness between**, but the clusters are **not only",
+      "  the seas**: also **the rivers**, and **the old industrial holdings**.",
+      "- Smaller mountain clusters that generate only enough for **a tiny lake, or just an oasis**.",
+      "- ⭐ **Emergent springs and oases with no explanation at all.** It is a living world.",
+      "- **Many of these alien races are far hardier than humanity and settle deeper** than a human",
+      "  colony could — the independent droids especially."
+     ]
+    },
+    "WDEF:379-381": {
+     "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
+     "text": [
+      "**Vast solar collection fields near many of the large settlements**, powering super-dense",
+      "Star Wars industrial technology. ⭐ And **rusted, broken versions of the same fields** out at",
+      "the abandoned industrial mining areas — the same technology, a century apart."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Canon of 2026-08-16: the Hopeless Call, a Rakatan array on the night side, repeats for ever an ancient code that nobody understands any more, in a place that nobody finds worth the trip. [WDEF:425-428]",
+   "sources": {
+    "WDEF:425-428": {
+     "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
+     "text": [
+      "**The Hopeless Call** ⭐ — a Rakatan array **out on the NIGHTSIDE**, forever repeating an",
+      "ancient code nobody understands any more. Sited where **nobody wants to bother with it even",
+      "if they have advanced starships, because it simply is not worth it.** Its inaccessibility is",
+      "the point, not an obstacle to be balanced."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Every kind of land answers four questions: what is plentiful there, what it denies, what rare wealth it holds, and what threat drives the crew out. [WORLD:115-117]",
    "sources": {
     "WORLD:115-117": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "Every terrain answers, by construction: ① **Abundant** (why you come),",
       "② **Scarce** (what it denies — your next need), ③ **Exotic** (located covetable",
@@ -965,7 +1118,7 @@
    "statement": "Wealth of the land (a quarry, a well, a deep drill, a wreck) can be worked and can never be built by the player. It is bound to its place. [WORLD:118-119]",
    "sources": {
     "WORLD:118-119": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "tile is a terminus. **Terrain treasures** (quarry/well/deep-drill/wreck/derrick)",
       "are operable but never player-buildable — wealth bound to place. An"
@@ -980,6 +1133,38 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#3\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Shut them off, make our own (Recommended)\", \"subjects\": [\"the_story\", \"the_world\", \"the_ship\"], \"about\": \"shut off the base game's ancient things and make our own places\", \"question\": \"The game now scatters its own ancient things over our lands: a sealed box with sleepers, guards and loot, wall scraps, Earth junk and crashed ship parts. In September you ruled to repaint them. A newer design replaces them with fourteen small builder places, each made for its land and each holding a part that can heal your ship. What should we do?\", \"picked\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"]], \"options\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"], [\"Only repaint them\", \"Why: your September ruling, and little work. Buys: a quick, safe result. Costs: it is still the same box in every land, and ship parts are just loot inside it.\"], [\"Shut them off, add nothing\", \"Why: silence, and the least work. Costs: most landings show no trace of the builders, and ship parts come only from the great dungeons.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "His plan for the map (by 2026-09-05): every tile holds something made for it. Most of these are small: \"ancient mystery, a small unique resource, a place of natural abundance\". A find that moves the plot comes about once in two or three tiles. Some tiles are full of finds, such as gas geysers with a working refinery on them, held by people of the faction that owns the land. [HISWORDS:75] [TILES:23-29] [TILES:33-36]",
+   "sources": {
+    "HISWORDS:75": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/tile_augmentation_catalogue.md:33.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"ancient mystery, a small unique resource, a place of natural abundance\", \"subjects\": [\"the_world\", \"the_story\"], \"about\": \"most places hold a small mystery, resource or abundance\", \"context\": \"He was speaking of the small authored piece that every tile gets.\"}"
+     ]
+    },
+    "TILES:23-29": {
+     "file": "old-designs:design/Jawa/worldbuilding/tile_augmentation_catalogue.md",
+     "text": [
+      "> Beyond generic map beautification, **every tile deserves something special**, and some",
+      "> tiles could be **downright replete** with improvements before the player arrives. These",
+      "> tie into the existing **landmarks** to make them map-detectable. Example: green-gas",
+      "> geysers should be common in one biome, and on SOME of that biome — as indicated by",
+      "> landmarks — the geysers **already have functional refineries on them**, producing power",
+      "> or chemfuel, inside reasonable structures, **with defenders**. The defenders could be",
+      "> pawns from the **local faction that owns that territory**."
+     ]
+    },
+    "TILES:33-36": {
+     "file": "old-designs:design/Jawa/worldbuilding/tile_augmentation_catalogue.md",
+     "text": [
+      "**The prior ruling this extends** (`context.md:758`, owner) is two-tier: **every tile gets an",
+      "authored piece**, but most are small — \"ancient mystery, a small unique resource, a place of",
+      "natural abundance\" — while **plot-moving** discoveries come \"perhaps every 2–3 tiles\". This",
+      "file's `rarity` column is that ruling made numeric."
      ]
     }
    }

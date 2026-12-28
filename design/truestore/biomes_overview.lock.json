@@ -183,6 +183,41 @@
    }
   },
   {
+   "statement": "PROPOSED (the design of 2026-11-01 for his word \"Another mutator that works just as mutators do\", 2026-10-19; not built): a dead gene lab can stand on a dry tile. It is a ruin with a new plan at every visit: sterile rooms, old machines that may still hatch a guard, and cases with genes in them. [DERELICT:5-9] [DERELICT:29-37] [HISWORDS:1967]",
+   "sources": {
+    "DERELICT:5-9": {
+     "file": "old-designs:design/RimMandrake/derelict_gene_lab_mutator_2026-11-01.md",
+     "text": [
+      "**What the owner asked for**, 2026-10-19, on the derelict-study card: *\"Another mutator that works just as",
+      "mutators do.\"* The item: a derelict gene lab as a normal world mutator that **replaces `AB_DerelictBioLab`**",
+      "(Alpha Biomes; 5 tiles in the canonical save, not reproduced by the port,",
+      "`design/RimMandrake/retired_mutators_port_2026-10-19.md`), designed from the derelict study",
+      "(`design/RimMandrake/derelict_structures_lessons_2026-10-19.md` §3, §6, §7.1) on **vanilla's procedural ruin"
+     ]
+    },
+    "DERELICT:29-37": {
+     "file": "old-designs:design/RimMandrake/derelict_gene_lab_mutator_2026-11-01.md",
+     "text": [
+      "| question | decision | why |",
+      "|---|---|---|",
+      "| What places the lab? | A `TileMutatorDef` `RM_DerelictGeneLab`, `ParentName=\"AncientStructureMutBase\"`, `workerClass` `TileMutatorWorker_AncientStructure`, `structureGenParms.structureLayoutDef` `RM_DerelictGeneLab` | It is the vanilla pattern, used five times by Odyssey. The parent gives the `AncientStructure` category, so a tile carries one ancient structure at most, never a lab inside a garrison |",
+      "| What builds the plan? | A `StructureLayoutDef` `RM_DerelictGeneLab`, `LayoutWorker_AncientRuins`, `structureSizeRange` `40~55`, the room table of §3 | This is the generator the study found we had never used. Size sits inside Odyssey's own 35–65 band, close to the donor's labs (37×51 to 85×93, minus the biggest) |",
+      "| Which rooms? | Five **vanilla** lab-flavoured `LayoutRoomDef`s used as they are, plus three new ones of ours (§3) | Vanilla already has a lab (`AncientLab`), a mech gestator room (`AncientMechGestatorRoom`), an operating room (`AncientRuinsOperatingRoom` → `RoomContents_OperatingRoom`), a cryptosleep vault and a loot vault. Ours add only what vanilla lacks: genes |",
+      "| Where are the genes? | An openable crate `RM_AncientGeneCase` (`ParentName=\"LowTechCrateBase\"`) whose `CompProperties_LootSpawn` rolls a `ThingSetMakerDef` `RM_Reward_DerelictGeneCase` (`ThingSetMaker_RandomOption`: one `Genepack`, or two, or a little `ComponentIndustrial`) | This is the donor's \"loot roller\" with no C#: Odyssey's `AncientBox_ComponentIndustrial` does exactly this with `Reward_AncientBox_ComponentIndustrial`. A case is opened, not mined, so the prize is a choice, not a census |",
+      "| What threatens? | Vanilla room parts only: `GestationTanks` (a `RoomPart_GestationTankDef` whose options are `Proximity` 0.2 / `Dormant` 0.3 / `Empty` 0.5) in the vat hall, and `DormantMechCluster` in the sealed vault | `Proximity` is the donor's proximity-triggered raid beacon, already in vanilla, already tied to exploration and not to a timer. The study's `RectTrigger`/`SignalAction_Ambush` plan is not needed |",
+      "| What does it look like? | **v1: vanilla ancient things only** (sterile and ancient tile, `AncientDisplayBank_Edge`, `OperatingTables`, mech gestators, emergency lights). **v2: a small \"ruined Biotech machine\" junk kit** (§4) | Phase 1 is shippable with zero sprites. The kit is the study's one real art idea (\"the vanilla machine you know, broken\") and goes through `art install` |",
+      "| Where can it appear? | The parent's `biomeWhitelist` (vanilla Desert, ExtremeDesert, AridShrubland and the rest); our arid biomes are added by a `PatchOperationConditional` in UtinniPatches, the way `RM_DerelictClusters` gets `RUT_RustCathedral` | No new mechanism; the twin-biome route is already used for every ported mutator |"
+     ]
+    },
+    "HISWORDS:1967": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792416120186126728:ownerSaid\", \"at\": \"2026-10-19T13:22:00Z\", \"kind\": \"ledger\", \"words\": \"Another mutator that works just as mutators do\", \"subjects\": [\"the_world\", \"the_story\"], \"about\": \"the derelict gene lab is an ordinary world mutator\", \"context\": \"The ticket is about a derelict gene lab on the world map.\", \"ticket\": \"DERELICT_LABS_DESIGN_ONE_MORE_MUTATOR\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Each biome names its own natural stones. [BIOMES:118]",
    "sources": {
     "BIOMES:118": {
@@ -261,6 +296,60 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/WORLDMAP_DESERT_BAND_REPAIR_1.md:93.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"please don't just revert it to a bullseye world. Maintain longitude-based differences as much as possible.\", \"subjects\": [\"the_world\"], \"about\": \"no bullseye world; keep the differences by longitude\", \"context\": \"He was speaking of the repair of the desert bands on the world map.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the grammar of 2026-09): in a hostile biome the safe way across is a thing with a name, which somebody can hold and somebody can fight for. So each biome answers three questions: what is its safe way, who holds it, and what does it cost to step off it? The walkable roots of the Greentide and the string of oases on the day side are such ways. [GRAMMAR:66-86]",
+   "sources": {
+    "GRAMMAR:66-86": {
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md",
+     "text": [
+      "",
+      "## The lanes doctrine",
+      "",
+      "Travel on Ash'karr runs on **lanes**: in a hostile biome, safe movement is a",
+      "named, ownable, contestable STRUCTURE, never open ground. The motif is",
+      "deliberate and recurs across the sheets — the Fever Wood's **boughways**",
+      "(canopy roads with tolls, the ground left to the brave and the poor,",
+      "`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28)), the Greentide's **root causeways** (the giants' roots",
+      "are the road system, and the fights happen on it, `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28)), the",
+      "Sump's poured-tar **mouse-lines** (`design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28)), the Grey Deep's **pillar",
+      "navigation** (the masons' salt pillars as the only bearings in the murk,",
+      "`the_grey_deep.md`), and the dayside's **oasis strings** (caravan travel",
+      "pegged to water, the tirbak as its mount, `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md)). It is named",
+      "here once so future content — quests, raids, roads, caravan events, dungeon",
+      "approaches — **cites the motif rather than reinventing it**: when a new biome",
+      "or mechanic needs movement, ask first *what is this biome's lane, who owns",
+      "it, and what does walking off it cost?*",
+      "",
+      "## The sheet template (nine fields)",
+      "",
+      "1. **What it is** — one paragraph, the place as a person would describe it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-11-01, after his words \"With our baroque biomes they may no longer make sense and actually need to go\"): a map is one biome to its edge. The land and plants of the biome next door do not run over onto it. [TRANSITIONS:3-7] [TRANSITIONS:47-49]",
+   "sources": {
+    "TRANSITIONS:3-7": {
+     "file": "design/RimMandrake/biome_transitions_judgment_2026-11-01.md",
+     "text": [
+      "Item `BIOME_TRANSITIONS_JUDGE_VS_BAROQUE`. Owner, C06, 2026-10-10: *\"Also need to look at transitions. With our baroque",
+      "biomes they may no longer make sense and actually need to go.\"*",
+      "",
+      "**Verdict: GO.** `m00nl1ght.geologicallandforms.biometransitions` stays off every list, the shipped one included, and",
+      "nothing replaces it. Decided under the delegation policy; his C06 ruling asked for this look and an experiment."
+     ]
+    },
+    "TRANSITIONS:47-49": {
+     "file": "design/RimMandrake/biome_transitions_judgment_2026-11-01.md",
+     "text": [
+      "",
+      "## The bug it was hiding, now fixed",
+      ""
      ]
     }
    }

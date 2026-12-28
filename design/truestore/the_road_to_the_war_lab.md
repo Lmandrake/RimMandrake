@@ -119,7 +119,7 @@ Every question card on this road that was put to him on 2026-12-26 has an answer
 | SAID | `infrastructure/state/said/said.jsonl` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | CANON | `infrastructure/state/canon.yml` |
-| CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
+| CARDS | `old-designs:design/Jawa/story_sitting_cards_2026-10-10.md` |
 | ROUTES | `old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |
 | LAKES | `old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
 | DUNGEONS | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |

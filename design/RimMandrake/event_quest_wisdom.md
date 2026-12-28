@@ -536,7 +536,7 @@ Engine checks (RimSage loaded): VERIFIED the target: vanilla `Defs/Core/MapGener
 ### 2.12 Tribute Demand (`geojak.tributedemand`) — the KEEP we already chose for extortion
 
 Studied as the counterpoint to Raid Protection Fee, because the plot-mechanisms wave picked it
-(`design/Jawa/proposals/plot_mechanisms_wave.md` line 307) and the user named it.
+and the user named it.
 
 - **Situation.** A hostile faction's warband is at the edge and demands goods, animals, or a person.
   Give, and they leave; refuse, and the same warband attacks.
@@ -675,14 +675,15 @@ branch, generating the pawns only when they are about to spawn (`skills/rimworld
   (LFB). Reject: LFB's day-scaled garrison points (to ~4,400 at day 200), STE's damage and mood
   multipliers, Rimesis' skill/gear ladder and ×1.5 retaliation points, RPF's points bonus for
   refusing, BI's unscaled 150-bug horde.
-- **Small fixed crew, 3-8** [§1; card C07 answered 2026-10-10]. Every joiner path carries the population gate
+- **Small fixed crew: six founders, and only Jawas are crew** [`design/truestore/jawa_clan.md`]. Any
+  other person aboard is a slave or a guest, never a recruit. Every joiner path carries the population gate
   (§1, trap 8); recruitment, slave stock and the Stranded recruit branch become *settings* whose
   default the user sets. Losing a founder (TD demand, kidnap) is a campaign beat with a rescue
   path, not an accident of a 0.15 weight.
 - **Scarcity** [§1, §4 test 3]. Payment is in what is scarce here (water, fuel, ship parts, a
   crew member's time on a journey), not silver; MFI's silver-for-service dialogs are the
   counter-example.
-- **Vanilla Randy** [`SCENARIO_SETTINGS_SPEC.md` R-S7 as cited in batch_04]. Custom pacing is
+- **Vanilla Randy**. Custom pacing is
   added as comps patched into `StorytellerDef[defName="Randy"]/comps` or as our own components
   enqueuing into `incidentQueue`; no new storyteller. Card C09 (answered 2026-10-10)
   dropped STE. Its eight incident-category patches are cheap to reproduce in our own patch; nobody has

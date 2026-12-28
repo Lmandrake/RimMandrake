@@ -68,7 +68,7 @@ On every successful `Ignite()`, early or not:
   top of that scale. Since the band boundary is 80, every clan lands on **Exposed** whatever it was
   before: interval ×0.5, and the top of the raid-points curve.
 - **`EmpireSearch.RaiseFloor(2, "the lake blew")`**. The ladder design sets this floor for events
-  the Empire cannot un-see (`empire_escalation_ladder_design_2026-10-02.md` §4: a Route 6 leak, or the
+  the Empire cannot un-see (`design/truestore/the_game.md`: a Route 6 leak, or the
   droid line being discovered). The blast is the same kind of event but is not a Route 6 leak (§6);
   only the number is shared. A blast with the codes in hand is the same event to everyone watching.
   Probes never open a ladder again, on any tile, for the rest of the game. Route 6's maximal floor of
@@ -109,7 +109,7 @@ own trigger, as the Chill's ban on ignition without a hot source already require
 ## 4. The garrison
 
 **Where.** On every successful `Ignite()`, unless the lab is already `Lost`, a **new site appears at the island crag, tile 5873**, the
-lab's access (`the_propane_lakes.md` §8). This is card 9's *"map change"*. It is a fixed tile from
+lab's access (`design/truestore/the_road_to_the_war_lab.md`). This is card 9's *"map change"*. It is a fixed tile from
 one authored constant, placed once by one in-game event: the same shape as the reinfection nodes,
 and not worldgen. A pre-blast `RUT_WarLabSite` there, if the held bridge placement has run, is
 replaced by the revealed one.

@@ -52,6 +52,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
 - It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]
 - The ring of mountains round the Scald is not natural in its cause: an asteroid that the makers threw made the basin and raised the ring, and the Forge was bored into it (2026-12-28). `deep_history.md` has the order of the ages. [HISWORDS:4093] [HISWORDS:4094]
+- DELEGATED (the redraw of 2026-10-20, for his words "I would also like to make the world's mountains make sense"): each range has a cause. The Dew Horn is a set of broken spurs that the impact at the Scald threw outward, not a second ring. The crags of the night side are narrow wrinkle ridges, squeezed up as the cold crust shrank. Only the crest of the Cratercrown, the rim of the Scald, cannot be crossed; every range has foothills, and every river is born in high ground. [HISWORDS:2007] [MOUNTAINS:43-60] [MOUNTAINS:65-68]
 - The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]
 - The three water seas are the Scald, the Twilight Sea and the Grey Sea. The Scald is freshwater, and the rivers flow out of it (2026-09-12); its water is boiling and nobody can drink it. The Twilight Sea and the Grey Sea are far saltier than any sea should be: they give food and mass, never drink. [HISWORDS:849] [WORLD:30-32]
 - Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]
@@ -86,9 +87,14 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - There is no belt of Horror Wastes. The two Helix outposts, Cold Stores and Farside Station, stay on whatever terrain is there (his card of 2026-12-01). [HISWORDS:3084]
 - The total darkness is full of life with an alien chemistry. Most of it attacks on sight and none of it can be eaten. It is the opposite of the deep desert: absence kills there, presence kills here. [WORLD:58-61]
 - The world is made of regions, not noise: a volcanic fire coast, vast unbroken desert seas, one cluster of ancient works (the Rust Cathedral), and forests on mountains that bleed rivers. [WORLD:125-128]
+- Named lands beside the biomes (2026-08-16): the Nightspill, a tongue of cold that reaches onto the day side by the Twilight Sea; the Sunreach, a gulf of warmth that reaches into the night on the Grey side; the Dew Belt, a long, low, still very dry land from the terminator sunward, where cool air lets fog form far into the day side and moisture farmers live; and the Salt, the retreating shore of the Grey Sea with its salt flats, a lawless place. [WDEF:230-233] [WDEF:397-409] [DEFINITION:201-210]
+- The night side has the place of space in this campaign, because the Empire holds the orbit: a far country to explore. A colony can live there only late, with a ship heavily fitted with heaters, weapons and gear for survival. Its air can be breathed: the cold kills, and nobody needs a vacuum suit (2026-08-16). [WDEF:131-138] [WDEF:154-155]
+- Settlements stand in tight groups, by the seas, by the rivers and on the old industrial ground, with enormous empty land between them. Some springs and oases have no explanation at all. Great fields of solar collectors stand near many large settlements, and rusted, broken ones at the abandoned mines (2026-08-16). [WDEF:363-368] [WDEF:379-381]
+- Canon of 2026-08-16: the Hopeless Call, a Rakatan array on the night side, repeats for ever an ancient code that nobody understands any more, in a place that nobody finds worth the trip. [WDEF:425-428]
 - Every kind of land answers four questions: what is plentiful there, what it denies, what rare wealth it holds, and what threat drives the crew out. [WORLD:115-117]
 - Wealth of the land (a quarry, a well, a deep drill, a wreck) can be worked and can never be built by the player. It is bound to its place. [WORLD:118-119]
 - The base game's own ancient things (the sealed box with sleepers and loot, Earth junk, crashed ship parts) are shut off. Our own places stand instead: fourteen kinds, each made for its land, each holding a part that can heal the ship (his card of 2026-12-24). [HISWORDS:3770]
+- His plan for the map (by 2026-09-05): every tile holds something made for it. Most of these are small: "ancient mystery, a small unique resource, a place of natural abundance". A find that moves the plot comes about once in two or three tiles. Some tiles are full of finds, such as gas geysers with a working refinery on them, held by people of the faction that owns the land. [HISWORDS:75] [TILES:23-29] [TILES:33-36]
 - The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: "I would prefer not to have yet another biome but just inject such things with inhabited as needed." He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]
 - Wrecks still fall on the Fall Line, so its salvage is the one wealth of the planet that renews itself. [FALL:96-98]
 - The creatures of the Fall Line are not animals of a biome. They arrive with wreckage and events: "there are simply events and subregions where you can meet them" (2026-09-20). [FALL:189-193]
@@ -132,7 +138,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | FORGE | `old-designs:design/concepts/TheForge/design.md` |
 | STORMWALL | `/home/mandrake/hansolo/concepts/Stormwall/WORDS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
-| WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| WORLD | `old-designs:design/Jawa/reconciled_lore/02_world.md` |
 | DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |
 | DUNES | `/home/mandrake/hansolo/concepts/MovingDunes/DEEP_PASS.md` |
 | CANON | `infrastructure/state/canon.yml` |
@@ -159,3 +165,6 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | PLANTGROWTH | `old-designs:design/Jawa/worldbuilding/explosive_plant_growth_design.md` |
 | FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | CAVERNS | `old-designs:design/Jawa/proposals/underground_caverns_deep_design.md` |
+| WDEF | `old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md` |
+| MOUNTAINS | `old-designs:design/Jawa/worldbuilding/mountain_system_2026-10-20.md` |
+| TILES | `old-designs:design/Jawa/worldbuilding/tile_augmentation_catalogue.md` |

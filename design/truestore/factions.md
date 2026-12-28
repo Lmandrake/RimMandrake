@@ -225,6 +225,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Each person fits the people it lives among: the Hutt world is "a pretty terrible, cutthroat place"; the moisture farmers are "libertarian and generally pretty decent". [HISWORDS:370]
 - "those who die when you aren't watching are simply... forgotten." No page and no message counts them. [HISWORDS:371]
 - Each people has its own childhoods, working lives and traits, at least five, ten and fifteen of them, and he took the whole roster as it is (2026-08-29). [FLAVOR:15-20] [FLAVOR:124-130]
+- PROPOSED (gathered on 2026-08-22), how each people builds: the Homestead behind sandbags and not full walls, with vaporators and cisterns as the heart of the place; the Tribes in stone huts, caves and bedrolls that they can leave; the Moot, the Hive and the Junkers under the ground; the Wildsteam open, without walls, in the trees; the Free Droids with a charging hall and with no beds and no food stores; the Compact behind layered walls around its cistern halls; the Helix in clean labs and sealed vaults; the Hutts with a throne room and a walled cistern; Blackstar in small guarded compounds that buy their food and water. [STRUCT:326-337]
 - Which races live with which people is his own table (`design/Jawa/worldbuilding/review/race_faction_assignment.prefill.json`), and it wins over every list in prose. The most common races: humans in the Empire, with a few Echani, Chiss and Chadra-Fan; Hutts, Klatooinians and Nikto in the Cartel; Abednedo, humans, Ithorians, Mirialans and Pantorans among the Homestead; Tusken among the Tribes; Lasat and Wookiees in the Wildsteam; Mon Calamari, Quarren and Nautolans in the Deepwater; Arkanians in the Helix; Nagai and Zygerrians in the Blackstar; Chadra-Fan, Feeorin, Gamorreans and Gand among the Junkers. The Hive is all Geonosian and the Moot all Jawa. [EMPIREGAP:204-209] [RACES:1]
 - PROPOSED, how each people stands to its own who are held captive: the Hutts and the Moot pay; the Deepwater pays promptly, in silver and water, never above a fixed limit; the Empire takes back or erases and never buys; the Hive neither pays, trades nor rescues; the Helix hunts what escaped; the Wildsteam come to free their own. [FLAVOR:239-240] [FLAVOR:294-295] [FLAVOR:357-359] [FLAVOR:379-386]
 - A person whom the clan sells to a place stays there and lives on there. [HISWORDS:372]
@@ -239,7 +240,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |
+| FACTIONS | `old-designs:design/Jawa/reconciled_lore/04_factions.md` |
 | CANON | `infrastructure/state/canon.yml` |
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
@@ -273,3 +274,4 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | EMPIREGAP | `old-designs:design/Jawa/worldbuilding/EMPIRE_GAP_AUDIT.md` |
 | RACES | `design/Jawa/worldbuilding/review/race_faction_assignment.prefill.json` |
 | FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| STRUCT | `old-designs:design/Jawa/bridge/STRUCTURE_TEMPLATE_ENGINE_SPEC.md` |

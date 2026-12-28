@@ -52,7 +52,7 @@ History of the ticket:
 
 - `BAZAAR_STOLEN_GOODS_PROPERTY_1` (open): the scanner modules `RM_ManifestDecoder` and `RM_TransponderScanner` of The Bazaar. This concept connects to them and is not built into them.
 - `RUT_FallLineWreckFall` and the Fall Line wrecks: see the draft below, section 1a.
-- `design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md`, option E "Reading the wreck (survey)", and `design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` section 3e: both point here (draft, section 1d).
+- `old-designs:design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md`, option E "Reading the wreck (survey)", and `design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` section 3e: both point here (draft, section 1d).
 - `design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md` section 3e names "a manifest note (`FALLZONE_LOST_CARGO_QUESTS_1`)" as a payload that the wreck fall could carry.
 
 ## The design draft of 2026-10-09 (BENCH, for his review; nothing built; whole text)
@@ -86,7 +86,7 @@ All paths are under `/home/mandrake/rm/bench` (Windows mirror `D:\Luke\dev\RimMa
 | Weathering `RUT_WreckWeathering_FallLine` ("fresh-fallen", loot tier +1, `extraLoot RUT_SalvageLoot_Imperial`) | `src/RimUtinni/UtinniPatches/Defs/RM_WreckWeatheringDefs/RUT_WreckWeatherings.xml`, `.../ThingSetMakerDefs/RUT_SalvageLoot_Imperial.xml` | built |
 | Fall Line tile mutator `RUT_FallLine` + the arrivals incidents `RUT_FallArrival` (2.0), `RUT_FallSurvivor` (0.8), `RUT_LabRatFalls` | `src/RimUtinni/FallLineArrivals/` | built |
 
-Lore that binds it (`design/Jawa/worldbuilding/biomes/fall_line.md`, ruled 2026-09-05): wreckage is
+Lore that binds it (`design/truestore/the_world.md`, the Fall Line, a named region; ruled 2026-09-05): wreckage is
 **fresh and renewable**, "a slow rain of other people's ruined machinery"; "**Exogenous organics** — falling
 stores and cargo"; salvager camps, "nobody's faction"; and **"The Empire claims the salvage rights … It cannot
 enforce any of it past bowshot of the garrison"** (Ashgarrison).
@@ -109,7 +109,7 @@ enforce any of it past bowshot of the garrison"** (Ashgarrison).
 
 ### 1d. Pitches that already point here (unruled)
 
-- `design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md` option **E, "Reading the wreck (survey)"**:
+- `old-designs:design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md` option **E, "Reading the wreck (survey)"**:
   an Intellectual survey job that sometimes yields "a manifest line pointing to cargo still out there". Its
   own warning: *"each lead needs a quest to point at. Without content it is a tooltip."*
 - `design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` §3e lists fall-zone lost cargo as a hoist site.

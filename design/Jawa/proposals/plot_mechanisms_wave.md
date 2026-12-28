@@ -1,5 +1,5 @@
-<!-- status: DRAFT PROPOSAL for owner review — written AFK 2026-09-05 on the owner's brief, not ruled. Design only; no code, no defs, nothing deployed. -->
-# Plot mechanisms wave — the raid redesigner, aftermath hostilities, and what the plot still lacks
+<!-- status: PROPOSAL, 2026-09-05, not ruled. Build spec of the ticket PLOT_MECHANISM_MODS_WAVE_1. The roster of Part 1 and Part 2 are built (`src/RimMandrake/RaidRedesigner`, `src/RimMandrake/Aftermath`); the redesign of raids in Part 1 is HELD. The story is in `design/truestore/`, and those pages win over this one. -->
+# Plot mechanisms wave — the raid redesigner and aftermath hostilities
 
 Grounding: `llm_driven_mods_deep_design.md` (the Oracle consumer roster and the
 owner's 2026-09-02 rulings — baseline prescripted, LLM-enriched when available;
@@ -7,11 +7,9 @@ budget per real-world hour, not per game day; the LLM may later *arbitrate*
 whether the game reacts, not only talk), `design/RimMandrake/llm_ingame_wiring_spec.md`
 §2b (raids as a LEGAL MENU + a persisted named-antagonist roster — already law;
 this doc is that section built out), `src/RimMandrake/Oracle` (the shipped
-client: async `Task.Run` → `MainThreadQueue` delivery, hard timeout + one retry
-on 408/429 only, kill switch, blank-key silent fallback, register-lint
-validator, `godsBudgetPerDay`), `reconciled_lore/*` and `first_contact_chains.md`,
-`divine_satiation_engine.md`, and the live mod list (595 active in
-`ModsConfig.xml`, read 2026-09-05). The narrator is the ship's repurposed
+client: async delivery on the main thread, hard timeout, kill switch, silent
+fallback, register-lint validator, `godsBudgetPerDay`), `design/truestore/`
+(`factions.md`, `nine_gods.md`, `the_story.md`) and `first_contact_chains.md`. The narrator is the ship's repurposed
 original mind — hidden, non-egoic, a VOICE that narrates and never converses.
 No god narrates; Ohm is one tenant of nine.
 
@@ -23,15 +21,11 @@ every mechanism here ships its deterministic baseline FIRST and the Oracle only
 enriches; **(3) anti-exponential / §19.5** — nothing here is a bigger number;
 danger changes in KIND (composition, arrival, who, why), never in stat.
 
-Two facts about the shipped Oracle that every part below depends on:
-- `mandrake.rm.oracle` is **not in the live 595**; it ran on the 22 s minimal
-  list only (`ORACLE_EXPERIMENT_SPIKE_1`). Everything here assumes it is
-  promoted to the full list before any consumer goes live.
-- `OracleHttpClient` hard-codes `max_tokens: 200` and a two-string
-  (system, user) shape. Part 1 returns a JSON object of ~600–900 tokens, so the
-  client needs a per-call `maxTokens` and a `response_format: json_object`
-  request flag (both one-line additions; the hand-rolled JSON writer already
-  escapes correctly). Not a redesign — noted so nobody is surprised.
+Two facts about the Oracle that every part below depends on:
+- `mandrake.rm.oracle` is in the live mod list.
+- The Oracle uses no API key and no HTTP endpoint (the user, 2026-09-05): each
+  call to a model goes through the `claude -p` command. Part 1 needs a JSON
+  object of ~600–900 tokens back from one call.
 
 ---
 
@@ -156,7 +150,7 @@ scars, missing arm, and the casket saw we took, not a regenerated lookalike.
 | a prisoner is released | `Pawn_GuestTracker.SetGuestStatus(null)` with `Released` | `RELEASED` — the one who owes us, or hates us for the mercy (the LLM decides, the dossier records only the act) |
 | a caravan/visitor is robbed | `mandrake.rm.property` `TakingEvent` resolved against a non-player pawn (the fabric already records witness + confidence) | `BETRAYED_TRADER` |
 | a colonist is kidnapped | `Faction.kidnapped.Kidnap` postfix — the KIDNAPPER is the friend, the victim a slot for a rescue-return | `KIDNAPPER` |
-| a wandering ancient is woken and leaves | ShipMemory / VaultDungeons wake signal | `WOKEN_ANCIENT` (Part 3 — the Reclamation reads this) |
+| a wandering ancient is woken and leaves | ShipMemory / VaultDungeons wake signal | `WOKEN_ANCIENT`  |
 | a Named Hunter (Blackstar) is captured/freed | guest status changes on a `Blackstar` pawn | `NAMED_HUNTER` (the canon truce token) |
 
 **Meaningful Encounters** (`sirdarkelf.meaningfulencounters`, live) lets the
@@ -204,8 +198,8 @@ Threads are finite by construction; the roster is not a villain generator.
 No new pawn kinds, xenotypes, gear or stats — composition is a choice among
 the faction's own options at the storyteller's own points. No authored
 BackstoryDefs at runtime — the "backstory" lives in the letter, the nick, the
-relation line and the roster, never a def. No panel. Hutt Cartel never appears
-in a raid (canon) and `raidsForbidden` factions are never offered — both fall
+relation line and the roster, never a def. No panel. A Hutt never appears
+in a raid (`design/truestore/factions.md`) and `raidsForbidden` factions are never offered — both fall
 out of the menu, not of a special case. Quest raids and the Empire pursuit's
 own arrivals pass through untouched.
 
@@ -242,7 +236,7 @@ combat seam exists yet — verified by reading `Ninefold/Source`).
 |---|---|---|---|---|---|---|
 | 1 | **Regroup and return** | ROUTED with ≥ 3 survivors or any roster CAPTAIN | 2–6 days | day −1: a lone scout of that faction spawns at an edge, `mindState.exitMapAfterTick` ≈ 1 h (the vanilla wanderer-leaves route), Narrator line *"Someone counted your doors today"* | same-faction raid at storyteller points, composition biased to the COUNTER of what beat them (walls → sappers/breach strategy; turrets → smoke/shield-heavy options; open-field → ambush arrival) — a menu choice, LLM-picked if Part 1 is live, C# heuristic otherwise; recalled old friends ride | Sh'kaar +; Ishko − if the scout was not killed unseen |
 | 2 | **The allies arrive** | REPELLED/ROUTED faction A has a canon ally B not friendly to the player | 3–8 days | letter in B's livery: why they come | raid by B, Part 1 letter names A as the reason | — |
-| | *the alliance table (v1's "fiction-only" hostilities, given exactly one mechanism)* | `RM_AlliancePairDef {a, b, weight}`: Geonosian Hive ↔ Free Droid Enclaves (formal, with trade); Junkers ← Enclaves (fuel dependency, one-way); **Blackstar ← anyone who can pay** (Hutt after a theft from them, Empire after a pursuit loss, Helix after an escaped Asset) — this is the ONLY way Blackstar is ever hostile, per canon | | | | Mob'Unloo: a Blackstar hire after a robbery is "the ledger comes due" |
+| | *the alliance table (v1's "fiction-only" hostilities, given exactly one mechanism)* | `RM_AlliancePairDef {a, b, weight}`: PROPOSED pairs: Geonosian Hive ↔ Free Droid Enclaves (formal, with trade); Junkers ← Enclaves (fuel dependency, one-way); **Blackstar ← anyone who can pay** (Hutt after a theft from them, Empire after a pursuit loss, Helix after an escaped Asset) — this is the ONLY way Blackstar is ever hostile, per canon | | | | Mob'Unloo: a Blackstar hire after a robbery is "the ledger comes due" |
 | 3 | **Scavengers on the field** | ≥ 6 non-colony corpses or ≥ 3 wrecks unburied 24 h after a battle on a surface map | 1–3 days | vultures/desert scavenger animals gather (a small `AggressiveAnimals`-style spawn set to leave, not hunt); hull heat vents tick | Junkers arrive — *"scavengers who arrive second and kill whoever arrived first"* — steal-then-leave strategy, `attackTargets` = the wreck cells (vanilla `IncidentParms.attackTargets`) | Ishko: burying within a day is already his piety; Rekko − if we let repairable wreckage rot |
 | 4 | **They come for their own** | prisoners of faction F held ≥ 3 days, F hostile | 4–10 days | comms chatter letter; for Blackstar an EXCHANGE offer letter instead (canon: honoured exchanges, no ransom); for Hutt a ransom demand (`geojak.tributedemand` covers extortion for goods and already ships the "pay or raid" fork — reuse its dialog, do not rewrite) | rescue raid with `attackTargets` = the prison cells; Deepwater and Homestead never (raidsForbidden) | Oomo + when kin are ransomed home the other way; Mob'Unloo reads any exchange as a deal |
 | 5 | **Sh'kaar's escalation** | Sh'kaar band crosses Content, then Exalted | continuous | the signature kit: +2° aboard, bell tolls, sun glare; Narrator dread | **Content:** arrival modes lose the gentle options (edge walk-in removed from the menu — drop-in, sappers, tunnels remain), animal manhunts queue on the god's clock, Ishko's "raid that did not come" boon is suppressed. **Exalted:** ONE "the sun's regard" raid — the most-wronged faction, every living old friend of theirs recalled at once, storyteller points untouched | the escalation meter made mechanical; **calm levers** (canon): a prisoner death-match or execution → Sh'kaar −, Zizzik +; releasing a prisoner into the desert → Sh'kaar −; three battles declined (raids that timed out while we hid) → cools |
@@ -265,69 +259,3 @@ combat seam exists yet — verified by reading `Ninefold/Source`).
 - With Part 1 live, every payload raid passes through the redesigner and its
   letter can SAY it is an aftermath. Without it, each rule ships a templated
   letter naming the cause — the prescripted baseline.
-
----
-
-## PART 3 — Plot-gap analysis: what the plot AS WRITTEN still needs
-
-Method: each designed arc, dungeon, quest and win path in `09_arcs_dungeons_quests.md`
-(and the mechanisms the other lore files lean on) checked against (a) our 66
-shipped/in-progress mods across the three tiers and (b) the 595-mod live list.
-"Covered" means a mechanism exists, not that it is verified live; "partial"
-names what half exists. One-line proposals only; none is ruled.
-
-| arc / need | what the plot needs | coverage | proposal |
-|---|---|---|---|
-| **Pursuit spine** — Empire orbital detection, exit under a growing season, dark/covered tiles PAUSE the clock | a per-tile clock with a pause rule | `mandrake.rut.empirepursuit` (ScenPart port) covers the pursuer; **the dark-tile pause is UNVERIFIED in its source** | read `RuthlessPursuingMechanoids.cs` for a tile predicate; if absent, add a `RUT_PursuitShelter` tile test (biome dark / roofed / underwater) before anything else — the campaign's stated core loop depends on it |
-| **HIDE — the third verb** (under water, in the dark) | concealment from pursuit as a mechanic; Deepwater diplomatic price for water tiles | `mandrake.rm.visibility` (colony visibility stat) — partial; GravTide was "under evaluation" 2026-08-13 and is NOT in the live list | fold visibility into the pursuit predicate (above) and drop the GravTide dependency; the verb is a stat + a tile test, not a mod |
-| **Flight hardware earned mid-game** | thrusters/tank/console as a research-and-materials earn | Odyssey + `vanillaexpanded.gravship` + research retag — covered | none |
-| **Rakata reversal — vaults (garrison / flesh / sleepers)** | six sited vaults, thaw-gate quest, wake/loot/leave payoff ladder | `mandrake.rut.vaultdungeons` (KCSG layouts generated), `VaultDungeons` defs — layouts only; **no QuestScriptDef, no thaw signal, no sleeper AI** | one `RUT_VaultThaw` QuestScriptDef family (per `rimworld-quests`: node tree at offer, signals to the map) — the biggest single gap between "map exists" and "arc plays" |
-| **Assailant flesh dungeon** | the wordless reveal; Anomaly fleshmass toolbox used ONLY here | Anomaly content at zero except this exception; spec drafted, **nothing built** | `ANCIENT_WAR_LAB_1` is the owner's sitting; no mechanism gap beyond the thaw quest above |
-| **The woken claim the ship** | a woken sleeper challenges possession of the Utinni | **nothing** | a `WOKEN_ANCIENT` roster role (Part 1) + one QuestScriptDef: *the Claim-Conflict* — demand, refusal, departure with a grudge; feeds the Reclamation |
-| **The Reclamation** (late game: every woken ancient + the Helix turn hostile, one event) | a persistent list of who was woken, a Helix flip, one authored assault, permanent neutrality after | **nothing** — and no engine tracks "everyone you ever woke" | the old-friends roster IS that list; the Reclamation is Part 2's rule 5 Exalted shape with `WOKEN_ANCIENT` + Helix as factions and a post-battle `Faction.SetRelation(neutral)`; two authored scenes after (Helix's true heart, the Cathedral's refusal) are letters |
-| **Antiquities — the Recovery Raid** (sold urns persist at the buyer's settlement) | items that persist in a settlement's inventory and a raid to retrieve them | `mandrake.rut.antiquities` slice 1 (tree + items + reading loop); `Inhabited`'s `InhabitedStock` persists settlement stock — partial | an `RUT_UrnLedger` that writes each SOLD urn into the buyer's Inhabited stock and marks the settlement as the LOST-ledger target; the raid is vanilla settlement attack |
-| **Antiquities — the Empire urn-hunt** | Empire raids that target urns, destroying not looting | vanilla `IncidentParms.attackTargets` exists; nothing uses it for urns | Part 2 rule: Empire raid with `attackTargets` = urn stacks, `canSteal = false`, a destroy job on reach |
-| **Antiquities — the Call-Out at VOICE** (called-out ancients stand down and LEAVE) | a running hostile lord replaced by an exit lord on a signal | **nothing** | a `RUT_CallOut` ability/ritual that, for `WOKEN_ANCIENT` pawns on the map, swaps their lord to `LordJob_ExitMapBest`; the Testament urn spawns at the edge on exit |
-| **Geonosian Alliance** (a protected base for ship/urn tech, until the Empire erases them) | a quest-shaped alliance + a scripted settlement destruction | `mlie.morefactioninteraction` adds diplomatic events (partial: alliances-by-event exist, not this one); `faction_semipermanent_bases_seed.md` is a seed | one QuestScriptDef with a timer; the erasure is vanilla `DestroyedSettlement` on their two sites + a Part 2 "allies arrive" fires for the Enclaves |
-| **Rust Cathedral sacrilege** (~10 sacred buildings, −15 each, hysteresis −75/0) | goodwill loss for destroying faction-owned buildings on a NON-settlement map, with hysteresis | **nothing** — vanilla only penalises on settlement maps | `RM_SacredStructure` ThingComp: on destroy/deconstruct by player → `TryAffectGoodwillWith(−15)`; hysteresis is a 2-line `FactionRelationKind` rule in the same comp |
-| **The Cathedral is a MIND** (favours droids, tolerates the clan because the ship vouches, grants gravtech boons at risk) | a non-faction actor with attitude | **nothing**; v2 by register | park: an Oracle consumer of the gods bucket with its own register block (the wiring spec's Sarlacc footnote pattern) |
-| **Nine-claimant ship — the satiation inputs** | every god's (a) ambient channel wired | `mandrake.rm.ninefold` has 5 hooks (birth, deconstruct, repair, mental break, research). **Missing: battle (Sh'kaar), trade completed (Mob'Unloo), launch/rooted clock (Ta'Baa), coupling (Oomo — birth only), ambush-from-cover / unseen (Ishko), droid online (Ohm), scrapping-the-REPAIRABLE (Rekko — deconstruct fires on everything)** | Part 2's recorder supplies battle; add `TradeDeal.TryExecute` postfix, a launch/rooted tick, `Lovin` job postfix, a fog/unseen check at raid close, Droidworks' power-on signal, and `ListerBuildingsRepairable` membership at deconstruct — seven small patches, one item |
-| **First-contact chains** (nine unveilings, five beats each, signature kits) | nine scripted incident chains + toll sounds + light palettes + letter liveries | **nothing built**; sounds and letter defs unauthored | one `RUT_FirstContact` IncidentDef per god gated on Ninefold band + a `veiled` flag; kits are SoundDefs + a hull-light Comp — after the inputs above exist, or the chains fire on nothing |
-| **Boons and curses matrix** (extreme-band outcomes as opportunity/mood/narration) | a per-god effect table keyed on band | Ninefold tracks bands; **no effect layer** | `RUT_GodEffectDef` rows (thought / incident-queue bias / letter) run by a Ninefold band-change signal; §19.5-legal by def shape (no item field exists) |
-| **The pantheon-wide actuator seizure / restraining bolts on the ship** | a starved front god seizes doors/lights; bolts as the clan's answer | **nothing** | v2; the hull-light Comp above is the substrate |
-| **Succession clock** (Nekko Vok ages; harsh covenant; active-clan cap 5–7; overflow fosters out; honourable exile of the spent) | an active-roster cap with a foster-out verb and an exile rite | `vanillaexpanded.outposts` covers "foster out" as a place; **no cap, no exile rite** | `RUT_ClanCovenant`: a soft cap thought (over-cap → Ta'Baa/Oomo mood pressure) + one Ideology ritual "the Unburdening" that moves a pawn to an outpost with honour |
-| **Love-gate** (the clan does not recruit; membership by romance; slaves naturalise through love) | recruitment blocked; a slave→colonist route gated on a romantic relation | Romance/Intimacy mods live; `mandrake.rsw.jawarules` scope unverified; **no gate** | `RUT_LoveGate`: a Harmony guard on recruit/emancipate that requires a Lover/Spouse relation with a clan member for non-hatched pawns; one ritual "the Taking-In" as the ceremony |
-| **The mood economy** (any Jawa's death grieves the clan — even an enemy's — every Jawa acquired is a celebration) | bespoke ThoughtDefs keyed on xenotype | **hand-authored work still owed** | four ThoughtDefs on `MandrakeJawa` death/acquire with scaled stages; no mechanism gap, just authoring |
-| **Cold Nursery** (eggs ruin above 32 °C) | temperature-gated egg viability | `mandrake.rut.birthhatchdemo` — a DEMO | promote the demo's ruin rule to the real hatch pipeline; verify the 32 °C constant is read, not hard-coded twice |
-| **Droid-theft heist** (secret of manufacture stolen from the Geonosian Hive, one-time unlock, Griz's arc) | a quest whose reward is a research unlock held at a hostile site | `com.makeitso.configurabletechprints` is live (techprint gating); Droidworks platform in build | the secret IS a techprint item placed at the Hive's settlement via Inhabited stock; the quest is "The Claim" shape with a settlement target |
-| **"The Claim" v1 quest** (wreck, timer, race) | a race-to-a-wreck quest | `mandrake.rm.salvageclaim` + `mandrake.rm.strandedquest` exist — status of the timer/race unverified | verify both play end-to-end on a quicktest; if the RACE (a rival caravan walking) is missing, that is the gap |
-| **Strangers are situations** | joiners stay on; enslave or love-gate | vanilla + slavery mods — covered | none |
-| **Tusken water raid** (steal-and-leave) | a raid strategy that takes water and leaves | vanilla `StealThenLeave`-family strategies exist; **water as a steal target does not** | v2 as ruled; Part 2's `attackTargets` = water containers is the one-liner when the time comes |
-| **Blackstar truce token** (free a Named Hunter — the only lever on a permanent enemy) | remembering WHICH Blackstar pawn was captured and freed, and a goodwill route on a `permanentEnemy` | **nothing** | the roster's `NAMED_HUNTER` role + Part 2 rule 4's exchange letter; the "truce" is a faction-wide raid-cooldown flag, not goodwill (vanilla forbids goodwill on permanent enemies) |
-| **Hutt tribute demands** | pay-or-raid extortion | `geojak.tributedemand` + `leo.raidprotectionfee` — covered twice; **pick one** | keep Tribute Demand (faction-appropriate forces, arrival modes); cut Raid Protection Fee via Cherry Picker to avoid two extortion letters a season |
-| **Shop CUSTOMER layer** (visitors bring broken droids) | a quest pack on top of Droidworks | **nothing**; ruled "pack on top" | after Droidworks lands; Inhabited cast pawns are the customers |
-| **Inhabited** (named residents the world remembers) | built | `mandrake.rm.inhabited` + `rut.inhabited` — v1 code, casts authored | none; it is the substrate Parts 1–2 lean on |
-| **Win path — grand coalition** | inter-faction diplomacy the player can broker | `mlie.morefactioninteraction` (partial: faction events, no player-brokered alliance) | v2 as ruled; note MFI as the base, not a new mod |
-| **Win path — Hutt ledger** | a debt ledger with the Hutts that can be paid down | **nothing beyond goodwill** | v2; Mob'Unloo's ledger and the Hutt's are the same number — one `RUT_Ledger` GameComponent when the time comes |
-| **Narrator voice in v1** (pre-authored letters, "Previously on…" recap) | letter corpus + a per-load recap | `narrator_corpus/` exists; Oracle spike on the minimal list only; **no recap consumer** | promote Oracle to the live list; the recap is the cheapest consumer in the roster and needs no LLM to ship its baseline |
-| **Sarlacc, They! ant nests, Force powers, water currency** | v2 gravity wells | v2 by ruling | none here |
-
-### The five most critical gaps, in order
-
-1. **The vault thaw quest family** — six vault maps exist as layouts and NOTHING
-   makes them play; the reversal, the sleepers, the claim-conflict and the
-   Reclamation all hang off it.
-2. **Ninefold's missing inputs** — four gods have no ambient channel at all
-   (Sh'kaar, Mob'Unloo, Ta'Baa, Ohm), so the first-contact chains, the
-   boons/curses matrix and Part 2's god rules would fire on a number that never
-   moves. Seven small patches; one item.
-3. **The pursuit's dark-tile pause** — stated as the core loop's rule, unverified
-   in the ported ScenPart; if absent, the "decide what to leave behind" rhythm
-   does not exist yet.
-4. **A memory of people** — the Reclamation, the Blackstar truce, the woken
-   claim, recurring villains and the Testament all need the same thing: a
-   persistent roster of encountered NPCs. Part 1's `GameComponent_OldFriends`
-   is that roster; it is the one piece of infrastructure four arcs share.
-5. **The love-gate and the covenant cap** — the clan's two defining social
-   rules ("does not recruit", "5–7 aboard") have no enforcement, so a normal
-   RimWorld colony can still grow out of the fiction in a season.

@@ -137,10 +137,10 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 | key | file |
 |---|---|
-| ARMS | `design/Jawa/reconciled_lore/07_physics_and_arms.md` |
+| ARMS | `old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md` |
 | SUN | `/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md` |
-| CLAN | `design/Jawa/reconciled_lore/05_the_clan.md` |
-| ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
+| CLAN | `old-designs:design/Jawa/reconciled_lore/05_the_clan.md` |
+| ARCS | `old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | AWORDS | `/home/mandrake/hansolo/concepts/Arms/WORDS.md` |
 | BWORDS | `/home/mandrake/hansolo/concepts/Balance/WORDS.md` |

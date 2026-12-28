@@ -4,9 +4,6 @@ This folder is the store of Pre-Design Concepts: good ideas that the owner likes
 concept can be of any kind: a new mod, a capability for a mod that does not exist yet, a new agent, a new pipeline, a
 tool, or another kind. Each concept has its own file, so that a concept can hold much detail.
 
-The Maturation Pipeline's status page (`D:\ClaudeWork\rimmandrake\conductor\MATURATION_NOW.md`) shows, at its intake,
-how many concepts wait here and the plain name of each.
-
 ## The rules of the store
 
 - **Any seat may add a concept.** Write a new file here. You need no ticket and no ask.
@@ -15,8 +12,8 @@ how many concepts wait here and the plain name of each.
 - **More detail is better.** Copy everything that is known. Never shorten a concept to save space.
 - **A capability for a mod that exists does not go in the store.** Such a capability goes on the next-version list of
   the mod: `D:\Luke\dev\RimMandrake\design\concepts\<Mod>\version\next_version\README.md`.
-- **A concept leaves the store when the owner picks it.** Then the concept becomes a mod at the intake of the Maturation
-  Pipeline, an entry of a next-version list, or a ticket. Write in the concept's file where the concept went, in its
+- **A concept leaves the store when the owner picks it.** Then the concept becomes a mod that a HanSolo
+  run designs and builds, an entry of a next-version list, or a ticket. Write in the concept's file where the concept went, in its
   `- **Went to:**` line. The file stays as the record. The page does not count it, and it is never due again.
 
 ## The weekly card

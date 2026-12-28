@@ -177,7 +177,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 
 | key | file |
 |---|---|
-| SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
+| SHIP | `old-designs:design/Jawa/reconciled_lore/06_the_ship.md` |
 | CANON | `infrastructure/state/canon.yml` |
 | TERRA | `infrastructure/state/items/closed/TERRAMANUFACTURE_CANON_1.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
@@ -205,7 +205,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
 | RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
-| REINT | `design/Jawa/canon_reintegration_plan.md` |
+| REINT | `old-designs:design/Jawa/canon_reintegration_plan.md` |
 | MINDS | `old-designs:design/Jawa/waking_mind_ai_deep_dive.md` |
 | SHIELDS | `old-designs:design/Jawa/proposals/ship_shields_deep_design.md` |
 | TRIAGE | `old-designs:design/Jawa/proposals/sw_mod_concepts_triage.md` |

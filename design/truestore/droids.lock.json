@@ -45,7 +45,7 @@
      ]
     },
     "DROIDS:60-61": {
-     "file": "design/Jawa/reconciled_lore/08_droids.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "Star Wars has no abstract software; experience is woven into the body and",
       "**the head is the identity component** — it follows the droid through rebuilds."
@@ -129,7 +129,7 @@
    "statement": "A droid needs no water. That is the Jawa's advantage in a dry world. [WORLD:89]",
    "sources": {
     "WORLD:89": {
-     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [
       "   **droids none — that is the Jawa advantage stated mechanically.** Every"
      ]
@@ -168,7 +168,7 @@
      ]
     },
     "DROIDS:32-33": {
-     "file": "design/Jawa/reconciled_lore/08_droids.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "2. **Transient stun** — ion flicker, seconds; the droid may not even fall over",
       "   and resumes what it was doing; ion works *extremely well* on droids."
@@ -186,7 +186,7 @@
      ]
     },
     "DROIDS:34-35": {
-     "file": "design/Jawa/reconciled_lore/08_droids.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "3. **Downed/off** — disabled, will NOT self-reboot; an object, capturable;",
       "   reboot needs outside help: a Crafting 4 pawn [owner 2026-09-06, ruling 12]."
@@ -237,7 +237,7 @@
    "statement": "Four grades of mind. A blank droid waits and needs nothing. A mindless droid does low work and needs nothing. A programmable droid has complex skills and a mood, and no need of joy, beauty or comfort. A sapient droid has a full inner life. [DROIDS:72-77] [DWORDS:31]",
    "sources": {
     "DROIDS:72-77": {
-     "file": "design/Jawa/reconciled_lore/08_droids.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "- Tiers: **blank** (deformatted standby, no needs) / **mindless** (a REDUCED",
       "  state, not a default: low-level work only, no needs) / **programmable**",
@@ -276,7 +276,7 @@
      ]
     },
     "DROIDS:72-77": {
-     "file": "design/Jawa/reconciled_lore/08_droids.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "- Tiers: **blank** (deformatted standby, no needs) / **mindless** (a REDUCED",
       "  state, not a default: low-level work only, no needs) / **programmable**",
@@ -858,7 +858,7 @@
    "statement": "No precise electronic attack exists: droids are hardened against signals from outside. [DROIDS:93-95]",
    "sources": {
     "DROIDS:93-95": {
-     "file": "design/Jawa/reconciled_lore/08_droids.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "  faction. No precision electronic warfare in Star Wars: droids are hardened",
       "  against outside signals, and a large dish-blast area disable is the only",
@@ -940,7 +940,7 @@
    "statement": "Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:106]",
    "sources": {
     "DROIDS:106": {
-     "file": "design/Jawa/reconciled_lore/08_droids.md",
+     "file": "old-designs:design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "Immune: poison, frostbite, heat below ~300 °C. Extremely vulnerable: ion/stun."
      ]

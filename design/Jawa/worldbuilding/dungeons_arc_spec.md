@@ -1,8 +1,7 @@
 <!-- status: live -->
 # The dungeons arc — Assailant complex + six Forsaken vaults
 
-> 🔶 **BUILD SPEC, not final creative lock-in.** `FUTURE_VECTORS.md` names this arc
-> explicitly "Assailant flesh dungeon + Forsaken vault design **with the owner**" —
+> 🔶 **BUILD SPEC, not final creative lock-in.** The arc is designed with the owner:
 > full creative lock-in (exact map authoring, dialogue/letters, hand-finish
 > set-pieces) stays a bench sitting, not a solo pass. What follows consolidates
 > everything already RULED across `ASSAILANT_FLESH_DUNGEON_1` and
@@ -12,11 +11,11 @@
 > Build items: `ANCIENT_WAR_LAB_1` (§2) and `VAULT_DUNGEON_BUILD_1` (§3), in
 > `infrastructure/state/items/`.
 
-Sources this leans on, not restated in full: `reconciled_lore/03_deep_history.md`
-(the canon triad, the Assailant, the vaults), `infrastructure/state/canon.yml`
+The story is in `design/truestore/deep_history.md` (the triad, the Assailant, the vaults),
+`design/truestore/the_story.md` and `design/truestore/the_road_to_the_war_lab.md`; those pages win
+over this one. Also `infrastructure/state/canon.yml`
 (`rakata.*`, `assailant_reveal_arc`, `cradle_memory`, `anomaly_content`),
-`ANCIENTS_AS_RAKATA_SPEC.md` ("the dark half"), `vault_siting_prep.md` (the six
-sites), and `review/assailant_flesh_sheet.decisions.json` +
+and `review/assailant_flesh_sheet.decisions.json` +
 `review/assailant_flesh_sheet.html` (the 70-def content palette, owner-ruled
 keep-for-dungeon 2026-08-30). Register: `Rakata` endonym, **`the Forsaken`**
 exonym in all authored player-facing text.
@@ -76,8 +75,8 @@ systems that froze them there, and they waited out armageddon in suspended
 animation. Eventually the Chill propane liquid body filled in over the War Lab
 and forgot their story from the world... until now."*
 
-So this dungeon is the war lab (`ANCIENT_WAR_LAB_1`, `biomes/the_propane_lakes.md`
-§8) and the huge excavated crater the Rakata dug around the impact point. It
+So this dungeon is the war lab (`ANCIENT_WAR_LAB_1`,
+`design/truestore/the_road_to_the_war_lab.md`) and the huge excavated crater the Rakata dug around the impact point. It
 was "unknown and undetected at the time, and triangulated far too long after
 all hope of response had been lost" (canon.yml `assailant_reveal_arc`). It is
 not a routine map-embedded ancient horror (those occur on regular maps per the
@@ -111,7 +110,7 @@ are set by §2.10 (delegated, PROVISIONAL).
 
 The war lab lies beneath the Chill (the propane lake, `RM_TheChill`) in the
 Umbra region, under the island crag at tile **5873** that reads as the lab's
-access (`the_propane_lakes.md` §8; `the_chill_warlab_routes_spec_2026-09-27.md`).
+access (`design/truestore/the_road_to_the_war_lab.md`; `the_chill_warlab_routes_spec_2026-09-27.md`).
 Region **The Umbra** is the named gazetteer region (`ASHKARR_WORLD_DEFINITION.md`
 §3). Vault V6 (tile 20853) is a separate site on the same nightside. The FDE's two deep-nightside refugee seats (Coldfire,
 The Cracking Station) are "the last waypoint, rumor carriers" (owner ruling,
@@ -147,7 +146,7 @@ location."*
   passages open, and the reveal beat (§2.6) becomes reachable. This is a
   one-way state change, a QuestNode + map signal (§2.7). `RUT_VaultHeart` is
   the proven socket: a refuelable that takes one `AIPersonaCore` and never
-  gives it back (`vault_thaw_quest_family.md` §2.1, §6).
+  gives it back (`src/RimUtinni/StructureInjectionsRUT`).
 - Gating context: entry itself is mid-campaign, after the sleeper-sympathy arc
   is established (owner ruling point 5, `ASSAILANT_FLESH_DUNGEON_1`) — the
   quest chain that leads a crew here is downstream of droid trust → Cathedral
@@ -182,8 +181,7 @@ what you came in to.** The socket is inside the door, so the order is forced.
   strike. Route 6 needs no special rule.
 
 **Who stands where, and when (the §2.5 roster against hard ban #8). RULED 2026-11-02** (owner, by
-card: "Does ban #8 bind the lab site too? → Biome map only"; the gloss is in `the_propane_lakes.md`
-§6 #8). The ban binds the biome map only. On the lab's site map, Assailant creatures appear only as
+card: "Does ban #8 bind the lab site too? → Biome map only"). The ban binds the biome map only. On the lab's site map, Assailant creatures appear only as
 specimens, and only after the wake; the mechanoids stay the lab's only guards. So the last watch is
 the only thing that ever guards the lab, and the §2.5 roster is what the lab guards and studies, not
 a guardian of it: it goes live on this site map only, after the wake. The 2026-09-07 gloss draws the
@@ -263,8 +261,7 @@ children," the droids.**
 - **Cathedral trust opens the Spire, not the war lab** (card 7, typed):
   *"Earning the Cathedral's trust allows you to enter the Spire to obtain the
   codes needed to get into the War Lab"*. Crew-led route: Cathedral trust → Spire entry
-  → codes → War Lab. Route 6 admits the crew through the Empire's breach without codes. The Cathedral still never grants the codes themselves
-  (`ashfall_research_base.md` §6).
+  → codes → War Lab. Route 6 admits the crew through the Empire's breach without codes. The Cathedral still never grants the codes themselves.
 - **The strike target is the war lab: the frozen original Assailants** (card
   11, decision taken by question card). Why the Cathedral wants it (card 1,
   typed): *"The rust cathedral wants to complete its revenge: destroy them
@@ -366,7 +363,7 @@ These are agent-drafted questions. Nothing below is ruled unless marked RULED.
 1. **What does defying the Cathedral cost?** (Since 2026-12-26 to defy it is to go for the drive against its wish; the cost, ruled that night: "Archon never trusts the Utinni again and tells them so", and it does not turn on the crew.) Trust lost, hostility, the droids' standing, the Hutt-knowledge deal (§2.6 chain)?
 2. ~~Where is the choice made?~~ **RULED 2026-11-02** (owner, by card: "Up to what point can the player still call the Cradle strike? → At the wake, gate 4"; `WARLAB_DIVE_DECIDE_JUDGES_STUCK_AT_THREE`). The point of no return is seating the core (gate 4, the wake). Before that, even after the codes open the door and even when Route 6 opened it, the crew may enter and scout the dormant approach band, leave, and still call the strike. Once the core is seated, no strike (§2.3, §2.10). Route 6 needs no special rule.
 3. ~~Is the hyperdrive the only way off the planet?~~ **RULED 2026-12-24**: no. There are many ways (`design/truestore/ways_to_win.md`), so the strike branch keeps the others.
-4. **Does leaving the planet end the game?** v1 is ruled open-ended, nothing rolls credits (`design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md` G14). What happens after the hyperdrive is fitted is unruled. So is how it relates to the older "punch through the orbital blockade" endgame (`desert_world_design.md` §4-Orbital).
+4. **Does leaving the planet end the game?** The game is open-ended and no arc rolls credits; it ends when the clan takes one of the ways in `design/truestore/ways_to_win.md`. What happens after the hyperdrive is fitted is unruled.
 5. ~~Does the breakout happen on the strike branch?~~ **RULED 2026-11-02** (owner, by card: "Does the Cradle strike skip the breakout? → Strike ends it, no breakout"; `WARLAB_STRIKE_DECIDE_JUDGES_SPLIT_TWO_ONE`). No: the strike ends the lab outright, and *"Breakout always starts"* applies to the dive. §2.10 carries it.
 
 The specimen choices and what a recovery leaves are in §2.10.
@@ -442,7 +439,7 @@ kills a reinfection node outright. It never opens by itself and is never a pet o
 
 **The breakout (start of the third act).** Failing cells release live originals into the core. They
 move outward band by band, core to interior to approach to the outer gate, the way they moved
-once before. The lab's mechanoids, the last watch (`the_propane_lakes.md` §8), attack them
+once before. The lab's mechanoids, the last watch, attack them
 as readily as the crew: two immoral forces, with the player between them.
 
 **Recover or fail: one check, at the seals.** The band boundaries carry three bulkhead seals, the
@@ -581,18 +578,17 @@ the build.
 
 ### 3.1 What they are
 
-The "breached vaults" `03_deep_history.md` already names as containing the
+The "breached vaults" that contain the
 self-replicating flesh — plus the other two triad members. Canon triad
-(`03_deep_history.md` "The vaults — three things inside"): **① mechanoid
+(`design/truestore/deep_history.md`): **① mechanoid
 garrisons** (the vault held, everything still switched on), **② the enemy's
 flesh weapons loose** (the vault was breached and lost), **③ frozen Rakata**
 (the rare emotional scene).
 
-### 3.2 The six sites — RULED, restated from `vault_siting_prep.md`
+### 3.2 The six sites — RULED
 
 Owner ruling (`VAULT_DUNGEON_CONCEPT_1` history, point 1): **all six candidates
-as proposed.** `vault_siting_prep.md`'s own header called every row a
-PROPOSAL — that flag is now stale; the table below is the accepted siting.
+as proposed.** The table below is the accepted siting.
 
 | id | tile | region | type | landmark | siting notes |
 |---|---|---|---|---|---|
@@ -604,8 +600,7 @@ PROPOSAL — that flag is now stale; the table below is the accepted siting.
 | V6 | 20853 | **Umbra** | ③ frozen Rakata (the one) | `AncientWarehouse` | deepest nightside of all six (−70.2 °C, arc 159.7°); farthest from any road/settlement (20.3°) — the rare scene is not a stop on the way to anywhere. Adjacent to the Assailant complex (§2.2) |
 
 Mix: ①×3 (V1–V3), ②×2 (V4–V5), ③×1 (V6). All six independently verified
-settlement-free by tile id against the live 121-tile settlement set
-(`vault_siting_prep.md`). **Bridge placement not yet done** — same down-window
+settlement-free by tile id against the live settlement set. **Bridge placement not yet done** — same down-window
 pass as the Assailant complex, HELD FOR the actual write.
 
 ### 3.3 Structure — one concentric grammar, varied per type (RULED)
@@ -620,7 +615,7 @@ learn the vault language across all six.
 |---|---|---|---|
 | **outer** (state warns) | disciplined, powered — walls intact, lights on, patrol routes legible | torn open from inside — breach visible, wreckage, the thing that got out left a trail | dark, frost-locked — cold-damage terrain, silence, no power |
 | **garrison** | the fight — Arsenal mechanoids at density, doctrine turrets (grav-rail artillery, Singularity Cannon class per the canon turret roster — vault doors guarded by world-enders, which IS the promise of the loot) | Anomaly-adjacent bioweapon guardians per the §6c contamination/bioweapon split — **not** the Assailant dungeon's Anomaly exception; use the campaign's existing bioweapon-class roster (`HorrorWastes`/`AB_GelatinousSuperorganism` native threats), confirm exact roster at build time | thin — this ring is mostly silence, a handful of dormant Arsenal units on standby, not a fight |
-| **core** | tech/parts payoff — Forgotten Arsenal materials/weapons (never chassis: mechanoid tech is canonically incompatible with droid parts, `03_deep_history.md`) | survival + the route to ③ knowledge — no direct loot ladder of its own | **the scene**: wake / loot / leave (§3.4) |
+| **core** | tech/parts payoff — Forgotten Arsenal materials/weapons (never chassis: mechanoid tech is canonically incompatible with droid parts) | survival + the route to ③ knowledge — no direct loot ladder of its own | **the scene**: wake / loot / leave (§3.4) |
 
 ### 3.4 Payoff ladder — RULED, restated
 
@@ -710,9 +705,8 @@ templates; not resolved this pass.
 
 Owner ruling verbatim (`VAULT_DUNGEON_CONCEPT_1` history, point 3): *"those
 vault maps should be LARGE, to add to their impressiveness (in terms of X Y
-size)."* This project's standard site map is **250×250** (`row8_build_order.md`
-— the ship-origin convention assumes it, verified via `mapSize` off the game,
-never off a note). **Proposed LARGE floor for the six vaults: 300×300
+size)."* This project's standard site map is **250×250** (the ship-origin
+convention assumes it, verified via `mapSize` off the game, never off a note). **Proposed LARGE floor for the six vaults: 300×300
 minimum**, custom dimensions per site if a specific vault's layout wants
 bigger — exact number HELD FOR OWNER, this is a floor proposal only.
 
@@ -751,7 +745,7 @@ conflict layer is its own item, not part of either dungeon build.
 
 **RULED (owner, 2026-09-01, via BENCH cards):**
 - **All six vaults are 325×325** — the vanilla `initialMapSize` ceiling, still
-  warning-free (`SCENARIO_SETTINGS_SPEC.md` §B12; `MapSizePerformanceWarning`
+  warning-free (`MapSizePerformanceWarning`
   fires only above 325).
 - **V5 gets a NEW organic landmark** (working name `RUT_Slough_GelatinousBreach`),
   not a reused garrison landmark — V5 is the second type-② vault and must
@@ -855,14 +849,13 @@ only AT the reveal.
 
 ## 4. Cross-links
 
-- **The quest layer on top of §3 is `vault_thaw_quest_family.md`**
+- **The quest layer on top of §3 is built in
+  `src/RimUtinni/StructureInjectionsRUT/Defs/VaultDungeons/`**
   (`VAULT_THAW_QUEST_FAMILY_1`, 2026-09-05): reveal via CARTOGRAPHY, the six
   vaults as quest Sites at the fixed tiles (so §3.9's six `world_commit`
   placements are now only for V5's landmark and hand-finish), the V6 thaw as a
   vanilla refuelable heart taking the same `AIPersonaCore` as §2.3, the
   wake/loot/leave branches, the ship-claim thread and the Reclamation.
-- `design/Jawa/reconciled_lore/FUTURE_VECTORS.md` — "the dungeons arc" bullet
-  now points here.
 - `infrastructure/state/items/ANCIENT_WAR_LAB_1.md` — spec/verify point
   here.
 - `infrastructure/state/items/VAULT_DUNGEON_BUILD_1.md` — spec/verify point

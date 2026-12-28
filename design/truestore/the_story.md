@@ -148,10 +148,10 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | LAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | CANON | `infrastructure/state/canon.yml` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
-| CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
-| ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
-| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
-| SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
+| CARDS | `old-designs:design/Jawa/story_sitting_cards_2026-10-10.md` |
+| ARCS | `old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
+| CAMPAIGN | `old-designs:design/Jawa/reconciled_lore/01_campaign.md` |
+| SHIP | `old-designs:design/Jawa/reconciled_lore/06_the_ship.md` |
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
 | ROUTES | `old-designs:design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |
@@ -160,8 +160,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | GDEEP | `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
 | MERGE | `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` |
-| ASHFALL | `design/Jawa/worldbuilding/ashfall_research_base.md` |
-| LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |
+| ASHFALL | `old-designs:design/Jawa/worldbuilding/ashfall_research_base.md` |
+| LEGENDS | `old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | MAP | `world/ASHKARR_WORLDMAP_tiles.csv` |
 | QANSWERS | `/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md` |
