@@ -25,6 +25,7 @@ STEPS = ["AncientJunkClusters", "ScarlandsJunkClusters", "ScarlandsJunkPrefabs",
          "AncientStockpile", "AncientPollutionJunk", "ScatterRuinsSimple"]
 W, H = 58, 30                                   # one staged field: about one screen at 32 pixels per cell
 BAD = []
+ANCIENT_COMPLEX_QUEST = "OpportunitySite_AncientComplex"
 
 with open(os.path.join(REPO, "design", "Jawa", "worldbuilding", "junk", "junk_roster.json"), encoding="utf-8") as fh:
     ROSTER = json.load(fh)
@@ -77,8 +78,15 @@ def drawn(s, target, d):
     return v
 
 
+def checked_raw(s, tool, **args):
+    result = s.raw(tool, **args)
+    if result.get("success") is not True:
+        raise RuntimeError("%s: %s" % (tool, dict(result)))
+    return result
+
+
 def junk_on_map(s, note):
-    r = s.raw("jawa/list_things", defName=",".join(sorted(SKINS)), limit=3000)
+    r = checked_raw(s, "jawa/list_things", defName=",".join(sorted(SKINS)), limit=3000)
     things = r.get("things") or []
     wrong = {}
     for t in things:
@@ -88,6 +96,35 @@ def junk_on_map(s, note):
     row("%s: every reskinned object on it draws our picture" % note, not wrong, "%d objects of %d kinds; wrong %s" % (
         len(things), len({t.get("def") for t in things}), wrong))
     return things
+
+
+def ancient_complex(s):
+    """Generate the Ideology loot quest and look on the new site's map."""
+    before = checked_raw(s, "jawa/world_objects_get", **{"def": "Site"})
+    quest = s.raw("jawa/fire_quest", questDef=ANCIENT_COMPLEX_QUEST, accept=True)
+    if quest.get("success") is False and quest.get("message") == (
+            "No QuestScriptDef named '%s'." % ANCIENT_COMPLEX_QUEST):
+        print("SKIP ancient complex: this game has no %s quest" % ANCIENT_COMPLEX_QUEST, flush=True)
+        return
+    if quest.get("success") is not True or quest.get("accepted") is not True:
+        raise RuntimeError("ancient complex quest could not be accepted: %s" % dict(quest))
+    after = checked_raw(s, "jawa/world_objects_get", **{"def": "Site"})
+    if any(len(reply["objects"]) != reply["count"] for reply in (before, after)):
+        raise RuntimeError("the site list was truncated")
+    old_ids = {site["id"] for site in before["objects"]}
+    new_sites = [site for site in after["objects"] if site["id"] not in old_ids]
+    if len(new_sites) != 1:
+        raise RuntimeError("expected one new ancient complex site, found %d" % len(new_sites))
+    site = new_sites[0]
+    generated = checked_raw(s, "jawa/world_tile_map_generate", tile=site["tile"],
+                            layer=site["layer"] or "", suggestedMapParent="Site")
+    if generated["parentCreated"] or generated["mapParentDef"] != "Site":
+        raise RuntimeError("map generation did not use the ancient complex site")
+    map_id = generated["mapId"]
+    checked_raw(s, "jawa/set_current_map", mapId=map_id)
+    if checked_raw(s, "jawa/map_info").get("mapId") != map_id:
+        raise RuntimeError("ancient complex map %s is not the current map" % map_id)
+    junk_on_map(s, "the ancient complex")
 
 
 def thickest(things, n):
@@ -136,14 +173,28 @@ with scene.open(GAME, needs={"mods": ["StarWarsPatches"], "map": "fresh:quicktes
                 wrong[a] = v
         row("staged field %d: each of %d draws our picture" % (n, len(things)), not wrong, wrong)
         look(s, (40, 40, W, H), "rows_%d" % n)
+    incomplete = False
     for step in STEPS:
         try:
-            print("step", step, str(dict(s.raw("jawa/run_genstep", genStepDef=step)))[:200], flush=True)
-        except Exception as e:                      # a step of a DLC that needs more than a live map: said, not hidden
+            result = checked_raw(s, "jawa/run_genstep", genStepDef=step)
+            print("step", step, str(dict(result))[:200], flush=True)
+        except Exception as e:
+            incomplete = True
             print("step", step, "COULD NOT RUN:", str(e)[:200], flush=True)
     after = junk_on_map(s, "the map after the wreck and ruin steps")
     for i, rect in enumerate(thickest(after, 4)):
         look(s, rect, "steps_%d" % i)
+    try:
+        ancient_complex(s)
+    except Exception as e:
+        incomplete = True
+        print("ancient complex COULD NOT LOOK:", str(e)[:900], flush=True)
     print("run folder: %s" % s.run_dir, flush=True)
-print("junk reskin look: %s" % ("PASS" if not BAD else "FAIL: %s" % BAD))
-sys.exit(1 if BAD else 0)
+if BAD:
+    print("junk reskin look: FAIL: %s" % BAD)
+    sys.exit(1)
+if incomplete:
+    print("junk reskin look: COULD NOT LOOK")
+    sys.exit(2)
+print("junk reskin look: PASS")
+sys.exit(0)
