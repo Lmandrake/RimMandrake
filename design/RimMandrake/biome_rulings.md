@@ -148,9 +148,9 @@ Cross-biome rules (each biome's own per-biome answers, signature picks and draws
 - Before heatstroke turns serious, an undrafted crew member walks to the nearest reachable shade (roofs, parasols, trees), recovers there, and returns to work; drafted pawns are left alone.
 - Build once for every day-side biome with the one sun (`design/RimMandrake/standing_rulings.md` §Direct Sun — one model, a pure function of geometry), tested in game on our own day-side biomes only (`GUIDING_PRINCIPLES.md` entry 1). Stands until the user opens the fuller overheating discussion.
 
-## Per-biome signature picks and card answers
+## The picks and the card answers of a biome
 
-- Moved into each biome's design doc under `design/concepts/<Biome>/` (`GelatinousSlime`, `TheSump`, `Warscar`, `WeepingStones`, `TerminalBiomes` [TwilightSea, GreySea, TheChill, TheScald], `Contagion`, `LongShade`, `TheRot`).
+- They stand on the biome's Truestore page (`design/truestore/biome_<name>.md`) and, word for word, in `design/truestore/his_words/`. A biome has no other design page. Enforced by: `src/RimMandrake/Utils/one_home.py` (at `./publish`).
 
 ## What poisons each place: the Wastes, the Warscar, the Rust Cathedral and the Cauldron
 
@@ -171,5 +171,5 @@ What follows (the Conductor's reading, not his words):
 
 - A Wastes tile must have a drying process. The dark Wastes tiles become colder, icier biomes at the terminal world paint. No new biome is made for them.
 - The storm of radioactive dust and the electric storm of the Wastes are one storm, the rad-storm.
-- Enforcement: none, a design split that no program can read; the biome designs and the Truestore pages carry it.
+- Enforced by: `src/RimMandrake/Utils/one_home.py` (at `./publish`, and at the start of a builder run in HanSolo; each mark of the table belongs to one place, in its data file one_home.json).
 - **It was the Kiln, not the Anvil** (the user, 2026-12-28, 3:09 PM PST: "YES I misspoke about Anvil vs. Kiln."). His sentence above, "the Anvil was a nuclear detonation as well", speaks of the Kiln: the great Hutt settlement that a massive thermal detonator in a cargo destroyed, "simply a crater now" (3:01 PM PST). Nothing was detonated on the Anvil. Enforcement: none, a fact of the story; the Truestore pages carry it.

@@ -5,8 +5,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper." [DESIGN:41-42]
-- **What comes out of it:** "the effluent of a functional megastructure nanotech machine, very different and much less toxic" than the Wastes, the Warscar or the Cauldron. Its strange materials are "officially strange-like-nanotech-gone-rusted". [RULINGS:158] [SAID:2659]
-- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
+- **What comes out of it:** "the effluent of a functional megastructure nanotech machine, very different and much less toxic" than the Wastes, the Warscar or the Cauldron. Its strange materials are "officially strange-like-nanotech-gone-rusted". [RULINGS:159] [SAID:2659]
+- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:157-174]
 - Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:146-149]
 - It is not a place that holds metal. It is built of metal: the whole map is the reward. [DESIGN:55]
 - It is "a complex, almost circuit-board maze of walls, structures and designs that scream of meaningful complexity and intention" (his words). [HISWORDS:23]

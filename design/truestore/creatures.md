@@ -4,14 +4,14 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 ## Where a creature lives
 
-- An animal belongs to one biome, unless the game gives a reason. Only two reasons count: a flier that migrates, and a stage of life that moves. A shared kind of country is no reason. [BIOMES:41]
-- A gap in a biome's animals is filled with a new creature, never with a neighbour's. [BIOMES:42]
-- Every biome's own animals are rich enough to stand without any Star Wars name. Star Wars creatures are added on top and never stand in for a poor list. [BIOMES:70]
+- An animal belongs to one biome, unless the game gives a reason. Only two reasons count: a flier that migrates, and a stage of life that moves. A shared kind of country is no reason. [BIOMES:42]
+- A gap in a biome's animals is filled with a new creature, never with a neighbour's. [BIOMES:43]
+- Every biome's own animals are rich enough to stand without any Star Wars name. Star Wars creatures are added on top and never stand in for a poor list. [BIOMES:71]
 - Every country has many more small creatures than large ones: the small ones are at least half of what a crew meets. [CANON:673] [CANON:678-679]
-- In each sea, every kind of sea creature lives on the sea floor. Only creatures of the size of a fish can also be caught; giants and hunters are met on the floor only. [BIOMES:48]
-- A native creature in or beside its own biome's water never thirsts from that water. [BIOMES:97]
+- In each sea, every kind of sea creature lives on the sea floor. Only creatures of the size of a fish can also be caught; giants and hunters are met on the floor only. [BIOMES:49]
+- A native creature in or beside its own biome's water never thirsts from that water. [BIOMES:98]
 - The night side's creatures love the cold and die if they cross to the day; the day's creatures die going the other way. [WORLD:63-65]
-- Life of the hydrocarbon biomes eats only its like, and nothing of ours can eat it. A crew uses it for fuel, materials and trade. [BIOMES:103-105]
+- Life of the hydrocarbon biomes eats only its like, and nothing of ours can eat it. A crew uses it for fuel, materials and trade. [BIOMES:104-106]
 
 ## What a creature looks like
 
@@ -19,10 +19,10 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A Star Wars name means that the creature is that creature. A name of our own may change. [YWORDS:119-120]
 - Creatures are strange, not animals of Earth: a hideous thing is hideous and nothing like a rat of Earth, and a creature that should be itself is not a frog. [OWNER:10620] [YWORDS:85-86]
 - A hybrid is a hybrid of our own creatures from other biomes, never of Earth's animals. [OWNER:198]
-- Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:124]
-- A creature that flies in the fiction really flies in the game. [RULINGS:1126]
+- Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:123]
+- A creature that flies in the fiction really flies in the game. [RULINGS:962]
 - A creature that floats (in water, in the air on its own gas, or in space) is shown bobbing slowly, everywhere. Without it, "they look like they're sitting on the ground like any other pawn" (2026-12-25). [HISWORDS:3864]
-- No animal ever vanishes without a sign that the player can read. [RULINGS:82]
+- No animal ever vanishes without a sign that the player can read. [RULINGS:81]
 - Some creatures swim through fine sand as though it were water. Before the strike, the muurrok's sail comes all the way in, like a shark's fin; the vekka and the qorrax sink, and about one second of smooth sand is the warning. In the fight an animal stands waist-deep in the sand or strikes and drops, by its kind; its dead body is drawn whole. The faint signs of a deep swimmer show only near the crew. (His cards of 2026-12-23.) [HISWORDS:3662]
 - The test for a creature, the "no stegosaurs" rule: "Generally you can ask yourself if you recognize what the creature is supposed to be. If it's obvious and easy, we shouldn't use it." A huge creature that is not alien is the worse offence: "I am very serious about making truly huge creatures everywhere". [RECOG:5-9] [RECOG:66-67]
 - The rule is about animals of Earth only: "Iconic Star Wars status protects completely." [RECOG:145]
@@ -44,6 +44,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 - There are many sarlaccs. The truly huge ones stay in one place; smaller ones move. [YWORDS:21-22]
 - A sarlacc has stages of life: Seeker, Digger, Dreamer, Devourer. The Dreamer is young, full of water and food, still half mobile, and reaches up or under the sand for what it needs. The Devourer has grown so large that it needs more than it has: a massive pit that reaches for giant prey and reshapes the land to drain water into itself. [YWORDS:52] [YWORDS:65]
+- A living sarlacc of the largest size is rare: there are two to four, all deep in the desert. A young one that finds a seep, or that runs dry, takes root before the crew's eyes, and a rooted one never leaves its place again. Its eggs are the birth-trap eggs of the desert: they burst open at whoever comes near, and the newborn drinks the intruder. (His cards of 2026-09-12.) [SARLACCHABITAT:191-198] [SARLACCHABITAT:480-489]
 - The seeking young sarlacc is a worm that wanders until it finds rich food and water to claim. A sarlacc turns light desert into extreme desert by taking all the water. [YWORDS:53-57]
 - A young sarlacc that has drunk enough passes people by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. (His card of 2026-12-23: "Only a thirsty one".) [HISWORDS:3640]
 - Noise wakes a sarlacc. A crew can creep up on one, and the signs rise before it strikes. [YWORDS:26-27]
@@ -75,6 +76,12 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The dianoga is not farmed; it is imprisoned. [CWORDS:68]
 - The rancor, the acklay and the roggwart are fodder for the Hutt arenas. The blurrg is the moisture farmers' tame beast, the corellian hound is everyone's dog, and the behemoth is a huge pack animal of traders. [FWORDS:66-68]
 - The working animals (the mod Utility Creatures) are powerful beasts, new species of ours; the first two are a digger and a feller of trees. Left alone they are mostly peaceful, but now and then they work whatever is near, wanted or not, so the player pens them with thought. Each nature also runs the other way: the feller leaves a sapling, the digger fills a pit. A trained one takes one command, one drag over an area, and does the rough job much faster than a colonist. A command that cannot be done is refused at once with the reason; an interrupted one is given up. (His cards of 2026-11-28 and 2026-12-05.) [HISWORDS:3163]
+- Some farm animals do the work of a machine. The onnik has a kiln in its belly and gives a ceramic that makes beautiful bricks and art. The drassik eats scrap and gives steel, plasteel or slag from three glands. (2026-09-02) [LIVESTOCK:29] [LIVESTOCK:35-36]
+- The moornak is an ominous shadow that follows unhappy people. It takes in their grief and calms a mental break, but the sight of it unsettles everyone, so nobody goes mad and nobody is ever happy. It is hard to be rid of: its death frees about thirty days of suffering, and nothing tells the player so beforehand. (2026-09-02) [LIVESTOCK:38] [HISWORDS:555]
+- The voltling is a small crystal creature of the night side that drinks sunlight and charges batteries. It is very delicate and dies on the day side without protection; kept safe, it breeds disturbingly fast. (2026-09-02) [LIVESTOCK:40]
+- The coo'la gives Wise Milk, which speeds learning and soothes the mind; the milk is very dear, because the animal wants somebody to entertain it all the time. The duskhide is a herd whose warmth heats whoever sleeps among it. The grubbin does not exist. (2026-09-02) [LIVESTOCK:29] [LIVESTOCK:39-42]
+- The gorrath is a big, furious herd beast. One "Attack!" sends the whole herd, and then nothing stops it: it rams through walls, and its beasts trip over each other and scatter, hurt and angry. The hollowfoot is a big worm that grumbles along through the sand and breaks walls down, but never the gravship or a metal wall. (2026-09-02) [LIVESTOCK:43-44]
+- PROPOSED (the design): four more farm animals: the ghurr, the vashik, the chiffik and the plumaq; each does the work of a machine or gives one trade good, and each has one honest cost. [LIVESTOCK:148-310]
 - The famous Star Wars beasts that have no home in the wild each get a lair, the rancor first: bones, a guardian, something worth taking. The three lairs that exist (krayt dragon, taozin, scrap-stealing birds) are made worth the walk before that. (His card of 2026-12-23: "Lairs".) [HISWORDS:3642]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
@@ -119,3 +126,5 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | OOMMOK | `src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml` |
 | GLOOMCAST | `src/RimMandrake/LongShade/Defs/ThingDefs_Races/RM_LongShade_Gloomcast.xml` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| LIVESTOCK | `old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md` |
+| SARLACCHABITAT | `old-designs:design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` |

@@ -91,6 +91,10 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:126] [SVISION:142]
 - Later the ship too gives advice on work on droids, at this shrine: "eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony." (Card of 2026-12-24) [HISWORDS:3783]
 - PROPOSED (the letters of 2026-08-30, not his words): each god has a country, and a landing there is read as his. Oomo: water, oasis and lakeshore. Ohm: machine-haunted ground. Rekko: ruin fields. Mob'Unloo: the living roads. Ta'Baa: the open Dune Sea. Zizzik: wasteland and poisoned ground. Sh'kaar: the deep day side. Ishko: the cold dark. Ozzik: the dead highway and the grand ruins. The terminator belongs to no god: there the Council convenes. [JUDGE:37-76]
+- PROPOSED: some ground is claimed by several gods at once, and a landing there lets each of them claim it. The Scald is Oomo's water and Sh'kaar's fire. The Rust Cathedral is Ohm's, Zizzik's and Sh'kaar's. One old launch site is Ohm's and another is Ta'Baa's. The Kiln is Zizzik's first, then Mob'Unloo's. [SITES:88-117]
+- PROPOSED: each god has its own pattern in the ship's lamps. Ishko: pairs of eyes that open in the black. Ohm: pulses that run along the real wiring. Oomo: a slow tide and one trembling bead. Mob'Unloo: a tally on a strict beat. Rekko: one slow visitor that mends lamp after lamp. Ta'Baa: waves that go only toward the door. Zizzik: a writhe when awake, one wrong lamp when asleep. Sh'kaar: the whole field at once. Ozzik: tiers of purple and gold with one tarnished crown. [PATTERNS:136-250]
+- A colony of The Salvation cannot learn the rites of other faiths. Those rites stay with their own faiths and factions. (Card of 2026-10-01) [RITES:70]
+- PROPOSED: other rites of the faith are the rite of a launch, "The Reckoning", for Ta'Baa, which offends Ishko; the funeral of a machine, for Ohm; the Seating of a relic into the hull, for Rekko; the Unburdening, in which wealth is destroyed, for Ozzik; and the waking of Zizzik at a moment that the clan chooses. [RITES:118-126]
 
 ## The Narrator
 
@@ -144,3 +148,6 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | BUILDSPEC | `old-designs:design/Jawa/salvation_engine_build_spec.md` |
 | DEVOTIONS | `old-designs:design/Jawa/devotional_sacrifice_catalog.md` |
 | DILEMMA | `design/Jawa/divine_dilemma_events.md` |
+| RITES | `old-designs:design/Jawa/salvation_rites_2026-10-01.md` |
+| PATTERNS | `old-designs:design/RimMandrake/atmospheric_base_god_patterns_2026-10-24.md` |
+| SITES | `design/Jawa/worldbuilding/sacred_sites_pass_1.md` |

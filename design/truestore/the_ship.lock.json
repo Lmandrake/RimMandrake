@@ -308,6 +308,35 @@
    }
   },
   {
+   "statement": "A persona core is not a mind. It is a house for minds, by the way the Rakata built. That is why one core can hold nine gods and a remnant. (Card of 2026-09-04) [REINT:646-653] [MINDS:87-92]",
+   "sources": {
+    "REINT:646-653": {
+     "file": "design/Jawa/canon_reintegration_plan.md",
+     "text": [
+      "The Waking Mind folds into **The Unbolting as \"minds you make\"** — droid",
+      "bodies and large AI systems (ships, settlements, orbital stations) in one",
+      "moral ladder, mixed access classes framed as the feature (some minds are",
+      "built, some are freed). PLUS a 3-row **\"Tenancy\" thread** re-described in",
+      "The Utinni's tab (description-only, no row moves): persona cores as houses",
+      "for minds, the Rakatan tenancy architecture — two tabs telling one argument",
+      "from both ends. Tab bar goes to 16.",
+      "7. ~~The Moot as urn-finders (C3)~~ **RULED (owner, 2026-09-04, card):"
+     ]
+    },
+    "MINDS:87-92": {
+     "file": "old-designs:design/Jawa/waking_mind_ai_deep_dive.md",
+     "text": [
+      "**Persona cores, answered.** In this canon a persona core is not a mind —",
+      "it is a **house for minds**: Rakatan tenancy architecture. That is why one",
+      "core can hold nine gods and a remnant; why vanilla's research is called",
+      "machine *persuasion* (you negotiate with a tenant, you do not program a",
+      "tool); why an empty craftable core (GravTech) is the most theologically",
+      "loaded object in the game — an empty house, and this planet's houses do"
+     ]
+    }
+   }
+  },
+  {
    "statement": "They brought it \"To see what still works\": \"working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers.\" (Card of 2026-12-27; the words are the card's.) PROPOSED (an agent's guess): it was cheap to them because they did not know what they held. [HISWORDS:4063]",
    "sources": {
     "HISWORDS:4063": {

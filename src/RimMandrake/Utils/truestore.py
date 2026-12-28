@@ -139,8 +139,9 @@ def brief_text(item, title="", brief="", root=REPO):
     return ("\n\n---\n%s Before you search the old design files, read these in this order, each one that\n"
             "your work touches:\n%s\n"
             "A page says what is true in the game now, and names the line that each statement rests on. A statement marked\n"
-            "PROPOSED is not approved: do not build on it as settled. Open an old design file only for a fact that the pages\n"
-            "do not hold. In your result, write one line for each fact that you needed and did not find on a page:\n"
+            "PROPOSED is not approved: do not build on it as settled. An old design page has left the live tree\n"
+            "(`./old-designs find|show`): take no fact from it that a page does not hold. In your result, write one line for\n"
+            "each fact that you needed and did not find on a page:\n"
             "`TRUESTORE PAGE: <page> | NOT THERE: <the fact>`. For a page that held all you needed, write\n"
             "`TRUESTORE PAGE: <page> | NOT THERE: nothing`.\n") % (
                 HEAD, "\n".join("%d. `%s`%s" % (i, p, _red_words(root, p)) for i, p in enumerate(pages, 1))) + his

@@ -180,6 +180,8 @@ python3 src/RimMandrake/Utils/picture_judge.py "q" -i <png>...  judge pictures: 
                                                     locked official one, publish into the mods (design/specs/2026-12-19-sound-roster/)
 python3 src/RimMandrake/Utils/truestore.py count     the Truestore (design/truestore/): facts workers did not find, page repairs;
                                                     `pages "<title>"` names the pages that a job gets
+./old-designs find <word> | show <path>              a design page that left the live tree (git tag old-designs): history, never
+                                                    the truth; what a biome is, stands on its Truestore page only (one_home.py)
 python3 src/RimMandrake/Utils/scene.py help         write a live test on the scene library (ten names; `help <name>`)
 python3 src/RimMandrake/Utils/refresh.py            what went stale since the mod list changed (changes nothing);
                                                     --offline rebuilds what needs no game load

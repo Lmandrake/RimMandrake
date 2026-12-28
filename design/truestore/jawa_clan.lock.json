@@ -483,6 +483,27 @@
    }
   },
   {
+   "statement": "Poverty never means neglect. The rooms of Jawas look poor and carefully kept: nothing is wasted, everything is mended, the salvage is sorted. Imperial ruins look rich and abandoned. (2026-09-15) [LOOK:147-157]",
+   "sources": {
+    "LOOK:147-157": {
+     "file": "old-designs:design/RimMandrake/narrative_dictionary_design.md",
+     "text": [
+      "### 4c. Stewardship and abundance are independent — owner's ruling — `CONCEPT`",
+      "",
+      "Broken-windows critics show \"disorder\" is judged differently depending on who is held",
+      "responsible (024). Mapping \"squalid\" onto a scavenger clan and \"orderly\" onto an",
+      "Empire would import a real-world prejudice structure into a dictionary that then",
+      "generates at scale.",
+      "",
+      "The user ruled the two axes independent: **poverty never implies neglect.** Jawa",
+      "spaces read as intensely maintained but materially poor — nothing wasted, everything",
+      "repaired, salvage sorted. Imperial ruins read as resourced and abandoned. This makes",
+      "the clan's competence visible instead of its poverty."
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do.\" (2026-11-26) [HISWORDS:2955]",
    "sources": {
     "HISWORDS:2955": {

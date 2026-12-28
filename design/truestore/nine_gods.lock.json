@@ -42,6 +42,14 @@
    "changed": [
     "design/Jawa/reconciled_lore/06_the_ship.md"
    ]
+  },
+  {
+   "at": "2026-12-28T23:31:39Z",
+   "changed": [
+    "design/Jawa/divine_dilemma_events.md",
+    "design/Jawa/worldbuilding/sacred_sites_pass_1.md",
+    "design/RimMandrake/nine_voices_v1_lines.md"
+   ]
   }
  ],
  "statements": [
@@ -1414,7 +1422,7 @@
       "# Divine Dilemma Events — twelve three-cornered arguments (F6)",
       "",
       "_Authored choice-letters where three gods argue the options out loud and the player",
-      "picks a theology, not an answer. Ruling basis: `salvation_engine_review.md` F5/F6",
+      "picks a theology, not an answer. Ruling basis: `old-designs:design/Jawa/salvation_engine_review.md` F5/F6",
       "(the 3×3 as crew-lore; 10–15 authored dilemmas). Every option is genuinely",
       "playable — charged differently, never punished; no option is \"correct.\" Deltas use",
       "§8b notation (`↑`/`↓` satiation, `▲` = a hungry god fed, S/M/L magnitude). All",
@@ -1578,7 +1586,7 @@
      "text": [
       "Authored line by line with the owner at a phone sitting; register iterated",
       "four times to his word (\"Bless\"). Companion to",
-      "`nine_voices_cast_bible.md` — the §0 law there binds every line here.",
+      "`old-designs:design/RimMandrake/nine_voices_cast_bible.md` — the §0 law there binds every line here.",
       "",
       "## Law over delivery (owner rulings, this sitting)",
       "- **Rare, and only at a highly built Shrine** (the user, 2026-12-24, 9:59 PM PST): \"The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues).\"",
@@ -1853,6 +1861,201 @@
       "  dead, and why it is straight, and why it is still the grandest thing for a",
       "  hundred dunes. The Shamed keeps this country. He would say it keeps him.\"*",
       "- **The terminator band — the contested ground** (no single god; the Council"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: some ground is claimed by several gods at once, and a landing there lets each of them claim it. The Scald is Oomo's water and Sh'kaar's fire. The Rust Cathedral is Ohm's, Zizzik's and Sh'kaar's. One old launch site is Ohm's and another is Ta'Baa's. The Kiln is Zizzik's first, then Mob'Unloo's. [SITES:88-117]",
+   "sources": {
+    "SITES:88-117": {
+     "file": "design/Jawa/worldbuilding/sacred_sites_pass_1.md",
+     "text": [
+      "## 2. Contested tiles are the good ones, not a bug",
+      "",
+      "`old-designs:design/Jawa/divine_satiation_engine.md` §2.0d already states the doctrine this needs: *\"No act is",
+      "clean — the faith is a tug-of-war, not a reward menu.\"* The tile pass should be read the",
+      "same way. Four worked contests, all grounded in real, already-authored geography:",
+      "",
+      "- **The Scald.** Oomo's water (the planet's only large freshwater-adjacent body, feeding",
+      "  two Deepwater Compact seats and two Wildsteam Clan jungle holds) sits inside \"the",
+      "  planet's only volcanic province\" (§13.5) — Sh'kaar's fire cooks the lake that keeps the",
+      "  desert's one water-rich pocket alive. A landing on a Scald shore tile should stage BOTH",
+      "  claims, not pick one — exactly the Council-of-Voices mechanism (§5c of the engine doc)",
+      "  already built for ritual arguments, here triggered by geography instead of a rite.",
+      "- **Rust Cathedral.** Ohm's temple (the mechanoid core, his hands rebuilt in a place he can",
+      "  actually stand) is also `AB_MechanoidIntrusion`'s pollution halo — Zizzik's contamination",
+      "  class — and it is \"permanently at war\" (§7 faction table), which is Sh'kaar's business",
+      "  too. Three gods have a legitimate claim on one biome cluster.",
+      "- **`AncientLaunchSite`, twice.** See §1a — the identical defName reads Ohm at one",
+      "  coordinate and Ta'Baa at another, purely from what else shares the tile. This is the",
+      "  cleanest demonstration that the scheme is a function of co-located data, not a lookup",
+      "  table keyed on defName alone.",
+      "- **The Kiln.** A blast crater — five `Wasteland` tiles inside 878 tiles of otherwise",
+      "  ordinary sand (§13.3) — where a Hutt cargo manifest \"cleared by the people whose job was",
+      "  to clear it\" detonated an entire settlement. Zizzik's read (the wrong spark, the",
+      "  catastrophic accident) is primary; Mob'Unloo has a real secondary claim (a trade gone",
+      "  fatally wrong, a debt the Cartel is still paying in reputation). The four Homestead",
+      "  farms ringing it but never settling the core (\"people who arrived afterwards, farm the",
+      "  edge of it, and do not dig in the middle\") are already, unintentionally, the correct",
+      "  theological posture toward Zizzik's ground: work its margin, never its heart.",
+      "",
+      "---"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: each god has its own pattern in the ship's lamps. Ishko: pairs of eyes that open in the black. Ohm: pulses that run along the real wiring. Oomo: a slow tide and one trembling bead. Mob'Unloo: a tally on a strict beat. Rekko: one slow visitor that mends lamp after lamp. Ta'Baa: waves that go only toward the door. Zizzik: a writhe when awake, one wrong lamp when asleep. Sh'kaar: the whole field at once. Ozzik: tiers of purple and gold with one tarnished crown. [PATTERNS:136-250]",
+   "sources": {
+    "PATTERNS:136-250": {
+     "file": "old-designs:design/RimMandrake/atmospheric_base_god_patterns_2026-10-24.md",
+     "text": [
+      "### 2.1 Ishko the Unmaskable: the eyes in the dark",
+      "- **Palette** `Black (0,0,0)`, `Smoulder (26,10,4)`, `Coal (64,26,8)`, `Eye (205,98,24)`. Canon form: \"a pair of",
+      "  glowing orange eyes in the dark\"; BENCH accent near-black.",
+      "- **Primary: THE EYES**: P6 with `pair`, `step=jump`, `dwell` 8-20 s; they open, stare, close, open elsewhere. Under it",
+      "  P1 BREATH `field` Smoulder-Coal, period 300 s, the slowest of the Nine. **Territory** `TIDE(core)`: farthest from any",
+      "  exterior door. He holds the inside.",
+      "- **Resting**: Coal rooms breathing almost imperceptibly, one pair of eyes per territory. **Pleased**: true black, eyes",
+      "  rarely open; the drawn ember layer carries the writhe; the stillest legal look in the mod. **Angry**: the Prepared",
+      "  Dark sightline (P5 `turn`, Eye, pauses), and every room's eyes open and close together, one long stare.",
+      "- *Why*: two warm points in black is the oldest horror image and exactly his canon form; near-zero motion is his",
+      "  character (\"Ishko does not blink\", catalog VII-1).",
+      "",
+      "### 2.2 Ohm the All-Current: the current in the wire",
+      "- **Palette** `Cold (18,40,112)`, `Current (40,150,212)`, `Arc (150,205,255)`. BENCH accent arc-blue.",
+      "- **Primary: CURRENT**: P6 on `graph=conduits`, heads spawned at power sources every 4-10 s, `hop` 0.15-0.3 s, tail 2;",
+      "  **M1 ECHO** at junctions. **Territory** `CIRCUIT` (fallback `TIDE(power)`): what the wiring reaches.",
+      "- **Resting**: Cold mass, occasional pulses; decent working light. **Pleased**: regular pulses; a machine waking is a",
+      "  P4 RIPPLE of Arc out of that fixture. **Angry** (blackout, droid scrapped): pulses stall halfway and run back to source",
+      "  (M2, fast withdraw); one junction stutters as a flasher.",
+      "- *Why*: light following the real wiring makes the ship's anatomy visible: the living machine shown as current, not as",
+      "  a face (cast bible: he never speaks as the hull).",
+      "",
+      "### 2.3 Oomo the Unspilled: the tide and the droplet",
+      "- **Palette** `Deep (14,52,60)`, `Ebb (40,110,120)`, `Flood (90,170,170)`, `Bead (170,216,206)`. BENCH accent water-silver.",
+      "- **Primary: THE DROPLET**: P9, n = 1 per room, `tremble` Bead/Flood; trembles, never falls (canon: \"a single trembling",
+      "  droplet that never falls\"). Under it P5 SWEEP `axis` (catalog Tidewater), a 3-5 min tide. **Territory**",
+      "  `TIDE(medoid)`; anchoring on water sources would need a consumer group (inference).",
+      "- **Resting**: slow tide, one droplet per room. **Pleased**: after each tide the droplets pulse once per family member,",
+      "  capped at 9 (canon: \"counts the family aloud\"); optional, the count is consumer-supplied. **Angry** (thirst): the",
+      "  mirage, a P4 bloom running *inward* that pulls the lit area back to one room, leaving Deep, with a shimmering edge.",
+      "- *Why*: water reads as slow and patient; the bead is a tiny constant tension; the receding mirage is his canon form.",
+      "",
+      "### 2.4 Mob'Unloo the Ever-Owed: the tally",
+      "- **Palette** `Verdigris (30,82,60)`, `Copper (172,92,40)`, `Coin (232,172,82)`. BENCH accent copper/green.",
+      "- **Primary: THE TALLY**: P9 `accumulate`: per room one lamp at a time steps to Coin on a **strict** 8 s beat; when full,",
+      "  all return together. The only god on an exact metre (no jitter, ever). **Territory** `WEDGE`, `ragged = 0`: the ledger",
+      "  column, the cleanest boundary in the mod. This gives the built wedge a meaning instead of retiring it.",
+      "- **Resting**: tallies filling and clearing. **Pleased** (debt paid): the full tally chimes; the territory steps to Coin",
+      "  for one beat. **Angry** (unpaid): an unbalanced entry, one lamp per room held at Copper off the beat, and the tally",
+      "  restarts one short each time.",
+      "- *Why*: accounting made visible; the strict beat sets him apart from every organic god; an unpaid line needs no words.",
+      "",
+      "### 2.5 Rekko of the Second Hand: the mender",
+      "- **Palette** `Patina (60,44,26)`, `Bronze (150,100,50)`, `Burnish (200,146,74)`. BENCH accent salvage-bronze. Burnish",
+      "  is near vanilla amber, so his identity rides on motion (Q2).",
+      "- **Primary: THE MENDING**: P6, one head, `step=walk`, `dwell` 6 s, `trace=+1`: a slow visitor goes lamp to lamp, each",
+      "  left one step warmer, until the room is whole; it then sleeps one step back over minutes and the walk resumes.",
+      "  **M3 SCAR** is his: a lamp he wins keeps its previous owner's colour for minutes (\"I keep what was\").",
+      "  **Territory** `TIDE(shrine)`, falling back to medoid.",
+      "- **Resting**: the mending walk. **Pleased** (a restoration): the restored room is mended at once and holds. **Angry**",
+      "  (a repairable thing scrapped): the unmending, his lamps return to Patina one by one in reverse order, and one lamp per",
+      "  room stays at Patina: the missing thing.",
+      "- *Why*: the only comforting god gets the only pattern that *improves* a room as you watch; grief reads slowly.",
+      "",
+      "### 2.6 Ta'Baa the Unrooted: always toward the door",
+      "- **Palette** `Dusk (70,70,82)`, `Wind (128,130,140)`, `Dawn (220,170,92)`, `Horizon (250,202,112)`. BENCH wind-grey/gold.",
+      "- **Primary: OUTWARD**: P5 SWEEP `toward` the nearest exterior door, period 20-40 s; waves only ever run outward; the",
+      "  quickest gentle god. **Territory** `TIDE(threshold)`: the rim. With Ishko on `core`, the two meet *at the threshold*,",
+      "  as canon has it (\"tolerates Ishko only at the threshold, hand in hand\").",
+      "- **Resting**: wind-grey waves leaving. **Pleased** (a launch): Dawn waves flaring Horizon at the door, then the",
+      "  catalog's Unmooring accelerating to the thrust axis. **Angry** (rooted too long): waves run to the door, **pause**,",
+      "  come back (M2), quickening.",
+      "- *Why*: direction is meaning: light that always leaves feels like hope; light pacing at a door says \"we stayed too long\".",
+      "",
+      "### 2.7 Zizzik the Spark-Maker: the wrong spark",
+      "- **Palette** `Void (0,0,0)`, `Bile (22,52,10)`, `Rot (72,140,30)`, `Sick (182,232,62)`. BENCH accent spark-green.",
+      "- **Primary: THE WRITHE** (P7 COIL, `max` crossings) when awake. Asleep (canon's slumber clock) he is almost nothing: a",
+      "  P8 TELL in his own territory, one lamp twitching wrong about once a minute. **Territory** `TIDE(medoid)`,",
+      "  `ragged` 0.2 and islands allowed: he infiltrates rather than holds.",
+      "- **Resting**: asleep, the gentlest god by accident. **Pleased** (awake, fed): the Writhe. **Angry**: wrong sparks, P2",
+      "  with irregular rises and entry jumps (Void to Sick, nothing between), 1-2 irregular flashers. **MIMIC**, his alone:",
+      "  for 20-40 s he plays a rival's pattern in his green at the wrong tempo, then drops it (cast bible: \"does flat",
+      "  impressions of the others, badly\"); a scheme switch, not a new primitive.",
+      "- *Why*: the most alive pattern for the god of glee; sleeping and waking give the player a rhythm of dread.",
+      "",
+      "### 2.8 Sh'kaar the All-Searing: nowhere outside it",
+      "- **Palette** `Brass (200,148,40)`, `Glare (255,212,92)`, `Blaze (255,236,150)` (Blaze is 106 from the white token,",
+      "  just outside today's provisional 100 radius; Q2). BENCH accent white-gold, over-exposed.",
+      "- **Primary: THE FIELD**: P1 BREATH `field`: the territory rises and falls together, no front anywhere. Heat-shimmer: P2",
+      "  in the top band only (Glare/Blaze), a random tenth, `rise` 0.5 s. **Territory** `TIDE(open)`: largest rooms and",
+      "  exterior first, `minShare` 0.4; weak at a sliver (catalog VII-2), so below 0.4 he becomes a TELL.",
+      "- **Resting**: slow field at Brass: excellent working light, cruel in look (L15). **Pleased** (bad news): Glare with",
+      "  shimmer. **Angry** (hunting): a Blaze P5 `turn` beam that pauses over the darkest room it finds; when Ishko holds",
+      "  territory that room is Ishko's (\"hunts the hider\").",
+      "- *Why*: the one god without motion through space; his menace is totality, best seen beside a moving god.",
+      "",
+      "### 2.9 Ozzik the Shamed: the broken crown",
+      "- **Palette** `Mourning (40,20,62)`, `Royal (100,50,142)`, `Tarnish (168,128,52)`, `Crown (232,182,72)`. BENCH accent",
+      "  faded royal purple and tarnished gold.",
+      "- **Primary: THE CROWNING**: a P4 bloom built outward from his anchor in tiers (`hold` 10 s per step: architectural,",
+      "  never smooth), with a P9 COUNT of one Crown per room on its brightest fixture; in each territory one crown is always",
+      "  Tarnish, the wound showing. **Territory** `TIDE(grandest)`: the most impressive room (using the vanilla room",
+      "  impressiveness stat as an anchor is a proposal).",
+      "- **Resting**: purple rooms crowned in gold, one crown tarnished. **Pleased** (Exalted is exposure in canon): every crown",
+      "  blazes and the bloom overreaches its share, magnificent and dangerous. **Angry** (grief-pall): the catalog's Ashfall",
+      "  in his colours (P5 `axis` downward), crowns tarnishing one by one.",
+      "- *Why*: grandeur in tiers with one flaw kept on purpose, for the finest rhetoric in the cast.",
+      "",
+      "### 2.10 Distinctness, the Narrator, the default",
+      "",
+      "| god | primary motion | tempo | territory | darkness |",
+      "|---|---|---|---|---|",
+      "| Ishko | paired jump, long stare | slowest | core | true black + drawn embers |",
+      "| Ohm | fast pulses on the wiring | medium-fast | circuit | never |",
+      "| Oomo | tide + trembling bead | slow | medoid | never (Deep floor) |",
+      "| Mob'Unloo | tally on a strict beat | metric | wedge, ragged 0 | never |",
+      "| Rekko | single walker leaving warmth | slow | shrine | never |",
+      "| Ta'Baa | waves only outward | quick | threshold | never |",
+      "| Zizzik | coils, or asleep | irregular | ragged, islands | Void between coils |",
+      "| Sh'kaar | field, no front | vast | open, minShare | never |",
+      "| Ozzik | tiered bloom + crowns | stately | grandest | never (Mourning floor) |",
+      "",
+      "The **Narrator** is not in the library: he stays the reserved preemption layer (catalog IV-1: RISE = a P4 shell from the",
+      "nearest fixture, a still HOLD, RETURN to pure-time phase); his wash may use the drawn layer (decision 4). With no god",
+      "present, **Lamplight** (P1, widened warm palette, decision 3) is the shipped default."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A colony of The Salvation cannot learn the rites of other faiths. Those rites stay with their own faiths and factions. (Card of 2026-10-01) [RITES:70]",
+   "sources": {
+    "RITES:70": {
+     "file": "old-designs:design/Jawa/salvation_rites_2026-10-01.md",
+     "text": [
+      "Ruled 2026-10-01 (decision taken by question card): a Salvation colony cannot learn other faiths' rites; they stay with their own faiths and factions."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: other rites of the faith are the rite of a launch, \"The Reckoning\", for Ta'Baa, which offends Ishko; the funeral of a machine, for Ohm; the Seating of a relic into the hull, for Rekko; the Unburdening, in which wealth is destroyed, for Ozzik; and the waking of Zizzik at a moment that the clan chooses. [RITES:118-126]",
+   "sources": {
+    "RITES:118-126": {
+     "file": "old-designs:design/Jawa/salvation_rites_2026-10-01.md",
+     "text": [
+      "",
+      "| Rite | God | Kind | Condition | Status | Source |",
+      "|---|---|---|---|---|---|",
+      "| The launch-rite, \"The Reckoning\" | Ta'Baa (offends Ishko) | feeding | a launch | SPECCED (prose) | `divine_satiation_engine.md` §2.0b ⑥, §5 |",
+      "| The machine-funeral | Ohm (offends Rekko if scrapped) | feeding | a machine's end | SPECCED (prose) | same, §5; `devotional_sacrifice_catalog.md` ⑤ The Mourning |",
+      "| The Seating (a relic into a hull socket) | Rekko, both scalars | feeding | a seated relic | SPECCED | `design/RimMandrake/ancient_machines_design.md` §5.2 |",
+      "| The Unburdening (potlatch) | Ozzik | venting | wealth destroyed | SPECCED | `salvation_engine_review.md` F13; catalog ⑨ |",
+      "| The controlled waking (its Leaning Scrub form is the Calling-Pyre: own field fired, herds and enemies present; Leaning Scrub, a charred stake ring) | Zizzik | settlement (the bank spent) | a chosen moment | SPECCED; Leaning Scrub form ruled-merged (card, 2026-10-01) | `salvation_engine_review.md` F11; `biome_rites_pass_2026-10-01.md` §7.1 |",
+      "| The Nine-Course Ninefold Feast | all nine | invitation | a feast | ruled-kept (owner 2026-10-02, typed: \"Accept all rites for now.\") | `design/Jawa/proposals/high_cuisine_deep_design.md` §5 |"
      ]
     }
    }

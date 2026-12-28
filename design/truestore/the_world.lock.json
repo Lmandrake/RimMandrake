@@ -472,7 +472,7 @@
    }
   },
   {
-   "statement": "Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the salt seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]",
+   "statement": "Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]",
    "sources": {
     "WORLD:19-21": {
      "file": "design/Jawa/reconciled_lore/02_world.md",
@@ -535,8 +535,14 @@
    }
   },
   {
-   "statement": "The seas are far saltier than any sea should be. They give food and mass, never drink. The three water seas are the Scald, the Twilight Sea and the Grey Sea. [WORLD:30-32]",
+   "statement": "The three water seas are the Scald, the Twilight Sea and the Grey Sea. The Scald is freshwater, and the rivers flow out of it (2026-09-12); its water is boiling and nobody can drink it. The Twilight Sea and the Grey Sea are far saltier than any sea should be: they give food and mass, never drink. [HISWORDS:849] [WORLD:30-32]",
    "sources": {
+    "HISWORDS:849": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/RM_liquid_types_mod.md:260.w1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Freshwater, and for the love of god, the rivers flow OUT of the Scald... and you know this!\", \"subjects\": [\"biome_the_scald\", \"trade_fuel_and_water\", \"the_world\"], \"about\": \"the Scald is freshwater, and the rivers flow out of it\"}"
+     ]
+    },
     "WORLD:30-32": {
      "file": "design/Jawa/reconciled_lore/02_world.md",
      "text": [
@@ -1171,6 +1177,62 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/weather_sensing_descope_2026-10-19.md:5.w1\", \"at\": \"2026-10-19T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I would like to defer the concept of weather sensing technology, planetary map observation of weather systems, and that entire line of inquiry, technology, and development. Downscope this. Please assess what we already have in the game and give me question cards on what to descope at this time.\", \"subjects\": [\"weather_and_moving_sand\", \"technology_and_arms\"], \"about\": \"weather sensing technology and weather on the planet map are deferred\", \"replaced_by\": [{\"id\": \"ledger:OWNER:1792411973071001651:byCard\", \"part\": \"that weather sensing only waits; the instrument mast is deleted and the higher tiers are cut for good\"}]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The places that the world adds to a tile are of two kinds (2026-08-31). A marker on the planet map shows the first kind, and the tile keeps what the marker promises. The second kind is a surprise by biome and region, and the text of the landing tells of it. [ROSTER:6-9] [ROSTER:42-54]",
+   "sources": {
+    "ROSTER:6-9": {
+     "file": "old-designs:design/Jawa/worldbuilding/structure_injection_roster.md",
+     "text": [
+      "and territory — \"perhaps there should always be one of each.\" This roster is",
+      "the content list FOUNDRY iterates designs against._",
+      "",
+      "## 0. Inventory (MEASURED, frozen dump `1742630eb6253187`)"
+     ]
+    },
+    "ROSTER:42-54": {
+     "file": "old-designs:design/Jawa/worldbuilding/structure_injection_roster.md",
+     "text": [
+      "- **PROMISE** — world-visible (landmark icon + inspect string). A promise is",
+      "  a CONTRACT: the player chose this tile expecting it. **Coverage law",
+      "  (lint-enforced, zero-rows lesson): no promise def ships without a",
+      "  registered responder genstep — a promise that generates nothing is a bug",
+      "  class, not a shrug.** On the fixed map, promises are PLACED by the owner",
+      "  (Ash'karr is hand-authored; nothing rolls at worldgen).",
+      "- **WHISPER** — invisible from orbit; rolled at map generation from the",
+      "  territory table (god-country per `sacred_sites_pass_1.md` × biome).",
+      "  **Trust law: a whisper announces itself in the landing letter's last beat",
+      "  (god-voiced, F9-signed) — a surprise is a reveal, never a silent gotcha.**",
+      "  Ishko's authored-nothing is a legal whisper, rare, and the letter still",
+      "  speaks (\"Nothing is here. He is quite sure you understand how rare that",
+      "  is.\")."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rooms of such a place are realistic (his review of 2026-09-05). The site is cleared before it is built, each room has a real floor, furniture never stands in a grid but where a grid is true to life, each room holds the small things of a lived-in room, and a store has aisles to walk in. [ROOMS:4-7] [ROOMS:13-17]",
+   "sources": {
+    "ROOMS:4-7": {
+     "file": "old-designs:design/Jawa/worldbuilding/structure_procedural_spec.md",
+     "text": [
+      "_The owner looked at all 21 templates on `REVIEW_tile_structures_21` (2026-09-05) and",
+      "accepted none: \"A LOT more work is required to make realistic rooms. These are pretty",
+      "horrible... try much harder on them all and not accept any rooms yet.\" This file is the",
+      "\"much harder\". It is a spec for FOUNDRY to build templates against, not a template._"
+     ]
+    },
+    "ROOMS:13-17": {
+     "file": "old-designs:design/Jawa/worldbuilding/structure_procedural_spec.md",
+     "text": [
+      "| **R1** | **CLEAR the whole footprint first** — rock, plants, chunks, scatter — before painting anything | a `CLEAR` pass over the footprint **plus a 1-cell buffer**, executed by the responder before terrain. Today `GenStep_RimplacePlan` only wipes what a spawned thing overlaps (`WipeMode.Vanish`); interior cells with no thing keep their cactus. **Engine delta E1, §2** |",
+      "| **R2** | **Interiors get real FLOORING**, never bare ground | every cell inside a room gets a TERRAIN entry — the room's floor tier from the palette — and a 1-cell threshold outside every exterior door gets a hard floor. `ctx:room()` already floors; the failure was templates calling `wall_rect` without `room`, and `wealth:destitute/poor` mapping FLOOR to `Gravel`. Gravel is a yard, not a floor: the poor tier becomes a **poor floor** (`StrawMatting`, `WoodPlankFloor`, `FlagstoneSandstone`), never `Gravel`, never `Sand` |",
+      "| **R3** | **Furniture breaks out of regular grids** — jitter, wall-hugging, asymmetry. Mechanical arrays are \"horrible\" | the placement algorithm in §3: wall-hug first, ±1 jitter along the wall, mirror ban, random-start scan for the rest. No `for zz.. for xx.. step 2` lattices for anything a person owns. **A lattice is allowed for exactly three things**: vaporators in a field, graves in a plot, mining cars on a rail — and even those get one dropped element |",
+      "| **R4** | **Every room carries SECONDARY furniture / clutter** so it reads lived-in | a per-room clutter list (§4 room recipes) and a density floor: `ceil(interior_cells / 6)` secondaries, minimum 2, and at least one PERSONAL item (chest, footlocker, end table, plant, sign, candle) per sleeping room |",
+      "| **R5** | **Depot shelf density must be walkable aisles**, not wall-to-wall (`junkers_depot`) | perimeter shelving first; at most one island row per 6 cells of width; a ≥2-wide main aisle door→back wall; every other aisle ≥1; one shelf in every 3–4 dropped and end-capped with a crate. Flood-fill proof in §3.5 |"
      ]
     }
    }

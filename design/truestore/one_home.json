@@ -1,0 +1,339 @@
+{
+ "_doc": [
+  "Read by src/RimMandrake/Utils/one_home.py; page design/specs/2026-12-28-one-home-for-a-biome/boundary.md.",
+  "places: each biome page, its names as a person writes them, and the words of a path that is about it.",
+  "marks: what belongs to one place and may not be claimed in the places of not_in. truth: a sentence of the Truestore page, word for word. A new ruling that divides places gets a mark here on the same day.",
+  "live_beside: each design file of a biome that stays outside the Truestore, with the reason. why `pointer`: a page that only points."
+ ],
+ "places": {
+  "biome_wastes": {
+   "names": [
+    "Wastes",
+    "Wasteland"
+   ],
+   "paths": "\\bwastes?(?=[/_.]|$)|wasteland"
+  },
+  "biome_warscar": {
+   "names": [
+    "Warscar",
+    "Scarlands"
+   ],
+   "paths": "warscar|scarlands"
+  },
+  "biome_rust_cathedral": {
+   "names": [
+    "Rust Cathedral",
+    "Cathedral"
+   ],
+   "paths": "cathedral"
+  },
+  "biome_cauldron": {
+   "names": [
+    "Cauldron",
+    "Poison Forest"
+   ],
+   "paths": "cauldron"
+  },
+  "biome_the_forge": {
+   "names": [
+    "Forge"
+   ],
+   "paths": "(?<!crypto)forge(?!t|ry)"
+  },
+  "biome_the_scald": {
+   "names": [
+    "Scald"
+   ],
+   "paths": "scald"
+  },
+  "biome_twilight_sea": {
+   "names": [
+    "Twilight Sea",
+    "Twilight Deep"
+   ],
+   "paths": "twilight"
+  },
+  "biome_grey_sea": {
+   "names": [
+    "Grey Sea",
+    "Grey Deep"
+   ],
+   "paths": "grey_?deep|grey_?sea"
+  },
+  "biome_the_chill": {
+   "names": [
+    "Chill",
+    "Propane Lakes"
+   ],
+   "paths": "(?<![a-z])the_?chill|propane"
+  },
+  "biome_stillsand": {
+   "names": [
+    "Stillsand"
+   ],
+   "paths": "stillsand"
+  },
+  "biome_long_shade": {
+   "names": [
+    "Long Shade"
+   ],
+   "paths": "long_?shade"
+  },
+  "biome_leaning_scrub": {
+   "names": [
+    "Leaning Scrub"
+   ],
+   "paths": "leaning_?scrub"
+  },
+  "biome_blue_desert": {
+   "names": [
+    "Blue Desert"
+   ],
+   "paths": "blue_?desert"
+  },
+  "biome_cracked_lands": {
+   "names": [
+    "Cracked Lands"
+   ],
+   "paths": "cracked_?lands"
+  },
+  "biome_weeping_stones": {
+   "names": [
+    "Weeping Stones"
+   ],
+   "paths": "weeping_?stones"
+  },
+  "biome_pyrelands": {
+   "names": [
+    "Pyrelands"
+   ],
+   "paths": "pyrelands"
+  },
+  "biome_greentide": {
+   "names": [
+    "Greentide"
+   ],
+   "paths": "greentide|greatbole"
+  },
+  "biome_fever_wood": {
+   "names": [
+    "Fever Wood"
+   ],
+   "paths": "fever_?wood"
+  },
+  "biome_miasma": {
+   "names": [
+    "Miasma"
+   ],
+   "paths": "miasma"
+  },
+  "biome_the_sump": {
+   "names": [
+    "Sump"
+   ],
+   "paths": "(?<![a-z])(the_?)?sump(?!gas)"
+  },
+  "biome_webwork": {
+   "names": [
+    "Webwork"
+   ],
+   "paths": "webwork"
+  },
+  "biome_contagion": {
+   "names": [
+    "Contagion"
+   ],
+   "paths": "contagion"
+  },
+  "biome_the_rot": {
+   "names": [
+    "The Rot"
+   ],
+   "paths": "the_?rot(?![a-z])|(?<![a-z])rot_"
+  },
+  "biome_gelatinous_slime": {
+   "names": [
+    "Slime"
+   ],
+   "paths": "gelatinous|(?<![a-z])slime"
+  },
+  "biome_lantern_deeps": {
+   "names": [
+    "Lantern Deeps"
+   ],
+   "paths": "lantern_?deeps"
+  },
+  "biome_sleeping_ice": {
+   "names": [
+    "Sleeping Ice"
+   ],
+   "paths": "sleeping_?ice"
+  },
+  "biome_abyss": {
+   "names": [
+    "Abyss"
+   ],
+   "paths": "(?<![a-z])abyss"
+  },
+  "biome_auroral_umbra": {
+   "names": [
+    "Auroral Umbra",
+    "Umbra"
+   ],
+   "paths": "umbra"
+  }
+ },
+ "marks": [
+  {
+   "name": "radiation",
+   "belongs_to": "biome_wastes",
+   "words": "radiation|radioactiv|radiogenic|nuclear|fallout|irradiat|\\brads?\\b|rad-storm|half-li[fv]",
+   "not_in": [
+    "biome_warscar",
+    "biome_rust_cathedral",
+    "biome_cauldron"
+   ],
+   "page": "biomes_overview.md",
+   "truth": "All heavy metals and all radiation of the land belong here, and so does the rad-storm."
+  },
+  {
+   "name": "heavy metals",
+   "belongs_to": "biome_wastes",
+   "words": "heavy[- ]metals?\\b|metal poisoning|metal burden",
+   "not_in": [
+    "biome_warscar",
+    "biome_rust_cathedral",
+    "biome_cauldron"
+   ],
+   "page": "biomes_overview.md",
+   "truth": "All heavy metals and all radiation of the land belong here, and so does the rad-storm."
+  },
+  {
+   "name": "the classic pollution and poison of war",
+   "belongs_to": "biome_warscar",
+   "words": "\\bpolluted\\b|\\bpollution\\b|spent fuel|war (?:toxins?|poisons?|gas)|bioweapon",
+   "not_in": [
+    "biome_rust_cathedral",
+    "biome_cauldron"
+   ],
+   "page": "biomes_overview.md",
+   "truth": "The classic pollution of the game: toxins, poisonous byproducts, deliberate poison and spent fuel, with a touch of bioweapons mostly neutered by the poisons."
+  },
+  {
+   "name": "the effluent of nanotech",
+   "belongs_to": "biome_rust_cathedral",
+   "words": "nanotech|nanite|nanomachine",
+   "not_in": [
+    "biome_wastes",
+    "biome_warscar",
+    "biome_cauldron"
+   ],
+   "page": "biomes_overview.md",
+   "truth": "The Rust Cathedral: the effluent of a working megastructure of nanotech."
+  },
+  {
+   "name": "a natural boiling pot of acid and metals",
+   "belongs_to": "biome_cauldron",
+   "words": "boiling pot|natural acid|metal cycle",
+   "not_in": [
+    "biome_wastes",
+    "biome_warscar",
+    "biome_rust_cathedral"
+   ],
+   "page": "biomes_overview.md",
+   "truth": "The Cauldron: a natural boiling pot."
+  },
+  {
+   "name": "steam geysers and hot springs",
+   "belongs_to": "biome_the_forge",
+   "words": "geysers?\\b|hot springs?\\b|sulfur spouts?",
+   "not_in": [
+    "biome_stillsand",
+    "biome_rust_cathedral",
+    "biome_gelatinous_slime",
+    "biome_cauldron",
+    "biome_the_rot",
+    "biome_the_sump",
+    "biome_abyss",
+    "biome_sleeping_ice",
+    "biome_blue_desert"
+   ],
+   "page": "geysers_and_vents.md",
+   "truth": "Steam needs two things in one place: true heat below, and water."
+  }
+ ],
+ "live_beside": [
+  {
+   "path": "design/concepts/*/design.md",
+   "why": "pointer"
+  },
+  {
+   "path": "design/Jawa/worldbuilding/biomes/rosters/*.json",
+   "why": "the lists of animals and plants that the roster programs and the selftests of the mods read"
+  },
+  {
+   "path": "design/Jawa/worldbuilding/biomes/cauldron_trunk_deposits_design_2026-11-02.md",
+   "why": "the build spec that src/RimMandrake/Cauldron/selftest_cauldron_trunk_deposits.py reads"
+  },
+  {
+   "path": "design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02*.md",
+   "why": "the creature sheet that src/RimMandrake/Contagion/Tools/render_c_creature_design_check.py reads"
+  },
+  {
+   "path": "design/Jawa/worldbuilding/contagion_tile_candidates.csv",
+   "why": "tile data that src/RimMandrake/Utils/ashkarr_contagion_summits.py reads"
+  },
+  {
+   "path": "design/Jawa/worldbuilding/biomes/rot_flora_fauna_names.md",
+   "why": "his ruled names and sizes, in tables that src/RimMandrake/Utils/art_size_audit.py reads"
+  },
+  {
+   "path": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+   "why": "the proposed ways into the War Lab, still to be built; src/RimMandrake/Utils/warlab_garrison_note_check.py reads it"
+  },
+  {
+   "path": "design/RimMandrake/scald_steam_and_hazards_spec.md",
+   "why": "the rulings on the steam that selftest_rindcoat_scald_clock.py reads"
+  },
+  {
+   "path": "design/RimMandrake/wastes_night_repaint_*",
+   "why": "the plan and the tile data of the repaint of the dark Wastes, not painted yet"
+  },
+  {
+   "path": "design/RimMandrake/waste_scan_2026-12-14.md",
+   "why": "about waste of compute, not about the Wastes"
+  },
+  {
+   "path": "design/Jawa/templates/waste_camp.lua",
+   "why": "a script for a camp of any biome"
+  },
+  {
+   "path": "design/concepts/LeaningScrub/*.json",
+   "why": "the scenes and the record that src/RimMandrake/LeaningScrub/ reads"
+  },
+  {
+   "path": "design/concepts/LeaningScrub/version/live_plan.md",
+   "why": "read by the range tools (range_live.py)"
+  },
+  {
+   "path": "design/concepts/Pyrelands/*.json",
+   "why": "the scenes, the record and the tree that the scene programs and make_test_table.py read"
+  },
+  {
+   "path": "design/concepts/Pyrelands/version/live_plan.md",
+   "why": "read by the range tools (range_live.py)"
+  },
+  {
+   "path": "design/concepts/Pyrelands/version/test_table.md",
+   "why": "read by selftest_pyrelands_chains_no_retired_ignition_controls.py"
+  },
+  {
+   "path": "design/concepts/TerminalBiomes/TheChill_design.md",
+   "why": "the rule that src/RimMandrake/TerminalBiomes/validation.py reads"
+  },
+  {
+   "path": "design/Jawa/worldbuilding/biomes/noncanon_beast_names_*.md",
+   "why": "names of beasts of several biomes: PENDING LoreCreatures"
+  }
+ ]
+}

@@ -19,6 +19,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Each biome must be worth a visit for something that the player can get, see or do nowhere else. [OWNER:8919]
 - The play is mostly "recovery, refiting, repair, and occasionally hacking together something", with rare materials that come by trade and salvage, not by mining. (2026-10-09) [HISWORDS:1582]
 - To take a wreck apart is a craft of its own. "Big, nasty, complex pieces of tech or systems" come home, and rooms of the ship are filled with "salvage pieces awaiting sorting, stripping, processing" that the clan works down. To give up on a piece and smelt it is "unholy (literally)". Droids and tools help, at a messy, round scavenger's nest and not at a bench; only rare finds are appraised (2026-10-03). [SCAV:11-22]
+- The clan has an Atlas, drawn in the shape of the ship, of all that can be found and done. An unfound thing is a riddle, a click turns the riddle to a hint, and a found thing opens its lore for whoever wants to read it. It is only a help to have more fun and gives no reward; small rewards are an option that is off (2026-10-02). [ATLAS:7-12] [ATLAS:313-317]
 - A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]
 
 ## The pillars
@@ -90,3 +91,4 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | SCAV | `old-designs:design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md` |
 | LADDER | `old-designs:design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md` |
 | VISIB | `old-designs:design/Jawa/worldbuilding/colony_visibility_stat.md` |
+| ATLAS | `old-designs:design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md` |

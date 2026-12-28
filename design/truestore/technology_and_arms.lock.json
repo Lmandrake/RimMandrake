@@ -109,6 +109,117 @@
    }
   },
   {
+   "statement": "A shield stops what comes fast and hot: bolts and lightsabers. Its wearer can shoot out through it. A blade, a spear, a slug, a thrown rock or a body gets through or breaks it, and metal breaks it fastest. [PHYS:195-212] [PHYS:688-689]",
+   "sources": {
+    "PHYS:195-212": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "**Like repels like.** A deflector screen is a contained plasma field, and it is",
+      "built to defeat the two things this galaxy shoots most: **blaster bolts and",
+      "lightsabers**, which are themselves plasma. Against those it is superb.",
+      "",
+      "Against **matter** it is much weaker:",
+      "",
+      "- **Mass and momentum push through.** A heavy melee blow, a thrown rock, a body.",
+      "- **Metal parts it far faster than anything else.** A vibro-blade, a spear, a",
+      "  slug: the more metallic and concentrated the strike, the quicker the screen",
+      "  fails.",
+      "- Bombardment by sheer weight of fire will also collapse it — see L17.",
+      "",
+      "**The governing distinction is SPEED.** The screen resists things arriving fast",
+      "and hot. Anything **slow** walks straight through: a blade, a spear, a shoulder,",
+      "a thrown rock — and, decisively, **a grenade rolled along the ground**. This is",
+      "canon and it is the most useful single fact about shields: droid screens are",
+      "defeated by *rolling* a charge under them, which then detonates inside.",
+      ""
+     ]
+    },
+    "PHYS:688-689": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "weapons (L13a) · missiles barely exist because speed is what shields stop (L13b)",
+      "· droids and powered weapons detonate, weapons when durability expires (L17)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Guided missiles hardly exist here, because speed is what a shield stops. The torpedo exists: slow, rare, and aimed at things that cannot step aside. The best torpedoes carry an effect and no blast, such as ion, a net or gas. [PHYS:379-444]",
+   "sources": {
+    "PHYS:379-444": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "### L13b — Missiles barely exist in this galaxy, and that is a consequence not a choice",
+      "",
+      "If a warhead must arrive fast to arrive at all, and fast is exactly what",
+      "deflector screens stop (L6), then guided missiles are **strictly worse than a",
+      "blaster** against any defended target. So the galaxy never developed them at",
+      "infantry or fighter scale.",
+      "",
+      "**Derives:** the setting's explosions come overwhelmingly from **things being",
+      "killed**, not from ordnance being launched (L17). Wrecked droids, ruptured",
+      "reactors, overloaded generators, spent power cells. This is why the battlefields",
+      "of this universe look the way they do — full of detonations, nearly empty of",
+      "rockets.",
+      "",
+      "It also protects the armour economy: if missiles were viable, L13's",
+      "no-hard-counter problem would arrive at range and in volume.",
+      "",
+      "#### L13c — …except the SLOW ones. The torpedo exception",
+      "",
+      "The rule above kills the *hypersonic* missile — the guided anti-tank round that",
+      "arrives too fast to be stopped and too fast to get through a screen. It does not",
+      "kill the **torpedo**, and the difference is the whole design.",
+      "",
+      "Run L6 backwards. Shields stop things arriving **fast**; slow things walk",
+      "through. So the surviving warhead in this galaxy is one that **drifts**:",
+      "",
+      "- **It is slow enough to pass a deflector screen** — the same property that lets",
+      "  a rolled grenade under a droid shield (L13a) lets a torpedo through a",
+      "  fortified line. Missiles become the **ranged** anti-shield weapon, where mines",
+      "  are the **emplaced** one.",
+      "- **It is slow enough to be seen, dodged, shot down or walked away from.** That",
+      "  is the counterplay that makes a no-hard-counter weapon (L13) tolerable, and it",
+      "  is why this is not a loophole in L13's scarcity guardrail.",
+      "- **So it is only worth firing at something that cannot move**: an emplacement, a",
+      "  vehicle, a shield generator, a bunkered position, a VAST creature. Against",
+      "  infantry it is a waste — they simply step aside.",
+      "",
+      "That is a torpedo, and it is thoroughly of this fiction: a proton torpedo",
+      "drifting down a trench, a Mandalorian's wrist rocket, an ion torpedo lobbed at a",
+      "walker. **Slow, rare, specialist, aimed at things that cannot dodge.**",
+      "",
+      "#### L13d — And the best ones do not carry damage at all",
+      "",
+      "A slow warhead is a **delivery system**, and what it delivers need not be blast.",
+      "Carrying a *verb* across a battlefield is the thing nothing else in the armoury",
+      "can do (L4, L15, L16):",
+      "",
+      "| warhead | delivers | used on |",
+      "|---|---|---|",
+      "| **ion torpedo** | disable | vehicles, turrets, shield generators — and leaves them salvageable (L17) |",
+      "| **buzz droid** | sabotage that persists | anything mechanical |",
+      "| **net / adhesive** | pin | something too big to stop, briefly |",
+      "| **gas / tox** | area denial | dug-in positions |",
+      "| **EMP burst** | blackout | a shielded strongpoint |",
+      "| conventional blast | damage | the boring one |",
+      "",
+      "**Derives:** the missile stops being a bigger gun and becomes the **only way to",
+      "put an effect somewhere you cannot reach**. That is a distinct tactical role",
+      "nothing else fills, it keeps the weapon rare and specialist rather than a damage",
+      "escalation, and it obeys the anti-exponential pillar: a new option, not a bigger",
+      "number.",
+      "",
+      "**Design consequence for the roster:** cut the hypersonic launchers wholesale —",
+      "they are Earth weapons wearing a new name. Keep a *small* number of slow,",
+      "effect-carrying torpedoes, and give them a faction identity (Mandalorian wrist",
+      "rockets, a Rebel-pattern launcher) so they read as specialist kit rather than",
+      "standard issue."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Armour is three unrelated technologies. Armour of the beskar class is gained only through quests. [ARMS:20-21]",
    "sources": {
     "ARMS:20-21": {
@@ -116,6 +227,56 @@
      "text": [
       "barely exist (L6/L13); armour is three unrelated technologies and beskar-class",
       "cheats stay quest-gated (L7/L8); ship weapons are a different category of"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing wins everywhere: ablative armour beats the blaster, and a vibro weapon shears ablative armour. Armour wears out under fire, soonest the ablative kind, and the player must be able to see that a suit is spent. [PHYS:448-465] [PHYS:580-596]",
+   "sources": {
+    "PHYS:448-465": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "A vibro-blade oscillates a hardened edge at enormous frequency. It defeats armour",
+      "by **concentrating force into a vanishingly thin line** — the opposite technique",
+      "to a lightsaber.",
+      "",
+      "| | lightsaber | vibro-blade |",
+      "|---|---|---|",
+      "| method | **melts** a broad path | **shears** a narrow one |",
+      "| beaten by | *mass* — thick plate is too much to melt (L3) | *nothing thick, but it is slow to get through* |",
+      "| supreme against | flesh, thin armour, anything a person wears | **ablative and refractory armour** |",
+      "| vs shields | parts them (plasma-on-plasma) | **parts them fastest** — metal (L6) |",
+      "",
+      "**Derives:** vibro-weapons are the deliberate counter to the armour class that",
+      "beats blasters. So the loop closes: blaster → beaten by ablative → beaten by",
+      "vibro → beaten by mass plate → beaten by blaster's heat. **No armour is safe from",
+      "everything and no weapon beats everything**, purely from the physics.",
+      "",
+      "This is also why a technologically backward opponent with good blades is",
+      "genuinely dangerous, which is a story we want to be able to tell."
+     ]
+    },
+    "PHYS:580-596": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "### L18 — Ablation is visible: armour degrades",
+      "",
+      "Implied by L1, and now a rule. Energy weapons ablate — they burn away material —",
+      "so **armour wears out under sustained fire and must be maintained or replaced**.",
+      "",
+      "- Refractory and ablative layers degrade **fastest**, because degrading is",
+      "  literally how they work. Their protection is consumable.",
+      "- Mass plate degrades slowly but permanently.",
+      "- Degradation must be **legible**: the player should be able to see that a suit",
+      "  is spent before it fails, or it is just invisible bad luck.",
+      "",
+      "**Derives:** armour becomes a *supply* concern rather than a one-time purchase.",
+      "A long siege erodes defenders even when they are winning, which is dramatically",
+      "correct, and it gives the crafting economy a permanent job.",
+      "",
+      "---",
+      ""
      ]
     }
    }
@@ -231,6 +392,30 @@
       "and detonation scale tracks **energy density, not size**: a lightsaber is the",
       "most violent thing at infantry scale, an intact recovered blade a prize, and",
       "ion is how you take one intact."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A shield generator that is overloaded explodes where it stands, and a powered weapon explodes when it is worn out (law of 2026-08-11). [PHYS:517-524] [PHYS:694]",
+   "sources": {
+    "PHYS:517-524": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "- **Overloaded shield generators detonate** — collapsing a shield is an explosion",
+      "  at the shield's own position.",
+      "- **Powered weapons detonate when their durability runs out.** A blaster is a",
+      "  containment vessel for plasma; a worn-out containment vessel fails the only way",
+      "  this civilisation's equipment knows how. Your weapon is a bomb on a timer, and",
+      "  the timer is visible (L18).",
+      "- Battlefields therefore become *progressively more dangerous* as they fill with",
+      "  wrecks and stressed equipment."
+     ]
+    },
+    "PHYS:694": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "  invisible bad luck."
      ]
     }
    }
@@ -481,6 +666,37 @@
      "text": [
       "other route exists). Ion leaves the target SALVAGEABLE: the economic answer to",
       "\"why carry a zero-damage weapon\" — because you want the thing afterwards."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Lightning and ion are one phenomenon: they down and stun, and seldom kill. [PHYS:485-505]",
+   "sources": {
+    "PHYS:485-505": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "### L16 — Lightning is the neural verb, and it is rarely lethal",
+      "",
+      "Force lightning and ion-blaster discharge are the **same phenomenon** at",
+      "different sources, which is why they behave alike:",
+      "",
+      "- They **stun, overwhelm, down and incapacitate** — non-lethally or",
+      "  semi-lethally.",
+      "- Against machines they follow L4 (disable).",
+      "- Against organics they follow L5 (neural shock).",
+      "  ✅ **CONFIRMED CORRECT — DECIDE, 2026-08-22.** This bullet was briefly struck earlier the",
+      "  same day and the strike was wrong. It agrees with the owner's **LOCKED SPEC D1**",
+      "  (`design/Jawa/mods/required_mods.md`, 2026-08-08): ion is tiered, and flesh is its weakest",
+      "  tier rather than an exempt one. **L4's \"warm breeze\" is the line that gives**, and it is",
+      "  amended above.",
+      "",
+      "**Derives:** electricity is the *capture* damage type for both target classes at",
+      "once — the single most useful non-lethal tool in the setting, and the reason a",
+      "Force user or an ion-armed trooper can end a fight without a body. Downed is not",
+      "dead, and this is where most of our prisoners, salvage and mercy come from.",
+      "",
+      "It also links a famous Force power to a common weapon effect through one"
      ]
     }
    }

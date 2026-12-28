@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_one_home.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/one_home.py",
+    "src/RimMandrake/Utils/truestore_page.py",
+    "src/RimMandrake/Utils/truestore.py"
+  ]
+}

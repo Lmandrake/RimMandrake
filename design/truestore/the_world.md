@@ -48,11 +48,11 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## Water
 
 - **The planet's weather story:** "the water is slowly migrating back to the nightside where it gets locked in ice forever, ever-thickening, while the dayside grows ever more arid". The old megabuilders "had temporarily reversed the natural order of things, and it's taking 10k+ years for the natural order to slowly reassert itself". [RULES:160]
-- Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the salt seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
+- Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
 - It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]
 - The ring of mountains round the Scald is not natural in its cause: an asteroid that the makers threw made the basin and raised the ring, and the Forge was bored into it (2026-12-28). `deep_history.md` has the order of the ages. [HISWORDS:4093] [HISWORDS:4094]
 - The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]
-- The seas are far saltier than any sea should be. They give food and mass, never drink. The three water seas are the Scald, the Twilight Sea and the Grey Sea. [WORLD:30-32]
+- The three water seas are the Scald, the Twilight Sea and the Grey Sea. The Scald is freshwater, and the rivers flow out of it (2026-09-12); its water is boiling and nobody can drink it. The Twilight Sea and the Grey Sea are far saltier than any sea should be: they give food and mass, never drink. [HISWORDS:849] [WORLD:30-32]
 - Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]
 - Natural drinking water is always defended, and the water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93]
 - Most desert water is salt or fouled. [WORLD:94]
@@ -111,6 +111,8 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - There are no eclipses. [OWNER:148]
 - Three more kinds of violent weather, with his yes of 2026-09-02, not in the game yet: storms of glass sand; seasons of static, which add battery power and make droids eccentric faster; and spore blooms, which poison wild animals and so give much free meat, and from which shelter indoors helps a lot. [HISWORDS:620-622]
 - Weather sensing (instruments, and weather systems shown on the planet map) is put off, and its higher tiers are cut (2026-10-19). [HISWORDS:1974]
+- The places that the world adds to a tile are of two kinds (2026-08-31). A marker on the planet map shows the first kind, and the tile keeps what the marker promises. The second kind is a surprise by biome and region, and the text of the landing tells of it. [ROSTER:6-9] [ROSTER:42-54]
+- The rooms of such a place are realistic (his review of 2026-09-05). The site is cleared before it is built, each room has a real floor, furniture never stands in a grid but where a grid is true to life, each room holds the small things of a lived-in room, and a store has aisles to walk in. [ROOMS:4-7] [ROOMS:13-17]
 
 ## Keys
 
@@ -144,3 +146,5 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |
 | LIGHT | `/home/mandrake/hansolo/concepts/Light/ANSWERS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| ROSTER | `old-designs:design/Jawa/worldbuilding/structure_injection_roster.md` |
+| ROOMS | `old-designs:design/Jawa/worldbuilding/structure_procedural_spec.md` |

@@ -23,6 +23,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]
 - The Force powers are not in the game; Jedi and Sith people appear and use none. Lightsabers are in, as weapons. Miraluka are gone for good. [FACTIONS:217-221]
 - Each faction has its faith. The Empire: the Rising Order. The Hutts: the Reckoning of Debts. The Homestead: the Covenant of Free Wells. The Tribes: the Sun-Debt. The Free Droids: the Continuity Protocol. The Wildsteam: the Green Oath. The Deepwater Compact: the Balance. The Hive: Meckgin. The Helix: the Ascendant Genome. The Blackstar: the Contract. The Trade Moot: The Salvation, shared with the clan. The Junkers: the Weight, which has no doctrine, only the ladder. The Forgotten Arsenal has none. [FACTIONS:17-29]
+- PROPOSED: each faith forbids one thing above all. The Empire: doubt that is spoken aloud. The Hutts: to forgive a debt. The Homestead: to spill water. The Tribes: to use a machine that fell from orbit. The Free Droids: the restraining bolt. The Wildsteam: to cut a living tree. The Deepwater: to name an enemy or take a side. The Hive: to stop work. The Helix: to let a specimen die with no record. The Blackstar: to take a second contract that goes against the first. The Junkers forbid nothing. [FAITHS:270] [FAITHS:384] [FAITHS:552] [FAITHS:616] [FAITHS:703] [FAITHS:778] [FAITHS:838] [FAITHS:900] [FAITHS:960] [FAITHS:1026] [FAITHS:1095]
+- Ruined temples with a Star Wars look stand in the world, and there are temples where religious people still live and can be found. (2026-10-19) [TEMPLES:5-9]
+- PROPOSED: the ruined temples are a tomb of a Sith lord, an enclave of the Jedi, a great temple of the Nine from before the fall, a roofless court of Sh'kaar and an observatory of star-readers. The living temples belong to The Salvation, the Green Oath, the Continuity Protocol and the Sun-Debt. No Sith or Jedi congregation lives here. [TEMPLES:33-86]
 - Twelve casts of named people are written, one for each faction with settlements: who works at a place, with traits, a past and a hook. The places of a cast are not all on the painted world. [FACTIONS:10]
 - Six peoples get their depth first, by his card of 2026-12-23: the Hutts, the moisture farmers, the Junkers, the Tusken, the clan's Jawa kin and the Empire. [FANSWERS:10]
 - The trust of a people can earn the clan a protected place off the ship to keep its things: "the faction-aligned semi-permanent base opportunity that you can use to stick your stuff other than on the ship" (2026-09-04). The droids give the use of a metal cathedral guarded by droid enforcers, and urns kept there please the gods. The moisture farmers give a secret canyon base with a small outpost outside it as its guard. The Deepwater and the Hive have theirs below and in `the_story.md`. [BASES:8-21]
@@ -116,6 +119,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 ## The Geonosian Foundry Hive
 
 - One faction on two sites. At the Ore Seams the queen would not leave when the mining company pulled out: a hive whose work is unfinished cannot stop. On the Plateau a splinter colony worships the machinery of the Rust Cathedral and has failed for nine years to reach it. [FACTIONS:115-121]
+- The mining company had bought the hive complete, queen and all, a century ago, to work the ore seams and smelt. [FSPEC:890-895]
 - It fails because they are organic and the Cathedral is not. They are worshippers cast off by a god that prefers its pets, the droids. [FACTIONS:121-126]
 - They are formally allied with the Free Droid Enclaves, and trade with them. They do not trade with the clan at the start. Prisoners become labour. [FACTIONS:129-134]
 - They are workers left behind by a factory installation, not a whole society. Geonosians do not understand politics at all. [FWORDS:183-184] [FWORDS:180]
@@ -158,6 +162,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - They weld their own people into warcaskets, a small spaceship as a person: slow in thought, slow in motion, very dangerous, with bursting flame, toxic spew, razor saws and coarse laughter. [FWORDS:216-219]
 - Two kinds wear the caskets. Passive scavengers were sealed in against their will after hard times, mostly for good. Elite hostiles are honoured, a little mad, and eager to fight. Both travel in their trade caravans. [FWORDS:230-232]
 - Only Junkers have caskets. A Jawa could wear only a scavenged one. [FACTIONS:200-201] [FWORDS:221]
+- The Salvagers of the base game are no people of their own here: they are folded into the Junkers, so there is one people of the caskets (2026-08-29). [FLAVOR:37-40]
 - He wants a bench at which a dead warcasket and a living person go in, and a new warcasket and a corpse come out (2026-08-12). [HISWORDS:304]
 - PROPOSED: the Junkers are the lowest step into the service of the Hutts. The strongest are bought out of the warrens and get better armour, better food and a name, so a Junker who lived through a fight with the clan can come back in the colours of the Cartel. [BIGROSTER:2288-2301]
 - They dump severe toxic waste into the dead sarlacc called the Gaping Doom, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225]
@@ -217,6 +222,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - They are "theatrically interesting": heartbreaking, hilarious, bizarre, and some utterly boring. One or two in a place are really strange, "while the rest are just the bizarre background that Star Wars usually has". The feel is the traditional Star Wars film, "not the dark gritty Andor-type stuff". [HISWORDS:18]
 - Each person fits the people it lives among: the Hutt world is "a pretty terrible, cutthroat place"; the moisture farmers are "libertarian and generally pretty decent". [HISWORDS:370]
 - "those who die when you aren't watching are simply... forgotten." No page and no message counts them. [HISWORDS:371]
+- Each people has its own childhoods, working lives and traits, at least five, ten and fifteen of them, and he took the whole roster as it is (2026-08-29). [FLAVOR:15-20] [FLAVOR:124-130]
+- Which races live with which people is his own table (`design/Jawa/worldbuilding/review/race_faction_assignment.prefill.json`), and it wins over every list in prose. The most common races: humans in the Empire, with a few Echani, Chiss and Chadra-Fan; Hutts, Klatooinians and Nikto in the Cartel; Abednedo, humans, Ithorians, Mirialans and Pantorans among the Homestead; Tusken among the Tribes; Lasat and Wookiees in the Wildsteam; Mon Calamari, Quarren and Nautolans in the Deepwater; Arkanians in the Helix; Nagai and Zygerrians in the Blackstar; Chadra-Fan, Feeorin, Gamorreans and Gand among the Junkers. The Hive is all Geonosian and the Moot all Jawa. [EMPIREGAP:204-209] [RACES:1]
+- PROPOSED, how each people stands to its own who are held captive: the Hutts and the Moot pay; the Deepwater pays promptly, in silver and water, never above a fixed limit; the Empire takes back or erases and never buys; the Hive neither pays, trades nor rescues; the Helix hunts what escaped; the Wildsteam come to free their own. [FLAVOR:239-240] [FLAVOR:294-295] [FLAVOR:357-359] [FLAVOR:379-386]
 - A person whom the clan sells to a place stays there and lives on there. [HISWORDS:372]
 - The food stocks of a place stand open to view: "Very realistic." [HISWORDS:373]
 - A person seldom changes from one faction to another, and always for a reason with a story: enslavement, escape from an owner, a lost battle. [HISWORDS:36]
@@ -256,3 +264,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | BIGROSTER | `old-designs:design/Jawa/worldbuilding/faction_roster_v2.md` |
 | TECHCARDS | `old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md` |
 | PLACES | `old-designs:design/Jawa/bridge/INHABITED_DESIGN.md` |
+| FLAVOR | `old-designs:design/Jawa/pawn_flavor_design.md` |
+| FSPEC | `old-designs:design/Jawa/worldbuilding/FACTION_SPEC.md` |
+| FAITHS | `design/Jawa/worldbuilding/faction_religions_spec.md` |
+| TEMPLES | `old-designs:design/RimMandrake/temple_ruins_several_faiths_2026-11-01.md` |
+| EMPIREGAP | `old-designs:design/Jawa/worldbuilding/EMPIRE_GAP_AUDIT.md` |
+| RACES | `design/Jawa/worldbuilding/review/race_faction_assignment.prefill.json` |

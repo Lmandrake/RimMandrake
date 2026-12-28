@@ -11,7 +11,10 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Slugs punch through energy armour. They are the poor man's answer, and they never grow stronger. [ARMS:16-17]
 - A lightsaber melts. It beats anything that can be worn and stalls against a vehicle; the great hides stop it ("Weapons"). [ARMS:17-18]
 - A shield is worn plasma, and slow things pass through it. Mines, rolled grenades and torpedoes are its counters. [ARMS:18-20]
+- A shield stops what comes fast and hot: bolts and lightsabers. Its wearer can shoot out through it. A blade, a spear, a slug, a thrown rock or a body gets through or breaks it, and metal breaks it fastest. [PHYS:195-212] [PHYS:688-689]
+- Guided missiles hardly exist here, because speed is what a shield stops. The torpedo exists: slow, rare, and aimed at things that cannot step aside. The best torpedoes carry an effect and no blast, such as ion, a net or gas. [PHYS:379-444]
 - Armour is three unrelated technologies. Armour of the beskar class is gained only through quests. [ARMS:20-21]
+- Nothing wins everywhere: ablative armour beats the blaster, and a vibro weapon shears ablative armour. Armour wears out under fire, soonest the ablative kind, and the player must be able to see that a suit is spent. [PHYS:448-465] [PHYS:580-596]
 - One rare armour metal (his words do not name it; a later ticket speaks of a beskar armorer) can be reforged only by a rare person, whom a quest with Blackstar opens. The clan uses the pieces it finds: "Never can reforge yourself, smelting destroys it (converts into other lesser ores)". (2026-10-09) [HISWORDS:1587]
 - That metal is beskar, and the rare person is the Armorer, who works at a base in orbit that the clan reaches in its ship. Two ways lead to the Armorer: to capture a Mandalorian bounty hunter and then free him, which is the preferred way, or later a quest "to help them break out a mandalorian from a small prison run by the empire", which "raises your heat a lot" (2026-10-09). [BESKAR:13-17]
 - The Armorer gives back the same metal as gear of the clan's choice and keeps one part in five. The clan can return at any time. Beskar that the clan smelts itself becomes steel and slag. To harm the Armorer or the base loses it for good, and Blackstar hunts the clan. (his cards of 2026-10-09) [BESKAR:18-21]
@@ -20,6 +23,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Explosives have no hard counter. Only their scarcity balances them. [ARMS:24-25]
 - The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. The Rakata carry no more than a hint of the Force, in a line of text (`deep_history.md`). [ARMS:25] [ARMS:84-86] [HISWORDS:4050]
 - Everything explodes: enormous power, little safety. How big the blast is follows how much energy is packed in, not size. A lightsaber is the most violent thing a person can carry, and a blade recovered whole is a prize. [ARMS:26-29]
+- A shield generator that is overloaded explodes where it stands, and a powered weapon explodes when it is worn out (law of 2026-08-11). [PHYS:517-524] [PHYS:694]
 
 ## Size and harm (asked for by the design runs of 2026-12-24)
 
@@ -40,6 +44,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - Ion is the campaign's own verb. An ion weapon stuns one target, and how hard depends on the target: strongest against machines, strong against droids and vehicles, weakest against flesh, where stacked fire still downs a person alive. [ARMS:33-35]
 - Ion leaves its target fit to salvage. That is why a clan carries a weapon that does no damage: it wants the thing afterwards. [ARMS:40-41]
+- Lightning and ion are one phenomenon: they down and stun, and seldom kill. [PHYS:485-505]
 - The pulse of the magnetic spire does the same to droids and small machines on a whole map, or at a far base, and it ruins power lines and big machines (his card of 2026-12-26; `biome_the_forge.md`). [GANSWERS:22]
 - Fixed ion emplacements are the Empire's weapons against ships. Ion that a person can carry is the Jawa's invention and their mark: crude copies of a ship-killer, turned to stealing droids and stunning people. [ARMS:43-46]
 - The faith agrees: Ozzik loves the weapon that disables and takes, and despises the loud folly that destroys what could be taken. [CLAN:115-117]
@@ -164,3 +169,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | RETIRED | `infrastructure/state/facts/retired_mods.json` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | BESKAR | `old-designs:design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md` |
+| PHYS | `old-designs:design/Jawa/worldbuilding/setting_physics.md` |

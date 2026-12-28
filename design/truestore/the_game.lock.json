@@ -208,6 +208,32 @@
    }
   },
   {
+   "statement": "The clan has an Atlas, drawn in the shape of the ship, of all that can be found and done. An unfound thing is a riddle, a click turns the riddle to a hint, and a found thing opens its lore for whoever wants to read it. It is only a help to have more fun and gives no reward; small rewards are an option that is off (2026-10-02). [ATLAS:7-12] [ATLAS:313-317]",
+   "sources": {
+    "ATLAS:7-12": {
+     "file": "old-designs:design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md",
+     "text": [
+      "Owner, typed 2026-10-02 (the whole brief, from the item): *\"Make a ticket to create an achievement mod",
+      "unique to the utinni scenario that makes all of the discoverable content and unique mod capabilities",
+      "clear so you know to discover it and play with it. Doesn't give you any rewards it's just a helper for",
+      "players to have more fun. Could put options for players to add small rewards tied to them in options if",
+      "we want. But that's not the point.\"*",
+      ""
+     ]
+    },
+    "ATLAS:313-317": {
+     "file": "old-designs:design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md",
+     "text": [
+      "| 1 Before discovery | Owner, typed: *\"Cryptic riddles that you can click on for flip over hints. And they are arranged in a beautiful graphical display that looks like the utinni vessel.\"* Riddles first, a click flips each to its hint; the Atlas is a graphical layout shaped like the Utinni herself (the ship), not a list. |",
+      "| 2 Placement | Owner, typed: *\"Utinni scenario only. But content is added from free tier mods too. Anything required by the scenario.\"* One Utinni-tier mod; its entries cover free-tier mods the scenario requires. No free-tier engine. |",
+      "| 3 Coverage | All our content (card), within the scenario's required mods. |",
+      "| 4 Lore | Owner, typed: *\"It's all optional lore, no spoilers, and you can \"click\" through to it once you unlock it. Nothing gets in your way, ignorable if undesired.\"* No prompt, no setting needed: an unlocked entry offers a click-through to its lore, never pushed. |",
+      "| 5 Rewards | Optional small material rewards, off by default, in Mod Settings (card). |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]",
    "sources": {
     "OWNER:13246": {

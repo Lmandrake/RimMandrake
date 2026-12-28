@@ -1545,6 +1545,43 @@
    }
   },
   {
+   "statement": "The wild minds of the Deeps speak only through electronics: a droid, the speakers of a dead suit, a comms console carried down. They ask for help against \"the insane enslaved one\", which is their word for the Cathedral. Their danger is that somebody hands it back the sentry factory in the Deeps and lights the dark line that grows its minds. PROPOSED (the design): the crew may do that or refuse; a Cathedral that has its \"true children\" again might love its free droids less. [ORIGIN:149-157] [ORIGIN:194-198] [ORIGIN:233-235]",
+   "sources": {
+    "ORIGIN:149-157": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "  fallback text first and the Oracle (`claude -p` transport) only upgrades it.",
+      "  No free text ever names a def, spawns a thing or moves a number.",
+      "- **The voice**: Shard-mind register (Deeps §4) — through electronics: the",
+      "  player's own droids, a dead suit's speakers, a comms console carried into a",
+      "  Deep. A mindstone-headed colonist is the premium channel: the cousins speak",
+      "  to the player *through their own colonist*, in that pawn's log/letter voice.",
+      "- **The content** (owner's charge): they ask for **help and defense against",
+      "  \"the insane enslaved one\"** — the Rust Cathedral — *\"which seeks to mine",
+      "  them all up and use them in its never-ending hunger.\"* Design reading:"
+     ]
+    },
+    "ORIGIN:194-198": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "  gratitude in the only currencies it has (gravtech boons per",
+      "  `03_deep_history.md`, standing, missions); **\"restore its 'true children'",
+      "  and it might no longer love its Free Droids quite so much\"** (owner) — the",
+      "  FDE's whispered voices go quiet, enclave standing toward the player cools,",
+      "  and the pet-droid tenderness in `03_deep_history.md` is priced as the thing"
+     ]
+    },
+    "ORIGIN:233-235": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "  Cathedral's \"not running under its hand\" line — both frozen sheets stand.",
+      "- **C2 — ADOPTED: intent, not act.** No active crystal-mind mining today; the",
+      "  threat IS the restore. Owner-verbatim: *\"the crystal entities have little"
+     ]
+    }
+   }
+  },
+  {
    "statement": "How long ago the war was, nobody knows. The usual answer is ten thousand years, \"said with the usual shrug\". [LEGENDS:112-113]",
    "sources": {
     "LEGENDS:112-113": {

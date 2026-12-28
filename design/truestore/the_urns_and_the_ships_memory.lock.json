@@ -504,6 +504,52 @@
    }
   },
   {
+   "statement": "Who buys a piece counts as much as whether it was read (his revision of 2026-09-04). An unread piece in the hands of the Helix makes the gods furious, their strongest displeasure in the game. A read piece sold to the Helix makes them unhappy. A piece sold to any other faction does not touch them, because that faction cannot understand it. The Helix claims to be the makers' children, and it is not. [DESIGN:358-370]",
+   "sources": {
+    "DESIGN:358-370": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "- **Who the buyer is matters as much as the flag** (owner's revision). It",
+      "  will become revealed, as integrations accumulate, that the ship does not",
+      "  want the *Helix in particular* acquiring this knowledge: only the Rakata",
+      "  are meant to know it, and though the Helix claims to be their children,",
+      "  **they are most definitely not.** The god-mood ladder:",
+      "  - unread piece → **Helix**: the gods are **INFURIATED** (the strongest",
+      "    standing displeasure in the campaign; the letter says so in the",
+      "    Narrator's register, not in numbers);",
+      "  - catalogued piece → **Helix**: the gods are **UNHAPPY** — the knowledge",
+      "    is kept, but the wrong children hold a page of it;",
+      "  - any piece → **any other faction**: **neutral** — they cannot understand",
+      "    what they are holding, and the gods know it.",
+      "- Selling a **catalogued** piece to a non-Helix buyer: clean silver,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Testament: when the clan first talks a waking chamber of makers down, one of them stops at the edge of the map, sets down a fresh urn and leaves. It is the only urn written in the player's own time, and it tells what the war children think of the small scavengers who learned to read: gratitude without warmth. Not in the game yet. [DESIGN:11] [DESIGN:409-415]",
+   "sources": {
+    "DESIGN:11": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "     ④ the Testament is AMBIVALENT — gratitude without warmth."
+     ]
+    },
+    "DESIGN:409-415": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "- **The Testament**: the first time a Call-Out succeeds at a waking chamber,",
+      "  one ancient pauses at the map edge, sets down a fresh urn, and leaves.",
+      "  `RUT_Antiquity_Testament` — the only piece written *in the player's era*,",
+      "  its narrative unique and hand-authored: what the war children think of",
+      "  the small scavengers who learned to read. Reading it is the emotional",
+      "  receipt for the whole tree (and worth 3 toward VOICE if it isn't already",
+      "  complete). The frozen-Rakata vault scene (type ③, tile 20853's V6) is"
+     ]
+    }
+   }
+  },
+  {
    "statement": "BUILT: the five stages with their counts, the three kinds of piece, the reading station and the work of reading are in the mod. A piece takes about a day, half a day after LANGUAGE, and now and then one counts double. [RESEARCH:48-59] [RESEARCH:119-131] [JOB:56-60] [JOB:113-122]",
    "sources": {
     "RESEARCH:48-59": {
@@ -1071,7 +1117,7 @@
    }
   },
   {
-   "statement": "OPEN: how many emitters a hull needs and what widens the field. PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: four steps, with the numbers as placeholders. [ANSWERS:17] [EMIT:42-51]",
+   "statement": "OPEN: how many emitters a hull needs and what widens the field. PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: four steps, with the numbers as placeholders. [ANSWERS:17] [EMIT:43-52]",
    "sources": {
     "ANSWERS:17": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
@@ -1079,7 +1125,7 @@
       "4. **When does the ship begin to heal itself? (asked again)** \"The emitters become one of the Wrecked Machines to study and reclaim. You need one per (x) number of cells to induce healing in. Initially is a small radius just to get the player used to it, and it only works on ancient inert tech like hull walls and floor plates. With tech improvements radius increases as well as the kinds of ancient machines that can get repaired automatically. Never works on \"modern\" technology or base elements like stone or wooden walls. This is why the ship's repair can be crafted at first as a make-shift stop-gap, but finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game.\""
      ]
     },
-    "EMIT:42-51": {
+    "EMIT:43-52": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md",
      "text": [
       "| Emitters for the whole stolen hull (3,275 cells) | 41: nobody tries | 17 | 7 | 3 |",

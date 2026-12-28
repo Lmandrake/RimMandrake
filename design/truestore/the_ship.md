@@ -24,6 +24,7 @@ What is true now, on 2026-12-27. The page was begun again after his words of 202
 ## The mind
 
 - The founders imprinted a Jawa mind on "a truly ancient persona core" and installed it aboard. [SWORDS:48-52]
+- A persona core is not a mind. It is a house for minds, by the way the Rakata built. That is why one core can hold nine gods and a remnant. (Card of 2026-09-04) [REINT:646-653] [MINDS:87-92]
 - They brought it "To see what still works": "working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers." (Card of 2026-12-27; the words are the card's.) PROPOSED (an agent's guess): it was cheap to them because they did not know what they held. [HISWORDS:4063]
 - "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1957-1963]
 - The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1835-1840]
@@ -201,3 +202,5 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
 | RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| REINT | `design/Jawa/canon_reintegration_plan.md` |
+| MINDS | `old-designs:design/Jawa/waking_mind_ai_deep_dive.md` |

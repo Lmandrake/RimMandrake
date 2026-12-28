@@ -45,6 +45,8 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 - Each stage but CARTOGRAPHY also opens the next rite of the ship. The ship cannot hold a rite in a language that the clan has not yet read to it. [DESIGN:111-121]
 - An unread piece that is sold is lost to the ship, and the count of the lost stays. The gods rage and speak as if all hope is gone; yet a raid on the town that holds the sold urns brings them back, at the cost of a war. [CANON:2092-2098] [DESIGN:398-408]
 - The Helix, the faction of gene-cults, buys every piece it can and learns nothing from them: it repeats the Assailant's error, with silver. Late in the game the Empire hunts urns to destroy them, because it takes them for a charm. [DESIGN:92-96] [CANON:2100-2102]
+- Who buys a piece counts as much as whether it was read (his revision of 2026-09-04). An unread piece in the hands of the Helix makes the gods furious, their strongest displeasure in the game. A read piece sold to the Helix makes them unhappy. A piece sold to any other faction does not touch them, because that faction cannot understand it. The Helix claims to be the makers' children, and it is not. [DESIGN:358-370]
+- The Testament: when the clan first talks a waking chamber of makers down, one of them stops at the edge of the map, sets down a fresh urn and leaves. It is the only urn written in the player's own time, and it tells what the war children think of the small scavengers who learned to read: gratitude without warmth. Not in the game yet. [DESIGN:11] [DESIGN:409-415]
 - BUILT: the five stages with their counts, the three kinds of piece, the reading station and the work of reading are in the mod. A piece takes about a day, half a day after LANGUAGE, and now and then one counts double. [RESEARCH:48-59] [RESEARCH:119-131] [JOB:56-60] [JOB:113-122]
 - BUILT: four of the stages open a rite, and CARTOGRAPHY opens the quests to the vaults. [RITES:51] [RITES:64] [RITES:77] [RITES:90] [THAW:41]
 - BUILT, and short of the design: no map, trader or quest puts a piece in the world (searched on 2026-12-26); each kind has one text for all its pieces; the pictures are stand-ins; a finished piece sends one plain letter, and no god reacts; the station may stand anywhere, on the ship or off it. [ITEMS:9-17] [JOB:124-130] [STATION:48]
@@ -82,7 +84,7 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 ## What no source settles
 
 - OPEN: whether a returned memory can be false or the enemy's, and how a player would find out. [CANON:2131-2134]
-- OPEN: how many emitters a hull needs and what widens the field. PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: four steps, with the numbers as placeholders. [ANSWERS:17] [EMIT:42-51]
+- OPEN: how many emitters a hull needs and what widens the field. PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: four steps, with the numbers as placeholders. [ANSWERS:17] [EMIT:43-52]
 - OPEN: which stage or which urn wakes which of the eight works. The order is ruled; no ruling links a work to a stage. [CANON:2150-2154]
 - OPEN: where the pieces lie, one by one. The design says one to three in each ancient ruin, and eight to fifteen in a vault; no list exists. [DESIGN:326-333]
 - OPEN: how often a read piece gives a lesson for the ship; "a gift, not a faucet" needs a number. [DESIGN:491]

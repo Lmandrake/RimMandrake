@@ -17,6 +17,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A slave who is not a Jawa is worked and then sold soon; that haste is roleplay, and no rule of the game enforces it. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan. The Jawa trade slaves; the Hutts keep them. [CLAN:29-35] [RULED:34-37]
 - The death of any Jawa grieves the clan, an enemy's too. [CLAN:41-43]
 - They are proud of poor gear and do not mind a dead man's clothes, but gear in disrepair bothers them. [CLAN:44-48]
+- Poverty never means neglect. The rooms of Jawas look poor and carefully kept: nothing is wasted, everything is mended, the salvage is sorted. Imperial ruins look rich and abandoned. (2026-09-15) [LOOK:147-157]
 - "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do." (2026-11-26) [HISWORDS:2955]
 - Sandcrawlers were not made for Jawas: "the sand crawlers were scavenged from a mining company that pulled out of the planet, so it would not have been made for Jawa". What Jawas make themselves has a much lower ceiling. (2026-12-25) [HISWORDS:3905]
 - Their own look for a home: "They seem to actually like rusted brown/patina metal as their native decor", and "a lot of native desert stucco" for nooks that hold art objects or storage. (2026-12-25) [HISWORDS:3897]
@@ -82,6 +83,7 @@ A droid is stock with a soul: the clan deals in droids, and each find gets a num
 | GVISION | `/home/mandrake/hansolo/concepts/Graffiti/VISION.md` |
 | MOOTCAST | `design/Jawa/bridge/INHABITED_CAST_JAWA.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| LOOK | `old-designs:design/RimMandrake/narrative_dictionary_design.md` |
 | PEOPLES | `/home/mandrake/hansolo/concepts/Peoples/ANSWERS.md` |
 | CREW | `/home/mandrake/hansolo/concepts/Peoples/CREW.md` |
 | GATE | `src/RimUtinni/Doctrine/Source/DoctrineCore/CrewGatePatches.cs` |

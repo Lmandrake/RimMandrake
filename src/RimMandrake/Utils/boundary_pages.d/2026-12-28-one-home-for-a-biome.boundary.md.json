@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-28-one-home-for-a-biome/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_one_home.py"
+}

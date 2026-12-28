@@ -5,9 +5,9 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "Poisoned forever, mad beasts, silent guns. Everyone calls it cursed, and everyone who scavenges here learns why." [DESIGN:49-50]
-- **What its poison is:** the classic pollution of the game: "toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons". [RULINGS:158]
-- **What its poison is not:** radiation and heavy metals are the mark of the Wastes and not of the Warscar. [RULINGS:158] [RULINGS:167]
-- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:156-173]
+- **What its poison is:** the classic pollution of the game: "toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons". [RULINGS:159]
+- **What its poison is not:** radiation and heavy metals are the mark of the Wastes and not of the Warscar. [RULINGS:159] [RULINGS:168]
+- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:157-174]
 - Warscar is the last stand that defended the Rust Cathedral. What remains there still serves the Cathedral's mind and its Rakatan masters. [HISTORY:205-206]
 - The mechanoids are "the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech", so they are distinct from the droids of today (2026-12-23). [HISWORDS:3605]
 - When the ship lands, the old guns in sight turn to it once, and then go back to the old front, "because they would recognize" the Utinni as "one of us" (2026-12-22). [HISWORDS:3511]

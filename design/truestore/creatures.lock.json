@@ -10,9 +10,9 @@
  ],
  "statements": [
   {
-   "statement": "An animal belongs to one biome, unless the game gives a reason. Only two reasons count: a flier that migrates, and a stage of life that moves. A shared kind of country is no reason. [BIOMES:41]",
+   "statement": "An animal belongs to one biome, unless the game gives a reason. Only two reasons count: a flier that migrates, and a stage of life that moves. A shared kind of country is no reason. [BIOMES:42]",
    "sources": {
-    "BIOMES:41": {
+    "BIOMES:42": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- **An animal belongs to ONE biome unless there is an IN-GAME reason.** When the user names several biomes, pick one home from that candidate set. Only two in-game reasons allow multi-biome residency: a migrating flier (including wetter region to hot region to lay eggs), or a moving life stage. Shared habitat (\"both arid / both nightside / both sea\") does not count."
@@ -21,9 +21,9 @@
    }
   },
   {
-   "statement": "A gap in a biome's animals is filled with a new creature, never with a neighbour's. [BIOMES:42]",
+   "statement": "A gap in a biome's animals is filled with a new creature, never with a neighbour's. [BIOMES:43]",
    "sources": {
-    "BIOMES:42": {
+    "BIOMES:43": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- **Fill a hole in a roster with a NEW creature; never re-use a neighbour's creature.**"
@@ -32,9 +32,9 @@
    }
   },
   {
-   "statement": "Every biome's own animals are rich enough to stand without any Star Wars name. Star Wars creatures are added on top and never stand in for a poor list. [BIOMES:70]",
+   "statement": "Every biome's own animals are rich enough to stand without any Star Wars name. Star Wars creatures are added on top and never stand in for a poor list. [BIOMES:71]",
    "sources": {
-    "BIOMES:70": {
+    "BIOMES:71": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- **Make every `RM_` roster rich enough to stand alone.** An `RM_` biome gets the same rich base roster as the campaign one, with canon added on top; canon never substitutes for an impoverished base."
@@ -61,9 +61,9 @@
    }
   },
   {
-   "statement": "In each sea, every kind of sea creature lives on the sea floor. Only creatures of the size of a fish can also be caught; giants and hunters are met on the floor only. [BIOMES:48]",
+   "statement": "In each sea, every kind of sea creature lives on the sea floor. Only creatures of the size of a fish can also be caught; giants and hunters are met on the floor only. [BIOMES:49]",
    "sources": {
-    "BIOMES:48": {
+    "BIOMES:49": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- **In every sea, each sea species owes a living floor resident in `<wildAnimals>`.** Only fish-sized creatures also owe a catchable entry in `<fishTypes>`; giants and predators (`RM_GrippingTerror`, `RSW_SandoAquaMonster`) stay floor-only."
@@ -72,9 +72,9 @@
    }
   },
   {
-   "statement": "A native creature in or beside its own biome's water never thirsts from that water. [BIOMES:97]",
+   "statement": "A native creature in or beside its own biome's water never thirsts from that water. [BIOMES:98]",
    "sources": {
-    "BIOMES:97": {
+    "BIOMES:98": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- In every biome of Baroque Biomesᴸ, a native creature in or beside its own biome's water accrues no thirst or dehydration from that water, including the Scald's boil."
@@ -96,9 +96,9 @@
    }
   },
   {
-   "statement": "Life of the hydrocarbon biomes eats only its like, and nothing of ours can eat it. A crew uses it for fuel, materials and trade. [BIOMES:103-105]",
+   "statement": "Life of the hydrocarbon biomes eats only its like, and nothing of ours can eat it. A crew uses it for fuel, materials and trade. [BIOMES:104-106]",
    "sources": {
-    "BIOMES:103-105": {
+    "BIOMES:104-106": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life.",
@@ -162,9 +162,9 @@
    }
   },
   {
-   "statement": "Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:124]",
+   "statement": "Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:123]",
    "sources": {
-    "RULINGS:124": {
+    "RULINGS:123": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Where two large things overlap, draw the more southern one in front, game-wide. The rule is one small mod, South Draws Front (`src/RimMandrake/SouthDrawsFront/`, package `mandrake.rm.southdrawsfront`, setting \"Southern things draw in front\"). It changes the order of drawing and nothing else."
@@ -173,9 +173,9 @@
    }
   },
   {
-   "statement": "A creature that flies in the fiction really flies in the game. [RULINGS:1126]",
+   "statement": "A creature that flies in the fiction really flies in the game. [RULINGS:962]",
    "sources": {
-    "RULINGS:1126": {
+    "RULINGS:962": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Whenever you touch the def of a creature that flies in the fiction, give it real flight (do not sweep untouched defs)."
@@ -195,9 +195,9 @@
    }
   },
   {
-   "statement": "No animal ever vanishes without a sign that the player can read. [RULINGS:82]",
+   "statement": "No animal ever vanishes without a sign that the player can read. [RULINGS:81]",
    "sources": {
-    "RULINGS:82": {
+    "RULINGS:81": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Ensure no animal or pawn ever vanishes without a readable sign."
@@ -397,6 +397,39 @@
      "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
      "text": [
       "  \"I believe the Dreamer was supposed to be one that is replete with water and food, young and still semi-mobile, able to rise up or reach under the sand to get what it needs. The Devourer is when it (inevitably) gets so big that it needs more than it has, a truly massive pit, that now aggressively reaches out to secure Giant-scale prey and restructure all of the land to angle water into itself in the vain hopes of getting still larger.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A living sarlacc of the largest size is rare: there are two to four, all deep in the desert. A young one that finds a seep, or that runs dry, takes root before the crew's eyes, and a rooted one never leaves its place again. Its eggs are the birth-trap eggs of the desert: they burst open at whoever comes near, and the newborn drinks the intruder. (His cards of 2026-09-12.) [SARLACCHABITAT:191-198] [SARLACCHABITAT:480-489]",
+   "sources": {
+    "SARLACCHABITAT:191-198": {
+     "file": "old-designs:design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md",
+     "text": [
+      "a clutch** — eggs the cistern has invested water in, laid out in the one place every scavenger",
+      "on the planet will walk to. 🔑 `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md)'s birth-trap eggs are the model verbatim:",
+      "*\"Approached, they hatch violently, and the newborn tries to drink the intruder as fast as it",
+      "can.\"* A sarlacc egg is a canteen a Jawa would cross a desert for, and some of them are",
+      "swimmers waiting for their first drink. ⚠️ §7 fork: whether these ARE the biome's birth-traps",
+      "or one species of them.",
+      "",
+      "**Time.** Centuries to millennia. Ends only by breach (§4.4) or by the seep-and-traffic"
+     ]
+    },
+    "SARLACCHABITAT:480-489": {
+     "file": "old-designs:design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md",
+     "text": [
+      "  changed-return hediffs, breach consequences).",
+      "- **Fork 1 — swimmers ROOT IN PLAY.** A swimmer that finds a seep or runs dry",
+      "  anchors visibly on the map; II→III never happens in play.",
+      "- **Fork 2 — move it deep; 2–4 cisterns.** The live landmark leaves tile 2920",
+      "  (now a ZBiome_DesertOasis / Weeping Stones vent-fed tile — collision found at",
+      "  acceptance) for true deep desert (Glare / Long Sand / Dry Marches); 2–4",
+      "  cisterns total, every one campaign-scale. No near-water teacher cistern.",
+      "- **Fork 3 — anchoring is one-way.** No uprooting, ever.",
+      "- **Fork 4 — the clutch IS the biome's birth-trap eggs.** One mechanism, one",
+      "  creature."
      ]
     }
    }
@@ -881,6 +914,257 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011rWiw1uXuBuXGAyW2fpUqE#1\", \"at\": \"2026-12-06T05:50:27Z\", \"kind\": \"card\", \"words\": \"Yes, this is the mod (Recommended)\", \"subjects\": [\"creatures\"], \"about\": \"utility creatures: powerful working animals, each with a nature\", \"question\": \"Utility Creatures waits on two answers from the Designer. First, the mod in one paragraph, written from your three answers of today: \\\"Utility creatures adds powerful working animals, new species of ours, each with a nature. Left alone, each is mostly peaceful, but now and then it works whatever is near it, wanted or not: the digger digs pits outside the home area and mines rock; the feller fells trees. Each nature also runs the other way: the feller now and then leaves a sapling of a kind it felled, and the digger now and then fills a pit back in. Once trained, it takes a command for a big, rough job and does it much faster than a colonist. A command it cannot carry out is refused at once, with the reason; an interrupted command is given up. Refined work stays with colonists. Control is training, the command, and where each is penned.\\\" The words \\\"big, rough job\\\" are the Designer's, not yours.  Is this paragraph the mod now?\", \"picked\": [[\"Yes, this is the mod (Recommended)\", \"Why: it joins your three answers with nothing added but the phrase 'big, rough job'. Buys: the Designer goes on to the next stage. Costs: that phrase becomes the mod's wording unless you change it. Recommended because every clause traces to your words.\"]], \"options\": [[\"Yes, this is the mod (Recommended)\", \"Why: it joins your three answers with nothing added but the phrase 'big, rough job'. Buys: the Designer goes on to the next stage. Costs: that phrase becomes the mod's wording unless you change it. Recommended because every clause traces to your words.\"], [\"Yes, but soften 'now and then'\", \"Why: unwanted work by a loose animal may be too rare or too common as written. Buys: you set how often a neglected animal acts. Costs: one more Designer turn before the design locks.\"], [\"No, the unwanted work goes\", \"Why: you may want only the commanded work and the pen. Buys: a simpler, safer mod. Costs: it drops the risk half of your 'use and risk together' answer.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some farm animals do the work of a machine. The onnik has a kiln in its belly and gives a ceramic that makes beautiful bricks and art. The drassik eats scrap and gives steel, plasteel or slag from three glands. (2026-09-02) [LIVESTOCK:29] [LIVESTOCK:35-36]",
+   "sources": {
+    "LIVESTOCK:29": {
+     "file": "old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md",
+     "text": [
+      "✅ Explanations delivered and RULED ON (owner card, 2026-09-02): drassik, duskhide and coo'la ACCEPTED (drassik glands Steel/Plasteel/Slag; coo'la upgraded — see its row); ⛔ GRUBBIN DROPPED."
+     ]
+    },
+    "LIVESTOCK:35-36": {
+     "file": "old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md",
+     "text": [
+      "| onnik-kiln | v1 | The ceramic should be an art material that makes beautiful bricks, art pieces, etc. |",
+      "| drassik-smelter | v2→**v1** | Interesting mechanic. I'm interested but I need to understand more what alloy means here. What are we sorting, and what are we getting? *(✅ RULED by card 2026-09-02: glands map to Steel / Plasteel / Slag)* |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The moornak is an ominous shadow that follows unhappy people. It takes in their grief and calms a mental break, but the sight of it unsettles everyone, so nobody goes mad and nobody is ever happy. It is hard to be rid of: its death frees about thirty days of suffering, and nothing tells the player so beforehand. (2026-09-02) [LIVESTOCK:38] [HISWORDS:555]",
+   "sources": {
+    "LIVESTOCK:38": {
+     "file": "old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md",
+     "text": [
+      "| moornak-griefbomb | v2→**v1** | To make this worthwhile, it must be VERY powerful to absorb grief and restore calm. So make it attracted to and calming of mental breaks. An ominous shadow that follows unhappy people around. But its unsettling appearance also makes everyone mildly unsettled as well, a negative hediff that help make them unhappy enough to feed it. So it becomes a kind of parasite: you won't go crazy or collapse to madness, but neither will you ever be happy. Blessing and curse, and hard to get rid of. If you shoot it, massive mood consequences as you said. Player must get clever to trap it somewhere and leave it behind on a map. Traders will sell it but not buy it back. Should self-tame extremely readily and show up on the map already full of significant grief. Should last 30 days of suffering and mental breaks when it dies on the same map anywhere. Also makes creatures go manhunter at the same time... so not a good thing. |"
+     ]
+    },
+    "HISWORDS:555": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-01T15:09:55Z@3508:ownerSaid\", \"at\": \"2026-09-01T15:09:55Z\", \"kind\": \"ledger\", \"words\": \"Fully hidden; mockup round first\", \"subjects\": [\"creatures\"], \"about\": \"the danger of the moornak is fully hidden\", \"context\": \"Asked whether the player gets a sign of the grief that this animal stores up.\", \"ticket\": \"LIVESTOCK_STARTER_TRIO_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The voltling is a small crystal creature of the night side that drinks sunlight and charges batteries. It is very delicate and dies on the day side without protection; kept safe, it breeds disturbingly fast. (2026-09-02) [LIVESTOCK:40]",
+   "sources": {
+    "LIVESTOCK:40": {
+     "file": "old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md",
+     "text": [
+      "| voltling-battery | v2→**v1** | This needs to be a new custom creature, but it's cool. A crystalline entity that absorbs sunlight and recharges batteries. But it's very delicate and could never survive on the dayside without protection. Comes from the night side but doesn't require the cold, just tolerates it. However, if protected, it starts to reproduce disturbingly quickly. That's the bane. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The coo'la gives Wise Milk, which speeds learning and soothes the mind; the milk is very dear, because the animal wants somebody to entertain it all the time. The duskhide is a herd whose warmth heats whoever sleeps among it. The grubbin does not exist. (2026-09-02) [LIVESTOCK:29] [LIVESTOCK:39-42]",
+   "sources": {
+    "LIVESTOCK:29": {
+     "file": "old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md",
+     "text": [
+      "✅ Explanations delivered and RULED ON (owner card, 2026-09-02): drassik, duskhide and coo'la ACCEPTED (drassik glands Steel/Plasteel/Slag; coo'la upgraded — see its row); ⛔ GRUBBIN DROPPED."
+     ]
+    },
+    "LIVESTOCK:39-42": {
+     "file": "old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md",
+     "text": [
+      "| duskhide-herd | v2→**v1** | I don't remember what the living herd warmth buff is, which creature? |",
+      "| voltling-battery | v2→**v1** | This needs to be a new custom creature, but it's cool. A crystalline entity that absorbs sunlight and recharges batteries. But it's very delicate and could never survive on the dayside without protection. Comes from the night side but doesn't require the cold, just tolerates it. However, if protected, it starts to reproduce disturbingly quickly. That's the bane. |",
+      "| coola-tend-narrate | v2→**v1** | *(✅ upgraded by card 2026-09-02, verbatim:)* \"The story milk should be improved. Rich luxurious Wise Milk increases learning rate and soothes emotions when drank. Very expensive. Very laborious to constantly socially entertain your milking animal.\" |",
+      "| ~~grubbin-con~~ | ⛔ **CUT** (owner card 2026-09-02, overriding the sheet v1) | \"Drop grubbing[sic].\" Cut on full explanation — the con animal does not ship. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gorrath is a big, furious herd beast. One \"Attack!\" sends the whole herd, and then nothing stops it: it rams through walls, and its beasts trip over each other and scatter, hurt and angry. The hollowfoot is a big worm that grumbles along through the sand and breaks walls down, but never the gravship or a metal wall. (2026-09-02) [LIVESTOCK:43-44]",
+   "sources": {
+    "LIVESTOCK:43-44": {
+     "file": "old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md",
+     "text": [
+      "| gorrath-stampede | dream→**v1** | A creature that allows you to point and click \"Attack!\" for the whole herd, but once you do, they are unstoppable and can even damage walls and structures as they ram them. Super angry big beast of some sort. I love the idea of a berserk charge as a Jawa's idea of training. Misfire shouldn't just be self-inflicted, that's not fun. Rather they start to trip over each other and just get hurt and scattered and angry. |",
+      "| hollowfoot-undermine | dream→**v1** | This is cool. A big worm that grumbles along through the sand, unhappy but survivable out of the sand, and able to break down walls as you suggest. Won't hurt the gravship or metal walls, but will do on other materials. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): four more farm animals: the ghurr, the vashik, the chiffik and the plumaq; each does the work of a machine or gives one trade good, and each has one honest cost. [LIVESTOCK:148-310]",
+   "sources": {
+    "LIVESTOCK:148-310": {
+     "file": "old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md",
+     "text": [
+      "### Ghurr — the cold-lung",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Medium, lean and long-necked — built for airflow, not bulk |",
+      "| Diet | Water, primarily — it needs to stay hydrated to keep its breath cold |",
+      "| Product | Ambient refrigeration — no discrete item, a standing cooling aura in the room it's stabled in, like a swamp cooler run backwards |",
+      "| Rate & process | Passive as long as watered; skip its water for a day and its breath warms to ambient, killing the effect until re-hydrated |",
+      "| Valve | It trades the desert's scarcest resource (water) for cooling, which is a genuine trade-off rather than a free good — a caravan that waters its ghurr generously is a caravan short on drinking water |",
+      "| Temperament | Skittish in heat, calm in any cool space — visibly happier the colder the room |",
+      "| Story hook | Caravans without a functioning cooler unit bid absurdly for a healthy ghurr before a hot-tile crossing |",
+      "| Art direction | Pale, vented nostrils and a faint visible cold-breath mist even at rest |",
+      "| Canon note | Original |",
+      "",
+      "### Vashik — the sand-filter worm",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Long and sinuous, low bodyweight for its length — the spindly exemption applies |",
+      "| Diet | Raw ore-bearing desert sand, ingested continuously while grazing/burrowing |",
+      "| Product | Purified silica sand and glass-grade beads, passively excreted as it moves |",
+      "| Rate & process | Yield scales with how MUCH ground it's allowed to work — a fenced worm in a small pen produces little; one allowed a long burrow run produces steadily but is harder to keep contained |",
+      "| Valve | Containment is the cost, not feed — a vashik allowed to roam widens its own paddock by digging, so keeping one productive means constant fence maintenance labor |",
+      "| Temperament | Utterly harmless, mildly startling (it surfaces without warning) |",
+      "| Story hook | A vashik that burrowed under a wall foundation and nobody noticed until the wall settled |",
+      "| Art direction | Segmented, sand-toned, near-invisible against dune texture until it moves |",
+      "| Canon note | Original |",
+      "",
+      "### Chiffik — the circuit-eater",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Small, ferret-sized, quick |",
+      "| Diet | Dead electronics — burned boards, fried components, anything with recoverable rare-earth flecks |",
+      "| Product | \"Glitter dust\" — a slow trickle of rare-earth material used in advanced electronics crafting |",
+      "| Rate & process | Tiny yield per feed, but it will eat things nothing else in the economy wants (e-waste with no scrap value) — its value is turning garbage into a slow trickle rather than a fast stream |",
+      "| Valve | The yield is intentionally too small to matter at scale; it exists to make one specific waste stream non-worthless, not to become a supply chain |",
+      "| Temperament | Curious, grabby, will investigate any unattended tool bench |",
+      "| Story hook | A colony's chiffik develops a habit of \"stealing\" unattended electronics before they're dead — a running low-stakes theft gag |",
+      "| Art direction | Small, glinting, magpie-like posture even though it has no wings |",
+      "| Canon note | Original |",
+      "",
+      "---",
+      "",
+      "## 3. UTILITY SYMBIOTES — the colony lives alongside it, not off it",
+      "",
+      "These aren't feed-in/product-out printers. They're creatures whose presence",
+      "or upkeep IS the mechanic — armor you harvest without killing, a debt you",
+      "didn't know you were accruing, a herd you sleep inside, a pet with a mind",
+      "of its own.",
+      "",
+      "### Karrask — the molt-plate",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Medium, armadillo-to-pangolin scaled, low and armored |",
+      "| Diet | Mineral-rich rock lichen — a slow forager, not demanding |",
+      "| Product | A full shed carapace every molt cycle (~15 days), curable into light plate armor |",
+      "| Rate & process | The plate must be CURED (a crafting job, days-long) before it's wearable — a raw shed is brittle and useless. Gentle handling during the molt (don't disturb the molting site) yields a cleaner, higher-quality shed than a rushed or interrupted one — a soft reward for patience. |",
+      "| Valve | Territorial specifically about its molting site; disturb a molting karrask and it turns aggressive and the shed is ruined — you cannot force the schedule |",
+      "| Temperament | Placid grazer, briefly dangerous once a molt cycle |",
+      "| Story hook | A prized \"clean-shed\" karrask whose molting corner has become an unofficial shrine — nobody builds near it |",
+      "| Art direction | Overlapping plate segments in muted desert tones, a visible seam line where the next shed will split |",
+      "| Canon note | Concept-adjacent to Geonosian chitin-armor culture; original creature |",
+      "",
+      "### Moornak — the grief-eater",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Small-medium, unsettling — too many eyes for its size, moves in slow deliberate steps |",
+      "| Diet | Nothing conventional — it is drawn to a grieving pawn and, kept near, visibly absorbs the mood debuff, easing it faster than time alone would |",
+      "| Product | Mood-recovery utility — NOT a substance |",
+      "| Rate & process | It doesn't destroy grief. It STORES it. Every debuff it absorbs accrues as a hidden liability on the animal itself. |",
+      "| Valve | **The terrible secret, and the entire design:** if a moornak dies — old age, slaughter, an accident — every debuff it has ever absorbed releases back onto the colony at once, scaled by however long it's been fed. Keeping one is a slow-growing bomb you have chosen to defuse later, never now. The only clean resolution is a deliberate, prepared \"unburdening\" ritual-adjacent event (a controlled release, braced for) rather than an accidental one. |",
+      "| Temperament | Eerily calm, never flinches, colonists report it \"watching\" |",
+      "| Story hook | An old moornak that's outlived three owners, never once released — and everyone in the colony quietly hopes it dies on someone else's watch |",
+      "| Art direction | Matte-black, faintly damp-looking hide, too many small dark eyes set asymmetrically |",
+      "| Canon note | Original — pairs thematically with Rekko (the debt you owe the discarded) and Mob'Unloo (the ledger always comes due) |",
+      "",
+      "### Duskhide — the night-heater herd",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Large, bison-scaled, herding |",
+      "| Diet | Tough scrub forage, a genuine grazer |",
+      "| Product | Living warmth — the colony sleeps among the herd on cold nightside-adjacent tiles, a real temperature/comfort buff to nearby sleepers |",
+      "| Rate & process | Passive, ambient, herd-size-scaled — a bigger herd warms a bigger radius |",
+      "| Valve | Overheats badly on hot dayside tiles — the same forage-hostile/heat-hostile guardrail that already caps the resource beasts applies here by nature, not by rule: a duskhide herd simply cannot survive the itinerary's hot legs, so it self-culls to \"useful on the cold legs only\" |",
+      "| Temperament | Herd-bonded, calm, mildly claustrophobic if penned too tight |",
+      "| Story hook | The one caravan leg every season where the duskhide herd is the only reason nobody froze |",
+      "| Art direction | Shaggy, heat-shimmer visible off the flanks even in cold air, herd-clustering body language |",
+      "| Canon note | Original — the terminator-cold complement to the existing hot-desert roster |",
+      "",
+      "### Voltling — the wandering battery",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Small, cat-sized, low to the ground |",
+      "| Diet | Ambient charge — recharges itself from sun exposure or a nearby active conduit |",
+      "| Product | Autonomous power donation — left unpenned, it will actually seek out and touch the LEAST-charged battery or conduit in the base and donate a trickle of its own stored charge |",
+      "| Rate & process | Modest passive trickle per donation; it re-charges itself afterward and repeats on its own schedule — the charm is that it manages itself, no feeding job required |",
+      "| Valve | If it can't find sun or an active conduit for too long it goes dormant (harmless, just inert) until recharged — it cannot be forced to produce on demand, only encouraged to stay topped up |",
+      "| Temperament | Twitchy, drawn to warmth and light, genuinely affectionate once bonded |",
+      "| Story hook | A voltling that's learned to sit on top of the ONE thing that must never lose power, and nobody has the heart to relocate it |",
+      "| Art direction | Small, rounded, faint bioluminescent seams that dim visibly as it discharges |",
+      "| Canon note | Original — the small-scale, autonomous cousin to `vokka` |",
+      "",
+      "---",
+      "",
+      "## 4. ABSURD ECONOMY — the pampering, or the con, IS the cost",
+      "",
+      "Creatures whose product only exists because of a deliberately absurd",
+      "labor cost, or because the \"value\" is a fiction the buyer hasn't checked.",
+      "The self-limiting valve here isn't cargo or danger — it's labor, spoilage,",
+      "or reputation.",
+      "",
+      "### Coo'la — the wise-milk doe",
+      "",
+      "> ✅ **RULED (owner cards, 2026-09-02): the creature is the Coo'la; its product is \"Wise Milk\"** — increases learning",
+      "> rate and soothes emotions when drunk; very expensive; the valve is the",
+      "> constant social labor of entertaining the animal. The table below predates",
+      "> the ruling where they differ.",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Medium, doe-proportioned, gentle |",
+      "| Diet | Standard grazer forage |",
+      "| Product | A rare luxury dairy, usable in high-tier cuisine and as a trade good in its own right |",
+      "| Rate & process | It will not let down milk for a bucket alone. It requires a dedicated pawn performing an actual **Tend & Narrate** job — sitting with it and telling it a story, gated on a Social check — for the full milking session. Rushed, silent, or interrupted sessions yield thin, bitter product worth a fraction. |",
+      "| Valve | The labor cost is real and ongoing: a full-time (or near-full-time) storyteller job, and the milk spoils fast, forcing quick consumption or quick sale rather than stockpiling |",
+      "| Temperament | Attentive, visibly listening, distressed by silence |",
+      "| Story hook | The clan's best storyteller quietly resents that their finest work is performed for an audience of one animal |",
+      "| Art direction | Large, expressive ears angled forward, a soft attentive posture unlike any other grazer |",
+      "| Canon note | Original |",
+      "",
+      "### ~~Grubbin — the silver-eater~~ ⛔ CUT (owner card, 2026-09-02) — kept visible so the con-animal idea is not re-derived; it does not ship",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Small, rodent-scaled, unremarkable to look at |",
+      "| Diet | Raw silver coin |",
+      "| Product | Excreted \"silver\" — assays close enough to pass a quick check, but the con is real: over a month it returns roughly 80% of what it was fed, in a slow trickle of alloyed, slightly-under-pure metal |",
+      "| Rate & process | A genuine NET LOSS to whoever keeps it — the entire point |",
+      "| Valve | Its only value is as a CON ITEM sold to a mark who does the surface-level math (\"it makes silver!\") and not the assay — a Jawa clan sells the grubbin, never keeps one; the buyer eats the loss. Mechanically self-limiting because it is bad economics to actually own one. |",
+      "| Temperament | Placid, faintly smug in animation only |",
+      "| Story hook | A Cartel underboss who's been quietly feeding his grubbin for a year and hasn't done the arithmetic yet |",
+      "| Art direction | Dull, coin-toned fur with a faint metallic sheen, disproportionately content expression |",
+      "| Canon note | Original — the mechanical embodiment of Mob'Unloo's \"successful theft is the perfect deal\" |",
+      "",
+      "### Plumaq — the beauty-pampered plume bird",
+      "",
+      "| | |",
+      "|---|---|",
+      "| Role band | Small-medium, peacock-scaled |",
+      "| Diet | Standard omnivorous forage |",
+      "| Product | Iridescent plumage, harvested at molt, used in high-fashion apparel and luxury trade goods |",
+      "| Rate & process | Plumage quality is gated on the Beauty stat of the room it's kept in at molt time — a plain pen yields drab, low-value feathers; an enriched, deliberately beautiful pen yields the prized iridescent grade |",
+      "| Valve | The cost is opportunity cost: building and maintaining a genuinely beautiful pen (art, clean flooring, no clutter) is real labor and real space that competes with every other use of a beautiful room |",
+      "| Temperament | Vain in the literal mechanical sense — visibly displays more in nicer surroundings |",
+      "| Story hook | A settlement's single most beautiful room turns out to be a bird pen, and everyone has opinions about that |",
+      "| Art direction | Bright plumage that visibly dulls in a shabby setting — the animal itself is a mood-o-meter |",
+      "| Canon note | Original |",
+      ""
      ]
     }
    }
