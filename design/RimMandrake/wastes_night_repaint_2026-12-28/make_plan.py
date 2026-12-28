@@ -7,7 +7,7 @@ Run: python3 make_plan.py          writes tiles.csv, extras.csv, before.png and 
 It reads the save in git (world/ASHKARR_DEV_START_2026-10-21_REPAINT.rws) and changes no world file. The plan page says why
 each rule is as it is. Every number that a person might want to change is a named constant.
 """
-import collections, csv, hashlib, os, subprocess, sys
+import argparse, collections, csv, hashlib, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -258,4 +258,6 @@ def check():
 
 
 if __name__ == '__main__':
-    check() if sys.argv[1:] == ['check'] else main()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('what', nargs='?', choices=('make', 'check'), default='make')
+    check() if ap.parse_args().what == 'check' else main()
