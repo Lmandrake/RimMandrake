@@ -1,1 +1,0 @@
-[gsua-judge] deep verdict: PASS (G was A)

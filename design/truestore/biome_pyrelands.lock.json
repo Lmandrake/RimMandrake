@@ -149,7 +149,7 @@
    "statement": "Travellers follow the furnace-beast herds for warmth, and fire-hawks shadow the herds and wait. [SHEET:107-110]",
    "sources": {
     "SHEET:107-110": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "  banking heat like a storage furnace, then walking out across the grass",
       "  **radiating**: shimmering, stove-warm to stand near (travelers follow the",
@@ -186,7 +186,7 @@
    "statement": "The grazers come in two kinds beside the hunters that work the edge of the fire: burrowers, which let the fire pass over them, and the great herds that eat the fresh grass. This is the herd country of the planet. [SHEET:111-115]",
    "sources": {
     "SHEET:111-115": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "- **The three families** (all ruled): **fire-followers** — hunters working",
       "  the flame edge and the flushed panic; **burrowers** — grazers that let",
@@ -230,7 +230,7 @@
    "statement": "The fire makes the black rain out of its own smoke, and the rain puts the fire out. It does not wash away what the burn gave the soil; it adds to it (2026-11-05). [SHEET:84-89] [HISWORDS:2377] [HISWORDS:2379]",
    "sources": {
     "SHEET:84-89": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "**The permitted rain**: rare, bursty, violent, under unusual wind patterns",
       "(ruled) — and the FireEcology mod already ships its best form:",
@@ -449,7 +449,7 @@
    "statement": "The quickgrass is a forage crop that the Rakatan engineered, gone feral: its roots go down to the water table, it grows back in days, and it crowds out everything else, all by design. The war left a lawn that still works as built. [SHEET:75-78]",
    "sources": {
     "SHEET:75-78": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "**The water answer (ruled this sitting): taproot AND feral crop.** The",
       "quickgrass is a **Rakatan-engineered forage crop gone feral** — roots driven",
@@ -463,7 +463,7 @@
    "statement": "The theme of the place: the Rakatans changed living things, and that does not make the technology bad; it is what you do with it. [SHEET:78-82]",
    "sources": {
     "SHEET:78-82": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "design. The war left a lawn, still working as built. 🔑 **And the theme is",
       "ruled with it** (owner, verbatim in intent): *the Rakatans genetically",
@@ -478,7 +478,7 @@
    "statement": "Some believe that it has burned for twenty-five thousand years, since ages before the war; in truth little is known. [SHEET:13-15]",
    "sources": {
     "SHEET:13-15": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "savanna**. Thematic handle: **the standing burn** — and its image: **a grassland",
       "that has been on fire since ages before the war — twenty-five thousand years,",
@@ -491,7 +491,7 @@
    "statement": "The ash, churned by violent floods, becomes the tar. [SHEET:91-92]",
    "sources": {
     "SHEET:91-92": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "**The receipts**: R-H9 stands — the endless ash, churned by the violent",
       "floods, becomes the tar (the making here, the collecting at `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28))."
@@ -503,7 +503,7 @@
    "statement": "The Pyrelands and the Propane Lakes are opposite poles of one design: here the fire is the danger, there the fuel is. [SHEET:93-94]",
    "sources": {
     "SHEET:93-94": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "And the **nightside mirror** stands: Pyrelands↔Propane Lakes, fire-as-danger",
       "against fuel-as-danger, opposite poles of one design."
@@ -515,7 +515,7 @@
    "statement": "Never true here: a permanent settlement in the path of the burn (only the moving camps of the Tribes stand there); a plant that fire cannot touch (the sealed pod of the scorch-fruit is the one exception); raw scorch-fruit that keeps. [SHEET:138-149]",
    "sources": {
     "SHEET:138-149": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "1. 🔴 **No permanent settlement canon in the burn's path but the Tribes'",
       "   moving camps** — resident factions stay off these tiles; the fire owns",
@@ -537,7 +537,7 @@
    "statement": "The Tribes worship no sun; they worship the repayment. The sun poured its theft into the grass, and when the grass burns the debt is paid back to the land. The flame harvest is the collection. [SHEET:202-206]",
    "sources": {
     "SHEET:202-206": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "- ⭐ **The Sun-Debt reconciliation** (ruled this sitting, propagates at the",
       "  canon sitting): **the Tribes worship no sun — they worship the",
@@ -552,7 +552,7 @@
    "statement": "PROPOSED (the sheet): the Tribes carry sacred fire home, so every hearth of theirs is a daughter of the flame of the Pyrelands, and the Impids, who call the fire, lead the burns. [SHEET:191-194]",
    "sources": {
     "SHEET:191-194": {
-     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "file": "old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md",
      "text": [
       "- **The flame harvest**: the rite party lights grass where it stands, walks the",
       "  black behind the front for scorch-fruit and carries it off; sacred fire is",

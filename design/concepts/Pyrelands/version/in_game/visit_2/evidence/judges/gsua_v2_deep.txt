@@ -1,2 +1,0 @@
-GRASS: A / CONFIDENCE: high
-WHY: Image A shows dense, standing grass across the ground. Image B shows bare ash with only a small brown patch visible.

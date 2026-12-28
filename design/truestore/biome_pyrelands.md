@@ -62,7 +62,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | VISION | `old-designs:/home/mandrake/hansolo/concepts/Pyrelands/VISION.md` |
 | FIRE | `old-designs:design/Jawa/proposals/fire_ecology_deep_design.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |
-| SHEET | `design/Jawa/worldbuilding/biomes/the_pyrelands.md` |
+| SHEET | `old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Pyrelands-20261218T222406Z/inbox/20261223T201400Z_owner_card_answers.md` |
 | FBARS | `/home/mandrake/hansolo/concepts/Factions/BARS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

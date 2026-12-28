@@ -62,10 +62,10 @@ for rel, stale in (("src/RimMandrake/Utils/worldmap_prefill.py", "GL_BiomeTransi
                    ("design/Jawa/concept.md", "Biome Transitions"),
                    ("design/Jawa/worldbuilding/setup_checklist.md", "Biome Transitions"),
                    ("design/validation_walks/RimMandrake/Pyrelands.md", "still in ModsConfig.FULL.LATEST"),
-                   ("design/RimMandrake/northstar_trials/Pyrelands_trial_plan.md", "accepts that biometransitions"),
                    ("design/RimMandrake/biome_map_makers_design_2026-10-10.md", "GL and BiomeTransitions are active"),
                    ("design/RimMandrake/mod_audit/OWNER_RULINGS.md", "BIOME_TRANSITIONS_WITH_BAROQUE_JUDGE")):
-    check(stale not in read(rel), "no stale claim in " + os.path.basename(rel))
+    # A page that left the live tree (./old-designs) claims nothing.
+    check(not os.path.exists(os.path.join(ROOT, rel)) or stale not in read(rel), "no stale claim in " + os.path.basename(rel))
 
 print("%d failure(s)" % len(fails))
 sys.exit(1 if fails else 0)

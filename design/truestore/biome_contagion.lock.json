@@ -19,7 +19,7 @@
    "statement": "The user's line for it: \"A mutation engine under a red lid, where nothing is finished, including you. When the sky clears, run.\" [DESIGN:41-42]",
    "sources": {
     "DESIGN:41-42": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "> *\"A mutation engine under a red lid, where nothing is finished, including you. When the sky clears, run.\"*",
       "> (owner, by card, 2026-10-20)"
@@ -168,7 +168,7 @@
    "statement": "Under a clear sky a person can make one dash, at a cost. [DESIGN:66]",
    "sources": {
     "DESIGN:66": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "His answers of 2026-11-10: the Burn and lasting mutation are the spine; clear skies allow *\"one dash, at a cost\"*;"
      ]
@@ -307,7 +307,7 @@
    "statement": "PROPOSED (the design of 2026-11-18): a red valley on a scalded mountain is roofed by a thunderstorm that never stops. Under the cloud everything is wet, warm and unfinished: trees half-way to something else, animals with one design done and two abandoned. When the cloud tears, the sun comes through like a sterilizing lamp and everything alive dives for cover. The lid hides the ship and the fog ruins everyone's aim; the price is paid in the crew's bodies. [DESIGN:44-48] [DESIGN:60-63]",
    "sources": {
     "DESIGN:44-48": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "> *\"A red valley on a scalded mountain, roofed by a thunderstorm that has never been known to stop. Under the cloud",
       "> everything is wet, warm, and unfinished: trees half-way to being something else, animals with one design completed",
@@ -317,7 +317,7 @@
      ]
     },
     "DESIGN:60-63": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "**Seen from the ship, this is the best hiding place on the dayside and the worst place to stand outside.** The sheet",
       "said it before anyone thought of a ship: *\"Knife country — pursuit with blasters means nothing under the Bloom;",
@@ -331,7 +331,7 @@
    "statement": "PROPOSED (the design): red valleys lie only near the tops of the dayside mountains that catch the rain of the Scald's storms and are not green. They stand as separate peaks, never as a ring, and no green ground is taken for them. [DESIGN:33-35] [PLACE:12-15] [REWRITE:241] [REWRITE:458]",
    "sources": {
     "DESIGN:33-35": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "**What kind of place:** land. High valleys on dayside peaks under a permanent storm (checked against the sheet's own",
       "header and §2: *\"Mid-dayside regime... × the altitude-rain anomaly\"*, median 32 °C, *\"zero standing water\"* as",
@@ -409,7 +409,7 @@
    "statement": "PROPOSED (the design): there is no forage and no fish. [DESIGN:128-130]",
    "sources": {
     "DESIGN:128-130": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **Nothing here feeds you.** No forage, no meat worth the name, no fish (*\"the red water is the organism's",
       "  excreted spore/toxin load\"*). The larder is the ship's. Nor is the red a drink: by his thirst ruling of",
@@ -422,7 +422,7 @@
    "statement": "PROPOSED (the design): the lid makes the ship harder to find by one step while it is closed, and a Burn takes that away. [DESIGN:79-83]",
    "sources": {
     "DESIGN:79-83": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "**Cover from orbit here: partial, from the lid.** The storm is a roof over the whole valley. By the card of",
       "2026-11-18 that is worth one step: the search runs one visibility band quieter than on open sand, while the lid is",
@@ -437,7 +437,7 @@
    "statement": "PROPOSED (the design): the fog of the Bloom makes far shooting useless for both sides; in a Burn it lifts and guns work. [DESIGN:124-125]",
    "sources": {
     "DESIGN:124-125": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The fog cuts both ways.** Under the Bloom ranged fire is close to useless. In a Burn the fog lifts and guns",
       "  work, for whoever is willing to stand in the light."
@@ -449,7 +449,7 @@
    "statement": "The fouled air here slowly wears an unscreened ship, and the ship's particulate screen stops that (his ruling of 2026-09-02). [DESIGN:267-284]",
    "sources": {
     "DESIGN:267-284": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **His ruling, 2026-09-02** (the shield sheet, `design/Jawa/proposals/ship_shields_deep_design.md`): *\"The",
       "  environment is hostile and immediately goes to work on the ship. The ship will know what's visibly dangerous and",
@@ -477,7 +477,7 @@
    "statement": "The ship's scanner by sound reads this biome too: pods, wrecks and caves (his card of 2026-10-06). [DESIGN:160-162]",
    "sources": {
     "DESIGN:160-162": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **Wrecks and the ship's ears.** Eroded hull fragments lie on the peaks as on any ground. The ship's acoustic",
       "  scanner has a reading for this biome too (his card of 2026-10-06: every biome of ours carries one): pods, wrecks",
@@ -631,7 +631,7 @@
    "statement": "PROPOSED (the design): grown organs, to use or sell; and gallium from the shell of the Scorchpod. [DESIGN:249-252]",
    "sources": {
     "DESIGN:249-252": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **Grown organs,** matched or sellable. The crew grew a spare heart in a pod on a mountain; that is a trade good",
       "  anywhere.",
@@ -645,7 +645,7 @@
    "statement": "PROPOSED (the design): one message tells that a change has begun. To go inside stops the dose and not a change under way. The changes have a limit, and none comes twice on one body. The Sunbeam stops the change where it is and leaves a burn. [DESIGN:138-144]",
    "sources": {
     "DESIGN:138-144": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **Touched.** A crew member who works out in the Bloom, or is caught by a Burn, or stands next to an Unfinished,",
       "  shows an early touched state, with one message when the change begins. Walking back inside stops the dose, not a",
@@ -662,7 +662,7 @@
    "statement": "PROPOSED (the design): the tissue run: a sample from a donor goes to a Bloody Mess, and the crew comes back about four days later for what grew. The host dies of it. [DESIGN:145-147]",
    "sources": {
     "DESIGN:145-147": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The tissue run.** What the crew came for. Take a sample from a donor; carry it to a Bloody Mess; read the odds",
       "  before committing; come back about four days later for what grew (the host dies making it: one batch each). A batch that misses the wanted part still brings matched,",
@@ -736,14 +736,14 @@
    "statement": "PROPOSED (the design): the Cloud Repulsor clears the whole sky of the map, and stops when its power stops. On the ship it holds off rain and fog wherever the ship lands. [DESIGN:152-153] [DESIGN:257-260]",
    "sources": {
     "DESIGN:152-153": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The Repulsor.** A powered Helix device that punches a hole in the cloud. It warns first that its Burn covers",
       "  the whole map and everyone in the open, then clears the sky, and stops when the power does."
      ]
     },
     "DESIGN:257-260": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The deck part: a Cloud Repulsor on a hardpoint.** This biome's entry on the list of what each place gives the",
       "  ship (`BIOME_SHIP_CONTRIBUTIONS_1`; `RM_CloudRepulsorShip`, built, untested). Here it forces the Burn. Anywhere",
@@ -992,7 +992,7 @@
    "statement": "PROPOSED (the design): the slime constantly buds the Unfinished, each half-made in its own way. Most are a nuisance, some roll a monster, and they live for days and leave only a stain. [DESIGN:148-151]",
    "sources": {
     "DESIGN:148-151": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The Unfinished.** The goo buds them constantly, each *\"half-made its own way\"*; most are nuisances, *\"some roll",
       "  a monster\"*; they live days and die into slime, a stain and nothing more.",
@@ -1019,7 +1019,7 @@
    "statement": "The flesh plants do not grow old: they rupture (his card of 2026-10-17: \"Contagion rupture is their burst\"), and a Bloody Mess or a zhool can come out. [DESIGN:157-159] [DESIGN:199-200]",
    "sources": {
     "DESIGN:157-159": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **Plants that burst.** The flesh plants do not grow old; they rupture (his card of 2026-10-17: *\"Contagion",
       "  rupture is their burst\"*), and what comes out of a rupture can be a Bloody Mess or a zhool. Built in the shared",
@@ -1027,7 +1027,7 @@
      ]
     },
     "DESIGN:199-200": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "14. **The tree gave birth.** *On screen:* a swollen flesh plant splits, and what slides out is a pool that starts",
       "    to creep."
@@ -1039,7 +1039,7 @@
    "statement": "PROPOSED (the design): the zhool is a veined bell of gas whose red haze turns ordinary plants into flesh plants. The blistered bulloo is a clean gas bag that blew in and caught what lives here. [DESIGN:154-156]",
    "sources": {
     "DESIGN:154-156": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The zhool.** *\"A gas-filled, veined bell trailing loose tendrils through the canopy\"* whose red haze turns",
       "  ordinary plants into flesh plants, in our biomes only. With it drifts the blistered bulloo, *\"an unfortunate",
@@ -1052,28 +1052,28 @@
    "statement": "PROPOSED (the design), the dangers: the Bloodlurk waits still at the edge of the red water; the Danglemaw drops a jaw from the trees; the Gorekite is a hunting tent of skin whose shadow warns; the eyestinger strikes with an eye on its tail; the meltgut is a slug as large as a house, and its last meals show through its belly. [DESIGN:126-127] [DESIGN:173-174] [DESIGN:177-178] [DESIGN:189-193]",
    "sources": {
     "DESIGN:126-127": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The water's edge.** The red pools are where the Bloodlurk waits: *\"all forelimb and siphon, that holds still",
       "  better than anything alive should.\"*"
      ]
     },
     "DESIGN:173-174": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "3. **Not safe under the tree either.** *On screen:* a crew member makes the canopy just in time, stands there",
       "   breathing, and a jaw on a cord drops from the branches. *\"Under the trees is safe from the sky and not safe.\"*"
      ]
     },
     "DESIGN:177-178": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "5. **The tent that hunts.** *On screen:* a shadow the size of a tent crosses a straggler; *\"its shadow crossing",
       "   yours is the only warning before it drops and smothers.\"*"
      ]
     },
     "DESIGN:189-193": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "11. **The rendering vat.** *On screen:* a house-sized slug crossing in front of the ramp, *\"whose translucent belly",
       "    shows the last three things it swallowed, at three stages of not existing any more.\"* One of them has legs the",
@@ -1088,28 +1088,28 @@
    "statement": "PROPOSED (the design), the strange ones: fleshsops walk out in a line and take the fire meant for the pool; loose skinflaps dry on the ship; the sloshbelly is a tick full of red water that others puncture to drink; the ogleknot is a knot of eyes on stilts. The Unblinking is one lidded eye in the wet sand. [DESIGN:179-180] [DESIGN:183-184] [DESIGN:187-188] [DESIGN:194-198]",
    "sources": {
     "DESIGN:179-180": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "6. **Confetti.** *On screen:* a flock of loose wet skins slapping through the air and draping themselves over the",
       "   ship to dry. Harmless. Nobody wants to be the one to peel them off."
      ]
     },
     "DESIGN:183-184": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "8. **The line.** *On screen:* soaked sponge-things walking out in a loose row to meet whoever is coming up the",
       "   valley and take the fire meant for the pool behind them. *\"These are weapon systems, not sad zombies.\"*"
      ]
     },
     "DESIGN:187-188": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "10. **The tick.** *On screen:* a dog-sized thing *\"swollen tight with red water\"* that *\"sloshes audibly when it",
       "    walks\"*, and a native punctures it to drink."
      ]
     },
     "DESIGN:194-198": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "13. **The stare.** *On screen:* a knot of eyeballs on stilt legs that *\"stops dead to stare, every eye turning a",
       "    different way at once\"*; and, in the wet sand by the ramp, a lidded globe on a stub of red tissue that watches",
@@ -1158,7 +1158,7 @@
    "statement": "PROPOSED (the design): the gorestalk is like entrails stood on end and hides what is behind it; the toothmoss is slow and loud to cross. [DESIGN:131-132]",
    "sources": {
     "DESIGN:131-132": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The ground gives you away.** Gorestalk stands *\"like stood-up entrails, faintly peristaltic\"* and blocks the",
       "  sight line; Toothmoss, *\"a carpet of small grinding teeth\"*, is slow and loud to cross. (Lashgrass that"
@@ -1170,7 +1170,7 @@
    "statement": "PROPOSED (the design): the Helix keep lookout posts at the mouths of the valleys, for they love what the slime invents. They are the only people here. [DESIGN:225-227]",
    "sources": {
     "DESIGN:225-227": {
-     "file": "design/concepts/Contagion/design.md",
+     "file": "old-designs:design/concepts/Contagion/design.md",
      "text": [
       "- **The Ascendant Helix watch.** *\"They love the genetic diversity of the out-of-control weapon's creativity;",
       "  observation posts at the valley mouths.\"* They buy samples (his note of 2026-09-30: *\"I like the helix offering to purchase strange scans of the",
