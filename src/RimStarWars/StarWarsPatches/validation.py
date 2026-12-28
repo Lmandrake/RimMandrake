@@ -57,7 +57,7 @@ content below is NOT wrapped the same way):
     will not resolve.
   - `GamorreanPawnKinds.xml`'s `apparelRequired`/`weaponTags` name KotOR
     ThingDefs/tags (`guy762_Clothing_gamorrean`, `guy762_Hat_gamorrean`,
-    `guy762_HvyArmor_gamorrean`, `Jawa_GamorreanAxe`, `HC_gamorrean_melee`)
+    `guy762_HvyArmor_gamorrean`, `HC_gamorreanaxe`, `Jawa_GamorreanAxe`)
     with NO `MayRequire` guard either, and `guy762.MM.KotORCore`/
     `guy762.KotORWeapons` are likewise `loadAfter`-only.
   Both chains below are written to FAIL LOUDLY and diagnostically if the
@@ -201,7 +201,7 @@ def gamorrean_pawnkinds_spawn_armed(t):
             apparel_defs = {a.get("def") for a in (row.get("apparel") or [])}
             equipment_defs = {e.get("def") for e in (row.get("equipment") or [])}
             # apparelRequired names guy762_HvyArmor_gamorrean/guy762_Hat_gamorrean;
-            # weaponTags names Jawa_GamorreanAxe/HC_gamorrean_melee. Both lists have
+            # weaponTags names HC_gamorreanaxe/Jawa_GamorreanAxe. Both lists have
             # no MayRequire guard (module docstring) -- if KotOR content is absent,
             # this pawn is expected to generate BARE, which is exactly the risk this
             # suite exists to surface, not hide.
@@ -215,7 +215,7 @@ def gamorrean_pawnkinds_spawn_armed(t):
             if not equipment_defs:
                 raise ExpectationFailed(
                     "%s generated with NO equipped weapon -- weaponTags "
-                    "[Jawa_GamorreanAxe, HC_gamorrean_melee] found nothing to "
+                    "[HC_gamorreanaxe, Jawa_GamorreanAxe] found nothing to "
                     "equip. Most likely guy762.MM.KotORCore/guy762.KotORWeapons "
                     "is absent from this run's mod list (see module docstring's "
                     "environment risk) -- this is also the exact historical bug "

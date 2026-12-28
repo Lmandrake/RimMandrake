@@ -343,6 +343,9 @@
     </apparel>
     <comps>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="KotORArmorModdable_soft">
@@ -512,6 +515,7 @@
       <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
     </apparel>
     <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
       <li Class="Lightsaber.ModExtension_Conductive" MayRequire="lee.theforce.lightsaber">
         <shortCircuitChance>1</shortCircuitChance>
       </li>
@@ -681,6 +685,9 @@
     </tradeTags>
     <comps>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="KotORArmorModdable_soft">

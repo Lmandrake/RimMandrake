@@ -114,6 +114,9 @@
     </colorGenerator>
     <comps>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="guy762_ModdableMakeableArmor_hard">
@@ -561,6 +564,9 @@
     </colorGenerator>
     <comps>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
 </Defs>

@@ -50,7 +50,7 @@ def _shoulders(mask):
     wide = mask.sum(1); return int(np.argmax(wide >= .66 * wide.max()) - np.argmax(wide > 0))
 
 
-SHOULDERS = dict(armoured_coat="skin", coat_of_bags="skin", boiler_armour="skin", work_frame="shirt", scrap_shoulders="shirt")
+SHOULDERS = dict(wrap_spiral="skin", wrap_banded="skin", wrap_draped="skin", wrap_segmented="skin", malak_cape="skin", armoured_coat="skin", coat_of_bags="skin", boiler_armour="skin", work_frame="shirt", scrap_shoulders="shirt")
 HEM = dict(gam_leathers=1.13)               # its flap of hide hangs lower than the hem of a coat
 HEAD_HALF = dict(south=100., north=100., east=84.)
 
@@ -334,6 +334,63 @@ def gam_leathers(p, f):
         plate(-.10, .24, whole, 1)
 
 
+def gam_plate(p, f):
+    """The battle plate of a Gamorrean enforcer, beaten together from the metal of won battlefields, in the measure of his leathers: a closed belly of broad lames, two unequal breast plates, spiked domes, a thick fur collar."""
+    def dome(x, y, q, s):
+        X, Y = p.at((x, y)); at = lambda k, dy=0: [(X + s * a * k * Z, Y + (b * k + dy) * Z) for a, b in q]; low = max(b for _, b in q)
+        for a, b, c, e in ((-.02, -.80, .02, -1.45), (.60, -.50, .98, -1.12)): p.d.polygon([(X + s * (a - .20) * low * Z, Y + b * low * Z), (X + s * c * low * Z, Y + e * low * Z), (X + s * (a + .22) * low * Z, Y + b * low * Z)], fill=METAL)
+        p.d.polygon(at(1.13, 7), fill=RUST); p.d.polygon(at(1.), fill=METAL); p.d.line([(X + s * a * Z, Y + b * Z) for a, b in ((-.96 * low, .26 * low), (0, .42 * low), (1.02 * low, .32 * low))], fill=RUST, width=8 * Z)
+    side = [(-60, -22), (-30, -54), (10, -60), (42, -42), (62, -8), (68, 34), (52, 58), (0, 64), (-48, 52), (-64, 18)]; whole = [(-78, -6), (-56, -46), (-12, -64), (34, -58), (66, -26), (80, 22), (62, 60), (0, 70), (-60, 60), (-82, 26)]
+    p.cloth(DARK, .03, 1.0, 5)
+    for k, (a, b) in enumerate(((.56, .70), (.68, .84), (.82, 1.0))): p.cloth(METAL if k % 2 else PALE, a, b, 8 + k, round_=.03).line(RUST, [(-1, a), (0, a + .03), (1, a)], 5)
+    if f == "east": p.poly(METAL, [(-.55, .16), (.5, .14), (1.0, .30), (1.02, .56), (.2, .60), (-.75, .56)]).line(DARK, [(.34, .16), (.42, .58)], 6)
+    else:
+        m = 1 if f == "south" else -1
+        p.poly(METAL, [(-.80, .14), (.10 * m, .12), (.16 * m, .60), (-.84, .55)]).poly(PALE, [(.10 * m, .12), (.80, .14), (.84, .55), (.16 * m, .60)]).line(DARK, [(.10 * m, .13), (.16 * m, .60)], 7)
+    for t, u in ((-.62, .22), (-.62, .47), (.62, .22), (.62, .47), (-.70, .76), (0, .79), (.70, .76), (-.6, .91), (.6, .91)): p.disc(RUST, t, u, 15)
+    p.poly(CLOTH, [(-.62, .30), (-.24, .28), (-.22, .44), (-.60, .46)] if f != "north" else [(.2, .30), (.58, .28), (.60, .46), (.22, .44)])
+    fur = [(-.66 + 1.32 * k / 12, .20 + (.05 if k % 2 else -.01)) for k in range(13)]
+    p.poly(HIDE, [(-.60, .02), (-.3, -.03), (.3, -.03), (.60, .02)] + fur[::-1])
+    if f == "east": dome(-.10, .25, whole, 1)
+    else:
+        for s in (-1, 1): dome(s * .86, .25, side, s)
+
+
+def _wound(p, f, n, slope, lap=0.):
+    """A body wound from the neck to the hem in strips: n seams that fall by `slope` from one side to the other, both ways where `lap` is set."""
+    p.cloth(CLOTH, .03, 1.0, 5)
+    for k in range(n):
+        u = .16 + .82 * k / n; p.line(LEATHER, [(-.9, u - slope), (0, u + .01), (.9, u + slope)], 5)
+        if lap: p.line(LEATHER, [(.9, u - lap), (0, u + .05), (-.9, u + lap)], 5)
+
+
+def wrap_spiral(p, f): _wound(p, f, 4, dict(south=.12, north=-.12, east=.10)[f])
+
+
+def wrap_banded(p, f): _wound(p, f, 9, .015)
+
+
+def wrap_draped(p, f):
+    _wound(p, f, 5, .05, .16)
+    if f == "south": p.line(PALE, [(-.75, .10), (-.1, .34), (.45, .52), (.62, .80)], 24).box(HIDE, -.50, .70, 46, 40, 6)
+    elif f == "north": p.line(PALE, [(.8, .12), (-.2, .50)], 24)
+    else: p.line(PALE, [(-.2, .10), (.70, .42)], 24).box(HIDE, -.10, .70, 46, 40, 6)
+
+
+def wrap_segmented(p, f):
+    _wound(p, f, 7, .02); t = np.linspace(-1.1, 1.1, 7)
+    p.cloth(HIDE, .03, .40, 12)
+    for a in t: p.disc(HIDE, a * .92, .40, 46, 34)
+    p.cloth(LEATHER, .03, .12, 9)
+
+
+def malak_cape(p, f):
+    """A short cape that hangs from one shoulder, his right one."""
+    if f == "south": p.poly(HIDE, [(-.25, .02), (-.75, .02), (-1.12, .12), (-1.24, .40), (-1.18, .78), (-1.02, .72), (-.90, .80), (-.80, .70), (-.72, .40), (-.40, .24)]).disc(METAL, -.36, .14, 30)
+    elif f == "north": p.poly(HIDE, [(-.30, .02), (.30, .0), (.80, .04), (1.12, .14), (1.24, .45), (1.18, .92), (.90, .86), (.62, .94), (.34, .87), (.05, .93), (-.22, .84), (-.30, .45)])
+    else: p.poly(HIDE, [(.55, .12), (.1, .03), (-.6, .05), (-1.04, .18), (-1.14, .55), (-1.10, .92), (-.80, .85), (-.50, .92), (-.20, .82), (.02, .55), (.42, .30)]).disc(METAL, .44, .20, 28)
+
+
 # ---- for the head ----------------------------------------------------------------------------------------------------------------------
 
 def sun_cap(p, f):
@@ -448,7 +505,7 @@ def gam_cap(p, f):
         horn(297, 180, 1); p.box(METAL, 297, 178, 42, 13, 6)
 
 
-CUTS = {f.__name__: f for f in (coat_of_bags, work_apron, armoured_coat, gun_belt, spiked_jacket, collar_robe, net_shirt, slicers_vest, boiler_armour, work_frame, scrap_shoulders, claw_mantle, hand_shield, gam_leathers,
+CUTS = {f.__name__: f for f in (coat_of_bags, work_apron, armoured_coat, gun_belt, spiked_jacket, collar_robe, net_shirt, slicers_vest, boiler_armour, work_frame, scrap_shoulders, claw_mantle, hand_shield, gam_leathers, gam_plate, wrap_spiral, wrap_banded, wrap_draped, wrap_segmented, malak_cape,
                                sun_cap, patterned_hood, sealed_mask, tinkers_lenses, welding_mask, many_eyes, scrap_mask, swoop_cowl, brain_link, gam_cap)}
 HEAD = ("sun_cap", "patterned_hood", "sealed_mask", "tinkers_lenses", "welding_mask", "many_eyes", "scrap_mask", "swoop_cowl", "brain_link", "gam_cap")
 

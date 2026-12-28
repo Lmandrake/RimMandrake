@@ -572,6 +572,7 @@
       </defaultOutfitTags>
     </apparel>
     <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
       <!-- The names are genes that shape a head (src/RimStarWars/StarWarsRaces). A name that is not in the game does nothing. -->
       <li Class="RimMandrake.StarWars.Garments.NeedsPlainHead">
         <headsThatDoNotFit>
@@ -735,6 +736,7 @@
       </defaultOutfitTags>
     </apparel>
     <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
       <!-- The names are genes that shape a head (src/RimStarWars/StarWarsRaces). A name that is not in the game does nothing. -->
       <li Class="RimMandrake.StarWars.Garments.NeedsPlainHead">
         <needsLivingMind>true</needsLivingMind>

@@ -13,6 +13,7 @@ bodies and heads, and offer to take the thick black line off the garments of oth
 | into the mod | `fit.py --install` | the fitted pictures and masks go to `PaintedClothes/Textures/RM_PaintedClothes` |
 | in the game | `live_looks.py` | each look on five people of five bodies in a running game, near and at play zoom |
 | our own garments | `own_looks.py`, `own_cuts.py`; `orders.py file own`, `fit.py own`, `fit.py --install-own` | garments that no picture of the game stands behind (the mod RimStarWars: Garments): words, outlines, ground pictures |
+| pictures that sit badly | `refit.py <out>`, `refit.py --install` | worn pictures of the Armoury and one body picture set right by program from the painting that is there; a second run finds nothing to do |
 | other mods | `unline.py` | the Python twin of the program in the mod that takes the black line off |
 
 What the first set taught:
@@ -47,3 +48,7 @@ What the first set taught:
 - The check of the art queue refuses a worn sheet that is 3 % wider than its guide. That rule is for buildings: `orders.py state` brings the
   picture all the same, and it is used.
 - The game never draws trousers, so there is no picture of trousers to repaint.
+- A helmet that shuts the whole head in is a `shell` in `own_looks.py`: its size and its collar, one picture for every head, because the mod hides the head under it.
+- An open armhole in a side view is a black hole into an empty man, because no arm is ever drawn. `refit.py armholes` closes the cloth over it. The armholes of a vest worn over a shirt stay open.
+- Judge a garment on people of every body, from three sides, in the game: a cloak without a fat picture is a red cross, and only a fat person shows it.
+  `src/RimStarWars/Armoury/selftest_worn_pictures.py` measures what was found so.

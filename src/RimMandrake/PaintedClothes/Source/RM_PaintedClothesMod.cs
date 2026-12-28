@@ -11,6 +11,7 @@ namespace RimMandrake.PaintedClothes
 
         public static bool painted = true;                  // owner, 2026-12-26: "Paint the game's own, program for the rest"
         public static bool ask = true;                      // owner, 2026-12-27: the black line off other mods' clothes is an offer, once for each new mod
+        public static bool fuller = true, closedHelmets = true;
         public static float fold = FoldDefault;
         public static float round = RoundDefault;
 
@@ -19,6 +20,8 @@ namespace RimMandrake.PaintedClothes
             base.ExposeData();
             Scribe_Values.Look(ref painted, "painted", true);
             Scribe_Values.Look(ref ask, "ask", true);
+            Scribe_Values.Look(ref fuller, "fuller", true);
+            Scribe_Values.Look(ref closedHelmets, "closedHelmets", true);
             Scribe_Values.Look(ref fold, "fold", FoldDefault);
             Scribe_Values.Look(ref round, "round", RoundDefault);
             Scribe_Collections.Look(ref OutlineAnswers.answered, "outlineAnswered", LookMode.Value);
@@ -55,6 +58,13 @@ namespace RimMandrake.PaintedClothes
             l.CheckboxLabeled("Painted clothes", ref PaintedClothesSettings.painted,
                 "The clothes, armour, hats and packs of the base game and its expansions wear our painted pictures. A mod that brings its own "
                 + "pictures for them goes first. Off = the game's own drawings. Takes effect at once.");
+            bool fuller = PaintedClothesSettings.fuller, closed = PaintedClothesSettings.closedHelmets;
+            l.CheckboxLabeled("Fuller women and thin people", ref PaintedClothesSettings.fuller,
+                "The painted women and thin people of the mod Faces are drawn a little wider, together with everything they wear, so that the body "
+                + "carries its head. Off = as slim as they were painted. Without the mod Faces nothing changes. Takes effect at once.");
+            l.CheckboxLabeled("A closed helmet hides the head", ref PaintedClothesSettings.closedHelmets,
+                "Ears, snouts and long skulls do not come through the shell of a helmet that shuts the whole head in. Off = the head is drawn "
+                + "under it. Only for helmets that say they are closed. Takes effect at once.");
             l.GapLine();
             l.Label("Take the black outline off the clothes of these mods:", tooltip:
                 "The thick black line takes the colour of the cloth beside it, inner lines become soft folds and the flat drawing gets a round "
@@ -94,7 +104,7 @@ namespace RimMandrake.PaintedClothes
             height = l.CurHeight + 20f;
             l.End();
             Widgets.EndScrollView();
-            if (painted != PaintedClothesSettings.painted || off != OutlineAnswers.off.Count)
+            if (painted != PaintedClothesSettings.painted || fuller != PaintedClothesSettings.fuller || closed != PaintedClothesSettings.closedHelmets || off != OutlineAnswers.off.Count)
                 Wardrobe.Changed(false);
         }
 

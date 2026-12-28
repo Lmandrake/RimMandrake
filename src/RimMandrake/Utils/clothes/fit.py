@@ -250,6 +250,9 @@ def fit(slug, v, out, g=None):
             if bm is not None and not look.get("net"):
                 im = solid(im, bm)
                 if not look.get("own_cut"): im, mask = rim((im, mask), bm)
+            if look.get("shell"):                       # a closed helmet is as big as the skull under it asks, and stands on the same collar
+                (w, h), low = look["shell"], np.where(right(im) >= 0)[0][-1]; Y, X = np.mgrid[0:S, 0:S].astype(float); at = low + (Y - low) / h, 256 + (X - 256) / w
+                im, mask = (remap(p, *(np.clip(q, 0, S - 1) for q in at)) if p is not None else None for p in (im, mask))
             f = Path(out) / f"{r['path']}{'_' + body if body else ''}_{facing}.png"
             f.parent.mkdir(parents=True, exist_ok=True)
             im.save(f, optimize=True)
@@ -546,6 +549,7 @@ def painted_people(slug, out, g=None):
             p.save(o, optimize=True); nonlocal n; n += 1
     x = np.broadcast_to(np.arange(S)[None], (S, S)); y = np.broadcast_to(np.arange(S)[:, None], (S, S))
     if look.get("cut") and not look.get("head"): return len(list((Path(out) / SLIM).glob(r["path"] + "_*.png")))      # made by fit_own
+    if look.get("shell"): return 0                                                                                    # closed: it hides the head, whoever's it is
     if look.get("sits"): return on_game_heads(look["sits"], Path(out), r["path"])
     if "" in r["pictures"] and (r.get("head") or r["kind"] == "style"):
         ims = {v: Image.open(f) for v in VIEWS if (f := Path(out) / f"{r['path']}_{v}.png").exists()}

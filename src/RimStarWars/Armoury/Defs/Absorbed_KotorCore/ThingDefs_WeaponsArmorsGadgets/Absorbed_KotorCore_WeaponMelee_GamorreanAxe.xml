@@ -16,7 +16,9 @@
      result. -->
 <Defs>
 
-  <ThingDef MayRequire="guy762.StarWarsXenotypes" ParentName="KotORMeleeMakeable_OffHand">
+  <!-- No MayRequire here: the source asked for guy762.StarWarsXenotypes, which our list replaced with StarWarsRaces, and so the
+       axe was in no game. Nothing in the def needs that mod. -->
+  <ThingDef ParentName="KotORMeleeMakeable_OffHand">
     <defName>guy762_gamorreanaxe</defName>
     <label>Arg'garok</label>
     <description>The impressive Arg'garok is the most prized Gamorrean weapon. These huge axes are designed to be wielded by those with a low center of gravity and tremendous strength, making them awkward for most weaker species to use.</description>

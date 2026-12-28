@@ -150,8 +150,9 @@
     <techLevel>Spacer</techLevel>
     <description>Cumbersome, but powerful armor, M'uhk'gfa is the battle plate used by elite Gamorrean warriors. Traditionally, each Gamorrean warrior would fashion his own battle plate from metal fragments on the battlefields of their victories.\n\nUPGRADE SLOTS:\n- Armor Underlay (heavy)\n- Armor Overlay (heavy)</description>
     <graphicData>
-      <texPath>SWApparel/HeavyBattleArmor/matrix/Apparel</texPath>
+      <texPath>SWApparel/HeavyBattleArmor/gamorrean/Apparel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
     </graphicData>
     <statBases>
       <Mass>18</Mass>
@@ -176,7 +177,8 @@
         <li>SaV_outfit_gamorrean</li>
         <li>SWKotORSpecificApparelItem_GamorreanHeavyBattleArmor</li>
       </tags>
-      <wornGraphicPath>SWApparel/HeavyBattleArmor/matrix/Apparel</wornGraphicPath>
+      <wornGraphicPath>SWApparel/HeavyBattleArmor/gamorrean/Apparel</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <layers>
         <li>Middle</li>
       </layers>
@@ -199,7 +201,7 @@
       <options>
         <li>
           <weight>15</weight>
-          <only>(90,90,90)</only>
+          <only>(255,255,255)</only>
         </li>
       </options>
     </colorGenerator>
@@ -287,6 +289,9 @@
         </li>
       </options>
     </colorGenerator>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="KotORArmorModdable_soft">

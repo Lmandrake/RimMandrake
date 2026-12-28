@@ -347,9 +347,8 @@ CHECKS = [
      "the save says TidallyLocked, Alien Worlds' Current or its 7f.alienworlds.tidallylocked "
      "patches say not: tidal_lock_readback.py reads the live state"),
     ("deadnames", "defNames we retired (should be extinct)",
-     r"OuterRim_Jawa\b|BTD_Jawa\b|HC_gamorreanaxe", 0,
-     "OuterRim_Jawa and BTD_Jawa both stopped existing when the donor mods went off; "
-     "HC_gamorreanaxe never existed at all. Retargeted 2026-08-19/20"),
+     r"OuterRim_Jawa\b|BTD_Jawa\b", 0,
+     "OuterRim_Jawa and BTD_Jawa both stopped existing when the donor mods went off"),
 ]
 
 # Items queued for this specific load. Each is (label, regex, expectation).

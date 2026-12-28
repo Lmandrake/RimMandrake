@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- A Gamorrean's eyes lie high under his brow: every cap and hat lay over them (seen in the game, Dec 27 2026). The mod Painted Clothes sets
+       open hats this much higher on his head; the cap of his own guard was painted for him and stays, and the narrow headband clears his eyes as it is. Without that mod nothing changes. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HeadTypeDef[defName="RSW_Gamorrean_OwnHead"]</xpath>
+    <value>
+      <li Class="RimMandrake.PaintedClothes.HatsSitHigher" MayRequire="mandrake.rm.paintedclothes">
+        <up>0.115</up>
+        <madeForIt>
+          <li MayRequire="mandrake.rsw.armoury">guy762_Hat_gamorrean</li>
+          <li MayRequire="mandrake.rsw.armoury">guy762_Headband_bandana</li>
+        </madeForIt>
+      </li>
+    </value>
+  </Operation>
+</Patch>

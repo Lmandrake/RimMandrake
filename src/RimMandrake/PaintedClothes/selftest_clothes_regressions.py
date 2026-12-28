@@ -79,7 +79,7 @@ class ClothesRegressions(unittest.TestCase):
     def test_shoulder_pieces_lie_on_the_shoulders_of_every_body(self):
         """A plate that lies on a shoulder of the average man lies on the shoulder of a big one too, not beside his neck: the body is wide there, and a neck is not."""
         from own_cuts import SHOULDERS, body_mask, frame
-        self.assertEqual({k for k, v in SHOULDERS.items() if v == "skin"}, {"armoured_coat", "coat_of_bags", "boiler_armour"})      # they cover the trunk
+        self.assertEqual({k for k, v in SHOULDERS.items() if v == "skin"}, {"armoured_coat", "coat_of_bags", "boiler_armour", "malak_cape", "wrap_spiral", "wrap_banded", "wrap_draped", "wrap_segmented"})      # they cover the trunk
         self.assertEqual({k for k, v in SHOULDERS.items() if v == "shirt"}, {"work_frame", "scrap_shoulders"})
         for facing in ("south", "east", "north"):
             for body, faces in (("Male", False), ("Female", False), ("Thin", False), ("Fat", False), ("Hulk", False), ("Female", True), ("Thin", True), ("Hulk", True)):
@@ -296,7 +296,7 @@ static class Test
         # Run the production routing, cache, and publication with in-memory textures.
         # The worker returns the fixture pixels so this case does not depend on line detection.
         wardrobe = "".join((
-            section("private const string Ours", "public static string Status"),
+            section("internal const string Slim", "public static string Status"),
             section("private static void AfterGetter", "private static Dictionary<string, Texture2D> Mine"),
             section("private static Garment Start", "private static void Work"),
             section("private static void Finish", "private static Picture Read"),

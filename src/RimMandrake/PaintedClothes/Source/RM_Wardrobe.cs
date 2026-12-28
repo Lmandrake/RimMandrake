@@ -14,7 +14,7 @@ namespace RimMandrake.PaintedClothes
     [StaticConstructorOnStartup]
     public static class PaintedClothesStartup
     {
-        static PaintedClothesStartup() => Wardrobe.Install();
+        static PaintedClothesStartup() { Wardrobe.Install(); Figure.Install(); }
     }
 
     // The painted people of the mod Faces: the woman and the Hulk have a torso slimmer than the game's, and the eyes of every
@@ -62,7 +62,8 @@ namespace RimMandrake.PaintedClothes
     {
         public const string HarmonyId = "mandrake.rm.paintedclothes";
         public const string LogTag = "[RimMandrake Painted Clothes]";
-        private const string Ours = "RM_PaintedClothes/", Slim = Ours + "OnPaintedBodies/", Made = "RM_LinesOff";
+        internal const string Slim = Ours + "OnPaintedBodies/";
+        private const string Ours = "RM_PaintedClothes/", Made = "RM_LinesOff";
         private static readonly string[] Sides = { "_north", "_east", "_south", "_west" };
 
         private enum State { AsDrawn, Painted, Waiting, LinesOff }

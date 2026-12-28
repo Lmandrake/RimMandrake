@@ -75,6 +75,9 @@
         </li>
       </options>
     </colorGenerator>
+    <modExtensions>
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="ApparelMakeableBase">
