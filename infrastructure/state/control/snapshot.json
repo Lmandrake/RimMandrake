@@ -1,6 +1,6 @@
 {
  "all_switches": [],
- "last_act_at": 1798478484.0639546,
+ "last_act_at": 1798494636.7332132,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -28,10 +28,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1414,
+ "rev": 1418,
  "schema": 1,
- "sent_at": 1798479333.4398685,
- "sent_at_utc": "2026-12-28T17:35:33Z",
+ "sent_at": 1798494637.397002,
+ "sent_at_utc": "2026-12-28T21:50:37Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -139,7 +139,7 @@
     "why": "no reason given"
    }
   ],
-  "account_plan.rev": 83,
+  "account_plan.rev": 86,
   "account_plan.steps": [
    {
     "ends": "2026-11-27T16:00:00-08:00",
@@ -155,20 +155,6 @@
     "name": "lukas",
     "use": "lukas",
     "why": "from switching_plan.json (standing)"
-   },
-   {
-    "ends_at_reset_of": "steven",
-    "from": "2026-12-25T09:49:22-08:00",
-    "leave": 50,
-    "name": "steven.T82",
-    "use": "steven"
-   },
-   {
-    "ends_at_reset_of": "steven",
-    "from": "2026-12-24T23:09:25-08:00",
-    "leave": 100,
-    "name": "steven.T81",
-    "use": "steven"
    },
    {
     "ends_at_reset_of": "steven",
@@ -235,6 +221,13 @@
     "use": "steven",
     "when": "hours_since_reset <= 48 or hours_to_reset <= 62",
     "why": "from switching_plan.json (standing)"
+   },
+   {
+    "ends_at_reset_of": "system",
+    "from": "2026-12-28T13:49:55-08:00",
+    "leave": 3,
+    "name": "system.T84",
+    "use": "system"
    },
    {
     "ends": "2026-12-01T23:59:00-08:00",
