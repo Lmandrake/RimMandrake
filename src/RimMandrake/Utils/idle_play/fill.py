@@ -41,7 +41,7 @@ GUARDIAN_ENV = {"IDLE_PLAY_HOME": GUARDIAN_ROOM + "/home", "IDLE_PLAY_STORE": GU
 GUARDIAN_FILL = os.environ.get("IDLE_PLAY_GUARDIAN_FILL", "/home/mandrake/rm/dispatch/src/RimMandrake/Utils/idle_play/fill.py")      # its own deploy clone, level with main
 GIVE = 14                            # cells for one lane of Guardian: more than it plays in its time
 NOMAD = ("NomadH3", "NomadH4", "NomadH5", "NomadH6")     # H1 and H2 stay for the runs that wait: the brief's own games
-# budget: danger=a hung ssh or systemd call holds the tick, and no lane starts any more; longest=20 s (`take` on Guardian, 2026-12-27)
+# budget: danger=a hung ssh or systemd call holds the tick, and no lane starts any more; longest=49 s (the list of cells and the ask at Guardian together, 2026-12-27)
 CALL_S = 600
 LANE_MIN = 100                       # what a lane asks of the lock; it ends by itself before
 GIVEN_S = 3 * 3600                    # a cell given to a lane on Guardian comes back when its row has not come in three hours
@@ -460,7 +460,7 @@ def start(name, cells_file=None):
     os.makedirs(os.path.dirname(log), exist_ok=True)
     keep = ["--setenv=%s=%s" % (k, os.environ[k]) for k in (*GUARDIAN_ENV, "HANSOLO_ROOT", "PATH") if os.environ.get(k)]
     p = subprocess.run(["systemd-run", "--user", "--collect", "--unit", unit(name), "-p", "StandardOutput=append:" + log,
-                        "-p", "StandardError=append:" + log, "-p", "TimeoutStopSec=300", "--setenv=PYTHONUNBUFFERED=1", "--setenv=RIMFLOW_SEAT=BENCH",
+                        "-p", "StandardError=append:" + log, "-p", "TimeoutStopSec=%d" % CALL_S, "--setenv=PYTHONUNBUFFERED=1", "--setenv=RIMFLOW_SEAT=BENCH",
                         *keep, sys.executable, os.path.join(RIMFLOW, "game_lock.py"), "run", name,
                         "--for", "idle filler: long plays of the finished mods, no picture; gives the game back when a run waits (about %d min)" % LANE_MIN,
                         "--despite-old-companion", "the plays use only tools that the installed companion has", "--",

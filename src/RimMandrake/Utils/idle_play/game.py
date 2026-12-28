@@ -28,6 +28,10 @@ class Fault(RuntimeError):
 CALL_S = 6 * 3600
 
 
+# budget: danger=a dead bridge holds the game for good; a call that is longer by its nature names its own; no record of its run
+BRIDGE_S = 120
+
+
 def tools():
     """-> HanSolo's frozen tools folder: the environment's, else the one that HanSolo's own env script names."""
     p = os.environ.get("HANSOLO_RM_TOOLS")
@@ -211,7 +215,7 @@ class Game:
             os.remove(kept)
 
     # ---------------------------------------------------------------- start, stop
-    def _gi(self, *args, timeout=3600):
+    def _gi(self, *args, timeout=CALL_S):
         p = subprocess.run([sys.executable, os.path.join(UTILS, "game_instance.py"), *args], capture_output=True, text=True,
                            stdin=subprocess.DEVNULL, timeout=timeout)
         return p.returncode, (p.stdout + p.stderr).strip()
@@ -245,7 +249,7 @@ class Game:
         self.rb = rc.RimBridge(host, port, token)
         self.rb.connect()
 
-    def call(self, tool, _timeout=120, **params):
+    def call(self, tool, _timeout=BRIDGE_S, **params):
         self.rb._set_call_timeout(_timeout)
         out = self.rb.call(tool, params, False)
         if isinstance(out, dict) and out.get("content"):

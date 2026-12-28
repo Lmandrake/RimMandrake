@@ -29,6 +29,12 @@ OURS_NOT = re.compile(r"^(Verse|RimWorld|UnityEngine|Unity|System|HarmonyLib|Way
 STUFF = {"Metallic": "Steel", "Stony": "BlocksGranite", "Woody": "WoodLog", "Fabric": "Cloth", "Leathery": "Leather_Plain"}
 
 
+# budget: danger=a bridge that died in a call holds the game for good; longest=240 s (a whole ten-day play of WeepingStones alone, NomadH3
+# 2026-12-27, so no call of it took longer). One number for each call that works long: a map, a save, a quarter day
+LONG_S = 2600
+LONG_MS = (LONG_S - 100) * 1000     # the companion's own limit in the same call, so that its word comes back first
+
+
 def signature(text):
     """One message without its numbers and its ids, so that the same fault on another day is the same line."""
     line = next((x for x in str(text).splitlines() if x.strip()), "").strip()
@@ -133,9 +139,9 @@ def brings(folder):
 def fresh(g):
     """A new debug game, paused at its first ticks. `start_debug_game_ready` waits its whole time when a game is still loaded, so the
     old one goes first."""
-    if g.call("rimworld/get_game_info", _timeout=60).get("status") == "game_loaded":
-        g.call("rimworld/go_to_main_menu", _timeout=120)
-    ok(g.call("rimworld/start_debug_game_ready", _timeout=400, readiness="playable", timeoutMs=300000, pauseIfNeeded=True), "no new game")
+    if g.call("rimworld/get_game_info", _timeout=LONG_S).get("status") == "game_loaded":
+        g.call("rimworld/go_to_main_menu", _timeout=LONG_S)
+    ok(g.call("rimworld/start_debug_game_ready", _timeout=LONG_S, readiness="playable", timeoutMs=LONG_MS, pauseIfNeeded=True), "no new game")
 
 
 def ok(r, what):
@@ -172,11 +178,11 @@ def site(g, biome, temp=18, rain=1200, size=SIZE):
     ok(g.call("jawa/colony_found", tile=tile, faction="Player"), "no colony on tile %s" % tile)
     g.sc("Verse.Prefs", "set_AutosaveIntervalDays", "10000")
     g.call("jawa/name_colony")
-    r = ok(g.call("jawa/world_tile_map_generate", _timeout=900, tile=tile, sizeX=size, sizeZ=size), "the map of %s did not generate" % biome)
+    r = ok(g.call("jawa/world_tile_map_generate", _timeout=LONG_S, tile=tile, sizeX=size, sizeZ=size), "the map of %s did not generate" % biome)
     mid = r.get("mapId")
     ok(g.call("jawa/set_current_map", mapId=mid), "the new map is not current")
     at = [o.get("id") for o in (g.call("jawa/world_objects_get", tiles=str(home), limit=5).get("objects") or []) if o.get("id") is not None]
-    gone = g.call("jawa/settlement_remove", _timeout=300, settlementId=at[0], force=True, dryRun=False) if at else {"no settlement on": home}
+    gone = g.call("jawa/settlement_remove", _timeout=LONG_S, settlementId=at[0], force=True, dryRun=False) if at else {"no settlement on": home}
     return {"map": mid, "tile": tile, "firstColonyGone": bool(gone.get("success")), "note": None if gone.get("success") else str(gone)[:300]}
 
 
@@ -185,7 +191,7 @@ def settle(g, size=SIZE):
     c = size // 2
     note = {}
     g.call("jawa/set_terrain_batch", ops="Soil:%d,%d,40,40" % (c - 20, c - 20))
-    g.call("jawa/clear_area", _timeout=300, rect="%d,%d,40,40" % (c - 20, c - 20), dryRun=False)
+    g.call("jawa/clear_area", _timeout=LONG_S, rect="%d,%d,40,40" % (c - 20, c - 20), dryRun=False)
     r = g.call("jawa/make_empty_room", rect="%d,%d,13,11" % (c - 6, c - 5), stuffDef="BlocksGranite", floorDef="Concrete")
     note["room"] = bool(r.get("success"))
     beds = ";".join("Bed:%d,%d" % (c - 4 + 2 * i, c + 2) for i in range(5))
@@ -213,14 +219,14 @@ def crew(g, n, size=SIZE):
 
 def advance(g, ticks):
     """-> the companion's own reading of the stretch."""
-    r = g.call("jawa/safe_advance", _timeout=1500, ticks=ticks, timeException=True, stopOn=STOPS, timeoutMs=1400000)
+    r = g.call("jawa/safe_advance", _timeout=LONG_S, ticks=ticks, timeException=True, stopOn=STOPS, timeoutMs=LONG_MS)
     if not isinstance(r, dict) or "executed" not in r:
         raise G.Fault("the game did not go on: %s" % str(r)[:300])
     return r
 
 
 def heap(g):
-    r = g.call("jawa/heap_census", _timeout=300, action="floor")
+    r = g.call("jawa/heap_census", _timeout=LONG_S, action="floor")
     return {k: r.get(k) for k in ("usedMB", "oldGamesAlive", "oldMapsAlive")}
 
 
@@ -243,7 +249,7 @@ def parade(g, folders, size=SIZE, most=40, turn=0):
     note = {"kinds": len(kinds), "things": len(things), "refused": []}
     got = []
     for i in range(0, len(things), 150):
-        r = g.call("jawa/get_defs", _timeout=300, defs=";".join("ThingDef/" + t for t in things[i:i + 150]), fields="category,stuffCategories")
+        r = g.call("jawa/get_defs", _timeout=LONG_S, defs=";".join("ThingDef/" + t for t in things[i:i + 150]), fields="category,stuffCategories")
         got += r.get("defs") or []
         note["missing"] = (note.get("missing") or []) + list(r.get("notFound") or [])
     stuff = {d["defName"]: STUFF.get(((d.get("fields") or {}).get("stuffCategories") or [None])[0]) for d in got if d.get("found", True)}
@@ -257,19 +263,19 @@ def parade(g, folders, size=SIZE, most=40, turn=0):
     spots = [(c - 60 + 9 * (i % 8), c - 75 + 9 * (i // 8)) for i in range(most)]
     came = 0
     for name, (x, z) in zip(build, spots):
-        r = g.call("jawa/spawn_batch", _timeout=300, ops="%s:%d,%d" % (name, x, z), **({"stuff": stuff[name]} if stuff.get(name) else {}))
+        r = g.call("jawa/spawn_batch", _timeout=LONG_S, ops="%s:%d,%d" % (name, x, z), **({"stuff": stuff[name]} if stuff.get(name) else {}))
         came += bool(r.get("success"))
         if not r.get("success"):
             note["refused"].append(name)
     note["buildings"] = came
     for kind in sorted({stuff.get(n) or "" for n in items}):
-        g.call("jawa/spawn_batch", _timeout=300, ops=";".join("%s:%d,%d" % (n, c - 10 + i % 20, c - 12 - i // 20)
+        g.call("jawa/spawn_batch", _timeout=LONG_S, ops=";".join("%s:%d,%d" % (n, c - 10 + i % 20, c - 12 - i // 20)
                                                               for i, n in enumerate(items) if (stuff.get(n) or "") == kind),
                **({"stuff": kind} if kind else {}))
     note["items"] = len(items)
     came = 0
     for i, k in enumerate(some(kinds)):
-        r = g.call("jawa/spawn_pawn", _timeout=300, kindDef=k, x=c + 25 + 4 * (i % 8), z=c + 25 + 4 * (i // 8), count=1)
+        r = g.call("jawa/spawn_pawn", _timeout=LONG_S, kindDef=k, x=c + 25 + 4 * (i % 8), z=c + 25 + 4 * (i // 8), count=1)
         came += bool(r.get("success"))
         if not r.get("success"):
             note["refused"].append(k)
@@ -286,7 +292,7 @@ def timing(g):
         g.call("rimworld/set_time_speed", speed="Ultrafast")
         for name, tool, rows, who in (("things", "jawa/thing_tick_timing", "defs", "def"), ("mapParts", "jawa/map_comp_timing", "components", "type"),
                                       ("gameParts", "jawa/game_comp_timing", "components", "type")):
-            r = g.call(tool, _timeout=200, ticks=1000, top=10)
+            r = g.call(tool, _timeout=LONG_S, ticks=1000, top=10)
             out[name] = ([[x.get(who), x.get("packageId"), x.get("msPerTick"), x.get("maxMs")] for x in r.get(rows) or []]
                          if r.get("success") else "COULD NOT LOOK: %s" % str(r)[:200])
     finally:
@@ -333,7 +339,7 @@ def days_of(g, biome, days, log, row, folders=(), raid=4, show=6, save=8, temp=1
         if day > 1 and have < 3:
             row["did"].setdefault("newColonists", []).append({"day": day, "alive": have, "came": crew(g, CREW - have)})
         if day == raid:
-            r = g.call("jawa/fire_raid", _timeout=300, points=350, arrivalMode="EdgeWalkIn", strategy="ImmediateAttack", dryRun=False)
+            r = g.call("jawa/fire_raid", _timeout=LONG_S, points=350, arrivalMode="EdgeWalkIn", strategy="ImmediateAttack", dryRun=False)
             row["did"]["raid"] = {"day": day, "came": r.get("pawnsArrivedTotal"), "said": None if r.get("success") else str(r)[:300]}
         if day == show and folders:
             row["did"]["parade"] = dict(parade(g, folders, turn=turn), day=day)
@@ -375,11 +381,11 @@ def days_of(g, biome, days, log, row, folders=(), raid=4, show=6, save=8, temp=1
 def save_load(g, log, day):
     before = pawns(g)
     name = "idle_play"
-    ok(g.call("rimworld/save_game", _timeout=900, saveName=name), "the game did not save")
+    ok(g.call("rimworld/save_game", _timeout=LONG_S, saveName=name), "the game did not save")
     size = next((x.get("sizeBytes") for x in g.call("rimworld/list_saves").get("saves") or [] if x.get("name") == name), None)
     log.look(str(day) + " save")
     t = time.time()
-    ok(g.call("rimworld/load_game_ready", _timeout=1500, saveName=name, readiness="playable", timeoutMs=1400000, pauseIfNeeded=True,
+    ok(g.call("rimworld/load_game_ready", _timeout=LONG_S, saveName=name, readiness="playable", timeoutMs=LONG_MS, pauseIfNeeded=True,
               ignoreModCompatibility=True), "the save did not load")
     log.look(str(day) + " load")
     after = pawns(g)
