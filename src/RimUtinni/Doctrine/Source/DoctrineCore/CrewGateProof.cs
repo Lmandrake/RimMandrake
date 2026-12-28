@@ -496,6 +496,12 @@ namespace RimMandrake.Utinni.Doctrine
             });
         }
 
+        /// <summary>For a look: the Mod Settings screen of this mod.</summary>
+        public static string ShowSettings()
+        {
+            return Do("show_settings", () => Find.WindowStack.Add(new Dialog_ModSettings(LoadedModManager.GetMod<DoctrineMod>())));
+        }
+
         private static string LastMessage()
         {
             var live = (List<Message>)AccessTools.Field(typeof(Messages), "liveMessages").GetValue(null);

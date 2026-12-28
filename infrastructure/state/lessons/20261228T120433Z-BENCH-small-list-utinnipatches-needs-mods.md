@@ -1,0 +1,3 @@
+A small mod list with UtinniPatches (mandrake.rut.patches) needs mandrake.rm.weathersuite, mandrake.rm.ignition, mandrake.rm.flowworks, mandrake.rm.biomes and mandrake.rsw.swbestiary. Without mandrake.rm.ignition the Pyrelands DLL in RimMandrake.Biomes loads no types, RM_FE_Plant_ScorchFruit has a null thingClass, and every map start throws in ReadingPolicyDatabase.GenerateStartingPolicies; the bridge then reports only 'Timed out waiting for mapData' after 280 s. Where the deployed RimMandrake.Biomes has Biomes/_Kits, leave the standalone CreatureBehaviors, ExplosiveGrowth and EnvironmentalHazards out of the list: two copies load, the old DLL wins and every mechanoid def fails.
+item: NONE
+home: skills/rimworld-load-round/SKILL.md
