@@ -1035,6 +1035,17 @@
             <value><description>The galley counter of a ship or a cantina, stripped of every part that still worked. Breaking it down yields nothing worth taking.</description></value>
           </nomatch>
         </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/castEdgeShadows</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/castEdgeShadows</xpath>
+            <value><castEdgeShadows>false</castEdgeShadows></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]</xpath>
+            <value><castEdgeShadows>false</castEdgeShadows></value>
+          </nomatch>
+        </li>
             </operations>
           </match>
         </li>
@@ -1073,6 +1084,17 @@
             <value><description>A garment fabricator with its needle arm seized over the last robe it never finished. Breaking it down yields nothing worth taking.</description></value>
           </nomatch>
         </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/castEdgeShadows</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/castEdgeShadows</xpath>
+            <value><castEdgeShadows>false</castEdgeShadows></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]</xpath>
+            <value><castEdgeShadows>false</castEdgeShadows></value>
+          </nomatch>
+        </li>
             </operations>
           </match>
         </li>
@@ -1109,6 +1131,17 @@
           <nomatch Class="PatchOperationAdd">
             <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]</xpath>
             <value><description>A robe-maker's bench with a broken hand loom and a few rags of brown cloth. Breaking it down yields nothing worth taking.</description></value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/castEdgeShadows</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/castEdgeShadows</xpath>
+            <value><castEdgeShadows>false</castEdgeShadows></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]</xpath>
+            <value><castEdgeShadows>false</castEdgeShadows></value>
           </nomatch>
         </li>
             </operations>

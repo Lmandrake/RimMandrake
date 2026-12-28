@@ -218,6 +218,8 @@ def build_reskin(roster, have):
         if d in skip:
             continue
         words = "".join(field_op(d, k, r[k]) for k in ("label", "description") if r.get(k))
+        if r.get("edge_shadow") is False:               # a table's square of shadow round a wreck that is no square
+            words += field_op(d, "castEdgeShadows", "false")
         body.append(reskin_op(d, r, words))
         for extra in r.get("also", []):                 # the same picture in flight: a ship that lands and leaves
             body.append(reskin_op(extra, r, ""))

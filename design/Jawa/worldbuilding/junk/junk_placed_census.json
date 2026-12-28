@@ -6392,7 +6392,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.dubsbadhygiene.lite"
+   ],
    "seen_on_maps": {}
   },
   "Battery": {
@@ -9045,7 +9047,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.rimefeller"
+   ],
    "seen_on_maps": {}
   },
   "DefoliatorShipPart": {
@@ -9912,7 +9916,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.rimefeller"
+   ],
    "seen_on_maps": {}
   },
   "FirefoamPopper": {
@@ -10232,7 +10238,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.rimefeller"
+   ],
    "seen_on_maps": {}
   },
   "FuelStorage": {
@@ -10260,7 +10268,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.rimefeller"
+   ],
    "seen_on_maps": {}
   },
   "FueledSmithy": {
@@ -10875,7 +10885,9 @@
     "vanillaexpanded.vgeneticse"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vgeneticse"
+   ],
    "seen_on_maps": {}
   },
   "GR_ArchocentipedeFormer": {
@@ -10907,7 +10919,9 @@
     "vanillaexpanded.vgeneticse"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vgeneticse"
+   ],
    "seen_on_maps": {}
   },
   "GR_BioLight": {
@@ -11046,7 +11060,9 @@
     "vanillaexpanded.vgeneticse"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vgeneticse"
+   ],
    "seen_on_maps": {}
   },
   "GR_ElectroWomb": {
@@ -11080,7 +11096,9 @@
     "vanillaexpanded.vgeneticse"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vgeneticse"
+   ],
    "seen_on_maps": {}
   },
   "GR_EnemyGravshipCore": {
@@ -11118,7 +11136,9 @@
     "sk.gravshipraids"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:sk.gravshipraids"
+   ],
    "seen_on_maps": {}
   },
   "GR_GenePod": {
@@ -11146,7 +11166,9 @@
     "vanillaexpanded.vgeneticse"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vgeneticse"
+   ],
    "seen_on_maps": {}
   },
   "GR_GeneRecombinator": {
@@ -11202,7 +11224,9 @@
     "vanillaexpanded.vgeneticse"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vgeneticse"
+   ],
    "seen_on_maps": {}
   },
   "GR_GeneticsTinkeringTable": {
@@ -11342,7 +11366,9 @@
     "vanillaexpanded.vgeneticse"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vgeneticse"
+   ],
    "seen_on_maps": {}
   },
   "GR_LooseCables": {
@@ -13132,7 +13158,9 @@
     "vanillaexpanded.vgeneticse"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vgeneticse"
+   ],
    "seen_on_maps": {}
   },
   "GR_Toilet": {
@@ -15026,7 +15054,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.rimefeller"
+   ],
    "seen_on_maps": {}
   },
   "OilWell": {
@@ -15054,7 +15084,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.rimefeller"
+   ],
    "seen_on_maps": {}
   },
   "OrbitalAncientFortifiedWall": {
@@ -15875,7 +15907,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.dubsbadhygiene.lite"
+   ],
    "seen_on_maps": {}
   },
   "ProximityDetector": {
@@ -16303,7 +16337,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_CanyonWreckHull": {
@@ -16331,7 +16367,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {
     "Cracked Lands, tile 16929 (FL4_WEEK)": 5,
     "tile 16929 (FIRSTLANDING_S3_WEEK)": 5
@@ -16362,7 +16400,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {
     "Cracked Lands, tile 16929 (FL4_WEEK)": 3,
     "tile 16929 (FIRSTLANDING_S3_WEEK)": 2
@@ -16393,7 +16433,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_ChimeLineAnchor": {
@@ -16417,7 +16459,9 @@
    "placers": [],
    "placer_mods": [],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {
     "Cracked Lands, tile 16929 (FL4_WEEK)": 10,
     "tile 16929 (FIRSTLANDING_S3_WEEK)": 10
@@ -16532,7 +16576,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_DesalPlant_Wrecked": {
@@ -16616,7 +16662,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_DurrgakDen": {
@@ -16700,7 +16748,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_FeverWoodWreckCarapace": {
@@ -16814,7 +16864,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_GreatboleCore": {
@@ -16870,7 +16922,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_GreyFloorWreckSpine": {
@@ -16898,7 +16952,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_GuzzkaSkeleton": {
@@ -16982,7 +17038,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_Lanternstone_Huge": {
@@ -17202,7 +17260,9 @@
    "placers": [],
    "placer_mods": [],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {
     "Cracked Lands, tile 16929 (FL4_WEEK)": 28,
     "tile 16929 (FIRSTLANDING_S3_WEEK)": 28
@@ -17460,7 +17520,9 @@
     "mandrake.rm.flowworks"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.flowworks"
+   ],
    "seen_on_maps": {}
   },
   "RM_RescueShipWreck": {
@@ -17573,7 +17635,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_SaltChimney": {
@@ -17601,7 +17665,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_ScaldFloorWreckHull": {
@@ -17657,7 +17723,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_ScaldWreckFrame": {
@@ -17685,7 +17753,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_ScaldWreckHull": {
@@ -17713,7 +17783,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_ScaldWreckTank": {
@@ -17741,7 +17813,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_ShardMind": {
@@ -17770,6 +17844,7 @@
    ],
    "named_in_our_code": [],
    "could_not_read": [
+    "dll:mandrake.rm.biomes",
     "dll:mandrake.rut.patches"
    ],
    "seen_on_maps": {}
@@ -17800,7 +17875,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_StillsandWreckHull": {
@@ -18245,7 +18322,9 @@
     "mandrake.rm.biomes"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rm.biomes"
+   ],
    "seen_on_maps": {}
   },
   "RM_WindVaporatorWreck": {
@@ -18584,7 +18663,9 @@
    "placers": [],
    "placer_mods": [],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rsw.swbestiary"
+   ],
    "seen_on_maps": {
     "tile 16883 (FIRSTLANDING_S3_LANDED)": 1
    }
@@ -18929,7 +19010,9 @@
     "mandrake.rut.patches"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rut.patches"
+   ],
    "seen_on_maps": {}
   },
   "RUT_HorrorMiteLarder": {
@@ -18958,7 +19041,9 @@
     "mandrake.rut.patches"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rut.patches"
+   ],
    "seen_on_maps": {}
   },
   "RUT_HorrorSinkhole": {
@@ -18986,7 +19071,9 @@
     "mandrake.rut.patches"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rut.patches"
+   ],
    "seen_on_maps": {}
   },
   "RUT_InfestedShipChunk": {
@@ -19185,7 +19272,9 @@
     "mandrake.rut.injections"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:mandrake.rut.injections"
+   ],
    "seen_on_maps": {}
   },
   "RUT_SpireSeal": {
@@ -19442,7 +19531,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:dubwise.rimefeller"
+   ],
    "seen_on_maps": {}
   },
   "Reliquary": {
@@ -20795,7 +20886,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleA": {
@@ -20823,7 +20916,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleB": {
@@ -20851,7 +20946,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleC": {
@@ -20879,7 +20976,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleD": {
@@ -20907,7 +21006,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleE": {
@@ -20935,7 +21036,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleF": {
@@ -20963,7 +21066,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleG": {
@@ -20991,7 +21096,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleH": {
@@ -21019,7 +21126,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleI": {
@@ -21047,7 +21156,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleInert": {
@@ -21075,7 +21186,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleJ": {
@@ -21103,7 +21216,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleK": {
@@ -21131,7 +21246,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_ShuttleSkip": {
@@ -21159,7 +21276,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "Spaceports_SurpriseShuttle": {
@@ -21187,7 +21306,9 @@
     "zal.spaceports"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:zal.spaceports"
+   ],
    "seen_on_maps": {}
   },
   "StandardRecharger": {
@@ -22880,7 +23001,9 @@
     "vanillaexpanded.vexploratione"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vexploratione"
+   ],
    "seen_on_maps": {}
   },
   "VEE_RadioactiveBarrel": {
@@ -23074,7 +23197,9 @@
    "placers": [],
    "placer_mods": [],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vfefactory"
+   ],
    "seen_on_maps": {
     "Zeddos Yard start, tile 17007, 2026-12-27 (FIRSTLANDING_START_4)": 1,
     "Cracked Lands, tile 16929 (FL4_WEEK)": 1,
@@ -23163,7 +23288,9 @@
    "placers": [],
    "placer_mods": [],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vfefactory"
+   ],
    "seen_on_maps": {
     "Zeddos Yard start, tile 17007, 2026-12-27 (FIRSTLANDING_START_4)": 14,
     "Cracked Lands, tile 16929 (FL4_WEEK)": 14,
@@ -23565,7 +23692,9 @@
     "mandrake.rut.injections"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.vfesecurity"
+   ],
    "seen_on_maps": {}
   },
   "VGE_AstrofuelDrain": {
@@ -23636,7 +23765,9 @@
     "vanillaexpanded.gravship"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {
     "Zeddos Yard start, tile 17007, 2026-12-27 (FIRSTLANDING_START_4)": 553,
     "Cracked Lands, tile 16929 (FL4_WEEK)": 553,
@@ -23822,7 +23953,9 @@
     "sk.gravshipraids"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_GiantThruster": {
@@ -23857,7 +23990,9 @@
     "sk.gravshipraids"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_GravjumperEngine": {
@@ -23893,7 +24028,9 @@
     "vanillaexpanded.gravship"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_GravshipCapacitor": {
@@ -23950,7 +24087,9 @@
     "sk.gravshipraids"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_GravshipStructuralBeam": {
@@ -24009,7 +24148,9 @@
     "sk.gravshipraids"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_HeavyChargeAnnihilator": {
@@ -24215,7 +24356,9 @@
     "vanillaexpanded.gravship"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_MechanoidResourceProcessor": {
@@ -24378,7 +24521,9 @@
     "vanillaexpanded.gravship"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_SmallHeatsink": {
@@ -24470,7 +24615,9 @@
     "sk.gravshipraids"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_VacCheckpoint": {
@@ -24498,7 +24645,9 @@
     "sk.gravshipraids"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.gravship"
+   ],
    "seen_on_maps": {}
   },
   "VGE_WallFirefoamPopper": {
@@ -24644,7 +24793,9 @@
     "ours"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaexpanded.helixiengas"
+   ],
    "seen_on_maps": {
     "Cracked Lands, tile 16929 (FL4_WEEK)": 3,
     "tile 16929 (FIRSTLANDING_S3_WEEK)": 3,
@@ -25590,7 +25741,9 @@
     "vanillaquestsexpanded.generator"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaquestsexpanded.generator"
+   ],
    "seen_on_maps": {}
   },
   "VQE_AncientResearchTerminal_Cracked": {
@@ -25934,7 +26087,9 @@
     "vanillaquestsexpanded.generator"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaquestsexpanded.generator"
+   ],
    "seen_on_maps": {}
   },
   "VQE_ExperimentalARCPart": {
@@ -26059,7 +26214,9 @@
     "vanillaquestsexpanded.generator"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaquestsexpanded.generator"
+   ],
    "seen_on_maps": {}
   },
   "VQE_NuclearGenetronHusk": {
@@ -26101,7 +26258,9 @@
     "vanillaquestsexpanded.generator"
    ],
    "named_in_our_code": [],
-   "could_not_read": [],
+   "could_not_read": [
+    "dll:vanillaquestsexpanded.generator"
+   ],
    "seen_on_maps": {}
   },
   "VQE_OvergrownCryptosleepCasket": {
@@ -27320,11 +27479,47 @@
   }
  },
  "could_not_read": {
+  "AM_MummyFemale": [
+   "dll:sarg.alphamemes"
+  ],
+  "AM_MummyMale": [
+   "dll:sarg.alphamemes"
+  ],
+  "Airdrop": [
+   "dll:smashphil.vehicleframework"
+  ],
+  "BrokenStorageUnitLGE": [
+   "dll:albion.goexplore"
+  ],
   "BurningPowerCell": [
    "dll:andromeda.niceresearchtab"
   ],
+  "DeepOilWellHead": [
+   "dll:dubwise.rimefeller"
+  ],
+  "EBSG_FlightPod": [
+   "dll:ebsg.framework"
+  ],
+  "FFF_MechCapsule_Colossal": [
+   "dll:aoba.framework"
+  ],
+  "FFF_MechCapsule_Huge": [
+   "dll:aoba.framework"
+  ],
+  "FFF_MechCapsule_Large": [
+   "dll:aoba.framework"
+  ],
+  "FFF_MechCapsule_Medium": [
+   "dll:aoba.framework"
+  ],
+  "FFF_MechCapsule_Small": [
+   "dll:aoba.framework"
+  ],
   "FuelOptimizer": [
    "dll:lordfelix.rimcontrol"
+  ],
+  "GR_FleshGrowth_Building": [
+   "dll:vanillaexpanded.vgeneticse"
   ],
   "GravshipShieldGenerator": [
    "dll:redmattis.biggergravship"
@@ -27334,6 +27529,9 @@
   ],
   "Harpsichord": [
    "dll:meathax.showmeyourtools"
+  ],
+  "KCSG_PowerConduit": [
+   "dll:oskarpotocki.vanillafactionsexpanded.core"
   ],
   "MechCapsule": [
    "dll:aoba.framework"
@@ -27348,8 +27546,128 @@
    "dll:meathax.showmeyourtools",
    "dll:vanillaexpanded.gravship"
   ],
+  "VEE_Coral": [
+   "dll:vanillaexpanded.vexploratione"
+  ],
+  "VEE_DeepSnow": [
+   "dll:vanillaexpanded.vee"
+  ],
+  "VEE_DriftwoodChunk": [
+   "dll:vanillaexpanded.vexploratione"
+  ],
+  "VEE_JadeChunk": [
+   "dll:vanillaexpanded.vexploratione"
+  ],
+  "VEE_ObsidianChunk": [
+   "dll:vanillaexpanded.vexploratione"
+  ],
+  "VEE_ShipChunkHuman": [
+   "dll:vanillaexpanded.vee"
+  ],
+  "VEE_ShipChunkHuman_Cargo": [
+   "dll:vanillaexpanded.vee"
+  ],
+  "VEE_ShipChunkHuman_DropPod_Spawner": [
+   "dll:vanillaexpanded.vee"
+  ],
+  "VEE_ShipChunkHuman_Volatile_Spawner": [
+   "dll:vanillaexpanded.vee"
+  ],
+  "VEE_Shuttle": [
+   "dll:vanillaexpanded.vee"
+  ],
+  "VEE_Shuttle_Combat": [
+   "dll:vanillaexpanded.vee"
+  ],
+  "VEE_Shuttle_Heavy": [
+   "dll:vanillaexpanded.vee"
+  ],
+  "VFEFactory_Autoloom": [
+   "dll:vanillaexpanded.vfefactory"
+  ],
   "VFEFactory_AutomatedAlloyForge": [
    "dll:mandrake.rsw.armoury"
+  ],
+  "VFEFactory_AutomatedFishfarm": [
+   "dll:vanillaexpanded.vfefactory"
+  ],
+  "VFEP_CrashedShip_Black": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_CrashedShip_Green": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_CrashedShip_Orange": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_CrashedShip_Red": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipChunkBattery": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipChunkCryptosleepCasket": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipChunkDebris": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipChunkFuelTank": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipChunkGauntletTurret": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipChunkReactor": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipChunkVolatileEngine": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipMedicalCrate": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_ShipNutrientPasteCrate": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFEP_WarcasketFoundry": [
+   "dll:oskarpotocki.vfe.pirates"
+  ],
+  "VFES_Complex_Charge": [
+   "dll:vanillaexpanded.vfesecurity"
+  ],
+  "VFES_Complex_Hmg": [
+   "dll:vanillaexpanded.vfesecurity"
+  ],
+  "VFES_Complex_Minigun": [
+   "dll:vanillaexpanded.vfesecurity"
+  ],
+  "VGE_CapacitorHarmonizer": [
+   "dll:vanillaexpanded.gravship"
+  ],
+  "VGE_DamagedEscapePod": [
+   "dll:vanillaexpanded.gravship"
+  ],
+  "VGE_Gravlift": [
+   "dll:vanillaexpanded.gravship"
+  ],
+  "VGE_MaintenanceHub": [
+   "dll:vanillaexpanded.gravship"
+  ],
+  "VGE_PointDefenseTurret": [
+   "dll:vanillaexpanded.gravship"
+  ],
+  "VGE_SealantGoop": [
+   "dll:vanillaexpanded.gravship"
+  ],
+  "VME_AncientSpaceJunk": [
+   "dll:vanillaexpanded.vmemese"
+  ],
+  "VME_BonfireAfterRitual": [
+   "dll:vanillaexpanded.vmemese"
+  ],
+  "VME_InsectNest": [
+   "dll:vanillaexpanded.vmemese"
   ],
   "VanometricPowerCell": [
    "dll:mandrake.rsw.droidworks"

@@ -1707,7 +1707,8 @@
       ],
       "label": "wrecked galley counter",
       "description": "The galley counter of a ship or a cantina, stripped of every part that still worked. Breaking it down yields nothing worth taking.",
-      "why": "a domestic electric cooker"
+      "why": "a domestic electric cooker",
+      "edge_shadow": false
     },
     "AncientTableTailorElectric": {
       "art": "RSW_Junk/AncientTableTailorElectric",
@@ -1717,7 +1718,8 @@
       ],
       "label": "dead garment fabricator",
       "description": "A garment fabricator with its needle arm seized over the last robe it never finished. Breaking it down yields nothing worth taking.",
-      "why": "an electric sewing machine table"
+      "why": "an electric sewing machine table",
+      "edge_shadow": false
     },
     "AncientTableTailorHand": {
       "art": "RSW_Junk/AncientTableTailorHand",
@@ -1727,7 +1729,8 @@
       ],
       "label": "old robe-maker's bench",
       "description": "A robe-maker's bench with a broken hand loom and a few rags of brown cloth. Breaking it down yields nothing worth taking.",
-      "why": "a sewing table"
+      "why": "a sewing table",
+      "edge_shadow": false
     },
     "AncientToilet": {
       "art": "RSW_Junk/AncientToilet",
@@ -2093,5 +2096,6 @@
       "description": "A cargo sled of fuel canisters, still strapped down. Some may still be full.",
       "why": "jerrycans on a wooden pallet"
     }
-  }
+  },
+  "could_not_read_looked": "2026-12-27: junk_placed_census.json `could_not_read` holds the objects that only a mod's DLL names, so whether that mod lays them on a map was not read. The pictures of the made ones were looked at: ship chunks, crashed shuttles, ship crates, drop pods, gravship machines, and a piano, harps and a telescope that colonists use. None reads as Earth junk, so none has a decision."
 }
