@@ -181,6 +181,35 @@ def t_a_new_ruling_replaces_the_old_record():
         chk(rc == 0 and "before every other" not in t.text(LI.PAGES + "/clan.md") and F.dropped(t.root)[0]["why"] == "he cut the name", "a dropped fact is kept with its reason")
 
 
+def t_one_fact_on_two_pages_changes_on_both():
+    with Tree() as t:
+        ship, clan = LI.PAGES + "/ship.md", LI.PAGES + "/clan.md"
+        t.write(ship, t.text(ship).replace("| STORY |", "| S |").replace("[STORY:", "[S:"))
+        t.run("adopt", "ship.md")
+        rc, out = t.run("also", "ship.md", "--under", "Hull", "clan.md:7")
+        chk(rc == 0 and "- The clan has six founders. [S:3]\n" in t.text(ship), "a fact is printed on a second page, under the keys of that page: %s" % out)
+        rc, out = t.twice("replace", "ship.md:8", "The clan has seven founders.", "--his", "w1")
+        chk(rc == 0 and "THE SAME FACT, changed with it: clan.md:7" in out and all("seven founders. [HISWORDS:1]" in t.text(p) and "six founders" not in t.text(p) for p in (ship, clan)),
+            "a new ruling given on one page changes both: %s" % out)
+        chk(t.run("check")[0] == 0 and not any(TP.findings(t.page(p), t.root)[0] for p in ("ship.md", "clan.md")), "both are printed and pinned")
+        t.write(ship, t.text(ship).replace("has seven founders", "has eight founders"))
+        rc, out = t.twice("adopt", "ship.md")
+        chk(rc == 0 and "has eight founders" in t.text(clan), "a hand edit that is taken in changes both: %s" % out)
+        before = {n: t.text(n) for n in (ship, clan, F.FACTS + "/ship.jsonl", F.FACTS + "/clan.jsonl", F.TIED)}
+        write = F.write
+        F.write = lambda root, page, rows, old: write(root, page, rows, old) if page == "ship.md" else (_ for _ in ()).throw(CouldNotLook("the disk is full"))
+        try:
+            rc, out = t.twice("replace", "ship.md:8", "The clan has nine founders. [S:3]")
+        finally:
+            F.write = write
+        chk(rc == 2 and before == {n: t.text(n) for n in before}, "when the second page cannot be written, the first is as it was: %s" % out)
+        rc, out = t.twice("replace", "ship.md:8", "The ship knew only five founders. [S:3]", "--here-only")
+        chk(rc == 0 and "eight founders" in t.text(clan) and F.tied(t.root) == [], "--here-only leaves the other page, and the two are no longer one: %s" % out)
+        t.run("tie", "ship.md:8", "clan.md:7")
+        rc, out = t.run("drop", "clan.md:7", "--why", "x")
+        chk(rc == 0 and "founders" not in t.text(ship) and len(F.dropped(t.root)) == 2, "a fact that is dropped goes from both: %s" % out)
+
+
 def t_a_fact_with_no_source_is_refused():
     with Tree() as t:
         rc, out = t.run("add", "clan.md", "--under", "People", "They sing at noon.")
@@ -217,7 +246,7 @@ def t_the_records_of_this_repo_print_its_pages():
 
 def main():
     for fn in (t_a_page_is_the_print_of_its_records, t_a_hand_edit_is_red_until_it_is_taken_in, t_a_new_fact_is_shown_its_neighbours_first,
-               t_a_second_copy_is_refused, t_a_new_ruling_replaces_the_old_record, t_a_fact_with_no_source_is_refused,
+               t_a_second_copy_is_refused, t_a_new_ruling_replaces_the_old_record, t_one_fact_on_two_pages_changes_on_both, t_a_fact_with_no_source_is_refused,
                t_an_open_fact_keeps_its_questions, t_a_write_that_fails_changes_nothing, t_the_records_of_this_repo_print_its_pages):
         print("--", fn.__name__)
         try:

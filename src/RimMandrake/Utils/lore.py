@@ -30,6 +30,7 @@ START = time.time()
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import lore_facts  # noqa: E402
 import lore_find as LF  # noqa: E402
 import lore_index as LI  # noqa: E402
 import lore_meaning as LM  # noqa: E402
@@ -86,8 +87,16 @@ def shown(got, more=False):
     out, best = {}, max([r["score"] for rows in got["parts"].values() for r in rows[:1]] or [0])
     if LF.verdict(got) != "FOUND":      # nothing is close: the best few of the truth and of his words are printed in any case
         best = min(best, *(r["score"] for p in ("true", "his") for r in got["parts"][p][:1]), 0)
+    told = {}       # one fact that stands on several pages is printed once
+    for group in lore_facts.tied(LI.REPO):
+        told.update(dict.fromkeys(group, group[0]))
     for p in LF.PARTS:
-        rows = got["parts"][p]
+        rows, seen = [], set()
+        for r in got["parts"][p]:
+            one = told.get(r.more.get("id")) if r.kind == "truth" and r.more else None
+            if one is None or one not in seen:
+                rows.append(r)
+            seen.add(one)
         if rows:
             floor = max(rows[0]["score"] - SPAN, min(best - 9, 0.0))
             out[p] = [r for r in rows if r["score"] >= floor or r is rows[0] and rows[0]["score"] > best - 12][:SHOWN[p] * (4 if more else 1)]

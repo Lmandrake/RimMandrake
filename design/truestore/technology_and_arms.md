@@ -9,7 +9,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - No blaster uses ammunition: "We have not developed ammunition for blasters in this game", and he is "not excited about making players run out of cartridges for their blasters" (2026-12-28). [HISWORDS:4093]
 - Tibanna, the gas of the blasters in Star Wars, is "mostly a world oddity" here. The works of the Forge make it into tanks, it leaks to the surface in a few places, and some of the floaters need it for their life cycle. It is never ammunition and never a fuel; a crew can suck it aboard into tanks and sell it "for certain... profit!" (2026-12-28). [HISWORDS:4093]
 - Slugs punch through energy armour. They are the poor man's answer, and they never grow stronger. [ARMS:16-17]
-- A lightsaber melts. It beats anything that can be worn and stalls against a vehicle; the great hides stop it ("Weapons"). [ARMS:17-18]
+- A lightsaber melts. It beats any armour that can be worn and stalls against a vehicle. A shield stops it, and so do the great hides ("Weapons"). [ARMS:17-18] [PHYS:195-212]
 - A shield is worn plasma, and slow things pass through it. Mines, rolled grenades and torpedoes are its counters. [ARMS:18-20]
 - A shield stops what comes fast and hot: bolts and lightsabers. Its wearer can shoot out through it. A blade, a spear, a slug, a thrown rock or a body gets through or breaks it, and metal breaks it fastest. [PHYS:195-212] [PHYS:688-689]
 - Guided missiles hardly exist here, because speed is what a shield stops. The torpedo exists: slow, rare, and aimed at things that cannot step aside. The best torpedoes carry an effect and no blast, such as ion, a net or gas. [PHYS:379-444]

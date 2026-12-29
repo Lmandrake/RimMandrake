@@ -23,7 +23,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The green gas geyser is "a cool thing to find" on a map, "not as an infinite source, because we must always keep moving." (2026-08-10) [HISWORDS:255]
 - No green gas vent stands wild in the Sump. There the crew makes the gas, from tar and weak acid. [OWNER:11034] [SUMP:189-190]
 - An ancient vent (heat, smoke, toxic gas, freezing air, gray pall, blood rain) is a machine of a ruin. It stands only where an ancient ruin stands, and it needs no mountain and no water. [REVIEW:192-194]
-- Gas geysers with no heat follow their biome: rot stink in the swamps, toxic gas in the ruins of dead machines, toxic gas and green gas in the Cauldron. [REVIEW:197-200]
+- Gas vents with no heat follow their biome: rot stink in the swamps, toxic gas in the ruins of dead machines, and in the Cauldron toxic gas everywhere and green gas only at Junker and wreck sites. [REVIEW:197-200] [OWNER:11034]
 - No vent raises the dead. [NODEAD:12-13]
 
 ## Every biome, one row

@@ -90,13 +90,36 @@
    }
   },
   {
-   "statement": "A lightsaber melts. It beats anything that can be worn and stalls against a vehicle; the great hides stop it (\"Weapons\"). [ARMS:17-18]",
+   "statement": "A lightsaber melts. It beats any armour that can be worn and stalls against a vehicle. A shield stops it, and so do the great hides (\"Weapons\"). [ARMS:17-18] [PHYS:195-212]",
    "sources": {
     "ARMS:17-18": {
      "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "answer that never power-creeps (L2); a lightsaber melts, so it beats anything",
       "wearable and stalls a vehicle (L3), and the great hides stop it [owner card 2026-12-27]; shields are worn plasma that slow things"
+     ]
+    },
+    "PHYS:195-212": {
+     "file": "old-designs:design/Jawa/worldbuilding/setting_physics.md",
+     "text": [
+      "**Like repels like.** A deflector screen is a contained plasma field, and it is",
+      "built to defeat the two things this galaxy shoots most: **blaster bolts and",
+      "lightsabers**, which are themselves plasma. Against those it is superb.",
+      "",
+      "Against **matter** it is much weaker:",
+      "",
+      "- **Mass and momentum push through.** A heavy melee blow, a thrown rock, a body.",
+      "- **Metal parts it far faster than anything else.** A vibro-blade, a spear, a",
+      "  slug: the more metallic and concentrated the strike, the quicker the screen",
+      "  fails.",
+      "- Bombardment by sheer weight of fire will also collapse it — see L17.",
+      "",
+      "**The governing distinction is SPEED.** The screen resists things arriving fast",
+      "and hot. Anything **slow** walks straight through: a blade, a spear, a shoulder,",
+      "a thrown rock — and, decisively, **a grenade rolled along the ground**. This is",
+      "canon and it is the most useful single fact about shields: droid screens are",
+      "defeated by *rolling* a charge under them, which then detonates inside.",
+      ""
      ]
     }
    }

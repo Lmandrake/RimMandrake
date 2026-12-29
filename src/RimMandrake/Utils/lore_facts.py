@@ -5,6 +5,9 @@
     ./lore fact replace <page.md>:<line> | <id> "<new statement>" --his <id> | --from <path>:<line>
     ./lore fact drop <page.md>:<line> | <id> --why "<why>"
     ... --asked "<q1>" --asked "<q2>" --asked "<q3>"     with add or replace, for a fact that says OPEN: three questions in other words
+    ./lore fact tie <page.md>:<line> <page.md>:<line>...   these pages tell one fact: from now on replace and drop change them all
+    ./lore fact also <page.md> --under "<heading>" <page.md>:<line> | <id>     print that fact on this page too, and tie the two
+    ... --here-only                    with replace or drop: only this page; the others keep their text, and this one is no longer tied
     ./lore fact adopt <page.md>        take a page that was edited by hand into the records
     ./lore fact show <page.md>:<line> | <id>
     ./lore fact check [<page.md>...]   each page is the print of its records; exit 0 green, 1 red
@@ -18,6 +21,7 @@ nothing: read them, and replace the one that says the same or the opposite. The 
 the first one gave (`--seen <word>`). A fact that stands already in the same words is refused in any case.
 Page: design/specs/2026-12-28-lore-facts/boundary.md. Tests: selftest_lore_facts.py.
 """
+import contextlib
 import datetime as dt
 import difflib
 import hashlib
@@ -37,6 +41,7 @@ from lore_meaning import CouldNotLook  # noqa: E402
 
 FACTS = LI.PAGES + "/facts"
 DROPPED = FACTS + "/dropped.jsonl"
+TIED = FACTS + "/tied.json"         # [[id, id, ...]]: each list is one fact that stands on several pages
 MARKS = ("RULED", "PROPOSED", "DELEGATED", "BUILT", "OPEN")
 NEAR, LIKE, SAME = 8, 0.75, 0.80        # how many near facts are shown; from which likeness; from which share of words in common it is the same fact
 
@@ -219,6 +224,33 @@ def dropped(root):
         return []
 
 
+def tied(root):
+    """-> [[id, ...]]: the facts that stand on more than one page."""
+    try:
+        with open(os.path.join(root, TIED), encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return []
+
+
+def tied_to(root, name):
+    """-> the ids of the same fact on other pages. A line that left its page since then is no longer one."""
+    live = {row["id"] for _, _, row, _ in every(root)}
+    return [i for group in tied(root) if name in group for i in group if i != name and i in live]
+
+
+def tie(root, ids, apart=()):
+    """`ids` are one fact from now on, with every fact that one of them was tied to. `apart`: ids that are tied to nothing now."""
+    live, groups, one = {row["id"] for _, _, row, _ in every(root)}, [], set(ids)
+    for group in tied(root):
+        if one & set(group):
+            one |= set(group)
+        else:
+            groups.append(group)
+    groups = [sorted(i for i in g if i in live and i not in apart) for g in groups + [one]]
+    _save(os.path.join(root, TIED), "[\n%s\n]\n" % ",\n".join(json.dumps(g, ensure_ascii=False) for g in sorted(g for g in groups if len(g) > 1)))
+
+
 def _save(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as fh:
@@ -347,7 +379,7 @@ class Near:
         return sorted(out, key=lambda x: -x[0])[:NEAR]
 
 
-def gate(root, new, seen):
+def gate(root, new, seen, but=()):
     """`new`: [(statement, head, the id that it replaces or "")]. Prints what stands near; Refused until it was seen."""
     if not new:
         return
@@ -356,15 +388,15 @@ def gate(root, new, seen):
     if near.blind:
         print(near.blind)
     for says, head, replaces in new:
-        got = near.to(says, {replaces} | {r for _, _, r in new if r})
+        got = near.to(says, {replaces} | {r for _, _, r in new if r} | set(but))
         print("\n%s %s" % ("CHANGED:" if replaces else "NEW:", says))
         for like, page, line, row in got:
             print("  near (%.2f): %s:%d %s| %s" % (like, page, line, "" if row["mark"] == "RULED" else row["mark"] + " ", " ".join(row["says"].split())))
             shown.append(row["id"] + row["says"])
             here = re.search(r"\bhere\b|\bthis place\b", says) and head.split(": ")[0] != heads[page]       # "No rain falls here" is another fact on each page
             if same(says, row["says"]) and not here:
-                copies.append("%s:%d (%s) says it already, in the same words: %s\n  REPAIR: leave the new one out, or ./lore fact replace %s:%d \"...\"" % (
-                    page, line, row["id"], row["says"], page, line))
+                copies.append("%s:%d (%s) says it already, in the same words: %s\n  REPAIR: ./lore fact replace %s:%d \"...\"; or print it on this page too: ./lore fact also <page.md> --under \"<heading>\" %s:%d" % (
+                    page, line, row["id"], row["says"], page, line, page, line))
         if not got:
             print("  nothing stands near it")
     if copies:
@@ -471,6 +503,42 @@ def write(root, page, rows, old):
     return rows
 
 
+def _files(root, name):
+    return page_path(root, name), TP.lock_path(page_path(root, name)), facts_path(root, name)
+
+
+def with_keys_of(root, rows, other, says):
+    """-> `says`, a fact of the page `other`, with its pointers under the keys of the page `rows`, which gets the keys it lacks."""
+    files = {r["key"]: r["file"] for r in other if "key" in r}
+    return TP.POINTER.sub(lambda m: _pointer(root, rows, files[m.group(1)], int(m.group(2)), int(m.group(3) or m.group(2))), says)
+
+
+def carry_to(root, name, says, ids):
+    """Write the new words of a fact on each other page that tells it, with the same sources under the keys of that page."""
+    out = []
+    for one in ids:
+        page, i, rows = find(root, one)
+        old, row = [dict(r) for r in rows], rows[i]
+        row["says"] = with_keys_of(root, rows, read(root, name), says)
+        done = write(root, page, rows_of(root, page, printed(rows), old, {row["says"]: one}), old)
+        out.append((page, next(n for n, r in enumerate(done, 1) if r.get("id") == one)))
+    return out
+
+
+def all_or_none(root, names, act):
+    """Run `act`, which writes several pages. When one of them cannot be written, every page is as it was."""
+    keep = {}
+    for p in [p for name in names for p in _files(root, name)] + [os.path.join(root, p) for p in (DROPPED, TIED, lore_asked.FILE)]:
+        with contextlib.suppress(FileNotFoundError), open(p, encoding="utf-8") as fh:
+            keep[p] = fh.read()
+    try:
+        return act()
+    except BaseException:
+        for p, text in keep.items():
+            _save(p, text)
+        raise
+
+
 def _drop_note(root, rows, why):
     notes = dropped(root) + [{"id": r["id"], "says": r["says"], "until": _today(), "why": why} for r in rows]
     _save(os.path.join(root, DROPPED), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in sorted(notes, key=lambda r: r["id"])))
@@ -498,11 +566,21 @@ def adopt(root, page, seen="", names=False, why="left out in an edit of the page
         return "%s: %d facts are records now; the page prints again, byte for byte" % (name, sum(map(is_fact, rows)))
     new = [(r["says"], head_of(rows, i), r["id"] if r["id"] in before else "") for i, r in enumerate(rows) if is_fact(r)
            and TP.statement_body((before.get(r["id"]) or {"says": ""})["says"]) != TP.statement_body(r["says"])]
-    gate(root, new, seen)
+    ties = {one: tied_to(root, one) for _, _, one in new if one}
+    for one, others in ties.items():
+        for other in others:
+            page, i, there = find(root, other)
+            print("THE SAME FACT as %s, changed with it: %s:%d | %s" % (one, page, i + 1, there[i]["says"]))
+    gate(root, new, seen, [i for others in ties.values() for i in others])
     gone = [r for i, r in before.items() if i not in {x.get("id") for x in rows}]
-    write(root, name, rows, old)
-    if gone:
-        _drop_note(root, gone, why)
+
+    def act():
+        done = write(root, name, rows, old)
+        if gone:
+            _drop_note(root, gone, why)
+        for one, others in ties.items():
+            carry_to(root, name, next(r["says"] for r in done if r.get("id") == one), others)
+    all_or_none(root, [name] + [find(root, i)[0] for others in ties.values() for i in others], act)
     return "%s: %d facts new or changed, %d dropped; the page is pinned" % (name, len(new), len(gone))
 
 
@@ -520,8 +598,8 @@ def follow(root, page):
 
 def main(args, root):
     said, plain, i = {"--his": [], "--from": [], "--under": [], "--after": [], "--seen": [], "--asked": [], "--why": []}, [], 0
-    names = "--names" in args
-    args = [a for a in args if a != "--names"]
+    names, here = "--names" in args, "--here-only" in args
+    args = [a for a in args if a not in ("--names", "--here-only")]
     while i < len(args):
         if args[i] in said:
             if i + 1 == len(args):
@@ -552,15 +630,7 @@ def main(args, root):
             if rows is None:
                 raise CouldNotLook("%s has no records" % name)
             old = [dict(r) for r in rows]
-            starts = [i for i, r in enumerate(rows) if r.get("line", "").startswith("#") and r["line"].strip("# ").strip() == said["--under"][0].strip("# ").strip()]
-            if not starts:
-                raise CouldNotLook("%s has no heading \"%s\"; it has: %s" % (name, said["--under"][0], "; ".join(r["line"].strip("# ") for r in rows if r.get("line", "").startswith("#"))))
-            end = next((i for i in range(starts[0] + 1, len(rows)) if rows[i].get("line", "").startswith("#")), len(rows))
-            at = max([i for i in range(starts[0], end) if is_fact(rows[i])] or [starts[0] + 1 if rows[starts[0] + 1].get("line") == "" else starts[0]])
-            if said["--after"]:
-                at = find(root, said["--after"][0])[1]
-            row = {"id": "", "mark": "", "about": [], "says": " ".join(plain[2].split())}
-            rows.insert(at + 1, row)
+            row = _under(root, name, rows, said["--under"][0], (said["--after"] or [""])[0], " ".join(plain[2].split()))
             told = _sources(root, rows, said["--his"], said["--from"])
             row["says"] = " ".join([row["says"]] + told)
             return _new(root, name, rows, old, row, "", seen, said["--asked"])
@@ -569,13 +639,40 @@ def main(args, root):
             old, row = [dict(r) for r in rows], rows[i]
             row["says"] = " ".join(plain[2].split())
             row["says"] = " ".join([row["says"]] + _sources(root, rows, said["--his"], said["--from"]))
-            return _new(root, name, rows, old, row, row["id"], seen, said["--asked"])
+            return _new(root, name, rows, old, row, row["id"], seen, said["--asked"], here)
         if verb == "drop" and len(plain) == 2 and said["--why"]:
             name, i, rows = find(root, plain[1])
-            old, row = [dict(r) for r in rows], rows.pop(i)
-            write(root, name, rows, old)
-            _drop_note(root, [row], said["--why"][0])
-            print("Dropped %s from %s; its text stands in %s" % (row["id"], name, DROPPED))
+            ids = [rows[i]["id"]] + ([] if here else tied_to(root, rows[i]["id"]))
+
+            def act():
+                for one in ids:
+                    page, i, rows = find(root, one)
+                    old, row = [dict(r) for r in rows], rows.pop(i)
+                    write(root, page, rows, old)
+                    _drop_note(root, [row], said["--why"][0])
+                    print("Dropped %s from %s; its text stands in %s" % (row["id"], page, DROPPED))
+            all_or_none(root, [find(root, one)[0] for one in ids], act)
+            return 0
+        if verb == "also" and len(plain) == 3 and said["--under"]:
+            name, rows = os.path.basename(plain[1]), read(root, plain[1])
+            home, i, there = find(root, plain[2])
+            if rows is None or home == name:
+                raise CouldNotLook("%s %s" % (name, "has no records" if rows is None else "tells it already, at line %d" % (i + 1)))
+            old = [dict(r) for r in rows]
+            row = _under(root, name, rows, said["--under"][0], (said["--after"] or [""])[0], "")
+            row["says"] = with_keys_of(root, rows, there, there[i]["says"])
+
+            def act():
+                done = write(root, name, rows_of(root, name, printed(rows), old), old)
+                new = next(r for r in done if is_fact(r) and TP.statement_body(r["says"]) == TP.statement_body(row["says"]))
+                tie(root, [there[i]["id"], new["id"]])
+                print("Written: %s:%d (%s), one fact with %s:%d" % (name, done.index(new) + 1, new["id"], home, i + 1))
+            all_or_none(root, [name], act)
+            return 0
+        if verb == "tie" and len(plain) > 2:
+            at = [find(root, p) for p in plain[1:]]
+            tie(root, [rows[i]["id"] for _, i, rows in at])
+            print("One fact on %d pages: %s. Land it with %s" % (len({name for name, _, _ in at}), ", ".join(rows[i]["id"] for _, i, rows in at), TIED))
             return 0
     except Refused as e:
         print("\n" + str(e))
@@ -586,23 +683,46 @@ def main(args, root):
     return 2
 
 
+def _under(root, name, rows, heading, after, says):
+    """Put a new fact in `rows`, as the last one under a heading, or after another fact. -> its row."""
+    starts = [i for i, r in enumerate(rows) if r.get("line", "").startswith("#") and r["line"].strip("# ").strip() == heading.strip("# ").strip()]
+    if not starts:
+        raise CouldNotLook("%s has no heading \"%s\"; it has: %s" % (name, heading, "; ".join(r["line"].strip("# ") for r in rows if r.get("line", "").startswith("#"))))
+    end = next((i for i in range(starts[0] + 1, len(rows)) if rows[i].get("line", "").startswith("#")), len(rows))
+    at = max([i for i in range(starts[0], end) if is_fact(rows[i])] or [starts[0] + 1 if rows[starts[0] + 1].get("line") == "" else starts[0]])
+    if after:
+        at = find(root, after)[1]
+    row = {"id": "", "mark": "", "about": [], "says": says}
+    rows.insert(at + 1, row)
+    return row
+
+
 def was_open(says):
     return bool(lore_asked.OPEN.search(lore_asked.body(says)))
 
 
-def _new(root, name, rows, old, row, was, seen, asked=()):
+def _new(root, name, rows, old, row, was, seen, asked=(), here=False):
     if not TP.POINTER.search(row["says"]):
         raise Refused("REFUSED: a fact names its source: --his <id of his words>, or --from <path>:<line>")
     if asked and not was_open(row["says"]):
         raise Refused("REFUSED: --asked belongs to a fact that says OPEN")
     i = rows.index(row)
-    gate(root, [(row["says"], head_of(rows, i), was)], seen)
+    others = tied_to(root, was) if was else []
+    for one in others:
+        page, at, there = find(root, one)
+        print("%s: %s:%d | %s" % ("STAYS (--here-only)" if here else "THE SAME FACT, changed with it", page, at + 1, there[at]["says"]))
+    gate(root, [(row["says"], head_of(rows, i), was)], seen, others)
     if asked:
         why = lore_asked.ask(root, name, row["says"], list(asked))
         if why:
             raise Refused("REFUSED: " + why)
-    done = write(root, name, rows_of(root, name, printed(rows), old, {row["says"]: was} if was else None), old)
-    i = next(n for n, r in enumerate(done) if is_fact(r) and TP.statement_body(r["says"]) == TP.statement_body(row["says"]))
-    print("Written: %s:%d (%s). Land it: ./publish -m \"...\" %s/%s %s/%s %s/%s.jsonl" % (
-        name, i + 1, done[i]["id"], LI.PAGES, name, LI.PAGES, name[:-3] + ".lock.json", FACTS, name[:-3]))
+    def act():
+        done = write(root, name, rows_of(root, name, printed(rows), old, {row["says"]: was} if was else None), old)
+        i = next(n for n, r in enumerate(done) if is_fact(r) and TP.statement_body(r["says"]) == TP.statement_body(row["says"]))
+        if others and here:
+            tie(root, others, {was})
+        return done[i]["id"], [(name, i + 1)] + ([] if here else carry_to(root, name, done[i]["says"], others))
+    one, at = all_or_none(root, [name] + [find(root, o)[0] for o in others], act)
+    print("Written: %s (%s). Land it: ./publish -m \"...\" %s" % (", ".join("%s:%d" % a for a in at), one, " ".join(
+        "%s/%s %s/%s %s/%s.jsonl" % (LI.PAGES, p, LI.PAGES, p[:-3] + ".lock.json", FACTS, p[:-3]) for p, _ in at)))
     return 0

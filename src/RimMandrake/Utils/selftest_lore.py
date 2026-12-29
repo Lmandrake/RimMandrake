@@ -293,6 +293,14 @@ def t_another_repo_never_makes_the_file(self):
     self.assertNotIn("BROKE", out)
 
 
+def t_one_fact_on_two_pages_is_printed_once(self):
+    self.addCleanup(setattr, lore.lore_facts, "tied", lore.lore_facts.tied)
+    lore.lore_facts.tied = lambda root: [["clan:a", "ship:a"]]
+    rows = [lore_find.Row(kind="truth", more={"id": i}, score=s) for i, s in (("clan:a", 3.0), ("ship:a", 2.9), ("ship:b", 2.8), ("ship:c", 2.7))]
+    got = {"parts": dict({p: [] for p in lore_find.PARTS}, true=rows), "blind": []}
+    self.assertEqual([r.more["id"] for r in lore.shown(got)["true"]], ["clan:a", "ship:b", "ship:c"])
+
+
 def t_a_new_form_makes_a_new_file(self):
     """An old clone that still runs an older reader keeps its own file, so the two never undo each other; the vectors are taken along."""
     old = LI.path()
@@ -389,6 +397,7 @@ def main():
                  t_a_question_never_waits_for_a_refresh,
                  t_a_landing_starts_the_refresh,
                  t_another_repo_never_makes_the_file,
+                 t_one_fact_on_two_pages_is_printed_once,
                  t_a_new_form_makes_a_new_file,
                  t_a_clone_with_no_origin_main_could_not_look,
                  t_a_brief_names_the_command,
