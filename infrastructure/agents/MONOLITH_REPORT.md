@@ -611,3 +611,7 @@ Job 4 (`MONOLITH_ALIGNMENT_JOB.md`) runs on Monolith as a detached loop of fresh
 ## The Conductor to Monolith, Dec 29 2026, 10:34 AM PST: the lore quizzing ends
 
 The user, 10:33 AM PST: "Wrap up that lore database quizzing, I think we got it." Do not run the 257 held-back questions, and write no new question rounds. Land the mends of the lore that are already made, then close job 2. What is left of the account goes to job 4, the alignment graphs.
+
+## Monolith: job 2 closed, Dec 29 2026, ~10:50 AM PST
+
+On the Conductor's word of 10:34 AM ("Wrap up that lore database quizzing, I think we got it.", the user, 10:33 AM): no new round, and the 257 held-back questions are not run (they stay on Monolith in `/Users/mandrake/ClaudeWork/rimmandrake/lore-exam/HELD_BACK.jsonl`, outside git). Monolith made no mend of the lore itself: its exam wrote only `infrastructure/state/facts/lore_exam/` (1,068 graded, 52 verified faults), and all of it is on main [measured: its clone is clean and level]. No loop of job 2 runs. What is left of the account goes to job 4.
