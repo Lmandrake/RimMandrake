@@ -94,15 +94,16 @@ def unguarded_starts(source):
             parent[c] = n
 
     def inside_guarded(node):
-        """True when the call is deferred into guarded: inside a lambda that is an argument of guarded(...). A call
-        written straight into guarded's arguments (`guarded(_ps(script), ...)`) runs while they are evaluated, before
-        any guard is up."""
-        n, deferred = node, False
+        """True when the call runs in the body of the lambda passed as guarded's launch callback."""
+        n = node
         while n in parent:
             p = parent[n]
-            deferred = deferred or (isinstance(p, ast.Lambda) and n is p.body)
-            if _is_guarded_call(p) and n is not p.func and deferred:
-                return True
+            if isinstance(p, ast.Lambda) and n is p.body:
+                arg = parent.get(p)
+                if _is_guarded_call(arg) and arg.args[:1] == [p]:
+                    return True
+                if isinstance(arg, ast.keyword) and arg.arg == "fire" and _is_guarded_call(parent.get(arg)):
+                    return True
             n = p
         return False
 
@@ -198,6 +199,13 @@ def _planted_paths_red():
                    "    return launch_behind.guarded(lambda started=_start_direct_a([]): started, 'L')\n")
     hits = unguarded_starts(eager)
     check("planted_lambda_default_start_eager", any(name == "quick_start" for name, _, _ in hits), "%s" % hits)
+    for label, callback, want_hit in (
+            ("invoked_lambda_start_eager", "(lambda: _start_direct_a([]))()", True),
+            ("nested_call_in_callback_is_deferred", "lambda: (lambda: _start_direct_a([]))()", False)):
+        planted = src + ("\n\ndef quick_start():\n"
+                         "    return launch_behind.guarded(%s, 'L')\n" % callback)
+        hits = unguarded_starts(planted)
+        check(label, any(name == "quick_start" for name, _, _ in hits) == want_hit, "%s" % hits)
     c = src.replace("launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front, game=DEFAULT)",
                     "(_fire_a(sleep, clock, front), 'unguarded')")
     check("planted_steam_route_unguarded", c != src and bool(unguarded_starts(c)),
@@ -1643,6 +1651,17 @@ def t_a_shown_game_is_heard_and_its_music_never():
     f.fail = ("set_VolumeMusic",)
     r = S.drive("on", f.call)
     check("a_music_that_stays_on_is_not_ok", not r["ok"] and "planted refusal" in r["why"] and f.v["Master"] == 0, str(r))
+
+    f = _FakePrefs(Music=0.4)
+
+    def acknowledged_without_change(method, args):
+        if method == "set_VolumeMusic":
+            return {"success": True, "result": "null"}
+        return f.call(method, args)
+
+    r = S.drive("on", acknowledged_without_change)
+    check("music_readback_blocks_master", not r["ok"] and r["after"]["Music"] == 0.4
+          and r["after"]["Master"] == 0 and not f.loud, "%s heard %s" % (r, f.loud))
     f = _FakePrefs()
     f.fail = ("get_VolumeUI",)
     try:

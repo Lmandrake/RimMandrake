@@ -48,17 +48,21 @@ def as_asked(mode, now):
 
 def drive(mode, call):
     """call(method, args) -> the reply of one static call on Verse.Prefs. -> the JSON object of this file's last line."""
+    def read_volume(n):
+        r = call("get_Volume" + n, "")
+        if not (isinstance(r, dict) and r.get("success")):
+            raise ValueError("Prefs.Volume%s does not read: %s" % (n, (r or {}).get("error") or r))
+        return float(str(r["result"]).replace(",", "."))
+
     def read():
-        out = {}
-        for n in NAMES:
-            r = call("get_Volume" + n, "")
-            if not (isinstance(r, dict) and r.get("success")):
-                raise ValueError("Prefs.Volume%s does not read: %s" % (n, (r or {}).get("error") or r))
-            out[n] = float(str(r["result"]).replace(",", "."))
-        return out
+        return {n: read_volume(n) for n in NAMES}
+
     before = read()
     said = []
     for n, v in wanted(mode, before):
+        if mode == "on" and n == "Master" and read_volume("Music") != 0:
+            said.append("VolumeMusic did not read back as 0")
+            break
         r = call("set_Volume" + n, "%g" % v)
         if not (isinstance(r, dict) and r.get("success")):
             said.append("Volume%s not set: %s" % (n, (r or {}).get("error") or r))
