@@ -1,8 +1,8 @@
 # 16 — Hand-placed geological landmarks, planned for the paint (2026-11-01)
 
 Item `GEO_LANDMARKS_SKETCH_BEFORE_THE_PAINT_DRIES`, the before-paint gate of `BIOME_PAINT_ONCE_AT_THE_END_1`.
-Origin: idea 7 and card 4 of `12_rocks_design.md`; the owner chose by card on 2026-10-19 to plan them for the paint
-(`13_owner_rulings_2026-10-19.md` row 16). This file is the plan: **the list, the locations and the stones.** The
+Origin: idea 7 and card 4 of `old-designs:design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md`; the owner chose by card on 2026-10-19 to plan them for the paint
+(`old-designs:design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md` row 16). This file is the plan: **the list, the locations and the stones.** The
 build is a separate item, `GEOSTONE_BUILD_SIX_LABELS_AWAIT_STAMP`.
 
 **Data of record** (committed; this prose only explains it):
@@ -40,7 +40,7 @@ Location = centre tile (lat, long) and arc from the substellar point. Arc 0 is t
 
 | id | name | what it is | centre · arc · region | tiles | biomes it crosses (dev planet) | stones now | stones planned |
 |---|---|---|---|---|---|---|---|
-| `RM_Geo_BlackStair` | The Black Stair | basalt province: flood basalt stepping down off the Forge | 3653 (−13.3, −25.7) · 29° · Dune Sea | 27 | TheForge 13, Contagion 6, FloodedCanyon 5, Greentide 3 | Slate, Granite | `RM_Basalt` (owed: `BIOME_STONES_DESIGN_BASALT_JOINS_THE_BAND`), Slate |
+| `RM_Geo_BlackStair` | The Black Stair | basalt province: flood basalt stepping down off the Forge | 3653 (−13.3, −25.7) · 29° · Dune Sea | 27 | TheForge 13, Contagion 6, FloodedCanyon 5, Greentide 3 | Slate, Granite | `RM_Basalt` (when a volcanic biome takes its stones: `design/RimMandrake/biome_rulings.md`, "Each biome names its stones"), Slate |
 | `RM_Geo_SaltKnolls` | The Salt Knolls | salt dome field: limestone caprock over salt plugs | 9802 (−13.2, 95.3) · 95° · Salt | 19 | Wastes 6, Abyss 5, LeaningScrub 4, FloodedCanyon 4 | Limestone | Limestone, `RM_SaltRock` (proposed, owed: same item) |
 | `RM_Geo_StarfallRim` | Starfall Rim | meteorite strewn field on the rim of the Scald crater | 770 (7.6, −47.7) · 48° · Cratercrown | 19 | Webwork 6, WeepingStones 5, Contagion 5, Greentide 3 | Granite, Marble | same |
 | `RM_Geo_Hullbed` | The Hullbed | exposed wreck stratum: the cathedral's buried deck plate surfacing outside it | 19418 (10.2, −10.2) · 14° · Anvil/Scorch | 17 | Warscar 4, Webwork 4, Greentide 3, WeepingStones 3, Pyrelands 3 | `RM_CathedralDeckPlate`, Sandstone | same |
@@ -67,7 +67,7 @@ None of the six names is canon IP: all are invented, so they belong to the `RM_`
 1. **Decompiled 1.6 has no stone field on `TileMutatorDef` or `LandmarkDef`.** Measured on the def dump: neither
    def type's field list names a rock. So each landmark becomes:
    - a `TileMutatorDef` `RM_Geo_<Name>`, carrying a `DefModExtension` that lists its stones;
-   - a Harmony postfix on `World.NaturalRockTypesIn(tile)` (`12_rocks_design.md` §0). If the tile carries an
+   - a Harmony postfix on `World.NaturalRockTypesIn(tile)` (`old-designs:design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md` §0). If the tile carries an
      `RM_Geo_*` mutator and the landmark's setting is on, the postfix returns that mutator's stones in place of
      the biome's.
    Give each mutator a category of its own. `Tile.AddMutator` resolves category conflicts, so a shared category
@@ -92,6 +92,6 @@ None of the six names is canon IP: all are invented, so they belong to the `RM_`
 
 - `GEOSTONE_BUILD_SIX_LABELS_AWAIT_STAMP`: build the defs, the extension, the postfix and the settings. Then stamp
   them as in step 5 and prove one generated map per landmark shows the planned walls.
-- `BIOME_STONES_DESIGN_BASALT_JOINS_THE_BAND`: `RM_Basalt` (owner-wanted) and, if ruled, `RM_SaltRock`. Until they
+- Each biome's design (`design/RimMandrake/biome_rulings.md`, "Each biome names its stones"): `RM_Basalt` and, if ruled, `RM_SaltRock`. Until they
   exist, the Black Stair runs on Slate and Granite and the Salt Knolls on Limestone alone.
 - `MINERAL_MATRIX_DESIGN_ROUND_TWO_SPARSER`: any metal at Starfall Rim or the Hullbed.

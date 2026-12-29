@@ -35,7 +35,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 
 | key | file |
 |---|---|
-| RULED | `design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md` |
+| RULED | `old-designs:design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md` |
 | SHEET | `old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
 | ARC | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

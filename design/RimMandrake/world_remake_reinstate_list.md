@@ -71,7 +71,7 @@ only covers the mod list. Hold the bridge (`rimflow bridge take --for "world rem
 5. **Checkpoints, then install the list.** `python3 src/RimMandrake/Utils/remake/checkpoint.py make --ids C1,C2,C3`
    (Saves folder, live ModsConfig, mod settings). Then copy the chosen list file over the live
    `C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Config\ModsConfig.xml` (the next start
-   reads it; if RimSort is open, hit Refresh). `modset_builder.py` and `modlist_swap.py` have **no "install this file" mode** (`15_conductor_plan.md` line 53);
+   reads it; if RimSort is open, hit Refresh). `modset_builder.py` and `modlist_swap.py` have **no "install this file" mode** (`old-designs:design/RimMandrake/world_remake_2026-10-19/15_conductor_plan.md` line 53);
    an atomic copy is the route. Verify with gate G2's one-liner (`06_remake_runbook.md` line 88): count and sorted sha equal
    the file's.
 6. **Cherry Picker:** `python3 src/RimMandrake/Utils/cherrypicker_swap.py --status` (gate G4). A reinstated Wave-4 mod's

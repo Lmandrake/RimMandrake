@@ -167,7 +167,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | FALL | `old-designs:design/Jawa/worldbuilding/biomes/fall_line.md` |
 | SHORES | `old-designs:design/Jawa/worldbuilding/biomes/terminator_sea.md` |
 | FALLLABEL | `old-designs:design/Jawa/worldbuilding/fall_line_major_region_label.md` |
-| EGROW | `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` |
+| EGROW | `old-designs:design/RimMandrake/explosive_growth_rulings_2026-10-16.md` |
 | DIGMUD | `/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261227T032500Z_owner_mud_can_be_dug.md` |
 | ONEMAP | `old-designs:design/Jawa/worldbuilding/the_one_map.md` |
 | LIGHT | `/home/mandrake/hansolo/concepts/Light/ANSWERS.md` |

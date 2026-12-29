@@ -21,7 +21,6 @@ passes. The browser harness (`prereview_harness.py <out>`) needs playwright and 
 | `round_two_2026-10-28/mineral_homes_v2.csv` | each mineral's home and second biome (D3) | same |
 | `round_two_2026-10-28/inventory.csv` | the material and biome inventory (round one) | same folder |
 | `round_two_2026-10-28/reach_summary.csv` | recipe reachability per material | same folder, `reach\reach_summary.csv` |
-| `round_two_2026-10-28/design.md` | the round's design and its D1-D10 questions, which the values above follow | same folder |
 | `build_2026-10-30.sha256` | hashes of the 2026-10-30 build's outputs (Archmagi `D:\ClaudeWork\rimmandrake\mineral_matrix_2026-10-30\`) | measured 2026-11-11 |
 | `index.prereview.json` | the judged pre-review record of the sheet; `gen_matrix.py` puts it beside `page/index.html` | a fresh naive judge, 2026-11-11 |
 

@@ -12,8 +12,6 @@
   "design/Jawa/mods/retarget_donor_patch.py",
   "design/Jawa/mods/xenotype_tolerances.py",
   "design/RimMandrake/2026-11-07-pocock-design/pilot_realtypes/run_pilot.py",
-  "design/RimMandrake/world_remake_2026-10-19/wave2_prep.py",
-  "design/RimMandrake/world_remake_2026-10-19/wave3_prep.py",
   "design/RimStarWars/canon_references/gen_index.py",
   "design/RimStarWars/canon_references/gpt_review/late_wiki.py",
   "design/concepts/ColdStorage/version/art_owed_check.py",

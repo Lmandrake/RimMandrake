@@ -1,57 +1,65 @@
 # His own words: The Chill, the sea of fuel
 
-46 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+54 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 56: 2026-12-28: another war mind, a different one, lies frozen and asleep in the War Lab
-- line 62: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
-- line 72: 2026-12-26: all three gentle ways to open the Chill stay
-- line 82: 2026-12-26: one bomb only; the other ways to open the Chill remain
-- line 92: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb (REPLACED)
-- line 106: 2026-12-22: Chill: no food vats, happy drug or aurora power
-- line 120: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
-- line 126: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
-- line 134: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
-- line 146: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
-- line 156: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
-- line 164: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
-- line 170: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
-- line 176: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 184: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
-- line 192: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 200: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
-- line 206: 2026-10-18: no hydrocarbon life has the bursting mechanisms
-- line 214: 2026-10-10: the war lab was built over the impact crater, then excavated
-- line 222: 2026-10-10: the War Lab stands over the Assailants' impact site
-- line 230: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 238: 2026-10-06: the ulkhoss is dropped
-- line 246: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
-- line 254: 2026-09-27: the hot ship boils the propane and needs massive heating
-- line 260: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
-- line 268: 2026-09-27: no oxygen on the Chill's floor, so nothing explodes there
-- line 276: 2026-09-27: harvest gives hydrocarbon flesh, which the refinery converts
-- line 284: 2026-09-27: the Chill's plants may be harvested for fuel, very late
-- line 292: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
-- line 300: 2026-09-27: the Empire can bomb open the War Lab and be overrun
-- line 308: 2026-09-27: the garden's beauty makes blowing it up a felt choice
-- line 316: 2026-09-27: the propane lakes get the name the Chill
-- line 324: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
-- line 332: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
-- line 340: 2026-09-26: no single person dives or returns; it is ship or nothing
-- line 348: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
-- line 356: 2026-09-22: different trees hum at slightly different frequencies
-- line 364: 2026-09-21: Umbra is a region; the propane lake is an ocean biome (REPLACED)
-- line 372: 2026-09-10: alien life with hydrocarbon blood fills the propane lakes
-- line 378: 2026-09-08: two things of the propane lakes are dropped
-- line 386: 2026-09-07: the War Lab lies beneath the propane lake on the night side
-- line 392: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
-- line 398: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
-- line 406: 2026-08-31: propane lakes, burning ruptured pipes, gas too dangerous for gunfire
-- line 412: date not recorded: sparkling solid ice meets hydrocarbon life on the Chill's floor
-- line 420: date not recorded: the young grow in the water and then migrate
+- line 64: 2026-12-28: another war mind, a different one, lies frozen and asleep in the War Lab
+- line 70: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
+- line 80: 2026-12-26: all three gentle ways to open the Chill stay
+- line 90: 2026-12-26: one bomb only; the other ways to open the Chill remain
+- line 100: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb (REPLACED)
+- line 114: 2026-12-22: Chill: no food vats, happy drug or aurora power
+- line 128: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
+- line 134: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+- line 142: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
+- line 154: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
+- line 164: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
+- line 172: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
+- line 178: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
+- line 184: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 192: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 200: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 208: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
+- line 214: 2026-10-18: no hydrocarbon life has the bursting mechanisms
+- line 222: 2026-10-10: the war lab was built over the impact crater, then excavated
+- line 230: 2026-10-10: the War Lab stands over the Assailants' impact site
+- line 238: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 246: 2026-10-06: the ulkhoss is dropped
+- line 254: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
+- line 262: 2026-09-27: the hot ship boils the propane and needs massive heating
+- line 268: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
+- line 276: 2026-09-27: no oxygen on the Chill's floor, so nothing explodes there
+- line 284: 2026-09-27: harvest gives hydrocarbon flesh, which the refinery converts
+- line 292: 2026-09-27: the Chill's plants may be harvested for fuel, very late
+- line 300: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
+- line 308: 2026-09-27: the Empire can bomb open the War Lab and be overrun
+- line 316: 2026-09-27: the garden's beauty makes blowing it up a felt choice
+- line 324: 2026-09-27: the propane lakes get the name the Chill
+- line 332: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
+- line 340: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
+- line 348: 2026-09-26: no single person dives or returns; it is ship or nothing
+- line 356: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
+- line 364: 2026-09-22: different trees hum at slightly different frequencies
+- line 372: 2026-09-21: Umbra is a region; the propane lake is an ocean biome (REPLACED)
+- line 380: 2026-09-10: alien life with hydrocarbon blood fills the propane lakes
+- line 386: 2026-09-08: two things of the propane lakes are dropped
+- line 394: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 400: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
+- line 406: 2026-09-02: guards in gas use weapons that make no fire
+- line 414: 2026-09-02: no interplay of propane and tar
+- line 422: 2026-09-02: a lake creature shows as a wake and comes to the loud pump
+- line 430: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
+- line 438: 2026-09-02: air full of gas passes on the map, but some caverns always have it
+- line 446: 2026-09-02: a broken pipe has valves to close, and costs goodwill
+- line 454: 2026-09-02: vents light themselves, and pump removal lets the gas out
+- line 462: 2026-09-02: a dive into a propane lake with strange creatures
+- line 470: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
+- line 478: 2026-08-31: propane lakes, burning ruptured pipes, gas too dangerous for gunfire
+- line 484: date not recorded: sparkling solid ice meets hydrocarbon life on the Chill's floor
+- line 492: date not recorded: the young grow in the water and then migrate
 
 ### 2026-12-28: another war mind, a different one, lies frozen and asleep in the War Lab
 
@@ -394,6 +402,70 @@ as the ledger recorded it, on the ticket ANCIENT_WAR_LAB_1, 2026-09-07, 9:12 PM 
 > The opposite of the thermal rejection shield: thermal absorptivity. Pulls in heat in both directions and allows the shields to start glowing with red-orange black body radiation, holding severe cold at bay. But slowly decreases the temperature within the ship... still better than the extreme cold of the night-side atmosphere.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/concepts/TerminalBiomes/TheChill_design.md:260.w1`; also in `the_ship.md`, `technology_and_arms.md`
+
+### 2026-09-02: guards in gas use weapons that make no fire
+
+About: His note on the proposal: a raid in air that is full of gas.
+
+> Give them better weapons. Sonic from the genosians, for example. Or primitive javelains and catapults. Strictly non-flammable, non-temperature-based, non explosives. Vibro-weaponry.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:38.w1`; also in `technology_and_arms.md`, `factions.md`
+
+### 2026-09-02: no interplay of propane and tar
+
+About: His note on the proposal: propane together with tar.
+
+> too much, no need
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:37.w1`; also in `biome_the_sump.md`
+
+### 2026-09-02: a lake creature shows as a wake and comes to the loud pump
+
+About: His note on the proposal: a creature in the propane lake.
+
+> Of course it might! Not guaranteed, but often. And it should be seen moving around the lake as a submerged V-shaped wake trailing around, just to add suspense. If it sees the pawns/pipe, it approaches and attacks. But the loud pumping agitates them and makes them start to look around more swiftly. NOT the reason the propane lake is there, they just dwell within it.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:36.w1`; also in `creatures.md`
+
+### 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
+
+About: His note on the proposal: trade with propane by ship.
+
+> You're not extra flammable on the way home, just right next to that explosive lake... and you have to run long flexible pipes from your ship to the lake, because of your thrusters.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:35.w1`; also in `cords_pipes_and_hoses.md`, `the_ship.md`
+
+### 2026-09-02: air full of gas passes on the map, but some caverns always have it
+
+About: His note on the proposal: air that is full of gas.
+
+> Absolutely! During the massive gas release event it should be a transient condition. But there should be caverns where this is just perpetually true (a common occurrance on Earth in mines anyway). Also true witin the "dead sarlacc" type dungeons, along with rotstink gas.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:34.w1`; also in `digging_water_and_pits.md`
+
+### 2026-09-02: a broken pipe has valves to close, and costs goodwill
+
+About: His note on the proposal: a break in a propane pipe.
+
+> There should be some valves that can be accessed to manually shut the pipe down on the map, or else the player just "leaves it that way" and wonders what happens. Huge negative faction relationship from this. (or positive if it was your mission to do so)
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:33.w1`; also in `cords_pipes_and_hoses.md`, `factions.md`
+
+### 2026-09-02: vents light themselves, and pump removal lets the gas out
+
+About: His note on the proposal: propane vents.
+
+> Puffing gas sometimes self-ignites, but doesn't deplete until the player starts actively pumping it out. That explains why the natural ones are even still there when the player arrives. removing the pumping apparatus should trigger a violent release map-wide that's very dangerously flammable until it clears by the wind.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:32.w1`; also in `geysers_and_vents.md`
+
+### 2026-09-02: a dive into a propane lake with strange creatures
+
+About: His note on the proposal: the propane lake.
+
+> And exotic creatures within the lake. Could even be a wild underwater adventure WITHIN a propane lake (like the ocean biome we're building, but with stranger contents... and the ship must carefully lower itself into FUEL rather than water this time)
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/propane_gas_deep_design.md:31.w1`; also in `creatures.md`, `the_ship.md`
 
 ### 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
 

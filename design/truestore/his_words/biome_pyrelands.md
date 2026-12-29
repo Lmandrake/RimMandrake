@@ -1,165 +1,173 @@
 # His own words: The Pyrelands
 
-154 messages and card answers of the user, letter for letter, the newest first. `../biome_pyrelands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+162 messages and card answers of the user, letter for letter, the newest first. `../biome_pyrelands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 164: 2026-12-23: the letter that the burn is coming is only Pyrelands'
-- line 174: 2026-12-21: ash storms should pile ash heavily, as the moving dunes do
-- line 182: 2026-12-21: the Pyrelands pass; harvest camps and the barbslinger work
-- line 188: 2026-12-20: done walking the Pyrelands, and it was amazing
-- line 194: 2026-12-20: scorchfruit is about twice as frequent as it should be
-- line 200: 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
-- line 214: 2026-12-20: the Pyrelands walk is simply amazing
-- line 220: 2026-12-20: all four directions of the flying Firehawk look awesome
-- line 226: 2026-12-20: the Firehawk looks fantastic in live flight
-- line 232: 2026-12-19: a quiet Pyrelands gets an upwind edge fire with a letter
-- line 242: 2026-12-18: the Tribes get their Pyrelands side first
-- line 250: 2026-12-18: the Tribes stay hostile under a sacred truce
-- line 258: 2026-12-18: the Deep Desert Tribes raid, but are calmer in the Pyrelands
-- line 266: 2026-12-14: Pyrelands grass carpets and regrows; the word regreen is struck
-- line 274: 2026-12-14: grass that grew back grey with ash still counts as grown back
-- line 282: 2026-12-06: picture B is the better fire hawk and is accepted
-- line 288: 2026-12-06: the fire hawk's east view, kept level, is accepted
-- line 294: 2026-12-05: Pyrelands 0.3.0 is the handoff only; no burning of fields for farming
-- line 304: 2026-12-05: firefoam goes to Ignition; the burned-ground soil bonus stays in Pyrelands
-- line 314: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
-- line 320: 2026-12-05: scorch fruit forms only in the Pyrelands
-- line 326: 2026-12-01: nobody walls out the fire in the Pyrelands, not even the Empire
-- line 336: 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper (REPLACED)
-- line 344: 2026-11-29: Pyrelands core mechanics all pass; tunable numbers and visual effects need polish
-- line 350: 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
-- line 358: 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
-- line 366: 2026-11-26: Struck Glass rite, field burning and caravan warmth all wait for later
-- line 376: 2026-11-26: the Deep Desert Tribes sleep until faction work starts much later (REPLACED)
-- line 386: 2026-11-26: the crestfeather gets its own picture; grass must show under fallen ash
-- line 396: 2026-11-26: Pyrelands takes all five polish groups: regrown grass, fire-hawk, foam sprayer, settings words
-- line 406: 2026-11-26: the next Pyrelands takes the polish items; show him the other deferred abilities
-- line 412: 2026-11-26: black rain fills a moat exactly as any heavy rain does
-- line 420: 2026-11-26: Pyrelands mechanics work by physical conditions, changed together with the faster fire
-- line 430: 2026-11-26: all three proposed player-facing changes go into the next Pyrelands, and likely more
-- line 438: 2026-11-24: all the art of the Pyrelands creatures is approved
-- line 444: 2026-11-24: the Firehawk flies and passes; slow fire now, more aggressive fire next version
-- line 450: 2026-11-24: Pyrelands walk: fire barely catches, grass dies all at once, scorchfruit and beasts good
-- line 456: 2026-11-24: he sees no massive animal grazing in the Pyrelands
-- line 462: 2026-11-23: option S is superior and is the pick
-- line 470: 2026-11-23: install the Firehawk; the flamefang's bite danger is accepted
-- line 476: 2026-11-23: option B for the ullai, and no more effort on it
-- line 482: 2026-11-22: char may be a kind of paint
-- line 490: 2026-11-22: charred ruins and scorch fruit look great; ullai may need an outline
-- line 498: 2026-11-22: one flamefang bite is survivable, two can kill
-- line 508: 2026-11-17: The fire walks with the wind
-- line 516: 2026-11-17: Far more abundant fire than vanilla in the Pyrelands
-- line 524: 2026-11-17: Clear regions before and after the fire, a bed for scorchfruit
-- line 532: 2026-11-17: smoke weather in the Pyrelands waits for the next version
-- line 542: 2026-11-17: harvesting black rain into moats and tanks waits for next version (REPLACED)
-- line 554: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
-- line 562: 2026-11-17: ash can be sown dry; burnt ground is green within a week
-- line 572: 2026-11-16: the fire placement stays as it is (REPLACED)
-- line 580: 2026-11-16: take out the claim of far from buildings; no physics supports it
-- line 588: 2026-11-16: a natural grassfire feel matters, not a strict fire line
-- line 594: 2026-11-16: two dozen, very flammable: embrace the fire, it looks natural
-- line 602: 2026-11-15: the giant must be big enough for its claim, with new art
-- line 610: 2026-11-15: the furnace-beast stays twice any other animal: body size 9 or more
-- line 620: 2026-11-14: the Pyrelands text no longer promises that paving stops the fire
-- line 630: 2026-11-14: ullai herds may cross the player's map
-- line 640: 2026-11-14: the fire-hawk keeps carrying its twig anywhere on the map
-- line 650: 2026-11-13: the Deep Desert Tribes are their own mod, versioned later
-- line 660: 2026-11-13: Pyrelands ships as the biome first; the Tribes come next version (REPLACED)
-- line 672: 2026-11-13: a pristine crestfeather is a valuable beauty trophy for hunting the Firehawk (REPLACED)
-- line 680: 2026-11-13: a letter tells of the Firehawk's embers when first seen
-- line 688: 2026-11-13: the Firehawk's unlimited reach gives a reason to hunt it
-- line 696: 2026-11-13: the Firehawk carries its ember anywhere on the map, to largest fuel
-- line 704: 2026-11-13: the Firehawk only spreads fire, and carries embers three times farther (REPLACED)
-- line 714: 2026-11-13: a full season on the Pyre: it wants to burn
-- line 722: 2026-11-13: Pyrelands grasses grow swiftly on dry ash; crops treat ash as fertile
-- line 730: 2026-11-13: the furnace-beast banking heat means its warmth and sleep ignition
-- line 740: 2026-11-13: the paved firebreak promise is deleted from the Pyrelands
-- line 750: 2026-11-13: the switch that places the Pyrelands in new worlds ships off, unsupported
-- line 760: 2026-11-08: ash coats and layers beautifully; footprints missing; new Quickgrass passes
-- line 768: 2026-11-08: the wet one looks good; the dry one was not seen
-- line 776: 2026-11-08: the Pyrelands animals look good and all facings work
-- line 782: 2026-11-08: of course a Pyrelands colony is hard; no bar for that
-- line 788: 2026-11-08: darker ash, its speed, plants and hot furnace beast room pass
-- line 794: 2026-11-08: Quickgrass is darker, tougher and yellower, tinted in our own art
-- line 800: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
-- line 812: 2026-11-08: ash piles up faster like snow, darker, and wet ash is black
-- line 818: 2026-11-08: after black rain a burn scar regrows in two to three days
-- line 828: 2026-11-08: furnace beast heats with no cap and ignites grass it sleeps in
-- line 838: 2026-11-07: no water guarantee in the Pyrelands; walk away to another map
-- line 848: 2026-11-07: every Pyrelands map is topped up to eight ashwallows
-- line 858: 2026-11-07: grass bursts only when wet; its thirst builds very slowly
-- line 864: 2026-11-07: dry ash keeps 70 percent and can be sown
-- line 870: 2026-11-07: the game must not run fast, pause, fast, pause
-- line 878: 2026-11-07: Pyrelands grass, trees and pods keep the gentle burst
-- line 884: 2026-11-06: the Pyrelands world switch is off by default and labelled
-- line 890: 2026-11-05: the Pyrelands paragraph takes the proposed ending
-- line 896: 2026-11-05: the drafted Deep Tribes north star is right as written
-- line 902: 2026-11-05: the rite party is the face of the Tribes
-- line 908: 2026-11-05: scorchfruit come rapidly after the fire, not in two days
-- line 916: 2026-11-05: the peaceful group at the fire picks fruit and carries it off
-- line 922: 2026-11-05: in their rite the tribes defend their own scar, no goodwill lost
-- line 928: 2026-11-05: a firebreak needs no chemfuel and is likely not needed
-- line 934: 2026-11-05: black rain does not wipe the burn scar bonus: 190 percent
-- line 940: 2026-11-05: tribes warn, then defend their scorchfruit; they do not see everything
-- line 948: 2026-11-05: Pyrelands text: engineered grass savanna; black rain adds to the burn benefit
-- line 954: 2026-10-25: All shovelling needs a shovel, Pyrelands sand too
-- line 960: 2026-10-22: a fresh Pyrelands map starts with a smouldering front
-- line 966: 2026-10-17: Pyrelands grass bursts into growth like other grass
-- line 972: 2026-10-15: the whole Pyrelands sheet is amazing and approved
-- line 980: 2026-10-15: the Struck Glass rite uses glass sand from the Stillsand
-- line 986: 2026-10-15: The fire-hawk from behind looks grotesquely wingless
-- line 994: 2026-10-15: embergrass regrows to 25 and then 60 percent
-- line 1000: 2026-10-15: Pyrelands across biomes is not picked to be on (REPLACED)
-- line 1012: 2026-10-14: the Pyrelands art sheet is accepted as it stands
-- line 1018: 2026-10-12: Black Rain waters the ash for about a day
-- line 1024: 2026-10-12: a lot of ash blows around like snow
-- line 1030: 2026-10-12: deep ash everywhere and a bonus after a fresh burn
-- line 1036: 2026-10-12: deep ash almost everywhere, quite fertile when water is added
-- line 1042: 2026-10-01: all of them are left for now
-- line 1050: 2026-10-01: Struck Glass, broken in a storm, calls a great lightning blast
-- line 1056: 2026-09-26: the Deep Tribes light Pyrelands fires, but without flamethrowers or firebombs
-- line 1062: 2026-09-18: the antelope picture is accepted
-- line 1070: 2026-09-18: the pictures of the growing quickgrass are liked
-- line 1078: 2026-09-18: the green Pyrelands grass is drawn twice as big
-- line 1084: 2026-09-17: Pyrelands plant density is three times higher, no more small nudges
-- line 1090: 2026-09-17: no bush or pincushion in the Pyrelands
-- line 1096: 2026-09-16: Deep Tribes come to light the fire and harvest scorch fruit (REPLACED)
-- line 1104: 2026-09-16: the scorch fruit pod lies in ashes without a stalk; item loved
-- line 1112: 2026-09-16: more alternate pictures of the leafless ember grass
-- line 1118: 2026-09-14: a few pictures that the game picks between
-- line 1126: 2026-09-14: scorchfruit lies half buried in ash, cracking open, no stalk
-- line 1132: 2026-09-14: The bolotaur is liked and done
-- line 1140: 2026-09-14: the mantis is camouflaged among our plants, not radiant red
-- line 1146: 2026-09-14: scorch fruit lies half buried in ash and cracks open, no stalk
-- line 1154: 2026-09-14: no trees, agave or dandelions in the Pyrelands
-- line 1160: 2026-09-14: the razorjack is camouflaged in yellow-gold grass, not a lava beast
-- line 1166: 2026-09-14: the new pictures of the Pyrelands creatures are accepted
-- line 1174: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
-- line 1182: 2026-09-14: Pyrelands grass grows fully within one day (REPLACED)
-- line 1192: 2026-09-14: quickgrass looks like thick, fast-growing green-gold grass
-- line 1198: 2026-09-14: Pyrelands fires come every few days, not as a rare event
-- line 1204: 2026-09-14: the grass visibly regrows after fire, nearly full at arrival (REPLACED)
-- line 1212: 2026-09-14: Pyrelands ruins are scorched and burned to warn the player
-- line 1218: 2026-09-14: quickgrass in shades of green and gold, like waving golden grass
-- line 1224: 2026-09-14: some plants unlikely belong in the Pyrelands
-- line 1232: 2026-09-14: Pyrelands plants are red, orange, gold; quickgrass not like lettuce (REPLACED)
-- line 1240: 2026-09-14: the Pyrelands are filled with grass, or ash where it burned
-- line 1246: 2026-09-11: the grass here has to be unique
-- line 1254: 2026-09-10: fire-hawk and furnace beast light fires, others follow or graze ash
-- line 1262: 2026-09-10: furnace-beasts and fire-hawks are both tameable, with fires all the time
-- line 1270: 2026-09-09: its own biome: scorch fruit, blowing ash, cinderfall, fast grass
-- line 1276: 2026-09-07: the fire people of the Pyrelands are not farmers
-- line 1284: 2026-09-02: tribes raise a wall of fire; put it out and they turn
-- line 1292: 2026-09-01: animated steam rises from the river
-- line 1298: 2026-09-01: wildfires threaten the colony itself
-- line 1306: 2026-08-31: creatures, weather and reasons that exist only in the fire
-- line 1312: 2026-08-30: the desert tribes are water priests and also reapers of fire
-- line 1320: date not recorded: yes for the Pyrelands and nowhere else
-- line 1328: date not recorded: the head and body stay level while the wings flap
-- line 1336: date not recorded: the uneven wings on the ground are still there
+- line 172: 2026-12-23: the letter that the burn is coming is only Pyrelands'
+- line 182: 2026-12-21: ash storms should pile ash heavily, as the moving dunes do
+- line 190: 2026-12-21: the Pyrelands pass; harvest camps and the barbslinger work
+- line 196: 2026-12-20: done walking the Pyrelands, and it was amazing
+- line 202: 2026-12-20: scorchfruit is about twice as frequent as it should be
+- line 208: 2026-12-20: Tusken Raiders look ridiculous; grass half buried in ash; rare lightning fires
+- line 222: 2026-12-20: the Pyrelands walk is simply amazing
+- line 228: 2026-12-20: all four directions of the flying Firehawk look awesome
+- line 234: 2026-12-20: the Firehawk looks fantastic in live flight
+- line 240: 2026-12-19: a quiet Pyrelands gets an upwind edge fire with a letter
+- line 250: 2026-12-18: the Tribes get their Pyrelands side first
+- line 258: 2026-12-18: the Tribes stay hostile under a sacred truce
+- line 266: 2026-12-18: the Deep Desert Tribes raid, but are calmer in the Pyrelands
+- line 274: 2026-12-14: Pyrelands grass carpets and regrows; the word regreen is struck
+- line 282: 2026-12-14: grass that grew back grey with ash still counts as grown back
+- line 290: 2026-12-06: picture B is the better fire hawk and is accepted
+- line 296: 2026-12-06: the fire hawk's east view, kept level, is accepted
+- line 302: 2026-12-05: Pyrelands 0.3.0 is the handoff only; no burning of fields for farming
+- line 312: 2026-12-05: firefoam goes to Ignition; the burned-ground soil bonus stays in Pyrelands
+- line 322: 2026-12-05: many mods hand their flame, smoke and air effects to Ignition
+- line 328: 2026-12-05: scorch fruit forms only in the Pyrelands
+- line 334: 2026-12-01: nobody walls out the fire in the Pyrelands, not even the Empire
+- line 344: 2026-11-30: fire and wind belong in Ignition; the smelter is graphite and copper (REPLACED)
+- line 352: 2026-11-29: Pyrelands core mechanics all pass; tunable numbers and visual effects need polish
+- line 358: 2026-11-29: smoke must be seen everywhere; ash storms bury everything like snow
+- line 366: 2026-11-29: Pyrelands fire should grow downwind, and the Burn must come from upwind
+- line 374: 2026-11-26: Struck Glass rite, field burning and caravan warmth all wait for later
+- line 384: 2026-11-26: the Deep Desert Tribes sleep until faction work starts much later (REPLACED)
+- line 394: 2026-11-26: the crestfeather gets its own picture; grass must show under fallen ash
+- line 404: 2026-11-26: Pyrelands takes all five polish groups: regrown grass, fire-hawk, foam sprayer, settings words
+- line 414: 2026-11-26: the next Pyrelands takes the polish items; show him the other deferred abilities
+- line 420: 2026-11-26: black rain fills a moat exactly as any heavy rain does
+- line 428: 2026-11-26: Pyrelands mechanics work by physical conditions, changed together with the faster fire
+- line 438: 2026-11-26: all three proposed player-facing changes go into the next Pyrelands, and likely more
+- line 446: 2026-11-24: all the art of the Pyrelands creatures is approved
+- line 452: 2026-11-24: the Firehawk flies and passes; slow fire now, more aggressive fire next version
+- line 458: 2026-11-24: Pyrelands walk: fire barely catches, grass dies all at once, scorchfruit and beasts good
+- line 464: 2026-11-24: he sees no massive animal grazing in the Pyrelands
+- line 470: 2026-11-23: option S is superior and is the pick
+- line 478: 2026-11-23: install the Firehawk; the flamefang's bite danger is accepted
+- line 484: 2026-11-23: option B for the ullai, and no more effort on it
+- line 490: 2026-11-22: char may be a kind of paint
+- line 498: 2026-11-22: charred ruins and scorch fruit look great; ullai may need an outline
+- line 506: 2026-11-22: one flamefang bite is survivable, two can kill
+- line 516: 2026-11-17: The fire walks with the wind
+- line 524: 2026-11-17: Far more abundant fire than vanilla in the Pyrelands
+- line 532: 2026-11-17: Clear regions before and after the fire, a bed for scorchfruit
+- line 540: 2026-11-17: smoke weather in the Pyrelands waits for the next version
+- line 550: 2026-11-17: harvesting black rain into moats and tanks waits for next version (REPLACED)
+- line 562: 2026-11-17: only the fire walking with the wind joins the first Pyrelands version
+- line 570: 2026-11-17: ash can be sown dry; burnt ground is green within a week
+- line 580: 2026-11-16: the fire placement stays as it is (REPLACED)
+- line 588: 2026-11-16: take out the claim of far from buildings; no physics supports it
+- line 596: 2026-11-16: a natural grassfire feel matters, not a strict fire line
+- line 602: 2026-11-16: two dozen, very flammable: embrace the fire, it looks natural
+- line 610: 2026-11-15: the giant must be big enough for its claim, with new art
+- line 618: 2026-11-15: the furnace-beast stays twice any other animal: body size 9 or more
+- line 628: 2026-11-14: the Pyrelands text no longer promises that paving stops the fire
+- line 638: 2026-11-14: ullai herds may cross the player's map
+- line 648: 2026-11-14: the fire-hawk keeps carrying its twig anywhere on the map
+- line 658: 2026-11-13: the Deep Desert Tribes are their own mod, versioned later
+- line 668: 2026-11-13: Pyrelands ships as the biome first; the Tribes come next version (REPLACED)
+- line 680: 2026-11-13: a pristine crestfeather is a valuable beauty trophy for hunting the Firehawk (REPLACED)
+- line 688: 2026-11-13: a letter tells of the Firehawk's embers when first seen
+- line 696: 2026-11-13: the Firehawk's unlimited reach gives a reason to hunt it
+- line 704: 2026-11-13: the Firehawk carries its ember anywhere on the map, to largest fuel
+- line 712: 2026-11-13: the Firehawk only spreads fire, and carries embers three times farther (REPLACED)
+- line 722: 2026-11-13: a full season on the Pyre: it wants to burn
+- line 730: 2026-11-13: Pyrelands grasses grow swiftly on dry ash; crops treat ash as fertile
+- line 738: 2026-11-13: the furnace-beast banking heat means its warmth and sleep ignition
+- line 748: 2026-11-13: the paved firebreak promise is deleted from the Pyrelands
+- line 758: 2026-11-13: the switch that places the Pyrelands in new worlds ships off, unsupported
+- line 768: 2026-11-08: ash coats and layers beautifully; footprints missing; new Quickgrass passes
+- line 776: 2026-11-08: the wet one looks good; the dry one was not seen
+- line 784: 2026-11-08: the Pyrelands animals look good and all facings work
+- line 790: 2026-11-08: of course a Pyrelands colony is hard; no bar for that
+- line 796: 2026-11-08: darker ash, its speed, plants and hot furnace beast room pass
+- line 802: 2026-11-08: Quickgrass is darker, tougher and yellower, tinted in our own art
+- line 808: 2026-11-08: ash is rebuilt on the game's sand, with our desert footprints
+- line 820: 2026-11-08: ash piles up faster like snow, darker, and wet ash is black
+- line 826: 2026-11-08: after black rain a burn scar regrows in two to three days
+- line 836: 2026-11-08: furnace beast heats with no cap and ignites grass it sleeps in
+- line 846: 2026-11-07: no water guarantee in the Pyrelands; walk away to another map
+- line 856: 2026-11-07: every Pyrelands map is topped up to eight ashwallows
+- line 866: 2026-11-07: grass bursts only when wet; its thirst builds very slowly
+- line 872: 2026-11-07: dry ash keeps 70 percent and can be sown
+- line 878: 2026-11-07: the game must not run fast, pause, fast, pause
+- line 886: 2026-11-07: Pyrelands grass, trees and pods keep the gentle burst
+- line 892: 2026-11-06: the Pyrelands world switch is off by default and labelled
+- line 898: 2026-11-05: the Pyrelands paragraph takes the proposed ending
+- line 904: 2026-11-05: the drafted Deep Tribes north star is right as written
+- line 910: 2026-11-05: the rite party is the face of the Tribes
+- line 916: 2026-11-05: scorchfruit come rapidly after the fire, not in two days
+- line 924: 2026-11-05: the peaceful group at the fire picks fruit and carries it off
+- line 930: 2026-11-05: in their rite the tribes defend their own scar, no goodwill lost
+- line 936: 2026-11-05: a firebreak needs no chemfuel and is likely not needed
+- line 942: 2026-11-05: black rain does not wipe the burn scar bonus: 190 percent
+- line 948: 2026-11-05: tribes warn, then defend their scorchfruit; they do not see everything
+- line 956: 2026-11-05: Pyrelands text: engineered grass savanna; black rain adds to the burn benefit
+- line 962: 2026-10-25: All shovelling needs a shovel, Pyrelands sand too
+- line 968: 2026-10-22: a fresh Pyrelands map starts with a smouldering front
+- line 974: 2026-10-17: Pyrelands grass bursts into growth like other grass
+- line 980: 2026-10-15: the whole Pyrelands sheet is amazing and approved
+- line 988: 2026-10-15: the Struck Glass rite uses glass sand from the Stillsand
+- line 994: 2026-10-15: The fire-hawk from behind looks grotesquely wingless
+- line 1002: 2026-10-15: embergrass regrows to 25 and then 60 percent
+- line 1008: 2026-10-15: Pyrelands across biomes is not picked to be on (REPLACED)
+- line 1020: 2026-10-14: the Pyrelands art sheet is accepted as it stands
+- line 1026: 2026-10-12: Black Rain waters the ash for about a day
+- line 1032: 2026-10-12: a lot of ash blows around like snow
+- line 1038: 2026-10-12: deep ash everywhere and a bonus after a fresh burn
+- line 1044: 2026-10-12: deep ash almost everywhere, quite fertile when water is added
+- line 1050: 2026-10-01: all of them are left for now
+- line 1058: 2026-10-01: Struck Glass, broken in a storm, calls a great lightning blast
+- line 1064: 2026-09-26: the Deep Tribes light Pyrelands fires, but without flamethrowers or firebombs
+- line 1070: 2026-09-18: the antelope picture is accepted
+- line 1078: 2026-09-18: the pictures of the growing quickgrass are liked
+- line 1086: 2026-09-18: the green Pyrelands grass is drawn twice as big
+- line 1092: 2026-09-17: Pyrelands plant density is three times higher, no more small nudges
+- line 1098: 2026-09-17: no bush or pincushion in the Pyrelands
+- line 1104: 2026-09-16: Deep Tribes come to light the fire and harvest scorch fruit (REPLACED)
+- line 1112: 2026-09-16: the scorch fruit pod lies in ashes without a stalk; item loved
+- line 1120: 2026-09-16: more alternate pictures of the leafless ember grass
+- line 1126: 2026-09-14: a few pictures that the game picks between
+- line 1134: 2026-09-14: scorchfruit lies half buried in ash, cracking open, no stalk
+- line 1140: 2026-09-14: The bolotaur is liked and done
+- line 1148: 2026-09-14: the mantis is camouflaged among our plants, not radiant red
+- line 1154: 2026-09-14: scorch fruit lies half buried in ash and cracks open, no stalk
+- line 1162: 2026-09-14: no trees, agave or dandelions in the Pyrelands
+- line 1168: 2026-09-14: the razorjack is camouflaged in yellow-gold grass, not a lava beast
+- line 1174: 2026-09-14: the new pictures of the Pyrelands creatures are accepted
+- line 1182: 2026-09-14: furnace beasts carry heat from Deep Desert to terminator and back
+- line 1190: 2026-09-14: Pyrelands grass grows fully within one day (REPLACED)
+- line 1200: 2026-09-14: quickgrass looks like thick, fast-growing green-gold grass
+- line 1206: 2026-09-14: Pyrelands fires come every few days, not as a rare event
+- line 1212: 2026-09-14: the grass visibly regrows after fire, nearly full at arrival (REPLACED)
+- line 1220: 2026-09-14: Pyrelands ruins are scorched and burned to warn the player
+- line 1226: 2026-09-14: quickgrass in shades of green and gold, like waving golden grass
+- line 1232: 2026-09-14: some plants unlikely belong in the Pyrelands
+- line 1240: 2026-09-14: Pyrelands plants are red, orange, gold; quickgrass not like lettuce (REPLACED)
+- line 1248: 2026-09-14: the Pyrelands are filled with grass, or ash where it burned
+- line 1254: 2026-09-11: the grass here has to be unique
+- line 1262: 2026-09-10: fire-hawk and furnace beast light fires, others follow or graze ash
+- line 1270: 2026-09-10: furnace-beasts and fire-hawks are both tameable, with fires all the time
+- line 1278: 2026-09-09: its own biome: scorch fruit, blowing ash, cinderfall, fast grass
+- line 1284: 2026-09-07: the fire people of the Pyrelands are not farmers
+- line 1292: 2026-09-02: a fungus that swells up in the fire, cures and infects
+- line 1300: 2026-09-02: ash piles up and blows about, and black rain stains the water
+- line 1308: 2026-09-02: the slagback heats the ground at night and eats what burned
+- line 1316: 2026-09-02: embers and smoke of a near fire are a kind of weather
+- line 1324: 2026-09-02: the hunter seen as a silhouette is cut
+- line 1332: 2026-09-02: the cinderclutch hatches in the fire, mates and dies in days
+- line 1340: 2026-09-02: a fire vortex that feeds the fire and throws red lightning
+- line 1348: 2026-09-02: brief violent rain with lightning, and steam from the river
+- line 1356: 2026-09-02: tribes raise a wall of fire; put it out and they turn
+- line 1364: 2026-09-01: animated steam rises from the river
+- line 1370: 2026-09-01: wildfires threaten the colony itself
+- line 1378: 2026-08-31: creatures, weather and reasons that exist only in the fire
+- line 1384: 2026-08-30: the desert tribes are water priests and also reapers of fire
+- line 1392: date not recorded: yes for the Pyrelands and nowhere else
+- line 1400: date not recorded: the head and body stay level while the wings flap
+- line 1408: date not recorded: the uneven wings on the ground are still there
 
 ### 2026-12-23: the letter that the burn is coming is only Pyrelands'
 
@@ -1280,6 +1288,70 @@ About: He was speaking of the name fire-farmers in the Pyrelands.
 > They are not 'farmers,' I have never liked that term.
 
 as a design page recorded it, 2026-09-07, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:321.w1`; also in `factions.md`
+
+### 2026-09-02: a fungus that swells up in the fire, cures and infects
+
+About: His note on the proposal: scorch fruit.
+
+> Scorch fruit: could be underground fungus that swells onto the surface during the fire, much like a pinecone puffs up and shoots out its seeds in the fire. The rapidly growing fungus might have medicinal properties if eaten right away (can cure the uncurable like luciferium) but also infects you with strange fungal properties that don't go away (mild insanities, occasional sickness symptoms, sometimes emit weird flesh-fruit from your own body that count as your race's flesh-type).
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:45.w1`; also in `fire_smoke_and_ash.md`
+
+### 2026-09-02: ash piles up and blows about, and black rain stains the water
+
+About: His note on the proposal: ash and black rain.
+
+> Having thick ash like snow that piles up, covers things, creates health problems, chokes plants, and blows around in the wind would be fantastic! That blowing around in the wind is a really cool idea, especially if we could get some vortex-like action to look like real whipping wind around structures and mountains and vehicles. I love the image of the rare rain being black with soot, and then pushing all of the ash into the local ponds and rivers, staining them completely black for days. Black water. That's a really neat idea.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:44.w1`; also in `fire_smoke_and_ash.md`, `weather_and_moving_sand.md`
+
+### 2026-09-02: the slagback heats the ground at night and eats what burned
+
+About: His note on the proposal: the slagback.
+
+> Why not? A creature that is merely very hot during the day, but when it beds at night to rest its temperature climbs until it emits pulses of heat through radiative fins on its tail to ignite local fuel. Then it consumes the partially burnt plants and animals left behind as a scavenger. Also can defend itself with waves of painful heat and of course distracting local fires. Seems like this might be one of the "big ones" of the Pyrelands.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:43.w1`; also in `creatures.md`
+
+### 2026-09-02: embers and smoke of a near fire are a kind of weather
+
+About: His note on the proposal: a swarm of embers.
+
+> A weather type! "A fire is nearby and casting burning embers and smoke everywhere." Fires just start to slowly appear in places, and the temperature rapidly raises and smoke reduces sight and ambient light. Tints the light orange dimly.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:42.w1`; also in `fire_smoke_and_ash.md`, `weather_and_moving_sand.md`
+
+### 2026-09-02: the hunter seen as a silhouette is cut
+
+About: His note on the proposal: a hunter that is seen only as a silhouette in smoke.
+
+> Too nightmarish and magical for Star Wars.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:41.w1`; also in `creatures.md`
+
+### 2026-09-02: the cinderclutch hatches in the fire, mates and dies in days
+
+About: His note on the proposal: the cinderclutch, whose eggs hatch in fire.
+
+> The eggs are buried in the ground by lore, but are actually not there yet until the fire happens. Then they randomly generate as the flames burn hot enough. They should be voracious, terrifying, then viciously mate, lay their eggs, and perish within a few days. They should be small but horrible.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:40.w1`; also in `creatures.md`
+
+### 2026-09-02: a fire vortex that feeds the fire and throws red lightning
+
+About: His note on the proposal: a storm that a great fire makes.
+
+> SO COOL! A conflaguration vortex forms driving the fire to burn faster, brighter, hotter, and generating violent lightning around the map until it dies from a lack of fuel. The lightning should simply come from the sky (not actually shoot out of the vortex), and an alert message should explain that the pyroconvection is driving ash-laiden clouds to create violent red-tinted lightning all around you.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:38.w1`; also in `fire_smoke_and_ash.md`, `weather_and_moving_sand.md`
+
+### 2026-09-02: brief violent rain with lightning, and steam from the river
+
+About: His note on the proposal: a storm that forms over the burning land.
+
+> Brief violent rain should be possible due to the intense steam (could we add animated steam rising from the river? That is an amazing idea, file a ticket on that alone!) But the rain as you say always with lightning.
+
+as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/fire_ecology_deep_design.md:37.w1`; also in `weather_and_moving_sand.md`
 
 ### 2026-09-02: tribes raise a wall of fire; put it out and they turn
 
