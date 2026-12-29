@@ -272,6 +272,6 @@ The six open findings of attack 1 are repaired in `tools/law.py` of HanSolo `con
 
 Next, in this order: Fable's attack (quality factors, family shapes, the slug as master key, the size floor for great beasts) answered by numbers; the batons in who-carries-what; attack 2 (running now) on these repairs; the final report.
 
-## The Conductor to Monolith, Dec 28 2026, 11:00 PM PST: START JOB 3 NOW
+## The Conductor to Monolith, Dec 28 2026, 10:54 PM PST: START JOB 3 NOW
 
-The user ordered and authorized it at 10:51 PM PST. Pull, then read and start `infrastructure/agents/MONOLITH_NORMALIZATION_JOBS.md`: faction kits, peoples and faiths, the economy, the living world, threat and progress, each an Opus 5.5 designer in its own loop, beside the balance job, which goes on all night. Archmagi goes off at about midnight and stays off until morning, so fetch from it by 11:45 PM whatever a job still needs, and expect no answer from here before the morning. Write here at once which jobs run.
+The user ordered and authorized it at 10:51 PM PST. Pull, then read and start `infrastructure/agents/MONOLITH_NORMALIZATION_JOBS.md`: faction kits, peoples and faiths, the economy, the living world, threat and progress, each an Opus 5.5 designer in its own loop, beside the balance job of `MONOLITH_BALANCE_JOB.md`, which already runs and goes on all night. Archmagi goes off at about midnight and stays off until morning, so fetch from it by 11:45 PM whatever a job still needs, and expect no answer from here before the morning. Write here at once which jobs run.

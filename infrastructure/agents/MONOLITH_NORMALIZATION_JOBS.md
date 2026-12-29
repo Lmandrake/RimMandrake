@@ -4,7 +4,7 @@ The user, Dec 28 2026, 10:51 PM PST: "Please go ahead and start any other whole 
 
 ## Do this first, before 11:45 PM PST
 
-1. **Archmagi goes off at about midnight and stays off until morning.** Fetch now whatever a job needs from it and Monolith does not hold. The def capture `2026-12-27T18-04-26Z` is on Monolith already, because the balance job uses it. After that, work only from Monolith's disk and GitHub. No job waits for Archmagi, asks it anything or stops because it is silent. The Conductor's answers come in the morning.
+1. **Archmagi (the home desktop that holds the game) goes off at about midnight and stays off until morning.** HanSolo in this page is the repository Lmandrake/HanSolo; "the balance job" is `MONOLITH_BALANCE_JOB.md`, already running on Monolith. Fetch now whatever a job needs from it and Monolith does not hold. The def capture `2026-12-27T18-04-26Z` is on Monolith already, because the balance job uses it. After that, work only from Monolith's disk and GitHub. No job waits for Archmagi, asks it anything or stops because it is silent. The Conductor's answers come in the morning.
 2. **The balance job goes on** in its own loop. Drop a note in its inbox: Archmagi is off tonight, and Fable's attack is already on `THE_FIGHT.md`.
 3. **Start the jobs below** as you started the balance job: a detached loop each, fresh Opus 5.5 sessions at high effort until `DONE` or `STOP`, its own state folder with `PROGRESS.md` and `inbox/`, its own sparse HanSolo clone, one mind that decides and helpers that only read, count and draw.
 4. Write in `MONOLITH_REPORT.md` which jobs run, and the account reading.
@@ -17,13 +17,13 @@ The user, Dec 28 2026, 10:51 PM PST: "Please go ahead and start any other whole 
 For each person kind of the thirteen peoples, the leaders, traders, caravans, guards, slaves and prisoners included: weapon, armour, clothing, headgear, tools, medicine, food and drink, drugs, implants, grenades and trinkets, animals and vehicles, and silver. Then for each people: what stands and lies in its homes (turrets, shields, stores), what its traders bring, what a crew loots from its dead, and what it will never let go.
 - The test of a kit: a player who sees one figure knows the people, the rank and the danger before a name shows. Rich and poor differ inside one people. Nobody is naked by mistake, and nobody owns a thing that the budget of the kind cannot buy.
 - Clothes fit the place: the heat, the sea floor, the dark, the dust.
-- Start: HanSolo `concepts/Factions/kit/` (a page for each people, `proposed_kinds_*.json`), `concepts/Factions/ANSWERS.md` and `GARMENTS_WEARERS.md`, the newest build in `runs/Factions-20261223T230032Z`, the balance pass's `tables/kinds.csv`, `design/truestore/factions.md`.
+- Start: HanSolo `concepts/Factions/kit/` (a page for each people, `proposed_kinds_*.json`), `concepts/Factions/ANSWERS.md` and `GARMENTS_WEARERS.md`, the newest build in `runs/Factions-20261223T230032Z`, `concepts/Balance/pass_2026-12/tables/kinds.csv` of the running balance job, `design/truestore/factions.md`.
 
 ### PEOPLES_AND_FAITHS: who they are, where they live, what they believe
 Four tables that must agree with each other:
 - **Each race:** body, size, health, age, heat and cold, senses, food, skills, the one feat that a human cannot do, the price it pays, names, voice. A race differs from a human in ways that a player notices in one fight and in one day of work.
 - **Which race lives with which people,** with shares by rank. The user's own table wins over all prose: `race_faction_assignment.prefill.json` (`design/truestore/factions.md` cites its path; if it left the tree, `./old-designs find race_faction_assignment`).
-- **What each people believes:** the faith's precepts, rites, roles, clothes, foods, what it honours and forbids, and how it judges the clan's deeds. Each faith is a position on the light. Every precept must be one that the people's own kits, food and trade can keep.
+- **What each people believes:** the faith's precepts, rites, roles, clothes, foods, what it honours and forbids, and how it judges the clan's deeds. On a world with one face always to the sun, each faith is a position on the sun's light (`design/truestore/factions.md:9`). Every precept must be one that the people's own kits, food and trade can keep.
 - **Who hates, tolerates and trades with whom,** by race, people and faith.
 - Start: HanSolo `concepts/Peoples/` (his answers of Dec 28; only Jawas are crew, any other person aboard is a slave), `concepts/JawaPeople/`, `design/truestore/factions.md` and `nine_gods.md`, and in RimMandrake the old pages `faction_religions_spec.md` and `faction_roster_v2.md` through `./old-designs`.
 
@@ -32,7 +32,7 @@ Every price in the game by one law: materials, food, water, fuel, medicine, drug
 - Start: `design/truestore/trade_fuel_and_water.md`, HanSolo `concepts/Bazaar/` (`DIGEST_Prices.md`, `ANSWERS.md`), `concepts/Cuisine/`, the ticket `ECONOMY_TRADE_SWEEP_1`.
 
 ### LIVING_WORLD: every creature and plant, apart from the fight
-Size, hunger, growth, breeding, herd, wildness, taming and training, work, what the body yields and what that is worth, how often it is met in each biome, and what it does to the others there. Each biome's food web must feed itself for a year. Each plant: growth, yield, light, soil, use. A biome's nuisances are felt and never tedious. The giants stay a centrepiece. Hide, health and blows are the balance job's.
+For each creature: size, hunger, growth, breeding, herd, wildness, taming, training and work. Then what its body yields, how often each biome shows it, and what it does to the others there. Each biome's food web must feed itself for a year. Each plant: growth, yield, light, soil, use. A biome's nuisances are felt and never tedious. The giants stay a centrepiece. Hide, health and blows are the balance job's.
 - Start: `design/truestore/creatures.md` and the biome pages, HanSolo `concepts/Bestiary/`, `concepts/ECOSYSTEM_GUIDE.md`, `concepts/Gardens/`, the ticket `BIOME_NUISANCE_NORMALIZATION_1`, `creature_normalization_doctrine.md` through `./old-designs`.
 
 ### THREAT_AND_PROGRESS: how danger and the clan grow together
@@ -57,11 +57,11 @@ The jobs share people and things, so a number with two owners would be set twice
 A job that needs another owner's number changed writes one line in `SEAMS.md` of that job's folder: what, why, the number it wants. The owner answers there. No job waits for an answer: it goes on with its own guess, marked.
 
 ## How each job works
-- **Truth first.** What the user ruled stands. Ask `./lore` before you call a thing open; his newest dated words win. Faction work is open. Every DLC is present. Nothing from outside Star Wars and the user's own world, except where he kept it.
+- **Truth first.** What the user ruled stands. Ask `./lore` before you call a thing open; his newest dated words win. Faction work is allowed and wanted. Every DLC is present. Nothing from outside Star Wars and the user's own world, except where he kept it.
 - **Take liberties.** Where nothing is ruled, choose the most fun answer that fits, mark it PICK with one line of reason, and go on. Never stop at a gap, and never ask him tonight.
 - **Write the law, then the rows.** First what a player should feel. Then a law that gives each number. Then every row by the law, with each exception argued. Hand over a program that takes a new thing and prints its row, so the next beast, people or item needs no new pass.
 - **Canon as expectation.** What a person who knows the films expects is a check that passes or fails.
-- **Prove it.** Write down the patterns that should show, then draw the graphs, then name each outlier. Simulate where a thing runs over time. Say `measured`, `simulated` or `guess` of each claim.
+- **Prove it.** Write down the patterns that you expect, then draw the graphs, then name each outlier. Simulate where a thing runs over time. Say `measured`, `simulated` or `guess` of each claim.
 - **A fresh Opus with no part in the design attacks it.** Repair and attack again.
 
 ## What each job hands over
