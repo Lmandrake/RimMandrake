@@ -176,7 +176,18 @@ def evaluate_stop(stdin_text, harness="claude", env=None, stderr=None):
         print("stop_hold: could not look at the order of the run's sets (%s: %s)"
               % (type(exc).__name__, exc), file=err_out)
 
-    if not left and not sets:
+    clones = []
+    try:
+        utils = str(Path(__file__).resolve().parent.parent / "Utils")
+        if utils not in sys.path:
+            sys.path.append(utils)
+        import scratch_clone
+        clones = scratch_clone.left_by_run(unit)
+    except Exception as exc:  # noqa: BLE001 - the hook never crashes a run on its own fault
+        print("stop_hold: could not look at the run's scratch clones (%s: %s)"
+              % (type(exc).__name__, exc), file=err_out)
+
+    if not left and not sets and not clones:
         return 0, adapt_answer(harness, False)
 
     path = counter_path(unit, env.get("RM_STOP_BLOCKS_DIR"))
@@ -187,10 +198,10 @@ def evaluate_stop(stdin_text, harness="claude", env=None, stderr=None):
         return 0, adapt_answer(harness, False)
 
     if n >= MAX_BLOCKS:
-        names = ", ".join([r["id"] for r in left] + [i for _, ids in sets for i in ids])
-        print("stop_hold: %d refusal(s) and %d set(s) with no order still open after %d blocks, letting "
-              "the run end (the run-end text names each refusal): %s"
-              % (len(left), len(sets), n, names), file=err_out)
+        names = ", ".join([r["id"] for r in left] + [i for _, ids in sets for i in ids] + [c for c, _ in clones])
+        print("stop_hold: %d refusal(s), %d set(s) with no order and %d scratch clone(s) with work still open after %d "
+              "blocks, letting the run end (the run-end text names each refusal): %s"
+              % (len(left), len(sets), len(clones), n, names), file=err_out)
         return 0, adapt_answer(harness, False)
 
     try:
@@ -229,6 +240,12 @@ def evaluate_stop(stdin_text, harness="claude", env=None, stderr=None):
             '<why>"`). Next time, file with --independent "<why>".'
             % (order_signals.INDEPENDENT_NOTE, order_signals.INDEPENDENT_NOTE),
         ]
+    if clones:
+        lines += ["A SCRATCH CLONE THIS RUN MADE STILL HOLDS WORK (stop %d of %d blocked). Left behind, it reads stranded "
+                  "an hour after the run ends:" % (n + 1, MAX_BLOCKS)]
+        lines += ["  %s: %s" % (c, "; ".join(holds)) for c, holds in clones]
+        lines += ["Land what is wanted, then remove the folder. Before removing it, check that no clone borrows its objects "
+                  "(grep <folder> in the .git/objects/info/alternates of the other scratch clones)."]
     return 0, adapt_answer(harness, True, "\n".join(lines))
 
 

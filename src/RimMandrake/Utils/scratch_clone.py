@@ -1539,6 +1539,26 @@ def never_a_clone(c: Path) -> bool:
                for r in (sr.git(c, *a) for a in (("for-each-ref",), ("remote",), ("ls-files",))))
 
 
+def left_by_run(unit: str, runs: dict | None = None, cgroup: str | None = None) -> list[tuple[str, list[str]]]:
+    """(path, what it holds) for each scratch clone that the live run `unit` made and that holds work nowhere else: the
+    Stop hold asks it at the run's end (stop_hold.py), so the run lands or removes them before they read stranded.
+    [] when this process is not in that unit's own claude-seat scope."""
+    text = Path("/proc/self/cgroup").read_text() if cgroup is None else cgroup
+    seat = cgroup_seat(text)
+    if not seat or f"-{unit}.scope" not in text:
+        return []
+    runs = live_runs() if runs is None else runs
+    if seat not in runs:
+        return []
+    out = []
+    for c in scratch_clone_dirs():
+        if live_run_made(c, {seat: runs[seat]}) and not never_a_clone(c):
+            risk, _ = clone_unlanded(c)
+            if risk:
+                out.append((str(c), risk))
+    return out
+
+
 def scratch_stranded() -> dict:
     """Live: every helper clone holding work nowhere else that nobody has touched for an hour. A clone on the reaper's PROTECTED
     list counts like any other: protected from deletion is not excused from landing. Written for RimPulse; ops_watch alarms."""

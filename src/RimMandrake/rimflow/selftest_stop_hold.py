@@ -826,8 +826,31 @@ def t_a_test_that_patches_under_test_rings_no_live_alarm():
                   rows_up.get("PatchHost:agy", {}).get("status") == "up", rows_up)
 
 
+def t_a_run_is_held_while_a_scratch_clone_it_made_holds_work():
+    import scratch_clone
+    left = [("/home/x/rm/scratch/made-by-the-run", ["3 dirty file(s)"])]
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = os.path.join(tmp, "events.jsonl")
+        Path(ledger).write_text("", encoding="utf-8")
+        env = {"RM_ROLE_UNIT": "rm-stop-hold-test-clone-1", "RM_DISPATCHER_STATE": os.path.join(tmp, "state"),
+               "RM_STOP_BLOCKS_DIR": os.path.join(tmp, "blocks"), "RIMFLOW_LEDGER": ledger}
+        with patch.object(scratch_clone, "left_by_run", return_value=left):
+            answers = [SH.evaluate_stop("{}", env=env, stderr=io.StringIO())[1] for _ in range(SH.MAX_BLOCKS + 1)]
+        first = json.loads(answers[0]) if answers[0] else {}
+        check("a run that left a clone with work is held, and the reason names the folder and what it holds",
+              first.get("decision") == "block" and left[0][0] in first.get("reason", "")
+              and "3 dirty file(s)" in first.get("reason", ""), first)
+        check("the hold ends after MAX_BLOCKS", answers[-1] == "", answers[-1])
+        err = io.StringIO()
+        with patch.object(scratch_clone, "left_by_run", side_effect=RuntimeError("no mirror")):
+            out = SH.evaluate_stop("{}", env=env, stderr=err)[1]
+        check("a scan that cannot look lets the run end and says so", out == "" and "could not look" in err.getvalue(),
+              (out, err.getvalue()))
+
+
 def main():
     tests = (
+        t_a_run_is_held_while_a_scratch_clone_it_made_holds_work,
         t_a_test_that_patches_under_test_rings_no_live_alarm,
         t_each_harness_holds_on_unanswered_refusal_and_allows_clean_end,
         t_hold_allows_end_after_three_blocks_with_refusals_on_end_record,

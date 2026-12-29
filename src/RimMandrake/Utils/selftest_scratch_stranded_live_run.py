@@ -114,6 +114,22 @@ def made_outside_the_seat_dir(sc) -> None:
     check("made" in stranded(), "the maker ended over an idle hour ago: its clone is stranded")
 
 
+def left_at_the_end(sc) -> None:
+    """What the Stop hold asks: the clones this run made that hold work nowhere else, seen from inside the run."""
+    for rel in ("end/dirty", "end/other_run"):
+        plant(rel)
+    sh("git", "clone", "-q", "--shared", str(BASE / "work"), str(SCR / "end/nothing"))
+    start = int(time.time()) - 3600
+    unit = "rm-detached-live-run-%d" % start
+    scope = "0::/x/claude-seat-%s-%d.scope/claude-code-bash" % (LIVE, start)
+    runs = {LIVE: (float(start), {"/run/end"})}
+    transcript("/run/end", "ls %s %s" % (SCR / "end/dirty", SCR / "end/nothing"))
+    got = [Path(p).name for p, _ in sc.left_by_run(unit, runs=runs, cgroup=scope)]
+    check(got == ["dirty"], "a run is told of the clone it made that holds work, and of no other: %s" % got)
+    check(sc.left_by_run("rm-detached-another-%d" % start, runs=runs, cgroup=scope) == [],
+          "a process outside the unit's own scope is told of nothing")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--at", help="replay on scratch_clone.py at this commit")
@@ -153,6 +169,7 @@ def main() -> int:
         names = {Path(p).name for p in ss["stranded"]}
         check("cxs-a" in names, "a run last seen live over an idle hour ago no longer holds its clones")
         made_outside_the_seat_dir(sc)
+        left_at_the_end(sc)
     finally:
         shutil.rmtree(BASE, ignore_errors=True)
     print("selftest_scratch_stranded_live_run: %s" % ("FAIL %d" % len(FAILS) if FAILS else "OK"))

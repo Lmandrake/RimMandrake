@@ -94,6 +94,12 @@ scripts against isolated scratch directories and scratch repositories.
   before. A unit that JSON escapes, or a file it cannot read, goes to the parse. (Waste read 58, 2026-12-16: every
   Stop of every job had parsed the 69.9 MB ledger, 0.45 s CPU and 243 MB peak memory on the Desktop.)
 
+- **a-run-is-held-while-a-scratch-clone-it-made-holds-work.** A run in its own `claude-seat` scope is held while a scratch
+  clone that it made (`scratch_clone.left_by_run`: born after the run's launch and named in its own tool calls) holds work
+  nowhere else. The reason names each folder and what it holds. The same 3-block cap applies, and a scan that cannot look
+  lets the run end. (Failure that happened, 2026-12-28: a run ended with 6 scratch clones outside its seat folder, asked
+  by a note only to delete them; `disk.pool_breach` rang, work_belt-20261229005325.)
+
 ## LIMITS
 
 - **`MAX_BLOCKS = 3`.** Maximum Stop blocks per unit before the hold lets the run end. Danger guarded: a model that
