@@ -568,7 +568,7 @@
    }
   },
   {
-   "statement": "The finger-like tendrils of the twitching puffer are the one food from the plants, and they go on twitching in the bowl for hours. [DESIGN:147-150] [DESIGN:147]",
+   "statement": "OPEN: whether the built edible puffer tendrils are an approved exception to the hydrocarbon food ban. His latest general rule (2026-12-05) says \"hydrocarbon-based life is inedible to us\"; no puffer exception is stated there. The older design and current built definition make the tendrils edible and twitching in the bowl for hours. This is a design/build discrepancy, not permission to eat hydrocarbon life. [DESIGN:147-150] [HISWORDS:3144] [RMLANTERN:115-138]",
    "sources": {
     "DESIGN:147-150": {
      "file": "old-designs:design/concepts/LanternDeeps/design.md",
@@ -579,10 +579,39 @@
       "  vellok stopped giving wood on his card of 2026-10-17 (*\"stop giving wood\"*)."
      ]
     },
-    "DESIGN:147": {
-     "file": "old-designs:design/concepts/LanternDeeps/design.md",
+    "HISWORDS:3144": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- **The larder and the loom.** Puffer tendrils are the cave's one table food as built (they go on twitching in the"
+      "{\"id\": \"typed:a8332525:1591\", \"at\": \"2026-12-05T18:11:38.631Z\", \"kind\": \"typed\", \"words\": \"Something is VERY broken with the Oddu in our art pipeline / game dev then. It says it is a bivalve that never moves. It says it opens and closes. So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings. So take the current r4:south, and re-render it with the beautiful details of r5 as open or closed. Make three such renderings as variants. No facings. Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\" This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane. No snake body.\", \"subjects\": [\"creatures\", \"art_and_look\", \"biome_the_chill\", \"trade_fuel_and_water\"], \"about\": \"the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us\", \"passages\": {\"creatures\": [\"It says it is a bivalve that never moves. It says it opens and closes. So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings.\", \"Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\" This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane. No snake body.\"], \"art_and_look\": [\"So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings. So take the current r4:south, and re-render it with the beautiful details of r5 as open or closed. Make three such renderings as variants. No facings.\"], \"biome_the_chill\": [\"This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane.\"], \"trade_fuel_and_water\": [\"Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\"\", \"We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane.\"]}}"
+     ]
+    },
+    "RMLANTERN:115-138": {
+     "file": "src/RimMandrake/LanternDeeps/Defs/ThingDefs_Items/RM_LanternstoneItems.xml",
+     "text": [
+      "    <defName>RM_PufferTendrils</defName>",
+      "    <label>puffer tendrils</label>",
+      "    <description>Cut tentacles of the twitching puffer. They keep twitching for hours after harvest — pressure, not life — and are good to eat, even raw, if you can watch them.</description>",
+      "    <graphicData>",
+      "      <texPath>RM_LanternDeeps/Things/Item/Crops/PufferTendrils</texPath>",
+      "    </graphicData>",
+      "    <statBases>",
+      "      <MarketValue>1.2</MarketValue>",
+      "      <Mass>0.027</Mass>",
+      "    </statBases>",
+      "    <comps>",
+      "      <li Class=\"CompProperties_Rottable\">",
+      "        <daysToRotStart>16</daysToRotStart>",
+      "        <rotDestroys>true</rotDestroys>",
+      "      </li>",
+      "    </comps>",
+      "    <ingestible>",
+      "      <preferability>RawTasty</preferability>",
+      "      <foodType>Fungus</foodType>",
+      "    </ingestible>",
+      "    <ingredient>",
+      "      <mergeCompatibilityTags>",
+      "        <li MayRequire=\"Ludeon.RimWorld.Ideology\">Fungus</li>",
+      "      </mergeCompatibilityTags>"
      ]
     }
    }
