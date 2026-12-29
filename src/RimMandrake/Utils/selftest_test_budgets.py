@@ -3542,6 +3542,14 @@ def t_tip_check_rescues_a_held_pointer_at_once():
         land(clone, "good", "the fix")
         run_tip(clone, [])
         ok(len(calls) == 2, "a green check that moved the pointer starts no rescue: %s" % calls)
+    # 2026-12-28: the brief of one_home.py gave `run_selftests.py --only`, which passes no `check`, so it read red on a green main
+    d = tempfile.mkdtemp(dir=TMP)
+    os.makedirs(os.path.dirname(os.path.join(d, P.TREE_CHECKS)))
+    with open(os.path.join(d, P.TREE_CHECKS), "w", encoding="utf-8") as f:
+        json.dump({"checks": [{"test": "a/lint.py", "args": ["check"]}, {"test": "a/selftest_b.py"}]}, f)
+    ok("(`python3 a/lint.py check`)" in TC.rescue_brief("a/lint.py", "0" * 40, d), "the brief of a check with arguments gives them")
+    for test, top in (("a/selftest_b.py", d), ("a/selftest_c.py", d), ("a/lint.py", os.path.join(d, "a"))):
+        ok("run_selftests.py --only %s`" % test in TC.rescue_brief(test, "0" * 40, top), "a check with no arguments runs as a selftest")
 
 
 def main():

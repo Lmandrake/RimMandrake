@@ -335,12 +335,17 @@ def rescue(top, root, test, item, pointer, first, say=print):
     return start_rescue(top, root, test, item, pointer, first, say=say)
 
 
-def rescue_brief(test, pointer):
-    """-> the brief of the one run that repairs a red that holds the verified pointer."""
+def rescue_brief(test, pointer, top):
+    """-> the brief of the one run that repairs a red that holds the verified pointer. The command in it is the one that
+    was red: a check whose row in publish_tree_checks.json has arguments reads red without them, also on a green main."""
+    cfg = P._committed(top, P.TREE_CHECKS) or {}
+    args = next((c["args"] for c in cfg.get("checks", []) if c["test"] == test and c.get("args")), None)
+    command = ("python3 %s %s" % (test, " ".join(map(str, args))) if args
+               else "python3 src/RimMandrake/Utils/run_selftests.py --only %s" % test)
     return ("The check %s is red on origin/main and holds the verified pointer at %s: the timers' programs run older code "
-            "until it is green. Run it (`python3 src/RimMandrake/Utils/run_selftests.py --only %s`), find the landing "
+            "until it is green. Run it (`%s`), find the landing "
             "that made it red, and repair the code or the check, test first. Land the repair with ./publish and close "
-            "the ticket with its sha." % (test, (pointer or "none")[:12], test))
+            "the ticket with its sha." % (test, (pointer or "none")[:12], command))
 
 
 def start_rescue(top, root, test, item, pointer, first, run=None, log_path=None, say=print):
@@ -352,7 +357,7 @@ def start_rescue(top, root, test, item, pointer, first, run=None, log_path=None,
         return None
     argv = [sys.executable, os.path.join(top, "src", "RimMandrake", "rimflow", "detached_helper.py"), "launch", "--seat",
             "BENCH", "--item", item, "--by-program", "tip_check", "--model", "opus", "--budget-usd", "0", "--brief",
-            rescue_brief(test, pointer)]
+            rescue_brief(test, pointer, top)]
     try:
         r = (run or subprocess.run)(argv, cwd=top, capture_output=True, text=True, timeout=RESCUE_LAUNCH_S)
         last = ((r.stdout or r.stderr or "").strip().splitlines() or ["no output"])[-1]

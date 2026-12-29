@@ -339,21 +339,16 @@ A check holds a place inside a budget by its record: real catches per second of 
   and a fixture clock decide whether an obsolete target consumes the pass's budget. Incident: on Archmagi,
   `state.new_reds` and `reds_on_main` were empty, but a fallback for repaired checks still spent the run on old
   commits; the 2026-12-10 13:28 PST reading ran one of 469 selected checks after printing zero seconds left.
-- **tip_check_rescues_a_held_pointer_at_once.** When a new red holds the pointer, the same pass starts the fix run of
-  that red's fix ticket, with no wait for a lane pick: once per new red and pointer it lifts a stop on the ticket
-  (`list_dispatch.py clear`) and raises it to the head of the line (`rimflow raise`); on every reading it starts the
-  Workshop Pipeline's run-now on the ticket (`list_dispatch.py tick --apply --only <ticket>`) in its own transient
-  user unit launched through `control.launch_unit` (`family: list_dispatch`, `item: <ticket>`, `reuse_name: True`,
-  unit `rm-tip-rescue-<hash>`), and does not wait for it. So `pipe off` (`all`, `family:list_dispatch`, `item:<ticket>`)
-  and a live rescue unit refuse before `systemd-run` runs, and the run-now keeps every gate of the lane (a live run,
-  the slots, a hold, a `pipe off`) and goes to Claude (list_dispatch's run-now rule); a raised ticket that the run-now
-  cannot place goes first at the lane's next full tick, where every provider can take it. Each
-  reading also writes one line to the Conductor log (`TIP CHECK RESCUE:`), with the pointer's sha and age, the red, its
-  ticket, what the start did, and the danger the line guards: the dispatcher and the runner clones run the pointer's
-  code, so every repair that needs a later commit waits until the pointer passes it. A second reading with the pointer
-  still held writes the line again with the new age. A selftest, or a clone that does not hold the door, starts
-  nothing and writes nothing. Incident: on 2026-12-09 RIMMANDRAKE_FIX_TIP_CHECK_RED_29EC5267 (selftest_control_settings)
-  was reopened at 5:15 PM PST and no fix run started on it before the check read green at 7:01 PM.
+- **tip_check_rescues_a_held_pointer_at_once.** When a new red holds the pointer, the same pass starts one detached run
+  on that red's fix ticket (`detached_helper.py launch`), once per new red and pointer. A later reading on the same pointer
+  starts nothing: a run that left the red standing is the Conductor's to read. The brief gives the command that was red:
+  a check whose row in `publish_tree_checks.json` has arguments is named with them. The start writes one line to the
+  Conductor log (`TIP CHECK RESCUE:`), with the pointer's sha and age, the red, its ticket, what the start did, and the
+  danger that the line guards: the runner clones run the pointer's code, so every repair that needs a later commit waits
+  until the pointer passes it. A selftest, or a clone that does not hold the door, starts nothing and writes nothing.
+  Incidents: on 2026-12-09 RIMMANDRAKE_FIX_TIP_CHECK_RED_29EC5267 (selftest_control_settings) was reopened at 5:15 PM PST
+  and no fix run started on it before the check read green at 7:01 PM. On 2026-12-28 the brief for `one_home.py` gave a
+  command with no `check`, which reads red on a green main (RIMMANDRAKE_FIX_TIP_CHECK_RED_6D4EA4B5).
 - **runner_clone_runs_verified_code.** A runner clone (one marked by `verified_pointer.py mark <clone>`, the clone that
   the timers and the launchers run from) holds the newest data and the pointer's code. After each sync, every `.py` and
   `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs from the pointer takes the pointer's
