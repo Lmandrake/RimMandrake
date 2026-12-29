@@ -55,6 +55,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md"
    ]
+  },
+  {
+   "at": "2026-12-29T00:57:55Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md"
+   ]
   }
  ],
  "statements": [
@@ -439,7 +445,7 @@
     "QWORDS:59-60": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
      "text": [
-      "- 2026-10-03, typed on a card (X/`design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` §7): \"Either",
+      "- 2026-10-03, typed on a card (`old-designs:design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` §7): \"Either",
       "  it must be somehow bartered from the Hive (unlikely) or stolen from the Hive by the Jawa (likely).\""
      ]
     },
@@ -473,7 +479,7 @@
      ]
     },
     "QQ:11": {
-     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE LAST BATTLE | where the line stands, at the clan's home, or the player picks | he picked \"Where the line stands\" | `DIGEST_Line.md` stage 4a; bar 8. The player's pick between the two was not chosen and is not built |"
      ]
@@ -497,7 +503,7 @@
     "QWORDS:44-48": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
      "text": [
-      "- X/`design/Jawa/kyber_trade_plot_spec.md` §The law is headed \"owner, verbatim in intent\". Its marked phrases:",
+      "- `old-designs:design/Jawa/kyber_trade_plot_spec.md` §The law is headed \"owner, verbatim in intent\". Its marked phrases:",
       "  selling kyber is \"extremely illegal to the Empire\"; some is \"donated to the cause\"; \"Still no way to help it here:",
       "  they lost, that's it.\"",
       "- 2026-09-03 20:32Z (ledger, `RESEARCH_TREE_NORMALIZATION_1`): \"And the future Jedi will be among the moisture",
@@ -516,7 +522,7 @@
      ]
     },
     "QQ:12": {
-     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE FARMERS' QUESTION | believed until found out, tone only, or as now | he picked \"Believed, until found out\" | `DIGEST_Kyber.md` stage 5a; bar 10 |"
      ]
@@ -628,7 +634,7 @@
      ]
     },
     "QQ:13": {
-     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE LONG HUNGER | the clan calls it, it hunts by sound, or first one and then the other | he picked \"Call it, then it hunts\" | `DIGEST_Worm.md` stages 2a and 2b, both built now; bars 5 and 6 |"
      ]
@@ -642,7 +648,7 @@
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/DIGEST_Worm.md",
      "text": [
       "- It is a thing of the world, not an animal: it has no race, cannot be tamed, bred, sold or killed, and is never in",
-      "  a table of wild animals (X/`design/Jawa/worldbuilding/setting_physics.md` Part 5, the VAST template)."
+      "  a table of wild animals (`old-designs:design/Jawa/worldbuilding/setting_physics.md` Part 5, the VAST template)."
      ]
     },
     "WORM:28-45": {
@@ -708,7 +714,7 @@
      ]
     },
     "QQ:12": {
-     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
+     "file": "old-designs:/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md",
      "text": [
       "| THE FARMERS' QUESTION | believed until found out, tone only, or as now | he picked \"Believed, until found out\" | `DIGEST_Kyber.md` stage 5a; bar 10 |"
      ]
@@ -837,7 +843,7 @@
     "QWORDS:30-32": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
      "text": [
-      "- 2026-09-12, plot sitting (X/`design/Jawa/cathedral_concealment_arc_spec.md` §3): \"The Helix use their",
+      "- 2026-09-12, plot sitting (`old-designs:design/Jawa/cathedral_concealment_arc_spec.md` §3): \"The Helix use their",
       "  pseudo-genetic makeup to appear as non-hostiles to the Mechanoids (but this can be overrided by the Cathedral if it",
       "  chooses to reveal itself). The Cathedral can also grant this to the player jawas if it chooses.\""
      ]
@@ -1702,11 +1708,11 @@
      "text": [
       "# The Gate, the long design: a way out that nobody understands",
       "",
-      "> **VOID, his words of 2026-12-24, 8:06 PM PST (`../AncientDangers/ANSWERS.md`):** the ship as an initiator that made this world habitable, came in by the gate, or was silenced by an order. Read `../ShipRestoration/START.md` for what the ship is.",
+      "> What the ship is stands in `../ShipRestoration/START.md` and in RimMandrake `design/truestore/the_ship.md`. How it lost its mast is open, his to design.",
       "",
       "A design, not a build. Written 2026-12-24 on your card answer of 4:39 PM PST (`WORDS.md`, whole). Nothing here is",
       "built, and no mod or game was changed. The pictures are in `mockups/`; the page to look at first is `look.html`.",
-      "`WORDS.md` and `ANSWERS.md` beat this page. `VISION.md` is the short form. One question is open (`QUESTIONS_DEEP.md`). The page was"
+      "`WORDS.md` and `ANSWERS.md` beat this page. `VISION.md` is the short form. No question is open. The page was"
      ]
     }
    }

@@ -74,6 +74,20 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("The clan has six founders.", out)
 
+    def test_a_path_that_now_reads_old_designs_is_no_change(self):
+        # 2026-12-28: a landing put "old-designs:" before the paths of retired pages in a file of his words; 12 statements went red
+        lore = LORE[:1] + ["Six founders (`design/a.md`)."] + LORE[2:]
+        self.write_lore(lore)
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        self.write_lore([line.replace("`design/a.md`", "`old-designs:design/a.md`") for line in lore])
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 0, out)
+        self.write_lore([line.replace("`design/a.md`", "X/`design/a.md`") for line in lore])
+        self.assertEqual(self.run_tool("check")[0], 0)
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)     # and no text "moved"
+        self.write_lore([line.replace("Six", "Five").replace("`design/a.md`", "`old-designs:design/a.md`") for line in lore])
+        self.assertEqual(self.run_tool("check")[0], 1)
+
     def test_a_file_cut_short_is_red(self):
         self.write_lore(LORE[:1])
         code, out = self.run_tool("check")

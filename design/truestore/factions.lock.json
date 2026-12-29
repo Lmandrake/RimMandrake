@@ -49,6 +49,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/Inhabited/ANSWERS.md"
    ]
+  },
+  {
+   "at": "2026-12-29T00:57:55Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Peoples/CREW.md"
+   ]
   }
  ],
  "statements": [
@@ -117,7 +123,7 @@
      "text": [
       "- 2026-09-02, on water: \"how each race celebrates, protects, shared, or isolates its water is the most defining characteristic of",
       "  the faction architecture and settlement design. It should be exceptionally rare to have an undefended potable water source in the",
-      "  wilderness.\" (`design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`, as are the next four)"
+      "  wilderness.\" (`old-designs:design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`, as are the next four)"
      ]
     }
    }
@@ -820,7 +826,7 @@
       "- 2026-09-02, on paperwork in place of a fight: \"Wait, this is GREAT! The Jawa don't enter the settlements with their massive ship,",
       "  they walk in from afar... so yes! There can be Imperial guards standing by monitoring the situation, and all of the verbs you just",
       "  offered should be possible interactions. The locals might even cheer your resistance if you do, or just laugh. No such thing as binary",
-      "  \"angry/content\" town moods, make it interesting!\" (`design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`)"
+      "  \"angry/content\" town moods, make it interesting!\" (`old-designs:design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`)"
      ]
     }
    }
@@ -1074,7 +1080,7 @@
      "text": [
       "- 2026-08-23: \"'The Kiln' was an old Hutt settlement, the most powerful on the planet, but they messed with the wrong crime",
       "  syndicate and ended up with a massive Thermal Detonator released in a cargo shipment, taking out the entire area to",
-      "  this day.\" (`design/Jawa/worldbuilding/faction_roster_v2.md`)"
+      "  this day.\" (`old-designs:design/Jawa/worldbuilding/faction_roster_v2.md`)"
      ]
     }
    }
@@ -1372,7 +1378,7 @@
      "text": [
       "- 2026-12-18: \"They absolutely are Tusken-style raiders, hostile and dangerous to any on the roads or in the desert sands.",
       "  However, in the Pyrelands, their nature changes into one that's a bit more calm and peaceful due to the sacred nature of",
-      "  where they are. [...] It's part of their religion.\" (`design/Jawa/worldbuilding/biomes/the_pyrelands.md` section 8)",
+      "  where they are. [...] It's part of their religion.\" (`old-designs:design/Jawa/worldbuilding/biomes/the_pyrelands.md` section 8)",
       "- 2026-11-13: \"learning to watch rather than confront. Offer trade and leave them their share, and you'll be ok.\" (ledger)"
      ]
     }
@@ -1399,7 +1405,7 @@
      "text": [
       "- 2026-09-02: \"Superb! When their raids show up, have them line up and start a Wall of Fire right at the players, even if they're not",
       "  hostile. It's just what they do. If the players try to put out the fire they become hostile. If they share in the harvest but don't",
-      "  put out fire, they are tolerated. Alien culture and values for the win.\" (`design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`)"
+      "  put out fire, they are tolerated. Alien culture and values for the win.\" (`old-designs:design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`)"
      ]
     }
    }
@@ -1590,7 +1596,7 @@
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
      "text": [
       "- 2026-08-19, on why they start neutral: \"They were hostile due to Jawa tendency to enslave and sell droids, but then they",
-      "  stole the ship and angered the Hutts\" (`design/concepts/RustCathedral/rewrite_choices.md`)"
+      "  stole the ship and angered the Hutts\" (`old-designs:design/concepts/RustCathedral/rewrite_choices.md`)"
      ]
     }
    }
@@ -1810,7 +1816,7 @@
     "FWORDS:180": {
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
      "text": [
-      "- 2026-09-04: \"Geonosians just don't understand politics at all.\" (`design/Jawa/canon_reintegration_plan.md`)"
+      "- 2026-09-04: \"Geonosians just don't understand politics at all.\" (`old-designs:design/Jawa/canon_reintegration_plan.md`)"
      ]
     }
    }
@@ -1961,7 +1967,7 @@
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
      "text": [
       "- 2026-09-06, on droid minds: \"Helix might be able to, but they have no interest in Droids other than as disposable research",
-      "  assistants.\" (`design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md`, ruling 6)"
+      "  assistants.\" (`old-designs:design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md`, ruling 6)"
      ]
     },
     "FWORDS:67-68": {
@@ -2350,7 +2356,7 @@
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
      "text": [
       "- No date on the page: \"absolutely cut that the Junkers know the rust cathedral is alive or wants the crystals. That is late",
-      "  game lore only.\" (`design/Jawa/worldbuilding/mindstone_arc_legends.md`)"
+      "  game lore only.\" (`old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md`)"
      ]
     }
    }
@@ -2566,7 +2572,7 @@
       "  1. After three days the first party stands off, out of range, and demands the person. Giving them back ends it, and nothing",
       "     else does: no silver, no goods.",
       "  2. Refused, the Tribes raid for the person and not for the ship: to the cell or the bed, cut loose, and away.",
-      "  3. Beaten, they come again, some days later and by another way: at night, from the sun side, over the wall, or",
+      "  3. Beaten, they come again, some days later and by another way: while the crew sleeps, from the sun side, over the wall, or",
       "     under cover of a water raid. **Another way each time, never simply more of them.**",
       "  4. It ends when the person is free, dead or sold. Sold, the Tribes turn to the buyer. Dead in the clan's hands,",
       "     they come once more, for the body, because they burn their own dead."
@@ -2619,7 +2625,7 @@
       "1. THE TOWN: Zeddo's Toll.",
       "2. HOW THIEVES WALK IN: \"1+3\" (1 = you owe them; 3 = everyone's coin is good: pay the toll, hand in weapons, no questions).",
       "   LIMIT, his: \"You need to read the story lore so far extensively before taking on the player debt from the ship... there's a whole arc already there.\"",
-      "   So no new debt story is invented here. Read whole, before a line on debt is written: design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md, design/Jawa/story_sitting_cards_2026-10-10.md (with his rulings at its end), design/Jawa/reconciled_lore/01_campaign.md, 06_the_ship.md and 09_arcs_dungeons_quests.md, design/Jawa/worldbuilding/dungeons_arc_spec.md, and the ledger rulings on \"Hutt\". Then say in VISION.md which existing thread the town carries (the Hutt ledger: they want the ship back and they want paying) and where the town must stay silent.",
+      "   So no new debt story is invented here. Read whole, before a line on debt is written: old-designs:design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md, old-designs:design/Jawa/story_sitting_cards_2026-10-10.md (with his rulings at its end), old-designs:design/Jawa/reconciled_lore/01_campaign.md, 06_the_ship.md and 09_arcs_dungeons_quests.md, design/Jawa/worldbuilding/dungeons_arc_spec.md, and the ledger rulings on \"Hutt\". Then say in VISION.md which existing thread the town carries (the Hutt ledger: they want the ship back and they want paying) and where the town must stay silent.",
       "3. WHAT LIES BELOW: \"But as for the dungeon, yes make it a battle arena that can be snuck into and some great salvage/loot taken (yet more theft!) while the beasts sleep. Don't wake them!\"",
       "   This replaces the Book as the dungeon. (An older ruling says the arena is spoken of and not visited; this newer word wins for this arena.)",
       "4. WHEN YOU ARE CAUGHT: \"(2) unless you can pay a file to escape. See the mod Ownership, it's a GREAT concept!\"",
@@ -2690,7 +2696,7 @@
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
      "text": [
       "- 2026-09-04, **recorded**: an underwater base for you, guarded by trained deep-sea creatures",
-      "  (`design/Jawa/faction_semipermanent_bases_seed.md`)."
+      "  (`old-designs:design/Jawa/faction_semipermanent_bases_seed.md`)."
      ]
     }
    }

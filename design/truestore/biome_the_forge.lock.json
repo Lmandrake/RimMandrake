@@ -791,7 +791,7 @@
    }
   },
   {
-   "statement": "The part won from the tower is that magnetic spire. It has three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389] [FANSWERS:30]",
+   "statement": "The part won from the tower is that magnetic spire. It has four powers: Pulse, Reach, Twist, and pulling up buried metal. [OWNER:13389] [FANSWERS:30]",
    "sources": {
     "OWNER:13389": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",

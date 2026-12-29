@@ -201,6 +201,7 @@ def main(argv=None):
         if verb == "refresh" and len(args) == 1:
             if LM.missing():
                 LM.setup()
+                os.execv(LM.python(), [LM.python(), os.path.join(HERE, "lore.py"), *sys.argv[1:]])     # this Python has no models
             told = LI.refresh(rm, "--full" in flags, tell=(lambda t: None) if "--quiet" in flags else lambda t: print("  " + t, flush=True))
             print("%s %s" % (LI._now(), told))
             return 0

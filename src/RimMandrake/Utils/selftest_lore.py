@@ -136,6 +136,8 @@ class World(unittest.TestCase):
             subprocess.run(["git", "init", "-q", repo], check=True)
         for step in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", subject]):
             subprocess.run(["git", "-C", repo, *step], check=True)
+        if os.path.basename(repo) == "solo":
+            subprocess.run(["git", "-C", repo, "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
 
     def ask(self, *args):
         out = io.StringIO()
@@ -275,9 +277,40 @@ def t_another_repo_never_makes_the_file(self):
     for full in (False, True):
         with self.assertRaises(LM.CouldNotLook):
             LI.refresh(stranger, full=full)
+    # 4:45 PM of the same day: a small repo whose origin had the name of the real one emptied the file by a full reading
+    twin = os.path.join(os.path.dirname(self.rm), "twin", os.path.basename(os.path.dirname(self.rm)), "rm")
+    self.write(twin, "design/x.md", "# X\n\nNothing of the game.\n")
+    self.commit(twin, "one")
+    self.assertEqual(LI.origin(twin), LI.origin(self.rm))
+    os.environ["RM_LORE_REF"] = ""
+    for repo in (twin, self.rm):
+        subprocess.run(["git", "-C", repo, "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
+    LI.refresh(self.rm)
+    for full in (False, True):
+        self.assertIn("behind the lore file", LI.refresh(twin, full=full))
     out = self.ask("tell me of Glowglass Kiln")[1]
     self.assertIn("a Hutt town", out)
     self.assertNotIn("BROKE", out)
+
+
+def t_a_new_form_makes_a_new_file(self):
+    """An old clone that still runs an older reader keeps its own file, so the two never undo each other; the vectors are taken along."""
+    old = LI.path()
+    had = LI.open_file().execute("SELECT COUNT(*) FROM vec").fetchone()[0]
+    self.addCleanup(setattr, LI, "FORM", LI.FORM)
+    LI.FORM = LI.FORM + "-next"
+    self.assertNotEqual(LI.path(), old)
+    LI.open_file(write=True).close()
+    self.assertTrue(had)
+    self.assertEqual(LI.open_file().execute("SELECT COUNT(*) FROM vec").fetchone()[0], had)
+    self.assertTrue(os.path.exists(old))
+
+
+def t_a_clone_with_no_origin_main_could_not_look(self):
+    """HEAD of such a clone can be a commit that never lands, and no other clone could then bring the file up to date."""
+    os.environ["RM_LORE_REF"] = ""
+    with self.assertRaises(LM.CouldNotLook):
+        LI.tip(self.rm)
 
 
 def t_a_brief_names_the_command(self):
@@ -356,6 +389,8 @@ def main():
                  t_a_question_never_waits_for_a_refresh,
                  t_a_landing_starts_the_refresh,
                  t_another_repo_never_makes_the_file,
+                 t_a_new_form_makes_a_new_file,
+                 t_a_clone_with_no_origin_main_could_not_look,
                  t_a_brief_names_the_command,
                  t_a_broken_refresh_leaves_the_old_file,
                  t_a_names_row_that_rests_on_nothing_is_told,

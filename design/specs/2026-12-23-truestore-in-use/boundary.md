@@ -60,7 +60,8 @@ In `~/hansolo`: `harness/truestore_note.py`, called by `harness/solo_loop.sh` an
 - **a-key-may-name-a-retired-file.** A key `old-designs:<path>` is read at the git tag `old-designs` of the repo that held
   the file, so a design page can leave the live tree and the Truestore page that rests on it stays green. A file that is
   not at the tag is red. `truestore_page.py retire <file>...` changes the keys and the locks, and refuses when a cited text is
-  not at the tag. `./old-designs` reads the tag.
+  not at the tag. `./old-designs` reads the tag. A cited line in which the path of such a file now reads `old-designs:<path>`
+  is no changed line.
 - **a-landing-that-changes-a-cited-line-warns.** `./publish` prints the red page after a landing that changed a file the
   page cites, prints nothing for another landing, and never changes its exit code.
 - **a-ruled-line-whose-source-holds-no-words-of-his-is-red.** On a page that carries the sentence "Each RULED line on this

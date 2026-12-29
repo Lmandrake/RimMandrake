@@ -19,7 +19,8 @@ rest on it: the key then names it as `old-designs:<path>`, and the file is read 
 
 Promises, each with its test in selftest_truestore_page.py:
   * a cited line that was edited or removed is red, and the report names the statement of the page that rests on it;
-  * a cited line that only moved, with its text whole, stays green (the report gives the new line number);
+  * a cited line that only moved, with its text whole, stays green (the report gives the new line number), and so does one
+    in which the path of a retired page now reads `old-designs:<path>`;
   * a pin of an unchanged statement whose cited text moved is refused, and the refusal gives the pointer to write;
   * a statement that was added or reworded since the pin is red, and so is a statement that cites nothing;
   * a missing page, lock or source file is never green: a missing source is red, a missing page or lock is exit 2;
@@ -180,8 +181,15 @@ def holds_his_words(path, text):
     return False
 
 
+def plain(lines):
+    """-> the lines without the mark before the path of a page that left the live tree (`old-designs:`; in HanSolo also the
+    X/ that says RimMandrake): that a page left changes no statement."""
+    return [line.replace(OLD, "").replace("X/`design/", "`design/") for line in lines]
+
+
 def moved_to(source, text):
     """-> the line number where `text` now stands whole, or None."""
+    source, text = plain(source), plain(text)
     return next((i + 1 for i in range(len(source) - len(text) + 1) if source[i:i + len(text)] == text), None)
 
 
@@ -271,7 +279,7 @@ def pin(page, root=REPO):
             src_file = keys.get(pointer[0])
             was_src = prev.get(name(pointer)) or {}
             was = was_src.get("text")
-            if was and live(was_src.get("file") or "") == live(src_file or "") and was != now and (src_file, tuple(was)) not in new_texts:
+            if was and live(was_src.get("file") or "") == live(src_file or "") and plain(was) != plain(now or []) and (src_file, tuple(was)) not in new_texts:
                 source = cache.get(src_file)
                 at = moved_to(source, was) if source else None
                 if at:
@@ -370,7 +378,7 @@ def findings(page, root=REPO, read=None):
             except LookupError as error:
                 source, now = cache.get(keys.get(pointer[0])) or [], None
                 cause = str(error)
-            if now is not None and now == was.get("text"):
+            if now is not None and plain(now) == plain(was.get("text") or []):
                 continue
             at = moved_to(source, was["text"]) if was.get("text") else None
             if at:

@@ -18,6 +18,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md"
    ]
+  },
+  {
+   "at": "2026-12-29T00:57:55Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md"
+   ]
   }
  ],
  "statements": [
@@ -234,7 +240,7 @@
       "  the Genosians don't currently have the resources or capacity to use that tech at their current limited faction",
       "  level (themselves left behind workers from a factory installation, not a full society), so it's latent in their",
       "  databases. This should be the basis of an entire quest chain that could earn huge free droid faction reputation.\"",
-      "- 2026-10-03, typed on a card (X/`design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` §7): \"Either",
+      "- 2026-10-03, typed on a card (`old-designs:design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` §7): \"Either",
       "  it must be somehow bartered from the Hive (unlikely) or stolen from the Hive by the Jawa (likely).\""
      ]
     },
@@ -789,11 +795,11 @@
      "text": [
       "# The Gate, the long design: a way out that nobody understands",
       "",
-      "> **VOID, his words of 2026-12-24, 8:06 PM PST (`../AncientDangers/ANSWERS.md`):** the ship as an initiator that made this world habitable, came in by the gate, or was silenced by an order. Read `../ShipRestoration/START.md` for what the ship is.",
+      "> What the ship is stands in `../ShipRestoration/START.md` and in RimMandrake `design/truestore/the_ship.md`. How it lost its mast is open, his to design.",
       "",
       "A design, not a build. Written 2026-12-24 on your card answer of 4:39 PM PST (`WORDS.md`, whole). Nothing here is",
       "built, and no mod or game was changed. The pictures are in `mockups/`; the page to look at first is `look.html`.",
-      "`WORDS.md` and `ANSWERS.md` beat this page. `VISION.md` is the short form. One question is open (`QUESTIONS_DEEP.md`). The page was"
+      "`WORDS.md` and `ANSWERS.md` beat this page. `VISION.md` is the short form. No question is open. The page was"
      ]
     }
    }

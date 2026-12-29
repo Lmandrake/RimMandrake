@@ -10,6 +10,7 @@ import collections
 import datetime as dt
 import fcntl
 import fnmatch
+import glob
 import hashlib
 import json
 import os
@@ -17,6 +18,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -26,7 +28,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "rimflow")):
 import lore_meaning as LM  # noqa: E402
 from lore_meaning import CouldNotLook  # noqa: E402
 
-FORM = "4"          # raise it when a source must be read again by a changed reader: the next refresh reads every source, and embeds only new texts
+FORM = "5"          # raise it when a changed reader must read every source again: the lore then goes to a new file, and keeps its vectors
 PAGES = "design/truestore"
 WORDS = PAGES + "/his_words"
 NAMES = PAGES + "/names"
@@ -56,7 +58,24 @@ CREATE TABLE IF NOT EXISTS pack (part TEXT PRIMARY KEY, ids BLOB, v BLOB);
 
 
 def path():
-    return os.path.join(LM.home(), "lore.sqlite")
+    """A form has its own file: an old clone that still runs an older reader never undoes the work of a newer one."""
+    return os.path.join(LM.home(), "lore.%s.sqlite" % FORM)
+
+
+def _take_along(db):
+    """The first opening of a file of a new form: take the vectors of the newest older file, and delete the files that nobody wrote for a week."""
+    others = sorted((p for p in glob.glob(os.path.join(LM.home(), "lore*.sqlite")) if p != path()), key=os.path.getmtime)
+    if others:
+        db.execute("ATTACH ? AS older", (others[-1],))
+        if db.execute("SELECT 1 FROM older.sqlite_master WHERE name = 'vec'").fetchone():
+            db.execute("INSERT OR IGNORE INTO vec SELECT * FROM older.vec")
+        db.commit()
+        db.execute("DETACH older")
+    for p in others[:-1]:
+        if time.time() - os.path.getmtime(p) > 7 * 86400:
+            for end in ("", "-wal", "-shm"):
+                if os.path.exists(p + end):
+                    os.remove(p + end)
 
 
 def open_file(write=False):
@@ -65,7 +84,10 @@ def open_file(write=False):
         os.makedirs(LM.home(), exist_ok=True)
         db = sqlite3.connect(path(), timeout=300)     # budget: danger=two writers give each other up at once; evidence=the full read of 2026-12-28 holds the file so long; longest=23s
         db.execute("PRAGMA journal_mode = WAL")         # a question reads the file while a refresh writes it
+        new = not db.execute("SELECT 1 FROM sqlite_master WHERE name = 'vec'").fetchone()
         db.executescript(TABLES)
+        if new:
+            _take_along(db)
         return db
     if not os.path.exists(path()):
         raise CouldNotLook("the lore file of this machine is not made yet: %s" % path())
@@ -93,12 +115,13 @@ def hansolo():
 
 
 def tip(repo):
-    """-> the commit that is read: origin/main, or what RM_LORE_REF names (a test, or a page that is not landed yet)."""
-    for ref in (os.environ.get("RM_LORE_REF") or "refs/remotes/origin/main", "HEAD"):
-        r = subprocess.run(["git", "-C", repo, "rev-parse", "-q", "--verify", ref + "^{commit}"], capture_output=True, text=True, timeout=GIT_S)
-        if r.returncode == 0:
-            return r.stdout.strip()
-    raise CouldNotLook("%s has no commit" % repo)
+    """-> the commit that is read: origin/main, or what RM_LORE_REF names (a test, or a page that is not landed yet). Never
+    HEAD by itself: it can be a commit that never lands, and no other clone could then bring the file up to date."""
+    ref = os.environ.get("RM_LORE_REF") or "refs/remotes/origin/main"
+    r = subprocess.run(["git", "-C", repo, "rev-parse", "-q", "--verify", ref + "^{commit}"], capture_output=True, text=True, timeout=GIT_S)
+    if r.returncode:
+        raise CouldNotLook("%s has no %s" % (repo, ref))
+    return r.stdout.strip()
 
 
 def origin(repo):
@@ -430,7 +453,7 @@ def stale(db, rm=REPO):
     if a_stranger(m, rm):
         return False
     now = tip(rm)
-    return m.get("form") != FORM or (m.get("rm") != now and not older_than_the_file(rm, m, now)) or bool(
+    return (m.get("rm") != now and not older_than_the_file(rm, m, now)) or bool(
         solo and m.get("hansolo") != tip(solo)) or m.get("vectors") != "all"
 
 
@@ -464,9 +487,8 @@ def _now():
 
 def _read(db, rm, full, tell):
     m, now, solo = meta(db), tip(rm), hansolo()
-    full = full or m.get("form") != FORM
     solo_tip = tip(solo) if solo else ""
-    if older_than_the_file(rm, m, now) and not full:
+    if older_than_the_file(rm, m, now):     # a full reading too: on 2026-12-28 one from a test's small repo emptied the file
         return "this clone is behind the lore file; "
     if not full and m.get("rm") == now and m.get("hansolo", "") == solo_tip and m.get("ref", "") == os.environ.get("RM_LORE_REF", ""):
         return ""
@@ -495,7 +517,7 @@ def _read(db, rm, full, tell):
             _put(db, _source(db, repo, name, "", "old"), "old", [(line, "OLD", day, who, head, part, names, more)
                                                                  for line, _, _, who, head, part, names, more in design_rows(text)])
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", ("old_" + repo, there))
-    for k, v in (("form", FORM), ("rm", now), ("origin", origin(rm)), ("ref", os.environ.get("RM_LORE_REF", "")), ("hansolo", solo_tip), ("at", _now()), ("vectors", "owed"),
+    for k, v in (("clone", os.path.abspath(rm)), ("rm", now), ("origin", origin(rm)), ("ref", os.environ.get("RM_LORE_REF", "")), ("hansolo", solo_tip), ("at", _now()), ("vectors", "owed"),
                  ("no_solo", "" if solo else "HanSolo's concept pages: this machine has no clone of HanSolo")):
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, v))
     db.commit()

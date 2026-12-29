@@ -27,7 +27,7 @@ the machine's own Python for them), `lore_asked.py` (the questions behind an OPE
 
 - What is true: the records of the facts, `design/truestore/facts/` (`design/specs/2026-12-28-lore-facts/boundary.md`).
 - The truth is written in git, and nowhere else. The SQLite file is made from git by a program, one for each machine, at
-  `~/rm/lore/lore.sqlite` (`RM_LORE_HOME`); nobody edits it.
+  `~/rm/lore/lore.<form>.sqlite` (`RM_LORE_HOME`); nobody edits it.
 - `design/truestore/names/names.jsonl`: one row for each named thing: its kind, its names, how a person may ask for it, what it
   is, its links, and the exact words that each rests on. Written by agents, checked by `./lore refresh`.
 - `design/truestore/names/planet.jsonl`, `game.jsonl`: written by `./lore take`, never by hand.
@@ -66,7 +66,11 @@ the machine's own Python for them), `lore_asked.py` (the questions behind an OPE
   which commit, and starts the refresh beside it. `--fresh` waits.
 - **a-landing-starts-the-refresh.** `./publish` starts it after a landing and does not wait. A clone that lies behind the file starts nothing.
 - **another-repo-never-makes-the-file.** The file notes the origin of the repo that it was made from, and a clone of another repo, as a
-  test makes one, never writes it. (On 2026-12-28 at 4:18 PM such a repo emptied it for eight minutes.)
+  test makes one, never writes it. A clone that does not hold the commit of the file never writes it either, not by a full reading.
+  (On 2026-12-28 at 4:18 PM such a repo emptied it for eight minutes, and at 4:45 PM one with the name of the real repo did.)
+- **a-new-form-makes-a-new-file.** When the reader changes, the lore goes to a new file and the vectors go along, so an old clone and a
+  new one never undo each other. A file of an older form that nobody wrote for a week is deleted.
+- **a-clone-with-no-origin-main-could-not-look.** The file is never made from a commit that did not land.
 - **a-brief-names-the-command.** The Truestore section of a brief sends the run to `./lore` for every other question of the world.
 - **a-broken-refresh-leaves-the-old-file.** A refresh that fails changes nothing, and the next answer says the cause.
 - **a-names-row-that-rests-on-nothing-is-told.** A row whose words no longer stand in their source is named by `./lore status`, and its links are
