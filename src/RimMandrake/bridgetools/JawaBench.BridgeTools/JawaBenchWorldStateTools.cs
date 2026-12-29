@@ -173,15 +173,14 @@ namespace JawaBench.BridgeTools
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var surface = Find.WorldGrid.Surface;
-                var nbs = new List<PlanetTile>();
-                Func<int, int, bool> adjacent = (a, b) =>
+                IEnumerable<int> Neighbors(int id)
                 {
-                    if (b < 0 || b >= Find.WorldGrid.TilesCount) return false;
-                    nbs.Clear(); Find.WorldGrid.GetTileNeighbors(new PlanetTile(a, surface), nbs);
-                    return nbs.Any(n => n.tileId == b);
-                };
+                    var nbs = new List<PlanetTile>();
+                    Find.WorldGrid.GetTileNeighbors(new PlanetTile(id, surface), nbs);
+                    return nbs.Select(n => n.tileId);
+                }
                 Func<int, WorldTileState> live = id => { string e; var t = SurfaceTileAt(id, out e); return t == null ? null : WorldStateOf(t, id); };
-                faults.AddRange(Core.LinkFaults(set, live, adjacent));
+                faults.AddRange(Core.LinkFaults(set, live, Neighbors));
 
                 var features = new Dictionary<int, WorldFeature>();
                 foreach (var f in Find.WorldFeatures.features) features[f.uniqueID] = f;

@@ -75,10 +75,10 @@ class Record(object):
     def undone(self):
         """The numbers of the edits that are taken back now (an undo of an undo puts the first edit back)."""
         out = set()
-        for e in self.edits:
+        for e in reversed(self.edits):
             u = e.get("undoes")
-            if u:
-                out.symmetric_difference_update({u})
+            if u and e["n"] not in out:
+                out.add(u)
         return out
 
     def last_live(self):

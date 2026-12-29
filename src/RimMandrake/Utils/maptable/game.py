@@ -146,8 +146,16 @@ class Game(object):
         return self.call("jawa/world_features_get", limit=100000)["features"]
 
     def tiles(self, ids):
-        r = self.call("jawa/world_state_get", tiles=",".join(map(str, ids)))
-        return {t.id: t for t in map(P.Tile.parse, r["lines"])}
+        ids = list(dict.fromkeys(ids))
+        out = {}
+        for start in range(0, len(ids), 2000):
+            batch = ids[start:start + 2000]
+            r = self.call("jawa/world_state_get", tiles=",".join(map(str, batch)))
+            states = {t.id: t for t in map(P.Tile.parse, r["lines"])}
+            if states.keys() != set(batch) or len(r["lines"]) != len(batch):
+                raise GameSays("tile readback did not match the requested tiles")
+            out.update(states)
+        return out
 
     def selected(self):
         """The surface tile the user has clicked, or None."""

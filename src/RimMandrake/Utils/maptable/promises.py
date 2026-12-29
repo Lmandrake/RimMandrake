@@ -115,8 +115,10 @@ def links_have_two_ends(p):
 def no_modern_road_in_the_cold(p):
     for t, s in p.tiles.items():
         for n, d in s.roads.items():
-            if n > t and not d.startswith("Ancient") and n in p.tiles and s.heat < COLD_ROAD and p.tiles[n].heat < COLD_ROAD:
-                yield t, "a %s to tile %d at %.0f C" % (d, n, s.heat)
+            if n > t and not d.startswith("Ancient") and n in p.tiles:
+                cold, other = (t, n) if s.heat <= p.tiles[n].heat else (n, t)
+                if p.tiles[cold].heat < COLD_ROAD:
+                    yield cold, "a %s to tile %d at %.0f C" % (d, other, p.tiles[cold].heat)
 
 
 @ruling("The player's start is called Zeddo's Salvage Yard.", "WORLD_NAME_FIXES_1; his card of 2026-09-12")

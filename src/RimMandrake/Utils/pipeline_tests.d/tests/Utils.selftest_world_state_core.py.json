@@ -3,6 +3,9 @@
   "seconds": 15,
   "inputs": [
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWorldStateCore.cs",
-    "src/RimMandrake/bridgetools/WorldStateSelfTest/Program.cs"
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWorldStateTools.cs",
+    "src/RimMandrake/bridgetools/WorldStateSelfTest/BridgeFixture.cs",
+    "src/RimMandrake/bridgetools/WorldStateSelfTest/Program.cs",
+    "src/RimMandrake/bridgetools/WorldStateSelfTest/WorldStateSelfTest.csproj"
   ]
 }

@@ -115,8 +115,8 @@ namespace JawaBench.BridgeTools
         /// <summary>Every link of the target set must have its other end: in the set with the same def, or, when the
         /// other tile is not in the set, already on that live tile. A link that the set drops must be dropped at its
         /// other end too. <paramref name="live"/> reads a tile that the set does not hold, or null off the grid;
-        /// <paramref name="adjacent"/> says whether two tiles share an edge. Returns one line per fault.</summary>
-        public static List<string> LinkFaults(IEnumerable<WorldTileState> set, Func<int, WorldTileState> live, Func<int, int, bool> adjacent)
+        /// <paramref name="neighbors"/> gives the surface tiles sharing an edge with a tile. Returns one line per fault.</summary>
+        public static List<string> LinkFaults(IEnumerable<WorldTileState> set, Func<int, WorldTileState> live, Func<int, IEnumerable<int>> neighbors)
         {
             var faults = new List<string>();
             var by = new Dictionary<int, WorldTileState>();
@@ -125,26 +125,41 @@ namespace JawaBench.BridgeTools
                 if (by.ContainsKey(s.Tile)) faults.Add("tile " + s.Tile + " is listed twice");
                 by[s.Tile] = s;
             }
+            var outside = new Dictionary<int, WorldTileState>();
             foreach (var s in by.Values)
+            {
+                if (live(s.Tile) == null) { faults.Add("tile " + s.Tile + " is not on the planet"); continue; }
+                var adjacent = new HashSet<int>(neighbors(s.Tile));
                 foreach (var road in new[] { false, true })
                 {
                     string kind = road ? "road" : "river";
                     var mine = road ? s.Roads : s.Rivers;
                     foreach (var l in mine)
                     {
-                        if (!adjacent(s.Tile, l.Key)) { faults.Add(kind + " " + s.Tile + "-" + l.Key + ": the tiles do not touch"); continue; }
+                        if (!adjacent.Contains(l.Key)) { faults.Add(kind + " " + s.Tile + "-" + l.Key + ": the tiles do not touch"); continue; }
                         WorldTileState other;
-                        if (!by.TryGetValue(l.Key, out other)) other = live(l.Key);
+                        if (!by.TryGetValue(l.Key, out other)) other = Outside(l.Key);
                         var back = other == null ? null : (road ? other.Roads : other.Rivers).Where(k => k.Key == s.Tile).Select(k => k.Value).FirstOrDefault();
                         if (back != l.Value)
                             faults.Add(kind + " " + s.Tile + "-" + l.Key + " " + l.Value + ": the other end has " + (back ?? "no link"));
                     }
-                    var was = live(s.Tile);
-                    if (was == null) { if (!road) faults.Add("tile " + s.Tile + " is not on the planet"); continue; }
-                    foreach (var l in road ? was.Roads : was.Rivers)
-                        if (!by.ContainsKey(l.Key) && mine.All(k => k.Key != l.Key))
-                            faults.Add(kind + " " + s.Tile + "-" + l.Key + ": dropped here, but tile " + l.Key + " is not in the list and keeps its end");
+                    foreach (var id in adjacent)
+                    {
+                        if (by.ContainsKey(id) || mine.Any(k => k.Key == id)) continue;
+                        var other = Outside(id);
+                        if (other != null && (road ? other.Roads : other.Rivers).Any(k => k.Key == s.Tile))
+                            faults.Add(kind + " " + s.Tile + "-" + id + ": the other tile still has a link to this tile");
+                    }
                 }
+            }
+
+            WorldTileState Outside(int id)
+            {
+                WorldTileState state;
+                if (!outside.TryGetValue(id, out state)) outside[id] = state = live(id);
+                return state;
+            }
+
             return faults;
         }
     }

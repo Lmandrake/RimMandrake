@@ -384,6 +384,27 @@ def keep_planet(g, p):
         os.replace(os.path.join(d, name + ".new"), os.path.join(d, name))
 
 
+def regions_to_undo(p, rec, undo, pairs):
+    out = []
+    for left, was in pairs:
+        i = (left or was)["uniqueID"]
+        live = R.region_row(p.regions[i]) if i in p.regions else None
+        fields = [k for k in R.REGION if (left or {}).get(k) != (was or {}).get(k)]
+        if left is None or was is None or live is None:
+            conflict = fields if live != left else []
+        else:
+            conflict = [k for k in fields if live[k] != left[k]]
+        if conflict:
+            later = [e["n"] for e in rec.edits[undo:] if any(
+                (a or b)["uniqueID"] == i and any((a or {}).get(k) != (b or {}).get(k) for k in conflict)
+                for b, a in e["regions"])]
+            raise E.Refused("edit %d cannot go back first: region %d changed again%s" % (
+                undo, i, " in edit %d; undo that one first" % later[-1] if later else ""))
+        restored = dict(live, **{k: was[k] for k in fields}) if live is not None and was is not None else was
+        out.append((live, restored))
+    return out
+
+
 def do_edit(g, words, said, undo=None, stop=None, quiet=False):
     """One edit from the words to the globe and the list. -> the list's new row."""
     rec = the_list()
@@ -395,6 +416,7 @@ def do_edit(g, words, said, undo=None, stop=None, quiet=False):
                         "the list; then do this edit again" % (len(odd), min(odd)))
     if undo:
         t, places, regions = rec.back(undo)
+        regions = regions_to_undo(p, rec, undo, regions)
         tiles, changed_again = R.put_back(p, t)
         if changed_again:
             k, field = changed_again[0]

@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Threading;
+using RimBridgeServer.Sdk;
 using C = JawaBench.BridgeTools.JawaBenchWorldStateCore;
 using S = JawaBench.BridgeTools.WorldTileState;
 
@@ -21,6 +23,25 @@ namespace JawaBench.BridgeTools
         {
             string e; var s = C.Parse(line, out e);
             U(name, s == null && e != null && e.Contains(says), "got " + (e ?? "a state"));
+        }
+
+        static void BridgeRefusesOneEndedWrite()
+        {
+            var ctx = new InlineContext();
+            string[] Read()
+            {
+                var answer = JawaBenchTerrainTools.WorldStateGet(ctx, CancellationToken.None, tiles: "0,1").GetAwaiter().GetResult();
+                return ((IEnumerable<string>)answer.GetType().GetProperty("lines").GetValue(answer)).ToArray();
+            }
+
+            var before = Read();
+            var proposed = C.Parse(before[0], out _);
+            proposed.Rivers.Add(L(1));
+            proposed.Temperature = 30;
+            var put = JawaBenchTerrainTools.WorldStatePut(ctx, CancellationToken.None, lines: C.Format(proposed)).GetAwaiter().GetResult();
+            bool success = (bool)put.GetType().GetProperty("success").GetValue(put);
+            U("links.bridge_refuses_one_ended_write", !success && Read().SequenceEqual(before),
+                "the tool must refuse and leave both tiles unchanged");
         }
 
         static int Main()
@@ -60,8 +81,8 @@ namespace JawaBench.BridgeTools
             // a line of tiles 1-2-3-4, each touching the next; live world has a creek 2-3
             var world = new Dictionary<int, S> { { 1, T(1) }, { 2, T(2, L(3)) }, { 3, T(3, L(2)) }, { 4, T(4) } };
             Func<int, S> live = i => world.ContainsKey(i) ? world[i] : null;
-            Func<int, int, bool> adj = (a, b) => Math.Abs(a - b) == 1;
-            Func<S[], List<string>> F = set => C.LinkFaults(set, live, adj);
+            Func<int, IEnumerable<int>> neighbors = a => world.Keys.Where(b => Math.Abs(a - b) == 1);
+            Func<S[], List<string>> F = set => C.LinkFaults(set, live, neighbors);
             U("links.both_ends_listed", F(new[] { T(1, L(2)), T(2, L(1), L(3)) }).Count == 0, string.Join(" / ", F(new[] { T(1, L(2)), T(2, L(1), L(3)) })));
             U("links.unchanged_neighbour_may_stay_out", F(new[] { T(2, L(3)) }).Count == 0);
             U("links.one_ended_new", F(new[] { T(1, L(2)) }).Count == 1);
@@ -74,6 +95,11 @@ namespace JawaBench.BridgeTools
             var ra = T(1); ra.Roads.Add(L(2, "DirtRoad"));
             U("links.road_one_ended", F(new[] { ra }).Count == 1);
 
+            world[2] = T(2, L(3));
+            world[3] = T(3);
+            U("links.incoming_only_from_untouched_tile", F(new[] { T(3) }).Count == 1);
+
+            BridgeRefusesOneEndedWrite();
             Console.WriteLine("U-count " + n);
             return 0;
         }

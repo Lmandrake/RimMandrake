@@ -5,6 +5,7 @@
     and the two-ended link check). Plain net8.0, zero RimWorld/Unity references:
     ..\JawaBench.BridgeTools\JawaBenchWorldStateCore.cs is the PRODUCTION file the companion compiles,
     pulled in directly - a `using Verse;` landing in it breaks this build, which is the guard rail.
+    The tool entry points also run against BridgeFixture.cs, a two-tile world and inline SDK context.
     Lives BESIDE the companion folder, never inside it.
     Run: python3 src/RimMandrake/Utils/selftest_world_state_core.py
   -->
@@ -24,6 +25,8 @@
 
   <ItemGroup>
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchWorldStateCore.cs" />
+    <Compile Include="..\JawaBench.BridgeTools\JawaBenchWorldStateTools.cs" />
+    <Compile Include="BridgeFixture.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 

@@ -155,6 +155,23 @@ def river_mend(p, tiles):
     return _changed(p, _marked(p, {t: p.tiles[t].copy() for t in bad}))
 
 
+def _check_river_steps(p, new):
+    todo, seen = list(new), set(new)
+    while todo:
+        a = todo.pop()
+        tile = new.get(a, p.tiles[a])
+        for b, kind in tile.rivers.items():
+            other = new.get(b, p.tiles[b])
+            if other.rivers.get(a) != kind:
+                raise Refused("the river link between tiles %d and %d needs both ends" % (a, b))
+            if abs(tile.dist - other.dist) != 1:
+                raise Refused("the river must fall by one step between tiles %d and %d (%d and %d)" %
+                              (a, b, tile.dist, other.dist))
+            if b not in seen:
+                seen.add(b)
+                todo.append(b)
+
+
 def river_add(p, tiles, name="Creek"):
     """A river from its SOURCE (first tile) to its MOUTH (last tile). The distance number falls all the way to the mouth, and a
     river that joins another takes its numbers from the tile where it joins."""
@@ -180,6 +197,7 @@ def river_add(p, tiles, name="Creek"):
                           "first, or lay the new one toward its source" % (a, b, new[a].dist, new[b].dist))
     if max(s.dist for s in new.values()) > MOST_DIST:
         raise Refused("the river would be longer than %d steps, and the save cannot hold that" % MOST_DIST)
+    _check_river_steps(p, new)
     return _changed(p, _marked(p, new))
 
 
@@ -206,6 +224,7 @@ def river_remove(p, tiles, whole=False):
     for s in new.values():
         if not s.rivers:
             s.dist = 0
+    _check_river_steps(p, new)
     return _changed(p, _marked(p, new))
 
 
@@ -234,6 +253,7 @@ def river_turn(p, tile, mouth=None):
         new[t].dist = dist[t]
     if max(dist.values()) > MOST_DIST:
         raise Refused("the river would be longer than %d steps, and the save cannot hold that" % MOST_DIST)
+    _check_river_steps(p, new)
     return _changed(p, new)
 
 

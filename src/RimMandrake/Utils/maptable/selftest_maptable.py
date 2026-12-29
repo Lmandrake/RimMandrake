@@ -8,6 +8,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -122,6 +123,7 @@ def side_river(p):
 
 AWAY = way(SHORE, 4)
 COLD = near_arc(CLEAN, 130)
+NIGHT_RAIN = near_arc(CLEAN, 95)
 #        ruling: a planet that breaks it, made from the clean one
 PLANTS = {
     "scald-rivers-flow-out": lambda p: raw_river(p, AWAY, (0, 1, 2, 3)),
@@ -140,7 +142,7 @@ PLANTS = {
     "no-wastes-in-the-dark": lambda p: touched(p, near_arc(p, 95), biome="RM_Wastes"),
     "radiation-is-of-the-wastes": lambda p: touched(p, SAND, mutators=[Q.RADIATION]),
     "greentide-is-by-a-river": lambda p: touched(p, SAND, biome="RM_Greentide"),
-    "no-rain-in-the-dark": lambda p: touched(p, near_arc(p, 95), rain=12.0, hills=4),
+    "no-rain-in-the-dark": lambda p: touched(p, NIGHT_RAIN, rain=12.0, hills=4),
     "rain-has-an-excuse": lambda p: touched(p, SAND, rain=12.0),
     "heat-follows-the-sun": lambda p: touched(p, SAND, heat=5.0),
     "only-our-biomes": lambda p: touched(p, SAND, biome="ExtremeDesert"),
@@ -179,10 +181,21 @@ class Rulings(unittest.TestCase):
                 self.assertIn(name, got)
                 self.assertGreaterEqual(got[name][0][0], 0, got)
 
+    def test_night_rain_names_the_tile_that_got_rain(self):
+        ruling = "no-rain-in-the-dark"
+        got = Q.check(PLANTS[ruling](CLEAN), [ruling])
+        self.assertEqual([t for t, _ in got.get(ruling, [])], [NIGHT_RAIN])
+
     def test_wastes_with_no_radiation_at_all_is_one_fault(self):
         got = Q.check(touched(CLEAN, SAND, biome="RM_Wastes"))
         self.assertEqual([t for t, _ in got.pop("radiation-is-of-the-wastes")], [SAND])
         self.assertEqual(got, {})
+
+    def test_modern_road_crossing_the_cold_line_names_the_cold_tile(self):
+        a, b = sorted((COLD, CLEAN.near(COLD)[0]))
+        p = touched(touched(CLEAN, a, heat=-9), b, heat=-11)
+        p = p.with_tiles(E.road_add(p, [a, b]))
+        self.assertEqual([t for t, _ in Q.check(p, ["no-modern-road-in-the-cold"]).get("no-modern-road-in-the-cold", [])], [b])
 
     def test_right_things_stay_green(self):
         for name, make in RIGHT.items():
@@ -293,14 +306,15 @@ class Edits(unittest.TestCase):
         self.assertIn("river-has-a-direction", Q.check(p))
         self.assertEqual(Q.check(p.with_tiles(E.river_turn(p, w[0], w[3]))), {})
 
-    def test_turn_of_a_river_that_splits_and_joins_leaves_no_flat_step(self):
+    def test_turn_of_a_triangle_is_refused(self):
         a = SAND
         b, c = CLEAN.near(a)[0], next(n for n in CLEAN.near(CLEAN.near(a)[0]) if n in CLEAN.near(a))
         new = {t: CLEAN.tiles[t].copy() for t in (a, b, c)}               # three tiles that all touch: a loop
         for x, y in ((a, b), (b, c), (c, a)):
             new[x].rivers[y] = new[y].rivers[x] = "Creek"
         p = CLEAN.with_tiles(new)
-        self.assertNotIn("river-has-a-direction", Q.check(p.with_tiles(E.river_turn(p, a, b))))
+        with self.assertRaises(E.Refused):
+            E.river_turn(p, a, b)
 
     def test_side_river_joins_and_a_long_branch_lifts_the_river(self):
         w = way(SAND, 6)
@@ -485,6 +499,27 @@ class Sitting(unittest.TestCase):
             cli.do_edit(self.g, [], "", undo=1)
         self.assertEqual(self.state(), before)
 
+    def test_undo_refuses_a_later_region_rename_and_keeps_a_later_resize(self):
+        self.do("region", "name", "here", "Blue")
+        self.do("region", "name", "here", "Green")
+        before = self.g.regions()[0].copy()
+        with self.assertRaisesRegex(E.Refused, "edit 2"):
+            cli.do_edit(self.g, [], "", undo=1)
+        self.assertEqual(self.g.regions()[0], before)
+        self.assertEqual(cli.main(["undo", "2"]), 0)
+        self.do("region", "size", "here", "12")
+        self.assertEqual(cli.main(["undo", "1"]), 0)
+        self.assertEqual((self.g.regions()[0]["name"], self.g.regions()[0]["maxDrawSizeInTiles"]), ("Sand", 12))
+
+    def test_undo_of_an_undo_restores_the_original_edit(self):
+        self.do("hills", "here", "4")
+        self.assertEqual(cli.main(["undo", "1"]), 0)
+        self.assertEqual(cli.main(["undo", "2"]), 0)
+        self.assertEqual(self.g.p.tiles[SAND].hills, 4)
+        self.assertEqual(R.Record(self.path).last_live(), 1)
+        self.assertEqual(cli.main(["undo"]), 0)
+        self.assertEqual(self.g.p.tiles[SAND].hills, 1)
+
     def test_undo_keeps_a_later_edit_of_another_field(self):
         first = self.g.p.tiles[SAND].copy()
         self.do("biome", "here", "Umbra")
@@ -569,6 +604,19 @@ class Tour(unittest.TestCase):
     def test_the_page_says_the_tour_of_today(self):
         with open(os.path.join(os.path.dirname(cli.TOUR), "TOUR.md"), encoding="utf-8") as fh:
             self.assertEqual(fh.read(), cli.tour_page(cli.stops()), "run: ./maptable tour --page")
+
+
+class BridgeReads(unittest.TestCase):
+    def test_large_tile_read_respects_inline_limit(self):
+        g = cli.G.Game(folder="unused")
+        def call(tool, *, tiles):
+            self.assertEqual(tool, "jawa/world_state_get")
+            ids = list(map(int, tiles.split(",")))
+            if len(ids) > 2000:
+                raise cli.G.GameSays("More than 2000 tiles: give path")
+            return {"lines": [CLEAN.tiles[t].line() for t in ids]}
+        with patch.object(g, "call", side_effect=call):
+            self.assertEqual(list(g.tiles(range(2001))), list(range(2001)))
 
 
 class TheSave(unittest.TestCase):
@@ -660,7 +708,7 @@ def t_the_base_save_is_never_written():
 
 def t_a_broken_ruling_is_named_with_its_tile():
     holds(Rulings, "test_each_planted_fault_turns_its_ruling_red", "test_clean_planet_breaks_nothing", "test_right_things_stay_green",
-          "test_wastes_with_no_radiation_at_all_is_one_fault")
+          "test_wastes_with_no_radiation_at_all_is_one_fault", "test_night_rain_names_the_tile_that_got_rain")
 
 
 def t_a_ruling_without_a_planted_fault_is_refused():
@@ -673,7 +721,7 @@ def t_a_check_that_throws_is_not_a_pass():
 
 def t_a_river_edit_leaves_a_river_that_flows():
     holds(Edits, "test_river_falls_from_source_to_mouth", "test_river_turns_round_and_back", "test_turn_gives_a_direction_to_a_flat_river",
-          "test_turn_of_a_river_that_splits_and_joins_leaves_no_flat_step", "test_side_river_joins_and_a_long_branch_lifts_the_river",
+          "test_turn_of_a_triangle_is_refused", "test_side_river_joins_and_a_long_branch_lifts_the_river",
           "test_river_against_the_flow_is_refused", "test_river_remove_part_and_whole", "test_one_tile_loses_every_link_at_both_ends")
 
 
@@ -710,7 +758,7 @@ def main():
             bad += 1
             print("FAIL %s: %s" % (t.__name__, e))
     rest = 0
-    for case in (Rulings, Words, Edits, Sitting, Tour, TheSave):
+    for case in (Rulings, Words, Edits, Sitting, Tour, BridgeReads, TheSave):
         for n in unittest.TestLoader().getTestCaseNames(case):
             if (case, n) not in RAN:
                 rest += 1

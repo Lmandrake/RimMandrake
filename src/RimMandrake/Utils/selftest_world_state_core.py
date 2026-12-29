@@ -2,7 +2,8 @@
 """Selftest: the PRODUCTION tile-state core (JawaBenchWorldStateCore.cs) built and unit-tested offline.
 One planet tile as one text line (jawa/world_state_get, jawa/world_state_put): the round trip, each line it must refuse,
 and the check that every river and road link keeps two ends.
-Builds bridgetools/WorldStateSelfTest (net8.0, no RimWorld references) through winbuild staging.
+Builds bridgetools/WorldStateSelfTest through winbuild staging. The harness also calls the production bridge
+handler with a two-tile fixture and checks that a refused write leaves both tiles unchanged.
 Without dotnet.exe this FAILS as UNMEASURED (pass --no-cs to accept that). No game, no bridge.
 Run: python3 src/RimMandrake/Utils/selftest_world_state_core.py
 """
@@ -14,9 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 
-MIN_UNITS = 27
-
-
+MIN_UNITS = 29
 
 
 def run_units():
@@ -34,7 +33,12 @@ def run_units():
     if want != len(rows) or want < MIN_UNITS or p.returncode:
         raise RuntimeError("the harness did not run whole: printed %d units, declared %s, expected >= %d, exit %s: %s"
                            % (len(rows), want, MIN_UNITS, p.returncode, p.stderr[-400:]))
-    return {name: "" if says == "ok" else says for _, name, says in rows}
+    units = {}
+    for _, name, says in rows:
+        if name in units:
+            raise RuntimeError("the harness printed unit %s twice" % name)
+        units[name] = "" if says == "ok" else says
+    return units
 
 
 def group(units, prefix, least):
@@ -52,7 +56,8 @@ def t_a_bad_line_is_refused_with_its_cause(units):
 
 
 def t_a_link_keeps_both_ends(units):
-    group(units, "links.", 10)
+    group(units, "links.", 12)
+    assert "links.bridge_refuses_one_ended_write" in units, "the bridge rejection test did not run"
 
 
 def main(argv):
