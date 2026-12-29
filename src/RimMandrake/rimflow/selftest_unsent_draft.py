@@ -5,10 +5,16 @@ backstop ended the Conductor window 30 minutes into a message he was typing). Pa
 design/specs/2026-12-29-unsent-draft/boundary.md; each check names its promise. Simulated windows through the real
 decide() and execute(); no process is signalled and no real window is read.
 """
+import base64
+import contextlib
+import io
 import json
 import os
+import shutil
+import subprocess
 import sys
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -103,6 +109,8 @@ def t_keys_a_moment_ago_hold():
           "keys-a-moment-ago-hold: the box is empty and he typed 50 s ago (%s)" % rs.get("held_what"))
     check(SD.hold(box(typed=NOW - 5), NOW, sent_at=NOW - 4) is None,
           "keys-a-moment-ago-hold: the keys of the message that he sent are no draft, so a goodbye goes at once")
+    check(SD.hold(box(typed=NOW - 5), NOW, sent_at=NOW - 10),
+          "keys-a-moment-ago-hold: a measured key 5 s after the send holds an empty box")
     check(SD.hold(box(typed=None), NOW) is None, "keys-a-moment-ago-hold: no key time and an empty box: no hold")
 
 
@@ -167,7 +175,18 @@ def t_a_draft_left_for_a_day_is_saved_and_let_go():
         f.write(b"GIF")
     killed, records = [], []
     SR.execute(k, sch, st, True, NOW + 61, kill_fx(old, killed, records, pictures=lambda *a: ([pic], None)))
-    out = "\n".join(SD.lines(TMP, "FOUNDRY", now=NOW + 100))
+    wake = io.StringIO()
+    with patch.dict(os.environ, RM_DISPATCHER_STATE=TMP), patch.object(SR.time, "time", return_value=NOW + 100), \
+            patch.object(SR, "_read_schedule", return_value=(sch, None)), \
+            patch.object(SR.doorbell, "claude_ancestor", return_value=None), \
+            patch.object(SR.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")), \
+            contextlib.redirect_stdout(wake):
+        rc = SR.main(["wake", "--seat", "FOUNDRY"])
+    out = wake.getvalue()
+    folder = os.path.join(SD.drafts_dir(TMP), "FOUNDRY.sid-old")
+    check(rc == 0 and old["text"] in out.splitlines() and os.path.join(folder, "draft.txt") in out
+          and "Picture that he pasted: " + os.path.join(folder, "5.gif") in out,
+          "the normal wake prints the exact draft, its file and its copied picture")
     check(killed == [4242] and old["text"] in out and "HIS UNSENT DRAFT" in out and "5.gif" in out,
           "a-draft-left-for-a-day-is-saved-and-let-go: the wake prints the text and names the picture (%r)" % out[:200])
     copies = [x.split(": ", 1)[1] for x in out.splitlines() if x.startswith("Picture")]
@@ -252,6 +271,46 @@ def t_a_reading_says_which_of_the_answers_it_gives():
           "a-reading-says-which-of-the-answers-it-gives: a suggestion keeps its words, and an unread box its cause")
 
 
+def t_a_matching_window_without_controls_is_unread():
+    powershell = shutil.which("powershell.exe") or shutil.which("pwsh")
+    if not powershell:
+        print("UNMEASURED, not a pass or a fail — the screen reader fixture needs PowerShell")
+        return
+    # Replace only UI Automation discovery. No desktop window is read, even on Windows.
+    with open(SD.SCREENS, encoding="utf-8") as f:
+        source = f.read()
+    setup_start = source.index("Add-Type")
+    setup_end = source.index("function Get-Bright", setup_start)
+    fixture = """
+$Want = 'CONDUCTOR'
+$empty = [pscustomobject]@{ Current = @{ Name = 'CONDUCTOR' } }
+$empty | Add-Member ScriptMethod FindAll { @() }
+$readable = [pscustomobject]@{ Current = @{ Name = 'CONDUCTOR' } }
+$readable | Add-Member ScriptMethod FindAll {
+    $control = [pscustomobject]@{}
+    $control | Add-Member ScriptMethod GetCurrentPattern {
+        $doc = [pscustomobject]@{}
+        $doc | Add-Member ScriptMethod GetText { '%s' }
+        @{ DocumentRange = $doc }
+    }
+    $control
+}
+""" % (SCREEN % "❯")
+    source = source[:setup_start] + fixture + source[setup_end:]
+    start = source.index("$isWt =")
+    end = source.index("$out = @()", start)
+    source = source[:start] + source[end:]
+    source = source.replace("$A::RootElement.FindAll('Children', $isWt)", "@($readable, $empty)")
+    source = source.replace("$TP::Pattern", "$null")
+    command = base64.b64encode(source.encode("utf-16-le")).decode("ascii")
+    result = subprocess.run([powershell, "-NoProfile", "-NonInteractive", "-EncodedCommand", command],
+                            capture_output=True, check=True, timeout=SD.READ_S)
+    rows = json.loads(result.stdout)["windows"]
+    r = SD.reading(["CONDUCTOR"], 1, lambda _: (rows, None), lambda _: NOW - 1840)
+    check(len(rows) == 2 and rows[1]["error"] and r["box"] == "unread" and SD.hold(r, NOW),
+          "a same-title window with no terminal controls is unread and holds (%s)" % r["box"])
+
+
 def t_a_stop_of_all_windows_keeps_the_one_with_a_draft():
     ws = [{"seat": s, "pid": p, "title": s, "session": s, "cwd": "/x", "named": n}
           for s, p, n in (("CONDUCTOR", 1, True), ("HESTIA", 2, False), ("TMUX", 3, False), ("GONE", 4, True))]
@@ -298,7 +357,7 @@ def main():
                t_text_after_the_claim_stops_the_kill, t_a_draft_left_for_a_day_is_saved_and_let_go,
                t_every_kill_saves_what_the_box_showed, t_the_wake_prints_a_draft_until_a_window_told_him,
                t_a_persons_word_lets_the_draft_go, t_the_box_is_what_stands_between_the_last_two_rules,
-               t_a_reading_says_which_of_the_answers_it_gives,
+               t_a_reading_says_which_of_the_answers_it_gives, t_a_matching_window_without_controls_is_unread,
                t_a_stop_of_all_windows_keeps_the_one_with_a_draft, t_pictures_since_his_last_message,
                t_a_test_never_writes_the_live_restart_state):
         try:

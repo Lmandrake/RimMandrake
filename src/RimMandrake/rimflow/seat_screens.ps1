@@ -62,7 +62,11 @@ foreach ($w in $A::RootElement.FindAll('Children', $isWt)) {
     $title = $w.Current.Name
     if (-not ($names | Where-Object { $title -eq $_ -or $title.StartsWith("$_ ") })) { continue }
     try {
-        foreach ($t in $w.FindAll('Descendants', $isTerm)) {
+        $controls = $w.FindAll('Descendants', $isTerm)
+        if ($controls.Count -eq 0) {
+            $out += @{ name = $title; text = $null; bright = $null; error = 'the window has no terminal control' }
+        }
+        foreach ($t in $controls) {
             $doc = $t.GetCurrentPattern($TP::Pattern).DocumentRange
             $bright = $null
             try { $bright = Get-Bright $doc } catch { $bright = $null }

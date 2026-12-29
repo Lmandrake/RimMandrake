@@ -184,6 +184,13 @@ def t_a_new_launch_waits_while_the_account_drains():
     check(n + ": a continuation of a live run is let through", DH.drain_refusal(NOW, {"continued_from": "rm-x"}, None,
                                                                                path=str(p)) is None)
     check(n + ": a resume of a run's session is let through", DH.drain_refusal(NOW, {}, "sess-1", path=str(p)) is None)
+    notice = json.loads(p.read_text())
+    p.write_text(json.dumps(dict(notice, account_end=True)))
+    for label, extra, session in (("continuation", {"continued_from": "rm-x"}, None),
+                                  ("resume", {}, "sess-1")):
+        why = DH.drain_refusal(NOW, extra, session, path=str(p))
+        check(n + ": account end refuses a " + label, bool(why) and "drain" in why, why)
+    p.write_text(json.dumps(notice))
     check(n + ": a notice 30 min old refuses nothing (the plan's timer stopped)",
           DH.drain_refusal(NOW + 1800, {}, None, path=str(p)) is None)
     p.write_text(json.dumps({"state": "soft", "since": ACT.iso(NOW - 60), "at": ACT.iso(NOW - 30)}))

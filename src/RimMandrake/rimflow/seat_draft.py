@@ -134,7 +134,7 @@ def hold(r, now, sent_at=None, released_at=None, typed_s=TYPED_S, max_s=HOLD_MAX
     key = r.get("typed_at")
     if released_at and (key is None or key <= released_at + GRAIN_S):
         return None
-    if key is not None and now - key < typed_s and key > (sent_at or 0) + GRAIN_S:
+    if key is not None and now - key < typed_s and key > (sent_at or 0):
         return "he typed in the window %d s ago" % max(0, now - key)
     if r["box"] == "empty":
         return None

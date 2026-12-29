@@ -267,6 +267,22 @@ def t_messenger_open_shows_it():
                         capture_output=True, text=True, env=dict(os.environ), timeout=60)
     check(r3.returncode == M.REFUSED and "fleet" in r3.stdout,
           "messenger-open-shows-it (open with no target is refused and names the pages)", r3.stdout)
+    fake = os.environ["MESSENGER_FAKE_OPENER"]
+    before = read_opener_calls(fake)
+    r3 = subprocess.run([sys.executable, os.path.join(HERE, "messenger.py"), "open", *p.split(" ")],
+                        capture_output=True, text=True, env=dict(os.environ), timeout=60)
+    calls = read_opener_calls(fake)[len(before):]
+    script = _ps_script(calls[0]) if len(calls) == 1 else None
+    check(r3.returncode == 0 and script is not None and _ps_quoted('"%s"' % unc(p)) in script,
+          "messenger-open-shows-it (the CLI joins a path split across arguments)", r3.stdout + r3.stderr)
+
+
+def read_opener_calls(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
+
 
 
 def t_messenger_open_names_from_their_owners():

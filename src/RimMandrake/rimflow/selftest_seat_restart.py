@@ -72,9 +72,12 @@ def t_dispatcher_ticks_use_wall_clock_slots():
         calls.append(argv)
         return subprocess.CompletedProcess(argv, 0)
 
-    with patch.object(SR.subprocess, "run", record), patch.dict(os.environ, SEAT_RESTART_NO_TICK="1"):
-        SR._tick_soon(1)
-        check(not calls, "dispatcher-ticks-use-wall-clock-slots: SEAT_RESTART_NO_TICK issues no commands")
+    with patch.object(SR.subprocess, "run", record):
+        for value in ("1", "yes"):
+            with patch.dict(os.environ, SEAT_RESTART_NO_TICK=value):
+                SR._tick_soon(1)
+            check(not calls, "dispatcher-ticks-use-wall-clock-slots: SEAT_RESTART_NO_TICK=%s issues no commands" % value)
+            calls.clear()
         with patch.dict(os.environ, SEAT_RESTART_NO_TICK=""), patch.object(SR.time, "time", return_value=T0 + 0.5) as now:
             SR._tick_soon(1, 31)
             rearm_at = len(calls)
