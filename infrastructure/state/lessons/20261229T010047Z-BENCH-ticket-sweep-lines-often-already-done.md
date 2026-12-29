@@ -1,0 +1,2 @@
+A bulk ticket sweep made by one model from ticket text alone proposes many wrong ends: on 2026-12-28 the check found 'rest' and owed-check lines that were already built, already answered or already in the builder's records in more than half of the CLOSE_CHECK, REST and HAND_OVER rows that it read, so read such a sweep's lines against the builders' records and the code before any line reaches a builder.
+item: RIMMANDRAKE_APPLY_THE_TICKET_SWEEP_394_OPEN_TICKETS_GET_A
