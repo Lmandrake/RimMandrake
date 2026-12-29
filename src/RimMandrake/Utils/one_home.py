@@ -195,7 +195,7 @@ def concept(mod, folder, root):
 
 
 def told(findings, head):
-    print("RED: " + head)
+    print("RED: %s; the first: %s" % (head, findings[0].splitlines()[0]))
     for f in findings:
         print("- " + f)
 

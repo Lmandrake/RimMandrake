@@ -77,6 +77,14 @@ def t_a_design_page_of_a_biome_outside_the_truestore_is_red():
         want(t.run("check"), 0)
 
 
+def t_the_first_line_names_the_first_finding():
+    """The landing door shows one line of a red check: that line says which page is at fault."""
+    with Tree() as t:
+        t.put("design/concepts/Warscar/cast_2027.md", "The Warscar has a cast.\n")
+        code, out = t.run("check")
+        assert code == 1 and "design/concepts/Warscar/cast_2027.md" in out.splitlines()[0], out
+
+
 def t_a_record_of_a_test_is_no_design():
     with Tree() as t:
         t.put("design/concepts/Warscar/version/evidence/run_1.json", '{"line": "nuclear"}')
@@ -188,6 +196,7 @@ def t_could_not_look_is_never_green():
 
 def main():
     t_a_design_page_of_a_biome_outside_the_truestore_is_red()
+    t_the_first_line_names_the_first_finding()
     t_a_record_of_a_test_is_no_design()
     t_a_row_of_a_file_that_is_gone_is_red()
     t_a_pointer_page_stays_a_pointer()
@@ -201,7 +210,7 @@ def main():
     t_read_records_only_a_clean_concept()
     t_a_mod_with_no_biome_page_is_green()
     t_could_not_look_is_never_green()
-    print("PASS: 14 tests")
+    print("PASS: 15 tests")
 
 
 if __name__ == "__main__":
