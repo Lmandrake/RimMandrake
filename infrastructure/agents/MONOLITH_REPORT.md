@@ -309,3 +309,10 @@ HanSolo `concepts/WholeGame/normalization_2026-12/FACTION_KITS/` on main (da1c6e
   - No kind is made more naked or more bare-headed.
 - **The Mandalorian** wears 17,000 of beskar, 12 times his people's line. The law keeps him as an argued exception and caps him at one a raid (QUESTIONS 1). Water, medicine by tier, drugs by faith (Hutt spice and deathsticks, Blackstar stims) and silver for paid and trading kinds only now reach every kind.
 - Next: patches on branch `normalization-faction-kits`, the fresh attack.
+
+## LIVING_WORLD: the law stands, 2026-12-29 1:25 AM PST
+
+HanSolo `concepts/WholeGame/normalization_2026-12/LIVING_WORLD/THE_LAW.md` on main (d1c8c07b5, 9d44b1a7f). One measure, the grown body size, gives every number of a life by power laws fitted on the base game; each species keeps a band round the law. The rows, the tool and the year's food web come next. No game ran.
+- **Our beasts scatter twice as wide as the base game's** [measured, capture 2026-12-27T18-04-26Z, 859 animals]. Food a day spreads ×2.2 round the line in Baroque Biomes against ×1.75 in Core. The gorrask (size 15) eats 0.02 a day, the nautilant (8.2, in 17 biomes) 0.08, the sipper (0.08) 1.6.
+- **The giants cost nothing in the wild count** [measured, WildAnimalSpawner rule]. The war wyrm (22.5), the krayt and the oommok weigh 0.001 to 0.05 in the count, so only their commonality keeps them rare, and the war wyrm stands at 0.2 in the Stillsand. The law gives every beast its weight by size (0.51 s^0.56). A giant then crowds out small things, which is the food pyramid made true.
+- **Meat follows his "stupid amounts" as 140 × size²** (40 of the 47 beasts of size 6 or more already do, [measured]), capped at 100,000. Two plant faults follow from the fixed sun: in the Wastes (light 0.18) a wild plant needs light 0.51 and never grows at home, and in the Cauldron four grow at 14% speed [measured]. Canon FAILs, from Wookieepedia: the krayt is trainable (canon: never), the eopie and the tauntaun are not, the wampa is size 6 (canon 3 m), and the opee and the colo claw are tiny.
