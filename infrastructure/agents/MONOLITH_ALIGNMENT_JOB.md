@@ -62,7 +62,7 @@ Draw each for all animals of the game (LIVING_WORLD counted 859). Keep ours, the
 
 ## The economies, as ratios
 
-A ratio has no unit, and each has a plain meaning at 1. Use a few yardsticks everywhere, each written once with its source: one clan human (health, food a day, a day of work), one E-11 in average hands, one day's silver at each reach. This is a first list. Drop a weak one, add a better one, and join two that say the same.
+A ratio has no unit, and each has a plain meaning at 1. Use a few yardsticks everywhere, each written once with its source: one clan human (health, food a day, a day of work), one E-11 in average hands, one day's silver at each reach. Reach is the campaign stage of THREAT_AND_PROGRESS `THE_LAW.md` (1 to 4). This is a first list. Drop a weak one, add a better one, and join two that say the same.
 
 | economy | ratio | what 1 means |
 |---|---|---|
