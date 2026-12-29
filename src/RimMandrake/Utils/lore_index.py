@@ -384,9 +384,11 @@ def _source(db, repo, name, sha, kind):
     return db.execute("INSERT INTO src (repo, path, sha, kind) VALUES (?,?,?,?)", (repo, name, sha, kind)).lastrowid
 
 
-def older_than_the_file(rm, have, now):
-    """-> True when the file was made from a commit that this clone does not hold or that is newer than its origin/main."""
-    if not have or have == now:
+def older_than_the_file(rm, m, now):
+    """-> True when the file was made from a landing that this clone does not hold yet. A file made from a commit that was not
+    landed (RM_LORE_REF) is never newer. m: meta(db)."""
+    have = m.get("rm")
+    if not have or have == now or m.get("ref"):
         return False
     return subprocess.run(["git", "-C", rm, "merge-base", "--is-ancestor", have, now], capture_output=True, timeout=GIT_S).returncode != 0
 
@@ -395,7 +397,7 @@ def stale(db, rm=REPO):
     """-> True when origin/main of a repo moved since the file was made."""
     m, solo = meta(db), hansolo()
     now = tip(rm)
-    return m.get("form") != FORM or (m.get("rm") != now and not older_than_the_file(rm, m.get("rm"), now)) or bool(
+    return m.get("form") != FORM or (m.get("rm") != now and not older_than_the_file(rm, m, now)) or bool(
         solo and m.get("hansolo") != tip(solo)) or m.get("vectors") != "all"
 
 
@@ -427,9 +429,9 @@ def _read(db, rm, full, tell):
     m, now, solo = meta(db), tip(rm), hansolo()
     full = full or m.get("form") != FORM
     solo_tip = tip(solo) if solo else ""
-    if older_than_the_file(rm, m.get("rm"), now) and not full:
+    if older_than_the_file(rm, m, now) and not full:
         return "this clone is behind the lore file; "
-    if not full and m.get("rm") == now and m.get("hansolo", "") == solo_tip:
+    if not full and m.get("rm") == now and m.get("hansolo", "") == solo_tip and m.get("ref", "") == os.environ.get("RM_LORE_REF", ""):
         return ""
     want = wanted(rm, now, solo, solo_tip)
     have = {(repo, name, kind): (sha, i) for i, repo, name, sha, kind in db.execute("SELECT id, repo, path, sha, kind FROM src WHERE kind != 'old'")}
@@ -456,7 +458,7 @@ def _read(db, rm, full, tell):
             _put(db, _source(db, repo, name, "", "old"), "old", [(line, "OLD", day, who, head, part, names, more)
                                                                  for line, _, _, who, head, part, names, more in design_rows(text)])
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", ("old_" + repo, there))
-    for k, v in (("form", FORM), ("rm", now), ("hansolo", solo_tip), ("at", _now()), ("vectors", "owed"),
+    for k, v in (("form", FORM), ("rm", now), ("ref", os.environ.get("RM_LORE_REF", "")), ("hansolo", solo_tip), ("at", _now()), ("vectors", "owed"),
                  ("no_solo", "" if solo else "HanSolo's concept pages: this machine has no clone of HanSolo")):
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, v))
     db.commit()

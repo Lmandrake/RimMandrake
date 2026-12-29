@@ -30,7 +30,7 @@ Refuses (exit 2, reason on stderr):
   history-search  `git log -S` / `-G` (or `git grep` over `git rev-list`) in this repo or HanSolo over a folder, a design page
                   or the whole tree. On 2026-12-28 a run read the text of every past version so for 40 minutes to learn who
                   detonated a place, and found nothing: the answer stood on a page under another name. `./lore` finds by
-                  other names and by meaning in a second. A search on named files of code goes through: ./lore holds no code.
+                  other names and by meaning in a second. A search over named code (src/, a .py file) goes through: ./lore holds no code.
 
 Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
 `# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
@@ -66,7 +66,7 @@ ROUTE = {
                   "(rg -j1 ...)",
     "history-search": "ask ./lore <question or name> (RimMandrake and HanSolo root): what is true now, his own words, other names, in "
                       "a second; ./lore --old searches the deleted design pages. For the history of code, name the file: "
-                      "git log -S<text> -- <file.py>",
+                      "git log -S<text> -- src/ (or the file)",
 }
 # `git clone` options whose value is the next word, so that value is never read as the repo to clone.
 CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth", "-o", "--origin", "-c", "--config",
@@ -349,7 +349,7 @@ def lore_repo(path):
     return path is None or not path
 
 
-CODE_FILE = re.compile(r"[^*?]+\.(?:py|sh|cs|csproj|xml|js|ps1|toml|ya?ml|html|css)")
+CODE_PATH = re.compile(r"(?!.*\.md$)(?:(?:src|harness|runs|infrastructure|skills|\.claude)/.*|[^*?]+\.(?:py|sh|cs|csproj|xml|js|ps1|toml|ya?ml|html|css))")
 
 
 def history_search(command, cwd=None):
@@ -365,7 +365,7 @@ def history_search(command, cwd=None):
             continue
         if rest[0] == "log" and not any(re.match(r"-[SG]", w) for w in args.split()):
             continue
-        if not paths or not all(CODE_FILE.fullmatch(p) for p in paths.split()):
+        if not paths or not all(CODE_PATH.fullmatch(p) for p in paths.split()):
             return True
     return False
 

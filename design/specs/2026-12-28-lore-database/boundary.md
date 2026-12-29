@@ -72,7 +72,7 @@ the machine's own Python for them), `lore_asked.py` (the questions behind an OPE
 - **an-open-line-needs-its-questions.** `truestore_page.py` holds a line marked OPEN red until three questions with different
   words were asked for it with `./lore asked`, and gives that command.
 - **a-search-through-git-history-is-sent-to-lore.** `git log -S` or `-G` over a folder or the whole of these two repos is refused,
-  and the refusal names `./lore`. The same search on named files of code goes through: `./lore` holds no code.
+  and the refusal names `./lore`. The same search over named code (`src/`, a `.py` file) goes through: `./lore` holds no code.
 
 ## LIMITS
 

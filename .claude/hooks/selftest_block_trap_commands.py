@@ -31,6 +31,7 @@ RED = [
     ("history-search", "git log --all -G \"detonat\" -- design/ | head"),
     ("history-search", "cd ~/hansolo && git log -SKiln -- concepts/Factions/WORDS.md"),
     ("history-search", "timeout 600 git log --oneline -S Kiln -- 'design/*.md' src/x.py"),
+    ("history-search", "git log -S Kiln -- src/RimMandrake/x/notes.md"),
     ("history-search", "git grep -l Kiln $(git rev-list --all)"),
     ("wslenv-missing", "RM_GAME_INSTANCE=b python.exe cli.py; echo WSLENV=RM_GAME_INSTANCE"),
     ("wslenv-missing", 'A=1 python.exe -c "import sys"; echo WSLENV=A'),
@@ -74,6 +75,10 @@ RED = [
     ("store-grep", "ssh u@host 'cd /x; rg pat ~/.claude/projects/'"),
 ]
 GREEN = [
+    "git log -S'def main' --oneline -- src/RimMandrake/Utils/publish.py",
+    "git log -G timeout -- src/ skills/",
+    "git log --oneline -5 -- design/",
+    "git grep -n Kiln",
     "grep -rl pat ~/.claude/projects/-home-mandrake-rm-bench ~/.codex/sessions/2026/12/27",
     "grep -J1 -rl pat ~/.claude/projects",
     "rg -j1 pat ~/.codex/sessions",

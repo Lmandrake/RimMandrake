@@ -248,7 +248,20 @@ def t_a_landing_starts_the_refresh(self):
     self.write(self.rm, "design/story.md", STORY + "\nMore.\n")
     self.commit(self.rm, "three")
     self.assertEqual((lore.after_landing(self.rm), self.started), ("", [self.rm]))
-    self.assertEqual((lore.after_landing(self.solo), self.started), ("", [self.rm]))    # a repo that never made the file
+    LI.refresh(self.rm)
+    other = tempfile.mkdtemp(dir=os.path.dirname(self.rm))
+    subprocess.run(["git", "clone", "-q", self.rm, other], check=True)
+    subprocess.run(["git", "-C", other, "reset", "-q", "--hard", "HEAD~1"], check=True)
+    self.started.clear()
+    lore.after_landing(other)       # the file was made here from a commit that is not landed, so any landing is read
+    self.assertEqual(self.started, [other])
+    del os.environ["RM_LORE_REF"]
+    for repo in (self.rm, other):
+        subprocess.run(["git", "-C", repo, "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
+    LI.refresh(self.rm)
+    self.started.clear()
+    for behind in (other, self.solo):       # a clone that lies behind the file, and a repo that never made it
+        self.assertEqual((lore.after_landing(behind), self.started), ("", []))
     with open(os.path.join(HERE, "publish.py"), encoding="utf-8") as fh:
         self.assertIn("            lore_after(toplevel())\n", fh.read())
 

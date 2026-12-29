@@ -11,7 +11,7 @@
     "design/specs/*",
     "design/validation_walks/*",
     "design/INDEX.md",
-    "design/canon_pages/*",
+    "*/MOVED.md",
     "*/ledger/views/*",
     "design/Jawa/bridge/*",
     "design/Jawa/mods/*",
