@@ -63,6 +63,7 @@ file that is made from them), `src/RimMandrake/Utils/lore_find.py` (the three se
 - **each-line-names-its-source.** File and line, or the id and date of his words.
 - **old-text-is-only-a-count.** Deleted design text never stands among the answers; `--old` prints it, marked OLD.
 - **a-proposal-is-never-under-what-is-true.** PROPOSED and OPEN lines, and design pages, stand in their own part.
+  Each printed answer also explains RULED, DELEGATED, PROPOSED and OPEN, with the reading rules as its source.
 - **only-the-changed-parts-are-read-again.** A refresh after a landing reads the files whose content changed and embeds the
   texts that are new, on 2 threads at the lowest priority. A refresh with no change writes nothing. Only the first build of a
   machine is a big batch; it goes to the graphics card when that has room.

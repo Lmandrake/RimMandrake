@@ -582,10 +582,22 @@ def t_two_common_aliases_can_identify_one_thing(self):
     self.assertEqual([r.who for r in lore_find._load(db, found).values()], ["The Alder"])
 
 
+def t_answer_explains_the_authority_of_its_marks(self):
+    # A worker must be able to tell an authorised delegated choice from an
+    # unapproved proposal, without treating both as the user's ruling.
+    _, text = self.ask("Kiln")
+    explanation = next((line for line in text.splitlines() if line.startswith("Reading the marks:")), "")
+    self.assertRegex(explanation, r"RULED.*unmarked.*(?:user|shipped)")
+    self.assertRegex(explanation, r"DELEGATED.*[Bb]uild on it.*not.*user")
+    self.assertRegex(explanation, r"PROPOSED.*not approved.*build nothing")
+    self.assertIn("design/truestore/INDEX.md:13", explanation)
+
+
 def main():
     suite = unittest.TestSuite()
     for test in (t_another_name_finds_the_line, t_an_alias_finds_facts_written_under_a_shorter_name,
                  t_two_common_aliases_can_identify_one_thing,
+                 t_answer_explains_the_authority_of_its_marks,
                  t_a_newer_ruling_stands_before_an_older_one,
                  t_three_answers_are_kept_apart,
                  t_each_line_names_its_source,

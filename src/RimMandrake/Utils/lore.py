@@ -120,7 +120,10 @@ def answer(question, got, more=False):
             out += ["", HEADS[p]]
             for r in lines[p]:
                 out.append(textwrap.fill("- %s [%s]" % (line_of(r, more), source(r)), 160, subsequent_indent="  ", break_long_words=False, break_on_hyphens=False))
-    out += ["", "OLD: %d pieces of deleted design pages hold these words%s" % (got["old"], " (./lore --old prints them; take no fact from them)" if got["old"] else "")]
+    out += ["", "Reading the marks: RULED (also an unmarked section) rests on the user's words or a shipped fact. "
+            "DELEGATED: Build on it; it is not the user's ruling and the user may change it. "
+            "PROPOSED: not approved; build nothing on it as settled. OPEN: undecided. [design/truestore/INDEX.md:13-15]",
+            "", "OLD: %d pieces of deleted design pages hold these words%s" % (got["old"], " (./lore --old prints them; take no fact from them)" if got["old"] else "")]
     return "\n".join(out)
 
 
