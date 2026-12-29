@@ -90,7 +90,11 @@ class Spy:
             return "nothing to land"
 
         def run(argv, *a, **kw):
-            if any(str(x).endswith("land.sh") for x in argv) or argv[:3] == ["git", "-C", str(SEAT)] and "fetch" in argv:
+            git_args = argv[1:] if argv and argv[0] == "git" else ()
+            while git_args and git_args[0] == "-C":
+                git_args = git_args[2:]
+            is_fetch = bool(git_args and git_args[0] == "fetch")
+            if is_fetch or any(str(x).endswith("land.sh") for x in argv):
                 self.acts.append("run " + " ".join(map(str, argv[:3])))
                 return subprocess.CompletedProcess(argv, 0, "", "")
             return self.srun(argv, *a, **kw)
@@ -113,13 +117,17 @@ def t_the_disk_sense_starts_no_fetch_and_no_landing():
     real_run = OW.run
 
     def replay_run(*a, **kw):
-        seat_dirt.tidy(str(SEAT))
-        return real_run(*a, **kw)
+        if INSTANCE == "tidy-in-sense":
+            seat_dirt.tidy(str(SEAT))
+        result = real_run(*a, **kw)
+        if INSTANCE == "fetch-in-sense":
+            subprocess.run(["git", "fetch", "origin"], cwd=SEAT, check=True, capture_output=True)
+        return result
 
     with Spy() as spy, patch.object(OW, "real_filer", return_value={}), \
             patch.object(metronome, "may_act", return_value=(True, "")):
         argv = ["run", "--compose", "--file-alarms", "--metronome-gen", "7", "--family", "disk"]
-        if INSTANCE == "tidy-in-sense":
+        if INSTANCE in ("tidy-in-sense", "fetch-in-sense"):
             with patch.object(OW, "run", replay_run):
                 rc = OW.main(argv)
         else:
@@ -284,7 +292,8 @@ def t_a_ring_names_its_paths():
 
 
 # `tidy-in-sense` replays the instance (RIMMANDRAKE_SKIP_SEAT_DIRT_FETCH_IN_CLEAN_CLONE, 2026-11-22: the sense fetched and
-# landed inside its 15 s kill on every beat) and fails; with no argument the real code is checked.
+# landed inside its 15 s kill on every beat) and fails. `fetch-in-sense` plants a direct fetch with cwd set to the clone.
+# With no argument the real code is checked.
 INSTANCE = sys.argv[1] if len(sys.argv) > 1 else ""
 
 
