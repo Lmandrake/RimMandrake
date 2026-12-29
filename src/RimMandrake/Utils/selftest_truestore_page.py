@@ -109,6 +109,20 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(self.run_tool("pin", self.page)[0], 0)
         self.assertIn("0 red, 0 moved", self.run_tool("check")[1])
 
+    def test_a_pin_of_a_range_that_moved_is_refused_and_names_its_new_place(self):
+        self.write_lore(["New first line."] + LORE)
+        self.write_page(PAGE.replace("[LORE:2]", "[LORE:3]"))
+        lock = truestore_page.lock_path(self.page)
+        with open(lock, "rb") as f:
+            before = f.read()
+
+        code, out = self.run_tool("pin", self.page)
+
+        self.assertEqual(code, 2, out)
+        self.assertIn("write [LORE:4-5]", out)
+        with open(lock, "rb") as f:
+            self.assertEqual(f.read(), before)
+
     def test_a_pin_of_a_line_that_moved_off_blank_or_past_eof_names_its_new_place(self):
         # Moving onto a blank line at the old line number still gives the moved pointer
         self.write_lore([LORE[0], ""] + LORE[1:])
