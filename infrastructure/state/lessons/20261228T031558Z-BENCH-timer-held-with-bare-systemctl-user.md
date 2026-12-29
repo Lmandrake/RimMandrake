@@ -1,1 +1,3 @@
 A timer held with a bare systemctl --user stop starts again at the next reboot, because it stays enabled: hold it with disable --now (timers_guard.py hold does this), or the held timer runs unseen while the guard prints it held (Dec 20 hold, Dec 25 reboot, 2026).
+
+A planned park of Archmagi that keeps watched timers off past a boot goes through 'timers_guard.py hold --until stop:item:<ID>' (after './pipe off item:<ID>'), not a bare 'systemctl --user disable': the deadman excuses a recorded hold and counts a bare disable as broken promises (2026-12-28 memory-test park: 133 broken, an alarm, 3 incidents). After any re-enable, look in 'systemctl --user list-timers --all' for a timer with no NEXT that is not running.
