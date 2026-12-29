@@ -1,5 +1,5 @@
 [Unit]
-Description=RimMandrake artpipe daemon (queue state in D:\ClaudeWork\rimmandrake\artpipe; git_migration_phase5_artpipe_2026-10-02.md)
+Description=RimMandrake artpipe daemon (draws the queued game art)
 After=default.target
 
 [Service]
