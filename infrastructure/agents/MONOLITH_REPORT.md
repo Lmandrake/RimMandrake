@@ -624,3 +624,11 @@ On his card of 2026-12-29, "A few hardy crops", and his order of ~10:05 AM ("Ple
 - **HanSolo**: ECONOMY 0.5 (426e44237f). The bought share of food goes from 0.5 to 0.4 (PICK: the gardens grow about a tenth of the food). Campaigns that go dry fall from 21 to 6 of 200 [simulated]. PEOPLES and WorkAnimations follow in 829e7e78d9. `look.html` is not rebuilt, because Monolith's python has no matplotlib.
 - **The game still bars Jawa sowing**: JawaRules blocks it with a `WorkGiver_GrowerSow` postfix. This is handed to the jawa-food worker's Conductor ticket.
 - **Monolith's publish refused** three checks that were already red here and that the door ties to `truestore_page.py`: selftest_trap_lint, selftest_block_trap_commands, and one_home in a lazy clone. The landing was published from a full clone of this run on Archmagi (`/home/mandrake/rm/scratch/jawa-farm-truestore-full`).
+
+## Jawa food: canon written, ticket filed, Dec 29 2026, 12:20 PM PST
+
+- **Ticket** `RIMMANDRAKE_COOK_JAWA_FOOD_CANON_WITH_HARDY_GARDENS` (for the Conductor, needs game-up, 862d29c299): build in game on Archmagi the squill and its meat, the roast hubba gourd, Jawa Juice, the ganno cactus, its fruit and juice, and remove the JawaRules sow ban (the aptitude of −8 stays, on his words of 2026-08-21). Acceptance test: HanSolo `concepts/Cuisine/tools/jawa_food_accept.py`, 3 of 20 PASS today [measured].
+- **Design** HanSolo `concepts/Cuisine/JAWA_FOOD_CANON.md` (805e04aeb6), read by a fresh Opus reader and repaired before it landed.
+- **Lore**: seven food facts in `design/truestore/trade_fuel_and_water.md` §Food (dbbd845fe9a), through `./lore fact add`. The farming facts are the jawa-farm worker's (3ebfa46d8d).
+- **ECONOMY**: unchanged at version 0.5 (BUY_FOOD 0.4); the rerun agrees, 6 of 200 campaigns dry [simulated].
+- **Not done**: no game ran; art was not looked up (no art state on Monolith).
