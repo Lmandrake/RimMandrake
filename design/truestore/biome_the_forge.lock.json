@@ -500,12 +500,12 @@
    }
   },
   {
-   "statement": "The mechanoid workers of the Forge were taken to the war. A crew finds empty racks and cradles by the hundred, and now and then one broken worker. (His card of 2026-12-29; the words are the card's.) [FANSWERS:63]",
+   "statement": "The mechanoid workers of the Forge were taken to the war. A crew finds empty racks and cradles by the hundred (his card of 2026-12-29; the words are the card's), and now and then one broken worker: \"The ones that remain are likely broken servitor types\" (2026-12-29). [FANSWERS:75]",
    "sources": {
-    "FANSWERS:63": {
+    "FANSWERS:75": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
      "text": [
-      "2. **What became of the mechanoid workers?** Picked \"Taken to the war, a few left\": \"Why: your words say that all effort went to the fight. You get empty racks and cradles by the hundred, and now and then one broken worker. You pay: the labor is told by absence, which some players will miss.\""
+      "**Typed, Dec 29 2026, 10:18 AM PST, on the mechanoids:** \"The Mechanoids are simply what the Rakatans used as their droids. They had labor and servitor kinds and war kinds. They were always at war, being an aggressive species. The ones that remain are likely broken servitor types.\""
      ]
     }
    }

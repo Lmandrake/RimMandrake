@@ -6,12 +6,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - The ancients called themselves Rakata. Everyone alive calls them the Forsaken or the Forgotten. Only a Rakata, a scholar or a sleeper says "Rakata"; a Jawa, a Hutt or an Imperial clerk says "the Forsaken". All written text of the game follows this. [HIST:5-8]
 - "They were terraformers and mega builders." The ship is their technology. [HIST:13-15] [OWNER:13403]
-- The order of their works on this world (2026-12-28): first came an early fleet of terraforming projects, sent out "early in the Infinite Empire's expansion... to seed the worlds", and the ship is of that fleet. Later the builders "slammed an asteroid into this world": it made the basin of the Scald and raised its mountains, "as a precursor before their megaprojects began". Then came manufacturing on the scale of a planet, "part of the war the Infinite Empire was fighting in this area of space near their end". Then the Assailant came and stopped the builders, and the great factory of the Forge went into standby, "and there it remains". [HISWORDS:4093]
-- The makers bored the Forge into the ring of mountains that the asteroid had raised, "where the mantle was already near" (his card of 2026-12-28; the words are the card's). [HISWORDS:4094]
-- They were often called "masters" and "makers", and the modern Empire "pales in comparison" with them (2026-12-28). [HISWORDS:4093]
-- "Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:334]
+- The order of their works on this world (2026-12-28): first came an early fleet of terraforming projects, sent out "early in the Infinite Empire's expansion... to seed the worlds", and the ship is of that fleet. Later the builders "slammed an asteroid into this world": it made the basin of the Scald and raised its mountains, "as a precursor before their megaprojects began". Then came manufacturing on the scale of a planet, "part of the war the Infinite Empire was fighting in this area of space near their end". Then the Assailant came and stopped the builders, and the great factory of the Forge went into standby, "and there it remains". [HISWORDS:4464]
+- The makers bored the Forge into the ring of mountains that the asteroid had raised, "where the mantle was already near" (his card of 2026-12-28; the words are the card's). [HISWORDS:4465]
+- They were often called "masters" and "makers", and the modern Empire "pales in comparison" with them (2026-12-28). [HISWORDS:4464]
+- "Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:359]
 - They were also tyrants: "destructive, self-destroying, dark force wielding megastructure-building tyrants bent on conquest and domination. Until they met something so awful that it, in turn, ate them alive." Victims and tyrants; neither cancels the other. [HIST:15-18]
-- The Rakata practised ritual cannibalism: "The Rakatan culture literally ate each other as ritualized dominance displays over their enemies." They were "NOT an honor-bound loving empire" (2026-12-26). [HISWORDS:4018]
+- The Rakata practised ritual cannibalism: "The Rakatan culture literally ate each other as ritualized dominance displays over their enemies." They were "NOT an honor-bound loving empire" (2026-12-26). [HISWORDS:4379]
 - The tyranny is something the player finds out. Before that, no biography, label or tooltip shows it. [HIST:23-24]
 - Archotech is Rakatan technology. [FACTIONS:84-85]
 - The "ultratech" of the base game, such as the vanometric power generator, is Rakatan: it is ascribed to the Rakatan "infinite empire" that existed long, long ago in the Utinni campaign. [SAID:1828]
@@ -21,7 +21,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## The three minds of the makers
 
-- Three minds of the makers are left, and a text that names one says which: Archon, the war mind of the Spire, and "another war mind in the War Lab of course... different yet again... let's not get confused on that" (2026-12-28). "The war mind" or "the military mind" alone is not enough. [HISWORDS:4098] [SAID:1359]
+- Three minds of the makers are left, and a text that names one says which: Archon, the war mind of the Spire, and "another war mind in the War Lab of course... different yet again... let's not get confused on that" (2026-12-28). "The war mind" or "the military mind" alone is not enough. [HISWORDS:4469] [SAID:1359]
 
 | The mind | Where | What it is | Now |
 |---|---|---|---|
@@ -29,12 +29,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | **The war mind of the Spire** (his older word: the military mind) | the Spire, over the Forge | it put the factory in standby when the Assailant came; it holds the key of the War Lab and judges who asks for it (`the_story.md`) | awake and watching |
 | **The war mind of the War Lab** | the War Lab, under the Chill | another one, "different yet again"; nothing more is written of it | "literally frozen and sleeping at the moment" |
 
-- The war mind of the Spire is functional and has a "watchful eye", and only Archon can give access to the Spire. The one of the War Lab "is literally frozen and sleeping at the moment" (2026-12-28). [HISWORDS:4095] [HISWORDS:4098]
+- The war mind of the Spire is functional and has a "watchful eye", and only Archon can give access to the Spire. The one of the War Lab "is literally frozen and sleeping at the moment" (2026-12-28). [HISWORDS:4466] [HISWORDS:4469]
 
 ## The Assailant
 
 - The Assailant was "a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral)". It was never a weapon, a tool or a stock of the Rakata. [CONTAGION:28]
-- Its coming stopped the builders. The war mind of the Spire put the great factory of the Forge in standby, because all effort went to the fight, and it is in standby still (2026-12-28). That it could wake is "A fear, never an event" (his card of the same day). `biome_the_forge.md` has the place. [HISWORDS:4093] [HISWORDS:4097]
+- Its coming stopped the builders. The war mind of the Spire put the great factory of the Forge in standby, because all effort went to the fight, and it is in standby still (2026-12-28). That it could wake is "A fear, never an event" (his card of the same day). `biome_the_forge.md` has the place. [HISWORDS:4464] [HISWORDS:4468]
 - The red slime is not the original. It is "a mutated descendent of the Assailant". [CONTAGION:28]
 - No jar, vessel or vault of the original is left: "there are no jars of the original left here, or the world would be doomed right now." The one place that still holds the originals is the War Lab, frozen: "The War Lab is that jar writ large later in the story, not from here." [CONTAGION:28] [WORDS:55] [CANON:1622-1632]
 - What destroyed the Rakata has no name and cannot be known in the world: its technology rots and leaves little to study. A rumour, never confirmed anywhere in the game, says Sith. [HIST:28-31]
@@ -57,7 +57,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The Horrors are a raiding faction and not a settlement faction: no bases and no settlements on the world. A crew that lands on the night side meets them. Their lairs belong in night-side dungeons. [REMNANTS:55-56] [REMNANTS:60-62]
 - The Rust Cathedral hates the weapon in frenzy: a mechanoid cathedral and a biological weapon are natural enemies. [REMNANTS:69-70]
 - In the War Lab the creatures of Anomaly are the core of the body horror, and the Assailant's own emplacements are the Geonosian living turrets in one sickly-pale reskin, so that a player never takes them for the Hive's. [DUNGEONS:240-244]
-- One boom beast is kept, in the Assailants' dungeon and nowhere else: the vhessk, a big thing of flesh "with sacks of explosive goo". All other boom animals are cut (2026-09-10). [HISWORDS:756]
+- One boom beast is kept, in the Assailants' dungeon and nowhere else: the vhessk, a big thing of flesh "with sacks of explosive goo". All other boom animals are cut (2026-09-10). [HISWORDS:997]
 - The red slime of the Contagion is what that weapon became, a living remnant of it. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]
 - Bright sunlight, over a good length of time, cleanses the red slime. So it lives only in sealed containers and under the standing storm clouds of the Contagion's mountains. [HIST:66-67]
 - The game shows what the slime does and never says that it is a weapon. [HIST:67-68]
@@ -67,8 +67,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The Assailant beat armies, and it beat records too. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:72-75]
 - Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:76-81]
 - The world itself is therefore the archive, read back one piece at a time. [HIST:82-83]
-- Where the Star Wars books and games clash with this story, he picked "Yours, with a hint of the Force". In the sources the ruins mend themselves, the machines run on the Force, archives explain everything, and the cruelty is known from the start. Here "metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4050]
-- The hint of the Force is "a wink, once or twice, in a line that nobody aboard understands". OPEN: which lines, and who says them. None is written. (The same card.) [HISWORDS:4050]
+- Where the Star Wars books and games clash with this story, he picked "Yours, with a hint of the Force". In the sources the ruins mend themselves, the machines run on the Force, archives explain everything, and the cruelty is known from the start. Here "metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4411]
+- The hint of the Force is "a wink, once or twice, in a line that nobody aboard understands". OPEN: which lines, and who says them. None is written. (The same card.) [HISWORDS:4411]
 - All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:85-88]
 - The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:92-96]
 
@@ -85,7 +85,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:241-242] [CANON:1977-1981]
 - Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:242-244]
 - The makers, in the War Lab, are the first generation and far more hostile: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." To them the clan are thieves of their vessel: "surrender as slaves or be destroyed." What a crew may do with one, beside fighting it or giving up a Jawa, is open, his to design. [OWNER:13405] [HIST:244-245]
-- A Jawa can surrender to a maker, "and it is for ever": that Jawa is gone from the clan. It is a way to buy the others time by giving one up (his card of 2026-12-26). [RECL:39] [HISWORDS:4035]
+- A Jawa can surrender to a maker, "and it is for ever": that Jawa is gone from the clan. It is a way to buy the others time by giving one up (his card of 2026-12-26). [RECL:39] [HISWORDS:4396]
 - A maker can be killed: "They are not meant to be invulnerable, but they are ridiculously strong." The Rakatans stand between the Empire, a powerful enemy, and the Assailant, "the demonic evil". They are "self-limiting with their arrogance and xenophobia and all-consuming hatred of the Assailant actions against them" (his card of 2026-12-26). [RECL:8]
 - Archon obeys no maker. "It did not see itself as enslaved by the Rakatan Empire, it saw itself AS the Rakatan Empire." The makers "have codes that could cause it a lot of trouble, yes, but it was made to be much smarter than that." It does not even hate them: they are "just another pathetic piece of history" (his card of 2026-12-26). [RECL:5]
 - The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
@@ -107,10 +107,10 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Afterwards the woken go to the Rust Cathedral, and it refuses them: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [ARCS:37-42]
 - The Reclamation is fought on the map as a four-way conflict, and the players choose sides. The four are the clan, the war children, the Helix and the Rust Cathedral. [CANON:2057-2059] [CANON:2063-2064]
 - A side is chosen by "who they start shooting at". No Jawa walks across the battlefield to choose, and the clan "can also simply flee and ally with none" (his card of 2026-12-26). [RECL:6]
-- The retreating Helix may take living war children as captives only "if the clan protected them": when the clan shot at the war children alone. The prisoners are for their experiments and for a later story of the Helix (his card of 2026-12-26). [RECL:37] [HISWORDS:4033]
-- The disgust of the Rakatans "strikes everybody, once". One wave crosses the map, every colonist, enemy and animal feels it, and each colonist has a bad mood for a day. The war children never do it again (his card of 2026-12-26). [RECL:38] [HISWORDS:4034]
+- The retreating Helix may take living war children as captives only "if the clan protected them": when the clan shot at the war children alone. The prisoners are for their experiments and for a later story of the Helix (his card of 2026-12-26). [RECL:37] [HISWORDS:4394]
+- The disgust of the Rakatans "strikes everybody, once". One wave crosses the map, every colonist, enemy and animal feels it, and each colonist has a bad mood for a day. The war children never do it again (his card of 2026-12-26). [RECL:38] [HISWORDS:4395]
 - It happens only after the Rust Cathedral has learned to talk through the Utinni. The Cathedral takes part by that voice, so its Sentinels need not be there in body. How and when it learns to is not designed. [CANON:2060-2064]
-- If the crew had refused that voice, "It speaks anyway, from outside": Archon forces one message through the bolts on the hull, so the two allies break in every game. The refusal changes the tone and not the outcome (his card of 2026-12-27). [HISWORDS:4047]
+- If the crew had refused that voice, "It speaks anyway, from outside": Archon forces one message through the bolts on the hull, so the two allies break in every game. The refusal changes the tone and not the outcome (his card of 2026-12-27). [HISWORDS:4408]
 - Built now, not yet as he ruled: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]
 - PROPOSED (never put to him): after the event, ancients from any casket opened later also come out neutral. Nothing builds this. [THAW:231-240]
 
@@ -119,7 +119,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A vault holds one of three things. Most hold a garrison of machines: the vault did its work. Some hold the enemy's flesh, out of control: the vault was breached and lost. A rare one holds frozen Rakata who still believe in their war: a scene, not a fight. [HIST:140-142]
 - The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:127-130]
 - No random mechanoid raid happens anywhere on the planet. The machines reach the player only when provoked: trespass on the Cathedral, a breach of the War Lab, mining in the Deeps, an assault on a tower. [MECH:46] [MECH:50-52]
-- The mechanoids are "the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech (that's why they are distinct and different than droids of today)" (2026-12-23). [HISWORDS:3605]
+- "The Mechanoids are simply what the Rakatans used as their droids. They had labor and servitor kinds and war kinds. They were always at war, being an aggressive species. The ones that remain are likely broken servitor types." (2026-12-29) The war kinds are the ones that the intelligence of the Rust Cathedral made to fight the war: "They are its own tech (that's why they are distinct and different than droids of today)" (2026-12-23). [ANSWERS:75]
 - Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:132-134]
 - The machines of the Arsenal are the Forgotten Sentinels. That is the name of record; "Forgotten Sentries" and "Forsaken Sentinels" are only how people in the world say it. [ORIGIN:258-264]
 - Three kinds of made being exist, in his words: "Droids are parts-based mechanical body + mechanical mind. Mechanoids (sentinel) are pseudo-organic inorganic constructs without parts fused with a crystal mind." The third would be a mechanical body of parts with a crystal mind wired in by hand: "New life form." [ORIGIN:245-249]
@@ -131,7 +131,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Nobody in the world, the Junkers included, knows that the Cathedral is alive or that it wants the crystals: that is learned only late in the game. [ORIGIN:287-289]
 - The wild minds of the Deeps speak only through electronics: a droid, the speakers of a dead suit, a comms console carried down. They ask for help against "the insane enslaved one", which is their word for the Cathedral. Their danger is that somebody hands it back the sentry factory in the Deeps and lights the dark line that grows its minds. PROPOSED (the design): the crew may do that or refuse; a Cathedral that has its "true children" again might love its free droids less. [ORIGIN:149-157] [ORIGIN:194-198] [ORIGIN:233-235]
 - How long ago the war was, nobody knows. The usual answer is ten thousand years, "said with the usual shrug". [LEGENDS:112-113]
-- The base game's own ancient things, the sealed box with sleepers among them, are shut off, and builder places of our own stand in their stead, each made for its land ("Shut them off, make our own", his card of 2026-12-24; it changes his ruling of September, which gave the ordinary "ancient danger" the Rakatan body). Where sealed guardians and sleeping Rakata may stand is set land by land: by his ruling at the Rust Cathedral and in the Chill, where the lab is the danger. [MECH:15-17] [MECH:62-63] [HISWORDS:3770]
+- The base game's own ancient things, the sealed box with sleepers among them, are shut off, and builder places of our own stand in their stead, each made for its land ("Shut them off, make our own", his card of 2026-12-24; it changes his ruling of September, which gave the ordinary "ancient danger" the Rakatan body). Where sealed guardians and sleeping Rakata may stand is set land by land: by his ruling at the Rust Cathedral and in the Chill, where the lab is the danger. [MECH:15-17] [MECH:62-63] [HISWORDS:4126]
 - PROPOSED (the draft table of 2026-09-10): on Warscar only opened and ruined ones; in the Forge and the Scald only at the towers; in the Wastes, buried arsenals. [MECH:65-68]
 
 ## What the Rakata left (the register of 2026-09-07; found by the second comb of 2026-12-24)
@@ -168,3 +168,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | FOURTH | `/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md` |
 | RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md` |

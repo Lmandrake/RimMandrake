@@ -126,20 +126,20 @@
    }
   },
   {
-   "statement": "The mechanoids are \"the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech\", so they are distinct from the droids of today (2026-12-23). [HISWORDS:3605]",
+   "statement": "\"The Mechanoids are simply what the Rakatans used as their droids. They had labor and servitor kinds and war kinds. They were always at war, being an aggressive species. The ones that remain are likely broken servitor types.\" (2026-12-29) The war kinds are the ones that the intelligence of the Rust Cathedral made to fight the war: \"They are its own tech (that's why they are distinct and different than droids of today)\" (2026-12-23). [ANSWERS:75]",
    "sources": {
-    "HISWORDS:3605": {
-     "file": "design/truestore/his_words/words.jsonl",
+    "ANSWERS:75": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
      "text": [
-      "{\"id\": \"concept:Warscar/WORDS:76.0\", \"at\": \"2026-12-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The mechanoids were always intended to have been the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech (that's why they are distinct and different than droids of today). So it sounds to me like you're saying the same thing in both options. They are both the old line items AND old mechanoids, warspiders, warwalkers, etc.\", \"subjects\": [\"biome_warscar\", \"biome_rust_cathedral\", \"technology_and_arms\", \"deep_history\"], \"about\": \"mechanoids are war machines the Rust Cathedral's mind made\"}"
+      "**Typed, Dec 29 2026, 10:18 AM PST, on the mechanoids:** \"The Mechanoids are simply what the Rakatans used as their droids. They had labor and servitor kinds and war kinds. They were always at war, being an aggressive species. The ones that remain are likely broken servitor types.\""
      ]
     }
    }
   },
   {
-   "statement": "When the ship lands, the old guns in sight turn to it once, and then go back to the old front, \"because they would recognize\" the Utinni as \"one of us\" (2026-12-22). [HISWORDS:3511]",
+   "statement": "When the ship lands, the old guns in sight turn to it once, and then go back to the old front, \"because they would recognize\" the Utinni as \"one of us\" (2026-12-22). [HISWORDS:3867]",
    "sources": {
-    "HISWORDS:3511": {
+    "HISWORDS:3867": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01PH7wxx7mZdTVGfbJuivQe4#3\", \"at\": \"2026-12-23T06:27:15Z\", \"kind\": \"card\", \"words\": \"(2) must be true, because they would recognize the Utinnin is \\\"one of us\\\" surprisingly (see lore)\", \"subjects\": [\"biome_warscar\", \"the_ship\"], \"about\": \"Warscar: guns turn only at landing; they know the Utinni as theirs\", \"question\": \"Warscar, the old battlefield: when nobody is moving, every old gun in sight of your landed ship slowly turns to point at it, and stays that way. Do you want that for good, or only as an arrival moment?\", \"picked\": [[\"Only at the landing\", \"Why: one great shiver when you arrive, then the guns go back to the old front. Buys a sharp first impression. Cost: the feeling fades after the first day.\"]], \"options\": [[\"For good (Recommended)\", \"Why: the old war never stopped watching you. Every quiet moment has a row of barrels aimed at home. Buys steady unease at no cost in play. Cost: players may get used to it. My pick: it is the strongest single picture in the biome.\"], [\"Only at the landing\", \"Why: one great shiver when you arrive, then the guns go back to the old front. Buys a sharp first impression. Cost: the feeling fades after the first day.\"], [\"They lose interest, then return\", \"Why: they drift away over days and all snap back when you do something loud. Buys surprise that repeats. Cost: more to build, and the trigger must be easy to notice.\"]]}"
@@ -206,9 +206,9 @@
    }
   },
   {
-   "statement": "What the curse is: \"a real cost tempting the crew back, unsettling discoveries, and the battlefield defeating confidence\" (2026-11-10). [HISWORDS:2488]",
+   "statement": "What the curse is: \"a real cost tempting the crew back, unsettling discoveries, and the battlefield defeating confidence\" (2026-11-10). [HISWORDS:2838]",
    "sources": {
-    "HISWORDS:2488": {
+    "HISWORDS:2838": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Warscar/rewrite_choices.md:397.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"a real cost tempting the crew back, unsettling discoveries, and the battlefield defeating confidence\", \"subjects\": [\"biome_warscar\"], \"about\": \"the Warscar's curse: real cost, unsettling finds, broken confidence\", \"context\": \"His card on what the curse of the Warscar is.\"}"
@@ -217,9 +217,9 @@
    }
   },
   {
-   "statement": "The mark is a \"permanent mood hit AND nightmares... leaving the map ends the nightmares, never the mark\" (date not recorded). [HISWORDS:171]",
+   "statement": "The mark is a \"permanent mood hit AND nightmares... leaving the map ends the nightmares, never the mark\" (date not recorded). [HISWORDS:186]",
    "sources": {
-    "HISWORDS:171": {
+    "HISWORDS:186": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/SCARLANDS_MECHANICS_2.md:259.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"both — permanent mood hit AND nightmares... leaving the map ends the nightmares, never the mark\", \"subjects\": [\"biome_warscar\"], \"about\": \"permanent mood hit and nightmares; leaving ends nightmares, never the mark\", \"context\": \"His ruling on the mark that the Scarlands, now the Warscar, leaves on people.\"}"
@@ -240,9 +240,9 @@
    }
   },
   {
-   "statement": "An ambush \"may begin while attention is elsewhere, without a guaranteed advance message\" (2026-11-10). [HISWORDS:2489]",
+   "statement": "An ambush \"may begin while attention is elsewhere, without a guaranteed advance message\" (2026-11-10). [HISWORDS:2839]",
    "sources": {
-    "HISWORDS:2489": {
+    "HISWORDS:2839": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Warscar/rewrite_choices.md:397.2\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"may begin while attention is elsewhere, without a guaranteed advance message\", \"subjects\": [\"biome_warscar\"], \"about\": \"a Warscar ambush may begin without a warning message\", \"context\": \"His card on how the invisible hunter of the Warscar attacks.\"}"
@@ -263,9 +263,9 @@
    }
   },
   {
-   "statement": "The Forgotten Sentinels \"defend, never raid, never pursue past their lines, and never explain\" (2026-09-10). [HISWORDS:787]",
+   "statement": "The Forgotten Sentinels \"defend, never raid, never pursue past their lines, and never explain\" (2026-09-10). [HISWORDS:1028]",
    "sources": {
-    "HISWORDS:787": {
+    "HISWORDS:1028": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Warscar/design.md:290.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The Forgotten Sentinels defend, never raid, never pursue past their lines, and never explain.\", \"subjects\": [\"deep_history\", \"biome_warscar\", \"droids\"], \"about\": \"the Forgotten Sentinels defend, never raid and never explain\", \"context\": \"He was speaking of the old machines that guard the planet's strongpoints.\"}"
@@ -285,9 +285,9 @@
    }
   },
   {
-   "statement": "The electric tick stays tiny, at 0.2 cells, and comes in large numbers. The swarm sparks and crackles, so that a player sees the group (2026-12-23). [HISWORDS:3653]",
+   "statement": "The electric tick stays tiny, at 0.2 cells, and comes in large numbers. The swarm sparks and crackles, so that a player sees the group (2026-12-23). [HISWORDS:4009]",
    "sources": {
-    "HISWORDS:3653": {
+    "HISWORDS:4009": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01PizHfustGMHV3rkBG9uEDw#2\", \"at\": \"2026-12-23T23:20:22Z\", \"kind\": \"card\", \"words\": \"Keep it tiny, show the swarm (Recommended)\", \"subjects\": [\"creatures\", \"biome_warscar\"], \"about\": \"electric ticks stay tiny, and the swarm sparks and crackles\", \"question\": \"The electric tick lives in the Warscar. You ordered it at 0.2 cells and \\\"come in large numbers\\\". A reviewer looking at the game could not find a single one beside a colonist at that size. How big should the electric tick be?\", \"picked\": [[\"Keep it tiny, show the swarm (Recommended)\", \"To keep your order and still see the danger. Ticks stay at 0.2, but swarms spark and crackle so you spot the group. Costs a small effect to build, and a lone tick stays hard to see. My pick: it solves the problem without changing your size.\"]], \"options\": [[\"Keep it tiny, show the swarm (Recommended)\", \"To keep your order and still see the danger. Ticks stay at 0.2, but swarms spark and crackle so you spot the group. Costs a small effect to build, and a lone tick stays hard to see. My pick: it solves the problem without changing your size.\"], [\"About half a cell\", \"For easy reading and clicking. Each tick is visible by itself, at 0.45 to 0.55 cells. Quickest fix; costs the feel of tiny vermin, and a large swarm fills more of the screen.\"], [\"Leave it exactly as it is\", \"For the surprise of something you feel before you see. Nothing changes. Costs clarity: players may take damage with no idea where it came from.\"]]}"
@@ -1012,9 +1012,9 @@
    }
   },
   {
-   "statement": "The lacquered cloak is film scraped from a beast of the Warscar. It hides a wearer who stands still (2026-12-24). [HISWORDS:3774]",
+   "statement": "The lacquered cloak is film scraped from a beast of the Warscar. It hides a wearer who stands still (2026-12-24). [HISWORDS:4130]",
    "sources": {
-    "HISWORDS:3774": {
+    "HISWORDS:4130": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#3\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"The lacquered cloak (Recommended)\", \"subjects\": [\"the_story\", \"technology_and_arms\", \"biome_warscar\"], \"about\": \"the lacquered cloak hides the rescued Helix from the Spire's machines\", \"question\": \"The old guard machines in the Spire see the forgery in the light and shoot. You want the thing that hides the rescued Helix to exist in the world already. Your game has a lacquered cloak: film scraped from a Warscar beast that bends light and hides a wearer who stands still. What should get them past the machines?\", \"picked\": [[\"The lacquered cloak (Recommended)\", \"Why: it is real, it is yours to keep, and it is earned elsewhere. It works only while standing still, so you walk them out from pause to pause as the machines look away. Costs: you must have hunted in the Warscar first, or buy one. My pick: a tense walk out, with nothing invented.\"]], \"options\": [[\"The lacquered cloak (Recommended)\", \"Why: it is real, it is yours to keep, and it is earned elsewhere. It works only while standing still, so you walk them out from pause to pause as the machines look away. Costs: you must have hunted in the Warscar first, or buy one. My pick: a tense walk out, with nothing invented.\"], [\"Dark brought from the Abyss\", \"Why: the machines need light, so carry real darkness. Buys: the most poetic answer, and it ties two far lands together. Costs: I found no carried dark in the Abyss design, so it needs inventing, and it could break other places.\"], [\"Any of several ways\", \"Why: reward whatever the crew already owns: the cloak, smoke, a power cut or covering the windows. Buys: it feels clever every time. Costs: the most to build and test, and no single way is special.\"]], \"replaced_by\": [{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"part\": \"that machines and the Helix stand in the Spire\"}]}"
@@ -1045,9 +1045,9 @@
    }
   },
   {
-   "statement": "\"Ancient dangers, plentiful — and ALL already opened and destroyed.\" (date not recorded) [HISWORDS:141]",
+   "statement": "\"Ancient dangers, plentiful — and ALL already opened and destroyed.\" (date not recorded) [HISWORDS:154]",
    "sources": {
-    "HISWORDS:141": {
+    "HISWORDS:154": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Warscar/design.md:165.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Ancient dangers, plentiful — and ALL already opened and destroyed.\", \"subjects\": [\"biome_warscar\", \"deep_history\"], \"about\": \"ancient dangers are plentiful, but all already opened and destroyed\", \"context\": \"He was speaking of the Warscar.\"}"

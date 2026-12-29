@@ -9,21 +9,21 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - **What its poison is not:** radiation and heavy metals are the mark of the Wastes and not of the Warscar. [RULINGS:160] [RULINGS:169]
 - The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:158-175]
 - Warscar is the last stand that defended the Rust Cathedral. What remains there still serves the Cathedral's mind and its Rakatan masters. [HISTORY:205-206]
-- The mechanoids are "the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech", so they are distinct from the droids of today (2026-12-23). [HISWORDS:3605]
-- When the ship lands, the old guns in sight turn to it once, and then go back to the old front, "because they would recognize" the Utinni as "one of us" (2026-12-22). [HISWORDS:3511]
+- "The Mechanoids are simply what the Rakatans used as their droids. They had labor and servitor kinds and war kinds. They were always at war, being an aggressive species. The ones that remain are likely broken servitor types." (2026-12-29) The war kinds are the ones that the intelligence of the Rust Cathedral made to fight the war: "They are its own tech (that's why they are distinct and different than droids of today)" (2026-12-23). [ANSWERS:75]
+- When the ship lands, the old guns in sight turn to it once, and then go back to the old front, "because they would recognize" the Utinni as "one of us" (2026-12-22). [HISWORDS:3867]
 - It is a biome of many tiles on the world map, not one place. Whatever is made for it must hold on every tile. [SAID:1659]
 - The enemy here is known: the Assailants, a bioweapon that attacked the planet from the night side to the day side, took over all flesh, and made battle flesh as powerful as the mechanoids of the Rakatan defenders. It took their embankments and everything else. [SAID:1659]
 - The reason to come is the story of the war and "fabulous technology". What seeps in here is poison. [WORDS:12-14]
 - The colour of its pools is not life: it is reaction and acid. [WORDS:15]
 - The signature is the mark: the curse that everyone who scavenges here learns. It builds with the time spent here. [DESIGN:523-524]
-- What the curse is: "a real cost tempting the crew back, unsettling discoveries, and the battlefield defeating confidence" (2026-11-10). [HISWORDS:2488]
-- The mark is a "permanent mood hit AND nightmares... leaving the map ends the nightmares, never the mark" (date not recorded). [HISWORDS:171]
+- What the curse is: "a real cost tempting the crew back, unsettling discoveries, and the battlefield defeating confidence" (2026-11-10). [HISWORDS:2838]
+- The mark is a "permanent mood hit AND nightmares... leaving the map ends the nightmares, never the mark" (date not recorded). [HISWORDS:186]
 - A person who travels alone accepts an ambush. Companions and local clues protect. [WORDS:19-20]
-- An ambush "may begin while attention is elsewhere, without a guaranteed advance message" (2026-11-10). [HISWORDS:2489]
+- An ambush "may begin while attention is elsewhere, without a guaranteed advance message" (2026-11-10). [HISWORDS:2839]
 - The plated grazers care little about weapons or about anything, until the madness comes, as it must. [WORDS:16-17]
-- The Forgotten Sentinels "defend, never raid, never pursue past their lines, and never explain" (2026-09-10). [HISWORDS:787]
+- The Forgotten Sentinels "defend, never raid, never pursue past their lines, and never explain" (2026-09-10). [HISWORDS:1028]
 - Invisible hunters live here. [WORDS:18]
-- The electric tick stays tiny, at 0.2 cells, and comes in large numbers. The swarm sparks and crackles, so that a player sees the group (2026-12-23). [HISWORDS:3653]
+- The electric tick stays tiny, at 0.2 cells, and comes in large numbers. The swarm sparks and crackles, so that a player sees the group (2026-12-23). [HISWORDS:4009]
 - The rakeshank, wonderfully grotesque, lives here. [WORDS:27]
 - The kneeling machines are droids that left their owners, ran away and died slowly, and each is a strange case inside. [WORDS:21-22]
 - A shield generator that is present and still works is salvage. [WORDS:23-24]
@@ -81,13 +81,13 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - Off since 2026-12-22: sweeping war dust and all its uses; the four pool liquids (dielectric gel, etchant, medical coagulant, bloom liquor); glower shield panels; the wall panels in the old tongue and their transcriptions; the Deserter's Welcome, Open Boast and Vindication Walk rites; pilgrim camps and journals; special habits for each woken deserter (their written lives stay). [OFF:76]
 - Stays: the reaction pools in four phases, as scenery and danger; repair of an old-line turret; the aerosol screen, which a crew can build; the deserter that walks in; visiting vozzik; the scar roach; the rimclaw; the lacquered cloak; the stench of the bileworm. [OFF:77] [OFF:79]
-- The lacquered cloak is film scraped from a beast of the Warscar. It hides a wearer who stands still (2026-12-24). [HISWORDS:3774]
+- The lacquered cloak is film scraped from a beast of the Warscar. It hides a wearer who stands still (2026-12-24). [HISWORDS:4130]
 
 ## His answers of 2026-12-25
 
 - Of the Assailant's dead only their bones and bony armour remain: they are thousands of years old. They were huge, horrible, twisted, asymmetric creatures, all claws and fangs, with bloated bodies and thick armour plates up front. They do not look like biological versions of technology. The flesh adapted as it went, until the moment it burned. [WORDS:49]
 - Many walls were raised: a new one behind where the last one fell. So each map tile can have something of a wall in it. [WORDS:51]
-- "Ancient dangers, plentiful — and ALL already opened and destroyed." (date not recorded) [HISWORDS:141]
+- "Ancient dangers, plentiful — and ALL already opened and destroyed." (date not recorded) [HISWORDS:154]
 - The Assailant infested the machines, corrupted them, disabled them and opened them. The machines were not a barrier or protection. It did not fuse with them: it lobotomized them. [WORDS:53]
 - No sealed jar of the weapon lies in the Warscar: the War Lab is that jar, later in the story. [WORDS:55]
 - There are dangers aplenty in the Warscar, and they are not the Assailant enemies. Fleshy aberrations may be present: they are pathetic remnants of the old Assailants, as the Rakatan survivor children of the ancient dangers are pale reflections of their ancestors. [WORDS:55]
@@ -156,3 +156,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CAST | `old-designs:design/Jawa/worldbuilding/biomes/warscar_bedazzle_cast_2026-09-30.md` |
 | CHOICES | `old-designs:design/concepts/Warscar/rewrite_choices.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md` |
