@@ -387,6 +387,49 @@ def t_a_search_through_git_history_is_sent_to_lore(self):
     self.assertEqual(run("git log --oneline -5 -- design/")[0], 0)
 
 
+def t_a_thing_on_a_replaced_line_brings_the_new_line_only(self):
+    """2026-12-28, 5:24 PM: a named thing that rests on a line with a replaced text broke every question that named the thing."""
+    db = LI.open_file(write=True)
+    src, line = db.execute("SELECT r.src, r.line FROM row r JOIN src s ON s.id = r.src WHERE r.kind = 'truth' AND r.text LIKE 'The Kiln was%'").fetchone()
+    LI._put(db, src, "truth", [(line, "OLD", "2026-10-01", "", "The world", "REPLACED 2026-10-01: the Kiln was a Wookiee town", "", None)])
+    db.commit()
+    code, out = self.ask("tell me of Glowglass Kiln")
+    self.assertEqual(code, 0, out)
+    self.assertNotIn("Wookiee", out)
+
+
+def t_a_question_reads_one_state_of_the_file(self):
+    """A refresh that ends while a question is read gives its row numbers to other rows."""
+    db = LI.open_file()
+    before = db.execute("SELECT id, kind, text FROM row ORDER BY id").fetchall()
+    self.write(self.rm, "design/truestore/the_world.md", PAGE.replace("Kiln", "Oven"))
+    self.commit(self.rm, "four")
+    LI.refresh(self.rm)
+    self.assertEqual(db.execute("SELECT id, kind, text FROM row ORDER BY id").fetchall(), before)
+    self.assertNotEqual(LI.open_file().execute("SELECT id, kind, text FROM row ORDER BY id").fetchall(), before)
+
+
+def t_a_long_first_embedding_keeps_its_work(self):
+    """On a machine with no graphics card the first embedding takes half an hour (Guardian, 2026-12-28); a restart must not begin again."""
+    LI.open_file(write=True).close()
+    db = LI.open_file(write=True)
+    db.execute("DELETE FROM vec")
+    db.commit()
+    db.close()
+    done = []
+
+    class Stops(ToyEmbedder):
+        def vectors(self, texts):
+            if done:
+                raise RuntimeError("the machine went off")
+            done.append(len(texts))
+            return super().vectors(texts)
+    with patch.object(LI, "BATCH", 2), patch.object(LM, "Embedder", Stops):
+        with self.assertRaises(RuntimeError):
+            LI.embed()
+    self.assertEqual(LI.open_file().execute("SELECT COUNT(*) FROM vec").fetchone()[0], 2)
+
+
 def t_launcher_uses_the_setup_home(self):
     with tempfile.TemporaryDirectory() as folder:
         helper = Path(folder, "dev/Lodestar/bin/lib/agent_storage.py")
@@ -513,6 +556,9 @@ def main():
                  t_a_names_row_that_rests_on_nothing_is_told,
                  t_an_open_line_needs_its_questions,
                  t_a_search_through_git_history_is_sent_to_lore,
+                 t_a_thing_on_a_replaced_line_brings_the_new_line_only,
+                 t_a_question_reads_one_state_of_the_file,
+                 t_a_long_first_embedding_keeps_its_work,
                  t_launcher_uses_the_setup_home, t_failed_fresh_search_reports_why,
                  t_exact_settlement_name_can_answer_without_models, t_missing_asked_page_reports_why,
                  t_short_game_description_is_exported, t_score_does_not_credit_a_blind_look,

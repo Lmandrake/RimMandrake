@@ -70,6 +70,11 @@ the machine's own Python for them), `lore_asked.py` (the questions behind an OPE
   (On 2026-12-28 at 4:18 PM such a repo emptied it for eight minutes, and at 4:45 PM one with the name of the real repo did.)
 - **a-new-form-makes-a-new-file.** When the reader changes, the lore goes to a new file and the vectors go along, so an old clone and a
   new one never undo each other. A file of an older form that nobody wrote for a week is deleted.
+- **a-thing-on-a-replaced-line-brings-the-new-line-only.** The text that a fact replaced stands at the same line, marked OLD.
+- **a-question-reads-one-state-of-the-file.** A refresh that ends meanwhile changes nothing under it.
+- **a-long-first-embedding-keeps-its-work.** On a machine with no graphics card each batch of a long embedding is stored, so a restart
+  goes on from there. The few texts of a landing go in with their rows, or not at all.
+- **one-fact-on-two-pages-is-printed-once.** (The tie is on the page of the facts.)
 - **a-clone-with-no-origin-main-could-not-look.** The file is never made from a commit that did not land.
 - **a-brief-names-the-command.** The Truestore section of a brief sends the run to `./lore` for every other question of the world.
 - **a-broken-refresh-leaves-the-old-file.** A refresh that fails changes nothing, and the next answer says the cause.
@@ -99,10 +104,13 @@ and the 30 of `fresh` were scored once, after the tuning on `mine`):
 | all | 60 | 31 | 38 | 53 |
 | of these the 30 `fresh` | 30 | 13 | 20 | 25 |
 
+Scored again at 5:32 PM of the same day, after the pages had changed: 53 of 60, grep 29, plain word search 38. Two questions got a
+new right answer first, because his words and a tie had moved it.
+
 "grep" is the set of lines that hold every word of the question. It passes "nobody has said" because it finds nothing for most
 questions.
 
-- One question as a whole command: 2.0 to 2.8 s warm and 2.8 s cold, with 11 to 17 other processes at work on the machine; most
+- One question as a whole command: 1.5 to 1.6 s at 5:32 PM; before that 2.0 to 2.8 s warm and 2.8 s cold, with 11 to 17 other processes at work on the machine; most
   of it is the pair model on 3 threads. The search inside one process: 1.1 s in the middle, 2.6 s at most.
 - The first full build: 23 s for the words of all sources, then about 60 s for 51,350 texts on the graphics card. A refresh
   after 26 changed sources and 7,030 new texts: 7 s.

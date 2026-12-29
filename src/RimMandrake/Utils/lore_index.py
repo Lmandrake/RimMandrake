@@ -91,7 +91,9 @@ def open_file(write=False):
         return db
     if not os.path.exists(path()):
         raise CouldNotLook("the lore file of this machine is not made yet: %s" % path())
-    return sqlite3.connect("file:%s?mode=ro" % path(), uri=True, timeout=30)     # budget: danger=a file that is locked for good hangs each question; evidence=a reader does not wait for a writer in WAL; longest=1s
+    db = sqlite3.connect("file:%s?mode=ro" % path(), uri=True, timeout=30)     # budget: danger=a file that is locked for good hangs each question; evidence=a reader does not wait for a writer in WAL; longest=1s
+    db.execute("BEGIN")         # a question reads one state of the file to its end, while a refresh writes the next one
+    return db
 
 
 def meta(db):
@@ -588,6 +590,8 @@ def _embed(db, tell):
             vectors = model.vectors([embed_text(*r[1:]) for r in some])
             db.executemany("INSERT OR REPLACE INTO vec VALUES (?, ?)", [(r[0], v.tobytes()) for r, v in zip(some, vectors)])
             count += len(some)
+            if len(owed) > BATCH:
+                db.commit()         # half an hour of work on a machine with no card: a restart goes on from here
         _pack(db, part, kinds)
     db.execute("DELETE FROM vec WHERE hash NOT IN (SELECT hash FROM row)")
     db.execute("INSERT OR REPLACE INTO meta VALUES ('vectors', 'all')")

@@ -131,7 +131,7 @@ def rests_on(db, thing):
         if at.get("id"):
             got = db.execute("SELECT id FROM row WHERE who = ? AND kind = 'his'", (at["id"],)).fetchall()
         else:
-            got = db.execute("SELECT r.id FROM row r JOIN src s ON s.id = r.src WHERE s.path = ? AND s.kind = 'truth' AND r.line = ?",
+            got = db.execute("SELECT r.id FROM row r JOIN src s ON s.id = r.src WHERE s.path = ? AND r.kind = 'truth' AND r.line = ?",
                              ("%s/%s" % (LI.PAGES, at["page"]), at["line"])).fetchall()
         out += [i for (i,) in got if i not in out]
     return out
