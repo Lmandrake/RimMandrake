@@ -669,7 +669,7 @@
    }
   },
   {
-   "statement": "Natural drinking water is always defended, and the water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93]",
+   "statement": "Natural drinking water is defended nearly everywhere: a source that nobody defends is \"exceptionally rare\" in the wild (2026-09-02). The water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93] [WORDS:50-52]",
    "sources": {
     "WORLD:91-93": {
      "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
@@ -677,6 +677,14 @@
       "2. **Natural potable water is always DEFENDED** — the defenders' presence is",
       "   explained by the water. Manufactured/stored water (vaporator farms, the",
       "   player's stills) is exempt — W4."
+     ]
+    },
+    "WORDS:50-52": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02, on water: \"how each race celebrates, protects, shared, or isolates its water is the most defining characteristic of",
+      "  the faction architecture and settlement design. It should be exceptionally rare to have an undefended potable water source in the",
+      "  wilderness.\" (`old-designs:design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`, as are the next four)"
      ]
     }
    }

@@ -58,7 +58,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]
 - The three water seas are the Scald, the Twilight Sea and the Grey Sea. The Scald is freshwater, and the rivers flow out of it (2026-09-12); its water is boiling and nobody can drink it. The Twilight Sea and the Grey Sea are far saltier than any sea should be: they give food and mass, never drink. [HISWORDS:849] [WORLD:30-32]
 - Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]
-- Natural drinking water is always defended, and the water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93]
+- Natural drinking water is defended nearly everywhere: a source that nobody defends is "exceptionally rare" in the wild (2026-09-02). The water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93] [WORDS:50-52]
 - Most desert water is salt or fouled. [WORLD:94]
 - A native creature never grows thirsty from the water of its own biome. For the player, the Scald's water can never be drunk. [BIOMES:98-99]
 - Plants grow freakishly fast wherever they have water and enough light, desert plants too. At the terminator, weak light holds growth back. On the night side nothing grows fast. [WORLD:80-83]
@@ -189,3 +189,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | GEO | `design/RimMandrake/world_remake_2026-10-19/16_geo_landmarks.md` |
 | PHYSAUD | `old-designs:design/RimMandrake/world_physics_audit_2026-10-20.md` |
 | RIVERNAMES | `old-designs:design/Jawa/worldbuilding/data/river_ledger.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |

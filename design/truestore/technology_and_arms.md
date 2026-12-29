@@ -181,7 +181,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | WVISION | `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` |
 | CARBON | `old-designs:design/Jawa/carbonite_trophy_mod.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
-| SACRED | `design/concepts/SacredRepair/design.md` |
+| SACRED | `old-designs:design/concepts/SacredRepair/design.md` |
 | MASS | `old-designs:design/Jawa/worldbuilding/creature_normalization_doctrine.md` |
 | BEASTS | `old-designs:design/Jawa/worldbuilding/beast_normalization_spec.md` |
 | PARADIGM | `design/RimMandrake/balance_paradigm.md` |
