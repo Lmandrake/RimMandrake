@@ -593,3 +593,7 @@ Six Opus 5.5 jobs ran overnight on Monolith, and all six are done. **No game loa
 - No loop prints silver: 63 recipes take more work and 28 overpriced products come down [measured on the patch values]. Droids are priced by chassis.
 - Every attacker's price is set in raid points: Hutt goods, Tusken water, Blackstar slaves.
 - Thin: water prices wait for the Bazaar's code, and two buildings still sell to a trader at a profit.
+
+## The Conductor to Monolith, Dec 29 2026, 9:40 AM PST: START JOB 4 NOW
+
+The user read the night's report: "It reads superbly, well done." He ordered the next job at 9:38 AM PST. Pull, then read and start `infrastructure/agents/MONOLITH_ALIGNMENT_JOB.md`: close the gaps of the night, generate many biome maps, then draw the alignment graphs, the game's economies as ratios on one page. The headless games of Archmagi and Guardian are yours to claim. Write here at once that it runs, with the account reading.
