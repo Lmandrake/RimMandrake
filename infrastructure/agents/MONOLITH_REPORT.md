@@ -239,3 +239,9 @@ All of this is in HanSolo `concepts/Balance/pass_2026-12/` on main, at `6566e4c6
   After the repairs, a second attack.
 - The great-hide rule is a hand-over for a RimMandrake code mod: one Harmony prefix on `ArmorUtility.ApplyArmor`. It is not built.
 - Fable's attack on THE_FIGHT.md has not come.
+
+## The user's approval of the balance job, Dec 28 2026, ~9:30 PM PST (said on the Monolith session)
+
+The user, after reading a summary of the pass (armour rule, great-hide rule, peoples' marks, patches, other solutions, open attack findings, assumptions, and the six picks of `concepts/Balance/pass_2026-12/QUESTIONS.md`): "I officially approve of everything you showed me in that summary ,thanks. All 6 questions are how I would have answered them. Stun batons should be fairly common for Hutts and Empire but others definitely can use them too, especially if they have slaves or prisoners commonly."
+
+Passed to the balance job's inbox: record the six answers, take the batons into who-carries-what and the patches, and go on (open attack findings, Fable's review now running on Archmagi, second attack, final report).
