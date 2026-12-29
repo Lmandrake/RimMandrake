@@ -17,9 +17,9 @@
  ],
  "statements": [
   {
-   "statement": "**The Spire is the Forge.** They are one works and never two places. \"The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it\", which forms its own \"volcano-like\" biome (2026-12-28). [HISWORDS:4467]",
+   "statement": "**The Spire is the Forge.** They are one works and never two places. \"The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it\", which forms its own \"volcano-like\" biome (2026-12-28). [HISWORDS:4471]",
    "sources": {
-    "HISWORDS:4467": {
+    "HISWORDS:4471": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#3\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"So the Spire IS the Forge. I keep saying this. The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it that forms its own volcano-like viome, right? And no, you can never go down below the surface in this game. One could in principle, but not here, not now.\", \"question\": \"You said the real machinery lies deep down, grown into the crust and touching the mantle. The crew sees only the pools and works on the surface today. Can a crew ever go down there?\", \"options\": [[\"Seen, never entered (Recommended)\", \"Why: scale is strongest when nobody reaches the end of it. A crew looks down a shaft, hears it, or finds a gate that heals shut. You get awe at small cost. You pay: players will want in and cannot get in. My pick: the Spire and the War Lab already are the big places to enter.\"], [\"One small part, one time\", \"Why: a reward for a crew that beats a healing gate before it closes. You get one unforgettable visit. You pay: a new underground map, its dangers and its art, in a later version.\"], [\"A full dungeon\", \"Why: it is the heart of the greatest works on the planet. You get a third major ruin. You pay: the most work by far, and it competes with the War Lab as the climax.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"the Spire is the Forge, high above it; nobody ever goes down below the surface\"}"
@@ -28,9 +28,9 @@
    }
   },
   {
-   "statement": "Nobody ever goes below the surface: \"you can never go down below the surface in this game. One could in principle, but not here, not now.\" (2026-12-28) [HISWORDS:4467]",
+   "statement": "Nobody ever goes below the surface: \"you can never go down below the surface in this game. One could in principle, but not here, not now.\" (2026-12-28) [HISWORDS:4471]",
    "sources": {
-    "HISWORDS:4467": {
+    "HISWORDS:4471": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#3\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"So the Spire IS the Forge. I keep saying this. The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it that forms its own volcano-like viome, right? And no, you can never go down below the surface in this game. One could in principle, but not here, not now.\", \"question\": \"You said the real machinery lies deep down, grown into the crust and touching the mantle. The crew sees only the pools and works on the surface today. Can a crew ever go down there?\", \"options\": [[\"Seen, never entered (Recommended)\", \"Why: scale is strongest when nobody reaches the end of it. A crew looks down a shaft, hears it, or finds a gate that heals shut. You get awe at small cost. You pay: players will want in and cannot get in. My pick: the Spire and the War Lab already are the big places to enter.\"], [\"One small part, one time\", \"Why: a reward for a crew that beats a healing gate before it closes. You get one unforgettable visit. You pay: a new underground map, its dangers and its art, in a later version.\"], [\"A full dungeon\", \"Why: it is the heart of the greatest works on the planet. You get a third major ruin. You pay: the most work by far, and it competes with the War Lab as the climax.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"the Spire is the Forge, high above it; nobody ever goes down below the surface\"}"
@@ -39,9 +39,9 @@
    }
   },
   {
-   "statement": "The mountain is \"Impact ring, then drilled\": \"The strike cracked the crust and raised the ring; the makers bored where the mantle was already near.\" The strike is the asteroid that made the Scald. Some natural, crooked rock stays beside the straight-edged works. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4465]",
+   "statement": "The mountain is \"Impact ring, then drilled\": \"The strike cracked the crust and raised the ring; the makers bored where the mantle was already near.\" The strike is the asteroid that made the Scald. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4469]",
    "sources": {
-    "HISWORDS:4465": {
+    "HISWORDS:4469": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#1\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"Impact ring, then drilled (Recommended)\", \"question\": \"You said the asteroid made the Scald basin and raised its mountains. I measured the world save: every Forge tile lies within about 5 degrees of the Scald's shore, so the Forge stands on or beside that ring. My new design page said something else: that the Forge mountain is a heap of rock dug out of the makers' great shaft into the mantle.  What is the Forge mountain?\", \"picked\": [[\"Impact ring, then drilled (Recommended)\", \"Why: it joins your asteroid to the Forge. The strike cracked the crust and raised the ring; the makers bored where the mantle was already near. You get one history for the Scald and the Forge. You pay: some natural, crooked rock stays beside the straight-edged works. My pick: it follows your new words most closely.\"]], \"options\": [[\"Impact ring, then drilled (Recommended)\", \"Why: it joins your asteroid to the Forge. The strike cracked the crust and raised the ring; the makers bored where the mantle was already near. You get one history for the Scald and the Forge. You pay: some natural, crooked rock stays beside the straight-edged works. My pick: it follows your new words most closely.\"], [\"A heap of dug-out rock\", \"Why: nothing on the mountain is natural, so its size shows how deep the makers dug. You get the strangest place. You pay: the Forge has its own origin, apart from the Scald's ring next to it.\"], [\"The asteroid itself\", \"Why: the mountain is a piece of the asteroid that they threw, and the works eat it as ore. You get a reason for the rare metals. You pay: it weakens your line that the metals are refined out of the mantle.\"]], \"subjects\": [\"biome_the_forge\", \"biome_the_scald\", \"deep_history\"], \"about\": \"the Forge mountain: the asteroid raised the ring at the Scald, and the makers bored there\"}"
@@ -73,20 +73,32 @@
    }
   },
   {
-   "statement": "No giant forged anything here, and no smithy stands here. The giant tools that lie about are \"vast machines and manipulators the size of buildings and hills\" (2026-12-28). [FANSWERS:28]",
+   "statement": "No giant forged anything here, and no smithy stands here. The giant tools are \"vast machines and manipulators the size of buildings and hills\" (2026-12-28). They show only in places, out of the rock or the lava, and none of them is a droid-style arm (2026-12-29). [HISWORDS:4458] [HISWORDS:4476] [HISWORDS:4479]",
    "sources": {
-    "FANSWERS:28": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
+    "HISWORDS:4458": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "1. Asked how many of the gods' giant tools a player should see: \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\""
+      "{\"id\": \"toolu_01X74KSkzaMPaxRk1mutfhCW#1\", \"at\": \"2026-12-28T20:39:09Z\", \"kind\": \"card\", \"words\": \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\", \"question\": \"GIANT TOOLS. The Forge is a mountain where gods once cast huge things. Every map has their anvil, a flat stone table so big that your ship lands on it. The plan also leaves giant tools lying about on one map in three: tongs 74 squares long that bridge the lava, a ladle with metal set hard inside, a chain running off the map. One hammer exists in the whole world. You once called the Rust Cathedral's mazes very literal.  How many of the gods' tools should a player see?\", \"options\": [[\"A tool on one map in three (Recommended)\", \"Why: rare tools stay a shock. You get: one look at the tongs shows how big the hand was, and some are useful as bridges or metal. You pay: several large pieces of art. My pick: the best proof of scale, without crowding the place.\"], [\"No tools, only the anvil\", \"Why: mystery beats explanation. You get: a colder, stranger mountain, with a plain table and no horn or holes. You pay: many players will never realise that giants worked here.\"], [\"A tool on most maps\", \"Why: it is the most striking thing here, so show it. You get: nearly every landing has a giant landmark. You pay: they become ordinary, and it feels more literal.\"]], \"subjects\": [\"biome_the_forge\", \"deep_history\"], \"about\": \"what the Forge is: the makers' planetary machines were building themselves; no literal giants; giant tools are vast machines\"}"
+     ]
+    },
+    "HISWORDS:4476": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261229T175400Z-e50c\", \"at\": \"2026-12-29T17:54:00Z\", \"kind\": \"typed\", \"words\": \"For the \\\"The Forge: a machine that was building itself.\\\" We defintely will NOT have massive droid-style arms \\\"building itself.\\\" It was building itself through Mechanoid labor as well as massive infrastructure more like megaconstruction project machinery. This place was a production factory, a smelting forge, and rising from that vast structure was the Spire: the black military and command center. If there are other things to rule from this sheet, ask me now before I close it.\", \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"no droid-style arms on the Forge; a production factory and smelting forge; the Spire is the black military and command center\"}"
+     ]
+    },
+    "HISWORDS:4479": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01YDfF2CG9nvSWK5Shy5QUqV#3\", \"at\": \"2026-12-29T18:10:37Z\", \"kind\": \"card\", \"words\": \"No, the Forge is mostly a volcanic place. The machinery pokes out of the rock in places, rises briefly from the lava while working, and otherwise sleeps. It is embedded into the rock, as this did not prevent its massive work in its day. To the player, the place looks more like a volcano that encrusted huge machinery that seems to have \\\"grown\\\" out of the rock in places. It does not need to read its purpose clearly. Enigmatic is excellent. It is not a \\\"modern\\\" technology at all.\", \"question\": \"The sheet's main idea is that each Forge map shows the works twice: a refinery line that still runs and burns on one side, and the same line half built on the other, where the ship lands. You now describe the place first as a production factory and smelting forge. How much of it should be unfinished?\", \"options\": [[\"Half of every map\", \"Why: a player always sees both what it did and what it was becoming. You get a safe, dry landing basin on every map, as drawn. You pay: every map has the same bones, and the factory looks only half as vast.\"], [\"Mostly working factory (Recommended)\", \"Why: it leads with your words, a factory and a smelting forge. You get dense works on each map, with one unfinished basin to land in and building sites only at the outer edge. You pay: the map plan must be drawn again. My pick because it follows what you said today.\"], [\"Two kinds of map\", \"Why: contrast between landings. You get finished factory maps near the Spire, and building-site maps farther out. You pay: two map plans to build and balance, and a crew that lands once sees only one half of the story.\"]], \"subjects\": [\"biome_the_forge\"], \"about\": \"the Forge is mostly a volcanic place that encrusted huge machinery; enigmatic, not modern technology\"}"
      ]
     }
    }
   },
   {
-   "statement": "The builders were stopped \"simply, by the coming of the Assailant bioweapon\". The war mind of the Spire put the factory in standby, because all effort went to the fight, \"and there it remains\" (2026-12-28). `deep_history.md` has the war, and the three minds that must never be confused. [HISWORDS:4464]",
+   "statement": "The builders were stopped \"simply, by the coming of the Assailant bioweapon\". The war mind of the Spire put the factory in standby, because all effort went to the fight, \"and there it remains\" (2026-12-28). `deep_history.md` has the war, and the three minds that must never be confused. [HISWORDS:4468]",
    "sources": {
-    "HISWORDS:4464": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -95,9 +107,9 @@
    }
   },
   {
-   "statement": "That the factory could wake is \"A fear, never an event\": \"the crew, the Helix and the Empire all know it could wake, and that drives them.\" Nothing and nobody wakes it in the campaign. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4468]",
+   "statement": "That the factory could wake is \"A fear, never an event\": \"the crew, the Helix and the Empire all know it could wake, and that drives them.\" Nothing and nobody wakes it in the campaign. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4472]",
    "sources": {
-    "HISWORDS:4468": {
+    "HISWORDS:4472": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#4\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"A fear, never an event (Recommended)\", \"question\": \"You said the War Mind put the factory in standby, and that the deep machinery may still work. Can anyone wake it during the campaign?\", \"picked\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"]], \"options\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"], [\"It stirs once\", \"Why: one moment proves that it is alive, such as one hill-sized machine finishing one movement. You get a sight nobody forgets. You pay: special art and code for one scene.\"], [\"The crew can wake it\", \"Why: it becomes a choice with the largest stakes on the planet. You get a new way for the campaign to turn. You pay: a whole new story branch to design and balance against the present endings.\"], [\"An enemy tries to wake it\", \"Why: the Empire or the Helix want an endless factory, and the crew can stop them. You get a mission with a clear villain. You pay: a new late quest, and that faction's plans must change.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\", \"deep_history\"], \"about\": \"everybody fears that the factory could wake, and it never does\"}"
@@ -106,21 +118,22 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-12-28): the standby is the reason for the weekly cycle of the mountain. The war mind of the Spire holds the works at their lowest setting, one batch a week. [NEWDEEP:72-73]",
+   "statement": "PROPOSED (the third design, 2026-12-29): the standby is the reason for the weekly cycle of the mountain: in standby, the one great machine under the mountain still runs one batch a week. [DEEPPASS:20-22]",
    "sources": {
-    "NEWDEEP:72-73": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+    "DEEPPASS:20-22": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
      "text": [
-      "out of stupidity. The works are in standby: the war mind of the Spire keeps the Well and the lines at their lowest",
-      "setting, one batch a week. That is the reason for the clock of the mountain. Also still running: the tenders, which keep the pans"
+      "**One great machine lies under the whole mountain. A map shows the mountain, and not the machine.** The makers grew",
+      "their machinery into the cracked rock of the ring. In standby it still runs one batch a week, and each batch leaves a",
+      "skin of new rock. So the mountain has grown over the machinery for a very long time, and a map is a piece of"
      ]
     }
    }
   },
   {
-   "statement": "The lava pools are part of how it works: they were \"great reservoirs of materials ready for processing\", in the way of Star Wars: \"VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal\" (2026-12-28). [HISWORDS:4464]",
+   "statement": "The lava pools are part of how it works: they were \"great reservoirs of materials ready for processing\", in the way of Star Wars: \"VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal\" (2026-12-28). [HISWORDS:4468]",
    "sources": {
-    "HISWORDS:4464": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -129,9 +142,9 @@
    }
   },
   {
-   "statement": "\"The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational\" (2026-12-28). [HISWORDS:4464]",
+   "statement": "\"The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational\" (2026-12-28). [HISWORDS:4468]",
    "sources": {
-    "HISWORDS:4464": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -140,9 +153,9 @@
    }
   },
   {
-   "statement": "\"Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates\" (2026-12-28). [HISWORDS:4464]",
+   "statement": "\"Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates\" (2026-12-28). [HISWORDS:4468]",
    "sources": {
-    "HISWORDS:4464": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -151,9 +164,9 @@
    }
   },
   {
-   "statement": "The burning gas is tibanna. The machines make it into tanks, and it leaks to the surface in a few places. Some of the floaters depend on it for their life cycle (2026-12-28). [HISWORDS:4464]",
+   "statement": "The burning gas is tibanna. The machines make it into tanks, and it leaks to the surface in a few places. Some of the floaters depend on it for their life cycle (2026-12-28). [HISWORDS:4468]",
    "sources": {
-    "HISWORDS:4464": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -162,9 +175,9 @@
    }
   },
   {
-   "statement": "Tibanna is \"mostly a world oddity\": it is not a place to refuel and not ammunition. A crew can suck it aboard into tanks and sell it \"for certain... profit!\" (2026-12-28). `trade_fuel_and_water.md` has the trade. [HISWORDS:4464]",
+   "statement": "Tibanna is \"mostly a world oddity\": it is not a place to refuel and not ammunition. A crew can suck it aboard into tanks and sell it \"for certain... profit!\" (2026-12-28). `trade_fuel_and_water.md` has the trade. [HISWORDS:4468]",
    "sources": {
-    "HISWORDS:4464": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -173,9 +186,9 @@
    }
   },
   {
-   "statement": "The Empire wants the gas of the Forge \"because it helps them equip their troops\" (2026-12-28, 3:27 PM PST). The old plot, in which the Empire holds the gas while everyone's ammunition runs out, is dropped. [HISWORDS:4470]",
+   "statement": "The Empire wants the gas of the Forge \"because it helps them equip their troops\" (2026-12-28, 3:27 PM PST). The old plot, in which the Empire holds the gas while everyone's ammunition runs out, is dropped. [HISWORDS:4474]",
    "sources": {
-    "HISWORDS:4470": {
+    "HISWORDS:4474": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
@@ -229,6 +242,36 @@
      "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
      "text": [
       "2. Asked what the old moulds hold: \"Floatstone is the natural result of what the 'lava' outside is made from: a material as strong as stone but as light as plastic, ideal for spaceships and megascale building projects. But that is a trivial material to their others. Some of the key Star Wars materials should be present here (see star wars material canon), slowly being refined out of the planet's mantle still. One of the most prized is the Orichalcum (sp), the incredibly structured metallic substance that can be controlled by Rakatan field emitters into Smart Metal that heals itself and even morphs into shapes on command.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Blocks of floatstone that a crew lays on the lava are stepping stones, and they last until the next melt. So the stone that a first landing takes home opens a place that is hard to reach on a later landing (his \"Agree with your other picks\" of 2026-12-29; the words are the design's). [HISWORDS:4482] [QUESTIONS:29-31]",
+   "sources": {
+    "HISWORDS:4482": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261229T192148Z-f59c\", \"at\": \"2026-12-29T19:21:48Z\", \"kind\": \"typed\", \"words\": \"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks. For the work animations walk: [Image #1] The north and south hammers are moving appropriately, but they're hitting with the side of the hammer. They need a redrawn hammer that shows the tool from a north/south vantage (butt up). North/south sickle still looks like it's being poked, not slashed from side to side. Brushing animations should be made wider and more vigorous everywhere as well. Using the crowbar on the floor looks odd. It should be differently oriented to look like they're prying something off near their own feet (ground level) rather than in front of them. Doctoring now shows a bandage bandaging, but it's drawn like a circular wad yoyo that's rotating around a fixed point. Please come up with several new concepts for what nursing and surgery should look like and show me in design animations first before we invest in more in-game testing here. Also consider many other work types. Pick axes have the same problem: need to be redrawn \\\"butt up\\\" and hammered straight down for N/S views, not use side of pickaxe. axes look pretty good. Cooking looks good, but the frying pan should have a much larger pan, currently has a tiny pan and long handle looks odd. Let's review more of these things in an animated sheet first before continuing this. Walk ended.\", \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"floatstone floats on water and on lava; yes to the four picks of the third Forge sheet (the part in the lake rises with the cracks, the Spire in the lava lake with one road, floatstone as stepping stones, the mountain grew over the machinery)\", \"passages\": {\"biome_the_forge\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"], \"the_story\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"]}}"
+     ]
+    },
+    "QUESTIONS:29-31": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/QUESTIONS_3.md",
+     "text": [
+      "- **Yes, as stepping stones that last until the next melt (my pick).** Your words make it \"as light as plastic\", and it",
+      "  does not burn. The stone that a first landing takes home opens the place that is hard to reach on a later landing.",
+      "  You pay: one more rule to build and to test, and a crew may try to bridge every river."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Floatstone floats, on water and on lava: \"Floatstone should float even on water, let alone Lava. It's VERY light and strong.\" (2026-12-29) [HISWORDS:4482]",
+   "sources": {
+    "HISWORDS:4482": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261229T192148Z-f59c\", \"at\": \"2026-12-29T19:21:48Z\", \"kind\": \"typed\", \"words\": \"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks. For the work animations walk: [Image #1] The north and south hammers are moving appropriately, but they're hitting with the side of the hammer. They need a redrawn hammer that shows the tool from a north/south vantage (butt up). North/south sickle still looks like it's being poked, not slashed from side to side. Brushing animations should be made wider and more vigorous everywhere as well. Using the crowbar on the floor looks odd. It should be differently oriented to look like they're prying something off near their own feet (ground level) rather than in front of them. Doctoring now shows a bandage bandaging, but it's drawn like a circular wad yoyo that's rotating around a fixed point. Please come up with several new concepts for what nursing and surgery should look like and show me in design animations first before we invest in more in-game testing here. Also consider many other work types. Pick axes have the same problem: need to be redrawn \\\"butt up\\\" and hammered straight down for N/S views, not use side of pickaxe. axes look pretty good. Cooking looks good, but the frying pan should have a much larger pan, currently has a tiny pan and long handle looks odd. Let's review more of these things in an animated sheet first before continuing this. Walk ended.\", \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"floatstone floats on water and on lava; yes to the four picks of the third Forge sheet (the part in the lake rises with the cracks, the Spire in the lava lake with one road, floatstone as stepping stones, the mountain grew over the machinery)\", \"passages\": {\"biome_the_forge\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"], \"the_story\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"]}}"
      ]
     }
    }
@@ -443,7 +486,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): it is a mountain with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god: that is their belief, and no anvil stands there. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54] [FANSWERS:28]",
+   "statement": "PROPOSED (the design of 2026-11-18, as far as the third design keeps it): it is a mountain with red seams and open lava below, skirts of ash, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god: that is their belief, and no anvil stands there. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54] [FANSWERS:28] [DEEPPASS:117-118]",
    "sources": {
     "DESIGN:30-33": {
      "file": "old-designs:design/concepts/TheForge/design.md",
@@ -474,6 +517,13 @@
      "text": [
       "1. Asked how many of the gods' giant tools a player should see: \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\""
      ]
+    },
+    "DEEPPASS:117-118": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "The cycle, its order, its lengths and its warnings stay as built. One turn takes five to seven days (Truestore,",
+      "proposed). The table adds what the part in the lake does. Picture: `one_landmark_asleep_rising_working.png`."
+     ]
     }
    }
   },
@@ -484,6 +534,44 @@
      "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
      "text": [
       "3. **How much of the works should be unfinished?** His own words, no pick: \"No, the Forge is mostly a volcanic place. The machinery pokes out of the rock in places, rises briefly from the lava while working, and otherwise sleeps. It is embedded into the rock, as this did not prevent its massive work in its day. To the player, the place looks more like a volcano that encrusted huge machinery that seems to have \"grown\" out of the rock in places. It does not need to read its purpose clearly. Enigmatic is excellent. It is not a \"modern\" technology at all.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The part of the machinery that lies in the lake of lava rises with the glowing cracks, at the end of the days of the crust. The cracks are that part as it comes up, and they draw its shape. The crew sees it from its safe landing ground, at the hour of its retreat, and nobody is ever close to it while it works (his \"Agree with your other picks\" of 2026-12-29; the words are the design's). [HISWORDS:4482] [QUESTIONS:10-12]",
+   "sources": {
+    "HISWORDS:4482": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261229T192148Z-f59c\", \"at\": \"2026-12-29T19:21:48Z\", \"kind\": \"typed\", \"words\": \"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks. For the work animations walk: [Image #1] The north and south hammers are moving appropriately, but they're hitting with the side of the hammer. They need a redrawn hammer that shows the tool from a north/south vantage (butt up). North/south sickle still looks like it's being poked, not slashed from side to side. Brushing animations should be made wider and more vigorous everywhere as well. Using the crowbar on the floor looks odd. It should be differently oriented to look like they're prying something off near their own feet (ground level) rather than in front of them. Doctoring now shows a bandage bandaging, but it's drawn like a circular wad yoyo that's rotating around a fixed point. Please come up with several new concepts for what nursing and surgery should look like and show me in design animations first before we invest in more in-game testing here. Also consider many other work types. Pick axes have the same problem: need to be redrawn \\\"butt up\\\" and hammered straight down for N/S views, not use side of pickaxe. axes look pretty good. Cooking looks good, but the frying pan should have a much larger pan, currently has a tiny pan and long handle looks odd. Let's review more of these things in an animated sheet first before continuing this. Walk ended.\", \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"floatstone floats on water and on lava; yes to the four picks of the third Forge sheet (the part in the lake rises with the cracks, the Spire in the lava lake with one road, floatstone as stepping stones, the mountain grew over the machinery)\", \"passages\": {\"biome_the_forge\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"], \"the_story\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"]}}"
+     ]
+    },
+    "QUESTIONS:10-12": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/QUESTIONS_3.md",
+     "text": [
+      "- **With the glowing cracks, at the end of the days of the crust (my pick).** The cracks of the built cycle are the",
+      "  part as it comes up, and they draw its shape. The crew sees the one great motion of the map at the hour of its retreat,",
+      "  from the shelf. You pay: nobody is ever close to it while it works."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mountain grew over the machinery. The makers grew the machinery into the cracked rock of the ring from the start; since the standby, each weekly batch has also left a skin of new rock, so that the mountain covers more each age. Only the part that still moves is clean (his \"Agree with your other picks\" of 2026-12-29; the words are the design's). [HISWORDS:4482] [QUESTIONS:38-40]",
+   "sources": {
+    "HISWORDS:4482": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261229T192148Z-f59c\", \"at\": \"2026-12-29T19:21:48Z\", \"kind\": \"typed\", \"words\": \"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks. For the work animations walk: [Image #1] The north and south hammers are moving appropriately, but they're hitting with the side of the hammer. They need a redrawn hammer that shows the tool from a north/south vantage (butt up). North/south sickle still looks like it's being poked, not slashed from side to side. Brushing animations should be made wider and more vigorous everywhere as well. Using the crowbar on the floor looks odd. It should be differently oriented to look like they're prying something off near their own feet (ground level) rather than in front of them. Doctoring now shows a bandage bandaging, but it's drawn like a circular wad yoyo that's rotating around a fixed point. Please come up with several new concepts for what nursing and surgery should look like and show me in design animations first before we invest in more in-game testing here. Also consider many other work types. Pick axes have the same problem: need to be redrawn \\\"butt up\\\" and hammered straight down for N/S views, not use side of pickaxe. axes look pretty good. Cooking looks good, but the frying pan should have a much larger pan, currently has a tiny pan and long handle looks odd. Let's review more of these things in an animated sheet first before continuing this. Walk ended.\", \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"floatstone floats on water and on lava; yes to the four picks of the third Forge sheet (the part in the lake rises with the cracks, the Spire in the lava lake with one road, floatstone as stepping stones, the mountain grew over the machinery)\", \"passages\": {\"biome_the_forge\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"], \"the_story\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"]}}"
+     ]
+    },
+    "QUESTIONS:38-40": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/QUESTIONS_3.md",
+     "text": [
+      "- **Both (my pick).** The makers grew the machinery into the cracked rock of the ring from the start. Since the standby,",
+      "  each weekly batch has also left a skin of new rock, so that the mountain covers more each age. You get a reason why",
+      "  only the part that still moves is clean. You pay: a player may ask why the machinery does not free itself."
      ]
     }
    }
@@ -539,17 +627,17 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-12-28): the plant still makes five stuffs, each at one place of a map: floatstone on the crust; zersium in the white scale of drains; doonium where the melt enters a great pan; cortosis round each live burner; and tibanna, the burning gas. [NEWDEEP:135-140]",
+   "statement": "PROPOSED (the third design, 2026-12-29): six things to take, each with its own place on a map: floatstone, in pale gardens on the crust; zersium, as blue beads in the white scale where the flood stands; doonium, as grey sinkers in the crust where the river of lava enters the lake; cortosis, as a brown crust on the black glazed ground round a gas throat; tibanna, at a throat that only leaks; and a broken worker, cut out of its cradle. [DEEPPASS:162-167]",
    "sources": {
-    "NEWDEEP:135-140": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+    "DEEPPASS:162-167": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
      "text": [
-      "| **Floatstone** (yours) | pale clumps on the crust of every live pan, in the days of the gardens | cut it and carry it off before the melt (as built) | light walls, the door, the hull (as built) |",
-      "| **Zersium** (https://starwars.fandom.com/wiki/Zersium: an ore \"essential in the production of durasteel\") | blue beads in the white scale of drains and basin, on every map | chip it while the drain is dry | durasteel, as the campaign has it today. You ruled the Forge its home |",
-      "| **Doonium** (https://starwars.fandom.com/wiki/Doonium: a heavy metal for warship hulls, among the hardest, dear because the Empire wants it; https://starwars.fandom.com/wiki/Meleenium: laid down by hot vents) | blue-grey sinkers in the crust at **the fall**, where the melt enters a pan; most in a great pan | dig them out in the days of the crust. The fall melts first: the richest place has the least time | the strongest plate that a crew can make, for hull and guns; no emitter mends it. It sells high, to the wrong people |",
-      "| **Cortosis** (https://starwars.fandom.com/wiki/Cortosis: soaks up blaster fire and the heat of a blast; \"porous and brittle\" in its natural state) | a brown crust round each live burner, on the gloss | pick it between two gas washes; a blast or a rough hand leaves dust | woven into armour: sheds bolts, fire and the heat of this mountain; breaks under a club |",
-      "| **Tibanna**, the burning gas (yours, Dec 28) | the works make it into tanks, and it leaks to the surface in a few places. It is the burning gas of the clock | suck the gas aboard into tanks at a leak, between two gas washes | to sell, \"for certain... profit!\" It is \"mostly a world oddity\": not fuel and not ammunition. Some of the floaters need it for their life cycle (yours, Dec 28) |",
-      "| **Orichalc**, one of the most prized (yours) | **bright**: a plate growing in a loom, inside the ring of an emitter that still runs. **Ancient**: every fallen arm | take the plate, and another grows in some weeks. Or take the Power Cube: the richer prize, once, and that loom is dead for ever | bright plate is hull of the makers that needs no restoring. To make it morph on command needs an emitter that obeys: none here does, and the ship's own are `../ShipRestoration/EMITTERS.md`. Fallen arms: scrap by the hold-full |"
+      "| **Floatstone** (yours; as built) | pale gardens on the crust of the lake and the river | cut it and carry it off before the melt |",
+      "| **Zersium** (its home is the Forge) | blue beads in the white scale, at the tarn and along its drain | chip it while the scale is dry |",
+      "| **Doonium** (proposed in the second pass) | grey sinkers in the crust at the fall | dig them out in the days of the crust; the fall melts first |",
+      "| **Cortosis** (proposed in the second pass) | a brown crust on the gloss round a gas throat | pick it between two burns; a rough hand leaves dust |",
+      "| **Tibanna** (yours) | a throat that only leaks: \"leaked in a few places to the surface\" | fill tanks there and sell them, \"for certain... profit!\" |",
+      "| **A broken worker** | in a cradle, on one map in three [guessed] | cut it out of the rock; carry it home |"
      ]
     }
    }
@@ -564,6 +652,29 @@
       "- **Julmox,** tame, as a herd that knows how to sit out a rain.",
       "- **Firevine wood,** and what the flash plants give.",
       "- **Salvage** from the broken works."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the third design, 2026-12-29): orichalc is left in three kinds of place, and a map has at most one of each. Behind danger: in the grooves of the part that rises from the lake, where the cracks begin first. Hard to reach: on a rock where the river of lava enters the lake, reached over stepping stones of floatstone. Hard to notice: in the one piece of the row that is missing, buried under a cliff, which a crew finds when it counts the row. [DEEPPASS:170-182]",
+   "sources": {
+    "DEEPPASS:170-182": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "**No orichalc in easy reach** (`where_orichalc_is_left.png`). Your words: \"Anything remaining is protected somehow, by",
+      "danger, inaccessibility, or difficulty in perception.\" One place of each kind, and a map has at most one of each.",
+      "",
+      "- **Behind danger: the bright seam.** The part that rises is scoured clean each week, so the bright metal in its",
+      "  grooves was never taken. In the days of the crust a crew cuts there. The cracks begin there first.",
+      "- **Hard to reach: the stack at the fall.** A rock stands in the lake at the fall, and the lava round it never sets.",
+      "  Floatstone does not burn and is \"as light as plastic\": blocks of it float on lava. A crew that has cut floatstone",
+      "  on an earlier day lays stepping stones. The melt takes them. So the first prize of the Forge opens the second.",
+      "- **Hard to notice: the one that is missing.** The row has a rhythm. By the rhythm one more piece must lie under a",
+      "  certain cliff, and none of it shows; at most a gas throat stands over it. It was never uncovered, so it was never",
+      "  stripped. A crew that counts the row digs in the right place. Two more signs [guessed]: dead orichalc is as dull as",
+      "  rock when dry and shines when wet, so it shows from the ramp during the rain; and the slug that eats metal grazes",
+      "  over it."
      ]
     }
    }
@@ -603,14 +714,175 @@
    }
   },
   {
-   "statement": "PROPOSED (the same pass): the \"lava\" is melt, mantle rock that the plant has stripped of its metals and filled with gas; floatstone is what it sets into. The week of the mountain is one batch of that plant. [NEWDEEP:121-123]",
+   "statement": "PROPOSED (the third design, 2026-12-29): one great machine lies under the whole mountain, and a map shows the mountain and not the machine. In one place of each map a piece of the machine shows: one shape many times, far too even for rock, which goes under a cliff at one end and under the lava at the other. No map shows enough of it to tell what it was for. [DEEPPASS:20-27]",
    "sources": {
-    "NEWDEEP:121-123": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+    "DEEPPASS:20-27": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
      "text": [
-      "It is not lava. It is **melt**: mantle rock that the plant has stripped of its metals and filled with gas, kept",
-      "liquid in pans because the plan was to cast with it. When the plant blows it into froth and quenches it, it sets as",
-      "floatstone. So floatstone is what the melt becomes by itself, and the gardens on the crust are the product, ready"
+      "**One great machine lies under the whole mountain. A map shows the mountain, and not the machine.** The makers grew",
+      "their machinery into the cracked rock of the ring. In standby it still runs one batch a week, and each batch leaves a",
+      "skin of new rock. So the mountain has grown over the machinery for a very long time, and a map is a piece of",
+      "volcano: a lake of lava, a crooked river, cliffs, ash, and black glazed ground.",
+      "",
+      "**In one place of each map a piece of the machinery shows.** It is one shape many times, in a row or in a spiral, far",
+      "too even for rock. At one end it goes under a cliff, and at the other end it goes under the lava. No map shows",
+      "enough of it to tell what it was for."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): the landmark of a map is one shape from a pool of eleven: the Hoops, the Face, the Mouths, the Rim, the Frond, the Whorl, the Shells, the Coil, the Terraces, the Roots and the Comb. It has curves, bosses, ribs and grooves, dull green-black and crusted with rock. It has no arm, girder, pipe, bolt or window and no door for a person, and nothing on it is the size of a person. [DEEPPASS:72-96]",
+   "sources": {
+    "DEEPPASS:72-96": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "Each map has one. A crew must land several times to see several, and no map says what they were. Your card named a",
+      "gantry, a borer and a smelter hall; the first three below are those, made strange. The player does not need to know it.",
+      "",
+      "| Landmark | What shows | What it may have been | Drawn |",
+      "|---|---|---|---|",
+      "| **The Hoops** | bowed blades in a row, each 76 cells long, the row running from the lake into a cliff | a gantry: the frames of a way for great loads | map 1, the close view, six maps |",
+      "| **The Face** | pieces of one round face 184 cells across: rings, seven bent rays, the same boss at every crossing | the head of a borer, lying where it stopped | map 2, the Spire tile |",
+      "| **The Mouths** | the same round throat in a row, each with the same lobed lip and spout; one burns, one holds rain, one is choked | a smelter hall whose roof is the mountain | map 3 |",
+      "| **The Rim** | one stretch of a band of scales that overlap; the ring that it belongs to would be 600 cells across | a digging wheel, or a turning ring | six maps |",
+      "| **The Frond** | one long stem that bends a little, with the same swept leaf on it, left and right in turn | feed lines, or the track of something that crawled | six maps |",
+      "| **The Whorl** | blades in one spiral: small in the lake, greater on the shore, the greatest under rock | the electrodes of a furnace | six maps, the week |",
+      "| **The Shells** | three domes on one neck: one in the lake, one cracked open (the one room of the pool), one under a cliff | ladles, or vessels | six maps |",
+      "| **The Coil** | sickles, each hooked into the next and each greater than the last | a screw that moved ore | six maps |",
+      "| The Terraces | a slope in steps of one height, each step 20 cells deep, with lava going down it | a casting cascade | not drawn |",
+      "| The Roots | where a bank has fallen: trunks in the rock that fork at the same angle each time | feed lines | not drawn |",
+      "| The Comb | a row of tall thin blades in a river of lava, and the lava passes between them | a skimmer | not drawn |",
+      "",
+      "`the_pool_of_eight_shapes.png` shows each whole shape beside what one map shows of it. It is for the builder: the",
+      "generator lays nine hoops, and a player never sees nine.",
+      "",
+      "**The laws of a landmark.** No view shows it whole: part of it is under rock and part under lava. It is one shape",
+      "many times. It has curves, bosses, ribs and grooves, and it is the dull green-black of old bronze, crusted with rock.",
+      "It has **no arm: nothing with a shoulder, an elbow or a hand**. It has no girder, pipe, bolt, cable, rail, wheel with",
+      "spokes, gear, window, or door for a person, and no straight box. Nothing on it is the size of a person: a Jawa is one",
+      "cell, and the smallest boss is as big as a tent."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): on each map the ship lands on the shelf, a flat field of old pale ash with plants in it. It is the only pale field of the map, it lies far from the lake of lava, and no gas comes up through it. One river brings lava to the lake and one takes it away, and all of it is crooked. [DEEPPASS:40-46] [DEEPPASS:64-68]",
+   "sources": {
+    "DEEPPASS:40-46": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "1. **The shelf.** One flat field of old pale ash with plants in it, big enough for the ship (92 by 86 cells). It is",
+      "   the only pale field of the map; all other ash is grey. Its edge is crooked. In two places a low dark lip shows at",
+      "   the edge: under the ash lies a flat cover plate of the machinery, and that is why no gas comes up through the shelf.",
+      "2. **The lake and its river.** Far from the shelf: a lake of lava 42 to 84 cells across [the generator's range], a",
+      "   river that brings the lava and a river that takes it away, and two or three blind tongues. All of it is crooked.",
+      "   Your words: the pools were \"great reservoirs of materials ready for processing\". **The fall** is the place where",
+      "   the river enters the lake."
+     ]
+    },
+    "DEEPPASS:64-68": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "**Where the ship lands.** On the shelf, on every map. On all 720 generated maps (8 landmarks, 3 heights, 30 seeds) no",
+      "hull cell lies off the shelf or on lava, gloss, crag or water, and no lava and no gloss lies nearer to the hull than",
+      "16 cells [counted]. On all 720 of 720 maps a crew walks from the shelf to the lake and mines nothing [counted]. **How a",
+      "first-time crew can tell:** red moves, black glaze burns, and only one field is pale, flat and green with plants.",
+      "The landing screen of the build can keep its check of lava under the hull."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): a map lies at one of three heights. High up is the most fire and the richest place for doonium; the flows are the ordinary map; the skirts have much ash and little fire, for a first landing. [DEEPPASS:55-62]",
+   "sources": {
+    "DEEPPASS:55-62": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "**Three heights on the mountain** make maps differ more than the seed does (`six_maps_six_seeds.png`). All numbers",
+      "are means of 240 generated maps for each height [counted by `make_all3.py check 30`].",
+      "",
+      "| Height | Lava, of 100 cells | Crag | Gloss, of 100 cells that can be walked | Machinery that shows | What it is for |",
+      "|---|---|---|---|---|---|",
+      "| **High** | 13 | 22 | 18 | 1.5 | the most fire and the richest fall; a later landing |",
+      "| **The flows** | 8 | 20 | 14 | 1.9 | the ordinary map |",
+      "| **The skirts** | 6 | 14 | 11 | 2.0 | much ash, little fire; a first landing |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): at the melt the part in the lake works: it stands in the fire with light in its grooves for 6 to 10 hours (a guess), the crust melts back from it outward, and it sinks in the first hours of the still heat. All the machinery on land is dead and will never move again. [DEEPPASS:29-31] [DEEPPASS:127-129]",
+   "sources": {
+    "DEEPPASS:29-31": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "**The part under the lava still moves, once a week. The part that the rock holds will never move again.** The part",
+      "in the lake rises through the crust, stands in the fire for some hours with light in its grooves, and sinks. This is",
+      "the one motion of the map. The built cycle already has its warning: the glowing cracks are that part as it comes up."
+     ]
+    },
+    "DEEPPASS:127-129": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "| Glowing cracks | **it rises.** The cracks begin over it, and they are too even: they draw its shape | the first cracks are the warning, as built |",
+      "| The melt | **it works**: it stands in the fire with light in its grooves, for 6 to 10 hours [guessed], and the crust melts back from it outward | the crew is on the shelf by now, and watches |",
+      "| Still heat again | it sinks in the first hours | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): horns, black spines of one height, stand at the banks of the lava, and their tips show the hour: dark in the still heat, and glowing at the hiss. [DEEPPASS:122-123] [DEEPPASS:133-135]",
+   "sources": {
+    "DEEPPASS:122-123": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "| Still heat | asleep under the lava: a darker shape and a few tips | the tips of the horns are dark |",
+      "| The hiss | asleep | the tips of the horns glow; the letter |"
+     ]
+    },
+    "DEEPPASS:133-135": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "stays as built: the one silent machine that wades in the lava, works a while, and sinks under the crust. **Horns**",
+      "stand at the banks, black spines of one height; their tips show the hour, as the towers of the build do.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): each map has one field of cradles: hollows in rows, each as big as one worker, most of them full of ash. On about one map in three (a guess) a broken worker sits in one, in rock to its middle: a low body of plates with many short legs and no hands. On one tile, placed by hand, two of the hollows are the frame of a keeper of the Rust Cathedral and the curve that fits the hull of the ship. [DEEPPASS:98-106]",
+   "sources": {
+    "DEEPPASS:98-106": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "**The workers are gone.** Your card: \"empty racks and cradles by the hundred, and now and then one broken worker\". Each",
+      "map has one **field of cradles**: hollows in rows, each as big as one worker, most of them full of ash, part of the",
+      "field under a cliff. The generated maps have 91 to 294 cradles, about 200 [counted]. On one map in three",
+      "[guessed] a broken worker sits in a cradle, in rock to its middle: a low body of plates with many short legs and no",
+      "hands. A crew cuts it out and carries it home. (Map 1 is drawn with one.)",
+      "",
+      "**The shapes that the machines were making** (Truestore, your card of Dec 23): on one tile, placed by hand, two",
+      "hollows of the cradle field are not for workers. One fits the frame of a keeper of the Rust Cathedral. One is a curve",
+      "that fits the hull of the ship. No word says it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same design): a player learns four things to read, and no text states them. Red moves, black glaze burns, white stands wet, and the one pale field is safe. One shape many times goes on under the cliff where it stops. What is clean still moves. Only the Spire has straight edges. [DEEPPASS:138-143]",
+   "sources": {
+    "DEEPPASS:138-143": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "**Four things that a player learns to read.** No text states them.",
+      "",
+      "1. **Red moves, black glaze burns, white stands wet, and the one pale field is safe.**",
+      "2. **One shape, many times.** Where a row stops at a cliff, it goes on under the cliff.",
+      "3. **What is clean still moves.** The machinery on land is crusted and dead. The part in the lake is scoured clean.",
+      "4. **Only the Spire has straight edges.**"
      ]
     }
    }
@@ -683,9 +955,9 @@
    }
   },
   {
-   "statement": "Outside, the Spire has \"no visible guard\": \"Instead it is impenetrable, unknowable, and immune. Only Archon can provide access.\" (2026-12-28) [HISWORDS:4466]",
+   "statement": "Outside, the Spire has \"no visible guard\": \"Instead it is impenetrable, unknowable, and immune. Only Archon can provide access.\" (2026-12-28) [HISWORDS:4470]",
    "sources": {
-    "HISWORDS:4466": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
@@ -694,9 +966,9 @@
    }
   },
   {
-   "statement": "Inside, \"almost every combat capability the place had was drained long ago\" for the war, \"So it's mostly empty and left intact. However, some turrets remain that still track and menace\", and the great machines stand \"under the warmind's watchful eye\" (2026-12-28). The clock of the mountain is the danger too, and then the Helix who come in after the crew. [HISWORDS:4466] [OWNER:13386] [LAB:95]",
+   "statement": "Inside, \"almost every combat capability the place had was drained long ago\" for the war, \"So it's mostly empty and left intact. However, some turrets remain that still track and menace\", and the great machines stand \"under the warmind's watchful eye\" (2026-12-28). The clock of the mountain is the danger too, and then the Helix who come in after the crew. [HISWORDS:4470] [OWNER:13386] [LAB:95]",
    "sources": {
-    "HISWORDS:4466": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
@@ -717,15 +989,15 @@
    }
   },
   {
-   "statement": "How the inside of the Spire plays as a dungeon is ruled in five steps: the emptied house, the crew that wakes the war mind of the Spire by giving each floor its power back, the turrets that turn to look, the judgement, and the Helix behind (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). `the_story.md`, \"The tower\", has each step. [HISWORDS:4470] [HISWORDS:4466]",
+   "statement": "How the inside of the Spire plays as a dungeon is ruled in five steps: the emptied house, the crew that wakes the war mind of the Spire by giving each floor its power back, the turrets that turn to look, the judgement, and the Helix behind (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). `the_story.md`, \"The tower\", has each step. [HISWORDS:4474] [HISWORDS:4470]",
    "sources": {
-    "HISWORDS:4470": {
+    "HISWORDS:4474": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
      ]
     },
-    "HISWORDS:4466": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
@@ -762,20 +1034,34 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-28; OPEN until he rules): the camp of the Helix stands at the foot of the Spire, behind two screens of floatstone that overlap. [NEWDEEP:221-229]",
+   "statement": "The Spire stands in the lake of lava, on the middle of the greatest round face of the machinery. One ray of that face stays above the lava, and it is the only road to the door. The camp of the Helix holds the land end of the road, so a crew that goes to the door passes the Helix (his \"Agree with your other picks\" of 2026-12-29; the words are the design's). [HISWORDS:4482] [QUESTIONS:20-23]",
    "sources": {
-    "NEWDEEP:221-229": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_2.md",
+    "HISWORDS:4482": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "**What they study.** The Helix forged their descent from the makers, and old machines let them pass. So they try",
-      "the one thing here that might answer to blood: a loom that still runs. They want orichalc to obey them. It grows",
-      "its plate and takes no notice. They also try the door. It is orichalc inside a field, so every cut closes; a row",
-      "of dead cutting gear lies before it.",
-      "",
-      "**How the camp lives through the clock.** It is built as a camp here must be built, so a crew learns from it: under",
-      "the raised arm of a stopped builder, a cover against the rain; behind two screens of floatstone that overlap, so that",
-      "the gas is stopped and a walker passes; on ground that was never a pan; its strongroom in the builder's service bay. Its",
-      "watch post stands out on the gloss, and at every hiss the guard leaves it."
+      "{\"id\": \"S20261229T192148Z-f59c\", \"at\": \"2026-12-29T19:21:48Z\", \"kind\": \"typed\", \"words\": \"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks. For the work animations walk: [Image #1] The north and south hammers are moving appropriately, but they're hitting with the side of the hammer. They need a redrawn hammer that shows the tool from a north/south vantage (butt up). North/south sickle still looks like it's being poked, not slashed from side to side. Brushing animations should be made wider and more vigorous everywhere as well. Using the crowbar on the floor looks odd. It should be differently oriented to look like they're prying something off near their own feet (ground level) rather than in front of them. Doctoring now shows a bandage bandaging, but it's drawn like a circular wad yoyo that's rotating around a fixed point. Please come up with several new concepts for what nursing and surgery should look like and show me in design animations first before we invest in more in-game testing here. Also consider many other work types. Pick axes have the same problem: need to be redrawn \\\"butt up\\\" and hammered straight down for N/S views, not use side of pickaxe. axes look pretty good. Cooking looks good, but the frying pan should have a much larger pan, currently has a tiny pan and long handle looks odd. Let's review more of these things in an animated sheet first before continuing this. Walk ended.\", \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"floatstone floats on water and on lava; yes to the four picks of the third Forge sheet (the part in the lake rises with the cracks, the Spire in the lava lake with one road, floatstone as stepping stones, the mountain grew over the machinery)\", \"passages\": {\"biome_the_forge\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"], \"the_story\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"]}}"
+     ]
+    },
+    "QUESTIONS:20-23": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/QUESTIONS_3.md",
+     "text": [
+      "- **In the lake, on the middle of the greatest Face, with one road (my pick).** It rises from the machinery, as you said:",
+      "  \"rising from that vast structure was the Spire\". One ray of the Face stays above the lava and is the only way to",
+      "  the door. The Helix camp holds the land end of the road. You pay: one road is one choke point, and a crew that goes",
+      "  to the door passes the Helix."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the third design, 2026-12-29): at the land end of the road the camp of the Helix stands behind two screens of floatstone that overlap. [DEEPPASS:111-113]",
+   "sources": {
+    "DEEPPASS:111-113": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+     "text": [
+      "above the lava and is the only road to its door. No guard of the Spire stands outside. The camp of the Helix stands",
+      "at the land end of the road, behind two screens of floatstone that overlap, so a crew that goes to the door passes",
+      "the Helix. Its inside is not on this page."
      ]
     }
    }
@@ -820,15 +1106,15 @@
    }
   },
   {
-   "statement": "When the magnetic spire leaves the tower, nothing changes in the works: it is \"TINY compared to anything the mountain/refinery cares about\", and the factory never wakes (2026-12-28). So the Forge stays a place to harvest for the whole campaign. [HISWORDS:4464] [HISWORDS:4468]",
+   "statement": "When the magnetic spire leaves the tower, nothing changes in the works: it is \"TINY compared to anything the mountain/refinery cares about\", and the factory never wakes (2026-12-28). So the Forge stays a place to harvest for the whole campaign. [HISWORDS:4468] [HISWORDS:4472]",
    "sources": {
-    "HISWORDS:4464": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
      ]
     },
-    "HISWORDS:4468": {
+    "HISWORDS:4472": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#4\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"A fear, never an event (Recommended)\", \"question\": \"You said the War Mind put the factory in standby, and that the deep machinery may still work. Can anyone wake it during the campaign?\", \"picked\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"]], \"options\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"], [\"It stirs once\", \"Why: one moment proves that it is alive, such as one hill-sized machine finishing one movement. You get a sight nobody forgets. You pay: special art and code for one scene.\"], [\"The crew can wake it\", \"Why: it becomes a choice with the largest stakes on the planet. You get a new way for the campaign to turn. You pay: a whole new story branch to design and balance against the present endings.\"], [\"An enemy tries to wake it\", \"Why: the Empire or the Helix want an endless factory, and the crew can stop them. You get a mission with a clear villain. You pay: a new late quest, and that faction's plans must change.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\", \"deep_history\"], \"about\": \"everybody fears that the factory could wake, and it never does\"}"
@@ -915,9 +1201,9 @@
    }
   },
   {
-   "statement": "The same part is \"TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time.\" It is won because \"It's just the only functional thing sitting around right now\" (2026-12-28). [HISWORDS:4464]",
+   "statement": "The same part is \"TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time.\" It is won because \"It's just the only functional thing sitting around right now\" (2026-12-28). [HISWORDS:4468]",
    "sources": {
-    "HISWORDS:4464": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"

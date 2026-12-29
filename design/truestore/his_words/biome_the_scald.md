@@ -61,18 +61,18 @@ Read this list, then each text that concerns your job, at its line.
 - line 467: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
 - line 473: 2026-09-10: The fauna assignment sheet records his Scald notes.
 - line 488: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
-- line 498: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
-- line 508: 2026-09-07: rivers flow as the lore says; the map only adapts
-- line 516: 2026-09-07: the Scald lies high; the map draws it low by necessity
-- line 522: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
-- line 528: 2026-08-25: the Scald is a crater ocean and stays a circle
-- line 534: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
-- line 540: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
-- line 546: 2026-08-15: boiling rain and boiling surface water are worth keeping
-- line 554: date not recorded: the Scald's steam kills the unprotected in under two days
-- line 562: date not recorded: leggy guardians like wild brittlestars believe they defend the Walker
-- line 570: date not recorded: the boiling Scald is not the biome of the other seas
-- line 578: date not recorded: the Spire is a thin black needle above the Scald
+- line 496: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
+- line 506: 2026-09-07: rivers flow as the lore says; the map only adapts
+- line 514: 2026-09-07: the Scald lies high; the map draws it low by necessity
+- line 520: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 526: 2026-08-25: the Scald is a crater ocean and stays a circle
+- line 532: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
+- line 538: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
+- line 544: 2026-08-15: boiling rain and boiling surface water are worth keeping
+- line 552: date not recorded: the Scald's steam kills the unprotected in under two days
+- line 560: date not recorded: leggy guardians like wild brittlestars believe they defend the Walker
+- line 568: date not recorded: the boiling Scald is not the biome of the other seas
+- line 576: date not recorded: the Spire is a thin black needle above the Scald
 
 ### 2026-12-28: the Forge mountain: the asteroid raised the ring at the Scald, and the makers bored there
 
@@ -486,8 +486,6 @@ About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.d
 as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:2586.w1`; also in `creatures.md`
 
 ### 2026-09-07: the dark tower in the volcanic lake near the Scald
-
-**REPLACED (that the dark tower rises from the volcanic lake; it stands in the mountains, visible from the lake)** by his words of 2026-10-10, 1:00 PM PST, "one building in the mountains, visible from the Scald's great lake".
 
 **REPLACED (that the tower has fierce defenses; it has no guards)** by his words of 2026-12-26, 7:34 PM PST, "the military mind in the Spire judges the crew while the fire climbs".
 

@@ -112,9 +112,9 @@
    }
   },
   {
-   "statement": "The Jawa clan did not mean to fly the ship away: \"No, the ship woke by itself\". They came to strip it, it powered up, and the alarm rings (his card of 2026-12-26). [HISWORDS:4036]",
+   "statement": "The Jawa clan did not mean to fly the ship away: \"No, the ship woke by itself\". They came to strip it, it powered up, and the alarm rings (his card of 2026-12-26). [HISWORDS:4397]",
    "sources": {
-    "HISWORDS:4036": {
+    "HISWORDS:4397": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
@@ -140,9 +140,9 @@
    }
   },
   {
-   "statement": "The player presses the launch, so the story must say why the clan does it: the card named this as the cost of the answer. PROPOSED: the ship is the only way out of the yard that is left. [HISWORDS:4036]",
+   "statement": "The player presses the launch, so the story must say why the clan does it: the card named this as the cost of the answer. PROPOSED: the ship is the only way out of the yard that is left. [HISWORDS:4397]",
    "sources": {
-    "HISWORDS:4036": {
+    "HISWORDS:4397": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
@@ -151,9 +151,9 @@
    }
   },
   {
-   "statement": "Why the clan carried a mind of its own aboard and installed it, when it came only to strip the ship: \"To see what still works\". \"working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers.\" No one planned it, and he passed over \"A voice had told one of them to\". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4063]",
+   "statement": "Why the clan carried a mind of its own aboard and installed it, when it came only to strip the ship: \"To see what still works\". \"working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers.\" No one planned it, and he passed over \"A voice had told one of them to\". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4424]",
    "sources": {
-    "HISWORDS:4063": {
+    "HISWORDS:4424": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#3\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"To see what still works (Recommended)\", \"question\": \"THE MIND CORE. You ruled that the Jawa came only to strip the old ship, and that it woke by itself. In the opening they also bring a mind core, the thinking part of a machine, and put it into the ship. Why would thieves who only want scrap do that?\", \"picked\": [[\"To see what still works (Recommended)\", \"Why: working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers. Gives: a small greedy act with a huge result. Costs: nothing new to build. Recommended because it is very Jawa, and the accident stays theirs.\"]], \"options\": [[\"To see what still works (Recommended)\", \"Why: working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers. Gives: a small greedy act with a huge result. Costs: nothing new to build. Recommended because it is very Jawa, and the accident stays theirs.\"], [\"To open the locked doors\", \"Why: the best loot is behind sealed doors, and only a core can talk to them. Gives: a clear job in the first minutes. Costs: the ship waking looks like a lock going wrong, which is less grand.\"], [\"They did not bring one\", \"Why: the ship needs no help. One Jawa touches something old, and it wakes. Gives: pure wonder and mystery. Costs: the opening as built must lose the core.\"], [\"A voice had told one of them to\", \"Why: someone wanted the ship awake. One of the six cannot say why the core was packed. Gives: a thread that leads to Archon later. Costs: it is then not quite an accident.\"]], \"subjects\": [\"the_story\", \"the_ship\"], \"about\": \"the founders brought a mind core to see what still works\"}"
@@ -195,9 +195,9 @@
    }
   },
   {
-   "statement": "The Hutt town beside the yard, Zeddo's Toll, lets the clan in all the same, for two reasons: the clan owes the lord the price of the ship, and everyone's coin is good at the gate (his cards of 2026-12-22). [HISWORDS:3518]",
+   "statement": "The Hutt town beside the yard, Zeddo's Toll, lets the clan in all the same, for two reasons: the clan owes the lord the price of the ship, and everyone's coin is good at the gate (his cards of 2026-12-22). [HISWORDS:3874]",
    "sources": {
-    "HISWORDS:3518": {
+    "HISWORDS:3874": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_0153WM6yg1GvLgh8huRjReyY#2\", \"at\": \"2026-12-23T06:39:47Z\", \"kind\": \"card\", \"words\": \"1+3\", \"subjects\": [\"factions\", \"the_story\"], \"about\": \"the Hutt town admits you: you owe them, coin is good\", \"question\": \"The Hutts are furious, because you flew off with a ship from their yard. If their town shoots on sight, there are no shops and no lives to watch. Why does the town let you in?\", \"options\": [[\"You owe them (Recommended)\", \"Why: a Hutt would rather be paid than avenged. The lord names the price of the ship; accept, and you are a debtor with the run of the town. Cost: the debt follows you for a long part of the game. My pick: the first crime becomes the reason to come back.\"], [\"Nobody knows you yet\", \"Why: all Jawas look alike under a hood. Every visit is a disguise that can slip. Cost: when it slips, the town turns on you and the shops are lost for a while.\"], [\"Everyone's coin is good\", \"Why: gate law. Pay the toll, hand in your weapons, no questions asked. Buys the simplest start and an open town. Cost: the theft that opens the game means little here.\"], [\"Buy your peace first\", \"Why: rage must cost something, so gifts or a favour earn the first visit. Buys a sense of achievement. Cost: many players will not see the town for a long time.\"]]}"
@@ -493,9 +493,9 @@
    }
   },
   {
-   "statement": "In that battle a Jawa puts three metal cores into their holders by hand. Each core brings the next wave of the Empire, and \"the Empire brings more soldiers for each hour you wait\", which \"must be shown clearly on the screen\". With the third core the line starts, and the first new droid walks out (his card of 2026-12-27: \"A core, but waiting costs you\"; the words are the card's). [HISWORDS:4078]",
+   "statement": "In that battle a Jawa puts three metal cores into their holders by hand. Each core brings the next wave of the Empire, and \"the Empire brings more soldiers for each hour you wait\", which \"must be shown clearly on the screen\". With the third core the line starts, and the first new droid walks out (his card of 2026-12-27: \"A core, but waiting costs you\"; the words are the card's). [HISWORDS:4439]",
    "sources": {
-    "HISWORDS:4078": {
+    "HISWORDS:4439": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#2\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"A core, but waiting costs you\", \"question\": \"THE BATTLE AT THE DROID FACTORY. The last battle of the droid story is fought inside an old foundry. Its machine line needs three metal cores, each put into its own holder. The Empire attacks in waves while this happens. When the third core is in, the line starts and the first new droid walks out. What makes the next wave come?\", \"picked\": [[\"A core, but waiting costs you\", \"You get: the first option, except that the Empire brings more soldiers for each hour you wait. You pay: one more rule, which must be shown clearly on the screen.\"]], \"options\": [[\"A Jawa putting in the next core (Recommended)\", \"You get: control. Put the cores in fast for a short, hard battle, or slowly for a long one with time to patch wounds. You pay: a patient player can drag it out. Recommended because a Jawa's hand should start that line.\"], [\"A clock of half a day\", \"You get: steady pressure. The furnaces light one after another whether you are ready or not. You pay: the player only holds the walls and waits.\"], [\"A core, but waiting costs you\", \"You get: the first option, except that the Empire brings more soldiers for each hour you wait. You pay: one more rule, which must be shown clearly on the screen.\"]], \"subjects\": [\"the_story\"], \"about\": \"each core at the droid factory brings a wave, and waiting adds soldiers\"}"
@@ -536,9 +536,9 @@
    }
   },
   {
-   "statement": "Three farmers who secretly resist the Empire collect a gift of crystals \"In the long shadow of a great rock\", since this world has no night. A ship set down in the shadow is hidden, \"but the farmers stand in danger; land in the sun and the patrol comes to you\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4079]",
+   "statement": "Three farmers who secretly resist the Empire collect a gift of crystals \"In the long shadow of a great rock\", since this world has no night. A ship set down in the shadow is hidden, \"but the farmers stand in danger; land in the sun and the patrol comes to you\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4440]",
    "sources": {
-    "HISWORDS:4079": {
+    "HISWORDS:4440": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#3\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"In the long shadow of a great rock (Recommended)\", \"question\": \"A SECRET MEETING WITH NO NIGHT. Three farmers who secretly resist the Empire want to collect a gift of crystals from the clan. Imperial patrols must not see it. On the day side of this planet the sun never sets. Where do you meet?\", \"picked\": [[\"In the long shadow of a great rock (Recommended)\", \"You get: a real choice when you land. Set the ship in the shadow and you are hidden, but the farmers stand in danger; land in the sun and the patrol comes to you. You pay: a special map to build. Recommended because only this world has such shadows.\"]], \"options\": [[\"In the long shadow of a great rock (Recommended)\", \"You get: a real choice when you land. Set the ship in the shadow and you are hidden, but the farmers stand in danger; land in the sun and the patrol comes to you. You pay: a special map to build. Recommended because only this world has such shadows.\"], [\"Inside a dust storm\", \"You get: figures stepping out of blowing sand. You pay: you must wait for the right weather, perhaps for days.\"], [\"On the night side\", \"You get: true darkness. You pay: a long, cold flight, and the meeting looks like any other night map.\"], [\"In the open, at a busy market\", \"You get: a handover under the Empire's nose, hidden among ordinary trade. You pay: a crowded town map, and soldiers who must react if it goes wrong.\"]], \"subjects\": [\"the_story\"], \"about\": \"the farmers meet the clan in the long shadow of a great rock\"}"
@@ -607,9 +607,9 @@
    }
   },
   {
-   "statement": "In the same Hutt quest the clan can pay the man's debt, and then the debt is the clan's: \"now he owes you\". He is \"a man you can press for silver over time, ask for a favor, or let go\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4080]",
+   "statement": "In the same Hutt quest the clan can pay the man's debt, and then the debt is the clan's: \"now he owes you\". He is \"a man you can press for silver over time, ask for a favor, or let go\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4441]",
    "sources": {
-    "HISWORDS:4080": {
+    "HISWORDS:4441": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#4\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"The debt: now he owes you (Recommended)\", \"question\": \"PAYING A MAN'S DEBT. A Hutt crime lord hires the clan to collect from a man who owes him. You can attack the man, warn him, harm him in secret, or pay the Hutt yourself. You ruled that with the Hutts \\\"The debt is for sale\\\". If the clan pays, what does it get?\", \"picked\": [[\"The debt: now he owes you (Recommended)\", \"You get: a man you can press for silver over time, ask for a favor, or let go. You pay: the clan becomes a little like a Hutt. Recommended because it follows your ruling, and what you do with the debt shows who you are.\"]], \"options\": [[\"The debt: now he owes you (Recommended)\", \"You get: a man you can press for silver over time, ask for a favor, or let go. You pay: the clan becomes a little like a Hutt. Recommended because it follows your ruling, and what you do with the debt shows who you are.\"], [\"Only his thanks\", \"You get: a clean, good deed. You pay: silver for almost nothing, so few players will choose it twice.\"], [\"The man himself joins\", \"You get: a new colonist who works off what he owes, then stays or leaves. You pay: it looks a lot like owning him, and your Jawa clan gets a stranger aboard.\"]], \"subjects\": [\"the_story\", \"factions\"], \"about\": \"a clan that pays a man's debt to the Hutts holds that debt\"}"
@@ -700,9 +700,9 @@
    }
   },
   {
-   "statement": "In all seven campaign quests (the Cathedral, the Long Hunger, the Waste Run, the droid theft, the Kyber trade, the man's debt and the eggs) a choice is made by hand and not with a button: \"Carry and set down, in all seven\". A Jawa picks an object up, walks it to a spot and sets it down, and that spot decides what happens. He can also turn back halfway (his card of 2026-12-27; the words are the card's). [HISWORDS:4075]",
+   "statement": "In all seven campaign quests (the Cathedral, the Long Hunger, the Waste Run, the droid theft, the Kyber trade, the man's debt and the eggs) a choice is made by hand and not with a button: \"Carry and set down, in all seven\". A Jawa picks an object up, walks it to a spot and sets it down, and that spot decides what happens. He can also turn back halfway (his card of 2026-12-27; the words are the card's). [HISWORDS:4436]",
    "sources": {
-    "HISWORDS:4075": {
+    "HISWORDS:4436": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#1\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"Carry and set down, in all seven (Recommended)\", \"question\": \"HOW A QUEST CHOICE IS MADE. Today a quest shows a letter on the screen with two or three buttons, and you click one. The plan for the campaign's seven quests has no buttons: you order a Jawa to pick up an object, walk it to a spot on the map and set it down, and that spot decides what happens. Example: a colonist carries a spider egg into a debtor's store shed and sets it down there, or carries silver to his table instead.  Which way should the seven quests work?\", \"picked\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"]], \"options\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"], [\"Carry and set down, in the three biggest\", \"You get: the best three scenes for less building work. You pay: four quests keep letters with buttons, so a player must learn two ways to choose.\"], [\"Carry and set down, plus a letter that explains\", \"You get: a letter that names the object and the possible spots, so nobody misses that there is a choice. It has no buttons. You pay: the player no longer finds the spots alone.\"], [\"Letters with buttons, as now\", \"You get: quests that are quick to play and quick to build. You pay: all seven feel like every other quest in the game.\"]], \"subjects\": [\"the_story\", \"the_game\"], \"about\": \"all seven campaign quests are decided by a thing carried and set down\"}"
@@ -711,9 +711,9 @@
    }
   },
   {
-   "statement": "PROPOSED (an agent's guess): the farmers' question about the kyber stays the one choice that is made in words. [HISWORDS:4075] [QQ:12]",
+   "statement": "PROPOSED (an agent's guess): the farmers' question about the kyber stays the one choice that is made in words. [HISWORDS:4436] [QQ:12]",
    "sources": {
-    "HISWORDS:4075": {
+    "HISWORDS:4436": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#1\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"Carry and set down, in all seven (Recommended)\", \"question\": \"HOW A QUEST CHOICE IS MADE. Today a quest shows a letter on the screen with two or three buttons, and you click one. The plan for the campaign's seven quests has no buttons: you order a Jawa to pick up an object, walk it to a spot on the map and set it down, and that spot decides what happens. Example: a colonist carries a spider egg into a debtor's store shed and sets it down there, or carries silver to his table instead.  Which way should the seven quests work?\", \"picked\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"]], \"options\": [[\"Carry and set down, in all seven (Recommended)\", \"You get: seven scenes on the map, and you will remember standing in that shed. A colonist can also turn back halfway. You pay: each quest needs its own map scene built. Recommended because it follows your first rule: things work by what they are and where they are.\"], [\"Carry and set down, in the three biggest\", \"You get: the best three scenes for less building work. You pay: four quests keep letters with buttons, so a player must learn two ways to choose.\"], [\"Carry and set down, plus a letter that explains\", \"You get: a letter that names the object and the possible spots, so nobody misses that there is a choice. It has no buttons. You pay: the player no longer finds the spots alone.\"], [\"Letters with buttons, as now\", \"You get: quests that are quick to play and quick to build. You pay: all seven feel like every other quest in the game.\"]], \"subjects\": [\"the_story\", \"the_game\"], \"about\": \"all seven campaign quests are decided by a thing carried and set down\"}"
@@ -786,7 +786,7 @@
    }
   },
   {
-   "statement": "An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the survey is ruled in by his card of 2026-09-12. How the clan does it: \"The clan chooses where they drill\". The officer hands over three marker stakes, and a Jawa plants them. \"In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay.\" No letter with answers decides it (his card of 2026-12-27; the words are the card's). [CONCEAL:153-162] [CONCEAL:287-288] [HISWORDS:4076]",
+   "statement": "An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the survey is ruled in by his card of 2026-09-12. How the clan does it: \"The clan chooses where they drill\". The officer hands over three marker stakes, and a Jawa plants them. \"In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay.\" No letter with answers decides it (his card of 2026-12-27; the words are the card's). [CONCEAL:153-162] [CONCEAL:287-288] [HISWORDS:4437]",
    "sources": {
     "CONCEAL:153-162": {
      "file": "old-designs:design/Jawa/cathedral_concealment_arc_spec.md",
@@ -810,7 +810,7 @@
       "  the §GM catastrophe register (\"a losing battle\"). ⇒ SUPERSEDES this spec's"
      ]
     },
-    "HISWORDS:4076": {
+    "HISWORDS:4437": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Cc75uQG3KzSK9uZn1NLKY8#2\", \"at\": \"2026-12-27T10:05:52Z\", \"kind\": \"card\", \"words\": \"The clan chooses where they drill (Recommended)\", \"question\": \"FOOLING THE IMPERIAL SURVEY. An Imperial shuttle lands on the rust plain beside the Rust Cathedral. Its officer wants to drill three holes to see if the ground is worth taking. If a drill hits something good, the Empire builds a garrison there and your free scavenging on the plain ends. The clan wants the drills to hit nothing but rust. How does the clan manage that?\", \"picked\": [[\"The clan chooses where they drill (Recommended)\", \"The officer hands you three marker stakes to plant. In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay. You pay: a player who cannot tell dead ground from live ground may choose wrong. Recommended because it is a lie without a word.\"]], \"options\": [[\"The clan chooses where they drill (Recommended)\", \"The officer hands you three marker stakes to plant. In dead rust the drill finds scrap and the shuttle leaves. On a glowing line in the floor it finds power: they pay you, and they stay. You pay: a player who cannot tell dead ground from live ground may choose wrong. Recommended because it is a lie without a word.\"], [\"A Jawa swaps the drilled samples\", \"The officer drills where he likes and piles the drilled rock beside the shuttle. A Jawa sneaks up and trades it for junk. You get: a theft scene. You pay: sneaking must be built, and so must what happens when the Jawa is caught.\"], [\"A letter with three buttons\", \"The officer asks what is here, and you click one of three answers. This is built and works today. You pay: no Jawa walks anywhere, and nobody looks at the ground.\"], [\"Any trick that works\", \"Stakes in rust, swapped samples, a stolen drill or a dead officer all count, because only the drilled rock decides. You get: freedom to scheme. You pay: the most building and testing of the four.\"]], \"subjects\": [\"the_story\", \"biome_rust_cathedral\"], \"about\": \"the clan plants the stakes where the Imperial survey drills\"}"
@@ -833,9 +833,9 @@
    }
   },
   {
-   "statement": "Who asks the clan to help the free droids near the Cathedral: \"One of your own droids asks\". It \"says it heard another one calling\", and that ties the clan's droids to the free ones. \"A clan with no droids needs another way in\", and that way is not ruled (his card of 2026-12-27; the words are the card's). It replaces the older design, in which the enclaves or the ship brought the requests. [HISWORDS:4077]",
+   "statement": "Who asks the clan to help the free droids near the Cathedral: \"One of your own droids asks\". It \"says it heard another one calling\", and that ties the clan's droids to the free ones. \"A clan with no droids needs another way in\", and that way is not ruled (his card of 2026-12-27; the words are the card's). It replaces the older design, in which the enclaves or the ship brought the requests. [HISWORDS:4438]",
    "sources": {
-    "HISWORDS:4077": {
+    "HISWORDS:4438": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#1\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"One of your own droids asks\", \"question\": \"WHO ASKS FOR HELP. You said the clan wins the Rust Cathedral's favor \\\"by helping the free droids that have become its favored pets\\\". So a quest starts when some free droid near the Cathedral is in trouble, for example buried or hunted. You did not say who tells the clan about it.  Who does?\", \"picked\": [[\"One of your own droids asks\", \"You get: a droid that already lives with you says it heard another one calling. It ties your droids to the free ones. You pay: a clan with no droids needs another way in.\"]], \"options\": [[\"A free droid walks up and asks (Recommended)\", \"You get: a visitor at your ship with a face and a problem, while the Cathedral says nothing. You pay: the player may never notice that the Cathedral is the one being pleased. Recommended because it follows your words and gives no secret away.\"], [\"One of the nine gods asks\", \"You get: a god at the shrine who wants it done for his own reason. You pay: the gods and the Cathedral look like friends, though they should be rivals.\"], [\"Nobody asks\", \"You get: a droid in trouble on the map, and the clan helps it or walks past. It is the most honest kindness. You pay: many players will walk past and never learn what they missed.\"], [\"One of your own droids asks\", \"You get: a droid that already lives with you says it heard another one calling. It ties your droids to the free ones. You pay: a clan with no droids needs another way in.\"]], \"subjects\": [\"the_story\", \"droids\", \"biome_rust_cathedral\"], \"about\": \"one of the clan's own droids asks for help for the free droids\"}"
@@ -857,7 +857,7 @@
    }
   },
   {
-   "statement": "The Spire is the Tall Tower of the Forge, and the Spire is the Forge: one works, seen high above and below. The next section has it whole. [GANSWERS:5] [HISWORDS:4096]",
+   "statement": "The Spire is the Tall Tower of the Forge, and the Spire is the Forge: one works, seen high above and below. The next section has it whole. [GANSWERS:5] [HISWORDS:4471]",
    "sources": {
     "GANSWERS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
@@ -865,7 +865,7 @@
       "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
      ]
     },
-    "HISWORDS:4096": {
+    "HISWORDS:4471": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#3\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"So the Spire IS the Forge. I keep saying this. The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it that forms its own volcano-like viome, right? And no, you can never go down below the surface in this game. One could in principle, but not here, not now.\", \"question\": \"You said the real machinery lies deep down, grown into the crust and touching the mantle. The crew sees only the pools and works on the surface today. Can a crew ever go down there?\", \"options\": [[\"Seen, never entered (Recommended)\", \"Why: scale is strongest when nobody reaches the end of it. A crew looks down a shaft, hears it, or finds a gate that heals shut. You get awe at small cost. You pay: players will want in and cannot get in. My pick: the Spire and the War Lab already are the big places to enter.\"], [\"One small part, one time\", \"Why: a reward for a crew that beats a healing gate before it closes. You get one unforgettable visit. You pay: a new underground map, its dangers and its art, in a later version.\"], [\"A full dungeon\", \"Why: it is the heart of the greatest works on the planet. You get a third major ruin. You pay: the most work by far, and it competes with the War Lab as the climax.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"the Spire is the Forge, high above it; nobody ever goes down below the surface\"}"
@@ -885,9 +885,9 @@
    }
   },
   {
-   "statement": "The War Lab has a war mind of its own, \"different yet again\" from the war mind of the Spire, and it \"is literally frozen and sleeping at the moment\" (2026-12-28). `deep_history.md` has the three minds of the makers. [HISWORDS:4098]",
+   "statement": "The War Lab has a war mind of its own, \"different yet again\" from the war mind of the Spire, and it \"is literally frozen and sleeping at the moment\" (2026-12-28). `deep_history.md` has the three minds of the makers. [HISWORDS:4473]",
    "sources": {
-    "HISWORDS:4098": {
+    "HISWORDS:4473": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T223343Z-0d0c\", \"at\": \"2026-12-28T22:33:43Z\", \"kind\": \"typed\", \"words\": \"(there is another war mind in the War Lab of course... different yet again... let's not get confused on that. But that one is literally frozen and sleeping at the moment)\", \"subjects\": [\"deep_history\", \"the_road_to_the_war_lab\", \"the_story\", \"biome_the_chill\"], \"about\": \"another war mind, a different one, lies frozen and asleep in the War Lab\"}"
@@ -1156,9 +1156,9 @@
    }
   },
   {
-   "statement": "The Spire is the Forge: \"the megastructure that stands high over the Forge itself\", with the Forge as \"the vast megastructure below it\". Nobody ever goes down below the surface: \"One could in principle, but not here, not now.\" (2026-12-28) [HISWORDS:4096]",
+   "statement": "The Spire is the Forge: \"the megastructure that stands high over the Forge itself\", with the Forge as \"the vast megastructure below it\". Nobody ever goes down below the surface: \"One could in principle, but not here, not now.\" (2026-12-28) [HISWORDS:4471]",
    "sources": {
-    "HISWORDS:4096": {
+    "HISWORDS:4471": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#3\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"So the Spire IS the Forge. I keep saying this. The Spire is the megastructure that stands high over the Forge itself, and the Forge is the vast megastructure below it that forms its own volcano-like viome, right? And no, you can never go down below the surface in this game. One could in principle, but not here, not now.\", \"question\": \"You said the real machinery lies deep down, grown into the crust and touching the mantle. The crew sees only the pools and works on the surface today. Can a crew ever go down there?\", \"options\": [[\"Seen, never entered (Recommended)\", \"Why: scale is strongest when nobody reaches the end of it. A crew looks down a shaft, hears it, or finds a gate that heals shut. You get awe at small cost. You pay: players will want in and cannot get in. My pick: the Spire and the War Lab already are the big places to enter.\"], [\"One small part, one time\", \"Why: a reward for a crew that beats a healing gate before it closes. You get one unforgettable visit. You pay: a new underground map, its dangers and its art, in a later version.\"], [\"A full dungeon\", \"Why: it is the heart of the greatest works on the planet. You get a third major ruin. You pay: the most work by far, and it competes with the War Lab as the climax.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"the Spire is the Forge, high above it; nobody ever goes down below the surface\"}"
@@ -1191,7 +1191,7 @@
    }
   },
   {
-   "statement": "It stands on the Forge, \"in the mountains, visible from the huge sea/lake of the Scald\". On the painted world the Forge lies beside the Scald: the lowest tile of the mountain touches the water. The tower's own tile is not chosen. [GANSWERS:5] [CARDS:256] [MAP:7102] [MAP:15203]",
+   "statement": "It stands on the Forge, \"in the mountains, visible from the huge sea/lake of the Scald\". There it stands in a lake of lava, with one road to its door, and the camp of the Helix holds the land end of that road (his \"Agree with your other picks\" of 2026-12-29; `biome_the_forge.md` has the place). On the painted world the Forge lies beside the Scald: the lowest tile of the mountain touches the water. The tile that holds the lake is chosen when the planet is painted. [GANSWERS:5] [CARDS:256] [MAP:7102] [MAP:15203] [HISWORDS:4482] [QUESTIONS:20-23] [TOWERDUNG:462]",
    "sources": {
     "GANSWERS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
@@ -1215,6 +1215,27 @@
      "file": "world/ASHKARR_WORLDMAP_tiles.csv",
      "text": [
       "15201,-13.3660,-37.7519,39.71,201.21,-350,43.8,0,RUT_TheScald,1,0,Scald,1,0.00"
+     ]
+    },
+    "HISWORDS:4482": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261229T192148Z-f59c\", \"at\": \"2026-12-29T19:21:48Z\", \"kind\": \"typed\", \"words\": \"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks. For the work animations walk: [Image #1] The north and south hammers are moving appropriately, but they're hitting with the side of the hammer. They need a redrawn hammer that shows the tool from a north/south vantage (butt up). North/south sickle still looks like it's being poked, not slashed from side to side. Brushing animations should be made wider and more vigorous everywhere as well. Using the crowbar on the floor looks odd. It should be differently oriented to look like they're prying something off near their own feet (ground level) rather than in front of them. Doctoring now shows a bandage bandaging, but it's drawn like a circular wad yoyo that's rotating around a fixed point. Please come up with several new concepts for what nursing and surgery should look like and show me in design animations first before we invest in more in-game testing here. Also consider many other work types. Pick axes have the same problem: need to be redrawn \\\"butt up\\\" and hammered straight down for N/S views, not use side of pickaxe. axes look pretty good. Cooking looks good, but the frying pan should have a much larger pan, currently has a tiny pan and long handle looks odd. Let's review more of these things in an animated sheet first before continuing this. Walk ended.\", \"subjects\": [\"biome_the_forge\", \"the_story\"], \"about\": \"floatstone floats on water and on lava; yes to the four picks of the third Forge sheet (the part in the lake rises with the cracks, the Spire in the lava lake with one road, floatstone as stepping stones, the mountain grew over the machinery)\", \"passages\": {\"biome_the_forge\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"], \"the_story\": [\"Floatstone should float even on water, let alone Lava. It's VERY light and strong. Agree with your other picks.\"]}}"
+     ]
+    },
+    "QUESTIONS:20-23": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/QUESTIONS_3.md",
+     "text": [
+      "- **In the lake, on the middle of the greatest Face, with one road (my pick).** It rises from the machinery, as you said:",
+      "  \"rising from that vast structure was the Spire\". One ray of the Face stays above the lava and is the only way to",
+      "  the door. The Helix camp holds the land end of the road. You pay: one road is one choke point, and a crew that goes",
+      "  to the door passes the Helix."
+     ]
+    },
+    "TOWERDUNG:462": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/TOWER_DUNGEON.md",
+     "text": [
+      "  the Scald's lake. The tile is chosen when the planet is painted."
      ]
     }
    }
@@ -1269,15 +1290,15 @@
    }
   },
   {
-   "statement": "The war mind of the Spire runs the tower. It put the factory of the Forge in standby when the Assailant came. It is another mind than Archon, and another than the frozen war mind of the War Lab. [HISWORDS:4093] [HISWORDS:4098]",
+   "statement": "The war mind of the Spire runs the tower. It put the factory of the Forge in standby when the Assailant came. It is another mind than Archon, and another than the frozen war mind of the War Lab. [HISWORDS:4468] [HISWORDS:4473]",
    "sources": {
-    "HISWORDS:4093": {
+    "HISWORDS:4468": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
      ]
     },
-    "HISWORDS:4098": {
+    "HISWORDS:4473": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T223343Z-0d0c\", \"at\": \"2026-12-28T22:33:43Z\", \"kind\": \"typed\", \"words\": \"(there is another war mind in the War Lab of course... different yet again... let's not get confused on that. But that one is literally frozen and sleeping at the moment)\", \"subjects\": [\"deep_history\", \"the_road_to_the_war_lab\", \"the_story\", \"biome_the_chill\"], \"about\": \"another war mind, a different one, lies frozen and asleep in the War Lab\"}"
@@ -1297,7 +1318,7 @@
    }
   },
   {
-   "statement": "The Helix are not in it. \"They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\" (2026-12-26) Inside, \"They race for the military mind\", the war mind of the Spire, which judges them too if they reach it first (his card of 2026-12-27). [LAB:95] [LAB:108] [HISWORDS:4041]",
+   "statement": "The Helix are not in it. \"They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\" (2026-12-26) Inside, \"They race for the military mind\", the war mind of the Spire, which judges them too if they reach it first (his card of 2026-12-27). [LAB:95] [LAB:108] [HISWORDS:4402]",
    "sources": {
     "LAB:95": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
@@ -1311,7 +1332,7 @@
       "- Asked what the Helix do once they are inside, after the crew. Picked: \"They race for the military mind\". The card said: they want the same key; if they reach the mind first, it judges them too; it is a contest of words with a rival in the room, the hardest scene to build and to make clear. He passed over \"They close the way out\", \"They offer a bargain\" and \"The tower kills most of them\"."
      ]
     },
-    "HISWORDS:4041": {
+    "HISWORDS:4402": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\", \"question\": \"INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked \\\"No guards, the clock is the danger\\\". You also placed the Helix there, studying the red slime of the ancient enemy.  What else in the tower is dangerous?\", \"options\": [[\"The clock, and the Helix (Recommended)\", \"Why: it is what you have said twice. The Helix live in the dark upper floors, shut out the light behind the crew, and carry off whoever falls. No machine shoots. Costs: less gunfire than players expect of a tower. Recommended because it keeps both of your statements.\"], [\"Old guard machines as well\", \"Why: the machines shoot whatever the light shows as unclean, so a crew can aim the light and unmask a disguised Helix. Gives: the best trick of the older design. Costs: your \\\"no guards\\\", and it feels more like other dungeons.\"], [\"Only the clock\", \"Why: silence can be worse than enemies. Only the empty rooms and notes of the Helix remain. Gives: the purest dread, and the least to build. Costs: nobody to fight, rob or save.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\"], \"about\": \"the Helix are on the Forge, not yet in the Spire, and enter it after the players\"}"
@@ -1341,9 +1362,9 @@
    }
   },
   {
-   "statement": "No guard stands outside: \"that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access.\" (2026-12-28) [HISWORDS:4095]",
+   "statement": "No guard stands outside: \"that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access.\" (2026-12-28) [HISWORDS:4470]",
    "sources": {
-    "HISWORDS:4095": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
@@ -1352,9 +1373,9 @@
    }
   },
   {
-   "statement": "Inside, almost all that could fight was drained long ago for the war, \"So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye.\" (2026-12-28) The clock is the danger too, and then the Helix who come in after the crew. [HISWORDS:4095] [OWNER:13386] [LAB:95]",
+   "statement": "Inside, almost all that could fight was drained long ago for the war, \"So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye.\" (2026-12-28) The clock is the danger too, and then the Helix who come in after the crew. [HISWORDS:4470] [OWNER:13386] [LAB:95]",
    "sources": {
-    "HISWORDS:4095": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
@@ -1375,15 +1396,15 @@
    }
   },
   {
-   "statement": "How the inside is a dungeon, in five steps (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). One: the emptied house. Racks shaped for war machines stand bare, for everything went to the war; the few turrets that are left run on their own, and the crew may smash them freely. [HISWORDS:4099] [HISWORDS:4095]",
+   "statement": "How the inside is a dungeon, in five steps (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). One: the emptied house. Racks shaped for war machines stand bare, for everything went to the war; the few turrets that are left run on their own, and the crew may smash them freely. [HISWORDS:4474] [HISWORDS:4470]",
    "sources": {
-    "HISWORDS:4099": {
+    "HISWORDS:4474": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
      ]
     },
-    "HISWORDS:4095": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#2\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"There is no visible guard of the Spire outside for sure: that would only attract attention and be self-defeating against the Assailant in the past and the current situation too. Instead it is impenetrable, unknowable, and immune. Only Archon can provide access. Within, almost every combat capability the place had was drained long ago (mechanoid technology remember) to fight in the war. So it's mostly empty and left intact. However, some turrets remain that still track and menace. and there's the great machines as well, under the warmind's watchful eye. I still don't yet know how we turn this into a dungeon itself... except to perhaps say the Warmind at first is not \\\"connected\\\" to these earlier threats and they are functioning autonomously, so overcoming them even destructively is ok. And the presence of the functional warmind is a bit of a surprise to the player. Your advice on that is welcome.\", \"question\": \"Your new words give the Forge working internal security and sealed gates that heal themselves. Your card of Dec 24 said that nothing guards the Spire (the black tower), because the weekly cycle of fire, gas, boiling rain and steam is the danger there. How do the two fit?\", \"options\": [[\"Spire empty, deep works guarded (Recommended)\", \"Why: both of your statements stay true. The tower keeps its fire, gas and steam. The security and the healing gates protect the way down to the deep machinery. You get two different dangers. You pay: the gates need their own design. My pick: it breaks nothing that you already ruled.\"], [\"Gates only, no guards\", \"Why: the place defends itself by shutting, not shooting. A gate that you cut open closes again behind you. You get dread with little to build. You pay: no fight anywhere in the Forge's works.\"], [\"Security in the Spire too\", \"Why: the War Mind sits there, so it would defend its own seat. You get the hardest version of the tower. You pay: it replaces your Dec 24 card, and the tower plan must be reworked.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"the_road_to_the_war_lab\", \"deep_history\"], \"about\": \"the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises\"}"
@@ -1392,9 +1413,9 @@
    }
   },
   {
-   "statement": "Two: the crew wakes the mind itself. The gates seal and heal behind the crew, so the way is up, and each floor needs its power back before the climb goes on. The crew believes that it repairs a lift; it connects the war mind of the Spire floor by floor. [HISWORDS:4099]",
+   "statement": "Two: the crew wakes the mind itself. The gates seal and heal behind the crew, so the way is up, and each floor needs its power back before the climb goes on. The crew believes that it repairs a lift; it connects the war mind of the Spire floor by floor. [HISWORDS:4474]",
    "sources": {
-    "HISWORDS:4099": {
+    "HISWORDS:4474": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
@@ -1403,9 +1424,9 @@
    }
   },
   {
-   "statement": "Three: the surprise. On the last floor every turret that is left stops firing and turns to look. Then the war mind of the Spire speaks. It holds a record of all that the crew broke. [HISWORDS:4099]",
+   "statement": "Three: the surprise. On the last floor every turret that is left stops firing and turns to look. Then the war mind of the Spire speaks. It holds a record of all that the crew broke. [HISWORDS:4474]",
    "sources": {
-    "HISWORDS:4099": {
+    "HISWORDS:4474": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
@@ -1414,9 +1435,9 @@
    }
   },
   {
-   "statement": "Four: the judgement. A truth, a lie or a claim of rank can each win the key, and how the crew climbed shapes what the mind believes. [HISWORDS:4099] [LAB:68]",
+   "statement": "Four: the judgement. A truth, a lie or a claim of rank can each win the key, and how the crew climbed shapes what the mind believes. [HISWORDS:4474] [LAB:68]",
    "sources": {
-    "HISWORDS:4099": {
+    "HISWORDS:4474": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
@@ -1431,9 +1452,9 @@
    }
   },
   {
-   "statement": "Five: the Helix come in behind the crew. The turrets that were spared now obey the war mind of the Spire, and its judgement decides whose side they take. [HISWORDS:4099]",
+   "statement": "Five: the Helix come in behind the crew. The turrets that were spared now obey the war mind of the Spire, and its judgement decides whose side they take. [HISWORDS:4474]",
    "sources": {
-    "HISWORDS:4099": {
+    "HISWORDS:4474": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
@@ -1457,9 +1478,9 @@
    }
   },
   {
-   "statement": "Archon does not tell the crew about the war mind of the Spire. It says: \"I have never been able to see inside. Something there does not answer me.\" The crew expects a dead vault (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). [HISWORDS:4099]",
+   "statement": "Archon does not tell the crew about the war mind of the Spire. It says: \"I have never been able to see inside. Something there does not answer me.\" The crew expects a dead vault (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). [HISWORDS:4474]",
    "sources": {
-    "HISWORDS:4099": {
+    "HISWORDS:4474": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
@@ -1468,9 +1489,9 @@
    }
   },
   {
-   "statement": "That the great factory under the Spire could wake is \"A fear, never an event\". It drives the crew, the Helix and the Empire, and no act in the campaign wakes it. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4097]",
+   "statement": "That the great factory under the Spire could wake is \"A fear, never an event\". It drives the crew, the Helix and the Empire, and no act in the campaign wakes it. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4472]",
    "sources": {
-    "HISWORDS:4097": {
+    "HISWORDS:4472": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#4\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"A fear, never an event (Recommended)\", \"question\": \"You said the War Mind put the factory in standby, and that the deep machinery may still work. Can anyone wake it during the campaign?\", \"picked\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"]], \"options\": [[\"A fear, never an event (Recommended)\", \"Why: the crew, the Helix and the Empire all know it could wake, and that drives them. You get a reason for everyone to be there. You pay: some players will expect it to happen. My pick: your ending already has its great events.\"], [\"It stirs once\", \"Why: one moment proves that it is alive, such as one hill-sized machine finishing one movement. You get a sight nobody forgets. You pay: special art and code for one scene.\"], [\"The crew can wake it\", \"Why: it becomes a choice with the largest stakes on the planet. You get a new way for the campaign to turn. You pay: a whole new story branch to design and balance against the present endings.\"], [\"An enemy tries to wake it\", \"Why: the Empire or the Helix want an endless factory, and the crew can stop them. You get a mission with a clear villain. You pay: a new late quest, and that faction's plans must change.\"]], \"subjects\": [\"biome_the_forge\", \"the_story\", \"deep_history\"], \"about\": \"everybody fears that the factory could wake, and it never does\"}"
@@ -1479,9 +1500,9 @@
    }
   },
   {
-   "statement": "OPEN: who the first Helix is that the crew can take out of the tower alive. His cards of 2026-12-24 allow it and name several ends: \"All of these options are possible.\" The lacquered cloak from the Warscar was to hide that Helix on the way out. Those cards told him that the Helix lived in the tower; since 2026-12-26 they do not. PROPOSED until he answers: nobody is built there. [HISWORDS:3773] [LAB:104]",
+   "statement": "OPEN: who the first Helix is that the crew can take out of the tower alive. His cards of 2026-12-24 allow it and name several ends: \"All of these options are possible.\" The lacquered cloak from the Warscar was to hide that Helix on the way out. Those cards told him that the Helix lived in the tower; since 2026-12-26 they do not. PROPOSED until he answers: nobody is built there. [HISWORDS:4129] [LAB:104]",
    "sources": {
-    "HISWORDS:3773": {
+    "HISWORDS:4129": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#2\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"All of these options are possible.\", \"subjects\": [\"the_story\", \"factions\"], \"about\": \"the rescued first Helix: buyers, a refuge or the Helix, all possible\", \"question\": \"A crew can save one of the first Helix from the Spire. The Helix sect claims descent from the old builders; this person is living proof that the claim is forged. You ruled the Jawa won't keep a guest for long, so the rescue ends with where you bring them. Which endings should exist?\", \"options\": [[\"Several buyers, you choose (Recommended)\", \"Why: very Jawa, a person as the most valuable salvage of all. Back to the Helix for a fortune in silence; to the Hutts to blackmail the Helix; or to the farmers, who only offer a bed. Costs: three short endings to build. My pick: who you sell to says who you are.\"], [\"One safe refuge\", \"Why: a rescue should feel like one. You carry them to the hidden people of the Rot, or to the farmers' village on the green. Buys: one warm ending, less to build. Costs: no temptation, so there is no real choice.\"], [\"Back to the Helix only\", \"Why: the Helix retrieve what they own, and they come for this one. Buys: one tense handover, for a price or by force. Costs: the proof of the forgery never gets out into the world.\"]]}"

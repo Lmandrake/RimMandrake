@@ -28,6 +28,8 @@ Each of these needs one word of his. Until then the line stays OPEN.
 
 ## Truly open
 
+One line of this list has its answer since: the camp of the Helix on the Forge holds the land end of the one road to the door of the Spire (his "Agree with your other picks" of 2026-12-29; `biome_the_forge.md`). No builder with an arm and no loom stands there.
+
 | page | the question |
 |---|---|
 | `biome_auroral_umbra.md` | Which giant creature, if any, lives on the Auroral Umbra? |
@@ -40,7 +42,6 @@ Each of these needs one word of his. Until then the line stays OPEN.
 | `biome_the_chill.md` | At which place by the lake does the Burner of the polar kind stand guard? |
 | `biome_the_chill.md` | Who are the scrapers of the lake shore, and do they trade with the crew? |
 | `biome_the_chill.md` | May a crew carry drums of fuel away from the Chill as cargo? |
-| `biome_the_forge.md` | Does the Helix camp stand under the raised arm of a stopped builder, behind two overlapping floatstone screens, with its strongroom in the machine's bay and a study loom that still grows orichalc? |
 | `biome_the_rot.md` | How dark is the floor of the Rot, and do some of its maps have a ghost wood? |
 | `biome_the_scald.md` | How does a crew come by walker plate, now that nobody hunts the walkers by diving? |
 | `biome_the_scald.md` | What do the two Deepwater seats on the shore and the two Wildsteam seats in the groves sell, and do those seats stand there at all? |
