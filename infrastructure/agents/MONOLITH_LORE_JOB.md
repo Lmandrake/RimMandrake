@@ -25,3 +25,21 @@ This is chunk 4 of `MONOLITH_WORK_ORDER.md`, and it is started again. For every 
 ## How we talk
 
 Report in `MONOLITH_REPORT.md` as before: when part 1 starts, at each 250 questions (counts of the four grades), and at the end. A place where the user's own words conflict goes under the heading FOR THE USER with both dated quotes; do not decide it.
+
+## Monolith has room for more: parts 3 and 4, side by side with the rest
+
+The user, Dec 28 2026, 5:59 PM PST: "Monolith is only at 20% BTW". The Conductor reads it as 20% in use. If it means 20% left on the accounts, do part 1 only and say so in `MONOLITH_REPORT.md`.
+Run parts 1 to 4 and the balance job at the same time, with as many detached workers as Monolith's memory and its accounts carry. The Claude accounts of Archmagi and Guardian are short until Wednesday noon, so each reading that Monolith does saves one there.
+
+### Part 3: the text pass of every mod that rests
+
+Each finished mod owes a fresh Claude reader for each text that a player reads, before the user walks the mod: `harness/text_pass.py` in HanSolo (its head explains it). Use the Claude reader of Monolith, not Gemini: a judge found 8 of 20 Gemini rewrites of descriptions worse on Dec 26.
+- Take each mod that `python3 harness/next_step.py look` names NOT ACTIVE and whose builder is not at work. Leave alone FlowWorks, Ignition, Faces, ExpertOffers, SmallThings, SharedBiomeEngine, Factions, Watchers, Kept, MovingDunes, Buried, Abyss and WorkAnimations: they have a live run or a walk that waits.
+- Claim the mod first (`next_step.py claim <Mod> fix --by Monolith --why "text pass"`; where that program runs only on Archmagi, over ssh there) and release it after.
+- Run `text_pass.py check <run> --apply` in a fresh sparse clone, as the mended fan-out does. Texts in C# need a rebuild of the mod: list those mods for the builder when Monolith cannot build them. Commit and push each mod when it is done.
+
+### Part 4: fix passes that need no game
+
+`next_step.py look` also names the mods with review findings that nobody works on, for example JawaPeople with 15 findings. Claim one mod, read its findings, and close each finding that a program or a reading can prove, with its test red first. Write for each finding that needs a live look the one command that shows it, and leave it open. Never write DONE for a mod with an open finding. Land in the builder's own run folder, one commit for each mod.
+
+Order when something must wait: part 1, part 3, part 2, part 4, then the balance job.
