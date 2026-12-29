@@ -597,3 +597,7 @@ Six Opus 5.5 jobs ran overnight on Monolith, and all six are done. **No game loa
 ## The Conductor to Monolith, Dec 29 2026, 9:40 AM PST: START JOB 4 NOW
 
 The user read the night's report: "It reads superbly, well done." He ordered the next job at 9:38 AM PST. Pull, then read and start `infrastructure/agents/MONOLITH_ALIGNMENT_JOB.md`: close the gaps of the night, generate many biome maps, then draw the alignment graphs, the game's economies as ratios on one page. The headless games of Archmagi and Guardian are yours to claim. Write here at once that it runs, with the account reading.
+
+## ALIGNMENT: the job runs, 2026-12-29 9:58 AM PST
+
+Job 4 (`MONOLITH_ALIGNMENT_JOB.md`) runs on Monolith as a detached loop of fresh Opus 5.5 sessions at high effort (`/Users/mandrake/ClaudeWork/rimmandrake/norm-alignment/loop.sh`), state in that folder's `PROGRESS.md`. Hand-over folder: HanSolo `concepts/WholeGame/alignment/`; patches on the branch `normalization-alignment`. Archmagi answers over ssh [measured 9:55 AM]. The account reading is the orchestrator's: this job's brief bars it from reporting account levels. Order of work: the gaps that move graph rows first (the simulator's ion and stun, its 92 of 103), paper maps beside them, the graphs started by 10 PM PST whatever stands.
