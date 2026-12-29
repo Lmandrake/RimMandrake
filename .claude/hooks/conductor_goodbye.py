@@ -5,7 +5,8 @@ WHY THIS EXISTS. The Conductor window (seat key BENCH, session CONDUCTOR) is mea
 back (design/RimMandrake/conductor_briefing_2026-10-28.md B2/B3). When his WHOLE message is a goodbye, this hook puts
 the light close-out into that window's context on that turn: each promised act left unfinished in the sitting as one
 direct line marked mine (`rimflow direct open mine`; a finished act needs none), his rulings onto the ledger, 3-5 lines to the Conductor log, then `seat_restart.py request --seat BENCH --fresh --now`, and the Dispatcher
-relaunches a fresh CONDUCTOR window at once, and no text can stop it (seat_restart.py, kind "conductor", goodbye_quiet_s).
+relaunches a fresh CONDUCTOR window at once, and no sent text can stop it (seat_restart.py, kind "conductor", goodbye_quiet_s);
+unsent text in the input box holds it (seat_draft.py).
 The kill is his accepted risk (owner 2026-10-29: "Leave the goodbye kill on. If I'm typing at the same time it's an
 acceptable risk."); the context backstop for this window is on with Foundry's limits (seat_restart.seats.BENCH._why_backstop).
 
