@@ -33,10 +33,28 @@ NOT_DESIGN = (TP.PAGES + "/", "design/specs/", "design/plans/", "design/validati
 # What a run of a mod's tests left and its tools read (saves, tables, logs): a record, not a page. Its .md files are judged.
 RECORDS = re.compile(r"design/concepts/[^/]+/(version|look_cells)/.*(?<!\.md)$")
 MEDIA = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd", ".wav", ".ogg", ".mp3", ".mp4")
-HIS_WORDS = re.compile(r"(^|[_/])(WORDS|ANSWERS)")
+HIS_WORDS = re.compile(r"(?:^|/)his_words/|(?:^|/)(?:WORDS|ANSWERS)|_WORDS")
 DENIES = re.compile(r"\b(not|no|never|none|nothing|without|nor|neither|cannot|isn't|free of|instead of|rather than)\b", re.I)
 SENTENCE = re.compile(r"(?<=[.!?:;])[\"”*)]*\s+(?=[\"“*(]*[A-Z])")
-POINTER_BYTES = 1500
+# Pointer pages use a bare Read line or the link labels used by the live stubs.
+BIOME_LINK = rf"`{re.escape(TP.PAGES)}/biome_[a-z_]+\.md`"
+POINTER_LINE = re.compile(
+    rf"Read (?:`?{re.escape(TP.PAGES)}/biome_[a-z_]+\.md`?)\."
+    r"|# [^:]+(?:: [^:]+)*: (?:read the Truestore|this page only points)"
+    rf"|- What is true of it: {BIOME_LINK}, and his own words in `{re.escape(TP.PAGES)}/his_words/biome_[a-z_]+\.md`\."
+    r"|What is true of the four seas stands on these pages and nowhere else in the design tree:"
+    rf"|{BIOME_LINK}(?:(?:, | and ){BIOME_LINK})*\."
+    r"|-(?: Its code| Code): `src/RimMandrake/[\w/]+/`\.?"
+    r"|- What its builder works from: `concepts/\w+/` in the HanSolo repo \(`~/hansolo`\)\."
+    r"|- The builders' pages: HanSolo `concepts/\w+/` \(`VISION\.md`, `BARS\.md`\)"
+    r"|- The design that stood here: `\./old-designs show design/concepts/\w+/design\.md`\."
+    r" It is history: take no fact from it that the Truestore does not hold\."
+    r"|- `TheChill_design\.md` stays beside this page, because `src/RimMandrake/TerminalBiomes/validation\.py` reads it"
+    r"|- Old design pages: `\./old-designs find <word>`"
+)
+CLAUSE = re.compile(
+    r"\s+(?:but|yet)\s+|,\s+and\s+|\s+and\s+(?=(?:no|never|the|there|it|they|we)\b)", re.I
+)
 
 
 class CouldNotLook(Exception):
@@ -85,9 +103,11 @@ def wrong_marks(data, page, text):
     out = []
     for n, s in sentences(text) if marks else []:
         plain = TP.POINTER.sub("", s)
-        if re.search(r"\bOPEN\b", plain) or DENIES.search(plain):
+        if re.search(r"\bOPEN\b", plain):
             continue
-        out += [(n, plain.strip(), m) for m, words, owner in marks if words.search(plain) and not owner.search(plain)]
+        clauses = [clause for clause in CLAUSE.split(plain) if not DENIES.search(clause)]
+        out += [(n, plain.strip(), m) for m, words, owner in marks
+                if not owner.search(plain) and any(words.search(clause) for clause in clauses)]
     return out
 
 
@@ -115,7 +135,7 @@ def check(root):
     files, rows = tracked(root), data["live_beside"]
     used = set()
     for f in files:
-        if f.startswith(NOT_DESIGN) or RECORDS.match(f):
+        if f.startswith(NOT_DESIGN) or RECORDS.match(f) or HIS_WORDS.search(f):
             continue
         homes = [p for p, rx in paths.items() if rx.search(f[len("design/"):])]
         if not homes:
@@ -127,9 +147,12 @@ def check(root):
                              f, TP.PAGES, homes[0] + ".md", DATA))
             continue
         used.add(row["path"])
-        if row["why"] == "pointer" and os.path.getsize(os.path.join(root, f)) > POINTER_BYTES:
+        if row["why"] == "pointer" and any(
+            not POINTER_LINE.fullmatch(line.strip())
+            for line in read(os.path.join(root, f)).splitlines() if line.strip()
+        ):
             found.append("%s: this page only points at %s/%s.md, and it holds more\n    REPAIR: put each true fact on that page and cut it here" % (f, TP.PAGES, homes[0]))
-        if f.endswith(".md") and not HIS_WORDS.search(f):
+        if f.endswith(".md"):
             text = read(os.path.join(root, f))
             found += [mark_finding(f, *hit, data) for p in homes for hit in wrong_marks(data, p, text)]
     found += ["%s: the row `%s` matches no file\n    REPAIR: remove the row" % (DATA, r["path"])

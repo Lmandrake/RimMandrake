@@ -108,6 +108,28 @@ def t_a_pointer_page_stays_a_pointer():
         want(t.run("check"), 1, "only points at")
 
 
+def t_a_short_pointer_with_a_design_fact_is_red():
+    with Tree() as t:
+        t.data(DATA, live_beside=[{"path": "design/concepts/*/design.md", "why": "pointer"}])
+        t.put("design/concepts/Warscar/design.md",
+              "Read design/truestore/biome_warscar.md.\nThe craters face east.\n")
+        want(t.run("check"), 1, "only points at")
+
+
+def t_an_unrelated_denial_does_not_excuse_a_mark():
+    with Tree() as t:
+        t.put("design/truestore/biome_warscar.md", WARSCAR.replace(
+            "An army died here violently.", "The ground gives off radiation and no crops grow here."))
+        want(t.run("check"), 1, "claims radiation")
+
+
+def t_his_words_are_his():
+    with Tree() as t:
+        for name in ("his_words/notes.md", "WORDS.md", "ANSWERS.md", "01_WORDS.md"):
+            t.put("design/concepts/Warscar/" + name, "Radiation seeps in.\n")
+            want(t.run("check"), 0)
+
+
 def t_a_mark_in_another_place_is_red():
     with Tree() as t:
         t.put("design/truestore/biome_warscar.md", WARSCAR.replace("violently.", "violently, and the poison of the land is radiation\n  and pollution."))
@@ -210,7 +232,10 @@ def main():
     t_read_records_only_a_clean_concept()
     t_a_mod_with_no_biome_page_is_green()
     t_could_not_look_is_never_green()
-    print("PASS: 15 tests")
+    t_a_short_pointer_with_a_design_fact_is_red()
+    t_an_unrelated_denial_does_not_excuse_a_mark()
+    t_his_words_are_his()
+    print("PASS: 18 tests")
 
 
 if __name__ == "__main__":
