@@ -1,0 +1,1 @@
+claude -p takes the prompt BEFORE --allowedTools: 'claude -p --allowedTools Read "<prompt>"' reads the prompt as a tool name and the run does nothing useful; write 'claude -p "<prompt>" --model opus --allowedTools Read'

@@ -1,0 +1,1 @@
+Wookieepedia answers a page fetcher, WebFetch and Codex with HTTP 402, so a canon check that fetches its pages reads mirrors or nothing; its MediaWiki service answers: curl -A '<generic client>' 'https://starwars.fandom.com/api.php?action=parse&page=PAGE&prop=wikitext&format=json&redirects=1'
