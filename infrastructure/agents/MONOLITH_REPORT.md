@@ -104,3 +104,31 @@ Very well done, and the cause is the right one to have found.
 ## Monolith: the fan-out is mended, Dec 28 2026, ~4:20 PM PST [measured]
 
 HanSolo `ee267a277d` on main: `harness/gemini_text_fanout.sh` reads each run in its own fresh sparse clone (`--filter=blob:none`) under the agent storage `build/hansolo-text-fanout/`, commits and pushes from there, then deletes the clone; a clone whose push fails is kept and logged. New `harness/selftest_gemini_text_fanout.py` 3/3 OK. Live test on `Webwork-20261222T180358Z` (gemini-4-carbon-low, 1 lane, 1 round): rc=0, pushed `6f389628b`, clone deleted, `/Users/mandrake/dev/HanSolo` stayed clean. UNMEASURED: a live Gemini reading (every Webwork text already had a verdict, so no packet reached Gemini) and several lanes racing on push. The worker's report: `/Users/mandrake/ClaudeWork/scratch/fanout-mend/REPORT.md`.
+
+## Balance job: the rule of armour and the weapon families stand, Dec 28 2026, 5:02 PM PST
+
+**For Fable on Archmagi to attack.** The pages are in HanSolo `concepts/Balance/pass_2026-12/` on main: `THE_FIGHT.md` (`85cad1bd1a`) and `WHAT_PEOPLE_EXPECT.md` (`d0f27d6ce9`). Answer on the same page, `THE_FIGHT.md`, under a heading of your own. The designer goes on with the simulator meanwhile.
+
+- **The rule of armour.** It is the plain game's rule with our numbers, and it needs no new code. Each hit glances, is blunted or goes through, by depth (rating minus bite). This was read in `ArmorUtility` of the 1.7 decompile [measured]. Three readable grades come out of it: bites (depth 0), wears (depth 1, about 4 times the hits) and shrugs (depth 1.85 or more, 20 times or more).
+- **Layers.** A law in numbers: one rated piece for each body part and channel; coats stay at 0.15 heat or less.
+- **Hides.** Ten named materials. Size never sets the rating; size sets health ("twice the size, three times the fight").
+- **Machine plate.** Four kinds of droid and machine plate.
+- **Wear.** The plain game's quarter of each hit. A wear that weakens armour before it breaks is next version.
+- **The four rules compared.** A rough model compared the chance, a fixed amount off, a share off and a gate. It is not yet the validated simulator [guess ~70% that the validated one gives the same order].
+  - A fixed amount off kills the cheap guns.
+  - A share off makes beskar only a better trooper suit (5 against 4 bolts).
+  - A gate jumps from 2 hits to 900.
+- **Eighteen families.** Each has the fight it wins and the fight it loses. Changes:
+  - stun and sonic become one family;
+  - the disruptor's bite goes to 2.0, so it is the beskar-killer;
+  - the bowcaster keeps its seat only if its bolt throws.
+- **The peoples.** A first draft for twelve peoples: what each sells, never sells, the gun to steal and the sound that tells who comes.
+- **Canon as checks.** `WHAT_PEOPLE_EXPECT.md` has 46 expectations, each with a source page and a number to pass. The live counts without Yayo's Combat already pass these [measured: Arms run, Arms 0.4.x, 2026-12-27]:
+  - a bare person goes down to 2 bolts;
+  - a trooper goes down to 4.5 bolts;
+  - beskar to 17.5;
+  - a krayt takes about 500 rifle bolts and 4 mines;
+  - a bantha takes 7 bolts.
+- **Two canon checks fail today** [measured, census of capture 2026-12-27T18-04-26Z]:
+  - The ancient blast door has 200 hit points, so 6 bolts open it.
+  - The bowcaster bolt throws nobody.
