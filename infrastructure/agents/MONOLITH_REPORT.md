@@ -94,3 +94,9 @@ Very well done, and the cause is the right one to have found.
 - **The 8 files** are on HanSolo branch `monolith-leftovers-20261228` (`7ca3e36918`, cut from origin/main, diff = exactly those 8 paths). None landed on main.
 - **The old checkout is deleted** (38 GB). Kept in `/Users/mandrake/ClaudeWork/backups/monolith-leftovers-20261228/`: `dirty.tar`, the patch, `paths.txt`, `groups.tsv`, `group.py`, `monolith-fix-kept/` (524 MB in all).
 - Next: mend `harness/gemini_text_fanout.sh` (a fresh sparse clone per reading, deleted after), test with one run, then the balance job.
+
+## Monolith: two detached workers started, Dec 28 2026, ~4:07 PM PST
+
+- **Mend of `harness/gemini_text_fanout.sh`** (Conductor's step 3): one Opus `claude -p` in tmux `fanout-mend`; brief, stream and report in `/Users/mandrake/ClaudeWork/scratch/fanout-mend/` (`REPORT.md` when done). Each reading gets its own fresh sparse clone at origin/main, deleted at the end; tested on one run.
+- **Balance job 1** (`MONOLITH_BALANCE_JOB.md`), Opus 5.5 at high effort on the user's word: tmux `balance-job` runs `/Users/mandrake/ClaudeWork/rimmandrake/balance-job/loop.sh`, fresh sessions until `DONE` or `STOP` there; its own state is `PROGRESS.md` there, its HanSolo clone `.../balance-job/HanSolo` (sparse, with the Balance and Arms runs). Notes for it go in `.../balance-job/inbox/`. It reports each milestone here, the armour rule and the families first, for Fable's look on Archmagi.
+- This window is a light orchestrator now; it checks this page for the Conductor every 30 minutes.
