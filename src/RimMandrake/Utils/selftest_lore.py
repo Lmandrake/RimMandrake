@@ -685,23 +685,48 @@ def t_a_named_topic_brings_its_open_cases(self):
 
 
 def t_nearest_facts_keep_their_local_context(self):
-    # An atomised fact can refer to the rule immediately beside it. If both
-    # global searches omit that neighbour, widening the display cannot help.
-    db = LI.open_file()
-    anchor = db.execute("SELECT r.id FROM row r JOIN src s ON s.id=r.src WHERE s.path=? AND r.line=7",
-                        ("design/truestore/the_world.md",)).fetchone()[0]
-    class OneMatch:
-        packs = {"near": True, "design": True}
-        def near(self, question, part, most):
-            return [(anchor, .9)] if part == "near" else []
-    def one_word_match(db, words, kinds, most, marks=None):
-        return [anchor] if kinds == ("truth",) and marks == () else []
-    with patch.object(lore_find, "by_word", side_effect=one_word_match), patch.object(lore_find, "by_name", return_value={}):
-        got = lore_find.find("What destroyed the town and what is its wall?", db, OneMatch(), ToyPairs())
-    db.close()
-    text = lore.answer(got["question"], got)
-    self.assertIn("wall of glass", self.part(text, "open"), text)
-    self.assertNotIn("wall of glass", self.part(text, "true"), text)
+    # Return only two anchors from retrieval. Their neighbours must come from
+    # local context and retain their own authority marks.
+    page = PAGE.replace("## Keys", """## Trade
+
+- The town exports salt. [STORY:3]
+- The town imports water. [STORY:3]
+- PROPOSED: Trade could move to the docks. [STORY:3]
+
+## Gardens
+
+- The courtyard grows figs. [STORY:3]
+- OPEN: Who tends the courtyard. [STORY:3]
+- OPEN: Whether the courtyard has a well. [STORY:3]
+
+## Keys""")
+    self.write(self.rm, "design/truestore/the_world.md", page)
+    self.commit(self.rm, "local context")
+    LI.refresh(self.rm)
+    with contextlib.closing(LI.open_file()) as db:
+        anchors = [i for i, in db.execute(
+            "SELECT id FROM row WHERE kind='truth' AND "
+            "(text LIKE '%town imports water%' OR text LIKE '%Who tends the courtyard%')")]
+
+        class AnchorMatches:
+            packs = {"near": True, "design": True}
+
+            def near(self, question, part, most):
+                return [(anchor, .9) for anchor in anchors] if part == "near" else []
+
+        self.assertEqual(len(anchors), 2)
+        with patch.object(lore_find, "by_word", return_value=[]), patch.object(lore_find, "by_name", return_value={}):
+            got = lore_find.find("What does the town import and who tends the courtyard?", db, AnchorMatches(), ToyPairs())
+
+    text = lore.answer(got["question"], got, more=True)
+    for words, part, other in (
+            ("The town exports salt", "true", "open"),
+            ("Trade could move to the docks", "open", "true"),
+            ("The courtyard grows figs", "true", "open"),
+            ("Whether the courtyard has a well", "open", "true")):
+        with self.subTest(neighbour=words):
+            self.assertIn(words, self.part(text, part), text)
+            self.assertNotIn(words, self.part(text, other), text)
 
 
 def t_each_clause_can_retrieve_a_distant_fact(self):
