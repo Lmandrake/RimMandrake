@@ -25,6 +25,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:148]
 - The night side is as cold as the day side is hot. Creatures of the night enjoy the cold and die when they cross the terminator, and creatures of the day die going the other way. [WORLD:63-65]
 - No Jawa has a gene for cold. In the dark the clan lives on the heat of its own factory, so hiding there costs fuel, and heating is a real tier of progress. [WORLD:68-70]
+- Heat survival depends on body, way of life and equipment together. A looted Tusken robe does not give another people Tusken survival. [ANSWERS:4-5]
+- A Tusken in full wraps is not safe at the hottest spot. The survival time there is precisely adjustable in Mod Settings. [ANSWERS:7-8]
 
 ## The Anvil
 
@@ -47,6 +49,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Of the storm front that stands at the terminator he said: "the turbulence is real". The aurora over the night side is "maximized in brightness and color" (2026-09-02). [HISWORDS:615-616]
 - PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:281-283]
 - During a haboob, sand and loose things travel fast along straight wind paths and gather in vortices, lees and bends in the wind. A lee behind a wall is not harmless shelter from that storm. (His words of 2026-12-26.) [HISWORDS:3953]
+- Dust devils are strong local vortices over very hot surfaces that scatter items. A dust devil meeting fire produces spiralling flames, much faster burning and embers over a wider radius. [DUSTDEVIL:6]
+- Dust devils scatter powder away from their paths, leaving trails, and rapidly erase footprints. All blowing powder erases footprints. [DUSTDEVIL:8]
+- A great storm builds through wind and gale, then gives a warning letter before downbursts ramp up to unbearable winds. A second letter signals the end of the downbursts while strong wind dies away naturally. [BRIEF:4]
+- Burial is a chore of uncovering and cleaning. Buried goods remain recoverable, without loss or a doom event. [ANSWERSA:5-9]
+- Cover forms a bulge as it conceals a thing, and the bulge only recedes as the cover deepens. Concealment progresses in one direction, with different shapes for flat and tall things. [ANSWERSA:16-20]
+- A click reveals a buried thing's size; a probe or the first digging reveals its kind; a bare top reveals its name. Known goods keep their names. Probing is optional and may stir a dangerous beast. [ANSWERSA:25-28]
 
 ## Water
 
@@ -85,10 +93,15 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: "Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either." So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]
 - "There isn't just one mud essentially." (2026-12-26) Dense mud and very soft mud are different grounds. The older reading, that no sand and no mud can be dug, is wrong. [DIGMUD:3-5]
 - OPEN: the exact number of rivers that leave the Scald. The card of 2026-12-01 offered five, but the quiz order of 2026-12-28 explicitly leaves the count waiting for him. The outflow itself is settled. [HISWORDS:3081] [OWNER:13501]
+- In the campaign, each people's plant requires a cutting acquired once by gift, purchase or theft before the clan can sow it. [PICKS:22-23]
+- The vessimer stays shut among Helix people and opens for any non-Helix person, including a cloaked or invisible person. [PICKS:24-26]
+- A vessimer cutting learns the people who raise it; in the clan's home it stays shut for the clan and opens for strangers, including cloaked people. [PICKS:32-33]
+- The Empire and the Tusken grow no flowers, except for a forbidden seedling in a ration tin under an Imperial bunk. [PICKS:27-28]
+- The starbird creeper is a red wall flower with no rebel meaning and no associated Imperial visit or cutting-down event. [PICKS:29-30]
 
 ## Fire
 
-- Freakish growth, no rain and dry thunderstorms make a standing burn that crosses the savanna for ever. That savanna is the Pyrelands. [WORLD:39-42]
+- Freakish growth and thunderstorms sustain a standing burn across the Pyrelands savanna. Intense steam can drive brief violent rain, always accompanied by lightning. [HISWORDS:4100] [WORLD:39-42]
 - Fire destroys what can burn, and stored harvests with it. Stone and metal walls do not burn and fire does not breach them, but a fierce fire against a wall heats the wall until the far side is dangerous and can set light to what touches it. [WORLD:48]
 
 ## From the day to the night
@@ -191,3 +204,8 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | PHYSAUD | `old-designs:design/RimMandrake/world_physics_audit_2026-10-20.md` |
 | RIVERNAMES | `old-designs:design/Jawa/worldbuilding/data/river_ledger.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
+| PICKS | `/home/mandrake/hansolo/concepts/Gardens/PICKS.md` |
+| DUSTDEVIL | `/home/mandrake/hansolo/concepts/MovingDunes/DUST_DEVILS.md` |
+| BRIEF | `/home/mandrake/hansolo/concepts/MovingDunes/storm_map/BRIEF.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/HeatGear/ANSWERS.md` |
+| ANSWERSA | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |

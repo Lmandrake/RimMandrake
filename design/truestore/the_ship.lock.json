@@ -2026,6 +2026,17 @@
    }
   },
   {
+   "statement": "Hot ship thrusters meeting the ocean at speed risk a steam explosion. Sea ascent and descent are slow enough to account for that risk. [STEAM:3]",
+   "sources": {
+    "STEAM:3": {
+     "file": "/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md",
+     "text": [
+      "His exact words: \"Fully submerged burning items should get extinguished with a big steamy hiss event, patterned off a short circuit but for fire. Really BIG hot items like boilers, smelters, forges, etc. should actually cause a steam explosion if a huge amount of water is suddenly dumped on them. So that's a new explosive effect to add where it belongs: a Steam explosion. Same thing if water pours abundantly on lava or extremely hot rock. Search for these high-temperature, high-heat-capacity items in the game so we can mark them for this effect. Ship thrusters (why you can't move ships swiftly through ocean, that matters for how we ascend/descend into the oceans, don't want a steam explosion in our tailpipe). OTher items like open flames don't explode, they just produce massive steam then die out.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "One other ship lies under the ice of the Blue Desert. The crew can win \"The whole ship, doubling yours\". [OWNER:13390]",
    "sources": {
     "OWNER:13390": {

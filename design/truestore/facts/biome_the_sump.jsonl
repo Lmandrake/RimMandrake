@@ -44,6 +44,7 @@
 {"id": "biome_the_sump:design-every-map-sump-deep-black", "mark": "PROPOSED", "says": "PROPOSED (the design): every map of the Sump has the Deep Black, one mere of deep tar that never runs dry and where the great beast is most often found. [SDESIGN:233-235]", "about": ["the Deep Black", "the Sump"], "date": "", "his": []}
 {"id": "biome_the_sump:design-fog-slows-search-orbit-step", "mark": "PROPOSED", "says": "PROPOSED (the design): fog slows the search from orbit by one step, and full dark by one more. A burning moat or a lit camp takes that cover away while it burns. [SDESIGN:595-598]", "about": [], "date": "", "his": []}
 {"id": "biome_the_sump:design-comes-wild-tar-belongs-nobody", "mark": "PROPOSED", "says": "PROPOSED (the design): what comes out of the wild tar belongs to nobody, so nobody can call it stolen. [SDESIGN:231-232]", "about": [], "date": "", "his": []}
+{"id": "biome_the_sump:sleeping-tar-beast-shows-only-bubbles", "mark": "RULED", "says": "A sleeping tar beast shows only bubbles as it breathes, with no dome, swell or body shape at the surface. [ANSWERS:16-21]", "about": ["the great tar beast"], "date": "", "his": []}
 {"line": ""}
 {"line": "## What a crew takes away"}
 {"line": ""}
@@ -90,3 +91,4 @@
 {"key": "SDESIGN", "file": "old-designs:design/concepts/TheSump/design.md"}
 {"key": "SFAUNA", "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md"}
 {"key": "SFLORA", "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md"}
+{"key": "ANSWERS", "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md"}

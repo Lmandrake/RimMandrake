@@ -75,7 +75,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - One great purple fruit gives very filling steaks, seed, and the Royal Rind, one of the most valuable luxury materials of the world. Clothing of Royal Rind guards against extreme heat and cold and needs only simple craft. [HISWORDS:1210] [HARVEST:141-160]
 - The grubs are arch-backed, spiny, purple as the fruit, and NASTY to deal with. They eat only the fruit, defend it, breed fast while it lasts, and go mad with hunger when it runs out. They give meat and valued spines. [HISWORDS:1127] [HARVEST:182-194]
 - A seed grows only beside water, and so fast that a player can watch it climb. [HARVEST:166-171]
-- Pilgrims go from one great tree to another "to learn the wisdom each teaches in its song". In Utinni they are the Wildsteam. Sealed rooms do not offend them; open cuts do, and near a Wildsteam village a few sit down in the cut and sing until it closes before the fury comes (card of 2026-12-28). Those who see a Great Shaking attack. [HISWORDS:1128] [HARVEST:319-340]
+- Wildsteam pilgrims travel between great trees to learn the wisdom in each tree's song. Sealed rooms do not offend them; open cuts do. Near a Wildsteam village, a few sit in the crew's open cut and sing until the wood closes, while goodwill falls. Those who see a Great Shaking attack. [HISWORDS:1128] [QUESTIONS:25-26]
 - To the Wildsteam, to kill a great tree is the worst thing a crew can do. To plant one is the atonement. [HARVEST:299-306]
 
 ## What he switched off, and what stays
@@ -118,3 +118,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CARDD | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T044242Z_owner_card_mud_and_steam_as_built.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | HARVEST | `old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md` |
+| QUESTIONS | `/home/mandrake/hansolo/concepts/Wildsteam/QUESTIONS_DEEP.md` |

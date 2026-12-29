@@ -729,6 +729,53 @@
    }
   },
   {
+   "statement": "OPEN: does the fuselight still flash when it is picked? Its ampoules carry their own oxidizer, and the built plant does; his words of 2026-10-18, that no hydrocarbon life has the bursting mechanisms, were said of a plant that grows fast and bursts. [HISWORDS:1927] [RMTHECHIL:388-418]",
+   "sources": {
+    "HISWORDS:1927": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/tree_burst_design_2026-10-17.md:251.1\", \"at\": \"2026-10-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"NO HYDROCARBON LIFE FEATURES THE BURSTING MECHANISMS\", \"subjects\": [\"biome_the_chill\"], \"about\": \"no hydrocarbon life has the bursting mechanisms\", \"context\": \"The Thalquith, a plant that grew fast and burst; it was moved to the seabed of the Chill.\"}"
+     ]
+    },
+    "RMTHECHIL:388-418": {
+     "file": "src/RimMandrake/TerminalBiomes/Defs/ThingDefs_Plants/RM_TheChillFlora.xml",
+     "text": [
+      "    <description>The only fire in the fireproof sea, and it grows on a stalk. The aurora's particle rain, working for centuries on the floor's trace ice, manufactures peroxides — the rarest substance in the biome, the only oxidizer for a thousand kilometres — and the fuselight hoards them: a dark stalk crowned with a row of small sealed ampoules, each holding a bead of oxidizer beside a bead of fuel, and a membrane between them the plant opens on purpose, one flash at a time. Every scraper is told the same thing before their first dive: the pretty one is a grenade. A fuselight brought up soaked in propane, warming, its ampoules unclenching in air, is a device; no one who harvests one does it twice.</description>",
+      "    <graphicData>",
+      "      <texPath>Things/Plant/RM_Fuselight/RM_Fuselight</texPath>",
+      "      <graphicClass>Graphic_Single</graphicClass>",
+      "      <drawSize>1.0</drawSize>",
+      "    </graphicData>",
+      "    <selectable>true</selectable>",
+      "    <pathCost>6</pathCost>",
+      "    <tickerType>Normal</tickerType>",
+      "    <statBases>",
+      "      <MaxHitPoints>30</MaxHitPoints>",
+      "      <Flammability>0</Flammability>",
+      "    </statBases>",
+      "    <comps>",
+      "      <li Class=\"CompProperties_Explosive\">",
+      "        <explosiveRadius>1.2</explosiveRadius>",
+      "        <explosiveDamageType>Flame</explosiveDamageType>",
+      "        <startWickOnDamageTaken>",
+      "          <li>Cut</li>",
+      "          <li>Blunt</li>",
+      "          <li>Flame</li>",
+      "        </startWickOnDamageTaken>",
+      "        <startWickHitPointsPercent>0.9</startWickHitPointsPercent>",
+      "        <wickTicks>30~60</wickTicks>",
+      "        <chanceToStartFire>0.5</chanceToStartFire>",
+      "      </li>",
+      "      <li Class=\"CompProperties_Glower\">",
+      "        <glowRadius>2</glowRadius>",
+      "        <glowColor>(120,200,255,0)</glowColor>",
+      "      </li>",
+      "    </comps>"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The ship stands away from the water, and long flexible pipes run from it to the lake, \"because of your thrusters\" (his ruling of 2026-09-02). There are no tanker runs. [GAS:35] [DESIGN:281-283]",
    "sources": {
     "GAS:35": {

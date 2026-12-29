@@ -75,6 +75,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A thing that a thrown person carries flies on its own arc. A thrown body that lands on another bruises both, in proportion to size. [KWORDS:11]
 - Lighting chemfuel is an explosion. A moat of fuel set alight pushes air out farther than the moat itself, and a blast larger than one cell has a very large range of push. [KWORDS:13]
 - Soot, smoke and what lingers in the air after a blast belong to fire, as does setting things alight when a hot blast washes past. [KWORDS:14]
+- Fully submerged flames go out with a big steamy hiss. Hot heavy machines, lava or extremely hot rock struck by much water at once cause a steam explosion; ordinary open flames do not explode. [STEAM:3]
 
 ## Wrecked machines
 
@@ -108,7 +109,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A siege works with mortars and does not dig. Sappers bring shovels and ladders, a few raiders of any band may have a ladder, and "ladders can just be made". (2026-10-25) [HISWORDS:2287]
 - Bacta is "Healing, not regeneration": it heals injuries and organs of the body, does not grow a lost organ back, and does not heal a brain injury of the mind. Some infections stay. (2026-09-13) [HISWORDS:869]
 - The clan does not research or build jump packs in the Utinni game, but it may use the ones that it finds: "Players absolutely WOULD be able to use whatever is in game." (2026-11-24) [HISWORDS:2920]
-- What was glass is transparisteel: "Instead of glass make it transparisteel." (2026-10-09) [HISWORDS:1602] No sand is sifted for it and no lens is made of it: fine sand, the sieve, the furnaces and the lenses of the Stillsand are off since his card of 2026-12-28. [SUN:6-8] [SUN:16] [SUN:22]
+- Transparisteel serves in place of glass as a building material. Ordinary lenses are made directly from sand at an existing bench or salvaged from wrecks. Fine-sand sifting, sieves, dedicated glass furnaces and special lenses are unavailable. [HISWORDS:1602] [HISWORDS:4268] [HISWORDS:4269] [SUNMACHIN:6-8]
 - Plasteel is a material of its own and equals no other Star Wars material. An alloy forge is needed, with "Durasteel earlier, plasteel later". (2026-10-09) [HISWORDS:1585]
 - Components and plasteel are not mined from rock; he calls that "that absurd thing in Vanilla". (2026-09-25) [HISWORDS:1212]
 
@@ -142,6 +143,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - There is one common salt. The four crystal salts of the Grey Sea stay beside it as the better salts for curing. (Card of 2026-10-09) [CANONMAT:55-57]
 - Bronzium is not in the game: "Too close to just bronze. Lame. Drop from game." (2026-10-09) [HISWORDS:1603]
 - Two kinds of threat ask for gear: no air, in liquid or in the vacuum, and extreme heat or cold. The people who live beside a threat make their own gear against it. The gear has three levels, cheap, moderate and deluxe, and the deluxe set serves in space too (2026-09-25). [HISWORDS:1226]
+- The Junkers' great suit has a fuel tank: fuelled, it keeps its wearer safe; empty, it is an oven with its wearer inside. [ANSWERS:6]
+- Machines that monitor flow or open and shut use a lever and glass together; bare pipes and junctions do not. Each liquid's animated appearance reflects its colour, opacity and viscosity, with a hide/show style option. [LEVERANDG:4]
 
 ## Carbonite
 
@@ -198,3 +201,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | TREES | `src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml` |
 | KINETIC | `old-designs:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md` |
 | EVENTTRAC | `old-designs:design/RimMandrake/event_trace_props_library_design_2026-10-03.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/HeatGear/ANSWERS.md` |
+| LEVERANDG | `/home/mandrake/hansolo/concepts/FlowWorks/LEVER_AND_GLASS.md` |
+| STEAM | `/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md` |
+| SUNMACHIN | `/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md` |

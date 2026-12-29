@@ -1035,6 +1035,17 @@
    }
   },
   {
+   "statement": "Fully submerged flames go out with a big steamy hiss. Hot heavy machines, lava or extremely hot rock struck by much water at once cause a steam explosion; ordinary open flames do not explode. [STEAM:3]",
+   "sources": {
+    "STEAM:3": {
+     "file": "/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md",
+     "text": [
+      "His exact words: \"Fully submerged burning items should get extinguished with a big steamy hiss event, patterned off a short circuit but for fire. Really BIG hot items like boilers, smelters, forges, etc. should actually cause a steam explosion if a huge amount of water is suddenly dumped on them. So that's a new explosive effect to add where it belongs: a Steam explosion. Same thing if water pours abundantly on lava or extremely hot rock. Search for these high-temperature, high-heat-capacity items in the game so we can mark them for this effect. Ship thrusters (why you can't move ships swiftly through ocean, that matters for how we ascend/descend into the oceans, don't want a steam explosion in our tailpipe). OTher items like open flames don't explode, they just produce massive steam then die out.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "A machine has four states: wrecked (does not work), kludged (works at a minimum), refurbished (works fully, but slower than the original) and original, which the texts also call pristine. The original is \"no longer attainable through research or repair, used only for comparison\". (His words of 2026-11-26: \"There is nothing beyond or even equal to the original.\") [WWORDS:8] [HISWORDS:2956]",
    "sources": {
     "WWORDS:8": {
@@ -1408,7 +1419,7 @@
    }
   },
   {
-   "statement": "What was glass is transparisteel: \"Instead of glass make it transparisteel.\" (2026-10-09) [HISWORDS:1602] No sand is sifted for it and no lens is made of it: fine sand, the sieve, the furnaces and the lenses of the Stillsand are off since his card of 2026-12-28. [SUN:6-8] [SUN:16] [SUN:22]",
+   "statement": "Transparisteel serves in place of glass as a building material. Ordinary lenses are made directly from sand at an existing bench or salvaged from wrecks. Fine-sand sifting, sieves, dedicated glass furnaces and special lenses are unavailable. [HISWORDS:1602] [HISWORDS:4268] [HISWORDS:4269] [SUNMACHIN:6-8]",
    "sources": {
     "HISWORDS:1602": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -1416,24 +1427,24 @@
       "{\"id\": \"ledger:OWNER:1791576156615419243:ownerSaid\", \"at\": \"2026-10-09T20:02:36Z\", \"kind\": \"ledger\", \"words\": \"So this is what we should be filtering or sifting from the fine desert sand in the extreme desert. The stuff you can use to make glass bottles and objects. The stuff we already use to make lenses. All of that should be  this. Instead of glass make it transparisteel.\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"transparisteel instead of glass, sifted from fine desert sand\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
      ]
     },
-    "SUN:6-8": {
+    "HISWORDS:4268": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md:8.w1\", \"kind\": \"concept\", \"at\": \"2026-12-28\", \"words\": \"Sand to lens, or pull one from a wreck\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"A lens is made directly from sand or scavenged.\", \"context\": \"His picked lens answer.\"}"
+     ]
+    },
+    "HISWORDS:4269": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md:8.w2\", \"kind\": \"concept\", \"at\": \"2026-12-28\", \"words\": \"one step, and scavengers have a second way in. You get: two items only, sand and lens, made at a bench you already own, or found in salvage. You pay: no glass as a building material from this.\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"The lens chain has only sand and lenses.\", \"context\": \"The description of his picked lens option.\"}"
+     ]
+    },
+    "SUNMACHIN:6-8": {
      "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
      "text": [
       "- Before the card, 10:03 AM: \"Question card me on how to reduce all that glass sand stuff. That's way too much. [...] The weapon seems useful and very Jawa, the lens a reasonable part to include. [...] using it to distill a bunch of water for no power? That's useful in this arid game, so that seems the strongest design alongside the weapon. But let's simplify it. And sand would likely do, we're not talking about science-grade optics here.\"",
       "- **Which machines stay:** \"Water still plus a sun lance that is a rotating turret with crazy mirrors around it to direct enough sunlight into the lense, intended for building or ship-scale construction. Quintissential Jawa, and it should look like it. But it should be secretly awesome. It should be in the Jawa's own tech tree, not learned from others.\"",
       "- **The lens:** he picked \"Sand to lens, or pull one from a wreck\": \"one step, and scavengers have a second way in. You get: two items only, sand and lens, made at a bench you already own, or found in salvage. You pay: no glass as a building material from this.\""
-     ]
-    },
-    "SUN:16": {
-     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
-     "text": [
-      "| Sand | Moving Dunes | plain sand from shovelling a drift; replaces \"glass sand\" |"
-     ]
-    },
-    "SUN:22": {
-     "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md",
-     "text": [
-      "**Goes:** fine sand, sun glass, lens glass, pearl lens, krayt lens; the sand sieve, the sun furnace, the lens bench, both solar ovens, the wringing still as a building of its own, and the solar furnace of Solar Mirrors. The mirrors themselves are not touched by this card."
      ]
     }
    }
@@ -1889,6 +1900,28 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-25T23:47:39Z@56:ownerSaid\", \"at\": \"2026-09-25T23:47:39Z\", \"kind\": \"ledger\", \"words\": \"There's vac/liquid (no air), extreme heat/cold (temp threat). Those are the two axes. Space suits are well known. Locals make their own. Vary them along that axis. Cheap tier, moderate tier, then delux set (all the way to space).\", \"subjects\": [\"technology_and_arms\", \"faces_hair_and_clothes\", \"biome_the_scald\", \"the_world\"], \"about\": \"suits vary by lack of air, heat or cold, in three tiers\", \"context\": \"The ticket is the dive maps of the seas.\", \"ticket\": \"SEA_DIVE_MAPS_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Junkers' great suit has a fuel tank: fuelled, it keeps its wearer safe; empty, it is an oven with its wearer inside. [ANSWERS:6]",
+   "sources": {
+    "ANSWERS:6": {
+     "file": "/home/mandrake/hansolo/concepts/HeatGear/ANSWERS.md",
+     "text": [
+      "- THE JUNKERS' GREAT SUIT. Picked: \"Yes, it gets a tank\": with fuel it is as safe as now; empty, it is an oven with someone inside. This replaces his ruling of August 12."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Machines that monitor flow or open and shut use a lever and glass together; bare pipes and junctions do not. Each liquid's animated appearance reflects its colour, opacity and viscosity, with a hide/show style option. [LEVERANDG:4]",
+   "sources": {
+    "LEVERANDG:4": {
+     "file": "/home/mandrake/hansolo/concepts/FlowWorks/LEVER_AND_GLASS.md",
+     "text": [
+      "\"I see your concepts for the water flow/noflow, open/shut decision. I agree with the LEver and Glass together. It's the only one that seems to work everywhere, though it also begs us to animate the bubbling flowing liquid, and make the visible liquid for each of the colors. And that's ok. Make sure not to just \"tint the liquid\" because TAr isn't going to look like bubbly soda flowing through. Color, opacity, and viscosity all need to be considered for that art. Make this adjustment for all items that would need to be open or shut or that we monitor flow on (NOT bare pipes please or their junctions, that's too much). It may also be useful to have a \"hide/show switch\" option for players who'd like a cleaner base look once it's configured, basically just an art style choice. And this needs to be run through our art styles too...\""
      ]
     }
    }

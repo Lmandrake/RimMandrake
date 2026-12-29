@@ -54,6 +54,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - No crystal here is kyber. [DESIGN:565]
 - DELEGATED (2026-11-19): two kinds from his seed of 2026-09-10 still stand and are not built: the bottlearm, a trap that stings, and the lakestar, one organism in a swimming and a rooted stage. [DESIGN:595-596] [CHOICES:350-352]
 - The guardian of one place at the lake is a Burner of the polar kind, always in flame when it moves: a crew goes to it, and it does not come to them (his card of 2026-09-27). OPEN: which place. [DESIGN:382-384] [DESIGN:597]
+- OPEN: does the fuselight still flash when it is picked? Its ampoules carry their own oxidizer, and the built plant does; his words of 2026-10-18, that no hydrocarbon life has the bursting mechanisms, were said of a plant that grows fast and bursts. [HISWORDS:1927] [RMTHECHIL:388-418]
 
 ## The beach and the pump
 
@@ -104,3 +105,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CHOICES | `old-designs:design/concepts/TerminalBiomes/TheChill_rewrite_choices.md` |
 | GAS | `old-designs:design/Jawa/proposals/propane_gas_deep_design.md` |
 | THALQUITH | `src/RimMandrake/Greentide/Defs/ThingDefs_Plants/RM_Greentide_TreeRoster.xml` |
+| RMTHECHIL | `src/RimMandrake/TerminalBiomes/Defs/ThingDefs_Plants/RM_TheChillFlora.xml` |

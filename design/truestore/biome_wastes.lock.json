@@ -353,18 +353,15 @@
    }
   },
   {
-   "statement": "Deep drift may bury loose items, corpses and wrecks; it never buries a building or a living person. Goods that the crew leaves in the open are buried too (his card of 2026-12-23). [WORDS:35] [HISWORDS:3565]",
+   "statement": "Anything can be buried wherever dust can enter. Stockpiles, floors and roofs alone do not save goods; closed rooms keep dust out, and open doors admit it. [ANSWERS:5-8]",
    "sources": {
-    "WORDS:35": {
-     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+    "ANSWERS:5-8": {
+     "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md",
      "text": [
-      "- 2026-12-19 1:43 AM PST (card, concept MovingDunes), what deep drift may bury, he picked: \"Plus corpses and wrecks\" (wild items, corpses and wrecks; never stockpiles, buildings or living pawns)"
-     ]
-    },
-    "HISWORDS:3565": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"toolu_013hiJk7cN8LWT1NmSJ5tvRE#3\", \"at\": \"2026-12-23T19:13:58Z\", \"kind\": \"card\", \"words\": \"Yes, and you can dig them up\", \"subjects\": [\"biome_wastes\", \"weather_and_moving_sand\"], \"about\": \"Wastes: ash storms bury your crew's goods; dig them up\", \"question\": \"WASTES. In this poisoned land, ash storms bury loose things, the dead and old wrecks, and uncover others. Do they also bury goods that your own crew left in the open?\", \"picked\": [[\"Yes, and you can dig them up\", \"Why: one rule for everything. Buys: a reason to build a roof, and a hunt after each storm. Costs: digging chores, and a player may think goods vanished.\"]], \"options\": [[\"No, never yours (Recommended)\", \"Why: losing your own goods to weather feels like theft by the game. Buys: a storm that only brings finds. Costs: less danger in leaving things outside. Recommended: the storm stays exciting, not annoying.\"], [\"Yes, and you can dig them up\", \"Why: one rule for everything. Buys: a reason to build a roof, and a hunt after each storm. Costs: digging chores, and a player may think goods vanished.\"]]}"
+      "**What saves goods from a cover?** \"Anything can be buried anywhere. The only reason putting them indoors \"saves\" them is because the dust can't get in there. If you leave the door open, the dust starts to come in and bury them. They're not \"lost,\" you just have to unbury them. You're treating this like it's a game over event. It's just a chore to unbury and clean...\"",
+      "",
+      "- No rule that saves: the physics decides. Dust goes where air goes: through an open door, a missing wall, an open side. A closed room keeps it out. A stockpile, a floor or a roof",
+      "  alone is no shield."
      ]
     }
    }

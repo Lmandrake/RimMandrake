@@ -640,7 +640,7 @@
     "DWORDS:103": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
-      "- Triage sheet (`design/Jawa/proposals/sw_mod_concepts_triage.md`), on the repair shop: \"Gotta do this. And people bringing their broken droids for repair is so fun, there has to be a way to incorporate this somehow...\""
+      "- Triage sheet (`old-designs:design/Jawa/proposals/sw_mod_concepts_triage.md`), on the repair shop: \"Gotta do this. And people bringing their broken droids for repair is so fun, there has to be a way to incorporate this somehow...\""
      ]
     }
    }
@@ -685,18 +685,19 @@
    }
   },
   {
-   "statement": "Strong hauler droids, and machines that a person rides, can move great wrecks and dig deeper than hands can. [DWORDS:85] [DWORDS:95]",
+   "statement": "Strong hauler droids move great wrecks. Droids or beasts dig deep; ride-in digging machines and stationary dig rigs are unavailable. [WORDS:85] [BACKLOG:146-147]",
    "sources": {
-    "DWORDS:85": {
+    "WORDS:85": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- 2026-11-27 06:20Z (ledger, RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST), on wrecked machines: \"By the way they CAN be moved with special hauler droids or machines you can ride in through droidworks but notified or built.\""
      ]
     },
-    "DWORDS:95": {
-     "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
+    "BACKLOG:146-147": {
+     "file": "/home/mandrake/hansolo/concepts/FlowWorks/BACKLOG.md",
      "text": [
-      "- 2026-10-22 03:39Z (ledger): \"Merge them. Droid labor / ridable machines allow digging past 2 meters.\""
+      "\"What you're really describing is a steamshovel or bulldozer of course. I'm officially saying that these kinds of ride-in digging machines are for another day (much later FlowWorks version that needs more modern devices). Yes, in this game, it's droids or beasts. Very star wars.\"",
+      "The dig rig is dropped (\"Just get rid of it\", 8:20 AM). Offer and build no ride-in or stationary digging machine until he opens that later version."
      ]
     }
    }
@@ -978,7 +979,7 @@
     "DWORDS:104": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
-      "- 2026-08-13 (`design/Jawa/worldbuilding/restraining_bolt_doctrine.md`): \"We should drop faction goodwill every time we use a restraint bolt, to the independent droid faction, whether it's on one of their droids or not. It's slavery to them.\""
+      "- 2026-08-13 (`old-designs:design/Jawa/worldbuilding/restraining_bolt_doctrine.md`): \"We should drop faction goodwill every time we use a restraint bolt, to the independent droid faction, whether it's on one of their droids or not. It's slavery to them.\""
      ]
     }
    }

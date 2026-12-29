@@ -942,7 +942,7 @@
    }
   },
   {
-   "statement": "Pilgrims go from one great tree to another \"to learn the wisdom each teaches in its song\". In Utinni they are the Wildsteam. Sealed rooms do not offend them; open cuts do, and near a Wildsteam village a few sit down in the cut and sing until it closes before the fury comes (card of 2026-12-28). Those who see a Great Shaking attack. [HISWORDS:1128] [HARVEST:319-340]",
+   "statement": "Wildsteam pilgrims travel between great trees to learn the wisdom in each tree's song. Sealed rooms do not offend them; open cuts do. Near a Wildsteam village, a few sit in the crew's open cut and sing until the wood closes, while goodwill falls. Those who see a Great Shaking attack. [HISWORDS:1128] [QUESTIONS:25-26]",
    "sources": {
     "HISWORDS:1128": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -950,31 +950,11 @@
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:324.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"from one to another to learn the wisdom each teaches in its song.\", \"subjects\": [\"biome_greentide\", \"factions\"], \"about\": \"pilgrims go from tree to tree to learn their songs\", \"context\": \"He was speaking of the pilgrims who visit the greatboles.\"}"
      ]
     },
-    "HARVEST:319-340": {
-     "file": "old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md",
+    "QUESTIONS:25-26": {
+     "file": "/home/mandrake/hansolo/concepts/Wildsteam/QUESTIONS_DEEP.md",
      "text": [
-      "Owner ruling 2026-09-23. **Pilgrims arrive to see the greatbole.** In the campaign they are Wildsteam;",
-      "🔴 **without the Utinni scenario they are generic pilgrims**, so this is `RM_`-tier content with a",
-      "campaign skin, not campaign-only content. (Consistent with the tier ruling that the line is IP, not",
-      "flavour.)",
-      "",
-      "**What they come for, in his words:** they revere the tree **not as a unique thing** — they travel *\"from",
-      "one to another to learn the wisdom each teaches in its song.\"*",
-      "",
-      "⇒ 🔑 **They come to LISTEN.** The song (§5) is the object of the pilgrimage, and the song is changed by",
-      "what the player did to the tree. **So the pilgrims judge the mining by its sound.** The hum stops being a",
-      "warning system and becomes the thing another faction travels across a planet to hear — which is the",
-      "single most satisfying connection in this design and it was not designed, it was noticed.",
-      "",
-      "### Their reaction is a function of how much of the tree is missing when they arrive",
-      "",
-      "And the distinction he drew is the important part:",
-      "",
-      "| what they find | how they read it |",
-      "|---|---|",
-      "| **Rooms sealed with sap** | ✅ **Does not count against the player.** A closed cut is a healed thing the tree has accepted. |",
-      "| **Mined-out areas still trying to regrow** | 🔴 **Open wounds.** They are **furious, or even enraged.** Near a Wildsteam village the wake comes first: a few of the clan sit down in the cut and sing until it has closed. Only then comes the fury (user's card, 2026-12-28: \"Sing first, then fury\"). |",
-      "| **Witnessing a Great Shaking** | 🔴 **They attack outright.** |"
+      "He chose \"Sing first, then fury\". Near a Wildsteam village, a few of the clan walk into the crew's open cut, sit down and sing until the wood has",
+      "closed. The crew can wait, paint the cut, or drag them out. Goodwill still falls. A tree that shakes is still answered with an attack."
      ]
     }
    }

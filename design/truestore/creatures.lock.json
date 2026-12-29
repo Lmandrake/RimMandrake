@@ -246,12 +246,18 @@
    }
   },
   {
-   "statement": "Some creatures swim through fine sand as though it were water. Before the strike, the muurrok's sail comes all the way in, like a shark's fin; the vekka and the qorrax sink, and about one second of smooth sand is the warning. In the fight an animal stands waist-deep in the sand or strikes and drops, by its kind; its dead body is drawn whole. The faint signs of a deep swimmer show only near the crew. (His cards of 2026-12-23.) [HISWORDS:3662]",
+   "statement": "Some creatures swim through fine sand as though it were water. Before a strike, the muurrok shows its sail like a shark fin; the vekka and qorrax sink, leaving about one second of smooth sand as warning. A hidden hunter makes the ground sink before every strike and breathe faintly at rest when the clan is near. In combat an animal stands waist-deep or strikes and drops, by its kind; its dead body is drawn whole. [HISWORDS:3662] [ANSWERS:12]",
    "sources": {
     "HISWORDS:3662": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01HZYr8RWVy7THfQ8CR8wZwY#1\", \"at\": \"2026-12-24T01:59:52Z\", \"kind\": \"card\", \"words\": \"Differs by animal (Recommended)\", \"subjects\": [\"creatures\"], \"about\": \"sand swimmers strike differently: the muurrok's sail comes in, others sink\", \"question\": \"Sand swimming: just before it strikes, does the animal sink out of sight, or does the part that shows come all the way in? The three swimmers are the muurrok (giant with the mirror sail), the vekka (big sand cat) and the qorrax (tentacled hunter).  Which approach?\", \"picked\": [[\"Differs by animal (Recommended)\", \"The muurrok's sail comes all the way in, like Jaws. The vekka and qorrax sink, and you get about one second of smooth sand as the warning. Most character, but the player learns two rules.\"]], \"options\": [[\"Differs by animal (Recommended)\", \"The muurrok's sail comes all the way in, like Jaws. The vekka and qorrax sink, and you get about one second of smooth sand as the warning. Most character, but the player learns two rules.\"], [\"All sink first\", \"One rule for every swimmer: when the sand goes smooth, move. Scariest, and easy to learn. The animal is hidden at the moment you most need to react.\"], [\"All come straight in\", \"You can always see it coming and shoot at it. Fairest and easiest to read, with less dread.\"]]}"
+     ]
+    },
+    "ANSWERS:12": {
+     "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md",
+     "text": [
+      "**How much warning does a hidden hunter give?** The ground sinks before every strike, and at rest it faintly breathes when one of the user's people is near."
      ]
     }
    }

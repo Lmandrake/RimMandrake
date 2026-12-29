@@ -25,7 +25,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - A creature that flies in the fiction really flies in the game. [RULINGS:962]
 - A creature that floats (in water, in the air on its own gas, or in space) is shown bobbing slowly, everywhere. Without it, "they look like they're sitting on the ground like any other pawn" (2026-12-25). [HISWORDS:3864]
 - No animal ever vanishes without a sign that the player can read. [RULINGS:81]
-- Some creatures swim through fine sand as though it were water. Before the strike, the muurrok's sail comes all the way in, like a shark's fin; the vekka and the qorrax sink, and about one second of smooth sand is the warning. In the fight an animal stands waist-deep in the sand or strikes and drops, by its kind; its dead body is drawn whole. The faint signs of a deep swimmer show only near the crew. (His cards of 2026-12-23.) [HISWORDS:3662]
+- Some creatures swim through fine sand as though it were water. Before a strike, the muurrok shows its sail like a shark fin; the vekka and qorrax sink, leaving about one second of smooth sand as warning. A hidden hunter makes the ground sink before every strike and breathe faintly at rest when the clan is near. In combat an animal stands waist-deep or strikes and drops, by its kind; its dead body is drawn whole. [HISWORDS:3662] [ANSWERS:12]
 - The test for a creature, the "no stegosaurs" rule: "Generally you can ask yourself if you recognize what the creature is supposed to be. If it's obvious and easy, we shouldn't use it." A huge creature that is not alien is the worse offence: "I am very serious about making truly huge creatures everywhere". [RECOG:5-9] [RECOG:66-67]
 - The rule is about animals of Earth only: "Iconic Star Wars status protects completely." [RECOG:145]
 - Colours differ inside one biome: "Your color palette is too uniform per biome. Needs more variety." [STILLCAST:48-49]
@@ -134,3 +134,4 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | SARLACCHABITAT | `old-designs:design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` |
 | RIMPROPER | `old-designs:design/RIMPROPERTY_ANIMAL_THEFT_SPEC.md` |
 | BRAINWORM | `old-designs:design/RimStarWars/brain_worm_spec.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |

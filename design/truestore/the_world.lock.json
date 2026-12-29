@@ -293,6 +293,30 @@
    }
   },
   {
+   "statement": "Heat survival depends on body, way of life and equipment together. A looted Tusken robe does not give another people Tusken survival. [ANSWERS:4-5]",
+   "sources": {
+    "ANSWERS:4-5": {
+     "file": "/home/mandrake/hansolo/concepts/HeatGear/ANSWERS.md",
+     "text": [
+      "- SUN AND CLOTHES (\"Can clothes alone make a person safe from the sun?\"). He picked none: \"You should not have done that. The Tusken survive by their entire way of life and racial advantages and their equipment. Not just magic equipment. And each Star Wars race should have significant differences from humanity tuskens included. Get smarter about this.\"",
+      "  What follows (the Conductor's reading): survival is body, way of life and equipment together. A looted Tusken robe on a stranger is a good robe and not a Tusken's safety. The passed-over options were a flat limit on cloth, weaker best clothes, and no change."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Tusken in full wraps is not safe at the hottest spot. The survival time there is precisely adjustable in Mod Settings. [ANSWERS:7-8]",
+   "sources": {
+    "ANSWERS:7-8": {
+     "file": "/home/mandrake/hansolo/concepts/HeatGear/ANSWERS.md",
+     "text": [
+      "- TUSKEN AND THE SUN (the hottest spot, full wraps). \"Tunable precisely how long they can survive there, but yes they are not safe.\"",
+      "  What follows: Mod Settings holds the length of time, with about one day as the default."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Anvil is the land under the sun: a flat-topped plateau, everything within 20 degrees of the point under the sun, with the Dune Sea round it. [DEFINITION:206]",
    "sources": {
     "DEFINITION:206": {
@@ -515,6 +539,83 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261226T182237Z-9fd7\", \"at\": \"2026-12-26T18:22:37Z\", \"kind\": \"typed\", \"words\": \"I did the Haboob, and although the graphics were very impressive, its effects were not. I really didn't notice anything but one gun shift one square. The haboob should send items flying! They should travel fast along where the wind particles flow linearly, and get stuck in the vortices and lees, gathering in piles that way. The same way the sand should get \\\"dropped\\\" in the vortices and anywhere the wind is forced to bend. I also saw a Husky sleep it out in the lee behind a wall with absolutely no ill effects, making it look strange that everyone ran inside\", \"subjects\": [\"weather_and_moving_sand\"], \"about\": \"the haboob must send items flying and pile them in the lees\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Dust devils are strong local vortices over very hot surfaces that scatter items. A dust devil meeting fire produces spiralling flames, much faster burning and embers over a wider radius. [DUSTDEVIL:6]",
+   "sources": {
+    "DUSTDEVIL:6": {
+     "file": "/home/mandrake/hansolo/concepts/MovingDunes/DUST_DEVILS.md",
+     "text": [
+      "\"I'm starting the moving dunes walk now. yes, I see the wind turning by itself (S1) [I think it would be exceptional if we could also add support for dust devils: local strong vortices that dance over very hot surfaces and scatter items / cause mischief. These can also interact with fire and cause dangerous tongues of spiraling flame that significantly accelerate burning and shower cinders over a larger radius]\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Dust devils scatter powder away from their paths, leaving trails, and rapidly erase footprints. All blowing powder erases footprints. [DUSTDEVIL:8]",
+   "sources": {
+    "DUSTDEVIL:8": {
+     "file": "/home/mandrake/hansolo/concepts/MovingDunes/DUST_DEVILS.md",
+     "text": [
+      "9:47 AM PST: \"The dust devil would scatter powder away from its path, so it leaves a trail, and it rapidly erases footprints (and so should any blowing powder really).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A great storm builds through wind and gale, then gives a warning letter before downbursts ramp up to unbearable winds. A second letter signals the end of the downbursts while strong wind dies away naturally. [BRIEF:4]",
+   "sources": {
+    "BRIEF:4": {
+     "file": "/home/mandrake/hansolo/concepts/MovingDunes/storm_map/BRIEF.md",
+     "text": [
+      "HIS WORDS, 10:01 AM the same day: \"It should be the pinnacle of a large storm: the wind picks up, then we enter gale conditions, THEN there's a warning letter and the downburst(s) begin, horrifying everyone. Not as detonations, but as ramp-ups to unbearable winds, then dying back down. Another letter signals the end of the downbursts but leaves a strong storm still that proceeds naturally.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Burial is a chore of uncovering and cleaning. Buried goods remain recoverable, without loss or a doom event. [ANSWERSA:5-9]",
+   "sources": {
+    "ANSWERSA:5-9": {
+     "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md",
+     "text": [
+      "**What saves goods from a cover?** \"Anything can be buried anywhere. The only reason putting them indoors \"saves\" them is because the dust can't get in there. If you leave the door open, the dust starts to come in and bury them. They're not \"lost,\" you just have to unbury them. You're treating this like it's a game over event. It's just a chore to unbury and clean...\"",
+      "",
+      "- No rule that saves: the physics decides. Dust goes where air goes: through an open door, a missing wall, an open side. A closed room keeps it out. A stockpile, a floor or a roof",
+      "  alone is no shield.",
+      "- To be buried is a CHORE, never a loss: dig it up, brush it off, a little dirt left. No letter of doom, no wear that ruins goods. Keep the tone light in every text."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cover forms a bulge as it conceals a thing, and the bulge only recedes as the cover deepens. Concealment progresses in one direction, with different shapes for flat and tall things. [ANSWERSA:16-20]",
+   "sources": {
+    "ANSWERSA:16-20": {
+     "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md",
+     "text": [
+      "\"OF course it shouldn't slowly cover the object, then totally conceal it, THEN reveal a bulge, then hide the bulge... it should be monotonically concealed. The covering by the material should be leaving a bulge behind, so that by the time it's covered it's a bulge. Then the bulge receeds as it is more covered. Right? The trick is some things are more like 2D objects laying on the ground, and others have real height (such as trees). So this needs a little thought. Tar beast should just show bubbles while it breathes.\"",
+      "",
+      "- **What shows a covered thing (question 1):** the surface keeps its shape. Concealing goes one way only: the cover piles up against the thing while it covers it, so the bulge is",
+      "  whole at the moment when the last bit goes under; then the bulge only gets lower and softer. Uncovering is the same in reverse.",
+      "- **Height matters:** a flat thing and a tall thing are covered in different ways. The design owes this thought."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A click reveals a buried thing's size; a probe or the first digging reveals its kind; a bare top reveals its name. Known goods keep their names. Probing is optional and may stir a dangerous beast. [ANSWERSA:25-28]",
+   "sources": {
+    "ANSWERSA:25-28": {
+     "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md",
+     "text": [
+      "**How much does the game tell before a dig?** Choice 1 (only its size, then learn more), with his words: \"you can choose to just dig it up of course, probing is optional. you'd never probe a bulge on your own map after a storm, it's obviously one of your items or a body or something. But on a new map this would allow a mystery... and probing a dangerous beast may agitate it or not, that's a risk, but better than digging into a predator without knowing. Then we could broaden this system! Many things can be trapped like this. Small pools of liquid could get covered and just show as a wetness in the sand. Slime might make bubbles that pop open when provoked, splattering people and opening up a small crater in the sand, even when probed. What else could we do with this mechanic? Geysers could get covered and create hot steaming beds of sand or ash.Let's design and get creative! The ship could also be useful here: emit a sensor pulse from the right sensor suite, and metallic things, or dense things, might show up briefly on a scan as a glowing region to help inform you. Heat/cold could reveal moisture or beasts.\"",
+      "",
+      "- The click says something is there and its size. A probe or the first digging gives its kind; a bare top gives its name. What the colony saw go under keeps its name.",
+      "- Digging needs no probe, ever. A probe may stir a dangerous beast."
      ]
     }
    }
@@ -1148,8 +1249,75 @@
    }
   },
   {
-   "statement": "Freakish growth, no rain and dry thunderstorms make a standing burn that crosses the savanna for ever. That savanna is the Pyrelands. [WORLD:39-42]",
+   "statement": "In the campaign, each people's plant requires a cutting acquired once by gift, purchase or theft before the clan can sow it. [PICKS:22-23]",
    "sources": {
+    "PICKS:22-23": {
+     "file": "/home/mandrake/hansolo/concepts/Gardens/PICKS.md",
+     "text": [
+      "1. **Cuttings:** he chose \"Get a cutting first\". In the campaign the clan must first get a cutting (gift, purchase or theft) before it can sow a",
+      "   people's plant, once per plant."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vessimer stays shut among Helix people and opens for any non-Helix person, including a cloaked or invisible person. [PICKS:24-26]",
+   "sources": {
+    "PICKS:24-26": {
+     "file": "/home/mandrake/hansolo/concepts/Gardens/PICKS.md",
+     "text": [
+      "2. **The Helix flower:** his own words, in place of every option: \"A flower that opens when anyone BUT a Helix member walks in. Detects non-Helix",
+      "   presences even under cloak.\" So the vessimer is a living alarm: shut among Helix people, open as soon as anyone else is in the room, a",
+      "   cloaked or invisible person included. The idea that it opens for the person Helix came for is gone."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A vessimer cutting learns the people who raise it; in the clan's home it stays shut for the clan and opens for strangers, including cloaked people. [PICKS:32-33]",
+   "sources": {
+    "PICKS:32-33": {
+     "file": "/home/mandrake/hansolo/concepts/Gardens/PICKS.md",
+     "text": [
+      "**The Helix flower at home** (Dec 28 2026, 12:20 PM PST): \"Yes to your Helix flower proposition.\" The proposition: a cutting learns the people who raise it.",
+      "In the clan's own home the vessimer stays shut for the clan and opens for strangers, cloaked ones included, so it is the player's own detector."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Empire and the Tusken grow no flowers, except for a forbidden seedling in a ration tin under an Imperial bunk. [PICKS:27-28]",
+   "sources": {
+    "PICKS:27-28": {
+     "file": "/home/mandrake/hansolo/concepts/Gardens/PICKS.md",
+     "text": [
+      "3. **No flowers:** he chose \"Neither has flowers\": the Empire and the Tusken grow none, but for the forbidden seedling in a ration tin under",
+      "   an Imperial bunk."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The starbird creeper is a red wall flower with no rebel meaning and no associated Imperial visit or cutting-down event. [PICKS:29-30]",
+   "sources": {
+    "PICKS:29-30": {
+     "file": "/home/mandrake/hansolo/concepts/Gardens/PICKS.md",
+     "text": [
+      "4. **The rebel vine:** his words, in place of every option: \"Too fussy / prosaic.\" The Conductor's reading: no Imperial visit, no cutting down, no",
+      "   rebel meaning. The starbird creeper is a beautiful red wall flower and nothing more."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Freakish growth and thunderstorms sustain a standing burn across the Pyrelands savanna. Intense steam can drive brief violent rain, always accompanied by lightning. [HISWORDS:4100] [WORLD:39-42]",
+   "sources": {
+    "HISWORDS:4100": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/proposals/fire_ecology_deep_design.md:37.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Brief violent rain should be possible due to the intense steam (could we add animated steam rising from the river? That is an amazing idea, file a ticket on that alone!) But the rain as you say always with lightning.\", \"subjects\": [\"biome_pyrelands\", \"weather_and_moving_sand\"], \"about\": \"brief violent rain with lightning, and steam from the river\", \"context\": \"His note on the proposal: a storm that forms over the burning land.\"}"
+     ]
+    },
     "WORLD:39-42": {
      "file": "old-designs:design/Jawa/reconciled_lore/02_world.md",
      "text": [

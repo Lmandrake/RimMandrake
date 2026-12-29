@@ -29,7 +29,7 @@
 {"id": "biome_wastes:brine-creature-isi-alien-thing-strange", "mark": "RULED", "says": "The brine creature, the Isi Isi, is an alien thing: a strange rubbery disc with a few thin, disturbing limbs of unknown purpose and strange patterns on its skin. [WORDS:32]", "about": ["the Isi Isi"], "date": "", "his": []}
 {"id": "biome_wastes:contract-carry-waste-ends-stated-term", "mark": "RULED", "says": "A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2492]", "about": ["the waste trade"], "date": "2026-11-10", "his": ["doc:design/concepts/Wastes/rewrite_choices.md:383.1"]}
 {"id": "biome_wastes:giant-passes-through-should-every-biome", "mark": "RULED", "says": "A giant passes through, as one should in every biome: \"It's Star Wars.\" [WORDS:12]", "about": [], "date": "", "his": []}
-{"id": "biome_wastes:deep-drift-may-bury-loose-items", "mark": "RULED", "says": "Deep drift may bury loose items, corpses and wrecks; it never buries a building or a living person. Goods that the crew leaves in the open are buried too (his card of 2026-12-23). [WORDS:35] [HISWORDS:3565]", "about": [], "date": "2026-12-23", "his": ["toolu_013hiJk7cN8LWT1NmSJ5tvRE#3"]}
+{"id": "biome_wastes:deep-drift-may-bury-loose-items", "mark": "RULED", "says": "Anything can be buried wherever dust can enter. Stockpiles, floors and roofs alone do not save goods; closed rooms keep dust out, and open doors admit it. [ANSWERS:5-8]", "about": [], "date": "", "his": [], "replaces": [{"says": "Deep drift may bury loose items, corpses and wrecks; it never buries a building or a living person. Goods that the crew leaves in the open are buried too (his card of 2026-12-23). [WORDS:35] [HISWORDS:3565]", "until": "2026-12-28"}]}
 {"id": "biome_wastes:design-2026-11-18-basins-dying", "mark": "PROPOSED", "says": "PROPOSED (the design of 2026-11-18): basins where dying rivers dry to salt and brine; the land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]", "about": [], "date": "2026-11-18", "his": []}
 {"line": ""}
 {"line": "## What lives here, and what the ground does"}
@@ -96,3 +96,4 @@
 {"key": "CARRIED", "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md"}
 {"key": "CHOICES", "file": "old-designs:design/concepts/Wastes/rewrite_choices.md"}
 {"key": "HISWORDS", "file": "design/truestore/his_words/words.jsonl"}
+{"key": "ANSWERS", "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md"}

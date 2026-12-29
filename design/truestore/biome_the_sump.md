@@ -44,6 +44,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design): every map of the Sump has the Deep Black, one mere of deep tar that never runs dry and where the great beast is most often found. [SDESIGN:233-235]
 - PROPOSED (the design): fog slows the search from orbit by one step, and full dark by one more. A burning moat or a lit camp takes that cover away while it burns. [SDESIGN:595-598]
 - PROPOSED (the design): what comes out of the wild tar belongs to nobody, so nobody can call it stolen. [SDESIGN:231-232]
+- A sleeping tar beast shows only bubbles as it breathes, with no dome, swell or body shape at the surface. [ANSWERS:16-21]
 
 ## What a crew takes away
 
@@ -90,3 +91,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | SDESIGN | `old-designs:design/concepts/TheSump/design.md` |
 | SFAUNA | `old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md` |
 | SFLORA | `old-designs:design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |

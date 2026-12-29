@@ -68,7 +68,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The Jawa can mend and maintain at a low level. They can build the body of the plain G2 repair droid by themselves, and never its brain. [DWORDS:77] [DWORDS:98]
 - Modules are loot. The clan can make them only at a grossly lower grade. [DWORDS:35]
 - The right to build other droids is the Free Droid Enclaves' to grant. [DWORDS:77]
-- Strong hauler droids, and machines that a person rides, can move great wrecks and dig deeper than hands can. [DWORDS:85] [DWORDS:95]
+- Strong hauler droids move great wrecks. Droids or beasts dig deep; ride-in digging machines and stationary dig rigs are unavailable. [WORDS:85] [BACKLOG:146-147]
 - DELEGATED (2026-11-01): each thing that stands at a site is lifted whole, broken for scrap, or left. Colonists lift gear, traps, turrets and barricades, and only after the site is theirs; a Jawa may also disarm a trap and take it. A lifted turret comes away damaged. [LIFT:13] [LIFT:39-43]
 - DELEGATED (2026-11-01): only the hauler droid lifts heavy machines and wrecked machines, and only it lifts from a site that others still hold; those who see it know of the theft. Hulks and wrecks are broken for scrap and never lifted. [LIFT:37-38] [LIFT:47-48] [LIFT:73-74]
 - A protocol droid gives a real advantage in trade, and going without one is a risk. [DWORDS:29]
@@ -156,3 +156,5 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | LIGHTCARD | `old-designs:/home/mandrake/hansolo/concepts/Light/QUESTIONS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | LIFT | `design/RimMandrake/salvage_lift_policy_2026-11-01.md` |
+| BACKLOG | `/home/mandrake/hansolo/concepts/FlowWorks/BACKLOG.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/Droidworks/WORDS.md` |

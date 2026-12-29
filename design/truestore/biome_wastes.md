@@ -29,7 +29,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The brine creature, the Isi Isi, is an alien thing: a strange rubbery disc with a few thin, disturbing limbs of unknown purpose and strange patterns on its skin. [WORDS:32]
 - A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2492]
 - A giant passes through, as one should in every biome: "It's Star Wars." [WORDS:12]
-- Deep drift may bury loose items, corpses and wrecks; it never buries a building or a living person. Goods that the crew leaves in the open are buried too (his card of 2026-12-23). [WORDS:35] [HISWORDS:3565]
+- Anything can be buried wherever dust can enter. Stockpiles, floors and roofs alone do not save goods; closed rooms keep dust out, and open doors admit it. [ANSWERS:5-8]
 - PROPOSED (the design of 2026-11-18): basins where dying rivers dry to salt and brine; the land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]
 
 ## What lives here, and what the ground does
@@ -96,3 +96,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CARRIED | `old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md` |
 | CHOICES | `old-designs:design/concepts/Wastes/rewrite_choices.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |

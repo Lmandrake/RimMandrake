@@ -165,6 +165,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:155-156]
 - PROPOSED: salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:53]
 - In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:136] [BIOMES:145] [HISWORDS:2765]
+- Hot ship thrusters meeting the ocean at speed risk a steam explosion. Sea ascent and descent are slow enough to account for that risk. [STEAM:3]
 
 ## The sister ship
 
@@ -209,3 +210,4 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | MINDS | `old-designs:design/Jawa/waking_mind_ai_deep_dive.md` |
 | SHIELDS | `old-designs:design/Jawa/proposals/ship_shields_deep_design.md` |
 | TRIAGE | `old-designs:design/Jawa/proposals/sw_mod_concepts_triage.md` |
+| STEAM | `/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md` |
