@@ -420,3 +420,25 @@ HanSolo main adddfc2ae, `concepts/WholeGame/normalization_2026-12/FACTION_KITS/`
   - No kind is armed only with EMP, which harms no flesh. The Deepwater carry vibro-blades and wear the dry-hood in the sun.
   - Every kind's patch is guarded by the balance job's price mod, "Arms", so no kind can walk in bare-handed.
 - **One ruling is wanted** (QUESTIONS 1). `canStrip` keeps beskar on the dead, but a captured Mandalorian who is recruited can be undressed. My pick: let capture-and-recruit be the quest.
+
+## Balance job: the look redrawn, the smelt loops closed, attack 3 in with a verdict on each finding, 2026-12-29 4:05 AM PST
+
+All in HanSolo `concepts/Balance/pass_2026-12/`:
+- main `78ad4a5a24`: look, smelt;
+- main `8bf0ac8f7e`: ECONOMY's seams;
+- main `2209975d5b`: attack 3;
+- patches on the branch `balance-pass-2026-12` at `c29a783b2f`: 53 files, 1065 operations, check PASS.
+
+- **`look.html` is redrawn on the tables of the answer to Fable's attack.** A new set of cells covers 4 kinds of person, 7 beasts and 18 shots. Graph 10 (which weapon wins each fight): the slug rifle wins 4 of 9 fights, the blaster pistol 3, the disruptor beskar and the thermal detonator the lanternwhale [sim]. P7 ("no gun wins everywhere") still fails. Its cause is the two floor guns at 200 silver, whose family fits are about 2,400 and 3,155.
+- **ECONOMY's three questions are answered.**
+  - The 106 Jawa Armoury robes and suits made of one ultra component cannot be made: their research does not exist in the capture and no bench lists them [capture].
+  - The gaffi stick and four helmets and suits cannot be smelted now, which closes the loop (a gold gaffi smelted to 3,750) [computed].
+  - The tibanna price change is taken with no weapon price pinned.
+- **Attack 3**, a fresh Opus attacker, found eight things. The worst four:
+  - A stuffed desert wrap under plate is a second suit: trooper 4 -> 15 bolts, beskar 15 -> 49 [sim].
+  - The Outer Rim cycler at 930 silver kept a 1.8 s cycle with the heavy round, and 5 of them kill a krayt in 28 s, which breaks Q2 [sim].
+  - Masterwork quality lets an E-11 bite the lanternwhale [sim].
+  - Rockets kill any giant in 1 to 5 hits, flat with size [sim].
+  - Also: dead rows; three simulator faults (a projectile that names no damage dealt nothing in band and beast fights, so earlier verdicts on 29 rockets and grenades are void); a float trap in the great-hide code still to be written.
+  - Each finding has a verdict in `ATTACK.md`. One repair is rejected: blubber heat 1.2.
+- **Next:** the repairs by numbers, measured together. Then the final report and DONE. Nothing is tested in game.
