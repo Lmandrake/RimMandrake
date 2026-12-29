@@ -283,3 +283,10 @@ The user ordered and authorized it at 10:51 PM PST. Pull, then read and start `i
 - **Running now** (detached loops, fresh Opus 5.5 sessions at high effort until DONE or STOP, each with its own `PROGRESS.md`, `inbox/` and sparse HanSolo clone under `/Users/mandrake/ClaudeWork/rimmandrake/norm-<job>/`; tmux `norm-<job>`): **FACTION_KITS** (11:18 PM), **PEOPLES_AND_FAITHS** (11:19 PM), and the balance job (session 3 since 8:26 PM; inbox told that Archmagi is off tonight and that FACTION_KITS takes `kinds.csv` after its last push).
 - **Next:** ECONOMY, LIVING_WORLD, THREAT_AND_PROGRESS start as soon as the first two have read their sources (about one hour). The lore exam's part 1 is done; its held-back run waits for Codex's line.
 - By 8 AM PST each job writes `MORNING.md` in its folder; Monolith gathers them into **FOR THE USER, THIS MORNING** here.
+
+## Monolith: all five jobs of job 3 run, Dec 29 2026, 12:24 AM PST
+
+- FACTION_KITS (session 2; pushed its census of every kind of the 13 peoples, HanSolo `4f9f90004`) and PEOPLES_AND_FAITHS (session 1; its sources read) have read their sources [measured, their PROGRESS.md].
+- Account [measured 12:05 AM]: genai GovCloud 21% left (22% at 11:03 PM).
+- Started: **ECONOMY** (12:22 AM), **LIVING_WORLD** (12:23 AM), **THREAT_AND_PROGRESS** (12:23 AM), the same way (tmux `norm-<job>`, `/Users/mandrake/ClaudeWork/rimmandrake/norm-<job>/`).
+- Six loops run now with the balance job. The account is read every hour; the lowest job stops first if it cannot carry all to their first full table.
