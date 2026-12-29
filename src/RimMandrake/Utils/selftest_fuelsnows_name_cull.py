@@ -92,9 +92,13 @@ def src_labels():
 
 def paint_rows():
     text = (ROOT / "infrastructure/state/facts/biome_paint_list.md").read_text(encoding="utf-8")
+    return parse_paint_rows(text)
+
+
+def parse_paint_rows(text):
     rows = []
     for line in text.splitlines():
-        m = re.match(r"\| `([A-Za-z0-9_]+)` \|", line)
+        m = re.match(r"\|[ \t]*`([A-Za-z0-9_]+)`[ \t]*\|", line)
         if m:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             rows.append((m.group(1), cells))
@@ -103,6 +107,9 @@ def paint_rows():
 
 def main():
     fails = []
+    tight_row = [("RUT_Umbra", ["`RUT_Umbra`", "Stale label"])]
+    if parse_paint_rows("|`RUT_Umbra`| Stale label |") != tight_row:
+        fails.append("paint row parser skipped a row with compact cell spacing")
     hits = live_mentions()
     for h in hits:
         if is_rule_prose(h):
