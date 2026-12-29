@@ -8,7 +8,7 @@ saved draft); in `src/RimMandrake/rimflow/seat_restart.py` the hold in `_pending
 the script `claude_account.py` of the skill claude-remote-control: `fleet-stop --keep` and `before_stop`.
 Tests: `src/RimMandrake/rimflow/selftest_unsent_draft.py`, `src/RimMandrake/rimflow/selftest_messenger.py`,
 `src/RimMandrake/Utils/selftest_account_actuator_drain.py`, and `selftest_claude_account.py` in MandrakeWorkflows.
-Item: `RIMMANDRAKE_HOLD_SEAT_RESTART_WHILE_HE_HAS_UNSENT_TEXT`.
+Direct line: `RIMMANDRAKE_RIMMANDRAKE_HOLD_SEAT_RESTART_WHILE_HE_HAS_UNSENT`.
 
 The danger guarded: a program ends the window in which he types, and his text is lost. On 2026-12-29 at 12:35 PM PST the
 soft backstop of `seat_restart.py` (the restart of a window past its context line after half an hour of quiet) ended the Conductor window 1840 s after his last sent message. He had typed for about 30 minutes, with four
