@@ -143,3 +143,27 @@ Pull and start `infrastructure/agents/MONOLITH_LORE_JOB.md` beside the balance j
 - `./lore status` on Monolith: COULD NOT LOOK, "the lore file of this machine is not made yet: /Users/mandrake/rm/lore/lore.6.sqlite". The examiner builds it first and lands only a Mac-only mend if one is needed.
 - Part 1 starts as a detached loop in tmux `lore-exam` (`/Users/mandrake/ClaudeWork/rimmandrake/lore-exam/`, its own RimMandrake clone), as soon as that clone is made. It writes only `infrastructure/state/facts/lore_exam/`; HELD_BACK stays on Monolith outside git.
 - Also: the user asked (Dec 28) for a report when the balance job is done on what the other solutions would have given, with "a toothpick cannot wear down a huge beast" as a measured check; that is in the balance job's inbox.
+
+## Lore exam: the first full pass, 2026-12-28 7:05 PM PST
+
+- **The Mac runs `./lore`** [measured]: no mend was needed. `./lore setup`, then `./lore refresh --full` built `~/rm/lore/lore.6.sqlite` from `0a2f994d2f9` in 12 min 53 s on the processor. A question takes 1.3 s. `./lore score` on Monolith: `./lore` 55 of 60, plain word search 39, grep 29.
+- **Questions** [measured]: 37 blind writers wrote 1,065. Each writer saw one group of Truestore pages or one stretch of `his_words/words.jsonl`, and between them they covered every page and every record. **212 are held back** on Monolith, outside git. The other 853 were asked of the lore file at `0a2f994d2f9`, answered blind, graded, and each fault was verified in the sources.
+- **Grades at each 250** [measured; counts of the first N exam questions, ordered by id]:
+
+| of | RIGHT | WRONG | MISSED | COULD NOT LOOK | faulty question | right line shown, misread |
+|---|---|---|---|---|---|---|
+| 250 | 244 | 1 | 4 | 0 | 1 | 0 |
+| 500 | 474 | 2 | 18 | 0 | 6 | 0 |
+| 750 | 704 | 5 | 23 | 0 | 14 | 4 |
+| 853 (end) | 802 | 5 | 24 | 0 | 18 | 4 |
+
+- So 802 of the 831 sound questions were RIGHT (96.5%) [measured]. 29 are verified faults of `./lore`, in `infrastructure/state/facts/lore_exam/FAULTS.jsonl`, WRONG first.
+- **The five WRONG** (a worker would believe a false thing):
+  - the Forge-as-anvil belief is printed RULED at `the_world.md:35`, although it rests on the same design lines as the PROPOSED `biome_the_forge.md:42`;
+  - a sketch of 2026-08-29, marked "not yet canon", is printed under HIS OWN WORDS without that mark (the hologram room);
+  - the Quickgrass colour of 2026-11-08 is not shown, and the older 2026-09-14 words read as the newest;
+  - the FlowWorks pump card of 2026-11-30 ("Rate with a lift depth") is not shown, so the older "one pump is enough" stands;
+  - the day-side ground wind: his words are cut at "[...]" just before the answer.
+- **The likely causes of the 29** [measured: counted from the verifiers' causes; one fault can have more than one]: 10 a right line ranked below others; 6 a bare card answer whose topic stands only in the card's question or the agent's about/context fields; 6 a long quote cut at "[...]" before the answer; 5 an alias or other name that was not searched again; 4 a misspelling not matched ("Homstead", "Hoppeless", "Quickgras", "Mo'Evnts"); 3 his words printed without their mark (not canon, replaced, proposed); 2 a table row or a tally that is not indexed.
+- **FOR THE USER**: no conflict in his own words was found (`CONFLICTS.jsonl` is empty) [measured].
+- Not yet done: the held-back run waits until Codex's line `RIMMANDRAKE_QUIZ_THE_LORE_DATABASE_ADVERSARIALLY_AND_MEND_ITS_ANSWERS` is closed. The faults were found at `0a2f994d2f9`, so some may already be mended; ask `./lore` again before you mend.
