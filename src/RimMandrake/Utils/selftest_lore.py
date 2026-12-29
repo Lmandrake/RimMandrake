@@ -623,6 +623,10 @@ def t_a_compound_question_keeps_its_nearest_evidence(self):
     self.assertIn(second, lore.shown(got, more=True)["true"])
     got["question"] = "Has anyone settled whether the Kiln is a town or whether it imports water?"
     self.assertIn(second, lore.shown(got)["true"])
+    got["question"] = "Can a visitor buy a lamp or gather water?"
+    self.assertIn(second, lore.shown(got)["true"])
+    got["question"] = "For the Kiln, are the lamps, the walls and the houses still being built?"
+    self.assertIn(second, lore.shown(got)["true"])
     # The printed scope matters: an unrelated biome's local rule is not a
     # universal rule about every place mentioned in the compound question.
     self.assertIn("The Kiln: Trade", lore.line_of(second))

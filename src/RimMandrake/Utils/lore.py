@@ -83,10 +83,9 @@ def line_of(r, more=False):
 
 
 def compound(question):
-    """A question explicitly asking several things needs more than one close cluster."""
+    """Coordinated topics need evidence beyond the best matching close cluster."""
     return (len(re.findall(r"\b(?:who|what|which|where|when|why|how|whether)\b", question, re.I)) > 1 or
-            bool(re.search(r"\b(?:and|but)\s+(?:can|do|does|are|is|who|what|which|where|when|why|how)\b", question, re.I)) or
-            question.count("?") > 1)
+            bool(re.search(r"\b(?:and|or|but)\b", question, re.I)) or question.count("?") > 1)
 
 
 def shown(got, more=False):
