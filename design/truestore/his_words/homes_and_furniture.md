@@ -1,94 +1,98 @@
 # His own words: homes and furniture
 
-83 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+87 messages and card answers of the user, letter for letter, the newest first. This subject has no page of facts yet. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 93: 2026-12-26: tall people stay unhappy in a home built for Jawa
-- line 103: 2026-12-26: work animations: the tool, no hand; a tool too big for a Jawa is funny; fit for many targets
-- line 109: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
-- line 119: 2026-12-25: every Jawa likes cramped rooms by nature; a belief strengthens it
-- line 129: 2026-12-25: all Jawas sleep in one Heap, without family borders
-- line 139: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
-- line 145: 2026-12-25: Jawas huddle in dense workspaces and dwell in their warehouse
-- line 151: 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
-- line 157: 2026-12-25: storage as sorted piles that show what is in them
-- line 163: 2026-12-25: where does the six to a cabin quote come from?
-- line 171: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
-- line 177: 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
-- line 187: 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
-- line 195: 2026-12-25: Jawa-only furniture takes half a tile, so others pass at full speed
-- line 203: 2026-12-25: secret Jawa-only rooms reached only by a duct, if pathing works
-- line 211: 2026-12-25: ducts pass air and heat but divide rooms like an open door
-- line 217: 2026-12-24: small passages are shortcuts, never the only way into a room (REPLACED)
-- line 229: 2026-12-24: passage tiles need every combination of sides that connect
-- line 237: 2026-12-24: one tile can hold two passages that do not meet
-- line 245: 2026-12-24: small Jawa passages that lead to different places would be amazing
-- line 251: 2026-12-24: animals fit through a Jawa door or they don't; none crawls
-- line 261: 2026-12-24: crawling follows the giants' rule, with a mood hit and bad dodge
-- line 271: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
-- line 281: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
-- line 291: 2026-12-24: a duct is a short cut, never the only way (REPLACED)
-- line 301: 2026-12-24: small passages are shortcuts, never the only way in (REPLACED)
-- line 313: 2026-12-24: a droid spot replaces the work cloth; better benches come later
-- line 319: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
-- line 329: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
-- line 339: 2026-12-22: thinking people animate the buildings we add to a map
-- line 347: 2026-12-22: hot tub works well; dying and dead fish are nice touches
-- line 353: 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
-- line 359: 2026-12-21: the shared work spots mod is nailed and done
-- line 367: 2026-12-16: shared work spots must not slow the game
-- line 375: 2026-12-16: everything with a work spot may share it
-- line 383: 2026-12-16: an occupied shared spot makes both benches unavailable
-- line 391: 2026-12-16: yes to work spots that benches share
-- line 399: 2026-12-15: the two shades are one object with one purpose
-- line 407: 2026-11-30: indoor smoke needs a way out; an open door suits a campfire
-- line 417: 2026-11-27: two workers may both stand in a shared work spot (REPLACED)
-- line 429: 2026-11-27: utility creatures and shared work spots get designed; lost cargo quests sleep
-- line 441: 2026-11-26: he still likes utility creatures and the shared work spot
-- line 447: 2026-11-23: a gun locker must not show its guns; what shows goes flying (REPLACED)
-- line 457: 2026-11-14: shared interaction spots go into the small tweaks mod (REPLACED)
-- line 469: 2026-11-14: two pieces of furniture should be able to overlap interaction spots
-- line 475: 2026-11-14: a floor laid in a pit keeps its name and survives water
-- line 481: 2026-11-12: a shelf is open, period; blasts blow items off it
-- line 489: 2026-11-12: the explosion grid looks awesome; containers moved or spilled, shelves emptied
-- line 495: 2026-11-12: a blast throws a steel crate whole, its contents safe inside
-- line 501: 2026-11-12: the sixteen promises of Explosive Knockback approved as written
-- line 511: 2026-11-11: only closed containers protect goods; they may be shoved a bit
-- line 521: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis (REPLACED)
-- line 529: 2026-10-19: different stones should build differently
-- line 535: 2026-10-16: deepfire lacquer goes on by order or right click at the press
-- line 541: 2026-10-08: the blower is a special room cooler, not a heater
-- line 549: 2026-10-03: A broken door leaves a broken doorway
-- line 555: 2026-10-03: Welded plates mark a plain repair
-- line 561: 2026-10-03: Blaster scars that remain on a wall after repair
-- line 569: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass (REPLACED)
-- line 577: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
-- line 585: 2026-09-29: floatstone is light, strong pumice like spun glass
-- line 593: 2026-09-26: luminous vines that the players can lay around
-- line 601: 2026-09-26: picked underwater plants stay alive and serve as living decoration
-- line 607: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
-- line 615: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
-- line 623: 2026-09-25: Deepfire things show at night like normal lights
-- line 631: 2026-09-25: Deepfire: colour from the dye, glow from the pigment
-- line 639: 2026-09-23: the dianoga tank is a high-prize item with many uses
-- line 647: 2026-09-05: the rooms are pretty horrible, accept none and try much harder
-- line 655: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
-- line 663: 2026-09-02: drop the electric torches
-- line 669: 2026-09-02: take in the tiny electric torches mod, then retire it (REPLACED)
-- line 677: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
-- line 685: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
-- line 693: 2026-08-21: the tribal furniture stays
-- line 701: 2026-08-08: eggs from a frog-thing in a jar are exotic food
-- line 707: 2026-08-08: the brain in a jar: take the item and remake it
-- line 715: date not recorded: Fixed hoists come with sites; players do not build them
-- line 721: date not recorded: barrels stay in the game, very scavenger
-- line 727: date not recorded: buildings can be shifted a little with a button
-- line 735: date not recorded: the ship knows where things are, the Jawa rarely do
-- line 743: date not recorded: no rebuilding until a target quality is reached
-- line 751: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
+- line 97: 2026-12-26: tall people stay unhappy in a home built for Jawa
+- line 107: 2026-12-26: work animations: the tool, no hand; a tool too big for a Jawa is funny; fit for many targets
+- line 113: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
+- line 123: 2026-12-25: every Jawa likes cramped rooms by nature; a belief strengthens it
+- line 133: 2026-12-25: all Jawas sleep in one Heap, without family borders
+- line 143: 2026-12-25: sandcrawlers came from a mining company; their insides inspire Jawa colours
+- line 149: 2026-12-25: Jawas huddle in dense workspaces and dwell in their warehouse
+- line 155: 2026-12-25: Jawa trading booths on spread cloth; the art of storage piles
+- line 161: 2026-12-25: storage as sorted piles that show what is in them
+- line 167: 2026-12-25: where does the six to a cabin quote come from?
+- line 175: 2026-12-25: Jawa decor is rusted brown patina metal and desert stucco nooks
+- line 181: 2026-12-25: ducts as plain walls or Jawa warren; Jawas sleep in furry piles
+- line 191: 2026-12-25: two half-tile bunks may share a tile, with a slow squeeze between
+- line 199: 2026-12-25: Jawa-only furniture takes half a tile, so others pass at full speed
+- line 207: 2026-12-25: secret Jawa-only rooms reached only by a duct, if pathing works
+- line 215: 2026-12-25: ducts pass air and heat but divide rooms like an open door
+- line 221: 2026-12-24: small passages are shortcuts, never the only way into a room (REPLACED)
+- line 233: 2026-12-24: passage tiles need every combination of sides that connect
+- line 241: 2026-12-24: one tile can hold two passages that do not meet
+- line 249: 2026-12-24: small Jawa passages that lead to different places would be amazing
+- line 255: 2026-12-24: animals fit through a Jawa door or they don't; none crawls
+- line 265: 2026-12-24: crawling follows the giants' rule, with a mood hit and bad dodge
+- line 275: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
+- line 285: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
+- line 295: 2026-12-24: a duct is a short cut, never the only way (REPLACED)
+- line 305: 2026-12-24: small passages are shortcuts, never the only way in (REPLACED)
+- line 317: 2026-12-24: a droid spot replaces the work cloth; better benches come later
+- line 323: 2026-12-23: Wildsteam tree homes are cut and painted with a toxin
+- line 333: 2026-12-23: deep design next: Warscar, Stillsand, Forge, Wildsteam tree homes, and droids
+- line 343: 2026-12-22: thinking people animate the buildings we add to a map
+- line 351: 2026-12-22: hot tub works well; dying and dead fish are nice touches
+- line 357: 2026-12-21: deeper dunes threaten a colony; sand, snow and ash feed wind
+- line 363: 2026-12-21: the shared work spots mod is nailed and done
+- line 371: 2026-12-16: shared work spots must not slow the game
+- line 379: 2026-12-16: everything with a work spot may share it
+- line 387: 2026-12-16: an occupied shared spot makes both benches unavailable
+- line 395: 2026-12-16: yes to work spots that benches share
+- line 403: 2026-12-15: the two shades are one object with one purpose
+- line 411: 2026-11-30: indoor smoke needs a way out; an open door suits a campfire
+- line 421: 2026-11-27: two workers may both stand in a shared work spot (REPLACED)
+- line 433: 2026-11-27: utility creatures and shared work spots get designed; lost cargo quests sleep
+- line 445: 2026-11-26: he still likes utility creatures and the shared work spot
+- line 451: 2026-11-23: a gun locker must not show its guns; what shows goes flying (REPLACED)
+- line 461: 2026-11-14: shared interaction spots go into the small tweaks mod (REPLACED)
+- line 473: 2026-11-14: two pieces of furniture should be able to overlap interaction spots
+- line 479: 2026-11-14: a floor laid in a pit keeps its name and survives water
+- line 485: 2026-11-12: a shelf is open, period; blasts blow items off it
+- line 493: 2026-11-12: the explosion grid looks awesome; containers moved or spilled, shelves emptied
+- line 499: 2026-11-12: a blast throws a steel crate whole, its contents safe inside
+- line 505: 2026-11-12: the sixteen promises of Explosive Knockback approved as written
+- line 515: 2026-11-11: only closed containers protect goods; they may be shoved a bit
+- line 525: 2026-10-26: Our own Star Wars cold storage, from crude coolers to Rakatan stasis (REPLACED)
+- line 533: 2026-10-19: different stones should build differently
+- line 539: 2026-10-19: Sun and shade include trees and built shelters.
+- line 545: 2026-10-16: deepfire lacquer goes on by order or right click at the press
+- line 551: 2026-10-08: the blower is a special room cooler, not a heater
+- line 559: 2026-10-03: A broken door leaves a broken doorway
+- line 565: 2026-10-03: Welded plates mark a plain repair
+- line 571: 2026-10-03: Blaster scars that remain on a wall after repair
+- line 579: 2026-09-30: Fine Sand is a trade commodity, good for high quality glass (REPLACED)
+- line 587: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
+- line 595: 2026-09-29: floatstone is light, strong pumice like spun glass
+- line 603: 2026-09-26: luminous vines that the players can lay around
+- line 611: 2026-09-26: picked underwater plants stay alive and serve as living decoration
+- line 617: 2026-09-25: the pigment bench away from the sea needs salt or boiling water
+- line 625: 2026-09-25: the pigment bench looks like a press welded to an alchemical setup
+- line 633: 2026-09-25: Deepfire things show at night like normal lights
+- line 641: 2026-09-25: Deepfire: colour from the dye, glow from the pigment
+- line 649: 2026-09-23: the dianoga tank is a high-prize item with many uses
+- line 657: 2026-09-05: the rooms are pretty horrible, accept none and try much harder
+- line 665: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
+- line 673: 2026-09-02: drop the electric torches
+- line 679: 2026-09-02: take in the tiny electric torches mod, then retire it (REPLACED)
+- line 687: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
+- line 695: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 703: 2026-09-01: Water defines settlement architecture.
+- line 711: 2026-08-22: Jawa need cool places to reproduce.
+- line 717: 2026-08-21: the tribal furniture stays
+- line 725: 2026-08-19: Inhabited places contain people with ordinary lives.
+- line 731: 2026-08-08: eggs from a frog-thing in a jar are exotic food
+- line 737: 2026-08-08: the brain in a jar: take the item and remake it
+- line 745: date not recorded: Fixed hoists come with sites; players do not build them
+- line 751: date not recorded: barrels stay in the game, very scavenger
+- line 757: date not recorded: buildings can be shifted a little with a button
+- line 765: date not recorded: the ship knows where things are, the Jawa rarely do
+- line 773: date not recorded: no rebuilding until a target quality is reached
+- line 781: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
 
 ### 2026-12-26: tall people stay unhappy in a home built for Jawa
 
@@ -532,6 +536,12 @@ as the ledger recorded it, on the ticket COLD_STORAGE_BUILD_OWN_LINE_DROP_RIMFRI
 
 as the ledger recorded it, on the ticket STONE_BUILDSTATS_TUNE_GRANITE_GETS_RIVALS, 2026-10-19, 8:57 PM PST, `ledger:OWNER:1792468640116012710:byCard`; also in `the_world.md`
 
+### 2026-10-19: Sun and shade include trees and built shelters.
+
+> I would like a design pass now to ask the question 'is this best as a standalone mod called Sun & Shade or is it best baked into Baroque Biomes only?' It seems like it might actually benefit from being modular outside the biomes and include the direct sun angle logic, the effect of being in direct sunlight, parasols, tents, structure shade, large tree/object shade, etc. There's also the Huge Things mod to consider too. Advise me, and present three alternatives and their relative tradeoffs for development as well as later re-use.
+
+as a design page recorded it, 2026-10-19, 12:00 AM PST, `doc:design/RimMandrake/sun_and_shade_modularity_2026-10-19.md:14.w1`; also in `weather_and_moving_sand.md`
+
 ### 2026-10-16: deepfire lacquer goes on by order or right click at the press
 
 > How should players lacquer clothes and weapons with deepfire? → Bill + right-click the press
@@ -690,6 +700,20 @@ About: He was answering the idea of a pantry of hazards for Star Wars Cuisine.
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Cuisine/WORDS:35.w1`; also in `trade_fuel_and_water.md`, `creatures.md`, `biome_miasma.md`
 
+### 2026-09-01: Water defines settlement architecture.
+
+About: His note on wtr:water-anchored-districts in design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json. Water-anchored districts and slow natural filters.
+
+> Absolutely, and how each race celebrates, protects, shared, or isolates its water is the most defining characteristic of the faction architecture and settlement design. It should be exceptionally rare to have an undefended potable water source in the wilderness. But it should be possible to build some slow natural filters using plant materials as disposable filters, solar stills for slow generation, etc. That hot desert sun is good for something at least.
+
+as a design page recorded it, 2026-09-01, 10:20 PM PST, `doc:design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json:279.w1`; also in `trade_fuel_and_water.md`, `factions.md`
+
+### 2026-08-22: Jawa need cool places to reproduce.
+
+> That would mean Jawa MUST build deep cave-like homes in the wild or (in modern days) build refrigerated egg chambers in order to reproduce. That's fantastic.
+
+as a design page recorded it, 2026-08-22, 12:00 AM PST, `doc:design/Jawa/bridge/STRUCTURE_TEMPLATE_ENGINE_SPEC.md:282.w1`; also in `jawa_clan.md`
+
 ### 2026-08-21: the tribal furniture stays
 
 About: He was speaking of the mod Tribal Furniture.
@@ -697,6 +721,12 @@ About: He was speaking of the mod Tribal Furniture.
 > If Tribal Furniture does not need to be cut, then don't. I did wonder why it was causing trouble. That's fine, leave it in.
 
 as a design page recorded it, 2026-08-21, 1:00 PM PST, `doc:design/Jawa/worldbuilding/WORLD_REDRAFT.md:115.1`
+
+### 2026-08-19: Inhabited places contain people with ordinary lives.
+
+> the pawns for this tool are sentient, named and well detailed. They have homes (they go to sleep at night), they eat when hungry, they may even 'tend' nearby structures (dwell near farms if present, dwell indoors for long periods then go on walks outside), and other realistic living behavior. There should be many templates of this: a peasant at home, a farmer at a worksite, a military fortification that has patrolling soldiers, an inward-dwelling commander, and prisoners that are given food to survive, pets and associated animals, hunters that hunt, etc. Go a bit crazy with these options. It's for DECIDE to further expand or contract the concept. Really neat little mod concept!
+
+as a design page recorded it, 2026-08-19, 12:00 AM PST, `doc:design/Jawa/bridge/LIVING_NPC_TEMPLATES.md:9.w1`; also in `factions.md`, `the_world.md`
 
 ### 2026-08-08: eggs from a frog-thing in a jar are exotic food
 

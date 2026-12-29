@@ -1,6 +1,6 @@
 # His own words: The Blue Desert
 
-21 messages and card answers of the user, letter for letter, the newest first. `../biome_blue_desert.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+23 messages and card answers of the user, letter for letter, the newest first. `../biome_blue_desert.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: the sister ship's computer must be fought and overcome
 
@@ -120,6 +120,12 @@ About: Picture B in the vapaad row of the Blue Desert sheet.
 
 as a design page recorded it, 2026-10-04, 1:00 PM PST, `doc:infrastructure/state/items/closed/PROPANE_LAKE_HYDROCARBON_TENTACLER_1.md:3.1`; also in `creatures.md`, `art_and_look.md`
 
+### 2026-09-30: Blue Desert plants use hydrocarbons.
+
+> Only hydrocarbon plants please.
+
+as a design page recorded it, 2026-09-30, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md:17.w1`
+
 ### 2026-09-29: the Blue Desert needs more plant-like members
 
 About: He was speaking of the Blue Desert.
@@ -139,6 +145,14 @@ as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:infrastructure/state
 > Yes. All of the desert sheet should be keep but replace with our own version of creature and art. Port. All of them. Now.
 
 as the ledger recorded it, on the ticket DESERT_FAMILY_PORT_EXECUTION_1, 2026-09-20, 9:27 AM PST, `ledger:events:2026-09-20T16:27:34Z@10198:ownerSaid`; also in `creatures.md`, `biome_stillsand.md`
+
+### 2026-09-10: The homeless disposition sheet records his blue desert note.
+
+About: His note on homeless:Vapaad in design/Jawa/worldbuilding/review/homeless_disposition_register.decisions.json.
+
+> This goes in the blue desert... why couldn't I see that in the dropdown?
+
+as a design page recorded it, 2026-09-10, 9:22 PM PST, `doc:design/Jawa/worldbuilding/review/homeless_disposition_register.decisions.json:649.w1`; also in `creatures.md`
 
 ### 2026-09-10: alien life with hydrocarbon blood fills the propane lakes
 

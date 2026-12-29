@@ -1,6 +1,6 @@
 # His own words: The Cracked Lands
 
-19 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+23 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-23: Cracked Lands: the flood mostly hurts, few die
 
@@ -96,6 +96,14 @@ About: The experience line of the Cracked Lands.
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `doc:design/RimMandrake/special_mechanics_review_2026-10-22.md:190.1`
 
+### 2026-10-16: Only selected biomes get natural rain and floods.
+
+About: Natural water in dry Utinni biomes.
+
+> In the Utinni scenario, only Flooded Canyon has that flood, and only select biomes ever get rain. Otherwise no. Outside of Utinni, that was what my comment centered around previously.
+
+as a design page recorded it, 2026-10-16, 12:00 AM PST, `doc:design/RimMandrake/explosive_growth_rulings_2026-10-16.md:29.w1`; also in `biomes_overview.md`
+
 ### 2026-10-12: the name is shortened to Bloomcrop
 
 About: Said in the round of names for the Cracked Lands.
@@ -112,17 +120,42 @@ About: He was speaking of fossils in the walls of the Cracked Lands.
 
 as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/concepts/CrackedLands/design.md:263.w1`; also in `deep_history.md`
 
+### 2026-09-28: Canyon chimes hang from lines.
+
+About: His rejection of a ship-mounted chime.
+
+> by being strung on lines up the canyons, not magic
+
+as a design page recorded it, 2026-09-28, 12:00 AM PST, `doc:design/concepts/CrackedLands/design.md:303.w1`; also in `sound.md`
+
 ### 2026-09-11: flooded canyons with the chime become a standalone biome mod
 
 > That flood witness event item likely should be turned into its own standalone biome mod where canyons that get periodically flooded are one of the events. Not Star Wars specific and comes with the chime mechanic. RimMandrake.
 
 as the ledger recorded it, on the ticket FLOOD_CANYON_BIOME_1, 2026-09-11, 7:55 PM PST, `ledger:events:2026-09-12T02:55:52Z@7568:ownerSaid`
 
+### 2026-09-11: The flora assignment sheet records his Cracked Lands notes.
+
+About: His notes on design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Cracked Lands.
+
+> BMT_Plant_TreeTwistingThornwood: 5 cells wide
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json:450.w1`
+
 ### 2026-09-10: the first flood is tied to player motion, not the calendar
 
 > tied to player motion, not the calendar
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `concept:CrackedLands/WORDS:15.0`
+
+### 2026-09-10: The fauna assignment sheet records his notes on cracked lands.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Cracked Lands.
+
+> BMT_SandPillar: cracked land
+> DA_RockTroll: Cracked biome
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:4514.w1`; also in `creatures.md`
 
 ### 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
 

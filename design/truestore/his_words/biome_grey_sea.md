@@ -1,44 +1,60 @@
 # His own words: The Grey Sea
 
-33 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+49 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 43: 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
-- line 51: 2026-12-23: Grey shore: salt domes are both a warning and a prize
-- line 61: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
-- line 71: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 81: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
-- line 93: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
-- line 103: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 111: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 119: 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
-- line 125: 2026-10-18: the brine crown's retraction is a picture only
-- line 131: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
-- line 137: 2026-10-08: the Grey Sea gets its own watcher that hides in place
-- line 145: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
-- line 151: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
-- line 157: 2026-09-26: the shore mutator respects the specifics of the grey sea
-- line 163: 2026-09-26: the floor is a wonderland of odd pillars and formations
-- line 171: 2026-09-26: salt chimneys shoot out murky white super-brine
-- line 179: 2026-09-26: salt domes like mushrooms and strange shapes on the sea floor
-- line 187: 2026-09-26: crusty whiteness lines every Grey Sea shore
-- line 193: 2026-09-26: the Glass Veil Kelp is a hanging chain of salt prisms
-- line 201: 2026-09-26: sphere plants on spines, like a huge microscopic creature
-- line 209: 2026-09-26: a beautifully useless artifact gains its meaning much later
-- line 217: 2026-09-26: salt crystals fall like snow on the sea floor
-- line 225: 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
-- line 233: 2026-09-26: brine pool creatures squirt protein that crystallises at once
-- line 241: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
-- line 249: 2026-09-26: there should be fish in the Grey Sea
-- line 257: 2026-09-10: yellow mussels grow around the brine pool
-- line 265: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
-- line 275: 2026-09-07: the floor of the Grey Sea is a great place to gather
-- line 283: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
-- line 289: date not recorded: the boiling Scald is not the biome of the other seas
-- line 297: date not recorded: the pools of the Grey Deep are the center of weirdness
+- line 59: 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
+- line 67: 2026-12-23: Grey shore: salt domes are both a warning and a prize
+- line 77: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 87: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 97: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
+- line 109: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
+- line 119: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 127: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 135: 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
+- line 141: 2026-10-18: the brine crown's retraction is a picture only
+- line 147: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
+- line 153: 2026-10-08: the Grey Sea gets its own watcher that hides in place
+- line 161: 2026-10-07: The salt blade belongs in the Grey Sea.
+- line 167: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 173: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 179: 2026-09-26: the shore mutator respects the specifics of the grey sea
+- line 185: 2026-09-26: the floor is a wonderland of odd pillars and formations
+- line 193: 2026-09-26: salt chimneys shoot out murky white super-brine
+- line 201: 2026-09-26: salt domes like mushrooms and strange shapes on the sea floor
+- line 209: 2026-09-26: crusty whiteness lines every Grey Sea shore
+- line 215: 2026-09-26: the Glass Veil Kelp is a hanging chain of salt prisms
+- line 223: 2026-09-26: sphere plants on spines, like a huge microscopic creature
+- line 231: 2026-09-26: a beautifully useless artifact gains its meaning much later
+- line 239: 2026-09-26: salt crystals fall like snow on the sea floor
+- line 247: 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
+- line 255: 2026-09-26: brine pool creatures squirt protein that crystallises at once
+- line 263: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
+- line 271: 2026-09-26: there should be fish in the Grey Sea
+- line 279: 2026-09-26: Every fishable creature also lives on the sea floor.
+- line 285: 2026-09-26: Brine Elders trade novelty for ancient treasures.
+- line 293: 2026-09-26: Brine pools protect their submerged loot.
+- line 299: 2026-09-26: Contact with brine pools causes crystallisation.
+- line 307: 2026-09-26: Crucible Pods incubate young inside crystal cages.
+- line 313: 2026-09-26: Salt Chimney Vines grow around mineral vents.
+- line 319: 2026-09-26: Mosaic Fan Palms grow crystal panes.
+- line 325: 2026-09-26: Brine Crown Anemoflora traps small grazers.
+- line 331: 2026-09-26: Glass Veil Kelp grows in curtains of salt prisms.
+- line 337: 2026-09-26: Sphere plants have radial defensive spines.
+- line 345: 2026-09-26: Crystal armour surrounds the living plant.
+- line 353: 2026-09-26: Coloured salts are cuisine ingredients.
+- line 359: 2026-09-26: The Grey floor has valuable salt crystals.
+- line 365: 2026-09-10: yellow mussels grow around the brine pool
+- line 373: 2026-09-10: The fauna assignment sheet records his notes on grey sea and miasma.
+- line 381: 2026-09-10: The fauna assignment sheet records his notes on grey sea.
+- line 395: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
+- line 405: 2026-09-07: the floor of the Grey Sea is a great place to gather
+- line 413: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
+- line 419: date not recorded: the boiling Scald is not the biome of the other seas
+- line 427: date not recorded: the pools of the Grey Deep are the center of weirdness
 
 ### 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
 
@@ -141,6 +157,12 @@ About: The creepy thing he speaks of is another creature of the Grey Sea.
 > That is not a watcher, that's its own creepy thing. Add an independent watcher that hides in place.
 
 as a design page recorded it, 2026-10-08, 1:00 PM PST, `concept:Watchers/WORDS:27.0`; also in `creatures.md`
+
+### 2026-10-07: The salt blade belongs in the Grey Sea.
+
+> This sounds like something from the Grey sea, not twilight. Move it there
+
+as a design page recorded it, 2026-10-07, 12:00 AM PST, `doc:design/concepts/TerminalBiomes/GreySea_rewrite_choices.md:34.w1`
 
 ### 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
 
@@ -254,6 +276,92 @@ About: The ticket is the floor of the Grey Sea.
 
 as the ledger recorded it, on the ticket GREYSEA_FLOOR_PASS_1, 2026-09-26, 10:20 AM PST, `ledger:OWNER:2026-09-26T17:20:50Z@80:ownerSaid`
 
+### 2026-09-26: Every fishable creature also lives on the sea floor.
+
+> All the fishables should also be alive and moving around in the depths (this is true for ALL seas).
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/RimMandrake/world_remake_2026-10-19/04_scope_cuts.md:205.w1`; also in `creatures.md`, `biome_twilight_sea.md`, `biome_the_scald.md`
+
+### 2026-09-26: Brine Elders trade novelty for ancient treasures.
+
+About: His whole Brine Elders paragraph.
+
+> The Brine Elders are an impossibly ancient native species of colossal branching salt-crystal organisms, each rising from the deepest ultra-dense brine pools as a trunk five to ten cells wide before dividing into massive cubic and faceted limbs that climb upward into the lighter saline ocean. Their bodies are living ionic lattices: they accumulate charge directly from the chemically extreme brine that sustains them and can release it in blinding area-wide discharges powerful enough to stun living creatures, disable droids, collapse shields, and cripple nearby ships. They cannot leave these abyssal pools—the ultra-brine is both their habitat and their metabolic substrate—which has confined them to scattered deep basins for geological ages and preserved them through catastrophes that erased younger civilizations. Their awareness is equally ancient but profoundly nonhuman: they remember the arrival of the Reshapers, the changes wrought on the world, and events predating nearly every extant culture, yet they interpret history through chemistry, pressure, charge, mineral deposition, biological composition, and disturbance rather than names, politics, or technology. They can deliberately alter the mineralization of their pools, dissolving entire blocks of crystallized seafloor to uncover ancient mummified bodies, wreckage, or artifacts, or violently ejecting long-entombed objects upward from the brine as part of an exchange. What they value above all is novelty: a newly encountered life form, corpse, xenotype, tissue, mineral, or unfamiliar material may be extraordinarily valuable once, then nearly worthless thereafter because the Elder has already incorporated its chemistry into memory. Technology fascinates them but is conceptually opaque; they recognize unusual materials, energy states, and structures more readily than intended function. In return, they can sometimes modify matter in ways no conventional craftsman can—for example growing a resonant storage crystal that passively increases the effective capacity or charge retention of all nearby batteries—and they may release singular treasures accumulated over millennia, typically only one example of each because duplication held no value to them: a functional lightsaber sealed since the Rakatan era, an intact pre-Republic navigation core, an unknown droid brain preserved in salt, a one-of-a-kind alien weapon whose operating principle is no longer understood, a sealed biological relic from an extinct species, or some beautifully useless artifact whose significance only becomes apparent much later. Their trade therefore feels less like commerce than negotiating with a geological intelligence that has spent tens of thousands of years quietly collecting one specimen of anything genuinely new.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:477.w1`; also in `creatures.md`
+
+### 2026-09-26: Brine pools protect their submerged loot.
+
+> Loot within the pools is ultra-protected until the player figures out how to get at it.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:419.w1`
+
+### 2026-09-26: Contact with brine pools causes crystallisation.
+
+About: The protein-shower defence rapidly crystallises around a pawn, trapping and possibly smothering them.
+
+> Touching a brine pool directly does the same thing.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:417.w1`
+
+### 2026-09-26: Crucible Pods incubate young inside crystal cages.
+
+> Crucible Pods — Round bottom-dwelling plants that use salt architecture as incubators. The main body is a lobed sphere embedded in sediment. It grows a thick cubical crystal cage around a central chamber. Inside the chamber are its photosynthetic and reproductive organs. When mature, it dissolves one face of the cube and releases drifting seed-cysts or buoyant larvae. Juveniles settle in cracks between salt blocks and begin growing their own tiny geometric shells. This gives a lifecycle that feels alien and visually memorable.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:362.w1`
+
+### 2026-09-26: Salt Chimney Vines grow around mineral vents.
+
+> Salt Chimney Vines — These grow only around warm mineral seeps or chemical vents in the saline depths. They begin as creeping mats. Once they find a seep, they climb it by growing spiraled cubic bracing around the chimney. Their main energy source is a combination of dim-light harvesting and chemosynthetic symbionts. Delicate inner tissues remain hidden in moist protected channels inside the mineral spiral. From outside they resemble white angular vines twining around black vent rock. This gives a more industrial, harsh, "mustafar-meets-salt-sea" feel.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:340.w1`
+
+### 2026-09-26: Mosaic Fan Palms grow crystal panes.
+
+> Mosaic Fan Palms — Broad fan-shaped bottom flora that open toward weak filtered light from above. Their "leaves" are not continuous tissue. Instead they are arrays of small square crystal panes, each grown at slightly different angles. Beneath each pane is a thin layer of pigmented living tissue. The fan looks like a tiled mosaic or ceremonial shield. Some species can rotate portions of the fan by swelling internal canals, changing how light is directed inward. These would look very artistic and strongly fit that psychedelic / ritual / alien-arid aesthetic.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:324.w1`
+
+### 2026-09-26: Brine Crown Anemoflora traps small grazers.
+
+> Brine Crown Anemoflora — A plant-animal ambiguous organism that resembles an anemone made of crystal thorns. A squat base anchors it into the bottom. Around the living core rises a crown of long cubic spines grown from salt and other evaporites. Between these spines hang fleshy, dark membranes that capture both light and dissolved nutrients. When the salinity shifts, the membranes retract deep into the "crown," leaving only a deadly mineral porcupine behind. Small bottom-dwelling grazers get impaled or trapped in salt pockets around it, and decay then feeds the plant. So it is not purely photosynthetic; it's partly a detritus-harvester.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:304.w1`
+
+### 2026-09-26: Glass Veil Kelp grows in curtains of salt prisms.
+
+> Glass Veil Kelp — A plant-equivalent that grows in tall curtain-like stands over trenches and brine rivers. It anchors deep and grows long flexible sheets of transparent tissue. Along every strand it precipitates cubic crystal beads and razor-thin plates, making each frond into a hanging chain of salt prisms. The living photosynthetic cells lie in thin shadowed channels behind the crystals, using filtered light. When currents move through them, the crystal-laced veils clatter softly. Entire forests shimmer like hanging bead curtains in a palace ruin. Star Wars vibe: elegant, eerie, slightly ceremonial.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:285.w1`
+
+### 2026-09-26: Sphere plants have radial defensive spines.
+
+About: His sphere-plant description.
+
+> Sphere plants propped up by radial thin spines surrounding them, both armour and weaponry — "like a huge version of a microscopic creature."
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:274.w1`; also in `art_and_look.md`
+
+### 2026-09-26: Crystal armour surrounds the living plant.
+
+About: His cubic-sculpture plant description.
+
+> Beautiful crystalline cubic sculptures: green plants growing INSIDE the crystal, using proteins to force-align the salt outside them as armour. Pink, violet and amber geometric solids sitting on the sea floor with striking natural beauty — "marred slightly, don't make them too perfect or they look manufactured."
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:267.w1`; also in `art_and_look.md`
+
+### 2026-09-26: Coloured salts are cuisine ingredients.
+
+> Different colours of salt make great RimCuisine ingredients.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:154.w1`; also in `trade_fuel_and_water.md`
+
+### 2026-09-26: The Grey floor has valuable salt crystals.
+
+> Huge salt crystals on the sea floor, harvestable and rather valuable.
+
+as a design page recorded it, 2026-09-26, 12:00 AM PST, `doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:140.w1`; also in `trade_fuel_and_water.md`
+
 ### 2026-09-10: yellow mussels grow around the brine pool
 
 About: He was describing a picture of the edge of a brine pool on the sea floor.
@@ -261,6 +369,28 @@ About: He was describing a picture of the edge of a brine pool on the sea floor.
 > underwater yellow mussels growing around brine pool
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md:680.w1`; also in `creatures.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on grey sea and miasma.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Grey Sea and Miasma.
+
+> Blixus: The Grey Sea and the Maiasma
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:4790.w1`; also in `creatures.md`, `biome_miasma.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on grey sea.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Grey Sea.
+
+> BMT_Megakrill: Fishing result, the Grey Sea
+> BMT_MutatingTumorfishAdult: Grey Sea
+> BMT_MutatingTumorfishFry: Grey Sea
+> BMT_MutatingTumorfishSpawn: Grey Sea
+> BMT_Polluwog: Grey sea
+> TetnissCrab: 0.5 cells, grey sea
+> VFEI2_Silverfish: Grey Sea and surrounding Salt flats of the dessicated sea bed
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:4304.w1`; also in `creatures.md`
 
 ### 2026-09-07: look like ocean, yet let you land underwater
 

@@ -1,42 +1,44 @@
 # His own words: The Long Shade
 
-31 messages and card answers of the user, letter for letter, the newest first. `../biome_long_shade.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+33 messages and card answers of the user, letter for letter, the newest first. `../biome_long_shade.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 41: 2026-12-23: only a thirsty young sarlacc swallows people
-- line 51: 2026-12-23: Long Shade alone has a plain dead hauler; campaign swaps sandcrawler
-- line 61: 2026-12-23: the mod alone gets a plain dead hauler
-- line 69: 2026-12-23: Long Shade: animals dash from shadow to shadow by habit
-- line 79: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
-- line 89: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
-- line 101: 2026-11-22: the Long Shade's draw is black chitin and the shade mast
-- line 111: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
-- line 121: 2026-11-10: the colony may negotiate with the clan to keep the crawler
-- line 131: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
-- line 141: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
-- line 149: 2026-10-20: Long Shade: shade is the currency, every crossing a gamble
-- line 155: 2026-10-04: solar mirrors become a full mod of their own
-- line 163: 2026-09-29: animals do not vanish; some sign shows what happened to them
-- line 169: 2026-09-29: some shady spots may not be natural
-- line 177: 2026-09-29: strict dashing animals and a more interesting shade
-- line 185: 2026-09-29: the tazzok should be more red
-- line 193: 2026-09-29: the vrekka should be a bit darker
-- line 201: 2026-09-29: the skiralim keeps its art and gets a new description
-- line 209: 2026-09-29: the maidenbloom is tinted a little greener
-- line 217: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
-- line 225: 2026-09-29: leave the belief idea of the Long Shade for now
-- line 233: 2026-09-29: no sundial line and no farm on the horizon
-- line 241: 2026-09-29: the sound of heat follows the camera
-- line 247: 2026-09-29: the Long Shade has a perpetual golden sunset
-- line 253: 2026-09-29: sun and shade follow geometry alone, no heat per biome
-- line 259: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
-- line 265: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 273: date not recorded: the heat of the sun is no new kind of heat
-- line 281: date not recorded: the plant is called Maidenbloom, not Middenbloom
-- line 289: date not recorded: parasols, shade tents and shield generators cast real shade
+- line 43: 2026-12-23: only a thirsty young sarlacc swallows people
+- line 53: 2026-12-23: Long Shade alone has a plain dead hauler; campaign swaps sandcrawler
+- line 63: 2026-12-23: the mod alone gets a plain dead hauler
+- line 71: 2026-12-23: Long Shade: animals dash from shadow to shadow by habit
+- line 81: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
+- line 91: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
+- line 103: 2026-11-22: the Long Shade's draw is black chitin and the shade mast
+- line 113: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
+- line 123: 2026-11-10: the colony may negotiate with the clan to keep the crawler
+- line 133: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
+- line 143: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+- line 151: 2026-10-20: Long Shade: shade is the currency, every crossing a gamble
+- line 157: 2026-10-04: solar mirrors become a full mod of their own
+- line 165: 2026-09-29: animals do not vanish; some sign shows what happened to them
+- line 171: 2026-09-29: some shady spots may not be natural
+- line 179: 2026-09-29: strict dashing animals and a more interesting shade
+- line 187: 2026-09-29: the tazzok should be more red
+- line 195: 2026-09-29: the vrekka should be a bit darker
+- line 203: 2026-09-29: the skiralim keeps its art and gets a new description
+- line 211: 2026-09-29: the maidenbloom is tinted a little greener
+- line 219: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
+- line 227: 2026-09-29: leave the belief idea of the Long Shade for now
+- line 235: 2026-09-29: no sundial line and no farm on the horizon
+- line 243: 2026-09-29: the sound of heat follows the camera
+- line 249: 2026-09-29: the Long Shade has a perpetual golden sunset
+- line 255: 2026-09-29: sun and shade follow geometry alone, no heat per biome
+- line 261: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
+- line 267: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 275: date not recorded: He favoured the ship awning if it was feasible.
+- line 283: date not recorded: the heat of the sun is no new kind of heat
+- line 291: date not recorded: The cave lemming moves to the ice and needs a new name.
+- line 299: date not recorded: the plant is called Maidenbloom, not Middenbloom
+- line 307: date not recorded: parasols, shade tents and shield generators cast real shade
 
 ### 2026-12-23: only a thirsty young sarlacc swallows people
 
@@ -270,6 +272,14 @@ About: He speaks of deep sand.
 
 as a design page recorded it, 2026-09-27, 1:00 PM PST, `concept:LongShade/WORDS:21.0`; also in `biome_stillsand.md`, `weather_and_moving_sand.md`
 
+### date not recorded: He favoured the ship awning if it was feasible.
+
+About: His response to a shade awning for the ship.
+
+> If it's easier than I think let's do it. Assess.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LongShade/rewrite_choices.md:57.w1`; also in `the_ship.md`
+
 ### date not recorded: the heat of the sun is no new kind of heat
 
 About: He was speaking of shade and heat in the Long Shade.
@@ -277,6 +287,14 @@ About: He was speaking of shade and heat in the Long Shade.
 > It can't be a new 'kind' of heat
 
 as a design page recorded it, date not recorded, `doc:design/concepts/LongShade/rewrite_choices.md:213.1`; also in `weather_and_moving_sand.md`
+
+### date not recorded: The cave lemming moves to the ice and needs a new name.
+
+About: His roster note on RSW_CaveLemming.
+
+> ice sheet, rename
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_crags_nightside_contagion_slime.md:130.w1`; also in `creatures.md`
 
 ### date not recorded: the plant is called Maidenbloom, not Middenbloom
 

@@ -1,73 +1,75 @@
 # His own words: The Sump
 
-62 messages and card answers of the user, letter for letter, the newest first. `../biome_the_sump.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+64 messages and card answers of the user, letter for letter, the newest first. `../biome_the_sump.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 72: 2026-12-28: the ship's winch is rescued from the tar pits
-- line 82: 2026-12-23: Sump: no wick plant candles, light is only what you bring
-- line 92: 2026-12-23: Sump: the visiting giant comes in a later version
-- line 102: 2026-12-23: Sump: raiders find an unlit camp after a day
-- line 112: 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
-- line 124: 2026-12-22: Sump: no slipping on tar glass, special duckboards or double sinking
-- line 138: 2026-12-22: Sump: watching flames no longer teaches the tar gas craft
-- line 148: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
-- line 154: 2026-11-20: the Sump's signature is the tar burden, not the dig (REPLACED)
-- line 166: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
-- line 176: 2026-11-10: from the tar beast you save people and chosen goods
-- line 186: 2026-11-10: a nearby skilled miner can reach the trap in time
-- line 196: 2026-11-10: routine tar work is automatic; the big choices stay yours
-- line 206: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
-- line 214: 2026-11-10: a clicking trap leaves time to clear workers and fetch a miner
-- line 222: 2026-11-10: workers clean on their own, yet the Sump colony stays dirty
-- line 230: 2026-10-18: the Sump has no precipitation at all
-- line 236: 2026-10-18: the Sump biome can have tar rain, but the campaign does not (REPLACED)
-- line 244: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 250: 2026-10-05: the Sump's wick-plant is cut, no longer needed
-- line 258: 2026-10-05: the sump mouse keeps huge paws but looks more alien
-- line 266: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
-- line 276: 2026-10-02: solvent thrown into the pit wakes the beast in rage
-- line 284: 2026-10-02: the forgetting vault should work for almost anything you own
-- line 292: 2026-10-01: the tar rite must matter to a player on this map
-- line 300: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
-- line 310: 2026-10-01: two tar rites: one lowers heat, one harms someone else (REPLACED)
-- line 318: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
-- line 328: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
-- line 334: 2026-10-01: all of the Sump goes into the free Baroque Biomes mod
-- line 340: 2026-09-24: it could be a holy act to the evil sun god (REPLACED)
-- line 350: 2026-09-24: how tar flows where oceans and rivers are made of tar
-- line 356: 2026-09-24: advanced walkways that resist tar but are slippery
-- line 362: 2026-09-24: replacing the road is not part of this ship campaign
-- line 370: 2026-09-24: Green gas geysers stand near the terminator, by the Sump (REPLACED)
-- line 380: 2026-09-24: the gas of the Sump is named Sumpgas in the campaign
-- line 388: 2026-09-24: the tar-bed crop grows slowly because the sun is low
-- line 396: 2026-09-24: only ancient machines or assailants come alive out of the tar
-- line 404: 2026-09-24: a long-legged flier walks the tar; tar pits sometimes belch
-- line 412: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
-- line 420: 2026-09-24: Jawa are immune to messes; the others suffer them
-- line 426: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
-- line 432: 2026-09-12: a lit tar moat sets natural tar pools beside it alight
-- line 440: 2026-09-12: old traps can be disarmed with high skill, failure sets them off
-- line 448: 2026-09-07: the tar entombs all who fall in and preserves them
-- line 456: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
-- line 462: 2026-09-02: the tar also holds grenades and bombs put there with malice
-- line 470: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
-- line 476: 2026-09-02: what wakes in a tar pit: old dangers, eggs and planted bombs
-- line 484: 2026-09-02: a tar burst draws creatures that eat tar
-- line 492: 2026-09-02: a huge creature lives in tar and makes it
-- line 500: 2026-09-02: pawns go round a tar moat if they can
-- line 508: 2026-09-02: tar does not run out but is slow to refill
-- line 516: 2026-09-02: no interplay of propane and tar
-- line 524: 2026-09-02: burning tar burns like normal fire, with thick toxic smoke
-- line 532: 2026-09-02: creatures that eat tar run toward the shock
-- line 540: 2026-09-02: tar makes chemfuel, but slowly, with oozing pipes
-- line 546: 2026-08-31: creatures live in small tar and propane pools and emerge when disturbed
-- line 552: 2026-08-31: dig canals for tar, then light it on fire
-- line 558: date not recorded: tar defends twice: none crosses it, and it burns horribly
-- line 566: date not recorded: one hive raid gives plenty of tar solvent, no starvation
-- line 574: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
+- line 74: 2026-12-28: the ship's winch is rescued from the tar pits
+- line 84: 2026-12-23: Sump: no wick plant candles, light is only what you bring
+- line 94: 2026-12-23: Sump: the visiting giant comes in a later version
+- line 104: 2026-12-23: Sump: raiders find an unlit camp after a day
+- line 114: 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
+- line 126: 2026-12-22: Sump: no slipping on tar glass, special duckboards or double sinking
+- line 140: 2026-12-22: Sump: watching flames no longer teaches the tar gas craft
+- line 150: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 156: 2026-11-20: the Sump's signature is the tar burden, not the dig (REPLACED)
+- line 168: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 178: 2026-11-10: from the tar beast you save people and chosen goods
+- line 188: 2026-11-10: a nearby skilled miner can reach the trap in time
+- line 198: 2026-11-10: routine tar work is automatic; the big choices stay yours
+- line 208: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
+- line 216: 2026-11-10: a clicking trap leaves time to clear workers and fetch a miner
+- line 224: 2026-11-10: workers clean on their own, yet the Sump colony stays dirty
+- line 232: 2026-10-18: the Sump has no precipitation at all
+- line 238: 2026-10-18: the Sump biome can have tar rain, but the campaign does not (REPLACED)
+- line 246: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 252: 2026-10-05: the Sump's wick-plant is cut, no longer needed
+- line 260: 2026-10-05: the sump mouse keeps huge paws but looks more alien
+- line 268: 2026-10-05: The brommet is too terrestrial.
+- line 276: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
+- line 286: 2026-10-02: solvent thrown into the pit wakes the beast in rage
+- line 294: 2026-10-02: the forgetting vault should work for almost anything you own
+- line 302: 2026-10-01: the tar rite must matter to a player on this map
+- line 310: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
+- line 320: 2026-10-01: two tar rites: one lowers heat, one harms someone else (REPLACED)
+- line 328: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
+- line 338: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
+- line 344: 2026-10-01: all of the Sump goes into the free Baroque Biomes mod
+- line 350: 2026-09-24: it could be a holy act to the evil sun god (REPLACED)
+- line 360: 2026-09-24: how tar flows where oceans and rivers are made of tar
+- line 366: 2026-09-24: advanced walkways that resist tar but are slippery
+- line 372: 2026-09-24: replacing the road is not part of this ship campaign
+- line 380: 2026-09-24: Green gas geysers stand near the terminator, by the Sump (REPLACED)
+- line 390: 2026-09-24: the gas of the Sump is named Sumpgas in the campaign
+- line 398: 2026-09-24: the tar-bed crop grows slowly because the sun is low
+- line 406: 2026-09-24: only ancient machines or assailants come alive out of the tar
+- line 414: 2026-09-24: a long-legged flier walks the tar; tar pits sometimes belch
+- line 422: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
+- line 430: 2026-09-24: Jawa are immune to messes; the others suffer them
+- line 436: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
+- line 442: 2026-09-12: a lit tar moat sets natural tar pools beside it alight
+- line 450: 2026-09-12: old traps can be disarmed with high skill, failure sets them off
+- line 458: 2026-09-10: The fauna assignment sheet records his Sump notes.
+- line 466: 2026-09-07: the tar entombs all who fall in and preserves them
+- line 474: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
+- line 480: 2026-09-02: the tar also holds grenades and bombs put there with malice
+- line 488: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
+- line 494: 2026-09-02: what wakes in a tar pit: old dangers, eggs and planted bombs
+- line 502: 2026-09-02: a tar burst draws creatures that eat tar
+- line 510: 2026-09-02: a huge creature lives in tar and makes it
+- line 518: 2026-09-02: pawns go round a tar moat if they can
+- line 526: 2026-09-02: tar does not run out but is slow to refill
+- line 534: 2026-09-02: no interplay of propane and tar
+- line 542: 2026-09-02: burning tar burns like normal fire, with thick toxic smoke
+- line 550: 2026-09-02: creatures that eat tar run toward the shock
+- line 558: 2026-09-02: tar makes chemfuel, but slowly, with oozing pipes
+- line 564: 2026-08-31: creatures live in small tar and propane pools and emerge when disturbed
+- line 570: 2026-08-31: dig canals for tar, then light it on fire
+- line 576: date not recorded: tar defends twice: none crosses it, and it burns horribly
+- line 584: date not recorded: one hive raid gives plenty of tar solvent, no starvation
+- line 592: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
 
 ### 2026-12-28: the ship's winch is rescued from the tar pits
 
@@ -263,6 +265,14 @@ About: He was speaking of the art of the sump mouse.
 
 as a design page recorded it, 2026-10-05, 1:00 PM PST, `concept:TheSump/WORDS:35.w1`; also in `creatures.md`, `art_and_look.md`
 
+### 2026-10-05: The brommet is too terrestrial.
+
+About: His art-sheet note on the brommet.
+
+> terrestrial, cut
+
+as a design page recorded it, 2026-10-05, 12:00 AM PST, `doc:design/concepts/TheSump/design.md:544.w1`; also in `creatures.md`
+
 ### 2026-10-02: the rite does not reduce heat, it delays the Empire
 
 **REPLACED (the tar rite of the Sump; the two tar rites are off)** by his words of 2026-12-22, 7:16 AM PST, "Sump: no tar rites, no re-paving of the Ashfall Road".
@@ -444,6 +454,14 @@ About: His ruling by card on the ancient traps dug up in the Sump.
 > era traps are disarmable: high skill gate, failure detonates
 
 as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:infrastructure/state/items/SUMP_MECHANICS_1.md:1249.w1`; also in `technology_and_arms.md`
+
+### 2026-09-10: The fauna assignment sheet records his Sump notes.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Sump.
+
+> AA_TarGuzzler: This is superb!!
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:2804.w1`; also in `creatures.md`
 
 ### 2026-09-07: the tar entombs all who fall in and preserves them
 

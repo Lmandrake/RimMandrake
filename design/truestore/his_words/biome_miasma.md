@@ -1,48 +1,52 @@
 # His own words: The Miasma
 
-37 messages and card answers of the user, letter for letter, the newest first. `../biome_miasma.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+41 messages and card answers of the user, letter for letter, the newest first. `../biome_miasma.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 47: 2026-12-22: Miasma: the sea surges on every map, inland too
-- line 57: 2026-12-22: several stranded reefback calves; carried to the water, they turn friendly
-- line 67: 2026-12-22: Miasma: the rite that recalls old machines goes
-- line 77: 2026-12-22: Miasma: the five strange traits go
-- line 87: 2026-12-22: Miasma: no power from rotting food
-- line 97: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies (REPLACED)
-- line 113: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 123: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients (REPLACED)
-- line 133: 2026-11-10: extra power comes when chance allows, from waste at hand (REPLACED)
-- line 143: 2026-11-10: abundance forces choices between competing worthwhile opportunities
-- line 151: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
-- line 159: 2026-10-16: the salt line of the Miasma stays a water source
-- line 165: 2026-10-16: the braskeen is awesome
-- line 171: 2026-10-16: more pictures like E, the others are too symmetric
-- line 179: 2026-10-08: the silk moth is ours and is named Liliana
-- line 187: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
-- line 195: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
-- line 201: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
-- line 207: 2026-09-23: the game is not long enough to watch a leviathan grow
-- line 215: 2026-09-23: the rainbow blooms are very beautiful and hopeful
-- line 223: 2026-09-23: Miasma plants are strangely beautiful but a little sick
-- line 231: 2026-09-21: plants of the wet biomes always grow ten times faster (REPLACED)
-- line 241: 2026-09-18: the island seat is a prison colony for violent offenders
-- line 249: 2026-09-12: hunting young in open water is not remembered
-- line 257: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
-- line 265: 2026-09-10: keep the giant ambush frog, with new name and alien art
-- line 273: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
-- line 281: date not recorded: an expensive oil that restores beauty, a glaze and a balm
-- line 289: date not recorded: a huge whale with alligator skin that stares, then snaps
-- line 297: date not recorded: another gain of similar theme replaces the tide sense
-- line 305: date not recorded: the tide sense is useless for most of the game and goes
-- line 313: date not recorded: plants inspired by real meat-eating plants are added
-- line 321: date not recorded: the young love you but live only in water
-- line 329: date not recorded: the young often tame themselves when no one harms them
-- line 337: date not recorded: the giant sometimes comes with stranded young
-- line 345: date not recorded: a not-so-gentle giant is befriended through its stuck young
-- line 353: date not recorded: out of muck and stink, rebirth, maybe
+- line 51: 2026-12-22: Miasma: the sea surges on every map, inland too
+- line 61: 2026-12-22: several stranded reefback calves; carried to the water, they turn friendly
+- line 71: 2026-12-22: Miasma: the rite that recalls old machines goes
+- line 81: 2026-12-22: Miasma: the five strange traits go
+- line 91: 2026-12-22: Miasma: no power from rotting food
+- line 101: 2026-12-22: Miasma: no special baby buyers, no animal rage, no working tame babies (REPLACED)
+- line 117: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 127: 2026-11-10: great mother and babies only sometimes; rescue is optional, strange ingredients (REPLACED)
+- line 137: 2026-11-10: extra power comes when chance allows, from waste at hand (REPLACED)
+- line 147: 2026-11-10: abundance forces choices between competing worthwhile opportunities
+- line 155: 2026-10-20: the Miasma: stinking beautiful nursery where every surge brings orphans
+- line 163: 2026-10-16: the salt line of the Miasma stays a water source
+- line 169: 2026-10-16: the braskeen is awesome
+- line 175: 2026-10-16: more pictures like E, the others are too symmetric
+- line 183: 2026-10-08: the silk moth is ours and is named Liliana
+- line 191: 2026-10-08: the decay drake becomes the Fermatalis, which speeds fermentation
+- line 199: 2026-10-02: the rotting bed disposes of corpses and gives skulls and bones
+- line 205: 2026-10-02: decay cells become a rotting bed for Star Wars cuisine
+- line 211: 2026-09-23: the game is not long enough to watch a leviathan grow
+- line 219: 2026-09-23: the rainbow blooms are very beautiful and hopeful
+- line 227: 2026-09-23: Miasma plants are strangely beautiful but a little sick
+- line 235: 2026-09-21: plants of the wet biomes always grow ten times faster (REPLACED)
+- line 245: 2026-09-18: the island seat is a prison colony for violent offenders
+- line 253: 2026-09-12: hunting young in open water is not remembered
+- line 261: 2026-09-12: unfloored crops in the brine die; floors and bridges are the answer
+- line 269: 2026-09-11: The flora assignment sheet records his Miasma notes.
+- line 278: 2026-09-10: keep the giant ambush frog, with new name and alien art
+- line 286: 2026-09-10: The fauna assignment sheet records his notes on grey sea and miasma.
+- line 294: 2026-09-10: The fauna assignment sheet records his Miasma notes.
+- line 322: 2026-09-10: Plant identity determines explosive growth.
+- line 328: 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
+- line 336: date not recorded: an expensive oil that restores beauty, a glaze and a balm
+- line 344: date not recorded: a huge whale with alligator skin that stares, then snaps
+- line 352: date not recorded: another gain of similar theme replaces the tide sense
+- line 360: date not recorded: the tide sense is useless for most of the game and goes
+- line 368: date not recorded: plants inspired by real meat-eating plants are added
+- line 376: date not recorded: the young love you but live only in water
+- line 384: date not recorded: the young often tame themselves when no one harms them
+- line 392: date not recorded: the giant sometimes comes with stranded young
+- line 400: date not recorded: a not-so-gentle giant is befriended through its stuck young
+- line 408: date not recorded: out of muck and stink, rebirth, maybe
 
 ### 2026-12-22: Miasma: the sea surges on every map, inland too
 
@@ -262,6 +266,15 @@ About: It is his card on crops in the tide band of the Miasma.
 
 as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/concepts/Miasma/rewrite_choices.md:396.1`
 
+### 2026-09-11: The flora assignment sheet records his Miasma notes.
+
+About: His notes on design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Miasma.
+
+> AB_MangroveTree: 9 wide
+> BMT_Plant_TreeTanglerootMangrove: Make this 7 wide
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json:806.w1`
+
 ### 2026-09-10: keep the giant ambush frog, with new name and alien art
 
 About: The option he chose for the frog of the Miasma, which came from another mod.
@@ -269,6 +282,48 @@ About: The option he chose for the frog of the Miasma, which came from another m
 > non-SW: keep the giant-ambush-frog body plan, new name + alienized art
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:infrastructure/state/items/closed/MIASMA_AMBUSH_FROG_REMAKE_1.md:6.w1`; also in `creatures.md`, `art_and_look.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on grey sea and miasma.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Grey Sea and Miasma.
+
+> Blixus: The Grey Sea and the Maiasma
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:4790.w1`; also in `creatures.md`, `biome_grey_sea.md`
+
+### 2026-09-10: The fauna assignment sheet records his Miasma notes.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Miasma.
+
+> AA_BloodShrimp: ocular only
+> AA_Helixien: Not here
+> AA_Mantrap: Twice as large, really frightening looking
+> AA_Plasmorph: The Poison Forest
+> AA_Slurrypede: Not here
+> BMT_CrestedDragon: Make it green and mottled
+> BMT_Gembug: Crystal caverns
+> Kreetle: arid type only
+> RSW_Faa: only underwater biomes place... The Scald underwater. 0.2 cells
+> RSW_Laa: Twilight Sea
+> RSW_Mee: Scald only, 0.3 cells
+> RSW_OpeeSeaKiller: Twilight Sea, make it 5 squares long
+> RSW_SiltLamprey: Grey Sea
+> RSW_Yobshrimp: Rename to FeatherFeel
+> Yobshrimp: Twilight Sea
+> Zakkeg: Make it lean, boney, and deeply disturbing.
+> BMT_PodWorm: Maisma
+> Blarth: Miasma, domesticatable, Hutt pets, 1 cell
+> Bogwing: miasma flyer
+> JRWBeelzebufo: Maisma
+> MarshHaunt: Maisma
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:2007.w1`; also in `creatures.md`
+
+### 2026-09-10: Plant identity determines explosive growth.
+
+> It's less about the biome and more about the plants IN that biome having different behaviors. Still comes out to differences between biomes, but it really should be driven all by plant genetics / identity / adaptation to the intense sunlight and lack of water. So this is about 'plants that are contaminated'.
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:392.w1`; also in `biome_greentide.md`, `biome_fever_wood.md`
 
 ### 2026-09-02: strange pens, tanks and cages for a bizarre living pantry
 

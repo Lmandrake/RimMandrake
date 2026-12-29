@@ -1,50 +1,55 @@
 # His own words: The Cauldron
 
-39 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+44 messages and card answers of the user, letter for letter, the newest first. `../biome_cauldron.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 49: 2026-12-28: heavy metals belong to the Wastes: see his answer on radiation
-- line 59: 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
-- line 69: 2026-12-28: Which place owns radioactivity, chemical toxicity, metals and strange nanotech.
-- line 75: 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
-- line 85: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
-- line 95: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
-- line 105: 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
-- line 115: 2026-12-22: Cauldron: recolour the plants, keep the trees
-- line 125: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
-- line 137: 2026-12-22: Cauldron: no flowers that show a vent's mood
-- line 147: 2026-12-22: Cauldron: the water filter factory goes
-- line 157: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
-- line 169: 2026-12-06: both repaired Cauldron soils are approved
-- line 175: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
-- line 185: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
-- line 193: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
-- line 201: 2026-10-25: Only our own biome names everywhere, always
-- line 209: 2026-10-20: the Cauldron gets its own dark soil art
-- line 215: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
-- line 223: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
-- line 229: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
-- line 235: 2026-10-15: vent gas is a new gas type that burns
-- line 241: 2026-10-15: everything except the Seismometer, he dislikes that idea
-- line 249: 2026-10-15: the Cauldron falters about an hour before it blooms
-- line 257: 2026-10-15: drifting gas clouds plus the gas system of the base game
-- line 265: 2026-10-09: acid air wears ships, people and raiders; right materials protect
-- line 273: 2026-09-29: more colour in the palette and more plants
-- line 281: 2026-09-28: rename all to the Cauldron, down to the defs
-- line 289: 2026-09-28: Too many exploding giant beasts
-- line 297: 2026-09-26: the Suush floats, feeds on the air and detonates when shot
-- line 303: 2026-09-26: the suush floats, feeds on the air and detonates when shot
-- line 311: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
-- line 319: 2026-09-07: the poison forest vents by chemistry, not by heat
-- line 327: date not recorded: trees infused with metal are slow to harvest
-- line 333: date not recorded: Oomo dislikes the Cauldron but will go
-- line 341: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
-- line 351: date not recorded: the gas burns with toxic smoke and refines into liquid reagents
-- line 359: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
-- line 367: date not recorded: eternal lightning without rain, acid water, mineral animals, twisted life
+- line 54: 2026-12-28: heavy metals belong to the Wastes: see his answer on radiation
+- line 64: 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
+- line 74: 2026-12-28: Which place owns radioactivity, chemical toxicity, metals and strange nanotech.
+- line 80: 2026-12-23: Cauldron: your own dead stand plated in steel like everybody
+- line 90: 2026-12-23: Cauldron: a single vent may breathe alone, rare and small
+- line 100: 2026-12-23: Cauldron: the first metal bloom is felt at once, mildly
+- line 110: 2026-12-22: Cauldron: open air burns and scars the unsuited, as built
+- line 120: 2026-12-22: Cauldron: recolour the plants, keep the trees
+- line 130: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
+- line 142: 2026-12-22: Cauldron: no flowers that show a vent's mood
+- line 152: 2026-12-22: Cauldron: the water filter factory goes
+- line 162: 2026-12-22: Lantern Deeps: no lamp-dimming vermin; burning slime trail moves to the Cauldron
+- line 174: 2026-12-06: both repaired Cauldron soils are approved
+- line 180: 2026-11-11: our existing gases explode; remember the gas in the Cauldron
+- line 190: 2026-11-10: lasting metal poisoning, acid that disfigures, gas burns that throw items
+- line 198: 2026-10-28: Umbra and Cauldron are on the painted world map, seas are only sea floor
+- line 206: 2026-10-25: Only our own biome names everywhere, always
+- line 214: 2026-10-20: the Cauldron gets its own dark soil art
+- line 220: 2026-10-19: the rhossak is his own mechanic: animals that bind to a tree
+- line 228: 2026-10-18: dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud
+- line 234: 2026-10-16: firespit goes to a Cauldron creature that needs pizzazz
+- line 240: 2026-10-15: vent gas is a new gas type that burns
+- line 246: 2026-10-15: everything except the Seismometer, he dislikes that idea
+- line 254: 2026-10-15: the Cauldron falters about an hour before it blooms
+- line 262: 2026-10-15: drifting gas clouds plus the gas system of the base game
+- line 270: 2026-10-09: acid air wears ships, people and raiders; right materials protect
+- line 278: 2026-09-29: more colour in the palette and more plants
+- line 286: 2026-09-29: The Poison Ground becomes the Cauldron.
+- line 292: 2026-09-28: rename all to the Cauldron, down to the defs
+- line 300: 2026-09-28: Too many exploding giant beasts
+- line 308: 2026-09-28: The Cauldron keeps the seven imported animals.
+- line 316: 2026-09-26: the Suush floats, feeds on the air and detonates when shot
+- line 322: 2026-09-26: the suush floats, feeds on the air and detonates when shot
+- line 330: 2026-09-12: helixien gas belongs to Junkers, the poison forest and the Rot
+- line 338: 2026-09-11: The homeless disposition sheet records his cauldron note.
+- line 346: 2026-09-11: The flora assignment sheet records his Cauldron notes.
+- line 356: 2026-09-10: The fauna assignment sheet records his notes on cauldron.
+- line 366: 2026-09-07: the poison forest vents by chemistry, not by heat
+- line 374: date not recorded: trees infused with metal are slow to harvest
+- line 380: date not recorded: Oomo dislikes the Cauldron but will go
+- line 388: date not recorded: the technology to find turns one fluid into another by filtering (REPLACED)
+- line 398: date not recorded: the gas burns with toxic smoke and refines into liquid reagents
+- line 406: date not recorded: the ground rushes, groans, hisses and roars like a slow steam engine
+- line 414: date not recorded: eternal lightning without rain, acid water, mineral animals, twisted life
 
 ### 2026-12-28: heavy metals belong to the Wastes: see his answer on radiation
 
@@ -278,6 +283,12 @@ About: He was speaking of the Cauldron.
 
 as a design page recorded it, 2026-09-29, 1:00 PM PST, `doc:infrastructure/state/items/closed/BEDAZZLE_FLORA_EXPANSION_1.md:3.w1`; also in `art_and_look.md`
 
+### 2026-09-29: The Poison Ground becomes the Cauldron.
+
+> Poison ground gets renamed to this biome
+
+as a design page recorded it, 2026-09-29, 12:00 AM PST, `doc:concepts/Cauldron/inspiration/cauldron.md:3.w1`
+
 ### 2026-09-28: rename all to the Cauldron, down to the defs
 
 About: He was speaking of the biome once called Poison Forest.
@@ -293,6 +304,14 @@ About: The vexxiss, which gets no explosion at its death.
 > too many exploding giant beasts
 
 as a design page recorded it, 2026-09-28, 1:00 PM PST, `doc:design/validation_walks/RimMandrake/Cauldron.md:54.1`; also in `creatures.md`
+
+### 2026-09-28: The Cauldron keeps the seven imported animals.
+
+About: His ruling on the seven outside animals, including the ripper hound.
+
+> Wire and keep
+
+as a design page recorded it, 2026-09-28, 12:00 AM PST, `doc:design/concepts/Cauldron/design.md:206.w1`; also in `creatures.md`
 
 ### 2026-09-26: the Suush floats, feeds on the air and detonates when shot
 
@@ -315,6 +334,34 @@ About: He was speaking of helixien gas vents.
 > Nope. They are junker related and happen in the poison forest and rot.
 
 as a design page recorded it, 2026-09-12, 1:00 PM PST, `doc:design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md:201.w1`; also in `geysers_and_vents.md`, `factions.md`, `biome_the_rot.md`, `trade_fuel_and_water.md`
+
+### 2026-09-11: The homeless disposition sheet records his cauldron note.
+
+About: His notes on design/Jawa/worldbuilding/review/homeless_disposition_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Cauldron.
+
+> Silooth: Poison Forest
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/homeless_disposition_register.decisions.json:576.w1`; also in `creatures.md`
+
+### 2026-09-11: The flora assignment sheet records his Cauldron notes.
+
+About: His notes on design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Cauldron.
+
+> AB_CrystalHorn: propane lakes and blue desert only
+> AB_GiantAgariTox: 9 cells
+> AB_KeeningCordax: 4 squares wide
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json:260.w1`
+
+### 2026-09-10: The fauna assignment sheet records his notes on cauldron.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Cauldron.
+
+> AA_LuciferBug: poison forest
+> AA_Radyak: Poison Forest
+> AA_RipperHound: Poison Forest
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:3556.w1`; also in `creatures.md`
 
 ### 2026-09-07: the poison forest vents by chemistry, not by heat
 

@@ -1,58 +1,65 @@
 # His own words: The Fever Wood
 
-47 messages and card answers of the user, letter for letter, the newest first. `../biome_fever_wood.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+54 messages and card answers of the user, letter for letter, the newest first. `../biome_fever_wood.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 57: 2026-12-23: Fever Wood: a rare pool baits a rescuer, with visible clues
-- line 67: 2026-12-22: the new Fever Wood trunks are approved
-- line 75: 2026-12-22: Fever Wood: a pool ripple warns, a paper keeps each pool's record
-- line 85: 2026-12-22: Fever Wood: no world anger over captive young
-- line 95: 2026-12-22: Fever Wood: the whole ant hive and all ant parts go
-- line 111: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
-- line 121: 2026-11-10: branch routes and tentacles shape life; only pool poison stops young
-- line 129: 2026-10-20: the Fever Wood: life in treetops above a black remembering mirror
-- line 137: 2026-10-12: the sekkulaath's damage stays in its region, permanently
-- line 145: 2026-10-12: the rising sekkulaath changes only its region, permanently
-- line 151: 2026-10-10: the sekkulaath's rising shows a whole world upset and more dangerous
-- line 159: 2026-10-10: the creature beneath stays a mystery for most of the game
-- line 167: 2026-10-07: the Gorrameth is cut from the Fever Wood
-- line 175: 2026-10-02: none of the ideas for the Fever Wood
-- line 183: 2026-09-25: dianoga are just that hard to take, not special
-- line 191: 2026-09-23: buildable lures of chained prey draw one enemy or both (REPLACED)
-- line 201: 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
-- line 207: 2026-09-23: many kinds of tentacles, all of one great elder being
-- line 215: 2026-09-23: three kinds of sap-suckers, each with a different defense
-- line 223: 2026-09-23: creatures that drink sugary sap and defend themselves
-- line 231: 2026-09-23: the trees hold each other up and cannot fall
-- line 239: 2026-09-23: no Star Wars thing put in only because it might fit
-- line 247: 2026-09-23: it is tough, so it is imprisoned and not farmed
-- line 255: 2026-09-23: a tentacled horror for the tank, called a Sekkulaath
-- line 261: 2026-09-23: train it outside the tank; it may flee, settle or attack
-- line 269: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
-- line 275: 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
-- line 283: 2026-09-23: alien birds, not parrots: membranous, hairy or oddly feathered
-- line 291: 2026-09-23: first a complete roster of our own, then Star Wars additions
-- line 299: 2026-09-23: the radioactive charge can be made from uranium
-- line 307: 2026-09-23: poison or radioactive matter in the water suppresses it for days
-- line 315: 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
-- line 321: 2026-09-23: too big for the screen; it can be driven off, never killed
-- line 329: 2026-09-23: the beast under the pools is too big for the screen
-- line 337: 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
-- line 345: 2026-09-22: the hives are dungeons with gross insect symbiosis inside (REPLACED)
-- line 355: 2026-09-21: plants of the wet biomes always grow ten times faster (REPLACED)
-- line 365: 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
-- line 371: 2026-09-10: the small butterflies move to the jungle
-- line 379: 2026-09-07: the Fever Wood horror emerges only for the plot
-- line 387: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
-- line 395: date not recorded: The porter tentacle is more slender and delicate than others
-- line 403: date not recorded: Some birds of the Fever Wood steal items
-- line 411: date not recorded: A rare tentacle comes up and places an item
-- line 419: date not recorded: a moment of giant stillness, tree parasites and races in ambivalent harmony
-- line 427: date not recorded: each bird of the Fever Wood makes its own noise
-- line 435: date not recorded: a nearby companion has a fair chance to save the grabbed
+- line 64: 2026-12-23: Fever Wood: a rare pool baits a rescuer, with visible clues
+- line 74: 2026-12-22: the new Fever Wood trunks are approved
+- line 82: 2026-12-22: Fever Wood: a pool ripple warns, a paper keeps each pool's record
+- line 92: 2026-12-22: Fever Wood: no world anger over captive young
+- line 102: 2026-12-22: Fever Wood: the whole ant hive and all ant parts go
+- line 118: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 128: 2026-11-10: branch routes and tentacles shape life; only pool poison stops young
+- line 136: 2026-10-20: the Fever Wood: life in treetops above a black remembering mirror
+- line 144: 2026-10-12: the sekkulaath's damage stays in its region, permanently
+- line 152: 2026-10-12: the rising sekkulaath changes only its region, permanently
+- line 158: 2026-10-10: the sekkulaath's rising shows a whole world upset and more dangerous
+- line 166: 2026-10-10: the creature beneath stays a mystery for most of the game
+- line 174: 2026-10-07: the Gorrameth is cut from the Fever Wood
+- line 182: 2026-10-02: none of the ideas for the Fever Wood
+- line 190: 2026-09-25: dianoga are just that hard to take, not special
+- line 198: 2026-09-23: buildable lures of chained prey draw one enemy or both (REPLACED)
+- line 208: 2026-09-23: our own eldritch tentacled horror, a Dianoga when Utinni is active
+- line 214: 2026-09-23: many kinds of tentacles, all of one great elder being
+- line 222: 2026-09-23: three kinds of sap-suckers, each with a different defense
+- line 230: 2026-09-23: creatures that drink sugary sap and defend themselves
+- line 238: 2026-09-23: the trees hold each other up and cannot fall
+- line 246: 2026-09-23: no Star Wars thing put in only because it might fit
+- line 254: 2026-09-23: it is tough, so it is imprisoned and not farmed
+- line 262: 2026-09-23: a tentacled horror for the tank, called a Sekkulaath
+- line 268: 2026-09-23: train it outside the tank; it may flee, settle or attack
+- line 276: 2026-09-23: no dianoga in the Greentide, create something new and terrifying
+- line 282: 2026-09-23: beautiful birds whose swamp noise replaces the eerie silence
+- line 290: 2026-09-23: alien birds, not parrots: membranous, hairy or oddly feathered
+- line 298: 2026-09-23: first a complete roster of our own, then Star Wars additions
+- line 306: 2026-09-23: the radioactive charge can be made from uranium
+- line 314: 2026-09-23: poison or radioactive matter in the water suppresses it for days
+- line 322: 2026-09-23: the Dianoga of the Fever Wood grow to shocking size
+- line 328: 2026-09-23: too big for the screen; it can be driven off, never killed
+- line 336: 2026-09-23: the beast under the pools is too big for the screen
+- line 344: 2026-09-23: the Fever Wood beast scatters its victims' loot as a lure
+- line 352: 2026-09-23: Shared biome features become distinct variants.
+- line 360: 2026-09-22: the hives are dungeons with gross insect symbiosis inside (REPLACED)
+- line 370: 2026-09-21: plants of the wet biomes always grow ten times faster (REPLACED)
+- line 380: 2026-09-18: mirror pools are few, small, scattered and eerie, not a landmark
+- line 386: 2026-09-11: The flora assignment sheet records his Fever Wood notes.
+- line 398: 2026-09-10: the small butterflies move to the jungle
+- line 406: 2026-09-10: The fauna assignment sheet records his notes on wildsteam and jungles.
+- line 414: 2026-09-10: The fauna assignment sheet records his notes on wildsteam and jungles.
+- line 422: 2026-09-10: The fauna assignment sheet records his notes on wildsteam and jungles.
+- line 430: 2026-09-10: The fauna assignment sheet records his notes on wildsteam and jungles.
+- line 444: 2026-09-10: Plant identity determines explosive growth.
+- line 450: 2026-09-07: the Fever Wood horror emerges only for the plot
+- line 458: 2026-09-07: the thing under the Fever Wood pools is huge, dark, unspeakable
+- line 466: date not recorded: The porter tentacle is more slender and delicate than others
+- line 474: date not recorded: Some birds of the Fever Wood steal items
+- line 482: date not recorded: A rare tentacle comes up and places an item
+- line 490: date not recorded: a moment of giant stillness, tree parasites and races in ambivalent harmony
+- line 498: date not recorded: each bird of the Fever Wood makes its own noise
+- line 506: date not recorded: a nearby companion has a fair chance to save the grabbed
 
 ### 2026-12-23: Fever Wood: a rare pool baits a rescuer, with visible clues
 
@@ -342,6 +349,14 @@ About: He was speaking of the creature under the Fever Wood pools.
 
 as a design page recorded it, 2026-09-23, 1:00 PM PST, `concept:FeverWood/WORDS:10.w1`; also in `creatures.md`
 
+### 2026-09-23: Shared biome features become distinct variants.
+
+About: His ruling on the causeways shared by Greentide and Fever Wood.
+
+> We duplicated and then regenerate one of them into its own variant.
+
+as a design page recorded it, 2026-09-23, 12:00 AM PST, `doc:design/RimMandrake/biome_mod_architecture.md:670.w1`; also in `biome_greentide.md`
+
 ### 2026-09-22: the hives are dungeons with gross insect symbiosis inside
 
 **REPLACED** by his words of 2026-12-22, 6:34 AM PST, "Fever Wood: the whole ant hive and all ant parts go".
@@ -368,6 +383,18 @@ as a design page recorded it, 2026-09-21, 1:00 PM PST, `doc:design/Jawa/worldbui
 
 as the ledger recorded it, on the ticket FEVER_WOOD_MECHANICS_1, 2026-09-18, 3:00 PM PST, `ledger:events:2026-09-18T22:00:43Z@9436:ownerSaid`
 
+### 2026-09-11: The flora assignment sheet records his Fever Wood notes.
+
+About: His notes on design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Fever Wood.
+
+> AB_Gomphoeria: 4 cells wide
+> AB_Iashiphus: 4 squares wide
+> BMT_GiantLeaf: 2 squares wide
+> Plant_HydenockTree_Wild: 6 cells wide
+> Plant_JoganTree_Wild: 5 cells wide
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json:490.w1`
+
 ### 2026-09-10: the small butterflies move to the jungle
 
 About: His note on the swarm of small butterflies; they went to the Greentide and the Fever Wood.
@@ -375,6 +402,50 @@ About: His note on the swarm of small butterflies; they went to the Greentide an
 > move to jungle
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md:204.q27`; also in `creatures.md`, `biome_greentide.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on wildsteam and jungles.
+
+About: His note on homeless:Rikknit in design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json.
+
+> Large tree biomes. "rikknit was a crustacean native to New Plympto. They had eight to twelve legs and lived at the tops of hiakk trees. Rikknit spun webs for nests and storage. Female rikknit had ovum sacs connected to their abdomens. The Nosaurians removed these to harvest their eggs, which were sold offworld as a delicacy. They also harvested ovum sacks from rikknit and processed them into an addictive substance called ji rikknit" So good source for Star Wars Cruisine. 0.4 cells
+
+as a design page recorded it, 2026-09-10, 6:17 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:7175.w1`; also in `creatures.md`, `biome_greentide.md`, `factions.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on wildsteam and jungles.
+
+About: His note on homeless:Gundark in design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json.
+
+> Problemmatic semi-sentient predator of the wildsteam territories, can form small raids, this creature steals. Hutt arena material
+
+as a design page recorded it, 2026-09-10, 5:32 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:6294.w1`; also in `creatures.md`, `biome_greentide.md`, `factions.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on wildsteam and jungles.
+
+About: His note on homeless:DA_BeardedTroll in design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json.
+
+> Semi-sentient guardian used by Wildsteam, trainable, sometimes seen wild in their territory, mostly fur with little face
+
+as a design page recorded it, 2026-09-10, 5:25 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:4970.w1`; also in `creatures.md`, `biome_greentide.md`, `factions.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on wildsteam and jungles.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Wildsteam and jungles.
+
+> AA_AngelMothLarva: Wildsteam biomes
+> AA_EmpressButterfly: Wildsteam areas
+> AA_EmpressButterflyLarva: Wildsteam biomes
+> BMT_FacetMoth: Make it brightly colored and put it in the jungle
+> JungleRancor: wildsteam jungle biom, tree breaker
+> Leaftail: wildsteam biomes
+> Tach: 1 cell, this creature can steal, lives in the Jungle
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:3176.w1`; also in `creatures.md`, `biome_greentide.md`, `factions.md`
+
+### 2026-09-10: Plant identity determines explosive growth.
+
+> It's less about the biome and more about the plants IN that biome having different behaviors. Still comes out to differences between biomes, but it really should be driven all by plant genetics / identity / adaptation to the intense sunlight and lack of water. So this is about 'plants that are contaminated'.
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:392.w1`; also in `biome_greentide.md`, `biome_miasma.md`
 
 ### 2026-09-07: the Fever Wood horror emerges only for the plot
 

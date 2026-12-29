@@ -1,42 +1,49 @@
 # His own words: The Weeping Stones
 
-31 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+38 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 41: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
-- line 51: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
-- line 65: 2026-12-22: Weeping Stones: eels do not escape the fish pen
-- line 75: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
-- line 81: 2026-11-20: the Weeping Stones' signature is the truce at the water
-- line 91: 2026-11-10: use the existing animal tools, no new screens
-- line 99: 2026-11-10: the sheltering crab must leave a usable exit and water
-- line 107: 2026-11-10: the walking oasis spares only buildings and built floors
-- line 115: 2026-11-10: pen animals are cared for automatically and harvested only on orders
-- line 121: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
-- line 127: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
-- line 135: 2026-10-07: whether the net hits depends on how fast they are
-- line 143: 2026-10-02: Said of the rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones. (REPLACED)
-- line 153: 2026-10-02: none of these ideas, close misses
-- line 161: 2026-10-02: Said of the huge old crab of the Weeping Stones, which carries an ancient water machine in its shell (the condenser crab).
-- line 169: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
-- line 179: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
-- line 187: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
-- line 195: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
-- line 201: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
-- line 209: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
-- line 217: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
-- line 225: 2026-09-24: animals punish anyone who fights near the water
-- line 231: date not recorded: the vellak: less camel, a furred snake for neck and head
-- line 239: date not recorded: the tirbak's wind intakes drain moisture and howl low
-- line 247: date not recorded: the loomu sits in water and sings out what it hears
-- line 255: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
-- line 263: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
-- line 271: date not recorded: the huldu: alien otter with gripping arms and whale tail
-- line 279: date not recorded: the vhakk: low water lurker, flounder crossed with badger
-- line 287: date not recorded: at the water the truce holds completely, even for the Jawa
+- line 48: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
+- line 58: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+- line 72: 2026-12-22: Weeping Stones: eels do not escape the fish pen
+- line 82: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 88: 2026-11-20: the Weeping Stones' signature is the truce at the water
+- line 98: 2026-11-10: use the existing animal tools, no new screens
+- line 106: 2026-11-10: the sheltering crab must leave a usable exit and water
+- line 114: 2026-11-10: the walking oasis spares only buildings and built floors
+- line 122: 2026-11-10: pen animals are cared for automatically and harvested only on orders
+- line 128: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
+- line 134: 2026-10-19: The talvessar belongs in Weeping Stones.
+- line 142: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+- line 150: 2026-10-10: Ambrosia has softly glowing golden fruit.
+- line 156: 2026-10-07: whether the net hits depends on how fast they are
+- line 164: 2026-10-03: Condensers can be repaired by scavengers.
+- line 172: 2026-10-02: Said of the rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones. (REPLACED)
+- line 182: 2026-10-02: none of these ideas, close misses
+- line 190: 2026-10-02: Said of the huge old crab of the Weeping Stones, which carries an ancient water machine in its shell (the condenser crab).
+- line 198: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
+- line 208: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+- line 216: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
+- line 224: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+- line 230: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
+- line 238: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+- line 246: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
+- line 254: 2026-09-24: animals punish anyone who fights near the water
+- line 260: 2026-09-11: The flora assignment sheet records his Weeping Stones notes.
+- line 269: 2026-09-10: The fauna assignment sheet records his notes on oases.
+- line 280: date not recorded: Ollopom have a small beauty bonus.
+- line 288: date not recorded: Steamfrond gives a unique cuisine spice.
+- line 296: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 304: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 312: date not recorded: the loomu sits in water and sings out what it hears
+- line 320: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 328: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 336: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 344: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 352: date not recorded: at the water the truce holds completely, even for the Jawa
 
 ### 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
 
@@ -124,6 +131,14 @@ as a design page recorded it, 2026-11-10, 12:00 PM PST, `concept:WeepingStones/W
 
 as a design page recorded it, 2026-10-20, 1:00 PM PST, `concept:WeepingStones/WORDS:6.0`
 
+### 2026-10-19: The talvessar belongs in Weeping Stones.
+
+About: His placement note for the ember-leaf tree.
+
+> place it in the Weeping Stones biome
+
+as a design page recorded it, 2026-10-19, 12:00 AM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:349.w1`
+
 ### 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
 
 About: The dewglider of the Weeping Stones, on the art sheet.
@@ -132,6 +147,12 @@ About: The dewglider of the Weeping Stones, on the art sheet.
 
 as a design page recorded it, 2026-10-10, 1:00 PM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:352.1`; also in `creatures.md`, `art_and_look.md`
 
+### 2026-10-10: Ambrosia has softly glowing golden fruit.
+
+> make the art very special. Softly glowing golden fruit, just one or two, nestled in distinctive two-armed growth like a T-shape made into a small bush. Loving homage to the original game.
+
+as a design page recorded it, 2026-10-10, 12:00 AM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:350.w1`; also in `art_and_look.md`
+
 ### 2026-10-07: whether the net hits depends on how fast they are
 
 About: Said of the net and a target that flees in the Weeping Stones.
@@ -139,6 +160,14 @@ About: Said of the net and a target that flees in the Weeping Stones.
 > It’s supposed to depend on how fast they are. Whether the net can hit the right place. How is this becoming our problem? Net mechanics are already in the game.
 
 as the ledger recorded it, on the ticket WEEPINGSTONES_NET_TARGET_FLEES_1, 2026-10-07, 6:39 AM PST, `ledger:OWNER:1791380355976654559:ownerSaid`
+
+### 2026-10-03: Condensers can be repaired by scavengers.
+
+About: His typed answer about Weeping Stones repair set-pieces.
+
+> it's a scavenger game, so this really should be honored
+
+as a design page recorded it, 2026-10-03, 12:00 AM PST, `doc:design/concepts/WeepingStones/rewrite_choices.md:347.w1`; also in `the_game.md`
 
 ### 2026-10-02: Said of the rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones.
 
@@ -227,6 +256,42 @@ as a design page recorded it, 2026-09-24, 1:00 PM PST, `doc:design/Jawa/worldbui
 > I like that anyone fighting including raiders attacking you near the water get animal retribution. That's cool ... Don't fight back and the creatures will fight for you.
 
 as a design page recorded it, 2026-09-24, 1:00 PM PST, `concept:WeepingStones/WORDS:8.0`; also in `creatures.md`
+
+### 2026-09-11: The flora assignment sheet records his Weeping Stones notes.
+
+About: His notes on design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Weeping Stones.
+
+> AB_GreenRockFern: 1 cell
+> Plant_Ambrosia: .9 cells rare
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json:1648.w1`
+
+### 2026-09-10: The fauna assignment sheet records his notes on oases.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Oases.
+
+> AA_PebbleMit: along any shoreline or oasis
+> Gullipud: oases and pets
+> JOE_Landopus: desert water defender type
+> Rycrit: herd animal near oases
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:3616.w1`; also in `creatures.md`
+
+### date not recorded: Ollopom have a small beauty bonus.
+
+About: His art-sheet note on the ollopom.
+
+> Nice. Give them a small beauty bonus then call them done.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:361.w1`; also in `creatures.md`
+
+### date not recorded: Steamfrond gives a unique cuisine spice.
+
+About: His art-sheet note on steamfrond.
+
+> Creates a unique Star Wars cuisine spice.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/WeepingStones/rewrite_choices.md:359.w1`; also in `trade_fuel_and_water.md`
 
 ### date not recorded: the vellak: less camel, a furred snake for neck and head
 

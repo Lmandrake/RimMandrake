@@ -1,160 +1,161 @@
 # His own words: The nine gods and the Narrator
 
-149 messages and card answers of the user, letter for letter, the newest first. `../nine_gods.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+150 messages and card answers of the user, letter for letter, the newest first. `../nine_gods.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 159: 2026-12-26: no ghosts aboard at all
-- line 169: 2026-12-26: when a god first speaks for itself is still to be designed with him
-- line 179: 2026-12-26: odd gifts of the gods are the joke
-- line 189: 2026-12-26: Ishko warns that the bolts are spies: the Hum hears through them
-- line 199: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
-- line 209: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
-- line 219: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
-- line 229: 2026-12-25: a Jawa workshop with a Rakatan artifact and a god's shadow watching
-- line 235: 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
-- line 245: 2026-12-24: make beautiful voice files for Narrator, gods, descriptions and letters
-- line 251: 2026-12-24: the four gods' clocks stop, on the gate road only
-- line 261: 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
-- line 271: 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
-- line 281: 2026-12-24: the gods judge what is added to the ship; the Narrator remembers
-- line 291: 2026-12-24: the ship's old mind is never given back; only its wish shows
-- line 301: 2026-12-24: the ship is not she; use the Narrator and nine gods
-- line 311: 2026-12-24: the sister ship's computer must be fought and overcome
-- line 317: 2026-12-23: the tower's part is oversized, odd, and stirs all the Nine
-- line 325: 2026-12-23: the Narrator's voice is dry, exact and old
-- line 335: 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
-- line 345: 2026-12-23: build the Council of Voices now, as far as possible
-- line 355: 2026-12-23: the Narrator gets a band of his own, spoken aloud later
-- line 365: 2026-12-23: the gods still speak as I and You, unlike the Narrator
-- line 371: 2026-12-23: the Narrator varies what he calls the Jawas
-- line 377: 2026-12-23: rewrite all Narrator lines without the word you
-- line 387: 2026-12-23: the Narrator is male
-- line 393: 2026-12-23: the ship speaks as the Narrator: third person, melancholy, remembering
-- line 403: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
-- line 411: 2026-12-22: Leaning Scrub: no two rites, no pilgrims at the rubbing tree
-- line 423: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
-- line 433: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
-- line 447: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
-- line 459: 2026-12-22: Stillsand: the three rites go
-- line 469: 2026-12-22: Scald: the Margin Bath rite goes
-- line 479: 2026-12-22: Greentide: the two rites go
-- line 489: 2026-12-22: Contagion: the three rites go
-- line 499: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
-- line 513: 2026-12-22: Blue Desert: no two rites, no red bead feed
-- line 525: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
-- line 537: 2026-12-22: Forge: the two rites go
-- line 547: 2026-12-22: Sleeping Ice: no Cold Ledger rite, cold-run machines or warmth-drawn raiders
-- line 561: 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
-- line 573: 2026-12-22: The Rot: no rites, groves, dead crew's log or far mushroom
-- line 587: 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
-- line 603: 2026-12-22: Cracked Lands: no canyon rites, ledge carvings, hidden cistern or named fossils
-- line 619: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
-- line 631: 2026-12-22: Miasma: the rite that recalls old machines goes
-- line 641: 2026-12-22: Rust Cathedral: the two repair rites go
-- line 651: 2026-12-22: Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon
-- line 663: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
-- line 673: 2026-11-26: Wrecked Machines stands alone, independent of god favor; the Salvation Engine requires it
-- line 679: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
-- line 685: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
-- line 693: 2026-11-07: the Dark Vigil and other rites leave marks on walls
-- line 699: 2026-11-07: a god on a wall shows both Form and figure
-- line 705: 2026-11-07: Star Wars graffiti replaces the standard; Jawa graffiti shows the Nine Gods
-- line 713: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
-- line 721: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
-- line 729: 2026-10-23: each god has many light patterns; some are player settings
-- line 737: 2026-10-23: rituals of the Nine built on biome content wait for version two (REPLACED)
-- line 747: 2026-10-22: the Nine Gods belong in Salvation Rites, not in a mod for general use
-- line 753: 2026-10-22: many rites and special items of the biomes are somewhat fluff
-- line 759: 2026-10-22: Ishko's dark landmarks are a concept of the religion, not a mod
-- line 765: 2026-10-22: Ishko's landmark texts tell principles that he is drawn toward or away from
-- line 773: 2026-10-15: the Struck Glass rite uses glass sand from the Stillsand
-- line 779: 2026-10-15: only fire and ritual beliefs offer the calling pyre (REPLACED)
-- line 787: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies (REPLACED)
-- line 795: 2026-10-15: the calling pyre is a ritual with all three beliefs (REPLACED)
-- line 803: 2026-10-14: all five new relics are approved
-- line 811: 2026-10-12: the four darkness rites keep their names
-- line 817: 2026-10-11: five Star Wars relics replace the five broken ones
-- line 825: 2026-10-10: ship, Narrator and the map all tell that the lake opened
-- line 833: 2026-10-03: the rites wait until the biome mod is complete
-- line 841: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
-- line 849: 2026-10-02: All the pitched rites are accepted for now
-- line 857: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
-- line 867: 2026-10-02: Mending Weld, and a rite of repairing a free droid (REPLACED)
-- line 875: 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
-- line 881: 2026-10-02: one is built outside the ship and taken; another elsewhere (REPLACED)
-- line 891: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
-- line 901: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
-- line 911: 2026-10-01: two tar rites: one lowers heat, one harms someone else (REPLACED)
-- line 919: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
-- line 929: 2026-10-01: Struck Glass, broken in a storm, calls a great lightning blast
-- line 935: 2026-10-01: salvage left for another: Rekko is ambivalent, Ohm loses
-- line 943: 2026-10-01: the Narrator is closer to the gods than to the crew
-- line 949: 2026-10-01: the gods act through events and subtle odds, never clear proof
-- line 957: 2026-10-01: no god is written off as evil; broken things are offerings
-- line 965: 2026-10-01: leaving something broken moves favor from one god to another
-- line 973: 2026-10-01: the first rite with a permanent, game changing decision
-- line 981: 2026-10-01: rites are allowed everywhere
-- line 987: 2026-10-01: biomes teach rites, not only technology
-- line 993: 2026-10-01: the first choice for now, all rites looked at again later
-- line 1001: 2026-10-01: the rites are called Salvation Rites
-- line 1009: 2026-10-01: in the biomes you discover new rites, not just tech
-- line 1015: 2026-10-01: these rites belong to the Jawa religion and are unified
-- line 1023: 2026-10-01: no eclipses here; a dark rite is found in the deep (REPLACED)
-- line 1031: 2026-10-01: rites that can only be done in absolute darkness
-- line 1039: 2026-09-25: letters about droids come from the Narrator in third person
-- line 1045: 2026-09-25: the player chooses whom a statue honours
-- line 1051: 2026-09-25: two statue mods for now: Utinni statues and flame statues
-- line 1057: 2026-09-25: statues with places for flames, and statues of the Utinni gods
-- line 1063: 2026-09-24: it could be a holy act to the evil sun god (REPLACED)
-- line 1073: 2026-09-24: the Narrator may announce each biome with hints at landing
-- line 1079: 2026-09-17: the gods clearly show anger when lights fall below the minimum
-- line 1085: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
-- line 1091: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
-- line 1097: 2026-09-16: the gods act on raids directly, not through the lights
-- line 1105: 2026-09-16: the lights speak by colour, motion, brightness and speed
-- line 1113: 2026-09-16: aboard the Utinni the gods change the lights, not players
-- line 1121: 2026-09-15: reaching for the top grade pleases Ozzik and angers others
-- line 1129: 2026-09-15: ancient relics installed on the ship raise its mood
-- line 1135: 2026-09-11: the gods watch events that others dominate, but do not speak
-- line 1143: 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa (REPLACED)
-- line 1151: 2026-09-04: ancient lore returning mends the gods' broken Knowing
-- line 1159: 2026-09-03: throne speech and anima tree rituals do not belong
-- line 1165: 2026-09-02: a flooded lair is pumped out, and poisoned wells are a high crime
-- line 1173: 2026-09-02: a general cap on calls to the language model, not a tight one
-- line 1181: 2026-09-02: one to three gods speak in one blended answer
-- line 1189: 2026-09-02: the tenfold reign needs much more talk
-- line 1197: 2026-09-02: a curse may lead to a reward and is never without fun
-- line 1205: 2026-09-02: too much trade becomes a curse of unwanted attention
-- line 1213: 2026-09-02: a god punishes by taking away what it loves, not by its opposite
-- line 1221: 2026-09-02: the game tells the player when normal reality ends and returns
-- line 1229: 2026-09-02: several gods may be exuberant, but one altered reality at a time
-- line 1237: 2026-09-02: he asks for a better account of the strain meter
-- line 1245: 2026-09-02: a warning not heeded gets an answer, and too much joy also tips over
-- line 1253: 2026-09-02: the feast of nine calms gods and ship and earns knowledge
-- line 1261: 2026-09-02: throwing evidence to the sarlacc is a rite of offering
-- line 1269: 2026-08-31: try the oracle first
-- line 1277: 2026-08-31: a language model makes the gods really come alive
-- line 1283: 2026-08-30: two or three new dark landmarks for Ishko
-- line 1291: 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
-- line 1299: 2026-08-30: the gods are managed against each other, as in a trade
-- line 1305: 2026-08-30: a structure left behind is a stronger offering than gold
-- line 1311: 2026-08-30: the Narrator calls the Jawa the short ones
-- line 1319: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
-- line 1329: 2026-08-29: a room where holograms of the gods give messages
-- line 1337: 2026-08-29: the ship is a temple of nine voices that seek no unity
-- line 1345: 2026-08-19: keeping slaves permanently angers the gods
-- line 1353: 2026-08-19: the clan's belief accepts slavery and honours alien slavery
-- line 1361: 2026-08-08: he loves all eight ideas for rites and visible conditions
-- line 1369: 2026-08-08: the ship-voice speaks of the health conditions of the colony
-- line 1377: 2026-08-08: religious observances have more interesting outcomes
-- line 1385: 2026-08-08: lovemaking pleases Oomo, as waters passing between each other
-- line 1393: date not recorded: Oomo dislikes the Cauldron but will go
-- line 1401: date not recorded: he likes the religious implication of a ritual here (REPLACED)
-- line 1411: date not recorded: biomes teach rites as well as technology
-- line 1417: date not recorded: when a god withdraws, the world notices the absence
+- line 160: 2026-12-26: no ghosts aboard at all
+- line 170: 2026-12-26: when a god first speaks for itself is still to be designed with him
+- line 180: 2026-12-26: odd gifts of the gods are the joke
+- line 190: 2026-12-26: Ishko warns that the bolts are spies: the Hum hears through them
+- line 200: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
+- line 210: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
+- line 220: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
+- line 230: 2026-12-25: a Jawa workshop with a Rakatan artifact and a god's shadow watching
+- line 236: 2026-12-24: voices A, B and C, the Narrator's moods, the gods' rare words
+- line 246: 2026-12-24: make beautiful voice files for Narrator, gods, descriptions and letters
+- line 252: 2026-12-24: the four gods' clocks stop, on the gate road only
+- line 262: 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
+- line 272: 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
+- line 282: 2026-12-24: the gods judge what is added to the ship; the Narrator remembers
+- line 292: 2026-12-24: the ship's old mind is never given back; only its wish shows
+- line 302: 2026-12-24: the ship is not she; use the Narrator and nine gods
+- line 312: 2026-12-24: the sister ship's computer must be fought and overcome
+- line 318: 2026-12-23: the tower's part is oversized, odd, and stirs all the Nine
+- line 326: 2026-12-23: the Narrator's voice is dry, exact and old
+- line 336: 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
+- line 346: 2026-12-23: build the Council of Voices now, as far as possible
+- line 356: 2026-12-23: the Narrator gets a band of his own, spoken aloud later
+- line 366: 2026-12-23: the gods still speak as I and You, unlike the Narrator
+- line 372: 2026-12-23: the Narrator varies what he calls the Jawas
+- line 378: 2026-12-23: rewrite all Narrator lines without the word you
+- line 388: 2026-12-23: the Narrator is male
+- line 394: 2026-12-23: the ship speaks as the Narrator: third person, melancholy, remembering
+- line 404: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
+- line 412: 2026-12-22: Leaning Scrub: no two rites, no pilgrims at the rubbing tree
+- line 424: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
+- line 434: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+- line 448: 2026-12-22: Cauldron: no rites or Oomo's shrine, no Engine Below
+- line 460: 2026-12-22: Stillsand: the three rites go
+- line 470: 2026-12-22: Scald: the Margin Bath rite goes
+- line 480: 2026-12-22: Greentide: the two rites go
+- line 490: 2026-12-22: Contagion: the three rites go
+- line 500: 2026-12-22: Warscar: no three rites, pilgrim camps or special woken-droid habits
+- line 514: 2026-12-22: Blue Desert: no two rites, no red bead feed
+- line 526: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+- line 538: 2026-12-22: Forge: the two rites go
+- line 548: 2026-12-22: Sleeping Ice: no Cold Ledger rite, cold-run machines or warmth-drawn raiders
+- line 562: 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
+- line 574: 2026-12-22: The Rot: no rites, groves, dead crew's log or far mushroom
+- line 588: 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
+- line 604: 2026-12-22: Cracked Lands: no canyon rites, ledge carvings, hidden cistern or named fossils
+- line 620: 2026-12-22: Abyss: no darkness rites, no egg storms; the junk sorter beast exists
+- line 632: 2026-12-22: Miasma: the rite that recalls old machines goes
+- line 642: 2026-12-22: Rust Cathedral: the two repair rites go
+- line 652: 2026-12-22: Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon
+- line 664: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+- line 674: 2026-11-26: Wrecked Machines stands alone, independent of god favor; the Salvation Engine requires it
+- line 680: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
+- line 686: 2026-11-10: presence in the wiring first; unmistakable leadership; each god responds deliberately
+- line 694: 2026-11-07: the Dark Vigil and other rites leave marks on walls
+- line 700: 2026-11-07: a god on a wall shows both Form and figure
+- line 706: 2026-11-07: Star Wars graffiti replaces the standard; Jawa graffiti shows the Nine Gods
+- line 714: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
+- line 722: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
+- line 730: 2026-10-23: each god has many light patterns; some are player settings
+- line 738: 2026-10-23: rituals of the Nine built on biome content wait for version two (REPLACED)
+- line 748: 2026-10-22: the Nine Gods belong in Salvation Rites, not in a mod for general use
+- line 754: 2026-10-22: many rites and special items of the biomes are somewhat fluff
+- line 760: 2026-10-22: Ishko's dark landmarks are a concept of the religion, not a mod
+- line 766: 2026-10-22: Ishko's landmark texts tell principles that he is drawn toward or away from
+- line 774: 2026-10-15: the Struck Glass rite uses glass sand from the Stillsand
+- line 780: 2026-10-15: only fire and ritual beliefs offer the calling pyre (REPLACED)
+- line 788: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies (REPLACED)
+- line 796: 2026-10-15: the calling pyre is a ritual with all three beliefs (REPLACED)
+- line 804: 2026-10-14: all five new relics are approved
+- line 812: 2026-10-12: the four darkness rites keep their names
+- line 818: 2026-10-11: five Star Wars relics replace the five broken ones
+- line 826: 2026-10-10: ship, Narrator and the map all tell that the lake opened
+- line 834: 2026-10-03: the rites wait until the biome mod is complete
+- line 842: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
+- line 850: 2026-10-02: All the pitched rites are accepted for now
+- line 858: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
+- line 868: 2026-10-02: Mending Weld, and a rite of repairing a free droid (REPLACED)
+- line 876: 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
+- line 882: 2026-10-02: one is built outside the ship and taken; another elsewhere (REPLACED)
+- line 892: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
+- line 902: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
+- line 912: 2026-10-01: two tar rites: one lowers heat, one harms someone else (REPLACED)
+- line 920: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
+- line 930: 2026-10-01: Struck Glass, broken in a storm, calls a great lightning blast
+- line 936: 2026-10-01: salvage left for another: Rekko is ambivalent, Ohm loses
+- line 944: 2026-10-01: the Narrator is closer to the gods than to the crew
+- line 950: 2026-10-01: the gods act through events and subtle odds, never clear proof
+- line 958: 2026-10-01: no god is written off as evil; broken things are offerings
+- line 966: 2026-10-01: leaving something broken moves favor from one god to another
+- line 974: 2026-10-01: the first rite with a permanent, game changing decision
+- line 982: 2026-10-01: rites are allowed everywhere
+- line 988: 2026-10-01: biomes teach rites, not only technology
+- line 994: 2026-10-01: the first choice for now, all rites looked at again later
+- line 1002: 2026-10-01: the rites are called Salvation Rites
+- line 1010: 2026-10-01: in the biomes you discover new rites, not just tech
+- line 1016: 2026-10-01: these rites belong to the Jawa religion and are unified
+- line 1024: 2026-10-01: no eclipses here; a dark rite is found in the deep (REPLACED)
+- line 1032: 2026-10-01: rites that can only be done in absolute darkness
+- line 1040: 2026-09-25: letters about droids come from the Narrator in third person
+- line 1046: 2026-09-25: the player chooses whom a statue honours
+- line 1052: 2026-09-25: two statue mods for now: Utinni statues and flame statues
+- line 1058: 2026-09-25: statues with places for flames, and statues of the Utinni gods
+- line 1064: 2026-09-24: it could be a holy act to the evil sun god (REPLACED)
+- line 1074: 2026-09-24: the Narrator may announce each biome with hints at landing
+- line 1080: 2026-09-17: the gods clearly show anger when lights fall below the minimum
+- line 1086: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
+- line 1092: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
+- line 1098: 2026-09-16: the gods act on raids directly, not through the lights
+- line 1106: 2026-09-16: the lights speak by colour, motion, brightness and speed
+- line 1114: 2026-09-16: aboard the Utinni the gods change the lights, not players
+- line 1122: 2026-09-15: reaching for the top grade pleases Ozzik and angers others
+- line 1130: 2026-09-15: ancient relics installed on the ship raise its mood
+- line 1136: 2026-09-11: the gods watch events that others dominate, but do not speak
+- line 1144: 2026-09-11: the Narrator is a mournful, bemused butler ghost, not a Jawa (REPLACED)
+- line 1152: 2026-09-04: ancient lore returning mends the gods' broken Knowing
+- line 1160: 2026-09-03: throne speech and anima tree rituals do not belong
+- line 1166: 2026-09-02: a flooded lair is pumped out, and poisoned wells are a high crime
+- line 1174: 2026-09-02: a general cap on calls to the language model, not a tight one
+- line 1182: 2026-09-02: one to three gods speak in one blended answer
+- line 1190: 2026-09-02: the tenfold reign needs much more talk
+- line 1198: 2026-09-02: a curse may lead to a reward and is never without fun
+- line 1206: 2026-09-02: too much trade becomes a curse of unwanted attention
+- line 1214: 2026-09-02: a god punishes by taking away what it loves, not by its opposite
+- line 1222: 2026-09-02: the game tells the player when normal reality ends and returns
+- line 1230: 2026-09-02: several gods may be exuberant, but one altered reality at a time
+- line 1238: 2026-09-02: he asks for a better account of the strain meter
+- line 1246: 2026-09-02: a warning not heeded gets an answer, and too much joy also tips over
+- line 1254: 2026-09-02: the feast of nine calms gods and ship and earns knowledge
+- line 1262: 2026-09-02: throwing evidence to the sarlacc is a rite of offering
+- line 1270: 2026-08-31: try the oracle first
+- line 1278: 2026-08-31: a language model makes the gods really come alive
+- line 1284: 2026-08-30: two or three new dark landmarks for Ishko
+- line 1292: 2026-08-31: The gods can drive the world into extreme states.
+- line 1298: 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
+- line 1306: 2026-08-30: the gods are managed against each other, as in a trade
+- line 1312: 2026-08-30: a structure left behind is a stronger offering than gold
+- line 1318: 2026-08-30: the Narrator calls the Jawa the short ones
+- line 1326: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
+- line 1336: 2026-08-29: a room where holograms of the gods give messages
+- line 1344: 2026-08-29: the ship is a temple of nine voices that seek no unity
+- line 1352: 2026-08-19: keeping slaves permanently angers the gods
+- line 1360: 2026-08-19: the clan's belief accepts slavery and honours alien slavery
+- line 1368: 2026-08-08: he loves all eight ideas for rites and visible conditions
+- line 1376: 2026-08-08: the ship-voice speaks of the health conditions of the colony
+- line 1384: 2026-08-08: religious observances have more interesting outcomes
+- line 1392: 2026-08-08: lovemaking pleases Oomo, as waters passing between each other
+- line 1400: date not recorded: Oomo dislikes the Cauldron but will go
+- line 1408: date not recorded: he likes the religious implication of a ritual here (REPLACED)
+- line 1418: date not recorded: biomes teach rites as well as technology
+- line 1424: date not recorded: when a god withdraws, the world notices the absence
 
 ### 2026-12-26: no ghosts aboard at all
 
@@ -1287,6 +1288,12 @@ About: The ideas were a lightless sink, a shadowed overhang and a cold lava tube
 > Author 2-3 new
 
 as the ledger recorded it, on the ticket ISHKO_DARK_LANDMARKS_1, 2026-08-30, 11:52 PM PST, `ledger:events:2026-08-31T06:52:44Z@3342:ownerSaid`; also in `the_world.md`
+
+### 2026-08-31: The gods can drive the world into extreme states.
+
+> Think about many events that could happen if a god becomes too angry or too pleased: the world seems to switch into a 'different mode' that make the players fascinated, excited, but eventually yearn to get back to normalcy.
+
+as a design page recorded it, 2026-08-31, 12:00 AM PST, `doc:design/Jawa/proposals/god_modes_deep_design.md:5.w1`
 
 ### 2026-08-30: Jawa sense traps by gene, and Ishko's favour adds to it
 

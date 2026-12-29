@@ -1,252 +1,262 @@
 # His own words: The ship: The Utinni, born Kolyska
 
-241 messages and card answers of the user, letter for letter, the newest first. `../the_ship.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+251 messages and card answers of the user, letter for letter, the newest first. `../the_ship.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 251: 2026-12-28: the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire
-- line 259: 2026-12-28: the winch in a town is loud but not surely heard; this corrects his pick of a minute before
-- line 265: 2026-12-28: the winch in someone's town is theft (REPLACED)
-- line 277: 2026-12-28: the ship's winch is rescued from the tar pits
-- line 287: 2026-12-27: a sarlacc rises when the ship lands, and an arm strikes the hull
-- line 297: 2026-12-27: the engine's pulse spares what is inside the ship; droids and a camp outside go dark
-- line 307: 2026-12-27: the founders brought a mind core to see what still works
-- line 317: 2026-12-27: a turbolaser is built round a salvaged heart, found and repaired, or stolen whole
-- line 327: 2026-12-27: a refused Archon still speaks one message in the battle for the ship
-- line 337: 2026-12-27: Archon may use the ship's old guns for one fight, when it asks
-- line 347: 2026-12-26: over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out
-- line 357: 2026-12-26: the engine's pulse stops droids and small machines whole; power lines and big machines burn out
-- line 367: 2026-12-26: the carbon freezing chamber was a Hutt's
-- line 377: 2026-12-26: the ship can sink into the sand to its rim and hide, in sand only
-- line 387: 2026-12-26: every great part counts toward the three, ancient and modern
-- line 397: 2026-12-26: Power Cubes never run empty
-- line 407: 2026-12-26: the clan did not mean to fly the ship away: it woke by itself
-- line 417: 2026-12-26: no ghosts aboard at all
-- line 427: 2026-12-26: the Shaping, the Silver Cast and the Heavy Hour run on the Power Cubes that supply the emitters
-- line 437: 2026-12-26: no settlement turrets on the ship until weapon tech is shared out over the factions
-- line 447: 2026-12-26: the Great Shade of the Tusken is kept; they come to trade with one so mighty
-- line 457: 2026-12-26: great parts kept: the Shaping, the Silver Cast, the Heavy Hour
-- line 471: 2026-12-26: how a great part comes aboard: the ship lands round it, or hauler droids carry it in pieces
-- line 481: 2026-12-26: three great parts fit; more make the ship bigger
-- line 491: 2026-12-26: the Slow Room: a closed room where no time moves for anything
-- line 503: 2026-12-26: ancient great parts must sit on the ship; at least one Great Thing from each faction
-- line 513: 2026-12-26: great parts kept: tractor beam, planetary ion cannon, carbon freezing chamber; no droid foundry
-- line 523: 2026-12-26: walker legs, party deck, magnet crane, second sandcrawler: none taken as great parts
-- line 533: 2026-12-26: the bomb destroys the War Lab completely, as Archon wishes; the ship's own scans show the star drive
-- line 543: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
-- line 553: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
-- line 563: 2026-12-26: two kinds of great parts: modern ones taken, ancient ones earned and restored
-- line 573: 2026-12-26: emitters are wrecked machines to restore; what heals, how far, and never modern things
-- line 583: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
-- line 593: 2026-12-26: the tale of urns and ship restoration belongs in the true store
-- line 599: 2026-12-26: the ship heals only Rakatan technology, not modern things
-- line 609: 2026-12-26: the ship's works return in order; its great parts are free
-- line 619: 2026-12-26: the ship remembers healing through the urns, then builds emitters (REPLACED)
-- line 631: 2026-12-25: the smart metal already has a name, like orechault: ancient bronze-gold metal
-- line 639: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
-- line 651: 2026-12-25: take another person's landing mod, or only its idea into our rules?
-- line 659: 2026-12-25: the landing Utinni crushes most things; only huge trunks threaten it
-- line 665: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
-- line 675: 2026-12-25: raiders loot first, then search for the Jawas who hide
-- line 685: 2026-12-25: Jawas hide under tables and in closets in towns, or when boarded
-- line 691: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
-- line 699: 2026-12-24: war children are crushed, callous, pragmatic; the makers would enslave thieves
-- line 705: 2026-12-24: rejected: a builder place dies when its heart is taken
-- line 715: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
-- line 725: 2026-12-24: every use of the ship's engine field alerts the Empire
-- line 735: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
-- line 745: 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
-- line 755: 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
-- line 765: 2026-12-24: shut off the base game's ancient things and make our own places
-- line 775: 2026-12-24: the gods judge what is added to the ship; the Narrator remembers
-- line 785: 2026-12-24: the ship's old mind is never given back; only its wish shows
-- line 795: 2026-12-24: the healed ship's doors stay shut against the woken old builders
-- line 805: 2026-12-24: the ship is not she; use the Narrator and nine gods
-- line 815: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
-- line 825: 2026-12-24: no limit on how many Jawas live aboard the ship
-- line 835: 2026-12-24: where the ship stands depends on the town and your plans
-- line 845: 2026-12-24: Stop the ship as a she; start again from the lore
-- line 853: 2026-12-24: paint with color; do not change material to get color
-- line 859: 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology (REPLACED)
-- line 869: 2026-12-24: prying up the Cathedral's deck plating would anger the hum
-- line 875: 2026-12-24: the sister ship's computer must be fought and overcome
-- line 881: 2026-12-24: the whole sister ship can be won, doubling yours
-- line 891: 2026-12-24: the magnetic engine: pulse, reach, twist, and pulling up buried metal (REPLACED)
-- line 903: 2026-12-24: a buried sister ship would have to be exhumed and joined
-- line 913: 2026-12-24: the tower's prize is a hideously powerful magnetic field
-- line 923: 2026-12-23: the tower's part is oversized, odd, and stirs all the Nine
-- line 931: 2026-12-23: the tower's part could be installed on the Utinni
-- line 939: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
-- line 949: 2026-12-23: Rust Cathedral needs more content than one landing can show
-- line 957: 2026-12-23: Rust Cathedral walk: more buildings and plazas, far more ancient rust
-- line 963: 2026-12-23: ground and sky answer digging; the ship can always take off
-- line 973: 2026-12-23: the sounder shows bands and a test bore; later names ore
-- line 983: 2026-12-23: a mine shaft is a real hole with the crew inside
-- line 993: 2026-12-23: Shipworks: real holes open beside the landed ship, by cable
-- line 1003: 2026-12-23: build the Council of Voices now, as far as possible
-- line 1013: 2026-12-23: the Narrator is male
-- line 1019: 2026-12-23: the ship speaks as the Narrator: third person, melancholy, remembering
-- line 1029: 2026-12-23: launch penalties are milder because the ship repairs itself a little (REPLACED)
-- line 1041: 2026-12-23: the Utinni starts fully open, no roof, every room earned
-- line 1051: 2026-12-23: Sleeping Ice: only the Empire sees the ship's heat
-- line 1061: 2026-12-23: Sleeping Ice: hunters slowly claw the ship's deck
-- line 1071: 2026-12-23: give the Empire the ship: they keep it, you live on
-- line 1081: 2026-12-22: at lift-off a Watcher takes a tray, stays, or hides aboard
-- line 1091: 2026-12-22: Warscar: guns turn only at landing; they know the Utinni as theirs
-- line 1101: 2026-12-22: the Utinni needs powerful coolers, common even in Jawa scrapper tech
-- line 1107: 2026-12-22: the first flight reaches 40 tiles, seven biomes
-- line 1117: 2026-12-22: Lantern Deeps: no stone farming, aurora, budding hunters; ship stays out
-- line 1129: 2026-12-20: the smelter is already aboard the ship
-- line 1139: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
-- line 1149: 2026-12-20: the founders launch the stolen ship at once; an alarm forces them (REPLACED)
-- line 1161: 2026-12-01: cords pass the gravship tests; links broken by landing need repair
-- line 1167: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
-- line 1175: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
-- line 1181: 2026-11-26: no hull sockets: machines are ordinary buildings installed on the gravship
-- line 1187: 2026-11-26: refurbishing needs scarce Ancient Components; later the ship repairs its machines itself
-- line 1193: 2026-11-24: a wire from the ship to the ground snaps at take-off
-- line 1199: 2026-11-23: one gravship should carry every test, and break a ground wire
-- line 1207: 2026-11-22: the Rot's darkness counts as a third step of hiding the ship
-- line 1217: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
-- line 1227: 2026-11-19: turned-down ideas of a biome acting on the landed ship stay down
-- line 1237: 2026-11-19: each cover slows the Empire's search one step, and covers add up
-- line 1247: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
-- line 1253: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
-- line 1261: 2026-11-18: every biome must be uniquely worth visiting for something
-- line 1269: 2026-11-18: biomes wear on the ship's hull already in 0.1.0
-- line 1277: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome (REPLACED)
-- line 1289: 2026-11-18: the assumed stay lengths are the outer edge for each biome
-- line 1297: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
-- line 1303: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
-- line 1309: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
-- line 1317: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
-- line 1325: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
-- line 1333: 2026-10-23: each god has many light patterns; some are player settings
-- line 1341: 2026-10-22: Webwork: a landing ship gets a response, walking in is quiet
-- line 1347: 2026-10-22: the Rot's warm mat works anywhere when fed, and heats the ship as a reward
-- line 1353: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
-- line 1359: 2026-10-12: an ancient Rakatan Hyperdrive draws players inside; Utinni can leave
-- line 1367: 2026-10-10: other ships exist but the Utinni forbids them, so they are salvaged
-- line 1373: 2026-10-10: what the asteroids are for now, and what waits for version 2
-- line 1381: 2026-10-10: the second launch is meant, weighty, and on the run
-- line 1387: 2026-10-10: the first lift-off is a shock, a disaster with awe
-- line 1395: 2026-10-10: ship, Narrator and the map all tell that the lake opened
-- line 1403: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 1411: 2026-10-09: acid air wears ships, people and raiders; right materials protect
-- line 1419: 2026-10-09: the ship smelter re-melts salvage and perhaps makes durasteel
-- line 1425: 2026-10-09: the factory ship may forge some canon metals
-- line 1431: 2026-10-07: ship vermin have own beasts, replaced by Star Wars ones
-- line 1437: 2026-10-04: furnace, blinding defence, heliograph and greenhouse are all liked
-- line 1445: 2026-10-03: a whole scavenging setup at the ship
-- line 1453: 2026-10-03: salvage comes home as big pieces that are worked down
-- line 1459: 2026-10-02: achievements: riddles that flip to hints, shaped like the Utinni
-- line 1467: 2026-10-02: hung wires and quick flexible pipe to steal liquids (REPLACED)
-- line 1475: 2026-10-02: the thing inside the giant upgrades your ship's range
-- line 1483: 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
-- line 1489: 2026-10-01: the gravship should land in a settlement without counting as attack
-- line 1495: 2026-10-01: no god is written off as evil; broken things are offerings
-- line 1503: 2026-10-01: the ship's winch can lift slaves from the pit
-- line 1511: 2026-10-01: the ship flies to a planet layer called sea floor
-- line 1517: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
-- line 1531: 2026-10-01: a great bone on the ship lets the beast egg bond
-- line 1539: 2026-10-01: the crashed ship below repairs yours while dragons sleep
-- line 1547: 2026-09-30: the belly sounder does something in every biome
-- line 1553: 2026-09-28: herds that gather at a launching ship are not needed
-- line 1561: 2026-09-28: no downwind lee around the ship
-- line 1567: 2026-09-27: the hot ship boils the propane and needs massive heating
-- line 1573: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
-- line 1579: 2026-09-26: no single person dives or returns; it is ship or nothing
-- line 1587: 2026-09-26: under the sea: only the ship goes down, never a pawn
-- line 1595: 2026-09-24: an ice burst never comes through built floor or hull
-- line 1603: 2026-09-24: each biome uniquely adds something to the ship
-- line 1609: 2026-09-18: the ship sounds like huge ancient bronze that breathes and booms
-- line 1617: 2026-09-17: the gods clearly show anger when lights fall below the minimum
-- line 1623: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
-- line 1629: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
-- line 1635: 2026-09-16: a button lets the mod take over a light
-- line 1643: 2026-09-16: landing is a moment of reset and contemplation
-- line 1651: 2026-09-16: the mod of the lights also carries background sounds
-- line 1659: 2026-09-16: the lights may go black with a small writhing
-- line 1667: 2026-09-16: the gods act on raids directly, not through the lights
-- line 1675: 2026-09-16: the lights speak by colour, motion, brightness and speed
-- line 1683: 2026-09-16: other mods can hook the lights; players have settings
-- line 1691: 2026-09-16: aboard the Utinni the gods change the lights, not players
-- line 1699: 2026-09-16: patterns swirl over the lights that the player placed
-- line 1707: 2026-09-16: the ship's lights are dramatic and impossible to miss
-- line 1715: 2026-09-15: ancient relics installed on the ship raise its mood
-- line 1721: 2026-09-15: the ship's auto-repair refurbishes ever-larger machines aboard
-- line 1727: 2026-09-15: the ship's repair later raises the floor, after long manual upgrading
-- line 1735: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
-- line 1741: 2026-09-12: the map is uncovered so a landing spot can be picked
-- line 1749: 2026-09-12: he had to land blind under fog and crashed
-- line 1755: 2026-09-12: the flying Utinni gets its own picture on the world map
-- line 1761: 2026-09-05: the ship crushes small things where it lands, lifts off always
-- line 1767: 2026-09-05: the screens look like the old, worn helm of the Utinni
-- line 1775: 2026-09-04: our own shields at the scale of buildings, now
-- line 1783: 2026-09-04: our own shield for whole buildings now
-- line 1791: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
-- line 1799: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
-- line 1805: 2026-09-02: the heat shield mirrors heat outward, yet the temperature slowly climbs
-- line 1813: 2026-09-02: the heavy shield resists impactors, blaster fire and large animals
-- line 1821: 2026-09-02: tides of pressure are wanted if travel can cost more one way
-- line 1829: 2026-09-02: storms at the edge of day and night shake the ship; no free water
-- line 1837: 2026-09-02: holograms on the ship fool boarders
-- line 1845: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
-- line 1851: 2026-09-02: the ship may land anywhere, and lava damages it most
-- line 1859: 2026-09-02: a failing shield warns the crew, and slow things pass through
-- line 1867: 2026-09-02: a heavy shield looks solid, stops shots and may explode
-- line 1875: 2026-09-02: one kind of shield with modules
-- line 1883: 2026-09-02: shields are tuned, and a heat shield keeps the heat in as well
-- line 1891: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
-- line 1899: 2026-09-02: a dive into a propane lake with strange creatures
-- line 1907: 2026-09-02: what the light shield of the ship keeps out
-- line 1913: 2026-09-02: spores are not magical, just particles
-- line 1919: 2026-09-02: landing the ship on lava is the worst case
-- line 1925: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
-- line 1933: 2026-09-02: the feast of nine calms gods and ship and earns knowledge
-- line 1941: 2026-09-02: slow things pass through all shields, so none holds out water
-- line 1947: 2026-09-02: a hostile place works on the ship; it advises, never dies at once
-- line 1953: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
-- line 1959: 2026-08-31: ship shields against the elements open some maps late
-- line 1965: 2026-08-30: the ship talks to the Cathedral again and finds itself distrusted
-- line 1973: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
-- line 1983: 2026-08-29: ship systems come online, and weapons are grouped by kind
-- line 1989: 2026-08-29: a disconnected anticraft caster on the starting ship
-- line 1995: 2026-08-29: the Rakata were victims and tyrants, and the player learns it in that order
-- line 2001: 2026-08-29: a room where holograms of the gods give messages
-- line 2009: 2026-08-29: the ship is a temple of nine voices that seek no unity
-- line 2017: 2026-08-28: the Empire finds the ship slower in poorly surveyed areas
-- line 2025: 2026-08-28: the pursuit comes about every five to eight days
-- line 2033: 2026-08-22: the opening: Jawa wake the ship in a Hutt junkyard
-- line 2039: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map (REPLACED)
-- line 2047: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
-- line 2053: 2026-08-13: the ship hides under water or in the permanently dark terrain
-- line 2061: 2026-08-11: the ship gives Jawas production; droids are repaired, never built (REPLACED)
-- line 2073: 2026-08-11: Jawas start with makeshift weapons and earn better ones
-- line 2081: 2026-08-10: the Helixian geyser is a find, not an infinite source
-- line 2089: 2026-08-08: the derelict parts of the ship are settled as we go
-- line 2097: 2026-08-08: the ship-voice speaks of the health conditions of the colony
-- line 2105: 2026-08-08: trader ships land, on a repurposed Jawa landing pad
-- line 2113: 2026-08-06: shuttle bay at the ends of the arms, ring centre empty
-- line 2121: 2026-08-06: a ring ship with embedded circles and one long Falcon-like arm
-- line 2129: 2026-08-06: merge the central spine ship with a squared Derelict Halo
-- line 2137: 2026-08-06: ship and factory technology comes through quests and trade, not research
-- line 2143: date not recorded: a shield that takes in heat and holds severe cold off
-- line 2151: date not recorded: when the Cathedral falls something wondrous is gone and the ship mourns
-- line 2159: date not recorded: The fog clears properly on landing, even with buildings
-- line 2167: date not recorded: Fixed hoists come with sites; players do not build them
-- line 2173: date not recorded: Some ship vermin live inside, some outside in vacuum
-- line 2181: date not recorded: the bolts stay on the ship almost like outer hull pets
-- line 2189: date not recorded: slow pressing things pass all shields, so none holds out water
-- line 2195: date not recorded: ship vermin are a nuisance unless there are many
-- line 2203: date not recorded: the ship looks old, rusty brown and terrible
-- line 2211: date not recorded: nomad beliefs could mistake each landing for a new base
-- line 2219: date not recorded: the ship knows where things are, the Jawa rarely do
-- line 2227: date not recorded: woken Rakata are brutal and claim the ship as theirs
-- line 2233: date not recorded: finding a gizka aboard is an event, cute then a problem
-- line 2241: date not recorded: the ship is restored, never scaled beyond the ship
+- line 261: 2026-12-28: the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire
+- line 269: 2026-12-28: the winch in a town is loud but not surely heard; this corrects his pick of a minute before
+- line 275: 2026-12-28: the winch in someone's town is theft (REPLACED)
+- line 287: 2026-12-28: the ship's winch is rescued from the tar pits
+- line 297: 2026-12-27: a sarlacc rises when the ship lands, and an arm strikes the hull
+- line 307: 2026-12-27: the engine's pulse spares what is inside the ship; droids and a camp outside go dark
+- line 317: 2026-12-27: the founders brought a mind core to see what still works
+- line 327: 2026-12-27: a turbolaser is built round a salvaged heart, found and repaired, or stolen whole
+- line 337: 2026-12-27: a refused Archon still speaks one message in the battle for the ship
+- line 347: 2026-12-27: Archon may use the ship's old guns for one fight, when it asks
+- line 357: 2026-12-26: over a long game only the Empire learns the engine, once: one shielded room in each later base; the engine never wears out
+- line 367: 2026-12-26: the engine's pulse stops droids and small machines whole; power lines and big machines burn out
+- line 377: 2026-12-26: the carbon freezing chamber was a Hutt's
+- line 387: 2026-12-26: the ship can sink into the sand to its rim and hide, in sand only
+- line 397: 2026-12-26: every great part counts toward the three, ancient and modern
+- line 407: 2026-12-26: Power Cubes never run empty
+- line 417: 2026-12-26: the clan did not mean to fly the ship away: it woke by itself
+- line 427: 2026-12-26: no ghosts aboard at all
+- line 437: 2026-12-26: the Shaping, the Silver Cast and the Heavy Hour run on the Power Cubes that supply the emitters
+- line 447: 2026-12-26: no settlement turrets on the ship until weapon tech is shared out over the factions
+- line 457: 2026-12-26: the Great Shade of the Tusken is kept; they come to trade with one so mighty
+- line 467: 2026-12-26: great parts kept: the Shaping, the Silver Cast, the Heavy Hour
+- line 481: 2026-12-26: how a great part comes aboard: the ship lands round it, or hauler droids carry it in pieces
+- line 491: 2026-12-26: three great parts fit; more make the ship bigger
+- line 501: 2026-12-26: the Slow Room: a closed room where no time moves for anything
+- line 513: 2026-12-26: ancient great parts must sit on the ship; at least one Great Thing from each faction
+- line 523: 2026-12-26: great parts kept: tractor beam, planetary ion cannon, carbon freezing chamber; no droid foundry
+- line 533: 2026-12-26: walker legs, party deck, magnet crane, second sandcrawler: none taken as great parts
+- line 543: 2026-12-26: the bomb destroys the War Lab completely, as Archon wishes; the ship's own scans show the star drive
+- line 553: 2026-12-26: Archon speaks once to the ship before the crew met it, and the Narrator tells it amused
+- line 563: 2026-12-26: what the Narrator says when an old piece of the ship comes aboard
+- line 573: 2026-12-26: two kinds of great parts: modern ones taken, ancient ones earned and restored
+- line 583: 2026-12-26: emitters are wrecked machines to restore; what heals, how far, and never modern things
+- line 593: 2026-12-26: a crew may try to carry out a frozen sample; the ship refuses it
+- line 603: 2026-12-26: the tale of urns and ship restoration belongs in the true store
+- line 609: 2026-12-26: the ship heals only Rakatan technology, not modern things
+- line 619: 2026-12-26: the ship's works return in order; its great parts are free
+- line 629: 2026-12-26: the ship remembers healing through the urns, then builds emitters (REPLACED)
+- line 641: 2026-12-25: the smart metal already has a name, like orechault: ancient bronze-gold metal
+- line 649: 2026-12-25: smart metal heals only with field emitters; one wreck may hold salvage
+- line 661: 2026-12-25: take another person's landing mod, or only its idea into our rules?
+- line 669: 2026-12-25: the landing Utinni crushes most things; only huge trunks threaten it
+- line 675: 2026-12-25: warren home first; the Utinni is no Jawa ship on day one
+- line 685: 2026-12-25: raiders loot first, then search for the Jawas who hide
+- line 695: 2026-12-25: Jawas hide under tables and in closets in towns, or when boarded
+- line 701: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
+- line 709: 2026-12-24: war children are crushed, callous, pragmatic; the makers would enslave thieves
+- line 715: 2026-12-24: rejected: a builder place dies when its heart is taken
+- line 725: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+- line 735: 2026-12-24: every use of the ship's engine field alerts the Empire
+- line 745: 2026-12-24: tall people crawl in low Jawa doors; a new Small Things mod
+- line 755: 2026-12-24: the raised mast calls open an ancient Rakatan gate, one way out
+- line 765: 2026-12-24: any Jawa makes droid workshop offers; later the ship does too
+- line 775: 2026-12-24: shut off the base game's ancient things and make our own places
+- line 785: 2026-12-24: the gods judge what is added to the ship; the Narrator remembers
+- line 795: 2026-12-24: the ship's old mind is never given back; only its wish shows
+- line 805: 2026-12-24: the healed ship's doors stay shut against the woken old builders
+- line 815: 2026-12-24: the ship is not she; use the Narrator and nine gods
+- line 825: 2026-12-24: ship's hands may carry out refused things; colonists furnish their own quarters
+- line 835: 2026-12-24: no limit on how many Jawas live aboard the ship
+- line 845: 2026-12-24: where the ship stands depends on the town and your plans
+- line 855: 2026-12-24: Stop the ship as a she; start again from the lore
+- line 863: 2026-12-24: paint with color; do not change material to get color
+- line 869: 2026-12-24: corroded pipes as decoration; the willful ship welcomes old Rakatan technology (REPLACED)
+- line 879: 2026-12-24: prying up the Cathedral's deck plating would anger the hum
+- line 885: 2026-12-24: the sister ship's computer must be fought and overcome
+- line 891: 2026-12-24: the whole sister ship can be won, doubling yours
+- line 901: 2026-12-24: the magnetic engine: pulse, reach, twist, and pulling up buried metal (REPLACED)
+- line 913: 2026-12-24: a buried sister ship would have to be exhumed and joined
+- line 923: 2026-12-24: the tower's prize is a hideously powerful magnetic field
+- line 933: 2026-12-23: the tower's part is oversized, odd, and stirs all the Nine
+- line 941: 2026-12-23: the tower's part could be installed on the Utinni
+- line 949: 2026-12-23: the Forge hints silently that it made the Cathedral's keepers and ship
+- line 959: 2026-12-23: Rust Cathedral needs more content than one landing can show
+- line 967: 2026-12-23: Rust Cathedral walk: more buildings and plazas, far more ancient rust
+- line 973: 2026-12-23: ground and sky answer digging; the ship can always take off
+- line 983: 2026-12-23: the sounder shows bands and a test bore; later names ore
+- line 993: 2026-12-23: a mine shaft is a real hole with the crew inside
+- line 1003: 2026-12-23: Shipworks: real holes open beside the landed ship, by cable
+- line 1013: 2026-12-23: build the Council of Voices now, as far as possible
+- line 1023: 2026-12-23: the Narrator is male
+- line 1029: 2026-12-23: the ship speaks as the Narrator: third person, melancholy, remembering
+- line 1039: 2026-12-23: launch penalties are milder because the ship repairs itself a little (REPLACED)
+- line 1051: 2026-12-23: the Utinni starts fully open, no roof, every room earned
+- line 1061: 2026-12-23: Sleeping Ice: only the Empire sees the ship's heat
+- line 1071: 2026-12-23: Sleeping Ice: hunters slowly claw the ship's deck
+- line 1081: 2026-12-23: give the Empire the ship: they keep it, you live on
+- line 1091: 2026-12-22: at lift-off a Watcher takes a tray, stays, or hides aboard
+- line 1101: 2026-12-22: Warscar: guns turn only at landing; they know the Utinni as theirs
+- line 1111: 2026-12-22: the Utinni needs powerful coolers, common even in Jawa scrapper tech
+- line 1117: 2026-12-22: the first flight reaches 40 tiles, seven biomes
+- line 1127: 2026-12-22: Lantern Deeps: no stone farming, aurora, budding hunters; ship stays out
+- line 1139: 2026-12-20: the smelter is already aboard the ship
+- line 1149: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+- line 1159: 2026-12-20: the founders launch the stolen ship at once; an alarm forces them (REPLACED)
+- line 1171: 2026-12-01: cords pass the gravship tests; links broken by landing need repair
+- line 1177: 2026-11-30: fire made vicious by wind, and the planet's winds and storm-wall
+- line 1185: 2026-11-26: Jawas learn from the ship to repair old machines, not to build them
+- line 1191: 2026-11-26: no hull sockets: machines are ordinary buildings installed on the gravship
+- line 1197: 2026-11-26: refurbishing needs scarce Ancient Components; later the ship repairs its machines itself
+- line 1203: 2026-11-24: a wire from the ship to the ground snaps at take-off
+- line 1209: 2026-11-23: one gravship should carry every test, and break a ground wire
+- line 1217: 2026-11-22: the Rot's darkness counts as a third step of hiding the ship
+- line 1227: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
+- line 1237: 2026-11-19: turned-down ideas of a biome acting on the landed ship stay down
+- line 1247: 2026-11-19: each cover slows the Empire's search one step, and covers add up
+- line 1257: 2026-11-19: Wrecked Machines: first generic, then a Utinni version with holy repair work
+- line 1263: 2026-11-18: under the ocean is very concealed, but nowhere pauses the search indefinitely
+- line 1271: 2026-11-18: every biome must be uniquely worth visiting for something
+- line 1279: 2026-11-18: biomes wear on the ship's hull already in 0.1.0
+- line 1287: 2026-11-18: canopy, steam and fog partly hide the landed ship, by biome (REPLACED)
+- line 1299: 2026-11-18: the assumed stay lengths are the outer edge for each biome
+- line 1307: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+- line 1313: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
+- line 1319: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
+- line 1327: 2026-10-23: the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze
+- line 1335: 2026-10-23: light patterns per god aboard Utinni, a wider palette, embers and the Narrator only
+- line 1343: 2026-10-23: each god has many light patterns; some are player settings
+- line 1351: 2026-10-22: Webwork: a landing ship gets a response, walking in is quiet
+- line 1357: 2026-10-22: the Rot's warm mat works anywhere when fed, and heats the ship as a reward
+- line 1363: 2026-10-22: everything that can stand on a gravship must turn when the ship turns
+- line 1369: 2026-10-12: an ancient Rakatan Hyperdrive draws players inside; Utinni can leave
+- line 1377: 2026-10-10: other ships exist but the Utinni forbids them, so they are salvaged
+- line 1383: 2026-10-10: what the asteroids are for now, and what waits for version 2
+- line 1391: 2026-10-10: the second launch is meant, weighty, and on the run
+- line 1397: 2026-10-10: the first lift-off is a shock, a disaster with awe
+- line 1405: 2026-10-10: ship, Narrator and the map all tell that the lake opened
+- line 1413: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 1421: 2026-10-09: acid air wears ships, people and raiders; right materials protect
+- line 1429: 2026-10-09: the ship smelter re-melts salvage and perhaps makes durasteel
+- line 1435: 2026-10-09: the factory ship may forge some canon metals
+- line 1441: 2026-10-07: ship vermin have own beasts, replaced by Star Wars ones
+- line 1447: 2026-10-04: furnace, blinding defence, heliograph and greenhouse are all liked
+- line 1455: 2026-10-03: a whole scavenging setup at the ship
+- line 1463: 2026-10-03: salvage comes home as big pieces that are worked down
+- line 1469: 2026-10-02: achievements: riddles that flip to hints, shaped like the Utinni
+- line 1477: 2026-10-02: hung wires and quick flexible pipe to steal liquids (REPLACED)
+- line 1485: 2026-10-02: the thing inside the giant upgrades your ship's range
+- line 1493: 2026-10-02: stowaway bolts stay on the hull and spy for the Cathedral
+- line 1499: 2026-10-01: the gravship should land in a settlement without counting as attack
+- line 1505: 2026-10-01: no god is written off as evil; broken things are offerings
+- line 1513: 2026-10-01: the ship's winch can lift slaves from the pit
+- line 1521: 2026-10-01: the ship flies to a planet layer called sea floor
+- line 1527: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+- line 1541: 2026-10-01: a great bone on the ship lets the beast egg bond
+- line 1549: 2026-10-01: the crashed ship below repairs yours while dragons sleep
+- line 1557: 2026-09-30: the belly sounder does something in every biome
+- line 1563: 2026-09-28: herds that gather at a launching ship are not needed
+- line 1571: 2026-09-28: no downwind lee around the ship
+- line 1577: 2026-09-27: the hot ship boils the propane and needs massive heating
+- line 1583: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 1589: 2026-09-26: no single person dives or returns; it is ship or nothing
+- line 1597: 2026-09-26: under the sea: only the ship goes down, never a pawn
+- line 1605: 2026-09-25: Droid chassis must fit their era.
+- line 1613: 2026-09-24: an ice burst never comes through built floor or hull
+- line 1621: 2026-09-24: each biome uniquely adds something to the ship
+- line 1627: 2026-09-18: the ship sounds like huge ancient bronze that breathes and booms
+- line 1635: 2026-09-17: the gods clearly show anger when lights fall below the minimum
+- line 1641: 2026-09-17: the gods hate blackouts and appear as holograms that need no power
+- line 1647: 2026-09-17: the ship's lights are irregular; too few lights anger the gods
+- line 1653: 2026-09-16: a button lets the mod take over a light
+- line 1661: 2026-09-16: landing is a moment of reset and contemplation
+- line 1669: 2026-09-16: the mod of the lights also carries background sounds
+- line 1677: 2026-09-16: the lights may go black with a small writhing
+- line 1685: 2026-09-16: the gods act on raids directly, not through the lights
+- line 1693: 2026-09-16: the lights speak by colour, motion, brightness and speed
+- line 1701: 2026-09-16: other mods can hook the lights; players have settings
+- line 1709: 2026-09-16: aboard the Utinni the gods change the lights, not players
+- line 1717: 2026-09-16: patterns swirl over the lights that the player placed
+- line 1725: 2026-09-16: the ship's lights are dramatic and impossible to miss
+- line 1733: 2026-09-15: ancient relics installed on the ship raise its mood
+- line 1739: 2026-09-15: the ship's auto-repair refurbishes ever-larger machines aboard
+- line 1745: 2026-09-15: the ship's repair later raises the floor, after long manual upgrading
+- line 1753: 2026-09-15: Rakatan machines are robust and survive; archotech means ancient Rakatan technology
+- line 1759: 2026-09-12: the map is uncovered so a landing spot can be picked
+- line 1767: 2026-09-12: he had to land blind under fog and crashed
+- line 1773: 2026-09-12: the flying Utinni gets its own picture on the world map
+- line 1779: 2026-09-05: the ship crushes small things where it lands, lifts off always
+- line 1785: 2026-09-05: the screens look like the old, worn helm of the Utinni
+- line 1793: 2026-09-04: our own shields at the scale of buildings, now
+- line 1801: 2026-09-04: our own shield for whole buildings now
+- line 1809: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
+- line 1817: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
+- line 1823: 2026-09-02: the heat shield mirrors heat outward, yet the temperature slowly climbs
+- line 1831: 2026-09-02: the heavy shield resists impactors, blaster fire and large animals
+- line 1839: 2026-09-02: tides of pressure are wanted if travel can cost more one way
+- line 1847: 2026-09-02: storms at the edge of day and night shake the ship; no free water
+- line 1855: 2026-09-02: holograms on the ship fool boarders
+- line 1863: 2026-09-02: the skyhook is a high repulsor station the Empire has taken
+- line 1869: 2026-09-02: the ship may land anywhere, and lava damages it most
+- line 1877: 2026-09-02: a failing shield warns the crew, and slow things pass through
+- line 1885: 2026-09-02: a heavy shield looks solid, stops shots and may explode
+- line 1893: 2026-09-02: one kind of shield with modules
+- line 1901: 2026-09-02: shields are tuned, and a heat shield keeps the heat in as well
+- line 1909: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
+- line 1917: 2026-09-02: a dive into a propane lake with strange creatures
+- line 1925: 2026-09-02: what the light shield of the ship keeps out
+- line 1931: 2026-09-02: spores are not magical, just particles
+- line 1937: 2026-09-02: landing the ship on lava is the worst case
+- line 1943: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
+- line 1951: 2026-09-02: the feast of nine calms gods and ship and earns knowledge
+- line 1959: 2026-09-02: slow things pass through all shields, so none holds out water
+- line 1965: 2026-09-02: a hostile place works on the ship; it advises, never dies at once
+- line 1971: 2026-09-01: Sabotaged repulsorlifts create rich wreckage.
+- line 1979: 2026-09-01: Water scarcity creates early trade opportunities.
+- line 1987: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
+- line 1993: 2026-08-31: ship shields against the elements open some maps late
+- line 1999: 2026-08-30: the ship talks to the Cathedral again and finds itself distrusted
+- line 2007: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
+- line 2017: 2026-08-29: ship systems come online, and weapons are grouped by kind
+- line 2023: 2026-08-29: a disconnected anticraft caster on the starting ship
+- line 2029: 2026-08-29: The turret register records his notes on ship defence.
+- line 2037: 2026-08-29: The turret register records his notes on ship defence.
+- line 2045: 2026-08-29: the Rakata were victims and tyrants, and the player learns it in that order
+- line 2051: 2026-08-29: a room where holograms of the gods give messages
+- line 2059: 2026-08-29: the ship is a temple of nine voices that seek no unity
+- line 2067: 2026-08-28: the Empire finds the ship slower in poorly surveyed areas
+- line 2075: 2026-08-28: the pursuit comes about every five to eight days
+- line 2083: 2026-08-22: the opening: Jawa wake the ship in a Hutt junkyard
+- line 2089: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map (REPLACED)
+- line 2097: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+- line 2103: 2026-08-13: the ship hides under water or in the permanently dark terrain
+- line 2111: 2026-08-13: The ship has its own inherited laser technology.
+- line 2117: 2026-08-11: the ship gives Jawas production; droids are repaired, never built (REPLACED)
+- line 2129: 2026-08-11: Jawas start with makeshift weapons and earn better ones
+- line 2137: 2026-08-10: the Helixian geyser is a find, not an infinite source
+- line 2145: 2026-08-08: the derelict parts of the ship are settled as we go
+- line 2153: 2026-08-08: the ship-voice speaks of the health conditions of the colony
+- line 2161: 2026-08-08: trader ships land, on a repurposed Jawa landing pad
+- line 2169: 2026-08-07: Each faction holds particular technologies.
+- line 2175: 2026-08-06: shuttle bay at the ends of the arms, ring centre empty
+- line 2183: 2026-08-06: a ring ship with embedded circles and one long Falcon-like arm
+- line 2191: 2026-08-06: merge the central spine ship with a squared Derelict Halo
+- line 2199: 2026-08-06: ship and factory technology comes through quests and trade, not research
+- line 2205: date not recorded: a shield that takes in heat and holds severe cold off
+- line 2213: date not recorded: when the Cathedral falls something wondrous is gone and the ship mourns
+- line 2221: date not recorded: The fog clears properly on landing, even with buildings
+- line 2229: date not recorded: Fixed hoists come with sites; players do not build them
+- line 2235: date not recorded: Some ship vermin live inside, some outside in vacuum
+- line 2243: date not recorded: the bolts stay on the ship almost like outer hull pets
+- line 2251: date not recorded: slow pressing things pass all shields, so none holds out water
+- line 2257: date not recorded: He favoured the ship awning if it was feasible.
+- line 2265: date not recorded: ship vermin are a nuisance unless there are many
+- line 2273: date not recorded: the ship looks old, rusty brown and terrible
+- line 2281: date not recorded: Ship substructure can serve as decoration.
+- line 2287: date not recorded: nomad beliefs could mistake each landing for a new base
+- line 2295: date not recorded: the ship knows where things are, the Jawa rarely do
+- line 2303: date not recorded: The Jawa gravship looks old and terrible.
+- line 2309: date not recorded: woken Rakata are brutal and claim the ship as theirs
+- line 2315: date not recorded: finding a gizka aboard is an event, cute then a problem
+- line 2323: date not recorded: the ship is restored, never scaled beyond the ship
 
 ### 2026-12-28: the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire
 
@@ -1592,6 +1602,14 @@ About: Whether a pawn can dive in the sea on its own.
 
 as a design page recorded it, 2026-09-26, 1:00 PM PST, `doc:design/RimMandrake/mod_audit/records/batch_15.md:357.1`; also in `digging_water_and_pits.md`
 
+### 2026-09-25: Droid chassis must fit their era.
+
+About: His typed rider on Scald floor droids.
+
+> remember droids are somewhat modern (check the canon for each)
+
+as a design page recorded it, 2026-09-25, 12:00 AM PST, `doc:design/RimMandrake/sea_dive_maps_spec.md:416.w1`; also in `droids.md`, `biome_the_scald.md`
+
 ### 2026-09-24: an ice burst never comes through built floor or hull
 
 About: He was speaking of the creatures that tunnel in the ice of the Sleeping Ice.
@@ -1950,6 +1968,22 @@ as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:CrackedLands/WOR
 
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `concept:Contagion/WORDS:26.w1`; also in `biomes_overview.md`
 
+### 2026-09-01: Sabotaged repulsorlifts create rich wreckage.
+
+About: His note on sky:debris-corridor in design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json. The debris-corridor proposal.
+
+> Rather than a cut, this would be sabotaging the repulsorlift system, causing it to crash terribly and create this super rich treasure salvage area.
+
+as a design page recorded it, 2026-09-01, 10:20 PM PST, `doc:design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json:510.w1`; also in `technology_and_arms.md`
+
+### 2026-09-01: Water scarcity creates early trade opportunities.
+
+About: His note on wtr:water-diplomacy in design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json. The water diplomacy proposal.
+
+> An adjustable water economy is a lovely idea. Settlements have water scarcity depending on too many variables to track, so might as well just have it fluctuate. Messages could go out for help: "Offering high barter for water, we're drying up here." This could be one of the first things the Jawa focus on early in the game. Water merchants with their massive ship and its ability to haul tanks around they're scrapping together.
+
+as a design page recorded it, 2026-09-01, 10:20 PM PST, `doc:design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json:307.w1`; also in `trade_fuel_and_water.md`
+
 ### 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
 
 > Add hooks that each of the factionally held tech gates on items from that faction. That's why we wanted the factions to be tech aligned strongly. Then there are commonly available tech and Jawa specials they start with. Plus items only the ship can release. Code all that up. But it could be as simple as who holds the tech prints.
@@ -1991,6 +2025,22 @@ as the ledger recorded it, on the ticket TECH_TREE_WEAPON_GROUPS_1, 2026-08-29, 
 > let's absolutely keep your decision anticraft caster for the Utinni... In fact I want to put one on the starting ship (disconnected) just to show this bizarre weapon, and let that be part of the initial v1 challenge.
 
 as the ledger recorded it, on the ticket STARTING_SHIP_ANTICRAFT_1, 2026-08-29, 3:57 PM PST, `ledger:events:2026-08-29T22:57:46Z@2885:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-08-29: The turret register records his notes on ship defence.
+
+About: His note on HMC_Wall_Emp_Turret_Ship in design/Jawa/worldbuilding/review/turret_register.decisions.json.
+
+> Won't be available at first, need to research out way up to incorporating Jawa know-how with shipboard systems (upgrade tier 2)
+
+as a design page recorded it, 2026-08-29, 3:52 PM PST, `doc:design/Jawa/worldbuilding/review/turret_register.decisions.json:483.w1`; also in `technology_and_arms.md`
+
+### 2026-08-29: The turret register records his notes on ship defence.
+
+About: His note on HMC_Wall_Emp_Turret in design/Jawa/worldbuilding/review/turret_register.decisions.json.
+
+> Won't be available at first, need to research out way up to incorporating Jawa know-how with shipboard systems (upgrade tier 1)
+
+as a design page recorded it, 2026-08-29, 3:52 PM PST, `doc:design/Jawa/worldbuilding/review/turret_register.decisions.json:475.w1`; also in `technology_and_arms.md`
 
 ### 2026-08-29: the Rakata were victims and tyrants, and the player learns it in that order
 
@@ -2058,6 +2108,12 @@ About: He was speaking of ways to hide the ship from pursuit.
 
 as a design page recorded it, 2026-08-13, 1:00 PM PST, `doc:design/concepts/Abyss/rewrite_choices.md:443.1`; also in `biome_abyss.md`
 
+### 2026-08-13: The ship has its own inherited laser technology.
+
+> The lasers are uniquely interesting: they represent custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files. In v2 we will earn that right; in v1 we'll just have it available in the research tree as usual.
+
+as a design page recorded it, 2026-08-13, 12:00 AM PST, `doc:design/Jawa/worldbuilding/ship_legacy_armoury.md:6.w1`; also in `technology_and_arms.md`
+
 ### 2026-08-11: the ship gives Jawas production; droids are repaired, never built
 
 **REPLACED (that the Jawa cannot build any droid from scratch: they can build the body of the basic repair droid, with an imported brain)** by his words of 2026-12-01, 11:57 AM PST, "Jawas can build the basic repair droid's body; the brain is imported".
@@ -2109,6 +2165,12 @@ About: He was speaking of trader ships that land on the map in place of traders 
 > MUCH cooler & on-point; repurpose a Jawa landing pad for them
 
 as a design page recorded it, 2026-08-08, 1:00 PM PST, `doc:design/Jawa/mods/required_mods.md:1342.1`; also in `trade_fuel_and_water.md`
+
+### 2026-08-07: Each faction holds particular technologies.
+
+> only the appropriate factions have certain technologies.
+
+as a design page recorded it, 2026-08-07, 12:00 AM PST, `doc:design/Jawa/worldbuilding/ship_deck_plan.md:200.w1`; also in `factions.md`
 
 ### 2026-08-06: shuttle bay at the ends of the arms, ring centre empty
 
@@ -2192,6 +2254,14 @@ as a design page recorded it, date not recorded, `doc:design/concepts/RustCathed
 
 as a design page recorded it, date not recorded, `doc:design/concepts/Miasma/rewrite_choices.md:365.1`; also in `technology_and_arms.md`
 
+### date not recorded: He favoured the ship awning if it was feasible.
+
+About: His response to a shade awning for the ship.
+
+> If it's easier than I think let's do it. Assess.
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LongShade/rewrite_choices.md:57.w1`; also in `biome_long_shade.md`
+
 ### date not recorded: ship vermin are a nuisance unless there are many
 
 About: The page gives it as his measure for the vermin that nest in wrecks and ships.
@@ -2208,6 +2278,12 @@ About: The page gives it as his words on the look of the ship, the Kolyska.
 
 as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/ui_appearance_spec.md:36.1`; also in `art_and_look.md`
 
+### date not recorded: Ship substructure can serve as decoration.
+
+> If substructure doesn't carry the tag, then it's nice decor to put on top of the gravship for flavour, should be routed to a retired seat as an ingredient in the design.
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/ship_deck_plan.md:345.w1`
+
 ### date not recorded: nomad beliefs could mistake each landing for a new base
 
 About: He was speaking of the rules for nomads in the Jawa religion and of the moods of the clan.
@@ -2223,6 +2299,12 @@ About: He was speaking of an overstuffed and badly ordered ship.
 > the ship's AI keeps track of where things are, the Jawa rarely know.
 
 as a design page recorded it, date not recorded, `doc:design/Jawa/mods/required_mods.md:1425.1`; also in `homes_and_furniture.md`, `jawa_clan.md`
+
+### date not recorded: The Jawa gravship looks old and terrible.
+
+> old, rusty brown, and terrible — just like Jawa like.
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/art/gravship_wear_pass.md:8.w1`; also in `art_and_look.md`
 
 ### date not recorded: woken Rakata are brutal and claim the ship as theirs
 

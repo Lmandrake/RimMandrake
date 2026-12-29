@@ -1,6 +1,6 @@
 # His own words: The tale of the urns, and the ship's memory
 
-5 messages and card answers of the user, letter for letter, the newest first. `../the_urns_and_the_ships_memory.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+6 messages and card answers of the user, letter for letter, the newest first. `../the_urns_and_the_ships_memory.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-26: the tale of urns and ship restoration belongs in the true store
 
@@ -43,3 +43,11 @@ About: Asked how the player comes to the buildings that hold dangerous creatures
 > Yes the memory core event.
 
 as the ledger recorded it, on the ticket ANOMALY_EXCEPTION_ACCESS_1, 2026-09-03, 6:55 PM PST, `ledger:events:2026-09-04T01:55:49Z@4335:ownerSaid`; also in `technology_and_arms.md`
+
+### 2026-09-04: An ancient urn stores extraordinary detail.
+
+About: His own example of an urn narrative.
+
+> Nine hundred birds in nine bands, and every bird's eye is a punched hole with a surprising fractal edge. Held to the sun, the holes form a star map. Held to a fire, the flickering motion surrounds each star with a halo of encrypted information in an unknown format. The rim repeats a phrase your reader renders as: "The sky we kept / The Sky we fed / The Sky we lost." The glaze patterns are extremely detailed and sharp to the finest resolution of your scanning instruments, and a thin coating of diamond has been used to seal away the centuries.
+
+as a design page recorded it, 2026-09-04, 12:00 AM PST, `doc:design/Jawa/antiquities_design.md:257.w1`

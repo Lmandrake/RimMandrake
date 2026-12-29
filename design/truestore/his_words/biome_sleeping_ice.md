@@ -1,6 +1,6 @@
 # His own words: The Sleeping Ice
 
-14 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+16 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ### 2026-12-24: why a crack in the ice shows a timer of 18 hours
 
@@ -123,3 +123,20 @@ About: His note on the shock goat: refashion it for an extreme cold nightside bi
 > pale blue aura
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `doc:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md:263.q33`; also in `creatures.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on sleeping ice.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Sleeping Ice.
+
+> Tauntaun: white ice night biome
+> Wampa: Ice plains
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:7371.w1`; also in `creatures.md`
+
+### date not recorded: The shock goat becomes a cold nightside creature.
+
+About: His September review note on AA_ShockGoat; the source gives no day. Said in September 2026.
+
+> Refashion into nightside biomes, your choice of extreme cold area, make pale blue aura around it
+
+as a design page recorded it, date not recorded, `doc:design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json:130.w1`; also in `creatures.md`

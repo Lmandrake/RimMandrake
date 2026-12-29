@@ -1,71 +1,80 @@
 # His own words: The Leaning Scrub
 
-60 messages and card answers of the user, letter for letter, the newest first. `../biome_leaning_scrub.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+69 messages and card answers of the user, letter for letter, the newest first. `../biome_leaning_scrub.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 70: 2026-12-23: Leaning Scrub: smother-blanket takes 120 days; old covered fields exist
-- line 80: 2026-12-23: Leaning Scrub: one Stall and one Gale each week
-- line 90: 2026-12-23: Leaning Scrub: grass burns slowly downwind and calls the fire giants
-- line 100: 2026-12-23: Leaning Scrub: a Jawa goes through thorn vine slowly, barely marked
-- line 110: 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
-- line 120: 2026-12-22: Leaning Scrub: no two rites, no pilgrims at the rubbing tree
-- line 132: 2026-12-22: Leaning Scrub: no better numbers for cane and felt
-- line 142: 2026-12-22: Leaning Scrub: no smells carried by the wind
-- line 152: 2026-11-16: no single flagship scene for Leaning Scrub, all are important
-- line 160: 2026-11-16: working settings and saves are owed by all mods; no old-save work
-- line 168: 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version (REPLACED)
-- line 180: 2026-11-16: ruins, the water machine and scavenger camps wait for a later version (REPLACED)
-- line 192: 2026-11-16: Leaning Scrub animals appear naturally and each one's trick really works
-- line 202: 2026-11-16: animals rub the sweetline trees because it heals parasites and disease (REPLACED)
-- line 216: 2026-11-16: venomvine is the centre of Leaning Scrub, in many tall forms (REPLACED)
-- line 230: 2026-11-16: routine work keeps to safe paths; only ordered trips enter the vines
-- line 240: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
-- line 250: 2026-11-10: giants find the fire lighter by witness and trail
-- line 258: 2026-11-10: workers take the clear detour; only ordered trips cross the thorns
-- line 268: 2026-11-10: home and kept routes are safe by the first season's end
-- line 278: 2026-10-26: The Rollbug takes any corpse in reach
-- line 284: 2026-10-26: The Thornhold stands its ground at its den
-- line 290: 2026-10-26: The Shirrel truly glides, as a flyer
-- line 296: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
-- line 302: 2026-10-20: the kybuck is the dark brown one with a facial bone plate
-- line 310: 2026-10-20: Leaning Scrub: endless grass, motion and venomvine; free power, poor footing
-- line 316: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
-- line 324: 2026-10-16: all forms of venomvine stay, as rooms inside islands
-- line 330: 2026-10-16: venomvine creeps slowly downwind, outside explosive growth
-- line 336: 2026-10-16: venomvine is as tall as a tree
-- line 342: 2026-10-16: venomvine stands in heavy islands at about 15 percent
-- line 348: 2026-10-16: Venomvine is integral: abundant, tall, dangerous, with many variants
-- line 354: 2026-10-15: the vaporator people trade first and can be angered
-- line 360: 2026-10-15: only fire and ritual beliefs offer the calling pyre (REPLACED)
-- line 368: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies (REPLACED)
-- line 376: 2026-10-15: scavengers, and new vapor farming people
-- line 384: 2026-10-15: ruins plus living camps in the Leaning Scrub
-- line 390: 2026-10-15: the ripple hides with a faint shimmer
-- line 398: 2026-10-15: a plain vaporator that leaves no scar
-- line 404: 2026-10-15: the calling pyre is a ritual with all three beliefs (REPLACED)
-- line 412: 2026-10-11: The skorra is cut from one place, not from the game
-- line 420: 2026-10-08: the shared plant picture goes; venomvine gets its own
-- line 428: 2026-10-05: the scrap-nest bird needs flying frames
-- line 436: 2026-10-04: the truffle mole moves to the biome with the Fuzz
-- line 444: 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
-- line 452: 2026-09-30: he likes the kinds of venom vine, maybe even more
-- line 458: 2026-09-29: too much focus on constant advance warning; players do not want it
-- line 466: 2026-09-29: the colour palette of each biome needs more variety
-- line 472: 2026-09-29: venomvine is the rich showpiece; one variant drips venom, one lashes out
-- line 478: 2026-09-28: herds that gather at a launching ship are not needed
-- line 486: 2026-09-28: many inhabited places in the Leaning Scrub, ruins to living folk
-- line 492: 2026-09-28: many fuzz kinds, snakes, brittlestars, flutterers and bugs in Leaning Scrub
-- line 498: 2026-09-28: no downwind lee around the ship
-- line 504: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
-- line 510: 2026-09-21: scrub covers only small things, but venomvine is man-height or more
-- line 516: 2026-09-21: one thing of the scrub is named Yanker
-- line 524: date not recorded: scrub bushes big as a man, low fuzz everywhere else
-- line 532: date not recorded: dustflutters are tiny and come in great numbers
-- line 540: date not recorded: all art is made again as our own
-- line 548: date not recorded: animals like to scratch themselves on the sweetline tree
+- line 79: 2026-12-23: Leaning Scrub: smother-blanket takes 120 days; old covered fields exist
+- line 89: 2026-12-23: Leaning Scrub: one Stall and one Gale each week
+- line 99: 2026-12-23: Leaning Scrub: grass burns slowly downwind and calls the fire giants
+- line 109: 2026-12-23: Leaning Scrub: a Jawa goes through thorn vine slowly, barely marked
+- line 119: 2026-12-22: durrok and mullgoth: the Rot's if fungal, else Leaning Scrub's
+- line 129: 2026-12-22: Leaning Scrub: no two rites, no pilgrims at the rubbing tree
+- line 141: 2026-12-22: Leaning Scrub: no better numbers for cane and felt
+- line 151: 2026-12-22: Leaning Scrub: no smells carried by the wind
+- line 161: 2026-11-16: no single flagship scene for Leaning Scrub, all are important
+- line 169: 2026-11-16: working settings and saves are owed by all mods; no old-save work
+- line 177: 2026-11-16: fire-stamping giants and witness tracking now; pyre beliefs in the next version (REPLACED)
+- line 189: 2026-11-16: ruins, the water machine and scavenger camps wait for a later version (REPLACED)
+- line 201: 2026-11-16: Leaning Scrub animals appear naturally and each one's trick really works
+- line 211: 2026-11-16: animals rub the sweetline trees because it heals parasites and disease (REPLACED)
+- line 225: 2026-11-16: venomvine is the centre of Leaning Scrub, in many tall forms (REPLACED)
+- line 239: 2026-11-16: routine work keeps to safe paths; only ordered trips enter the vines
+- line 249: 2026-11-16: Leaning Scrub wind is seen and heard, and powers the colony
+- line 259: 2026-11-10: giants find the fire lighter by witness and trail
+- line 267: 2026-11-10: workers take the clear detour; only ordered trips cross the thorns
+- line 277: 2026-11-10: home and kept routes are safe by the first season's end
+- line 287: 2026-10-26: The Rollbug takes any corpse in reach
+- line 293: 2026-10-26: The Thornhold stands its ground at its den
+- line 299: 2026-10-26: The Shirrel truly glides, as a flyer
+- line 305: 2026-10-20: the Scrub's wind points at the sun, snapped to a side
+- line 311: 2026-10-20: the kybuck is the dark brown one with a facial bone plate
+- line 319: 2026-10-20: Leaning Scrub: endless grass, motion and venomvine; free power, poor footing
+- line 325: 2026-10-20: Leaning Scrub: leaning plants, driven dust and fuzz, wind even on calm days
+- line 333: 2026-10-16: all forms of venomvine stay, as rooms inside islands
+- line 339: 2026-10-16: venomvine creeps slowly downwind, outside explosive growth
+- line 345: 2026-10-16: venomvine is as tall as a tree
+- line 351: 2026-10-16: venomvine stands in heavy islands at about 15 percent
+- line 357: 2026-10-16: Venomvine is integral: abundant, tall, dangerous, with many variants
+- line 363: 2026-10-15: the vaporator people trade first and can be angered
+- line 369: 2026-10-15: only fire and ritual beliefs offer the calling pyre (REPLACED)
+- line 377: 2026-10-15: every belief offers the calling pyre, only in Scrub colonies (REPLACED)
+- line 385: 2026-10-15: scavengers, and new vapor farming people
+- line 393: 2026-10-15: ruins plus living camps in the Leaning Scrub
+- line 399: 2026-10-15: the ripple hides with a faint shimmer
+- line 407: 2026-10-15: a plain vaporator that leaves no scar
+- line 413: 2026-10-15: the calling pyre is a ritual with all three beliefs (REPLACED)
+- line 421: 2026-10-11: The skorra is cut from one place, not from the game
+- line 429: 2026-10-08: the shared plant picture goes; venomvine gets its own
+- line 437: 2026-10-08: Every venomvine form stays for now.
+- line 445: 2026-10-08: Venomvine grows in patches.
+- line 453: 2026-10-05: the scrap-nest bird needs flying frames
+- line 461: 2026-10-04: the truffle mole moves to the biome with the Fuzz
+- line 469: 2026-10-03: bark-wardens watch a colonist who walks up, not hostile
+- line 477: 2026-09-30: he likes the kinds of venom vine, maybe even more
+- line 483: 2026-09-29: too much focus on constant advance warning; players do not want it
+- line 491: 2026-09-29: the colour palette of each biome needs more variety
+- line 497: 2026-09-29: venomvine is the rich showpiece; one variant drips venom, one lashes out
+- line 503: 2026-09-28: herds that gather at a launching ship are not needed
+- line 511: 2026-09-28: many inhabited places in the Leaning Scrub, ruins to living folk
+- line 517: 2026-09-28: many fuzz kinds, snakes, brittlestars, flutterers and bugs in Leaning Scrub
+- line 523: 2026-09-28: no downwind lee around the ship
+- line 529: 2026-09-28: a rich soundscape of bugs, birds and stranger animals in the wind
+- line 535: 2026-09-28: Creature names mix Star Wars forms and compound words.
+- line 543: 2026-09-28: Blurrg belong in the Leaning Scrub.
+- line 551: 2026-09-21: scrub covers only small things, but venomvine is man-height or more
+- line 557: 2026-09-21: one thing of the scrub is named Yanker
+- line 565: 2026-09-11: The flora assignment sheet records his Leaning Scrub notes.
+- line 573: 2026-09-10: The fauna assignment sheet records his notes on leaning scrub.
+- line 581: 2026-09-10: The fauna assignment sheet records his notes on venomvine patches.
+- line 590: 2026-09-10: The fauna assignment sheet records his notes on leaning scrub.
+- line 598: date not recorded: scrub bushes big as a man, low fuzz everywhere else
+- line 606: date not recorded: dustflutters are tiny and come in great numbers
+- line 614: date not recorded: All possible venomvine forms should be built.
+- line 622: date not recorded: all art is made again as our own
+- line 630: date not recorded: animals like to scratch themselves on the sweetline tree
 
 ### 2026-12-23: Leaning Scrub: smother-blanket takes 120 days; old covered fields exist
 
@@ -425,6 +434,22 @@ About: He wrote it as a note on pictures of venomvine plants.
 
 as a design page recorded it, 2026-10-08, 1:00 PM PST, `doc:design/RimMandrake/biome_sprint_kickoff_2026-10-15.md:674.w1`; also in `art_and_look.md`
 
+### 2026-10-08: Every venomvine form stays for now.
+
+About: His note on the Hoard venomvine row.
+
+> Keep all of these for now, Venomvine is a mechanic as well as graphics, so we will need to reason about this during Bench settings.
+
+as a design page recorded it, 2026-10-08, 12:00 AM PST, `doc:design/RimMandrake/venomvine_design_2026-10-16.md:46.w1`
+
+### 2026-10-08: Venomvine grows in patches.
+
+About: His note while finishing the Scrub sheet.
+
+> We will need to settle all that Venomvine in a sitting on Bench in the game at some point since it's also a mechanic that grows in patches.
+
+as a design page recorded it, 2026-10-08, 12:00 AM PST, `doc:design/RimMandrake/venomvine_design_2026-10-16.md:45.w1`
+
 ### 2026-10-05: the scrap-nest bird needs flying frames
 
 About: His note on the art sheet about the scrap-nest bird of the Leaning Scrub.
@@ -507,6 +532,22 @@ as a design page recorded it, 2026-09-28, 1:00 PM PST, `concept:LeaningScrub/WOR
 
 as a design page recorded it, 2026-09-28, 1:00 PM PST, `concept:LeaningScrub/WORDS:13.0`; also in `sound.md`
 
+### 2026-09-28: Creature names mix Star Wars forms and compound words.
+
+About: His note on naming the Scrub creatures.
+
+> Mix up the Starwars-esque and compound word names.
+
+as a design page recorded it, 2026-09-28, 12:00 AM PST, `doc:design/concepts/LeaningScrub/rewrite_choices.md:406.w1`; also in `voice_of_the_texts.md`
+
+### 2026-09-28: Blurrg belong in the Leaning Scrub.
+
+About: His sitting note; the accompanying card limited them to tame animals.
+
+> yes Blurrg here.
+
+as a design page recorded it, 2026-09-28, 12:00 AM PST, `doc:design/concepts/LeaningScrub/rewrite_choices.md:405.w1`; also in `creatures.md`
+
 ### 2026-09-21: scrub covers only small things, but venomvine is man-height or more
 
 > 'cover everywhere' is interpreted only for smaller things than you. People stand out. Except for the venomvine, that should be man-height or more.
@@ -520,6 +561,39 @@ About: The ticket gives the final names for the arid shrubland; which thing gets
 > Yanker
 
 as the ledger recorded it, on the ticket ARIDSHRUBLAND_SHIPPING_NAMES_1, 2026-09-21, 10:18 AM PST, `ledger:events:2026-09-21T17:18:43Z@10691:ownerSaid`; also in `voice_of_the_texts.md`
+
+### 2026-09-11: The flora assignment sheet records his Leaning Scrub notes.
+
+About: His notes on design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Leaning Scrub.
+
+> Plant_Nysyllin_Wild: rare
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json:40.w1`
+
+### 2026-09-10: The fauna assignment sheet records his notes on leaning scrub.
+
+About: His note on homeless:VFEI2_Macrofly in design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json.
+
+> 0.9 cells in great numbers, emerging out of hives when disturbed, can appear Inhabited in arid shrubland
+
+as a design page recorded it, 2026-09-10, 5:23 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:7589.w1`; also in `creatures.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on venomvine patches.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Venomvine patches.
+
+> GR_Snakecat: venomthorn dweller
+> VAEWaste_Hydra: venomvine patch predator
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:5980.w1`; also in `creatures.md`
+
+### 2026-09-10: The fauna assignment sheet records his notes on leaning scrub.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Leaning Scrub.
+
+> AA_SmallButterfly: 0.2 cell, flits around the arid shrubland
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:3725.w1`; also in `creatures.md`
 
 ### date not recorded: scrub bushes big as a man, low fuzz everywhere else
 
@@ -536,6 +610,14 @@ About: He was speaking of the dustflutters of the Leaning Scrub.
 > 0.3 cells wide and in great numbers
 
 as a design page recorded it, date not recorded, `doc:design/concepts/LeaningScrub/rewrite_choices.md:435.1`; also in `creatures.md`, `art_and_look.md`
+
+### date not recorded: All possible venomvine forms should be built.
+
+About: His typed answer about the venomvine forms.
+
+> build everything you can
+
+as a design page recorded it, date not recorded, `doc:design/concepts/LeaningScrub/rewrite_choices.md:410.w1`
 
 ### date not recorded: all art is made again as our own
 

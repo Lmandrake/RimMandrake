@@ -1,46 +1,48 @@
 # His own words: The Wastes
 
-35 messages and card answers of the user, letter for letter, the newest first. `../biome_wastes.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+37 messages and card answers of the user, letter for letter, the newest first. `../biome_wastes.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 45: 2026-12-28: the rad-storm: radioactive dust, Cherenkov-blue lightning that lingers, radiation burns
-- line 55: 2026-12-28: the Wastes are made by drying; the dark ones become icier; the water moves back to the night side
-- line 65: 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
-- line 75: 2026-12-28: Which place owns radioactivity, chemical toxicity, metals and strange nanotech.
-- line 81: 2026-12-28: The ash Wastes stand wrongly on the night side of the storm map.
-- line 87: 2026-12-23: Wastes: the cinderwire storm may come anywhere
-- line 97: 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
-- line 107: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
-- line 115: 2026-12-22: Wastes: no glow halo that comes with counter clicks
-- line 125: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
-- line 131: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
-- line 139: 2026-11-10: a waste contract's liability ends at its stated term
-- line 145: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
-- line 151: 2026-11-10: the look of the land roughly tells safer ground from worse
-- line 159: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
-- line 165: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 171: 2026-10-16: three more realistic versions, twice as large
-- line 179: 2026-10-16: very realistic, in vivid odd glowing colors
-- line 187: 2026-10-12: four working names of the Wastes stay
-- line 195: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
-- line 203: 2026-10-10: the name Isi Isi
-- line 211: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 219: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
-- line 225: 2026-10-09: the kroffa was never a Star Wars creature
-- line 233: 2026-10-09: the frethik gets a new name and text, not Star Wars
-- line 241: 2026-09-30: four ideas for the Wastes are refused
-- line 249: 2026-09-30: the Middenshell can make something 20 wide
-- line 257: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
-- line 265: 2026-09-29: the Gripper steals and always carries something
-- line 271: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
-- line 279: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
-- line 285: 2026-09-28: ugly warty animals tough enough to live on waste
-- line 291: 2026-09-28: the warcasket is a primitive tank around a person
-- line 299: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
-- line 307: date not recorded: a creature with a shell of waste, twenty cells wide
+- line 47: 2026-12-28: the rad-storm: radioactive dust, Cherenkov-blue lightning that lingers, radiation burns
+- line 57: 2026-12-28: the Wastes are made by drying; the dark ones become icier; the water moves back to the night side
+- line 67: 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
+- line 77: 2026-12-28: Which place owns radioactivity, chemical toxicity, metals and strange nanotech.
+- line 83: 2026-12-28: The ash Wastes stand wrongly on the night side of the storm map.
+- line 89: 2026-12-23: Wastes: the cinderwire storm may come anywhere
+- line 99: 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
+- line 109: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
+- line 117: 2026-12-22: Wastes: no glow halo that comes with counter clicks
+- line 127: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
+- line 133: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
+- line 141: 2026-11-10: a waste contract's liability ends at its stated term
+- line 147: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
+- line 153: 2026-11-10: the look of the land roughly tells safer ground from worse
+- line 161: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
+- line 167: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 173: 2026-10-16: three more realistic versions, twice as large
+- line 181: 2026-10-16: very realistic, in vivid odd glowing colors
+- line 189: 2026-10-12: four working names of the Wastes stay
+- line 197: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+- line 205: 2026-10-10: the name Isi Isi
+- line 213: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 221: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
+- line 227: 2026-10-09: the kroffa was never a Star Wars creature
+- line 235: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 243: 2026-09-30: four ideas for the Wastes are refused
+- line 251: 2026-09-30: the Middenshell can make something 20 wide
+- line 259: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
+- line 267: 2026-09-29: the Gripper steals and always carries something
+- line 273: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
+- line 281: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
+- line 287: 2026-09-28: ugly warty animals tough enough to live on waste
+- line 293: 2026-09-28: the warcasket is a primitive tank around a person
+- line 301: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
+- line 309: 2026-09-11: The flora assignment sheet records his Wastes notes.
+- line 326: 2026-09-10: The fauna assignment sheet records his Wastes notes.
+- line 344: date not recorded: a creature with a shell of waste, twenty cells wide
 
 ### 2026-12-28: the rad-storm: radioactive dust, Cherenkov-blue lightning that lingers, radiation burns
 
@@ -303,6 +305,41 @@ About: The option he chose for the thin map of the Wastes: caves, junkyards, rui
 > use what already exists, turned up
 
 as a design page recorded it, 2026-09-20, 1:00 PM PST, `doc:design/concepts/Wastes/rewrite_choices.md:382.1`; also in `the_world.md`
+
+### 2026-09-11: The flora assignment sheet records his Wastes notes.
+
+About: His notes on design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Wastes.
+
+> AB_GiantToxicFlower: poison forest
+> AB_ToxiBulb: 4 cells
+> AB_ToxiGrass: blue desert rare
+> AB_WeepingToxberry: 1 cell
+> BMT_Plant_Doomsprout: poison forest
+> BMT_Plant_EclipsusLeaves: miasma
+> Plant_TreePolux: 10 cells
+> PoisonPlantTallGrass: blue desert rare
+> PoisonShrub: .8 cells, propane lakes
+> VRE_PoluxBush: 4 cells
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json:1400.w1`
+
+### 2026-09-10: The fauna assignment sheet records his Wastes notes.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Wastes.
+
+> AA_AcanthamoebaGiganteaSmall: scarlands
+> AA_Eyeling: ocular
+> BMT_ColonyPustuleHornetQueen: The Rot
+> BMT_FleeceSpider: 0.6 cells
+> BMT_PustuleHornetQueen: The Rot
+> BMT_PustuleHornetSpawned: The Rot
+> GR_ParagonRat: This creature steals
+> GR_Spidercat: Spindley alien-like spidercat thing
+> SW_Electrictick: only scarlands
+> Toxalope: assailant dungeons
+> VAEWaste_Megatardi: Canyon Crawler scrapes along eating everything
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:2851.w1`; also in `creatures.md`
 
 ### date not recorded: a creature with a shell of waste, twenty cells wide
 

@@ -1,41 +1,43 @@
 # His own words: The Gelatinous Slime
 
-30 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+32 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 40: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
-- line 48: 2026-12-22: the nine slime animals are approved
-- line 56: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
-- line 66: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
-- line 76: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
-- line 88: 2026-11-22: the Slime's draw is both the raw slime cure and pit
-- line 96: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
-- line 102: 2026-11-20: the Slime's signature is the contact film, not the gene journey
-- line 112: 2026-11-10: a thrown slime chunk makes its victims struggle at once
-- line 122: 2026-11-10: a person grown back learns the truth, grieves and moves on
-- line 132: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
-- line 140: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
-- line 146: 2026-10-17: drinking slime ruins the mood and loosens the bowels for a day
-- line 154: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
-- line 162: 2026-10-17: people drink slime under the same rules as eating rotten food
-- line 170: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water (REPLACED)
-- line 178: 2026-10-16: natural slime is also slippery
-- line 184: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
-- line 192: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
-- line 198: 2026-10-02: raise someone from the last time they touched the slime
-- line 204: 2026-09-24: Yes to visitors standing on a slime map from the start
-- line 212: 2026-09-24: the slime biome has no patched donor things; we remake them
-- line 220: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
-- line 226: 2026-09-20: A creature that gets larger as it eats
-- line 234: 2026-09-20: a titanic green slime that swallows pawns whole
-- line 240: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
-- line 246: 2026-09-10: a scanner finds the spot, then becomes a one-use injection
-- line 254: 2026-09-01: the size of the vaults, and a new organic landmark
-- line 262: date not recorded: a titanic green slime that swallows pawns whole and grows
-- line 268: date not recorded: a thrown piece of slime is a terrible bomb
+- line 42: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
+- line 50: 2026-12-22: the nine slime animals are approved
+- line 58: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
+- line 68: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
+- line 78: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+- line 90: 2026-11-22: the Slime's draw is both the raw slime cure and pit
+- line 98: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 104: 2026-11-20: the Slime's signature is the contact film, not the gene journey
+- line 114: 2026-11-10: a thrown slime chunk makes its victims struggle at once
+- line 124: 2026-11-10: a person grown back learns the truth, grieves and moves on
+- line 134: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
+- line 142: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
+- line 148: 2026-10-17: drinking slime ruins the mood and loosens the bowels for a day
+- line 156: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 164: 2026-10-17: people drink slime under the same rules as eating rotten food
+- line 172: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water (REPLACED)
+- line 180: 2026-10-16: natural slime is also slippery
+- line 186: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
+- line 194: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+- line 200: 2026-10-02: raise someone from the last time they touched the slime
+- line 206: 2026-09-24: Yes to visitors standing on a slime map from the start
+- line 214: 2026-09-24: the slime biome has no patched donor things; we remake them
+- line 222: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+- line 228: 2026-09-20: A creature that gets larger as it eats
+- line 236: 2026-09-20: a titanic green slime that swallows pawns whole
+- line 242: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
+- line 248: 2026-09-11: The flora assignment sheet records his Slime notes.
+- line 258: 2026-09-10: a scanner finds the spot, then becomes a one-use injection
+- line 266: 2026-09-10: The fauna assignment sheet records his Slime notes.
+- line 283: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 291: date not recorded: a titanic green slime that swallows pawns whole and grows
+- line 297: date not recorded: a thrown piece of slime is a terrible bomb
 
 ### 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
 
@@ -243,6 +245,16 @@ as a design page recorded it, 2026-09-20, 1:00 PM PST, `concept:GelatinousSlime/
 
 as the ledger recorded it, on the ticket GELATINOUS_SLIME_MOD_1, 2026-09-10, 9:04 PM PST, `ledger:events:2026-09-11T04:04:07Z@7038:ownerSaid`
 
+### 2026-09-11: The flora assignment sheet records his Slime notes.
+
+About: His notes on design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Slime.
+
+> AB_LargeSlimyTree: 10
+> AB_SlimyPholiota: only the rot
+> AB_SlimyTree: 5
+
+as a design page recorded it, 2026-09-11, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/flora_assignment_register.decisions.json:1266.w1`
+
 ### 2026-09-10: a scanner finds the spot, then becomes a one-use injection
 
 About: He was speaking of the machine for the gene hunt in the Gelatinous Slime.
@@ -250,6 +262,23 @@ About: He was speaking of the machine for the gene hunt in the Gelatinous Slime.
 > It is a machine you hold that tells you WHERE you must go to extract (a scanner). Then you place it upon the slime, and it expends itself sucking up just the right parts of the slime, becoming an injectible. Then it is used up once used to inject.
 
 as a design page recorded it, 2026-09-10, 1:00 PM PST, `concept:GelatinousSlime/WORDS:12.w1`
+
+### 2026-09-10: The fauna assignment sheet records his Slime notes.
+
+About: His notes on design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json. The names identify the creatures or plants on that sheet. These rows were reviewed under Slime.
+
+> AA_DecayDrake: not here
+> AA_Helixien: not here
+> AA_Mime: Only assailant dungeons
+> AA_Plasmorph: not here
+> AA_Thunderbeast: blue desert
+> GR_Chickenrabbit: 0.5 cells
+> GR_Manbear: Helix territory only
+> AA_AcanthamoebaGiganteaHuge: Slime
+> AA_OvergrownColossus: The Slime (make the trees into slime trees)
+> AA_TeratogenicOriginator: Slime, tint green
+
+as a design page recorded it, 2026-09-10, 12:00 AM PST, `doc:design/Jawa/worldbuilding/review/fauna_assignment_register.decisions.json:2704.w1`; also in `creatures.md`
 
 ### 2026-09-01: the size of the vaults, and a new organic landmark
 
