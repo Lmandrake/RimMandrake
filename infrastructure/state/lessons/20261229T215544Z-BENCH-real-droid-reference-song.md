@@ -1,0 +1,2 @@
+A clip filed as a real recording can hold something else: yt_pit_droids_7G4fec-z8qs.wav is a rock song and mi_gonkers.wav is a dance loop, and the droid voice panels of Dec 18 counted both as real pit droid and Gonk recordings. Check what a downloaded reference holds (spectrogram, or Gemini asked what it hears) before a panel or a classifier uses it as truth.
+home: /home/mandrake/dev/MandrakeAudio/droid_judge/REPORT.md
