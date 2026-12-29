@@ -512,3 +512,14 @@ All 17 findings of the fresh attack are answered in HanSolo main `5d2277d19f`: `
 - **The checks now fail when they should** [measured]. `make_patches.py check` reads every claim from the XML; 13 planted faults each turn their own check red (`tools/test_checks.py`, 14 of 14). The campaign's four checks each go red on a fault planted in the law or the world (`tools/test_campaign.py`, 4 of 4).
 - **The honest campaign is thinner** [simulated, 200 campaigns of 260 days, prices and purse from ECONOMY]. Results: road 200 of 200; no arms race 197; **no wall 131; no dead season 152.** The walls are a Tusken water party on a dry stop, where the water cannot be paid (QUESTIONS 6 asks him). The dead seasons fall in the 18 biomes that have no nuisance yet (LIVING_WORLD's work). The road passes only because the second engine quest yields a multi-analyzer (PICK); without it the road fails 163 of 200.
 - **Thin:** the C# (the law's points, the Reach counter, the shapes) and the ship's quests are not written. A second fresh attack on the repairs is under way.
+
+## LIVING_WORLD: done, 2026-12-29 5:20 AM PST
+
+A second fresh Opus attacked the repairs of law 1.1. HanSolo main b2f7175d2 answers it in `ATTACK.md` ("Attack 2") with law 1.2. The branch `normalization-living-world` 4863a1e6d holds the regenerated patches: 863 operations, offline checks 8 of 8 PASS. No game ran.
+- **The checker had still passed five planted faults; now no planted fault of either attack passes** [measured]. The new check 8 reads every value the XML writes under its own def, parent and biome, and every mod name. On a copy carrying the 8 faults of both attackers, checks 7 and 8 FAIL with 9 faults named.
+- **The giants come as often as the law says, on the game's own fill** [sim]. The fill spawns whole groups until the weight is full, so a sparse map held up to twice the old formula. Now a thousand maps are filled the game's way. 33 of the 33 solvable giants come within 10% of their target, the sea giants among them, and the krayt is left as ruled.
+- **Ruled-tame beasts stay tame** [measured]. 58 of our beasts keep their own easy taming: the chellow, the gripper, the suush (now "easy", as ruled) and more. Beasts authored to eat nothing keep their numbers: the sand-buster castes and the fungus-walked shambles.
+- **Thin:**
+  - validate_patch.py has not run on the final generation.
+  - The Rust Cathedral's census lost its two machine kinds, so its vozzik keeps today's commonality.
+  - The hunting and breeding half of the year model is printed and not judged.
