@@ -71,3 +71,15 @@ The game's copy is not the finished planet: 33 mods are not the shipping list. T
 - **An empty panel on a clicked tile** is the stop `rivers-missing-from-the-maps`: `./maptable river mend here`.
 - **The user states a new rule.** One new entry in `src/RimMandrake/Utils/maptable/promises.py` with its planted fault in
   `selftest_maptable.py`; the head of the first file says how. `./maptable check` then names every tile that breaks it.
+
+## Tickets that join the sitting (ticket sweep 2026-12-28)
+
+These open tickets are worldmap work. Read each with `rimflow show <ID>` before the sitting.
+
+- `BIOME_PAINT_ONCE_AT_THE_END_1`: the final paint, which applies the list of the sitting.
+- `WORLD_REMAKE_FINAL_STEP_1`
+- `BIOME_LANDMARK_REFINEMENT_1`
+- `WORLDMAP_DOCS_PASS_1`
+- `MINERAL_MATRIX_DESIGN_ROUND_TWO_SPARSER`: the user's review of the rebuilt mineral matrix still waits.
+
+Enforcement: none, a list of agenda items for a sitting that the Conductor runs.
