@@ -395,6 +395,7 @@ def t_a_thing_on_a_replaced_line_brings_the_new_line_only(self):
     db.commit()
     code, out = self.ask("tell me of Glowglass Kiln")
     self.assertEqual(code, 0, out)
+    self.assertIn("The Kiln was a Hutt town", self.part(out, "true"))
     self.assertNotIn("Wookiee", out)
 
 
