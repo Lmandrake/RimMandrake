@@ -1,0 +1,21 @@
+# Stillsand: what the old tickets leave to its history
+
+One line for each ticket that was open on 2026-12-28, written by Gemini from the ticket and its ledger history. A line is history, not a claim that the thing works now. All mods: `design/RimMandrake/ticket_history_2026-12-28.md`.
+
+- 2026-09-26: 2026-09-20/26: Ported 96 of 109 SWBestiary desert defs; art review sheet rebuilt 2026-12-08, leaving art/name verdicts, texture wiring, and biome table rewiring. `DESERT_FAMILY_PORT_EXECUTION_1`
+- 2026-10-01: 2026-10-01: Live-proof bundle for muurrok beam, soorrak job-loop log, and RimPlace stuffless things; A3 passed 2026-10-10 and Stillsand 0.2.0-0.3.8 proved beam and flight live. Commit f591714e56f9. `LIVE_ROUND2_FIXES_PROOF_1`
+- 2026-10-01: 2026-10-01: Wild soorraks on 1.6 sat stuck in Wait_MaintainPosture; Stillsand on 1.7 now has RM_SoorrakSoar with soorraks soaring circuits and returning. Commit 158c9ce595b1. `SOORRAK_INSTANT_JOB_LOOP_1`
+- 2026-10-01: 2026-10-01/07: Built Stillsand cave preservation, RM_GrownBiosilicaWall ring, drip, and tribal mark (passed A1); fluff cuts removed tribal mark 2026-10-23 and drip was rebuilt in 0.1.3/0.1.4. Commit d55891d0151c. `STILLSAND_CAVE_AS_PLACE_1`
+- 2026-10-01: 2026-10-01: Requested live proof of Stillsand cast (zuurrik, loomma, soorrak), hourbloom decision, and replacing 4 placeholder renders; zuurrik art is still a stand-in on 2026-12-24. Commit cc4bc992243. `STILLSAND_CONTENT_LIVE_PROOF_1`
+- 2026-10-01: 2026-10-01: Requested live dune gale proof plus caravan water skins, track-grid wipe, hiss, and hourbloom seeding; all built and gale passed live 2026-12-24. Commit d5b8439fc910. `STILLSAND_DUNE_GALE_LIVE_1`
+- 2026-10-01: 2026-10-01: Requested live proof of RUT_KraytAttack, RM_MuurrokEmergence, and RUT Long Hunger; muurrok is done in Stillsand 0.3.7 and krayt fired 2026-10-01, leaving Long Hunger untested. Commit 136c287f50b6. `STILLSAND_EVENT_CREATURES_LIVE_1`
+- 2026-10-01: 2026-10-01: Remainder of glass/lens chain (krayt lens, goggles recipe, fine sand/oven art, live proof); cut by owner's 2026-12-28 SUN_MACHINES.md card. Commit 675cf20cb57a. `STILLSAND_GLASS_CHAIN_REMAINDER_1`
+- 2026-10-01: 2026-10-01/07: Verified Stillsand precious caves live across 10 maps (10/10 mouths facing away from sun) and passed A1; bars 1 and 9 are working on 1.7. Commit 6236731d649b. `STILLSAND_PRECIOUS_CAVES_LIVE_1`
+- 2026-10-01: 2026-10-01/07: Built RM_SandSieve carried-tool chore sifting glass sand to fine sand (passed A1); cut by owner's 2026-12-28 SUN_MACHINES.md card. Commit b8acc0dc0532. `STILLSAND_SAND_SIEVE_CHORE_1`
+- 2026-10-01: 2026-10-01: Remainder of sand-swim kit (wake tracks, drift depth, qorrax/duumma/drazzik, thumper, sand fishing, Listening, live proof); built in mod and bars 4-7/12 passed live. Commit cedf80136911. `STILLSAND_SAND_SWIM_REMAINDER_1`
+- 2026-10-01: Built Stillsand skeleton tracks, art, ribs shadow, giant bone salvage, and horizon warnings (Oct 2026); dune burial was cut Oct 23, 2026, and Stillsand 0.3.8 landed Dec 24. Commit 225fd2245dd1. `STILLSAND_SKELETONS_REMAINDER_1`
+- 2026-10-01: Built Stillsand solar still and wringing still (Oct-Dec 2026), then owner card 2026-12-28 cut sun glass, pearl lens, and separate wringing still, moving one sun still to FlowWorks. Commit 8b7442ef5a03. `STILLSAND_SOLAR_STILL_1`
+- 2026-10-01: Built Stillsand sun lance heliostat turret in Oct 2026 (77249dbc9121, RM_SunLance), then 2026-12-28 SUN_MACHINES.md moved it out of Stillsand to the Jawa tech tree. Commit 77249dbc9121. `STILLSAND_SUN_LANCE_1`
+- 2026-10-01: Live-verify ticket (Oct 2026) for Stillsand latitude sun, solar panels, glare-blind/goggles, mirage, and wind lock; passed Nov 15, then Dec 15 test found night still fell without Alien Worlds. Commit 158c9ce595b1. `STILLSAND_SUN_LIVE_VERIFY_1`
+- 2026-11-16: 2026-11-16: Requested removing WaterScore/WettestBody hydration ranking from swimmer/Muurrok prey selection while keeping hunts, droid immunity, and thumper draw. `STILLSAND_PREY_SELECTION_EXCLUDES_WATER_RANKING`
+- 2026-12-10: 2026-12-10: Flagged Gaanok inspect text claiming it never attacks while its race used slow predator AI. `STILLSAND_ALIGN_GAANOK_INSPECT_TEXT_WITH_PREDATOR_AI`

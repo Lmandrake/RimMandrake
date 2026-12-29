@@ -1,0 +1,22 @@
+# FlowWorks: what the old tickets leave to its history
+
+One line for each ticket that was open on 2026-12-28, written by Gemini from the ticket and its ledger history. A line is history, not a claim that the thing works now. All mods: `design/RimMandrake/ticket_history_2026-12-28.md`.
+
+- 2026-09-25: Filed 2026-09-25 for the four found industrial liquid works (desal, detox, tar refinery, pumping station) in Wrecked-Kludged-Refurbished grades; built and passing bar 21. Commit 15d89addcf7f. `LIQUID_INDUSTRY_SETPIECES_1`
+- 2026-09-25: Requested in Sep 2026 for ambient steam rising from Pyrelands rivers, then moved into FlowWorks as RiverSteamHook.cs and passed live in bar 41 (steam 4/4) in Dec 2026. Commit 53d8a9abf3cb. `RIVER_STEAM_ANIMATION_1`
+- 2026-10-18: Raider trench crossing (jump packs, ladders, shallow fill breach, siege bypass) was built Oct 2026; ladders, jumps and sieges passed, while A3 fill-causeway breach failed 2026-10-24. Commit 5516b15f25. `RAIDERS_TRENCH_BUILD_BREACH_AND_JUMP`
+- 2026-10-24: Filed 2026-10-24 from GPT review: drowning escape check reads bridge deck height instead of floor-band depth, letting a pawn under a bridge avoid drowning. `DROWNING_ESCAPE_FIX_READS_DECK_ABOVE`
+- 2026-10-24: Filed 2026-10-24 from GPT review: all four industrial ruin scatters require Environmental Hazards without declaring it, blocking standalone FlowWorks progression. `INDUSTRIAL_RUINS_FIX_HIDDEN_EH_DEPENDENCY`
+- 2026-11-05: Filed 2026-11-05 from code review: liquid refused during HandOverTakenCells onto a full or mismatched dug/lake cell may stay on the sheet forever. `REFUSED_HANDOVER_DRAIN_FIX_PUDDLE_OVERSTAYS`
+- 2026-11-13: Requested in Nov 2026 so black rain and any heavy rain fill open moats and water tanks, moved to FlowWorks and passed live as bar 13 in 0.3.6. `RIMMANDRAKE_BUILD_BLACK_RAIN_FILLS_MOATS_TANKS_STAY_DRY`
+- 2026-11-14: Filed 2026-11-14 after owner feedback to consolidate FlowWorks dig, fill, repair and depth orders into one UI for 0.2.0; built as the single Dig / Fill panel and passing bar 14. `RIMMANDRAKE_DESIGN_FLOWWORKS_DIG_INTERFACE_CONSOLIDATION`
+- 2026-11-14: Owner ruled 2026-11-14 all wetness becomes one thin film, with mud under drained lakes, per-terrain wet/dry looks (Tile/Cement unchanged), and a spilled-water sweep into open pits. `RIMMANDRAKE_DESIGN_SPILLED_WATER_WET_GROUND_ONE_STATE`
+- 2026-11-14: On 2026-11-14 the owner wanted loose-ground dig refusals on all dig paths, pit mouse-over naming original ground, and later slumping loose walls with wall linings. `RIMMANDRAKE_REFUSE_PITS_IN_LOOSE_GROUND_EVEN_BY_BRIDGE`
+- 2026-11-14: On 2026-11-14 the owner wanted powered electronics and batteries under conductive liquid to short and explode via vanilla TryShortCircuitInRain. `RIMMANDRAKE_SHORT_DROWNED_ELECTRONICS_LIKE_RAIN_DOES`
+- 2026-11-20: Owner card 2026-11-20 deferred moving water (waves and ripples by depth) to 0.2.0; carried into bar 31 ripples fault and VISION.md Phase B/C froth and ocean swell. `RIMMANDRAKE_DESIGN_FLOWWORKS_WATER_WAVES_FOR_THE_NEXT_VERSION`
+- 2026-11-23: Owner card 2026-11-23 deferred three pawn-in-liquid visual picks to 0.2.0: B tide mark on exit, C surface reaction (rings, tar furrow, wet prints), D dim body under clear water. `RIMMANDRAKE_ADD_LIQUID_TIDE_MARK_SURFACE_REACTION_AND_BODY_UNDER_SURFACE`
+- 2026-11-23: Merged 2026-11-23 for FlowWorks 0.2.0 to build the powered fountain loop (spilling to a ditch and pumped back) with finished art; built and passing bars 8 and 9. `RIMMANDRAKE_BUILD_FLOWWORKS_FOUNTAIN_LOOP_ART_FOR_ZERO_TWO`
+- 2026-11-23: Merged 2026-11-23 for FlowWorks 0.2.0: thin-film wetting two squares beside canals, wetness inspection, and sheet soak into Explosive Growth; built and passing bars 10 and 11. `RIMMANDRAKE_BUILD_FLOWWORKS_THIN_FILM_WETTING_FOR_ZERO_TWO`
+- 2026-11-23: Merged 2026-11-23 for 0.2.0: add offline SelfTest pins for toss-flame range/relight, fetch-fallen fire window/key, liquid drill power when off, and colonist/canal liquid coating. `RIMMANDRAKE_PIN_FLOWWORKS_FOUR_UNWATCHED_LAWS_FOR_ZERO_TWO`
+- 2026-11-23: Merged 2026-11-23 for nine unrun live checks plus an unfixed 4 m brim-full geyser soaker visibility/non-swimmer bug and unverified bridge railings against blast throws. `RIMMANDRAKE_PROVE_FLOWWORKS_NINE_LIVE_ROWS_OWED_ONE_VISIT`
+- 2026-11-23: Merged 2026-11-23 for 0.2.0 art polish: custom RM_Gravel pile art, sunk-geyser bubble plume art, Modern hose reel paid-out tail colour check, and shared style-menu icons. `RIMMANDRAKE_REDRAW_FLOWWORKS_FOUR_PLACEHOLDER_ARTS_FOR_ZERO_TWO`
