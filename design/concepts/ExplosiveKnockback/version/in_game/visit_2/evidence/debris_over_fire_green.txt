@@ -1,1 +1,0 @@
-GREEN: 16 light and debris graphics, 0 out of order

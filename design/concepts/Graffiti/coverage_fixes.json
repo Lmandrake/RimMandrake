@@ -1,9 +1,0 @@
-{
- "against": "rm-coverage-judge-1794940039",
- "claims": [
-  {
-   "gap": "g1",
-   "evidence": "fix 6c7d175b52 (on origin/main; item RIMMANDRAKE_MEND_GRAFFITI_SOAK_SCENE_SUM_HIDES_TAXED_PAWN, closed): scenes.json sc_lived_in_soak expect now tests each colonist's negative Graffiti mood total (negative thoughts only, positive not netted) for SHAPE, not size: it must return to zero between stories and is not held on most days of weeks two and three whatever its source (a rotating run of marks counts like one mark that stays); only mockery-of-that-colonist and departing-raid-mark days are excused, listed per colonist; no size comparison against the forced control remains. The control (painting forced hourly, read per colonist) expects the sensitive and clean-freak colonists to hold a total that does not return to zero, and rules out an instrument that compares size against the forced cap and misses a small daily debuff (e51, k6). Acceptance test: python3 design/concepts/Graffiti/acceptance/soak_scene_shape_not_size.py design/concepts/Graffiti/scenes.json prints PASS (13 checks) at HEAD; on 6c7d175b52^ it prints FAIL 8 of 13 (measured this run). No bar's words changed (scene text only)."
-  }
- ]
-}
