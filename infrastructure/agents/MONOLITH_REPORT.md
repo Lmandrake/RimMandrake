@@ -290,3 +290,11 @@ The user ordered and authorized it at 10:51 PM PST. Pull, then read and start `i
 - Account [measured 12:05 AM]: genai GovCloud 21% left (22% at 11:03 PM).
 - Started: **ECONOMY** (12:22 AM), **LIVING_WORLD** (12:23 AM), **THREAT_AND_PROGRESS** (12:23 AM), the same way (tmux `norm-<job>`, `/Users/mandrake/ClaudeWork/rimmandrake/norm-<job>/`).
 - Six loops run now with the balance job. The account is read every hour; the lowest job stops first if it cannot carry all to their first full table.
+
+## PEOPLES_AND_FAITHS: the law stands and the rows stand, 2026-12-29 12:35 AM PST
+
+HanSolo `concepts/WholeGame/normalization_2026-12/PEOPLES_AND_FAITHS/` on main: `THE_LAW.md` (7c27cdc69), `tools/peoples.py` and `tables/` (00ce294e2). `peoples.py check tables`: 12 of 12 PASS [measured].
+- **No hatred of the lore exists in the game today** [measured: 1.7 `Faction.TryMakeInitialRelationsWith`, decompile]. Every pair of peoples starts neutral at 0 unless a flag forces it. The Blackstar (`Pirate`, permanentEnemy) is at war with every people, and the Tribes (naturalEnemy) with all. The law sets each pair by named reasons, for example Hutts and Wildsteam hostile, Moot and Junkers hostile, Hive and Free Droids allied, and the Deepwater never on a side.
+- **The race shares follow his letters with new weights** (A 30, S 6, R 1, R capped at 6% and S at 35%). The old 0.30/0.10/0.03 weights would make 47% of the Tribes outsiders [computed]; the new ones make them 94% Tusken. Races are placed by rank: a Hutt is only ever the lord, the Gamorrean and Nikto are the muscle, and the Director is an Arkanian.
+- **The faiths' positions on the light agree with where the peoples live** (mean arc of their settlements from the sun's point [measured]: Hive 40, Empire 44, Tribes 46 ... Junkers 82, Helix 105). Five memes break a ruling or the people's own daily work, among them the Junkers' Cannibal (he ruled "Only ever a rumour") and the Hutts' Gladiator (their guards carry blasters). All five go.
+- Next: look.html, QUESTIONS.md, SEAMS.md, the fresh attack, patches on branch `normalization-peoples-and-faiths`. No game ran.
