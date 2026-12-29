@@ -645,3 +645,15 @@ HanSolo main `3a325be9d`, `concepts/WholeGame/alignment/`: `look.html` (open it)
   - 36 beasts are never downed by an E-11 within 2,000 hits.
 - **The ship as a researcher** (PICK curve, needs C#): Deep comes at day 176 against 204 without urns; a clan that reads urns and gets nothing back reaches it at 216.
 - **Open:** paper maps, the hunting model's mend and the cause of the simulator's 92 of 103 are still with their helpers. The attack by a fresh Opus comes next.
+
+## ALIGNMENT: the attack is answered, 2026-12-29 3:30 PM PST
+
+HanSolo main `06621578b`, `concepts/WholeGame/alignment/`. A fresh Opus attacked the page from 2:00 to 3:00 PM; `ATTACK.md` holds its report word for word and an answer under each Problem. A second fresh attack is running.
+- **The worst fault it found was the glance's own** [measured]: it dropped measured zeros, so the food row read "in" while 20 of 27 biomes are out. A row of many subjects now says how many are out ("20 of 27 out"). After the repair 11 of 17 ratios sit outside their band.
+- **The check passed 15 of 17 faults the attacker planted.** It now rereads the tables and the pages themselves. All 17 of the attacker's plants go red, and its own selftest plants 23 and sees 23 [measured].
+- **The 400 real maps were made again** [measured]: a paused game never refreshes a tile's cached temperature, so the first 400 all read the first tile's weather. Now paper and game agree on all 32 biomes. Five biomes held no animal on any of 10 maps: Chill Crater, three seabeds and the Jawa background water.
+- **What the graphs now say** [simulated]:
+  - The patches make 35 beasts immune to the E-11, nine of them small: crispling, lava snail, julmox and others. They are asked of the balance job in `SEAMS.md`.
+  - Ion does not stop 12 mechanoids and 28 vehicles alone.
+  - Capped at what a trader can pay (about 40 silver a Jawa-day), crafting, hunting and trading tie, and salvage, the Jawa's own trade, earns 20.
+- **Thin:** the hunting model passes the base game's biomes only with vanilla beasts, and wild animals never breed in 1.7 [read in the decompile], so the law's "dies out" check cannot pass anywhere. The ship as a researcher is a PICK curve that needs C#.
