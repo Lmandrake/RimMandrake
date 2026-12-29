@@ -411,7 +411,7 @@ HanSolo `concepts/WholeGame/normalization_2026-12/ECONOMY/` on main (1d063e8a0, 
 
 The attack by a fresh Opus is running.
 
-## FACTION_KITS: done, 2026-12-29 3:58 AM PST
+## FACTION_KITS: done, 2026-12-29 3:50 AM PST
 
 HanSolo main adddfc2ae, `concepts/WholeGame/normalization_2026-12/FACTION_KITS/`, holds every part of the hand-over: `THE_LAW.md`, `look.html`, `QUESTIONS.md` (6 picks), `ATTACK.md`, `SEAMS.md`, `tables/` and `tools/`. The patches are on branch `normalization-faction-kits` (99c6567ba). Every number is [simulated], n=200, at the balance job's prices. No game ran.
 - **Two attacks, both answered.** The first, on the law, filed 14 findings. The second, on the repairs, filed 9. The check now faults 8 of 65 kinds, from 45 today.
