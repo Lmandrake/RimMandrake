@@ -357,3 +357,17 @@ HanSolo `concepts/WholeGame/normalization_2026-12/LIVING_WORLD/` on main (548300
 - **Our beasts scatter far off their bodies, and the law pulls them in** [measured]. Of our 609 beasts, 434 eat outside ×0.8 to ×1.25 of their size's food. The gorrask (size 15) eats 0.02 a day and goes to 2.4; the sipper (0.08) eats 1.6 and goes to 0.16. 274 beasts move in wildness and 33 gain meat by the square (a storm sando 1,680 → 20,160). Only 6 change trainability, each by canon or a ruling: the greater krayt can no longer be trained, and the eopie and tauntaun become mounts.
 - **Ten countries have no wild forage** [simulated, the plant balance is the one check the model passes on the base game's own forests]. The Grey Sea, the Scald and the Twilight Sea have no edible wild plant at all. The Sump's plants are all `NeverForNutrition` (chemotrophs on tar), so its 18 sump mice have nothing to graze. The Contagion's grazers want 8.7 a day against 1.7 regrown, and the Long Shade's 2.2 against 0.5. This is a finding for the owner, not a patch: the mend is new edible plants or new food (tar, slime, light), and both are design.
 - **Thin:** the hunting and breeding part of the year fails even the base game's forests, so it is printed and not judged. The class of each beast is a Sonnet reader's, checked on 22 rows. The light of each biome is the bench's glow curve. 52 one-biome drops and the giants' commonality wait for a load to prove them.
+
+## FACTION_KITS: the rows stand, and the attack is answered, 2026-12-29 3:05 AM PST
+
+HanSolo main a7068c1f5 holds the pages, in `concepts/WholeGame/normalization_2026-12/FACTION_KITS/`: `ATTACK.md`, `THE_LAW.md`, `look.html` (sections 8 and 9 are new), `SEAMS.md` and the tables. The patches are on branch `normalization-faction-kits` (f08390515): 12 people files and the new `ZZ_FactionKits_Groups.xml`. `check_patches.py` passes on them: 64 kinds, 389 field operations. Every number is [simulated] by the generator model, n=200, at the balance job's prices. No game ran.
+- **The rows stand.** The check now faults 8 of 65 kinds, from 45 today (11 before the attack). Outside the band without an argument: 18 today, 7 proposed. Bare-handed: 16 today, 2 proposed (the Hutts, on purpose).
+  - New checks hold three things: no kind loses cover on any body group (`tools/cover.py`); no implant money buys nothing or a Mindscrew (`tables/implants.csv`); every price the kits lean on is carried by the balance branch's price patches (`tools/pricedep.py`).
+- **A fresh Opus attacked, with 14 findings, and all 14 are answered** (`ATTACK.md`). The strongest:
+  - Without the balance price patches, five kinds walk in bare-handed. Now checked: the kit patches load with the price patches.
+  - Outside raids, every Tusken was a plain-game tribal in plate armour. The Tribes' peaceful, settlement and guard groups are now Tuskens, masked 100%.
+  - The uniform rule stripped the stormtrooper's arms. Cover is now counted by body group.
+  - Implants bought troopers a Mindscrew. The Mandalorian's beskar could be stripped; now it cannot (beskar only through quests).
+- **The seams are answered** (`SEAMS.md`):
+  - THREAT_AND_PROGRESS: the breacher, visitor and giver at combatPower 140, 120 and 80; the raid tiers' kit in `tables/tiers.csv` (10 of 39 tiers still have no kind).
+  - PEOPLES_AND_FAITHS: every Tusken masked; the Wookiee wears only his bandolier; the Hutt flophat is never given, since 1.7 gives faith clothing only to a kind with no required piece.
