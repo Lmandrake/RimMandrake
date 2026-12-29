@@ -355,7 +355,7 @@
    }
   },
   {
-   "statement": "The skarrid is a still hunter that looks like the bulge of the great beast, only smaller and a little wrong (card of 2026-09-24). [SFAUNA:295-297]",
+   "statement": "The skarrid is a still hunter that shows as a small bulge in the tar, a little wrong (card of 2026-09-24). The sleeping tar beast shows only bubbles since 2026-12-27, so the skarrid copies it no longer. [SFAUNA:295-297] [ANSWERS:16-21]",
    "sources": {
     "SFAUNA:295-297": {
      "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md",
@@ -363,6 +363,17 @@
       "8. **The skarrid may mimic the beast-bulge** — decision taken by question",
       "   card, 2026-09-24: **yes, smaller and subtly wrong** — the false alarm is",
       "   the biome teaching. Applied to row 8's art brief."
+     ]
+    },
+    "ANSWERS:16-21": {
+     "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md",
+     "text": [
+      "\"OF course it shouldn't slowly cover the object, then totally conceal it, THEN reveal a bulge, then hide the bulge... it should be monotonically concealed. The covering by the material should be leaving a bulge behind, so that by the time it's covered it's a bulge. Then the bulge receeds as it is more covered. Right? The trick is some things are more like 2D objects laying on the ground, and others have real height (such as trees). So this needs a little thought. Tar beast should just show bubbles while it breathes.\"",
+      "",
+      "- **What shows a covered thing (question 1):** the surface keeps its shape. Concealing goes one way only: the cover piles up against the thing while it covers it, so the bulge is",
+      "  whole at the moment when the last bit goes under; then the bulge only gets lower and softer. Uncovering is the same in reverse.",
+      "- **Height matters:** a flat thing and a tall thing are covered in different ways. The design owes this thought.",
+      "- **The sleeping tar beast (question 4):** only bubbles while it breathes. No swell of the tar, no dome, no picture of a body."
      ]
     }
    }
