@@ -168,10 +168,17 @@ RUNGS = {
 # last (its account is the scarcest). Not a limit: every provider on the rung is offered before the next rung.
 STEP_ORDER = ("codex", "gemini", "claude")
 # The Codex art model: known to the table (so a store row and a launch may name it) but on NO rung, so the climb never offers
-# it to a stuck non-art run. Danger guarded: GPT-6.3 Astra is reserved to art (the owner, S20261221T071816Z-3ee5, 2026-12-20
+# it to a stuck non-art run. Danger guarded: GPT-6.3 Astra is reserved to art outside HanSolo (the owner, S20261221T071816Z-3ee5, 2026-12-20
 # 11:18 PM PST: "please utilize that model when calling Codex for art"); codex_art_model.py reads which model art uses from
 # the control store (role codex-art); this entry only says the name is a real Codex model that takes the CLI's levels.
 CODEX_ART_MODELS = ("gpt-6.3-astra",)
+# HanSolo only (owner, 2026-12-28). Do not add these specialists to the general climb.
+HANSOLO_CODEX = {
+    "fable": CODEX_ART_MODELS[0],
+    "opus": RUNGS[2]["codex"]["model"],
+    "sonnet": RUNGS[1]["codex"]["model"],
+    "pictures": "gpt-6.1-terra",
+}
 _NO_MODEL = (None, "", "inherit", "config", "default")      # a Codex or Gemini run with no named model runs rung 1's
 
 

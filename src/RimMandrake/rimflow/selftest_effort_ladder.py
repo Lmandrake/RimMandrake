@@ -517,6 +517,14 @@ def t_a_launch_without_effort_is_red():
           (LP.effort_code([E, NE]), LP.effort_code([E, LP.BLIND]), LP.effort_code([E])) == (1, 3, 0))
 
 
+def t_hansolo_routes():
+    check("HanSolo has only the requested lead, readers and picture model",
+          EF.HANSOLO_CODEX == {"fable": "gpt-6.3-astra", "opus": "gpt-6.2-sol",
+                                "sonnet": "gpt-6.1-sol", "pictures": "gpt-6.1-terra"})
+    for role in ("fable", "pictures"):
+        check("no general climb to " + role, EF.rung_of("codex", EF.HANSOLO_CODEX[role]) is None)
+
+
 def t_every_launch_in_this_tree_states_effort():
     # the tree is read by the style door on each change and by the row `launch_permissions.py launches` (whole when the
     # reader or a FOLLOWED module changes, and in the nightly); here the reader reads the launches the brief named
@@ -535,7 +543,7 @@ def t_every_launch_in_this_tree_states_effort():
 
 
 def main():
-    for t in (t_a_launch_without_effort_is_red, t_every_launch_in_this_tree_states_effort,
+    for t in (t_hansolo_routes, t_a_launch_without_effort_is_red, t_every_launch_in_this_tree_states_effort,
               t_one_table_fable_low_others_high, t_the_messenger_window_is_low, t_the_conductor_window_is_medium,
               t_a_window_launch_reads_the_store_once,
               t_a_hard_fable_run_starts_high,

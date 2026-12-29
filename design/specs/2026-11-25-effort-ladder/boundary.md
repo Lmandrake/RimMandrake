@@ -136,3 +136,10 @@ The card of 2026-11-25 ("a Fable run on stuck work: High") still holds for these
 The selftest runs the real table, the real launch lines and the real ladder against a temp run-record dir and a fake
 launch. The way a window raises its own effort is a CLI behaviour; it was measured once in a real window (above), and
 the selftest checks only the skills' frontmatter, not the CLI.
+
+## HanSolo's Codex choices (2026-12-28)
+
+The HanSolo brief gets the two Sol rungs, Astra for the lead and Terra for a second look
+at pictures. Neither specialist enters the general stuck-worker climb. The lead judges
+the build, bars and pictures. The start effort is high. Checked by
+`selftest_effort_ladder.py` (`t_hansolo_routes`).
