@@ -11,10 +11,14 @@ dir); the tree check reads this repo as ./publish does.
 import json
 import os
 import re
+import runpy
 import stat
 import subprocess
 import sys
 import tempfile
+from contextlib import chdir
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -523,6 +527,39 @@ def t_hansolo_routes():
                                 "sonnet": "gpt-6.1-sol", "pictures": "gpt-6.1-terra"})
     for role in ("fable", "pictures"):
         check("no general climb to " + role, EF.rung_of("codex", EF.HANSOLO_CODEX[role]) is None)
+
+    # The launcher lives in the separate HanSolo checkout.
+    solo = Path(os.environ.get("HANSOLO_HOME", Path.home() / "hansolo"))
+    launcher = solo / "harness/codex_bin/codex"
+    if not launcher.is_file() and "HANSOLO_HOME" not in os.environ:
+        print("SKIP HanSolo lead argv: %s is unavailable" % launcher)
+        return
+
+    with tempfile.TemporaryDirectory(dir=TMP) as folder:
+        run = Path(folder)
+        (run / "CLAUDE.md").touch()
+        (run / "run.env").touch()
+        (run / "metrics").mkdir()
+        env = {"PATH": "/usr/bin", "HS_NUMBER": "1", "HS_TAG": "test", "HS_START": "0"}
+        door = SimpleNamespace(launch_home=lambda *_: (run, "", None),
+                               child_env=lambda *_: env,
+                               find_codex=lambda _: "/fake/codex")
+        account = subprocess.CompletedProcess([], 0, "yes: codex has 80% left")
+        with (chdir(run),
+              patch.object(Path, "home", return_value=run),
+              patch.object(sys, "argv", [str(launcher), "lead", "-m", EF.HANSOLO_CODEX["fable"]]),
+              patch.object(sys, "path", sys.path.copy()),
+              patch.dict(sys.modules, {"gpt_door": door}),
+              patch.object(subprocess, "run", return_value=account),
+              patch.object(os, "execve") as launch):
+            runpy.run_path(str(launcher), run_name="__main__")
+
+    launch.assert_called_once()
+    argv = launch.call_args.args[1]
+    model = argv[argv.index("-m") + 1]
+    effort = [value for flag, value in zip(argv, argv[1:]) if flag == "-c" and value.startswith("model_reasoning_effort=")]
+    check("the HanSolo lead launches Astra at high effort",
+          (model, effort) == ("gpt-6.3-astra", ['model_reasoning_effort="high"']), (model, effort))
 
 
 def t_every_launch_in_this_tree_states_effort():
