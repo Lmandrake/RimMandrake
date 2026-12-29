@@ -1,0 +1,1 @@
+walk.py begin loads a walk save with ignoreModCompatibility, so a build deployed with tools/deploy.sh alone (without the run's FIRST_MODS and EXTRA_MODS from tools/start.sh) opens the walk with half its mods and says READY (Work Animations, 2026-12-29). Compare the save's modIds with ModsConfig activeMods before the load.
