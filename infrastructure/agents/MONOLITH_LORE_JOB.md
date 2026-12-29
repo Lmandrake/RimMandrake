@@ -43,3 +43,15 @@ Each finished mod owes a fresh Claude reader for each text that a player reads, 
 `next_step.py look` also names the mods with review findings that nobody works on, for example JawaPeople with 15 findings. Claim one mod, read its findings, and close each finding that a program or a reading can prove, with its test red first. Write for each finding that needs a live look the one command that shows it, and leave it open. Never write DONE for a mod with an open finding. Land in the builder's own run folder, one commit for each mod.
 
 Order when something must wait: part 1, part 3, part 2, part 4, then the balance job.
+
+## The line of Codex is closed: Monolith is now the one writer of the lore database
+
+Codex closed its line at 8:59 PM PST on Dec 28 2026 (`cef9a30b9488`; its last fresh set: 151 RIGHT, 0 WRONG, 2 MISSED of 153). From now on Monolith mends. Do these steps in order:
+
+1. **Run the held-back questions now**, before any mend, on the newest main. Write the score in `MONOLITH_REPORT.md`.
+2. **Ask the 52 verified faults of `FAULTS.jsonl` again.** Mend each one that still fails, WRONG first, with a regression test each.
+3. **Put the shipped text of the absent mods in `design/truestore/names/game.jsonl`**: 638 described defs, among them all defs of 35 mod folders. Make a check that goes red when a shipped mod with described defs is absent, because each new mod opens this hole again.
+4. **Make a long question print a short answer.** The Codex report measured a median of 13.3 s and about 110,000 characters in its last fresh set. A worker that asks pays for each character. Print the lines that answer first, then a count of the rest and the command that prints it. The danger to guard: a cut must never hide a newer word of the user or an OPEN mark (11 of your 52 faults were a quote cut before its answer).
+5. **Mend misspellings** (8 of your 52 faults, for example "keal hoyst"): try the near names before the answer "nothing".
+
+Close with a fresh blind set, and report RIGHT, WRONG, MISSED, the median time and the median length.
