@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lore_score.py: `./lore score [mine|fresh]` runs the 60 test questions (design/truestore/names/questions.jsonl).
+"""lore_score.py: `./lore score [set]` runs the kept test questions (design/truestore/names/questions.jsonl).
 
 Each question holds its true answer and the lines that give it. Three searches are scored on what a reader sees printed:
   grep   the lines that hold every word of the question (word stems), as an agent searches by hand
@@ -7,6 +7,8 @@ Each question holds its true answer and the lines that give it. Three searches a
   lore   ./lore as it is
 A question passes when a right line is printed. newer_over_older: the newer one is printed, and the older one is absent, stands
 after it, or says REPLACED. nobody_said: the answer says NOTHING FOUND, or prints the line that says OPEN.
+`requires` lists groups of alternative sources: every group must be present. A source's optional `part` requires its printed
+authority category, so a compound answer cannot pass on one clause or on a proposed line presented as a ruling.
 """
 import collections
 import json
@@ -28,11 +30,13 @@ def _norm(text):
 
 
 def holds(row, src):
+    if src.get("part") and LF._part(row) != src["part"]:
+        return False
     if row.kind == "name":          # its printed source is the line that it rests on
         return any(at.get("id") == src["id"] if src.get("id") else at.get("page") and LI.PAGES + "/" + at["page"] == src["file"] and _norm(src["words"]) in LINES.get(
             (src["file"], at["line"]), "") for at in row.more["rests"][:3])
     if src.get("id"):
-        return row.kind == "his" and row.who == src["id"]
+        return row.kind == "his" and row.who == src["id"] and _norm(src.get("words", "")) in _norm(row.text)
     return row.kind == "truth" and row.path == src["file"] and _norm(src["words"]) in _norm(row.text) or (
         row.kind == "design" and row.path == src["file"] and _norm(src["words"]) in _norm(row.text))
 
@@ -44,6 +48,8 @@ def judge(q, printed, nothing):
         for n, r in enumerate(rows, 1):
             if any(holds(r, s) for s in q["sources"]):
                 place = min(place or n, n)
+    if not all(any(holds(r, s) for rows in printed.values() for r in rows for s in group) for group in q.get("requires", [])):
+        return False, place
     if q["type"] == "nobody_said":
         return nothing or bool(place), place
     if q["type"] == "newer_over_older" and place:

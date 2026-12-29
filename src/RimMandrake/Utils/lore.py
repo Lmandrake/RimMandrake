@@ -84,7 +84,7 @@ def line_of(r, more=False):
 
 def compound(question):
     """A question explicitly asking several things needs more than one close cluster."""
-    return (len(re.findall(r"\b(?:who|what|which|where|when|why|how)\b", question, re.I)) > 1 or
+    return (len(re.findall(r"\b(?:who|what|which|where|when|why|how|whether)\b", question, re.I)) > 1 or
             bool(re.search(r"\b(?:and|but)\s+(?:can|do|does|are|is|who|what|which|where|when|why|how)\b", question, re.I)) or
             question.count("?") > 1)
 
@@ -109,7 +109,7 @@ def shown(got, more=False):
             floor = max(rows[0]["score"] - SPAN, min(best - 9, 0.0))
             # A lower pair score can be the other half of a compound answer.
             # --more must also let the reader inspect what the cutoff hid.
-            out[p] = rows if wider else [r for r in rows if r["score"] >= floor or r is rows[0] and rows[0]["score"] > best - 12][:SHOWN[p]]
+            out[p] = rows if wider or p == "open" and got.get("topic_open") else [r for r in rows if r["score"] >= floor or r is rows[0] and rows[0]["score"] > best - 12][:SHOWN[p]]
     return out
 
 

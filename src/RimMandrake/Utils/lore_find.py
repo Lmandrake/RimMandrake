@@ -170,6 +170,16 @@ def name_questions(db, question, exact, things):
     return asks
 
 
+def open_cases_of(db, things):
+    """Keep the OPEN facts on the canonical pages of an explicitly named topic."""
+    pages = {LI.PAGES + "/" + at["page"] for thing in things.values() for at in thing.more["rests"] if at.get("page")}
+    if not pages:
+        return []
+    return [i for i, in db.execute(
+        "SELECT r.id FROM row r JOIN src s ON s.id=r.src WHERE r.kind='truth' AND r.mark='OPEN' AND s.path IN (%s)" %
+        ",".join("?" for _ in pages), sorted(pages))]
+
+
 def find(question, db=None, meaning=None, pairs=None, words_only=False):
     """-> {"parts": {part: [Row]}, "old": count, "blind": [why], "meta": dict}. words_only: the plain word search, to compare."""
     db = db or LI.open_file()
@@ -187,7 +197,9 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
         blind.append(m["no_solo"])
     exact = by_name(db, question)
     ranked["things"].insert(0, list(exact))
-    asks = name_questions(db, question, exact, _load(db, exact))
+    named = _load(db, exact)
+    asks = name_questions(db, question, exact, named)
+    topic_open = open_cases_of(db, named) if re.search(r"\b(?:open|undecided|unsettled|unresolved)\b", question, re.I) else []
     for ask in asks[1:]:
         for p, (k, marks) in kinds.items():
             ranked[p].append(by_word(db, words_of(ask), k, TAKE[p], marks))
@@ -218,7 +230,7 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
         if i in exact or worth > LENDS:
             for at, row in enumerate(rests_on(db, thing)):
                 lent[row] = max(lent.get(row, -99.0), worth - 0.5 - 0.3 * at)
-    rows = _load(db, set(lent) | {i for p in PARTS if p != "things" for i in _join(ranked[p], TAKE[p])})
+    rows = _load(db, set(lent) | set(topic_open) | {i for p in PARTS if p != "things" for i in _join(ranked[p], TAKE[p])})
     if pairs:
         ids = list(rows)
         texts = ["%s. %s" % (rows[i].head, rows[i].text) for i in ids]
@@ -241,7 +253,8 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
         exact["score"] = max(exact["score"], places[0]["score"], CLOSE + 1)
         places.remove(exact)
         places.insert(0, exact)
-    return {"parts": out, "old": old, "blind": blind, "meta": m, "exact_place": exact is not None, "question": question}
+    return {"parts": out, "old": old, "blind": blind, "meta": m, "exact_place": exact is not None, "question": question,
+            "topic_open": bool(topic_open)}
 
 
 def _whole(db, rows):

@@ -1145,7 +1145,7 @@
    }
   },
   {
-   "statement": "In the mindstone galleries dead droid bodies work of their own accord. A droid that leaves comes out with its mind wiped, goes its own way, and drifts to the neutral factions. This goes on today. [LEGENDS:146-148]",
+   "statement": "In the mindstone galleries dead droid bodies work of their own accord. A reanimated dead chassis that walks out comes out with its mind wiped, goes its own way, and drifts to the neutral factions. This goes on today. Living droids sent down a gallery instead stutter and stop, or refuse at the shaft mouth. [LEGENDS:146-148] [LEGENDS:26-31] [LEGENDS:37-47]",
    "sources": {
     "LEGENDS:146-148": {
      "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
@@ -1153,6 +1153,33 @@
       "2. **Zombie droids**: in the mindstone galleries, dead droid chassis work of",
       "   their own accord. Droids that leave come out effectively mind-wiped, go",
       "   rogue, and drift to the neutral factions — ongoing today."
+     ]
+    },
+    "LEGENDS:26-31": {
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "> What is certain is this: droids will not go near it. A machine sent down a",
+      "> mindstone gallery slows, then stutters, then simply stops — some stand mute",
+      "> until they are dragged back into honest dark, others turn at the shaft",
+      "> mouth and refuse in every language they own. Ask a droid why and you get",
+      "> static, or silence, or a polite change of subject. Whatever the stone is",
+      "> listening for, the machines seem to fear it might be them."
+     ]
+    },
+    "LEGENDS:37-47": {
+     "file": "old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "> The galleries under the Lantern Deeps are worked, and no one sends the",
+      "> workers. Dead droids — hulks with their power cells slagged, chassis",
+      "> scrapped and written off a lifetime ago — stand up in the mindstone dark",
+      "> and labor, patient as water, at tasks nobody assigned. They do not answer",
+      "> hails. They do not defend themselves. They mine.",
+      ">",
+      "> Now and then one walks out. What crosses back into the light remembers",
+      "> nothing — not its designation, not its owner, not the dark it came from.",
+      "> The wiped ones wander until somebody takes them in, and somebody always",
+      "> does; the free camps are full of droids with no history and a habit of",
+      "> facing away from the nightside when they power down."
      ]
     }
    }

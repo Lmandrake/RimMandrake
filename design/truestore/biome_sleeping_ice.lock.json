@@ -374,17 +374,11 @@
    }
   },
   {
-   "statement": "The tauntaun, the wampa and the mahllik (a big, silky cave lemming) are strays and never natives. The tauntaun wanders in from the edge, gives off heat that it cannot afford, and feeds the hunters; the wampa follows it (his ruling of 2026-09-10). [ROSTER:137-151]",
+   "statement": "The tauntaun and the wampa are strays and never natives. The tauntaun wanders in from the edge, gives off heat that it cannot afford, and feeds the hunters; the wampa follows it (his ruling of 2026-09-10). [ROSTER:143-151]",
    "sources": {
-    "ROSTER:137-151": {
+    "ROSTER:143-151": {
      "file": "design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json",
      "text": [
-      "      \"law\": \"owner review 2026-09 (round2 move mapping): ice sheet, rename | NATIVE: thermal-only sensing line owed in the refashion/rename (owner ruling 2026-09-10: nightside visitor law); ROSTER_DEAD_BMT_NAMES_SWEEP_1: renamed from BMT_CaveLemming to the ported RSW_ name and WIRED into RUT_SleepingIce at 0.03 on the owner's ruling 2026-09-21. He was shown the cost first: bodySize 1.0 = LARGE, so this takes the biome from ~69% to ~42% small-weighted commonality and BREAKS ECOSYSTEM_PYRAMID_LAW_1 deliberately — not a defect, do not lower or remove it. The rename + thermal-only sensing refashion is still owed on the creature\"",
-      "    },",
-      "    {",
-      "      \"action\": \"import\",",
-      "      \"band\": \"visitor\",",
-      "      \"commonality\": 0.03,",
       "      \"def\": \"Tauntaun\",",
       "      \"law\": \"owner review 2026-09 (round2 move mapping): white ice night biome | VISITOR-DYING, never native: margin herds straying in at LOW commonality, radiating heat they cannot afford; feeds the tunnelers (owner ruling 2026-09-10: nightside visitor law)\"",
       "    },",
@@ -570,6 +564,44 @@
      "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md",
      "text": [
       "1. **Ilverr's light:** corona reading **ACCEPTED** — the ilverr glows; frozen biolum"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mahllik is the renamed cave lemming (RSW_CaveLemming). Its roster law explicitly assigns a NATIVE role, with a thermal-only sensing refashion still owed. It is not among the tauntaun and wampa entries marked \"VISITOR-DYING, never native\". [ROSTER:133-151] [RSWBIOMES:2287-2290]",
+   "sources": {
+    "ROSTER:133-151": {
+     "file": "design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json",
+     "text": [
+      "      \"action\": \"import\",",
+      "      \"band\": \"visitor\",",
+      "      \"commonality\": 0.03,",
+      "      \"def\": \"RSW_CaveLemming\",",
+      "      \"law\": \"owner review 2026-09 (round2 move mapping): ice sheet, rename | NATIVE: thermal-only sensing line owed in the refashion/rename (owner ruling 2026-09-10: nightside visitor law); ROSTER_DEAD_BMT_NAMES_SWEEP_1: renamed from BMT_CaveLemming to the ported RSW_ name and WIRED into RUT_SleepingIce at 0.03 on the owner's ruling 2026-09-21. He was shown the cost first: bodySize 1.0 = LARGE, so this takes the biome from ~69% to ~42% small-weighted commonality and BREAKS ECOSYSTEM_PYRAMID_LAW_1 deliberately — not a defect, do not lower or remove it. The rename + thermal-only sensing refashion is still owed on the creature\"",
+      "    },",
+      "    {",
+      "      \"action\": \"import\",",
+      "      \"band\": \"visitor\",",
+      "      \"commonality\": 0.03,",
+      "      \"def\": \"Tauntaun\",",
+      "      \"law\": \"owner review 2026-09 (round2 move mapping): white ice night biome | VISITOR-DYING, never native: margin herds straying in at LOW commonality, radiating heat they cannot afford; feeds the tunnelers (owner ruling 2026-09-10: nightside visitor law)\"",
+      "    },",
+      "    {",
+      "      \"action\": \"import\",",
+      "      \"band\": \"visitor\",",
+      "      \"commonality\": 0.03,",
+      "      \"def\": \"Wampa\",",
+      "      \"law\": \"owner review 2026-09 (round2 move mapping): Ice plains | VISITOR-DYING, never native: follows the straying herds in, low commonality (owner ruling 2026-09-10: nightside visitor law)\""
+     ]
+    },
+    "RSWBIOMES:2287-2290": {
+     "file": "src/RimStarWars/SWBestiary/Defs/BiomesTeamPort/ThingDefs_Races/RSW_BiomesTeamPort_Races.xml",
+     "text": [
+      "    <defName>RSW_CaveLemming</defName>",
+      "    <label>mahllik</label>",
+      "    <description>A small, silkily furred, solitary grazer of the ice sheet, trailing long tassels of silky fur, a soft lump at rest that becomes a sudden, springing leap the instant danger closes.</description>",
+      "    <uiIconScale>1.1</uiIconScale>"
      ]
     }
    }

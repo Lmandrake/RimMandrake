@@ -33,7 +33,9 @@ file that is made from them), `src/RimMandrake/Utils/lore_find.py` (the three se
 - `design/truestore/names/names.jsonl`: one row for each named thing: its kind, its names, how a person may ask for it, what it
   is, its links, and the exact words that each rests on. Written by agents, checked by `./lore refresh`.
 - `design/truestore/names/planet.jsonl`, `game.jsonl`: written by `./lore take`, never by hand.
-- `design/truestore/names/asked.jsonl`: the questions behind each OPEN line. `questions.jsonl`: the 60 test questions.
+- `design/truestore/names/asked.jsonl`: the questions behind each OPEN line. `questions.jsonl`: the kept test questions.
+  A question's `requires` groups each name alternative sources for one required answer part; a source can also require its
+  printed category with `part`.
 - `src/RimMandrake/Utils/lore_sources.json`: which folders are read as design pages, and which are not lore.
 
 ## ACCEPTS
@@ -69,6 +71,10 @@ file that is made from them), `src/RimMandrake/Utils/lore_find.py` (the three se
   Each printed answer also explains RULED, DELEGATED, PROPOSED and OPEN, with the reading rules as its source.
 - **unresolved-cases-are-searched-as-open.** `OPEN_CONFLICTS.md` is searched even though it is not a pinned facts page.
   Every competing quotation and interim pick from that register stands under OPEN, never under what is ruled.
+- **score-does-not-credit-only-half-an-answer.** A kept question can require every answer part, including its authority
+  category. An owner's message id earns credit only for a retrieved piece containing the specified answer words.
+- **a-named-topic-brings-its-open-cases.** When a question explicitly asks what is OPEN or unresolved about a named topic,
+  its canonical pages' OPEN facts are included even when a global word or meaning ranking would leave them out.
 - **only-the-changed-parts-are-read-again.** A refresh after a landing reads the files whose content changed and embeds the
   texts that are new, on 2 threads at the lowest priority. A refresh with no change writes nothing. Only the first build of a
   machine is a big batch; it goes to the graphics card when that has room.

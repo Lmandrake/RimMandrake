@@ -10,7 +10,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 ## The opening
 
 - The founders have crept aboard the ancient vessel with a Jawa mind imprinted on a truly ancient persona core, and have installed it. At once the ship powers up engines and systems thought long dead and loudly announces its pre-flight sequence, in a Hutt junkyard, with angry Gamorreans already running to look. [SWORDS:48-52]
-- The clan did not mean to fly the ship away: "No, the ship woke by itself". They came to strip it, it powered up, and the alarm rings (his card of 2026-12-26). [HISWORDS:4036]
+- The Jawa clan did not mean to fly the ship away: "No, the ship woke by itself". They came to strip it, it powered up, and the alarm rings (his card of 2026-12-26). [HISWORDS:4036]
 - The alarm sounds from the first moment. The founders have a few hours to take fuel from nearby ship husks, fix some wiring and launch before they are caught. If they stay, the alarm forces the launch. [OWNER:13244] [OWNER:13246]
 - The player presses the launch, so the story must say why the clan does it: the card named this as the cost of the answer. PROPOSED: the ship is the only way out of the yard that is left. [HISWORDS:4036]
 - Why the clan carried a mind of its own aboard and installed it, when it came only to strip the ship: "To see what still works". "working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers." No one planned it, and he passed over "A voice had told one of them to". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4063]

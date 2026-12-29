@@ -39,7 +39,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - The tellurox is a beast of burden that the crew can own, and the plates of its shell make the floor. [DESIGN:387] [OFF:57-58]
 - The tellurox is a livestock animal that the Helix faction changed, and its origin follows Helix. [TELL:18]
 - The hessarund is the ridge: one living thing that never moves, wakes or answers, and that is mined like stone for a rose-grey crust. [DESIGN:120-122] [WORDS:13]
-- The tauntaun, the wampa and the mahllik (a big, silky cave lemming) are strays and never natives. The tauntaun wanders in from the edge, gives off heat that it cannot afford, and feeds the hunters; the wampa follows it (his ruling of 2026-09-10). [ROSTER:137-151]
+- The tauntaun and the wampa are strays and never natives. The tauntaun wanders in from the edge, gives off heat that it cannot afford, and feeds the hunters; the wampa follows it (his ruling of 2026-09-10). [ROSTER:143-151]
 - DELEGATED (the judging of 2026-11-03): the sohl is a low mound that lunges once at the warmest thing near it, and then lies where it stopped for ever. [DRAFT:55-68]
 - DELEGATED: frissim are insects as small as a fingernail that sleep in the bubbles of the ice until a thaw frees them, and they never fly. Wyrmlets, the young of the great worm, come up to eat them, so they are the sign that its country is here. [DRAFT:97-125]
 - DELEGATED: the dhorrumak is the great worm of the ice, blind and plated. It comes when a crew stays warm for days, or when somebody takes its eggs, and it does not cross a floor. [DRAFT:135-146]
@@ -47,6 +47,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - DELEGATED: the dead of the ice lie whole under clear panes, alone or as a party roped together, and a crew can cut them out with their gear. [DRAFT:271-283]
 - PROPOSED: the hessarn, the watcher of this place, is a small thing with a pitted face that sits in the cracks, turns toward warm bodies, and draws down when somebody comes near. [DESIGN:189-193]
 - PROPOSED (a creature that he ordered on 2026-09-10; not in the game): the ilverr is a giant flat ribbon that feeds on the current of the aurora and hardly moves. It glows because the sky's current leaks from it, not by light of its own, and it is one light of the ice that warns of nothing. [WAVETWO:260-266] [WAVETWO:609]
+- The mahllik is the renamed cave lemming (RSW_CaveLemming). Its roster law explicitly assigns a NATIVE role, with a thermal-only sensing refashion still owed. It is not among the tauntaun and wampa entries marked "VISITOR-DYING, never native". [ROSTER:133-151] [RSWBIOMES:2287-2290]
 
 ## Proposed: the plain that forgets nothing
 
@@ -78,3 +79,4 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | WALK2 | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261225T054045Z_owner_walk_notes_2.md` |
 | TELL | `old-designs:design/Jawa/worldbuilding/review/abyss_fauna_sheet.decisions.json` |
 | WAVETWO | `old-designs:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md` |
+| RSWBIOMES | `src/RimStarWars/SWBestiary/Defs/BiomesTeamPort/ThingDefs_Races/RSW_BiomesTeamPort_Races.xml` |

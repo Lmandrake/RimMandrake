@@ -620,6 +620,8 @@ def t_a_compound_question_keeps_its_nearest_evidence(self):
     got["parts"]["true"] = [first, second]
     self.assertIn(second, lore.shown(got)["true"])
     self.assertIn(second, lore.shown(got, more=True)["true"])
+    got["question"] = "Has anyone settled whether the Kiln is a town or whether it imports water?"
+    self.assertIn(second, lore.shown(got)["true"])
     # The printed scope matters: an unrelated biome's local rule is not a
     # universal rule about every place mentioned in the compound question.
     self.assertIn("The Kiln: Trade", lore.line_of(second))
@@ -645,6 +647,38 @@ def t_unresolved_cases_are_searched_as_open(self):
     self.assertNotIn("The Kiln wall is stone", self.part(text, "true"), text)
 
 
+def t_score_does_not_credit_only_half_an_answer(self):
+    import lore_score
+    first = {"file": "design/truestore/the_world.md", "words": "The Kiln is a Hutt town"}
+    second = {"file": "design/truestore/the_world.md", "words": "The Kiln imports water"}
+    q = {"type": "plain", "sources": [first, second], "requires": [[first], [second]]}
+    town = lore_find.Row(kind="truth", path=first["file"], text=first["words"], mark="RULED")
+    trade = lore_find.Row(kind="truth", path=second["file"], text=second["words"], mark="RULED")
+    self.assertFalse(lore_score.judge(q, {"true": [town]}, False)[0])
+    self.assertTrue(lore_score.judge(q, {"true": [town, trade]}, False)[0])
+    q["requires"] = [[dict(first, part="open")]]
+    self.assertFalse(lore_score.judge(q, {"true": [town, trade]}, False)[0])
+    # A long owner message can have several retrieved pieces. Its id alone
+    # cannot prove that the piece containing the answer was printed.
+    owner = lore_find.Row(kind="his", who="same-message", text="An unrelated opening sentence.", more={})
+    self.assertFalse(lore_score.holds(owner, {"id": "same-message", "words": "The Kiln imports water"}))
+
+
+def t_a_named_topic_brings_its_open_cases(self):
+    # Global ranking can prefer many unrelated uses of "open" over an actual
+    # unresolved fact on the named topic's canonical page.
+    page = PAGE.replace("## Keys", '- OPEN: The sealed courtyard has no agreed colour. [STORY:3]\n\n## Keys')
+    distractions = '# Other questions\n\nWhat is true now.\n\n## Questions\n\n' + ''.join(
+        '- OPEN: Kiln question %d remains unresolved. [STORY:3]\n' % i for i in range(20)) + '\n## Keys\n\n| STORY | `design/story.md` |\n'
+    self.write(self.rm, "design/truestore/the_world.md", page)
+    self.write(self.rm, "design/truestore/other.md", distractions)
+    self.write(self.rm, "design/truestore/other.lock.json", '{"statements": []}')
+    self.commit(self.rm, "open cases")
+    LI.refresh(self.rm)
+    _, text = self.ask("What remains open about Glowglass Kiln?")
+    self.assertIn("The sealed courtyard has no agreed colour", self.part(text, "open"), text)
+
+
 def main():
     suite = unittest.TestSuite()
     for test in (t_another_name_finds_the_line, t_an_alias_finds_facts_written_under_a_shorter_name,
@@ -652,6 +686,8 @@ def main():
                  t_answer_explains_the_authority_of_its_marks,
                  t_a_compound_question_keeps_its_nearest_evidence,
                  t_unresolved_cases_are_searched_as_open,
+                 t_score_does_not_credit_only_half_an_answer,
+                 t_a_named_topic_brings_its_open_cases,
                  t_a_newer_ruling_stands_before_an_older_one,
                  t_three_answers_are_kept_apart,
                  t_each_line_names_its_source,
