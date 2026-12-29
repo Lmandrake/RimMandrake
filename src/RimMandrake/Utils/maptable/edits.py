@@ -156,20 +156,17 @@ def river_mend(p, tiles):
 
 
 def _check_river_steps(p, new):
-    todo, seen = list(new), set(new)
-    while todo:
-        a = todo.pop()
-        tile = new.get(a, p.tiles[a])
+    """Refuse an edit that leaves a link with one end, or that makes a step with no direction. A step may fall by more than one:
+    where a river splits and joins again, its two ways differ in length. A flat step from before the edit stands (the checker
+    names it), or nobody could cut or turn the river that has one."""
+    for a, tile in new.items():
         for b, kind in tile.rivers.items():
             other = new.get(b, p.tiles[b])
             if other.rivers.get(a) != kind:
                 raise Refused("the river link between tiles %d and %d needs both ends" % (a, b))
-            if abs(tile.dist - other.dist) != 1:
-                raise Refused("the river must fall by one step between tiles %d and %d (%d and %d)" %
-                              (a, b, tile.dist, other.dist))
-            if b not in seen:
-                seen.add(b)
-                todo.append(b)
+            was_flat = b in p.tiles[a].rivers and p.tiles[a].dist == p.tiles[b].dist
+            if tile.dist == other.dist and not was_flat:
+                raise Refused("there would be no direction between tiles %d and %d (both %d)" % (a, b, tile.dist))
 
 
 def river_add(p, tiles, name="Creek"):

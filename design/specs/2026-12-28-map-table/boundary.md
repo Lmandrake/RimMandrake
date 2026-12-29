@@ -34,7 +34,7 @@ The game side (reading and writing whole tiles) has its own page: `design/specs/
 - **a-broken-ruling-is-named-with-its-tile.** Each ruling is red on its planted fault with the tile named, and green on a planet that keeps the rulings.
 - **a-ruling-without-a-planted-fault-is-refused.** A new entry in `promises.py` with no planted fault turns the tests red.
 - **a-check-that-throws-is-not-a-pass.** A ruling whose check fails to run reads as a fault that says NOT READ.
-- **a-river-edit-leaves-a-river-that-flows.** After add, turn or remove, each step falls by one toward the mouth or the edit is refused, and each link has two ends.
+- **a-river-edit-leaves-a-river-that-flows.** No add, turn or remove makes a step without a direction, or a link with one end; such an edit is refused. A step may fall by more than one, where a river splits and joins again. A river that has a flat step from before can still be edited.
 - **the-river-of-the-globe-is-on-the-map.** A river edit keeps the mark that lays the river on the local map, and takes it off where no river shows.
 - **the-heat-follows-the-height.** A change of height moves the heat by the ruled 5.5 degrees for each kilometre.
 - **each-stop-can-be-shown-and-done.** Every stop of the tour has a real tile, a sentence of what is wrong, a pick, and commands that exist.

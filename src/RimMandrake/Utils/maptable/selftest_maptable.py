@@ -306,15 +306,35 @@ class Edits(unittest.TestCase):
         self.assertIn("river-has-a-direction", Q.check(p))
         self.assertEqual(Q.check(p.with_tiles(E.river_turn(p, w[0], w[3]))), {})
 
-    def test_turn_of_a_triangle_is_refused(self):
+    def triangle(self):
+        """Three river tiles that all touch: one link of the loop must fall by two, for the other way round has two steps."""
         a = SAND
         b, c = CLEAN.near(a)[0], next(n for n in CLEAN.near(CLEAN.near(a)[0]) if n in CLEAN.near(a))
-        new = {t: CLEAN.tiles[t].copy() for t in (a, b, c)}               # three tiles that all touch: a loop
+        new = {t: CLEAN.tiles[t].copy() for t in (a, b, c)}
         for x, y in ((a, b), (b, c), (c, a)):
             new[x].rivers[y] = new[y].rivers[x] = "Creek"
-        p = CLEAN.with_tiles(new)
-        with self.assertRaises(E.Refused):
-            E.river_turn(p, a, b)
+        return CLEAN.with_tiles(new), a, b, c
+
+    def test_turn_of_a_river_that_splits_and_joins_leaves_no_flat_step(self):
+        p, a, b, _ = self.triangle()
+        self.assertNotIn("river-has-a-direction", Q.check(p.with_tiles(E.river_turn(p, a, b))))
+
+    def test_a_river_with_a_loop_or_an_old_flat_step_can_still_be_edited(self):
+        p, a, b, c = self.triangle()                                     # all three hold 0: flat, as in the star of the Greentide
+        flat = p.with_tiles(E.river_remove(p, [c]))
+        self.assertEqual((set(flat.tiles[a].rivers), flat.tiles[c].rivers), ({b}, {}))
+        q = p.with_tiles(E.river_turn(p, a, b))
+        self.assertEqual(sorted(abs(q.tiles[x].dist - q.tiles[y].dist) for x, y in ((a, b), (b, c), (c, a))), [1, 1, 2])
+        far = next(n for n in q.near(a) if n not in (b, c) and not any(x in (b, c) for x in q.near(n)))
+        self.assertNotIn("river-has-a-direction", Q.check(q.with_tiles(E.river_add(q, [far, a]))))
+
+    def test_an_edit_that_makes_a_flat_step_is_refused(self):
+        w = way(SAND, 3)
+        p = CLEAN.with_tiles(E.river_add(CLEAN, w))
+        new = {t: p.tiles[t].copy() for t in w}
+        new[w[0]].dist = new[w[1]].dist
+        with self.assertRaisesRegex(E.Refused, "no direction"):
+            E._check_river_steps(p, new)
 
     def test_side_river_joins_and_a_long_branch_lifts_the_river(self):
         w = way(SAND, 6)
@@ -721,7 +741,8 @@ def t_a_check_that_throws_is_not_a_pass():
 
 def t_a_river_edit_leaves_a_river_that_flows():
     holds(Edits, "test_river_falls_from_source_to_mouth", "test_river_turns_round_and_back", "test_turn_gives_a_direction_to_a_flat_river",
-          "test_turn_of_a_triangle_is_refused", "test_side_river_joins_and_a_long_branch_lifts_the_river",
+          "test_turn_of_a_river_that_splits_and_joins_leaves_no_flat_step", "test_a_river_with_a_loop_or_an_old_flat_step_can_still_be_edited",
+          "test_an_edit_that_makes_a_flat_step_is_refused", "test_side_river_joins_and_a_long_branch_lifts_the_river",
           "test_river_against_the_flow_is_refused", "test_river_remove_part_and_whole", "test_one_tile_loses_every_link_at_both_ends")
 
 
