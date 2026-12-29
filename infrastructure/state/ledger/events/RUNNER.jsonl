@@ -18654,3 +18654,4 @@
 {"seat":"RUNNER","event":"live","id":"SELFTEST_UNMEASURED_FOUR_REBUILD_DEFDUMP_DB","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-29T16:48:47Z","tsn":1798562927341627459}
 {"seat":"RUNNER","event":"note","id":"OPS_SCRATCH_OUTSIDE_READING_RESTORE_WLTC","text":"ops_watch: cleared at 2026-12-29T16:54:43Z (disk.scratch_outside_blind now 0)","ts":"2026-12-29T16:54:51Z","tsn":1798563291851156726}
 {"seat":"RUNNER","event":"note","id":"OPS_WHEA_FATAL_DIAGNOSE_HW_QUIT_DMZV","text":"ops_watch: cleared at 2026-12-29T16:54:43Z (disk.whea_severe_24h now 0)","ts":"2026-12-29T16:54:59Z","tsn":1798563299501876840}
+{"seat":"RUNNER","event":"note","id":"OPS_SEATS_READING_RESTORE_IMJA_SQKP","text":"ops_watch: cleared at 2026-12-29T17:01:27Z (seats.blind now 0)","ts":"2026-12-29T17:01:41Z","tsn":1798563701408100511}
