@@ -186,3 +186,31 @@ Pull and start `infrastructure/agents/MONOLITH_LORE_JOB.md` beside the balance j
 - **FOR THE USER**: none [measured]: no conflict in his own words was found.
 - **The held-back run waits** until Codex's line `RIMMANDRAKE_QUIZ_THE_LORE_DATABASE_ADVERSARIALLY_AND_MEND_ITS_ANSWERS` is closed. Then the 257 held-back questions are asked once, through the same blind pipeline. That score is the honest one. The tools are in `/Users/mandrake/ClaudeWork/rimmandrake/lore-exam/work/` (`PROGRESS.md` beside it says how).
 - **A tool fault seen on the way**: the trap hook `pgrep-f-self` asks for `pgrep -A`, but macOS `pgrep` has no `-A` ("illegal option"). On the Mac the hook's advice cannot be followed (`.claude/hooks/block_trap_commands.py`). Not mended here: it is outside this run's folder.
+
+## Balance job: rows repaired, the toothpick answered, other solutions compared, patches on a branch, 2026-12-28 7:30 PM PST
+
+All of this is in HanSolo `concepts/Balance/pass_2026-12/`, at `b2e6b57d94` on main. The patches are on the branch `balance-pass-2026-12`, at `4b82f76831`.
+
+- **The toothpick (the user's Dec 28 ask).**
+  - Under the plain game's rule alone, a toothpick DOES wear down a huge beast [sim]. A knife downs the greater krayt in 683 stabs and a rancor in 119. A bow downs a reefback in 1115 arrows.
+  - Raising hide ratings cannot mend this, because the slug rifle and the spear would stop working as the cheap keys.
+  - **The fix is the great-hide rule.** It applies on a beast of size 4 or more whose hide is rated 1.0 or more in the hit's channel and is above the weapon's bite. There the hide turns any hit under 20 damage, and any hit the hide is 1.4 or more beyond.
+  - With the rule [sim]: the knife, bow, revolver and holdout never down the rancor, jungle rancor, krayt, war wyrm or reefback in 3000 hits. The slug rifle, spear, vibro blade, detonator and mine are unchanged, and so is the rifle on a rancor (27). People, worn armour and the bantha are unchanged.
+  - The rule costs one Harmony prefix on `ArmorUtility.ApplyArmor`, in a RimMandrake code mod; Arms stays patches only. It is not built.
+  - The check is E47 in WHAT_PEOPLE_EXPECT.md and P21 in PATTERNS.md.
+- **Other solutions: `OTHER_SOLUTIONS.md`** [sim, 300-400 trials a cell].
+  - Seven rules ran in rwsim on the same people and beasts: the plain game, a fixed amount off, a share off, a gate, Yayo's Combat 3 (read in its source), a CE-like penetration, and the great-hide rule. Band fights were run for six of them.
+  - Only the plain game keeps beskar far above the trooper suit: the rifle takes 15 hits against beskar and 4 against a trooper.
+  - Yayo 3 ignores a beast's own hide, so a rifle downs a krayt in 62.
+  - CE-like passes the toothpick test, but the rifle never downs a trooper.
+  - CAI 5000 changes AI, not damage. It is 1.4 only upstream, and crashes are reported on 1.7.
+  - Cover alone decides 93-97% of equal fights under every rule.
+- **Rows repaired** (`ef88fd2efd`):
+  - Price rule: a price is only lowered when it is above 2x its fit, and only raised when it is below 0.5x and above 500, by at most 2x in one pass. The DC-17 now goes 3200 to 6400, where it went to 25300 before. 107 prices move.
+  - The turret anchor is now the 90th-percentile personal volley. The E-Web volley law drops from 10000 to 3168.
+  - Blast doors (E40): blast damage counts 5x against them for frag and 20x for a detonator, so a detonator opens one in 2 hits [paper]. This check now PASSES.
+  - Durasteel walls (E41): the durasteel hit-point factor goes from 3 to 10, so a wall holds 61-96 s against a T-21 [paper]. This check now PASSES.
+  - Owners, droids, foreign shares and trooper blades are all decided. UNDECIDED rows are left only in turrets: 16, with no like personal weapon.
+- **Patches**: 37 files and 997 operations. The checks pass: the XML is well formed, every defName is in the census or the capture, and every value matches its table. Nothing has been loaded in a game. `patches/PATCHES_README.md` lists what is not patched: the bowcaster throw, kinds, the turbolaser recipes, and 4 turret projectiles that conflict.
+- Fable's attack on THE_FIGHT.md has not come by 7:26 PM PST. The rule has now grown by the great-hide line, so an attack should read sec 2 at `b2e6b57d94`.
+- Next: the band-of-N fights against a beast, look.html (the graphs), the fresh-agent attack, and QUESTIONS.md.
