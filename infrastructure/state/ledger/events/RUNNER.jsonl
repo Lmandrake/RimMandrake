@@ -18652,3 +18652,5 @@
 {"seat":"RUNNER","event":"live","id":"OPS_SENSE_FAMILY_READING_RESTORE_XAOE","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-29T16:48:29Z","tsn":1798562909880011335}
 {"seat":"RUNNER","event":"live","id":"RIMMANDRAKE_UNHOOK_GIT_PACKING_FROM_TICK_TOOK_13_MIN","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-29T16:48:38Z","tsn":1798562918674530108}
 {"seat":"RUNNER","event":"live","id":"SELFTEST_UNMEASURED_FOUR_REBUILD_DEFDUMP_DB","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-29T16:48:47Z","tsn":1798562927341627459}
+{"seat":"RUNNER","event":"note","id":"OPS_SCRATCH_OUTSIDE_READING_RESTORE_WLTC","text":"ops_watch: cleared at 2026-12-29T16:54:43Z (disk.scratch_outside_blind now 0)","ts":"2026-12-29T16:54:51Z","tsn":1798563291851156726}
+{"seat":"RUNNER","event":"note","id":"OPS_WHEA_FATAL_DIAGNOSE_HW_QUIT_DMZV","text":"ops_watch: cleared at 2026-12-29T16:54:43Z (disk.whea_severe_24h now 0)","ts":"2026-12-29T16:54:59Z","tsn":1798563299501876840}
