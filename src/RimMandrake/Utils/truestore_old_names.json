@@ -22,6 +22,7 @@
   "concepts/Bestiary/DIGEST_Animals.md": "the reference page of a creature, a loose canon document",
   "concepts/Bestiary/DIGEST_NewLairs.md": "the reference page of a creature, a loose canon document",
   "concepts/Bestiary/WORDS.md": "the user's words as he said them",
+  "concepts/WholeGame/normalization_2026-12/LIVING_WORLD/tables/canon_checks.csv": "a column named canon_use: what the fiction uses a beast for",
   "LEXICON.md": "it lists the retired name",
   "src/RimMandrake/Utils/truestore_old_names.json": "this table",
   "src/RimMandrake/Utils/selftest_truestore.py": "it plants the old name",
