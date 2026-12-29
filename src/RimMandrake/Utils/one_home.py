@@ -140,7 +140,7 @@ def check(root):
         homes = [p for p, rx in paths.items() if rx.search(f[len("design/"):])]
         if not homes:
             continue
-        row = next((r for r in rows if fnmatch.fnmatchcase(f, r["path"])), None)
+        row = next((r for r in rows if fnmatch.fnmatchcase(f, r["path"]) and r.get("why", "").strip()), None)
         if row is None:
             found.append("%s: a design file of a biome outside its one home\n    REPAIR: put each true fact on %s/%s, then remove the file; "
                          "a file that a program reads, or a build spec that is still to be built, gets a row with its reason in %s" % (

@@ -333,7 +333,9 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(self.run_tool("check")[0], 0)          # a reopened ticket goes back
         with open(os.path.join(self.root, live), "w", encoding="utf-8") as f:
             f.write("\n".join(["# Lore", "Five founders."] + LORE[2:]) + "\n")
-        self.assertIn("now:    Five founders.", self.run_tool("check")[1])     # moved and changed: red
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("now:    Five founders.", out)
         os.remove(os.path.join(self.root, live))
         code, out = self.run_tool("check")
         self.assertEqual(code, 1, out)

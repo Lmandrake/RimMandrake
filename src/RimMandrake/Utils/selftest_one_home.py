@@ -73,6 +73,8 @@ def t_a_design_page_of_a_biome_outside_the_truestore_is_red():
         want(t.run("check"), 0)
         t.put("design/concepts/Warscar/cast_2027.md", "The Warscar has a cast.\n")
         want(t.run("check"), 1, "design/concepts/Warscar/cast_2027.md", "biome_warscar.md")
+        t.data(DATA, live_beside=[{"path": "design/concepts/Warscar/cast_*.md", "why": ""}])
+        want(t.run("check"), 1, "design/concepts/Warscar/cast_2027.md", "biome_warscar.md")
         t.data(DATA, live_beside=[{"path": "design/concepts/Warscar/cast_*.md", "why": "a program reads it"}])
         want(t.run("check"), 0)
 
