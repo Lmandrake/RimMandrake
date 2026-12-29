@@ -606,6 +606,7 @@ def t_answer_explains_the_authority_of_its_marks(self):
     self.assertRegex(explanation, r"RULED.*unmarked.*(?:user|shipped)")
     self.assertRegex(explanation, r"DELEGATED.*[Bb]uild on it.*not.*user")
     self.assertRegex(explanation, r"PROPOSED.*not approved.*build nothing")
+    self.assertRegex(explanation, r"\bOPEN: undecided\b")
     self.assertIn("design/truestore/INDEX.md:13", explanation)
 
 
