@@ -41,7 +41,7 @@ Only unresolved cases stand here. Current settled facts stand on their subject p
 ## Does HK-47's rifle keep its name
 
 - **One side.** His card of 2026-12-27, 2:03 AM PST: the books and games from before 2014 lend "Ideas and manners, no names" (`design/truestore/his_words/words.jsonl`, toolu_01D8SVGs8gBPow7MEkaTSEbZ#2). HK-47 is a name out of such a game.
-- **The other side.** His card of 12:32 AM PST the same night made the named guns trophies, and the card of 2:03 AM named "HK-47's rifle, which you just made a trophy" in an option that he passed over.
+- **The other side.** His card of 12:36 AM PST the same night made the named guns trophies, and the card of 2:03 AM named "HK-47's rifle, which you just made a trophy" in an option that he passed over.
 - **Pick** (picked by the run that recorded his cards, 2026-12-27). The card of 2:03 AM speaks of droids. The rifle keeps its name as a trophy, and no droid is called HK-47.
 - **The question for him.** May a trophy on the wall carry a famous old name, or do the names from the old games go from things too?
 
