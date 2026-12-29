@@ -369,9 +369,9 @@
    }
   },
   {
-   "statement": "Only the urns count for this road. The other old machines and relics of the makers do not: \"The Urns feed antiquities, not the artifacts.\" (2026-09-15) [HISWORDS:930]",
+   "statement": "Only the urns count for this road. The other old machines and relics of the makers do not: \"The Urns feed antiquities, not the artifacts.\" (2026-09-15) [HISWORDS:1194]",
    "sources": {
-    "HISWORDS:930": {
+    "HISWORDS:1194": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md:199.w1\", \"at\": \"2026-09-15T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The Urns feed antiquities, not the artifacts.\", \"subjects\": [\"the_urns_and_the_ships_memory\", \"technology_and_arms\"], \"about\": \"the urns feed Antiquities, the artifacts do not\", \"context\": \"He was speaking of the Rakatan relics beside the Antiquities research.\"}"
@@ -787,9 +787,9 @@
    }
   },
   {
-   "statement": "An event of the ship's memory core shows the clan the buildings that hold dangerous creatures; their research is cut. Asked how the player comes to them, he said: \"Yes the memory core event.\" (2026-09-03) [HISWORDS:635]",
+   "statement": "An event of the ship's memory core shows the clan the buildings that hold dangerous creatures; their research is cut. Asked how the player comes to them, he said: \"Yes the memory core event.\" (2026-09-03) [HISWORDS:805]",
    "sources": {
-    "HISWORDS:635": {
+    "HISWORDS:805": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-04T01:55:49Z@4335:ownerSaid\", \"at\": \"2026-09-04T01:55:49Z\", \"kind\": \"ledger\", \"words\": \"Yes the memory core event.\", \"subjects\": [\"the_urns_and_the_ships_memory\", \"technology_and_arms\"], \"about\": \"the memory core of the ship reveals the containment buildings\", \"context\": \"Asked how the player comes to the buildings that hold dangerous creatures, now that their research is cut.\", \"ticket\": \"ANOMALY_EXCEPTION_ACCESS_1\"}"
@@ -953,6 +953,17 @@
       "    incomplete - real research with Jawa hands and minds is still required,",
       "    \"not a simple Primer... but an incomplete record that must be restored",
       "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship itself helps with the research as it grows smarter, and so helps the clan up the tech ladder: \"The ship itself will start to help do the research to help the Jawa climb the tech ladder as it grows smarter (Urns are gathered, some memory is rebuilt)\". (2026-12-29) [SAID:2786]",
+   "sources": {
+    "SAID:2786": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-29T17:40:09Z\", \"eid\": \"S20261229T174009Z-0d06\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261229T174009Z-0d06\", \"session\": \"bf87cc1f-c369-4d7f-9fd2-bdb375a4ffeb\", \"source\": \"typed\", \"words\": \"The ship itself will start to help do the research to help the Jawa climb the tech ladder as it grows smarter (Urns are gathered, some memory is rebuilt)\"}"
      ]
     }
    }

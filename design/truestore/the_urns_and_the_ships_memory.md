@@ -30,7 +30,7 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 - The clan reads an urn at the Urn Reading Station. The station turns the piece slowly in a cradle while light crawls over the glaze. The station belongs at the heart of the shrine in the ship, and it is the centrepiece of the whole campaign. [DESIGN:194-203] [CANON:2090-2092]
 - Reading does the piece no harm. What was read is known for good, and the piece can still be kept or sold. [DESIGN:205-210]
 - No study in a laboratory replaces a piece: the world holds this knowledge, and only read pieces move it forward. [DESIGN:100-105] [CANON:2086-2088]
-- Only the urns count for this road. The other old machines and relics of the makers do not: "The Urns feed antiquities, not the artifacts." (2026-09-15) [HISWORDS:930]
+- Only the urns count for this road. The other old machines and relics of the makers do not: "The Urns feed antiquities, not the artifacts." (2026-09-15) [HISWORDS:1194]
 - There are five stages in a fixed order, and 48 pieces to read of some 70 to 90 in the world. So a clan can lose or sell a third of them and still finish, and it cannot both finish and sell freely. [DESIGN:162-171] [DESIGN:337-341]
 
 | stage | pieces | what the clan gains |
@@ -58,7 +58,7 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 - So the ship remembers THAT it was whole. The ship does not remember WHAT it held. [SHIP:87-88]
 - An urn is no copy of a lost page. The urn gives the ship a pattern to lay its own fragments against, and a small part grows together again: "much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold." (2026-09-04) [CANON:2126-2129]
 - The ship forgets in two ways. **Sealed rooms**: a hurt shut them, and they open when the ship recognises something, such as a chained beast, or one of the enemy's creatures carried aboard out of a frozen place. **Worn archives**: age ate them, and they come back only by rebuilding, urn by urn. (His comment of 2026-09-04, written down near word for word.) [CANON:2122-2123] [CANON:2140-2142] [SHIP:96-100]
-- An event of the ship's memory core shows the clan the buildings that hold dangerous creatures; their research is cut. Asked how the player comes to them, he said: "Yes the memory core event." (2026-09-03) [HISWORDS:635]
+- An event of the ship's memory core shows the clan the buildings that hold dangerous creatures; their research is cut. Asked how the player comes to them, he said: "Yes the memory core event." (2026-09-03) [HISWORDS:805]
 - When something returns, nobody explains it. The Narrator, the voice that tells the campaign (`nine_gods.md`), gives it as a change that the gods feel. The user's model for such a line: "As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw." The model ends: "To remember one thing is to remember others too, or at least recognize their absence." [KNOWING:16-27] [CANON:2136-2139]
 
 ## What a returned memory can and cannot do
@@ -68,6 +68,7 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 - Each god likes or dislikes what a piece says, and every one of them is glad that the ship is more whole. The sum is always a gain. [DESIGN:130-136] [CANON:2136-2137]
 - A returned memory is never a finished lesson: "not a simple Primer... but an incomplete record that must be restored through trial, error, and testing." Jawa hands and minds must still prove it. (2026-09-04) [CANON:2131-2134] [DESIGN:86-90]
 - **May a memory that returns be false, or be the enemy's? `unknown`: no source says.** Searched on 2026-12-26: the lore files, the design of Antiquities, `canon.yml`, the Truestore, and the concept pages `ShipStory` and `ShipRestoration` in `/home/mandrake/hansolo/concepts/`. Three things stand near it and none answers it: the enemy could speak in the voices of the dead through records; by the makers' own word it could not read art; and a returned record is incomplete, so the Jawa test it. No page may turn these into a rule. [HIST:72-77] [HIST:85-88] [CANON:2131-2134]
+- The ship itself helps with the research as it grows smarter, and so helps the clan up the tech ladder: "The ship itself will start to help do the research to help the Jawa climb the tech ladder as it grows smarter (Urns are gathered, some memory is rebuilt)". (2026-12-29) [SAID:2786]
 
 ## What comes back: the works, the great parts, the emitters
 
@@ -110,3 +111,4 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 | RITES | `src/RimUtinni/Rites/Defs/RUT_Rites_Research.xml` |
 | THAW | `src/RimUtinni/StructureInjectionsRUT/Defs/VaultDungeons/QuestScriptDefs/RUT_VaultThaw.xml` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| SAID | `infrastructure/state/said/said.jsonl` |
