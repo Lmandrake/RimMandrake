@@ -98,12 +98,12 @@ def src_labels():
 
 def paint_rows():
     text = (ROOT / "infrastructure/state/facts/biome_paint_list.md").read_text(encoding="utf-8")
-    rows = {}
+    rows = []
     for line in text.splitlines():
         m = re.match(r"\| `([A-Za-z0-9_]+)` \|", line)
         if m:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            rows[m.group(1)] = cells
+            rows.append((m.group(1), cells))
     return rows
 
 
@@ -119,12 +119,12 @@ def main():
     labels = src_labels()
     if len(rows) < 30 or len(labels) < 30:  # sanity: the instrument can see the table and the defs
         fails.append(f"instrument blind: {len(rows)} paint rows, {len(labels)} src BiomeDefs")
-    for name, cells in rows.items():
+    for name, cells in rows:
         if name not in labels:
             fails.append(f"paint row {name}: no BiomeDef in src/")
         elif cells[1] != labels[name]:
             fails.append(f"paint row {name}: label {cells[1]!r} != src {labels[name]!r}")
-    if NAME in rows:
+    if any(name == NAME for name, _ in rows):
         fails.append(f"paint list still has a {NAME} row")
     for f in fails:
         print("FAIL:", f)

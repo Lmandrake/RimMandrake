@@ -13,6 +13,7 @@ import subprocess
 import sys
 import shutil
 import tempfile
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alpha_biomes_census as C  # noqa: E402
@@ -92,6 +93,18 @@ def synthetic():
 
     i2 = {"defs": ["AB_Soil"], "abstracts": []}
     check(run(t, dec, i2)[0] == "UNMEASURED", "a blind inventory is UNMEASURED, never clean")
+
+    missing_categories = dict(dec)
+    del missing_categories["categories"]
+    decisions = os.path.join(t, "decisions.json")
+    inventory = os.path.join(t, "inventory.json")
+    report = os.path.join(t, "report.json")
+    write(t, "decisions.json", json.dumps(missing_categories))
+    write(t, "inventory.json", json.dumps(inv))
+    with patch.multiple(C, REPO=t, DECISIONS=decisions, INVENTORY=inventory):
+        rc = C.main(["check", "--json", report])
+    check(rc == 2 and C.load(report)["status"] == "UNMEASURED",
+          "check with missing categories exits 2 and writes an UNMEASURED report")
 
     t2, d2, i3 = fake()
     write(t2, "src/M/Source/B.cs", 'class B { string s = "AB_Soil"; }\n')

@@ -106,9 +106,16 @@ expect(out.count("<wildGroupSize>") == 2, "write_size touched more than the name
 
 dup = table + [dict(table[0])]
 expect(any("duplicate" in b for b in bgs.check(rows, dup, rulings)), "mutant: a duplicate walk row passed")
-m3 = copy.deepcopy(rows)
-m3[0]["wildGroupSize"] = "2.9~5.9"
-expect(bgs.check(m3, table, rulings), "mutant: a fractional def size passed")
+m3, t3 = copy.deepcopy(rows), copy.deepcopy(table)
+fractional = "2.9~5.9"
+for r in m3:
+    if r["kind"] == rows[0]["kind"]:
+        r["wildGroupSize"] = fractional
+for t in t3:
+    if t["kind"] == rows[0]["kind"]:
+        t["set_wildGroupSize"] = fractional
+expect(any(fractional in b and "not an integer range" in b for b in bgs.check(m3, t3, rulings)),
+       "mutant: matching fractional def and walk sizes passed")
 m4, t4 = copy.deepcopy(rows), copy.deepcopy(table)
 m4[0]["wildGroupSize"] = "5~2"
 for t in t4:

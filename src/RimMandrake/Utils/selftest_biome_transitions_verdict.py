@@ -11,6 +11,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from modset_builder import TIERS
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 MOD = "m00nl1ght.geologicallandforms.biometransitions"
 DOC = "design/RimMandrake/biome_transitions_judgment_2026-11-01.md"
@@ -48,7 +50,8 @@ active = [e.text.lower() for e in
           ET.parse(os.path.join(ROOT, "infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml")).find("activeMods")]
 check(len(active) > 100, "FULL.LATEST parsed (sanity: a real list)")
 check(MOD not in active, "off ModsConfig.FULL.LATEST.xml")
-check(read("src/RimMandrake/Utils/modset_builder.py").count('"%s"' % MOD) >= 2, "forbidden on the sprint tiers")
+for tier in ("pyrelands", "ratchet_pilot"):
+    check(MOD in TIERS[tier].get("forbid", ()), f"forbidden on the {tier} sprint tier")
 
 ops = ET.fromstring(read(PATCH)).findall("Operation")
 check(len(ops) == 1 and ops[0].get("Class") == "PatchOperationRemove"

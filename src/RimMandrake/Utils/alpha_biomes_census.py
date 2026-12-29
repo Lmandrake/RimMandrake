@@ -273,8 +273,9 @@ def main(argv=None):
     for line in finds + notes:
         print(line)
     tally = {c: {} for c in CATEGORIES}
+    categories = dec.get("categories") or {}
     for cat in CATEGORIES:
-        for r in dec["categories"].get(cat, {}).values():
+        for r in categories.get(cat, {}).values():
             tally[cat][r.get("decision")] = tally[cat].get(r.get("decision"), 0) + 1
     print(status, json.dumps(tally))
     if a.json:
