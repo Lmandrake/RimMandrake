@@ -259,12 +259,14 @@ for name in ("Flecks_Light", "Flecks_Heavy"):
     p = os.path.join(TEX, "RM_AssayFlecks", name + ".png")
     with open(p, "rb") as f:
         digest = hashlib.sha256(f.read()).hexdigest()
-    share = inside_share(alpha_mask(p), tree_d)
+    overlay = alpha_mask(p)
+    share = inside_share(overlay, tree_d)
     if digest == PRE_FIX[name]:
         lo, hi = PRE_FIX_INSIDE
         check("%s pre-fix art measured off-trunk (%.3f inside = %.0f%% off; design: ~69%% inside, below the %.2f bar)"
               % (name, share, 100 * (1 - share), BAR), lo <= share <= hi and share < BAR, share)
     else:
+        check("%s redrawn art contains visible pixels" % name, overlay.any())
         check("%s redrawn art registered to the trunk (%.3f inside >= %.2f)" % (name, share, BAR), share >= BAR, share)
 
 dep = os.path.join(TEX, "RM_TrunkDeposits")

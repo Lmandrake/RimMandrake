@@ -69,6 +69,7 @@ class FakeReloadSession(object):
         self.on_load = on_load
         self.saves = []
         self.loads = []
+        self.drag_state = {"victimDragged": "True", "lastVictim": "Victim1"}
 
     def call(self, tool, **kw):
         if tool == "jawa/map_comp_read":
@@ -77,9 +78,12 @@ class FakeReloadSession(object):
             if kw.get("comp") == "WarscarRing":
                 return {"success": True, "values": dict(self.state["ring"]), "missing": []}
             if kw.get("comp") == "Chotrix":
-                return {"success": True, "values": dict(self.state["chotrix"]), "missing": []}
+                source = self.drag_state if kw.get("members") == "victimDragged,lastVictim" else self.state["chotrix"]
+                return {"success": True, "values": dict(source), "missing": []}
         if tool == "jawa/list_things":
             dn = kw.get("defName")
+            if dn == "RM_Chotrix":
+                return {"success": True, "things": [{"id": "Chotrix1", "def": dn}]}
             if dn == "RM_HospiceCradle":
                 return {"success": True, "things": [{"id": "Cradle1", "def": dn}]}
             if dn == "ComponentIndustrial":
@@ -95,6 +99,12 @@ class FakeReloadSession(object):
         if tool == "jawa/thing_read":
             want = set(str(kw.get("thingIds") or "").split(","))
             rows = []
+            if "Chotrix1" in want:
+                dragging = self.state.get("chotrix_dragging", True)
+                rows.append({"id": "Chotrix1", "values": {
+                    "jobs.curJob.def.defName": "RM_ChotrixDragKill" if dragging else "Wait_Wander",
+                    "carryTracker.CarriedThing.InnerPawn": "Victim1" if dragging else "null",
+                }, "missing": []})
             for p in self.state["pawns"]:
                 if p["id"] in want:
                     rows.append({
@@ -113,6 +123,8 @@ class FakeReloadSession(object):
         if tool == "rimworld/load_game_ready":
             name = kw.get("saveName")
             self.loads.append(name)
+            if name == "rmReload_chotrix_mid_drag" and not self.state.get("keep_drag_state"):
+                self.drag_state = {"victimDragged": "False", "lastVictim": "null"}
             if self.on_load:
                 self.on_load(name, self.state)
             return {"success": True}
@@ -154,6 +166,14 @@ def main():
     for key in ("ring_repair_parts_in_hauler", "cradle_mid_wake", "chotrix_mid_drag"):
         v, detail = verdicts[key + "_survives_save_load"]
         check("not-yet-midflight: %s reads UNMEASURED" % key, v == S.UNMEASURED, (v, detail))
+
+    stale = _midflight_state()
+    stale["chotrix_dragging"] = False
+    verdicts, sess = run_reload(stale)
+    check("historical Chotrix timers without an active drag read UNMEASURED",
+          verdicts["chotrix_mid_drag_survives_save_load"][0] == S.UNMEASURED
+          and "rmReload_chotrix_mid_drag" not in sess.saves,
+          verdicts["chotrix_mid_drag_survives_save_load"])
 
     st2 = _midflight_state()
     st2["cradle_inspect"] = ["Unit 4821: diagnosis", "Time left in this stage: 1.0 days"]
@@ -211,6 +231,13 @@ def main():
         verdicts, _ = run_reload(_midflight_state(), on_load=_on_load)
         v, detail = verdicts[key + "_survives_save_load"]
         check("planted fault (%s): %s -> FAIL" % (key, label), v == S.FAIL, (v, detail))
+
+    stuck = _midflight_state()
+    stuck["keep_drag_state"] = True
+    verdicts, _ = run_reload(stuck)
+    check("transient drag state survives load -> FAIL",
+          verdicts["chotrix_mid_drag_survives_save_load"][0] == S.FAIL,
+          verdicts["chotrix_mid_drag_survives_save_load"])
 
     # 4. Static guard catches a planted mid=(key, None) regression.
     check("reload_step_problems() clean on real RELOAD_STEPS", V.reload_step_problems() == [], V.reload_step_problems())

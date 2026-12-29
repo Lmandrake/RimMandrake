@@ -82,6 +82,7 @@ RELOAD_STEPS = [
      "rule": "inspect text (carries the stage label and time left) equal after the reload"},
     {"key": "chotrix_mid_drag", "tool": "jawa/comp_read", "thing": "RM_Chotrix", "comp": "Chotrix",
      "members": ("revealUntil", "fleeUntil", "lastStrike"), "src": "Source/RM_Chotrix.cs", "mid": ("lastStrike", ">0"),
+     "state_fields": ("victimDragged", "lastVictim"),
      "arrange": "a chotrix that has just bitten and is dragging its victim",
      "rule": "revealUntil, fleeUntil and lastStrike equal after the reload; the drag itself (victimDragged, lastVictim) is "
              "NOT saved by design, so the chotrix must come back without a stuck drag and with no new Error line"},
@@ -990,13 +991,34 @@ def _build_suite():
     def reload_midstate(t):
         import time as _time
 
-        def _reads(step):
+        def _chotrix_state(step, thing, after_load):
+            fields = step["state_fields"]
+            r = t.bridge_call("jawa/comp_read", thing=thing, comp=step["comp"], members=",".join(fields))
+            values = (r or {}).get("values") or {}
+            dragged = values.get("victimDragged")
+            victim = values.get("lastVictim")
+            if after_load:
+                if dragged != "False" or victim != "null":
+                    return "transient drag state did not clear after reload: %r" % values
+                return None
+            if dragged != "True" or not victim or victim == "null" or victim.startswith("ERR "):
+                return "no active Chotrix drag recorded: %r" % values
+            job = "jobs.curJob.def.defName"
+            carried = "carryTracker.CarriedThing.InnerPawn"
+            r = t.bridge_call("jawa/thing_read", thingIds=thing, members=",".join((job, carried)))
+            rows = (r or {}).get("rows") or []
+            values = next((row.get("values") or {} for row in rows if row.get("id") == thing), {})
+            if values.get(job) != "RM_ChotrixDragKill" or values.get(carried) != victim:
+                return "Chotrix is not carrying its victim in RM_ChotrixDragKill: %r" % values
+            return None
+
+        def _reads(step, chotrix=None):
             """Name -> text of every member this step reads, from the live game."""
             if step["tool"] == "jawa/map_comp_read":
                 r = t.bridge_call("jawa/map_comp_read", comp=step["comp"], members=",".join(step["members"]))
                 return dict((r or {}).get("values") or {}), (r or {}).get("missing") or []
             if step["tool"] == "jawa/comp_read":
-                r = t.bridge_call("jawa/comp_read", thing=step["thing"], comp=step["comp"], members=",".join(step["members"]))
+                r = t.bridge_call("jawa/comp_read", thing=chotrix or step["thing"], comp=step["comp"], members=",".join(step["members"]))
                 return dict((r or {}).get("values") or {}), (r or {}).get("missing") or []
             lt = t.bridge_call("jawa/list_things", defName=step["thing"], limit=1)  # param is defName; `defs` is ignored and matches any thing
             rows = (lt or {}).get("things") or []
@@ -1059,12 +1081,21 @@ def _build_suite():
             with t.component(step["key"] + "_survives_save_load", beyond_toggle=True):
                 if t.session is None:
                     raise RowDone
-                before, missing = _reads(step)
+                chotrix = None
+                if step["key"] == "chotrix_mid_drag":
+                    r = t.bridge_call("jawa/list_things", defName=step["thing"], limit=1)
+                    rows = (r or {}).get("things") or []
+                    chotrix = rows[0].get("id") if rows else None
+                before, missing = _reads(step, chotrix)
                 if missing or not before:
                     _unmeasured(t, "%s: could not read the state before the save (%s); arrange %s" % (step["key"], missing, step["arrange"]))
                     skipped = True
                     raise RowDone
                 why = mid_flight_problem(step, before)
+                if why is None and step["key"] == "chotrix_mid_drag":
+                    problem = _chotrix_state(step, chotrix, after_load=False) if chotrix else "no Chotrix on the current map"
+                    if problem:
+                        why = "%s (%s); arrange %s" % (step["key"], problem, step["arrange"])
                 if why is not None:
                     _unmeasured(t, why)
                     skipped = True
@@ -1080,13 +1111,17 @@ def _build_suite():
                     raise RowDone
                 if not _reload("rmReload_" + step["key"]):
                     raise ExpectationFailed("%s: the game did not come back after load_game_ready" % step["key"])
-                after, missing2 = _reads(step)
+                after, missing2 = _reads(step, chotrix)
                 if missing2:
                     raise ExpectationFailed("%s: state unreadable after the reload: %s" % (step["key"], missing2))
                 differs = sorted(k for k in set(before) | set(after) if str(before.get(k)) != str(after.get(k)))
                 if differs:
                     raise ExpectationFailed("%s: %s changed across the reload (%s). Rule: %s" % (
                         step["key"], differs, [(k, before.get(k), after.get(k)) for k in differs][:4], step["rule"]))
+                if chotrix:
+                    problem = _chotrix_state(step, chotrix, after_load=True)
+                    if problem:
+                        raise ExpectationFailed("%s: %s" % (step["key"], problem))
                 parts_after, _, comp_err2 = _components(step)
                 if comp_err2 is not None:
                     raise ExpectationFailed("%s: ComponentIndustrial unreadable after the reload: %s" % (step["key"], comp_err2))
