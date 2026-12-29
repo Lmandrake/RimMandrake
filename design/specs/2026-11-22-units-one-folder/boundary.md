@@ -66,6 +66,9 @@ was installed, so nothing could see drift.
   (`SEAT_SYNC_GIT_TIMEOUT`, default 300 s), so seat_sync's own guard, not systemd, ends a slow fetch.
 - **test-throwaway-units-are-not-judged.** Names a selftest creates and removes in the real install dir
   (`testq-selftestthrow-*`, `rm-probe-*`) are skipped, so a test that runs during a pass does not alarm.
+- **a-persistent-interval-timer-arms-on-enable.** A folder `.timer` with `Persistent=true` and `OnUnitActiveSec=`
+  and no `OnCalendar=` also has `OnActiveSec=`. Without it, a timer enabled again after a boot loads its old firing from
+  the stamp, counts `OnBootSec=` as spent, and never elapses (`rm-defdump-db.timer`, 2026-12-29).
 - **deadman-rechecks-units-every-pass.** `deadman_check.py run` runs the units clause as arm `units` on every pass: a
   problem files the one fixed item `LIVE_RESTORE_UNITS` (its successor once that item is retired: `arm_id`), and the
   reading `ops_watch/units.json` is rewritten each pass.

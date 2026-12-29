@@ -4,6 +4,7 @@ Description=RimMandrake control acts export to git, every 15 min
 
 [Timer]
 OnBootSec=5min
+OnActiveSec=5min
 OnUnitActiveSec=15min
 AccuracySec=1min
 Persistent=true

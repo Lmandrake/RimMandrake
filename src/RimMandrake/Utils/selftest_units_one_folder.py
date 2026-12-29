@@ -390,6 +390,19 @@ def t_a_just_landed_unit_text_waits_one_deployer_cycle():
           "15 minutes after landing, drift still waits during the second 10-minute deployer period", (r, rd))
 
 
+def t_a_persistent_interval_timer_arms_on_enable():
+    """A Persistent= timer loads its last firing from a stamp, so after a boot OnBootSec= counts as spent; with the
+    service not yet run, OnUnitActiveSec= has no base and the timer elapses never (rm-defdump-db.timer, 2026-12-29,
+    enabled again after the park). OnActiveSec= (or a calendar) arms it."""
+    stuck = []
+    for f in sorted((HERE / "systemd").glob("*.timer")):
+        keys = dict(re.findall(r"^(\w+)=(.*)$", f.read_text(encoding="utf-8"), re.M))
+        if (keys.get("Persistent") == "true" and "OnUnitActiveSec" in keys
+                and "OnActiveSec" not in keys and "OnCalendar" not in keys):
+            stuck.append(f.name)
+    check(not stuck, "every Persistent= interval timer arms when it is enabled after a boot", stuck)
+
+
 def main():
     selftest_own_dirs.own_dir_for_run("units_one_folder")     # every temp folder below goes with it
     t_a_unit_installed_only_here_is_named()
@@ -411,6 +424,7 @@ def main():
     t_deadman_rechecks_units_every_pass()
     t_a_just_landed_unit_text_waits_one_deployer_cycle()
     t_an_idle_hansolo_clone_expires()
+    t_a_persistent_interval_timer_arms_on_enable()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 
