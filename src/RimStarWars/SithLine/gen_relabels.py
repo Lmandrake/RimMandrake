@@ -23,7 +23,7 @@ OUT = os.path.join(HERE, "Patches", "RSW_SithRelabel.xml")
 T = [
     ("XenotypeDef", "Sanguophage", [
         ("label", "Sith adept"),
-        ("description", "A lineage that bound itself to the dark side and now lives on what it takes from others. Ageless, near-deathless, never one of yours.\\n\\nA Sith adept holds a reserve of stolen life (essence) that fuels their arts: Force drain pulls it from a held victim, dark mending forces it into wounds, and a telekinetic shard is hurled with it. They do not age and never sicken. They must periodically sink into a dark trance for days, and fire and sunlight are their bane.\\n\\nNo adept has ever knelt to anyone. They cannot be recruited, enslaved or turned, and they pass their line to no one."),
+        ("description", "A lineage that bound itself to the dark side and now lives on what it takes from others. Ageless, near-deathless, never one of yours.\\n\\nA Sith adept holds a reserve of stolen life (essence) that supports their abilities: life drain takes it from a held victim, dark mending closes wounds, and launching a bone shard spends it. They do not age and never sicken. They must periodically sink into a dark trance for days, and fire and sunlight are their bane.\\n\\nNo adept has ever knelt to anyone. They cannot be recruited, enslaved or turned, and they pass their line to no one."),
         ("descriptionShort", "Ageless dark-side adepts who live on stolen life and sleep in days-long trances. Always an enemy; never recruitable."),
     ]),
     ("FactionDef", "Sanguophages", [
@@ -36,18 +36,18 @@ T = [
     ("PawnKindDef", "Sanguophage", [("label", "Sith adept")]),
     ("GeneDef", "Hemogenic", [
         ("label", "dark-side reservoir"),
-        ("description", "The carrier holds a reserve of stolen life that fuels their other gifts. The resource is gained and spent in various ways, all unlocked by other gifts.\\n\\nCarriers lose 2 essence per day as the stolen life fades."),
+        ("description", "The carrier holds a reserve of stolen life that supports their other abilities. The resource is gained and spent in various ways, all unlocked by other genes.\\n\\nCarriers lose 2 essence per day as the stolen life fades."),
         ("resourceLabel", "essence"),
-        ("resourceDescription", "A reserve of stolen life which can be gained and spent in a variety of ways.\\n\\nEssence is regained by Force drain on a living person or by consuming essence vials.\\n\\nIf essence reaches zero, {PAWN_nameDef} will become very unhappy."),
+        ("resourceDescription", "A reserve of stolen life which can be gained and spent in a variety of ways.\\n\\nEssence is regained by life drain on a living person or by consuming essence vials.\\n\\nIf essence reaches zero, {PAWN_nameDef} will become very unhappy."),
     ]),
     ("GeneDef", "HemogenDrain", [
         ("label", "dark-side hunger"),
-        ("description", "The reserve bleeds away faster. The dark side is never satisfied. Carriers lose an additional 8 essence per day."),
+        ("description", "The reserve bleeds away faster as the stolen life fades. Carriers lose an additional 8 essence per day."),
         ("labelShortAdj", "hungering"),
         ("resourceLabel", "essence"),
     ]),
     ("GeneDef", "Bloodfeeder", [
-        ("label", "life-drain"),
+        ("label", "life drain"),
         ("description", "The carrier can draw a living being's strength into themselves, taking essence from an unresisting person held close."),
     ]),
     ("GeneDef", "Coagulate", [
@@ -57,14 +57,14 @@ T = [
     ]),
     ("GeneDef", "Deathrest", [
         ("label", "dark trance"),
-        ("description", "The carrier must periodically sink into days of meditation in which the dark side remakes them. The trance can be deepened and its gifts enhanced by Sith devices.\\n\\nThose who put off the trance grow trance-starved."),
+        ("description", "The carrier must periodically sink into days of deep sleep. The trance can be deepened and its benefits enhanced by Sith devices.\\n\\nThose who put off the trance grow trance-starved."),
     ]),
     ("GeneDef", "PiercingSpine", [
-        ("label", "telekinetic shard"),
-        ("description", "The carrier hurls a shard of bone or stone with the Force, spending essence."),
+        ("label", "bone shard"),
+        ("description", "The carrier launches a sharp bone shard from their body, spending essence."),
     ]),
     ("AbilityDef", "Bloodfeed", [
-        ("label", "Force drain"),
+        ("label", "life drain"),
         ("description", "Pull the life from a held victim. The target loses blood and will be horrified, but is otherwise unharmed."),
     ]),
     ("AbilityDef", "Coagulate", [
@@ -72,8 +72,8 @@ T = [
         ("description", "Seal a wound with stolen life."),
     ]),
     ("AbilityDef", "PiercingSpine", [
-        ("label", "telekinetic shard"),
-        ("description", "Hurl a shard with the Force at the target."),
+        ("label", "bone shard"),
+        ("description", "Launch a bone shard at the target."),
     ]),
     ("ThingDef", "DeathrestCasket", [
         ("label", "Sith sarcophagus"),
@@ -81,7 +81,7 @@ T = [
     ]),
     ("ThingDef", "Hemopump", [
         ("label", "essence alembic"),
-        ("description", "Sith alchemy that steeps the sleeper in drawn life, so they wake able to hold more essence. It must be bound to a Sith sarcophagus."),
+        ("description", "A device that steeps the sleeper in drawn life, so they wake able to hold more essence. It must be bound to a Sith sarcophagus."),
     ]),
     ("ThingDef", "HemogenAmplifier", [
         ("label", "dark focus"),
@@ -89,7 +89,7 @@ T = [
     ]),
     ("ThingDef", "GlucosoidPump", [
         ("label", "rage font"),
-        ("description", "Feeds the sleeper's body on hatred, so they move faster after the trance. It must be bound to a Sith sarcophagus."),
+        ("description", "Stimulates the sleeper's body, so they move faster after the trance. It must be bound to a Sith sarcophagus."),
     ]),
     ("ThingDef", "PsychofluidPump", [
         ("label", "holocron cradle"),

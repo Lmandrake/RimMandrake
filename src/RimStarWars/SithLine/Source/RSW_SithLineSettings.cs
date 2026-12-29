@@ -112,7 +112,7 @@ namespace RimMandrake.StarWars.SithLine
             {
                 list.CheckboxLabeled("Sith names and text (restart)", ref reskinText,
                     "Shipped default: ON. The sanguophage, its faction, its genes, abilities and buildings read as the Sith adept line "
-                  + "(Force drain, dark trance, Sith sarcophagus). Off: vanilla names. Shared machinery the Anzati also use "
+                  + "(life drain, dark trance, Sith sarcophagus). Off: vanilla names. Shared machinery the Anzati also use "
                   + "(the deathrest need, hemogen packs, thoughts) keeps its vanilla name either way. Applied when the game starts.");
                 list.CheckboxLabeled("Vanilla sanguophage quests and scenario stay off (restart)", ref vanillaQuestsOff,
                     "Shipped default: ON. The 'host a sanguophage meeting' and 'sanguophage ship' quests never offer, and the "

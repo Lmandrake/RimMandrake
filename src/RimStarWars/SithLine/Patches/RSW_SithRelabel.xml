@@ -22,11 +22,11 @@
         <xpath>Defs/XenotypeDef[defName="Sanguophage"]/description</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/XenotypeDef[defName="Sanguophage"]/description</xpath>
-          <value><description>A lineage that bound itself to the dark side and now lives on what it takes from others. Ageless, near-deathless, never one of yours.\n\nA Sith adept holds a reserve of stolen life (essence) that fuels their arts: Force drain pulls it from a held victim, dark mending forces it into wounds, and a telekinetic shard is hurled with it. They do not age and never sicken. They must periodically sink into a dark trance for days, and fire and sunlight are their bane.\n\nNo adept has ever knelt to anyone. They cannot be recruited, enslaved or turned, and they pass their line to no one.</description></value>
+          <value><description>A lineage that bound itself to the dark side and now lives on what it takes from others. Ageless, near-deathless, never one of yours.\n\nA Sith adept holds a reserve of stolen life (essence) that supports their abilities: life drain takes it from a held victim, dark mending closes wounds, and launching a bone shard spends it. They do not age and never sicken. They must periodically sink into a dark trance for days, and fire and sunlight are their bane.\n\nNo adept has ever knelt to anyone. They cannot be recruited, enslaved or turned, and they pass their line to no one.</description></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/XenotypeDef[defName="Sanguophage"]</xpath>
-          <value><description>A lineage that bound itself to the dark side and now lives on what it takes from others. Ageless, near-deathless, never one of yours.\n\nA Sith adept holds a reserve of stolen life (essence) that fuels their arts: Force drain pulls it from a held victim, dark mending forces it into wounds, and a telekinetic shard is hurled with it. They do not age and never sicken. They must periodically sink into a dark trance for days, and fire and sunlight are their bane.\n\nNo adept has ever knelt to anyone. They cannot be recruited, enslaved or turned, and they pass their line to no one.</description></value>
+          <value><description>A lineage that bound itself to the dark side and now lives on what it takes from others. Ageless, near-deathless, never one of yours.\n\nA Sith adept holds a reserve of stolen life (essence) that supports their abilities: life drain takes it from a held victim, dark mending closes wounds, and launching a bone shard spends it. They do not age and never sicken. They must periodically sink into a dark trance for days, and fire and sunlight are their bane.\n\nNo adept has ever knelt to anyone. They cannot be recruited, enslaved or turned, and they pass their line to no one.</description></value>
         </nomatch>
       </li>
       <li Class="PatchOperationConditional">
@@ -108,11 +108,11 @@
         <xpath>Defs/GeneDef[defName="Hemogenic"]/description</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/GeneDef[defName="Hemogenic"]/description</xpath>
-          <value><description>The carrier holds a reserve of stolen life that fuels their other gifts. The resource is gained and spent in various ways, all unlocked by other gifts.\n\nCarriers lose 2 essence per day as the stolen life fades.</description></value>
+          <value><description>The carrier holds a reserve of stolen life that supports their other abilities. The resource is gained and spent in various ways, all unlocked by other genes.\n\nCarriers lose 2 essence per day as the stolen life fades.</description></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/GeneDef[defName="Hemogenic"]</xpath>
-          <value><description>The carrier holds a reserve of stolen life that fuels their other gifts. The resource is gained and spent in various ways, all unlocked by other gifts.\n\nCarriers lose 2 essence per day as the stolen life fades.</description></value>
+          <value><description>The carrier holds a reserve of stolen life that supports their other abilities. The resource is gained and spent in various ways, all unlocked by other genes.\n\nCarriers lose 2 essence per day as the stolen life fades.</description></value>
         </nomatch>
       </li>
       <li Class="PatchOperationConditional">
@@ -126,7 +126,7 @@
         <xpath>Defs/GeneDef[defName="Hemogenic"]/resourceDescription</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/GeneDef[defName="Hemogenic"]/resourceDescription</xpath>
-          <value><resourceDescription>A reserve of stolen life which can be gained and spent in a variety of ways.\n\nEssence is regained by Force drain on a living person or by consuming essence vials.\n\nIf essence reaches zero, {PAWN_nameDef} will become very unhappy.</resourceDescription></value>
+          <value><resourceDescription>A reserve of stolen life which can be gained and spent in a variety of ways.\n\nEssence is regained by life drain on a living person or by consuming essence vials.\n\nIf essence reaches zero, {PAWN_nameDef} will become very unhappy.</resourceDescription></value>
         </match>
       </li>
       <!-- GeneDef HemogenDrain -->
@@ -145,11 +145,11 @@
         <xpath>Defs/GeneDef[defName="HemogenDrain"]/description</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/GeneDef[defName="HemogenDrain"]/description</xpath>
-          <value><description>The reserve bleeds away faster. The dark side is never satisfied. Carriers lose an additional 8 essence per day.</description></value>
+          <value><description>The reserve bleeds away faster as the stolen life fades. Carriers lose an additional 8 essence per day.</description></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/GeneDef[defName="HemogenDrain"]</xpath>
-          <value><description>The reserve bleeds away faster. The dark side is never satisfied. Carriers lose an additional 8 essence per day.</description></value>
+          <value><description>The reserve bleeds away faster as the stolen life fades. Carriers lose an additional 8 essence per day.</description></value>
         </nomatch>
       </li>
       <li Class="PatchOperationConditional">
@@ -171,11 +171,11 @@
         <xpath>Defs/GeneDef[defName="Bloodfeeder"]/label</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/GeneDef[defName="Bloodfeeder"]/label</xpath>
-          <value><label>life-drain</label></value>
+          <value><label>life drain</label></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/GeneDef[defName="Bloodfeeder"]</xpath>
-          <value><label>life-drain</label></value>
+          <value><label>life drain</label></value>
         </nomatch>
       </li>
       <li Class="PatchOperationConditional">
@@ -235,11 +235,11 @@
         <xpath>Defs/GeneDef[defName="Deathrest"]/description</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/GeneDef[defName="Deathrest"]/description</xpath>
-          <value><description>The carrier must periodically sink into days of meditation in which the dark side remakes them. The trance can be deepened and its gifts enhanced by Sith devices.\n\nThose who put off the trance grow trance-starved.</description></value>
+          <value><description>The carrier must periodically sink into days of deep sleep. The trance can be deepened and its benefits enhanced by Sith devices.\n\nThose who put off the trance grow trance-starved.</description></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/GeneDef[defName="Deathrest"]</xpath>
-          <value><description>The carrier must periodically sink into days of meditation in which the dark side remakes them. The trance can be deepened and its gifts enhanced by Sith devices.\n\nThose who put off the trance grow trance-starved.</description></value>
+          <value><description>The carrier must periodically sink into days of deep sleep. The trance can be deepened and its benefits enhanced by Sith devices.\n\nThose who put off the trance grow trance-starved.</description></value>
         </nomatch>
       </li>
       <!-- GeneDef PiercingSpine -->
@@ -247,22 +247,22 @@
         <xpath>Defs/GeneDef[defName="PiercingSpine"]/label</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/GeneDef[defName="PiercingSpine"]/label</xpath>
-          <value><label>telekinetic shard</label></value>
+          <value><label>bone shard</label></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/GeneDef[defName="PiercingSpine"]</xpath>
-          <value><label>telekinetic shard</label></value>
+          <value><label>bone shard</label></value>
         </nomatch>
       </li>
       <li Class="PatchOperationConditional">
         <xpath>Defs/GeneDef[defName="PiercingSpine"]/description</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/GeneDef[defName="PiercingSpine"]/description</xpath>
-          <value><description>The carrier hurls a shard of bone or stone with the Force, spending essence.</description></value>
+          <value><description>The carrier launches a sharp bone shard from their body, spending essence.</description></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/GeneDef[defName="PiercingSpine"]</xpath>
-          <value><description>The carrier hurls a shard of bone or stone with the Force, spending essence.</description></value>
+          <value><description>The carrier launches a sharp bone shard from their body, spending essence.</description></value>
         </nomatch>
       </li>
       <!-- AbilityDef Bloodfeed -->
@@ -270,11 +270,11 @@
         <xpath>Defs/AbilityDef[defName="Bloodfeed"]/label</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/AbilityDef[defName="Bloodfeed"]/label</xpath>
-          <value><label>Force drain</label></value>
+          <value><label>life drain</label></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/AbilityDef[defName="Bloodfeed"]</xpath>
-          <value><label>Force drain</label></value>
+          <value><label>life drain</label></value>
         </nomatch>
       </li>
       <li Class="PatchOperationConditional">
@@ -316,22 +316,22 @@
         <xpath>Defs/AbilityDef[defName="PiercingSpine"]/label</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/AbilityDef[defName="PiercingSpine"]/label</xpath>
-          <value><label>telekinetic shard</label></value>
+          <value><label>bone shard</label></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/AbilityDef[defName="PiercingSpine"]</xpath>
-          <value><label>telekinetic shard</label></value>
+          <value><label>bone shard</label></value>
         </nomatch>
       </li>
       <li Class="PatchOperationConditional">
         <xpath>Defs/AbilityDef[defName="PiercingSpine"]/description</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/AbilityDef[defName="PiercingSpine"]/description</xpath>
-          <value><description>Hurl a shard with the Force at the target.</description></value>
+          <value><description>Launch a bone shard at the target.</description></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/AbilityDef[defName="PiercingSpine"]</xpath>
-          <value><description>Hurl a shard with the Force at the target.</description></value>
+          <value><description>Launch a bone shard at the target.</description></value>
         </nomatch>
       </li>
       <!-- ThingDef DeathrestCasket -->
@@ -373,11 +373,11 @@
         <xpath>Defs/ThingDef[defName="Hemopump"]/description</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/ThingDef[defName="Hemopump"]/description</xpath>
-          <value><description>Sith alchemy that steeps the sleeper in drawn life, so they wake able to hold more essence. It must be bound to a Sith sarcophagus.</description></value>
+          <value><description>A device that steeps the sleeper in drawn life, so they wake able to hold more essence. It must be bound to a Sith sarcophagus.</description></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/ThingDef[defName="Hemopump"]</xpath>
-          <value><description>Sith alchemy that steeps the sleeper in drawn life, so they wake able to hold more essence. It must be bound to a Sith sarcophagus.</description></value>
+          <value><description>A device that steeps the sleeper in drawn life, so they wake able to hold more essence. It must be bound to a Sith sarcophagus.</description></value>
         </nomatch>
       </li>
       <!-- ThingDef HemogenAmplifier -->
@@ -419,11 +419,11 @@
         <xpath>Defs/ThingDef[defName="GlucosoidPump"]/description</xpath>
         <match Class="PatchOperationReplace">
           <xpath>Defs/ThingDef[defName="GlucosoidPump"]/description</xpath>
-          <value><description>Feeds the sleeper's body on hatred, so they move faster after the trance. It must be bound to a Sith sarcophagus.</description></value>
+          <value><description>Stimulates the sleeper's body, so they move faster after the trance. It must be bound to a Sith sarcophagus.</description></value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>Defs/ThingDef[defName="GlucosoidPump"]</xpath>
-          <value><description>Feeds the sleeper's body on hatred, so they move faster after the trance. It must be bound to a Sith sarcophagus.</description></value>
+          <value><description>Stimulates the sleeper's body, so they move faster after the trance. It must be bound to a Sith sarcophagus.</description></value>
         </nomatch>
       </li>
       <!-- ThingDef PsychofluidPump -->
