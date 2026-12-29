@@ -23,12 +23,18 @@ Each of these needs one word of his. Until then the line stays OPEN.
 
 - **Does it rain in the Wastes?** "No precipitation" (2026-10-17), and "Through dust, rare rain" (2026-12-28, on how the poisons came). `biome_wastes.md`
 - **Does the green crystal of the Cauldron still refine into uranium?** He left "Turning green crystal into uranium" on when he switched machines off (2026-12-22), and gave heavy metals and radiation to the Wastes (2026-12-28). `biome_cauldron.md`
-- **Is any emitter under the Rust Cathedral still at work?** "I had intended the metal to require special field emitters that caused its smart behavior and healing" (2026-12-25), and "Rust Cathedral is the effluent of a functional megastructure nanotech machine" (2026-12-28), while the page also has it long defunct. `biome_rust_cathedral.md`
-- **Can a crew still bring a first Helix out of the Spire?** "Yes you should be able to take them out" (2026-12-24), and "The Helix is not already in the Spire" (2026-12-26). `the_road_to_the_war_lab.md`, `the_story.md`
 
 ## Truly open
 
 One line of this list has its answer since: the camp of the Helix on the Forge holds the land end of the one road to the door of the Spire (his "Agree with your other picks" of 2026-12-29; `biome_the_forge.md`). No builder with an arm and no loom stands there.
+
+**These have their answers since, from his page of thirty questions of 2026-12-29** (`his_words/words.jsonl`), and are gone from the lists here:
+
+- An emitter does work under the Rust Cathedral: huge ones far below, and small ones on the surface that work only for their own building. `biome_rust_cathedral.md`
+- "Trapped" after a clean bombing means without the Star Drive: every other way needs that drive, except the gate in the asteroids. `ways_to_win.md`
+- The Helix that a crew can take out of the Spire is one who climbed in after it. `the_story.md`, `the_road_to_the_war_lab.md`
+- The Helix carry a living sample out their own way. `the_road_to_the_war_lab.md`
+- A memory of the ship is never false, only broken. `the_urns_and_the_ships_memory.md`
 
 | page | the question |
 |---|---|
@@ -38,7 +44,6 @@ One line of this list has its answer since: the camp of the Helix on the Forge h
 | `biome_gelatinous_slime.md` | Two questions: may the organism carry its memory of a stay to other parts of itself, and may a bed that it grows mend more than poison? |
 | `biome_lantern_deeps.md` | Is Orun-Ghal one person in the whole world, or is there one in each cave? |
 | `biome_lantern_deeps.md` | Which giant creature deeper down makes the crew find another route? |
-| `biome_rust_cathedral.md` | Does an emitter still work anywhere under the Rust Cathedral, which would explain why the deep metal is not dead metal? |
 | `biome_the_chill.md` | At which place by the lake does the Burner of the polar kind stand guard? |
 | `biome_the_chill.md` | Who are the scrapers of the lake shore, and do they trade with the crew? |
 | `biome_the_chill.md` | May a crew carry drums of fuel away from the Chill as cargo? |
@@ -53,15 +58,11 @@ One line of this list has its answer since: the camp of the Helix on the Forge h
 | `technology_and_arms.md` | Which animations are rebuilt when Yayo's Combat goes, since its present versions have no shooting animations? |
 | `technology_and_arms.md` | By what do the Sentinels in the open repair themselves, and are they of orichalc or in need of an emitter? |
 | `the_road_to_the_war_lab.md` | Does the strike of the ship's own great weapon on the War Lab stay as an ending? |
-| `the_road_to_the_war_lab.md` | Does 'stay trapped' after a clean bombing also close the other ways off the planet? |
-| `the_road_to_the_war_lab.md` | Who is the first Helix that a crew can bring out of the Spire alive, now that no Helix lives there? |
-| `the_road_to_the_war_lab.md` | May the Helix still leave the War Lab with a living sample of the Assailant? |
 | `the_ship.md` | Which further great parts are there, beyond those that he has kept? |
-| `the_ship.md` | How many cells does one emitter fill, what does it look like, how far does its field reach at each step, and how many Power Cubes does it need? |
-| `the_story.md` | Who is the first Helix that the crew can take out of the tower alive, now that the Helix do not live in the tower? |
-| `the_urns_and_the_ships_memory.md` | Can a memory that returns to the ship be false, or be the enemy's, and how would a player find out? |
+| `the_ship.md` | How many cells does one emitter fill, what does it look like, how far does its field reach at each step, and how many Power Cubes does it need? (Answered in part on 2026-12-29: "let's start with around 8" emitters for the whole ship.) |
+| `the_story.md` | What makes the war mind believe the crew? Asked on 2026-12-29, he wrote that he does not yet understand how a player lives through the climb. |
+| `technology_and_arms.md` | What are the mind prison and the machine that feeds on life for? He asked for options first (2026-12-29). |
 | `the_urns_and_the_ships_memory.md` | Which stage of reading, or which urn, wakes which of the ship's eight works? |
 | `the_urns_and_the_ships_memory.md` | Where in the world does each piece of the urns' record lie, one by one? |
 | `the_urns_and_the_ships_memory.md` | How often does a read piece also give a lesson for a part of the ship? |
 | `the_urns_and_the_ships_memory.md` | Must a piece be read aboard the ship to count for the ship's memory? |
-| `ways_to_win.md` | When a crew bombs the War Lab and "stays trapped", are the other ways off the planet closed too? |

@@ -1,78 +1,89 @@
 # His own words: The Scald, the boiling sea
 
-67 messages and card answers of the user, letter for letter, the newest first. `../biome_the_scald.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+68 messages and card answers of the user, letter for letter, the newest first. `../biome_the_scald.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 77: 2026-12-28: the Forge mountain: the asteroid raised the ring at the Scald, and the makers bored there
-- line 87: 2026-12-28: the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire
-- line 95: 2026-12-23: the Scald shore: the steam sets the clock and the pools are the prize
-- line 103: 2026-12-23: Scald shore: steam says when, pools say where
-- line 113: 2026-12-23: four sea shores have own rules; boiling pools belong to Scald's
-- line 119: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
-- line 129: 2026-12-23: the Scald is the floor of an entire boiling ocean
-- line 139: 2026-12-22: Scald: the Margin Bath rite goes
-- line 149: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 159: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
-- line 171: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
-- line 177: 2026-11-21: hot water scalds anywhere; the Scald is no exception
-- line 187: 2026-11-20: keep the steam clock on the Scald's beach, not the hot water
-- line 197: 2026-11-20: the Scald's signature is the herd, not the vent cycle
-- line 207: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
-- line 217: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
-- line 223: 2026-11-05: the Royal Rind coat is nearly immune to the Scald's steam
-- line 229: 2026-11-01: The Scald walker surfaces at the deep-water edge, then leaves unless harassed
-- line 235: 2026-11-01: Bubbles belong to the underwater experience
-- line 243: 2026-11-01: Alien macro life does live in the boil of the Scald
-- line 249: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
-- line 255: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 263: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
-- line 269: 2026-10-22: the Scald's tiles stay at about 35 degrees; its sheet and temperature are corrected
-- line 275: 2026-10-22: the Scald must be where it originally was
-- line 281: 2026-10-20: the Scald is the boiling kettle where every river starts
-- line 287: 2026-10-16: deepfire lacquer goes on by order or right click at the press
-- line 293: 2026-10-10: one building in the mountains, visible from the Scald's great lake
-- line 301: 2026-10-05: the sandos belongs in the Twilight Sea, not the Scald
-- line 309: 2026-10-02: the mee and the faa go to the Twilight Sea
-- line 317: 2026-09-27: the dead sarlacc's guts can blow up the lake
-- line 325: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
-- line 331: 2026-09-26: nothing in the Scald is cold
-- line 339: 2026-09-26: strange little underwater plants with alien twists fill the Scald
-- line 347: 2026-09-26: Every fishable creature also lives on the sea floor.
-- line 353: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
-- line 361: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
-- line 367: 2026-09-25: the name Crowncarpet
-- line 375: 2026-09-25: dormant droids lie on the sea floor, not in the ship
-- line 383: 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
-- line 391: 2026-09-25: the glowing pigment is its own mod, which the Scald needs
-- line 397: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
-- line 403: 2026-09-25: Scald water burns all; its own creatures should be immune
-- line 409: 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
-- line 415: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
-- line 421: 2026-09-25: the shulla vanishes and flickers as he zooms
-- line 427: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
-- line 433: 2026-09-25: Scald art must be lush, with a few variants for each item
-- line 439: 2026-09-25: Droid chassis must fit their era.
-- line 447: 2026-09-12: the Scald is freshwater, and the rivers flow out of it
-- line 453: 2026-09-11: diving gets its interaction and its first content now
-- line 459: 2026-09-10: the Cathedral hides its heat in the waters of the Scald
-- line 467: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
-- line 473: 2026-09-10: The fauna assignment sheet records his Scald notes.
-- line 488: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
-- line 496: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
-- line 506: 2026-09-07: rivers flow as the lore says; the map only adapts
-- line 514: 2026-09-07: the Scald lies high; the map draws it low by necessity
-- line 520: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
-- line 526: 2026-08-25: the Scald is a crater ocean and stays a circle
-- line 532: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
-- line 538: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
-- line 544: 2026-08-15: boiling rain and boiling surface water are worth keeping
-- line 552: date not recorded: the Scald's steam kills the unprotected in under two days
-- line 560: date not recorded: leggy guardians like wild brittlestars believe they defend the Walker
-- line 568: date not recorded: the boiling Scald is not the biome of the other seas
-- line 576: date not recorded: the Spire is a thin black needle above the Scald
+- line 78: 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+- line 88: 2026-12-28: the Forge mountain: the asteroid raised the ring at the Scald, and the makers bored there
+- line 98: 2026-12-28: the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire
+- line 106: 2026-12-23: the Scald shore: the steam sets the clock and the pools are the prize
+- line 114: 2026-12-23: Scald shore: steam says when, pools say where
+- line 124: 2026-12-23: four sea shores have own rules; boiling pools belong to Scald's
+- line 130: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 140: 2026-12-23: the Scald is the floor of an entire boiling ocean
+- line 150: 2026-12-22: Scald: the Margin Bath rite goes
+- line 160: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 170: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
+- line 182: 2026-11-21: the Rot moved near the Scald would burn out, mechanics still on
+- line 188: 2026-11-21: hot water scalds anywhere; the Scald is no exception
+- line 198: 2026-11-20: keep the steam clock on the Scald's beach, not the hot water
+- line 208: 2026-11-20: the Scald's signature is the herd, not the vent cycle
+- line 218: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
+- line 228: 2026-11-10: Scald sea floor: thriving world, short prepared jobs, useful ship stay
+- line 234: 2026-11-05: the Royal Rind coat is nearly immune to the Scald's steam
+- line 240: 2026-11-01: The Scald walker surfaces at the deep-water edge, then leaves unless harassed
+- line 246: 2026-11-01: Bubbles belong to the underwater experience
+- line 254: 2026-11-01: Alien macro life does live in the boil of the Scald
+- line 260: 2026-11-01: The Scald is seen from its beach or its seafloor, never its surface
+- line 266: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 274: 2026-10-23: only the Scald's surface map has the steam lock and the Scald's weather
+- line 280: 2026-10-22: the Scald's tiles stay at about 35 degrees; its sheet and temperature are corrected
+- line 286: 2026-10-22: the Scald must be where it originally was
+- line 292: 2026-10-20: the Scald is the boiling kettle where every river starts
+- line 298: 2026-10-16: deepfire lacquer goes on by order or right click at the press
+- line 304: 2026-10-10: one building in the mountains, visible from the Scald's great lake
+- line 312: 2026-10-05: the sandos belongs in the Twilight Sea, not the Scald
+- line 320: 2026-10-02: the mee and the faa go to the Twilight Sea
+- line 328: 2026-09-27: the dead sarlacc's guts can blow up the lake
+- line 336: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 342: 2026-09-26: nothing in the Scald is cold
+- line 350: 2026-09-26: strange little underwater plants with alien twists fill the Scald
+- line 358: 2026-09-26: Every fishable creature also lives on the sea floor.
+- line 364: 2026-09-25: suits vary by lack of air, heat or cold, in three tiers
+- line 372: 2026-09-25: names of the sea floor beings: Vu'uul, Ullium, Askirath, Feen
+- line 378: 2026-09-25: the name Crowncarpet
+- line 386: 2026-09-25: dormant droids lie on the sea floor, not in the ship
+- line 394: 2026-09-25: a crashed Rakatan vessel under the sea, crusted in minerals, with goodies
+- line 402: 2026-09-25: the glowing pigment is its own mod, which the Scald needs
+- line 408: 2026-09-25: Royal Rind clothing guards against extreme heat and cold
+- line 414: 2026-09-25: Scald water burns all; its own creatures should be immune
+- line 420: 2026-09-25: Scald water ripples: calm margin, some in shallows, constant in deep
+- line 426: 2026-09-25: a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald
+- line 432: 2026-09-25: the shulla vanishes and flickers as he zooms
+- line 438: 2026-09-25: Scald steam is beautiful, interesting and deadly without protective gear
+- line 444: 2026-09-25: Scald art must be lush, with a few variants for each item
+- line 450: 2026-09-25: Droid chassis must fit their era.
+- line 458: 2026-09-12: the Scald is freshwater, and the rivers flow out of it
+- line 464: 2026-09-11: diving gets its interaction and its first content now
+- line 470: 2026-09-10: the Cathedral hides its heat in the waters of the Scald
+- line 478: 2026-09-10: the Rust Cathedral took the Scald as coolant; it is a river
+- line 484: 2026-09-10: The fauna assignment sheet records his Scald notes.
+- line 499: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
+- line 507: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
+- line 517: 2026-09-07: rivers flow as the lore says; the map only adapts
+- line 525: 2026-09-07: the Scald lies high; the map draws it low by necessity
+- line 531: 2026-08-31: destructive dust storms, boiling water, growing plants and nasty desert plants
+- line 537: 2026-08-25: the Scald is a crater ocean and stays a circle
+- line 543: 2026-08-24: ocular forests and one Helix outpost on the Scald's mountain shore
+- line 549: 2026-08-18: rivers from the Scald carry green life; the meridian is fungus
+- line 555: 2026-08-15: boiling rain and boiling surface water are worth keeping
+- line 563: date not recorded: the Scald's steam kills the unprotected in under two days
+- line 571: date not recorded: leggy guardians like wild brittlestars believe they defend the Walker
+- line 579: date not recorded: the boiling Scald is not the biome of the other seas
+- line 587: date not recorded: the Spire is a thin black needle above the Scald
+
+### 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+
+Asked: What do animals eat where nothing grows? The three seas and the tar lake, the Sump, have no plant that an animal can eat, so their grazing animals starve in about a month. The Long Shade and the sick land of the Contagion grow food, but far too little.
+
+The options that he saw: (1) They graze the place itself; (2) Edible plants everywhere; (3) Leave it
+
+> It's entirely possible that many places need many more "very low ground cover" plants, more like a biofilm coating such as mosses, lichens, or extremely flat coverings. The Sump for sure: any biome we haven't visually walked yet may not even have its full roster of plants yet. The Long Shade's animals should need little food, metabolism is another knob on this equation. Contagion, the animals are continually eating each other as well as the sickly plants. I was just starting to look at the Contagion and had asked for a redo of that ecosystem to vastly increase its plant cover and cause them to grow in contiguous regions. So yes, the biomes are almost certainly not ready for this assessment yet, but good job setting it up. We will rerun it after we visually walk them all. If you want, go ahead and make a report now: grab a single snapshot of a "typical image" of each biome that includes its plants and surface as depicted today. Then I will quickly rule on what needs to change. Include a list of the plants in the biome as well.
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:29`; also in `biomes_overview.md`, `creatures.md`, `biome_the_sump.md`, `biome_long_shade.md`, `biome_contagion.md`, `biome_grey_sea.md`, `biome_twilight_sea.md`
 
 ### 2026-12-28: the Forge mountain: the asteroid raised the ring at the Scald, and the makers bored there
 

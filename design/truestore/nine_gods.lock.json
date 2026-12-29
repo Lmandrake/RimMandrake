@@ -56,6 +56,12 @@
    "changed": [
     "design/Jawa/worldbuilding/sacred_sites_pass_1.md"
    ]
+  },
+  {
+   "at": "2026-12-29T21:55:06Z",
+   "changed": [
+    "design/RimMandrake/nine_voices_v1_lines.md"
+   ]
   }
  ],
  "statements": [
@@ -1622,13 +1628,15 @@
    }
   },
   {
-   "statement": "A god's own words are one to three short sentences of blunt Jawa speech, with dropped articles, doubled words, passion. The model line is his own: \"Old machine work again! Three owners before you. Story goes on. Right right thing.\" No line ever shows a god's name: \"Unsigned always.\" [LINES:3-21]",
+   "statement": "A god's own words are one to three short sentences of blunt Jawa speech, with dropped articles, doubled words, passion. No line ever shows a god's name: \"Unsigned always.\" [LINES:3-21]",
    "sources": {
     "LINES:3-21": {
      "file": "design/RimMandrake/nine_voices_v1_lines.md",
      "text": [
-      "Authored line by line with the owner at a phone sitting; register iterated",
-      "four times to his word (\"Bless\"). Companion to",
+      "**The user, 2026-12-29:** \"The gods words are currently agent-generated, not player generated. Please note the Jawa voice files we worked to create.\"",
+      "He chose \"Rewrite every line that breaks a rule\". So no line here is his own, and none is kept because it stood here: each line that breaks a",
+      "rule of `design/truestore/his_words/voice_of_the_texts.md` is rewritten on the model of the Jawa voice files (`voices/` of the HanSolo concept GameText).",
+      "On 2026-09-11 he had blessed the register at a phone sitting, after four rounds (\"Bless\"); the later word holds. Companion to",
       "`old-designs:design/RimMandrake/nine_voices_cast_bible.md` — the §0 law there binds every line here.",
       "",
       "## Law over delivery (owner rulings, this sitting)",
@@ -1640,12 +1648,31 @@
       "  through (his ruling of 2026-12-24; `narrator_frame.md` §1). Two streams, never",
       "  mixed — a god line is never narration.",
       "- **Register**: Jawa pidgin — dropped articles, doubled words, blunt,",
-      "  passionate, short sentences. Model line (owner's own): *\"Old machine work",
+      "  passionate, short sentences. Model line of that sitting (an agent wrote it): *\"Old machine work",
       "  again! Three owners before you. Story goes on. Right right thing.\"*",
       "- Before that Shrine a god is **felt, not heard** (cast bible §4): letters, event",
-      "  text and fragments are the Narrator's and carry none of these lines.",
+      "  text and fragments are the Narrator's and carry none of these lines."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lines of the gods that exist were written by agents, not by him: \"The gods words are currently agent-generated, not player generated. Please note the Jawa voice files we worked to create.\" Every line that breaks a rule is written again, with those voice files as the model (`/home/mandrake/hansolo/concepts/GameText/voices/`). He had blessed the first set on 2026-09-11, and that keeps no line (2026-12-29). [HISWORDS:4491] [LINES:1-5]",
+   "sources": {
+    "HISWORDS:4491": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:178\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Rewrite every line that breaks a rule\\nThe gods words are currently agent-generated, not player generated. Please note the Jawa voice files we worked to create.\", \"question\": \"Do your own lines for the gods stay when they break the rule? You wrote lines for the gods. A later rule says that no god speaks in numbers or in game words, and a few of your lines do: \\\"four wakings\\\", \\\"Profit: noted.\\\" Some also tell of the ship's past, which you said must not be invented, such as \\\"ten thousand cradles\\\".\", \"picked\": [[\"Rewrite every line that breaks a rule\", \"you get everything even; you pay with much of the charm.\"]], \"options\": [[\"All of them stay\", \"you get your own voice and your best lines; you pay with exceptions that only you may make. (my pick: you wrote them, and a rule for agents does not bind you)\"], [\"The style stays, but lines about the ship's past go\", \"you get a safe voice and no false history; you pay with a few beautiful lines.\"], [\"Rewrite every line that breaks a rule\", \"you get everything even; you pay with much of the charm.\"]], \"subjects\": [\"nine_gods\", \"voice_of_the_texts\"], \"about\": \"the lines of the gods were written by agents, and each one that breaks a rule is written again after the Jawa voice files\"}"
+     ]
+    },
+    "LINES:1-5": {
+     "file": "design/RimMandrake/nine_voices_v1_lines.md",
+     "text": [
+      "# The Nine Voices — v1 line corpus (written by agents; to be rewritten)",
       "",
-      "## Slots and hooks"
+      "**The user, 2026-12-29:** \"The gods words are currently agent-generated, not player generated. Please note the Jawa voice files we worked to create.\"",
+      "He chose \"Rewrite every line that breaks a rule\". So no line here is his own, and none is kept because it stood here: each line that breaks a",
+      "rule of `design/truestore/his_words/voice_of_the_texts.md` is rewritten on the model of the Jawa voice files (`voices/` of the HanSolo concept GameText)."
      ]
     }
    }

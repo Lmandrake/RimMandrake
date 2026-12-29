@@ -1,44 +1,45 @@
 # Biomes: what is true of all of them
 
-What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page, named in `INDEX.md`. The planet, its sun and the run from day to night are in `the_world.md`; the search from orbit and what hides a ship are in `the_game.md`; fuel is in `trade_fuel_and_water.md`; creatures are in `creatures.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page, named in `INDEX.md`. The planet, its sun and the run from day to night are in `the_world.md`; the search from orbit and what hides a ship are in `the_game.md`; fuel is in `trade_fuel_and_water.md`; creatures are in `creatures.md`.
 
 ## How many, and what counts as one
 
 - The painted planet holds 27 biomes; one of them is the Auroral Umbra, the land of unending aurora. The Lantern Deeps are not among the 27: they are a cave under a cold night-side biome, and the ship cannot fly to them. [BIOMES:30] [DEEPS:14-19] [LWORDS:8-9]
 - A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:51]
-- All biomes ship as one mod, Baroque Biomes: "All as one" (2026-12-22). The player can switch each biome on or off. [BIOMES:11] [HISWORDS:3531]
-- The planet shows only our own biome names, never those of the base game: "I want only our names everywhere, alwys" (2026-10-25). [HISWORDS:2296]
+- All biomes ship as one mod, Baroque Biomes: "All as one" (2026-12-22). The player can switch each biome on or off. [BIOMES:11] [HISWORDS:3887]
+- The planet shows only our own biome names, never those of the base game: "I want only our names everywhere, alwys" (2026-10-25). [HISWORDS:2646]
 
 ## What every biome owes
 
 - Every biome is worth a visit for something that only it has. [VISIT:3-4]
-- Small shy Watchers live in the biomes: a charm that also warns the player. In some disturbing biomes (maybe the Rot, the Contagion, the Warscar) they are unsettling; in hostile, difficult land (maybe the Long Shade, the Stillsand) the player can earn their trust (2026-12-22). [HISWORDS:3506]
-- Likely every biome except the Pyrelands needs a deep pass for a realistic ecosystem. That comes after we see what the pass does for the Contagion (2026-12-25). [HISWORDS:3865]
+- Small shy Watchers live in the biomes: a charm that also warns the player. In some disturbing biomes (maybe the Rot, the Contagion, the Warscar) they are unsettling; in hostile, difficult land (maybe the Long Shade, the Stillsand) the player can earn their trust (2026-12-22). [HISWORDS:3862]
+- Likely every biome except the Pyrelands needs a deep pass for a realistic ecosystem. That comes after we see what the pass does for the Contagion (2026-12-25). [HISWORDS:4221]
+- "It's entirely possible that many places need many more "very low ground cover" plants, more like a biofilm coating such as mosses, lichens, or extremely flat coverings." "any biome we haven't visually walked yet may not even have its full roster of plants yet." So whether the animals of a biome find enough food is judged only after he has walked every biome: "We will rerun it after we visually walk them all." (2026-12-29) [HISWORDS:4501]
 - Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:135]
-- Every biome has its land and life and the ship's three shared matters (cover, hull wear, fuel). What decides on everything else is how much it adds to the game and to the player's experience, not a version or a limit of one signature: "we no longer care about version" (2026-12-21). [BIOMES:136] [HISWORDS:3332]
+- Every biome has its land and life and the ship's three shared matters (cover, hull wear, fuel). What decides on everything else is how much it adds to the game and to the player's experience, not a version or a limit of one signature: "we no longer care about version" (2026-12-21). [BIOMES:136] [HISWORDS:3688]
 - Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:111]
-- Every test map of a biome has Huge Things from now on: "It's fundamental to Baroque Biomes" (2026-12-25). Every map also gets the zoomed-out view of the canopy that shows the really big plants, "even when it's sparse" (2026-12-25). [HISWORDS:3860]
-- Every biome uses FlowWorks for real depth where it makes the land better, above all where a map is bland and bare: "Craters can actually be holes now, not just crater-images on the ground" (2026-12-25). [HISWORDS:3940]
-- A biome is a map generator, "not a single place dungeon": "It has to be able to produce many different interesting maps to explore on command" (2026-12-26). Use mutators as much as possible for this; what a mutator cannot do, Inhabited puts on the map (2026-12-23). [HISWORDS:3987]
-- PROPOSED (the design of 2026-11-01 for his word "Another mutator that works just as mutators do", 2026-10-19; not built): a dead gene lab can stand on a dry tile. It is a ruin with a new plan at every visit: sterile rooms, old machines that may still hatch a guard, and cases with genes in them. [DERELICT:5-9] [DERELICT:29-37] [HISWORDS:1967]
+- Every test map of a biome has Huge Things from now on: "It's fundamental to Baroque Biomes" (2026-12-25). Every map also gets the zoomed-out view of the canopy that shows the really big plants, "even when it's sparse" (2026-12-25). [HISWORDS:4216]
+- Every biome uses FlowWorks for real depth where it makes the land better, above all where a map is bland and bare: "Craters can actually be holes now, not just crater-images on the ground" (2026-12-25). [HISWORDS:4296]
+- A biome is a map generator, "not a single place dungeon": "It has to be able to produce many different interesting maps to explore on command" (2026-12-26). Use mutators as much as possible for this; what a mutator cannot do, Inhabited puts on the map (2026-12-23). [HISWORDS:4348]
+- PROPOSED (the design of 2026-11-01 for his word "Another mutator that works just as mutators do", 2026-10-19; not built): a dead gene lab can stand on a dry tile. It is a ruin with a new plan at every visit: sterile rooms, old machines that may still hatch a guard, and cases with genes in them. [DERELICT:5-9] [DERELICT:29-37] [HISWORDS:2312]
 - Each biome names its own natural stones. [BIOMES:118]
-- Minerals are sparse and differ by biome, so that certain biomes must be visited for certain resources. Each mineral has a home biome and a minor second one; some biomes stay without; rocky biomes hold about 10 steel deposits on a map (2026-10-28). [HISWORDS:2309]
+- Minerals are sparse and differ by biome, so that certain biomes must be visited for certain resources. Each mineral has a home biome and a minor second one; some biomes stay without; rocky biomes hold about 10 steel deposits on a map (2026-10-28). [HISWORDS:2659]
 - A quarry gives only the local materials of its biome, as the deep drill and the scanner do, and digging a canal uncovers the same local materials. (2026-10-03) [MINREG:23-28]
 - Steam geysers and hot springs stand only where heat from below meets water, never at random in every biome. `geysers_and_vents.md` has one row for each biome. [SAID:1444]
 - A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]
-- Plants spawn only in their own biomes. A player can learn to plant them in other biomes, or move them there, if the conditions are right (2026-12-05). [HISWORDS:3149]
-- The biomes never lie as rings around the point under the sun: no bullseye world. The distance from that point sets the energy that a place has, its temperature (a thing of its own, 2026-09-05) sets which life is possible, and a local thing (water, a vent, height, an impact, a wreck field) sets what the place is. [GRAMMAR:35-46] [HISWORDS:200]
+- Plants spawn only in their own biomes. A player can learn to plant them in other biomes, or move them there, if the conditions are right (2026-12-05). [HISWORDS:3503]
+- The biomes never lie as rings around the point under the sun: no bullseye world. The distance from that point sets the energy that a place has, its temperature (a thing of its own, 2026-09-05) sets which life is possible, and a local thing (water, a vent, height, an impact, a wreck field) sets what the place is. [GRAMMAR:35-46] [HISWORDS:215]
 - PROPOSED (the grammar of 2026-09): in a hostile biome the safe way across is a thing with a name, which somebody can hold and somebody can fight for. So each biome answers three questions: what is its safe way, who holds it, and what does it cost to step off it? The walkable roots of the Greentide and the string of oases on the day side are such ways. [GRAMMAR:66-86]
 - DELEGATED (2026-11-01, after his words "With our baroque biomes they may no longer make sense and actually need to go"): a map is one biome to its edge. The land and plants of the biome next door do not run over onto it. [TRANSITIONS:3-7] [TRANSITIONS:47-49]
 - RULED (2026-09-05): where life is lush. On the day side only along rivers and coasts, a thin green line and never a region. The twilight belt is solitary, not lush. The night side is dense in its own way, with very alien life and not with green plants. [GRAMMAR:107-116]
 - RULED (2026-09-18): the dry lands of the day side are one ladder. The Stillsand is absence: it is far from all water. The Long Shade lives by shade: its hills cast shadows and the sun is high enough for them to matter. The Leaning Scrub is where the shade economy ends: the land is flat and the sun is so low that nothing must hide from it. [GRAMMAR:186-190]
-- Natives of a biome drink the water of their own land: "natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period" (2026-11-01). [HISWORDS:2328]
+- Natives of a biome drink the water of their own land: "natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period" (2026-11-01). [HISWORDS:2678]
 - The truce at a water between hunter and hunted holds where the animals can see each other come and can keep their distance. In closed water (a slot canyon, a walled crack, a roofed pool) there is no truce (2026-09-07). [FREEZE:158-161]
 - Sunlight kills a flesh creature of the ancient dangers in about a minute. His card of 2026-12-25 was about the remnants on the Warscar, and it also holds for one that climbs out of an ancient danger elsewhere on the day side. The proposed line of sun strength is in `deep_history.md`. [WARWORDS:67]
 - No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:85-86]
 - No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:79]
 - A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:145]
-- Trees have four size tiers in cells: Small Tree 3–5, Big Tree 5–8, Giant Tree 8–12 and Titanic Tree 12–30 or more. A titanic tree is seen as a solid trunk; the view of the canopy is seen when the player zooms out. (His ruling of 2026-10-18.) [HISWORDS:1906]
+- Trees have four size tiers in cells: Small Tree 3–5, Big Tree 5–8, Giant Tree 8–12 and Titanic Tree 12–30 or more. A titanic tree is seen as a solid trunk; the view of the canopy is seen when the player zooms out. (His ruling of 2026-10-18.) [HISWORDS:2245]
 
 ## The four poisoned places, and what divides them
 
@@ -53,7 +54,7 @@ His ruling of 2026-12-28. No place borrows the mark of another.
 
 - A crew is either on a sea's floor or on its beach. There is no place "on the surface" of a sea. [SEAS:13]
 - Only the ship takes people to a sea floor: "It's ship or nothing." [SEAS:12]
-- On every sea floor a sealed suit with a helmet gives air. Without one a person drowns in minutes; peoples who breathe water need none (his card of 2026-12-23). [HISWORDS:3567]
+- On every sea floor a sealed suit with a helmet gives air. Without one a person drowns in minutes; peoples who breathe water need none (his card of 2026-12-23). [HISWORDS:3923]
 - Rivers that run under the sea belong to all four seas: "All four seas get a bottom river. It is no sea's special thing." Each sea also has a special thing of its own. [SEAS:16] [RIVER:8]
 - On the map of the world the Grey Sea is lighter and clearer, the Twilight Sea darker and richer, and the Chill has no waves and is ominously dark beside the others. [SEAS:21]
 - His seed for the sea floors (2026-08-31): a place entered in vacuum suits as space is, "Dark and foggy for a whole new reason", with alien plants and animals and attack from above as real and constant as drop pods. The crew is immersed in a conducting fluid, so electrical attacks over an area are very powerful; most weapons malfunction and new ones work; movement is slow; air is needed; and some peoples are wholly at home there, never the Jawa. It is to be taken seriously, never cartoonish. [DEPTHS:4-7] [DEPTHS:10-18]

@@ -1,75 +1,86 @@
 # His own words: The Sump
 
-64 messages and card answers of the user, letter for letter, the newest first. `../biome_the_sump.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+65 messages and card answers of the user, letter for letter, the newest first. `../biome_the_sump.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 74: 2026-12-28: the ship's winch is rescued from the tar pits
-- line 84: 2026-12-23: Sump: no wick plant candles, light is only what you bring
-- line 94: 2026-12-23: Sump: the visiting giant comes in a later version
-- line 104: 2026-12-23: Sump: raiders find an unlit camp after a day
-- line 114: 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
-- line 126: 2026-12-22: Sump: no slipping on tar glass, special duckboards or double sinking
-- line 140: 2026-12-22: Sump: watching flames no longer teaches the tar gas craft
-- line 150: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
-- line 156: 2026-11-20: the Sump's signature is the tar burden, not the dig (REPLACED)
-- line 168: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
-- line 178: 2026-11-10: from the tar beast you save people and chosen goods
-- line 188: 2026-11-10: a nearby skilled miner can reach the trap in time
-- line 198: 2026-11-10: routine tar work is automatic; the big choices stay yours
-- line 208: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
-- line 216: 2026-11-10: a clicking trap leaves time to clear workers and fetch a miner
-- line 224: 2026-11-10: workers clean on their own, yet the Sump colony stays dirty
-- line 232: 2026-10-18: the Sump has no precipitation at all
-- line 238: 2026-10-18: the Sump biome can have tar rain, but the campaign does not (REPLACED)
-- line 246: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 252: 2026-10-05: the Sump's wick-plant is cut, no longer needed
-- line 260: 2026-10-05: the sump mouse keeps huge paws but looks more alien
-- line 268: 2026-10-05: The brommet is too terrestrial.
-- line 276: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
-- line 286: 2026-10-02: solvent thrown into the pit wakes the beast in rage
-- line 294: 2026-10-02: the forgetting vault should work for almost anything you own
-- line 302: 2026-10-01: the tar rite must matter to a player on this map
-- line 310: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
-- line 320: 2026-10-01: two tar rites: one lowers heat, one harms someone else (REPLACED)
-- line 328: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
-- line 338: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
-- line 344: 2026-10-01: all of the Sump goes into the free Baroque Biomes mod
-- line 350: 2026-09-24: it could be a holy act to the evil sun god (REPLACED)
-- line 360: 2026-09-24: how tar flows where oceans and rivers are made of tar
-- line 366: 2026-09-24: advanced walkways that resist tar but are slippery
-- line 372: 2026-09-24: replacing the road is not part of this ship campaign
-- line 380: 2026-09-24: Green gas geysers stand near the terminator, by the Sump (REPLACED)
-- line 390: 2026-09-24: the gas of the Sump is named Sumpgas in the campaign
-- line 398: 2026-09-24: the tar-bed crop grows slowly because the sun is low
-- line 406: 2026-09-24: only ancient machines or assailants come alive out of the tar
-- line 414: 2026-09-24: a long-legged flier walks the tar; tar pits sometimes belch
-- line 422: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
-- line 430: 2026-09-24: Jawa are immune to messes; the others suffer them
-- line 436: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
-- line 442: 2026-09-12: a lit tar moat sets natural tar pools beside it alight
-- line 450: 2026-09-12: old traps can be disarmed with high skill, failure sets them off
-- line 458: 2026-09-10: The fauna assignment sheet records his Sump notes.
-- line 466: 2026-09-07: the tar entombs all who fall in and preserves them
-- line 474: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
-- line 480: 2026-09-02: the tar also holds grenades and bombs put there with malice
-- line 488: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
-- line 494: 2026-09-02: what wakes in a tar pit: old dangers, eggs and planted bombs
-- line 502: 2026-09-02: a tar burst draws creatures that eat tar
-- line 510: 2026-09-02: a huge creature lives in tar and makes it
-- line 518: 2026-09-02: pawns go round a tar moat if they can
-- line 526: 2026-09-02: tar does not run out but is slow to refill
-- line 534: 2026-09-02: no interplay of propane and tar
-- line 542: 2026-09-02: burning tar burns like normal fire, with thick toxic smoke
-- line 550: 2026-09-02: creatures that eat tar run toward the shock
-- line 558: 2026-09-02: tar makes chemfuel, but slowly, with oozing pipes
-- line 564: 2026-08-31: creatures live in small tar and propane pools and emerge when disturbed
-- line 570: 2026-08-31: dig canals for tar, then light it on fire
-- line 576: date not recorded: tar defends twice: none crosses it, and it burns horribly
-- line 584: date not recorded: one hive raid gives plenty of tar solvent, no starvation
-- line 592: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
+- line 75: 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+- line 85: 2026-12-28: the ship's winch is rescued from the tar pits
+- line 95: 2026-12-23: Sump: no wick plant candles, light is only what you bring
+- line 105: 2026-12-23: Sump: the visiting giant comes in a later version
+- line 115: 2026-12-23: Sump: raiders find an unlit camp after a day
+- line 125: 2026-12-22: Sump: no tar rites, no re-paving of the Ashfall Road
+- line 137: 2026-12-22: Sump: no slipping on tar glass, special duckboards or double sinking
+- line 151: 2026-12-22: Sump: watching flames no longer teaches the tar gas craft
+- line 161: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 167: 2026-11-20: the Sump's signature is the tar burden, not the dig (REPLACED)
+- line 179: 2026-11-19: only the Abyss, Fever Wood and Sump are richer fuel sources
+- line 189: 2026-11-10: from the tar beast you save people and chosen goods
+- line 199: 2026-11-10: a nearby skilled miner can reach the trap in time
+- line 209: 2026-11-10: routine tar work is automatic; the big choices stay yours
+- line 219: 2026-11-10: evacuating the Sump saves everyone and chosen goods; buildings are lost
+- line 227: 2026-11-10: a clicking trap leaves time to clear workers and fetch a miner
+- line 235: 2026-11-10: workers clean on their own, yet the Sump colony stays dirty
+- line 243: 2026-10-18: the Sump has no precipitation at all
+- line 249: 2026-10-18: the Sump biome can have tar rain, but the campaign does not (REPLACED)
+- line 257: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 263: 2026-10-05: the Sump's wick-plant is cut, no longer needed
+- line 271: 2026-10-05: the sump mouse keeps huge paws but looks more alien
+- line 279: 2026-10-05: The brommet is too terrestrial.
+- line 287: 2026-10-02: the rite does not reduce heat, it delays the Empire (REPLACED)
+- line 297: 2026-10-02: solvent thrown into the pit wakes the beast in rage
+- line 305: 2026-10-02: the forgetting vault should work for almost anything you own
+- line 313: 2026-10-01: the tar rite must matter to a player on this map
+- line 321: 2026-10-01: it holds off the Empire five times longer on this map (REPLACED)
+- line 331: 2026-10-01: two tar rites: one lowers heat, one harms someone else (REPLACED)
+- line 339: 2026-10-01: the tribe tosses a treasure and a hated effigy into tar (REPLACED)
+- line 349: 2026-10-01: the Blackline Capstan is a lasso turret; other lassos go
+- line 355: 2026-10-01: all of the Sump goes into the free Baroque Biomes mod
+- line 361: 2026-09-24: it could be a holy act to the evil sun god (REPLACED)
+- line 371: 2026-09-24: how tar flows where oceans and rivers are made of tar
+- line 377: 2026-09-24: advanced walkways that resist tar but are slippery
+- line 383: 2026-09-24: replacing the road is not part of this ship campaign
+- line 391: 2026-09-24: Green gas geysers stand near the terminator, by the Sump (REPLACED)
+- line 401: 2026-09-24: the gas of the Sump is named Sumpgas in the campaign
+- line 409: 2026-09-24: the tar-bed crop grows slowly because the sun is low
+- line 417: 2026-09-24: only ancient machines or assailants come alive out of the tar
+- line 425: 2026-09-24: a long-legged flier walks the tar; tar pits sometimes belch
+- line 433: 2026-09-24: the Sump rewards dirty, messy colonies and frustrates tidy ones
+- line 441: 2026-09-24: Jawa are immune to messes; the others suffer them
+- line 447: 2026-09-24: the Sump has tar expedition ruins, failed refineries and miserable moisture farmers
+- line 453: 2026-09-12: a lit tar moat sets natural tar pools beside it alight
+- line 461: 2026-09-12: old traps can be disarmed with high skill, failure sets them off
+- line 469: 2026-09-10: The fauna assignment sheet records his Sump notes.
+- line 477: 2026-09-07: the tar entombs all who fall in and preserves them
+- line 485: 2026-09-02: a huge tar-pit creature excretes tar, also when captured
+- line 491: 2026-09-02: the tar also holds grenades and bombs put there with malice
+- line 499: 2026-09-02: the tar dig's loot: fossils, alien eggs, technology, dead bodies
+- line 505: 2026-09-02: what wakes in a tar pit: old dangers, eggs and planted bombs
+- line 513: 2026-09-02: a tar burst draws creatures that eat tar
+- line 521: 2026-09-02: a huge creature lives in tar and makes it
+- line 529: 2026-09-02: pawns go round a tar moat if they can
+- line 537: 2026-09-02: tar does not run out but is slow to refill
+- line 545: 2026-09-02: no interplay of propane and tar
+- line 553: 2026-09-02: burning tar burns like normal fire, with thick toxic smoke
+- line 561: 2026-09-02: creatures that eat tar run toward the shock
+- line 569: 2026-09-02: tar makes chemfuel, but slowly, with oozing pipes
+- line 575: 2026-08-31: creatures live in small tar and propane pools and emerge when disturbed
+- line 581: 2026-08-31: dig canals for tar, then light it on fire
+- line 587: date not recorded: tar defends twice: none crosses it, and it burns horribly
+- line 595: date not recorded: one hive raid gives plenty of tar solvent, no starvation
+- line 603: date not recorded: glasswalk resists tar but is slippery, so nobody walks full speed
+
+### 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+
+Asked: What do animals eat where nothing grows? The three seas and the tar lake, the Sump, have no plant that an animal can eat, so their grazing animals starve in about a month. The Long Shade and the sick land of the Contagion grow food, but far too little.
+
+The options that he saw: (1) They graze the place itself; (2) Edible plants everywhere; (3) Leave it
+
+> It's entirely possible that many places need many more "very low ground cover" plants, more like a biofilm coating such as mosses, lichens, or extremely flat coverings. The Sump for sure: any biome we haven't visually walked yet may not even have its full roster of plants yet. The Long Shade's animals should need little food, metabolism is another knob on this equation. Contagion, the animals are continually eating each other as well as the sickly plants. I was just starting to look at the Contagion and had asked for a redo of that ecosystem to vastly increase its plant cover and cause them to grow in contiguous regions. So yes, the biomes are almost certainly not ready for this assessment yet, but good job setting it up. We will rerun it after we visually walk them all. If you want, go ahead and make a report now: grab a single snapshot of a "typical image" of each biome that includes its plants and surface as depicted today. Then I will quickly rule on what needs to change. Include a list of the plants in the biome as well.
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:29`; also in `biomes_overview.md`, `creatures.md`, `biome_long_shade.md`, `biome_contagion.md`, `biome_grey_sea.md`, `biome_twilight_sea.md`, `biome_the_scald.md`
 
 ### 2026-12-28: the ship's winch is rescued from the tar pits
 

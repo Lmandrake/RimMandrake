@@ -1,7 +1,9 @@
-# The Nine Voices — v1 line corpus (BLESSED by the owner, 2026-09-11)
+# The Nine Voices — v1 line corpus (written by agents; to be rewritten)
 
-Authored line by line with the owner at a phone sitting; register iterated
-four times to his word ("Bless"). Companion to
+**The user, 2026-12-29:** "The gods words are currently agent-generated, not player generated. Please note the Jawa voice files we worked to create."
+He chose "Rewrite every line that breaks a rule". So no line here is his own, and none is kept because it stood here: each line that breaks a
+rule of `design/truestore/his_words/voice_of_the_texts.md` is rewritten on the model of the Jawa voice files (`voices/` of the HanSolo concept GameText).
+On 2026-09-11 he had blessed the register at a phone sitting, after four rounds ("Bless"); the later word holds. Companion to
 `old-designs:design/RimMandrake/nine_voices_cast_bible.md` — the §0 law there binds every line here.
 
 ## Law over delivery (owner rulings, this sitting)
@@ -13,7 +15,7 @@ four times to his word ("Bless"). Companion to
   through (his ruling of 2026-12-24; `narrator_frame.md` §1). Two streams, never
   mixed — a god line is never narration.
 - **Register**: Jawa pidgin — dropped articles, doubled words, blunt,
-  passionate, short sentences. Model line (owner's own): *"Old machine work
+  passionate, short sentences. Model line of that sitting (an agent wrote it): *"Old machine work
   again! Three owners before you. Story goes on. Right right thing."*
 - Before that Shrine a god is **felt, not heard** (cast bible §4): letters, event
   text and fragments are the Narrator's and carry none of these lines.

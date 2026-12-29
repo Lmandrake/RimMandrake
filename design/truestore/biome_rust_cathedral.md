@@ -1,6 +1,6 @@
 # The Rust Cathedral: the place and the mind in it
 
-What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
 
 ## The place
 
@@ -41,7 +41,9 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - DELEGATED (answered to him as a yes unless he objects): smartsteel is orichalc. "Dead smartsteel" is now ancient orichalc scrap, and "live-pattern metal" is living orichalc. [SAID:1475] [RCWALK:9]
 - Orichalc, living orichalc too, acts and heals only inside the field of special emitters. Where no emitter stands it does not mend itself. [WARWORDS:86]
 - The metal was made to assemble itself through flowing micromachines, "the technology long defunct". The city has lost that, and it goes on "assembling itself the slow way", with its machines as hands. [SHEET:193-194] [SHEET:259-260]
-- OPEN (no word of his settles it): whether an emitter still works anywhere under the Cathedral, which would be why the deep metal, unlike the scrap of the city, is not dead metal. [SHEET:193-194] [LIVE:55]
+- Emitters still work here. Small ones stand here and there on the surface, "small versions that only work for the building they're in, thus the building still looks great". "HUGE ones are underground, unavailable, and that's made clear on the schematics / religious drawings that surround the power cubes." (2026-12-29) [HISWORDS:4505]
+- Each small emitter is guarded by "some mechanoids that remain, but they are hidden behind walls that open should it be disturbed". They "are the most sacred sites to the free droids". "If the player decides to go against Archon, these are rich plunder sites. Each one becomes increasingly well guarded once the first one is taken." (2026-12-29) [HISWORDS:4505]
+- "Dead or previously plundered versions are often found in the city, taunting the player." (2026-12-29) [HISWORDS:4505]
 - A bar of orichalc from a wreck elsewhere would not anger the hum: "its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit." So no such bar is built. [WARWORDS:86]
 
 ## Its machines

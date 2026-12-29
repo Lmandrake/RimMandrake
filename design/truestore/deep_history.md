@@ -1,14 +1,14 @@
 # Deep history: the Rakata, the Assailant, and what still runs
 
-What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
 
 ## One people, two names
 
 - The ancients called themselves Rakata. Everyone alive calls them the Forsaken or the Forgotten. Only a Rakata, a scholar or a sleeper says "Rakata"; a Jawa, a Hutt or an Imperial clerk says "the Forsaken". All written text of the game follows this. [HIST:5-8]
 - "They were terraformers and mega builders." The ship is their technology. [HIST:13-15] [OWNER:13403]
-- The order of their works on this world (2026-12-28): first came an early fleet of terraforming projects, sent out "early in the Infinite Empire's expansion... to seed the worlds", and the ship is of that fleet. Later the builders "slammed an asteroid into this world": it made the basin of the Scald and raised its mountains, "as a precursor before their megaprojects began". Then came manufacturing on the scale of a planet, "part of the war the Infinite Empire was fighting in this area of space near their end". Then the Assailant came and stopped the builders, and the great factory of the Forge went into standby, "and there it remains". [HISWORDS:4464]
-- The makers bored the Forge into the ring of mountains that the asteroid had raised, "where the mantle was already near" (his card of 2026-12-28; the words are the card's). [HISWORDS:4465]
-- They were often called "masters" and "makers", and the modern Empire "pales in comparison" with them (2026-12-28). [HISWORDS:4464]
+- The order of their works on this world (2026-12-28): first came an early fleet of terraforming projects, sent out "early in the Infinite Empire's expansion... to seed the worlds", and the ship is of that fleet. Later the builders "slammed an asteroid into this world": it made the basin of the Scald and raised its mountains, "as a precursor before their megaprojects began". Then came manufacturing on the scale of a planet, "part of the war the Infinite Empire was fighting in this area of space near their end". Then the Assailant came and stopped the builders, and the great factory of the Forge went into standby, "and there it remains". [HISWORDS:4470]
+- The makers bored the Forge into the ring of mountains that the asteroid had raised, "where the mantle was already near" (his card of 2026-12-28; the words are the card's). [HISWORDS:4471]
+- They were often called "masters" and "makers", and the modern Empire "pales in comparison" with them (2026-12-28). [HISWORDS:4470]
 - "Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:359]
 - They were also tyrants: "destructive, self-destroying, dark force wielding megastructure-building tyrants bent on conquest and domination. Until they met something so awful that it, in turn, ate them alive." Victims and tyrants; neither cancels the other. [HIST:15-18]
 - The Rakata practised ritual cannibalism: "The Rakatan culture literally ate each other as ritualized dominance displays over their enemies." They were "NOT an honor-bound loving empire" (2026-12-26). [HISWORDS:4379]
@@ -21,7 +21,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## The three minds of the makers
 
-- Three minds of the makers are left, and a text that names one says which: Archon, the war mind of the Spire, and "another war mind in the War Lab of course... different yet again... let's not get confused on that" (2026-12-28). "The war mind" or "the military mind" alone is not enough. [HISWORDS:4469] [SAID:1359]
+- Three minds of the makers are left, and a text that names one says which: Archon, the war mind of the Spire, and "another war mind in the War Lab of course... different yet again... let's not get confused on that" (2026-12-28). "The war mind" or "the military mind" alone is not enough. [HISWORDS:4475] [SAID:1359]
 
 | The mind | Where | What it is | Now |
 |---|---|---|---|
@@ -29,12 +29,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | **The war mind of the Spire** (his older word: the military mind) | the Spire, over the Forge | it put the factory in standby when the Assailant came; it holds the key of the War Lab and judges who asks for it (`the_story.md`) | awake and watching |
 | **The war mind of the War Lab** | the War Lab, under the Chill | another one, "different yet again"; nothing more is written of it | "literally frozen and sleeping at the moment" |
 
-- The war mind of the Spire is functional and has a "watchful eye", and only Archon can give access to the Spire. The one of the War Lab "is literally frozen and sleeping at the moment" (2026-12-28). [HISWORDS:4466] [HISWORDS:4469]
+- The war mind of the Spire is functional and has a "watchful eye", and only Archon can give access to the Spire. The one of the War Lab "is literally frozen and sleeping at the moment" (2026-12-28). [HISWORDS:4472] [HISWORDS:4475]
 
 ## The Assailant
 
 - The Assailant was "a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral)". It was never a weapon, a tool or a stock of the Rakata. [CONTAGION:28]
-- Its coming stopped the builders. The war mind of the Spire put the great factory of the Forge in standby, because all effort went to the fight, and it is in standby still (2026-12-28). That it could wake is "A fear, never an event" (his card of the same day). `biome_the_forge.md` has the place. [HISWORDS:4464] [HISWORDS:4468]
+- Its coming stopped the builders. The war mind of the Spire put the great factory of the Forge in standby, because all effort went to the fight, and it is in standby still (2026-12-28). That it could wake is "A fear, never an event" (his card of the same day). `biome_the_forge.md` has the place. [HISWORDS:4470] [HISWORDS:4474]
 - The red slime is not the original. It is "a mutated descendent of the Assailant". [CONTAGION:28]
 - No jar, vessel or vault of the original is left: "there are no jars of the original left here, or the world would be doomed right now." The one place that still holds the originals is the War Lab, frozen: "The War Lab is that jar writ large later in the story, not from here." [CONTAGION:28] [WORDS:55] [CANON:1622-1632]
 - What destroyed the Rakata has no name and cannot be known in the world: its technology rots and leaves little to study. A rumour, never confirmed anywhere in the game, says Sith. [HIST:28-31]
@@ -83,6 +83,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:120-122]
 - The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:239-241]
 - A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:241-242] [CANON:1977-1981]
+- A living Rakata as a slave: "they should be incredibly hard to keep as slaves. Constantly resisting, seeking to escape, becoming enraged... they simply make horrible slaves. Even the ship would advise to get rid of them." (2026-12-29) [HISWORDS:4499]
 - Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:242-244]
 - The makers, in the War Lab, are the first generation and far more hostile: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." To them the clan are thieves of their vessel: "surrender as slaves or be destroyed." What a crew may do with one, beside fighting it or giving up a Jawa, is open, his to design. [OWNER:13405] [HIST:244-245]
 - A Jawa can surrender to a maker, "and it is for ever": that Jawa is gone from the clan. It is a way to buy the others time by giving one up (his card of 2026-12-26). [RECL:39] [HISWORDS:4396]

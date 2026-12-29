@@ -1,80 +1,91 @@
 # His own words: The Contagion
 
-69 messages and card answers of the user, letter for letter, the newest first. `../biome_contagion.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+70 messages and card answers of the user, letter for letter, the newest first. `../biome_contagion.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 79: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
-- line 89: 2026-12-26: the Contagion keeps two sights; a biome is a map generator, not one dungeon
-- line 101: 2026-12-26: the land shows red for wet, grey for shade, black for bare
-- line 111: 2026-12-26: a thirsty crew is infected on the second day
-- line 121: 2026-12-26: only deep water hides a body from the Burn
-- line 131: 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
-- line 141: 2026-12-25: an opening of the Contagion's cloud also gives extreme sunburn from UV
-- line 151: 2026-12-25: no free water in the Contagion: distill it or bring it
-- line 159: 2026-12-25: the Contagion's ground is darker, because it is a volcanic mountain
-- line 167: 2026-12-25: the new Contagion maps are much better; pale tree approved (REPLACED)
-- line 177: 2026-12-25: the Contagion needs real terrain: plants in patches, clusters round red pools
-- line 183: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
-- line 189: 2026-12-25: the sun of a cloud opening is DirectSun, a little stronger
-- line 197: 2026-12-25: each rattlegrope rattles where it sits, with no ocean wave
-- line 203: 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
-- line 209: 2026-12-23: Contagion brings a small screen of its own
-- line 219: 2026-12-23: Forge: a ring of dead red creep at the foot
-- line 229: 2026-12-23: Contagion: clean water must be earned, and distillation still works
-- line 239: 2026-12-22: Contagion: its creatures burst with infection, not acid
-- line 249: 2026-12-22: red waterfalls turn clear before they reach the jungle far below
-- line 255: 2026-12-22: red slime is alive, not acid: it mutates people, sunlight cleanses it
-- line 261: 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
-- line 271: 2026-12-22: Contagion: shade is rare everywhere
-- line 281: 2026-12-22: Contagion: the three rites go
-- line 291: 2026-12-22: Contagion: no flesh fertilizer, no tapping water from animals
-- line 303: 2026-12-22: Contagion: corpses do not become prints
-- line 313: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
-- line 323: 2026-11-16: Coalescence, Grown Limbs and Helix trade wait for later (REPLACED)
-- line 331: 2026-11-16: Coalescence, Grown Limbs and Helix trade go to the next version (REPLACED)
-- line 339: 2026-11-15: the Contagion return trip gives other useful tissue
-- line 345: 2026-11-15: the grown limb work moves to the next version (REPLACED)
-- line 355: 2026-11-10: a Bloody Mess trip without the leg brings other useful tissue
-- line 365: 2026-11-10: under the clear sky one dash is possible, at a cost
-- line 375: 2026-11-10: weather and body changes lead; expeditions are reasons to risk them
-- line 385: 2026-10-24: Fleshsops are weapon systems, not sad zombies
-- line 393: 2026-10-24: Contagion-stained mountains are drawn as makers of water
-- line 399: 2026-10-24: Contagion-stained mountains weep, for now only in look
-- line 405: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
-- line 411: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
-- line 419: 2026-10-15: at bloom time, stronger in burn, and by contact (REPLACED)
-- line 429: 2026-10-15: things visibly sink and shake before a Burn
-- line 437: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
-- line 443: 2026-10-15: mulch from the Contagion is plain fertilizer only (REPLACED)
-- line 451: 2026-10-15: it stops current mutations but does not protect later
-- line 459: 2026-10-15: the Contagion's zhool is rebuilt in our own code
-- line 467: 2026-10-08: the Contagion gets another creature
-- line 475: 2026-10-05: the shambles belong in the Rot, not the Contagion
-- line 483: 2026-09-30: the Helix buys strange scans of the Contagion's beasts
-- line 489: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
-- line 495: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
-- line 501: 2026-09-27: He approved the grown limbs.
-- line 509: 2026-09-24: boiling rain falls in the Contagion
-- line 517: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
-- line 523: 2026-09-22: growing back limbs could be adapted for the Contagion
-- line 531: 2026-09-21: Continuous growth uses a tenfold rate.
-- line 539: 2026-09-21: Contaminated plants rupture into vile life.
-- line 545: 2026-09-20: the puffball hatches an ocular creature when damaged
-- line 553: 2026-09-20: He wanted to restore explosive growth to its original idea.
-- line 561: 2026-09-20: Wet biomes constantly groan and swell.
-- line 567: 2026-09-12: the Contagion's effect on a body varies; half the time all bad
-- line 573: 2026-09-10: The flora assignment sheet records his Contagion notes.
-- line 581: 2026-09-11: The flora assignment sheet records his Contagion notes.
-- line 591: 2026-09-10: The fauna assignment sheet records his notes on contagion.
-- line 602: 2026-09-06: other mutations than genes too, not only genetic shuffling
-- line 610: date not recorded: The Contagion gives a plethora of organs and limbs
-- line 618: date not recorded: The zhool and bulloo move to the Contagion.
-- line 626: date not recorded: Ocular Forest resembles landing on a solid mountain.
-- line 634: date not recorded: Ocular Forest occupies tiny patches on mountain tops.
-- line 642: date not recorded: the Contagion never just upgrades you; you do not want it
+- line 80: 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+- line 90: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
+- line 100: 2026-12-26: the Contagion keeps two sights; a biome is a map generator, not one dungeon
+- line 112: 2026-12-26: the land shows red for wet, grey for shade, black for bare
+- line 122: 2026-12-26: a thirsty crew is infected on the second day
+- line 132: 2026-12-26: only deep water hides a body from the Burn
+- line 142: 2026-12-25: the tearing of the Contagion's cloud keeps the name the Burn
+- line 152: 2026-12-25: an opening of the Contagion's cloud also gives extreme sunburn from UV
+- line 162: 2026-12-25: no free water in the Contagion: distill it or bring it
+- line 170: 2026-12-25: the Contagion's ground is darker, because it is a volcanic mountain
+- line 178: 2026-12-25: the new Contagion maps are much better; pale tree approved (REPLACED)
+- line 188: 2026-12-25: the Contagion needs real terrain: plants in patches, clusters round red pools
+- line 194: 2026-12-25: strong sunlight, not only the Helix sunbeam, burns the Contagion out
+- line 200: 2026-12-25: the sun of a cloud opening is DirectSun, a little stronger
+- line 208: 2026-12-25: each rattlegrope rattles where it sits, with no ocean wave
+- line 214: 2026-12-24: the Assailants turned into the Contagion, the Rot and the nightside horrors
+- line 220: 2026-12-23: Contagion brings a small screen of its own
+- line 230: 2026-12-23: Forge: a ring of dead red creep at the foot
+- line 240: 2026-12-23: Contagion: clean water must be earned, and distillation still works
+- line 250: 2026-12-22: Contagion: its creatures burst with infection, not acid
+- line 260: 2026-12-22: red waterfalls turn clear before they reach the jungle far below
+- line 266: 2026-12-22: red slime is alive, not acid: it mutates people, sunlight cleanses it
+- line 272: 2026-12-22: Contagion: the pools are red slime, a liquid like FlowWorks blood
+- line 282: 2026-12-22: Contagion: shade is rare everywhere
+- line 292: 2026-12-22: Contagion: the three rites go
+- line 302: 2026-12-22: Contagion: no flesh fertilizer, no tapping water from animals
+- line 314: 2026-12-22: Contagion: corpses do not become prints
+- line 324: 2026-11-20: a raised particulate screen also protects crew inside from the Bloom
+- line 334: 2026-11-16: Coalescence, Grown Limbs and Helix trade wait for later (REPLACED)
+- line 342: 2026-11-16: Coalescence, Grown Limbs and Helix trade go to the next version (REPLACED)
+- line 350: 2026-11-15: the Contagion return trip gives other useful tissue
+- line 356: 2026-11-15: the grown limb work moves to the next version (REPLACED)
+- line 366: 2026-11-10: a Bloody Mess trip without the leg brings other useful tissue
+- line 376: 2026-11-10: under the clear sky one dash is possible, at a cost
+- line 386: 2026-11-10: weather and body changes lead; expeditions are reasons to risk them
+- line 396: 2026-10-24: Fleshsops are weapon systems, not sad zombies
+- line 404: 2026-10-24: Contagion-stained mountains are drawn as makers of water
+- line 410: 2026-10-24: Contagion-stained mountains weep, for now only in look
+- line 416: 2026-10-17: tree bursts: water buys days of life, and which trees burst or never burst
+- line 422: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 430: 2026-10-15: at bloom time, stronger in burn, and by contact (REPLACED)
+- line 440: 2026-10-15: things visibly sink and shake before a Burn
+- line 448: 2026-10-15: Cloud Repulsor and Sunbeam come from quests and a Helix trader
+- line 454: 2026-10-15: mulch from the Contagion is plain fertilizer only (REPLACED)
+- line 462: 2026-10-15: it stops current mutations but does not protect later
+- line 470: 2026-10-15: the Contagion's zhool is rebuilt in our own code
+- line 478: 2026-10-08: the Contagion gets another creature
+- line 486: 2026-10-05: the shambles belong in the Rot, not the Contagion
+- line 494: 2026-09-30: the Helix buys strange scans of the Contagion's beasts
+- line 500: 2026-09-27: names: Sparkleech, Bloody Fist; canon names stay
+- line 506: 2026-09-27: Contagion things have gross names, not Star Wars; flapping skin flyers
+- line 512: 2026-09-27: He approved the grown limbs.
+- line 520: 2026-09-24: boiling rain falls in the Contagion
+- line 528: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+- line 534: 2026-09-22: growing back limbs could be adapted for the Contagion
+- line 542: 2026-09-21: Continuous growth uses a tenfold rate.
+- line 550: 2026-09-21: Contaminated plants rupture into vile life.
+- line 556: 2026-09-20: the puffball hatches an ocular creature when damaged
+- line 564: 2026-09-20: He wanted to restore explosive growth to its original idea.
+- line 572: 2026-09-20: Wet biomes constantly groan and swell.
+- line 578: 2026-09-12: the Contagion's effect on a body varies; half the time all bad
+- line 584: 2026-09-10: The flora assignment sheet records his Contagion notes.
+- line 592: 2026-09-11: The flora assignment sheet records his Contagion notes.
+- line 602: 2026-09-10: The fauna assignment sheet records his notes on contagion.
+- line 613: 2026-09-06: other mutations than genes too, not only genetic shuffling
+- line 621: date not recorded: The Contagion gives a plethora of organs and limbs
+- line 629: date not recorded: The zhool and bulloo move to the Contagion.
+- line 637: date not recorded: Ocular Forest resembles landing on a solid mountain.
+- line 645: date not recorded: Ocular Forest occupies tiny patches on mountain tops.
+- line 653: date not recorded: the Contagion never just upgrades you; you do not want it
+
+### 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+
+Asked: What do animals eat where nothing grows? The three seas and the tar lake, the Sump, have no plant that an animal can eat, so their grazing animals starve in about a month. The Long Shade and the sick land of the Contagion grow food, but far too little.
+
+The options that he saw: (1) They graze the place itself; (2) Edible plants everywhere; (3) Leave it
+
+> It's entirely possible that many places need many more "very low ground cover" plants, more like a biofilm coating such as mosses, lichens, or extremely flat coverings. The Sump for sure: any biome we haven't visually walked yet may not even have its full roster of plants yet. The Long Shade's animals should need little food, metabolism is another knob on this equation. Contagion, the animals are continually eating each other as well as the sickly plants. I was just starting to look at the Contagion and had asked for a redo of that ecosystem to vastly increase its plant cover and cause them to grow in contiguous regions. So yes, the biomes are almost certainly not ready for this assessment yet, but good job setting it up. We will rerun it after we visually walk them all. If you want, go ahead and make a report now: grab a single snapshot of a "typical image" of each biome that includes its plants and surface as depicted today. Then I will quickly rule on what needs to change. Include a list of the plants in the biome as well.
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:29`; also in `biomes_overview.md`, `creatures.md`, `biome_the_sump.md`, `biome_long_shade.md`, `biome_grey_sea.md`, `biome_twilight_sea.md`, `biome_the_scald.md`
 
 ### 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
 

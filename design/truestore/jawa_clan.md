@@ -1,6 +1,6 @@
 # The Jawa clan: its people, its society, its faith
 
-What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The thefts and the story are in `the_story.md`, the ship in `the_ship.md`, the nine gods and the Narrator in `nine_gods.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The thefts and the story are in `the_story.md`, the ship in `the_ship.md`, the nine gods and the Narrator in `nine_gods.md`. Other pages: `INDEX.md`.
 
 ## The people
 
@@ -31,6 +31,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The clan keeps its prisoners in a covered pit, for it digs a hole and builds no locked barracks. The cover is the mercy: under it a fed and tended captive can be held for long. Left open, the sun beats straight down into the hole, and that is cruel by design and feeds Sh'kaar. (his ruling of 2026-08-30) [PITS:103-111]
 - The floor of a covered pit may hold "Spikes, flammable oil, poison, water (can't climb out at all perhaps if deep)." (2026-08-30) [PITS:80-81]
 - Secret rooms for Jawas only, which can be reached only through a duct, are wanted if the pathfinding works with them. (2026-12-25) [HISWORDS:4240]
+- Narrow passages for Jawas run inside walls, half a wall square wide, so two can run side by side; a lone one sits in one half, never the middle. The player draws by dragging: straight across another passage makes a bridge, a turn into it or a stop in it joins the two, and a drag out onto a floor makes a small door. Passages can join crawl spaces and air ducts. He took these rules, and can change them after trying (2026-12-29). [HISWORDS:4508]
 - The order of work on Jawa homes is "1 then 2 then 3 then 4": the warren home, the piles of storage, scavenging in the field, their own gear. Also: "the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones." (2026-12-25) [HISWORDS:4266]
 - By nature every Jawa likes a small, cramped room with bed, food, work and goods in reach, and a big empty hall is daunting. A belief makes this stronger and spreads it to other races. (his card of 2026-12-25) [HISWORDS:4264]
 - They repair and maintain droids at a low level. The body of the basic repair droid they can build themselves; its brain is imported (his card of 2026-12-01). To build any droid above it is a reward from a faction. [LEDGER:4292] [HISWORDS:3446]

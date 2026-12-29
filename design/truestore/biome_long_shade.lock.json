@@ -26,9 +26,20 @@
    }
   },
   {
-   "statement": "The sound of the heat may be where the camera is, and not where the people are (2026-09-29). [HISWORDS:1336]",
+   "statement": "The storms of the storm wall reach the Long Shade only at its edge beside the wall, and never on the first landing. The rest is calm (his answer of 2026-12-29). [HISWORDS:4504]",
    "sources": {
-    "HISWORDS:1336": {
+    "HISWORDS:4504": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:317\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Only at its edge beside the wall, and never on the first landing\", \"question\": \"May the wall's storms reach the Long Shade? The Long Shade is the land of long shadows at the edge of day. It is the most common ground near the wall, and so far it is kept calm.\", \"picked\": [[\"Only at its edge beside the wall, and never on the first landing\", \"you get calm over most of the Long Shade and great storms where it meets the wall; you pay with a calm land that is not calm everywhere. (my pick: the storms show up where the wall is)\"]], \"options\": [[\"Only at its edge beside the wall, and never on the first landing\", \"you get calm over most of the Long Shade and great storms where it meets the wall; you pay with a calm land that is not calm everywhere. (my pick: the storms show up where the wall is)\"], [\"Never\", \"you get a safe, calm home ground; you pay with the wall's storms living only in the harsher lands.\"], [\"Everywhere in the Long Shade\", \"you get the same storms across the whole land; you pay with no calm place near it.\"]], \"subjects\": [\"biome_long_shade\", \"the_world\"], \"about\": \"the storms of the wall reach the Long Shade only at its edge, and never on the first landing\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sound of the heat may be where the camera is, and not where the people are (2026-09-29). [HISWORDS:1635]",
+   "sources": {
+    "HISWORDS:1635": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:LongShade/WORDS:24.0\", \"at\": \"2026-09-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It's ok for the heat sound to be where the camera is rather than your people.\", \"subjects\": [\"biome_long_shade\", \"sound\"], \"about\": \"the sound of heat follows the camera\"}"
@@ -48,9 +59,9 @@
    }
   },
   {
-   "statement": "Colonists do not plan for the heat. They seek shade when they start to overheat, and they do so in every biome. Only the beasts here act in a special way, because they evolved for it (2026-11-10). [HISWORDS:2497]",
+   "statement": "Colonists do not plan for the heat. They seek shade when they start to overheat, and they do so in every biome. Only the beasts here act in a special way, because they evolved for it (2026-11-10). [HISWORDS:2847]",
    "sources": {
-    "HISWORDS:2497": {
+    "HISWORDS:2847": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01NbKhQaViQC9ZC5fMCYZCSk#1\", \"at\": \"2026-11-10T20:14:39Z\", \"kind\": \"card\", \"words\": \"We need a deeper design discussion here. This mechanic should be true everywhere in the biomes. It’s just about what happens if you get too hot. Colonists don’t necessarily have to predict that. They aren’t evolved beings from that biome. They just seek shade when they start to overheat in every biome and this biome has particular heat and shade availability that makes that driving and important. It’s the beasts that should act specially since they’re evolved to do so, if feasible in the game engine of course.\", \"subjects\": [\"biomes_overview\", \"biome_long_shade\", \"the_world\", \"creatures\", \"the_game\"], \"about\": \"overheating colonists seek shade in every biome; beasts know shade best\", \"question\": \"LeaningScrub is recorded. Next, LongShade. Your sentence for it: 'Shade is the currency, and every crossing is a gamble. Rest, dash, rest, and never trust a shadow you didn't cast yourself.' Picture this: forty colonists, and someone takes apart a wreck whose shadow sheltered the middle of a hauling route. The next worker gets an ordinary hauling job on the far side of that gap. When should the worker stop and hand the decision back to you, and how much sun exposure may an ordinary job accept without asking?\"}"
@@ -59,9 +70,9 @@
    }
   },
   {
-   "statement": "\"no biome-specific heat, no biome-specific sun\": a low sun is weaker and gives longer shade; a high sun is much stronger and gives only covered shade. The heat of the air follows the ordinary rules of RimWorld (2026-09-29). [HISWORDS:1334]",
+   "statement": "\"no biome-specific heat, no biome-specific sun\": a low sun is weaker and gives longer shade; a high sun is much stronger and gives only covered shade. The heat of the air follows the ordinary rules of RimWorld (2026-09-29). [HISWORDS:1633]",
    "sources": {
-    "HISWORDS:1334": {
+    "HISWORDS:1633": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:LongShade/WORDS:15.0\", \"at\": \"2026-09-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"no biome-specific heat, no biome-specific sun. It's a matter of geometry (low sun is less intense AND produces longer shade, high sun produces only covered shade and much more intense effect). Ambient heat is normal Rimworld rules.\", \"subjects\": [\"the_world\", \"biomes_overview\", \"biome_long_shade\"], \"about\": \"sun and shade follow geometry alone, no heat per biome\"}"
@@ -110,9 +121,9 @@
    }
   },
   {
-   "statement": "The mirrak looks like dark shade but does not cool. Watching it raises suspicion; to inspect it, or to approach with care, makes sure before anyone commits (his card of 2026-11-10). [HISWORDS:2498]",
+   "statement": "The mirrak looks like dark shade but does not cool. Watching it raises suspicion; to inspect it, or to approach with care, makes sure before anyone commits (his card of 2026-11-10). [HISWORDS:2848]",
    "sources": {
-    "HISWORDS:2498": {
+    "HISWORDS:2848": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01NbKhQaViQC9ZC5fMCYZCSk#2\", \"at\": \"2026-11-10T20:14:39Z\", \"kind\": \"card\", \"words\": \"Look, then inspect\", \"subjects\": [\"biome_long_shade\", \"creatures\"], \"about\": \"a false shadow can be suspected by looking, confirmed by inspecting\", \"question\": \"A mirrak is a creature that looks like a patch of dark shade but gives no cooling: a false shadow. A hot traveller is heading for one while real shelter is nearby. (What the clue looks like gets its own picture comparison later; this question is only about what the player can do.) What should a careful player be able to do to check a stop before committing to it?\", \"picked\": [[\"Look, then inspect\", \"Why: a mistake feels earned when checking was possible. Buys: watching the area raises suspicion, and inspecting it or a careful approach confirms before full commitment. Costs: two layers of clue to build and tune. Recommended: it's the Designer's guess and the fairest trap.\"]]}"
@@ -154,9 +165,9 @@
    }
   },
   {
-   "statement": "The great sand worm, the gulloth, is the young sarlacc. A fed one passes people by. A thirsty one looks lean and dull and swallows whoever is nearest, and the crew cuts it open to get them back (his card of 2026-12-23). [HISWORDS:3640]",
+   "statement": "The great sand worm, the gulloth, is the young sarlacc. A fed one passes people by. A thirsty one looks lean and dull and swallows whoever is nearest, and the crew cuts it open to get them back (his card of 2026-12-23). [HISWORDS:3996]",
    "sources": {
-    "HISWORDS:3640": {
+    "HISWORDS:3996": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JLG9iJYCLYBZ9jCq8GL58P#2\", \"at\": \"2026-12-23T22:06:01Z\", \"kind\": \"card\", \"words\": \"Only a thirsty one (Recommended)\", \"subjects\": [\"creatures\", \"biome_long_shade\"], \"about\": \"only a thirsty young sarlacc swallows people\", \"question\": \"BESTIARY. You ruled that the great sand worm of the Long Shade, now named the gulloth, is the young sarlacc. Today it eats small animals and leaves people alone unless provoked. The Devourer, which you chose as the young one's model, swallows a person whole. Does the young sarlacc take people?\", \"picked\": [[\"Only a thirsty one (Recommended)\", \"A fed one passes you by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. You can tell them apart by looking. Cost: more to build and tune.\"]], \"options\": [[\"Only a thirsty one (Recommended)\", \"A fed one passes you by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. You can tell them apart by looking. Cost: more to build and tune.\"], [\"Always\", \"It swallows a person whole, and they come out changed for life. Cost: a quiet, common animal becomes a danger on every map where it lives.\"], [\"Never\", \"Only a rooted pit takes people. Cost: the swallow, which is already built, is gone.\"]]}"
@@ -209,9 +220,9 @@
    }
   },
   {
-   "statement": "No steam geyser stands here: `geysers_and_vents.md` has the rule and the row. [HISWORDS:3705]",
+   "statement": "No steam geyser stands here: `geysers_and_vents.md` has the rule and the row. [HISWORDS:4061]",
    "sources": {
-    "HISWORDS:3705": {
+    "HISWORDS:4061": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261224T180249Z-333c\", \"at\": \"2026-12-24T18:02:49Z\", \"kind\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\", \"subjects\": [\"geysers_and_vents\", \"biome_stillsand\", \"the_world\"], \"about\": \"geysers only where geothermal heat meets water, not in Stillsand\"}"
@@ -283,7 +294,7 @@
    }
   },
   {
-   "statement": "PROPOSED (a delegated call, which the user can undo): this is the crew's home ground, and no dry thunderstorm strikes here; ash and smoke arrive and never begin here. [DESIGN:474] [DESIGN:479-480]",
+   "statement": "PROPOSED (a delegated call, which the user can undo): this is the crew's home ground, and no dry thunderstorm strikes here away from the edge beside the storm wall; ash and smoke arrive and never begin here. [DESIGN:474] [DESIGN:479-480]",
    "sources": {
     "DESIGN:474": {
      "file": "old-designs:design/concepts/LongShade/design.md",
@@ -310,6 +321,17 @@
       "  walking shadow with a flock of small glittering fliers that *\"live their entire lives in one animal's shadow.\"*",
       "  It strains the sand for food as it goes and leaves dung where it rests. Standing beside it is standing in shade.",
       "  Sooner or later it rests at the largest harbour on its line, which is now the ship."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The Long Shade's animals should need little food, metabolism is another knob on this equation.\" (2026-12-29) [HISWORDS:4501]",
+   "sources": {
+    "HISWORDS:4501": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:29\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"It's entirely possible that many places need many more \\\"very low ground cover\\\" plants, more like a biofilm coating such as mosses, lichens, or extremely flat coverings. The Sump for sure: any biome we haven't visually walked yet may not even have its full roster of plants yet. The Long Shade's animals should need little food, metabolism is another knob on this equation. Contagion, the animals are continually eating each other as well as the sickly plants. I was just starting to look at the Contagion and had asked for a redo of that ecosystem to vastly increase its plant cover and cause them to grow in contiguous regions. So yes, the biomes are almost certainly not ready for this assessment yet, but good job setting it up. We will rerun it after we visually walk them all. If you want, go ahead and make a report now: grab a single snapshot of a \\\"typical image\\\" of each biome that includes its plants and surface as depicted today. Then I will quickly rule on what needs to change. Include a list of the plants in the biome as well.\", \"question\": \"What do animals eat where nothing grows? The three seas and the tar lake, the Sump, have no plant that an animal can eat, so their grazing animals starve in about a month. The Long Shade and the sick land of the Contagion grow food, but far too little.\", \"options\": [[\"They graze the place itself\", \"you get beasts that eat tar, slime and salt crust in the seas and the Sump, and new edible plants in the other two; you pay with new code for the first part. (my pick: a beast that eats tar is stranger than one more moss)\"], [\"Edible plants everywhere\", \"you get a quick fix in all of them; you pay with strange places that look a little more like farms.\"], [\"Leave it\", \"you get nothing to build, and the game keeps adding fresh animals; you pay with animals that starve if you stay long.\"]], \"subjects\": [\"biomes_overview\", \"creatures\", \"biome_the_sump\", \"biome_long_shade\", \"biome_contagion\", \"biome_grey_sea\", \"biome_twilight_sea\", \"biome_the_scald\"], \"about\": \"what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome\"}"
      ]
     }
    }
@@ -350,9 +372,9 @@
    }
   },
   {
-   "statement": "The qorrax is a deadly predator that swims in deep sand and cannot leave it: whoever stays off deep sand is out of its reach. [HISWORDS:1315] [DESIGN:236-237]",
+   "statement": "The qorrax is a deadly predator that swims in deep sand and cannot leave it: whoever stays off deep sand is out of its reach. [HISWORDS:1608] [DESIGN:236-237]",
    "sources": {
-    "HISWORDS:1315": {
+    "HISWORDS:1608": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-27T23:29:35Z@90:ownerSaid\", \"at\": \"2026-09-27T23:29:35Z\", \"kind\": \"ledger\", \"words\": \"The ultracactus is not canon, I made it. The cephalope needs a new name and our own recreated art. It was intended to be a deadly predator swimming in the sand (see sand swimming mod we are creating). Fill gaps in the animal and plant roster creatively and show me what you make for review.\", \"subjects\": [\"biome_long_shade\", \"creatures\"], \"about\": \"cephalope is a deadly sand swimmer, renamed; ultracactus is his own\", \"ticket\": \"LONGSHADE_DESIGN_SITTING_1\"}"
@@ -441,9 +463,9 @@
    }
   },
   {
-   "statement": "The ultracactus, which is the user's own invention, the ulgga and the vosska live in the Stillsand, the ommok in the Miasma and the truffle mole in the Leaning Scrub. The kudda, the ossik, the thurra and the mature fleshbeast are cut (2026-10-05). [HISWORDS:1315] [DESIGN:451-453]",
+   "statement": "The ultracactus, which is the user's own invention, the ulgga and the vosska live in the Stillsand, the ommok in the Miasma and the truffle mole in the Leaning Scrub. The kudda, the ossik, the thurra and the mature fleshbeast are cut (2026-10-05). [HISWORDS:1608] [DESIGN:451-453]",
    "sources": {
-    "HISWORDS:1315": {
+    "HISWORDS:1608": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-27T23:29:35Z@90:ownerSaid\", \"at\": \"2026-09-27T23:29:35Z\", \"kind\": \"ledger\", \"words\": \"The ultracactus is not canon, I made it. The cephalope needs a new name and our own recreated art. It was intended to be a deadly predator swimming in the sand (see sand swimming mod we are creating). Fill gaps in the animal and plant roster creatively and show me what you make for review.\", \"subjects\": [\"biome_long_shade\", \"creatures\"], \"about\": \"cephalope is a deadly sand swimmer, renamed; ultracactus is his own\", \"ticket\": \"LONGSHADE_DESIGN_SITTING_1\"}"
@@ -521,9 +543,9 @@
    }
   },
   {
-   "statement": "Also refused, on 2026-09-29: the sundial line and the farm on the horizon. [HISWORDS:1338]",
+   "statement": "Also refused, on 2026-09-29: the sundial line and the farm on the horizon. [HISWORDS:1637]",
    "sources": {
-    "HISWORDS:1338": {
+    "HISWORDS:1637": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:LongShade/WORDS:26.0\", \"at\": \"2026-09-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"No on 6 7. Will consider the rest later\", \"subjects\": [\"biome_long_shade\"], \"about\": \"no sundial line and no farm on the horizon\", \"context\": \"His note on two ideas for the Long Shade that he sets aside.\"}"
@@ -544,9 +566,9 @@
    }
   },
   {
-   "statement": "The mirror field becomes a full mod of its own, Solar Mirrors (2026-10-04). [HISWORDS:1501]",
+   "statement": "The mirror field becomes a full mod of its own, Solar Mirrors (2026-10-04). [HISWORDS:1807]",
    "sources": {
-    "HISWORDS:1501": {
+    "HISWORDS:1807": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/solar_mirrors_mod_design_2026-10-04.md:5.1\", \"at\": \"2026-10-04T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I like this. Should be its own RimMandrake mod. Solar Mirrors. Heliostats. Static mirrors. We should do a full design pass on this mod to make sure it's feasible in the current engine, both Claude and GPT. Then propose fun extensions to make it full and rich.\", \"subjects\": [\"biome_long_shade\", \"technology_and_arms\", \"the_game\"], \"about\": \"solar mirrors become a full mod of their own\", \"context\": \"The mirror field in the Long Shade.\"}"
@@ -555,9 +577,9 @@
    }
   },
   {
-   "statement": "A huge dead hauler lies at the end of a wreck road, and it is the best shade on the map. In the mod alone it is a plain hauler, and any friendly people come to bargain. The campaign puts the sandcrawler and the Jawas in its place (his card of 2026-12-23). [HISWORDS:3612]",
+   "statement": "A huge dead hauler lies at the end of a wreck road, and it is the best shade on the map. In the mod alone it is a plain hauler, and any friendly people come to bargain. The campaign puts the sandcrawler and the Jawas in its place (his card of 2026-12-23). [HISWORDS:3968]",
    "sources": {
-    "HISWORDS:3612": {
+    "HISWORDS:3968": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_014sv5UAK1KLNF72dHsX8eQe#3\", \"at\": \"2026-12-23T20:01:13Z\", \"kind\": \"card\", \"words\": \"Yes, a plain hauler (Recommended)\", \"subjects\": [\"biome_long_shade\", \"the_game\"], \"about\": \"Long Shade alone has a plain dead hauler; campaign swaps sandcrawler\", \"question\": \"LONG SHADE build. In your campaign a huge dead sandcrawler lies at the end of a wreck road, and it is the best shade on the map. Jawas later come back for it and bargain. The Long Shade mod also ships alone, without Star Wars, and there it has no such wreck at all. Should it get its own plain version?\", \"picked\": [[\"Yes, a plain hauler (Recommended)\", \"A dead hauler of the same size with no Star Wars name; any friendly people may come to bargain for it. The campaign swaps in the sandcrawler and the Jawas. Why: the best scene of the mod then works everywhere.\"]], \"options\": [[\"Yes, a plain hauler (Recommended)\", \"A dead hauler of the same size with no Star Wars name; any friendly people may come to bargain for it. The campaign swaps in the sandcrawler and the Jawas. Why: the best scene of the mod then works everywhere.\"], [\"No, campaign only\", \"The mod alone ends its road with small wrecks only. Less work, and a flatter mod for anyone outside your campaign.\"]]}"

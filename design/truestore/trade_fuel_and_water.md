@@ -1,17 +1,18 @@
 # Trade, fuel, water and food: what the clan lives on
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Where water comes from on the planet is in `the_world.md`; slaves and who may be sold are in `jawa_clan.md`; each biome's own goods are on its page. Other pages: `INDEX.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Where water comes from on the planet is in `the_world.md`; slaves and who may be sold are in `jawa_clan.md`; each biome's own goods are on its page. Other pages: `INDEX.md`.
 
 ## Fuel
 
 - The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:100-104]
 - Every biome has a fuel source, but in most it is the hideously slow rendering of biomass into chemfuel: for emergencies only. A few biomes have richer sources. Fuel can also be bought, and buying it is the reason the clan must trade all the time. [ZWORDS:46-49]
+- The parked ship burns a little fuel each day, so the clan has a reason to trade at every stop: "The ship engine produces power as I recall. That's where we can say the small fuel bill is going." The question put it at about 35 silver a day (2026-12-29). [HISWORDS:4511]
 - The richer sources are the Abyss (tholin), the Fever Wood (seep-oil) and the Sump (tar, at the refinery found there). The Chill's frozen beach has fuel without end. [BIOMES:140]
 - Helixien gas (green gas; Sumpgas in the campaign) is found and finite only: no plant to extract it can be built. [WORLD:121-123]
 - Its vents stand only at Junker and wreck sites in the Cauldron and in the Rot; see `geysers_and_vents.md`. [OWNER:11034]
 - An astrofuel explosion calls raids at once and raises Imperial heat greatly. [FWORDS:48]
 - FlowWorks makes its own astrofuel, refined from ordinary chemfuel, and matches it to the astrofuel of the Gravship Expanded mod. (2026-12-22) [HISWORDS:3868]
-- Tibanna, the burning gas that leaks out at the Forge, is neither fuel nor ammunition: "We have not developed ammunition for blasters in this game". A crew can suck it aboard into tanks and sell it at a sure profit (2026-12-28). [HISWORDS:4464]
+- Tibanna, the burning gas that leaks out at the Forge, is neither fuel nor ammunition: "We have not developed ammunition for blasters in this game". A crew can suck it aboard into tanks and sell it at a sure profit (2026-12-28). [HISWORDS:4470]
 - "You should always look for solutions that make you say Very Jawa." [ZWORDS:49]
 
 ## Trade

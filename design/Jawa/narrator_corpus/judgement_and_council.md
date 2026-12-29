@@ -202,6 +202,8 @@ a high level of finess, investment, and refinement/technology (such as holo stat
 - **At a highly built Shrine,** a god may speak for himself, one to three short sentences, and rarely.
   His words then come in the blunt register blessed on 2026-09-11 (`design/RimMandrake/nine_voices_v1_lines.md`).
   §2b and §2c were written before that register and are longer and more polished: shorten a line before it is played.
+  Agents wrote every god's line, and each one that breaks a rule is rewritten on the model of the Jawa voice files (the user, 2026-12-29:
+  "The gods words are currently agent-generated, not player generated. Please note the Jawa voice files we worked to create.").
 
 In both forms the Narrator holds the scene together; the settlement is a braid of events, never an average.
 Silence is a move and is always reported. Participation follows the bias:

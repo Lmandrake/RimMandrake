@@ -1,6 +1,19 @@
 # His own words: The ways to win, and the ways off the planet
 
-21 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+22 messages and card answers of the user, letter for letter, the newest first. `../ways_to_win.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-29: to destroy the War Lab closes each way off the planet except the strange gate in the asteroids
+
+Asked: If you blow up the war lab, is every way off the planet closed? You said of the bomb that destroys the lab and its star drive: "blow it up cleanly and stay trapped". The game also has other ways to leave, such as the strange portal among the asteroids.
+
+The options that he saw: (1) Only the star drive is lost; (2) Every way off closes
+
+> Only the star drive is lost
+> Every other way requires the Star Drive EXCEPT the strange gate in the asteroids that answers the magnetic pulse.
+
+The option "Only the star drive is lost" said: you get the other ways off still open; you pay with "trapped" meaning less. (my pick: your many ways to win stay alive)
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:101`; also in `the_road_to_the_war_lab.md`
 
 ### 2026-12-26: one door to the Spire: no engine for a clan that refuses Archon or is not trusted
 

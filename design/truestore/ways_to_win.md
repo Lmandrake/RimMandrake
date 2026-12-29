@@ -1,10 +1,11 @@
 # The ways to win, and the ways off the planet
 
-What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED unless it says PROPOSED. The section "How his word stands on each way" says which ways rest on quoted words and which on his ruling as an agent wrote it down. Other pages: `INDEX.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED unless it says PROPOSED. The section "How his word stands on each way" says which ways rest on quoted words and which on his ruling as an agent wrote it down. Other pages: `INDEX.md`.
 
 ## The rule
 
 - There are many ways to win and many ways off the planet. The gate is only one of them: "And this is only one way off thenplaaanet. There are many others". No text calls any way the only way, the way out or the second way. [GANSWERS:5]
+- Every way off the planet needs the Star Drive of the War Lab, with one exception: "Every other way requires the Star Drive EXCEPT the strange gate in the asteroids that answers the magnetic pulse" (2026-12-29). So the Hutts' passage, the way out by force and the grand coalition need the drive too, and to blow up the lab closes them all. [HISWORDS:4485]
 - Victory has no single track. There are several endings, and each is shut by standing, a quest or a threat, never by a growth of power. [PATHS:28] [PATHS:34]
 - The player commits to a way by play: by whom the clan serves and whom it raids. [PATHS:34]
 - The clan leaves in the end. Even a clan that drives the Empire off the surface cannot stay: the win of the three paths of 2026-08-06 is always to leave. [PATHS:45]
@@ -78,10 +79,10 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 - The Reclamation, the destruction of the War Lab and the crater of the lake are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]
 - A crew that destroys the War Lab with Archon's bomb has no star drive: they "blow it up cleanly and stay trapped", or leave by the gate, "the strange portal in the asteroids". The bomb may also be planted by hand inside the lab, with a race out that "isn't guaranteed" (2026-12-26). [LAB:69] [LAB:91]
-- OPEN: whether "stay trapped" also closes the other ways on this page. No text closes them until he says so. [LAB:69] [GANSWERS:5]
+- "Stay trapped" is so: with the lab the Star Drive is lost, and each way on this page that leaves the planet is closed, except the gate (2026-12-29). [HISWORDS:4485] [LAB:69]
 - To help the Rebellion wins nothing here: "they lost, that's it". [QWORDS:45-46]
 - The sister ship doubles the clan's ship. It carries no drive that leaves the planet (`the_ship.md`, "The sister ship"). [SISTER:7-8]
-- The clan can give the Empire the ship, and that is no win: "They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok." (2026-12-23) [HISWORDS:3555]
+- The clan can give the Empire the ship, and that is no win: "They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok." (2026-12-23) [HISWORDS:3911]
 
 ## How his word stands on each way
 

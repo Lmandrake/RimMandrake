@@ -1,20 +1,21 @@
 # The Sump
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
 - The user's line for it: "Sticky, stinking, slow to move or burn or surrender. The sump hides all and makes you fight it for every action." [DESIGN:39-40]
-- The signature of the Sump is the tar burden, not the dig: tar slows and dirties those who walk in it, and travels onto floors and decks. Solvent, scrubbing and glass walkways answer it (2026-11-20). [HISWORDS:2771]
+- The signature of the Sump is the tar burden, not the dig: tar slows and dirties those who walk in it, and travels onto floors and decks. Solvent, scrubbing and glass walkways answer it (2026-11-20). [HISWORDS:3122]
 - It rewards players who enjoy a dirty, messy, idiosyncratic camp and frustrates those who want things neat. The peoples that fit it are the Junkers, the Jawa, the deep tribes and Blackstar. [WORDS:9-11]
-- People who are met here: "Old ruins of tar gathering expeditions. Attempts at refineries. Some rather miserable moisture farmers trying a go at it." (2026-09-24) [HISWORDS:1153]
+- People who are met here: "Old ruins of tar gathering expeditions. Attempts at refineries. Some rather miserable moisture farmers trying a go at it." (2026-09-24) [HISWORDS:1429]
 - Jawa are immune to mess. The others live with it and suffer. [WORDS:12-13]
-- Routine work is automatic: workers clean and pull food from the tar on their own. The player plans routes, chooses dig sites and spends scarce solvent. The colony stays dirty (2026-11-10). [HISWORDS:2503]
+- Routine work is automatic: workers clean and pull food from the tar on their own. The player plans routes, chooses dig sites and spends scarce solvent. The colony stays dirty (2026-11-10). [HISWORDS:2853]
 - No rain and no snow fall here. [WASTEWORDS:10]
+- The Sump needs many more plants of "very low ground cover", "more like a biofilm coating such as mosses, lichens, or extremely flat coverings": "The Sump for sure" (2026-12-29). [HISWORDS:4501]
 - Fuel can be made from tar, but slowly and foully: tar oozes from the joints of the pipes. [WORDS:20-21]
 - The dig gives fossils, old technology, dead bodies with their gear whole, and objects rich in story, and things of the Assailants and the Forgotten Arsenal. Only truly ancient machines or Assailants are found alive in it; no normal life survives the tar. [WORDS:22-26]
-- The tar also holds sealed alien eggs, and "things people maliciously put down there (grenades/bombs)", most of all in the land of a faction that is vindictive against thieves (2026-09-02). [HISWORDS:611]
-- A dig can set off an old trap. There is time to clear the workers and to fetch a skilled miner from a nearby site; one who is far off may come too late (2026-11-10). To disarm it needs high skill, and a failure sets it off (2026-09-12). [HISWORDS:2504]
+- The tar also holds sealed alien eggs, and "things people maliciously put down there (grenades/bombs)", most of all in the land of a faction that is vindictive against thieves (2026-09-02). [HISWORDS:776]
+- A dig can set off an old trap. There is time to clear the workers and to fetch a skilled miner from a nearby site; one who is far off may come too late (2026-11-10). To disarm it needs high skill, and a failure sets it off (2026-09-12). [HISWORDS:2854]
 - Now and then the Sump belches a huge mass of tar over the ground near it. Creatures that eat tar run toward the belch. [WORDS:27-30]
 - A tar pit can hide a huge creature that thrives in tar and makes it: tar is what its body gives off. Captured, it goes on making tar, very slowly. A pit without such a creature still fills from sources deep underground (2026-09-02). [TARPITS:31]
 - The dig also meets the eggs of tar beasts, which hatch when they are disturbed (2026-09-02). [TARPITS:33]
@@ -24,9 +25,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - What the tar holds of the old wars is parts, never a whole Assailant or a whole Rakatan, and the traps they left come up more often than either (2026-09-24). [SDESIGN:217-220] [SDESIGN:354-356]
 - Solvent thrown into the pit wakes the beast at once, in a killing rage. One raid on the hives gives plenty of solvent. [WORDS:31-32] [WORDS:18-19]
 - Burning tar burns like ordinary fire, with thick toxic smoke that hides, stinks, and stings eyes and lungs. [WORDS:37-38]
-- The tar defends twice: "nothing crosses it willingly, and it can be lit into a terrible smoky horror nothing can cross" (date not recorded). A lit tar moat also sets the natural tar pools beside it alight, so it can become a fire over the whole map (2026-09-12). [HISWORDS:856]
+- The tar defends twice: "nothing crosses it willingly, and it can be lit into a terrible smoky horror nothing can cross" (date not recorded). A lit tar moat also sets the natural tar pools beside it alight, so it can become a fire over the whole map (2026-09-12). [HISWORDS:1120]
 - When a camp must be left, the people escape with the goods that the player chooses; the buildings are lost. [WORDS:33-34]
-- The tar beast that eats stations gives a warning of a day, and people can outwalk it. It is not the beast that solvent wakes, which hunts people at once (2026-11-10). [HISWORDS:2505]
+- The tar beast that eats stations gives a warning of a day, and people can outwalk it. It is not the beast that solvent wakes, which hunts people at once (2026-11-10). [HISWORDS:2855]
 - Glasswalk resists tar and never needs cleaning, but it is slippery: nobody walks on it at full speed. [WORDS:16-17]
 - The sump mouse has huge paws and is more alien than a mouse. [WORDS:35-36]
 - Sump mice are cheap and easy to tame (card of 2026-09-24). [SFAUNA:283-285]
@@ -34,9 +35,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The skarrid is a still hunter that shows as a small bulge in the tar, a little wrong (card of 2026-09-24). The sleeping tar beast shows only bubbles since 2026-12-27, so the skarrid copies it no longer. [SFAUNA:295-297] [ANSWERS:16-21]
 - The thrummels live in a warm hive under the tar and give chitin and wax. They attack only at their mounds (card of 2026-09-24). [SFAUNA:292-294]
 - The dorvel is a food crop that grows in worked beds of tar with no lamp. It grows slowly, because the sun stands so low (2026-09-24). [SFAUNA:279-282] [SFLORA:90]
-- A flying creature lives here with "really long spikey legs so when it lands it can still move through the tar" (2026-09-24). [HISWORDS:1159]
+- A flying creature lives here with "really long spikey legs so when it lands it can still move through the tar" (2026-09-24). [HISWORDS:1435]
 - No green gas vent stands wild here: the crew makes the gas from tar and weak acid. `geysers_and_vents.md` has the rule and his older word. [OWNER:11034] [DESIGN:189-190]
-- In the campaign this gas has the name Sumpgas. The free mod may need the other mod that brings the gas (2026-09-24). [HISWORDS:1166]
+- In the campaign this gas has the name Sumpgas. The free mod may need the other mod that brings the gas (2026-09-24). [HISWORDS:1442]
 - PROPOSED (the design of 2026-11-18): it is the lowest basin on the planet, just past the terminator on the night side, filled by slow black flows for ages: flat black pools and cooled glassy sheets under a dusk that never ends, cold and dry, where the only liquid is tar. The tar takes slowly, keeps perfectly, and sells it all back to whoever digs. Mice run the black; where they will not go, nobody should. [DESIGN:34-37] [DESIGN:42-43]
 - PROPOSED (the design): there is nothing here for a crew to drink but what the ship carried; the native animals drink tar. [SDESIGN:208-209]
 - PROPOSED (the design): the plants are signs. Mirrelin grows only on glass that holds, soffeth only where gas rises, skelver along the edge of the black, and tolleth, the grave-bloom, where the tar holds something. Korveth grows black lumps of pitch, and lanneth gives the one sweet thing here. [SDESIGN:203-213]
@@ -59,7 +60,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Off since 2026-12-22: natural flames that teach the craft of tar gas (it is learned by ordinary research); random slips on tar glass; duckboards; two Jawa stuck in one hole (the simple false floor stays); the rites Mob'Unloo's Price and the Sinking; the re-paving of the Ashfall Road. [OFF:51]
 - Stays: food sealed in tar; tar gas and its chemistry; the warbling lamp; solvent that wakes the beast; extra habits of the animals; a visiting giant; the tar moat with its fuse post; the capstan turret and the study of its joint; the salvage winch; the capstan rescue tow. [OFF:52-53]
-- The capstan turret, the Blackline Capstan, works like the lasso that the game already had: it pulls people toward it. Lassos themselves leave the game (2026-10-01). [HISWORDS:1416]
+- The capstan turret, the Blackline Capstan, works like the lasso that the game already had: it pulls people toward it. Lassos themselves leave the game (2026-10-01). [HISWORDS:1717]
 
 ## Proposed: the black turns
 

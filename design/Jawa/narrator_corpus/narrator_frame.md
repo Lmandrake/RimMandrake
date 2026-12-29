@@ -1,6 +1,10 @@
 <!-- status: draft — Fable handoff sprint 2026-08-30, item FABLE_HANDOFF_SPRINT_1 -->
 # The Narrator Frame — voice bible, livery, and letter templates (v1 corpus)
 
+**To be rewritten (the user, 2026-12-29):** every line of a god, here and in the other corpus files, was written by an agent. Each one that
+breaks a rule of `design/truestore/his_words/voice_of_the_texts.md` is rewritten on the model of the Jawa voice files (his words: "Please note the Jawa
+voice files we worked to create."). The line "Profit: noted." and its kin are among them.
+
 _The frame document for the pre-authored voice corpus. Canon authority: the
 2026-08-30 Narrator ruling (`old-designs:design/Jawa/divine_satiation_engine.md` "Ruling 2026-08-30 —
 the Narrator" + canon.yml `narrator`), the user's ruling of 2026-12-24, 9:59 PM

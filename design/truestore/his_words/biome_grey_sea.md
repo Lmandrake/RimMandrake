@@ -1,60 +1,71 @@
 # His own words: The Grey Sea
 
-49 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+50 messages and card answers of the user, letter for letter, the newest first. `../biome_grey_sea.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 59: 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
-- line 67: 2026-12-23: Grey shore: salt domes are both a warning and a prize
-- line 77: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
-- line 87: 2026-12-01: rivers may reach seas; five leave the Scald
-- line 97: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
-- line 109: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
-- line 119: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 127: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 135: 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
-- line 141: 2026-10-18: the brine crown's retraction is a picture only
-- line 147: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
-- line 153: 2026-10-08: the Grey Sea gets its own watcher that hides in place
-- line 161: 2026-10-07: The salt blade belongs in the Grey Sea.
-- line 167: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
-- line 173: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
-- line 179: 2026-09-26: the shore mutator respects the specifics of the grey sea
-- line 185: 2026-09-26: the floor is a wonderland of odd pillars and formations
-- line 193: 2026-09-26: salt chimneys shoot out murky white super-brine
-- line 201: 2026-09-26: salt domes like mushrooms and strange shapes on the sea floor
-- line 209: 2026-09-26: crusty whiteness lines every Grey Sea shore
-- line 215: 2026-09-26: the Glass Veil Kelp is a hanging chain of salt prisms
-- line 223: 2026-09-26: sphere plants on spines, like a huge microscopic creature
-- line 231: 2026-09-26: a beautifully useless artifact gains its meaning much later
-- line 239: 2026-09-26: salt crystals fall like snow on the sea floor
-- line 247: 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
-- line 255: 2026-09-26: brine pool creatures squirt protein that crystallises at once
-- line 263: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
-- line 271: 2026-09-26: there should be fish in the Grey Sea
-- line 279: 2026-09-26: Every fishable creature also lives on the sea floor.
-- line 285: 2026-09-26: Brine Elders trade novelty for ancient treasures.
-- line 293: 2026-09-26: Brine pools protect their submerged loot.
-- line 299: 2026-09-26: Contact with brine pools causes crystallisation.
-- line 307: 2026-09-26: Crucible Pods incubate young inside crystal cages.
-- line 313: 2026-09-26: Salt Chimney Vines grow around mineral vents.
-- line 319: 2026-09-26: Mosaic Fan Palms grow crystal panes.
-- line 325: 2026-09-26: Brine Crown Anemoflora traps small grazers.
-- line 331: 2026-09-26: Glass Veil Kelp grows in curtains of salt prisms.
-- line 337: 2026-09-26: Sphere plants have radial defensive spines.
-- line 345: 2026-09-26: Crystal armour surrounds the living plant.
-- line 353: 2026-09-26: Coloured salts are cuisine ingredients.
-- line 359: 2026-09-26: The Grey floor has valuable salt crystals.
-- line 365: 2026-09-10: yellow mussels grow around the brine pool
-- line 373: 2026-09-10: The fauna assignment sheet records his notes on grey sea and miasma.
-- line 381: 2026-09-10: The fauna assignment sheet records his notes on grey sea.
-- line 395: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
-- line 405: 2026-09-07: the floor of the Grey Sea is a great place to gather
-- line 413: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
-- line 419: date not recorded: the boiling Scald is not the biome of the other seas
-- line 427: date not recorded: the pools of the Grey Deep are the center of weirdness
+- line 60: 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+- line 70: 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
+- line 78: 2026-12-23: Grey shore: salt domes are both a warning and a prize
+- line 88: 2026-12-23: sea floors: a sealed suit gives air, without it you drown
+- line 98: 2026-12-01: rivers may reach seas; five leave the Scald
+- line 108: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
+- line 120: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
+- line 130: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 138: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 146: 2026-10-20: the Grey Sea seems dying, yet bold new life emerges from its crust
+- line 152: 2026-10-18: the brine crown's retraction is a picture only
+- line 158: 2026-10-12: five additions to the Grey Sea stand, the Sallik leaves
+- line 164: 2026-10-08: the Grey Sea gets its own watcher that hides in place
+- line 172: 2026-10-07: The salt blade belongs in the Grey Sea.
+- line 178: 2026-09-26: Grey Sea crystallises the hull; Twilight drops sky panes on it
+- line 184: 2026-09-26: attacking light fits dark Grey Sea and Scald, not lit Twilight floor
+- line 190: 2026-09-26: the shore mutator respects the specifics of the grey sea
+- line 196: 2026-09-26: the floor is a wonderland of odd pillars and formations
+- line 204: 2026-09-26: salt chimneys shoot out murky white super-brine
+- line 212: 2026-09-26: salt domes like mushrooms and strange shapes on the sea floor
+- line 220: 2026-09-26: crusty whiteness lines every Grey Sea shore
+- line 226: 2026-09-26: the Glass Veil Kelp is a hanging chain of salt prisms
+- line 234: 2026-09-26: sphere plants on spines, like a huge microscopic creature
+- line 242: 2026-09-26: a beautifully useless artifact gains its meaning much later
+- line 250: 2026-09-26: salt crystals fall like snow on the sea floor
+- line 258: 2026-09-26: shrimp, clam and mussel equivalents lurk among the salt formations
+- line 266: 2026-09-26: brine pool creatures squirt protein that crystallises at once
+- line 274: 2026-09-26: one brine elder on each Grey Sea tile, and nowhere else
+- line 282: 2026-09-26: there should be fish in the Grey Sea
+- line 290: 2026-09-26: Every fishable creature also lives on the sea floor.
+- line 296: 2026-09-26: Brine Elders trade novelty for ancient treasures.
+- line 304: 2026-09-26: Brine pools protect their submerged loot.
+- line 310: 2026-09-26: Contact with brine pools causes crystallisation.
+- line 318: 2026-09-26: Crucible Pods incubate young inside crystal cages.
+- line 324: 2026-09-26: Salt Chimney Vines grow around mineral vents.
+- line 330: 2026-09-26: Mosaic Fan Palms grow crystal panes.
+- line 336: 2026-09-26: Brine Crown Anemoflora traps small grazers.
+- line 342: 2026-09-26: Glass Veil Kelp grows in curtains of salt prisms.
+- line 348: 2026-09-26: Sphere plants have radial defensive spines.
+- line 356: 2026-09-26: Crystal armour surrounds the living plant.
+- line 364: 2026-09-26: Coloured salts are cuisine ingredients.
+- line 370: 2026-09-26: The Grey floor has valuable salt crystals.
+- line 376: 2026-09-10: yellow mussels grow around the brine pool
+- line 384: 2026-09-10: The fauna assignment sheet records his notes on grey sea and miasma.
+- line 392: 2026-09-10: The fauna assignment sheet records his notes on grey sea.
+- line 406: 2026-09-07: look like ocean, yet let you land underwater (REPLACED)
+- line 416: 2026-09-07: the floor of the Grey Sea is a great place to gather
+- line 424: 2026-08-22: halve the meridian seas; brine patches around the Grey Sea
+- line 430: date not recorded: the boiling Scald is not the biome of the other seas
+- line 438: date not recorded: the pools of the Grey Deep are the center of weirdness
+
+### 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+
+Asked: What do animals eat where nothing grows? The three seas and the tar lake, the Sump, have no plant that an animal can eat, so their grazing animals starve in about a month. The Long Shade and the sick land of the Contagion grow food, but far too little.
+
+The options that he saw: (1) They graze the place itself; (2) Edible plants everywhere; (3) Leave it
+
+> It's entirely possible that many places need many more "very low ground cover" plants, more like a biofilm coating such as mosses, lichens, or extremely flat coverings. The Sump for sure: any biome we haven't visually walked yet may not even have its full roster of plants yet. The Long Shade's animals should need little food, metabolism is another knob on this equation. Contagion, the animals are continually eating each other as well as the sickly plants. I was just starting to look at the Contagion and had asked for a redo of that ecosystem to vastly increase its plant cover and cause them to grow in contiguous regions. So yes, the biomes are almost certainly not ready for this assessment yet, but good job setting it up. We will rerun it after we visually walk them all. If you want, go ahead and make a report now: grab a single snapshot of a "typical image" of each biome that includes its plants and surface as depicted today. Then I will quickly rule on what needs to change. Include a list of the plants in the biome as well.
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:29`; also in `biomes_overview.md`, `creatures.md`, `biome_the_sump.md`, `biome_long_shade.md`, `biome_contagion.md`, `biome_twilight_sea.md`, `biome_the_scald.md`
 
 ### 2026-12-23: the Grey shore: salt grows on everything and the domes hold things
 

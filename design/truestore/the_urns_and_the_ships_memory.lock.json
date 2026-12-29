@@ -924,35 +924,12 @@
    }
   },
   {
-   "statement": "**May a memory that returns be false, or be the enemy's? `unknown`: no source says.** Searched on 2026-12-26: the lore files, the design of Antiquities, `canon.yml`, the Truestore, and the concept pages `ShipStory` and `ShipRestoration` in `/home/mandrake/hansolo/concepts/`. Three things stand near it and none answers it: the enemy could speak in the voices of the dead through records; by the makers' own word it could not read art; and a returned record is incomplete, so the Jawa test it. No page may turn these into a rule. [HIST:72-77] [HIST:85-88] [CANON:2131-2134]",
+   "statement": "A memory that returns is never false, only broken: the clan can trust it, and it has holes. It is true to what the builders wanted remembered, so the records flatter cruel masters, and the clan learns where the story is slanted. No pot was painted to deceive (his answer of 2026-12-29, two ticks that agree). [HISWORDS:4490]",
    "sources": {
-    "HIST:72-77": {
-     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
+    "HISWORDS:4490": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "The Assailant defeated armies, and it defeated *records* too — it was built to",
-      "read, to infest datastores, replay authentication, speak in the voices of the",
-      "dead. So the Rakata burned their own libraries and adopted the **Doctrine of",
-      "the Unwritten**: nothing stored, nothing indexed, nothing machine-readable.",
-      "Knowledge lived in two places only — in minds, and in **art**, the one thing",
-      "the weapon provably could not parse. Everything that mattered — liturgy,"
-     ]
-    },
-    "HIST:85-88": {
-     "file": "old-designs:design/Jawa/reconciled_lore/03_deep_history.md",
-     "text": [
-      "⚠️ **Register guard, extended**: everything above about the Assailant's",
-      "capabilities is the *Rakata's own testimony*, fired into clay by the losing",
-      "side — in-world unverifiable. No def, tooltip or dialogue states Assailant",
-      "capabilities as narrator-fact; the urns say it, and urns are grief-stricken"
-     ]
-    },
-    "CANON:2131-2134": {
-     "file": "infrastructure/state/canon.yml",
-     "text": [
-      "    (only the racial/faction database regenerates); and the record returns",
-      "    incomplete - real research with Jawa hands and minds is still required,",
-      "    \"not a simple Primer... but an incomplete record that must be restored",
-      "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration"
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:164\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Never false, only broken, True to what the builders wanted remembered\", \"question\": \"Can a memory that your ship gets back be false? An enemy could read every record that the Rakata, the ancient builders, kept, so they burned their libraries and painted what mattered on pots, which it could not read. Your crew reads the pots and the ship remembers more of itself. Nothing yet says whether such a memory can lie.\", \"picked\": [[\"Never false, only broken\", \"you get memories you can trust, with holes in them; you pay with no mystery about the truth.\"], [\"True to what the builders wanted remembered\", \"you get records that flatter cruel masters, and a clan that learns where the story is slanted; you pay with more writing for each memory. (my pick: cruel masters would not write an honest history)\"]], \"options\": [[\"Never false, only broken\", \"you get memories you can trust, with holes in them; you pay with no mystery about the truth.\"], [\"True to what the builders wanted remembered\", \"you get records that flatter cruel masters, and a clan that learns where the story is slanted; you pay with more writing for each memory. (my pick: cruel masters would not write an honest history)\"], [\"A few pots were painted to deceive\", \"you get false trails that the builders laid for their enemy, and a way to spot them; you pay with a player who may stop trusting any pot.\"]], \"subjects\": [\"the_urns_and_the_ships_memory\"], \"about\": \"a memory of the ship is never false, only broken, and true to what the builders wanted remembered\"}"
      ]
     }
    }
@@ -982,7 +959,7 @@
    }
   },
   {
-   "statement": "**The works** are the machines of the factory aboard. The works wake in one fixed order, with no choice for the player, because the urns set it: \"they lock what they unlock. Author it fully.\" The order written down with that ruling (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2150-2154]",
+   "statement": "**The works** are the machines of the factory aboard. The works wake in one fixed order, with no choice for the player, because the urns set it: \"they lock what they unlock. Author it fully.\" The order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. An agent wrote the list; he said that it \"Looks ok to me, TBD for playtesting later\", that \"We can add other machines too\", and that players can find others in the ruins (2026-12-29). [CANON:2150-2154] [HISWORDS:4488]",
    "sources": {
     "CANON:2150-2154": {
      "file": "infrastructure/state/canon.yml",
@@ -992,6 +969,12 @@
       "    source point of view... they lock what they unlock. Author it fully.\"",
       "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
       "    Apothecary -> Assembler (conveyors/hoppers/factory floor ride the Mill)."
+     ]
+    },
+    "HISWORDS:4488": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:138\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"These are likely just the implemented machines in VFE factory. We can make whatever we wish. This is suggested to be the order that the Urns reveal things to the ship, so that we can have a predictable playthrough to plan. Looks ok to me, TBD for playtesting later. We can add other machines too, and of course the players can find others in the ruins.\", \"question\": \"Are these the right eight factory machines? The ship's factory machines wake one at a time, and each makes what the next one needs for its repair. An agent wrote this list, and no words of yours were found for it: mill, loom, kitchen, farm, press, metal workshop, medicine room, assembler.\", \"options\": [[\"Keep the eight, in this order\", \"you get a full list that can be built now; you pay with no surprise in it. (my pick: it feeds, clothes, arms and heals a clan, and can be built now)\"], [\"Same eight, another order\", \"you get to choose what a clan has first, for example medicine before cloth; you pay with the chain between them written again. (Write the order in My words.)\"], [\"Change the list\", \"you get machines that fit your picture of the ship; you pay with new art and new work. (Write what to change in My words.)\"]], \"subjects\": [\"the_ship\", \"the_urns_and_the_ships_memory\"], \"about\": \"the eight factory machines and their order look ok, to be judged in playtesting\"}"
      ]
     }
    }
@@ -1115,20 +1098,6 @@
      "text": [
       "3. **Does the ship also repair guns and shields that were never part of it?** \"It can heal rakatan tech only not modern stuff.\" So the emitters mend every Rakatan thing aboard, found guns and",
       "   shields of the makers too. Everything modern is kept alive by the crew's own hands."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "OPEN: whether a returned memory can be false or the enemy's, and how a player would find out. [CANON:2131-2134]",
-   "sources": {
-    "CANON:2131-2134": {
-     "file": "infrastructure/state/canon.yml",
-     "text": [
-      "    (only the racial/faction database regenerates); and the record returns",
-      "    incomplete - real research with Jawa hands and minds is still required,",
-      "    \"not a simple Primer... but an incomplete record that must be restored",
-      "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration"
      ]
     }
    }

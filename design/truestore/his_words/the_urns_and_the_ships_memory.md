@@ -1,6 +1,28 @@
 # His own words: The tale of the urns, and the ship's memory
 
-6 messages and card answers of the user, letter for letter, the newest first. `../the_urns_and_the_ships_memory.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+8 messages and card answers of the user, letter for letter, the newest first. `../the_urns_and_the_ships_memory.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2026-12-29: a memory of the ship is never false, only broken, and true to what the builders wanted remembered
+
+Asked: Can a memory that your ship gets back be false? An enemy could read every record that the Rakata, the ancient builders, kept, so they burned their libraries and painted what mattered on pots, which it could not read. Your crew reads the pots and the ship remembers more of itself. Nothing yet says whether such a memory can lie.
+
+> He picked: Never false, only broken, True to what the builders wanted remembered
+
+The option "Never false, only broken" said: you get memories you can trust, with holes in them; you pay with no mystery about the truth.
+
+The option "True to what the builders wanted remembered" said: you get records that flatter cruel masters, and a clan that learns where the story is slanted; you pay with more writing for each memory. (my pick: cruel masters would not write an honest history)
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:164`
+
+### 2026-12-29: the eight factory machines and their order look ok, to be judged in playtesting
+
+Asked: Are these the right eight factory machines? The ship's factory machines wake one at a time, and each makes what the next one needs for its repair. An agent wrote this list, and no words of yours were found for it: mill, loom, kitchen, farm, press, metal workshop, medicine room, assembler.
+
+The options that he saw: (1) Keep the eight, in this order; (2) Same eight, another order; (3) Change the list
+
+> These are likely just the implemented machines in VFE factory. We can make whatever we wish. This is suggested to be the order that the Urns reveal things to the ship, so that we can have a predictable playthrough to plan. Looks ok to me, TBD for playtesting later. We can add other machines too, and of course the players can find others in the ruins.
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:138`; also in `the_ship.md`
 
 ### 2026-12-26: the tale of urns and ship restoration belongs in the true store
 

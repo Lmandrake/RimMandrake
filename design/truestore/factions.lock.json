@@ -129,9 +129,9 @@
    }
   },
   {
-   "statement": "All 95 settlements get their own people's style of house, with three home plans for each people. The towns that were designed by hand stay as they are. (his card of 2026-12-24) [HISWORDS:3789]",
+   "statement": "All 95 settlements get their own people's style of house, with three home plans for each people. The towns that were designed by hand stay as they are. (his card of 2026-12-24) [HISWORDS:4145]",
    "sources": {
-    "HISWORDS:3789": {
+    "HISWORDS:4145": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011ofHGJSZiayvKtRd9xzYuB#2\", \"at\": \"2026-12-25T00:39:26Z\", \"kind\": \"card\", \"words\": \"All 95 (Recommended)\", \"subjects\": [\"factions\"], \"about\": \"all 95 settlements get their own people's style of house\", \"question\": \"HOMES, part 1 of 3. Your world has 95 settlements of twelve peoples. Today the base game builds them all as the same square rows. Each people now has its own style of house on paper. Which settlements should get them?\", \"picked\": [[\"All 95 (Recommended)\", \"Why: a farm you raid and a farm you visit look like the same people live there. Three home plans per people, placed by a simple rule; towns already designed by hand stay as they are. Cost: the most building and testing. My pick: every people looks like itself everywhere.\"]], \"options\": [[\"All 95 (Recommended)\", \"Why: a farm you raid and a farm you visit look like the same people live there. Three home plans per people, placed by a simple rule; towns already designed by hand stay as they are. Cost: the most building and testing. My pick: every people looks like itself everywhere.\"], [\"Only where you can visit in peace\", \"Why: spend the work where you walk slowly and look around. Less to build. Cost: a Tusken camp you raid stays a row of log huts.\"], [\"A few peoples first\", \"Why: see it in play before paying for all twelve. Begin with the Empire, the farmers and the Hutts everywhere, then decide on the rest. Cost: for a while the world is a mix of new and plain.\"]]}"
@@ -152,9 +152,9 @@
    }
   },
   {
-   "statement": "When the crew wipes out a settlement, the answer depends on who was struck, everybody is afraid, and everybody turns on the clan: \"All three of these are true.\" (2026-12-26) [HISWORDS:4004]",
+   "statement": "When the crew wipes out a settlement, the answer depends on who was struck, everybody is afraid, and everybody turns on the clan: \"All three of these are true.\" (2026-12-26) [HISWORDS:4365]",
    "sources": {
-    "HISWORDS:4004": {
+    "HISWORDS:4365": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01GDaP6FhiwuPPo7WiTcongG#3\", \"at\": \"2026-12-27T03:34:39Z\", \"kind\": \"card\", \"words\": \"All three of these are true.\", \"subjects\": [\"the_road_to_the_war_lab\", \"factions\"], \"about\": \"how the world answers a settlement that the crew wiped out\", \"question\": \"A settlement is gone for good and its crater stays on the world map. How does the world answer?\", \"options\": [[\"It depends on who was struck (Recommended)\", \"Why: it should matter who died. Strike the Empire and the oppressed cheer; strike a farming village and you are hated. Costs: the most writing, one answer for each people.\"], [\"Everybody is afraid of you\", \"Why: fear is a new state of the world. Raids stop for a time and peoples pay any price you name, but no visitor or trader comes. Costs: much new work.\"], [\"Everybody turns on you\", \"Why: simple and harsh. All peoples become hostile and the Empire hunts openly. Costs: normal trade and friendship end there.\"]]}"
@@ -176,9 +176,9 @@
    }
   },
   {
-   "statement": "There is \"at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements\" (2026-12-26). [HISWORDS:4014]",
+   "statement": "There is \"at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements\" (2026-12-26). [HISWORDS:4375]",
    "sources": {
-    "HISWORDS:4014": {
+    "HISWORDS:4375": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01GZYV1jCqgTJchkbXWisN4U#1\", \"at\": \"2026-12-27T04:13:17Z\", \"kind\": \"card\", \"words\": \"\\\"Again, exceptional creativity. But I would like you instead to focus on what could be installed ON the ship and do something with its power more coherently akin to what the ancients do. All of these ideas seem to move ancient planet tech to do something. [I would also like there to be at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements]\\\"\", \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"ancient great parts must sit on the ship; at least one Great Thing from each faction\", \"question\": \"Now the ancient kind of great part: found dead, far too big for a Jawa's use, and brought back step by step.  Which of these are worth keeping?\", \"options\": [[\"The Great Mirror (Recommended)\", \"Why: a moving patch of noon. Bring day to the dark side, or burn slime and raiders with it. It uses your sun rules in a way nothing else does. Costs: it is seen from half the planet.\"], [\"The Breath\", \"Why: it once moved the air over whole valleys. Call one storm, or clear one. Costs: the weather is taken from a neighbour, who finds out.\"], [\"The Mason\", \"Why: it raises the old makers' walls out of the ground, a stone rampart round the ship an hour after landing. Costs: the walls stay when you leave, and somebody else moves in.\"], [\"The Shepherd\", \"Why: for one day the old machines on the map come, carry and guard for you. Costs: it wakes the ones that slept, and Archon hears a voice giving orders that is not its own.\"]]}"
@@ -241,9 +241,9 @@
    }
   },
   {
-   "statement": "Two peoples who hate each other always fight when they meet on the clan's land, guests too: \"Yes, always\". \"Costs: you can lose guests and goods to a quarrel that is not yours.\" He passed over \"Words first, then maybe shots\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4051]",
+   "statement": "Two peoples who hate each other always fight when they meet on the clan's land, guests too: \"Yes, always\". \"Costs: you can lose guests and goods to a quarrel that is not yours.\" He passed over \"Words first, then maybe shots\" (his card of 2026-12-27; the words are the card's). [HISWORDS:4412]",
    "sources": {
-    "HISWORDS:4051": {
+    "HISWORDS:4412": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#3\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yes, always (Recommended)\", \"question\": \"ENEMIES MEET ON YOUR LAND. Visitors from two peoples who hate each other can arrive at your camp on the same day. An older page says feuds exist only in the stories. On December 23 you answered \\\"Both\\\": the feud is felt on your land and you can take a side. The game now makes them shoot at each other. Is that right every time?\", \"picked\": [[\"Yes, always (Recommended)\", \"Why: the world is alive, and a battle can break out in your yard. Gives: loot, danger and stories. Costs: you can lose guests and goods to a quarrel that is not yours. Recommended because it is your later answer, and it is already built.\"]], \"options\": [[\"Yes, always (Recommended)\", \"Why: the world is alive, and a battle can break out in your yard. Gives: loot, danger and stories. Costs: you can lose guests and goods to a quarrel that is not yours. Recommended because it is your later answer, and it is already built.\"], [\"Words first, then maybe shots\", \"Why: you get a moment to act. They insult each other, and the clan can part them, pick a side or take cover. Gives: a choice each time. Costs: one more rule to build.\"], [\"Only in a planned event\", \"Why: trade stays safe. The feud is a scene with a beginning and an end. Gives: no surprise losses. Costs: the world feels more staged.\"]], \"subjects\": [\"factions\"], \"about\": \"two peoples who hate each other always fight when they meet on the clan's land\"}"
@@ -309,9 +309,9 @@
    }
   },
   {
-   "statement": "Where the ship stands at a settlement depends on what the place thinks of the clan and on the plans of the Jawa: far off, so that the landing party is vulnerable on the way, or beside it, or inside the walls. Some settlements have big weapons that could hurt the ship or take it. \"It has to be that the place supports all options depending on how they think of you and the plans of the Jawa.\" (2026-12-24) [HISWORDS:3755]",
+   "statement": "Where the ship stands at a settlement depends on what the place thinks of the clan and on the plans of the Jawa: far off, so that the landing party is vulnerable on the way, or beside it, or inside the walls. Some settlements have big weapons that could hurt the ship or take it. \"It has to be that the place supports all options depending on how they think of you and the plans of the Jawa.\" (2026-12-24) [HISWORDS:4111]",
    "sources": {
-    "HISWORDS:3755": {
+    "HISWORDS:4111": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01S6Pbkyfs5o2GZtssBqp5ZR#2\", \"at\": \"2026-12-24T22:39:44Z\", \"kind\": \"card\", \"words\": \"It has to be that the place supports all options depending on how they think of you and the plans of the Jawa. Sometimes you’ll want to keep your ship far away. But that’s very vulnerable to the landing party to travel away from the ship. But there are settlements with big weapons that could really hurt the ship and even take it so there’s no choice. Others are safer inside their walls.\", \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"where the ship stands depends on the town and your plans\", \"question\": \"Where does your ship stand when the clan visits a town? In September you said the Jawa never bring their massive ship into a settlement and walk in from afar. In October you wanted it to land properly at a settlement without looking like an attack. Those two conflict, and the town builder needs one rule. Where should it stand?\", \"options\": [[\"Beside the town, outside (Recommended)\", \"Why: it honors both of your statements. Buys: you still walk in through the gate, droids carry goods aboard, and pipes can carry water and fuel. Costs: each town map must keep a large clear landing area. My pick: the only answer that keeps both the walk and the pipes.\"], [\"Far off, out of sight\", \"Why: the clan looks small and humble. Buys: your September picture exactly, and a real arrival on foot. Costs: a long walk each visit, slow trade and no pipes.\"], [\"Inside, on a landing pad\", \"Why: trade at its fastest. Buys: droids and pipes work at once, and a great ship looms over the market. Costs: it goes against your September words, and each town needs a pad big enough.\"], [\"It depends on the town\", \"Why: the landing shows what they think of you. Buys: a friendly town gives you the pad inside; elsewhere you land far off and walk. Costs: two kinds of visit to build and test, and pipes only at friendly towns.\"]]}"
@@ -748,9 +748,9 @@
    }
   },
   {
-   "statement": "The magnetic spire's field gives the clan away to the Empire: \"Every use lets the empire know exactly where you are.\" (2026-12-24) [HISWORDS:3794]",
+   "statement": "The magnetic spire's field gives the clan away to the Empire: \"Every use lets the empire know exactly where you are.\" (2026-12-24) [HISWORDS:4150]",
    "sources": {
-    "HISWORDS:3794": {
+    "HISWORDS:4150": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_018MNcQ1XQhc4QXybBmEf5nW#2\", \"at\": \"2026-12-25T01:39:00Z\", \"kind\": \"card\", \"words\": \"Every use lets the empire know exactly where you are.\", \"subjects\": [\"ways_to_win\", \"the_ship\", \"factions\"], \"about\": \"every use of the ship's engine field alerts the Empire\", \"question\": \"The ship's engine field has four powers, such as the pulse, that spend charge and scar the ship. You said the weapon and the ship's voice are the same. When the ship calls, old machines in the asteroids wake step by step and the gate comes nearer. Does holding the engine charged make the ship call?\", \"options\": [[\"Yes, a charged engine calls (Recommended)\", \"Why: it takes your words literally. Every use of a power moves the clan one step toward the gate, and a cold engine is silent. Buys dread behind each use. Costs free use: a clan that wants powers but no gate must stop on purpose. Best because power then has a price in the story.\"], [\"No, the call is one act\", \"Why: the player chooses the gate knowingly. The call happens once, at a Council, and the answer then runs by itself. Buys simple rules and a weapon that stays a pure prize. Costs the slow dread, and weapon and voice are less truly one.\"]]}"
@@ -771,9 +771,20 @@
    }
   },
   {
-   "statement": "A Sith of the Empire is a rare elite, called an inquisitor, in its raids and among the guards of its bases; none comes in a caravan or as a visitor. A lone Sith may also lurk in a hidden lair in the Abyss, which a rare rumour points to. A Sith never joins the clan and cannot make a Jawa into a Sith, and the clan cannot build what stands in the lair, only raid it. (2026-10-09) [HISWORDS:1596] [SITH:13-32]",
+   "statement": "Imperial armour that the clan takes gives the clan away: \"the Empire finds you almost immediately\". It stops when a Jawa has removed the tracker in it (2026-12-29; `technology_and_arms.md`, \"Materials\"). [HISWORDS:4502]",
    "sources": {
-    "HISWORDS:1596": {
+    "HISWORDS:4502": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:290\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"It gives you away until a Jawa removes its tracker\\nAnd giving you away means the Empire finds you almost immediately. It should require some tech work and building to be able to safely withdraw the tracker without blowing up the armor (and possibly the Jawa)\", \"question\": \"Does stolen Imperial armour give you away? Stormtrooper plate is the strongest armour a young clan can take, and every won fight against the Empire leaves a set on the ground.\", \"picked\": [[\"It gives you away until a Jawa removes its tracker\", \"you get armour that helps the Empire find you until you pull the tracker out at a bench, and a tracker you can hide in somebody else's cave; you pay with one more thing to know. (my pick: it is real Jawa work)\"]], \"options\": [[\"It gives you away until a Jawa removes its tracker\", \"you get armour that helps the Empire find you until you pull the tracker out at a bench, and a tracker you can hide in somebody else's cave; you pay with one more thing to know. (my pick: it is real Jawa work)\"], [\"It falls apart, because it was fitted to one man\", \"you get no early leap in armour; you pay with dull looting.\"], [\"Leave it as it is\", \"you get nothing to build; you pay with a crew that soon looks like the Empire and is hard to hurt.\"]], \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"Imperial armour gives the clan away almost at once until its tracker is safely out\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Sith of the Empire is a rare elite, called an inquisitor, in its raids and among the guards of its bases; none comes in a caravan or as a visitor. A lone Sith may also lurk in a hidden lair in the Abyss, which a rare rumour points to. A Sith never joins the clan and cannot make a Jawa into a Sith, and the clan cannot build what stands in the lair, only raid it. (2026-10-09) [HISWORDS:1911] [SITH:13-32]",
+   "sources": {
+    "HISWORDS:1911": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/sith_line_design.md:11.w1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Redesign into a sith line among the empire as well as lurking in the Crags biome rarely. But none of the buildings are buildable by the player nor can they convert others to their line.\", \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"a Sith line in the Empire, rare in Crags, never player's\"}"
@@ -832,9 +843,9 @@
    }
   },
   {
-   "statement": "Blasters need no ammunition in this game, and he is \"not excited about making players run out of cartridges for their blasters\" (2026-12-28). [HISWORDS:4093]",
+   "statement": "Blasters need no ammunition in this game, and he is \"not excited about making players run out of cartridges for their blasters\" (2026-12-28). [HISWORDS:4470]",
    "sources": {
-    "HISWORDS:4093": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -843,9 +854,9 @@
    }
   },
   {
-   "statement": "The Empire wants the gas of the Forge, tibanna, \"because it helps them equip their troops\" (2026-12-28, 3:27 PM PST). [HISWORDS:4099]",
+   "statement": "The Empire wants the gas of the Forge, tibanna, \"because it helps them equip their troops\" (2026-12-28, 3:27 PM PST). [HISWORDS:4476]",
    "sources": {
-    "HISWORDS:4099": {
+    "HISWORDS:4476": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
@@ -854,15 +865,15 @@
    }
   },
   {
-   "statement": "The Tibanna plot of 2026-09-07 is dropped: the Empire holds no harvest over anyone, no ammunition runs out, and no gas station, meter, drought or embargo clock is built (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal to drop it). [HISWORDS:4099] [HISWORDS:4093]",
+   "statement": "The Tibanna plot of 2026-09-07 is dropped: the Empire holds no harvest over anyone, no ammunition runs out, and no gas station, meter, drought or embargo clock is built (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal to drop it). [HISWORDS:4476] [HISWORDS:4470]",
    "sources": {
-    "HISWORDS:4099": {
+    "HISWORDS:4476": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T232732Z-0a3a\", \"at\": \"2026-12-28T23:27:32Z\", \"kind\": \"typed\", \"words\": \"Yes. Save that the empire wants things because it helps them equip their troops.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\", \"trade_fuel_and_water\"], \"about\": \"yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)\"}"
      ]
     },
-    "HISWORDS:4093": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -977,7 +988,7 @@
    }
   },
   {
-   "statement": "The clan took the ship from their yard, where it had come only to strip it (`the_story.md`, \"The opening\"). To the Hutts it is stolen. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54] [HISWORDS:4036]",
+   "statement": "The clan took the ship from their yard, where it had come only to strip it (`the_story.md`, \"The opening\"). To the Hutts it is stolen. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54] [HISWORDS:4397]",
    "sources": {
     "FACTIONS:51-54": {
      "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
@@ -988,7 +999,7 @@
       "*traders* — the moral separation, both ways [owner 2026-08-19]). Always pays"
      ]
     },
-    "HISWORDS:4036": {
+    "HISWORDS:4397": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
@@ -997,9 +1008,9 @@
    }
   },
   {
-   "statement": "The carbon freezing chamber that the clan can take for its ship was a Hutt's. He keeps frozen enemies on the wall and will want it back (his card of 2026-12-26). [HISWORDS:4040]",
+   "statement": "The carbon freezing chamber that the clan can take for its ship was a Hutt's. He keeps frozen enemies on the wall and will want it back (his card of 2026-12-26). [HISWORDS:4401]",
    "sources": {
-    "HISWORDS:4040": {
+    "HISWORDS:4401": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01NwoZJF8V7b5Jk1sNeX8ftB#4\", \"at\": \"2026-12-27T07:06:11Z\", \"kind\": \"card\", \"words\": \"A Hutt's (Recommended)\", \"question\": \"THE CARBON FREEZING CHAMBER. You kept it as a modern great part: it freezes a living person into a slab. Every other modern part is taken from a people. Whose was this one?\", \"picked\": [[\"A Hutt's (Recommended)\", \"Why: a Hutt keeps frozen enemies on the wall, and will want this back. Gives: a theft with a grudge behind it, and trophies to find. Costs: the Hutts then have three great things. Recommended because everybody knows that picture.\"]], \"options\": [[\"A Hutt's (Recommended)\", \"Why: a Hutt keeps frozen enemies on the wall, and will want this back. Gives: a theft with a grudge behind it, and trophies to find. Costs: the Hutts then have three great things. Recommended because everybody knows that picture.\"], [\"The Empire's gas works\", \"Why: it was built to freeze gas for transport before anybody froze a person. Gives: a tie to the story of the gas embargo. Costs: the Empire already has the most great parts.\"], [\"The clan builds it itself\", \"Why: it always belonged to your cold storage plans. Gives: every clan can have one. Costs: by your own rule, a thing the player can simply build is not a great part.\"], [\"A bounty hunter's\", \"Why: hunters freeze their catch alive for the reward. Gives: one dangerous person to rob or bargain with. Costs: a new character to write, and no people behind it.\"]], \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"the carbon freezing chamber was a Hutt's\"}"
@@ -1021,9 +1032,9 @@
    }
   },
   {
-   "statement": "\"Runaway slaves of the hutts and a very minor force not even a faction. Just settlers on maps. Not even a settlement hold.\" These live in the Rot. (2026-12-24) [HISWORDS:3772]",
+   "statement": "\"Runaway slaves of the hutts and a very minor force not even a faction. Just settlers on maps. Not even a settlement hold.\" These live in the Rot. (2026-12-24) [HISWORDS:4128]",
    "sources": {
-    "HISWORDS:3772": {
+    "HISWORDS:4128": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#1\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"Runaway slaves of the hutts and a very minor force not even a faction. Just settlers on maps. Not even a settlement hold.\", \"subjects\": [\"biome_the_rot\", \"factions\"], \"about\": \"runaway Hutt slaves live in the Rot, as settlers, not a faction\", \"question\": \"You asked who lives in the Rot, the mushroom land. The design's answer is the wall people: poor families of many species who could not pay for fuel. The floor is warm for free, the canopy hides them from orbit, and meat is their money because the ground builds only where it is fed. Each pillar in a wall is someone they knew by name.  Who should they be?\", \"picked\": [[\"Runaway slaves of the Hutts\", \"Why: a cause and an enemy. Hidden from orbit, with collectors looking for them. Buys: every visit is a secret, and the Hutts would pay for it. Costs: they become part of the Hutt story, and the strange homes turn into a hideout.\"]], \"options\": [[\"The planet's poor, no faction (Recommended)\", \"Why: the ones every faction left behind, living well in the place all others fear. Buys: a people you can befriend without choosing a side, and it fits your lore as it stands. Costs: no faction backs them in raids or trade. My pick: nobody else would build this way, and nobody chose them.\"], [\"Runaway slaves of the Hutts\", \"Why: a cause and an enemy. Hidden from orbit, with collectors looking for them. Buys: every visit is a secret, and the Hutts would pay for it. Costs: they become part of the Hutt story, and the strange homes turn into a hideout.\"], [\"Workers who fled the Helix\", \"Why: the Helix grow workers and despise them, and the Helix study this land. Buys: the made people build homes from their dead beside their makers. Costs: the Helix story gets heavier, and this land loses its many species.\"], [\"A lost Jawa clan\", \"Why: kin who chose otherwise. Buys: the strongest feeling for your clan, at family price. Costs: it adds to your Jawa lore, and warm walls of dead Jawa may be too dark for you.\"]]}"
@@ -1051,9 +1062,20 @@
    }
   },
   {
-   "statement": "Another man's debt is for sale too: a clan that pays it to the Hutts holds it, and \"now he owes you\" (his card of 2026-12-27; `the_story.md`, \"The eggs\"). [HISWORDS:4080]",
+   "statement": "What the clan loots from a dead Hutt collector goes in the Hutts' book of debts: the clan keeps it and owes for it, or gives it back (his answer of 2026-12-29). [HISWORDS:4500]",
    "sources": {
-    "HISWORDS:4080": {
+    "HISWORDS:4500": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:278\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"It goes in the book\", \"question\": \"Is a dead collector's gear still the Hutts'? You kill a Hutt debt collector and keep the gun and helmet. In the plain game they are simply yours. The Hutts already keep a book of what you owe them. Should looted gear be added to it?\", \"picked\": [[\"It goes in the book\", \"you get a small choice with every looted helmet, to keep and owe or give back; you pay with a debt that grows if you loot by habit. (my pick: it makes the Hutts feel like Hutts)\"]], \"options\": [[\"It goes in the book\", \"you get a small choice with every looted helmet, to keep and owe or give back; you pay with a debt that grows if you loot by habit. (my pick: it makes the Hutts feel like Hutts)\"], [\"Only the dear things go in the book\", \"you get no fuss over cheap helmets; you pay with a price limit that the player must learn.\"], [\"No, loot is loot\", \"you get nothing to learn; you pay with losing a good scene.\"]], \"subjects\": [\"factions\"], \"about\": \"the looted gear of a dead Hutt collector goes in the book of debts\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Another man's debt is for sale too: a clan that pays it to the Hutts holds it, and \"now he owes you\" (his card of 2026-12-27; `the_story.md`, \"The eggs\"). [HISWORDS:4441]",
+   "sources": {
+    "HISWORDS:4441": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_012q4SG4bELQLG8rmRS26uN1#4\", \"at\": \"2026-12-27T10:11:16Z\", \"kind\": \"card\", \"words\": \"The debt: now he owes you (Recommended)\", \"question\": \"PAYING A MAN'S DEBT. A Hutt crime lord hires the clan to collect from a man who owes him. You can attack the man, warn him, harm him in secret, or pay the Hutt yourself. You ruled that with the Hutts \\\"The debt is for sale\\\". If the clan pays, what does it get?\", \"picked\": [[\"The debt: now he owes you (Recommended)\", \"You get: a man you can press for silver over time, ask for a favor, or let go. You pay: the clan becomes a little like a Hutt. Recommended because it follows your ruling, and what you do with the debt shows who you are.\"]], \"options\": [[\"The debt: now he owes you (Recommended)\", \"You get: a man you can press for silver over time, ask for a favor, or let go. You pay: the clan becomes a little like a Hutt. Recommended because it follows your ruling, and what you do with the debt shows who you are.\"], [\"Only his thanks\", \"You get: a clean, good deed. You pay: silver for almost nothing, so few players will choose it twice.\"], [\"The man himself joins\", \"You get: a new colonist who works off what he owes, then stays or leaves. You pay: it looks a lot like owning him, and your Jawa clan gets a stranger aboard.\"]], \"subjects\": [\"the_story\", \"factions\"], \"about\": \"a clan that pays a man's debt to the Hutts holds that debt\"}"
@@ -1062,9 +1084,9 @@
    }
   },
   {
-   "statement": "The creed of the Hutts: \"A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property.\" And: \"The one thing they hate most: someone who owes them nothing or holds nothing over them.\" (2026-12-25) [HISWORDS:3867]",
+   "statement": "The creed of the Hutts: \"A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property.\" And: \"The one thing they hate most: someone who owes them nothing or holds nothing over them.\" (2026-12-25) [HISWORDS:4223]",
    "sources": {
-    "HISWORDS:3867": {
+    "HISWORDS:4223": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261225T155942Z-50b1\", \"at\": \"2026-12-25T15:59:42Z\", \"kind\": \"typed\", \"words\": \"You are right to want to talk to me about the text voices right now. They still aren't very good. Voice A should read like tales being told. \\\"It is said to fear light, and to stop at the edge of a lamp and wait there, only coming out when the lamp goes out.\\\" The physical description should be present and active, because it's right there. \\\"A low, long black hunter, a little smaller than a man, with glinting eyes all around its head.\\\" \\\"How could something like this ever be tamed?\\\" Voice B: you made it exceptionally terse and dropped all the interesting flavor, and then you applied it to a truly alien life form from the nightside the Jawa's definitely don't regularly trade with (tarnn should have been Voice C). Look back on the creed of the Hutt Cartel. More like this, \\\"The Cartel and debts... the one thing to them that never dries up, freezes, or gets stolen. A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property. Quarrels go to their pits. They see all of that as good. The one thing they hate most: someone who owes them nothing or holds nothing over them. Those they can never trust.\\\" Voice C: It's weird to insert things like \\\"may I touch them?\\\" into the description. These are provided to bring the player into the moment, not read someone's diary entry. It should be written in first person: \\\"Ice to the horizon, under a black sky full of stars and no sounds. Little plants of lovely, clear glass stand on it. They are full of fuel, and so are the animals. A fire or a warm room could set them off, one after another, all across the plain. The ice is blue and pure, the cleanest water on the planet, intermingled with anything that fell from the sky.\\\"\", \"subjects\": [\"voice_of_the_texts\", \"factions\", \"creatures\"], \"about\": \"voices A, B and C corrected, with model lines for each\", \"passages\": {\"voice_of_the_texts\": [\"They still aren't very good. Voice A should read like tales being told. \\\"It is said to fear light, and to stop at the edge of a lamp and wait there, only coming out when the lamp goes out.\\\" The physical description should be present and active, because it's right there. \\\"A low, long black hunter, a little smaller than a man, with glinting eyes all around its head.\\\" \\\"How could something like this ever be tamed?\\\" Voice B: you made it exceptionally terse and dropped all the interesting flavor, and then you applied it to a truly alien life form from the nightside the Jawa's definitely don't regularly trade with (tarnn should have been Voice C). Look back on the creed of the Hutt Cartel. More like this, \\\"The Cartel and debts... the one thing to them that never dries up, freezes, or gets stolen. A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property. Quarrels go to their pits. They see all of that as good. The one thing they hate most: someone who owes them nothing or holds nothing over them. Those they can never trust.\\\" Voice C: It's weird to insert things like \\\"may I touch them?\\\" into the description. These are provided to bring the player into the moment, not read someone's diary entry. It should be written in first person: \\\"Ice to the horizon, under a black sky full of stars and no sounds. Little plants of lovely, clear glass stand on it. They are full of fuel, and so are the animals. A fire or a warm room could set them off, one after another, all across the plain. The ice is blue and pure, the cleanest water on the planet, intermingled with anything that fell from the sky.\\\"\"], \"factions\": [\"Look back on the creed of the Hutt Cartel. More like this, \\\"The Cartel and debts... the one thing to them that never dries up, freezes, or gets stolen. A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property. Quarrels go to their pits. They see all of that as good. The one thing they hate most: someone who owes them nothing or holds nothing over them. Those they can never trust.\\\"\"], \"creatures\": [\"you applied it to a truly alien life form from the nightside the Jawa's definitely don't regularly trade with (tarnn should have been Voice C).\"]}}"
@@ -1182,9 +1204,9 @@
    }
   },
   {
-   "statement": "Below a slave pit lies an oubliette, \"a special map feature you can't go into and don't want to\". The slaves in it cannot get out. The ship's winch can lift them, but only after the clan has attacked the place and taken it. (2026-10-01) [HISWORDS:1406] [HOIST:51-52]",
+   "statement": "Below a slave pit lies an oubliette, \"a special map feature you can't go into and don't want to\". The slaves in it cannot get out. The ship's winch can lift them, but only after the clan has attacked the place and taken it. (2026-10-01) [HISWORDS:1707] [HOIST:51-52]",
    "sources": {
-    "HISWORDS:1406": {
+    "HISWORDS:1707": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-10-02T00:56:19Z@166:ownerSaid\", \"at\": \"2026-10-02T00:56:19Z\", \"kind\": \"ledger\", \"words\": \"It is a special map feature you can't go into and don't want to. But your shop winch could reach down and lift up the slaves if you attacked the place and took it over.\", \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"the ship's winch can lift slaves from the pit\", \"context\": \"Said of the slave pit in Hutt territory.\", \"ticket\": \"SHIP_CARGO_HOIST_DESIGN_1\"}"
@@ -1310,9 +1332,9 @@
    }
   },
   {
-   "statement": "The village on the green of the Weeping Stones is theirs: \"it should be the moisture farmers seeking peace.\" (2026-12-24) [HISWORDS:3769]",
+   "statement": "The village on the green of the Weeping Stones is theirs: \"it should be the moisture farmers seeking peace.\" (2026-12-24) [HISWORDS:4125]",
    "sources": {
-    "HISWORDS:3769": {
+    "HISWORDS:4125": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#2\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Yes the first option and it should be the moisture farmers seeking peace.\", \"subjects\": [\"biome_weeping_stones\", \"factions\"], \"about\": \"a village lives on the Weeping Stones green: moisture farmers seeking peace\", \"question\": \"In the Weeping Stones, animals at a pool attack anyone who strikes a blow on the green ground around it. A runaway is safe there, and a hunter can only wait outside. You once turned down these pools as a place for peace talks; this has no talks. May people live on the green because of that rule?\", \"options\": [[\"Yes, a village and its hunters (Recommended)\", \"Why: a law of nature becomes a town. Buys: a village with no wall, where hunter and hunted eat side by side. You can fly a runaway out, or lure one off the green for a hunter. Costs: the pools get busier. My pick: no other land could hold this place.\"], [\"People only pass through\", \"Why: the pools stay mostly wild. You meet people fetching water, some of them hunted. Costs: no village, and less reason to come back.\"], [\"Animals only\", \"Why: one quiet place in a loud world. Buys: stillness, and nothing to build. Costs: the best use of that rule goes unseen.\"]]}"
@@ -1411,6 +1433,17 @@
    }
   },
   {
+   "statement": "The Tribes also come to a camp for water. A clan that has none to give at a dry stop is not ended: they take goods, stores or a captive instead, and the clan must win a taken person back (his answer of 2026-12-29). [HISWORDS:4509]",
+   "sources": {
+    "HISWORDS:4509": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:41\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"They take goods, stores or a captive instead\\nIt is also quite possible that the Jawa will be able to rapidly obtain a gun turret. That could be an early quest to offer: a crappy turret they can slap together onto the ship to help them feel safer.\", \"question\": \"What do the Tusken take when you have no water to give? The Tusken come to your camp for water. A young clan that has landed far from water has none to give, and four to eight Tusken can overrun six Jawas who have no gun turret. In the agents' simulation, about one clan in three meets such a visit that it can neither win nor pay.\", \"picked\": [[\"They take goods, stores or a captive instead\", \"you get a way to survive a dry stop; you pay with things, or a person you must win back. (my pick: a dry stop should cost you, not end you)\"]], \"options\": [[\"They take goods, stores or a captive instead\", \"you get a way to survive a dry stop; you pay with things, or a person you must win back. (my pick: a dry stop should cost you, not end you)\"], [\"You start with one gun turret\", \"you get a fight you can win; you pay with a gentler first season.\"], [\"Leave it harsh\", \"you get a hard lesson to land near water; you pay with lost clans.\"]], \"subjects\": [\"factions\", \"the_story\"], \"about\": \"the Tusken take goods, stores or a captive at a dry stop; a crappy turret as an early quest\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Offworld technology is abhorrent to them: they destroy it and do not use it. They descend from people who flew between stars. [FACTIONS:74-75]",
    "sources": {
     "FACTIONS:74-75": {
@@ -1501,9 +1534,9 @@
    }
   },
   {
-   "statement": "A town of theirs keeps about a thousand switched-off droid heads on its walls. A few are lit, and \"the lit ones have names and voices\". They share three working bodies and take turns, and they long to learn how bodies are made (his card of 2026-12-27: \"Both: the wall, and a few you know\"; the words are the card's). [HISWORDS:4072]",
+   "statement": "A town of theirs keeps about a thousand switched-off droid heads on its walls. A few are lit, and \"the lit ones have names and voices\". They share three working bodies and take turns, and they long to learn how bodies are made (his card of 2026-12-27: \"Both: the wall, and a few you know\"; the words are the card's). [HISWORDS:4433]",
    "sources": {
-    "HISWORDS:4072": {
+    "HISWORDS:4433": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#4\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Both: the wall, and a few you know\", \"question\": \"THE WALL OF HEADS. In the plan, a town of free droids keeps about a thousand switched-off droid heads on its walls. A few are lit. They share three working bodies and take turns, and they long to learn how bodies are made. Does this stay?\", \"picked\": [[\"Both: the wall, and a few you know\", \"Why: the wall gives the shock, and the lit ones have names and voices. Gives: grief with faces. Costs: the most writing.\"]], \"options\": [[\"Yes, a thousand heads (Recommended)\", \"Why: one look explains why they want the droid factory so badly, and a clan can help by bringing home a head or a body. Costs: it is dark and sad. Recommended because it is the strongest reason in the whole droid story.\"], [\"A small shelf, about twenty\", \"Why: the same story at a size where a player can know each one by name. Costs: it shocks less.\"], [\"Both: the wall, and a few you know\", \"Why: the wall gives the shock, and the lit ones have names and voices. Gives: grief with faces. Costs: the most writing.\"], [\"No\", \"Why: the free droids stay lighter. Gives: less gloom. Costs: their great wish must be told in words.\"]], \"subjects\": [\"factions\", \"droids\"], \"about\": \"the free droids' wall of a thousand heads, a few lit with names and voices\"}"
@@ -1512,9 +1545,9 @@
    }
   },
   {
-   "statement": "They and the moisture farmers say aloud that the trade in droids is slavery. The clan never says it (his card of 2026-12-27; `droids.md`). [HISWORDS:4071]",
+   "statement": "They and the moisture farmers say aloud that the trade in droids is slavery. The clan never says it (his card of 2026-12-27; `droids.md`). [HISWORDS:4432]",
    "sources": {
-    "HISWORDS:4071": {
+    "HISWORDS:4432": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01CapoutgSDXLQivRarCUpSx#3\", \"at\": \"2026-12-27T09:58:54Z\", \"kind\": \"card\", \"words\": \"Never the clan, only others (Recommended)\", \"question\": \"THE WORD \\\"SLAVE\\\". [revision: your answer of Dec 23 settled what a visiting free droid does; this asks what your own clan says] In the first film the restraining bolt that forces a droid to obey, the sale of droids and the wiping of memories are daily life, and nobody remarks on them. Does the clan ever call it slavery?\", \"picked\": [[\"Never the clan, only others (Recommended)\", \"Why: for the Jawa a wipe is \\\"washing\\\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone. Costs: some may think the game approves. Recommended because the player should feel it before anybody says it.\"]], \"options\": [[\"Never the clan, only others (Recommended)\", \"Why: for the Jawa a wipe is \\\"washing\\\" and a droid is stock. The hard word comes from free droids and farmers, and the player notices alone. Costs: some may think the game approves. Recommended because the player should feel it before anybody says it.\"], [\"Some of your own Jawa begin to\", \"Why: whoever has mended one droid for years starts to argue. Gives: a conscience at home, and quarrels aboard. Costs: the game tells you a little what to think.\"], [\"Nobody ever says it\", \"Why: just as in the film. Gives: the quietest and most uneasy version. Costs: the free droids need another way to say what they fled from.\"]], \"subjects\": [\"droids\", \"jawa_clan\", \"voice_of_the_texts\"], \"about\": \"the clan never calls it slavery; free droids and farmers do\"}"
@@ -1679,9 +1712,9 @@
    }
   },
   {
-   "statement": "Their homes in the great trees do not burn: \"Burning won't work. But cutting and painting with a toxin does as the lore of the place says.\" (2026-12-23) [HISWORDS:3673]",
+   "statement": "Their homes in the great trees do not burn: \"Burning won't work. But cutting and painting with a toxin does as the lore of the place says.\" (2026-12-23) [HISWORDS:4029]",
    "sources": {
-    "HISWORDS:3673": {
+    "HISWORDS:4029": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01WRw62heuSPurtzPT3oimPY#3\", \"at\": \"2026-12-24T05:46:37Z\", \"kind\": \"card\", \"words\": \"Burning won’t work. But cutting and painting with a toxin does as the lore of the place says.\", \"subjects\": [\"homes_and_furniture\", \"factions\", \"biome_greentide\"], \"about\": \"Wildsteam tree homes are cut and painted with a toxin\", \"question\": \"THE WILDSTEAM GREAT TREES. People live inside these trees. A room cut with a blade slowly closes again, but a room burnt in stays open because charred wood does not grow back. The forest clan's faith says cutting a living tree is a sin. Does the clan burn its homes in and never cut?\", \"options\": [[\"Yes, they burn and never cut (Recommended)\", \"Why: it gives the clan one clear law and a look of its own: round black rooms, against the square pale rooms of strangers. Your crew can earn the skill. Cost: a clan that reveres trees yet sets fire inside them may feel wrong to you. My pick because you can see the difference at a glance.\"], [\"No, they carve like anyone\", \"Why: gentler, with no fire inside a holy tree. Cost: their rooms look like anybody's, their sin gets an exception for themselves, and they need some hidden sealant to keep rooms open.\"]]}"
@@ -1728,9 +1761,9 @@
    }
   },
   {
-   "statement": "Twilight Sea is theirs: \"This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about.\" (2026-09-26) They do not sell light: \"The Compact does NOT sell light\" (2026-09-27). [HISWORDS:1276]",
+   "statement": "Twilight Sea is theirs: \"This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about.\" (2026-09-26) They do not sell light: \"The Compact does NOT sell light\" (2026-09-27). [HISWORDS:1568]",
    "sources": {
-    "HISWORDS:1276": {
+    "HISWORDS:1568": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:239.1\", \"at\": \"2026-09-26T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about.\", \"subjects\": [\"biome_twilight_sea\", \"factions\", \"trade_fuel_and_water\"], \"about\": \"wealth lies in plants and animals; the Deepwater faction took the scavenge\", \"context\": \"He was speaking of the floor of the Twilight Sea.\"}"
@@ -1788,7 +1821,7 @@
    }
   },
   {
-   "statement": "They are formally allied with the Free Droid Enclaves, and trade with them. They do not trade with the clan at the start. Prisoners become labour. [FACTIONS:129-134]",
+   "statement": "They are formally allied with the Free Droid Enclaves, and trade with them. They do not trade with the clan at the start. Prisoners become labour. [FACTIONS:129-134] Only the hive can command a captured Geonosian worker: the worker carries out the hive's last order for a few days and then stops. The clan can ransom such a worker or give the worker back. No droid and no ship can be the hive's voice (his answer of 2026-12-29). [HISWORDS:4498]",
    "sources": {
     "FACTIONS:129-134": {
      "file": "old-designs:design/Jawa/reconciled_lore/04_factions.md",
@@ -1799,6 +1832,12 @@
       "the god the Hive has ever been allowed. No trade with the player at start;",
       "no ransom, no rescue; prisoners become labour. **The Alliance arc** [owner",
       "2026-09-04]: unsung and desperate, they will trade a powerful protected base"
+     ]
+    },
+    "HISWORDS:4498": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:254\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Only the hive\", \"question\": \"Who can command a captured Geonosian worker? Geonosian workers toil without rest while their hive's voice is near, and stand idle and weaken without it. Your clan will capture some.\", \"picked\": [[\"Only the hive\", \"you get a worker who carries out the hive's last order for a few days and then stops, and whom you can ransom or give back; you pay with losing the best builders on the planet. (my pick: the hive stays strange and whole)\"]], \"options\": [[\"Only the hive\", \"you get a worker who carries out the hive's last order for a few days and then stops, and whom you can ransom or give back; you pay with losing the best builders on the planet. (my pick: the hive stays strange and whole)\"], [\"A droid can be their voice\", \"you get a very Jawa answer and a use for a clever droid; you pay with tireless labour for any clan with one good droid.\"], [\"Your ship can be their queen\", \"you get a strange hive in the hold; you pay with a new role for the ship's mind that you have not given it.\"]], \"subjects\": [\"factions\"], \"about\": \"only the hive can command a captured Geonosian worker\"}"
      ]
     }
    }
@@ -1857,7 +1896,7 @@
    }
   },
   {
-   "statement": "Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192] The machines read them as no enemy. The Cathedral can take this from them if it chooses to show itself, and it can give the same to the clan's Jawas (2026-09-12). [HISWORDS:840]",
+   "statement": "Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192] The machines read them as no enemy. The Cathedral can take this from them if it chooses to show itself, and it can give the same to the clan's Jawas (2026-09-12). [HISWORDS:1104]",
    "sources": {
     "FWORDS:192": {
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
@@ -1865,7 +1904,7 @@
       "- 2026-09-12: \"But it also DID work... they can walk past the Mechanoids with impudence (or so it seems).\""
      ]
     },
-    "HISWORDS:840": {
+    "HISWORDS:1104": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:SpireAndWarLab/WORDS:25.1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The Helix use their pseudo-genetic makeup to appear as non-hostiles to the Mechanoids (but this can be overrided by the Cathedral if it chooses to reveal itself). The Cathedral can also grant this to the player jawas if it chooses.\", \"subjects\": [\"factions\", \"biome_rust_cathedral\", \"technology_and_arms\"], \"about\": \"the Helix pass as non-hostile to Mechanoids unless the Cathedral overrides it\"}"
@@ -1905,21 +1944,21 @@
    }
   },
   {
-   "statement": "They are on the Forge, \"studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players\" (2026-12-26). Inside they race the crew to the war mind of the Spire (his word was \"the military mind\"), because they want the key of the War Lab too; if the mind gives it to them, they carry it to their camp on the Forge, and the crew must rob or fight them for it (his cards of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4041] [HISWORDS:4045] [HISWORDS:4061]",
+   "statement": "They are on the Forge, \"studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players\" (2026-12-26). Inside they race the crew to the war mind of the Spire (his word was \"the military mind\"), because they want the key of the War Lab too; if the mind gives it to them, they carry it to their camp on the Forge, and the crew must rob or fight them for it (his cards of 2026-12-27). Their Ashfall Research Base is outside the tower. [HISWORDS:4402] [HISWORDS:4406] [HISWORDS:4422]",
    "sources": {
-    "HISWORDS:4041": {
+    "HISWORDS:4402": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01EFJxgnbRNB8CPu3FLyCnJ1#1\", \"at\": \"2026-12-27T07:56:18Z\", \"kind\": \"card\", \"words\": \"I was in error. The Helix is not already in the Spire. They are already on the Forge studying the machines and  trying to enter the Spire. They are not already in the Spire, but they do come in after the players.\", \"question\": \"INSIDE THE SPIRE. Fire, gas and boiling rain climb the tower floor by floor, by a great clock, while the old military mind judges the crew. You picked \\\"No guards, the clock is the danger\\\". You also placed the Helix there, studying the red slime of the ancient enemy.  What else in the tower is dangerous?\", \"options\": [[\"The clock, and the Helix (Recommended)\", \"Why: it is what you have said twice. The Helix live in the dark upper floors, shut out the light behind the crew, and carry off whoever falls. No machine shoots. Costs: less gunfire than players expect of a tower. Recommended because it keeps both of your statements.\"], [\"Old guard machines as well\", \"Why: the machines shoot whatever the light shows as unclean, so a crew can aim the light and unmask a disguised Helix. Gives: the best trick of the older design. Costs: your \\\"no guards\\\", and it feels more like other dungeons.\"], [\"Only the clock\", \"Why: silence can be worse than enemies. Only the empty rooms and notes of the Helix remain. Gives: the purest dread, and the least to build. Costs: nobody to fight, rob or save.\"]], \"subjects\": [\"the_story\", \"biome_the_forge\", \"factions\", \"the_road_to_the_war_lab\"], \"about\": \"the Helix are on the Forge, not yet in the Spire, and enter it after the players\"}"
      ]
     },
-    "HISWORDS:4045": {
+    "HISWORDS:4406": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01HUto8YBuHeddcs46TY1f5n#1\", \"at\": \"2026-12-27T08:08:40Z\", \"kind\": \"card\", \"words\": \"They race for the military mind\", \"question\": \"THE HELIX FOLLOW YOU IN. [revision: your answer of Dec 26, 11:56 PM is new, and it opens this one] The Helix now wait outside on the burning mountain and come into the Spire after the players. The crew is already climbing against the fire and must win the War Lab's key from the old military mind.  What do the Helix do once they are inside?\", \"picked\": [[\"They race for the military mind\", \"Why: they want the same key. If they reach the mind first, it judges them too. Gives: a contest of words with a rival in the room. Costs: the hardest scene to build and to make clear.\"]], \"options\": [[\"They close the way out (Recommended)\", \"Why: the crew opened the door for them, and now has them at its back. They follow floor by floor, seize whoever falls, and hold the exit. Gives: fire below, thieves behind. Costs: a real fight on the way out, on top of the clock. Recommended because it makes your new order of events matter.\"], [\"They race for the military mind\", \"Why: they want the same key. If they reach the mind first, it judges them too. Gives: a contest of words with a rival in the room. Costs: the hardest scene to build and to make clear.\"], [\"They offer a bargain\", \"Why: they are clever before they are cruel. Share what you find, and they help you through the fire. Gives: a choice, and a betrayal later. Costs: less danger in the moment.\"], [\"The tower kills most of them\", \"Why: they do not understand the clock. The crew sees what the fire does, and may save the last ones or leave them. Gives: horror, and a chance for mercy. Costs: the Helix look like fools.\"]], \"subjects\": [\"the_story\", \"the_road_to_the_war_lab\", \"factions\", \"biome_the_forge\"], \"about\": \"inside the Spire the Helix race the crew to the military mind\"}"
      ]
     },
-    "HISWORDS:4061": {
+    "HISWORDS:4422": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01NeBYjSc29evPdtXzUfTAQ4#1\", \"at\": \"2026-12-27T09:21:18Z\", \"kind\": \"card\", \"words\": \"They carry it to their camp (Recommended)\", \"question\": \"THE HELIX WIN THE RACE. [revision: your answer of Dec 27, 12:08 AM opens this one] You ruled that the Helix race the crew to the military mind in the Spire, and that it judges them too. Its key opens the War Lab, where the ancient enemy lies frozen.  What happens if it gives the key to the Helix?\", \"picked\": [[\"They carry it to their camp (Recommended)\", \"Why: losing the race should hurt and not end the road. The camp stands on the same burning mountain, and the crew must rob or fight them for the key. Gives: a heist after a defeat. Costs: a camp to build that some players never raid. Recommended because no crew gets stuck.\"]], \"options\": [[\"They carry it to their camp (Recommended)\", \"Why: losing the race should hurt and not end the road. The camp stands on the same burning mountain, and the crew must rob or fight them for the key. Gives: a heist after a defeat. Costs: a camp to build that some players never raid. Recommended because no crew gets stuck.\"], [\"They go straight to the War Lab\", \"Why: they want the enemy's flesh. A clock starts: stop them, bomb the lab, or watch them open it. Gives: great pressure. Costs: a slow crew can lose the world through one lost argument.\"], [\"You can take it from them at once\", \"Why: both are still in the burning tower. The key changes hands by force on the way out. Gives: a wild chase through the fire. Costs: talking matters less if shooting settles it.\"], [\"The mind never picks them\", \"Why: it sees the stolen blood. They can delay the crew, but only the crew can win. Gives: no way to lose the key. Costs: the race is then only for show.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"biome_the_forge\", \"factions\"], \"about\": \"the Helix who win the key carry it to their camp on the Forge\"}"
@@ -1944,7 +1983,7 @@
    }
   },
   {
-   "statement": "If the clan protected them in the battle for the ship, they leave it with living war children, for their experiments (his card of 2026-12-26). [RECL:37] [HISWORDS:4033]",
+   "statement": "If the clan protected them in the battle for the ship, they leave it with living war children, for their experiments (his card of 2026-12-26). [RECL:37] [HISWORDS:4394]",
    "sources": {
     "RECL:37": {
      "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
@@ -1952,10 +1991,27 @@
       "- **May the retreating Helix take living war children with them?** Picked: \"Yes, if the clan protected them\". The card said: only when the clan shot at the war children alone, and so covered the Helix as they went. The prisoners are for their experiments and for a later Helix story."
      ]
     },
-    "HISWORDS:4033": {
+    "HISWORDS:4394": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#1\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"Yes, if the clan protected them (Recommended)\", \"question\": \"LIVING PRISONERS. In the great battle, two armies come for your ship: the war children (the frozen soldiers of the ancient Rakata) and the Helix (the people who inject themselves with ancient blood). They turn on each other. Suppose the clan shoots only at the war children, so the Helix can retreat safely. You ruled that the ancients stay neutral for good after the battle.  May the retreating Helix drag living war children away as captives?\", \"picked\": [[\"Yes, if the clan protected them (Recommended)\", \"Why: helping the Helix gets a dark price that the player caused. Gives: prisoners for their experiments, which a later Helix story can use. Costs: a few ancients end as captives, which bends your ruling a little. Recommended because the player's own shots decide it.\"]], \"options\": [[\"Yes, if the clan protected them (Recommended)\", \"Why: helping the Helix gets a dark price that the player caused. Gives: prisoners for their experiments, which a later Helix story can use. Costs: a few ancients end as captives, which bends your ruling a little. Recommended because the player's own shots decide it.\"], [\"No, only the dead\", \"Why: your ruling stays whole. The Helix carry off bodies, and every living war child walks away free. Gives: a clean end to the battle. Costs: siding with the Helix has no ugly result to see.\"], [\"Yes, in every battle\", \"Why: the Helix are thieves of blood whatever the clan does. Gives: the same later story for every player. Costs: the player's choice changes nothing here.\"], [\"Yes, and the clan can free them\", \"Why: the dark price becomes a new job. The clan can stop the carriers at the map edge, or raid the Helix later. Gives: a way to earn the ancients' thanks. Costs: the most work, one extra quest.\"]], \"subjects\": [\"deep_history\", \"factions\", \"the_story\"], \"about\": \"the retreating Helix take living war children as captives, if the clan protected the Helix\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crew can capture a downed Helix who followed it into the Spire, and \"ransom him for some Helix tech prints\" (2026-12-29; `the_story.md`, \"The tower\"). If the Helix help at the War Lab, they carry a living sample out their own way, and the ship turns against them (`the_road_to_the_war_lab.md`). [HISWORDS:4486] [HISWORDS:4487]",
+   "sources": {
+    "HISWORDS:4486": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:112\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"A Helix who climbs in after you\\nI only answered this question because you asked me, it was your idea. Yes they can capture a downed Helix, of course they can. So what I answered was \\\"what can they do with this individual.\\\" I think a cool option might also be to ransom him for some Helix tech prints.\", \"question\": \"Who is the first Helix that you can rescue from the tower? The Helix are a medical sect that claims the blood of the ancient builders. You allowed a crew to rescue one of the first Helix from the tower, a living person who proves that claim is forged. Later you ruled that the Helix do not live in the tower and only follow you in.\", \"picked\": [[\"A Helix who climbs in after you\", \"you get someone hurt and left behind to carry out; you pay with a \\\"first Helix\\\" who is nothing of the kind.\"]], \"options\": [[\"A sleeper frozen in the tower\", \"you get the rescue and all its endings, such as selling the person or hiding them; you pay with a new person and a room to design. (my pick: it keeps both of your rulings true)\"], [\"A Helix who climbs in after you\", \"you get someone hurt and left behind to carry out; you pay with a \\\"first Helix\\\" who is nothing of the kind.\"], [\"No rescue\", \"you get nothing to build; you pay with losing the proof that the sect's claim is forged.\"]], \"subjects\": [\"the_story\", \"the_road_to_the_war_lab\", \"factions\"], \"about\": \"the Helix to rescue is one who climbs in after the crew; he can be captured, or ransomed for tech prints\"}"
+     ]
+    },
+    "HISWORDS:4487": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:124\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"They carry it out their own way\", \"question\": \"May the Helix still take a living sample home from the lab? If the Helix help you at the war lab, their share was to include a living sample of the frozen experiments there. Later you said that your ship refuses such a sample and turns against whoever helps it escape.\", \"picked\": [[\"They carry it out their own way\", \"you get both of your rulings, because your ship turns against the Helix and not against you, as long as you do not help them; you pay with a horror loose in the hands of a friend. (my pick: it keeps both true and leaves trouble for later)\"]], \"options\": [[\"They carry it out their own way\", \"you get both of your rulings, because your ship turns against the Helix and not against you, as long as you do not help them; you pay with a horror loose in the hands of a friend. (my pick: it keeps both true and leaves trouble for later)\"], [\"Nobody gets a sample out\", \"you get a clean, safe lab; you pay with Helix who feel cheated.\"], [\"They think they have one, but it is dead\", \"you get no danger loose and a secret to find out; you pay with a trick that some players never learn.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"factions\"], \"about\": \"the Helix carry the living sample out their own way, and the ship turns against them and not against the clan\"}"
      ]
     }
    }
@@ -1980,9 +2036,9 @@
    }
   },
   {
-   "statement": "Their head is the Director, an Arkanian in every game: \"white-eyed and proud, known in the stories for improving other peoples by force\". Few players know this species, so the texts must introduce it. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4049]",
+   "statement": "Their head is the Director, an Arkanian in every game: \"white-eyed and proud, known in the stories for improving other peoples by force\". Few players know this species, so the texts must introduce it. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4410]",
    "sources": {
-    "HISWORDS:4049": {
+    "HISWORDS:4410": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#1\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"An Arkanian (Recommended)\", \"question\": \"WHO LEADS THE HELIX. The Helix are clone-makers who injected themselves with ancient blood and claim it as their own. Two design pages disagree about what species their leader, the Director, belongs to, so the game now draws lots.  Who is the Director?\", \"picked\": [[\"An Arkanian (Recommended)\", \"Why: white-eyed and proud, known in the stories for improving other peoples by force. That fits a leader who wears stolen blood as a crown. Costs: few players know this species, so the texts must introduce it. Recommended because pride in blood is what the Helix are about.\"]], \"options\": [[\"An Arkanian (Recommended)\", \"Why: white-eyed and proud, known in the stories for improving other peoples by force. That fits a leader who wears stolen blood as a crown. Costs: few players know this species, so the texts must introduce it. Recommended because pride in blood is what the Helix are about.\"], [\"A Kaminoan\", \"Why: tall, pale and soft-spoken, the cloners of the films. Everybody understands at once. Costs: it is the choice everyone expects, and Kaminoans are calm rather than proud.\"], [\"A different one each game\", \"Why: each story gets its own villain. Gives: surprise when you play again. Costs: the texts can say little about the Director's past or face.\"], [\"Nobody can tell any more\", \"Why: the injections have changed the Director too far. It calls itself Rakatan, and is nothing. Gives: a horror that fits the theft of blood. Costs: a new face to draw, and no known species for fans.\"]], \"subjects\": [\"factions\"], \"about\": \"the Director of the Helix is an Arkanian\"}"
@@ -2053,6 +2109,56 @@
       "the Code: a broken contract is the only true death. No money ransom — honored",
       "prisoner EXCHANGES; freeing a Named Hunter is the only lever on a permanent",
       "enemy. Hostile when someone paid them; never otherwise."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They have no quarrel with the clan until somebody hires them, and every attack of theirs has a buyer (his answer of 2026-12-29). [HISWORDS:4494]",
+   "sources": {
+    "HISWORDS:4494": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:203\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"No quarrel with you until somebody hires them\\nHowever, the Empire will very rapidly hire them once the first few imperial raids fail and the ship keeps fleeing. This should be announced over the radio to the Jawa's, as a transmission from their kin warning them. Even still, it's not \\\"the whole faction\\\" out to get them (enemies), but rather authorization for small raids to go at them seeking to kidnap members or take control of the ship.\", \"question\": \"Can your clan ever win the respect of the bounty hunters? The Blackstar Company are bounty hunters. You ruled that they are hostile only when somebody paid them, and that freeing a captured Mandalorian wins their regard. Today the game makes them everyone's enemy forever, so your rule does nothing.\", \"picked\": [[\"No quarrel with you until somebody hires them\", \"you get your rule in full; you pay with more to build, because every attack of theirs needs a buyer behind it.\"]], \"options\": [[\"Your enemy at first, until you win their respect\", \"you get hunters who attack only when somebody has paid them, and a freed Mandalorian wins their regard for good; you lose their ordinary random raids, and it needs a test in the game. (my pick: then your rule works)\"], [\"Everyone's enemy forever, as now\", \"you get nothing to build; you pay with a freed Mandalorian meaning nothing.\"], [\"No quarrel with you until somebody hires them\", \"you get your rule in full; you pay with more to build, because every attack of theirs needs a buyer behind it.\"]], \"subjects\": [\"factions\"], \"about\": \"the Blackstar have no quarrel with the clan until somebody hires them, and the Empire does so soon\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Empire hires them soon: \"the Empire will very rapidly hire them once the first few imperial raids fail and the ship keeps fleeing. This should be announced over the radio to the Jawa's, as a transmission from their kin warning them.\" (2026-12-29) [HISWORDS:4494]",
+   "sources": {
+    "HISWORDS:4494": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:203\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"No quarrel with you until somebody hires them\\nHowever, the Empire will very rapidly hire them once the first few imperial raids fail and the ship keeps fleeing. This should be announced over the radio to the Jawa's, as a transmission from their kin warning them. Even still, it's not \\\"the whole faction\\\" out to get them (enemies), but rather authorization for small raids to go at them seeking to kidnap members or take control of the ship.\", \"question\": \"Can your clan ever win the respect of the bounty hunters? The Blackstar Company are bounty hunters. You ruled that they are hostile only when somebody paid them, and that freeing a captured Mandalorian wins their regard. Today the game makes them everyone's enemy forever, so your rule does nothing.\", \"picked\": [[\"No quarrel with you until somebody hires them\", \"you get your rule in full; you pay with more to build, because every attack of theirs needs a buyer behind it.\"]], \"options\": [[\"Your enemy at first, until you win their respect\", \"you get hunters who attack only when somebody has paid them, and a freed Mandalorian wins their regard for good; you lose their ordinary random raids, and it needs a test in the game. (my pick: then your rule works)\"], [\"Everyone's enemy forever, as now\", \"you get nothing to build; you pay with a freed Mandalorian meaning nothing.\"], [\"No quarrel with you until somebody hires them\", \"you get your rule in full; you pay with more to build, because every attack of theirs needs a buyer behind it.\"]], \"subjects\": [\"factions\"], \"about\": \"the Blackstar have no quarrel with the clan until somebody hires them, and the Empire does so soon\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Hired, they are still no enemy as a whole: \"it's not \"the whole faction\" out to get them (enemies), but rather authorization for small raids to go at them seeking to kidnap members or take control of the ship.\" (2026-12-29) Only an attack on their settlement makes them an enemy. [HISWORDS:4494] [HISWORDS:4495]",
+   "sources": {
+    "HISWORDS:4494": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:203\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"No quarrel with you until somebody hires them\\nHowever, the Empire will very rapidly hire them once the first few imperial raids fail and the ship keeps fleeing. This should be announced over the radio to the Jawa's, as a transmission from their kin warning them. Even still, it's not \\\"the whole faction\\\" out to get them (enemies), but rather authorization for small raids to go at them seeking to kidnap members or take control of the ship.\", \"question\": \"Can your clan ever win the respect of the bounty hunters? The Blackstar Company are bounty hunters. You ruled that they are hostile only when somebody paid them, and that freeing a captured Mandalorian wins their regard. Today the game makes them everyone's enemy forever, so your rule does nothing.\", \"picked\": [[\"No quarrel with you until somebody hires them\", \"you get your rule in full; you pay with more to build, because every attack of theirs needs a buyer behind it.\"]], \"options\": [[\"Your enemy at first, until you win their respect\", \"you get hunters who attack only when somebody has paid them, and a freed Mandalorian wins their regard for good; you lose their ordinary random raids, and it needs a test in the game. (my pick: then your rule works)\"], [\"Everyone's enemy forever, as now\", \"you get nothing to build; you pay with a freed Mandalorian meaning nothing.\"], [\"No quarrel with you until somebody hires them\", \"you get your rule in full; you pay with more to build, because every attack of theirs needs a buyer behind it.\"]], \"subjects\": [\"factions\"], \"about\": \"the Blackstar have no quarrel with the clan until somebody hires them, and the Empire does so soon\"}"
+     ]
+    },
+    "HISWORDS:4495": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:215\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Beskar is simply a nearly indestructible material. Of course it can be looted from fallen Mandalorians, but it makes all of them come at you HARD to get it back. It's religious sacriledge for you to have it, so they don't stop coming. It should result in five raids of increasing challenge with more than one mandalorian coming at you. They offer you the chance to hand over the Beskar and call it even first, each time. Even this doesn't make the Blackstar your enemy. Only attacking their settlement does.\", \"question\": \"Can you get beskar armour by recruiting a captured Mandalorian? Beskar is the best armour metal, and you ruled that it comes only from quests. It cannot be stripped from the dead, but the game lets a recruit or a slave take their armour off, so a captured Mandalorian becomes a free suit.\", \"options\": [[\"Yes, and the capture is the quest\", \"you get a rare, hard prize for taking one alive; you pay with a bend in \\\"only from quests\\\". (my pick: taking one alive is a quest of its own)\"], [\"No, the armour stays locked on\", \"you get beskar that stays rare and proud; you pay with new code to lock it.\"], [\"You may, but you lose the respect of the Blackstar bounty hunters\", \"you get beskar at a price; you pay with one more rule the game must tell you about.\"]], \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"beskar can be looted from fallen Mandalorians, and five raids come to take it back\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Beskar can be looted from fallen Mandalorians, \"but it makes all of them come at you HARD to get it back. It's religious sacriledge for you to have it, so they don't stop coming.\" Five raids of rising challenge come, each with more than one Mandalorian. Before each raid \"They offer you the chance to hand over the Beskar and call it even first\". \"Even this doesn't make the Blackstar your enemy.\" (2026-12-29) [HISWORDS:4495]",
+   "sources": {
+    "HISWORDS:4495": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:215\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Beskar is simply a nearly indestructible material. Of course it can be looted from fallen Mandalorians, but it makes all of them come at you HARD to get it back. It's religious sacriledge for you to have it, so they don't stop coming. It should result in five raids of increasing challenge with more than one mandalorian coming at you. They offer you the chance to hand over the Beskar and call it even first, each time. Even this doesn't make the Blackstar your enemy. Only attacking their settlement does.\", \"question\": \"Can you get beskar armour by recruiting a captured Mandalorian? Beskar is the best armour metal, and you ruled that it comes only from quests. It cannot be stripped from the dead, but the game lets a recruit or a slave take their armour off, so a captured Mandalorian becomes a free suit.\", \"options\": [[\"Yes, and the capture is the quest\", \"you get a rare, hard prize for taking one alive; you pay with a bend in \\\"only from quests\\\". (my pick: taking one alive is a quest of its own)\"], [\"No, the armour stays locked on\", \"you get beskar that stays rare and proud; you pay with new code to lock it.\"], [\"You may, but you lose the respect of the Blackstar bounty hunters\", \"you get beskar at a price; you pay with one more rule the game must tell you about.\"]], \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"beskar can be looted from fallen Mandalorians, and five raids come to take it back\"}"
      ]
     }
    }
@@ -2219,9 +2325,9 @@
    }
   },
   {
-   "statement": "A trader of the Moot lives in the wall of the towns of nine peoples, behind a low door and a short crawl, in a nest. The townspeople know it and ignore it. The towns of the Tusken, the Empire and the Hive have none. (his card of 2026-12-24) [HISWORDS:3804]",
+   "statement": "A trader of the Moot lives in the wall of the towns of nine peoples, behind a low door and a short crawl, in a nest. The townspeople know it and ignore it. The towns of the Tusken, the Empire and the Hive have none. (his card of 2026-12-24) [HISWORDS:4160]",
    "sources": {
-    "HISWORDS:3804": {
+    "HISWORDS:4160": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01KYkb9JYBBZK4TjrJVbTRZx#3\", \"at\": \"2026-12-25T01:49:29Z\", \"kind\": \"card\", \"words\": \"Yes, in all nine peoples' towns (Recommended)\", \"subjects\": [\"factions\", \"jawa_clan\", \"trade_fuel_and_water\"], \"about\": \"a Jawa trader lives in the walls of all nine peoples' towns\", \"question\": \"The design proposes a 'trader's hole' in each town of nine peoples: a low door in the outer wall, a short crawl, and a nest where a trader of the Jawa Trade Moot (the Jawa nation) lives, known to the town and ignored by it. Tusken, Empire and Hive towns have none. Does a Jawa trader live in the walls of those towns?\", \"picked\": [[\"Yes, in all nine peoples' towns (Recommended)\", \"Why: your own people are quietly everywhere, and only a Jawa enters with ease. Buys a secret friend in most towns. Costs one more small place to build into each town, and every town becomes a little friendlier to the clan. Best because it makes being small pay off.\"]], \"options\": [[\"Yes, in all nine peoples' towns (Recommended)\", \"Why: your own people are quietly everywhere, and only a Jawa enters with ease. Buys a secret friend in most towns. Costs one more small place to build into each town, and every town becomes a little friendlier to the clan. Best because it makes being small pay off.\"], [\"No, only in Jawa places\", \"Why: towns stay foreign and the clan stays alone. Low doors stand only at the Moot's own places, its crawlers, and where small people or small droids live. Buys less building. Costs the discovery in each town.\"]]}"
@@ -2302,9 +2408,9 @@
    }
   },
   {
-   "statement": "He wants a bench at which a dead warcasket and a living person go in, and a new warcasket and a corpse come out (2026-08-12). [HISWORDS:304]",
+   "statement": "He wants a bench at which a dead warcasket and a living person go in, and a new warcasket and a corpse come out (2026-08-12). [HISWORDS:321]",
    "sources": {
-    "HISWORDS:304": {
+    "HISWORDS:321": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"typed:windows:1786510495416\", \"at\": \"2026-08-12T04:54:55Z\", \"kind\": \"typed\", \"words\": \"I don't think slugthrowers would work well against warcaskets. They aren't great against thick mass either, they're good for shields/plasma. Vibroblades are where it's at, and sheer massive damage from enormous creatures. Agreed that a Jawa could only wear a scavenged suit, and even then that's a hilarious image and too cool to say no to. Record all that. I would love salvage to be possible somehow, I don't even know if warcaskets support that. It may need to be a new \\\"recipe\\\" at a Jawa workstation to take a dead warcasket + live pawn and fuse them into a new warcasket + a corpse. That's ... deeply Jawa. Record all that.\", \"subjects\": [\"technology_and_arms\", \"jawa_clan\"], \"about\": \"what beats a warcasket, and Jawas fusing suit and wearer\"}"
@@ -2390,9 +2496,9 @@
    }
   },
   {
-   "statement": "The Junkers alone keep their loud warcasket guns. The other guns from outside Star Wars (charge rifles, laser guns, the giant minigun) go, and the peoples who carried them need new weapons (his card of 2026-12-27; `technology_and_arms.md`, \"Weapons\"). [HISWORDS:4055]",
+   "statement": "The Junkers alone keep their loud warcasket guns. The other guns from outside Star Wars (charge rifles, laser guns, the giant minigun) go, and the peoples who carried them need new weapons (his card of 2026-12-27; `technology_and_arms.md`, \"Weapons\"). [HISWORDS:4416]",
    "sources": {
-    "HISWORDS:4055": {
+    "HISWORDS:4416": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#3\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Only the Junkers' guns (Recommended)\", \"question\": \"GUNS FROM OUTSIDE STAR WARS. People of this world still carry guns of the base game and other mods: charge rifles that fire bursts of energy bullets, laser guns, a giant minigun. The Junkers, the scrap people who weld themselves into armor, have their own loud big guns. Which may stay?\", \"picked\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"]], \"options\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"], [\"All, with new names and looks\", \"Why: no weapon is lost, and each finds a people to belong to. Costs: a lot of new pictures, for guns you may not want.\"], [\"Some, as ancient relics\", \"Why: a strange gun can be a find from a ruin, never sold and never carried by a raider. Gives: odd treasure. Costs: relics of whom? They must fit your ancient builders.\"], [\"All, as they are\", \"Why: no work. Costs: the world looks less like Star Wars, and evening out the weapons gets harder.\"]], \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"of the guns from outside Star Wars only the Junkers' stay\"}"
@@ -2413,9 +2519,9 @@
    }
   },
   {
-   "statement": "Raiders who were paid leave under \"A truce you can break by order\": \"Your guns hold fire until you say so, and then every people hears that your word is worth nothing.\" (His card of 2026-12-27; the words are the card's.) Not in the game now: they count as enemies while they walk off. [HISWORDS:4052]",
+   "statement": "Raiders who were paid leave under \"A truce you can break by order\": \"Your guns hold fire until you say so, and then every people hears that your word is worth nothing.\" (His card of 2026-12-27; the words are the card's.) Not in the game now: they count as enemies while they walk off. [HISWORDS:4413]",
    "sources": {
-    "HISWORDS:4052": {
+    "HISWORDS:4413": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#4\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"A truce you can break by order (Recommended)\", \"question\": \"RAIDERS YOU PAID OFF. You can pay raiders to go away. As built they still count as enemies while they walk off, so your guns shoot them in the back. What should happen?\", \"picked\": [[\"A truce you can break by order (Recommended)\", \"Why: treachery should be a choice and never an accident. Your guns hold fire until you say so, and then every people hears that your word is worth nothing. Costs: one more button and rule to build. Recommended because cheating stays possible, at a price.\"]], \"options\": [[\"A truce you can break by order (Recommended)\", \"Why: treachery should be a choice and never an accident. Your guns hold fire until you say so, and then every people hears that your word is worth nothing. Costs: one more button and rule to build. Recommended because cheating stays possible, at a price.\"], [\"A full truce\", \"Why: a deal is a deal until they are off the map. Gives: the simplest safe rule. Costs: you cannot cheat them, and these are Jawa.\"], [\"No truce, as it is now\", \"Why: take your silver back with bullets. Gives: nothing to build. Costs: your guns may do it when you did not want it.\"]], \"subjects\": [\"factions\"], \"about\": \"raiders who were paid leave under a truce that the clan can break by order\"}"
@@ -2460,9 +2566,9 @@
    }
   },
   {
-   "statement": "Stolen goods that can be recognised, such as a named rifle or a known droid, sell only at the no-questions counter of the Hutts or to a smuggler. A sack of steel sells anywhere, and a good talker can pass a doubtful thing. (his card of 2026-12-23) [HISWORDS:3634]",
+   "statement": "Stolen goods that can be recognised, such as a named rifle or a known droid, sell only at the no-questions counter of the Hutts or to a smuggler. A sack of steel sells anywhere, and a good talker can pass a doubtful thing. (his card of 2026-12-23) [HISWORDS:3990]",
    "sources": {
-    "HISWORDS:3634": {
+    "HISWORDS:3990": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01FWZxd3GTofj7c1JrDPMmo3#3\", \"at\": \"2026-12-23T21:58:54Z\", \"kind\": \"card\", \"words\": \"Refuses it if recognised (Recommended)\", \"subjects\": [\"trade_fuel_and_water\", \"factions\"], \"about\": \"traders refuse recognised stolen goods; a sack of steel sells anywhere\", \"question\": \"THE BAZAAR. You picked a no-questions counter for the Hutt town: it takes stolen goods at a poor price. What does every other trader do when you offer something that is somebody's?\", \"picked\": [[\"Refuses it if recognised (Recommended)\", \"A named rifle or a known droid sells only at the no-questions counter or to a smuggler. A sack of steel sells anywhere. A good talker can pass a doubtful thing as clean. Cost: the best loot fills your hold until you reach the right buyer.\"]], \"options\": [[\"Refuses it if recognised (Recommended)\", \"A named rifle or a known droid sells only at the no-questions counter or to a smuggler. A sack of steel sells anywhere. A good talker can pass a doubtful thing as clean. Cost: the best loot fills your hold until you reach the right buyer.\"], [\"Buys, unless he is the owner's\", \"Any trader pays, a little less for a thing that is easy to recognise. A trader of the owner's people refuses it and tells at home. Cost: theft pays almost everywhere, and the no-questions counter is seldom needed.\"]]}"
@@ -2739,7 +2845,7 @@
    }
   },
   {
-   "statement": "The Hutts fence the technology of the others and may have black-market things of their own. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. The Tusken hold the better of two heat cloths, and no powered suit: \"Two cloth tiers: cheap heat wrap common, the Tusken wrap held and better. No powered suit — it breaks their sacrilege rule.\" The Wildsteam hold \"The wet-bulb kit — sealed suit, dry-air blower, boiler/steam-works, blower-door domes.\" (cards of 2026-09-26) [TECH:10-17] [HISWORDS:1246]",
+   "statement": "The Hutts fence the technology of the others and may have black-market things of their own. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. The Tusken hold the better of two heat cloths, and no powered suit: \"Two cloth tiers: cheap heat wrap common, the Tusken wrap held and better. No powered suit — it breaks their sacrilege rule.\" The Wildsteam hold \"The wet-bulb kit — sealed suit, dry-air blower, boiler/steam-works, blower-door domes.\" (cards of 2026-09-26) [TECH:10-17] [HISWORDS:1538]",
    "sources": {
     "TECH:10-17": {
      "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
@@ -2754,7 +2860,7 @@
       "> holds rebreathers. See what I'm doing? I'm looking through the 'local tech' and connecting them"
      ]
     },
-    "HISWORDS:1246": {
+    "HISWORDS:1538": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:HeatGear/WORDS:23.w1\", \"at\": \"2026-09-26T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Two cloth tiers: cheap heat wrap common, the Tusken wrap held and better. No powered suit — it breaks their sacrilege rule.\", \"subjects\": [\"technology_and_arms\", \"factions\", \"faces_hair_and_clothes\"], \"about\": \"two cloth tiers against heat, no powered suit for Tusken\", \"context\": \"His answer by card on heat gear, in the wording of the page.\"}"
@@ -2799,15 +2905,15 @@
    }
   },
   {
-   "statement": "The Free Droids crack hydrogen out of foul water: \"it works on disgusting water, so it's not the 'enemy of all.' They're not cracking THAT much water.\" Weapons that shut down machines (EMP) are common to all, \"because they WERE common\"; the Deepwater alone have the traps and the turrets of that kind. (2026-09-26) [HISWORDS:1239] [HISWORDS:1236] [TECHCARDS:403]",
+   "statement": "The Free Droids crack hydrogen out of foul water: \"it works on disgusting water, so it's not the 'enemy of all.' They're not cracking THAT much water.\" Weapons that shut down machines (EMP) are common to all, \"because they WERE common\"; the Deepwater alone have the traps and the turrets of that kind. (2026-09-26) [HISWORDS:1531] [HISWORDS:1528] [TECHCARDS:403]",
    "sources": {
-    "HISWORDS:1239": {
+    "HISWORDS:1531": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-26T17:08:02Z@78:ownerSaid\", \"at\": \"2026-09-26T17:08:02Z\", \"kind\": \"ledger\", \"words\": \"and it works on disgusting water, so it's not the \\\"enemy of all.\\\" They're not cracking THAT much water.\", \"subjects\": [\"trade_fuel_and_water\", \"technology_and_arms\"], \"about\": \"cracking water uses little and disgusting water, so nobody is offended\", \"context\": \"The ticket decides which faction holds which technology print.\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
      ]
     },
-    "HISWORDS:1236": {
+    "HISWORDS:1528": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-26T16:57:18Z@75:ownerSaid\", \"at\": \"2026-09-26T16:57:18Z\", \"kind\": \"ledger\", \"words\": \"We have to do (3) because they WERE common. The Empire certainly already has them too.\", \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"option three because they were common; the Empire has them too\", \"context\": \"The ticket decides which faction holds which technology print; the item is not named here.\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
@@ -2822,9 +2928,9 @@
    }
   },
   {
-   "statement": "The Trade Moot sells the Jawa techniques, the crawler still and the sand-proofing, to the clan: \"this IS how you treat kin if you're a Jawa\" (2026-09-26). [HISWORDS:1237] [TECHCARDS:406]",
+   "statement": "The Trade Moot sells the Jawa techniques, the crawler still and the sand-proofing, to the clan: \"this IS how you treat kin if you're a Jawa\" (2026-09-26). [HISWORDS:1529] [TECHCARDS:406]",
    "sources": {
-    "HISWORDS:1237": {
+    "HISWORDS:1529": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-26T17:07:59Z@76:ownerSaid\", \"at\": \"2026-09-26T17:07:59Z\", \"kind\": \"ledger\", \"words\": \"It's (2) because this IS how you treat kin if you're a Jawa\", \"subjects\": [\"jawa_clan\", \"technology_and_arms\"], \"about\": \"this is how a Jawa treats kin\", \"context\": \"The ticket decides which faction holds which technology print; the option itself is not recorded here.\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
@@ -2839,9 +2945,9 @@
    }
   },
   {
-   "statement": "Fire itself belongs to everyone: \"the deep tribes DO light fires in the Pyrelands still... they just don't do it with flamethrowers or industrial firebombs\". Only that industrial fire is the Junkers'. The pumping rig for tar is theirs too, but tar dug by hand is free to all. To cut a person out of a warcasket is common knowledge. (2026-09-26) [HISWORDS:1238] [TECHCARDS:407-410]",
+   "statement": "Fire itself belongs to everyone: \"the deep tribes DO light fires in the Pyrelands still... they just don't do it with flamethrowers or industrial firebombs\". Only that industrial fire is the Junkers'. The pumping rig for tar is theirs too, but tar dug by hand is free to all. To cut a person out of a warcasket is common knowledge. (2026-09-26) [HISWORDS:1530] [TECHCARDS:407-410]",
    "sources": {
-    "HISWORDS:1238": {
+    "HISWORDS:1530": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-26T17:08:00Z@77:ownerSaid\", \"at\": \"2026-09-26T17:08:00Z\", \"kind\": \"ledger\", \"words\": \"but the deep tribes DO light fires in the Pyrelands still... they just don't do it with flamethrowers or industrial firebombs\", \"subjects\": [\"biome_pyrelands\", \"factions\", \"fire_smoke_and_ash\"], \"about\": \"the Deep Tribes light Pyrelands fires, but without flamethrowers or firebombs\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
@@ -2877,7 +2983,7 @@
    }
   },
   {
-   "statement": "PROPOSED: an Imperial plan is a thing in a place, a data core or a safe, that is never sold and never dropped in a raid; a crew must go into a seat or the spaceport of the Empire and carry it out. To win clean water out of waste would be the Homestead's; he said only that it \"sounds more like something the Moisture Farmers would have\". [TECHCARDS:350-362] [HISWORDS:1240] [TECHCARDS:416-422]",
+   "statement": "PROPOSED: an Imperial plan is a thing in a place, a data core or a safe, that is never sold and never dropped in a raid; a crew must go into a seat or the spaceport of the Empire and carry it out. To win clean water out of waste would be the Homestead's; he said only that it \"sounds more like something the Moisture Farmers would have\". [TECHCARDS:350-362] [HISWORDS:1532] [TECHCARDS:416-422]",
    "sources": {
     "TECHCARDS:350-362": {
      "file": "old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md",
@@ -2897,7 +3003,7 @@
       ""
      ]
     },
-    "HISWORDS:1240": {
+    "HISWORDS:1532": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-26T17:08:03Z@79:ownerSaid\", \"at\": \"2026-09-26T17:08:03Z\", \"kind\": \"ledger\", \"words\": \"Not sure what this DOES exactly, but it sounds more like something the Moisture Farmers would have\", \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"one technology fits the Moisture Farmers\", \"context\": \"The ticket decides which faction holds which technology print; the technology is not named here.\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
@@ -2918,7 +3024,7 @@
    }
   },
   {
-   "statement": "The people of a place are persons and no crowd: \"I want ALL of the people documented deeply... it matters.\" \"But are there really little people in the world? Remember we're playing Jawa...\" Several hundred of them are written by hand. [HISWORDS:16-17] [HISWORDS:37]",
+   "statement": "The people of a place are persons and no crowd: \"I want ALL of the people documented deeply... it matters.\" \"But are there really little people in the world? Remember we're playing Jawa...\" Several hundred of them are written by hand. [HISWORDS:16-17] [HISWORDS:38]",
    "sources": {
     "HISWORDS:16-17": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -2927,7 +3033,7 @@
       "{\"id\": \"concept:Inhabited/WORDS:21.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"But are there really little people in the world? Remember we're playing Jawa...\", \"subjects\": [\"factions\", \"jawa_clan\"], \"about\": \"are there really little people, when we play Jawas\", \"context\": \"Said of the people of the towns.\"}"
      ]
     },
-    "HISWORDS:37": {
+    "HISWORDS:38": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/bridge/INHABITED_DESIGN.md:334.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"we should have a pool of several hundred hand-authored standouts. Why not? It's easy to do at design time. And given we know our racial factions very well, we can do a tremendous job.\", \"subjects\": [\"factions\"], \"about\": \"several hundred hand-written standout characters, not twenty or thirty\", \"context\": \"He was speaking of the named residents of the Inhabited mod.\"}"
@@ -2947,9 +3053,9 @@
    }
   },
   {
-   "statement": "Each person fits the people it lives among: the Hutt world is \"a pretty terrible, cutthroat place\"; the moisture farmers are \"libertarian and generally pretty decent\". [HISWORDS:370]",
+   "statement": "Each person fits the people it lives among: the Hutt world is \"a pretty terrible, cutthroat place\"; the moisture farmers are \"libertarian and generally pretty decent\". [HISWORDS:401]",
    "sources": {
-    "HISWORDS:370": {
+    "HISWORDS:401": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Factions/WORDS:15.w1\", \"at\": \"2026-08-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Do consider the different faction personalities. Folks in the Hutt org should make sense in a pretty terrible, cutthroat place. The moisture farmers are libertarian and generally pretty decent. Things like that.\", \"subjects\": [\"factions\", \"voice_of_the_texts\"], \"about\": \"each faction's people have its personality: cutthroat Hutts, decent farmers\"}"
@@ -2958,9 +3064,9 @@
    }
   },
   {
-   "statement": "\"those who die when you aren't watching are simply... forgotten.\" No page and no message counts them. [HISWORDS:371]",
+   "statement": "\"those who die when you aren't watching are simply... forgotten.\" No page and no message counts them. [HISWORDS:402]",
    "sources": {
-    "HISWORDS:371": {
+    "HISWORDS:402": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Inhabited/WORDS:24.0\", \"at\": \"2026-08-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"those who die when you aren't watching are simply... forgotten. Lost. Very Star Wars actually. They are 'eaten and forgotten.'\", \"subjects\": [\"factions\", \"the_story\"], \"about\": \"people who die while you are away are forgotten\", \"context\": \"Said of the dead among the people of the towns.\"}"
@@ -3081,9 +3187,9 @@
    }
   },
   {
-   "statement": "A person whom the clan sells to a place stays there and lives on there. [HISWORDS:372]",
+   "statement": "A person whom the clan sells to a place stays there and lives on there. [HISWORDS:403]",
    "sources": {
-    "HISWORDS:372": {
+    "HISWORDS:403": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Inhabited/WORDS:25.0\", \"at\": \"2026-08-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"if you sell them your pawn, your pawn stays there.\", \"subjects\": [\"factions\"], \"about\": \"a person you sell to a town stays there\", \"context\": \"Said of selling a person to a town.\"}"
@@ -3092,9 +3198,9 @@
    }
   },
   {
-   "statement": "The food stocks of a place stand open to view: \"Very realistic.\" [HISWORDS:373]",
+   "statement": "The food stocks of a place stand open to view: \"Very realistic.\" [HISWORDS:404]",
    "sources": {
-    "HISWORDS:373": {
+    "HISWORDS:404": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Inhabited/WORDS:26.0\", \"at\": \"2026-08-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I like that their food stocks are exposed. Very realistic.\", \"subjects\": [\"factions\", \"trade_fuel_and_water\"], \"about\": \"a town's food stocks stand exposed\", \"context\": \"Said of the stores of a town.\"}"
@@ -3103,9 +3209,9 @@
    }
   },
   {
-   "statement": "A person seldom changes from one faction to another, and always for a reason with a story: enslavement, escape from an owner, a lost battle. [HISWORDS:36]",
+   "statement": "A person seldom changes from one faction to another, and always for a reason with a story: enslavement, escape from an owner, a lost battle. [HISWORDS:37]",
    "sources": {
-    "HISWORDS:36": {
+    "HISWORDS:37": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/bridge/INHABITED_DESIGN.md:267.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Drift between factions should be possible but rare and have a story... a reason. Enslavement. Escape from their old owner. A lost battle.\", \"subjects\": [\"factions\"], \"about\": \"people change faction rarely, and always with a story\"}"

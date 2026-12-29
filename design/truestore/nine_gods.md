@@ -1,6 +1,6 @@
 # The nine gods and the Narrator
 
-What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The faith that worships the nine is in `jawa_clan.md`; the hull they live in is in `the_ship.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The faith that worships the nine is in `jawa_clan.md`; the hull they live in is in `the_ship.md`. Other pages: `INDEX.md`.
 
 ## What the nine are
 
@@ -74,7 +74,8 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. Asked again on 2026-12-26 he kept it open: "We will negotiate this with you later. There is much design work left on the shrine and gods." [VGODS:22-24] [SHRINE:22] [SHIPSTORYANSWERS:56]
 - A pleased god may give an odd gift that hurts, such as a heat wave from Sh'kaar: "Yes, odd gifts are the joke" (his pick on a card, 2026-12-26). [SHIPSTORYANSWERS:55]
 - There are no ghosts aboard: "No ghosts at all" (his pick on a card, 2026-12-26). Only the gods are more than human there. The gods' own holograms stay. [SHIPSTORYANSWERS:57]
-- A god's own words are one to three short sentences of blunt Jawa speech, with dropped articles, doubled words, passion. The model line is his own: "Old machine work again! Three owners before you. Story goes on. Right right thing." No line ever shows a god's name: "Unsigned always." [LINES:3-21]
+- A god's own words are one to three short sentences of blunt Jawa speech, with dropped articles, doubled words, passion. No line ever shows a god's name: "Unsigned always." [LINES:3-21]
+- The lines of the gods that exist were written by agents, not by him: "The gods words are currently agent-generated, not player generated. Please note the Jawa voice files we worked to create." Every line that breaks a rule is written again, with those voice files as the model (`/home/mandrake/hansolo/concepts/GameText/voices/`). He had blessed the first set on 2026-09-11, and that keeps no line (2026-12-29). [HISWORDS:4491] [LINES:1-5]
 - When a god speaks for himself he says "I" and "You": "the Gods still speak as I and You. They are a very different set of intelligences." Only the Narrator never does. (2026-12-23) [HISWORDS:3984]
 - All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]
 - Two kinds of rite of the base game do not belong: "Throne speech certainly does not belong. Nor do anima tree rituals." (2026-09-03) [HISWORDS:794]

@@ -62,9 +62,9 @@
    }
   },
   {
-   "statement": "No blaster uses ammunition: \"We have not developed ammunition for blasters in this game\", and he is \"not excited about making players run out of cartridges for their blasters\" (2026-12-28). [HISWORDS:4093]",
+   "statement": "No blaster uses ammunition: \"We have not developed ammunition for blasters in this game\", and he is \"not excited about making players run out of cartridges for their blasters\" (2026-12-28). [HISWORDS:4470]",
    "sources": {
-    "HISWORDS:4093": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -73,9 +73,9 @@
    }
   },
   {
-   "statement": "Tibanna, the gas of the blasters in Star Wars, is \"mostly a world oddity\" here. The works of the Forge make it into tanks, it leaks to the surface in a few places, and some of the floaters need it for their life cycle. It is never ammunition and never a fuel; a crew can suck it aboard into tanks and sell it \"for certain... profit!\" (2026-12-28). [HISWORDS:4093]",
+   "statement": "Tibanna, the gas of the blasters in Star Wars, is \"mostly a world oddity\" here. The works of the Forge make it into tanks, it leaks to the surface in a few places, and some of the floaters need it for their life cycle. It is never ammunition and never a fuel; a crew can suck it aboard into tanks and sell it \"for certain... profit!\" (2026-12-28). [HISWORDS:4470]",
    "sources": {
-    "HISWORDS:4093": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
@@ -255,13 +255,19 @@
    }
   },
   {
-   "statement": "Armour is three unrelated technologies. Armour of the beskar class is gained only through quests. [ARMS:20-21]",
+   "statement": "Armour is three unrelated technologies. Armour of the beskar class comes from quests, and \"it can be looted from fallen Mandalorians\", which brings five raids to get it back (2026-12-29; `factions.md`, \"The Blackstar Company\"). [ARMS:20-21] [HISWORDS:4495]",
    "sources": {
     "ARMS:20-21": {
      "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "barely exist (L6/L13); armour is three unrelated technologies and beskar-class",
       "cheats stay quest-gated (L7/L8); ship weapons are a different category of"
+     ]
+    },
+    "HISWORDS:4495": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:215\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Beskar is simply a nearly indestructible material. Of course it can be looted from fallen Mandalorians, but it makes all of them come at you HARD to get it back. It's religious sacriledge for you to have it, so they don't stop coming. It should result in five raids of increasing challenge with more than one mandalorian coming at you. They offer you the chance to hand over the Beskar and call it even first, each time. Even this doesn't make the Blackstar your enemy. Only attacking their settlement does.\", \"question\": \"Can you get beskar armour by recruiting a captured Mandalorian? Beskar is the best armour metal, and you ruled that it comes only from quests. It cannot be stripped from the dead, but the game lets a recruit or a slave take their armour off, so a captured Mandalorian becomes a free suit.\", \"options\": [[\"Yes, and the capture is the quest\", \"you get a rare, hard prize for taking one alive; you pay with a bend in \\\"only from quests\\\". (my pick: taking one alive is a quest of its own)\"], [\"No, the armour stays locked on\", \"you get beskar that stays rare and proud; you pay with new code to lock it.\"], [\"You may, but you lose the respect of the Blackstar bounty hunters\", \"you get beskar at a price; you pay with one more rule the game must tell you about.\"]], \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"beskar can be looted from fallen Mandalorians, and five raids come to take it back\"}"
      ]
     }
    }
@@ -317,9 +323,9 @@
    }
   },
   {
-   "statement": "One rare armour metal (his words do not name it; a later ticket speaks of a beskar armorer) can be reforged only by a rare person, whom a quest with Blackstar opens. The clan uses the pieces it finds: \"Never can reforge yourself, smelting destroys it (converts into other lesser ores)\". (2026-10-09) [HISWORDS:1587]",
+   "statement": "One rare armour metal (his words do not name it; a later ticket speaks of a beskar armorer) can be reforged only by a rare person, whom a quest with Blackstar opens. The clan uses the pieces it finds: \"Never can reforge yourself, smelting destroys it (converts into other lesser ores)\". (2026-10-09) [HISWORDS:1902]",
    "sources": {
-    "HISWORDS:1587": {
+    "HISWORDS:1902": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791563990622009787:ownerSaid\", \"at\": \"2026-10-09T16:39:50Z\", \"kind\": \"ledger\", \"words\": \"(1) and a quest with Blackstar allows you to access that rare individual, otherwise you just use the pieces you find. Never can reforge yourself, smelting destroys it (converts into other lesser ores), only the rare location can properly reforge.\", \"subjects\": [\"technology_and_arms\", \"factions\", \"the_story\"], \"about\": \"only a rare person can reforge it, reached through Blackstar\", \"context\": \"Said of one of the Star Wars materials; its name is not given in his words, a later ticket speaks of a beskar armorer.\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
@@ -393,7 +399,7 @@
    }
   },
   {
-   "statement": "The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. The Rakata carry no more than a hint of the Force, in a line of text (`deep_history.md`). [ARMS:25] [ARMS:84-86] [HISWORDS:4050]",
+   "statement": "The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. The Rakata carry no more than a hint of the Force, in a line of text (`deep_history.md`). [ARMS:25] [ARMS:84-86] [HISWORDS:4411]",
    "sources": {
     "ARMS:25": {
      "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
@@ -409,7 +415,7 @@
       "drop it. Force users are problem-changers, not artillery."
      ]
     },
-    "HISWORDS:4050": {
+    "HISWORDS:4411": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#2\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yours, with a hint of the Force\", \"question\": \"YOUR STORY OR THE STAR WARS SOURCES. The Rakata, the ancient builders, are in Star Wars books and games. There, their ruins mend themselves, their machines run on the Force, archives explain everything, and their cruelty is known from the start. In your story metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were. Which wins?\", \"picked\": [[\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"]], \"options\": [[\"Your story, in all four (Recommended)\", \"Why: one clear world, and the slow discovery stays the heart of the campaign. Costs: some fans will notice the differences. Recommended because everything built so far rests on it.\"], [\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"], [\"Yours, with one small archive\", \"Why: some players want to read. One broken record gives a few true lines about the builders. Costs: it tells part of what the clan should find out alone, and you must approve each line.\"]], \"subjects\": [\"deep_history\", \"technology_and_arms\"], \"about\": \"his story of the Rakata wins over the Star Wars sources, with a hint of the Force\"}"
@@ -471,9 +477,9 @@
    }
   },
   {
-   "statement": "What decides a fight with a great beast: he typed \"1+3\" and joined two options. \"The hide decides\": \"with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs.\" And \"Bigger means far tougher\": \"Twice the size is about three times the fight, with any weapon.\" He passed over \"Only its health counts\" and \"Soft spots decide\". (Card of 2026-12-27; the words are the card's.) [HISWORDS:4057]",
+   "statement": "What decides a fight with a great beast: he typed \"1+3\" and joined two options. \"The hide decides\": \"with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs.\" And \"Bigger means far tougher\": \"Twice the size is about three times the fight, with any weapon.\" He passed over \"Only its health counts\" and \"Soft spots decide\". (Card of 2026-12-27; the words are the card's.) [HISWORDS:4418]",
    "sources": {
-    "HISWORDS:4057": {
+    "HISWORDS:4418": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#1\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"1+3\", \"question\": \"FIGHTING A HUGE BEAST. You wrote: \\\"A whale sincerely never notices a human with a dagger. Never.\\\" Three sets of rules were worked out for the great beasts, such as the krayt dragon.  What decides such a fight?\", \"options\": [[\"The hide decides (Recommended)\", \"Why: with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs. Costs: a new player can waste a whole fight before learning this. Recommended because only here is the dagger never noticed.\"], [\"Only its health counts\", \"Why: any weapon kills anything in the end. Gives: easy to understand, and six colonists with rifles can win. Costs: great beasts become long, dull targets, and it goes against your words.\"], [\"Bigger means far tougher\", \"Why: every giant is an event. Twice the size is about three times the fight, with any weapon. Costs: it sets aside your ruling that health follows weight, and the right weapon hardly matters.\"], [\"Soft spots decide\", \"Why: skill beats firepower. The hide stops nearly everything, but the eyes, the mouth or the belly can be hit up close. Gives: brave, foolish Jawa. Costs: the most work, and hard to show clearly in this game.\"]], \"subjects\": [\"creatures\", \"technology_and_arms\"], \"about\": \"great beasts: the hide decides, and bigger means far tougher\"}"
@@ -543,9 +549,9 @@
    }
   },
   {
-   "statement": "\"advanced materials and armors should take around five shots to kill someone\", and leather is \"mostly for melee effectiveness but not blasters\". (His words of 2026-08-11.) [HISWORDS:242]",
+   "statement": "\"advanced materials and armors should take around five shots to kill someone\", and leather is \"mostly for melee effectiveness but not blasters\". (His words of 2026-08-11.) [HISWORDS:258]",
    "sources": {
-    "HISWORDS:242": {
+    "HISWORDS:258": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"typed:windows:1786418331162\", \"at\": \"2026-08-11T03:18:51Z\", \"kind\": \"typed\", \"words\": \"So go ahead and start evaluating them for normalization and adjustment. We are entering a design time together now, to identify/brainstorm the many reasons we might tweak these values and the decisions we might make. Some concepts: For weapons, anything that requires a special tech or has a new effect should be significantly, noticably more powerful than the weapons beneath it. Blasters should feel POWERFUL and DANGEROUS, not requiring shot after shot to succeed. Animals on the other hand should scale strongly with their body size. Those bigger than people should be significantly stronger, hit harder, and take many shots of even dangerous weapons. Ship weaponry should be a whole different caliber (order of magnitude more powerful). Armor however is also powerful: leather should be mostly for melee effectiveness but not blasters, while advanced materials and armors should take around five shots to kill someone. Taking all of that into consideration, now expand the justifications and reasons to alter any particular element of the game. Right now we're making the paradigm to use in our decisions. Here are some more. Every tile should have >1 really terrifying creatures lurking around due to size or ability or pack behavior. Thus, we need some really stand-out animals in each of those places. Animals found in one biome should only be found in very similar others (uniqueness and difference is important). Every tile should have some representative very small, innocuous creatures that hopefully have some unusual traits too or speed. When selecting, we should value Star-Wars-like alien behavior or appearance. Largeness should not be rare, it should be common. So shound tinyness. We should think about the possibility that each animal has some unique consumable it can either make or produces upon death. Droids should be physically delicate unless armored for battle and tend to be slow. They are weak at hand to hand but better at armed melee. All of this, take it in, and come up with great, cinematic, story-enriching reasons to make all lists have broad differences, uniqueness enhancement, and a genuine reason and interest for every item if possible.\", \"subjects\": [\"technology_and_arms\", \"creatures\", \"biomes_overview\", \"droids\"], \"about\": \"weapons feel dangerous, beasts scale with size, droids are delicate\", \"passages\": {\"technology_and_arms\": [\"For weapons, anything that requires a special tech or has a new effect should be significantly, noticably more powerful than the weapons beneath it. Blasters should feel POWERFUL and DANGEROUS, not requiring shot after shot to succeed.\", \"Ship weaponry should be a whole different caliber (order of magnitude more powerful). Armor however is also powerful: leather should be mostly for melee effectiveness but not blasters, while advanced materials and armors should take around five shots to kill someone.\"], \"creatures\": [\"Animals on the other hand should scale strongly with their body size. Those bigger than people should be significantly stronger, hit harder, and take many shots of even dangerous weapons.\", \"Every tile should have some representative very small, innocuous creatures that hopefully have some unusual traits too or speed. When selecting, we should value Star-Wars-like alien behavior or appearance. Largeness should not be rare, it should be common. So shound tinyness. We should think about the possibility that each animal has some unique consumable it can either make or produces upon death.\"], \"biomes_overview\": [\"Every tile should have >1 really terrifying creatures lurking around due to size or ability or pack behavior. Thus, we need some really stand-out animals in each of those places. Animals found in one biome should only be found in very similar others (uniqueness and difference is important).\"], \"droids\": [\"Droids should be physically delicate unless armored for battle and tend to be slow. They are weak at hand to hand but better at armed melee.\"]}}"
@@ -554,9 +560,9 @@
    }
   },
   {
-   "statement": "PROPOSED (an agent's reading of 2026-12-27, a guess): since each gun keeps its own strength, \"one or two shots\" and \"five shots\" speak of a typical blaster and not of every gun. The card said that the law is then \"often false\". [HISWORDS:4053]",
+   "statement": "PROPOSED (an agent's reading of 2026-12-27, a guess): since each gun keeps its own strength, \"one or two shots\" and \"five shots\" speak of a typical blaster and not of every gun. The card said that the law is then \"often false\". [HISWORDS:4414]",
    "sources": {
-    "HISWORDS:4053": {
+    "HISWORDS:4414": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#1\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Each gun keeps its own strength\", \"question\": \"ONE BOLT. The game has 102 blasters from three mods, and they hit for anything between 5 and 56 damage. Nobody can tell from the look of a gun. Your law so far: about two bolts bring down an unarmored person, about five a stormtrooper.  Do all ordinary blasters hit equally hard?\", \"picked\": [[\"Each gun keeps its own strength\", \"Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.\"]], \"options\": [[\"Yes, one bolt is one bolt (Recommended)\", \"Why: your law is then true for every gun you pick up. Guns differ in range, speed and how far they knock someone back. Costs: fewer differences to collect. Recommended because it is one rule a player can remember.\"], [\"Three classes: pistol, rifle, heavy\", \"Why: the shape of the gun tells you how hard it hits. Gives: more variety, still readable at a glance. Costs: three numbers to remember, and your law then fits only one class.\"], [\"Each gun keeps its own strength\", \"Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"each gun keeps its own strength; no one bolt for every blaster\"}"
@@ -607,9 +613,9 @@
    }
   },
   {
-   "statement": "Yayo's Combat leaves the game: \"It goes, we rebuild its animations\", because then \"hides and troopers then work as you ruled, and the fights still look good\". (His card of 2026-12-27; the words are the card's.) It is off every mod list since 2026-12-27, and each game launch takes it out of an older list. [HISWORDS:4058] [RETIRED:227]",
+   "statement": "Yayo's Combat leaves the game: \"It goes, we rebuild its animations\", because then \"hides and troopers then work as you ruled, and the fights still look good\". (His card of 2026-12-27; the words are the card's.) It is off every mod list since 2026-12-27, and each game launch takes it out of an older list. [HISWORDS:4419] [RETIRED:227]",
    "sources": {
-    "HISWORDS:4058": {
+    "HISWORDS:4419": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#2\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"It goes, we rebuild its animations (Recommended)\", \"question\": \"YAYO'S COMBAT. This mod changes how armor works and adds nice shooting animations. The deep look you asked for found two faults. Animal hides do almost nothing: 29 of 23,513 test hits were stopped. And a stormtrooper takes about 19 bolts, not your five. Does the mod leave the game?\", \"picked\": [[\"It goes, we rebuild its animations (Recommended)\", \"Why: hides and troopers then work as you ruled, and the fights still look good. Costs: the work of rebuilding those animations in our own mod. Recommended because it keeps what you like and removes what breaks your laws.\"]], \"options\": [[\"It goes, we rebuild its animations (Recommended)\", \"Why: hides and troopers then work as you ruled, and the fights still look good. Costs: the work of rebuilding those animations in our own mod. Recommended because it keeps what you like and removes what breaks your laws.\"], [\"It stays, its armor part switched off\", \"Why: quick, and the look does not change. Costs: we keep depending on a mod that somebody else repairs, and its next update can break it again.\"], [\"It goes, and nothing is kept\", \"Why: the simplest and safest. Costs: the fights look plainer.\"], [\"It stays as it is\", \"Why: nothing changes today. Costs: thick hide cannot matter beside it, so your whale would notice the dagger.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"Yayo's Combat goes, and its animations are rebuilt in a mod of ours\"}"
@@ -737,9 +743,9 @@
    }
   },
   {
-   "statement": "Against a warcasket and other thick mass, the answer is a vibro weapon, or \"sheer massive damage from enormous creatures\". Slugthrowers are for shields and plasma, not for thick mass (2026-08-12). [HISWORDS:304]",
+   "statement": "Against a warcasket and other thick mass, the answer is a vibro weapon, or \"sheer massive damage from enormous creatures\". Slugthrowers are for shields and plasma, not for thick mass (2026-08-12). [HISWORDS:321]",
    "sources": {
-    "HISWORDS:304": {
+    "HISWORDS:321": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"typed:windows:1786510495416\", \"at\": \"2026-08-12T04:54:55Z\", \"kind\": \"typed\", \"words\": \"I don't think slugthrowers would work well against warcaskets. They aren't great against thick mass either, they're good for shields/plasma. Vibroblades are where it's at, and sheer massive damage from enormous creatures. Agreed that a Jawa could only wear a scavenged suit, and even then that's a hilarious image and too cool to say no to. Record all that. I would love salvage to be possible somehow, I don't even know if warcaskets support that. It may need to be a new \\\"recipe\\\" at a Jawa workstation to take a dead warcasket + live pawn and fuse them into a new warcasket + a corpse. That's ... deeply Jawa. Record all that.\", \"subjects\": [\"technology_and_arms\", \"jawa_clan\"], \"about\": \"what beats a warcasket, and Jawas fusing suit and wearer\"}"
@@ -748,9 +754,9 @@
    }
   },
   {
-   "statement": "\"Each gun keeps its own strength\": \"there is always a better gun to find\". The blasters are not made equal, and not sorted into three classes. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4053]",
+   "statement": "\"Each gun keeps its own strength\": \"there is always a better gun to find\". The blasters are not made equal, and not sorted into three classes. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4414]",
    "sources": {
-    "HISWORDS:4053": {
+    "HISWORDS:4414": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#1\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Each gun keeps its own strength\", \"question\": \"ONE BOLT. The game has 102 blasters from three mods, and they hit for anything between 5 and 56 damage. Nobody can tell from the look of a gun. Your law so far: about two bolts bring down an unarmored person, about five a stormtrooper.  Do all ordinary blasters hit equally hard?\", \"picked\": [[\"Each gun keeps its own strength\", \"Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.\"]], \"options\": [[\"Yes, one bolt is one bolt (Recommended)\", \"Why: your law is then true for every gun you pick up. Guns differ in range, speed and how far they knock someone back. Costs: fewer differences to collect. Recommended because it is one rule a player can remember.\"], [\"Three classes: pistol, rifle, heavy\", \"Why: the shape of the gun tells you how hard it hits. Gives: more variety, still readable at a glance. Costs: three numbers to remember, and your law then fits only one class.\"], [\"Each gun keeps its own strength\", \"Why: there is always a better gun to find. Gives: the most to discover. Costs: you must read the numbers of every gun, and your law is often false.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"each gun keeps its own strength; no one bolt for every blaster\"}"
@@ -759,9 +765,9 @@
    }
   },
   {
-   "statement": "Famous named guns, such as the rifle of the droid HK-47, are \"Trophies, not weapons\": \"collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners.\" Nobody fires them. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4054]",
+   "statement": "Famous named guns, such as the rifle of the droid HK-47, are \"Trophies, not weapons\": \"collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners.\" Nobody fires them. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4415]",
    "sources": {
-    "HISWORDS:4054": {
+    "HISWORDS:4415": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#2\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Trophies, not weapons\", \"question\": \"FAMOUS NAMED GUNS. The rifle of the killer droid HK-47 costs 75,000 silver and hits more weakly than a cheap pistol. The game counts that price as your wealth, and wealth brings bigger attacks, so finding it is a punishment. What happens to such guns?\", \"picked\": [[\"Trophies, not weapons\", \"Why: collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners. Gives: small stories. Costs: nobody fires HK-47's rifle.\"]], \"options\": [[\"A dozen stay, each once in the world (Recommended)\", \"Why: finding one should be a story. Each gets one special gift, such as a silent shot, and a price of a few thousand. Costs: somebody must design a dozen gifts. Recommended because a famous find should never hurt the clan.\"], [\"They all go\", \"Why: a clean and simple armory. Gives: no strange numbers, and no design work. Costs: nothing famous can be found.\"], [\"Trophies, not weapons\", \"Why: collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners. Gives: small stories. Costs: nobody fires HK-47's rifle.\"], [\"They stay as they are\", \"Why: rare, expensive, and no work at all. Costs: they are weak, and still bring bigger attacks.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"famous named guns are trophies, not weapons\"}"
@@ -770,9 +776,9 @@
    }
   },
   {
-   "statement": "Of the guns from outside Star Wars \"Only the Junkers' guns\" stay. Charge rifles, laser guns and the giant minigun go, not even kept as ancient relics, \"so some enemies need new weapons\". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4055]",
+   "statement": "Of the guns from outside Star Wars \"Only the Junkers' guns\" stay. Charge rifles, laser guns and the giant minigun go, not even kept as ancient relics, \"so some enemies need new weapons\". (His card of 2026-12-27; the words are the card's.) [HISWORDS:4416]",
    "sources": {
-    "HISWORDS:4055": {
+    "HISWORDS:4416": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#3\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Only the Junkers' guns (Recommended)\", \"question\": \"GUNS FROM OUTSIDE STAR WARS. People of this world still carry guns of the base game and other mods: charge rifles that fire bursts of energy bullets, laser guns, a giant minigun. The Junkers, the scrap people who weld themselves into armor, have their own loud big guns. Which may stay?\", \"picked\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"]], \"options\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"], [\"All, with new names and looks\", \"Why: no weapon is lost, and each finds a people to belong to. Costs: a lot of new pictures, for guns you may not want.\"], [\"Some, as ancient relics\", \"Why: a strange gun can be a find from a ruin, never sold and never carried by a raider. Gives: odd treasure. Costs: relics of whom? They must fit your ancient builders.\"], [\"All, as they are\", \"Why: no work. Costs: the world looks less like Star Wars, and evening out the weapons gets harder.\"]], \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"of the guns from outside Star Wars only the Junkers' stay\"}"
@@ -781,9 +787,9 @@
    }
   },
   {
-   "statement": "The lightsaber: he typed \"1+2+4\". One blade with \"many handles and colors\" that \"cuts all life\"; the great hides stop it, so \"the great beasts stay beyond any single person\"; and it is deadly to an untrained hand too, so \"a Jawa who swings one may cut off its own arm\". That it cuts all life except the great hides is an agent's reading of how the first two join (GUESS). (Card of 2026-12-27.) [HISWORDS:4059]",
+   "statement": "The lightsaber: he typed \"1+2+4\". One blade with \"many handles and colors\" that \"cuts all life\"; the great hides stop it, so \"the great beasts stay beyond any single person\"; and it is deadly to an untrained hand too, so \"a Jawa who swings one may cut off its own arm\". That it cuts all life except the great hides is an agent's reading of how the first two join (GUESS). (Card of 2026-12-27.) [HISWORDS:4420]",
    "sources": {
-    "HISWORDS:4059": {
+    "HISWORDS:4420": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#3\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"1+2+4\", \"question\": \"THE LIGHTSABER. Nobody can make one, and by your lore it cuts everything people wear. The game now has 16 kinds, most of them weaker than a good vibroblade, and a dragon's hide stops nearly every swing. How strong should it be?\", \"options\": [[\"One blade that cuts all life (Recommended)\", \"Why: many handles and colors, one terrible blade. Whoever finds one and dares to stand beside a dragon can win. Costs: a raider who carries one is a disaster for you. Recommended because it should be the most violent thing a person can hold.\"], [\"One blade, but great hides stop it\", \"Why: the great beasts stay beyond any single person. Gives: a legend with a limit. Costs: the lightsaber loses a little of its terror.\"], [\"Keep the 16 kinds\", \"Why: more to collect, and it matches your answer that each gun keeps its own strength. Costs: most of them stay weak, which is wrong for this weapon, unless all are raised.\"], [\"Deadly, also to an untrained hand\", \"Why: your lore has no Force powers, so a Jawa who swings one may cut off its own arm. Gives: dark comedy and a real choice. Costs: a new accident to build, and some players will be angry.\"]], \"subjects\": [\"technology_and_arms\", \"creatures\"], \"about\": \"one lightsaber that cuts life, great hides stop it, deadly to an untrained hand\"}"
@@ -792,9 +798,9 @@
    }
   },
   {
-   "statement": "The giant ground cannon, a turbolaser: he typed \"1+2+4\". A clan builds one round \"one part that only a wreck gives\", or finds one and repairs it, or steals a whole one from an Imperial base with the ship. It \"can never simply be bought\", and he passed over \"Build it freely, on the ground only\". (Card of 2026-12-27.) [HISWORDS:4056]",
+   "statement": "The giant ground cannon, a turbolaser: he typed \"1+2+4\". A clan builds one round \"one part that only a wreck gives\", or finds one and repairs it, or steals a whole one from an Imperial base with the ship. It \"can never simply be bought\", and he passed over \"Build it freely, on the ground only\". (Card of 2026-12-27.) [HISWORDS:4417]",
    "sources": {
-    "HISWORDS:4056": {
+    "HISWORDS:4417": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#4\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"1+2+4\", \"question\": \"THE GIANT GROUND CANNON. A turbolaser is a cannon made for warships. You once ruled that a ship's weapon can never be bought. Your later list of defenses lets a clan build one on the ground. How does a clan get one?\", \"options\": [[\"Build it round a salvaged heart (Recommended)\", \"Why: it asks for work and for a find. The clan makes the frame, and each cannon needs one part that only a wreck gives. Costs: one new part to make and place in wrecks. Recommended because it can never simply be bought, and it is very Jawa.\"], [\"Only find and repair one\", \"Why: your first ruling wins, and every cannon has a history. Costs: the clan's strongest defense depends on luck.\"], [\"Build it freely, on the ground only\", \"Why: a rich clan gets a clear goal. Gives: the least work. Costs: the arms race you do not want comes closer.\"], [\"Steal a whole one\", \"Why: it is a great part like the others. An Imperial base has it, and the ship must carry it off. Gives: a big raid with a prize. Costs: it takes one of the ship's three places if it stays aboard.\"]], \"subjects\": [\"technology_and_arms\", \"the_ship\"], \"about\": \"a turbolaser is built round a salvaged heart, found and repaired, or stolen whole\"}"
@@ -816,7 +822,7 @@
    }
   },
   {
-   "statement": "The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns, and the Junkers their warcasket guns. [ARMS:55-57] [HISWORDS:4055]",
+   "statement": "The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns, and the Junkers their warcasket guns. [ARMS:55-57] [HISWORDS:4416]",
    "sources": {
     "ARMS:55-57": {
      "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
@@ -826,7 +832,7 @@
       "[owner 2026-08-22]. Mech weapons alone keep industrial firearms. Charge rifles, lasers and the giant minigun go too; the Junkers keep their warcasket guns [owner card 2026-12-27]."
      ]
     },
-    "HISWORDS:4055": {
+    "HISWORDS:4416": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JesgMu1vGsaqD6dtteJugq#3\", \"at\": \"2026-12-27T08:36:15Z\", \"kind\": \"card\", \"words\": \"Only the Junkers' guns (Recommended)\", \"question\": \"GUNS FROM OUTSIDE STAR WARS. People of this world still carry guns of the base game and other mods: charge rifles that fire bursts of energy bullets, laser guns, a giant minigun. The Junkers, the scrap people who weld themselves into armor, have their own loud big guns. Which may stay?\", \"picked\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"]], \"options\": [[\"Only the Junkers' guns (Recommended)\", \"Why: the galaxy feels right, and the Junkers keep their loud toys. Costs: the rest go, so some enemies need new weapons. Recommended because every gun should tell you where you are.\"], [\"All, with new names and looks\", \"Why: no weapon is lost, and each finds a people to belong to. Costs: a lot of new pictures, for guns you may not want.\"], [\"Some, as ancient relics\", \"Why: a strange gun can be a find from a ruin, never sold and never carried by a raider. Gives: odd treasure. Costs: relics of whom? They must fit your ancient builders.\"], [\"All, as they are\", \"Why: no work. Costs: the world looks less like Star Wars, and evening out the weapons gets harder.\"]], \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"of the guns from outside Star Wars only the Junkers' stay\"}"
@@ -859,9 +865,9 @@
    }
   },
   {
-   "statement": "The thump cannon belongs to a whole class of kinetic weapons that throw people and things more than they wound. This is ancient Rakatan technology. (His words of 2026-10-06.) [HISWORDS:1540] [KINETIC:11-14]",
+   "statement": "The thump cannon belongs to a whole class of kinetic weapons that throw people and things more than they wound. This is ancient Rakatan technology. (His words of 2026-10-06.) [HISWORDS:1851] [KINETIC:11-14]",
    "sources": {
-    "HISWORDS:1540": {
+    "HISWORDS:1851": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md:395.w1\", \"at\": \"2026-10-06T20:00:00Z\", \"kind\": \"concept\", \"words\": \"We need to assign this tech to someone in the game. I'm thinking this might be ancient Rakatan technology (thump guns).\", \"subjects\": [\"technology_and_arms\", \"deep_history\"], \"about\": \"kinetic blast weapons may be ancient Rakatan thump guns\", \"context\": \"He was speaking of the kinetic blast weapons.\"}"
@@ -879,15 +885,15 @@
    }
   },
   {
-   "statement": "Kinetic weapons are found, not made: \"Mostly ruins only, but rare on raids that stole it from said ruins\". The raiders who carry them are Junkers, the Hutt Cartel and the Blackstar Bounty Hunters. (2026-10-06) [HISWORDS:1550] [HISWORDS:1538] [KINETIC:193]",
+   "statement": "Kinetic weapons are found, not made: \"Mostly ruins only, but rare on raids that stole it from said ruins\". The raiders who carry them are Junkers, the Hutt Cartel and the Blackstar Bounty Hunters. (2026-10-06) [HISWORDS:1862] [HISWORDS:1849] [KINETIC:193]",
    "sources": {
-    "HISWORDS:1550": {
+    "HISWORDS:1862": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791355314962968508:ownerSaid\", \"at\": \"2026-10-07T06:41:54Z\", \"kind\": \"ledger\", \"words\": \"Mostly ruins only, but rare on raids that stole it from said ruins (pirates/outlaws)\", \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"mostly found in ruins, rarely on raiders who stole it\", \"context\": \"Said of the kinetic blast weapons.\", \"ticket\": \"KINETIC_BLAST_WEAPONS_1\"}"
      ]
     },
-    "HISWORDS:1538": {
+    "HISWORDS:1849": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md:193.1\", \"at\": \"2026-10-06T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Junkers, Hutt Cartel, Blackstar Bounty Hunters\", \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"kinetic blast weapons: Junkers, Hutt Cartel, Blackstar Bounty Hunters\", \"context\": \"Which outlaws of the campaign carry the kinetic blast weapons.\"}"
@@ -1046,7 +1052,7 @@
    }
   },
   {
-   "statement": "A machine has four states: wrecked (does not work), kludged (works at a minimum), refurbished (works fully, but slower than the original) and original, which the texts also call pristine. The original is \"no longer attainable through research or repair, used only for comparison\". (His words of 2026-11-26: \"There is nothing beyond or even equal to the original.\") [WWORDS:8] [HISWORDS:2956]",
+   "statement": "A machine has four states: wrecked (does not work), kludged (works at a minimum), refurbished (works fully, but slower than the original) and original, which the texts also call pristine. The original is \"no longer attainable through research or repair, used only for comparison\". (His words of 2026-11-26: \"There is nothing beyond or even equal to the original.\") [WWORDS:8] [HISWORDS:3308]",
    "sources": {
     "WWORDS:8": {
      "file": "/home/mandrake/hansolo/concepts/WreckedMachines/WORDS.md",
@@ -1054,7 +1060,7 @@
       "- 2026-12-01: \"Repaired isn't what one of the levels is supposed to be called: it's Refurbished. Wrecked, Kludged, Refurbished, Pristine. And we need Refurbished as well as Pristine for the Archotech battery and Psychic Emitter objects. Strangely the Psychic Emitter is upside down.\" Smelter pick \"C Graphite & copper\"; fire style \"Row 2: gutter and surge\"; \"0.2.0 Wrecked Machines includes the story of kludged->refurbished through the color, regularity of presence, and animated flickering or pulsing lights as well.\""
      ]
     },
-    "HISWORDS:2956": {
+    "HISWORDS:3308": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011vCrYrh6NBpj6kZpRqLJT8#1\", \"at\": \"2026-11-27T04:58:31Z\", \"kind\": \"card\", \"words\": \"Add this (you may rephrase for efficiency or clarity) \\\"The mod changes specified furniture-installable machines such as Vanilla Factory Enhanced into advanced, ancient machines that can no longer simply be researched and built like normal. Instead, they must be found and retrieved to a safe location, studied to enable research, and then slowly repaired through several levels of functionality: wrecked (nonfunctional), Kludged (minimal), Refurbished (full functionality but slower than original), Original (no longer attainable through research or repair, used only for comparison). Each repair requires machine study, research bench time, and considerable resources. The final refurbishment requires a rare ancient component. While the concept may be applied to any game tree, the mod's initial version will only support Vanilla Factory Enhanced in this fashion.\\\" This is the original intention of this mod and remains true. Please revise with the current version's detail while maintaining the truth of this statement. remember: we must first prioritize Utinni service, and VFE plus some versions of vanilla expanded items like archotech power supplies and psychic emitters will be the only supported options.\", \"subjects\": [\"technology_and_arms\"], \"about\": \"what Wrecked Machines is: found, studied, repaired through Wrecked, Kludged, Refurbished\", \"question\": \"Thu Nov 26, 8:29 PM PST. Wrecked Machines, Designer question 1 of 3. The Designer's paragraph says: the mod puts ancient machines into any RimWorld game; no colony can make one; a colony finds one broken where it stopped, studies it, and rebuilds it in place, grade over grade (Wrecked, Kludged, Refurbished, never equal to the original); a small machine can be carried home first. The Designer doubts one word, 'any'. Today the mod does not load without the factory mod (Vanilla Factory Expanded), which supplies the automated smelter, the one big machine. There are two options because any other change is a wording change: type it on the write-in line.  Is that paragraph Wrecked Machines?\", \"options\": [[\"Yes, factory mod required (Recommended)\", \"Why: one setup to build and test, and big machines repaired in place are always in the game. Buys: the paragraph stands with 'any' struck. Costs: a stranger must install the factory mod first. Recommended: the paragraph's own first test already needs the smelter.\"], [\"Yes, and keep 'any game'\", \"Why: the widest audience; the mod loads on the base game alone. Buys: the power cell and the emanator for everyone, and the smelter when the factory mod is present. Costs: the mod must be made to load without the factory mod, and two setups must be tested for good.\"]]}"
@@ -1142,9 +1148,9 @@
    }
   },
   {
-   "statement": "In the Utinni game no later landing holds a wreck by chance: \"They will come from utinni dungeon maps.\" (Card of 2026-12-20.) A wrecked machine on the start map is a bar of the whole game, not of the mod Wrecked Machines. (Same day.) [HISWORDS:3314]",
+   "statement": "In the Utinni game no later landing holds a wreck by chance: \"They will come from utinni dungeon maps.\" (Card of 2026-12-20.) A wrecked machine on the start map is a bar of the whole game, not of the mod Wrecked Machines. (Same day.) [HISWORDS:3670]",
    "sources": {
-    "HISWORDS:3314": {
+    "HISWORDS:3670": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_017Z27AHXRdxkHDo14uT8H8c#4\", \"at\": \"2026-12-20T09:28:18Z\", \"kind\": \"card\", \"words\": \"Nope. They will come from utinni dungeon maps.\", \"subjects\": [\"the_game\", \"technology_and_arms\"], \"about\": \"wrecked machines come from Utinni dungeon maps, not from later landings\", \"question\": \"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\", \"options\": [[\"Often, not always (Recommended)\", \"Recommended: it keeps the scavenge loop alive without a free machine at every stop. About one map in two. Cost: a little more tuning than leaving it as it is.\"], [\"Every landing\", \"Why: each landing becomes a scavenge, as the theme says. Cost: machines pile up fast, which goes against slow growth, and loot is predictable.\"], [\"One in five, as now\", \"Why: wrecks stay rare and slow. Cost: most landings have nothing to scavenge, so the loop is thin.\"]]}"
@@ -1166,7 +1172,7 @@
    }
   },
   {
-   "statement": "A wreck, a kludged machine and a refurbished machine add nothing to the wealth that sizes raids, and they still sell for their value; a machine restored to its original still counts. (His card of 2026-12-14.) [WVISION:34] [HISWORDS:3239]",
+   "statement": "A wreck, a kludged machine and a refurbished machine add nothing to the wealth that sizes raids, and they still sell for their value; a machine restored to its original still counts. (His card of 2026-12-14.) [WVISION:34] [HISWORDS:3594]",
    "sources": {
     "WVISION:34": {
      "file": "/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md",
@@ -1174,7 +1180,7 @@
       "5. **A relic brings no raids:** a hauled-home wreck's value is not colony wealth."
      ]
     },
-    "HISWORDS:3239": {
+    "HISWORDS:3594": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Gq31pW6tpmPHbyTC8NbUJS#4\", \"at\": \"2026-12-14T20:25:51Z\", \"kind\": \"card\", \"words\": \"Yes, keep it out (Recommended)\", \"subjects\": [\"technology_and_arms\", \"the_game\"], \"about\": \"a repaired machine does not count in the wealth that sizes raids\", \"question\": \"RimWorld sizes raids by colony wealth, and today each repaired machine adds to that wealth. Should a repaired machine stay out of the wealth that sizes raids?\", \"picked\": [[\"Yes, keep it out (Recommended)\", \"Why: repairing should not be a hidden raid cost. Buys: wreck, Kludged and Refurbished machines add nothing to raid wealth and still sell for their value. Costs: small code and one cheap live reading. A machine restored to original still counts.\"]], \"options\": [[\"Yes, keep it out (Recommended)\", \"Why: repairing should not be a hidden raid cost. Buys: wreck, Kludged and Refurbished machines add nothing to raid wealth and still sell for their value. Costs: small code and one cheap live reading. A machine restored to original still counts.\"], [\"No, count it\", \"Why: keep vanilla wealth rules untouched and the version smaller. Buys: nothing new to build or test. Costs: each repair makes the next raid bigger, and the player is not told why.\"], [\"Out, and say so in game\", \"Why: the player should see the rule, not guess it. Buys: the same exemption, plus one line on the machine's info card that says it does not count toward raids. Costs: a little more code and one more text to check at the walk.\"]]}"
@@ -1301,9 +1307,9 @@
    }
   },
   {
-   "statement": "Every technology is one of four kinds: common, held by a people, a Jawa special that the clan starts with, or one that only the ship can release. (2026-09-01) [HISWORDS:548]",
+   "statement": "Every technology is one of four kinds: common, held by a people, a Jawa special that the clan starts with, or one that only the ship can release. (2026-09-01) [HISWORDS:635]",
    "sources": {
-    "HISWORDS:548": {
+    "HISWORDS:635": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-01T00:44:57Z@3438:ownerSaid\", \"at\": \"2026-09-01T00:44:57Z\", \"kind\": \"ledger\", \"words\": \"Add hooks that each of the factionally held tech gates on items from that faction. That's why we wanted the factions to be tech aligned strongly. Then there are commonly available tech and Jawa specials they start with. Plus items only the ship can release. Code all that up. But it could be as simple as who holds the tech prints.\", \"subjects\": [\"technology_and_arms\", \"factions\", \"jawa_clan\", \"the_ship\"], \"about\": \"who holds which technology: factions, Jawas, everyone, or the ship\", \"ticket\": \"TECHPRINT_FACTION_GATING_1\"}"
@@ -1328,9 +1334,9 @@
    }
   },
   {
-   "statement": "The ultra-powerful gravity weapons are \"something only the Rust Cathedral can grant as a boon\". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:559]",
+   "statement": "The ultra-powerful gravity weapons are \"something only the Rust Cathedral can grant as a boon\". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:646]",
    "sources": {
-    "HISWORDS:559": {
+    "HISWORDS:646": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/RESEARCH_MANIFEST_DRAFT_1.md:96.w1\", \"at\": \"2026-09-01T20:00:00Z\", \"kind\": \"concept\", \"words\": \"associate this ultra-powerful GravTech as something only the Rust Cathedral can grant as a boon. The weapon tech of the Rataka, rather than their terraforming tech that the ship contains natively.\", \"subjects\": [\"biome_rust_cathedral\", \"technology_and_arms\", \"deep_history\"], \"about\": \"only the Rust Cathedral grants the ultra-powerful gravity weapons\"}"
@@ -1386,9 +1392,9 @@
    }
   },
   {
-   "statement": "A siege works with mortars and does not dig. Sappers bring shovels and ladders, a few raiders of any band may have a ladder, and \"ladders can just be made\". (2026-10-25) [HISWORDS:2287]",
+   "statement": "A siege works with mortars and does not dig. Sappers bring shovels and ladders, a few raiders of any band may have a ladder, and \"ladders can just be made\". (2026-10-25) [HISWORDS:2637]",
    "sources": {
-    "HISWORDS:2287": {
+    "HISWORDS:2637": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792959293535153346:ownerSaid\", \"at\": \"2026-10-25T20:14:53Z\", \"kind\": \"ledger\", \"words\": \"Siege is mortar-based. Sappers however would bring shovels & ladders. And there's always a small number of folks with ladders anytime, possibly. But ladders can just be made.\", \"subjects\": [\"digging_water_and_pits\", \"factions\"], \"about\": \"Sappers bring shovels and ladders, sieges use mortars\", \"ticket\": \"SHOVELS_BUILD_NO_DIGGING_BARE_HANDED\"}"
@@ -1397,9 +1403,9 @@
    }
   },
   {
-   "statement": "Bacta is \"Healing, not regeneration\": it heals injuries and organs of the body, does not grow a lost organ back, and does not heal a brain injury of the mind. Some infections stay. (2026-09-13) [HISWORDS:869]",
+   "statement": "Bacta is \"Healing, not regeneration\": it heals injuries and organs of the body, does not grow a lost organ back, and does not heal a brain injury of the mind. Some infections stay. (2026-09-13) [HISWORDS:1133]",
    "sources": {
-    "HISWORDS:869": {
+    "HISWORDS:1133": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/BACTA_TANK_CORE_1.md:20.w1\", \"at\": \"2026-09-13T20:00:00Z\", \"kind\": \"concept\", \"words\": \"as long as medicine would aid the infections. Some infections remain in effect. Does not heal mental brain injury, just physical injuries. Does heal organs, does not regrow them. Healing, not regeneration. Turns penalties of battle from 'lose pawns often' to 'pawns are out of the game if you get them back while still alive.'\", \"subjects\": [\"technology_and_arms\"], \"about\": \"bacta heals bodies and organs, does not regrow or mend minds\", \"context\": \"He was speaking of the bacta tank.\"}"
@@ -1408,9 +1414,9 @@
    }
   },
   {
-   "statement": "The clan does not research or build jump packs in the Utinni game, but it may use the ones that it finds: \"Players absolutely WOULD be able to use whatever is in game.\" (2026-11-24) [HISWORDS:2920]",
+   "statement": "The clan does not research or build jump packs in the Utinni game, but it may use the ones that it finds: \"Players absolutely WOULD be able to use whatever is in game.\" (2026-11-24) [HISWORDS:3271]",
    "sources": {
-    "HISWORDS:2920": {
+    "HISWORDS:3271": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1795591216844714000:ownerSaid\", \"at\": \"2026-11-25T07:20:16Z\", \"kind\": \"ledger\", \"words\": \"The Blackstar faction definitely has jump packs (it is canon lore that Mandalorians have jump packs). I believe it may have been cut because the Star Wars specific equipment may have its own version of jump pack that I'd rather use. But if it doesn't, we should create one that effectively IS a jump pack branded into Star Wars, and you're right that some raiders may have them for the unbranded FlowWorks mod. The jump pack should NOT be cut for FlowWorks, it was a RimStarWars decision/setting specific decision. And the lack of research was an Utinni decision. Raiders having a jump gene could also of course cross that way. I wonder if any Star Wars alien types could reasonably have such a jump. Gungans perhaps. Players absolutely WOULD be able to use whatever is in game. The Utinni setting simply doesn't want players researching/building many things, but they could obtain the jump packs and use them anyway. Jawas in jump packs is actually hilarious and highly canon in that way. There are psionics as well that allow you to teleport across a moat, jump across a moat, produce walls of ice that could partially fill a moat... we aren't supporting psionics in Utinni, but FlowWorks may encounter them. That would DEFINITELY be for later versions of the mod, though. That's a huge can of worms. I wouldn't get too upset that there are no obvious ways across. There absolutely are. There are even flying vehicles you could simply land on the other side directly, flying races and pets...\", \"subjects\": [\"technology_and_arms\", \"digging_water_and_pits\", \"factions\", \"jawa_clan\"], \"about\": \"jump packs stay: raiders and Mandalorians have them, Jawas may use found ones\", \"context\": \"He was answering whether raiders carry jump packs that let them cross a moat, after the ship's list had cut them.\", \"ticket\": \"RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS\", \"passages\": {\"technology_and_arms\": [\"I believe it may have been cut because the Star Wars specific equipment may have its own version of jump pack that I'd rather use. But if it doesn't, we should create one that effectively IS a jump pack branded into Star Wars, and you're right that some raiders may have them for the unbranded FlowWorks mod. The jump pack should NOT be cut for FlowWorks, it was a RimStarWars decision/setting specific decision. And the lack of research was an Utinni decision.\", \"Players absolutely WOULD be able to use whatever is in game. The Utinni setting simply doesn't want players researching/building many things, but they could obtain the jump packs and use them anyway.\"], \"digging_water_and_pits\": [\"There are psionics as well that allow you to teleport across a moat, jump across a moat, produce walls of ice that could partially fill a moat... we aren't supporting psionics in Utinni, but FlowWorks may encounter them. That would DEFINITELY be for later versions of the mod, though. That's a huge can of worms. I wouldn't get too upset that there are no obvious ways across. There absolutely are. There are even flying vehicles you could simply land on the other side directly, flying races and pets...\"], \"factions\": [\"The Blackstar faction definitely has jump packs (it is canon lore that Mandalorians have jump packs).\", \"Raiders having a jump gene could also of course cross that way. I wonder if any Star Wars alien types could reasonably have such a jump. Gungans perhaps.\"], \"jawa_clan\": [\"Jawas in jump packs is actually hilarious and highly canon in that way.\"]}}"
@@ -1419,21 +1425,21 @@
    }
   },
   {
-   "statement": "Transparisteel serves in place of glass as a building material. Ordinary lenses are made directly from sand at an existing bench or salvaged from wrecks. Fine-sand sifting, sieves, dedicated glass furnaces and special lenses are unavailable. [HISWORDS:1602] [HISWORDS:4268] [HISWORDS:4269] [SUNMACHIN:6-8]",
+   "statement": "Transparisteel serves in place of glass as a building material. Ordinary lenses are made directly from sand at an existing bench or salvaged from wrecks. Fine-sand sifting, sieves, dedicated glass furnaces and special lenses are unavailable. [HISWORDS:1917] [HISWORDS:4448] [HISWORDS:4449] [SUNMACHIN:6-8]",
    "sources": {
-    "HISWORDS:1602": {
+    "HISWORDS:1917": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791576156615419243:ownerSaid\", \"at\": \"2026-10-09T20:02:36Z\", \"kind\": \"ledger\", \"words\": \"So this is what we should be filtering or sifting from the fine desert sand in the extreme desert. The stuff you can use to make glass bottles and objects. The stuff we already use to make lenses. All of that should be  this. Instead of glass make it transparisteel.\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"transparisteel instead of glass, sifted from fine desert sand\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
      ]
     },
-    "HISWORDS:4268": {
+    "HISWORDS:4448": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md:8.w1\", \"kind\": \"concept\", \"at\": \"2026-12-28\", \"words\": \"Sand to lens, or pull one from a wreck\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"A lens is made directly from sand or scavenged.\", \"context\": \"His picked lens answer.\"}"
      ]
     },
-    "HISWORDS:4269": {
+    "HISWORDS:4449": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md:8.w2\", \"kind\": \"concept\", \"at\": \"2026-12-28\", \"words\": \"one step, and scavengers have a second way in. You get: two items only, sand and lens, made at a bench you already own, or found in salvage. You pay: no glass as a building material from this.\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"The lens chain has only sand and lenses.\", \"context\": \"The description of his picked lens option.\"}"
@@ -1450,9 +1456,9 @@
    }
   },
   {
-   "statement": "Plasteel is a material of its own and equals no other Star Wars material. An alloy forge is needed, with \"Durasteel earlier, plasteel later\". (2026-10-09) [HISWORDS:1585]",
+   "statement": "Plasteel is a material of its own and equals no other Star Wars material. An alloy forge is needed, with \"Durasteel earlier, plasteel later\". (2026-10-09) [HISWORDS:1900]",
    "sources": {
-    "HISWORDS:1585": {
+    "HISWORDS:1900": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791563988919655563:ownerSaid\", \"at\": \"2026-10-09T16:39:48Z\", \"kind\": \"ledger\", \"words\": \"Yes, I think we will need an alloy forge. Maybe even earlier, but the recipies will unlock later in the game for more difficult alloys. Durasteel earlier, plasteel later...\", \"subjects\": [\"technology_and_arms\"], \"about\": \"an alloy forge: durasteel early, plasteel later\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
@@ -1461,9 +1467,9 @@
    }
   },
   {
-   "statement": "Components and plasteel are not mined from rock; he calls that \"that absurd thing in Vanilla\". (2026-09-25) [HISWORDS:1212]",
+   "statement": "Components and plasteel are not mined from rock; he calls that \"that absurd thing in Vanilla\". (2026-09-25) [HISWORDS:1489]",
    "sources": {
-    "HISWORDS:1212": {
+    "HISWORDS:1489": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/validation_walks/RimMandrake/Minerals.md:12.1\", \"at\": \"2026-09-25T20:00:00Z\", \"kind\": \"concept\", \"words\": \"fix that absurd thing in Vanilla where components and plasteel can be mined from rock\", \"subjects\": [\"the_game\", \"technology_and_arms\"], \"about\": \"Components and plasteel must not be mined from rock\"}"
@@ -1547,12 +1553,18 @@
    }
   },
   {
-   "statement": "Emitters, and the ancient Great Things of the ship, run on Power Cubes: \"there is a second economy then of how many you have and what needs what.\" (Card of 2026-12-26) [SHIPANSWERS:38]",
+   "statement": "Emitters, and the ancient Great Things of the ship, run on Power Cubes: \"there is a second economy then of how many you have and what needs what.\" A cube is \"like Vanometric generators but much more powerful and specially adapted for Rakatan tech\"; cubes \"do not produce electricity\", and no text explains what they produce (`the_ship.md`, \"Its metal and the emitters\"). (Card of 2026-12-26) [SHIPANSWERS:38] [HISWORDS:4489]",
    "sources": {
     "SHIPANSWERS:38": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
       "15. **What do the Shaping, the Silver Cast and the Heavy Hour run on?** (He passed over a pause in the healing, a special part for each, and electricity from the ship.) \"I like this. They run off the Power Cubes (see Rakatan Tech) that supply the emitters, and yes there is a second economy then of how many you have and what needs what.\""
+     ]
+    },
+    "HISWORDS:4489": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:150\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Glowing energy cubes, The mind prison, The machine that feeds on life, The farm that never stopped, The steward who takes you for slaves\\nOk, glowing energy cubes, let's rule on it now. These are like Vanometric generators but much more powerful and specially adapted for Rakatan tech. Their main use for the player will be to put them into a \\\"field emitter frame\\\" that allows them to heal the ship and take from the ship's stock of Orichalcum to restore yet more of its hull. The player should be able to establish where the hull \\\"should be\\\" in this process, so it grows back to their specifications. Later uses of cubes could be to power the massive Rakatan devices. They do not produce electricity, and it's never really explained WHAT they produce or how it works. Each field emitter will have a number of cells they can affect (measured radially outwards) that will NOT cover the whole ship. The number required for the whole ship is TBD right now, but let's start with around 8. The ship's first flight should be automatic: it \\\"flees\\\" the area much to the horror of the crew onboard. So we can have it land right next to something old it can sense, a chance to obtain their first cube and know what it is. Now, for the Mind Prison: I need to know more. This sounds like a cursed object the way you defined it. Why would someone put a prisoner's mind in a pillar only to have them attack you for bodily control? There must be an advantage to this. Does it grant the ship some ability of the mind stored? Does it allow the crew to interrogate them usefully? Why is there a mind prison? Give me options to consider, then we'll rule if it's on the planet to find (at the end of a dungeon almost certainly). Same but even moreso for the Machine that Feeds on Life: what the hell is that? What can it DO other than feed on life? Can it be used as a weapon or only against helpless life? Explain this more, both from canon, and then how we might vary it to better serve this campaign. For the Farm that Never Stopped, that sounds like a place to discover ancient hydroponics. I'm quite interested in this, as it would allow the clan to grow their Hubba gourds more efficiently while also telling a sad tale, and possibly give them access to a bunch of WEIRD old Rakatan foodstuffs to grow (Star Wars Cruisine). The Steward who takes you for slaves sounds like a great way to first encounter the Spire's War Mind, and you have to argue your way past that somehow.\", \"question\": \"Which ancient machine of the old builders comes first? The Rakata are the cruel ancient builders, and Star Wars books and films give them many devices. Five fit this planet best.\", \"picked\": [[\"Glowing energy cubes\", \"you get small, useful things that are quick to build, and the first clue to a forgotten skill of the builders; you pay with the least strange of the five. (my pick: quick and useful, and you have already ruled that your ship's healing devices run on them; the mind prison next)\"], [\"The mind prison\", \"you get a pillar holding an old prisoner's mind, which whoever touches it must fight for their own body; you pay with much writing.\"], [\"The machine that feeds on life\", \"you get great power and a wicked choice, as it eats living things nearby; you pay with a thing that may overshadow the story.\"], [\"The farm that never stopped\", \"you get machines still sowing for dead masters, quiet and sad, and food for a clan; you pay with no fight in it.\"], [\"The steward who takes you for slaves\", \"you get an old machine that welcomes the crew and puts them to work, funny and then frightening; you pay with a scene close to the ones with the old factory mind.\"]], \"options\": [[\"Glowing energy cubes\", \"you get small, useful things that are quick to build, and the first clue to a forgotten skill of the builders; you pay with the least strange of the five. (my pick: quick and useful, and you have already ruled that your ship's healing devices run on them; the mind prison next)\"], [\"The mind prison\", \"you get a pillar holding an old prisoner's mind, which whoever touches it must fight for their own body; you pay with much writing.\"], [\"The machine that feeds on life\", \"you get great power and a wicked choice, as it eats living things nearby; you pay with a thing that may overshadow the story.\"], [\"The farm that never stopped\", \"you get machines still sowing for dead masters, quiet and sad, and food for a clan; you pay with no fight in it.\"], [\"The steward who takes you for slaves\", \"you get an old machine that welcomes the crew and puts them to work, funny and then frightening; you pay with a scene close to the ones with the old factory mind.\"]], \"subjects\": [\"the_ship\", \"technology_and_arms\", \"deep_history\", \"the_story\"], \"about\": \"the Power Cubes and the field emitter frame, the first flight that flees, and the other ancient machines\"}"
      ]
     }
    }
@@ -1598,6 +1610,61 @@
    }
   },
   {
+   "statement": "Who can use the old machines, weapons and doors of the Rakata: \"The ship can speak for the Jawa to low security machines and doors, but it does not have rank. Archon can give it more access through his own rank, but only to some places (not the War Lab, for example).\" (2026-12-29) [HISWORDS:4499]",
+   "sources": {
+    "HISWORDS:4499": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:266\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Your ship speaks for you to the old machines\\nThe ship can speak for the Jawa to low security machines and doors, but it does not have rank. Archon can give it more access through his own rank, but only to some places (not the War Lab, for example). A living Rakata could help, but they should be incredibly hard to keep as slaves. Constantly resisting, seeking to escape, becoming enraged... they simply make horrible slaves. Even the ship would advise to get rid of them. If they were used to speak to the old places, they would likely only order them to suicide against their captors.\", \"question\": \"Can a Jawa use the weapons and doors of the Rakata, the ancient builders? In the current plan your clan can run some of their old machines on energy cubes. A newer design says that their weapons, great doors and war machines answer only Rakata blood.\", \"picked\": [[\"Your ship speaks for you to the old machines\", \"you get no need for a prisoner; you pay with the Rakata themselves not mattering any more.\"]], \"options\": [[\"They do nothing without a living Rakata\", \"you get Rakata who are never just loot, and a captured one as the most dangerous key in the game; you pay with a crew that never fires their guns. (my pick: it makes a living prisoner matter)\"], [\"Blood in a jar wakes a thing for a short while\", \"you get Jawas holding a jar up to a bronze door; you pay with a grim trade on a person, and ancient guns in your hands for short spells.\"], [\"Your ship speaks for you to the old machines\", \"you get no need for a prisoner; you pay with the Rakata themselves not mattering any more.\"]], \"subjects\": [\"technology_and_arms\", \"deep_history\", \"the_ship\"], \"about\": \"the ship speaks for the Jawa to low security machines and doors, without rank; a living Rakata is a horrible slave\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A living Rakata could help, and is a bad key: \"If they were used to speak to the old places, they would likely only order them to suicide against their captors\" (2026-12-29; `deep_history.md`, \"The war and the sleepers\"). [HISWORDS:4499]",
+   "sources": {
+    "HISWORDS:4499": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:266\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Your ship speaks for you to the old machines\\nThe ship can speak for the Jawa to low security machines and doors, but it does not have rank. Archon can give it more access through his own rank, but only to some places (not the War Lab, for example). A living Rakata could help, but they should be incredibly hard to keep as slaves. Constantly resisting, seeking to escape, becoming enraged... they simply make horrible slaves. Even the ship would advise to get rid of them. If they were used to speak to the old places, they would likely only order them to suicide against their captors.\", \"question\": \"Can a Jawa use the weapons and doors of the Rakata, the ancient builders? In the current plan your clan can run some of their old machines on energy cubes. A newer design says that their weapons, great doors and war machines answer only Rakata blood.\", \"picked\": [[\"Your ship speaks for you to the old machines\", \"you get no need for a prisoner; you pay with the Rakata themselves not mattering any more.\"]], \"options\": [[\"They do nothing without a living Rakata\", \"you get Rakata who are never just loot, and a captured one as the most dangerous key in the game; you pay with a crew that never fires their guns. (my pick: it makes a living prisoner matter)\"], [\"Blood in a jar wakes a thing for a short while\", \"you get Jawas holding a jar up to a bronze door; you pay with a grim trade on a person, and ancient guns in your hands for short spells.\"], [\"Your ship speaks for you to the old machines\", \"you get no need for a prisoner; you pay with the Rakata themselves not mattering any more.\"]], \"subjects\": [\"technology_and_arms\", \"deep_history\", \"the_ship\"], \"about\": \"the ship speaks for the Jawa to low security machines and doors, without rank; a living Rakata is a horrible slave\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Farm that Never Stopped: a place \"to discover ancient hydroponics\". He is \"quite interested in this\": the clan could \"grow their Hubba gourds more efficiently while also telling a sad tale\", and it could give them \"a bunch of WEIRD old Rakatan foodstuffs to grow\" (2026-12-29). Not designed yet. [HISWORDS:4489]",
+   "sources": {
+    "HISWORDS:4489": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:150\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Glowing energy cubes, The mind prison, The machine that feeds on life, The farm that never stopped, The steward who takes you for slaves\\nOk, glowing energy cubes, let's rule on it now. These are like Vanometric generators but much more powerful and specially adapted for Rakatan tech. Their main use for the player will be to put them into a \\\"field emitter frame\\\" that allows them to heal the ship and take from the ship's stock of Orichalcum to restore yet more of its hull. The player should be able to establish where the hull \\\"should be\\\" in this process, so it grows back to their specifications. Later uses of cubes could be to power the massive Rakatan devices. They do not produce electricity, and it's never really explained WHAT they produce or how it works. Each field emitter will have a number of cells they can affect (measured radially outwards) that will NOT cover the whole ship. The number required for the whole ship is TBD right now, but let's start with around 8. The ship's first flight should be automatic: it \\\"flees\\\" the area much to the horror of the crew onboard. So we can have it land right next to something old it can sense, a chance to obtain their first cube and know what it is. Now, for the Mind Prison: I need to know more. This sounds like a cursed object the way you defined it. Why would someone put a prisoner's mind in a pillar only to have them attack you for bodily control? There must be an advantage to this. Does it grant the ship some ability of the mind stored? Does it allow the crew to interrogate them usefully? Why is there a mind prison? Give me options to consider, then we'll rule if it's on the planet to find (at the end of a dungeon almost certainly). Same but even moreso for the Machine that Feeds on Life: what the hell is that? What can it DO other than feed on life? Can it be used as a weapon or only against helpless life? Explain this more, both from canon, and then how we might vary it to better serve this campaign. For the Farm that Never Stopped, that sounds like a place to discover ancient hydroponics. I'm quite interested in this, as it would allow the clan to grow their Hubba gourds more efficiently while also telling a sad tale, and possibly give them access to a bunch of WEIRD old Rakatan foodstuffs to grow (Star Wars Cruisine). The Steward who takes you for slaves sounds like a great way to first encounter the Spire's War Mind, and you have to argue your way past that somehow.\", \"question\": \"Which ancient machine of the old builders comes first? The Rakata are the cruel ancient builders, and Star Wars books and films give them many devices. Five fit this planet best.\", \"picked\": [[\"Glowing energy cubes\", \"you get small, useful things that are quick to build, and the first clue to a forgotten skill of the builders; you pay with the least strange of the five. (my pick: quick and useful, and you have already ruled that your ship's healing devices run on them; the mind prison next)\"], [\"The mind prison\", \"you get a pillar holding an old prisoner's mind, which whoever touches it must fight for their own body; you pay with much writing.\"], [\"The machine that feeds on life\", \"you get great power and a wicked choice, as it eats living things nearby; you pay with a thing that may overshadow the story.\"], [\"The farm that never stopped\", \"you get machines still sowing for dead masters, quiet and sad, and food for a clan; you pay with no fight in it.\"], [\"The steward who takes you for slaves\", \"you get an old machine that welcomes the crew and puts them to work, funny and then frightening; you pay with a scene close to the ones with the old factory mind.\"]], \"options\": [[\"Glowing energy cubes\", \"you get small, useful things that are quick to build, and the first clue to a forgotten skill of the builders; you pay with the least strange of the five. (my pick: quick and useful, and you have already ruled that your ship's healing devices run on them; the mind prison next)\"], [\"The mind prison\", \"you get a pillar holding an old prisoner's mind, which whoever touches it must fight for their own body; you pay with much writing.\"], [\"The machine that feeds on life\", \"you get great power and a wicked choice, as it eats living things nearby; you pay with a thing that may overshadow the story.\"], [\"The farm that never stopped\", \"you get machines still sowing for dead masters, quiet and sad, and food for a clan; you pay with no fight in it.\"], [\"The steward who takes you for slaves\", \"you get an old machine that welcomes the crew and puts them to work, funny and then frightening; you pay with a scene close to the ones with the old factory mind.\"]], \"subjects\": [\"the_ship\", \"technology_and_arms\", \"deep_history\", \"the_story\"], \"about\": \"the Power Cubes and the field emitter frame, the first flight that flees, and the other ancient machines\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The steward who takes the crew for slaves \"sounds like a great way to first encounter the Spire's War Mind, and you have to argue your way past that somehow\" (2026-12-29). Not designed yet. [HISWORDS:4489]",
+   "sources": {
+    "HISWORDS:4489": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:150\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Glowing energy cubes, The mind prison, The machine that feeds on life, The farm that never stopped, The steward who takes you for slaves\\nOk, glowing energy cubes, let's rule on it now. These are like Vanometric generators but much more powerful and specially adapted for Rakatan tech. Their main use for the player will be to put them into a \\\"field emitter frame\\\" that allows them to heal the ship and take from the ship's stock of Orichalcum to restore yet more of its hull. The player should be able to establish where the hull \\\"should be\\\" in this process, so it grows back to their specifications. Later uses of cubes could be to power the massive Rakatan devices. They do not produce electricity, and it's never really explained WHAT they produce or how it works. Each field emitter will have a number of cells they can affect (measured radially outwards) that will NOT cover the whole ship. The number required for the whole ship is TBD right now, but let's start with around 8. The ship's first flight should be automatic: it \\\"flees\\\" the area much to the horror of the crew onboard. So we can have it land right next to something old it can sense, a chance to obtain their first cube and know what it is. Now, for the Mind Prison: I need to know more. This sounds like a cursed object the way you defined it. Why would someone put a prisoner's mind in a pillar only to have them attack you for bodily control? There must be an advantage to this. Does it grant the ship some ability of the mind stored? Does it allow the crew to interrogate them usefully? Why is there a mind prison? Give me options to consider, then we'll rule if it's on the planet to find (at the end of a dungeon almost certainly). Same but even moreso for the Machine that Feeds on Life: what the hell is that? What can it DO other than feed on life? Can it be used as a weapon or only against helpless life? Explain this more, both from canon, and then how we might vary it to better serve this campaign. For the Farm that Never Stopped, that sounds like a place to discover ancient hydroponics. I'm quite interested in this, as it would allow the clan to grow their Hubba gourds more efficiently while also telling a sad tale, and possibly give them access to a bunch of WEIRD old Rakatan foodstuffs to grow (Star Wars Cruisine). The Steward who takes you for slaves sounds like a great way to first encounter the Spire's War Mind, and you have to argue your way past that somehow.\", \"question\": \"Which ancient machine of the old builders comes first? The Rakata are the cruel ancient builders, and Star Wars books and films give them many devices. Five fit this planet best.\", \"picked\": [[\"Glowing energy cubes\", \"you get small, useful things that are quick to build, and the first clue to a forgotten skill of the builders; you pay with the least strange of the five. (my pick: quick and useful, and you have already ruled that your ship's healing devices run on them; the mind prison next)\"], [\"The mind prison\", \"you get a pillar holding an old prisoner's mind, which whoever touches it must fight for their own body; you pay with much writing.\"], [\"The machine that feeds on life\", \"you get great power and a wicked choice, as it eats living things nearby; you pay with a thing that may overshadow the story.\"], [\"The farm that never stopped\", \"you get machines still sowing for dead masters, quiet and sad, and food for a clan; you pay with no fight in it.\"], [\"The steward who takes you for slaves\", \"you get an old machine that welcomes the crew and puts them to work, funny and then frightening; you pay with a scene close to the ones with the old factory mind.\"]], \"options\": [[\"Glowing energy cubes\", \"you get small, useful things that are quick to build, and the first clue to a forgotten skill of the builders; you pay with the least strange of the five. (my pick: quick and useful, and you have already ruled that your ship's healing devices run on them; the mind prison next)\"], [\"The mind prison\", \"you get a pillar holding an old prisoner's mind, which whoever touches it must fight for their own body; you pay with much writing.\"], [\"The machine that feeds on life\", \"you get great power and a wicked choice, as it eats living things nearby; you pay with a thing that may overshadow the story.\"], [\"The farm that never stopped\", \"you get machines still sowing for dead masters, quiet and sad, and food for a clan; you pay with no fight in it.\"], [\"The steward who takes you for slaves\", \"you get an old machine that welcomes the crew and puts them to work, funny and then frightening; you pay with a scene close to the ones with the old factory mind.\"]], \"subjects\": [\"the_ship\", \"technology_and_arms\", \"deep_history\", \"the_story\"], \"about\": \"the Power Cubes and the field emitter frame, the first flight that flees, and the other ancient machines\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: the mind prison (a pillar that holds a prisoner's mind) and the machine that feeds on life. He asked for options first: \"Why is there a mind prison? Give me options to consider, then we'll rule if it's on the planet to find\", and of the other \"What can it DO other than feed on life?\" (2026-12-29) Build neither. [HISWORDS:4489]",
+   "sources": {
+    "HISWORDS:4489": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:150\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Glowing energy cubes, The mind prison, The machine that feeds on life, The farm that never stopped, The steward who takes you for slaves\\nOk, glowing energy cubes, let's rule on it now. These are like Vanometric generators but much more powerful and specially adapted for Rakatan tech. Their main use for the player will be to put them into a \\\"field emitter frame\\\" that allows them to heal the ship and take from the ship's stock of Orichalcum to restore yet more of its hull. The player should be able to establish where the hull \\\"should be\\\" in this process, so it grows back to their specifications. Later uses of cubes could be to power the massive Rakatan devices. They do not produce electricity, and it's never really explained WHAT they produce or how it works. Each field emitter will have a number of cells they can affect (measured radially outwards) that will NOT cover the whole ship. The number required for the whole ship is TBD right now, but let's start with around 8. The ship's first flight should be automatic: it \\\"flees\\\" the area much to the horror of the crew onboard. So we can have it land right next to something old it can sense, a chance to obtain their first cube and know what it is. Now, for the Mind Prison: I need to know more. This sounds like a cursed object the way you defined it. Why would someone put a prisoner's mind in a pillar only to have them attack you for bodily control? There must be an advantage to this. Does it grant the ship some ability of the mind stored? Does it allow the crew to interrogate them usefully? Why is there a mind prison? Give me options to consider, then we'll rule if it's on the planet to find (at the end of a dungeon almost certainly). Same but even moreso for the Machine that Feeds on Life: what the hell is that? What can it DO other than feed on life? Can it be used as a weapon or only against helpless life? Explain this more, both from canon, and then how we might vary it to better serve this campaign. For the Farm that Never Stopped, that sounds like a place to discover ancient hydroponics. I'm quite interested in this, as it would allow the clan to grow their Hubba gourds more efficiently while also telling a sad tale, and possibly give them access to a bunch of WEIRD old Rakatan foodstuffs to grow (Star Wars Cruisine). The Steward who takes you for slaves sounds like a great way to first encounter the Spire's War Mind, and you have to argue your way past that somehow.\", \"question\": \"Which ancient machine of the old builders comes first? The Rakata are the cruel ancient builders, and Star Wars books and films give them many devices. Five fit this planet best.\", \"picked\": [[\"Glowing energy cubes\", \"you get small, useful things that are quick to build, and the first clue to a forgotten skill of the builders; you pay with the least strange of the five. (my pick: quick and useful, and you have already ruled that your ship's healing devices run on them; the mind prison next)\"], [\"The mind prison\", \"you get a pillar holding an old prisoner's mind, which whoever touches it must fight for their own body; you pay with much writing.\"], [\"The machine that feeds on life\", \"you get great power and a wicked choice, as it eats living things nearby; you pay with a thing that may overshadow the story.\"], [\"The farm that never stopped\", \"you get machines still sowing for dead masters, quiet and sad, and food for a clan; you pay with no fight in it.\"], [\"The steward who takes you for slaves\", \"you get an old machine that welcomes the crew and puts them to work, funny and then frightening; you pay with a scene close to the ones with the old factory mind.\"]], \"options\": [[\"Glowing energy cubes\", \"you get small, useful things that are quick to build, and the first clue to a forgotten skill of the builders; you pay with the least strange of the five. (my pick: quick and useful, and you have already ruled that your ship's healing devices run on them; the mind prison next)\"], [\"The mind prison\", \"you get a pillar holding an old prisoner's mind, which whoever touches it must fight for their own body; you pay with much writing.\"], [\"The machine that feeds on life\", \"you get great power and a wicked choice, as it eats living things nearby; you pay with a thing that may overshadow the story.\"], [\"The farm that never stopped\", \"you get machines still sowing for dead masters, quiet and sad, and food for a clan; you pay with no fight in it.\"], [\"The steward who takes you for slaves\", \"you get an old machine that welcomes the crew and puts them to work, funny and then frightening; you pay with a scene close to the ones with the old factory mind.\"]], \"subjects\": [\"the_ship\", \"technology_and_arms\", \"deep_history\", \"the_story\"], \"about\": \"the Power Cubes and the field emitter frame, the first flight that flees, and the other ancient machines\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Older texts say \"smart metal\", \"smartsteel\" and \"live-pattern metal\". They are orichalc: he asked \"So should Smartsteel be the new metal we just named?\", and the Conductor answered yes unless he objects. No objection is on record. [SAID:1475] [RCWALK:9]",
    "sources": {
     "SAID:1475": {
@@ -1632,7 +1699,7 @@
    }
   },
   {
-   "statement": "Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps \"slowly repaired themselves\" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:86] [HISWORDS:4050]",
+   "statement": "Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps \"slowly repaired themselves\" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. His card of 2026-12-27 says the same of all four clashes with the sources. [RAKATA:123-126] [WARWORDS:86] [HISWORDS:4411]",
    "sources": {
     "RAKATA:123-126": {
      "file": "design/RimStarWars/canon_references/rakata/description.md",
@@ -1649,7 +1716,7 @@
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
      ]
     },
-    "HISWORDS:4050": {
+    "HISWORDS:4411": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#2\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yours, with a hint of the Force\", \"question\": \"YOUR STORY OR THE STAR WARS SOURCES. The Rakata, the ancient builders, are in Star Wars books and games. There, their ruins mend themselves, their machines run on the Force, archives explain everything, and their cruelty is known from the start. In your story metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were. Which wins?\", \"picked\": [[\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"]], \"options\": [[\"Your story, in all four (Recommended)\", \"Why: one clear world, and the slow discovery stays the heart of the campaign. Costs: some fans will notice the differences. Recommended because everything built so far rests on it.\"], [\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"], [\"Yours, with one small archive\", \"Why: some players want to read. One broken record gives a few true lines about the builders. Costs: it tells part of what the clan should find out alone, and you must approve each line.\"]], \"subjects\": [\"deep_history\", \"technology_and_arms\"], \"about\": \"his story of the Rakata wins over the Star Wars sources, with a hint of the Force\"}"
@@ -1681,9 +1748,9 @@
    }
   },
   {
-   "statement": "Materials serve \"recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials\". The planet does not hold every mineral: \"a planet mining out every possible interesting mineral makes no sense\". Some materials come only by trade, which \"connects you to the greater Star Wars universe\". (2026-10-09) [HISWORDS:1582]",
+   "statement": "Materials serve \"recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials\". The planet does not hold every mineral: \"a planet mining out every possible interesting mineral makes no sense\". Some materials come only by trade, which \"connects you to the greater Star Wars universe\". (2026-10-09) [HISWORDS:1897]",
    "sources": {
-    "HISWORDS:1582": {
+    "HISWORDS:1897": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791554980660441151:ownerSaid\", \"at\": \"2026-10-09T14:09:40Z\", \"kind\": \"ledger\", \"words\": \"1+3. Having some materials only be tradable connects you to the greater Star Wars universe. And having a planet mining out every possible interesting mineral makes no sense, so salvage routes make a great deal of sense. But your comment about FOR THIS GAME, it's mostly about recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials. A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough! But then there's the shiny new Empire with all of its modern tech side-by-side, and you can salvage there stuff too, but the systems aren't greatly compatible.\", \"subjects\": [\"technology_and_arms\", \"trade_fuel_and_water\", \"deep_history\", \"the_game\"], \"about\": \"rare materials come by trade and salvage; repair is the game\", \"context\": \"Said of the Star Wars materials and where they come from.\", \"ticket\": \"CANON_MATERIALS_DESIGN_1\"}"
@@ -1692,9 +1759,9 @@
    }
   },
   {
-   "statement": "Salvage has two sources: \"old broken salvage from massive mining companies and ANCIENT war fleets\", and \"the shiny new Empire\". They differ in place, damage and look only; a part of either fits any build. (2026-10-09) [HISWORDS:1582-1583] [CANONMAT:98-99]",
+   "statement": "Salvage has two sources: \"old broken salvage from massive mining companies and ANCIENT war fleets\", and \"the shiny new Empire\". They differ in place, damage and look only; a part of either fits any build. (2026-10-09) [HISWORDS:1897-1898] [CANONMAT:98-99]",
    "sources": {
-    "HISWORDS:1582-1583": {
+    "HISWORDS:1897-1898": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791554980660441151:ownerSaid\", \"at\": \"2026-10-09T14:09:40Z\", \"kind\": \"ledger\", \"words\": \"1+3. Having some materials only be tradable connects you to the greater Star Wars universe. And having a planet mining out every possible interesting mineral makes no sense, so salvage routes make a great deal of sense. But your comment about FOR THIS GAME, it's mostly about recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials. A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough! But then there's the shiny new Empire with all of its modern tech side-by-side, and you can salvage there stuff too, but the systems aren't greatly compatible.\", \"subjects\": [\"technology_and_arms\", \"trade_fuel_and_water\", \"deep_history\", \"the_game\"], \"about\": \"rare materials come by trade and salvage; repair is the game\", \"context\": \"Said of the Star Wars materials and where they come from.\", \"ticket\": \"CANON_MATERIALS_DESIGN_1\"}",
@@ -1711,9 +1778,20 @@
    }
   },
   {
-   "statement": "The clan melts salvage again aboard. Durasteel is \"just steel + a mineral\", and the mineral is zersium. (2026-10-09) [HISWORDS:1594] [CANONMAT:223]",
+   "statement": "Imperial armour holds a tracker, and to have it \"means the Empire finds you almost immediately\", until a Jawa takes the tracker out. That needs \"some tech work and building to be able to safely withdraw the tracker without blowing up the armor (and possibly the Jawa)\". A tracker that is out can be hidden in somebody else's cave (his answer of 2026-12-29). [HISWORDS:4502]",
    "sources": {
-    "HISWORDS:1594": {
+    "HISWORDS:4502": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:290\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"It gives you away until a Jawa removes its tracker\\nAnd giving you away means the Empire finds you almost immediately. It should require some tech work and building to be able to safely withdraw the tracker without blowing up the armor (and possibly the Jawa)\", \"question\": \"Does stolen Imperial armour give you away? Stormtrooper plate is the strongest armour a young clan can take, and every won fight against the Empire leaves a set on the ground.\", \"picked\": [[\"It gives you away until a Jawa removes its tracker\", \"you get armour that helps the Empire find you until you pull the tracker out at a bench, and a tracker you can hide in somebody else's cave; you pay with one more thing to know. (my pick: it is real Jawa work)\"]], \"options\": [[\"It gives you away until a Jawa removes its tracker\", \"you get armour that helps the Empire find you until you pull the tracker out at a bench, and a tracker you can hide in somebody else's cave; you pay with one more thing to know. (my pick: it is real Jawa work)\"], [\"It falls apart, because it was fitted to one man\", \"you get no early leap in armour; you pay with dull looting.\"], [\"Leave it as it is\", \"you get nothing to build; you pay with a crew that soon looks like the Empire and is hard to hurt.\"]], \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"Imperial armour gives the clan away almost at once until its tracker is safely out\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan melts salvage again aboard. Durasteel is \"just steel + a mineral\", and the mineral is zersium. (2026-10-09) [HISWORDS:1909] [CANONMAT:223]",
+   "sources": {
+    "HISWORDS:1909": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/canon_materials_design_2026-10-09.md:36.w1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Re-melt salvage, but durasteel is just steel + a mineral, so that seems like it could fit on the ship smelter too?\", \"subjects\": [\"technology_and_arms\", \"the_ship\"], \"about\": \"the ship smelter re-melts salvage and perhaps makes durasteel\"}"
@@ -1728,21 +1806,21 @@
    }
   },
   {
-   "statement": "\"Duranium and Doonium are mostly salvage and possibly rare trade.\" Doonium comes also from the ore of asteroids, smelted aboard with glower crust: \"More lore than anything else but connects them\". (2026-10-09) [HISWORDS:1595] [HISWORDS:1586] [HISWORDS:1600]",
+   "statement": "\"Duranium and Doonium are mostly salvage and possibly rare trade.\" Doonium comes also from the ore of asteroids, smelted aboard with glower crust: \"More lore than anything else but connects them\". (2026-10-09) [HISWORDS:1910] [HISWORDS:1901] [HISWORDS:1915]",
    "sources": {
-    "HISWORDS:1595": {
+    "HISWORDS:1910": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/canon_materials_design_2026-10-09.md:62.w1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I've ruled this before. All three will exist. Duranium and Doonium are mostly salvage and possibly rare trade.\", \"subjects\": [\"technology_and_arms\", \"trade_fuel_and_water\"], \"about\": \"duranium and doonium are mostly salvage and possibly rare trade\", \"context\": \"He was speaking of the canon metals of the game.\"}"
      ]
     },
-    "HISWORDS:1586": {
+    "HISWORDS:1901": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791563989778050191:ownerSaid\", \"at\": \"2026-10-09T16:39:49Z\", \"kind\": \"ledger\", \"words\": \"Also asteroid ore\", \"subjects\": [\"technology_and_arms\", \"the_world\"], \"about\": \"ore also comes from asteroids\", \"context\": \"Said of the Star Wars materials.\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
      ]
     },
-    "HISWORDS:1600": {
+    "HISWORDS:1915": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/ASTEROID_DESERT_ORES_1.md:6.1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"More lore than anything else but connects them\", \"subjects\": [\"technology_and_arms\"], \"about\": \"Asteroid crust in doonium is mostly lore that connects them\", \"context\": \"Glower crust as an ingredient of doonium.\"}"
@@ -1807,9 +1885,9 @@
    }
   },
   {
-   "statement": "Each metal has its best work: durasteel for hulls and blast doors, plasteel for droid shells and prosthetics, plastoid for sealed suits, duranium for large frames, doonium for reactor and ship cores, cortosis to absorb energy, kyber to focus the Force. A different metal also serves, less well: beyond the old hard uses \"they are usually interchangeable\", and only \"unusual attributes\" make a new hard need. (Card of 2026-10-11) [HISWORDS:1642] [CANONMAT:426-437] [CANONMAT:262-269]",
+   "statement": "Each metal has its best work: durasteel for hulls and blast doors, plasteel for droid shells and prosthetics, plastoid for sealed suits, duranium for large frames, doonium for reactor and ship cores, cortosis to absorb energy, kyber to focus the Force. A different metal also serves, less well: beyond the old hard uses \"they are usually interchangeable\", and only \"unusual attributes\" make a new hard need. (Card of 2026-10-11) [HISWORDS:1964] [CANONMAT:426-437] [CANONMAT:262-269]",
    "sources": {
-    "HISWORDS:1642": {
+    "HISWORDS:1964": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/canon_materials_design_2026-10-09.md:419.w1\", \"at\": \"2026-10-11T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The uses that were hard requirements remain. But beyond those they are usually interchangeable. Only where unusual attributes beyond the standard mechanical parameters can make a hard requirement.\", \"subjects\": [\"technology_and_arms\"], \"about\": \"metals are usually interchangeable, except for unusual attributes\", \"context\": \"He was speaking of which canon metal each machine or item needs.\"}"
@@ -1883,9 +1961,9 @@
    }
   },
   {
-   "statement": "Bronzium is not in the game: \"Too close to just bronze. Lame. Drop from game.\" (2026-10-09) [HISWORDS:1603]",
+   "statement": "Bronzium is not in the game: \"Too close to just bronze. Lame. Drop from game.\" (2026-10-09) [HISWORDS:1918]",
    "sources": {
-    "HISWORDS:1603": {
+    "HISWORDS:1918": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791576157630672202:ownerSaid\", \"at\": \"2026-10-09T20:02:37Z\", \"kind\": \"ledger\", \"words\": \"Too close to just bronze. Lame. Drop from game.\", \"subjects\": [\"technology_and_arms\"], \"about\": \"too close to bronze, dropped from the game\", \"context\": \"Said of one of the Star Wars materials; its name is not recorded here.\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
@@ -1894,9 +1972,9 @@
    }
   },
   {
-   "statement": "Two kinds of threat ask for gear: no air, in liquid or in the vacuum, and extreme heat or cold. The people who live beside a threat make their own gear against it. The gear has three levels, cheap, moderate and deluxe, and the deluxe set serves in space too (2026-09-25). [HISWORDS:1226]",
+   "statement": "Two kinds of threat ask for gear: no air, in liquid or in the vacuum, and extreme heat or cold. The people who live beside a threat make their own gear against it. The gear has three levels, cheap, moderate and deluxe, and the deluxe set serves in space too (2026-09-25). [HISWORDS:1503]",
    "sources": {
-    "HISWORDS:1226": {
+    "HISWORDS:1503": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-25T23:47:39Z@56:ownerSaid\", \"at\": \"2026-09-25T23:47:39Z\", \"kind\": \"ledger\", \"words\": \"There's vac/liquid (no air), extreme heat/cold (temp threat). Those are the two axes. Space suits are well known. Locals make their own. Vary them along that axis. Cheap tier, moderate tier, then delux set (all the way to space).\", \"subjects\": [\"technology_and_arms\", \"faces_hair_and_clothes\", \"biome_the_scald\", \"the_world\"], \"about\": \"suits vary by lack of air, heat or cold, in three tiers\", \"context\": \"The ticket is the dive maps of the seas.\", \"ticket\": \"SEA_DIVE_MAPS_BUILD_1\"}"

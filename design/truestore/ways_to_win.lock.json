@@ -39,6 +39,17 @@
    }
   },
   {
+   "statement": "Every way off the planet needs the Star Drive of the War Lab, with one exception: \"Every other way requires the Star Drive EXCEPT the strange gate in the asteroids that answers the magnetic pulse\" (2026-12-29). So the Hutts' passage, the way out by force and the grand coalition need the drive too, and to blow up the lab closes them all. [HISWORDS:4485]",
+   "sources": {
+    "HISWORDS:4485": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:101\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Only the star drive is lost\\nEvery other way requires the Star Drive EXCEPT the strange gate in the asteroids that answers the magnetic pulse.\", \"question\": \"If you blow up the war lab, is every way off the planet closed? You said of the bomb that destroys the lab and its star drive: \\\"blow it up cleanly and stay trapped\\\". The game also has other ways to leave, such as the strange portal among the asteroids.\", \"picked\": [[\"Only the star drive is lost\", \"you get the other ways off still open; you pay with \\\"trapped\\\" meaning less. (my pick: your many ways to win stay alive)\"]], \"options\": [[\"Only the star drive is lost\", \"you get the other ways off still open; you pay with \\\"trapped\\\" meaning less. (my pick: your many ways to win stay alive)\"], [\"Every way off closes\", \"you get a true chosen ending, where the clan saves the planet and stays; you pay with a very heavy price, which the game must warn about.\"]], \"subjects\": [\"ways_to_win\", \"the_road_to_the_war_lab\"], \"about\": \"to destroy the War Lab closes each way off the planet except the strange gate in the asteroids\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Victory has no single track. There are several endings, and each is shut by standing, a quest or a threat, never by a growth of power. [PATHS:28] [PATHS:34]",
    "sources": {
     "PATHS:28": {
@@ -668,18 +679,18 @@
    }
   },
   {
-   "statement": "OPEN: whether \"stay trapped\" also closes the other ways on this page. No text closes them until he says so. [LAB:69] [GANSWERS:5]",
+   "statement": "\"Stay trapped\" is so: with the lab the Star Drive is lost, and each way on this page that leaves the planet is closed, except the gate (2026-12-29). [HISWORDS:4485] [LAB:69]",
    "sources": {
+    "HISWORDS:4485": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:101\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Only the star drive is lost\\nEvery other way requires the Star Drive EXCEPT the strange gate in the asteroids that answers the magnetic pulse.\", \"question\": \"If you blow up the war lab, is every way off the planet closed? You said of the bomb that destroys the lab and its star drive: \\\"blow it up cleanly and stay trapped\\\". The game also has other ways to leave, such as the strange portal among the asteroids.\", \"picked\": [[\"Only the star drive is lost\", \"you get the other ways off still open; you pay with \\\"trapped\\\" meaning less. (my pick: your many ways to win stay alive)\"]], \"options\": [[\"Only the star drive is lost\", \"you get the other ways off still open; you pay with \\\"trapped\\\" meaning less. (my pick: your many ways to win stay alive)\"], [\"Every way off closes\", \"you get a true chosen ending, where the clan saves the planet and stays; you pay with a very heavy price, which the game must warn about.\"]], \"subjects\": [\"ways_to_win\", \"the_road_to_the_war_lab\"], \"about\": \"to destroy the War Lab closes each way off the planet except the strange gate in the asteroids\"}"
+     ]
+    },
     "LAB:69": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md",
      "text": [
       "- Asked if the crew may take the old star drive out of the War Lab: \"Going for the star drive also starts the walking cycle for the enemy causing the release on the world but allowing the players to leave. Or they blow it up cleanly and stay trapped. Or use the strange portal in the asteroids.\" (\"Walking\" is read as waking.)"
-     ]
-    },
-    "GANSWERS:5": {
-     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
-     "text": [
-      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
      ]
     }
    }
@@ -709,9 +720,9 @@
    }
   },
   {
-   "statement": "The clan can give the Empire the ship, and that is no win: \"They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok.\" (2026-12-23) [HISWORDS:3555]",
+   "statement": "The clan can give the Empire the ship, and that is no win: \"They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok.\" (2026-12-23) [HISWORDS:3911]",
    "sources": {
-    "HISWORDS:3555": {
+    "HISWORDS:3911": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_017fSddfrsR983VpXQR3GsPn#1\", \"at\": \"2026-12-23T18:51:47Z\", \"kind\": \"card\", \"words\": \"They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok.\", \"subjects\": [\"factions\", \"ways_to_win\", \"the_ship\"], \"about\": \"give the Empire the ship: they keep it, you live on\", \"question\": \"FACTIONS. You said everyone has a price, and the Empire's price is your ship. The ship is also your home and the heart of the campaign.  What happens if you really hand the ship to the Empire?\", \"options\": [[\"You can steal it back (Recommended)\", \"Why: losing it starts a story. Your clan walks away alive, and the ship stands in an Imperial yard. Buys: the greatest heist in the game. Costs: a yard to build, and a game without a ship until then. Recommended: theft is what Jawas do.\"], [\"The game ends there\", \"Why: a true price. Buys: a dark, clear ending of its own, and little to build. Costs: nobody picks it except by despair, so it is hardly a choice.\"], [\"They take part of it\", \"Why: a price you can survive. They strip an engine or a hall and leave. Buys: a real choice each time. Costs: it is less than what you said they want.\"], [\"They keep it; you go on\", \"Why: the clan outlives its ship. Buys: a hard second life on the ground. Costs: most of the campaign needs the ship, so much of it would stop.\"]]}"

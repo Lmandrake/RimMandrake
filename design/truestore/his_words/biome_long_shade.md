@@ -1,44 +1,66 @@
 # His own words: The Long Shade
 
-33 messages and card answers of the user, letter for letter, the newest first. `../biome_long_shade.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+35 messages and card answers of the user, letter for letter, the newest first. `../biome_long_shade.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 43: 2026-12-23: only a thirsty young sarlacc swallows people
-- line 53: 2026-12-23: Long Shade alone has a plain dead hauler; campaign swaps sandcrawler
-- line 63: 2026-12-23: the mod alone gets a plain dead hauler
-- line 71: 2026-12-23: Long Shade: animals dash from shadow to shadow by habit
-- line 81: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
-- line 91: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
-- line 103: 2026-11-22: the Long Shade's draw is black chitin and the shade mast
-- line 113: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
-- line 123: 2026-11-10: the colony may negotiate with the clan to keep the crawler
-- line 133: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
-- line 143: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
-- line 151: 2026-10-20: Long Shade: shade is the currency, every crossing a gamble
-- line 157: 2026-10-04: solar mirrors become a full mod of their own
-- line 165: 2026-09-29: animals do not vanish; some sign shows what happened to them
-- line 171: 2026-09-29: some shady spots may not be natural
-- line 179: 2026-09-29: strict dashing animals and a more interesting shade
-- line 187: 2026-09-29: the tazzok should be more red
-- line 195: 2026-09-29: the vrekka should be a bit darker
-- line 203: 2026-09-29: the skiralim keeps its art and gets a new description
-- line 211: 2026-09-29: the maidenbloom is tinted a little greener
-- line 219: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
-- line 227: 2026-09-29: leave the belief idea of the Long Shade for now
-- line 235: 2026-09-29: no sundial line and no farm on the horizon
-- line 243: 2026-09-29: the sound of heat follows the camera
-- line 249: 2026-09-29: the Long Shade has a perpetual golden sunset
-- line 255: 2026-09-29: sun and shade follow geometry alone, no heat per biome
-- line 261: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
-- line 267: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
-- line 275: date not recorded: He favoured the ship awning if it was feasible.
-- line 283: date not recorded: the heat of the sun is no new kind of heat
-- line 291: date not recorded: The cave lemming moves to the ice and needs a new name.
-- line 299: date not recorded: the plant is called Maidenbloom, not Middenbloom
-- line 307: date not recorded: parasols, shade tents and shield generators cast real shade
+- line 45: 2026-12-29: the storms of the wall reach the Long Shade only at its edge, and never on the first landing
+- line 55: 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+- line 65: 2026-12-23: only a thirsty young sarlacc swallows people
+- line 75: 2026-12-23: Long Shade alone has a plain dead hauler; campaign swaps sandcrawler
+- line 85: 2026-12-23: the mod alone gets a plain dead hauler
+- line 93: 2026-12-23: Long Shade: animals dash from shadow to shadow by habit
+- line 103: 2026-12-22: Long Shade: the Shade Tithe and Shadow Walk rites go
+- line 113: 2026-12-22: Long Shade: no smoke haze, no shade tricks learned from animals
+- line 125: 2026-11-22: the Long Shade's draw is black chitin and the shade mast
+- line 135: 2026-11-21: shade against direct sun is one planet-wide rule, not one biome's
+- line 145: 2026-11-10: the colony may negotiate with the clan to keep the crawler
+- line 155: 2026-11-10: a false shadow can be suspected by looking, confirmed by inspecting
+- line 165: 2026-11-10: overheating colonists seek shade in every biome; beasts know shade best
+- line 173: 2026-10-20: Long Shade: shade is the currency, every crossing a gamble
+- line 179: 2026-10-04: solar mirrors become a full mod of their own
+- line 187: 2026-09-29: animals do not vanish; some sign shows what happened to them
+- line 193: 2026-09-29: some shady spots may not be natural
+- line 201: 2026-09-29: strict dashing animals and a more interesting shade
+- line 209: 2026-09-29: the tazzok should be more red
+- line 217: 2026-09-29: the vrekka should be a bit darker
+- line 225: 2026-09-29: the skiralim keeps its art and gets a new description
+- line 233: 2026-09-29: the maidenbloom is tinted a little greener
+- line 241: 2026-09-29: the shadespire keeps its husk-like fruits but turns dull green
+- line 249: 2026-09-29: leave the belief idea of the Long Shade for now
+- line 257: 2026-09-29: no sundial line and no farm on the horizon
+- line 265: 2026-09-29: the sound of heat follows the camera
+- line 271: 2026-09-29: the Long Shade has a perpetual golden sunset
+- line 277: 2026-09-29: sun and shade follow geometry alone, no heat per biome
+- line 283: 2026-09-27: cephalope is a deadly sand swimmer, renamed; ultracactus is his own
+- line 289: 2026-09-27: deep sand is a whole terrain, some Long Shade, much Stillsand
+- line 297: date not recorded: He favoured the ship awning if it was feasible.
+- line 305: date not recorded: the heat of the sun is no new kind of heat
+- line 313: date not recorded: The cave lemming moves to the ice and needs a new name.
+- line 321: date not recorded: the plant is called Maidenbloom, not Middenbloom
+- line 329: date not recorded: parasols, shade tents and shield generators cast real shade
+
+### 2026-12-29: the storms of the wall reach the Long Shade only at its edge, and never on the first landing
+
+Asked: May the wall's storms reach the Long Shade? The Long Shade is the land of long shadows at the edge of day. It is the most common ground near the wall, and so far it is kept calm.
+
+> He picked: Only at its edge beside the wall, and never on the first landing
+
+The option "Only at its edge beside the wall, and never on the first landing" said: you get calm over most of the Long Shade and great storms where it meets the wall; you pay with a calm land that is not calm everywhere. (my pick: the storms show up where the wall is)
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:317`; also in `the_world.md`
+
+### 2026-12-29: what animals eat where nothing grows: more flat ground cover, and no judgement before he walks each biome
+
+Asked: What do animals eat where nothing grows? The three seas and the tar lake, the Sump, have no plant that an animal can eat, so their grazing animals starve in about a month. The Long Shade and the sick land of the Contagion grow food, but far too little.
+
+The options that he saw: (1) They graze the place itself; (2) Edible plants everywhere; (3) Leave it
+
+> It's entirely possible that many places need many more "very low ground cover" plants, more like a biofilm coating such as mosses, lichens, or extremely flat coverings. The Sump for sure: any biome we haven't visually walked yet may not even have its full roster of plants yet. The Long Shade's animals should need little food, metabolism is another knob on this equation. Contagion, the animals are continually eating each other as well as the sickly plants. I was just starting to look at the Contagion and had asked for a redo of that ecosystem to vastly increase its plant cover and cause them to grow in contiguous regions. So yes, the biomes are almost certainly not ready for this assessment yet, but good job setting it up. We will rerun it after we visually walk them all. If you want, go ahead and make a report now: grab a single snapshot of a "typical image" of each biome that includes its plants and surface as depicted today. Then I will quickly rule on what needs to change. Include a list of the plants in the biome as well.
+
+as a design page recorded it, 2026-12-29, 1:36 PM PST, `doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:29`; also in `biomes_overview.md`, `creatures.md`, `biome_the_sump.md`, `biome_contagion.md`, `biome_grey_sea.md`, `biome_twilight_sea.md`, `biome_the_scald.md`
 
 ### 2026-12-23: only a thirsty young sarlacc swallows people
 

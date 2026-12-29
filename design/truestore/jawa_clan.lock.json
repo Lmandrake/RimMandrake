@@ -690,6 +690,17 @@
    }
   },
   {
+   "statement": "Narrow passages for Jawas run inside walls, half a wall square wide, so two can run side by side; a lone one sits in one half, never the middle. The player draws by dragging: straight across another passage makes a bridge, a turn into it or a stop in it joins the two, and a drag out onto a floor makes a small door. Passages can join crawl spaces and air ducts. He took these rules, and can change them after trying (2026-12-29). [HISWORDS:4508]",
+   "sources": {
+    "HISWORDS:4508": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:370\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Take these rules\", \"question\": \"Are the rules for drawing small Jawa passages right? Jawas can have passages built inside walls, half a wall square wide, so two can run side by side; a lone one sits in one half, never the middle. You draw by dragging. Drag straight across another passage and you make a bridge; turn into it or stop in it and the two join. Drag out onto a floor and you make a small door. Passages can also join crawl spaces and air ducts.\", \"picked\": [[\"Take these rules\", \"you get the build going on now; you pay with joins that may happen by accident. (my pick: they are few and simple, and you can change them after trying)\"]], \"options\": [[\"Take these rules\", \"you get the build going on now; you pay with joins that may happen by accident. (my pick: they are few and simple, and you can change them after trying)\"], [\"A held key chooses join or cross\", \"you get no accidental joins; you pay with one more thing to learn.\"], [\"Wait until you try it in the game\", \"you get to judge whether half a square is too fiddly to draw; you pay with the build waiting for you.\"]], \"subjects\": [\"jawa_clan\"], \"about\": \"the rules for drawing the narrow Jawa passages are taken\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The order of work on Jawa homes is \"1 then 2 then 3 then 4\": the warren home, the piles of storage, scavenging in the field, their own gear. Also: \"the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones.\" (2026-12-25) [HISWORDS:4266]",
    "sources": {
     "HISWORDS:4266": {

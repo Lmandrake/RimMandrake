@@ -1,12 +1,12 @@
 # The game: what the player plays
 
-What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Other pages: `INDEX.md`.
+What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Other pages: `INDEX.md`.
 
 ## The premise
 
 - A Jawa scavenger clan on the desert world Ash'karr breaks into the oldest hulk in a Hutt discard yard, an ancient Rakatan vessel, and wakes it by pressing a Jawa mind into its empty core. [CAMPAIGN:11-14]
-- The game opens with the alarm already ringing. The founders came only to strip the vessel, and "the ship woke by itself" (his card of 2026-12-26). They have a few hours to take fuel from nearby husks, fix wiring and launch. [HISWORDS:4397] [CAMPAIGN:17-19] [OWNER:13246]
-- After the launch the player chooses where the ship sets down, inside the reach of the first flight: 40 tiles of the world map. Seven biomes lie in that ring: the Stillsand, the Cracked Lands, the Leaning Scrub, the Contagion, Warscar, the Greentide and the Miasma. Farther places are earned with better engines. [OWNER:13244] [OWNER:13341]
+- The game opens with the alarm already ringing. The founders came only to strip the vessel, and "the ship woke by itself" (his card of 2026-12-26). They have a few hours to take fuel from nearby husks, fix wiring, and then the ship launches by itself (his words of 2026-12-29). [HISWORDS:4397] [CAMPAIGN:17-19] [OWNER:13246] [HISWORDS:4489]
+- The ship chooses the first landing place itself: it "flees" the yard and lands "right next to something old it can sense" (his words of 2026-12-29; they replace the choice by the player). The reach of the first flight is 40 tiles of the world map. Seven biomes lie in that ring: the Stillsand, the Cracked Lands, the Leaning Scrub, the Contagion, Warscar, the Greentide and the Miasma. Farther places are earned with better engines. [HISWORDS:4489] [OWNER:13244] [OWNER:13341]
 - From then on the ship is home, the Hutts are furious and the Empire watches from orbit. Keeping the ship flying is the campaign. [CAMPAIGN:20-21]
 - The feel is Firefly, Battlestar Galactica, the Oregon Trail in space, and a scientific expedition that crosses an unexplored world. [CAMPAIGN:23-24]
 - The names of record: the planet is Ash'karr, "The Sundered"; the scenario is Flight of the Utinni; the ship is The Utinni, whose old name is Kolyska. [CAMPAIGN:109-112]
@@ -30,7 +30,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Seven questions test every mod, system and reward: is it a parallel ladder; does it remove a limit or impose a dependency; does it scale without end; does it weaken crew composition; does it bypass fuel, space, risk, time, mood or scarcity; can it be reduced to one authored exception; does it make the ship more or less necessary. [CAMPAIGN:43-46]
 - A large library of cosmetic and flavour content is welcome. Only what raises the ceiling of capability gets scrutiny. [CAMPAIGN:47-49]
 - A mechanic works by the physical conditions where it acts (sun angle, heat, water, fire, ground, roof, food), not by the biome it is in. [PRINCIPLES:14]
-- A choice in a campaign quest is a deed too: a Jawa carries a thing to a spot and sets it down, "in all seven" quests (his card of 2026-12-27; `the_story.md`). [HISWORDS:4436]
+- A choice in a campaign quest is a deed too: a Jawa carries a thing to a spot and sets it down, "in all seven" quests (his card of 2026-12-27; `the_story.md`). The talk with the war mind of the Spire is in words from a list (2026-12-29). [HISWORDS:4436] [HISWORDS:4512]
 - A dangerous mechanic is on by default on every map where its conditions hold. Each mechanic has a plain on/off switch in Mod Settings, with no biome in it. (2026-11-21) [HISWORDS:3175]
 - A visible effect with no meaning in play is removed. An effect that suggests harm matches a real harm that the player can read. [PRINCIPLES:34] [PRINCIPLES:54]
 - Do not design creatures and plants mainly as warnings: "Too much focus on constant advanced warning... Players arent that into it." (2026-09-29) [HISWORDS:1653]
@@ -43,6 +43,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - After each landing the Empire searches for the ship up a ladder: probe droid, scouts, strike team. [BIOMES:128]
 - PROPOSED (built, not judged by him): above the strike team the ladder has three more steps. A cordon of ion weapons aims at the ship itself and stops its engine for hours, never for good; then comes a breach by two raids of different kinds at once; and last a bombardment from orbit, which only a move answers. [LADDER:105-108]
 - Cover slows the search and never stops it: the player can always buy time, never safety. No biome is a free hideout. [CAMPAIGN:55-57] [BIOMES:132]
+- Apart from the Empire, only the deeds of the clan open new kinds of danger, such as a second flight or a better engine. No danger opens on a set day. "If a player wants to take it slow, that's ok, but the escalating Empire raids will not really allow much of a slow feeling to be honest." (2026-12-29) [HISWORDS:4492]
 - One step of cover makes each search wait about 1.4 times longer. Full dark, canopy, steam, fog and rock walls are one step each, and steps on one tile add up. The Abyss's Dark and the sea floor are the top level. [BIOMES:129-131]
 - Cover is what is on the tile at that moment: a blast, a burn or a lit ship removes it while it lasts. [BIOMES:132]
 - The Hutt ledger is the pressure of money and crime: the Hutts want the ship back and they want paying. Their anger is strong and can be recovered. [CAMPAIGN:59-60]

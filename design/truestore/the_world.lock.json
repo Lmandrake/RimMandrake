@@ -59,9 +59,9 @@
    }
   },
   {
-   "statement": "There is no morning, no evening and no night time: \"There is no morning and night on this world\" (2026-12-22). No event and no text may wait for a morning or say that a thing rises in the dark (2026-12-24). [HISWORDS:3526]",
+   "statement": "There is no morning, no evening and no night time: \"There is no morning and night on this world\" (2026-12-22). No event and no text may wait for a morning or say that a thing rises in the dark (2026-12-24). [HISWORDS:3882]",
    "sources": {
-    "HISWORDS:3526": {
+    "HISWORDS:3882": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_019VAwJy4iztUeuQDHawWL7Y#2\", \"at\": \"2026-12-23T06:56:42Z\", \"kind\": \"card\", \"words\": \"There is no morning and night on this world, si it's just occasionally a new one rises up out of the ground or other surface\", \"subjects\": [\"creatures\", \"the_world\"], \"about\": \"no morning or night here; now and then a new Watcher rises\", \"question\": \"Unsettling Watchers gather around your landed ship over several days. How do they get from far away to near you?\", \"options\": [[\"Unseen moves, morning count (Recommended)\", \"Why: they never move on screen. Look away and back, and they are nearer; each dawn there are more. Cost: careful rules, so it never feels like a fault. My pick: it is the story players retell, and the base game already does it with one horror.\"], [\"New ones rise\", \"Why: nobody moves, but each morning the ring is fuller and tighter. Easy to read, a count you dread. Cost: a slow scare that some will not notice.\"], [\"At night, by the sleepers\", \"Why: they stand outside the wall nearest a bed and are gone at dawn, leaving marks. Buys a reason for lamps. Cost: weak in places that are always dark.\"], [\"Onto the ship\", \"Why: the ship is home, so one watching from a corridor is the strongest shock. Cost: it breaks the rule that each kind keeps to its own ground.\"]]}"
@@ -118,9 +118,9 @@
    }
   },
   {
-   "statement": "Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). [HISWORDS:2066] [PHYSAUD:137-141]",
+   "statement": "Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). [HISWORDS:2411] [PHYSAUD:137-141]",
    "sources": {
-    "HISWORDS:2066": {
+    "HISWORDS:2411": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792559847214328725:byCard\", \"at\": \"2026-10-21T05:17:27Z\", \"kind\": \"ledger\", \"words\": \"Rings on the shipping lists -> Ship the Rings\", \"subjects\": [\"the_world\"], \"about\": \"the planet's rings ship with the game\", \"ticket\": \"PLANET_RINGS_RESTORE_DEBRIS_STILL_IN_ORBIT\"}"
@@ -201,9 +201,9 @@
    }
   },
   {
-   "statement": "Mountains cast shadows \"much larger than short walls would\", by the sun's angle (2026-11-27). They are drawn as a soft dark band on the ground, and to plan for unwanted mountain shade is a major concern of the player (2026-11-28). [HISWORDS:2974]",
+   "statement": "Mountains cast shadows \"much larger than short walls would\", by the sun's angle (2026-11-27). They are drawn as a soft dark band on the ground, and to plan for unwanted mountain shade is a major concern of the player (2026-11-28). [HISWORDS:3326]",
    "sources": {
-    "HISWORDS:2974": {
+    "HISWORDS:3326": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01NJ44zUGGtDJueVs38zkaat#3\", \"at\": \"2026-11-28T05:31:41Z\", \"kind\": \"card\", \"words\": \"I'd like it to remain as part of Direct Sun, as an addition to the obvious shade induced by hard walls. We should also add shadows cast by mountain-covered squares that are much larger than short walls would, so you get a feel for said mountain on the map depending on the sun angle. Very cool! So Tree Shade + Direct sun + mountain shade should all receive this design attention now to bring it to a full modern design with tests, etc.\", \"subjects\": [\"the_world\", \"art_and_look\"], \"about\": \"tree shade stays in Direct Sun, with much larger shadows cast by mountains\", \"question\": \"You wrote tonight: 'I think making tree shade might be a timely pre-design or design-adaptation project, given we worked on it and it technically touches all of our biome mods'. What exists: tree shade is a part of Direct Sun, the one heat-and-shade model for every map. Its code sits in two mods, Creature Behaviors and Environmental Hazards. Three design files describe it. Four parked tickets plan to move it into its own mod. On Nov 26 you called Direct Sun 'an essential mod that's quite welcome to develop alongside us'. It has no place in the mod pipeline yet: no vision, no bars, no version. The Designer is the role that writes a mod's vision and bars. What form should the tree shade project take?\", \"options\": [[\"Design it as its own mod (Recommended)\", \"Why: tree shade is designed and half built, so an idea file is too little. The Designer gathers Direct Sun, shade and tree crowns into one mod design with a first version and bars. Design text only; the build waits for your one-mod order. Costs one Designer run and its questions to you. Recommended: I agree with you, in this form.\"], [\"Concept file only\", \"Why: the cheapest safe record. I write all that is known into one Pre-Design Concept file, and it sleeps until you pick it. Costs minutes. But that store is for ideas nobody designed, and tree shade has three design files, so this adds a fourth place to read and moves nothing.\"], [\"Adapt each biome design\", \"Why: it touches every biome. Each biome mod's design gets its own tree shade section. Costs a pass over many held biome designs, and it cuts against your rule that a mechanic works by its physical conditions, not by its biome.\"], [\"Leave it parked\", \"Why: nothing new competes with pipeline repair. The code stays where it is; the crown shadow look and the four move tickets stay parked. Costs nothing now; tree shade stays without bars, so its next piece is again judged by nobody.\"]]}"
@@ -212,9 +212,9 @@
    }
   },
   {
-   "statement": "Drawn shadows follow the fixed sun, for every solid, tent and parasol; the base game's shadows by the clock are switched off: \"Fix all of it now\" (his card of 2026-12-15). [HISWORDS:3253]",
+   "statement": "Drawn shadows follow the fixed sun, for every solid, tent and parasol; the base game's shadows by the clock are switched off: \"Fix all of it now\" (his card of 2026-12-15). [HISWORDS:3608]",
    "sources": {
-    "HISWORDS:3253": {
+    "HISWORDS:3608": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01WPQ3moyke95NhjYeQr3Mhf#1\", \"at\": \"2026-12-15T14:15:44Z\", \"kind\": \"card\", \"words\": \"Fix all of it now (Recommended)\", \"subjects\": [\"the_world\", \"art_and_look\"], \"about\": \"real shade is drawn for every solid, tent and parasol now\", \"question\": \"DirectSun pictures, first one (wall, rock, mast and shade tent in a row). Two kinds of shadow are on screen. The base game draws its own shadows by the game clock: the dark stubs south-east of each solid. DirectSun's real shade, where a colonist is cooler, lies on the opposite side and is drawn only for mountains and tree crowns. The shade tent and parasol draw no shadow at all, which you said is a problem. A judge refused four checks for this. Your earlier pick put 'drawn shadows follow the fixed sun' in the next version.  How much of the drawn-shade fix goes into this version?\", \"picked\": [[\"Fix all of it now (Recommended)\", \"Why: what the player sees must match where it is cool. Draw DirectSun's real shade for every solid, tent and parasol, and switch off the base game's clock shadows on DirectSun worlds. Cost: drawing work in this version, and it patches base-game shadow drawing, which other mods may also touch. Recommended: you said visible shade is the whole point.\"]], \"options\": [[\"Fix all of it now (Recommended)\", \"Why: what the player sees must match where it is cool. Draw DirectSun's real shade for every solid, tent and parasol, and switch off the base game's clock shadows on DirectSun worlds. Cost: drawing work in this version, and it patches base-game shadow drawing, which other mods may also touch. Recommended: you said visible shade is the whole point.\"], [\"Tent and parasol only, now\", \"Why: the shade gear is what a player builds for shade, so it must show shade first. Draw real shade under the tent and parasol in this version; walls, rocks and masts wait for the next version. Cost: the base game's stubs still point the wrong way beside walls and rocks.\"], [\"Draw real shade, keep stubs\", \"Why: avoids patching the base game's shadow drawing. Draw DirectSun's shade for everything, and leave the base game's clock shadows alone. Cost: every wall and rock then shows two shadows pointing in different directions.\"], [\"Ship as is, fix next version\", \"Why: keeps your earlier pick and this version's scope. Nothing changes now; the four refused checks are recorded as known. Cost: a player who looks for shade by eye goes to the wrong side of every wall, and the shade tent shows no shade.\"]]}"
@@ -223,9 +223,9 @@
    }
   },
   {
-   "statement": "Shade takes light as well as warmth: in any shade (mountain, wall, parasol, roof edge, tree crown) crops grow slower and solar panels make less power (his card of 2026-11-28). [HISWORDS:2985]",
+   "statement": "Shade takes light as well as warmth: in any shade (mountain, wall, parasol, roof edge, tree crown) crops grow slower and solar panels make less power (his card of 2026-11-28). [HISWORDS:3337]",
    "sources": {
-    "HISWORDS:2985": {
+    "HISWORDS:3337": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01ESkQ2bA2f77g8KUHzzaXS8#2\", \"at\": \"2026-11-28T16:50:02Z\", \"kind\": \"card\", \"words\": \"Warmth and light (Recommended)\", \"subjects\": [\"the_world\", \"biomes_overview\"], \"about\": \"shade takes warmth and light, so crops grow slower and solar panels weaken\", \"question\": \"Direct Sun design, from the Designer after your answers last night. A mountain throws a long shadow band over a colony: its rice field, its solar panels, and the yard where colonists cut stone. Today no shade touches crops or solar panels; shade only makes people cooler and slows sun-powered work tables. You asked that unwanted mountain shade be 'a major concern'. There are only two answers, because Direct Sun has one shade rule for every kind of shade. What does shade take?\", \"picked\": [[\"Warmth and light (Recommended)\", \"Why: makes mountain shade a real planning problem, as you asked. Crops in any shade grow slower and solar panels make less power: under mountains, walls, parasols, roof edges and tree crowns. Costs: a new mechanic on every sunlit map; more to build, test and balance. Recommended: warmth alone is solved by a coat.\"]], \"options\": [[\"Warmth and light (Recommended)\", \"Why: makes mountain shade a real planning problem, as you asked. Crops in any shade grow slower and solar panels make less power: under mountains, walls, parasols, roof edges and tree crowns. Costs: a new mechanic on every sunlit map; more to build, test and balance. Recommended: warmth alone is solved by a coat.\"], [\"Warmth only\", \"Why: keeps Direct Sun small and safe. People and animals in the shadow are colder; crops and panels work as today. Buys: no new mechanic, less to build. Costs: a mountain shadow is then a minor thing (clothes or a roof answer it), which does not match 'a major concern'.\"]]}"
@@ -497,20 +497,32 @@
    }
   },
   {
-   "statement": "The Stormwall is \"a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side\" (2026-11-30). [HISWORDS:3041]",
+   "statement": "The Stormwall is \"a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side\" (2026-11-30). It can force an unready ship down at a bad spot. Its storms reach the Long Shade only at the edge beside the wall (2026-12-29). [HISWORDS:3041] [HISWORDS:4503] [HISWORDS:4504]",
    "sources": {
     "HISWORDS:3041": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"typed:fa3376d3:816\", \"at\": \"2026-11-30T15:11:37.986Z\", \"kind\": \"typed\", \"words\": \"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim. Please find that reference and let's make sure it's up to modern snuff.\", \"subjects\": [\"fire_smoke_and_ash\", \"weather_and_moving_sand\", \"the_world\", \"the_ship\"], \"about\": \"fire made vicious by wind, and the planet's winds and storm-wall\", \"passages\": {\"fire_smoke_and_ash\": [\"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction.\"], \"weather_and_moving_sand\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"], \"the_world\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim.\"], \"the_ship\": [\"The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"]}}"
+      "{\"id\": \"toolu_01NdafR6hbB9oMznPacCiKzo#1\", \"at\": \"2026-11-15T07:35:56Z\", \"kind\": \"card\", \"words\": \"Sooner or bigger raid\", \"subjects\": [\"graffiti\", \"factions\"], \"about\": \"a raider's mark left standing brings a sooner or bigger raid\", \"question\": \"You added raiders who 'oppress with left-behind threats and marks for future attacks'. Built today: a raid that is leaving may paint one ordinary mark near a wall, colonists get a small mood penalty while it stands, and they scrub it within hours. In the walk, one raid mark stood on a colony wall for 2.5 game hours in 50 colony-days. Nothing ties a mark to the NEXT attack. What should a raider's mark that is left standing do to that faction's next raid?\", \"picked\": [[\"Sooner or bigger raid\", \"Why: a mark you ignore should hurt. While it stands, that faction's next raid arrives sooner or larger, announced by a letter. Simple to build. Cost: extra difficulty you cannot trace back to the wall by looking, and it only ever punishes.\"]]}"
+     ]
+    },
+    "HISWORDS:4503": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:306\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Yes, when the ship is unready and crosses at a bad spot\\nThis is part of the \\\"many kinds of shields\\\" work for the ship that we should get back to. Particle shields. Gas shields. Radiation shields. Force shields (kinetic). Plasma shields. There were a bunch. Find the old notes on shields and let's to a design pass on this. Some can be reclaimed modern tech, some can be sophisticated ancient designs.\", \"question\": \"May the storm wall force your ship down? You said the wall damages the ship \\\"if not prepared\\\" when it tries to cross into the night.\", \"picked\": [[\"Yes, when the ship is unready and crosses at a bad spot\", \"you get a landing in a storm, damaged, on ground you did not choose; you pay with a harsh surprise for a careless player. (my pick: getting ready should matter)\"]], \"options\": [[\"Yes, when the ship is unready and crosses at a bad spot\", \"you get a landing in a storm, damaged, on ground you did not choose; you pay with a harsh surprise for a careless player. (my pick: getting ready should matter)\"], [\"No, damage only\", \"you get to the place you chose every time; you pay only in hull, goods and wounds.\"]], \"subjects\": [\"the_ship\", \"the_world\"], \"about\": \"the storm wall can force an unready ship down, and the many kinds of shields need a design pass\"}"
+     ]
+    },
+    "HISWORDS:4504": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:317\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Only at its edge beside the wall, and never on the first landing\", \"question\": \"May the wall's storms reach the Long Shade? The Long Shade is the land of long shadows at the edge of day. It is the most common ground near the wall, and so far it is kept calm.\", \"picked\": [[\"Only at its edge beside the wall, and never on the first landing\", \"you get calm over most of the Long Shade and great storms where it meets the wall; you pay with a calm land that is not calm everywhere. (my pick: the storms show up where the wall is)\"]], \"options\": [[\"Only at its edge beside the wall, and never on the first landing\", \"you get calm over most of the Long Shade and great storms where it meets the wall; you pay with a calm land that is not calm everywhere. (my pick: the storms show up where the wall is)\"], [\"Never\", \"you get a safe, calm home ground; you pay with the wall's storms living only in the harsher lands.\"], [\"Everywhere in the Long Shade\", \"you get the same storms across the whole land; you pay with no calm place near it.\"]], \"subjects\": [\"biome_long_shade\", \"the_world\"], \"about\": \"the storms of the wall reach the Long Shade only at its edge, and never on the first landing\"}"
      ]
     }
    }
   },
   {
-   "statement": "Of the storm front that stands at the terminator he said: \"the turbulence is real\". The aurora over the night side is \"maximized in brightness and color\" (2026-09-02). [HISWORDS:615-616]",
+   "statement": "Of the storm front that stands at the terminator he said: \"the turbulence is real\". The aurora over the night side is \"maximized in brightness and color\" (2026-09-02). [HISWORDS:780-781]",
    "sources": {
-    "HISWORDS:615-616": {
+    "HISWORDS:780-781": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:344.1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Beautiful, and use the Aurora graphic effect but maximized in brightness and color. It should be awesome!\", \"subjects\": [\"weather_and_moving_sand\", \"art_and_look\"], \"about\": \"The nightside aurora at greatest brightness and colour\", \"context\": \"The aurora over the night side.\"}",
@@ -533,9 +545,9 @@
    }
   },
   {
-   "statement": "During a haboob, sand and loose things travel fast along straight wind paths and gather in vortices, lees and bends in the wind. A lee behind a wall is not harmless shelter from that storm. (His words of 2026-12-26.) [HISWORDS:3953]",
+   "statement": "During a haboob, sand and loose things travel fast along straight wind paths and gather in vortices, lees and bends in the wind. A lee behind a wall is not harmless shelter from that storm. (His words of 2026-12-26.) [HISWORDS:4309]",
    "sources": {
-    "HISWORDS:3953": {
+    "HISWORDS:4309": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261226T182237Z-9fd7\", \"at\": \"2026-12-26T18:22:37Z\", \"kind\": \"typed\", \"words\": \"I did the Haboob, and although the graphics were very impressive, its effects were not. I really didn't notice anything but one gun shift one square. The haboob should send items flying! They should travel fast along where the wind particles flow linearly, and get stuck in the vortices and lees, gathering in piles that way. The same way the sand should get \\\"dropped\\\" in the vortices and anywhere the wind is forced to bend. I also saw a Husky sleep it out in the lee behind a wall with absolutely no ill effects, making it look strange that everyone ran inside\", \"subjects\": [\"weather_and_moving_sand\"], \"about\": \"the haboob must send items flying and pile them in the lees\"}"
@@ -664,15 +676,15 @@
    }
   },
   {
-   "statement": "The ring of mountains round the Scald is not natural in its cause: an asteroid that the makers threw made the basin and raised the ring, and the Forge was bored into it (2026-12-28). `deep_history.md` has the order of the ages. [HISWORDS:4093] [HISWORDS:4094]",
+   "statement": "The ring of mountains round the Scald is not natural in its cause: an asteroid that the makers threw made the basin and raised the ring, and the Forge was bored into it (2026-12-28). `deep_history.md` has the order of the ages. [HISWORDS:4470] [HISWORDS:4471]",
    "sources": {
-    "HISWORDS:4093": {
+    "HISWORDS:4470": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T221154Z-b29a\", \"at\": \"2026-12-28T22:11:54Z\", \"kind\": \"typed\", \"words\": \"Question card me on the Forge topics you raised. We're on the right track, but there is more lore I can share with you now (and you should go read the source and incorporate it into the TrueStore). The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began. The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end. The lava pools are part of its functioning. They were great reservoirs of materials ready for processing, in the style that Star Wars always seems to employ: VAST forges and machines, VAST power and scale and strength and speed, and seemingly unlimited quantities of metal. And that's the modern Empire that pales in comparison to the Rakatan \\\"masters\\\" and \\\"makers\\\" as they were often called. The Builders were stopped, simply, by the coming of the Assailant bioweapon. The War Mind in the Spire put the factory in standby during those days as all efforts went towards fighting the enemy, and there it remains. Every offensive capability of the place is long since extinguished, save its internal security capabilities and sealed, self-healing gates. The real machinery of the place is deep down, grown into the crust of the planet, touching mantle magma and still potentially operational. Yes, the burning gas is tibanna, artificially produced into tanks and leaked in a few places to the surface, thus the presence of some of the floaters that depend on it for their life cycle. [We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters, nor did I ever really hear a convincing argument of what the heck this gas even is. So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!] Correct on the magnetic spire. It is still TINY compared to anything the mountain/refinery cares about. Just another part for just another massive ship or structure it was building at the time. It's just the only functional thing sitting around right now, hence the creativity required to make it useful for the Utinni.\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"the_ship\", \"biome_the_scald\", \"trade_fuel_and_water\", \"factions\"], \"about\": \"the asteroid of the builders, the older ship, the Forge in standby, tibanna as the burning gas, the tiny magnetic spire\", \"passages\": {\"biome_the_scald\": [\"The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began.\"], \"the_ship\": [\"The Utinni vessel is actually older still than this, part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds, while the planetary-scale manufacturing was part of the war the Infinite Empire was fighting in this area of space near their end.\"], \"factions\": [\"We have not developed ammunition for blasters in this game, so the presence of a gas that is somehow also their ammunition is of dubious value... I'm not excited about making players run out of cartridges for their blasters\"], \"trade_fuel_and_water\": [\"So this is mostly a world oddity rather than a refueling or reammo opportunity, though they could suck the gas aboard into tanks and sell it for certain... profit!\"]}}"
      ]
     },
-    "HISWORDS:4094": {
+    "HISWORDS:4471": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_013WMbUdUa6RTzm9ApfrN6sD#1\", \"at\": \"2026-12-28T22:32:09Z\", \"kind\": \"card\", \"words\": \"Impact ring, then drilled (Recommended)\", \"question\": \"You said the asteroid made the Scald basin and raised its mountains. I measured the world save: every Forge tile lies within about 5 degrees of the Scald's shore, so the Forge stands on or beside that ring. My new design page said something else: that the Forge mountain is a heap of rock dug out of the makers' great shaft into the mantle.  What is the Forge mountain?\", \"picked\": [[\"Impact ring, then drilled (Recommended)\", \"Why: it joins your asteroid to the Forge. The strike cracked the crust and raised the ring; the makers bored where the mantle was already near. You get one history for the Scald and the Forge. You pay: some natural, crooked rock stays beside the straight-edged works. My pick: it follows your new words most closely.\"]], \"options\": [[\"Impact ring, then drilled (Recommended)\", \"Why: it joins your asteroid to the Forge. The strike cracked the crust and raised the ring; the makers bored where the mantle was already near. You get one history for the Scald and the Forge. You pay: some natural, crooked rock stays beside the straight-edged works. My pick: it follows your new words most closely.\"], [\"A heap of dug-out rock\", \"Why: nothing on the mountain is natural, so its size shows how deep the makers dug. You get the strangest place. You pay: the Forge has its own origin, apart from the Scald's ring next to it.\"], [\"The asteroid itself\", \"Why: the mountain is a piece of the asteroid that they threw, and the works eat it as ore. You get a reason for the rare metals. You pay: it weakens your line that the metals are refined out of the mantle.\"]], \"subjects\": [\"biome_the_forge\", \"biome_the_scald\", \"deep_history\"], \"about\": \"the Forge mountain: the asteroid raised the ring at the Scald, and the makers bored there\"}"
@@ -681,9 +693,9 @@
    }
   },
   {
-   "statement": "DELEGATED (the redraw of 2026-10-20, for his words \"I would also like to make the world's mountains make sense\"): each range has a cause. The Dew Horn is a set of broken spurs that the impact at the Scald threw outward, not a second ring. The crags of the night side are narrow wrinkle ridges, squeezed up as the cold crust shrank. Only the crest of the Cratercrown, the rim of the Scald, cannot be crossed; every range has foothills, and every river is born in high ground. [HISWORDS:2007] [MOUNTAINS:43-60] [MOUNTAINS:65-68]",
+   "statement": "DELEGATED (the redraw of 2026-10-20, for his words \"I would also like to make the world's mountains make sense\"): each range has a cause. The Dew Horn is a set of broken spurs that the impact at the Scald threw outward, not a second ring. The crags of the night side are narrow wrinkle ridges, squeezed up as the cold crust shrank. Only the crest of the Cratercrown, the rim of the Scald, cannot be crossed; every range has foothills, and every river is born in high ground. [HISWORDS:2352] [MOUNTAINS:43-60] [MOUNTAINS:65-68]",
    "sources": {
-    "HISWORDS:2007": {
+    "HISWORDS:2352": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/mountain_system_2026-10-20.md:4.w1\", \"at\": \"2026-10-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I would also like to make the world's mountains make sense. They are currently almost arbitrarily placed. That is the single most distracting feature of the new world.\", \"subjects\": [\"the_world\"], \"about\": \"the mountains of the world must make sense\"}"
@@ -738,9 +750,9 @@
    }
   },
   {
-   "statement": "The three water seas are the Scald, the Twilight Sea and the Grey Sea. The Scald is freshwater, and the rivers flow out of it (2026-09-12); its water is boiling and nobody can drink it. The Twilight Sea and the Grey Sea are far saltier than any sea should be: they give food and mass, never drink. [HISWORDS:849] [WORLD:30-32]",
+   "statement": "The three water seas are the Scald, the Twilight Sea and the Grey Sea. The Scald is freshwater, and the rivers flow out of it (2026-09-12); its water is boiling and nobody can drink it. The Twilight Sea and the Grey Sea are far saltier than any sea should be: they give food and mass, never drink. [HISWORDS:1113] [WORLD:30-32]",
    "sources": {
-    "HISWORDS:849": {
+    "HISWORDS:1113": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/RM_liquid_types_mod.md:260.w1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Freshwater, and for the love of god, the rivers flow OUT of the Scald... and you know this!\", \"subjects\": [\"biome_the_scald\", \"trade_fuel_and_water\", \"the_world\"], \"about\": \"the Scald is freshwater, and the rivers flow out of it\"}"
@@ -925,9 +937,9 @@
    }
   },
   {
-   "statement": "A player may set such a burst off on purpose and use it as a weapon, but it is \"VERY hard to weaponize and trigger properly.\" Players who try are supported (2026-09-21). [HISWORDS:1085]",
+   "statement": "A player may set such a burst off on purpose and use it as a weapon, but it is \"VERY hard to weaponize and trigger properly.\" Players who try are supported (2026-09-21). [HISWORDS:1356]",
    "sources": {
-    "HISWORDS:1085": {
+    "HISWORDS:1356": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:203.w1\", \"at\": \"2026-09-21T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Support (2) but this would be VERY hard to weaponize and trigger properly. Support players who try.\", \"subjects\": [\"the_game\", \"biomes_overview\"], \"about\": \"growth as a weapon is very hard, but supported\", \"context\": \"He was speaking of players who trigger explosive plant growth as a weapon.\"}"
@@ -1023,9 +1035,9 @@
    }
   },
   {
-   "statement": "Sprinklers are plain heads on pipes. They need a pump, no wall lets their spray through, and they never spray brine. Acid or boiling water in them hurts whoever stands in the spray. (2026-10-16 and 2026-10-17) [HISWORDS:1797] [SPRINKLERS:190-196] [THIRSTCARDS:241-243]",
+   "statement": "Sprinklers are plain heads on pipes. They need a pump, no wall lets their spray through, and they never spray brine. Acid or boiling water in them hurts whoever stands in the spray. (2026-10-16 and 2026-10-17) [HISWORDS:2134] [SPRINKLERS:190-196] [THIRSTCARDS:241-243]",
    "sources": {
-    "HISWORDS:1797": {
+    "HISWORDS:2134": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792179322801352027:ownerSaid\", \"at\": \"2026-10-16T19:35:22Z\", \"kind\": \"ledger\", \"words\": \"Let's define what sprinklers should do first, then adapt VFE and our own together. VFE should incorporate some kind of bold automation and enhancement, whereas the native one should be pretty rudimentary (just sprinklers set on pipes)\", \"subjects\": [\"digging_water_and_pits\"], \"about\": \"our own sprinklers are simple heads on pipes\", \"ticket\": \"SPRINKLERS_DESIGN_PIPES_THEN_PANACHE\"}"
@@ -1054,9 +1066,9 @@
    }
   },
   {
-   "statement": "Wood comes only from plants of the size of a tree; grass, small plants and fungi give none (2026-10-17). [HISWORDS:1852] [TREEBURST:74-96]",
+   "statement": "Wood comes only from plants of the size of a tree; grass, small plants and fungi give none (2026-10-17). [HISWORDS:2191] [TREEBURST:74-96]",
    "sources": {
-    "HISWORDS:1852": {
+    "HISWORDS:2191": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792252459631686342:byCard\", \"at\": \"2026-10-17T15:54:19Z\", \"kind\": \"ledger\", \"words\": \"Explosive growth calls: keep them? → (write-in) (2) + grass cannot make wood of course. Wood should only come from tree-sized plants. … Case by case let's look at huge tree-like plants to expand this mechanic out more.\", \"subjects\": [\"biomes_overview\"], \"about\": \"wood comes only from tree-sized plants, never from grass\", \"context\": \"He was answering whether to keep the design calls on explosive growth, where water makes plants burst into growth.\", \"ticket\": \"TREE_BURST_DESIGN_SWEETLINE_TAKES_ITS_TIME\"}"
@@ -1093,9 +1105,9 @@
    }
   },
   {
-   "statement": "Water moves a great tree only a little along its long life. A tree that water drives to its death bursts into logs, seedlings and fruit; a tree that dies of plain age falls over dead (2026-10-17). [HISWORDS:1882] [TREEBURST:8-13]",
+   "statement": "Water moves a great tree only a little along its long life. A tree that water drives to its death bursts into logs, seedlings and fruit; a tree that dies of plain age falls over dead (2026-10-17). [HISWORDS:2221] [TREEBURST:8-13]",
    "sources": {
-    "HISWORDS:1882": {
+    "HISWORDS:2221": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792259524897084404:ownerSaid\", \"at\": \"2026-10-17T17:52:04Z\", \"kind\": \"ledger\", \"words\": \"How about this then. Every tree that hits a water-driven death bursts. But a natural death that isn't water-driven can just fall over dead. / Greatbole have an entirely different mechanic that's well articulated, NOT part of the bursting discussion. They express the same mechanic through their self healing\", \"subjects\": [\"biomes_overview\"], \"about\": \"trees that die by water burst; natural deaths fall over; the Greatbole heals instead\", \"ticket\": \"TREE_BURST_DESIGN_SWEETLINE_TAKES_ITS_TIME\"}"
@@ -1126,9 +1138,9 @@
    }
   },
   {
-   "statement": "The rivers of the Scald carry the terrestrial green, and the ground toward the meridian grows fungus and poison forest (2026-08-18). [HISWORDS:360]",
+   "statement": "The rivers of the Scald carry the terrestrial green, and the ground toward the meridian grows fungus and poison forest (2026-08-18). [HISWORDS:388]",
    "sources": {
-    "HISWORDS:360": {
+    "HISWORDS:388": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/the_one_map.md:192.w1\", \"at\": \"2026-08-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"some rivers really should be emitted out of the Scald… it was supposed to be a major source of water and the dominant region of terrestrial-type foliage along its rivers. The meridian stuff was supposed to be more mycoid-type and poison forest.\", \"subjects\": [\"biome_the_scald\", \"the_world\", \"biomes_overview\"], \"about\": \"rivers from the Scald carry green life; the meridian is fungus\"}"
@@ -1137,9 +1149,9 @@
    }
   },
   {
-   "statement": "No generator makes another planet: \"I just want ONE planetary map that is as realistic as possible\" (2026-08-18). [HISWORDS:358]",
+   "statement": "No generator makes another planet: \"I just want ONE planetary map that is as realistic as possible\" (2026-08-18). [HISWORDS:386]",
    "sources": {
-    "HISWORDS:358": {
+    "HISWORDS:386": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:33.w1\", \"at\": \"2026-08-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"We aren't trying to make random generators that produce alternative planet maps… I just want ONE planetary map that is as realistic as possible.\", \"subjects\": [\"the_world\"], \"about\": \"one planetary map, as realistic as possible\"}"
@@ -1148,9 +1160,9 @@
    }
   },
   {
-   "statement": "Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2574]",
+   "statement": "Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2924]",
    "sources": {
-    "HISWORDS:2574": {
+    "HISWORDS:2924": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01VF8oopdafVNkCgqjqMxDWB#3\", \"at\": \"2026-11-12T22:09:44Z\", \"kind\": \"card\", \"words\": \"Remember, we're using this on a VERY hot world (unusually so) and often dry. So even on a river tile, if the player fills a moat and then closes it, we want evaporation to shrink it absolutely. So yes. But evaporation rate should be calculated by wet/dry biome, temperature, and direct sunlight exposure (another wild variable on Utinni's locked world).\", \"subjects\": [\"digging_water_and_pits\", \"the_world\", \"weather_and_moving_sand\"], \"about\": \"evaporation shrinks water by biome, temperature and direct sunlight\", \"question\": \"The study measured that evaporation alone is too weak to dry a lake: with nobody touching them, lakes stay full all year. Making dry seasons bite would also make fish and reeds die back in a drought. Do you want dry seasons to visibly shrink lakes by weather alone?\"}"
@@ -1159,9 +1171,9 @@
    }
   },
   {
-   "statement": "Rivers may reach the seas: rivers leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]",
+   "statement": "Rivers may reach the seas: rivers leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3434]",
    "sources": {
-    "HISWORDS:3081": {
+    "HISWORDS:3434": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#1\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Rivers may reach seas (Recommended)\", \"subjects\": [\"the_world\", \"biome_the_scald\", \"biome_miasma\", \"biome_grey_sea\"], \"about\": \"rivers may reach seas; five leave the Scald\", \"question\": \"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea.  Which is true of the world?\", \"picked\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"]], \"options\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"], [\"Every river dies in salt\", \"Why: the dying-river planet is the stronger, simpler image. Buys one hard law. Cost: reverses your later ruling; the Scald outflow, the sea table and the Miasma's rivers into the Grey Sea must all be rewritten.\"]]}"
@@ -1232,9 +1244,9 @@
    }
   },
   {
-   "statement": "OPEN: the exact number of rivers that leave the Scald. The card of 2026-12-01 offered five, but the quiz order of 2026-12-28 explicitly leaves the count waiting for him. The outflow itself is settled. [HISWORDS:3081] [OWNER:13501]",
+   "statement": "OPEN: the exact number of rivers that leave the Scald. The card of 2026-12-01 offered five, but the quiz order of 2026-12-28 explicitly leaves the count waiting for him. The outflow itself is settled. [HISWORDS:3434] [OWNER:13501]",
    "sources": {
-    "HISWORDS:3081": {
+    "HISWORDS:3434": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#1\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Rivers may reach seas (Recommended)\", \"subjects\": [\"the_world\", \"biome_the_scald\", \"biome_miasma\", \"biome_grey_sea\"], \"about\": \"rivers may reach seas; five leave the Scald\", \"question\": \"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea.  Which is true of the world?\", \"picked\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"]], \"options\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"], [\"Every river dies in salt\", \"Why: the dying-river planet is the stronger, simpler image. Buys one hard law. Cost: reverses your later ruling; the Scald outflow, the sea table and the Miasma's rivers into the Grey Sea must all be rewritten.\"]]}"
@@ -1310,9 +1322,9 @@
    }
   },
   {
-   "statement": "Freakish growth and thunderstorms sustain a standing burn across the Pyrelands savanna. Intense steam can drive brief violent rain, always accompanied by lightning. [HISWORDS:4100] [WORLD:39-42]",
+   "statement": "Freakish growth and thunderstorms sustain a standing burn across the Pyrelands savanna. Intense steam can drive brief violent rain, always accompanied by lightning. [HISWORDS:707] [WORLD:39-42]",
    "sources": {
-    "HISWORDS:4100": {
+    "HISWORDS:707": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/proposals/fire_ecology_deep_design.md:37.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Brief violent rain should be possible due to the intense steam (could we add animated steam rising from the river? That is an amazing idea, file a ticket on that alone!) But the rain as you say always with lightning.\", \"subjects\": [\"biome_pyrelands\", \"weather_and_moving_sand\"], \"about\": \"brief violent rain with lightning, and steam from the river\", \"context\": \"His note on the proposal: a storm that forms over the burning land.\"}"
@@ -1355,9 +1367,9 @@
    }
   },
   {
-   "statement": "There is no belt of Horror Wastes. The two Helix outposts, Cold Stores and Farside Station, stay on whatever terrain is there (his card of 2026-12-01). [HISWORDS:3084]",
+   "statement": "There is no belt of Horror Wastes. The two Helix outposts, Cold Stores and Farside Station, stay on whatever terrain is there (his card of 2026-12-01). [HISWORDS:3437]",
    "sources": {
-    "HISWORDS:3084": {
+    "HISWORDS:3437": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#4\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Belt is gone (Recommended)\", \"subjects\": [\"the_world\", \"biomes_overview\"], \"about\": \"the Horror Wastes belt is gone; its two outposts stay\", \"question\": \"You dissolved the Horror Wastes as a biome: its land becomes its neighbours and the Horrors live in dungeons. The world definition still places two Helix outposts, Cold Stores and Farside Station, 'in the Horror Wastes' as if that belt of land existed. Does the belt still exist?\", \"picked\": [[\"Belt is gone (Recommended)\", \"Why: your later ruling removed the biome and kept the Horrors as encounters. The two outposts stay and are described on whatever terrain is there. Cost: one paragraph rewritten. Recommended: this morning's fix already removed the belt elsewhere in the same document.\"]], \"options\": [[\"Belt is gone (Recommended)\", \"Why: your later ruling removed the biome and kept the Horrors as encounters. The two outposts stay and are described on whatever terrain is there. Cost: one paragraph rewritten. Recommended: this morning's fix already removed the belt elsewhere in the same document.\"], [\"Belt returns\", \"Why: a named band of horror country between the fungus and the deep cold is a strong place on the map. Cost: reverses your ruling; a biome comes back, with a roster, a sheet and its place in the paint list.\"]]}"
@@ -1529,9 +1541,9 @@
    }
   },
   {
-   "statement": "The base game's own ancient things (the sealed box with sleepers and loot, Earth junk, crashed ship parts) are shut off. Our own places stand instead: fourteen kinds, each made for its land, each holding a part that can heal the ship (his card of 2026-12-24). [HISWORDS:3770]",
+   "statement": "The base game's own ancient things (the sealed box with sleepers and loot, Earth junk, crashed ship parts) are shut off. Our own places stand instead: fourteen kinds, each made for its land, each holding a part that can heal the ship (his card of 2026-12-24). [HISWORDS:4126]",
    "sources": {
-    "HISWORDS:3770": {
+    "HISWORDS:4126": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#3\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Shut them off, make our own (Recommended)\", \"subjects\": [\"the_story\", \"the_world\", \"the_ship\"], \"about\": \"shut off the base game's ancient things and make our own places\", \"question\": \"The game now scatters its own ancient things over our lands: a sealed box with sleepers, guards and loot, wall scraps, Earth junk and crashed ship parts. In September you ruled to repaint them. A newer design replaces them with fourteen small builder places, each made for its land and each holding a part that can heal your ship. What should we do?\", \"picked\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"]], \"options\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"], [\"Only repaint them\", \"Why: your September ruling, and little work. Buys: a quick, safe result. Costs: it is still the same box in every land, and ship parts are just loot inside it.\"], [\"Shut them off, add nothing\", \"Why: silence, and the least work. Costs: most landings show no trace of the builders, and ship parts come only from the great dungeons.\"]]}"
@@ -1540,9 +1552,9 @@
    }
   },
   {
-   "statement": "The junk that lies about the land looks like junk of a Star Wars world, \"Things from a 'world like that'\", in very many kinds. (2026-10-03) [HISWORDS:1478]",
+   "statement": "The junk that lies about the land looks like junk of a Star Wars world, \"Things from a 'world like that'\", in very many kinds. (2026-10-03) [HISWORDS:1784]",
    "sources": {
-    "HISWORDS:1478": {
+    "HISWORDS:1784": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/starwars_junk_reskin_2026-10-03.md:10.w1\", \"at\": \"2026-10-03T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Reskin as Star-Wars-adjacent junk. Things from a 'world like that.' Doesn't have to be exact canon replicas of movie set examples, but try for it anyway because we always land 'close but no cigar' and that's actually useful here. Do this right away, because we have ample art generation capability and it really helps set the mood. And diversity that junk! Lots of different images to choose from. Vanilla game has a depressingly small range.\", \"subjects\": [\"art_and_look\", \"technology_and_arms\"], \"about\": \"junk reskinned as Star Wars-like scrap, in many different pictures\"}"
@@ -1551,9 +1563,9 @@
    }
   },
   {
-   "statement": "Crashed ships are rare, and what falls where people live or travel is cleaned off the land within a few decades. A wreck lasts only where few can go, which is \"perfect for the Utinni to visit\": every sea floor has many, and the deep night side is riddled with them. The Contagion has wrecks too, but it eats them, and little remains. The harder a place is to reach, the less its wrecks have been picked over. (His card of 2026-10-03.) [HISWORDS:1481] [WRECKS:258-272]",
+   "statement": "Crashed ships are rare, and what falls where people live or travel is cleaned off the land within a few decades. A wreck lasts only where few can go, which is \"perfect for the Utinni to visit\": every sea floor has many, and the deep night side is riddled with them. The Contagion has wrecks too, but it eats them, and little remains. The harder a place is to reach, the less its wrecks have been picked over. (His card of 2026-10-03.) [HISWORDS:1787] [WRECKS:258-272]",
    "sources": {
-    "HISWORDS:1481": {
+    "HISWORDS:1787": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:386.1\", \"at\": \"2026-10-03T20:00:00Z\", \"kind\": \"concept\", \"words\": \"perfect for the Utinni to visit\", \"subjects\": [\"the_world\", \"technology_and_arms\"], \"about\": \"Wrecks persist in remote places, perfect for the Utinni\", \"context\": \"Crashed ships in hostile places far from normal travel.\"}"
@@ -1582,9 +1594,9 @@
    }
   },
   {
-   "statement": "Careful salvage gives more than smashing, and the chance of a rare part grows with the skill of the salvager: \"Jawa SCAVENGE. It's what they do, and they're good at it.\" A few wrecks in the field can be repaired. (2026-10-03) [HISWORDS:1475] [WRECKS:465-471]",
+   "statement": "Careful salvage gives more than smashing, and the chance of a rare part grows with the skill of the salvager: \"Jawa SCAVENGE. It's what they do, and they're good at it.\" A few wrecks in the field can be repaired. (2026-10-03) [HISWORDS:1781] [WRECKS:465-471]",
    "sources": {
-    "HISWORDS:1475": {
+    "HISWORDS:1781": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md:7.w1\", \"at\": \"2026-10-03T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It's so important we might even think about if we can expand this into a richer system. Jawa SCAVENGE. It's what they do, and they're good at it.\", \"subjects\": [\"jawa_clan\"], \"about\": \"Jawa scavenge, and are good at it: make it a richer system\"}"
@@ -1629,9 +1641,9 @@
    }
   },
   {
-   "statement": "His plan for the map (by 2026-09-05): every tile holds something made for it. Most of these are small: \"ancient mystery, a small unique resource, a place of natural abundance\". A find that moves the plot comes about once in two or three tiles. Some tiles are full of finds, such as gas geysers with a working refinery on them, held by people of the faction that owns the land. [HISWORDS:75] [TILES:23-29] [TILES:33-36]",
+   "statement": "His plan for the map (by 2026-09-05): every tile holds something made for it. Most of these are small: \"ancient mystery, a small unique resource, a place of natural abundance\". A find that moves the plot comes about once in two or three tiles. Some tiles are full of finds, such as gas geysers with a working refinery on them, held by people of the faction that owns the land. [HISWORDS:81] [TILES:23-29] [TILES:33-36]",
    "sources": {
-    "HISWORDS:75": {
+    "HISWORDS:81": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/tile_augmentation_catalogue.md:33.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"ancient mystery, a small unique resource, a place of natural abundance\", \"subjects\": [\"the_world\", \"the_story\"], \"about\": \"most places hold a small mystery, resource or abundance\", \"context\": \"He was speaking of the small authored piece that every tile gets.\"}"
@@ -1656,6 +1668,17 @@
       "authored piece**, but most are small — \"ancient mystery, a small unique resource, a place of",
       "natural abundance\" — while **plot-moving** discoveries come \"perhaps every 2–3 tiles\". This",
       "file's `rarity` column is that ruling made numeric."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A ruin may carry a label of at most two short lines, only for what people meant to each other, in the voice of somebody who was there. \"The words should only interpret what could reasonably be noted but cannot be seen due to the simple game interface. Items \"laid out carefully\" vs \"haphazardly scattered\" adds realism that would be seen. No info magically transported through the ages. But do incorporate what the player would likely already know.\" His example: strapped beds in a Rakata ruin are not \"for kind or noble purposes\" (2026-12-29). [HISWORDS:4493]",
+   "sources": {
+    "HISWORDS:4493": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:190\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Only for what people meant to each other\\nThe words should only interpret what could reasonably be noted but cannot be seen due to the simple game interface. Items \\\"laid out carefully\\\" vs \\\"haphazardly scattered\\\" adds realism that would be seen. No info magically transported through the ages. But do incorporate what the player would likely already know. If they were in a Rakata ruin and they see a chamber with strapped beds, it's reasonable to assume it wasn't for kind or noble purposes.\", \"question\": \"May a ruin carry a few short lines of text? Some things a ruin cannot show by itself. It can show six beds, but never that they stood ready for strangers. The question is whether the player may read a short label there.\", \"picked\": [[\"Only for what people meant to each other\", \"you get kindness, debt and love told in at most two short lines, in the voice of somebody who was there; you pay with a little text in the world. (my pick: without it a ruin can tell only of death)\"]], \"options\": [[\"Only for what people meant to each other\", \"you get kindness, debt and love told in at most two short lines, in the voice of somebody who was there; you pay with a little text in the world. (my pick: without it a ruin can tell only of death)\"], [\"No labels at all\", \"you get every ruin as a pure riddle; you pay with stories of kindness that only living people can tell, somewhere else.\"]], \"subjects\": [\"voice_of_the_texts\", \"the_story\"], \"about\": \"a ruin may carry a short label only for what people there could have noted\"}"
      ]
     }
    }
@@ -1756,9 +1779,9 @@
    }
   },
   {
-   "statement": "The world saved on 2026-10-20 is the canonical start (his card of 2026-10-25). The starting map is 325 by 325 (his card of 2026-10-20). [HISWORDS:2295]",
+   "statement": "The world saved on 2026-10-20 is the canonical start (his card of 2026-10-25). The starting map is 325 by 325 (his card of 2026-10-20). [HISWORDS:2645]",
    "sources": {
-    "HISWORDS:2295": {
+    "HISWORDS:2645": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792968296517164457:byCard\", \"at\": \"2026-10-25T22:44:56Z\", \"kind\": \"ledger\", \"words\": \"Which saved world should the project treat as the canonical start? -> Repoint to the 10-20 save\", \"subjects\": [\"the_world\"], \"about\": \"The world saved on October 20 is the canonical start\", \"ticket\": \"CANON_START_SAVEGAME_SYNC_TO_R3\"}"
@@ -1906,9 +1929,9 @@
    }
   },
   {
-   "statement": "Three more kinds of violent weather, with his yes of 2026-09-02, not in the game yet: storms of glass sand; seasons of static, which add battery power and make droids eccentric faster; and spore blooms, which poison wild animals and so give much free meat, and from which shelter indoors helps a lot. [HISWORDS:620-622]",
+   "statement": "Three more kinds of violent weather, with his yes of 2026-09-02, not in the game yet: storms of glass sand; seasons of static, which add battery power and make droids eccentric faster; and spore blooms, which poison wild animals and so give much free meat, and from which shelter indoors helps a lot. [HISWORDS:785-787]",
    "sources": {
-    "HISWORDS:620-622": {
+    "HISWORDS:785-787": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/WEATHER_SUITE_V1_PROMOTIONS_1.md:18.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Love this! Violent weather for the win.\", \"subjects\": [\"weather_and_moving_sand\"], \"about\": \"he loves the violent weather\", \"context\": \"He was speaking of the glass-sand storms.\"}",
@@ -1953,9 +1976,9 @@
    }
   },
   {
-   "statement": "Weather sensing (instruments, and weather systems shown on the planet map) is put off, and its higher tiers are cut (2026-10-19). [HISWORDS:1974]",
+   "statement": "Weather sensing (instruments, and weather systems shown on the planet map) is put off, and its higher tiers are cut (2026-10-19). [HISWORDS:2319]",
    "sources": {
-    "HISWORDS:1974": {
+    "HISWORDS:2319": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/weather_sensing_descope_2026-10-19.md:5.w1\", \"at\": \"2026-10-19T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I would like to defer the concept of weather sensing technology, planetary map observation of weather systems, and that entire line of inquiry, technology, and development. Downscope this. Please assess what we already have in the game and give me question cards on what to descope at this time.\", \"subjects\": [\"weather_and_moving_sand\", \"technology_and_arms\"], \"about\": \"weather sensing technology and weather on the planet map are deferred\", \"replaced_by\": [{\"id\": \"ledger:OWNER:1792411973071001651:byCard\", \"part\": \"that weather sensing only waits; the instrument mast is deleted and the higher tiers are cut for good\"}]}"
