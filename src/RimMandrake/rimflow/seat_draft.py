@@ -72,7 +72,7 @@ def screens(titles, timeout=READ_S):
         return got, None
     except (ValueError, KeyError, TypeError):
         err = " ".join((r.stderr.decode("utf-8", "replace") or out).split())
-        return None, "the screen reader failed, exit %s: %s" % (r.returncode, err[:300] or "it printed nothing")
+        return None, "the screen reader failed, exit %s: %s" % (r.returncode, err[:300] or "it printed nothing")  # cut-ok: a display cut of an error
 
 
 def box_of(text):
