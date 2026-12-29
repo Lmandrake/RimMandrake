@@ -18657,3 +18657,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_SEATS_READING_RESTORE_IMJA_SQKP","text":"ops_watch: cleared at 2026-12-29T17:01:27Z (seats.blind now 0)","ts":"2026-12-29T17:01:41Z","tsn":1798563701408100511}
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_SCRATCH_REAP","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-29T17:03:28Z","tsn":1798563808398389129}
 {"seat":"RUNNER","event":"live","id":"OPS_SCRATCH_OUTSIDE_READING_RESTORE_WLTC","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-29T17:03:36Z","tsn":1798563816566581383}
+{"seat":"RUNNER","event":"note","id":"OPS_SCRATCH_EXPIRY_RESTORE_YAQA","text":"ops_watch: cleared at 2026-12-29T17:18:05Z (disk.scratch_ok_age_h now 0.24)","ts":"2026-12-29T17:18:19Z","tsn":1798564699453301124}
