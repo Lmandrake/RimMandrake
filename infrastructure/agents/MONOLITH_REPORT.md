@@ -632,3 +632,16 @@ On his card of 2026-12-29, "A few hardy crops", and his order of ~10:05 AM ("Ple
 - **Lore**: seven food facts in `design/truestore/trade_fuel_and_water.md` §Food (dbbd845fe9a), through `./lore fact add`. The farming facts are the jawa-farm worker's (3ebfa46d8d).
 - **ECONOMY**: unchanged at version 0.5 (BUY_FOOD 0.4); the rerun agrees, 6 of 200 campaigns dry [simulated].
 - **Not done**: no game ran; art was not looked up (no art state on Monolith).
+
+## ALIGNMENT: the maps are in, and the first page stands, 2026-12-29 1:55 PM PST
+
+HanSolo main `3a325be9d`, `concepts/WholeGame/alignment/`: `look.html` (open it), `more.html`, `alignment.py`. No game loaded any patch; nothing went into a mod on main.
+- **The instrument works** [measured]. `python3 alignment.py build --capture <capture>` runs five steps (fight, arms, maps, ship, ratios) in 7.6 minutes, and a second build writes every table and both pages byte for byte the same. `check` is green; `check --selftest` plants 7 faults and sees all 7 red.
+- **400 real maps** [measured]: 40 biomes, 10 seeds each, made by the game itself on NomadH6 with a 24-mod list that holds every biome and creature mod (the full 315 cannot load headless). 6 of our 36 biomes held no animal on any of ten maps, the Blue Desert one; 25 biomes never showed a giant. The connection to NomadH6 dropped about every 25 maps; the job now relaunches and resumes.
+- **First findings** [simulated unless marked]:
+  - A day of a water run earns about 1,230 silver at Reach 1, a day of the best recipe 861, salvage, the Jawa's own trade, 20.
+  - A season's income is 1.7 times its bill at Reach 1 after the patches: the first ring is not lean.
+  - The stun carbine holds any creature for ever: the game gives no resistance to repeated Stun [read in StunHandler, not live].
+  - 36 beasts are never downed by an E-11 within 2,000 hits.
+- **The ship as a researcher** (PICK curve, needs C#): Deep comes at day 176 against 204 without urns; a clan that reads urns and gets nothing back reaches it at 216.
+- **Open:** paper maps, the hunting model's mend and the cause of the simulator's 92 of 103 are still with their helpers. The attack by a fresh Opus comes next.
