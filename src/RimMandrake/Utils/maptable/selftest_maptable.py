@@ -578,12 +578,16 @@ class Sitting(unittest.TestCase):
         self.assertEqual(self.state()[0], {t: s.line() for t, s in self.fresh().p.tiles.items()})
 
     def test_replay_on_other_ground_writes_nothing(self):
-        self.do("biome", "here", "Umbra")
+        first, second = way(SAND, 2)
+        self.do("hills", str(first), "4")
+        self.do("hills", str(second), "4")
         self.g = self.fresh()
-        self.g.p.tiles[SAND].heat = 1.0
+        self.g.p.tiles[second].heat += 1.0
         before = self.state()
-        self.assertEqual(cli.main(["replay", self.path]), 2)
+        with patch.object(self.g, "put", wraps=self.g.put) as put:
+            self.assertEqual(cli.main(["replay", self.path]), 2)
         self.assertEqual(self.state(), before)
+        put.assert_not_called()
 
     def test_a_change_from_outside_is_named_and_can_go_on_the_list(self):
         self.do("biome", "here", "Umbra")
