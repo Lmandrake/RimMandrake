@@ -825,8 +825,14 @@
    }
   },
   {
-   "statement": "The Stasis Room is a kept ancient great part: \"a room-sized region with that tech. Time flows normally when the unusually complex techlike door opens. Put ANYTHING inside. When it closes, the whole room looks like reflective silver metal and you can no longer even tell what's in there... and no time moves. At all. For anything. Friend, enemy, food, nothing.\" The Table and the Twin Doors of that round were not kept. (The same evening) [ANSWERS:29]",
+   "statement": "The Stasis Room, also called the Slow Room, is a kept ancient great part: a food store enlarged to a whole room, where time stops for anything inside while the door is closed. \"Put ANYTHING inside.\" It preserves friend, enemy and food alike. Opening the complex door restores normal time; closing it turns the room reflective silver and hides everything inside. The Table and the Twin Doors of that round were not kept. [HISWORDS:4015] [ANSWERS:29]",
    "sources": {
+    "HISWORDS:4015": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01GZYV1jCqgTJchkbXWisN4U#2\", \"at\": \"2026-12-27T04:13:17Z\", \"kind\": \"card\", \"words\": \"The Slow Room, \\\"We had already intended to make a Stasis-based ancient food storage device. I like this better, though. This is a room-sized region with that tech. Time flows normally when the unusually complex techlike door opens. Put ANYTHING inside. When it closes, the whole room looks like reflective silver metal and you can no longer even tell what's in there... and no time moves. At all. For anything. Friend, enemy, food, nothing.\\\"\", \"subjects\": [\"the_ship\", \"trade_fuel_and_water\"], \"about\": \"the Slow Room: a closed room where no time moves for anything\", \"question\": \"Three more of the ancient kind. Which of these are worth keeping?\", \"picked\": [[\"The Slow Room\", \"Why: time stops in one room, so the dying wait for a doctor. Costs: nobody works there, and carbon freezing, which you just placed in Cold Storage, already does something close to it.\"]], \"options\": [[\"The Table (Recommended)\", \"Why: a living-metal model of the planet. Each reading shows one lost ruin and what it was, which feeds your ruin treasure hunt. Costs: other tables may still stand, and on them your ship is a moving light.\"], [\"The Slow Room\", \"Why: time stops in one room, so the dying wait for a doctor. Costs: nobody works there, and carbon freezing, which you just placed in Cold Storage, already does something close to it.\"], [\"The Twin Doors\", \"Why: two doors that are one. Leave one behind and walk between the ship and that place, however far. Costs: anything else can walk through too, and it stands close to your asteroid portal.\"]]}"
+     ]
+    },
     "ANSWERS:29": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [

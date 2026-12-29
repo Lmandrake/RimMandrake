@@ -564,9 +564,28 @@ def t_an_alias_finds_facts_written_under_a_shorter_name(self):
     self.assertIn("A Zor cannot become crew", self.part(text, "true"), text)
 
 
+def t_two_common_aliases_can_identify_one_thing(self):
+    # One common occupation must not drag an unrelated named people into an
+    # answer. Two of that people's attested aliases together disambiguate it.
+    people = {"name": "The Alder", "kind": "people",
+              "names": ["The Alder", "the masons", "the artisans"], "asked_as": [],
+              "what": "The old builders.",
+              "from": [{"page": "the_world.md", "words": "a Hutt town"}],
+              "links": [], "not_the_same_as": []}
+    self.write(self.rm, "design/truestore/names/names.jsonl", self.lines([people]))
+    self.commit(self.rm, "common aliases")
+    LI.refresh(self.rm)
+    db = LI.open_file()
+    with patch.object(lore_find, "_plain_word", side_effect=lambda db, n: n in ("the masons", "the artisans")):
+        self.assertFalse(lore_find.by_name(db, "Where do masons live?"))
+        found = lore_find.by_name(db, "Were those artisans also masons? verify their customs")
+    self.assertEqual([r.who for r in lore_find._load(db, found).values()], ["The Alder"])
+
+
 def main():
     suite = unittest.TestSuite()
     for test in (t_another_name_finds_the_line, t_an_alias_finds_facts_written_under_a_shorter_name,
+                 t_two_common_aliases_can_identify_one_thing,
                  t_a_newer_ruling_stands_before_an_older_one,
                  t_three_answers_are_kept_apart,
                  t_each_line_names_its_source,

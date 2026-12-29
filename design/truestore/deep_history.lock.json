@@ -153,7 +153,7 @@
    }
   },
   {
-   "statement": "\"The Rakatan culture literally ate each other as ritualized dominance displays over their enemies.\" They were \"NOT an honor-bound loving empire\" (2026-12-26). [HISWORDS:4018]",
+   "statement": "The Rakata practised ritual cannibalism: \"The Rakatan culture literally ate each other as ritualized dominance displays over their enemies.\" They were \"NOT an honor-bound loving empire\" (2026-12-26). [HISWORDS:4018]",
    "sources": {
     "HISWORDS:4018": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -474,9 +474,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:504-515]",
+   "statement": "PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:503-514]",
    "sources": {
-    "FOURTH:504-515": {
+    "FOURTH:503-514": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "- **What is measured** is the strength of Direct Sun on the body: the same reading that the Contagion's builder",

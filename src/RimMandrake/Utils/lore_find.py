@@ -66,10 +66,18 @@ def by_name(db, question):
     """-> {id of a named thing: the name of it that stands in the question}; a name inside a longer one that stands there does not count."""
     asked, got = " %s " % _named(question), {}
     for i, more in db.execute("SELECT id, more FROM row WHERE kind = 'name'"):
+        common = set()
         for name in json.loads(more)["names"]:
             form = _named(name)
-            if len(form) > 2 and form not in SMALL and " %s " % form in asked and len(form) > len(got.get(i, "")) and not _plain_word(db, name):
-                got[i] = form
+            if len(form) > 2 and form not in SMALL and " %s " % form in asked:
+                if _plain_word(db, name):
+                    common.add(form)
+                elif len(form) > len(got.get(i, "")):
+                    got[i] = form
+        # A single common noun is ambiguous; two different attested aliases of
+        # this same thing together supply the missing context.
+        if i not in got and len(common) > 1:
+            got[i] = max(sorted(common), key=len)
     return {i: n for i, n in got.items() if not any(n != other and " %s " % n in " %s " % other for other in got.values())}
 
 
