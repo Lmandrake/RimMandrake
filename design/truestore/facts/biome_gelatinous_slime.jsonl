@@ -51,7 +51,8 @@
 {"id": "biome_gelatinous_slime:off-since-2026-12-22-slime", "mark": "RULED", "says": "Off since 2026-12-22: all slime rites; the slime-cooks at the edge. [OFF:66]", "about": [], "date": "2026-12-22", "his": []}
 {"id": "biome_gelatinous_slime:stays-research-slime-chemistry-poured-down", "mark": "RULED", "says": "Stays: research into slime chemistry; slime poured down the Glowing Throat (an idea); the gene hunt with its coma; the archive vat; the slime-proof gene; the slime-marked; the wuum; oombs that grow and split; gappo lanes; the giant that leaks gelatids; footprints that fill in; fields that turn back into slime; the chunk that melts sealed doors; the vault plugged with flesh. [OFF:67-68]", "about": ["the archive vat", "the gene hunt", "the slime-proof gene"], "date": "", "his": []}
 {"id": "biome_gelatinous_slime:chosen-card-2026-10-02-three", "mark": "RULED", "says": "Not chosen (his card of 2026-10-02): three ship ideas, which stay down. They were a landing that the body remembers on the hull, a swallowed ship inside the oldest giant, and a slime seal for freight. [DESIGN:300-305]", "about": [], "date": "2026-10-02", "his": []}
-{"id": "biome_gelatinous_slime:donor-animal-patched-biome-remakes-wants", "mark": "RULED", "says": "No donor animal is patched in: the biome remakes what it wants (2026-09-24). The glurro and its salve are cut. [DESIGN:428-430]", "about": [], "date": "2026-09-24", "his": []}
+{"id": "biome_gelatinous_slime:donor-animal-patched-biome-remakes-wants", "mark": "RULED", "says": "No donor animal is patched into the Gelatinous Slime: the biome remakes what it wants (2026-09-24). [HISWORDS:1174]", "about": ["the Gelatinous Slime"], "date": "2026-09-24", "his": ["doc:design/concepts/GelatinousSlime/rewrite_choices.md:380.1"], "replaces": [{"says": "No donor animal is patched in: the biome remakes what it wants (2026-09-24). The glurro and its salve are cut. [DESIGN:428-430]", "until": "2026-12-28"}]}
+{"id": "biome_gelatinous_slime:glurro-salve-cut-2026-10-05", "mark": "RULED", "says": "The glurro and its salve were cut on 2026-10-05, after being built on 2026-10-03. This cut is separate from the no-donor-animal ruling of September 24. [DESIGN:424] [OLDBUILTK:39]", "about": [], "date": "2026-10-05", "his": []}
 {"line": ""}
 {"line": "## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)"}
 {"line": ""}
@@ -91,3 +92,4 @@
 {"key": "DEEP", "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/DEEP_PASS.md"}
 {"key": "QDEEP", "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/QUESTIONS_DEEP.md"}
 {"key": "FREEZE", "file": "old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md"}
+{"key": "OLDBUILTK", "file": "design/specs/2026-11-23-retire-census/old_built_kills.jsonl"}

@@ -688,17 +688,18 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): nothing here is a fuel. A crew can only render plants into it slowly, as anywhere. [DESIGN:262-267]",
+   "statement": "The Miasma has no rich natural fuel source. A crew can render biomass into fuel only by the same hideously slow route as most biomes, for emergencies; buying fuel is the intended reason to trade constantly (his fuel cards of 2026-11-18 and 2026-11-19). [HISWORDS:2756] [HISWORDS:2767]",
    "sources": {
-    "DESIGN:262-267": {
-     "file": "old-designs:design/concepts/Miasma/design.md",
+    "HISWORDS:2756": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "**Fuel: the emergency-slow kind, in the one place it is never short of feedstock; and a coast where it can be",
-      "bought.** (Owner's ruling of 2026-11-18.) Nothing in any Miasma source is a fuel. Rendering biomass is as slow",
-      "here as anywhere, but there is no end of biomass. Fuel",
-      "proper is bought: Bitterleaf, the Wildsteam seat on this coast, runs stills (*\"stills running attar, liquor, and",
-      "hope\"*), and the flotsam crews trade. Both are campaign layer, and whether Bitterleaf's stills sell fuel is",
-      "`UNSETTLED`. Bitterleaf is a sea-facing island with no road, so \"on this coast\" means a flight, not a walk."
+      "{\"id\": \"toolu_01WvsQ9uYect4NZkqnuASgvp#3\", \"at\": \"2026-11-18T23:15:20Z\", \"kind\": \"card\", \"words\": \"Every biome has a fuel source, but for most its the hideously slow route of rendering biomass into chemfuel. Uselessly slow, only for emergencies. A few biomes have richer sources. You can also buy it (the intended motivation to have to trade constantly, very Jawa). (by the way you should always look for solutions that make you say Very Jawa). One or two are REPLETE with fuel (the frozen Chill beach for example)\", \"subjects\": [\"trade_fuel_and_water\", \"biomes_overview\", \"jawa_clan\", \"biome_the_chill\"], \"about\": \"every biome has fuel, mostly uselessly slow, so the clan must trade\", \"question\": \"Each pilot biome asked whether something local is ship fuel (FeverWood seep-oil, Greentide resin). Nothing builds this today. Is fuel something the crew gathers at biome stops?\"}"
+     ]
+    },
+    "HISWORDS:2767": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01QjpgLSQMm1u2SHmPn4nvxM#3\", \"at\": \"2026-11-20T07:20:37Z\", \"kind\": \"card\", \"words\": \"Three or four strongest (Recommended)\", \"subjects\": [\"trade_fuel_and_water\", \"biome_abyss\", \"biome_fever_wood\", \"biome_the_sump\"], \"about\": \"only the Abyss, Fever Wood and Sump are richer fuel sources\", \"question\": \"Biome question 3 of 5. You ruled on 2026-11-18 that most biomes have only the 'hideously slow' fuel route (plants and carcasses, for emergencies), that 'A few biomes have richer sources', and that buying fuel is 'the intended motivation to have to trade constantly'. Nine of the 26 designs now claim a richer source: the Abyss, Blue Desert, Cauldron, Fever Wood, Greentide, Lantern Deeps, Sump, Wastes and Webwork. Two more name a candidate. Only one richer recipe is built: the Abyss's tholin. The Chill's frozen beach stays the one place full of fuel. How many richer fuel sources do you want?\", \"picked\": [[\"Three or four strongest (Recommended)\", \"Why: trade stays the main route. The pick is the Abyss (built), the Fever Wood (your fuel card named its seep-oil) and the Sump (your story card calls it the fuel route). Buys: fewer builds, and trade matters. Costs: six designs lose a draw and need another reason to visit. Recommended: 'a few' and 'buy it' are your words.\"]]}"
      ]
     }
    }

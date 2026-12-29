@@ -51,7 +51,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: all slime rites; the slime-cooks at the edge. [OFF:66]
 - Stays: research into slime chemistry; slime poured down the Glowing Throat (an idea); the gene hunt with its coma; the archive vat; the slime-proof gene; the slime-marked; the wuum; oombs that grow and split; gappo lanes; the giant that leaks gelatids; footprints that fill in; fields that turn back into slime; the chunk that melts sealed doors; the vault plugged with flesh. [OFF:67-68]
 - Not chosen (his card of 2026-10-02): three ship ideas, which stay down. They were a landing that the body remembers on the hull, a swallowed ship inside the oldest giant, and a slime seal for freight. [DESIGN:300-305]
-- No donor animal is patched in: the biome remakes what it wants (2026-09-24). The glurro and its salve are cut. [DESIGN:428-430]
+- No donor animal is patched into the Gelatinous Slime: the biome remakes what it wants (2026-09-24). [HISWORDS:1174]
+- The glurro and its salve were cut on 2026-10-05, after being built on 2026-10-03. This cut is separate from the no-donor-animal ruling of September 24. [DESIGN:424] [OLDBUILTK:39]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
@@ -91,3 +92,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/GelatinousSlime/DEEP_PASS.md` |
 | QDEEP | `/home/mandrake/hansolo/concepts/GelatinousSlime/QUESTIONS_DEEP.md` |
 | FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| OLDBUILTK | `design/specs/2026-11-23-retire-census/old_built_kills.jsonl` |

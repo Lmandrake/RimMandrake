@@ -636,14 +636,29 @@
    }
   },
   {
-   "statement": "No donor animal is patched in: the biome remakes what it wants (2026-09-24). The glurro and its salve are cut. [DESIGN:428-430]",
+   "statement": "No donor animal is patched into the Gelatinous Slime: the biome remakes what it wants (2026-09-24). [HISWORDS:1174]",
    "sources": {
-    "DESIGN:428-430": {
+    "HISWORDS:1174": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/GelatinousSlime/rewrite_choices.md:380.1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"We absolutely don't want patched donor stuff in there, we would remake\", \"subjects\": [\"biome_gelatinous_slime\", \"art_and_look\"], \"about\": \"the slime biome has no patched donor things; we remake them\", \"context\": \"He was speaking of the Gelatinous Slime.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The glurro and its salve were cut on 2026-10-05, after being built on 2026-10-03. This cut is separate from the no-donor-animal ruling of September 24. [DESIGN:424] [OLDBUILTK:39]",
+   "sources": {
+    "DESIGN:424": {
      "file": "old-designs:design/concepts/GelatinousSlime/design.md",
      "text": [
-      "- GPT's lacquer and its rite of debts (not chosen, 2026-10-02). Slime in the eyes, the Rot-derived antidote and the",
-      "  Helix selling blank seekers (*\"not in this batch\"*, 2026-10-02).",
-      "- Patched donor animals: *\"We absolutely don't want patched donor stuff in there, we would remake\"* (2026-09-24)."
+      "- The glurro and its salve (built 2026-10-03, then cut; nothing of it is in source, and the cleanse records it as"
+     ]
+    },
+    "OLDBUILTK:39": {
+     "file": "design/specs/2026-11-23-retire-census/old_built_kills.jsonl",
+     "text": [
+      "{\"id\": \"RUSTCATHEDRAL_SHEET_ART_REDO_1\", \"sha\": \"66e7785ba4\", \"n\": 26, \"surv\": 0.58, \"subject\": \"2026-10-05 Slime sheet ingested; Glurro and its salve cut, Thumbstalk/SlimeGrass renders installed\", \"files\": 31, \"gone\": 10, \"dead_in_live\": 9, \"kills\": {\"no delete found\": [\"src/RimMandrake/GelatinousSlime/Defs/HediffDefs/GlurroSalved.xml\", \"src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Items/GlurroSalve.xml\", \"src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Races/Glurro.xml\", \"src/RimMandrake/GelatinousSlime/Source/GlurroSalve.cs\", \"src/RimMandrake/GelatinousSlime/Textures/Things/Item/Drug/RM_GlurroSalve.png\", \"src/RimMandrake/GelatinousSlime/Textures/Things/Pawn/Animal/Glurro/RM_Glurro_east.png\"], \"a2b531c5c72 2026-10-11 GelatinousSlime: pit steeps ambrosyx into a non-addictive lavish dish (GELATINOUSSLIME_PIT_SOLVENT_1 spec 3)\": [\"line: \\\"On (default): the slime pit also renders toxipotatoes and twisted meat safe to eat. \\\"\", \"line: // meat). Off: only the original slime-to-meal bill (applied by PitSolvent).\", \"line: _fail(\\\"pit solvent recipes not resolving live (foundCount != 2): %s\\\" % nf)\"]}, \"status\": \"ok\"}"
      ]
     }
    }

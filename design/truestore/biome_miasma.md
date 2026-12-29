@@ -65,7 +65,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design): silver for a stranded young, and what that cost; scuttler meat, clean delta loam, salt and silt; thessamor wood; liliana silk; sarrash cloth; sharpshrimp chitin. [DESIGN:252-255]
 - The perfume oil of the place is an expensive oil that restores beauty. Artists use it as a glaze, and the vain use it as a balm. [HISWORDS:192]
 - The silk moth is named Liliana. [HISWORDS:1564]
-- PROPOSED (the design of 2026-11-18): nothing here is a fuel. A crew can only render plants into it slowly, as anywhere. [DESIGN:262-267]
+- The Miasma has no rich natural fuel source. A crew can render biomass into fuel only by the same hideously slow route as most biomes, for emergencies; buying fuel is the intended reason to trade constantly (his fuel cards of 2026-11-18 and 2026-11-19). [HISWORDS:2756] [HISWORDS:2767]
 - PROPOSED (the design of 2026-11-18): the haze wears a ship that has no screen. A screen against small matter keeps the hull clean and the small animals off, so the ship stands in a ring of bare mud. [DESIGN:280-287]
 
 ## In the campaign
