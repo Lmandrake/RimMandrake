@@ -371,3 +371,23 @@ HanSolo main a7068c1f5 holds the pages, in `concepts/WholeGame/normalization_202
 - **The seams are answered** (`SEAMS.md`):
   - THREAT_AND_PROGRESS: the breacher, visitor and giver at combatPower 140, 120 and 80; the raid tiers' kit in `tables/tiers.csv` (10 of 39 tiers still have no kind).
   - PEOPLES_AND_FAITHS: every Tusken masked; the Wookiee wears only his bandolier; the Hutt flophat is never given, since 1.7 gives faith clothing only to a kind with no required piece.
+
+## Balance job: Fable's attack answered by numbers and repaired in the rows, 2026-12-29 3:05 AM PST
+
+All eight of Fable's findings have answers in HanSolo `concepts/Balance/pass_2026-12/THE_FIGHT.md`, in the new last section "The designer's answer to Fable's attack". Main: `cc9f022040`, `e302287c4d` (law and tables), `16f29a779a` (pages). The patches are on the branch `balance-pass-2026-12` at `3a94ca414a`: 52 files, 1060 operations, check PASS [measured]. No game has run any of it.
+
+- **Quality (F1), taken:** the armour quality factors narrow from 0.2-2.35 to 0.85-1.1. Best beskar at 1.1 still falls to the E-11 in 33 bolts. Fable's bound of 1.19 left it never down in 79% of trials [sim].
+- **One gun per family (F2): half wrong.** 87 Jawa Armoury guns already spread their shot by their own damage multiplier (sidearm 8-53, rifle 11-53, repeater 24-56) [capture]. Our census, strength and price read the projectile and not the shot. They read the shot now, and 73% of priced rows sit within a factor 2 of their family fit [table].
+- **The slug as master key (F3):**
+  - Beskar sharp goes from 1.0 to 1.8 (canon W:Beskar). The Homestead slug now needs 5 hits on beskar instead of 3, the disruptor 3 and the Amban 2 [sim].
+  - The Tusken cyclers become the Tribes' heavy cycler: one round of 50 at bite 0.9. Ten of them beat a greater krayt 59 of 60 [sim].
+  - Fable's light slug is rejected under the owner's Q2: ten Homestead slug rifles still beat a krayt, 60 of 60 in 43 s [sim].
+  - E13 had been read backwards. The canon says trooper plate stops slugs. E13 now fails, and it stays an argued exception under the owner's Q1/Q2.
+- **The whale (F4), closed:** a great hide now turns any hit under min(48, max(20, 2.4 x size)), for beasts of size 4 or more with a hide rated 1.0, or of size 12 or more. Heat-born hides are rated heat 3.2, so the depth clause is gone. Twenty E-11s never hurt a lanternwhale. Heavy weapons and mines still work on it (cycler 132 hits, mine 4) [sim].
+- **The rancor is still open:** horn heat 1.5 doubles the E-11's hit count on it (27 to 59), but five E-11s still win 60 of 60 in 10.9 s [sim]. So E30 and the new P23 fail for the rancor. The repair is health by P1, which changes the health law for every beast, so it waits for the next version.
+- **Marks (F6) and stagger (F7):** the disruptor family is now Blackstar's, and the Amban moves into it (30 at bite 2.0). The long blasters DLT-19X and DC-15x fire one bolt of 50 at bite 0.45. The bowcaster quarrel gets stopping power 3. The repeaters' 1.5 is not done, because their projectile is shared by 46 guns. The clan's kits (F5) and the "how they fight" columns are handed to FACTION_KITS.
+- **A fault in our own tools** [code]: the game reads a damage def's default bite only for a projectile that names no damage of its own. So session 3's bite of 0.2 for the 26 clone-wars bolts never reached the game: they bit 0.36-0.45. The bite is now written on each of their 7 projectiles.
+
+Not proven: no patch has loaded in a game. The quality patch is guarded on Stronger Quality Scaling and relies on load order; that is not checked in game. The rows of the long family (3 left) have no price fit.
+
+Next: look.html redrawn from the new tables, then a last fresh attack on this state, then the final report and DONE.
