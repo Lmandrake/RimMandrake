@@ -198,6 +198,63 @@ def live_seats() -> set[str]:
     return out
 
 
+def live_runs() -> dict[str, tuple[float, set[str]]]:
+    """{seat: (launch epoch, its processes' cwds)} of every live detached or role run ("-rm-" in its seat). The epoch is the
+    number that ends its scope's name; a scope with no such number is left out."""
+    out: dict[str, tuple[float, set[str]]] = {}
+    for f in glob.glob("/proc/[0-9]*/cgroup"):
+        try:
+            text = Path(f).read_text()
+            seat = cgroup_seat(text)
+            m = re.search(r"claude-seat-%s-(\d{10})(?!\d)" % re.escape(seat), text) if seat and "-rm-" in seat else None
+            if m:
+                out.setdefault(seat, (float(m[1]), set()))[1].add(os.readlink(os.path.dirname(f) + "/cwd"))
+        except OSError:
+            continue
+    return out
+
+
+def live_run_made(c: Path, runs: dict[str, tuple[float, set[str]]]) -> str | None:
+    """The live run that made clone `c` outside its own seat dir, or None. Both must hold: `c` was born after the run was
+    launched, and a tool call in the run's own transcript names it. A run launched later that only reads the clone is not
+    its maker. An unreadable birth or transcript: None, so the clone stays stranded (work_belt-20261229005325)."""
+    try:
+        born = float(subprocess.run(["stat", "-c", "%W", str(c / ".git")], capture_output=True, text=True, timeout=10).stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    names = [str(c)]
+    try:
+        rel = str(c.relative_to(Path.home()))
+        names += ["~/" + rel, "$HOME/" + rel]
+    except ValueError:
+        pass
+    rx = re.compile("(?:%s)(?![\\w-]|\\.\\w)" % "|".join(map(re.escape, names)))
+    projects = Path(os.environ.get("RM_SLOT_PROJECTS", str(Path.home() / ".claude" / "projects")))
+    for seat, (start, cwds) in runs.items():
+        if not 0 < start <= born:
+            continue
+        for cwd in cwds:
+            for t in glob.glob(glob.escape(str(projects / re.sub(r"[^A-Za-z0-9]", "-", cwd))) + "/*.jsonl"):
+                try:
+                    with open(t, encoding="utf-8", errors="replace") as fh:
+                        if any(c.name in ln and tool_call_names(ln, rx) for ln in fh):
+                            return seat
+                except OSError:
+                    continue
+    return None
+
+
+def tool_call_names(line: str, rx: re.Pattern) -> bool:
+    """One transcript line holds a tool call whose input matches rx. Tool output does not count: a listing names every clone."""
+    try:
+        blocks = (json.loads(line).get("message") or {}).get("content")
+    except (ValueError, AttributeError):
+        return False
+    return isinstance(blocks, list) and any(
+        isinstance(b, dict) and b.get("type") == "tool_use" and isinstance(b.get("input"), dict)
+        and any(isinstance(v, str) and rx.search(v) for v in b["input"].values()) for b in blocks)
+
+
 def now_iso() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%S%z")
 
@@ -1496,14 +1553,17 @@ def scratch_stranded() -> dict:
     # A run's last landing can come minutes after its process exits (2026-11-25T09:42Z, cxs-deployshard-1795594915 read
     # stranded the pass after its run ended, and was on origin by 09:52Z). A seat dir seen live inside the last idle hour
     # still holds its clones; the record is this function's own state file.
+    # A run can also make a clone outside its seat dir. live_run_made names the maker once; "made" keeps it, so the clone
+    # is held by the same live_seen clock after the run ends.
     try:
-        prev = json.loads((state_dir() / "scratch_stranded.json").read_text()).get("live_seen") or {}
-        prev = prev if isinstance(prev, dict) else {}
+        last = json.loads((state_dir() / "scratch_stranded.json").read_text())
+        prev, made = (d if isinstance(d, dict) else {} for d in (last.get("live_seen"), last.get("made")))
     except (OSError, ValueError, AttributeError):
-        prev = {}
+        prev, made = {}, {}
     live_seen = {k: v for k, v in prev.items() if isinstance(v, (int, float)) and now - v < POOL_IDLE_S}
     live_seen.update({s: now for s in live})
     live = set(live_seen)
+    runs = live_runs()
     root = scratch_root()
 
     def owner_live(c: Path) -> bool:
@@ -1526,6 +1586,10 @@ def scratch_stranded() -> dict:
             row["stranded"] = idle >= POOL_IDLE_S and not clone_in_use(c)
             if row["stranded"] and never_a_clone(c):
                 row.update(stranded=False, not_a_clone=True)
+            if row["stranded"]:
+                maker = made.get(str(c)) if made.get(str(c)) in live else live_run_made(c, runs)
+                if maker:
+                    row.update(stranded=False, made_by=maker)
         return row
 
     try:
@@ -1533,7 +1597,7 @@ def scratch_stranded() -> dict:
     finally:
         forget_tip_lines()
     d = {"ts": now_iso(), "epoch": now, "stranded": [r["path"] for r in rows if r["stranded"]], "rows": rows,
-         "live_seen": live_seen}
+         "live_seen": live_seen, "made": {r["path"]: r["made_by"] for r in rows if r.get("made_by")}}
     try:
         (state_dir() / "scratch_stranded.json").write_text(json.dumps(d))
     except OSError:

@@ -7,6 +7,9 @@ grouped-tickets-h-<n>, kept 9 Codex clones under rm/scratch/BENCH-rm-detached-be
 and landed them in turn; 6 idle over an hour read stranded, so disk.pool_breach read 6 and reopened this item. A second
 instance (2026-11-25T09:42Z): a run's clone read stranded the pass after the run exited, before its last landing.
 
+A third (2026-12-29T00:50Z, work_belt-20261229005325): a live detached run made its clones at rm/scratch/hansolo-old-designs
+and rm/scratch/retire/tiptree, outside its seat dir, and both read stranded. scratch_clone.live_run_made() finds the maker.
+
 `--at <rev>` replays the instance on scratch_clone.py as it was at that commit (the guard's red, shown on the parent of the
 fix). The fixture lives under rm/scratch/<seat>/ on ext4, every path env-overridden: the real store and state are untouched."""
 from __future__ import annotations
@@ -18,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,7 +32,7 @@ os.environ.update({
     "RM_SEAT": "SELFTEST", "RM_OBJSTORE": str(BASE / "store.git"), "RM_OBJSTORE_SEED": str(BASE / "mirror.git"),
     "RM_SCRATCH_ROOT": str(SCR), "RM_OBJSTORE_STATE": str(BASE / "state"), "RM_OBJSTORE_SCAN": str(SCR / "*" / "*"),
     "SCRATCH_REAP_MIRRORS": str(BASE / "mirror.git"), "RM_SESSION_GLOB": str(BASE / "nosession*"),
-    "SCRATCH_REAP_PROTECTED": str(BASE / "noprotected"),
+    "SCRATCH_REAP_PROTECTED": str(BASE / "noprotected"), "RM_SLOT_PROJECTS": str(BASE / "projects"),
     "GIT_CONFIG_GLOBAL": "/dev/null",
     "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
 })
@@ -75,6 +79,41 @@ def plant(rel: str) -> Path:
     return c
 
 
+def transcript(cwd: str, *commands: str) -> None:
+    import json
+    import re
+    d = BASE / "projects" / re.sub(r"[^A-Za-z0-9]", "-", cwd)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "s.jsonl").write_text("".join(json.dumps({"message": {"content": [
+        {"type": "tool_use", "name": "Bash", "input": {"command": c}}]}}) + "\n" for c in commands))
+
+
+def made_outside_the_seat_dir(sc) -> None:
+    for rel in ("flat/made", "flat/older", "flat/unnamed", "flat/near"):
+        plant(rel)
+    now = time.time()
+    transcript("/run/maker", "git clone x %s" % (SCR / "flat/made"), "rm %s.idx" % (SCR / "flat/near"))
+    transcript("/run/reader", "git -C %s status" % (SCR / "flat/older"))
+    sc.live_seats = lambda: {LIVE, "BENCH-rm-detached-reader"}
+    sc.live_runs = lambda: {LIVE: (now - 3600, {"/run/maker"}), "BENCH-rm-detached-reader": (now + 60, {"/run/reader"})}
+
+    def stranded():
+        return {Path(p).name for p in sc.scratch_stranded()["stranded"]}
+    names = stranded()
+    check("made" not in names, "a clone a live run made outside its seat dir is that run's, not stranded")
+    check("older" in names, "a run that started after the clone was made, and only reads it, does not excuse it")
+    check("unnamed" in names, "a clone no live run's commands name is stranded")
+    check("near" in names, "a longer path that starts with the clone's path does not name the clone")
+    sc.live_seats, sc.live_runs = (lambda: {BARE}), (lambda: {})
+    check("made" not in stranded(), "the maker ended inside the idle hour: its clone is still held")
+    import json
+    sf = sc.state_dir() / "scratch_stranded.json"
+    d = json.loads(sf.read_text())
+    d["live_seen"] = {k: v - sc.POOL_IDLE_S - 60 for k, v in d["live_seen"].items()}
+    sf.write_text(json.dumps(d))
+    check("made" in stranded(), "the maker ended over an idle hour ago: its clone is stranded")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--at", help="replay on scratch_clone.py at this commit")
@@ -113,6 +152,7 @@ def main() -> int:
         ss = sc.scratch_stranded()
         names = {Path(p).name for p in ss["stranded"]}
         check("cxs-a" in names, "a run last seen live over an idle hour ago no longer holds its clones")
+        made_outside_the_seat_dir(sc)
     finally:
         shutil.rmtree(BASE, ignore_errors=True)
     print("selftest_scratch_stranded_live_run: %s" % ("FAIL %d" % len(FAILS) if FAILS else "OK"))
