@@ -554,3 +554,42 @@ A second fresh Opus attacked the repairs from 04:50 to 05:50. HanSolo main `e0d1
 - **The No wall result rests on one guess, and the page now says so** [simulated]. That guess is the share of dry stops. With no dry stop, 200 of 200 pass; at 0.3, 131; at 0.6, 85. LIVING_WORLD is asked for water by biome. The purse never refuses a price, even in ECONOMY's worst tenth.
 - **Checks:** 13 PASS and 1 WAIT offline. Each of 16 planted faults turns its own check red, among them the attack's own plants. The 6 campaign plants all turn red.
 - **Thin:** the C# is not written: the law's points, the Reach counter, the quests and the gift. The Free Droids' Combat kinds need Droid Depot, which is not on the list (told to FACTION_KITS).
+
+## FOR THE USER, THIS MORNING (Dec 29 2026, gathered 7:45 AM PST)
+
+Six Opus 5.5 jobs ran overnight on Monolith, and all six are done. **No game loaded any of them.** Every number is measured on the Dec 27 def capture, simulated, or a guess, as marked on each job's page. All the changes are patches on HanSolo branches; nothing is on main in a mod. The pages are in HanSolo `concepts/WholeGame/normalization_2026-12/<JOB>/` (the balance job's in `concepts/Balance/pass_2026-12/`). Each has `look.html`, `THE_LAW.md` (or `THE_FIGHT.md`), `QUESTIONS.md` (six picks) and `ATTACK.md`.
+
+**Balance (weapons, armour, hides): done, 4:27 AM.** Open `THE_FIGHT.md`, then `look.html`.
+- The base game's armour rule with our numbers, a layer law, and the great-hide rule. The great-hide rule needs one Harmony prefix, filed as a RimMandrake code ticket and not built.
+- Four attacks, each answered by numbers: a first Opus attack, Fable's, and two more. The patches are on `balance-pass-2026-12` (57 files, check PASS).
+- Thin: the simulator matches 92 of 103 live counts, one short of its own bar. Still open: the rancor's health, repeater stopping power, quality into hit points, armour wear, and the rind coat.
+
+**FACTION_KITS: done, 3:50 AM.** Open `FACTION_KITS/look.html`.
+- Each people gets one budget line, and its poorest fighter must afford its mark gun. The check faults 45 of 65 kinds today and 8 after the change [simulated].
+- Tribes' settlements, visitors and guards are masked Tuskens. Deepwater wear dry-hoods and carry vibro-blades. Implants are Star Wars parts only. The kits rely on the balance job's prices.
+- Q1 wants your word: at most one Mandalorian a raid, with his beskar staying on the dead. Recruiting a captured Mandalorian as the way to get beskar is the job's pick.
+- Thin: the Empire's caravan guards are still Royalty's. 10 of the 39 raid tiers have no kind yet. Homes, turrets and shields are design only.
+
+**PEOPLES_AND_FAITHS: done, 4:45 AM.** Open `PEOPLES_AND_FAITHS/look.html` (graph 3 first).
+- Today's feuds come from flags, not lore: 21 of the 25 hostile pairs exist only because the Blackstar and the Tribes are set against everyone. The law gives each pair reasons a player can name, and the Empire starts hostile to the clan.
+- Each faith is a position on the light. Five memes that break your rulings go, including the Junkers' Cannibal and the Hutts' Gladiator.
+- Your race letters stand: the Tribes are 94% Tusken, a Hutt appears only as a lord, and the Director is Arkanian.
+- Thin: the goodwill code is built but has never run. The per-race feats are text, not mechanics.
+
+**LIVING_WORLD: done, 5:03 AM.** Open `LIVING_WORLD/look.html`.
+- Ten biomes cannot feed their grazers [simulated]. The Grey Sea, the Scald and the Twilight Sea have no edible wild plant. Q1 proposes grazing tar, slime and salt crust.
+- Food and wild weight follow body size for about half of our 609 beasts, using the base game's own spread. 58 kept or ridden beasts keep their easy taming. The krayt is untouched.
+- Giants: about one land giant every three visits, one sea giant every two dives [simulated]. 52 beasts leave their second biome.
+- Thin: each beast's class was read by a Sonnet helper and spot-checked on only 22 rows. The hunting and breeding model fails on the base game's own forests, so it is printed but not judged. `validate_patch.py` has not run on the final patch.
+
+**THREAT_AND_PROGRESS: done, 6:47 AM.** Open `THREAT_AND_PROGRESS/look.html`.
+- Today a raid scales with the ship's wealth: one Tusken water raid is 20 people at Known and 78 at Deep. The law fixes the head count by the kind of attack instead (Tusken 10 to 24, an Imperial strike 8 to 14), so later stages change what comes, never how many.
+- The patch's patch-only part is safe to load alone. Everything else needs C# that is described but not written.
+- Over 200 simulated campaigns, 195 can walk the road off the planet, but that rests on two picks (the second engine quest yields a multi-analyzer and the Shuttles project); without them about half fail. A Tusken water party walls in a young clan in 69 of 200, all from a guess of how many stops are dry (Q6).
+- Thin: research speed and the clan's defence are guesses. The Free Droids can't raid, because their kinds need Droid Depot, which isn't on your list.
+
+**ECONOMY: done, 7:25 AM.** Open `ECONOMY/THE_LAW.md` (v0.4), then `look.html`.
+- The first ring is lean: about 50 silver a day, 450 at Deep, and 179 of 200 simulated campaigns never run dry. Your "trade constantly" for fuel (Q1) has a cost: a ship burning 5 astrofuel a day at rest runs dry in 11 of 200 campaigns, at 10 a day in 55.
+- No loop prints silver: 63 recipes take more work and 28 overpriced products come down [measured on the patch values]. Droids are priced by chassis.
+- Every attacker's price is set in raid points: Hutt goods, Tusken water, Blackstar slaves.
+- Thin: water prices wait for the Bazaar's code, and two buildings still sell to a trader at a profit.
