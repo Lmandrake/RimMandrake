@@ -2,5 +2,8 @@
 # lore — one question about the world of the game: what is true now, his own words, other names (src/RimMandrake/Utils/lore.py)
 here="$(dirname "$(readlink -f "$0")")/src/RimMandrake/Utils/lore.py"
 py="${RM_LORE_HOME:-$HOME/rm/lore}/venv/bin/python"
+if [ -z "${RM_LORE_HOME:-}" ] && [ ! -d "$HOME/rm" ]; then
+    py="$(PYTHONPATH="$(dirname "$here")" python3 -c 'import lore_meaning as m; print(m.python())' 2>/dev/null)"
+fi
 [ -x "$py" ] || py=python3
 exec "$py" "$here" "$@"

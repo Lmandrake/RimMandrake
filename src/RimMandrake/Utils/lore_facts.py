@@ -388,16 +388,21 @@ def gate(root, new, seen, but=()):
     if near.blind:
         print(near.blind)
     for says, head, replaces in new:
-        got = near.to(says, {replaces} | {r for _, _, r in new if r} | set(but))
+        excluded = {replaces} | {r for _, _, r in new if r} | set(but)
+        got = near.to(says, excluded)
+        plain = _plain(says)
+        shown_ids = {row["id"] for _, _, _, row in got}
+        exact = [(1.0, page, line, row) for page, line, row, _ in near.all
+                 if row["id"] not in excluded | shown_ids and _plain(row["says"]) == plain]
         print("\n%s %s" % ("CHANGED:" if replaces else "NEW:", says))
-        for like, page, line, row in got:
+        for like, page, line, row in got + exact:
             print("  near (%.2f): %s:%d %s| %s" % (like, page, line, "" if row["mark"] == "RULED" else row["mark"] + " ", " ".join(row["says"].split())))
             shown.append(row["id"] + row["says"])
             here = re.search(r"\bhere\b|\bthis place\b", says) and head.split(": ")[0] != heads[page]       # "No rain falls here" is another fact on each page
-            if same(says, row["says"]) and not here:
+            if not here and (_plain(row["says"]) == plain or same(says, row["says"])):
                 copies.append("%s:%d (%s) says it already, in the same words: %s\n  REPAIR: ./lore fact replace %s:%d \"...\"; or print it on this page too: ./lore fact also <page.md> --under \"<heading>\" %s:%d" % (
                     page, line, row["id"], row["says"], page, line, page, line))
-        if not got:
+        if not got and not exact:
             print("  nothing stands near it")
     if copies:
         raise Refused("\n".join(copies))
@@ -529,13 +534,20 @@ def all_or_none(root, names, act):
     """Run `act`, which writes several pages. When one of them cannot be written, every page is as it was."""
     keep = {}
     for p in [p for name in names for p in _files(root, name)] + [os.path.join(root, p) for p in (DROPPED, TIED, lore_asked.FILE)]:
-        with contextlib.suppress(FileNotFoundError), open(p, encoding="utf-8") as fh:
-            keep[p] = fh.read()
+        try:
+            with open(p, encoding="utf-8") as fh:
+                keep[p] = fh.read()
+        except FileNotFoundError:
+            keep[p] = None
     try:
         return act()
     except BaseException:
         for p, text in keep.items():
-            _save(p, text)
+            if text is None:
+                with contextlib.suppress(FileNotFoundError):
+                    os.remove(p)
+            else:
+                _save(p, text)
         raise
 
 

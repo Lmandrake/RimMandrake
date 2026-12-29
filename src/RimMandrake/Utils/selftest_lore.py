@@ -13,6 +13,8 @@ import sys
 import tempfile
 import unittest
 import zlib
+from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -385,6 +387,112 @@ def t_a_search_through_git_history_is_sent_to_lore(self):
     self.assertEqual(run("git log --oneline -5 -- design/")[0], 0)
 
 
+def t_launcher_uses_the_setup_home(self):
+    with tempfile.TemporaryDirectory() as folder:
+        helper = Path(folder, "dev/Lodestar/bin/lib/agent_storage.py")
+        helper.parent.mkdir(parents=True)
+        helper.write_text(f"print({folder!r} + '/storage')\n", encoding="utf-8")
+        venv = Path(folder, "storage/lore/venv/bin/python")
+        venv.parent.mkdir(parents=True)
+        venv.write_text("#!/bin/sh\necho selected-lore-python\n", encoding="utf-8")
+        venv.chmod(0o755)
+        env = dict(os.environ, HOME=folder)
+        env.pop("RM_LORE_HOME")
+        out = subprocess.run([os.path.join(LI.REPO, "lore"), "--help"], env=env, capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip(), "selected-lore-python")
+
+
+def t_failed_fresh_search_reports_why(self):
+    self.write(self.rm, LI.NAMES + "/names.jsonl", "{not json\n")
+    self.commit(self.rm, "bad names")
+    code, out = self.ask("--fresh", "Glowglass Kiln")
+    self.assertEqual(code, 2, out)
+    self.assertIn("JSONDecodeError", out)
+
+
+def t_exact_settlement_name_can_answer_without_models(self):
+    self.write(self.rm, LI.NAMES + "/planet.jsonl", self.lines([
+        {"name": "Vesper Crossing", "kind": "settlement", "text": "A settlement at tile 12."}]))
+    self.commit(self.rm, "a settlement")
+    LI.refresh(self.rm, meaning=False)
+    with patch.object(lore_find, "Meaning", side_effect=LM.CouldNotLook("no model")):
+        code, out = self.ask("Vesper Crossing")
+    self.assertEqual(code, 0, out)
+    self.assertIn("Vesper Crossing: A settlement", out)
+    self.assertIn("COULD NOT LOOK: the search by meaning", out)
+
+
+def t_missing_asked_page_reports_why(self):
+    code, out = self.ask("asked", "old_page.md:9", "who ruled it", "which boss", "name the leader")
+    self.assertEqual(code, 2, out)
+    self.assertIn("COULD NOT LOOK", out)
+    self.assertIn("old_page.md", out)
+
+
+def t_short_game_description_is_exported(self):
+    import lore_take
+    db = sqlite3.connect(":memory:")
+    self.addCleanup(db.close)
+    db.execute("CREATE TABLE provenance (key, value)")
+    db.execute("CREATE TABLE defs (def_name, def_type, label, mod_name, json, package_id)")
+    db.execute("INSERT INTO defs VALUES (?, ?, ?, ?, ?, ?)",
+               ("Lamp", "ThingDef", "Lamp", "RimMandrake", json.dumps({"fields": {"description": "A small lamp."}}), "mandrake.test"))
+    from types import SimpleNamespace
+    with patch.object(lore_take, "dump", return_value=db), patch.dict(sys.modules, {
+            "game_defs": SimpleNamespace(in_game=lambda *a, **k: SimpleNamespace(verdict="LIVE"))}):
+        code, out = self.ask("take", "game")
+    self.assertEqual(code, 0, out)
+    with open(os.path.join(self.rm, LI.NAMES, "game.jsonl"), encoding="utf-8") as fh:
+        self.assertEqual([r["text"] for r in map(json.loads, fh) if "def" in r], ["A small lamp."])
+
+
+def t_score_does_not_credit_a_blind_look(self):
+    import lore_score
+    self.write(self.rm, lore_score.FILE, self.lines([
+        {"q": "which violin does the emperor tune", "answer": "unknown", "sources": [], "type": "nobody_said"}]))
+    with patch.object(lore_find, "verdict", return_value="BLIND"):
+        code, out = self.ask("score")
+    self.assertEqual(code, 0, out)
+    self.assertIn("MISS", out)
+
+
+def t_embedding_failure_preserves_last_answer(self):
+    old = LI.tip(self.rm)
+    self.write(self.rm, "design/story.md", STORY + "\n## The comet\n\nA comet comes.\n")
+    self.commit(self.rm, "a comet")
+    with patch.object(LM, "Embedder", side_effect=RuntimeError("embedding stopped")):
+        with self.assertRaisesRegex(RuntimeError, "embedding stopped"):
+            LI.refresh(self.rm)
+    commit = LI.meta(LI.open_file()).get("rm")
+    _, out = self.ask("tell me of Glowglass Kiln")
+    self.assertEqual(commit, old)
+    self.assertIn("THE LAST REFRESH BROKE", out)
+    self.assertIn("embedding stopped", out)
+    self.assertIn("a Hutt town", out)
+
+
+def t_damaged_model_falls_back_and_setup_repairs_it(self):
+    from types import SimpleNamespace
+    with tempfile.TemporaryDirectory() as folder:
+        with patch.dict(os.environ, {"RM_LORE_HOME": folder}), patch.object(LM, "missing", return_value=""):
+            os.environ.pop("RM_LORE_CARD", None)
+            model = Path(folder, "models/embed/model_quantized.onnx")
+            model.parent.mkdir(parents=True)
+            model.write_bytes(b"broken")
+            onnx = SimpleNamespace(SessionOptions=lambda: SimpleNamespace(add_session_config_entry=lambda *a: None),
+                                   InferenceSession=lambda *a, **k: (_ for _ in ()).throw(ValueError("truncated")))
+            with patch.dict(sys.modules, {"onnxruntime": onnx, "tokenizers": SimpleNamespace()}), patch.object(
+                    LM, "model_dir", return_value=str(model.parent)):
+                with self.assertRaisesRegex(LM.CouldNotLook, "truncated"):
+                    LM.Model("embed")
+            data = b"repaired"
+            with patch.object(LM, "MODELS", {"embed": ("test/embed", "revision", {"model_quantized.onnx": LM.hashlib.sha256(data).hexdigest()})}), patch.object(
+                    LM, "model_dir", return_value=str(model.parent)), patch.object(
+                    LM, "_make_python"), patch.object(LM.urllib.request, "urlopen", return_value=io.BytesIO(data)):
+                LM.setup()
+            self.assertEqual(model.read_bytes(), data)
+
+
 def main():
     suite = unittest.TestSuite()
     for test in (t_another_name_finds_the_line,
@@ -404,7 +512,11 @@ def main():
                  t_a_broken_refresh_leaves_the_old_file,
                  t_a_names_row_that_rests_on_nothing_is_told,
                  t_an_open_line_needs_its_questions,
-                 t_a_search_through_git_history_is_sent_to_lore):
+                 t_a_search_through_git_history_is_sent_to_lore,
+                 t_launcher_uses_the_setup_home, t_failed_fresh_search_reports_why,
+                 t_exact_settlement_name_can_answer_without_models, t_missing_asked_page_reports_why,
+                 t_short_game_description_is_exported, t_score_does_not_credit_a_blind_look,
+                 t_embedding_failure_preserves_last_answer, t_damaged_model_falls_back_and_setup_repairs_it):
         world = World()
         world.test = test
         suite.addTest(world)

@@ -28,7 +28,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "rimflow")):
 import lore_meaning as LM  # noqa: E402
 from lore_meaning import CouldNotLook  # noqa: E402
 
-FORM = "5"          # raise it when a changed reader must read every source again: the lore then goes to a new file, and keeps its vectors
+FORM = "6"          # raise it when a changed reader must read every source again: the lore then goes to a new file, and keeps its vectors
 PAGES = "design/truestore"
 WORDS = PAGES + "/his_words"
 NAMES = PAGES + "/names"
@@ -213,14 +213,22 @@ def fact_rows(name, text):
     a fact replaced. A replaced text is an old row."""
     import lore_facts
     records, out = lore_facts.parse(text), []
-    for row in page_rows(name, lore_facts.printed(records)):
-        told = records[row[0] - 1]
-        if "id" in told:
-            row[7].update(id=told["id"], about=told["about"])
-            row = (row[0], told["mark"], told["date"]) + row[3:]
-            out += [(row[0], "OLD", old["until"], "", row[4], "REPLACED %s: %s" % (old["until"], " ".join(POINTER.sub("", old["says"]).split())), "", None)
-                    for old in told.get("replaces") or []]
-        out.append(row)
+    title = lore_facts.line_of(records[0]).strip("# ").strip() if records else name
+    keys = {r["key"]: r["file"] for r in records if "key" in r}
+    head = ""
+    for number, told in enumerate(records, 1):
+        if not lore_facts.is_fact(told):
+            if number > 1 and told.get("line", "").startswith("#"):
+                head = told["line"].strip("# ").strip()
+            continue
+        label = title + (": " + head if head else "")
+        says = told["says"]
+        rests = ["%s:%s%s" % (keys.get(k, k), a, "-" + b if b else "") for k, a, b in POINTER.findall(says)]
+        for old in told.get("replaces") or []:
+            body = " ".join(POINTER.sub("", old["says"]).split())
+            out.append((number, "OLD", old["until"], "", label, "REPLACED %s: %s" % (old["until"], body), "", None))
+        more = {"rests": rests, "id": told["id"], "about": told["about"]}
+        out.append((number, told["mark"], told["date"], "", label, " ".join(POINTER.sub("", says).split()), "", more))
     return out
 
 
@@ -469,7 +477,10 @@ def refresh(rm=REPO, full=False, tell=lambda text: None, meaning=True):
             raise CouldNotLook("the lore file of this machine holds the lore of %s, and this is a clone of %s" % (m.get("origin"), origin(rm)))
         try:
             told = _read(db, rm, full, tell)
-            db.execute("DELETE FROM meta WHERE k = 'broken'")
+            if meaning and meta(db).get("vectors") != "all":
+                told += _embed(db, tell)
+            if m.get("broken"):
+                db.execute("DELETE FROM meta WHERE k = 'broken'")
             db.commit()
         except Exception as e:
             db.rollback()
@@ -478,7 +489,7 @@ def refresh(rm=REPO, full=False, tell=lambda text: None, meaning=True):
             raise
         finally:
             db.close()
-    return told + (embed(tell) if meaning else "")
+    return told
 
 
 def _now():
@@ -520,56 +531,67 @@ def _read(db, rm, full, tell):
     for k, v in (("clone", os.path.abspath(rm)), ("rm", now), ("origin", origin(rm)), ("ref", os.environ.get("RM_LORE_REF", "")), ("hansolo", solo_tip), ("at", _now()), ("vectors", "owed"),
                  ("no_solo", "" if solo else "HanSolo's concept pages: this machine has no clone of HanSolo")):
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, v))
-    db.commit()
     return "%d sources read, %d gone; " % (len(changed), len(gone))
 
 
 def embed(tell=lambda text: None):
-    """Embed each text that has no vector yet, and write the packs that the search reads. Another process at it does the work
-    of both: it looks again for new texts after each batch, so a landing never waits for the long first embedding. A big
-    batch goes to the graphics card; the few texts of a landing run on LM.LOW threads at the lowest priority."""
-    if not os.environ.get("RM_LORE_CARD"):
-        os.nice(15)
+    """Complete the vectors of a word-only index under the same lock as refresh."""
+    os.makedirs(LM.home(), exist_ok=True)
+    with open(os.path.join(LM.home(), "refresh.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
         db = open_file(write=True)
-        many = sum(len(_owed(db, kinds)) for _, kinds in PACKS)
-        db.close()
-        python = LM.card() if many >= CARD_FROM else ""
-        if python:
-            tell("%d texts go to the graphics card" % many)
-            r = subprocess.run([python, os.path.join(HERE, "lore.py"), "embed"], env=dict(os.environ, RM_LORE_CARD="1"), capture_output=True, text=True,
-                               timeout=3600)      # budget: danger=a hung driver of the card holds the refresh; longest=62s
-            if r.returncode == 0:
-                return r.stdout.strip()
-            tell("the graphics card failed, so the processor does it: %s" % (r.stderr or r.stdout).strip()[-300:])  # cut-ok: the end of the error names its cause
-    with open(os.path.join(LM.home(), "embed.lock"), "w") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            return "another process embeds the new texts"
-        db, model, count = open_file(write=True), None, 0
-        try:
-            while True:
-                for part, kinds in PACKS:
-                    owed = _owed(db, kinds)
-                    if owed:
-                        model = model or LM.Embedder(LM.LOW)
-                        some = owed[:BATCH]
-                        tell("embedding %s: %d texts to go" % (part, len(owed)))
-                        vectors = model.vectors([embed_text(*r[1:]) for r in some])
-                        db.executemany("INSERT OR REPLACE INTO vec VALUES (?, ?)", [(r[0], v.tobytes()) for r, v in zip(some, vectors)])
-                        db.commit()
-                        count += len(some)
-                    if len(owed) <= BATCH:
-                        _pack(db, part, kinds)
-                    if owed:
-                        break           # look at the near kinds again before the next batch
-                else:
-                    db.execute("DELETE FROM vec WHERE hash NOT IN (SELECT hash FROM row)")
-                    db.execute("INSERT OR REPLACE INTO meta VALUES ('vectors', 'all')")
-                    db.commit()
-                    return "%d texts embedded" % count
+            with db:
+                return _embed(db, tell)
         finally:
             db.close()
+
+
+def _card_vectors(python, texts, tell):
+    import numpy as np
+    script = ("import json, sys, lore_meaning as m; "
+              "sys.stdout.buffer.write(m.Embedder().vectors(json.load(sys.stdin)).tobytes())")
+    try:
+        r = subprocess.run([python, "-c", script], cwd=HERE, env=dict(os.environ, RM_LORE_CARD="1"),
+                           input=json.dumps(texts).encode(), capture_output=True,
+                           timeout=3600)  # budget: danger=a hung driver holds the refresh; longest=62s
+        if r.returncode == 0 and len(r.stdout) == len(texts) * LM.DIM:
+            return np.frombuffer(r.stdout, dtype=np.int8).reshape(len(texts), LM.DIM)
+        tell("the graphics card failed, so the processor does it: " + r.stderr.decode(errors="replace").strip()[-300:])  # cut-ok: display only, keep the end where the error is named
+    except (OSError, subprocess.SubprocessError) as e:
+        tell("the graphics card failed, so the processor does it: %s" % e)
+    return None
+
+
+def _embed(db, tell):
+    """Write vectors and packs in the transaction that owns their rows."""
+    python, model, count = "", None, 0
+    if not os.environ.get("RM_LORE_CARD"):
+        os.nice(15)
+        if sum(len(_owed(db, kinds)) for _, kinds in PACKS) >= CARD_FROM:
+            python = LM.card()
+    for part, kinds in PACKS:
+        owed = _owed(db, kinds)
+        if owed and python:
+            tell("%d texts go to the graphics card" % len(owed))
+            vectors = _card_vectors(python, [embed_text(*r[1:]) for r in owed], tell)
+            if vectors is not None:
+                db.executemany("INSERT OR REPLACE INTO vec VALUES (?, ?)", [(r[0], v.tobytes()) for r, v in zip(owed, vectors)])
+                count += len(owed)
+                owed = []
+            else:
+                python = ""
+        for at in range(0, len(owed), BATCH):
+            model = model or LM.Embedder(LM.LOW)
+            some = owed[at:at + BATCH]
+            tell("embedding %s: %d texts to go" % (part, len(owed) - at))
+            vectors = model.vectors([embed_text(*r[1:]) for r in some])
+            db.executemany("INSERT OR REPLACE INTO vec VALUES (?, ?)", [(r[0], v.tobytes()) for r, v in zip(some, vectors)])
+            count += len(some)
+        _pack(db, part, kinds)
+    db.execute("DELETE FROM vec WHERE hash NOT IN (SELECT hash FROM row)")
+    db.execute("INSERT OR REPLACE INTO meta VALUES ('vectors', 'all')")
+    return "%d texts embedded" % count
 
 
 PACKS = (("near", NEAR), ("design", ("design",)))
@@ -591,7 +613,6 @@ def _pack(db, part, kinds):
     ids, vectors = np.array([i for i, _ in rows], dtype=np.int64).tobytes(), b"".join(v for _, v in rows)
     if db.execute("SELECT ids, v FROM pack WHERE part = ?", (part,)).fetchone() != (ids, vectors):
         db.execute("INSERT OR REPLACE INTO pack VALUES (?, ?, ?)", (part, ids, vectors))
-        db.commit()
 
 
 def embed_text(kind, head, text, more):

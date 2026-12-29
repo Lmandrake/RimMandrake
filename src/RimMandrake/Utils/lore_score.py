@@ -77,7 +77,7 @@ def main(args, rm):
         took.append(time.time() - start)
         best = max([r["score"] for p in ("true", "his", "things", "open") for r in got["parts"][p][:1]] or [-99])
         for name, printed, nothing in (("grep", {"all": grep["all"][:14]}, not grep["all"]), ("words", {p: plain[p][:lore.SHOWN[p]] for p in plain}, False),
-                                       ("lore", lore.shown(got), LF.verdict(got) != "FOUND")):
+                                       ("lore", lore.shown(got), LF.verdict(got) == "NOTHING")):
             ok, place = judge(q, printed, nothing)
             won[name, q["type"]] += ok
             first[name, q["type"]] += place == 1

@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -244,10 +245,50 @@ def t_the_records_of_this_repo_print_its_pages():
     chk(not found, "each page of this repo is the print of its records: %s" % "\n     ".join(found))
 
 
+def t_a_fact_on_line_three_is_indexed():
+    rows = [{"line": "# The clan"}, {"line": ""}, {
+        "id": "clan:orvak", "mark": "RULED", "says": "Orvak lives. [STORY:4]", "about": ["Orvak"], "date": "",
+        "replaces": [{"says": "Orvak left. [STORY:4]", "until": "2026-12-28"}]},
+        {"line": "## Keys"}, {"key": "STORY", "file": "design/story.md"}]
+    found = LI.fact_rows("clan.md", "\n".join(map(json.dumps, rows)))
+    chk([(r[0], r[1]) for r in found] == [(3, "OLD"), (3, "RULED")] and found[-1][7]["rests"] == ["design/story.md:4"],
+        "a fact on line three and its history are indexed at their source line: %r" % found)
+
+
+def t_an_exact_short_copy_is_refused():
+    with Tree() as t:
+        rc, out = t.twice("add", "clan.md", "--under", "People", "Orvak lives.", "--from", "design/story.md:4")
+        chk(rc == 0, "the first short fact is written: %s" % out)
+        rc, out = t.twice("add", "ship.md", "--under", "Hull", "Orvak lives.", "--from", "design/story.md:4")
+        chk(rc == 1 and "says it already" in out and t.text(LI.PAGES + "/ship.md") == SHIP, "the short duplicate is refused: %s" % out)
+
+
+def t_failed_tied_drop_leaves_no_new_drop_record():
+    with Tree() as t:
+        rc, out = t.run("also", "ship.md", "--under", "Hull", "clan.md:7")
+        chk(rc == 0, "the tied drop fixture is written: %s" % out)
+        paths = [p for page in ("clan.md", "ship.md") for p in F._files(t.root, page)]
+        paths.append(os.path.join(t.root, F.TIED))
+        before = {p: t.text(p) for p in paths}
+        write = F.write
+
+        def fail_second(root, page, rows, old):
+            if page == "ship.md":
+                raise CouldNotLook("the disk is full")
+            return write(root, page, rows, old)
+
+        with patch.object(F, "write", side_effect=fail_second):
+            rc, out = t.run("drop", "clan.md:7", "--why", "cut")
+        chk(rc == 2 and before == {p: t.text(p) for p in paths} and not os.path.exists(os.path.join(t.root, F.DROPPED)),
+            "a failed tied drop restores both pages, their locks and records, and leaves no drop record: %s" % out)
+
+
 def main():
     for fn in (t_a_page_is_the_print_of_its_records, t_a_hand_edit_is_red_until_it_is_taken_in, t_a_new_fact_is_shown_its_neighbours_first,
                t_a_second_copy_is_refused, t_a_new_ruling_replaces_the_old_record, t_one_fact_on_two_pages_changes_on_both, t_a_fact_with_no_source_is_refused,
-               t_an_open_fact_keeps_its_questions, t_a_write_that_fails_changes_nothing, t_the_records_of_this_repo_print_its_pages):
+               t_an_open_fact_keeps_its_questions, t_a_write_that_fails_changes_nothing, t_the_records_of_this_repo_print_its_pages,
+               t_a_fact_on_line_three_is_indexed, t_an_exact_short_copy_is_refused,
+               t_failed_tied_drop_leaves_no_new_drop_record):
         print("--", fn.__name__)
         try:
             fn()

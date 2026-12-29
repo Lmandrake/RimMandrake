@@ -206,7 +206,14 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
         out[p].sort(key=lambda r: -r["score"])
     out["his"] = _whole(db, out["his"])
     out["design"] = _once(out["design"])
-    return {"parts": out, "old": old, "blind": blind, "meta": m}
+    name = _named(question)
+    places = out["planet"]
+    exact = next((r for r in places if name and _named(r.head) == name), None)
+    if exact is not None:
+        exact["score"] = max(exact["score"], places[0]["score"], CLOSE + 1)
+        places.remove(exact)
+        places.insert(0, exact)
+    return {"parts": out, "old": old, "blind": blind, "meta": m, "exact_place": exact is not None}
 
 
 def _whole(db, rows):
@@ -246,6 +253,8 @@ def _once(rows):
 def verdict(got):
     """-> FOUND, NOTHING or BLIND."""
     best = max([r["score"] for p in ("true", "his", "things", "open") for r in got["parts"][p][:1]] or [-99.0])
+    if got.get("exact_place"):
+        return "FOUND"
     if any(w.startswith("the search by meaning") for w in got["blind"]):
         return "FOUND" if any(got["parts"][p] for p in ("true", "his", "things", "open")) else "BLIND"
     if best > CLOSE:

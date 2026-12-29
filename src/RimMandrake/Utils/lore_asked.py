@@ -117,8 +117,11 @@ def main(args, root):
     if not at:
         raise CouldNotLook('say: ./lore asked <page.md>:<line> "<question>" "<question>" "<question>"')
     page, line = os.path.join(LI.PAGES, at.group(1)), int(at.group(2))
-    with open(os.path.join(root, page), encoding="utf-8") as fh:
-        lines = fh.read().split("\n")
+    try:
+        with open(os.path.join(root, page), encoding="utf-8") as fh:
+            lines = fh.read().split("\n")
+    except (OSError, UnicodeError) as e:
+        raise CouldNotLook("could not read %s: %s" % (page, e)) from e
     says = body(lines[line - 1]) if line <= len(lines) else ""
     if not OPEN.search(says):
         raise CouldNotLook("%s:%d does not say OPEN: %s" % (page, line, says[:200]))  # cut-ok: display only; the place is named beside it

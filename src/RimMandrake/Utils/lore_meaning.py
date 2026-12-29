@@ -83,7 +83,9 @@ def _make_python(venv, packages):
 
 def _fetch(repo, rev, name, want, path):
     if os.path.exists(path):
-        return
+        with open(path, "rb") as fh:
+            if hashlib.file_digest(fh, "sha256").hexdigest() == want:
+                return
     try:
         with urllib.request.urlopen(HUB % (repo, rev, name), timeout=120) as r:     # budget: danger=a dead network holds the setup for good; longest=9s
             data = r.read()
@@ -101,9 +103,8 @@ def setup():
     os.makedirs(home(), exist_ok=True)
     with open(os.path.join(home(), "setup.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if not missing():
-            return
-        _make_python(os.path.join(home(), "venv"), PACKAGES)
+        if missing():
+            _make_python(os.path.join(home(), "venv"), PACKAGES)
         for kind, (repo, rev, files) in MODELS.items():
             os.makedirs(model_dir(kind), exist_ok=True)
             for name, want in files.items():
@@ -151,10 +152,13 @@ class Model:
         if os.environ.get("RM_LORE_CARD") and kind == "embed":
             onnxruntime.preload_dlls()
             name, where, self.batch = "model.onnx", [("CUDAExecutionProvider", {"gpu_mem_limit": 2 * 2 ** 30}), "CPUExecutionProvider"], 64
-        self.session = onnxruntime.InferenceSession(os.path.join(folder, name), options, providers=where)
+        try:
+            self.session = onnxruntime.InferenceSession(os.path.join(folder, name), options, providers=where)
+            self.words = tokenizers.Tokenizer.from_file(os.path.join(folder, "tokenizer.json"))
+        except Exception as e:
+            raise CouldNotLook("could not load the %s model: %s (repair: ./lore setup)" % (kind, e)) from e
         if len(where) > 1 and self.session.get_providers()[0] != where[0][0]:
             raise CouldNotLook("the graphics card did not take the model")
-        self.words = tokenizers.Tokenizer.from_file(os.path.join(folder, "tokenizer.json"))
         self.words.enable_truncation(length)
         self.words.enable_padding()
         self.wants = {i.name for i in self.session.get_inputs()}

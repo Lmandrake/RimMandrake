@@ -83,7 +83,7 @@ def take_game(rm):
     for d, kind, label, mod, text in db.execute(
             "SELECT def_name, def_type, label, mod_name, json_extract(json, '$.fields.description') FROM defs WHERE package_id LIKE ? ORDER BY def_type, def_name", (OURS,)):
         text = " ".join(str(text or "").split())
-        if not label or len(text) < 20 or NO_THING.match(d) or (label, text) in seen or game_defs.in_game(kind, d, reuse_source=True).verdict == "CUT":
+        if not label or not text or NO_THING.match(d) or (label, text) in seen or game_defs.in_game(kind, d, reuse_source=True).verdict == "CUT":
             continue
         seen.add((label, text))
         rows.append({"def": d, "type": kind, "label": label, "mod": re.sub(r"^RimMandrake:\s*", "", mod or ""), "text": text})

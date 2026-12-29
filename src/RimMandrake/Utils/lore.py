@@ -163,11 +163,20 @@ def ready(rm, fresh):
     """Make the lore file when there is none, and bring it up to date: beside this process, or before the answer with fresh."""
     if not os.path.exists(LI.path()) or not LI.meta(LI.open_file()).get("rm"):
         print("The lore file of this machine is made now, by words first (about half a minute).", file=sys.stderr)
-        LI.refresh(rm, meaning=False)
+        _refresh_for_question(rm, meaning=False)
     if fresh:
-        LI.refresh(rm, tell=lambda t: print("  " + t, file=sys.stderr))
+        _refresh_for_question(rm, tell=lambda t: print("  " + t, file=sys.stderr))
     elif LI.stale(LI.open_file(), rm):
         refresh_beside(rm)
+
+
+def _refresh_for_question(rm, **options):
+    try:
+        LI.refresh(rm, **options)
+    except LM.CouldNotLook:
+        raise
+    except Exception as e:
+        raise LM.CouldNotLook("refresh failed: %s: %s" % (type(e).__name__, e)) from e
 
 
 def status(rm):
