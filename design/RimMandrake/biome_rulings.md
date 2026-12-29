@@ -92,12 +92,12 @@
   - Steam from hot water keeps its exposure clock (`RM_HediffComp_EnvironmentalExposure`, answered by ordinary heat armour); contact with hot water harms faster than that clock.
   - At the Scald's next version, rewrite the Scald's clock to read the water's heat and steam on the tile (`design/specs/2026-11-21-guiding-principles/conversion_list.md` §TerminalBiomes; `old-designs:design/concepts/TerminalBiomes/TheScald_design.md`).
 - **Root line:** `CLAUDE.md` §Direct Sun — one model, a pure function of geometry.
-
+- Enforced by: `src/RimMandrake/Utils/selftest_sun_heat.py` (the heat of the sun is one function; that no biome names a heat of its own is read by the reviewer)
 ## Natives drink their own environmental water
 
 - In every biome of Baroque Biomesᴸ, a native creature in or beside its own biome's water accrues no thirst or dehydration from that water, including the Scald's boil.
 - For the player, the Scald's water is never potable (`old-designs:design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` row 1).
-- **Checked by:** `src/RimMandrake/FlowWorks/selftest_natives_drink_own_water.py` (covers every biome; do not start a second audit).
+- Enforced by: `src/RimMandrake/FlowWorks/selftest_natives_drink_own_water.py` (it covers every biome; do not start a second audit).
 
 ## Hydrocarbon life is inedible to us
 
@@ -122,7 +122,7 @@
 
 ## Five biome answers
 
-Cross-biome rules (each biome's own per-biome answers, signature picks and draws live in its design file under `design/concepts/<Biome>/`):
+Cross-biome rules (each biome's own per-biome answers, signature picks and draws stand on its Truestore page, `design/truestore/biome_<name>.md`):
 
 ### 1. Cover from orbit: one step each, and steps add up
 - After each landing, the Empire searches for the ship from orbit up a ladder (probe droid, scouts, strike team) across five visibility levels.
@@ -143,7 +143,7 @@ Cross-biome rules (each biome's own per-biome answers, signature picks and draws
 
 ### 4. Ship ideas turned down before the ship lens stay turned down
 - Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `old-designs:design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name.
-
+- Enforcement: none, whether a design brings back a refused idea is a judgement; each biome run reads this list.
 ### 5. Overheating: a crew member walks to shade alone
 - Before heatstroke turns serious, an undrafted crew member walks to the nearest reachable shade (roofs, parasols, trees), recovers there, and returns to work; drafted pawns are left alone.
 - Build once for every day-side biome with the one sun (`design/RimMandrake/standing_rulings.md` §Direct Sun — one model, a pure function of geometry), tested in game on our own day-side biomes only (`GUIDING_PRINCIPLES.md` entry 1). Stands until the user opens the fuller overheating discussion.
