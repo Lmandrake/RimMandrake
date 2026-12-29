@@ -2758,3 +2758,4 @@
 {"at": "2026-12-29T05:15:20Z", "eid": "S20261229T051520Z-a57e", "ev": "said", "host": "Archmagi", "key": "S20261229T051520Z-a57e", "session": "bacc80b8-c2b6-4c7b-b0aa-94241ba6545d", "source": "typed", "words": "Monolith says it's waiting for a Fable review from Archmagi?"}
 {"at": "2026-12-29T05:20:00Z", "by": "BENCH", "eid": "S20261229T051409Z-d2f9-a", "ev": "answered", "key": "S20261229T051409Z-d2f9", "why": ""}
 {"at": "2026-12-29T05:20:06Z", "by": "BENCH", "eid": "S20261229T051520Z-a57e-b-d778cb", "ev": "bind", "key": "S20261229T051520Z-a57e", "to": ["item:RIMMANDRAKE_ATTACK_THE_BALANCE_ARMOUR_RULE_AS_FABLE_SECOND_LOOK"]}
+{"at": "2026-12-29T05:25:28Z", "eid": "S20261229T052528Z-2a53", "ev": "said", "host": "Archmagi", "key": "S20261229T052528Z-2a53", "session": "bacc80b8-c2b6-4c7b-b0aa-94241ba6545d", "source": "typed", "words": "Please officially stop saying \"not ready for faction work.\" We are clearly doing faction work now."}
