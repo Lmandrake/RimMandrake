@@ -400,3 +400,13 @@ A fresh Opus attacked the law (HanSolo `.../THREAT_AND_PROGRESS/ATTACK.md`, 19 f
 - **Three patch checks and two campaign checks cannot fail.** The arms-race check measures the target, not the game, and paying or fleeing cost nothing.
 
 The patch branch is marked DO NOT SHIP. The next session repairs each finding by the plan in the job's `PROGRESS.md`. No game ran.
+
+## ECONOMY: the rows stand, the season is simulated, patches on the branch, 2026-12-29 3:45 AM PST
+
+HanSolo `concepts/WholeGame/normalization_2026-12/ECONOMY/` on main (1d063e8a0, 0d460aa29); the patch mod on branch `normalization-economy` (0cb248b01). THE_LAW.md is version 0.2: sixteen rules, a season, `look.html` (nine graphs), `QUESTIONS.md` (six, each with its pick). No game ran.
+- **The season holds** [simulated: `tools/season.py` on THREAT_AND_PROGRESS's 20 campaigns x 10 seeds]. A clan earns about 2,700 a season in the first ring and 9,300 at Deep, against a bill of 1,000 to 1,500. In 199 of 200 campaigns silver never runs out; no campaign leaves more than a quarter of its goods unsold. 72 to 87 % of income is lumps (loot, the pit, quests, droids, tibanna, water runs). From the wider reach the traders' silver starts to bind: that is the brake.
+- **Fuel is not yet the reason to trade** [simulated]. It is a fifth of the bill, behind food, because the clan flies four times in 255 days. QUESTIONS 1 picks a ship that burns fuel while it sits; SEAMS asks it of THREAT_AND_PROGRESS.
+- **Every number asked of ECONOMY is answered** (`SEAMS.md`): the Hutt collectors take goods worth 0.8 of the raid's points (450 to 1,000); the Tusken take 2 litres of water for each 10 points (about a barrel); techprints cost 0.5 silver a research point (60 of 62 move: growth vats 1,000 → 250, the stygium cloak 1,000 → 3,000); the Empire sells nothing; the pit pays 0.40 of a person's value, not 0.6; a sealed water jar costs its 8 litres (30 → 6); an energy spider is priced by its glitterstim (3,000 → 5,750). Trader silver is set by people (Hutts x2 down to Wildsteam x0.5) for 70 kinds.
+- **The patches**: 61 files, 1,088 operations in 33 mods, PASS on all 7 offline checks. 127 of the 265 unpriced beasts (the cow, the chicken, the thrumbo) are cut by Cherry Picker and are not patched.
+
+The attack by a fresh Opus is running.
