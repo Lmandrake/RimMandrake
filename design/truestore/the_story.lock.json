@@ -61,6 +61,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md"
    ]
+  },
+  {
+   "at": "2026-12-29T02:46:11Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md"
+   ]
   }
  ],
  "statements": [
@@ -1568,24 +1574,6 @@
      "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
      "text": [
       "6. CAN A CLAN THAT REFUSES ARCHON, OR THAT THE RUST CATHEDRAL DOES NOT TRUST, STILL WIN THE MAGNETIC SPIRE. Picked: \"No, one door\". The card said: every crew stands there with both prizes in front of it, and a clan that Archon shuns loses the magnetic spire and the portal ending. Archon's offer stays open anyway (\"You will come back.\")."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1] [MERGE:16-17]",
-   "sources": {
-    "MERGE:1": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
-     "text": [
-      "# The Spire is the Forge's Tall Tower: what the design and the code must change"
-     ]
-    },
-    "MERGE:16-17": {
-     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
-     "text": [
-      "Two designs were made for this one building: `../TheForge/TOWER_DUNGEON.md` and part one of `SECOND_PASS.md` here.",
-      "This page says what is settled, how the two insides become one, and what the code must change. It beats both designs where they differ."
      ]
     }
    }

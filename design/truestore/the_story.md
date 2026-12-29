@@ -111,7 +111,6 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The great magnetic spire is won here, and the magnetic spire is the ship's mast: "They are the same." So there is one mast for the ship, and it is won in this tower. What the magnetic spire does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]
 - The miner's report is an old record in its computer core and nothing more. Nothing in the tower still mines. [SAID:1357]
 - So two of the ways off the planet part at this tower: the key leads to the War Lab and its drive, and the mast leads to the gate. Both are closed to a clan that refuses Archon. [CARDS:257] [OWNER:410] [GANSWERS:5] [GANSWERS:20]
-- PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1] [MERGE:16-17]
 
 ## The gate: one of the ways off the planet (his answers of 2026-12-24)
 
@@ -160,7 +159,6 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
 | GDEEP | `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
-| MERGE | `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` |
 | INSIDE | `/home/mandrake/hansolo/concepts/SpireAndWarLab/inside/DESIGN.md` |
 | ASHFALL | `old-designs:design/Jawa/worldbuilding/ashfall_research_base.md` |
 | LEGENDS | `old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md` |
