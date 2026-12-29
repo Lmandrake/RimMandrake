@@ -211,6 +211,18 @@ def t_one_fact_on_two_pages_changes_on_both():
         chk(rc == 0 and "founders" not in t.text(ship) and len(F.dropped(t.root)) == 2, "a fact that is dropped goes from both: %s" % out)
 
 
+def t_a_name_follows_the_fact_that_it_rests_on():
+    with Tree() as t:
+        row = {"name": "Orvak", "kind": "person", "names": ["Orvak"], "what": "The first of six.", "from": [{"page": "clan.md", "words": "clan has six founders"}, {"page": "ship.md", "words": "hull of the ship"}],
+               "links": [{"rel": "part of", "to": "the clan", "page": "clan.md", "words": "six founders"}]}
+        t.write(LI.NAMES + "/names.jsonl", json.dumps(row) + "\n")
+        rc, out = t.twice("replace", "clan.md:7", "The clan has seven founders.", "--his", "w1")
+        got = json.loads(t.text(LI.NAMES + "/names.jsonl"))
+        chk(rc == 0 and got["from"][0]["words"] == got["links"][0]["words"] == "The clan has seven founders." and got["from"][1] == row["from"][1],
+            "the row of a name rests on the new words: %r" % got)
+        chk("Orvak: The first of six." in out and "names.jsonl" in out, "and the writer reads what the row says: %s" % out)
+
+
 def t_a_fact_with_no_source_is_refused():
     with Tree() as t:
         rc, out = t.run("add", "clan.md", "--under", "People", "They sing at noon.")
@@ -285,7 +297,7 @@ def t_failed_tied_drop_leaves_no_new_drop_record():
 
 def main():
     for fn in (t_a_page_is_the_print_of_its_records, t_a_hand_edit_is_red_until_it_is_taken_in, t_a_new_fact_is_shown_its_neighbours_first,
-               t_a_second_copy_is_refused, t_a_new_ruling_replaces_the_old_record, t_one_fact_on_two_pages_changes_on_both, t_a_fact_with_no_source_is_refused,
+               t_a_second_copy_is_refused, t_a_new_ruling_replaces_the_old_record, t_one_fact_on_two_pages_changes_on_both, t_a_name_follows_the_fact_that_it_rests_on, t_a_fact_with_no_source_is_refused,
                t_an_open_fact_keeps_its_questions, t_a_write_that_fails_changes_nothing, t_the_records_of_this_repo_print_its_pages,
                t_a_fact_on_line_three_is_indexed, t_an_exact_short_copy_is_refused,
                t_failed_tied_drop_leaves_no_new_drop_record):

@@ -498,6 +498,7 @@ def write(root, page, rows, old):
         save(root, page, rows)
         if printed(rows) != open(path, encoding="utf-8").read():
             raise CouldNotLook("the print of the records is not the page")
+        _names_follow(root, page, {was[r["id"]]: r["says"] for r in rows if is_fact(r) and was.get(r["id"], r["says"]) != r["says"]}, printed(rows))
     except BaseException:
         for p in (path, TP.lock_path(path), facts_path(root, page)):
             if p in keep:
@@ -533,7 +534,7 @@ def carry_to(root, name, says, ids):
 def all_or_none(root, names, act):
     """Run `act`, which writes several pages. When one of them cannot be written, every page is as it was."""
     keep = {}
-    for p in [p for name in names for p in _files(root, name)] + [os.path.join(root, p) for p in (DROPPED, TIED, lore_asked.FILE)]:
+    for p in [p for name in names for p in _files(root, name)] + [os.path.join(root, p) for p in (DROPPED, TIED, lore_asked.FILE, LI.NAMES + "/names.jsonl")]:
         try:
             with open(p, encoding="utf-8") as fh:
                 keep[p] = fh.read()
@@ -549,6 +550,27 @@ def all_or_none(root, names, act):
             else:
                 _save(p, text)
         raise
+
+
+def _names_follow(root, page, changed, text):
+    """A named thing that rested on the old words of a fact rests on its new words. Prints what the row says of the thing."""
+    path, out, told = os.path.join(root, LI.NAMES, "names.jsonl"), [], []
+    if not changed or not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    for line in lines:
+        row, moved = json.loads(line), False
+        for at in row.get("from", []) + row.get("links", []):
+            new = next((says for old, says in changed.items() if at.get("page") == os.path.basename(page) and at["words"] in old and at["words"] not in text), None)
+            if new:
+                at["words"], moved = " ".join(TP.POINTER.split(new)[0].split()[:10]), True
+        out.append(json.dumps(row, ensure_ascii=False) if moved else line)
+        if moved:
+            told.append("  %s: %s" % (row["name"], row.get("what", "")))
+    if told:
+        _save(path, "\n".join(out) + "\n")
+        print("These names rest on the changed fact. Read what %s/names.jsonl says of each, mend what is no longer so, and land that file too:\n%s" % (LI.NAMES, "\n".join(told)))
 
 
 def _drop_note(root, rows, why):

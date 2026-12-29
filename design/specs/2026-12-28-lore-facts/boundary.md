@@ -57,6 +57,8 @@ Tests: `src/RimMandrake/Utils/selftest_lore_facts.py`. The search is on `design/
 - **one-fact-on-two-pages-changes-on-both.** A new ruling, a hand edit that is taken in, and a drop reach every page that tells the
   fact, with its sources; when one page cannot be written, none changes. `--here-only` leaves the others and cuts the tie. `./lore`
   prints such a fact once.
+- **a-name-follows-the-fact-that-it-rests-on.** When a fact is reworded, each row of `names/names.jsonl` that rested on its old words
+  rests on the new ones, and the command prints what the row says of the thing, for the writer to read.
 - **a-fact-with-no-source-is-refused.** `--his` takes an id that stands in his words; `--from` takes a file and a line.
 - **an-open-fact-keeps-its-questions.** A fact that says OPEN needs three questions (`--asked`, or `./lore asked`); a rewording keeps
   them.

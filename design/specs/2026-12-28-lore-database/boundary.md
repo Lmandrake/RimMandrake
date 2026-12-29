@@ -8,9 +8,11 @@ Why: on 2026-12-28 a run asked who detonated the Anvil. It searched the text of 
 found nothing. The answer stood in the Truestore under the name of the Kiln. A search by word cannot find a thing under
 another name.
 
-Code: in `src/RimMandrake/Utils/`, `lore.py` (the command and what it prints), `lore_index.py` (the sources, and the SQLite
-file that is made from them), `lore_find.py` (the three searches and their join), `lore_meaning.py` (the two small models and
-the machine's own Python for them), `lore_asked.py` (the questions behind an OPEN line, and the guard of git history).
+Code: `src/RimMandrake/Utils/lore.py` (the command and what it prints), `src/RimMandrake/Utils/lore_index.py` (the sources, and the SQLite
+file that is made from them), `src/RimMandrake/Utils/lore_find.py` (the three searches and their join),
+`src/RimMandrake/Utils/lore_meaning.py` (the two small models and the machine's own Python for them),
+`src/RimMandrake/Utils/lore_asked.py` (the questions behind an OPEN line, and the guard of git history),
+`src/RimMandrake/Utils/lore_take.py` (the names on the planet and in the game), `src/RimMandrake/Utils/lore_score.py` (the test questions).
 `lore` at the root of this repo and of `~/hansolo` starts it. Tests: `src/RimMandrake/Utils/selftest_lore.py`.
 
     ./lore who blew up the big Hutt town     the answer, with the source of each line
