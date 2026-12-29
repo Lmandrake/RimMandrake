@@ -413,6 +413,29 @@
    }
   },
   {
+   "statement": "A taozin grub is terracotta until it has been kept in brine for a long time, when it turns white; its brine gives both pleasure and resistance to a mental break. The adult is wild only, and guards the nest. [HISWORDS:1898] [TAOZINSPL:55-61]",
+   "sources": {
+    "HISWORDS:1898": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimStarWars/canon_references/taozin_grub/description.md:61.1\", \"at\": \"2026-10-17T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I would suggest the grub to be terra cotta in coloration until it is soaked in the brine for a long period, whereupon it turns white\", \"subjects\": [\"creatures\", \"art_and_look\"], \"about\": \"the taozin grub is terra cotta and turns white in brine\", \"context\": \"He was speaking of the taozin grub.\"}"
+     ]
+    },
+    "TAOZINSPL:55-61": {
+     "file": "design/RimStarWars/taozin_split_proposal_2026-10-17.md",
+     "text": [
+      "1. Nest → **\"A map feature with a guarding adult\"** (like `RSW_PreciousCave_KraytDen`: adult on guard, a few grubs",
+      "   and silk; generates on Crags maps).",
+      "2. Adult → **\"Wild only\"** (never tameable).",
+      "3. Grub brine in Cuisine → **\"Both mood and break resistance\"**.",
+      "4. Crags → **\"Yes, the Abyss\"** (card \"Is the Abyss the Crags you meant?\"): the Crags is `RM_Abyss`.",
+      "",
+      "## Built (2026-10-17)"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Warmth folds the Dark away: a heated room is clear even with its door open, and a cold room fills. [DESIGN:156-157]",
    "sources": {
     "DESIGN:156-157": {

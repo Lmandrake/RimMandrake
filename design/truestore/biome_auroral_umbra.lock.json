@@ -6,6 +6,12 @@
    "changed": [
     "design/RimMandrake/titan_passage_dark_side_calls_2026-11-05.md"
    ]
+  },
+  {
+   "at": "2026-12-29T01:04:16Z",
+   "changed": [
+    "design/RimMandrake/titan_passage_dark_side_calls_2026-11-05.md"
+   ]
   }
  ],
  "statements": [
@@ -262,7 +268,7 @@
       "  *\"the nightside's chemical oasis: ammonia-based life, efficient where the Blue Desert starved.\"* §4 puts a big herd",
       "  animal there, the Frostbound Behemoth, *\"what the polar solvent builds when it has a medium\"* (an Alpha Animals",
       "  donor at body size 3.0, not on this roster).",
-      "- It has a food base. Its crystal flora *\"regrow overnight\"* from the fuel snow (plant density 0.75), and it has the",
+      "- It has a food base. Its crystal flora regrow from propane rain (plant density 0.75), and it has the",
       "  densest animal roster of the four (animal density 0.5).",
       "- §4 says how such a body moves: *\"fluid movement is impossible without burning. Always in flame when moving.\"* A giant",
       "  here would be slow and burn as it goes. That fits the hard bans: it is not an icy dayside analog (ban 1), and a walking",

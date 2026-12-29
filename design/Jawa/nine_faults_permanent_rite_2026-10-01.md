@@ -44,8 +44,7 @@ another, so Rekko is ambivalent. Ohm loses."*
 dragged out of a ruin has not yet been anyone's: not Ohm's, who wakes machines, and not Rekko's,
 who restores them. Zizzik is the god of things coming apart, and he is owed the chance to take
 it first. A clan that gives him its newest find, unused, has paid him before he comes to collect.
-This matches the inscription: the dead droid in the Lantern Deeps crossed its own nine wires
-before the mindstone could take it.
+The rite is not a discovery reward from a biome.
 
 **When "newly found" applies.** The machine must meet all three:
 - **Found on this map.** It came into the clan's hands here, by claiming a ruin building,
@@ -57,9 +56,9 @@ before the mindstone could take it.
   simply the clan's machine.
 
 The machine is marked "fresh find" when the clan takes it. The mark clears the first time the clan
-uses it, or when the ship departs. The Rites tab shows which finds are eligible.
+uses it, or when the ship departs. The rite can target only eligible finds; no UI exposes god standings.
 
-**The rite.** As found in the Lantern Deeps (§6 R2 of the review). Worshippers surround the find and
+**The rite.** This is the general Salvation rite. Its Lantern Deeps discovery and ceremony are switched off (2026-12-22; `design/truestore/nine_gods.md`). Worshippers surround the find and
 miswire it, nine faults in sequence, the nine bulbs failing one by one, in front of everyone.
 - **What it costs:** the best thing the salvage gave up. The clan offers the machine it has not yet
   had the use of, and it is gone. The rite also takes the participants' hours.
@@ -114,8 +113,7 @@ thing glints once, like a wave."*
 
 **The rule.** A god's standing **tilts the odds** of a few things in his domain coming to the clan's
 map: incidents, traders, finds and weather. Nothing is labelled. No letter says "because Ohm is
-pleased". No tooltip, hediff, stat or skill shows it. The player can see the standings in the
-Ninefold readout and the Narrator's landing report, and can only *infer* the rest. The Jawa read
+pleased". No tooltip, hediff, stat or skill shows it. The player infers the standings from the Narrator, events and signs; no panel shows a number or band. The Jawa read
 the eclipse, the trader and the short circuit as the gods, and nothing in the game contradicts
 them.
 
@@ -182,165 +180,3 @@ settings rule).
 ### 6. Questions for the owner
 
 None open. Every question in this design is ruled (§1).
-
-
----
-
-# Round 1 (background; round 1's forks and rounds 2 and 3's shapes were rejected and removed)
-
-## 1. The owner's words and the pitch
-
-Owner, 2026-10-01, typed: *"This is the first rite with a permanent decision and consequence.
-That's pretty cool. Like a game changing decision. We should explore this further."* He picked
-the rite for the Lantern Deeps.
-
-The pitch as it stands is `old-designs:design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28)
-§6 R2. Worshippers surround one healthy, powered machine of real value and miswire it, nine
-faults in sequence, into a controlled breakdown in front of everyone. Poor: the machine burns.
-Fair: Zizzik's meter vents a step. Good: two steps, and the broken vessel stays standing as a
-fault-board. Excellent: plus an art tale. It is found as an inscription beside a dead droid that
-crossed its own nine wires before the mindstone could take its mind.
-
-GPT's original (`Transient/bedazzle_gpt_enrich_2026-10-01/lanterndeeps.md` §5) had the rite bank
-"vented faults". Later natural breakdowns in that settlement would be redirected into the
-consecrated vessel, damaging it and using up the charges while the real machines kept running.
-BENCH cut that as a granted power.
-
-**What the owner reacted to.** The permanent part of the pitch is small: a good machine is
-broken for good. What he called "game changing" is the shape: one deliberate, irreversible act
-the clan chooses and lives with. Sections 4 to 6 take that shape seriously.
-
-## 2. The no-powers rule — its actual source
-
-**The exact sentence BENCH cited is BENCH's own prose, pitched and not yet ruled.** It first
-appears in `old-designs:design/Jawa/biome_rites_pass_2026-10-01.md` §0 ("Laws checked on every rite"), added
-by `054fc56fe` (2026-10-01, "Biome rites pass: 23 found rites…", status *"PITCHED, owner to
-rule"*):
-
-> *"There are no fantasy tropes: no rite grants a power, no god appears, and an outcome is a
-> mood, a memory, a ledger entry, a meter step, or an ordinary thing."*
-
-That sentence condenses two older laws, which are the real authority:
-
-1. **`design/Jawa/mods/forbidden_mods.md`, line 126** (in the repo since its re-initialisation,
-   `7e9800403`, 2026-08-13; the fluid-ideology entry):
-   > *"Ideology's job here is identity/obligation/taboo/ritual, not a stream of
-   > specialists/recruits/powers/optimized production. … **Rituals create cohesion, not material
-   > rewards** (no ritual-generated recruits/animals/goodwill/quest sites/psylinks/artifacts). At
-   > most ONE culturally-important relic with modest mechanical value."*
-
-   `old-designs:design/Jawa/concept.md` §6's hard-never list repeats it as *"ritual loot payouts"*.
-2. **The pantheon canon, `old-designs:design/Jawa/divine_satiation_engine.md` §2.0b** (moved there 2026-08-20
-   from the deleted `jawa_xenotype_and_religion.md`, whose §2.0 ground rules cited
-   `forbidden_mods.md`):
-   > *"None grant powers (no Force, no psycasts — §2.0 rules bind); each is a **belief that
-   > shapes behavior**"*
-
-**What the law actually forbids, read closely.** The source law bans *material rewards* and
-*powers* in the Force/psycast sense, and names the list: recruits, animals, goodwill, quest
-sites, psylinks, artifacts. It does **not** forbid a rite changing a god's arithmetic. The
-Ninefold engine itself grants boons from a god's state (Zizzik's are Creative Sparks, Betrayer's
-Gift and The Grand Short-Circuit, `old-designs:design/Jawa/divine_satiation_engine.md` §⑦). So the rite-safe route is
-already there: **a rite moves a god; the god's state does the rest.** Every fork below stays on
-that route, and says where it would leave it.
-
-**Two inconsistencies the trim exposed. Both are for the owner, not BENCH, to settle.**
-
-- **The Kept Mistake** (`old-designs:design/Jawa/biome_rites_pass_2026-10-01.md` §1.3, Zizzik, pitched in the same pass
-  under the same law) has a Fair outcome in which *"the party's first mishap in the Bloom … lands
-  on the decoy instead"*. That is the redirect GPT proposed and BENCH cut from Nine Faults.
-- **Zizzik's decoy heap** (`old-designs:design/Jawa/folk_gesture_mechanics.md` §1, draft 2026-08-30,
-  promoted by the owner's door ruling to a micro-mechanic and not built) is a 1x1 building that
-  *"passes a small fraction of its breakdown rolls to the decoy instead"*. That is a standing
-  redirect of breakdowns, already in canon as a building.
-
-Answered by the owner 2026-10-01: any redirect is too magical and OUT (Round 2, R2.1, R2.7).
-
-## 3. What already exists (search before inventing)
-
-Searched on origin/main `b0adb7541`.
-
-- **`mandrake.rut.rites` (`src/RimUtinni/Rites/`)** holds `About.xml`, `RUT_Rites_Research.xml`
-  and `validation.py`. **No C#, no `RitualPatternDef`, no outcome worker yet.** Every Salvation
-  ritual is still design (`SALVATION_RITES_UNIFICATION_1`).
-- **`mandrake.rm.ninefold` (`src/RimMandrake/Ninefold/`)** is built. `GameComponent_Ninefold`
-  Scribes per-god satiation, mood, unveiled flags, first-contact queue, violent-death count,
-  last-launch tick and the front god. Its public verb is `ApplyDelta(God, amount, reason)`.
-  **It has no slumber bank field, no per-god permanent modifier, and no record of a vow.**
-  `MoodAmplitude` (Zizzik 0.80) is a `static readonly` array, so nothing can change a god's
-  temperament per game today. `FLAWED_MASTERWORK_ENGINE_CHECK_1` found the same gap from the
-  other side: there is no per-call damping hook either. Any permanent fork needs one new Scribed
-  field in this component (§7).
-- **Zizzik in code:** `God.Zizzik` (*"the Spark-Maker – malfunction, betrayal, bad luck"*);
-  Aftermath rule 6 reads his band through `NinefoldBandBridge.ZizzikAtLeastContent()`;
-  LuminousPigment's Deepfire dishes feed him. **No breakdown mechanic of ours touches
-  `CompBreakdownable`** except unrelated power-plant and Gizka code.
-- **Zizzik's design, already shipped as design** (`old-designs:design/Jawa/divine_satiation_engine.md` §⑦, *"the banked
-  wake"*): feed him and his wakes stay small; starve him (perfect uptime) and he BANKS a wake that
-  lands all at once. His M demand is *"a burnt offering (destroy one working thing)"*. The
-  controlled-waking rite (register B4, its Leaning Scrub form the Calling-Pyre) spends the bank
-  early.
-- **Sacred scrap** (`design/Jawa/worldbuilding/ideoligion/`, the ship's destroyed factory machines
-  may not be touched until repaired) and **Rekko** (*"scrapping the repairable"* grieves him).
-  Breaking a good machine on purpose is a deliberate war with Ohm's and Rekko's pieties, which
-  §⑦ already says of Zizzik's feeding.
-- **Zizzik's decoy heap** (`old-designs:design/Jawa/folk_gesture_mechanics.md` §1), the standing breakdown redirect (§2
-  above). Not built.
-
-## 4. What makes a rite's decision permanent
-
-Every rite in the register so far is a **repeatable transaction**: do the act, move a meter,
-come back next season. A meter moves back. A permanent rite is different in kind: **the act
-closes a door the player can never reopen, and the campaign remembers which door.** Six things
-can be made irreversible, from smallest to largest.
-
-| What is fixed for good | Example | Reach | Feels game-changing? |
-|---|---|---|---|
-| A thing destroyed | the vessel burned | one object | no: a repeatable devotion could do this |
-| A thing changed and kept | the vessel stands forever as an unrepairable fault-board | one object, one map or ship | a little: it is a scar you walk past |
-| A mark on the clan | every Jawa present carries "was there at the Nine Faults" for life | the people | moderately: a memory with no end date |
-| A god's standing | Ohm will never again fully trust this clan; Zizzik's wake is capped | the pantheon arithmetic, campaign-wide | **yes**: it changes every later reckoning |
-| A standing condition | one class of machine is Zizzik's from now on | the whole colony's play | **yes**: it changes what you build |
-| A one-time choice | the rite can be performed once per campaign, and only one answer can be given | the campaign | **yes**: it is a fork in the story |
-
-**The four tests a permanent rite should pass.**
-
-1. **Once.** It can be performed once per campaign, or once per subject. Afterwards the Rites tab
-   shows it as *sealed*, with what was chosen, instead of offering it again.
-2. **Both sides cost.** A permanent choice with only an upside is a power, and the law forbids
-   it. Each face of the fork must take something from one god while it gives to another.
-3. **Readable forever.** A permanent mark nobody can see is not a consequence (the planet-wide
-   rule: nothing vanishes without a readable sign). The vessel, an inscription on the Rites tab, a
-   line in every later Ninefold letter.
-4. **Through the gods, never around them.** The permanence lives in the Ninefold arithmetic or in
-   an ordinary thing. It never gives the player a new button that does something good.
-
-## 6. Should "permanent choice" be a class of rite?
-
-**Yes, but small, and only after Nine Faults proves it.** A permanent rite is exciting because it
-is rare. If a dozen rites each lock a fork, the campaign becomes a checklist of vows, and each
-one matters less. Proposed shape, for the owner to rule (Q4):
-
-- **Name:** *sealed rites*. Once performed, the Rites tab shows them sealed, with the answer given.
-- **Cap:** at most one per god, and probably three or four across the whole register.
-- **Every sealed rite passes §4's four tests:** once, both sides cost, readable forever, through
-  the gods.
-- **Register column:** a `sealed: yes` flag on each row, set during
-  `SALVATION_RITES_RENORMALIZE_PASS_1`, rather than a new kind beside the six (feeding,
-  settlement, starving, venting, consolation, warding). Sealed is *how long* a rite lasts, not
-  *what* it does to a god.
-
-**Candidates from the existing register** (98 rows, `old-designs:design/Jawa/salvation_rites_2026-10-01.md`
-§b), chosen because their act is already irreversible or nearly so:
-
-| Rite | God, kind | Why it could be sealed | The fork it would lock |
-|---|---|---|---|
-| **Zizzik's Nine Faults** (Lantern Deeps, §6 R2) | Zizzik, venting | the pilot | see Round 2 |
-| **The Seating** (register B4; `old-designs:design/RimMandrake/ancient_machines_design.md` §5.2) | Rekko, feeding | a relic seated into a hull socket; the campaign allows one relic | which relic, in which socket: the ship's one sacred heart |
-| **The Salted Keeping** (Wasteland, `old-designs:design/Jawa/biome_rites_pass_2026-10-01.md` §2.2; SWITCHED OFF by the user, 2026-12-22) | Ozzik, venting | the clan's finest thing buried at the place pride ended | today it can be dug up again; sealed, it never can, and Ozzik's pride-meter is permanently lowered |
-| **The controlled waking** (register B4; Leaning Scrub form, the Calling-Pyre) | Zizzik, settlement | the bank spent on the player's chosen day | *not* a good candidate: it should stay repeatable, because Zizzik's wake recurs |
-
-**One caution, from the owner's own history** (CLAUDE.md, the Q11a lesson): when a category starts
-generating sub-questions, ask whether the category is needed at all before adjudicating inside
-it. So the class is a question to put once, after he has ruled on Nine Faults, not a framework
-to build first.

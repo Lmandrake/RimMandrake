@@ -199,7 +199,7 @@ feel which god is holding his breath.
   point. The site stays on the map, tempting forever.
 
 ### 10. THE CAPTIVE CHAMPION
-**Trigger:** a raid leader/champion-tier pawn is captured alive after a battle.
+**Trigger:** a Jawa raid leader/champion-tier pawn is captured alive after a battle; the offer of clan membership is for a Jawa only.
 **Scene:** The one who led the raid kneels in the hold, still no shorter than
 his captors, and the question of him splits the Council three ways at the root.
 - **Sh'kaar** ▲ — *"A death that is not yours. Feed me and I will look away a

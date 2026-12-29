@@ -50,6 +50,12 @@
     "design/Jawa/worldbuilding/sacred_sites_pass_1.md",
     "design/RimMandrake/nine_voices_v1_lines.md"
    ]
+  },
+  {
+   "at": "2026-12-29T01:04:13Z",
+   "changed": [
+    "design/Jawa/worldbuilding/sacred_sites_pass_1.md"
+   ]
   }
  ],
  "statements": [
@@ -1533,7 +1539,7 @@
    }
   },
   {
-   "statement": "\"The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level\" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, 9:59 PM PST. They end the older rule that the gods speak for themselves in every rite.) [SAID:1694]",
+   "statement": "\"The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level\" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, 9:59 PM PST.) [SAID:1694]",
    "sources": {
     "SAID:1694": {
      "file": "infrastructure/state/said/said.jsonl",
@@ -1844,9 +1850,9 @@
    }
   },
   {
-   "statement": "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:122-123]",
+   "statement": "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:123-124]",
    "sources": {
-    "SVISION:122-123": {
+    "SVISION:123-124": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. It is",
@@ -1856,9 +1862,9 @@
    }
   },
   {
-   "statement": "All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:107]",
+   "statement": "All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:108]",
    "sources": {
-    "SVISION:107": {
+    "SVISION:108": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "All nine start unknown. A god wakes when the clan first does the thing that is his (the nine triggers are built)."
@@ -1867,9 +1873,9 @@
    }
   },
   {
-   "statement": "The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:111]",
+   "statement": "The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:112]",
    "sources": {
-    "SVISION:111": {
+    "SVISION:112": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The god in front** is chosen at each landing from what the clan did on the last map, and can change at once on a"
@@ -1878,15 +1884,15 @@
    }
   },
   {
-   "statement": "The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:126] [SVISION:142]",
+   "statement": "The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:127] [SVISION:143]",
    "sources": {
-    "SVISION:126": {
+    "SVISION:127": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The Scrap Shrine** is the first of the five rites: a thing the clan builds at the heart of the ship. Without it"
      ]
     },
-    "SVISION:142": {
+    "SVISION:143": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The two offerings are built and stay:** Nine Faults (break a machine the clan has just found: Zizzik gains, Rekko"
@@ -1956,41 +1962,15 @@
    }
   },
   {
-   "statement": "PROPOSED: some ground is claimed by several gods at once, and a landing there lets each of them claim it. The Scald is Oomo's water and Sh'kaar's fire. The Rust Cathedral is Ohm's, Zizzik's and Sh'kaar's. One old launch site is Ohm's and another is Ta'Baa's. The Kiln is Zizzik's first, then Mob'Unloo's. [SITES:88-117]",
+   "statement": "PROPOSED: some ground is claimed by several gods at once, and a landing there lets each of them claim it. The Scald is Oomo's water and Sh'kaar's fire. The Rust Cathedral is Ohm's, Zizzik's and Sh'kaar's. One old launch site is Ohm's and another is Ta'Baa's. The Kiln is Zizzik's first, then Mob'Unloo's. [SITES:5-8]",
    "sources": {
-    "SITES:88-117": {
+    "SITES:5-8": {
      "file": "design/Jawa/worldbuilding/sacred_sites_pass_1.md",
      "text": [
-      "## 2. Contested tiles are the good ones, not a bug",
+      "## 2. Contested country",
       "",
-      "`old-designs:design/Jawa/divine_satiation_engine.md` §2.0d already states the doctrine this needs: *\"No act is",
-      "clean — the faith is a tug-of-war, not a reward menu.\"* The tile pass should be read the",
-      "same way. Four worked contests, all grounded in real, already-authored geography:",
-      "",
-      "- **The Scald.** Oomo's water (the planet's only large freshwater-adjacent body, feeding",
-      "  two Deepwater Compact seats and two Wildsteam Clan jungle holds) sits inside \"the",
-      "  planet's only volcanic province\" (§13.5) — Sh'kaar's fire cooks the lake that keeps the",
-      "  desert's one water-rich pocket alive. A landing on a Scald shore tile should stage BOTH",
-      "  claims, not pick one — exactly the Council-of-Voices mechanism (§5c of the engine doc)",
-      "  already built for ritual arguments, here triggered by geography instead of a rite.",
-      "- **Rust Cathedral.** Ohm's temple (the mechanoid core, his hands rebuilt in a place he can",
-      "  actually stand) is also `AB_MechanoidIntrusion`'s pollution halo — Zizzik's contamination",
-      "  class — and it is \"permanently at war\" (§7 faction table), which is Sh'kaar's business",
-      "  too. Three gods have a legitimate claim on one biome cluster.",
-      "- **`AncientLaunchSite`, twice.** See §1a — the identical defName reads Ohm at one",
-      "  coordinate and Ta'Baa at another, purely from what else shares the tile. This is the",
-      "  cleanest demonstration that the scheme is a function of co-located data, not a lookup",
-      "  table keyed on defName alone.",
-      "- **The Kiln.** A blast crater — five `Wasteland` tiles inside 878 tiles of otherwise",
-      "  ordinary sand (§13.3) — where a Hutt cargo manifest \"cleared by the people whose job was",
-      "  to clear it\" detonated an entire settlement. Zizzik's read (the wrong spark, the",
-      "  catastrophic accident) is primary; Mob'Unloo has a real secondary claim (a trade gone",
-      "  fatally wrong, a debt the Cartel is still paying in reputation). The four Homestead",
-      "  farms ringing it but never settling the core (\"people who arrived afterwards, farm the",
-      "  edge of it, and do not dig in the middle\") are already, unintentionally, the correct",
-      "  theological posture toward Zizzik's ground: work its margin, never its heart.",
-      "",
-      "---"
+      "PROPOSED: a landing may let several gods claim the same ground. The Scald is Oomo's water and Sh'kaar's fire. The Rust Cathedral is Ohm's machine country, Zizzik's broken machinery and Sh'kaar's war. One old launch site is Ohm's and another is Ta'Baa's. The Kiln is Zizzik's first, then Mob'Unloo's: a catastrophic spark and a fatal cargo deal.",
+      "God-country follows the actual ground, its history, roads and settlements. A region label never decides a tile's biome. No arc band paints a ring of biomes."
      ]
     }
    }
@@ -2426,7 +2406,7 @@
    }
   },
   {
-   "statement": "His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:77-78]",
+   "statement": "His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:78-79]",
    "sources": {
     "SANSWERS:5": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
@@ -2434,7 +2414,7 @@
       "- **HIS VOICE:** how do his lines reach you? He wrote: \"1 then 3 later\". (1 = a band of his own: the speakers crackle, the lamps rise to a still white, the line writes itself across the bottom of the screen and fades, a book aboard keeps every line; 3 = spoken aloud, a sound file for each line.)"
      ]
     },
-    "SVISION:77-78": {
+    "SVISION:78-79": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "**The band** (his answer: \"1 then 3 later\"). A line arrives as text along the lower edge of the screen, one sentence",

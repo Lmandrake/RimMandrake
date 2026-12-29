@@ -25,7 +25,7 @@ workshop folder, not from memory. The full legal vocabulary is
 `D:\Luke\dev\RimMandrake\design\Jawa\worldbuilding\data\ideology_palette.md`._
 
 🔴 **The Jawa faith is NOT here and must not be added here.** The owner is
-building it. Section 12 is its slot, with the same headings and nothing in them.
+responsible for it. Its name and current faith are in `design/truestore/jawa_clan.md`; section 12 points there.
 
 ---
 
@@ -754,7 +754,7 @@ dramatic collision in the roster and it is already load-bearing — do not softe
 ```xml
 <fixedIdeo>true</fixedIdeo>
 <ideoName>the Green Oath</ideoName>
-<ideoDescription>We are a forest people on a world with no forest, and the Oath does not care. Everything that breathes is kin — the animal, the tree, the stranger who pulled one of us out of a cage. A life handed back is a debt that never closes, and it was never meant to. We keep the springs green. We remember every hand that cut them. Both of those are the same duty.</ideoDescription>
+<ideoDescription>We are a forest people on a desert world, and the Oath does not care. Everything that breathes is kin — the animal, the tree, the stranger who pulled one of us out of a cage. A life handed back is a debt that never closes, and it was never meant to. We keep the springs green. We remember every hand that cut them. Both of those are the same duty.</ideoDescription>
 <forcedMemes>
   <li>Structure_Animist</li>
   <li>NaturePrimacy</li>
@@ -934,7 +934,7 @@ be pointed at Geonosians from XML. Species composition comes from the faction's
 ```xml
 <fixedIdeo>true</fixedIdeo>
 <ideoName>the Ascendant Genome</ideoName>
-<ideoDescription>The body you were born in is a first draft written by no one. We are the second draft, and there will be a third. Every improvement is permitted, recorded, and slow — haste is how you get monsters, and this world is already littered with ours. We do not hate the labour-lines. You do not hate a paragraph you cut. You simply do not let it speak.</ideoDescription>
+<ideoDescription>The body you were born in is a first draft written by no one. We are the second draft, and there will be a third. Every improvement is permitted, recorded, and slow — haste is how you get monsters, and our escaped labour-lines remind us of it. We do not hate the labour-lines. You do not hate a paragraph you cut. You simply do not let it speak.</ideoDescription>
 <forcedMemes>
   <li>Structure_Ideological</li>
   <li>Transhumanist</li>
@@ -978,7 +978,7 @@ stays where it already lived — in the description.
 
 **What the player meets:** ⭐ **the one faction that gets *more* frightening the
 friendlier it is.** They will trade you genetic work at fair prices. They own the
-world's escaped monsters. Both facts are the same doctrine.
+escaped creatures of their own labour-lines; the ancient war children are Rakatan. Both facts are the same doctrine.
 
 ---
 
@@ -1113,48 +1113,11 @@ explicable. ⭐ **Keep them unexplained.** Every other faction on this map answe
 
 ---
 
-## 12 · Jawa Gravship Expedition — **the owner's**
+## 12 · Jawa Gravship Expedition — The Salvation
 
-> ✅ **NO LONGER EMPTY — measured on disk 2026-08-20 (`CANON_RECONCILE_C4_1`).** The
-> owner built it and it shipped as **`<ideoName>The Salvation</ideoName>`** at
-> `src/Jawa/Jawa_Patches/Defs/FactionDefs/JawaTribes.xml:100` — on
-> `Jawa_IndigenousTribes` (the Jawa Trade Moot), not on a separate player-faction def.
-> Its `ideoDescription` carries the full nine-god pantheon: Ishko · Ohm · Oomo ·
-> Mob'Unloo · Rekko · Ta'Baa · Zizzik · Sh'kaar · Ozzik. **That makes it the twelfth of
-> the twelve `<ideoName>` values on disk.**
->
-> 🔑 **Blocker 1 below is therefore ANSWERED: the name is "The Salvation",** not "The
-> Articles of Passage" — §2.0's 2026-08-08 lock is what got built. ~~**Blocker 2
-> (Nomad-primary vs Tunneler-primary) is untouched by this and is still open.**~~
-> ✅ **CLOSED 2026-08-22.** The shipped meme set is settled and in the tree:
-> `AM_Structure_Scavenger · Trader · VME_Scrapper · VME_Trader · VME_Nomad`. Nomad-primary
-> won by being built. There is no Tunneler meme anywhere in the 578-mod capture, so the
-> other side of the coin never existed.
-
-🔴 ~~**Deliberately empty.**~~ The player's own religion is the only one on this list
-that will be *played* rather than met, and it is the owner's to build. The material
-that already exists is in
-`old-designs:design/Jawa/worldbuilding/ideoligion/APPROVED.md`
-— the nine-god pantheon, the skill-resonance grid, and the four pressure-clocks.
-
-**Two things in that file need closing before it can be built, and neither is mine:**
-
-1. **The name is contradictory in its own document.** §2.0 locks **"The Salvation"**
-   (2026-08-08) with the sect called *the Keepers of the Second Hand*; §2.6 and §3
-   still say **"The Articles of Passage"**. One of them is wrong.
-2. ~~**Nomad-primary vs Tunneler-primary is still a coin.** Both are pillar-legal.
-   The file itself says to decide it once the playstyle's expedition-weight is
-   known.~~
-   ✅ **NOT A COIN, CLOSED 2026-08-22.** Nomad-primary shipped:
-   `AM_Structure_Scavenger · Trader · VME_Scrapper · VME_Trader · VME_Nomad` on
-   `JawaTribes.xml`, validating 1/1 VALID at impact 10 over 5 memes. ⚠️ And the alternative
-   was never available — **no Tunneler meme exists in the 578-mod capture at all**, so this
-   was a choice between one option and nothing.
-
-⚠️ **The pantheon is not reconciled with the meme/precept build in §2.1–2.6** —
-those sections predate the nine gods and make no reference to them. Whoever
-authors from the mechanical half will ship a religion the pantheon does not
-describe.
+The Jawa faith, its membership and its rites are in `design/truestore/jawa_clan.md` and `nine_gods.md`.
+Its player-facing description is `design/Jawa/worldbuilding/ideoligion/the_salvation_description.md`, read by the religion builder.
+Only Jawas are crew. Every Jawa is male / androgynous. The faith keeps Nomad and its nine gods.
 
 ---
 
@@ -1190,5 +1153,5 @@ describe.
 
 _Cross-checked against `faction_roster_v2.md` (twelve factions) and
 `old-designs:design/Jawa/worldbuilding/faction_religions.md` (eleven entries + the Jawa slot). **Every meme, precept and
-style defName here exists in the current load order** — verified against
+style defName here existed in the measured load order** — verified against
 `<LocalLow>\DefDump\defs\{MemeDef,PreceptDef,StyleCategoryDef}.json`, 2026-08-14._

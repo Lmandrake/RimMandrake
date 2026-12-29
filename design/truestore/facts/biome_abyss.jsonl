@@ -34,6 +34,7 @@
 {"id": "biome_abyss:mineral-pools-hold-veiljaw-black-ribbon", "mark": "RULED", "says": "The mineral pools hold the veiljaw, a black ribbon with a pale hinged jaw, and the suturefin, a flat swimmer with a pale seam. Each catch also swims in the pool. [DESIGN:182-184] [DESIGN:414]", "about": [], "date": "", "his": []}
 {"id": "biome_abyss:gives-light-here-alive-wickwood-lamp", "mark": "RULED", "says": "What gives light here is alive: the wickwood lamp tree, glowberries, glow globes and glowing grass. A lamp tree can be dug up and planted beside the ship. Etchcap, a slow black and violet fungus, grows only where the grain has eaten the rock. [DESIGN:144-145] [DESIGN:158-160] [DESIGN:181-182]", "about": ["etchcap", "the wickwood"], "date": "", "his": []}
 {"id": "biome_abyss:design-vines-here-turn-slowly-strongest", "mark": "PROPOSED", "says": "PROPOSED (the design): vines here turn slowly to the strongest light. [DESIGN:424]", "about": [], "date": "", "his": []}
+{"id": "biome_abyss:taozin-grub-terracotta-until-kept-brine", "mark": "RULED", "says": "A taozin grub is terracotta until it has been kept in brine for a long time, when it turns white; its brine gives both pleasure and resistance to a mental break. The adult is wild only, and guards the nest. [HISWORDS:1898] [TAOZINSPL:55-61]", "about": ["the taozin grub"], "date": "2026-10-17", "his": ["doc:design/RimStarWars/canon_references/taozin_grub/description.md:61.1"]}
 {"line": ""}
 {"line": "## How the Dark works"}
 {"line": ""}
@@ -83,3 +84,4 @@
 {"key": "BARS", "file": "/home/mandrake/hansolo/concepts/Abyss/BARS.md"}
 {"key": "HISWORDS", "file": "design/truestore/his_words/words.jsonl"}
 {"key": "CAST", "file": "old-designs:design/Jawa/worldbuilding/biomes/abyss_cast_bible_2026-10-01.md"}
+{"key": "TAOZINSPL", "file": "design/RimStarWars/taozin_split_proposal_2026-10-17.md"}

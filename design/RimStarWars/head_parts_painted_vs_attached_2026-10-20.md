@@ -44,7 +44,7 @@ Ortolan today is tinted blue-on-blue, which is why its head is darker than its b
 Headgear is drawn at the vanilla head size and offset. A head wider or taller than vanilla, or with ears/stalks, means the helmet covers the middle and the painted parts stick out around it. Options, cheapest first:
 1. **Hide headgear on the species** (their own gear skips the head graphic, helmets still give stats). Zero art, loses the look.
 2. **Species helmet defs** with their own world textures (a Lasat helmet that fits Lasat). Canonical, a lot of art, one def per helmet per species — only worth it for the few helmets the owner wants seen.
-3. **Scale/offset per head type**: does not exist (READ: `DefModExt_HeadTypeStuff` is shader-only, `DrawData.scale` varies by child stage and body type only). Tabula Rasa's `DefModExt_ApparelAlts` (per-head-type worn textures) looks inert in 1.6. Detail: `design/RimStarWars/head_envelope_2026-10-20.md`.
+3. **Scale/offset per head type**: does not exist (READ: `DefModExt_HeadTypeStuff` is shader-only, `DrawData.scale` varies by child stage and body type only). Tabula Rasa's `DefModExt_ApparelAlts` (per-head-type worn textures) looks inert in 1.6. Detail: `old-designs:design/RimStarWars/head_envelope_2026-10-20.md`.
 Painted ears vs attachment ears make little difference here, except that attachment ears (layer 70) might poke through a helmet while painted ones sit under it.
 
 ## Work this implies (not filed or started)

@@ -39,28 +39,5 @@ The 15 kept pictures are back under `artpipe/_artsrc/<job>/`, ledgered, and on t
 | Contagion mulch | `RM_ContagionMulch` (RM) | `kit_contagionmulch_v1` (single, 256) | A small heap of dark clotted red-brown matter with a wet sheen, fibrous like spent compost, sterile and rich. | KEEP |
 | ~~Draftprint~~ | `RM_Draftprint` (RM) | `kit_draftprint_v1` (single, 256) | A scuffed data slate showing a glowing pale body-outline scan, its frame stained with dried red residue. | DROP: the slot has live art (d900eae8a142, 2026-10-19) |
 
-## Skipped, and why
 
-| what | why |
-|---|---|
-| Filter-Works building and cartridge | Already rendered (`done/RM_FilterWorks`, `done/RM_FilterCartridge`, 2026-09-29); no building def yet (waits on S0-9, the FlowWorks litres move). |
-| Ruin kit wellhead, condenser stack, gas-tap scaffold, vent | Already rendered (`RM_CorrodedWellhead`, `RM_CorrodedCondenserStack`, `RM_GasTapScaffold`, `RM_CauldronVent`); wiring them into `RM_CompProperties_CauldronRuinKit` is a def task. |
-| Corroded ruin shrine | `done/RM_CorrodedShrine` exists. The Utinni Oomo shrine above is a different, usable building. |
-| Cauldron fleck overlays (2) and dew variants (5) | Rendered 2026-10-10 (`gap_RM_AssayFlecks_*`, `gap_RM_Dewfall_*`), not installed: `CAULDRON_FLECKS_FILL_SEVEN_STILL_BLANK` is an install and sheet task. |
-| Wrecked wind vaporator (`RM_WindVaporatorWreck`) | Must be the same machine as the working one: queue it with `derive_from kit_windvaporator_v1` once that render lands. |
-| Comb-hold apparel and headgear | The pawn kinds use vanilla apparel pools by design ("Pawns are human; no new art"); a distinct look needs new apparel defs, which is his call. |
-| Half-made tree | Rendered and installed; three variants each exist (`contagion_HalfmadeTree_var1..3`, `..Blighted_var1..3`). What is owed is his pick. |
-| Sunbeam projectile | The beam is the game's effect, not a sprite; low value. |
-| Scavenger-clan camps | The Jawa race and camp art already exist (SW tier). |
-| Seismograph | Cut by him. |
-
-## Def follow-ups the art implies (not done here)
-
-- `RM_WindVaporator`: texPath to the new art, `drawSize (1,2)`, `drawOffset (0,0,0.5)`.
-- `RUT_OomoGrudgingShrine`: texPath to the new art, drop the AnimusStone tint.
-- `RM_Bellows`: add a Spastic render node (breathing pulse, scale 0.9-1.1). `RM_CaudalSpring`: re-zero its east/west rotation offsets, then check live with him present.
-- `RM_Eyeburst`: confirm the eye worker reads `_east/_north/_south` before installing three facings.
-- `RM_SmotherBlanket`: its graphic is `Graphic_StackCount`; the install sets `Graphic_Single` or adds stack variants.
-- `RM_CaudalSpring` north: regen derived from the kept east master (verdict file, `redo_brief`).
-- Every kept render is a raw 1254 px codex output (the canvas-fitted copies were lost with `_artsrc`): the install
-  fits each to its job's canvas and gets the true-scale and 32 px/cell look the judge was not given.
+The table is the art-veto input of `src/RimMandrake/Utils/art/kit_art_veto_check.py`. A KEEP is an art verdict, not permission to restore a switched-off mechanic. Current lore is on the biome pages; current art state is in the art store and sheets.

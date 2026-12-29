@@ -483,6 +483,17 @@
    }
   },
   {
+   "statement": "Trees have four size tiers in cells: Small Tree 3–5, Big Tree 5–8, Giant Tree 8–12 and Titanic Tree 12–30 or more. A titanic tree is seen as a solid trunk; the view of the canopy is seen when the player zooms out. (His ruling of 2026-10-18.) [HISWORDS:1906]",
+   "sources": {
+    "HISWORDS:1906": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792337435394066874:ownerSaid\", \"at\": \"2026-10-18T15:30:35Z\", \"kind\": \"ledger\", \"words\": \"The tiers should be Small Tree (3-5), Big Tree (5-8), Giant Tree (8-12), and Titanic Tree (12-30+). Titanic trees should be seen only as the solid trunk, though I'd also like to investigate the ability to \\\"scroll out\\\" from the map enough that only the top forest canopy is seen to show players just where they actually are on heavily forested maps. Use option (1) like this.\", \"subjects\": [\"art_and_look\", \"biomes_overview\"], \"about\": \"four tree size tiers from small to titanic; zoomed out, show the forest canopy\", \"ticket\": \"TREE_SIZE_ASK_GIANTS_WANTED\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:160-162]",
    "sources": {
     "RULINGS:160-162": {

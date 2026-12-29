@@ -3,7 +3,7 @@
 Owner ruling (card, 2026-10-22, already on `VEE_WORLD_MUTATORS_DECIDE_FOURTEEN_THOUSAND`; not to be asked again):
 *"Port all to our own mod"* (solar, other features and landmarks), then drop `vanillaexpanded.vexploratione`
 (Vanilla Exploration Expanded, "VEE"). This plan is offline only: it builds nothing and writes to no def or save.
-Precedent and machinery: `design/RimMandrake/retired_mutators_port_2026-10-19.md` (the Alpha Biomes and SW Animal
+Precedent and machinery: `old-designs:design/RimMandrake/retired_mutators_port_2026-10-19.md` (the Alpha Biomes and SW Animal
 Collection port of 2026-10-19: map JSON, `save_donor_rewrite.py --mutators-only`, the
 `selftest_retired_mutator_ports.py` guard). This port follows the same pattern.
 

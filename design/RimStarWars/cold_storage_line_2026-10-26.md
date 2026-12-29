@@ -1,6 +1,6 @@
 # Cold storage line: our own Star Wars preservation devices (replaces RimFridge)
 
-Status: DESIGN, not built. Filed 2026-10-26 by BENCH. Umbrella item: `COLD_STORAGE_BUILD_OWN_LINE_DROP_RIMFRIDGE`.
+Status: design contract; much of the line is built in src/RimStarWars/ColdStorage. Further design waits for the user's pass. Filed 2026-10-26 by BENCH. Umbrella item: `COLD_STORAGE_BUILD_OWN_LINE_DROP_RIMFRIDGE`.
 Every choice in this doc not quoted from the owner is **delegated: design**
 (`design/RimMandrake/delegation_policy.md` §1). Only the two questions in §10 are reserved for him (§2 of that policy).
 Research scratch, with the raw API extracts: `D:\ClaudeWork\rimmandrake\cold_storage\` (`wook_pages.txt`,
@@ -115,7 +115,7 @@ with **RM_**.
 | Terminal Biomes | `RM_ChillCryoponicsVat`; the nightside temperature band | `src/RimMandrake/TerminalBiomes/` |
 | Wrecked Machines (`mandrake.rm.wreckedmachines`) | The grade ladder: Wrecked / Kludged 0.2 / Refurbished 0.75, with the original 1.0 unreachable by default. Layer 1 carries no Rakatan words; layer 2 is the RSW Rakatan skin; layer 3 is RUT | `old-designs:design/RimMandrake/ancient_machines_design.md` |
 | Vault dungeons (`mandrake.rut.injections`) | `RUT_VaultType3_FrozenRakata`; `RUT_Symbol_RakataCasket` (wraps the vanilla cryptosleep casket); `RUT_WarLabContainmentCell` | StructureInjectionsRUT |
-| The ship | *"The SHIP is what unlocks everything else… unlocked by restoring a Kolyska subsystem"* | `design/RimMandrake/balance_paradigm.md` Axis 18a |
+| The ship | *"The SHIP is what unlocks everything else… unlocked by restoring a Kolyska subsystem"* | `old-designs:design/RimMandrake/balance_paradigm.md` Axis 18a |
 | Carbonite trophy design | `SWC_CarboniteSlab`; carbonite freezing of pawns or stacks (chemfuel plus uranium). Canon materials: carbonite has *"no def until a consumer exists"*, and this line is that consumer | `old-designs:design/Jawa/carbonite_trophy_mod.md`, `canon_materials_design_2026-10-09.md:223` |
 | VCE canning (active) | `VCE_CanningMachine`, `VCE_Can*` recipes, `VCE_Canned{Meat,Fish,Fruit,Produce,AP}`, `VCE_Canning` research | VanillaExpanded.VCookE |
 | Outer Rim core (active) | `OuterRim_CarboniteFreezing` hediff, `OuterRim_FrozenInCarbonite` job | Pawn carbonite only; we do not touch it |
@@ -182,7 +182,7 @@ The stasis chamber spans three layers, as the ancient-machines design requires:
   stacks at Original: 4 per cell; built 36, not the 30 first drafted, because capacity is per cell). Labels, descriptions and art are Belsavis-styled. These sit in Cuisine until the layer-2 Rakatan mod
   exists, then move there.
 - **Layer 3, RUT.** Ways to get the chamber:
-  - **ship unlock**: restoring the relevant Kolyska subsystem grants `RSW_RakatanStasis` research, which lets you
+  - **ship unlock**: restoring the relevant Utinni subsystem grants `RSW_RakatanStasis` research, which lets you
     *build* Refurbished-grade chambers from Ancient Components;
   - **vault loot**: `RUT_VaultType3_FrozenRakata` and the war-lab rooms place chambers at Wrecked or Kludged grade,
     some still holding `RUT_StasisHeldProvisions` (§5).
@@ -255,7 +255,7 @@ The mod is on hold until the design pass with the user, so this is a note for th
 | **Tar-seal** | `RM_TarSealingVat` | `RM_Bitumen` 5 per stack | 2x1 | heat: fuelled by wood or bitumen | `RM_TarRendering` (exists in The Sump) | → `RM_TarSealed{Meat,Fish,Egg,Produce}`. Ages 30 d → `RM_PitchAged*`. **Failure:** below Cooking 8 there is a 10 % chance per stack of becoming the existing `RM_TarRuinedGoods`. That is the hazard (an accident in the pits) made deliberate. | `mandrake.rm.thesump` (it owns bitumen) |
 | **Resin/sap-seal** | `RM_ResinSealingJarShelf` (storage) + `RM_ResinTap` (placed beside any tree; yields `RM_SealingResin` per day by tree size; trees in the right biome yield 2×, the terroir rule) | `RM_SealingResin` 3 per stack | 1x1 tap, 1x2 shelf | none | `RM_ResinWork` (neolithic, day one) | → `RM_ResinSealed{Fruit,Meat,Sweet}`. Ages 20 d → `RM_AmberAged*`: sweet, resinous, slightly antiseptic (portaak amber is canon's fungicide resin). Some colonists find it *strange* (a random-trait thought). | `mandrake.rm.coldstorage` |
 | **Salt-crust** | existing crafting spot / butcher bills | Grey Sea crystal salts | n/a | none | as shipped | **Already shipped** as `RSW_CureWith*Salt` → `RSW_SaltCuredRation_*`. The engine only tags these `SaltCrust` so recipes can require them. A plain RM salt-crust for non-Grey salt: `RM_SaltCrusted{Meat,Fish}`, using vanilla or VCE salt if present. | Cuisine (existing) + coldstorage |
-| **Sand-drying** | `RM_SandDryingBox` (a box of hot sand, which the owner asked for: *"piles of sand in a box"*) | none; needs outdoor temp ≥ 35 °C, or doubles as a sun-bed | 2x2 | none | none (day one) | → `RM_SandDried{Meat,Fruit,Fungus}` (jerky). Rot ×0.1, not sealed. Works only scorchside or in summer, so terroir decides where. | `mandrake.rm.coldstorage` |
+| **Sand-drying** | `RM_SandDryingBox` (a box of hot sand, which the owner asked for: *"piles of sand in a box"*) | none; needs outdoor temp ≥ 35 °C, or doubles as a sun-bed | 2x2 | none | none (day one) | → `RM_SandDried{Meat,Fruit,Fungus}` (jerky). Rot ×0.1, not sealed. Works where the ambient temperature is high enough, so terroir decides where. | `mandrake.rm.coldstorage` |
 | **Brine/pickle** | `RM_BrineCrock` (the catalog's pickling crock) | brine: `RSW_TaozinBrine` where present, otherwise salt plus water | 1x1 | none | `RM_ResinWork` | → `RM_Pickled{Meat,Fish,Roe,Veg}`. Rot ×0.05. Canon pickled mynock and pickled coodler-roe come from here. | `mandrake.rm.coldstorage` (crock) + Cuisine (canon recipes) |
 | **Canning** | VCE `VCE_CanningMachine` reskinned as an RSW **ration sealer** | VCE as shipped | VCE | VCE | VCE `VCE_Canning` | Patch label, description and texture only. defNames stay VCE's (vce-repoint ruling). Cans read "sealed ration tin". | Cuisine (`PatchOperationFindMod` on VCookE) |
 

@@ -21,6 +21,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md"
    ]
+  },
+  {
+   "at": "2026-12-29T01:04:14Z",
+   "changed": [
+    "design/RimMandrake/balance_paradigm.md"
+   ]
   }
  ],
  "statements": [
@@ -421,7 +427,7 @@
    }
   },
   {
-   "statement": "Bites, scratches and stomps grow with the size of the body; an acid attack may not, though the area that it covers might. \"A whale sincerely never notices a human with a dagger. Never.\" (His ruling of 2026-09-05. It also had health follow mass; his answer of 2026-12-27 set that aside, next line.) [MASS:20-24]",
+   "statement": "Bites, scratches and stomps grow with the size of the body; an acid attack may not, though the area that it covers might. \"A whale sincerely never notices a human with a dagger. Never.\" (His ruling of 2026-09-05.) [MASS:20-24]",
    "sources": {
     "MASS:20-24": {
      "file": "old-designs:design/Jawa/worldbuilding/creature_normalization_doctrine.md",
@@ -447,7 +453,7 @@
    }
   },
   {
-   "statement": "He corrected the part about armour the same day: how well a hide protects is a property of what the hide is made of, and differs from beast to beast; size only adds to it. \"Whale skin is way thicker with blubber than a cow but it's not that much thicker\". A rhino as large as a whale would be impervious. [MASS:58-63]",
+   "statement": "How well a hide protects is a property of what the hide is made of, and differs from beast to beast; size only adds to it. \"Whale skin is way thicker with blubber than a cow but it's not that much thicker\". A rhino as large as a whale would be impervious. [MASS:58-63]",
    "sources": {
     "MASS:58-63": {
      "file": "old-designs:design/Jawa/worldbuilding/creature_normalization_doctrine.md",
@@ -530,16 +536,12 @@
    }
   },
   {
-   "statement": "PROPOSED (the balance paradigm of 2026-08-10): a heavy weapon breaks the rule of five shots on purpose. [PARADIGM:517-521]",
+   "statement": "PROPOSED (the balance paradigm of 2026-08-10): a heavy weapon breaks the rule of five shots on purpose. [PARADIGM:18]",
    "sources": {
-    "PARADIGM:517-521": {
+    "PARADIGM:18": {
      "file": "design/RimMandrake/balance_paradigm.md",
      "text": [
-      "**3.2 \"Blasters are lethal\" vs \"advanced armour takes ~5 shots.\"**",
-      "These are the same number pulling opposite ways. → **Resolution:** the 5-shot",
-      "contract is *standard blaster vs advanced armour*. Unarmoured is 1–2. A **heavy**",
-      "weapon deliberately breaks the contract — which is precisely why heavy weapons",
-      "exist and why armour is not an \"I win\" purchase."
+      "PROPOSED (2026-08-10): a heavy weapon deliberately breaks the typical-blaster rule of about five shots against advanced armour. Each gun keeps its own strength; the five-shot contract does not flatten all guns to one value."
      ]
     }
    }
@@ -571,40 +573,6 @@
       "          Cerean · Gungan · Ithorian · Kaleesh · Kel Dor · Nagai · Pyke · Muun",
       "    0.65  Jawa (~1.0 m) · Ewok · Chadra-Fan · Ugnaught",
       "    0.40  Yoda's species (~0.66 m in lore)"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. [BALANCE:36] [YAYO:122-139]",
-   "sources": {
-    "BALANCE:36": {
-     "file": "/home/mandrake/hansolo/runs/Balance-20261220T063104Z/FINDINGS.md",
-     "text": [
-      "- [x] review_002 G1: Natural armour does nothing against ordinary hits in the counted game, and no page says so — fixed in pass 3: (a) cause established three ways: the decompiled `applyArmor` of the installed Yayo's Combat 1.7 build returns when no worn piece covers the part (`if (armorThing == null) return;`, absent from the 1.6 build; the decompiled file's md5 equals the workshop file both games load, and neither game has a local copy); the raw trials (23,513 ordinary hits where own armour beats piercing by 0.3+, 29 stopped, vanilla's rule would stop about 15,195; ArchSmall alone: 3 of 1,017 blaster hits on mechanoids); and a live recount on the same list WITHOUT Yayo's (`data/live/trials_r3_noyayo.jsonl`), where a krayt, oommok, vexxiss, militor and diabolus that fall in 2 to 26 rifle hits with Yayo's take 40 to over 400 without it (320 trials, 6 a cell on nine targets and five weapons) and the bantha (no armour) does not change. (b) said in a red box on the first screen of `index.html` and again at the head of section 4, with a with-and-without table; new anchor 6 asks it; anchor 7 (Yayo's) now comes before the thick-hide anchor 8; `g5`, `g5b`, `g2` panel c and `g9` say in title, footer and caption that their natural armour is not what the game applies; `g9` is redrawn in two panels (paper with and without own armour: 23% against 54% for armoured beasts, 6% against 73% for mechanoids) and its explanation no longer rests on destroyed heads alone; the saber's \"no damage in 60 hits\" is explained beside it. Checked: `table.json natArmour` reproduces the review's 29 of 23,513 and 1.19 / 1.25 / 1.28 / 1.32; the page head screenshot at 1366 px read."
-     ]
-    },
-    "YAYO:122-139": {
-     "file": "design/RimMandrake/mod_audit/OWNER_CARDS.md",
-     "text": [
-      "### C14. Yayo's Combat 3, given that Combat Extended is banned (ANSWERED 2026-12-27: it goes, we rebuild its animations)",
-      "**The decision.** The ban covers \"equivalent total combat overhauls\". Yayo's balance XML is small (3 projectiles; the",
-      "register moves 10 rows, 9 already cut), and its ammunition is **off** in our game. What runs is engine replacement:",
-      "its own armour formula (armour blocks up to 90% of hits while in repair and weakens as it wears; a one-sided tech",
-      "rule that cuts animal, tribal and mech-melee AP against worn apparel), its own shot code (skill counted twice;",
-      "vanilla gun recoil animation lost), x3 bullet speed, +43% melee-weapon speed, mechs x1.3, hand/foot coverage. It also",
-      "skips every damage type's own hit-part rule (melee stabs no longer reach organs) and silences other mods' code on",
-      "the same methods (Vanilla Traits Expanded's Drunken Master, VRE Archon's armour strip, part of GiddyUp's mount armour). Our Armoury armour retune was designed",
-      "on the vanilla formula, which is not the one running.",
-      "**Mods:** `mlie.yayoscombat3`; Stronger Scaling (`kas.strongerscaling`): with Yayo's engine a masterwork flak jacket",
-      "lets 4% of rifle damage through (clean vanilla: 53%).",
-      "- **A. Keep Yayo's with a pinned settings file** (ammo off, melee bug off). Keeps its armour feel and all its side effects; the Armoury retune must be re-derived for Yayo's formula.",
-      "- **B. Keep Yayo's with its engine switched off** (only hand/foot coverage and the 3 projectile numbers stay). One settings file; stops the side effects today.",
-      "- **C. Remove Yayo's and port the ideas into our own mod:** hand/foot coverage and skill-weighted accuracy now (small, mostly XML); armour that wears in protection as a designed stat part against the Armoury contract.",
-      "- **D. Remove Yayo's only.** Costs: one calibration constant, 4 projectile numbers (10 register rows, 9 cut), 1 row removed; armour, accuracy, melee speed and mech armour return to vanilla.",
-      "**Recommendation:** C, with Stronger Scaling ruled in the same sitting (`design/RimMandrake/mod_deepdive_yayo_full.md` §0, §10). B if you want to keep feeling Yayo's armour before deciding.",
-      "**Evidence:** `design/RimMandrake/mod_deepdive_yayo_full.md` (supersedes `mod_deepdive_yayo.md` in depth); `forbidden_mods.md` \"Combat overhauls\"; `checks/check_group_3.md` \"Ruling conflicts\".",
-      ""
      ]
     }
    }
@@ -735,25 +703,6 @@
       "Weapon doctrine from the faith: **ion over explosives** — Ozzik loves the",
       "disable-and-take, despises the loud folly that destroys what could be taken;",
       "personal ion is the Jawa identity itself (`07_physics_and_arms.md`)."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "Personal weapons are meant to kill an unarmoured person in one or two shots. In the running game of 2026-12-20 a blaster bolt did 8 to 58 damage (the middle one 33), a lightsaber cut 24 to 35, a vibro weapon 22 to 52. [ARMS:50-51] [ARMS:53-54]",
-   "sources": {
-    "ARMS:50-51": {
-     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
-     "text": [
-      "`Jawa_Armoury` restretched the compressed ladder [built 2026-08-10/11, live]",
-      "so that a personal weapon kills an unarmoured person in one or two shots. Its generator aimed at"
-     ]
-    },
-    "ARMS:53-54": {
-     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
-     "text": [
-      "agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of",
-      "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52. Since 2026-12-27 each gun keeps its own strength, so no band binds a blaster [owner card]."
      ]
     }
    }
@@ -965,6 +914,18 @@
      "text": [
       "- 2026-11-16: \"The mod passing bars should not specify flora and fauna yield rates! That would mean every time we",
       "  renormalize every mod must repass its bars... drop that!\" (A bar is an experience, never a tuning number.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Personal weapons are meant to kill an unarmoured person in one or two shots. [ARMS:50-51]",
+   "sources": {
+    "ARMS:50-51": {
+     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "text": [
+      "`Jawa_Armoury` restretched the compressed ladder [built 2026-08-10/11, live]",
+      "so that a personal weapon kills an unarmoured person in one or two shots. Its generator aimed at"
      ]
     }
    }
@@ -1227,6 +1188,20 @@
       "|---|---|---|",
       "| `Wrecked` -> `Kludged` | `Rekko +Medium` (waking dead metal; triggers `TryFirstContact(God.Rekko)` if veiled), `Ohm +Small` (machine voice returns) | Colony-wide brief thought `RUT_SR_WokeMachine` (\"Woke a dead machine\"); Narrator message line in Rekko's register (no numbers, obeying diegesis ruling F8). |",
       "| `Kludged` -> `Refurbished` | `Rekko +Large` (highest restoration sacrament), `Ohm +Medium` (full vessel organ restored); optional `Ozzik +Small` open fork (§10.4) | Stronger thought `RUT_SR_RestoredMachine` (\"Restored an ancient machine\"); Narrator message/letter in Rekko's register + warm rust-red flash/sound sign on the restored machine. |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Damage leaves scars after a wall or machine is repaired; deconstructing and rebuilding the host removes those scars. (Ruled 2026-10-03.) [EVENTTRAC:262-265]",
+   "sources": {
+    "EVENTTRAC:262-265": {
+     "file": "old-designs:design/RimMandrake/event_trace_props_library_design_2026-10-03.md",
+     "text": [
+      "- **Damage traces survive repair** (owner ruling 2026-10-03, typed: scars REMAIN after repair — *\"How",
+      "  cool would that be?\"*): repairing a wall to full HP keeps its scars; only deconstructing and",
+      "  rebuilding the host erases them cleanly. A repair adds a mend plate (T14, reusing the",
+      "  `RUT_MendingWeldPlate` art as the plain mark; the rite gets a fancier variant later — card)."
      ]
     }
    }
@@ -1517,7 +1492,7 @@
       "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
       "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
       "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25).",
-      "   The road, from the lore that he named (`design/Jawa/reconciled_lore/03_deep_history.md` \"Doctrine of the Unwritten\"; `06_the_ship.md` \"What the substrate actually holds\"):",
+      "   The road, from the lore that he named (`old-designs:design/Jawa/reconciled_lore/03_deep_history.md` \"Doctrine of the Unwritten\"; `06_the_ship.md` \"What the substrate actually holds\"):",
       "   the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art -> the clan finds urns -> the",
       "   urn reader (the mod Antiquities) reveals what the pictures say -> each urn that is read into the ship rebuilds a little of its faded memory -> the ship remembers how the emitters",
       "   were made -> the ship builds emitters -> an emitter fills orichalc, the smart metal, with energy -> metal in its field heals."

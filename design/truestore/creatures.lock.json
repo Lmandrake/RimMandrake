@@ -695,7 +695,7 @@
      "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
      "text": [
       "  - The accepted design gives his framing: \"a massive deep reservoir of water permanently grown in place like a cistern",
-      "    of living flesh.\" (`design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md`)"
+      "    of living flesh.\" (`old-designs:design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md`)"
      ]
     }
    }
@@ -919,7 +919,7 @@
    }
   },
   {
-   "statement": "A brain worm climbs into a living person. The host goes on with the day and works for the hive in secret: at night it carries an egg to a sleeper. It is caught by its whisper, by its refusal of a cold room, or in the act, and then it fights. (His card of 2026-12-23: \"Works for the hive\".) [HISWORDS:3641]",
+   "statement": "A brain worm climbs into a living person. The host goes on with the day and works for the hive in secret: while another person sleeps it carries an egg to that sleeper. It is caught by its whisper, by its refusal of a cold room, or in the act, and then it fights. (His card of 2026-12-23: \"Works for the hive\".) [HISWORDS:3641]",
    "sources": {
     "HISWORDS:3641": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -1234,6 +1234,55 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01JLG9iJYCLYBZ9jCq8GL58P#4\", \"at\": \"2026-12-23T22:06:01Z\", \"kind\": \"card\", \"words\": \"Lairs (Recommended)\", \"subjects\": [\"creatures\"], \"about\": \"famous homeless beasts each get a lair, the rancor first\", \"question\": \"BESTIARY. It holds 212 Star Wars animals. About 80 have no home in the wild, among them the rancor, acklay, nexu and kell dragon; you meet those at a trader or never. All 212 get loaded and drawn right first. After that, what should these animals give a player?\", \"picked\": [[\"Lairs (Recommended)\", \"The three lairs that exist (krayt dragon, taozin, scrap-stealing birds) are made worth the walk. Then the famous homeless beasts each get one, the rancor first: bones, a guardian, something worth taking. Cost: each lair is a small map to draw.\"]], \"options\": [[\"Lairs (Recommended)\", \"The three lairs that exist (krayt dragon, taozin, scrap-stealing birds) are made worth the walk. Then the famous homeless beasts each get one, the rancor first: bones, a guardian, something worth taking. Cost: each lair is a small map to draw.\"], [\"A field book\", \"A book aboard with a page for each animal you met, hunted, tamed or ate, and what you learned. Cost: a new window and its text, and nothing new happens on the map.\"], [\"Nothing more\", \"The sarlacc and the brain worm get all the work. Cost: the rancor stays something you may see at a trader.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some agile pets can be trained to steal, as some wild animals do. The pet answers for the theft; a witness who sees its master give the order brings suspicion on the colony. (His words of 2026-09-08 and 2026-09-09.) [RIMPROPER:5-6] [RIMPROPER:139-146]",
+   "sources": {
+    "RIMPROPER:5-6": {
+     "file": "old-designs:design/RIMPROPERTY_ANIMAL_THEFT_SPEC.md",
+     "text": [
+      "Owner, verbatim (2026-09-08): *\"Some droid loaders have this property. Also add",
+      "that some agile pets may be trained to steal as do some wild animals.\"*"
+     ]
+    },
+    "RIMPROPER:139-146": {
+     "file": "old-designs:design/RIMPROPERTY_ANIMAL_THEFT_SPEC.md",
+     "text": [
+      "## Ruling on open question 3 — owner, 2026-09-09 (verbatim)",
+      "\"The pet for the theft, but seeing the player click on the pet to issue",
+      "the command gives heat to the colony.\"",
+      "→ TakingEvent stays single-actor (the pet) for the taking itself; a",
+      "SEPARATE witness check fires at ORDER-ISSUE time — a witness who sees",
+      "the command moment attributes suspicion to the colony, not the animal.",
+      "Two witnessable moments, two different attribution targets. No Principal",
+      "field needed in v1."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Brain worms die in the cold; eggs can be found in Geonosian ruins or brought aboard in salvaged cargo. (The design and his rulings of 2026-09-11.) [BRAINWORM:35-48]",
+   "sources": {
+    "BRAINWORM:35-48": {
+     "file": "old-designs:design/RimStarWars/brain_worm_spec.md",
+     "text": [
+      "  harmless in the open — the worm is only dangerous as a payload. Dies outright",
+      "  below ~0 °C ambient (comp check, no C# needed for the death half).",
+      "- **`RSW_BrainWormInfection`** (HediffDef, custom class): staged — latent",
+      "  (discoverable, days) → influenced (social/work debuffs, whispering) →",
+      "  **puppeted**: the host changes to a hostile hive \"faction lens\" via a forced",
+      "  mental state + custom ThinkTree node (our C#; the one genuinely new piece).",
+      "  Cure: host's ambient temperature below the threshold for N hours → worm",
+      "  ejects and dies (severity collapses). Surgery remains as the risky fast path.",
+      "- **Dead-host puppeting — 🔴 RULED OUT PERMANENTLY** (owner, 2026-09-11,",
+      "  verbatim: *\"Never corpse-walker. Too gross.\"*). Living hosts only, forever —",
+      "  not deferred to v2, dead. No Anomaly-exception question exists for this mod.",
+      "- **Vector — RULED** (owner, 2026-09-11), three build:",
+      "  1. **Geonosian ruin dungeons** — eggs in the dark, exploration hazard.",
+      "  2. **Salvaged cargo** — the Ahsoka route; the scavenger fantasy of dragging"
      ]
     }
    }

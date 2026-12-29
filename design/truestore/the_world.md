@@ -45,7 +45,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The Stormwall is "ever-present" and "hovers between the two atmospheric regimes in dry violent vortical battle with itself". The biomes of the terminator have terrifying storms of their own, different from those of the day side (his words of 2026-12-28; the storms are being designed). [STORMWALL:3]
 - The Stormwall is "a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side" (2026-11-30). [HISWORDS:3041]
 - Of the storm front that stands at the terminator he said: "the turbulence is real". The aurora over the night side is "maximized in brightness and color" (2026-09-02). [HISWORDS:615-616]
-- PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:283-285]
+- PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:281-283]
+- During a haboob, sand and loose things travel fast along straight wind paths and gather in vortices, lees and bends in the wind. A lee behind a wall is not harmless shelter from that storm. (His words of 2026-12-26.) [HISWORDS:3953]
 
 ## Water
 

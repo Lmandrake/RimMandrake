@@ -496,14 +496,25 @@
    }
   },
   {
-   "statement": "PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:283-285]",
+   "statement": "PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:281-283]",
    "sources": {
-    "DUNES:283-285": {
+    "DUNES:281-283": {
      "file": "/home/mandrake/hansolo/concepts/MovingDunes/DEEP_PASS.md",
      "text": [
       "   Still a proposal: **the kind of dune tells a crew how far it is from the sun.** Streaks and runners stand where the",
       "   sand is thin, combs in the Dune Sea, and stars only within about 3 degrees of the point under the sun, where the",
       "   winds meet. The study puts 14 tiles there: 5 of the Stillsand and 9 of the Rust Cathedral. The ground just"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "During a haboob, sand and loose things travel fast along straight wind paths and gather in vortices, lees and bends in the wind. A lee behind a wall is not harmless shelter from that storm. (His words of 2026-12-26.) [HISWORDS:3953]",
+   "sources": {
+    "HISWORDS:3953": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261226T182237Z-9fd7\", \"at\": \"2026-12-26T18:22:37Z\", \"kind\": \"typed\", \"words\": \"I did the Haboob, and although the graphics were very impressive, its effects were not. I really didn't notice anything but one gun shift one square. The haboob should send items flying! They should travel fast along where the wind particles flow linearly, and get stuck in the vortices and lees, gathering in piles that way. The same way the sand should get \\\"dropped\\\" in the vortices and anywhere the wind is forced to bend. I also saw a Husky sleep it out in the lee behind a wall with absolutely no ill effects, making it look strange that everyone ran inside\", \"subjects\": [\"weather_and_moving_sand\"], \"about\": \"the haboob must send items flying and pile them in the lees\"}"
      ]
     }
    }

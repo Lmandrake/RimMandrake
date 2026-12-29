@@ -20,8 +20,7 @@ beg" (J:326), being caught vs stealing (J:162).
 2026-08-30 (owner, card-session V.3): one unsetting sun is canon** — this text
 was right; the engine doc's canon block was edited to match.
 
-⚠️ **"Utinni" is deliberately absent.** It appears nowhere in the lore docs, and
-J:120 forbids introducing a sacred word that has not been established first.
+The vessel is the Utinni (`design/truestore/the_ship.md`). In this religious text the clan calls it the Cradle.
 
 ---
 
@@ -51,7 +50,7 @@ owed its waking. **Ta'Baa the Unrooted** is farewell itself, the cunning coward,
 who holds that a clan which stops is already dead and that the launch is the
 holiest rite there is. **Zizzik the Spark-Maker** is the rattle you can never
 locate; we honour him so that he sleeps. **Sh'kaar the All-Searing** is the sun
-that never sets, and he is not our friend — against him there are only three
+that never sets, dangerous and hungry, feared but never an enemy or a villain. Before his heat there are three
 moves: hide, abandon the plan, or run. **Ozzik the Shamed** is the tarnished crown
 half-buried in sand, the memory that we were once great and cannot bear it. He is
 a trap, and we love him anyway.

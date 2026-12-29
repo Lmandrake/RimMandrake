@@ -3,7 +3,7 @@
 Item: `NIGHTSIDE_TITAN_JUDGE_GIANTS_IN_THE_DARK`. Delegated design (ledger 2026-10-23: *"per-biome giant is a roster-hole
 fill (new creature) at the biome's sitting; judge-checked"*). Owner, 2026-10-21, on the titan passage: *"Every biome
 should have something like this."* and *"A few exceptions such as rust cathedral and dark side biomes. Only if giants can
-exist there."* The done-condition (ledger note 2026-10-29) is a recorded call per biome: a giant can live there (a roster
+exist there."* The done-condition (ledger note 2026-10-29) is a recorded call per biome: a walking passage giant can live there (a roster
 row is filed) or no titan passage is built.
 
 The item names `RM_NightsideIce` and `RUT_NightsideIce`. Those were renamed `RM_SleepingIce` and `RUT_SleepingIce` in
@@ -14,8 +14,8 @@ a sea giant on a sea map, a land giant on land (`RM_TitanicKernel.TitanEventElig
 
 | biome | call | how it is enforced |
 |---|---|---|
-| `RM_SleepingIce` | **no giant can live there; no passage** | `RM_TitanPassageExtension none=true` (patch below) |
-| `RUT_SleepingIce` | **no giant can live there; no passage** | the same |
+| `RM_SleepingIce` | **no walking passage giant; no passage** | `RM_TitanPassageExtension none=true` (patch below) |
+| `RUT_SleepingIce` | **no walking passage giant; no passage** | the same |
 | `RM_TheChill` | **a giant can live there**; a roster row is filed | `CHILL_TITAN_POPULATE_WAX_GIANT_TOO_SMALL` |
 | `RUT_Umbra` | **a giant can live there**; a roster row is filed | `UMBRA_TITAN_POPULATE_BURNS_TO_WALK` |
 
@@ -86,7 +86,7 @@ as rain and pooling. The sheet is `old-designs:design/Jawa/worldbuilding/biomes/
   *"the nightside's chemical oasis: ammonia-based life, efficient where the Blue Desert starved."* §4 puts a big herd
   animal there, the Frostbound Behemoth, *"what the polar solvent builds when it has a medium"* (an Alpha Animals
   donor at body size 3.0, not on this roster).
-- It has a food base. Its crystal flora *"regrow overnight"* from the fuel snow (plant density 0.75), and it has the
+- It has a food base. Its crystal flora regrow from propane rain (plant density 0.75), and it has the
   densest animal roster of the four (animal density 0.5).
 - §4 says how such a body moves: *"fluid movement is impossible without burning. Always in flame when moving."* A giant
   here would be slow and burn as it goes. That fits the hard bans: it is not an icy dayside analog (ban 1), and a walking

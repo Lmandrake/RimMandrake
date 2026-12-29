@@ -7,7 +7,7 @@ possible to have it actually spill out onto the world? I know there is some kind
 add everywhere on the map intended to simulate flooding. Could we engage that? Do a deep design pass on
 this then send it to GPT for review and improvement."*
 
-Status: **owner decisions D1–D10 answered 2026-10-21/22 (§5); Stage 0 offline kernel built** (`Source/RM_SheetMath.cs`, kernel v2 carries D8 basin levelling and the D10 ice tier; `SelfTest/SheetWaterChecks.cs` 17 cases). Stage 1 engine wiring not started.
+Status: build specification; owner decisions D1–D10 stand in §5, with the amendments in §6. Existing code and the open thin-film ticket determine what remains to build.
 FOUNDRY design helper, 2026-10-21. Section 6 holds GPT's review
 and what we took from it. Every vanilla claim below was read from the 1.6 decompiled source or defs
 through RimSage, and the file and line are cited. Every FlowWorks claim was read from `src/RimMandrake/FlowWorks/`.
@@ -19,49 +19,10 @@ engine refuses every litre above the brim.
 
 ---
 
-## 1. What FlowWorks does today, and what "overfilled" means
+## 1. Current scope
 
-### 1.1 The model
-- **The depth engine** is `RM_MapComponent_Excavation` (`Source/RM_MapComponent_Excavation.cs`). Per cell it
-  holds D (`depthGrid`, 0 = surface, 1..4 notches of 0.5 m, 4 = SUPERDEEP) and F (`fillGrid`, whole
-  notches, 0 ≤ F ≤ D). It also holds `partGrid` (the decilitres below the next notch, so water is exact
-  to the dL), `fluidGrid` (the liquid's identity per cell) and `originalTerrain` (which stops the map
-  being laundered).
-- **Units** (`RM_Volume`): one notch over one square = 1,000 L = `U` = 10,000 dL. So **1 cm of water over
-  one square is 200 dL (20 L)**.
-- **Motion** is `RM_LevelSolve`, a fill-and-spill solve. Each connected body gets ONE level surface, and
-  nothing is created or lost (a solve that would not conserve is refused). It runs on the engine
-  **pulse**, every 250 ticks by default (`pulseIntervalTicks`). That is pillar 2 of the liquids
-  framework, an owner ruling (`liquids_framework_design.md` §1): *"Pulsed spread only … No per-tick fluid
-  sim, ever."*
-- **A source is terrain.** A natural body reads through as D = F = SUPERDEEP (ruling 24). Limited bodies
-  hold stock, recede and refill (`RM_LiquidStock`).
-- **The surface is capped at the brim.** `RM_LevelSolve` measures the pond surface "0 = brim, negative
-  below ground". `RM_ExcavationSanityMath` repairs any cell whose water stands above the brim: *"water
-  never stands above the brim"*.
-
-### 1.2 Where water meets a full canal today, and what happens
-
-| inflow | today, at the brim | source |
-|---|---|---|
-| pump pouring (`Building_LiquidPump`) | **refused**. The driver never writes into a brimming cell. The tank keeps its stock and the outlet is marked "backed up" (`RM_PumpMath.NoteBackedUp`) | `RM_PumpMath.cs:103-130` |
-| rain (`ApplyRain`) | **skipped**: `RoomNotches(i) <= 0`, so the cell takes nothing | `RM_MapComponent_Excavation.cs:~3013` |
-| natural source / river | **no head**. A limitless body sits at its own brim and never pushes above it | `RM_LiquidStock` |
-| fill-in displacement | **destroyed and disclosed** (`ReportOverflow`, `overflowDestroyedTotal`). This is the owner's 2026-09-16 rule: *"if it would 'overflow' it is destroyed"* | `flowworks_mod_definition.md` §5 |
-| `Flood_FlowWorks` release (hot kits, `RM_HotLiquid.Release`) | spends volume only on dug cells. **Dry ground is never a candidate** (`CanLiquidEnter` = excavated or natural liquid). Undug natural water is refused too, one gate earlier (`:295`), so the P14 "spill over open natural water" temp-terrain branch is effectively unreachable. GPT caught this and we confirmed it by reading the code; the in-file comment is wrong | `Flood_FlowWorks.cs:274-315` |
-| CrackedLands canyon flood (driver) | raises F on dug cells through `TryFloodDriverCell`. On undug ground it writes its own **permanent** `WaterMovingShallow` wall, timed by its own clock | `CrackedLands/Source/RM_MapComponent_CanyonFlood.cs` header |
-
-### 1.3 What "overfilled" means in our model
-**Overfilled = an inflow offered water at a brimming connected body and found no room.** The engine
-already knows this moment exactly: it is the refusal or skip in each row above. Since the map has no
-ground elevation (RimWorld maps are flat, and dug cells are the only relief), water *above* the brim has
-exactly one physical place to go: **out over the lip, onto the undug ground around it, as a thin sheet**.
-On flat ground that sheet spreads until it is thinner than the ground can hold, then soaks in or dries.
-
-So the feature is: **turn "refused at the brim" into "spilled over the lip"**, with exact accounting, and
-let the spill run back into any channel or pit with room.
-
----
+This is the overflow contract used by the open thin-film wetting work. Sheet water and its kernel already exist in FlowWorks. The old pre-sheet baseline is at `old-designs:design/RimMandrake/canal_overflow_flooding_2026-10-21.md`.
+No per-tick fluid simulation is introduced. Current gameplay follows the Truestore and `his_words/digging_water_and_pits.md`.
 
 ## 2. The "thin water" — what it actually is (with evidence)
 

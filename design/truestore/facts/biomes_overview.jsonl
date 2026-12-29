@@ -38,6 +38,7 @@
 {"id": "biomes_overview:biome-random-anima-tree-game-rare", "mark": "RULED", "says": "No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:85-86]", "about": ["the anima tree"], "date": "", "his": []}
 {"id": "biomes_overview:biome-ritual-technology-own-yet-those", "mark": "RULED", "says": "No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:79]", "about": [], "date": "", "his": []}
 {"id": "biomes_overview:ship-idea-way-biome-act-landed", "mark": "RULED", "says": "A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:145]", "about": [], "date": "", "his": []}
+{"id": "biomes_overview:trees-four-size-tiers-cells-small", "mark": "RULED", "says": "Trees have four size tiers in cells: Small Tree 3–5, Big Tree 5–8, Giant Tree 8–12 and Titanic Tree 12–30 or more. A titanic tree is seen as a solid trunk; the view of the canopy is seen when the player zooms out. (His ruling of 2026-10-18.) [HISWORDS:1906]", "about": [], "date": "2026-10-18", "his": ["ledger:OWNER:1792337435394066874:ownerSaid"]}
 {"line": ""}
 {"line": "## The four poisoned places, and what divides them"}
 {"line": ""}

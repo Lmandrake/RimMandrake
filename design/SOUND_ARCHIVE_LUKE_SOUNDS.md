@@ -1,6 +1,6 @@
 # The owner's sound archive, `D:\Luke\sounds` (catalogued 2026-12-17)
 
-A resource document, separate from the needs list (`design/SOUND_NEEDS_MASTER.md`). It describes what the owner's master sound-effect archive on Archmagi holds, measured from every file, and which parts could serve each family of sound the game needs. It decides nothing about what may ship.
+A resource document, beside the current sound roster (`./sound ls`, `./sound page`). It describes what the owner's master sound-effect archive on Archmagi holds, measured from every file, and which parts could serve each family of sound the game needs. It decides nothing about what may ship.
 
 ## The owner's words
 

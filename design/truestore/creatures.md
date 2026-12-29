@@ -74,7 +74,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The gizka breeds wildly everywhere in the world. One found in the ship is cute at first and then a real problem. [YWORDS:79-80] [YWORDS:88-89]
 - PROPOSED (the Conductor's order of 2026-12-23, not the user's words): the gizka have no hidden ceiling; food is their limit. [YWORDS:154]
 - Brain worms never walk a corpse. A people at war with the Jawa may bring a catapult, hurl worm eggs at the ship, and leave. [YWORDS:71-73]
-- A brain worm climbs into a living person. The host goes on with the day and works for the hive in secret: at night it carries an egg to a sleeper. It is caught by its whisper, by its refusal of a cold room, or in the act, and then it fights. (His card of 2026-12-23: "Works for the hive".) [HISWORDS:3641]
+- A brain worm climbs into a living person. The host goes on with the day and works for the hive in secret: while another person sleeps it carries an egg to that sleeper. It is caught by its whisper, by its refusal of a cold room, or in the act, and then it fights. (His card of 2026-12-23: "Works for the hive".) [HISWORDS:3641]
 - The dianoga is not farmed; it is imprisoned. [CWORDS:68]
 - The rancor, the acklay and the roggwart are fodder for the Hutt arenas. The blurrg is the moisture farmers' tame beast, the corellian hound is everyone's dog, and the behemoth is a huge pack animal of traders. [FWORDS:66-68]
 - The beasts that traders bring are Star Wars herd animals, and also beasts that fly or that bear the heat well (2026-09-10). [HISWORDS:785-786]
@@ -86,6 +86,8 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The gorrath is a big, furious herd beast. One "Attack!" sends the whole herd, and then nothing stops it: it rams through walls, and its beasts trip over each other and scatter, hurt and angry. The hollowfoot is a big worm that grumbles along through the sand and breaks walls down, but never the gravship or a metal wall. (2026-09-02) [LIVESTOCK:43-44]
 - PROPOSED (the design): four more farm animals: the ghurr, the vashik, the chiffik and the plumaq; each does the work of a machine or gives one trade good, and each has one honest cost. [LIVESTOCK:148-310]
 - The famous Star Wars beasts that have no home in the wild each get a lair, the rancor first: bones, a guardian, something worth taking. The three lairs that exist (krayt dragon, taozin, scrap-stealing birds) are made worth the walk before that. (His card of 2026-12-23: "Lairs".) [HISWORDS:3642]
+- Some agile pets can be trained to steal, as some wild animals do. The pet answers for the theft; a witness who sees its master give the order brings suspicion on the colony. (His words of 2026-09-08 and 2026-09-09.) [RIMPROPER:5-6] [RIMPROPER:139-146]
+- Brain worms die in the cold; eggs can be found in Geonosian ruins or brought aboard in salvaged cargo. (The design and his rulings of 2026-09-11.) [BRAINWORM:35-48]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
@@ -131,3 +133,5 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | LIVESTOCK | `old-designs:design/Jawa/proposals/ludicrous_livestock_deep_design.md` |
 | SARLACCHABITAT | `old-designs:design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` |
+| RIMPROPER | `old-designs:design/RIMPROPERTY_ANIMAL_THEFT_SPEC.md` |
+| BRAINWORM | `old-designs:design/RimStarWars/brain_worm_spec.md` |

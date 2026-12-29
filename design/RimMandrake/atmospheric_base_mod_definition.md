@@ -11,7 +11,7 @@ Named by the user, 2026-09-16, after the user expanded the scope from lights alo
 hooks for different background sound effects (hum, ambient noise) as part of this."* The
 working name through the design sitting was DynamicLighting.
 
-status: DRAFT — designed in one bench sitting with the user, 2026-09-16. Nothing is built.
+status: build specification for the open ATMOSPHERIC_BASE_BUILD_PROGRAM_1. Parts exist in src/RimMandrake/AtmosphericBase; this page is the intended contract, not a build-status report.
 
 ---
 
@@ -36,8 +36,8 @@ of them is a redesign rather than a tweak.
 
 ### The nature of the thing
 
-**L1 — The ship has no self.** The channels carry the *gods'* moods, never the ship's. Nine
-tenants fight over wiring; the Utinni feels nothing. *(canon.yml `narrator`, the user
+**L1 — The channels carry the gods' moods.** Nine
+tenants contend over wiring. The ship and its will follow `design/truestore/the_ship.md`; this framework makes no claim about its self or feelings. *(canon.yml `narrator`, the user
 2026-08-30: no integrating self, no ego, no self-description, no moods-of-the-ship. The
 Oracle's own register blocks already enforce the same line in text.)*
 
@@ -357,7 +357,7 @@ each landing. No persistence machinery is owed.
 
 The nine signatures, the omen looks and the Narrator's exact gesture parameters are **the user
 sitting**, not agent work. Candidate schemes to react to are drafted in
-`design/RimMandrake/atmospheric_base_scheme_catalog.md`.
+`old-designs:design/RimMandrake/atmospheric_base_scheme_catalog.md`.
 
 ---
 

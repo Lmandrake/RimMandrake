@@ -1,6 +1,6 @@
 # Universal-mechanics conversion list, per mod (2026-11-21)
 
-This file lists, per mod, the places that confine a mechanic to a biome. The rows come from two censuses: `design/specs/2026-11-21-guiding-principles/census_rulings.md` and `design/specs/2026-11-21-guiding-principles/census_code_gates.md`.
+This file lists, per mod, the places that confine a mechanic to a biome. The rows come from two censuses: `old-designs:design/specs/2026-11-21-guiding-principles/census_rulings.md` and `old-designs:design/specs/2026-11-21-guiding-principles/census_code_gates.md`.
 Rows of class WORLDGEN-SETTING come from item RIMMANDRAKE_CHECK_BIOME_RARITY_SLIDERS_AGAINST_NO_WORLDGEN_RULING, not from those censuses: each is a biome-rarity slider that the permanent no-worldgen ruling removes at the mod's next version (check: `python3 src/RimMandrake/Utils/worldgen_slider_check.py`).
 An engine mod (CreatureBehaviors, DivingInteraction, EnvironmentalHazards, ExplosiveGrowth, BiomesShell, Minerals) has no concept folder, so no Designer reads its section. Each of its rows is also a row, with the same id and paths, in the section of a biome mod whose defs carry the gated extension; the first of those readers to advance converts the engine code (check: `selftest_conversion_owed.py` `t_every_engine_row_has_a_reader`).
 A row is a pointer, not a ruling. Nothing here moves a current version's bars. The run that opens a mod's next version converts each row: a code gate becomes a physical condition, and a design or bar line is reworded as a condition.

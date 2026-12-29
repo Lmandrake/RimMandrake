@@ -1,21 +1,23 @@
 <!-- status: live — PROPOSED by an agent, 2026-08-30; built in src/RimUtinni/Rites. Item: FIRST_CONTACT_CHAINS_1 -->
 # First Contact — the nine unveilings
 
-_Rulings F4 + F15 (`salvation_engine_review.md`): all nine meters start VEILED.
+These are proposed encounter scripts. The current rules are in `design/truestore/nine_gods.md` and `the_ship.md`: no visible god meter, no ghosts, and no morning or night-time cycle. The Narrator reports these encounters; a god speaks for itself only at a highly built Shrine.
+
+_Rulings F4 + F15 (`old-designs:design/Jawa/salvation_engine_review.md`): all nine gods start unknown.
 A god unveils through an authored first-manifestation arc, manufactured from his
 real mechanics — **dramatic, not subtle** (owner's register). Five beats per god:
 **SHOCK** (the trigger + the uncanny physical response) · **CURIOSITY** (the
 Narrator's line — Into-the-Woods third person, never "you", free to reference
 unrevealed lore) · **DELIGHT** (a small unearned gift — the god introduces
 himself BEFORE he ever bills you) · **REALIZATION** (the sentence the player
-should think, verbatim) · **STRATEGY** (the play-pattern change; the meter
-unveils here)._
+should think, verbatim) · **STRATEGY** (the play-pattern change; the god
+becomes known here)._
 
 **Three laws these chains obey:**
 1. **First contact is never a curse.** Even when the trigger is an offense
    (Rekko's scrap, Sh'kaar's battles), the first offense is *written, not
    charged* — the god answers with a gesture and a gift that teaches. Billing
-   begins only after the meter is unveiled.
+   begins only after the god is known.
 2. **Each chain plants the god's F9 signature kit** — toll sound, light palette,
    letter livery — so every later act of his is attributable at a glance. The
    first contact IS the signature lesson.
@@ -26,7 +28,7 @@ unveils here)._
 **Encounter order** (a real campaign start: land, strip salvage, eat, couple,
 sit too long, break, get raided, trade, wake machines, fight, and finally dare):
 Rekko → Ta'Baa → Oomo → Ishko → Zizzik → Mob'Unloo → Ohm → Sh'kaar → Ozzik.
-Rekko fires on day-one scavenger reflex; Ta'Baa's rooted clock runs with zero
+Rekko fires on first-scavenging reflex; Ta'Baa's rooted clock runs with zero
 player action; Oomo rides the clan's prolific coupling; Ishko needs the first
 threat; Zizzik the first crack; Mob'Unloo the first caravan; Ohm the first
 rewoken machine or droid; Sh'kaar accumulates across battles; Ozzik waits for
@@ -53,8 +55,8 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   the discarded are worth. He will not show them twice for free."*
 - **REALIZATION.** *"The scrap is watching what I throw away."*
 - **STRATEGY.** The player starts checking condition before scrapping, keeps a
-  repair bench manned, mourns what truly must be melted. **Rekko's meter
-  unveils.**
+  repair bench manned, mourns what truly must be melted. **Rekko
+  becomes known.**
 - **Signature kit:** scrape-then-clang toll · rust-red warm light · letter with
   a scarred-hand icon rising from a heap, edges patched like a mended plate.
 
@@ -75,8 +77,8 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   opportunity site revealed, far but reachable. Hope, uninvited.
 - **REALIZATION.** *"This ship does not want to be a building."*
 - **STRATEGY.** The player keeps a fueled lift margin, plans caravans and
-  sorties, learns that every rooted day is quietly billed. **Ta'Baa's meter
-  unveils — already partway down.**
+  sorties, learns that every rooted day is quietly billed. **Ta'Baa
+  becomes known — already impatient.**
 - **Signature kit:** engine-cough doppler fading away · violet floor-lights
   that run toward the exits · letter with a receding dune-line icon, text
   leaning as if in motion.
@@ -98,7 +100,7 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
 - **REALIZATION.** *"The ship counts every mouth and every bed."*
 - **STRATEGY.** The player cooks real meals (paste is drought), builds proper
   bunkrooms, tends the sick promptly, starts thinking of the colony as a
-  family to be grown. **Oomo's meter unveils.**
+  family to be grown. **Oomo becomes known.**
 - **Signature kit:** a water-drop *ploink* echoing three times in a dry room ·
   cyan-teal ripple light · letter with a single trembling droplet icon, ink
   faintly blued as if damp.
@@ -120,7 +122,7 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   rolling against you. Dread and gratitude in one letter.
 - **REALIZATION.** *"The dark is on my side — someone is keeping it that way."*
 - **STRATEGY.** The player fights from cover, dims lights, buries the dead
-  within a day, stops broadcasting. **Ishko's meter unveils.**
+  within a day, stops broadcasting. **Ishko becomes known.**
 - **Signature kit:** no toll — a two-second total hush (his sound is the
   absence of sound) · dimmed amber with two orange points · matte-black letter,
   two orange eyes, text that seems half in shadow.
@@ -136,7 +138,7 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
 - **REALIZATION.** *"This religion wants my colony a little broken."*
 - **STRATEGY.** The player stops insta-suppressing mental breaks during his
   stirrings, keeps a decoy machine unrepaired, and begins planning *when* he
-  wakes rather than whether. **Zizzik's meter unveils — and reads asleep,
+  wakes rather than whether. **Zizzik becomes known — and seems asleep,
   which is somehow worse.**
 - **Signature kit:** the unlocatable triple rattle · sickly chartreuse flicker,
   never twice in the same fixture · letter slightly misprinted, jagged-spark
@@ -157,8 +159,8 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   brought it.
 - **REALIZATION.** *"Every deal I make has a third party at the table."*
 - **STRATEGY.** The player trades with every caravan, refuses gifts-for-nothing,
-  plans thefts to be *clean*, starts settling debts. **Mob'Unloo's meter
-  unveils.**
+  plans thefts to be *clean*, starts settling debts. **Mob'Unloo
+  becomes known.**
 - **Signature kit:** double click-clack tally toll · brass-gold flicker ·
   letter ruled like a ledger page, twin-eyes-over-tally icon, sums in the
   margins.
@@ -183,7 +185,7 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   more of them."*
 - **STRATEGY.** The player powers droids, repairs promptly, stops letting
   machines sit broken, and begins to feel the eggs-versus-droids chamber war
-  Oomo will make explicit. **Ohm's meter unveils.**
+  Oomo will make explicit. **Ohm becomes known.**
 - **Signature kit:** rising three-note electrical chord · steady white-blue ·
   letter bordered in circuit-trace, current-in-a-wire icon, type crisp as a
   schematic.
@@ -196,7 +198,7 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   metal expanding at noon, three slow tolls of a struck bell, and the victors'
   shadows on the sand seem faintly burned in.
 - **CURIOSITY.** *"Three times now they have made the sand drink, these fighters
-  who stand no higher than a soldier's belt. No one has told them that on this
+  who stand no higher than a soldier's belt. On this
   world the sun does not set — it WAITS — and everything that fights beneath it
   is feeding something that cannot lose, only be postponed. Sh'kaar the
   All-Searing has begun to warm to them. This is not good news."*
@@ -204,13 +206,13 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   bleeds a little, breaks and runs; the clan feels *feared*, and it feels good.
   The Narrator does not congratulate you. *(Design note: his gift is real and
   the player should enjoy it and distrust it in the same breath — that IS the
-  escalation meter's first lesson.)*
+  growing hunger's first lesson.)*
 - **REALIZATION.** *"Winning battles is feeding something that is learning
   where I live."*
 - **STRATEGY.** The player starts choosing which fights NOT to take, releases
   a prisoner into the desert, arranges deaths that aren't the clan's own, and
-  learns Ishko's stillness as the counter. **Sh'kaar's meter unveils — visibly
-  a METER, already warm, with no zero in reach.**
+  learns Ishko's stillness as the counter. **Sh'kaar becomes known — already
+  hungry, with no end to his appetite.**
 - **Signature kit:** three slow struck-bell tolls over a low solar roar ·
   bleaching white glare that washes color out · letter with heat-browned
   scorched edges, unsetting-sun icon, the paper itself seeming to have been
@@ -236,7 +238,7 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   answered."*
 - **STRATEGY.** The player learns to pace ambition, to pre-pay pride with
   stillness (the Ozzik-minus-Ishko gap), to consider the Unburdening before
-  the meter does it for them. **Ozzik's meter unveils — and the player,
+  his appetite does it for them. **Ozzik becomes known — and the player,
   watching it, finally understands what the other eight were for.**
 - **Signature kit:** one cracked bell, grand and flat · tarnished gold that
   dims rather than brightens · letter in faded gilded script under a
@@ -251,4 +253,4 @@ are near-certain acts, so no chain needs a timer fallback except Ta'Baa (his IS
 a timer) and Sh'kaar (battle counter). If two triggers fire the same day, space
 the chains a day apart — two gods never introduce themselves at once; the queue
 order above breaks ties. After all nine unveil, the veiled-discovery layer
-retires and the full pantheon UI is live._
+retires and the whole pantheon is known._

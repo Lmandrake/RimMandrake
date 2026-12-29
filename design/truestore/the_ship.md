@@ -1,6 +1,6 @@
 # The ship: The Utinni, born Kolyska
 
-What is true now, on 2026-12-27. The page was begun again after his words of 2026-12-24, 8:06 PM PST: "This is part of the false history you keep making!" The mark after a line is its source, `KEY:line`; the keys are at the end. Each RULED line on this page cites his own words. A line that starts PROPOSED holds a claim for which no words of his were found: build nothing on it. BUILT is a fact of the game as it stands, and no ruling. OPEN is his to design. Where each older claim came from is in `audit_2026-12-24_ship_history.md`; his words by topic, and the questions for him, are in `/home/mandrake/hansolo/concepts/ShipRestoration/START.md`. How the clan came to fly it away is in `the_story.md`; the gods aboard and the Narrator are in `nine_gods.md`; the Empire's search for the ship is in `the_game.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`; the keys are at the end. Each RULED line on this page cites his own words. A line that starts PROPOSED holds a claim for which no words of his were found: build nothing on it. BUILT is a fact of the game as it stands, and no ruling. OPEN is his to design. His words by topic, and the questions for him, are in `/home/mandrake/hansolo/concepts/ShipRestoration/START.md`. How the clan came to fly it away is in `the_story.md`; the gods aboard and the Narrator are in `nine_gods.md`; the Empire's search for the ship is in `the_game.md`. Other pages: `INDEX.md`.
 
 ## What the ship is
 

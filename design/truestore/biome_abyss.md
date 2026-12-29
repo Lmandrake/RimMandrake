@@ -34,6 +34,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - The mineral pools hold the veiljaw, a black ribbon with a pale hinged jaw, and the suturefin, a flat swimmer with a pale seam. Each catch also swims in the pool. [DESIGN:182-184] [DESIGN:414]
 - What gives light here is alive: the wickwood lamp tree, glowberries, glow globes and glowing grass. A lamp tree can be dug up and planted beside the ship. Etchcap, a slow black and violet fungus, grows only where the grain has eaten the rock. [DESIGN:144-145] [DESIGN:158-160] [DESIGN:181-182]
 - PROPOSED (the design): vines here turn slowly to the strongest light. [DESIGN:424]
+- A taozin grub is terracotta until it has been kept in brine for a long time, when it turns white; its brine gives both pleasure and resistance to a mental break. The adult is wild only, and guards the nest. [HISWORDS:1898] [TAOZINSPL:55-61]
 
 ## How the Dark works
 
@@ -83,3 +84,4 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | BARS | `/home/mandrake/hansolo/concepts/Abyss/BARS.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | CAST | `old-designs:design/Jawa/worldbuilding/biomes/abyss_cast_bible_2026-10-01.md` |
+| TAOZINSPL | `design/RimStarWars/taozin_split_proposal_2026-10-17.md` |

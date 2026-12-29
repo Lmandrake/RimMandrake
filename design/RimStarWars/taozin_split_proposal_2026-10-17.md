@@ -11,7 +11,7 @@ based on this input."
 **Colour ruling (canon_references/taozin/description.md `## ruling`, verbatim):** "I would suggest the grub to be terra
 cotta in coloration until it is soaked in the brine for a long period, whereupon it turns white"
 
-Today there is ONE def, `RSW_Taozin` (`src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Taozin.xml`, bodySize 6, the
+The pre-split baseline had ONE def, `RSW_Taozin` (`src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Taozin.xml`, bodySize 6, the
 grub is only its first life stage, label "taozin grub"), plus its eggs, `RSW_TaozinNodule`, `RSW_WoolTaozin` and four
 sounds. Two redraw jobs from the enact are queued against that one def's art.
 
@@ -21,8 +21,7 @@ sounds. Two redraw jobs from the enact are queued against that one def's art.
   ringed armoured body in red-brown and cream bands, many short legs and arms, a mandibled head with green eyes.
 - **Canon traits to carry:** spits silken webbing to trap prey; shell almost proof against blasters and lightsabers
   (translucent body diffuses energy); invisible in the Force.
-- **Game shape:** a major predator, wild only in the Crags (`RM_ForsakenCrags`, the name the design docs use; no
-  BiomeDef exists yet, so its roster line waits for that biome). Adult only — no grub life stage (the grub becomes
+- **Game shape:** a major predator, wild only in the Crags (`RM_Abyss`, the Abyss, confirmed by his card below; the roster uses this live biome). Adult only — no grub life stage (the grub becomes
   creature 2). Body size and draw size set to "ten times a man's height" lengthways (draw size around 10+ cells; check
   against the true-scale panel). Strong armour against Sharp and Heat; a web-spit ability that slows or roots (reuse an
   existing spit ability if one fits — search `src/` first). Butchering yields `RSW_WoolTaozin` silk and
@@ -37,8 +36,7 @@ sounds. Two redraw jobs from the enact are queued against that one def's art.
 - **Colour:** terracotta by default; a grub kept long in brine turns white (owner ruling). Two looks of one creature:
   a terracotta picture, and a white picture that only a brine-kept grub shows.
 - **Why it is sought:** kept in brine, a grub infuses the liquid with a delicacy said to strengthen the mind (canon and
-  Bloggathehutt). That brine is its link to the Cuisine mod (`src/RimStarWars/Cuisine`, which holds no taozin content
-  today).
+  Bloggathehutt). That brine is its link to the Cuisine mod (`src/RimStarWars/Cuisine`, which holds the taozin brine and its effects).
 - **Game shape:** a tiny, harmless animal (body size about 0.1), tameable, never wild on the open map. Found only in
   taozin nests in the Crags, as treasure: a nest is a lair the adult guards, holding a few grubs and silk.
 - **Brine:** a grub kept in a brine tank produces taozin brine over time (a Cuisine ingredient with a mood or
@@ -76,5 +74,5 @@ sounds. Two redraw jobs from the enact are queued against that one def's art.
   2–4 grubs + 2–3 silk stacks), wired onto `RM_Abyss.extraGenSteps` by `SWBestiary/Patches/RSW_TaozinNest_Abyss.xml`.
 - Cuisine: `RSW_TaozinBrine` with `RSW_DrankTaozinBrine` (+8 mood, 1 day) and `RSW_TaozinBrineFortitude`
   (MentalBreakThreshold −0.08, fades over ~2 days).
-- NOT built (C#): the grub-in-brine-tank production and the white long-brined look, plus the nest's Mod Settings
-  switch → filed as `TAOZIN_BRINE_TANK_BUILD_GRUB_GOES_PALE`.
+- Follow-up contract: the grub-in-brine-tank production and the white long-brined look, plus the nest's Mod Settings
+  switch → `TAOZIN_BRINE_TANK_BUILD_GRUB_GOES_PALE`.

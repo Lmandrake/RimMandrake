@@ -1,4 +1,5 @@
-<!-- status: live ; planning discussion, the user + Fable, opened 2026-09-06 -->
+<!-- status: technical research for open MACRO_GENERATOR_V0_1 and UNUSED_MUTATORS_WORLD_ASSIGNMENT_1 -->
+Current contract: each biome has its own hand-built map maker; there is no player-facing world generator and Geological Landforms is retired. The dated engine probes below are research, not current game-world facts. Current lore is `design/truestore/biomes_overview.md` and `the_world.md`.
 # Map content injection — the research path
 
 **The user's brief, 2026-09-06 (planning mode, nothing built yet).** We need to inject

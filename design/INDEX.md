@@ -6,25 +6,17 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **3058 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **3023 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
 | doc | title | status |
 |---|---|---|
-| `2026-10-25-rimflow-block-release.md` | RimFlow: typed `block --on --until` and the block frontier (RIM-1 design pass, 2026-10-25) | 📜 names a retired era |
-| `CANON_STORAGE_ARCHITECTURE_options.md` | How should we store the canon? — options, tradeoffs, and a recommendation | — |
-| `CHRONICLE_EVENT_SPINE.md` | RimChronicle event spine — one-page spec (CHRONICLE_EVENT_SPINE_1) | — |
-| `FABLE_WINDOW_PROPOSITION.md` | What to spend Fable on while we have it | ? proposition for the owner — bench, 2026-08-31, answering his high-priority ask · 📜 names a retired era |
 | `MOD_CONSOLIDATION_PLAN.md` | The big mods: which part ships where |  |
 | `MOVING_DUNES_DESIGN.md` | MOVING_DUNES_DESIGN — real aeolian transport for RimWorld maps | — |
-| `NAMING_SCHEME_PLAN.md` | The Three-Tier Naming Scheme — RimMandrake / RimStarWars / RimUtinni | ? live as the grammar |
-| `RIMPROPERTY_ANIMAL_THEFT_SPEC.md` | RimProperty animal theft — RIMPROPERTY_ANIMAL_THEFT_1 | — |
-| `RM_GRAFFITI_SCOPE_WIDENING.md` | RM Graffiti — widening the base mod: punk-urban marks and ideoligion sigils | ? ruled and built, 2026-09-24 — forks f1-f10 ruled 2026-10-09 by question card, every recommendation accepted (§7) · 📜 names a retired era |
+| `NAMING_SCHEME_PLAN.md` | The three-tier naming grammar | — |
 | `SOUND_ARCHIVE_LUKE_SOUNDS.md` | The owner's sound archive, `D:\Luke\sounds` (catalogued 2026-12-17) | — |
-| `SOUND_NEEDS_MASTER.md` | Sound needs: the master list (2026-12-17) | — |
-| `V2_DREAMS.md` | V2 — dreams and hopes | ☁ aspirational · 📜 names a retired era |
-| `mondayreviewitems.md` | mondayreviewitems — design questions waiting on the owner | — |
+| `V2_DREAMS.md` | Open wishes | ? open wishes |
 
 ### `design/Jawa/`
 
@@ -108,7 +100,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `jawa_dialogue_source_audit.md` | Jawa Dialogue and Translation Corpus — Source-Audited |  |
 | `mechanoid_biome_presence_draft.md` | Mechanoid & ancient-danger presence per biome — RULED | — |
 | `rimworld_worldmap_loadsavecreate.md` | Making ONE world, keeping it, and shipping it | — |
-| `sacred_sites_pass_1.md` | SACRED SITES — the F16 tile pass (SACRED_SITES_PASS_1) |  |
+| `sacred_sites_pass_1.md` | Sacred sites: proposed landing passages | — |
 | `sekkulaath_rising_crater_event_2026-11-01.md` | The sekkulaath rises: the crater event's Fever Wood beat | — |
 | `warlab_garrison_early_blast_2026-11-01.md` | The early lake blast: Empire heat and the Imperial garrison | — |
 | `water_taxonomy.md` | The waters of Ash'karr — taxonomy wrapper | — |
@@ -186,11 +178,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `atmospheric_base_hook_ecosystem.md` | AtmosphericBase — the hook ecosystem | — |
 | `atmospheric_base_mod_definition.md` | AtmosphericBase — mod definition | — |
 | `atmospheric_base_proof_plan_2026-10-23.md` | AtmosphericBase proof plan (2026-10-23) | — |
-| `atmospheric_base_review_package_2026-10-24.gpt_review.md` | — | — |
-| `atmospheric_base_review_package_2026-10-24.md` | AtmosphericBase: review package (2026-10-24) | — |
-| `atmospheric_base_scheme_catalog.md` | AtmosphericBase — scheme catalog, DRAFT | — |
 | `automated_art_evaluation_design_2026-10-23.md` | Automated RimWorld art evaluation — design (2026-10-23) | — |
-| `balance_paradigm.md` | balance_paradigm.md — why we would change any number in this game |  |
+| `balance_paradigm.md` | The balance decision framework |  |
 | `bare_number_checks_2026-12-10.md` | Checks that decide on one bare number: census of the advancing mods, 2026-12-10 | — |
 | `bars_pinning_tuning_numbers_census_2026-11-16.md` | Bars that pin a tuning number or an asset count — census, 2026-11-16 | — |
 | `baseline_two_seat_system_2026-10-26.md` | Baseline: the two-seat operating system, tagged 2026-10-26 | 📜 names a retired era |
@@ -248,11 +237,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `donor_art_census_2026-10-18.md` | Donor art census and donor-mod retirement, 2026-10-18 | 📜 names a retired era |
 | `donor_pack_port_plan_2026-10-14.md` | Plan: convert the Star Wars Animal Collection pack to our own defs | — |
 | `donor_pack_port_tracker.md` | Donor pack port tracker: mlie.starwarsanimalcollection (160 species) | — |
-| `donor_retirement_plan_2026-10-02.md` | Donor retirement — ordering plan (2026-10-02) | — |
 | `donor_save_residue_2026-10-19.md` | Donor retirement: save residue and morning deploy plan, 2026-10-19 | 📜 names a retired era |
 | `droid_oracle_voice_design.md` | Droid moments through the Oracle — Narrator letters, four consumers, live | ? ruled, live — droid_oracle_voice_design_1. fable pass 2026-09-08 |
 | `event_quest_wisdom.md` | Event and quest wisdom: what the crew/event mods teach before they retire | — |
-| `event_trace_props_library_design_2026-10-03.md` | Event trace props library — design (2026-10-03) | 📜 names a retired era |
 | `evidence_gate_enforce_before_deletes_2026-11-06.md` | What enforces a close once a guard dies (EVIDENCE_GATE_DESIGN_ENFORCE_BEFORE_DELETES) | 📜 names a retired era |
 | `explosion_mods_characterized_2026-11-12.md` | Explosion mods on our lists, characterized (2026-11-12) | — |
 | `explosive_knockback_design_2026-10-06.md` | Explosive Knockback — design pass (2026-10-06) | 📜 names a retired era |
@@ -317,7 +304,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `fluff_cuts_2026-10-23.md` | Fluff cuts, 2026-10-23: the veto digest | — |
 | `flyer_stable_body_study.md` | Flyer stable-body study — 2026-10-08 | — |
 | `focused_testing_plan_2026-10-25.md` | Focused testing plan — 2026-10-25 | — |
-| `fountain_sculptures_v2_2026-10-23.md` | Fountain sculptures — v2 brainstorm (2026-10-23) | — |
+| `fountain_sculptures_v2_2026-10-23.md` | Open wishes: fountain sculptures | — |
 | `game_health_metric_census_2026-11-25.md` | Game health metric census, 2026-11-25 (item HEALTH_METRICS_JUDGE_EARN_THEIR_KEEP) | — |
 | `game_health_record.md` | The game-health record: metrics beyond TPS | — |
 | `gemini_level_reading_diagnosis_2026-12-11.md` | Why the plan did not read the Gemini account level reliably (diagnosis of 2026-12-11) | — |
@@ -349,8 +336,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `glow_consumers_2026-10-20.md` | Who reads the sky glow — consequences of "Light follows the sun" (2026-10-20) | — |
 | `gpt_review_findings_2026-10-22.md` | GPT deep-review findings, 2026-10-22 (FOUNDRY helper) | 📜 names a retired era |
 | `gpt_review_plan_2026-10-22.md` | GPT deep-review round, 2026-10-22 (FOUNDRY helper) | 📜 names a retired era |
-| `graffiti_personality_pass_2026-11-07.md` | Graffiti personality pass, 2026-11-07 | 📜 names a retired era |
-| `graffiti_series_2026-11-07.md` | The Graffiti series: Graffiti, the Star Wars reskin, Sacred Graffiti | 📜 names a retired era |
 | `gss_cabling_method_review_2026-11-08.gpt.md` | GPT's answer to the GSS cabling method review, 2026-11-08 (verbatim) | 📜 names a retired era |
 | `gss_cabling_method_review_2026-11-08.md` | Gimme Some Slack cabling: how we are solving it, and why it got this far — 2026-11-08 | 📜 names a retired era |
 | `gss_flowworks_rulings_2026-10-11.md` | GimmeSomeSlack + FlowWorks — owner rulings, 2026-10-11 (by question card, BENCH) | — |
@@ -378,7 +363,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `kit_art_designs_2026-10-16.md` | Biome-sprint kit art: guessed designs, 2026-10-16 (FOUNDRY helper) | 📜 names a retired era |
 | `ladder_climbers_2026-10-23.md` | Ladder climbers — census (LADDER_PARITY_BUILD_NO_KEYS_REQUIRED, owner Q1 2026-10-23) | 📜 names a retired era |
 | `ladder_parity_2026-10-23.md` | Ladder parity — design (LADDER_PARITY_BUILD_NO_KEYS_REQUIRED) | — |
-| `large_plant_census_2026-12-25.md` | Plants drawn larger than one cell, by biome (2026-12-25) | — |
 | `lexicon_audit_2026-11-12.md` | Lexicon audit, 2026-11-12: every candidate word and what was decided | 📜 names a retired era |
 | `lightspeed_2026-11-06.md` | Lightspeed: the no-LLM test lane (design, 2026-11-06) | 📜 names a retired era |
 | `live_fixer_2026-10-28.md` | Live Fixer: one seat, one ticket, one rig, no shuttle (proposal, 2026-10-28) | 📜 names a retired era |
@@ -396,9 +380,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `machine_dig_2026-10-21.md` | Machine dig: colonists 2 m, machines deeper (2026-10-21) | — |
 | `map_authoring_decision.md` | Map authoring: RimBridge vs save-editing — the decision |  |
 | `map_awareness.md` | Map awareness: who is on this map, and what do we actually know about why | — |
-| `map_content_injection_research.md` | Map content injection — the research path |  |
+| `map_content_injection_research.md` | Map content injection — the research path | ? technical research for open macro_generator_v0_1 and unused_mutators_world_assignment_1 |
 | `map_generator_chooser_spec.md` | Map generator v0 — the CHOOSER (spec) | — |
-| `map_generator_round4_options.md` | Map generator round 4 — the chooser, as OPTIONS (Fable design pass, not ruled) | 📜 names a retired era |
 | `mattpocock_design_suggestions.md` | Matt Pocock's design skills: what they do, what to keep | 📜 names a retired era |
 | `maturation_context.md` | Maturation Pipeline context (load only when you work on the Maturation Pipeline) | — |
 | `maturation_pipeline.md` | The Maturation Pipeline, as built | — |
@@ -411,22 +394,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `mod_completion_pilot_2026-10-26.md` | Mod completion pilot -- 2026-10-26 (MOD_COMPLETION_MEASURE_HOW_DONE_IS_DONE) | — |
 | `mod_deepdive_art_rule.md` | Deep dive: how far does "no donor art kept" reach? (mod audit card C17) | — |
 | `mod_deepdive_faces.md` | Deep dive: the facial-animation mods, and what a takeover would take | — |
-| `mod_deepdive_industry.md` | Mod deep dive: industry and salvage (VFE Factory, Better Cremation, Bones) | — |
-| `mod_deepdive_offtone.md` | Off-tone mods: deep dive before the cut | — |
-| `mod_deepdive_oldwhy_removal.md` | Removal consequence analysis: the five C15 "old why" mods | — |
-| `mod_deepdive_yayo.md` | Yayo's Combat 3 — deep dive (what it gives beyond normalisation) | — |
 | `mod_deepdive_yayo_full.md` | Yayo's Combat 3 — the full engine analysis | — |
 | `mod_definition_lessons_2026-11-02.md` | What three mods taught us about defining a mod (2026-11-02) — DRAFT | — |
-| `mod_description_designs_gpt_2026-11-02.md` | Mod description designs: GPT consult with web research (2026-11-02) | 📜 names a retired era |
 | `mod_testing_lessons.md` | What we learned about testing mods in the game (2026-12-14) | — |
 | `mod_validation_runner_spec.md` | modcheck — scripted mod-functionality validation (pre-playtest) | 📜 names a retired era |
 | `monitoring_concepts_2026-10-25.md` | RimMandrake monitoring concepts (2026-10-25) | 📜 names a retired era |
-| `music_protocol.md` | music_protocol.md — adding our own music to the gravship campaign |  |
-| `natural_bodies_as_canals_design_2026-10-11.md` | Natural bodies of water as filled canals — feasibility, gotchas, conservation tests (2026-10-11) | 📜 names a retired era |
 | `natural_bodies_as_canals_gpt_review_2026-10-11.md` | — | — |
 | `next_bridge_runbook_2026-10-22.md` | Next bridge sitting: one runbook (written 2026-10-22, offline) | 📜 names a retired era |
-| `next_sprint_plan_2026-10-15.md` | Next sprint — replicate the ratchet across more biomes (BENCH, 2026-10-15) | 📜 names a retired era |
-| `next_version_design_questions_2026-12-14.md` | Next versions of three passed mods: your design questions | — |
 | `nine_voices_v1_lines.md` | The Nine Voices — v1 line corpus (BLESSED by the owner, 2026-09-11) | — |
 | `north_star_validation_spec.md` | North stars — binding a mod's intended EXPERIENCE to its validation run | — |
 | `northstar_coverage_audit_2026-10-03.md` | North-star coverage audit — 2026-10-03 (NORTHSTAR_COVERAGE_AUDIT_1) | 📜 names a retired era |
@@ -440,7 +414,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `northstar_review_2026-10-06.md` | Northstar review — 2026-10-06 (BENCH + GPT) | 📜 names a retired era |
 | `northstar_time_ledger_2026-10-01.md` | Northstar live pass 2026-10-01: time ledger | — |
 | `objstore_trial_2026-10-08.md` | Shared object store — trial with telemetry (2026-10-08) | 📜 names a retired era |
-| `old_era_ticket_sweep_2026-11-18.md` | Old-era ticket sweep, 2026-11-18 | 📜 names a retired era |
 | `ollama.md` | ollama.md — installing Ollama on Windows |  |
 | `operating_modes_2026-10-26.md` | Operating modes: how many helpers, on what, under which review gates (2026-10-26) | 📜 names a retired era |
 | `operating_requirements_2026-11-01.md` | Operating requirements (2026-11-01) | 📜 names a retired era |
@@ -450,9 +423,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `orchestration_review_2026-10-26.md` | Orchestration designs: GPT's skeptical review, checked against our numbers (2026-10-26) | 📜 names a retired era |
 | `owed_list_worked_2026-12-10.md` | The Conductor's owed list, worked line by line (2026-12-10) | — |
 | `owner_asks_audit_2026-11-04.md` | Owner-asks audit against delegation_policy.md §2 — 2026-11-04 | 📜 names a retired era |
-| `owner_cards_2026-10-27.md` | Cards for your next session (drafted 2026-10-26 for 2026-10-27) | 📜 names a retired era |
-| `owner_questions_answered_2026-11-01.md` | Your unanswered questions, answered | 📜 names a retired era |
-| `owner_walk_gss_flowworks_2026-10-11.md` | Owner walk: Gimme Some Slack + FlowWorks: scenes to stage (2026-10-11) | 📜 names a retired era |
 | `parallel_add_on_trial_design_2026-11-01.md` | Parallel add-on trial: design (TRIAL_PARALLEL_DESIGN_ADD_ON_EQUAL_ALLOWANCE) | 📜 names a retired era |
 | `perpetual_orchestrator_context_2026-10-26.md` | Perpetual orchestrator context: grow-until-compaction vs handoff-and-restart | 📜 names a retired era |
 | `phase0_p6_save_rewrite_icons_NOTE.md` | Phase 0 P6 second pass: ideo-icon refs in the donor-free save (2026-10-16) | — |
@@ -472,7 +442,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `play_testing_list.md` | Play testing: long play, for later | — |
 | `player_truth_sweep_trials_2026-11-13.md` | Player-truth sweep, second trial: wider set, and a truth baked into a fixer (2026-11-13) | — |
 | `player_truth_testing_pilot_2026-10-26.md` | Player-truth testing pilot (FlowWorks: pits, ladders, pipes, hoses, levelling) | — |
-| `pond_depth_design_2026-10-16.md` | Ponds shallow out before they turn to mud: design (2026-10-16) | — |
 | `post_event_recovery_mode_2026-11-05.md` | Post-event recovery mode: a design, replayed on 2026-11-04 (OPS_RECOVERY_DESIGN_POST_EVENT_MODE) | 📜 names a retired era |
 | `power_poles_and_flexible_pipe_assessment_2026-10-02.md` | Power Poles Extended, suspended wires and flexible piping — assessment (2026-10-02) | 📜 names a retired era |
 | `process_model_explainer_2026-10-29.md` | The process model, explained (2026-10-29) | 📜 names a retired era |
@@ -483,7 +452,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `quiet_enforcement_2026-12-14.md` | Quiet enforcement: no live test, staging or judge look runs on a map that is not quiet (2026-12-14) | — |
 | `quiet_scan_of_saved_maps_2026-12-14.md` | The quiet scan of the saved test maps (2026-12-14) | — |
 | `ratchet_workflow_and_token_burst_design_2026-10-11.md` | The ratchet workflow and the token burst to Wed 16:00 | 📜 names a retired era |
-| `reaction_mechanism_spec.md` | One reaction mechanism, four scales — spec | — |
 | `reel_fairlead_swivel_decision_2026-11-05.md` | Hose reel: payout guide (fairlead) and supply swivel — decided not needed (2026-11-05) | — |
 | `relative_depth_climb_design_2026-10-12.md` | Relative depth and climbing out — design pass (2026-10-12) | — |
 | `relative_depth_climb_gpt_review_2026-10-12.md` | GPT review — relative depth and climbing out (2026-10-12) | — |
@@ -491,16 +459,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `rescue_delivery_record_2026-11-26.md` | What went wrong after the two Fable rescues, and where it was caught (record of 2026-11-26) | — |
 | `retired_eras_index_2026-11-18.md` | Retired eras: what was removed, where it lived, what stays and why (2026-11-18) | — |
 | `retired_loops_2026-11-13.md` | Retired 2026-11-13: Relentless per-ticket work, the Artisan loops, the Whittle loops | — |
-| `retired_mutators_port_2026-10-19.md` | Retired-donor world-tile mutators and landmarks: ported to our own defs, 2026-10-19 | 📜 names a retired era |
 | `retired_v3_role_duties_2026-11-23.md` | Duties of the retired v3 roles: who does each one now (2026-11-23) | — |
-| `retirement_register_wave4_2026-10-20.md` | Retirement Wave 4 register (2026-10-20): what was cut, why, and how to bring it back | 📜 names a retired era |
 | `return_to_building_checklist_2026-11-01.md` | Before we return to normal building: workflow checklist (2026-11-01) | 📜 names a retired era |
 | `rich_screenshot_art_prereview.md` | Rich-screenshot art pre-review — the contact board (2026-10-06) | — |
 | `rimbridge.md` | rimbridge.md — living context on RimBridgeServer (live game modification) |  |
 | `rimflow_gpt_review_2026-10-07.md` | — | 📜 names a retired era |
 | `rimflow_system_and_stuck_state_2026-10-07.md` | rimflow: the work-item system, and why items get stuck (2026-10-07) | 📜 names a retired era |
 | `rimflow_validation_levels_addendum_2026-10-07.md` | Rimflow redesign — addendum: the validation levels | 📜 names a retired era |
-| `rimtalk_analysis.md` | rimtalk_analysis.md — RimTalk adoption analysis | → superseded `llm_stack_assessment.md` |
 | `rimworld_1_6_vs_1_7_source_diff_2026-12-03.md` | RimWorld 1.6 against 1.7: the game code that our mods patch, call and draw with (2026-12-03) | — |
 | `rimworld_1_7_modder_research_2026-12-03.md` | RimWorld 1.7 for modders, and RimSage on 1.7 (2026-12-03) | — |
 | `rimworld_file_lore.md` | rimworld_file_lore.md — technical manual for editing RimWorld save / scenario / def files |  |
@@ -508,10 +473,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `role_responsibilities_2026-10-26.md` | RimFlow v3 — responsibilities, metrics, and the north-star checks and balances (2026-10-26) | 📜 names a retired era |
 | `roles.history.md` | Role files: history | — |
 | `rule_enforcement_census_2026-12-14.md` | Rule enforcement census, 2026-12-14: every prose requirement against the program that enforces it | — |
-| `rulings_audit_2026-12-14.md` | Rulings audit, 2026-12-10 to 2026-12-14: what he said, what was done, what a window restart lost | — |
-| `rulings_audit_2026-12-14.tables.md` | Rulings audit 2026-12-14: every message, by day | — |
 | `salvage_lift_policy_2026-11-01.md` | What Salvage may lift: the one list | — |
-| `save_authoring_pipeline.md` | Save-Based World Authoring Pipeline — RimWorld 1.6 Jawa Gravship Campaign | ⛔ dead |
 | `scald_steam_and_hazards_spec.md` | The Scald: the rulings on its steam, its boiling water and the clothes against them | — |
 | `scene_look_judge_brief.md` | Scene look judge brief: a fresh player's eyes on a staged in-game scene | — |
 | `scene_sitting_DirectSun_2026-12-14.md` | Scene sitting: DirectSun 0.1.0's live scenes, staged for the user on 2026-12-14 | — |
@@ -537,10 +499,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `step_through_sitting_2026-12-14.md` | Sheet for tonight's step-through sitting (2026-12-14) | — |
 | `stevedesktop_bringup_plan_2026-10-24.md` | SteveDesktop: second test machine, bring-up plan (2026-10-24) | 📜 names a retired era |
 | `stevedesktop_fourth_game_2026-12-14.md` | Does SteveDesktop hold a fourth game? Readings of 2026-12-14 | — |
-| `surface_river_weirs_design_2026-10-02.md` | Surface river weirs — design (SURFACE_RIVER_WEIRS_1), 2026-10-02 | 📜 names a retired era |
 | `suspension_bridge_construction_design_2026-10-18.md` | Suspension bridge: how it is built (DESIGN, 2026-10-18) | — |
 | `tail_mods_art_retirement_2026-10-18.md` | Tail donor mods: art-bearing retirement census, 2026-10-18 | 📜 names a retired era |
-| `tentacle_twitch_design_2026-10-15.md` | Twitching tentacles: greater bulloo and zhool (2026-10-15) | — |
 | `tentative_plan_after_v2_lessons_2026-11-01.md` | Tentative plan: what to bring back from v2, and what must be new (2026-11-01) | 📜 names a retired era |
 | `test_orchestration_two_machines_2026-10-25.md` | Test orchestration on two machines: combined plan (2026-10-25) | 📜 names a retired era |
 | `test_site_saves_2026-10-15.md` | Clean saved test maps — design (TESTSITE_SAVES_BUILD_ONE_CALM_MAP, 2026-10-15) | — |
@@ -556,7 +516,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `ticket_naming_2026-10-10.md` | Ticket naming: SUBJECT_INTENT_TWIST (2026-10-10) | — |
 | `titan_passage_dark_side_calls_2026-11-05.md` | Titan passage on the dark side: can a giant live there? (calls, 2026-11-05) | — |
 | `tps_record.md` | The TPS record — TPS is measured all the time | — |
-| `tree_size_proposal_2026-10-18.md` | Tree size: how big our trees should be (2026-10-18) | — |
 | `troubleshooter_first_day_2026-12-11.md` | The Troubleshooter's first day: what worked, what was difficult, what changes | — |
 | `two_rimworld_instances_2026-11-07.md` | Two RimWorld instances on one machine (design, 2026-11-07) | 📜 names a retired era |
 | `v3_health_daily_check_2026-10-29.md` | v3 health: the daily check (spec, 2026-10-29) | 📜 names a retired era |
@@ -566,7 +525,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `vee_port_plan_2026-10-22.md` | VEE world layers: port plan (2026-10-22) | — |
 | `visit_timeline_gimmesomeslack_2026-12-14.md` | One costly Gimme Some Slack visit — agent timeline | — |
 | `walk_look_judge_repeat_2026-12-13.md` | Does the walk look's judge name the same faults twice on the same pictures? | — |
-| `warp_cloud_factory_study_2026-11-11.md` | Warp cloud factory study — 2026-11-11 | 📜 names a retired era |
 | `waste_scan_2026-12-14.md` | Waste scan of the pipeline and of live testing, 2026-12-14 | — |
 | `wastes_night_repaint_plan_2026-12-28.md` | Which biome each dark Wastes tile becomes: the night repaint plan | — |
 | `wave4_sheet_gap_2026-10-22.md` | Wave 4 vs the owner's retirement sheet: the 11-mod gap (2026-10-22) | — |
@@ -1345,17 +1303,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `aquatic_water_breathing_design.md` | Water-breathing for the aquatic xenotypes — design brief | — |
-| `brain_worm_spec.md` | Geonosian brain worms — research + def plan (design spec) | — |
+| `aquatic_water_breathing_design.md` | Water-breathing: remaining build contract | — |
 | `cold_storage_line_2026-10-26.md` | Cold storage line: our own Star Wars preservation devices (replaces RimFridge) | — |
-| `face_art_reassessment_2026-10-21.md` | Face art re-assessment — every head, aligned, tinted and dressed (2026-10-21) | — |
-| `gizka_ship_pest_draft.md` | Gizka ship-pest — design draft (parts 3–6) | — |
-| `head_envelope_2026-10-20.md` | Painted-head envelope — measurements, rules and the Tabula Rasa findings (2026-10-20) | — |
 | `head_parts_painted_vs_attached_2026-10-20.md` | Head parts: painted into the head art, or attached by gene? — design pass 2026-10-20 | — |
-| `species_signature_mechanics_spec.md` | Species signature mechanics that need C# (XENOTYPE_CANON_CORRECTION_1, Pattern 4) | — |
 | `star_wars_canon_names.md` | Star Wars canon name reference |  |
 | `taozin_split_proposal_2026-10-17.md` | Taozin split — proposal (2026-10-17; BUILT 2026-10-17, see "Built" below) | — |
-| `weak_people_art_ranked_2026-12-21.md` | Star Wars people and gear on borrowed art, ranked (2026-12-21) | — |
 
 ### `design/RimStarWars/canon_herd_lore/`
 
@@ -3098,9 +3050,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `explosive_plant_growth_roster.md` | Explosive plant growth — per-plant roster | — |
-| `fall_line_arrival_mechanism_spec.md` | Fall Line arrival mechanism — design spec | — |
-| `vanilla_beast_excision_census.md` | Vanilla beast excision — census (VANILLA_BEAST_EXCISION_1, wave 1) | — |
+| `fall_line_arrival_mechanism_spec.md` | Fall Line arrivals: remaining delivery contract | — |
 
 ### `design/RimUtinni/world_icon_flight_judge/`
 
@@ -5322,12 +5272,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `census_code_gates.md` | Census of shipped mod code that gates a mechanic by biome (read-only helper, 2026-11-21) | — |
-| `census_rulings.md` | Census of written rulings that conflict with the universal-mechanics ruling (read-only helper, 2026-11-21) | — |
-| `concept_draft.md` | Guiding principles: concept draft (not a ruling yet) | — |
 | `conversion_list.md` | Universal-mechanics conversion list, per mod (2026-11-21) | — |
-| `gpt_review.md` | — | — |
-| `results.md` | Results: the universal-mechanics ruling written into the rule texts (2026-11-21) | — |
 
 ### `design/specs/2026-11-21-launch-returns-a-kept-clone/`
 
@@ -7111,14 +7056,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `one_page.md` | How broad are the in-game reruns? | — |
 | `polish.md` | — | — |
 
-### `design/specs/2026-12-01-old-rulings-contradictions/`
-
-| doc | title | status |
-|---|---|---|
-| `brief.md` | Hunt for lore contradictions among the owner's older rulings | — |
-| `one_page.md` | Questions on older owner rulings | — |
-| `resolved.md` | Older owner rulings resolved on 2026-12-01 | — |
-
 ### `design/specs/2026-12-01-open-ticket-sort/`
 
 | doc | title | status |
@@ -8810,12 +8747,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: the Claude account is chosen per process, not per machine, Design Version 0.1.0 | — |
 
-### `design/specs/2026-12-20-pipeline-vs-solo-vs-wholegame/`
-
-| doc | title | status |
-|---|---|---|
-| `report.md` | The Pipeline, the Solo runs and WholeGame: what each spends and what each achieves | — |
-
 ### `design/specs/2026-12-20-provisioned-by-default/`
 
 | doc | title | status |
@@ -9072,11 +9003,25 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: the facts of the Truestore are records, and its pages are printed from them, Design Version 0.1.0 | — |
 
+### `design/specs/2026-12-28-map-table/`
+
+| doc | title | status |
+|---|---|---|
+| `HOW_TO_RUN_A_SITTING.md` | How to run a sitting at the Map Table | — |
+| `TOUR.md` | The tour of the planet: 23 stops, worst first | — |
+| `boundary.md` | BOUNDARY: the Map Table, live edits of the planet with the user looking, Design Version 0.1.0 | — |
+
 ### `design/specs/2026-12-28-one-home-for-a-biome/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a biome's truth has one home, and no place takes another place's mark (one_home.py), Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-28-world-tile-state/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: one planet tile as one line, read and written whole through the bridge, Design Version 0.1.0 | — |
 
 ### `design/specs/annotated-facing-elevation/`
 
@@ -9125,11 +9070,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `COMBED.md` | What the comb of 2026-12-24 read | — |
+| `OPEN_BUT_ANSWERED.md` | OPEN lines of the Truestore: which had he answered already? | — |
 | `OPEN_CONFLICTS.md` | Open conflicts: where two sources disagree and no ruling of the user settles it | — |
-| `TRIAL_2026-12-23.md` | The canon page trial, 2026-12-23: the page did not win | — |
-| `TRUESTORE_CARDS.md` | Truestore: five questions for the user (the comb of 2026-12-24) | — |
-| `audit_2026-12-24_ship_history.md` | Audit: which claims about the ship are his words, and which are not | — |
 | `biome_abyss.md` | The Abyss | — |
 | `biome_auroral_umbra.md` | The Auroral Umbra | — |
 | `biome_blue_desert.md` | The Blue Desert | — |

@@ -38,6 +38,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:85-86]
 - No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:79]
 - A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:145]
+- Trees have four size tiers in cells: Small Tree 3–5, Big Tree 5–8, Giant Tree 8–12 and Titanic Tree 12–30 or more. A titanic tree is seen as a solid trunk; the view of the canopy is seen when the player zooms out. (His ruling of 2026-10-18.) [HISWORDS:1906]
 
 ## The four poisoned places, and what divides them
 

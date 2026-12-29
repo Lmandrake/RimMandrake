@@ -27,16 +27,15 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## Size and harm (asked for by the design runs of 2026-12-24)
 
-- Bites, scratches and stomps grow with the size of the body; an acid attack may not, though the area that it covers might. "A whale sincerely never notices a human with a dagger. Never." (His ruling of 2026-09-05. It also had health follow mass; his answer of 2026-12-27 set that aside, next line.) [MASS:20-24]
+- Bites, scratches and stomps grow with the size of the body; an acid attack may not, though the area that it covers might. "A whale sincerely never notices a human with a dagger. Never." (His ruling of 2026-09-05.) [MASS:20-24]
 - What decides a fight with a great beast: he typed "1+3" and joined two options. "The hide decides": "with the wrong weapon you shoot almost for ever; with the right one the fight is short. A crew brings slug guns, mines or the ship's gun, or it runs." And "Bigger means far tougher": "Twice the size is about three times the fight, with any weapon." He passed over "Only its health counts" and "Soft spots decide". (Card of 2026-12-27; the words are the card's.) [HISWORDS:4057]
-- He corrected the part about armour the same day: how well a hide protects is a property of what the hide is made of, and differs from beast to beast; size only adds to it. "Whale skin is way thicker with blubber than a cow but it's not that much thicker". A rhino as large as a whale would be impervious. [MASS:58-63]
+- How well a hide protects is a property of what the hide is made of, and differs from beast to beast; size only adds to it. "Whale skin is way thicker with blubber than a cow but it's not that much thicker". A rhino as large as a whale would be impervious. [MASS:58-63]
 - The best single blow of a beast does about 12 to 15 times its body size in damage, for every beast of body size 1 and up: one hit of a bull downs a person with no armour. Beasts are no more eager to attack for it. (His cards of 2026-08-31 and 2026-09-11.) [BEASTS:52-60] [BEASTS:128-134]
 - Twenty-eight beasts leave that band on purpose, as his later pass on lore decided. [BEASTS:134-137]
 - "advanced materials and armors should take around five shots to kill someone", and leather is "mostly for melee effectiveness but not blasters". (His words of 2026-08-11.) [HISWORDS:242]
 - PROPOSED (an agent's reading of 2026-12-27, a guess): since each gun keeps its own strength, "one or two shots" and "five shots" speak of a typical blaster and not of every gun. The card said that the law is then "often false". [HISWORDS:4053]
-- PROPOSED (the balance paradigm of 2026-08-10): a heavy weapon breaks the rule of five shots on purpose. [PARADIGM:517-521]
+- PROPOSED (the balance paradigm of 2026-08-10): a heavy weapon breaks the rule of five shots on purpose. [PARADIGM:18]
 - Peoples differ in true size, and size sets their health, their blows in melee, what they carry and what they eat: "Big aliens should feel big, small ones small." A human is 1.0. Wookiee, Herglic, Feeorin, Lasat, Massassi, Kaminoan and Hutt are 1.75. Rakata, Gamorrean, Trandoshan, Ithorian, Gungan, Kel Dor, Muun and others are 1.40. Jawa, Ewok, Chadra-Fan and Ugnaught are 0.65. Yoda's people are 0.40. [SIZES:7-12] [SIZES:52-61]
-- In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. [BALANCE:36] [YAYO:122-139]
 - Yayo's Combat leaves the game: "It goes, we rebuild its animations", because then "hides and troopers then work as you ruled, and the fights still look good". (His card of 2026-12-27; the words are the card's.) It is off every mod list since 2026-12-27, and each game launch takes it out of an older list. [HISWORDS:4058] [RETIRED:227]
 - OPEN: which animations. The card said that the mod "adds nice shooting animations", but its versions for game 1.6 and 1.7 have none: they were taken out for game 1.5 and live in another mod, Yayo's Animation, which is not on our list. Ours even removes the kick of a gun, so that comes back on the day it goes. [YAYOFULL:391-399]
 
@@ -51,7 +50,6 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## Weapons
 
-- Personal weapons are meant to kill an unarmoured person in one or two shots. In the running game of 2026-12-20 a blaster bolt did 8 to 58 damage (the middle one 33), a lightsaber cut 24 to 35, a vibro weapon 22 to 52. [ARMS:50-51] [ARMS:53-54]
 - Against a warcasket and other thick mass, the answer is a vibro weapon, or "sheer massive damage from enormous creatures". Slugthrowers are for shields and plasma, not for thick mass (2026-08-12). [HISWORDS:304]
 - "Each gun keeps its own strength": "there is always a better gun to find". The blasters are not made equal, and not sorted into three classes. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4053]
 - Famous named guns, such as the rifle of the droid HK-47, are "Trophies, not weapons": "collectors will pay, and some people want them back. They hang on a wall, please the crew, and draw their old owners." Nobody fires them. (His card of 2026-12-27; the words are the card's.) [HISWORDS:4054]
@@ -67,6 +65,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A shield belt takes up the throw of a kinetic weapon and loses charge for it; a strong throw empties it. A pulse cannon shoots from a stored charge that power fills again. (His cards of 2026-10-06.) [KINETIC:393] [KINETIC:402]
 - All weapons, armour, beasts, people, droids, mechanoids and vehicles are to be set against each other in one pass: damage against size against health against armour, with the count of standard shots to kill each animal, and the rules for thick armour. The numbers of today are a draft until that pass. [BWORDS:3] [BWORDS:6]
 - A passing bar for a mod is an experience, never a tuning number. [AWORDS:13-14]
+- Personal weapons are meant to kill an unarmoured person in one or two shots. [ARMS:50-51]
 
 ## Explosions
 
@@ -92,6 +91,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - A wreck, a kludged machine and a refurbished machine add nothing to the wealth that sizes raids, and they still sell for their value; a machine restored to its original still counts. (His card of 2026-12-14.) [WVISION:34] [HISWORDS:3239]
 - Refurbishing needs Ancient Components, "a truly scarce and valuable resource", and the technology for it, which comes from the ship. Ancient Components are "Only found in ruins or via plot". At first only refurbishing by hand is possible; later, when emitters have been found, studied and reclaimed, the ship's own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38] [SHIPANSWERS:17]
 - PROPOSED (the Sacred Repair design of 2026-12-15, after his word that the Utinni "would bring in the holy aspects of repairing"): aboard the Utinni, waking a wrecked machine and restoring it are sacraments that please Rekko and Ohm. [SACRED:27-28] [SACRED:113-120]
+- Damage leaves scars after a wall or machine is repaired; deconstructing and rebuilding the host removes those scars. (Ruled 2026-10-03.) [EVENTTRAC:262-265]
 
 ## Research and what a tribe may build
 
@@ -197,3 +197,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CANONMAT | `old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md` |
 | TREES | `src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml` |
 | KINETIC | `old-designs:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md` |
+| EVENTTRAC | `old-designs:design/RimMandrake/event_trace_props_library_design_2026-10-03.md` |

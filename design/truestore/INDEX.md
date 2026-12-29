@@ -101,7 +101,4 @@ One page for each of the 27 biomes of the painted world, and one for the Lantern
 | file | what it is |
 |---|---|
 | `OPEN_CONFLICTS.md` | Each case where two sources disagree and no ruling settles it: both sides, and the pick the pages use until he rules |
-| `TRIAL_2026-12-23.md` | The trial of the first page against search over the files |
-| `COMBED.md` | What the comb of 2026-12-24 read: one line for each lore document, with its verdict and how it was read |
 | `one_home.json` | Which place owns which mark (radiation, heavy metals, war pollution, nanotech, the boiling pot, steam), and each design file of a biome that stays outside the Truestore, with the reason. `src/RimMandrake/Utils/one_home.py check` reads it at every landing |
-| `TRUESTORE_CARDS.md` | The questions that the comb put to the user, each with its options and a pick |
