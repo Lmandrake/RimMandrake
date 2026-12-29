@@ -410,3 +410,13 @@ HanSolo `concepts/WholeGame/normalization_2026-12/ECONOMY/` on main (1d063e8a0, 
 - **The patches**: 61 files, 1,088 operations in 33 mods, PASS on all 7 offline checks. 127 of the 265 unpriced beasts (the cow, the chicken, the thrumbo) are cut by Cherry Picker and are not patched.
 
 The attack by a fresh Opus is running.
+
+## FACTION_KITS: done, 2026-12-29 3:58 AM PST
+
+HanSolo main adddfc2ae, `concepts/WholeGame/normalization_2026-12/FACTION_KITS/`, holds every part of the hand-over: `THE_LAW.md`, `look.html`, `QUESTIONS.md` (6 picks), `ATTACK.md`, `SEAMS.md`, `tables/` and `tools/`. The patches are on branch `normalization-faction-kits` (99c6567ba). Every number is [simulated], n=200, at the balance job's prices. No game ran.
+- **Two attacks, both answered.** The first, on the law, filed 14 findings. The second, on the repairs, filed 9. The check now faults 8 of 65 kinds, from 45 today.
+- **What attack 3 changed:**
+  - Implants follow the 1.7 generator's own rule, simulated, and come from Outer Rim Star Wars parts only. Before, every Hutt implant was a tongue, and the Helix drew Intimacy and Vanilla Genetics parts.
+  - No kind is armed only with EMP, which harms no flesh. The Deepwater carry vibro-blades and wear the dry-hood in the sun.
+  - Every kind's patch is guarded by the balance job's price mod, "Arms", so no kind can walk in bare-handed.
+- **One ruling is wanted** (QUESTIONS 1). `canStrip` keeps beskar on the dead, but a captured Mandalorian who is recruited can be undressed. My pick: let capture-and-recruit be the quest.
