@@ -1,6 +1,6 @@
 {
  "all_switches": [],
- "last_act_at": 1798494741.2959716,
+ "last_act_at": 1798587210.3052309,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -28,10 +28,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1419,
+ "rev": 1420,
  "schema": 1,
- "sent_at": 1798495537.4434752,
- "sent_at_utc": "2026-12-28T22:05:37Z",
+ "sent_at": 1798587366.8178134,
+ "sent_at_utc": "2026-12-29T23:36:06Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -137,9 +137,16 @@
     "now": true,
     "to": "system",
     "why": "no reason given"
+   },
+   {
+    "at": "2026-12-29T15:33:30-08:00",
+    "ends": "2026-12-29T16:33:30-08:00",
+    "now": true,
+    "to": "steven",
+    "why": "You're using too much Lukas account from here, I see a dense stream heading to Lands - Light on the Ops interface. Only 3% left. Those builders should move to Steven account and use Codex/Gemini as much as possible as an orchestration agent."
    }
   ],
-  "account_plan.rev": 86,
+  "account_plan.rev": 87,
   "account_plan.steps": [
    {
     "ends": "2026-11-27T16:00:00-08:00",
