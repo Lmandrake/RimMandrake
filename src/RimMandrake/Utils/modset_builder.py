@@ -861,6 +861,22 @@ TIERS["flowworks_list"] = {
     "dlc": True,
 }
 
+# THE MAP TABLE (design/specs/2026-12-28-map-table/): the small list that loads the world save with every biome, river, road,
+# mutator, landmark and region that it holds. Pawns, ideologies and most factions' gear are NOT whole on it, so the product of a
+# sitting is its list of edits (world/map_table/*.jsonl), never a save made here.
+TIERS["worldmap"] = {
+    "why": "RIMMANDRAKE_FINALIZE_THE_ASH_KARR_WORLDMAP_WITH_HIM_MAP_TABLE: the mods that own the world's defs (Baroque Biomes, "
+           "Utinni patches, SWBestiary, Vanilla Landmarks Expanded's mutators and landmarks, still 14,413 entries), the mods that draw or "
+           "light the globe (the fixed sun, the landmark icons, the river colours, the planet type) and the ports that take over the donor's mutators.",
+    "want": [BRIDGE, CHARACTER_EDITOR, "mandrake.rm.gimmesomeslack", "mandrake.rm.flowworks", "mandrake.rm.patches", "mandrake.rm.biomes",
+             "mandrake.rsw.swbestiary", "mandrake.rut.patches", "mandrake.rut.ashkarrlandmarkart", "mandrake.rm.solarmirrors",
+             "mandrake.rm.deepdrill", "vanillaexpanded.vexploratione", "7f.alienworlds", "7f.alienworlds.tidallylocked",
+             "mandrake.rm.planetpresetprime", "mandrake.rm.weathersuite", "mandrake.rut.weathersuite"],
+    "forbid": ["mandrake.rm.pits", "sarg.alphabiomes"],
+    "forbid_substr": ["manywaters"],
+    "dlc": True,
+}
+
 TIERS["utilitycreatures_list"] = {
     "why": "UtilityCreatures' small list (0.1.0): mandrake.rm.utilitycreatures with its hard dependency mandrake.rm.flowworks "
            "(FlowWorks pit steps, depth math, and spoil), Harmony, all five DLCs, Cherry Picker, Character Editor, and Simple Camera Setting.",

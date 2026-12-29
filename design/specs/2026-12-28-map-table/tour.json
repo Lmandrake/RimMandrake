@@ -1,0 +1,566 @@
+{
+ "stops": [
+  {
+   "id": "creek-through-the-scald",
+   "title": "A creek runs into the Scald and out again",
+   "tile": 11943,
+   "wrong": "A creek of five tiles comes down from the west, enters the water of the Scald on this tile and leaves it again; you ruled that water only flows OUT of the Scald.",
+   "pick": "Take the creek away. Cut in two it would leave two stubs of two tiles, and the seven real streams that leave the Scald stay.",
+   "do": [
+    [
+     "river",
+     "remove-all",
+     "11943"
+    ]
+   ]
+  },
+  {
+   "id": "night-repaint",
+   "title": "The dark Wastes become colder, icier land",
+   "tile": 10583,
+   "wrong": "1,265 tiles of Wastes lie in the dark, where nothing dries out; you ruled that colder and icier land stands there.",
+   "pick": "Paint the whole plan: 931 tiles become the Abyss, 160 the Rot, 159 Sleeping Ice, and 15 take the biome round them. One word paints it and one word takes it back.",
+   "do": [
+    [
+     "paint",
+     "design/RimMandrake/wastes_night_repaint_2026-12-28/tiles.csv"
+    ]
+   ],
+   "altitude": 600,
+   "places": [
+    [
+     19919,
+     "a small patch of Sleeping Ice with crags all round it, two steps from any older ice"
+    ],
+    [
+     13562,
+     "the Rot in Sunreach, on the shore of the Grey Sea: its nearest older fungus land is small"
+    ],
+    [
+     12939,
+     "seven tiles of the Rot in The Verge, alone among crags"
+    ],
+    [
+     5742,
+     "the long tongue of Sleeping Ice in the Ashen Wastes: its inner border with the Abyss may look too smooth"
+    ],
+    [
+     5224,
+     "the Rot in the Knuckles and Glass Reach: a narrow straight strip along the edge of night, its border may look too smooth"
+    ]
+   ]
+  },
+  {
+   "id": "straight-edge-of-the-night",
+   "title": "The border of the new ground runs like a ruler",
+   "tile": 0,
+   "wrong": "After the repaint the border of the day-side Wastes follows the edge of night in straight lines, 35 tiles of it.",
+   "pick": "Paint 16 more tiles that lie just on the day side, so the line breaks.",
+   "do": [
+    [
+     "biome",
+     "0,2247,5746,7294,7576,8730,10606,10609,12158,12163,13845,15392,15394,15411",
+     "RM_Abyss"
+    ],
+    [
+     "biome",
+     "2442,7302",
+     "RM_TheRot"
+    ]
+   ],
+   "altitude": 350
+  },
+  {
+   "id": "lone-shade-tiles",
+   "title": "Nine single tiles of the Long Shade are left in the cold",
+   "tile": 1417,
+   "wrong": "Nine lone tiles of desert shade lie past the edge of night, and the repaint closes round each one.",
+   "pick": "Paint them like the ground round them. Keep one only where you want an oasis of sand.",
+   "do": [
+    [
+     "biome",
+     "1417,2126,5538,5763",
+     "RM_Abyss"
+    ],
+    [
+     "biome",
+     "510,1752,8972,12241,15464",
+     "RM_TheRot"
+    ]
+   ],
+   "places": [
+    [
+     510,
+     "Sunreach, becomes TheRot"
+    ],
+    [
+     1417,
+     "Sinkground, becomes Abyss"
+    ],
+    [
+     1752,
+     "Knuckles, becomes TheRot"
+    ],
+    [
+     2126,
+     "Sinkground, becomes Abyss"
+    ],
+    [
+     5538,
+     "Sinkground, becomes Abyss"
+    ],
+    [
+     5763,
+     "Sinkground, becomes Abyss"
+    ],
+    [
+     8972,
+     "Sinkground, becomes TheRot"
+    ],
+    [
+     12241,
+     "Sinkground, becomes TheRot"
+    ],
+    [
+     15464,
+     "Glass Reach, becomes TheRot"
+    ]
+   ]
+  },
+  {
+   "id": "sunny-marks-in-the-dark",
+   "title": "Marks of sun, salt and dust on cold dark ground",
+   "tile": 8973,
+   "wrong": "90 tiles that the repaint turns cold still promise salt plains, dust bowls, dust storms or quicksand on their maps, and 31 tiles in the dark have the mark for more sun.",
+   "pick": "Take those marks off. Dry lakes, dry rivers and one toxic lake stay as old wounds in the Abyss.",
+   "do": [
+    [
+     "mutator",
+     "remove",
+     "arc>90",
+     "SunnyMutator"
+    ],
+    [
+     "mutator",
+     "remove",
+     "451,456,996,1344,1345,1856,1857,2224,2578,2961,2964,2965,3476,4558,4565,4567,4922,5156,5157,5158,5159,5160,5161,5162,6843,7244,7437,7821,7825,9427,9804,10016,10017,10018,10019,10020,10021,13016,13021,13256,13257,13258,13259,13260,13562,13564,15344,15345,15346,15348,15349,15350,15351,15352,15353,18416,18417,18421,18422,18423,18424,18425,18426,18427,18468,18469,18473,18474,20625,20627,20765",
+     "VEE_SaltPlains"
+    ],
+    [
+     "mutator",
+     "remove",
+     "105,519,4825,5614,7897,8973,10468,12936,15770,19934",
+     "VEE_DustBowl"
+    ],
+    [
+     "mutator",
+     "remove",
+     "105,519,4825,5614,7897,8973,10468,12936,15770,19934",
+     "VEE_DustStorms"
+    ],
+    [
+     "mutator",
+     "remove",
+     "221",
+     "VEE_Sandstorms"
+    ],
+    [
+     "mutator",
+     "remove",
+     "221,282,520,1412,1430,1435",
+     "VEE_QuicksandPits"
+    ],
+    [
+     "mutator",
+     "remove",
+     "1415",
+     "RM_QuicksandPits"
+    ],
+    [
+     "mutator",
+     "remove",
+     "48,220",
+     "VEE_DeadlifeVents"
+    ]
+   ],
+   "altitude": 350
+  },
+  {
+   "id": "dry-names-on-cold-ground",
+   "title": "Five places with a dry or hot name on cold ground",
+   "tile": 12936,
+   "wrong": "Icyechidna Scorched Dustplain, Falconleg Dust Bowl, Penguin Fang Dust Bowl, Guagalgalcroi Salt Flat and Roxigotolgo Toxic Lake lie in the dark, and the marks behind most of them go.",
+   "pick": "Take the four landmarks off and keep the toxic lake under a name of ours: The Black Tarn.",
+   "do": [
+    [
+     "landmark",
+     "remove",
+     "1415,8973,10468,12936"
+    ],
+    [
+     "landmark",
+     "name",
+     "20018",
+     "The",
+     "Black",
+     "Tarn"
+    ]
+   ],
+   "places": [
+    [
+     1415,
+     "Guagalgalcroi Salt Flat"
+    ],
+    [
+     8973,
+     "Falconleg Dust Bowl"
+    ],
+    [
+     10468,
+     "Penguin Fang Dust Bowl"
+    ],
+    [
+     12936,
+     "Icyechidna Scorched Dustplain"
+    ],
+    [
+     20018,
+     "Roxigotolgo Toxic Lake"
+    ]
+   ]
+  },
+  {
+   "id": "ashen-wastes-name",
+   "title": "The region Ashen Wastes will hold no Wastes",
+   "tile": 10583,
+   "wrong": "Every Wastes tile of this region becomes ice or crags, so its name is wrong after the repaint.",
+   "pick": "Call it Ashen Rime. A better name is yours to say.",
+   "do": [
+    [
+     "region",
+     "name",
+     "10583",
+     "Ashen",
+     "Rime"
+    ]
+   ],
+   "altitude": 500
+  },
+  {
+   "id": "brinefield",
+   "title": "Brinefield loses its brine",
+   "tile": 815,
+   "wrong": "This farm settlement is named for a brine pan and lies 1.9 degrees into the dark, so the repaint puts it on crags. (Longfurrow, tile 19212, also changes ground, and its vapor farmers fit there.)",
+   "pick": "Call it Rimefield and leave it where it is.",
+   "do": [
+    [
+     "place",
+     "name",
+     "815",
+     "Rimefield"
+    ]
+   ],
+   "places": [
+    [
+     19212,
+     "Longfurrow: vapor farmers, no change needed"
+    ]
+   ]
+  },
+  {
+   "id": "radiation-on-the-wrong-ground",
+   "title": "The radiation lies on the Rust Cathedral",
+   "tile": 69,
+   "wrong": "All 104 tiles with the mark of radiation are Rust Cathedral, and none is Wastes; you ruled that radiation belongs to the Wastes.",
+   "pick": "Move the mark to the 104 lowest tiles of the day-side Wastes, the pans where the water ends and dries.",
+   "do": [
+    [
+     "mutator",
+     "remove",
+     "mutator:RM_AmbientRadiation",
+     "RM_AmbientRadiation"
+    ],
+    [
+     "mutator",
+     "add",
+     "biome:RM_Wastes&arc<90&elev<3",
+     "RM_AmbientRadiation"
+    ]
+   ],
+   "altitude": 400,
+   "places": [
+    [
+     555,
+     "the low pans of the Blight, where the mark goes"
+    ]
+   ]
+  },
+  {
+   "id": "rivers-missing-from-the-maps",
+   "title": "107 tiles where the globe and the ground disagree about a river",
+   "tile": 891,
+   "wrong": "78 river tiles have a river on the globe and none on the ground, because they lost the mark that draws it. 29 others have the mark and show no river: a click on one gives an empty panel, and a map made there fails.",
+   "pick": "Mend them all: each river tile gets its mark, and the 29 stray marks go.",
+   "do": [
+    [
+     "river",
+     "mend",
+     "all"
+    ]
+   ],
+   "altitude": 300,
+   "places": [
+    [
+     675,
+     "the Warscar: a huge river on the globe, a dry map"
+    ],
+    [
+     1677,
+     "the Greentide: a delta marked, and no river"
+    ],
+    [
+     11965,
+     "the Forge: a creek begins in a biome that hides rivers, so the panel is empty"
+    ]
+   ]
+  },
+  {
+   "id": "river-tied-in-a-star",
+   "title": "A river of the Greentide is tied in a star",
+   "tile": 14323,
+   "wrong": "Two short loops cross each other here and draw a star on the globe, and three tiles in a row hold the same distance to the sea, so the water has no direction there.",
+   "pick": "Take out the two tiles that close the loops, and number the river again from its mouth, tile 3154.",
+   "do": [
+    [
+     "river",
+     "remove",
+     "14319"
+    ],
+    [
+     "river",
+     "remove",
+     "7653"
+    ],
+    [
+     "river",
+     "turn",
+     "14323",
+     "3154"
+    ]
+   ]
+  },
+  {
+   "id": "creeks-like-a-comb",
+   "title": "The creeks of the Greentide run side by side like a comb",
+   "tile": 11095,
+   "wrong": "More than ten creeks come down from the crater wall in straight parallel lines, a few tiles apart.",
+   "pick": "Take away every second one. Click the ones that go: maptable river remove <its tiles>.",
+   "altitude": 300
+  },
+  {
+   "id": "pollution-everywhere",
+   "title": "Pollution lies on 1,199 tiles of every land and sea",
+   "tile": 1638,
+   "wrong": "The planet maker sprinkled pollution over every biome, seas included; you gave the pollution of the old war to the Warscar, and only 13 of its 90 tiles have any.",
+   "pick": "Clean every other tile, and give each tile of the Warscar a half share of pollution.",
+   "do": [
+    [
+     "pollution",
+     "pollution>0&!biome:RM_Warscar",
+     "0"
+    ],
+    [
+     "pollution",
+     "biome:RM_Warscar",
+     "0.5"
+    ]
+   ],
+   "altitude": 250,
+   "places": [
+    [
+     675,
+     "the Warscar, where the pollution belongs"
+    ]
+   ]
+  },
+  {
+   "id": "rain-without-an-excuse",
+   "title": "Rain falls on 1,237 tiles that have no excuse for it",
+   "tile": 84,
+   "wrong": "460 tiles in the dark and 777 tiles of low ground by day carry rain; you ruled that it only rains where there is an excuse: great mountains, the jungles over rivers, the Pyrelands.",
+   "pick": "Set the rain to nothing there. Mountains by day, the jungles and the Pyrelands keep theirs.",
+   "do": [
+    [
+     "rain",
+     "arc>90&rain>0",
+     "0"
+    ],
+    [
+     "rain",
+     "rain>0&hills<4&!biome:RM_Greentide&!biome:RM_Webwork&!biome:RM_Contagion&!biome:RM_FeverWood&!biome:RM_Miasma&!biome:RM_Pyrelands",
+     "0"
+    ]
+   ],
+   "altitude": 500
+  },
+  {
+   "id": "start-name-lost",
+   "title": "The start is called Colony again",
+   "tile": 17011,
+   "wrong": "You named the start Zeddo's Salvage Yard, and the move to this tile lost the name.",
+   "pick": "Put the name back.",
+   "do": [
+    [
+     "place",
+     "name",
+     "17011",
+     "Zeddo's",
+     "Salvage",
+     "Yard"
+    ]
+   ]
+  },
+  {
+   "id": "straight-seam-of-the-cauldron",
+   "title": "The Cauldron ends in a straight line near the south pole",
+   "tile": 20043,
+   "wrong": "The border of the Cauldron runs dead straight for eight tiles beside the 180 degree line; it is an old seam of the map.",
+   "pick": "Break it: let the Abyss bite three tiles into the Cauldron and let the Cauldron keep the rest.",
+   "do": [
+    [
+     "biome",
+     "12924,20047,3748",
+     "RM_Abyss"
+    ]
+   ],
+   "altitude": 300
+  },
+  {
+   "id": "rivers-that-begin-in-the-water",
+   "title": "Seven streams of the Scald begin one tile out in the water",
+   "tile": 1310,
+   "wrong": "The rule says that a river of the Scald begins on the first land tile, and seven streams begin in the water tile beside it. Four of them join into one river to the Twilight Sea and three run into the Miasma. The globe looks right.",
+   "pick": "Leave all seven: the water visibly leaves the Scald. Say so, and the checker will stop naming them.",
+   "places": [
+    [
+     1310,
+     "a stream begins here"
+    ],
+    [
+     2931,
+     "a stream begins here"
+    ],
+    [
+     8493,
+     "a stream begins here"
+    ],
+    [
+     15175,
+     "a stream begins here"
+    ],
+    [
+     17342,
+     "a stream begins here"
+    ],
+    [
+     19361,
+     "a stream begins here"
+    ],
+    [
+     19369,
+     "a stream begins here"
+    ]
+   ]
+  },
+  {
+   "id": "donor-marks",
+   "title": "14,636 marks and landmarks still belong to a mod that goes away",
+   "tile": 12936,
+   "wrong": "Half of the marks on the planet carry the names of Vanilla Landmarks Expanded; you ruled to port all of them to our own mod. One kind on 1,533 tiles prints nonsense, such as \"devoid of middenshell carcass\".",
+   "pick": "Nothing to look at. The port renames them in one stamp after this sitting (ticket VEE_WORLD_RENAME_ONE_STAMP_AT_END)."
+  },
+  {
+   "id": "settlements-count",
+   "title": "96 settlements stand, and none was lost",
+   "tile": 17011,
+   "wrong": "The count of 121 comes from a table of August; the planet of September 9 had 96, the start included, and today it has the same 96 with the same number for each people.",
+   "pick": "Keep them. The places to look at are the settlements that no road reaches.",
+   "altitude": 500,
+   "places": [
+    [
+     8497,
+     "Hollow Hive"
+    ],
+    [
+     6645,
+     "Bitterleaf"
+    ],
+    [
+     9451,
+     "Deepwater Hold"
+    ],
+    [
+     19350,
+     "No Master"
+    ],
+    [
+     21037,
+     "Quiet Lab"
+    ]
+   ]
+  },
+  {
+   "id": "roads",
+   "title": "The roads are as you ruled them",
+   "tile": 938,
+   "wrong": "The living net is one piece of 1,124 tiles; the 46 loose pieces are the dead ancient highway, broken by age and mostly in the cold, as you ordered on September 7.",
+   "pick": "No change. Name a road here if one still looks wrong.",
+   "altitude": 400
+  },
+  {
+   "id": "earth-names",
+   "title": "Many of the 3,008 landmark names sound like Earth",
+   "tile": 6390,
+   "wrong": "The game made the names by itself, from Earth: Embaixada Town, Cheetah Caverns, Annabel's Caves, Embaixada Salt Flat. A click on a landmark shows its name.",
+   "pick": "Name the few places that matter by hand here, and let one later pass give the rest names of our own world.",
+   "places": [
+    [
+     584,
+     "Cheetah Caverns"
+    ],
+    [
+     2503,
+     "Annabel's Caves"
+    ],
+    [
+     15960,
+     "Embaixada Salt Flat"
+    ],
+    [
+     132,
+     "Embaixada Exhaust Duct"
+    ]
+   ]
+  },
+  {
+   "id": "too-many-marks",
+   "title": "27,833 marks lie on 14,474 tiles",
+   "tile": 9692,
+   "wrong": "Two of every three tiles have a mark. 8,262 of them give more or less solar power and follow the sun; the other 19,571 are of 153 kinds, and nobody has judged them by kind.",
+   "pick": "Take none off as a whole today. Where a tile that you click reads as noise, say so and that mark goes from every tile of its biome; the port to our own mod is the moment to drop whole kinds."
+  },
+  {
+   "id": "too-many-landmarks",
+   "title": "3,008 landmarks: one tile in seven",
+   "tile": 15095,
+   "wrong": "Caverns (582), valleys (351), cenotes (339), oases (226), cliffs (159) and ruins (150) make up most of the icons, and a rare place does not stand out among them. The thickest place is here: 58 of these 61 tiles of the Weeping Stones have one.",
+   "pick": "Decide this last, by kind: keep the ruins, wrecks, craters and named places, and thin out caverns, valleys and cenotes to one in three.",
+   "places": [
+    [
+     6491,
+     "the Rust Cathedral: 51 of 61 tiles"
+    ]
+   ]
+  }
+ ]
+}

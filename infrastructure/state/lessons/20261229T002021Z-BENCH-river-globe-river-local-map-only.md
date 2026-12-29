@@ -1,0 +1,2 @@
+A river on the globe is a river on the local map only when the tile also has a river mutator (River, Headwater, RiverConfluence, RiverIsland, RiverDelta), and that mutator on a tile with no river, or in a biome with allowRivers=false, empties the tile panel with an error each frame: every tool that writes river links must add or remove the mutator with them.
+home: skills/rimworld-modding/references/project-engine-facts.md

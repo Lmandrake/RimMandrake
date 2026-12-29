@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# maptable - edit the planet in the running game while the user looks and speaks (design/specs/2026-12-28-map-table/).
+exec python3 "$(dirname "$(readlink -f "$0")")/src/RimMandrake/Utils/maptable/cli.py" "$@"

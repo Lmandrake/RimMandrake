@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-28-world-tile-state/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_world_state_core.py"
+}

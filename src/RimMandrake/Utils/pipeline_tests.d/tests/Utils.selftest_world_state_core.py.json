@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_world_state_core.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchWorldStateCore.cs",
+    "src/RimMandrake/bridgetools/WorldStateSelfTest/Program.cs"
+  ]
+}

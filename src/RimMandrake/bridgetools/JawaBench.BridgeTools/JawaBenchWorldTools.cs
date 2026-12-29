@@ -400,7 +400,7 @@ namespace JawaBench.BridgeTools
                 "draw layers and clears the non-visual caches that otherwise keep answering " +
                 "with the pre-edit planet. Call this ONCE after a batch of writes, never per " +
                 "write - each call regenerates whole meshes. " +
-                "Runs, in order: WorldDrawLayer_Terrain, _Hills, _Landmarks, _Roads, _Rivers " +
+                "Runs, in order: WorldDrawLayer_Terrain, _Hills, _Landmarks, _Roads, _Rivers, _Pollution " +
                 "RegenerateNow, then the cloud layer when it is still dirty; FastTileFinder.DirtyCache (else site/settlement queries keep the " +
                 "old biome); WorldPathGrid.RecalculateLayerPerceivedPathCosts (movement " +
                 "difficulty is a cached float[] built from biome + hilliness); and " +
@@ -455,6 +455,8 @@ namespace JawaBench.BridgeTools
                             () => renderer.GetLayer<WorldDrawLayer_Roads>(surface).RegenerateNow());
                         step("WorldDrawLayer_Rivers.RegenerateNow",
                             () => renderer.GetLayer<WorldDrawLayer_Rivers>(surface).RegenerateNow());
+                        step("WorldDrawLayer_Pollution.RegenerateNow",
+                            () => renderer.GetLayer<WorldDrawLayer_Pollution>(surface).RegenerateNow());
                         // A world that was never drawn (a quicktest game) has every layer dirty and none built. The
                         // regenerations above leave the Terrain layer clean, and the game regenerates the other dirty
                         // layers together only while a Terrain layer is dirty (WorldRenderer's long event). The cloud
@@ -2155,10 +2157,23 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Only landmarks of this LandmarkDef.")] string def = null,
-            [ToolParameter(Description = "Max rows. Default 100.")] int limit = 100)
+            [ToolParameter(Description = "Max rows. Default 100.")] int limit = 100,
+            [ToolParameter(Description = "Instead of the planet's landmarks, list every loaded LandmarkDef with the mutators " +
+                "that placing it can put on its tile.")] bool defs = false)
         {
             return await ctx.OnMain(() =>
             {
+                if (defs)
+                    return (object)new
+                    {
+                        success = true,
+                        landmarkDefs = DefDatabase<LandmarkDef>.AllDefsListForReading.Select(d => new
+                        {
+                            def = d.defName, label = d.label, mod = d.modContentPack != null ? d.modContentPack.PackageId : null,
+                            mutators = d.mutatorChances.Concat(d.comboLandmarkMutators).Where(m => m.mutator != null)
+                                .Select(m => m.mutator.defName).Distinct().ToList(),
+                        }).ToList(),
+                    };
                 if (Find.World == null) return Fail("No world is loaded.");
                 var wl = Find.World.landmarks;
                 if (wl == null || wl.landmarks == null)
@@ -2781,6 +2796,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Label rotation in degrees.")] float? drawAngle = null,
             [ToolParameter(Description = "Label size in tiles.")] float? maxDrawSizeInTiles = null,
             [ToolParameter(Description = "Put the label at this tile's centre. -1 leaves it.")] int centerOnTile = -1,
+            [ToolParameter(Description = "Put the label at exactly this point, 'x,y,z' as jawa/world_features_get gives drawCenter (what an undo needs).")] string drawCenter = null,
             [ToolParameter(Description = "Comma-separated tile ids to assign to this feature.")] string tiles = null,
             [ToolParameter(Description = "Inclusive range 'from-to' to assign.")] string range = null)
         {
@@ -2809,6 +2825,14 @@ namespace JawaBench.BridgeTools
                 var nonFinite = JawaBenchWorldArgsCore.NonFinite(Arg("drawAngle", drawAngle), Arg("maxDrawSizeInTiles", maxDrawSizeInTiles));
                 if (nonFinite.Count > 0)
                     return Fail("Refusing non-finite value(s): " + string.Join(", ", nonFinite.ToArray()) + ". Nothing was written.");
+                Vector3? centre = null;
+                if (!string.IsNullOrEmpty(drawCenter))
+                {
+                    var c = drawCenter.Split(','); float cx = 0, cy = 0, cz = 0;
+                    if (c.Length != 3 || !F(c[0], out cx) || !F(c[1], out cy) || !F(c[2], out cz) || centerOnTile >= 0)
+                        return Fail("drawCenter must be 'x,y,z', and not beside centerOnTile (got '" + drawCenter + "'). Nothing was written.");
+                    centre = new Vector3(cx, cy, cz);
+                }
                 var idErrors = new List<string>();
                 var ids = del ? new List<int>() : TileIdsArg(tiles, range, idErrors);
                 if (idErrors.Count > 0)
@@ -2856,6 +2880,7 @@ namespace JawaBench.BridgeTools
                 if (maxDrawSizeInTiles.HasValue) f.maxDrawSizeInTiles = maxDrawSizeInTiles.Value;
                 if (centerOnTile >= 0)   // range-checked above
                     f.drawCenter = grid.GetTileCenter(centerOnTile);
+                if (centre.HasValue) f.drawCenter = centre.Value;
 
                 // 🔴 Same shape as the fix on jawa/world_objects_set: a tile id in `tiles`/
                 // `range` that matches no live surface tile used to vanish inside a bare

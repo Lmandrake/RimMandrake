@@ -4195,6 +4195,7 @@
     "centerOnTile",
     "def",
     "drawAngle",
+    "drawCenter",
     "featureId",
     "maxDrawSizeInTiles",
     "name",
@@ -4229,6 +4230,7 @@
   "jawa/world_landmarks_get": {
    "parameters": [
     "def",
+    "defs",
     "limit"
    ],
    "required": []
@@ -4381,6 +4383,13 @@
    ],
    "required": []
   },
+  "jawa/world_selection": {
+   "parameters": [
+    "select"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/world_settlements_import": {
    "parameters": [
     "apply",
@@ -4389,6 +4398,23 @@
     "path"
    ],
    "required": []
+  },
+  "jawa/world_state_get": {
+   "parameters": [
+    "path",
+    "range",
+    "tiles"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
+  "jawa/world_state_put": {
+   "parameters": [
+    "lines",
+    "path"
+   ],
+   "required": [],
+   "source": "csharp"
   },
   "jawa/world_stats": {
    "parameters": [

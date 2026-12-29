@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Offline unit harness for the one-line planet tile state of world_state_get and world_state_put (the line
+    and the two-ended link check). Plain net8.0, zero RimWorld/Unity references:
+    ..\JawaBench.BridgeTools\JawaBenchWorldStateCore.cs is the PRODUCTION file the companion compiles,
+    pulled in directly - a `using Verse;` landing in it breaks this build, which is the guard rail.
+    Lives BESIDE the companion folder, never inside it.
+    Run: python3 src/RimMandrake/Utils/selftest_world_state_core.py
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>WorldStateSelfTest</AssemblyName>
+    <RootNamespace>JawaBench.BridgeTools</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\JawaBench.BridgeTools\JawaBenchWorldStateCore.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

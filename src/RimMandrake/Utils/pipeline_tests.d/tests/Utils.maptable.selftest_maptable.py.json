@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/maptable/selftest_maptable.py",
+  "seconds": 60,
+  "inputs": [
+    "design/specs/2026-12-28-map-table/tour.json",
+    "design/specs/2026-12-28-map-table/TOUR.md",
+    "src/RimMandrake/Utils/maptable/*.py"
+  ],
+  "whole_why": "the test imports all six files of the tool"
+}
