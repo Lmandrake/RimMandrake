@@ -67,7 +67,7 @@ file that is made from them), `src/RimMandrake/Utils/lore_find.py` (the three se
   with their page and section titles, so one strongly matching part does not hide the others. `--more` also removes the
   display score cutoff and prints the complete retrieved texts. The search candidate budgets still bound the work.
 - **each-clause-can-retrieve-a-distant-fact.** Coordinated clauses are also searched separately with explicitly named topics
-  as context. Each clause keeps its nearest six candidates per part, so a strong first topic cannot crowd out the other answer.
+  as context. Each clause keeps its usual candidate allowance per part, so a strong first topic cannot crowd out the other answer.
 - **nearest-facts-keep-their-local-context.** The nearest six ruled and six unresolved facts each lend one adjoining fact
   on either side in the same page section. This recovers context lost by atomising a page; every neighbour keeps its own authority mark.
 - **old-text-is-only-a-count.** Deleted design text never stands among the answers; `--old` prints it, marked OLD.

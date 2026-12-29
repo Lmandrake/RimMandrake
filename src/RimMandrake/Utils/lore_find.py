@@ -230,7 +230,7 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
             ids = by_word(db, words_of(ask), k, TAKE[p], marks)
             ranked[p].append(ids)
             if ask in clauses and p != "things":
-                clause_ids.update(ids[:6])
+                clause_ids.update(ids[:TAKE[p]])
     try:
         meaning = meaning or Meaning(db)
         like = {}
@@ -246,7 +246,7 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
             for p, ids in by_part.items():
                 ranked[p].append(ids[:TAKE[p]])
                 if ask in clauses and p != "things":
-                    clause_ids.update(ids[:6])
+                    clause_ids.update(ids[:TAKE[p]])
         if "design" not in meaning.packs:
             blind.append("the design pages by meaning: the first reading of them is still at work")
         ranked["design"].append([i for i, _ in meaning.near(question, "design", TAKE["design"])])

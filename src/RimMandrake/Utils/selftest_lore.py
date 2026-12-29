@@ -732,13 +732,14 @@ def t_nearest_facts_keep_their_local_context(self):
 def t_each_clause_can_retrieve_a_distant_fact(self):
     # Whole-question word/meaning ranks can be filled by the first topic;
     # the second fact may be in another section, beyond adjoining context.
-    page = PAGE.replace("## Keys", '## Imports\n\n- The town imported sparkling nightdew. [STORY:3]\n\n## Keys')
+    page = PAGE.replace("## Keys", '## Other\n\n' + ''.join('- Other hint %d. [STORY:3]\n' % i for i in range(6)) + '\n## Imports\n\n- The town imported sparkling nightdew. [STORY:3]\n\n## Keys')
     self.write(self.rm, "design/truestore/the_world.md", page)
     self.commit(self.rm, "distant answer")
     LI.refresh(self.rm)
     db = LI.open_file()
     anchor = db.execute("SELECT id FROM row WHERE kind='truth' AND text LIKE 'The Kiln was%'").fetchone()[0]
     drink = db.execute("SELECT id FROM row WHERE kind='truth' AND text LIKE '%sparkling nightdew%'").fetchone()[0]
+    hints = [i for i, in db.execute("SELECT id FROM row WHERE kind='truth' AND text LIKE 'Other hint%'")]
     class CrowdedMatch:
         packs = {"near": True, "design": True}
         def near(self, question, part, most):
@@ -746,8 +747,10 @@ def t_each_clause_can_retrieve_a_distant_fact(self):
     def crowded_words(db, words, kinds, most, marks=None):
         if kinds != ("truth",) or marks != ():
             return []
-        return [drink] if "drink" in words and "district" not in words else [anchor]
-    with patch.object(lore_find, "by_word", side_effect=crowded_words), patch.object(lore_find, "by_name", return_value={}):
+        return hints + [drink] if "drink" in words and "district" not in words else [anchor]
+    with (patch.object(lore_find, "by_word", side_effect=crowded_words),
+          patch.object(lore_find, "by_name", return_value={}),
+          patch.object(lore_find, "_join", side_effect=lambda lists, most: [anchor] if any(lists) else [])):
         got = lore_find.find("What district fell and what drink did it import?", db, CrowdedMatch(), ToyPairs())
     db.close()
     self.assertIn("sparkling nightdew", self.part(lore.answer(got["question"], got), "true"))
