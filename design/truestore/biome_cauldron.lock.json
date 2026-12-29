@@ -34,9 +34,9 @@
    }
   },
   {
-   "statement": "**What it is:** \"a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below\": \"a world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more\". [RULINGS:161]",
+   "statement": "**What it is:** \"a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below\": \"a world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more\". [RULINGS:160]",
    "sources": {
-    "RULINGS:161": {
+    "RULINGS:160": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
@@ -45,15 +45,15 @@
    }
   },
   {
-   "statement": "**What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. The metal that its trees sweat, its gas carries and its people breathe in is light and ordinary metal. [RULINGS:161] [RULINGS:172]",
+   "statement": "**What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. The metal that its trees sweat, its gas carries and its people breathe in is light and ordinary metal. [RULINGS:160] [RULINGS:171]",
    "sources": {
-    "RULINGS:161": {
+    "RULINGS:160": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
      ]
     },
-    "RULINGS:172": {
+    "RULINGS:171": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "| the Cauldron | a natural boiling pot: heat gradients, lightning, gas from deep below | acid, lighter and ordinary metals in a cycle of gas and crystal, exotic organic molecules. Heavy metals are not its mark |"
@@ -62,7 +62,7 @@
    }
   },
   {
-   "statement": "OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. PROPOSED: the crystal gives a light metal in its place. [OFF:108-109] [RULINGS:161] [CHANGES:7]",
+   "statement": "OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. PROPOSED: the crystal gives a light metal in its place. [OFF:108-109] [RULINGS:160] [CHANGES:7]",
    "sources": {
     "OFF:108-109": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -71,7 +71,7 @@
       "- **Stays, with no tick on the question:** bedbug and its paralysis; Sikka Sikka; rhossak binding, seeding and galls; zisska fire-spit."
      ]
     },
-    "RULINGS:161": {
+    "RULINGS:160": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "1. **Who owns radiation, and heavy metals too:** \"I Remember! Radiation comes in the Wastes, where natural distillation and concentration have driven all the heavy metallicity and radiation in the ecosystem. Through dust, rare rain. And of course the Anvil was a nuclear detonation as well (look up the Anvil and add it to the Truestore). Yes, the wastes are filled with salts both mundane, exotic, heavy, and radioactive. The Warscar is driven more by classic \"Rimworld pollution mechanics.\" toxins, terrible poisonous byproducts or intentional poisoning, and the spent fuel of an army dying violently, sprinkled with a touch of bioweapons mostly neutered by the poisons. Rust Cathedral is the effluent of a functional megastructure nanotech machine, very different and much less toxic. Cauldron is a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below. A world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more.\""
@@ -97,9 +97,9 @@
    }
   },
   {
-   "statement": "The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:159-176]",
+   "statement": "The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:158-175]",
    "sources": {
-    "RULINGS:159-176": {
+    "RULINGS:158-175": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "The user's card answers of 2026-12-28, 1:45 PM PST, whole. He took no offered option. These words beat every older line on these four places.",
@@ -588,7 +588,7 @@
    }
   },
   {
-   "statement": "Stays: gas taps, plain and lined, and the vexxiss that pry them open; the vexxith suit, helmet and door; ossrith crystal into uranium; sessarix; the poison of fexxil and kissaveth; dew beads and their colours; the vexxith bottle, bucket and barrel; vexxiss that poison the water in which they wade; the bedbug and its paralysis; Sikka Sikka; the binding, seeding and galls of the rhossak; the fire-spit of the zisska. [OFF:108-109]",
+   "statement": "Stays: gas taps, plain and lined, and the vexxiss that pry them open; the vexxith suit, helmet and door; sessarix; the poison of fexxil and kissaveth; dew beads and their colours; the vexxith bottle, bucket and barrel; vexxiss that poison the water in which they wade; the bedbug and its paralysis; Sikka Sikka; the binding, seeding and galls of the rhossak; the fire-spit of the zisska. [OFF:108-109]",
    "sources": {
     "OFF:108-109": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",

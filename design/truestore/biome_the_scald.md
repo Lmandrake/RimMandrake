@@ -5,7 +5,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "The kettle at the centre of the world: every river starts here, boiling. Life here is cooked and proud of it." [DESIGN:36-37]
-- The Scald is freshwater, and "the rivers flow OUT of the Scald" (2026-09-12). Five rivers leave it (2026-12-01). [HISWORDS:849]
+- The Scald is freshwater, and "the rivers flow OUT of the Scald" (2026-09-12). [HISWORDS:849]
 - It is a place of roiling wonder: a thriving world inside the heat. The life that flourishes in its depths is the reason to go down, worth wonder and understanding beyond what can be taken. [DESIGN:39-40] [DESIGN:44-45]
 - Vents give warning. A prepared crew that has learned the cycle of the vents and the gathering of the sail creatures can finish a short job through the warning before it retreats. [DESIGN:46-47]
 - A well-equipped ship can stay for a useful working visit of several outings, and withdraws when cooling or supplies run short. It needs only ordinary heat, power and equipment. [DESIGN:48-50]
@@ -36,6 +36,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - It is a lake perched high in its crater, above the desert outside: "the lore is the perched ocean." The maps draw it below sea level only because the engine wants water there. [DEFINITION:246-251] [DEFINITION:257-261]
 - "The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began" (2026-12-28). [HISWORDS:4093]
 - The Forge stands on that ring of mountains. The strike "cracked the crust and raised the ring", and the makers bored their works "where the mantle was already near" (his card of 2026-12-28; the words are the card's). `biome_the_forge.md` has the place. [HISWORDS:4094]
+- OPEN: the exact number of rivers that leave the Scald. The card of 2026-12-01 offered five, but the quiz order of 2026-12-28 explicitly leaves the count waiting for him. The outflow itself is settled. [HISWORDS:3081] [OWNER:13501]
 
 ## What lives here
 

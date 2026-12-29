@@ -1058,7 +1058,7 @@
    }
   },
   {
-   "statement": "Rivers may reach the seas: five leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]",
+   "statement": "Rivers may reach the seas: rivers leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]",
    "sources": {
     "HISWORDS:3081": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -1126,6 +1126,23 @@
       "What it asks: mud can be dug, except the very soft kinds that the game does not let you build on; use that same test (what the ground bears), never a list of names. Shored walls (planks, stone) also open sand and soft ground. This corrects the older reading \"sand and mud cannot be dug\" in the mod, the bars and the Truestore. Test on generated maps: from a normal lake shore a canal reaches the water.",
       "",
       "He added at 7:22 PM: \"There isn't just one mud essentially.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: the exact number of rivers that leave the Scald. The card of 2026-12-01 offered five, but the quiz order of 2026-12-28 explicitly leaves the count waiting for him. The outflow itself is settled. [HISWORDS:3081] [OWNER:13501]",
+   "sources": {
+    "HISWORDS:3081": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#1\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Rivers may reach seas (Recommended)\", \"subjects\": [\"the_world\", \"biome_the_scald\", \"biome_miasma\", \"biome_grey_sea\"], \"about\": \"rivers may reach seas; five leave the Scald\", \"question\": \"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea.  Which is true of the world?\", \"picked\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"]], \"options\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"], [\"Every river dies in salt\", \"Why: the dying-river planet is the stronger, simpler image. Buys one hard law. Cost: reverses your later ruling; the Scald outflow, the sea table and the Miasma's rivers into the Grey Sea must all be rewritten.\"]]}"
+     ]
+    },
+    "OWNER:13501": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_QUIZ_THE_LORE_DATABASE_ADVERSARIALLY_AND_MEND_ITS_ANSWERS\",\"text\":\"Already known and waiting for him: green crystal to uranium in the Cauldron; an emitter still at work under the Rust Cathedral; who the first rescued Helix is; the number of rivers that leave the Scald. Rain in the Wastes is settled: rare rain (his newest word, 2026-12-28).\",\"ownerSaid\":\"Already known and waiting for him: green crystal to uranium in the Cauldron; an emitter still at work under the Rust Cathedral; who the first rescued Helix is; the number of rivers that leave the Scald. Rain in the Wastes is settled: rare rain (his newest word, 2026-12-28).\",\"ts\":\"2026-12-29T02:12:22Z\",\"tsn\":1798510342021673014}"
      ]
     }
    }

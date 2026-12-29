@@ -5,11 +5,11 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "The sky roils with eternal anger and lightning yet no rain ever falls. Water is acid, animals are minerals, and life twists under the load… including you." [DESIGN:37-38]
-- **What it is:** "a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below": "a world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more". [RULINGS:161]
-- **What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. The metal that its trees sweat, its gas carries and its people breathe in is light and ordinary metal. [RULINGS:161] [RULINGS:172]
-- OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. PROPOSED: the crystal gives a light metal in its place. [OFF:108-109] [RULINGS:161] [CHANGES:7]
+- **What it is:** "a natural boiling pot of lighter metals, acidity, exotic organic molecules and reactions fueled by violent thermal gradients, lightning, and ground-swelling outgassing from unknown processes deep below": "a world of more traditional metals being corroded, driven into gas, depositing, crystalizing, and dissolving once more". [RULINGS:160]
+- **What it is not:** the place of heavy metals or of radiation. Those are the mark of the Wastes. The metal that its trees sweat, its gas carries and its people breathe in is light and ordinary metal. [RULINGS:160] [RULINGS:171]
+- OPEN (no word of his settles it): ossrith crystal that is refined into uranium stayed on his card of 2026-12-22, and uranium is a heavy, radioactive metal. PROPOSED: the crystal gives a light metal in its place. [OFF:108-109] [RULINGS:160] [CHANGES:7]
 - OPEN (no word of his settles it): whether the metal that a crew breathes in here leaves the body by itself. In the newest build (0.7.4) it never does, and only a purge with glitterworld medicine takes it out. PROPOSED: here it fades in clean air, and the load that never leaves belongs to the Wastes. [ANSWERS:19]
-- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:159-176]
+- The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:158-175]
 - No plant here is green; four of them still flare green in dewfall. The trees keep their own dark and brown trunks and the gold tree (his card of 2026-12-22). [HISWORDS:3467]
 - Dry thunderstorms are welcome: "There is a roiling perpetual storm cloud in the sky there." (2026-10-18) [HISWORDS:1939]
 - Its pools are poison. It lies in the terminator band, the ring of the planet between day and night. [RULES:33]
@@ -52,7 +52,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## What he switched off, and what stays
 
 - Off since 2026-12-22: the Filter-Works with all its parts, and the corroded ruin of a filter rig; rings of flowers that show the state of a vent; the Capping, Engine Hour and Filtered Cup rites and Oomo's shrine; the Engine Below. [OFF:106]
-- Stays: gas taps, plain and lined, and the vexxiss that pry them open; the vexxith suit, helmet and door; ossrith crystal into uranium; sessarix; the poison of fexxil and kissaveth; dew beads and their colours; the vexxith bottle, bucket and barrel; vexxiss that poison the water in which they wade; the bedbug and its paralysis; Sikka Sikka; the binding, seeding and galls of the rhossak; the fire-spit of the zisska. [OFF:108-109]
+- Stays: gas taps, plain and lined, and the vexxiss that pry them open; the vexxith suit, helmet and door; sessarix; the poison of fexxil and kissaveth; dew beads and their colours; the vexxith bottle, bucket and barrel; vexxiss that poison the water in which they wade; the bedbug and its paralysis; Sikka Sikka; the binding, seeding and galls of the rhossak; the fire-spit of the zisska. [OFF:108-109]
 
 ## Proposed: every vent keeps a country
 

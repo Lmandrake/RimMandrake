@@ -79,11 +79,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The rivers of the Scald carry the terrestrial green, and the ground toward the meridian grows fungus and poison forest (2026-08-18). [HISWORDS:360]
 - No generator makes another planet: "I just want ONE planetary map that is as realistic as possible" (2026-08-18). [HISWORDS:358]
 - Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2574]
-- Rivers may reach the seas: five leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]
+- Rivers may reach the seas: rivers leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]
 - The sixteen rivers have names (ruled 2026-09-10, on the map of that day): the Wynd, Duskflow, Rustwave, the Braid, the Feverwash, the Stiltwater, the Redthread, Dewdrop, the Greyfall, the Shortfall, the Chime, the Catch, the Hushwater, the Muck, the Sprout and the Mist. Duskflow is the largest; it falls from the Scald and ends in the Twilight Sea. [RIVERNAMES:12-22]
 - A river on the land shoves whoever stands in it, hard, as the currents of the sea floor do. A weir tames the current and catches the river's own fish. An unbroken line of stakes holds back a spring flood like a levee; where it breaches, the flood comes in and washes the held catch downstream. (2026-10-03) [RIVERS:17-23]
 - A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: "Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either." So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]
 - "There isn't just one mud essentially." (2026-12-26) Dense mud and very soft mud are different grounds. The older reading, that no sand and no mud can be dug, is wrong. [DIGMUD:3-5]
+- OPEN: the exact number of rivers that leave the Scald. The card of 2026-12-01 offered five, but the quiz order of 2026-12-28 explicitly leaves the count waiting for him. The outflow itself is settled. [HISWORDS:3081] [OWNER:13501]
 
 ## Fire
 
