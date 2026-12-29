@@ -523,3 +523,11 @@ A second fresh Opus attacked the repairs of law 1.1. HanSolo main b2f7175d2 answ
   - validate_patch.py has not run on the final generation.
   - The Rust Cathedral's census lost its two machine kinds, so its vozzik keeps today's commonality.
   - The hunting and breeding half of the year model is printed and not judged.
+
+## ECONOMY: the recipe loops are closed in the patch, 2026-12-29 5:50 AM PST
+
+HanSolo `concepts/WholeGame/normalization_2026-12/ECONOMY/` on main (e7d942543); the patch mod on branch `normalization-economy` (a6c8681f5). THE_LAW.md is version 0.3. No game ran.
+- **The recipe loops are repaired, not just listed** [measured, def capture 2026-12-27]. A recipe's inputs are now priced at the law's price of the cheapest def a trader sells for each slot, and a recipe that cannot be made is no loop. With that, 104 of 512 recipes stand over their cap. The 24 of the plain game are the yardstick and stay. A mod's recipe may stand as far over as the plain game's worst of its kind and no further (L2b). 63 mod recipes break that. 34 take more work only (gas canisters, large meals, medpacs); 29 take twice the work and a lower price (the ageless brew 820 → 215, the sheenblood symbiont 880 → 290, the buster missile 1,000 → 595). 46 bought mod foods rise to 16 a nutrition so that cooking them prints nothing (L10b).
+- **The patches**: 77 files, 1,222 operations in 37 mods (59 of them work), PASS on all 7 offline checks. RimMandrake's `validate_patch.py` passes the 13 new work files: 0 errors.
+- **The season, rerun on THREAT_AND_PROGRESS's campaigns of 04:40** [simulated]: net 101, 272, 421, 528 silver a day at Reach 1 to 4; 200 of 200 campaigns never run dry. Both numbers are now in SEAMS for THREAT_AND_PROGRESS (the clan's purse) and FACTION_KITS (a raid's purse: 0 to 279 silver and 198 to 963 of gear a won fight).
+- **Thin:** a cheap mod meat (karrimeth, 3 a nutrition) still gives a cook a 1.5-fold loop where a trader stocks it. The fresh Opus attack is still running.
