@@ -7,7 +7,6 @@ here reads or writes ~/.config/systemd/user or calls systemctl.
     python3 src/RimMandrake/Utils/selftest_units_one_folder.py
 """
 import os
-import re
 import socket
 import sys
 import tempfile
@@ -394,13 +393,28 @@ def t_a_persistent_interval_timer_arms_on_enable():
     """A Persistent= timer loads its last firing from a stamp, so after a boot OnBootSec= counts as spent; with the
     service not yet run, OnUnitActiveSec= has no base and the timer elapses never (rm-defdump-db.timer, 2026-12-29,
     enabled again after the park). OnActiveSec= (or a calendar) arms it."""
-    stuck = []
-    for f in sorted((HERE / "systemd").glob("*.timer")):
-        keys = dict(re.findall(r"^(\w+)=(.*)$", f.read_text(encoding="utf-8"), re.M))
-        if (keys.get("Persistent") == "true" and "OnUnitActiveSec" in keys
-                and "OnActiveSec" not in keys and "OnCalendar" not in keys):
-            stuck.append(f.name)
+    timer = "[Timer]\nPersistent=true\nOnUnitActiveSec=30min\n"
+    misplaced = timer + "[Install]\nOnActiveSec=8min\nWantedBy=timers.target\n"
+    check(not _persistent_interval_timer_arms(misplaced),
+          "OnActiveSec outside [Timer] does not arm a persistent interval timer")
+    stuck = [f.name for f in sorted((HERE / "systemd").glob("*.timer"))
+             if not _persistent_interval_timer_arms(f.read_text(encoding="utf-8"))]
     check(not stuck, "every Persistent= interval timer arms when it is enabled after a boot", stuck)
+
+
+def _persistent_interval_timer_arms(text):
+    keys = {}
+    section = ""
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith("[") and line.endswith("]"):
+            section = line
+        elif section == "[Timer]" and line and not line.startswith(("#", ";")):
+            key, sep, value = line.partition("=")
+            if sep:
+                keys[key.strip()] = value.strip()
+    return (keys.get("Persistent") != "true" or "OnUnitActiveSec" not in keys
+            or "OnActiveSec" in keys or "OnCalendar" in keys)
 
 
 def main():
