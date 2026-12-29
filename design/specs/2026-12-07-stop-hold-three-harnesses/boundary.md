@@ -4,7 +4,7 @@ Code: `src/RimMandrake/rimflow/stop_hold.py` (the Stop hold, three harness adapt
 route-down book and Codex trust / Claude `--bare` checks), `.claude/hooks/filing_refusal_before_stop.py` (Claude
 adapter delegating to `stop_hold.py`), `.codex/hooks.json`, `.agents/hooks.json`, and the start-canary wiring in
 `src/RimMandrake/rimflow/run_codex_job.py`, `src/RimMandrake/rimflow/run_gemini_job.py`,
-`src/RimMandrake/rimflow/gemini_lane.py` and `src/RimMandrake/rimflow/detached_helper.py`.
+`src/RimMandrake/rimflow/detached_helper.py`.
 Tests: `src/RimMandrake/rimflow/selftest_stop_hold.py`, one `t_` test per promise, with the promise's name.
 Item: `RIMMANDRAKE_BUILD_STOP_HOLD_THREE_HARNESSES_START_CANARY` (slice 33 of
 `design/specs/2026-12-07-one-decider/design.md` sections 11.1, 11.2, 11.4 and 15).
@@ -62,7 +62,7 @@ scripts against isolated scratch directories and scratch repositories.
   ignores the planted refusal, times out past `CANARY_TIMEOUT_S`, or is missing from the config fails the canary, marks
   the `(host, harness)` route down, rings the one alarm (`REFUSAL_NOTHING_COULD_EVER_PASS`, subject
   `stop_hold_canary:<host>:<harness>`), and prevents the job launcher (`run_codex_job.run`, `run_gemini_job.run`,
-  `gemini_lane.run`, and `detached_helper.launch`) from starting the job. A later passing canary clears the route-down
+  and `detached_helper.launch`) from starting the job. A later passing canary clears the route-down
   mark and the alarm.
 - **augur-tap-still-writes-session-record-with-hold-installed.** Installing the Stop hold into `.codex/hooks.json` or
   `.agents/hooks.json` preserves any existing hooks (including Augur's `codex_hook_tap.sh` on `Stop` and other events)
