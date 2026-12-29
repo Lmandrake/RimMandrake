@@ -39,11 +39,14 @@ READ_S = 30
 GRAIN_S = 10            # a pts access time lags the key by up to 8 s
 # danger: he clears the box and types again, and the window ends between two of his words
 TYPED_S = 120
-# danger: a draft that he left for days holds the restart, and each turn re-reads a context past its line. Counted from the
-# last key in the window, so a night's sleep never ends a draft; past it the draft is saved and the window goes
+# budget: danger=a draft that he left for days holds the restart, and each turn re-reads a context past its line; past
+# budget: this age the draft is saved and the window goes; evidence=counted from the last key in the window, so a night's
+# budget: sleep never ends a draft; longest=1840s (his message of 2026-12-29, typed when the window was ended)
 HOLD_MAX_S = 86400
 KEEP_S = 30 * 86400     # danger: saved drafts with their pictures fill the disk
-FRESH_S = 7 * 86400     # danger: a wake prints an old draft that he has long sent again
+# budget: danger=a wake prints an old draft that he has long sent again; evidence=10 times the longest gap between two
+# budget: Conductor restarts in the 30 days to 2026-12-29, rounded up; longest=61918s (that gap)
+FRESH_S = 8 * 86400
 EMPTY = {"box": "empty", "text": "", "grey": False, "why": None, "typed_at": None}      # a reading of nothing typed
 RULE = re.compile(r"^─{10,}")
 TITLE_SEP = " ▶ "       # session_match.TITLE_SEP

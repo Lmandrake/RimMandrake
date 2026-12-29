@@ -430,6 +430,7 @@ def _kill_later(pid, transcript):
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
 
+# budget: danger=the signal lands before the Stop hook has returned; ends no work: the kill follows after this wait
 def end_window(pid, transcript, hold=None, kill=os.kill, wait_s=2):
     """The input box is read again right before the signal, and what it shows is saved for the next window's home. Held:
     the flag goes, so the window lives on and a later quit of his is no restart."""

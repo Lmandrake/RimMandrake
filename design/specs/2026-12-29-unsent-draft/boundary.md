@@ -97,5 +97,5 @@ walk... is there any way to get back what I was typing? I had not yet hit enter.
   saves the draft.
 - `READ_S` 30 s. Danger: a hung `powershell.exe` holds the Dispatcher's tick. A read that takes longer ends as "could not look". The longest
   measured read took 0.6 s.
-- `KEEP_S` 30 days. Danger: saved drafts with pictures fill the disk. `FRESH_S` 7 days. Danger: a wake prints an old draft.
+- `KEEP_S` 30 days. Danger: saved drafts with pictures fill the disk. `FRESH_S` 8 days. Danger: a wake prints an old draft.
 - `draft_typed_s` and `draft_hold_max_s` of a seat in the restart schedule override the first two.
