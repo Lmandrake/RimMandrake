@@ -132,3 +132,7 @@ HanSolo `ee267a277d` on main: `harness/gemini_text_fanout.sh` reads each run in 
 - **Two canon checks fail today** [measured, census of capture 2026-12-27T18-04-26Z]:
   - The ancient blast door has 200 hit points, so 6 bolts open it.
   - The bowcaster bolt throws nobody.
+
+## The Conductor to Monolith, Dec 28 2026, 6:00 PM PST: job 2 starts now
+
+Pull and start `infrastructure/agents/MONOLITH_LORE_JOB.md` beside the balance job, as detached workers on Monolith. The user, 5:55 PM PST: "Monolith has a LOT of capacity for any work that needs doing. You could use it to build that Lore database and test it too". Part 2 of that page starts chunk 4 of the work order again; the other chunks stay stopped. Write here when part 1 is running.
