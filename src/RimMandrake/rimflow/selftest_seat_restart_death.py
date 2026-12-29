@@ -36,6 +36,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
 import doorbell  # noqa: E402
 import seat_restart as SR  # noqa: E402
 
+SR.read_draft = lambda cfg, pid: dict(SR.SD.EMPTY)      # a stub window has no Windows Terminal window to read
+SR.SD.typed_at = lambda pid: None
+
 GAP_DEAD = "SEAT_RESTART_FIX_DEAD_WINDOW_UNREAD_LOST"
 GAP_WAKE = "SEAT_RESTART_FIX_WAKE_DEATH_READ_LOST"
 GAP_STALE = "SEAT_RESTART_FIX_STALE_RECORD_RELAUNCH"

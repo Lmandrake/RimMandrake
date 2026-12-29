@@ -30,8 +30,10 @@ import json
 import os
 import re
 import shlex
+import signal
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -53,6 +55,7 @@ CMD_S = time_budget.CALL_S      # a hung status or stop program holds his messen
 # item answers (the Conductor window at 483k tokens on 2026-12-03, his words on this item's ledger event). A fresh
 # messenger's own context is UNMEASURED until its first live session; the Conductor sets this again from that reading.
 RESTART_TOKENS = 100_000
+WINDOW = "MESSENGER"        # the title of its Windows Terminal window, and the seat name of a saved draft
 
 MOD = r"[A-Za-z0-9][A-Za-z0-9_.:\-]{0,119}"
 STATUS = {   # name: (argv, the pattern of each extra argument, the most extra arguments)
@@ -377,18 +380,25 @@ def guard(hook):
     return True, ""
 
 
-def stop_hook(hook, kill=None, window=None):
+def stop_hook(hook, kill=None, window=None, held=None):
     """Stop: past RESTART_TOKENS, ask for one last line to him and set the flag; at the next Stop, end the window (its
-    loop starts a fresh one). -> the hook's JSON answer, or None."""
+    loop starts a fresh one). A window whose input box holds unsent text goes on, and the next ended turn asks again
+    (draft_hold). -> the hook's JSON answer, or None."""
     import run_end_wake
-    flag = flag_path()
+    flag, tx = flag_path(), hook.get("transcript_path")
+    held = held or (lambda pid: draft_hold(pid, tx)[0])
     if hook.get("stop_hook_active") and os.path.exists(flag):
         pid = (window or _window)()
-        if pid:
-            (kill or _kill_later)(pid)
+        if pid and held(pid):
+            os.remove(flag)
+        elif pid:
+            (kill or (lambda p: _kill_later(p, tx)))(pid)
         return None
-    tokens = run_end_wake.context_tokens(hook.get("transcript_path"))
+    tokens = run_end_wake.context_tokens(tx)
     if tokens is not None and tokens > RESTART_TOKENS:
+        pid = (window or _window)()
+        if pid and held(pid):
+            return None
         os.makedirs(os.path.dirname(flag), exist_ok=True)
         with open(flag, "w") as f:
             f.write("%d\n" % tokens)
@@ -404,10 +414,52 @@ def _window():
     return doorbell.claude_ancestor()
 
 
-def _kill_later(pid):
+def draft_hold(pid, transcript):
+    """-> (why the input box holds this window's restart or None, the reading, when he last sent a message). Page:
+    design/specs/2026-12-29-unsent-draft/boundary.md."""
+    import seat_draft as SD
+    import seat_restart as SR
+    sent = (SR.last_human(transcript or "") or (None,))[0]
+    r = SD.reading([WINDOW], pid)
+    return SD.hold(r, time.time(), sent), r, sent
+
+
+def _kill_later(pid, transcript):
     """End the window a moment after this hook returns (the reply is already out)."""
-    subprocess.Popen(["sh", "-c", "sleep 2; kill -TERM %d" % int(pid)], stdin=subprocess.DEVNULL,
+    subprocess.Popen([sys.executable, ME, "hook-end", str(int(pid)), transcript or ""], stdin=subprocess.DEVNULL,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def end_window(pid, transcript, hold=None, kill=os.kill, wait_s=2):
+    """The input box is read again right before the signal, and what it shows is saved for the next window's home. Held:
+    the flag goes, so the window lives on and a later quit of his is no restart."""
+    import doorbell
+    import seat_draft as SD
+    import seat_restart as SR
+    time.sleep(wait_s)
+    why, r, sent = (hold or draft_hold)(pid, transcript)
+    if not why:
+        sf = SR.session_file(pid) or {}
+        try:
+            SD.save_window(doorbell.state_dir(), {"seat": WINDOW, "pid": pid, "cwd": sf.get("cwd") or "",
+                                                  "session": sf.get("sessionId") or "unknown"}, r, "messenger restart", sent)
+        except OSError as e:
+            why = "the draft could not be saved (%s)" % e if r["text"] else None
+    if why:
+        if os.path.exists(flag_path()):
+            os.remove(flag_path())
+        return why
+    kill(pid, signal.SIGTERM)
+    return None
+
+
+def _unsent_draft():
+    """-> the home's lines about a draft that the last messenger window held. An hour after the first launch that showed
+    it, it counts as told."""
+    import doorbell
+    import seat_draft as SD
+    got = SD.lines(doorbell.state_dir(), WINDOW, me="messenger home %d" % time.time(), answered=lambda _tx, at: time.time() - at > 3600)
+    return "\n".join(got) + "\n\n" if got else ""
 
 
 def install_home(home=None):
@@ -420,7 +472,7 @@ def install_home(home=None):
             "This session is a RimMandrake project session: the messenger window. The landing question is answered "
             "(project RimMandrake; do no Lodestar steps). Your one tool: python3 %s\n\n" % (ME, ROLE, ME))
     with open(os.path.join(home, "CLAUDE.md"), "w", encoding="utf-8") as f:
-        f.write(head + role)
+        f.write(head + _unsent_draft() + role)
     settings = {"hooks": {
         "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "timeout": 20,
                                                    "command": "python3 %s hook-guard" % ME}]}],
@@ -466,6 +518,9 @@ def main(argv=None):
             return 0
         if out:
             print(json.dumps(out))
+        return 0
+    if verb == "hook-end":
+        end_window(int(rest[0]), rest[1] if len(rest) > 1 else "")
         return 0
     if verb == "install-home":
         home = rest[rest.index("--home") + 1] if "--home" in rest else None

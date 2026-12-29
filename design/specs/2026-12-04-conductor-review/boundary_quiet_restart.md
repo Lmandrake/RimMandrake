@@ -11,6 +11,8 @@ The rest of the restart keeps the promises of its own selftests (`selftest_seat_
 
 ## ACCEPTS
 
+- **a-draft-in-the-input-box.** Text that he typed and has not sent holds this restart, as it holds every other one:
+  `design/specs/2026-12-29-unsent-draft/boundary.md`.
 - **a-window-reading.** The tick's reading of the window: status, `tx` (ctx_tokens, last_kind, last_at), `last_human`
   (the time of his last typed message), the helpers, the reset switch.
 - **the-two-keys.** `backstop_quiet_tokens` (0 = off) and `backstop_quiet_idle_s`, from the schedule JSON. They are not
@@ -19,8 +21,6 @@ The rest of the restart keeps the promises of its own selftests (`selftest_seat_
 
 ## DOES NOT SURVIVE (not promised)
 
-- **a-message-typed-into-the-ui-and-not-sent.** Text that he types and has not sent is not in the transcript. The
-  restart cannot see it. The quiet wait (`backstop_quiet_idle_s`) is the only guard.
 - **a-message-sent-in-the-grace.** A message that he sends after the request cancels it (the restart's cancel scan, as
   for every backstop); `his-message-still-cancels-a-quiet-restart` checks it for the quiet restart.
 - **a-watcher-of-another-shape.** Only the Conductor log watcher is known to end with the window. Another watcher (of

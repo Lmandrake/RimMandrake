@@ -369,6 +369,44 @@ def notice_of(d: dict, now: float, prev: dict) -> dict:
             **({k: d.get(k) or prev.get(k) for k in ("reset_at", "reset_account")} if state == "stop" else {})}
 
 
+def windows_to_keep() -> list:
+    """-> [(window, why)]: the seat windows whose input box holds text he did not send, or could not be read
+    (seat_draft.to_keep; design/specs/2026-12-29-unsent-draft/boundary.md). An idle window spends nothing, so a stop of
+    the fleet leaves it open. A reader that breaks keeps every seat window: could not look is never an empty box."""
+    if OUT != LIVE_OUT:         # a test's plan has no windows here
+        return []
+    sys.path.insert(0, str(HERE.parent / "rimflow"))
+    try:
+        import seat_draft as SD
+        return SD.to_keep()
+    except Exception as e:  # noqa: BLE001  said in each window's why, which the plan's log carries
+        import account_route as AR
+        return [({"pid": p["pid"], "title": p["seat"]}, "could not look: %s: %s" % (type(e).__name__, e))
+                for p in AR.processes() if p.get("seat") and not p.get("unit")]
+
+
+def verb(argv: list, confirm: str = "") -> tuple:
+    """Run one switcher verb. A fleet-stop names the windows that stay open, read just before the call."""
+    keep = windows_to_keep() if argv[0] == "fleet-stop" else []
+    if keep:
+        log({"do": "keep_windows", "acted": True, "why": "; ".join("%s (pid %s): %s" % (w["title"], w["pid"], y)
+                                                                    for w, y in keep)})
+        argv = [*argv, "--keep", ",".join(str(w["pid"]) for w, _ in keep)]
+    return run([CA, *argv, *(["--confirm", confirm] if argv[0] == "use" else [])])
+
+
+def use_waits(d: dict) -> dict | None:
+    """`claude-account use` moves the login under every window, so it cannot leave one open. While a window holds a
+    draft it does not run: a spent account is stopped in its place (the caller's brake, which keeps that window), any
+    other switch is tried again at the next pass. -> the switch's result, or None: no window holds it."""
+    keep = windows_to_keep()
+    if not keep:
+        return None
+    why = "; ".join("%s: %s" % (w["title"], y) for w, y in keep)
+    return {"use": (1, "not run, a window would lose his text: " + why) if d.get("under") else
+            (None, "lapsed: a window would lose his text; tried again next pass: " + why)}
+
+
 def armed_call(st: dict, argv: list, still=None) -> dict:
     """arm if the machine is disarmed, run the switcher verb, disarm again if it was disarmed before. `still()` is
     asked after a slow arm whether the decision still holds; when it does not, the verb is skipped as 'lapsed'. A
@@ -381,11 +419,11 @@ def armed_call(st: dict, argv: list, still=None) -> dict:
     ok = still() if (was_armed or out["arm"][0] == 0) and still is not None else True
     if isinstance(ok, list):
         out[argv[0]] = (None, f"lapsed: the decision no longer holds after arming; {ok[0]} is due instead")
-        out[ok[0]] = run([CA, *ok])
+        out[ok[0]] = verb(ok)
     elif not ok:
         out[argv[0]] = (None, "lapsed: the decision no longer holds after arming")
     elif was_armed or out["arm"][0] == 0:
-        out[argv[0]] = run([CA, *argv, *(["--confirm", machine] if argv[0] == "use" else [])])
+        out[argv[0]] = verb(argv, machine)
     else:
         out[argv[0]] = (None, "not armed")
     if not was_armed:
@@ -915,7 +953,7 @@ def _check(decide, load_plan, dry, now, meter_fn, poll_fn, runs_fn=default_runs,
         write_notice({**d, "do": "soft", "drain": True, "account_end": True}, now)  # nothing starts inside the switch
         res = route_switch(d, live)
         if res is None:     # the old machine-wide switch is the fallback when the target's vault cannot carry a process
-            res = armed_call(st, ["use", d["to"]], still)
+            res = use_waits(d) or armed_call(st, ["use", d["to"]], still)
         act = "route" if "route" in res else "use"
         ok = (res.get(act) or (1,))[0] == 0
         lapsed = (res.get(act) or (1,))[0] is None and "lapsed" in str(res.get(act))

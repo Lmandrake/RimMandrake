@@ -27,13 +27,14 @@ Flow (state per seat in the Dispatcher's state.json, key "seat_restart"):
              or by the window's session changing. No ring while pending (ring_hold, bounded). HELD (never killed) while: a helper is alive (a stale one also alarms), the bridge or
              driver lock is held by the seat or unreadable (a driver lock whose holder pid is outside the window's
              process tree - a detached run - does not hold: bridge_hold), the seat's last game event is transitional, PAUSE, or a
-             doorbell ring is in flight. Not quiet (idle + last record an ended assistant turn, 30 s old) for 3 ticks
+             doorbell ring is in flight, or the window's input box holds text that he did not send, cannot be read, or he
+             typed there a moment ago (seat_draft.py; every source, a goodbye too). Not quiet (idle + last record an ended assistant turn, 30 s old) for 3 ticks
              -> failed: busy. The seat's own unpublished shard lines do not hold: the kill's re-check publishes them itself
              (publish_owed_shard); only a refused publish holds, naming its blocker and fix. A hold is seen: one Conductor-log
              line at the first, and held_tell_s after a HANDOFF READY or goodbye one alarm restart:<seat>:held (_held_tell).
   claimed    -> restart_kill: ~/.claude/sessions/<pid>.json must name the session and the seat's window name; then
              <state>/restart/<SEAT>.killed.json is written (the relaunch argv) and the pid gets SIGTERM, SIGKILL after
-             10 s. Never fleet_stop, never pkill -f. Dry run: journalled, nothing killed.
+             10 s. The input box is read once more before that, and what it shows is saved for the next window's wake. Never fleet_stop, never pkill -f. Dry run: journalled, nothing killed.
   killed     the tile relaunches itself: the WT profile runs seat_loop.sh, which on Claude's exit calls `intile`, which
              claims the kill once and execs the relaunch argv (the profile's own LAUNCH line + a first prompt). No
              claim in 30 s -> fallback: machine.json's launch_fleet.ps1 narrowed to `-Seats <SEAT>` (a new tab; the old
@@ -88,6 +89,7 @@ import session_match as SM  # noqa: E402
 from settings_source import settings_path  # noqa: E402
 import doorbell  # noqa: E402
 import reset_mode as RM  # noqa: E402
+import seat_draft as SD  # noqa: E402
 from rmpaths import rm_str  # noqa: E402
 
 DEFAULTS = {"grace_s": 120, "quiet_s": 30, "busy_ticks": 3, "verify_s": 90, "arm_s": 900, "intile_wait_s": 30,
@@ -111,7 +113,9 @@ DEFAULTS = {"grace_s": 120, "quiet_s": 30, "busy_ticks": 3, "verify_s": 90, "arm
             # RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_THREE_TO_SEVEN_AND_SOFT_RESTART (his card, about 9:17 AM PST
             # 2026-12-04: "Soft restart at a quiet moment"): over backstop_quiet_tokens, a window whose turn ended
             # backstop_quiet_idle_s ago with his last message answered restarts without backstop_human_idle_s; 0 = off
-            "backstop_quiet_tokens": 0, "backstop_quiet_idle_s": 600}
+            "backstop_quiet_tokens": 0, "backstop_quiet_idle_s": 600,
+            # RIMMANDRAKE_HOLD_SEAT_RESTART_WHILE_HE_HAS_UNSENT_TEXT: seat_draft.py names the danger of each
+            "draft_typed_s": SD.TYPED_S, "draft_hold_max_s": SD.HOLD_MAX_S}
 # budget: danger=a live helper reads as dead at a restart; ends no work: the floor of a reading's age
 HELPER_STALE_FLOOR_S = 1200
 ACTIVE = ("pending", "claimed", "killed", "relaunched")
@@ -241,6 +245,9 @@ def intile_claims(seat, killed_at, root=None):
 
 
 def _write_json(path, data):
+    if os.path.abspath(path).startswith(os.path.join(doorbell.DEFAULT_STATE, "")):
+        import test_process      # on 2026-12-29 a selftest's wake named itself the reader in the live killed record
+        test_process.refuse("write the live restart state " + path, "set RM_DISPATCHER_STATE to a temporary folder")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = "%s.%d.tmp" % (path, os.getpid())
     with open(tmp, "w", encoding="utf-8") as f:
@@ -1404,6 +1411,7 @@ def default_obs(sch, events_since, now_fn=time.time):
         "clones": seat_clones,
         "refused": lambda seat: _read_json(refused_path(seat)),
         "mode": lambda seat, s: read_mode(seat, s.get("sessionId")),
+        "draft": lambda seat, s: read_draft(cfgs[seat], s.get("pid")),
         "pending": lambda seat, s: (conductor_holds(s.get("pid"), transcript_for(s, cfgs[seat]))
                                     if cfgs[seat].get("kind") == "conductor" else
                                     pending_holds(seat, s.get("pid"), transcript_for(s, cfgs[seat]))),
@@ -2412,6 +2420,13 @@ def _pending(seat, cfg, rs, st, obs, ro, cur, now, act):
         p = ro["pending"](seat, cur)
         if not goodbye:                  # a goodbye does not wait for this window's commands: they end with it
             holds += ["pending input or background work UNMEASURED"] if p is None else p
+    if not holds and callable(ro.get("draft")):      # it starts a PowerShell, so only once nothing else holds
+        try:
+            why = draft_hold(seat, cfg, rs, ro["draft"](seat, cur), now)
+        except Exception as e:  # noqa: BLE001 - a reader that broke could not look, and must not end the tick
+            why = "could not look at the input box: %s: %s" % (type(e).__name__, e)
+        if why:
+            holds.append(why)
     memo = _context_memo(st, seat, cur) if hard else {}
     if hard:
         memo.setdefault("hard_since", rs["ts"])
@@ -2821,6 +2836,26 @@ def execute(a, sch, st, apply, now, fx=None):
                   alarm_pending="seat restart of %s: pid %s vanished before the kill (no relaunch)" % (seat, a["pid"]),
                   cooldown_until=now + rs.get("cooldown_s", DEFAULTS["cooldown_s"]))
         return "refused: pid %s gone before the kill" % a["pid"]
+    # the input box, read again: he may have typed since the tick that claimed. What it shows is saved before the kill
+    cfg = config(sch)[seat]
+    try:
+        box = fx.get("draft", lambda *_: read_draft(cfg, a["pid"]))(seat, cfg, rs, sf)
+        why = draft_hold(seat, cfg, rs, box, now, fx.get("root"))
+    except Exception as e:  # noqa: BLE001 - could not look, never an empty box
+        box, why = None, "could not look at the input box: %s: %s" % (type(e).__name__, e)
+    saved = None
+    if not why:
+        try:
+            images, unseen = fx.get("pictures", SD.pictures)(a["pid"], sf.get("cwd") or "", a["session_id"],
+                                                             rs.get("cancel_after"), box["text"])
+            saved = fx.get("save_draft", SD.save)(fx.get("root") or doorbell.state_dir(), seat, a["session_id"], box,
+                                                  images, "seat restart: %s" % rs.get("source"), unseen, now)
+        except OSError as e:
+            why = "the draft in the input box could not be saved (%s)" % e if box["text"] else None
+    if why:
+        rs.update(state="pending")
+        rs.pop("claimed_at", None)
+        return "held at the kill: %s" % why
     rec = _kill_record(seat, a, sch, rs, start, now)
     kt = rec["killed_at"]
     fx.get("write_killed", write_killed)(seat, rec)
@@ -2836,13 +2871,18 @@ def execute(a, sch, st, apply, now, fx=None):
             late = ["the window's status is %s at the fence" % sf2.get("status")]
         elif sf2.get("sessionId") != sf.get("sessionId"):      # /clear or /resume under the same pid: not the one asked for
             late = ["the window now runs session %s at the fence" % sf2.get("sessionId")]
+    if not late and fx.get("typed_at", SD.typed_at)(a["pid"]) != box["typed_at"]:
+        late = ["he pressed a key after the input box was read"]
     if late:
+        SD.drop(saved)
         fx.get("write_killed", write_killed)(seat, dict(rec, aborted="final fence: " + "; ".join(late)))
         rs.update(state="pending", busy=rs.get("busy", 0) + 1)
         rs.pop("claimed_at", None)
         return "held at the final fence: %s" % "; ".join(late)
     how = fx.get("kill", kill_pid)(a["pid"], start=start)
     if how.startswith(("refused", "survived", "unconfirmed")):  # never relaunch beside a window that may still be there
+        if how.startswith("refused"):    # no signal went out: the draft is still in its box
+            SD.drop(saved)
         fx.get("write_killed", write_killed)(seat, dict(rec, aborted=how))
         rs.update(state="failed", why=how, ended_at=now, alarm_pending="seat restart of %s: %s" % (seat, how),
                   cooldown_until=now + rs.get("cooldown_s", DEFAULTS["cooldown_s"]))
@@ -2851,6 +2891,34 @@ def execute(a, sch, st, apply, now, fx=None):
     if goodbye:
         _log_after_goodbye(seat, config(sch).get(seat), rs)
     return "killed pid %s (%s)" % (a["pid"], how)
+
+
+def read_draft(cfg, pid):
+    """-> seat_draft.reading of this seat's window."""
+    return SD.reading(SM.names_of(cfg), pid)
+
+
+def draft_hold(seat, cfg, rs, r, now, root=None):
+    """-> why the window's input box holds this restart, or None (seat_draft.hold)."""
+    return SD.hold(r, now, sent_at=rs.get("cancel_after") or rs.get("ts"),
+                   released_at=draft_released(seat, rs.get("session_id"), root),
+                   typed_s=cfg["draft_typed_s"], max_s=cfg["draft_hold_max_s"])
+
+
+def _release_path(seat, root=None):
+    return os.path.join(restart_dir(root), "%s.draft_release.json" % seat)
+
+
+def release_draft(seat, session_id, why, now=None, root=None):
+    """A person's order: the draft in this window no longer holds its restart. It is still saved at the kill."""
+    _write_json(_release_path(seat, root), {"session_id": session_id, "why": why,
+                                            "at": time.time() if now is None else now})
+
+
+def draft_released(seat, session_id, root=None):
+    """-> when a person let this window's draft go, or None."""
+    d = _read_json(_release_path(seat, root)) or {}
+    return d.get("at") if session_id and d.get("session_id") == session_id else None
 
 
 def _log_after_goodbye(seat, cfg, rs):
@@ -3385,6 +3453,8 @@ def note_shard_refused(rs, why, now):
     rs["shard_refused"] = {"at": now, "why": why}
 
 
+DRAFT_FIX = ("he sends or clears it; on his order to restart now: seat_restart.py draft --seat CONDUCTOR --let-go --why "
+             "\"<his words>\", which still saves the draft")
 HOLD_FIXES = (("helper(s) alive", "let them finish, or checkpoint them: seat_restart.py checkpoint --seat CONDUCTOR"),
               ("holder UNMEASURED against window", "place the named holder (rimflow bridge who): the window's -> rimflow "
                "bridge release; another run's -> it releases it, or rimflow bridge take --force --for \"<what>\""),
@@ -3393,7 +3463,9 @@ HOLD_FIXES = (("helper(s) alive", "let them finish, or checkpoint them: seat_res
               ("background command", "end the named background command (TaskStop), or let it finish"),
               ("game action by", "wait for the game to settle (UP or DOWN)"),
               ("helper inventory UNMEASURED", "a subagent transcript is unreadable: read it, or checkpoint the window"),
-              ("doorbell ring in flight", "nothing: the ring is read within a tick"))
+              ("doorbell ring in flight", "nothing: the ring is read within a tick"),
+              ("he typed in the window", "nothing: it goes once he stops typing with an empty box"),
+              ("unsent text in the input box", DRAFT_FIX), ("could not look at the input box", DRAFT_FIX))
 
 
 def hold_fixes(holds):
@@ -4444,10 +4516,13 @@ def _compact_conductor_wake(seat, cfg, rec, args):
         return True
 
     again = getattr(args, "again", False)
-    ww = _wake_words(seat, cfg, rec, add)
     pid = doorbell.claude_ancestor()
     me = session_file(pid) if pid else None
     sid = (me or {}).get("sessionId")
+    draft = _wake_draft(seat, transcript_for(me, cfg) if me else None)
+    if draft:                            # before anything that can end this wake early
+        his("\n".join(draft))
+    ww = _wake_words(seat, cfg, rec, add)
     cut_at = _short_wake_cut(seat, sid)
     if ww is not None and (ww.repeat or cut_at) and not again and (
             not rec or rec.get("aborted") or (me and rec.get("woken_at") and rec.get("woken_by") == me.get("sessionId"))
@@ -4599,6 +4674,11 @@ def cmd_wake(args):
     if rec:
         print("\n== the restart that made this window: killed %s at %s after ticket %s" % (
             rec.get("session_id"), _iso(rec.get("killed_at") or 0), rec.get("ticket") or "-"))
+    pid = doorbell.claude_ancestor()
+    mine = transcript_for(session_file(pid) or {}, cfg) if pid else None
+    draft = _wake_draft(seat, mine)
+    if draft:
+        print("\n" + "\n".join(draft))
     _wake_helpers(rec)
     # a malformed checkpoint record must not end the wake before the Conductor's replay (SEATRESTART_AUDIT_WHOLE_FILE)
     try:
@@ -4652,6 +4732,32 @@ def cmd_wake(args):
             print("\n== OPEN WORK UNMEASURED (%r): read the old transcript yourself: %s" % (e, rec.get("tx_path")))
     print("\n== your ticket: the Dispatcher hands it through the doorbell once this turn ends. Do NOT pick work "
           "yourself on this first turn; end it now.")
+    return 0
+
+
+def _wake_draft(seat, me=None, root=None):
+    """-> the wake's lines of what stood unsent in the input box of this seat's last window (seat_draft.lines)."""
+    return SD.lines(root or doorbell.state_dir(), seat, me=me, answered=_turn_ended_since)
+
+
+def cmd_draft(args):
+    """Show the input box of a seat's window, or let its draft go on a person's order."""
+    seat = (args.seat or doorbell.seat_name() or "").upper()
+    seat = SEAT_ALIAS.get(seat, seat)
+    ws = [w for w in SD.seat_windows() if w["seat"] == seat]
+    if not ws:
+        print("no window of %s runs on this machine" % (seat or "(no --seat)"))
+        return 2
+    if args.let_go and not args.why:
+        print("REPAIR: name whose order it is: --why \"<his words>\"")
+        return 2
+    for w, r in SD.readings(ws):
+        print("%s (pid %s): %s" % (w["title"], w["pid"], SD.hold(
+            r, time.time(), released_at=draft_released(seat, w["session"])) or "nothing in the input box holds a restart"))
+        if args.let_go:
+            release_draft(seat, w["session"], args.why)
+            print("The draft no longer holds the restart of this window. It is saved at the kill, and the next window's wake "
+                  "prints it. A key that he presses after this order holds again.")
     return 0
 
 
@@ -4882,6 +4988,10 @@ def main(argv=None):
     m.add_argument("mode", nargs="?", choices=RM.MODES)
     m.add_argument("--seat")
     m.add_argument("--session", help="the window's session id (default: the window this shell runs in)")
+    d = sub.add_parser("draft", help="show whether the input box of a seat's window holds its restart; --let-go on a person's order")
+    d.add_argument("--seat")
+    d.add_argument("--let-go", action="store_true", help="the draft no longer holds the restart (it is still saved)")
+    d.add_argument("--why", default="", help="the order: his words")
     n = sub.add_parser("now-run", help="rm-restart-now.service: tick while a --now stamp is owed")
     n.add_argument("--dry", action="store_true", help="print what is owed, tick nothing")
     sub.add_parser("checkpoint", add_help=False, help="a draining window orders its helpers to checkpoint "
@@ -4891,7 +5001,7 @@ def main(argv=None):
         import helper_checkpoint as HC
         return HC.main(argv[1:])
     args = ap.parse_args(argv)
-    return {"request": cmd_request, "wake": cmd_wake, "last-reply": cmd_last_reply, "words": cmd_words, "release-words": cmd_release_words, "intile": cmd_intile, "status": cmd_status, "mode": cmd_mode,
+    return {"request": cmd_request, "wake": cmd_wake, "last-reply": cmd_last_reply, "words": cmd_words, "release-words": cmd_release_words, "intile": cmd_intile, "status": cmd_status, "mode": cmd_mode, "draft": cmd_draft,
             "now-run": cmd_now_run}[args.cmd](args)
 
 

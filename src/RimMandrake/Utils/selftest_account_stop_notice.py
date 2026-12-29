@@ -15,7 +15,9 @@ from account_stop_notice import hard_stop_reason
 import handoff
 import seat_restart as SR
 
-with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {'RM_SWITCH_PLAN_DIR': d}):
+# the wake writes who read it and what it cut: into this test's own state, never the live window's (2026-12-29)
+with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {
+        'RM_SWITCH_PLAN_DIR': d, 'RM_DISPATCHER_STATE': d + '/state', 'RM_CONDUCTOR_LOG': d + '/log.md'}):
     p = Path(d)/'notice.json'
     assert hard_stop_reason() is None
     for value in ('garbage', '[]', '{"state":"none"}', '{"state":"soft"}'):

@@ -81,7 +81,8 @@ A caller that has just stopped the seats passes -Fresh instead: reading the scre
 the instant after a kill can still show the old session (or nothing readable), and
 a window kept by mistake there is a seat never relaunched. -Fresh closes every
 window of the seats it launches (only those: the Artist console survives a switch)
-and opens each anew.
+and opens each anew, but a window whose Claude process still runs is kept: the stop
+left it open because its input box holds text that he did not send.
 
 The Pipeline window (one tab per station of the retired build tick) was removed on 2026-11-30
 (RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES): no unit it watched exists any more.
@@ -209,6 +210,19 @@ function Get-TermState([IntPtr]$h) {
     } catch { return 'unknown' }
 }
 
+# The titles of the seat windows whose Claude process runs now, or $null when WSL gave no answer. -Fresh trusts its
+# caller that every seat was stopped, but a stop leaves the window open that holds his unsent text
+# (design/specs/2026-12-29-unsent-draft/boundary.md), and closing that window would lose the text.
+function Get-LiveTitles {
+    try {
+        $root = & wsl.exe -e wslpath -a ($PSScriptRoot -replace '\\', '/')
+        if ($LASTEXITCODE -ne 0) { return $null }
+        $got = & wsl.exe -e python3 "$root/../rimflow/seat_draft.py" live-titles
+        if ($LASTEXITCODE -ne 0) { return $null }
+        return , @($got | Where-Object { $_ })
+    } catch { return $null }
+}
+
 # SPI_GETWORKAREA — the screen minus the taskbar, in physical pixels.
 $work = New-Object Fleet+RECT
 [void][Fleet]::SystemParametersInfoW(0x0030, 0, [ref]$work, 0)
@@ -264,10 +278,15 @@ $wt = "$env:LOCALAPPDATA\Microsoft\WindowsApps\wt.exe"
 # window is dead. -Survey reports and stops; a real launch closes the dead.
 if (-not $Test) {
     $freshTitles = if ($Fresh) { @($Seats | Where-Object { $place.Contains($_) } | ForEach-Object { $titleFor[$_] }) } else { @() }
+    $liveTitles = $null      # assigned inside the if: a value that leaves an if expression turns an empty list into $null
+    if ($freshTitles.Count) { $liveTitles = Get-LiveTitles }
     $closed = @()
     foreach ($name in $titleFor.Values) {
         foreach ($h in (Find-Fleet $name)) {
-            $state = if ($freshTitles -contains $name) { 'stopped' } else { Get-TermState $h }
+            # A seat of -Fresh: its process decides. With no answer from WSL the screen decides, as for any other seat.
+            $state = if ($freshTitles -contains $name -and $null -ne $liveTitles) {
+                if ($liveTitles -contains $name) { 'live' } else { 'stopped' }
+            } else { Get-TermState $h }
             if ($Survey) { "{0,-14} {1,-8} {2}" -f $name, $state, $h; continue }
             if ($state -eq 'dead' -or $state -eq 'stopped') {
                 [void][Fleet]::SendMessageW($h, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero)   # WM_CLOSE

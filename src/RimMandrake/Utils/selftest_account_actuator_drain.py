@@ -224,8 +224,44 @@ def t_a_new_launch_goes_at_the_soft_line():
           bool(DH.drain_refusal(NOW, {}, None, path=str(p))))
 
 
+def t_an_account_stop_keeps_a_window_with_a_draft():
+    """design/specs/2026-12-29-unsent-draft/boundary.md: a stop of the fleet and `use` end every window. The window whose
+    input box holds unsent text stays open at a stop; `use` cannot leave one open, so it waits, or a spent account stops."""
+    n = "an-account-stop-keeps-a-window-with-a-draft"
+    calls = fake_switcher()
+    meter = {**OFF, "system": R(1, 100), "lukas": R(98, 120)}
+    numbers = AP.legacy_view(PLAN, {"now": NOW, "rows": meter})
+    held = [({"pid": 77, "title": "CONDUCTOR"}, "unsent text in the input box (30 characters)")]
+    real = ACT.windows_to_keep
+
+    def go(do, keep, under=False):
+        for f in (TMP / "out" / "markers").glob("*.json"):
+            f.unlink()
+        ACT.save_state({})
+        (TMP / "live.txt").write_text("system")
+        calls.write_text("")
+        ACT.windows_to_keep = lambda: keep
+        d = {"do": do, "to": "lukas", "under": under, "account": "system", "pct_left": 1, "line": 1,
+             "key": ACT.switch_key("system", "lukas", meter["lukas"]), "why": "test"}
+        try:
+            ACT.check(lambda *_a, **_k: dict(d), lambda: numbers, now=NOW, meter_fn=lambda: meter, poll_fn=lambda: None,
+                      runs_fn=lambda: [])
+        finally:
+            ACT.windows_to_keep = real
+        return [ln for ln in calls.read_text().splitlines() if ln.split()[0] in ("use", "fleet-stop")]
+    check(n + ": the hard stop names the window to keep", go("stop", held) == ["fleet-stop --keep 77"], go("stop", held))
+    check(n + ": with no draft the hard stop is as before", go("stop", []) == ["fleet-stop"], go("stop", []))
+    check(n + ": a switch by `use` waits for the draft", go("switch", held) == [], go("switch", held))
+    check(n + ": a spent account stops, and keeps the window", go("switch", held, True) == ["fleet-stop --keep 77"],
+          go("switch", held, True))
+    got = go("switch", [])
+    check(n + ": with no draft `use` runs as before", len(got) == 1 and got[0].startswith("use lukas"), got)
+    check(n + ": a test's plan folder reads no real window", ACT.windows_to_keep() == [])
+
+
 def main():
-    for t in (t_a_spent_account_drains_while_runs_live, t_no_live_run_means_no_wait, t_unreadable_runs_count_as_live,
+    for t in (t_an_account_stop_keeps_a_window_with_a_draft,
+              t_a_spent_account_drains_while_runs_live, t_no_live_run_means_no_wait, t_unreadable_runs_count_as_live,
               t_the_floors_never_reach_zero, t_a_pull_switch_waits_for_live_runs,
               t_a_new_launch_waits_while_the_account_drains, t_a_new_launch_goes_at_the_soft_line):
         try:

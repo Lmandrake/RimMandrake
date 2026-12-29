@@ -17,14 +17,15 @@
 - Enforced by: `src/RimMandrake/rimflow/seat_restart.py` (`send_restart_reason` in the UserPromptSubmit hook `.claude/hooks/conductor_goodbye.py`; `_waits_out_notice` in the Dispatcher's tick), tested by `src/RimMandrake/rimflow/selftest_conductor_send_restart.py`.
 - For the idle restart, read `./pipe settings role_schedule.seat_restart.bench.backstop_ctx_tokens`, `./pipe settings role_schedule.seat_restart.bench.backstop_idle_s` and `./pipe settings role_schedule.seat_restart.bench.backstop_human_idle_s`. When context, window idle time and time since the user's last message pass those lines and no helper is alive, the backstop restarts the window.
 - For the busy restart, read `./pipe settings role_schedule.seat_restart.bench.backstop_hard_tokens` and `./pipe settings role_schedule.seat_restart.bench.quiet_s`. When context passes that line, the backstop restarts the window at the next ended turn after the quiet period, **even mid-conversation**. The user's typing cancels the restart, and the next tick re-arms it.
-- A goodbye outranks all of the backstop. A goodbye is instant and uninterruptible. The goodbye restart joins any pending backstop restart.
+- **Unsent text holds every restart, a goodbye too.** While the input box holds text that the user typed and did not send, or the user typed there in the last 2 minutes, no program ends the window. A box that cannot be read holds it also. A day after the user's last key the draft is saved and the window goes; the next wake prints it as HIS UNSENT DRAFT. When the user orders the restart now, run `seat_restart.py draft --seat CONDUCTOR --let-go --why "<the user's words>"`. Boundary: `design/specs/2026-12-29-unsent-draft/boundary.md`. Enforced by: `src/RimMandrake/rimflow/seat_draft.py`, tested by `src/RimMandrake/rimflow/selftest_unsent_draft.py`.
+- A goodbye outranks all of the backstop. A goodbye is instant, and only unsent text or a hold below stops it. The goodbye restart joins any pending backstop restart.
 - The user's message is not a Dispatcher trigger. The one exception is the user's **goodbye** in the standing Remote Control `CONDUCTOR` window.
 - The goodbye runs the LIGHT close-out. The close-out has three parts: a program check of the user's rulings and answers against the ledger; open promises, filed `--for OWNER`; a 3-5 line note to the Conductor log, which the wake reads.
 - The program check is `conductor_closeout.py check`. `seat_restart.py request` stores its verdict and its gaps. The next wake prints them until they are recorded or dismissed.
 - `.claude/hooks/conductor_goodbye.py` matches the user's WHOLE message and prints the close-out. The close-out ends in `seat_restart.py request --seat CONDUCTOR --fresh --now`.
 - That request is the normal end of any Conductor window. The request file wakes `rm-restart-now.path`.
 - The Dispatcher restarts the window at once (`goodbye_quiet_s` 0), as a fresh Remote Control `CONDUCTOR`.
-- Only a live helper, the bridge or PAUSE holds the restart. PAUSE is the Dispatcher's stop-everything file (`state/PAUSE`).
+- Only a live helper, the bridge, PAUSE or text that the user has not sent holds the restart. PAUSE is the Dispatcher's stop-everything file (`state/PAUSE`).
 - A request that printed DEFERRED (live helpers) drains: it waits for the live helpers to end.
 - **A full handoff is written only when a keyboard sitting ends.**
 - When a handoff is written, the last message of the window says `HANDOFF READY`. `HANDOFF READY` is the whole line, or it starts a line and only a stamp follows it.
@@ -38,7 +39,7 @@
 
 ## Goodbye: what the user said, the drain and the checkpoint
 
-- No input cancels or delays the goodbye, the user's or any machine's. The kill does not wait for a reply in progress to finish. What the user sends after the goodbye lands in the Conductor log and the wake.
+- No sent input cancels or delays the goodbye, the user's or any machine's. Text that the user has not sent delays it. The kill does not wait for a reply in progress to finish. What the user sends after the goodbye lands in the Conductor log and the wake.
 - Live helpers never refuse a goodbye. After the goodbye, the window takes no ticket and spawns nothing.
 - When the last helper is done, end the turn.
 - **Checkpoint, so a drain never freezes the user.** A helper cannot outlive this window. A drain with long helpers has four steps, in this order.
@@ -65,7 +66,7 @@
 - A HANDOFF READY or goodbye still held 10 min after its request (`held_tell_s` 600) raises one alarm. Any other restart still held at `hold_alarm_s` raises the alarm. The alarm has the fixed id `restart:<SEAT>:held`. The alarm goes into the Conductor log, once per restart.
 - **The window hears it.** While a window's restart is refused (`restart/<SEAT>.refused.json`) or held, every prompt that the user sends that window carries the reason (`conductor_goodbye.py`, `seat_restart.restart_notice`).
 - When a prompt carries that reason, fix what the reason names, or tell the user in one line why the window stays open.
-- These hold the restart: a live helper, the bridge lock, the driver lock, PAUSE, and the user's reset switch.
+- These hold the restart: a live helper, the bridge lock, the driver lock, PAUSE, the user's reset switch, and text that the user has not sent.
 - Background commands of this window hold every restart but a goodbye (`seat_restart.conductor_holds`).
 - A dirty file that is not a ledger file holds the restart only when it stops the shard's publish.
 - The selftest for held and refused restarts is `selftest_seat_restart_held.py`.

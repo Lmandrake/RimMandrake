@@ -8,7 +8,8 @@
     "src/RimMandrake/rimflow/roles/messenger.md",
     "src/RimMandrake/Utils/messenger_loop.sh",
     "src/RimMandrake/Utils/install_wt_seat_profiles.py",
-    "src/RimMandrake/Utils/open_front.py"
+    "src/RimMandrake/Utils/open_front.py",
+    "src/RimMandrake/rimflow/seat_draft.py"
   ],
   "_why": "the owner's messenger window"
 }

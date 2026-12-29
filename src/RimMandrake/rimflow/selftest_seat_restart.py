@@ -49,6 +49,11 @@ import dispatcher as D  # noqa: E402
 import schedule_fixture as SF  # noqa: E402
 import seat_restart as SR  # noqa: E402
 
+# A simulated window has no Windows Terminal window to read: its input box is empty. selftest_unsent_draft.py holds the
+# cases of a box with text; this stand-in also serves each test that imports this module.
+SR.read_draft = lambda cfg, pid: dict(SR.SD.EMPTY)
+SR.SD.typed_at = lambda pid: None
+
 FAILS = []
 CLONE = os.path.join(TMP, "foundry")
 T0 = 1_000_000.0

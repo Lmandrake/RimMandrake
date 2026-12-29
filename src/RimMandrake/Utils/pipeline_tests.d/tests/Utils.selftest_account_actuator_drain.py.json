@@ -6,6 +6,7 @@
     "src/RimMandrake/Utils/account_plan.py",
     "src/RimMandrake/Utils/account_plan.seed.json",
     "src/RimMandrake/rimflow/detached_helper.py",
-    "design/specs/2026-11-20-account-drain/boundary.md"
+    "design/specs/2026-11-20-account-drain/boundary.md",
+    "src/RimMandrake/rimflow/seat_draft.py"
   ]
 }

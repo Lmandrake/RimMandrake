@@ -397,14 +397,37 @@ def t_messenger_restarts_small():
                                 "cache_read_input_tokens": tokens}}}) + "\n")
     killed = []
     write_tx(M.RESTART_TOKENS // 2)
-    out = M.stop_hook({"transcript_path": tx, "stop_hook_active": False}, kill=killed.append, window=lambda: 4242)
+    out = M.stop_hook({"transcript_path": tx, "stop_hook_active": False}, kill=killed.append, window=lambda: 4242,
+                      held=lambda pid: None)
     check(out is None and not killed and not os.path.exists(M.flag_path()), "messenger-restarts-small (under: nothing)")
     write_tx(M.RESTART_TOKENS + 10)
-    out = M.stop_hook({"transcript_path": tx, "stop_hook_active": False}, kill=killed.append, window=lambda: 4242)
+    out = M.stop_hook({"transcript_path": tx, "stop_hook_active": False}, kill=killed.append, window=lambda: 4242,
+                      held=lambda pid: None)
     check(isinstance(out, dict) and out.get("decision") == "block" and os.path.exists(M.flag_path()) and not killed,
           "messenger-restarts-small (over: one last line to him, the flag)", out)
-    out = M.stop_hook({"transcript_path": tx, "stop_hook_active": True}, kill=killed.append, window=lambda: 4242)
+    out = M.stop_hook({"transcript_path": tx, "stop_hook_active": True}, kill=killed.append, window=lambda: 4242,
+                      held=lambda pid: None)
     check(out is None and killed == [4242], "messenger-restarts-small (then the window ends)", killed)
+    # design/specs/2026-12-29-unsent-draft/boundary.md: text that he has not sent holds the messenger's restart too
+    del killed[:]
+    out = M.stop_hook({"transcript_path": tx, "stop_hook_active": True}, kill=killed.append, window=lambda: 4242,
+                      held=lambda pid: "unsent text")
+    check(out is None and not killed and not os.path.exists(M.flag_path()),
+          "messenger-keeps-an-unsent-draft (text before the end: no kill, the flag goes)", killed)
+    out = M.stop_hook({"transcript_path": tx, "stop_hook_active": False}, kill=killed.append, window=lambda: 4242,
+                      held=lambda pid: "unsent text")
+    check(out is None and not os.path.exists(M.flag_path()), "messenger-keeps-an-unsent-draft (no word of a restart)", out)
+    import seat_draft as SD
+    sent, saves, real = [], [], SD.save_window
+    SD.save_window = lambda *a: saves.append(a)
+    try:
+        for why, want in (("he typed in the window 3 s ago", []), (None, [4242])):
+            open(M.flag_path(), "w").close()
+            M.end_window(4242, tx, hold=lambda p, t: (why, dict(SD.EMPTY), None), kill=lambda p, s: sent.append(p), wait_s=0)
+            check(sent == want and os.path.exists(M.flag_path()) is (why is None) and len(saves) == len(want),
+                  "messenger-keeps-an-unsent-draft (read again before the signal, and saved: %s)" % why, (sent, saves))
+    finally:
+        SD.save_window = real
     loop = os.path.join(REPO, "src", "RimMandrake", "Utils", "messenger_loop.sh")
     stub = os.path.join(home, "stub.sh")
     with open(stub, "w") as f:

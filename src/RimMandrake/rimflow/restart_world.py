@@ -213,6 +213,8 @@ def patch(world):
     D.peek_ticket = lambda clone, seat: world.queue
     D.paused_now = lambda: None
     SR.paused_now = lambda: None
+    SR.read_draft = lambda cfg, pid: dict(SR.SD.EMPTY)      # a stub window has no Windows Terminal window to read
+    SR.SD.typed_at = lambda pid: None
     SR.bridge_reading = lambda seat: {"state": "MEASURED", "holders": []}
 
 

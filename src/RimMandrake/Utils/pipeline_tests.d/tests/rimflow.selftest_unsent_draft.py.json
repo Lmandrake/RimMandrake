@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_unsent_draft.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/seat_draft.py",
+    "src/RimMandrake/rimflow/seat_screens.ps1",
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/selftest_seat_restart.py",
+    "design/specs/2026-12-29-unsent-draft/boundary.md"
+  ],
+  "_why": "no program ends a seat window that holds text he did not send"
+}
