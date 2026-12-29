@@ -577,6 +577,49 @@
    }
   },
   {
+   "statement": "The regenerant cup, called regenerant brew in the game, is made from regenerant veil tissue and heals old injuries over the following days. It is a different preparation from the ageless brew that reverses age. [RMROTSPOR:110-142]",
+   "sources": {
+    "RMROTSPOR:110-142": {
+     "file": "src/RimMandrake/TheRot/Defs/ThingDefs_Items/RM_RotSporeKit_LivePreparations.xml",
+     "text": [
+      "       Grants RM_Bioregenerating (5 days, one permanent wound or chronic",
+      "       condition per day). The healing comp is on the HEDIFF, not here.",
+      "       ═══════════════════════════════════════════════════════════════════ -->",
+      "  <ThingDef ParentName=\"DrugBase\">",
+      "    <defName>RM_Tea_Bioregeneration</defName>",
+      "    <label>regenerant brew</label>",
+      "    <description>Veil tissue steeped just short of boiling, so the cells survive the cup. For a few days afterward the drinker's body treats every old injury as new work in progress, and finishes it properly.</description>",
+      "    <graphicData>",
+      "      <texPath>Things/Item/RM_Tea_Bioregeneration/RM_Tea_Bioregeneration</texPath>",
+      "      <graphicClass>Graphic_Single</graphicClass>",
+      "    </graphicData>",
+      "    <tickerType>Rare</tickerType>",
+      "    <stackLimit>5</stackLimit>",
+      "    <tradeability>Sellable</tradeability>",
+      "    <techLevel>Neolithic</techLevel>",
+      "    <socialPropernessMatters>true</socialPropernessMatters>",
+      "    <statBases>",
+      "      <MarketValue>640</MarketValue>",
+      "      <Mass>0.3</Mass>",
+      "      <DeteriorationRate>8</DeteriorationRate>",
+      "      <Nutrition>0</Nutrition>",
+      "    </statBases>",
+      "    <ingestible>",
+      "      <foodType>Liquor</foodType>",
+      "      <baseIngestTicks>300</baseIngestTicks>",
+      "      <ingestCommandString>Drink {0}</ingestCommandString>",
+      "      <ingestReportString>Drinking {0}.</ingestReportString>",
+      "      <outcomeDoers>",
+      "        <li Class=\"IngestionOutcomeDoer_GiveHediff\">",
+      "          <hediffDef>RM_Bioregenerating</hediffDef>",
+      "          <severity>1</severity>",
+      "        </li>",
+      "      </outcomeDoers>"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Off since 2026-12-22: the Unjoining rite with its purging draught, and the Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom on a far tile. [OFF:46]",
    "sources": {
     "OFF:46": {
@@ -600,12 +643,50 @@
    }
   },
   {
-   "statement": "The cup that takes years off a person gives five years the first time and works only once a year. It is \"darned hard to obtain even with pilgrimage\" (2026-09-17). [HISWORDS:997]",
+   "statement": "The ageless cup, called ageless brew in the game, takes five years off a person the first time and works only once a year. It is \"darned hard to obtain even with pilgrimage\" (2026-09-17). [HISWORDS:997] [RMROTSPOR:57-89]",
    "sources": {
     "HISWORDS:997": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-18T02:29:56Z@8977:ownerSaid\", \"at\": \"2026-09-18T02:29:56Z\", \"kind\": \"ledger\", \"words\": \"5 years first time, but only once every year. And it's darned hard to obtain even with pilgrimage.\", \"subjects\": [\"biome_the_rot\"], \"about\": \"five years the first time, only once a year, hard to obtain\", \"context\": \"The ticket is the live preparations of the Rot, which a pilgrimage can obtain.\", \"ticket\": \"ROT_LIVE_PREPARATIONS_1\"}"
+     ]
+    },
+    "RMROTSPOR:57-89": {
+     "file": "src/RimMandrake/TheRot/Defs/ThingDefs_Items/RM_RotSporeKit_LivePreparations.xml",
+     "text": [
+      "  <ThingDef ParentName=\"DrugBase\">",
+      "    <defName>RM_Tea_AgeReversal</defName>",
+      "    <label>ageless brew</label>",
+      "    <description>A thin, faintly warm liquor pressed from ageless cap flesh within minutes of cutting it. Drunk fresh, it unpicks years of accumulated damage in a single afternoon — and then the body is saturated, and will take nothing more from it for a year. Nobody has ever managed to carry a cup home.</description>",
+      "    <graphicData>",
+      "      <texPath>Things/Item/RM_Tea_AgeReversal/RM_Tea_AgeReversal</texPath>",
+      "      <graphicClass>Graphic_Single</graphicClass>",
+      "    </graphicData>",
+      "    <tickerType>Rare</tickerType>",
+      "    <stackLimit>5</stackLimit>",
+      "    <tradeability>Sellable</tradeability>",
+      "    <techLevel>Neolithic</techLevel>",
+      "    <socialPropernessMatters>true</socialPropernessMatters>",
+      "    <statBases>",
+      "      <MarketValue>820</MarketValue>",
+      "      <Mass>0.3</Mass>",
+      "      <DeteriorationRate>8</DeteriorationRate>",
+      "      <Nutrition>0</Nutrition>",
+      "    </statBases>",
+      "    <ingestible>",
+      "      <foodType>Liquor</foodType>",
+      "      <baseIngestTicks>300</baseIngestTicks>",
+      "      <ingestCommandString>Drink {0}</ingestCommandString>",
+      "      <ingestReportString>Drinking {0}.</ingestReportString>",
+      "      <humanlikeOnly>true</humanlikeOnly>",
+      "      <outcomeDoers>",
+      "        <li Class=\"RimMandrake.EnvironmentalHazards.RM_IngestionOutcomeDoer_AgeReversal\">",
+      "          <yearsReversed>5</yearsReversed>",
+      "          <satedHediff>RM_AgeReversalSated</satedHediff>",
+      "          <satedDurationTicks>3600000</satedDurationTicks>",
+      "          <humanlikeOnly>true</humanlikeOnly>",
+      "        </li>",
+      "      </outcomeDoers>"
      ]
     }
    }

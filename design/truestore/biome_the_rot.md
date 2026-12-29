@@ -41,12 +41,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - In the campaign the warm fungal soil can be dug and sold by ship to moisture farms. The digging sends distress through the fungus and brings its creatures. [DESIGN:184-187]
 - Nobody sells fuel in the Rot, and fuel here is for an emergency only. The wild blastpod can never be cultivated by Jawa, and lives only in hot caves. A power plant that runs on fungus is refused. [DESIGN:232-248]
 - PROPOSED (the design): fungal timber, fibre, mushroom leather and fungal medicine; milk and silk, and the animals that give them; and nothing brewed. [DESIGN:298-300]
+- The regenerant cup, called regenerant brew in the game, is made from regenerant veil tissue and heals old injuries over the following days. It is a different preparation from the ageless brew that reverses age. [RMROTSPOR:110-142]
 
 ## What he switched off, and what stays
 
 - Off since 2026-12-22: the Unjoining rite with its purging draught, and the Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom on a far tile. [OFF:46]
 - Stays: guilt for selling the Rot's treasures; the three symbionts; study of the gut-mother and the implant vat; the ageless cup; the regenerant cup with its grove and alarm; the pekk false fruit; the pale tree; the chittik's implanting bite; thrumbungus; Rot genes; the fungus growing basin; spore allergy; the spore cloud in other places. [OFF:47-48]
-- The cup that takes years off a person gives five years the first time and works only once a year. It is "darned hard to obtain even with pilgrimage" (2026-09-17). [HISWORDS:997]
+- The ageless cup, called ageless brew in the game, takes five years off a person the first time and works only once a year. It is "darned hard to obtain even with pilgrimage" (2026-09-17). [HISWORDS:997] [RMROTSPOR:57-89]
 - The pale tree gives no Force ability in the first version (2026-12-01). [HISWORDS:3092]
 - The plants that were purged on 2026-09-20 get no new versions. [WORDS:21]
 - Refused, and not to come back: a landed ship that slowly takes the Sheen, and warm mat that grows over the landing struts and holds the ship down (2026-10-02 and 2026-11-19). [DESIGN:285-292]
@@ -89,3 +90,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | RCHOICE | `old-designs:design/concepts/TheRot/rewrite_choices.md` |
 | NAMES | `design/Jawa/worldbuilding/biomes/rot_flora_fauna_names.md` |
 | ECO | `/home/mandrake/hansolo/concepts/TheRot/ECOSYSTEM_PASS.md` |
+| RMROTSPOR | `src/RimMandrake/TheRot/Defs/ThingDefs_Items/RM_RotSporeKit_LivePreparations.xml` |
