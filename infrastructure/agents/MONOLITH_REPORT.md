@@ -481,3 +481,13 @@ All in HanSolo `concepts/Balance/pass_2026-12/`:
 - Wear that weakens armour before it breaks is not built.
 
 **Not tested in game: every patch, the new ArmsDeeds dll, the great-hide rule.** The proof is a game on Archmagi, after the owner reads the pages. Tagging: every number above is [sim] unless marked [measured].
+
+## LIVING_WORLD: the attack is answered, 2026-12-29 4:25 AM PST
+
+A fresh Opus attacked law 1.0 between 2:20 and 3:37 AM. Its session ended before it wrote its report, so its findings were read from its own command record and each was re-run on the capture and the decompile. HanSolo main 934f6b2e7 holds `concepts/WholeGame/normalization_2026-12/LIVING_WORLD/ATTACK.md` (each finding repaired, or kept with its reason) and law 1.1. The branch `normalization-living-world` 77655de26 holds the patches regenerated on it: 936 operations, offline check 7 of 7 PASS. No game ran.
+- **The patch checker passed planted faults, and now fails them** [measured]. The attacker planted a wrong beast, a misspelled field and a kind that does not exist, and all six checks still said PASS. The new check 7 (structure) names all three.
+- **The count of a kind on a map had the wrong formula** [code, `WildAnimalSpawner.CommonalityOfAnimalNow`]. The game picks a kind by its commonality ÷ its group size, so the counts go as the commonality alone, and big herds had been overcounted (the Miasma 130 → 93 animals) [simulated]. The giants' commonalities are re-solved. The same ten countries still fail forage.
+- **The law no longer makes kept beasts wild.** Version 1.0 made the ikee, Yeku's pet, never-tame (0.02 → 1.0), and raised the loth-cat, the massiff, the strill and 57 more trainable or kept beasts. Now a beast whose text says it is kept, ridden or trained, or that is trainable to Advanced, keeps its own taming (81 beasts). Two more repairs:
+  - The hunter's food factor is the base game's: ×0.6, not ×0.8.
+  - The bands are the base game's own 10th to 90th percentile [measured]. At the old ×0.8 to ×1.25, the law would have moved 51 of the base game's own 115 beasts.
+- **Thin:** validate_patch.py did not rerun on this generation (it takes about an hour). The words that mark a kept beast are read by a regex over each beast's text. 157 beasts are classed by their numbers alone.
