@@ -53,7 +53,8 @@ file that is made from them), `src/RimMandrake/Utils/lore_find.py` (the three se
 ## PROMISES (each one is owed a test of the same name)
 
 - **another-name-finds-the-line.** A question that uses none of the page's own words for the thing finds the line through the
-  names table or by meaning.
+  names table or by meaning. A matched alias is also searched as the formal name and as a shorter name attested in its
+  cited facts, so a ruling written under an everyday name is found too.
 - **a-newer-ruling-stands-before-an-older-one.** Words of his that were replaced say so and name what replaced them, and they stand
   after those that hold.
 - **three-answers-are-kept-apart.** The first line says FOUND, NOTHING THAT SURELY ANSWERS IT, AFTER A FULL LOOK (the nearest

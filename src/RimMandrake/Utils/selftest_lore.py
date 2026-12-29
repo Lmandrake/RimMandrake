@@ -536,9 +536,36 @@ def t_damaged_model_falls_back_and_setup_repairs_it(self):
             self.assertEqual(model.read_bytes(), data)
 
 
+def t_an_alias_finds_facts_written_under_a_shorter_name(self):
+    # Danger: finding a faction's introduction under its formal name can hide a
+    # separate ruling which uses only its everyday name. The pair model here
+    # knows the everyday name, as the real model does for unfamiliar aliases.
+    distractions = ''.join('- Rule %d about crew and guests. [STORY:3]\n' % i for i in range(10))
+    page = PAGE.replace("## Keys", '- The Zor are desert nomads. [STORY:3]\n'
+                        '- A Zor cannot become crew. [STORY:3]\n' + distractions + '\n## Keys')
+    names = NAMES + [{"name": "The People of the Dunes", "kind": "people",
+                      "names": ["The People of the Dunes", "Sand Folk", "Zor"],
+                      "asked_as": [], "what": "Desert nomads.",
+                      "from": [{"page": "the_world.md", "words": "The Zor are desert nomads"}],
+                      "links": [], "not_the_same_as": []}]
+    self.write(self.rm, "design/truestore/the_world.md", page)
+    self.write(self.rm, "design/truestore/names/names.jsonl", self.lines(names))
+    self.commit(self.rm, "everyday name")
+    LI.refresh(self.rm)
+
+    class EverydayPairs:
+        def scores(self, question, texts):
+            return [12.0 if "zor" in question.lower() and "cannot become crew" in text else
+                    8.0 if "about crew and guests" in text else -9.0 for text in texts]
+
+    with patch.object(LM, "Pairs", EverydayPairs):
+        code, text = self.ask("Can Sand Folk become crew?")
+    self.assertIn("A Zor cannot become crew", self.part(text, "true"), text)
+
+
 def main():
     suite = unittest.TestSuite()
-    for test in (t_another_name_finds_the_line,
+    for test in (t_another_name_finds_the_line, t_an_alias_finds_facts_written_under_a_shorter_name,
                  t_a_newer_ruling_stands_before_an_older_one,
                  t_three_answers_are_kept_apart,
                  t_each_line_names_its_source,

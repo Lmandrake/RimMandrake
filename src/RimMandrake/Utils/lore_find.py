@@ -140,6 +140,28 @@ def rests_on(db, thing):
 TAKE = {"true": 30, "his": 30, "things": 10, "planet": 10, "open": 12, "design": 14}
 
 
+def name_questions(db, question, exact, things):
+    """Search an alias as both the formal name and the everyday name.
+
+    Appending a formal name leaves the unfamiliar alias dominating the pair
+    model. A separate ruling may use only a shorter name of the same thing.
+    Replace only names actually matched, longest first; never add a guessed name.
+    """
+    asks = [question]
+    for everyday in (False, True):
+        rewritten = " %s " % _named(question)
+        for i, alias in sorted(exact.items(), key=lambda item: -len(item[1])):
+            thing = things[i]
+            support = " " + " ".join(_named(r.text) for r in _load(db, rests_on(db, thing)).values()) + " "
+            attested = [n for n in thing.more["names"] if " %s " % _named(n) in support]
+            name = min(attested or [thing.who], key=lambda n: len(_named(n).split())) if everyday else thing.who
+            rewritten = rewritten.replace(" %s " % alias, " %s " % _named(name))
+        rewritten = rewritten.strip()
+        if rewritten and all(_named(q) != rewritten for q in asks):
+            asks.append(rewritten)
+    return asks
+
+
 def find(question, db=None, meaning=None, pairs=None, words_only=False):
     """-> {"parts": {part: [Row]}, "old": count, "blind": [why], "meta": dict}. words_only: the plain word search, to compare."""
     db = db or LI.open_file()
@@ -157,13 +179,10 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
         blind.append(m["no_solo"])
     exact = by_name(db, question)
     ranked["things"].insert(0, list(exact))
-    asks = [question]
-    for i, thing in _load(db, exact).items():       # the same question with the thing's first name in it
-        if _named(thing.who) != exact[i]:
-            asks.append("%s (%s)" % (question, thing.who))
-    if len(asks) > 1:
+    asks = name_questions(db, question, exact, _load(db, exact))
+    for ask in asks[1:]:
         for p, (k, marks) in kinds.items():
-            ranked[p].append(by_word(db, words_of(asks[-1]), k, TAKE[p], marks))
+            ranked[p].append(by_word(db, words_of(ask), k, TAKE[p], marks))
     try:
         meaning = meaning or Meaning(db)
         near = meaning.near(asks[-1], "near", 160)
@@ -183,7 +202,8 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
         blind.append("the search by meaning: %s" % e)
         pairs = None
     things = _load(db, _join(ranked["things"], TAKE["things"]))
-    told = dict(zip(things, pairs.scores(question, [LI.embed_text("name", t.head, t.text, json.dumps(t.more)) for t in things.values()]))) if pairs else {}
+    texts = [LI.embed_text("name", t.head, t.text, json.dumps(t.more)) for t in things.values()]
+    told = {i: max(scores) for i, *scores in zip(things, *(pairs.scores(q, texts) for q in asks))} if pairs else {}
     lent = {}                   # a line that a named thing rests on answers a question that names the thing
     for i, thing in things.items():
         worth = told.get(i, 0.0)
@@ -194,7 +214,7 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
     if pairs:
         ids = list(rows)
         texts = ["%s. %s" % (rows[i].head, rows[i].text) for i in ids]
-        told.update({i: max(s) + WEIGHT * (like.get(i, 0.55) - 0.55) for i, *s in zip(ids, *(pairs.scores(q, texts) for q in dict.fromkeys((question, asks[-1]))))})
+        told.update({i: max(s) + WEIGHT * (like.get(i, 0.55) - 0.55) for i, *s in zip(ids, *(pairs.scores(q, texts) for q in asks))})
     out = collections.defaultdict(list)
     for p in PARTS:
         order = _join(ranked[p], 999)
