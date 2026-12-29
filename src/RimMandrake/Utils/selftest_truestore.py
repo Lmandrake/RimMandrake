@@ -332,6 +332,34 @@ print(json.dumps([m for r in E.DH._truestore().answers() for m in r["missing"]])
 """
 
 
+def t_a_cited_ticket_is_read_where_it_stands_now():
+    live, closed = "infrastructure/state/items/THE_CLAN_1.md", "infrastructure/state/items/closed/THE_CLAN_1.md"
+    root = tree()
+    write(root, live, "\n".join(LORE) + "\n")
+    with open(os.path.join(root, JAWA), encoding="utf-8") as fh:
+        text = fh.read()
+    TP.pin(write(root, JAWA, text.replace("design/lore.md", live)), root)
+    git(root, "init", "-q")
+
+    def landed(what):
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", what)
+        return git(root, "rev-parse", "HEAD")
+    cites = landed("the page cites a ticket")
+    os.makedirs(os.path.dirname(os.path.join(root, closed)))
+    git(root, "mv", live, closed)
+    shut = landed("close the ticket")
+    chk(not TP.findings(os.path.join(root, JAWA), root)[0], "a page stays green when a ticket that it cites closes")
+    chk(TS.after_publish(root, cites, shut, shut) == "", "the close of a cited ticket warns of nothing")
+    chk(TS.after_publish(root, shut, cites, cites) == "", "nor does its reopen")
+    write(root, closed, "# Lore\nFive founders.\n")
+    edited = landed("edit the closed ticket")
+    text = TS.after_publish(root, shut, edited, edited)
+    chk("WARNING" in text and "THE_CLAN_1.md:2" in text, "an edit of a closed ticket that a page cites warns: %r" % text)
+    git(root, "rm", "-q", closed)
+    chk(TP.findings(os.path.join(root, JAWA), root)[0], "a ticket in neither folder is red")
+
+
 def t_the_form_check_asks_for_the_line():
     import job_result as JR
     root = tree()
@@ -601,7 +629,7 @@ def main():
                t_one_log_line_for_a_changed_source, t_a_page_that_cannot_be_read_is_told,
                t_a_source_in_another_repo_is_read_at_its_origin_main,
                t_a_ruled_line_whose_source_holds_no_words_of_his_is_red,
-               t_a_key_may_name_a_retired_file, t_a_landing_that_changes_a_cited_line_warns, t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
+               t_a_key_may_name_a_retired_file, t_a_landing_that_changes_a_cited_line_warns, t_a_cited_ticket_is_read_where_it_stands_now, t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
                t_one_command_prints_both_counts,
                t_a_long_unbroken_text_costs_no_minutes, t_a_run_from_before_the_rename_is_still_heard, t_an_old_name_is_told,
                  t_a_jawa_job_names_the_jawa_page,

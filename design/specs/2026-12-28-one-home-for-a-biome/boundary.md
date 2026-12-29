@@ -50,6 +50,9 @@ the run) and `harness/start_run.sh` (writes the findings to the run's inbox).
 - **a-biome-page-with-no-place-is-red.** A new `biome_*.md` page is red until `places` names it.
 - **a-page-that-cites-a-removed-file-is-red.** A Truestore page whose key names a file of this repo that is not in the
   live tree is red, and the finding gives the `retire` command.
+- **a-page-that-cites-a-closed-ticket-is-green.** A close moves the text of a ticket from `infrastructure/state/items/` to
+  `infrastructure/state/items/closed/`, and a reopen moves it back. A key that names either place is green while the file
+  stands in one of them. Red on the base: the close of `RAKATAN_ARCHOTECH_MACHINES_1` made this check red on main (2026-12-28).
 - **a-concept-is-judged-like-a-page.** `concept` reads every top-level `.md` of the folder for marks.
 - **a-concept-not-read-against-the-page-is-red.** A concept of a biome with no reading record, or whose Truestore page
   has gained, lost or changed a statement that is not PROPOSED since the reading, is red. The finding lists the statements.

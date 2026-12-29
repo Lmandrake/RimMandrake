@@ -465,6 +465,7 @@ def after_publish(top, base, head, sha):
     if rc:
         raise TP.CouldNotLook("git could not compare %s and %s" % (base[:12], head[:12]))
     changed = set(names.split("\0"))
+    keys = {place for name in changed for place in TP.places(name)}     # a key can name a ticket where it stood before its close
 
     def landed(path):
         rc, text = TP.git(top, "show", "%s:%s" % (sha, path))
@@ -475,9 +476,9 @@ def after_publish(top, base, head, sha):
     out = []
     for full in TP.page_files(top):
         page = "%s/%s" % (TP.PAGES, os.path.basename(full))
-        if not changed & set(TP.parse(full)[0].values()):
+        if not keys & set(TP.parse(full)[0].values()):
             continue
-        reds = [r for r in TP.findings(full, top, landed)[0] if r.get("file") in changed]
+        reds = [r for r in TP.findings(full, top, landed)[0] if r.get("file") in keys]
         if reds:
             out.append("WARNING: this landing leaves a Truestore page red. %s: %s. %s." % (page, _changed(reds), _repair(page)))
     found = old_names(top, sha, only=sorted(changed - {""}))

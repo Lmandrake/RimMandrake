@@ -310,6 +310,35 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("now:    Five founders.", out)
 
+    def test_a_cited_ticket_that_closed_or_reopened_stays_green(self):
+        # 2026-12-28: a close moved a cited ticket's text to items/closed/, two pages went red, and main was red with them
+        live, closed = ("infrastructure/state/items/%sTHE_CLAN_1.md" % part for part in ("", "closed/"))
+        self.write_page(PAGE.replace("design/lore.md", live))
+        for path in (live, closed):
+            os.makedirs(os.path.dirname(os.path.join(self.root, path)), exist_ok=True)
+        with open(os.path.join(self.root, live), "w", encoding="utf-8") as f:
+            f.write("\n".join(LORE) + "\n")
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        os.rename(os.path.join(self.root, live), os.path.join(self.root, closed))
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 0, out)
+        self.assertIn("0 red, 0 moved", out)
+        self.assertIn("LORE:2  Six founders.", self.run_tool("show", self.page)[1])
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        with open(truestore_page.lock_path(self.page), encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["repairs"], [])       # a close is no repair of the page
+        self.write_page(PAGE.replace("design/lore.md", closed))
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        os.rename(os.path.join(self.root, closed), os.path.join(self.root, live))
+        self.assertEqual(self.run_tool("check")[0], 0)          # a reopened ticket goes back
+        with open(os.path.join(self.root, live), "w", encoding="utf-8") as f:
+            f.write("\n".join(["# Lore", "Five founders."] + LORE[2:]) + "\n")
+        self.assertIn("now:    Five founders.", self.run_tool("check")[1])     # moved and changed: red
+        os.remove(os.path.join(self.root, live))
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("the source file is gone: " + closed, out)
+
     def retired(self, folder, name, text):
         """A repo at `folder` whose tag old-designs holds `name`, and whose live tree lost it."""
         full = os.path.join(folder, name)

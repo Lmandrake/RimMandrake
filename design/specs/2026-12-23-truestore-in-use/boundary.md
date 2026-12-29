@@ -62,6 +62,9 @@ In `~/hansolo`: `harness/truestore_note.py`, called by `harness/solo_loop.sh` an
   not at the tag is red. `truestore_page.py retire <file>...` changes the keys and the locks, and refuses when a cited text is
   not at the tag. `./old-designs` reads the tag. A cited line in which the path of such a file now reads `old-designs:<path>`
   is no changed line.
+- **a-cited-ticket-is-read-where-it-stands-now.** A key that names a ticket under `infrastructure/state/items/` is read in
+  `items/` or in `items/closed/`, whichever holds the ticket now. The close or the reopen of a cited ticket makes no page
+  red and warns of nothing. A changed text, or a ticket in neither folder, is red.
 - **a-landing-that-changes-a-cited-line-warns.** `./publish` prints the red page after a landing that changed a file the
   page cites, prints nothing for another landing, and never changes its exit code.
 - **a-ruled-line-whose-source-holds-no-words-of-his-is-red.** On a page that carries the sentence "Each RULED line on this

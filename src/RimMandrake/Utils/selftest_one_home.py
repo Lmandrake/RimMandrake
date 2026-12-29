@@ -171,6 +171,17 @@ def t_a_page_that_cites_a_removed_file_is_red():
         want(t.run("check"), 0)
 
 
+def t_a_page_that_cites_a_closed_ticket_is_green():
+    """A close moves the text of a ticket to items/closed/, and a reopened ticket goes back: neither removes the file."""
+    live, closed = "infrastructure/state/items/THE_LAND_1.md", "infrastructure/state/items/closed/THE_LAND_1.md"
+    for cites, stands in ((live, closed), (closed, live)):
+        with Tree() as t:
+            t.put("design/truestore/biome_wastes.md", WASTES.replace("`design/rules.md`", "`%s`" % cites))
+            want(t.run("check"), 1, "biome_wastes.md cites " + cites)
+            t.put(stands, "The rule.\n")
+            want(t.run("check"), 0)
+
+
 def t_a_concept_is_judged_like_a_page():
     with Tree() as t:
         want(t.run("read", "Warscar", t.concept), 0)
@@ -227,6 +238,7 @@ def main():
     t_a_mark_whose_truth_changed_is_red()
     t_a_biome_page_with_no_place_is_red()
     t_a_page_that_cites_a_removed_file_is_red()
+    t_a_page_that_cites_a_closed_ticket_is_green()
     t_a_concept_is_judged_like_a_page()
     t_a_concept_not_read_against_the_page_is_red()
     t_read_records_only_a_clean_concept()
@@ -235,7 +247,7 @@ def main():
     t_a_short_pointer_with_a_design_fact_is_red()
     t_an_unrelated_denial_does_not_excuse_a_mark()
     t_his_words_are_his()
-    print("PASS: 18 tests")
+    print("PASS: 19 tests")
 
 
 if __name__ == "__main__":

@@ -26,6 +26,8 @@ Promises, each with its test in selftest_truestore_page.py:
   * a missing page, lock or source file is never green: a missing source is red, a missing page or lock is exit 2;
   * a key `old-designs:<path>` is read at the tag, in this repo and in another; a file that is not at the tag is red, and
     a repo that cannot give the tag is exit 2; `retire` refuses a file when a cited text is not the text at the tag;
+  * a cited ticket (infrastructure/state/items/<ID>.md) is read where it stands now, also after a close moved its text to
+    items/closed/ or a reopen moved it back; a ticket whose text changed, or that stands in neither folder, is red;
   * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike;
   * on a page that holds the line HIS_WORDS_ONLY, a statement that does not start PROPOSED, DELEGATED, BUILT or OPEN is
     red when no line that it cites holds his own words (a quotation, or a ledger or said row that records his words);
@@ -54,6 +56,7 @@ POINTER = re.compile(r"\[([A-Z]+):(\d+)(?:-(\d+))?\]")
 HIS_WORDS_ONLY = "Each RULED line on this page cites his own words."
 NOT_RULED = re.compile(r"(PROPOSED|DELEGATED|BUILT|OPEN)\b")
 OLD = "old-designs:"        # before the path of a key: the file stands at this tag, not in the live tree
+TICKET = re.compile(r"infrastructure/state/items/(closed/)?([^/]+\.md)")
 KEY_ROW = re.compile(r"^\|\s*([A-Z]+)\s*\|\s*`([^`]+)`\s*\|\s*$")
 
 
@@ -78,6 +81,31 @@ def text_lines(text):
 def live(path):
     """-> the path of a key without the mark of a retired file."""
     return path[len(OLD):] if path.startswith(OLD) else path
+
+
+def places(path):
+    """-> the paths at which the file of a key can stand, the path of the key first. `rimflow close` moves the text of a
+    ticket to items/closed/ and a reopen moves it back, and neither changes what the page rests on."""
+    ticket = TICKET.fullmatch(path)
+    if not ticket:
+        return [path]
+    return [path, "infrastructure/state/items/%s%s" % ("" if ticket.group(1) else "closed/", ticket.group(2))]
+
+
+def stands(root, path):
+    """-> True when the file of a key is in the live tree of `root`."""
+    return any(os.path.isfile(os.path.join(root, p)) for p in places(path))
+
+
+def source_lines(root, path, read=None):
+    """-> the lines of the file of a key, or None when it is gone. `read`: see cited."""
+    read = source_reader(root) if path.startswith(OLD) or not read else read
+    for place in places(path):
+        try:
+            return read(place)
+        except OSError:
+            continue
+    return None
 
 
 def old_lines(root, path):
@@ -155,10 +183,7 @@ def cited(root, keys, pointer, cache, read=None):
         raise LookupError("the page's key table has no key %s" % key)
     path = keys[key]
     if path not in cache:
-        try:
-            cache[path] = (source_reader(root) if path.startswith(OLD) or not read else read)(path)
-        except OSError:
-            cache[path] = None
+        cache[path] = source_lines(root, path, read)
     source = cache[path]
     if source is None:
         raise LookupError("the source file is gone: %s" % path)
@@ -195,7 +220,7 @@ def moved_to(source, text):
 
 def at_the_tag(root, source):
     """-> True when the text that a lock holds stands in the retired copy of its file: the file was retired, not changed."""
-    if os.path.exists(os.path.join(root, live(source["file"]))):
+    if stands(root, live(source["file"])):
         return False
     try:
         return moved_to(old_lines(root, source["file"]), source["text"]) is not None
@@ -218,10 +243,7 @@ def repairs_before(page, root, cache):
     for source in held:
         path = source["file"]
         if path not in cache:
-            try:
-                cache[path] = source_reader(root)(path)
-            except OSError:
-                cache[path] = None
+            cache[path] = source_lines(root, path)
         if (cache[path] is None or moved_to(cache[path], source["text"]) is None) and not at_the_tag(root, source):
             changed.add(path)
     rows = list(lock.get("repairs") or [])

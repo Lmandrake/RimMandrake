@@ -164,7 +164,7 @@ def check(root):
         found += [mark_finding(page, *hit, data) for hit in wrong_marks(data, p, read(os.path.join(root, page)))]
     for page in TP.page_files(root):
         for path in TP.parse(page)[0].values():
-            if not path.startswith((TP.OLD, "/", "~")) and not os.path.isfile(os.path.join(root, path)):
+            if not path.startswith((TP.OLD, "/", "~")) and not TP.stands(root, path):
                 found.append("%s cites %s, which is not in the live tree\n    REPAIR: python3 src/RimMandrake/Utils/truestore_page.py retire %s" % (
                     os.path.relpath(page, root), path, path))
     return found
