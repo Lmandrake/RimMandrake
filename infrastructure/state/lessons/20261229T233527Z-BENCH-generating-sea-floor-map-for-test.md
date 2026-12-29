@@ -1,0 +1,1 @@
+Generating a sea floor map for a test or picture: first set the SURFACE world tile of the same id to the sea biome, then generate on RM_SeabedLayer. Without it the floor takes its identity from whatever biome is above (the Chill floor grew 164 plants with a wrong identity and 0 with the right one, 2026-12-29).
