@@ -568,7 +568,7 @@
    }
   },
   {
-   "statement": "The finger-like tendrils of the twitching puffer are the one food from the plants, and they go on twitching in the bowl for hours. Prenna lace is the one cloth. Nothing here gives wood: \"stop giving wood\" (his card of 2026-10-17). [DESIGN:147-150]",
+   "statement": "The finger-like tendrils of the twitching puffer are the one food from the plants, and they go on twitching in the bowl for hours. [DESIGN:147-150] [DESIGN:147]",
    "sources": {
     "DESIGN:147-150": {
      "file": "old-designs:design/concepts/LanternDeeps/design.md",
@@ -577,6 +577,53 @@
       "  bowl for hours, *\"the squirming bowl that is not alive\"*; the puffer itself *\"has no more mind than a heart",
       "  valve\"*), and prenna lace is its one cloth. The other fungi feed the animals. There is no timber: thrakk and",
       "  vellok stopped giving wood on his card of 2026-10-17 (*\"stop giving wood\"*)."
+     ]
+    },
+    "DESIGN:147": {
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The larder and the loom.** Puffer tendrils are the cave's one table food as built (they go on twitching in the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing in the Lantern Deeps gives wood: \"stop giving wood\" (his card of 2026-10-17). [DESIGN:147-150] [DESIGN:149-150]",
+   "sources": {
+    "DESIGN:147-150": {
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The larder and the loom.** Puffer tendrils are the cave's one table food as built (they go on twitching in the",
+      "  bowl for hours, *\"the squirming bowl that is not alive\"*; the puffer itself *\"has no more mind than a heart",
+      "  valve\"*), and prenna lace is its one cloth. The other fungi feed the animals. There is no timber: thrakk and",
+      "  vellok stopped giving wood on his card of 2026-10-17 (*\"stop giving wood\"*)."
+     ]
+    },
+    "DESIGN:149-150": {
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
+     "text": [
+      "  valve\"*), and prenna lace is its one cloth. The other fungi feed the animals. There is no timber: thrakk and",
+      "  vellok stopped giving wood on his card of 2026-10-17 (*\"stop giving wood\"*)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Prenna lace is the one cloth of the Lantern Deeps. [DESIGN:147-150] [DESIGN:149]",
+   "sources": {
+    "DESIGN:147-150": {
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **The larder and the loom.** Puffer tendrils are the cave's one table food as built (they go on twitching in the",
+      "  bowl for hours, *\"the squirming bowl that is not alive\"*; the puffer itself *\"has no more mind than a heart",
+      "  valve\"*), and prenna lace is its one cloth. The other fungi feed the animals. There is no timber: thrakk and",
+      "  vellok stopped giving wood on his card of 2026-10-17 (*\"stop giving wood\"*)."
+     ]
+    },
+    "DESIGN:149": {
+     "file": "old-designs:design/concepts/LanternDeeps/design.md",
+     "text": [
+      "  valve\"*), and prenna lace is its one cloth. The other fungi feed the animals. There is no timber: thrakk and"
      ]
     }
    }

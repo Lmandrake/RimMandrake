@@ -43,7 +43,9 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The gembug looks like a chip of the crystal wall on legs, and its shell turns a blade better than any other in the caves. The soulchime is a slow grub in a brown shell whose cry inside the head drops everyone near it. The megapleura is a gentle, armoured crawler as big as a cow. [DRINKER:7] [DRINKER:414] [DRINKER:544]
 - Two living things are crystal itself. The Creep is a crust that grows towards whoever lies still, and the cleaver is a fast hunter made of blades. [CRYSTAL:14] [CRYSTAL:126]
 - The plants, most of them fungi and none in need of a sun, are the thrakk cap, the ossk bramble, the vellok reed, the twitching puffer, prenna lace, mycelium, the nurrik gill, the quorr fern, the zivvit taper, the kuvra spout and the brellik bulb. [CHOICES:252] [CHOICES:282]
-- The finger-like tendrils of the twitching puffer are the one food from the plants, and they go on twitching in the bowl for hours. Prenna lace is the one cloth. Nothing here gives wood: "stop giving wood" (his card of 2026-10-17). [DESIGN:147-150]
+- The finger-like tendrils of the twitching puffer are the one food from the plants, and they go on twitching in the bowl for hours. [DESIGN:147-150] [DESIGN:147]
+- Nothing in the Lantern Deeps gives wood: "stop giving wood" (his card of 2026-10-17). [DESIGN:147-150] [DESIGN:149-150]
+- Prenna lace is the one cloth of the Lantern Deeps. [DESIGN:147-150] [DESIGN:149]
 
 ## What a crew takes away
 
