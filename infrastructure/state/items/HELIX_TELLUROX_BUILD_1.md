@@ -15,7 +15,7 @@ biome, different mechanic, no shared batching value.
 
 ## Where "Helix" actually is (looked up, not guessed)
 
-`design/Jawa/worldbuilding/FACTION_SPEC.md` §9 and
+`old-designs:design/Jawa/worldbuilding/FACTION_SPEC.md` §9 and
 `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` §7a (settlement
 table): the **Ascendant Helix** (`Jawa_AscendantHelix`) is the campaign's
 genome-engineering faction — "a religion of engineered improvement" doctrine
@@ -126,7 +126,7 @@ temp path before touching the real file, never a full allocator re-run.
 🔴 **`HorrorWastes` (the donor def from Horrors (Continued)) no longer holds any
 painted world tiles** — its ~2,338 tiles were dissolved 2026-09-07 into
 `RUT_SleepingIce`/`BiomeGRimond`/`AB_PropaneLakes`
-(`design/Jawa/worldbuilding/horrorwastes_dissolve_execution.md`), whose own
+(`old-designs:design/Jawa/worldbuilding/horrorwastes_dissolve_execution.md`), whose own
 "Cast re-homing" section already ruled the cast-roster successor as
 `BiomeGRimond` (68% tile plurality + `the_blue_desert.md`'s "the Horrors' host"
 framing) — which the 2026-09-07 world-switch then repainted to `RUT_BlueDesert`.

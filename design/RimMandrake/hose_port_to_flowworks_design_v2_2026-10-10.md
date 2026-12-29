@@ -117,7 +117,7 @@ Why this split and not "delete one":
 - Deleting `RM_LiquidHose` would delete FlowWorks' only working liquid line (the `machinery_hoses` chain,
   `FlowWorks/northstar/extensions.py:1960`). Deleting the reel would delete the owner-reviewed object.
 - **Lineage (S1).** `RM_LiquidHose` was built as the liquids framework's `RM_HoseSpool` (`RM_LiquidLogistics.xml:4-6`;
-  `design/RimMandrake/liquids_framework_design.md:177-181`: "fast-build, cheap, fragile … with a length cap", deployed
+  `old-designs:design/RimMandrake/liquids_framework_design.md:177-181`: "fast-build, cheap, fragile … with a length cap", deployed
   "from shore to ship tank" in the tanker raid). That portable, length-capped, deploy-and-wind-back role is the reel's.
   So after the port the reel is the pillar's spool, and `RM_LiquidHose` becomes the permanent pipe the owner asked for
   on 10-04; its provisional fragile numbers (30 HP, 1 steel) are retuned as a permanent pipe at step 5 (still PROVISIONAL).
@@ -248,7 +248,7 @@ reload re-stamps within one cycle, and the saved state machine `rmHoseState` alr
 - It holds no liquid of its own (no in-hose volume, no spill when cut). Liquid is a tank-ledger transfer, as everywhere
   else in FlowWorks.
 - An open nozzle lying in a pond or channel is not a pump intake/outlet. That is the tanker-raid shape
-  (`design/RimMandrake/liquids_framework_design.md:177-181`, "hose from shore to ship tank") and is offered as an optional
+  (`old-designs:design/RimMandrake/liquids_framework_design.md:177-181`, "hose from shore to ship tank") and is offered as an optional
   later increment (§10 step 9, open question 3).
 
 ## 5. File-by-file move
@@ -453,7 +453,7 @@ already has. Removing GSS no longer touches hoses at all (today it does). The GS
 - **Shared contract:** `_Shared/SlackGeometry/DrawOrder.cs` — overhead spans (GSS) above hoses (FlowWorks) above cords (GSS).
   Both mods compile the same constants, so the stacking holds with either, both or neither present. The live row
   `RL9_overhead_drawn_over_hose` (`proof_all.py:90`) becomes a cross-mod row run only with both active.
-- **Soft cross-mod niceties stay soft.** GS-2 / X-7 (a live fallen wire igniting spilled fuel, `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md:83,147`)
+- **Soft cross-mod niceties stay soft.** GS-2 / X-7 (a live fallen wire igniting spilled fuel, `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md:83,147`)
   already plan a by-name lookup of `RM_LiquidFire.IgniteNow`; nothing here changes that.
 
 ## 8. Mod Settings in FlowWorks

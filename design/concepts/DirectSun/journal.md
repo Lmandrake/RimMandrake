@@ -21,8 +21,8 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 - **Design Version:** 0.1.0, open (`version/VERSION.json`). No locked design. The proposed vision and bars:
   `admission_proposal.md` (a proposal for the Designer and the owner, not a lock).
 - **Open question he named (2026-11-26):** merged into Baroque Biomes, or stand-alone. Recorded, not answered.
-- **Design input:** `design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`,
-  `design/RimMandrake/tree_shade_model_2026-10-19.md`, `design/RimMandrake/sun_and_shade_modularity_2026-10-19.md`,
+- **Design input:** `old-designs:design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`,
+  `old-designs:design/RimMandrake/tree_shade_model_2026-10-19.md`, `old-designs:design/RimMandrake/sun_and_shade_modularity_2026-10-19.md`,
   `design/RimMandrake/shadecraft_lessons_design_2026-10-31.md` (written before the pipeline; input, not settled).
 - **Designer item:** RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE.
 - **Next:** the Conductor brings the questions to the owner; then the move from intake to the Designer.

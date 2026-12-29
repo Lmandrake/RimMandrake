@@ -1,7 +1,7 @@
 # WARSCAR_TOTCHAK_WAKES_1 — the embankment that breathes: the totchak sleeps in the Last Line and eats walls
 
 From `WARSCAR_BEDAZZLE_SITTING_1`. Design source:
-`design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §2.3. Ruled turn 2: the woken
+`old-designs:design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §2.3. Ruled turn 2: the woken
 totchak eats **ruins AND player walls**. Body and art: `WARSCAR_FREE_TIER_BODY_1`.
 
 ## spec

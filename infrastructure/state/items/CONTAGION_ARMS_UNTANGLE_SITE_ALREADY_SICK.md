@@ -1,6 +1,6 @@
 # CONTAGION_ARMS_UNTANGLE_SITE_ALREADY_SICK
 
-Filed by BENCH 2026-10-16 (sites tooling b4d14d44c8). Packet: `design/RimMandrake/biome_sprint_kickoff_2026-10-15.md`
+Filed by BENCH 2026-10-16 (sites tooling b4d14d44c8). Packet: `old-designs:design/RimMandrake/biome_sprint_kickoff_2026-10-15.md`
 §1.2 row 2; live order `Transient/biome_sprint_live_order_2026-10-16.md` step 4.
 
 ## Mechanism (read first)

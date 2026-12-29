@@ -45,7 +45,7 @@ files are unchanged; a later step merges these amendments.
    - The 2026-09-02 lightsaber "STAYS UPSTREAM" card was left as an open question.
    - The 2026-09-11 Archon rename ruling was missed.
    - The mechanoid ruling is cited to `V2_DREAMS.md`, which does not contain it. It is in
-     `design/Jawa/droid_ruling.md:190-194`.
+     `old-designs:design/Jawa/droid_ruling.md:190-194`.
 5. **`retirement_cost.dependants` was filled with the wrong things:** dependencies (niceresearchtab,
    searchablemenus) and patchers (factionterritories).
 6. **Def census blind spot:** the btd KotOR VGE pack declares 0 defs, but it has 7 defs in a folder gated by

@@ -13,7 +13,7 @@
 
 ## the concept sheet's phase ruling (what falls)
 
-`design/Jawa/worldbuilding/worldgen_interactive_def.md:151-155,177-179` (owner, 2026-08-16; echoed in
+`old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md:151-155,177-179` (owner, 2026-08-16; echoed in
 `worldgen_interactive_build_concepts.md:40-44`): propane liquid −188…−42 °C · ammonia liquid −78…−33 · ethane
 liquid −183…−87; the antipodal point carries solid ammonia ice and solid CO₂; every other gas stays gaseous; the
 nightside gets no rain and no WATER snow, "but ammonia, propane and ethane may fall there as rain or snow".

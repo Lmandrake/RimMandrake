@@ -1,7 +1,7 @@
 # Fluff cuts, 2026-10-23: the veto digest
 
 **Authority:** the owner's question card on `BIOME_MECHANICS_JUDGE_FLUFF_ON_TRIAL`: *"How do you want to rule on the rest? → I cut, you veto (Recommended)"*.
-**Source of the opinions:** `design/RimMandrake/special_mechanics_review_2026-10-22.md`. Each "why" below is that row's own opinion.
+**Source of the opinions:** `old-designs:design/RimMandrake/special_mechanics_review_2026-10-22.md`. Each "why" below is that row's own opinion.
 **Before acting, every row was re-checked against the code.** Rows whose facts had gone stale were skipped and are listed at the end.
 
 Nothing was deployed. Every cut can be restored from git:
@@ -171,7 +171,7 @@ These rows were decided by the agent under his card rather than asked (`FLUFF_AS
 
 - **Wasteland #11, Throat Cask.** It stays as built, but it is no longer counted as Wasteland content. It ships in the RimUtinni companion `src/RimUtinni/WasteRun` as campaign content, and the Wasteland walk does not cite it. **Correction:** this digest said `STENCHLANDS_THROAT_CASK_1` awaited him. That was wrong: the item is done, closed at `f6a8a6016`.
 
-## Rites, already v2 per `design/RimMandrake/v2_nine_rituals.md` (left untouched)
+## Rites, already v2 per `old-designs:design/RimMandrake/v2_nine_rituals.md` (left untouched)
 
 - Nightside Ice #10 (Cold Ledger)
 - Warscar #17 (Open Boast)

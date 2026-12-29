@@ -11,6 +11,6 @@ leaf `biome_def_declared`.
 The acceptance test below passes; `selftest_contagion.py` still passes; the Contagion DLL builds.
 
 ## criteria
-Acceptance test: absence arm of the offline leaf `biome_def_declared` (design/concepts/Contagion/tree.json): the workerClass named in
+Acceptance test: absence arm of the offline leaf `biome_def_declared` (old-designs:design/concepts/Contagion/tree.json): the workerClass named in
 RM_Contagion.xml scores -100 or less for any tile (source read of GetScore), and `biomeRarityFactor` appears in no
 Contagion .cs file: 2 passes. Fails on the base (GetScore returns r.baseScore; biomeRarityFactor at RM_ContagionMod.cs:22).

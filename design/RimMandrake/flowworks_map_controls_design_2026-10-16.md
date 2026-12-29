@@ -31,7 +31,7 @@ keeps doing its job.** That gap is what Source and Sink fill, and what the list 
 | ExplosiveGrowth soak (`RM_SoakSources.cs`, `ExplosiveGrowthAPI.Soak`) + debug "Soak 5x5 here" | soak from flood and irrigated dug cells | one-click; no standing soak zone |
 | WeatherSuite (`RM_WeatherKernel`, game conditions) | map-wide weather/conditions | weather is map-wide in vanilla; no local zone |
 | RiverWorks folder | empty shell (only `__pycache__`); river work lives in FlowWorks `Rivers/` | nothing to reuse there |
-| **Inhabited** (`src/RimMandrake/Inhabited`, design `design/Jawa/bridge/INHABITED_DESIGN.md`) | PLACE / CAST / ROUTE / FATE: hand-made places on world tiles (`Templates/*.txt`, e.g. `deepwater_cistern_hall`, `deepwater_hydroponics_bay`; PlaceDef `RM_InhabitedPlace_WaterHold`) with a persistent cast living a daily route | its water places are static terrain: a "water hold" holds water only as paint; nothing keeps a cistern full, runs a fountain, or drains a bath on a schedule |
+| **Inhabited** (`src/RimMandrake/Inhabited`, design `old-designs:design/Jawa/bridge/INHABITED_DESIGN.md`) | PLACE / CAST / ROUTE / FATE: hand-made places on world tiles (`Templates/*.txt`, e.g. `deepwater_cistern_hall`, `deepwater_hydroponics_bay`; PlaceDef `RM_InhabitedPlace_WaterHold`) with a persistent cast living a daily route | its water places are static terrain: a "water hold" holds water only as paint; nothing keeps a cistern full, runs a fountain, or drains a bath on a schedule |
 
 ## 2. Proposed companions (same spirit: minimal grey marker, dev-mode placed, not buildable, set in a gizmo/inspect pane, saved with the map)
 

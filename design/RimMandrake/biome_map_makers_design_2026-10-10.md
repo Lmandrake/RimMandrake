@@ -39,7 +39,7 @@ is ever placed by chance. Tiles get a landform by hand at the one painting pass,
   700–750, plants and scatter at 900–970, animals at 1200, fog at 1500. A throwing GenStep logs
   `Error in GenStep` and the next step runs anyway (§5.1).
 
-### 1.2 The sea-shore mutator, the template (`src/RimMandrake/SeaShores/`, spec `design/RimMandrake/sea_shore_mutator_spec.md`)
+### 1.2 The sea-shore mutator, the template (`src/RimMandrake/SeaShores/`, spec `old-designs:design/RimMandrake/sea_shore_mutator_spec.md`)
 - `Defs/TileMutatorDefs/RM_SeaCoast.xml`: a drop-in twin of vanilla `Coast` (same category, genOrder 100,
   priority 0). Worker `RM_TileMutatorWorker_SeaCoast : TileMutatorWorker_Coast` overrides only
   `IsValidTile`, `Init`, the coast angle, the deep/shallow/beach/coast terrains,
@@ -179,29 +179,29 @@ means the docs give no macro shape. A "likely landforms" entry is a suggestion, 
 
 | biome (def) | sheet | map-shape intent from its own docs | likely landforms |
 |---|---|---|---|
-| Abyss `RM_Abyss` | `design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) | obsidian stone "twisted into shapes no wind carved"; pockets of clear air in the dark | needs owner |
-| BlueDesert `RM_BlueDesert` | `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) | a plateau of old ice, wind-scoured bare, "almost empty" | DesertPlateau |
-| Cauldron `RM_Cauldron` | `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) | a low, wet-black forest over venting ground; flat, no shadows | needs owner |
-| Contagion `RM_Contagion` | `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) | "a red valley on a scalded mountain" | SecludedValley |
-| FeverWood `RM_FeverWood` | `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) | still backswamp: shallow pools over deep mud, trunks several tiles wide, raised wooden byways | none (flat) |
-| FloodedCanyon `RM_FloodedCanyon` | ≈`design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) | canyon country: mesas, hoodoos, slot canyons, polygon clay pans; floods run wall to wall | Canyon, Gorge, Badlands |
-| GelatinousSlime `RM_GelatinousSlime` | `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) | a country-sized body "wearing a landscape as its skin" | needs owner |
-| Greentide `RM_Greentide` | `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) | a gallery jungle a few tiles wide hugging steaming rivers; deep mud | Gorge? needs owner |
-| LanternDeeps `RM_LanternDeeps` | `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) | crystal-grown voids under cold mountains (pocket map, own generator) | n/a (pocket) |
-| LeaningScrub `RM_LeaningScrub` | ≈`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) | a flat, wind-scoured plain of even, leaning fuzz to every horizon | none (flat) |
-| LongShade `RM_LongShade` | ≈`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) | scattered rock and scarps throwing 4× shadows; shade islands with lethal gaps | Badlands? needs owner |
-| Miasma `RM_Miasma` | `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) | a delta: brackish channels between a dying sea and its rivers | needs owner |
-| SleepingIce `RM_SleepingIce` | `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) | the highest ground of the night; ice that flows and fractures | Rift? needs owner |
+| Abyss `RM_Abyss` | `old-designs:design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) | obsidian stone "twisted into shapes no wind carved"; pockets of clear air in the dark | needs owner |
+| BlueDesert `RM_BlueDesert` | `old-designs:design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) | a plateau of old ice, wind-scoured bare, "almost empty" | DesertPlateau |
+| Cauldron `RM_Cauldron` | `old-designs:design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) | a low, wet-black forest over venting ground; flat, no shadows | needs owner |
+| Contagion `RM_Contagion` | `old-designs:design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) | "a red valley on a scalded mountain" | SecludedValley |
+| FeverWood `RM_FeverWood` | `old-designs:design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) | still backswamp: shallow pools over deep mud, trunks several tiles wide, raised wooden byways | none (flat) |
+| FloodedCanyon `RM_FloodedCanyon` | ≈`old-designs:design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) | canyon country: mesas, hoodoos, slot canyons, polygon clay pans; floods run wall to wall | Canyon, Gorge, Badlands |
+| GelatinousSlime `RM_GelatinousSlime` | `old-designs:design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) | a country-sized body "wearing a landscape as its skin" | needs owner |
+| Greentide `RM_Greentide` | `old-designs:design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) | a gallery jungle a few tiles wide hugging steaming rivers; deep mud | Gorge? needs owner |
+| LanternDeeps `RM_LanternDeeps` | `old-designs:design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) | crystal-grown voids under cold mountains (pocket map, own generator) | n/a (pocket) |
+| LeaningScrub `RM_LeaningScrub` | ≈`old-designs:design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) | a flat, wind-scoured plain of even, leaning fuzz to every horizon | none (flat) |
+| LongShade `RM_LongShade` | ≈`old-designs:design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) | scattered rock and scarps throwing 4× shadows; shade islands with lethal gaps | Badlands? needs owner |
+| Miasma `RM_Miasma` | `old-designs:design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) | a delta: brackish channels between a dying sea and its rivers | needs owner |
+| SleepingIce `RM_SleepingIce` | `old-designs:design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) | the highest ground of the night; ice that flows and fractures | Rift? needs owner |
 | Pyrelands `RM_Pyrelands` | `the_pyrelands.md` | open grass savanna "to the horizon" with a moving burn | none (flat) |
 | RustCathedral `RM_RustCathedral` | `the_rust_cathedral.md` | a flat plateau carrying a circuit-board maze of walls | DesertPlateau |
-| Stillsand `RM_Stillsand` | ≈`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28) + `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) | a corrugated plain; every dune runs the same way at the same spacing | none (dune field is map-maker) |
-| TheForge `RM_TheForge` | `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) | "one mountain, three zones": towers, red seams and flows, ash skirts | LoneMountain |
-| TheRot `RM_TheRot` | `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) | a fungal continent of bone and lilac towers, milky ponds | needs owner |
-| TheSump `RM_TheSump` | `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) | the lowest basin: flat black pools and glassy sheets | Crater/basin? needs owner |
-| Warscar `RM_Warscar` | `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) | crater fields and slag hills on shattered megastructure floors | Crater |
-| Wasteland `RM_Wastes` | `design/concepts/Wastes/rewrite_choices.md` (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md) | where rivers die into salt and brine; craters from old weapons | Crater? needs owner |
-| Webwork `RM_Webwork` | `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) | a jungle that drank its river; high green shoulders, silk channels | needs owner |
-| WeepingStones `RM_WeepingStones` | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) | high pale ridges and shoulders; seeps on shaded faces; pools | LoneMountain/ridge? needs owner |
+| Stillsand `RM_Stillsand` | ≈`old-designs:design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28) + `old-designs:design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in old-designs:design/concepts/Stillsand/old_text_carried_2026-11-28.md) | a corrugated plain; every dune runs the same way at the same spacing | none (dune field is map-maker) |
+| TheForge `RM_TheForge` | `old-designs:design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in old-designs:design/concepts/TheForge/old_text_carried_2026-11-28.md) | "one mountain, three zones": towers, red seams and flows, ash skirts | LoneMountain |
+| TheRot `RM_TheRot` | `old-designs:design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in old-designs:design/concepts/TheRot/old_text_carried_2026-11-28.md) | a fungal continent of bone and lilac towers, milky ponds | needs owner |
+| TheSump `RM_TheSump` | `old-designs:design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) | the lowest basin: flat black pools and glassy sheets | Crater/basin? needs owner |
+| Warscar `RM_Warscar` | `old-designs:design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in old-designs:design/concepts/Warscar/old_text_carried_2026-11-28.md) | crater fields and slag hills on shattered megastructure floors | Crater |
+| Wasteland `RM_Wastes` | `old-designs:design/concepts/Wastes/rewrite_choices.md` (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md) | where rivers die into salt and brine; craters from old weapons | Crater? needs owner |
+| Webwork `RM_Webwork` | `old-designs:design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) | a jungle that drank its river; high green shoulders, silk channels | needs owner |
+| WeepingStones `RM_WeepingStones` | `old-designs:design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md) | high pale ridges and shoulders; seeps on shaded faces; pools | LoneMountain/ridge? needs owner |
 | TheScald `RM_TheScald` | `the_scald.md` | a crater sea ringed by geysered shores (water tile; floor = pocket) | n/a: shore via SeaCoast |
 | GreySea `RM_GreySea` | `the_grey_deep.md` | a shrinking salt sea; stranded terraces (floor = pocket) | n/a |
 | TheChill `RM_TheChill` | ≈`the_propane_lakes.md` | a black mirror of fuel ringed by a frozen crust (floor = pocket) | n/a |

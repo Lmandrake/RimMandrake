@@ -16,7 +16,7 @@ FOUNDRY queue, and today's Depths work.
 ## Tier 1 — do these in this window, in this order
 
 ### 1. The Depths build spec — ride today's momentum ⭐ recommend starting NOW
-The concept (`design/Jawa/worldbuilding/depths_concept.md`, v2 today) and both
+The concept (`old-designs:design/Jawa/worldbuilding/depths_concept.md`, v2 today) and both
 donor surveys are fresh in hand. What remains is exactly Fable-shaped:
 - **DEPTHS_ODYSSEY_VERIFY_1** (queued): the Odyssey source read — vacuum pipeline
   patchability, vacsuit stat gating, leak/flood-fill, orbital mapgen + arrival
@@ -82,7 +82,7 @@ same question at smaller scale.
   work; the bottleneck is generation and your eyes, not model intelligence.
 - **Builds with finished specs**: Free Droid Enclaves (~200 lines), restraining
   bolts, rag nest, egg graphic, red mountain rain, salvage blasters, explosion
-  model (spec exists at `design/Jawa/explosion_energy_model.md`) — all
+  model (spec exists at `old-designs:design/Jawa/explosion_energy_model.md`) — all
   executable by any seat later.
 - **Everything the worldgen ruling killed**, and GREAT_NAMESPACE_RENAME
   (executed under `NAMING_SCHEME_EXECUTION_1`, closed 2026-08-31 — historical, not a live gate).

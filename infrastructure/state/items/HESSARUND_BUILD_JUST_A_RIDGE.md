@@ -3,7 +3,7 @@
 Hessarund: the living ridge, a mineable landform yielding catalyst crust (defs). Filed by `NIGHTSIDE_ICE_NEW_LIFE_1` at ticket-out (delegated: design).
 
 ## spec
-1. Build `RM_Hessarund` in `src/RimMandrake/SleepingIce/` per the roster draft `design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §1.6 (In play, Reads in-game, Description, Build cost), as amended below.
+1. Build `RM_Hessarund` in `src/RimMandrake/SleepingIce/` per the roster draft `old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §1.6 (In play, Reads in-game, Description, Build cost), as amended below.
 2. Judge verdict **CHANGE** (`infrastructure/state/delegated/2026-11-03/NIGHTSIDE_ICE_NEW_LIFE_1.json`, organism `hessarund`).
    Changes the build must carry:
    - Remove the proposed new cold-rejection research role. Retain catalyst crust as the ruled mining yield; ordinary integration into existing crafting does not require a new biome-specific technology.

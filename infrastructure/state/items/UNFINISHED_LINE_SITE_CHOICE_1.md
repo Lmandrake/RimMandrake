@@ -1,6 +1,6 @@
 # UNFINISHED_LINE_SITE_CHOICE_1 — where the line stands (end of beat 2), carried to beats 3-5
 
-Split from `UNFINISHED_LINE_ENVOY_BEAT_1` (beat 2 built without it). Design: `design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` §2.2 table (sites A-D).
+Split from `UNFINISHED_LINE_ENVOY_BEAT_1` (beat 2 built without it). Design: `old-designs:design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` §2.2 table (sites A-D).
 
 ## site B ruling
 Site B ("your colony") is CUT (owner card 2026-10-08); sites A, C, D are offered. Q1 = A (ruled 2026-10-03) stands: no player-owned line building.

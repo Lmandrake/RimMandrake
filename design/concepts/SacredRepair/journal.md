@@ -18,7 +18,7 @@ Ticket: `RIMMANDRAKE_DESIGN_UTINNI_HOLY_REPAIR_AFTER_GENERIC` (Conductor delegat
 - **Stage now:** Stage 1, the Designer, since 2026-12-15 7:09 PM PST (`version/stage_record.json`).
 - **Mod:** `src/RimUtinni/SacredRepair` (`mandrake.rut.sacredrepair`, namespace `RimMandrake.Utinni.SacredRepair`, prefix `RUT_`), the RimUtinni holy-repair companion to `mandrake.rm.wreckedmachines`. Not built yet.
 - **Design Version:** 0.1.0, open (`version/VERSION.json`). No locked design yet; the Designer's Lock step cuts it.
-- **Input:** grounded pre-Designer spec in `design/concepts/SacredRepair/design.md` (naming Sacred Scrap × repair coexistence, Ninefold `RM_WM_LevelChanged` wiring, Mourning escape valve, Guiding Principles 1–5, and offline simulation), plus historical fiction inputs `design/Jawa/worldbuilding/ship_deck_plan.md`, `design/Jawa/wrecked_machines_resurrection.md`, and `src/RimMandrake/WreckedMachines/V2.md`.
+- **Input:** grounded pre-Designer spec in `design/concepts/SacredRepair/design.md` (naming Sacred Scrap × repair coexistence, Ninefold `RM_WM_LevelChanged` wiring, Mourning escape valve, Guiding Principles 1–5, and offline simulation), plus historical fiction inputs `old-designs:design/Jawa/worldbuilding/ship_deck_plan.md`, `old-designs:design/Jawa/wrecked_machines_resurrection.md`, and `src/RimMandrake/WreckedMachines/V2.md`.
 - **Next:** run the formal Designer pass (Stages 0–5) via `role_launch.py run-now --role Designer --concept design/concepts/SacredRepair` when scheduled.
 
 ## History

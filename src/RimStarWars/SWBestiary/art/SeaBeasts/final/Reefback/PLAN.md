@@ -1,8 +1,8 @@
 <!-- SW_SEA_MONSTERS_ART_1 — offline art only. No def written, nothing deployed.
      Approved concept: src/RimStarWars/SeaBeasts/art/mockups/colossus_opt1.png (KEPT by the
      owner 2026-08-31; this set must read as the SAME animal and was not re-rolled).
-     Roster: design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
-     design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
+     Roster: old-designs:design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
+     old-designs:design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
 # reefback — facing set validation plan
 
 `RSW_Reefback` · bodySize 32.0 · drawSize **10.7** → 10.7 × 128 px/cell = 1370 px →

@@ -1,6 +1,6 @@
 # BAZAAR_HAGGLE_DUEL_1 — the whole-deal patience-meter duel (slice 3)
 
-Filed by BENCH, 2026-09-13. Spec: `design/RimMandrake/bazaar_trade_window_design.md`
+Filed by BENCH, 2026-09-13. Spec: `old-designs:design/RimMandrake/bazaar_trade_window_design.md`
 §5 — note the owner's ruling: WHOLE-DEAL haggling only, per-item rejected as
 monotonous ("haggling for the whole deal seems really like the only important
 thing"). model: opus for the tuning pass.

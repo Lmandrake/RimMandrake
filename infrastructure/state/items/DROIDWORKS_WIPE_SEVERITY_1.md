@@ -1,5 +1,5 @@
 ## spec
-Packet B10 of `design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md` §5
+Packet B10 of `old-designs:design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md` §5
 (inputs: ruling 7, `Recipe_DWMemoryWipe`; outputs: `RSW_DW_RecentlyWiped`
 7-day hediff with Moving/Manipulation ramps, random job interruption and
 wall-bump collisions; service-record reset; permanent

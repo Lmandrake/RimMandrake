@@ -372,7 +372,7 @@ screen actually repels a wild animal and blocks a Toxic Fallout tick.
 ## Build (FOUNDRY, 2026-09-09)
 
 Scoping WAS complete before this session started: the owner ruled 2026-09-04
-by card (`design/Jawa/canon_reintegration_plan.md` sec G.9): "bespoke
+by card (`old-designs:design/Jawa/canon_reintegration_plan.md` sec G.9): "bespoke
 building-scale comp, NOW. The full fantasy owned immediately; the new C#
 system's maintenance cost accepted. SHIELD_MODS_LEVERAGE_1 unblocked." That
 ruling superseded the earlier lean toward forking VEF (this item's own

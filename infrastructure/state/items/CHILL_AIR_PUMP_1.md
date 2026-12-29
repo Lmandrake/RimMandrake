@@ -1,6 +1,6 @@
 # CHILL_AIR_PUMP_1 — air pumped down to the Chill floor
 
-Source: `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row DI-2 (owner card 2026-10-08: queue all batches).
+Source: `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row DI-2 (owner card 2026-10-08: queue all batches).
 Owner ruling it serves (CHILL_FIRE_BAN_1): fire exists below **only where someone pumps air down**.
 
 ## what

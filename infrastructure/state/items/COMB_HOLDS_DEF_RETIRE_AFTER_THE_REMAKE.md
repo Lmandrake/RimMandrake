@@ -24,4 +24,4 @@ deleted or kept unloaded.
   only: it rebuilds the DLL and its `.srchash`.
 - Run `selftest_banned_factions.py` and the LeaningScrub selftests.
 
-Design: `design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md` §5.
+Design: `old-designs:design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md` §5.

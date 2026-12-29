@@ -209,7 +209,7 @@ Then the "Taking turns with the game" and "How to work" sections from loop 1's `
 
 ### What it is for
 
-This is the one he calls the big deal. A Jawa colony should be written on by Jawas, and a person who has spent time with the Nine should be able to walk down a corridor and know whose wall it is: eyes at a door, a droplet that never falls, a tally with two eyes above it. Nothing should look as though it came from Earth. It is how a people with no land mark what they hold. In the words of `design/Jawa/graffiti_spec.md`: "A scavenger people with no land... owns one kind of permanence: the mark".
+This is the one he calls the big deal. A Jawa colony should be written on by Jawas, and a person who has spent time with the Nine should be able to walk down a corridor and know whose wall it is: eyes at a door, a droplet that never falls, a tally with two eyes above it. Nothing should look as though it came from Earth. It is how a people with no land mark what they hold. In the words of `old-designs:design/Jawa/graffiti_spec.md`: "A scavenger people with no land... owns one kind of permanence: the mark".
 
 ### What exists
 
@@ -225,7 +225,7 @@ The rest of the faith is in good shape: `src/RimUtinni/Rites` holds the gods (`G
 
 ### The Nine Gods
 
-Names and Forms are from the pantheon, `design/Jawa/divine_satiation_engine.md` line 741 on, names locked 2026-08-08. The Form is quoted word for word. The sign and its place are from `design/Jawa/graffiti_spec.md` §1, which rules: "Iconography is each god's canon Form line, verbatim — never invented."
+Names and Forms are from the pantheon, `old-designs:design/Jawa/divine_satiation_engine.md` line 741 on, names locked 2026-08-08. The Form is quoted word for word. The sign and its place are from `old-designs:design/Jawa/graffiti_spec.md` §1, which rules: "Iconography is each god's canon Form line, verbatim — never invented."
 
 | God | Form (verbatim) | Spec's mark and where it goes |
 |---|---|---|
@@ -257,7 +257,7 @@ So the project has already answered his two words: **symbols** are the Forms and
 
 **Undefined in the project** and so not filled in here:
 
-- Each god's colours. The spec says marks "reuse their livery palette rows", and I did not find a table of those rows. The loop should look (`design/Jawa/salvation_engine_review.md` line 216 mentions per-god livery). If there is none, it is the owner's call.
+- Each god's colours. The spec says marks "reuse their livery palette rows", and I did not find a table of those rows. The loop should look (`old-designs:design/Jawa/salvation_engine_review.md` line 216 mentions per-god livery). If there is none, it is the owner's call.
 - A single small glyph for each god, separate from the Form. None exists anywhere I read.
 - What any god looks like beyond the Form, the idol, and nothing else.
 
@@ -268,7 +268,7 @@ The whole mod moves. RimMandrake keeps the framework with no gods in it: the Dev
 1. **Nine marks as ThingDefs** with `ModExtension_Graffiti`, Devotional, each with its own folder, so hand-painted variety is possible.
 2. **A real hook.** A small component in the RimUtinni mod reads `godSatiationHook` and calls `ApplyDelta` on painting, on defacing, on enemy trashing. It belongs here because a RimMandrake mod may not name a god. This is a small amount of C#, against the seam test in the scope doc (see Conflicts).
 3. **Who paints.** The faithful of the right god in the right place, which needs a rule for placement that the current pool does not have. The spec's places (door, machine, cistern, exit) are the starting point.
-4. **Rites leave marks.** The worker and outcome go with the mod. The rites register names a Dark Vigil as the caller (`design/Jawa/salvation_rites_2026-10-01.md`, lines 50 and 325), and no XML or C# in `src/RimUtinni` has it (MEASURED; "vigil" only occurs in an unrelated Miasma patch). See question 3.
+4. **Rites leave marks.** The worker and outcome go with the mod. The rites register names a Dark Vigil as the caller (`old-designs:design/Jawa/salvation_rites_2026-10-01.md`, lines 50 and 325), and no XML or C# in `src/RimUtinni` has it (MEASURED; "vigil" only occurs in an unrelated Miasma patch). See question 3.
 5. **All the other marks, in a Jawa hand.** On the campaign list a Jawa should not paint a rebel starbird by default. Repoint by patch again, loaded after the Star Wars layer, or use loop 2's painter gate with marks of their own, gated on the campaign xenotype `RSW_MandrakeJawa` (MEASURED in `design/RimStarWars/canon_references/jawa/description.md`). The gate is the better choice, because a Twi'lek captive can still paint like a Twi'lek.
 6. **Old material deleted.** The dead style row goes. (The old RimMandrake folder is gone and every inbound reference follows, 2026-12-23. Seven old saves on Archmagi hold one or two walls painted with the mark under its old name; it has no alias, so they load without it.)
 
@@ -331,7 +331,7 @@ RimUtinni. The test in `design/NAMING_SCHEME_PLAN.md` §1 ("Does it name Ash'kar
 
 ### The social side carried over
 
-Everything in Graffiti, plus the faith's own rows from `design/Jawa/graffiti_spec.md` §4:
+Everything in Graffiti, plus the faith's own rows from `old-designs:design/Jawa/graffiti_spec.md` §4:
 
 - Painting a sacred mark gives its god a small drip, capped per room.
 - Defaced on purpose: a small loss. By an enemy: a grievance, signed by the god.
@@ -346,7 +346,7 @@ Everything in Graffiti, plus the faith's own rows from `design/Jawa/graffiti_spe
 ```
 Sacred Graffiti is the mod the owner calls the big deal. Today it is one set of orange eyes that nothing in the game ever paints. It should be how a people with no land write their nine gods on the walls.
 
-Read the owner's own words and the north star in `design/validation_walks/RimUtinni/SacredGraffiti.md`. That is the experience we owe the player, and it is the only thing you may not change. Then read `design/RimMandrake/graffiti_series_2026-11-07.md`, loop 3, and the gods themselves in `design/Jawa/divine_satiation_engine.md` (the pantheon) and `design/Jawa/graffiti_spec.md`.
+Read the owner's own words and the north star in `design/validation_walks/RimUtinni/SacredGraffiti.md`. That is the experience we owe the player, and it is the only thing you may not change. Then read `design/RimMandrake/graffiti_series_2026-11-07.md`, loop 3, and the gods themselves in `old-designs:design/Jawa/divine_satiation_engine.md` (the pantheon) and `old-designs:design/Jawa/graffiti_spec.md`.
 
 His words: "Utinni scenario should TAKE OVER this mod and make it shine. Jawa graffiti will NOT look terran. Strange Star Wars esque symbols. Writing in Aurebesh. Droids. Jawa figures. The Nine Gods. That last part is very important. There should be the symbols of the Nine Gods, depictions of the Nine Gods, etc."
 
@@ -371,7 +371,7 @@ Then the same "Taking turns" and "How to work" sections, with its own shots fold
 Answered by card 2026-11-07: a god appears as both his Form (his symbol) and the idol figure (his depiction), so the idols are canon for the wall. Plain Jawa marks live in RimStarWars; RimUtinni holds this clan's own marks and extends them. Sort the two mark by mark when loop 2 starts, and this changes the "Utinni takes over" scope of loop 3 for plain marks.
 
 3. **Is the Dark Vigil part of loop 3?** Answered by card 2026-11-07: yes. The Dark Vigil is part of loop 3 with its rite built, and other existing rites leave marks too.
-4. **Ta'Baa's name.** Answered by card 2026-11-07: the name stays. "Goodbye" is no longer a canon claim; it is the clan's own reading of the name. Wookieepedia's Jawaese page gives "Taa baa" as "Thank you". The pantheon text (`design/Jawa/divine_satiation_engine.md:816`) is corrected to say so.
+4. **Ta'Baa's name.** Answered by card 2026-11-07: the name stays. "Goodbye" is no longer a canon claim; it is the clan's own reading of the name. Wookieepedia's Jawaese page gives "Taa baa" as "Thank you". The pantheon text (`old-designs:design/Jawa/divine_satiation_engine.md:816`) is corrected to say so.
 
 ## Conflicts with his words and with facts
 
@@ -381,18 +381,18 @@ Reported, not edited.
 |---|---|---|---|
 | `design/NAMING_SCHEME_PLAN.md:54` | "SacredGraffiti (core; the nine mark-styles extract to a RimUtinni content pack)" | He says Utinni takes over the mod | Move it to the RimUtinni list, no RimMandrake core |
 | `design/NAMING_SCHEME_PLAN.md:185` | Phase 3: "extract the straddle packs (SacredGraffiti marks, ...) Each is a small FOUNDRY item" | Same; also FOUNDRY is retired | Drop SacredGraffiti; point to this page |
-| `design/Jawa/salvation_rites_2026-10-01.md:51` | "The marks themselves (SacredMarks.xml) stay in SacredGraffiti." | Fine only if the mod moves | Say the mod is now RimUtinni's |
-| `design/Jawa/salvation_rites_2026-10-01.md:34` | Gods' engine at `mandrake.rm.ninefold` | Stale since the fold of 2026-10-22 | `mandrake.rut.rites` |
-| `design/Jawa/graffiti_spec.md:214, 219, 247` | `mandrake.rut.marks` pack, and the old folder folded into it | Name and "pack" shape | `mandrake.rut.sacredgraffiti`, whole mod |
-| `design/Jawa/graffiti_spec.md` §5 | RimStarWars row of Aurebesh-lettered *variants* | He says replace, not add | Replace every mark |
-| `design/Jawa/graffiti_spec.md`, family list | "Come And Take It" | A real-world slogan (Texas, Earth), in a family that must not look terran | Rename it from Jawa words, for example "Mombay M'bwa" |
+| `old-designs:design/Jawa/salvation_rites_2026-10-01.md:51` | "The marks themselves (SacredMarks.xml) stay in SacredGraffiti." | Fine only if the mod moves | Say the mod is now RimUtinni's |
+| `old-designs:design/Jawa/salvation_rites_2026-10-01.md:34` | Gods' engine at `mandrake.rm.ninefold` | Stale since the fold of 2026-10-22 | `mandrake.rut.rites` |
+| `old-designs:design/Jawa/graffiti_spec.md:214, 219, 247` | `mandrake.rut.marks` pack, and the old folder folded into it | Name and "pack" shape | `mandrake.rut.sacredgraffiti`, whole mod |
+| `old-designs:design/Jawa/graffiti_spec.md` §5 | RimStarWars row of Aurebesh-lettered *variants* | He says replace, not add | Replace every mark |
+| `old-designs:design/Jawa/graffiti_spec.md`, family list | "Come And Take It" | A real-world slogan (Texas, Earth), in a family that must not look terran | Rename it from Jawa words, for example "Mombay M'bwa" |
 | `design/RM_GRAFFITI_SCOPE_WIDENING.md` lines 401-408 | Salvation style category with `thingDefStyles` rows gives "Salvation's dialect of every generic mark, pure XML"; the worker moves into Graffiti | Styles cannot act on filth (decompile). Worker names a god in RimMandrake | Use patches or gated marks; worker goes to RimUtinni |
 | `design/RM_GRAFFITI_SCOPE_WIDENING.md` line 410 | "If the follow-on needs C#, the engine surface here was drawn wrong" | The god hook needs a reader, which RimMandrake may not contain | Allow C# in the RimUtinni mod |
 | `src/RimStarWars/GraffitiImperial/About/About.xml`, walk, `validation.py` | One additive "content-only" mark, no Source; "asemic Aurebesh" | Additive; no settings | Rewrite with the mod |
 | `src/RimMandrake/SacredGraffiti/About/About.xml` | "RimMandrake Sacred Marks"; the Salvation Matrix is "design prose only" | Wrong tier; the engine has shipped | Goes with the mod |
 | `src/RimMandrake/SacredGraffiti/Defs/SacredMarks.xml:62` and `src/RimMandrake/Graffiti/Source/ModExtension_Graffiti.cs` | Name `RimMandrake.Ninefold.God` | Stale | `RimMandrake.Utinni.Rites.God`, or no god name in the framework |
 | `design/validation_walks/RimMandrake/SacredGraffiti.md` | RimMandrake subject, RimMandrake packageId | Wrong tier | Move the walk with the mod |
-| `design/Jawa/divine_satiation_engine.md:816` | "canon Jawaese 'Taa baa' = goodbye" | Wookieepedia says "Thank you" | Corrected 2026-11-07 (question 4) |
+| `old-designs:design/Jawa/divine_satiation_engine.md:816` | "canon Jawaese 'Taa baa' = goodbye" | Wookieepedia says "Thank you" | Corrected 2026-11-07 (question 4) |
 | `infrastructure/state/ledger/events/BENCH.jsonl:18994` | Note uses the refused name `SACRED_GRAFFITI_TAKEOVER_NINE_GODS_WAIT_TURN` | Item is `SACRED_GRAFFITI_FINISH_NINE_GODS_WAIT_TURN` | Append-only, so leave; a new note can correct it |
 
 ## Sources

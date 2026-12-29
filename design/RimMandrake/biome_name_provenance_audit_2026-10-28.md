@@ -16,7 +16,7 @@ carries the pre-Wave-1 names RM_Wasteland and RM_NightsideIce (renamed RM_Wastes
 
 1. We have **27 world biomes** (23 standalone land + 4 seas), exactly the 27 painted on the worldmap: 26 `RM_` defs plus `RUT_Umbra`, the Auroral Umbra, plus 1 non-natural aftermath biome (RM_ChillCrater) and 1 cave layer (RM_LanternDeeps). The sheet shows 37 columns and calls all 33 `RM_` columns "Baroque Biomes", which is the MOD's name, not a biome count.
 2. **9 of 37 columns are not biomes of their own**: 4 sea-floor dive layers, 3 frozen `RUT_` twins duplicated next to their `RM_` successors (Desert, ExtremeDesert, AridShrubland), the OTHER_vanilla bucket, and RM_LanternDeeps (a cave layer). RM_ChillCrater is a real but non-natural biome. The other 27 columns are the 27 painted biomes (23 land + 4 seas). RUT_Umbra is one of them: it is the Auroral Umbra, painted on 2,531 tiles and kept on purpose, but the sheet labels it with the retired "Fuel Snows" name. Renamed twins such as RUT_CrackedLands have no column at all, and a suffix-match twin rule cannot reach them.
-3. The root error is one sentence, `design/RimMandrake/minerals_where_they_belong_design_2026-10-02.md:100` (8f99b3560d): it calls arid shrubland, desert and extreme desert "RUT-only". They are the frozen twins of RM_LeaningScrub, RM_LongShade and RM_Stillsand. The 10-03 registry CSV, its generator and the C# kernel all inherited it. The kernel's twin lookup is `"RM_" + suffix` (`RM_MineralPolicyKernel.cs:222-236`), which cannot find any renamed twin.
+3. The root error is one sentence, `old-designs:design/RimMandrake/minerals_where_they_belong_design_2026-10-02.md:100` (8f99b3560d): it calls arid shrubland, desert and extreme desert "RUT-only". They are the frozen twins of RM_LeaningScrub, RM_LongShade and RM_Stillsand. The 10-03 registry CSV, its generator and the C# kernel all inherited it. The kernel's twin lookup is `"RM_" + suffix` (`RM_MineralPolicyKernel.cs:222-236`), which cannot find any renamed twin.
 4. Since then the twin columns have drifted apart: RUT_ExtremeDesert has steel 3 and RM_Stillsand has none. Nobody ruled any of those twin numbers: the 2026-10-03 review decisions file is an agent prefill with all 37 rows "pending". So the RM_ column is the biome's number and the twin columns go. On the seas, RM_TheScald is empty while RM_SeabedFloor_TheScald holds 8 minerals. The owner ruled on 2026-10-28 that a sea IS its floor, so each sea gets one row that carries its floor minerals.
 5. The "(Jawa)" labels are not in any def. Every RUT_ label in src reads "the Desert", "the arid shrubland", "the Extreme Desert", "Auroral Umbra". The generator that wrote them (`gen_matrix.py`, cited by design.md) is missing from the folder, so where those labels came from is UNMEASURED. 9 repair tickets are filed for FOUNDRY (offline). None of them needs the owner.
 
@@ -24,42 +24,42 @@ carries the pre-Wave-1 names RM_Wasteland and RM_NightsideIce (renamed RM_Wastes
 
 Sources (MEASURED): parsed BiomeDef XML under `src/**/Defs/BiomeDefs/`; the 2026-09-20 ruled table in
 `design/RimMandrake/biome_mod_architecture.md` §2 ("all 27 world biomes", 23 standalone + 4 seas); the frozen
-definition sheets `design/Jawa/worldbuilding/biomes/_freeze_matrix.csv` (30 sheets, BIOME_FREEZE_FABLE_REVIEW_1,
+definition sheets `old-designs:design/Jawa/worldbuilding/biomes/_freeze_matrix.csv` (30 sheets, BIOME_FREEZE_FABLE_REVIEW_1,
 2026-09-07, bf70b43b73). The `RM_` def is the biome. A `RUT_` def is the frozen campaign twin that carries the 2026-09-12
 campaign save. The painted worldmap (2026-10-20) already carries the `RM_` defs (architecture rule 3: "The def the
 world carries must BE the RimMandrake def. Never a RUT_ twin"). Its one exception is `RUT_Umbra`, which is not a twin.
 
 | # | RM_ defName (the biome) | label in src | kind | frozen RUT_ twin (campaign carrier) | definition sheet (2026-09-07) |
 |---|---|---|---|---|---|
-| 1 | RM_Stillsand | the Stillsand | surface land | RUT_ExtremeDesert | `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) (`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28) is a REGION of it) |
-| 2 | RM_LongShade | the Long Shade | surface land | RUT_Desert | `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) |
-| 3 | RM_LeaningScrub | the Leaning Scrub | surface land | RUT_AridShrubland | `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) |
+| 1 | RM_Stillsand | the Stillsand | surface land | RUT_ExtremeDesert | `old-designs:design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in old-designs:design/concepts/Stillsand/old_text_carried_2026-11-28.md) (`old-designs:design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28) is a REGION of it) |
+| 2 | RM_LongShade | the Long Shade | surface land | RUT_Desert | `old-designs:design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) |
+| 3 | RM_LeaningScrub | the Leaning Scrub | surface land | RUT_AridShrubland | `old-designs:design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) |
 | 4 | RM_Wastes | the Wastes | surface land | RUT_Wastes | wasteland.md |
-| 5 | RM_Abyss | the Abyss | surface land | RUT_Abyss | `design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) |
+| 5 | RM_Abyss | the Abyss | surface land | RUT_Abyss | `old-designs:design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) |
 | 6 | RM_SleepingIce | the Sleeping Ice | surface land | RUT_SleepingIce | nightside_ice.md |
-| 7 | RM_BlueDesert | the Blue Desert | surface land | RUT_BlueDesert | `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) |
-| 8 | RM_TheRot | the Rot | surface land | RUT_TheRot | `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) |
-| 9 | RM_GelatinousSlime | the Slime | surface land | RUT_Slime | `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) |
-| 10 | RM_Contagion | the Contagion | surface land | RUT_Contagion | `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) |
-| 11 | RM_FloodedCanyon | the Cracked Lands | surface land | RUT_CrackedLands | `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) (architecture §7 Q4: FloodedCanyon IS the Cracked Lands) |
-| 12 | RM_WeepingStones | the Weeping Stones | surface land | RUT_WeepingStones | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) |
-| 13 | RM_Greentide | the Greentide | surface land | RUT_Greentide | `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) |
-| 14 | RM_Webwork | the Webwork | surface land | RUT_Webwork | `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) |
-| 15 | RM_Warscar | **Warscar** (no article; label defect) | surface land | RUT_Scarlands ("the Warscar") | `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) |
+| 7 | RM_BlueDesert | the Blue Desert | surface land | RUT_BlueDesert | `old-designs:design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) |
+| 8 | RM_TheRot | the Rot | surface land | RUT_TheRot | `old-designs:design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in old-designs:design/concepts/TheRot/old_text_carried_2026-11-28.md) |
+| 9 | RM_GelatinousSlime | the Slime | surface land | RUT_Slime | `old-designs:design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) |
+| 10 | RM_Contagion | the Contagion | surface land | RUT_Contagion | `old-designs:design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) |
+| 11 | RM_FloodedCanyon | the Cracked Lands | surface land | RUT_CrackedLands | `old-designs:design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) (architecture §7 Q4: FloodedCanyon IS the Cracked Lands) |
+| 12 | RM_WeepingStones | the Weeping Stones | surface land | RUT_WeepingStones | `old-designs:design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in old-designs:design/concepts/WeepingStones/old_text_carried_2026-11-28.md) |
+| 13 | RM_Greentide | the Greentide | surface land | RUT_Greentide | `old-designs:design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) |
+| 14 | RM_Webwork | the Webwork | surface land | RUT_Webwork | `old-designs:design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) |
+| 15 | RM_Warscar | **Warscar** (no article; label defect) | surface land | RUT_Scarlands ("the Warscar") | `old-designs:design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in old-designs:design/concepts/Warscar/old_text_carried_2026-11-28.md) |
 | 16 | RM_RustCathedral | the Rust Cathedral | surface land | RUT_RustCathedral | the_rust_cathedral.md |
-| 17 | RM_Miasma | the Miasma | surface land | RUT_Miasma | `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) |
-| 18 | RM_FeverWood | the Fever Wood | surface land | RUT_FeverWood | `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) |
-| 19 | RM_TheSump | the Sump | surface land | RUT_Sump | `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) |
+| 17 | RM_Miasma | the Miasma | surface land | RUT_Miasma | `old-designs:design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) |
+| 18 | RM_FeverWood | the Fever Wood | surface land | RUT_FeverWood | `old-designs:design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) |
+| 19 | RM_TheSump | the Sump | surface land | RUT_Sump | `old-designs:design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) |
 | 20 | RM_Pyrelands | the Pyrelands | surface land | none (donor ZBiome_Grasslands painted) | the_pyrelands.md |
-| 21 | RM_TheForge | the Forge | surface land | RUT_TheForge | `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) |
-| 22 | RM_Cauldron | the Cauldron | surface land | RUT_Cauldron (was RUT_PoisonForest) | `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) (git-renamed from poison_forest.md; `_freeze_matrix.csv:10` keys it `poison_forest`). Toxic pools near the terminator: θ75-105, 546 painted tiles, median arc 91 |
+| 21 | RM_TheForge | the Forge | surface land | RUT_TheForge | `old-designs:design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in old-designs:design/concepts/TheForge/old_text_carried_2026-11-28.md) |
+| 22 | RM_Cauldron | the Cauldron | surface land | RUT_Cauldron (was RUT_PoisonForest) | `old-designs:design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) (git-renamed from poison_forest.md; `_freeze_matrix.csv:10` keys it `poison_forest`). Toxic pools near the terminator: θ75-105, 546 painted tiles, median arc 91 |
 | 23 | **RUT_Umbra** (the biome itself, not a twin) | Auroral Umbra | surface land, painted 2,531 tiles, perpetual aurora | none: kept, not repainted (`paint_inputs_remap.json:36`; `02_world_pipeline.md:153-156, 264`) | the_propane_lakes.md §0 (the land of the Propane Lakes; RM_TheChill is its sea); owner 2026-10-19, `13_owner_rulings_2026-10-19.md` row 18 |
 | 24 | RM_TheScald | the Scald | sea (surface + floor + catch) | RUT_TheScald | the_scald.md |
 | 25 | RM_TheChill | the Chill | sea (propane) | RUT_PropaneLake | the_propane_lakes.md |
 | 26 | RM_GreySea | the Grey Sea | sea | RUT_GreySea | terminator_sea.md + the_grey_deep.md (the floor) |
 | 27 | RM_TwilightSea | the Twilight Sea | sea | RUT_TwilightSea | the_twilight_deep.md (the floor) |
 | - | RM_ChillCrater | (aftermath) | background, `generatesNaturally=false` | none | CHILL_WORLD_CRATER_1, 2026-09-28 |
-| - | RM_LanternDeeps | the Lantern Deeps | cave injection layer, "not a worldmap biome" (architecture §2c, owner: "that was a mistake") | none | `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) |
+| - | RM_LanternDeeps | the Lantern Deeps | cave injection layer, "not a worldmap biome" (architecture §2c, owner: "that was a mistake") | none | `old-designs:design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) |
 | - | (none) | | RUT_Jawa_BackgroundWater: utility background def | | |
 
 Labels are as I recall them from the 10-28 parse (scratch `biomedefs.txt`). Row 23 is the one painted biome whose def
@@ -170,8 +170,8 @@ The painted worldmap carries their RM_ successors.
 
 | source | what it carries | evidence |
 |---|---|---|
-| `design/RimMandrake/minerals_where_they_belong_design_2026-10-02.md:100` | the "RUT-only" misclassification (root) | 8f99b3560d |
-| `design/RimMandrake/mineral_abundance_registry_design_2026-10-03.md:199` | the 28 + 4 floors + 5 RUT-only column rule | ed68a7a980 |
+| `old-designs:design/RimMandrake/minerals_where_they_belong_design_2026-10-02.md:100` | the "RUT-only" misclassification (root) | 8f99b3560d |
+| `old-designs:design/RimMandrake/mineral_abundance_registry_design_2026-10-03.md:199` | the 28 + 4 floors + 5 RUT-only column rule | ed68a7a980 |
 | `design/RimMandrake/mineral_abundance_registry_2026-10-03.csv` cols 7-44 | twin and floor columns; dead RUT_FuelSnows; drifting duplicate values | c889832f22 (latest) |
 | `src/RimMandrake/Utils/gen_mineral_registry.py:152-153, 310-312` | prefix columns; suffix twin rule | read 10-28 |
 | `src/RimMandrake/Minerals/Source/Kernel/RM_MineralPolicyKernel.cs:222-236` | suffix twin lookup; silent 0 for renamed twins | read 10-28 |
@@ -207,7 +207,7 @@ are answered above and removed from this doc.
 | Umbra's home | "Look at the painted worldmap please." | `13_owner_rulings_2026-10-19.md` row 18 ("Let's call it the Auroral Umbra… perpetual Auroral activity in that biome"); `02_world_pipeline.md:153-156, 264`; `paint_inputs_remap.json:36`; `world/paint_inputs_2026-10-20/README.md` (RUT_Umbra ×2,531 kept) | It read the 2026-09-12 record CSV and `biome_mod_architecture.md` §7 Q1, which still said "Umbra is NOT a biome" after the 10-19 ruling (now corrected) |
 | Diverged twin numbers | "Look for the auroral baroque biomes there." | Painted map: every twin was repainted onto its RM_ successor, and only RUT_Umbra was kept. The 10-03 decisions file holds no ruling (prefill, all pending). His only ruled desert numbers are the 10-09 phrikite in ONE desert and transparisteel fine sand from the extreme desert. Both sit on RM_Stillsand, which already has sand 99 | It never opened the painted map |
 | Sea floors | "There is only the sea floor. Of course. That's all they ever was." | `biome_rulings.md` 2026-09-21 "A sea biome describes BOTH its floor and its catch" | It treated the floor layer as a possible second biome |
-| RM_Cauldron | "Toxic pools. Near the terminator. Yes it's there. Look harder." | `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) (was poison_forest.md); `_freeze_matrix.csv:10` row `poison_forest`; toxic water in `RM_CauldronFlora.xml:247-252`, `RM_CauldronFauna.xml:337-339` | It grepped the freeze matrix for "cauldron" (the row is keyed by its old name) and credited poison_forest.md to the Fever Wood |
+| RM_Cauldron | "Toxic pools. Near the terminator. Yes it's there. Look harder." | `old-designs:design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) (was poison_forest.md); `_freeze_matrix.csv:10` row `poison_forest`; toxic water in `RM_CauldronFlora.xml:247-252`, `RM_CauldronFauna.xml:337-339` | It grepped the freeze matrix for "cauldron" (the row is keyed by its old name) and credited poison_forest.md to the Fever Wood |
 
 UNMEASURED: the 10-28 def dump itself (I relied on the builder's PROGRESS.md for its contents); where the "(Jawa)"
 labels came from (gen_matrix.py missing); what the kernel returns live for renamed-twin tiles; the labels in the

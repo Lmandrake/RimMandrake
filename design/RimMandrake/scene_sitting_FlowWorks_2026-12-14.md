@@ -4,7 +4,7 @@ You asked to see what each live test sees and to walk the test yourself, step by
 
 Nothing in the mod, the scenes, the tests or the pipeline was changed, and no pass row, verdict or stage record was written. Two `scene.py` runs appended rows to a tracked record (`scene_runs.jsonl`) and I removed them again before landing.
 
-This page was made by the line `RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_FLOWWORKS_AND_PYRELANDS` (a detached helper on SteveDesktop). The companion page for Pyrelands is `design/RimMandrake/scene_sitting_Pyrelands_2026-12-14.md`.
+This page was made by the line `RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_FLOWWORKS_AND_PYRELANDS` (a detached helper on SteveDesktop). The companion page for Pyrelands is `old-designs:design/RimMandrake/scene_sitting_Pyrelands_2026-12-14.md`.
 
 
 ## The short answers

@@ -285,11 +285,11 @@ These are settled elsewhere; this doc only indexes them so it doesn't accidental
 contradict a standing ruling:
 
 - **Galactic Empire = the vanilla `Empire` FactionDef**, patched not replaced —
-  `design/Jawa/worldbuilding/EMPIRE_GAP_AUDIT.md` (owner, 2026-08-20). `Empire` and
+  `old-designs:design/Jawa/worldbuilding/EMPIRE_GAP_AUDIT.md` (owner, 2026-08-20). `Empire` and
   its six `Empire_*` PawnKind defNames are load-bearing.
 - **The frozen "Ancients" sleepers ARE the Rakata** (endonym; called "the
   Forgotten"/"the Forsaken" by modern people) — a canon-identity ruling, not a
-  reskin. `design/Jawa/worldbuilding/ANCIENTS_AS_RAKATA_SPEC.md` (owner,
+  reskin. `old-designs:design/Jawa/worldbuilding/ANCIENTS_AS_RAKATA_SPEC.md` (owner,
   2026-08-20/2026-08-29).
 - **"Iconic Star Wars status protects completely"** — a bantha that reads as a
   bantha is the campaign working, not failing; SW icons are exempt from the
@@ -503,7 +503,7 @@ defs): *Utinni!*, *M'um m'aloo*, *Ibana*, *Nyeta*, *Taa baa*. [A]
    "Horax" (a creature in the master bestiary list above) a genuine SW-canon
    "redo" creature. This is a **different thing** from **`HoraxCult`**, the
    vanilla RimWorld Anomaly DLC faction — already explicitly ruled out-of-scope/
-   not Star Wars by `design/Jawa/donor_proper_noun_backlog.md`. Verify "Horax"
+   not Star Wars by `old-designs:design/Jawa/donor_proper_noun_backlog.md`. Verify "Horax"
    independently before treating it as settled canon; the two names are easy to
    conflate.
 4. **`det.venators`** (active third-party mod) echoes the canon Venator-class
@@ -546,7 +546,7 @@ defs): *Utinni!*, *M'um m'aloo*, *Ibana*, *Nyeta*, *Taa baa*. [A]
 
 ## What was not reached (gaps for a future pass, not concluded absent)
 
-The local raid did not reach: `design/Jawa/worldbuilding/faction_roster_v2.md`,
+The local raid did not reach: `old-designs:design/Jawa/worldbuilding/faction_roster_v2.md`,
 `jawa_society.md`, `desert_world_design.md`, `ASHKARR_WORLD_DEFINITION.md`,
 `Alien_Bestiary.md`, the remainder of `ANCIENTS_AS_RAKATA_SPEC.md` and
 `EMPIRE_GAP_AUDIT.md` beyond their first ~150 lines, and most of the ~150-file

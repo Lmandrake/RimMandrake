@@ -178,7 +178,7 @@ in place, 37 of 38 regenerated blocks matched, the 38th, Boomalope, exists only 
   left to drop on load (null-def hediffs are removed).
 - **Relics.** The 5 VWE relic precepts would re-roll to a random relic on load (`Precept_ThingDef.ExposeData`, one
   error each), so W3's fourth repair (`RELIC_MAP` in the script) rewrites their `<thingDef>` to the KotOR uniques the
-  owner approved by card 2026-10-14 ("Approve all five"; `design/RimMandrake/relic_replacements_proposal.md`):
+  owner approved by card 2026-10-14 ("Approve all five"; `old-designs:design/RimMandrake/relic_replacements_proposal.md`):
   Hexlink (Astropolitan) -> `guy762_disrifle_baragwin`, Loccorpus (the Contract) -> `guy762_brifle_jurgan`, Animal
   Blaster (the Green Oath) -> `guy762_bowcaster_zaalbar` (all three were `VWE_Gun_ChargeLMG_Unique`); Strong Rifle
   (the Ascendant Genome) -> `guy762_carbine_hogra`, Rifle of Self (the Balance) -> `guy762_hvypistol_nadd` (both

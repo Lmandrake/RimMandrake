@@ -41,7 +41,7 @@ Owner rulings 2026-09-06 (`the_propane_lakes.md` §3 "The machine" and §8).
   build (`WARLAB_BREAKOUT_BUILD_SEALS_HOLD_THE_LINE`). Owed: the Imperial garrison
   after an early blast (`WARLAB_GARRISON_BUILD_TWELVE_MEN_ON_GLASS`). This item owns the whole site since
   `ASSAILANT_WARLAB_BUILD_MERGE` folded the flesh dungeon in (`## folded build` below). Rulings recorded in
-  `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` §8 (2026-10-10 amendment).
+  `old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md` §8 (2026-10-10 amendment).
 - ⛔ **NOT the same as** `SCALD_DARK_TOWER_1` (which is the Spire, owner 2026-10-10) (filed 2026-09-07, same sitting): the
   owner's "nearby lab concept" from earlier drafts was reborn as a **separate** dungeon
   — the dark tower at the Scald, the Rakatan's ground-based high command with control

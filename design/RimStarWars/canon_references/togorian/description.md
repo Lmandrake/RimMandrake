@@ -4,7 +4,7 @@
 `src/RimStarWars/StarWarsRaces/Defs/XenotypeDefs/RimMandrakeXenotypes.xml`).
 Matrix placements `Jawa_WildsteamClan: S`, `Pirate: R`, `TribeCivil: R`.
 
-⚠️ Togorian is one of the five species `design/Jawa/race_regen_architecture.md` §4.2
+⚠️ Togorian is one of the five species `old-designs:design/Jawa/race_regen_architecture.md` §4.2
 calls "deferred"; the def is present and placed, so `RACES_TODO.md` treats it as IN.
 Not resolved here.
 

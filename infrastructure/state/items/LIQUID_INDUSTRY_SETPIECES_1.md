@@ -1,7 +1,7 @@
 # LIQUID_INDUSTRY_SETPIECES_1 — found industrial liquid works: desal, detox, tar refinery, pumping station
 
 Filed by BENCH, 2026-09-13 (owner law: industrial scale is FOUND, not built —
-`design/RimMandrake/liquids_framework_design.md` §4 "Found industry").
+`old-designs:design/RimMandrake/liquids_framework_design.md` §4 "Found industry").
 
 ## spec
 

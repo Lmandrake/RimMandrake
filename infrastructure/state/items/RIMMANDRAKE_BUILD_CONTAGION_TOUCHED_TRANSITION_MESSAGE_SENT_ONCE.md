@@ -12,4 +12,4 @@ The acceptance test below passes on the deployed DLL, and the scene's live arm i
 Acceptance test: a fake-game selftest raising RM_ContagionTouched severity across the active-change threshold, dipping
 and raising it again: exactly one message at the first crossing and none below the threshold: 2 passes. Drafted at
 filing and not yet runnable; the building run writes it first and watches it fail on the base (no message exists).
-Live: scene `sc_touched_reads_early` (design/concepts/Contagion/scenes.json).
+Live: scene `sc_touched_reads_early` (old-designs:design/concepts/Contagion/scenes.json).

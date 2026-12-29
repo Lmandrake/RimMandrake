@@ -270,7 +270,7 @@ per N. That number does not exist yet, and the wedge must clear before it can.
 5. Supervisor in `src/RimMandrake/Utils/` as a first-class tool, or in
    `skills/generating-images/scripts/` beside the engine it drives?
 
-**Prior art:** `design/Jawa/worldbuilding/graphics_pipeline_recommendation.md`
+**Prior art:** `old-designs:design/Jawa/worldbuilding/graphics_pipeline_recommendation.md`
 (2026-09-05) already proposed "batch/parallelize overnight" and a parallel Gemini
 CLI channel as CONSIDER-ONLY; this is the concrete design for the first half and
 does not touch the second.

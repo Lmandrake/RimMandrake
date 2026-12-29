@@ -1,8 +1,8 @@
 <!-- SW_SEA_MONSTERS_ART_1 — offline art only. No def written, nothing deployed.
      Approved concept: src/RimStarWars/SeaBeasts/art/mockups/colo_opt1.png (KEPT by the
      owner 2026-08-31; this set must read as the SAME animal and was not re-rolled).
-     Roster: design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
-     design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
+     Roster: old-designs:design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
+     old-designs:design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
 # colo claw fish — facing set validation plan
 
 `RSW_ColoClawFish` · bodySize 3.0 · drawSize **3.29** → 3.29 × 128 px/cell = 421 px →

@@ -46,7 +46,7 @@ does, by default).
 ## the devour ability — reuse, don't reinvent
 
 This codebase already has a shipped "swallow pawns whole" pattern, designed
-for the Sarlacc (`design/Jawa/worldbuilding/sarlacc_spec.md` §2, "Grab-and-drag"):
+for the Sarlacc (`old-designs:design/Jawa/worldbuilding/sarlacc_spec.md` §2, "Grab-and-drag"):
 
 > *"`CompDevourer`'s despawn + `IThingHolder` container is the shipped hold
 > pattern — a grabbed pawn lives inside the tentacle/maw, struggles (job-driven

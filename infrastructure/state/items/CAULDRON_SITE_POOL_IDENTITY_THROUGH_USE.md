@@ -6,7 +6,7 @@ Filed as stage-3 construction work from rm-role-designercodex-1794827705. Parent
 
 Dangerous site pools retain their actual chemistry through normal liquid use. Read the registered site and intended campaign location. Record selected terrain, liquid, fluid, contact effects and ordinary fill/pump output. Reconcile any vanilla-toxic versus owned-suite binding gaps found.
 
-Approved requirements: pool_chemistry. Read design/concepts/Cauldron/tree.json and the complete named contracts in design/concepts/Cauldron/scenes.json. Source basis: OWNER:1793251119194850898, src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/RM_LiquidDefRegistry.xml, src/RimMandrake/FlowWorks/Source/LiquidTypes/RM_LiquidBottleUtility.cs, src/RimMandrake/FlowWorks/Source/RM_FluidIdentity.cs, src/RimMandrake/FlowWorks/Patches/LiquidTypes/RM_LiquidProperties_CompatIndex.xml, src/RimMandrake/Cauldron/Defs/ThingDefs_Races/RM_CauldronFauna.xml.
+Approved requirements: pool_chemistry. Read old-designs:design/concepts/Cauldron/tree.json and the complete named contracts in old-designs:design/concepts/Cauldron/scenes.json. Source basis: OWNER:1793251119194850898, src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/RM_LiquidDefRegistry.xml, src/RimMandrake/FlowWorks/Source/LiquidTypes/RM_LiquidBottleUtility.cs, src/RimMandrake/FlowWorks/Source/RM_FluidIdentity.cs, src/RimMandrake/FlowWorks/Patches/LiquidTypes/RM_LiquidProperties_CompatIndex.xml, src/RimMandrake/Cauldron/Defs/ThingDefs_Races/RM_CauldronFauna.xml.
 
 ## Verify
 

@@ -7,7 +7,7 @@
 
 `EXTREME_DESERT_UNRULED_VERMIN_1` (2026-09-20) removed 15 rows from the ambient
 `wildAnimals` tables of `RUT_ExtremeDesert`, `RUT_Desert` and `RUT_AridShrubland`
-on the owner's §8a ruling (`design/Jawa/worldbuilding/biomes/fall_line.md`):
+on the owner's §8a ruling (`old-designs:design/Jawa/worldbuilding/biomes/fall_line.md`):
 
 > *"These falling injections should not be listed as 'sometimes appears' in the deep
 > desert but rather arrive with injected content from inhabited from wreckage or,
@@ -299,7 +299,7 @@ stays empty, which is the ruling.
 
 ### Deferred (named, not lost)
 
-- **`BMT_BunkerBug`, `BMT_Megapleura`** — MEASURED ABSENT from the 618-mod dump (`measure find`, every slice complete). They belong to *Biomes! Polluted Lands* (`biomesteam.biomespollutedlands`, per `design/Jawa/fauna/animal_census.csv`), which is not loaded. Two routes, needs a card: load that mod (a Charter expensive-list action) or port the two defs to `RSW_`/`RUT_` names the way Cindermite was. v1 lists their names in the roster so wiring is a rename when they land.
+- **`BMT_BunkerBug`, `BMT_Megapleura`** — MEASURED ABSENT from the 618-mod dump (`measure find`, every slice complete). They belong to *Biomes! Polluted Lands* (`biomesteam.biomespollutedlands`, per `old-designs:design/Jawa/fauna/animal_census.csv`), which is not loaded. Two routes, needs a card: load that mod (a Charter expensive-list action) or port the two defs to `RSW_`/`RUT_` names the way Cindermite was. v1 lists their names in the roster so wiring is a rename when they land.
 - **Wreck-field map generation** — `extraGenSteps` on the `RUT_FallLine` mutator scattering 2–5 `RUT_FallWreck_*` (with nests) on any NEW Fall Line map via `GenStep_ScatterGroupPrefabs` (the hulk's proven pipeline). Cheap, but it only affects maps generated after it ships (gravship relocation, caravan stops), never the frozen start map — so it is v1.1, not v1.
 - **The live wreck** — a Gravship-Crashes-style site (`WorldObjectDef` + `SitePartDef.ExtraGenSteps`, 12–20 day timeout, "something still runs") on a neighbouring Fall Line tile: the tile's prize from `fall_line.md` §8. Needs the `rimworld-quests` skill and its validator; v2.
 - **Feral RACES** (§8b's "normally sentient races gone feral") — not in this item's 15; the flee think-tree and lurker comp are written species-agnostic so they carry over. Capture-to-slave with the permanent mental-scar hediff is its own item.

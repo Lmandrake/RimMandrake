@@ -922,7 +922,7 @@ mixed with a long-standing rule.
 
 - Permanently ban automated or programmatic worldgen and any player-facing worldgen, seed sweep, variant generator, or setting that could roll an alternative planet. Close such requests as dropped, never deferred to v2.
 - Ship one fixed, hand-authored world as a savegame: any faction, ideoligion, or setting absent when the world freezes is absent from every player's game.
-- Author the one map by realism first and inspect it visually via `worldview.py` (`design/Jawa/worldbuilding/the_one_map.md`).
+- Author the one map by realism first and inspect it visually via `worldview.py` (`old-designs:design/Jawa/worldbuilding/the_one_map.md`).
 - Scope: all worldbuilding, scenario, and mod design work.
 - Enforced by: `src/RimMandrake/Utils/worldgen_slider_check.py` (the publish door, on a change to any C# file), for a biome-rarity slider.
 - Root line: `CLAUDE.md` §There is no worldgen feature, in any version.

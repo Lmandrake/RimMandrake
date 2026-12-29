@@ -31,7 +31,7 @@ but the GPT generative step probably keeps it private.
 | Creator technique | `research\RimMandrake\samuel_streamer_study\02_TECHNIQUE_ANALYSIS.md` | Pt 1 mechanical toolkit, Pt 2 storytelling tricks |
 | Save grid read/write | `Utils\rimbench\savemap.py` | Rewrites terrain grids; hazards in §2b |
 | Live terrain paint | `skills\rimbridge\` | `jawa/set_terrain_batch`, `jawa/get_terrain_batch` |
-| Biome→terrain vocabulary | `design/Jawa/worldbuilding/biome_terrain_palette.md`, `worldbuilding\resource_terrain_matrix.html` | Both present. Biome and terrain kept as separate defTypes; per-terrain verification legend |
+| Biome→terrain vocabulary | `old-designs:design/Jawa/worldbuilding/biome_terrain_palette.md`, `worldbuilding\resource_terrain_matrix.html` | Both present. Biome and terrain kept as separate defTypes; per-terrain verification legend |
 | Applier already ruled on | `design/RimMandrake/map_authoring_decision.md` | Bridge vs save-editing decided; inherited here, not reopened |
 
 ### 2a. The corpus is machine-readable today — `VERIFIED`
@@ -164,7 +164,7 @@ Structure: **hard gates first, veto on failure; score only what survives.**
 ## 8. Context inputs — `ANALYSIS`
 | input | source | how it enters |
 |---|---|---|
-| Biome adjectives | `design/Jawa/worldbuilding/biome_terrain_palette.md` already carries per-biome role and character (desert as "the primary sea to cross"); `design/Jawa/worldbuilding/desert_world_design.md` carries the four-axis "why land here?" framing | Prompt text block, and the allowed-terrain whitelist |
+| Biome adjectives | `old-designs:design/Jawa/worldbuilding/biome_terrain_palette.md` already carries per-biome role and character (desert as "the primary sea to cross"); `old-designs:design/Jawa/worldbuilding/desert_world_design.md` carries the four-axis "why land here?" framing | Prompt text block, and the allowed-terrain whitelist |
 | Legal terrain per biome | Same file, Tables A/B | **A hard filter on output**, not a suggestion. The applier refuses terrain the biome cannot carry |
 | Neighbouring tiles | Biomes adjacent on the planet grid | Edge-conditioning: a map bordering a lush tile should not have a hard discontinuity at the map edge |
 | In-game situation | Bridge reads — faction presence, quest state, colony status | Optional flavour ("this tile is contested"). Lowest priority; add last |

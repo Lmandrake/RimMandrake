@@ -2,21 +2,21 @@
 
 ## spec — the C# kit
 
-Per `design/Jawa/worldbuilding/biomes/the_scald.md` (FROZEN,
+Per `old-designs:design/Jawa/worldbuilding/biomes/the_scald.md` (FROZEN,
 `BIOME_FREEZE_FABLE_REVIEW_1`): steam-catch industry · margin fishing + bath
 recreation · bubble-sailor and bottom-walker set-pieces · geyser fields ·
 boiling-lift integration (R-B spec ruled, terrains shipped) · burning-shallows
 wreck salvage.
 
 **The engine mapping is drafted**:
-`design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` (2026-09-11) — 6
+`old-designs:design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` (2026-09-11) — 6
 mechanics (S1 boil layer/steam sky, S2 steam-catch, S3 margin fishing + baths,
 S4 geyser fields, S5 sail/walker set-pieces, S6 wreck salvage), heavy reuse
 (ruled `RM_GameCondition_EnvironmentalWeather`, the miasma kit's
 scatterer/anchor generics, vanilla 1.6 fishing/swimming/geysers), only 3 new
 classes, hard-ban compliance table for the sheet's six 🔴 bans, build order,
 and 2 open owner cards (the third — Scald salinity/fishing bucket — is
-already open at `design/RimMandrake/RM_liquid_types_mod.md` §9 CARD-1 and is
+already open at `old-designs:design/RimMandrake/RM_liquid_types_mod.md` §9 CARD-1 and is
 consumed, not duplicated).
 
 Governing rules from the sheet: the Scald is **never potable** (only its
@@ -195,7 +195,7 @@ to a later, separate FOUNDRY item — item stays in `doing`.
 - `src/RimMandrake/EnvironmentalHazards/Assemblies/RimMandrake.EnvironmentalHazards.dll` (rebuilt, 0 warnings/errors)
 - `src/RimUtinni/UtinniPatches/Defs/TerrainDefs/RUT_ScaldWater.xml` (fixed: `dbh_water` removed, header rewritten)
 - `src/RimUtinni/UtinniPatches/Defs/TerrainDefs/RUT_ScaldMargin.xml` (new)
-- `design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` (❓s resolved, corrections recorded)
+- `old-designs:design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` (❓s resolved, corrections recorded)
 
 ## S1/S4/S2 build pass — 2026-09-13
 

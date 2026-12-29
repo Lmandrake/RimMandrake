@@ -45,7 +45,7 @@ write (`ClaimBasis`/`FactionRecord.DampenSuspicion`).
 
 ## 2026-09-18 (FOUNDRY, belt mode, subagent) — social fabric's second sub-mechanic: bribes/bought rounds
 
-Tally, all four v1 verb families from `design/Jawa/ownership_settlement_spec.md`
+Tally, all four v1 verb families from `old-designs:design/Jawa/ownership_settlement_spec.md`
 item 9: **salvage-law gray zone (built) · walkable commerce (built) · crime
 suite (pickpocket built; night burglary/fencing/smuggling still unbuilt) ·
 social fabric (hiring the placeless built, bribes/bought-rounds built THIS
@@ -165,7 +165,7 @@ contains them; this pass didn't touch the bridge, per its own brief. Left
 
 ## 2026-09-18 (FOUNDRY, belt mode, subagent) — fourth verb family started: social fabric
 
-Tally, all four v1 verb families from `design/Jawa/ownership_settlement_spec.md`
+Tally, all four v1 verb families from `old-designs:design/Jawa/ownership_settlement_spec.md`
 item 9: **salvage-law gray zone (built, 2026-09-01) · walkable commerce
 (built, 2026-09-12) · crime suite (pickpocket built 2026-09-18, this pass
 fixed a build gap in it — see below; night burglary/fencing/smuggling still
@@ -337,7 +337,7 @@ it as ambiguous the way this one did.
 
 ## 2026-09-18 (FOUNDRY, belt mode, subagent) — third verb family built: crime suite
 
-Tally, all four v1 verb families from `design/Jawa/ownership_settlement_spec.md`
+Tally, all four v1 verb families from `old-designs:design/Jawa/ownership_settlement_spec.md`
 item 9: **salvage-law gray zone (built, 2026-09-01) · walkable commerce
 (built, 2026-09-12) · crime suite (pickpocket built THIS pass; night
 burglary/fencing/smuggling still unbuilt) · social fabric (unbuilt)**. Three
@@ -448,7 +448,7 @@ anything in this pass's control.
 
 ## 2026-09-12 (FOUNDRY) — second verb family built: walkable commerce
 
-Tally, all four v1 verb families from `design/Jawa/ownership_settlement_spec.md`
+Tally, all four v1 verb families from `old-designs:design/Jawa/ownership_settlement_spec.md`
 item 9: **salvage-law gray zone (built, 2026-09-01, see below) · walkable
 commerce (built THIS pass) · crime suite (unbuilt) · social fabric
 (unbuilt)**. Two of four now live-code-complete; two remain open work — file
@@ -555,7 +555,7 @@ not available tonight. Left `doing`, not closed, same as `BUILDING_THEFT_
 HAULER_1`.
 
 ## spec
-Full ruling: `design/Jawa/ownership_settlement_spec.md` (owner sitting 2026-08-31),
+Full ruling: `old-designs:design/Jawa/ownership_settlement_spec.md` (owner sitting 2026-08-31),
 item 9: "v1 verb families: crime suite (pickpocket, night burglary, fencing,
 smuggling past gate searches), salvage-law gray zone (claim-fee gizmo, wreck
 rights, the powered-down droid), walkable commerce (merchandise, haggling,

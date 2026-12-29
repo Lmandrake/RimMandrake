@@ -33,8 +33,8 @@ A tree gated on a faction that is not on the planet is a dead tree. This is not
 hypothetical: **one such row already ships** (§4.1). So the roster comes first.
 
 Sources, both `status: live` and in agreement:
-`design/Jawa/worldbuilding/FACTION_SPEC.md` (the buildable/engine layer, wins on
-field-level disputes) and `design/Jawa/worldbuilding/faction_roster_v2.md` (the
+`old-designs:design/Jawa/worldbuilding/FACTION_SPEC.md` (the buildable/engine layer, wins on
+field-level disputes) and `old-designs:design/Jawa/worldbuilding/faction_roster_v2.md` (the
 fiction layer). Cross-checked against the authored `FactionDef` XML on disk in
 `src/SPLIT_Phase3/Jawa_Patches/Defs/FactionDefs/`.
 

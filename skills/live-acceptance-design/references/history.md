@@ -10,8 +10,8 @@ been learned about testing RimWorld mods, the LeaningScrub visit first.
 ## LeaningScrub 0.1.0, Stage 6, visit 1 (Steve1, 2026-12-13 to 2026-12-14)
 
 - Item `RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE` (every PROGRESS note), and the visit's record
-  `design/concepts/LeaningScrub/version/in_game/visit_1/SUMMARY.md` and `strange.jsonl`.
-- The study `design/RimMandrake/leaningscrub_rehearsal_study_2026-12-14.md` (001ec96af72c) read every rehearsal's out
+  `old-designs:design/concepts/LeaningScrub/version/in_game/visit_1/SUMMARY.md` and `strange.jsonl`.
+- The study `old-designs:design/RimMandrake/leaningscrub_rehearsal_study_2026-12-14.md` (001ec96af72c) read every rehearsal's out
   file: 60 finished attempts from 2026-12-13 02:57 to 2026-12-14 04:45 PST, 902 minutes of run time in 26 hours, 66
   roots (MOD 2, reading 1, environment 2, HARNESS or SITE 61). Families: generated cast, wildlife or map 12; state lost
   at a reload or map switch 8; stale record 2; own publish or deploy 2; environment 3; MOD 2; other 37. Scene-local 51,

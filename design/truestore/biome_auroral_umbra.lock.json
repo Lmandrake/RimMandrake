@@ -1,6 +1,13 @@
 {
  "page": "biome_auroral_umbra.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-29T00:22:43Z",
+   "changed": [
+    "design/RimMandrake/titan_passage_dark_side_calls_2026-11-05.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "It is totally dark, except for an utterly beautiful and wildly active aurora, which never stops. The user named it the Auroral Umbra. [RULED:35]",
@@ -248,7 +255,7 @@
       "## The Umbra (`RUT_Umbra`): yes, a giant can live there",
       "",
       "`RUT_Umbra` is the land biome of the propane country: black ice under the planet's strongest aurora, with propane falling",
-      "as rain and pooling. The sheet is `design/Jawa/worldbuilding/biomes/the_propane_lakes.md`.",
+      "as rain and pooling. The sheet is `old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md`.",
       "",
       "- The sheet's §3 *\"so it gets big\"* line is about the liquid lake, which is the Chill, not this biome. The Umbra's own case",
       "  is the land beside it. §3 puts the Ammonia Flats, *\"692 tiles of this def\"*, under their own solvent:",
@@ -272,9 +279,9 @@
    }
   },
   {
-   "statement": "The sixth Rakatan vault, the frozen one, stands here on the deepest night side, at about minus 70 degrees C, farther from any road or settlement than the other five. [ARC:604]",
+   "statement": "The sixth Rakatan vault, the frozen one, stands here on the deepest night side, at about minus 70 degrees C, farther from any road or settlement than the other five. [ARC:600]",
    "sources": {
-    "ARC:604": {
+    "ARC:600": {
      "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md",
      "text": [
       "| V6 | 20853 | **Umbra** | ③ frozen Rakata (the one) | `AncientWarehouse` | deepest nightside of all six (−70.2 °C, arc 159.7°); farthest from any road/settlement (20.3°) — the rare scene is not a stop on the way to anywhere. Adjacent to the Assailant complex (§2.2) |"

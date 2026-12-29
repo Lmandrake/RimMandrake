@@ -83,7 +83,7 @@ and in the deserts' case the user named them separately in the ruling.
 
 The sheet column names each biome's design today. The old sheets and kit specs were deleted on 2026-11-28; what
 each rewrite kept and lost is in `design/concepts/<Biome>/rewrite_choices.md`, and
-`design/RimMandrake/old_biome_files_deleted_2026-11-28.md` maps each old file to its last commit.
+`old-designs:design/RimMandrake/old_biome_files_deleted_2026-11-28.md` maps each old file to its last commit.
 
 | # | painted def today | tiles (record) | campaign label (stays in Utinni) | sheet | target mod folder `src/RimMandrake/` | packageId | BiomeDef defName | status |
 |---|---|---:|---|---|---|---|---|---|
@@ -123,7 +123,7 @@ already exist; 21 are new.
 
 ### 2c. Not a worldmap biome, still user-named: the Lantern Deeps
 
-`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) (FROZEN 2026-09-07): *"Not a worldmap biome (the user: 'that was a
+`old-designs:design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) (FROZEN 2026-09-07): *"Not a worldmap biome (the user: 'that was a
 mistake') — an injected underground layer beneath any nightside map"* at ≤ −40 °C. No surface tile carries it, by
 design. MEASURED this pass: it already has its
 own def — `RUT_LanternDeeps` in `src/RimUtinni/LanternDeeps/Defs/Biomes/RUT_LanternDeeps.xml`
@@ -710,7 +710,7 @@ Execution and the open sub-decisions (final name, exact mod roster, folder/packa
 strategy, assembly count, modcheck/deploy re-keying): `BIOME_MOD_UNIFICATION_1`.
 🔴 **Executed 2026-09-28** — all 29 entries live inside `mandrake.rm.biomes` on the
 the user's list, 3 clean cold loads. Closing record:
-`design/RimMandrake/biome_mod_unification_spec.md`'s own "EXECUTED" section.
+`old-designs:design/RimMandrake/biome_mod_unification_spec.md`'s own "EXECUTED" section.
 
 ### Nothing is open
 

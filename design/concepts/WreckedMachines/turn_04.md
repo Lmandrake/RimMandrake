@@ -94,7 +94,7 @@ the recipies will unlock later in the game for more difficult alloys. Durasteel 
 mod does that today: a late research project opens the plasteel recipe. Your words of tonight also bear on it, and
 they do not decide it: "specific recipies blessed per repair tier". The forge is the campaign's one recipe that makes
 plasteel from raw materials. Otherwise plasteel comes from salvage, from slag re-melted on the smelter, and from trade
-(`design/RimMandrake/canon_materials_design_2026-10-09.md` §3.3). The last repair costs an Ancient Component, and you
+(`old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md` §3.3). The last repair costs an Ancient Component, and you
 ruled tonight that one is "Only found in ruins or via plot". So my claim puts the campaign's fabricated plasteel
 behind a find. Your card for all 18 named no consequence for the forge.
 

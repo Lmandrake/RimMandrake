@@ -40,7 +40,7 @@ correct, or whether the biome has a hole that a new giant should fill.
 
 ## The Sleeping Ice (`RM_SleepingIce`, `RUT_SleepingIce`): no
 
-The sheet `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) rules this out in so many words:
+The sheet `old-designs:design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) rules this out in so many words:
 
 - §6, a hard ban: *"No warm-blooded, fast, pursuing, fleeing or flocking fauna on the surface; the tunnelers move only
   within the ice and surface only to feed or in a thaw pulse."*
@@ -79,7 +79,7 @@ Chill's thin food web (animal density 0.08) is that sitting's to weigh. This she
 ## The Umbra (`RUT_Umbra`): yes, a giant can live there
 
 `RUT_Umbra` is the land biome of the propane country: black ice under the planet's strongest aurora, with propane falling
-as rain and pooling. The sheet is `design/Jawa/worldbuilding/biomes/the_propane_lakes.md`.
+as rain and pooling. The sheet is `old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md`.
 
 - The sheet's §3 *"so it gets big"* line is about the liquid lake, which is the Chill, not this biome. The Umbra's own case
   is the land beside it. §3 puts the Ammonia Flats, *"692 tiles of this def"*, under their own solvent:

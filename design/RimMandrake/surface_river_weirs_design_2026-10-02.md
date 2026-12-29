@@ -9,7 +9,7 @@ RimSage reads of the decompiled 1.6 source/defs (2026-10-02); anything not check
 
 Item: `SURFACE_RIVER_WEIRS_1` (proposed, v1, no item prose file). Source ruling: owner-typed Q3 on
 `TWILIGHT_CHANNEL_CURRENT_1` — *"breach at default, and this should be ported to normal river tiles
-too!"* — recorded in `design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_2026-09-27.md` §7.
+too!"* — recorded in `old-designs:design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_2026-09-27.md` §7.
 The design being ported is that doc's §4 ("the bank works").
 
 All the bank-works code lives in **TerminalBiomes** (`mandrake.rm.terminalbiomes`, `src/RimMandrake/TerminalBiomes/`):

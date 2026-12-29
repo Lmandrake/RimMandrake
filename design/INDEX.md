@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **3824 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **3058 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -30,95 +30,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `OPUS5_HANDOFF.md` | Handoff — continuing the Salvation layer without Fable | ? live — written by the fable seat at the close of the 2026-08-30 handoff sprint (fable_handoff_sprint_1). audience |
-| `anomaly_exception_access_spec.md` | Anomaly exception access — the Memory-Core revelation (buildable spec) | — |
-| `antiquities_design.md` | ANTIQUITIES — the tree you dig up one urn at a time | ? ruled (owner, 2026-09-04, by card) and revised same day by the
-     owner's comment pass, ingested throughout |
-| `biome_rites_pass_2026-10-01.md` | Biome rites pass: what each finished biome teaches the Salvation (2026-10-01) | — |
-| `build_plan.md` | build_plan.md — the execution strategy (how we actually build this) |  |
-| `canon_reintegration_plan.md` | Canon reintegration — the plan | ? planning doc for owner review (bench/fable canon-reintegration
-     pass, 2026-09-04, on the owner's instruction |
-| `cantina_kitchen_spec.md` | The Cantina Kitchen — Star Wars food is animal food | ? spec — cantina_kitchen_spec_1, bench 2026-08-31, green-lit by the owner (tier 2).
-     source register |
-| `carbonite_trophy_mod.md` | Custom Carbonite Trophy Mod — PARKED DESIGN (author fresh for 1.6) | ☁ aspirational |
-| `cathedral_concealment_arc_spec.md` | The Cathedral and the player — concealment, thaw, and the reveal | — |
-| `concept.md` | concept.md — Portable Campaign Brief — moved | — |
-| `covered_pit_traps_spec.md` | Covered Pits — the earth that swallows (first-class mod spec) | ? draft — bench proposal for owner ruling, 2026-08-30. item |
-| `desert_wraps_design_capture.md` | Desert Wraps + Devolved Head — design capture | — |
-| `devotional_sacrifice_catalog.md` | The Devotional Sacrifice Catalog — sacrifice-as-play (F11 ruling) | ? draft — bench proposal for owner ruling, 2026-08-30. item |
 | `divine_dilemma_events.md` | Divine Dilemma Events — twelve three-cornered arguments (F6) | ? draft — bench proposal for owner ruling, 2026-08-30. item |
-| `divine_satiation_engine.md` | The Divine-Satiation Engine — design (agent G) |  |
-| `donor_proper_noun_backlog.md` | Donor stack off-lore proper nouns — bounded rename backlog | — |
-| `droid_census_2026-08-29.md` | Droid verb census — what the accepted mods actually ship (2026-08-29) | ? live — phase 0 of droid_system_embrace_1 |
-| `droid_ruling.md` | Droid ruling — ion, capture, and what detonates — moved | — |
-| `droid_system_build_spec.md` | Droidworks — buildable spec (v1 of the build) | ? live — the buildable engineering spec for droid_system_build_1.
-     reopened by the owner 2026-08-29 ("we've fallen in love with the full droid
-     item... fully work it out into a buildable spec... we will not build on any
-     one of the packs... borrow from them and make our own... port all the
-     droids in the game to that one platform").
-     design intent lives in droid_system_spec.md (unparked, still authoritative
-     for what) |
-| `droid_system_spec.md` | The Droid System — spec — moved | — |
-| `droidworks_assumptions.md` | Droidworks — assumptions awaiting the owner | ? live — the owner asked for this list verbatim, 2026-08-29 |
-| `explosion_energy_model.md` | Explosion energy model — everything detonates, scaled by energy density | ☁ aspirational |
-| `faction_semipermanent_bases_seed.md` | Faction semi-permanent bases — a trust-earned place to put your stuff | ? seed (owner concept, 2026-09-04, given during the antiquities
-     comment pass |
-| `first_contact_chains.md` | First Contact — the nine unveilings | ? draft — bench proposal for owner ruling, 2026-08-30. item |
-| `first_live_access.md` | first_live_access.md — Day-One Runbook (the first real build steps) |  |
-| `folk_gesture_mechanics.md` | Folk Gesture Micro-Mechanics — the four promoted | ? draft — bench, 2026-08-30, per the door ruling promoting four folk gestures to micro-mechanics (item fable_handoff_sprint_1 tail). lore of record |
-| `force_system_inventory.md` | lee.theforce.lightsaber — black-box behavioral inventory | — |
-| `force_users_build_spec.md` | Force users — build spec for Jedi and Sith raid leaders | ☁ aspirational |
-| `god_intercession_spec.md` | Intercession — managing the gods against each other | ? draft — bench proposal for owner ruling, 2026-08-30. item |
-| `graffiti_spec.md` | Graffiti — the clan that writes on the world | ? draft — bench full design for owner ruling, 2026-08-31. item |
-| `ideoligion_precept_removals.md` | Removing ThroneSpeech, AnimaTreeLinking, TreeConnection from The Salvation | — |
-| `kyber_trade_plot_spec.md` | The kyber trade — heat, Hutts, the alleged Jedi, and the smuggle | — |
+| `first_contact_chains.md` | First Contact — the nine unveilings | ? live — proposed by an agent, 2026-08-30 |
 | `nine_faults_permanent_rite_2026-10-01.md` | Nine Faults — the first permanent-choice rite (design exploration, 2026-10-01) | — |
-| `ownership_settlement_spec.md` | Ownership, theft and settlement interaction — the ruled design | ? ruled design spec — owner brainstorming sitting 2026-08-31 ("superb! ...
-     this is amazing! (two mods)"). research input |
-| `parked_mod_concepts.md` | parked_mod_concepts.md — mod ideas worth building later | ☁ aspirational |
-| `pawn_flavor_design.md` | Pawn Flavor — backstories, childhoods, traits (design in progress) | ? live — bench working design, pawn_flavor_starwars_1 |
-| `race_regen_architecture.md` | Race regeneration — from migration to authorship | ? architecture spec — race_regen_architecture_1, bench 2026-08-31, green-lit (tier 2).
-     executes v2_dreams "regenerate the races from scratch" as an architecture, not yet a content
-     pass. generator anatomy measured 2026-08-31 (pipeline map in the item's commit) |
-| `research_normalization_principles.md` | Research Normalization — principles before surgery | ? draft — fable handoff sprint 2026-08-30, item fable_handoff_sprint_1 |
-| `research_tree_prep.md` | Research tree prep — for RESEARCH_TREE_NORMALIZATION_1 | — |
-| `research_tree_taxonomy.md` | Research tree taxonomy — the execution grammar | ? decision doc — research_taxonomy_draft_1, bench 2026-08-31, green-lit by the owner.
-     third layer of the research-normalization stack |
-| `salvation_engine_build_spec.md` | The Salvation Engine — build spec | ? draft — fable handoff sprint 2026-08-30, item fable_handoff_sprint_1 |
-| `salvation_engine_review.md` | The Nine, Reviewed — BENCH critical assessment of the pantheon + matrix |  |
-| `salvation_rites_2026-10-01.md` | Salvation rites: where they live, every rite, and how a biome teaches one (2026-10-01) | — |
-| `salvation_rites_unification_audit_2026-10-02.md` | Salvation rites — unification audit and build plan (2026-10-02) | — |
-| `story_sitting_cards_2026-10-10.md` | Campaign story sitting — card deck for the morning (2026-10-10) |  |
-| `sw_ownership_survey.md` | Star Wars mod ownership survey — measured facts only | — |
-| `text_lore_load_report.md` | The Text Lore Load — complete inventory and estimate (2026-09-11) | — |
-| `trap_renaissance_spec.md` | The Trap Renaissance — Jawa trapcraft made FUN | ? live — shape ratified by the owner 2026-08-30 ("yes to all you propose") |
-| `waking_mind_ai_deep_dive.md` | The Waking Mind — what "AI" is on this planet, and where it should live | ? analysis for owner review (bench/fable fork, 2026-09-04), ordered
-     by the owner during the canon-reintegration g6 ruling |
-| `world_rename_proposals.md` | World rename proposals — four Helix settlements, two feature near-dups |  |
-| `wrecked_machines_resurrection.md` | WreckedMachines resurrected — repair is the Jawa road to big machines | ? ruled resurrection — owner, 2026-08-31 |
-
-### `design/Jawa/art/`
-
-| doc | title | status |
-|---|---|---|
-| `FACTION_ART_SPEC.md` | Faction art — the world map, and what v1 owes it |  |
-| `SALVAGE_PALETTE.md` | SALVAGE_PALETTE.md — which shipped wreck props the player can actually strip |  |
-| `c7_directional_triage.md` | C7 — incomplete directional texture sets, triaged |  |
-| `graphic.md` | Art request — Gamorrean head sprites for RimWorld 1.6 |  |
-| `graphics_overhaul_protocol.md` | graphics_overhaul_protocol.md — overhauling race art ourselves |  |
-| `gravship_wear_pass.md` | gravship_wear_pass.md — making the Kolyska read "old, rusty brown, and terrible" | ☁ aspirational |
-
-### `design/Jawa/art/gods/`
-
-| doc | title | status |
-|---|---|---|
-| `god_render_prompt_spec.md` | The Nine Gods — render prompt spec | — |
-
-### `design/Jawa/art/gods/busts/`
-
-| doc | title | status |
-|---|---|---|
-| `PROMPTS.md` | Bust portrait prompts — provenance | — |
 
 ### `design/Jawa/bridge/`
 
@@ -137,88 +51,25 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `INHABITED_CAST_JUNKERS.md` | `Inhabited` — cast 05: the Junkers |  |
 | `INHABITED_CAST_TUSKEN.md` | `Inhabited` — cast 10: the Deep Desert Tribes |  |
 | `INHABITED_CAST_WILDSTEAM.md` | `Inhabited` — cast 07: the Wildsteam Clan |  |
-| `INHABITED_DESIGN.md` | `Inhabited` — somebody lives here |  |
 | `INHABITED_SPECIES_TEXTURE.md` | `Inhabited` — species texture, for authoring working-class characters |  |
-| `LIVING_NPC_TEMPLATES.md` | Living NPCs on a map — template catalogue | → superseded `INHABITED_DESIGN.md` |
-| `ROSTER_VS_BUILT_2026-08-26.md` | Roster vs. built — the 2026-08-26 walk | — |
-| `STRUCTURE_TEMPLATE_ENGINE_SPEC.md` | The structure template engine — building a dwelling from a file | ? draft — check, 2026-08-22. three approaches for downselect |
-
-### `design/Jawa/campaign/`
-
-| doc | title | status |
-|---|---|---|
-| `CAMPAIGN_ARC_GATHER.md` | CAMPAIGN ARC — the gather (Phase A of CAMPAIGN_STORY_SITTING_1) |  |
-| `fever_wood_tenant_digest_2026-10-10.md` | The Fever Wood's Tenant: what is now written (digest, 2026-10-10) | — |
-| `three_paths_off_the_planet_2026-08-06.md` | The three paths off the planet: his design of 2026-08-06 |  |
-
-### `design/Jawa/desert_wraps_judging/`
-
-| doc | title | status |
-|---|---|---|
-| `2026-12-05_heads_round1.md` | Judge: devolved nomad heads (Pot, Ridged), in-game render, 2026-12-05 | — |
-| `2026-12-05_heads_round2.md` | Judge verdict: DevolvedNomad heads, round 2 (in-game renders, ArchSmall, 2026-12-05) | — |
-| `2026-12-05_worn_fit_round1.md` | Desert wraps worn fit: judge verdict, 2026-12-05 | — |
-| `2026-12-05_worn_fit_round2.md` | Desert wraps: worn-fit judgment, round 2 renders (fresh blind judge, 2026-12-05) | — |
-
-### `design/Jawa/droids/`
-
-| doc | title | status |
-|---|---|---|
-| `D1_donor_reference_grep.md` | Droid Donor Reference Audit — D1_donor_reference_grep | — |
-| `DROID_PROGRAM_STATE_2026-09-06.md` | The droid program — where it actually stands (2026-09-06) | ? state-of-play, fable design pass 2026-09-06 for bench. sibling |
-| `DROID_UNIFIED_FRAMEWORK_DESIGN.md` | Droidworks — the unified framework, the retirement, the ladder, the fan-out | ? design, fable pass 2026-09-06, ruled by the owner the same day (§0).
-     reads on top of (never restates) |
-
-### `design/Jawa/fauna/`
-
-| doc | title | status |
-|---|---|---|
-| `CREATURE_RESIZE_LIST.md` | The creature resize list — approved for v1 | — |
 
 ### `design/Jawa/mods/`
 
 | doc | title | status |
 |---|---|---|
-| `CHERRYPICK_AGENDA.md` | CHERRYPICK_AGENDA.md — everything we review together, and in what order |  |
-| `REGROWTH_BOILING_LIFT_SPEC.md` | REGROWTH_BOILING_LIFT_SPEC.md — the boiling water and the boiling rain, kept; the mod, dropped | ☁ aspirational |
-| `agent_supersession_audit.md` | agent_supersession_audit.md — "does a mod already do this?" |  |
-| `ancient_ruins_mod_audit.md` | Ancient Urban Ruins — deep audit (ANCIENT_RUINS_MOD_AUDIT_1) | — |
-| `armoury_keeplist.md` | armoury_keeplist.md — the proposed weapon roster |  |
-| `cai_fog_deep_dive_2026-08-31.md` | CAI 5000 fog-of-war deep dive | ? evidence + decision menu — cai_fog_deep_dive_1, bench 2026-08-31.
-     owner's brief, verbatim |
-| `cherry_picker_killlist.md` | Cherry Picker Kill-List — Gravship Expedition (DRAFT / candidate) |  |
-| `concept_defnames.md` | concept_defnames.md — verified defName / ID vocabulary (companion to concept.md) |  |
-| `crystal_mods_inventory.md` | Crystal mods inventory — `CRYSTAL_MODS_INGEST_1` | — |
 | `forbidden_mods.md` | Forbidden Mods — Gravship Expedition Campaign |  |
-| `minotaur_design_extraction.md` | Roo's Minotaur Xenotype — mechanisms extracted before retirement | ? retire — design reference extracted from roo's minotaur xenotype before its removal (owner ruling 2026-08-31). not star wars canon |
 | `mod_config_rulings.md` | mod_config_rulings.md — accept/reject rulings and configuration guidance |  |
-| `neolithic_floor.md` | The neolithic floor — "bows and knives, for anyone" | — |
-| `outer_rim_cherrypick_list.md` | Outer Rim → Custom 1.6 Sub-Mod — CHERRY-PICK DEF LIST (Task A) |  |
-| `outgrown_audit_2026-08-30.md` | Outgrown-mod audit — 2026-08-30 | ? evidence for a bench sitting — no rulings made here, per the item's own scope |
-| `ownership_mods_research.md` | Jawa Ownership, Theft, and Settlement Interaction in RimWorld | — |
-| `plant_harvest_coverage.md` | Plant harvest coverage on Ash'karr — what a cut would cost | — |
-| `plant_walk_list.md` | The plant walk — where to stand, and what to look at when you get there | — |
-| `repurposed_graphics.md` | repurposed_graphics.md — turned off, but the ART may still be worth having |  |
 | `required_mods.md` | Required Mods — Gravship Expedition Campaign |  |
-| `ruthless_faction_pursuit.md` | Ruthless Faction Pursuit — configuring endless Empire pursuit | — |
-| `stat_normalization_audit_2026-09-09.md` | Stat-normalization conflict census — 2026-09-09 | ? evidence + wave plan for a bench ruling — nothing retired by this pass |
-| `titans_design_extraction.md` | Titans mod — what made it scary, extracted before retirement | ? live — design reference extracted from titans.fl before its retirement (mod_list_outgrown_audit_2, owner ruling 2026-08-31). not star wars canon |
-| `underwater_donor_scan_2026-08-31.md` | Underwater donor scan — beyond the first three | ? evidence — owner-commissioned scan, 2026-08-31. extends depths_concept.md §10.
-     lens |
-| `world_interest_and_mech_danger.md` | Making the World More Interesting — Deadlier Mechs, Crazy Animals, Unusual Threats |  |
-| `yautja_mod_audit.md` | yautja_mod_audit.md — what `[AB] Xenotype: Yautja` actually brings |  |
 
 ### `design/Jawa/narrator_corpus/`
 
 | doc | title | status |
 |---|---|---|
 | `judgement_and_council.md` | Narrator Corpus — Judgement at Landing & the Council of Voices | ? draft — fable handoff sprint tail, 2026-08-30 |
-| `names_for_his_read_2026-12-23.md` | What the Narrator calls the Jawas: twelve lines, this morning beside now | — |
 | `narrator_frame.md` | The Narrator Frame — voice bible, livery, and letter templates (v1 corpus) | ? draft — fable handoff sprint 2026-08-30, item fable_handoff_sprint_1 |
-| `rewrite_for_his_read_2026-12-23.md` | The Narrator without "you": ten lines, old beside new | — |
 | `the_knowing.md` | The Knowing — the integration-letter register | ? canon register — f1 catch-up 2026-09-04, from the owner's
      antiquities comment pass (canon.yml antiquities.ship_archive) and the
-     nine-god roster (divine_satiation_engine.md §2). sixth corpus file |
+     nine-god roster (old-designs |
 | `triad_body.md` | Narrator Corpus — the Body triad (Oomo · Ohm · Rekko) | ? draft — fable handoff sprint 2026-08-30, item fable_handoff_sprint_1 |
 | `triad_fall.md` | Narrator Corpus — the Fall Triad (Zizzik · Sh'kaar · Ozzik) | ? draft — fable handoff sprint 2026-08-30, item fable_handoff_sprint_1 |
 | `triad_path.md` | Narrator Corpus — The Path Triad (Ishko · Ta'Baa · Mob'Unloo) | ? draft — fable handoff sprint 2026-08-30, item fable_handoff_sprint_1 |
@@ -227,358 +78,64 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `droid_mass_production_quest_chain_2026-10-02.md` | The Unfinished Line — the Hive/Enclaves droid-production quest chain (design proposal, 2026-10-02) | — |
-| `empire_escalation_ladder_design_2026-10-02.md` | Empire escalation ladder — design (EMPIRE_ESCALATION_LADDER_1) | — |
-| `fire_ecology_deep_design.md` | The Pyrelands, made mechanical — fire as a place to be, not a place to flee | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `god_modes_deep_design.md` | Reign-Modes — when a god stops sending letters and starts rewriting the world | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `high_cuisine_deep_design.md` | High cuisine, deep design — meals are statements | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `llm_driven_mods_deep_design.md` | The Oracle, cast wide — sparse LLM consumers for the whole campaign | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `ludicrous_livestock_deep_design.md` | Ludicrous livestock, deep design — a workbench with a heartbeat | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `plot_mechanisms_wave.md` | Plot mechanisms wave — the raid redesigner, aftermath hostilities, and what the plot still lacks | ? draft proposal for owner review — written afk 2026-09-05 on the owner's brief, not ruled. design only |
-| `propane_gas_deep_design.md` | Propane and gas, deep design — a fuel field the size of a sea, and the danger IS the fuel | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `sarlacc_deep_design.md` | The Sarlacc, deep design — a landmark that digests centuries | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `ship_shields_deep_design.md` | Environmental shields — gating access to the planet, not winning fights | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `skyhook_deep_design.md` | Repulsor spires — high-altitude stations on a world where nothing hangs in the sky | ? redesigned per the owner's 2026-09-02 sheet ruling (skyhook_bespin_redesign_1). the original space-elevator premise is dead |
-| `sw_mod_concepts_triage.md` | Star Wars mod concepts — full triage, and 7 taken deep | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `tar_pits_deep_design.md` | Tar pits, deep design — what a Jawa does with a hole full of the past | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `underground_caverns_deep_design.md` | Underground caverns deep design — the desert's dungeon vocabulary | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
-| `weather_suite_deep_design.md` | The sky as terrain — a weather vocabulary for a world that never turns | ? draft proposal for owner review — brainstorm sitting 2026-08-31, not ruled. |
+| `plot_mechanisms_wave.md` | Plot mechanisms wave — the raid redesigner and aftermath hostilities | ? proposal, 2026-09-05, not ruled. build spec of the ticket plot_mechanism_mods_wave_1. the roster of part 1 and part 2 are built (`src/rimmandrake/raidredesigner`, `src/rimmandrake/aftermath`) |
 
 ### `design/Jawa/quests/`
 
 | doc | title | status |
 |---|---|---|
-| `cathedral_surveyor_misdirection_quest.md` | Quest spec — the surveyor misdirection ("Boring Answers") | — |
 | `flood_witness_invitation_quest.md` | The Flood-Witness Invitation — Utinni campaign quest spec | — |
-
-### `design/Jawa/reconciled_lore/`
-
-| doc | title | status |
-|---|---|---|
-| `00_README.md` | reconciled_lore — the consolidated canon | ? parallel build — emitted 2026-08-29/30 by bench on the owner's
-     instruction |
-| `01_campaign.md` | The campaign — Flight of the Utinni | — |
-| `02_world.md` | Ash'karr — The Sundered | — |
-| `03_deep_history.md` | Deep history — the Rakata, the Assailant, and what still runs | — |
-| `04_factions.md` | The thirteen factions | — |
-| `05_the_clan.md` | The clan — Jawa society, The Salvation, and the nine gods | — |
-| `06_the_ship.md` | The ship — The Utinni, born Kolyska | — |
-| `07_physics_and_arms.md` | Physics and arms — the laws, and every armament ruling to date | — |
-| `08_droids.md` | Droids — the five states and Droidworks | — |
-| `09_arcs_dungeons_quests.md` | The designed arcs, dungeons and quests | — |
-| `DRAIN_2026-11-26.md` | Canon drain, 2026-11-26 — the record (CANON_DRAIN_1) | — |
-| `FUTURE_VECTORS.md` | Future vectors — where v2 wants to go | — |
-| `GAPS.md` | Open questions — the unsettled ledger | — |
 
 ### `design/Jawa/research_review/`
 
 | doc | title | status |
 |---|---|---|
-| `droid_and_saber_rulings.md` | Droid and saber rulings — research restructure, v4 | ? proposal — research_tree_normalization_1 vision pass v4, fable design agent,
-     2026-09-03, on the owner's rulings of the same day (droid construction is the droid
-     faction's |
 | `faction_locked_trees.md` | Faction-locked trees — research restructure, v3 | ? proposal — research_tree_normalization_1 vision pass v3, 2026-09-03, on the
      owner's directive of the same day ("split out some racial specifics into their own
      trees... all things warcasket is uniquely [junker]... the sonic weaponry is another
      of those for the [geonosians]... please identify other 'faction ally locked' groups").
      nothing here is ruled. companion artifacts |
-| `functionless_tech_candidates.md` | Functionless tech — repurposing candidates | — |
-| `recovery_drafts.md` | Recovery drafts — the 84 earlier cuts | ? proposal — research_tree_normalization_1 recovery pass, fable design agent,
-     2026-09-03, on the owner's directive |
-| `twelve_trees_proposal.md` | Thirteen trees — research restructure, vision pass v2 | ? proposal — research_tree_normalization_1 vision pass v2, fable design agent
-     2026-09-03, on the owner's directive of the same day ("around 12 trees, rebalance,
-     aggressive thematic filtering, weapons by physics, ritual-tech, royalty question").
-     nothing here is ruled. companion artifacts |
-
-### `design/Jawa/reviews/`
-
-| doc | title | status |
-|---|---|---|
-| `COMPANION_HARDENING_AUDIT_2026-09-09.md` | JawaBench companion tool surface — silent-failure audit | — |
-| `ULTRA_REVIEW_PREP_2026-09-09.md` | Ultra Review Prep — Census + Action List | — |
 
 ### `design/Jawa/worldbuilding/`
 
 | doc | title | status |
 |---|---|---|
-| `ANCIENTS_AS_RAKATA_SPEC.md` | ANCIENTS_AS_RAKATA_SPEC.md — the frozen sleepers are Rakatan, specified for build |  |
 | `ASHKARR_WORLD_DEFINITION.md` | ASH'KARR — THE SUNDERED · the world definition |  |
-| `Alien_Bestiary.md` | Star Wars Naming Layer for the VGE 1.6 Bestiary — v1 | ☁ aspirational |
-| `EMPIRE_GAP_AUDIT.md` | The Galactic Empire — gap audit against vanilla `Empire` |  |
-| `FACTION_SPEC.md` | FACTION_SPEC.md — the buildable faction layer |  |
-| `GRAVSHIP_LAUNCH_TOOL_DESIGN.md` | Programmatic gravship launch — companion-tool design (research 2026-09-09) | — |
-| `Gravship_Campaign_Planning_Discussion_2026-08-02.md` | Gravship Campaign Design Notes |  |
-| `LIQUID_BIOMES_MAP_1_RECONCILIATION.md` | LIQUID_BIOMES_MAP_1 — def reconciliation, 2026-09-06 | ? reconciliation record — the offline half of liquid_biomes_map_1 only.
-     the live/paint half (world tiles, the propane lake's exact subset, the
-     owner-reviewed worldview.py render, the savegame re-freeze) is not done
-     here and is not this document's job to rule on. |
-| `Livestock_Trade_Utility_Pets_v1.md` | The Livestock Trade — Utility, Pet & Companion Creatures | ☁ aspirational |
-| `PLANT_GROWTH_SPEC.md` | PLANT_GROWTH_SPEC.md — freakish plant growth, specified for build |  |
-| `PRE_WORLDGEN_GATE.md` | Before the owner generates the world — what is actually owed | ? historical record |
-| `REGIONS_THAT_LIE.md` | Regions that lie about themselves — audit, 2026-08-23 |  |
-| `RETIREMENT_CHECKLIST.md` | Retirement checklist — four mods, 2026-09-05 | — |
-| `SCENARIO_SETTINGS_SPEC.md` | SCENARIO_SETTINGS_SPEC.md — every setting the campaign start needs, and WHEN it is fixed |  |
-| `SCENARIO_SPEC.md` | SCENARIO_SPEC.md — how the campaign starts |  |
 | `WORLDMAP_BRIDGE_SURFACE.md` | The worldmap bridge surface — every element, and read/write/validate for each |  |
-| `WORLD_REDRAFT.md` | Rebuilding the keeper world, by hand |  |
-| `alpha_family_source_review.md` | Alpha-family source review — mechanics catalog and generalization proposals | — |
-| `aquatic_movement_routes.md` | Aquatic movement — the honest menu, post-Pathfinding-Framework | ? decision card — sw_sea_monsters_art_1, bench 2026-09-02. supersedes
-     sea_beasts_def_spec.md §4 routes a–c (route b, pathfinding.framework, is dead |
-| `ashfall_research_base.md` | The Ashfall Research Base — the Contagion's dungeon |  |
-| `beast_normalization_spec.md` | Beast Normalization — size, mass, casual lethality, temperature, products | ? draft — bench synthesis of the three-arm beast fan-out, 2026-08-31. owner's law |
 | `big_repaint_plan_2026-10-21.md` | The big repaint: plan, 2026-10-21 | — |
-| `biome_flora_rosters.md` | Ash'karr's flora — what grows where, and why | — |
-| `biome_name_candidates_2026-09-26.md` | Biome name candidates — 2026-09-26 | — |
-| `biome_review_comments.md` | biome_review_comments.md — DECIDE's read of the owner's biome cuts |  |
-| `biome_terrain_palette.md` | biome_terrain_palette.md — Authoritative Biome + Terrain Palette |  |
-| `cherrypick_inbox.md` | Cherry Picker inbox — everything ruled OFF so far |  |
-| `cherrypick_resolved.md` | Cherry Picker — the resolved target list |  |
-| `colony_visibility_stat.md` | Colony Visibility — the shared dial (F18 design, COLONY_VISIBILITY_STAT_1) |  |
-| `complexlayoutdef_acm_reference.md` | `ComplexLayoutDef` worked reference — decompiled from Ancient Urban Ruins' `ACM_RandomBuildings.dll` |  |
-| `contagion_placement_candidates.md` | The Contagion — placement candidates (CONTAGION_BIOME_PLACEMENT_1) | — |
-| `creature_abilities_inventory.md` | What our creatures can already DO — the strange-behaviour inventory | — |
-| `creature_names_ashkarr.md` | Creature names for Ash'karr — killing the Latin | — |
-| `creature_normalization_doctrine.md` | Creature & race physical normalization — doctrine | — |
-| `creature_recognizability_rule.md` | The recognizability rule — the actual keep/cut criterion | — |
-| `creature_size_model.md` | Creature size model — bodySize, drawSize, the render, and the review sheet | — |
-| `depths_build_spec_v1.md` | The Depths — v1 "Dive expeditions" build spec | ? ruled — both §0 questions answered by the owner 2026-08-31 (question cards).
-     executes |
-| `depths_concept.md` | The Depths — underwater as space, dark for a whole new reason | ? draft — bench concept for owner ruling, 2026-08-31. tier |
-| `desert_ecology_feasibility.md` | Desert ecology — engine feasibility | — |
-| `desert_shade_plants_design.md` | DESERT_SHADE_PLANTS_DESIGN_1 — the two plants that defend the desert's shade | — |
-| `desert_world_design.md` | desert_world_design.md — Consequential-Landing Design (risk/reward per terrain) — moved | — |
-| `droid_chassis_coverage.md` | Droid chassis — what we have, what one subscribe buys, what needs art |  |
-| `droid_taxonomy.md` | The three droid families, and what each is FOR |  |
 | `dungeons_arc_spec.md` | The dungeons arc — Assailant complex + six Forsaken vaults |  |
-| `enrichment_agents.md` | enrichment_agents.md — the world-enrichment agent catalogue | ☁ aspirational |
-| `explosive_plant_growth_design.md` | EXPLOSIVE_PLANT_GROWTH_1 — design draft: the soak, the charge, and the top | — |
-| `faction_equipment_clusters.md` | Faction equipment clusters — the palette, and who draws from it | ? draft |
-| `faction_equipment_guidance.md` | Faction equipment guidance — tech, money and flavour |  |
-| `faction_religions.md` | Eleven religions, seeded — every one a position on the light — moved | — |
 | `faction_religions_spec.md` | Eleven religions, buildable — the encoding layer |  |
-| `faction_roster_v2.md` | RimWorld 1.6 Desert-World Faction Roster — v2 |  |
-| `faction_stage3_buildable_spec.md` | Faction Stage 3 — the buildable spec | → superseded `FACTION_SPEC.md` |
-| `faction_tech_alignment.md` | Faction tech alignment — who holds which technology, and why | — |
-| `faction_world_spec.md` | The world we want — faction specification |  |
-| `fall_line_major_region_label.md` | The Fall Line as a major world region — the label pass | — |
-| `fauna_placement.md` | fauna_placement.md — where each creature belongs |  |
-| `fauna_tolerance_violations_2026-09-11.md` | Fauna tolerance census — Law 5 violations (offline, 2026-09-11) | — |
-| `fish_bestiary_commission_2026-09-10.md` | The Ash'karr fish bestiary — FISH_BESTIARY_COMMISSION_1, the proposal | — |
-| `flood_witness_event_design.md` | FLOOD_WITNESS_EVENT_1 — design draft: the witnessed flood | — |
-| `flora_commission_template.md` | The flora commission template — proposal | — |
-| `genepack_mods_plunder.md` | Genepack mods plunder — GENEPACK_MODS_PLUNDER_1 | — |
-| `graphics_pipeline_recommendation.md` | Graphics generation channel — review & recommendation | — |
-| `gravship_flight_invariants.md` | gravship_flight_invariants.md — what a gravship must satisfy to fly |  |
-| `gravship_landing_relaxation.md` | The gravship landing rule: the ship crushes ordinary things | — |
-| `gravship_pursuer_mechanism.md` | The gravship pursuer — can it be changed from mechanoids? |  |
-| `hiding_the_gravship.md` | Hiding the gravship — the third verb |  |
-| `horrorwastes_dissolve_execution.md` | HorrorWastes dissolve — execution record (HORRORWASTES_BIOME_DISSOLVE_1 + NIGHTSIDE_ICE_DEF_1) | — |
-| `hydrology_and_fire_ecology.md` | hydrology_and_fire_ecology.md — where the water goes, and what burns — moved | — |
 | `jawa_dialogue_source_audit.md` | Jawa Dialogue and Translation Corpus — Source-Audited |  |
-| `jawa_society.md` | Jawa society — slavery, reproduction, the life-cycle, and what they carry — moved | — |
-| `landmark_art_direction.md` | Landmark art direction — Ash'karr | — |
-| `mass_consumer_audit.md` | Mass / bodySize consumer audit — the complete blast radius | — |
 | `mechanoid_biome_presence_draft.md` | Mechanoid & ancient-danger presence per biome — RULED | — |
-| `mindstone_arc_legends.md` | Mindstone arc — legends entries (owner sitting, 2026-09-11) | — |
-| `mod_retirement_audit.md` | Mod retirement audit — what the seven low-survival mods ACTUALLY ship | — |
-| `mountain_system_2026-10-20.md` | Ash'karr's mountain system: why the ranges read as arbitrary, and the edit that fixes them |  |
-| `mutation_modifiers_survey.md` | Mutation modifiers survey — `MUTATION_MODIFIERS_SURVEY_1` | — |
-| `named_places_draft.md` | NAMED PLACES — draft set for the owner to veto | ? superseded |
-| `orbital_towers_and_the_sky_ladder.md` | Orbital towers and the sky ladder — the Empire's way down — moved | — |
-| `parity_causes_2026-10-20.md` | World parity: root causes and fix plans for U1, U2, U4 (2026-10-20) | — |
-| `pawnkind_roster.md` | The pawn-kind roster — 48 kinds, and what each one carries |  |
-| `planet_state_2026-10-20.md` | State of the planet, end of 2026-10-20 (read this cold) | — |
-| `propane_lands_name_candidates_2026-10-03.md` | Propane lands: name candidates and land description — 2026-10-03 | — |
-| `rakatan_legacy_index.md` | Rakatan engineered-legacy index | — |
-| `restraining_bolt_doctrine.md` | The restraint bolt — making the campaign's moral problem cost something | → superseded `restraining_bolt_technical.md` |
-| `restraining_bolt_technical.md` | Restraining bolts — the technical spec |  |
 | `rimworld_worldmap_loadsavecreate.md` | Making ONE world, keeping it, and shipping it | — |
-| `row8_build_order.md` | row8_build_order.md — the gravship build, step by step |  |
 | `sacred_sites_pass_1.md` | SACRED SITES — the F16 tile pass (SACRED_SITES_PASS_1) |  |
-| `sarlacc_discussion_pack.md` | The Sarlacc — discussion pack for the sitting | ? discussion pack for the live sitting — sarlacc_native_habitat_1, design subagent
-     2026-09-06. nothing here is ruled |
-| `sarlacc_native_habitat_draft.md` | The Sarlacc — native habitat, three stages, and the well that is a mouth | ? accepted — owner, 2026-09-12 ("it looks really good... let's accept the design
-     and get to work"), after a modern-state consistency check and full §7 card sitting.
-     every fork below is ruled (see §8). build |
-| `sarlacc_spec.md` | The Sarlacc — unified spec: the event above, the dungeon below | ? spec — sarlacc_spec_session_1, bench 2026-08-31, green-lit by the owner with scope
-     widened verbatim |
-| `sea_beasts_def_spec.md` | Sea beasts — def design spec (18 creatures) | ? design spec (def-level, machine-checkable) — sw_sea_monsters_art_1,
-     bench 2026-09-02. names + bodysize are the ruled roster
-     (sea_beasts_roster.md, owner 2026-08-31) and are fixed here. every other
-     number is calibrated against a named vanilla def read from the 1.6 install
-     xml (data/core|odyssey|anomaly/defs/thingdefs_races) and the c# source via
-     rimsage, and sized under beast_normalization_spec.md laws 1–4. no xml is
-     written by this doc. tier rimstarwars (mandrake.rsw.*, rsw_). |
-| `sea_beasts_family_review_grid_key.md` | Sea-beast family review save — grid key | — |
-| `sea_beasts_roster.md` | Sea beasts roster — 18 creatures, six roles, three each | ? ruled roster — sw_sea_monsters_art_1, owner 2026-08-31 |
-| `sea_catch_rosters_2026-09-24.md` | Sea catch rosters — four seas, seven-plus catches each | — |
 | `sekkulaath_rising_crater_event_2026-11-01.md` | The sekkulaath rises: the crater event's Fever Wood beat | — |
-| `setting_physics.md` | setting_physics.md — the physical laws of this universe |  |
-| `setup_checklist.md` | setup_checklist.md — Game Setup Decision Checklist (work through live) |  |
-| `ship_deck_plan.md` | ship_deck_plan.md — The Ruined Vessel: deck plan + repair-progression design |  |
-| `ship_designs.md` | ship_designs.md — Gravship topology: chosen hull + candidate menu (expanded limits) |  |
-| `ship_distinctive_features.md` | ship_distinctive_features.md — the Kolyska's identity layer — moved | — |
-| `ship_legacy_armoury.md` | The ship's legacy armoury — laser weapons as inherited technology |  |
-| `starwars_iconic_creatures.md` | Star Wars iconic creatures — the reskin/recreate catalogue | — |
-| `structure_injection_roster.md` | Structure Injection Roster — Promises & Whispers | ? draft — bench roster for foundry design iteration, 2026-08-31. frame |
-| `structure_procedural_spec.md` | Structure Procedural Spec — what goes in each building, and roughly where | ? draft — procedural build spec for every injected structure archetype, written 2026-09-05 (afk brief) under the owner's review verdict of the same night. binds every rimplace template in design/jawa/templates/ and every future one. sibling |
-| `the_forgotten_war.md` | the_forgotten_war.md — the war that ended this world, and what it left — moved | — |
-| `the_one_map.md` | THE ONE MAP — Ash'karr, hand-authored once |  |
-| `the_seas.md` | The Seas of Ash'karr — the filling program | ? draft — bench synthesis of the three-arm seas fan-out, 2026-08-31. owner |
-| `tidally_locked_world.md` | The world is TIDALLY LOCKED — and it explains everything — moved | — |
-| `tile_augmentation_catalogue.md` | tile_augmentation_catalogue.md — the concrete augmentation catalogue |  |
-| `tile_augmentation_matrix.md` | tile_augmentation_matrix.md — everything a tile could be given, by biome × territory × arc | ? draft — owner's afk brief 2026-09-05, "err on the side of too many good ideas". expansion of tile_augmentation_catalogue.md |
-| `ui_appearance_spec.md` | UI appearance — the visual shell of the Utinni campaign | ? draft |
-| `ui_shell_spec.md` | RimUtinni Shell — UI theme + loading-art spec | — |
-| `unused_mutators_census.md` | Unused Tile Mutators and Geological Landforms Census | — |
-| `v1_quest_the_claim.md` | "The Claim" — the v1 quest, specified — moved | — |
-| `vapor_emitter_inventory.md` | vapor_emitter_inventory.md — every vapor/smoke/gas emitter on Ash'karr, and the decay law per type |  |
-| `vapor_emitter_review_2026-09-12.md` | Vapor/Smoke/Gas Emitter Review — Ash'karr (offline legs, parts 1-3) | — |
-| `vault_siting_prep.md` | Vault siting prep — for the VAULT_DUNGEON_CONCEPT_1 owner sitting |  |
-| `vault_thaw_quest_family.md` | The vault thaw quest family — what makes the six Forsaken vaults play | ? built-offline + wake/loot sender built 2026-09-12 |
 | `warlab_garrison_early_blast_2026-11-01.md` | The early lake blast: Empire heat and the Imperial garrison | — |
-| `water_doctrine.md` | Water doctrine — the master resource, finally decided — moved | — |
 | `water_taxonomy.md` | The waters of Ash'karr — taxonomy wrapper | — |
-| `what_the_machines_are.md` | What the machines are — moved | — |
 | `world_decal_atlas_contract.md` | Biome decal atlases: the contract (world look 4a) | — |
-| `world_faces_own_art_2026-10-23.md` | Our own world faces: how WME does it, what made September pretty, three looks to choose from (2026-10-23) | — |
-| `world_glyphs_4b_judge_rounds_2026-12-10.md` | World look 4b: the fresh judges' verdicts (2026-12-10) | — |
 | `world_look_program_2026-10-24.md` | The world-map look program (2026-10-24) | — |
-| `world_paths_readable_2026-10-20.md` | Readable roads and rivers on the world map (2026-10-20) | — |
-| `worldgen_interactive_build_concepts.md` | worldgen_interactive_build_concepts.md — new content the world painting asks for |  |
-| `worldgen_interactive_def.md` | worldgen_interactive_def.md — the working definition of the world we are painting | ⚠ do not quote its numbers |
-| `worldmap_in_game_audit_2026-10-20.md` | World map, in-game audit (2026-10-20) | — |
-| `worldmap_mods_study_2026-10-20.md` | World-map graphics mods: what they do and how (study, 2026-10-20) | — |
 
 ### `design/Jawa/worldbuilding/biomes/`
 
 | doc | title | status |
 |---|---|---|
-| `README_BIOME_GRAMMAR.md` | Biome definition sheets — the grammar | — |
-| `_assignment_prep.md` | Biome fauna/flora assignment — DECISION PREP for the owner's sitting | — |
-| `_def_bindings_2026-09-09.md` | Biome/def binding table — work-packet prep for the fauna/flora assignment pass | — |
-| `_freeze_review_2026-09-07.md` | The Biome Freeze Review — BIOME_FREEZE_FABLE_REVIEW_1 | — |
-| `_freeze_rulings_2026-09-07.md` | Freeze-review card rulings — owner, 2026-09-07 | — |
-| `_openers_prep.md` | Biome opener prep — measured tables for the remaining sheets | — |
-| `abyss_cast_bible_2026-10-01.md` | The Abyss — bedazzle cast bible (movement 4: ticket-out) | ? cast bible — ticket-out under blackcrags_bedazzle_sitting_1 movement 4 (commission waits for the owner) |
-| `abyss_free_cryptid_2026-10-01.md` | The Abyss's free-tier cryptid: the Nhaleth (2026-10-01) | — |
-| `assailant_weapon_remnants.md` | The Assailant weapon remnants — the triptych's third panel (not a biome) | — |
-| `bluedesert_bedazzle_cast_2026-09-28.md` | Blue Desert bedazzle cast — the four new natives + art commission | ? cast bible — commissioned under bluedesert_bedazzle_sitting_1 movement 4 |
-| `bluedesert_carbon_garden_2026-09-30.md` | The Carbon Garden — hydrocarbon flora vetting (Blue Desert) | — |
-| `bluedesert_flora_expansion_pitch_2026-10-02.md` | Blue Desert — flora expansion pitch (2026-10-02) | ? pitch — design only, nothing filed, nothing built |
 | `cauldron_trunk_deposits_design_2026-11-02.md` | Cauldron trunk deposits: scabs and crystal fans on the trees we already have | — |
-| `caverns_replacement_scoping.md` | Caverns replacement scoping — CAVERNS_REPLACEMENT_SCOPING_1 | — |
-| `contagion_grown_limbs_2026-09-30.md` | The Contagion's five grown limbs — owner review sheet (2026-09-30) | — |
 | `contagion_rawshade_2026-11-02.judge.md` | Judge record: Rawshade design (delegated design call, delegation_policy.md §4) | — |
 | `contagion_rawshade_2026-11-02.md` | Rawshade (`RM_Rawshade`): the Contagion creature made from Scaldhide render C | — |
-| `edible_genepack_native_mechanism.md` | The edible-genepack loop — reverse-engineered, verified, ready to implement natively | — |
-| `fall_line.md` | The Fall Line — definition sheet | — |
-| `forge_bedazzle_cast_2026-09-29.md` | The Forge — bedazzle cast bible (movement 4: commission) | ? cast bible — commissioned under forge_bedazzle_sitting_1 movement 4 |
-| `grandfathered_bedazzle_scores_2026-10-01.md` | Grandfathered biomes scored against the Baroque bar (2026-10-01) | — |
-| `greatbole_atmosphere_crossovers_design_2026-10-02.md` | Greatbole atmosphere and crossovers — design (GREATBOLE_ATMOSPHERE_AND_CROSSOVERS_1) | — |
-| `greentide_tree_roster_2026-09-22.md` | Greentide flora roster — 15 invented trees + 7 invented understory plants, 2026-09-22 | — |
-| `grey_deep_pool_sentinel_2026-09-27.md` | The Grey Deep pool sentinel — the orruhmu (2026-09-27) | — |
-| `grey_deep_sitting_agenda_2026-09-27.md` | The Grey Deep — sitting agenda, 2026-09-27 | — |
-| `leaningscrub_bedazzle_cast_2026-09-29.md` | Leaning Scrub — bedazzle cast bible (movement 4: commission) | ? cast bible — commissioned under leaningscrub_bedazzle_sitting_1 movement 4 |
-| `leaningscrub_sweetline_name_register_2026-10-03.md` | Sweetline tree name register — the Leaning Scrub (DRAFT 2026-10-03) | — |
-| `longshade_bedazzle_cast_2026-09-29.md` | Long Shade — bedazzle cast bible (movement 4: commission) | ? cast bible — commissioned under longshade_bedazzle_sitting_1 movement 4 |
-| `miasma_flora_roster_2026-09-23.md` | The Miasma flora roster — 19 invented plants, 2026-09-23 | — |
-| `nightside_ice_roster_draft_2026-10-05.md` | Nightside Ice: the strange life (roster draft, 2026-10-05) | — |
-| `noncanon_beast_names_crags_nightside_contagion_slime.md` | Non-canon beast names — Abyss, Nightside Ice, the Contagion, the Slime | — |
-| `noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md` | Non-canon beast names — Poison Forest, Miasma, Desert, Scarlands, the Rot, Dune Sea, Wasteland, Cracked Lands | — |
-| `noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md` | Non-canon beast names — Propane Lakes, Arid Shrubland, the Forge, the Pyrelands, Fever Wood, Greentide, Rust Cathedral, Lantern Deeps, Blue Desert | — |
-| `pyrelands_bedazzle_review_2026-10-01.md` | Pyrelands: bedazzle review (grandfathered sitting, turn 1 ruled, ticketed) | — |
 | `rot_flora_fauna_names.md` | The Rot — flora and fauna names and regen briefs | — |
-| `stillsand_bedazzle_cast_2026-09-30.md` | The Stillsand — bedazzle cast bible (movement 4: ticket-out and commission) | ? cast bible — commissioned under stillsand_bedazzle_sitting_1 movement 4 |
-| `sump_fauna_roster_2026-09-24.md` | The Sump — invented fauna roster | — |
-| `sump_flora_roster_2026-09-24.md` | The Sump — invented flora roster | — |
-| `sweetline_guardian_spec.md` | The sweetline tree, its wool and its bark-wardens: the ruled spec | — |
-| `terminal_seas_cast_proposal_2026-09-25.md` | Terminal seas cast proposal — 2026-09-25 | — |
-| `terminator_sea.md` | The Terminator Sea — biome definition sheet | — |
-| `the_chill_warlab_routes_spec_2026-09-27.md` | The Chill — routes into the ancient war lab (spec, 2026-09-27) | — |
-| `the_grey_deep.md` | The Grey Deep — definition sheet | — |
-| `the_grey_deep_content_2026-09-26.md` | The Grey Deep — content drop, 2026-09-26 | — |
-| `the_grey_deep_danger_floor_pass_2026-09-27.md` | The Grey Deep — danger + floor design pass (2026-09-27) | — |
-| `the_grey_deep_flora_pass_2026-09-27.md` | The Grey Deep — underwater flora pass (2026-09-27) | — |
-| `the_propane_lake_floor_sitting_agenda_2026-10-02.md` | The Chill (the Propane Lake) — floor-pass sitting agenda (draft, 2026-10-02) | — |
-| `the_propane_lake_flora_pass_2026-09-27.md` | The Chill (ex-Propane Lake) — underwater flora design pass (2026-09-27) | — |
-| `the_propane_lakes.md` | The Propane Lakes — definition sheet | — |
-| `the_pyrelands.md` | The Pyrelands — definition sheet | — |
-| `the_rust_cathedral.md` | The Rust Cathedral — definition sheet | — |
-| `the_rust_cathedral_SCALD_HISTORY_amendment_draft.md` | DRAFT amendment for owner ratification (RUST_CATHEDRAL_SCALD_HISTORY_1) — freeze rule: adds history/detail, changes no standing ruling. | — |
-| `the_scald.md` | The Scald — definition sheet | — |
-| `the_scald_floor_gpt_consult_2026-10-02.md` | The Scald floor: GPT consult, five ideas (2026-10-02) | — |
-| `the_scald_floor_sitting_agenda_2026-10-02.md` | The Scald — floor-pass sitting agenda (draft, 2026-10-02) | — |
-| `the_scald_margin_bath_rite_2026-10-03.md` | The Margin Bath: a found rite for the Scald (SCALD_BATHING_RITE_1, 2026-10-03) | — |
-| `the_scald_underwater_flora_pass_2026-09-27.md` | The Scald — underwater flora design pass (2026-09-27) | — |
-| `the_slime_gene_lists.md` | The Slime — gene machine lists — ✅ ACCEPTED (owner, 2026-09-06) | — |
-| `the_twilight_deep.md` | The Twilight Deep — definition sheet | — |
-| `the_twilight_deep_bedazzle_2026-09-26.md` | The Twilight Deep — the marquee: rewards, experiences, interactions (2026-09-26) | — |
-| `the_twilight_deep_content_2026-09-26.md` | The Twilight Deep — content drop, 2026-09-26 | — |
-| `the_twilight_deep_danger_pass_2026-09-27.md` | The Twilight Deep — danger pass (2026-09-27 sitting) | — |
-| `the_twilight_deep_flora_pass_2026-09-27.md` | The Twilight Sea — underwater flora design pass (2026-09-27) | — |
-| `the_twilight_deep_light_economy_pass_2026-09-27.md` | The Twilight Deep — light economy & Compact pass (2026-09-27) | — |
-| `the_twilight_deep_river_pass_2026-09-27.md` | The Twilight Deep — river pass (2026-09-27) | — |
-| `twilight_bottom_cast_draft_2026-10-29.md` | The Twilight Deep — bottom cast, draft sheet (2026-10-29) | — |
-| `warscar_bedazzle_cast_2026-09-30.md` | Warscar — bedazzle cast bible (movement 4: ticket-out and commission) | ? cast bible — commissioned under warscar_bedazzle_sitting_1 movement 4 |
-| `warscar_turn3_development_2026-09-30.md` | Warscar — volley turn 3: developing what the owner ruled | — |
-| `wasteland_survivor_cast_2026-09-28.md` | The Wasteland survivor cast — full RM_ replacement bible | — |
-| `webwork_egg_blackmarket_2026-09-24.md` | The Webwork egg black market and the assassination quests (design draft) | — |
-| `webwork_flora_roster_2026-09-23.md` | The Webwork — invented flora roster | — |
-| `webwork_owner_and_nest_2026-09-23.md` | The Webwork — owner species, silk name, nest and egg economy (sitting record) | — |
-| `weeping_stones_fauna_roster_2026-09-24.md` | The Weeping Stones — fauna roster | — |
-| `weeping_stones_flora_roster_2026-09-24.md` | The Weeping Stones — flora roster | — |
-| `weeping_stones_stocked_pool_2026-09-24.md` | Weeping Stones — The Stocked Pool: pool-fish bestiary, husbandry loop, cuisine hooks | — |
-| `wreck_fields.md` | The Wreck Fields — biome definition sheet | — |
-
-### `design/Jawa/worldbuilding/biomes/kits/`
-
-| doc | title | status |
-|---|---|---|
-| `forge_kit_spec.md` | FORGE_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
-| `greatbole_harvest_spec.md` | The greatbole harvest — spec | — |
-| `rot_kit_spec.md` | The Rot — mechanics kit spec | — |
-| `scald_kit_spec.md` | SCALD_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
-| `shokkweave_sole_source_spec.md` | SHOKKWEAVE_SOLE_SOURCE_1 — economy spec (DRAFT for build) | — |
+| `the_chill_warlab_routes_spec_2026-09-27.md` | Routes into the ancient War Lab: the drafts of the agents | — |
 
 ### `design/Jawa/worldbuilding/biomes/rosters/`
 
 | doc | title | status |
 |---|---|---|
 | `_SCHEMA.md` | rosters/ — the landed fauna/flora assignment, as data | — |
-| `_fish_assignment_proposal.md` | FISH_BY_BIOME_1 — merged fishTypes proposal, every water, one ruling each | — |
-| `lantern_deeps_repopulation_proposals.md` | Lantern Deeps — fauna repopulation proposals | — |
-
-### `design/Jawa/worldbuilding/creatures/`
-
-| doc | title | status |
-|---|---|---|
-| `RUT_hydrocarbon_ecology_commission.md` | The hydrocarbon ecology — HYDROCARBON_ECOLOGY_COMMISSION_1 | ? design brief — nothing here is built |
-| `RUT_mechanoid_origin_canon.md` | Mechanoid origin canon — the mindstone, the crystal-mind race, and the Cathedral's true children | ? ruled 2026-09-11 (card sitting, §5) + legends-sitting corrections
-     same day (mindstone_arc_legends.md). propagated to both frozen sheets. |
-| `RUT_ruled_commissions_wave2.md` | The ruled commissions, wave 2 — seven creatures from the 2026-09-10 sitting | ? design brief — nothing here is built except where a row says so |
-| `RUT_slime_transformation_system.md` | MOVED → `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime page RM gelatinous slime mod; deleted 2026-11-28) | — |
-| `goo_boom_commission.md` | The vhessk — GOO_BOOM_COMMISSION_1, the one boom creature that replaces the family | ? built 2026-09-25 (foundry) — thingdef+pawnkinddef in
-     src/rimutinni/utinnipatches/defs/thingdefs_races/rut_vhessk.xml, per every
-     ruling in s6 below. art queued (rut_vhessk_{south,east,north}), pending
-     render — see that file's own header for the placeholder texture in the
-     meantime. this doc's brief text below is left as written |
 
 ### `design/Jawa/worldbuilding/data/`
 
 | doc | title | status |
 |---|---|---|
-| `fungalforest_merge_plan_2026-09-07.md` | FUNGALFOREST_RAID_MERGE_1 — per-tile merge plan (measured 2026-09-07) | — |
 | `ideology_palette.md` | Ideology authoring palette — what is actually installed |  |
-| `mech_control_axes.md` | — |  |
-| `river_graph_2026-09-07.md` | Ash'karr river graph — derived from the frozen world data (ASHKARR_RIVER_LEDGER_1) | — |
-| `river_ledger.md` | Ash'karr river ledger — RATIFIED (ASHKARR_RIVER_LEDGER_1) | — |
-
-### `design/Jawa/worldbuilding/enrichment/`
-
-| doc | title | status |
-|---|---|---|
-| `REVIEW.md` | Biome enrichment plans — REVIEW | — |
 
 ### `design/Jawa/worldbuilding/fauna_lore_divergence_2026-11-02/`
 
@@ -591,85 +148,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `APPROVED.md` | APPROVED — the Jawa xenotype and religion are settled |  |
 | `the_salvation_description.md` | The Salvation — ideo description text |  |
-
-### `design/Jawa/worldbuilding/junk/`
-
-| doc | title | status |
-|---|---|---|
-| `junk_census_2026-09-13.md` | Junk census — 2026-09-13 | — |
-
-### `design/Jawa/worldbuilding/research/`
-
-| doc | title | status |
-|---|---|---|
-| `alpha_family_mechanics_2026-09-09.md` | The Alpha family — mechanics inventory, license verdict, and what is worth owning | ? draft for the owner — alpha_family_source_review_1 is needs-owner and the
-     replicate ruling is his to make. nothing here is decided |
-| `large_pawns_decompile_2026-09-09.md` | Large Pawns (`neku.largepawns`) — decompile findings | — |
-| `staged_lore_descriptions_feasibility_2026-09-09.md` | Staged lore descriptions — engine feasibility | — |
-
-### `design/Jawa/worldbuilding/review/`
-
-| doc | title | status |
-|---|---|---|
-| `INSTRUMENT_ROLES.md` | Review instruments — which one is the DECISION OF RECORD | — |
-| `WORLDMAP_FINAL_REVIEW_2026-09-08.md` | Ash'karr — the studio review (2026-09-08) | — |
-| `move_target_mapping_2026-09-09.md` | Move-target mapping — the owner's 69 Move rows, nicknames → sheet names | — |
-| `religions_repair_sheet.md` | Religions repair sheet — the 9 INVALID entries, option by option | → superseded `faction_religions_spec.md` |
-| `turret_normalization_v1.md` | Turret normalization v1 — worksheet (PROPOSAL, not yet patched) | — |
-
-### `design/Jawa/worldbuilding/review/mechanics/`
-
-| doc | title | status |
-|---|---|---|
-| `PLAIN_CUT_LIST.md` | PLAIN CUT LIST — recognizable AND mechanically ordinary | — |
-| `REGENERATE_WORKLIST.md` | REGENERATE-ART WORKLIST — recognizable creatures worth saving by redrawing | — |
-
-### `design/Jawa/worldbuilding/review/recognizability/`
-
-| doc | title | status |
-|---|---|---|
-| `CUT_CANDIDATES.md` | CUT candidates — LIVE creatures that are too recognizable | — |
-| `RESTORE_CANDIDATES.md` | RESTORE candidates — cut creatures that are genuinely strange | — |
-
-### `design/Jawa/worldbuilding/review/round2/`
-
-| doc | title | status |
-|---|---|---|
-| `biome_findings.md` | Per-biome inconsistency/opportunity review — post-move casts (round 2) | — |
-| `flora_move_mapping.md` | Flora move-target mapping — the 6 rows the applier could not parse | — |
-| `homeless_buckets.md` | Homeless-row bucketing — reserved groups triage | — |
-| `move_mapping_v2.md` | Move-target mapping v2 — all 164 Move rows | — |
-| `propagation_conflicts.md` | Fauna assignment — propagation conflicts | — |
-| `reserved_groups_draft.md` | Reserved creature groups — extracted from the owner's fauna review notes | — |
-
-### `design/Jawa/worldbuilding/review/skill_proposals/`
-
-| doc | title | status |
-|---|---|---|
-| `param-scatter-exploration.SKILL.md` | param-scatter-exploration (PROPOSED SKILL — draft, not installed) | — |
-| `register-analytics.SKILL.md` | register-analytics (PROPOSED SKILL — draft, not installed) | — |
-
-### `design/Jawa/worldbuilding/review/viz/`
-
-| doc | title | status |
-|---|---|---|
-| `PORTFOLIO_creature_distribution.md` | Visual portfolio — creature DISTRIBUTION analysis (economy · lethality · biome law · dominance · husbandry) | — |
-| `PORTFOLIO_creature_size_mismatch.md` | Visual portfolio — creature size mismatch (bodySize vs drawSize) | — |
-| `PORTFOLIO_flora_distribution.md` | Visual portfolio — FLORA distribution after the assignment pass (figs F1–F3) | — |
-
-### `design/Jawa/worldbuilding/rosters/`
-
-| doc | title | status |
-|---|---|---|
-| `trader_beast_candidates.md` | Trader-beast candidates — Star Wars herd/pack/beast-of-burden fauna | — |
-
-### `design/Jawa/worldbuilding/ship_build/`
-
-| doc | title | status |
-|---|---|---|
-| `ship_build.md` | ship_build.md — the tile-level build sheet for #15 "Falcon Halo (hollow)" |  |
 
 ### `design/RimMandrake/`
 
@@ -685,19 +164,10 @@ This is an index, not doctrine — the tier rule and the promotion test live in
      in place to the real skills/generating-images/skill.md |
 | `CODEX_PROPOSAL_GRAPHICS_WORKFLOW.md` | Claude Code ↔ Codex Graphics Workflow — Complete Handoff (PROPOSAL, unvalidated) | ? proposal, authored by codex (a different ai, not claude), 2026-09-06.
      not ruled, not validated, not implemented (its own "status |
-| `Custom_World.md` | Custom_World.md — How to Build a Crafted RimWorld (living playbook) |  |
 | `GIT_WORKFLOW.md` | Git workflow — the operating doc (2026-10-02) | — |
 | `Jev_Opportunities.md` | Jev opportunities — where a cheap typed-judgment model changes this project | — |
-| `RM_liquid_types_mod.md` | One Liquid System, Many Liquids — LIQUID_TYPES_MOD_1 (RimMandrake tier) | ? design brief — nothing here is built |
 | `agent_systems_assessment_2026-11-12.md` | Assessment of Relentless, Artisan and Whittle — 2026-11-12 | 📜 names a retired era |
 | `alpha_biomes_census_2026-11-01.md` | Alpha Biomes census: the rest of the names, decided (2026-11-01) | — |
-| `alpha_biomes_retirement_2026-10-16.md` | Alpha Biomes retirement plan, 2026-10-16 (FOUNDRY helper) | 📜 names a retired era |
-| `ancient_machines_design.md` | ANCIENT MACHINES — the grade ladder, and the two layers above it | ? design, filed 2026-09-15 from the bench session recorded in
-     infrastructure/state/items/rakatan_archotech_machines_1.md, and reconciled
-     against that item's later rulings the same day (revised ratios, the 1.0
-     donor rung, the withdrawal of "exceeds modern", the layer-1 assembly, the
-     ninefold impulse api). that item is the authority on what the user said
-     and ruled |
 | `architecture_switch_harness_2026-10-29.md` | Build them all and switch: a harness that answers architecture questions in days (2026-10-29) | 📜 names a retired era |
 | `arena_verdict_summary_2026-11-01.md` | The arena trial: what it showed and what it did not (1 November 2026) | 📜 names a retired era |
 | `art_judge_brief.md` | Art judge brief — the written constraints an art-judging agent applies | — |
@@ -713,41 +183,26 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `artpipe_console_design_2026-09-26.md` | artpipe daemon console — design (2026-09-26) | — |
 | `artpipe_console_questions_2026-09-26.md` | artpipe daemon console — clarifying questions before a design (2026-09-26) | — |
 | `atmospheric_base_cost_2026-11-02.md` | AtmosphericBase — kernel cost and regrid count at 11 / 200 / 1000 fixtures (2026-11-02) | — |
-| `atmospheric_base_god_patterns_2026-10-24.md` | AtmosphericBase: god patterns (2026-10-24) | — |
 | `atmospheric_base_hook_ecosystem.md` | AtmosphericBase — the hook ecosystem | — |
 | `atmospheric_base_mod_definition.md` | AtmosphericBase — mod definition | — |
 | `atmospheric_base_proof_plan_2026-10-23.md` | AtmosphericBase proof plan (2026-10-23) | — |
 | `atmospheric_base_review_package_2026-10-24.gpt_review.md` | — | — |
 | `atmospheric_base_review_package_2026-10-24.md` | AtmosphericBase: review package (2026-10-24) | — |
 | `atmospheric_base_scheme_catalog.md` | AtmosphericBase — scheme catalog, DRAFT | — |
-| `aurora_research_2026-10-20.md` | Aurora research for Auroral Umbra (RUT_Umbra) | — |
 | `automated_art_evaluation_design_2026-10-23.md` | Automated RimWorld art evaluation — design (2026-10-23) | — |
 | `balance_paradigm.md` | balance_paradigm.md — why we would change any number in this game |  |
 | `bare_number_checks_2026-12-10.md` | Checks that decide on one bare number: census of the advancing mods, 2026-12-10 | — |
 | `bars_pinning_tuning_numbers_census_2026-11-16.md` | Bars that pin a tuning number or an asset count — census, 2026-11-16 | — |
 | `baseline_two_seat_system_2026-10-26.md` | Baseline: the two-seat operating system, tagged 2026-10-26 | 📜 names a retired era |
 | `batch_worker_runs_compared_2026-11-24.md` | One worker, many tickets, one context: the batch runs compared (2026-11-24) | — |
-| `bazaar_trade_window_design.md` | The Bazaar — the scavenger trade window | — |
 | `beautiful_tilemap.md` | Beautiful_Tilemap — concept spec | ☁ aspirational |
-| `beskar_armorer_quest_design_2026-10-09.md` | Beskar armorer quest: the decided design (2026-10-09) | 📜 names a retired era |
 | `big_creatures_walls_and_slots_2026-10-18.md` | Big creatures against slots, thin walls and roofs (DESIGN PASS, 2026-10-18) | — |
-| `biome_bars_sitting_2026-10-20.md` | Biome north-star sitting: Leaning Scrub, Cauldron, Contagion (prepared 2026-10-20) | — |
-| `biome_declined_ship_ideas_recount_2026-11-19.md` | Declined ship ideas in the biome designs: typed refusals and silent passes (recount, 2026-11-19) | — |
-| `biome_experiences_2026-10-20.md` | The experience, in the owner's words: Baroque Biomes (2026-10-20) | — |
 | `biome_map_makers_design_2026-10-10.md` | Per-biome map-makers + landform mutators — design draft (2026-10-10) | 📜 names a retired era |
 | `biome_mod_architecture.md` | Biome mod architecture — one RimMandrake.Biomes mod, one section per biome | — |
-| `biome_mod_unification_spec.md` | Biome mod unification — execution spec (BIOME_MOD_UNIFICATION_1) | 📜 names a retired era |
 | `biome_name_provenance_audit_2026-10-28.md` | Biome name provenance audit: the mineral sheet (2026-10-28) | 📜 names a retired era |
-| `biome_owner_cards_2026-10-22.md` | Owner question cards: retirement, leaning-scrub art, shell part, dead patches (2026-10-22) | 📜 names a retired era |
-| `biome_reason_to_visit_2026-11-19.md` | Why a ship stops at each biome: the one thing it can get, see or do only there (2026-11-19) | — |
-| `biome_review_save_standard.md` | Standard biome review savegame — specification | — |
 | `biome_rulings.md` | Biome, roster and naming-tier rulings | — |
-| `biome_shared_machinery_2026-11-18.md` | Shared biome machinery, seen from the ship | — |
-| `biome_sprint_kickoff_2026-10-15.md` | Biome sprint kickoff packet — Cauldron, Contagion, LeaningScrub + ExplosiveGrowth (BENCH, 2026-10-15) | 📜 names a retired era |
 | `biome_switch_off_2026-12-22.md` | What the user switched off in each biome (cards of 2026-12-22) | — |
-| `biome_texture_regeneration_audit_2026-10-18.md` | Biome texture regeneration audit, 2026-10-18 | 📜 names a retired era |
 | `biome_transitions_judgment_2026-11-01.md` | Biome Transitions against the Baroque Biomes: judgment, 2026-11-01 | — |
-| `biome_worth_cases_2026-12-21.md` | The 23 biomes, ranked by what each is worth to a player (proposal, 2026-12-21) | — |
 | `bottleneck_measure_2026-11-03.md` | Who waits on whom, measured again on Relentless (2026-11-03) | 📜 names a retired era |
 | `bridge_debugging_system.md` | Bridge debugging, observability, testing and process | 📜 names a retired era |
 | `bridge_library_design.md` | rimdrive — the reusable Python bridge library (design) | — |
@@ -759,11 +214,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `buildup_prevention_design_2026-10-18.md` | Buildup prevention — design pass, 2026-10-18 | 📜 names a retired era |
 | `canal_cover_design_2026-10-17.md` | Canal cover: a shallow canal as a wet foxhole (design, 2026-10-17) | 📜 names a retired era |
 | `canal_overflow_flooding_2026-10-21.md` | Canal overflow: spilling out onto the world — design pass, 2026-10-21 | 📜 names a retired era |
-| `canon_materials_design_2026-10-09.md` | CANON_MATERIALS_DESIGN_1 — canon Star Wars materials: what they are for and where they come from | 📜 names a retired era |
-| `canon_materials_gpt_consult_2026-10-09.md` | GPT consult (gpt-6.1-sol, high) on canon_materials_design_2026-10-09.md — 2026-10-09, verbatim answer | — |
-| `canon_metal_fabrication_2026-10-09.md` | Canon metal fabrication — what the factory ship can forge (2026-10-09) | 📜 names a retired era |
 | `canopy_zoom_investigation_2026-10-18.md` | Canopy zoom — feasibility investigation (2026-10-18) | — |
-| `coastal_mesa_rationale.md` | Coastal Mesa — LLM-authored map improvement |  |
 | `code_review_c1_findings_2026-10-31.md` | Code review lane C1 findings, 2026-10-31 (item specs) | — |
 | `codex_experiment_scorecard_2026-11-15.md` | Codex experiment, scored — 2026-11-15 | — |
 | `codex_receiving_agent_design.md` | A receiving agent inside Codex — accelerating graphics generation | — |
@@ -776,18 +227,14 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `conductor_briefing_2026-10-28.md` | Conductor Briefing and the goodbye lifecycle | 📜 names a retired era |
 | `conductor_preferences.md` | Conductor preferences | — |
 | `control_rerun_utilitycreatures_2026-12-14.md` | Control rerun: UtilityCreatures 0.1.0's passed live tests, again on 2026-12-14 | — |
-| `convenience_replacements.md` | Convenience/automation mods: what we keep by building it ourselves | 📜 names a retired era |
 | `could_not_look_census_2026-12-13.md` | Why live checks came back "COULD NOT LOOK": a census of the rows, 2026-12-13 | — |
-| `creature_size_verdicts_2026-11-27.md` | Creature size verdicts: the animals drawn off vanilla's size curve | — |
 | `csuite_brief_2026-10-26.md` | The integrator layer — the owner's brief, verbatim (2026-10-26, ~19:40 PDT) | — |
 | `csuite_design_2026-10-26.md` | The C-suite layer: what sits above Bench and Foundry (design, 2026-10-26) | 📜 names a retired era |
 | `debug_process.md` | How we debug — debug through the script, leave the harness behind | — |
 | `debug_process_proposal.md` | — | — |
-| `deepfire_luminous_pigment_spec.md` | Deepfire — luminous pigment mod (`LuminousPigment`) — design spec | 📜 names a retired era |
 | `delegation_candidates_2026-10-26.md` | Delegation candidates: the classes to consider after art geometric correction (2026-10-26) | 📜 names a retired era |
 | `delegation_policy.md` | Delegation policy — agents decide nearly everything, art included | — |
 | `deploy_plan_2026-10-22.md` | Deploy plan, 2026-10-22 (dry run only, nothing applied) | 📜 names a retired era |
-| `derelict_gene_lab_mutator_2026-11-01.md` | The derelict gene lab: one more mutator, on vanilla's own ruin generator | — |
 | `derelict_structures_lessons_2026-10-19.md` | Derelict temple, biolab and archonexus: what the donor teaches before we drop it | — |
 | `designer_brief_for_gpt_2026-11-02.md` | The Designer, Relentless and RimWorld mods: a brief for an outside reader (2026-11-02) | 📜 names a retired era |
 | `diagnosis_2026-12-27.md` | Diagnosis: how we build after the HanSolo runs | — |
@@ -807,22 +254,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `event_quest_wisdom.md` | Event and quest wisdom: what the crew/event mods teach before they retire | — |
 | `event_trace_props_library_design_2026-10-03.md` | Event trace props library — design (2026-10-03) | 📜 names a retired era |
 | `evidence_gate_enforce_before_deletes_2026-11-06.md` | What enforces a close once a guard dies (EVIDENCE_GATE_DESIGN_ENFORCE_BEFORE_DELETES) | 📜 names a retired era |
-| `exotic_materials_census_2026-10-09.md` | Exotic materials census — 2026-10-09 | — |
 | `explosion_mods_characterized_2026-11-12.md` | Explosion mods on our lists, characterized (2026-11-12) | — |
-| `explosive_growth_bench_design_pass_2026-10-16.md` | Explosive growth: BENCH design pass on the consensus model (2026-10-16) | — |
-| `explosive_growth_consensus_2026-10-16.md` | Explosive growth: the consensus model (2026-10-16) | — |
-| `explosive_growth_deep_dive_2026-10-16.md` | Explosive growth: a deep dive (2026-10-16) | — |
-| `explosive_growth_gpt_review_2026-10-16.md` | — | — |
-| `explosive_growth_ruled_spec_2026-10-16.md` | Explosive growth: the ruled spec (2026-10-16) | — |
-| `explosive_growth_rulings_2026-10-16.md` | Explosive growth: owner rulings from the design-pass review (2026-10-16) | — |
 | `explosive_knockback_design_2026-10-06.md` | Explosive Knockback — design pass (2026-10-06) | 📜 names a retired era |
 | `explosive_knockback_gpt_eval_2026-10-06.md` | — | — |
-| `exposure_gear_matrix_spec.md` | Exposure gear matrix — design spec | — |
 | `facing_capped_last_card_2026-12-12.md` | The last card of the capped facing sets: one pick sheet, with canon beside (2026-12-12) | — |
 | `facing_capped_sets_2026-11-26.md` | Facing redraw sets at the art-eval round cap (FACING_CAPPED_REDRAW_STUBBORN_NORTHS), 2026-11-26 | — |
 | `facing_capped_sets_review_2026-11-28.md` | Review pictures of the 42 capped facing sets that hold a picture he kept, 2026-11-28 | — |
-| `faction_authoring_mechanism.md` | faction_authoring_mechanism.md — How we make rich, differentiated factions |  |
-| `factions_unwanted_and_lingering_2026-10-20.md` | Unwanted and lingering factions: how a faction hangs around, and how we stop it (2026-10-20) | 📜 names a retired era |
 | `fanout_sim_refit_2026-11-01.md` | Fan-out on equal terms: simulator upgrade, census and refit | 📜 names a retired era |
 | `findings_curation_design_2026-10-29.md` | Findings curation: keeping what the test runs learn (design pass, 2026-10-29) | 📜 names a retired era |
 | `fire_and_forget_rimflow_2026-10-26.md` | Fire-and-forget RimFlow — second GPT perspective (2026-10-26) | 📜 names a retired era |
@@ -880,10 +317,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `fluff_cuts_2026-10-23.md` | Fluff cuts, 2026-10-23: the veto digest | — |
 | `flyer_stable_body_study.md` | Flyer stable-body study — 2026-10-08 | — |
 | `focused_testing_plan_2026-10-25.md` | Focused testing plan — 2026-10-25 | — |
-| `forge_slowground_concepts_2026-10-20.md` | The Forge's new slow-ground creature: three concepts, 2026-10-20 | 📜 names a retired era |
 | `fountain_sculptures_v2_2026-10-23.md` | Fountain sculptures — v2 brainstorm (2026-10-23) | — |
-| `four_biomes_readiness_2026-10-19.md` | Four biomes readiness: Pyrelands, Leaning Scrub, Cauldron, Contagion (2026-10-19, offline) | 📜 names a retired era |
-| `fulgurite_lightning_design_pass_2026-10-15.md` | Fulgurite and the lightning breaker: a design pass (2026-10-15) | 📜 names a retired era |
 | `game_health_metric_census_2026-11-25.md` | Game health metric census, 2026-11-25 (item HEALTH_METRICS_JUDGE_EARN_THEIR_KEEP) | — |
 | `game_health_record.md` | The game-health record: metrics beyond TPS | — |
 | `gemini_level_reading_diagnosis_2026-12-11.md` | Why the plan did not read the Gemini account level reliably (diagnosis of 2026-12-11) | — |
@@ -937,28 +371,16 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `hose_wire_algorithms_advisory_2026-10-28.md` | Hose and wire algorithms: advisory report (2026-10-28) | — |
 | `huge_footprints_perf.md` | HugeFootprints performance: current scheduler and retained measurements | — |
 | `improvement_loop_rules_2026-11-03.md` | Improvement loop rules — owner, 2026-11-03 | 📜 names a retired era |
-| `innovations.md` | Innovations: the idea list | — |
 | `integration_phase_list.md` | What waits for the integration phase | — |
-| `jawa_scavenge_system_design_2026-10-03.md` | Jawa scavenging system: synthesis design (DRAFT for owner decisions) | 📜 names a retired era |
-| `jawa_scavenge_system_pitch_2026-10-03.md` | Jawa scavenging system: inventory and pitch (DRAFT, for owner cards) | 📜 names a retired era |
 | `judge_pedantry_decision_2026-12-15.md` | Decision on the twenty pedantry candidates | — |
 | `judge_pedantry_scan_2026-12-14.md` | Judge pedantry scan, 2026-12-14 | — |
 | `keeper_check_2026-12-14.md` | The keeper saves of seven mods, checked on 2026-12-14 | — |
-| `kinetic_blast_weapons_design_2026-10-06.md` | Kinetic blast weapons — design (KINETIC_BLAST_WEAPONS_1) | 📜 names a retired era |
-| `kinetic_blast_weapons_gpt_eval_2026-10-06.md` | — | — |
 | `kit_art_designs_2026-10-16.md` | Biome-sprint kit art: guessed designs, 2026-10-16 (FOUNDRY helper) | 📜 names a retired era |
 | `ladder_climbers_2026-10-23.md` | Ladder climbers — census (LADDER_PARITY_BUILD_NO_KEYS_REQUIRED, owner Q1 2026-10-23) | 📜 names a retired era |
 | `ladder_parity_2026-10-23.md` | Ladder parity — design (LADDER_PARITY_BUILD_NO_KEYS_REQUIRED) | — |
 | `large_plant_census_2026-12-25.md` | Plants drawn larger than one cell, by biome (2026-12-25) | — |
-| `leaningscrub_rehearsal_study_2026-12-14.md` | Why LeaningScrub has no in-game verdict row after 26 hours of range rehearsals (study, 2026-12-14) | — |
 | `lexicon_audit_2026-11-12.md` | Lexicon audit, 2026-11-12: every candidate word and what was decided | 📜 names a retired era |
-| `light_ledger_design.md` | Light ledger — one radius per light, composed from every effect | — |
 | `lightspeed_2026-11-06.md` | Lightspeed: the no-LLM test lane (design, 2026-11-06) | 📜 names a retired era |
-| `liquid_connections_visuals_2026-10-16.md` | Liquid connections: pump, hose and joins (HOSE_JOINTS_REDESIGN_PUMP_TOO_PUNY) | — |
-| `liquid_containers_four_styles_2026-10-16.md` | Liquid containers in the four styles | — |
-| `liquid_litres_2026-10-16.md` | Liquids count in litres — LIQUID_LITRES_MIGRATE_DRUMS_ARE_DRUMS (2026-10-16) | — |
-| `liquid_network_semantics_design_2026-10-11.md` | FlowWorks liquid networks: what flows where, and who decides (2026-10-11) | — |
-| `liquids_framework_design.md` | Liquids Framework — one substance, many faces | — |
 | `live_fixer_2026-10-28.md` | Live Fixer: one seat, one ticket, one rig, no shuttle (proposal, 2026-10-28) | 📜 names a retired era |
 | `live_mods_filing_check_2026-11-05.blind_review.md` | — | 📜 names a retired era |
 | `live_mods_filing_check_2026-11-05.md` | Live-mods filing check: a deep design pass (2026-11-05) | 📜 names a retired era |
@@ -970,7 +392,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `live_testing_failure_map_2026-12-14.md` | Where live testing fails, mod by mod (2026-12-14) | — |
 | `llm_ingame_wiring_spec.md` | The Oracle — in-game LLM wiring | ? spec — llm_ingame_wiring_1, bench 2026-08-31, green-lit by the user, verbatim |
 | `llm_stack_assessment.md` | llm_stack_assessment.md — how far the live LLM stack gets us |  |
-| `llm_voice_preauthoring.md` | llm_voice_preauthoring.md — paste-ready LLM voice prompts (RimAI + RimDialogue) |  |
 | `loadscreen_colour_reality_2026-11-01.md` | Ash'karr loadscreen: world-map colour to orbital reality | — |
 | `machine_dig_2026-10-21.md` | Machine dig: colonists 2 m, machines deeper (2026-10-21) | — |
 | `map_authoring_decision.md` | Map authoring: RimBridge vs save-editing — the decision |  |
@@ -987,13 +408,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `messyconduit_review_round2_owner_notes_2026-10-04.md` | MessyConduit (Gimme Some Slack) — owner review notes, round 2, 2026-10-04 | — |
 | `messyconduit_style_per_build_design.md` | Messy Conduit: choosing the art style when you build | 📜 names a retired era |
 | `messyconduit_test_extension_2026-10-04.md` | MessyConduit test extension: consult and proposal (2026-10-04) | 📜 names a retired era |
-| `mineral_abundance_registry_design_2026-10-03.md` | Mineral abundance registry — design (2026-10-03) | 📜 names a retired era |
-| `mineral_abundance_registry_gpt_consult_2026-10-03.md` | GPT consult, mineral abundance registry (2026-10-03) | — |
-| `mineral_scatterers_census_2026-11-05.md` | Mineable scatterers outside GenStep_RocksFromGrid — census, 2026-11-05 | — |
-| `minerals_census_2026-09-25.md` | Materials census: ores, gems, exotics — for the Scald sea floor decision | — |
-| `minerals_where_they_belong_design_2026-10-02.md` | MINERALS_WHERE_THEY_BELONG_1 — design (2026-10-02, BENCH design helper, DRAFT for the owner to rule on) | 📜 names a retired era |
-| `mines_mod_assessment_20261011.md` | Mines 2.0 (`Cain.Mineshaft`) assessment, 2026-10-11 | — |
-| `minesites_plasteel_ruin_grids_decision_2026-10-31.md` | Ancient mining ruin grids: plasteel and components cells (MINESITES_DECIDE_PLASTEEL_IN_RUIN_GRIDS) | 📜 names a retired era |
 | `mod_completion_pilot_2026-10-26.md` | Mod completion pilot -- 2026-10-26 (MOD_COMPLETION_MEASURE_HOW_DONE_IS_DONE) | — |
 | `mod_deepdive_art_rule.md` | Deep dive: how far does "no donor art kept" reach? (mod audit card C17) | — |
 | `mod_deepdive_faces.md` | Deep dive: the facial-animation mods, and what a takeover would take | — |
@@ -1008,17 +422,11 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `mod_validation_runner_spec.md` | modcheck — scripted mod-functionality validation (pre-playtest) | 📜 names a retired era |
 | `monitoring_concepts_2026-10-25.md` | RimMandrake monitoring concepts (2026-10-25) | 📜 names a retired era |
 | `music_protocol.md` | music_protocol.md — adding our own music to the gravship campaign |  |
-| `narrative_dictionary_design.md` | Narrative Dictionary — design spec | ? approved-design, pilot not built |
-| `narrative_dictionary_pilot_plan.md` | Narrative Dictionary Pilot (Batch 1) — Implementation Plan | — |
 | `natural_bodies_as_canals_design_2026-10-11.md` | Natural bodies of water as filled canals — feasibility, gotchas, conservation tests (2026-10-11) | 📜 names a retired era |
 | `natural_bodies_as_canals_gpt_review_2026-10-11.md` | — | — |
 | `next_bridge_runbook_2026-10-22.md` | Next bridge sitting: one runbook (written 2026-10-22, offline) | 📜 names a retired era |
 | `next_sprint_plan_2026-10-15.md` | Next sprint — replicate the ratchet across more biomes (BENCH, 2026-10-15) | 📜 names a retired era |
 | `next_version_design_questions_2026-12-14.md` | Next versions of three passed mods: your design questions | — |
-| `nine_voices_cast_bible.md` | The Nine Voices — cast bible for the thing in the walls | ? cast bible — nine_voices_cast_bible_1, bench 2026-08-31, green-lit by the user.
-     supersedes llm_voice_preauthoring.md part a (the single cradle-mind persona), which r-w6
-     invalidated. part b (dynamic jawaese) of that doc is untouched and still live.
-     sources |
 | `nine_voices_v1_lines.md` | The Nine Voices — v1 line corpus (BLESSED by the owner, 2026-09-11) | — |
 | `north_star_validation_spec.md` | North stars — binding a mod's intended EXPERIENCE to its validation run | — |
 | `northstar_coverage_audit_2026-10-03.md` | North-star coverage audit — 2026-10-03 (NORTHSTAR_COVERAGE_AUDIT_1) | 📜 names a retired era |
@@ -1031,9 +439,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `northstar_process_retro.md` | Northstar process retro: GimmeSomeSlack to its validated bar | 📜 names a retired era |
 | `northstar_review_2026-10-06.md` | Northstar review — 2026-10-06 (BENCH + GPT) | 📜 names a retired era |
 | `northstar_time_ledger_2026-10-01.md` | Northstar live pass 2026-10-01: time ledger | — |
-| `oasis_maker_machines_spec.md` | Oasis-Maker Machines — spec (OASIS_MAKER_MACHINES_1) | — |
 | `objstore_trial_2026-10-08.md` | Shared object store — trial with telemetry (2026-10-08) | 📜 names a retired era |
-| `old_biome_files_deleted_2026-11-28.md` | The old biome design files deleted on 2026-11-28, and the map back into git | — |
 | `old_era_ticket_sweep_2026-11-18.md` | Old-era ticket sweep, 2026-11-18 | 📜 names a retired era |
 | `ollama.md` | ollama.md — installing Ollama on Windows |  |
 | `operating_modes_2026-10-26.md` | Operating modes: how many helpers, on what, under which review gates (2026-10-26) | 📜 names a retired era |
@@ -1063,7 +469,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `pit_travel_jumpers_floaters_2026-10-20.md` | Pit travel: which creatures jump or float (tagged from lore, 2026-10-20) | 📜 names a retired era |
 | `planning_session_design_2026-11-01.md` | Planning sessions: orders for many days, without you | 📜 names a retired era |
 | `plant_draw_layers_2026-10-14.md` | Plant draw layers: ground cover under everything (2026-10-14) | — |
-| `plant_economy_rule_2026-11-01.md` | The plant economy bar (2026-11-01) | — |
 | `play_testing_list.md` | Play testing: long play, for later | — |
 | `player_truth_sweep_trials_2026-11-13.md` | Player-truth sweep, second trial: wider set, and a truth baked into a fixer (2026-11-13) | — |
 | `player_truth_testing_pilot_2026-10-26.md` | Player-truth testing pilot (FlowWorks: pits, ladders, pipes, hoses, levelling) | — |
@@ -1074,7 +479,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `process_sim_findings_2026-10-27.md` | RimFlow v3 in a bottle: what the simulation says (2026-10-27) | 📜 names a retired era |
 | `producer_cadence_2026-10-29.md` | Producer cadence: more than Wednesdays (design, 2026-10-29) | 📜 names a retired era |
 | `production_system_map_2026-11-12.md` | The RimMandrake production system: a map, 2026-11-12 | 📜 names a retired era |
-| `pyrelands_ash_redesign_2026-10-12.md` | Pyrelands ground: deep ash everywhere, and the burn feeds the field (2026-10-12) | 📜 names a retired era |
 | `queue_judgment_2026-11-01.md` | Queue judgment, 1 November 2026 | 📜 names a retired era |
 | `quiet_enforcement_2026-12-14.md` | Quiet enforcement: no live test, staging or judge look runs on a map that is not quiet (2026-12-14) | — |
 | `quiet_scan_of_saved_maps_2026-12-14.md` | The quiet scan of the saved test maps (2026-12-14) | — |
@@ -1084,7 +488,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `relative_depth_climb_design_2026-10-12.md` | Relative depth and climbing out — design pass (2026-10-12) | — |
 | `relative_depth_climb_gpt_review_2026-10-12.md` | GPT review — relative depth and climbing out (2026-10-12) | — |
 | `release_proximity_2026-10-22.md` | Release proximity, 2026-10-22 (FOUNDRY, read-only ranking) | 📜 names a retired era |
-| `relic_replacements_proposal.md` | Relic replacements for the five broken VWE relic precepts — PROPOSAL, awaiting owner approval | — |
 | `rescue_delivery_record_2026-11-26.md` | What went wrong after the two Fable rescues, and where it was caught (record of 2026-11-26) | — |
 | `retired_eras_index_2026-11-18.md` | Retired eras: what was removed, where it lived, what stays and why (2026-11-18) | — |
 | `retired_loops_2026-11-13.md` | Retired 2026-11-13: Relentless per-ticket work, the Artisan loops, the Whittle loops | — |
@@ -1102,65 +505,41 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `rimworld_1_7_modder_research_2026-12-03.md` | RimWorld 1.7 for modders, and RimSage on 1.7 (2026-12-03) | — |
 | `rimworld_file_lore.md` | rimworld_file_lore.md — technical manual for editing RimWorld save / scenario / def files |  |
 | `rimworld_new_version_research_2026-10-20.md` | RimWorld new version research (2026-10-20) | — |
-| `river_works_mod_design_2026-10-03.md` | River Works — whole-mod design (SURFACE_RIVER_WEIRS_1), 2026-10-03 | — |
 | `role_responsibilities_2026-10-26.md` | RimFlow v3 — responsibilities, metrics, and the north-star checks and balances (2026-10-26) | 📜 names a retired era |
 | `roles.history.md` | Role files: history | — |
-| `rot_northstar_bars_draft_2026-10-22.md` | The Rot: four north-star bars, drafted for the owner | 📜 names a retired era |
-| `rot_open_questions_2026-10-22.md` | The Rot: open questions for the owner, 2026-10-22 | 📜 names a retired era |
-| `rot_warm_mat_portable_2026-10-22.md` | The Rot's warm mat, portable — design spec (2026-10-22) | 📜 names a retired era |
 | `rule_enforcement_census_2026-12-14.md` | Rule enforcement census, 2026-12-14: every prose requirement against the program that enforces it | — |
 | `rulings_audit_2026-12-14.md` | Rulings audit, 2026-12-10 to 2026-12-14: what he said, what was done, what a window restart lost | — |
 | `rulings_audit_2026-12-14.tables.md` | Rulings audit 2026-12-14: every message, by day | — |
 | `salvage_lift_policy_2026-11-01.md` | What Salvage may lift: the one list | — |
-| `salvage_wreckage_everywhere_design_2026-10-02.md` | SALVAGE_WRECKAGE_EVERYWHERE_1: design (placement, repair and salvage ruled 2026-10-03) | 📜 names a retired era |
 | `save_authoring_pipeline.md` | Save-Based World Authoring Pipeline — RimWorld 1.6 Jawa Gravship Campaign | ⛔ dead |
-| `scald_steam_and_hazards_spec.md` | The Scald — steam weather and boiling-water hazards (design spec) | — |
+| `scald_steam_and_hazards_spec.md` | The Scald: the rulings on its steam, its boiling water and the clothes against them | — |
 | `scene_look_judge_brief.md` | Scene look judge brief: a fresh player's eyes on a staged in-game scene | — |
 | `scene_sitting_DirectSun_2026-12-14.md` | Scene sitting: DirectSun 0.1.0's live scenes, staged for the user on 2026-12-14 | — |
 | `scene_sitting_ExplosiveKnockback_2026-12-14.md` | Explosive Knockback 0.3.0: every live scene, staged for a sitting (2026-12-14) | — |
 | `scene_sitting_FlowWorks_2026-12-14.md` | Scene sitting: FlowWorks, 2026-12-14 | — |
 | `scene_sitting_Ignition_2026-12-14.md` | Ignition 0.2.0: every live scene, staged for a sitting (2026-12-14) | — |
-| `scene_sitting_LeaningScrub_2026-12-14.md` | Scene sitting: LeaningScrub 0.1.0's live scenes, staged for Mandrake on 2026-12-14 | — |
-| `scene_sitting_Pyrelands_2026-12-14.md` | Scene sitting: Pyrelands, 2026-12-14 | — |
 | `scene_speed_compare_2026-12-15.md` | Do UtilityCreatures' live scenes read the same at the fastest speed as at speed 1? 2026-12-15 | — |
 | `scene_walk_DirectSun_2026-12-15.md` | DirectSun live checks: the walk of 2026-12-15 (Steve2) | — |
 | `scene_walk_FlowWorks_2026-12-15.md` | Scene walk: FlowWorks stage-6 live checks, 2026-12-15 | — |
 | `scene_walk_GimmeSomeSlack_2026-12-15.md` | GimmeSomeSlack: every stage-6 live check walked, shortened and put on a standing saved map (2026-12-15) | — |
 | `scene_walk_Ignition_2026-12-15.md` | Ignition live checks: the walk of 2026-12-15 (ArchSmall, then ArchBig) | — |
-| `scene_walk_LeaningScrub_2026-12-15.md` | LeaningScrub live scenes: the walk of 2026-12-15 (Steve3) | — |
-| `scene_walk_Pyrelands_2026-12-15.md` | Scene walk: Pyrelands live checks, 2026-12-15 | — |
 | `scene_walk_WreckedMachines_2026-12-15.md` | WreckedMachines: every live check walked, repaired and shortened, 2026-12-15 | — |
 | `scurrier_male_commission_2026-10-14.md` | Scurrier male art commission (2026-10-14) | — |
-| `sea_dive_maps_spec.md` | Sea dive maps — design spec | 📜 names a retired era |
-| `sea_floor_census_2026-10-29.md` | Sea floor and catch census, 2026-10-29 | 📜 names a retired era |
-| `sea_shore_mutator_spec.md` | Sea shore tile mutator — design spec | — |
-| `sea_surface_removal_2026-11-01.md` | Sea surface removal, 2026-11-01: the owner's list | — |
 | `second_workstation_study_2026-10-24.md` | Second Windows workstation: would it pay? (study, 2026-10-24) | 📜 names a retired era |
 | `shadecraft_lessons_design_2026-10-31.md` | Shade gear learned by study: the design (2026-10-31) | — |
-| `ship_cargo_hoist_design_2026-10-01.md` | Ship cargo hoist — universal vertical cargo device (design, 2026-10-01) | 📜 names a retired era |
-| `shovels_v1_2026-10-25.md` | Shovels v1 — no digging bare-handed (SHOVELS_BUILD_NO_DIGGING_BARE_HANDED) | — |
 | `single_primary_design_2026-10-26.md` | One primary: a seat for you, an engine for the queue (2026-10-26) | 📜 names a retired era |
-| `sith_line_design.md` | Sith line — redesign of the Sanguophage xenotype | 📜 names a retired era |
-| `solar_mirrors_mod_design_2026-10-04.md` | Solar Mirrors — full design pass (SOLAR_MIRRORS_MOD_DESIGN_1) | — |
 | `sound_sourcing_options_2026-10-02.md` | Sound sourcing options (SOUND_SOURCING_ROUTE_1) — 2026-10-02 | 📜 names a retired era |
 | `spare_gpt_capacity.md` | Spare GPT capacity before its refresh | 📜 names a retired era |
-| `special_mechanics_review_2026-10-22.md` | Special mechanics, rites and items: review inventory (2026-10-22) | 📜 names a retired era |
-| `sprinklers_design_2026-10-16.md` | Sprinklers: native pipe heads + VFE automation (SPRINKLERS_DESIGN_PIPES_THEN_PANACHE, 2026-10-16) | — |
 | `sprint_art_commissions_2026-10-16.md` | Sprint art commissions, 2026-10-16 (FOUNDRY helper) | 📜 names a retired era |
 | `stale_sweep_2026-11-25.md` | Stale sweep of retired-era leftovers, Archmagi and SteveDesktop (2026-11-25) | 📜 names a retired era |
 | `standing_rulings.md` | Standing rulings and process detail — full text | — |
-| `starwars_junk_reskin_2026-10-03.md` | Star Wars junk reskin — vanilla ancient junk, many variants (2026-10-03) | 📜 names a retired era |
-| `statue_expansion_assessment.md` | Statue Art Expansion — Assessment (STATUE_ART_EXPANSION_1) | — |
-| `statue_mods_spec.md` | Statue mods spec — Utinni statues (RUT_) and Flame statues (RM_) | 📜 names a retired era |
 | `steering_keep_window_blind_read_2026-12-08.md` | Blind read of the steering-numbers move and keep_window, 2026-12-08 | — |
 | `step_through_sitting_2026-12-14.md` | Sheet for tonight's step-through sitting (2026-12-14) | — |
 | `stevedesktop_bringup_plan_2026-10-24.md` | SteveDesktop: second test machine, bring-up plan (2026-10-24) | 📜 names a retired era |
 | `stevedesktop_fourth_game_2026-12-14.md` | Does SteveDesktop hold a fourth game? Readings of 2026-12-14 | — |
-| `sun_and_shade_modularity_2026-10-19.md` | Sun & Shade: standalone mod or part of Baroque Biomes? Design pass, 2026-10-19 | — |
 | `surface_river_weirs_design_2026-10-02.md` | Surface river weirs — design (SURFACE_RIVER_WEIRS_1), 2026-10-02 | 📜 names a retired era |
 | `suspension_bridge_construction_design_2026-10-18.md` | Suspension bridge: how it is built (DESIGN, 2026-10-18) | — |
 | `tail_mods_art_retirement_2026-10-18.md` | Tail donor mods: art-bearing retirement census, 2026-10-18 | 📜 names a retired era |
-| `temple_ruins_several_faiths_2026-11-01.md` | Temples of several faiths: ruined ones as mutators, living ones with their people | — |
 | `tentacle_twitch_design_2026-10-15.md` | Twitching tentacles: greater bulloo and zhool (2026-10-15) | — |
 | `tentative_plan_after_v2_lessons_2026-11-01.md` | Tentative plan: what to bring back from v2, and what must be new (2026-11-01) | 📜 names a retired era |
 | `test_orchestration_two_machines_2026-10-25.md` | Test orchestration on two machines: combined plan (2026-10-25) | 📜 names a retired era |
@@ -1173,42 +552,28 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `testpilot_round2_opus_2026-10-29.md` | TestPilot round 2 (Opus): answer to GPT's independent design | 📜 names a retired era |
 | `testq_preflight_2026-11-12.md` | testq preflight and the deploy memo (2026-11-12) | — |
 | `texregen_unproven_adjudication.md` | Live art with no pipeline record, adjudicated (TEXREGEN_UNPROVEN_ASK_THE_SHEETS) | 📜 names a retired era |
-| `thirst_bottles_design_2026-10-16.md` | Thirst and bottles in FlowWorks, our own thirst (design, 2026-10-16) | — |
-| `thirst_fluids_design_2026-10-17.md` | Thirst and fluids: rulings, interactions and traffic (3x3 design, 2026-10-17) | — |
+| `ticket_history_2026-12-28.md` | What the old tickets leave to the history of each mod | — |
 | `ticket_naming_2026-10-10.md` | Ticket naming: SUBJECT_INTENT_TWIST (2026-10-10) | — |
 | `titan_passage_dark_side_calls_2026-11-05.md` | Titan passage on the dark side: can a giant live there? (calls, 2026-11-05) | — |
 | `tps_record.md` | The TPS record — TPS is measured all the time | — |
-| `tree_burst_design_2026-10-17.md` | Tree burst: water moves a giant only a bit along its life (2026-10-17) | 📜 names a retired era |
-| `tree_shade_model_2026-10-19.md` | Tree shade model for Direct Sun: design pass, 2026-10-19 | — |
 | `tree_size_proposal_2026-10-18.md` | Tree size: how big our trees should be (2026-10-18) | — |
 | `troubleshooter_first_day_2026-12-11.md` | The Troubleshooter's first day: what worked, what was difficult, what changes | — |
 | `two_rimworld_instances_2026-11-07.md` | Two RimWorld instances on one machine (design, 2026-11-07) | 📜 names a retired era |
-| `unified_direct_sun_heat_2026-10-19.md` | One Direct Sun, planet-wide: design pass, 2026-10-19 | — |
-| `utinni_discovery_achievements_design_2026-10-02.md` | Utinni discovery achievements — design pass (2026-10-02) | — |
-| `utinni_discovery_achievements_gpt_consult_2026-10-02.md` | — | — |
-| `v2_nine_rituals.md` | v2: the rituals of the Nine found in the Baroque Biomes | 📜 names a retired era |
 | `v3_health_daily_check_2026-10-29.md` | v3 health: the daily check (spec, 2026-10-29) | 📜 names a retired era |
 | `v3_keep_or_kill_evidence_2026-11-01.md` | Keep or kill v3: what we know, what we don't, and the date (2026-11-01) | 📜 names a retired era |
 | `validation_inventory_2026-11-12.md` | RimMandrake verification and validation: every scheme, 2026-11-12 | 📜 names a retired era |
 | `validation_map_and_rules.md` | Validation map and rules | — |
 | `vee_port_plan_2026-10-22.md` | VEE world layers: port plan (2026-10-22) | — |
-| `venomvine_design_2026-10-16.md` | Venomvine: the Leaning Scrub grows teeth (design, 2026-10-16) | 📜 names a retired era |
 | `visit_timeline_gimmesomeslack_2026-12-14.md` | One costly Gimme Some Slack visit — agent timeline | — |
 | `walk_look_judge_repeat_2026-12-13.md` | Does the walk look's judge name the same faults twice on the same pictures? | — |
 | `warp_cloud_factory_study_2026-11-11.md` | Warp cloud factory study — 2026-11-11 | 📜 names a retired era |
 | `waste_scan_2026-12-14.md` | Waste scan of the pipeline and of live testing, 2026-12-14 | — |
-| `watcher_creatures_kit_design_2026-10-02.md` | Watcher creatures kit — design (WATCHER_CREATURES_MOD_1) | 📜 names a retired era |
-| `watcher_creatures_pitch.md` | Watcher creatures — the full pitch (WATCHER_CREATURES_MOD_1) | — |
-| `watchers_mod_pitch_2026-09-30.md` | Watchers: a cross-biome mod of shy creatures (pitch, 2026-09-30) | — |
+| `wastes_night_repaint_plan_2026-12-28.md` | Which biome each dark Wastes tile becomes: the night repaint plan | — |
 | `wave4_sheet_gap_2026-10-22.md` | Wave 4 vs the owner's retirement sheet: the 11-mod gap (2026-10-22) | — |
-| `weather_sensing_descope_2026-10-19.md` | Weather sensing descope — inventory and options (2026-10-19) | 📜 names a retired era |
-| `webwork_spider_siege_2026-10-22.md` | The Webwork siege: the ollathrix come to you and spin (design spec, 2026-10-22) | 📜 names a retired era |
-| `webworks_open_questions_2026-10-22.md` | The Webwork: open questions for the owner (2026-10-22) | 📜 names a retired era |
 | `weir_review_2026-10-23.md` | Weir review — 2026-10-23 | — |
 | `whole_run_study_2026-12-15.md` | Whole live-test runs studied for wasted time, 2026-12-15 | — |
 | `work_allocation_framework_2026-10-26.md` | Work allocation: where Archmagi, SteveDesktop and the agents should spend their time (2026-10-26) | 📜 names a retired era |
 | `workshop_conductor_decisions_2026-12-15.md` | Workshop tickets waiting on the Conductor: decisions and stopping evidence | — |
-| `world_physics_audit_2026-10-20.md` | World physics audit — tidal lock, sun per tile, temperatures, Rings (2026-10-20) | 📜 names a retired era |
 | `world_remake_reinstate_list.md` | World remake: the mods to reinstate, and how | — |
 
 ### `design/RimMandrake/2026-11-07-pocock-design/`
@@ -1276,268 +641,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `decisions.md` | Crystallize 2026W50: decisions on the report | — |
 | `skill_moves_card.md` | One card: eight user-level lesson moves | — |
 | `source_sections.md` | Source: Crystallize 2026W50 sections 4 and 5 | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/`
-
-| doc | title | status |
-|---|---|---|
-| `JUDGE.md` | — | — |
-| `brief_template.md` | — | — |
-| `fix_template.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Abyss/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Abyss: owner answers (by question card, Tue 2026-11-10 ~08:34 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | — | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/AtmosphericBase/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | AtmosphericBase: owner answers (by question card, Tue 2026-11-10 ~08:47 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | — | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/BlueDesert/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | BlueDesert: owner answers (by question card, Tue 2026-11-10 ~08:52 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | BlueDesert | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Cauldron/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Cauldron: owner answers (by question card, Tue 2026-11-10 ~08:57 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | Cauldron — proposed direction | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Contagion/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Contagion: owner answers (by question card, Tue 2026-11-10 ~10:50 AM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | Contagion | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/CrackedLands/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | CrackedLands: owner answers (by question card, Tue 2026-11-10 ~09:12 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | CrackedLands | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/ExplosiveKnockback/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Explosive Knockback: owner answers (by question card, Tue 2026-11-10 ~09:01 PM PST) | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/FeverWood/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | FeverWood: owner answers (by question card, Tue 2026-11-10 ~09:19 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | FeverWood | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/GelatinousSlime/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | GelatinousSlime: owner answers (by question card, Tue 2026-11-10 ~10:30 AM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | GelatinousSlime | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Greentide/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Greentide: owner answers (by question card, Tue 2026-11-10 ~09:26 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | — | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/LanternDeeps/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | LanternDeeps: owner answers (by question card, Tue 2026-11-10 ~09:30 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | LanternDeeps | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/LeaningScrub/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | LeaningScrub: owner answers (by question card, Tue 2026-11-10 10:12 AM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | LeaningScrub | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/LongShade/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | LongShade: owner answers (by question card, Tue 2026-11-10 ~10:20 AM PST) | — |
-| `NOTES.md` | — | 📜 names a retired era |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | — | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Miasma/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Miasma: owner answers (by question card, Tue 2026-11-10 ~09:36 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | Miasma | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/NightsideIce/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | NightsideIce: owner answers (by question card, Tue 2026-11-10 ~09:40 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | NightsideIce / The Sleeping Ice | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/PropaneLakesShore/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Propane Lakes / the Chill shore: owner answers (by question card, Tue 2026-11-10 ~10:36 PM PST) | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/RustCathedral/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | RustCathedral: owner answers (by question card, Tue 2026-11-10 ~09:48 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | RustCathedral | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Scarlands/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Scarlands: owner answers (by question card, Tue 2026-11-10 ~09:53 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | — | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Stillsand/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Stillsand: owner answers (by question card, Tue 2026-11-10 ~10:03 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | Stillsand | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/TheChillFloor/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | The Chill sea floor: owner answers (by question card, Tue 2026-11-10 ~10:46 PM PST) | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/TheForge/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | TheForge: owner answers (by question card, Tue 2026-11-10 ~10:06 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | 📜 names a retired era |
-| `QUESTIONS_OWNER.md` | — | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/TheRot/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | TheRot: owner answers (by question card, Tue 2026-11-10 ~10:11 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | TheRot — proposed direction | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/TheScaldFloor/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | The Scald sea floor: owner answers (by question card, Tue 2026-11-10 ~10:55 PM PST) | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/TheSump/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | TheSump: owner answers (by question card, Tue 2026-11-10 ~10:40 AM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | — | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Wasteland/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Wasteland: owner answers (by question card, Tue 2026-11-10 ~10:22 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | Wasteland | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/Webwork/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | Webwork: owner answers (by question card, Tue 2026-11-10 ~10:28 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | Webwork | — |
-| `designer_brief.md` | — | — |
-
-### `design/RimMandrake/designer_codex_2026-11-09/WeepingStones/`
-
-| doc | title | status |
-|---|---|---|
-| `ANSWERS_OWNER.md` | WeepingStones: owner answers (by question card, Tue 2026-11-10 ~10:32 PM PST) | — |
-| `NOTES.md` | — | — |
-| `QUESTIONS.md` | — | — |
-| `QUESTIONS_OWNER.md` | — | — |
-| `designer_brief.md` | — | — |
 
 ### `design/RimMandrake/designer_v4/`
 
@@ -1989,20 +1092,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `Cauldron_edge_cases_2026-10-16.md` | Cauldron edge cases - graded GPT bug hunt | — |
-| `Contagion_edge_cases_2026-10-16.md` | Contagion edge-case hunt, graded (2026-10-16) | — |
 | `ExplosiveGrowth_edge_cases_2026-10-16.md` | ExplosiveGrowth edge cases: GPT bug-hunt, graded against the code | — |
 | `FlowWorks_edge_cases_2026-10-16.md` | FlowWorks edge-case hunt, graded (2026-10-16) | 📜 names a retired era |
-| `LeaningScrub_edge_cases_2026-10-16.md` | LeaningScrub edge-case consult, graded against the code | — |
 
 ### `design/RimMandrake/gpt_consults/raw/`
 
 | doc | title | status |
 |---|---|---|
-| `Cauldron_A_2026-10-16.md` | — | — |
-| `Cauldron_B_2026-10-16.md` | — | — |
-| `Contagion_A_2026-10-16.md` | — | — |
-| `Contagion_B_2026-10-16.md` | — | — |
 | `ExplosiveGrowth_A_2026-10-16.md` | — | — |
 | `ExplosiveGrowth_B_2026-10-16.md` | — | — |
 | `FlowWorks_1core_2026-10-16.md` | — | — |
@@ -2011,27 +1107,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `FlowWorks_4liquids_2026-10-16.md` | — | — |
 | `FlowWorks_4machinery_2026-10-16.md` | — | — |
 | `FlowWorks_5rivers_2026-10-16.md` | — | — |
-| `LeaningScrub_A_2026-10-16.md` | — | — |
-| `LeaningScrub_B_2026-10-16.md` | — | — |
-| `LeaningScrub_C_2026-10-16.md` | — | — |
-
-### `design/RimMandrake/gpt_reviews/`
-
-| doc | title | status |
-|---|---|---|
-| `CreatureBehaviors.md` | — | — |
-| `DESIGN_PASS_2026-10-08.md` | GPT top-ten review — design pass over Parts 2–4 (2026-10-08) | — |
-| `DivingInteraction.md` | — | — |
-| `EnvironmentalHazards.md` | — | — |
-| `FeverWood.md` | — | — |
-| `FlowWorks.md` | — | — |
-| `GimmeSomeSlack.md` | — | — |
-| `LuminousPigment.md` | — | — |
-| `PROMPT.md` | — | — |
-| `Scarlands.md` | — | — |
-| `Stillsand.md` | — | — |
-| `TerminalBiomes.md` | — | — |
-| `VERDICTS.md` | GPT top-ten review — verdicts (GPT_FULL_REVIEW_TOP10_1) | 📜 names a retired era |
 
 ### `design/RimMandrake/hose_port_gpt_review_2026-10-10/`
 
@@ -2071,19 +1146,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `vet_leftovers.md` | LIGHTSPEED_VET_LEFTOVERS_FOR_BRIDGE_TOOLS: which Northstar leftovers a bridge capability drains | 📜 names a retired era |
-
-### `design/RimMandrake/liquid_network_semantics_gpt_2026-10-11/`
-
-| doc | title | status |
-|---|---|---|
-| `gpt_answer.md` | — | — |
-| `prompt.md` | — | — |
-
-### `design/RimMandrake/mineral_matrix/round_two_2026-10-28/`
-
-| doc | title | status |
-|---|---|---|
-| `design.md` | Mineral x Baroque Biome matrix: design pass, 2026-10-28 | — |
 
 ### `design/RimMandrake/mod_audit/`
 
@@ -2134,17 +1196,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `batch_15.md` | Batch 15: ours_rm (41 mods) | — |
 | `batch_16.md` | Mod audit record: batch 16 (ours_rsw_rut) | — |
 
-### `design/RimMandrake/narrative_dictionary_pilot/`
-
-| doc | title | status |
-|---|---|---|
-| `GAPS.md` | GAPS — what the narrative dictionary could not express (batch 1) | — |
-| `answer_key.md` | Answer key — DO NOT give this to the reviewer | — |
-| `blind_answers_2026-10-03.md` | Blind answers | — |
-| `dressings.md` | Room dressings — batch 1 | — |
-| `reviewer_packet.md` | Reviewer packet — four rooms | — |
-| `vignettes.md` | Vignettes — batch 1 | — |
-
 ### `design/RimMandrake/northstar_adversarial_rounds/`
 
 | doc | title | status |
@@ -2158,7 +1209,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `FlowWorks_runsheet.md` | FlowWorks north-star run-sheet (generated by runsheet.py) | — |
 | `FlowWorks_trial_plan.md` | FlowWorks north-star trial plan | 📜 names a retired era |
 | `Graffiti_trial_plan.md` | Graffiti north-star trial plan — the pipeline pilot | — |
-| `Pyrelands_trial_plan.md` | Pyrelands — north-star trial plan (the biome template) | 📜 names a retired era |
 
 ### `design/RimMandrake/ops_diagnoses/`
 
@@ -2181,12 +1231,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `01-design.md` | Player role: can an agent tell us the game is confusing, dull, unreadable or broken as felt? | 📜 names a retired era |
-| `02-gpt.md` | GPT pass 2: critique of 01-design.md (02) | 📜 names a retired era |
-| `02a-gpt-blind.md` | GPT blind pass (02a) | — |
-| `02m-remeasure.md` | Pass 2 re-measure of the claims table (02m) | — |
 | `03-merged.md` | Player role: merged design | — |
-| `status.md` | — | — |
 
 ### `design/RimMandrake/ratchet_evidence_2026-10-11/`
 
@@ -2243,17 +1288,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `test_control_gpt_prompt_20261013.md` | Task: what should a live-game test harness WATCH, and what else should it INSTALL, so test runs stay controlled? | 📜 names a retired era |
 | `test_control_review_gpt_20261013.md` | — | 📜 names a retired era |
 
-### `design/RimMandrake/thirst_fluids_3x3_2026-10-17/`
-
-| doc | title | status |
-|---|---|---|
-| `02-review.md` | Thirst and fluids, pass 2: naive review of the pass-1 design (2026-10-17) | — |
-| `02a-blind-solutions.md` | Thirst and fluids, pass 2a: blind solutions (naive reviewer, 2026-10-17) | — |
-| `03-gpt.md` | — | — |
-| `03a-gpt-blind.md` | — | — |
-| `04-merged.md` | Thirst and fluids: merged 3x3 result (2026-10-17) | — |
-| `status.md` | 3x3 run status — thirst and fluids (2026-10-17) | — |
-
 ### `design/RimMandrake/tickburst_2026-11-06/`
 
 | doc | title | status |
@@ -2303,23 +1337,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `01_mod_inventory.md` | World remake 01: what every mod in the live list is to us (2026-10-19) | 📜 names a retired era |
-| `02_world_pipeline.md` | 02 — How the world and the start save are made, and what an early remake would take | — |
-| `03_ticket_impact.md` | World remake proposal: impact on the open queue (2026-10-19) | 📜 names a retired era |
-| `04_scope_cuts.md` | 04 — Scope cuts: what to stop building so v1 can ship (2026-10-19) | 📜 names a retired era |
-| `05_drop_closure.md` | World remake 05: dependency closure of the 124 "simply drop" mods (2026-10-19) | 📜 names a retired era |
 | `06_remake_runbook.md` | 06 — World remake runbook: gates, rehearsal, start save, rollback (2026-10-19) | 📜 names a retired era |
 | `07_deeper_drops.md` | World remake 07: deeper drops and a four-profile mod structure (2026-10-19) | 📜 names a retired era |
-| `08_wave2_prep.md` | World remake 08: Retirement Wave 2, prepared offline (2026-10-19) | — |
-| `09_second_look.md` | 09 Second look: what is KEPT (DEV and TEST) and the 12 HOLDs | — |
-| `10_minerals_framework.md` | 10 — MineralsFramework retirement (`MINERALS_FW_RETIRE_ITS_MAPGEN_IN_HOUSE`) | — |
-| `11_ruled_keepcut.md` | World remake 11: the keep/cut ruling applied (2026-10-20) | 📜 names a retired era |
-| `12_rocks_design.md` | 12 — Rocks: a design pass, and the question cards (2026-10-19, FOUNDRY design helper) | — |
-| `13_owner_rulings_2026-10-19.md` | Owner rulings by question card, 2026-10-19 evening (FOUNDRY records; his words are the answers) | 📜 names a retired era |
-| `14_wave3_prep.md` | World remake 14: Retirement Wave 3, prepared offline (2026-10-20) | — |
-| `15_conductor_plan.md` | 15 — Unattended conductor for the development-world remake (runbook S0–S15), 2026-10-20 | 📜 names a retired era |
 | `16_geo_landmarks.md` | 16 — Hand-placed geological landmarks, planned for the paint (2026-11-01) | — |
-| `PLAN.md` | Remaking the world, free of the unwanted mods — plan and three options (2026-10-19) | 📜 names a retired era |
 
 ### `design/RimStarWars/`
 
@@ -4104,80 +3124,43 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Abyss: the design, seen from the ship | — |
-| `rewrite_choices.md` | The Abyss: what the rewrite chose, what it lost, and why | — |
+| `design.md` | The Abyss: read the Truestore | — |
 
-### `design/concepts/Abyss/cleanse/`
+### `design/concepts/Arms/`
 
 | doc | title | status |
 |---|---|---|
-| `ambiguities.md` | Ambiguities settled by the Designer | — |
-| `definition.md` | The Abyss — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments to specify before building | — |
-| `next_version.md` | Next version, switched off | — |
-| `owner_marks.md` | Abyss: the owner's marks on the cleanse proposal (2026-11-17, about 8:40 PM PST) | — |
-| `owner_pages.md` | Page one — what the Abyss would ship | — |
-| `tickets.md` | Proposal tickets | — |
+| `HISTORY.md` | Arms: what the old tickets leave to its history | — |
+
+### `design/concepts/ArtDemand/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | ArtDemand: what the old tickets leave to its history | — |
+
+### `design/concepts/Balance/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | Balance: what the old tickets leave to its history | — |
 
 ### `design/concepts/BlueDesert/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Blue Desert: the design, seen from the ship | — |
-| `old_text_carried_2026-11-28.md` | The Blue Desert: old text carried verbatim before the old files were deleted (2026-11-28) | — |
-| `rewrite_choices.md` | The Blue Desert: what the rewrite chose, what it lost, and why | — |
+| `design.md` | The Blue Desert: read the Truestore | — |
 
-### `design/concepts/BlueDesert/cleanse/`
+### `design/concepts/CampaignQuests/`
 
 | doc | title | status |
 |---|---|---|
-| `ambiguities.md` | Settled ambiguities and the arguments that changed the definition | — |
-| `definition.md` | Blue Desert — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments to specify now, build later | — |
-| `next_version.md` | Next version — switched off by default | — |
-| `owner_pages.md` | Page one — what Blue Desert becomes | — |
-| `tickets.md` | Proposed tickets — none executed on this pass | — |
+| `HISTORY.md` | CampaignQuests: what the old tickets leave to its history | — |
 
 ### `design/concepts/Cauldron/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Cauldron: the design, seen from the ship | — |
-| `journal.md` | Cauldron: journal | — |
-| `log.md` | Cauldron dialogue record | — |
-| `plan.md` | Cauldron construction and proof plan | — |
-| `rewrite_choices.md` | The Cauldron: what the rewrite chose, what it lost, and why | — |
-| `root.md` | Cauldron adopted root | — |
-| `sheet.md` | Cauldron | — |
-
-### `design/concepts/Cauldron/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Ambiguities settled by this Designer | — |
-| `definition.md` | The Cauldron — proposed Design Version 0.1.0 | — |
-| `models.md` | Cauldron instruments, in build order | — |
-| `next_version.md` | Next version, switched off | — |
-| `owner_pages.md` | Page one — what I propose the Cauldron becomes | — |
-| `tickets.md` | Cauldron proposal tickets | — |
-
-### `design/concepts/Cauldron/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Cauldron | — |
-
-### `design/concepts/Cauldron/exam_runs/rm-role-designercodex-1796893851/previous_exam/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Cauldron | — |
-
-### `design/concepts/Cauldron/write_runs/rm-role-designercodex-1794846919/`
-
-| doc | title | status |
-|---|---|---|
-| `before.sheet.md` | Cauldron | — |
+| `design.md` | The Cauldron: read the Truestore | — |
 
 ### `design/concepts/ColdStorage/`
 
@@ -4216,61 +3199,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Contagion: the design, seen from the ship | — |
-| `journal.md` | Contagion: journal | — |
-| `later_version.md` | Contagion: next Design Version (0.2.0) | — |
-| `log.md` | Contagion: Designer log (verbatim questions and answers) | — |
-| `lore.md` | The Contagion: its lore, in one page | — |
-| `plan.md` | Contagion, Design Version 0.1.0: plan | — |
-| `rewrite_choices.md` | The Contagion: what the rewrite chose, what it lost, and why | — |
-| `sheet.md` | Contagion: a red lid, a body that changes, and one dash when the sky clears | — |
-
-### `design/concepts/Contagion/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Settlements that change what gets built or what passes | — |
-| `definition.md` | Contagion — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built or measured | — |
-| `next_version.md` | Next version — disabled by default | — |
-| `owner_pages.md` | Page one — what the Contagion becomes | — |
-| `tickets.md` | Build tickets proposed for after review, adoption and hold release | — |
-
-### `design/concepts/Contagion/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Contagion: a red lid, a body that changes, and one dash when the sky clears | — |
-
-### `design/concepts/Contagion/version/`
-
-| doc | title | status |
-|---|---|---|
-| `polish.md` | Contagion polish list | — |
+| `design.md` | The Contagion: read the Truestore | — |
 
 ### `design/concepts/CrackedLands/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Cracked Lands: the design, seen from the ship | — |
-| `rewrite_choices.md` | The Cracked Lands: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/CrackedLands/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Decisions that change what gets built or what passes | — |
-| `definition.md` | Cracked Lands — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built or measured | — |
-| `next_version.md` | Next version — default off | — |
-| `owner_pages.md` | Page one — what the Cracked Lands now are | — |
-| `tickets.md` | Implementation and instrument tickets — proposal only | — |
-
-### `design/concepts/CrackedLands/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | Canyon flood lethality | — |
+| `design.md` | The Cracked Lands: read the Truestore | — |
 
 ### `design/concepts/DeepDrill/version/next_version/`
 
@@ -4642,33 +3577,29 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `inventions_sheet.md` | Explosive Knockback 0.1.0: the rescue sheet (11:12 AM PST 2026-11-17) | — |
 | `tickets_sorted.md` | Explosive Knockback: the 51 open ledger items that name it, sorted (2026-11-17, the Fable Rescue) | — |
 
+### `design/concepts/Faces/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | Faces: what the old tickets leave to its history | — |
+
+### `design/concepts/Factions/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | Factions: what the old tickets leave to its history | — |
+
 ### `design/concepts/FeverWood/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Fever Wood: the design, seen from the ship | — |
-| `journal.md` | FeverWood: journal | — |
-| `log.md` | FeverWood — stage 1 argument, rm-role-designercodex-1794804230 | — |
-| `plan.md` | FeverWood — stage 3 implementation and proof plan | — |
-| `rewrite_choices.md` | The Fever Wood: what the rewrite chose, what it lost, and why | — |
-| `sheet.md` | FeverWood | — |
+| `design.md` | The Fever Wood: read the Truestore | — |
 
-### `design/concepts/FeverWood/cleanse/`
+### `design/concepts/FirstLanding/`
 
 | doc | title | status |
 |---|---|---|
-| `ambiguities.md` | Decisions that change scope, build or acceptance | — |
-| `definition.md` | Fever Wood — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built | — |
-| `next_version.md` | Deferred content and retirement recommendations | — |
-| `owner_pages.md` | Page one — what Fever Wood becomes | — |
-| `tickets.md` | Work tickets for later application | — |
-
-### `design/concepts/FeverWood/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | FeverWood | — |
+| `HISTORY.md` | FirstLanding: what the old tickets leave to its history | — |
 
 ### `design/concepts/FlowWorks/`
 
@@ -5103,44 +4034,17 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `sheet.md` | FlowWorks drawbridge: raised look, motion, and working it | — |
 | `sitting_01_brief.md` | Drawbridge: what a human must see before Relentless may call it done | — |
 
+### `design/concepts/ForsakenVaults/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | ForsakenVaults: what the old tickets leave to its history | — |
+
 ### `design/concepts/GelatinousSlime/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Slime: the design, seen from the ship | — |
-| `journal.md` | GelatinousSlime: journal | — |
-| `log.md` | GelatinousSlime — Designer dialogue log | — |
-| `plan.md` | GelatinousSlime 0.1.0 implementation and proof plan | — |
-| `rewrite_choices.md` | The Slime: what the rewrite chose, what it lost, and why | — |
-| `root.md` | GelatinousSlime adopted root | — |
-| `root_0.1.0.md` | GelatinousSlime 0.1.0 root | — |
-| `sheet.md` | GelatinousSlime 0.1.0 | — |
-| `stage1_argument.md` | GelatinousSlime — stage 1 argument | — |
-| `stage2_argument.md` | GelatinousSlime — stage 2: argue the edge | — |
-| `stage2_flagship.md` | GelatinousSlime — stage 2 flagship disposition | — |
-
-### `design/concepts/GelatinousSlime/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Decisions that change scope, construction or passing | — |
-| `definition.md` | Gelatinous Slime — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments to specify before further build | — |
-| `next_version.md` | Next version — switched off | — |
-| `owner_pages.md` | Page one — the proposed Slime | — |
-| `tickets.md` | Proposed implementation and instrument tickets | — |
-
-### `design/concepts/GelatinousSlime/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | GelatinousSlime 0.1.0 | — |
-
-### `design/concepts/GelatinousSlime/version/`
-
-| doc | title | status |
-|---|---|---|
-| `polish.md` | GelatinousSlime polish list | — |
+| `design.md` | The Gelatinous Slime: read the Truestore | — |
 
 ### `design/concepts/GimmeSomeSlack/`
 
@@ -5498,19 +4402,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Greentide: the design, seen from the ship | — |
-| `rewrite_choices.md` | The Greentide: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/Greentide/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Calls that change scope, construction or acceptance | — |
-| `definition.md` | Greentide — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built | — |
-| `next_version.md` | Next version, switched off | — |
-| `owner_pages.md` | Page one — what Greentide would be | — |
-| `tickets.md` | Implementation and instrument tickets | — |
+| `design.md` | The Greentide: read the Truestore | — |
 
 ### `design/concepts/Ignition/`
 
@@ -5628,189 +4520,35 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `arrival_1.md` | Ignition 0.2.0 walk brief | — |
 
+### `design/concepts/JawaPeople/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | JawaPeople: what the old tickets leave to its history | — |
+
 ### `design/concepts/LanternDeeps/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Lantern Deeps: the design, seen by the crew that goes down | — |
-| `rewrite_choices.md` | The Lantern Deeps: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/LanternDeeps/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Decisions that change scope, construction or passing | — |
-| `definition.md` | Lantern Deeps — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built or measured | — |
-| `next_version.md` | Next version — switched off | — |
-| `owner_pages.md` | Page one — what Lantern Deeps becomes | — |
-| `tickets.md` | Lantern Deeps proposal tickets | — |
+| `design.md` | The Lantern Deeps: read the Truestore | — |
 
 ### `design/concepts/LeaningScrub/`
 
 | doc | title | status |
 |---|---|---|
-| `build_items_03.md` | Leaning Scrub: filed Stage 3 proof/product work | — |
-| `design.md` | The Leaning Scrub: the design, seen from the ship | — |
-| `edge_argument_02.md` | Leaning Scrub — internal stage 2 edge audit | — |
-| `journal.md` | LeaningScrub: journal | — |
-| `later_version.md` | Leaning Scrub: next Design Version | — |
-| `log.md` | LeaningScrub dialogue record | — |
-| `north_star_before_03.md` | — | — |
-| `owner_answer_04.md` | Leaning Scrub: owner answer received | — |
-| `park_summary.md` | LeaningScrub: locked (stage 5) | — |
-| `pipeline_park_repair_02.md` | Park-page coverage routing repair | — |
-| `pipeline_repair_02.md` | Designer delegation intake repair — Stage 2 | — |
-| `plan.md` | Leaning Scrub — implementation and proof plan | — |
-| `review_02.md` | Stage 2 independent review | — |
-| `review_root_validation_02.md` | Independent review of the root-validation question | — |
-| `rewrite_choices.md` | The Leaning Scrub: what the rewrite chose, what it lost, and why | — |
-| `sheet.md` | Leaning Scrub | — |
-| `turn_01.md` | Leaning Scrub — stage 1 | — |
-| `turn_02.md` | Leaning Scrub — stage 2 | — |
-| `turn_03.md` | Leaning Scrub: validate the acceptance bar | — |
-
-### `design/concepts/LeaningScrub/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Decisions that changed scope, implementation or passing | — |
-| `definition.md` | Leaning Scrub — proposed Design Version 0.1.0 | — |
-| `models.md` | Proposed instruments, not measurements | — |
-| `next_version.md` | Next version, switched off | — |
-| `owner_pages.md` | Page one — what the mod becomes | — |
-| `tickets.md` | Proposed work tickets | — |
-
-### `design/concepts/LeaningScrub/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Leaning Scrub | — |
-
-### `design/concepts/LeaningScrub/exam_runs/rm-role-designercodex-1794843033/prior_control_historical/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Leaning Scrub | — |
+| `design.md` | The Leaning Scrub: read the Truestore | — |
 
 ### `design/concepts/LeaningScrub/version/`
 
 | doc | title | status |
 |---|---|---|
-| `bars.md` | LeaningScrub 0.1.0: the bars, locked as they stood on 2026-11-16 | — |
-| `build_state.md` | LeaningScrub 0.1.0 independent build census | — |
-| `economics_ranges.md` | Smother and material fuel offline range | — |
 | `live_plan.md` | Live plan: LeaningScrub 0.1.0 | — |
-| `log_ranges.md` | Whole-scene log window | — |
-| `polish.md` | LeaningScrub polish list | — |
-| `recovery_ranges.md` | Preflight recovery range | — |
-| `route_witness_ranges.md` | Route and witness implementation ranges | — |
-| `test_table.md` | LeaningScrub 0.1.0 test table (read view of test_table.json) | — |
-
-### `design/concepts/LeaningScrub/version/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | LeaningScrub 0.1.0 — blind challenge, cycle 1 | — |
-
-### `design/concepts/LeaningScrub/version/build_checkpoints/`
-
-| doc | title | status |
-|---|---|---|
-| `2026-12-12-codex.md` | LeaningScrub builder restart checkpoint | — |
-
-### `design/concepts/LeaningScrub/version/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `batch_live_scenarios.md` | Prepared scenario inputs for the eventual landed live plan | — |
-| `build_notes.md` | Six-bar offline batch evidence | — |
-| `judge_provider_accounting.md` | Question to the Conductor: subscription judge card accounting | — |
-| `rollbug_range.md` | Rollbug check range, written before the check | — |
-| `scent_range.md` | sc_scent range, before implementation | — |
-| `stall_forms_build.md` | Assigned Stage 3 build evidence (2026-12-11) | — |
-| `stall_forms_live.md` | Assigned live-pass inputs and readings | — |
-| `stall_forms_range.md` | Assigned Stage 3 check range (2026-12-11) | — |
-| `thorns_live.md` | Twitcher and Thornhold collection contract | — |
-| `thorns_range.md` | Twitcher and Thornhold: range declared before implementation | — |
-
-### `design/concepts/LeaningScrub/version/evidence/ecology_checks/`
-
-| doc | title | status |
-|---|---|---|
-| `build.md` | Stage 3 ecology reader build | — |
-| `live.md` | Ecology batch collection contract | — |
-| `range.md` | Ecology check range, before implementation | — |
-
-### `design/concepts/LeaningScrub/version/evidence/edge_checks/`
-
-| doc | title | status |
-|---|---|---|
-| `range.md` | Shedding, shokka and shirrel deciding observations | — |
-
-### `design/concepts/LeaningScrub/version/evidence/healing/`
-
-| doc | title | status |
-|---|---|---|
-| `range.md` | Sweetline healing situation range | — |
-
-### `design/concepts/LeaningScrub/version/evidence/six_checks/`
-
-| doc | title | status |
-|---|---|---|
-| `live.md` | Six-check collection contract for the later live plan | — |
-| `range.md` | Assigned six-check range, before implementation | — |
-
-### `design/concepts/LeaningScrub/version/evidence/vine_native/`
-
-| doc | title | status |
-|---|---|---|
-| `fault_preparation.md` | Vine native decider fault preparations | — |
-
-### `design/concepts/LeaningScrub/version/evidence/vines/`
-
-| doc | title | status |
-|---|---|---|
-| `live.md` | Contact, Walking and Weeper collection contract | — |
-| `range.md` | Vine contact, Walking and Weeper: range declared before code | — |
-| `verification.md` | Stage 3 vine-check verification | — |
-
-### `design/concepts/LeaningScrub/version/evidence/wind_witness/`
-
-| doc | title | status |
-|---|---|---|
-| `live.md` | Last four bars: later-pass collection and commands | — |
-| `range.md` | Four remaining bars: declared range before implementation | — |
-
-### `design/concepts/LeaningScrub/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | LeaningScrub 0.1.0 — in-game acceptance visit 1 (Stage 6) | — |
-
-### `design/concepts/LeaningScrub/version/pilot_throwaway/`
-
-| doc | title | status |
-|---|---|---|
-| `stage3_batch_range.md` | Stage 3 batch: range declared before code | — |
 
 ### `design/concepts/LongShade/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Long Shade: the design, seen from the ship | — |
-| `rewrite_choices.md` | The Long Shade: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/LongShade/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Settled ambiguities — Designer decisions | — |
-| `definition.md` | LongShade — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built | — |
-| `next_version.md` | Deferred and recommended retirements | — |
-| `owner_pages.md` | Page one — what LongShade would become | — |
-| `tickets.md` | Proposal tickets — not filed or executed | — |
+| `design.md` | The Long Shade: read the Truestore | — |
 
 ### `design/concepts/MachineLooks/`
 
@@ -5842,322 +4580,26 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Miasma: the design, seen from the ship | — |
-| `rewrite_choices.md` | The Miasma: what the rewrite chose, what it lost, and why | — |
+| `design.md` | The Miasma: read the Truestore | — |
 
-### `design/concepts/Miasma/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Ambiguities resolved by the Designer | — |
-| `definition.md` | Miasma cleansing proposal | — |
-| `models.md` | Proposed instruments | — |
-| `next_version.md` | Next version and retirement recommendations | — |
-| `owner_pages.md` | Page one — the proposed first version | — |
-| `tickets.md` | Proposed builder tickets | — |
-
-### `design/concepts/Pyrelands/`
+### `design/concepts/Peoples/`
 
 | doc | title | status |
 |---|---|---|
-| `journal.md` | Pyrelands: journal | — |
-| `log.md` | Pyrelands, Designer log | — |
-| `plan.md` | Pyrelands: plan (stage 3) | — |
-| `sheet.md` | Pyrelands: a grass savanna that has burned for millennia and is burning still | — |
-| `ticket_sweep_2026-11-22.md` | Pyrelands ticket sweep, 2026-11-22 | — |
-| `turn_01.md` | Pyrelands, Designer turn 1 (stage 1: what is the biome) | — |
-| `turn_02.md` | Pyrelands, Designer turn 2 (stage 1 closed: the root as you corrected it) | — |
-| `turn_03.md` | Pyrelands, Designer turn 3 (stage 2: argue the edge) | — |
-| `turn_04.md` | Pyrelands, Designer turn 4 (stage 2: argue the edge) | — |
-| `turn_05.md` | Pyrelands, Designer turn 5 (stage 2: argue the edge) | — |
-| `turn_06.md` | Pyrelands, Designer turn 6 (stage 2: argue the edge) | — |
-
-### `design/concepts/Pyrelands/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Pyrelands: a grass savanna that has burned for millennia and is burning still | — |
+| `HISTORY.md` | Peoples: what the old tickets leave to its history | — |
 
 ### `design/concepts/Pyrelands/version/`
 
 | doc | title | status |
 |---|---|---|
-| `bars.md` | Pyrelands 0.3.0: the bars, locked as they stood on 2026-12-06 | — |
-| `build_state.md` | Pyrelands 0.3.0: build state | — |
-| `gaps_sorted.md` | Pyrelands 0.1.0: open judge gaps, sorted | — |
 | `live_plan.md` | Live plan: Pyrelands 0.3.0 | — |
-| `polish.md` | Pyrelands: Polish list | — |
-| `readiness.md` | Pyrelands 0.3.0 pipeline readiness | — |
 | `test_table.md` | Pyrelands 0.2.0: test-and-stage table | — |
-| `vision.md` | Pyrelands 0.1.0: the vision | — |
-
-### `design/concepts/Pyrelands/version/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.3.0 — blind challenge cycle 1 | — |
-
-### `design/concepts/Pyrelands/version/evidence/art/`
-
-| doc | title | status |
-|---|---|---|
-| `crestfeather_judge_verdict.md` | Crestfeather art judge verdict: RM_PristineFirehawkCrestfeather | — |
-
-### `design/concepts/Pyrelands/version/in_game/`
-
-| doc | title | status |
-|---|---|---|
-| `readiness_0_2_0_blind_to_in_game_20261128.md` | Is the pipeline ready for Pyrelands 0.2.0 to run forward (the blind challenge that continues, then in-game acceptance)? | — |
-| `readiness_visit_9_20261124.md` | Is the pipeline ready for Pyrelands 0.1.0's return to in-game acceptance (visit 9)? | — |
-
-### `design/concepts/Pyrelands/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.3.0 in-game visit 1 (run two, ArchBig) | — |
-
-### `design/concepts/Pyrelands/version/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.3.0 in-game visit 2 (live pass) | — |
-
-### `design/concepts/Pyrelands/version/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.3.0 in-game visit 3 | — |
-
-### `design/concepts/Pyrelands/version/in_game/visit_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.3.0 in-game visit 4 | — |
-
-### `design/concepts/Pyrelands/version/in_game/visit_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.3.0 in-game visit 5 | — |
-
-### `design/concepts/Pyrelands/version/in_game/visit_6/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.3.0 in-game visit 6 | — |
-
-### `design/concepts/Pyrelands/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | Fire rules out fixed footholds | — |
-| `scope_proposal_0.2.0.md` | Pyrelands 0.2.0: what we might put into it (a proposal for the owner) | — |
-| `scope_proposal_0.3.0.md` | Pyrelands 0.3.0 scope | — |
-| `tickets.md` | Tickets the Conductor sorted to Pyrelands's next version | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | Pyrelands 0.1.0: the bars, locked as they stood on 2026-11-13 | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0 — blind offline challenge (Stages 4 and 5), cycle 1 | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/blind_challenge/cycle_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0 — blind challenge, cycle 2 (visit 1) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/blind_challenge/cycle_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0 — blind challenge, cycle 3 (visit 2) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/blind_challenge/cycle_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0 blind challenge, cycle 4 | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/blind_challenge/cycle_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0, blind challenge cycle 5 | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/blind_challenge/cycle_6/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0 blind challenge, cycle 6 | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 1 (Archmagi, 2026-11-15 02:55 to 05:25 PST) | — |
-| `findings.md` | Pyrelands 0.1.0, visit 1: findings filed from the sitting (2026-11-15, Archmagi) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 2 (Archmagi, game a, 2026-11-20 19:22 PST to 2026-11-21 02:10 PST, in three runs) | — |
-| `findings.md` | Pyrelands 0.1.0 visit 2: findings, one per source event | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 3 (Archmagi, game b, 2026-11-21 08:33 to 12:10 PST) | — |
-| `polish.md` | Pyrelands visit 3: polish (a record; no tickets) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 4 (Archmagi, game a, 2026-11-21 22:04 to 2026-11-22 01:35 PST) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 5 (Archmagi, ArchBig, 2026-11-22 04:13 to 08:35 PST) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_6/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 6 (Archmagi, ArchSmall) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_7/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 7 (Archmagi, ArchSmall) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_8/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 8 (Archmagi, ArchBig) | — |
-| `polish.md` | Polish, visit 8 (a record; nobody works it) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_8/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `burn_line_naive_judge_gpt.md` | — | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_9/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.1.0: in-game acceptance, visit 9 (Archmagi) | — |
-| `polish.md` | Polish, visit 9 (a record; nobody works it) | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/in_game/visit_9/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `burn_line_naive_judge_gpt.md` | — | — |
-| `dome_naive_judge_gpt.md` | — | — |
-
-### `design/concepts/Pyrelands/version/previous/0.1.0/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | Pyrelands 0.1.0: walk brief, arrival 1 | — |
-| `arrival_2.md` | Pyrelands 0.1.0: walk brief, arrival 2 | — |
-
-### `design/concepts/Pyrelands/version/previous/0.2.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | Pyrelands 0.2.0: the bars, locked as they stood on 2026-11-26 | — |
-
-### `design/concepts/Pyrelands/version/previous/0.2.0/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.2.0 — blind challenge, cycle 1 | — |
-
-### `design/concepts/Pyrelands/version/previous/0.2.0/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Pyrelands 0.2.0, Stage 6 visit 1 (ArchSmall) | — |
-| `polish.md` | Pyrelands 0.2.0 in-game visit 1: polish and records | — |
-
-### `design/concepts/Pyrelands/version/previous/0.2.0/in_game/visit_1/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `gpt_firehawk_toil_theories.md` | — | — |
-
-### `design/concepts/Pyrelands/version/previous/0.2.0/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | Pyrelands 0.2.0: walk brief, arrival 1 | — |
-| `arrival_2.md` | Pyrelands 0.2.0: walk brief, arrival 2 | — |
-
-### `design/concepts/Pyrelands/version/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `review_save.md` | Review save: PYRELANDS_REVIEW | — |
-
-### `design/concepts/PyrelandsMechanics/`
-
-| doc | title | status |
-|---|---|---|
-| `log.md` | PyrelandsMechanics, Designer log | — |
-| `plan.md` | Pyrelands Mechanics: plan (stage 3) | — |
-| `sheet.md` | Pyrelands Mechanics: the Deep Desert Tribes come to harvest the fire | — |
-| `turn_01.md` | PyrelandsMechanics, Designer turn 1 (stage 1: what is the mod) | — |
-| `turn_02.md` | PyrelandsMechanics, Designer turn 2 (stage 1 closed: the root as you corrected it) | — |
-| `turn_03.md` | PyrelandsMechanics, Designer turn 3 (stage 2: the edge of the fruit defence) | — |
-| `turn_04.md` | PyrelandsMechanics, Designer turn 4 (stage 2: argue the edge) | — |
-
-### `design/concepts/PyrelandsMechanics/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Pyrelands Mechanics: the Deep Desert Tribes come to harvest the fire | — |
-
-### `design/concepts/PyrelandsMechanics/version/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | Pyrelands Mechanics (the Deep Desert Tribes) 0.1.0: the bars, pinned as they stood on 2026-11-13 | — |
-| `gaps_sorted.md` | Pyrelands Mechanics (the Deep Desert Tribes) 0.1.0: open judge gaps, sorted | — |
-| `polish.md` | Pyrelands Mechanics: Polish list | — |
-| `vision.md` | Pyrelands Mechanics (the Deep Desert Tribes) 0.1.0: the vision | — |
 
 ### `design/concepts/RustCathedral/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Rust Cathedral: the design, seen from the ship | — |
-| `rewrite_choices.md` | The Rust Cathedral: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/RustCathedral/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Settled ambiguities — Designer decisions, not owner words | — |
-| `definition.md` | RustCathedral — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified now, not built or run on this pass | — |
-| `next_version.md` | Next version — switched off | — |
-| `owner_pages.md` | Page one — what I propose | — |
-| `tickets.md` | Proposed work tickets | — |
+| `design.md` | The Rust Cathedral: the place and the mind in it: read the Truestore | — |
 
 ### `design/concepts/SacredRepair/`
 
@@ -6166,68 +4608,47 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `design.md` | Sacred Repair (`SacredRepair`): RimUtinni-tier Wrecked Machines specialization | — |
 | `journal.md` | SacredRepair: journal | — |
 
+### `design/concepts/SharedBiomeEngine/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | SharedBiomeEngine: what the old tickets leave to its history | — |
+
+### `design/concepts/ShipStory/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | ShipStory: what the old tickets leave to its history | — |
+
+### `design/concepts/Shipworks/`
+
+| doc | title | status |
+|---|---|---|
+| `HISTORY.md` | Shipworks: what the old tickets leave to its history | — |
+
 ### `design/concepts/SleepingIce/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Sleeping Ice: the design, seen from the ship | — |
-| `rewrite_choices.md` | The Sleeping Ice: what the rewrite chose, what it lost, and why | — |
+| `design.md` | The Sleeping Ice: read the Truestore | — |
 
-### `design/concepts/SleepingIce/art/`
-
-| doc | title | status |
-|---|---|---|
-| `tellurox_facings_judge_2026-12-02.md` | Tellurox south and north facings: art judge verdict (2026-12-02) | — |
-
-### `design/concepts/SleepingIce/cleanse/`
+### `design/concepts/SpireAndWarLab/`
 
 | doc | title | status |
 |---|---|---|
-| `ambiguities.md` | Ambiguities settled by this Designer | — |
-| `definition.md` | The Sleeping Ice — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built or measured on this pass | — |
-| `next_version.md` | Next version — default off, admissions preserved | — |
-| `owner_pages.md` | Page one — what I propose | — |
-| `tickets.md` | Proposal tickets — no implementation authorized by this file alone | — |
+| `HISTORY.md` | SpireAndWarLab: what the old tickets leave to its history | — |
 
 ### `design/concepts/Stillsand/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Stillsand: the design, seen from the ship | — |
-| `journal.md` | Stillsand: journal | — |
-| `log.md` | Stillsand dialogue | — |
-| `old_text_carried_2026-11-28.md` | The Stillsand: old text carried verbatim before the old files were deleted (2026-11-28) | — |
-| `plan.md` | Stillsand implementation and proof plan | — |
-| `rewrite_choices.md` | The Stillsand: what the rewrite chose, what it lost, and why | — |
-| `root.md` | Stillsand adopted root | — |
-| `sheet.md` | Stillsand | — |
-| `stage2_edges.md` | Stillsand stage 2 | — |
-| `stage2_reconciliation.md` | Stillsand stage-2 return reconciliation | — |
-| `stage3_scope_return.md` | Stillsand stage 3: scope return before freezing the package | — |
+| `design.md` | The Stillsand: read the Truestore | — |
 
-### `design/concepts/Stillsand/cleanse/`
+### `design/concepts/StoneBelow/`
 
 | doc | title | status |
 |---|---|---|
-| `ambiguities.md` | Ambiguities settled by this Designer | — |
-| `definition.md` | Stillsand — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments to build when the named risk is encountered | — |
-| `next_version.md` | Deferred features and recommended retirements | — |
-| `owner_pages.md` | Stillsand — page one: what I propose | — |
-| `tickets.md` | Build tickets proposed by the Designer | — |
-
-### `design/concepts/Stillsand/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Stillsand | — |
-
-### `design/concepts/Stillsand/exam_runs/rm-role-designercodex-1796893446/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Stillsand | — |
+| `HISTORY.md` | StoneBelow: what the old tickets leave to its history | — |
 
 ### `design/concepts/StructureInjectionsRUT/version/next_version/`
 
@@ -6245,89 +4666,32 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `GreySea_design.md` | The Grey Sea: the design, seen from the ship | — |
-| `GreySea_rewrite_choices.md` | The Grey Sea: what the rewrite chose, what it lost, and why | — |
-| `TheChill_design.md` | The Chill: the design, seen from the ship | — |
-| `TheChill_rewrite_choices.md` | The Chill: what the rewrite chose, what it lost, and why | — |
-| `TheScald_design.md` | The Scald: the design, seen from the ship | — |
-| `TheScald_rewrite_choices.md` | The Scald: what the rewrite chose, what it lost, and why | — |
-| `TwilightSea_design.md` | The Twilight Sea: the design, seen from the ship | — |
-| `TwilightSea_rewrite_choices.md` | The Twilight Sea: what was chosen, what was lost, and why | — |
-
-### `design/concepts/TerminalBiomes/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Material ambiguities settled by the Designer | — |
-| `definition.md` | Terminal Biomes — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments to specify before further building | — |
-| `next_version.md` | Next version, switched off | — |
-| `owner_pages.md` | Page one — what the mod now is | — |
-| `tickets.md` | Proposed work tickets | — |
+| `TheChill_design.md` | The Chill: its life is inedible | — |
+| `design.md` | The four seas: this page only points | — |
 
 ### `design/concepts/TheForge/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Forge: the design, seen from the ship | — |
-| `old_text_carried_2026-11-28.md` | The Forge: old text carried verbatim before the old files were deleted (2026-11-28) | — |
-| `rewrite_choices.md` | The Forge: what the rewrite chose, what it lost, and why | — |
+| `design.md` | The Forge: read the Truestore | — |
 
-### `design/concepts/TheForge/cleanse/`
+### `design/concepts/TheReclamation/`
 
 | doc | title | status |
 |---|---|---|
-| `ambiguities.md` | Decisions that change scope, construction or passing | — |
-| `definition.md` | The Forge — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built | — |
-| `next_version.md` | Next version: switched off | — |
-| `owner_pages.md` | Page one — what I propose | — |
-| `tickets.md` | Proposed work; nothing implemented on this pass | — |
+| `HISTORY.md` | TheReclamation: what the old tickets leave to its history | — |
 
 ### `design/concepts/TheRot/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Rot: the design, seen from the ship | — |
-| `old_text_carried_2026-11-28.md` | The Rot: old text carried verbatim before the old files were deleted (2026-11-28) | — |
-| `rewrite_choices.md` | The Rot: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/TheRot/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Decisions that change scope or acceptance | — |
-| `definition.md` | The Rot proposed comprehensive definition | — |
-| `models.md` | Proposed instruments, in build order | — |
-| `next_version.md` | Next version and recommended retirements | — |
-| `owner_marks.md` | TheRot: the owner's marks on the cleanse proposal (2026-11-17, 9:02 PM PST) | — |
-| `owner_pages.md` | Page one — The Rot proposed first version | — |
-| `tickets.md` | Build and containment tickets | — |
-
-### `design/concepts/TheRot/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | Campaign version one pale tree | — |
+| `design.md` | The Rot: read the Truestore | — |
 
 ### `design/concepts/TheSump/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Sump: the design, seen from the ship | — |
-| `old_text_carried_2026-11-28.md` | The Sump: old text carried verbatim before the old files were deleted (2026-11-28) | — |
-| `rewrite_choices.md` | The Sump: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/TheSump/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Ambiguities settled by the Designer | — |
-| `definition.md` | The Sump — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built | — |
-| `next_version.md` | Next version, switched off | — |
-| `owner_pages.md` | Page one — what the Sump becomes | — |
-| `tickets.md` | Proposal tickets | — |
+| `design.md` | The Sump: read the Truestore | — |
 
 ### `design/concepts/UtilityCreatures/`
 
@@ -6407,76 +4771,31 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | Warscar: the design, seen from the ship | — |
-| `old_text_carried_2026-11-28.md` | Warscar: old text carried verbatim before the old files were deleted (2026-11-28) | — |
-| `rewrite_choices.md` | Warscar: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/Warscar/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Settled ambiguities and the attack on this definition | — |
-| `definition.md` | Warscar — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built | — |
-| `next_version.md` | Next version — switched off | — |
-| `owner_pages.md` | What the Warscar now is | — |
-| `tickets.md` | Warscar proposal tickets | — |
+| `design.md` | Warscar: read the Truestore | — |
 
 ### `design/concepts/Wastes/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Wastes: the design, seen from the ship | — |
-| `old_text_carried_2026-11-28.md` | The Wastes: old text carried verbatim before the old files were deleted (2026-11-28) | — |
-| `rewrite_choices.md` | The Wastes: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/Wastes/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Consequential ambiguities and delegated settlements | — |
-| `definition.md` | The Wastes — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments specified, not built or measured | — |
-| `next_version.md` | Next version, default off | — |
-| `owner_pages.md` | Page one — what the Wastes becomes | — |
-| `tickets.md` | Implementation and instrument tickets — proposal only | — |
+| `design.md` | The Wastes: read the Truestore | — |
 
 ### `design/concepts/Webwork/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Webwork: the design, seen from the ship | — |
-| `rewrite_choices.md` | The Webwork: what the rewrite chose, what it lost, and why | — |
-
-### `design/concepts/Webwork/cleanse/`
-
-| doc | title | status |
-|---|---|---|
-| `ambiguities.md` | Designer settlements — not additions to his words | — |
-| `definition.md` | Webwork — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments to specify before building | — |
-| `next_version.md` | Next version, switched off | — |
-| `owner_pages.md` | Page one — what Webwork now is | — |
-| `tickets.md` | Proposal tickets — no source changes on this pass | — |
+| `design.md` | The Webwork: read the Truestore | — |
 
 ### `design/concepts/WeepingStones/`
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Weeping Stones: the design, seen from the ship | — |
-| `old_text_carried_2026-11-28.md` | The Weeping Stones: old text carried verbatim before the old files were deleted (2026-11-28) | — |
-| `rewrite_choices.md` | The Weeping Stones: what the rewrite chose, what it lost, and why | — |
+| `design.md` | The Weeping Stones: read the Truestore | — |
 
-### `design/concepts/WeepingStones/cleanse/`
+### `design/concepts/WholeGame/`
 
 | doc | title | status |
 |---|---|---|
-| `ambiguities.md` | Decisions and adversarial reading | — |
-| `definition.md` | Weeping Stones — proposed Design Version 0.1.0 | — |
-| `models.md` | Instruments to specify before building | — |
-| `next_version.md` | Next version — switched off | — |
-| `owner_pages.md` | Page one — the proposed mod | — |
-| `tickets.md` | Build handoff — proposal only | — |
+| `HISTORY.md` | WholeGame: what the old tickets leave to its history | — |
 
 ### `design/concepts/WreckedMachines/`
 
@@ -6608,6 +4927,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `utilitycreatures_work_animations.md` | UtilityCreatures: small animations of the creatures while they work | — |
 | `vanilla_tech_branch_reimaging.md` | vanilla tech branch re-imaging | — |
 | `young_animal_art_keeping_the_adults_form.md` | young animal art keeping the adult's form | — |
+
+### `design/shipped_texts/`
+
+| doc | title | status |
+|---|---|---|
+| `warscar.md` | The texts of the Warscar, as the user accepted them | — |
 
 ### `design/specs/`
 
@@ -7339,7 +5664,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `census_knockback_flowworks.md` | Census: ExplosiveKnockback (EK) and FlowWorks (FW) live testing, environment influences | — |
 | `census_ledger_ops.md` | Census c4: ledger, item prose, SteveDesktop lane, voided/rerun visits (read-only, 2026-11-23) | — |
 | `census_lessons_traps.md` | census lessons/traps (skeleton) | — |
-| `census_pyrelands_others.md` | Census c2: Pyrelands (7 in-game visits), GimmeSomeSlack (6 visits, 0.1.0 and 0.1.1), Graffiti, rest of design/, live_pass3 | — |
 | `gpt_pass2_round1_answer.md` | — | — |
 | `gpt_pass2_round1_prompt.md` | — | — |
 | `gpt_pass2_round2_answer.md` | — | — |
@@ -7669,7 +5993,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `scenes_ExplosiveKnockback.md` | ExplosiveKnockback 0.1.0: the live scenes sorted into kind A, B or C (proposal) | — |
 | `scenes_FlowWorks.md` | FlowWorks 0.1.0: the live scenes sorted into kind A, B or C (proposal) | — |
 | `scenes_GimmeSomeSlack.md` | GimmeSomeSlack 0.2.0: the live scenes sorted into kind A, B or C (proposal) | — |
-| `scenes_Pyrelands.md` | Pyrelands 0.1.0: the live scenes sorted into kind A, B or C (proposal) | — |
 
 ### `design/specs/2026-11-23-wake-carries-result/`
 
@@ -7854,12 +6177,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the guard on progress (progress_guard.py), Design Version 0.1.0 | — |
-
-### `design/specs/2026-11-24-pyrelands-walk-minimum/`
-
-| doc | title | status |
-|---|---|---|
-| `one_page.md` | The Pyrelands season walk: one page | — |
 
 ### `design/specs/2026-11-24-record-readers/`
 
@@ -8648,12 +6965,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | A ticket is filed with its order: `rimflow file --blocked-on`, `--wait-until`, `--independent`, `file-set` | — |
 | `polish.md` | polish: design/specs/2026-11-30-file-carries-its-order | — |
-
-### `design/specs/2026-11-30-old-rulings-census/`
-
-| doc | title | status |
-|---|---|---|
-| `one_page.md` | Census of older owner rulings | — |
 
 ### `design/specs/2026-11-30-one-start-check/`
 
@@ -10737,11 +9048,35 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `census.md` | Census of the machinery, for the retirement of the old pipeline | — |
 | `ticket_close_boundary.md` | Boundary: a ticket whose work is done closes | — |
 
+### `design/specs/2026-12-28-builder-wishes/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a builder's picture wish reaches the painters, and the picture comes back judged, Design Version 0.1.0 | — |
+
 ### `design/specs/2026-12-28-crash-resume/`
 
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: a detached run that a crash of its machine killed is resumed by itself, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-28-lore-database/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the lore database (`./lore`), Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-28-lore-facts/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the facts of the Truestore are records, and its pages are printed from them, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-28-one-home-for-a-biome/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: a biome's truth has one home, and no place takes another place's mark (one_home.py), Design Version 0.1.0 | — |
 
 ### `design/specs/annotated-facing-elevation/`
 

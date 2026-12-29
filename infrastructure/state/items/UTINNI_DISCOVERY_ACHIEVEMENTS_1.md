@@ -27,7 +27,7 @@ player seek that."* An unlocked achievement may reveal Jawa or world lore, opt-i
 
 ## Ruled 2026-10-02 21:50 PDT
 
-Design at `design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md` (rulings table at
+Design at `old-designs:design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md` (rulings table at
 its end). Utinni-tier only, Utinni-ship-shaped riddle display with flip-over hints, click-through
 optional lore, optional rewards off by default. Design closed; build waits on the build pause.
 
@@ -70,7 +70,7 @@ optional lore, optional rewards off by default. Design closed; build waits on th
 - Art (no artpipe jobs queued): a painted Utinni silhouette plate for the tab background (to replace the
   drawn shapes, same region layout), lamp sprites (dark / lit / absent), a card frame (face and back),
   a reliquary-heart glow, and optional per-entry icons shown once lit.
-- Lore leaves are drafts in in-world voices, written from `design/Jawa/reconciled_lore/` without stating
+- Lore leaves are drafts in in-world voices, written from `old-designs:design/Jawa/reconciled_lore/` without stating
   hidden truths (R25); NEXT: an authoring sitting reviews the 24 riddles, hints and leaves.
 - Remaining entries: the rest of the nine gods (7), more rites (`RUT_Rites_*`), the other Antiquities
   stages, Propane Lake mechanics, Pyrelands fire front, Long Hunger, Gizka bait, sea catch/floor twins,

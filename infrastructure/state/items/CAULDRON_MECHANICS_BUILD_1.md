@@ -6,7 +6,7 @@ ledger note on that item, owner-typed). Analysis source:
 (§Candidate mechanics slate carries the engine notes). Mod is
 `src/RimMandrake/Cauldron/` (composed into `mandrake.rm.biomes`).
 
-Owner rulings since filing (`design/RimMandrake/biome_sprint_kickoff_2026-10-15.md` §2): sound is OUT (vanilla
+Owner rulings since filing (`old-designs:design/RimMandrake/biome_sprint_kickoff_2026-10-15.md` §2): sound is OUT (vanilla
 sounds, 2026-10-03); the seismograph is CUT (*"I don't like that idea."*); vent gas is a brand-new gas type with
 drifting clouds (Q1, N2); the Filter-Works, ruin set-pieces and Oomo shrine are IN (Q2); falter target about one
 in-game hour.

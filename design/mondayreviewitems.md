@@ -13,7 +13,7 @@ any row; a question ruled since this file was written is not a question.
 
 **`CAMPAIGN_STORY_SITTING_1` Phase B — the campaign story sitting.**
 
-Phase A is DONE: `design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md` (71 sourced entries,
+Phase A is DONE: `old-designs:design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md` (71 sourced entries,
 committed `c5676331a`) holds the spine, places-with-purposes, 7 mentioned-but-unused
 threads, the reveal moments, the transition tones, and 8 listed-not-resolved
 contradictions.
@@ -81,7 +81,7 @@ with a running "the arc so far" shown between batches.
 
 - **`DEEPS_FAUNA_REPOPULATION_1`** — 12 alien hydrocarbon life-forms already written
   for the Lantern Deeps, awaiting keep/cut.
-  `design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md`.
+  `old-designs:design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md`.
   Creature design rather than art curation, but served as a sheet.
 
 ---

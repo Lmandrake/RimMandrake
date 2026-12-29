@@ -11,7 +11,7 @@ at 2 and 3.8. (The rennok at 7 and the vorrugath at 15 were already carried over
 
 **Why I did not just restore them.** Since your ruling, the durrok went through the Leaning Scrub review (picks installed,
 its description rewritten to match the picture it got at the small size), and whose creature it is (Rot or Leaning Scrub)
-is still open in `design/RimMandrake/rot_open_questions_2026-10-22.md` Q1. Making it 6 cells wide changes a scrub grazer's look.
+is still open in `old-designs:design/RimMandrake/rot_open_questions_2026-10-22.md` Q1. Making it 6 cells wide changes a scrub grazer's look.
 
 **Terms.** *Cell*: one map square. *Draw size*: how wide the picture is drawn; it does not change the creature's stats.
 

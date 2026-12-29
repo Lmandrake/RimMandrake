@@ -12,7 +12,7 @@ RM_Mullgoth silently lost it, and `RM_TheRotFront.HealthSharingBodies` still nam
   PatchOperationConditional.
 - The Health sharing toggle strips exactly the five RM_ bodies.
 - Their HOME is an open owner question (both are multi-homed: Rot + Leaning Scrub, mullgoth also Cauldron):
-  `design/RimMandrake/rot_open_questions_2026-10-22.md`.
+  `old-designs:design/RimMandrake/rot_open_questions_2026-10-22.md`.
 
 ## criteria
 - A1 L0: `validation.py` static_checks wound-sharing block names the five RM_ bodies and passes (red before the fix).

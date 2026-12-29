@@ -43,8 +43,8 @@ source is older than a later owner ruling, §5 says so rather than resolving it.
 the desert world **Ash'karr, "The Sundered"**, who steal and wake an ancient Rakatan ship (born
 *Kolyska*, painted *The Utinni*) out of a Hutt discard yard. "Getting it off the ground is the
 campaign." Feel: *"Firefly / Battlestar Galactica / Oregon-Trail-in-space / a scientific expedition
-crossing an unexplored world."* [`design/Jawa/reconciled_lore/01_campaign.md` §Premise, §Names of
-record]. (`design/Jawa/concept.md` is marked SUPERSEDED by that file [its line 1].)
+crossing an unexplored world."* [`old-designs:design/Jawa/reconciled_lore/01_campaign.md` §Premise, §Names of
+record]. (`old-designs:design/Jawa/concept.md` is marked SUPERSEDED by that file [its line 1].)
 
 **The loop.** Land, camp, explore, gather, improve the ship, pressure rises, **decide what to leave
 behind**, launch, repeat. The colony lives aboard; crew ~3–8; no tile is self-sufficient. Motion is
@@ -83,7 +83,7 @@ Each bullet: ruling ⇒ implied filter.
   seed/biome-scoring tools and mechanics that need world creation have no campaign job. But
   "dissonant" is not "safe to remove": the current save may reference them (§3). Precedent: a raid
   faction needing world-creation ticking was graded "keep for parts, not for its own mechanic"
-  [`design/Jawa/mods/outgrown_audit_2026-08-30.md` §1 They!].
+  [`old-designs:design/Jawa/mods/outgrown_audit_2026-08-30.md` §1 They!].
 - **Biomes are painted once, at the end; a zero-tile owned BiomeDef is expected** [`CLAUDE.md` §"A
   BIOME WITH ZERO TILES IS NOT A DEFECT"]. ⇒ "Our biome has no tiles, the donor's does" is never a
   reason to keep a donor biome mod. The world still runs on frozen `RUT_` twins (306 donor rows) that
@@ -124,7 +124,7 @@ Each bullet: ruling ⇒ implied filter.
   [`memory/no-donor-art-kept.md`]; art is judged against the canon library in a natural-history,
   matte, no-outline register [`memory/art-lawset-and-canon-push.md`]. ⇒ Art-only donors are REPLACE.
 - **Recognizability**: *"If it's obvious and easy, we shouldn't use it"*; a starved biome never admits
-  a recognisable animal [`design/Jawa/worldbuilding/creature_recognizability_rule.md`].
+  a recognisable animal [`old-designs:design/Jawa/worldbuilding/creature_recognizability_rule.md`].
 - **Evictions are stopped; roster changes happen at each biome's sitting** [`CLAUDE.md` §"An animal
   belongs to ONE biome"]. ⇒ Never recommend a roster sweep.
 
@@ -134,25 +134,25 @@ Each bullet: ruling ⇒ implied filter.
 items/DONOR_DEFS_PORT_TO_OURS_1.md` §the ruling]. On whole mods: *"retire entire mods if we're barely
 keeping their content and reskinning what they got... Less mod mod conflict, easier maintenance"*;
 survivors are absorbed (the `Absorbed_*` pattern in `RimStarWars/Armoury`)
-[`design/Jawa/worldbuilding/creature_recognizability_rule.md` §6].
+[`old-designs:design/Jawa/worldbuilding/creature_recognizability_rule.md` §6].
 
 Under way:
 
 - **Star Wars donors are being sunset** (*"get rid of them all so we don't forget"*, 2026-09-02);
   KotOR Weapons, E-Web, Archotech turret, JDS Armory and Sith already retired
   [`infrastructure/state/items/closed/STARWARS_DONOR_SUNSET_1.md`]. Per-mod cards for the 20 SW mods:
-  `design/Jawa/sw_ownership_survey.md`.
+  `old-designs:design/Jawa/sw_ownership_survey.md`.
 - **Mlie's Star Wars Animal Collection: absorb, then retire** (*"port the ~150 creature defs before
   retiring"*) [`items/closed/MLIE_FAUNA_ABSORPTION_1.md`]; only 7 shipping rows still name it.
   **Alpha Animals is now the main job** (72 of 128 shipping donor rows), then Alpha Biomes 14, ReGrowth
   5. Paired retirements: Isopoda gene line with VFE-Insectoids 2; `GR_Beetlefleet` (VGE) with Alpha
   Animals [`donor_retirement_plan_2026-10-02.md` §1, §3].
 - **Megafauna, Mythic Ages, Beasts of the Rim, Jurassic** ruled out 2026-09-05
-  [`design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md` header].
+  [`old-designs:design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md` header].
 - **Off-lore proper nouns** (Orc Clan, Dark Ages trolls, Big and Small Norse races, MiningCo., Horrors,
   Mo'Events, VRE Archon) are a rename backlog; retheme-or-drop is an undecided design call
-  [`design/Jawa/donor_proper_noun_backlog.md`].
-- **Prior whole-list audit**: `design/Jawa/mods/outgrown_audit_2026-08-30.md` (+`.csv`, 585 rows) is
+  [`old-designs:design/Jawa/donor_proper_noun_backlog.md`].
+- **Prior whole-list audit**: `old-designs:design/Jawa/mods/outgrown_audit_2026-08-30.md` (+`.csv`, 585 rows) is
   evidence, not rulings, and did not open its 416 "framework" mods individually [its §Method].
 
 **Implications for the verdicts** (a reading, not a ruling):
@@ -240,7 +240,7 @@ Listed with both sources; **not resolved here**.
    question [`CLAUDE.md` §tiles CSV is a RECORD].
 7. **Anomaly.** "Storyline content at zero… a reskin library" [`01_campaign.md` header] **vs**
    "Anomaly's kept content… IS the Assailant war: permanent, load-bearing canon… the Anomaly DLC
-   becomes UNPICKABLE" [`design/Jawa/canon_reintegration_plan.md` header ruling ②].
+   becomes UNPICKABLE" [`old-designs:design/Jawa/canon_reintegration_plan.md` header ruling ②].
 8. **"Worldgen" wording.** `NAMING_SCHEME_PLAN.md` header speaks of "the one irreversible worldgen";
    `memory/world-remake-is-the-last-step.md` expects the world "remade from scratch" **vs** "no
    worldgen in any version" [`CLAUDE.md`] and "The map is edited DIRECTLY, one map, in place"
@@ -756,7 +756,7 @@ opened the sources marked ✔ again on 2026-10-11 (see `merge_inputs.json` `spot
 | # | ticket (proposed) | what is wrong | exact next step | evidence |
 |---|---|---|---|---|
 | A1 | `FULL_LATEST_RETIRE_ZOMBIE_PAIR` | `gravenwitch.vsrexamined` and `jellypowered.survivaltools` were ruled retired **together** on 2026-09-11. Both are back in FULL.LATEST. | Remove both ids from `infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml`. Grep `src/` for counter-patches that the retirement left (`STAT_NORM_WAVE3_RETIRE_1` names them) and confirm each is guarded. Close the two card questions as answered. | ✔ `infrastructure/state/items/STAT_NORM_WAVE3_RETIRE_1.md:1-3`; FULL.LATEST |
-| A2 | `BEASTS_OF_RIM_RETIRE_LAST_UNTICK` | `mlie.beastsoftherim` was ruled out on 2026-09-05 and `RSW_Jerba` replaces it. Step 4 of 4, the untick, was never done; the mod sits at FULL.LATEST position 62. | Run a save census for `Jerbal` placements (A15). Then remove the id from FULL.LATEST and tick step 4 in the checklist. | `design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md:4-6,:91,:151-155` |
+| A2 | `BEASTS_OF_RIM_RETIRE_LAST_UNTICK` | `mlie.beastsoftherim` was ruled out on 2026-09-05 and `RSW_Jerba` replaces it. Step 4 of 4, the untick, was never done; the mod sits at FULL.LATEST position 62. | Run a save census for `Jerbal` placements (A15). Then remove the id from FULL.LATEST and tick step 4 in the checklist. | `old-designs:design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md:4-6,:91,:151-155` |
 | A3 | `PYRINTH_MIGRATE_LIST_NEVER_SWAPPED` | `CRYSTAL_INGEST_EXECUTION_1` is done and `mandrake.rm.pyrinth` absorbs `det.epochspyrinth`. The donor is still on FULL.LATEST and the absorber is not. `mandrake.rm.biomes` still patches the donor. | Swap the ids in FULL.LATEST (put the absorber where the donor was). Repoint the biomes patches that name donor defs to the `Absorbed_EpochsPyrinth` defs. Run a save census for donor-def placements before the next full load. | ✔ FULL.LATEST; `src/RimMandrake/Pyrinth/About/About.xml` |
 | A4 | `RAID_FEE_RETIRE_UNTICK_NOT_CHERRY` | `leo.raidprotectionfee` stays ELIMINATE (it duplicates `geojak.tributedemand`, and a Harmony prefix swallows `RaidEnemy`). It declares 0 defs, so Cherry Picker cannot cut it. | Untick it in FULL.LATEST. Drop the "via Cherry Picker" wording from the proposal. | `JawaBenchIncidentTools.cs:141-142`; `design/Jawa/proposals/plot_mechanisms_wave.md:307` |
 | A5 | `MODLIST_RECONCILE_RULED_VS_LISTED` | A1-A4 show that nothing checks FULL.LATEST against retirement rulings. | Add a lint that reads every closed RETIRE/ABSORB item naming a packageId and refuses a FULL.LATEST that still lists it, or that lacks the absorber. Run it in `run_selftests.py`. | `checks/check_group_4.md` "Ruling conflicts" |
@@ -781,7 +781,7 @@ opened the sources marked ✔ again on 2026-10-11 (see `merge_inputs.json` `spot
 | C6 | `PROPERTY_MIGRATE_RSW_PATCHES_LEAKED` | `mandrake.rm.property` carries 5 FindMod-gated theft-hauler ops that name `RSW_DW_Race_*` (a tier breach). Its About.xml also has a self-referential "Absorbed mandrake.rm.property" line. | Move `Patches/TheftHauler/*` into an RSW mod (Droidworks). Delete the stale About line. | `checks/check_group_4.jsonl` mandrake.rm.property |
 | C7 | `GREENTIDE_ANT_RENAME_STILL_EARTHLY` | `mandrake.rut.greentideraidant` still labels its race "giant ant", and `Textures/Things` is empty. `THEY_MOD_REPLICATION_1` steps 3-4 require a coined name and new art. | Coin the name per `NONCANON_BEAST_RENAME_1`. Queue art only after `artpipe_state.py find` comes back empty. | `THEY_MOD_REPLICATION_1` (closed) |
 | C8 | `NORTHSTAR_STATE_CORRECT_CLAUDE_MD_STALE` | CLAUDE.md says FlowWorks is VALIDATED. `modcheck status` today reads FlowWorks DRAFT, WreckedMachines RED/DRAFT, and Graffiti not listed. | Correct the CLAUDE.md north-star bullet to the measured state, and say which command measured it. | `checks/check_group_4.md` item 4 |
-| C9 | `CHERRY_PICKER_RESTORE_LOST_BACKSTORY_CUTS` | The 2026-08-29 pawn-flavour pass wrote 143 Cherry Picker cuts, 141 of them BackstoryDefs (tug.minotaur 36, shavius.medieval.flavour 26, ...). The live Cherry Picker config holds **no** `SH_MED`/minotaur entry. Of the backups, only `.bak-20260829-turretroster` has them; the 09-10 and 09-11 backups do not. So the cuts were lost after 2026-08-29, possibly in the 2026-09-10 restore or the 2026-09-11 overwrite. The regenerated facts confirm 0 cuts for medieval.flavour. | Diff `.bak-20260829-turretroster` against the live file by cut key. Make sure the game is down, then re-add the lost keys with `cherrypicker.py`, keeping a backup. Re-run `assemble.py` so `cherry_picker_cut_defs` shows the cuts. | `Config\Mod_3521312241_Mod_CherryPicker.xml` (+ backups); `design/Jawa/pawn_flavor_design.md:411-413` |
+| C9 | `CHERRY_PICKER_RESTORE_LOST_BACKSTORY_CUTS` | The 2026-08-29 pawn-flavour pass wrote 143 Cherry Picker cuts, 141 of them BackstoryDefs (tug.minotaur 36, shavius.medieval.flavour 26, ...). The live Cherry Picker config holds **no** `SH_MED`/minotaur entry. Of the backups, only `.bak-20260829-turretroster` has them; the 09-10 and 09-11 backups do not. So the cuts were lost after 2026-08-29, possibly in the 2026-09-10 restore or the 2026-09-11 overwrite. The regenerated facts confirm 0 cuts for medieval.flavour. | Diff `.bak-20260829-turretroster` against the live file by cut key. Make sure the game is down, then re-add the lost keys with `cherrypicker.py`, keeping a backup. Re-run `assemble.py` so `cherry_picker_cut_defs` shows the cuts. | `Config\Mod_3521312241_Mod_CherryPicker.xml` (+ backups); `old-designs:design/Jawa/pawn_flavor_design.md:411-413` |
 
 ### D. Keep-as-is notes (these stop a wrong removal; nothing to do except not untick)
 
@@ -1095,7 +1095,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | kearril.choosewheretoland | Choose Where To Land | 3 | KEEP | neut | Verified MIT repo (kearril/Choose-Where-To-Land, pushed 2026-07-27). | complexity2 | github:kearril/Choose-Where-To-Land | - |
 | kikohi.coloreddeepresources | Colored deep resources | 3 | KEEP | neut | Cosmetic, harmless, depends on VEF core (a framework the audit keeps for other reasons). | maintenance3 | steam-only | - |
 | kopp.biomecompatibilityproject | Biome Compatibility Project | 3 | ELIM | diss | It directly contradicts the roster law: biome casts are hand-built per biome sitting and an animal belongs to ONE biome… | interaction3 | ships-source | m:DOOMED_MODS_CENSUS_SAVE_PLACEMENTS |
-| lc.tammybee.selectablesculpturegraphic | [LC] Selectable Sculpture Graphic | 3 | KEEP | reso | Our own statue design depends on it: design/RimMandrake/statue_expansion_assessment.md (lines 12-15, 60-63) rules "patch into LC, don't fork it": our statue… | interaction2 | ships-source | - |
+| lc.tammybee.selectablesculpturegraphic | [LC] Selectable Sculpture Graphic | 3 | KEEP | reso | Our own statue design depends on it: old-designs:design/RimMandrake/statue_expansion_assessment.md (lines 12-15, 60-63) rules "patch into LC, don't fork it": our statue… | interaction2 | ships-source | - |
 | lornath.diseaseimmunityprogresstracker | Disease Immunity Progress Tracker | 3 | KEEP | neut | Medical UI that tells you whether a patient will survive; | complexity2 | github-search:Lornath/RimworldDiseaseImmunityProgressTracker | - |
 | madeline.modmismatchformatter | Better ModMismatch Window | 3 | KEEP | neut | Directly useful here: the owner moves between machines and the list is 550 mods, so mismatch dialogs are routine. | complexity2 | github:zzzz465/ModMisMatchFormatter | - |
 | memegoddess.buildfrominventory | Build From Inventory - Continued | 3 | KEEP | reso | Named adoption: design/Jawa/mods/required_mods.md line 1337 says "Prefer the Continued fork for 1.6", pillar "logistics QoL, no free materials". | complexity2 | ships-source | - |
@@ -1107,8 +1107,8 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | redmattis.biggergravship | Bigger Gravships (and other Odyssey spac | 3 | KEEP | reso | Load-bearing for the campaign ship. | maintenance3 | steam-only | C12,a:BIGGER_GRAVSHIP_RECONCILE_TWELVE_NOT_FOUR |
 | rh2.cpers.arrest.here | [RH2] CPERS: Arrest Here! | 3 | KEEP | neut | Pure QoL for a scavenger crew that captures downed raiders in the field (brief §1 Jawa as salvagers and captors,… | complexity2 | github:chickenforcer/-RH2-CPERS---Arrest-Here | - |
 | swablu.ambience | Ambient Rim | 3 | PHASE | neut | Our own ambient layer is designed to replace it: design/RimMandrake/atmospheric_base_hook_ecosystem.md (line 497) names Ambient Rim "the closest thing to a… | maintenance3 | github-search:foran7/Rimworld-Ambient-Rim-1.4 | C17 |
-| thumb.bettercremation | Cremation smelts apparels | 3 | PHASE | reso | It overlaps the Jawa scavenge system: design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md (line 418) lists Thumb.BetterCremation among the "soft" conflict set whose yields touch the… | maintenance3 | steam-only | C13 |
-| troopersmith1.deathrattle | Death Rattle Continued [1.2+] | 3 | KEEP | reso | Designs rely on it: design/Jawa/worldbuilding/flood_witness_event_design.md (line 310) and explosive_plant_growth_design.md (line 339) say it is live and "that mod is the… | maintenance3 | steam-only | - |
+| thumb.bettercremation | Cremation smelts apparels | 3 | PHASE | reso | It overlaps the Jawa scavenge system: old-designs:design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md (line 418) lists Thumb.BetterCremation among the "soft" conflict set whose yields touch the… | maintenance3 | steam-only | C13 |
+| troopersmith1.deathrattle | Death Rattle Continued [1.2+] | 3 | KEEP | reso | Designs rely on it: old-designs:design/Jawa/worldbuilding/flood_witness_event_design.md (line 310) and explosive_plant_growth_design.md (line 339) say it is live and "that mod is the… | maintenance3 | steam-only | - |
 | zal.calltradeships | [KV] Call Trade Ships (Continued) | 3 | KEEP | neut | Calling a trader on demand fits a ship-centred, keep-moving loop (brief §1 "decide what to leave behind", the Hutt ledger… | complexity2 | ships-source | - |
 | agentblac.makepawnsprisoners | Imprisonment On The Go! (Continued) | 3 | KEEP | neut | Useful for a crew that moves: capture can happen away from a base and the ship supplies beds later. | complexity2 | steam-only | - |
 | arcjc007.gravshipcrashes | Gravship Crashes | 3 | KEEP | reso | Thematically on-brand for a ship-centred game with Hutt discard yards and wrecks, and it is wired into ours: UtinniPatches lists… | interaction2 | github:JohnCannon87/RimworldGravshipCrashes | - |
@@ -1242,7 +1242,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | neronix17.outerrim.furnitureanddecor | Outer Rim - Furniture & Decor | 3 | PHASE | neut | Cosmetic furniture, nothing of ours depends on it (dependants_ours [], patched_by {}), and by brief s2/s4 test 8 donor art… | memory3 | steam-only | C02 |
 | neronix17.outerrim.galacticempire | Outer Rim - Galactic Empire | 3 | PHASE | reso | The campaign's Empire is vanilla Royalty Empire, reskinned; | memory3 | ships Source/ in mod folder; facts url wrong | - |
 | neronix17.outerrim.rebelalliance | Outer Rim - Rebel Alliance | 3 | PHASE | neut | The faction is suppressed on purpose but weapons stay in use: OuterRim_A280Blaster appears in src/RimMandrake/Inhabited/Defs/CastRosters/CastRoster_WILDSTEAM.xml, and our patches reference the… | memory2 | steam-only | - |
-| mlie.functionalvanillaexpandedprops | Functional Vanilla Expanded Props (Conti | 3 | PHASE | neut | design/Jawa/worldbuilding/tile_augmentation_catalogue.md (row A5) relies on it to make a placed refinery or tank prop actually produce ('the owner's word functional'),… | memory1 | github:emipa606/FunctionalVanillaExpandedProps | - |
+| mlie.functionalvanillaexpandedprops | Functional Vanilla Expanded Props (Conti | 3 | PHASE | neut | old-designs:design/Jawa/worldbuilding/tile_augmentation_catalogue.md (row A5) relies on it to make a placed refinery or tank prop actually produce ('the owner's word functional'),… | memory1 | github:emipa606/FunctionalVanillaExpandedProps | - |
 | mrhydralisk.voeadditionaloutposts | Vanilla Outposts Expanded: Additional Ou | 3 | KEEP | neut | It extends the adopted Vanilla Outposts Expanded (KEEP, owner 2026-08-07): more outpost types are more tribute-colony variants for the dues… | complexity3 | github:MrHydralisk/VOE-Additional-Outposts | - |
 | oskarpotocki.vanillafactionsexpanded.core | Vanilla Expanded Framework | 3 | KEEP | neut | 73 mods depend on it (dependants), including three of ours: mandrake.rsw.armoury, mandrake.rsw.starwarsraces and mandrake.rut.injections (dependants_ours). | complexity3 | github:AndroidQuazar/VanillaExpandedFramework | - |
 | oskarpotocki.vanillavehiclesexpanded | Vanilla Vehicles Expanded | 3 | KEEP | reso | Owner adoption (required_mods.md line 1043: ADOPT Vehicle Framework + VVE for the landspeeder and skimmer trade-run, with the guardrail 'mobility… | memory3 | ships-source | - |
@@ -1280,7 +1280,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | vanillaexpanded.vmemese | Vanilla Ideology Expanded - Memes and St | 3 | KEEP | reso | Owner ruling 2026-09-11 (mod_config_rulings.md, Wave-4 permanent residents: 'VE Memes' kept) and ADOPTED 2026-08-08 (required_mods.md line 1455) as the ritual-structure base… | memory3 | steam-only | C01 |
 | vanillaexpanded.vtexe.facialanims | Vanilla Textures Expanded - [NL] Facial  | 3 | PHASE | neut | Two mods depend on it (reel.facialanims, sd.fa.vteadjustments) and CLAUDE.md warns that cosmetic changes need the owner's permission because they 'can… | memory3 | steam-only | C16,m:HEAVY_TEXTURES_MEASURE_REAL_VRAM |
 | vanillaexpanded.vwe | Vanilla Weapons Expanded | 3 | PHASE | diss | required_mods.md calls it OPTIONAL and 'lean-SKIP for theme purity' (generic sci-fantasy that would dilute the Star Wars weapon set), and… | interaction2 | github-search | C15 |
-| vanillaexpanded.vwel | Vanilla Weapons Expanded - Laser | 3 | KEEP | reso | design/Jawa/worldbuilding/ship_legacy_armoury.md builds the ship-legacy weapon progression on it: 'cobbled-together, unstable weapons first; | maintenance2 | github-search | - |
+| vanillaexpanded.vwel | Vanilla Weapons Expanded - Laser | 3 | KEEP | reso | old-designs:design/Jawa/worldbuilding/ship_legacy_armoury.md builds the ship-legacy weapon progression on it: 'cobbled-together, unstable weapons first; | maintenance2 | github-search | - |
 | vanillaexpanded.vwems | Vanilla Weapons Expanded - Makeshift | 3 | PHASE | neut | required_mods.md (updated 2026-08-15) says VWE-Makeshift was the scavenger-weapon answer on balance and 'lost on theme': kinetic guns where the scenario's… | maintenance2 | github-search | - |
 | vanillaquestsexpanded.ancients | Vanilla Quests Expanded - Ancients | 3 | PHASE | diss | The owner decided on 2026-08-03 to DROP it entirely (the only wanted feature, the Supply Slingshot, was deleted by this… | memory2 | steam-only | C15 |
 | vanillaquestsexpanded.generator | Vanilla Quests Expanded - The Generator | 3 | PHASE | neut | required_mods.md calls the VQE series OPTIONAL content, not load-bearing for progression. | memory3 | steam-only | - |
@@ -1292,7 +1292,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | vanillaracesexpanded.starjack | Vanilla Races Expanded - Starjack | 3 | KEEP | reso | The only xenotype in this batch built for the ship life the scenario is about (space-adapted biology on a gravship). | complexity2 | steam-only | - |
 | chezhou.chezhoulib.lib | ChezhouLib | 3 | PHASE | diss | Library for one dependant: chezhou.creature.sandworm (LEVIATHANS: SANDWORM, a third-party Dune worm). | complexity3 | steam-only | C02 |
 | gravtide.mod | GravTide | 3 | PHASE | diss | It solves the problem the scenario also solves but the owner's rulings go the other way: sea access is the… | tps3 | ships-source | C03 |
-| grimterra.biomesmod | GRiNDTerra Biomes | 3 | PHASE | reso | design/Jawa/worldbuilding/mod_retirement_audit.md section 4 records the cost of removing it: BiomeCypreJungle painted on 191 tiles carrying two settlements, and all 117… | memory3 | steam-only | C01 |
+| grimterra.biomesmod | GRiNDTerra Biomes | 3 | PHASE | reso | old-designs:design/Jawa/worldbuilding/mod_retirement_audit.md section 4 records the cost of removing it: BiomeCypreJungle painted on 191 tiles carrying two settlements, and all 117… | memory3 | steam-only | C01 |
 | hailuan.customquestframework | Custom Quest Framework | 3 | PHASE | neut | A quest/map-authoring framework, not content. | complexity3 | github-search:ying636/CustomQuestFrameworkOld | C22 |
 | ironscruff.primordialgeysers | Primordial Geysers | 3 | PHASE | reso | A small geothermal biome donor that our work leans on: our patches reference it 59 times (mandrake.rut.patches 39, rm.patches 10,… | maintenance3 | steam-only | - |
 | m00nl1ght.geologicallandforms | Geological Landforms | 3 | PHASE | neut | It is generation machinery that our own design currently leans on and has not yet ruled on. | interaction2 | github:m00nl1ght-dev/GeologicalLandforms | C06 |
@@ -1390,7 +1390,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | zal.moreutilitypacks | More Utility Packs (Continued) | 3 | KEEP | neut | Our ResearchRetag patches its research (mandrake.rut.researchretag 8 edges; | maintenance3 | steam-only | - |
 | arcjc007.wallstuff | WallStuff | 3 | PHASE | neut | Same family as the other wall-space mods: wall-mounted climate control frees deck cells, which sits against the ship-squeeze pillar (brief… | memory2 | C# source inside the mod folder (the data-record source_url pardeike/Harmony is a bundled library, not this mod) | - |
 | blues.forge | Dynamic Effects Forge | 3 | KEEP | neut | Adopted in required_mods.md line 1265 as a cosmetic particle engine successor to Blast Forge. | tps2 | steam-only | - |
-| clown.dedicatedturrets | Dedicated Turrets | 3 | PHASE | neut | Player-built turrets sit against the forbidden auto-defense/killbox rule (required_mods.md line 65) and the Armoury turret normalization (design/Jawa/worldbuilding/review/turret_normalization_v1.md); | interaction2 | C# source inside the mod folder | C10 |
+| clown.dedicatedturrets | Dedicated Turrets | 3 | PHASE | neut | Player-built turrets sit against the forbidden auto-defense/killbox rule (required_mods.md line 65) and the Armoury turret normalization (old-designs:design/Jawa/worldbuilding/review/turret_normalization_v1.md); | interaction2 | C# source inside the mod folder | C10 |
 | cp.uncle.boris.used.furniture | [RH2] Uncle Boris' - Used Furniture | 3 | KEEP | reso | required_mods.md line 757 adopted it as disposable-camp furniture for throw-away camps and the "Uncle Boris line of nonsense" salvage register… | complexity3 | github:chickenforcer/-RH2-Uncle-Boris---Used-Furniture | - |
 | deon.rimtek.docmate | RimTek DocMate | 3 | KEEP | neut | One def; | maintenance2 | steam-only | C21 |
 | depscian.rimtunes | RimTunes | 3 | KEEP | reso | It replaces the vanilla music manager entirely, and atmospheric_base_hook_ecosystem.md (lines 503-506, from music_protocol.md) measured its dynamic mode already on with… | complexity2 | github-search:DepsCian/RimTunes | - |
@@ -1431,7 +1431,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | zacharyfoster.mineralsfrozen | Minerals Frozen | 3 | PHASE | neut | A snow/ice mechanic for a world whose frozen biomes are a minority; | complexity2 | github:zachary-foster/MineralsFrozen | - |
 | zacharyfoster.mineralssparkle | Minerals Sparkle | 3 | KEEP | reso | Expedition treasure is on theme ("a scientific expedition"; | complexity2 | github:zachary-foster/MineralsSparkle | - |
 | zylle.nightlights | Night Lights | 3 | KEEP | neut | Negligible cost and cosmetic. | maintenance3 | github-search:Zylleon/NightLights | - |
-| 04.23.2020 | [1.1]TO[1.6]MultipleTraders | 3 | KEEP | reso | design/Jawa/mods/required_mods.md lines 984 and 1028 decide MultipleTraders as the heterogeneous-stock lever for the barter substitute, and design/RimMandrake/bazaar_trade_window_design.md line 299 lists… | maintenance2 | steam-only | - |
+| 04.23.2020 | [1.1]TO[1.6]MultipleTraders | 3 | KEEP | reso | design/Jawa/mods/required_mods.md lines 984 and 1028 decide MultipleTraders as the heterogeneous-stock lever for the barter substitute, and old-designs:design/RimMandrake/bazaar_trade_window_design.md line 299 lists… | maintenance2 | steam-only | - |
 | acutus.moodchainreaction | Mood Chain Reaction | 3 | KEEP | neut | New 1.6-only mod (folder 1.6). | complexity2 | C# source inside the mod folder | - |
 | adaptive.ideology.storage | Adaptive Ideology Storage | 3 | PHASE | neut | Pure cosmetic storage skins. | memory3 | steam-only | C17 |
 | adaptive.primitivestorage | Adaptive Primitive Storage | 3 | PHASE | reso | Same shape as its two siblings but the most on-genre for scavengers and tribal beginnings (cellars, baskets). | memory2 | steam-only | C17 |
@@ -1454,9 +1454,9 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | flangopink.metalpipehorseshoe | Metal Pipe Horseshoe Replacement | 3 | ELIM | diss | Meme sound swap for the horseshoes recreation; | maintenance2 | steam-only | C19,m:DOOMED_MODS_CENSUS_SAVE_PLACEMENTS |
 | gondragon.defensivepositions | Defensive Positions - Forked | 3 | KEEP | neut | QoL that required_mods.md line 1336 and 1503 selects (Forked version for 1.6). | complexity2 | steam-only | - |
 | heatherathebyne.craftingspotslavegear | Crafting Spot Slave Gear | 3 | KEEP* | neut | Slave-collar crafting at crafting spots: Jawa clans in canon are captured/traders of droids; | maintenance2 | steam-only | - |
-| jm.bettertraders | Better Traders | 3 | KEEP | reso | design/RimMandrake/bazaar_trade_window_design.md line 299 lists Better Traders as KEEP (it shapes stock and arrivals; | interaction2 | github:JoshMate/Mod_Rimworld_BetterTraders | - |
+| jm.bettertraders | Better Traders | 3 | KEEP | reso | old-designs:design/RimMandrake/bazaar_trade_window_design.md line 299 lists Better Traders as KEEP (it shapes stock and arrivals; | interaction2 | github:JoshMate/Mod_Rimworld_BetterTraders | - |
 | keshash.extraexplosioneffects | Extra Explosion Effects | 3 | KEEP | neut | Cosmetic; | complexity2 | C# source inside the mod folder | - |
-| krkr.rule56 | [1.6] CAI 5000 - Advanced AI + Fog Of Wa | 3 | KEEP | reso | Owner ruled fog-of-war Route B (design/Jawa/OPUS5_HANDOFF.md line 179): CAI 5000's combat AI plus NWN Real Fog of War with CAI's… | complexity3 | github:kbatbouta/RimWorld-RocketMan | - |
+| krkr.rule56 | [1.6] CAI 5000 - Advanced AI + Fog Of Wa | 3 | KEEP | reso | Owner ruled fog-of-war Route B (old-designs:design/Jawa/OPUS5_HANDOFF.md line 179): CAI 5000's combat AI plus NWN Real Fog of War with CAI's… | complexity3 | github:kbatbouta/RimWorld-RocketMan | - |
 | kshtantrumsounds.mod | AuthenticTantrumNoises | 3 | ELIM | diss | Sound-only gag from an internet meme recording ('Angry German Kid'); | complexity1 | github-search name match:kshade/AuthenticTantrumNoises | C19,m:DOOMED_MODS_CENSUS_SAVE_PLACEMENTS |
 | mehni.numbers | Numbers | 3 | KEEP | neut | Pure information UI (brief 4 test 4 passes trivially). | complexity2 | github:Mehni/kNumbers | - |
 | memegoddess.giddyup | Giddy-Up 2 - Continued | 3 | KEEP | reso | Rideable mounts fit a desert caravan crew (required_mods.md line 1044: Banthas as reflavoured pack animals, 'optional Giddy-Up 2'), and it… | interaction2 | github:MemeGoddess/GiddyUp2 | - |
@@ -1541,7 +1541,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | mandrake.rm.hostileflora | RimMandrake: Hostile Flora | O | KEEP | reso | Directly commissioned (2026-09-22, HOSTILE_MOBILE_PLANTS_1, open). | complexity1 | ours (private repo) | - |
 | mandrake.rm.hugethings | RimMandrake: Huge Things | O | KEEP | reso | It delivers the owner's "solid trunk, open canopy" ruling of 2026-10-07 and the Rot biome's density is ruled intended (huge_footprints_perf.md). | tps3 | ours (private repo) | - |
 | mandrake.rm.inhabited | Inhabited (local) | O | KEEP | reso | Supplies the "somebody lives here" settlement layer that vanilla and no third-party mod on the list gives us in this… | complexity2 | ours (private repo) | - |
-| mandrake.rm.injections | RimMandrake: Structure Injections | O | KEEP | reso | Species- and campaign-agnostic generator for the promise/whisper structure program (design/Jawa/worldbuilding/structure_injection_roster.md). | complexity2 | ours (private repo) | - |
+| mandrake.rm.injections | RimMandrake: Structure Injections | O | KEEP | reso | Species- and campaign-agnostic generator for the promise/whisper structure program (old-designs:design/Jawa/worldbuilding/structure_injection_roster.md). | complexity2 | ours (private repo) | - |
 | mandrake.rm.keelhoist | RimMandrake: Keel Hoist | O | KEEP | reso | Ship-centred vertical access (HOIST_SHIP_PART_BUILD_1, closed) is the pit/ledge answer to "ship or nothing" and serves the Hutt slave-pit site (description). | complexity2 | ours (private repo) | - |
 | mandrake.rm.kineticarms | RimMandrake: Kinetic Arms | O | KEEP | neut | Original content, not a donor, no IP, small. | complexity2 | ours (private repo) | - |
 | mandrake.rm.loadtracer | Load Tracer (local) | O | PHASE | neut | Not player content. | complexity2 | ours (private repo) | - |

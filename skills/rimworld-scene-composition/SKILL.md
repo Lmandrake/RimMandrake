@@ -117,7 +117,7 @@ number.
 
 **Gate**: nothing ships as a finished promise or whisper with a score below 3 on ANY metric. A promise is a site that
 the world map shows. A whisper is a site that appears only when the map generates
-(`design/Jawa/worldbuilding/structure_injection_roster.md` §1). A simple scene can pass every metric. A scene that is
+(`old-designs:design/Jawa/worldbuilding/structure_injection_roster.md` §1). A simple scene can pass every metric. A scene that is
 impressive on four metrics and broken on the fifth is not done. Metric 5 exists so that one loud defect cannot hide
 inside a good average.
 

@@ -1,6 +1,6 @@
 # SCRUB_SETTINGS_WIRE_MASTER_CANNOT_GREY — Leaning Scrub settings: declare the master switch's dependents
 
-Found by the four-biome readiness audit, `design/RimMandrake/four_biomes_readiness_2026-10-19.md`.
+Found by the four-biome readiness audit, `old-designs:design/RimMandrake/four_biomes_readiness_2026-10-19.md`.
 
 `python3 src/RimMandrake/Utils/settings_audit.py` reports `RimMandrake/LeaningScrub` OK, with the note
 *"(6) draws a master switch but declares no SettingDependencies: its dependents cannot grey"*. The

@@ -42,7 +42,7 @@ This is not one mod, it is a small platform. Ranked by subscribers (a decent pro
 |---|---|---:|---|---|
 | **RimTalk Event+** | 3612632140 | 64,377 | 2026-07-11 | Feeds **major map events** (raids, refugees, mech clusters, solar flares) into the prompt: which faction, how they arrived, what the letter said. Author claims ~0 TPS cost, no known incompatibilities, **safe to add/remove mid-save**. |
 | **RimTalk - Expand Memory** | 3608181242 | 53,467 | 2026-07-27 | Four-layer memory architecture (ABM→SCM→ELS→CLPA), timeline UI, knowledge library with batch injection, time-decay + importance scoring. The heavyweight memory solution. |
-| **RimTalk: Persona Director** | 3619548407 | 45,384 | 2026-04-07 | Authoring layer for personas. Already named in `design/Jawa/worldbuilding/enrichment_agents.md` §4 as the PRIMARY tool for per-map NPC hand-crafting. |
+| **RimTalk: Persona Director** | 3619548407 | 45,384 | 2026-04-07 | Authoring layer for personas. Already named in `old-designs:design/Jawa/worldbuilding/enrichment_agents.md` §4 as the PRIMARY tool for per-map NPC hand-crafting. |
 | **RimTalk.DisplayOptimization** | 3629456304 | 28,547 | 2026-05-22 | Bubble rendering/perf. |
 | **RimTalk - Enhanced Prompt & Announcement** | 3628795263 | 16,677 | 2026-01-25 | ⛔ **Discontinued** — superseded, don't adopt. |
 | **RimTalk - Expand Toddlers** | 3659064387 | 13,098 | 2026-08-01 | Child/toddler speech behaviour. |
@@ -72,7 +72,7 @@ run exactly one bubble owner — now reads: **SpeakUp+JawaVoice (deterministic, 
 vs RimTalk (generative, unbounded, alive)**. That is the real decision, and it is sharper than the old
 JawaVoice-vs-RimDialogue framing because RimTalk is much more capable than RimDialogue was.
 
-**It solves the Phase-D event-feed gap — partially.** `design/Jawa/worldbuilding/enrichment_agents.md` §7.3 flags "the most likely place the
+**It solves the Phase-D event-feed gap — partially.** `old-designs:design/Jawa/worldbuilding/enrichment_agents.md` §7.3 flags "the most likely place the
 design meets an unplanned C# requirement": the divine-satiation engine needs *semantic acts*, but the bridge
 only exposes state reads and logs, and RimLog is dead on 1.6. **Event+ and Lucid Chronicle both build exactly
 that semantic layer** — Event+ parses letters into structured event context; Lucid Chronicle writes a
@@ -107,7 +107,7 @@ than forking RimLog or writing an exporter in C#. **This is the strongest argume
 
 **Tier 2 — adopt after the Phase-A spike, once the local endpoint is proven:**
 - **RimTalk: Persona Director** (3619548407) — the Jawa crew personas attach here; already the designated
-  NPC-authoring tool in `design/Jawa/worldbuilding/enrichment_agents.md` §4.
+  NPC-authoring tool in `old-designs:design/Jawa/worldbuilding/enrichment_agents.md` §4.
 - **RimTalk Lucid Chronicle** (3749797638) — evaluate specifically as the **event-feed substrate** for
   agent G, not just as flavour. Conversation Mode (talk while paused) is also a genuinely novel GM surface.
 - Pick **one** memory system: Lucid Chronicle *or* Expand Memory (3608181242) — they overlap by design;

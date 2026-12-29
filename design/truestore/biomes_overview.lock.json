@@ -1,6 +1,13 @@
 {
  "page": "biomes_overview.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-29T00:22:43Z",
+   "changed": [
+    "design/RimMandrake/biome_rulings.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The painted planet holds 27 biomes; one of them is the Auroral Umbra, the land of unending aurora. The Lantern Deeps are not among the 27: they are a cave under a cold night-side biome, and the ship cannot fly to them. [BIOMES:30] [DEEPS:14-19] [LWORDS:8-9]",
@@ -223,7 +230,7 @@
     "BIOMES:118": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
-      "- Each biome's design names its natural stones via `forceRockTypes`, or `extraRockTypes` for a rock setting `building.biomeSpecific` (`design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md` §0). Every new rock def of ours sets `building.biomeSpecific` or is listed in `forceRockTypes` so it does not leak into random planet draws."
+      "- Each biome's design names its natural stones via `forceRockTypes`, or `extraRockTypes` for a rock setting `building.biomeSpecific` (`old-designs:design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md` §0). Every new rock def of ours sets `building.biomeSpecific` or is listed in `forceRockTypes` so it does not leak into random planet draws."
      ]
     }
    }
@@ -470,7 +477,7 @@
     "BIOMES:145": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
-      "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
+      "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `old-designs:design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
      ]
     }
    }

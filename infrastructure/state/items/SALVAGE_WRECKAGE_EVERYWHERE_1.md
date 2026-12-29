@@ -1,6 +1,6 @@
 # SALVAGE_WRECKAGE_EVERYWHERE_1
 
-Authority: `design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md` (§7 build plan, §8 owner rulings).
+Authority: `old-designs:design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md` (§7 build plan, §8 owner rulings).
 Walk: `design/validation_walks/RimMandrake/Wreckage.md`.
 
 State at 2026-10-07 (later): engine (`src/RimMandrake/Wreckage`) slices 1-3, step 5 (wreck fall), and

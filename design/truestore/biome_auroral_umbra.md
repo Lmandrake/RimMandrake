@@ -27,7 +27,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 
 ## What stands here
 
-- The sixth Rakatan vault, the frozen one, stands here on the deepest night side, at about minus 70 degrees C, farther from any road or settlement than the other five. [ARC:604]
+- The sixth Rakatan vault, the frozen one, stands here on the deepest night side, at about minus 70 degrees C, farther from any road or settlement than the other five. [ARC:600]
 - Two settlements of the Free Droids stand here, The Cracking Station and Coldfire, hidden in the cold. They have little power, they burn the strange stuffs round them for more, and the cold can freeze their servos. They make fuel and sell it to the Junkers through long pipes; if they are careless, the customer becomes their master. [SEATS:154-156] [CANON:1764-1771]
 - Power drawn from the aurora is off (2026-12-22). [OFF:92]
 

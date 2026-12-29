@@ -18,7 +18,7 @@ Research scratch, with the raw API extracts: `D:\ClaudeWork\rimmandrake\cold_sto
 > of course. Sealing in sap as well. some of them would not only be food preservation but required to impart
 > particularly wonderful tastes."
 
-Earlier rulings this doc obeys (`design/Jawa/proposals/high_cuisine_deep_design.md`):
+Earlier rulings this doc obeys (`old-designs:design/Jawa/proposals/high_cuisine_deep_design.md`):
 - preservation-vocab, 2026-09-02: *"Canning is terrestrial… Different food will need different preservation
   methods… salt flats, or the tar pits, or sand dunes… a barrel of tar… More than one method should work for each
   food type, maybe some work for all… Sand-oven should be sand-drying."*
@@ -110,13 +110,13 @@ with **RM_**.
 | System | What it gives | Path or def |
 |---|---|---|
 | Star Wars Cuisine (`mandrake.rsw.cuisine`) | The salt-crust line already shipped: `RSW_CureWith{White,Pink,Violet,Amber}Salt` → `RSW_SaltCuredRation_*`, `RSW_AteCrystalSaltCured`; `RSW_TaozinBrine`; `RSW_MarshFungus`; the `RSW_CultureStarters` tag that the fermentation crock will read | `src/RimStarWars/Cuisine/Defs/` |
-| Cuisine design | §4 tar-preserved aged meat (tar pits) and nightside cryo-delicacies (a cold chain); §9 salt-crust, tar-seal, sand-oven → sand-drying; line 75's catalog (pickling crock, fermentation crock, aging rack, cryo rack) | `design/Jawa/proposals/high_cuisine_deep_design.md` |
+| Cuisine design | §4 tar-preserved aged meat (tar pits) and nightside cryo-delicacies (a cold chain); §9 salt-crust, tar-seal, sand-oven → sand-drying; line 75's catalog (pickling crock, fermentation crock, aging rack, cryo rack) | `old-designs:design/Jawa/proposals/high_cuisine_deep_design.md` |
 | The Sump (`mandrake.rm.thesump`) | `RM_Bitumen` (solid pitch); `RM_Seepwax`; `RM_TarRuinedGoods` (what tar does to food *by accident*); `RM_Tarred`; `RM_Leather_TarCured`; `RUT_PreservedDrawJoint` | `src/RimMandrake/TheSump/` |
 | Terminal Biomes | `RM_ChillCryoponicsVat`; the nightside temperature band | `src/RimMandrake/TerminalBiomes/` |
-| Wrecked Machines (`mandrake.rm.wreckedmachines`) | The grade ladder: Wrecked / Kludged 0.2 / Refurbished 0.75, with the original 1.0 unreachable by default. Layer 1 carries no Rakatan words; layer 2 is the RSW Rakatan skin; layer 3 is RUT | `design/RimMandrake/ancient_machines_design.md` |
+| Wrecked Machines (`mandrake.rm.wreckedmachines`) | The grade ladder: Wrecked / Kludged 0.2 / Refurbished 0.75, with the original 1.0 unreachable by default. Layer 1 carries no Rakatan words; layer 2 is the RSW Rakatan skin; layer 3 is RUT | `old-designs:design/RimMandrake/ancient_machines_design.md` |
 | Vault dungeons (`mandrake.rut.injections`) | `RUT_VaultType3_FrozenRakata`; `RUT_Symbol_RakataCasket` (wraps the vanilla cryptosleep casket); `RUT_WarLabContainmentCell` | StructureInjectionsRUT |
 | The ship | *"The SHIP is what unlocks everything else… unlocked by restoring a Kolyska subsystem"* | `design/RimMandrake/balance_paradigm.md` Axis 18a |
-| Carbonite trophy design | `SWC_CarboniteSlab`; carbonite freezing of pawns or stacks (chemfuel plus uranium). Canon materials: carbonite has *"no def until a consumer exists"*, and this line is that consumer | `design/Jawa/carbonite_trophy_mod.md`, `canon_materials_design_2026-10-09.md:223` |
+| Carbonite trophy design | `SWC_CarboniteSlab`; carbonite freezing of pawns or stacks (chemfuel plus uranium). Canon materials: carbonite has *"no def until a consumer exists"*, and this line is that consumer | `old-designs:design/Jawa/carbonite_trophy_mod.md`, `canon_materials_design_2026-10-09.md:223` |
 | VCE canning (active) | `VCE_CanningMachine`, `VCE_Can*` recipes, `VCE_Canned{Meat,Fish,Fruit,Produce,AP}`, `VCE_Canning` research | VanillaExpanded.VCookE |
 | Outer Rim core (active) | `OuterRim_CarboniteFreezing` hediff, `OuterRim_FrozenInCarbonite` job | Pawn carbonite only; we do not touch it |
 | DBH Lite (active) | `HygieneRefrigerator`, a working fridge | The fallback during the gap |
@@ -236,7 +236,7 @@ The mod is on hold until the design pass with the user, so this is a note for th
   part comes aboard in one of two ways: the ship lands around it, or droids carry it in still-huge pieces. The list of what
   he kept and refused, with his reasons: `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_PARTS_KEPT_AND_REFUSED.md`.
 - **What exists.** The 2x2 press of §4.3 freezes food only. The large chamber that freezes a person, a prisoner or a full
-  stack has a design that he approved: `design/Jawa/carbonite_trophy_mod.md`. No part of that chamber is built.
+  stack has a design that he approved: `old-designs:design/Jawa/carbonite_trophy_mod.md`. No part of that chamber is built.
 - **What it lets the player do that he cannot do today:** keep a living enemy as a slab with no power and no upkeep, for
   years, and carry, show or sell it. The press and the stasis chambers of this page do none of that.
 - **Whose it was** (his card, 2026-12-26, 11:06 PM PST): *"A Hutt's"*. A Hutt keeps frozen enemies on the wall and will want it back. He passed

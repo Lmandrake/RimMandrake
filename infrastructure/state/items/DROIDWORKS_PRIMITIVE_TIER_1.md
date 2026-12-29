@@ -1,5 +1,5 @@
 ## spec
-Packet B9 of `design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md` §5
+Packet B9 of `old-designs:design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md` §5
 (inputs: ruling 8, the G2 description, `generating-rimworld-sprites`;
 outputs: `DW_Family_Primitive`, the G2 race + kind, primitive frame/part/
 module recipes at ~40% donor stats, Junker suicide-droid kind; verify: "G2

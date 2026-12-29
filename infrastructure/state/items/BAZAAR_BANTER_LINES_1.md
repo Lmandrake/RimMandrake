@@ -1,6 +1,6 @@
 # BAZAAR_BANTER_LINES_1 — banter: authored pools first, dormant Oracle consumer (slice 5)
 
-Filed by BENCH, 2026-09-13. Spec: `design/RimMandrake/bazaar_trade_window_design.md`
+Filed by BENCH, 2026-09-13. Spec: `old-designs:design/RimMandrake/bazaar_trade_window_design.md`
 §6. model: opus (prompt/validation quality is the product). Owner-ruled
 posture: the LLM consumer ships DORMANT until ORACLE_EXPERIMENT_SPIKE_1's live
 proof lands; authored pools are the day-one experience.

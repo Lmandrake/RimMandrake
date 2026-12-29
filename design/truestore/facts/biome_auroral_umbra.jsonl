@@ -27,7 +27,7 @@
 {"line": ""}
 {"line": "## What stands here"}
 {"line": ""}
-{"id": "biome_auroral_umbra:sixth-rakatan-vault-frozen-stands-here", "mark": "RULED", "says": "The sixth Rakatan vault, the frozen one, stands here on the deepest night side, at about minus 70 degrees C, farther from any road or settlement than the other five. [ARC:604]", "about": ["the sixth Rakatan vault"], "date": "", "his": []}
+{"id": "biome_auroral_umbra:sixth-rakatan-vault-frozen-stands-here", "mark": "RULED", "says": "The sixth Rakatan vault, the frozen one, stands here on the deepest night side, at about minus 70 degrees C, farther from any road or settlement than the other five. [ARC:600]", "about": ["the sixth Rakatan vault"], "date": "", "his": []}
 {"id": "biome_auroral_umbra:two-settlements-free-droids-stand-here", "mark": "RULED", "says": "Two settlements of the Free Droids stand here, The Cracking Station and Coldfire, hidden in the cold. They have little power, they burn the strange stuffs round them for more, and the cold can freeze their servos. They make fuel and sell it to the Junkers through long pipes; if they are careless, the customer becomes their master. [SEATS:154-156] [CANON:1764-1771]", "about": ["The Free Droid Enclaves", "The Junkers"], "date": "", "his": []}
 {"id": "biome_auroral_umbra:power-drawn-aurora-off-2026-12", "mark": "RULED", "says": "Power drawn from the aurora is off (2026-12-22). [OFF:92]", "about": [], "date": "2026-12-22", "his": []}
 {"line": ""}
@@ -35,7 +35,7 @@
 {"line": ""}
 {"line": "| key | file |"}
 {"line": "|---|---|"}
-{"key": "RULED", "file": "design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md"}
+{"key": "RULED", "file": "old-designs:design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md"}
 {"key": "SHEET", "file": "old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md"}
 {"key": "ARC", "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md"}
 {"key": "HISWORDS", "file": "design/truestore/his_words/words.jsonl"}

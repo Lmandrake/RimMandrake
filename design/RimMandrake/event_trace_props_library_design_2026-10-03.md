@@ -8,7 +8,7 @@ happening.' Specific creations to power and fill gaps identified in the first de
 library."* DESIGN ONLY: no defs, code or art jobs come from this document. Building it is FOUNDRY's,
 and §8 is sized for that.
 
-**Scope source:** `design/RimMandrake/narrative_dictionary_pilot/GAPS.md` §1–§5 (gaps G1–G6, the
+**Scope source:** `old-designs:design/RimMandrake/narrative_dictionary_pilot/GAPS.md` §1–§5 (gaps G1–G6, the
 structural gaps S1–S7, and the blind-run gaps) and README "Blind test result" (PASS; B3 and B2
 were the weakest claims).
 

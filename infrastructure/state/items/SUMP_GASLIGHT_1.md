@@ -22,7 +22,7 @@ verbatim (answering a proposal to offset filth mood with burning-wick lamplight)
 > realize upon first meeting one of these flames."
 
 Follow-ups, same sitting, typed: the green gas is Helixien (Vanilla Helixien Gas
-Expanded, adopted 2026-08-10 — `design/Jawa/proposals/tar_pits_deep_design.md`
+Expanded, adopted 2026-08-10 — `old-designs:design/Jawa/proposals/tar_pits_deep_design.md`
 §3B(5)) and **the free mod may require it** — *"It is ok for the free mod to
 require other mods. It is free of the utinni scenario and Star Wars entanglement
 that's all. But the utinni layer should rename it to our own form of gas. Let's

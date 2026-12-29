@@ -6,7 +6,7 @@ Reclamation starts when enough ancients are woken** — a count; the number is o
 tuning. Card 12 (by question card): it is fully independent of the crater event,
 either order. Recorded in `infrastructure/state/canon.yml` `rakata.reclamation_trigger_src`.
 
-Built today (`design/Jawa/worldbuilding/vault_thaw_quest_family.md` §3 step 3, §4):
+Built today (`old-designs:design/Jawa/worldbuilding/vault_thaw_quest_family.md` §3 step 3, §4):
 `RUT_WokenClaimRefused` → a 45-day chain delay → `RUT_GiveQuest_Reclamation`
 (generator `src/RimUtinni/StructureInjectionsRUT/Source/VaultDungeons/gen_vault_quests.py`).
 That trigger now contradicts the ruling and is owed a change: count the ancients the

@@ -6,7 +6,7 @@ Filed as stage-3 construction work from rm-role-designercodex-1794827705. Parent
 
 A functioning full seal provides dependable protection against ambient bloom and acid exposure. Read worn stats on the candidate and reconcile bloom resistance with complete environmental sealing. Keep incomplete-gear effects explicit.
 
-Approved requirements: ambient_protection. Read design/concepts/Cauldron/tree.json and the complete named contracts in design/concepts/Cauldron/scenes.json. Source basis: src/RimMandrake/Cauldron/Defs/ThingDefs_Items/RM_VexxithSuit.xml, src/RimMandrake/Cauldron/Source/RM_VentBloomExposure.cs, src/RimMandrake/Cauldron/Source/RM_AcidAir.cs.
+Approved requirements: ambient_protection. Read old-designs:design/concepts/Cauldron/tree.json and the complete named contracts in old-designs:design/concepts/Cauldron/scenes.json. Source basis: src/RimMandrake/Cauldron/Defs/ThingDefs_Items/RM_VexxithSuit.xml, src/RimMandrake/Cauldron/Source/RM_VentBloomExposure.cs, src/RimMandrake/Cauldron/Source/RM_AcidAir.cs.
 
 ## Verify
 

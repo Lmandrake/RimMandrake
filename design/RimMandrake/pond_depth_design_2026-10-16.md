@@ -145,7 +145,7 @@ The shown terrain is a function of *w* and the square's original terrain *T0* (a
   wash ashore"*) still holds per square: an occupied square stays dry. The surface is solved without that square, so its water
   goes to the other squares. If no square can take it, the stock is not spent (the stock is the truth and the terrain is only the
   picture), so conservation is exact.
-- **Explosive growth** (`design/RimMandrake/explosive_growth_rulings_2026-10-16.md`):
+- **Explosive growth** (`old-designs:design/RimMandrake/explosive_growth_rulings_2026-10-16.md`):
   - W3: *"It always counts as fresh as long as it's there. It's continuous."* Every square with *w* ≥ 1, and every
     mud square, is fresh ground for as long as it stays that way. No timer.
   - W2 (riverbank): only the water and mud squares count. A cracked lakebed square does **not**. So a drying pond's

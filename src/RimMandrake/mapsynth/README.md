@@ -22,7 +22,7 @@ Outputs land in `runs/`.
 
 `ship_layout.py` · `verify_coverage.py` · `geom_check.py` · `render_ship.py` ·
 `render_ship2.py` are deleted. The coverage numbers they produced are recorded in
-`design/Jawa/worldbuilding/ship_deck_plan.md` and
+`old-designs:design/Jawa/worldbuilding/ship_deck_plan.md` and
 `src/RimMandrake/mapsynth/runs/designs_report.json`; the live coverage verifier is
 `ship_designs.py`, and the surviving renderers are `render_single.py`,
 `render_skeleton.py` and `render_build_sheet.py`.

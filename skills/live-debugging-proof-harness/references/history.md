@@ -5,7 +5,7 @@ The active files hold the rules. This file holds evidence that still matters. Ev
 ## LeaningScrub 0.1.0, Stage 6, visit 1 (Steve1, 2026-12-13 to 2026-12-14)
 
 - 60 rehearsal attempts in 26 hours gave no counted row; 66 root faults, 2 of them in the mod. Full evidence:
-  `skills/live-acceptance-design/references/history.md` and `design/RimMandrake/leaningscrub_rehearsal_study_2026-12-14.md`.
+  `skills/live-acceptance-design/references/history.md` and `old-designs:design/RimMandrake/leaningscrub_rehearsal_study_2026-12-14.md`.
 - The quiet-range rules added to §Quiet range rehearsal (now `references/quiet-range.md`) came from that visit's rehearsals 47 to 53: the hazard hold
   and churn (c424a09de6, f46752dce0), the hold lost at a stage's reload and at each map switch (d2e9e5ece0, 2e379520bf),
   the reload mark and pin expiry in long loads (e951752d0c), the load tick (cd12be5026), and the gate and fingerprint by

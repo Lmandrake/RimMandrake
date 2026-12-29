@@ -1,7 +1,7 @@
 # ZERSIUM_FORGE_BIOME_1 — zersium lives in the Forge
 
 ## spec
-Parent: `SHIP_ALLOY_FORGE_1` (its spec point 3). Design: `design/RimMandrake/canon_materials_design_2026-10-09.md`
+Parent: `SHIP_ALLOY_FORGE_1` (its spec point 3). Design: `old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md`
 §2b, §3.2, §3.4, §6. Owner, question cards 2026-10-09: zersium is **a rare local ore in ONE home biome**, and that
 biome is **The Forge**. Owner, typed 2026-10-09: *"I like the forge makes that mineral. We had also said asteroids.
 It's ok if it's both or another minerals in space either way."* The asteroid side is left to

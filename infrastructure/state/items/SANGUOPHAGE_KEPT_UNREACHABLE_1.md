@@ -3,7 +3,7 @@
 ## spec
 
 The owner replaced "keep the def but make it unreachable" with the Sith line (typed 2026-10-09, cards 2026-10-09; the
-ledger notes of this item). The design is `design/RimMandrake/sith_line_design.md`. The mod is
+ledger notes of this item). The design is `old-designs:design/RimMandrake/sith_line_design.md`. The mod is
 `src/RimStarWars/SithLine`, built at 774adf37de1b. Its offline criteria A1 and A2 passed. The live criteria A3 to A9
 were never run: the mod was never in a mod list.
 

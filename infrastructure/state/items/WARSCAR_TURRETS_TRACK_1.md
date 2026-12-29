@@ -1,7 +1,7 @@
 # WARSCAR_TURRETS_TRACK_1 — the turrets still track; refit an old-line turret
 
 From `WARSCAR_BEDAZZLE_SITTING_1`. Design source:
-`design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §4 #5 (turn-4 IN).
+`old-designs:design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §4 #5 (turn-4 IN).
 
 ## spec
 

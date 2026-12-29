@@ -9,7 +9,7 @@ growth), F2 beldon tibanna harvest (`RM_CompGatherableGas`), F3 vapor-column
 flight layer for the sky fauna, F4 foundry tower dungeon shell (pocket-map
 portal), F5 Contagion die-off ring, F6 geothermal vent industry (XML only).
 Spec drafted 2026-09-11:
-`design/Jawa/worldbuilding/biomes/kits/forge_kit_spec.md` — INVENTED values,
+`old-designs:design/Jawa/worldbuilding/biomes/kits/forge_kit_spec.md` — INVENTED values,
 ❓ engine unknowns, hard-ban table, build order, 3 owner cards, all there.
 
 ## verify
@@ -70,7 +70,7 @@ the actual Alpha Animals + Vanilla Expanded Framework assemblies on disk.
    `[MayRequireOdyssey]` landmarks listed, no `Volcano`; nearest is
    `LavaFlow`) and absent everywhere in the decompile; it is **Advanced
    Biomes** (`emipa606/AdvancedBiomes`, WS 3541022508 —
-   `design/Jawa/worldbuilding/biome_terrain_palette.md` §A3 already had this
+   `old-designs:design/Jawa/worldbuilding/biome_terrain_palette.md` §A3 already had this
    right: "Advanced Biomes uses unprefixed defNames... `Volcano`... lava +
    obsidian terrain"). `AB_PyroclasticConflagration` is CONFIRMED Alpha
    Biomes (`rosters/the_forge.json`'s own "Alpha pyroclastic donor family"
@@ -387,7 +387,7 @@ live quicktest pass, not attempted here.
 - `src/RimUtinni/UtinniPatches/Patches/RUT_ForgePulse_BiomeWiring.xml` (new, F1)
 - `src/RimMandrake/EnvironmentalHazards/Source/RM_EnvironmentalHazards.csproj` (2 new `<Compile>` entries from the spike, 4 more from F1)
 - `src/RimMandrake/EnvironmentalHazards/Assemblies/RimMandrake.EnvironmentalHazards.dll` (rebuilt, 0 warnings/errors)
-- `design/Jawa/worldbuilding/biomes/kits/forge_kit_spec.md` (5 ❓s resolved/narrowed in place)
+- `old-designs:design/Jawa/worldbuilding/biomes/kits/forge_kit_spec.md` (5 ❓s resolved/narrowed in place)
 
 ## F2/F5/F6 build pass — 2026-09-13
 

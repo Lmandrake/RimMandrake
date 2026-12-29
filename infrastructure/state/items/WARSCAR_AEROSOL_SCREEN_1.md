@@ -1,7 +1,7 @@
 # WARSCAR_AEROSOL_SCREEN_1 — the projectors still hum: live rings, the aerosol screen, salvageable generators, glower shielding
 
 From `WARSCAR_BEDAZZLE_SITTING_1`. Design source:
-`design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §2.2 and §4 #2, with the
+`old-designs:design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §2.2 and §4 #2, with the
 turn-4 rulings in `warscar_bedazzle_cast_2026-09-30.md` §0.
 Owner, typed: *"I like powerful tech. Don't be afraid of making good ideas broadly useful and powerful
 (like the aerosol shield). There are many other ways to normalize it."* and *"We're going to have to

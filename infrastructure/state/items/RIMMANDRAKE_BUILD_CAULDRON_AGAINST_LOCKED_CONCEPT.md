@@ -8,7 +8,7 @@ Existing scene implementation items are `CAULDRON_ACCEPTANCE_SCENES_ASSERT_CONTR
 
 ## verify
 
-Use `design/concepts/Cauldron/tree.json` at accepted tree hash `591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8`. Run `python3 src/RimMandrake/rimflow/concept_tree.py gate design/concepts/Cauldron` and `python3 src/RimMandrake/rimflow/designer_stage.py showcases design/concepts/Cauldron`.
+Use `old-designs:design/concepts/Cauldron/tree.json` at accepted tree hash `591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8`. Run `python3 src/RimMandrake/rimflow/concept_tree.py gate design/concepts/Cauldron` and `python3 src/RimMandrake/rimflow/designer_stage.py showcases design/concepts/Cauldron`.
 
 ## criteria
 

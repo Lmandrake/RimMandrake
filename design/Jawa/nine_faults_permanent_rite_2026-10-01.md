@@ -194,7 +194,7 @@ Owner, 2026-10-01, typed: *"This is the first rite with a permanent decision and
 That's pretty cool. Like a game changing decision. We should explore this further."* He picked
 the rite for the Lantern Deeps.
 
-The pitch as it stands is `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28)
+The pitch as it stands is `old-designs:design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28)
 §6 R2. Worshippers surround one healthy, powered machine of real value and miswire it, nine
 faults in sequence, into a controlled breakdown in front of everyone. Poor: the machine burns.
 Fair: Zizzik's meter vents a step. Good: two steps, and the broken vessel stays standing as a
@@ -229,7 +229,7 @@ That sentence condenses two older laws, which are the real authority:
    > rewards** (no ritual-generated recruits/animals/goodwill/quest sites/psylinks/artifacts). At
    > most ONE culturally-important relic with modest mechanical value."*
 
-   `design/Jawa/concept.md` §6's hard-never list repeats it as *"ritual loot payouts"*.
+   `old-designs:design/Jawa/concept.md` §6's hard-never list repeats it as *"ritual loot payouts"*.
 2. **The pantheon canon, `old-designs:design/Jawa/divine_satiation_engine.md` §2.0b** (moved there 2026-08-20
    from the deleted `jawa_xenotype_and_religion.md`, whose §2.0 ground rules cited
    `forbidden_mods.md`):
@@ -336,7 +336,7 @@ one matters less. Proposed shape, for the owner to rule (Q4):
 | Rite | God, kind | Why it could be sealed | The fork it would lock |
 |---|---|---|---|
 | **Zizzik's Nine Faults** (Lantern Deeps, §6 R2) | Zizzik, venting | the pilot | see Round 2 |
-| **The Seating** (register B4; `design/RimMandrake/ancient_machines_design.md` §5.2) | Rekko, feeding | a relic seated into a hull socket; the campaign allows one relic | which relic, in which socket: the ship's one sacred heart |
+| **The Seating** (register B4; `old-designs:design/RimMandrake/ancient_machines_design.md` §5.2) | Rekko, feeding | a relic seated into a hull socket; the campaign allows one relic | which relic, in which socket: the ship's one sacred heart |
 | **The Salted Keeping** (Wasteland, `old-designs:design/Jawa/biome_rites_pass_2026-10-01.md` §2.2; SWITCHED OFF by the user, 2026-12-22) | Ozzik, venting | the clan's finest thing buried at the place pride ended | today it can be dug up again; sealed, it never can, and Ozzik's pride-meter is permanently lowered |
 | **The controlled waking** (register B4; Leaning Scrub form, the Calling-Pyre) | Zizzik, settlement | the bank spent on the player's chosen day | *not* a good candidate: it should stay repeatable, because Zizzik's wake recurs |
 

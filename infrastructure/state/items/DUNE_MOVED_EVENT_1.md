@@ -2,7 +2,7 @@
 
 ## spec
 
-Filed from `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row SS-5 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: Add a change event in MovingDunes raised from RM_DuneKernel.SetDepthHysteretic only when the depth really changed; Stillsand RM_SandSwimRemainder Patch_SlipFace stops firing on the request. Removes false singing; the track-eraser hook (DUNE_TRACK_ERASE_ACCUMULATE_1 / FOOTPRINT_TRACK_GRID_1) subscribes later, not here. No event exists in MovingDunes/Source today.
+Filed from `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row SS-5 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: Add a change event in MovingDunes raised from RM_DuneKernel.SetDepthHysteretic only when the depth really changed; Stillsand RM_SandSwimRemainder Patch_SlipFace stops firing on the request. Removes false singing; the track-eraser hook (DUNE_TRACK_ERASE_ACCUMULATE_1 / FOOTPRINT_TRACK_GRID_1) subscribes later, not here. No event exists in MovingDunes/Source today.
 
 The row:
 

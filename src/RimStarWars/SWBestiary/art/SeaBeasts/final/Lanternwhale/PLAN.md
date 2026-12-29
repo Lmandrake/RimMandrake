@@ -3,8 +3,8 @@
      art/ is DEPLOY_HOLD'd source (src/DEPLOY_HOLD.txt) and never ships.
      Approved concept: src/RimStarWars/SeaBeasts/art/mockups/colossus_opt3.png (KEPT by the
      owner 2026-08-31; this set must read as the SAME animal and was not re-rolled).
-     Roster: design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
-     design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
+     Roster: old-designs:design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
+     old-designs:design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
 # lanternwhale — facing set validation plan
 
 `RSW_Lanternwhale` · bodySize 40.0 · drawSize **12.0** → 12.0 × 128 px/cell = 1536 px →

@@ -6,7 +6,7 @@ Filed as stage-3 construction work from rm-role-designercodex-1794827705. Parent
 
 Connected combustion over water with contained propagation and actual goods displacement. Provide flame-front save continuity and validate sealed diagonal containment as well as straight barriers. Match the installed candidate to repeated combined live scenes after the offline chain fix.
 
-Approved requirements: connected_gas, explosive_displacement. Read design/concepts/Cauldron/tree.json and the complete named contracts in design/concepts/Cauldron/scenes.json. Source basis: src/RimMandrake/Cauldron/Source/RM_VentGas.cs, src/RimMandrake/Cauldron/Source/Kernel/RM_VentGasKernel.cs, src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackCompat.cs.
+Approved requirements: connected_gas, explosive_displacement. Read old-designs:design/concepts/Cauldron/tree.json and the complete named contracts in old-designs:design/concepts/Cauldron/scenes.json. Source basis: src/RimMandrake/Cauldron/Source/RM_VentGas.cs, src/RimMandrake/Cauldron/Source/Kernel/RM_VentGasKernel.cs, src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackCompat.cs.
 
 ## Verify
 

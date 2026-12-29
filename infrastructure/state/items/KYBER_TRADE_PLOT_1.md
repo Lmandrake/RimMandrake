@@ -25,7 +25,7 @@ A sale raises heat and Hutt interest in a test; the visit fires once; the smuggl
 completes with the ruled non-outcome for the local Rebellion.
 
 ## Progress 2026-09-11 — spec drafted (BENCH fan-out)
-Design spec: `design/Jawa/kyber_trade_plot_spec.md` (heat wiring on the GM
+Design spec: `old-designs:design/Jawa/kyber_trade_plot_spec.md` (heat wiring on the GM
 blackboard, Hutt Interest mirror, the alleged-Jedi visit powers-free, the
 donate-and-smuggle quest). Cards K1 (who were the later parties in the old
 mines) and K2 (does the smuggle scrub heat) await the owner; implementation
@@ -34,7 +34,7 @@ owed after his rulings.
 ## Built 2026-11-11 (CLAUDE_ARCHMAGI_OFFLINE1, Whittle) — the whole plot runs in-game
 
 The 2026-09-11/09-26 notes that stood here said the plot was blocked on a GM blackboard's "live injection flip".
-That premise is gone: `design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md` §2 made **Colony
+That premise is gone: `old-designs:design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md` §2 made **Colony
 Visibility the one Empire attention meter** ("No Imperial heat variable is added"), and the GM blackboard
 (`gm_blackboard_shadow.py`) stays shadow-only. So the plot is wired in the game, mod `src/RimUtinni/KyberTradePlot/`:
 - **Sale** = a kyber-family row (`Force_KyberCrystal`, `RUT_Mindstone`) the colony sells in an executed trade deal

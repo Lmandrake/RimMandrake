@@ -18,7 +18,7 @@ Corrected lines and their evidence: `references/history.md`.
   game. The choices of that person go to every player.
 - Do not build worldgen, and do not offer worldgen to players. Rule: `design/RimMandrake/standing_rulings.md` §There is
   no worldgen feature, in any version.
-- The settings that our campaign start needs are in `design/Jawa/worldbuilding/SCENARIO_SETTINGS_SPEC.md`.
+- The settings that our campaign start needs are in `old-designs:design/Jawa/worldbuilding/SCENARIO_SETTINGS_SPEC.md`.
 
 ## 🔴 The question that governs everything: WHEN is this fixed?
 

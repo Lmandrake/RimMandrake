@@ -19,7 +19,7 @@ Position in the family: FlowWorks is the **liquid engine itself** — depth is i
 and excavation plus the built half (canals, terraces, ladders, sluice gates, **pumps, tanks**) is now
 roughly half the design (rulings 19-20); **suspension bridges** over dug ground and water joined it 2026-10-18
 (`design/RimMandrake/flowworks_bridges_design_2026-10-17.md`). Liquid *types* remain rows in the core registry (`LiquidDef`),
-per `design/RimMandrake/liquids_framework_design.md` §5.
+per `old-designs:design/RimMandrake/liquids_framework_design.md` §5.
 
 ⚠️ **Deleted claim:** this header previously said pumps, tanks and hoses "belong to `RimMandrake:
 Liquid Logistics` and are **not** this mod's to build." Ruling 20 contradicts that in this same
@@ -406,7 +406,7 @@ than inventing a parallel one. What Pits already established:
 and a pawn that is **stuck in place while still spawned**. Pits only knows one state — despawned into
 an `innerContainer` (`DestroyMode.Vanish`, which is why its validator asserts
 `expect_pawn_despawned`). The closest sketch of in-place stuckness is
-`design/Jawa/proposals/tar_pits_deep_design.md`'s hediff-based model, which was never built.
+`old-designs:design/Jawa/proposals/tar_pits_deep_design.md`'s hediff-based model, which was never built.
 
 ## 11. Irrigation and the MapComponent walk are already built — in CrackedLands
 
@@ -795,7 +795,7 @@ Pits, or the two are mutually required and neither ships alone.
 
 **Pits become the deep cells of the network.** A pit adjacent to a channel is a channel cell with a
 much larger volume — which fits ruling 5's tier ladder directly, a pit simply having more tiers than a
-trench. That is also exactly what `design/Jawa/proposals/tar_pits_deep_design.md` already imagined
+trench. That is also exactly what `old-designs:design/Jawa/proposals/tar_pits_deep_design.md` already imagined
 (`CompTarReservoir`, tar moats as passive base defense), so this connects a design that has been
 sitting unbuilt to an engine that is about to exist.
 

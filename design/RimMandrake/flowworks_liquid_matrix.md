@@ -3,7 +3,7 @@
 **Status: RULED 2026-09-24 — all 10 open rulings landed at the sitting** (outcomes inline
 in `## Open rulings`, provenance per entry). Design prose only — no XML, no C#.
 Written 2026-09-24 by a design subagent against the ticket, the LiquidDef registry
-(`design/RimMandrake/liquids_framework_design.md` §3), the tar pilot
+(`old-designs:design/RimMandrake/liquids_framework_design.md` §3), the tar pilot
 (`SUMP_TAR_HYDROLOGY_1`), the biome/mod architecture
 (`design/RimMandrake/biome_mod_architecture.md` §2/§2a–2c), and the frozen biome sheets'
 head sections. Sheets are FROZEN: nothing below contradicts a sheet ruling; where a sheet
@@ -84,7 +84,7 @@ typed rulings 1 and 6 — the one ruled exception to one-liquid-per-biome.
 |---|---|---|---|---|
 | 1 | the Stillsand / Dune Sea (`RM_Stillsand`) | **NONE** | — | the emptiness is the texture; no water in the timeless deep dayside |
 | 2 | the Long Shade (`RM_LongShade`) | **NONE** | — | the shade economy exists because water does not; any water is a guest |
-| 3 | the Rot (`RM_TheRot`) | **WHITE slime** | G | the user, typed, 2026-09-24: *"It's white slime. The description calls it the shine I believe."* — the sheet's word is **the Sheen** (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §Surface: "everything gloss-coated — the Sheen reads as a wet shine on creatures, ruins and visitors alike"); the 54 water tiles remain Twilight Sea guests |
+| 3 | the Rot (`RM_TheRot`) | **WHITE slime** | G | the user, typed, 2026-09-24: *"It's white slime. The description calls it the shine I believe."* — the sheet's word is **the Sheen** (`old-designs:design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in old-designs:design/concepts/TheRot/old_text_carried_2026-11-28.md) §Surface: "everything gloss-coated — the Sheen reads as a wet shine on creatures, ruins and visitors alike"); the 54 water tiles remain Twilight Sea guests |
 | 4 | the Wasteland (`RM_Wastes`) | **brine** | G | "no outlet" — the drained flat; the mod owns the `RUT_WastesBrine*` terrain family |
 | 5 | the Nightside Ice (`RM_SleepingIce`) | **icy water** | G+S | the atmosphere's drain freezing out in order; dirty ice ground, snow sky |
 | 6 | the Abyss (`RM_Abyss`) | **NONE** | — | the fog light cannot cross is weather, not saturation; 36 water tiles are strays |
@@ -110,7 +110,7 @@ typed rulings 1 and 6 — the one ruled exception to one-liquid-per-biome.
 | 26 | the Grey Sea (`RM_GreySea`, TerminalBiomes) | **brine** | G | hypersaline, terminal, shrinking fastest |
 | 27 | the Lantern Deeps (`RM_LanternDeeps`, injection layer, not painted) | **NONE** | — | an enclosed cave layer at ≤ −40 °C; nothing saturates, nothing falls |
 
-**Footnote — `RUT_Umbra`, the Auroral Umbra** (the cap's land; named `RUT_FuelSnows` 2026-09-21..2026-10-20): its native is **propane (S)** — it rains propane, liquid at every temperature on that land (propane liquid −188…−42 °C, `design/Jawa/worldbuilding/worldgen_interactive_def.md:152`), and the rain pools. It does not snow (the user 2026-10-19).
+**Footnote — `RUT_Umbra`, the Auroral Umbra** (the cap's land; named `RUT_FuelSnows` 2026-09-21..2026-10-20): its native is **propane (S)** — it rains propane, liquid at every temperature on that land (propane liquid −188…−42 °C, `old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md:152`), and the rain pools. It does not snow (the user 2026-10-19).
 
 Tallies: **28 rows · 28 declared** (22 with a liquid, 6 explicit NONE: Stillsand,
 Long Shade, Abyss, Rust Cathedral v1, Warscar, Lantern Deeps) · **0 OPEN** —
@@ -152,7 +152,7 @@ a clicked label is never quoted as the user's words.
 3. **Native — the Rot. RULED, typed, verbatim:** *"It's white slime. The description
    calls it the shine I believe."* ⇒ WHITE slime, not NONE. Sheet wording confirmed:
    the Rot sheet's word is **the Sheen** — "everything gloss-coated — the Sheen reads
-   as a wet shine on creatures, ruins and visitors alike" (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §Surface).
+   as a wet shine on creatures, ruins and visitors alike" (`old-designs:design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in old-designs:design/concepts/TheRot/old_text_carried_2026-11-28.md) §Surface).
 4. **Native — the Blue Desert. RULED** (decision taken by question card, 2026-09-24):
    icy water, ground-native — the ice is a first-class substance for the
    weapon-in-the-ice fiction.

@@ -8,7 +8,7 @@ below is an agent guess, not his ruling. Strike a line to veto it; the render th
 installed; the kept renders (art store shas in the verdict file) go to an install look before any `art.py install`.
 
 Job file: `D:\Luke\dev\RimMandrake\design\RimMandrake\kit_art_jobs_2026-10-16.json` (priority 38-40, 21 jobs, item
-`SPRINT_KIT_ART_SKETCH_BEFORE_THE_VETO`). Sprint scope: `design/RimMandrake/biome_sprint_kickoff_2026-10-15.md` §1.1-1.3.
+`SPRINT_KIT_ART_SKETCH_BEFORE_THE_VETO`). Sprint scope: `old-designs:design/RimMandrake/biome_sprint_kickoff_2026-10-15.md` §1.1-1.3.
 
 ## Commissioned (one-line designs to veto)
 

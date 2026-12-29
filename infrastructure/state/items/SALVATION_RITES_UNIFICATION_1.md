@@ -1,6 +1,6 @@
 # SALVATION_RITES_UNIFICATION_1 — every Salvation rite in one home; biomes teach rites
 
-Supersedes `CONDITION_GATED_RITUALS_MOD_1` (its concept doc is retired; its still-true content is in the design doc). Design: `design/Jawa/salvation_rites_2026-10-01.md`. Origin: Abyss review `design/Jawa/worldbuilding/biomes/blackcrags_bedazzle_review_2026-09-30.md` §14.
+Supersedes `CONDITION_GATED_RITUALS_MOD_1` (its concept doc is retired; its still-true content is in the design doc). Design: `old-designs:design/Jawa/salvation_rites_2026-10-01.md`. Origin: Abyss review `design/Jawa/worldbuilding/biomes/blackcrags_bedazzle_review_2026-09-30.md` §14.
 
 ## owner rulings (typed, card 2026-10-01 10:08 PDT)
 

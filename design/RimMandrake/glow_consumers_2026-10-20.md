@@ -5,7 +5,7 @@ Built: `src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowPatch.cs` + `RM_
 `GenCelestial.CelestialSunGlow(PlanetTile,int)`, active only while the tidal lock is). Day side: glow 0.6 at the
 horizon → 1.0 from 30° elevation, never ≤ 0.6, so `IsDaytime` is always true. Dusk band: 12° below the horizon (owner, by card 2026-10-20 → "12 degrees"; was 6°),
 smoothstep 0.6 → 0. Beyond: **0, forever**. Constant in time, symmetric west/east. Deploy + live check:
-`TIDAL_GLOW_DEPLOY_FOLLOWS_THE_SUN`. Context: `design/RimMandrake/world_physics_audit_2026-10-20.md`.
+`TIDAL_GLOW_DEPLOY_FOLLOWS_THE_SUN`. Context: `old-designs:design/RimMandrake/world_physics_audit_2026-10-20.md`.
 
 Method: OFFLINE. Vanilla 1.6 symbols read through RimSage (call sites of `CurCelestialSunGlow`, `CelestialSunGlow`,
 `IsDaytime`, `CurSkyGlow`, `GroundGlowAt`, `PsychGlowAt`, `InSunlight`, `GetLightSourceInfo`, `AverageGlow`,

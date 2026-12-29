@@ -3,7 +3,7 @@
 Ice-kept dead: bodies held in clear ice, cut out for corpse and gear (defs + C#). Filed by `NIGHTSIDE_ICE_NEW_LIFE_1` at ticket-out (delegated: design).
 
 ## spec
-1. Build `RM_IceKeptDead` in `src/RimMandrake/SleepingIce/` per the roster draft `design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §2.4 (In play, Reads in-game, Description, Build cost), as amended below.
+1. Build `RM_IceKeptDead` in `src/RimMandrake/SleepingIce/` per the roster draft `old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §2.4 (In play, Reads in-game, Description, Build cost), as amended below.
 2. Judge verdict **CHANGE** (`infrastructure/state/delegated/2026-11-03/NIGHTSIDE_ICE_NEW_LIFE_1.json`, organism `ice_kept_dead`).
    Changes the build must carry:
    - Make tunnelers respond to an actual heat source used during extraction, a still-living occupant, or explicitly modelled residual warmth. A cold exposed corpse must not automatically emit heat.

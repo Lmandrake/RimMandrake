@@ -1,6 +1,6 @@
 Split from `LANTERNDEEPS_MINDSTONE_GALLERY_BUILD_1` (its "the mindstone head can be made from it" half). The mindstone itself (`RUT_Mindstone`) now exists and is mined only from the Deep gallery (UtinniPatches `RUT_GenStep_MindstoneGallery`).
 
-Spec: `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` §2b and name rulings N1-N4.
+Spec: `old-designs:design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` §2b and name rulings N1-N4.
 
 ## spec
 - Recipe at the Droidworks reassembly harness: `RUT_Mindstone` + a droid head casing -> `RUT_MindstoneMatrix` (replaces the imported personality matrix; processor and databank still imported) -> `RSW_DW_Head_Mindstone`. Campaign tier (RUT_), so the recipe lives in the Utinni layer patched onto the Droidworks bench.

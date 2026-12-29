@@ -124,12 +124,12 @@ verify:   `python3 src/RimMandrake/Utils/validate_ideoligion.py <xml>` VALID, th
 criteria: read the eleven back with `jawa/ideo_of` and diff against the spec.
 
 ## B15 Tile augmentation catalogue `[v2]`
-spec:     `design/Jawa/worldbuilding/tile_augmentation_catalogue.md` — 31 rows, 19 v1-capable. Pure XML: `LandmarkDef` + `TileMutatorDef`. Cheapest first: F1 (zero XML), then C3, then B1. §5: never cull a spawned def.
+spec:     `old-designs:design/Jawa/worldbuilding/tile_augmentation_catalogue.md` — 31 rows, 19 v1-capable. Pure XML: `LandmarkDef` + `TileMutatorDef`. Cheapest first: F1 (zero XML), then C3, then B1. §5: never cull a spawned def.
 verify:   `validate_patch.py --defs` 0 errors on the new defs.
 criteria: the augmentation appears on the intended tile at worldgen.
 
 ## B16 Restraining bolts `[v2]`
-spec:     `design/Jawa/worldbuilding/restraining_bolt_technical.md` (`8353622`). Verdict: CAP the goodwill ceiling — one XML def plus ~40 lines of C#, no Harmony. Lands with the Free Droid Enclaves, whose `FactionDef` is unbuilt.
+spec:     `old-designs:design/Jawa/worldbuilding/restraining_bolt_technical.md` (`8353622`). Verdict: CAP the goodwill ceiling — one XML def plus ~40 lines of C#, no Harmony. Lands with the Free Droid Enclaves, whose `FactionDef` is unbuilt.
 verify:   assembly builds; the def validates.
 criteria: the droid faction's goodwill cannot exceed the cap in play.
 
@@ -143,7 +143,7 @@ spec:     W3–W7 live only in `water_doctrine.md`. Junker doctrine still assume
 verify:   no dossier contradicts `water_doctrine.md`.
 criteria: EMPTY
 
-## ~~B19 `design/Jawa/droid_ruling.md` states a mechanism that is not in the defs~~ — ✅ **CLOSED 2026-08-20**
+## ~~B19 `old-designs:design/Jawa/droid_ruling.md` states a mechanism that is not in the defs~~ — ✅ **CLOSED 2026-08-20**
 spec:     JDS droids do not explode — they are force-killed on downing and their wrecks are repairable. The ruling holds; the stated reason is wrong. Rewrite the mechanism.
 verify:   the stated mechanism matches the defs.
 criteria: MET. `droid_ruling.md` §"JDS droids are never taken alive" now states the measured mechanism (`fleshType Mechanoid` → `deathOnDownedChance = 1.0`), records that the mod ships no `deathAction`/`CompExplosive`/DLL, names the one droid in the stack that does self-destruct (`guy762_DroidRace_KX12APD`, a KotOR def), and warns that §6's explosion tier is our design rather than the mod's behaviour. The old heading is gone. **Do not action from this row.**
@@ -266,7 +266,7 @@ criteria: send BUILD the RAW `jawa/inspect_string` lines, not a verdict — the 
 ## C19 Live terrain edit — put the salt back in the dry lake bed
 spec:     Geological Landforms hard-codes `SoftSand` on its dry-lake landform and the mod-side fix means editing a serialised NodeCanvas, so fix it LIVE on arrival. Target defName, verified: `Jawa_SaltCrust`, `src/Jawa/Jawa_Patches/Defs/TerrainDefs/JawaSaltCrust.xml:100`. Bound by BOTH a rect AND a source-terrain match, never terrain alone — a map-wide SoftSand->salt repaint erases the desert. Same session as worldgen, after rows 2 and 7. Not a blocker.
 verify:   EMPTY
-criteria: the deliverable is the CAPABILITY, not the pan — (a) can the bridge detect or be told a landform footprint, (b) set terrain over that region, (c) does it survive save/reload. First live evidence for tile-augmentation-on-approach, which has none (`design/Jawa/worldbuilding/tile_augmentation_catalogue.md`).
+criteria: the deliverable is the CAPABILITY, not the pan — (a) can the bridge detect or be told a landform footprint, (b) set terrain over that region, (c) does it survive save/reload. First live evidence for tile-augmentation-on-approach, which has none (`old-designs:design/Jawa/worldbuilding/tile_augmentation_catalogue.md`).
 
 ## C20 Re-shoot the twelve art screenshots
 spec:     The 12 `NEEDS EYES` rows are NON-EVIDENCE: the Debug log window covers the CENTRE of the screen, which is exactly where `look()` puts the subject, and in `p5_004.png` and `p13_012.png` the subject is not in frame at all. `jawa/clear_ui` fixes it forward — closes every `Window_Dev`, drops the selection — and `rimbench.core.look()`/`.frame()` call it automatically. Closing the log by hand does not hold: auto-open-on-error.
@@ -381,7 +381,7 @@ verify:   EMPTY
 criteria: EMPTY
 
 ## D11 The art directive — resume, or stay parked
-spec:     Standing directive (owner, 2026-08-13): stop fixing art until the owner can verify the art doesn't work; the gate is the owner's own eyes, not a clean log, not a blank alpha channel, not an md5, and the PREMISE is what is suspect. Parked by it and awaiting a ruling: **C7 rows 4–6** (fully triaged with per-file canvases and verdicts, `design/Jawa/art/c7_directional_triage.md`) · **C-t2** (`SWDoorBlast{B,D}Door_Frame_east_m.png` carry an underscore before the `m`; the convention is `...eastm.png` — exactly the class the directive suspects, nothing errors and nobody has looked in game) · **C3a Eopie**, two proposals never ruled on: the species-inconsistent head shapes and north's featureless rear (salmon-pink is a playtest question, do not re-raise). Do not read silence as approval. Already-deployed work stays in place.
+spec:     Standing directive (owner, 2026-08-13): stop fixing art until the owner can verify the art doesn't work; the gate is the owner's own eyes, not a clean log, not a blank alpha channel, not an md5, and the PREMISE is what is suspect. Parked by it and awaiting a ruling: **C7 rows 4–6** (fully triaged with per-file canvases and verdicts, `old-designs:design/Jawa/art/c7_directional_triage.md`) · **C-t2** (`SWDoorBlast{B,D}Door_Frame_east_m.png` carry an underscore before the `m`; the convention is `...eastm.png` — exactly the class the directive suspects, nothing errors and nobody has looked in game) · **C3a Eopie**, two proposals never ruled on: the species-inconsistent head shapes and north's featureless rear (salmon-pink is a playtest question, do not re-raise). Do not read silence as approval. Already-deployed work stays in place.
 verify:   EMPTY
 criteria: EMPTY
 
@@ -396,7 +396,7 @@ verify:   EMPTY
 criteria: EMPTY
 
 ## D14 Broken-infrastructure mod — repairable workbenches, turrets, engines `[v2]`
-spec:     For the ship. Survey what exists BEFORE designing — `design/Jawa/art/graphics_overhaul_protocol.md` §6.
+spec:     For the ship. Survey what exists BEFORE designing — `old-designs:design/Jawa/art/graphics_overhaul_protocol.md` §6.
 verify:   EMPTY
 criteria: EMPTY
 
@@ -498,7 +498,7 @@ Three numbers that live only here, kept so they are not re-derived:
 
 ⚠️ **Reference only — do not composite.** The creature art belongs to Star Wars Animal
 Collection (Continued), and lives inside a 33 MB Unity AssetBundle (`extract_bundle.py`,
-needs the venv; recipe in `design/Jawa/art/graphics_overhaul_protocol.md` §2.2). Draw
+needs the venv; recipe in `old-designs:design/Jawa/art/graphics_overhaul_protocol.md` §2.2). Draw
 from it, never paste it.
 
 **Load `skills/generating-rimworld-sprites/` before making any PNG.**
@@ -517,7 +517,7 @@ the `DestroyMode` table (⚠️ `explodeOnKilled`, **never** `explodeOnDestroyed
 `tickerType` ConfigError, the `Turret_FoamTurret` template, the corpse/salvage IL
 trace, the three tiers, the `E` curve and its proxy table, and the six pre-decisions.
 
-**The droid half is not in that doc** — it is `design/Jawa/droid_ruling.md` §6.
+**The droid half is not in that doc** — it is `old-designs:design/Jawa/droid_ruling.md` §6.
 
 **State:** the destroy-and-detonate half is **pure XML** and batches into any load.
 **Shield-break venting still needs Harmony** and is the only piece that rides a load
@@ -532,7 +532,7 @@ alone. Ship the XML first.
 Palpatine, the one permanent enemy, ~3 surface seats near the spaceport with the rest
 orbital. The *the Galactic Empire*, the *Fallen Dominion*, the
 disgraced-local-aristocracy reading and any office called *Sector Director* must not
-return in any doc. Canon: `design/Jawa/worldbuilding/faction_world_spec.md` §5.
+return in any doc. Canon: `old-designs:design/Jawa/worldbuilding/faction_world_spec.md` §5.
 
 ⚠️ **One consequence still unpriced:** a permanently hostile Empire deletes Royalty's
 progression — titles, permits, honour, imperial favour all run through this faction
@@ -567,7 +567,7 @@ pulls — **delete or clearly mark them**, or a third pass reaches the same wron
 
 ### 3b. [DECIDE] W3 — re-scope the cherry-pick list
 
-`design/Jawa/mods/outer_rim_cherrypick_list.md` (91 lines) is a hand-port plan whose
+`old-designs:design/Jawa/mods/outer_rim_cherrypick_list.md` (91 lines) is a hand-port plan whose
 stated top priority is *"Empire trooper ladder + blasters + apparel + training hediffs"*.
 That plan exists **only because we believed the module was unloadable**. It is
 1.6-native and active, so most of §1 is dead work. **Keep §3** — Old Republic Sith as
@@ -681,7 +681,7 @@ Unbuilt: the low-weight `pawnGroupMaker` entry on the Moisture-Farmer / Homestea
 with the curated light + telekinesis VPE loadout. `OuterRim_MoistureFarmers` is live in
 Outer Rim Core, so the vessel exists.
 
-**Spec exists:** `design/Jawa/force_users_build_spec.md`. Owner has flagged Jedi-for-
+**Spec exists:** `old-designs:design/Jawa/force_users_build_spec.md`. Owner has flagged Jedi-for-
 Homestead and Sith-for-Empire as **one joint build** (a retired seat's V-new), so U4
 should not be built alone.
 
@@ -809,7 +809,7 @@ a wrecked speeder is exactly the fiction. v2 route is a reskin, not a re-adopt �
 crude scrap-built *blasters* keeping Makeshift's unreliable random-burst verb,
 which is what made the tier feel scavenged rather than merely weak. Art for it
 already exists: the cut mods' own frames plus the pipe-and-tape VWE silhouettes
-noted in `design/Jawa/mods/repurposed_graphics.md`.
+noted in `old-designs:design/Jawa/mods/repurposed_graphics.md`.
 
 ---
 
@@ -1025,7 +1025,7 @@ wondrous.
 **The question.** The campaign ruled Anomaly content to ZERO with the DLC left
 enabled, so its assets stay available. Two v2 designs (the sarlacc built from
 `PitGate`/`Undercave`/fleshmass, and the flesh vaults of
-`design/Jawa/worldbuilding/the_forgotten_war.md` R-W2/R-W3) need Anomaly
+`old-designs:design/Jawa/worldbuilding/the_forgotten_war.md` R-W2/R-W3) need Anomaly
 *mechanics*, not just its art. Does the game have a "present but dormant" mode —
 content real and reachable on purpose, nothing spawning by itself?
 
@@ -1400,7 +1400,7 @@ C38 (fast plant growth, which the owner is ruling on directly).
 ## Boiling water and boiling rain as our own content (was B64)
 Owner, 2026-08-15: we are not using the boiling biome. Building our own boiling
 water/rain and dropping ReGrowth: Boiling would reopen chain step 8, which is
-ratified. Spec survives at `design/Jawa/mods/REGROWTH_BOILING_LIFT_SPEC.md`.
+ratified. Spec survives at `old-designs:design/Jawa/mods/REGROWTH_BOILING_LIFT_SPEC.md`.
 
 ## Our own XenotypeDef set (was D23)
 Owner, 2026-08-15: *"We are shipping with the ones we have right now, unchanged."*
@@ -1427,7 +1427,7 @@ working. Nothing here is refused; it is sequenced.
 
 | item | what it is | why it was safe to move |
 |---|---|---|
-| ~~**B61**~~ | ~~The frozen Ancients look Rakatan~~ | ⛔ **RETURNED TO v1 — owner, 2026-08-20:** *"let's go all out for v1 here."* The Rakata are named as the ancient enemy and the sleepers are Rakatan. Spec: `design/Jawa/worldbuilding/ANCIENTS_AS_RAKATA_SPEC.md`. **Do not action from this row** |
+| ~~**B61**~~ | ~~The frozen Ancients look Rakatan~~ | ⛔ **RETURNED TO v1 — owner, 2026-08-20:** *"let's go all out for v1 here."* The Rakata are named as the ancient enemy and the sleepers are Rakatan. Spec: `old-designs:design/Jawa/worldbuilding/ANCIENTS_AS_RAKATA_SPEC.md`. **Do not action from this row** |
 | **B64** | Author our own boiling water and rain, drop ReGrowth: Boiling | The boiling biome is already ruled out of the campaign, so nothing in v1 consumes it |
 | **B57** | The lasso becomes a strength gene, not a pickup weapon | Balance, reversible at any time |
 | **B39** | Every place a design doc disagrees with the frozen mod list | Doc hygiene, zero world effect |
@@ -1551,7 +1551,7 @@ the queue was stripped of everything closed. Nothing here is scheduled.
 
 ## B25 Mod-list chores to do in one pass while the game is closed
 row:      0
-spec:     (a) Pin the 6 `loadBottom`+`loadAfter` userRules — `loadBottom` adds nothing to a `loadAfter` and pulls other mods to the bottom (`skills/rimworld-start-prep/SKILL.md` §2); keep it only on `rimdefdump`. (b) Run `src/RimMandrake/Utils/refresh.py` (wants the game down). (c) ⛔ **DEPRECATED — owner's ruling 2026-08-15: "We are keeping the mechanoids. Deprecate any action about turning mechanoids off."** Do not run it, do not revive it, do not re-derive it from the O-v2 line in any other doc. The former spec (Cherry Picker removal of the mechanoid defs and the `Mechanoid` faction) is dead; the guards it carried are now moot but were: keep Alpha Mechs `sarg.alphamechs`, and `matathias.ruthlessmechanoids` is the gravship pursuer redirect, not a mech mod. Per-mech ART curation against `design/Jawa/worldbuilding/review/mech_register.html` is a SEPARATE question and is still the owner's to make — this ruling kills the wholesale cut, not that review. (d) **O-v3** — enable `vanillaexpanded.vwel` (ws `1989352844`, installed and inactive) and dump its weapon `ThingDef`s in TWO SEPARATE tiers: `salvaged` (pistol/rifle/shotgun/sniper + `unstable` projectile variants) and `ultratech` (incl. a laser sword and a tesla gun). The split is load-bearing for the design (`design/Jawa/worldbuilding/ship_legacy_armoury.md`).
+spec:     (a) Pin the 6 `loadBottom`+`loadAfter` userRules — `loadBottom` adds nothing to a `loadAfter` and pulls other mods to the bottom (`skills/rimworld-start-prep/SKILL.md` §2); keep it only on `rimdefdump`. (b) Run `src/RimMandrake/Utils/refresh.py` (wants the game down). (c) ⛔ **DEPRECATED — owner's ruling 2026-08-15: "We are keeping the mechanoids. Deprecate any action about turning mechanoids off."** Do not run it, do not revive it, do not re-derive it from the O-v2 line in any other doc. The former spec (Cherry Picker removal of the mechanoid defs and the `Mechanoid` faction) is dead; the guards it carried are now moot but were: keep Alpha Mechs `sarg.alphamechs`, and `matathias.ruthlessmechanoids` is the gravship pursuer redirect, not a mech mod. Per-mech ART curation against `old-designs:design/Jawa/worldbuilding/review/mech_register.html` is a SEPARATE question and is still the owner's to make — this ruling kills the wholesale cut, not that review. (d) **O-v3** — enable `vanillaexpanded.vwel` (ws `1989352844`, installed and inactive) and dump its weapon `ThingDef`s in TWO SEPARATE tiers: `salvaged` (pistol/rifle/shotgun/sniper + `unstable` projectile variants) and `ultratech` (incl. a laser sword and a tesla gun). The split is load-bearing for the design (`old-designs:design/Jawa/worldbuilding/ship_legacy_armoury.md`).
 verify:   ~~read `ModsConfig.xml`'s mtime before writing~~ — RETIRED by the owner
           2026-08-15 (`0460ee4`, now in CLAUDE.md): *"You NEVER have to ask if
           RimSort is open. It does not autosave, and I will never save without
@@ -1575,7 +1575,7 @@ spec:     Owner broadcast, 2026-08-15: *"Game is down, offline work may begin. S
           ALREADY CORRECT — live `ModsConfig.xml` (mtime 2026-08-15 11:58:30, 575
           active) and `deployed/config/v1_freeze/ModsConfig.xml` are IDENTICAL,
           including order, and 0 listed packageIds are missing from disk. All six
-          Descoped rows of `design/Jawa/mods/CHERRYPICK_AGENDA.md` are absent from
+          Descoped rows of `old-designs:design/Jawa/mods/CHERRYPICK_AGENDA.md` are absent from
           both: `VanillaExpanded.VanillaAnimalsExpanded`, `zal.giantsnake`,
           `regrowth.botr.boilingforest`, `guppyfacesarecute.skunks`,
           `abrolo.grimstone.beasts`, `redmattis.sapientanimals`.
@@ -1926,7 +1926,7 @@ design recipe (ASHKARR_WORLD_DEFINITION.md)
 ```
 
 - The loop was **change the recipe → rebuild → render → judge by eye**, per
-  `design/Jawa/worldbuilding/the_one_map.md`, and it was ruled that way deliberately: a
+  `old-designs:design/Jawa/worldbuilding/the_one_map.md`, and it was ruled that way deliberately: a
   number saying the world is fine while the picture shows compass circles is the number
   being wrong.
 - `WORLD_REDRAFT.md` is the by-hand redraft procedure that reproduces the keeper.
@@ -1990,7 +1990,7 @@ moot. The owner is now remaking the planet an entirely different way (`canon.yml
 is worth most **while a world is being authored**, not after it is frozen.
 
 ⚠️ **Its thresholds were never calibrated and its numbers were never trusted.** Whoever
-builds it starts from the reference photographs in `design/Jawa/worldbuilding/the_one_map.md`
+builds it starts from the reference photographs in `old-designs:design/Jawa/worldbuilding/the_one_map.md`
 and calibrates against a world someone has already judged good by eye — a screen nobody has
 validated is a number that lies, which is the failure this repo has hit repeatedly.
 
@@ -2327,4 +2327,4 @@ assumed here.
 
 Every biome-taught rite of the Nine (the found-rite programme: register B2, B7 to B18) and its discovery machinery is v2;
 the built ones (the Struck Glass, the Answering, the Joining Water) were removed at `9476b52d1`. The one record, item by
-item, is `design/RimMandrake/v2_nine_rituals.md`.
+item, is `old-designs:design/RimMandrake/v2_nine_rituals.md`.

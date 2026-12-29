@@ -21,7 +21,7 @@ its own reading of "no match". None of them calls another; there is no shared re
 | R10 | `artledger.install*` (`artledger.py:441`) | dest texPath | texPath (durable) | n/a — the *one* durable binding, but only since 2026-10-03 |
 | R12 | `artreg.derive_target` / `registry.jsonl` | job id | `<asset_key>/<facing>` reconstructed from the job id | — (the asset key is a job-family name, never a defName) |
 | R13 | `canon_census.py`, `check_pseudo_sw_name.py`, `droid_canon_fill.py` | slug | canon dirname | own buckets |
-| R14 | `design/Jawa/worldbuilding/review/round2/decisions_propagated.json` | creature name | owner decisions keyed by the review's own row names | n/a (historic, not consulted by R1-R7) |
+| R14 | `old-designs:design/Jawa/worldbuilding/review/round2/decisions_propagated.json` | creature name | owner decisions keyed by the review's own row names | n/a (historic, not consulted by R1-R7) |
 
 **What the artpipe job record actually carries** (`done/<job>.json`): `id`, `prompt`, `facing(s)`, `reference`,
 `rimflow_item_id`, `style_notes`, optional `install_to` (new). It does **not** carry a target defName or texPath

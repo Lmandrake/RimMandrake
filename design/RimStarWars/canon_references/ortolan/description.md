@@ -2,7 +2,7 @@
 
 **defName**: `RSW_RimMandrakeOrtolan` (`src/RimStarWars/StarWarsRaces/Defs/XenotypeDefs/RimMandrakeXenotypes.xml`).
 Assigned `Jawa_HuttCartel: R`, `OutlanderCivil: R` — rare in both.
-Note: `design/Jawa/race_regen_architecture.md` §4.2 refers to Ortolan as "already
+Note: `old-designs:design/Jawa/race_regen_architecture.md` §4.2 refers to Ortolan as "already
 shipped"; the def is present and this entry treats it as in.
 
 Unlike the other three species in this batch, **the canon (Disney-era) article is the

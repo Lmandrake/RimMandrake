@@ -24,6 +24,12 @@
    "changed": [
     "design/RimMandrake/world_remake_2026-10-19/16_geo_landmarks.md"
    ]
+  },
+  {
+   "at": "2026-12-29T00:22:43Z",
+   "changed": [
+    "design/RimMandrake/biome_rulings.md"
+   ]
   }
  ],
  "statements": [
@@ -682,7 +688,7 @@
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- In every biome of Baroque Biomesᴸ, a native creature in or beside its own biome's water accrues no thirst or dehydration from that water, including the Scald's boil.",
-      "- For the player, the Scald's water is never potable (`design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` row 1)."
+      "- For the player, the Scald's water is never potable (`old-designs:design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` row 1)."
      ]
     }
    }

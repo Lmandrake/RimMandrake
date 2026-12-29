@@ -90,13 +90,13 @@
 - For Direct Sun geometry (no biome heat kind, number or shade rule; sun elevation from tile position), read `design/RimMandrake/standing_rulings.md` §Direct Sun — one model, a pure function of geometry.
 - **Hot water is physics, not a Scald exception.** Apply its harm on any map where hot water exists.
   - Steam from hot water keeps its exposure clock (`RM_HediffComp_EnvironmentalExposure`, answered by ordinary heat armour); contact with hot water harms faster than that clock.
-  - At the Scald's next version, rewrite the Scald's clock to read the water's heat and steam on the tile (`design/specs/2026-11-21-guiding-principles/conversion_list.md` §TerminalBiomes; `design/concepts/TerminalBiomes/TheScald_design.md`).
+  - At the Scald's next version, rewrite the Scald's clock to read the water's heat and steam on the tile (`design/specs/2026-11-21-guiding-principles/conversion_list.md` §TerminalBiomes; `old-designs:design/concepts/TerminalBiomes/TheScald_design.md`).
 - **Root line:** `CLAUDE.md` §Direct Sun — one model, a pure function of geometry.
 
 ## Natives drink their own environmental water
 
 - In every biome of Baroque Biomesᴸ, a native creature in or beside its own biome's water accrues no thirst or dehydration from that water, including the Scald's boil.
-- For the player, the Scald's water is never potable (`design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` row 1).
+- For the player, the Scald's water is never potable (`old-designs:design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` row 1).
 - **Checked by:** `src/RimMandrake/FlowWorks/selftest_natives_drink_own_water.py` (covers every biome; do not start a second audit).
 
 ## Hydrocarbon life is inedible to us
@@ -117,8 +117,7 @@
 
 - Each biome's design names its natural stones via `forceRockTypes`, or `extraRockTypes` for a rock setting `building.biomeSpecific` (`old-designs:design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md` §0). Every new rock def of ours sets `building.biomeSpecific` or is listed in `forceRockTypes` so it does not leak into random planet draws.
 - The stone list is mod content computed at map generation (not world paint), taken at each biome's next Design Version without moving current bars.
-- New volcanic stones start with basalt when the first volcanic biome takes its stones (building rock, chunk and blocks; The Forge's `RM_BasaltShingle` is terrain, not rock; install art through `art install`).
-- Take `stuffProps` numbers for new stone blocks from `design/RimMandrake/world_remake_2026-10-19/stone_buildstats_table.json`, set the stone's `defName` there, and verify with `python3 src/RimMandrake/Utils/stone_buildstats.py check`.
+- New volcanic stones start with basalt when the first volcanic biome takes its stones (building rock, chunk and blocks; The Forge's `RM_BasaltShingle` is terrain, not rock; install art through `art install`). Take `stuffProps` numbers for new stone blocks from `design/RimMandrake/world_remake_2026-10-19/stone_buildstats_table.json`, set the stone's `defName` there, and verify with `python3 src/RimMandrake/Utils/stone_buildstats.py check`.
 - Enforced by: `src/RimMandrake/Utils/stone_buildstats.py` (its `check` reads the numbers of each stone; that a biome names its stones, no program checks yet)
 
 ## Five biome answers
@@ -140,10 +139,10 @@ Cross-biome rules (each biome's own per-biome answers, signature picks and draws
 ### 3. Rich fuel: three of the strongest, and the Chill stays replete
 - Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete.
 - Every other biome has only the very slow emergency route (biomass rendered to chemfuel) and buying fuel; trade stays the main fuel route.
-- Biomes needing another reason to visit: `design/RimMandrake/biome_reason_to_visit_2026-11-19.md`.
+- Biomes needing another reason to visit: `old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md`.
 
 ### 4. Ship ideas turned down before the ship lens stay turned down
-- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name.
+- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `old-designs:design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name.
 
 ### 5. Overheating: a crew member walks to shade alone
 - Before heatstroke turns serious, an undrafted crew member walks to the nearest reachable shade (roofs, parasols, trees), recovers there, and returns to work; drafted pawns are left alone.

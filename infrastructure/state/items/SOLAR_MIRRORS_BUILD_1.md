@@ -1,7 +1,7 @@
 # SOLAR_MIRRORS_BUILD_1 — Solar Mirrors to deploy-ready: everything the design scopes that is not built
 
 Owner, 2026-10-08: *"Fully build Solar Mirrors to full deploy ready status."* Split from
-`SOLAR_MIRRORS_MOD_DESIGN_1` (design `design/RimMandrake/solar_mirrors_mod_design_2026-10-04.md`,
+`SOLAR_MIRRORS_MOD_DESIGN_1` (design `old-designs:design/RimMandrake/solar_mirrors_mod_design_2026-10-04.md`,
 rulings 2026-10-04 in its §7). Mod: `src/RimMandrake/SolarMirrors/`.
 
 ## already built (measured 2026-10-08)

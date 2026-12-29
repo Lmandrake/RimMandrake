@@ -1,7 +1,7 @@
 # rimplace — what it models, and where a layer model would attach
 
 Audited 2026-08-26, corrected 2026-11-23, against `src/RimMandrake/Utils/rimplace/{core,luaenv,plan,contract,cli,selftest}.py`,
-`palette.json`, the spec `design/Jawa/bridge/STRUCTURE_TEMPLATE_ENGINE_SPEC.md`,
+`palette.json`, the spec `old-designs:design/Jawa/bridge/STRUCTURE_TEMPLATE_ENGINE_SPEC.md`,
 and `design/Jawa/templates/dwelling.lua`.
 
 ## The IR (`core.py`)

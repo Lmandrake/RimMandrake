@@ -1,5 +1,5 @@
 ## spec
-Full design + build record: `design/Jawa/worldbuilding/vault_thaw_quest_family.md`.
+Full design + build record: `old-designs:design/Jawa/worldbuilding/vault_thaw_quest_family.md`.
 
 The six vault layouts (`VAULT_DUNGEON_BUILD_1`) had no QuestScriptDef family:
 nothing offered, gated or resolved a visit; the reversal, the sleepers, the
@@ -187,7 +187,7 @@ closeable this pass. Left `doing`.
 
 Picked this item up again shortly after the pass immediately above. Found no
 undone offline work: re-read the full design doc
-(`design/Jawa/worldbuilding/vault_thaw_quest_family.md`) end to end — §5
+(`old-designs:design/Jawa/worldbuilding/vault_thaw_quest_family.md`) end to end — §5
 findings #2-4 stay proposed-not-built per the 2026-09-01 owner ruling against
 writing C# ahead of a go-ahead, and "per-site hand-finish" (V5's landmark
 etc.) is `VAULT_DUNGEON_BUILD_1` §3.9 scope, not this item's. So this pass

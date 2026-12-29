@@ -52,8 +52,8 @@ History of the ticket:
 
 - `BAZAAR_STOLEN_GOODS_PROPERTY_1` (open): the scanner modules `RM_ManifestDecoder` and `RM_TransponderScanner` of The Bazaar. This concept connects to them and is not built into them.
 - `RUT_FallLineWreckFall` and the Fall Line wrecks: see the draft below, section 1a.
-- `old-designs:design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md`, option E "Reading the wreck (survey)", and `design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` section 3e: both point here (draft, section 1d).
-- `design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md` section 3e names "a manifest note (`FALLZONE_LOST_CARGO_QUESTS_1`)" as a payload that the wreck fall could carry.
+- `old-designs:design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md`, option E "Reading the wreck (survey)", and `old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` section 3e: both point here (draft, section 1d).
+- `old-designs:design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md` section 3e names "a manifest note (`FALLZONE_LOST_CARGO_QUESTS_1`)" as a payload that the wreck fall could carry.
 
 ## The design draft of 2026-10-09 (BENCH, for his review; nothing built; whole text)
 
@@ -80,7 +80,7 @@ All paths are under `/home/mandrake/rm/bench` (Windows mirror `D:\Luke\dev\RimMa
 | piece | path | state |
 |---|---|---|
 | Wreckage engine `mandrake.rm.wreckage`: wreck families, weathering, density classes, `RM_GenStep_WreckField` scatter, `RM_CompSalvageLoot` (loot roll on careful deconstruct only) | `src/RimMandrake/Wreckage/` | built |
-| `RM_IncidentWorker_WreckFall` + `RM_WreckFallExtension` (list, count 1-4, skyfaller, spread, optional `requiredMutators` gate) + public `RM_WreckFall.Drop(...)` that returns the first landing cell | `src/RimMandrake/Wreckage/Source/RM_IncidentWorker_WreckFall.cs` | built. **It has no manifest payload.** Design §3e of `design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md` names "a manifest note (`FALLZONE_LOST_CARGO_QUESTS_1`)" as a payload it *could* carry |
+| `RM_IncidentWorker_WreckFall` + `RM_WreckFallExtension` (list, count 1-4, skyfaller, spread, optional `requiredMutators` gate) + public `RM_WreckFall.Drop(...)` that returns the first landing cell | `src/RimMandrake/Wreckage/Source/RM_IncidentWorker_WreckFall.cs` | built. **It has no manifest payload.** Design §3e of `old-designs:design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md` names "a manifest note (`FALLZONE_LOST_CARGO_QUESTS_1`)" as a payload it *could* carry |
 | `RUT_FallLineWreckFall` incident on that worker, list `RUT_WreckList_FallLine` | `src/RimUtinni/UtinniPatches/Defs/IncidentDefs/RUT_FallLineWreckFall.xml` | built, **`baseChance 0` (debug-fire only)**. Making it fire on Fall Line tiles is a named, unbuilt follow-up |
 | Fall Line wrecks `RUT_FallLineWreckHull`, `RUT_FallLineWreckCarapace` (patch-added children of the families; placeholder art) | `src/RimUtinni/UtinniPatches/Patches/RUT_FallLineWrecks.xml` | built |
 | Weathering `RUT_WreckWeathering_FallLine` ("fresh-fallen", loot tier +1, `extraLoot RUT_SalvageLoot_Imperial`) | `src/RimUtinni/UtinniPatches/Defs/RM_WreckWeatheringDefs/RUT_WreckWeatherings.xml`, `.../ThingSetMakerDefs/RUT_SalvageLoot_Imperial.xml` | built |
@@ -112,7 +112,7 @@ enforce any of it past bowshot of the garrison"** (Ashgarrison).
 - `old-designs:design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md` option **E, "Reading the wreck (survey)"**:
   an Intellectual survey job that sometimes yields "a manifest line pointing to cargo still out there". Its
   own warning: *"each lead needs a quest to point at. Without content it is a tooltip."*
-- `design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` §3e lists fall-zone lost cargo as a hoist site.
+- `old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` §3e lists fall-zone lost cargo as a hoist site.
 
 **So:** the injection (wreck fall + Fall Line wrecks + Imperial loot), the lead-to-quest call (Navigator log),
 an item-as-lead with no C# (rumour item), a site quest template (The Claim / Navigator site), and an ownership

@@ -117,7 +117,7 @@ the look picker) will not compile/behave as described. 9 must-fix, 12 should-fix
 ## Should-fix
 
 - **S1 (medium) — `RM_LiquidHose` IS the liquids framework's `RM_HoseSpool`, the tanker raid's portable hose.**
-  `FlowWorks/Defs/Machinery/RM_LiquidLogistics.xml:4-6`; `design/RimMandrake/liquids_framework_design.md:177-181`
+  `FlowWorks/Defs/Machinery/RM_LiquidLogistics.xml:4-6`; `old-designs:design/RimMandrake/liquids_framework_design.md:177-181`
   ("deploy `RM_HoseSpool` (fast-build, cheap, fragile … with a length cap) from shore to ship tank"). The portable,
   length-capped, deploy-and-wind-back object in that pillar is what the *reel* is. §3 says deleting `RM_LiquidHose` loses
   "the static half of the tanker pillar"; the pillar has no static half. Fix: v2 states the lineage (reel = the pillar's

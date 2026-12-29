@@ -74,7 +74,7 @@ queue is blocked on a tile count before then.
 
 The Scald (`RM_TheScald`): its 312 tiles are at arc 23–51 (median 36), where the owner placed it, and stay there
 (owner, by card 2026-10-22). They are 7.8 °C under the ruled curve on every tile (perched-1,411 m values never
-re-derived after the −30 m ruling; `design/RimMandrake/world_physics_audit_2026-10-20.md` §3). Stamp
+re-derived after the −30 m ruling; `old-designs:design/RimMandrake/world_physics_audit_2026-10-20.md` §3). Stamp
 `world/repaint_2026-10-21/scald_temperature.csv` (`tile,temp_c`) at the final painting.
 
 ## Paint list addition 2026-11-02 — Long Shade and Wasteland mutator density (`BIOME_ENRICHMENT_DESERT_WASTELAND_1`)
@@ -98,7 +98,7 @@ landing is flown and the start savegame is cut, so the arrival map generates the
 Putting a structure on an Ash'karr tile means adding its `TileMutatorDef` to that tile: the same kind of planet write
 as the Wasteland mutator density above. So it happens here, once, at the final painting, and never as its own
 pass on the canonical save before that. Every responder below exists in `src/` and replays a rimplace plan through
-its `GenStepDef` (`design/Jawa/worldbuilding/structure_procedural_spec.md` §8). The painter picks the tiles using the
+its `GenStepDef` (`old-designs:design/Jawa/worldbuilding/structure_procedural_spec.md` §8). The painter picks the tiles using the
 siting rule in each row, which comes from the archetype's own spec paragraph. The pass is done when each row has at
 least one tile and the tile list is exported as `world/ASHKARR_STRUCTURE_ARCHETYPES_plan.json`
 (`tile,mutator`). The proof that this list covers every responder is

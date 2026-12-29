@@ -5,7 +5,7 @@ Biome: the Abyss (`RM_Abyss` in `src/RimMandrake/Abyss/`, composed into `mandrak
 ## spec
 
 Owner typed 2026-09-30: *"Yes but probe droids will still come that must be avoided."*
-A gravship landed in the Abyss slowly **vanishes from pursuit and orbit**: raids are slow to find the ship, trade ships cannot reach it, and starting the engine breaks the cover (report §5 item 5; concept: `design/Jawa/worldbuilding/hiding_the_gravship.md`, hiding must cost salvage/progress and must not be permanent).
+A gravship landed in the Abyss slowly **vanishes from pursuit and orbit**: raids are slow to find the ship, trade ships cannot reach it, and starting the engine breaks the cover (report §5 item 5; concept: `old-designs:design/Jawa/worldbuilding/hiding_the_gravship.md`, hiding must cost salvage/progress and must not be permanent).
 **Exception that makes it a game:** probe droids still come and must be avoided (hidden is not safe). Existing content to build on, do not duplicate: Droidworks `probe droid`, `assassin probe`, `saboteur probe` PawnKindDefs (`src/RimStarWars/Droidworks/Defs/PawnKinds_KotOR.xml`, race `K-X12 utility probe droid` in `Races_KotOR.xml`), the EmpirePursuit sensor-shadow list `surveyShadowBiomes` (`src/RimUtinni/EmpirePursuit/Defs/Scenarios/ScenParts_EmpirePursuit.xml`, matcher in `RuthlessPursuingMechanoids.cs`; now lists `RUT_Abyss`, `RM_Abyss`, donor `AB_RockyCrags`). Probe droids belong to the campaign tier (Star Wars IP, Utinni layer), the cover mechanic to whichever tier the gravship hiding kit lives in. Decide where probes spawn from (search EmpirePursuit first) and how the player avoids them (stay still, stay cold and dark, shoot them down before they report).
 
 ## criteria

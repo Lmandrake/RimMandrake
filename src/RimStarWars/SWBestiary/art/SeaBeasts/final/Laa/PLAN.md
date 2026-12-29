@@ -1,8 +1,8 @@
 <!-- SW_SEA_MONSTERS_ART_1 — offline art only. No def written, nothing deployed.
      Approved concept: src/RimStarWars/SeaBeasts/art/mockups/grazer_opt3.png (KEPT by the
      owner 2026-08-31; this set must read as the SAME animal and was not re-rolled).
-     Roster: design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
-     design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
+     Roster: old-designs:design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
+     old-designs:design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
 # laa scalefish — facing set validation plan
 
 `RSW_Laa` · bodySize 0.4 · drawSize **1.2** → 1.2 × 128 px/cell = 154 px →

@@ -6,7 +6,7 @@
   `design/RimMandrake/gpt_consults/raw/ExplosiveGrowth_{A,B}_2026-10-16.md`.
 - Graded against `src/RimMandrake/ExplosiveGrowth/` (Source/, Kernel/, Defs/) and the campaign roster
   `src/RimUtinni/UtinniPatches/Defs/ExplosiveGrowth/`, which GPT never saw. Rulings:
-  `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` and `..._ruled_spec_2026-10-16.md`.
+  `old-designs:design/RimMandrake/explosive_growth_rulings_2026-10-16.md` and `..._ruled_spec_2026-10-16.md`.
 - Tally by raw finding: 18 VERIFIED, 5 PLAUSIBLE, 9 REFUTED (32 total). By distinct issue (A and B overlap heavily): 11, 4, 7.
 - All line numbers are in the current foundry clone. Nothing was run; no source edited.
 

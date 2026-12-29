@@ -1,6 +1,6 @@
 # GREATBOLE_ATMOSPHERE_AND_CROSSOVERS_1 — the greatbole's song, thermal sanctuary, pilgrims, and the two opt-in crossovers
 
-**Spec: `design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md`** §5, §7, §8, §8a, §8b.
+**Spec: `old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md`** §5, §7, §8, §8a, §8b.
 Filed on close of `GREATBOLE_HARVEST_LADDER_1`, which shipped the threshold ladder, the three
 events, the fruit's three products and the grubs — see that item's closed prose
 (`infrastructure/state/items/closed/GREATBOLE_HARVEST_LADDER_1.md`) for exactly what is already

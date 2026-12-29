@@ -1,7 +1,7 @@
 # Jawa Armoury Rebalance
 
 _First pass at the weapon retune, 2026-08-10/11. Derived from
-`design/Jawa/worldbuilding/setting_physics.md` (the 18 laws) and
+`old-designs:design/Jawa/worldbuilding/setting_physics.md` (the 18 laws) and
 `design/RimMandrake/balance_paradigm.md` (why we change any value)._
 
 **Status: built, validated, NOT YET ENABLED.** It has never run in game.

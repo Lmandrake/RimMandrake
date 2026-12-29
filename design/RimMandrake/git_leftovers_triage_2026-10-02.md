@@ -33,7 +33,7 @@ present upstream (0 absent lines). Nothing to land.
 
 | sha | paths |
 |---|---|
-| `dcd68699b` | `design/Jawa/worldbuilding/biomes/rosters/the_propane_lakes.json`, `design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md`, `design/RimMandrake/sea_shore_mutator_spec.md`, `design/RimUtinni/vanilla_beast_excision_census.md` — `RM_PropaneLake`→`RM_TheChill` rename follow-through; src on origin has 0 `RM_PropaneLake`, 25 files with `RM_TheChill` |
+| `dcd68699b` | `design/Jawa/worldbuilding/biomes/rosters/the_propane_lakes.json`, `old-designs:design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md`, `old-designs:design/RimMandrake/sea_shore_mutator_spec.md`, `design/RimUtinni/vanilla_beast_excision_census.md` — `RM_PropaneLake`→`RM_TheChill` rename follow-through; src on origin has 0 `RM_PropaneLake`, 25 files with `RM_TheChill` |
 
 ## Conflict (origin changed the path since B)
 
@@ -43,7 +43,7 @@ Not landed. "absent" = lines the snapshot added that origin/main does not contai
 |---|---|---|
 | `CLAUDE.md` | 30 | shared-tree-era `./publish` block; superseded by the seat-clone workflow — obsolete |
 | `publish`, `src/RimMandrake/Utils/publish.py`, `src/RimMandrake/Utils/selftest_publish.py` | 1 / 494 / 94 | old shared-tree publish tool; upstream has its own version — obsolete |
-| `design/RimMandrake/sea_dive_maps_spec.md` | 3 | same TheChill rename; upstream still has 1 `RM_PropaneLake` line — worth a hand fix |
+| `old-designs:design/RimMandrake/sea_dive_maps_spec.md` | 3 | same TheChill rename; upstream still has 1 `RM_PropaneLake` line — worth a hand fix |
 | `src/RimMandrake/Utils/modcheck/runner.py` | 1 | `ensure_playing_map(dry_run, _client, _starter)` signature variant |
 | `src/RimMandrake/Utils/modcheck/selftest.py` | 2 | tests for that `_starter` variant |
 | `src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs` | 1 | `Assembly.LoadFrom(dll)` line (no DLL involved) |

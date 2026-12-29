@@ -5,7 +5,7 @@ after the system judges the mod ready. The Maturation Pipeline builds that save 
 (`design/specs/2026-11-13-maturation-pipeline.md`, rule 5). A save for a later look, or a save of options for the user to
 judge, follows the same standard.
 
-A biome mod adds the rules of its biome profile, `design/RimMandrake/biome_review_save_standard.md`: the biome's site
+A biome mod adds the rules of its biome profile, `old-designs:design/RimMandrake/biome_review_save_standard.md`: the biome's site
 fixture, the required station kinds, the creature pens, the pre-walk gates and the shared builder. Where the profile is
 silent, this standard applies. No other file holds review-save rules.
 

@@ -8,7 +8,7 @@ This is a child delivery/proof specification of RIMMANDRAKE_ADMIT_FEVERWOOD_DESI
 
 ## verify
 
-Implement the following named normal proof-script entry points, their asserted starts, discriminating controls, independent observations and durable restoration from design/concepts/FeverWood/scenes.json. All are missing as complete acceptance functions today; older similar chains are partial evidence, not substitutes.
+Implement the following named normal proof-script entry points, their asserted starts, discriminating controls, independent observations and durable restoration from old-designs:design/concepts/FeverWood/scenes.json. All are missing as complete acceptance functions today; older similar chains are partial evidence, not substitutes.
 
 - src/RimMandrake/FeverWood/validation.py::scene_nectar_and_guild — acceptance; requirements crown_livelihood
 - src/RimMandrake/FeverWood/validation.py::scene_flora_roles — acceptance; requirements crown_livelihood
@@ -31,8 +31,8 @@ Use the future authorised runner on the declared supported lists; the filing its
 ## refs
 
 file: src/RimMandrake/FeverWood/validation.py
-file: design/concepts/FeverWood/scenes.json
-file: design/concepts/FeverWood/plan.md
+file: old-designs:design/concepts/FeverWood/scenes.json
+file: old-designs:design/concepts/FeverWood/plan.md
 
 ## dependencies
 
@@ -42,4 +42,4 @@ Use FEVERWOOD_PROOF_OBSERVATION_AND_RECOVERY before runtime acceptance; feature 
 
 General fear and failed training each independently trigger vaulm RM_Hediff_SapSealed, drommath RM_Hediff_Swollen and ollareth alarm, including tamed animals. Successful training/no-handling/calm controls cause none. Failed training is the concrete agent-authored mishandling case. Deliver the missing hooks and proposed sapSuckerDefensesEnabled/sapSuckerFearRefusalEnabled, thornbugFearEnabled and floraEcologicalRolesEnabled controls. Native drinking already uses FlowWorks RM_Thirst/Need_RM_Thirst, nativeWater and RM_DrinkFromTerrain. Assert that real provider/need and test no-FlowWorks/animalsGetThirst-off as UNMEASURED for drinking. Keep Tenant/snare exemption separately implemented and proven.
 
-Follow the acceptance assertions and per-scene settings_controls in design/concepts/FeverWood/scenes.json. This amendment keeps the item filed and leaves its status and admission ceiling in place.
+Follow the acceptance assertions and per-scene settings_controls in old-designs:design/concepts/FeverWood/scenes.json. This amendment keeps the item filed and leaves its status and admission ceiling in place.

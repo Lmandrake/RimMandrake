@@ -18,4 +18,4 @@ test (a FlowWorks kernel row: N hours at rainRate 1.1 fills an open tank and a d
 
 ## 2026-11-17: Pyrelands 0.2.0, not 0.1.0
 
-Owner by card 2026-11-17 6:33 AM PST ("Rain fills" → "Next version (Recommended)", OWNER:1794926131273790638, on RIMMANDRAKE_REWORD_DESIGNER_BARS_PINNING_NUMBERS_NOT_HIS). Build nothing for 0.1.0. Entry: `design/concepts/Pyrelands/version/next_version/README.md`. Ledger target v2.
+Owner by card 2026-11-17 6:33 AM PST ("Rain fills" → "Next version (Recommended)", OWNER:1794926131273790638, on RIMMANDRAKE_REWORD_DESIGNER_BARS_PINNING_NUMBERS_NOT_HIS). Build nothing for 0.1.0. Entry: `old-designs:design/concepts/Pyrelands/version/next_version/README.md`. Ledger target v2.

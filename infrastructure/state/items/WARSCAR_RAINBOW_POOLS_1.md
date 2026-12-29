@@ -1,7 +1,7 @@
 # WARSCAR_RAINBOW_POOLS_1 — the rainbow pools: colour is a lie you learn to read; glower crust as catalyst
 
 From `WARSCAR_BEDAZZLE_SITTING_1`. Design source:
-`design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §2.9. Ruled turn 2: built
+`old-designs:design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §2.9. Ruled turn 2: built
 **after** `WARSCAR_HOSPICE_DESERTERS_1`. Turn 4, owner typed *"1+2"*: glower crust is **both** a pool
 phase catalyst (here) and radiation/toxic shielding (`WARSCAR_AEROSOL_SCREEN_1` §9).
 Hard dependency: FlowWorks (`mandrake.rm.flowworks`).

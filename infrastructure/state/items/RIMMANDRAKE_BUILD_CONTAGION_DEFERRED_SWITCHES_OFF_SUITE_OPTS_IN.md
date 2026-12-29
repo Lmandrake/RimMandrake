@@ -18,4 +18,4 @@ genome chains are recorded UNRUN with their command until a bridge run.
 Acceptance test (offline, watched FAIL on base e620e75af1: `0 of 6`, exit 1; passes at `6 of 6`, exit 0):
 python3 -c "import re,sys; s=open('src/RimMandrake/Contagion/Source/RM_ContagionMod.cs').read(); v=open('src/RimMandrake/Contagion/validation.py').read(); F=('coalescenceEnabled','grownLimbsEnabled','draftprintsEnabled'); ok=[re.search(r'public static bool %s = false;'%f, s) is not None for f in F]+[re.search(r'\"%s\": False'%f, v) is not None for f in F]; print(sum(ok),'of 6'); sys.exit(0 if all(ok) else 1)"
 plus `python3 src/RimMandrake/Contagion/selftest_contagion.py` still passing (the fake game reads `V.DEFAULTS`).
-Live: `sc_settings_superb` reads the three off at shipped defaults (design/concepts/Contagion/scenes.json), UNRUN.
+Live: `sc_settings_superb` reads the three off at shipped defaults (old-designs:design/concepts/Contagion/scenes.json), UNRUN.

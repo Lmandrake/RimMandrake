@@ -14,8 +14,8 @@ source is older than a later owner ruling, §5 says so rather than resolving it.
 the desert world **Ash'karr, "The Sundered"**, who steal and wake an ancient Rakatan ship (born
 *Kolyska*, painted *The Utinni*) out of a Hutt discard yard. "Getting it off the ground is the
 campaign." Feel: *"Firefly / Battlestar Galactica / Oregon-Trail-in-space / a scientific expedition
-crossing an unexplored world."* [`design/Jawa/reconciled_lore/01_campaign.md` §Premise, §Names of
-record]. (`design/Jawa/concept.md` is marked SUPERSEDED by that file [its line 1].)
+crossing an unexplored world."* [`old-designs:design/Jawa/reconciled_lore/01_campaign.md` §Premise, §Names of
+record]. (`old-designs:design/Jawa/concept.md` is marked SUPERSEDED by that file [its line 1].)
 
 **The loop.** Land, camp, explore, gather, improve the ship, pressure rises, **decide what to leave
 behind**, launch, repeat. The colony lives aboard; crew ~3–8; no tile is self-sufficient. Motion is
@@ -54,7 +54,7 @@ Each bullet: ruling ⇒ implied filter.
   seed/biome-scoring tools and mechanics that need world creation have no campaign job. But
   "dissonant" is not "safe to remove": the current save may reference them (§3). Precedent: a raid
   faction needing world-creation ticking was graded "keep for parts, not for its own mechanic"
-  [`design/Jawa/mods/outgrown_audit_2026-08-30.md` §1 They!].
+  [`old-designs:design/Jawa/mods/outgrown_audit_2026-08-30.md` §1 They!].
 - **Biomes are painted once, at the end; a zero-tile owned BiomeDef is expected** [`CLAUDE.md` §"A
   BIOME WITH ZERO TILES IS NOT A DEFECT"]. ⇒ "Our biome has no tiles, the donor's does" is never a
   reason to keep a donor biome mod. The world still runs on frozen `RUT_` twins (306 donor rows) that
@@ -95,7 +95,7 @@ Each bullet: ruling ⇒ implied filter.
   [`memory/no-donor-art-kept.md`]; art is judged against the canon library in a natural-history,
   matte, no-outline register [`memory/art-lawset-and-canon-push.md`]. ⇒ Art-only donors are REPLACE.
 - **Recognizability**: *"If it's obvious and easy, we shouldn't use it"*; a starved biome never admits
-  a recognisable animal [`design/Jawa/worldbuilding/creature_recognizability_rule.md`].
+  a recognisable animal [`old-designs:design/Jawa/worldbuilding/creature_recognizability_rule.md`].
 - **Evictions are stopped; roster changes happen at each biome's sitting** [`CLAUDE.md` §"An animal
   belongs to ONE biome"]. ⇒ Never recommend a roster sweep.
 
@@ -105,25 +105,25 @@ Each bullet: ruling ⇒ implied filter.
 items/DONOR_DEFS_PORT_TO_OURS_1.md` §the ruling]. On whole mods: *"retire entire mods if we're barely
 keeping their content and reskinning what they got... Less mod mod conflict, easier maintenance"*;
 survivors are absorbed (the `Absorbed_*` pattern in `RimStarWars/Armoury`)
-[`design/Jawa/worldbuilding/creature_recognizability_rule.md` §6].
+[`old-designs:design/Jawa/worldbuilding/creature_recognizability_rule.md` §6].
 
 Under way:
 
 - **Star Wars donors are being sunset** (*"get rid of them all so we don't forget"*, 2026-09-02);
   KotOR Weapons, E-Web, Archotech turret, JDS Armory and Sith already retired
   [`infrastructure/state/items/closed/STARWARS_DONOR_SUNSET_1.md`]. Per-mod cards for the 20 SW mods:
-  `design/Jawa/sw_ownership_survey.md`.
+  `old-designs:design/Jawa/sw_ownership_survey.md`.
 - **Mlie's Star Wars Animal Collection: absorb, then retire** (*"port the ~150 creature defs before
   retiring"*) [`items/closed/MLIE_FAUNA_ABSORPTION_1.md`]; only 7 shipping rows still name it.
   **Alpha Animals is now the main job** (72 of 128 shipping donor rows), then Alpha Biomes 14, ReGrowth
   5. Paired retirements: Isopoda gene line with VFE-Insectoids 2; `GR_Beetlefleet` (VGE) with Alpha
   Animals [`donor_retirement_plan_2026-10-02.md` §1, §3].
 - **Megafauna, Mythic Ages, Beasts of the Rim, Jurassic** ruled out 2026-09-05
-  [`design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md` header].
+  [`old-designs:design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md` header].
 - **Off-lore proper nouns** (Orc Clan, Dark Ages trolls, Big and Small Norse races, MiningCo., Horrors,
   Mo'Events, VRE Archon) are a rename backlog; retheme-or-drop is an undecided design call
-  [`design/Jawa/donor_proper_noun_backlog.md`].
-- **Prior whole-list audit**: `design/Jawa/mods/outgrown_audit_2026-08-30.md` (+`.csv`, 585 rows) is
+  [`old-designs:design/Jawa/donor_proper_noun_backlog.md`].
+- **Prior whole-list audit**: `old-designs:design/Jawa/mods/outgrown_audit_2026-08-30.md` (+`.csv`, 585 rows) is
   evidence, not rulings, and did not open its 416 "framework" mods individually [its §Method].
 
 **Implications for the verdicts** (a reading, not a ruling):
@@ -211,7 +211,7 @@ Listed with both sources; **not resolved here**.
    question [`CLAUDE.md` §tiles CSV is a RECORD].
 7. **Anomaly.** "Storyline content at zero… a reskin library" [`01_campaign.md` header] **vs**
    "Anomaly's kept content… IS the Assailant war: permanent, load-bearing canon… the Anomaly DLC
-   becomes UNPICKABLE" [`design/Jawa/canon_reintegration_plan.md` header ruling ②].
+   becomes UNPICKABLE" [`old-designs:design/Jawa/canon_reintegration_plan.md` header ruling ②].
 8. **"Worldgen" wording.** `NAMING_SCHEME_PLAN.md` header speaks of "the one irreversible worldgen";
    `memory/world-remake-is-the-last-step.md` expects the world "remade from scratch" **vs** "no
    worldgen in any version" [`CLAUDE.md`] and "The map is edited DIRECTLY, one map, in place"

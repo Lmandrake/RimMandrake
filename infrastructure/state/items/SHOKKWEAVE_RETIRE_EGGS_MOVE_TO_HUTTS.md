@@ -1,6 +1,6 @@
 # SHOKKWEAVE_RETIRE_EGGS_MOVE_TO_HUTTS
 
-Owner, Biome card 5 by question card, 2026-10-22 (`design/RimMandrake/biome_owner_cards_2026-10-22.md`): port the Hutt
+Owner, Biome card 5 by question card, 2026-10-22 (`old-designs:design/RimMandrake/biome_owner_cards_2026-10-22.md`): port the Hutt
 Cartel egg black market and the Wildsteam weaver caravan into the Webwork's campaign patch layer, then cut
 `mandrake.rut.shokkweaveeconomy`.
 

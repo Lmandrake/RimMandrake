@@ -1,7 +1,7 @@
 # BAZAAR_WINDOW_GRID_1 — The Bazaar window + grid parity (slice 1)
 
 Filed by BENCH, 2026-09-13. The Bazaar is ruled:
-`design/RimMandrake/bazaar_trade_window_design.md` — read §2 (architecture)
+`old-designs:design/RimMandrake/bazaar_trade_window_design.md` — read §2 (architecture)
 before anything. model: opus (the Harmony seam and IMGUI grid are the whole
 risk surface).
 

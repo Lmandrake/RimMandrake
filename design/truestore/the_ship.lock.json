@@ -38,6 +38,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md"
    ]
+  },
+  {
+   "at": "2026-12-29T00:22:44Z",
+   "changed": [
+    "design/RimMandrake/biome_rulings.md"
+   ]
   }
  ],
  "statements": [
@@ -1972,7 +1978,7 @@
     "BIOMES:145": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
-      "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
+      "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `old-designs:design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
      ]
     },
     "HISWORDS:2765": {

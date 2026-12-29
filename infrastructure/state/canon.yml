@@ -456,10 +456,10 @@ temperature_curves:
     7f.alienworlds Source/FieldPatcher.cs. Both mods active in ModsConfig.
     Read from source 2026-08-20 — CONFIRMED, not inferred.
   known_defects:
-    - "design/Jawa/worldbuilding/tidally_locked_world.md:162 — labels x=0.5 (+14) 'this is the terminator'. It is arc 45°."
-    - "design/Jawa/worldbuilding/tidally_locked_world.md:351-352 — 'the axis: latitude, with 0.5 = +14 = the terminator'. Wrong on both counts."
-    - "design/Jawa/worldbuilding/tidally_locked_world.md:453-454 — calls x=1.0 (-37) 'nightside'. x=1.0 IS the terminator."
-    - "design/Jawa/worldbuilding/hydrology_and_fire_ecology.md:528-531 — inherits all of it and concludes 'the active planet curve already agrees'. It does not agree; it is simply unable to reach us."
+    - "old-designs:design/Jawa/worldbuilding/tidally_locked_world.md:162 — labels x=0.5 (+14) 'this is the terminator'. It is arc 45°."
+    - "old-designs:design/Jawa/worldbuilding/tidally_locked_world.md:351-352 — 'the axis: latitude, with 0.5 = +14 = the terminator'. Wrong on both counts."
+    - "old-designs:design/Jawa/worldbuilding/tidally_locked_world.md:453-454 — calls x=1.0 (-37) 'nightside'. x=1.0 IS the terminator."
+    - "old-designs:design/Jawa/worldbuilding/hydrology_and_fire_ecology.md:528-531 — inherits all of it and concludes 'the active planet curve already agrees'. It does not agree; it is simply unable to reach us."
   # ✅ design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:74-83 is CORRECT and is the
   # only file that had it right: it tabulates the mod's curve at arc 0/90/180 as
   # +70/−37/−80 against ours at +70/+14/−80. Cite that table, not the other three.
@@ -475,7 +475,7 @@ factions:
     and is kept (queue item MECHANOIDS_STAY_ON_1). 12 + 1 = 13.
   cut: [UnboundHive]
   cut_src: >
-    design/Jawa/worldbuilding/FACTION_SPEC.md:49 and :331 strike it through, :55 says
+    old-designs:design/Jawa/worldbuilding/FACTION_SPEC.md:49 and :331 strike it through, :55 says
     "the Unbound Hive is cut". It holds no settlement on the map. ⚠️ FACTION_SPEC.md:59
     keeps it "as a thing in the world" — cut as a FACTION, not erased as a creature.
   cut_landed_on_disk: true
@@ -567,13 +567,13 @@ species:
   alien_race_thingdefs_src: "We ship xenotypes, not ThingDef_AlienRace. Zero under src/."
   denominators:
     outer_rim_on_disk: {value: 42, means: "Star Wars species shipped by Outer Rim – Galactic Diversity",
-                        src: "design/Jawa/mods/cherry_picker_killlist.md:207"}
+                        src: "old-designs:design/Jawa/mods/cherry_picker_killlist.md:207"}
     art_audit_subset:  {value: 44, means: "xenotypes reviewed in the Droid Depot + Galactic Diversity art audit",
                         src: "design/RimMandrake/graphics_overhaul_protocol.md:310"}
     btd_roster:        {value: 70, means: "xenotypes in the BTD mod — the working roster, and the number most docs mean",
-                        src: "design/Jawa/worldbuilding/faction_stage3_buildable_spec.md:42"}
+                        src: "old-designs:design/Jawa/worldbuilding/faction_stage3_buildable_spec.md:42"}
     distinct_available: {value: 79, means: "mechanically distinct Star Wars species available across all installed mods",
-                        src: "design/Jawa/worldbuilding/faction_stage3_buildable_spec.md:131"}
+                        src: "old-designs:design/Jawa/worldbuilding/faction_stage3_buildable_spec.md:131"}
   not_found: [54]
   not_found_src: >
     Zero occurrences in design/ for 54, 2026-08-20.
@@ -586,10 +586,10 @@ species:
   # (`faction_equipment_guidance.md:27`'s "80 × 12 = 960" IS pawnkinds-per-faction
   # arithmetic in a blockquote, and remains a non-hit.)
   untraced:
-    - {value: 80, means: "species across 172 defs", src: "design/Jawa/worldbuilding/cherrypick_inbox.md:78",
+    - {value: 80, means: "species across 172 defs", src: "old-designs:design/Jawa/worldbuilding/cherrypick_inbox.md:78",
        note: "denominator never stated; nobody has re-derived it"}
     - {value: 70, means: "species researched from Wookieepedia wikitext",
-       src: "design/Jawa/worldbuilding/faction_equipment_guidance.md:98",
+       src: "old-designs:design/Jawa/worldbuilding/faction_equipment_guidance.md:98",
        note: "a count of ARTICLES READ, which is not a count of anything on disk"}
 
 # ===========================================================================
@@ -599,7 +599,7 @@ biomes:
   survivors: 36
   survivors_src: >
     The owner reviewed all 66 BiomeDefs and cut 30, leaving 36
-    (design/Jawa/worldbuilding/biome_review_comments.md:3-4, confirmed at
+    (old-designs:design/Jawa/worldbuilding/biome_review_comments.md:3-4, confirmed at
     design/Jawa/PLANT_GROWTH_SPEC.md:101 "30 cut of 66").
   base_defs: 66
   base_defs_as_of: 2026-08-15
@@ -760,7 +760,7 @@ bestiary:
   status: aspirational
   src: >
     🔴 Corrected 2026-08-20 — the figure carried everywhere was 78 and it undercounts.
-    Two independent extractions of design/Jawa/worldbuilding/Alien_Bestiary.md agree on
+    Two independent extractions of old-designs:design/Jawa/worldbuilding/Alien_Bestiary.md agree on
     108, and the file's own header says so: "all 104 VGE creatures plus the four special
     outputs" = 108. The 78 came from parsing only the tables sharing one header row;
     §3.12–§3.14 use different headers and were skipped.
@@ -1043,7 +1043,7 @@ ruled:
       "we should not be turning off Mech weaponry"). ⛔ Do not read that narrow reversal as
       a broad one.
     superseded:
-      - "design/RimMandrake/Custom_World.md:110 — a 2026-08-03 audit recommending AGAINST
+      - "old-designs:design/RimMandrake/Custom_World.md:110 — a 2026-08-03 audit recommending AGAINST
          amputation, 'keep vanilla for the low end'. Sound reasoning, overruled on theme."
       - "design/Jawa/mods/required_mods.md:730 — 'v1's floor is vanilla low-tech', 2026-08-15.
          Ambiguous between neolithic and industrial; it meant neolithic."
@@ -1116,7 +1116,7 @@ cut_vs_painted:
 # THE GALACTIC EMPIRE — three contested values, settled 2026-08-21 by DECIDE
 # ---------------------------------------------------------------------------
 # The vessel is vanilla `Empire` (Royalty). The audit is
-# design/Jawa/worldbuilding/EMPIRE_GAP_AUDIT.md. These three were each asserted
+# old-designs:design/Jawa/worldbuilding/EMPIRE_GAP_AUDIT.md. These three were each asserted
 # two different ways across the design tier; each is settled against a file that
 # actually ships, not against whichever number appeared more often.
 # ===========================================================================
@@ -1227,7 +1227,7 @@ turrets:
     similar personal weapon). So a 2x2 laser turret should be 16 times as
     powerful as the largest most similar technology personal weapon." Scale is
     meant to be awesome: 3x3 = 81x, 5x5 = 625x, 7x7 = 2401x. Forms of harm per
-    design/Jawa/worldbuilding/setting_physics.md; measured per-family anchors
+    old-designs:design/Jawa/worldbuilding/setting_physics.md; measured per-family anchors
     recorded in turret_register.json (anchors key). Living turrets and gravitic
     shockwave pieces have no honest anchor - scaled by fiat when normalized. How a clan gets a turbolaser: arms_rulings_2026_12_27, at the end of this file.
   official_roster:
@@ -1467,7 +1467,7 @@ research_tree:
     (NEW 17th-authored, see antiquities: below) / The Rites / The Junker
     Yards / The Foundry Hive / The Ascendant Ladder / The Unbolting.
     THE WAKING MIND IS FOLDED into The Unbolting as "minds you make"
-    (ruled after design/Jawa/waking_mind_ai_deep_dive.md: its 10 rows were
+    (ruled after old-designs:design/Jawa/waking_mind_ai_deep_dive.md: its 10 rows were
     comms hardware + the RimAI ladder; Droidworks brings no research rows)
     PLUS a 3-row "Tenancy" thread re-described in The Utinni's tab,
     description-only - two tabs telling one argument from both ends.
@@ -1525,7 +1525,7 @@ ownership_fabric:
     Lua DISTRICTS composed per named settlement. Build order: colony side
     first; Junkers pilot town. Visit Settlements = study-and-replace,
     retires when our loop lands. Spec:
-    design/Jawa/ownership_settlement_spec.md
+    old-designs:design/Jawa/ownership_settlement_spec.md
 droid_system:
   build_greenlit: true
   src: >
@@ -1538,7 +1538,7 @@ droid_system:
     §8 opens now closed (three were already ruled 2026-08-29: name
     Droidworks, chassis-family granularity, JDS Separatists capturable).
     Un-parks DROID_SYSTEM_BUILD_1 and DROID_DONOR_PATCH_GATE_1.
-    Spec: design/Jawa/droid_system_build_spec.md
+    Spec: old-designs:design/Jawa/droid_system_build_spec.md
 wrecked_machines:
   resurrected: true
   src: >
@@ -1554,7 +1554,7 @@ wrecked_machines:
     withheld above a size/advancement line, tuned in data); wreck-study rides
     RR-as-substrate; techprints follow the faction-held access classes;
     building-theft via a Droidworks heavy hauler emitting ownership-fabric
-    TakingEvents. Spec: design/Jawa/wrecked_machines_resurrection.md
+    TakingEvents. Spec: old-designs:design/Jawa/wrecked_machines_resurrection.md
 royalty:
   dead_ruled: true
   dead_src: >
@@ -2000,7 +2000,7 @@ rakata:
     sleeper backstories, revelation via ASSAILANT_FLESH_DUNGEON_1; the Utinni
     is tyrant technology. Register guard: tyranny is revealed content - never
     ambient in pre-reveal bios/tooltips. Full text:
-    design/Jawa/worldbuilding/ANCIENTS_AS_RAKATA_SPEC.md "the dark half".
+    old-designs:design/Jawa/worldbuilding/ANCIENTS_AS_RAKATA_SPEC.md "the dark half".
   reclamation_ruled: true
   reclamation_src: >
     Owner, 2026-09-04, card G4, choosing BOTH offered options: the VOICE
@@ -2079,7 +2079,7 @@ antiquities:
   src: >
     Owner, 2026-09-04, his own concept ("A research tree concept I will call
     antiquities") given whole and then expanded across two sittings; design
-    of record: design/Jawa/antiquities_design.md (all four original cards +
+    of record: old-designs:design/Jawa/antiquities_design.md (all four original cards +
     the comment pass ingested). THE SYSTEM: the ancients wrote nothing down
     except on everything they made (the Doctrine of the Unwritten - art was
     the one thing the Assailant could not parse); every urn/stele/gravegood
@@ -2228,7 +2228,7 @@ rust_cathedral:
     almost too good to be true if taken, and it begins to work") - until
     the Empire catches wind of it and utterly destroys their settlements.
     "Genosians just don't understand politics at all." Fourth entry in
-    design/Jawa/faction_semipermanent_bases_seed.md, tragic and temporary
+    old-designs:design/Jawa/faction_semipermanent_bases_seed.md, tragic and temporary
     by design. The formal Hive-Enclave alliance stands and sharpens:
     allying with the god's favored pets is the closest to the god the Hive
     has ever been allowed.
@@ -2388,7 +2388,7 @@ planetary_wind:
   ruled: true
   src: >
     Owner, 2026-09-07 (freeze ruling R4,
-    design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md), stated
+    old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md), stated
     again 2026-11-30: "for our Utinni setting, there is an overall wind that
     flows from the terminator to the sub-solar point (along the ground)
     because the air is so violently heated and raised at the sub-solar point.

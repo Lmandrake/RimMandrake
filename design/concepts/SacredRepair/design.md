@@ -2,7 +2,7 @@
 
 **Status:** admitted to the Maturation Pipeline at Design Version 0.1.0 (2026-12-15, item `RIMMANDRAKE_DESIGN_UTINNI_HOLY_REPAIR_AFTER_GENERIC`), after generic `WreckedMachines` 0.1.0 locked (2026-11-27, commit `063eb68488`) and passed (2026-12-13). **Everything below "What already exists" is a design proposal for the formal Designer pass (Stages 0–5); nothing here locks bars or moves any bar of generic `WreckedMachines` 0.1.0.**
 
-**Who reads this next:** a formal Designer run on `design/concepts/SacredRepair/` reads this page alongside the older fiction inputs (`design/Jawa/worldbuilding/ship_deck_plan.md`, `design/Jawa/wrecked_machines_resurrection.md`, `src/RimMandrake/WreckedMachines/V2.md`, `design/Jawa/devotional_sacrifice_catalog.md`, `design/Jawa/first_contact_chains.md`, `design/Jawa/salvation_engine_build_spec.md`) and verifies every source claim against disk.
+**Who reads this next:** a formal Designer run on `design/concepts/SacredRepair/` reads this page alongside the older fiction inputs (`old-designs:design/Jawa/worldbuilding/ship_deck_plan.md`, `old-designs:design/Jawa/wrecked_machines_resurrection.md`, `src/RimMandrake/WreckedMachines/V2.md`, `old-designs:design/Jawa/devotional_sacrifice_catalog.md`, `design/Jawa/first_contact_chains.md`, `old-designs:design/Jawa/salvation_engine_build_spec.md`) and verifies every source claim against disk.
 
 ---
 
@@ -36,8 +36,8 @@ Note on `rimflow namecheck`: `rimflow namecheck` validates ledger ticket IDs (`U
   > "Giving the \"smelter first\" is an Utinni-tier decision independent of this mod about machine availability."
 - **2026-11-26 10:39 PM PST (`OWNER:1795761550785045693`, on Ancient Components):**
   > "Only found in ruins or via plot"
-- **2026-08-06 (`design/Jawa/worldbuilding/ship_deck_plan.md` §1 DECIDE A — SACRED SCRAP ruling, historical pre-Maturation doc):** destroyed/derelict factory machines on the ship are sacred scrap that cannot be cleared, deconstructed, or reprocessed for a material windfall until repaired; they must be restored in place.
-- **2026-08-31 (`design/Jawa/wrecked_machines_resurrection.md` — historical pre-Maturation doc):**
+- **2026-08-06 (`old-designs:design/Jawa/worldbuilding/ship_deck_plan.md` §1 DECIDE A — SACRED SCRAP ruling, historical pre-Maturation doc):** destroyed/derelict factory machines on the ship are sacred scrap that cannot be cleared, deconstructed, or reprocessed for a material windfall until repaired; they must be restored in place.
+- **2026-08-31 (`old-designs:design/Jawa/wrecked_machines_resurrection.md` — historical pre-Maturation doc):**
   > "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do."
   Same doc §4: *"Sacred scrap returns as a CLAN rule, not an engine rule... wrecks are deconstruct-forbidden by policy for colonists (ideology precept / restriction), not by def — the engine stays simple, the reverence stays real, outsiders looting YOUR wrecks stays possible (they don't share the faith)."*
 - **Conductor delegated calls (`CONDUCTOR:1795106957887418537`, `CONDUCTOR:1795106994878118341`, Evidence-for-Ask — not the user's words):** the Utinni specialization is a separate RimUtinni-tier mod designed after generic `WreckedMachines` 0.1.0 locks; it moves none of `WreckedMachines` 0.1.0's bars.

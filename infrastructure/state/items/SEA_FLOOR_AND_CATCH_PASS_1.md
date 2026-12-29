@@ -41,7 +41,7 @@ that become the one `mandrake.rm.terminalbiomes` mod (§7 Q1 ruling), so this pa
 
 ## ⛔ This is an EXTENSION of `FISH_BESTIARY_BUILD_1`, not a new programme
 
-🔑 **Read that item and `design/Jawa/worldbuilding/fish_bestiary_commission_2026-09-10.md`
+🔑 **Read that item and `old-designs:design/Jawa/worldbuilding/fish_bestiary_commission_2026-09-10.md`
 first.** The catch half is a ratified, part-built programme — 32 `RUT_` species across 8
 registers on 7 waters, 4 prize items, 6 rare-catch tables, six waves done, every §6 question
 already ruled 2026-09-18. Do **not** re-derive a catch design; the gap his ruling names is the

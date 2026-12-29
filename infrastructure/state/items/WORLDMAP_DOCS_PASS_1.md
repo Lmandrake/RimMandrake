@@ -6,7 +6,7 @@ today's world, then card only still-true rows.* Triage 2026-10-29 (Conductor): t
 
 ## spec
 
-1. Re-audit `design/Jawa/worldbuilding/REGIONS_THAT_LIE.md` (2026-08-23, 13 of 71 regions "lie")
+1. Re-audit `old-designs:design/Jawa/worldbuilding/REGIONS_THAT_LIE.md` (2026-08-23, 13 of 71 regions "lie")
    against **the painted worldmap**, which is the 2026-10-20 dev world:
    `world/paint_inputs_2026-10-20/ASHKARR_WORLDMAP_tiles.csv` plus its render report
    (`design/RimMandrake/biome_rulings.md`, "The painted worldmap answers which biomes exist",

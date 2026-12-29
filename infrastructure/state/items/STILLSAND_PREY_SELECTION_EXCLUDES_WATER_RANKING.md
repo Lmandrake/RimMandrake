@@ -7,7 +7,7 @@ Filed by BENCH in Designer run rm-role-designercodex-1794826273. Parent RIMMANDR
 file: src/RimMandrake/Stillsand/Source/RM_SandLeviathan.cs
 file: src/RimMandrake/Stillsand/Source/Kernel/RM_LeviathanKernel.cs
 file: src/RimMandrake/Stillsand/validation.py
-file: design/concepts/Stillsand/stage2_edges.md
+file: old-designs:design/concepts/Stillsand/stage2_edges.md
 
 ## spec
 

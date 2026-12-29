@@ -137,13 +137,13 @@ via Fetcher. Article HTML is Cloudflare-walled; the API is not.
 
 ## 🔴 Repo-versus-canon conflicts found
 
-- **`design/Jawa/worldbuilding/droid_taxonomy.md` organises droids by SOURCE MOD**
+- **`old-designs:design/Jawa/worldbuilding/droid_taxonomy.md` organises droids by SOURCE MOD**
   (KotOR rogue droids / JDS Separatists / Outer Rim Depot) — a mod-provenance
   taxonomy, not a canon one. Canon organises droids two ways at once: by
   **degree** (first through fifth) and by **function class** (astromech, protocol,
   battle, probe, labor…). Neither canon axis appears in the repo's taxonomy, and
   the repo's three families cut across both. The two are not interchangeable.
-- **`design/Jawa/reconciled_lore/08_droids.md` counts "85 kinds" of droid** to be
+- **`old-designs:design/Jawa/reconciled_lore/08_droids.md` counts "85 kinds" of droid** to be
   ported to Droidworks. This index enumerates over a thousand canon droid types,
   so the repo ships well under 10% of canon breadth — the gap is the opportunity
   the owner is asking about, not an error.

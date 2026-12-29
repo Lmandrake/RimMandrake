@@ -8,7 +8,7 @@ This is a child delivery/proof specification of RIMMANDRAKE_ADMIT_FEVERWOOD_DESI
 
 ## verify
 
-Implement the following named normal proof-script entry points, their asserted starts, discriminating controls, independent observations and durable restoration from design/concepts/FeverWood/scenes.json. All are missing as complete acceptance functions today; older similar chains are partial evidence, not substitutes.
+Implement the following named normal proof-script entry points, their asserted starts, discriminating controls, independent observations and durable restoration from old-designs:design/concepts/FeverWood/scenes.json. All are missing as complete acceptance functions today; older similar chains are partial evidence, not substitutes.
 
 - src/RimMandrake/FeverWood/validation.py::scene_package_and_tiers — acceptance; requirements supported_checkout
 - src/RimMandrake/FeverWood/validation.py::scene_wrecks_and_scanner — acceptance; requirements supported_checkout
@@ -28,8 +28,8 @@ Use the future authorised runner on the declared supported lists; the filing its
 ## refs
 
 file: src/RimMandrake/FeverWood/validation.py
-file: design/concepts/FeverWood/scenes.json
-file: design/concepts/FeverWood/plan.md
+file: old-designs:design/concepts/FeverWood/scenes.json
+file: old-designs:design/concepts/FeverWood/plan.md
 
 ## dependencies
 
@@ -39,4 +39,4 @@ Use FEVERWOOD_PROOF_OBSERVATION_AND_RECOVERY before runtime acceptance; feature 
 
 settings_and_heat must enumerate every scenes.json settings_contract row by owning mod and exact setting name and perform each positive/off arm, non-default save/load and all-off/re-enable with pending debt. Existing fields and proposed_missing fields have distinct status. Missing major-feature gates are delivered by their named existing child items. Add no feature-removal assumption. Independently check canonical/full/campaign thirst-provider composition before native-water acceptance. Current FULL.LATEST still contains the unsupported DBH thirst add-on alongside FlowWorks, so an unresolved list cannot accept a drinking result. No live list is changed by this specification.
 
-Follow the acceptance assertions and per-scene settings_controls in design/concepts/FeverWood/scenes.json. This amendment keeps the item filed and leaves its status and admission ceiling in place.
+Follow the acceptance assertions and per-scene settings_controls in old-designs:design/concepts/FeverWood/scenes.json. This amendment keeps the item filed and leaves its status and admission ceiling in place.

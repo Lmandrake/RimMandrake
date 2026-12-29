@@ -91,7 +91,7 @@ head, eyeball, lid, brow, mouth, skin, animation controller). (`EmotionControlle
 `BS_InsectoidHumanoid_FourArmed`, behind a toggle (`StartupPatcher.AddFacialAnimationComps`). Then:
 - `PawnRenderTree.ParallelPreDraw` postfix **removes the vanilla `PawnRenderNode_Head` draw request** — FA
   draws the whole head itself from a blank head + layers. This is why any vanilla/gene/HAR head art on an
-  FA-drawn pawn is invisible (our docs record this: `design/Jawa/art/graphics_overhaul_protocol.md:104`).
+  FA-drawn pawn is invisible (our docs record this: `old-designs:design/Jawa/art/graphics_overhaul_protocol.md:104`).
 - `PawnRenderNode.AddChildren` postfix reorders head children so FA nodes come first.
 - `PawnRenderTree.AddChild` prefix **vetoes Biotech gene render nodes** (headbone, ears, eyes, nose) per
   settings — eyes are vetoed by default (`DrawEyesParts=false`; the user's config sets it `True`).

@@ -5,8 +5,8 @@ touched exposure from Coalescence contact. Moved out of 0.1.0 by his ruling (own
 Coalescence is next version."* The code stays built (`Building_RM_Coalescence.cs`, `RM_CoalescenceKernel.cs`); 0.1.0
 is to ship it switched off (`coalescenceEnabled`
 default false, owed build RIMMANDRAKE_BUILD_CONTAGION_DEFERRED_SWITCHES_OFF_SUITE_OPTS_IN). The moved leaves, scenes and rows are listed in
-`design/concepts/Contagion/later_version.md`; the scenes are recoverable from git at `e620e75af1`
-(`design/concepts/Contagion/scenes.json`: sc_coalescence_grows_and_breaks, sc_waiting_costs_more, sc_coalescence_forms).
+`old-designs:design/concepts/Contagion/later_version.md`; the scenes are recoverable from git at `e620e75af1`
+(`old-designs:design/concepts/Contagion/scenes.json`: sc_coalescence_grows_and_breaks, sc_waiting_costs_more, sc_coalescence_forms).
 
 ## verify
 When 0.2.0 opens: the Designer writes these back as leaves and scenes, the coverage judge finds none of the gaps below,

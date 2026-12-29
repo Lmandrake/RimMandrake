@@ -1,6 +1,6 @@
 <!-- SW_SEA_MONSTERS_ART_1 pilot — offline art only, no def written, nothing deployed.
      Source mockup: src/RimStarWars/SeaBeasts/art/mockups/opee_opt1.png (opee_opt1,
-     roster: design/Jawa/worldbuilding/sea_beasts_roster.md, size 1.4). -->
+     roster: old-designs:design/Jawa/worldbuilding/sea_beasts_roster.md, size 1.4). -->
 # Opee sea killer — facing set validation plan
 
 🔴 **The §2 LIES line below came true and is now ANSWERED.** `sea_beasts_def_spec.md`

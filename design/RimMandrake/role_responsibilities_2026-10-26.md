@@ -222,7 +222,7 @@ on sight, commit explicit paths, and log delegated calls `--why "delegated: <cla
   Operations', sub-component behaviour is FOUNDRY's; an optimization idea goes to its owner as a note. Proposals
   with kind and size (the step size is still open, so it proposes a spread); trials of accepted ones, each with a
   named metric, a measured guard, a kill date and a revert ticket (2×/week); a weekly game review for new concepts,
-  mods, merges and opportunities; keeps the innovations list `design/RimMandrake/innovations.md` (proposed /
+  mods, merges and opportunities; keeps the innovations list `old-designs:design/RimMandrake/innovations.md` (proposed /
   accepted / running / killed / adopted, one line each, his view); tends `design/V2_DREAMS.md` with the Producer
   reading it.
 - **Authority:** *"Ask first until it proves itself."* Every change is a proposal through the Conductor to him until
@@ -235,7 +235,7 @@ on sight, commit explicit paths, and log delegated calls `--why "delegated: <cla
 |---|---|---|---|---|
 | I1 | trials | started / adopted / killed per week | — | UNMEASURED: no experiment registry (`experiment_manifest.py` freezes measurement inputs; it is not a registry) |
 | I2 | process-commit share | commits whose every path is under `infrastructure/ design/ conversations/ src/RimMandrake/Utils/ src/RimMandrake/rimflow/ .claude/ skills/ Transient/` or `CLAUDE.md`, ÷ commits with files | `D:\ClaudeWork\rimmandrake\resp_register\process_share.py <since>` (to move into the repo) | MEASURED 70.3% (721 of 1,026 since 10-26 00:00 PDT); target below 61% |
-| I3 | innovations he takes | proposals he answers yes ÷ proposals shown (`design/RimMandrake/innovations.md`) | — | UNMEASURED: findings are not tagged; instrument owed is `rimflow file --kind design` plus his ruling event |
+| I3 | innovations he takes | proposals he answers yes ÷ proposals shown (`old-designs:design/RimMandrake/innovations.md`) | — | UNMEASURED: findings are not tagged; instrument owed is `rimflow file --kind design` plus his ruling event |
 
 ### Operations — keeps it running and efficient
 - **Running:** stuck processes and stale helpers; lapsed leases on doing items; disk (`scratch_reap.py`,

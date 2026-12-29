@@ -15,7 +15,7 @@ once we regenerate."*
 
 **Where they go back — the one-time planet repaint (`BIOME_PAINT_ONCE_AT_THE_END_1`):**
 
-1. The repaint is `design/Jawa/worldbuilding/WORLD_REDRAFT.md` step 4,
+1. The repaint is `old-designs:design/Jawa/worldbuilding/WORLD_REDRAFT.md` step 4,
    `src/RimMandrake/Utils/w9_run.py`. Its **stage 4b ("the derived mutators", after landmarks)**
    reads `world/ASHKARR_WORLDMAP_mutators.csv` (`tile,mutators`, `;`-separated) and adds each row
    through `jawa/world_mutators_set`. **That CSV is the place to restore them**, before the run.

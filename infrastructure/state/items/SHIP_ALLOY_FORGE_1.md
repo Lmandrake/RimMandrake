@@ -1,7 +1,7 @@
 # SHIP_ALLOY_FORGE_1 — the alloy forge aboard, with progressive unlocks
 
 ## spec
-Spec: `design/RimMandrake/canon_materials_design_2026-10-09.md` §3.2, §3.3, §3.4. Owner, typed 2026-10-09:
+Spec: `old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md` §3.2, §3.3, §3.4. Owner, typed 2026-10-09:
 *"Yes, I think we will need an alloy forge. Maybe even earlier, but the recipies will unlock later in the game
 for more difficult alloys. Durasteel earlier, plasteel later..."*; and, as a question on a card: *"Re-melt
 salvage, but durasteel is just steel + a mineral, so that seems like it could fit on the ship smelter too?"*
@@ -11,7 +11,7 @@ Parent: CANON_MATERIALS_BUILD_1 (which defines `RSW_Durasteel` and removes the o
 `VFEFactory_AlloyPlasteel` process (steel + chemfuel + gold → 5 plasteel), `ProcessDefs_AlloyForge.xml`,
 workshop 3686924415; ship tooling names it (`src/RimMandrake/Utils/rimbench/shipbuild.py`). The exported ship
 (`The_Utinni.xml`) has `VFEFactory_AutomatedSmelter` and no alloy forge. The deck plan places an alloy forge in
-Wing E (`design/Jawa/worldbuilding/ship_deck_plan.md`).
+Wing E (`old-designs:design/Jawa/worldbuilding/ship_deck_plan.md`).
 
 1. The alloy forge is reachable early (research, cost) and its recipes unlock progressively: durasteel early,
    plasteel late. Exotic metals (duranium, beskar, cortosis) are never forged.

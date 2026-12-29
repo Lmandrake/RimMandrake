@@ -148,7 +148,7 @@ Proposed play rules (each a card or a default, §5):
   doubling at 4 m and again at 8 m. "The big one lives in the deep middle" then holds true, and a player who digs an
   8 m reservoir and connects it gets a deep-water catch.
 - **Seas are different and already ruled.** On a land map beside one of our seas, the shore catch is that sea's
-  `fishTypes`, laid by the `RM_SeaCoast` mutator (`design/RimMandrake/sea_shore_mutator_spec.md` §0). Every one of
+  `fishTypes`, laid by the `RM_SeaCoast` mutator (`old-designs:design/RimMandrake/sea_shore_mutator_spec.md` §0). Every one of
   those fish is **also alive on the sea floor**, which is reached by ship (rulings in §4). The sea's depth on the land
   map is a picture and a readout only: no depth band changes a sea's catch, because the floor is a separate place.
 - **Inland lakes are not seas.** The "every fishable is alive in the depths" ruling names **seas** (*"this is true for

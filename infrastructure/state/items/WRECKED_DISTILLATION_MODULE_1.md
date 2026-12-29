@@ -3,7 +3,7 @@
 Filed by BENCH, 2026-09-13 (owner, verbatim intent: the crashed ship's
 Wrecked Machines "should now include a Distillation system that produces
 clean water out of the appropriate sources (e.g. not oil)").
-Design: `design/RimMandrake/liquids_framework_design.md` §4/§5.
+Design: `old-designs:design/RimMandrake/liquids_framework_design.md` §4/§5.
 
 ## spec
 

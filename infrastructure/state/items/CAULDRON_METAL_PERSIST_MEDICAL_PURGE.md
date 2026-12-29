@@ -6,7 +6,7 @@ Filed as stage-3 construction work from rm-role-designercodex-1794827705. Parent
 
 Persistent positive load and a playable advanced-medicine purge, including existing saved traces. Replace natural clearance with persistence and provide normal medical treatment. Account for visible and hidden traces and the reused operation failure behavior.
 
-Approved requirements: persistent_metal. Read design/concepts/Cauldron/tree.json and the complete named contracts in design/concepts/Cauldron/scenes.json. Source basis: OWNER:1794373071501926623, src/RimMandrake/Cauldron/Defs/HediffDefs/RM_VentMetalLoad.xml.
+Approved requirements: persistent_metal. Read old-designs:design/concepts/Cauldron/tree.json and the complete named contracts in old-designs:design/concepts/Cauldron/scenes.json. Source basis: OWNER:1794373071501926623, src/RimMandrake/Cauldron/Defs/HediffDefs/RM_VentMetalLoad.xml.
 
 ## Verify
 

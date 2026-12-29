@@ -1,6 +1,6 @@
 # DIRECT_SUN_LIVE_VERIFY_ANGLE_NOT_BIOME — live rows for Direct Sun
 
-Design: `design/RimMandrake/unified_direct_sun_heat_2026-10-19.md` §6. Blocked on
+Design: `old-designs:design/RimMandrake/unified_direct_sun_heat_2026-10-19.md` §6. Blocked on
 `DIRECT_SUN_UNIFY_GEOMETRY_ALONE_DECIDES`. Replaces `SOLAR_HEAT_EXPOSURE_1` (its built shade grid,
 sun pathing and rest-dash-rest stay; its per-biome heat kinds are ruled out, so its owed live rows
 move here). Nothing here is built or verified.

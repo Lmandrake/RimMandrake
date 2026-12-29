@@ -2,7 +2,7 @@
 
 ## spec
 
-Filed from `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row SC-5 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: Validation chain steps using the bridge save/load. Scarlands/validation.py has one save/load leg only (lacquered cloak); WARSCAR_VALIDATION_FIDELITY_1 does not cover reloads. Write the steps and their state reads offline; the run itself is an acceptance sitting.
+Filed from `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row SC-5 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: Validation chain steps using the bridge save/load. Scarlands/validation.py has one save/load leg only (lacquered cloak); WARSCAR_VALIDATION_FIDELITY_1 does not cover reloads. Write the steps and their state reads offline; the run itself is an acceptance sitting.
 
 The row:
 

@@ -3,9 +3,9 @@
 Written 2026-11-27 by BENCH, item `RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE`, on the Conductor's brief.
 **Everything below "What exists" is a PROPOSAL for the Designer stage and the owner.** The Designer's Lock step sets the
 bars; nothing here is a lock. Design inputs (written before the pipeline; input, not settled):
-`design/RimMandrake/unified_direct_sun_heat_2026-10-19.md` (the ruled model DS1-DS8),
-`design/RimMandrake/tree_shade_model_2026-10-19.md` (the crown model and its adopt-or-fall-back test T1-T6),
-`design/RimMandrake/sun_and_shade_modularity_2026-10-19.md` (where the code lives and ships),
+`old-designs:design/RimMandrake/unified_direct_sun_heat_2026-10-19.md` (the ruled model DS1-DS8),
+`old-designs:design/RimMandrake/tree_shade_model_2026-10-19.md` (the crown model and its adopt-or-fall-back test T1-T6),
+`old-designs:design/RimMandrake/sun_and_shade_modularity_2026-10-19.md` (where the code lives and ships),
 `design/RimMandrake/shadecraft_lessons_design_2026-10-31.md` (shade gear learned by study). The standing rule:
 `design/RimMandrake/standing_rulings.md` §Direct Sun. The binding principles: `GUIDING_PRINCIPLES.md`.
 

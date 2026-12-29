@@ -1,6 +1,6 @@
 # FEVERWOOD_LIMB_LINGER_CAP_1 — the pool breathes
 
-Source: `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row FV-1 (owner card 2026-10-08: queue all batches).
+Source: `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row FV-1 (owner card 2026-10-08: queue all batches).
 
 ## what
 Feelers and sentinels never acted and left only when hurt, so a quiet pool filled with limbs and a standing

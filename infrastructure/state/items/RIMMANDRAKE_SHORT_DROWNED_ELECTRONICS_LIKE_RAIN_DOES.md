@@ -12,7 +12,7 @@ The game code to borrow is `RimWorld.ShortCircuitUtility.TryShortCircuitInRain(T
 
 The work:
 - Call it, at the rain cadence, for each such building whose live part is under a conductive liquid (water and brine yes; oil and tar no; the list is a design choice).
-- Prior notes on rain shorts: `design/RimMandrake/fulgurite_lightning_design_pass_2026-10-15.md` lines 39-46.
+- Prior notes on rain shorts: `old-designs:design/RimMandrake/fulgurite_lightning_design_pass_2026-10-15.md` lines 39-46.
 
 Design Version class: Divergent (next version), in his own words.
 

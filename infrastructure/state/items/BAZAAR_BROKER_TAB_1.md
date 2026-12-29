@@ -1,6 +1,6 @@
 # BAZAAR_BROKER_TAB_1 — the bulk-liquid Broker tab (slice 4)
 
-Filed by BENCH, 2026-09-13. Spec: `design/RimMandrake/bazaar_trade_window_design.md`
+Filed by BENCH, 2026-09-13. Spec: `old-designs:design/RimMandrake/bazaar_trade_window_design.md`
 §2 (Broker tab) — this is the merge target of the liquids framework's broker
 ruling (LIQUID_LOGISTICS_MOD_1 step 5 renders here; Logistics owns the
 hardware and data API, this tab owns the UI).

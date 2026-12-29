@@ -16,7 +16,7 @@ from the cited file or the ledger) or INFERRED (my reasoning from those numbers)
 
 ## Short version
 
-> **Prerequisite added 2026-10-15 ~19:30 PDT (owner):** *"since we're about ready to retire two entire art mods and maybe some more, we should finish THAT before we try to review any biomes beyond the Pyrelands."* The sprint now opens with Phase 0, which retires Star Wars Animal Collection and Alpha Animals, with Alpha Biomes as a candidate. Its sequence, its gate and the shifted calendar (sign-off now about 10-27 to 10-29) are in `design/RimMandrake/biome_sprint_kickoff_2026-10-15.md` §0.5 and §4.
+> **Prerequisite added 2026-10-15 ~19:30 PDT (owner):** *"since we're about ready to retire two entire art mods and maybe some more, we should finish THAT before we try to review any biomes beyond the Pyrelands."* The sprint now opens with Phase 0, which retires Star Wars Animal Collection and Alpha Animals, with Alpha Biomes as a candidate. Its sequence, its gate and the shifted calendar (sign-off now about 10-27 to 10-29) are in `old-designs:design/RimMandrake/biome_sprint_kickoff_2026-10-15.md` §0.5 and §4.
 
 1. **Consolidation: yes, it is done, and the pilot already used it.** All 24 biomes and their 6 engine/extra entries are
    composed into ONE mod, *RimMandrake: Baroque Biomes* (`mandrake.rm.biomes`; 30 entries in
@@ -76,7 +76,7 @@ the handoff `infrastructure/state/handoffs/BENCH_HANDOFF_202610151936.md`, `desi
 
 - **His request (MEASURED).** `design/RimMandrake/biome_mod_architecture.md` Q17, ruled by card on 2026-09-27: he proposed
   *"a single RimMandrake.Biomes mod that players can configure/select from like AlphaBiomes does"*, noting *"it might be
-  simpler"*. The name is his coinage. `design/RimMandrake/biome_mod_unification_spec.md` §8 Q1: **"RimMandrake: Baroque
+  simpler"*. The name is his coinage. `old-designs:design/RimMandrake/biome_mod_unification_spec.md` §8 Q1: **"RimMandrake: Baroque
   Biomes"**, packageId `mandrake.rm.biomes`. It was executed on 2026-09-28 in three waves (`BAROQUE_BIOMES_WAVE{1,2,3}_*`).
   At that point 29 entries were live and three cold loads were clean.
 - **What it holds today (MEASURED).** `src/RimMandrake/Biomes.compose.json` has 30 entries:
@@ -277,7 +277,7 @@ background work while his packets are outstanding.
 
 ### Questions for S0 (card-ready)
 
-> **Owner picked Option 2 ("Three biomes deep") by card on 2026-10-15.** Kickoff packet, with criteria lists, the design-call cards, the LeaningScrub art status and the schedule: `design/RimMandrake/biome_sprint_kickoff_2026-10-15.md`.
+> **Owner picked Option 2 ("Three biomes deep") by card on 2026-10-15.** Kickoff packet, with criteria lists, the design-call cards, the LeaningScrub art status and the schedule: `old-designs:design/RimMandrake/biome_sprint_kickoff_2026-10-15.md`.
 
 1. Which option: 1, 2 or 3?
 2. For each design call in the packet: rule it, take the recommended answer, or defer it out of this sprint?

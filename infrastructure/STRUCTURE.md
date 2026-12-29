@@ -96,7 +96,7 @@ material we did not write (→ `research/`), **anything a machine generates**.
 
 | Path | Holds |
 |---|---|
-| `design/Jawa/concept.md`, `build_plan.md` | The campaign premise, and the build order above everything else. |
+| `old-designs:design/Jawa/concept.md`, `build_plan.md` | The campaign premise, and the build order above everything else. |
 | `design/Jawa/worldbuilding/` | The world, ship, xenotype, factions, biomes, droids, water and physics doctrine. |
 | `design/Jawa/worldbuilding/data/` | Hand-kept data that backs those specs (`mech_inventory.json`). |
 | `design/Jawa/worldbuilding/review/` | HTML registers rendered for the user review: biomes, species, mechs, anomalies. |

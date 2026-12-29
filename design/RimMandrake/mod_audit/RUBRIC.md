@@ -172,7 +172,7 @@ discipline. They are illustrations, not rulings; the stage-1 assessor of the own
           "functionality": "world customisation editor ('This mod allows to customize worlds.'); one DLL with Harmony and a settings screen (dll_flags); 16 static ctors",
           "art": "35 images, 78.4 MB decoded estimate (INFERRED)", "confidence": "MEASURED"},
  "verdict": "KEEP-TEMPORARILY-THEN-PHASE-OUT",
- "verdict_reason": "It is an authoring tool for the one hand-made world (design/Jawa/worldbuilding/fall_line_major_region_label.md says labels were authored with it), and players never generate or edit worlds (brief §2: no worldgen; players receive the frozen savegame). It is needed while the world is being authored and painted (the planet is painted once, at the end), and has no player-facing purpose after that. Nothing in the universe depends on it (dependants: []).",
+ "verdict_reason": "It is an authoring tool for the one hand-made world (old-designs:design/Jawa/worldbuilding/fall_line_major_region_label.md says labels were authored with it), and players never generate or edit worlds (brief §2: no worldgen; players receive the frozen savegame). It is needed while the world is being authored and painted (the planet is painted once, at the end), and has no player-facing purpose after that. Nothing in the universe depends on it (dependants: []).",
  "verdict_confidence": "INFERRED",
  "holds_it_in": ["world authoring until the final paint pass", "its FeatureDef/WorldObjectDef may be referenced by the world save: UNMEASURED"],
  "replacement_path": "unfiled: WORLDBUILDER_RETIRE_AFTER_PAINT_ONCE",
@@ -181,6 +181,6 @@ discipline. They are illustrations, not rulings; the stage-1 assessor of the own
  "source": {"available": "yes", "url": "https://github.com/fernyrepos/Worldbuilder", "kind": "github", "license": null, "last_push": "2026-09-12", "confidence": "MEASURED"},
  "fit": "neutral", "fit_reason": "Tooling for the owner's authoring, not player content; brief §2 (no worldgen) makes it dissonant only if exposed to players.",
  "retirement_cost": {"dependants": [], "save_placement": "UNMEASURED (world features in the frozen world)", "parentname_risk": "none known"},
- "open_questions": ["design/Jawa/worldbuilding/SCENARIO_SETTINGS_SPEC.md says ferny.Worldbuilder is NOT in activeMods, but FULL.LATEST lists it at position 372: doc or list is stale (do not resolve here)."],
+ "open_questions": ["old-designs:design/Jawa/worldbuilding/SCENARIO_SETTINGS_SPEC.md says ferny.Worldbuilder is NOT in activeMods, but FULL.LATEST lists it at position 372: doc or list is stale (do not resolve here)."],
  "card_worthy": true}
 ```

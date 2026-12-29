@@ -8,11 +8,11 @@ His marks, all of them (read from the sheet as saved 9:02 PM PST; five cells):
 
 | mod | id | proposed | his mark | file |
 |---|---|---|---|---|
-| Abyss | fold_lamp | 0.2.0 | 0.1.0 | `design/concepts/Abyss/cleanse/owner_marks.md` |
+| Abyss | fold_lamp | 0.2.0 | 0.1.0 | `old-designs:design/concepts/Abyss/cleanse/owner_marks.md` |
 | Abyss | vine_turning | 0.2.0 | 0.1.0 | same |
 | Abyss | glowberry_item | 0.2.0 | 0.1.0 | same |
 | Abyss | fishery of creepy dark creatures (new; noted on biome_body) | not authored | 0.1.0 | same |
-| TheRot | pleasure_brew | DROP | 0.1.0 | `design/concepts/TheRot/cleanse/owner_marks.md` |
+| TheRot | pleasure_brew | DROP | 0.1.0 | `old-designs:design/concepts/TheRot/cleanse/owner_marks.md` |
 
 Abyss `heat_observation` stays 0.2.0: he withdrew a DROP ("We'll make that determination later.").
 

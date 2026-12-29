@@ -1,6 +1,6 @@
 <!-- status: SW_SEA_MONSTERS_ART_1 art state. 18 of 18 shipping facing sets exist.
-     Roster (RULED): design/Jawa/worldbuilding/sea_beasts_roster.md ·
-     def spec (drawSize): design/Jawa/worldbuilding/sea_beasts_def_spec.md §5 -->
+     Roster (RULED): old-designs:design/Jawa/worldbuilding/sea_beasts_roster.md ·
+     def spec (drawSize): old-designs:design/Jawa/worldbuilding/sea_beasts_def_spec.md §5 -->
 # Sea beast facings — what exists
 
 One folder per creature: `<Slug>/<Slug>_{south,east,north,west}.png`, a contact

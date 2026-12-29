@@ -2,7 +2,7 @@
 
 ## spec
 
-Filed from `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row EH-3 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: Adopt the shared SettingsKit (SETTINGS_SCREEN_KIT_1; build after it lands) in RM_EnvironmentalHazardsMod. The single truce-radius reset button becomes the per-section reset. FeverWood follows as its own pass.
+Filed from `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row EH-3 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: Adopt the shared SettingsKit (SETTINGS_SCREEN_KIT_1; build after it lands) in RM_EnvironmentalHazardsMod. The single truce-radius reset button becomes the per-section reset. FeverWood follows as its own pass.
 
 The row:
 

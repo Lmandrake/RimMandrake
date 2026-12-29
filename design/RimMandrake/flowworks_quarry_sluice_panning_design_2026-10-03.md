@@ -16,13 +16,13 @@ a river..."*
 Rulings it must obey (all 2026-10-03, on `MINERALS_WHERE_THEY_BELONG_1`):
 
 - Quarries yield **only local materials**, like the deep drill/scanner.
-- The **mineral abundance registry** (`design/RimMandrake/mineral_abundance_registry_design_2026-10-03.md`,
+- The **mineral abundance registry** (`old-designs:design/RimMandrake/mineral_abundance_registry_design_2026-10-03.md`,
   draft CSV `design/RimMandrake/mineral_abundance_registry_2026-10-03.csv`) is the one source of what a
   biome holds. Settings unit is **deposits per map**. Per-biome numbers are still agent GUESSES; a
   review sheet is owed before they ship.
 - An ore the registry has never heard of **behaves as its mod intended**.
 - A bare biome quarry (no quarryable row) yields **local rock chunks only**.
-- River Works (`design/RimMandrake/river_works_mod_design_2026-10-03.md`, fully ruled, reassigned to
+- River Works (`old-designs:design/RimMandrake/river_works_mod_design_2026-10-03.md`, fully ruled, reassigned to
   FOUNDRY) owns river currents, weirs, fords, the ferry, and the weir's fish/drift catch.
 
 ## 1. Inventory
@@ -84,7 +84,7 @@ FlowWorks source read directly. Sanity probe on the About sweep: "gravship" matc
 
 ### 1e. Salvaging skill (asked about)
 
-`RM_Salvaging` is **proposed, not ruled** (`design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md`
+`RM_Salvaging` is **proposed, not ruled** (`old-designs:design/RimMandrake/jawa_scavenge_system_design_2026-10-03.md`
 §4; its item `JAWA_SCAVENGE_SYSTEM_1` has not even been filed). Its identity there is *taking apart
 made things* — wrecks, machines. Panning and sluicing are taking minerals out of the ground, which is
 what Mining already means, and the canal dig already reads `MiningSpeed`.

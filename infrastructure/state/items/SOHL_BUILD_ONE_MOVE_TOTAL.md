@@ -3,7 +3,7 @@
 Sohl: the one-move animal, dormant → one lunge → spent (defs + C#). Filed by `NIGHTSIDE_ICE_NEW_LIFE_1` at ticket-out (delegated: design).
 
 ## spec
-1. Build `RM_Sohl` in `src/RimMandrake/SleepingIce/` per the roster draft `design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §1.1 (In play, Reads in-game, Description, Build cost), as amended below.
+1. Build `RM_Sohl` in `src/RimMandrake/SleepingIce/` per the roster draft `old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §1.1 (In play, Reads in-game, Description, Build cost), as amended below.
 2. Judge verdict **KEEP** (`infrastructure/state/delegated/2026-11-03/NIGHTSIDE_ICE_NEW_LIFE_1.json`, organism `sohl`).
    Judge factual flags that touch it:
    - The sohl description offers non-heat commitments to fresh seams, but its implementation outline specifies only a heat trigger. The fragment-producing commitment needs an actual trigger if retained.

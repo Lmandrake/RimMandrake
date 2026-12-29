@@ -111,7 +111,7 @@ numeric check.
 ## 2c. The planetary wind: two opposed cells that meet in the Stormwall
 
 This section is the single cited source for the wind of Ash'karr. The ruling is R4 of
-`design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` (owner, 2026-09-07). The owner stated it again on 2026-11-30, and on
+`old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` (owner, 2026-09-07). The owner stated it again on 2026-11-30, and on
 2026-12-24 ruled that it is an average.
 
 **The owner's words, 2026-11-30:**

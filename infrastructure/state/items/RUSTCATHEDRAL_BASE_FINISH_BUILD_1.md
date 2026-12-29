@@ -4,7 +4,7 @@ Caused by `RUSTCATHEDRAL_SCORING_SITTING_1` (turn 1). Free tier, `mandrake.rm.ru
 (`src/RimMandrake/RustCathedral/`; folds into `RimMandrake.Biomes` under `BIOME_MOD_UNIFICATION_1`), plus
 one campaign patch (the mynocks, part 6). Design:
 `design/Jawa/worldbuilding/biomes/rustcathedral_bedazzle_review_2026-10-02.md` §1, §3, §4 row 0, §8; sheet
-`design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` §3 (the line-cycle), §4 (the residents), §7 (hum
+`old-designs:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` §3 (the line-cycle), §4 (the residents), §7 (hum
 literacy), §9 (shadows). Ruling: **build first: finish the decided work plus the giant** (decision taken by
 question card 2026-10-02 09:41 PDT). Every part below executes an existing ruling; nothing here is new
 design. The seven hard bans of sheet §6 bind every line, above all **ban 1: no player text explains the

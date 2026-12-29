@@ -86,7 +86,7 @@ What is NOT a gap: every biome mod has C#, a Mod class + ModSettings subclass + 
 - design/RimMandrake/north_star_validation_spec.md: north-star states (DRAFT -> VALIDATED, hash over whole section). Pyrelands is the sole biome VALIDATED.
 - design/RimMandrake/biome_mod_architecture.md rows (DONE per biome standalone mod, e.g. Scarlands/Warscar 2026-09-25) and biome_mod_unification_spec.md: structural done-ness (standalone mod, composed into mandrake.rm.biomes), not proof done-ness.
 - Per-walk `## the walk` + `## extended` (E1 removal / E2 compat / E3 incompat, paused/UNBUILT). There is no document that defines a single biome "checkout" ladder; `checkout:` appears only in FlowWorks.md and GimmeSomeSlack.md walk headers.
-- Closest to a ship ladder for biomes: PYRELANDS_SHIP_READINESS_1 ("the SHIPPED rung": art, review, settings, deploy), design/RimMandrake/northstar_trials/Pyrelands_trial_plan.md section 5.
+- Closest to a ship ladder for biomes: PYRELANDS_SHIP_READINESS_1 ("the SHIPPED rung": art, review, settings, deploy), old-designs:design/RimMandrake/northstar_trials/Pyrelands_trial_plan.md section 5.
 
 ## What blocks each biome (from open items; full lists above; "built" = published unvalidated)
 Common blockers for ALL: (a) modcheck status RED/stale, no per-component record; (b) review status mostly DIRTY; (c) the 10-ish UNCOVERED walk lines; (d) shared harness items MODCHECK_ULTRAFAST_CLOCK_STALL_1 [proposed] (BlueDesert, Cauldron, Contagion), BIOME_LANDMARK_REFINEMENT_1 [doing] (Contagion, Greentide, Pyrelands, Scarlands, Webwork), BIOME_DEFNAME_MIGRATION_WAVE_1 [proposed], BIOME_WORLD_SWITCH_WAVE_1 [doing] (Wasteland), DEEP_LAYER_BELT_HARNESS_1 / BELT_WATER_HARNESS_1.

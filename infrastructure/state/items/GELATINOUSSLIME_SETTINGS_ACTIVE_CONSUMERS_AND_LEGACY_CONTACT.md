@@ -5,8 +5,8 @@ Filed by BENCH in Designer run rm-role-designercodex-1794829244.
 ## refs
 
 file: src/RimMandrake/GelatinousSlime/validation.py
-file: design/concepts/GelatinousSlime/record.json
-file: design/concepts/GelatinousSlime/stage2_argument.md
+file: old-designs:design/concepts/GelatinousSlime/record.json
+file: old-designs:design/concepts/GelatinousSlime/stage2_argument.md
 
 ## spec
 

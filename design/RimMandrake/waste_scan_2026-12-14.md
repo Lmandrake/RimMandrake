@@ -321,7 +321,7 @@ one run.
   requires every original scenario attempt").
 - Most of the counts below come from before that commit, so they show what the repair was worth, not what is left.
 - LeaningScrub: 61 attempts in one visit, each ended at its first fault, about 902 minutes (MEASURED by
-  `design/RimMandrake/leaningscrub_rehearsal_study_2026-12-14.md`); 0 of 126 bar slots had a value in attempts 49 to
+  `old-designs:design/RimMandrake/leaningscrub_rehearsal_study_2026-12-14.md`); 0 of 126 bar slots had a value in attempts 49 to
   52; "One interferer anywhere ... refuses the whole range, so all 80 checks wait".
 - WreckedMachines: at least 27 named rehearsal jobs over a 40-hour port chain whose six runs spent 31.4 million
   tokens (half of the mod's week), and the gate still read REFUSED (the reader read five of the six runs from their

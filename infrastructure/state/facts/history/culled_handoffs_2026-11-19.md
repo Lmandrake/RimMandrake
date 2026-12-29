@@ -384,7 +384,7 @@ Spans found nowhere else, each with its line:
 
 Session state it carried forward (not a lesson; true when written):
 
-- Claude is nearly out for the week; Codex has about 35% left, and it resets Tue 2026-11-10 ~10:40 PM PST. Owner, 2026-11-09: "Please switch to as much of the work as possible done by GPT. We are nearly out." So run work as Codex directly (`codex.exe exec --sandbox danger-full-access ...`, the batch pattern in design/RimMandrake/designer_codex_2026-11-09/run_batch.sh) or through the new `--runner codex` on Designer/Relentless/Whittle/Artisan (src/RimMandrake/Utils/agent_runner.py; roles/runner_options.md). Keep Claude to thin orchestration. He also granted full machine access to every Codex agent (standing_rulings.md, "Codex agents run with full machine access").
+- Claude is nearly out for the week; Codex has about 35% left, and it resets Tue 2026-11-10 ~10:40 PM PST. Owner, 2026-11-09: "Please switch to as much of the work as possible done by GPT. We are nearly out." So run work as Codex directly (`codex.exe exec --sandbox danger-full-access ...`, the batch pattern in old-designs:design/RimMandrake/designer_codex_2026-11-09/run_batch.sh) or through the new `--runner codex` on Designer/Relentless/Whittle/Artisan (src/RimMandrake/Utils/agent_runner.py; roles/runner_options.md). Keep Claude to thin orchestration. He also granted full machine access to every Codex agent (standing_rulings.md, "Codex agents run with full machine access").
 
 Spans found nowhere else, each with its line:
 

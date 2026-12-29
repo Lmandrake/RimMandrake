@@ -21,10 +21,10 @@ The roster is a **repo fact**, not a judgement. Four sources were reconciled:
    `placedCount: 115`). Supplies **abundance** (A abundant / S some / R rare / N absent) and
    which factions each species fills. `04_factions.md` states the matrix **is the source and
    wins** for faction xenotype mixes, so **abundance here sets entry priority**.
-3. **`design/Jawa/reconciled_lore/04_factions.md`** — the 13 factions. Names species only
+3. **`old-designs:design/Jawa/reconciled_lore/04_factions.md`** — the 13 factions. Names species only
    where the fiction turns on them (Geonosian ×6, Mon Calamari, Miraluka, Sith). It is a
    *faction* document, so its silence on a species is **not** evidence of absence.
-4. **`design/Jawa/race_regen_architecture.md`** — the authorship architecture (species become
+4. **`old-designs:design/Jawa/race_regen_architecture.md`** — the authorship architecture (species become
    authored YAML under `species/<Name>.yml`; the acceptance test is byte parity). Its §4.2
    list of "six deferred species" is the one place that **disagrees** with source 1 — see
    Disagreements.

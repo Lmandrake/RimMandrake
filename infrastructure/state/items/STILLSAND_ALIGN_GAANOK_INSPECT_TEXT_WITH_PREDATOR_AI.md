@@ -5,8 +5,8 @@ The current loaded description says a Gaanok never attacks and pace-matches a ca
 ## refs
 
 file: src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Stillsand_Fillout.xml
-file: design/concepts/Stillsand/scenes.json
-file: design/concepts/Stillsand/coverage_verdict.json
+file: old-designs:design/concepts/Stillsand/scenes.json
+file: old-designs:design/concepts/Stillsand/coverage_verdict.json
 
 ## scope
 

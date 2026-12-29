@@ -2,7 +2,7 @@
 
 ## spec
 
-Filed from `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row CB-5 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: Adopt the shared SettingsKit (SETTINGS_SCREEN_KIT_1; if it is not built yet, build only after it lands) in RM_CreatureBehaviorsMod.DoWindowContents (1019 lines, 106 Checkbox/Slider calls, one scroll list, no search, no reset). Tooltips gain the in-play / new-only wording; the creature list per mechanic is read from loaded defs, never hand-kept.
+Filed from `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row CB-5 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: Adopt the shared SettingsKit (SETTINGS_SCREEN_KIT_1; if it is not built yet, build only after it lands) in RM_CreatureBehaviorsMod.DoWindowContents (1019 lines, 106 Checkbox/Slider calls, one scroll list, no search, no reset). Tooltips gain the in-play / new-only wording; the creature list per mechanic is read from loaded defs, never hand-kept.
 
 The row:
 

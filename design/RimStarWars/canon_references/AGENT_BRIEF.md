@@ -142,8 +142,8 @@ Everything above still applies. The differences are:
 
 3. **The def target is different.** Droids are not xenotypes. Find what actually defines them in this repo:
    PawnKindDefs, ThingDefs, and the sprites under `design/Jawa/fauna/sprites/` with names like
-   `JDSCIS_B1_Security_Droid.png` and `OuterRim_MSEDroid.png`. First read `design/Jawa/worldbuilding/droid_taxonomy.md`
-   and `design/Jawa/reconciled_lore/08_droids.md`. **Never invent a defName.** If you cannot find one, say so.
+   `JDSCIS_B1_Security_Droid.png` and `OuterRim_MSEDroid.png`. First read `old-designs:design/Jawa/worldbuilding/droid_taxonomy.md`
+   and `old-designs:design/Jawa/reconciled_lore/08_droids.md`. **Never invent a defName.** If you cannot find one, say so.
 
 The source of truth for which droids are in scope is the `in repo` column of
 `design/RimStarWars/canon_references/DROIDS_INDEX.md`.

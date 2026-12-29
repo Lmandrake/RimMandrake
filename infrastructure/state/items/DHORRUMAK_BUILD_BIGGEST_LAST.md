@@ -3,7 +3,7 @@
 Dhorrumak: the apex ice wyrm, sustained-heat breach set-piece (defs + C#). Filed by `NIGHTSIDE_ICE_NEW_LIFE_1` at ticket-out (delegated: design).
 
 ## spec
-1. Build `RM_Dhorrumak` in `src/RimMandrake/SleepingIce/` per the roster draft `design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §1.5 (In play, Reads in-game, Description, Build cost), as amended below.
+1. Build `RM_Dhorrumak` in `src/RimMandrake/SleepingIce/` per the roster draft `old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §1.5 (In play, Reads in-game, Description, Build cost), as amended below.
 2. Judge verdict **KEEP** (`infrastructure/state/delegated/2026-11-03/NIGHTSIDE_ICE_NEW_LIFE_1.json`, organism `dhorrumak`).
 3. Backlog place: bedazzle §8 row 6 (apex ladder); do not jump the ruled order (rows 2 → 3 → 4 → 5 → 6 → 7). Depends on: sustained-heat trigger on RM_HeatDial; after wyrmlet.
 4. A Mod Settings on/off toggle for it (every mod ships superb Mod Settings); default on = shipped behaviour; off degrades gracefully.

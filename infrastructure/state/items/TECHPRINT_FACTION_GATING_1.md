@@ -19,7 +19,7 @@ goods; drugs/chemfuel/infrastructure split between Imperial and Junker by how
 advanced the item is. The Empire is a permanent enemy, so its tech arrives by
 loot and theft rather than trade.
 
-The full map is WRITTEN: `design/Jawa/worldbuilding/faction_tech_alignment.md`
+The full map is WRITTEN: `old-designs:design/Jawa/worldbuilding/faction_tech_alignment.md`
 (438 lines, committed `38c2b91dc`). All 12 factions carry holdings — 56 rows,
 ~40 SOURCED to a cited doc and ~12 PROPOSED; 11 NORMALIZED (critical path) vs
 24 SIDE-QUEST. **Its §6 holds 15 open questions for the owner, each with a
@@ -146,7 +146,7 @@ What's still missing before any row can use it:
    `PirateBandBase`, so a tag there is inherited by every other mod's untagged pirate faction — Q15 needs
    another route (e.g. a dedicated RUT faction def).
 2. **No design doc maps a faction to a tech DOMAIN in the sense this gate
-   needs.** Searched `design/Jawa/worldbuilding/FACTION_SPEC.md` (948 lines),
+   needs.** Searched `old-designs:design/Jawa/worldbuilding/FACTION_SPEC.md` (948 lines),
    `faction_roster_v2.md` (2847 lines), `faction_equipment_clusters.md`,
    `faction_equipment_guidance.md`: no hits for "techprint" tied to a
    faction, no "faction X holds research Y" table.

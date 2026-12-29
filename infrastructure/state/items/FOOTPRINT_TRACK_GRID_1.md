@@ -2,7 +2,7 @@
 
 From `WARSCAR_BEDAZZLE_SITTING_1` (turn 4, by card 2026-09-30 20:50 PDT: *Stillsand tracks move onto
 ONE shared footprint grid with the Warscar*). Design source:
-`design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §2.1 ("The tracks" and
+`old-designs:design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` §2.1 ("The tracks" and
 "Shared kit"). **Build this once, in CreatureBehaviors (RM).** `WARSCAR_SETTLING_WEATHER_1` and
 `STILLSAND_SKELETONS_TRACKS_1` §7 both consume it as XML; neither builds its own track store.
 

@@ -47,7 +47,7 @@ What the realistic images show (and where it corrects the text-only brief writte
 
 **Discrepancy against the queued art.** Artpipe jobs `rsw_blurrg_v1_{south,east,north}`
 (item `LEANINGSCRUB_BEDAZZLE_SITTING_1`) and the design brief section 8 of
-`design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_cast_2026-09-29.md` say "no
+`old-designs:design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_cast_2026-09-29.md` say "no
 functional forelimbs". Canon says two short two-fingered clawed arms, and the ported
 BodyDef keeps both arms with claw attack tools. **The Must-show below wins over the
 render**: a regen that shows no arms at all is wrong on canon. The queued jobs' `drawsize`

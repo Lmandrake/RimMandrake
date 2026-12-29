@@ -6,7 +6,7 @@ Pyrelands (mandrake.rm.pyrelands) was built and far along before the Designer ar
 now locked at Design Version 0.1.0: coverage judge rm-coverage-judge-1794947629 found it covered with 0 gaps
 (2026-11-17 20:33Z), and the Conductor certified it past the root_hash restamp (OWNER:1795222813980581690); see `## verify`. This item carries
 that tree to the pipeline: make every leaf of the tree provable by the mod's own script, and close what the tree says is
-missing. Spec of record: `design/concepts/Pyrelands/sheet.md`, `scenes.json` (four showcases: burn_line, fire_cast,
+missing. Spec of record: `old-designs:design/concepts/Pyrelands/sheet.md`, `scenes.json` (four showcases: burn_line, fire_cast,
 sky_and_shelter, fire_solace; 30 scenes), `floor.json`.
 
 Build items filed before this one, which it waits on (every scene's missing entry point, control or restoration step):

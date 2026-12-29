@@ -148,7 +148,7 @@ the ship tank, per-body fluid identity and every piece of the theft response are
 
 ### Already designed — the owner's idea is an existing FlowWorks pillar
 
-`design/RimMandrake/liquids_framework_design.md` §4 (lines ~177-182) already specifies the
+`old-designs:design/RimMandrake/liquids_framework_design.md` §4 (lines ~177-182) already specifies the
 **Tanker raid**: *"fly to a typed liquid body → deploy `RM_HoseSpool` (fast-build, cheap, fragile
 conduit-thing hose with a length cap — NOT terrain, NOT a VE pipe) from shore to ship tank →
 `RM_PumpPortable` (found or stolen, heavy) pulses N units per interval … into `RM_ShipTank` →

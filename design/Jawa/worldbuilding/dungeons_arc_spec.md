@@ -302,7 +302,7 @@ HELD FOR OWNER/build.
   custom C#. If at build time a node is genuinely missing, that is a finding
   to file, not a licence to write a DLL.
 - **The power core = vanilla `AIPersonaCore`.** No new item, no new art. It is
-  already in the campaign's salvage set (`design/Jawa/art/salvage_palette.tsv`);
+  already in the campaign's salvage set (`old-designs:design/Jawa/art/salvage_palette.tsv`);
   the fiction is that only an archotech core runs hot enough.
 - **Naming tier: `RUT_`.** Every StructureLayoutDef / QuestScriptDef for this
   complex is campaign content (`design/NAMING_SCHEME_PLAN.md` tier test).

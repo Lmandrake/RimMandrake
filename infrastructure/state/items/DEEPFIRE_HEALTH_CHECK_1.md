@@ -2,7 +2,7 @@
 
 ## spec
 
-Filed from `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row LP-9 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: New debug action beside DeepfireStatusDebugActions.cs plus validation.py chain additions: split keeps coats, a failed paint eats no pigment, a departed pawn leaves no light. Read-only.
+Filed from `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` row LP-9 (belt hygiene pass 2 2026-10-09; items/ live+closed and src/ re-checked: not filed, not built). Scope: New debug action beside DeepfireStatusDebugActions.cs plus validation.py chain additions: split keeps coats, a failed paint eats no pigment, a departed pawn leaves no light. Read-only.
 
 The row:
 

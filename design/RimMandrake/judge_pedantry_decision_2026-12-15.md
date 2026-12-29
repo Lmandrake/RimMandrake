@@ -103,13 +103,13 @@ valid CHECK ground. Current `src/RimMandrake/Ignition/scenes/sc_fire_start_mark.
 `31f17ebe9fbbd69599383f1ad2d0407956aa9a66` passes this bar. No new live look is needed to decide the old refusal.
 
 **P — the user's override already decides it.**
-`design/concepts/Pyrelands/version/in_game/visit_6/rows.jsonl` has the original FAIL at
+`old-designs:design/concepts/Pyrelands/version/in_game/visit_6/rows.jsonl` has the original FAIL at
 `2026-12-14T11:07:31-08:00`, the user's PASS at `16:46:16-08:00`, and its renamed `sc_grass_regrows` PASS at
 `17:12:15-08:00`. The latter two carry `owner_said`; the first PASS is an override of the original evidence,
 not a new run. Keep the user's PASS and the renamed bar. No new override or grass rerun is owed.
 
 **L — no blocking NO to withdraw.**
-`design/concepts/LeaningScrub/version/blind_challenge/cycle_1/lane2/faults.json` already labels
+`old-designs:design/concepts/LeaningScrub/version/blind_challenge/cycle_1/lane2/faults.json` already labels
 the fault whose id ends in `DEFS_LINT_MULTI_NAME_FIELDS_FALSE_ERRORS` as `Polish`, `bar: null`, `bars: []`,
 fixed at `c5c5e430711c2daf550d2bebeb507ecab7405140`. The two BAR faults in that commit remain grounded.
 Current `python3 src/RimMandrake/Utils/selftest_lint_mod_defs_declarators.py` prints

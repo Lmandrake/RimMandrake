@@ -3,7 +3,7 @@
 Supersedes SARLACC_NATIVE_HABITAT_1 (design phase — done). The design is
 ACCEPTED whole (owner, 2026-09-12, verbatim on the filing event) with every
 §7 fork RULED — the single source is
-`design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` §8 (read it
+`old-designs:design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` §8 (read it
 first; this file only routes).
 
 ## spec (routes, not repeats)

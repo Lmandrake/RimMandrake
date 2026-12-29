@@ -1,8 +1,8 @@
 <!-- SW_SEA_MONSTERS_ART_1 — offline art only. No def written, nothing deployed.
      Approved concept: src/RimStarWars/SeaBeasts/art/mockups/sando_opt3.png (KEPT by the
      owner 2026-08-31; this set must read as the SAME animal and was not re-rolled).
-     Roster: design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
-     design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
+     Roster: old-designs:design/Jawa/worldbuilding/sea_beasts_roster.md · def spec:
+     old-designs:design/Jawa/worldbuilding/sea_beasts_def_spec.md §5. -->
 # storm sando — facing set validation plan
 
 `RSW_StormSando` · bodySize 12.0 · drawSize **6.58** → 6.58 × 128 px/cell = 842 px →

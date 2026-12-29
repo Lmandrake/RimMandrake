@@ -1,6 +1,6 @@
 # BAZAAR_PRICE_ENGINE_1 — read-side economy + intel layers (slice 2)
 
-Filed by BENCH, 2026-09-13. Spec: `design/RimMandrake/bazaar_trade_window_design.md`
+Filed by BENCH, 2026-09-13. Spec: `old-designs:design/RimMandrake/bazaar_trade_window_design.md`
 §3 (engine) + §4 (intel). model: opus for the engine; column workers may be
 sonnet.
 

@@ -201,7 +201,7 @@ Two notes that go with it, whichever option he picks:
 ## 10. Sources
 
 - The refused proposal and his words: `python3 src/RimMandrake/rimflow/cli.py show FINDINGS_REDESIGN_BORN_AS_ITEMS_NO_LOBBY`;
-  innovations list `design/RimMandrake/innovations.md`.
+  innovations list `old-designs:design/RimMandrake/innovations.md`.
 - Roles: `design/RimMandrake/dispatcher_design_2026-10-26.md` §2-3; `infrastructure/agents/FOUNDRY.md`;
   `src/RimMandrake/rimflow/roles/auditor.md` (weekly pass, lessons to skills, repeats to rules);
   `src/RimMandrake/rimflow/roles/producer.md` (backlog hygiene); all six roles enabled in

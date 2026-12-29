@@ -1,12 +1,12 @@
 ## spec
 Minerals R5: one adapter per mineable source that the policy's scatter/deep weights do not reach. Design:
-`design/RimMandrake/mineral_abundance_registry_design_2026-10-03.md` (C5, R5). Already built: the meteorite whitelist
+`old-designs:design/RimMandrake/mineral_abundance_registry_design_2026-10-03.md` (C5, R5). Already built: the meteorite whitelist
 (`src/RimMandrake/Minerals/Source/RM_MineralMeteorite.cs`) and the explicit-list pruner
 (`src/RimMandrake/Minerals/Source/RM_MineralExplicitLists.cs`). MineralsFramework is retired, so its adapter is moot.
 
 ## scope (from the census, MINERAL_SCATTERERS_AUDIT_OUTSIDE_ROCKS, 2026-11-05)
 Census of every mineable scatterer outside GenStep_RocksFromGrid: `design/RimMandrake/mineral_scatterers_census_2026-11-05.tsv`
-(one row each, with its cover; method and evidence in `design/RimMandrake/mineral_scatterers_census_2026-11-05.md`).
+(one row each, with its cover; method and evidence in `old-designs:design/RimMandrake/mineral_scatterers_census_2026-11-05.md`).
 `src/RimMandrake/Minerals/selftest_mineral_scatterer_census.py` fails if a row is added there and not named here.
 
 Still OWED by this item (cover `r5_owed`):

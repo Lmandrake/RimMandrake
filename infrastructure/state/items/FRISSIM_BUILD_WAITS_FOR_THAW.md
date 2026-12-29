@@ -3,7 +3,7 @@
 Frissim: flightless inclusion insects released by thaw (defs + C#). Filed by `NIGHTSIDE_ICE_NEW_LIFE_1` at ticket-out (delegated: design).
 
 ## spec
-1. Build `RM_Frissim` in `src/RimMandrake/SleepingIce/` per the roster draft `design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §1.3 (In play, Reads in-game, Description, Build cost), as amended below.
+1. Build `RM_Frissim` in `src/RimMandrake/SleepingIce/` per the roster draft `old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` §1.3 (In play, Reads in-game, Description, Build cost), as amended below.
 2. Judge verdict **KEEP** (`infrastructure/state/delegated/2026-11-03/NIGHTSIDE_ICE_NEW_LIFE_1.json`, organism `frissim`).
    Judge factual flags that touch it:
    - Frissim refreezing is described inconsistently: §4 makes inclusion insects dormant outside thaw pulses, but the draft kills them when the ice refreezes. Default to renewed dormancy; actual deaths must leave readable remains rather than silently removing pawns.

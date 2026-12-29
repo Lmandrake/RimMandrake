@@ -1,6 +1,6 @@
 # BIOME_ARRIVAL_LETTERS_ALL_1 — arrival letters for every biome that has had its sitting
 
-Source: `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` rows X-6 and FV-5 (owner card 2026-10-08:
+Source: `old-designs:design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md` rows X-6 and FV-5 (owner card 2026-10-08:
 queue all batches). Machinery: `RM_BiomeArrivalLetterExtension` (EnvironmentalHazards, BIOME_ARRIVAL_NARRATION_1),
 fired once per save on the first gravship landing; setting `biomeArrivalLettersEnabled`.
 
@@ -28,7 +28,7 @@ MayRequire naming the folded `mandrake.rm.environmentalhazards` would silently d
 ## spec
 Each biome that has had its sitting introduces itself once per save, at the first gravship landing on a map of that
 biome, with one letter (`RM_BiomeArrivalLetterExtension`: `letterLabel`, `letterText`). The text gives the biome's
-survival reads and a sun/heat line that is true under Direct Sun (`design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`
+survival reads and a sun/heat line that is true under Direct Sun (`old-designs:design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`
 §3): a roof, a tent, a parasol or a cast shadow covers at every sun elevation; air heat (a permanent vanilla temperature
 condition) is not cooled by shade. The machinery is in EnvironmentalHazards (`RM_GameComponent_BiomeArrivalLetters`,
 `RM_Patch_GravshipArrivalLetter`, setting `biomeArrivalLettersEnabled`). Letters of owner-held mods (FeverWood,

@@ -1,7 +1,7 @@
 # PLANET_RINGS_RESTORE_DEBRIS_STILL_IN_ORBIT
 
 Owner (2026-10-20, AFK): *"I would also like to add back the Rings when we bring back the larger mod list."*
-Facts: `design/RimMandrake/world_physics_audit_2026-10-20.md` §4. The Rings = RW - Planet Atmosphere
+Facts: `old-designs:design/RimMandrake/world_physics_audit_2026-10-20.md` §4. The Rings = RW - Planet Atmosphere
 (`RWNodeTree.RWPlanetAtmosphere`, workshop 3272330410, dep Harmony only) + our ring settings + our
 debris texture. Dropped in Wave 2 ("05 SAFE drop", `infrastructure/state/modlists/wave2_removed_118.txt`);
 registry KEEP-TEMPORARILY-THEN-PHASE-OUT, owner C18: measure real memory first (`HEAVY_TEXTURES_MEASURE_REAL_VRAM`,

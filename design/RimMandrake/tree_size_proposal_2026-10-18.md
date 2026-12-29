@@ -26,7 +26,7 @@ as our setting prefers"*.
 
 ## What is already ruled about size (found in the repo, quoted)
 
-- **Size bins.** `design/Jawa/worldbuilding/flora_commission_template.md:177-180`: *"size_bin: owner's bin (small <1 ·
+- **Size bins.** `old-designs:design/Jawa/worldbuilding/flora_commission_template.md:177-180`: *"size_bin: owner's bin (small <1 ·
   medium 1–2.2, person=1.5 · large 2.2–5 · TITAN 5+ — squares on screen at full growth"*; *"visual_size:
   visualSizeRange min~max in cells. THE BIN IS THE CONTRACT: max sits inside the bin; an owner note like "7 cells wide"
   IS this field."* The same file (:359) records that his sheet notes were *"dominated by "N cells wide" visual-size
@@ -36,12 +36,12 @@ as our setting prefers"*.
 - **Our own scale, our own art.** `infrastructure/state/items/TREE_GRAPHICS_OWNERSHIP_1.md`, owner verbatim: *"we should
   simply generate our own tree graphics at the scales we want and drop all the nonsense of multiple tree mods modifying
   our designs to who-knows-what scale."* The sweetline: *"Huge, ancient, powerful things (owner's ruling — never small
-  trees)."* (quoting `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §4).
+  trees)."* (quoting `old-designs:design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §4).
 - **Huge plants get a body when chosen.** `design/RimMandrake/giant_footprint_design_2026-10-07.md` (HugeThings, owner
   Option 1, 2026-10-07): *"Solid trunk, open canopy — the stem blocks a small patch (~2×2 to 4×4 by species) so pawns
   path around it; clicking anywhere on the trunk selects it; you walk under the cap like a tree canopy."* Built for the
   Rot fungi only.
-- **What a tree is.** `design/RimMandrake/tree_burst_design_2026-10-17.md` §2 (Q2 by card): `visualSizeRange` max ≥ 3.0,
+- **What a tree is.** `old-designs:design/RimMandrake/tree_burst_design_2026-10-17.md` §2 (Q2 by card): `visualSizeRange` max ≥ 3.0,
   not a fungus, not `RM_Greatbole`.
 - **Art resolution.** Owner ruling 2026-08-23 as recorded in the art memory: *128 px per cell of occupancy*; sprites
   default to 256².

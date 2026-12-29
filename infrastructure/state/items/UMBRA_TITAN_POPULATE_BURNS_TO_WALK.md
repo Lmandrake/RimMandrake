@@ -4,7 +4,7 @@ Filed by `NIGHTSIDE_TITAN_JUDGE_GIANTS_IN_THE_DARK` (delegated: design). The cal
 
 ## spec
 1. At Umbra's roster sitting, invent a NEW native land giant (owner: a hole is filled with a NEW creature). Its adult body size must be 8 or more, so it is T2 (`RM_TitanicTierDef`). Give it an invented `RM_` name (Q11a).
-2. Obey `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` §4: nothing moves fluidly without burning, so it is always in flame when moving. Obey §6 too: no icy dayside analog, no kyber, no transportable natives, and the recognizability rule.
+2. Obey `old-designs:design/Jawa/worldbuilding/biomes/the_propane_lakes.md` §4: nothing moves fluidly without burning, so it is always in flame when moving. Obey §6 too: no icy dayside analog, no kyber, no transportable natives, and the recognizability rule.
 3. Home it on `RUT_Umbra`'s `wildAnimals`, at a rare commonality. With no passers list on the biome, that roster row is the titan passage's pool.
 4. The art goes through the art-evaluation pipeline. The mod's functional script gains a row for the new creature.
 

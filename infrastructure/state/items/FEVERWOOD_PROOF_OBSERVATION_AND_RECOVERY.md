@@ -8,7 +8,7 @@ This is a child delivery/proof specification of RIMMANDRAKE_ADMIT_FEVERWOOD_DESI
 
 ## verify
 
-Implement the following named normal proof-script entry points, their asserted starts, discriminating controls, independent observations and durable restoration from design/concepts/FeverWood/scenes.json. All are missing as complete acceptance functions today; older similar chains are partial evidence, not substitutes.
+Implement the following named normal proof-script entry points, their asserted starts, discriminating controls, independent observations and durable restoration from old-designs:design/concepts/FeverWood/scenes.json. All are missing as complete acceptance functions today; older similar chains are partial evidence, not substitutes.
 
 - src/RimMandrake/FeverWood/validation.py::scene_observation_control — acceptance; requirements observation
 - src/RimMandrake/FeverWood/validation.py::scene_ordinary_reload_walk — acceptance; requirements ordinary_walk
@@ -25,8 +25,8 @@ Use the future authorised runner on the declared supported lists; the filing its
 ## refs
 
 file: src/RimMandrake/FeverWood/validation.py
-file: design/concepts/FeverWood/scenes.json
-file: design/concepts/FeverWood/plan.md
+file: old-designs:design/concepts/FeverWood/scenes.json
+file: old-designs:design/concepts/FeverWood/plan.md
 
 ## dependencies
 
@@ -36,4 +36,4 @@ Observation and durable recovery are prerequisites for all later scenes.
 
 Extend independent observations to generated pass before/after terrain, source/target pool identity, real incident seed, live agitation versus dated intel, effective strike chance and actual RM_Thirst job/need. Every generated_terrain and settings-control arm has the same durable baseline/interruption recovery and exact non-default restoration contract as other scenes.
 
-Follow the acceptance assertions and per-scene settings_controls in design/concepts/FeverWood/scenes.json. This amendment keeps the item filed and leaves its status and admission ceiling in place.
+Follow the acceptance assertions and per-scene settings_controls in old-designs:design/concepts/FeverWood/scenes.json. This amendment keeps the item filed and leaves its status and admission ceiling in place.

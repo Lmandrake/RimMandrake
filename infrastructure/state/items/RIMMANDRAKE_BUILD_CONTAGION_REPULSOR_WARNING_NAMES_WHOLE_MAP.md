@@ -11,4 +11,4 @@ The acceptance test below passes on the deployed DLL, and the scene's live arm i
 Acceptance test: a fake-game selftest powering CompCloudRepulsor on a Contagion map reads exactly one warning naming the
 whole map before warmup ticks start, and none on an off-biome map: 2 passes. Drafted at filing and not yet runnable; the
 building run writes it first and watches it fail on the base (no warning exists).
-Live: scene `sc_repulsor_warns_and_clears` (design/concepts/Contagion/scenes.json).
+Live: scene `sc_repulsor_warns_and_clears` (old-designs:design/concepts/Contagion/scenes.json).

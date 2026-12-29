@@ -37,7 +37,7 @@ safe to remove *today* is a separate check (save census and dependency review, `
 | C07 | Crew growth | **ANSWERED: retire We Are United and More Slaves now.** Study them first, to build our own crew quests. | Both ELIMINATE (WAVE 1). Our Stranded quest is read as *not* retired; please confirm. |
 | C08 | Skill ladders | **ANSWERED: remove both.** Skills stay vanilla. | VSE and Alpha Skills ELIMINATE (WAVE 1). |
 | C09 | Event layers over Randy | **ANSWERED: keep only what makes danger different.** Study the others. | Large Faction Bases, Storyteller Enhanced and Rimesis ELIMINATE (WAVE 1). Better Infestations' own events off. Faction Raid Cooldown and More Faction Interaction wait for the study. |
-| C10 | Convenience and automation | **ANSWERED: cut them all, then add back only what we need.** | 9 mods ELIMINATE (WAVE 1). Replacements are designed in `design/RimMandrake/convenience_replacements.md`. |
+| C10 | Convenience and automation | **ANSWERED: cut them all, then add back only what we need.** | 9 mods ELIMINATE (WAVE 1). Replacements are designed in `old-designs:design/RimMandrake/convenience_replacements.md`. |
 
 ---
 

@@ -77,7 +77,7 @@ work jobs near the point.
 it into an assault unprompted.
 ⛔ **A duty without a lord is inert** (`ThinkNode_ConditionalHasLordDuty`).
 🔴 **Farming is blocked three ways** for non-colonists. Full analysis and 36 scene templates:
-`design/Jawa/bridge/LIVING_NPC_TEMPLATES.md`.
+`old-designs:design/Jawa/bridge/LIVING_NPC_TEMPLATES.md`.
 - **A pawn spawned with `jawa/spawn_pawn` for a non-player faction has no lord**, and its first job is Goto the map edge: a "witness" leaves sight range within ~200 ticks. Hold it with `jawa/lord_defend_spawn pawns=<ids> point=<cell> wanderRadius=2 addFleeToil=false`. Strays from an earlier attempt keep walking through the next scene: sweep for victim-faction pawns before a no-witness control.
 
 ## Psychic, pregnancy, mental states, romance and social events
