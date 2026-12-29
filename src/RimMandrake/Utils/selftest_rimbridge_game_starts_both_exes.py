@@ -68,12 +68,16 @@ def main():
     if not py:
         print("COULD NOT LOOK selftest_rimbridge_game_starts_both_exes: no Windows python.exe on PATH")
         return 2
+    # rimbridge_client asks rmpaths for the data root when it is imported. Guardian's Windows user has none, so give one.
+    env = dict(os.environ, RM_DATA_ROOT="C:\\rm-selftest-data-root",
+               WSLENV=":".join([p for p in os.environ.get("WSLENV", "").split(":")
+                                if p and p.split("/")[0] != "RM_DATA_ROOT"] + ["RM_DATA_ROOT"]))
     utils = subprocess.run(["wslpath", "-w", HERE], capture_output=True, text=True).stdout.strip()
     for table, want, label in (("RimWorld.exe", 1, "a 1.7 game (RimWorld.exe) is a running RimWorld"),
                                ("RimWorldWin64.exe", 1, "a 1.6 game (RimWorldWin64.exe) is a running RimWorld"),
                                ("RimWorld.exe,explorer.exe,RimWorldWin64.exe", 2, "both games, and nothing else"),
                                ("explorer.exe", 0, "no game: [] (gone), never None")):
-        r = subprocess.run([py, "-I", "-c", PROBE, utils, table], capture_output=True, text=True, timeout=120)
+        r = subprocess.run([py, "-I", "-c", PROBE, utils, table], capture_output=True, text=True, timeout=120, env=env)
         line = [ln for ln in r.stdout.splitlines() if ln.startswith("STARTS")]
         got = line[0][len("STARTS "):] if line else None
         ok = got is not None and got != "None" and len(eval(got)) == want

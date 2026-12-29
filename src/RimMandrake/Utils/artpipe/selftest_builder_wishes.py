@@ -33,6 +33,15 @@ RUN = "Inhabited-20261223T203450Z"
 ROOM = None         # the temporary folder of this call of main()
 
 
+def vanilla_human(folder: Path) -> None:
+    """Stand-ins for the vanilla human of the judge's sheet. Guardian has no vanilla picture cache, and no real judge looks here."""
+    from PIL import Image
+    folder.mkdir()
+    for name in ("Naked_Male_south", "ShirtBasic_Male_south", "Male_Average_Normal_south", "Mop_south"):
+        Image.new("RGBA", (128, 128), (200, 200, 200, 255)).save(folder / (name + ".png"))
+    os.environ["RM_VANILLA_TEX"] = str(folder)      # scale_panel reads it when it is imported: set it before any test runs
+
+
 def world(tmp: Path, wishes=None, run=RUN):
     """-> (HanSolo folder, queue folder), with one run whose list holds `wishes` (None: it has only its art_wanted.md)."""
     hs, st = tmp / "hansolo", tmp / "artpipe"
@@ -351,6 +360,7 @@ def t_a_drawing_that_failed_is_asked_for_again():
 def main() -> int:
     global ROOM
     with tempfile.TemporaryDirectory() as ROOM:
+        vanilla_human(Path(ROOM) / "vanilla")
         for t in (t_an_empty_queue_takes_a_builders_wish, t_a_wish_is_filed_once, t_no_open_wish_says_so,
                   t_a_list_without_its_json_is_named, t_the_feeders_own_lists_come_first, t_a_broken_list_stops_no_other,
                   t_the_cap_counts_drawings, t_the_first_wish_of_each_run_goes_before_any_second,

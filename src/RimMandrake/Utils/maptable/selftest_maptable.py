@@ -448,11 +448,12 @@ class FakeGame(object):
 class Sitting(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
-        self.old = (cli.LISTS, cli.session_file, cli.G.Game, sys.stdout)
+        self.old = (cli.LISTS, cli.session_file, cli.G.Game, cli.G.use_game, sys.stdout)
         cli.LISTS = self.dir
         cli.session_file = lambda: os.path.join(self.dir, "session.json")
         self.g = self.fresh(SAND)
         cli.G.Game = lambda *a, **k: self.g
+        cli.G.use_game = lambda name: None      # the game is a fake: on Guardian the default ArchBig is no game of the machine
         self.path = os.path.join(self.dir, "s.jsonl")
         R.Record(self.path).begin(sitting="s", base="SAVE", base_sha256="0", tiles=GEOM.n, at="t")
         cli.session(sitting="s", list="s.jsonl")
@@ -460,7 +461,7 @@ class Sitting(unittest.TestCase):
 
     def tearDown(self):
         sys.stdout.close()
-        cli.LISTS, cli.session_file, cli.G.Game, sys.stdout = self.old
+        cli.LISTS, cli.session_file, cli.G.Game, cli.G.use_game, sys.stdout = self.old
 
     def fresh(self, click=None):
         g = FakeGame(clean(), self.dir, click)
