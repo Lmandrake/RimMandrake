@@ -836,10 +836,12 @@ def t_a_run_is_held_while_a_scratch_clone_it_made_holds_work():
                "RM_STOP_BLOCKS_DIR": os.path.join(tmp, "blocks"), "RIMFLOW_LEDGER": ledger}
         with patch.object(scratch_clone, "left_by_run", return_value=left):
             answers = [SH.evaluate_stop("{}", env=env, stderr=io.StringIO())[1] for _ in range(SH.MAX_BLOCKS + 1)]
-        first = json.loads(answers[0]) if answers[0] else {}
-        check("a run that left a clone with work is held, and the reason names the folder and what it holds",
-              first.get("decision") == "block" and left[0][0] in first.get("reason", "")
-              and "3 dirty file(s)" in first.get("reason", ""), first)
+        for step, answer in enumerate(answers[:-1], start=1):
+            parsed = json.loads(answer) if answer else {}
+            reason = parsed.get("reason", "")
+            check(f"clone work holds Stop {step} of {SH.MAX_BLOCKS} and names the folder and its work",
+                  parsed.get("decision") == "block" and f"stop {step} of {SH.MAX_BLOCKS}" in reason
+                  and left[0][0] in reason and "3 dirty file(s)" in reason, parsed)
         check("the hold ends after MAX_BLOCKS", answers[-1] == "", answers[-1])
         err = io.StringIO()
         with patch.object(scratch_clone, "left_by_run", side_effect=RuntimeError("no mirror")):

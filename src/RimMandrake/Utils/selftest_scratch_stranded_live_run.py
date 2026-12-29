@@ -23,6 +23,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -119,12 +120,22 @@ def left_at_the_end(sc) -> None:
     for rel in ("end/dirty", "end/other_run"):
         plant(rel)
     sh("git", "clone", "-q", "--shared", str(BASE / "work"), str(SCR / "end/nothing"))
+    older = plant("end/older")
     start = int(time.time()) - 3600
     unit = "rm-detached-live-run-%d" % start
     scope = "0::/x/claude-seat-%s-%d.scope/claude-code-bash" % (LIVE, start)
     runs = {LIVE: (float(start), {"/run/end"})}
-    transcript("/run/end", "ls %s %s" % (SCR / "end/dirty", SCR / "end/nothing"))
-    got = [Path(p).name for p, _ in sc.left_by_run(unit, runs=runs, cgroup=scope)]
+    transcript("/run/end", "ls %s %s %s" % (SCR / "end/dirty", SCR / "end/nothing", older))
+    real_run = subprocess.run
+
+    def run_with_older_birth(args, **kwargs):
+        # Git's directory birth time cannot be backdated with os.utime.
+        if args == ["stat", "-c", "%W", str(older / ".git")]:
+            return subprocess.CompletedProcess(args, 0, f"{start - 1}\n", "")
+        return real_run(args, **kwargs)
+
+    with patch.object(sc.subprocess, "run", side_effect=run_with_older_birth):
+        got = [Path(p).name for p, _ in sc.left_by_run(unit, runs=runs, cgroup=scope)]
     check(got == ["dirty"], "a run is told of the clone it made that holds work, and of no other: %s" % got)
     check(sc.left_by_run("rm-detached-another-%d" % start, runs=runs, cgroup=scope) == [],
           "a process outside the unit's own scope is told of nothing")
