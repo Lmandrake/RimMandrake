@@ -1,0 +1,80 @@
+{"line": "# The Sleeping Ice"}
+{"line": ""}
+{"line": "What is true of this place. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`."}
+{"line": ""}
+{"line": "## The place"}
+{"line": ""}
+{"id": "biome_sleeping_ice:user-line-frozen-highway-nobody-stays", "mark": "RULED", "says": "The user's line for it: \"A frozen highway that nobody stays on. You cross it, dig into it, or go under it.\" [DESIGN:42]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:burst-under-ice-never-comes-through", "mark": "RULED", "says": "A burst from under the ice never comes through a built floor or the hull of the ship. [WORDS:9-10]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:shivven-seeks-warmth-source-heat-cannot", "mark": "RULED", "says": "The shivven seeks warmth. A source of heat that it cannot reach loses its pull, and it turns toward warmth that it can reach. [WORDS:11-12]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:person-pulled-under-ice-rescued-small", "mark": "RULED", "says": "A person pulled under the ice is rescued in a small pocket map (\"pocket map style\"). To cross the leads is the normal way to use this place; to settle here is rare (his answers of 2026-11-10). [HISWORDS:2519]", "about": [], "date": "2026-11-10", "his": ["ledger:OWNER:1794375612539425835:ownerSaid"]}
+{"id": "biome_sleeping_ice:only-hunters-under-ice-follow-heat", "mark": "RULED", "says": "Only the hunters under the ice follow heat. Raiders and packs are not drawn by warmth. [OFF:56]", "about": ["the shivven"], "date": "", "his": []}
+{"id": "biome_sleeping_ice:hunters-show-themselves-first-little-cracks", "mark": "RULED", "says": "The hunters show themselves first as \"little cracks along the ice\", which he liked. They must be seen to come up and go down again, \"so they don't 'appear' and 'disappear' quite so abruptly\" (his words of 2026-12-24). [HISWORDS:3830]", "about": ["the cracks in the ice"], "date": "2026-12-24", "his": ["S20261225T053643Z-0b7a"]}
+{"id": "biome_sleeping_ice:ridge-only-landform", "mark": "RULED", "says": "The ridge is only a landform. [WORDS:13]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:aurora-must-actually-wavy-auroral-patterns", "mark": "RULED", "says": "The aurora must be \"actually wavy auroral patterns like a real aurora\"; what he saw looked like \"shifting caustics\" (his words of 2026-12-24). [HISWORDS:3830]", "about": [], "date": "2026-12-24", "his": ["S20261225T053643Z-0b7a"]}
+{"id": "biome_sleeping_ice:ice-dirty-white-never-blue-hard", "mark": "RULED", "says": "The ice is dirty white, never blue: hard ground to every edge, with no plant, no water in any form, no wind and no weather at its heart. [DESIGN:380]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:surface-stays-nearly-empty-ordinary-animal", "mark": "RULED", "says": "The surface stays nearly empty: no ordinary animal lives here, and the natives of the ice carry the place (his sitting of 2026-09-24). [ROSTER:72]", "about": [], "date": "2026-09-24", "his": []}
+{"id": "biome_sleeping_ice:walking-giant-lives-passes-here", "mark": "RULED", "says": "No walking giant lives or passes here. [CHOICES:299]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:full-dark-gives-ship-step-cover", "mark": "RULED", "says": "The full dark gives a ship one step of cover from orbit, and this place has no other cover (his card of 2026-11-19). [DESIGN:78-82]", "about": [], "date": "2026-11-19", "his": []}
+{"id": "biome_sleeping_ice:design-2026-11-18-ice-hard", "mark": "PROPOSED", "says": "PROPOSED (the design of 2026-11-18): ice as hard as quartzite lies on the highest ground of the night, white with everything that the sky ever dropped, under stars and aurora and with no wind. Nothing grows and there is no water in any form. Sensing here is by heat, and the crew is the loudest thing on the hemisphere: a camp that is insulated and runs cold draws nothing, and a warm one is a flare on a dark plain. Everything that ever landed here is still where it landed, and nothing rusts. [DESIGN:35-38] [DESIGN:46-47] [DESIGN:58-59]", "about": [], "date": "2026-11-18", "his": []}
+{"line": ""}
+{"line": "## What a crew takes away"}
+{"line": ""}
+{"id": "biome_sleeping_ice:picked-conductor-2026-12-23-builders", "mark": "DELEGATED", "says": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, salvage in mint condition, the best on the planet for its weight. [VISIT:34]", "about": [], "date": "2026-12-23", "his": []}
+{"id": "biome_sleeping_ice:design-whatever-cylinders-catalyst-crust-building", "mark": "PROPOSED", "says": "PROPOSED (the design): whatever was in the cylinders; catalyst crust, a building stock; hexplate from the shell of the tellurox, a deck floor both sterile and beautiful; tame zhissa for milk; and a larder that kept. [DESIGN:309-320]", "about": ["catalyst crust"], "date": "", "his": []}
+{"id": "biome_sleeping_ice:design-wrecks-few-nothing-replaces-frozen", "mark": "PROPOSED", "says": "PROPOSED (the design): the wrecks are few and nothing replaces them. A frozen cylinder may hold some fuel, and that is the only fuel here; the droids lower down, at the propane lakes, sell it. [DESIGN:254-263]", "about": ["the Chill"], "date": "", "his": []}
+{"line": ""}
+{"line": "## What he switched off, and what stays"}
+{"line": ""}
+{"id": "biome_sleeping_ice:off-since-2026-12-22-ice", "mark": "RULED", "says": "Off since 2026-12-22: ice that hardens as it is cut; the Abyss's Dark drifting in; the Cold Ledger rite; machines that run on cold (superconductors, heat dumping, the aurora power tap); raiders and packs drawn by warmth. [OFF:56]", "about": ["the Abyss", "the Dark"], "date": "2026-12-22", "his": []}
+{"id": "biome_sleeping_ice:stays-blistering-crust-saallen-frost-points", "mark": "RULED", "says": "Stays: the blistering crust (saallen); frost that points at leaks (neshkoll); crevasses that open and collapse; the radiation storm in the aurora; rime weather at the edges; insects that fall from the sky; the floor from a tellurox shell; frissim bugs; the dhorrumak and its nest; wyrmlets; the zhissa's shock. [OFF:57-58]", "about": ["the aurora of the ice", "hexplate", "saallen"], "date": "", "his": []}
+{"id": "biome_sleeping_ice:refused-2026-10-01-don-like", "mark": "RULED", "says": "Refused on 2026-10-01, with \"I don't like any of these. We should likely just pass this\": a choir of breath that makes the ice sing, a rite of witness, a crust that grows on the warm hull, and a press that breaks the ice with the weight of the cargo. A ridge that bargains or creeps toward heat was not chosen. [WORDS:14-15] [DESIGN:437-441]", "about": [], "date": "2026-10-01", "his": []}
+{"line": ""}
+{"line": "## What lives here"}
+{"line": ""}
+{"id": "biome_sleeping_ice:shivven-hunters-under-ice-blind-hairless", "mark": "RULED", "says": "The shivven, the hunters under the ice, are blind and hairless and as big as a dog. They travel inside the ice, where only a moving seam and a low grumble show them. [DESIGN:137-140]", "about": ["the shivven"], "date": "", "his": []}
+{"id": "biome_sleeping_ice:first-crack-taught-letter-each-later", "mark": "RULED", "says": "The first crack that they open is taught by a letter; each later one comes with no time and no direction. A crew that breaks a crack, or lays a floor over it, stops what would come out. [DESIGN:132-136]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:conductor-decision-question-timer-crack-otherwise", "mark": "DELEGATED", "says": "DELEGATED (the Conductor's decision, from his question about a timer on the crack: \"Otherwise how would anyone know?\"): no crack tells the hour at which it opens. It shows in growing steps how near it is. [HISWORDS:3831] [WALK2:7-9]", "about": [], "date": "2026-12-24", "his": ["S20261225T053742Z-a49e"]}
+{"id": "biome_sleeping_ice:zhissa-pale-goat-six-eyes-sees", "mark": "RULED", "says": "The zhissa is a pale goat with six eyes that sees nothing and reads the world by heat, with a pale blue aura round it. It gives milk, and it shocks whoever handles it roughly. [DESIGN:123-125] [ROSTER:130]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:tellurox-beast-burden-crew-own-plates", "mark": "RULED", "says": "The tellurox is a beast of burden that the crew can own, and the plates of its shell make the floor. [DESIGN:387] [OFF:57-58]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:tellurox-livestock-animal-helix-faction-changed", "mark": "RULED", "says": "The tellurox is a livestock animal that the Helix faction changed, and its origin follows Helix. [TELL:18]", "about": ["The Ascendant Helix"], "date": "", "his": []}
+{"id": "biome_sleeping_ice:hessarund-ridge-living-thing-never-moves", "mark": "RULED", "says": "The hessarund is the ridge: one living thing that never moves, wakes or answers, and that is mined like stone for a rose-grey crust. [DESIGN:120-122] [WORDS:13]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:tauntaun-wampa-mahllik-big-silky-cave", "mark": "RULED", "says": "The tauntaun, the wampa and the mahllik (a big, silky cave lemming) are strays and never natives. The tauntaun wanders in from the edge, gives off heat that it cannot afford, and feeds the hunters; the wampa follows it (his ruling of 2026-09-10). [ROSTER:137-151]", "about": [], "date": "2026-09-10", "his": []}
+{"id": "biome_sleeping_ice:judging-2026-11-03-sohl-low", "mark": "DELEGATED", "says": "DELEGATED (the judging of 2026-11-03): the sohl is a low mound that lunges once at the warmest thing near it, and then lies where it stopped for ever. [DRAFT:55-68]", "about": [], "date": "2026-11-03", "his": []}
+{"id": "biome_sleeping_ice:frissim-insects-small-fingernail-sleep-bubbles", "mark": "DELEGATED", "says": "DELEGATED: frissim are insects as small as a fingernail that sleep in the bubbles of the ice until a thaw frees them, and they never fly. Wyrmlets, the young of the great worm, come up to eat them, so they are the sign that its country is here. [DRAFT:97-125]", "about": ["the Long Hunger"], "date": "", "his": []}
+{"id": "biome_sleeping_ice:dhorrumak-great-worm-ice-blind-plated", "mark": "DELEGATED", "says": "DELEGATED: the dhorrumak is the great worm of the ice, blind and plated. It comes when a crew stays warm for days, or when somebody takes its eggs, and it does not cross a floor. [DRAFT:135-146]", "about": ["the dhorrumak", "the Long Hunger"], "date": "", "his": []}
+{"id": "biome_sleeping_ice:neshkoll-frost-plumes-lean-toward-leak", "mark": "DELEGATED", "says": "DELEGATED: neshkoll is frost whose plumes all lean toward the leak that feeds them, and nobody can say whether it is alive; hoarfrost is only frost, and stands straight. [DRAFT:247-257] [DRAFT:297-300]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:dead-ice-lie-whole-under-clear", "mark": "DELEGATED", "says": "DELEGATED: the dead of the ice lie whole under clear panes, alone or as a party roped together, and a crew can cut them out with their gear. [DRAFT:271-283]", "about": ["the dead of the ice"], "date": "", "his": []}
+{"id": "biome_sleeping_ice:hessarn-watcher-place-small-thing-pitted", "mark": "PROPOSED", "says": "PROPOSED: the hessarn, the watcher of this place, is a small thing with a pitted face that sits in the cracks, turns toward warm bodies, and draws down when somebody comes near. [DESIGN:189-193]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:creature-ordered-2026-09-10-game", "mark": "PROPOSED", "says": "PROPOSED (a creature that he ordered on 2026-09-10; not in the game): the ilverr is a giant flat ribbon that feeds on the current of the aurora and hardly moves. It glows because the sky's current leaks from it, not by light of its own, and it is one light of the ice that warns of nothing. [WAVETWO:260-266] [WAVETWO:609]", "about": [], "date": "2026-09-10", "his": []}
+{"line": ""}
+{"line": "## Proposed: the plain that forgets nothing"}
+{"line": ""}
+{"id": "biome_sleeping_ice:deep-pass-2026-12-23-nothing", "mark": "PROPOSED", "says": "PROPOSED (the deep pass of 2026-12-23): nothing here is ever erased; it is only covered, and warmth is the one thing that uncovers it. Frost keeps the years: it grows a little each year on all that is left alone, so its height says how long ago a place was disturbed. Lines keep the journeys: every traveller left one, and each kind left a different one. [DEEP:40-47]", "about": [], "date": "2026-12-23", "his": []}
+{"line": ""}
+{"line": "## The hunters and the ship"}
+{"line": ""}
+{"id": "biome_sleeping_ice:hunters-held-edge-floor-slowly-break", "mark": "RULED", "says": "Hunters held at the edge of a built floor slowly break the outermost floor tile, in plain view. The crew guards and mends the line. Nothing comes up through whole floor. [CARDA:3]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:hunters-also-claw-edge-ship-deck", "mark": "RULED", "says": "The hunters also claw at the edge of the ship's deck, more slowly than at a floor. [CARDB:3]", "about": [], "date": "", "his": []}
+{"id": "biome_sleeping_ice:build-own-pick-2026-12-24", "mark": "PROPOSED", "says": "PROPOSED (the build's own pick of 2026-12-24; the question waits for him): the hull is every wall and door in the outer line of the ship. The hunters go round it to bare deck, and a ship with hull or doors on every outer cell is never touched. [SIQ:8-10]", "about": [], "date": "2026-12-24", "his": []}
+{"id": "biome_sleeping_ice:empire-search-sees-heat-ship-ice", "mark": "RULED", "says": "The Empire's search sees the heat of the ship on the ice, and only the Empire's: a hot engine shortens the stay. [CARDB:5]", "about": ["The Galactic Empire"], "date": "", "his": []}
+{"line": ""}
+{"line": "## Keys"}
+{"line": ""}
+{"line": "| key | file |"}
+{"line": "|---|---|"}
+{"key": "DESIGN", "file": "old-designs:design/concepts/SleepingIce/design.md"}
+{"key": "VISIT", "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md"}
+{"key": "OFF", "file": "design/RimMandrake/biome_switch_off_2026-12-22.md"}
+{"key": "WORDS", "file": "/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md"}
+{"key": "DEEP", "file": "/home/mandrake/hansolo/concepts/SleepingIce/DEEP_PASS.md"}
+{"key": "CARDA", "file": "/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T023616Z_owner_card_floor_edge.md"}
+{"key": "CARDB", "file": "/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T194532Z_owner_card_answers.md"}
+{"key": "SIQ", "file": "/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/outbox/questions.md"}
+{"key": "HISWORDS", "file": "design/truestore/his_words/words.jsonl"}
+{"key": "CHOICES", "file": "old-designs:design/concepts/SleepingIce/rewrite_choices.md"}
+{"key": "DRAFT", "file": "old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md"}
+{"key": "ROSTER", "file": "design/Jawa/worldbuilding/biomes/rosters/sleeping_ice.json"}
+{"line": "| WALK2 | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261225T054045Z_owner_walk_notes_2.md` |"}
+{"key": "TELL", "file": "old-designs:design/Jawa/worldbuilding/review/abyss_fauna_sheet.decisions.json"}
+{"key": "WAVETWO", "file": "old-designs:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md"}

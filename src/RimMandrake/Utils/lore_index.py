@@ -26,7 +26,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "rimflow")):
 import lore_meaning as LM  # noqa: E402
 from lore_meaning import CouldNotLook  # noqa: E402
 
-FORM = "3"          # raise it when a source must be read again by a changed reader: the next refresh reads every source, and embeds only new texts
+FORM = "4"          # raise it when a source must be read again by a changed reader: the next refresh reads every source, and embeds only new texts
 PAGES = "design/truestore"
 WORDS = PAGES + "/his_words"
 NAMES = PAGES + "/names"
@@ -170,6 +170,22 @@ def page_rows(name, text):
         dates = DATE.findall(said)
         out.append((number, found.group(1) if found else state or "RULED", max(dates) if dates else "", "",
                     title + (": " + head if head else ""), said, "", {"rests": rests}))
+    return out
+
+
+def fact_rows(name, text):
+    """-> the rows of a page, from the records of its facts: the page as they print it, with the id, the things and the texts that
+    a fact replaced. A replaced text is an old row."""
+    import lore_facts
+    records, out = lore_facts.parse(text), []
+    for row in page_rows(name, lore_facts.printed(records)):
+        told = records[row[0] - 1]
+        if "id" in told:
+            row[7].update(id=told["id"], about=told["about"])
+            row = (row[0], told["mark"], told["date"]) + row[3:]
+            out += [(row[0], "OLD", old["until"], "", row[4], "REPLACED %s: %s" % (old["until"], " ".join(POINTER.sub("", old["says"]).split())), "", None)
+                    for old in told.get("replaces") or []]
+        out.append(row)
     return out
 
 
@@ -327,7 +343,9 @@ def wanted(rm, rm_tip, solo, solo_tip):
     pages = {os.path.basename(p): sha for p, sha in files.items()
              if os.path.dirname(p) == PAGES and p.endswith(".md") and os.path.basename(p) not in NO_PAGE and PAGES + "/%s.lock.json" % os.path.basename(p)[:-3] in files}
     for name, sha in pages.items():
-        out["rm", "%s/%s" % (PAGES, name), "truth"] = (sha, lambda name=name, sha=sha: page_rows(name, get(rm, [sha])[0]))
+        facts = files.get("%s/facts/%s.jsonl" % (PAGES, name[:-3]))
+        out["rm", "%s/%s" % (PAGES, name), "truth"] = (facts, lambda name=name, sha=facts: fact_rows(name, get(rm, [sha])[0])) if facts else (
+            sha, lambda name=name, sha=sha: page_rows(name, get(rm, [sha])[0]))
     his = [files.get(p, "") for p in (WORDS + "/words.jsonl", WORDS + "/not_game.jsonl", SAID)]
     ledgers = [(os.path.basename(p)[:-6], sha) for p, sha in sorted(files.items()) if p.startswith(LEDGER) and p.endswith(".jsonl")
                and (p == LEDGER + "/events.jsonl" or os.path.dirname(p) == LEDGER + "/events")]
@@ -367,8 +385,9 @@ def _hash(head, text, names):
     return hashlib.sha1(("%s\n%s\n%s" % (head, text, names)).encode()).digest()[:12]
 
 
-def _put(db, src, kind, rows):
+def _put(db, src, page_kind, rows):
     for line, mark, at, who, head, text, names, more in rows:
+        kind = "old" if page_kind == "truth" and mark == "OLD" else page_kind
         got = db.execute("INSERT INTO row (src, line, kind, mark, at, who, head, text, more, hash) VALUES (?,?,?,?,?,?,?,?,?,?)", (
             src, line, kind, mark, at, who, head, text, json.dumps(more, ensure_ascii=False) if more else None, _hash(head, text, names)))
         db.execute("INSERT INTO fts (rowid, head, text, names) VALUES (?,?,?,?)", (got.lastrowid, head, text, names))

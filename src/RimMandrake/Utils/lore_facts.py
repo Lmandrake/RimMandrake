@@ -1,0 +1,585 @@
+#!/usr/bin/env python3
+"""lore_facts.py: the facts of the Truestore are records, and a page of the Truestore is what a program prints from them.
+
+    ./lore fact add <page.md> --under "<heading>" "<statement>" --his <id> | --from <path>:<line>[-<line>]
+    ./lore fact replace <page.md>:<line> | <id> "<new statement>" --his <id> | --from <path>:<line>
+    ./lore fact drop <page.md>:<line> | <id> --why "<why>"
+    ./lore fact adopt <page.md>        take a page that was edited by hand into the records
+    ./lore fact show <page.md>:<line> | <id>
+    ./lore fact check [<page.md>...]   each page is the print of its records; exit 0 green, 1 red
+
+Each fact is one row of design/truestore/facts/<page>.jsonl, in the order of the page: what it says, the things it is about, its
+mark (RULED, PROPOSED, DELEGATED, BUILT, OPEN), its date, the ids of his words that it rests on, and the texts that it replaced.
+The other rows are the headings, the empty lines and the keys of the sources. Nobody edits a page.
+
+A new or changed fact is written in two runs. The first run prints the facts that stand near it, on every page, and writes
+nothing: read them, and replace the one that says the same or the opposite. The second run repeats the command with the word that
+the first one gave (`--seen <word>`). A fact that stands already in the same words is refused in any case.
+Page: design/specs/2026-12-28-lore-facts/boundary.md. Tests: selftest_lore_facts.py.
+"""
+import datetime as dt
+import difflib
+import hashlib
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import lore_index as LI  # noqa: E402
+import truestore_page as TP  # noqa: E402
+from lore_meaning import CouldNotLook  # noqa: E402
+
+FACTS = LI.PAGES + "/facts"
+DROPPED = FACTS + "/dropped.jsonl"
+MARKS = ("RULED", "PROPOSED", "DELEGATED", "BUILT", "OPEN")
+NEAR, LIKE, SAME = 8, 0.80, 0.80        # how many near facts are shown; from which likeness; from which share of words in common it is the same fact
+
+
+class Refused(Exception):
+    pass
+
+
+# ---- a page and its records -----------------------------------------------------------------------------------------
+def facts_path(root, page):
+    return os.path.join(root, FACTS, os.path.basename(page)[:-3] + ".jsonl")
+
+
+def page_path(root, page):
+    return os.path.join(root, LI.PAGES, os.path.basename(page))
+
+
+def read(root, page):
+    """-> the rows of a page, or None when the page has no records yet."""
+    try:
+        with open(facts_path(root, page), encoding="utf-8") as fh:
+            return parse(fh.read())
+    except FileNotFoundError:
+        return None
+
+
+def parse(text):
+    return [json.loads(line) for line in text.split("\n") if line.strip()]
+
+
+def is_fact(row):
+    return "id" in row
+
+
+def line_of(row):
+    if is_fact(row):
+        return row["says"] if row.get("as") == "plain" else "- " + row["says"]
+    return "| %s | `%s` |" % (row["key"], row["file"]) if "key" in row else row["line"]
+
+
+def printed(rows):
+    """-> the text of the page."""
+    return "\n".join(map(line_of, rows)) + "\n"
+
+
+def _shape(text):
+    """-> [(kind, body, state)] for each line of a page: fact, plain (a fact that is a table row or prose), key or line."""
+    lines, out, head, state = text.split("\n")[:-1], [], "", ""
+    for n, line in enumerate(lines):
+        key = TP.KEY_ROW.match(line)
+        if line.startswith("#"):
+            head = line.strip("# ").strip()
+            found = re.search(r"\b(PROPOSED|DELEGATED|OPEN)\b", head)
+            state = found.group(1) if found else ""
+            out.append(("line", line, ""))
+        elif key and "| %s | `%s` |" % key.groups() == line:
+            out.append(("key", key.groups(), ""))
+        elif line.startswith("- "):
+            out.append(("fact", line[2:], state))
+        elif n < 3 or head == "Keys" or not line.strip() or re.match(r"^\|[-| :]+\|\s*$", line) or line.startswith("|") and re.match(r"^\|[-| :]+\|\s*$", (lines + [""])[n + 1]):
+            out.append(("line", line, ""))      # the title, the note on the page, a table's head
+        else:
+            out.append(("plain", line, state))
+    return out
+
+
+def mark_of(says, state):
+    found = LI.MARK.match(TP.POINTER.sub("", says))
+    return found.group(1) if found else state or "RULED"
+
+
+def _words(text):
+    import lore_find as LF
+    return LF.words_of(TP.POINTER.sub("", text))
+
+
+def _slug(page, says, taken):
+    name = "%s:%s" % (os.path.basename(page)[:-3], "-".join([w for w in _words(says) if w not in ("proposed", "delegated", "open", "built", "ruled")][:6]))
+    n = 1
+    while name + ("-%d" % n if n > 1 else "") in taken:
+        n += 1
+    return name + ("-%d" % n if n > 1 else "")
+
+
+def things(root):
+    """-> [(the first name of a thing, a pattern that finds any of its names in a text)]. A name of one common word does not count."""
+    try:
+        with open(os.path.join(root, LI.NAMES, "names.jsonl"), encoding="utf-8") as fh:
+            rows = parse(fh.read())
+    except FileNotFoundError:
+        return []
+    out = []
+    for r in rows:
+        names = [n for n in (re.sub(r"^(the|a|an) ", "", n, flags=re.I) for n in r["names"]) if len(n) > 2 and (" " in n or re.search(r"[A-Z]", n))]
+        if names:
+            out.append((r["name"], re.compile(r"\b(?:%s)(?:s|'s)?\b" % "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)))))
+    return out
+
+
+def _his(root, page):
+    """-> {statement: [(id, day)]}: the texts of his that the lock of the page holds as sources."""
+    try:
+        with open(TP.lock_path(page_path(root, page)), encoding="utf-8") as fh:
+            lock = json.load(fh)
+    except FileNotFoundError:
+        return {}
+    out = {}
+    for row in lock["statements"]:
+        got = out.setdefault(row["statement"].strip(), [])
+        for source in row["sources"].values():
+            if source["file"].endswith(".jsonl"):
+                for line in source["text"]:
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    name = r.get("id") if "words" in r and "about" in r else r.get("key") if r.get("ev") == "said" else \
+                        "ledger:%s:%s" % (r.get("seat"), r.get("tsn") or r.get("ts")) if r.get("ownerSaid") or r.get("byCard") else ""
+                    if name and name not in [i for i, _ in got]:
+                        got.append((name, LI._day(r.get("at") or r.get("ts") or "")))
+    return out
+
+
+def rows_of(root, page, text, old=(), when=None):
+    """-> the rows of a page that says `text`. `old`: its rows until now; a statement that did not change keeps its row, and one
+    that was reworded keeps its id and holds the text that it replaced."""
+    shape, was = _shape(text), [r for r in old if is_fact(r)]
+    said = [body for kind, body, _ in shape if kind in ("fact", "plain")]
+    kept, news = {}, {}
+    for op, a, b, c, d in difflib.SequenceMatcher(None, [r["says"] for r in was], said, autojunk=False).get_opcodes():
+        if op == "equal":
+            kept.update({c + i: was[a + i] for i in range(b - a)})
+        else:
+            free = list(range(a, b))
+            for j in range(c, d):       # a line that moved inside the page, else the old line that is most like it
+                best = max(free, key=lambda i: difflib.SequenceMatcher(None, was[i]["says"], said[j]).ratio(), default=None)
+                if best is not None and difflib.SequenceMatcher(None, was[best]["says"], said[j]).ratio() > 0.5:
+                    news[j] = was[best]
+                    free.remove(best)
+    gone = {r["says"]: r for r in was if r not in kept.values() and r not in news.values()}
+    taken, about, his, out, n = {r["id"] for r in was} | {r["id"] for r in dropped(root)}, None, _his(root, page), [], 0
+    for kind, body, state in shape:
+        if kind == "key":
+            out.append({"key": body[0], "file": body[1]})
+        elif kind == "line":
+            out.append({"line": body})
+        else:
+            row = kept.get(n) or gone.pop(body, None)
+            if row is None:
+                about = things(root) if about is None else about
+                before = news.get(n)
+                name = before["id"] if before else _slug(page, body, taken)
+                taken.add(name)
+                row = {"id": name, "about": [thing for thing, names in about if names.search(body)]}
+                if before:
+                    row["replaces"] = (before.get("replaces") or []) + [{"says": before["says"], "until": when or _today()}]
+            told = his.get(body.strip(), [])
+            day = max(LI.DATE.findall(body) or [d for _, d in told] or [""])
+            row = {"id": row["id"], "mark": mark_of(body, state), "says": body, "about": row["about"], "date": day, "his": [i for i, _ in told],
+                   **({"as": "plain"} if kind == "plain" else {}), **({"replaces": row["replaces"]} if row.get("replaces") else {})}
+            out.append(row)
+            n += 1
+    return out
+
+
+def _today():
+    return dt.datetime.now().astimezone().strftime("%Y-%m-%d")
+
+
+def dropped(root):
+    try:
+        with open(os.path.join(root, DROPPED), encoding="utf-8") as fh:
+            return parse(fh.read())
+    except FileNotFoundError:
+        return []
+
+
+def _save(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        fh.write(text)
+    os.replace(path + ".tmp", path)
+
+
+def save(root, page, rows):
+    _save(facts_path(root, page), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+# ---- is a page the print of its records? ----------------------------------------------------------------------------
+def hand_edit(page, root):
+    """-> why this page is not the print of its records, with the repair; "" when it is, and in a tree that holds no records."""
+    if not os.path.isdir(os.path.join(root, FACTS)):
+        return ""
+    name = os.path.basename(page)
+    repair = "REPAIR: ./lore fact adopt %s" % name
+    rows = read(root, page)
+    if rows is None:
+        return "%s has no records in %s. %s" % (name, FACTS, repair)
+    with open(page, encoding="utf-8") as fh:
+        now, want = fh.read().split("\n"), printed(rows).split("\n")
+    if now == want:
+        return ""
+    at = next((i for i, (a, b) in enumerate(zip(now, want)) if a != b), min(len(now), len(want)))
+    return "page line %d was written by hand: the page is not the print of its records (%s/%s.jsonl). %s" % (at + 1, FACTS, name[:-3], repair)
+
+
+def faults(root, pages=()):
+    """-> every fault of the records, as text."""
+    out, ids, known = [], {}, {name for name, _ in things(root)}
+    for page in TP.page_files(root):
+        name = os.path.basename(page)
+        if pages and name not in pages:
+            continue
+        why = hand_edit(page, root)
+        rows = read(root, page) or []
+        if why:
+            out.append(why)
+            continue
+        for number, (row, (kind, body, state)) in enumerate(zip(rows, _shape(printed(rows))), 1):
+            if not is_fact(row):
+                continue
+            where = "%s:%d (%s)" % (name, number, row["id"])
+            if row["id"] in ids:
+                out.append("%s: the same id stands at %s" % (where, ids[row["id"]]))
+            ids[row["id"]] = where
+            if row["mark"] != mark_of(body, state):
+                out.append("%s: its mark is %s, and its text and heading say %s. REPAIR: ./lore fact adopt %s" % (where, row["mark"], mark_of(body, state), name))
+            lost = [t for t in row["about"] if known and t not in known]
+            if lost:
+                out.append("%s is about %s, and names.jsonl holds no such thing. REPAIR: ./lore fact adopt %s --names" % (where, ", ".join(lost), name))
+    return out
+
+
+# ---- which facts stand near a new one? ------------------------------------------------------------------------------
+def every(root):
+    """-> [(page name, line, row, head)] of every fact in this tree."""
+    out = []
+    for page in TP.page_files(root):
+        rows, name, head = read(root, page), os.path.basename(page), ""
+        if rows:
+            title = line_of(rows[0]).strip("# ").strip()
+            for number, row in enumerate(rows, 1):
+                if is_fact(row):
+                    out.append((name, number, row, title + (": " + head if head else "")))
+                elif row.get("line", "").startswith("#") and number > 1:
+                    head = row["line"].strip("# ").strip()
+    return out
+
+
+def _stems(text):
+    return {w[:6] for w in _words(text)}
+
+
+def same(a, b):
+    """-> True when two statements say one fact in the same words: the numbers agree, and most words."""
+    x, y = _stems(a), _stems(b)
+    numbers = [set(re.findall(r"\d+(?:\.\d+)?", TP.POINTER.sub("", LI.DATE.sub("", t)))) for t in (a, b)]
+    return len(x | y) > 3 and len(x & y) >= SAME * len(x | y) and numbers[0] == numbers[1]
+
+
+class Near:
+    """Every fact of this tree with its vector. Without the models it compares words only, and says so."""
+
+    def __init__(self, root):
+        self.all, self.blind, self.v = every(root), "", None
+        try:
+            import lore_meaning as LM
+            self.model = LM.Embedder()
+            import numpy as np
+            texts = [LI.embed_text("truth", head, " ".join(TP.POINTER.sub("", row["says"]).split()), None) for _, _, row, head in self.all]
+            hashes = [LI._hash(head, " ".join(TP.POINTER.sub("", row["says"]).split()), "") for _, _, row, head in self.all]
+            have = {}
+            try:
+                db = LI.open_file()
+                for i in range(0, len(hashes), 400):
+                    some = hashes[i:i + 400]
+                    have.update(db.execute("SELECT hash, v FROM vec WHERE hash IN (%s)" % ",".join("?" * len(some)), some))
+            except CouldNotLook:
+                pass
+            owed = [i for i, h in enumerate(hashes) if h not in have]
+            for i, v in zip(owed, self.model.vectors([texts[i] for i in owed]) if owed else []):
+                have[hashes[i]] = v.tobytes()
+            self.v = np.frombuffer(b"".join(have[h] for h in hashes), dtype=np.int8).reshape(len(hashes), LM.DIM).astype(np.float32) / (127 * 2.5) if hashes else None
+        except CouldNotLook as e:
+            self.blind = "COULD NOT LOOK by meaning, only by words: %s" % e
+
+    def to(self, says, head, but=()):
+        """-> [(likeness, page, line, row)] of the facts that stand near a statement, the nearest first."""
+        mine, out = _stems(says), []
+        like = [0.0] * len(self.all)
+        if self.v is not None:
+            v = self.model.vectors([LI.embed_text("truth", head, " ".join(TP.POINTER.sub("", says).split()), None)])[0].astype("float32") / (127 * 2.5)
+            like = (self.v @ v).tolist()
+        for n, (page, line, row, _) in enumerate(self.all):
+            if row["id"] in but:
+                continue
+            other = _stems(row["says"])
+            share = len(mine & other) / max(1, min(len(mine), len(other))) if min(len(mine), len(other)) > 2 else 0
+            if like[n] >= LIKE or share >= 0.6:
+                out.append((max(like[n], share), page, line, row))
+        return sorted(out, key=lambda x: -x[0])[:NEAR]
+
+
+def gate(root, new, seen):
+    """`new`: [(statement, head, the id that it replaces or "")]. Prints what stands near; Refused until it was seen."""
+    if not new:
+        return
+    near, shown, copies = Near(root), [], []
+    heads = {page: head.split(": ")[0] for page, _, _, head in near.all}
+    if near.blind:
+        print(near.blind)
+    for says, head, replaces in new:
+        got = near.to(says, head, {replaces} | {r for _, _, r in new if r})
+        print("\n%s %s" % ("CHANGED:" if replaces else "NEW:", says))
+        for like, page, line, row in got:
+            print("  near (%.2f): %s:%d %s| %s" % (like, page, line, "" if row["mark"] == "RULED" else row["mark"] + " ", " ".join(row["says"].split())))
+            shown.append(row["id"] + row["says"])
+            here = re.search(r"\bhere\b|\bthis place\b", says) and head.split(": ")[0] != heads[page]       # "No rain falls here" is another fact on each page
+            if same(says, row["says"]) and not here:
+                copies.append("%s:%d (%s) says it already, in the same words: %s\n  REPAIR: leave the new one out, or ./lore fact replace %s:%d \"...\"" % (
+                    page, line, row["id"], row["says"], page, line))
+        if not got:
+            print("  nothing stands near it")
+    if copies:
+        raise Refused("\n".join(copies))
+    word = hashlib.sha1("\n".join(sorted(shown) + [s for s, _, _ in new]).encode()).hexdigest()[:6]
+    if shown and seen != word:
+        raise Refused("NOT WRITTEN YET. Read the facts above. One that says the same or the opposite: ./lore fact replace <page>:<line> in place of a second "
+                      "fact. When each may stand beside the new one, run the command again with --seen %s" % word)
+
+
+# ---- the acts -------------------------------------------------------------------------------------------------------
+def find(root, at):
+    """-> (page name, index in rows, rows) of `<page.md>:<line>` or an id."""
+    m = re.fullmatch(r"(?:.*/)?([\w-]+\.md):(\d+)", at)
+    names = [m.group(1)] if m else [os.path.basename(p) for p in TP.page_files(root)]
+    for name in names:
+        rows = read(root, name) or []
+        for i, row in enumerate(rows):
+            if is_fact(row) and (i + 1 == int(m.group(2)) if m else row["id"] == at):
+                return name, i, rows
+    raise CouldNotLook("no fact stands at %s" % at)
+
+
+def _pointer(root, rows, path, first, last):
+    """-> `[KEY:line]`; a source with no key yet gets one, before the end of the table of keys."""
+    path = path.replace(os.path.abspath(root) + "/", "")
+    key = next((r["key"] for r in rows if r.get("file") == path), "")
+    if not key:
+        base = "HISWORDS" if path.endswith("his_words/words.jsonl") else re.sub(r"[^A-Z]", "", os.path.basename(path).rsplit(".", 1)[0].upper())[:9] or "SOURCE"
+        taken = {r["key"] for r in rows if "key" in r}
+        key = next(k for k in [base] + [base + c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"] if k not in taken)
+        at = max((i for i, r in enumerate(rows) if "key" in r or re.match(r"^\|[-| :]+\|\s*$", r.get("line", ""))), default=None)
+        if at is None:
+            raise CouldNotLook("the page has no table of keys")
+        rows.insert(at + 1, {"key": key, "file": path})
+    return "[%s:%d%s]" % (key, first, "-%d" % last if last != first else "")
+
+
+def _sources(root, rows, his, froms):
+    out = []
+    for name in his:
+        for path in [p for p in (LI.WORDS + "/words.jsonl", LI.SAID) if os.path.isfile(os.path.join(root, p))]:
+            with open(os.path.join(root, path), encoding="utf-8") as fh:
+                n = next((i for i, line in enumerate(fh, 1) if '"%s"' % name in line and name in (json.loads(line).get("id"), json.loads(line).get("key"))), 0)
+            if n:
+                out.append(_pointer(root, rows, path, n, n))
+                break
+        else:
+            raise CouldNotLook("no text of his has the id %s (./lore prints the ids)" % name)
+    for told in froms:
+        m = re.fullmatch(r"(.+):(\d+)(?:-(\d+))?", told)
+        if not m:
+            raise CouldNotLook("--from takes <path>:<line>, not %s" % told)
+        out.append(_pointer(root, rows, m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))))
+    return out
+
+
+def head_of(rows, i):
+    title = line_of(rows[0]).strip("# ").strip()
+    head = next((r["line"].strip("# ").strip() for r in reversed(rows[1:i]) if r.get("line", "").startswith("#")), "")
+    return title + (": " + head if head else "")
+
+
+def write(root, page, rows, old):
+    """Print the page from `rows`, pin it, and store the records. A page that cannot be pinned leaves everything as it was."""
+    path = page_path(root, page)
+    keep = {}
+    for p in (path, TP.lock_path(path), facts_path(root, page)):
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as fh:
+                keep[p] = fh.read()
+    try:
+        for _ in range(200):        # each turn repairs one pointer whose text only moved
+            _save(path, printed(rows))
+            save(root, page, rows)
+            try:
+                TP.pin(path, root)
+                break
+            except TP.CouldNotLook as e:
+                moved = re.match(r"page line (\d+), ([A-Z]+:\d+(?:-\d+)?): its text moved\. REPAIR: write (\[[A-Z]+:\d+(?:-\d+)?\])", str(e))
+                if not moved:
+                    raise
+                row = rows[int(moved.group(1)) - 1]
+                row["says"] = row["says"].replace("[%s]" % moved.group(2), moved.group(3))
+        rows = rows_of(root, page, printed(rows), rows)
+        for r in rows:          # a pointer that was repaired replaced no fact
+            if r.get("replaces") and r["replaces"] != next((o.get("replaces") for o in old if o.get("id") == r["id"]), None):
+                r["replaces"] = [x for x in r["replaces"] if TP.statement_body(x["says"]) != TP.statement_body(r["says"])]
+                if not r["replaces"]:
+                    del r["replaces"]
+        save(root, page, rows)
+        if printed(rows) != open(path, encoding="utf-8").read():
+            raise CouldNotLook("the print of the records is not the page")
+    except BaseException:
+        for p in (path, TP.lock_path(path), facts_path(root, page)):
+            if p in keep:
+                _save(p, keep[p])
+            elif os.path.exists(p):
+                os.remove(p)
+        raise
+    return rows
+
+
+def _drop_note(root, rows, why):
+    notes = dropped(root) + [{"id": r["id"], "says": r["says"], "until": _today(), "why": why} for r in rows]
+    _save(os.path.join(root, DROPPED), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in sorted(notes, key=lambda r: r["id"])))
+
+
+def adopt(root, page, seen="", names=False, why="left out in an edit of the page"):
+    """Take a page as it stands into the records. The first time, every statement goes in as it is."""
+    name = os.path.basename(page)
+    old = read(root, name)
+    with open(page_path(root, name), encoding="utf-8") as fh:
+        text = fh.read()
+    if not text.endswith("\n"):
+        text += "\n"
+    if names and old:
+        about = things(root)
+        for r in old:
+            if is_fact(r):
+                r["about"] = [thing for thing, pattern in about if pattern.search(r["says"])]
+    rows = rows_of(root, name, text, old or ())
+    if printed(rows) != text:
+        raise CouldNotLook("%s cannot be printed again as it stands" % name)
+    before = {r["id"]: r for r in old or () if is_fact(r)}
+    if old is None:
+        save(root, name, rows)
+        return "%s: %d facts are records now; the page prints again, byte for byte" % (name, sum(map(is_fact, rows)))
+    new = [(r["says"], head_of(rows, i), r["id"] if r["id"] in before else "") for i, r in enumerate(rows) if is_fact(r)
+           and TP.statement_body((before.get(r["id"]) or {"says": ""})["says"]) != TP.statement_body(r["says"])]
+    gate(root, new, seen)
+    gone = [r for i, r in before.items() if i not in {x.get("id") for x in rows}]
+    write(root, name, rows, old)
+    if gone:
+        _drop_note(root, gone, why)
+    return "%s: %d facts new or changed, %d dropped; the page is pinned" % (name, len(new), len(gone))
+
+
+def follow(root, page):
+    """After a program changed only the keys or pointers of a page (truestore_page.retire): its records say the same."""
+    old = read(root, page)
+    if old is not None:
+        with open(page_path(root, page), encoding="utf-8") as fh:
+            text = fh.read()
+        rows = rows_of(root, page, text, old)
+        if [r["says"] for r in rows if is_fact(r)] != [r["says"] for r in old if is_fact(r)]:
+            raise CouldNotLook("%s: more than its keys changed" % os.path.basename(page))
+        save(root, page, rows)
+
+
+def main(args, root):
+    said, plain, i = {"--his": [], "--from": [], "--under": [], "--after": [], "--seen": [], "--why": []}, [], 0
+    names = "--names" in args
+    args = [a for a in args if a != "--names"]
+    while i < len(args):
+        if args[i] in said:
+            if i + 1 == len(args):
+                raise CouldNotLook("%s names nothing" % args[i])
+            said[args[i]].append(args[i + 1])
+            i += 1
+        else:
+            plain.append(args[i])
+        i += 1
+    verb, seen = (plain or [""])[0], (said["--seen"] or [""])[0]
+    try:
+        if verb == "check":
+            found = faults(root, [os.path.basename(p) for p in plain[1:]])
+            for f in found:
+                print("RED: " + f)
+            print("%s: %d faults in the records of %d pages" % ("RED" if found else "GREEN", len(found), len(plain[1:]) or len(TP.page_files(root))))
+            return 1 if found else 0
+        if verb == "show" and len(plain) == 2:
+            name, i, rows = find(root, plain[1])
+            print("%s:%d\n%s" % (name, i + 1, json.dumps(rows[i], ensure_ascii=False, indent=1)))
+            return 0
+        if verb == "adopt" and len(plain) > 1:
+            for page in plain[1:]:
+                print(adopt(root, page, seen, names))
+            return 0
+        if verb == "add" and len(plain) == 3 and said["--under"]:
+            name, rows = os.path.basename(plain[1]), read(root, plain[1])
+            if rows is None:
+                raise CouldNotLook("%s has no records" % name)
+            old = [dict(r) for r in rows]
+            starts = [i for i, r in enumerate(rows) if r.get("line", "").startswith("#") and r["line"].strip("# ").strip() == said["--under"][0].strip("# ").strip()]
+            if not starts:
+                raise CouldNotLook("%s has no heading \"%s\"; it has: %s" % (name, said["--under"][0], "; ".join(r["line"].strip("# ") for r in rows if r.get("line", "").startswith("#"))))
+            end = next((i for i in range(starts[0] + 1, len(rows)) if rows[i].get("line", "").startswith("#")), len(rows))
+            at = max([i for i in range(starts[0], end) if is_fact(rows[i])] or [starts[0] + 1 if rows[starts[0] + 1].get("line") == "" else starts[0]])
+            if said["--after"]:
+                at = find(root, said["--after"][0])[1]
+            row = {"id": "", "mark": "", "about": [], "says": " ".join(plain[2].split())}
+            rows.insert(at + 1, row)
+            told = _sources(root, rows, said["--his"], said["--from"])
+            row["says"] = " ".join([row["says"]] + told)
+            return _new(root, name, rows, old, row, "", seen)
+        if verb == "replace" and len(plain) == 3:
+            name, i, rows = find(root, plain[1])
+            old, row = [dict(r) for r in rows], rows[i]
+            row["says"] = " ".join(plain[2].split())
+            row["says"] = " ".join([row["says"]] + _sources(root, rows, said["--his"], said["--from"]))
+            return _new(root, name, rows, old, row, row["id"], seen)
+        if verb == "drop" and len(plain) == 2 and said["--why"]:
+            name, i, rows = find(root, plain[1])
+            old, row = [dict(r) for r in rows], rows.pop(i)
+            write(root, name, rows, old)
+            _drop_note(root, [row], said["--why"][0])
+            print("Dropped %s from %s; its text stands in %s" % (row["id"], name, DROPPED))
+            return 0
+    except Refused as e:
+        print("\n" + str(e))
+        return 1
+    except TP.CouldNotLook as e:
+        raise CouldNotLook(str(e)) from e
+    print(__doc__)
+    return 2
+
+
+def _new(root, name, rows, old, row, was, seen):
+    if not TP.POINTER.search(row["says"]):
+        raise Refused("REFUSED: a fact names its source: --his <id of his words>, or --from <path>:<line>")
+    i = rows.index(row)
+    gate(root, [(row["says"], head_of(rows, i), was)], seen)
+    done = write(root, name, rows_of(root, name, printed(rows), old), old)
+    i = next(n for n, r in enumerate(done) if is_fact(r) and TP.statement_body(r["says"]) == TP.statement_body(row["says"]))
+    print("Written: %s:%d (%s). Land it: ./publish -m \"...\" %s/%s %s/%s %s/%s.jsonl" % (
+        name, i + 1, done[i]["id"], LI.PAGES, name, LI.PAGES, name[:-3] + ".lock.json", FACTS, name[:-3]))
+    return 0

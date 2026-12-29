@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_lore_facts.py",
+  "seconds": 4,
+  "any_change": true,
+  "whole_why": "every page of the Truestore is compared with its records: an edit of any one page can break it, and one reading of all takes 0.3 s",
+  "inputs": [
+    "src/RimMandrake/Utils/lore_facts.py",
+    "src/RimMandrake/Utils/lore_index.py",
+    "src/RimMandrake/Utils/truestore_page.py",
+    "design/truestore/*.md",
+    "design/truestore/facts/*.jsonl"
+  ]
+}

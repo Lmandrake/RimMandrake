@@ -9,6 +9,7 @@
     ./lore refresh [--full]                  read what changed on origin/main now
     ./lore setup                             the two small models and their Python on this machine
     ./lore asked <page.md>:<line> "q1" "q2" "q3"   ask for a line marked OPEN, and record that it was asked
+    ./lore fact add|replace|drop|adopt|show|check ...   write a fact of the Truestore: the facts near it are shown first (lore_facts.py)
     ./lore score [mine|fresh]                the test questions: plain word search beside this search
     ./lore take world <folder> | take game   the names on the planet, and our things in the game, into git
     ./lore status                            what the lore file holds, and what could not be read
@@ -212,6 +213,9 @@ def main(argv=None):
         if verb == "score" and len(args) < 3:
             import lore_score
             return lore_score.main(args[1:], rm)
+        if verb == "fact":
+            import lore_facts
+            return lore_facts.main(args[1:], rm)
         if verb == "asked":
             import lore_asked
             return lore_asked.main(args[1:], rm)

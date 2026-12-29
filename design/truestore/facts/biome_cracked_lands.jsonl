@@ -1,0 +1,92 @@
+{"line": "# The Cracked Lands"}
+{"line": ""}
+{"line": "What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`."}
+{"line": ""}
+{"line": "## The place"}
+{"line": ""}
+{"id": "biome_cracked_lands:user-line-most-days-quiet-canyon", "mark": "RULED", "says": "The user's line for it: \"Most days it is a quiet canyon, and one day it is a river that kills. Listen for the chimes and farm the mud it leaves.\" [DESIGN:36-37]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:mod-own-tied-star-wars-chimes", "mark": "RULED", "says": "It is a mod of its own that is not tied to Star Wars, and the chimes come with it (2026-09-11). [HISWORDS:825]", "about": [], "date": "2026-09-11", "his": ["ledger:events:2026-09-12T02:55:52Z@7568:ownerSaid"]}
+{"id": "biome_cracked_lands:floods-violent-downward-hot-water-full", "mark": "RULED", "says": "The floods are violent, downward floods of hot water full of crud: fertilizer, life, death, disaster and damage in one. [WORDS:10-11]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:plants-water-soaks-visibly-get-bigger", "mark": "RULED", "says": "Plants that the water soaks visibly get bigger on the screen (2026-09-06). [HISWORDS:678]", "about": [], "date": "2026-09-06", "his": ["doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:210.1"]}
+{"id": "biome_cracked_lands:after-flood-ground-stays-wet-highly", "mark": "RULED", "says": "After a flood the ground stays wet and highly fertile, and once it is dry, it is over. The campaign has no farming, so this needs no deep work (2026-11-10). [HISWORDS:2514]", "about": [], "date": "2026-11-10", "his": ["ledger:OWNER:1794373962606273525:ownerSaid"]}
+{"id": "biome_cracked_lands:river-kill-drowning-impact-those-catches", "mark": "RULED", "says": "The river can kill, by drowning and by impact: of those whom it catches most are badly hurt and few die, and the survivors wash up downstream, broken (his card of 2026-12-23). The warning saves people. A valley floor is never safe for slow transport; it is a gamble. [DESIGN:59-61] [HISWORDS:3576]", "about": [], "date": "2026-12-23", "his": ["toolu_01NzfSZ71CLijQS7PDXaaPJy#1"]}
+{"id": "biome_cracked_lands:warning-enough-clear-people-goods-gamble", "mark": "RULED", "says": "The warning is enough to clear the people; the goods are a gamble (his card of 2026-11-10). [HISWORDS:2478]", "about": [], "date": "2026-11-10", "his": ["doc:design/concepts/CrackedLands/cleanse/ambiguities.md:19.1"]}
+{"id": "biome_cracked_lands:nobody-builds-bottom-canyon-never-structures", "mark": "RULED", "says": "Nobody builds on the bottom of a canyon: \"NEVER the bottom. NEVER.\" Structures and ruins stand on the higher tiers. [WORDS:16] [HISWORDS:679]", "about": [], "date": "2026-09-06", "his": ["doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:212.1"]}
+{"id": "biome_cracked_lands:canyon-walls-full-dead-fossils-2026", "mark": "RULED", "says": "\"the canyon walls are FULL of the dead\": fossils (2026-09-28). [HISWORDS:1326]", "about": [], "date": "2026-09-28", "his": ["doc:design/concepts/CrackedLands/design.md:263.w1"]}
+{"id": "biome_cracked_lands:first-flood-tied-player-calendar", "mark": "RULED", "says": "The first flood is tied to what the player does, not to the calendar. [WORDS:15]", "about": ["the witnessed flood"], "date": "", "his": []}
+{"id": "biome_cracked_lands:plot-makes-sure-player-sees-flood", "mark": "RULED", "says": "The plot makes sure that the player sees the flood at least once (2026-09-06). [HISWORDS:699]", "about": [], "date": "2026-09-06", "his": ["ledger:events:2026-09-07T01:32:12Z@5360:ownerSaid"]}
+{"id": "biome_cracked_lands:shield-holds-water-slow-pressing-things", "mark": "RULED", "says": "No shield holds out water: slow, pressing things pass through every shield. [WORDS:17-19]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:rain-snow-fall-here", "mark": "RULED", "says": "No rain and no snow fall here. [WASTEWORDS:10]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:talus-clasp-grows-explosively-water-reaches", "mark": "RULED", "says": "The talus clasp grows explosively when water reaches it, which shortens mining. [OFF:37]", "about": ["the talus clasp"], "date": "", "his": []}
+{"id": "biome_cracked_lands:design-2026-11-18-canyon-country", "mark": "PROPOSED", "says": "PROPOSED (the design of 2026-11-18): canyon country under the only mountains of the day side that get rain: mesas, hoodoos, slot canyons, pans of clay split into polygons. The water is the runoff of the Contagion, cleaned by the sun on the way down, and its crud is the Contagion's dead, which is why it fertilizes. It leaves the only real soil of the dry lands, in the shade. The animals are divided by when they are alive: the Sealed sleep under the clay through the dry years, the Spenders live a whole life in the weeks of flood, and the Patient wait in the line of shade. [DESIGN:41-50]", "about": ["the Contagion", "the Patient", "the Sealed", "the Spenders"], "date": "2026-11-18", "his": []}
+{"line": ""}
+{"line": "## The warning, the river and the refuge"}
+{"line": ""}
+{"id": "biome_cracked_lands:warning-comes-known-order-wind-slots", "mark": "RULED", "says": "The warning comes in a known order: the wind in the slots changes, the flats tick as the sleepers wake under the clay, the tarruq fall silent, and then the chimes ring, far, then nearer, then near. Then comes the roar. [DESIGN:147-149]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:chimes-hang-lines-up-canyons-ring", "mark": "RULED", "says": "The chimes hang on lines up the canyons and ring by the tugs of the water, not by wind and not by magic (2026-09-28). The ship has no chime of its own. [DESIGN:148-149] [DESIGN:303-304]", "about": [], "date": "2026-09-28", "his": []}
+{"id": "biome_cracked_lands:old-stain-lines-high-walls-show", "mark": "RULED", "says": "The old stain lines high on the walls show how far the water reaches. Above them are the refuge ledges, with steps up from the bed. A roof on the floor gives shade but does not raise anybody out of the water. [DESIGN:109-112] [DESIGN:126-127]", "about": ["the refuge ledges", "the stain lines"], "date": "", "his": []}
+{"id": "biome_cracked_lands:river-fills-bed-wall-drops-wetted", "mark": "RULED", "says": "The river fills the open bed from wall to wall. When it drops, the wetted bed is soft, dark and fertile for a short time, and a fresh line of salvage lies where the water left it. [DESIGN:150-156]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:witnessed-flood-campaign-2026-09-10", "mark": "RULED", "says": "The witnessed flood of the campaign (2026-09-10): a Moisture Farmer invites the crew by letter, and the crew may decline; a new letter comes until the crew has seen one flood. It happens at one fixed, hand-made place in the Cracked Lands, and the first landing of the ship within range starts it. [WITNESS:310-316] [QUEST:85-105]", "about": ["the Cracked Lands", "the witnessed flood"], "date": "2026-09-10", "his": []}
+{"id": "biome_cracked_lands:first-stop-always-meets-flood-card", "mark": "RULED", "says": "The first stop always meets the flood (his card of 2026-11-19). [DESIGN:434-437]", "about": [], "date": "2026-11-19", "his": []}
+{"id": "biome_cracked_lands:natural-flood-comes-map-player-before", "mark": "PROPOSED", "says": "PROPOSED: no natural flood comes to a map of the player before the witnessed one. After it, floods are a rare standing event, always with the full warning. [WITNESS:172-184]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:little-water-slots-truce-between-hunter", "mark": "RULED", "says": "The little open water of the slots has no truce between hunter and hunted, because nothing can see anything come in a slot. [DESIGN:132-134]", "about": [], "date": "", "his": []}
+{"line": ""}
+{"line": "## What lives and grows here"}
+{"line": ""}
+{"id": "biome_cracked_lands:muttavaq-giant-sleeps-years-under-pan", "mark": "RULED", "says": "The muttavaq is a giant that sleeps for years under a pan of clay whose pattern is a little too regular. It is neutral and cannot be stopped: it never hunts and never raids. The flood wakes it and does not hurt it; it wades and feeds, and at the dry it digs in where it stands and seals itself in a new place. [DESIGN:114-115] [DESIGN:157-160]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:irqit-hatch-carpet-palm-sized-life", "mark": "RULED", "says": "The irqit hatch as a carpet of palm-sized life on the wetted mud and die at the dry. Fliers come to feed on them and leave again; nothing nests here. [DESIGN:155-156] [DESIGN:161]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:tarruq-call-each-other-long-low", "mark": "RULED", "says": "The tarruq call to each other, long and low, down the network of cracks. [DESIGN:130-131]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:uttaqar-colossal-creature-crags-without-eyes", "mark": "RULED", "says": "The uttaqar is a colossal creature of the crags without eyes. At rest it reads as fallen rock, and it fights only when something provokes it. Every wound that it survives closes as stone, so it becomes harder to kill. [DESIGN:142-143] [DESIGN:236-238]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:plants-stand-only-shade-veqma-shows", "mark": "RULED", "says": "Plants stand only in the shade, and only the veqma shows green. [DESIGN:117] [DESIGN:135]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:nabbuq-bladders-like-violet-ink-under", "mark": "RULED", "says": "The nabbuq has bladders like violet ink under lavender bracts that rattle: it is food, and a full bladder means that water is stored below. The ruqqal is a coral rope reed for cloth. The zennaq is a broom of copper and silver wire on the benches, which hums before dry lightning. The harrovaq is a tree without leaves that leans into the wall. The luqqim are magenta cups that glow in the deepest slots and light the ledges. [DESIGN:135-141]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:sevvuq-yellow-globe-folded-like-brain", "mark": "RULED", "says": "The sevvuq, a yellow globe folded like a brain, grows only at the line of the high water. The qirra is a red mat that opens only on clay that the flood has just wetted, and dies back as it dries. [DESIGN:110-112] [DESIGN:162]", "about": [], "date": "", "his": []}
+{"line": ""}
+{"line": "## Who comes here"}
+{"line": ""}
+{"id": "biome_cracked_lands:moisture-farmers-only-residents-homesteads-stand", "mark": "RULED", "says": "The Moisture Farmers are the only residents. Their homesteads stand on the high benches, never on the floor. [CHOICES:483-485] [DESIGN:234-235]", "about": ["The Homestead Defense League"], "date": "", "his": []}
+{"id": "biome_cracked_lands:roads-come-junker-caravans-sell-things", "mark": "RULED", "says": "On the roads come Junker caravans, which sell things or threaten people, envoys of the Hutts, Jawa, and rarely, only when desperate, the tribes of the deep desert. Mostly they all stay on the roads. [CHOICES:486-489]", "about": ["The Hutt Cartel", "Jawa", "the Stillsand"], "date": "", "his": []}
+{"id": "biome_cracked_lands:rival-salvage-crew-comes-scavenger-faction", "mark": "RULED", "says": "A rival salvage crew comes from a scavenger faction that exists already. It trades on the mud, and it is hostile only when relations have collapsed (his cards of 2026-10-08 and 2026-10-09). [DESIGN:230-232]", "about": ["the rival salvage crew"], "date": "2026-10-09", "his": []}
+{"id": "biome_cracked_lands:whether-farmers-road-shelter-hunted-ship", "mark": "DELEGATED", "says": "DELEGATED: whether the Farmers and the road shelter a hunted ship or sell it is decided by the campaign, not by this biome. [DESIGN:425-426]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:place-sell-cargo-other-stops-buy", "mark": "PROPOSED", "says": "PROPOSED: this is the place to sell cargo from other stops and to buy fuel, because the roads run through here. [DESIGN:277-281]", "about": [], "date": "", "his": []}
+{"line": ""}
+{"line": "## What it does to the ship"}
+{"line": ""}
+{"id": "biome_cracked_lands:rock-walls-give-step-cover-search", "mark": "RULED", "says": "Rock walls give one step of cover from the search in orbit, on the canyon floor only (his card of 2026-11-19). The benches and the flats give none. So the floor hides the ship and meets the river, and the bench is dry and in plain view. [DESIGN:73-79]", "about": [], "date": "2026-11-19", "his": []}
+{"id": "biome_cracked_lands:2026-11-19-hull-floor-takes", "mark": "DELEGATED", "says": "DELEGATED (2026-11-19): a hull on the floor takes the river aboard, and the crew inside is in the flood. The hull itself does not break, and the ship may launch on the chimes. [DESIGN:422-424] [DESIGN:289-296]", "about": [], "date": "2026-11-19", "his": []}
+{"id": "biome_cracked_lands:sandstorms-cross-flats-pans-wear-ship", "mark": "RULED", "says": "Sandstorms cross the flats and the pans and wear a ship without a screen. A light kinetic deflector answers them. [DESIGN:297-302]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:swale-way-dig-seep-canal-crew", "mark": "RULED", "says": "The Swale is a way to dig a seep canal. The crew can discover it only in this biome, and then it travels with the ship. [CHOICES:154-155]", "about": ["the Swale"], "date": "", "his": []}
+{"line": ""}
+{"line": "## What a crew takes away"}
+{"line": ""}
+{"id": "biome_cracked_lands:picked-conductor-2026-12-23-builders", "mark": "DELEGATED", "says": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, the flood itself, met on the first stop, and the fertile mud that it leaves. [VISIT:25]", "about": [], "date": "2026-12-23", "his": []}
+{"id": "biome_cracked_lands:design-salvage-fresh-flood-line-crack", "mark": "PROPOSED", "says": "PROPOSED (the design): salvage fresh from the flood line; crack-wax; the harvest of the bloom; and fossils cut from seams that the flood lays bare. [DESIGN:259-264]", "about": [], "date": "", "his": []}
+{"line": ""}
+{"line": "## What he switched off, and what stays"}
+{"line": ""}
+{"id": "biome_cracked_lands:off-since-2026-12-22-muttavaq", "mark": "RULED", "says": "Off since 2026-12-22: the muttavaq's dams (the animal stays); the wax suit; the Chime Vigil and Mud Claim rites; ledge carvings; the survey for hidden water and the cistern; named one-off fossils (fossils are plain cargo); prices that shift after a bloom; the Hutt toll gate. [OFF:36]", "about": ["the Chime Vigil and Mud Claim rites", "the Claim", "the Hutt toll gate", "the wax suit"], "date": "2026-12-22", "his": []}
+{"id": "biome_cracked_lands:stays-steel-giant-lithops-uttaqar-stone", "mark": "RULED", "says": "Stays: steel from giant lithops; the uttaqar's stone bite; ruqqal reed and cloth; zennaq filament; the fossil display case; roads with travellers; giants that pass through. [OFF:38]", "about": ["the giant lithops", "the ruqqal"], "date": "", "his": []}
+{"line": ""}
+{"line": "## Proposed: the flood is the architect"}
+{"line": ""}
+{"id": "biome_cracked_lands:deep-pass-2026-12-23-fast", "mark": "PROPOSED", "says": "PROPOSED (the deep pass of 2026-12-23): fast water takes and slow water gives. The canyon is one crack that swells and pinches like a string of beads, slot then wide room then slot. Each room shows the last flood: a pale thread of dry streambed, a grey fan of stones under its upstream end, lines of gravel that all point one way, a sheet of red-brown mud in the far corner, and a thin green edge in the shade. [DEEP:1] [DEEP:30-34]", "about": [], "date": "2026-12-23", "his": []}
+{"line": ""}
+{"line": "## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)"}
+{"line": ""}
+{"id": "biome_cracked_lands:ship-lands-pan-wakes-giant-moves", "mark": "RULED", "says": "A ship that lands on the pan wakes the giant and moves it away. [CARDA:2]", "about": [], "date": "", "his": []}
+{"id": "biome_cracked_lands:tame-animals-slaves-rescuers-without-order", "mark": "RULED", "says": "Tame animals, slaves and rescuers without an order hold back at the edge of the water. A hand order always goes in. [CARDA:3]", "about": [], "date": "", "his": []}
+{"line": ""}
+{"line": "## Keys"}
+{"line": ""}
+{"line": "| key | file |"}
+{"line": "|---|---|"}
+{"key": "DESIGN", "file": "old-designs:design/concepts/CrackedLands/design.md"}
+{"key": "VISIT", "file": "old-designs:design/RimMandrake/biome_reason_to_visit_2026-11-19.md"}
+{"key": "OFF", "file": "design/RimMandrake/biome_switch_off_2026-12-22.md"}
+{"key": "CHOICES", "file": "old-designs:design/concepts/CrackedLands/rewrite_choices.md"}
+{"key": "WITNESS", "file": "old-designs:design/Jawa/worldbuilding/flood_witness_event_design.md"}
+{"key": "QUEST", "file": "design/Jawa/quests/flood_witness_invitation_quest.md"}
+{"key": "WORDS", "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md"}
+{"key": "WASTEWORDS", "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md"}
+{"key": "DEEP", "file": "/home/mandrake/hansolo/concepts/CrackedLands/DEEP_PASS.md"}
+{"key": "CARDA", "file": "/home/mandrake/hansolo/runs/CrackedLands-20261222T180354Z/inbox/20261223T224622Z_owner_card_monolith.md"}
+{"key": "HISWORDS", "file": "design/truestore/his_words/words.jsonl"}

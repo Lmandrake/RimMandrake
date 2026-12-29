@@ -408,8 +408,8 @@ def _changed(reds):
 
 
 def _repair(page):
-    return ("Read each changed line beside the page (python3 src/RimMandrake/Utils/truestore_page.py show %s), correct the page, "
-            "then pin it (truestore_page.py pin %s)" % (page, page))
+    return ("Read each changed line beside the page (python3 src/RimMandrake/Utils/truestore_page.py show %s). Correct "
+            "the fact with ./lore fact replace; when it is still right, pin the page (truestore_page.py pin %s)" % (page, page))
 
 
 def daily(root, out_dir, log_path, now=None, force=False):

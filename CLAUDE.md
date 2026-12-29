@@ -59,6 +59,7 @@ These rules apply in every session, whatever the work.
 ### Ask `./lore` for a fact of the world
 
 - Run `./lore <question or name>` for any fact of the game's world before you open a design page, and never search git history for lore. Enforced by: `.claude/hooks/block_trap_commands.py` (`history-search`).
+- Write a fact of the world with `./lore fact add|replace|drop`, never on a page of `design/truestore/`: the pages are printed from the records in `design/truestore/facts/`. After a larger edit of a page, run `./lore fact adopt <page.md>`. Enforced by: `src/RimMandrake/Utils/truestore_page.py` and `selftest_lore_facts.py` at `./publish`.
 - Before you write that a thing is OPEN or that nobody has said it, ask `./lore` in three ways (`./lore asked <page>:<line> ...`). Enforced by: `src/RimMandrake/Utils/truestore_page.py` on the Truestore pages.
 
 ### Old work is filtered before any process takes it

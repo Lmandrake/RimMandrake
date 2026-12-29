@@ -6,6 +6,8 @@
     python3 src/RimMandrake/Utils/truestore_page.py show <page>           each statement beside the text it cites
     python3 src/RimMandrake/Utils/truestore_page.py retire <file>...      let every page cite the file at the tag old-designs
 
+Nobody edits a page: a program prints it from the records of its facts (design/truestore/facts/, `./lore fact`; lore_facts.py).
+
 A page is plain sentences in `- ` lines. Each ends with pointers `[KEY:line]` or `[KEY:first-last]`; the table under
 `## Keys` names the file of each key; a file in the folder with no such table and no lock is no page. `pin` writes `<name>.lock.json` beside the page: each statement of the page and
 the exact text of each line it cites. Pin only after reading the statement beside its source (`show`). A pin of a page
@@ -26,6 +28,8 @@ Promises, each with its test in selftest_truestore_page.py:
   * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike;
   * on a page that holds the line HIS_WORDS_ONLY, a statement that does not start PROPOSED, DELEGATED, BUILT or OPEN is
     red when no line that it cites holds his own words (a quotation, or a ledger or said row that records his words);
+  * a page that is not the print of its records is red, and its pin is refused with the command that takes the edit in; `retire`
+    takes the records with it (the tests are in selftest_lore_facts.py);
   * a line that says OPEN is red, and its pin is refused, until ./lore was asked for it in three ways (lore_asked.py; the
     test is in selftest_lore.py).
 
@@ -236,7 +240,15 @@ def pinned_sources(page):
         return {}
 
 
+def _hand_edit(page, root):
+    import lore_facts       # it imports this file
+    return lore_facts.hand_edit(page, root)
+
+
 def pin(page, root=REPO):
+    why = _hand_edit(page, root)
+    if why:
+        raise CouldNotLook(why)
     keys, statements = parse(page)
     held = pinned_sources(page)
     cache, out, asked = {}, [], lore_asked.records(root)
@@ -316,6 +328,8 @@ def retire(paths, root=REPO):
             with open(lock_path(page), "w", encoding="utf-8") as f:
                 json.dump(lock, f, indent=1, ensure_ascii=False)
                 f.write("\n")
+            import lore_facts
+            lore_facts.follow(root, page)
     return [page for page, _, _ in change], reds
 
 
@@ -330,6 +344,9 @@ def findings(page, root=REPO, read=None):
         raise CouldNotLook("the lock cannot be read (%s); pin the page after you read it: truestore_page.py pin %s"
                            % (error, page)) from error
     cache, reds, notes, count, asked = {}, [], [], 0, lore_asked.records(root)
+    why = _hand_edit(page, root)
+    if why:
+        reds.append({"text": why})
     his_words_only = HIS_WORDS_ONLY in "\n".join(read_lines(page))
     for number, text, pointers in statements:
         where = "page line %d" % number

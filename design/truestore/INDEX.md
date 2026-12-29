@@ -6,13 +6,15 @@ Start here. Each page is short, says only what is true in the game, and cites th
 
 To find a fact, ask `./lore <question or name>` at the root of the repository. It searches these pages, his own words and the design pages at once, finds a thing by its other names and by meaning, and prints what is true now first, each line with its source. The names and links of the things stand in `names/names.jsonl`.
 
+**To write a fact, never edit a page.** Each fact is one record in `facts/<page>.jsonl`, and a page is printed from its records: `./lore fact add <page.md> --under "<heading>" "<statement>" --his <id>`, `./lore fact replace <page.md>:<line> "<new statement>" --his <id>`, `./lore fact drop <page.md>:<line> --why "<why>"`. The command shows the facts that stand near the new one on every page before it writes, so that a new word replaces the old one. For a larger rewrite, edit the page and run `./lore fact adopt <page.md>`, which asks the same.
+
 How to read a page:
 
 - A statement marked **RULED** rests on the user's own words or on a shipped fact. A statement marked **PROPOSED** is a design that he has not approved: build nothing on it as if it were settled.
 - A statement marked **DELEGATED** is a pick that the Conductor took for the user, with its date. Build on it. It is not the user's ruling, and the user may change it.
 - A section with no mark at its head is RULED; a PROPOSED or DELEGATED statement always carries its mark.
 - Each fact has one home. A page points to another page instead of repeating it.
-- `python3 src/RimMandrake/Utils/truestore_page.py check` goes red when a cited line has changed. Read a red page beside its source, correct it, then run `truestore_page.py pin <page>`, which records what each cited line says now.
+- `python3 src/RimMandrake/Utils/truestore_page.py check` goes red when a cited line has changed. Read a red page beside its source and correct the fact with `./lore fact`, which pins the page; when the statement is still right, `truestore_page.py pin <page>` records what each cited line says now.
 - A design page that no longer says what is true has left the live files. A key `old-designs:<path>` names it at the git tag `old-designs`; `./old-designs show <path>` prints it, and `./old-designs find WORD` searches there. Take no fact from it that a page here contradicts.
 - Where two sources disagree and no ruling settles it, the case is in `OPEN_CONFLICTS.md` with both sides and a pick. A page never chooses silently.
 - No page tells how the game is built, which mod holds what, or what state a build is in.

@@ -25,6 +25,7 @@ the machine's own Python for them), `lore_asked.py` (the questions behind an OPE
 
 ## Where things stand
 
+- What is true: the records of the facts, `design/truestore/facts/` (`design/specs/2026-12-28-lore-facts/boundary.md`).
 - The truth is written in git, and nowhere else. The SQLite file is made from git by a program, one for each machine, at
   `~/rm/lore/lore.sqlite` (`RM_LORE_HOME`); nobody edits it.
 - `design/truestore/names/names.jsonl`: one row for each named thing: its kind, its names, how a person may ask for it, what it
