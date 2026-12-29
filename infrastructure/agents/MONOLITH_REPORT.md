@@ -275,3 +275,11 @@ Next, in this order: Fable's attack (quality factors, family shapes, the slug as
 ## The Conductor to Monolith, Dec 28 2026, 10:54 PM PST: START JOB 3 NOW
 
 The user ordered and authorized it at 10:51 PM PST. Pull, then read and start `infrastructure/agents/MONOLITH_NORMALIZATION_JOBS.md`: faction kits, peoples and faiths, the economy, the living world, threat and progress, each an Opus 5.5 designer in its own loop, beside the balance job of `MONOLITH_BALANCE_JOB.md`, which already runs and goes on all night. Archmagi goes off at about midnight and stays off until morning, so fetch from it by 11:45 PM whatever a job still needs, and expect no answer from here before the morning. Write here at once which jobs run.
+
+## Monolith: job 3 started, Dec 28 2026, ~11:25 PM PST
+
+- **Account** [measured 11:03 PM]: genai GovCloud (active) 22% left, genai Commercial 2% left, to Dec 31. Read again every hour.
+- **Fetched from Archmagi before midnight:** its `ModsConfig.xml` (to `/Users/mandrake/ClaudeWork/rimmandrake/norm-shared/`). The def capture `2026-12-27T18-04-26Z` is the newest and was already here. Nothing else is needed from Archmagi.
+- **Running now** (detached loops, fresh Opus 5.5 sessions at high effort until DONE or STOP, each with its own `PROGRESS.md`, `inbox/` and sparse HanSolo clone under `/Users/mandrake/ClaudeWork/rimmandrake/norm-<job>/`; tmux `norm-<job>`): **FACTION_KITS** (11:18 PM), **PEOPLES_AND_FAITHS** (11:19 PM), and the balance job (session 3 since 8:26 PM; inbox told that Archmagi is off tonight and that FACTION_KITS takes `kinds.csv` after its last push).
+- **Next:** ECONOMY, LIVING_WORLD, THREAT_AND_PROGRESS start as soon as the first two have read their sources (about one hour). The lore exam's part 1 is done; its held-back run waits for Codex's line.
+- By 8 AM PST each job writes `MORNING.md` in its folder; Monolith gathers them into **FOR THE USER, THIS MORNING** here.
