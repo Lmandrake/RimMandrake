@@ -40,6 +40,10 @@ RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS. Offline, no Windows.
                        the guard is handed its own game and ends with it, lists no processes per tick, and pauses only
                        among game windows, each with planted faults; and the verdict of the live check
                        `focus_probe.py guards` on written records.
+  a_shown_game_is_heard_and_its_music_never, only_a_game_held_for_him_is_heard, the_sound_waits_for_the_window,
+  every_start_is_silent, the_next_claim_silences_a_game_that_a_walk_left_loud:
+                       the sound of a game follows its window (game_sound.drive, shown, silence, follow, silent_start and the
+                       hooks in driver_lock), on a stand-in game, with planted faults.
 Each check above is part of a promise test of the same name on design/specs/2026-11-27-launch-behind/boundary.md.
 Exit 0 all pass, 1 a check failed.
 """
@@ -1600,6 +1604,257 @@ def t_a_test_never_reaches_a_live_guard():
         shutil.rmtree(other, ignore_errors=True)
 
 
+class _FakePrefs:
+    """A game's Verse.Prefs behind jawa/static_call: what game_sound.drive talks to."""
+
+    def __init__(self, **have):
+        self.v = dict({"Master": 0.0, "Game": 1.0, "Music": 0.0, "Ambient": 1.0, "UI": 1.0}, **have)
+        self.loud, self.fail = [], ()
+
+    def call(self, method, args):
+        act, name = method[:3], method[len("get_Volume"):]
+        if method in self.fail:
+            return {"success": False, "error": "planted refusal"}
+        if act == "set":
+            self.v[name] = float(args)
+            if self.v["Master"] > 0 and self.v["Music"] > 0:
+                self.loud.append(method)            # music was heard at this moment
+            return {"success": True, "result": "null"}
+        return {"success": True, "result": "%g" % self.v[name]}
+
+
+def t_a_shown_game_is_heard_and_its_music_never():
+    """game_sound.drive on a stand-in game: `on` opens master, game, ambient and UI, `off` closes the master, and music is 0
+    after both and is never heard on the way."""
+    import game_sound as S
+    f = _FakePrefs()
+    r = S.drive("on", f.call)
+    check("sound_on", r["ok"] and f.v == {"Master": S.MASTER_ON, "Game": 1, "Music": 0, "Ambient": 1, "UI": 1}, str(r))
+    f = _FakePrefs(Game=0.0, Ambient=0.3, UI=0.0, Music=0.4)
+    r = S.drive("on", f.call)
+    check("sound_on_opens_a_closed_volume_and_keeps_his_own", r["ok"] and not f.loud and f.v["Music"] == 0
+          and (f.v["Game"], f.v["Ambient"], f.v["UI"]) == (1, 0.3, 1), "%s heard %s" % (f.v, f.loud))
+    f = _FakePrefs(Master=0.35)
+    check("sound_on_keeps_his_own_master", S.drive("on", f.call)["ok"] and f.v["Master"] == 0.35, str(f.v))
+    f = _FakePrefs(Master=0.8, Music=0.4)
+    r = S.drive("off", f.call)
+    check("sound_off", r["ok"] and f.v["Master"] == 0 and f.v["Music"] == 0 and not f.loud, "%s heard %s" % (f.v, f.loud))
+    f = _FakePrefs(Music=0.4)
+    f.fail = ("set_VolumeMusic",)
+    r = S.drive("on", f.call)
+    check("a_music_that_stays_on_is_not_ok", not r["ok"] and "planted refusal" in r["why"] and f.v["Master"] == 0, str(r))
+    f = _FakePrefs()
+    f.fail = ("get_VolumeUI",)
+    try:
+        S.drive("on", f.call)
+        red = False
+    except ValueError:
+        red = f.v["Master"] == 0
+    check("a_volume_that_does_not_read_opens_nothing", red, str(f.v))
+
+
+def _sound_bad(shown_fn="shown", silence_fn="silence", unheld_fn="silence_unheld"):
+    """-> (cases read, [readings that break the promise]) of the sound's decider, with a stand-in game."""
+    import shutil
+    L = launch_behind
+    bad, n = [], 0
+    calls = []
+
+    def case(label, ok, got):
+        nonlocal n
+        n += 1
+        if not ok:
+            bad.append("%s: %s" % (label, got))
+
+    def game(ok=True, why=""):
+        def call(g, mode):
+            calls.append((g, mode, os.path.exists(mark)))
+            return {"ok": ok, "why": why}
+        return call
+    on, off, unheld = getattr(L, shown_fn), getattr(L, silence_fn), getattr(L, unheld_fn)
+    d = tempfile.mkdtemp(prefix="lb_sound_")
+    mark = os.path.join(d, "DRIVER_LOCK.json.sound")
+    real = L._sound_mark
+    L._sound_mark = lambda g: mark
+    up, down = (lambda g: 4242), (lambda g: None)
+    try:
+        for hs in ("free", "unknown"):
+            r = on("b", hold_state=lambda g, hs=hs: hs, call=game())
+            case("shown while the hold reads %s" % hs, not r["on"] and not calls and not os.path.exists(mark), (calls, r))
+        r = on("b", hold_state=lambda g: "held", call=game())
+        case("shown while held", r["on"] and calls == [("b", "on", True)], (calls, r))      # the mark stands before the sound
+        # the walk ends: only a silence that read back takes the mark away
+        del calls[:]
+        r = off("b", call=game(False, "COULD NOT LOOK (x)"), pid=up)
+        case("a silence that failed", not r["off"] and os.path.exists(mark) and "NOT OFF" in r["line"], r)
+        for hs, want in (("held", False), ("unknown", False), ("free", True)):
+            del calls[:]
+            line = unheld("b", hold_state=lambda g, hs=hs: hs, call=game(), pid=up)
+            case("the next claim, hold %s" % hs, (calls == [("b", "off", True)]) == want and os.path.exists(mark) != want,
+                 (calls, line))
+        del calls[:]
+        r = off("b", call=game(), pid=up)
+        case("no mark, no call", r == {"off": True, "line": None} and not calls, (calls, r))
+        on("b", hold_state=lambda g: "held", call=game(False, "the bridge did not answer"))
+        case("a sound that failed half way leaves the mark", os.path.exists(mark), "no mark")
+        del calls[:]
+        r = off("b", call=game(), pid=down)
+        case("a game that does not run", r["off"] and not calls and not os.path.exists(mark), (calls, r))
+    finally:
+        L._sound_mark = real
+        shutil.rmtree(d, ignore_errors=True)
+    return n, bad
+
+
+def t_only_a_game_held_for_him_is_heard():
+    """shown, silence and silence_unheld in a stand-in world, then planted faults."""
+    n, bad = _sound_bad()
+    check("only_a_game_held_for_him_is_heard", not bad, "%d of %d cases broken%s" % (len(bad), n, "".join("; " + b for b in bad)))
+    for name, kw, fn, old, new in (
+            ("_s_unknown_is_held", "shown_fn", "shown", 'if hs != "held":', 'if hs == "free":'),
+            ("_s_mark_dropped", "silence_fn", "silence", '(doc is None or doc.get("ok"))', "True"),
+            ("_s_claim_over_his_hold", "unheld_fn", "silence_unheld", "hs = _hold_state(game, hold_state)", 'hs = "free"')):
+        try:
+            _planted(name, fn, old, new)
+            red = _sound_bad(**{kw: name})
+        except AssertionError as e:
+            red = (0, [])
+            print("  (plant %s not planted: %s)" % (name, e))
+        finally:
+            launch_behind.__dict__.pop(name, None)
+        check("sound_planted_red:" + name, bool(red[1]), "%d of %d cases broken" % (len(red[1]), red[0]))
+
+
+def t_the_sound_waits_for_the_window():
+    """follow: silent while the window is behind, on at the first FRONT, again for a new process of the game, tried again
+    when the bridge does not answer yet, and over at the release."""
+    L = launch_behind
+
+    def run(states, fronts, pids, ons):
+        states, fronts, pids, ons, said, on = list(states), list(fronts), list(pids), list(ons), [], []
+
+        def turn_on(g):
+            on.append(len(fronts))
+            ok = ons.pop(0) if ons else True
+            return {"on": ok, "line": "sound %s" % ("ON" if ok else "NOT ON")}
+        L.follow("b", say=said.append, hold_state=lambda g: states.pop(0) if states else "free",
+                 pid=lambda g: pids.pop(0) if len(pids) > 1 else pids[0], front=lambda p, stop: fronts.pop(0) if fronts else "NOT YET",
+                 turn_on=turn_on, sleep=lambda s: None)
+        return on, said
+    on, said = run(["held"] * 5, ["NOT YET"] * 9, [7], [])
+    check("behind_is_silent", not on and "not held" in said[-1], "%s %s" % (on, said))
+    on, said = run(["held"] * 6, ["NOT YET", "NOT YET", "FRONT", "FRONT"], [7], [])
+    check("the_first_front_turns_it_on_once", on == [1], "%s %s" % (on, said))
+    on, said = run(["held"] * 6, ["FRONT", "FRONT", "FRONT"], [7, 7, 8], [])
+    check("a_new_process_is_turned_on_again", len(on) == 2, "%s %s" % (on, said))
+    on, said = run(["held"] * 4, ["FRONT"] * 4, [7], [False, False, True])
+    check("a_bridge_that_is_not_up_is_asked_again", len(on) == 3 and said[:2] == ["sound NOT ON", "sound ON"], "%s %s" % (on, said))
+    on, said = run(["unknown"] * 3, ["FRONT"] * 3, [7], [])
+    check("a_hold_that_does_not_read_is_silent", not on, "%s %s" % (on, said))
+    on, said = run(["held"] * 3, ["COULD NOT LOOK"] * 3, [7], [])
+    check("a_front_that_does_not_read_is_silent", not on, "%s %s" % (on, said))
+
+
+def t_every_start_is_silent():
+    """guarded writes master 0 and music 0 into the Prefs.xml of the game before the launch fires, on each of its routes."""
+    import shutil
+    import game_instance
+    L = launch_behind
+    d = tempfile.mkdtemp(prefix="lb_prefs_")
+    prefs = os.path.join(d, "Prefs.xml")
+    read = lambda: open(prefs, encoding="utf-8").read()     # noqa: E731
+    loud = "<PrefsData>\n  <volumeMaster>0.8</volumeMaster>\n  <volumeGame>0.7</volumeGame>\n  <volumeMusic>0.4</volumeMusic>\n</PrefsData>"
+    real = L.start_guard, L.pause, game_instance.mods_config, L._sound_mark
+    mark = os.path.join(d, "x.sound")
+    try:
+        L.start_guard, L.pause = (lambda *a, **k: (True, "guard")), (lambda g, **k: {"line": "off"})
+        game_instance.mods_config = lambda name=None: os.path.join(d, "ModsConfig.xml")
+        L._sound_mark = lambda g: mark
+        for label, kw in (("behind", {}), ("front", {"front": "sitting"}), ("held", {"hold_state": lambda g: "held"}),
+                          ("headless", {"windowless": True})):
+            for text in (loud, "<PrefsData>\n</PrefsData>", None):
+                if text is None:
+                    os.remove(prefs)
+                else:
+                    with open(prefs, "w", encoding="utf-8") as f:
+                        f.write(text)
+                open(mark, "w").close()
+                kw = dict({"hold_state": lambda g: "free"}, **kw)
+                at_fire, note = L.guarded(read, game="b", **kw)
+                check("silent_start:%s:%s" % (label, "loud" if text == loud else "bare" if text else "no file"),
+                      "<volumeMaster>0</volumeMaster>" in at_fire and "<volumeMusic>0</volumeMusic>" in at_fire
+                      and (text != loud or "<volumeGame>0.7</volumeGame>" in at_fire) and not os.path.exists(mark)
+                      and "volume 0 written" in note, note)
+        check("a_silent_file_is_left_alone", L.silent_start("b") == "" and game_instance.silence_prefs(prefs) is False)
+        game_instance.mods_config = lambda name=None: 1 / 0
+        fired, note = L.guarded(lambda: "fired", game="b", hold_state=lambda g: "free")
+        check("a_sound_that_fails_never_stops_a_launch", fired == "fired" and "COULD NOT BE WRITTEN" in note, note)
+        game_instance.mods_config = lambda name=None: "/nonexistent/live/ModsConfig.xml"
+        check("a_test_never_writes_a_live_prefs", L.silent_start("b") == "", "")
+    finally:
+        L.start_guard, L.pause, game_instance.mods_config, L._sound_mark = real
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def _claims_bad(acquire_name="_acquire_fenced"):
+    """-> the acts that called the silence, for a claim of each seat with and without the mark of a walk."""
+    import shutil
+    rim = os.path.join(HERE, "..", "rimflow")
+    if rim not in sys.path:
+        sys.path.insert(0, rim)
+    import driver_lock
+    import game_lock
+    L = launch_behind
+    real = L.silence_unheld, L.pause, L.resume, game_lock.game_of_lock
+    d, got = tempfile.mkdtemp(prefix="lb_claim_"), []
+    lock, take = os.path.join(d, "driver.lock"), getattr(driver_lock, acquire_name)
+    try:
+        calls = []
+        L.silence_unheld = lambda g, **k: calls.append(g) or None
+        L.pause = L.resume = lambda g, **k: {"line": "x"}
+        game_lock.game_of_lock = lambda path: "b"
+        me = driver_lock.my_identity()
+        for seat, marked in (("BENCH", True), ("BENCH", False), ("OWNER", True)):
+            del calls[:]
+            if marked:
+                open(lock + L.SOUND_MARK, "w").close()
+            r = take(lock, seat, "x", me, None, False, None)
+            got.append((seat, marked, r["ok"], list(calls)))
+            driver_lock.release(lock, seat, me)
+            if marked:
+                os.remove(lock + L.SOUND_MARK)
+        L.silence_unheld = lambda g, **k: 1 / 0
+        open(lock + L.SOUND_MARK, "w").close()
+        got.append(("BENCH", "failing", take(lock, "BENCH", "x", me, None, False, None)["ok"], []))
+        driver_lock.release(lock, "BENCH", me)
+    finally:
+        L.silence_unheld, L.pause, L.resume, game_lock.game_of_lock = real
+        shutil.rmtree(d, ignore_errors=True)
+    return got
+
+
+def t_the_next_claim_silences_a_game_that_a_walk_left_loud():
+    want = [("BENCH", True, True, ["b"]), ("BENCH", False, True, []), ("OWNER", True, True, []), ("BENCH", "failing", True, [])]
+    got = _claims_bad()
+    check("the_next_claim_silences_a_game_that_a_walk_left_loud", got == want, str(got))
+    import driver_lock
+    try:
+        _exec_planted(driver_lock, "_c_no_hook", "_acquire_fenced", 'elif res.get("ok") and', "elif False and")
+        red = _claims_bad("_c_no_hook")
+    finally:
+        driver_lock.__dict__.pop("_c_no_hook", None)
+    check("claim_planted_red:_c_no_hook", red != want, str(red))
+    # the release: resume silences once the game reads free, and not while it is held
+    L = launch_behind
+    real, calls = (L.silence, L._change), []
+    try:
+        L.silence, L._change = (lambda g, *a: calls.append(g) or {"off": True, "line": "sound OFF"}), (lambda *a, **k: [])
+        r = [L.resume("b", hold_state=lambda g, hs=hs: hs)["line"] for hs in ("held", "unknown", "free")]
+    finally:
+        L.silence, L._change = real
+    check("the_release_silences", calls == ["b"] and r[2].endswith("; sound OFF"), "%s %s" % (calls, r))
+
+
 def main():
     t_a_test_never_reaches_a_live_guard()
     t_the_window_check_can_read_red()
@@ -1625,6 +1880,11 @@ def main():
     t_a_walk_is_not_ready_while_the_guard_is_on()
     t_lifting_his_windows_never_sets_topmost()
     t_a_launch_under_a_hold_spares_the_held_game()
+    t_a_shown_game_is_heard_and_its_music_never()
+    t_only_a_game_held_for_him_is_heard()
+    t_the_sound_waits_for_the_window()
+    t_every_start_is_silent()
+    t_the_next_claim_silences_a_game_that_a_walk_left_loud()
     print("selftest_launch_behind: %s" % ("ALL PASS" if not FAILS else "FAILED: " + ", ".join(FAILS)))
     return 1 if FAILS else 0
 

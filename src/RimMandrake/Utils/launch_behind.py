@@ -58,10 +58,16 @@ first_5s_cpu_ms part of it (-1: it lived under 5 s).
 AN EXPLICIT FLAG. A launch for a named reason that must come to the front (an owner sitting) passes front="<reason>"
 (game_instance.py launch --front "<reason>", or RM_LAUNCH_FRONT="<reason>" in the environment). Nothing else does.
 
+THE SOUND of a game follows its window (the user, 2026-12-29: "Same rules as foreground vs. background for game windows. But
+always keep game music off."). It is on from the moment that the window of a game that is held for him is in front, and off
+at every start, at the end of the hold and at the next claim (§the sound, below).
+
 The guard's log is a JSON-lines file under the agent storage root: scratch/launch_behind/guard_<stamp>.jsonl. Each act
 is one line; its last line says why it ended.
 """
+import argparse
 import atexit
+import contextlib
 import hashlib
 import json
 import os
@@ -1166,8 +1172,14 @@ def resume(game, hold_state=None, d=None, look=proc_state, sleep=time.sleep, clo
         return {"resumed": False, "line": "guard: COULD NOT LOOK at the hold on %s; the guard stays as it is" % _show(game)}
     try:
         rows = _change(g, False, d, look, sleep, clock, ack_s)
+        r = _resumed(rows, _show(game))
     except Exception as e:      # noqa: BLE001
-        return {"resumed": False, "line": "guard: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)}
+        r = {"resumed": False, "line": "guard: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)}
+    sound = silence(g)["line"]          # the walk is over: the sound follows the window
+    return dict(r, line=r["line"] + "; " + sound) if sound else r
+
+
+def _resumed(rows, shown_name):
     back = [r for r in rows if r[1] == "running"]
     if any(r[1] == "unknown" for r in rows):
         return {"resumed": False, "line": "guard: COULD NOT LOOK at %s" % ", ".join(r[0] for r in rows if r[1] == "unknown")}
@@ -1175,7 +1187,7 @@ def resume(game, hold_state=None, d=None, look=proc_state, sleep=time.sleep, clo
         return {"resumed": False, "line": "guard NOT resumed: no answer from %s" % ", ".join(
             "%s (%s)" % (r[0], r[2]) for r in rows if r[1] in ("pausing", "resuming"))}
     return {"resumed": bool(back), "line": "guard ON again for %s (%d resumed, %d still held by another game, %d ended or gone)" % (
-        _show(game), len(back), sum(1 for r in rows if r[1] == "paused"), sum(1 for r in rows if r[1] in ("ended", "gone")))}
+        shown_name, len(back), sum(1 for r in rows if r[1] == "paused"), sum(1 for r in rows if r[1] in ("ended", "gone")))}
 
 
 def front_reason(front=None):
@@ -1189,19 +1201,284 @@ def guarded(fire, player_log=None, front=None, game=None, hold_state=None, windo
     front="<reason>" (or RM_LAUNCH_FRONT), no guard starts and the note names the reason. When `game` itself is held
     for his look (`pipe off game:<g>` or his OWNER hold), no new guard starts and every already-running live guard is
     paused for `game` (walk.md: a held game has no background launch guard). When only ANOTHER game is held, the guard
-    starts and keeps `game` behind, and leaves the held one alone (start_guard). A windowless start (a headless game,
+    starts and keeps `game` behind, and leaves the held one alone (start_guard). Every start is silent (silent_start). A windowless start (a headless game,
     game_names.HEADLESS) has no window to keep behind, so it starts no guard and pauses none."""
+    silent = silent_start(game) if game else ""
     if windowless:
-        return fire(), "headless: no window, no pictures"
+        return fire(), "headless: no window, no pictures" + silent
     why = front_reason(front)
     if why:
-        return fire(), "in front on purpose: %s" % why
+        return fire(), "in front on purpose: %s" % why + silent
     if game and _hold_state(game, hold_state) == "held":
         p = pause(game)
-        return fire(), "guard OFF: %s is held for him (%s)" % (_show(game), p["line"])
+        return fire(), "guard OFF: %s is held for him (%s)%s" % (_show(game), p["line"], silent)
     ok, note = start_guard(player_log, game=game, hold_state=hold_state)
-    return fire(), ("behind his windows, %s" % note) if ok else note
+    return fire(), (("behind his windows, %s" % note) if ok else note) + silent
+
+
+# ---- the sound: a game is heard only while it is shown to him; its music never ----------------------------------------
+# The user, 2026-12-29: "Please enable game sound when walks are being shown to the human, then disable it again when
+# automated testing is in place please. Same rules as foreground vs. background for game windows. But always keep game
+# music off."
+#   follow(game)    walk.py's holder and walk_stage's READY run it (`launch_behind.py sound-follow <game>`): when the window of
+#                   the held game comes to the front, shown(game). A walk behind another window stays silent until then.
+#   shown(game)     game_sound.py on: master, game, ambient and UI on, music 0. Only for a game that hold_state says is held.
+#   silence(game)   game_sound.py off: master 0, music 0. The holder's end, resume (the release) and the next claim call it.
+#   silent_start    Prefs.xml reads master 0 and music 0 before each start (guarded): the game's options window writes the volumes of a
+#                   walk into that file, and a game that died in a walk never came to its silence.
+# The mark `<driver lock>.sound` stands from before the sound goes on until the silence has read back, so whoever comes
+# next knows that this game may still be loud, whatever ended the walk.
+SOUND_MARK = ".sound"
+# budget: danger=a game that does not answer holds the release or the claim that silences it for ever; the ten calls take
+# budget: about 2 s in all, and the client gives each its own limit, which is shorter than this
+SOUND_CALL_S = 240
+FRONT_SLICE_S = 60          # one wait of game_sound.py front; then the hold is read again. A cadence, not a limit
+FOLLOW_POLL_S = 15          # between two looks when there is nothing to wait for (no game, a bridge that is not up). A cadence
+
+
+def _sound_mark(game):
+    """-> the path of the mark of `game`, or None when it has no lock file here. A test process has its own folder."""
+    g = _letter(game)
+    if _under_test():
+        return os.path.join(_storage(), "game_%s%s" % (g, SOUND_MARK))
+    import game_lock
+    lock = game_lock.lock_path(g)
+    return lock + SOUND_MARK if lock else None
+
+
+@contextlib.contextmanager
+def _sound_turn(mark):
+    """One act on the sound of a game at a time. Danger: a walk that ends while its sound is going on: the silence reads back 0
+    and takes the mark away, and the master opens after it."""
+    import fcntl
+    with open(mark + ".lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        yield
+
+
+def _sound_env(game):
+    """The environment of a Windows Python that talks to `game`, whatever game this shell names."""
+    import game_instance
+    env = game_instance.child_env(game)
+    if game == game_instance.DEFAULT and game_instance.current() != game:
+        for n in ("RM_GAME_USERDATA", "RM_GAME_LOGDIR"):
+            env.pop(n, None)
+            kept = env.get(n.replace("RM_GAME_", "RM_GAME_A_"))
+            if kept:
+                env[n] = kept
+        env.pop("GABP_SERVER_PORT", None)
+        env.pop("GABP_TOKEN", None)
+    env.update(game_instance.env(game))
+    import rmpaths
+    env["RM_DATA_ROOT"] = env.get("RM_DATA_ROOT") or str(rmpaths.rm_data_root())
+    # the walk holds the game's lock, and its own end or the next holder silences it: a deliberate crossing
+    env["RM_BRIDGE_CROSS_WHY"] = "the sound of the game follows its window (launch_behind.py)"
+    have = [v for v in env.get("WSLENV", "").split(":") if v]
+    env["WSLENV"] = ":".join(have + [v for v in game_instance._WSLENV + ("RM_BRIDGE_CROSS_WHY",) if v not in have])
+    return env
+
+
+def _sound_argv(*args):
+    import walk_stage
+    exe = walk_stage.windows_python()[0]
+    if not exe:
+        raise OSError("no Windows python.exe on this machine's paths")
+    return [exe, "game_sound.py"] + [str(a) for a in args]
+
+
+def _sound_call(game, mode):
+    """game_sound.py <mode> on `game` -> its JSON object. A call that could not run answers ok False with the cause."""
+    if _under_test():
+        raise RuntimeError("a test brings its own game")
+    try:
+        p = subprocess.run(_sound_argv(mode), cwd=os.path.dirname(os.path.abspath(__file__)), env=_sound_env(game),
+                           capture_output=True, text=True, timeout=SOUND_CALL_S, stdin=subprocess.DEVNULL)
+        return json.loads(p.stdout.strip().splitlines()[-1])
+    except Exception as e:      # noqa: BLE001 - said in the line, never raised into a release, a claim or a walk
+        return {"ok": False, "why": "COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)}
+
+
+def _game_pid(game):
+    import game_instance
+    return game_instance.pid(game)
+
+
+def _volumes(doc):
+    now = doc.get("after")
+    return ", ".join("%s %g" % (n, now[n]) for n in ("Master", "Game", "Ambient", "UI", "Music")) if now else "volumes not read"
+
+
+def shown(game, hold_state=None, call=None):
+    """The window of `game` is in front for him: its sound goes on, its music stays 0 -> {"on": bool, "line": str}. A
+    game that is not held for him, or whose hold could not be read, stays silent."""
+    try:
+        g = _letter(game)
+        mark = _sound_mark(g)
+        if mark is None:
+            return {"on": False, "line": "sound stays OFF: %s has no lock file on this machine" % _show(g)}
+        with _sound_turn(mark):
+            hs = _hold_state(g, hold_state)
+            if hs != "held":
+                return {"on": False, "line": "sound stays OFF: %s" % (
+                    "%s is not held for him" % _show(g) if hs == "free" else "COULD NOT LOOK at the hold on %s" % _show(g))}
+            with open(mark, "w", encoding="utf-8") as f:
+                json.dump({"since": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, f)
+            doc = (call or _sound_call)(g, "on")
+    except Exception as e:      # noqa: BLE001
+        return {"on": False, "line": "sound: COULD NOT SET (%s: %s)" % (type(e).__name__, e)}
+    return {"on": bool(doc.get("ok")), "line": _sound_line("ON", g, doc)}
+
+
+def _sound_line(word, g, doc):
+    return "sound %s for %s (%s)%s" % (word if doc.get("ok") else "NOT " + word, _show(g), _volumes(doc),
+                                       "; " + doc["why"] if doc.get("why") else "")
+
+
+def silence(game, call=None, pid=None):
+    """The sound of `game` goes off -> {"off": bool, "line": str or None}. No mark: nothing turned it on, and no call is
+    made (line None). The mark goes only when the volumes read back 0, or when the game does not run (its next start is
+    silent); a game that could not be asked keeps it, and the next release or claim tries again."""
+    try:
+        g = _letter(game)
+        mark = _sound_mark(g)
+        if mark is None or not os.path.exists(mark):
+            return {"off": True, "line": None}
+        with _sound_turn(mark):
+            if (pid or _game_pid)(g) is None:
+                doc = None
+            else:
+                doc = (call or _sound_call)(g, "off")
+            if (doc is None or doc.get("ok")) and os.path.exists(mark):
+                os.remove(mark)
+    except Exception as e:      # noqa: BLE001
+        return {"off": False, "line": "sound: COULD NOT SILENCE (%s: %s)" % (type(e).__name__, e)}
+    if doc is None:
+        return {"off": True, "line": "sound: %s does not run, and its next start is silent" % _show(g)}
+    return {"off": bool(doc.get("ok")), "line": _sound_line("OFF", g, doc)}
+
+
+def silence_unheld(game, hold_state=None, call=None, pid=None):
+    """silence, for a claim or a release: only when `game` is free of every hold for him. His pipe hold outlives a claim
+    of a fixer who works on the game that he looks at. -> the line to show, or None when there is nothing to say."""
+    try:
+        mark = _sound_mark(game)
+        if mark is None or not os.path.exists(mark):
+            return None
+        hs = _hold_state(game, hold_state)
+    except Exception as e:      # noqa: BLE001
+        return "sound: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
+    if hs == "held":
+        return None
+    if hs != "free":
+        return "sound: COULD NOT LOOK at the hold on %s; its sound stays as it is" % _show(game)
+    return silence(game, call, pid)["line"]
+
+
+def silent_start(game, path=None):
+    """Write master 0 and music 0 into the Prefs.xml that the next start of `game` reads -> the note for the launch, "" when
+    the file reads so already. Never raises: a launch never fails on its sound."""
+    try:
+        import game_instance
+        g = _letter(game)
+        path = path or os.path.join(os.path.dirname(game_instance.mods_config(g)), "Prefs.xml")
+        if _under_test() and not os.path.abspath(path).startswith(os.path.abspath(tempfile.gettempdir()) + os.sep):
+            return ""           # a test never writes the options of a live game
+        done = game_instance.silence_prefs(path)
+        mark = _sound_mark(g)
+        if mark and os.path.exists(mark):
+            os.remove(mark)
+        return "; master and music volume 0 written in its Prefs.xml" if done else ""
+    except Exception as e:      # noqa: BLE001
+        return "; its silent start COULD NOT BE WRITTEN (%s: %s): it may start with sound" % (type(e).__name__, e)
+
+
+def _front(pid, stop, slice_s=FRONT_SLICE_S):
+    """Wait up to slice_s until a window of `pid` is in front -> FRONT, NOT YET, GONE, or COULD NOT LOOK."""
+    try:
+        p = subprocess.Popen(_sound_argv("front", pid, slice_s), cwd=os.path.dirname(os.path.abspath(__file__)),
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, text=True)
+        while p.poll() is None and not stop():
+            time.sleep(0.2)
+        if p.poll() is None:
+            p.kill()            # its Windows half ends with its slice
+            return "NOT YET"
+        return json.loads(p.stdout.read().strip().splitlines()[-1])["front"]
+    except Exception:           # noqa: BLE001
+        return "COULD NOT LOOK"
+
+
+def follow(game, stop=lambda: False, say=print, hold_state=None, pid=None, front=None, turn_on=None, sleep=time.sleep):
+    """While `game` is held for him: its sound goes on when its window comes to the front, once for each process of the
+    game. Returns when the game is free again, or when stop() says so. It never turns a sound off (silence does)."""
+    done, last = None, None
+    while not stop():
+        hs = _hold_state(game, hold_state)
+        if hs == "free":
+            say("sound: %s is not held for him any more" % _show(game))
+            return
+        try:
+            now = (pid or _game_pid)(game) if hs == "held" else None
+        except Exception:       # noqa: BLE001 - the process list did not answer: look again
+            now = None
+        if now and now != done:
+            got = (front or _front)(now, stop)
+            if got == "FRONT" and not stop():
+                r = (turn_on or shown)(game)
+                if r["line"] != last:
+                    say(r["line"])
+                    last = r["line"]
+                if r["on"]:
+                    done = now
+                    continue
+            elif got == "NOT YET":
+                continue
+        for _ in range(FOLLOW_POLL_S):
+            if stop():
+                return
+            sleep(1)
+
+
+def start_follower(game, log=None):
+    """`follow` as a process of its own, for a caller that ends before the walk does (walk_stage's READY) -> the line."""
+    if _under_test():
+        return "sound: a test starts no follower"
+    try:
+        log = log or os.path.join(_storage(), "sound_%s.log" % _letter(game))
+        with open(log, "a", encoding="utf-8") as fh:
+            p = subprocess.Popen([sys.executable, os.path.abspath(__file__), "sound-follow", _letter(game)], stdout=fh,
+                                 stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        return "its sound goes on when its window comes to the front (pid %d, log %s)" % (p.pid, log)
+    except Exception as e:      # noqa: BLE001
+        return "sound: COULD NOT START the follower (%s: %s): the walk is silent" % (type(e).__name__, e)
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(prog="launch_behind.py", description="a game that we launch opens behind his windows; its "
+                                 "sound follows its window. With no act: print the guard scripts and the front reason.")
+    acts = ap.add_subparsers(dest="act")
+    for act, says in (("sound", "read the volumes of the running game"),
+                      ("sound-on", "turn the sound on now, if the game is held for him"),
+                      ("sound-off", "turn the sound off"),
+                      ("sound-follow", "turn the sound on when the window is in front; ends at the end of his hold")):
+        acts.add_parser(act, help=says).add_argument("game")
+    a = ap.parse_args(argv)
+    if a.act is None:
+        print(json.dumps({"scripts": scripts()[0], "front": front_reason()}))
+        return 0
+    if a.act == "sound-follow":
+        import signal
+        ended = []
+        signal.signal(signal.SIGTERM, lambda *_: ended.append(1))
+        follow(a.game, stop=lambda: bool(ended), say=lambda t: print(t, flush=True))
+        return 0
+    g = _letter(a.game)
+    if a.act == "sound":
+        print(json.dumps(_sound_call(g, "read")))
+        return 0
+    r = shown(g) if a.act == "sound-on" else silence(g)
+    print(r["line"] or "sound: nothing turned it on")
+    return 0 if r.get("on", r.get("off")) else 1
 
 
 if __name__ == "__main__":
-    print(json.dumps({"scripts": scripts()[0], "front": front_reason()}))
+    sys.exit(main(sys.argv[1:]))

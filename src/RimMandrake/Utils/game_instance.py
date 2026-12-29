@@ -1013,6 +1013,25 @@ def seed_prefs(path, headless=False):
             f.write(text)
 
 
+def silence_prefs(path):
+    """Master and music volume 0 in the Prefs.xml at `path` (from the template when there is none) -> True when it changed the file.
+    launch_behind.silent_start asks it before each start: a game that he heard in a walk never starts loud for a test."""
+    src = path if os.path.exists(path) else PREFS_TEMPLATE
+    with open(src, encoding="utf-8", newline="") as f:
+        was = f.read()
+    text = was
+    for tag in ("volumeMaster", "volumeMusic"):
+        have = re.search(r"<%s>([^<]*)</%s>" % (tag, tag), text)
+        if not have or have.group(1).strip() != "0":
+            text = _set_pref(text, tag, "0")
+    if src == path and text == was:
+        return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+    return True
+
+
 def _seeded_prefs(path, headless=False):
     """-> the Prefs.xml text seed_prefs would write at PATH, or None when the file already reads so. _unseeded asks without
     `headless`: a headless game that is up is not refused for its autosave, which its next start puts off."""

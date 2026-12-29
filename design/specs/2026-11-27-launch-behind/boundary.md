@@ -1,9 +1,9 @@
-# BOUNDARY: a game that we launch opens behind his windows and takes no focus, Design Version 0.1.1
+# BOUNDARY: a game that we launch opens behind his windows, takes no focus and is silent; a game shown to him is heard, Design Version 0.2.0
 
-Code: `src/RimMandrake/Utils/launch_behind.py` (all of it); `src/RimMandrake/Utils/focus_probe.py` (`windows_check`, `judge_windows`, `guards_check`, `judge_guards`); `src/RimMandrake/Utils/game_instance.py` (`fire_a`,
-`_fire_a`, `_launch_a`, `launch`, `_launch_named`, and `--front` in `main`); `src/RimMandrake/Utils/walk_stage.py` (`guard_off` and the READY line);
+Code: `src/RimMandrake/Utils/launch_behind.py` (all of it); `src/RimMandrake/Utils/game_sound.py` (all of it); `src/RimMandrake/Utils/focus_probe.py` (`windows_check`, `judge_windows`, `guards_check`, `judge_guards`); `src/RimMandrake/Utils/game_instance.py` (`fire_a`,
+`_fire_a`, `_launch_a`, `launch`, `_launch_named`, `silence_prefs`, and `--front` in `main`); `src/RimMandrake/Utils/walk_stage.py` (`guard_off` and the READY line);
 `src/RimMandrake/rimflow/control.py` (`_guard_resume`, `_guard_pause`, and the guard lines of `switch`);
-`src/RimMandrake/rimflow/driver_lock.py` (`_owner_acquired`, `_owner_released`, `acquire`, and `release`); `src/RimMandrake/rimflow/game_lock.py`
+`src/RimMandrake/rimflow/driver_lock.py` (`_owner_acquired`, `_owner_released`, `_silence`, `acquire`, and `release`); `src/RimMandrake/rimflow/game_lock.py`
 (`game_of_lock`).
 Item: `RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS`, written 2026-11-27. The owner, that night: "When you
 launch Rimworld for testing, can you launch it not as the most foreground window? It's very distracting to have it steal
@@ -25,7 +25,20 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   walk is complete and the game is released." A hold is per game window. Owner, 2026-12-22, while ArchSmall was held for
   his walk: "[Please make testing non-walk games be in the background again, they're appearing over my windows]".
 
+- **a-game-shown-to-him.** The window of a game that is held for him comes to the front. The user, 2026-12-29: "Please enable
+  game sound when walks are being shown to the human, then disable it again when automated testing is in place please. Same
+  rules as foreground vs. background for game windows. But always keep game music off."
+
 ## DOES NOT SURVIVE (not promised)
+
+- **two-walks-that-he-has-both-seen.** The sound goes on when the window first comes to the front, and stays on until the walk
+  ends. When he goes from one walk to another, both games are heard.
+- **the-music-of-the-metal-hell.** One music sequence of the Anomaly expansion (`MetalHell`, `overrideVolume` 0.6) plays at a
+  part of the master volume, whatever the music volume says (`MusicManagerPlay.CurVolume`). It plays only on the metal hell map.
+- **a-volume-that-he-sets-himself.** In a walk he can open the music, or close the sound, in the game's options. Nothing sets it back
+  before the walk ends. A game that he starts and plays with no hold keeps what he sets until its next start.
+- **a-claim-from-Windows-Python-or-an-older-snapshot.** Such a claim does not silence a game that a killed walk left loud. The end of the
+  walk, its release, the next claim of this build or the next start does.
 
 - **steve-desktop.** `infrastructure/stevedesktop/rw_game.sh` starts Steve1 and Steve2 its own way. Nothing here touches
   those games.
@@ -127,6 +140,21 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   and pauses every already-running live guard for it; launching the other local game while one is held starts a guard that
   keeps the launched game behind and leaves the held one alone, and tells the live guards; `pipe off game:<name>` (`control.switch`) and an OWNER lock acquire (`driver_lock.acquire`)
   pause live guards immediately without failing the act when a guard errors.
+- **a-shown-game-is-heard-and-its-music-never.** `game_sound.py on` opens the master (0.8, the game's own default) and each of the
+  game, ambient and UI volumes that stands at 0; a volume above 0 is his own choice and stays. Music goes to 0 before the
+  master opens, and when it does not, the master stays closed. `off` closes the master first. Each act reads all five volumes back. Each act sets
+  `Verse.Prefs` in the running game and writes no file.
+- **only-a-game-held-for-him-is-heard.** `shown` turns the sound on only when `hold_state_of` reads `held`: `free` and `unknown` stay
+  silent. The mark `<driver lock>.sound` stands before the sound goes on, and goes away only when the silence has read back or the game does not
+  run. `silence` with no mark makes no call. One act on a game's sound runs at a time.
+- **the-sound-waits-for-the-window.** `follow` turns the sound on when a window of the held game is the foreground window, once for each
+  process of the game. A walk behind another window is silent until then. A bridge that is not up yet is asked again. `follow` ends at the
+  release. The holder of `/home/mandrake/hansolo/harness/walk.py` and the READY step of `walk_stage.py` start `follow`.
+- **every-start-is-silent.** `guarded` writes master 0 and music 0 into the Prefs.xml of the game before the launch fires, on every route
+  (behind, front, held, headless): a game that crashed or was killed in a walk starts silent. A write that fails never stops the
+  launch, and the note says so.
+- **the-next-claim-silences-a-game-that-a-walk-left-loud.** `resume` (the release of his hold) and the claim of any other seat turn the sound
+  off when the mark stands and no hold for him does. A claim never fails on the sound.
 
 ## LIVE (tested by `focus_probe.py run --game <game>`, not by the selftest)
 
@@ -139,6 +167,8 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   forward (guard off, one held, the held one opened after the guard, both held, none held).
 - Each guard's end and cost, with no game (`focus_probe.py guards`): two guards, two stand-in games; each guard ends within
   5 s of its own game while the other runs, and uses less than 0.05 of a core.
+- The sound, with a running game: `launch_behind.py sound <game>` prints its five volumes; `sound-on`, `sound-off` and `sound-follow <game>`
+  are the acts.
 - The game still draws: a bridge screenshot after the map load, taken while the game is behind, has content.
 
 Later lists beside this page: `polish.md`.

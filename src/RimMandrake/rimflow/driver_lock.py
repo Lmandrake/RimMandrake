@@ -795,6 +795,10 @@ def _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_hea
                 gline = _owner_acquired(path)
                 if gline is not None:
                     res["guard"] = gline
+            elif res.get("ok") and os.path.exists(path + ".sound"):       # launch_behind.SOUND_MARK: a walk left it loud
+                line = _silence(path)
+                if line:
+                    print(line, file=sys.stderr)
             return res
         except _Moved:
             continue
@@ -954,6 +958,24 @@ def _owner_acquired(path):
         return launch_behind.pause(g)["line"]
     except Exception as e:      # noqa: BLE001
         return "guard: COULD NOT PAUSE (%s: %s)" % (type(e).__name__, e)
+
+
+def _silence(path):
+    """A seat takes a game whose last walk did not end with its silence (a holder that was killed): its sound goes off
+    (launch_behind.silence_unheld; a game that is still held for him keeps it). Never raises: a claim never fails on the sound.
+    -> the line to show, or None."""
+    try:
+        import game_lock
+        g = game_lock.game_of_lock(path)
+        if g is None:
+            return None
+        utils = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        import launch_behind
+        return launch_behind.silence_unheld(g)
+    except Exception as e:      # noqa: BLE001
+        return "sound: COULD NOT SILENCE (%s: %s)" % (type(e).__name__, e)
 
 
 def _owner_released(path):

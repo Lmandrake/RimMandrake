@@ -1207,13 +1207,12 @@ def guard_off(letter, pause=None):
     human walk review needs it off, and it should resume once the walk is complete and the game is released". It comes
     back at `./pipe on game:<name>` or the release of his OWNER hold (launch_behind.resume). A guard that cannot be
     shown off is not READY: Stop(EX_FAULT), or Stop(EX_BLIND) when the guard or the process could not be looked at."""
-    if pause is None:
-        import launch_behind
-        pause = launch_behind.pause
-    got = pause(letter)
+    import launch_behind
+    got = (pause or launch_behind.pause)(letter)
     if not got["off"]:
         raise Stop("guard", got["line"], EX_BLIND if got["unknown"] else EX_FAULT)
-    return got["line"] + "; it comes back at `./pipe on game:%s` or the release of his hold" % letter
+    return got["line"] + "; it comes back at `./pipe on game:%s` or the release of his hold; %s" % (
+        letter, launch_behind.start_follower(letter))
 
 
 def _showings():
