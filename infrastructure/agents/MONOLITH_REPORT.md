@@ -540,3 +540,17 @@ HanSolo `concepts/WholeGame/normalization_2026-12/ECONOMY/` on main (cd1e57f72);
 - **The season is honest now and leaner** [simulated]. The clan buys half its food ("Jawa do not farm"), pays the door prices, and sells quest goods through the traders' silver. 179 of 200 campaigns never run dry; 20 of the 21 that do, do so in the first ring. THE_LAW §4 prints how the result moves with each guess. A ship that burns 10 astrofuel a day at rest dries 55; at 5 a day, 11. QUESTIONS 1 now picks 5.
 - **Named, not repaired:** prices move raid points through wealth (the visibility code multiplies the plain wealth curve); two buildings still sell for a profit to a trader.
 - The patches: 75 files, 1,183 operations in 36 mods, 8 of 8 offline checks PASS; `validate_patch.py` is running on all 75.
+
+## THREAT_AND_PROGRESS: the second attack is answered, 2026-12-29 6:42 AM PST
+
+A second fresh Opus attacked the repairs from 04:50 to 05:50. HanSolo main `e0d19741c2` answers all 13 of its findings in `concepts/WholeGame/normalization_2026-12/THREAT_AND_PROGRESS/ATTACK.md` ("Attack 2: the designer's answers") with law 1.2. The patch mod 1.2 is on the branch `normalization-threat-and-progress` at `7d269b3a56`. No game ran.
+- **The raid side held up** under the second attack: the tier factor is honestly 1.0, `LoadFolders.xml` is read as meant, and the markers stay locked with no config error [read, the 1.7 decompile].
+- **The ship's research doors now load only with the C#, and none is shut for good.** The research doors were in the folder that loads always. They now sit in `Quests/`, beside the markers. The two doors that have no quest yet (hypertech, the old ship designs) open at Deep, through the C#'s Reach counter. "Nothing is forbidden" (`technology_and_arms.md:100`).
+- **A quest must not hand out StandardGravtech by accident** [read, `ResearchManager.FinishProject`]. In 1.7, finishing a project first finishes all of its prerequisites. So the second engine quest sets the progress of the projects it gives directly, and only after StandardGravtech is done.
+- **The road to Deep is measured honestly now, and it needed a second PICK** [simulated, 200 campaigns of 260 days].
+  - The start grants the 32 projects of `ClassicStart`. Only the projects behind a door wait for their quest. Research speed is drawn per campaign.
+  - With these, the multi-analyzer alone carries the road in 149 of 200 campaigns.
+  - With Shuttles also given by the second quest, it is 195 of 200, with 36 days to spare at the median.
+- **The No wall result rests on one guess, and the page now says so** [simulated]. That guess is the share of dry stops. With no dry stop, 200 of 200 pass; at 0.3, 131; at 0.6, 85. LIVING_WORLD is asked for water by biome. The purse never refuses a price, even in ECONOMY's worst tenth.
+- **Checks:** 13 PASS and 1 WAIT offline. Each of 16 planted faults turns its own check red, among them the attack's own plants. The 6 campaign plants all turn red.
+- **Thin:** the C# is not written: the law's points, the Reach counter, the quests and the gift. The Free Droids' Combat kinds need Droid Depot, which is not on the list (told to FACTION_KITS).
