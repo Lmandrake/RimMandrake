@@ -119,6 +119,7 @@
 - The stone list is mod content computed at map generation (not world paint), taken at each biome's next Design Version without moving current bars.
 - New volcanic stones start with basalt when the first volcanic biome takes its stones (building rock, chunk and blocks; The Forge's `RM_BasaltShingle` is terrain, not rock; install art through `art install`).
 - Take `stuffProps` numbers for new stone blocks from `design/RimMandrake/world_remake_2026-10-19/stone_buildstats_table.json`, set the stone's `defName` there, and verify with `python3 src/RimMandrake/Utils/stone_buildstats.py check`.
+- Enforced by: `src/RimMandrake/Utils/stone_buildstats.py` (its `check` reads the numbers of each stone; that a biome names its stones, no program checks yet)
 
 ## Five biome answers
 
