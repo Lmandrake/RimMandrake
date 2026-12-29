@@ -1,0 +1,1 @@
+A striking tool seen truly from its butt end (pickaxe, cleaver) is a spike or a rod: a fresh reader took the pickaxe for a spear. Offer such a tool turned a third about its handle beside the true view; hammer and hoe read right as they are. (READER.md of Work Animations sheet 2.)
