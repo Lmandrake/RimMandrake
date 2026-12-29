@@ -248,12 +248,16 @@ def t_the_disk_reads_overlap():
     scratch_clone.scratch_stranded = slow({"stranded": []})
     seat_dirt.clones = lambda *a, **kw: ["/x/a", "/x/b", "/x/c"]
     seat_dirt.reading = slow({"stale": 0, "fresh": 0, "landable": 0, "stale_paths": [], "tidy_late": 0})
+    # c_disk also waits for two ssh readings of other hosts. Unstubbed, this timed the network (3.7 s, 2026-12-29).
+    ssh = (OW.load_reading, OW.rimworld_version_reading)
+    OW.load_reading = OW.rimworld_version_reading = lambda *a, **kw: {}
     try:
         t0 = time.time()
         d = OW.c_disk(time.time(), OW.load_rules(), {})
         wall = time.time() - t0
     finally:
         scratch_clone.pool_reading, scratch_clone.scratch_stranded, seat_dirt.clones, seat_dirt.reading = real
+        OW.load_reading, OW.rimworld_version_reading = ssh
     check(d["disk.pool_breach"]["m"] == "MEASURED" and d["disk.pool_breach"]["v"] == 0
           and d["disk.seat_dirt"]["v"] == 0, "the-disk-reads-overlap: the readings still read (%s, %s)"
           % (d["disk.pool_breach"], d["disk.seat_dirt"]))
