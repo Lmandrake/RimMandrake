@@ -684,6 +684,26 @@ def t_a_named_topic_brings_its_open_cases(self):
     self.assertIn("The sealed courtyard has no agreed colour", self.part(text, "open"), text)
 
 
+def t_nearest_facts_keep_their_local_context(self):
+    # An atomised fact can refer to the rule immediately beside it. If both
+    # global searches omit that neighbour, widening the display cannot help.
+    db = LI.open_file()
+    anchor = db.execute("SELECT r.id FROM row r JOIN src s ON s.id=r.src WHERE s.path=? AND r.line=7",
+                        ("design/truestore/the_world.md",)).fetchone()[0]
+    class OneMatch:
+        packs = {"near": True, "design": True}
+        def near(self, question, part, most):
+            return [(anchor, .9)] if part == "near" else []
+    def one_word_match(db, words, kinds, most, marks=None):
+        return [anchor] if kinds == ("truth",) and marks == () else []
+    with patch.object(lore_find, "by_word", side_effect=one_word_match), patch.object(lore_find, "by_name", return_value={}):
+        got = lore_find.find("What destroyed the town and what is its wall?", db, OneMatch(), ToyPairs())
+    db.close()
+    text = lore.answer(got["question"], got)
+    self.assertIn("wall of glass", self.part(text, "open"), text)
+    self.assertNotIn("wall of glass", self.part(text, "true"), text)
+
+
 def main():
     suite = unittest.TestSuite()
     for test in (t_another_name_finds_the_line, t_an_alias_finds_facts_written_under_a_shorter_name,
@@ -693,6 +713,7 @@ def main():
                  t_unresolved_cases_are_searched_as_open,
                  t_score_does_not_credit_only_half_an_answer,
                  t_a_named_topic_brings_its_open_cases,
+                 t_nearest_facts_keep_their_local_context,
                  t_a_newer_ruling_stands_before_an_older_one,
                  t_three_answers_are_kept_apart,
                  t_each_line_names_its_source,

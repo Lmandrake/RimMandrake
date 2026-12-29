@@ -180,6 +180,18 @@ def open_cases_of(db, things):
         ",".join("?" for _ in pages), sorted(pages))]
 
 
+def adjoining_facts(db, anchors):
+    """One fact on either side keeps local context without crossing a section."""
+    ids = set()
+    for row in anchors:
+        for compare, order in (("<", "DESC"), (">", "ASC")):
+            ids.update(i for i, in db.execute(
+                "SELECT r.id FROM row r JOIN src s ON s.id=r.src WHERE r.kind='truth' AND s.path=? "
+                "AND r.head=? AND r.line %s ? ORDER BY r.line %s LIMIT 1" % (compare, order),
+                (row.path, row.head, row.line)))
+    return ids
+
+
 def find(question, db=None, meaning=None, pairs=None, words_only=False):
     """-> {"parts": {part: [Row]}, "old": count, "blind": [why], "meta": dict}. words_only: the plain word search, to compare."""
     db = db or LI.open_file()
@@ -244,6 +256,19 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
                 row["score"] = max(base, lent.get(i, -99.0)) + (2.0 if i in exact else 0.0)
                 out[p].append(row)
         out[p].sort(key=lambda r: -r["score"])
+    # Atomic facts lose the immediately adjoining context of a matched rule.
+    # The nearest six facts in each authority part lend one neighbour on either
+    # side, within the same page section. Every neighbour keeps its own mark.
+    context = _load(db, adjoining_facts(db, out["true"][:6] + out["open"][:6]) - set(rows))
+    if context:
+        ids = list(context)
+        texts = ["%s. %s" % (context[i].head, context[i].text) for i in ids]
+        scores = {i: max(s) for i, *s in zip(ids, *(pairs.scores(q, texts) for q in asks))} if pairs else {}
+        for i, row in context.items():
+            row["score"] = scores.get(i, -20.0)
+            out[_part(row)].append(row)
+        for part in ("true", "open"):
+            out[part].sort(key=lambda r: -r["score"])
     out["his"] = _whole(db, out["his"])
     out["design"] = _once(out["design"])
     name = _named(question)

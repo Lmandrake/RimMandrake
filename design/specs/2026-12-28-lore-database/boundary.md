@@ -66,6 +66,8 @@ file that is made from them), `src/RimMandrake/Utils/lore_find.py` (the three se
 - **a-compound-question-keeps-its-nearest-evidence.** A question asking several things prints all its retrieved candidates,
   with their page and section titles, so one strongly matching part does not hide the others. `--more` also removes the
   display score cutoff and prints the complete retrieved texts. The search candidate budgets still bound the work.
+- **nearest-facts-keep-their-local-context.** The nearest six ruled and six unresolved facts each lend one adjoining fact
+  on either side in the same page section. This recovers context lost by atomising a page; every neighbour keeps its own authority mark.
 - **old-text-is-only-a-count.** Deleted design text never stands among the answers; `--old` prints it, marked OLD.
 - **a-proposal-is-never-under-what-is-true.** PROPOSED and OPEN lines, and design pages, stand in their own part.
   Each printed answer also explains RULED, DELEGATED, PROPOSED and OPEN, with the reading rules as its source.
