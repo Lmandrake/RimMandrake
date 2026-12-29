@@ -28,7 +28,8 @@ Promises, each with its test in selftest_truestore_page.py:
     a repo that cannot give the tag is exit 2; `retire` refuses a file when a cited text is not the text at the tag;
   * a cited ticket (infrastructure/state/items/<ID>.md) is read where it stands now, also after a close moved its text to
     items/closed/ or a reopen moved it back; a ticket whose text changed, or that stands in neither folder, is red;
-  * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike;
+  * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike, and so is one cited
+    by the HanSolo path of another machine (/home/<user>/hansolo/...) that this disk does not hold: in this machine's clone;
   * on a page that holds the line HIS_WORDS_ONLY, a statement that does not start PROPOSED, DELEGATED, BUILT or OPEN is
     red when no line that it cites holds his own words (a quotation, or a ledger or said row that records his words);
   * a page that is not the print of its records is red, and its pin is refused with the command that takes the edit in; `retire`
@@ -58,6 +59,9 @@ NOT_RULED = re.compile(r"(PROPOSED|DELEGATED|BUILT|OPEN)\b")
 OLD = "old-designs:"        # before the path of a key: the file stands at this tag, not in the live tree
 TICKET = re.compile(r"infrastructure/state/items/(closed/)?([^/]+\.md)")
 KEY_ROW = re.compile(r"^\|\s*([A-Z]+)\s*\|\s*`([^`]+)`\s*\|\s*$")
+# a key may cite HanSolo by the path of another machine's clone (Archmagi's /home/<user>/hansolo/...): the part before the
+# first of these folders is that clone, and the rest is read in this machine's clone (lore_index.hansolo())
+HANSOLO_AT = re.compile(r"^(/.*/hansolo)/((?:concepts|runs|runs_staging|harness|agents|console|design|field_guide|recall|lore)/.*)$", re.I)
 
 
 class CouldNotLook(Exception):
@@ -92,9 +96,20 @@ def places(path):
     return [path, "infrastructure/state/items/%s%s" % ("" if ticket.group(1) else "closed/", ticket.group(2))]
 
 
+def local(full):
+    """-> the path at which this machine holds `full`: a HanSolo path of another machine that is not on this disk is the same
+    file in this machine's HanSolo clone. Any other path, or one with no clone here, is given back as it is."""
+    found = HANSOLO_AT.match(full)
+    if not found or os.path.exists(full):
+        return full
+    import lore_index                       # here, not at the top: it loads the reader of meaning, which a check needs not
+    clone = lore_index.hansolo()
+    return os.path.join(clone, found.group(2)) if clone else full
+
+
 def stands(root, path):
     """-> True when the file of a key is in the live tree of `root`."""
-    return any(os.path.isfile(os.path.join(root, p)) for p in places(path))
+    return any(os.path.isfile(local(os.path.join(root, p))) for p in places(path))
 
 
 def source_lines(root, path, read=None):
@@ -110,7 +125,7 @@ def source_lines(root, path, read=None):
 
 def old_lines(root, path):
     """-> the lines of a retired file, at the tag old-designs of the repo that held it. FileNotFoundError: not at the tag."""
-    full, tag = os.path.join(root, live(path)), "refs/tags/" + OLD[:-1]
+    full, tag = local(os.path.join(root, live(path))), "refs/tags/" + OLD[:-1]
     folder = os.path.dirname(full)
     while not os.path.isdir(folder):
         folder = os.path.dirname(folder)
@@ -134,6 +149,7 @@ def source_reader(root):
         full = os.path.join(root, path)
         if not os.path.isabs(path):
             return read_lines(full)
+        full = local(full)
         folder = os.path.dirname(full)
         while not os.path.isdir(folder):
             folder = os.path.dirname(folder)

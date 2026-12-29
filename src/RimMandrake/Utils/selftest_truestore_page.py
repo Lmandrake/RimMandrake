@@ -288,6 +288,34 @@ class CanonPage(unittest.TestCase):
         land("stale.md", "The stone breaks.\n")
         self.assertEqual(self.run_tool("check")[0], 1)
 
+    def test_a_hansolo_path_of_another_machine_is_read_in_this_machines_clone(self):
+        # Monolith 2026-12-29: the pages cite HanSolo by Archmagi's path (/home/<user>/hansolo/concepts/...), and on the Mac
+        # every `./lore fact` write stopped: "COULD NOT LOOK: this machine has no repo that holds" that path
+        origin, here = os.path.join(self.root, "solo_origin"), os.path.join(self.root, "solo_here")
+        os.makedirs(os.path.join(origin, "concepts", "Faces"))
+        self.git(origin, "init", "-q", "-b", "main")
+        with open(os.path.join(origin, "concepts", "Faces", "ANSWERS.md"), "w", encoding="utf-8") as f:
+            f.write("The mask is old.\n")
+        self.git(origin, "add", "concepts")
+        self.git(origin, "commit", "-q", "-m", "start")
+        self.git(self.root, "clone", "-q", origin, here)
+        with open(os.path.join(here, "concepts", "Faces", "ANSWERS.md"), "w", encoding="utf-8") as f:
+            f.write("A draft that never landed.\n")
+        elsewhere = os.path.join(self.root, "another_machine", "hansolo", "concepts", "Faces", "ANSWERS.md")
+        self.write_page("# A page\n\n- The mask is old. [FACE:1]\n\n## Keys\n\n| FACE | `%s` |\n" % elsewhere)
+        old_home = os.environ.get("HANSOLO_HOME")
+        os.environ["HANSOLO_HOME"] = here
+        self.addCleanup(lambda: os.environ.pop("HANSOLO_HOME") if old_home is None else os.environ.update(HANSOLO_HOME=old_home))
+        code, out = self.run_tool("pin", self.page)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.run_tool("check")[0], 0)
+        self.assertIn("FACE:1  The mask is old.", self.run_tool("show", self.page)[1])
+        with open(os.path.join(origin, "concepts", "Faces", "ANSWERS.md"), "w", encoding="utf-8") as f:
+            f.write("The mask is new.\n")
+        self.git(origin, "commit", "-q", "-am", "edit")
+        self.git(here, "fetch", "-q")
+        self.assertEqual(self.run_tool("check")[0], 1)
+
     def test_a_source_in_this_repo_is_read_from_disk_even_with_origin_main(self):
         origin = os.path.join(self.root, "origin_this")
         work = os.path.join(self.root, "work_this")
