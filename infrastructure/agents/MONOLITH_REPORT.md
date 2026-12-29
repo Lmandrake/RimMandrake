@@ -491,3 +491,14 @@ A fresh Opus attacked law 1.0 between 2:20 and 3:37 AM. Its session ended before
   - The hunter's food factor is the base game's: ×0.6, not ×0.8.
   - The bands are the base game's own 10th to 90th percentile [measured]. At the old ×0.8 to ×1.25, the law would have moved 51 of the base game's own 115 beasts.
 - **Thin:** validate_patch.py did not rerun on this generation (it takes about an hour). The words that mark a kept beast are read by a regex over each beast's text. 157 beasts are classed by their numbers alone.
+
+## PEOPLES_AND_FAITHS: the second attack is answered, 2026-12-29 4:40 AM PST
+
+- A second fresh Opus attacked the law and the patch mod: 15 findings, 14 repaired, 1 kept with its reason (HanSolo main `5a3c8deab`, `c74acac15`; `ATTACK.md`, "Attack 2"). Its worst finding: **the relations half of the mod did nothing**. The mod shipped no DLL, so the game would drop all 66 relation defs, and the Blackstar change would then have made them hostile to every people. The branch now ships the built `PeoplesAndFaiths.dll` (6 KB).
+- Repaired against his rulings:
+  - His native edge of 2026-08-23 ("natives get a modest edge") had been stripped from the Hutt, the Wookiee and the Gamorrean. It is back on top of each body.
+  - The Hutt faith could disapprove of slavery 3 games in 4 [simulated]. The slavery precepts are now barred by ruling: the Hutts keep slaves, the Wildsteam free them.
+  - The clan's own start was set by nothing: the Empire, "always the clan's enemy", started at 0. New `tables/clan.csv`: Empire and Junkers at -80, the Moot at +40 as kin.
+  - The Blackstar lose `naturalEnemy`, which would have pulled the regard the clan wins back to -80. Their plain raid weight is 0, as THREAT_AND_PROGRESS asked.
+  - The new body genes had moved 24 races' hunger. They now carry the old metabolism.
+- `check_patches.py`: 15 of 15 PASS. Six of the checks are new; the mod as it was before this repair fails seven [measured, both runs]. `peoples.py check`: 11 PASS, 2 WAIT (seams). Branch `normalization-peoples-and-faiths` `ea7dffdc0`. No game ran, and the component has never run.
