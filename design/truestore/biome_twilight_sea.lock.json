@@ -1,6 +1,13 @@
 {
  "page": "biome_twilight_sea.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-29T00:30:02Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"A ceiling of cathedral living glass, where every creature is bedecked in reverent light. Shame most of them are so big, hungry, and quick.\" [DESIGN:37-38]",
@@ -53,7 +60,7 @@
     "WORDS:26-28": {
      "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
      "text": [
-      "- 2026-11-22 (`design/concepts/TerminalBiomes/TwilightSea_design.md`): \"The light well but in the places away from the light well there are regions of colored ambiance from the colored panes above. It the bare spots are so much brighter! That.\"",
+      "- 2026-11-22 (`old-designs:design/concepts/TerminalBiomes/TwilightSea_design.md`): \"The light well but in the places away from the light well there are regions of colored ambiance from the colored panes above. It the bare spots are so much brighter! That.\"",
       "- 2026-11-22 11:04Z (ledger, RIMMANDRAKE_CORRECT_TWILIGHT_DARK_STAYS_PITCH_COLOUR_SHAFTS_ARE_ART): \"the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow\"",
       "- 2026-11-22 10:40Z (ledger): \"Yes light well first version.\""
      ]
@@ -604,7 +611,7 @@
    }
   },
   {
-   "statement": "OPEN: whether the colo claw fish lives in this sea or is only a carcass in the rare catch. [CENSUS:13-18]",
+   "statement": "OPEN: whether the colo claw fish is at home in this sea or in the Scald; his sheet of 2026-09-10 sent it there. It cannot be only a carcass in the rare catch: \"All the fishables should also be alive and moving around in the depths (this is true for ALL seas).\" (2026-09-26) [CENSUS:13-18] [SEAFISHAB:7-8]",
    "sources": {
     "CENSUS:13-18": {
      "file": "old-designs:design/RimMandrake/sea_floor_census_2026-10-29.md",
@@ -615,6 +622,13 @@
       "    - cast it live, which is one patch row and 0 new defs;",
       "    - or record why it stays catch-only.",
       "  - This is filed as COLOCLAW_DECIDE_APEX_ALIVE_OR_CORPSE_ONLY."
+     ]
+    },
+    "SEAFISHAB:7-8": {
+     "file": "infrastructure/state/items/closed/SEA_FISHABLES_ALIVE_IN_DEPTHS_1.md",
+     "text": [
+      "> *\"All the fishables should also be alive and moving around in the depths (this is true",
+      "> for ALL seas).\"*"
      ]
     }
    }

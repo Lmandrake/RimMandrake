@@ -84,7 +84,6 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 ## What no source settles
 
 - OPEN: whether a returned memory can be false or the enemy's, and how a player would find out. [CANON:2131-2134]
-- OPEN: how many emitters a hull needs and what widens the field. PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: four steps, with the numbers as placeholders. [ANSWERS:17] [EMIT:43-52]
 - OPEN: which stage or which urn wakes which of the eight works. The order is ruled; no ruling links a work to a stage. [CANON:2150-2154]
 - OPEN: where the pieces lie, one by one. The design says one to three in each ancient ruin, and eight to fifteen in a vault; no list exists. [DESIGN:326-333]
 - OPEN: how often a read piece gives a lesson for the ship; "a gift, not a faucet" needs a number. [DESIGN:491]

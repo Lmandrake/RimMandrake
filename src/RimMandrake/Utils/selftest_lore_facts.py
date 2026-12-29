@@ -175,8 +175,10 @@ def t_a_new_ruling_replaces_the_old_record():
         chk("six founders" not in page and "| HISWORDS | `design/truestore/his_words/words.jsonl` |" in page and "seven founders. [HISWORDS:1]" in page, "the page says the new one alone, with its source")
         old = [r for r in LI.fact_rows("clan.md", t.text(F.FACTS + "/clan.jsonl")) if r[1] == "OLD"]
         chk(len(old) == 1 and "six founders" in old[0][5], "./lore knows the replaced text as OLD only")
+        rc, out = t.twice("replace", "clan.md:8", "PROPOSED: it is not known at all which one of them came into this world before every other. [STORY:4]")
+        chk(rc == 0 and t.facts("clan.md")[1]["id"] == "clan:oldest-founder-orvak" and len(t.facts("clan.md")[1]["replaces"]) == 1, "a text with quite other words keeps the record too: %s" % out)
         rc, _ = t.run("drop", "clan.md:8", "--why", "he cut the name")
-        chk(rc == 0 and "Orvak" not in t.text(LI.PAGES + "/clan.md") and F.dropped(t.root)[0]["why"] == "he cut the name", "a dropped fact is kept with its reason")
+        chk(rc == 0 and "before every other" not in t.text(LI.PAGES + "/clan.md") and F.dropped(t.root)[0]["why"] == "he cut the name", "a dropped fact is kept with its reason")
 
 
 def t_a_fact_with_no_source_is_refused():

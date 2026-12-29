@@ -80,7 +80,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The carbon freezing chamber was "A Hutt's". A Hutt keeps frozen enemies on the wall and will want it back. (Card of 2026-12-26) [HISWORDS:4040]
 - A whole turbolaser stolen from an Imperial base is "a great part like the others": "it takes one of the ship's three places if it stays aboard". It is one of three ways to that cannon; a clan can also build one on the ground round a heart from a wreck, or find one and repair it. He typed "1+2+4". (Card of 2026-12-27; the words are the card's.) [HISWORDS:4056]
 - OPEN, his to design: which further great parts there are. The open proposals are in `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_THINGS.md`; the kept and the refused, with his reasons, are in `GREAT_PARTS_KEPT_AND_REFUSED.md` beside it. Read that page before proposing one. [ANSWERS:32]
-- OPEN, his to design: which pieces there are, in which ruins they lie, what stands in the way, and what each gives. [OWNER:13403]
+- OPEN, his to design: the whole list of the pieces, each with its ruin, what stands in the way there and what it gives. His words name some places: the Utinni dungeon maps, ancient ruins, one crashed ship of the Warscar that "might have a wrecked device or two", and the tar pits, where the winch lies. [OWNER:13403] [HISWORDS:3314] [HISWORDS:3923] [HISWORDS:4083]
 
 ## Its metal and the emitters (his words of 2026-12-25 and 2026-12-26)
 
@@ -164,7 +164,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The ship sounds like "huge ancient bronze and brass sounds, heavy flanks and ultra bass thrums and strange rising and falling breathing sounds", in layers that can change one by one. Under threat comes a "huge, metallic boom" like "a city sized bell"; another deep metallic sound warns of a launch. (2026-09-18) [HISWORDS:1018]
 - BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:155-156]
 - PROPOSED: salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:53]
-- In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:137] [BIOMES:146] [HISWORDS:2765]
+- In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:136] [BIOMES:145] [HISWORDS:2765]
 
 ## The sister ship
 

@@ -160,9 +160,9 @@ def _his(root, page):
     return out
 
 
-def rows_of(root, page, text, old=(), when=None):
+def rows_of(root, page, text, old=(), takes=None):
     """-> the rows of a page that says `text`. `old`: its rows until now; a statement that did not change keeps its row, and one
-    that was reworded keeps its id and holds the text that it replaced."""
+    that was reworded keeps its id and holds the text that it replaced. `takes`: {new statement: the id of the one that it replaces}."""
     shape, was = _shape(text), [r for r in old if is_fact(r)]
     said = [body for kind, body, _ in shape if kind in ("fact", "plain")]
     kept, news = {}, {}
@@ -171,7 +171,12 @@ def rows_of(root, page, text, old=(), when=None):
             kept.update({c + i: was[a + i] for i in range(b - a)})
         else:
             free = list(range(a, b))
-            for j in range(c, d):       # a line that moved inside the page, else the old line that is most like it
+            for j in range(c, d):
+                told = next((i for i in free if was[i]["id"] == (takes or {}).get(said[j])), None)
+                if told is not None:
+                    news[j] = was[told]
+                    free.remove(told)
+            for j in [j for j in range(c, d) if j not in news]:       # a line that moved inside the page, else the old line that is most like it
                 best = max(free, key=lambda i: difflib.SequenceMatcher(None, was[i]["says"], said[j]).ratio(), default=None)
                 if best is not None and difflib.SequenceMatcher(None, was[best]["says"], said[j]).ratio() > 0.5:
                     news[j] = was[best]
@@ -192,7 +197,7 @@ def rows_of(root, page, text, old=(), when=None):
                 taken.add(name)
                 row = {"id": name, "about": [thing for thing, names in about if names.search(body)]}
                 if before:
-                    row["replaces"] = (before.get("replaces") or []) + [{"says": before["says"], "until": when or _today()}]
+                    row["replaces"] = (before.get("replaces") or []) + [{"says": before["says"], "until": _today()}]
             told = his.get(body.strip(), [])
             day = max(LI.DATE.findall(body) or [d for _, d in told] or [""])
             row = {"id": row["id"], "mark": mark_of(body, state), "says": body, "about": row["about"], "date": day, "his": [i for i, _ in told],
@@ -596,7 +601,7 @@ def _new(root, name, rows, old, row, was, seen, asked=()):
         why = lore_asked.ask(root, name, row["says"], list(asked))
         if why:
             raise Refused("REFUSED: " + why)
-    done = write(root, name, rows_of(root, name, printed(rows), old), old)
+    done = write(root, name, rows_of(root, name, printed(rows), old, {row["says"]: was} if was else None), old)
     i = next(n for n, r in enumerate(done) if is_fact(r) and TP.statement_body(r["says"]) == TP.statement_body(row["says"]))
     print("Written: %s:%d (%s). Land it: ./publish -m \"...\" %s/%s %s/%s %s/%s.jsonl" % (
         name, i + 1, done[i]["id"], LI.PAGES, name, LI.PAGES, name[:-3] + ".lock.json", FACTS, name[:-3]))
