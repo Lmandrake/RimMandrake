@@ -5,16 +5,16 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "Most days it is a quiet canyon, and one day it is a river that kills. Listen for the chimes and farm the mud it leaves." [DESIGN:36-37]
-- It is a mod of its own that is not tied to Star Wars, and the chimes come with it (2026-09-11). [HISWORDS:825]
+- It is a mod of its own that is not tied to Star Wars, and the chimes come with it (2026-09-11). [HISWORDS:1089]
 - The floods are violent, downward floods of hot water full of crud: fertilizer, life, death, disaster and damage in one. [WORDS:10-11]
-- Plants that the water soaks visibly get bigger on the screen (2026-09-06). [HISWORDS:678]
-- After a flood the ground stays wet and highly fertile, and once it is dry, it is over. The campaign has no farming, so this needs no deep work (2026-11-10). [HISWORDS:2514]
-- The river can kill, by drowning and by impact: of those whom it catches most are badly hurt and few die, and the survivors wash up downstream, broken (his card of 2026-12-23). The warning saves people. A valley floor is never safe for slow transport; it is a gamble. [DESIGN:59-61] [HISWORDS:3576]
-- The warning is enough to clear the people; the goods are a gamble (his card of 2026-11-10). [HISWORDS:2478]
-- Nobody builds on the bottom of a canyon: "NEVER the bottom. NEVER." Structures and ruins stand on the higher tiers. [WORDS:16] [HISWORDS:679]
-- "the canyon walls are FULL of the dead": fossils (2026-09-28). [HISWORDS:1326]
+- Plants that the water soaks visibly get bigger on the screen (2026-09-06). [HISWORDS:863]
+- After a flood the ground stays wet and highly fertile, and once it is dry, it is over. The campaign is not about farming, so this needs no deep work (2026-11-10); the Jawa keep only small gardens of a few hardy crops (`jawa_clan.md`, 2026-12-29). [HISWORDS:2514] [MONOLITHR:609]
+- The river can kill, by drowning and by impact: of those whom it catches most are badly hurt and few die, and the survivors wash up downstream, broken (his card of 2026-12-23). The warning saves people. A valley floor is never safe for slow transport; it is a gamble. [DESIGN:59-61] [HISWORDS:3932]
+- The warning is enough to clear the people; the goods are a gamble (his card of 2026-11-10). [HISWORDS:2828]
+- Nobody builds on the bottom of a canyon: "NEVER the bottom. NEVER." Structures and ruins stand on the higher tiers. [WORDS:16] [HISWORDS:864]
+- "the canyon walls are FULL of the dead": fossils (2026-09-28). [HISWORDS:1623]
 - The first flood is tied to what the player does, not to the calendar. [WORDS:15]
-- The plot makes sure that the player sees the flood at least once (2026-09-06). [HISWORDS:699]
+- The plot makes sure that the player sees the flood at least once (2026-09-06). [HISWORDS:885]
 - No shield holds out water: slow, pressing things pass through every shield. [WORDS:17-19]
 - No rain and no snow fall here. [WASTEWORDS:10]
 - The talus clasp grows explosively when water reaches it, which shortens mining. [OFF:37]
@@ -90,3 +90,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/CrackedLands/DEEP_PASS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/CrackedLands-20261222T180354Z/inbox/20261223T224622Z_owner_card_monolith.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
+| MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |

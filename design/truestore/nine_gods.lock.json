@@ -453,9 +453,9 @@
    }
   },
   {
-   "statement": "The clan should keep no slave for good: \"we shouldn't keep permanent slaves, it angers the gods\". (2026-08-19) [HISWORDS:366]",
+   "statement": "The clan should keep no slave for good: \"we shouldn't keep permanent slaves, it angers the gods\". (2026-08-19) [HISWORDS:395]",
    "sources": {
-    "HISWORDS:366": {
+    "HISWORDS:395": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/ideoligion/APPROVED.md:30.w1\", \"at\": \"2026-08-19T20:00:00Z\", \"kind\": \"concept\", \"words\": \"we shouldn't keep permanent slaves, it angers the gods\", \"subjects\": [\"jawa_clan\", \"nine_gods\"], \"about\": \"keeping slaves permanently angers the gods\", \"context\": \"He was speaking of the Jawa religion; he added that keeping them is honorable, but that they should be sold soon.\"}"
@@ -486,9 +486,9 @@
    }
   },
   {
-   "statement": "A relic of the ancients that is built into the ship moves the ship's \"literall 'mood' (vector among the gods)\". (2026-09-15) [HISWORDS:924]",
+   "statement": "A relic of the ancients that is built into the ship moves the ship's \"literall 'mood' (vector among the gods)\". (2026-09-15) [HISWORDS:1188]",
    "sources": {
-    "HISWORDS:924": {
+    "HISWORDS:1188": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/ancient_machines_design.md:475.w1\", \"at\": \"2026-09-15T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The ship has its literall 'mood' (vector among the gods) increased when ancient relic artifacts are installed on the ship\", \"subjects\": [\"the_ship\", \"nine_gods\", \"deep_history\"], \"about\": \"ancient relics installed on the ship raise its mood\"}"
@@ -1159,7 +1159,7 @@
    }
   },
   {
-   "statement": "Every skill belongs to at least one god. To sow offends both Ta'Baa, for it takes root, and Oomo, for crops drink scarce water: that is why the Jawa do not farm (`jawa_clan.md`). (2026-08-08) [GODS:898-915]",
+   "statement": "Every skill belongs to at least one god. To sow offends both Ta'Baa, for it takes root, and Oomo, for crops drink scarce water: that is why the Jawa farm only a little, a few hardy crops in small gardens (`jawa_clan.md`). (2026-08-08; the gardens 2026-12-29) [GODS:898-915] [MONOLITHR:609]",
    "sources": {
     "GODS:898-915": {
      "file": "old-designs:design/Jawa/divine_satiation_engine.md",
@@ -1182,6 +1182,12 @@
       "| **Medical** | Oomo (+, tending the sick) / Rekko (+, flesh rewoken) / Ohm (+, bionics) | Caring for a fouled body's waters is Oomo's sacred nursing-work; mending a broken body = second-hand flesh (Rekko); prosthetics = machine-in-flesh (Ohm). |",
       "| **Social** | Mob'Unloo (+, haggle/bond) / **Ozzik (+, diplomacy/alliances/betrayal)** | Haggling & bonds = Mob'Unloo; statecraft, alliance-building, and betrayal = Ozzik. |",
       "| **Intellectual** | Ohm (+, research/machine-advance) / **Ozzik (+, mathematics/research-as-ambition)** | Research pleases Ohm (bold machine-advance) AND Ozzik (the pride of knowing) — a shared input, one of the few. |"
+     ]
+    },
+    "MONOLITHR:609": {
+     "file": "infrastructure/agents/MONOLITH_REPORT.md",
+     "text": [
+      "- **Jawa food canon** (the user, Monolith session, Dec 29 ~9:50 AM): \"ok, most of this we will now make canon. Ask me question cards to filter through what goes in, and then we commission it in game right now. You will do the prework, then file the ticket for Conductor to finish on Archmagi. Go ahead. And apparently I need to rethink \"Jawa don't farm.\" Apparently they DO grow a few simple things.\" By card he picked: mudhorn eggs, squill meat, hubba gourd as staple, Jawa beer and ganno cactus juice, and \"Gotta add Jawa Juice too\"; farming: \"a few hardy crops\" (small gardens of hubba gourd and one or two tough crops, in the ship or a shaded patch) in place of \"Jawa do not farm\"; names: \"If they're playing Utinni, they're in Star Wars, hence Canon names as-is\". A detached worker (tmux `jawa-food`) writes the canon and the design page and files one ticket for the Conductor to build it in game on Archmagi."
      ]
     }
    }
@@ -1528,9 +1534,9 @@
    }
   },
   {
-   "statement": "The Council is built now, as far as it can be: \"There is no \"version 2\" necessarily, unless you decided it.\" and \"Go as far as you can now.\" (Card of 2026-12-23) [HISWORDS:3630]",
+   "statement": "The Council is built now, as far as it can be: \"There is no \"version 2\" necessarily, unless you decided it.\" and \"Go as far as you can now.\" (Card of 2026-12-23) [HISWORDS:3986]",
    "sources": {
-    "HISWORDS:3630": {
+    "HISWORDS:3986": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_018HGbms1ZJ9q6Jedc8wb74R#2\", \"at\": \"2026-12-23T21:55:09Z\", \"kind\": \"card\", \"words\": \"Go ahead and try to build it now! There is no \\\"version 2\\\" necessarily, unless you decided it. Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now.\", \"subjects\": [\"nine_gods\", \"the_ship\"], \"about\": \"build the Council of Voices now, as far as possible\", \"question\": \"SHIP'S STORY. You ruled the Council of Voices: a rite at the ship's heart where the nine gods argue aloud and settle on events that come true. The live-written argument waits for version two. Today the Council can be researched, and then nothing happens. What is a Council in the first version, with written lines only?\", \"options\": [[\"A live scene (Recommended)\", \"You call the rite. The crew walk to the shrine and the lights go down. Each god who cares speaks a written line in his own colour and manner, or is pointedly silent. It ends in two real events that will come true. Cost: after several Councils you hear a line again.\"], [\"One written page, after\", \"The crew gather, and then one page tells who spoke and what was arranged. Cost: there is no scene, and it reads as a report.\"], [\"No Council yet\", \"The crew gather, and the gods answer with light and sound only. Cost: the centre of the faith waits for version two.\"]]}"
@@ -1645,9 +1651,9 @@
    }
   },
   {
-   "statement": "When a god speaks for himself he says \"I\" and \"You\": \"the Gods still speak as I and You. They are a very different set of intelligences.\" Only the Narrator never does. (2026-12-23) [HISWORDS:3628]",
+   "statement": "When a god speaks for himself he says \"I\" and \"You\": \"the Gods still speak as I and You. They are a very different set of intelligences.\" Only the Narrator never does. (2026-12-23) [HISWORDS:3984]",
    "sources": {
-    "HISWORDS:3628": {
+    "HISWORDS:3984": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261223T205637Z-9f38\", \"at\": \"2026-12-23T20:56:37Z\", \"kind\": \"typed\", \"words\": \"And yes, the Gods still speak as I and You. They are a very different set of intelligences.\", \"subjects\": [\"nine_gods\", \"voice_of_the_texts\"], \"about\": \"the gods still speak as I and You, unlike the Narrator\"}"
@@ -1674,9 +1680,9 @@
    }
   },
   {
-   "statement": "Two kinds of rite of the base game do not belong: \"Throne speech certainly does not belong. Nor do anima tree rituals.\" (2026-09-03) [HISWORDS:628]",
+   "statement": "Two kinds of rite of the base game do not belong: \"Throne speech certainly does not belong. Nor do anima tree rituals.\" (2026-09-03) [HISWORDS:794]",
    "sources": {
-    "HISWORDS:628": {
+    "HISWORDS:794": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-03T17:59:13Z@4260:ownerSaid\", \"at\": \"2026-09-03T17:59:13Z\", \"kind\": \"ledger\", \"words\": \"Throne speech certainly does not belong. Nor do anima tree rituals.\", \"subjects\": [\"jawa_clan\", \"nine_gods\"], \"about\": \"throne speech and anima tree rituals do not belong\", \"ticket\": \"SALVATION_RITUAL_PRUNE_1\"}"
@@ -1702,9 +1708,9 @@
    }
   },
   {
-   "statement": "The biomes have no rites of their own. On 2026-12-22 he switched them off, biome by biome, on cards: in the Wastes, Leaning Scrub, Long Shade, Weeping Stones, Cauldron, Stillsand, Scald, Greentide, Contagion, Warscar, Blue Desert, Slime, Forge, Sleeping Ice, Sump, Rot, Webwork, Cracked Lands, Abyss, Miasma and Rust Cathedral. In the Lantern Deeps the Nine Faults ceremony is off too. The Struck Glass rite of the Pyrelands waits for later (card of 2026-11-26). [HISWORDS:3382]",
+   "statement": "The biomes have no rites of their own. On 2026-12-22 he switched them off, biome by biome, on cards: in the Wastes, Leaning Scrub, Long Shade, Weeping Stones, Cauldron, Stillsand, Scald, Greentide, Contagion, Warscar, Blue Desert, Slime, Forge, Sleeping Ice, Sump, Rot, Webwork, Cracked Lands, Abyss, Miasma and Rust Cathedral. In the Lantern Deeps the Nine Faults ceremony is off too. The Struck Glass rite of the Pyrelands waits for later (card of 2026-11-26). [HISWORDS:3738]",
    "sources": {
-    "HISWORDS:3382": {
+    "HISWORDS:3738": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01KYcVmArRyQUeJQza8mdESE#4\", \"at\": \"2026-12-22T14:28:55Z\", \"kind\": \"card\", \"words\": \"Nine Faults ceremony (Recommended), Cave-in as a weapon\", \"subjects\": [\"biome_lantern_deeps\", \"nine_gods\"], \"about\": \"Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon\", \"question\": \"Lantern Deeps rites, rewards and ideas. The suit reward is built. The others are ideas on the list. Which do you want switched OFF?\", \"picked\": [[\"Nine Faults ceremony (Recommended)\", \"A favour ceremony for Zizzik, found at a dead droid. You marked it for later on Dec 20. Off: it leaves this biome's list for good. Lost: a link between the cave and the droid faith.\"], [\"Cave-in as a weapon\", \"You bring a roof down on purpose to crush enemies. You once called it a good mechanic. Off: few crews would set it up in time. Lost: a clever trap for a planner. Natural cave-ins stay either way.\"]], \"options\": [[\"Nine Faults ceremony (Recommended)\", \"A favour ceremony for Zizzik, found at a dead droid. You marked it for later on Dec 20. Off: it leaves this biome's list for good. Lost: a link between the cave and the droid faith.\"], [\"Your droids stop and listen\", \"Your own droids halt to hear the crystals. You marked it for later in November. Off: the dead suits already tell that story. Lost: an eerie moment with droids you care about.\"], [\"Skill and lore for studying\", \"Sitting with the peaceful suit gives bonus skill and story letters. Off: its friendship is the reward. Lost: a practical reason to spend days with it.\"], [\"Cave-in as a weapon\", \"You bring a roof down on purpose to crush enemies. You once called it a good mechanic. Off: few crews would set it up in time. Lost: a clever trap for a planner. Natural cave-ins stay either way.\"]]}"
@@ -1743,9 +1749,9 @@
    }
   },
   {
-   "statement": "The feast of nine is a meal for all nine gods. It calms them and the ship. It \"Should have many kinds of meals/ingredients that serve each god, not just one specific thing, or it won't ever happen.\" (2026-09-02) [HISWORDS:583]",
+   "statement": "The feast of nine is a meal for all nine gods. It calms them and the ship. It \"Should have many kinds of meals/ingredients that serve each god, not just one specific thing, or it won't ever happen.\" (2026-09-02) [HISWORDS:684]",
    "sources": {
-    "HISWORDS:583": {
+    "HISWORDS:684": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Cuisine/WORDS:44.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Should earn valuable information, communion with the gods, calming of wild diefic relations, and a general ce-centering on Jawaness for all. Should have many kinds of meals/ingredients that serve each god, not just one specific thing, or it won't ever happen. Could easily unlock another layer of ship trust, sharing of old technology, and other plot elements. (Helps calm the ship too, essentially, feel better about it's inherent new Jawaness).\", \"subjects\": [\"nine_gods\", \"trade_fuel_and_water\", \"the_ship\"], \"about\": \"the feast of nine calms gods and ship and earns knowledge\", \"context\": \"He was speaking of the feast of nine, a meal for the nine gods.\"}"
@@ -1769,9 +1775,9 @@
    }
   },
   {
-   "statement": "The light patterns of the nine exist only aboard the Utinni. Lights elsewhere have neutral patterns that the player picks, with no gods. Sh'kaar's light is gold and Rekko's is bronze. (Card of 2026-10-23) [HISWORDS:2193]",
+   "statement": "The light patterns of the nine exist only aboard the Utinni. Lights elsewhere have neutral patterns that the player picks, with no gods. Sh'kaar's light is gold and Rekko's is bronze. (Card of 2026-10-23) [HISWORDS:2543]",
    "sources": {
-    "HISWORDS:2193": {
+    "HISWORDS:2543": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792817025990070835:byCard\", \"at\": \"2026-10-24T04:43:45Z\", \"kind\": \"ledger\", \"words\": \"god-patterns cards 2026-10-23: Nine only on Utinni gravships (lore; off-Utinni = neutral player-selectable patterns, no gods); Sh'kaar stays visibly gold, Rekko bronze; Full is Full for dark gods, Gentle keeps floor; boundary = authored canon pairings, leader's shape elsewhere\", \"subjects\": [\"nine_gods\", \"the_ship\", \"art_and_look\"], \"about\": \"the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze\", \"context\": \"He was answering cards on the light patterns of the gods in AtmosphericBase.\", \"ticket\": \"ATMOSPHERIC_BASE_BUILD_PROGRAM_1\"}"
@@ -1780,9 +1786,9 @@
    }
   },
   {
-   "statement": "A statue honours one god, and \"it's important the player be able to choose who they are honoring\" (2026-09-25). All nine have statues. There are also four votive pieces: the Bandolier, the Droplet for Oomo's tithe, the Tally for Mob'Unloo's ledger, and the crawler. [HISWORDS:1200] [STATUES:66-71] [STATUES:315-316]",
+   "statement": "A statue honours one god, and \"it's important the player be able to choose who they are honoring\" (2026-09-25). All nine have statues. There are also four votive pieces: the Bandolier, the Droplet for Oomo's tithe, the Tally for Mob'Unloo's ledger, and the crawler. [HISWORDS:1477] [STATUES:66-71] [STATUES:315-316]",
    "sources": {
-    "HISWORDS:1200": {
+    "HISWORDS:1477": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-25T17:47:28Z@35:ownerSaid\", \"at\": \"2026-09-25T17:47:28Z\", \"kind\": \"ledger\", \"words\": \"Either player picks or they are all separate objects, but it's important the player be able to choose who they are honoring\", \"subjects\": [\"nine_gods\", \"art_and_look\"], \"about\": \"the player chooses whom a statue honours\", \"ticket\": \"STATUE_ART_EXPANSION_1\"}"
@@ -1839,9 +1845,9 @@
    }
   },
   {
-   "statement": "A god who calls a raid acts on the raid itself, never through the ship's lights: \"don't act through the lights, act directly on the world\". (2026-09-16) [HISWORDS:950]",
+   "statement": "A god who calls a raid acts on the raid itself, never through the ship's lights: \"don't act through the lights, act directly on the world\". (2026-09-16) [HISWORDS:1215]",
    "sources": {
-    "HISWORDS:950": {
+    "HISWORDS:1215": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Shipworks/WORDS:71.0\", \"at\": \"2026-09-16T20:00:00Z\", \"kind\": \"concept\", \"words\": \"...as far as this mod's concerned, but the gods that would scream and attract attention WILL affect raids directly independent of these lights (don't act through the lights, act directly on the world)\", \"subjects\": [\"nine_gods\", \"the_ship\"], \"about\": \"the gods act on raids directly, not through the lights\", \"context\": \"His words on the mod that moves the lights and sounds of a ship.\"}"
@@ -1901,9 +1907,9 @@
    }
   },
   {
-   "statement": "Later the ship too gives advice on work on droids, at this shrine: \"eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony.\" (Card of 2026-12-24) [HISWORDS:3783]",
+   "statement": "Later the ship too gives advice on work on droids, at this shrine: \"eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony.\" (Card of 2026-12-24) [HISWORDS:4139]",
    "sources": {
-    "HISWORDS:3783": {
+    "HISWORDS:4139": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_015qU9LAXP4344GQcaaT1kBy#1\", \"at\": \"2026-12-25T00:26:51Z\", \"kind\": \"card\", \"words\": \"Any Jawa with different ideas, and eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony.\", \"subjects\": [\"droids\", \"the_ship\", \"nine_gods\"], \"about\": \"any Jawa makes droid workshop offers; later the ship does too\", \"question\": \"THE DROID WORKSHOP, part 1 of 4. An 'offer' is what you saw in the first picture: a named Jawa says what he could do to a droid, with one button to start it. Obvious repairs, like a missing arm lying nearby, are always offered. This is about the judgement calls: a better part, a hidden fault, an odd idea.  Who makes those offers?\", \"options\": [[\"A Jawa who knows it (Recommended)\", \"Why: it makes tending matter. Only a Jawa who has cleaned, mended or examined that droid offers ideas for it. An order, 'Look it over', sends one. Cost: a droid nobody tends gets no ideas until you send somebody. My pick: the advice comes from a person, not from the game.\"], [\"The best hand, always\", \"Why: fewest things to remember. Your most skilled Jawa offers everything possible for every droid, wherever he is. Cost: his face is only a mask on game advice, and tending a droid teaches nobody anything.\"], [\"Any Jawa, each his own idea\", \"Why: a lively, arguing shop. Several Jawas may offer different fixes for one droid, and you choose whom to believe. Cost: more to read on each droid, and more writing and balancing to build.\"]]}"
@@ -2101,9 +2107,9 @@
    }
   },
   {
-   "statement": "The first thing that the lamps and sounds of a base with gods in it must give is presence: the feeling that somebody lives in the wiring. When another god takes the lead, it is unmistakable. When a hunter makes the land fall silent, each god answers on purpose in its own way: silent, going on, or with a changed voice (his answers of 2026-11-11). [HISWORDS:2510]",
+   "statement": "The first thing that the lamps and sounds of a base with gods in it must give is presence: the feeling that somebody lives in the wiring. When another god takes the lead, it is unmistakable. When a hunter makes the land fall silent, each god answers on purpose in its own way: silent, going on, or with a changed voice (his answers of 2026-11-11). [HISWORDS:2860]",
    "sources": {
-    "HISWORDS:2510": {
+    "HISWORDS:2860": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1794372423197339981:byCard\", \"at\": \"2026-11-11T04:47:03Z\", \"kind\": \"ledger\", \"words\": \"AtmosphericBase: What ties it together -> 3, Presence first; What a change of power means -> 1, Leadership is unmistakable; What a predator’s silence communicates -> 3, Each god responds deliberately\", \"subjects\": [\"nine_gods\", \"sound\", \"creatures\"], \"about\": \"presence in the wiring first; unmistakable leadership; each god responds deliberately\", \"context\": \"Answers on the mod where the gods inhabit the wiring of the base: what ties it together, what a change of power means, and what a predator's silence means.\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"

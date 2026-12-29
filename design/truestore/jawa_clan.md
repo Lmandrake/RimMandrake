@@ -18,33 +18,33 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The death of any Jawa grieves the clan, an enemy's too. [CLAN:41-43]
 - They are proud of poor gear and do not mind a dead man's clothes, but gear in disrepair bothers them. [CLAN:44-48]
 - Poverty never means neglect. The rooms of Jawas look poor and carefully kept: nothing is wasted, everything is mended, the salvage is sorted. Imperial ruins look rich and abandoned. (2026-09-15) [LOOK:147-157]
-- "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do." (2026-11-26) [HISWORDS:2955]
-- Sandcrawlers were not made for Jawas: "the sand crawlers were scavenged from a mining company that pulled out of the planet, so it would not have been made for Jawa". What Jawas make themselves has a much lower ceiling. (2026-12-25) [HISWORDS:3905]
-- Their own look for a home: "They seem to actually like rusted brown/patina metal as their native decor", and "a lot of native desert stucco" for nooks that hold art objects or storage. (2026-12-25) [HISWORDS:3897]
+- "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do." (2026-11-26) [HISWORDS:3307]
+- Sandcrawlers were not made for Jawas: "the sand crawlers were scavenged from a mining company that pulled out of the planet, so it would not have been made for Jawa". What Jawas make themselves has a much lower ceiling. (2026-12-25) [HISWORDS:4261]
+- Their own look for a home: "They seem to actually like rusted brown/patina metal as their native decor", and "a lot of native desert stucco" for nooks that hold art objects or storage. (2026-12-25) [HISWORDS:4253]
 - They keep the body covered. A hood removes the mood penalty of daylight; a Jawa who loses his hood suffers it. [CLAN:49] [OWNER:13341]
-- Jawa do not farm. [OWNER:11713]
-- "Jawa SCAVENGE. It's what they do, and they're good at it." (2026-10-03) A droid found in the field is taken apart there and carried back "rather than try to make it operational there" (2026-12-25). [HISWORDS:1475]
-- "the Jawa are VERY big into traps" (2026-08-30). Droids lay them over an area, and to take them back is just as easy, with "lots of opportunities for hilarity when things go wrong". They also steal enemy traps: "We can steal their traps rather than setting them off" (2026-08-31). [HISWORDS:501]
+- Jawa farm a little: they grow a few hardy crops, hubba gourd and one or two tough plants that drink almost nothing, in small gardens in the ship or a shaded patch. They stay scavengers first; the gardens only add to what they find, hunt and buy. This replaces "Jawa do not farm" (the user's card of 2026-12-29). [MONOLITHR:609]
+- "Jawa SCAVENGE. It's what they do, and they're good at it." (2026-10-03) A droid found in the field is taken apart there and carried back "rather than try to make it operational there" (2026-12-25). [HISWORDS:1781]
+- "the Jawa are VERY big into traps" (2026-08-30). Droids lay them over an area, and to take them back is just as easy, with "lots of opportunities for hilarity when things go wrong". They also steal enemy traps: "We can steal their traps rather than setting them off" (2026-08-31). [HISWORDS:582]
 - Every Jawa sees the traps of other peoples and is good at disarming them: "I will profit from your preparations". It is in the blood; the favour of Ishko makes such a trap likelier to come away whole, and never makes the hand faster. (his pick of 2026-08-30) [TRAPS:24] [TRAPS:37-42]
-- What a Jawa takes from an enemy he sets up again as his own: traps, sandbags, fences, unstable fuel cells, turrets. A stolen gun "is never as good as the day it was theirs" (his card of 2026-08-31). [TRAPS:62-65] [HISWORDS:542]
+- What a Jawa takes from an enemy he sets up again as his own: traps, sandbags, fences, unstable fuel cells, turrets. A stolen gun "is never as good as the day it was theirs" (his card of 2026-08-31). [TRAPS:62-65] [HISWORDS:629]
 - Nothing that Jawa own is ever left behind whole, so there are no Jawa ruins: they would salvage a thing long before they gave it up (2026-08-16). [WDEF:430-432]
 - The clan keeps its prisoners in a covered pit, for it digs a hole and builds no locked barracks. The cover is the mercy: under it a fed and tended captive can be held for long. Left open, the sun beats straight down into the hole, and that is cruel by design and feeds Sh'kaar. (his ruling of 2026-08-30) [PITS:103-111]
 - The floor of a covered pit may hold "Spikes, flammable oil, poison, water (can't climb out at all perhaps if deep)." (2026-08-30) [PITS:80-81]
-- Secret rooms for Jawas only, which can be reached only through a duct, are wanted if the pathfinding works with them. (2026-12-25) [HISWORDS:3884]
-- The order of work on Jawa homes is "1 then 2 then 3 then 4": the warren home, the piles of storage, scavenging in the field, their own gear. Also: "the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones." (2026-12-25) [HISWORDS:3910]
-- By nature every Jawa likes a small, cramped room with bed, food, work and goods in reach, and a big empty hall is daunting. A belief makes this stronger and spreads it to other races. (his card of 2026-12-25) [HISWORDS:3908]
-- They repair and maintain droids at a low level. The body of the basic repair droid they can build themselves; its brain is imported (his card of 2026-12-01). To build any droid above it is a reward from a faction. [LEDGER:4292] [HISWORDS:3093]
+- Secret rooms for Jawas only, which can be reached only through a duct, are wanted if the pathfinding works with them. (2026-12-25) [HISWORDS:4240]
+- The order of work on Jawa homes is "1 then 2 then 3 then 4": the warren home, the piles of storage, scavenging in the field, their own gear. Also: "the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones." (2026-12-25) [HISWORDS:4266]
+- By nature every Jawa likes a small, cramped room with bed, food, work and goods in reach, and a big empty hall is daunting. A belief makes this stronger and spreads it to other races. (his card of 2026-12-25) [HISWORDS:4264]
+- They repair and maintain droids at a low level. The body of the basic repair droid they can build themselves; its brain is imported (his card of 2026-12-01). To build any droid above it is a reward from a faction. [LEDGER:4292] [HISWORDS:3446]
 
 ## The society
 
 - Any Jawa can father on any other, and the one who conceives lays the egg. The young grow fast and age fast, and learn by following working adults. [CLAN:10-15]
 - The clan mates freely, with many partners and with jealousy. The churn is meant. Births have no limit, and neither has the number aboard: the clan grows as far as the ship can feed it (his card of 2026-12-24, HanSolo `concepts/Droidworks/ANSWERS.md`). Jawa age fast. [CLAN:36-40]
 - Every Jawa gained is a celebration. [CLAN:42-43]
-- All Jawas sleep in one heap of rags, old robes and furs, and each evening they scramble for the warm middle. No families keep apart in it. (his card of 2026-12-25) [HISWORDS:3907]
+- All Jawas sleep in one heap of rags, old robes and furs, and each evening they scramble for the warm middle. No families keep apart in it. (his card of 2026-12-25) [HISWORDS:4263]
 - The comedy of the Jawa lives in their precepts: reverence for working scrap, haggling as devotion, a funeral for a dead droid. A comic precept is identity and mood only; it never makes goods or gives a bonus. [CLAN:50-55]
 - Mating happens in total darkness. [CLAN:49]
 - Many strange, gross little creatures live underfoot as pets. No creature becomes a source of endless meat or wealth. [CLAN:58-59]
-- In a raid Jawas can hide under tables, in closets and in piles. The raiders first fill their bags; then the greedy or angry ones search. (his card of 2026-12-25) [HISWORDS:3909]
+- In a raid Jawas can hide under tables, in closets and in piles. The raiders first fill their bags; then the greedy or angry ones search. (his card of 2026-12-25) [HISWORDS:4265]
 - The clan's walking eye is the ikee, bonded to Yeku. More can be found in the wild. [CAMPAIGN:78-79]
 
 ## The faith
@@ -58,7 +58,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - It has no throne speech and no anima tree rite. [LEDGER:4260]
 
 A droid is stock with a soul: the clan deals in droids, and each find gets a number and a price. A droid becomes one of the house when a Jawa who three times saw it do something nobody ordered gives it a name, or when the player sets Keep. It can still be sold, and that makes a scene. (His cards of 2026-12-24, HanSolo `concepts/Droidworks/ANSWERS.md`.)
-- The clan never calls its trade in droids slavery: a wipe is "washing", and a droid is stock. Only free droids and farmers use the hard word (his card of 2026-12-27; `droids.md`). [HISWORDS:4071]
+- The clan never calls its trade in droids slavery: a wipe is "washing", and a droid is stock. Only free droids and farmers use the hard word (his card of 2026-12-27; `droids.md`). [HISWORDS:4432]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
@@ -98,3 +98,4 @@ A droid is stock with a soul: the clan deals in droids, and each find gets a num
 | PITS | `old-designs:design/Jawa/covered_pit_traps_spec.md` |
 | MARKS | `old-designs:design/Jawa/graffiti_spec.md` |
 | WDEF | `old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md` |
+| MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |
