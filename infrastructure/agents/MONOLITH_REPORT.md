@@ -442,3 +442,42 @@ All in HanSolo `concepts/Balance/pass_2026-12/`:
   - Also: dead rows; three simulator faults (a projectile that names no damage dealt nothing in band and beast fights, so earlier verdicts on 29 rockets and grenades are void); a float trap in the great-hide code still to be written.
   - Each finding has a verdict in `ATTACK.md`. One repair is rejected: blubber heat 1.2.
 - **Next:** the repairs by numbers, measured together. Then the final report and DONE. Nothing is tested in game.
+
+## Balance job: handed over, attack 3 repaired and measured together, 2026-12-29 4:25 AM PST
+
+**The whole job is handed over.** Everything is in HanSolo `concepts/Balance/pass_2026-12/`.
+
+- main `bc0aac91c6`: `THE_FIGHT.md`, `look.html`, `QUESTIONS.md`, `tables/`, `ATTACK.md`, `WHAT_PEOPLE_EXPECT.md`, `PATTERNS.md`, `OTHER_SOLUTIONS.md`, `VALIDATION.md`, plus `tools/law.py` (the program that gives a new beast, gun, armour or turret its row) and `tools/rwsim/`.
+- Patches on the branch `balance-pass-2026-12` at `56664d86f7`: 57 files, 1093 operations, check PASS (3004 of 3004 values against the XML and the tables), and the ArmsDeeds slow-blast cap.
+- Nothing is on main of Arms, and nothing is in a game.
+
+**What changed this session, attack 3 repaired by numbers** (`ATTACK.md` "Attack 3 repaired, measured together"; all [sim] on the rebuilt tables, every repair in place at once):
+- **The simulator first** (main `6b32ebfcbc`). A projectile that names no damage now takes its damage def's default; that touched 41 weapons, rockets and grenades among them. The beast fight passes the slow blast, and the band fight checks range. Validation is unchanged at 92 of 103 cells, with the same 11 failing cells [measured].
+- **Wraps under plate:**
+  - Stuffed skin wraps go 0.33 -> 0.06 of their stuff, and robes go to heat 0.1.
+  - A trooper with a silk wrap takes 5 bolts (it was 15), and beskar with a wrap takes 16 (it was 49).
+  - E15, P12 and P13 pass.
+- **The Outer Rim cycler** now fires once in 5.0 s (cooldown 0.5 -> 3.7). Against a krayt, 5 of them win 4 of 30 fights and 10 win 30 of 30 in 36 s, so Q2 holds.
+- **Weapon quality** takes the armour's band, 0.85 to 1.1, where Stronger Quality Scaling had 0.55 to 1.7. A Legendary E-11 fires 36 and never downs a lanternwhale.
+- **Rockets:** ArmsDeeds `SlowBlast.cs` caps the repeats at 8, and the dll was rebuilt on Monolith with 0 errors. Three launchers down a krayt in 8 rockets and a lanternwhale in 17; it was 1 to 5 for both.
+- **Dead rows:**
+  - The blaster pistol and the two slug rifles go 200 -> 400.
+  - The four Armoury repeaters go to accuracy 0.6 at medium range. They were measured first: they now win 35-36 of 60 fights against the blaster rifle, where they won 1-21.
+- **Graph 10:** six weapons share the nine fights and none wins more than two, so P7 passes. One outlier is named, not mended: the 44-silver short bow wins two rows only because that cost assumes every shot lands. In a band, 5 bows lose 60 of 60 fights to 5 pistols.
+- **FACTION_KITS seam** (main `8be8676935`, their `SEAMS.md`): the new prices put the top gun of 6 kinds above their weaponMoney: four Homestead kinds (slug rifle), the Hutt specialist and the Blackstar grunt (pistol). weaponMoney is theirs.
+
+**Code tickets for RimMandrake** (not patchable, none built):
+- **The great-hide rule**, one Harmony prefix on `ArmorUtility.ApplyArmor` with `armorThing` null:
+  - A great hide is a flesh beast that is not humanlike, of size 4 or more with a hide rated 1.0 or more in some channel, or of size 12 or more.
+  - On it, a hit is turned when its amount is **strictly under** `min(48, max(20, 2.4f * bodySize))`, computed in float.
+  - Unit test: a slug of 36 on a size-15 great hide is not turned (attack 3, finding 7).
+  - Burns and bleeding are not hits and stay outside it.
+- **The rind coat:** its heat 1.25 is both its Scald protection and a second suit over plate. Splitting the two needs a stat for the Scald alone.
+
+**Open, named, for the next version:**
+- The rancor still loses to 5 E-11s (E30 and P23 fail). The fix is the rancor's health by P1, which changes the health law for every beast.
+- The repeaters' stopping power of 1.5 needs projectiles of their own.
+- Quality into hit points needs a stat part.
+- Wear that weakens armour before it breaks is not built.
+
+**Not tested in game: every patch, the new ArmsDeeds dll, the great-hide rule.** The proof is a game on Archmagi, after the owner reads the pages. Tagging: every number above is [sim] unless marked [measured].
