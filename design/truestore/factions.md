@@ -64,6 +64,9 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The syndicate that destroyed the Kiln was the Pyke Syndicate (his ruling of 2026-08-23). The Hutts had squeezed the spice trade. PROPOSED around it: the Pykes were staff, not raiders, and cleared the shipment themselves; the Cartel still employs them and does not speak of it; and since then no lord sits where one blast could reach two of them. [BIGROSTER:548-589]
 - A Hutt is always a lord and belongs only to the Cartel. The clan meets one at the head of a caravan, at the defence of a base that the clan attacks, or in distress in a quest (2026-08-11). [BIGROSTER:2797-2813]
 - Slave pits in Hutt lands buy any slave, any beast knocked out, and prisoners, as fodder for the arenas. [XWORDS:33] [XWORDS:36]
+- Below a slave pit lies an oubliette, "a special map feature you can't go into and don't want to". The slaves in it cannot get out. The ship's winch can lift them, but only after the clan has attacked the place and taken it. (2026-10-01) [HISWORDS:1406] [HOIST:51-52]
+- The Hutts run a lottery at such places, the chance chute: a stake of goods, slaves or beasts goes down the shaft, and hours later a crate of things of about the same value comes up. The house always takes a cut. (His cards of 2026-10-01.) [HOIST:209-220] [HOIST:252]
+- The arena is not a place to visit for now; letters and the prices at the pit speak of it. (Card of 2026-10-01.) [HOIST:178-179] [HOIST:255]
 
 ## The Homestead Defense League
 
@@ -275,3 +278,4 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | RACES | `design/Jawa/worldbuilding/review/race_faction_assignment.prefill.json` |
 | FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | STRUCT | `old-designs:design/Jawa/bridge/STRUCTURE_TEMPLATE_ENGINE_SPEC.md` |
+| HOIST | `old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` |

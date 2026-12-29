@@ -881,6 +881,66 @@
    }
   },
   {
+   "statement": "The thump cannon belongs to a whole class of kinetic weapons that throw people and things more than they wound. This is ancient Rakatan technology. (His words of 2026-10-06.) [HISWORDS:1540] [KINETIC:11-14]",
+   "sources": {
+    "HISWORDS:1540": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md:395.w1\", \"at\": \"2026-10-06T20:00:00Z\", \"kind\": \"concept\", \"words\": \"We need to assign this tech to someone in the game. I'm thinking this might be ancient Rakatan technology (thump guns).\", \"subjects\": [\"technology_and_arms\", \"deep_history\"], \"about\": \"kinetic blast weapons may be ancient Rakatan thump guns\", \"context\": \"He was speaking of the kinetic blast weapons.\"}"
+     ]
+    },
+    "KINETIC:11-14": {
+     "file": "old-designs:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md",
+     "text": [
+      "Typed into a question card, 2026-10-06 21:40 (item `infrastructure/state/items/KINETIC_BLAST_WEAPONS_1.md`):",
+      "",
+      "> *\"Thump cannons throw farther... and I can see a whole class of weaponry to create that create Kinetic",
+      "> Blast-type attacks that are unusually cool! We should commission such a range of projective kinetic blasts\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Kinetic weapons are found, not made: \"Mostly ruins only, but rare on raids that stole it from said ruins\". The raiders who carry them are Junkers, the Hutt Cartel and the Blackstar Bounty Hunters. (2026-10-06) [HISWORDS:1550] [HISWORDS:1538] [KINETIC:193]",
+   "sources": {
+    "HISWORDS:1550": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791355314962968508:ownerSaid\", \"at\": \"2026-10-07T06:41:54Z\", \"kind\": \"ledger\", \"words\": \"Mostly ruins only, but rare on raids that stole it from said ruins (pirates/outlaws)\", \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"mostly found in ruins, rarely on raiders who stole it\", \"context\": \"Said of the kinetic blast weapons.\", \"ticket\": \"KINETIC_BLAST_WEAPONS_1\"}"
+     ]
+    },
+    "HISWORDS:1538": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md:193.1\", \"at\": \"2026-10-06T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Junkers, Hutt Cartel, Blackstar Bounty Hunters\", \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"kinetic blast weapons: Junkers, Hutt Cartel, Blackstar Bounty Hunters\", \"context\": \"Which outlaws of the campaign carry the kinetic blast weapons.\"}"
+     ]
+    },
+    "KINETIC:193": {
+     "file": "old-designs:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md",
+     "text": [
+      "- **Campaign outlaws (built, Utinni layer):** owner, typed 2026-10-06 23:43: *\"Junkers, Hutt Cartel, Blackstar Bounty Hunters\"*."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A shield belt takes up the throw of a kinetic weapon and loses charge for it; a strong throw empties it. A pulse cannon shoots from a stored charge that power fills again. (His cards of 2026-10-06.) [KINETIC:393] [KINETIC:402]",
+   "sources": {
+    "KINETIC:393": {
+     "file": "old-designs:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md",
+     "text": [
+      "them; Q4 shield belts **absorb the throw and lose charge** (a strong throw pops them)."
+     ]
+    },
+    "KINETIC:402": {
+     "file": "old-designs:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md",
+     "text": [
+      "- Q5 first wave: **all eight** (card). Q6 pulse cannon: **rechargeable stored charge** refilled from power (card)."
+     ]
+    }
+   }
+  },
+  {
    "statement": "All weapons, armour, beasts, people, droids, mechanoids and vehicles are to be set against each other in one pass: damage against size against health against armour, with the count of standard shots to kill each animal, and the rules for thick armour. The numbers of today are a draft until that pass. [BWORDS:3] [BWORDS:6]",
    "sources": {
     "BWORDS:3": {
@@ -1306,6 +1366,17 @@
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- 2026-10-25 14:56Z (ledger, SHOVELS_BUILD_NO_DIGGING_BARE_HANDED): \"Also we need to talk about shovels. You can't dig without them. Hands don't work. Suddenly trainable digger animals make sense. And droids. And machines.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A siege works with mortars and does not dig. Sappers bring shovels and ladders, a few raiders of any band may have a ladder, and \"ladders can just be made\". (2026-10-25) [HISWORDS:2287]",
+   "sources": {
+    "HISWORDS:2287": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792959293535153346:ownerSaid\", \"at\": \"2026-10-25T20:14:53Z\", \"kind\": \"ledger\", \"words\": \"Siege is mortar-based. Sappers however would bring shovels & ladders. And there's always a small number of folks with ladders anytime, possibly. But ladders can just be made.\", \"subjects\": [\"digging_water_and_pits\", \"factions\"], \"about\": \"Sappers bring shovels and ladders, sieges use mortars\", \"ticket\": \"SHOVELS_BUILD_NO_DIGGING_BARE_HANDED\"}"
      ]
     }
    }
@@ -1803,6 +1874,17 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791576157630672202:ownerSaid\", \"at\": \"2026-10-09T20:02:37Z\", \"kind\": \"ledger\", \"words\": \"Too close to just bronze. Lame. Drop from game.\", \"subjects\": [\"technology_and_arms\"], \"about\": \"too close to bronze, dropped from the game\", \"context\": \"Said of one of the Star Wars materials; its name is not recorded here.\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two kinds of threat ask for gear: no air, in liquid or in the vacuum, and extreme heat or cold. The people who live beside a threat make their own gear against it. The gear has three levels, cheap, moderate and deluxe, and the deluxe set serves in space too (2026-09-25). [HISWORDS:1226]",
+   "sources": {
+    "HISWORDS:1226": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-25T23:47:39Z@56:ownerSaid\", \"at\": \"2026-09-25T23:47:39Z\", \"kind\": \"ledger\", \"words\": \"There's vac/liquid (no air), extreme heat/cold (temp threat). Those are the two axes. Space suits are well known. Locals make their own. Vary them along that axis. Cheap tier, moderate tier, then delux set (all the way to space).\", \"subjects\": [\"technology_and_arms\", \"faces_hair_and_clothes\", \"biome_the_scald\", \"the_world\"], \"about\": \"suits vary by lack of air, heat or cold, in three tiers\", \"context\": \"The ticket is the dive maps of the seas.\", \"ticket\": \"SEA_DIVE_MAPS_BUILD_1\"}"
      ]
     }
    }

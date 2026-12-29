@@ -240,6 +240,22 @@
    }
   },
   {
+   "statement": "A quarry gives only the local materials of its biome, as the deep drill and the scanner do, and digging a canal uncovers the same local materials. (2026-10-03) [MINREG:23-28]",
+   "sources": {
+    "MINREG:23-28": {
+     "file": "old-designs:design/RimMandrake/mineral_abundance_registry_design_2026-10-03.md",
+     "text": [
+      "- Deep drill: **iron plus home-biome deposits only** (card).",
+      "- TYPED (relayed by the coordinator, same day): *\"Quarries work like deep drill/scanner. They do NOT",
+      "  just barf out any old material, but the local materials only.\"* So the registry also drives quarry",
+      "  output (§6.4).",
+      "- Already filed downstream and reading this registry: `FLOWWORKS_QUARRY_DIGGING_1` (canal digging",
+      "  uncovers local materials, sluice mining, gold panning)."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Steam geysers and hot springs stand only where heat from below meets water, never at random in every biome. `geysers_and_vents.md` has one row for each biome. [SAID:1444]",
    "sources": {
     "SAID:1444": {

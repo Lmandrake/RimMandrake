@@ -10,6 +10,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - No god is evil, and none may be written off as evil. [SWORDS:105-107]
 - A god's favour shows only through events, the world and subtle odds, never through a bonus to a skill or a stat. The Jawa get very little proof, and feel certain. [SWORDS:108-111]
 - The player chooses where the ship lands. A god never does. [SWORDS:105-106]
+- Every picture of a god shows a Jawa god: hooded and robed, with a furred body, a face that is only shadow, two warm amber eyes without pupils, and strange, gnarled, furred hands. No ship of the clan stands in the picture, because the gods are older than the ship (2026-09-05). [GODLOOK:9-29]
 
 ## Each god
 
@@ -84,6 +85,9 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The feast of nine is a meal for all nine gods. It calms them and the ship. It "Should have many kinds of meals/ingredients that serve each god, not just one specific thing, or it won't ever happen." (2026-09-02) [HISWORDS:583]
 - The gods hate a blackout. Taking lights off the ship below a threshold angers them. The gods appear as holograms that work with no power. [SWORDS:97-101]
 - The light patterns of the nine exist only aboard the Utinni. Lights elsewhere have neutral patterns that the player picks, with no gods. Sh'kaar's light is gold and Rekko's is bronze. (Card of 2026-10-23) [HISWORDS:2193]
+- A statue honours one god, and "it's important the player be able to choose who they are honoring" (2026-09-25). All nine have statues. There are also four votive pieces: the Bandolier, the Droplet for Oomo's tithe, the Tally for Mob'Unloo's ledger, and the crawler. [HISWORDS:1200] [STATUES:66-71] [STATUES:315-316]
+- The great statue of Sh'kaar burns with real flame; the great statues of Ohm and Rekko stay cold. (His cards of 2026-09-25.) [STATUES:253-254] [STATUES:318]
+- Every god likes deepfire, the glowing pigment, on his own statue, but Ishko, who dislikes it. (Ruled 2026-09-25.) [PIGMENT:44-45]
 - A god who calls a raid acts on the raid itself, never through the ship's lights: "don't act through the lights, act directly on the world". (2026-09-16) [HISWORDS:950]
 - A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:122-123]
 - All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:107]
@@ -152,3 +156,6 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | RITES | `old-designs:design/Jawa/salvation_rites_2026-10-01.md` |
 | PATTERNS | `old-designs:design/RimMandrake/atmospheric_base_god_patterns_2026-10-24.md` |
 | SITES | `design/Jawa/worldbuilding/sacred_sites_pass_1.md` |
+| STATUES | `old-designs:design/RimMandrake/statue_mods_spec.md` |
+| PIGMENT | `old-designs:design/RimMandrake/deepfire_luminous_pigment_spec.md` |
+| GODLOOK | `old-designs:design/Jawa/art/gods/god_render_prompt_spec.md` |

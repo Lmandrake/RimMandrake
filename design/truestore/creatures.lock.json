@@ -21,6 +21,17 @@
    }
   },
   {
+   "statement": "A creature with the body of a bug is never placed in a biome as a resident: \"let the bug factions control bugs so we don't break infestations\" (2026-09-10). [HISWORDS:783]",
+   "sources": {
+    "HISWORDS:783": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/review/round2/biome_findings.md:3.1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"let the bug factions control bugs so we don't break infestations\", \"subjects\": [\"creatures\", \"factions\"], \"about\": \"only the bug factions control bugs, so infestations do not break\", \"context\": \"He was ruling that creatures with the body of a bug are not placed in the biomes.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A gap in a biome's animals is filled with a new creature, never with a neighbour's. [BIOMES:43]",
    "sources": {
     "BIOMES:43": {
@@ -378,13 +389,19 @@
    }
   },
   {
-   "statement": "A trusted watcher shows things (follow its eyes) and keeps one person company. When the ship leaves, it may come in a tray of its own ground, stay and remember, or hide aboard by itself. [VWORDS:9-10]",
+   "statement": "A trusted watcher shows things (follow its eyes) and keeps one person company. When the ship leaves, it may come in a tray of its own ground. One that is left behind is still there if the player keeps the map, and not otherwise; nothing marks it, and no letter speaks of it (2026-12-27). [VWORDS:9-10] [WATCHERSANSWERS:14]",
    "sources": {
     "VWORDS:9-10": {
      "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
      "text": [
       "- What trust gives at the end: \"1+2\" (1 = it shows you things: follow its eyes; 2 = it keeps one person company)",
       "- When the ship leaves: \"1+2+4\" (1 = a tray of its own ground carried aboard; 2 = it stays and remembers; 4 = it hides aboard by itself)"
+     ]
+    },
+    "WATCHERSANSWERS:14": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md",
+     "text": [
+      "\"You're making too big a deal of this. If the player keeps the map it is still there. If they don't it isn't. That's it.\""
      ]
     }
    }

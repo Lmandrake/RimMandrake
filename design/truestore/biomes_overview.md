@@ -23,6 +23,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design of 2026-11-01 for his word "Another mutator that works just as mutators do", 2026-10-19; not built): a dead gene lab can stand on a dry tile. It is a ruin with a new plan at every visit: sterile rooms, old machines that may still hatch a guard, and cases with genes in them. [DERELICT:5-9] [DERELICT:29-37] [HISWORDS:1967]
 - Each biome names its own natural stones. [BIOMES:118]
 - Minerals are sparse and differ by biome, so that certain biomes must be visited for certain resources. Each mineral has a home biome and a minor second one; some biomes stay without; rocky biomes hold about 10 steel deposits on a map (2026-10-28). [HISWORDS:2309]
+- A quarry gives only the local materials of its biome, as the deep drill and the scanner do, and digging a canal uncovers the same local materials. (2026-10-03) [MINREG:23-28]
 - Steam geysers and hot springs stand only where heat from below meets water, never at random in every biome. `geysers_and_vents.md` has one row for each biome. [SAID:1444]
 - A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]
 - Plants spawn only in their own biomes. A player can learn to plant them in other biomes, or move them there, if the conditions are right (2026-12-05). [HISWORDS:3149]
@@ -92,3 +93,4 @@ His ruling of 2026-12-28. No place borrows the mark of another.
 | GRAMMAR | `old-designs:design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md` |
 | TRANSITIONS | `design/RimMandrake/biome_transitions_judgment_2026-11-01.md` |
 | DERELICT | `old-designs:design/RimMandrake/derelict_gene_lab_mutator_2026-11-01.md` |
+| MINREG | `old-designs:design/RimMandrake/mineral_abundance_registry_design_2026-10-03.md` |

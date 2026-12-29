@@ -48,6 +48,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## What a crew takes away
 
 - The treasure that only this place has is the living crystal itself, the body of the minds, so that the price and the guilt are one object. It needs a high price and a buyer; gold and jade stay ordinary ore (his card of 2026-12-23). DELEGATED: the gear of the dead, the best salvage on the planet. [VISIT:29] [HISWORDS:3668]
+- Kyber and pyrinth grow in the ground only in the Deeps (ruled 2026-09-10). Elsewhere crystals turn up only with traders or as loot, and they are dear: "very fun. It should be expensive indeed". [CRYSTALGATE:82-88]
 - PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:284-286] [DESIGN:290-291]
 - The candler's cold wax burns as chemfuel does. It keeps in the cold of the cave, and in a warm room it spoils within hours and catches fire. [HYDROA:124]
 - The Deeps are not one of the few rich sources of fuel: wax and fuel animals give fuel at the slow rate (his answer of 2026-11-19). [DESIGN:295-299]
@@ -128,3 +129,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | DRINKER | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_Fauna_ThingDefs_Races.xml` |
 | CRYSTAL | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/Fauna/RM_LanternDeeps_CrystalLife.xml` |
 | FORMS | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/ThingDefs_Natural/RM_LanternstoneFormations.xml` |
+| CRYSTALGATE | `old-designs:design/Jawa/mods/crystal_mods_inventory.md` |

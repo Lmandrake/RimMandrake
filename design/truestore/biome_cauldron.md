@@ -46,6 +46,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, metal from the trees, by the tree-load. [VISIT:23]
 - The trees full of metal are slow to harvest (no date). [HISWORDS:179]
+- Stillfluid comes from here: it keeps and fixes anything that is mixed with it. It is made from the Thornwillow, a swollen plant like a succulent, brightly coloured, ugly, a little threatening to look at, and very poisonous (2026-09-25). [HISWORDS:1223]
 - PROPOSED (the design): reagent from condensate, which other people pay for; toxic prized meat; vexxith, of which everything made outlasts its smith; and the load of metal in whoever was careless. [DESIGN:235-236] [DESIGN:240-242]
 
 ## What he switched off, and what stays

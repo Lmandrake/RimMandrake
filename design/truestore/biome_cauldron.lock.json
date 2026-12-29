@@ -546,6 +546,17 @@
    }
   },
   {
+   "statement": "Stillfluid comes from here: it keeps and fixes anything that is mixed with it. It is made from the Thornwillow, a swollen plant like a succulent, brightly coloured, ugly, a little threatening to look at, and very poisonous (2026-09-25). [HISWORDS:1223]",
+   "sources": {
+    "HISWORDS:1223": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-25T23:01:44Z@51:ownerSaid\", \"at\": \"2026-09-25T23:01:44Z\", \"kind\": \"ledger\", \"words\": \"PoisonForest all the way. It's called Stillfluid, a sort of universal preservative and fixative. Comes from the Thornwillow, a succulent-like tuberous growth that's brightly colored, unattractive, and vaguely threatening-looking (very toxic)\", \"subjects\": [\"biomes_overview\", \"trade_fuel_and_water\"], \"about\": \"Stillfluid, a universal preservative, from the toxic Thornwillow of the Poison Forest\", \"ticket\": \"DEEPFIRE_PIGMENT_MOD_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design): reagent from condensate, which other people pay for; toxic prized meat; vexxith, of which everything made outlasts its smith; and the load of metal in whoever was careless. [DESIGN:235-236] [DESIGN:240-242]",
    "sources": {
     "DESIGN:235-236": {

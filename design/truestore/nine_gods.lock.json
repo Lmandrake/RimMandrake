@@ -154,6 +154,37 @@
    }
   },
   {
+   "statement": "Every picture of a god shows a Jawa god: hooded and robed, with a furred body, a face that is only shadow, two warm amber eyes without pupils, and strange, gnarled, furred hands. No ship of the clan stands in the picture, because the gods are older than the ship (2026-09-05). [GODLOOK:9-29]",
+   "sources": {
+    "GODLOOK:9-29": {
+     "file": "old-designs:design/Jawa/art/gods/god_render_prompt_spec.md",
+     "text": [
+      "## THE JAWA VISUAL LAW — every god, non-negotiable (owner, 2026-09-05)",
+      "",
+      "The gods are **Jawa gods** who **predate the campaign**. Every render obeys:",
+      "- **Always hooded and robed** — the face is shadow within the hood.",
+      "- **Furry body**; robe over a rodent-like Jawa pelt.",
+      "- **Glowing eyes, NO pupils** — per the owner's reference",
+      "  (`references/jawa_canon_hands_eyes_rope.jpg`): two **warm amber-orange** lights",
+      "  in total hood-shadow, slightly **uneven/asymmetric**, the ONLY part of the face",
+      "  that reads. Eyes may be **reshaped by emotion** (narrowed/widened/slanted) —",
+      "  nothing else of the face shows.",
+      "- **Strange hands** — per the same reference: **furry, dark, gnarled** hands with",
+      "  thick textured fingers (mottled green-grey where lit), gripping/reaching. Base is",
+      "  canonical Jawa (furry black five-fingered rodent hands, short fur up the wrist);",
+      "  for the gods, exaggerate into **strange, gnarled, too-long or too-many-knuckled**",
+      "  furry hands from deep sleeves. Focal motif (esp. Ohm, \"lonely for his lost hands\").",
+      "- **Robe (from the reference):** layered rough rust-brown cloth, a **bandolier",
+      "  strap with a buckle** across the chest, hem torn/salvaged.",
+      "- 🔑 **Feed `references/jawa_canon_hands_eyes_rope.jpg` to the generator as",
+      "  `--edit-image` to lock the eyes/hands/robe across all nine gods.**",
+      "- **World:** desert, scavenged tech, sand crawlers, droids all welcome.",
+      "  🔴 **NO Utinni spaceships / gravships** — the gods predate them."
+     ]
+    }
+   }
+  },
+  {
    "statement": "**Ishko the Unmaskable**: hiding, ambush, patience, stillness. A pair of glowing orange eyes in the dark. Death unseen is the deepest hiding. He is pleased by cover, the shot from a distance, the closed door and the covered body. He wants the ship to lurk hidden in the dark for ever, raiding rarely and always returning. [GODS:767] [GODS:769] [GODS:771]",
    "sources": {
     "GODS:767": {
@@ -1738,6 +1769,65 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792817025990070835:byCard\", \"at\": \"2026-10-24T04:43:45Z\", \"kind\": \"ledger\", \"words\": \"god-patterns cards 2026-10-23: Nine only on Utinni gravships (lore; off-Utinni = neutral player-selectable patterns, no gods); Sh'kaar stays visibly gold, Rekko bronze; Full is Full for dark gods, Gentle keeps floor; boundary = authored canon pairings, leader's shape elsewhere\", \"subjects\": [\"nine_gods\", \"the_ship\", \"art_and_look\"], \"about\": \"the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze\", \"context\": \"He was answering cards on the light patterns of the gods in AtmosphericBase.\", \"ticket\": \"ATMOSPHERIC_BASE_BUILD_PROGRAM_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A statue honours one god, and \"it's important the player be able to choose who they are honoring\" (2026-09-25). All nine have statues. There are also four votive pieces: the Bandolier, the Droplet for Oomo's tithe, the Tally for Mob'Unloo's ledger, and the crawler. [HISWORDS:1200] [STATUES:66-71] [STATUES:315-316]",
+   "sources": {
+    "HISWORDS:1200": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-25T17:47:28Z@35:ownerSaid\", \"at\": \"2026-09-25T17:47:28Z\", \"kind\": \"ledger\", \"words\": \"Either player picks or they are all separate objects, but it's important the player be able to choose who they are honoring\", \"subjects\": [\"nine_gods\", \"art_and_look\"], \"about\": \"the player chooses whom a statue honours\", \"ticket\": \"STATUE_ART_EXPANSION_1\"}"
+     ]
+    },
+    "STATUES:66-71": {
+     "file": "old-designs:design/RimMandrake/statue_mods_spec.md",
+     "text": [
+      "| 10 | The Bandolier | a votive: buckle and strap coiled on a stone, the mark of the clan | small |",
+      "| 11 | The Droplet | a votive: a single carved drop on a cracked dish (Oomo's tithe) | small |",
+      "| 12 | The Tally | a votive: a stack of scavenged tokens under a scratched slab (Mob'Unloo's ledger) | small |",
+      "| 13 | The Crawler | a sand crawler as a relief-block, treads and hull, the clan's ark before the ship | grand |",
+      "",
+      "Thirteen subjects — **all of them in wave one** (R3: all nine gods AND the four votives) —"
+     ]
+    },
+    "STATUES:315-316": {
+     "file": "old-designs:design/RimMandrake/statue_mods_spec.md",
+     "text": [
+      "| R2 | **The player MUST choose which god a statue honours.** A random roll from the Utinni pool alone is rejected. Either a picker on the sculpture or one buildable per god. | Typed, 2026-09-25: *\"Either player picks or they are all separate objects, but it's important the player be able to choose who they are honoring\"* |",
+      "| R3 | **Wave one is all nine gods AND the four votives — 13 subjects.** | Decision taken by question card, 2026-09-25 (spec at `a2b5fe5c0`, old Q2). |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The great statue of Sh'kaar burns with real flame; the great statues of Ohm and Rekko stay cold. (His cards of 2026-09-25.) [STATUES:253-254] [STATUES:318]",
+   "sources": {
+    "STATUES:253-254": {
+     "file": "old-designs:design/RimMandrake/statue_mods_spec.md",
+     "text": [
+      "**Sh'kaar is the first flaming idol** — ruling R5 (question card, 2026-09-25) — and the user's statue",
+      "burns in Mod 1's first release (R11); Ohm's and Rekko's grands stay cold until the user says otherwise."
+     ]
+    },
+    "STATUES:318": {
+     "file": "old-designs:design/RimMandrake/statue_mods_spec.md",
+     "text": [
+      "| R5 | **Sh'kaar is the first flaming idol.** Ohm's and Rekko's grands are not flame-variant candidates until the user says so. | Decision taken by question card, 2026-09-25 (old Q4). |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every god likes deepfire, the glowing pigment, on his own statue, but Ishko, who dislikes it. (Ruled 2026-09-25.) [PIGMENT:44-45]",
+   "sources": {
+    "PIGMENT:44-45": {
+     "file": "old-designs:design/RimMandrake/deepfire_luminous_pigment_spec.md",
+     "text": [
+      "- Gods: every god likes it, the trade/craft trio adores it, Ishko the Unmaskable dislikes it;",
+      "  every god but Ishko loves it on his own statue."
      ]
     }
    }

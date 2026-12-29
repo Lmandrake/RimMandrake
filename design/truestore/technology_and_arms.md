@@ -62,6 +62,9 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns, and the Junkers their warcasket guns. [ARMS:55-57] [HISWORDS:4055]
 - A turret does the damage of the largest like personal weapon, times the square of its count of cells: a turret on 2 by 2 cells does 16 times, 3 by 3 does 81 times, 5 by 5 does 625 times. The scale is meant to awe. [ARMS:61-63]
 - The thump cannons are unusually cool. [AWORDS:9]
+- The thump cannon belongs to a whole class of kinetic weapons that throw people and things more than they wound. This is ancient Rakatan technology. (His words of 2026-10-06.) [HISWORDS:1540] [KINETIC:11-14]
+- Kinetic weapons are found, not made: "Mostly ruins only, but rare on raids that stole it from said ruins". The raiders who carry them are Junkers, the Hutt Cartel and the Blackstar Bounty Hunters. (2026-10-06) [HISWORDS:1550] [HISWORDS:1538] [KINETIC:193]
+- A shield belt takes up the throw of a kinetic weapon and loses charge for it; a strong throw empties it. A pulse cannon shoots from a stored charge that power fills again. (His cards of 2026-10-06.) [KINETIC:393] [KINETIC:402]
 - All weapons, armour, beasts, people, droids, mechanoids and vehicles are to be set against each other in one pass: damage against size against health against armour, with the count of standard shots to kill each animal, and the rules for thick armour. The numbers of today are a draft until that pass. [BWORDS:3] [BWORDS:6]
 - A passing bar for a mod is an experience, never a tuning number. [AWORDS:13-14]
 
@@ -102,6 +105,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
 - One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:79]
 - Nobody digs with bare hands: digging needs a shovel, a trained digging animal, a droid or a machine. [DWORDS:84]
+- A siege works with mortars and does not dig. Sappers bring shovels and ladders, a few raiders of any band may have a ladder, and "ladders can just be made". (2026-10-25) [HISWORDS:2287]
 - Bacta is "Healing, not regeneration": it heals injuries and organs of the body, does not grow a lost organ back, and does not heal a brain injury of the mind. Some infections stay. (2026-09-13) [HISWORDS:869]
 - The clan does not research or build jump packs in the Utinni game, but it may use the ones that it finds: "Players absolutely WOULD be able to use whatever is in game." (2026-11-24) [HISWORDS:2920]
 - What was glass is transparisteel: "Instead of glass make it transparisteel." (2026-10-09) [HISWORDS:1602] No sand is sifted for it and no lens is made of it: fine sand, the sieve, the furnaces and the lenses of the Stillsand are off since his card of 2026-12-28. [SUN:6-8] [SUN:16] [SUN:22]
@@ -137,6 +141,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Cloak lacquer hides a person and never a ship or a device. Mindstone is the crystal of droid minds. Krayt hide is a top leather and nothing more. (Cards of 2026-10-09) [CANONMAT:58-59] [CANONMAT:386-390]
 - There is one common salt. The four crystal salts of the Grey Sea stay beside it as the better salts for curing. (Card of 2026-10-09) [CANONMAT:55-57]
 - Bronzium is not in the game: "Too close to just bronze. Lame. Drop from game." (2026-10-09) [HISWORDS:1603]
+- Two kinds of threat ask for gear: no air, in liquid or in the vacuum, and extreme heat or cold. The people who live beside a threat make their own gear against it. The gear has three levels, cheap, moderate and deluxe, and the deluxe set serves in space too (2026-09-25). [HISWORDS:1226]
 
 ## Carbonite
 
@@ -191,3 +196,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CANON | `infrastructure/state/canon.yml` |
 | CANONMAT | `old-designs:design/RimMandrake/canon_materials_design_2026-10-09.md` |
 | TREES | `src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml` |
+| KINETIC | `old-designs:design/RimMandrake/kinetic_blast_weapons_design_2026-10-06.md` |

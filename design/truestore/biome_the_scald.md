@@ -41,6 +41,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - The Mighty Vu'uul is a domed giant like a sea urchin, very alien, that walks slowly on a hundred short thick legs and lives off extremes of heat. It never attacks anybody. [DIVE:377-382] [DESIGN:132-136]
 - The herd makes the pigment: as the walkers pass over the floor they leave the bacterial mats from which deepfire comes, and Ullium, the glowing swirl, feeds on what they shed. [DIVE:378-380]
+- Crowncarpet, the mat of the pigment, grows rarely on any ocean shore and richly in the Scald. A fresh mat dies within a day, and at once if it is chilled. [PIGMENT:17-21]
+- Pressed with a fixative it becomes deepfire. It has no colour of its own: mixed into a dye, it makes that colour glow dimly on walls, floors, furniture, statues, clothes and weapons. A person who wears it is easier to hit in the dark. People of high rank like to wear and own it, and dislike it on people of low rank. (Ruled 2026-09-25.) [PIGMENT:15-17] [PIGMENT:28-42]
 - A crew gathers behind a grazing herd. A walker that moves tramples whoever is too close, and the player is warned first (his card of 2026-10-09). [DESIGN:166-168]
 - The Askirath are "big leggy things like brittlestars gone wild. They think they're defending the Walker." They leave a person alone who leaves the ring round the herd. [DIVE:383-384] [DESIGN:268-270]
 - The Feen live in the chimney fields: wide fields of cloudy boiling water, rich in life and ore, and hot enough to threaten even a protected crew. [DIVE:383] [DIVE:388-389]
@@ -56,7 +58,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. [VISIT:45]
 - PROPOSED (the design): steel from the thurlsponge; wrecks cooked clean; a catch that comes up cooked; and small keepsakes (kettlewick collars, glass spires, karrash shell, ekkel knots). [DESIGN:341-346]
 - Ore lies on the floor as nodules that a crew simply gathers: gold, silver, uranium, and chimney iron, which smelts to steel and to nothing else (2026-09-25). [DIVE:390-394] [DIVE:414]
-- Mother-of-Scaldpearl grows along the chimneys and is worth a great deal, for sale, beauty and jewellery. Crystals of magnetite and uraninite, seep salt and pyrinth lie there too. [DIVE:391-394] [DIVE:423]
+- Mother-of-Scaldpearl grows along the chimneys and is worth a great deal, for sale, beauty and jewellery. Crystals of magnetite and uraninite and seep salt lie there too. [DIVE:391-394] [DIVE:423]
 - The thurlsponge yields real steel (his card of 2026-09-26). It grows thick on wrecks, so a thick coat shows a crew where metal lies. [FLORA:348-349] [FLORA:122-136]
 - The Rakatan wreck lies in one place of this sea only, unknown until the first visit, and then it is a named landmark. It holds a great turret that can be fitted to the ship, batteries, a weakened shield emitter and a sealed archive. [DIVE:396-399] [DIVE:419-421]
 - Other wreckage lies scattered on every Scald floor, and nameless ancient machines lie there and never wake as enemies. Machines with the Rakata's mark lie only near the wreck. [DIVE:399-402] [DIVE:415-418]
@@ -100,3 +102,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | DIVE | `old-designs:design/RimMandrake/sea_dive_maps_spec.md` |
 | STEAM | `old-designs:design/RimMandrake/scald_steam_and_hazards_spec.md` |
 | DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |
+| PIGMENT | `old-designs:design/RimMandrake/deepfire_luminous_pigment_spec.md` |

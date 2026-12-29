@@ -702,6 +702,53 @@
    }
   },
   {
+   "statement": "DELEGATED (2026-11-01): each thing that stands at a site is lifted whole, broken for scrap, or left. Colonists lift gear, traps, turrets and barricades, and only after the site is theirs; a Jawa may also disarm a trap and take it. A lifted turret comes away damaged. [LIFT:13] [LIFT:39-43]",
+   "sources": {
+    "LIFT:13": {
+     "file": "design/RimMandrake/salvage_lift_policy_2026-11-01.md",
+     "text": [
+      "- **Three outcomes, no new verb.** A building is *lifted* (the vanilla Uninstall designation, a crate, reinstall),"
+     ]
+    },
+    "LIFT:39-43": {
+     "file": "design/RimMandrake/salvage_lift_policy_2026-11-01.md",
+     "text": [
+      "| `TRAP` | minify | colonist after claim; a Jawa also disarm-and-take | every `Building_Trap*`; lifted intact |",
+      "| `TURRET` | minify, **degraded** | colonist after claim | every `Building_Turret*` that really fires, mech-cluster and ancient included |",
+      "| `FORTIFICATION` | minify | colonist after claim | sandbags, barricades, fences, gate, tank traps, razor wire, ancient barriers, and any modded Security building |",
+      "| `HAZARD_NODE` | minify | colonist after claim | unstable fuel node, explosives crate, mining charge, unstable power cell; redeployed as our hazard |",
+      "| `KIT` | minify | colonist after claim | everything already minifiable: camp gear, beds, benches, lamps |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-11-01): only the hauler droid lifts heavy machines and wrecked machines, and only it lifts from a site that others still hold; those who see it know of the theft. Hulks and wrecks are broken for scrap and never lifted. [LIFT:37-38] [LIFT:47-48] [LIFT:73-74]",
+   "sources": {
+    "LIFT:37-38": {
+     "file": "design/RimMandrake/salvage_lift_policy_2026-11-01.md",
+     "text": [
+      "| `WRECKED_TIER` | minify | droid only | WreckedMachines tier 1; a colonist still may not move it (`WreckedMachines/DESIGN.md` §1), but *\"a stolen wreck is low heat\"* (`wrecked_machines_resurrection.md`) |",
+      "| `WRECK` | **scrap** | colonist | our wreck families; strip per `jawa_scavenge_system_design_2026-10-03.md` §2c |"
+     ]
+    },
+    "LIFT:47-48": {
+     "file": "design/RimMandrake/salvage_lift_policy_2026-11-01.md",
+     "text": [
+      "| `HEAVY_MACHINE` | minify | **droid only** | every other buildable of up to 9 cells: refinery, crematorium, gene and mech machines, altars, cryptosleep |",
+      "| `HULK` | **scrap** | colonist | ancient vehicles and war machines; vanilla forbids deconstructing them, the pass grants it |"
+     ]
+    },
+    "LIFT:73-74": {
+     "file": "design/RimMandrake/salvage_lift_policy_2026-11-01.md",
+     "text": [
+      "2. **Live targets.** No claim and no pacified map: it works under the owner's nose and fires",
+      "   `TakingEvent(Act=Strip)`, so the perception engine decides who saw. That is its price, and is built."
+     ]
+    }
+   }
+  },
+  {
    "statement": "A protocol droid gives a real advantage in trade, and going without one is a risk. [DWORDS:29]",
    "sources": {
     "DWORDS:29": {

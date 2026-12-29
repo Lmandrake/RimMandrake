@@ -43,6 +43,12 @@
    "changed": [
     "design/truestore/his_words/words.jsonl"
    ]
+  },
+  {
+   "at": "2026-12-29T00:01:18Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Inhabited/ANSWERS.md"
+   ]
   }
  ],
  "statements": [
@@ -1165,6 +1171,70 @@
      "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
      "text": [
       "- Cards, 2026-10-01 (the design's section 6): colonists may ride the hoist awake; a ship part, plus fixed hoists built into sites, and players do not build fixed hoists; the pit buys slaves, knocked-out beasts (tame or not) and unenslaved prisoners, for silver; the lottery takes a house cut, and slaves and beasts may be staked; the arena is offstage for now."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Below a slave pit lies an oubliette, \"a special map feature you can't go into and don't want to\". The slaves in it cannot get out. The ship's winch can lift them, but only after the clan has attacked the place and taken it. (2026-10-01) [HISWORDS:1406] [HOIST:51-52]",
+   "sources": {
+    "HISWORDS:1406": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-10-02T00:56:19Z@166:ownerSaid\", \"at\": \"2026-10-02T00:56:19Z\", \"kind\": \"ledger\", \"words\": \"It is a special map feature you can't go into and don't want to. But your shop winch could reach down and lift up the slaves if you attacked the place and took it over.\", \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"the ship's winch can lift slaves from the pit\", \"context\": \"Said of the slave pit in Hutt territory.\", \"ticket\": \"SHIP_CARGO_HOIST_DESIGN_1\"}"
+     ]
+    },
+    "HOIST:51-52": {
+     "file": "old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md",
+     "text": [
+      "slaves. **Only the ship's hoist reaches it, and only after the site has been taken by force.**",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Hutts run a lottery at such places, the chance chute: a stake of goods, slaves or beasts goes down the shaft, and hours later a crate of things of about the same value comes up. The house always takes a cut. (His cards of 2026-10-01.) [HOIST:209-220] [HOIST:252]",
+   "sources": {
+    "HOIST:209-220": {
+     "file": "old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md",
+     "text": [
+      "## 4. The Hutt lottery — \"the chance chute\" (RULED)",
+      "",
+      "Prior art: VQE Ancients' `VQEA_PneumaticTubeLaunchPort` (active in his list); XX4 \"The casino\".",
+      "",
+      "1. At a Hutt site, a fixed chute (`RM_HoistFrame` in chute mode). You load a stake and pay the house.",
+      "   **The stake may be goods, slaves or beasts** (owner ruling).",
+      "2. It goes down. A timer of hours runs.",
+      "3. A crate comes up with items of similar total value, built with vanilla's",
+      "   `ThingSetMakerParams.totalMarketValueRange` (VERIFIED field) around a rolled multiplier: mostly 0.7–1.1×,",
+      "   rarely 3×, rarely 0.3×. **The house always takes a cut** (owner ruling), so the expected value is below 1.",
+      "4. Slaves and beasts staked are recorded in the manifest. Letters may later say where they went.",
+      ""
+     ]
+    },
+    "HOIST:252": {
+     "file": "old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md",
+     "text": [
+      "6. **The lottery** takes a house cut, and slaves and beasts may be staked."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The arena is not a place to visit for now; letters and the prices at the pit speak of it. (Card of 2026-10-01.) [HOIST:178-179] [HOIST:255]",
+   "sources": {
+    "HOIST:178-179": {
+     "file": "old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md",
+     "text": [
+      "- **The arena is offstage for now.** It shows up only in pit prices (\"fighters fetch more this week\") and in",
+      "  letters about where the sold went. A visitable arena is a separate, later build."
+     ]
+    },
+    "HOIST:255": {
+     "file": "old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md",
+     "text": [
+      "8. **The arena is offstage for now** (pit prices, letters), and visitable later as its own build."
      ]
     }
    }
@@ -2553,7 +2623,7 @@
       "3. WHAT LIES BELOW: \"But as for the dungeon, yes make it a battle arena that can be snuck into and some great salvage/loot taken (yet more theft!) while the beasts sleep. Don't wake them!\"",
       "   This replaces the Book as the dungeon. (An older ruling says the arena is spoken of and not visited; this newer word wins for this arena.)",
       "4. WHEN YOU ARE CAUGHT: \"(2) unless you can pay a file to escape. See the mod Ownership, it's a GREAT concept!\"",
-      "   (2 = always down the hole. \"pay a file\" is read as \"pay a fine\".) Ownership = design/Jawa/ownership_settlement_spec.md and src/RimMandrake/RimProperty: use it for what is theft, who saw it, and what is owed.",
+      "   (2 = always down the hole. \"pay a file\" is read as \"pay a fine\".) Ownership = `design/truestore/trade_fuel_and_water.md` (Stolen goods) and src/RimMandrake/RimProperty: use it for what is theft, who saw it, and what is owed.",
       "",
       "5. IF YOU TAKE THE TOWN (card, Dec 23 2026, about 9:50 AM PST): \"Another Hutt moves in\". A new boss and new rules, with the same bartender, who saw what you did."
      ]

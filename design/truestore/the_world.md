@@ -10,6 +10,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The name is true three ways: the world split by the lock, the world broken by the unfinished work of the Forsaken, and the people sundered by the war. [WORLD:12-13]
 - The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:151] [WORLD:132-133]
 - Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:174-175]
+- Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). [HISWORDS:2066] [PHYSAUD:137-141]
 
 ## Heat, cold and the sun
 
@@ -78,6 +79,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - No generator makes another planet: "I just want ONE planetary map that is as realistic as possible" (2026-08-18). [HISWORDS:358]
 - Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2574]
 - Rivers may reach the seas: five leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]
+- The sixteen rivers have names (ruled 2026-09-10, on the map of that day): the Wynd, Duskflow, Rustwave, the Braid, the Feverwash, the Stiltwater, the Redthread, Dewdrop, the Greyfall, the Shortfall, the Chime, the Catch, the Hushwater, the Muck, the Sprout and the Mist. Duskflow is the largest; it falls from the Scald and ends in the Twilight Sea. [RIVERNAMES:12-22]
 - A river on the land shoves whoever stands in it, hard, as the currents of the sea floor do. A weir tames the current and catches the river's own fish. An unbroken line of stakes holds back a spring flood like a levee; where it breaches, the flood comes in and washes the held catch downstream. (2026-10-03) [RIVERS:17-23]
 - A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: "Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either." So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]
 - "There isn't just one mud essentially." (2026-12-26) Dense mud and very soft mud are different grounds. The older reading, that no sand and no mud can be dug, is wrong. [DIGMUD:3-5]
@@ -100,6 +102,10 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Every kind of land answers four questions: what is plentiful there, what it denies, what rare wealth it holds, and what threat drives the crew out. [WORLD:115-117]
 - Wealth of the land (a quarry, a well, a deep drill, a wreck) can be worked and can never be built by the player. It is bound to its place. [WORLD:118-119]
 - The base game's own ancient things (the sealed box with sleepers and loot, Earth junk, crashed ship parts) are shut off. Our own places stand instead: fourteen kinds, each made for its land, each holding a part that can heal the ship (his card of 2026-12-24). [HISWORDS:3770]
+- The junk that lies about the land looks like junk of a Star Wars world, "Things from a 'world like that'", in very many kinds. (2026-10-03) [HISWORDS:1478]
+- Crashed ships are rare, and what falls where people live or travel is cleaned off the land within a few decades. A wreck lasts only where few can go, which is "perfect for the Utinni to visit": every sea floor has many, and the deep night side is riddled with them. The Contagion has wrecks too, but it eats them, and little remains. The harder a place is to reach, the less its wrecks have been picked over. (His card of 2026-10-03.) [HISWORDS:1481] [WRECKS:258-272]
+- Careful salvage gives more than smashing, and the chance of a rare part grows with the skill of the salvager: "Jawa SCAVENGE. It's what they do, and they're good at it." A few wrecks in the field can be repaired. (2026-10-03) [HISWORDS:1475] [WRECKS:465-471]
+- PROPOSED: six landmarks of stone, planned by hand for the painted planet: the Black Stair (steps of basalt below the Forge), the Salt Knolls, Starfall Rim (a field of meteorites on the rim of the Scald's crater), the Hullbed (the buried deck plate of the Cathedral where it comes to the surface), the Chalk Step and the Coldstone Shield. He chose by card on 2026-10-19 to plan such landmarks. [GEO:4-6] [GEO:43-48]
 - His plan for the map (by 2026-09-05): every tile holds something made for it. Most of these are small: "ancient mystery, a small unique resource, a place of natural abundance". A find that moves the plot comes about once in two or three tiles. Some tiles are full of finds, such as gas geysers with a working refinery on them, held by people of the faction that owns the land. [HISWORDS:75] [TILES:23-29] [TILES:33-36]
 - The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: "I would prefer not to have yet another biome but just inject such things with inhabited as needed." He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]
 - Wrecks still fall on the Fall Line, so its salvage is the one wealth of the planet that renews itself. [FALL:96-98]
@@ -178,3 +184,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | THIRSTCARDS | `old-designs:design/RimMandrake/thirst_fluids_3x3_2026-10-17/04-merged.md` |
 | TREEBURST | `old-designs:design/RimMandrake/tree_burst_design_2026-10-17.md` |
 | RIVERS | `old-designs:design/RimMandrake/river_works_mod_design_2026-10-03.md` |
+| WRECKS | `old-designs:design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md` |
+| GEO | `design/RimMandrake/world_remake_2026-10-19/16_geo_landmarks.md` |
+| PHYSAUD | `old-designs:design/RimMandrake/world_physics_audit_2026-10-20.md` |
+| RIVERNAMES | `old-designs:design/Jawa/worldbuilding/data/river_ledger.md` |

@@ -464,6 +464,54 @@
    }
   },
   {
+   "statement": "Crowncarpet, the mat of the pigment, grows rarely on any ocean shore and richly in the Scald. A fresh mat dies within a day, and at once if it is chilled. [PIGMENT:17-21]",
+   "sources": {
+    "PIGMENT:17-21": {
+     "file": "old-designs:design/RimMandrake/deepfire_luminous_pigment_spec.md",
+     "text": [
+      "statue, a robe or a rifle gives off in the dark. It comes from the oldest life on any planet:",
+      "**crowncarpet**, a rainbow bacterial mat that grows on ocean shores (rarely) and carpets the",
+      "margins and the floor of a boiling sea (the Scald, in the Utinni campaign — where the great",
+      "bottom-walkers, the Mighty Vu'uul, lay it down behind them as they pass). A fresh mat dies within a day, and dies at once if chilled, so",
+      "the whole economy is a race from shore to press. A colony that masters it lights its halls with"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Pressed with a fixative it becomes deepfire. It has no colour of its own: mixed into a dye, it makes that colour glow dimly on walls, floors, furniture, statues, clothes and weapons. A person who wears it is easier to hit in the dark. People of high rank like to wear and own it, and dislike it on people of low rank. (Ruled 2026-09-25.) [PIGMENT:15-17] [PIGMENT:28-42]",
+   "sources": {
+    "PIGMENT:15-17": {
+     "file": "old-designs:design/RimMandrake/deepfire_luminous_pigment_spec.md",
+     "text": [
+      "**Deepfire** is a luminous pigment. It carries no colour of its own: mixed into ordinary dye it",
+      "makes whatever colour the dye gives *glow* — a dim, steady, coloured light that a wall, a chair, a",
+      "statue, a robe or a rifle gives off in the dark. It comes from the oldest life on any planet:"
+     ]
+    },
+    "PIGMENT:28-42": {
+     "file": "old-designs:design/RimMandrake/deepfire_luminous_pigment_spec.md",
+     "text": [
+      "- A new powered bench (the Deepfire press: a press and an alchemical setup welded together) that",
+      "  refines fresh crowncarpet + a fixative into Deepfire, gated by research discovered on first",
+      "  seeing a mat. In the campaign the fixative is **Stillfluid**, the Poison Forest's universal",
+      "  preservative, from the Thornwillow.",
+      "- The GlowTank: a hydroponics-like culture tank, very low yield, moderate power/space/cost.",
+      "- A paint job: Deepfire + dye onto walls, floors, furniture, art, apparel, weapons. Colour from the",
+      "  dye; glow from the pigment; up to three coats, later coats only brighten. Worn items are",
+      "  lacquered at the press or, with Ideology, at the styling station.",
+      "- First coat: +1 quality on art, +beauty on everything else (flat + % of existing, size-scaled);",
+      "  floors get glow, per-tile beauty and a room bonus per 10 coated tiles.",
+      "- Worn Deepfire = a real moving light around the pawn, and a pawn easier to hit in the dark. It",
+      "  is light like any lamp's: darkness precepts and Anomaly's darkness treat the pawn as lit.",
+      "- Status: Deepfire-lacquered apparel and furniture run through a sumptuary-reaction engine",
+      "  (the \"purple engine\", named for Tyrian purple) — titled/high-status pawns pleased to wear and",
+      "  own it, low-status wearers draw titled pawns' disapproval. Reactions only: no law, no"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A crew gathers behind a grazing herd. A walker that moves tramples whoever is too close, and the player is warned first (his card of 2026-10-09). [DESIGN:166-168]",
    "sources": {
     "DESIGN:166-168": {
@@ -816,7 +864,7 @@
    }
   },
   {
-   "statement": "Mother-of-Scaldpearl grows along the chimneys and is worth a great deal, for sale, beauty and jewellery. Crystals of magnetite and uraninite, seep salt and pyrinth lie there too. [DIVE:391-394] [DIVE:423]",
+   "statement": "Mother-of-Scaldpearl grows along the chimneys and is worth a great deal, for sale, beauty and jewellery. Crystals of magnetite and uraninite and seep salt lie there too. [DIVE:391-394] [DIVE:423]",
    "sources": {
     "DIVE:391-394": {
      "file": "old-designs:design/RimMandrake/sea_dive_maps_spec.md",

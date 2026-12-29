@@ -599,6 +599,23 @@
    }
   },
   {
+   "statement": "Kyber and pyrinth grow in the ground only in the Deeps (ruled 2026-09-10). Elsewhere crystals turn up only with traders or as loot, and they are dear: \"very fun. It should be expensive indeed\". [CRYSTALGATE:82-88]",
+   "sources": {
+    "CRYSTALGATE:82-88": {
+     "file": "old-designs:design/Jawa/mods/crystal_mods_inventory.md",
+     "text": [
+      "The §3 ingest table is **ratified** — natural abundance gated uniquely to the",
+      "Lantern Deeps as recommended (pyrinth absorb+gate, kyber absorb+gate, KOTOR",
+      "labeling pass + live-vs-repo genstep resolution, lanternstone rename-in-fiction).",
+      "**Addition, his words:** crystals showing up *\"in trader inventories or as loot is",
+      "very fun. It should be expensive indeed.\"* — so the Deeps gate applies to natural",
+      "scatter only; expensive trader stock and loot appearances are wanted. Priced and",
+      "placed under `ECONOMY_TRADE_SWEEP_1` (a full what-is-sold-where-and-when sweep,"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:284-286] [DESIGN:290-291]",
    "sources": {
     "DESIGN:284-286": {

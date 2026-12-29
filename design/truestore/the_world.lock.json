@@ -18,6 +18,12 @@
    "changed": [
     "design/RimMandrake/standing_rulings.md"
    ]
+  },
+  {
+   "at": "2026-12-29T00:08:31Z",
+   "changed": [
+    "design/RimMandrake/world_remake_2026-10-19/16_geo_landmarks.md"
+   ]
   }
  ],
  "statements": [
@@ -101,6 +107,27 @@
      "text": [
       "  water_pct: 6.62",
       "  water_pct_incl_ice: 13.51"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). [HISWORDS:2066] [PHYSAUD:137-141]",
+   "sources": {
+    "HISWORDS:2066": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792559847214328725:byCard\", \"at\": \"2026-10-21T05:17:27Z\", \"kind\": \"ledger\", \"words\": \"Rings on the shipping lists -> Ship the Rings\", \"subjects\": [\"the_world\"], \"about\": \"the planet's rings ship with the game\", \"ticket\": \"PLANET_RINGS_RESTORE_DEBRIS_STILL_IN_ORBIT\"}"
+     ]
+    },
+    "PHYSAUD:137-141": {
+     "file": "old-designs:design/RimMandrake/world_physics_audit_2026-10-20.md",
+     "text": [
+      "The Rings are **RW - Planet Atmosphere** (`RWNodeTree.RWPlanetAtmosphere`, workshop 3272330410,",
+      "needs only Harmony) with our settings: `Config\\Mod_3272330410_AtmosphereMod.xml` = the owner-verified",
+      "`deployed/config/Mod_3272330410_AtmosphereMod.TRUE-GLORIOUS-RING.xml` (md5 ac1e8fa4; ringMapPath",
+      "`Ring/ring_debris`, ringFromTo 14e6–20e6) and the war-debris strip `deployed/atmosphere_ring/ring_debris.png`",
+      "(md5 df22cd50), hand-copied into the WORKSHOP folder `…\\3272330410\\Textures\\Ring\\` (a Steam update"
      ]
     }
    }
@@ -1017,6 +1044,27 @@
    }
   },
   {
+   "statement": "The sixteen rivers have names (ruled 2026-09-10, on the map of that day): the Wynd, Duskflow, Rustwave, the Braid, the Feverwash, the Stiltwater, the Redthread, Dewdrop, the Greyfall, the Shortfall, the Chime, the Catch, the Hushwater, the Muck, the Sprout and the Mist. Duskflow is the largest; it falls from the Scald and ends in the Twilight Sea. [RIVERNAMES:12-22]",
+   "sources": {
+    "RIVERNAMES:12-22": {
+     "file": "old-designs:design/Jawa/worldbuilding/data/river_ledger.md",
+     "text": [
+      "2. **The Notch / largest river = R02 Duskflow** — longest (91 tiles), the one",
+      "   Scald river named here as reaching the Twilight Sea.",
+      "3. **R03 IS a river** (not a coolant loop). The old \"coolant leak flowing into the",
+      "   Scald\" briefing is **RETIRED**. New canon (refined at the 2026-09-10 question-card",
+      "   sitting): the Scald was **always the terramanufacture design's intended coolant",
+      "   reservoir**; after the collapse the still-capable Cathedral **re-tapped it and",
+      "   captured R03's outflow into its canals** to cool its surviving mind and covertly",
+      "   dump heat. R03 is a real river the Cathedral seized — part river, part aqueduct.",
+      "   Amends `the_scald.md` + `the_rust_cathedral.md` under the freeze rule",
+      "   (adds history, changes no standing ruling); carried by `RUST_CATHEDRAL_SCALD_HISTORY_1`.",
+      "4. **Names RULED (2026-09-10):** R02→**Duskflow**, R03→**Rustwave**, R01→**the Wynd**, R11→**the Chime**, R08→**Dewdrop**, R04→**the Braid**, R14→**the Muck**, R12→**the Catch**, R16→**the Mist**; R09 the Greyfall + R05 Feverwash / R06 Stiltwater / R07 Redthread / R10 Shortfall / R13 Hushwater / R15 Sprout kept as drafted."
+     ]
+    }
+   }
+  },
+  {
    "statement": "A river on the land shoves whoever stands in it, hard, as the currents of the sea floor do. A weir tames the current and catches the river's own fish. An unbroken line of stakes holds back a spring flood like a levee; where it breaches, the flood comes in and washes the held catch downstream. (2026-10-03) [RIVERS:17-23]",
    "sources": {
     "RIVERS:17-23": {
@@ -1277,6 +1325,95 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#3\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Shut them off, make our own (Recommended)\", \"subjects\": [\"the_story\", \"the_world\", \"the_ship\"], \"about\": \"shut off the base game's ancient things and make our own places\", \"question\": \"The game now scatters its own ancient things over our lands: a sealed box with sleepers, guards and loot, wall scraps, Earth junk and crashed ship parts. In September you ruled to repaint them. A newer design replaces them with fourteen small builder places, each made for its land and each holding a part that can heal your ship. What should we do?\", \"picked\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"]], \"options\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"], [\"Only repaint them\", \"Why: your September ruling, and little work. Buys: a quick, safe result. Costs: it is still the same box in every land, and ship parts are just loot inside it.\"], [\"Shut them off, add nothing\", \"Why: silence, and the least work. Costs: most landings show no trace of the builders, and ship parts come only from the great dungeons.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The junk that lies about the land looks like junk of a Star Wars world, \"Things from a 'world like that'\", in very many kinds. (2026-10-03) [HISWORDS:1478]",
+   "sources": {
+    "HISWORDS:1478": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/starwars_junk_reskin_2026-10-03.md:10.w1\", \"at\": \"2026-10-03T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Reskin as Star-Wars-adjacent junk. Things from a 'world like that.' Doesn't have to be exact canon replicas of movie set examples, but try for it anyway because we always land 'close but no cigar' and that's actually useful here. Do this right away, because we have ample art generation capability and it really helps set the mood. And diversity that junk! Lots of different images to choose from. Vanilla game has a depressingly small range.\", \"subjects\": [\"art_and_look\", \"technology_and_arms\"], \"about\": \"junk reskinned as Star Wars-like scrap, in many different pictures\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Crashed ships are rare, and what falls where people live or travel is cleaned off the land within a few decades. A wreck lasts only where few can go, which is \"perfect for the Utinni to visit\": every sea floor has many, and the deep night side is riddled with them. The Contagion has wrecks too, but it eats them, and little remains. The harder a place is to reach, the less its wrecks have been picked over. (His card of 2026-10-03.) [HISWORDS:1481] [WRECKS:258-272]",
+   "sources": {
+    "HISWORDS:1481": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:386.1\", \"at\": \"2026-10-03T20:00:00Z\", \"kind\": \"concept\", \"words\": \"perfect for the Utinni to visit\", \"subjects\": [\"the_world\", \"technology_and_arms\"], \"about\": \"Wrecks persist in remote places, perfect for the Utinni\", \"context\": \"Crashed ships in hostile places far from normal travel.\"}"
+     ]
+    },
+    "WRECKS:258-272": {
+     "file": "old-designs:design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md",
+     "text": [
+      "### 3d-i. The placement law (owner, 2026-10-03)",
+      "",
+      "The owner's ruling, by question card with typed answers: crashed ships are **rare**, and anything that",
+      "falls where people live or travel is **cleaned off the surface within a few decades**. So a wreck",
+      "**persists only where a biome is hostile or inaccessible and far from normal travel**, which is",
+      "*\"perfect for the Utinni to visit\"*. Every **sea floor** is high density, because *\"almost no one can or",
+      "would bother to go there\"*. The **Contagion** has wrecks, but it erodes them and little remains. The",
+      "**deep nightside** is *riddled* with them.",
+      "",
+      "Density therefore follows **one axis, how long a wreck survives there**, and that is set by two things:",
+      "how hard the place is to reach, and whether the place itself eats metal. It never follows how many",
+      "ships fell, since falls are rare everywhere. One consequence follows directly: **the remoter the",
+      "wreck, the less it has been picked over**, so persistence and yield rise together (the nightside cold",
+      "also stops corrosion, the premise of the superseded `wreck_fields.md` sheet).",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Careful salvage gives more than smashing, and the chance of a rare part grows with the skill of the salvager: \"Jawa SCAVENGE. It's what they do, and they're good at it.\" A few wrecks in the field can be repaired. (2026-10-03) [HISWORDS:1475] [WRECKS:465-471]",
+   "sources": {
+    "HISWORDS:1475": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/jawa_scavenge_system_pitch_2026-10-03.md:7.w1\", \"at\": \"2026-10-03T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It's so important we might even think about if we can expand this into a richer system. Jawa SCAVENGE. It's what they do, and they're good at it.\", \"subjects\": [\"jawa_clan\"], \"about\": \"Jawa scavenge, and are good at it: make it a richer system\"}"
+     ]
+    },
+    "WRECKS:465-471": {
+     "file": "old-designs:design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md",
+     "text": [
+      "2. **Repair.** The named set-pieces (Weeping Stones condensers, the Ship in the Wall) **and** a rare few",
+      "   field wrecks are repairable through the Wrecked Machines tiers: *\"it's a scavenger game, so this",
+      "   really should be honored\"*. Realised as the repairable-few list entry in §3d-i.",
+      "3. **Vanilla junk.** Reskin the vanilla tanks, trucks and cars as Star-Wars-adjacent junk, with lots of",
+      "   variety, right away. Handled by a separate art pass, not by this design.",
+      "4. **Smash versus care.** Careful salvage gives loot, and the rare-part chance scales with the",
+      "   colonist's skill (§3c). The owner also asked whether this can grow into a richer system: *\"Jawa"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: six landmarks of stone, planned by hand for the painted planet: the Black Stair (steps of basalt below the Forge), the Salt Knolls, Starfall Rim (a field of meteorites on the rim of the Scald's crater), the Hullbed (the buried deck plate of the Cathedral where it comes to the surface), the Chalk Step and the Coldstone Shield. He chose by card on 2026-10-19 to plan such landmarks. [GEO:4-6] [GEO:43-48]",
+   "sources": {
+    "GEO:4-6": {
+     "file": "design/RimMandrake/world_remake_2026-10-19/16_geo_landmarks.md",
+     "text": [
+      "Origin: idea 7 and card 4 of `old-designs:design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md`; the owner chose by card on 2026-10-19 to plan them for the paint",
+      "(`old-designs:design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md` row 16). This file is the plan: **the list, the locations and the stones.** The",
+      "build is a separate item, `GEOSTONE_BUILD_SIX_LABELS_AWAIT_STAMP`."
+     ]
+    },
+    "GEO:43-48": {
+     "file": "design/RimMandrake/world_remake_2026-10-19/16_geo_landmarks.md",
+     "text": [
+      "| `RM_Geo_BlackStair` | The Black Stair | basalt province: flood basalt stepping down off the Forge | 3653 (−13.3, −25.7) · 29° · Dune Sea | 27 | TheForge 13, Contagion 6, FloodedCanyon 5, Greentide 3 | Slate, Granite | `RM_Basalt` (when a volcanic biome takes its stones: `design/RimMandrake/biome_rulings.md`, \"Each biome names its stones\"), Slate |",
+      "| `RM_Geo_SaltKnolls` | The Salt Knolls | salt dome field: limestone caprock over salt plugs | 9802 (−13.2, 95.3) · 95° · Salt | 19 | Wastes 6, Abyss 5, LeaningScrub 4, FloodedCanyon 4 | Limestone | Limestone, `RM_SaltRock` (proposed, owed: same item) |",
+      "| `RM_Geo_StarfallRim` | Starfall Rim | meteorite strewn field on the rim of the Scald crater | 770 (7.6, −47.7) · 48° · Cratercrown | 19 | Webwork 6, WeepingStones 5, Contagion 5, Greentide 3 | Granite, Marble | same |",
+      "| `RM_Geo_Hullbed` | The Hullbed | exposed wreck stratum: the cathedral's buried deck plate surfacing outside it | 19418 (10.2, −10.2) · 14° · Anvil/Scorch | 17 | Warscar 4, Webwork 4, Greentide 3, WeepingStones 3, Pyrelands 3 | `RM_CathedralDeckPlate`, Sandstone | same |",
+      "| `RM_Geo_ChalkStep` | The Chalk Step | exposed stratum: one chalk bed cut across the twilight | 20193 (−75.9, −39.8) · 79° · Chalk Marches | 19 | Cauldron 6, Wastes 5, LongShade 5, GelatinousSlime 3 | Limestone (a one-stone map on purpose) | same |",
+      "| `RM_Geo_ColdstoneShield` | The Coldstone Shield | night-side granite upland with ice in its joints | 13720 (−62.6, −129.5) · 107° · Coldstone | 19 | Abyss 18, Wastes 1 | Granite, `SolidIce` | same |"
      ]
     }
    }

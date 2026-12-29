@@ -5,6 +5,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 ## Where a creature lives
 
 - An animal belongs to one biome, unless the game gives a reason. Only two reasons count: a flier that migrates, and a stage of life that moves. A shared kind of country is no reason. [BIOMES:42]
+- A creature with the body of a bug is never placed in a biome as a resident: "let the bug factions control bugs so we don't break infestations" (2026-09-10). [HISWORDS:783]
 - A gap in a biome's animals is filled with a new creature, never with a neighbour's. [BIOMES:43]
 - Every biome's own animals are rich enough to stand without any Star Wars name. Star Wars creatures are added on top and never stand in for a poor list. [BIOMES:71]
 - Every country has many more small creatures than large ones: the small ones are at least half of what a crew meets. [CANON:673] [CANON:678-679]
@@ -38,7 +39,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In disturbing biomes (perhaps the Rot, the Contagion, Warscar) they unsettle: more rise out of the ground as time passes, all facing the crew, and sometimes all facing something else. In hard country (perhaps the Long Shade, or the caves of the Stillsand) their trust can be earned with food and calm, and then they come closer and bring small gifts. [VWORDS:15-18]
 - They also look at whatever is near: the edge where the next attack will come, a crew member in trouble, something buried. [VWORDS:7]
 - The world has no morning and no night, so now and then a new one simply rises out of the ground. [VWORDS:8]
-- A trusted watcher shows things (follow its eyes) and keeps one person company. When the ship leaves, it may come in a tray of its own ground, stay and remember, or hide aboard by itself. [VWORDS:9-10]
+- A trusted watcher shows things (follow its eyes) and keeps one person company. When the ship leaves, it may come in a tray of its own ground. One that is left behind is still there if the player keeps the map, and not otherwise; nothing marks it, and no letter speaks of it (2026-12-27). [VWORDS:9-10] [WATCHERSANSWERS:14]
 - The watcher of the Rust Cathedral is a little stalk that rises like a camera, turns to watch, and pulls away when approached. It alone is called simply a Watcher. [VWORDS:25-26]
 
 ## The sarlacc and other great beasts
