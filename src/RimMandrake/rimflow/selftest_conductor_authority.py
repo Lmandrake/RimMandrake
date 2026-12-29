@@ -91,6 +91,8 @@ EXEMPT = {
                                                  "to put in the brief (said.py); its absence refuses nothing",
     "src/RimMandrake/Utils/art/facing_scale_lint.py": "--owner-said is optional; without it the install runs under a "
                                                       "script reason, nothing is refused",
+    "src/RimMandrake/Utils/maptable/cli.py": "`--said` is optional: it keeps his words beside a map edit; an edit "
+                                             "without it runs and prints a hint, nothing is refused",
     "src/RimMandrake/Utils/art/sheet_to_artifact.py": "the demand is about a question's wording, not an authority",
     # hold and allow-design take his words alone; lift takes his words or the Conductor's own route,
     # --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE (owner, by card 2026-11-19)
