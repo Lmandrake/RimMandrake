@@ -136,3 +136,28 @@ questions.
   after 26 changed sources and 7,030 new texts: 7 s.
 - The level of FOUND (`CLOSE`, 5.0): on `mine`, each plain question scored 6.4 or more and each "nobody has said" 4.5 or less.
   Questions with another name for the thing score from -5 to 13, so NOTHING THAT SURELY ANSWERS still prints the nearest lines.
+
+
+### Adversarial quiz, 2026-12-28
+
+Codex led three fresh source-only question sets, each with 132 Gemini questions and 24 from a separate Codex run, covering all
+48 Truestore pages. Separate Gemini workers read only the questions and printed lore, then comparators checked their answers
+against gold. Primary-source verification excluded faulty gold; the raw records remain unchanged.
+
+| round | RIGHT | WRONG | MISSED | COULD NOT LOOK | valid questions | faulty gold excluded |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 58 | 2 | 91 | 0 | 151 | 5 |
+| 2 | 146 | 0 | 6 | 0 | 152 | 4 |
+| 3 | 151 | 0 | 2 | 0 | 153 | 3 |
+
+Round 3 meets the requested stopping rule: at least 150 valid fresh questions, zero WRONG, and 98.7% RIGHT. Round 1 used longer
+compound questions; the later sets used more focused questions and cross-page comparisons, so the samples are not matched.
+The last full seen source-hit check was 70/75 (55/60 original, 15/15 added regressions), separate from the blind fresh score.
+The fresh-round median search took 13.3 s and printed about 110,000 characters: broader compound evidence has a substantial cost.
+The 38 lore tests, facts tests and page checks passed.
+
+The round-3 index snapshot was `42ee1da39ab7591701227c741fccb74853e7183a`; retrieval code remained unchanged during the round.
+Later data corrections concerned excluded puffer-food and trophy-timestamp gold answers, plus the seen pantry disambiguation, not the remaining
+fresh answer facts. Raw questions, numbered source snapshots, blind packets, printed answers, source checks, overrides, the
+report, unresolved cases and every publication SHA are retained at
+`/mnt/d/ClaudeWork/rimmandrake/scratch/codex_jobs/lore-quiz-20261228/` (`REPORT.md`, `FOR_HIM.md`, `progress.md`, and manifests).
