@@ -103,6 +103,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - Three: the surprise. On the last floor every turret that is left stops firing and turns to look. Then the war mind of the Spire speaks. It holds a record of all that the crew broke. [HISWORDS:4099]
 - Four: the judgement. A truth, a lie or a claim of rank can each win the key, and how the crew climbed shapes what the mind believes. [HISWORDS:4099] [LAB:68]
 - Five: the Helix come in behind the crew. The turrets that were spared now obey the war mind of the Spire, and its judgement decides whose side they take. [HISWORDS:4099]
+- PROPOSED (the design of 2026-12-28, not read by him): the inside as one map of five floors, the ten guns, the three climbs and the things to build, on the five steps. It puts the door at the foot of the tower and makes the disc the way out. The page is `/home/mandrake/hansolo/concepts/SpireAndWarLab/inside/DESIGN.md`, with three choices for him in `QUESTIONS.md` beside it. [INSIDE:1-5]
 - Archon does not tell the crew about the war mind of the Spire. It says: "I have never been able to see inside. Something there does not answer me." The crew expects a dead vault (his "Yes" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). [HISWORDS:4099]
 - That the great factory under the Spire could wake is "A fear, never an event". It drives the crew, the Helix and the Empire, and no act in the campaign wakes it. (His card of 2026-12-28; the words are the card's.) [HISWORDS:4097]
 - OPEN: who the first Helix is that the crew can take out of the tower alive. His cards of 2026-12-24 allow it and name several ends: "All of these options are possible." The lacquered cloak from the Warscar was to hide that Helix on the way out. Those cards told him that the Helix lived in the tower; since 2026-12-26 they do not. PROPOSED until he answers: nobody is built there. [HISWORDS:3773] [LAB:104]
@@ -110,7 +111,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - The great magnetic spire is won here, and the magnetic spire is the ship's mast: "They are the same." So there is one mast for the ship, and it is won in this tower. What the magnetic spire does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]
 - The miner's report is an old record in its computer core and nothing more. Nothing in the tower still mines. [SAID:1357]
 - So two of the ways off the planet part at this tower: the key leads to the War Lab and its drive, and the mast leads to the gate. Both are closed to a clan that refuses Archon. [CARDS:257] [OWNER:410] [GANSWERS:5] [GANSWERS:20]
-- PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1] [MERGE:14-15]
+- PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1] [MERGE:16-17]
 
 ## The gate: one of the ways off the planet (his answers of 2026-12-24)
 
@@ -160,6 +161,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | GDEEP | `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
 | MERGE | `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` |
+| INSIDE | `/home/mandrake/hansolo/concepts/SpireAndWarLab/inside/DESIGN.md` |
 | ASHFALL | `old-designs:design/Jawa/worldbuilding/ashfall_research_base.md` |
 | LEGENDS | `old-designs:design/Jawa/worldbuilding/mindstone_arc_legends.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |

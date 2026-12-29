@@ -1430,6 +1430,21 @@
    }
   },
   {
+   "statement": "PROPOSED (the design of 2026-12-28, not read by him): the inside as one map of five floors, the ten guns, the three climbs and the things to build, on the five steps. It puts the door at the foot of the tower and makes the disc the way out. The page is `/home/mandrake/hansolo/concepts/SpireAndWarLab/inside/DESIGN.md`, with three choices for him in `QUESTIONS.md` beside it. [INSIDE:1-5]",
+   "sources": {
+    "INSIDE:1-5": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/inside/DESIGN.md",
+     "text": [
+      "# The inside of the Spire: the crew gives the house its power back, and the house answers for the crew",
+      "",
+      "A design of 2026-12-28. Nothing here is built, and nothing here is to be built yet. Pictures: `look.html` in this folder",
+      "(the drawings are `mockups/*.png`, made by `mockups/inside.py`). The three choices that are his: `QUESTIONS.md`.",
+      ""
+     ]
+    }
+   }
+  },
+  {
    "statement": "Archon does not tell the crew about the war mind of the Spire. It says: \"I have never been able to see inside. Something there does not answer me.\" The crew expects a dead vault (his \"Yes\" of 2026-12-28, 3:27 PM PST, to the Conductor's proposal; the words are the proposal's). [HISWORDS:4099]",
    "sources": {
     "HISWORDS:4099": {
@@ -1552,7 +1567,7 @@
    }
   },
   {
-   "statement": "PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1] [MERGE:14-15]",
+   "statement": "PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1] [MERGE:16-17]",
    "sources": {
     "MERGE:1": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
@@ -1560,7 +1575,7 @@
       "# The Spire is the Forge's Tall Tower: what the design and the code must change"
      ]
     },
-    "MERGE:14-15": {
+    "MERGE:16-17": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
      "text": [
       "Two designs were made for this one building: `../TheForge/TOWER_DUNGEON.md` and part one of `SECOND_PASS.md` here.",
