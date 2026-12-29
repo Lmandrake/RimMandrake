@@ -28,7 +28,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "rimflow")):
 import lore_meaning as LM  # noqa: E402
 from lore_meaning import CouldNotLook  # noqa: E402
 
-FORM = "6"          # raise it when a changed reader must read every source again: the lore then goes to a new file, and keeps its vectors
+FORM = "7"          # raise it when a changed reader must read every source again: the lore then goes to a new file, and keeps its vectors
 PAGES = "design/truestore"
 WORDS = PAGES + "/his_words"
 NAMES = PAGES + "/names"
@@ -234,6 +234,16 @@ def fact_rows(name, text):
     return out
 
 
+def unresolved_rows(name, text):
+    """The conflict register is evidence of uncertainty, never a set of rulings.
+
+    It has no page lock or canonical fact records. Keep its competing quotations
+    and interim picks searchable, all in the OPEN part.
+    """
+    return [(line, "OPEN", at, who, head, said, names, more)
+            for line, _, at, who, head, said, names, more in page_rows(name, text)]
+
+
 def design_rows(text):
     """-> the pieces of a design page, each under its headings."""
     heads, out, now, start, fenced = [], [], [], 1, False
@@ -391,6 +401,10 @@ def wanted(rm, rm_tip, solo, solo_tip):
         facts = files.get("%s/facts/%s.jsonl" % (PAGES, name[:-3]))
         out["rm", "%s/%s" % (PAGES, name), "truth"] = (facts, lambda name=name, sha=facts: fact_rows(name, get(rm, [sha])[0])) if facts else (
             sha, lambda name=name, sha=sha: page_rows(name, get(rm, [sha])[0]))
+    cases = PAGES + "/OPEN_CONFLICTS.md"
+    if cases in files:
+        sha = files[cases]
+        out["rm", cases, "truth"] = (sha, lambda sha=sha: unresolved_rows("OPEN_CONFLICTS.md", get(rm, [sha])[0]))
     his = [files.get(p, "") for p in (WORDS + "/words.jsonl", WORDS + "/not_game.jsonl", SAID)]
     ledgers = [(os.path.basename(p)[:-6], sha) for p, sha in sorted(files.items()) if p.startswith(LEDGER) and p.endswith(".jsonl")
                and (p == LEDGER + "/events.jsonl" or os.path.dirname(p) == LEDGER + "/events")]

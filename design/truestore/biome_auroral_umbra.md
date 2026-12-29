@@ -20,7 +20,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 
 - Its life is the most alien on the planet outside the seas. It is built on hydrocarbons or on ammonia and it loves the cold; no creature here is an icy copy of an animal of the day side. [SHEET:122-123] [SHEET:167-168]
 - The Burner of this land is larger and paler than the krissek of the Blue Desert, and it is the end of the same line. It is alight whenever it moves, because nothing moves with ease here without burning, and it explodes when it is killed. [BURNER:100] [SHEET:125-128]
-- The plants are crystal, the crystal horn and the frost leaf, and they grow back within a day; the poison shrub stands among them. None of the crystal is kyber. [UMBRA:45] [UMBRA:132-143] [SHEET:169-170]
+- The plants are crystal, the crystal horn and the frost leaf; the poison shrub stands among them. None of the crystal is kyber. Plant growth here follows his newer night-side ruling: "Night side has totally different biochemistry, nothing grows fast there" (2026-12-01). [UMBRA:132-143] [SHEET:169-170] [HISWORDS:3082]
 - Nothing native lives through the crossing to the day side. [SHEET:162]
 - PROPOSED (the sheet): on the Ammonia Flats, a part of this land, ammonia is liquid, and there life is built on ammonia. [SHEET:78-81]
 - DELEGATED: a giant can live on this land. It would be slow and would burn as it walks, and a pool that it passes can catch fire. OPEN: which creature; none is made. [GIANT:79-100]

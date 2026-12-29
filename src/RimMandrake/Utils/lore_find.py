@@ -241,7 +241,7 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
         exact["score"] = max(exact["score"], places[0]["score"], CLOSE + 1)
         places.remove(exact)
         places.insert(0, exact)
-    return {"parts": out, "old": old, "blind": blind, "meta": m, "exact_place": exact is not None}
+    return {"parts": out, "old": old, "blind": blind, "meta": m, "exact_place": exact is not None, "question": question}
 
 
 def _whole(db, rows):

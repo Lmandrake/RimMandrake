@@ -593,11 +593,49 @@ def t_answer_explains_the_authority_of_its_marks(self):
     self.assertIn("design/truestore/INDEX.md:13", explanation)
 
 
+def t_a_compound_question_keeps_its_nearest_evidence(self):
+    # A compound question can match one fact strongly and its second fact much
+    # less strongly. Hiding the second fact makes a correct partial answer look
+    # complete. These scores reproduce that observed rank/filter failure.
+    first = lore_find.Row(id=1, kind="truth", head="The Kiln: Town", text="The Kiln is a Hutt town.", more={}, score=14)
+    second = lore_find.Row(id=2, kind="truth", head="The Kiln: Trade", text="The Kiln imports water.", more={}, score=-2)
+    got = {"parts": {p: [] for p in lore_find.PARTS}, "blind": [], "old": 0, "meta": {},
+           "question": "Who built the Kiln, and what does it import?"}
+    got["parts"]["true"] = [first, second]
+    self.assertIn(second, lore.shown(got)["true"])
+    self.assertIn(second, lore.shown(got, more=True)["true"])
+    # The printed scope matters: an unrelated biome's local rule is not a
+    # universal rule about every place mentioned in the compound question.
+    self.assertIn("The Kiln: Trade", lore.line_of(second))
+
+
+def t_unresolved_cases_are_searched_as_open(self):
+    # The conflict register is intentionally not a pinned facts page. Excluding
+    # it altogether hides the warning that a nearby confident statement has an
+    # unresolved competing source.
+    path = "design/truestore/OPEN_CONFLICTS.md"
+    self.write(self.rm, path, '# Open conflicts\n\n## The Kiln wall\n\n'
+               '- 2026-08-01: "The Kiln wall is glass."\n'
+               '- 2026-12-01: "The Kiln wall is stone."\n'
+               '- Whether these refer to the same wall remains unresolved.\n')
+    self.commit(self.rm, "unresolved wall")
+    LI.refresh(self.rm)
+    db = LI.open_file()
+    rows = db.execute('SELECT r.mark, r.text FROM row r JOIN src s ON s.id=r.src WHERE s.path=?', (path,)).fetchall()
+    self.assertTrue(rows, "The conflict register was not searched")
+    self.assertTrue(all(mark == "OPEN" for mark, _ in rows), rows)
+    _, text = self.ask("What is the Kiln wall made of?")
+    self.assertIn("The Kiln wall is stone", self.part(text, "open"), text)
+    self.assertNotIn("The Kiln wall is stone", self.part(text, "true"), text)
+
+
 def main():
     suite = unittest.TestSuite()
     for test in (t_another_name_finds_the_line, t_an_alias_finds_facts_written_under_a_shorter_name,
                  t_two_common_aliases_can_identify_one_thing,
                  t_answer_explains_the_authority_of_its_marks,
+                 t_a_compound_question_keeps_its_nearest_evidence,
+                 t_unresolved_cases_are_searched_as_open,
                  t_a_newer_ruling_stands_before_an_older_one,
                  t_three_answers_are_kept_apart,
                  t_each_line_names_its_source,

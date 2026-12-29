@@ -193,14 +193,8 @@
    }
   },
   {
-   "statement": "The plants are crystal, the crystal horn and the frost leaf, and they grow back within a day; the poison shrub stands among them. None of the crystal is kyber. [UMBRA:45] [UMBRA:132-143] [SHEET:169-170]",
+   "statement": "The plants are crystal, the crystal horn and the frost leaf; the poison shrub stands among them. None of the crystal is kyber. Plant growth here follows his newer night-side ruling: \"Night side has totally different biochemistry, nothing grows fast there\" (2026-12-01). [UMBRA:132-143] [SHEET:169-170] [HISWORDS:3082]",
    "sources": {
-    "UMBRA:45": {
-     "file": "src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Umbra.xml",
-     "text": [
-      "    <description>The far end of the world, where the sun never rises: black ice that would be utterly dark if the sky ever rested. It never does. The strongest aurora on the planet burns overhead at every hour -- the magnetosphere slamming back together after its rude shock upstream -- sweeping green and violet across the ice, and it is the only light there is. It is cold enough here that propane falls as rain and gathers in clear, still pools that will burn the instant anything hot reaches them. The fast things run in blue flame, because nothing moves fluidly here without burning; the plants are crystal, and regrow within a day.</description>"
-     ]
-    },
     "UMBRA:132-143": {
      "file": "src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Umbra.xml",
      "text": [
@@ -223,6 +217,12 @@
      "text": [
       "2. 🔴 **No kyber here** — crystal flora defs carrying kyber/lightsaber properties are a",
       "   violation; that content belongs to the caverns."
+     ]
+    },
+    "HISWORDS:3082": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#2\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"(1) and, in fact, desert plants WILL grow freakishly fast if you spill water on them or irrigate them. (1) absolutely everywhere. At the terminator, barely any light so even water won't necessarily make plants explosively grow. Night side has totally different biochemistry, nothing grows fast there.\", \"subjects\": [\"the_world\", \"biomes_overview\"], \"about\": \"freak plant growth needs both water and light, absolutely everywhere\", \"question\": \"The world lore page says growth stalls in exactly one place, the twilight belt, so plants grow freakishly fast everywhere else. Your later ruling says freak growth happens only where water AND light are both present, and is normal to dormant where either is missing. Which law governs plant growth?\", \"picked\": [[\"Needs water and light (Recommended)\", \"Why: one condition explains sunlit deserts and dark terrain with no list of exceptions. Buys a rule every future biome can read. Cost: the lore page loses its 'one exception' line. Recommended: it is your later, explicit amendment.\"]], \"options\": [[\"Needs water and light (Recommended)\", \"Why: one condition explains sunlit deserts and dark terrain with no list of exceptions. Buys a rule every future biome can read. Cost: the lore page loses its 'one exception' line. Recommended: it is your later, explicit amendment.\"], [\"Fast everywhere but twilight\", \"Why: 'same metabolism, opposite sign' is a clean myth for the planet. Cost: dry deserts and dark ground then need a reason why they are not jungles, biome by biome.\"]]}"
      ]
     }
    }

@@ -61,9 +61,14 @@ file that is made from them), `src/RimMandrake/Utils/lore_find.py` (the three se
 - **three-answers-are-kept-apart.** The first line says FOUND, NOTHING THAT SURELY ANSWERS IT, AFTER A FULL LOOK (the nearest
   lines still follow), or COULD NOT LOOK with the cause. When one of the three searches could not look, the answer never says "after a full look". Exit 0, 1 and 2.
 - **each-line-names-its-source.** File and line, or the id and date of his words.
+- **a-compound-question-keeps-its-nearest-evidence.** A question asking several things prints all its retrieved candidates,
+  with their page and section titles, so one strongly matching part does not hide the others. `--more` also removes the
+  display score cutoff and prints the complete retrieved texts. The search candidate budgets still bound the work.
 - **old-text-is-only-a-count.** Deleted design text never stands among the answers; `--old` prints it, marked OLD.
 - **a-proposal-is-never-under-what-is-true.** PROPOSED and OPEN lines, and design pages, stand in their own part.
   Each printed answer also explains RULED, DELEGATED, PROPOSED and OPEN, with the reading rules as its source.
+- **unresolved-cases-are-searched-as-open.** `OPEN_CONFLICTS.md` is searched even though it is not a pinned facts page.
+  Every competing quotation and interim pick from that register stands under OPEN, never under what is ruled.
 - **only-the-changed-parts-are-read-again.** A refresh after a landing reads the files whose content changed and embeds the
   texts that are new, on 2 threads at the lowest priority. A refresh with no change writes nothing. Only the first build of a
   machine is a big batch; it goes to the graphics card when that has room.

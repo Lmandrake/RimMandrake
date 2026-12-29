@@ -79,11 +79,19 @@ def line_of(r, more=False):
     mark = r.mark + " | " if r.mark and r.mark != "RULED" and not r.text.lstrip("* ").startswith(r.mark) else ""
     if r.kind == "design":
         return "%s%s" % (r.head + ": " if r.head else "", _cut(r.text, most if more else 260))
-    return mark + _cut(r.text, most)
+    return mark + (r.head + ": " if r.head else "") + _cut(r.text, most)
+
+
+def compound(question):
+    """A question explicitly asking several things needs more than one close cluster."""
+    return (len(re.findall(r"\b(?:who|what|which|where|when|why|how)\b", question, re.I)) > 1 or
+            bool(re.search(r"\b(?:and|but)\s+(?:can|do|does|are|is|who|what|which|where|when|why|how)\b", question, re.I)) or
+            question.count("?") > 1)
 
 
 def shown(got, more=False):
     """-> {part: [Row]}: the lines that are printed. A part shows its best line and those near it."""
+    wider = more or compound(got.get("question", ""))
     out, best = {}, max([r["score"] for rows in got["parts"].values() for r in rows[:1]] or [0])
     if LF.verdict(got) != "FOUND":      # nothing is close: the best few of the truth and of his words are printed in any case
         best = min(best, *(r["score"] for p in ("true", "his") for r in got["parts"][p][:1]), 0)
@@ -99,7 +107,9 @@ def shown(got, more=False):
             seen.add(one)
         if rows:
             floor = max(rows[0]["score"] - SPAN, min(best - 9, 0.0))
-            out[p] = [r for r in rows if r["score"] >= floor or r is rows[0] and rows[0]["score"] > best - 12][:SHOWN[p] * (4 if more else 1)]
+            # A lower pair score can be the other half of a compound answer.
+            # --more must also let the reader inspect what the cutoff hid.
+            out[p] = rows if wider else [r for r in rows if r["score"] >= floor or r is rows[0] and rows[0]["score"] > best - 12][:SHOWN[p]]
     return out
 
 
@@ -119,7 +129,7 @@ def answer(question, got, more=False):
         if lines.get(p):
             out += ["", HEADS[p]]
             for r in lines[p]:
-                out.append(textwrap.fill("- %s [%s]" % (line_of(r, more), source(r)), 160, subsequent_indent="  ", break_long_words=False, break_on_hyphens=False))
+                out.append(textwrap.fill("- %s [%s]" % (line_of(r, more or compound(question)), source(r)), 160, subsequent_indent="  ", break_long_words=False, break_on_hyphens=False))
     out += ["", "Reading the marks: RULED (also an unmarked section) rests on the user's words or a shipped fact. "
             "DELEGATED: Build on it; it is not the user's ruling and the user may change it. "
             "PROPOSED: not approved; build nothing on it as settled. OPEN: undecided. [design/truestore/INDEX.md:13-15]",
