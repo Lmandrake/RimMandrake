@@ -391,3 +391,12 @@ All eight of Fable's findings have answers in HanSolo `concepts/Balance/pass_202
 Not proven: no patch has loaded in a game. The quality patch is guarded on Stronger Quality Scaling and relies on load order; that is not checked in game. The rows of the long family (3 left) have no price fit.
 
 Next: look.html redrawn from the new tables, then a last fresh attack on this state, then the final report and DONE.
+
+## THREAT_AND_PROGRESS: the attack stands on the page, repairs next, 2026-12-29 3:15 AM PST
+
+A fresh Opus attacked the law (HanSolo `.../THREAT_AND_PROGRESS/ATTACK.md`, 19 findings). It agrees with the lever (hostile points off wealth and onto the kind of attack) and with the five faults of today's game, which reproduce. It also found faults in the law [simulated by its probes]:
+- **The patches alone make high raids larger.** With the leaders gone and no C#, a 10,000-point Hutt raid goes from 19 raiders to 135. The tier factor buys 1.8 times the tier-1 raiders at Deep, because no veteran or elite kinds exist yet.
+- **One research marker opens every ship door**, and it collides at (0,0) on its tab, which logs an error at load.
+- **Three patch checks and two campaign checks cannot fail.** The arms-race check measures the target, not the game, and paying or fleeing cost nothing.
+
+The patch branch is marked DO NOT SHIP. The next session repairs each finding by the plan in the job's `PROGRESS.md`. No game ran.
