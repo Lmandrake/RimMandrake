@@ -540,7 +540,7 @@
    }
   },
   {
-   "statement": "OPEN, his to design: whose will that is, the gods', the Narrator's or the ship's. He wrote \"willful\" at 10:24 AM and halted the \"she\" ship at 8:06 PM of one day. [SAID:1471] [OWNER:13403]",
+   "statement": "OPEN, his to design: whether the ship has a will of its own, beside the gods and the Narrator. He wrote \"willful\" at 10:24 AM and halted the \"she\" ship at 8:06 PM of one day; on 2026-12-26 he wrote of a sample of the enemy that \"the ship would actually refuse it at a distance\". [SAID:1471] [OWNER:13403] [HISWORDS:3989]",
    "sources": {
     "SAID:1471": {
      "file": "infrastructure/state/said/said.jsonl",
@@ -552,6 +552,12 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    },
+    "HISWORDS:3989": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01TtcQg6L4WfpJyVAqNHf4DS#3\", \"at\": \"2026-12-27T02:08:47Z\", \"kind\": \"card\", \"words\": \"(1) Can try, but the ship would actually refuse it at a distance. The Narrator himself would speak something like, but the creatures surely knew that their vessel itself would rebel against such an atrocity being ferried away, and they shunned as the traitors helping it escape.\", \"subjects\": [\"the_road_to_the_war_lab\", \"the_ship\", \"nine_gods\"], \"about\": \"a crew may try to carry out a frozen sample; the ship refuses it\", \"question\": \"The War Lab, late in the story, still keeps the original weapon frozen: the one exception to 'none are left'. An older plan lets the crew carry a frozen sample out. By your own logic, one loose jar dooms the world. May a player take it?\", \"picked\": [[\"They can try, the ship refuses it (Recommended)\", \"Why: the choice shows character without breaking the world, for little work. Buys: a strong scene where the gods and Archon, the ancient mind, can react. Costs: some players will want the real thing.\"]], \"options\": [[\"They can try, the ship refuses it (Recommended)\", \"Why: the choice shows character without breaking the world, for little work. Buys: a strong scene where the gods and Archon, the ancient mind, can react. Costs: some players will want the real thing.\"], [\"Yes, and it can doom the world\", \"Why: it is the most dangerous thing you could own. Buys: a terrible bargaining chip that every faction wants. Costs: a real world-ending path must be built, the largest job here.\"], [\"No, only destroy or leave it\", \"Why: it keeps your rule simple. Buys: a clean ending for the lab. Costs: the greatest temptation in the story is never offered.\"]]}"
      ]
     }
    }
@@ -885,12 +891,12 @@
    }
   },
   {
-   "statement": "Three great parts fit, and more make the ship bigger, with new deck outside the ring and then fewer places large enough to land. (His pick of a card option, the evening of 2026-12-26) [HISWORDS:4015]",
+   "statement": "Three great parts fit, and more make the ship bigger, with new deck outside the ring and then fewer places large enough to land. (His pick of a card option, the evening of 2026-12-26) [HISWORDS:4016]",
    "sources": {
-    "HISWORDS:4015": {
+    "HISWORDS:4016": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"toolu_01GZYV1jCqgTJchkbXWisN4U#2\", \"at\": \"2026-12-27T04:13:17Z\", \"kind\": \"card\", \"words\": \"The Slow Room, \\\"We had already intended to make a Stasis-based ancient food storage device. I like this better, though. This is a room-sized region with that tech. Time flows normally when the unusually complex techlike door opens. Put ANYTHING inside. When it closes, the whole room looks like reflective silver metal and you can no longer even tell what's in there... and no time moves. At all. For anything. Friend, enemy, food, nothing.\\\"\", \"subjects\": [\"the_ship\", \"trade_fuel_and_water\"], \"about\": \"the Slow Room: a closed room where no time moves for anything\", \"question\": \"Three more of the ancient kind. Which of these are worth keeping?\", \"picked\": [[\"The Slow Room\", \"Why: time stops in one room, so the dying wait for a doctor. Costs: nobody works there, and carbon freezing, which you just placed in Cold Storage, already does something close to it.\"]], \"options\": [[\"The Table (Recommended)\", \"Why: a living-metal model of the planet. Each reading shows one lost ruin and what it was, which feeds your ruin treasure hunt. Costs: other tables may still stand, and on them your ship is a moving light.\"], [\"The Slow Room\", \"Why: time stops in one room, so the dying wait for a doctor. Costs: nobody works there, and carbon freezing, which you just placed in Cold Storage, already does something close to it.\"], [\"The Twin Doors\", \"Why: two doors that are one. Leave one behind and walk between the ship and that place, however far. Costs: anything else can walk through too, and it stands close to your asteroid portal.\"]]}"
+      "{\"id\": \"toolu_01GZYV1jCqgTJchkbXWisN4U#3\", \"at\": \"2026-12-27T04:13:17Z\", \"kind\": \"card\", \"words\": \"Three fit, more make it bigger (Recommended)\", \"subjects\": [\"the_ship\"], \"about\": \"three great parts fit; more make the ship bigger\", \"question\": \"The ship is a ring with open ground in the middle, and room for three great parts there. By the end there will be more than three to find. Can one ship carry them all?\", \"picked\": [[\"Three fit, more make it bigger (Recommended)\", \"Why: the price is one you can see. A fourth part needs new deck outside the ring, and then fewer places are large enough to land. Costs: a player can regret it.\"]], \"options\": [[\"Three fit, more make it bigger (Recommended)\", \"Why: the price is one you can see. A fourth part needs new deck outside the ring, and then fewer places are large enough to land. Costs: a player can regret it.\"], [\"Three is the limit\", \"Why: every clan must choose, so two games differ. Costs: it is a flat 'no' from the rules, with no cause in the world.\"], [\"Everything fits\", \"Why: a patient clan earns the whole collection. Costs: nobody ever has to choose, and each part means less.\"]]}"
      ]
     }
    }
@@ -1967,15 +1973,15 @@
    }
   },
   {
-   "statement": "In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, \"But nowhere pauses it indefinitely.\" The place also wears on the hull, from the first version on: \"Heat. Acid. Rough weather turbulence\". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:136] [BIOMES:145] [HISWORDS:2765]",
+   "statement": "In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, \"But nowhere pauses it indefinitely.\" The place also wears on the hull, from the first version on: \"Heat. Acid. Rough weather turbulence\". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:137] [BIOMES:146] [HISWORDS:2765]",
    "sources": {
-    "BIOMES:136": {
+    "BIOMES:137": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
      ]
     },
-    "BIOMES:145": {
+    "BIOMES:146": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `old-designs:design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."

@@ -84,6 +84,8 @@ def line_of(r, more=False):
 def shown(got, more=False):
     """-> {part: [Row]}: the lines that are printed. A part shows its best line and those near it."""
     out, best = {}, max([r["score"] for rows in got["parts"].values() for r in rows[:1]] or [0])
+    if LF.verdict(got) != "FOUND":      # nothing is close: the best few of the truth and of his words are printed in any case
+        best = min(best, *(r["score"] for p in ("true", "his") for r in got["parts"][p][:1]), 0)
     for p in LF.PARTS:
         rows = got["parts"][p]
         if rows:

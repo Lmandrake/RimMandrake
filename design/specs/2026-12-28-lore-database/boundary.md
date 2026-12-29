@@ -64,8 +64,9 @@ the machine's own Python for them), `lore_asked.py` (the questions behind an OPE
   machine is a big batch; it goes to the graphics card when that has room.
 - **a-question-never-waits-for-a-refresh.** A question is answered while a refresh writes the file. When a landing moved origin/main, the answer comes from the file as it is, says from
   which commit, and starts the refresh beside it. `--fresh` waits.
-- **a-landing-starts-the-refresh.** `./publish` starts it after a landing and does not wait. A repo that did not make the file, as
-  a test makes one, starts nothing.
+- **a-landing-starts-the-refresh.** `./publish` starts it after a landing and does not wait. A clone that lies behind the file starts nothing.
+- **another-repo-never-makes-the-file.** The file notes the origin of the repo that it was made from, and a clone of another repo, as a
+  test makes one, never writes it. (On 2026-12-28 at 4:18 PM such a repo emptied it for eight minutes.)
 - **a-brief-names-the-command.** The Truestore section of a brief sends the run to `./lore` for every other question of the world.
 - **a-broken-refresh-leaves-the-old-file.** A refresh that fails changes nothing, and the next answer says the cause.
 - **a-names-row-that-rests-on-nothing-is-told.** A row whose words no longer stand in their source is named by `./lore status`, and its links are

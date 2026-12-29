@@ -101,6 +101,18 @@ def tip(repo):
     raise CouldNotLook("%s has no commit" % repo)
 
 
+def origin(repo):
+    """-> the name of the repo that this is a clone of, as `Lmandrake/RimMandrake`; its own path when it has no origin."""
+    r = subprocess.run(["git", "-C", repo, "config", "remote.origin.url"], capture_output=True, text=True, timeout=GIT_S)
+    url = r.stdout.strip() or os.path.abspath(repo)
+    return "/".join(re.split(r"[/:]", re.sub(r"(\.git)?/*$", "", url))[-2:])
+
+
+def a_stranger(m, rm):
+    """-> True when the file holds the lore of another repo than `rm`: a test lands in small repos of its own."""
+    return bool(m.get("rm")) and m.get("origin") != origin(rm)
+
+
 def tree(repo, commit, folders):
     """-> {path: blob} of the files under `folders` at `commit`."""
     out = {}
@@ -415,6 +427,8 @@ def older_than_the_file(rm, m, now):
 def stale(db, rm=REPO):
     """-> True when origin/main of a repo moved since the file was made."""
     m, solo = meta(db), hansolo()
+    if a_stranger(m, rm):
+        return False
     now = tip(rm)
     return m.get("form") != FORM or (m.get("rm") != now and not older_than_the_file(rm, m, now)) or bool(
         solo and m.get("hansolo") != tip(solo)) or m.get("vectors") != "all"
@@ -426,6 +440,10 @@ def refresh(rm=REPO, full=False, tell=lambda text: None, meaning=True):
     with open(os.path.join(LM.home(), "refresh.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         db = open_file(write=True)
+        m = meta(db)
+        if a_stranger(m, rm):
+            db.close()
+            raise CouldNotLook("the lore file of this machine holds the lore of %s, and this is a clone of %s" % (m.get("origin"), origin(rm)))
         try:
             told = _read(db, rm, full, tell)
             db.execute("DELETE FROM meta WHERE k = 'broken'")
@@ -477,7 +495,7 @@ def _read(db, rm, full, tell):
             _put(db, _source(db, repo, name, "", "old"), "old", [(line, "OLD", day, who, head, part, names, more)
                                                                  for line, _, _, who, head, part, names, more in design_rows(text)])
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", ("old_" + repo, there))
-    for k, v in (("form", FORM), ("rm", now), ("ref", os.environ.get("RM_LORE_REF", "")), ("hansolo", solo_tip), ("at", _now()), ("vectors", "owed"),
+    for k, v in (("form", FORM), ("rm", now), ("origin", origin(rm)), ("ref", os.environ.get("RM_LORE_REF", "")), ("hansolo", solo_tip), ("at", _now()), ("vectors", "owed"),
                  ("no_solo", "" if solo else "HanSolo's concept pages: this machine has no clone of HanSolo")):
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, v))
     db.commit()

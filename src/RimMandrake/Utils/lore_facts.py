@@ -4,6 +4,7 @@
     ./lore fact add <page.md> --under "<heading>" "<statement>" --his <id> | --from <path>:<line>[-<line>]
     ./lore fact replace <page.md>:<line> | <id> "<new statement>" --his <id> | --from <path>:<line>
     ./lore fact drop <page.md>:<line> | <id> --why "<why>"
+    ... --asked "<q1>" --asked "<q2>" --asked "<q3>"     with add or replace, for a fact that says OPEN: three questions in other words
     ./lore fact adopt <page.md>        take a page that was edited by hand into the records
     ./lore fact show <page.md>:<line> | <id>
     ./lore fact check [<page.md>...]   each page is the print of its records; exit 0 green, 1 red
@@ -23,11 +24,13 @@ import hashlib
 import json
 import os
 import re
+import sqlite3
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import lore_asked  # noqa: E402
 import lore_index as LI  # noqa: E402
 import truestore_page as TP  # noqa: E402
 from lore_meaning import CouldNotLook  # noqa: E402
@@ -35,7 +38,7 @@ from lore_meaning import CouldNotLook  # noqa: E402
 FACTS = LI.PAGES + "/facts"
 DROPPED = FACTS + "/dropped.jsonl"
 MARKS = ("RULED", "PROPOSED", "DELEGATED", "BUILT", "OPEN")
-NEAR, LIKE, SAME = 8, 0.80, 0.80        # how many near facts are shown; from which likeness; from which share of words in common it is the same fact
+NEAR, LIKE, SAME = 8, 0.75, 0.80        # how many near facts are shown; from which likeness; from which share of words in common it is the same fact
 
 
 class Refused(Exception):
@@ -294,6 +297,10 @@ def same(a, b):
     return len(x | y) > 3 and len(x & y) >= SAME * len(x | y) and numbers[0] == numbers[1]
 
 
+def _plain(says):
+    return " ".join(TP.POINTER.sub("", says).split())
+
+
 class Near:
     """Every fact of this tree with its vector. Without the models it compares words only, and says so."""
 
@@ -303,29 +310,27 @@ class Near:
             import lore_meaning as LM
             self.model = LM.Embedder()
             import numpy as np
-            texts = [LI.embed_text("truth", head, " ".join(TP.POINTER.sub("", row["says"]).split()), None) for _, _, row, head in self.all]
-            hashes = [LI._hash(head, " ".join(TP.POINTER.sub("", row["says"]).split()), "") for _, _, row, head in self.all]
-            have = {}
-            try:
-                db = LI.open_file()
-                for i in range(0, len(hashes), 400):
-                    some = hashes[i:i + 400]
-                    have.update(db.execute("SELECT hash, v FROM vec WHERE hash IN (%s)" % ",".join("?" * len(some)), some))
-            except CouldNotLook:
-                pass
-            owed = [i for i, h in enumerate(hashes) if h not in have]
-            for i, v in zip(owed, self.model.vectors([texts[i] for i in owed]) if owed else []):
-                have[hashes[i]] = v.tobytes()
+            texts = [_plain(row["says"]) for _, _, row, _ in self.all]
+            hashes = [hashlib.sha1(t.encode()).digest() for t in texts]
+            db = sqlite3.connect(os.path.join(LM.home(), "facts.sqlite"), timeout=300)     # budget: danger=two writers give each other up at once; evidence=the first run embeds each fact, 2026-12-28; longest=30s
+            db.execute("CREATE TABLE IF NOT EXISTS vec (hash BLOB PRIMARY KEY, v BLOB) WITHOUT ROWID")
+            have = dict(db.execute("SELECT hash, v FROM vec"))
+            owed = {h: t for h, t in zip(hashes, texts) if h not in have}
+            if owed:
+                have.update({h: v.tobytes() for h, v in zip(owed, self.model.vectors(list(owed.values())))})
+                db.executemany("INSERT OR IGNORE INTO vec VALUES (?, ?)", [(h, have[h]) for h in owed])
+                db.commit()
+            db.close()
             self.v = np.frombuffer(b"".join(have[h] for h in hashes), dtype=np.int8).reshape(len(hashes), LM.DIM).astype(np.float32) / (127 * 2.5) if hashes else None
         except CouldNotLook as e:
             self.blind = "COULD NOT LOOK by meaning, only by words: %s" % e
 
-    def to(self, says, head, but=()):
+    def to(self, says, but=()):
         """-> [(likeness, page, line, row)] of the facts that stand near a statement, the nearest first."""
         mine, out = _stems(says), []
         like = [0.0] * len(self.all)
         if self.v is not None:
-            v = self.model.vectors([LI.embed_text("truth", head, " ".join(TP.POINTER.sub("", says).split()), None)])[0].astype("float32") / (127 * 2.5)
+            v = self.model.vectors([_plain(says)])[0].astype("float32") / (127 * 2.5)
             like = (self.v @ v).tolist()
         for n, (page, line, row, _) in enumerate(self.all):
             if row["id"] in but:
@@ -346,7 +351,7 @@ def gate(root, new, seen):
     if near.blind:
         print(near.blind)
     for says, head, replaces in new:
-        got = near.to(says, head, {replaces} | {r for _, _, r in new if r})
+        got = near.to(says, {replaces} | {r for _, _, r in new if r})
         print("\n%s %s" % ("CHANGED:" if replaces else "NEW:", says))
         for like, page, line, row in got:
             print("  near (%.2f): %s:%d %s| %s" % (like, page, line, "" if row["mark"] == "RULED" else row["mark"] + " ", " ".join(row["says"].split())))
@@ -421,11 +426,14 @@ def head_of(rows, i):
 def write(root, page, rows, old):
     """Print the page from `rows`, pin it, and store the records. A page that cannot be pinned leaves everything as it was."""
     path = page_path(root, page)
-    keep = {}
+    keep, was = {}, {r["id"]: r["says"] for r in old if is_fact(r)}
     for p in (path, TP.lock_path(path), facts_path(root, page)):
         if os.path.exists(p):
             with open(p, encoding="utf-8") as fh:
                 keep[p] = fh.read()
+    for r in rows:
+        if is_fact(r) and was.get(r["id"], r["says"]) != r["says"]:
+            lore_asked.carry(root, was[r["id"]], r["says"])
     try:
         for _ in range(200):        # each turn repairs one pointer whose text only moved
             _save(path, printed(rows))
@@ -506,7 +514,7 @@ def follow(root, page):
 
 
 def main(args, root):
-    said, plain, i = {"--his": [], "--from": [], "--under": [], "--after": [], "--seen": [], "--why": []}, [], 0
+    said, plain, i = {"--his": [], "--from": [], "--under": [], "--after": [], "--seen": [], "--asked": [], "--why": []}, [], 0
     names = "--names" in args
     args = [a for a in args if a != "--names"]
     while i < len(args):
@@ -550,13 +558,13 @@ def main(args, root):
             rows.insert(at + 1, row)
             told = _sources(root, rows, said["--his"], said["--from"])
             row["says"] = " ".join([row["says"]] + told)
-            return _new(root, name, rows, old, row, "", seen)
+            return _new(root, name, rows, old, row, "", seen, said["--asked"])
         if verb == "replace" and len(plain) == 3:
             name, i, rows = find(root, plain[1])
             old, row = [dict(r) for r in rows], rows[i]
             row["says"] = " ".join(plain[2].split())
             row["says"] = " ".join([row["says"]] + _sources(root, rows, said["--his"], said["--from"]))
-            return _new(root, name, rows, old, row, row["id"], seen)
+            return _new(root, name, rows, old, row, row["id"], seen, said["--asked"])
         if verb == "drop" and len(plain) == 2 and said["--why"]:
             name, i, rows = find(root, plain[1])
             old, row = [dict(r) for r in rows], rows.pop(i)
@@ -573,11 +581,21 @@ def main(args, root):
     return 2
 
 
-def _new(root, name, rows, old, row, was, seen):
+def was_open(says):
+    return bool(lore_asked.OPEN.search(lore_asked.body(says)))
+
+
+def _new(root, name, rows, old, row, was, seen, asked=()):
     if not TP.POINTER.search(row["says"]):
         raise Refused("REFUSED: a fact names its source: --his <id of his words>, or --from <path>:<line>")
+    if asked and not was_open(row["says"]):
+        raise Refused("REFUSED: --asked belongs to a fact that says OPEN")
     i = rows.index(row)
     gate(root, [(row["says"], head_of(rows, i), was)], seen)
+    if asked:
+        why = lore_asked.ask(root, name, row["says"], list(asked))
+        if why:
+            raise Refused("REFUSED: " + why)
     done = write(root, name, rows_of(root, name, printed(rows), old), old)
     i = next(n for n, r in enumerate(done) if is_fact(r) and TP.statement_body(r["says"]) == TP.statement_body(row["says"]))
     print("Written: %s:%d (%s). Land it: ./publish -m \"...\" %s/%s %s/%s %s/%s.jsonl" % (

@@ -187,6 +187,17 @@ def t_a_fact_with_no_source_is_refused():
         chk(rc == 2 and "w9" in out and t.text(LI.PAGES + "/clan.md") == CLAN, "an id that does not stand in his words: %s" % out)
 
 
+def t_an_open_fact_keeps_its_questions():
+    with Tree() as t:
+        t.write("design/truestore/names/asked.jsonl", json.dumps({"page": "clan.md", "says": "OPEN: who cooks for the clan.", "asked": ["a", "b", "c"], "at": "2026-12-28"}) + "\n")
+        new = ("add", "clan.md", "--under", "People", "OPEN: who cooks for the clan.", "--from", "design/story.md:3")
+        chk(t.twice(*new)[0] == 0, "a fact that says OPEN and was asked is written")
+        rc, out = t.twice("replace", t.facts("clan.md")[-1]["id"], "OPEN: who cooks for the clan at noon. [STORY:3]")
+        chk(rc == 0 and "OPEN: who cooks for the clan at noon." in t.text("design/truestore/names/asked.jsonl"), "reworded, it keeps the questions: %s" % out)
+        rc, out = t.twice("add", "clan.md", "--under", "People", "OPEN: which bird the scouts ride.", "--from", "design/story.md:3")
+        chk(rc == 2 and "./lore was not asked" in out and "which bird" not in t.text(LI.PAGES + "/clan.md"), "one that was never asked is refused: %s" % out)
+
+
 def t_a_write_that_fails_changes_nothing():
     with Tree() as t:
         before = {n: t.text(n) for n in (LI.PAGES + "/clan.md", LI.PAGES + "/clan.lock.json", F.FACTS + "/clan.jsonl")}
@@ -205,7 +216,7 @@ def t_the_records_of_this_repo_print_its_pages():
 def main():
     for fn in (t_a_page_is_the_print_of_its_records, t_a_hand_edit_is_red_until_it_is_taken_in, t_a_new_fact_is_shown_its_neighbours_first,
                t_a_second_copy_is_refused, t_a_new_ruling_replaces_the_old_record, t_a_fact_with_no_source_is_refused,
-               t_a_write_that_fails_changes_nothing, t_the_records_of_this_repo_print_its_pages):
+               t_an_open_fact_keeps_its_questions, t_a_write_that_fails_changes_nothing, t_the_records_of_this_repo_print_its_pages):
         print("--", fn.__name__)
         try:
             fn()

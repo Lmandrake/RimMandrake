@@ -58,10 +58,60 @@ def fault(statement, page, line, known):
     return "says OPEN, and ./lore was not asked for it. REPAIR: ./lore asked %s:%d %s" % (os.path.basename(page), line, asked)
 
 
-def main(args, root):
+def _store(root, change):
+    """Rewrite the records by `change({says: record})`; two that write at once keep both records."""
+    import lore_meaning as LM
+    os.makedirs(LM.home(), exist_ok=True)
+    with open(os.path.join(LM.home(), "asked.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        known = records(root) or {}
+        change(known)
+        path = os.path.join(root, FILE)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + ".tmp", "w", encoding="utf-8") as fh:
+            for r in sorted(known.values(), key=lambda r: (r["page"], r["says"])):
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+        os.replace(path + ".tmp", path)
+
+
+def carry(root, was, says):
+    """A line that was reworded keeps the questions that were asked for it."""
+    was, says = body(was), body(says)
+    known = records(root)
+    if known and was in known and was != says and OPEN.search(says) and says not in known:
+        _store(root, lambda known: known.update({says: dict(known[was], says=says)}))
+
+
+def ask(root, page, says, questions):
+    """Ask the questions, print the nearest lines (this one left out) and record that they were asked. -> why they are refused, or ""."""
+    import lore
     import lore_find as LF
     import lore_index as LI
     import lore_meaning as LM
+    why, says = differ(questions), body(says)
+    if why:
+        return why
+    lore.ready(root, False)
+    db, near = LI.open_file(), []
+    meaning, pairs = LF.Meaning(db), LM.Pairs()
+    for question in questions:
+        got = LF.find(question, db, meaning, pairs)
+        if got["blind"]:
+            raise LM.CouldNotLook("; ".join(got["blind"]))
+        print("\n%s: %s" % (LF.verdict(got), question))
+        for p in ("true", "his", "things"):
+            for r in [r for r in got["parts"][p] if body(r.text) != says][:3]:
+                print("  %s| %s [%s]" % ({"true": "true ", "his": "his  ", "things": "name "}[p], lore.line_of(r), lore.source(r)))
+                if p != "things" and lore.source(r) not in near:
+                    near.append(lore.source(r))
+    _store(root, lambda known: known.update({says: {"page": os.path.basename(page), "says": says, "asked": questions, "at": LI._now()[:10],
+                                                    "lore": LI.meta(db).get("rm", "")[:11], "near": near[:12]}}))
+    print("\nRecorded in %s. When a line above answers it, the line is not OPEN: write what is true now." % FILE)
+    return ""
+
+
+def main(args, root):
+    import lore_index as LI
     from lore_meaning import CouldNotLook
     at = re.fullmatch(r"(?:.*/)?([\w-]+\.md):(\d+)", args[0]) if args else None
     if not at:
@@ -72,35 +122,7 @@ def main(args, root):
     says = body(lines[line - 1]) if line <= len(lines) else ""
     if not OPEN.search(says):
         raise CouldNotLook("%s:%d does not say OPEN: %s" % (page, line, says[:200]))  # cut-ok: display only; the place is named beside it
-    why = differ(args[1:])
+    why = ask(root, page, says, args[1:])
     if why:
         print("REFUSED: " + why)
-        return 1
-    import lore
-    lore.ready(root, False)
-    db, near = LI.open_file(), []
-    meaning = LF.Meaning(db)
-    from lore_meaning import Pairs
-    pairs = Pairs()
-    for question in args[1:]:
-        got = LF.find(question, db, meaning, pairs)
-        if got["blind"]:
-            raise CouldNotLook("; ".join(got["blind"]))
-        print("\n%s: %s" % (LF.verdict(got), question))
-        for p in ("true", "his", "things"):
-            for r in [r for r in got["parts"][p] if body(r.text) != says][:3]:
-                print("  %s| %s [%s]" % ({"true": "true ", "his": "his  ", "things": "name "}[p], lore.line_of(r), lore.source(r)))
-                if p != "things" and lore.source(r) not in near:
-                    near.append(lore.source(r))
-    with open(os.path.join(LM.home(), "asked.lock"), "w") as lock:       # two that ask at once keep both records
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        known = records(root) or {}
-        known[says] = {"page": at.group(1), "says": says, "asked": args[1:], "at": LI._now()[:10], "lore": LI.meta(db).get("rm", "")[:11], "near": near[:12]}
-        path = os.path.join(root, FILE)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path + ".tmp", "w", encoding="utf-8") as fh:
-            for r in sorted(known.values(), key=lambda r: (r["page"], r["says"])):
-                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-        os.replace(path + ".tmp", path)
-    print("\nRecorded in %s. When a line above answers it, the line is not OPEN: mend the page." % FILE)
-    return 0
+    return 1 if why else 0

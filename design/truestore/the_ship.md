@@ -44,7 +44,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - There is no "she". On the first design he wrote "I'm worried you are saying her. That sounds like you're not using the narrator and the nine gods", and then "Please halt all "she" ship building and stories". [WILL:6] [OWNER:13403]
 - "The gods judge, the Narrator remembers": the nine gods judge what the clan adds to the ship. [WILL:12]
 - "The Ship is WILLFUL and will deeply care when you "add things to it." Adding old Rakatan tech is seen as wonderful and helpful, restoring its "wounds."" The Rust Cathedral is one source of it, and so are the ancient dangers. [SAID:1471]
-- OPEN, his to design: whose will that is, the gods', the Narrator's or the ship's. He wrote "willful" at 10:24 AM and halted the "she" ship at 8:06 PM of one day. [SAID:1471] [OWNER:13403]
+- OPEN, his to design: whether the ship has a will of its own, beside the gods and the Narrator. He wrote "willful" at 10:24 AM and halted the "she" ship at 8:06 PM of one day; on 2026-12-26 he wrote of a sample of the enemy that "the ship would actually refuse it at a distance". [SAID:1471] [OWNER:13403] [HISWORDS:3989]
 - PROPOSED: old builder parts heal the Narrator's own body, so he remembers more. [WILL:12]
 - PROPOSED: the wish for the ship's old core is the Narrator's, and all nine gods fear it. The game shows only that he wishes it; the clan cannot give the old mind back. [WILL:8] [WILL:13]
 - PROPOSED: the ship's hands carry a thing that is refused out to the ramp, and no setting turns this off. [WILL:5]
@@ -74,7 +74,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The plain big guns of the peoples wait: "Don't build the turrets until we assign the weapons tech across the factions and normalize weapon tech". (Card of 2026-12-26) [ANSWERS:39]
 - PROPOSED (an agent's sentence, drawn from his reasons): a great part must let the player do what he cannot do today, and must not be a thing that he can simply build. [KEPT:8]
 - A great part comes aboard in one of two ways: "Depends on the part, but (1) for many (it must be prepared in a place capable of doing this), while others can be disassembled and reassembled into still-huge parts and carried by haulder droids". (1) is: the ship lands around it. (The same evening) [ANSWERS:31]
-- Three great parts fit, and more make the ship bigger, with new deck outside the ring and then fewer places large enough to land. (His pick of a card option, the evening of 2026-12-26) [HISWORDS:4015]
+- Three great parts fit, and more make the ship bigger, with new deck outside the ring and then fewer places large enough to land. (His pick of a card option, the evening of 2026-12-26) [HISWORDS:4016]
 - "Every great part counts" toward the three, ancient and modern alike, a plain big gun too. So every ship ends up different, and most players never see most of the parts in one game. (Card of 2026-12-26) [HISWORDS:4038]
 - The Sinking is a kept great part: "Yes, in sand only". The ship pushes the sand aside and settles to its rim, and the Empire's probes see only dunes, so it hides the ship. It cannot launch until it has dug itself out. (Card of 2026-12-26) [HISWORDS:4039]
 - The carbon freezing chamber was "A Hutt's". A Hutt keeps frozen enemies on the wall and will want it back. (Card of 2026-12-26) [HISWORDS:4040]
@@ -164,7 +164,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The ship sounds like "huge ancient bronze and brass sounds, heavy flanks and ultra bass thrums and strange rising and falling breathing sounds", in layers that can change one by one. Under threat comes a "huge, metallic boom" like "a city sized bell"; another deep metallic sound warns of a launch. (2026-09-18) [HISWORDS:1018]
 - BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:155-156]
 - PROPOSED: salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:53]
-- In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:136] [BIOMES:145] [HISWORDS:2765]
+- In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:137] [BIOMES:146] [HISWORDS:2765]
 
 ## The sister ship
 

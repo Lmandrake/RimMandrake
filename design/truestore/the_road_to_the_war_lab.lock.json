@@ -590,15 +590,15 @@
    }
   },
   {
-   "statement": "DELEGATED (the shape was kept by him on 2026-11-02, the numbers are provisional): inside, one choice at the console sets how bad the breakout is: burn the cells, hold them, loose the frozen experiments on them, take a sample, or leave them. [DUNGEONS:374] [DUNGEONS:415-425]",
+   "statement": "DELEGATED (the shape was kept by him on 2026-11-02, the numbers are provisional): inside, one choice at the console sets how bad the breakout is: burn the cells, hold them, loose the frozen experiments on them, take a sample, or leave them. [DUNGEONS:371] [DUNGEONS:412-422]",
    "sources": {
-    "DUNGEONS:374": {
+    "DUNGEONS:371": {
      "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md",
      "text": [
       "### 2.10 The specimens: the choice, the breakout, recover or fail (REPLACED IN PART 2026-12-26: a crew that lifts the drive lets some of the enemy out, §2.6) — DELEGATED 2026-11-01, SHAPE KEPT BY HIM 2026-11-02, STRIKE CUTOFF OWNER-RULED 2026-11-02, JUDGE-KEPT 2026-11-02 (ROUND 6), NUMBERS PROVISIONAL"
      ]
     },
-    "DUNGEONS:415-425": {
+    "DUNGEONS:412-422": {
      "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md",
      "text": [
       "**The choices.** One pick, made once at the console. Each sets how bad the",
@@ -1201,7 +1201,7 @@
    }
   },
   {
-   "statement": "OPEN: what a crew may do with a first-generation Rakatan that wakes in the lab, beside fighting it: \"We need to do design about this.\" Settled on 2026-12-26: such a one is \"ridiculously strong\" and not invulnerable, and Archon neither obeys nor hates them. [OWNER:13405] [LAB:80-81]",
+   "statement": "OPEN: what a crew may do with a first-generation Rakatan that wakes in the lab, beside fighting it and the surrender of a Jawa \"for ever\" that `deep_history.md` tells: \"We need to do design about this.\" Settled on 2026-12-26: such a one is \"ridiculously strong\" and not invulnerable, and Archon neither obeys nor hates them. [OWNER:13405] [LAB:80-81] [HISWORDS:4035]",
    "sources": {
     "OWNER:13405": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -1214,6 +1214,12 @@
      "text": [
       "- **Must Archon obey a maker who wakes?** No. \"It did not see itself as enslaved by the Rakatan Empire, it saw itself AS the Rakatan Empire.\" The makers \"have codes that could cause it a lot of trouble, yes, but it was made to be much smarter than that.\" \"It doesn't even hate them. They're just another pathetic piece of history. All it feels now is utter hatred of the ancient enemy, and THAT is worth doing anything to finally destroy.\" So Archon's one reason to destroy the lab is the enemy, and no fear of the makers stands behind it. It is \"disdainfully neutral\" about the lives of the Rakata.",
       "- **What can stop a maker in a fight?** \"They are not meant to be invulnerable, but they are ridiculously strong.\""
+     ]
+    },
+    "HISWORDS:4035": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#3\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"Yes, and it is for ever\", \"question\": \"SURRENDER TO A MAKER. The makers are the first Rakata, ridiculously strong, and they say: \\\"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\\\" Can a Jawa really surrender?\", \"picked\": [[\"Yes, and it is for ever\", \"Why: slavery to a maker should be terrible. Gives: a way to buy the others time by giving one up. Costs: players will almost never choose it.\"]], \"options\": [[\"Yes, by dropping its weapon (Recommended)\", \"Why: it gives a weak crew something to do besides die. An unarmed Jawa is taken: you lose control of it, and it follows and carries for the maker. It can escape, or lead the maker under the ship's guns. Costs: new behaviour to build. Recommended because the player can see the rule: weapon or no weapon.\"], [\"No, it is only a threat\", \"Why: arrogance is all talk, and the makers mean to kill. Gives: no work, and a clear fight-or-flee. Costs: the line promises a choice that is not there.\"], [\"Yes, and it is for ever\", \"Why: slavery to a maker should be terrible. Gives: a way to buy the others time by giving one up. Costs: players will almost never choose it.\"]], \"subjects\": [\"deep_history\", \"jawa_clan\", \"the_story\"], \"about\": \"a Jawa can surrender to a maker, and it is for ever\"}"
      ]
     }
    }

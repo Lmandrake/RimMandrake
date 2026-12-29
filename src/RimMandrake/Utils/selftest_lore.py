@@ -266,6 +266,20 @@ def t_a_landing_starts_the_refresh(self):
         self.assertIn("            lore_after(toplevel())\n", fh.read())
 
 
+def t_another_repo_never_makes_the_file(self):
+    """2026-12-28, 4:18 PM: a selftest of ./publish landed in a small repo of its own, and its refresh emptied the lore file of the machine."""
+    stranger = os.path.join(os.path.dirname(self.rm), "stranger")
+    self.write(stranger, "design/x.md", "# X\n\nNothing of the game.\n")
+    self.commit(stranger, "one")
+    self.assertEqual((lore.after_landing(stranger), self.started), ("", []))
+    for full in (False, True):
+        with self.assertRaises(LM.CouldNotLook):
+            LI.refresh(stranger, full=full)
+    out = self.ask("tell me of Glowglass Kiln")[1]
+    self.assertIn("a Hutt town", out)
+    self.assertNotIn("BROKE", out)
+
+
 def t_a_brief_names_the_command(self):
     self.assertIn("`./lore <question or name>`", truestore.brief_text("RIMMANDRAKE_WRITE_JAWA_GREETINGS_FOR_THE_CREW"))
 
@@ -341,6 +355,7 @@ def main():
                  t_only_the_changed_parts_are_read_again,
                  t_a_question_never_waits_for_a_refresh,
                  t_a_landing_starts_the_refresh,
+                 t_another_repo_never_makes_the_file,
                  t_a_brief_names_the_command,
                  t_a_broken_refresh_leaves_the_old_file,
                  t_a_names_row_that_rests_on_nothing_is_told,

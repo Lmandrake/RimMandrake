@@ -13,6 +13,7 @@ Tests: `src/RimMandrake/Utils/selftest_lore_facts.py`. The search is on `design/
     ./lore fact add <page.md> --under "<heading>" "<statement>" --his <id> | --from <path>:<line>[-<line>]
     ./lore fact replace <page.md>:<line> | <id> "<new statement>" --his <id> | --from <path>:<line>
     ./lore fact drop <page.md>:<line> | <id> --why "<why>"
+    ... --asked "<q1>" --asked "<q2>" --asked "<q3>"     with add or replace, for a fact that says OPEN
     ./lore fact adopt <page.md>        take a page that was edited by hand into the records
     ./lore fact show <page.md>:<line> | <id>
     ./lore fact check [<page.md>...]
@@ -49,6 +50,8 @@ Tests: `src/RimMandrake/Utils/selftest_lore_facts.py`. The search is on `design/
 - **a-new-ruling-replaces-the-old-record.** The page says the new one alone. The record holds the old text, and `./lore` knows that
   only as OLD. A dropped fact is kept with its reason.
 - **a-fact-with-no-source-is-refused.** `--his` takes an id that stands in his words; `--from` takes a file and a line.
+- **an-open-fact-keeps-its-questions.** A fact that says OPEN needs three questions (`--asked`, or `./lore asked`); a rewording keeps
+  them.
 - **a-write-that-fails-changes-nothing.** Page, lock and records stand as they were.
 - **the-records-of-this-repo-print-its-pages.** Read at each landing that touches the pages.
 
