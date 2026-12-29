@@ -255,3 +255,19 @@ Fable 5.2 (a detached run on Guardian) wrote its attack under the heading `## Fa
 - **The great-hide rule leaves out the whale.** The rule asks for a hide rated 1.0, so 72 of 113 animals of size 4 or more are outside it. Twenty knives down the size-40 lanternwhale in 92 seconds, and three E-11 blaster rifles down a rancor in 8 seconds with nobody down [sim]. The change: one rule in place of two clauses, "a hit under 2.4 times the beast's size is turned", simulated in the attack's table.
 
 The attack has five more parts. The player's own people: a bare person of health 0.65 is dead on the first bolt 43% of the time [sim]. The weapon families that two or three peoples carry as their mark at once. The plain game's stagger as the free mechanism for "fixing in place". Four repairs of `ATTACK.md` that the attack would not take as written. The attack's pick on each of the six questions of `QUESTIONS.md`.
+
+## Balance job: attack 1 repaired by numbers, the owner's approval recorded, 2026-12-28 10:22 PM PST
+
+The six open findings of attack 1 are repaired in `tools/law.py` of HanSolo `concepts/Balance/pass_2026-12/` (main `d90575475f`, `5f14535c04`; patches on the branch `balance-pass-2026-12` at `c077ca4fbe`, 46 files, 1027 operations, check PASS). Each is a number, not code. Status of each finding, with the re-run of the attacker's check: `ATTACK.md`, "Repaired in session 3".
+
+- **Clone-wars blasters:** the 26 guns of `RSW_Blaster_Damage` took a slug's bite (0.6) from the damage def; the def's default bite is now 0.2. Five E-5s against five E-11s, both in trooper plate, won 288 of 300, now 208 [sim].
+- **Floor guns:** the slug rifle and the blaster pistol rise 100 to 200 silver, by the x2 step; no fighting kind is left without a weapon it can afford [measured, tables].
+- **Frag grenades** go back from Arms' slow blast to the plain blast: a krayt took 5 throws, now 188; a trooper still 2 [sim]. Detonators, mines, rockets and torpedoes keep the slow blast.
+- **Coats:** a stuffed outer coat takes at most 0.2 of its stuff's armour; a devilstrand duster over a trooper suit took 10 bolts, now 6 against 4 [sim]. The rind coat keeps its heat by the owner's card of 2026-11-06 (Scald steam reads the same stat).
+- **Disruptor** 8 to 18 a hit at bite 2.0: five in beskar beat five E-11s in beskar 198 of 200 (0 of 300 before) [sim]. **Vibro** bites capped at 1.0.
+- **Kept, a wanted surprise:** hits of 20 to 25 (spear, gaffi, warhammer, pila) bring a krayt down only in a band of 20 to 40, with deaths [sim, 100 fights a cell].
+- The owner's approval and his baton words are recorded in `QUESTIONS.md` and `THE_FIGHT.md`.
+
+**A ticket for RimMandrake code** (not patchable): the rind coat's heat 1.25 is both its Scald protection and a second suit against bolts over plate (8 bolts against 4 [sim]); splitting the two needs a Scald-only stat or a Scald check of its own.
+
+Next, in this order: Fable's attack (quality factors, family shapes, the slug as master key, the size floor for great beasts) answered by numbers; the batons in who-carries-what; attack 2 (running now) on these repairs; the final report.
