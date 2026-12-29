@@ -412,8 +412,8 @@ def t_a_question_reads_one_state_of_the_file(self):
 
 def t_a_long_first_embedding_keeps_its_work(self):
     """On a machine with no graphics card the first embedding takes half an hour (Guardian, 2026-12-28); a restart must not begin again."""
-    LI.open_file(write=True).close()
     db = LI.open_file(write=True)
+    expected = {key for key, in db.execute("SELECT hash FROM vec")}
     db.execute("DELETE FROM vec")
     db.commit()
     db.close()
@@ -423,12 +423,28 @@ def t_a_long_first_embedding_keeps_its_work(self):
         def vectors(self, texts):
             if done:
                 raise RuntimeError("the machine went off")
-            done.append(len(texts))
+            done.extend(texts)
             return super().vectors(texts)
+
     with patch.object(LI, "BATCH", 2), patch.object(LM, "Embedder", Stops):
         with self.assertRaises(RuntimeError):
             LI.embed()
-    self.assertEqual(LI.open_file().execute("SELECT COUNT(*) FROM vec").fetchone()[0], 2)
+    with contextlib.closing(LI.open_file()) as db:
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM vec").fetchone()[0], 2)
+
+    resumed = []
+
+    class Resumes(ToyEmbedder):
+        def vectors(self, texts):
+            resumed.extend(texts)
+            return super().vectors(texts)
+
+    with patch.object(LM, "Embedder", Resumes):
+        LI.embed()
+    self.assertTrue(resumed)
+    self.assertFalse(set(done).intersection(resumed), "Restart embedded a finished text again")
+    with contextlib.closing(LI.open_file()) as db:
+        self.assertEqual({key for key, in db.execute("SELECT hash FROM vec")}, expected)
 
 
 def t_launcher_uses_the_setup_home(self):
