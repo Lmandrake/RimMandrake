@@ -167,3 +167,22 @@ Pull and start `infrastructure/agents/MONOLITH_LORE_JOB.md` beside the balance j
 - **The likely causes of the 29** [measured: counted from the verifiers' causes; one fault can have more than one]: 10 a right line ranked below others; 6 a bare card answer whose topic stands only in the card's question or the agent's about/context fields; 6 a long quote cut at "[...]" before the answer; 5 an alias or other name that was not searched again; 4 a misspelling not matched ("Homstead", "Hoppeless", "Quickgras", "Mo'Evnts"); 3 his words printed without their mark (not canon, replaced, proposed); 2 a table row or a tally that is not indexed.
 - **FOR THE USER**: no conflict in his own words was found (`CONFLICTS.jsonl` is empty) [measured].
 - Not yet done: the held-back run waits until Codex's line `RIMMANDRAKE_QUIZ_THE_LORE_DATABASE_ADVERSARIALLY_AND_MEND_ITS_ANSWERS` is closed. The faults were found at `0a2f994d2f9`, so some may already be mended; ask `./lore` again before you mend.
+
+## Lore exam: 1,000 questions and the end of part 1 before the held-back run, 2026-12-28 7:25 PM PST
+
+- **Round 2** [measured]: 10 more blind writers worked from the mods' shipped defs (label and description). The pool is now **1,325 questions: 1,068 asked, 257 held back** on Monolith, outside git. Every question was asked of the lore file at `0a2f994d2f9`, answered blind, graded and verified.
+- **Grades** [measured]:
+
+| of | RIGHT | WRONG | MISSED | COULD NOT LOOK | faulty question | right line shown, misread |
+|---|---|---|---|---|---|---|
+| 1,000 | 925 | 6 | 46 | 0 | 18 | 5 |
+| 1,068 (end) | 990 | 6 | 46 | 0 | 21 | 5 |
+| of these, the 215 on shipped texts | 188 | 1 | 22 | 0 | 3 | 1 |
+
+- So 990 of the 1,047 sound questions were RIGHT (94.6%) [measured]. On the Truestore pages and his words it was 96.5%; on the shipped texts, 89.5%. There are **52 verified faults** in `infrastructure/state/facts/lore_exam/FAULTS.jsonl`, WRONG first.
+- **The new finding: the shipped game is only partly in `names/game.jsonl`** [measured: each described def's name searched in that file]. 638 of 5,050 described defs are missing. These include **35 mod folders with none of their defs**, among them PawnFlavor (81 defs), ColdStorage (57), Atlas (24), Garments (22), AssailantSalvage (22), TheBazaar, Sarlacc, SolarMirrors, SithLine, KeelHoist, AtmosphericBase, FallLineArrivals, AcousticScanner and UnfinishedLine. TileFeatures has 1 of its 60. The file says it was made from the def dump of 2026-12-27T18:04Z, so those mods were likely not in that game's mod list [guess ~80%]. 15 of the 22 MISSED on shipped texts come from this. The cure is in Codex's hands: `./lore take game` from a dump of a list that holds every mod.
+- **The other causes** (52 faults; one fault can have more than one) [measured, counted from the verifiers' causes]: 13 a right line ranked below others; 11 a quote cut at "[...]" before the answer (the cut keeps the opening, not the words that match); 8 a misspelling not matched ("kelu", "keal hoyst", "aluvial fann", "Homstead"); 6 a topic that stands only in a card's question or the agent's about/context fields; 6 an alias not searched again; 3 his words printed without their mark.
+- The sixth WRONG is new: the War Lab containment cell. The game line is cut at "Nobody is [...]", which drops "Nobody is opening this", and the design-page choices "Burn the cells" and "Leave them" stand above it.
+- **FOR THE USER**: none [measured]: no conflict in his own words was found.
+- **The held-back run waits** until Codex's line `RIMMANDRAKE_QUIZ_THE_LORE_DATABASE_ADVERSARIALLY_AND_MEND_ITS_ANSWERS` is closed. Then the 257 held-back questions are asked once, through the same blind pipeline. That score is the honest one. The tools are in `/Users/mandrake/ClaudeWork/rimmandrake/lore-exam/work/` (`PROGRESS.md` beside it says how).
+- **A tool fault seen on the way**: the trap hook `pgrep-f-self` asks for `pgrep -A`, but macOS `pgrep` has no `-A` ("illegal option"). On the Mac the hook's advice cannot be followed (`.claude/hooks/block_trap_commands.py`). Not mended here: it is outside this run's folder.

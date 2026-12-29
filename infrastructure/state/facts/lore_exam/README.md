@@ -28,7 +28,11 @@ folder and mends the database; Monolith writes only here.
 - A verifier (Opus) checked each WRONG, MISSED and doubted question in the sources: his newest dated words, then the page
   and its source, then the built game.
 
+- Round 2 (260 questions, 215 asked) had 10 more blind writers on the mods' shipped defs: the label and description of
+  each def with a description of over 60 characters, from `src/*/*/**/Defs`.
+
 ## EXAM_RUNS
 
 - 2026-12-28, Monolith: all exam questions asked of the lore file built on Monolith from `0a2f994d2f9`
   (`/Users/mandrake/rm/lore/lore.6.sqlite`). A fault found here may already be mended in a later commit: ask again first.
+- 2026-12-28, Monolith, round 2: the 215 game-text questions, against the same lore file (`0a2f994d2f9`).
