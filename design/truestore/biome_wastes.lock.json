@@ -208,7 +208,7 @@
    }
   },
   {
-   "statement": "No snow falls here (his words of 2026-10-17: \"No precipitation\"), and rain only as \"rare rain\": one of the ways by which the poisons came. OPEN: whether a player ever sees rain here. [HISWORDS:1836] [RULINGS:160]",
+   "statement": "Rain in the Wastes is rare, as in his newest words: \"through dust, rare rain\" (2026-12-28). No snow falls here. This replaces the older blanket \"No precipitation\" ruling. [HISWORDS:1836] [RULINGS:160]",
    "sources": {
     "HISWORDS:1836": {
      "file": "design/truestore/his_words/words.jsonl",
