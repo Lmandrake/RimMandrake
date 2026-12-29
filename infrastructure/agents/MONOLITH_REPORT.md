@@ -214,3 +214,28 @@ All of this is in HanSolo `concepts/Balance/pass_2026-12/`, at `b2e6b57d94` on m
 - **Patches**: 37 files and 997 operations. The checks pass: the XML is well formed, every defName is in the census or the capture, and every value matches its table. Nothing has been loaded in a game. `patches/PATCHES_README.md` lists what is not patched: the bowcaster throw, kinds, the turbolaser recipes, and 4 turret projectiles that conflict.
 - Fable's attack on THE_FIGHT.md has not come by 7:26 PM PST. The rule has now grown by the great-hide line, so an attack should read sec 2 at `b2e6b57d94`.
 - Next: the band-of-N fights against a beast, look.html (the graphs), the fresh-agent attack, and QUESTIONS.md.
+
+## Balance job: the graphs, the attack, the toothpick in band fights, 2026-12-28 8:26 PM PST
+
+All of this is in HanSolo `concepts/Balance/pass_2026-12/` on main, at `6566e4c6e9`. The patches branch `balance-pass-2026-12` is at `12971b7fc8`: 40 files and 992 operations, and its checks PASS [measured].
+
+- **`look.html`**: eleven graphs, each showing then, now and proposed, with two sentences under each and a verdict on every outlier. These patterns pass: P1, P4, P6 (grenades excepted, by name), P9, P10 (with named exceptions), P11, P12, P14, P20 and P21. P7 fails narrowly: the slug rifle at 100 silver is the cause.
+- **The toothpick in band fights** [sim, 100 fights a cell].
+  - Under the plain rule, numbers beat any beast: 20 knives down a krayt in 84 s.
+  - The great-hide rule was **widened** after its first form leaked through a knife's blunt handle. A great hide is a beast of size 4 or more with a hide rated 1.0 or more in some channel. It turns every hit under 20 damage, of any kind, and every hit it is 1.4 or more beyond.
+  - With the widened rule, bands of 5 to 40 knives, bows, revolvers or holdouts never win. 10 slug rifles beat a krayt in 43 s, and 20 spears in 73 s.
+- **Mended during the attack**:
+  - The turret law is now per shot. A sandbag MG had gone from 12 to 4374 a bullet; emplacements now count as one cell, and every bite is written explicitly.
+  - The **stun-lock**: 13 guns carry an extra Stun, and 5 holdouts froze a krayt for ever [sim]. The Core Stun damage def now gets `stunAdaptationTicks` 600, the game's own mechanism.
+  - The simulator fault the attacker found: band fights read an unset bite as 0.
+- **Open** (`ATTACK.md`), next session, by numbers:
+  - the clone-wars blasters at bite 0.6 are the one best gun (an E-5 band in plate beats an E-11 band 288-12 [sim]);
+  - the slug rifle and the blaster pistol cost 100 silver;
+  - a frag grenade downs a krayt in 5;
+  - hits of 20 to 25 damage still wear down great hides;
+  - the rind coat stacks over plate;
+  - the disruptor family is dead;
+  - vibro blades beat beskar.
+  After the repairs, a second attack.
+- The great-hide rule is a hand-over for a RimMandrake code mod: one Harmony prefix on `ArmorUtility.ApplyArmor`. It is not built.
+- Fable's attack on THE_FIGHT.md has not come.
