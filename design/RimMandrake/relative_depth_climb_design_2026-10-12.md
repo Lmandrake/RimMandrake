@@ -1,7 +1,7 @@
 # Relative depth and climbing out — design pass (2026-10-12)
 
 Item: `POND_BED_DESIGN_LAKES_ARE_TALL_CANALS` (BENCH). Design only: no C#, defs, game or bridge were touched.
-Parent: `design/RimMandrake/natural_bodies_as_canals_design_2026-10-11.md` (owner rulings at its end).
+Parent: `old-designs:design/RimMandrake/natural_bodies_as_canals_design_2026-10-11.md` (owner rulings at its end).
 GPT review: `design/RimMandrake/relative_depth_climb_gpt_review_2026-10-12.md`; dispositions are §9 here.
 
 ## 0. Owner's question (verbatim, question-card write-in, 2026-10-12)
@@ -457,7 +457,7 @@ down a pit than a little one. And there can be cases where a large creature can 
 - An attacker strikes across a step exactly when its own body takes that step by 8.1 and 8.2 (cardinal or diagonal). One
   function answers both: `RM_PitTrapMath.BodyTakesStep`, asked by the walked step and by `RM_PitReach`. Equal depths are no step.
 - Up and down are the same read for one body, so two bodies of one size strike each other both ways or not at all. Different
-  sizes can be one-way. Sweep: `design/concepts/FlowWorks/pit_melee_reach/table.txt`.
+  sizes can be one-way. Sweep: `old-designs:design/concepts/FlowWorks/pit_melee_reach/table.txt`.
 - Each body is read at the depth it stands at (on the floor under a deck or a lid, at the surface of water it swims in).
 - A ramp is sloping ground and counts (8.4). A ladder and climbing gear do **not** lengthen reach: they are steps and gear that
   move a body (8.1 "Ladders and ramps are steps", 8.4 a ladder joins "any" depth, which no arm spans), and the climb limit

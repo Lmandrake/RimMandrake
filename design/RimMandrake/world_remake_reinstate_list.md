@@ -123,7 +123,7 @@ neighbour if present, else in About.xml `loadAfter` order. `state` measured 2026
 | UNMEASURED | `sinnamon.moreritualrewards` | More Ritual Rewards | 2582489076 | The Salvation.rid names Sinnamon_Raincalling (removed.md:18), which 'resolves in no dump (dangling everywhere)'. The link from that name to this mod is by prefix only; whether reinstating it restores the reference is UNMEASURED. Matters only for the original .rid. | `ModsConfig.FULL.WAVE1_498_2026-10-19.xml` line 373, after `mandrake.rsw.cuisine`; insert after `mandrake.rsw.cuisine` in today's FULL.LATEST | RETIRED-WAVE2; folder present; not in FULL.LATEST |
 
 `removed.md` = `src/Jawa/ideoligion/The Salvation (PAINT-clean).removed.md`. `register` =
-`design/RimMandrake/retirement_register_wave4_2026-10-20.md`.
+`old-designs:design/RimMandrake/retirement_register_wave4_2026-10-20.md`.
 
 **Ideoligion mods that are active but not on PAINT** (needed beside the MAYBE ideo rows only if the original
 `The Salvation.rid` is loaded; all in FULL.LATEST, per `removed.md`): `vanillaexpanded.vmemese`, `mlie.preceptsandmemes`,

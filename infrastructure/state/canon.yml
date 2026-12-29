@@ -810,7 +810,7 @@ modlist:
   # a dated 562 is a fact, an undated 562 is a landmine. See MODLIST_STAMP_AS_OF_DATES_1.
   superseded_undated: [548, 561, 562, 568, 570, 573, 574, 576, 577, 580]
   not_ours: >
-    587 (design/RimMandrake/save_authoring_pipeline.md:44,:99 and required_mods.md:1259)
+    587 (old-designs:design/RimMandrake/save_authoring_pipeline.md:44,:99 and required_mods.md:1259)
     is GRAVTASM'S save, not ours, and 300–680 (Custom_World.md:115) is a streamer's scale.
     Neither is a competing measurement of our mod list and neither should be "reconciled".
 

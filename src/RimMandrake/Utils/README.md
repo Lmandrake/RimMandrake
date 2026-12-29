@@ -162,7 +162,7 @@ image* capability is retired with no successor. Doctrine:
 
 **Goal:** confirm we can *read and understand* the in-play map inside a RimWorld
 1.6 savegame, and render a quick visual preview from it. Feeds the save-based
-world-authoring pipeline (`design/RimMandrake/save_authoring_pipeline.md`,
+world-authoring pipeline (`old-designs:design/RimMandrake/save_authoring_pipeline.md`,
 `design/RimMandrake/rimworld_file_lore.md`).
 
 ### What it decodes (verified against 03_Gravtasm__starting_save.rws, 1.6.4633)

@@ -33,7 +33,7 @@ once we regenerate."*
    under the ported name, or decide placement by looking; the owner chooses at the repaint.
 3b. **Alpha Biomes mutators and landmarks** (this file never held them; they were stripped in the 2026-10-18
    donor-free copy) map to our ports in `design/RimMandrake/retired_mutators_port_map.json`, explained in
-   `design/RimMandrake/retired_mutators_port_2026-10-19.md`. `src/RimMandrake/Utils/save_donor_rewrite.py
+   `old-designs:design/RimMandrake/retired_mutators_port_2026-10-19.md`. `src/RimMandrake/Utils/save_donor_rewrite.py
    --mutators-only` renames them (and the five above) in a save copy.
 4. Then `jawa/world_commit`, save, and confirm with a grid decode (`tileMutatorDefsDeflate`) that the
    restored names are present.

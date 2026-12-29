@@ -252,9 +252,9 @@ law, not the shipped one.
 | file | change |
 |---|---|
 | `design/RimMandrake/flowworks_mod_definition.md` | §5 budget "five canal cells" → volume + leveling law; §burn "5 days" → D3; ruling 19 "four depths" relabelled in metres |
-| `design/RimMandrake/natural_bodies_as_canals_design_2026-10-11.md` | the 5-unit level and `UnitsPerLevel = 5` removed, old-code §8.1 deleted; §9.6 constants table → metres, cap per D2 |
+| `old-designs:design/RimMandrake/natural_bodies_as_canals_design_2026-10-11.md` | the 5-unit level and `UnitsPerLevel = 5` removed, old-code §8.1 deleted; §9.6 constants table → metres, cap per D2 |
 | `old-designs:design/RimMandrake/liquid_litres_2026-10-16.md` | add the `SquareAreaM2` definition; "level" → notch in prose |
-| `design/RimMandrake/pond_depth_design_2026-10-16.md` | §4 stages in metres; "ankle-deep" → knee-deep |
+| `old-designs:design/RimMandrake/pond_depth_design_2026-10-16.md` | §4 stages in metres; "ankle-deep" → knee-deep |
 | `design/RimMandrake/flowworks_pits_unified_model_2026-10-02.md`, `infrastructure/state/items/PIT_SUPERDEEP_COLLAPSE_1.md`, `design/RimMandrake/pit_superdeep_collapse_spec.md` | D 0..4 named in metres |
 | `design/RimMandrake/relative_depth_climb_design_2026-10-12.md` | climb steps in metres (0.5 m easy, 1 m slow) |
 | `design/RimMandrake/flowworks_northstar_interrogation_2026-10-02.md`, `design/RimMandrake/flowworks_northstar_script_plan_2026-10-02.md`, `design/RimMandrake/flowworks_map_controls_design_2026-10-16.md`, `infrastructure/state/items/FLOWWORKS_BUILD_PROGRAM_1.md` | delete the 5:1 budget |

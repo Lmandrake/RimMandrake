@@ -33,7 +33,7 @@ present upstream (0 absent lines). Nothing to land.
 
 | sha | paths |
 |---|---|
-| `dcd68699b` | `design/Jawa/worldbuilding/biomes/rosters/the_propane_lakes.json`, `old-designs:design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md`, `old-designs:design/RimMandrake/sea_shore_mutator_spec.md`, `design/RimUtinni/vanilla_beast_excision_census.md` — `RM_PropaneLake`→`RM_TheChill` rename follow-through; src on origin has 0 `RM_PropaneLake`, 25 files with `RM_TheChill` |
+| `dcd68699b` | `design/Jawa/worldbuilding/biomes/rosters/the_propane_lakes.json`, `old-designs:design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md`, `old-designs:design/RimMandrake/sea_shore_mutator_spec.md`, `old-designs:design/RimUtinni/vanilla_beast_excision_census.md` — `RM_PropaneLake`→`RM_TheChill` rename follow-through; src on origin has 0 `RM_PropaneLake`, 25 files with `RM_TheChill` |
 
 ## Conflict (origin changed the path since B)
 

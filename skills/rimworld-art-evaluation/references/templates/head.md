@@ -13,7 +13,7 @@ A card reaches you only when both passed or could not be measured; the card prin
 
 - **Envelope** (module `head`): the skull mass is sized and seated to the vanilla head box, and horns, ears and
   lekku stay inside their allowance and the canvas (`src/RimMandrake/Utils/art/head_envelope.json`). The user's rule
-  (`design/RimStarWars/head_envelope_2026-10-20.md`): *"when looking at head art you must center the head regardless
+  (`old-designs:design/RimStarWars/head_envelope_2026-10-20.md`): *"when looking at head art you must center the head regardless
   of additional appendages such as horns, ears, or anything else. The bulk of the head must be searched for detectable
   chins (or bottom of skull mass) vs top of head ignoring these extensions."* Facing-to-facing size is part of it.
 - **Greyscale** (when the card says `skin_tint: yes`): the picture carries no hue. The game's skin shader multiplies

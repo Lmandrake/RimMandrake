@@ -6,7 +6,7 @@ too. Just set up a reusable savegame that shows all of that easily In a grid so 
 things."
 
 The grid, its save `FLOWWORKS_BRIDGE_GRID` and the command that retakes every cell are in
-`design/concepts/FlowWorks/version/bridge_grid.md`. Each picture here holds one cell at half scale. BEFORE is the grid's first
+`old-designs:design/concepts/FlowWorks/version/bridge_grid.md`. Each picture here holds one cell at half scale. BEFORE is the grid's first
 build, on a fresh debug map, with the FlowWorks DLL from before the deck-shadow fix. AFTER is the standing save, with the
 DLL that carries the fix. Both were taken on Steve1.
 

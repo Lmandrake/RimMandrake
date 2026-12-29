@@ -57,7 +57,7 @@ The pit-trap showcase left for 0.2.0; ladders (`sc_ways_out`) and trench cover (
   is the next north-star edit's job, not this stage's.
 - **Breadth** (failure mode 3): only the walk sees every system at once on the full list. `tick_cost` is applicable on
   the floor and the advisory line records the 346 to ~120 TPS drop as the thing to watch.
-- **Drawbridge look** belongs to `design/concepts/FlowWorks_Drawbridge/`. These scenes need a drawbridge only to rise,
+- **Drawbridge look** belongs to `old-designs:design/concepts/FlowWorks_Drawbridge/`. These scenes need a drawbridge only to rise,
   trap and fall; its looks are not judged here.
 - **No 0.1.0 scene stages a raid.** Each moat, trench and island scene orders one placed pawn; its control (drawbridge
   lowered, open ground, the winch that stands) separates the mechanism from a pathing accident.

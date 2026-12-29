@@ -45,7 +45,7 @@ few heads, and the inhuman ones among them. The result decides whether the eyes 
 - **The Facial Animation mod is switched off for our species.** If it were on, its human eyes and mouth would draw
   over every painted head. The switch ships in our mod (item `FACE_OPTOUT_REPAIR_ONLY_AT_HOME`, built at
   `dd394d076b96`). So a painted alien head does not blink or speak today.
-- **The design of 2026-10-21** is `design/RimStarWars/face_art_reassessment_2026-10-21.md`. Its section 7 covers hair,
+- **The design of 2026-10-21** is `old-designs:design/RimStarWars/face_art_reassessment_2026-10-21.md`. Its section 7 covers hair,
   beards and Facial Animation. Its section 5 covers the species with eyes outside the skull (Rakata, with eye stalks).
   The open design item is `FACE_ART_DESIGN_ALIGNING_EARS_AND_HELMETS` ("Re-assess all alien and human face art: design
   only, no work order").

@@ -148,7 +148,7 @@ Its limits are coverage (one mod wired out of dozens; GSS not wired) and its 30%
   `src/RimMandrake/GimmeSomeSlack/northstar/proof_all_20261016T192502.json` (118 PASS / 1 UNMEASURED, 7 min wall), and
   **70 commits touched `src/RimMandrake/GimmeSomeSlack` since 2026-10-17** (`git log --since=2026-10-17`). "Current
   build" moves faster than anyone runs the 7-minute suite.
-- **The design itself is re-opening**: `design/concepts/GimmeSomeSlack/log.md` shows designer sittings on 2026-11-05/06
+- **The design itself is re-opening**: `old-designs:design/concepts/GimmeSomeSlack/log.md` shows designer sittings on 2026-11-05/06
   (stage 1 closed, stage 2 junction look, stage 3 flagship pick), each producing new owed builds (PowerStrip at Modern
   junctions). A mod whose acceptance target moves cannot close on proofs alone.
 - **Regression without isolation**: GSS_WATER_STUB (MX_F60_T15_S0: stubs 0/2 on the fw_gss list, PASS on 10-16 on
@@ -511,7 +511,7 @@ All read-only. [M] = measured here 2026-11-05/06; [D] = documented elsewhere and
 - testq: `src/RimMandrake/Utils/testq/testq.py`, `src/RimMandrake/Utils/testq/wired_mods.json`,
   `D:\ClaudeWork\rimmandrake\testq\done\*.json` (748 jobs), `design/RimMandrake/test_orchestration_two_machines_2026-10-25.md`.
 - GSS: `infrastructure/state/items/GSS_*` (14), `infrastructure/state/live_proofs/GSS_*`,
-  `design/concepts/GimmeSomeSlack/log.md`, `src/RimMandrake/GimmeSomeSlack/northstar/proof_all_20261016T192502.json`.
+  `old-designs:design/concepts/GimmeSomeSlack/log.md`, `src/RimMandrake/GimmeSomeSlack/northstar/proof_all_20261016T192502.json`.
 - Jev: `~/dev/Dispatch/providers/jev/docs/FINDINGS.md`, pinned `docs/typesafe_snapshot/llms-full.txt`, fresh
   `D:\ClaudeWork\rimmandrake\scratch\jev_docs_2026-11-05\llms-full.txt` (Images ~line 16194, Models ~17318, Box ~18448),
   `src/RimMandrake/Utils/modcheck/jev_triage.py`, `design/RimMandrake/Jev_Opportunities.md`.

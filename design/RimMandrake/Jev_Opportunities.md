@@ -94,7 +94,7 @@ Merged from three first-draft entries that asked substantially the same question
 **MEASURED: 130 of 202 live items cite an item id that exists only in `items/closed/`.** Some are
 legitimate history; some are a live item about to be worked against an assumption a closure already
 overturned. Confirmed doc-side instances: `design/MOVING_DUNES_DESIGN.md`,
-`design/RIMPROPERTY_ANIMAL_THEFT_SPEC.md` and `design/RM_GRAFFITI_SCOPE_WIDENING.md` each still read
+`old-designs:design/RIMPROPERTY_ANIMAL_THEFT_SPEC.md` and `old-designs:design/RM_GRAFFITI_SCOPE_WIDENING.md` each still read
 DRAFT/pending while citing a now-closed item.
 
 - **Primitive:** Choice over the *relationship* — `historical mention / active dependency /

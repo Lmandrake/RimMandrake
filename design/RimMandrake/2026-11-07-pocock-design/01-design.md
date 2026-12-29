@@ -173,7 +173,7 @@ a one-line verdict in the digest.
 ### T6. Seams agreed with him before one build: the grey box (tdd's pre-agreed seams, the talk's thesis) [pre]
 
 - **Module:** one upcoming rebuild with a real logic core. Candidate: the FlowWorks drawbridge under option B
-  (`design/concepts/FlowWorks_Drawbridge/`, sitting 1 of 2026-11-03: the mechanics exist, option B replaces the
+  (`old-designs:design/concepts/FlowWorks_Drawbridge/`, sitting 1 of 2026-11-03: the mechanics exist, option B replaces the
   upright-leaf contract the 78 art files were made for, so a seam between leaf state and its drawing is about to move).
 - **What it does:** an agent drafts a one-page seam map (three to five seams; for each, the interface with its
   invariants, ordering and error modes, what a test there catches and misses, drawn as a picture and a table). He reacts

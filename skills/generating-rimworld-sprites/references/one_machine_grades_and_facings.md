@@ -29,8 +29,8 @@ The user's names, from Wrecked to new: **Wrecked, Kludged, Refurbished, Pristine
 grade. Wrecked Machines calls the fourth level **Original**; its picture is the Pristine picture.
 
 The user's guidance for each grade, and the improved prompts that drew them, are in
-`design/concepts/FlowWorks/version/next_version/works_four_levels_guidance_2026-11-30.md` and
-`design/concepts/FlowWorks/version/next_version/art_tar_refinery_four_levels_2026-11-30.md`. In short:
+`old-designs:design/concepts/FlowWorks/version/next_version/works_four_levels_guidance_2026-11-30.md` and
+`old-designs:design/concepts/FlowWorks/version/next_version/art_tar_refinery_four_levels_2026-11-30.md`. In short:
 
 - **Wrecked:** the whole surface is ruined (rust, soot, dents), named key parts are GONE, big dark holes, nothing lit.
 - **Kludged:** each wound of the wreck has a WRONG fix in the same place (a wrong-colour plate, a hose for a pipe, a
@@ -288,7 +288,7 @@ The user, about 10:36 PM PST 2026-11-30: "For the smelter art, you should not en
   one colour, solid with occasional pulses. Pristine: steady and clean. Wrecked: cold and dark.
 
 The method (the smelter, `src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/lights.py`; result page
-`design/concepts/WreckedMachines/version/next_version/art_smelter_lights_2026-11-30.md`):
+`old-designs:design/concepts/WreckedMachines/version/next_version/art_smelter_lights_2026-11-30.md`):
 
 1. The lit picture is the suggestion. It shows where each light is and how it looks when on. Keep it on disk.
 2. One edit draws the COLD picture: the same machine with no flame, glow or smoke, and every light a dark fixture. Where

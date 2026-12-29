@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **3023 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **2609 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -3064,12 +3064,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `MOVED.md` | These pages are now the Truestore: read `design/truestore/`, first its `INDEX.md` | — |
 
-### `design/concepts/`
-
-| doc | title | status |
-|---|---|---|
-| `CLEANSE_PLAN_OWNER_2026-11-17.md` | The Designer Cleanse proposals are THE PLAN (owner, 2026-11-17, 9:04 PM PST) | — |
-
 ### `design/concepts/Abyss/`
 
 | doc | title | status |
@@ -3116,34 +3110,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `admission_proposal.md` | ColdStorage: admission at intake, and a PROPOSED split of Design Version 0.1.0 | — |
-| `journal.md` | ColdStorage: journal | — |
-| `log.md` | ColdStorage: the questions to him and his answers (verbatim) | — |
 | `plan.md` | ColdStorage 0.1.0: plan | — |
-| `root.md` | ColdStorage adopted root | — |
-| `sheet.md` | ColdStorage 0.1.0 | — |
-
-### `design/concepts/ColdStorage/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | ColdStorage 0.1.0 | — |
-
-### `design/concepts/ColdStorage/version/`
-
-| doc | title | status |
-|---|---|---|
-| `bundle_0_1_0.md` | ColdStorage 0.1.0: the kept tickets, for one worker | — |
-| `readiness.md` | ColdStorage 0.1.0 pipeline readiness | — |
-
-### `design/concepts/ColdStorage/version/art_judge/carbon_line_2026-12-02/`
-
-| doc | title | status |
-|---|---|---|
-| `judge_verdict.md` | Carbon-freezing art: judge verdict (2026-12-02) | — |
-| `judge_verdict_v2.md` | Judge verdict v2: RSW_CarbonFreezingPress (south, east, north) | — |
-| `judge_verdict_v3.md` | Judge verdict v3: RSW_CarbonFreezingPress east and north | — |
-| `judge_verdict_v4.md` | Judge verdict v4: RSW_CarbonFreezingPress_north.png | — |
 
 ### `design/concepts/Contagion/`
 
@@ -3157,375 +3124,38 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `design.md` | The Cracked Lands: read the Truestore | — |
 
-### `design/concepts/DeepDrill/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | Helixien vent locations | — |
-
 ### `design/concepts/DirectSun/`
 
 | doc | title | status |
 |---|---|---|
-| `admission_proposal.md` | DirectSun: admission at intake, and a PROPOSED vision and bars for Design Version 0.1.0 | — |
-| `journal.md` | DirectSun: journal | — |
 | `plan.md` | Direct Sun 0.1.0: the plan | — |
-| `root.md` | DirectSun adopted root | — |
-| `sheet.md` | Direct Sun, Design Version 0.1.0: the sheet | — |
-
-### `design/concepts/DirectSun/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Direct Sun, Design Version 0.1.0: the sheet | — |
 
 ### `design/concepts/DirectSun/version/`
 
 | doc | title | status |
 |---|---|---|
 | `bars.md` | DirectSun 0.1.0: the bars, locked as they stood on 2026-12-05 | — |
-| `build_state.md` | DirectSun 0.1.0: build state (the mod-built census) | — |
-| `bundle_0_1_0.md` | DirectSun 0.1.0: the one bundle | — |
 | `live_plan.md` | Live plan: DirectSun 0.1.0 | — |
-| `polish.md` | DirectSun polish list | — |
-| `readiness.md` | DirectSun 0.1.0 pipeline readiness | — |
-
-### `design/concepts/DirectSun/version/criterion_repairs/`
-
-| doc | title | status |
-|---|---|---|
-| `bar_texts_2026-12-11.md` | DirectSun 0.1.0: repair of two contradictory bar texts | — |
-
-### `design/concepts/DirectSun/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | DirectSun 0.1.0 in-game acceptance, visit 1 (Steve2) | — |
-
-### `design/concepts/DirectSun/version/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | DirectSun 0.1.0 in-game acceptance, visit 2 (ArchSmall) | — |
-
-### `design/concepts/EnvironmentalHazards/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | Fast spoilage on living mat | — |
-
-### `design/concepts/ExplosiveGrowth/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | Growth by water and light | — |
 
 ### `design/concepts/ExplosiveKnockback/`
 
 | doc | title | status |
 |---|---|---|
-| `journal.md` | Explosive Knockback: journal | — |
-| `park_summary.md` | ExplosiveKnockback: locked (stage 5) | — |
 | `plan.md` | Explosive Knockback: plan (stage 3) | — |
-| `sheet.md` | Explosive Knockback: every blast in RimWorld now throws what it hits | — |
-| `ticket_sweep_2026-11-22.md` | Explosive Knockback: ticket sweep, 2026-11-22 | — |
-
-### `design/concepts/ExplosiveKnockback/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Explosive Knockback: every blast in RimWorld now throws what it hits | — |
-
-### `design/concepts/ExplosiveKnockback/ledger/views/`
-
-| doc | title | status |
-|---|---|---|
-| `closed_0.1.0.md` | ExplosiveKnockback — closed in Design Version 0.1.0 (54) | — |
-| `closed_0.2.0.md` | ExplosiveKnockback — closed in Design Version 0.2.0 (2) | — |
-| `closed_0.3.0.md` | ExplosiveKnockback — closed in Design Version 0.3.0 (0) | — |
-| `history.md` | ExplosiveKnockback — mod ledger history (998 events, merged across shards) | — |
-| `state.md` | ExplosiveKnockback — mod ledger packet | — |
 
 ### `design/concepts/ExplosiveKnockback/version/`
 
 | doc | title | status |
 |---|---|---|
 | `bars.md` | ExplosiveKnockback 0.3.0: the bars, locked as they stood on 2026-12-06 | — |
-| `build_state.md` | Explosive Knockback 0.3.0: build state (census) | — |
-| `gaps_sorted.md` | Explosive Knockback 0.1.0: open judge gaps, sorted | — |
 | `live_plan.md` | Live plan: ExplosiveKnockback 0.3.0 | — |
 | `polish.md` | Explosive Knockback: Polish list | — |
-| `readiness.md` | ExplosiveKnockback 0.3.0 pipeline readiness | — |
-| `test_table.md` | Explosive Knockback 0.2.0: test-and-stage table | — |
-| `vision.md` | Explosive Knockback: the vision (0.1.0, and the 0.2.0 delta below) | — |
-
-### `design/concepts/ExplosiveKnockback/version/blind_challenge/`
-
-| doc | title | status |
-|---|---|---|
-| `FORMAT_NOTES.md` | Blind challenge (Stages 4 and 5): format notes from the first run | — |
-
-### `design/concepts/ExplosiveKnockback/version/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | — | — |
-
-### `design/concepts/ExplosiveKnockback/version/criterion_repairs/sc_barrage_perf_2026-11-15/`
-
-| doc | title | status |
-|---|---|---|
-| `FINDINGS.md` | sc_barrage_perf criterion repair, step 1: the mod-off spikes land inside the event window | — |
-| `RECERTIFY.md` | Re-certify ExplosiveKnockback's tree with the barrage bar read as the p99 frame in the window | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/road_back_2026-11-25/`
-
-| doc | title | status |
-|---|---|---|
-| `emp_cloud_explained.md` | The pale cloud over the EMP pad (RIMMANDRAKE_EXPLAIN_KNOCKBACK_PALE_CLOUD_OVER_EMP_PAD), ArchSmall, 2026-11-25 | — |
-| `storeroom_pit_class.md` | The storeroom-pit deaths (RIMMANDRAKE_CLASS_KNOCKBACK_SHELL_KILLS_COLONIST_TWO_OF_FIVE_RUNS), ArchSmall, 2026-11-25 | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/road_back_2026-11-25/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `hunt_good_unmoved_2026-11-25.md` | Hunt RIMMANDRAKE_HUNT_KNOCKBACK_GOOD_UNMOVED_LONG_BATCH_THREE_SIGHTINGS: the sitting of 2026-11-25 (ArchSmall) | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/road_back_2026-11-25/evidence/hunt_batches_2026-11-26/`
-
-| doc | title | status |
-|---|---|---|
-| `HUNT_STEP.md` | Hunt step: long batches with no model, SteveDesktop lane (2026-11-26) | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.3.0 — in-game acceptance visit 1 (run three) | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.3.0 — in-game acceptance visit 2 (run five) | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_2/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `art_judge_ied_flash_dust_10.md` | Look 10 (fresh judge): sc_ied_flash_dust, run ied_dust_shadowfix_z140 | — |
-| `art_judge_sc_blast_show.md` | Art judge record: sc_blast_show (Explosive Knockback, in-game visit 2) | — |
-| `art_judge_sc_blast_show_2.md` | Art judge record: sc_blast_show, second blind judge | — |
-| `art_judge_sc_blast_show_3.md` | Art judge record: sc_blast_show, look 3 (fresh, blind judge) | — |
-| `art_judge_sc_blast_show_4.md` | Art judge record: sc_blast_show, look 4 (fresh judge, Opus 5.5) | — |
-| `art_judge_sc_blast_show_5.md` | Art judge record: sc_blast_show, look 5 (fresh judge) | — |
-| `art_judge_sc_blast_show_6.md` | Art judge record: sc_blast_show, look 6 (fresh judge) | — |
-| `art_judge_sc_blast_show_7.md` | Art judge record: sc_blast_show, look 7 (fresh judge) | — |
-| `art_judge_sc_blast_show_8.md` | Art judge record: sc_blast_show, look 8 (fresh judge) | — |
-| `art_judge_sc_blast_show_9.md` | Art judge record: sc_blast_show, look 9 (fresh judge) | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.3.0 — in-game acceptance visit 3 (run two) | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.3.0 — in-game acceptance visit 4 | — |
-| `polish.md` | ExplosiveKnockback 0.3.0 visit 4: polish lines | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_4/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `art_judge_sc_blast_show.md` | Art judge record: sc_blast_show (Explosive Knockback 0.3.0, in-game visit 4) | — |
-| `art_judge_sc_settings_sweep_show_switches.md` | Art judge record: sc_settings_sweep_show_switches (Explosive Knockback 0.3.0, in-game visit 4) | — |
-| `art_judge_scar_fix.md` | Art judge record: blast scar size cut behind walls (Explosive Knockback 0.3.0, in-game visit 4) | — |
-| `look_scar_section_corner.md` | — | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.3.0 — in-game acceptance visit 5 | — |
-| `polish.md` | ExplosiveKnockback 0.3.0 visit 5: polish (blocks nothing) | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_5/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `art_judge_sc_blast_show.md` | Art judge, sc_blast_show, Explosive Knockback 0.3.0, in-game visit 5 | — |
-| `art_judge_sc_settings_sweep_show_switches.md` | Art judge: sc_settings_sweep_show_switches (Explosive Knockback 0.3.0, in-game visit 5) | — |
-| `look_scar_section_corner.md` | Look: sc_scar_section_corner (Explosive Knockback 0.3.0, in-game visit 5) | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_6/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.3.0 — in-game acceptance visit 6 | — |
-
-### `design/concepts/ExplosiveKnockback/version/in_game/visit_6/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `art_judge_sc_blast_show.md` | — | — |
-| `art_judge_sc_blast_show_2.md` | — | — |
-| `art_judge_sc_settings_sweep_show_switches.md` | — | — |
-| `art_judge_sc_settings_sweep_show_switches_2.md` | — | — |
-| `art_judge_sc_settings_sweep_show_switches_3.md` | — | — |
-| `ignition_smoke_seam_probe.md` | Ignition smoke "stopping at section edges": a capture artefact of the off-screen texture render | — |
 
 ### `design/concepts/ExplosiveKnockback/version/next_version/`
 
 | doc | title | status |
 |---|---|---|
 | `scope_proposal_0.3.0.md` | Explosive Knockback 0.3.0 scope | — |
-| `tickets.md` | Tickets the Conductor sorted to ExplosiveKnockback's next version | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | ExplosiveKnockback 0.1.0: the bars, locked as they stood on 2026-11-13 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Explosive Knockback 0.1.0 — blind challenge, cycle 1 (pilot) | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/blind_challenge/cycle_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Explosive Knockback 0.1.0 — blind challenge, cycle 2 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/blind_challenge/cycle_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — blind challenge cycle 3 (visit 1, cycle 1 of the visit) | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/blind_challenge/cycle_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — blind challenge cycle 4 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/blind_challenge/cycle_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0, blind challenge cycle 5 (judge-1794890427) | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/blind_challenge/cycle_6/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0, blind challenge cycle 6 (run judge-1795437145) | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — in-game acceptance, visit 1 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — in-game acceptance, visit 2 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — in-game acceptance, visit 3 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/in_game/visit_3/pilot_walk_raid_20261116/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — the walk's frame row on the smallest list (Test Pilot during visit 3; this folder was visit_4/ until 2026-11-16 ~12:23 PM PST, moved: only the Stage 6 driver opens a visit) | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/in_game/visit_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — in-game acceptance, visit 4 | — |
-| `polish.md` | — | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/in_game/visit_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — in-game acceptance, visit 5 | — |
-| `polish.md` | Polish (visit 5) | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/in_game/visit_6/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.1.0 — in-game acceptance, visit 6 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.1.0/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | ExplosiveKnockback 0.1.0: walk brief, arrival 1 | — |
-| `arrival_2.md` | ExplosiveKnockback 0.1.0: walk brief, arrival 2 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.2.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | ExplosiveKnockback 0.2.0: the bars, locked as they stood on 2026-11-24 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.2.0/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.2.0 — blind challenge, cycle 1 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.2.0/blind_challenge/cycle_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.2.0, blind challenge cycle 2 (judge-1795662842) | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.2.0/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.2.0 — in-game acceptance, visit 1 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.2.0/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.2.0 — in-game acceptance, visit 2 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.2.0/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | ExplosiveKnockback 0.2.0: in-game acceptance, visit 3 | — |
-
-### `design/concepts/ExplosiveKnockback/version/previous/0.2.0/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | ExplosiveKnockback 0.2.0: walk brief, arrival 1 | — |
-
-### `design/concepts/ExplosiveKnockback/version/rescue_2026-11-17/`
-
-| doc | title | status |
-|---|---|---|
-| `inventions_sheet.md` | Explosive Knockback 0.1.0: the rescue sheet (11:12 AM PST 2026-11-17) | — |
-| `tickets_sorted.md` | Explosive Knockback: the 51 open ledger items that name it, sorted (2026-11-17, the Fable Rescue) | — |
 
 ### `design/concepts/Faces/`
 
@@ -3555,434 +3185,30 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `journal.md` | FlowWorks: journal | — |
-| `log.md` | FlowWorks Designer log | — |
 | `plan.md` | FlowWorks: plan (Designer stage 3, run rm-role-designer-1793863469, 2026-11-05) | — |
-| `sheet.md` | FlowWorks: deadly earthworks, and the liquids that fill them | — |
-| `ticket_sweep_2026-11-22.md` | FlowWorks ticket sweep, 2026-11-22 | — |
-| `turn_01.md` | FlowWorks, Designer turn 1 (stage 1: what is the mod) | — |
-| `turn_02.md` | FlowWorks, turn 2: the edges of your three raid scenes (run rm-role-designer-1793843896) | — |
-
-### `design/concepts/FlowWorks/ledger/views/`
-
-| doc | title | status |
-|---|---|---|
-| `closed_0.1.0.md` | FlowWorks — closed in Design Version 0.1.0 (188) | — |
-| `closed_0.2.0.md` | FlowWorks — closed in Design Version 0.2.0 (57) | — |
-| `history.md` | FlowWorks — mod ledger history (2336 events, merged across shards) | — |
-| `state.md` | FlowWorks — mod ledger packet | — |
 
 ### `design/concepts/FlowWorks/version/`
 
 | doc | title | status |
 |---|---|---|
 | `bars.md` | FlowWorks 0.2.0: the bars, locked as they stood on 2026-11-30 | — |
-| `bridge_grid.md` | The bridge and jetty grid: one standing save for every later look at FlowWorks' bridges | — |
-| `build_state.md` | FlowWorks 0.2.0: the build state (a census of the code) | — |
-| `bundle_0_2_0.md` | FlowWorks 0.2.0: the one bundle for the Stage 3 builder | — |
-| `gaps_sorted.md` | FlowWorks 0.1.0: open judge gaps, sorted | — |
 | `live_plan.md` | Live plan: FlowWorks 0.2.0 | — |
-| `polish.md` | FlowWorks: Polish list | — |
-| `readiness.md` | FlowWorks 0.2.0 pipeline readiness | — |
-| `test_table.md` | FlowWorks 0.1.0: test-and-stage table | — |
-| `vision.md` | FlowWorks 0.1.0: the vision | — |
-| `water_look_research.md` | FlowWorks water look: how 2D top-down art makes water read as water | — |
-| `why_still_0_1_0_2026-11-28.md` | FlowWorks 0.1.0: what it works on, what "51 runs" counts, and the shortest path to his walk (2026-11-28) | — |
-
-### `design/concepts/FlowWorks/version/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.2.0 blind challenge, cycle 1 | — |
-
-### `design/concepts/FlowWorks/version/blind_challenge/cycle_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.2.0 blind challenge, cycle 2 (judge-1796608921) | — |
-
-### `design/concepts/FlowWorks/version/evidence/lake_floors_20261126/`
-
-| doc | title | status |
-|---|---|---|
-| `JUDGE_lake_floors_20261126.md` | Judge verdict: lake-floor variety (R11), 2026-11-26 | — |
-
-### `design/concepts/FlowWorks/version/fast_adds/`
-
-| doc | title | status |
-|---|---|---|
-| `only_water_based_liquids_dampen_ground.md` | Only water-based liquids dampen the ground | — |
-
-### `design/concepts/FlowWorks/version/in_game/`
-
-| doc | title | status |
-|---|---|---|
-| `readiness_visit_10_20261124.md` | Is the pipeline ready for FlowWorks 0.1.0's in-game visit 10? | — |
-| `readiness_visit_12_20261124.md` | Is the pipeline ready for the next in-game visit of FlowWorks 0.1.0? | — |
-| `readiness_visit_2_20261119.md` | Is the pipeline ready for FlowWorks 0.1.0's move to Stage 6 (in-game visit 2) by the game-only road? | — |
-
-### `design/concepts/FlowWorks/version/in_game/jetty_seams_20261125/`
-
-| doc | title | status |
-|---|---|---|
-| `offline_judge_verdict.md` | Jetty seam fix: art judge verdict (2026-11-25, blind judge, claude-opus-5-5) | — |
-
-### `design/concepts/FlowWorks/version/in_game/jetty_seams_20261126/`
-
-| doc | title | status |
-|---|---|---|
-| `art_judge_verdict.md` | Blind art judge verdict: FlowWorks jetty seams (16 jetties) | — |
-
-### `design/concepts/FlowWorks/version/in_game/rope_bridge_20261126/`
-
-| doc | title | status |
-|---|---|---|
-| `art_judge_verdict.md` | Rope suspension bridge redraw - blind judge verdict (2026-11-26) | — |
-
-### `design/concepts/FlowWorks/version/in_game/scrapper_pipe_20261126/`
-
-| doc | title | status |
-|---|---|---|
-| `art_judge_verdict.md` | — | — |
-
-### `design/concepts/FlowWorks/version/in_game/testpilot_20261123/`
-
-| doc | title | status |
-|---|---|---|
-| `PROGRESS.md` | Test pilot sitting: RIMMANDRAKE_HOLD_FLOWWORKS_PIT_PRISONERS_THREE_CAPTURE_FAULTS | — |
-
-### `design/concepts/FlowWorks/version/in_game/timber_bridge_20261126/`
-
-| doc | title | status |
-|---|---|---|
-| `art_judge_verdict.md` | Art judge verdict: timber bridge redraw (RIMMANDRAKE_REDRAW_TIMBER_BRIDGE_FROM_HIS_THREE_PHOTOS) | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.2.0, in-game visit 1 (run two) | — |
-| `walk_stations.md` | FlowWorks walk map: the stations and their signs | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_1/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.2.0 — in-game visit 2 (run two, ArchSmall) | — |
-| `early_look_grid_key.md` | FlowWorks 0.2.0 early look: grid key (visit 2) | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_2/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_2/evidence/walk/`
-
-| doc | title | status |
-|---|---|---|
-| `stations.md` | FlowWorks walk map: the stations and their signs | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.2.0, in-game visit 3 (Stage 6) | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.2.0 — in-game visit 4 (run two, BENCH detached, Steve1) | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.2.0 — in-game visit 5 (run three, BENCH detached, ArchSmall) | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_5/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/in_game/visit_5/evidence/bigpit_sitting_map_site_fault/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/in_game/water_drill_20261125/`
-
-| doc | title | status |
-|---|---|---|
-| `JUDGE_water_looks_20261126.md` | Judge: FlowWorks water looks in situ, 2026-11-26 (delegated look, first and full inspection) | — |
-| `NOTES.md` | FlowWorks water look drill, 2026-11-25 (RIMMANDRAKE_DRILL_FLOWWORKS_WATER_LAYERS_HE_SAW_STACKED_BLUE) | — |
-
-### `design/concepts/FlowWorks/version/moat_geometry/`
-
-| doc | title | status |
-|---|---|---|
-| `DECISION.md` | The flagship moat: decision (for the Conductor), 2026-11-23 | — |
-| `sweep_result.md` | Flagship moat: region map (sweep.py) | — |
 
 ### `design/concepts/FlowWorks/version/next_version/`
 
 | doc | title | status |
 |---|---|---|
-| `advancing_water_front_2026-12-12.md` | The advancing edge of water reads as flow (an idea for the next version) | — |
-| `art_fountain_three_aligned_2026-11-29.md` | FlowWorks fountain: the three designs as alternatives, their basins in one place (2026-11-29) | — |
-| `art_one_machine_three_states_2026-11-29.md` | One machine, three states, four facings: the method, proved on the tar refinery | — |
-| `art_pick_images_2026-11-29.md` | FlowWorks art of 2026-11-29: one clean pick image for each sheet | — |
-| `art_picks_2026-11-29.md` | FlowWorks art picks of 2026-11-29: what was installed, and what waits for the next version | — |
-| `art_redraw_tank_futuristic_2026-11-29.md` | FlowWorks: the Futuristic liquid tank redrawn without the bar that never moves (2026-11-29) | — |
-| `art_redraws_2026-11-29.md` | FlowWorks art redraws by his notes on his picks, 2026-11-29 | — |
-| `art_redraws_2026-11-30.md` | FlowWorks art of the morning of 2026-11-30: the railing in the game, the railing redrawn, his picks, the reels | — |
-| `art_sheets_2026-11-29.md` | FlowWorks art pick sheets of 2026-11-29: served, one picture each | — |
-| `art_tar_refinery_clamp_fix_2026-11-30.md` | The tar refinery's Repaired C-clamp grips in the east, north and west facings | — |
-| `art_tar_refinery_clamps_hold_2026-11-30.md` | Every clamp on the tar refinery presses two things together | — |
-| `art_tar_refinery_facings_2026-11-30.md` | The tar refinery's Kludged and Repaired levels in the east, north and west facings, by his sheet method | — |
-| `art_tar_refinery_four_levels_2026-11-30.md` | The tar refinery at four levels, redrawn by his guidance of 2026-11-30 | — |
-| `art_tar_refinery_refine_2026-11-30.md` | The tar refinery's four levels, refined, and the first step on the rotations | — |
 | `fountain_design_2026-11-30.md` | The FlowWorks fountain as a showpiece: design in progress (2026-11-30) | — |
 | `fountain_offline_proof_2026-11-30.md` | The FlowWorks fountain's moving liquid, proven offline in Python (2026-11-30) | — |
-| `fountain_painterly_2026-11-30.md` | Painterly fountain liquid study (2026-11-30) | — |
 | `fountain_round2_2026-11-30.md` | FlowWorks fountain previews, round two (2026-11-30) | — |
 | `pipes_at_pits_offline_study_2026-11-30.md` | Pipes at pits, the buried pipe, the liquid intake and the pump: the offline study (2026-11-30) | — |
 | `scope_proposal_0.2.0.md` | FlowWorks 0.2.0 scope proposal | — |
-| `works_four_levels_guidance_2026-11-30.md` | The four works of FlowWorks: his guidance for the four levels (2026-11-30) | — |
-
-### `design/concepts/FlowWorks/version/pit_edge_joins/`
-
-| doc | title | status |
-|---|---|---|
-| `codex_prompt.md` | Graphics review: the joins of a top-down stepped pit (FlowWorks, RimWorld mod) | — |
-| `codex_prompt_2.md` | Graphics review 2: the AFTER renders of the new pit-join rules (FlowWorks) | — |
-| `codex_review.md` | Codex graphics review 1: station 1 pit joins (FlowWorks walk of 2026-12-12) | — |
-| `codex_review_2.md` | Codex graphics review 2: the AFTER renders (2026-12-12) | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | FlowWorks 0.1.0: the bars, locked as they stood on 2026-11-13 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — blind offline challenge, cycle 1 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/blind_challenge/cycle_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — blind challenge, cycle 2 (run judge-1794833810) | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/blind_challenge/cycle_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — blind challenge cycle 3 (visit 2, cycle 2 of it) | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/blind_challenge/cycle_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0, blind challenge cycle 4 (run judge-1795134433) | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/blind_challenge/cycle_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 blind challenge, cycle 5 (judge run judge-1795794888) | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 1 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_1/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_10/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 10 | — |
-| `polish.md` | — | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_10/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_11/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 11 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_12/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 12 | — |
-| `polish.md` | FlowWorks visit 12: polish lines (a record; nobody works these) | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_13/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0, in-game acceptance visit 13 (ArchBig, Archmagi) | — |
-| `polish.md` | FlowWorks visit 13: polish lines (records only; nobody works them) | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_13/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_14/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0, in-game acceptance visit 14 (ArchBig, Archmagi) | — |
-| `polish.md` | — | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_14/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 2 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_2/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 3 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_3/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 4 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_4/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 5 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_6/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 6 | — |
-| `fill_stall_repair.md` | SB_islands_restore_reach "fill job stall": a slow worker, repaired in the scene | — |
-| `polish.md` | FlowWorks visit 6 polish | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_7/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 7 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_8/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 8 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_8/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_9/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | FlowWorks 0.1.0 — in-game acceptance, visit 9 | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/in_game/visit_9/evidence/bigpit/`
-
-| doc | title | status |
-|---|---|---|
-| `BIG_PIT_KEY.md` | Big-pit key | — |
-
-### `design/concepts/FlowWorks/version/previous/0.1.0/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | FlowWorks 0.1.0: walk brief, arrival 1 | — |
-| `arrival_2.md` | FlowWorks 0.1.0: walk brief, arrival 2 | — |
-| `arrival_3.md` | FlowWorks 0.1.0: walk brief, arrival 3 | — |
-| `arrival_4.md` | FlowWorks 0.1.0: walk brief, arrival 4 | — |
-| `arrival_5.md` | FlowWorks 0.1.0: walk brief, arrival 5 | — |
 
 ### `design/concepts/FlowWorks/version/walk_brief/`
 
 | doc | title | status |
 |---|---|---|
-| `arrival_4.md` | FlowWorks 0.2.0 walk brief | — |
 | `station_principles.md` | FlowWorks walk map: what it must show (0.1.0, and the 0.2.0 additions), and where the old stations went | — |
-| `walk_2_bar_gaps.md` | FlowWorks 0.1.0: bar gaps that his walk of 2026-11-22 found | — |
-| `walk_2_result.md` | FlowWorks 0.1.0: walk 2 result, NOT PASSED | — |
-| `walk_4_result.md` | FlowWorks 0.1.0: walk 4 result, NOT PASSED | — |
-| `walk_5_result.md` | FlowWorks 0.1.0: walk 5 result, PASSED with a polish list | — |
-
-### `design/concepts/FlowWorks/version/walk_looks_20261212/`
-
-| doc | title | status |
-|---|---|---|
-| `brief.md` | Job: FlowWorks walk faults of look: the buried pipe at a pit, the network monitor, the fountain (Codex reviews and draws) | — |
-| `codex_fountain_review.md` | Codex review of the fountain (walk of FlowWorks 0.2.0, 2026-12-12) | — |
-
-### `design/concepts/FlowWorks_Drawbridge/`
-
-| doc | title | status |
-|---|---|---|
-| `log.md` | FlowWorks drawbridge: Designer log | — |
-| `sheet.md` | FlowWorks drawbridge: raised look, motion, and working it | — |
-| `sitting_01_brief.md` | Drawbridge: what a human must see before Relentless may call it done | — |
 
 ### `design/concepts/ForsakenVaults/`
 
@@ -4000,99 +3226,16 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `journal.md` | Gimme Some Slack: journal | — |
-| `log.md` | GimmeSomeSlack: the Designer's log | — |
-| `park_summary.md` | RimMandrake/GimmeSomeSlack: locked (stage 5) | — |
 | `plan.md` | Gimme Some Slack: plan (stage 3) | — |
 | `sheet.md` | Gimme Some Slack: every conduit is a too-long extension cord | — |
-| `sitting_01_brief.md` | The Designer, sitting 1: GimmeSomeSlack | — |
-| `ticket_sweep_2026-11-22.md` | Gimme Some Slack ticket sweep, 2026-11-22 | — |
-| `turn_01.md` | Gimme Some Slack, Designer turn 1 (stage 1: what is the mod) | — |
-| `turn_02.md` | Gimme Some Slack, Designer turn 2 (stage 1 closed: the root as you corrected it) | — |
-| `turn_03.md` | Gimme Some Slack, Designer turn 3 (stage 2: one question) | — |
-| `turn_04.md` | Gimme Some Slack, Designer turn 4 (stage 2: one question) | — |
-| `turn_05.md` | Gimme Some Slack, Designer turn 5 (stage 2: one question) | — |
-
-### `design/concepts/GimmeSomeSlack/ledger/views/`
-
-| doc | title | status |
-|---|---|---|
-| `closed_0.1.0.md` | GimmeSomeSlack — closed in Design Version 0.1.0 (63) | — |
-| `closed_0.1.1.md` | GimmeSomeSlack — closed in Design Version 0.1.1 (0) | — |
-| `closed_0.2.0.md` | GimmeSomeSlack — closed in Design Version 0.2.0 (0) | — |
-| `closed_0.3.0.md` | GimmeSomeSlack — closed in Design Version 0.3.0 (0) | — |
-| `closed_0.4.0.md` | GimmeSomeSlack — closed in Design Version 0.4.0 (0) | — |
-| `history.md` | GimmeSomeSlack — mod ledger history (888 events, merged across shards) | — |
-| `state.md` | GimmeSomeSlack — mod ledger packet | — |
-
-### `design/concepts/GimmeSomeSlack/owner_captures/`
-
-| doc | title | status |
-|---|---|---|
-| `pole_base_redraw_judge_verdict_20261204.md` | Pole base redraw: judge verdict (2026-12-04) | — |
 
 ### `design/concepts/GimmeSomeSlack/version/`
 
 | doc | title | status |
 |---|---|---|
 | `bars.md` | GimmeSomeSlack 0.4.0: the bars, locked as they stood on 2026-12-06 | — |
-| `build_state.md` | Gimme Some Slack 0.4.0: build state (independent code census) | — |
-| `gaps_sorted.md` | Gimme Some Slack 0.1.0: open judge gaps, sorted | — |
 | `live_plan.md` | Live plan: GimmeSomeSlack 0.4.0 | — |
-| `polish.md` | Gimme Some Slack: Polish list | — |
-| `readiness.md` | GimmeSomeSlack 0.4.0 pipeline readiness | — |
-| `readiness_0_3_0_preflight_to_build_20261130.md` | Is the pipeline ready for Gimme Some Slack 0.3.0 to run forward (Preflight, Offline build, blind challenge, first in-game visit)? | — |
-| `test_table.md` | Gimme Some Slack 0.4.0: test-and-stage table | — |
 | `vision.md` | Gimme Some Slack: the vision (0.1.0, and the 0.2.0, 0.3.0 and 0.4.0 deltas below) | — |
-
-### `design/concepts/GimmeSomeSlack/version/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.4.0 — blind challenge, cycle 1 (judge-1796606538) | — |
-
-### `design/concepts/GimmeSomeSlack/version/blind_challenge/cycle_6_judge-1794822890/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0 — blind challenge cycle 6 (judge-1794822890) | — |
-
-### `design/concepts/GimmeSomeSlack/version/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `wire_jobs_offline_2026-12-12.md` | Offline wire-job decider investigation | — |
-
-### `design/concepts/GimmeSomeSlack/version/evidence/fallen_curve_20261130/`
-
-| doc | title | status |
-|---|---|---|
-| `judge_reading.md` | sc_fallen_wire_curve_look: blind judge reading, 2026-11-30 (rm-judge, Opus, agent a8a921497f3d3ef92) | — |
-
-### `design/concepts/GimmeSomeSlack/version/evidence/rejoin_cut_20261201/`
-
-| doc | title | status |
-|---|---|---|
-| `judge_record.md` | Judge record: bar rejoined_cut_wire_leaves_ground (Gimme Some Slack 0.3.0, station 48) | — |
-
-### `design/concepts/GimmeSomeSlack/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.4.0, in-game visit 1 (driver run RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR) | — |
-| `early_look_grid_key.md` | Early look: Gimme Some Slack 0.4.0 (in-game visit 1) | — |
-
-### `design/concepts/GimmeSomeSlack/version/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.4.0 — in-game visit 2 (live driver run-six, Steve2) | — |
-
-### `design/concepts/GimmeSomeSlack/version/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.4.0 — in-game visit 3 (Steve1) | — |
 
 ### `design/concepts/GimmeSomeSlack/version/next_version/`
 
@@ -4101,252 +3244,24 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `scope_proposal_0.3.0.md` | Gimme Some Slack 0.3.0 scope proposal | — |
 | `scope_proposal_0.4.0.md` | Gimme Some Slack 0.4.0 scope proposal | — |
 
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | GimmeSomeSlack 0.1.0: the bars, locked as they stood on 2026-11-13 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Gimme Some Slack 0.1.0 — blind challenge (Stages 4 and 5), cycle 1 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/blind_challenge/cycle_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0 — blind challenge, cycle 2 (visit 2) | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/blind_challenge/cycle_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0 — blind challenge, cycle 3 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/blind_challenge/cycle_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0 — blind challenge cycle 4 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/blind_challenge/cycle_5/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0, blind challenge cycle 5 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/blind_challenge/cycle_6/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0 — blind challenge cycle 6 (judge-1794822790) | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0 — in-game acceptance, visit 1 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0 — in-game acceptance, visit 2 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.0 — in-game acceptance, visit 3 | — |
-| `polish.md` | GimmeSomeSlack visit 3: polish | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.0/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | GimmeSomeSlack 0.1.0: walk brief, arrival 1 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.1/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | GimmeSomeSlack 0.1.1: the bars, locked as they stood on 2026-11-20 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.1/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.1, blind challenge cycle 1 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.1/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.1 — in-game acceptance, visit 1 | — |
-| `polish.md` | — | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.1/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.1 — in-game acceptance, visit 2 | — |
-| `polish.md` | GimmeSomeSlack 0.1.1 in-game visit 2 — polish list (a record; nobody takes lines from it) | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.1/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.1.1 — in-game acceptance, visit 3 | — |
-| `polish.md` | GimmeSomeSlack in-game visit 3: polish (a record; nobody fixes these) | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.1.1/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | GimmeSomeSlack 0.1.1: walk brief, arrival 1 | — |
-| `arrival_2.md` | GimmeSomeSlack 0.1.1: walk brief, arrival 2 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.2.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | GimmeSomeSlack 0.2.0: the bars, locked as they stood on 2026-11-23 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.2.0/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.2.0, blind challenge cycle 1 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.2.0/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.2.0 — in-game acceptance, visit 1 | — |
-| `polish.md` | GimmeSomeSlack 0.2.0 in-game visit 1: polish (a record; nobody fixes these) | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.2.0/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.2.0 — in-game acceptance, visit 2 | — |
-| `polish.md` | GimmeSomeSlack 0.2.0 in-game visit 2: polish (a record; nobody fixes these) | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.2.0/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.2.0 — in-game acceptance, visit 3 | — |
-| `polish.md` | GimmeSomeSlack 0.2.0 in-game visit 3: polish (a record; nobody fixes these) | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.2.0/in_game/visit_4/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | GimmeSomeSlack 0.2.0: in-game acceptance, visit 4 | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.2.0/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | GimmeSomeSlack 0.2.0: walk brief, arrival 1 | — |
-| `arrival_2.md` | Gimme Some Slack 0.2.0: the fast walk (arrival 2, 2026-11-24) | — |
-
-### `design/concepts/GimmeSomeSlack/version/previous/0.3.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | GimmeSomeSlack 0.3.0: the bars, locked as they stood on 2026-11-30 | — |
-
-### `design/concepts/GimmeSomeSlack/version/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_2.md` | GimmeSomeSlack 0.4.0 walk brief | — |
-| `walk_2_result.md` | GimmeSomeSlack 0.4.0: walk 2 result, NOT PASSED | — |
-| `walk_faults_judge_verdict_2026-12-13.md` | Gimme Some Slack 0.4.0 Walk — Fresh Visual Judge Verdicts (2026-12-13) | — |
-
 ### `design/concepts/Graffiti/`
 
 | doc | title | status |
 |---|---|---|
-| `journal.md` | Graffiti: journal | — |
-| `log.md` | Graffiti concept log (verbatim questions and answers) | — |
-| `park_summary.md` | Graffiti: locked (stage 5) | — |
 | `plan.md` | Graffiti: plan (Designer, stage 3) | — |
-| `sheet.md` | Graffiti: a colony's walls become a record of its people | — |
-
-### `design/concepts/Graffiti/acceptance/`
-
-| doc | title | status |
-|---|---|---|
-| `vandal_signage_blind_look_2026-12-02.md` | RM_Graffiti_Vandal: blind look for signage, 2026-12-02 | — |
-
-### `design/concepts/Graffiti/acceptance/four_marks_2026-12-10/`
-
-| doc | title | status |
-|---|---|---|
-| `plan.md` | Four marks at play zoom | — |
-
-### `design/concepts/Graffiti/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Graffiti: a colony's walls become a record of its people | — |
 
 ### `design/concepts/Graffiti/version/`
 
 | doc | title | status |
 |---|---|---|
 | `bars.md` | Graffiti 0.1.0: the bars, locked as they stood on 2026-11-15 | — |
-| `build_state.md` | Graffiti 0.1.0: the build state (a census of the code) | — |
-| `bundle_0_1_0.md` | Graffiti 0.1.0: the one bundle | — |
-| `gaps_sorted.md` | Graffiti 0.1.0: open judge gaps, sorted | — |
 | `live_plan.md` | Live plan: Graffiti 0.1.0 | — |
-| `polish.md` | Graffiti polish list | — |
-| `read_keys_plan.md` | Read keys plan: Graffiti 0.1.0 | — |
-| `readiness.md` | Graffiti 0.1.0 pipeline readiness | — |
-| `test_table.md` | Graffiti 0.1.0 test table (read view of test_table.json) | — |
-| `vision.md` | Graffiti 0.1.0: the vision | — |
-
-### `design/concepts/Graffiti/version/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Graffiti 0.1.0 — blind challenge, cycle 1 | — |
-
-### `design/concepts/Graffiti/version/blind_challenge/cycle_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Graffiti 0.1.0 — blind challenge, cycle 2 (visit 2) | — |
-
-### `design/concepts/Graffiti/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Graffiti 0.1.0 in-game acceptance, visit 1 | — |
-| `walk_grid_key.md` | Graffiti 0.1.0 walk: grid key | — |
-
-### `design/concepts/Graffiti/version/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Graffiti 0.1.0 in-game acceptance, visit 2 | — |
 
 ### `design/concepts/Graffiti/version/next_version/`
 
 | doc | title | status |
 |---|---|---|
 | `scope_proposal_0.2.0.md` | Graffiti 0.2.0: scope proposal | — |
-
-### `design/concepts/Graffiti/version/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | Graffiti 0.1.0 walk brief | — |
 
 ### `design/concepts/Greentide/`
 
@@ -4359,116 +3274,21 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `contracts.md` | Ignition contracts | — |
-| `design_eval_knockback_merge_2026-12-21.md` | Design evaluation: is Explosive Knockback part of Ignition? (2026-12-21) | — |
-| `journal.md` | Ignition journal | — |
 | `plan.md` | Ignition: Fire & Air | — |
-| `sheet.md` | Ignition: Fire & Air | — |
-
-### `design/concepts/Ignition/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Ignition: Fire & Air | — |
-
-### `design/concepts/Ignition/ledger/views/`
-
-| doc | title | status |
-|---|---|---|
-| `closed_0.1.0.md` | Ignition — closed in Design Version 0.1.0 (9) | — |
-| `closed_0.2.0.md` | Ignition — closed in Design Version 0.2.0 (0) | — |
-| `history.md` | Ignition — mod ledger history (366 events, merged across shards) | — |
-| `state.md` | Ignition — mod ledger packet | — |
 
 ### `design/concepts/Ignition/version/`
 
 | doc | title | status |
 |---|---|---|
 | `bars.md` | Ignition 0.2.0: the bars, locked as they stood on 2026-12-06 | — |
-| `build_state.md` | Ignition 0.2.0: build state | — |
 | `live_plan.md` | Ignition 0.2.0: the dense live plan | — |
-| `polish.md` | Ignition 0.1.0 polish | — |
-| `readiness.md` | Ignition 0.2.0 pipeline readiness | — |
 | `runtime_surface.md` | Ignition 0.1.0: the runtime surface the live scenes read | — |
-| `test_table.md` | Ignition 0.1.0 test table | — |
-| `vision.md` | Ignition: Fire & Air | — |
-
-### `design/concepts/Ignition/version/in_game/drift_look/`
-
-| doc | title | status |
-|---|---|---|
-| `grid_key.md` | Grid key: IGNITION_SMOKE_DRIFT_LOOK (Ignition's smoke that drifts, and the smoky-sky sign) | — |
-
-### `design/concepts/Ignition/version/in_game/foam_six_20261216/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Ignition foam: six counted runs, 2026-12-16 | — |
-
-### `design/concepts/Ignition/version/in_game/second_look/`
-
-| doc | title | status |
-|---|---|---|
-| `grid_key.md` | Grid key: IGNITION_0.1.0_SECOND_LOOK (Ignition's fire and smoke, his second look) | — |
-
-### `design/concepts/Ignition/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Ignition 0.2.0 — in-game acceptance, visit 1 | — |
-| `early_look_grid_key.md` | Early look: Ignition 0.2.0, visit 1 | — |
 
 ### `design/concepts/Ignition/version/next_version/`
 
 | doc | title | status |
 |---|---|---|
 | `scope_proposal_0.2.0.md` | Ignition 0.2.0 scope | — |
-
-### `design/concepts/Ignition/version/previous/0.1.0/`
-
-| doc | title | status |
-|---|---|---|
-| `bars.md` | Ignition 0.1.0: the bars, locked as they stood on 2026-12-01 | — |
-
-### `design/concepts/Ignition/version/previous/0.1.0/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | — | — |
-
-### `design/concepts/Ignition/version/previous/0.1.0/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Ignition 0.1.0, in-game acceptance visit 1 (ArchSmall) | — |
-| `early_look_grid_key.md` | Ignition 0.1.0 early look: grid key | — |
-| `grid_key.md` | Grid key of IGNITION_0.1.0_WALK_LABELLED (Ignition 0.1.0, visit 1) | — |
-
-### `design/concepts/Ignition/version/previous/0.1.0/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Ignition 0.1.0, in-game acceptance visit 2 (ArchSmall) | — |
-| `grid_key.md` | Grid key of IGNITION_0.1.0_WALK_LABELLED (Ignition 0.1.0, visit 2) | — |
-| `polish.md` | Ignition 0.1.0 in-game visit 2: polish | — |
-
-### `design/concepts/Ignition/version/previous/0.1.0/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | Ignition 0.1.0, in-game acceptance visit 3 (ArchBig) | — |
-| `grid_key.md` | Grid key of IGNITION_0.1.0_WALK_LABELLED (Ignition 0.1.0, visit 3) | — |
-
-### `design/concepts/Ignition/version/previous/0.1.0/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | Ignition 0.1.0 walk brief | — |
-
-### `design/concepts/Ignition/version/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | Ignition 0.2.0 walk brief | — |
 
 ### `design/concepts/JawaPeople/`
 
@@ -4504,27 +3324,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `admission_proposal.md` | MachineLooks: admission at intake, and a PROPOSED split of Design Version 0.1.0 | — |
-| `journal.md` | MachineLooks: journal | — |
-| `kept_art.md` | MachineLooks: kept and candidate art (inventory at intake, 2026-11-23) | — |
-| `log.md` | MachineLooks: the verbatim record of each question and answer | — |
-| `park_summary.md` | MachineLooks: locked (stage 5) | — |
 | `plan.md` | Machine Looks 0.1.0: the build plan | — |
-| `root.md` | MachineLooks adopted root | — |
 | `sheet.md` | Machine Looks | — |
-
-### `design/concepts/MachineLooks/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Machine Looks | — |
-
-### `design/concepts/MachineLooks/version/`
-
-| doc | title | status |
-|---|---|---|
-| `bundle_0_1_0.md` | MachineLooks 0.1.0: the one bundle (the Designer's packet) | — |
-| `readiness.md` | MachineLooks 0.1.0 pipeline readiness | — |
 
 ### `design/concepts/Miasma/`
 
@@ -4555,8 +3356,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | Sacred Repair (`SacredRepair`): RimUtinni-tier Wrecked Machines specialization | — |
-| `journal.md` | SacredRepair: journal | — |
+| `design.md` | Sacred Repair | — |
 
 ### `design/concepts/SharedBiomeEngine/`
 
@@ -4600,24 +3400,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `HISTORY.md` | StoneBelow: what the old tickets leave to its history | — |
 
-### `design/concepts/StructureInjectionsRUT/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | War Lab access after the Imperial breach | — |
-
-### `design/concepts/StructureInjectionsSW/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | Helixien station placement | — |
-
 ### `design/concepts/TerminalBiomes/`
 
 | doc | title | status |
 |---|---|---|
 | `TheChill_design.md` | The Chill: its life is inedible | — |
-| `design.md` | The four seas: this page only points | — |
+| `design.md` | TerminalBiomes: What it does stands in design/truestore/: this page only points | — |
 
 ### `design/concepts/TheForge/`
 
@@ -4647,75 +3435,20 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `admission_proposal.md` | Utility creatures: admission proposal | — |
-| `journal.md` | UtilityCreatures: journal | — |
-| `log.md` | UtilityCreatures Designer log | — |
 | `plan.md` | UtilityCreatures 0.1.0: plan | — |
-| `root.md` | UtilityCreatures adopted root | — |
-| `sheet.md` | Utility creatures: two working beasts, the digger and the feller | — |
-| `turn_01.md` | Utility creatures, Designer turn 1 (stage 1: what is the mod) | — |
-| `turn_02.md` | Utility creatures, Designer turn 2 (stage 1: what is the mod) | — |
-
-### `design/concepts/UtilityCreatures/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Utility creatures: two working beasts, the digger and the feller | — |
 
 ### `design/concepts/UtilityCreatures/version/`
 
 | doc | title | status |
 |---|---|---|
 | `bars.md` | UtilityCreatures 0.1.0: the bars, locked as they stood on 2026-12-06 | — |
-| `build_state.md` | UtilityCreatures 0.1.0: build state (the mod-built census) | — |
 | `live_plan.md` | Live plan: UtilityCreatures 0.1.0 | — |
-| `polish.md` | UtilityCreatures polish list | — |
-| `readiness.md` | UtilityCreatures 0.1.0 pipeline readiness | — |
-
-### `design/concepts/UtilityCreatures/version/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | UtilityCreatures 0.1.0, blind challenge cycle 1 | — |
-
-### `design/concepts/UtilityCreatures/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | UtilityCreatures 0.1.0 in-game acceptance, visit 1 | — |
-| `early_look_grid_key.md` | UtilityCreatures 0.1.0: early look (optional, about ten minutes) | — |
-| `polish.md` | UtilityCreatures 0.1.0, in-game visit 1: polish lines | — |
-
-### `design/concepts/UtilityCreatures/version/in_game/visit_2/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | UtilityCreatures 0.1.0 in-game acceptance, visit 2 | — |
-
-### `design/concepts/UtilityCreatures/version/in_game/visit_3/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | UtilityCreatures 0.1.0 in-game acceptance, visit 3 | — |
-| `polish.md` | Polish lines from visit 3 (2026-12-11) | — |
 
 ### `design/concepts/UtilityCreatures/version/next_version/`
 
 | doc | title | status |
 |---|---|---|
 | `scope_proposal_0.2.0.md` | UtilityCreatures 0.2.0 scope proposal | — |
-
-### `design/concepts/UtilityCreatures/version/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | UtilityCreatures 0.1.0 walk brief | — |
-
-### `design/concepts/UtinniPatches/version/next_version/`
-
-| doc | title | status |
-|---|---|---|
-| `owner_lore_2026-12-01.md` | Blue Desert quarry Horror | — |
 
 ### `design/concepts/Warscar/`
 
@@ -4751,87 +3484,20 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `art_method_pristine_grades_facings.md` | Wrecked Machines: the art method "Pristine first, then the grades, then the facings" | — |
-| `journal.md` | WreckedMachines: journal | — |
-| `log.md` | WreckedMachines Designer log | — |
-| `look_01.md` | Wrecked Machines: the look that he accepted (an exploration scene) | — |
-| `models.md` | Wrecked Machines 0.1.0: the models | — |
 | `plan.md` | Wrecked Machines 0.1.0: plan (Designer, stage 3) | — |
-| `root.md` | WreckedMachines adopted root | — |
-| `sheet.md` | Wrecked Machines, Design Version 0.1.0: the sheet | — |
-| `turn_01.md` | Wrecked Machines, Designer turn 1 (stage 1: what is the mod) | — |
-| `turn_02.md` | Wrecked Machines, Designer turn 2 (stage 2: the edge of the mod) | — |
-| `turn_03.md` | Wrecked Machines, Designer turn 3 (stage 2: the edge of the mod) | — |
-| `turn_04.md` | Wrecked Machines, Designer turn 4 (stage 2: the edge of the mod) | — |
-| `turn_05.md` | Wrecked Machines, Designer turn 5 (stage 2 ends: the edge of the mod is argued) | — |
-
-### `design/concepts/WreckedMachines/exam_control/`
-
-| doc | title | status |
-|---|---|---|
-| `sheet.md` | Wrecked Machines, Design Version 0.1.0: the sheet | — |
 
 ### `design/concepts/WreckedMachines/version/`
 
 | doc | title | status |
 |---|---|---|
 | `bars.md` | WreckedMachines 0.1.0: the bars, locked as they stood on 2026-11-27 | — |
-| `build_state.md` | WreckedMachines 0.1.0: build state (the mod-built census) | — |
-| `bundle_0_1_0.md` | WreckedMachines 0.1.0: the one bundle for the builder | — |
 | `live_plan.md` | Live plan: WreckedMachines 0.1.0 | — |
-| `polish.md` | Wrecked Machines polish list | — |
-| `readiness.md` | WreckedMachines 0.1.0 pipeline readiness | — |
-| `test_table.md` | WreckedMachines 0.1.0 test table (read view of test_table.json) | — |
-
-### `design/concepts/WreckedMachines/version/blind_challenge/cycle_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | — | — |
-
-### `design/concepts/WreckedMachines/version/criterion_repairs/`
-
-| doc | title | status |
-|---|---|---|
-| `bar_texts_2026-12-10.md` | WreckedMachines 0.1.0: repair of three contradictory bar texts | — |
-
-### `design/concepts/WreckedMachines/version/evidence/`
-
-| doc | title | status |
-|---|---|---|
-| `art_sheet_installed_review.md` | Review of currently installed machine appearances | — |
-| `art_sheet_machine_grade_folders.md` | Machine grade folders in art-sheet sibling context | — |
-| `art_sheet_runtime_bindings.md` | Art sheet bindings from one measured runtime | — |
-
-### `design/concepts/WreckedMachines/version/in_game/visit_1/`
-
-| doc | title | status |
-|---|---|---|
-| `SUMMARY.md` | WreckedMachines 0.1.0: in-game visit 1 (run two, and its continuation) | — |
 
 ### `design/concepts/WreckedMachines/version/next_version/`
 
 | doc | title | status |
 |---|---|---|
-| `art_smelter_grades_2026-11-30.md` | The automated smelter in the grades Wrecked, Kludged and Refurbished, from his Pristine pick C | — |
-| `art_smelter_lights_2026-11-30.md` | The automated smelter, cold and working: its light is the fire within (2026-11-30) | — |
-| `art_smelter_pristine_2026-11-30.md` | The Pristine automated smelter, redrawn from the Vanilla Expanded smelter: three candidates | — |
 | `scope_proposal_0.2.0.md` | Wrecked Machines 0.2.0: scope proposal | — |
-
-### `design/concepts/WreckedMachines/version/walk_brief/`
-
-| doc | title | status |
-|---|---|---|
-| `arrival_1.md` | WreckedMachines 0.1.0 walk brief | — |
-| `walk_1_result.md` | WreckedMachines 0.1.0: walk 1 result, NOT PASSED | — |
-
-### `design/concepts/_dry_walk/UtilityCreatures/`
-
-| doc | title | status |
-|---|---|---|
-| `log.md` | — | — |
-| `plan.md` | — | — |
-| `sheet.md` | Utility Creatures (rehearsal, item UTILITY_CREATURES_DESIGN_DIG_THIS_PIT_BOY) | — |
 
 ### `design/experiments/2026-11-19-night-hypotheses/`
 

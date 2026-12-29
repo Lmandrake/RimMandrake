@@ -86,7 +86,7 @@ Open questions for the owner:
 
 The current redraw draws Original first, then the three grades, with full-resolution
 facings and a blind grade/facing read against Smelter. Refurbished gets its own
-wrong-technology repair. See `design/concepts/WreckedMachines/art_method_pristine_grades_facings.md`.
+wrong-technology repair. See `old-designs:design/concepts/WreckedMachines/art_method_pristine_grades_facings.md`.
 The commands below describe the older two-grade lane and still extract donor references.
 They do not complete the current four-grade redraw.
 
@@ -98,7 +98,7 @@ and area-averaging down.
 
 A different job, one machine worn down through its grades in all four facings
 from a Pristine picture, uses one edit of a 2x2 sheet of the four Pristine
-facings: `design/concepts/WreckedMachines/art_method_pristine_grades_facings.md`.
+facings: `old-designs:design/concepts/WreckedMachines/art_method_pristine_grades_facings.md`.
 
 Run every command from `src/RimMandrake/WreckedMachines/`. `--root DIR` (or the
 environment variable `WM_ART_ROOT`) points every tool at a work folder outside

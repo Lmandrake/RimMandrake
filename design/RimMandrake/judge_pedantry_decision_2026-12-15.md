@@ -64,7 +64,7 @@ the disabled decoy and a decoy that actually cools. The scan's description of al
 **E32 — stale wording withdrawn; Bomb coverage retained.**
 `design/concepts/ExplosiveKnockback/version/judge_looks/verdicts.jsonl`, look
 `LOOK-ExplosiveKnockback-blind_round-1-f541f9`, clause `inv_which_blasts`: the demand for Flame force 0 and other
-mods 0% contradicts the later ruled behaviour, now stated in `design/concepts/ExplosiveKnockback/record.json`.
+mods 0% contradicts the later ruled behaviour, now stated in `old-designs:design/concepts/ExplosiveKnockback/record.json`.
 The same observation also plants Bomb force 0.5 and gets a green lint and kernel check. The Bomb coverage gap is
 CHECK and is retained; withdrawing the stale text does not withdraw that planted-fault evidence.
 
@@ -93,7 +93,7 @@ unpowered `liveCells: 4` is red, real-build `liveCells: 0` is green, and all fiv
 Current `src/RimMandrake/GimmeSomeSlack/validation_aerial.py` reads floor-specific evidence. No rerun is owed here.
 
 **I — missing after-fire proof, CHECK retained and already repaired.**
-`design/concepts/Ignition/record.json` says: "After a large fire the player finds a mark on the map where the fire
+`old-designs:design/concepts/Ignition/record.json` says: "After a large fire the player finds a mark on the map where the fire
 started and reads what lit it." In `design/concepts/Ignition/version/judge_looks/verdicts.jsonl`, look
 `LOOK-Ignition-live_game-1-704908` finds no after-fire picture. The
 decider reads placement and inspect text only. A burning-frame capture alone cannot show the after-fire mark

@@ -1,6 +1,6 @@
 # Wrecked Machines 0.1.0: how the mod is built
 
-Design Version 0.1.0. The bars are in `design/concepts/WreckedMachines/tree.json`, the owner's view of them in `sheet.md`, the
+Design Version 0.1.0. The bars are in `old-designs:design/concepts/WreckedMachines/tree.json`, the owner's view of them in `sheet.md`, the
 order of the build and its risks in `plan.md`, the scenes in `scenes.json`. This page is the build's own contract: the names, the
 files and the behaviours that the code, the defs, the tests and the proof script agree on. Change a name here and in the code in
 one landing. The last section says what is not built yet; keep it true.
@@ -177,12 +177,12 @@ without one.
 
 ## The checks
 
-`design/concepts/WreckedMachines/version/test_table.md` lists them. Offline, built: `T_KERNEL_FUZZ` (its family `process`
+`old-designs:design/concepts/WreckedMachines/version/test_table.md` lists them. Offline, built: `T_KERNEL_FUZZ` (its family `process`
 reads the two process-list rules), `T_REPAIR_STATE_WALK`, `T_SALVAGE_RULE`, `T_DISTILLATION_LOADS`, `T_LATER_STAYS_OUT`,
 `T_ONBOARDED_SET`, `T_ONBOARDING_COMPLETE`, `T_ONBOARDING_TABLE_OFFLINE`, `T_LEVEL_NUMBERS`, `T_NEIGHBOUR_NAMES`,
 `T_FORGE_GATES_GONE`, `T_STATIC`, the two lints and the two offline scenes. The live scenes are the chains `scene_*` of
 `validation.py`, read through the proof type. Each live run a builder makes is a row of
-`design/concepts/WreckedMachines/version/in_game/early_rows.jsonl`.
+`old-designs:design/concepts/WreckedMachines/version/in_game/early_rows.jsonl`.
 
 ## Where wrecks are found, and the hand-outs stopped
 
@@ -217,7 +217,7 @@ without them because their scenes are written; those scenes fail in the game unt
   picture of its line in a lighter shade; its scene has not run on that build.
 
 Seen in the game on 2026-11-27, on ArchBig, tier `wreckedmachines_solo` (rows in
-`design/concepts/WreckedMachines/version/in_game/early_rows.jsonl`): the 20 lines load with no error; these scenes pass on a
+`old-designs:design/concepts/WreckedMachines/version/in_game/early_rows.jsonl`): the 20 lines load with no error; these scenes pass on a
 fresh map: `sc_every_machine_onboarded`, `sc_menu_and_research`, `sc_levels_do_their_work`, `sc_levels_under_settings`,
 `sc_cell_and_emanator`, `sc_forge_plasteel`, `sc_repair_cancelled`, `sc_component_gate`, `sc_uninstall_during_repair` (the
 last three on the build of that morning, 12 lines). Not run yet: the study scenes, `sc_repair_on_machine`,

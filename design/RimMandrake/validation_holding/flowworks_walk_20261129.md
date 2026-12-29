@@ -9,8 +9,8 @@ Item: `RIMMANDRAKE_WRITE_FLOWWORKS_WALK_FIVE_RESULT_POLISH_NEXT`. Format: `READM
   the pass is tagged `mod/FlowWorks/v0.1.0` on `248983c6bc`.
 - **Result:** passed, his verdict at 3:15 PM PST: "Pass with polish list. The polish should be a new work bundle in the
   next version." (`OWNER:1795994138661096993`). The walk result is
-  `design/concepts/FlowWorks/version/walk_brief/walk_5_result.md`. Every defect below goes to the next version, in the
-  work bundle "Work bundle of his walk 5" of `design/concepts/FlowWorks/version/next_version/README.md`. None goes back
+  `old-designs:design/concepts/FlowWorks/version/walk_brief/walk_5_result.md`. Every defect below goes to the next version, in the
+  work bundle "Work bundle of his walk 5" of `old-designs:design/concepts/FlowWorks/version/next_version/README.md`. None goes back
   to 0.1.0.
 - **His words, whole:** the notes on `RIMMANDRAKE_RECORD_FLOWWORKS_WALK_FIVE_HIS_FINDINGS_LIVE`. **His pictures:**
   `D:\ClaudeWork\rimmandrake\walks\flowworks_arrival_5\` (PNG, not in the repo); a JPEG copy of each, under 1 MB, is in

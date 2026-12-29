@@ -488,7 +488,7 @@ against source on the Desktop*). Two consequences:
 ## §7 Third-party mods this collides with
 
 Not in the brief, and every one is a real risk. From the 2026-09-13 snapshot (599 entries) and
-`design/RimMandrake/music_protocol.md`, which audited the audio layer on 2026-08-11.
+`old-designs:design/RimMandrake/music_protocol.md`, which audited the audio layer on 2026-08-11.
 
 **Sound — four mods already own ambience:**
 

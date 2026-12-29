@@ -515,7 +515,7 @@ as "ready to show, not shown" while you wait for cards. And we built 56 mods and
 
 ## Notes on numbers
 
-- **[n1]** `design/specs/2026-12-20-pipeline-vs-solo-vs-wholegame/report.md` (a Fable report of Dec 20, checked by a fresh
+- **[n1]** `old-designs:design/specs/2026-12-20-pipeline-vs-solo-vs-wholegame/report.md` (a Fable report of Dec 20, checked by a fresh
   Opus judge). Its figures: pipeline about 1.26B charged to mod versions and about 2.8B to other work in 25 days; 13 passed
   versions of 8 mods in 24 days; the same five mods cost 44M to 331M in the pipeline and 13M to 77M solo, with confounds
   that all favour solo. Not measured again by me.
@@ -584,7 +584,7 @@ runs. The Buried check (no scipy on my Python). Codex spend. Whether a HanSolo l
 | 2 | `~/hansolo/field_guide/testing_ideas.md`, `reviewer_tools.md`, `tools.md`; `~/hansolo/runs/MovingDunes-20261219T094706Z/outbox/tool_dreams.md`; `~/hansolo/runs/Pyrelands-20261218T222406Z/outbox/tool_dreams.md`; `~/hansolo/runs/*/outbox/wishlist.md` |
 | 3 | `design/RimMandrake/diagnosis_2026-12-27_data/bridge_tools_never_called.txt`, `bridge_names_guessed.txt` and `bridge_tools_called.txt`; `skills/rimbridge/SKILL.md` |
 | 4 | `design/RimMandrake/diagnosis_2026-12-27_data/hansolo_per_mod.json`; `python3 ~/hansolo/harness/lean.py walks`; `python3 ~/hansolo/harness/fleet.py --text` |
-| 5 | `design/specs/2026-12-20-pipeline-vs-solo-vs-wholegame/report.md`; `~/dev/MandrakeWorkflows/design/research/Pipeline_vs_Solo/` |
+| 5 | `old-designs:design/specs/2026-12-20-pipeline-vs-solo-vs-wholegame/report.md`; `~/dev/MandrakeWorkflows/design/research/Pipeline_vs_Solo/` |
 | 6 | `CLAUDE.md`; `/home/mandrake/.claude-accounts/system/CLAUDE.md`; `~/hansolo/harness/run_CLAUDE.md`; `~/hansolo/harness/lean.py --help` |
 | 7 | `design/RimMandrake/diagnosis_2026-12-27_data/timers_cpu_archmagi.txt`; `D:\ClaudeWork\rimmandrake\art\dumb-things-2026-12-27\list.md`; `./pipe show` |
 | 8 | `skills/using-stevedesktop/SKILL.md`; `~/hansolo/concepts/HEALTH_2026-12-24.md`; `design/specs/2026-12-22-conductor-window-small/` |

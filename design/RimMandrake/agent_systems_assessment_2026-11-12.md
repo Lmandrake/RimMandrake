@@ -279,7 +279,7 @@ I found no "fable" text in the repo `CLAUDE.md`, the charter, or `relentless_rul
 | Designer pass | `D:\ClaudeWork\rimmandrake\designer\ExplosiveKnockback\progress.md` |
 | Weekly closes (168, 465, 872, 1,202, then 40 this week), process-word share | my script over `infrastructure/state/ledger/events/*.jsonl`, `close` events |
 | Rulebook, hooks, selftests, lessons, commit classification, owner quotes | helper sweep; quotes at `infrastructure/state/ledger/events/OWNER.jsonl:2717` and nearby |
-| Warp study (Codex): keep game checks serial; one borrowable idea, learning from your corrections to reviews | `design/RimMandrake/warp_cloud_factory_study_2026-11-11.md` |
+| Warp study (Codex): keep game checks serial; one borrowable idea, learning from your corrections to reviews | `old-designs:design/RimMandrake/warp_cloud_factory_study_2026-11-11.md` |
 
 **Could not verify.** Dollar cost of Relentless and Artisan (only weighted tokens exist; the weighting is not mine). Any performance of Fable 5.2 on this project. Whether the `fable` alias still fails in the subagent tool. Which model Artisan's judge used. The count of mods you regard as shipped; I found no record that states it. The 25-minute full-list load time is from our docs, not timed today. I ran no outside web search beyond the nine pages below, so "modern guidance" here means these sources, not a survey.
 

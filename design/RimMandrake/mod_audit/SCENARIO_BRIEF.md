@@ -58,7 +58,7 @@ Each bullet: ruling ⇒ implied filter.
 - **Biomes are painted once, at the end; a zero-tile owned BiomeDef is expected** [`CLAUDE.md` §"A
   BIOME WITH ZERO TILES IS NOT A DEFECT"]. ⇒ "Our biome has no tiles, the donor's does" is never a
   reason to keep a donor biome mod. The world still runs on frozen `RUT_` twins (306 donor rows) that
-  die at the paint [`design/RimMandrake/donor_retirement_plan_2026-10-02.md` §1].
+  die at the paint [`old-designs:design/RimMandrake/donor_retirement_plan_2026-10-02.md` §1].
 - **All biome content is one RM mod, `mandrake.rm.biomes`** (executed 2026-09-28), Utinni patches
   beneath [`biome_mod_architecture.md` §7 Q17, Q15]. ⇒ A third-party biome mod overlaps us wherever
   our roster covers its biome.

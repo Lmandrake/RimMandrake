@@ -7,7 +7,7 @@ Item: `CANOPY_ZOOM_DIAGNOSE_SEE_THE_FOREST`. Investigation only; no mod code wri
 Verbatim, 2026-10-18: *"I'd also like to investigate the ability to "scroll out" from the map enough that only
 the top forest canopy is seen to show players just where they actually are on heavily forested maps."*
 
-Context, same day (`design/RimMandrake/tree_size_proposal_2026-10-18.md` §Ruling): tiers Small 3-5 / Big 5-8 /
+Context, same day (`old-designs:design/RimMandrake/tree_size_proposal_2026-10-18.md` §Ruling): tiers Small 3-5 / Big 5-8 /
 Giant 8-12 / Titanic 12-30+ cells of visual size, and *"Titanic trees should be seen only as the solid trunk"*.
 
 **Verdict: FEASIBLE, and cheap at runtime.** The engine has no plant level-of-detail switch, but it gives us

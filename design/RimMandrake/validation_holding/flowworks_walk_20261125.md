@@ -4,11 +4,11 @@ Item: `RIMMANDRAKE_ROUTE_FLOWWORKS_WALK_FINDINGS_OF_NOV_TWENTY_FIVE`. Format: `R
 
 - **When and where:** about 5:40 PM to 6:50 PM PST, ArchBig, the mod's small list
   (`design/concepts/FlowWorks/version/small_list.json`), save `FLOWWORKS_OWNER_REVIEW_VISIT13_SMALL_20261125_0957`, walk
-  brief `design/concepts/FlowWorks/version/walk_brief/arrival_4.md`.
+  brief `old-designs:design/concepts/FlowWorks/version/walk_brief/arrival_4.md`.
 - **Build:** FlowWorks `033392ed2d` (the last change to the DLL, defs or textures before the walk; arrival 4 measured
   ArchBig in sync with source at 12:18 PM PST).
 - **Result:** not passed; road back to Offline build (Stage 3):
-  `design/concepts/FlowWorks/version/walk_brief/walk_4_result.md`. His event ending the walk: `OWNER:1795661493888672544`.
+  `old-designs:design/concepts/FlowWorks/version/walk_brief/walk_4_result.md`. His event ending the walk: `OWNER:1795661493888672544`.
 - **His words, whole:** `D:\ClaudeWork\rimmandrake\showings\FLOWWORKS_WALK3_20261125\his_words.md` (not in the repo) and the
   route item's prose. **His pictures:** `1.png` to `15.png` in the same folder (not in the repo).
 
@@ -23,7 +23,7 @@ row says so.
 | 7, 8 | "I then drained the Eastern side manually, and this known issue remained: [Image #3]. That cannot stand. Please fix!" | 3.png | same drill item | a drained side of a shut E/W sluice draws no water look (fast in-game state read) |
 | 9, 10 | "N/S had similar issues remaining that need fixing." | 4.png | same drill item | the same for a N/S sluice (fast in-game state read) |
 | 17 to 22 | "And look at all the stacks of "layered" blue on the edge of station 22. We REALLY need to figure out why the water looks so bad like this. I suspect you're applying multiple layers over each other instead of calculating a single one, and each one extends E/W to different regions, hence the layered effect that looks awful." | 5.png | same drill item | one computed water layer per cell; no stacked bands at a pit's edge (state read of layer count + look) |
-| 17 to 22 | "Water look opacity is still a bit too blue, but that's polish." | 4.png | polish line, `design/concepts/FlowWorks/version/polish.md` | look only; not part of passing 0.1.0 |
+| 17 to 22 | "Water look opacity is still a bit too blue, but that's polish." | 4.png | polish line, `old-designs:design/concepts/FlowWorks/version/polish.md` | look only; not part of passing 0.1.0 |
 | 17 to 22 | "No ripple effects were visible unfortunately, that would have helped." | 5.png | note on `RIMMANDRAKE_DESIGN_FLOWWORKS_WATER_WAVES_FOR_THE_NEXT_VERSION` (0.2.0) | look only, next version |
 | 24 to 27 | "Station 24-27, there is only "change the style of the whole line." This should be upgraded to have all the options like we did in GSS immediately." | none | `RIMMANDRAKE_OFFER_FLOWWORKS_STYLE_REACHES_AS_SLACK_DOES` | the Choose style button asks the reach (this item, all connected, all on map) then the look, on every FlowWorks styled part (offline selftest + fast in-game state read) |
 | 30, 33 | "Station 30 and 33, body under water looks good (but is drawn too far to the east onto the wall)." | 6.png | `RIMMANDRAKE_SHIFT_SUNK_BODY_OFF_THE_EAST_PIT_WALL` | every drawn pixel of a lying pawn lies inside the pit's water cells (fast in-game state read + look) |

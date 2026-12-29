@@ -81,7 +81,7 @@ In every shot the colonist stands drafted on a mid-span deck square. The cables 
     red on the current code.
   - Then the in-game check: the same mid_hat capture shows the hat brim over the far hanger.
 - Not fixed by me. Test-2 evidence: no access. My launcher scopes this run to writing this one file, with no commits and no ledger
-  writes. Today this fault sits only as a polish line in design/concepts/FlowWorks/version/polish.md (commit 1d217829ff). My
+  writes. Today this fault sits only as a polish line in old-designs:design/concepts/FlowWorks/version/polish.md (commit 1d217829ff). My
   ruling makes it a code item. The parent must file it (test 1 passes: the owner asked, and ordinary play reaches it).
 
 ### (b) Posts on the anchor frames: ACCEPTABLE. Both ends face the deck. The anchor does not share the deck's hand (polish)
@@ -150,7 +150,7 @@ Code (read only): src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_DeckArt.cs
 ## 2026-11-27: fresh judge, question (a) again on the fix build 486dcad2f6
 
 Judge: a detached art judge that did not make the fix. One full look; no second round. Captures:
-`design/concepts/FlowWorks/version/in_game/deck_rope_over_head_20261127/fix_live_J20261127T150946Z-24bd14/` (SteveDesktop, fresh quicktest),
+`old-designs:design/concepts/FlowWorks/version/in_game/deck_rope_over_head_20261127/fix_live_J20261127T150946Z-24bd14/` (SteveDesktop, fresh quicktest),
 compared with the base build's captures of job J20261127T132644Z-f03cad (`D:\ClaudeWork\scratch\deckrope\job1\`).
 The base captures that the first verdict names (`...ADD_LIGHT_ANYTHING_FLAMMABLE_ORDER_TO_ALL_COLONISTS.det\Transient\heavy_scrapper_look\`) are gone; the job f03cad captures stand in for them.
 

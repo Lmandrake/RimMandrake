@@ -315,7 +315,7 @@ Each change has its test, seen red on the base code and green after; the shas ar
 - `src/RimMandrake/Utils/scene_names.py`: `s.shot(screen=True)` from WSL saves its crop at the local spelling (5827c10275)
   and reads the raw screenshot until it reads whole (cfb21a1d7a).
 - `src/RimMandrake/Ignition/scenes/range_scenes.py` and `scenes/bay_<scenario>.py`: one module per bay, each clearing undestroyables before staging (0d1c33318e; the reader made the member lookup lazy, c1924e43b6).
-- `design/concepts/Ignition/version/build_state.md`: a read note for the fixture change (1982890dbe).
+- `old-designs:design/concepts/Ignition/version/build_state.md`: a read note for the fixture change (1982890dbe).
 
 Fresh reads: the first two reads repaired and flagged what they found (c1924e43b6, 3049e46f69). The read of 8a1cfe3d96 found
 nothing to repair. For f38ed8789c, 173aac24d5, c4fc9dab2c, 5827c10275 and cfb21a1d7a, `fresh_reader.py read --fix`

@@ -87,7 +87,7 @@ Each bullet: ruling ⇒ implied filter.
 - **Biomes are painted once, at the end; a zero-tile owned BiomeDef is expected** [`CLAUDE.md` §"A
   BIOME WITH ZERO TILES IS NOT A DEFECT"]. ⇒ "Our biome has no tiles, the donor's does" is never a
   reason to keep a donor biome mod. The world still runs on frozen `RUT_` twins (306 donor rows) that
-  die at the paint [`design/RimMandrake/donor_retirement_plan_2026-10-02.md` §1].
+  die at the paint [`old-designs:design/RimMandrake/donor_retirement_plan_2026-10-02.md` §1].
 - **All biome content is one RM mod, `mandrake.rm.biomes`** (executed 2026-09-28), Utinni patches
   beneath [`biome_mod_architecture.md` §7 Q17, Q15]. ⇒ A third-party biome mod overlaps us wherever
   our roster covers its biome.
@@ -1084,7 +1084,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | dimonsever000.ideologyvirtues | Cybranian - Ideology Virtues | 3 | PHASE | neut | Our ideoligion is authored and fixed (src/Jawa/ideoligion/MandrakeJawa.xtp lists the mod in its export mod list at line 113 and 1281,… | maintenance3 | steam-only | C19 |
 | dubwise.dubsmintmenus | Dubs Mint Menus | 3 | KEEP | neut | Useful in a 550-mod game where the architect and research menus are huge, and listed in the vendored sources register… | complexity3 | github:Dubwise56/Dubs-Mint-Menus | - |
 | duz.almosttherefork | Almost There! Fork | 3 | KEEP | neut | The campaign is an expedition crossing an unexplored world (brief §1), so caravans are plausible even though the colony lives… | complexity2 | github-search:duztamva/Almost-There-Fork-1.5- | - |
-| east.dancepartycustommusic | Dance Party Custom Music | 3 | PHASE | neut | design/RimMandrake/music_protocol.md (line 42) catalogues it: replaces only the lightball dance track and loads clips from its own folder. | complexity2 | ships-source | - |
+| east.dancepartycustommusic | Dance Party Custom Music | 3 | PHASE | neut | old-designs:design/RimMandrake/music_protocol.md (line 42) catalogues it: replaces only the lightball dance track and loads clips from its own folder. | complexity2 | ships-source | - |
 | falconne.bwm | Better Workbench Management | 3 | KEEP | neut | Named adoption: design/Jawa/mods/required_mods.md line 1338 lists it as in both saves ("Pillar: none", i.e. | maintenance3 | steam-only | - |
 | fuu.autostriponhaul | Auto Strip on Haul | 3 | KEEP | reso | Its own description says "ideal for scavenger or cannibal colonies", and the brief's Jawa are salvagers (§1). | complexity2 | github:tenguin/Rimworld_AutoStripOnHaul | - |
 | garwel.destroyitem | Destroy Item | 3 | KEEP | neut | Tidying QoL for a crew that carries scavenged junk; | memory1 | github:GarwelGarwel/DestroyItem | - |
@@ -1570,7 +1570,7 @@ Columns: id | name | class (O = ours, 3 = third party, D = core/DLC) | final dec
 | mandrake.rm.wreckedmachines | Wrecked Machines | O | KEEP | reso | Directly serves salvage/scavenger scarcity (brief S1) and is a north-star mod, but the CLAUDE.md record says its checklist REVERTED TO… | interaction2 | ours (private repo) | - |
 | mandrake.rsw.armoury | Jawa Armoury Rebalance | O | KEEP | reso | Core of the "weapons match the setting's physics" design and the destination of the Star Wars weapon donor sunset (guy762… | memory3 | ours (repo) | - |
 | mandrake.rsw.bacta | RimStarWars — Bacta | O | KEEP | reso | Self-contained, no Harmony, off-by-default revival; | complexity2 | ours (repo) | - |
-| mandrake.rsw.brainworms | Geonosian Brain Worms | O | KEEP | reso | Built to design/RimStarWars/brain_worm_spec.md; | complexity2 | ours (repo) | - |
+| mandrake.rsw.brainworms | Geonosian Brain Worms | O | KEEP | reso | Built to old-designs:design/RimStarWars/brain_worm_spec.md; | complexity2 | ours (repo) | - |
 | mandrake.rsw.cuisine | RimStarWars: Cuisine | O | KEEP | reso | Our own version of a food-on-a-stick donor; | interaction2 | ours (repo) | - |
 | mandrake.rsw.desertvehiclereskin | Desert Vehicle Reskin — Alpha Vehicles N | O | PHASE | neut | Entirely a skin on a donor (Alpha Vehicles - Neolithic, in FULL.LATEST): vehicles, stats and research stay the donor's. | complexity2 | ours (repo) | C11 |
 | mandrake.rsw.droidworks | Droidworks | O | KEEP | reso | Owned droid platform: it absorbs and retires donor droid mods with credit (description), and MEASURED: Neronix17.OuterRim.DroidDepot is absent from FULL.LATEST. | memory3 | ours (repo) | m:HEAVY_TEXTURES_MEASURE_REAL_VRAM |

@@ -141,7 +141,7 @@ What these words settle:
 - **The player reads the wind from the world, not from a meter.** The FlowWorks fountain is the showpiece: its jets
   bend and its spray carries with the wind. FlowWorks reads the wind from Ignition. The numbers of the wind levels in
   the fountain preview are placeholders; Ignition's design sets the real ones
-  (`design/concepts/FlowWorks/version/next_version/README.md`, "The fountain's liquid").
+  (`old-designs:design/concepts/FlowWorks/version/next_version/README.md`, "The fountain's liquid").
 
 His words on the names of the two mods. About 8:52 PM PST he asked:
 
@@ -257,7 +257,7 @@ Earlier words that this page builds on. Each is quoted from the file named besid
   make horrible smoke (burning tar produces choking smoke that should blow with the wind). That's a big area likely for
   the next version of FlowWorks: gas flows in the air with and without wind, sealed in rooms, and the effects they
   have. What a beast of a mod."*
-- His walk of FlowWorks, 2026-11-29, station 84 (`design/concepts/FlowWorks/version/next_version/README.md`): *"We need
+- His walk of FlowWorks, 2026-11-29, station 84 (`old-designs:design/concepts/FlowWorks/version/next_version/README.md`): *"We need
   to add an animation of "tossing a flame" as a small burning object trailing cinders/smoke rather than just having
   fire simply appear at the indicated spot. (next version)."*
 - His review sheet of 2026-09-02 (`old-designs:design/Jawa/proposals/fire_ecology_deep_design.md`, the RULED table):

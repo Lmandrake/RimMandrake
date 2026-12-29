@@ -8,7 +8,7 @@ Clone `RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_4.det`, seat BENC
 
 ## What stood before this run
 
-- Verdicts: 27 of 27 live checks PASS on build 39935886ad (visit 1, ArchBig, `design/concepts/WreckedMachines/version/in_game/visit_1/rows.jsonl`), each check alone on a fresh debug map, the two journeys on the start save `wm_whole_journey_start`.
+- Verdicts: 27 of 27 live checks PASS on build 39935886ad (visit 1, ArchBig, `old-designs:design/concepts/WreckedMachines/version/in_game/visit_1/rows.jsonl`), each check alone on a fresh debug map, the two journeys on the start save `wm_whole_journey_start`.
 - The quiet range: no standing save (`range_saves.json` lists none). The last rehearsal (ArchSmall, Ultrafast, `scratch/scene_ranges/WreckedMachines/rehearsal.json`) read INCOMPLETE; the save `RM_Range_WreckedMachines` it wrote was never taken as standing.
 - Walls (MEASURED, per scenario; no record splits a scenario's wall by check): smelter_comes_home 2,269 s, wrecks_in_the_world 5,771 s, ancient_factory_floor 465 s, switches_off 180 s, from_saves_of_play 301 s (`range_rehearsal.json`).
 - No keeper save of any scenario (`sitting_step.py list WreckedMachines`), no `keeper_contracts.json`.

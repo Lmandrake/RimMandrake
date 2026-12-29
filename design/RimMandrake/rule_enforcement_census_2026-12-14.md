@@ -79,11 +79,11 @@ work today owns is named so and left to it.
 | 8 | charter-35 | a `reset --hard` in a seat clone wipes a peer's work | 215 tracked edits reverted 2026-09-25 (in the shared tree) | the shared-tree hook also covers `/home/mandrake/rm/<seat>` clones (S) |
 | 9 | misc-232 | set-downs pass unjudged | `set_down_judge.py` header: about 16 of 25 set-downs had no sincere attempt | the filing gate calls the set-down judge (M) |
 | 10 | deleg-09, deleg-11 | a card holds the window | 2026-12-05: one card held the window 7.5 h (`block_card_when_he_is_away.py` header) | the card hook requires the evidence-against field (M) |
-| 11 | gpcrs-02, gpcrs-07, gpcrs-16 | a mechanic ships gated to one biome, or capped by a hidden limit | `design/specs/2026-11-21-guiding-principles/census_code_gates.md`: 66 mechanic-gate and unclear rows in shipped code | a Gate A field for the in-world brake and a lint for biome names in mechanic gates (M) |
+| 11 | gpcrs-02, gpcrs-07, gpcrs-16 | a mechanic ships gated to one biome, or capped by a hidden limit | `old-designs:design/specs/2026-11-21-guiding-principles/census_code_gates.md`: 66 mechanic-gate and unclear rows in shipped code | a Gate A field for the in-world brake and a lint for biome names in mechanic gates (M) |
 | 12 | sr1-04 | a VALIDATED north star says "DRAFT, binds nothing" | `design/validation_walks/RimUtinni/PyrelandsMechanics.md` line 19 | a prose lint on validated north stars (S) |
 | 13 | misc-275 | a creature mod reaches his walk with empty pens | commit `b2087c5b68`; `walk_pens.py --check` has no caller | the walk stage calls `walk_pens.py --check` (M) |
 | 14 | misc-67 | two git commands in one clone collide on `index.lock` | lesson `20261119T084833Z-BENCH-git-index-lock-file-exists-refusal` | a Bash hook refusing a second git command in a clone that holds the lock (S) |
-| 15 | sr4-24, charter-57 | rule files regrow dates, quotes and incident stories | the 2026-12-08 cull; `design/RimMandrake/rulings_audit_2026-12-14.md` | a provenance kind in `guiding_prose.py`, made a refusal for the full-text files (M) |
+| 15 | sr4-24, charter-57 | rule files regrow dates, quotes and incident stories | the 2026-12-08 cull; `old-designs:design/RimMandrake/rulings_audit_2026-12-14.md` | a provenance kind in `guiding_prose.py`, made a refusal for the full-text files (M) |
 
 Owned by runs at work today, so not repaired here: the judge's standard (sr2-60, sr2-62, sr2-63, sr2-67, sr2-68,
 builder-108), the quiet reading of saved maps (builder-68, builder-167), the direct lines (charter-11) and the capture

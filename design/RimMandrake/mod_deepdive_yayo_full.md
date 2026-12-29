@@ -3,7 +3,7 @@
 The user order, typed 2026-10-10: *"We need a DEEP analysis of what Yayo does spelled out beyond its renormalization.
 animations. differing scaling logic / algorithms. Everything. Not to be done lightly. I very much doubt it's just
 some normalization."* Offline: no bridge, no game, no mod list changed. Supersedes the depth of
-`design/RimMandrake/mod_deepdive_yayo.md` (§11 lists what that one missed). Card: `design/RimMandrake/mod_audit/OWNER_CARDS.md` C14.
+`old-designs:design/RimMandrake/mod_deepdive_yayo.md` (§11 lists what that one missed). Card: `design/RimMandrake/mod_audit/OWNER_CARDS.md` C14.
 
 Evidence tags: **MEASURED** = read from Yayo's decompiled DLL or its byte-identical source, RimSage's decompiled
 1.6, decompiled third-party DLLs, the 2026-10-04 def dump, the mod's XML, or a Player.log; **COMPUTED** = arithmetic
@@ -666,7 +666,7 @@ Armoury contract), `WEAPON_REGISTER_RECONCILE_YAYO_CALIBRATION` (on removal), `Y
 
 ## 11. What the first dive missed or got wrong
 
-`design/RimMandrake/mod_deepdive_yayo.md` (same day) was right that the engine, not the XML, is the story; its
+`old-designs:design/RimMandrake/mod_deepdive_yayo.md` (same day) was right that the engine, not the XML, is the story; its
 framing still undersold it ("one calibration constant and four numbers"). New here, or corrected:
 
 1. **Collateral on other mods (§8.4), none of it in the first dive.** Harmony 2.4.1's prefix-skip rule (measured from

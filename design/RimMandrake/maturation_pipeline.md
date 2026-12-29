@@ -191,7 +191,7 @@ One stage, by the user's card of 2026-11-13 ("One stage, tests first").
 - **The judge may**: fix the mod's code, each fix shown failing first (red) then passing (green). **It may not**: edit a
   bar, the locked tree or a test's assertions, change which stage a check proves at, or run `advance`. A criterion it
   thinks wrong goes in a `NOTED_FOR_CONDUCTOR` line.
-- **Artifact**: `version/blind_challenge/cycle_<N>/` (layout: `design/concepts/ExplosiveKnockback/version/blind_challenge/FORMAT_NOTES.md`):
+- **Artifact**: `version/blind_challenge/cycle_<N>/` (layout: `old-designs:design/concepts/ExplosiveKnockback/version/blind_challenge/FORMAT_NOTES.md`):
   `SUMMARY.md` with an Exit block (`offline_bars`, `problems_open`, `exit_met`), `lane2/reruns.jsonl` (and
   `reruns_after_fix.jsonl`), `faults.json`, `fixes.jsonl`, `tests_edited.json`, `planted_results.jsonl`, and lane 1 rows.
 - **What `next` reads** (`maturation.read_exit`): "exit met" needs the Exit block plus: every offline bar's deciders PASS

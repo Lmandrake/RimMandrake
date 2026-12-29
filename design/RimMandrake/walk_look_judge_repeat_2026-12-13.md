@@ -25,7 +25,7 @@ is wrong, and unstable on how much of it each look names.
 
 ## What was measured
 
-- The pictures: FlowWorks's look 2 (record `design/concepts/FlowWorks/version/walk_brief/walk_look_arrival_4.json`,
+- The pictures: FlowWorks's look 2 (record `old-designs:design/concepts/FlowWorks/version/walk_brief/walk_look_arrival_4.json`,
   commit 64d230d65d), the showing folder
   `D:\ClaudeWork\rimmandrake\showings\walk_look_FlowWorks_20261213_224855_rm_walk_look_flowworks_1797230925` on
   Archmagi: 72 capture pictures at 35 stations. The pictures were copied to SteveDesktop byte for byte. The copy holds
