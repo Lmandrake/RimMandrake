@@ -296,20 +296,35 @@ class CanonPage(unittest.TestCase):
         self.git(origin, "init", "-q", "-b", "main")
         with open(os.path.join(origin, "concepts", "Faces", "ANSWERS.md"), "w", encoding="utf-8") as f:
             f.write("The mask is old.\n")
+        with open(os.path.join(origin, "concepts", "Faces", "OLD.md"), "w", encoding="utf-8") as f:
+            f.write("The mask was clay.\n")
         self.git(origin, "add", "concepts")
         self.git(origin, "commit", "-q", "-m", "start")
+        self.git(origin, "tag", "old-designs")
+        self.git(origin, "rm", "-q", "concepts/Faces/OLD.md")
+        self.git(origin, "commit", "-q", "-m", "retired")
         self.git(self.root, "clone", "-q", origin, here)
         with open(os.path.join(here, "concepts", "Faces", "ANSWERS.md"), "w", encoding="utf-8") as f:
             f.write("A draft that never landed.\n")
         elsewhere = os.path.join(self.root, "another_machine", "hansolo", "concepts", "Faces", "ANSWERS.md")
-        self.write_page("# A page\n\n- The mask is old. [FACE:1]\n\n## Keys\n\n| FACE | `%s` |\n" % elsewhere)
+        elsewhere_old = os.path.join(self.root, "another_machine", "hansolo", "concepts", "Faces", "OLD.md")
+        self.write_page(
+            "# A page\n\n"
+            "- The mask is old. [FACE:1]\n"
+            "- The mask was clay. [OLD:1]\n\n"
+            "## Keys\n\n"
+            "| FACE | `%s` |\n"
+            "| OLD | `old-designs:%s` |\n" % (elsewhere, elsewhere_old)
+        )
         old_home = os.environ.get("HANSOLO_HOME")
         os.environ["HANSOLO_HOME"] = here
         self.addCleanup(lambda: os.environ.pop("HANSOLO_HOME") if old_home is None else os.environ.update(HANSOLO_HOME=old_home))
         code, out = self.run_tool("pin", self.page)
         self.assertEqual(code, 0, out)
         self.assertEqual(self.run_tool("check")[0], 0)
-        self.assertIn("FACE:1  The mask is old.", self.run_tool("show", self.page)[1])
+        shown = self.run_tool("show", self.page)[1]
+        self.assertIn("FACE:1  The mask is old.", shown)
+        self.assertIn("OLD:1  The mask was clay.", shown)
         with open(os.path.join(origin, "concepts", "Faces", "ANSWERS.md"), "w", encoding="utf-8") as f:
             f.write("The mask is new.\n")
         self.git(origin, "commit", "-q", "-am", "edit")
