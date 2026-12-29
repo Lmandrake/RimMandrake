@@ -298,3 +298,14 @@ HanSolo `concepts/WholeGame/normalization_2026-12/PEOPLES_AND_FAITHS/` on main: 
 - **The race shares follow his letters with new weights** (A 30, S 6, R 1, R capped at 6% and S at 35%). The old 0.30/0.10/0.03 weights would make 47% of the Tribes outsiders [computed]; the new ones make them 94% Tusken. Races are placed by rank: a Hutt is only ever the lord, the Gamorrean and Nikto are the muscle, and the Director is an Arkanian.
 - **The faiths' positions on the light agree with where the peoples live** (mean arc of their settlements from the sun's point [measured]: Hive 40, Empire 44, Tribes 46 ... Junkers 82, Helix 105). Five memes break a ruling or the people's own daily work, among them the Junkers' Cannibal (he ruled "Only ever a rumour") and the Hutts' Gladiator (their guards carry blasters). All five go.
 - Next: look.html, QUESTIONS.md, SEAMS.md, the fresh attack, patches on branch `normalization-peoples-and-faiths`. No game ran.
+
+## FACTION_KITS: the law stands, 2026-12-29 12:40 AM PST
+
+HanSolo `concepts/WholeGame/normalization_2026-12/FACTION_KITS/` on main (da1c6ecb4): `THE_LAW.md`, `look.html`, `QUESTIONS.md`, `SEAMS.md`, `tools/` (kitcensus, kitlaw, prices, look) and `tables/`. Every number is [simulated] by measure_kit's rewrite of the 1.7 generators, run on the capture with the Factions build 0.1.x laid over it and priced at the balance job's prices, 200 people a kind. No game ran.
+- **One budget line per people:** kit = rho x combatPower, band 0.6 to 1.6. rho runs from 31 (Empire) to 3.5 (Tribes). Seven rhos were raised by the floor rule, which says the poorest fighter must afford his own people's mark gun. A white trooper is an E-11 at 980 plus plate at 2174 on combatPower 101, so the Empire's rho cannot be under 31.
+- **The check finds 44 faulted kinds of 65 on the build and 11 on the proposal.**
+  - Bare-handed kinds: 16 today, 2 proposed (both Hutts, on purpose).
+  - Kinds carrying another people's guns in more than a quarter of their kits: 3 today, 0 proposed. Today the Hutt levy carries Homestead slug rifles in 58% of kits.
+  - No kind is made more naked or more bare-headed.
+- **The Mandalorian** wears 17,000 of beskar, 12 times his people's line. The law keeps him as an argued exception and caps him at one a raid (QUESTIONS 1). Water, medicine by tier, drugs by faith (Hutt spice and deathsticks, Blackstar stims) and silver for paid and trading kinds only now reach every kind.
+- Next: patches on branch `normalization-faction-kits`, the fresh attack.
