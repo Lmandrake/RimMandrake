@@ -704,6 +704,30 @@ def t_nearest_facts_keep_their_local_context(self):
     self.assertNotIn("wall of glass", self.part(text, "true"), text)
 
 
+def t_each_clause_can_retrieve_a_distant_fact(self):
+    # Whole-question word/meaning ranks can be filled by the first topic;
+    # the second fact may be in another section, beyond adjoining context.
+    page = PAGE.replace("## Keys", '## Imports\n\n- The town imported sparkling nightdew. [STORY:3]\n\n## Keys')
+    self.write(self.rm, "design/truestore/the_world.md", page)
+    self.commit(self.rm, "distant answer")
+    LI.refresh(self.rm)
+    db = LI.open_file()
+    anchor = db.execute("SELECT id FROM row WHERE kind='truth' AND text LIKE 'The Kiln was%'").fetchone()[0]
+    drink = db.execute("SELECT id FROM row WHERE kind='truth' AND text LIKE '%sparkling nightdew%'").fetchone()[0]
+    class CrowdedMatch:
+        packs = {"near": True, "design": True}
+        def near(self, question, part, most):
+            return [(anchor, .9)] if part == "near" else []
+    def crowded_words(db, words, kinds, most, marks=None):
+        if kinds != ("truth",) or marks != ():
+            return []
+        return [drink] if "drink" in words and "district" not in words else [anchor]
+    with patch.object(lore_find, "by_word", side_effect=crowded_words), patch.object(lore_find, "by_name", return_value={}):
+        got = lore_find.find("What district fell and what drink did it import?", db, CrowdedMatch(), ToyPairs())
+    db.close()
+    self.assertIn("sparkling nightdew", self.part(lore.answer(got["question"], got), "true"))
+
+
 def main():
     suite = unittest.TestSuite()
     for test in (t_another_name_finds_the_line, t_an_alias_finds_facts_written_under_a_shorter_name,
@@ -714,6 +738,7 @@ def main():
                  t_score_does_not_credit_only_half_an_answer,
                  t_a_named_topic_brings_its_open_cases,
                  t_nearest_facts_keep_their_local_context,
+                 t_each_clause_can_retrieve_a_distant_fact,
                  t_a_newer_ruling_stands_before_an_older_one,
                  t_three_answers_are_kept_apart,
                  t_each_line_names_its_source,

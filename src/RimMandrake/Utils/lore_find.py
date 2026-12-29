@@ -170,6 +170,15 @@ def name_questions(db, question, exact, things):
     return asks
 
 
+def clause_questions(question, named):
+    """Search coordinated clauses independently, keeping explicitly named topics."""
+    pieces = [p.strip() for p in re.split(r"[,;?]|\b(?:and|or|but)\b", question, flags=re.I) if p.strip()]
+    if len(pieces) < 2:
+        return []
+    context = ", ".join(dict.fromkeys(t.who for t in named.values()))
+    return [p + (" (" + context + ")" if context else "") for p in pieces if len(words_of(p)) >= 2]
+
+
 def open_cases_of(db, things):
     """Keep the OPEN facts on the canonical pages of an explicitly named topic."""
     pages = {LI.PAGES + "/" + at["page"] for thing in things.values() for at in thing.more["rests"] if at.get("page")}
@@ -211,21 +220,33 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
     ranked["things"].insert(0, list(exact))
     named = _load(db, exact)
     asks = name_questions(db, question, exact, named)
+    semantic_asks = [asks[-1]]
+    clauses = clause_questions(question, named)
+    asks += [q for q in clauses if q not in asks]
+    clause_ids = set()
     topic_open = open_cases_of(db, named) if re.search(r"\b(?:open|undecided|unsettled|unresolved)\b", question, re.I) else []
     for ask in asks[1:]:
         for p, (k, marks) in kinds.items():
-            ranked[p].append(by_word(db, words_of(ask), k, TAKE[p], marks))
+            ids = by_word(db, words_of(ask), k, TAKE[p], marks)
+            ranked[p].append(ids)
+            if ask in clauses and p != "things":
+                clause_ids.update(ids[:6])
     try:
         meaning = meaning or Meaning(db)
-        near = meaning.near(asks[-1], "near", 160)
-        like = dict(near)
-        got = _load(db, [i for i, _ in near])
-        by_part = collections.defaultdict(list)
-        for i, _ in near:
-            if i in got:        # a text that stands twice has one vector, and a landing can take its row away
-                by_part[_part(got[i])].append(i)
-        for p, ids in by_part.items():
-            ranked[p].append(ids[:TAKE[p]])
+        like = {}
+        for ask in semantic_asks + clauses:
+            near = meaning.near(ask, "near", 160)
+            for i, value in near:
+                like[i] = max(like.get(i, 0.0), value)
+            got = _load(db, [i for i, _ in near])
+            by_part = collections.defaultdict(list)
+            for i, _ in near:
+                if i in got:        # a landing can remove a row with a shared vector
+                    by_part[_part(got[i])].append(i)
+            for p, ids in by_part.items():
+                ranked[p].append(ids[:TAKE[p]])
+                if ask in clauses and p != "things":
+                    clause_ids.update(ids[:6])
         if "design" not in meaning.packs:
             blind.append("the design pages by meaning: the first reading of them is still at work")
         ranked["design"].append([i for i, _ in meaning.near(question, "design", TAKE["design"])])
@@ -242,7 +263,7 @@ def find(question, db=None, meaning=None, pairs=None, words_only=False):
         if i in exact or worth > LENDS:
             for at, row in enumerate(rests_on(db, thing)):
                 lent[row] = max(lent.get(row, -99.0), worth - 0.5 - 0.3 * at)
-    rows = _load(db, set(lent) | set(topic_open) | {i for p in PARTS if p != "things" for i in _join(ranked[p], TAKE[p])})
+    rows = _load(db, set(lent) | set(topic_open) | clause_ids | {i for p in PARTS if p != "things" for i in _join(ranked[p], TAKE[p])})
     if pairs:
         ids = list(rows)
         texts = ["%s. %s" % (rows[i].head, rows[i].text) for i in ids]
