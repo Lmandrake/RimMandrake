@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The looks of the world map: each look is one block of numbers here, one folder of pictures, and no code of its own.
      Page: design/specs/2026-12-29-world-map-look/boundary.md. Reader: BiomesShell/Source/RM_WorldLookTable.cs.
-     Colours are red,green,blue from 0 to 255. names: the ink of the names of lands and seas; with no colour the names stay the game's. Every length is in tile widths (centre to centre). h2..h5 = share of the range picture on
+     Colours are red,green,blue from 0 to 255. ground orbitCalm, orbitPatches: from orbit, the share of the drawing of flat ground that fades, and how much its light and dark patches grow. biome orbitCalm: from orbit, the share of the drawing of its own picture that fades. names: the ink of the names of lands and seas; with no colour the names stay the game's. Every length is in tile widths (centre to centre). h2..h5 = share of the range picture on
      small hills, large hills, mountains, impassable ground. biome: "colour" is the colour the RM_Rockland ground (or the ground of the
      biome in "uses") takes while the biome has no picture of its own; "tint" and "mix" recolour its own picture. -->
 <worldLooks>
   <look key="Orbit" label="From orbit" blurb="Real ground, seen from a ship: forest canopy, bare rock and blown sand.">
-    <ground ragged="2.0" bite="0.95" crisp="2.1" patches="0.11" sharp="0.8" detail="0.85" tiles="9.5"/>
+    <ground ragged="2.0" bite="0.95" crisp="2.1" patches="0.11" sharp="0.8" detail="0.85" tiles="9.5" orbitCalm="0.7" orbitPatches="1.2"/>
     <relief heightShare="0.75" strength="0.97" start="0.1" full="0.62" woodsShade="0.95" crest="0.45" rockBite="1.6" rockCrisp="2.2" groundTone="0.35"/>
     <hills tiles="19" h1="0.34" h2="0.85" h3="1" h4="1" h5="1" bareInWoods="0"/>
     <mountains tiles="22" h2="0" h3="0.25" h4="1" h5="1.15" bareInWoods="1"/>
@@ -50,7 +50,7 @@
     <biome def="RM_Pyrelands" colour="158,122,74"/>
     <biome def="RM_Stillsand" tiles="10.5" tint="192,160,116" mix="0.8" colour="186,156,114"/>
     <biome def="RM_LongShade" tiles="10.5" colour="150,120,82" uses="RM_Stillsand"/>
-    <biome def="RM_RustCathedral" colour="107,66,48"/>
+    <biome def="RM_RustCathedral" orbitCalm="0.6" colour="107,66,48"/>
     <biome def="RM_Warscar" colour="112,108,106"/>
     <biome def="RM_TheForge" colour="84,70,66"/>
     <biome def="RM_TheSump" colour="74,71,62"/>
@@ -64,7 +64,7 @@
     <water def="RM_TheChill" colour="9,13,20"/>
   </look>
   <look key="LowSun" label="Low sun" blurb="The same ground in the last light: long shade, warm slopes and thin dust.">
-    <ground ragged="2.0" bite="0.6" crisp="2.1" patches="0.34" sharp="0.8" detail="0.3" tiles="9.5"/>
+    <ground ragged="2.0" bite="0.6" crisp="2.1" patches="0.34" sharp="0.8" detail="0.3" tiles="9.5" orbitCalm="0.3" orbitPatches="0"/>
     <relief heightShare="0.75" strength="0.97" start="0.3" full="1.0" woodsShade="1.25" crest="0.75" rockBite="1.6" rockCrisp="2.2" groundTone="0.35"/>
     <hills tiles="24" h1="0.6" h2="0.8" h3="0.5" h4="0.5" h5="0.5" bareInWoods="0"/>
     <mountains tiles="29" h2="0.6" h3="1" h4="1.1" h5="1.2" bareInWoods="1"/>
@@ -109,7 +109,7 @@
     <biome def="RM_Pyrelands" colour="156,116,80"/>
     <biome def="RM_Stillsand" tiles="10.5" tint="184,142,98" mix="0.9" colour="184,142,98"/>
     <biome def="RM_LongShade" tiles="10.5" colour="160,112,70" uses="RM_Stillsand"/>
-    <biome def="RM_RustCathedral" colour="107,66,48"/>
+    <biome def="RM_RustCathedral" orbitCalm="0.6" colour="107,66,48"/>
     <biome def="RM_Warscar" colour="112,108,106"/>
     <biome def="RM_TheForge" colour="84,70,66"/>
     <biome def="RM_TheSump" colour="74,71,62"/>
@@ -123,7 +123,7 @@
     <water def="RM_TheChill" colour="9,11,20"/>
   </look>
   <look key="Relief" label="Painted relief" blurb="A painted landscape: soft washes of colour and clear, warm mountains.">
-    <ground ragged="1.3" bite="0.6" crisp="1.3" patches="0.3" sharp="0.8" detail="0.15" tiles="12"/>
+    <ground ragged="1.3" bite="0.6" crisp="1.3" patches="0.3" sharp="0.8" detail="0.15" tiles="12" orbitCalm="0.5" orbitPatches="0"/>
     <relief heightShare="0.75" strength="0.9" start="0.02" full="0.6" woodsShade="0.35" crest="0.34" rockBite="0.8" rockCrisp="1.6" groundTone="0.12"/>
     <hills tiles="24" h1="0.1" h2="0.6" h3="1" h4="1" h5="1" bareInWoods="0"/>
     <mountains tiles="28" h2="0" h3="0.3" h4="1.05" h5="1.2" bareInWoods="1"/>
@@ -177,7 +177,7 @@
     <biome def="RM_Pyrelands" colour="214,168,106" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_Stillsand" colour="232,204,152" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_LongShade" colour="206,166,112" rock="206,198,206" rockMix="0.55" uses="RM_Stillsand"/>
-    <biome def="RM_RustCathedral" colour="158,92,62" rock="206,198,206" rockMix="0.55"/>
+    <biome def="RM_RustCathedral" orbitCalm="0.8" colour="158,92,62" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_Warscar" colour="146,138,132" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_TheForge" colour="124,92,84" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_TheSump" colour="112,108,88" rock="206,198,206" rockMix="0.55"/>
@@ -191,7 +191,7 @@
     <water def="RM_TheChill" colour="26,34,54"/>
   </look>
   <look key="Chart" label="Explorer's chart" blurb="Ink and wash on old paper, drawn by a hand with a pen.">
-    <ground ragged="1.5" bite="0.8" crisp="1.8" patches="0.06" sharp="1.0" detail="0.5" tiles="9.5" farScale="2.3"/>
+    <ground ragged="1.5" bite="0.8" crisp="1.8" patches="0.06" sharp="1.0" detail="0.5" tiles="9.5" farScale="2.3" orbitCalm="0" orbitPatches="0.8"/>
     <relief heightShare="0.75" strength="0.97" start="0.06" full="0.55" woodsShade="0.4" crest="0.5" rockBite="1.6" rockCrisp="2.2" groundTone="0.6"/>
     <hills tiles="21" h1="0.3" h2="0.8" h3="1" h4="1" h5="1" bareInWoods="0"/>
     <mountains tiles="25" h2="0" h3="0.3" h4="1.05" h5="1.2" bareInWoods="1"/>
@@ -244,7 +244,7 @@
     <biome def="RM_Pyrelands" colour="204,150,86"/>
     <biome def="RM_Stillsand" colour="222,188,130"/>
     <biome def="RM_LongShade" colour="196,152,96" uses="RM_Stillsand"/>
-    <biome def="RM_RustCathedral" colour="160,98,62"/>
+    <biome def="RM_RustCathedral" orbitCalm="0.6" colour="160,98,62"/>
     <biome def="RM_Warscar" colour="148,134,118"/>
     <biome def="RM_TheForge" colour="128,94,76"/>
     <biome def="RM_TheSump" colour="120,110,84"/>

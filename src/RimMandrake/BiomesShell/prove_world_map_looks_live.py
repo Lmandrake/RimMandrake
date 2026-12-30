@@ -3,6 +3,8 @@
 
   at-once-and-back        each look draws on the open globe with no restart, loads its own pictures and no other, and the choice Today
                           frees them all and brings the old picture back.
+  no-weave-from-orbit     the picture of the whole planet repeats no ground tile by tile, like cloth. The sea floor lies on the sphere of the
+                          surface; when both are drawn, each tile shows a dark dot. That is seen only while the ORBIT layer is viewed.
   the-world-is-only-read  the tiles, links and landmarks are the same after each look as before.
 
 It takes the same three pictures in each look (Fever Wood, the coast of the Scald, the whole globe) and prints the time of one redraw
@@ -24,8 +26,11 @@ UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 sys.path[:0] = [os.path.join(UTILS, "maptable"), UTILS]
 from prove_world_sea_looks_live import MOVED, STILL, RedrawUnmeasured, change  # noqa: E402
 
-LOOKS, WORLD = "RimMandrake.Biomes.RM_WorldLooks", "RimMandrake.Biomes.RM_WorldLook"
+LOOKS, WORLD, EFFECTS = ("RimMandrake.Biomes." + n for n in ("RM_WorldLooks", "RM_WorldLook", "RM_WorldEffects"))
 VIEWS = {"fever": ((11922, 200), "RM_FeverWood"), "scald": ((4380, 200), "RM_TheScald"), "globe": ((4380, 480), None)}   # (tile, altitude), a biome that must be near
+ORBIT = (("sun", "-20,10,1000"), ("cold", "130,10,1000"))      # longitude, latitude, distance: from about 425 on the game views the orbit layer
+WEAVE, NO_WEAVE = 0.27, 0.22    # the median repeat of the hot side, 0 to 1: 0.30 to 0.45 in four looks with the floor printed through, 0.00 to 0.18
+                                # without it (2026-12-30). Between the two the answer is UNMEASURED.
 BACK = 4.0        # of the middle pixel, not of all: the Scald boils and its steam drifts between two pictures of one look (0.8 of 255 measured at its
                   # coast, 0 elsewhere); another look moves the middle pixel by 6.7 and more, also on the globe with its black sky
 REDRAW_S = 60     # danger: a planet that never ends its redraw holds the command. A redraw takes under 3 s.
@@ -37,6 +42,44 @@ def middle(one, other):
     from PIL import Image
     a, b = (np.asarray(Image.open(p).convert("RGB").resize((800, 532)), float) for p in (one, other))
     return float(np.median(np.abs(a - b).mean(2)))
+
+
+def weave(picture, distance=1000):
+    """How strongly the ground repeats at 0.6 to 1.9 tile widths, 0 to 1: the median over the disc of the strongest peak of the autocorrelation."""
+    import numpy as np
+    from PIL import Image
+    im = np.asarray(Image.open(picture).convert("L"), float)
+    high, wide = im.shape
+    tile = 2.62 * (high / 2) / (np.tan(np.radians(10)) * (distance - 100))      # a tile in pixels at the middle: the camera sees 20 degrees
+    n = int(max(9 * tile, 150))
+
+    def blur(a, s):
+        fy, fx = np.fft.fftfreq(a.shape[0])[:, None], np.fft.fftfreq(a.shape[1])
+        return np.fft.ifft2(np.fft.fft2(a) * np.exp(-2 * (np.pi * s) ** 2 * (fx ** 2 + fy ** 2))).real
+
+    w = np.hanning(n)[:, None] * np.hanning(n)
+    over = np.fft.fftshift(np.fft.ifft2(abs(np.fft.fft2(w, s=(2 * n, 2 * n))) ** 2).real)
+    y, x = np.indices(over.shape) - n
+    ring, found = (np.hypot(x, y) > 0.6 * tile) & (np.hypot(x, y) < 1.9 * tile) & (over > over.max() * 0.3), []
+    r = high * 0.32
+    for cy in range(int(high / 2 - r), int(high / 2 + r), n // 2):
+        for cx in range(int(wide / 2 - r), int(wide / 2 + r), n // 2):
+            if np.hypot(cx - wide / 2, cy - high / 2) > r:
+                continue
+            a = im[cy - n // 2:cy - n // 2 + n, cx - n // 2:cx - n // 2 + n]
+            if a.shape != (n, n) or min(cy, cx) < n // 2:
+                continue
+            a = blur(a, 1) - blur(a, 3 * tile)           # without the grain, without the tone of the land
+            a = (a - (a * w).sum() / w.sum()) * w
+            c = np.fft.fftshift(np.fft.ifft2(abs(np.fft.fft2(a, s=(2 * n, 2 * n))) ** 2).real)
+            if c[n, n] <= 1e-6 * n * n:                  # a flat window has no drawing, so no repeat
+                found.append(0.0)
+                continue
+            c = np.where(over > over.max() * 0.3, c / np.maximum(over, 1e-9), 0) / (c[n, n] / over[n, n])
+            top = np.max([np.roll(c, (dy, dx), (0, 1)) for dy in range(-2, 3) for dx in range(-2, 3)], 0)
+            tops = c[ring & (c >= top)]                  # a summit, not the side of the middle one
+            found.append(max(float(tops.max()), 0.0) if tops.size else 0.0)
+    return float(np.median(found)) if found else None
 
 
 def main():
@@ -129,6 +172,14 @@ def main():
                     for v in new:
                         d = change(old[v], new[v], 0.5)
                         row("at-once-and-back", "%s, %s: the picture changed by %.2f" % (look, v, d), True if d >= MOVED else False if d <= STILL else None)
+                    for v, at in ORBIT:
+                        ask(EFFECTS, "Switch", "look", at)
+                        time.sleep(1.5)   # wait-for: the camera stops
+                        far = g.picture(os.path.join(folder, "%s_orbit_%s.png" % (look, v)))
+                        if v == "sun":      # the ranges of the cold side are as fine as a tile, so only a person judges that picture
+                            d = weave(far)
+                            row("no-weave-from-orbit", "%s: the ground repeats at the width of a tile by %s" % (look, d if d is None else "%.2f" % d),
+                                None if d is None or NO_WEAVE < d < WEAVE else d <= NO_WEAVE)
                     row("the-world-is-only-read", "%s: tiles, links and landmarks as before" % look, world()[0] == before)
                 info = choose("Today")
                 row("at-once-and-back", "Today keeps no picture: %s" % info.split(" | ")[0], "loaded=none pictures=0" in info and "materials=0" in info)

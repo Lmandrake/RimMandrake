@@ -664,6 +664,32 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 )
 
 
+def t_weave_is_seen():
+    """The live proof reads a planet with one dark dot for each tile as woven, and the same planet without the dots as not."""
+    import numpy as np
+    from PIL import Image
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    mod = importlib.import_module("prove_world_map_looks_live")
+    high, wide = 1200, 1600
+    y, x = np.indices((high, wide)).astype(float)
+    rough = np.random.default_rng(7).normal(size=(high, wide))
+    f = np.hypot(np.fft.fftfreq(high)[:, None], np.fft.fftfreq(wide))
+    rough = np.fft.ifft2(np.fft.fft2(rough) * np.exp(-2 * (np.pi * 2.5 * f) ** 2)).real
+    land = 140 + 22 * rough / rough.std()                                       # ground as rough as the drawn one
+    tile = 2.62 * (high / 2) / (np.tan(np.radians(10)) * 900)
+    dots = np.cos(2 * np.pi * x / tile) + np.cos(2 * np.pi * (x / 2 + y * 0.866) / tile) + np.cos(2 * np.pi * (x / 2 - y * 0.866) / tile)
+    bad = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, strength, woven in (("plain", 0, False), ("woven", 14, True), ("one flat colour", None, False)):
+            p, a = os.path.join(tmp, "p.png"), land * 0 + 120 if strength is None else land - strength * dots
+            Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(p)
+            d = mod.weave(p)
+            if d is None or (d < mod.WEAVE if woven else d > mod.NO_WEAVE):
+                bad.append("a %s planet reads %s" % (name, d))
+    return bad
+
+
 def t_live_proof_exits_unmeasured():
     """prove_world_map_looks_live.py exits 2 (UNMEASURED), never crashes or passes, on no game/world/places/disconnect."""
     if HERE not in sys.path:
@@ -747,12 +773,13 @@ def t_live_proof_exits_unmeasured():
 
         saved_game = sys.modules.get("game")
         saved_argv = sys.argv
-        saved_sleep, saved_change, saved_middle = mod.time.sleep, mod.change, mod.middle
+        saved_sleep, saved_change, saved_middle, saved_weave = mod.time.sleep, mod.change, mod.middle, mod.weave
         try:
             sys.modules["game"] = fake_game
             mod.time.sleep = lambda _s: None
             mod.change = lambda _a, _b, _p=0.5: 10.0
             mod.middle = lambda _a, _b: 0.0
+            mod.weave = lambda _p: 0.0
             with tempfile.TemporaryDirectory() as tmp:
                 sys.argv = ["prove_world_map_looks_live.py", "--game", "fake", "--pictures", tmp, "--looks", "Orbit", *extra_args]
                 buf = io.StringIO()
@@ -769,7 +796,7 @@ def t_live_proof_exits_unmeasured():
             return "%s crashed with %s: %s" % (name, type(e).__name__, e)
         finally:
             sys.argv = saved_argv
-            mod.time.sleep, mod.change, mod.middle = saved_sleep, saved_change, saved_middle
+            mod.time.sleep, mod.change, mod.middle, mod.weave = saved_sleep, saved_change, saved_middle, saved_weave
             if saved_game is None:
                 sys.modules.pop("game", None)
             else:
@@ -795,6 +822,7 @@ def main():
               t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+           + [("t_weave_is_seen", w) for w in t_weave_is_seen()]
            + [("t_live_proof_exits_unmeasured", w) for w in t_live_proof_exits_unmeasured()])
     said = t_pictures_can_be_read()
     bad += [("t_pictures_can_be_read", w) for w in said if not w.startswith("UNMEASURED")]
@@ -810,7 +838,7 @@ def main():
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 3, len(MUTANTS)))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 4, len(MUTANTS)))
     return 1 if bad else 0
 
 

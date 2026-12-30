@@ -548,6 +548,9 @@ def main() -> int:
         check(not (sl / "sub/pic.png").exists() and sc.is_slim(sl), "shape --slim takes the named media away again")
         check(not sc.is_slim(BASE / "scratch" / SEAT / "full") and not sc.is_slim(BASE / "scratch" / SEAT / "plain"),
               "a full clone and a cone-sparse clone do not read as slim")
+        rc, out = quiet(sc.main, ["shape", str(sl), "--media", "sub/deep", "--media", "sub/pic.png"])
+        check(rc == 0 and (sl / "sub/pic.png").exists() and (sl / "sub/deep/snd.wav").exists(),
+              "shape with two --media flags brings the media of both, not of the last alone")
         commit_to_seed(work, "c/d.txt", "three\n")       # store must pick this up on the next clone
         rc, out = quiet(sc.clone, "selftest sparse", "sparse", False, ["c"], False, False)
         sp = BASE / "scratch" / SEAT / "sparse"

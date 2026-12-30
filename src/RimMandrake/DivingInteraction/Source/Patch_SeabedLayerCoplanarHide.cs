@@ -18,9 +18,10 @@ namespace RimMandrake.DivingInteraction
     // where the floor won. Measured: repainting surface tile 8024 to RM_Contagion changed
     // nothing on screen; its hill blot did change.
     //
-    // Rule: a draw layer is hidden while ANOTHER layer that occupies the same sphere is the
-    // selected one. Surface view hides the floor; floor view hides the surface. Layers on other
-    // radii (orbit) keep vanilla behaviour.
+    // Rule: of the layers on one sphere, one is drawn. Surface view hides the floor; floor view hides the surface; and when
+    // neither is selected (the view from orbit, the backdrop of a map in space) the surface is drawn and the floor is hidden.
+    // Without the last part the floor printed one dark dot for each tile over the whole planet from orbit, like woven cloth
+    // (seen in game 2026-12-30). Layers on other radii (orbit) keep vanilla behaviour.
     [HarmonyPatch(typeof(WorldDrawLayer), nameof(WorldDrawLayer.Visible), MethodType.Getter)]
     public static class Patch_SeabedLayerCoplanarHide
     {
@@ -32,12 +33,16 @@ namespace RimMandrake.DivingInteraction
 
         public static bool HiddenByCoplanarSelection(WorldDrawLayer layer)
         {
-            PlanetLayer mine = layer.planetLayer;
-            PlanetLayer selected = PlanetLayer.Selected;
+            PlanetLayer mine = layer.planetLayer, selected = PlanetLayer.Selected;
             if (mine == null || selected == null || mine == selected) return false;
-            if (Mathf.Abs(mine.Radius - selected.Radius) > 0.01f) return false;
-            if ((mine.Origin - selected.Origin).sqrMagnitude > 0.0001f) return false;
-            return true;
+            bool twinSelected = SameSphere(mine, selected);
+            bool surface = mine.IsRootSurface || Find.WorldGrid?.Surface == null || !SameSphere(mine, Find.WorldGrid.Surface);   // no surface on its sphere: nothing to stand down for
+            return RM_SharedSphereKernel.StandsDown(false, twinSelected, surface);
+        }
+
+        static bool SameSphere(PlanetLayer a, PlanetLayer b)
+        {
+            return Mathf.Abs(a.Radius - b.Radius) <= 0.01f && (a.Origin - b.Origin).sqrMagnitude <= 0.0001f;
         }
     }
 

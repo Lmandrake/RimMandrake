@@ -23,6 +23,13 @@ decide now? They're absolutely breathtaking and I would love to see you try."
   the middle of the view, and more at its edge. A landform leans by 6 degrees at most; a form of the coast turns its foot to the sea.
 - The layers of the game for hills, roads, rivers and mapped landmarks still build. Their meshes are not drawn while a look is chosen.
 - Roads and rivers have a least width in pixels, so they stay readable, and thin, when the whole globe is seen.
+- From orbit (from about 290 of camera distance on a screen 1840 pixels high, whole at 480) a picture of the ground is so small that a hundred repeats
+  of it are in view. There each stretch of land takes another part of its picture, the drawing of flat ground fades by `orbitCalm`, its light and dark
+  patches grow by `orbitPatches`, a biome whose picture is a grid (the streets of the Rust Cathedral) fades by its own `orbitCalm`, and the landforms
+  fade out, because one on every tile makes rows of dots. Nearer than that nothing changes, and the change runs with the height, with no step.
+- The sea floor is a second layer of the planet on the sphere of the surface. `Patch_SeabedLayerCoplanarHide` (`src/RimMandrake/DivingInteraction`)
+  draws one of the two. Until 2026-12-30 it drew both while the ORBIT layer was viewed (the game changes to it at about 425): the floor printed one
+  dark dot for each tile over the whole planet, in all looks, like woven cloth. The pictures of the looks were not the cause.
 - The boiling Scald (`design/specs/2026-12-29-world-sea-looks/boundary.md`) lies over the sea of a look in the look's own colours (`<boil>`).
 - The names of lands and seas take the ink of the look (`<names>`): dark on the paper and on the pale Scald, the game's own white elsewhere.
 - Where the sea boils, the surf at its coast moves with it (the clock of `RM_WorldSeaLooks`). In Explorer's chart the sea has ink lines that follow the
@@ -42,6 +49,8 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 
 - A frame at 60 pictures a second has 16.7 ms. A look adds 0.4 to 0.9 ms to Today. The card ran at 1.1 to 2.7 GHz while these were taken
   (it saves power when it has little to do), so the times are high; compare them with each other and not with another day.
+- What the far view of 2026-12-30 costs (From orbit, no effects, share of the card at 60 pictures a second; distances 1000, 700, 500):
+  before 4.7, 5.7, 7.2 % at about 1.0 GHz, after 4.6 to 5.2, 5.6, 7.4 % at about 0.6 GHz. It is no dearer: the sea floor is no longer drawn there.
 - With the card at full speed on ArchSmall, the day before: Today 0.54 to 0.63 ms, From orbit 1.07, 1.04, 0.92 ms.
 - The game takes video memory in blocks of 64 MB and more, so the pictures of From orbit fitted in room that it had.
 - Only the chosen look has its pictures in memory; the choice Today keeps none.
@@ -75,6 +84,9 @@ decide now? They're absolutely breathtaking and I would love to see you try."
   between 0.6 and 1.7 of the size at the middle of the chart.
 - **no-look-no-hole.** A look that fails gives today's look back, and says which.
 - **dll-built-from-source.** The committed DLL is built from these sources.
+- Live: **no-weave-from-orbit.** From orbit no ground repeats tile by tile like cloth. `weave()` of the live proof reads the median repeat of the
+  picture at 0.6 to 1.9 tile widths, 0 to 1: with the old fault 0.39, 0.30, 0.42, 0.35 (From orbit, Low sun, Painted relief, chart: FAIL), after the
+  repair 0.00, 0.08, 0.11, 0.16 (PASS at 0.22 and less). Offline, `selftest_divinginteraction_fuzz.py --fuzz-only sphere` holds the rule of the two layers.
 - Live: **the-world-is-only-read.** Tiles, links and landmarks are the same after each look as before.
 - Live: **at-once-and-back.** Each look draws on the open globe without a restart, and the choice Today brings the old picture back with no
   picture of a look left in memory (the middle

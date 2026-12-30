@@ -24,7 +24,7 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
     vec4 _Edge;     // @default = vec4(1.6, 0.95, 2.1, 0.11)        ragged borders; the picture decides at a border; crisp; great light and dark patches
     vec4 _Relief;   // @default = vec4(0.75, 0.97, 0.10, 0.62)      height share of the picture; strength; from, to
     vec4 _Slope;    // @default = vec4(0.95, 0.0, 1.0, 0.45)        shade on woods; bare rock in woods on hills, on mountains; pale crests
-    vec4 _RockEdge; // @default = vec4(1.6, 2.2, 0.0, 0.0)          the slope decides where rock colours meet; crisp
+    vec4 _RockEdge; // @default = vec4(1.6, 2.2, 0.0, 0.0)          the slope decides where rock colours meet; crisp; from orbit: how much of the drawing of flat ground fades, how much its light and dark patches grow
     vec4 _Foot;     // @default = vec4(0.0, 0.0, 0.0, 0.42)         shade at the foot of high ground; w = strength
     vec4 _FootAt;   // @default = vec4(0.11, 5.0, 0.0, 1.0)         how far it falls, in tiles; how soft (mip level); fine detail drawn stronger; from far away the ranges are drawn so many times larger
     vec4 _Dust;     // @default = vec4(0.87, 0.62, 0.39, 0.0)       w = strength
@@ -47,7 +47,7 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
     vec4 _MountainTone0; // @default = vec4(1.0, 1.0, 1.0, 1.0)
     vec4 _MountainTone1; // @default = vec4(1.0, 1.0, 1.0, 1.0)
     vec4 _MountainTone2; // @default = vec4(1.0, 1.0, 1.0, 1.0)
-    vec4 _Kind0;    // @default = vec4(9.5, 0.0, 0.0, 0.0)          tiles in one repeat; share of woods; a number of its own for the borders
+    vec4 _Kind0;    // @default = vec4(9.5, 0.0, 0.0, 0.0)          tiles in one repeat; share of woods; a number of its own for the borders; from orbit: how much of the drawing fades (streets on a grid read as cloth)
     vec4 _Kind1;    // @default = vec4(9.5, 0.0, 0.0, 0.0)
     vec4 _Kind2;    // @default = vec4(9.5, 0.0, 0.0, 0.0)
 } uMaterial;
@@ -61,24 +61,37 @@ layout(set = 2, binding = 5) uniform sampler2D _Mountains;
 vec3 chart;            // share of the three charts at this pixel
 vec2 dxA, dyA, dxB, dyB, dxC, dyC;
 
-// A picture at this place, read from each chart that has a share here.
-vec4 pictureAt(sampler2D t, float tiles)
+float orbit;                                                                                 // 0 near the ground, 1 seen from orbit
+vec2 moveA, moveB;                                                                           // from orbit: which part of a picture lies here, and the next one
+float toB;
+
+// A picture at this place, read from each chart that has a share here. move = the part of the picture, in repeats.
+vec4 partAt(sampler2D t, float tiles, vec2 move)
 {
     float k = 1.0 / tiles, g = k * uMaterial._Tile.w;
+    vec2 a = vPlaceAB.xy * k + move, b = vPlaceAB.zw * k + move, d = vPlaceC.xy * k + move;
     vec4 c = vec4(0.0);
-    if (chart.x > 0.004) c += chart.x * textureGrad(t, vPlaceAB.xy * k, dxA * g, dyA * g);
-    if (chart.y > 0.004) c += chart.y * textureGrad(t, vPlaceAB.zw * k, dxB * g, dyB * g);
-    if (chart.z > 0.004) c += chart.z * textureGrad(t, vPlaceC.xy * k, dxC * g, dyC * g);
+    if (chart.x > 0.004) c += chart.x * textureGrad(t, a, dxA * g, dyA * g);
+    if (chart.y > 0.004) c += chart.y * textureGrad(t, b, dxB * g, dyB * g);
+    if (chart.z > 0.004) c += chart.z * textureGrad(t, d, dxC * g, dyC * g);
     if (uMaterial._FootAt.z > 0.0)                                                           // against the same picture out of focus
     {
         float o = 6.0 * g;
         vec3 far = vec3(0.0);
-        if (chart.x > 0.004) far += chart.x * textureGrad(t, vPlaceAB.xy * k, dxA * o, dyA * o).rgb;
-        if (chart.y > 0.004) far += chart.y * textureGrad(t, vPlaceAB.zw * k, dxB * o, dyB * o).rgb;
-        if (chart.z > 0.004) far += chart.z * textureGrad(t, vPlaceC.xy * k, dxC * o, dyC * o).rgb;
+        if (chart.x > 0.004) far += chart.x * textureGrad(t, a, dxA * o, dyA * o).rgb;
+        if (chart.y > 0.004) far += chart.y * textureGrad(t, b, dxB * o, dyB * o).rgb;
+        if (chart.z > 0.004) far += chart.z * textureGrad(t, d, dxC * o, dyC * o).rgb;
         c.rgb *= clamp(1.0 + uMaterial._FootAt.z * (lookLum(c.rgb) / max(lookLum(far), 0.02) - 1.0), 0.4, 1.8);
     }
     return c;
+}
+
+// From orbit a hundred repeats of a picture are in view at once. There each stretch of land takes another part of it, so no row shows.
+vec4 pictureAt(sampler2D t, float tiles)
+{
+    if (orbit <= 0.0) return partAt(t, tiles, vec2(0.0));
+    vec4 c = toB <= 0.0 ? partAt(t, tiles, moveA) : toB >= 1.0 ? partAt(t, tiles, moveB) : mix(partAt(t, tiles, moveA), partAt(t, tiles, moveB), toB);
+    return orbit >= 1.0 ? c : mix(partAt(t, tiles, vec2(0.0)), c, orbit);
 }
 
 vec4 farther(sampler2D t, float tiles, float away)
@@ -92,13 +105,15 @@ vec4 farther(sampler2D t, float tiles, float away)
 float heightAt(sampler2D t, float tiles, vec2 shift, float level)
 {
     float k = 1.0 / tiles;
-    return chart.x * textureLod(t, (vPlaceAB.xy + shift) * k, level).a + chart.y * textureLod(t, (vPlaceAB.zw + shift) * k, level).a
-         + chart.z * textureLod(t, (vPlaceC.xy + shift) * k, level).a;
+    vec2 move = orbit < 0.5 ? vec2(0.0) : toB < 0.5 ? moveA : moveB;
+    return chart.x * textureLod(t, (vPlaceAB.xy + shift) * k + move, level).a + chart.y * textureLod(t, (vPlaceAB.zw + shift) * k + move, level).a
+         + chart.z * textureLod(t, (vPlaceC.xy + shift) * k + move, level).a;
 }
 
 vec3 groundColour(sampler2D t, vec4 kind, vec4 mean, vec4 tint, out float light)
 {
     vec3 c = pictureAt(t, kind.x).rgb;
+    c = mix(c, mean.rgb, orbit * kind.w);
     float y = lookLum(c), m = lookLum(mean.rgb);
     light = clamp((y - m) / max(mean.w, 0.01), -1.5, 1.5);
     c = mix(c, y / max(m, 0.01) * mean.rgb, tint.w);
@@ -122,7 +137,7 @@ void range(inout vec3 img, vec4 pic, float amount, float below, vec3 mean, float
     float sh = clamp(lookLum(pic.rgb) / max(lookLum(mean), 0.01), 0.25, 1.9);
     float shade = max(relief(amount, below) - al * 0.7, 0.0) * uMaterial._Foot.w * smoothstep(0.30, 0.85, amount);     // no blot of shade on ground that is nearly flat
     float rock = smoothstep(0.40, 0.72, amount);
-    img *= 1.0 + (sh - 1.0) * al * max(woods, 1.0 - rock) * uMaterial._Slope.x;             // on woods and on nearly flat ground only light and shade lie
+    img *= 1.0 + (sh - 1.0) * al * max(woods, 1.0 - rock) * uMaterial._Slope.x * (1.0 - orbit * uMaterial._RockEdge.z * (1.0 - rock));             // on woods and on nearly flat ground only light and shade lie
     al *= rock;
     al *= 1.0 - woods * (1.0 - bare * smoothstep(0.75, 1.15, amount * (0.35 + pic.a)));
     vec3 r = pow(max(q * exp(uMaterial._RockEdge.x * (sh - 1.0) * (1.0 - abs(2.0 * q - 1.0))), 1e-5), vec3(uMaterial._RockEdge.y));
@@ -160,6 +175,14 @@ void main()
         chart /= chart.x + chart.y + chart.z;
     }
 
+    orbit = smoothstep(0.014, 0.027, px);
+    if (orbit > 0.0)
+    {
+        float l = 9.0 * (0.5 + 0.5 * lookNoise(p * 0.11 + 57.0)), i = floor(l);
+        moveA = fract(vec2(0.754, 0.569) * i); moveB = fract(vec2(0.754, 0.569) * (i + 1.0));
+        toB = smoothstep(0.35, 0.65, l - i);
+    }
+
     vec3 q = max(vShare.xyz, 0.0);
     q /= max(q.x + q.y + q.z, 1e-4);
     bool one = max(q.x, max(q.y, q.z)) > 0.999;
@@ -180,7 +203,7 @@ void main()
         s /= max(s.x + s.y + s.z, 1e-6);
     }
     vec3 img = c0 * s.x + c1 * s.y + c2 * s.z;
-    img *= 1.0 + uMaterial._Edge.w * (lookNoise(p * 0.18 + 3.0) + 0.6 * lookNoise(p * 0.43 + 19.0));
+    img *= 1.0 + uMaterial._Edge.w * (1.0 + orbit * uMaterial._RockEdge.w) * (lookNoise(p * 0.18 + 3.0) + 0.6 * lookNoise(p * 0.43 + 19.0));
 
     float woods = dot(q, vec3(uMaterial._Kind0.y, uMaterial._Kind1.y, uMaterial._Kind2.y));
     vec2 shift = vec2(-uMaterial._FootAt.x, 0.0);

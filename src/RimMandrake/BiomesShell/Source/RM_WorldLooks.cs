@@ -342,7 +342,7 @@ namespace RimMandrake.Biomes
             {
                 tex = p.tex, mean = V(m, p.stats.spread), tint = V(t, tint != null ? 0.65f * mix : 0f), shown = new Color(seen[0], seen[1], seen[2]),
                 hillTone = V(Tone(rock, share, hills), 1f), mountainTone = V(Tone(rock, share, mountains), 1f),
-                kind = new Vector4(node.Num("tiles", look["ground"].Num("tiles")), node.Num("woods", 0f), RM_PlaceNoise.Seed(b.defName), 0f),
+                kind = new Vector4(node.Num("tiles", look["ground"].Num("tiles")), node.Num("woods", 0f), RM_PlaceNoise.Seed(b.defName), node.Num("orbitCalm", 0f)),
             };
         }
 
@@ -492,7 +492,7 @@ namespace RimMandrake.Biomes
             m.SetVector("_Edge", new Vector4(e.Num("ragged"), e.Num("bite"), e.Num("crisp"), e.Num("patches")));
             m.SetVector("_Relief", new Vector4(r.Num("heightShare"), r.Num("strength"), r.Num("start"), r.Num("full")));
             m.SetVector("_Slope", new Vector4(r.Num("woodsShade"), hn.Num("bareInWoods"), mn.Num("bareInWoods"), r.Num("crest")));
-            m.SetVector("_RockEdge", new Vector4(r.Num("rockBite"), r.Num("rockCrisp"), 0f, 0f));
+            m.SetVector("_RockEdge", new Vector4(r.Num("rockBite"), r.Num("rockCrisp"), e.Num("orbitCalm", 0f), e.Num("orbitPatches", 0f)));
             m.SetVector("_Foot", V(f.Colour("colour"), f.Num("strength")));
             m.SetVector("_FootAt", new Vector4(f.Num("far"), f.Num("level"), e.Num("detail"), e.Num("farScale", 1f)));
             m.SetVector("_Dust", V(d.Colour("colour"), d.Num("strength", 0f)));
@@ -626,7 +626,7 @@ namespace RimMandrake.Biomes
                 {
                     Material m = NewMaterial("RM_WorldLookLandform", formQueue);
                     m.SetTexture("_MainTex", p.tex);
-                    m.SetVector("_Cut", new Vector4(f.Num("cutFrom") / 255f, f.Num("cutTo") / 255f, f.Num("gain"), 0f));
+                    m.SetVector("_Cut", new Vector4(f.Num("cutFrom") / 255f, f.Num("cutTo") / 255f, f.Num("gain"), g.tile * g.radius));
                     Grade(m, look);
                     sheets[form.sheet] = sh = new Sheet(m, mine);
                 }

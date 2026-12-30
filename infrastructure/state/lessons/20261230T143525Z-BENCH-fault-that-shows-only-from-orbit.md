@@ -1,0 +1,3 @@
+A fault that shows only from ORBIT is not seen by a proof that photographs the world map with the surface layer selected (world_view altitude 480). From about 425 on the game selects the Orbit planet layer; draw layers of every other planet layer are still drawn, so two layers on one sphere (the surface and our sea floor) both draw there. Take the picture with RM_WorldEffects.Switch look 'lon,lat,1000'. One dark dot for each tile, at the same places at every height, is a second MESH, not a repeating picture: compare the spacing with the width of a tile before you touch a shader.
+item: NONE
+home: skills/rimbridge/SKILL.md

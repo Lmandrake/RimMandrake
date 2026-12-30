@@ -2210,7 +2210,7 @@ def main(argv=None) -> int:
     k = sh.add_mutually_exclusive_group(required=True)
     k.add_argument("--slim", action="store_true")
     k.add_argument("--full", action="store_true", help="every file: writes 6 GB of media; --media brings what one job needs")
-    k.add_argument("--media", nargs="+", metavar="PATH", help="stay slim, with the media of these folders or files")
+    k.add_argument("--media", nargs="+", action="extend", metavar="PATH", help="stay slim, with the media of these folders or files")
     for n in ("init", "refresh", "sample", "baseline", "report", "pool"):
         sub.add_parser(n)
     sub.add_parser("repack-store", help="roll the store's small packs and loose objects into geometric packs (sample does it hourly)")

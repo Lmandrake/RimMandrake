@@ -444,6 +444,22 @@ namespace RimMandrake.DivingInteraction.SelfTest
             return fails;
         }
 
+        // The surface and the sea floor are two layers on one sphere. Whatever is viewed (the surface, the floor, or orbit, where neither
+        // is), exactly one of the two is drawn: two meshes on one sphere print one through the other, tile by tile. All three views.
+        public static List<string> SharedSphere()
+        {
+            var fails = new List<string>();
+            foreach (string view in new[] { "surface", "floor", "orbit" })
+            {
+                Cases++; Steps++;
+                bool surface = !RM_SharedSphereKernel.StandsDown(view == "surface", view == "floor", true);
+                bool floor = !RM_SharedSphereKernel.StandsDown(view == "floor", view == "surface", false);
+                if (surface != (view != "floor") || floor != (view == "floor"))
+                    fails.Add($"sphere, view of {view}: surface drawn {surface}, floor drawn {floor}");
+            }
+            return fails;
+        }
+
         // SEABED_DESCENT_ASCENT_1: the depth fuel a gravship pays between the surface and the sea-floor layer. The rule,
         // written out here from the item ("fuel cost per depth both ways"): a flight with one end on the floor and the
         // other on the surface pays depth x clamp(perMetre) where depth = max(0, -elevation of the floor end); every
@@ -841,6 +857,7 @@ namespace RimMandrake.DivingInteraction.SelfTest
                 ("fireban", () => FireBan(N(3000), S(1))),
                 ("ignition", () => Ignition(N(2000), S(1))),
                 ("descent", () => Descent(N(3000), S(1))),
+                ("sphere", SharedSphere),
             };
             if (only == null && !ReplayReproduces()) ok = false;
             foreach (var f in fam)
