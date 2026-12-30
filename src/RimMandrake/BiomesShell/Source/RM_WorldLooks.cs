@@ -631,9 +631,10 @@ namespace RimMandrake.Biomes
                 Vector3 mid = up + (e1 * (RM_RiverGraph.LinkHash(t, 900004) - 0.5f) + e2 * (RM_RiverGraph.LinkHash(t, 900005) - 0.5f)) * (0.2f * g.tile);
                 Vector3 toSea = Vector3.zero;
                 if (form.coast) foreach (int b in g.near[t]) if (g.sea[b] != g.sea[t]) toSea += g.sea[t] ? g.at[t] - g.at[b] : g.at[b] - g.at[t];
+                toSea -= Vector3.Dot(toSea, up) * up;
                 if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea
                 {
-                    e2 = (toSea - Vector3.Dot(toSea, up) * up).normalized;
+                    e2 = toSea.normalized;
                     Vector3 side = Vector3.Cross(e2, up);
                     e1 = Vector3.Dot(side, e1) >= 0f ? side : -side;
                     flip = false; mid = up; big = 1.15f;

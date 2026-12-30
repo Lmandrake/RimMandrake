@@ -122,6 +122,18 @@ def t_every_number_is_there(f):
                 bad.append("%s has no <%s>" % (look.get("key"), part))
             elif node.get(key) is None and not (key in ("lines", "glint") and node.get(key + "Strength") is None):
                 bad.append("%s: <%s> has no %s" % (look.get("key"), part, key))
+        for part in ("rivers", "roads"):
+            node = look.find(part)
+            if node is not None:
+                for kind in node.findall("kind"):
+                    if kind.get("width") is None:
+                        bad.append("%s: <%s><kind def=%r> has no width" % (look.get("key"), part, kind.get("def")))
+                for over in node.findall("over"):
+                    if over.get("colour") is None:
+                        bad.append("%s: <%s><over biome=%r> has no colour" % (look.get("key"), part, over.get("biome")))
+        for water in look.findall("water"):
+            if water.get("colour") is None:
+                bad.append("%s: <water def=%r> has no colour" % (look.get("key"), water.get("def")))
         for e in look.iter():
             for k, v in e.attrib.items():
                 if k in ("colour", "tint", "rock", "bank", "near", "deep", "surf", "beach", "lines", "glint") and not (e.tag == "landforms" and k == "tint") and not re.fullmatch(r"\d{1,3}(,\d{1,3}){2}", v):
@@ -162,24 +174,51 @@ def t_every_shader_gets_its_numbers(f):
     return bad
 
 
+def ground_pictures():
+    """{(look key, biome defName)} that have a Ground/<biome>.dds picture (from disk, or git ls-files in a slim clone)."""
+    have = set()
+    disk = pictures()
+    if disk:
+        for p in disk:
+            parts = os.path.relpath(p, PICS).replace("\\", "/").split("/")
+            if len(parts) == 3 and parts[1] == "Ground" and parts[2].endswith(".dds"):
+                have.add((parts[0], parts[2][:-4]))
+        return have
+    rel = os.path.relpath(PICS, ROOT).replace("\\", "/")
+    ls = subprocess.run(["git", "-C", ROOT, "ls-files", "--", rel], capture_output=True, text=True)
+    if ls.returncode == 0:
+        for line in ls.stdout.splitlines():
+            parts = line.replace("\\", "/")[len(rel) + 1:].split("/")
+            if len(parts) == 3 and parts[1] == "Ground" and parts[2].endswith(".dds"):
+                have.add((parts[0], parts[2][:-4]))
+    return have
+
+
 def t_every_ground_has_a_colour(f):
     ours = set()
     for p in glob.glob(os.path.join(RM, "..", "*", "*", "Defs", "**", "*.xml"), recursive=True):
         s = read(p)
         if "<BiomeDef" in s:
             for d in ET.fromstring(s.encode()).findall("BiomeDef"):
-                if d.findtext("defName") and (d.findtext("isWaterBiome") or "").lower() != "true":
-                    ours.add(d.findtext("defName"))
+                if (d.get("Abstract") or "").lower() == "true":
+                    continue
+                dn = d.findtext("defName")
+                if (dn and (d.findtext("isWaterBiome") or "").lower() != "true"
+                        and (d.findtext("implemented") or "").lower() != "false"
+                        and (d.findtext("isBackgroundBiome") or "").lower() != "true"
+                        and d.findtext("workerClass") is not None):
+                    ours.add(dn)
     known = {k.get("def") for look in looks(f) for k in look.findall("biome")}
     bad = [] if len(ours & known) >= 20 else ["only %d of our biomes are found: this check has gone blind" % len(ours & known)]
     bad += ["the looks name %s, and no mod of ours has this biome" % b for b in sorted(known - ours)]
+    have_pics = ground_pictures()
     rows = [{b.get("def"): b for b in look.findall("biome")} for look in looks(f)]
     for look, row in zip(looks(f), rows):
-        for b in sorted(known):
-            have = os.path.isfile(os.path.join(PICS, look.get("key"), "Ground", b + ".dds"))
+        for b in sorted(ours):
+            have = (look.get("key"), b) in have_pics
             if b not in row and not have:
                 bad.append("%s says nothing of %s" % (look.get("key"), b))
-            elif not have and os.path.isdir(os.path.join(PICS, look.get("key"))) and row[b].get("colour") is None:
+            elif not have and row[b].get("colour") is None:
                 bad.append("%s: %s has no picture and no colour" % (look.get("key"), b))
     return bad
 
@@ -240,6 +279,91 @@ def t_landforms_are_the_sheets(f):
             if os.path.isdir(os.path.join(PICS, look, "Landforms")) and not os.path.isfile(os.path.join(PICS, look, "Landforms", s + ".dds")):
                 bad.append("%s has no sheet %s" % (look, s))
     return bad
+
+
+def t_coastal_landform_tangent_frame(f):
+    """A 1-tile island or isthmus has purely radial toSea (sqrMagnitude ~ 1e-6 > 1e-9); BuildForms must project toSea
+    onto the tangent plane before testing sqrMagnitude, or Unity's normalized returns zero and collapses the quad."""
+    cs = bare(f[LOOKS])
+    m = re.search(r"(Vector3 toSea = Vector3\.zero;.*?else\s*\{[^}]*\})", cs, re.S)
+    if not m:
+        return ["BuildForms coastal alignment block not found: this check has gone blind"]
+    snippet = m.group(1)
+    from selftest_world_paths_drawn import _exec_scratch, _find_dotnet
+    dotnet = _find_dotnet()
+    if dotnet is None:
+        head = snippet.split("if (toSea.sqrMagnitude")[0]
+        return [] if re.search(r"toSea\s*(?:-=|=\s*toSea\s*-)\s*Vector3\.Dot\(toSea,\s*up\)\s*\*\s*up", head) else [
+            "BuildForms tests toSea.sqrMagnitude before projecting toSea onto the tangent plane"]
+    base = _exec_scratch()
+    os.makedirs(base, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="world_map_coast_", dir=base)
+    try:
+        harness = """using System;
+struct Vector3 {
+    public float x, y, z;
+    public static readonly Vector3 zero = new Vector3(0f, 0f, 0f);
+    public Vector3(float x, float y, float z) { this.x = x; this.y = y; this.z = z; }
+    public float sqrMagnitude => x * x + y * y + z * z;
+    public float magnitude => (float)Math.Sqrt(sqrMagnitude);
+    public Vector3 normalized { get { float m = magnitude; return m > 1e-5f ? this / m : zero; } }
+    public static float Dot(Vector3 a, Vector3 b) => a.x * b.x + a.y * b.y + a.z * b.z;
+    public static Vector3 Cross(Vector3 a, Vector3 b) => new Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+    public static Vector3 operator +(Vector3 a, Vector3 b) => new Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
+    public static Vector3 operator -(Vector3 a, Vector3 b) => new Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
+    public static Vector3 operator -(Vector3 a) => new Vector3(-a.x, -a.y, -a.z);
+    public static Vector3 operator *(Vector3 a, float s) => new Vector3(a.x * s, a.y * s, a.z * s);
+    public static Vector3 operator *(float s, Vector3 a) => a * s;
+    public static Vector3 operator /(Vector3 a, float s) => new Vector3(a.x / s, a.y / s, a.z / s);
+}
+static class Mathf { public static float Cos(float x) => (float)Math.Cos(x); public static float Sin(float x) => (float)Math.Sin(x); }
+class Globe { public int[][] near; public bool[] sea; public Vector3[] at; }
+class Form { public bool coast = true; }
+class P {
+    static void Check(string name, Globe g, bool expectAligned) {
+        int t = 0; var form = new Form();
+        Vector3 up = g.at[0], e1 = new Vector3(1f, 0f, 0f), e2 = new Vector3(0f, 0f, 1f), mid = up;
+        float turn = 0.4f, big = 1f; bool flip = true;
+        SNIPPET
+        if (e1.magnitude < 0.99f || e2.magnitude < 0.99f)
+            throw new Exception(name + ": degenerate quad basis |e1|=" + e1.magnitude + " |e2|=" + e2.magnitude);
+        if (expectAligned && (flip || Math.Abs(e2.x - 1f) > 0.01f))
+            throw new Exception(name + ": expected coast alignment toward +X, got e2.x=" + e2.x + " flip=" + flip);
+    }
+    static void Main() {
+        float a = 0.026f, c = (float)Math.Cos(a), s = (float)Math.Sin(a);
+        var up = new Vector3(0f, 1f, 0f);
+        var islandAt = new Vector3[7]; var islandSea = new bool[7]; var islandNear = new int[6];
+        islandAt[0] = up;
+        for (int i = 0; i < 6; i++) {
+            double ang = i * Math.PI / 3.0;
+            islandAt[i + 1] = new Vector3((float)(s * Math.Cos(ang)), c, (float)(s * Math.Sin(ang)));
+            islandSea[i + 1] = true; islandNear[i] = i + 1;
+        }
+        Check("island", new Globe { at = islandAt, sea = islandSea, near = new[] { islandNear } }, false);
+        Check("isthmus", new Globe {
+            at = new[] { up, new Vector3(s, c, 0f), new Vector3(-s, c, 0f) },
+            sea = new[] { false, true, true },
+            near = new[] { new[] { 1, 2 } }
+        }, false);
+        Check("shore", new Globe {
+            at = new[] { up, new Vector3(s, c, 0f) },
+            sea = new[] { false, true },
+            near = new[] { new[] { 1 } }
+        }, true);
+    }
+}
+""".replace("SNIPPET", snippet)
+        with open(os.path.join(tmp, "p.cs"), "w") as fh:
+            fh.write(harness)
+        with open(os.path.join(tmp, "p.csproj"), "w") as fh:
+            fh.write('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')
+        r = subprocess.run([dotnet, "run", "--project", "p.csproj"], cwd=tmp, capture_output=True, text=True)
+        if r.returncode:
+            return ["coastal landform alignment failed: " + (r.stdout + r.stderr).strip()[:300]]
+        return []
+    finally:
+        shutil.rmtree(tmp, True)
 
 
 def t_no_look_no_hole(f):
@@ -334,15 +458,23 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_number_is_there, "looks", ' crisp="', ' crips="'),
     (t_every_number_is_there, "looks", "<foot ", "<feet "),
     (t_every_number_is_there, "looks", ' h3="', ' h9="'),
+    (t_every_number_is_there, "looks", '<kind def="Creek" width="0.055"/>', '<kind def="Creek"/>'),
+    (t_every_number_is_there, "looks", '<water def="RM_TheScald" colour="16,46,60"/>', '<water def="RM_TheScald"/>'),
+    (t_every_number_is_there, "looks", '<over biome="RM_Miasma" colour="84,82,44"/>', '<over biome="RM_Miasma"/>'),
     (t_every_shader_gets_its_numbers, LOOKS, 'm.SetVector("_FootAt"', 'm.SetVector("_FootOf"'),
     (t_every_shader_gets_its_numbers, LOOKS, 'm.SetTexture("_Ground" + i, b.tex);', ""),
     (t_every_shader_gets_its_numbers, PATHS, 'm.SetVector("_Wear"', 'm.SetVector("_Worn"'),
     (t_every_shader_gets_its_numbers, "defs", "RM_WorldLookSea.frag.glsl", "RM_WorldLookSeas.frag.glsl"),
     (t_every_ground_has_a_colour, "looks", '<biome def="RM_TheForge"', '<biome def="RM_TheForges"'),
+    (t_every_ground_has_a_colour, "looks", re.compile(r' *<biome def="RM_TheForge"[^/]*/>\n'), ""),
+    (t_every_ground_has_a_colour, "looks", '<biome def="RM_TheForge" colour="128,94,76"/>', '<biome def="RM_TheForge"/>'),
     (t_only_the_chosen_look_is_loaded, LOOKS, "UnityEngine.Object.Destroy(p.tex)", "p.stats = null"),
     (t_only_the_chosen_look_is_loaded, LOOK, "if (!floor && look == null) RM_WorldLooks.Leave();", ""),
     (t_landforms_are_the_sheets, "sheets", '"cell": 3', '"cell": 16'),
     (t_landforms_are_the_sheets, "manifest", '"world_looks"', '"world_look"'),
+    (t_coastal_landform_tangent_frame, LOOKS,
+     "toSea -= Vector3.Dot(toSea, up) * up;\n                if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea\n                {\n                    e2 = toSea.normalized;",
+     "if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea\n                {\n                    e2 = (toSea - Vector3.Dot(toSea, up) * up).normalized;"),
     (t_no_look_no_hole, LOOK, "RM_WorldLooks.Fail(e); yield break;", "yield break;"),
 )
 
@@ -350,7 +482,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
-              t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_no_look_no_hole)
+              t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_no_look_no_hole)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     said = t_pictures_can_be_read()
     bad += [("t_pictures_can_be_read", w) for w in said if not w.startswith("UNMEASURED")]
@@ -359,9 +491,10 @@ def main():
             print("t_pictures_can_be_read: " + w)
     if not bad:
         for check, name, old, new in MUTANTS:
-            if old not in f[name]:
+            mutated = old.sub(new, f[name]) if isinstance(old, re.Pattern) else f[name].replace(old, new)
+            if mutated == f[name]:
                 bad.append(("mutants", "%s: %r is not in the file: update the fault" % (name, old)))
-            elif not check(dict(f, **{name: f[name].replace(old, new)})):
+            elif not check(dict(f, **{name: mutated})):
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
