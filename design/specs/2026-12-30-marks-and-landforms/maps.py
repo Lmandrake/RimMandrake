@@ -125,4 +125,22 @@ def draw(w, shapes, called, folder):
         flatmap.beside([out(name + "_before.png"), out(name + "_after.png")], out(name + ".png"))
 
 
+def draw_islands(w, shapes, islands, folder):
+    """The two salt seas now and with the lone islands of islands.csv: each island in the colour of its biome, ringed, with its name."""
+    os.makedirs(folder, exist_ok=True)
+    new = {int(r["tile"]): r for r in islands}
+    coast = lambda t: COAST_COLOUR["straight coast"] if t in shapes["coast"] else ground(w, t)
+    for sea, word, deg in ((P_TWI, "Twilight Sea", 30), (P_GREY, "Grey Sea", 27)):
+        here = {t: r for t, r in new.items() if r["sea"] == word}
+        c, paths = centre_of(w, {sea}), []
+        for when, value, labels, ring in (
+                ("before", coast, (), ()),
+                ("after", lambda t: flatmap.COLOURS[here[t]["biome"]] if t in here else coast(t), [(t, "%s (%s)" % (r["name"], r["kind"])) for t, r in here.items()], here)):
+            paths.append(os.path.join(folder, "islands_%s_%s.png" % (word.split()[0].lower(), when)))
+            flatmap.close(w.p, c, deg, paths[-1], size=1100, value=value, labels=labels, ring=ring)
+        legend(paths[0], "The %s today." % word, [(COAST_COLOUR["straight coast"], "land that touches the sea")])
+        legend(paths[1], "After: %d islands." % len(here), [(flatmap.COLOURS[b], I.NAMES[b]) for b in sorted({r["biome"] for r in here.values()})])
+        flatmap.beside(paths, os.path.join(folder, "islands_%s.png" % word.split()[0].lower()))
+
+
 P_TWI, P_GREY = "RM_TwilightSea", "RM_GreySea"

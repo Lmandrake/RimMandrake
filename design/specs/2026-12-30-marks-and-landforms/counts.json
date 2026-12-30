@@ -99,6 +99,9 @@
  },
  "mutator_kinds": 155,
  "mutator_marks_now": 27601,
+ "names_from": {
+  "written for this tile": 275
+ },
  "near_tiles": 12.0,
  "per_biome": {
   "RM_Abyss": {
@@ -2795,6 +2798,11 @@
   "mutator PHYSICS": 27
  },
  "sea": 1448,
+ "shown": {
+  "famous": 55,
+  "found": 186,
+  "road": 34
+ },
  "tiles": 21872,
  "today_landmarks_near": {
   "least": 3,

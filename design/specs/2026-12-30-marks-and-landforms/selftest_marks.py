@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""selftest_marks.py - build.py, ideas.py and pages.py on small planted planets. Offline: no dump is read, and every
-file is written to a temporary folder.
+"""selftest_marks.py - build.py, ideas.py and pages.py on small planted planets, and the hand-written names and islands on
+the dump of the walk of 2026-12-30. Offline: no game is needed, and every file is written to a temporary folder.
 
     python3 design/specs/2026-12-30-marks-and-landforms/selftest_marks.py
 """
@@ -9,6 +9,7 @@ import csv
 import io
 import math
 import os
+import re
 import sys
 import tempfile
 
@@ -80,6 +81,11 @@ def built(p):
     return rows, texts
 
 
+def with_world(tiles, links=()):
+    with read_as(planet(tiles, links)):
+        return B.World("planted")
+
+
 def leaving(page):
     return page.split("## What leaves this biome's tiles")[1].split("## What a rule sets here")[0]
 
@@ -143,9 +149,109 @@ def how_often_counts_tiles_and_what_leaves_names_the_called_out_kinds():
         chk("folds into this biome" in line, "%s: %s folds here by the hand note: %r" % (page, kind, line))
 
 
+def a_name_goes_with_its_place():
+    cavern = lambda k, biome=B.I.ROT: B.P.Tile(k, biome, hills=4, mutators=["Cavern"])
+    w = with_world([cavern(0), cavern(1), cavern(2, B.I.ICE), cavern(3), B.P.Tile(4, B.I.ROT, hills=4)] + [B.P.Tile(k, B.I.W) for k in range(5, 40)])
+    near, far = sorted((1, 3), key=lambda t: float(w.tiles_apart(t, [4])[0]))
+    row = lambda t, name, biome=B.I.ROT: dict(tile=str(t), kind="Great cavern", name=name, why="", biome=biome)
+    spare = lambda name, biome: dict(kind="Great cavern", biome=biome, name=name, why="")
+    mark = lambda t, kept="": ("great_cavern", t, ["Cavern"], "Cavern", kept)
+    names = [row(0, "Stays"), row(4, "Moves"), row(2, "Of the Rot")]
+    spares = [spare("Stays", "any"), spare("Any Land", "any"), spare("Of the Ice", B.I.ICE)]
+    got = dict(zip("0 near far ice".split(), B.name_marks(w, [mark(0), mark(near), mark(far, "Lion Cave"), mark(2)], names, spares)))
+    chk(got["0"] == ("Stays", "written for this tile"), "a mark on its old tile keeps its name: %s" % (got["0"],))
+    chk(got["far"] == ("Lion Cave", "on the tile today"), "a tile that has a name keeps it: %s" % (got["far"],))
+    chk(got["near"] == ("Moves", "moved from tile 4"), "the name of a mark that left tile 4 goes to the nearest mark of its kind and biome: %s" % (got["near"],))
+    chk(got["ice"] == ("Of the Ice", "spare"), "a name of the Rot does not stay on a tile that turned to ice; the spare of the ice does: %s" % (got["ice"],))
+    two = B.name_marks(w, [mark(1), mark(3)], [row(4, "Moves")], [])
+    chk(two[0 if near == 1 else 1][0] == "Moves" and ("", "") in two, "the nearer of two marks takes the one name, and the other gets none: %s" % two)
+    try:
+        B.check_names(w, [mark(1), mark(3)], two)
+        chk(False, "a mark with no name stops the build")
+    except SystemExit as e:
+        chk("1 x Great cavern, RM_TheRot" in str(e), "a mark with no name stops the build and says which name to write: %s" % str(e).splitlines()[-1])
+
+
+def an_island_of_the_file_keeps_its_mark():
+    isle = dict(tile="7", kind="Oasis", mutators="CoastalIsland;Oasis", landmark="Oasis", name="Isle")
+    keep = B.ORDER
+    B.ORDER = []
+    try:
+        for biome, want in ((B.I.SCR, [("oasis", 7, "Isle")]), (B.I.GREY, [])):
+            w = with_world([B.P.Tile(k, biome if k == 7 else B.I.GREY) for k in range(39)] + [B.P.Tile(39, B.I.W)])
+            got = [(key, t, name) for key, t, _, _, name in B.place_called(w, [isle])]
+            chk(got == want, "island tile 7 as %s gives %s: %s" % (biome, want, got))
+    finally:
+        B.ORDER = keep
+
+
+def the_famous_and_the_roadside_show_from_the_start():
+    tiles = [B.P.Tile(k, B.I.W) for k in range(40)]
+    w = with_world(tiles)
+    day = next(t for t in range(1, 39) if w.p.arc(t) < 80 and w.p.arc(t + 1) < 90)
+    night = next(t for t in range(1, 39) if w.p.arc(t) > 100 and abs(t - day) > 2)
+    for t in (day + 1, night):
+        w.T[t].roads = {t - 1: "DirtRoad"}
+    lone = next(t for t in range(1, 39) if w.p.arc(t) < 90 and not any(w.T[n].roads for n in [t] + w.p.near(t)))
+    got = [B.shown(w, "oasis", lone), B.shown(w, "ruins", lone), B.shown(w, "ruins", day), B.shown(w, "ruins", night)]
+    chk(got == ["famous", "found", "road", "found"], "an oasis, ruins far from a road, ruins beside a road of the day side, ruins on a road of the dark side: %s" % got)
+
+
+CANON = re.compile(r"sarlacc|\b(jawa|hutt|tusken|sith|jedi|krayt|bantha|wookiee|rakatan?|tatooine|dewback|droid|sandcrawler|twi'?lek|geonosian|stormtrooper)s?\b", re.I)
+
+
+def name_faults(rows, taken=()):
+    """rows: [(kind, name)] -> the faults of a list of place names."""
+    seen, out = {n.casefold() for n in taken}, []
+    for kind, name in rows:
+        if not name.strip():
+            out.append("%s with no name" % kind)
+        elif name.casefold() in seen:
+            out.append("'%s' stands twice" % name)
+        if CANON.search(name) and "arlacc" not in kind:
+            out.append("'%s' is a Star Wars name on a %s" % (name, kind))
+        seen.add(name.casefold())
+    return out
+
+
+def island_faults(w, r):
+    t, out = int(r["tile"]), []
+    if w.T[t].biome != {"Twilight Sea": B.P.TWILIGHT, "Grey Sea": B.P.GREY}[r["sea"]]:
+        out.append("tile %d is not the %s today" % (t, r["sea"]))
+    if any(n not in w.sea for n in w.p.near(t)):
+        out.append("tile %d has land beside it" % t)
+    if t in w.sea and w.shore_dist[t] < 4:
+        out.append("tile %d is fewer than 4 steps from a coast of today" % t)
+    if r["kind"] not in B.KEY or r["biome"] not in B.I.ALL_LAND or not r["reason"]:
+        out.append("tile %d: its kind, its biome or its reason is wrong" % t)
+    return out
+
+
+def the_names_and_the_islands_of_the_plan_hold():
+    w = B.World(os.path.join(HERE, "planet_walk_2026-12-30"))
+    names, spares, islands = (B.read_rows(f) for f in ("names.csv", "names_spare.csv", "islands.csv"))
+    called = B.place_called(w, islands)
+    named = B.name_marks(w, called, names, spares, islands)
+    marks = [(B.kind_of(key, muts), name) for (key, _, muts, _, _), (name, _) in zip(called, named)]
+    towns = [o.get("name") or o["label"] for o in w.p.places] + [r["name"] for r in w.p.regions.values()]
+    rest = [(r["kind"], r["name"]) for r in spares + islands]
+    faults = name_faults(marks + rest, towns)
+    chk(len(called) == 275 and not faults, "each of the %d called-out marks has one name, and no name repeats among marks, spares, islands, towns and regions: %s" % (len(called), faults))
+    faults = name_faults([("Oasis", "Eight Buckets"), ("Ruins", "eight buckets"), ("Ruins", ""), ("Ruins", "Jawa Rest"), ("Ruins", "Shutter Town")])
+    chk(len(faults) == 3, "a planted repeat, an empty name and a Star Wars name are three faults, and a plain name is none: %s" % faults)
+    with open(os.path.join(HERE, "called_out_tiles.csv"), encoding="utf-8") as fh:
+        chk([r["name"] for r in csv.DictReader(fh)] == [n for _, n in marks], "called_out_tiles.csv carries the names that build.py gives")
+    faults = [f for r in islands for f in island_faults(w, r)]
+    chk(6 <= len(islands) <= 10 and not faults, "each of the %d island tiles is sea today with sea on every side, 4 steps or more from a coast: %s" % (len(islands), faults))
+    shore = next(t for t in w.p.near(w.coastal[0]) if t in w.sea)
+    chk(island_faults(w, dict(islands[0], tile=str(shore))) != [] and island_faults(w, dict(islands[0], tile=str(w.coastal[0]))) != [], "an island planted beside a coast, or on land, is a fault")
+
+
 if __name__ == "__main__":
     for test in (the_quarry_goes_to_the_tile_that_holds_a_quarry, a_confluence_has_its_row,
-                 how_often_counts_tiles_and_what_leaves_names_the_called_out_kinds):
+                 how_often_counts_tiles_and_what_leaves_names_the_called_out_kinds, a_name_goes_with_its_place,
+                 an_island_of_the_file_keeps_its_mark, the_famous_and_the_roadside_show_from_the_start,
+                 the_names_and_the_islands_of_the_plan_hold):
         try:
             test()
         except Exception as e:                       # a crash is a failed test, and the others still run

@@ -1,9 +1,12 @@
 """build.py - apply the plan of ideas.py to the planet dump of 2026-12-30 and write the tables, the tile lists and the maps.
 
-    python3 design/specs/2026-12-30-marks-and-landforms/build.py [--maps <folder>]
+    python3 design/specs/2026-12-30-marks-and-landforms/build.py [--planet <dump folder>] [--out <folder>]
+                                                                 [--maps <folder>] [--island-maps <folder>]
 
-Reads:  planet_walk_2026-12-30/ (the dump of the loaded planet, taken at the walk), ideas.py, the repo's planet reader.
-Writes: table.csv, called_out_tiles.csv, landform_tiles.csv, counts.json, and with --maps the drawn maps into <folder>.
+Reads:  planet_walk_2026-12-30/ (the dump of the loaded planet, taken at the walk) or the dump that --planet names, ideas.py,
+        names.csv, names_spare.csv, islands.csv (written by hand), the repo's planet reader.
+Writes: table.csv, called_out_tiles.csv, landform_tiles.csv, counts.json (into this folder or the one that --out names), with
+        --maps the drawn maps of the plan into <folder>, and with --island-maps the maps of the two salt seas with the islands.
 Changes no planet and no save. Every choice is a function of the tile number: the same input gives the same output.
 """
 import collections
@@ -11,6 +14,7 @@ import csv
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -28,6 +32,10 @@ SPACING_ANY = 3.0           # two called-out marks stand at least this many tile
 NEAR = 12.0                 # "near": a short hop of the ship, in tiles
 MOUNTAIN, IMPASSABLE = 4, 5
 POOL = 10                   # a body of water of fewer tiles than this is a pool, not a sea
+# the kinds that every player knows from the start; every other kind is found (PLAN.md, "When a mark shows on the world map")
+FAMOUS = ("Launch site", "Sarlacc", "Dead sarlacc", "Giant bones", "Oasis")
+BREATH = {"AncientSmokeVent": "smoke", "RM_AncientFreezingVent": "freezing", "AncientHeatVent": "heat", "AncientToxVent": "toxic",
+          "RM_AncientBloodRainVent": "red rain", "RM_AncientGrayPallVent": "grey pall"}     # a name of a vent is true to its breath
 
 
 def h(t):
@@ -220,11 +228,22 @@ RULE_TEXT = {
 }
 
 
-def place_called(w):
-    """[(rule key, tile, mutators, landmark def, kept name or '')] by the rules; the same every run."""
+TITLE = {i["key"]: i["title"] for i in I.IDEAS}
+TITLE.update({i["rule"]: i["title"] for i in I.IDEAS if i["cls"] == "CALLED OUT" and i["rule"] != "keep_today"})
+KEY = {TITLE[k]: k for k in list(CALLED) + [i["key"] for i in I.IDEAS if i["cls"] == "CALLED OUT" and i["rule"] == "keep_today"]}
+
+
+def place_called(w, islands=()):
+    """[(rule key, tile, mutators, landmark def, kept name or '')] by the rules; the same every run.
+    An island of islands.csv that the planet holds (its tile is land) keeps the mark of the file, beside the counts of CALLED."""
     T = w.T
     placed = []                                            # tiles of all called-out marks so far
     out = []
+    for r in islands:
+        t = int(r["tile"])
+        if t in T and t not in w.sea:
+            out.append((KEY[r["kind"]], t, r["mutators"].split(";"), r["landmark"] or None, r["name"]))
+            placed.append(t)
     idea_of = {i["rule"]: i for i in I.IDEAS if i["cls"] == "CALLED OUT"}
     carriers = lambda muts: {t for t in w.ids if any(m in T[t].mutators for m in muts)}
     for i in I.IDEAS:                                      # the hand-placed ones first: they do not move
@@ -293,6 +312,78 @@ def check_called(w, called):
         raise SystemExit("the placement breaks its own rules:\n  " + "\n  ".join(faults))
 
 
+def kind_of(key, muts):
+    """The kind that a name is written for: the title of the idea, and for an old vent its breath too."""
+    return "Old vent (%s)" % BREATH[muts[-1]] if key == "old_vent" else TITLE[key]
+
+
+def read_rows(name):
+    """The rows of a hand-written table beside this program, or None when the file is not there."""
+    path = os.path.join(HERE, name)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def name_marks(w, called, names, spares, islands=()):
+    """[(name, where the name comes from)], one for each called-out mark, in the order of `called`. No name is given twice.
+    1. the name written for this tile and kind, when the biome is still the one that it was written for;
+    2. the name that the tile carries on this planet (a place that has a name keeps it);
+    3. the names left over go with their place to its new tile: same kind, same biome, the nearest pair first;
+    4. a spare name of the kind, for this biome or else for any; 5. '' when all are used up (check_names stops)."""
+    out, used = [None] * len(called), set()
+    taken = {(o.get("name") or o.get("label") or "").casefold() for o in w.p.places} | {r["name"].casefold() for r in w.p.regions.values()}
+    kinds = [kind_of(key, muts) for key, _, muts, _, _ in called]
+
+    def give(k, name, source):
+        if out[k] is None and name and name.casefold() not in used | taken:
+            out[k] = (name, source)
+            used.add(name.casefold())
+
+    own = {(int(r["tile"]), r["kind"]): r for r in names}
+    lone = {int(r["tile"]): r["name"] for r in islands}
+    for k, (_, t, _, _, _) in enumerate(called):
+        r = own.get((t, kinds[k]))
+        if t in lone:
+            give(k, lone[t], "the island")
+        elif r and r["biome"] == w.T[t].biome:
+            give(k, r["name"], "written for this tile")
+    for k, (key, _, _, _, kept) in enumerate(called):
+        if kept.casefold() != TITLE[key].casefold():       # a landmark with no name of its own shows its kind
+            give(k, kept, "on the tile today")
+    pairs = []
+    for r in names:
+        for k, (_, t, _, _, _) in enumerate(called):
+            if out[k] is None and r["kind"] == kinds[k] and r["biome"] == w.T[t].biome:
+                pairs.append((round(float(w.tiles_apart(t, [int(r["tile"])])[0]), 6), h(t), int(r["tile"]), k, r["name"]))
+    for _, _, old, k, name in sorted(pairs):
+        give(k, name, "moved from tile %d" % old)
+    for home in (lambda t: w.T[t].biome, lambda t: "any"):
+        for k, (_, t, _, _, _) in enumerate(called):
+            for r in spares:
+                if r["kind"] == kinds[k] and r["biome"] == home(t):
+                    give(k, r["name"], "spare")
+    return [n or ("", "") for n in out]
+
+
+def check_names(w, called, named):
+    """Stop when a mark has no name: names_spare.csv needs more names of that kind."""
+    short = collections.Counter((kind_of(key, muts), w.T[t].biome) for (key, t, muts, _, _), (name, _) in zip(called, named) if not name)
+    if short:
+        raise SystemExit("no name is left for these marks; write more in names_spare.csv:\n  " + "\n  ".join(
+            "%d x %s, %s" % (n, kind, biome) for (kind, biome), n in sorted(short.items())))
+
+
+def shown(w, key, t):
+    """When the mark shows on the world map: 'famous' and 'road' from the start, 'found' once the ship flies over it or lands near."""
+    if TITLE[key] in FAMOUS:
+        return "famous"
+    if w.p.arc(t) < 90 and any(w.T[n].roads for n in [t] + w.p.near(t)):
+        return "road"                                      # the day side only: a road crosses this tile or one that touches it
+    return "found"
+
+
 def fits_today(w, kind, is_landmark, idea, shapes):
     """How many of today's tiles of this kind fit the plan's rule or home."""
     T = w.T
@@ -328,8 +419,14 @@ def fits_today(w, kind, is_landmark, idea, shapes):
     return 0
 
 
+def option(name, default=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+
 def main():
-    w = World(os.path.join(HERE, "planet_walk_2026-12-30"))
+    out_dir = option("--out", HERE)
+    os.makedirs(out_dir, exist_ok=True)
+    w = World(option("--planet", os.path.join(HERE, "planet_walk_2026-12-30")))
     T = w.T
     mu = collections.Counter(m for t in T.values() for m in t.mutators)
     lm = collections.Counter(t.landmark[0] for t in T.values() if t.landmark)
@@ -364,8 +461,17 @@ def main():
         todo.extend(w.p.downstream(t)[1])
     shapes["bad_river"] = bad
 
-    called = place_called(w)
+    islands = read_rows("islands.csv") or []
+    called = place_called(w, islands)
     check_called(w, called)
+    names = read_rows("names.csv")
+    if names is None:
+        print("names.csv is not in %s: the marks get no name" % HERE)
+        named = [("", "")] * len(called)
+    else:
+        named = name_marks(w, called, names, read_rows("names_spare.csv") or [], islands)
+        check_names(w, called, named)
+    when = [shown(w, key, t) for key, t, _, _, _ in called]
     after_m, after_l = collections.Counter(), collections.Counter()
     for key, t, muts, lmdef, name in called:
         after_m.update(m for m in muts if m not in ("Harbor", "Bay"))
@@ -401,20 +507,18 @@ def main():
                                  biomes="; ".join(I.NAMES[b] for b in i.get("homes", [])) if i["cls"] == "FOLD" and len(i.get("homes", [])) < 12 else (
                                      "every land biome" if i["cls"] == "FOLD" else "; ".join("%s %d" % (I.NAMES.get(b, b), c) for b, c in biomes.most_common(4))),
                                  count_now=now[k], fits_now=fits_today(w, k, typ == "landmark", i, shapes), count_after=a, why=i["why"]))
-    with open(os.path.join(HERE, "table.csv"), "w", newline="", encoding="utf-8") as fh:
+    with open(os.path.join(out_dir, "table.csv"), "w", newline="", encoding="utf-8") as fh:
         wr = csv.DictWriter(fh, fieldnames=["kind", "type", "class", "idea", "rule", "biomes", "count_now", "fits_now", "count_after", "why"])
         wr.writeheader()
         wr.writerows(rows)
 
-    with open(os.path.join(HERE, "called_out_tiles.csv"), "w", newline="", encoding="utf-8") as fh:
+    with open(os.path.join(out_dir, "called_out_tiles.csv"), "w", newline="", encoding="utf-8") as fh:
         wr = csv.writer(fh)
-        wr.writerow(["idea", "tile", "biome", "hills", "arc_from_sun", "mutators", "landmark", "name_kept", "holds_it_today"])
-        idea_by = {i["key"]: i for i in I.IDEAS}
-        idea_by.update({i["rule"]: i for i in I.IDEAS if i["cls"] == "CALLED OUT" and i["rule"] != "keep_today"})
-        for key, t, muts, lmdef, name in called:
+        wr.writerow(["idea", "tile", "biome", "hills", "arc_from_sun", "mutators", "landmark", "name_kept", "holds_it_today", "name", "name_from", "shown"])
+        for (key, t, muts, lmdef, name), (new, source), seen in zip(called, named, when):
             holds = all(m in T[t].mutators for m in muts if m != "Harbor")
-            wr.writerow([idea_by[key]["title"], t, T[t].biome, P.HILLS[T[t].hills], "%.1f" % w.p.arc(t), ";".join(muts), lmdef or "", name, "yes" if holds else "no"])
-    with open(os.path.join(HERE, "landform_tiles.csv"), "w", newline="", encoding="utf-8") as fh:
+            wr.writerow([TITLE[key], t, T[t].biome, P.HILLS[T[t].hills], "%.1f" % w.p.arc(t), ";".join(muts), lmdef or "", name, "yes" if holds else "no", new, source, seen])
+    with open(os.path.join(out_dir, "landform_tiles.csv"), "w", newline="", encoding="utf-8") as fh:
         wr = csv.writer(fh)
         wr.writerow(["tile", "biome", "rule", "shape", "marks_today"])
         fam = set(COAST_DEF.values()) | set(RELIEF_DEF.values()) | {"RM_SeaCoast", "VEE_LoneIsland", "Mountain"} | set(P.RIVER_MARKS)
@@ -440,7 +544,7 @@ def main():
         per_biome[b] = dict(tiles=len(tiles),
                             kinds={k: c for k, c in collections.Counter(m for t in tiles for m in T[t].mutators).items()},
                             landmarks={k: c for k, c in collections.Counter(T[t].landmark[0] for t in tiles if T[t].landmark).items()},
-                            called=dict(collections.Counter(idea_by[k]["title"] for k, t, _, _, _ in called if T[t].biome == b)),
+                            called=dict(collections.Counter(TITLE[k] for k, t, _, _, _ in called if T[t].biome == b)),
                             called_kinds=dict(collections.Counter(m for m, _ in {(m, t) for _, t, muts, _, _ in called if T[t].biome == b for m in muts})),
                             # a tile that carries two kinds of one folded idea counts once
                             fold_tiles={i["key"]: sum(1 for t in tiles if set(i["mutators"]) & set(T[t].mutators)) for i in I.IDEAS if i["cls"] == "FOLD"},
@@ -453,7 +557,9 @@ def main():
         rows_by_class={"%s %s" % k: v for k, v in sorted(by_class.items())},
         marks_now_by_class={c: sum(r["count_now"] for r in rows if r["class"] == c and r["type"] == "mutator") for c in ("FOLD", "CALLED OUT", "PHYSICS", "DROP")},
         landmarks_now_by_class={c: sum(r["count_now"] for r in rows if r["class"] == c and r["type"] == "landmark") for c in ("FOLD", "CALLED OUT", "PHYSICS", "DROP")},
-        called_out_after=len(called), called_by_idea=dict(collections.Counter(idea_by[k]["title"] for k, _, _, _, _ in called)),
+        called_out_after=len(called), called_by_idea=dict(collections.Counter(TITLE[k] for k, _, _, _, _ in called)),
+        shown=dict(collections.Counter(when)),
+        names_from=dict(collections.Counter(re.sub(r" from tile \d+", "", source) for _, source in named if source)),
         called_kept_on_todays_tile=sum(1 for k, t, muts, _, _ in called if all(m in T[t].mutators for m in muts if m != "Harbor")),
         near_tiles=NEAR,
         after_marks_near=dict(least=int(n_near.min()), median=float(np.median(n_near)), share_with_2_kinds=float((k_near >= 2).mean()), share_with_none=float((n_near == 0).mean())),
@@ -468,13 +574,16 @@ def main():
                 ("VEE_JaggedRocks", "VEE_JaggedRocks"), ("Harbor", "Harbor"), ("Crevasse", "Crevasse"), ("IceDunes", "IceDunes"),
                 ("VEE_GravelBeach", "VEE_GravelBeach"), ("VEE_StagnantRivulet", "VEE_StagnantRivulet")))},
         per_biome=per_biome)
-    with open(os.path.join(HERE, "counts.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(out_dir, "counts.json"), "w", encoding="utf-8") as fh:
         json.dump(counts, fh, indent=1, sort_keys=True)
     print(json.dumps({k: v for k, v in counts.items() if k != "per_biome"}, indent=1))
 
     if "--maps" in sys.argv:
         import maps
-        maps.draw(w, shapes, called, sys.argv[sys.argv.index("--maps") + 1])
+        maps.draw(w, shapes, called, option("--maps"))
+    if "--island-maps" in sys.argv:
+        import maps
+        maps.draw_islands(w, shapes, islands, option("--island-maps"))
 
 
 if __name__ == "__main__":

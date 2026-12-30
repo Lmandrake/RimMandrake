@@ -6,7 +6,8 @@ planet already carries; it adds no kind of mark). Written 2026-12-30 on the dire
 
 **The user accepted the plan as written** (2026-12-30, 11:40 AM PST: "I accept your marks and landforms plan."): 16
 called-out kinds, 275 marks, all six kinds of old vent on the world map, five family signs, and no sign for a coast or
-mountain shape.
+mountain shape. The same day at 11:45 AM PST he answered four more questions by card: when a mark shows, what is left of a
+stripped place, lone islands in two seas, and a name for every place. The three sections after "CALLED OUT" hold the answers.
 
 The user gave the task at the world map walk of 2026-12-30 (his words: said.py event `S20261230T181006Z-7427`; the commit
 message of this plan carries them whole). He asked which marks are baked into the biome map generators, which stay as
@@ -18,7 +19,10 @@ their art against the new painted globe.
 | file | what it is |
 |---|---|
 | `table.csv` | every kind: kind, type, class, idea, rule, biomes, count now, how many of today's fit the plan, count after, why |
-| `called_out_tiles.csv` | the 275 marks that the placement rules pick on this planet (272 tiles: three tiles hold a sarlacc and giant bones) |
+| `called_out_tiles.csv` | the 275 marks that the placement rules pick on this planet (272 tiles: three tiles hold a sarlacc and giant bones), with the name, where the name came from, and how the mark comes to show (`famous`, `road`, `found`) |
+| `names.csv` | the name of each of the 275, with one line of why; `biome` is the land that the name was written for |
+| `names_spare.csv` | 68 names in reserve, by kind and biome, for a mark that a later planet adds |
+| `islands.csv` | the 8 lone islands that the repaint adds to the Twilight Sea and the Grey Sea |
 | `landform_tiles.csv` | every coast, mountain and river tile with the shape that the rule reads from its neighbours |
 | `biomes/` | one hand-over page for each of the 27 biomes (`biomes/README.md` is the list) |
 | `ideas.py` | the class of every kind, written by hand: the one place to change a class |
@@ -28,6 +32,8 @@ their art against the new painted globe.
 | `counts.json` | the counts that this page quotes |
 
 To make everything again: `python3 design/specs/2026-12-30-marks-and-landforms/build.py --maps <folder>`, then `pages.py`.
+`--planet <dump folder>` reads another planet, `--out <folder>` writes the lists elsewhere, and `--island-maps <folder>` draws
+the two seas before and after the islands.
 The planet is painted once more at the end (the rules of 2026-12-29 change 2,013 tiles and add mountains round the Scald).
 The rules are the plan; the tile lists are their result on the planet of today. Run `build.py` on the dump of the painted
 planet and the lists follow.
@@ -139,6 +145,80 @@ cold country where that page allows a ruin's vent (the Rot, the Abyss, the Sump)
 or the Umbra. With the 40 ruins, 64 tiles of the plan hold a ruin.
 
 **How many is a choice of taste.** The user accepted the counts per kind and the total of 275 with the plan.
+
+## When a mark shows on the world map
+
+His answer by card (2026-12-30, 11:45 AM PST): "Famous ones shown, the rest found by flying over them or landing near them
+both. You should be able to look out the windows. Ones along roads should also be "known" as that is where the Jawa often
+wander (on the dayside of course)." The option that he picked says: sarlaccs, giant bones, oases and launch sites show on day
+one; vaults, garrisons and vents appear as you fly near.
+
+1. **Famous: shown from the start.** Launch site, sarlacc, dead sarlacc, giant bones and oasis: 55 marks.
+2. **On a road of the day side: shown from the start.** 34 marks more. Delegated reading of "along roads": a road crosses the
+   tile of the mark or a tile that touches it. Delegated reading of "dayside": the sun stands above the horizon there.
+3. **All others are found: 186 marks.** The crew finds a mark when the ship flies over it, and when the ship lands near it.
+   Both ways count, because the crew looks out of the windows. How near is near is not set; the builder of the sign sets it.
+4. **A stripped place keeps its sign, marked as spent.** The option that he picked says: "Its sign stays, marked as spent":
+   the globe becomes the clan's own history, and never sends you back by mistake. The name stays too.
+
+Enforced by: `build.py` (`shown`) writes the word for each mark in `called_out_tiles.csv`, and `selftest_marks.py` holds the
+rule and the file. Enforcement of rules 3 and 4 in the game: none yet, no mod code reads the column (work item 5).
+
+## Every place has a name, from the start
+
+His answer by card (2026-12-30, 11:45 AM PST): "All of them, from the start". Each of the 275 marks has its own name before
+the first landing.
+
+- A place that had a name on the planet of the walk keeps it: 92 names. The game's own maker made most of these. The other 183
+  are written by hand, as the people who lived, worked or were afraid there would say it.
+- The dead sarlacc on tile 15623 had only the label of its def, so it got a name. Where a sarlacc and giant bones share a tile,
+  the sarlacc keeps the name of the tile and the bones got their own.
+- No name repeats: not in the 275, the spares and the islands, and not a town or a region. No name holds a Star Wars word,
+  because these files ship in the RimMandrake tier.
+- **A name goes with its place.** On a new planet `build.py` gives each mark the first of these: the name written for its tile,
+  kind and biome; the name that the tile has today; the nearest unused name of the same kind and biome; a spare for that
+  biome; a spare for any biome. When all are used up the build stops, and says which kinds and biomes need a new name.
+
+Enforced by: `build.py` (`name_marks`, `check_names`) and `selftest_marks.py`.
+
+## Eight lone islands
+
+His answer by card (2026-12-30, 11:45 AM PST): "A few, each with a reason to go": about 6 to 10, each holding one marked place.
+
+| tile | sea | land | mark | name | why a crew goes there |
+|---|---|---|---|---|---|
+| 18547 | Twilight | Leaning Scrub | Oasis | Sweet in the Middle | Sweet water in the middle of a salt sea: the ship fills its tanks and never goes near a shore where others wait. |
+| 18539 | Twilight | Long Shade | Old harbor | Midcrossing | A dead port where boats of both shores once stopped: docks and stores to strip, with no road that ever led scavengers to it. |
+| 10166 | Twilight | Weeping Stones | Old vault | The Dripping Strongroom | A buried store under stone that weeps: goods for the hold and pools to drink from at one stop. |
+| 9440 | Twilight | Abyss | Old garrison | Lamps Out | A fort inside the Dark: the crew hides from the search in orbit while it takes the weapons off the walls. |
+| 2868 | Grey | Wastes | Fuel works | White Tanks | An old refinery on a salt flat that the sinking sea has bared: fuel in bulk, far from every road. |
+| 11530 | Grey | Leaning Scrub | Uplink | Wind in the Mast | An old mast that no road and no caravan reaches: it shows the crew a hidden place in orbit. |
+| 8890 | Grey | Cauldron | Rich lode | Sour Silver | Far more ore than usual on a rock that nobody has dug, for a crew that can stand the acid air. |
+| 21870 | Grey | Sleeping Ice | Old vault | Nobody Rowed Back | A buried store at the frozen end of the sea, where nothing rusts: goods as good as the day they were put down. |
+
+The picks are delegated. Each tile is sea today with sea on every side, and at least four steps from every coast. The maps
+are in `D:\ClaudeWork\art\marks-and-landforms-2026-12-30\islands\`. The two "after" pictures show the same sea with the islands.
+
+- The islands come on top of the 275: after the repaint `build.py` places 283 marks, and no mark on the mainland moves
+  [measured on the repainted planet with the islands applied].
+- The repaint applies `islands.csv` **after** its stage "lone tiles". That stage takes out patches of one tile, so it would take the islands
+  out again.
+- They break no rule of `world/map_table/rules_2026-12-29.json` [measured].
+- Room for the ship [read in the 1.7 code, not run in a game]: the island is about 211 cells across on a map of 325, and
+  about 162 on a map of 250. The ship is 92 by 86. The oasis has a pool about 64 cells across in the middle, so Sweet in the
+  Middle is the tightest landing.
+
+Three things that the map code does not do yet [read in the 1.7 code, not run in a game]:
+
+- The game's coastal island, and our `RM_LoneIsland` that uses the same worker, also lay mainland along one side of the map. A
+  lone island needs a worker that lays water on every side.
+- The game's Harbor walks out until it meets water with the tag `Ocean`. The brine of the Grey Sea has no such tag, so a
+  harbor there finds no water. So the port of the eight stands in the Twilight Sea. Three of the six harbors of the 275
+  touch the Grey Sea and meet this fault: tiles 6634, 9959 and 21824.
+- The game's Harbor landmark asks for a bay, so Midcrossing has no landmark yet. The uplink and the rich lode have none on any
+  tile (work item 5).
+
+Enforced by: `selftest_marks.py` (sea today, sea on every side, four steps from a coast, one marked place, one name, one reason).
 
 ## PHYSICS: what a rule sets
 
@@ -278,10 +358,13 @@ each called-out mark gets one.
 2. **The hidden roll.** The shared biome engine gives a generator a way to roll a mutator when the map is made, from the tile
    number, so the world map shows nothing before the landing and the same tile gives the same map.
 3. **The stamp.** At the last paint, the Map Table applies `called_out_tiles.csv` and `landform_tiles.csv` of the painted
-   planet as one edit list, and takes off every landmark and mutator that the plan does not place.
+   planet as one edit list, with each mark's name, after it has applied `islands.csv`, and takes off every landmark and mutator that the plan does not place.
 4. **A check that stays.** A landmark stands only on a tile that holds every mutator that its def requires. The Map Table's
    promises (`src/RimMandrake/Utils/maptable/promises.py`) are the place for it.
-5. **The signs** of the five families, and landmark defs for the four kinds that have none.
+5. **The signs** of the five families, and landmark defs for the four kinds that have none and for a harbor on an island. The
+   sign obeys the column `shown`, appears when the ship flies over or lands near, and turns to its spent form when the place
+   is stripped.
+6. **The lone island's map**: water on every side, and a harbor that finds the brine of the Grey Sea.
 
 ## What this plan does not cover
 

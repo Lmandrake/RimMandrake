@@ -1,0 +1,69 @@
+kind,biome,name,why
+Old quarry,RM_Stillsand,Eyes Half Shut,Pale stone throws the sun back at whoever cuts it.
+Old quarry,RM_LeaningScrub,The Slant,"Everything in it leans, the ladders too."
+Old quarry,RM_FloodedCanyon,Ladder Cut,"Ladders down from the bench, because no one works from the floor."
+Old quarry,RM_Contagion,Scrub Your Hands,The first and last thing that every shift was told.
+Old quarry,any,Pay Was Late,Scratched into the rock over the tool store.
+Great cavern,RM_SleepingIce,No Echo,Shout and it keeps it.
+Great cavern,RUT_Umbra,Lie Down and Listen,The rock hums under the bad sky.
+Great cavern,RM_TheRot,The Wet Hall,"It sweats, and it is warm, and it is bigger each time."
+Great cavern,RM_Abyss,String and a Bell,What to take in with you.
+Great cavern,RM_BlueDesert,Blue to the Bottom,A lamp shows blue as far down as a rope will go.
+Great cavern,RM_Contagion,Red Drip,Wear a hat.
+Great cavern,any,Room for a Hundred,Somebody has counted the sleeping places.
+Oasis,RM_Stillsand,Wrung-Out Rag,"Small, damp and better than nothing."
+Oasis,RM_Stillsand,Mother's Thumb,"The pool is the shape of it, and tribe children are washed there."
+Oasis,RM_LongShade,Sit in Turns,There is one patch of good shade by the water and a long habit of sharing it.
+Oasis,RM_LongShade,Asha's Bucket,The bucket is not to be moved. Asha has been dead a long time.
+Oasis,RM_LeaningScrub,Lee Pool,"A bank, a bush and still water behind them."
+Oasis,RM_FloodedCanyon,What the River Forgot,"A flood left it on the high bench, and it stayed."
+Oasis,any,Taste It First,"Good advice, and it has been good every time so far."
+Old harbor,RM_Wastes,The White Steps,Salt has rounded them until they look like bread.
+Old harbor,RM_LeaningScrub,Tollkeeper's Hut,"The jetty is gone, and the hut where you paid for it stands."
+Old harbor,any,Fish Were Better Then,What the last old man of the quay told everyone.
+Rich lode,RM_SleepingIce,Ring It Like a Bell,Strike the cliff and it answers.
+Rich lode,RM_SleepingIce,Wrapped in White,It took a crack in the ice to show what was behind it.
+Rich lode,RM_LongShade,Three Fingers Wide,"The vein, by the only measure that the finder had left."
+Rich lode,RM_Contagion,Cough and Carry,How the ore came down the mountain.
+Rich lode,RUT_Umbra,Heavy Ground,Sledges stick to it.
+Rich lode,any,Ask What It Weighs,The buyer's question that made the hill famous.
+Fuel works,RM_LongShade,The Leaky Aunt,"She fed the whole road, and she left puddles."
+Fuel works,RM_SleepingIce,Keep It Moving,Stop the pump and the pipe is solid.
+Fuel works,any,"Boots Off, No Nails","One spark was enough, and there is a wall to show it."
+Fuel works,any,Barrel Count,"Written up by the gate, and the last number is wrong."
+Old garrison,RM_SleepingIce,Stamp Your Feet,You can see where the sentries did.
+Old garrison,RM_LongShade,Sun in Their Eyes,They always came from that side.
+Old garrison,RM_Stillsand,Sand in the Breech,Why the big gun never fired.
+Old garrison,RM_TheRot,Damp Powder,The reason given in the last report.
+Old garrison,any,Halt,"The word is still on the gate, and the gate is not."
+Uplink,RM_Stillsand,The Bent Spoon,The dish has sagged in the heat.
+Uplink,any,Say Again,What the last operator kept writing in the log.
+Uplink,any,Pointing at Nothing,"So it seems, until you have looked long enough."
+Old vault,RM_Stillsand,"Two Keys, One Lost",They found the wrong one.
+Old vault,RM_LongShade,Counted and Sealed,"There is a tally on the wall, and nothing says who counted."
+Old vault,RM_SleepingIce,The Long Shelf,You can walk it end to end and touch only full boxes.
+Old vault,RM_TheRot,Something Grew in the Lock,Bring a chisel.
+Old vault,RUT_Umbra,Black Door,"It does not shine, and everything round it does."
+Old vault,any,Mind the Guns,Those who wrote it on the wall had not.
+Junk field,RM_Stillsand,Hot to the Touch,"Bring gloves, or wait for a cloud, and there are no clouds."
+Junk field,RM_LongShade,Lids and Handles,The rest of the pots must be somewhere.
+Junk field,RM_SleepingIce,The Tidy Heap,The frost has squared it off.
+Junk field,RM_BlueDesert,Snapped Runners,From every sledge that tried to turn here.
+Junk field,any,Finders Argue,There has never been a quiet dig on it.
+Old vent (smoke),any,Coughing Chimney,"Two puffs, a rest, two puffs."
+Old vent (freezing),any,White Whiskers,The rail round it grows them.
+Old vent (heat),any,Steaming Socks,Hung along the pipe by everyone who ever stopped.
+Old vent (toxic),any,Bad Lungs,"What they called the men who worked it, and then the place."
+Old vent (red rain),any,Wash It Off Quick,It sets like paint.
+Old vent (grey pall),any,Grey Hour,It lasts a good deal longer.
+Ruins,RM_Stillsand,Broom by the Door,Somebody swept until the end.
+Ruins,RM_LongShade,One Lit Side,"The street has a hot pavement and a cold one, and always did."
+Ruins,RM_SleepingIce,Bread in the Oven,It is still there.
+Ruins,RM_TheRot,The Floor Is Not the Floor,It is about a hand's depth of something else.
+Ruins,RM_Abyss,Left a Lamp,"They did, and it had gone out."
+Ruins,RUT_Umbra,Curtains Drawn,Against the sky.
+Ruins,any,Names on the Lintel,"One line for each child, cut at the height of the child."
+Launch site,any,Stand Well Back,The ring of black glass on the ground says why.
+Sarlacc,any,Don't Sing Here,The herders think that it likes singing.
+Dead sarlacc,any,Mind the Teeth,"They are still sharp, and there are a great many."
+Giant bones,any,Whistling Skull,The wind goes in at one eye.

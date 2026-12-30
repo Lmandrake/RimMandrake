@@ -161,6 +161,10 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - Weather sensing (instruments, and weather systems shown on the planet map) is put off, and its higher tiers are cut (2026-10-19). [HISWORDS:2319]
 - The places that the world adds to a tile are of two kinds (2026-08-31). A marker on the planet map shows the first kind, and the tile keeps what the marker promises. The second kind is a surprise by biome and region, and the text of the landing tells of it. [ROSTER:6-9] [ROSTER:42-54]
 - The rooms of such a place are realistic (his review of 2026-09-05). The site is cleared before it is built, each room has a real floor, furniture never stands in a grid but where a grid is true to life, each room holds the small things of a lived-in room, and a store has aisles to walk in. [ROOMS:4-7] [ROOMS:13-17]
+- The famous marked places show on the world map from the first day: launch sites, sarlaccs living and dead, giant bones and oases. So do the marked places along the roads of the day side, where the Jawa often wander. All others, such as vaults, garrisons and vents, are found when the ship flies over them or lands near them: "You should be able to look out the windows" (his card of 2026-12-30). [PLAN:151-160]
+- When the clan has stripped a marked place, its sign stays on the world map, marked as spent. So the globe becomes the clan's own history, and it never sends the clan back by mistake (his card of 2026-12-30). [PLAN:161-162]
+- Every marked place of the world map has a name of its own, from the start: "All of them, from the start" (his card of 2026-12-30). The names sound as if given by the people who lived, worked or were afraid there. [PLAN:169-174]
+- The Twilight Sea and the Grey Sea hold a few lone islands, each with one marked place that is a reason to go there: "A few, each with a reason to go" (his card of 2026-12-30). DELEGATED: they are eight, and the plan of the marks names each one. [PLAN:186-197]
 
 ## Keys
 
@@ -217,3 +221,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | ANSWERS | `/home/mandrake/hansolo/concepts/HeatGear/ANSWERS.md` |
 | ANSWERSA | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
+| PLAN | `design/specs/2026-12-30-marks-and-landforms/PLAN.md` |
