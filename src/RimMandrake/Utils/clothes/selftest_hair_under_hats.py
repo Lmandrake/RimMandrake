@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""selftest_hair_under_hats.py: big hair is pressed under every hat and helmet, ours and the game's.
+
+    python3 src/RimMandrake/Utils/clothes/selftest_hair_under_hats.py     exit 0 = clean
+
+The owner, Dec 30 2026: "Large hairstyles need a way to get "pressed under" hats and helmets, it's the only way they can really be worn as shown in the engineer's cap."
+Runs the program of the game itself (PaintedClothes/Source/RM_HairPress.cs, by hair_under_hats.py) on every painted hat and helmet with three hairstyles painted here
+(a round cloud, long hair, a crop) and, where they are on this machine, with those of the mod Faces and of the game. It measures the pictures with its own eyes, not with
+the numbers of the program: where hair stands beside or above a shell, how close it hangs below it, what is left of it."""
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hair_under_hats as H                                    # noqa: E402
+
+M, VIEWS = 256, H.VIEWS
+X = np.abs(np.arange(512) - M + .5)
+
+
+def painted(folder):
+    """Three hairstyles as big as they come, on the canvas of a head."""
+    out = {}
+    for name in ("cloud", "long", "crop"):
+        for v in VIEWS:
+            im = Image.new("RGBA", (512, 512)); d = ImageDraw.Draw(im); hair, face = (200, 200, 200, 255), (0, 0, 0, 0); at = 12 if v == "east" else 0
+            if name == "cloud": d.ellipse((96 - at, 80, 416 - at, 340), fill=hair)
+            if name == "long": d.ellipse((126 - at, 120, 386 - at, 330), fill=hair); d.polygon([(130 - at, 230), (110 - at, 440), ((230 if v == "east" else 402), 440), ((250 if v == "east" else 382), 230)], fill=hair)
+            if name == "crop": d.ellipse((158, 146, 354, 320), fill=hair)
+            if v == "south": d.rounded_rectangle((180, 205, 332, 512), 40, fill=face)
+            if v == "east": d.rounded_rectangle((262, 215, 512, 512), 40, fill=face)
+            if name == "crop": d.rectangle((0, 250, 512, 512), fill=face)
+            im.save(Path(folder) / f"{name}_{v}.png")
+        out[name] = str(Path(folder) / name)
+    return out
+
+
+def alpha(f): return np.asarray(Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
+
+
+def grown(on, by):
+    from scipy import ndimage
+    return ndimage.binary_dilation(on, iterations=by)
+
+
+HEAD = {v: grown(alpha(H.HERE / f"people/man_bald_{v}.png"), 9) for v in VIEWS}           # hair may lie on the skull
+
+
+def outside(hair, hat, v):
+    """Points of hair in plain sight beside or above the shell: in a row of the shell or over it, not on the skull and not below a brim."""
+    rows = np.flatnonzero(hat[:, 256 - 60:256 + 60].sum(1) > 60); show = hair & ~hat & ~HEAD[v] & ~np.maximum.accumulate(hat, 0); rim = rows[-1]
+    side = np.zeros(512, bool); cover = [hat[:, 160:188].mean(1) >= .5, hat[:, 324:352].mean(1) >= .5]; n = 0
+    for s, on in enumerate(cover):
+        half = np.arange(512) < M if s == 0 else np.arange(512) >= M
+        last = np.flatnonzero(on)[-1] if on.any() else rows[0]; n += int((show & half)[:min(last, rim) + 1].sum())
+    return n
+
+
+class HairUnderHats(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(); cls.hairs = painted(cls.tmp.name); real = H.hairs()
+        cls.hairs |= {n: b for n, b in real.items() if n in ("Long", "Loose", "Cloud", "Braid", "Tail", "Bun", "Locs", "game Afro", "game Princess", "game Curly")}
+        cls.hats = H.hats(); cls.jobs = [(p, n, v) for p in cls.hats for n in cls.hairs for v in VIEWS]
+        made = H.pressed([(cls.hairs[n], [cls.hats[p][0][v]], v, cls.hats[p][1]) for p, n, v in cls.jobs]); cls.made = dict(zip(cls.jobs, [None if im is None else im[..., 3] > 128 for im in made]))
+        cls.shell = {(p, v): alpha(cls.hats[p][0][v]) for p in cls.hats for v in VIEWS}
+
+    @classmethod
+    def tearDownClass(cls): cls.tmp.cleanup()
+
+    def test_nothing_stands_beside_or_above_a_shell(self):
+        self.assertGreater(len(self.hats), 70); wrong = {}
+        for (p, n, v), hair in self.made.items():
+            if hair is not None and (out := outside(hair, self.shell[p, v], v)) > 160: wrong[p.split("/")[-2] + "/" + p.split("/")[-1], n, v] = out
+        self.assertEqual(wrong, {}, "\n".join(f"{k}: {n}" for k, n in wrong.items()))
+
+    def test_the_measure_sees_hair_that_nobody_pressed(self):
+        hat = next(p for p in self.hats if "RebelEngineer" in p); self.assertGreater(outside(alpha(self.hairs["cloud"] + "_south.png"), self.shell[hat, "south"], "south"), 3000)
+
+    def test_below_the_rim_it_hangs_close(self):
+        """No farther from the middle than 112 of 256, the width of a shell; the cloud reached 160 and the long hair 146."""
+        for (p, n, v), hair in self.made.items():
+            if hair is None: continue
+            hang = hair & ~self.shell[p, v]; far = X[hang[300:].sum(0) > 6]; self.assertLess(far.max(initial=0), 113, (p, n, v))
+
+    def test_long_hair_keeps_its_length_and_covers_the_skull_from_behind(self):
+        for part in "CowboyHat", "BowlerHat", "Republic/officer/hat", "SimpleHelmet":
+            p = next(p for p in self.hats if part in p)
+            for v in VIEWS: hair = self.made[p, "long", v]; self.assertGreater(np.flatnonzero(hair.any(1))[-1], 425, (p, v))
+            bald = alpha(H.HERE / "people/man_bald_north.png") & ~self.shell[p, "north"] & ~self.made[p, "long", "north"]; self.assertLess(bald[:330].sum(), 500, p)
+
+    def test_a_closed_helmet_lets_only_long_hair_out_at_the_nape(self):
+        closed = [p for p, (_, c) in self.hats.items() if c]; self.assertGreater(len(closed), 15); nape = 0
+        for p in closed:
+            for n in ("cloud", "long", "crop"):
+                made = [self.made[p, n, v] for v in VIEWS]
+                if made[0] is None: continue
+                self.assertEqual(made[0].sum(), 0, (p, n, "front")); self.assertEqual(made[1][:, 256:].sum(), 0, (p, n, "before the neck"))
+                if n != "long": self.assertLess((made[2] & ~self.shell[p, "north"]).sum() + (made[1] & ~self.shell[p, "east"]).sum(), 200, (p, n))
+            nape += made and self.made[p, "long", "north"] is not None and (self.made[p, "long", "north"] & ~self.shell[p, "north"]).sum() > 1500
+        self.assertGreater(nape, 12)
+
+    def test_a_short_crop_leaves_nothing_under_a_deep_hat(self):
+        for part in "Tuque", "jawa/hood", "SimpleHelmet", "Republic/trooper/Helmet":
+            p = next(p for p in self.hats if part in p); self.assertLess((self.made[p, "crop", "north"] & ~self.shell[p, "north"]).sum(), 60, p)
+
+    def test_headgear_that_leaves_the_crown_bare_presses_nothing(self):
+        p = next(p for p in self.hats if "SliceCapA" in p); self.assertTrue(all(self.made[p, "cloud", v] is None for v in VIEWS))
+
+
+if __name__ == "__main__": unittest.main()

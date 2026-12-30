@@ -15,6 +15,7 @@ bodies and heads, and offer to take the thick black line off the garments of oth
 | our own garments | `own_looks.py`, `own_cuts.py`; `orders.py file own`, `fit.py own`, `fit.py --install-own` | garments that no picture of the game stands behind (the mod RimStarWars: Garments): words, outlines, ground pictures |
 | pictures that sit badly | `refit.py <out>`, `refit.py --install` | worn pictures of the Armoury and one body picture set right by program from the painting that is there; a second run finds nothing to do |
 | hats on heads | `hats.py`, installed by `refit.py --install hats` | every open hat of the Armoury in the sets of pictures for the kinds of heads: strap under the chin, no strap, high brow |
+| hair under hats | `hair_under_hats.py`, `selftest_hair_under_hats.py` | runs the game's own program (`PaintedClothes/Source/RM_HairPress.cs`) on every hairstyle and every hat: a sheet to look at, and the test |
 | nothing missing | `selftest_every_garment_picture.py` | asks for the picture of each garment, body and side of all our mods as the game does; red when one would be a red cross |
 | other mods | `unline.py` | the Python twin of the program in the mod that takes the black line off |
 

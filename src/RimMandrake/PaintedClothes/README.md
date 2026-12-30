@@ -8,6 +8,7 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 | Black lines off, an offer | the worn garments of a mod to which the player said yes lose their black outline; inner lines become folds and the flat colour gets a round shade. It ships off for every mod | `Source/RM_Unline.cs`; Python twin `../Utils/clothes/unline.py`; the question `Source/RM_OutlineOffer.cs`; the answers `Source/RM_OutlineAnswers.cs` |
 | The figure under the clothes | rules for every garment of every mod: the painted woman and the painted thin person of the mod Faces are drawn wider with all that they wear; a closed helmet hides the head under it | `Source/RM_Figure.cs` |
 | Heads and hats | which picture of a hat a head gets, who may move it, and which head refuses it | `Source/RM_Heads.cs`; the rules in plain values `Source/RM_HeadRules.cs` |
+| Hair under a hat | hair is drawn below every hat and helmet, pressed under its shell | `Source/RM_HairUnderHat.cs`; the arithmetic `Source/RM_HairPress.cs` |
 
 - `Textures/RM_PaintedClothes/OnPaintedBodies` holds clothes once more for the painted people of the mod Faces: the garments of
   the woman and the thin for their slimmer torsos, those of the average man by the measure of the Hulk's body (he has a neck and low shoulders), and each hat, helmet and mask that would cover the painted eyes or
@@ -30,10 +31,14 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 - A hat that was painted for the head is moved by nobody: `Heads` also stops the mod Faces, whose own shift of hats came on top of ours and let them float over a Gamorrean.
 - A head on which no hat can sit well refuses it (switch `A hat needs a head that it can sit on`): `noHats` takes only helmets that shut the whole head in, collars, and what keeps
   a person alive in a vacuum; `noMasks` refuses a garment with the extension `OverTheMouth`. The menu of a right click gives the reason.
+- **There is one way for hair under headgear**, for every hairstyle and every hat of any mod, on every person: `HairPress` measures the pictures of the hats on the head and moves the hair of the
+  whole hairstyle, row by row, inside the shell above the rim and close to the neck below it. No picture is made for a hairstyle or a hat, and none is needed: a new hat is right when its picture lies right
+  on the head. A closed helmet lets only long hair out, at the nape. Headgear that leaves the crown bare (a band, a coronet, a mask) leaves the hair as it is. The mod Faces had a node of its own
+  for this; it stays silent while the switch `Hair shows below a hat` is on. At most 600 pictures are kept in memory. To look at it without the game: `../Utils/clothes/hair_under_hats.py`.
 - The width of the woman and of the thin person is a factor at the time of drawing (`Figure`: about a third), not a change of a picture; a garment cut for the game's own woman gets a part of it.
   A head type can ask the same for a lean body under a great head (`bodyFront`, `bodySide` of `HeadShape`): the Rakatan does, because his neck was a stalk under his cone.
   Each of these rules has a switch in the Mod Settings.
 - How the pictures are made: `../Utils/clothes/README.md`.
 
-Tests: `selftest_painted_clothes.py` (the program), `selftest_clothes_regressions.py` (the rules of heads and hats among them), `../Utils/clothes/selftest_every_garment_picture.py` (no garment of any mod of ours lacks a picture), `selftest_painted_clothes.py --pictures` (every picture and mask).
+Tests: `selftest_painted_clothes.py` (the program), `selftest_clothes_regressions.py` (the rules of heads and hats among them), `../Utils/clothes/selftest_every_garment_picture.py` (no garment of any mod of ours lacks a picture), `selftest_painted_clothes.py --pictures` (every picture and mask), `../Utils/clothes/selftest_hair_under_hats.py` (big, long and short hair under every hat).
 `Source/RM_ClothesStage.cs` dresses people for a live test through the bridge.

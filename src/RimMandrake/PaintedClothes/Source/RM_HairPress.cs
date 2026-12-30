@@ -1,0 +1,196 @@
+using System;
+
+namespace RimMandrake.PaintedClothes
+{
+    // Hair under a hat: the one way for every hairstyle and every hat, ours, the game's and those of other mods. The game leaves all hair out under a hat.
+    // This takes the picture of the whole hair and the pictures of the hats on it, and gives the hair as a hat leaves it:
+    //   * above the rim nothing stands outside the shell;
+    //   * below the rim the hair comes out as wide as the shell is there, and hangs close to the neck and the shoulders; its length stays;
+    //   * hair that ends at the rim leaves nothing;
+    //   * out of a closed helmet comes only long hair, at the nape;
+    //   * headgear that leaves the crown bare (a band, a mask, a coronet) presses nothing: null, the hair is drawn whole.
+    // It measures on the canvas of the head, 512 wide: every painted and every drawn head has its crown near 156, its widest place, 93 from the middle, near 250 and its
+    // chin near 358. Plain arithmetic on arrays, for a worker thread and for the test (selftest_clothes_regressions.py).
+    public static class HairPress
+    {
+        public const int Canvas = 512, Middle = 256;
+        private const int Lock = 16;                                 // hair that comes out less far than this is no lock
+        private const int BelowTheChin = 372;                        // long hair ends lower than this
+        private const float Shade = .72f, ShadeDeep = 22f;           // the shadow of the rim on the hair
+
+        // How far a head reaches from the middle, every 10 rows from its crown (row 156): the front and the back view, and the back of the skull from the side.
+        private static readonly float[] broad = { 15, 47, 65, 75, 80, 83, 85, 90, 95, 95, 94, 91, 87, 80, 74, 68, 62, 57, 51, 40 }, skull = { 20, 55, 72, 84, 91, 96, 98, 99, 99, 99, 97, 94, 88, 80, 68, 55, 38, 20, 5, 0 };
+
+        // The head with the hair that lies flat on it. A hat covers it or leaves it free, but no hat leaves it bald.
+        private static float Head(int y, bool nape)
+        {
+            float at = (y - 156) / 10f; float[] line = nape ? skull : broad; if (at < 0f || at >= line.Length - 1) return 0f;
+            return line[(int)at] + (line[(int)at + 1] - line[(int)at]) * (at - (int)at) + 4f;
+        }
+
+        // One hat as it lies on the head: its size beside the canvas of the head and how far it is moved up, in points of the canvas.
+        public struct Hat { public Picture Image; public float Scale, Up; public Hat(Picture image, float scale = 1f, float up = 0f) { Image = image; Scale = scale; Up = up; } }
+
+        // side: 0 front, 1 the right side (the face looks right), 2 behind. wide, high: the size of the picture of the hair beside the canvas of the head (a narrow head has narrow hair).
+        public static Picture Run(Picture hair, Hat[] hats, int side, bool closed, float wide = 1f, float high = 1f)
+        {
+            bool[] shell = Shell(hats);
+            if (!closed && LeavesCrownBare(shell)) return null;
+            int size = Math.Max(256, Math.Max(hair.W, hair.H)); var made = new Picture(size, size, new byte[size * size * 4]);
+            if (closed && side == 0) return made;
+            float k = Canvas / (float)size;                             // points of the canvas for one point of the picture made
+            // Rows of the canvas: how far the hair and the shell reach on each side of the middle.
+            Half left = new Half(hair, shell, -1, side, closed, wide, high), right = new Half(hair, shell, 1, side, closed, wide, high);
+            if (side == 2) left.Nothing = right.Nothing = left.Nothing && right.Nothing;      // from behind it is one head of hair
+            var top = new int[Canvas]; var under = new int[Canvas];     // the first and the last point of the shell in each column
+            for (int x = 0; x < Canvas; x++)
+            {
+                top[x] = Canvas; under[x] = -999;
+                for (int y = 0; y < Canvas; y++) if (shell[y * Canvas + x]) { under[x] = y; if (top[x] == Canvas) top[x] = y; }
+            }
+            for (int j = 0; j < size; j++)
+            {
+                float y = (j + .5f) * k; int row = Math.Min(Canvas - 1, (int)y); float flat = Head(row, false);
+                for (int i = 0; i < size; i++)
+                {
+                    float x = (i + .5f) * k, d = x - Middle; Half h = d < 0 ? left : right; float away = Math.Abs(d); int column = Math.Min(Canvas - 1, (int)x);
+                    if (closed && (row <= h.Rim || side == 1 && d > -14f) || h.Nothing && row > h.Rim && (away > 30f || side != 0) || away > h.To[row]) continue;
+                    if (row < top[column] && row <= h.Rim && away > flat) continue;            // over the top of the hat
+                    float from = h.Source(row, away); if (from < 0f) continue;
+                    float sx = Middle + (d < 0 ? -from : from); int o = (j * size + i) * 4;
+                    if (!Sample(hair, ((sx - Middle) / wide + Middle) / Canvas, ((y - Middle) / high + Middle) / Canvas, made.Rgba, o)) continue;
+                    float below = row - under[column];
+                    if (below < 0f || below >= ShadeDeep || shell[row * Canvas + column]) continue;
+                    float dark = Shade + (1f - Shade) * below / ShadeDeep;
+                    for (int c = 0; c < 3; c++) made.Rgba[o + c] = (byte)(made.Rgba[o + c] * dark);
+                }
+            }
+            return made;
+        }
+
+        private static bool[] Shell(Hat[] hats)
+        {
+            var on = new bool[Canvas * Canvas];
+            foreach (Hat hat in hats)
+                for (int y = 0; y < Canvas; y++)
+                {
+                    float v = ((y + .5f + hat.Up - Middle) / hat.Scale + Middle) / Canvas; int q = (int)(v * hat.Image.H); if (v < 0f || q >= hat.Image.H) continue;
+                    for (int x = 0; x < Canvas; x++)
+                    {
+                        float u = ((x + .5f - Middle) / hat.Scale + Middle) / Canvas; int p = (int)(u * hat.Image.W);
+                        if (u >= 0f && p < hat.Image.W && hat.Image.Rgba[(q * hat.Image.W + p) * 4 + 3] > 127) on[y * Canvas + x] = true;
+                    }
+                }
+            return on;
+        }
+
+        // The crown: 60 to each side of the middle, the first 35 rows of the head.
+        private static bool LeavesCrownBare(bool[] shell)
+        {
+            int n = 0, on = 0;
+            for (int y = 160; y < 195; y++) for (int x = Middle - 60; x < Middle + 60; x++) { n++; if (shell[y * Canvas + x]) on++; }
+            return on < .5f * n;
+        }
+
+        // One half of a view: the hair from the middle to the left or to the right.
+        private sealed class Half
+        {
+            public readonly int Rim; public bool Nothing; public readonly float[] To = new float[Canvas];
+            private readonly float[] inner, outer, start = new float[Canvas];
+
+            public Half(Picture hair, bool[] shell, int sign, int side, bool closed, float wide, float high)
+            {
+                bool face = side == 1 && sign > 0, nape = side == 1 && sign < 0;
+                bool On(int y, int d) { int x = Middle + sign * d; return x >= 0 && x < Canvas && shell[y * Canvas + x]; }
+                // The rim: the last row, from the top without a gap, where the shell covers the side of the head.
+                int near = face ? 48 : 68, far = face ? 78 : 98; Rim = -1; int pass = 0;
+                for (; pass < 2 && Rim < 0; pass++, near = 0, far = 40)
+                    for (int y = 60, gap = 0; y < Canvas; y++)
+                    {
+                        int n = 0; for (int d = near; d < far; d++) if (On(y, d)) n++;
+                        if (2 * n >= far - near) { Rim = y; gap = 0; }
+                        else if (Rim >= 0 && ++gap > 6) break;
+                    }
+                float half = 0f, most = face ? 84f : 104f, close = face ? 80f : nape ? 76f : 84f;
+                for (int y = 0; y < Canvas; y++)
+                {
+                    int d = 0, edge = 0; while (d < Middle && !On(y, d)) d++;
+                    if (y < 200 && d > 30) d = Middle;                          // over the shell, beside a feather or a horn
+                    for (int gap = 0; d < Middle && gap < 5; d++) if (On(y, d)) { edge = d; gap = 0; } else gap++;
+                    To[y] = Math.Max(edge - 3, face ? 0f : Head(y, nape));
+                    if (y > Rim - 14 && y <= Rim) half = Math.Max(half, edge);
+                }
+                half = (pass > 1 ? most : Math.Min(closed || face ? half : Math.Max(half, 88f), most)) - 5f; close = Math.Min(close, half + 6f);
+                for (int y = Rim + 1; y < Canvas; y++) { float t = Math.Min(1f, (y - Rim) / 70f); To[y] = Math.Max(half + (close - half) * t * t * (3f - 2f * t), face ? 0f : Head(y, nape)); }
+                // The hair as it is.
+                inner = new float[Canvas]; outer = new float[Canvas]; int last = -1;
+                for (int y = 0; y < Canvas; y++)
+                {
+                    int q = (int)(((y + .5f - Middle) / high + Middle) / Canvas * hair.H); inner[y] = Middle; if (q < 0 || q >= hair.H) continue;
+                    for (int d = 0; d < Middle; d++)
+                    {
+                        int p = (int)(((sign * (d + .5f)) / wide + Middle) / Canvas * hair.W);
+                        if (p < 0 || p >= hair.W || hair.Rgba[(q * hair.W + p) * 4 + 3] <= 60) continue;
+                        if (inner[y] == Middle) inner[y] = d;
+                        outer[y] = d + 1;
+                    }
+                    if (outer[y] > 30f) last = y;
+                }
+                int low = Rim; if (closed) for (int y = Rim; y < Canvas; y++) for (int d = 10; d < 60; d++) if (On(y, d)) low = y;
+                Nothing = last - low < (closed ? 2 * Lock : Lock) || closed && last < BelowTheChin;
+                Soft(outer, true); Soft(inner, false);
+                for (int y = 0; y < Canvas; y++)
+                {
+                    if (outer[y] <= 0f) continue;
+                    if (outer[y] <= To[y]) { To[y] = y > Rim ? To[y] : outer[y]; start[y] = inner[y]; outer[y] = Math.Max(outer[y], To[y]); if (y > Rim) outer[y] = To[y]; continue; }
+                    // A lock is moved in whole as far as it can be, and pressed for the rest. In front of a face it does not go over the eyes.
+                    float least = side == 0 && y < 345 ? .74f : .3f;
+                    start[y] = Math.Max(0f, Math.Min(inner[y], Math.Max(Math.Min(inner[y], least * To[y]), To[y] - .8f * (outer[y] - inner[y]))));
+                }
+            }
+
+            // Where the point so far from the middle comes from; -1: from nowhere.
+            public float Source(int y, float d)
+            {
+                float a = start[y], b = To[y], from = inner[y], to = outer[y];
+                if (to <= 0f || b <= 0f) return -1f;
+                if (d < a) return a <= 0f ? 0f : d * from / a;
+                return b - a < 1f ? to : from + (d - a) * (to - from) / (b - a);
+            }
+
+            // An even line round the edge of the hair: the farthest (or the nearest) of the rows around, then their mean.
+            private static void Soft(float[] line, bool farthest)
+            {
+                const int R = 14; var a = (float[])line.Clone();
+                for (int y = 0; y < Canvas; y++)
+                {
+                    if (farthest ? line[y] <= 0f : line[y] >= Middle) continue;
+                    float v = line[y]; for (int q = Math.Max(0, y - R); q <= Math.Min(Canvas - 1, y + R); q++) v = farthest ? Math.Max(v, line[q]) : Math.Min(v, line[q]);
+                    a[y] = v;
+                }
+                for (int y = 0; y < Canvas; y++)
+                {
+                    float s = 0f; int n = 0;
+                    for (int q = Math.Max(0, y - R); q <= Math.Min(Canvas - 1, y + R); q++) if (farthest ? a[q] > 0f : a[q] < Middle) { s += a[q]; n++; }
+                    line[y] = n == 0 || (farthest ? a[y] <= 0f : a[y] >= Middle) ? a[y] : farthest ? Math.Max(s / n, line[y]) : Math.Min(s / n, line[y]);
+                }
+            }
+        }
+
+        // The hair at a place (0 to 1 from the top left), mixed from four points by their alpha.
+        private static bool Sample(Picture p, float u, float v, byte[] into, int o)
+        {
+            float x = u * p.W - .5f, y = v * p.H - .5f; int x0 = (int)Math.Floor(x), y0 = (int)Math.Floor(y); float r = 0f, g = 0f, b = 0f, a = 0f;
+            for (int j = 0; j < 2; j++)
+                for (int i = 0; i < 2; i++)
+                {
+                    int px = x0 + i, py = y0 + j; if (px < 0 || py < 0 || px >= p.W || py >= p.H) continue;
+                    int q = (py * p.W + px) * 4; float w = (i == 0 ? 1f - (x - x0) : x - x0) * (j == 0 ? 1f - (y - y0) : y - y0) * p.Rgba[q + 3];
+                    r += w * p.Rgba[q]; g += w * p.Rgba[q + 1]; b += w * p.Rgba[q + 2]; a += w;
+                }
+            if (a < 1f) return false;
+            into[o] = (byte)(r / a); into[o + 1] = (byte)(g / a); into[o + 2] = (byte)(b / a); into[o + 3] = (byte)a;
+            return true;
+        }
+    }
+}

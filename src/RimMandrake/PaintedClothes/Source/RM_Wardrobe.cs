@@ -14,7 +14,7 @@ namespace RimMandrake.PaintedClothes
     [StaticConstructorOnStartup]
     public static class PaintedClothesStartup
     {
-        static PaintedClothesStartup() { Wardrobe.Install(); Figure.Install(); Heads.Install(); }
+        static PaintedClothesStartup() { Wardrobe.Install(); Figure.Install(); Heads.Install(); HairUnderHats.Install(); }
     }
 
     // The painted people of the mod Faces: the woman and the Hulk have a torso slimmer than the game's, and the eyes of every
@@ -159,7 +159,7 @@ namespace RimMandrake.PaintedClothes
             return g;
         }
 
-        private static Dictionary<string, Texture2D> Mine => PaintedClothesMod.Pack.GetContentHolder<Texture2D>().contentList;
+        internal static Dictionary<string, Texture2D> Mine => PaintedClothesMod.Pack.GetContentHolder<Texture2D>().contentList;
 
         internal static bool Drawn(string path) => Sides.Any(s => Tex(path + s) != null);
 
@@ -293,7 +293,7 @@ namespace RimMandrake.PaintedClothes
             g.State = State.LinesOff;
         }
 
-        private static Picture Read(Texture2D t)
+        internal static Picture Read(Texture2D t)
         {
             Texture2D copy = TextureAtlasHelper.MakeReadableTextureInstance(t);
             Color32[] c = copy.GetPixels32(); int w = copy.width, h = copy.height; var b = new byte[w * h * 4];
@@ -307,7 +307,7 @@ namespace RimMandrake.PaintedClothes
             return new Picture(w, h, b);
         }
 
-        private static Texture2D Write(Picture p, string name)
+        internal static Texture2D Write(Picture p, string name)
         {
             var c = new Color32[p.W * p.H];
             for (int y = 0; y < p.H; y++)
@@ -324,7 +324,12 @@ namespace RimMandrake.PaintedClothes
         public static void Changed(bool made)
         {
             if (made) version++;
-            garments.Clear();
+            garments.Clear(); HairUnderHats.Changed();
+            RedrawAll();
+        }
+
+        internal static void RedrawAll()
+        {
             if (Current.ProgramState != ProgramState.Playing) return;
             foreach (Map map in Find.Maps)
                 foreach (Thing thing in map.listerThings.AllThings)

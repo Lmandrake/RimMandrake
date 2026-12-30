@@ -12,6 +12,7 @@ namespace RimMandrake.PaintedClothes
         public static bool painted = true;                  // owner, 2026-12-26: "Paint the game's own, program for the rest"
         public static bool ask = true;                      // owner, 2026-12-27: the black line off other mods' clothes is an offer, once for each new mod
         public static bool fuller = true, closedHelmets = true, hatsMustFit = true;
+        public static bool hairUnderHats = true;            // owner, 2026-12-30: large hair is "pressed under" hats and helmets
         public static float fold = FoldDefault;
         public static float round = RoundDefault;
 
@@ -23,6 +24,7 @@ namespace RimMandrake.PaintedClothes
             Scribe_Values.Look(ref fuller, "fuller", true);
             Scribe_Values.Look(ref closedHelmets, "closedHelmets", true);
             Scribe_Values.Look(ref hatsMustFit, "hatsMustFit", true);
+            Scribe_Values.Look(ref hairUnderHats, "hairUnderHats", true);
             Scribe_Values.Look(ref fold, "fold", FoldDefault);
             Scribe_Values.Look(ref round, "round", RoundDefault);
             Scribe_Collections.Look(ref OutlineAnswers.answered, "outlineAnswered", LookMode.Value);
@@ -59,7 +61,7 @@ namespace RimMandrake.PaintedClothes
             l.CheckboxLabeled("Painted clothes", ref PaintedClothesSettings.painted,
                 "The clothes, armour, hats and packs of the base game and its expansions wear our painted pictures. A mod that brings its own "
                 + "pictures for them goes first. Off = the game's own drawings. Takes effect at once.");
-            bool fuller = PaintedClothesSettings.fuller, closed = PaintedClothesSettings.closedHelmets;
+            bool fuller = PaintedClothesSettings.fuller, closed = PaintedClothesSettings.closedHelmets, hair = PaintedClothesSettings.hairUnderHats;
             l.CheckboxLabeled("Fuller women and thin people", ref PaintedClothesSettings.fuller,
                 "The painted women and thin people of the mod Faces are drawn a little wider, together with everything they wear, so that the body "
                 + "carries its head. So is the lean body of a people with a great head, the Rakatan. Off = as slim as they were painted. Takes effect at once.");
@@ -70,6 +72,10 @@ namespace RimMandrake.PaintedClothes
                 "A Rakatan with his tall cone and a Gungan with his eyes on top of the skull put on no hat, only a helmet that shuts the whole head in, "
                 + "and nobody with a snout, a trunk or tusks puts on a mask that lies over the mouth. Off = everybody can. Takes effect at once; "
                 + "nobody takes off a hat that is already on.");
+            l.CheckboxLabeled("Hair shows below a hat", ref PaintedClothesSettings.hairUnderHats,
+                "Every hairstyle is pressed under the hat or helmet that lies on it: nothing stands out beside the shell, long hair hangs down close to "
+                + "the neck, and out of a closed helmet only long hair shows, at the nape. The pictures are made in memory when somebody first wears the two "
+                + "together. Off = the game's way, no hair at all under a hat. Takes effect at once.");
             l.GapLine();
             l.Label("Take the black outline off the clothes of these mods:", tooltip:
                 "The thick black line takes the colour of the cloth beside it, inner lines become soft folds and the flat drawing gets a round "
@@ -109,7 +115,7 @@ namespace RimMandrake.PaintedClothes
             height = l.CurHeight + 20f;
             l.End();
             Widgets.EndScrollView();
-            if (painted != PaintedClothesSettings.painted || fuller != PaintedClothesSettings.fuller || closed != PaintedClothesSettings.closedHelmets || off != OutlineAnswers.off.Count)
+            if (painted != PaintedClothesSettings.painted || fuller != PaintedClothesSettings.fuller || closed != PaintedClothesSettings.closedHelmets || hair != PaintedClothesSettings.hairUnderHats || off != OutlineAnswers.off.Count)
                 Wardrobe.Changed(false);
         }
 

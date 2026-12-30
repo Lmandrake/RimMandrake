@@ -576,9 +576,9 @@ static class Test
         # The worker returns the fixture pixels so this case does not depend on line detection.
         wardrobe = "".join((
             section("internal const string Slim", "public static string Status"),
-            section("private static void AfterGetter", "private static Dictionary<string, Texture2D> Mine"),
+            section("private static void AfterGetter", "internal static Dictionary<string, Texture2D> Mine"),
             section("private static Garment Start", "private static void Work"),
-            section("private static void Finish", "private static Picture Read"),
+            section("private static void Finish", "internal static Picture Read"),
         ))
         harness = r"""
 using System;
