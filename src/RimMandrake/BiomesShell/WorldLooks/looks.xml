@@ -45,7 +45,7 @@
     <biome def="RM_GelatinousSlime" colour="131,146,76"/>
     <biome def="RM_TheRot" colour="102,79,103"/>
     <biome def="RM_FloodedCanyon" tint="168,132,106" mix="0.75" rock="150,134,114" rockMix="0.8" colour="176,146,122"/>
-    <biome def="RM_WeepingStones" colour="150,158,146" rock="150,134,112" rockMix="0.75"/>
+    <biome def="RM_WeepingStones" colour="150,158,146" rock="136,114,88" rockMix="0.8"/>
     <biome def="RM_Wastes" colour="158,155,146" rock="158,146,128" rockMix="0.6"/>
     <biome def="RM_Pyrelands" colour="158,122,74"/>
     <biome def="RM_Stillsand" tiles="10.5" tint="192,160,116" mix="0.8" colour="186,156,114"/>
@@ -54,10 +54,10 @@
     <biome def="RM_Warscar" colour="112,108,106"/>
     <biome def="RM_TheForge" colour="84,70,66"/>
     <biome def="RM_TheSump" colour="74,71,62"/>
-    <biome def="RUT_Umbra" colour="62,69,82"/>
+    <biome def="RUT_Umbra" rock="150,160,172" rockMix="0.85" colour="62,69,82"/>
     <biome def="RM_Abyss" colour="38,40,52"/>
-    <biome def="RM_BlueDesert" colour="129,154,184"/>
-    <biome def="RM_SleepingIce" colour="182,187,193"/>
+    <biome def="RM_BlueDesert" rock="150,160,172" rockMix="0.85" colour="129,154,184"/>
+    <biome def="RM_SleepingIce" rock="150,160,172" rockMix="0.85" colour="182,187,193"/>
     <water def="RM_TheScald" colour="58,122,122"/>
     <water def="RM_TwilightSea" colour="18,34,66"/>
     <water def="RM_GreySea" colour="66,86,94"/>
@@ -71,7 +71,7 @@
     <foot colour="18,20,48" strength="0.55" far="0.3" level="5"/>
     <dust colour="236,184,136" strength="0.5" flat="1" small="0.9" high="0.5"/>
     <coast start="0.29" ragged="0.7" width="0.07" beach="236,180,124" strength="0.45"/>
-    <grade saturation="1.04" contrast="1.2" lift="0.045" gain="1.0" cast="1.22,0.99,0.78" dark="0.68,0.8,1.85" depth="1.34"/>
+    <grade saturation="1.04" contrast="1.12" lift="0.055" gain="1.0" cast="1.22,0.99,0.78" dark="0.68,0.8,1.85" depth="1.34"/>
     <sea near="22,52,82" nearCover="0.82" deep="15,30,60" deepCover="0.94" surf="250,220,184" surfStrength="0.85" swell="0.2" reach="0.12" waves="0.25" glint="255,190,110" glintStrength="1.0" graded="0"/>
     <boil trough="40,96,108" coastCover="0.25" water="70,146,150" cover="0.9" swell="122,180,174" foam="232,232,214" foamStrength="1" steam="246,232,212" steamStrength="0.55" steamShade="130,136,150" steamAtCoast="0.2"/>
     <landforms size="0.72" strength="0.9" gain="0.85" tint="0.4" blend="0.3" cutFrom="150" cutTo="250"/>
@@ -100,11 +100,11 @@
     <biome def="RM_Miasma" tiles="6.5" uses="RM_FeverWood" tint="72,80,34" mix="0.95" colour="98,84,44" woods="1"/>
     <biome def="RM_Cauldron" tiles="6.5" colour="73,77,78" woods="1" uses="RM_FeverWood"/>
     <biome def="RM_LeaningScrub" colour="130,118,78" rock="128,122,82" rockMix="0.6" woods="0.45"/>
-    <biome def="RM_Contagion" colour="146,70,58" rock="150,62,58" rockMix="0.85"/>
+    <biome def="RM_Contagion" colour="146,70,58" tint="170,84,66" mix="0.8" rock="176,84,64" rockMix="0.9"/>
     <biome def="RM_GelatinousSlime" colour="131,146,76"/>
     <biome def="RM_TheRot" colour="102,79,103"/>
     <biome def="RM_FloodedCanyon" tint="142,112,96" mix="0.9" rock="124,100,92" rockMix="0.85" colour="158,122,100"/>
-    <biome def="RM_WeepingStones" colour="158,144,126" rock="146,126,104" rockMix="0.7"/>
+    <biome def="RM_WeepingStones" colour="158,144,126" rock="116,94,78" rockMix="0.8"/>
     <biome def="RM_Wastes" colour="170,152,136" rock="156,138,118" rockMix="0.6"/>
     <biome def="RM_Pyrelands" colour="156,116,80"/>
     <biome def="RM_Stillsand" tiles="10.5" tint="184,142,98" mix="0.9" colour="184,142,98"/>
@@ -113,10 +113,10 @@
     <biome def="RM_Warscar" colour="112,108,106"/>
     <biome def="RM_TheForge" colour="84,70,66"/>
     <biome def="RM_TheSump" colour="74,71,62"/>
-    <biome def="RUT_Umbra" colour="62,69,82"/>
+    <biome def="RUT_Umbra" rock="112,120,150" rockMix="0.85" colour="62,69,82"/>
     <biome def="RM_Abyss" colour="38,40,52"/>
-    <biome def="RM_BlueDesert" colour="129,154,184"/>
-    <biome def="RM_SleepingIce" colour="182,187,193"/>
+    <biome def="RM_BlueDesert" rock="112,120,150" rockMix="0.85" colour="129,154,184"/>
+    <biome def="RM_SleepingIce" rock="112,120,150" rockMix="0.85" colour="182,187,193"/>
     <water def="RM_TheScald" colour="52,116,122"/>
     <water def="RM_TwilightSea" colour="16,26,62"/>
     <water def="RM_GreySea" colour="62,74,90"/>
@@ -152,11 +152,11 @@
     </roads>
     <names colour="44,48,80" strength="0.5">
       <over biome="RM_TheScald" colour="20,62,84" strength="0.6"/>
-      <over biome="RM_TwilightSea" colour="236,240,250" strength="0.45"/>
-      <over biome="RM_TheChill" colour="236,240,250" strength="0.45"/>
-      <over biome="RUT_Umbra" colour="236,240,250" strength="0.45"/>
-      <over biome="RM_Abyss" colour="236,240,250" strength="0.45"/>
-      <over biome="RM_FeverWood" colour="236,240,250" strength="0.45"/>
+      <over biome="RM_TwilightSea" colour="240,244,252" strength="0.75"/>
+      <over biome="RM_TheChill" colour="240,244,252" strength="0.75"/>
+      <over biome="RUT_Umbra" colour="240,244,252" strength="0.75"/>
+      <over biome="RM_Abyss" colour="240,244,252" strength="0.75"/>
+      <over biome="RM_FeverWood" colour="240,244,252" strength="0.75"/>
     </names>
     <biome def="RM_FeverWood" tint="62,64,16" mix="0.9" colour="92,92,46" rock="206,198,206" rockMix="0.55" woods="1"/>
     <biome def="RM_Greentide" tint="92,138,32" mix="0.72" colour="110,146,70" rock="206,198,206" rockMix="0.55" woods="1"/>
@@ -168,7 +168,7 @@
     <biome def="RM_GelatinousSlime" colour="168,188,92" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_TheRot" colour="142,108,144" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_FloodedCanyon" rock="214,200,204" rockMix="0.95" colour="206,172,142" tint="216,192,176" mix="0.85"/>
-    <biome def="RM_WeepingStones" colour="196,204,194" rock="206,198,206" rockMix="0.55"/>
+    <biome def="RM_WeepingStones" colour="196,204,194" rock="202,180,158" rockMix="0.8"/>
     <biome def="RM_Wastes" colour="204,202,198" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_Pyrelands" colour="214,168,106" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_Stillsand" colour="232,204,152" rock="206,198,206" rockMix="0.55"/>
@@ -177,10 +177,10 @@
     <biome def="RM_Warscar" colour="146,138,132" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_TheForge" colour="124,92,84" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_TheSump" colour="112,108,88" rock="206,198,206" rockMix="0.55"/>
-    <biome def="RUT_Umbra" colour="96,104,124" rock="206,198,206" rockMix="0.55"/>
+    <biome def="RUT_Umbra" colour="96,104,124" rock="196,206,226" rockMix="0.85"/>
     <biome def="RM_Abyss" colour="58,60,82" rock="206,198,206" rockMix="0.55"/>
-    <biome def="RM_BlueDesert" colour="150,182,218" rock="206,198,206" rockMix="0.55"/>
-    <biome def="RM_SleepingIce" colour="214,222,232" rock="206,198,206" rockMix="0.55"/>
+    <biome def="RM_BlueDesert" colour="150,182,218" rock="196,206,226" rockMix="0.85"/>
+    <biome def="RM_SleepingIce" colour="214,222,232" rock="196,206,226" rockMix="0.85"/>
     <water def="RM_TheScald" colour="92,152,164"/>
     <water def="RM_TwilightSea" colour="34,52,92"/>
     <water def="RM_GreySea" colour="112,136,154"/>
@@ -193,7 +193,7 @@
     <mountains tiles="25" h2="0" h3="0.3" h4="1.05" h5="1.2" bareInWoods="1"/>
     <foot colour="70,48,30" strength="0.22" far="0.1" level="5"/>
     <coast start="0.29" ragged="0.7" width="0.05" beach="62,42,28" strength="0.75"/>
-    <grade saturation="0.84" contrast="1.12" lift="0.01" gain="0.98" cast="1.06,1,.87" dark="1.06,.97,.86" depth="1.2"/>
+    <grade saturation="0.84" contrast="1.24" lift="0" gain="0.97" cast="1.06,1,.87" dark="1.06,.97,.86" depth="1.2"/>
     <sea graded="0" near="128,140,138" nearCover="0.95" deep="92,106,114" deepCover="0.95" surf="214,196,156" surfStrength="0.5" swell="0.16" reach="0.35" lines="62,76,82" linesStrength="0.62" linesPerTile="13"/>
     <boil trough="104,144,136" coastCover="0.25" water="146,182,168" cover="0.7" swell="178,200,180" foam="228,220,188" foamStrength="1" steam="236,226,198" steamStrength="0.8" steamShade="176,166,140" steamAtCoast="0.2"/>
     <paper tiles="14" strength="1"/>
@@ -231,11 +231,11 @@
     <biome def="RM_Miasma" tint="122,110,60" mix="0.95" colour="142,130,76" woods="1" uses="RM_Greentide"/>
     <biome def="RM_Cauldron" colour="108,108,94" woods="1" uses="RM_FeverWood"/>
     <biome def="RM_LeaningScrub" colour="176,170,116" woods="0.45"/>
-    <biome def="RM_Contagion" colour="200,108,88" rock="196,100,84" rockMix="0.7"/>
+    <biome def="RM_Contagion" colour="186,100,80" rock="178,90,72" rockMix="0.75"/>
     <biome def="RM_GelatinousSlime" colour="168,170,90"/>
     <biome def="RM_TheRot" colour="144,112,124"/>
     <biome def="RM_FloodedCanyon" tint="218,194,160" mix="0.75" rock="216,198,168" rockMix="0.85" colour="204,172,132"/>
-    <biome def="RM_WeepingStones" colour="190,186,160"/>
+    <biome def="RM_WeepingStones" colour="190,186,160" rock="202,176,138" rockMix="0.8"/>
     <biome def="RM_Wastes" colour="196,186,164"/>
     <biome def="RM_Pyrelands" colour="204,150,86"/>
     <biome def="RM_Stillsand" colour="222,188,130"/>
@@ -244,10 +244,10 @@
     <biome def="RM_Warscar" colour="148,134,118"/>
     <biome def="RM_TheForge" colour="128,94,76"/>
     <biome def="RM_TheSump" colour="120,110,84"/>
-    <biome def="RUT_Umbra" colour="112,108,108"/>
+    <biome def="RUT_Umbra" colour="112,108,108" rock="188,190,186" rockMix="0.85"/>
     <biome def="RM_Abyss" colour="74,68,72"/>
-    <biome def="RM_BlueDesert" colour="156,170,180"/>
-    <biome def="RM_SleepingIce" colour="212,208,196"/>
+    <biome def="RM_BlueDesert" colour="156,170,180" rock="188,190,186" rockMix="0.85"/>
+    <biome def="RM_SleepingIce" colour="212,208,196" rock="188,190,186" rockMix="0.85"/>
     <water def="RM_TheScald" colour="112,150,146"/>
     <water def="RM_TwilightSea" colour="86,96,114"/>
     <water def="RM_GreySea" colour="128,132,124"/>

@@ -331,12 +331,12 @@ class P {
     static void Check(string name, Globe g, bool expectAligned) {
         int t = 0; var form = new Form();
         Vector3 up = g.at[0], e1 = new Vector3(1f, 0f, 0f), e2 = new Vector3(0f, 0f, 1f), mid = up;
-        float turn = 0.4f, big = 1f; bool flip = true;
+        float turn = 0.4f, big = 1f;
         SNIPPET
         if (e1.magnitude < 0.99f || e2.magnitude < 0.99f)
             throw new Exception(name + ": degenerate quad basis |e1|=" + e1.magnitude + " |e2|=" + e2.magnitude);
-        if (expectAligned && (flip || Math.Abs(e2.x - 1f) > 0.01f))
-            throw new Exception(name + ": expected coast alignment toward +X, got e2.x=" + e2.x + " flip=" + flip);
+        if (expectAligned && Math.Abs(e2.x - 1f) > 0.01f)
+            throw new Exception(name + ": expected coast alignment toward +X, got e2.x=" + e2.x);
     }
     static void Main() {
         float a = 0.026f, c = (float)Math.Cos(a), s = (float)Math.Sin(a);
@@ -372,6 +372,74 @@ class P {
         return []
     finally:
         shutil.rmtree(tmp, True)
+
+
+NORTH_UP = """using System; using RimMandrake.Biomes;
+class P {
+    static double Lat(double y) => Math.Asin(y) * 180 / Math.PI;
+    static void Main() {
+        var mid = new double[RM_NorthUp.Charts, 3];
+        for (int i = 0; i < RM_NorthUp.Charts; i++) { RM_NorthUp.Middle(i, out mid[i, 0], out mid[i, 1], out mid[i, 2]); }
+        double turn = 0, small = 9, big = 0, cone = 0;
+        for (int n = 0; n < 40000; n++) {
+            double y = 1 - 2 * (n + 0.5) / 40000, c = Math.Sqrt(1 - y * y), a = 2.399963 * n, x = c * Math.Cos(a), z = c * Math.Sin(a);
+            if (Math.Abs(Lat(y)) > 85) continue;
+            for (int k = 0; k < RM_NorthUp.Charts; k++) {
+                double near = x * mid[k, 0] + y * mid[k, 1] + z * mid[k, 2];
+                if (near < Math.Cos(15 * Math.PI / 180)) continue;          // a triangle asks a chart no farther out than this
+                // one small step north and one east, as the screen shows them: east = up x north pole
+                const double e = 1e-4; double nx = -y * x / c, ny = c, nz = -y * z / c, ex = -z / c, ez = x / c;
+                RM_NorthUp.Place(k, x, y, z, out double u0, out double v0);
+                double l = Math.Sqrt(1 + e * e);
+                RM_NorthUp.Place(k, (x + nx * e) / l, (y + ny * e) / l, (z + nz * e) / l, out double u1, out double v1);
+                RM_NorthUp.Place(k, (x + ex * e) / l, y / l, (z + ez * e) / l, out double u2, out double v2);
+                double t = Math.Abs(Math.Atan2(u1 - u0, -(v1 - v0))) * 180 / Math.PI, s = Math.Sqrt((u1 - u0) * (u1 - u0) + (v1 - v0) * (v1 - v0)) / e;
+                if (u2 <= u0 && Math.Abs(Lat(y)) < 60) throw new Exception("the picture is a mirror image at latitude " + Lat(y));
+                if (Math.Abs(Lat(y)) <= 53) { turn = Math.Max(turn, t); small = Math.Min(small, s); big = Math.Max(big, s); }
+                else if (near > Math.Cos(9 * Math.PI / 180)) cone = Math.Max(cone, t);
+            }
+        }
+        Console.WriteLine(FormattableString.Invariant($"{turn} {small} {big} {cone}"));
+    }
+}
+"""
+
+
+def run_pure(f, program, name):
+    """The real RM_WorldLookTable.cs with a small program about it -> what it prints, or None where no dotnet is."""
+    from selftest_world_paths_drawn import _exec_scratch, _find_dotnet
+    dotnet = _find_dotnet()
+    if dotnet is None:
+        return None
+    base = _exec_scratch()
+    os.makedirs(base, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix=name, dir=base)
+    try:
+        for n, text in ((TABLE, f[TABLE]), ("p.cs", program), ("p.csproj", '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+                        '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')):
+            with open(os.path.join(tmp, n), "w") as fh:
+                fh.write(text)
+        r = subprocess.run([dotnet, "run", "--project", "p.csproj"], cwd=tmp, capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else "failed: " + (r.stdout + r.stderr).strip()[:400]
+    finally:
+        shutil.rmtree(tmp, True)
+
+
+def t_pictures_stand_upright(f):
+    """The up of each picture runs north, its left lies west, and its size stays near, on every chart, up to latitude 53."""
+    bad = []
+    if "RM_NorthUp.Place(chart, p.x, p.y, p.z," not in f[LOOKS] or "e2 = -e2;" not in f[LOOKS]:
+        bad.append("the ground or the landforms do not take the frame that runs north")
+    said = run_pure(f, NORTH_UP, "world_map_north_")
+    if said is None:
+        return bad
+    try:
+        turn, small, big, cone = (float(x) for x in said.split())
+    except ValueError:
+        return bad + ["the charts: " + said]
+    if turn > 0.5 or small < 0.6 or big > 1.7:
+        bad.append("up to latitude 53 a picture turns by %.1f degrees from north, and its size runs from %.2f to %.2f" % (turn, small, big))
+    return bad
 
 
 def t_no_look_no_hole(f):
@@ -486,6 +554,10 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_coastal_landform_tangent_frame, LOOKS,
      "toSea -= Vector3.Dot(toSea, up) * up;\n                if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea\n                {\n                    e2 = toSea.normalized;",
      "if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea\n                {\n                    e2 = (toSea - Vector3.Dot(toSea, up) * up).normalized;"),
+    (t_pictures_stand_upright, TABLE, "v = -up * c;", "v = up * c;"),
+    (t_pictures_stand_upright, TABLE, "u = east * c;", "u = -east * c;"),
+    (t_pictures_stand_upright, TABLE, "Cone = 0.92", "Cone = 0.20"),
+    (t_pictures_stand_upright, LOOKS, "e2 = -e2;", ""),
     (t_no_look_no_hole, LOOK, "RM_WorldLooks.Fail(e); yield break;", "yield break;"),
 )
 
@@ -493,7 +565,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
-              t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_no_look_no_hole)
+              t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     said = t_pictures_can_be_read()
     bad += [("t_pictures_can_be_read", w) for w in said if not w.startswith("UNMEASURED")]

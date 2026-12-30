@@ -16,8 +16,10 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - A look is a `<look>` block of `looks.xml` and a folder of pictures. The C# and the shaders are one for all looks.
 - The ground is one mesh of triangles between the centres of three tiles that touch. Each vertex carries the shares of the biomes, of
   the sea and of the high ground. The shaders decide the border from these shares, a noise and the pictures, so no border follows a hex.
-- The planet is covered by 72 flat charts that melt into each other. On each chart the sun stands on the side from which the pictures of
-  the ranges are lit.
+- The planet is covered by 72 flat charts that melt into each other (`RM_NorthUp`). North is up and west is left on each of them, as on
+  the screen, whose camera keeps north up. So a forest or a range stands upright and is lit from the left of the screen everywhere, also
+  where the sun of the planet stands on the other side. Near the poles north turns quickly: from about latitude 65 a picture may lean by up to 20 degrees at
+  the middle of the view, and more at its edge. A landform leans by 6 degrees at most; a form of the coast turns its foot to the sea.
 - The layers of the game for hills, roads, rivers and mapped landmarks still build. Their meshes are not drawn while a look is chosen.
 - Roads and rivers have a least width in pixels, so they stay readable, and thin, when the whole globe is seen.
 - The boiling Scald (`design/specs/2026-12-29-world-sea-looks/boundary.md`) lies over the sea of a look in the look's own colours (`<boil>`).
@@ -65,6 +67,8 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - **landforms-are-the-sheets.** `landforms.xml` holds each cell of `landform_sheets.json`, and no cell outside a sheet.
 - **pictures-can-be-read.** Each picture that ships is DXT1 or DXT5 with its small copies, and the mean colour that the C# reads is the
   mean colour that another reader finds.
+- **pictures-stand-upright.** Up to latitude 53 the up of each picture runs north on every chart, its left lies west, and its size stays
+  between 0.6 and 1.7 of the size at the middle of the chart.
 - **no-look-no-hole.** A look that fails gives today's look back, and says which.
 - **dll-built-from-source.** The committed DLL is built from these sources.
 - Live: **the-world-is-only-read.** Tiles, links and landmarks are the same after each look as before.

@@ -88,7 +88,7 @@ vec4 farther(sampler2D t, float tiles, float away)
     return away >= 1.0 ? far : mix(pictureAt(t, tiles), far, away);
 }
 
-// The height of a range a little way toward the sun, out of focus: what stands there throws its shade here.
+// The height of a range a little way toward the light (the left of the screen), out of focus: what stands there throws its shade here.
 float heightAt(sampler2D t, float tiles, vec2 shift, float level)
 {
     float k = 1.0 / tiles;

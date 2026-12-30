@@ -61,10 +61,10 @@ void main()
         float crest = seaNoise(vec2(w.x * 5.0 - t * 0.35 * boil, w.y * 21.0)) * 0.55 + seaNoise(vec2(w.x * 11.0 + 3.0 - t * 0.80 * boil, w.y * 43.0)) * 0.45;
         water.rgb *= 1.0 + uMaterial._Shape.w * (smoothstep(0.30, 0.80, crest) - 0.45) * clamp(0.45 + 0.9 * lookNoise(p * 0.35 + 21.0) + 0.5 * lookNoise(p * 1.1 + 2.0), 0.08, 1.3) * (1.0 - smoothstep(0.03, 0.10, px));
     }
-    if (uMaterial._Lines.w > 0.0)                                               // strokes run across the line to the sun and bend round the coast
+    if (uMaterial._Lines.w > 0.0)                                               // strokes run from side to side of the screen and bend round the coast
     {
         float bend = lookNoise(p * 0.9) * 0.55 + lookNoise(p * 2.7 + 4.0) * 0.16;
-        float x = (q.x + bend) * uMaterial._Shape.x, w = fwidth(x);
+        float x = (q.y + bend) * uMaterial._Shape.x, w = fwidth(x);
         float d = abs(fract(x) - 0.5) * 2.0;
         float broken = smoothstep(-0.25, 0.35, lookNoise(p * 2.2 + 40.0) + 0.5 * lookNoise(p * 6.5));
         float stroke = smoothstep(0.62, 0.92, d) * mix(0.35, 1.0, broken);

@@ -9,7 +9,7 @@ layout(location = 6) in vec4 inUv3;      // @vertex TexCoord3 optional @default 
 
 layout(push_constant) uniform Push { mat4 modelMatrix; } push;
 
-layout(location = 0) out vec4 vPlaceAB;  // the place on chart A and on chart B, in tile widths; the sun stands on the side of small u
+layout(location = 0) out vec4 vPlaceAB;  // the place on chart A and on chart B, in tile widths; u runs east, v north
 layout(location = 1) out vec4 vPlaceC;   // the place on chart C; z, w = share of chart B and of chart C
 layout(location = 2) out vec4 vShare;    // share of the three biomes of this triangle; w = share of the sea
 layout(location = 3) out vec4 vHigh;     // x = share of hills, y = of mountains, z = of dust

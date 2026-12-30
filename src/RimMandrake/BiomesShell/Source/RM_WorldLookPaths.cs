@@ -138,6 +138,7 @@ namespace RimMandrake.Biomes
                 float s = i / (n - 1f), half = Mathf.Lerp(w0, w1, s) * 0.5f, strong = 1f;
                 if (river && sea) { half *= 1f + 0.9f * s; strong = end ? 1f - Mathf.Clamp01(s * 1.3f) : 0f; }      // the mouth opens and is gone in the sea
                 else if (river && end) half *= 1f - 0.88f * s;                                                       // the head starts thin
+                else if (end) strong = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.35f, 1f, s));                // a road that ends is lost in the ground, not cut
                 float[] a = s < 0.5f ? c0 : cm, b = s < 0.5f ? cm : c1;
                 float k = s < 0.5f ? s * 2f : s * 2f - 1f;
                 Color32 col = new Color(Mathf.Lerp(a[0], b[0], k), Mathf.Lerp(a[1], b[1], k), Mathf.Lerp(a[2], b[2], k), 1f);

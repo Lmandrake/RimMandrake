@@ -181,6 +181,43 @@ namespace RimMandrake.Biomes
         }
     }
 
+    /// <summary>The flat charts that carry the pictures. The camera of the planet keeps north up, so a picture stands upright and lit from the
+    /// left only when its own up runs north. A chart is a map of Mercator about its own middle: north is straight up at each of its points, so
+    /// two charts that melt into each other show no turn; only the size of the picture varies a little from north to south. Near a pole
+    /// north turns quickly and the size would run away: there the map is rolled into a cone, half of it at first, and at the pole itself
+    /// it is a flat patch. PURE.</summary>
+    public static class RM_NorthUp
+    {
+        public const int Charts = 72;
+        const double Cone = 0.92, Patch = 0.97;          // the sine of the latitude of the middle: two charts at each pole are half a cone, one is a patch
+
+        public static void Middle(int i, out double x, out double y, out double z)
+        {
+            double t = i + 0.5, ph = Math.Acos(1 - 2 * t / Charts), th = Math.PI * (1 + Math.Sqrt(5)) * t;
+            x = Math.Cos(th) * Math.Sin(ph); y = Math.Cos(ph); z = Math.Sin(th) * Math.Sin(ph);
+        }
+
+        /// <summary>The place of a point of the unit planet on a chart, as long as on the ground at the middle: u runs east, v runs south,
+        /// because the game puts the top row of a picture at v = 0.</summary>
+        public static void Place(int chart, double x, double y, double z, out double u, out double v)
+        {
+            Middle(chart, out double mx, out double my, out double mz);
+            double c = Math.Sqrt(mx * mx + mz * mz);                                 // the cosine of the latitude of the middle
+            double east = Math.Atan2(z * mx - x * mz, x * mx + z * mz), up = High(y) - High(my);
+            double k = Math.Abs(my) < Cone ? 0 : Math.Sign(my) * (Math.Abs(my) < Patch ? 0.5 : 1.0);
+            if (k == 0) { u = east * c; v = -up * c; return; }
+            double far = c / k, r = far * Math.Exp(-k * up);                         // the way to the tip of the cone, from the middle and from here
+            u = r * Math.Sin(k * east);
+            v = r * Math.Cos(k * east) - far;
+        }
+
+        static double High(double y)
+        {
+            y = Math.Max(-0.9999999, Math.Min(0.9999999, y));
+            return 0.5 * Math.Log((1 + y) / (1 - y));
+        }
+    }
+
     /// <summary>Smooth noise of a place, the same on every machine: the bends of rivers and roads. PURE.</summary>
     public static class RM_PlaceNoise
     {

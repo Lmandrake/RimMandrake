@@ -22,8 +22,8 @@ namespace RimMandrake.Biomes
     //
     // The ground is one mesh. Its triangles join the centres of three tiles that touch, so no border can follow the edge of a hex. Each
     // vertex carries the share of each biome, of the sea, of hills, of mountains, and its place on flat charts of the planet; the shaders
-    // (TerminalBiomes/1.7/Shaders/RM_WorldLook*.glsl) do the rest. On every chart the sun stands on the side of small u, because the
-    // pictures of the ranges are lit from their left edge. RM_WorldLook appends these meshes to the surface terrain layer.
+    // (TerminalBiomes/1.7/Shaders/RM_WorldLook*.glsl) do the rest. On every chart north is up and east is right,
+    // as on the screen, so each picture stands upright and is lit from the left everywhere (RM_NorthUp). RM_WorldLook appends these meshes to the surface terrain layer.
     //
     // Looks only: tiles, links, landmarks and saved games are read and never written. RimWorld 1.6 cannot compile the shaders and keeps
     // the look of today.
@@ -38,7 +38,7 @@ namespace RimMandrake.Biomes
         public static int steamQueue = 3509;         // the steam of the Scald drifts over the coast
         public static int formQueue = 3512;
         public static int paperQueue = 3546;         // over the roads, under the marks of settlements and the names
-        const int Charts = 72;
+        const int Charts = RM_NorthUp.Charts;
         const int Room = 39000;                      // vertices in one mesh
 
         static RM_WorldLookTable table;
@@ -158,26 +158,25 @@ namespace RimMandrake.Biomes
             public RM_WorldLookTable.Look look;
             public int n;
             public float radius, tile;               // tile = width of a tile, centre to centre, on a planet of radius 1
-            public Vector3 sun;
             public Vector3[] at;                     // centre of a tile, length 1
             public int[][] near;
             public BiomeDef[] biome;
             public bool[] sea;
             public int[] high;                       // Hilliness: 1 flat ... 5 impassable
 
-            /// <summary>The two directions on the ground at a place: away from the sun, and across.</summary>
-            public void Frame(Vector3 up, out Vector3 away, out Vector3 across)
+            /// <summary>The two directions on the ground at a place: to the east and to the north, as they stand on the screen.</summary>
+            public void Frame(Vector3 up, out Vector3 east, out Vector3 north)
             {
-                away = Vector3.Dot(up, sun) * up - sun;
-                if (away.sqrMagnitude < 1e-5f) away = Vector3.Cross(up, Mathf.Abs(up.y) < 0.9f ? Vector3.up : Vector3.right);
-                away.Normalize();
-                across = Vector3.Cross(up, away);
+                east = Vector3.Cross(up, Vector3.up);
+                if (east.sqrMagnitude < 1e-7f) east = Vector3.right;
+                east.Normalize();
+                north = Vector3.Cross(east, up);
             }
         }
 
         static Globe ReadGlobe(PlanetLayer pl, RM_WorldLookTable.Look look)
         {
-            var g = new Globe { layer = pl, look = look, n = pl.TilesCount, sun = RM_WorldPeaks.SubstellarDir().normalized };
+            var g = new Globe { layer = pl, look = look, n = pl.TilesCount };
             g.at = new Vector3[g.n]; g.near = new int[g.n][]; g.biome = new BiomeDef[g.n]; g.sea = new bool[g.n]; g.high = new int[g.n];
             var nbs = new List<PlanetTile>();
             var corners = new List<Vector3>();
@@ -204,7 +203,6 @@ namespace RimMandrake.Biomes
         // ---------------------------------------------------------------- charts: flat pieces of the planet on which pictures lie
         sealed class ChartSet
         {
-            public readonly Vector3[] mid = new Vector3[Charts], away = new Vector3[Charts], across = new Vector3[Charts];
             readonly Vector2[] move = new Vector2[Charts];
             readonly float tile;
             public readonly int[] of;                // the chart of a tile: the nearest one
@@ -212,11 +210,11 @@ namespace RimMandrake.Biomes
             public ChartSet(Globe g)
             {
                 tile = g.tile;
+                var mid = new Vector3[Charts];
                 for (int i = 0; i < Charts; i++)
                 {
-                    double t = i + 0.5, ph = Math.Acos(1 - 2 * t / Charts), th = Math.PI * (1 + Math.Sqrt(5)) * t;
-                    mid[i] = new Vector3((float)(Math.Cos(th) * Math.Sin(ph)), (float)Math.Cos(ph), (float)(Math.Sin(th) * Math.Sin(ph)));
-                    g.Frame(mid[i], out away[i], out across[i]);
+                    RM_NorthUp.Middle(i, out double x, out double y, out double z);
+                    mid[i] = new Vector3((float)x, (float)y, (float)z);
                     move[i] = new Vector2(i * 17.17f % 61f, i * 29.3f % 67f);      // two charts never show the same part of a picture side by side
                 }
                 of = new int[g.n];
@@ -227,7 +225,11 @@ namespace RimMandrake.Biomes
                 }
             }
 
-            public Vector2 Place(Vector3 p, int chart) => new Vector2(Vector3.Dot(p, away[chart]) / tile + move[chart].x, Vector3.Dot(p, across[chart]) / tile + move[chart].y);
+            public Vector2 Place(Vector3 p, int chart)
+            {
+                RM_NorthUp.Place(chart, p.x, p.y, p.z, out double u, out double v);
+                return new Vector2((float)u / tile + move[chart].x, (float)v / tile + move[chart].y);
+            }
         }
 
         // ---------------------------------------------------------------- meshes with four channels of four numbers
@@ -631,8 +633,8 @@ namespace RimMandrake.Biomes
                 if (sh.Full) sh.Close();
                 Vector3 up = g.at[t], e1, e2;
                 g.Frame(up, out e1, out e2);
-                float turn = (RM_RiverGraph.LinkHash(t, 900001) - 0.5f) * 1.2f;
-                bool flip = RM_RiverGraph.LinkHash(t, 900002) < 0.5f;
+                e2 = -e2;                                        // the top row of a sheet stands at v = 0: v runs south
+                float turn = (RM_RiverGraph.LinkHash(t, 900001) - 0.5f) * 0.2f;       // it stands upright, with a tilt of 6 degrees at most
                 float big = form.ownColour ? Mathf.Lerp(0.70f, 1.05f, RM_RiverGraph.LinkHash(t, 900003)) : Mathf.Lerp(0.85f, 1.15f, RM_RiverGraph.LinkHash(t, 900003));
                 Vector3 mid = up + (e1 * (RM_RiverGraph.LinkHash(t, 900004) - 0.5f) + e2 * (RM_RiverGraph.LinkHash(t, 900005) - 0.5f)) * (0.2f * g.tile);
                 Vector3 toSea = Vector3.zero;
@@ -643,7 +645,7 @@ namespace RimMandrake.Biomes
                     e2 = toSea.normalized;
                     Vector3 side = Vector3.Cross(e2, up);
                     e1 = Vector3.Dot(side, e1) >= 0f ? side : -side;
-                    flip = false; mid = up; big = 1.15f;
+                    mid = up; big = 1.15f;
                 }
                 else
                 {
@@ -659,7 +661,6 @@ namespace RimMandrake.Biomes
                 {
                     float sx = k == 0 || k == 3 ? -1f : 1f, sy = k < 2 ? -1f : 1f;
                     float u = (sx + 1f) * 0.5f, v = (sy + 1f) * 0.5f;
-                    if (flip) v = 1f - v;
                     sh.v.Add((mid + (e1 * sx + e2 * sy) * half) * (g.radius + formLift));
                     sh.c.Add(ground);
                     sh.a.Add(new Vector4((cx + Mathf.Lerp(inset, 1f - inset, u)) / grid, (cy + Mathf.Lerp(inset, 1f - inset, v)) / grid, p.stats.cellLight[form.cell], strength));
