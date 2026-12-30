@@ -1,0 +1,3 @@
+RimWorld 1.7 graphics code runs outside the game: a console program on the .NET 10 runtime that references the game folder's Assembly-CSharp.dll and UnityStubs.dll can call Building.ChangePaint, GraphicData, GraphicDatabase, MaterialPool and the shader registry with objects made by RuntimeHelpers.GetUninitializedObject. A question about which picture, mask, shader or colour a thing gets needs no game load. Working example: HanSolo concepts/SmallThings/doors_trial/game_test (Program.cs, run.sh).
+item: RIMMANDRAKE_TRIAL_OF_LEANING_DOORS_AND_PAINT_THAT_KEEPS_THE_ART
+home: skills/rimworld-modding/references/project-engine-facts.md
