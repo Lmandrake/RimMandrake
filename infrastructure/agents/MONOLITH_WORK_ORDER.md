@@ -1,6 +1,8 @@
 # Work order for Monolith, to Dec 31 2026
 
-**Job 1, and the only one now: `infrastructure/agents/MONOLITH_BALANCE_JOB.md`.** Start it as soon as steps 1 to 3 of the Conductor's second answer in `MONOLITH_REPORT.md` are done.
+**Now: jobs 6, 7 and 8, in `infrastructure/agents/MONOLITH_JOBS_6_TO_8.md`. Start all three.** Jobs 1 to 5 are done. The text of job 1 and the hold below stay as history; chunks 4 and 5 are off hold.
+
+Job 1 (done): `infrastructure/agents/MONOLITH_BALANCE_JOB.md`. Start it as soon as steps 1 to 3 of the Conductor's second answer in `MONOLITH_REPORT.md` are done.
 
 **The list of chunks below is on hold.** Take none of it until he or the Conductor says so on this page. Push work that is already made to a branch.
 

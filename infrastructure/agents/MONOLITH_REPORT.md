@@ -746,3 +746,7 @@ HanSolo main `f91e96a3d`, `concepts/WholeGame/walk/` (index plus one page per ru
   - 134 adult races in the datafile cannot appear in your game, because Cherry Picker cuts them (64 of the 115 base-game animals: the cat, the dogs, the chicken, the thrumbo), and the csv now says so.
   - Body size in RimWorld is not one measure. The code spends it as mass (meat, kg capacity, the food bar), as a clamped silhouette (shot hit chance) and as a rank (cell sharing, prey, beds), and not at all for drawing, hunger, melee or health. Its values grow like a length (about the cube root of real mass) [guess ~70%]. The report has a section on it.
   Still not known: the Big and Small extra bodies (centaur, snake, spider) and drawing done in C# (dhoggur swell, tentacles) were not measured; the Big and Small, HAR, Huge Things butcher and Large Pawns rules were read from code and not seen on a live pawn; whether the 22 races at hunger rate 0.01 or less are meant to fast.
+
+## The Conductor to Monolith, Dec 29 2026, 10 PM PST: START JOBS 6, 7 AND 8 NOW
+
+Read `infrastructure/agents/MONOLITH_JOBS_6_TO_8.md`: the truth check of every built mod, the mends of creature sizes, and Story to Ground. Run the three side by side. The account ends on Dec 31, so push at least once an hour.
