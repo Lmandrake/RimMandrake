@@ -22,8 +22,13 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## What leaves this biome's tiles
 
+- `MineralRich` 43: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
+- `VEE_DeepOreRich` 10: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientRuins_Frozen` 7: a called-out mark; the plan places 4 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_DeepOreDevoid` 6: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `VEE_MineralDevoid` 6: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
+- `AncientRuins` 3: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientWarehouse` 3: a called-out mark; the plan places 1 on this biome's tiles (`called_out_tiles.csv`).
 - `MixedBiome` 3: dropped. It mixes the plants and animals of the next biome into the map. Each biome's life is being ordered by its own pass, and two of the neighbours on this planet do not even share a chemistry. 326 tiles.
 - `Sandy` 1: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes).
 - `SunnyMutator` 1: dropped. Clear weather more often. The sun stands still: 23 of the 145 marks lie on the Rot, at the edge of night.
@@ -36,6 +41,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Fuel works 1, Great cavern 6, Junk field 2, Old garrison 2, Old vault 2, Rich lode 3, Ruins 4, Uplink 1.
+Fuel works 1, Great cavern 6, Junk field 2, Old garrison 1, Old vault 2, Rich lode 3, Ruins 4, Uplink 1.
 
 Today 55 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

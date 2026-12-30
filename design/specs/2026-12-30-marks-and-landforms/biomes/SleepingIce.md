@@ -12,7 +12,7 @@ The generator rolls each line below when the map is made, from the tile's number
 
 | what folds in | how often | what it looks like here | the kinds, with their tiles of today |
 |---|---|---|---|
-| Richer and poorer maps: more or fewer animals and plants, a herd's home ground, fertile soil | 1 map in 22 | The same biome, fuller or emptier: more or fewer animals and plants, one kind of animal at home on the map, a stretch of rich soil. The nature pass's law gives the range. | `AnimalLife_Increased` 15, `AnimalLife_Decreased` 23, `AnimalHabitat` 45, `PlantLife_Increased` 9, `VEE_PlantLife_Overgrown` 5, `Fertile` 9, `VEE_PoisonousFlora` 27 |
+| Richer and poorer maps: more or fewer animals and plants, a herd's home ground, fertile soil | 1 map in 23 | The same biome, fuller or emptier: more or fewer animals and plants, one kind of animal at home on the map, a stretch of rich soil. The nature pass's law gives the range. | `AnimalLife_Increased` 15, `AnimalLife_Decreased` 23, `AnimalHabitat` 45, `PlantLife_Increased` 9, `VEE_PlantLife_Overgrown` 5, `Fertile` 9, `VEE_PoisonousFlora` 27 |
 | Caves in the rock, cave pools | 1 map in 5 | Small caves in the rock; on some maps water stands in them. | `Caves` 492, `CaveLakes` 40, `UndergroundCave` 1 |
 | Broken rock: chasm, canyons, jagged rocks, ridge, stone forest, twisted scar, crater | 1 map in 24 | A chasm, winding canyons, thin jagged ridges, one ridge that halves the map, a forest of stone spires, hills twisted by an old machine, or one crater. | `Chasm` 29, `VEE_SerpentineCanyons` 4, `VEE_JaggedRocks` 20, `VEE_RockRidge` 1, `TerraformingScar` 66, `VEE_MeteorCrater` 4 |
 | Flesh pits | 1 map in 20 (new here) | Openings in the ground that lead to a cave of flesh; what lives there dies in strong sun. | none today |
@@ -24,12 +24,25 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 - `VEE_DeepOreDevoid` 187: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `VEE_MineralDevoid` 187: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `MixedBiome` 68: dropped. It mixes the plants and animals of the next biome into the map. Each biome's life is being ordered by its own pass, and two of the neighbours on this planet do not even share a chemistry. 326 tiles.
+- `MineralRich` 51: a called-out mark; the plan places 6 on this biome's tiles (`called_out_tiles.csv`).
+- `Cavern` 32: a called-out mark; the plan places 5 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_Cenotes` 32: it is not at home here (its homes: the Rot).
+- `Stockpile` 30: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientRuins` 22: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
 - `LavaCaves` 11: it is not at home here (its homes: the Forge, the Scald, the Weeping Stones, the Greentide, the Webwork).
+- `VEE_DeepOreRich` 11: a called-out mark; the plan places 6 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientUplink` 9: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientWarehouse` 9: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
+- `RM_AncientFreezingVent` 7: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `ToxicLake` 6: it is not at home here (its homes: the Rust Cathedral, the Warscar, the Scald).
 - `VEE_RisingWaters` 6: dropped. It floods the coast by a clock. This world has no moon and no clock (Truestore, the Miasma): the sea comes in by surges, and the surge of the Miasma is that biome's own. 90 tiles.
+- `AncientChemfuelRefinery` 5: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
 - `InsectMegahive` 5: it is not at home here (its homes: the Fever Wood, the Miasma, the Greentide).
+- `Junkyard` 5: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
+- `RM_AncientBloodRainVent` 5: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientGarrison` 4: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_DeadlifeVents` 4: dropped. Dust that raises the dead. His card of 2026-10-22: "Drop them". Truestore (geysers and vents): no vent raises the dead.
+- `AncientSmokeVent` 3: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `SunnyMutator` 3: dropped. Clear weather more often. The sun stands still: 23 of the 145 marks lie on the Rot, at the edge of night.
 - `VEE_Fertility_Reduced` 3: it is not at home here (its homes: the Wastes, the Long Shade, the Stillsand, the Leaning Scrub, the Cracked Lands).
 - `VEE_PlantLife_Decimated` 3: it is not at home here (its homes: the Wastes, the Long Shade, the Stillsand, the Leaning Scrub, the Cracked Lands).
@@ -39,6 +52,7 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 - `Muddy` 2: it is not at home here (its homes: the Greentide, the Webwork, the Fever Wood, the Miasma, the Rot, the Contagion).
 - `RM_TarLakes` 2: it is not at home here (its homes: the Sump).
 - `WildPlants` 2: dropped. Each biome's plants are its own roster, made by the nature pass. These 516 marks add cotton, cocoa, oaks and cacti of the base game.
+- `AbandonedColonyTribal` 1: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `ArcheanTrees` 1: dropped. Each biome's plants are its own roster, made by the nature pass. These 516 marks add cotton, cocoa, oaks and cacti of the base game.
 - `DryGround` 1: it is not at home here (its homes: the Wastes, the Long Shade, the Stillsand, the Leaning Scrub, the Cracked Lands).
 - `RSW_WildGalacticPlants` 1: it is not at home here (its homes: the Stillsand, the Leaning Scrub, the Wastes).
@@ -54,6 +68,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Fuel works 3, Great cavern 5, Junk field 2, Old garrison 2, Old harbor 1, Old vault 4, Rich lode 7, Ruins 7, Uplink 1.
+Fuel works 3, Great cavern 5, Junk field 3, Old garrison 3, Old harbor 1, Old vault 3, Rich lode 6, Ruins 7, Uplink 3.
 
 Today 438 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

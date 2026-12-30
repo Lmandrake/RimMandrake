@@ -12,7 +12,7 @@ The generator rolls each line below when the map is made, from the tile's number
 
 | what folds in | how often | what it looks like here | the kinds, with their tiles of today |
 |---|---|---|---|
-| Richer and poorer maps: more or fewer animals and plants, a herd's home ground, fertile soil | 1 map in 12 | The same biome, fuller or emptier: more or fewer animals and plants, one kind of animal at home on the map, a stretch of rich soil. The nature pass's law gives the range. | `AnimalHabitat` 1, `VEE_PlantLife_Overgrown` 6, `Fertile` 2 |
+| Richer and poorer maps: more or fewer animals and plants, a herd's home ground, fertile soil | 1 map in 13 | The same biome, fuller or emptier: more or fewer animals and plants, one kind of animal at home on the map, a stretch of rich soil. The nature pass's law gives the range. | `AnimalHabitat` 1, `VEE_PlantLife_Overgrown` 6, `Fertile` 2 |
 | Fire ground: lava, magma vents, hot springs, steam, smoke geysers, caldera | 1 map in 20 (new here) | Where heat below meets water: steam geysers and hot springs near that water, never spread evenly over the map. Lava in pools and flows and vents that throw fire only in a volcanic crater (the Forge). The Truestore page `design/truestore/geysers_and_vents.md` has this biome's row. | none today |
 
 How often is today's share of the biome's tiles, so the planet keeps the variety that it has; "every map" is set by hand where the thing is the place itself. A builder may change a number with a reason.
@@ -24,9 +24,11 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## What leaves this biome's tiles
 
+- `Oasis` 105: it folds into this biome: the generator makes it, and the world map shows no mark of it.
 - `VEE_Cenotes` 14: it is not at home here (its homes: the Rot).
 - `MixedBiome` 4: dropped. It mixes the plants and animals of the next biome into the map. Each biome's life is being ordered by its own pass, and two of the neighbours on this planet do not even share a chemistry. 326 tiles.
 - `WildTropicalPlants` 4: dropped. Each biome's plants are its own roster, made by the nature pass. These 516 marks add cotton, cocoa, oaks and cacti of the base game.
+- `Cavern` 1: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `InsectMegahive` 1: it is not at home here (its homes: the Fever Wood, the Miasma, the Greentide).
 - `WildPlants` 1: dropped. Each biome's plants are its own roster, made by the nature pass. These 516 marks add cotton, cocoa, oaks and cacti of the base game.
 
@@ -38,6 +40,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Great cavern 1.
+Uplink 1.
 
 Today 105 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

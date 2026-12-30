@@ -14,13 +14,16 @@ The generator rolls each line below when the map is made, from the tile's number
 |---|---|---|---|
 | Richer and poorer maps: more or fewer animals and plants, a herd's home ground, fertile soil | 1 map in 6 | The same biome, fuller or emptier: more or fewer animals and plants, one kind of animal at home on the map, a stretch of rich soil. The nature pass's law gives the range. | `AnimalLife_Increased` 12, `AnimalHabitat` 3 |
 | Wet ground: marsh, mud, ponds, lakes, wetland, flood plain, slow river, river island | every map | Open pools and a lake among the trees, marsh and mud between firm ground, a river that spreads over its banks or slows to a chain of pools, an island in the river. | `Marshy` 30, `Muddy` 4, `Pond` 6, `VEE_FloodPlains` 24, `VEE_StagnantRivulet` 8, `RiverIsland` 2 |
-| Swarm country: locusts, hive nests, more infestations, the great hive, sickness, stench | 1 map in 2 | Nests of swarming insects, locusts that come for the grass, a great hive under high ground, foul air and more sickness. | `RM_LocustPlagues` 11, `RM_SwarmHiveNests` 4, `VEE_IncreasedInfestations` 10, `InsectMegahive` 8, `VEE_IncreasedDiseases` 6, `VEE_RottenStench` 4, `VEE_RotstinkVents` 3 |
+| Swarm country: locusts, hive nests, more infestations, the great hive, sickness, stench | 1 map in 4 | Nests of swarming insects, locusts that come for the grass, a great hive under high ground, foul air and more sickness. | `RM_LocustPlagues` 11, `RM_SwarmHiveNests` 4, `VEE_IncreasedInfestations` 10, `InsectMegahive` 8, `VEE_IncreasedDiseases` 6, `VEE_RottenStench` 4, `VEE_RotstinkVents` 3 |
 | Caves in the rock, cave pools | 1 map in 50 | Small caves in the rock; on some maps water stands in them. | `Caves` 1 |
 
 How often is today's share of the biome's tiles, so the planet keeps the variety that it has; "every map" is set by hand where the thing is the place itself. A builder may change a number with a reason.
 
 ## What leaves this biome's tiles
 
+- `AncientRuins` 6: a called-out mark; the plan places 1 on this biome's tiles (`called_out_tiles.csv`).
+- `Junkyard` 5: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `Stockpile` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_DeepOreDevoid` 4: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `VEE_MineralDevoid` 4: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `VEE_RisingWaters` 4: dropped. It floods the coast by a clock. This world has no moon and no clock (Truestore, the Miasma): the sea comes in by surges, and the surge of the Miasma is that biome's own. 90 tiles.

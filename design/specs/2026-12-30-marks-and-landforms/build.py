@@ -173,8 +173,9 @@ def gate(w, t, biomes=None, hills=(1, 3), heat=None, dry_from_water=0, coast=Non
 
 NOT_CITY = [b for b in I.ALL_LAND if b not in (I.RC, I.WAR)]
 # rule key -> (how many, [(mutators set on the tile, landmark def or None, gate)])
+# the last mutator of a list is the kind of the mark itself: only a tile that carries it "holds it today" (place_called)
 CALLED = {
-    "old_quarry": (8, [(["Cavern", "AncientQuarry", "MineralRich"], "AncientQuarry", dict(biomes=I.DRY + [I.CON], hills=(4, 4), coast=False))]),
+    "old_quarry": (8, [(["Cavern", "MineralRich", "AncientQuarry"], "AncientQuarry", dict(biomes=I.DRY + [I.CON], hills=(4, 4), coast=False))]),
     "great_cavern": (30, [(["Cavern"], "Cavern", dict(biomes=NOT_CITY, hills=(4, 4), coast=False))]),
     "oasis": (30, [(["Oasis"], "Oasis", dict(biomes=I.DRY, hills=(1, 3), heat=(20, 60), dry_from_water=4))]),
     "old_harbor": (6, [(["Bay", "Harbor"], "Harbor", dict(hills=(1, 3), coast=True))]),
@@ -440,6 +441,9 @@ def main():
                             kinds={k: c for k, c in collections.Counter(m for t in tiles for m in T[t].mutators).items()},
                             landmarks={k: c for k, c in collections.Counter(T[t].landmark[0] for t in tiles if T[t].landmark).items()},
                             called=dict(collections.Counter(idea_by[k]["title"] for k, t, _, _, _ in called if T[t].biome == b)),
+                            called_kinds=dict(collections.Counter(m for m, _ in {(m, t) for _, t, muts, _, _ in called if T[t].biome == b for m in muts})),
+                            # a tile that carries two kinds of one folded idea counts once
+                            fold_tiles={i["key"]: sum(1 for t in tiles if set(i["mutators"]) & set(T[t].mutators)) for i in I.IDEAS if i["cls"] == "FOLD"},
                             coast=dict(collections.Counter(shapes["coast"][t] for t in tiles if t in shapes["coast"])),
                             relief=dict(collections.Counter(shapes["relief"][t] for t in tiles if t in shapes["relief"])),
                             river=dict(collections.Counter(shapes["river"][t] for t in tiles if t in shapes["river"])))

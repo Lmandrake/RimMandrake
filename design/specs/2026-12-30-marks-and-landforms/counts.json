@@ -1,9 +1,9 @@
 {
  "after_marks_near": {
-  "least": 0,
+  "least": 1,
   "median": 6.0,
-  "share_with_2_kinds": 0.9962788875832355,
-  "share_with_none": 4.896200548374461e-05
+  "share_with_2_kinds": 0.9970133176654916,
+  "share_with_none": 0.0
  },
  "called_by_idea": {
   "Dead sarlacc": 8,
@@ -105,12 +105,42 @@
    "called": {
     "Great cavern": 1,
     "Junk field": 1,
-    "Old vent": 3,
-    "Ruins": 5,
+    "Old vent": 2,
+    "Rich lode": 1,
+    "Ruins": 4,
     "Uplink": 1
+   },
+   "called_kinds": {
+    "AncientRuins": 4,
+    "AncientRuins_Frozen": 2,
+    "AncientUplink": 1,
+    "Cavern": 1,
+    "Junkyard": 1,
+    "MineralRich": 1,
+    "RM_AncientBloodRainVent": 2,
+    "VEE_DeepOreRich": 1
    },
    "coast": {
     "straight coast": 1
+   },
+   "fold_tiles": {
+    "broken_rock": 30,
+    "caves": 51,
+    "desert_plants": 0,
+    "dry_water": 32,
+    "fire_ground": 8,
+    "living_variety": 25,
+    "machine_city": 2,
+    "no_ore": 47,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 18,
+    "sand_forms": 5,
+    "shore_kind": 0,
+    "swarm_country": 2,
+    "tar": 3,
+    "toxic_gas": 0,
+    "wet_ground": 0
    },
    "kinds": {
     "AncientChemfuelRefinery": 2,
@@ -186,12 +216,35 @@
    "called": {
     "Great cavern": 2,
     "Junk field": 2,
-    "Old garrison": 1,
-    "Old vault": 1,
-    "Rich lode": 1,
-    "Ruins": 1
+    "Old garrison": 2,
+    "Old vault": 2
+   },
+   "called_kinds": {
+    "AncientGarrison": 2,
+    "AncientWarehouse": 2,
+    "Cavern": 2,
+    "Junkyard": 2
    },
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 38,
+    "caves": 296,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 0,
+    "living_variety": 18,
+    "machine_city": 2,
+    "no_ore": 13,
+    "old_flesh": 2,
+    "radiation": 0,
+    "rot_ground": 4,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 1
+   },
    "kinds": {
     "AncientRuins": 9,
     "AncientRuins_Frozen": 1,
@@ -257,17 +310,42 @@
   "RM_Cauldron": {
    "called": {
     "Fuel works": 1,
-    "Old vault": 3,
-    "Old vent": 3,
-    "Rich lode": 1,
-    "Ruins": 1,
-    "Uplink": 1
+    "Old vault": 2,
+    "Old vent": 4,
+    "Ruins": 1
+   },
+   "called_kinds": {
+    "AncientChemfuelRefinery": 1,
+    "AncientRuins": 5,
+    "AncientToxVent": 2,
+    "AncientWarehouse": 1,
+    "RM_AncientBloodRainVent": 2,
+    "Stockpile": 1
    },
    "coast": {
     "bay": 2,
     "peninsula": 2,
     "pool shore": 8,
     "straight coast": 30
+   },
+   "fold_tiles": {
+    "broken_rock": 15,
+    "caves": 22,
+    "desert_plants": 1,
+    "dry_water": 57,
+    "fire_ground": 1,
+    "living_variety": 3,
+    "machine_city": 4,
+    "no_ore": 31,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 8,
+    "sand_forms": 2,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 0
    },
    "kinds": {
     "AncientChemfuelRefinery": 1,
@@ -343,13 +421,38 @@
   "RM_Contagion": {
    "called": {
     "Great cavern": 4,
-    "Old quarry": 3,
-    "Rich lode": 2
+    "Old quarry": 2,
+    "Rich lode": 3
+   },
+   "called_kinds": {
+    "AncientQuarry": 2,
+    "Cavern": 6,
+    "MineralRich": 5,
+    "VEE_DeepOreRich": 3
    },
    "coast": {
     "bay": 6,
     "broken coast": 1,
     "straight coast": 56
+   },
+   "fold_tiles": {
+    "broken_rock": 21,
+    "caves": 51,
+    "desert_plants": 1,
+    "dry_water": 10,
+    "fire_ground": 12,
+    "living_variety": 97,
+    "machine_city": 0,
+    "no_ore": 2,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 11,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 1,
+    "tar": 0,
+    "toxic_gas": 4,
+    "wet_ground": 56
    },
    "kinds": {
     "AbandonedColonyTribal": 4,
@@ -443,9 +546,33 @@
   },
   "RM_FeverWood": {
    "called": {
+    "Old vault": 1,
     "Ruins": 1
    },
+   "called_kinds": {
+    "AncientRuins": 1,
+    "AncientWarehouse": 1
+   },
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 0,
+    "caves": 0,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 0,
+    "living_variety": 14,
+    "machine_city": 0,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 50,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 49
+   },
    "kinds": {
     "AncientRuins": 1,
     "AnimalLife_Increased": 14,
@@ -480,12 +607,41 @@
     "Great cavern": 2,
     "Oasis": 2,
     "Old quarry": 1,
-    "Old vent": 1,
-    "Ruins": 1
+    "Rich lode": 1,
+    "Ruins": 1,
+    "Uplink": 1
+   },
+   "called_kinds": {
+    "AncientQuarry": 1,
+    "AncientRuins": 1,
+    "AncientUplink": 1,
+    "Cavern": 3,
+    "MineralRich": 2,
+    "Oasis": 2,
+    "VEE_DeepOreRich": 1
    },
    "coast": {
     "bay": 1,
     "straight coast": 14
+   },
+   "fold_tiles": {
+    "broken_rock": 1,
+    "caves": 29,
+    "desert_plants": 0,
+    "dry_water": 34,
+    "fire_ground": 3,
+    "living_variety": 31,
+    "machine_city": 0,
+    "no_ore": 3,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 2,
+    "shore_kind": 1,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 7
    },
    "kinds": {
     "AbandonedColonyTribal": 1,
@@ -571,8 +727,33 @@
    "tiles": 288
   },
   "RM_GelatinousSlime": {
-   "called": {},
+   "called": {
+    "Rich lode": 1
+   },
+   "called_kinds": {
+    "MineralRich": 1,
+    "VEE_DeepOreRich": 1
+   },
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 4,
+    "caves": 3,
+    "desert_plants": 0,
+    "dry_water": 37,
+    "fire_ground": 0,
+    "living_variety": 5,
+    "machine_city": 0,
+    "no_ore": 26,
+    "old_flesh": 6,
+    "radiation": 0,
+    "rot_ground": 23,
+    "sand_forms": 1,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 1,
+    "toxic_gas": 0,
+    "wet_ground": 0
+   },
    "kinds": {
     "AncientSmokeVent": 5,
     "AncientToxVent": 4,
@@ -622,14 +803,38 @@
   },
   "RM_Greentide": {
    "called": {
+    "Junk field": 1,
     "Old garrison": 1,
-    "Old vault": 1,
-    "Ruins": 1
+    "Old vault": 1
+   },
+   "called_kinds": {
+    "AncientGarrison": 1,
+    "Junkyard": 1,
+    "Stockpile": 1
    },
    "coast": {
     "bay": 1,
     "peninsula": 1,
     "straight coast": 10
+   },
+   "fold_tiles": {
+    "broken_rock": 21,
+    "caves": 11,
+    "desert_plants": 0,
+    "dry_water": 7,
+    "fire_ground": 3,
+    "living_variety": 37,
+    "machine_city": 0,
+    "no_ore": 5,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 14,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 10,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 128
    },
    "kinds": {
     "AncientChemfuelRefinery": 1,
@@ -720,7 +925,27 @@
   },
   "RM_GreySea": {
    "called": {},
+   "called_kinds": {},
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 0,
+    "caves": 0,
+    "desert_plants": 0,
+    "dry_water": 17,
+    "fire_ground": 0,
+    "living_variety": 173,
+    "machine_city": 0,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 0
+   },
    "kinds": {
     "AnimalHabitat": 172,
     "AnimalLife_Increased": 5,
@@ -754,9 +979,27 @@
     "Old garrison": 1,
     "Old harbor": 2,
     "Old quarry": 2,
-    "Old vault": 2,
+    "Old vault": 3,
+    "Old vent": 1,
     "Rich lode": 2,
     "Ruins": 2
+   },
+   "called_kinds": {
+    "AncientChemfuelRefinery": 1,
+    "AncientGarrison": 1,
+    "AncientQuarry": 2,
+    "AncientRuins": 3,
+    "AncientSmokeVent": 1,
+    "AncientWarehouse": 2,
+    "Bay": 2,
+    "Cavern": 4,
+    "Harbor": 2,
+    "Junkyard": 2,
+    "MineralRich": 4,
+    "Oasis": 3,
+    "RSW_DeadSarlaccCave": 1,
+    "Stockpile": 1,
+    "VEE_DeepOreRich": 2
    },
    "coast": {
     "bay": 10,
@@ -764,6 +1007,25 @@
     "peninsula": 33,
     "pool shore": 7,
     "straight coast": 92
+   },
+   "fold_tiles": {
+    "broken_rock": 24,
+    "caves": 23,
+    "desert_plants": 4,
+    "dry_water": 120,
+    "fire_ground": 3,
+    "living_variety": 36,
+    "machine_city": 0,
+    "no_ore": 85,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 12,
+    "sand_forms": 36,
+    "shore_kind": 2,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 10
    },
    "kinds": {
     "AncientChemfuelRefinery": 2,
@@ -873,18 +1135,55 @@
     "Junk field": 2,
     "Oasis": 10,
     "Old garrison": 1,
-    "Old vault": 2,
+    "Old quarry": 1,
+    "Old vault": 3,
     "Old vent": 6,
-    "Rich lode": 1,
-    "Ruins": 5,
-    "Sarlacc": 3,
-    "Uplink": 1
+    "Rich lode": 3,
+    "Ruins": 6,
+    "Sarlacc": 3
+   },
+   "called_kinds": {
+    "AncientChemfuelRefinery": 3,
+    "AncientGarrison": 1,
+    "AncientQuarry": 1,
+    "AncientRuins": 12,
+    "AncientSmokeVent": 2,
+    "AncientWarehouse": 3,
+    "Cavern": 1,
+    "Junkyard": 2,
+    "MineralRich": 4,
+    "Oasis": 10,
+    "RM_AncientFreezingVent": 1,
+    "RM_AncientGrayPallVent": 3,
+    "RM_GiantFossils": 2,
+    "RSW_DeadSarlaccCave": 2,
+    "RSW_SarlaccLair": 3,
+    "VEE_DeepOreRich": 3
    },
    "coast": {
     "bay": 1,
     "broken coast": 1,
     "peninsula": 4,
     "straight coast": 22
+   },
+   "fold_tiles": {
+    "broken_rock": 10,
+    "caves": 23,
+    "desert_plants": 2,
+    "dry_water": 159,
+    "fire_ground": 2,
+    "living_variety": 39,
+    "machine_city": 5,
+    "no_ore": 374,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 29,
+    "sand_forms": 42,
+    "shore_kind": 0,
+    "swarm_country": 3,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 5
    },
    "kinds": {
     "AbandonedColonyOutlander": 2,
@@ -1007,9 +1306,31 @@
    "called": {
     "Ruins": 1
    },
+   "called_kinds": {
+    "AncientRuins": 1
+   },
    "coast": {
     "peninsula": 2,
     "straight coast": 10
+   },
+   "fold_tiles": {
+    "broken_rock": 0,
+    "caves": 1,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 0,
+    "living_variety": 15,
+    "machine_city": 0,
+    "no_ore": 4,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 21,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 55
    },
    "kinds": {
     "AncientRuins": 6,
@@ -1058,12 +1379,37 @@
   },
   "RM_Pyrelands": {
    "called": {
-    "Junk field": 2,
+    "Junk field": 1,
     "Oasis": 1,
     "Ruins": 1,
     "Uplink": 1
    },
+   "called_kinds": {
+    "AncientRuins": 1,
+    "AncientUplink": 1,
+    "Junkyard": 1,
+    "Oasis": 1
+   },
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 19,
+    "caves": 2,
+    "desert_plants": 0,
+    "dry_water": 11,
+    "fire_ground": 2,
+    "living_variety": 20,
+    "machine_city": 0,
+    "no_ore": 5,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 2,
+    "sand_forms": 10,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 24
+   },
    "kinds": {
     "AncientRuins": 14,
     "AncientUplink": 3,
@@ -1131,7 +1477,33 @@
     "Ruins": 1,
     "Uplink": 1
    },
+   "called_kinds": {
+    "AncientChemfuelRefinery": 1,
+    "AncientLaunchSite": 1,
+    "AncientRuins": 1,
+    "AncientUplink": 1,
+    "AncientWarehouse": 1
+   },
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 22,
+    "caves": 0,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 1,
+    "living_variety": 30,
+    "machine_city": 208,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 104,
+    "rot_ground": 0,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 84,
+    "wet_ground": 11
+   },
    "kinds": {
     "AncientChemfuelRefinery": 4,
     "AncientGarrison": 7,
@@ -1195,19 +1567,52 @@
    "called": {
     "Fuel works": 3,
     "Great cavern": 5,
-    "Junk field": 2,
-    "Old garrison": 2,
+    "Junk field": 3,
+    "Old garrison": 3,
     "Old harbor": 1,
-    "Old vault": 4,
-    "Rich lode": 7,
+    "Old vault": 3,
+    "Rich lode": 6,
     "Ruins": 7,
-    "Uplink": 1
+    "Uplink": 3
+   },
+   "called_kinds": {
+    "AncientChemfuelRefinery": 3,
+    "AncientGarrison": 3,
+    "AncientRuins": 3,
+    "AncientRuins_Frozen": 4,
+    "AncientUplink": 3,
+    "AncientWarehouse": 3,
+    "Bay": 1,
+    "Cavern": 5,
+    "Harbor": 1,
+    "Junkyard": 3,
+    "MineralRich": 6,
+    "VEE_DeepOreRich": 6
    },
    "coast": {
     "bay": 8,
     "peninsula": 6,
     "pool shore": 9,
     "straight coast": 58
+   },
+   "fold_tiles": {
+    "broken_rock": 124,
+    "caves": 533,
+    "desert_plants": 1,
+    "dry_water": 8,
+    "fire_ground": 11,
+    "living_variety": 125,
+    "machine_city": 6,
+    "no_ore": 187,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 32,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 5,
+    "tar": 2,
+    "toxic_gas": 0,
+    "wet_ground": 8
    },
    "kinds": {
     "AbandonedColonyTribal": 1,
@@ -1322,20 +1727,57 @@
     "Dead sarlacc": 5,
     "Fuel works": 1,
     "Giant bones": 5,
-    "Great cavern": 2,
-    "Junk field": 3,
+    "Great cavern": 3,
+    "Junk field": 4,
     "Oasis": 14,
     "Old garrison": 2,
-    "Old quarry": 2,
-    "Old vault": 3,
+    "Old quarry": 1,
+    "Old vault": 2,
     "Old vent": 4,
-    "Rich lode": 4,
+    "Rich lode": 2,
     "Ruins": 5,
     "Sarlacc": 5,
-    "Uplink": 2
+    "Uplink": 1
+   },
+   "called_kinds": {
+    "AncientChemfuelRefinery": 1,
+    "AncientGarrison": 2,
+    "AncientQuarry": 1,
+    "AncientRuins": 9,
+    "AncientSmokeVent": 1,
+    "AncientUplink": 1,
+    "AncientWarehouse": 2,
+    "Cavern": 4,
+    "Junkyard": 4,
+    "MineralRich": 3,
+    "Oasis": 14,
+    "RM_AncientFreezingVent": 3,
+    "RM_GiantFossils": 5,
+    "RSW_DeadSarlaccCave": 5,
+    "RSW_SarlaccLair": 5,
+    "VEE_DeepOreRich": 2
    },
    "coast": {
     "straight coast": 1
+   },
+   "fold_tiles": {
+    "broken_rock": 19,
+    "caves": 6,
+    "desert_plants": 1365,
+    "dry_water": 126,
+    "fire_ground": 1,
+    "living_variety": 7,
+    "machine_city": 8,
+    "no_ore": 554,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 1431,
+    "shore_kind": 0,
+    "swarm_country": 3,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 0
    },
    "kinds": {
     "AbandonedColonyOutlander": 1,
@@ -1435,7 +1877,27 @@
   },
   "RM_TheChill": {
    "called": {},
+   "called_kinds": {},
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 3,
+    "caves": 26,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 0,
+    "living_variety": 0,
+    "machine_city": 0,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 0
+   },
    "kinds": {
     "Caves": 26,
     "Mountain": 2,
@@ -1451,11 +1913,29 @@
    "tiles": 57
   },
   "RM_TheForge": {
-   "called": {
-    "Rich lode": 1
-   },
+   "called": {},
+   "called_kinds": {},
    "coast": {
     "straight coast": 6
+   },
+   "fold_tiles": {
+    "broken_rock": 0,
+    "caves": 12,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 11,
+    "living_variety": 6,
+    "machine_city": 0,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 3,
+    "wet_ground": 0
    },
    "kinds": {
     "AnimalLife_Increased": 6,
@@ -1496,19 +1976,53 @@
    "called": {
     "Fuel works": 1,
     "Great cavern": 5,
-    "Junk field": 6,
+    "Junk field": 4,
     "Old garrison": 3,
     "Old vault": 3,
     "Old vent": 5,
-    "Rich lode": 2,
-    "Ruins": 3,
+    "Rich lode": 1,
+    "Ruins": 4,
     "Uplink": 2
+   },
+   "called_kinds": {
+    "AncientChemfuelRefinery": 1,
+    "AncientGarrison": 3,
+    "AncientHeatVent": 4,
+    "AncientRuins": 3,
+    "AncientRuins_Frozen": 6,
+    "AncientUplink": 2,
+    "AncientWarehouse": 1,
+    "Cavern": 5,
+    "Junkyard": 4,
+    "MineralRich": 1,
+    "RM_AncientGrayPallVent": 1,
+    "Stockpile": 2,
+    "VEE_DeepOreRich": 1
    },
    "coast": {
     "bay": 3,
     "broken coast": 4,
     "pool shore": 12,
     "straight coast": 34
+   },
+   "fold_tiles": {
+    "broken_rock": 62,
+    "caves": 107,
+    "desert_plants": 0,
+    "dry_water": 66,
+    "fire_ground": 18,
+    "living_variety": 264,
+    "machine_city": 1,
+    "no_ore": 76,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 393,
+    "sand_forms": 9,
+    "shore_kind": 4,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 92
    },
    "kinds": {
     "AncientGarrison": 6,
@@ -1633,7 +2147,27 @@
   },
   "RM_TheScald": {
    "called": {},
+   "called_kinds": {},
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 0,
+    "caves": 0,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 30,
+    "living_variety": 13,
+    "machine_city": 45,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 0
+   },
    "kinds": {
     "AnimalLife_Increased": 13,
     "Fish_Decreased": 90,
@@ -1654,11 +2188,36 @@
    "called": {
     "Old garrison": 1,
     "Old harbor": 1,
-    "Old vault": 1
+    "Ruins": 1
+   },
+   "called_kinds": {
+    "AncientGarrison": 1,
+    "AncientRuins": 1,
+    "Bay": 1,
+    "Harbor": 1
    },
    "coast": {
     "bay": 3,
     "straight coast": 9
+   },
+   "fold_tiles": {
+    "broken_rock": 7,
+    "caves": 0,
+    "desert_plants": 2,
+    "dry_water": 37,
+    "fire_ground": 0,
+    "living_variety": 1,
+    "machine_city": 1,
+    "no_ore": 20,
+    "old_flesh": 1,
+    "radiation": 0,
+    "rot_ground": 2,
+    "sand_forms": 0,
+    "shore_kind": 1,
+    "swarm_country": 0,
+    "tar": 3,
+    "toxic_gas": 0,
+    "wet_ground": 1
    },
    "kinds": {
     "AnimalLife_Increased": 1,
@@ -1698,7 +2257,27 @@
   },
   "RM_TwilightSea": {
    "called": {},
+   "called_kinds": {},
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 1,
+    "caves": 0,
+    "desert_plants": 0,
+    "dry_water": 1,
+    "fire_ground": 0,
+    "living_variety": 44,
+    "machine_city": 0,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 7,
+    "sand_forms": 0,
+    "shore_kind": 21,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 1
+   },
    "kinds": {
     "AnimalHabitat": 1,
     "AnimalLife_Decreased": 2,
@@ -1737,10 +2316,36 @@
   "RM_Warscar": {
    "called": {
     "Launch site": 1,
-    "Old garrison": 2,
-    "Old vent": 1
+    "Old garrison": 1,
+    "Old vent": 1,
+    "Ruins": 1
+   },
+   "called_kinds": {
+    "AncientGarrison": 1,
+    "AncientLaunchSite": 1,
+    "AncientRuins": 2,
+    "AncientToxVent": 1
    },
    "coast": {},
+   "fold_tiles": {
+    "broken_rock": 10,
+    "caves": 0,
+    "desert_plants": 0,
+    "dry_water": 1,
+    "fire_ground": 0,
+    "living_variety": 11,
+    "machine_city": 4,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 3,
+    "shore_kind": 0,
+    "swarm_country": 4,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 0
+   },
    "kinds": {
     "AncientGarrison": 6,
     "AncientLaunchSite": 1,
@@ -1784,16 +2389,45 @@
    "called": {
     "Junk field": 2,
     "Old harbor": 2,
+    "Old quarry": 1,
     "Old vault": 1,
-    "Old vent": 1,
-    "Ruins": 1,
-    "Uplink": 1
+    "Old vent": 1
+   },
+   "called_kinds": {
+    "AncientQuarry": 1,
+    "AncientRuins": 1,
+    "AncientToxVent": 1,
+    "AncientWarehouse": 1,
+    "Bay": 2,
+    "Cavern": 1,
+    "Harbor": 2,
+    "Junkyard": 2,
+    "MineralRich": 1
    },
    "coast": {
     "bay": 5,
     "peninsula": 1,
     "pool shore": 2,
     "straight coast": 33
+   },
+   "fold_tiles": {
+    "broken_rock": 13,
+    "caves": 1,
+    "desert_plants": 3,
+    "dry_water": 34,
+    "fire_ground": 0,
+    "living_variety": 9,
+    "machine_city": 6,
+    "no_ore": 94,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 2,
+    "sand_forms": 24,
+    "shore_kind": 2,
+    "swarm_country": 0,
+    "tar": 1,
+    "toxic_gas": 0,
+    "wet_ground": 11
    },
    "kinds": {
     "AncientRuins": 5,
@@ -1886,9 +2520,34 @@
    "tiles": 426
   },
   "RM_Webwork": {
-   "called": {},
+   "called": {
+    "Rich lode": 1
+   },
+   "called_kinds": {
+    "MineralRich": 1,
+    "VEE_DeepOreRich": 1
+   },
    "coast": {
     "straight coast": 2
+   },
+   "fold_tiles": {
+    "broken_rock": 0,
+    "caves": 4,
+    "desert_plants": 0,
+    "dry_water": 6,
+    "fire_ground": 1,
+    "living_variety": 22,
+    "machine_city": 0,
+    "no_ore": 2,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 2,
+    "sand_forms": 1,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 43
    },
    "kinds": {
     "AncientRuins": 5,
@@ -1945,11 +2604,33 @@
   },
   "RM_WeepingStones": {
    "called": {
-    "Great cavern": 1
+    "Uplink": 1
+   },
+   "called_kinds": {
+    "AncientUplink": 1
    },
    "coast": {
     "bay": 2,
     "straight coast": 2
+   },
+   "fold_tiles": {
+    "broken_rock": 0,
+    "caves": 0,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 0,
+    "living_variety": 8,
+    "machine_city": 0,
+    "no_ore": 0,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 14,
+    "sand_forms": 0,
+    "shore_kind": 0,
+    "swarm_country": 1,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 0
    },
    "kinds": {
     "AncientUplink": 1,
@@ -1984,11 +2665,23 @@
     "Fuel works": 1,
     "Great cavern": 6,
     "Junk field": 2,
-    "Old garrison": 2,
+    "Old garrison": 1,
     "Old vault": 2,
     "Rich lode": 3,
     "Ruins": 4,
     "Uplink": 1
+   },
+   "called_kinds": {
+    "AncientChemfuelRefinery": 1,
+    "AncientGarrison": 1,
+    "AncientRuins_Frozen": 4,
+    "AncientUplink": 1,
+    "AncientWarehouse": 1,
+    "Cavern": 6,
+    "Junkyard": 2,
+    "MineralRich": 3,
+    "Stockpile": 1,
+    "VEE_DeepOreRich": 3
    },
    "coast": {
     "bay": 15,
@@ -1996,6 +2689,25 @@
     "peninsula": 5,
     "pool shore": 10,
     "straight coast": 22
+   },
+   "fold_tiles": {
+    "broken_rock": 83,
+    "caves": 567,
+    "desert_plants": 0,
+    "dry_water": 0,
+    "fire_ground": 0,
+    "living_variety": 24,
+    "machine_city": 0,
+    "no_ore": 6,
+    "old_flesh": 0,
+    "radiation": 0,
+    "rot_ground": 0,
+    "sand_forms": 1,
+    "shore_kind": 0,
+    "swarm_country": 0,
+    "tar": 0,
+    "toxic_gas": 0,
+    "wet_ground": 0
    },
    "kinds": {
     "AncientChemfuelRefinery": 1,
@@ -2080,7 +2792,7 @@
   "mutator CALLED OUT": 26,
   "mutator DROP": 17,
   "mutator FOLD": 86,
-  "mutator PHYSICS": 26
+  "mutator PHYSICS": 27
  },
  "sea": 1448,
  "tiles": 21872,

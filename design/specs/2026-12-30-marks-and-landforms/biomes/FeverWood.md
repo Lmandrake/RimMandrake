@@ -33,6 +33,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Ruins 1.
+Old vault 1, Ruins 1.
 
 Today 3 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

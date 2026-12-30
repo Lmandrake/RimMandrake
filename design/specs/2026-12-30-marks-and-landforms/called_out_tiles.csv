@@ -24,14 +24,14 @@ Giant bones,25,RM_Stillsand,large hills,54.7,RM_GiantFossils,,Delistia Oasis,yes
 Giant bones,29,RM_Stillsand,flat,54.7,RM_GiantFossils,,,yes
 Giant bones,44,RM_LongShade,flat,70.3,RM_GiantFossils,,Pit of Tamara,yes
 Giant bones,63,RM_Stillsand,large hills,49.8,RM_GiantFossils,,,yes
-Old quarry,11556,RM_Stillsand,mountains,52.0,Cavern;AncientQuarry;MineralRich,AncientQuarry,,no
-Old quarry,4356,RM_Contagion,mountains,65.4,Cavern;AncientQuarry;MineralRich,AncientQuarry,,no
-Old quarry,6367,RM_FloodedCanyon,mountains,20.0,Cavern;AncientQuarry;MineralRich,AncientQuarry,,no
-Old quarry,16085,RM_LeaningScrub,mountains,84.3,Cavern;AncientQuarry;MineralRich,AncientQuarry,,no
-Old quarry,15279,RM_LeaningScrub,mountains,111.0,Cavern;AncientQuarry;MineralRich,AncientQuarry,,no
-Old quarry,14541,RM_Contagion,mountains,33.7,Cavern;AncientQuarry;MineralRich,AncientQuarry,,no
-Old quarry,21323,RM_Contagion,mountains,40.6,Cavern;AncientQuarry;MineralRich,AncientQuarry,,no
-Old quarry,11598,RM_Stillsand,mountains,60.7,Cavern;AncientQuarry;MineralRich,AncientQuarry,,no
+Old quarry,12414,RM_LeaningScrub,mountains,60.8,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no
+Old quarry,15279,RM_LeaningScrub,mountains,111.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no
+Old quarry,21316,RM_Contagion,mountains,38.2,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no
+Old quarry,5746,RM_Wastes,mountains,90.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no
+Old quarry,9390,RM_FloodedCanyon,mountains,56.7,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no
+Old quarry,17249,RM_LongShade,mountains,72.3,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no
+Old quarry,8498,RM_Contagion,mountains,17.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no
+Old quarry,13169,RM_Stillsand,mountains,25.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no
 Great cavern,12145,RM_TheRot,mountains,109.9,Cavern,Cavern,Hardy Lion Tunnel,no
 Great cavern,18661,RM_SleepingIce,mountains,110.6,Cavern,Cavern,Tall Squid Cavern,yes
 Great cavern,2450,RM_LeaningScrub,mountains,91.7,Cavern,Cavern,,yes
@@ -44,24 +44,24 @@ Great cavern,17962,RM_TheRot,mountains,121.4,Cavern,Cavern,Whitestone Tunnel,yes
 Great cavern,8623,RM_TheRot,mountains,125.8,Cavern,Cavern,Ñogoban Cavern,yes
 Great cavern,17174,RM_SleepingIce,mountains,112.7,Cavern,Cavern,,no
 Great cavern,1156,RUT_Umbra,mountains,145.2,Cavern,Cavern,Neinor Tunnel,yes
-Great cavern,16646,RM_FloodedCanyon,mountains,20.4,Cavern,Cavern,,no
+Great cavern,6367,RM_FloodedCanyon,mountains,20.0,Cavern,Cavern,,no
 Great cavern,4663,RUT_Umbra,mountains,149.6,Cavern,Cavern,,no
-Great cavern,9920,RM_Stillsand,mountains,26.5,Cavern,Cavern,,no
 Great cavern,17323,RM_FloodedCanyon,mountains,58.8,Cavern,Cavern,Haten Caverns,yes
+Great cavern,9923,RM_Stillsand,mountains,29.5,Cavern,Cavern,,no
 Great cavern,7416,RM_SleepingIce,mountains,123.9,Cavern,Cavern,,no
 Great cavern,8189,RM_TheRot,mountains,112.3,Cavern,Cavern,Lucie's Caves,yes
-Great cavern,8817,RM_Contagion,mountains,40.8,Cavern,Cavern,Taisia's Caves,yes
 Great cavern,17890,RM_TheRot,mountains,113.9,Cavern,Cavern,Hooke's Caves,yes
 Great cavern,14107,RM_BlueDesert,mountains,146.7,Cavern,Cavern,,no
 Great cavern,16462,RUT_Umbra,mountains,162.1,Cavern,Cavern,,no
 Great cavern,234,RM_Stillsand,mountains,54.0,Cavern,Cavern,,no
 Great cavern,10559,RM_Abyss,mountains,98.0,Cavern,Cavern,,no
 Great cavern,14883,RM_SleepingIce,mountains,113.4,Cavern,Cavern,,no
+Great cavern,12805,RM_Contagion,mountains,17.1,Cavern,Cavern,,no
+Great cavern,21326,RM_Contagion,mountains,44.6,Cavern,Cavern,Sharp Magpie Cave Network,yes
 Great cavern,10768,RM_BlueDesert,mountains,128.9,Cavern,Cavern,Quajados Tunnel,yes
 Great cavern,2283,RUT_Umbra,mountains,150.0,Cavern,Cavern,,no
-Great cavern,12806,RM_Contagion,mountains,18.0,Cavern,Cavern,,no
+Great cavern,11598,RM_Stillsand,mountains,60.7,Cavern,Cavern,,no
 Great cavern,4211,RUT_Umbra,mountains,149.9,Cavern,Cavern,Oldmule Cavern,yes
-Great cavern,19199,RM_WeepingStones,mountains,74.7,Cavern,Cavern,,no
 Oasis,10451,RM_Stillsand,flat,63.6,Oasis,Oasis,Ambas Oasis,yes
 Oasis,2039,RM_Stillsand,flat,62.0,Oasis,Oasis,Hiscoan Oasis,yes
 Oasis,14716,RM_LongShade,small hills,61.0,Oasis,Oasis,Padoan Oasis,yes
@@ -98,30 +98,30 @@ Old harbor,18270,RM_Wastes,small hills,62.0,Bay;Harbor,Harbor,,no
 Old harbor,6634,RM_LeaningScrub,small hills,76.8,Bay;Harbor,Harbor,,no
 Old harbor,18435,RM_TheSump,flat,102.0,Bay;Harbor,Harbor,,no
 Old harbor,21824,RM_LeaningScrub,small hills,104.7,Bay;Harbor,Harbor,,no
+Rich lode,11556,RM_Stillsand,mountains,52.0,MineralRich;VEE_DeepOreRich,,,yes
 Rich lode,16436,RUT_Umbra,large hills,157.4,MineralRich;VEE_DeepOreRich,,,yes
-Rich lode,9595,RM_TheForge,mountains,22.2,MineralRich;VEE_DeepOreRich,,,yes
-Rich lode,16878,RM_LeaningScrub,large hills,63.4,MineralRich;VEE_DeepOreRich,,,yes
-Rich lode,19958,RM_TheRot,large hills,107.5,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,3515,RM_SleepingIce,mountains,111.1,MineralRich;VEE_DeepOreRich,,Roinor Jagged Rocks,yes
-Rich lode,7239,RM_Cauldron,large hills,96.2,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,13375,RM_LongShade,large hills,66.9,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,19864,RM_SleepingIce,large hills,127.3,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,11890,RM_Contagion,mountains,60.7,MineralRich;VEE_DeepOreRich,,Greenskin Rift,yes
-Rich lode,6268,RM_Stillsand,large hills,56.1,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,12844,RM_Stillsand,large hills,54.0,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,12058,RM_BlueDesert,large hills,142.0,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,8195,RM_SleepingIce,large hills,111.3,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,21418,RM_Contagion,mountains,56.7,MineralRich;VEE_DeepOreRich,,,yes
+Rich lode,5259,RM_LongShade,large hills,67.5,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,20074,RM_SleepingIce,large hills,114.6,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,8377,RM_SleepingIce,large hills,114.0,MineralRich;VEE_DeepOreRich,,,yes
+Rich lode,18580,RM_LeaningScrub,large hills,105.5,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,6371,RM_FloodedCanyon,large hills,18.9,MineralRich;VEE_DeepOreRich,,,yes
+Rich lode,14930,RM_SleepingIce,large hills,110.8,MineralRich;VEE_DeepOreRich,,,no
 Rich lode,2932,RM_Contagion,mountains,44.5,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,3066,RM_LeaningScrub,large hills,87.5,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,8870,RM_Stillsand,large hills,35.1,MineralRich;VEE_DeepOreRich,,,yes
-Rich lode,17031,RM_SleepingIce,large hills,110.1,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,5510,RM_TheRot,large hills,103.4,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,7953,RUT_Umbra,large hills,157.9,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,16696,RM_Stillsand,large hills,26.7,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,17813,RM_SleepingIce,large hills,102.5,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,20898,RUT_Umbra,mountains,147.5,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,13836,RM_SleepingIce,large hills,113.7,MineralRich;VEE_DeepOreRich,,,no
-Rich lode,7124,RM_SleepingIce,large hills,140.5,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,12870,RM_Stillsand,large hills,60.2,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,8793,RM_SleepingIce,large hills,138.0,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,20255,RM_LongShade,large hills,67.8,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,14064,RUT_Umbra,large hills,153.3,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,13299,RM_SleepingIce,large hills,112.4,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,15756,RM_TheRot,large hills,95.7,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,16728,RM_Webwork,large hills,21.1,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,9978,RM_LongShade,large hills,84.8,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,3279,RM_Contagion,mountains,66.5,MineralRich;VEE_DeepOreRich,,,yes
+Rich lode,7926,RM_LeaningScrub,large hills,88.7,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,5332,RM_GelatinousSlime,large hills,94.7,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,6889,RUT_Umbra,large hills,144.6,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,19243,RM_Abyss,large hills,101.8,MineralRich;VEE_DeepOreRich,,,no
+Rich lode,15229,RM_SleepingIce,large hills,141.2,MineralRich;VEE_DeepOreRich,,,no
 Fuel works,14742,RM_LeaningScrub,flat,68.1,AncientChemfuelRefinery,AncientChemfuelRefinery,Vasilisa's Delight,yes
 Fuel works,19141,RM_Cauldron,flat,88.7,AncientChemfuelRefinery,AncientChemfuelRefinery,Megascarab Plant,yes
 Fuel works,14172,RM_TheRot,small hills,127.0,AncientChemfuelRefinery,AncientChemfuelRefinery,,no
@@ -138,139 +138,139 @@ Old garrison,2560,RM_SleepingIce,small hills,108.6,AncientGarrison,AncientGarris
 Old garrison,15684,RM_TheRot,small hills,85.0,AncientGarrison,AncientGarrison,Ithdo Station,yes
 Old garrison,7678,RM_Warscar,large hills,12.3,AncientGarrison,AncientGarrison,Harriet's Garrison,yes
 Old garrison,3481,RM_TheSump,flat,100.6,AncientGarrison,AncientGarrison,,no
+Old garrison,16880,RM_LeaningScrub,flat,65.9,AncientGarrison,AncientGarrison,,yes
 Old garrison,10518,RM_TheRot,flat,83.3,AncientGarrison,AncientGarrison,Nedor Military Base,yes
 Old garrison,20935,RUT_Umbra,flat,166.7,AncientGarrison,AncientGarrison,,no
-Old garrison,13034,RM_LeaningScrub,flat,87.3,AncientGarrison,AncientGarrison,,no
 Old garrison,14504,RM_Stillsand,flat,51.4,AncientGarrison,AncientGarrison,,no
-Old garrison,9167,RM_Stillsand,small hills,60.1,AncientGarrison,AncientGarrison,Comba Garrison,yes
+Old garrison,6845,RM_SleepingIce,flat,120.6,AncientGarrison,AncientGarrison,,no
 Old garrison,17914,RM_TheRot,small hills,114.6,AncientGarrison,AncientGarrison,,no
-Old garrison,1336,RM_BlueDesert,small hills,137.9,AncientGarrison,AncientGarrison,,no
+Old garrison,15299,RM_BlueDesert,flat,138.0,AncientGarrison,AncientGarrison,,no
 Old garrison,10675,RM_LongShade,flat,62.6,AncientGarrison,AncientGarrison,,no
-Old garrison,17140,RM_SleepingIce,flat,120.8,AncientGarrison,AncientGarrison,,no
 Old garrison,17306,RM_Greentide,large hills,53.6,AncientGarrison,AncientGarrison,,no
-Old garrison,4788,RUT_Umbra,large hills,134.8,AncientGarrison,AncientGarrison,,no
-Old garrison,11330,RM_Warscar,small hills,17.4,AncientGarrison,AncientGarrison,Fort Purple Alligator,yes
+Old garrison,2056,RM_Stillsand,small hills,38.4,AncientGarrison,AncientGarrison,,no
+Old garrison,18796,RM_SleepingIce,large hills,123.1,AncientGarrison,AncientGarrison,,no
+Old garrison,17673,RM_BlueDesert,small hills,140.4,AncientGarrison,AncientGarrison,,no
 Uplink,21515,RM_RustCathedral,flat,12.5,AncientUplink,,Theberon City,yes
 Uplink,10929,RM_SleepingIce,large hills,132.2,AncientUplink,,Braña Gully,yes
 Uplink,12134,RM_TheRot,large hills,107.1,AncientUplink,,Sharpclaw Caverns,yes
-Uplink,11523,RM_LongShade,small hills,85.1,AncientUplink,,Gaoneaunt Town,yes
+Uplink,2709,RM_SleepingIce,flat,110.0,AncientUplink,,Oulor City,yes
+Uplink,16930,RM_FloodedCanyon,large hills,67.0,AncientUplink,,Funkaislior Gully,yes
 Uplink,894,RM_Pyrelands,flat,50.5,AncientUplink,,Graytrout Ruins,yes
-Uplink,10635,RM_Cauldron,flat,83.8,AncientUplink,,,no
-Uplink,12197,RM_TheRot,flat,86.8,AncientUplink,,Itmonistan Canyon,yes
-Uplink,14071,RUT_Umbra,small hills,152.7,AncientUplink,,,no
-Uplink,16496,RM_Stillsand,flat,40.3,AncientUplink,,Roundarm City,yes
-Uplink,15486,RM_Abyss,small hills,102.3,AncientUplink,,Trala Wall,yes
-Uplink,17009,RM_Stillsand,small hills,53.4,AncientUplink,,Banzo Town,yes
-Uplink,15126,RM_Wastes,flat,71.6,AncientUplink,,,yes
+Uplink,15577,RM_TheRot,small hills,86.5,AncientUplink,,Tedmenium Cavern,yes
+Uplink,5585,RM_Stillsand,flat,61.1,AncientUplink,,,no
+Uplink,5184,RM_Abyss,small hills,107.0,AncientUplink,,Hifuneria Chasm,yes
+Uplink,5863,RUT_Umbra,small hills,165.6,AncientUplink,,,no
+Uplink,4329,RM_SleepingIce,flat,126.8,AncientUplink,,,no
+Uplink,17225,RM_WeepingStones,large hills,66.6,AncientUplink,,Buffaloneck Oasis,yes
 Old vault,7608,RM_BlueDesert,small hills,131.7,AncientWarehouse,AncientWarehouse,,yes
 Old vault,11341,RM_RustCathedral,flat,5.0,AncientWarehouse,AncientWarehouse,Hilia Storehouse,yes
 Old vault,81,RM_LeaningScrub,flat,101.0,AncientWarehouse,AncientWarehouse,Balla Relict Delta,yes
-Old vault,12304,RUT_Umbra,small hills,145.9,AncientWarehouse,AncientWarehouse,Hihadder Storehouse,yes
+Old vault,3390,RM_SleepingIce,small hills,119.6,AncientWarehouse,AncientWarehouse,Marie's Warehouse,yes
 Old vault,361,RM_Wastes,flat,86.1,AncientWarehouse,AncientWarehouse,,no
-Old vault,13911,RM_LongShade,flat,68.6,AncientWarehouse,AncientWarehouse,,no
-Old vault,10208,RM_LongShade,flat,76.0,AncientWarehouse,AncientWarehouse,,no
-Old vault,8449,RM_TheRot,flat,90.0,AncientWarehouse,AncientWarehouse,Palium Depot,yes
-Old vault,7573,RM_SleepingIce,flat,110.1,AncientWarehouse,AncientWarehouse,,yes
 Old vault,19021,RM_SleepingIce,small hills,144.6,AncientWarehouse,AncientWarehouse,Whitestork Warehouse,yes
-Old vault,15476,RM_TheSump,flat,97.8,AncientWarehouse,AncientWarehouse,,no
+Old vault,13911,RM_LongShade,flat,68.6,AncientWarehouse,AncientWarehouse,,no
+Old vault,10370,RM_TheRot,small hills,104.7,AncientWarehouse,AncientWarehouse,Whitehare Warehouse,yes
+Old vault,3664,RM_LongShade,small hills,64.8,AncientWarehouse,AncientWarehouse,,no
+Old vault,2584,RUT_Umbra,small hills,156.8,AncientWarehouse,AncientWarehouse,,no
+Old vault,13361,RM_LongShade,flat,73.6,AncientWarehouse,AncientWarehouse,,no
+Old vault,13126,RM_Stillsand,flat,51.5,AncientWarehouse,AncientWarehouse,,no
 Old vault,16944,RM_Stillsand,small hills,50.9,AncientWarehouse,AncientWarehouse,,no
-Old vault,8758,RUT_Umbra,flat,151.0,AncientWarehouse,AncientWarehouse,,no
-Old vault,257,RM_Stillsand,flat,44.6,AncientWarehouse,AncientWarehouse,,no
-Old vault,6418,RM_Stillsand,small hills,50.9,AncientWarehouse,AncientWarehouse,,no
-Old vault,21197,RM_TheRot,flat,124.6,AncientWarehouse,AncientWarehouse,Zane's Warehouse,yes
-Old vault,4595,RM_SleepingIce,small hills,114.8,AncientWarehouse,AncientWarehouse,,no
-Old vault,5560,RM_Cauldron,small hills,85.5,AncientWarehouse,AncientWarehouse,,no
-Old vault,21200,RM_SleepingIce,large hills,128.7,Stockpile,AncientWarehouse,Wise Tapir Cavern,yes
+Old vault,19712,RM_SleepingIce,flat,115.4,AncientWarehouse,AncientWarehouse,,no
+Old vault,15310,RM_BlueDesert,small hills,133.8,AncientWarehouse,AncientWarehouse,Hatthinaia Storehouse,yes
+Old vault,11919,RM_FeverWood,flat,44.6,AncientWarehouse,AncientWarehouse,,no
+Old vault,5122,RM_LeaningScrub,flat,91.3,AncientWarehouse,AncientWarehouse,Orangehornet Town,yes
+Old vault,5529,RM_Cauldron,small hills,87.7,AncientWarehouse,AncientWarehouse,,no
+Old vault,4992,RM_TheRot,large hills,123.3,Stockpile,AncientWarehouse,Freebear Karst Hollows,yes
 Old vault,8714,RM_LeaningScrub,large hills,79.7,Stockpile,AncientWarehouse,,yes
 Old vault,15164,RM_Greentide,large hills,42.3,Stockpile,AncientWarehouse,Seahorse Finger Cenote Field,yes
 Old vault,14156,RM_TheRot,large hills,127.6,Stockpile,AncientWarehouse,Hius Cave Network,yes
+Old vault,8759,RUT_Umbra,large hills,151.2,Stockpile,AncientWarehouse,,no
 Old vault,8368,RM_Cauldron,large hills,90.0,Stockpile,AncientWarehouse,,yes
-Old vault,1098,RM_Cauldron,large hills,92.3,Stockpile,AncientWarehouse,,no
 Junk field,12632,RM_Pyrelands,flat,57.6,Junkyard,,Iroñomea Sand River,yes
 Junk field,13844,RM_TheRot,flat,88.5,Junkyard,,White Donkey City,yes
 Junk field,5110,RM_LeaningScrub,flat,92.6,Junkyard,,Areesler Ruins,yes
 Junk field,9515,RUT_Umbra,small hills,159.1,Junkyard,,,no
-Junk field,16485,RM_Wastes,flat,35.2,Junkyard,,,yes
-Junk field,916,RM_TheRot,flat,93.9,Junkyard,,,no
+Junk field,16496,RM_Stillsand,flat,40.3,Junkyard,,Roundarm City,yes
+Junk field,12778,RM_TheRot,flat,93.9,Junkyard,,,no
 Junk field,17846,RM_Abyss,small hills,105.4,Junkyard,,,no
-Junk field,16735,RM_Pyrelands,flat,27.6,Junkyard,,Guarebiar City,yes
+Junk field,11424,RM_Stillsand,flat,27.5,Junkyard,,,no
 Junk field,8572,RUT_Umbra,small hills,139.3,Junkyard,,,no
 Junk field,3845,RM_TheRot,small hills,92.7,Junkyard,,Galsa Sand River,yes
 Junk field,888,RM_LongShade,flat,66.8,Junkyard,,Blue Barren River,yes
-Junk field,10808,RM_BlueDesert,small hills,128.0,Junkyard,,,no
-Junk field,2875,RM_Stillsand,flat,41.1,Junkyard,,,no
+Junk field,5951,RM_BlueDesert,small hills,127.1,Junkyard,,,no
 Junk field,5149,RM_SleepingIce,small hills,108.5,Junkyard,,,no
 Junk field,3543,RM_BlueDesert,flat,135.2,Junkyard,,,no
-Junk field,15828,RM_LongShade,flat,79.4,Junkyard,,,no
+Junk field,2211,RM_Stillsand,small hills,46.3,Junkyard,,,no
+Junk field,8981,RM_LongShade,flat,83.0,Junkyard,,,no
 Junk field,11502,RM_Wastes,flat,72.0,Junkyard,,Dilapidated Rateye,yes
-Junk field,19686,RM_Stillsand,flat,60.9,Junkyard,,,no
+Junk field,5434,RM_Stillsand,flat,67.8,Junkyard,,,no
+Junk field,2019,RM_Greentide,flat,18.1,Junkyard,,,no
 Junk field,12470,RM_LeaningScrub,small hills,60.0,Junkyard,,,no
 Junk field,4388,RM_TheRot,flat,124.8,Junkyard,,,no
 Junk field,2762,RM_SleepingIce,flat,132.4,Junkyard,,,no
-Junk field,10324,RM_TheRot,small hills,97.7,Junkyard,,,no
-Junk field,20462,RM_Stillsand,small hills,54.3,Junkyard,,,no
-Junk field,5206,RM_TheRot,flat,90.0,Junkyard,,,no
+Junk field,1307,RM_Wastes,flat,70.3,Junkyard,,,yes
+Junk field,1048,RM_SleepingIce,small hills,101.6,Junkyard,,,no
 Old vent,4683,RM_LongShade,flat,87.4,AncientRuins;AncientSmokeVent,AncientSmokeVent,,no
-Old vent,8,RM_Stillsand,flat,58.3,AncientRuins;AncientSmokeVent,AncientSmokeVent,Rebium Poison Vents,no
+Old vent,7466,RM_LeaningScrub,flat,90.0,AncientRuins;AncientSmokeVent,AncientSmokeVent,,no
 Old vent,18082,RM_LongShade,flat,86.8,AncientRuins;AncientSmokeVent,AncientSmokeVent,,no
 Old vent,14490,RM_Stillsand,flat,6.4,AncientRuins;AncientSmokeVent,AncientSmokeVent,Bluepool Infernal Vents,no
 Old vent,3814,RM_Stillsand,flat,58.3,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no
 Old vent,5269,RM_LongShade,flat,64.4,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no
 Old vent,4762,RM_Stillsand,small hills,56.7,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no
-Old vent,21410,RM_FloodedCanyon,small hills,54.0,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no
+Old vent,21373,RM_Stillsand,small hills,62.1,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no
 Old vent,610,RM_TheRot,small hills,123.4,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no
 Old vent,15776,RM_TheRot,flat,104.0,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no
 Old vent,15217,RM_TheRot,flat,133.3,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no
 Old vent,10774,RM_TheRot,small hills,123.5,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no
 Old vent,19163,RM_Cauldron,small hills,93.7,AncientRuins;AncientToxVent,AncientToxVent,,no
-Old vent,20774,RM_Wastes,flat,87.5,AncientRuins;AncientToxVent,AncientToxVent,,no
+Old vent,20775,RM_Wastes,small hills,87.5,AncientRuins;AncientToxVent,AncientToxVent,,no
 Old vent,5562,RM_Cauldron,flat,80.9,AncientRuins;AncientToxVent,AncientToxVent,,no
 Old vent,30,RM_Warscar,small hills,20.9,AncientRuins;AncientToxVent,AncientToxVent,Bigchinchilla Toxic Ducts,no
+Old vent,1890,RM_Cauldron,small hills,93.8,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no
 Old vent,14959,RM_Abyss,small hills,108.5,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no
-Old vent,158,RM_Abyss,small hills,103.8,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,Caizo Hell Holes,no
-Old vent,514,RM_Abyss,flat,98.1,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no
+Old vent,3374,RM_Abyss,flat,97.1,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no
 Old vent,20070,RM_Cauldron,small hills,91.7,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no
 Old vent,12768,RM_LongShade,flat,84.7,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no
 Old vent,10553,RM_TheRot,flat,106.0,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no
 Old vent,10074,RM_LongShade,flat,82.4,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no
 Old vent,19702,RM_LongShade,small hills,66.1,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no
-Ruins,16902,RM_Greentide,large hills,68.9,AncientRuins,Ruins,Ashfall Works,yes
+Ruins,6244,RM_Pyrelands,flat,34.8,AncientRuins,Ruins,,yes
+Ruins,5128,RM_LeaningScrub,flat,96.6,AncientRuins,Ruins,Sharp Salmon Ruins,no
 Ruins,4571,RM_Cauldron,small hills,87.3,AncientRuins,Ruins,,yes
-Ruins,3631,RM_Pyrelands,flat,9.4,AncientRuins,Ruins,Sentroca Ruins,yes
-Ruins,103,RM_LongShade,flat,83.4,AncientRuins,Ruins,,yes
+Ruins,7579,RM_TheRot,flat,90.8,AncientRuins,Ruins,,yes
+Ruins,4270,RM_Miasma,small hills,24.7,AncientRuins,Ruins,,yes
+Ruins,7723,RM_LongShade,small hills,65.2,AncientRuins,Ruins,,yes
 Ruins,38,RM_LongShade,flat,70.3,AncientRuins,Ruins,Dormea Barren Lake,yes
-Ruins,11641,RM_SleepingIce,small hills,107.0,AncientRuins,Ruins,,yes
-Ruins,1453,RM_TheRot,flat,104.6,AncientRuins,Ruins,,no
-Ruins,11922,RM_FeverWood,flat,47.3,AncientRuins,Ruins,Manuel's Collapse,no
-Ruins,14429,RM_Stillsand,flat,44.7,AncientRuins,Ruins,Aldos Town,no
+Ruins,514,RM_Abyss,flat,98.1,AncientRuins,Ruins,,no
+Ruins,11590,RM_Stillsand,large hills,59.9,AncientRuins,Ruins,Queño Village,no
+Ruins,1848,RM_FeverWood,flat,50.1,AncientRuins,Ruins,,yes
 Ruins,35,RM_LongShade,flat,70.3,AncientRuins,Ruins,,yes
-Ruins,19241,RM_Abyss,small hills,100.5,AncientRuins,Ruins,,no
-Ruins,953,RM_Stillsand,flat,55.5,AncientRuins,Ruins,,no
-Ruins,6571,RM_Stillsand,flat,35.4,AncientRuins,Ruins,,no
-Ruins,7034,RM_FloodedCanyon,large hills,59.7,AncientRuins,Ruins,,no
-Ruins,17771,RM_SleepingIce,large hills,105.5,AncientRuins,Ruins,,no
-Ruins,308,RM_Miasma,flat,25.6,AncientRuins,Ruins,,yes
-Ruins,3860,RM_Abyss,small hills,103.0,AncientRuins,Ruins,,no
+Ruins,21533,RM_RustCathedral,flat,7.4,AncientRuins,Ruins,Rarleen Ruins,yes
+Ruins,103,RM_LongShade,flat,83.4,AncientRuins,Ruins,,yes
+Ruins,13789,RM_SleepingIce,flat,104.7,AncientRuins,Ruins,,no
+Ruins,20781,RM_TheSump,flat,92.5,AncientRuins,Ruins,Cóaa Ruins,no
+Ruins,17814,RM_SleepingIce,large hills,103.2,AncientRuins,Ruins,,no
+Ruins,20467,RM_Stillsand,large hills,53.4,AncientRuins,Ruins,,no
+Ruins,15137,RM_FloodedCanyon,large hills,62.8,AncientRuins,Ruins,,no
 Ruins,11830,RM_LeaningScrub,small hills,74.8,AncientRuins,Ruins,Alexei's Prize,yes
-Ruins,20235,RM_Wastes,flat,79.3,AncientRuins,Ruins,,no
-Ruins,3031,RM_TheRot,small hills,103.0,AncientRuins,Ruins,,no
-Ruins,2880,RM_LongShade,small hills,65.0,AncientRuins,Ruins,Bren Camp,no
-Ruins,6310,RM_Stillsand,flat,24.7,AncientRuins,Ruins,,no
-Ruins,9974,RM_LongShade,small hills,84.8,AncientRuins,Ruins,Tallmole City,no
-Ruins,5083,RM_RustCathedral,flat,12.8,AncientRuins,Ruins,Badwrist Ruins,yes
+Ruins,17507,RM_SleepingIce,large hills,108.7,AncientRuins,Ruins,,no
+Ruins,7891,RM_TheRot,flat,101.7,AncientRuins,Ruins,,no
+Ruins,1362,RM_Abyss,small hills,103.7,AncientRuins,Ruins,,no
+Ruins,2395,RM_Stillsand,small hills,36.8,AncientRuins,Ruins,,no
 Ruins,7705,RM_Stillsand,flat,51.2,AncientRuins,Ruins,Canbrei City,no
-Ruins,1363,RM_Abyss,flat,104.6,AncientRuins,Ruins,,no
-Ruins,10705,RM_LeaningScrub,flat,80.6,AncientRuins,Ruins,,no
-Ruins,4826,RM_Abyss,large hills,104.0,AncientRuins,Ruins,,no
+Ruins,1470,RM_LongShade,flat,78.8,AncientRuins,Ruins,,no
+Ruins,2383,RM_Warscar,flat,22.5,AncientRuins,Ruins,Labar City,yes
+Ruins,20326,RM_Stillsand,flat,59.4,AncientRuins,Ruins,,no
+Ruins,21262,RM_LongShade,flat,61.8,AncientRuins,Ruins,,no
 Ruins,9087,RUT_Umbra,small hills,150.1,AncientRuins_Frozen,FrozenRuins,Smallleg Ruins,no
 Ruins,4995,RM_TheRot,small hills,118.4,AncientRuins_Frozen,FrozenRuins,Crouca Ruins,no
-Ruins,11712,RM_SleepingIce,flat,109.9,AncientRuins_Frozen,FrozenRuins,,no
-Ruins,13586,RM_SleepingIce,small hills,104.7,AncientRuins_Frozen,FrozenRuins,,no
+Ruins,6859,RM_Abyss,small hills,104.4,AncientRuins_Frozen,FrozenRuins,,no
+Ruins,13513,RM_TheRot,small hills,113.3,AncientRuins_Frozen,FrozenRuins,Kobum Town,no
+Ruins,5968,RUT_Umbra,small hills,152.1,AncientRuins_Frozen,FrozenRuins,,no
 Ruins,792,RM_SleepingIce,large hills,109.9,AncientRuins_Frozen,FrozenRuins,,no
-Ruins,13059,RUT_Umbra,large hills,162.9,AncientRuins_Frozen,FrozenRuins,Frozen Dahenuay,yes
-Ruins,20001,RM_Abyss,large hills,104.7,AncientRuins_Frozen,FrozenRuins,,no
-Ruins,9315,RM_SleepingIce,large hills,104.8,AncientRuins_Frozen,FrozenRuins,,no
-Ruins,3530,RM_BlueDesert,small hills,134.7,AncientRuins_Frozen,FrozenRuins,Gorar Town,no
+Ruins,8603,RM_SleepingIce,flat,103.0,AncientRuins_Frozen,FrozenRuins,,no
+Ruins,3545,RUT_Umbra,large hills,139.0,AncientRuins_Frozen,FrozenRuins,Trosma Frozen Ruins,yes
 Ruins,8438,RUT_Umbra,large hills,144.9,AncientRuins_Frozen,FrozenRuins,,no
-Ruins,4179,RUT_Umbra,small hills,143.2,AncientRuins_Frozen,FrozenRuins,,no
+Ruins,13277,RM_Abyss,flat,107.2,AncientRuins_Frozen,FrozenRuins,,no
 Ruins,19228,RM_SleepingIce,small hills,102.7,AncientRuins_Frozen,FrozenRuins,,no
+Ruins,14879,RM_SleepingIce,small hills,108.2,AncientRuins_Frozen,FrozenRuins,,no

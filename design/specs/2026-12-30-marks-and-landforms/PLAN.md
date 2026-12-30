@@ -19,6 +19,7 @@ their art against the new painted globe.
 | `biomes/` | one hand-over page for each of the 27 biomes (`biomes/README.md` is the list) |
 | `ideas.py` | the class of every kind, written by hand: the one place to change a class |
 | `build.py`, `maps.py`, `pages.py` | the programs that apply the rules, draw the maps and write the pages |
+| `selftest_marks.py` | tests of `build.py`, `ideas.py` and `pages.py` on small planted planets |
 | `planet_walk_2026-12-30/` | the dump of the loaded planet from the walk, the input of every count here |
 | `counts.json` | the counts that this page quotes |
 
@@ -74,11 +75,11 @@ follows").
 |---|---|---|---|---|---|---|
 | FOLD | the biome's own generator makes it on some maps; the world map says nothing before | 86 | 12,528 | 36 | 1,174 | none on the world map |
 | CALLED OUT | it stays on the world map, because a player would move the ship for it | 26 | 2,401 | 21 | 1,141 | 275 marks on 272 tiles |
-| PHYSICS | a rule sets it from sun, height, water or a river; nobody places it | 26 | 11,532 | 9 | 579 | by rule, no icon |
+| PHYSICS | a rule sets it from sun, height, water or a river; nobody places it | 27 | 11,532 | 9 | 579 | by rule, no icon |
 | DROP | it leaves the planet | 17 | 1,140 | 3 | 31 | none |
 
-155 mutator kinds and 65 landmark kinds are on the planet; `table.csv` has one row for each, and four more rows for
-landmarks of ours that are not placed yet.
+155 mutator kinds and 65 landmark kinds are on the planet; `table.csv` has one row for each, and five more rows for
+kinds that are not placed yet: four landmarks of ours and the river confluence.
 
 The first two classes are a ruling that already stands (Truestore, the world; his answer of 2026-08-31): the places that
 the world adds to a tile are of two kinds. A marker on the planet map shows the first kind, and the tile keeps what the
@@ -124,7 +125,7 @@ The test: would a Jawa clan move the ship for it? The clan lives on salvage, wat
 7. Ties and the first tile go by a fixed scramble of the tile number. The same planet gives the same list.
 
 **Is a choice near on every leg?** [measured] After the plan, a land tile has a median of 6 called-out marks within 12
-tiles, and 99.6% of the land tiles have marks of two or more kinds within 12 tiles. 1 of the 20,424 land tiles has none
+tiles, and 99.7% of the land tiles have marks of two or more kinds within 12 tiles. No land tile of the 20,424 has none
 within 12 tiles. The first flight reaches 40 tiles (Truestore, the game), so every leg has several choices and none is crowded.
 
 **An old vent stands at a ruin.** The Truestore (geysers and vents) rules that an ancient vent is a machine of a ruin and

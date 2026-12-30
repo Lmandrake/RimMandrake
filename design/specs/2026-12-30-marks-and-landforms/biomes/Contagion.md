@@ -25,12 +25,20 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## What leaves this biome's tiles
 
+- `MineralRich` 73: a called-out mark; the plan places 5 on this biome's tiles (`called_out_tiles.csv`).
 - `MixedBiome` 44: dropped. It mixes the plants and animals of the next biome into the map. Each biome's life is being ordered by its own pass, and two of the neighbours on this planet do not even share a chemistry. 326 tiles.
+- `VEE_DeepOreRich` 41: a called-out mark; the plan places 3 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientRuins` 29: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `Cavern` 12: a called-out mark; the plan places 6 on this biome's tiles (`called_out_tiles.csv`).
+- `Stockpile` 12: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_Cenotes` 11: it is not at home here (its homes: the Rot).
+- `AncientGarrison` 9: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `HotSprings` 7: it is not at home here (its homes: the Forge, the Scald, the Weeping Stones, the Greentide, the Webwork).
 - `VEE_DryRiver` 6: it is not at home here (its homes: the Wastes, the Long Shade, the Stillsand, the Leaning Scrub, the Cracked Lands).
 - `SunnyMutator` 5: dropped. Clear weather more often. The sun stands still: 23 of the 145 marks lie on the Rot, at the edge of night.
 - `WildTropicalPlants` 5: dropped. Each biome's plants are its own roster, made by the nature pass. These 516 marks add cotton, cocoa, oaks and cacti of the base game.
+- `AbandonedColonyTribal` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientUplink` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `DryLake` 4: it is not at home here (its homes: the Wastes, the Long Shade, the Stillsand, the Leaning Scrub, the Cracked Lands).
 - `VEE_ToxicVents` 4: it is not at home here (its homes: the Rust Cathedral, the Warscar, the Cauldron).
 - `WildPlants` 4: dropped. Each biome's plants are its own roster, made by the nature pass. These 516 marks add cotton, cocoa, oaks and cacti of the base game.
@@ -51,6 +59,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Great cavern 4, Old quarry 3, Rich lode 2.
+Great cavern 4, Old quarry 2, Rich lode 3.
 
 Today 134 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

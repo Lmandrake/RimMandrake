@@ -33,6 +33,8 @@ PASS_CLASS = {I.CAU: "FULL PASS, first", I.ROT: "FULL PASS, second", I.SCR: "FUL
 # the folds that are the place itself: every map of the biome has them
 ALWAYS = {("sand_forms", I.S), ("no_ore", I.S), ("dry_water", I.W), ("rot_ground", I.ROT), ("wet_ground", I.MI), ("wet_ground", I.FW),
           ("machine_city", I.RC), ("machine_city", I.WAR), ("fire_ground", I.FORGE), ("tar", I.SUMP), ("broken_rock", I.CR), ("swarm_country", I.FW), ("toxic_gas", I.CAU)}
+# the called-out kinds that a biome's own generator makes (ideas.py says why, and NOTES below tells the builder)
+FOLDED_HERE = {("Junkyard", I.RC), ("Junkyard", I.WAR), ("AncientHeatVent", I.RC), ("Oasis", I.WS)}
 LOOKS = {
     "sand_forms": "Open dune fields with little growth; on rarer maps round pebbles, red iron sand, or soft pits that slow a walker. Junk, ruins and old structures still come: only the sand changes.",
     "dry_water": "A flat white pan of salt or a cracked lake bed in the low part of the map; a dry river bed that crosses it; a fan of old channels near a sea.",
@@ -119,7 +121,7 @@ def main():
             always = (i["key"], b) in ALWAYS
             if not kinds and len(i["homes"]) > 6 and not always:
                 continue                                    # an idea of every biome that this biome never had
-            share = min(1.0, sum(c for _, c in kinds) / float(n))
+            share = pb["fold_tiles"].get(i["key"], 0) / float(n)     # tiles, not marks: one tile may carry two kinds
             folds.append((i, kinds, often(share, always)))
         if folds:
             out.append("| what folds in | how often | what it looks like here | the kinds, with their tiles of today |")
@@ -138,6 +140,11 @@ def main():
                 gone.append("`%s` %d: dropped. %s" % (m, c, i["why"]))
             elif i["cls"] == "FOLD" and b not in i["homes"]:
                 gone.append("`%s` %d: it is not at home here (its homes: %s)." % (m, c, ", ".join(I.NAMES[h] for h in i["homes"])))
+            elif i["cls"] == "CALLED OUT" and pb["called_kinds"].get(m, 0) < c:
+                if (m, b) in FOLDED_HERE:
+                    gone.append("`%s` %d: it folds into this biome: the generator makes it, and the world map shows no mark of it." % (m, c))
+                else:
+                    gone.append("`%s` %d: a called-out mark; the plan places %d on this biome's tiles (`called_out_tiles.csv`)." % (m, c, pb["called_kinds"].get(m, 0)))
         if NOTES.get(b):
             out.append("## Notes for the builder")
             out.append("")

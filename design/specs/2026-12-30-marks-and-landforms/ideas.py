@@ -103,7 +103,7 @@ IDEAS = [
          rule="sun", gets="More or less power from a solar panel.",
          shows="nothing; the tile's text gives the sun's height. The lit and the dark half of the globe already say it.",
          why="The sun never moves, so a panel's power is the sun's height over the tile and nothing else (ruling: one Direct Sun). Today 1,116 of the 5,478 tiles under a high sun lack the mark."),
-    dict(key="river", cls="PHYSICS", title="River, its start and its mouth", mutators=["River", "Headwater", "RiverDelta"], landmarks=[],
+    dict(key="river", cls="PHYSICS", title="River, its start and its mouth", mutators=["River", "Headwater", "RiverDelta", "RiverConfluence"], landmarks=[],
          rule="river", gets="Running water on the map.", shows="the drawn river", why="The river links of the planet decide it; a mark on a tile with no link makes the map fail."),
     dict(key="sea_coast", cls="PHYSICS", title="Sea coast and its shape (bay, peninsula, island, broken coast)",
          mutators=["RM_SeaCoast", "Bay", "Peninsula", "CoastalIsland", "Archipelago", "VEE_LoneIsland"],

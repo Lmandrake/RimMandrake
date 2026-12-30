@@ -24,6 +24,8 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## What leaves this biome's tiles
 
+- `MineralRich` 12: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `VEE_DeepOreRich` 3: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_ToxicVents` 3: it is not at home here (its homes: the Rust Cathedral, the Warscar, the Cauldron).
 
 ## What a rule sets here
@@ -34,6 +36,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Rich lode 1.
+None.
 
 Today 7 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

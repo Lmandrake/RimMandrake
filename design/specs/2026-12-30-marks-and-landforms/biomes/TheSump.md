@@ -24,10 +24,12 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 - `VEE_DeepOreDevoid` 20: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `VEE_MineralDevoid` 20: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `VEE_RisingWaters` 8: dropped. It floods the coast by a clock. This world has no moon and no clock (Truestore, the Miasma): the sea comes in by surges, and the surge of the Miasma is that biome's own. 90 tiles.
+- `Junkyard` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `RSW_WildGalacticPlants` 2: it is not at home here (its homes: the Stillsand, the Leaning Scrub, the Wastes).
 - `VEE_Cactus_Beavertail` 2: dropped. Each biome's plants are its own roster, made by the nature pass. These 516 marks add cotton, cocoa, oaks and cacti of the base game.
 - `VEE_Cenotes` 2: it is not at home here (its homes: the Rot).
 - `MixedBiome` 1: dropped. It mixes the plants and animals of the next biome into the map. Each biome's life is being ordered by its own pass, and two of the neighbours on this planet do not even share a chemistry. 326 tiles.
+- `Stockpile` 1: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_Cactus_OrganPipe` 1: dropped. Each biome's plants are its own roster, made by the nature pass. These 516 marks add cotton, cocoa, oaks and cacti of the base game.
 - `VEE_FleshPits` 1: it is not at home here (its homes: the Abyss, the Blue Desert, the Auroral Umbra, the Sleeping Ice).
 - `VEE_GravelBeach` 1: it is not at home here (its homes: the Leaning Scrub, the Rot, the Wastes).
@@ -41,6 +43,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Old garrison 1, Old harbor 1, Old vault 1.
+Old garrison 1, Old harbor 1, Ruins 1.
 
 Today 10 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

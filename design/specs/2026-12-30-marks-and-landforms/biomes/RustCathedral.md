@@ -27,11 +27,24 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## What leaves this biome's tiles
 
+- `AncientHeatVent` 164: it folds into this biome: the generator makes it, and the world map shows no mark of it.
 - `RM_AmbientRadiation` 104: it is not at home here (its homes: the Wastes, the Auroral Umbra).
+- `AncientRuins` 78: a called-out mark; the plan places 1 on this biome's tiles (`called_out_tiles.csv`).
+- `Junkyard` 77: it folds into this biome: the generator makes it, and the world map shows no mark of it.
+- `MineralRich` 60: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientUplink` 23: a called-out mark; the plan places 1 on this biome's tiles (`called_out_tiles.csv`).
+- `Stockpile` 18: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `RM_AncientGrayPallVent` 12: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_FloodPlains` 11: it is not at home here (its homes: the Greentide, the Webwork, the Fever Wood, the Miasma, the Rot, the Contagion).
+- `AncientGarrison` 7: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `SunnyMutator` 7: dropped. Clear weather more often. The sun stands still: 23 of the 145 marks lie on the Rot, at the edge of night.
 - `MixedBiome` 6: dropped. It mixes the plants and animals of the next biome into the map. Each biome's life is being ordered by its own pass, and two of the neighbours on this planet do not even share a chemistry. 326 tiles.
 - `VEE_DeadlifeVents` 6: dropped. Dust that raises the dead. His card of 2026-10-22: "Drop them". Truestore (geysers and vents): no vent raises the dead.
+- `AncientWarehouse` 5: a called-out mark; the plan places 1 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientChemfuelRefinery` 4: a called-out mark; the plan places 1 on this biome's tiles (`called_out_tiles.csv`).
+- `RM_AncientBloodRainVent` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `RM_AncientFreezingVent` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientInfestedSettlement` 3: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_Volcano` 1: it is not at home here (its homes: the Forge, the Scald, the Weeping Stones, the Greentide, the Webwork).
 
 ## What a rule sets here

@@ -21,11 +21,18 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## What leaves this biome's tiles
 
+- `MineralRich` 30: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_DeepOreDevoid` 13: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `VEE_MineralDevoid` 13: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes, the Leaning Scrub).
 - `MixedBiome` 12: dropped. It mixes the plants and animals of the next biome into the map. Each biome's life is being ordered by its own pass, and two of the neighbours on this planet do not even share a chemistry. 326 tiles.
+- `AncientRuins` 9: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientWarehouse` 7: a called-out mark; the plan places 2 on this biome's tiles (`called_out_tiles.csv`).
+- `VEE_DeepOreRich` 6: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `Cavern` 4: a called-out mark; the plan places 2 on this biome's tiles (`called_out_tiles.csv`).
+- `Stockpile` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_Cenotes` 4: it is not at home here (its homes: the Rot).
 - `ToxicLake` 2: it is not at home here (its homes: the Rust Cathedral, the Warscar, the Scald).
+- `AncientRuins_Frozen` 1: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `Muddy` 1: it is not at home here (its homes: the Greentide, the Webwork, the Fever Wood, the Miasma, the Rot, the Contagion).
 - `SunnyMutator` 1: dropped. Clear weather more often. The sun stands still: 23 of the 145 marks lie on the Rot, at the edge of night.
 
@@ -36,6 +43,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Great cavern 2, Junk field 2, Old garrison 1, Old vault 1, Rich lode 1, Ruins 1.
+Great cavern 2, Junk field 2, Old garrison 2, Old vault 2.
 
 Today 51 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

@@ -25,9 +25,15 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## What leaves this biome's tiles
 
+- `AncientRuins` 9: a called-out mark; the plan places 2 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientGarrison` 6: a called-out mark; the plan places 1 on this biome's tiles (`called_out_tiles.csv`).
+- `AncientUplink` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
+- `Junkyard` 4: it folds into this biome: the generator makes it, and the world map shows no mark of it.
+- `Stockpile` 4: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `VEE_RottenStench` 4: it is not at home here (its homes: the Fever Wood, the Miasma, the Greentide).
 - `Sandy` 3: it is not at home here (its homes: the Stillsand, the Long Shade, the Wastes).
 - `DryGround` 1: it is not at home here (its homes: the Wastes, the Long Shade, the Stillsand, the Leaning Scrub, the Cracked Lands).
+- `MineralRich` 1: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 - `SunnyMutator` 1: dropped. Clear weather more often. The sun stands still: 23 of the 145 marks lie on the Rot, at the edge of night.
 
 ## What a rule sets here
@@ -37,6 +43,6 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## Called-out marks that the plan puts on this biome's tiles
 
-Launch site 1, Old garrison 2, Old vent 1.
+Launch site 1, Old garrison 1, Old vent 1, Ruins 1.
 
 Today 30 tiles of this biome show a mark on the world map; the list is `called_out_tiles.csv`.

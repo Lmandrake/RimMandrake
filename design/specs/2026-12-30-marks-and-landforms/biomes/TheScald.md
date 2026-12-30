@@ -24,7 +24,7 @@ How often is today's share of the biome's tiles, so the planet keeps the variety
 
 ## What leaves this biome's tiles
 
-Nothing.
+- `MineralRich` 1: a called-out mark; the plan places 0 on this biome's tiles (`called_out_tiles.csv`).
 
 ## What a rule sets here
 
