@@ -269,16 +269,56 @@ def t_two_biomes_that_touch_are_told_apart(f):
 
 def t_the_colours_follow_the_game(f):
     """world_look_colours.py computes what the C# and the shader draw. A change of these lines there must be made in it too."""
-    want = ((LOOKS, "o[i] = 1f - share + share * rock[i] / Mathf.Max(0.02f, range.stats.mean[i]);"),
+    ground, shared = "RM_WorldLookGround.frag.glsl", "RM_WorldLookShared.glsl"
+    want = (  # one row for each step of ground(), graded() and shown(), and for each number that the C# puts where the shader takes it
+            # the ground of a biome and the colour of its rock
+            (LOOKS, "if (p != null) { tint = node.Colour(\"tint\"); mix = node.Num(\"mix\", 0.95f); }"),
+            (LOOKS, 'if (node.Has("uses")) p = Get(look.key, "Ground/" + node.Text("uses"));'),
+            (LOOKS, 'p = p ?? Must(look.key, "Ground/RM_Rockland");'),
+            (LOOKS, 'tint = node.Colour("colour"); mix = 0.95f;'),
             (LOOKS, "t[i] = 1f - mix + mix * tint[i] / Mathf.Max(0.02f, m[i]);"),
+            (LOOKS, "seen[i] = m[i] * t[i];"),
+            (ground, "return c * tint.rgb;"),
             (LOOKS, 'share = rock != null ? node.Num("rockMix", 0.7f) : look["relief"].Num("groundTone");'),
-            ("RM_WorldLookGround.frag.glsl", "float rock = smoothstep(0.40, 0.72, amount);"),
-            ("RM_WorldLookGround.frag.glsl", "al *= 1.0 - woods * (1.0 - bare * smoothstep(0.75, 1.15, amount * (0.35 + pic.a)));"),
-            ("RM_WorldLookGround.frag.glsl", "return smoothstep(uMaterial._Relief.z, uMaterial._Relief.w, amount * (1.0 + uMaterial._Relief.x * (height - 0.5) * 2.0)) * uMaterial._Relief.y;"),
-            ("RM_WorldLookGround.frag.glsl", "img = mix(img, pic.rgb * tone, al);"),
-            ("RM_WorldLookShared.glsl", "c *= mix(dark.rgb, toned, smoothstep(0.08, 0.52, lookLum(c)));"),
-            ("RM_WorldLookShared.glsl", "c = max((g + (c - g) * grade.x - 0.5) * grade.y + 0.5, 0.0) * grade.w;"))
+            (LOOKS, "rock = rock ?? seen;"),
+            (LOOKS, "o[i] = 1f - share + share * rock[i] / Mathf.Max(0.02f, range.stats.mean[i]);"),
+            # the numbers of the table
+            (LOOKS, 'hillShare[h] = h < 2 ? hn.Num("h1", 0f) : hn.Num("h" + h);'),
+            (LOOKS, 'mountainShare[h] = h < 2 ? 0f : mn.Num("h" + h);'),
+            (LOOKS, 'dustShare[h] = dn.Num(h < 2 ? "flat" : h == 2 ? "small" : "high", 0f);'),
+            (LOOKS, "new Vector4(hillShare[g.high[i]], mountainShare[g.high[i]], dustShare[g.high[i]], 0f);"),
+            (LOOKS, 'm.SetVector("_Relief", new Vector4(r.Num("heightShare"), r.Num("strength"), r.Num("start"), r.Num("full")));'),
+            (LOOKS, 'm.SetVector("_Slope", new Vector4(r.Num("woodsShade"), hn.Num("bareInWoods"), mn.Num("bareInWoods"), r.Num("crest")));'),
+            (LOOKS, 'm.SetVector("_Dust", V(d.Colour("colour"), d.Num("strength", 0f)));'),
+            (LOOKS, 'new Vector4(g.Num("saturation"), g.Num("contrast"), g.Num("lift"), g.Num("gain")));'),
+            (LOOKS, 'm.SetVector("_Cast", plain ? Vector4.one : V(g.Triple("cast"), 1f));'),
+            (LOOKS, 'm.SetVector("_Dark", plain ? Vector4.one : V(g.Triple("dark"), g.Num("depth")));'),
+            # the hills and the mountains over the ground
+            (ground, "if (vHigh.x > 0.02)"),
+            (ground, "if (vHigh.y > 0.02)"),
+            (ground, "return smoothstep(uMaterial._Relief.z, uMaterial._Relief.w, amount * (1.0 + uMaterial._Relief.x * (height - 0.5) * 2.0)) * uMaterial._Relief.y;"),
+            (ground, "float sh = clamp(lookLum(pic.rgb) / max(lookLum(mean), 0.01), 0.25, 1.9);"),
+            (ground, "float rock = smoothstep(0.40, 0.72, amount);"),
+            (ground, "img *= 1.0 + (sh - 1.0) * al * max(woods, 1.0 - rock) * uMaterial._Slope.x * (1.0 - orbit * uMaterial._RockEdge.z * (1.0 - rock));"),
+            (ground, "al *= rock;"),
+            (ground, "al *= 1.0 - woods * (1.0 - bare * smoothstep(0.75, 1.15, amount * (0.35 + pic.a)));"),
+            (ground, "tone = mix(tone, vec3(lookLum(tone) * 1.15), uMaterial._Slope.w * smoothstep(1.05, 1.7, sh));"),
+            (ground, "img = mix(img, pic.rgb * tone, al);"),
+            # the light of the look
+            (ground, "vec4 dark = vec4(mix(uMaterial._Dark.rgb, vec3(1.0), 0.65 * woods), uMaterial._Dark.w);"),
+            (ground, "img = lookGrade(img, uMaterial._Grade, uMaterial._Cast.rgb, dark);"),
+            (shared, "return (c.r + c.g + c.b) / 3.0;"),
+            (shared, "c = max((g + (c - g) * grade.x - 0.5) * grade.y + 0.5, 0.0) * grade.w;"),
+            (shared, "c = c * pow(max(lookLum(c), 0.004), dark.w - 1.0) + grade.z;"),
+            (shared, "c *= mix(dark.rgb, toned, smoothstep(0.08, 0.52, lookLum(c)));"),
+            (shared, "float l = lookLum(c), k = 0.58;"),
+            (shared, "if (l > k) c *= (k + (0.92 - k) * (1.0 - exp((k - l) / (0.92 - k)))) / l;"),
+            (shared, "return clamp(c, 0.0, 1.0);"),
+            # the haze; world_look_colours.py takes its banks, mist(), as half
+            (ground, "return smoothstep(-0.25, 0.95, b);"),
+            (ground, "img = mix(img, uMaterial._Dust.rgb, uMaterial._Dust.w * vHigh.z * mist(p) * (1.0 - 0.8 * woods));"))
     bad = ["%s no longer holds %r: bring world_look_colours.py in step" % w for w in want if w[1] not in f[w[0]]]
+    bad += ["%s holds %r %d times: a change of one of them is not seen" % (w[0], w[1], f[w[0]].count(w[1])) for w in want if f[w[0]].count(w[1]) > 1]
     known = ((50, 2.6772, -79.7751), (50, 0, -82.7485), 2.0425), ((50, 2.5, 0), (73, 25, -18), 27.1492), ((22.7233, 20.0904, -46.694), (23.0331, 14.973, -42.5619), 2.0373)
     bad += ["the distance of %s and %s is %.4f, not %.4f" % (a, b, colours.apart(a, b), d) for a, b, d in known if abs(colours.apart(a, b) - d) > 1e-3]     # Sharma, Wu, Dalal 2005
     return bad
@@ -679,6 +719,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_ground_has_a_colour, "looks", re.compile(r'<biome def="RM_TheForge" colour="[^"]*"'), '<biome def="RM_TheForge"'),
     (t_the_colours_follow_the_game, LOOKS, "1f - share + share * rock[i]", "1f - share + 0.5f * share * rock[i]"),
     (t_the_colours_follow_the_game, "RM_WorldLookGround.frag.glsl", "smoothstep(0.40, 0.72, amount)", "smoothstep(0.20, 0.72, amount)"),
+    (t_the_colours_follow_the_game, "RM_WorldLookShared.glsl", "k = 0.58;", "k = 0.70;"),
+    (t_the_colours_follow_the_game, "RM_WorldLookGround.frag.glsl", "vHigh.z * mist(p)", "0.5 * vHigh.z * mist(p)"),
     (t_only_the_chosen_look_is_loaded, LOOKS, "UnityEngine.Object.Destroy(p.tex)", "p.stats = null"),
     (t_only_the_chosen_look_is_loaded, LOOK, "if (!floor && look == null) RM_WorldLooks.Leave();", ""),
     (t_landforms_are_the_sheets, "sheets", '"cell": 3', '"cell": 16'),
