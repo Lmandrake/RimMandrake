@@ -9,7 +9,7 @@ Run everything from your seat clone (`/home/mandrake/rm/bench`, level with origi
 ## Open the table (about 2 minutes; the user can keep working until step 4)
 
 1. Take the game: `python3 src/RimMandrake/rimflow/game_lock.py claim ArchBig --for "map table sitting" --with-owner "<the user's words>"`
-2. Load the 33 mods of the planet: `RM_GAME=ArchBig python3 src/RimMandrake/Utils/modset_builder.py --tier worldmap --apply --by maptable`
+2. Load the 33 mods of the planet: `RM_GAME_INSTANCE=a python3 src/RimMandrake/Utils/modset_builder.py --tier worldmap --apply --by maptable`
    If the claim says that the companion is old, also run, with the game down: `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance ArchBig`
 3. Start it: `timeout 700 python3 src/RimMandrake/Utils/game_instance.py launch ArchBig --wait --front "map table sitting"`
    Never start it before step 2: on a list without Harmony, ArchBig hung at the start on December 28.
@@ -56,7 +56,7 @@ the user's own edit. `./maptable go <stop> 2` shows the second place of a stop. 
 
 1. Keep the list: `./maptable land`. It commits `world/map_table/<sitting>.jsonl` and pushes it. **The list is the product.** Land it at each pause too.
 2. `python3 src/RimMandrake/Utils/game_instance.py stop --force --instance ArchBig --for "the map table sitting is over"`
-3. `RM_GAME=ArchBig python3 src/RimMandrake/Utils/modset_builder.py --restore-own maptable`
+3. `RM_GAME_INSTANCE=a python3 src/RimMandrake/Utils/modset_builder.py --restore-own maptable`
 4. `python3 src/RimMandrake/rimflow/game_lock.py release ArchBig`
 
 The game's copy is not the finished planet: 33 mods are not the shipping list. The list is applied at the final paint

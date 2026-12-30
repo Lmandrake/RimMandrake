@@ -95,6 +95,22 @@ def t_a_river_is_red_only_at_its_spring():
     assert heads and not bad, "rivers that begin on no mountain with rain: %s" % bad
 
 
+def t_a_river_is_thin_at_its_spring_and_dies_in_a_pan():
+    """The first link of every rain river is a creek, a wide one planted there is made thin, and no river dies in one lone tile of salt."""
+    heads = [t for t, s in AFTER.tiles.items() if s.rivers and not AFTER.downstream(t)[0] and s.biome != P.SCALD]
+    wide = [t for t in heads if AFTER.tiles[t].rivers[AFTER.downstream(t)[1][0]] != "Creek"]
+    assert heads and not wide, "rivers that are wide at the spring: %s" % wide
+    head = heads[0]
+    down = AFTER.downstream(head)[1][0]
+    fat = {a: dict(AFTER.tiles[a].rivers) for a in (head, down)}
+    fat[head][down] = fat[down][head] = "HugeRiver"
+    planted = changed(changed(AFTER, head, rivers=fat[head]), down, rivers=fat[down])
+    assert X.thin_at_the_top(planted, NOW).tiles[head].rivers[down] == "Creek", "a wide spring stays wide"
+    m = W.measures(AFTER)
+    lone = [t for t, s in AFTER.tiles.items() if s.rivers and s.biome == X.WASTES and not AFTER.downstream(t)[1] and m[t]["patch"] < 2]
+    assert not lone, "rivers that die in one white tile: %s" % lone
+
+
 def t_water_runs_down():
     """The stage mends a river that climbs, and moves the heat with the height; the list leaves no step that climbs."""
     way = next(w for w in X.boiling(AFTER).values() if len(w) > 6)
@@ -178,17 +194,18 @@ def check_draw_creates_its_output_folder():
 
 
 def main():
+    tests = (t_the_list_keeps_every_rule, t_a_tile_in_the_wrong_place_is_named, t_the_rim_is_whole_but_for_the_gaps,
+             t_a_river_is_red_only_at_its_spring, t_a_river_is_thin_at_its_spring_and_dies_in_a_pan, t_water_runs_down,
+             t_the_same_planet_gives_the_same_list, t_his_own_places_stay, t_no_long_ruler_along_the_night, t_the_drawn_map_shows_what_changed)
     bad = 0
-    for t in (t_the_list_keeps_every_rule, t_a_tile_in_the_wrong_place_is_named, t_the_rim_is_whole_but_for_the_gaps,
-              t_a_river_is_red_only_at_its_spring, t_water_runs_down, t_the_same_planet_gives_the_same_list, t_his_own_places_stay,
-              t_no_long_ruler_along_the_night, t_the_drawn_map_shows_what_changed):
+    for t in tests:
         try:
             t()
             print("ok   %s" % t.__name__)
         except AssertionError as e:
             bad += 1
             print("FAIL %s: %s" % (t.__name__, e))
-    print("%s: 9 promises" % ("%d FAILED" % bad if bad else "all passed"))
+    print("%s: %d promises" % ("%d FAILED" % bad if bad else "all passed", len(tests)))
     return 1 if bad else 0
 
 

@@ -35,7 +35,11 @@ SLIME, SUMP, ROT, WARSCAR, CATHEDRAL = "RM_GelatinousSlime", "RM_TheSump", "RM_T
 RIM_WIDTH, RIM_WANDER = 5.3, 1.2     # tiles from the shore to the outer foot of the mountains, and how much that wanders
 CREST, CREST_HALF = 2.4, 0.75        # the crest that nobody crosses: its distance from the shore, and half its width
 FOOT = 3.2                           # tiles of foothills outside
+THIN = (3, 3)                        # links of a rain river that are a creek, and then a small river, below its spring
+SIZES = ("Creek", "River", "LargeRiver", "HugeRiver")
+PAN = 4                              # tiles of salt where a river dies
 CREST_M, SHORE_M, FOOT_M = 2350.0, 1350.0, 1150.0                 # heights: on the crest, on the shore, on the outer foot
+WOOD_FOOT_M = 500.0                  # and at most so high beside the Fever Wood
 GAP_M = 380.0                        # the height of a gap at the shore; it falls outward
 WARTHORN = 16641
 WEB_FROM = -0.35                      # the share of the jungle behind the rivers that is Webwork: about two thirds
@@ -50,12 +54,12 @@ OTHER_SPRINGS = ("Ashfall Range",)   # the rain mountains that feed the rivers o
 DUSK, DUSK_WANDER = 88.0, 3.8          # degrees: past it the dry lands of the day end
 DARK_LINE, DARK_WANDER = 104.5, 5.4  # degrees: outside it the Abyss, inside it the ice
 RAGGED = 3.0                         # steps that the border of the Rot wanders into the ice and back
-TONGUE = 8.0                         # steps that a tongue of ice or blue desert reaches into the other
-SLIME_TILES, SUMP_TILES, CAULDRON_TILES = 250, 150, 400
+TONGUE = 12.0                        # steps that a tongue of ice or blue desert reaches into the other
+SLIME_TILES, SUMP_TILES, CAULDRON_TILES = 250, 150, 560
 BEND, BEND_SIZE = 4.2, 13.0          # degrees that a border of the dusk is pushed to the side, and the size of a bend
 SMALL_BEND, SMALL_BEND_SIZE = 2.6, 5.0                            # the same for the small bends on the big ones
 DUSK_BELT = (72.0, 80.0, 104.0, 112.0)                            # the bends begin, are whole, are whole, and end here
-EDGE = (90.3, 2.2)                   # degrees: the Abyss begins at the first, and up to twice the second farther in
+EDGE = (90.3, 4.5)                   # degrees: the Abyss begins at the first, and up to twice the second farther in
 SCRAP = 9                            # a scrap of so few tiles in the belt is no place either
 # --- pollution ---
 DOOM, DOOM_NAME = 1.0, "RUT_GapingDoom"
@@ -136,10 +140,18 @@ def crater(p):
     far, wander, rough = shore_distance(p), noise("rim", 14), noise("crest", 6)
     gaps = {t for way in boiling(p).values() for t in way}
     lived = towns(p)
+    wood = {t for t, s in p.tiles.items() if p.region_name(t) == FEVER or s.biome == "RM_FeverWood"}
+    beside = {n for t in wood for n in p.near(t)} - wood
     new = {}
     for t, d in far.items():
         s, v = p.tiles[t].copy(), p.geom.vec[t]
-        if p.region_name(t) == FEVER or t in KEEP or t in KILN:
+        if t in wood or t in KEEP or t in KILN:
+            continue
+        if t in beside and t not in gaps:                      # the wall stops one tile short of the Fever Wood: green foothills there
+            if s.hills >= 4 or s.biome not in W.JUNGLE and d <= RIM_WIDTH + FOOT and s.biome in DRY + (W.CONTAGION, "RM_WeepingStones"):
+                s = raised(s, min(s.elev, WOOD_FOOT_M))
+                s.hills, s.biome = min(s.hills, 3), s.biome if s.biome in W.JUNGLE else "RM_Greentide"
+                new[t] = s
             continue
         foot = RIM_WIDTH + RIM_WANDER * wander(v)
         if t in gaps:
@@ -196,15 +208,15 @@ def is_spring(p, t):
     return s.hills == 4 and (s.biome == W.CONTAGION or (p.region_name(t) in OTHER_SPRINGS and s.rain > 0))
 
 
-def up_to_a_spring(p, head, reach=4):
-    """The shortest way from the head of a river up to a mountain that can feed it: [spring ... the tile above the head]."""
+def up_to_a_spring(p, head, far, reach=4):
+    """The shortest way from the head of a river up to a mountain that can feed it, outside the crest: [spring ... the tile above the head]."""
     came, edge = {head: None}, [head]
     for _ in range(reach):
         nxt = []
         for t in edge:
             for n in sorted(p.near(t), key=lambda n: (not is_spring(p, n), -p.tiles[n].elev, n)):
                 s = p.tiles[n]
-                if n in came or s.rivers or s.biome in P.SEAS or s.biome == W.FORGE or s.hills == 5:
+                if n in came or far.get(n, 99) <= CREST or s.rivers or s.biome in P.SEAS or s.biome == W.FORGE or s.hills == 5:
                     continue
                 came[n] = t
                 if is_spring(p, n):
@@ -235,7 +247,7 @@ def rivers(p):
             if is_spring(p, h) and far.get(h, 99) > CREST:
                 continue
             done = False
-            way = None if p.tiles[h].biome == W.FORGE or p.tiles[h].hills == 5 or far.get(h, 99) <= CREST else up_to_a_spring(p, h)
+            way = None if p.tiles[h].biome == W.FORGE or p.tiles[h].hills == 5 or far.get(h, 99) <= CREST else up_to_a_spring(p, h, far)
             if way:
                 p = p.with_tiles(E.river_add(p, way, p.tiles[h].rivers[list(p.tiles[h].rivers)[0]]))
             else:
@@ -370,7 +382,7 @@ def ground(p):
 def night(p):
     """The dark side: the Abyss near the terminator, the ice behind it, and tongues of ice and blue desert that break the rings. No
     border follows a line of equal distance from the sun, so none runs like a ruler."""
-    dusk, line, share, tongue, first_blue = (noise(*x) for x in (("dusk", 8), ("dark line", 13), ("dark ground", 9), ("tongues", 24), ("blue", 12)))
+    dusk, line, share, tongue, first_blue = (noise(*x) for x in (("dusk", 8), ("dark line", 13), ("dark ground", 9), ("tongues", 17), ("blue", 12)))
     ragged = noise("ragged", 9)
     at = lambda *biomes: W.steps(p, [t for t, s in p.tiles.items() if s.biome in biomes])
     blue, ice, rot, cold, sea = at(BLUE), at(ICE), at(ROT), at(ICE, BLUE), at(P.TWILIGHT, P.GREY)
@@ -443,7 +455,7 @@ def patches_of(p, biome, total, each, free, cost, apart):
 
 
 def cauldron(p):
-    """The bends took ground from the Cauldron: its patches grow again, with borders that wander."""
+    """The night took ground from the Cauldron: its patches grow again."""
     lived = {n for t in towns(p) for n in p.ring(t, 1)}
     free = {t for t, s in p.tiles.items() if 78 <= p.arc(t) <= 96 and s.hills <= 3 and s.biome in (WASTES, ROT) + DRY and t not in lived and not s.rivers and not s.landmark}
     n = noise("cauldron", 6)
@@ -469,7 +481,7 @@ def bend(p):
     lived = {n for t in home for n in p.ring(t, 1)}
     soft = (WASTES, ABYSS, ICE, BLUE, ROT, SLIME, SUMP, "RM_Cauldron") + DRY
     a, b, c, d = DUSK_BELT
-    ids, new, edge = sorted(p.tiles), {}, noise("edge of the Abyss", 7)
+    ids, new, edge = sorted(p.tiles), {}, noise("edge of the Abyss", 5)
     free = {t for t in ids if a < p.arc(t) < d and p.tiles[t].biome in soft and t not in lived | KEEP and not p.tiles[t].rivers and not p.tiles[t].landmark}
     vec = np.array([p.geom.vec[t] for t in ids], dtype=float)
     out = W.steps(p, [t for t in ids if p.tiles[t].biome != "RM_Cauldron"])
@@ -484,15 +496,48 @@ def bend(p):
         if there in soft and there != p.tiles[t].biome and out[t] <= 2 and not (there == WASTES and arc > 90):
             new[t] = there
     p = p.with_tiles(E.paint(p, new))
-    for _ in range(4):                                        # a thread or a spike of one tile takes the ground beside it
+    near = {t for t in ids if p.arc(t) > a and p.tiles[t].biome in soft and t not in home and t not in KEEP and not p.tiles[t].rivers and not p.tiles[t].landmark}
+    for _ in range(4):                                        # a thread or a spike of one tile takes the ground beside it, deep in the night too
         new = {}
-        for t in sorted(free | {n for n in lived if n not in home and n not in KEEP and a < p.arc(n) < d and p.tiles[n].biome in soft and not p.tiles[n].rivers}):
+        for t in sorted(near):
             c = collections.Counter(p.tiles[n].biome for n in p.near(t))
-            b = min((b for b in c if b in soft and not (b == WASTES and p.arc(t) > 90)), key=lambda b: (-c[b], b), default=None)
-            if b and c[p.tiles[t].biome] <= 2 and c[b] >= 3:
+            b = min((b for b in c if b in soft and b != p.tiles[t].biome and not (b == WASTES and p.arc(t) > 90)), key=lambda b: (-c[b], b), default=None)
+            if b and c[p.tiles[t].biome] <= 2 and c[b] >= (3 if p.arc(t) < d else 2):
                 new[t] = b
         p = p.with_tiles(E.paint(p, new))
     return p
+
+
+def thin_at_the_top(p, first):
+    """A river from the rain is a creek at its spring and grows as it runs; a boiling river is wide from the first."""
+    new = {}
+    for head in [t for t, s in p.tiles.items() if s.rivers and not p.downstream(t)[0] and s.biome != P.SCALD]:
+        t, k = head, 0
+        while k < sum(THIN):
+            down = p.downstream(t)[1]
+            if not down or t != head and len(p.downstream(t)[0]) > 1:
+                break
+            n, most = down[0], "Creek" if k < THIN[0] else "River"
+            if SIZES.index(p.tiles[t].rivers[n]) > SIZES.index(most):
+                for a, b in ((t, n), (n, t)):
+                    s = new.setdefault(a, p.tiles[a].copy())
+                    s.rivers[b] = most
+            t, k = n, k + 1
+    return p.with_tiles(new)
+
+
+def pans(p, first):
+    """A river that dies in salt dies in a pan of a few tiles, not in one white tile."""
+    hard, lived, spread = [r for r in W.load()["rules"] if "hills" not in r["becomes"]], towns(p), noise("pan", 3)
+    m, new = W.measures(p), {}
+    for t, s in p.tiles.items():
+        if s.biome == WASTES and s.rivers and m[t]["patch"] < PAN and not p.downstream(t)[1] and t not in KEEP | KILN:
+            for n in sorted(p.near(t), key=lambda n: (p.tiles[n].hills, spread(p.geom.vec[n]), n)):
+                q = p.tiles[n]
+                if (sum(new.get(x) == WASTES for x in p.near(t)) < PAN - 1 and q.biome in DRY + (CANYON, "RM_Pyrelands") and q.hills <= 3 and not q.rivers
+                        and n not in lived and n not in KEEP | KILN and not any(W.breaks(r, m[n], WASTES) for r in hard)):
+                    new[n] = WASTES
+    return p.with_tiles(E.paint(p, new))
 
 
 def web(p, first):
@@ -647,9 +692,10 @@ HIS = {
     "dirt": "Some pollution near Junker territories due to their hydrocarbon-based technology. Some light amount in Wastes that are near either source, but not natively. It may flow downriver from polluted areas as well."}
 STAGES = (("the river tied in a star", star, ""), ("the rim of the crater", crater, HIS["rim"]), ("the Contagion", contagion, HIS["red"]),
           ("where the rivers begin", rivers, HIS["river"]), ("the dark side", night, HIS["night"]),
-          ("the ground by the rules, first pass", ground, HIS["flood"]), ("no straight border along the edge of night", bend, HIS["night"]), ("the Cauldron grows again", cauldron, ""),
+          ("the ground by the rules, first pass", ground, HIS["flood"]), ("the Cauldron grows again", cauldron, ""), ("no straight border along the edge of night", bend, HIS["night"]),
           ("more Slime and Sump", slime_and_sump, HIS["rare"]),
-          ("the ground by the rules, second pass", ground, HIS["flood"]), ("the jungle behind the rivers", web, ""), ("lone tiles", specks, ""),
+          ("the ground by the rules, second pass", ground, HIS["flood"]), ("the jungle behind the rivers", web, ""), ("creeks at the springs", thin_at_the_top, ""),
+          ("salt pans where rivers die", pans, ""), ("lone tiles", specks, ""),
           ("water runs down", downhill, ""), ("rain", rain, ""),
           ("pollution", pollution, HIS["dirt"]), ("marks that the new ground makes false", marks, ""))
 
@@ -658,7 +704,7 @@ def make(p, say=lambda *a: None):
     """-> [(what, his words, planet after)] for each stage."""
     first, out = p, []
     for what, stage, words in STAGES:
-        q = stage(p, first) if stage in (web, specks, rain, marks) else stage(p)
+        q = stage(p, first) if stage in (web, thin_at_the_top, pans, specks, rain, marks) else stage(p)
         say("%-42s %5d tiles" % (what, sum(q.tiles[t] != p.tiles[t] for t in p.tiles)))
         out.append((what, words, q))
         p = q
