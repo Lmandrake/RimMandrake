@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798668120.1987195,
+ "last_act_at": 1798671784.629148,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1446,
+ "rev": 1448,
  "schema": 1,
- "sent_at": 1798668965.3656552,
- "sent_at_utc": "2026-12-30T22:16:05Z",
+ "sent_at": 1798672566.6129887,
+ "sent_at_utc": "2026-12-30T23:16:06Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -84,8 +84,8 @@
   "account_plan.numbers.account_end.poll_min": 0.5,
   "account_plan.numbers.account_end.save_need_min": 10.0,
   "account_plan.numbers.account_end.stale_min": 20.0,
-  "account_plan.numbers.account_end.warn_fast_pct": 1.5,
-  "account_plan.numbers.account_end.warn_pct": 1.5,
+  "account_plan.numbers.account_end.warn_fast_pct": 3.0,
+  "account_plan.numbers.account_end.warn_pct": 2.0,
   "account_plan.numbers.blind_pct": 1.0,
   "account_plan.numbers.burn_mode.max_load_per_core": 1.5,
   "account_plan.numbers.burn_mode.min_at_risk_pts": 5.0,
@@ -157,7 +157,7 @@
     "why": "You're using too much Lukas account from here, I see a dense stream heading to Lands - Light on the Ops interface. Only 3% left. Those builders should move to Steven account and use Codex/Gemini as much as possible as an orchestration agent."
    }
   ],
-  "account_plan.rev": 100,
+  "account_plan.rev": 102,
   "account_plan.steps": [
    {
     "leave": 1,
