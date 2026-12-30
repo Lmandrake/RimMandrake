@@ -38,7 +38,10 @@ namespace RimMandrake.Biomes
         const float ClockTurn = 7200f;                        // the clock starts again after two hours: a large number would lose its fine steps
 
         static readonly int ClockId = Shader.PropertyToID("_RMTime");
-        static Material boil, steam, milk, glass;
+        // One material for each shader and each look of the world map: a painted look brings its own colours. A material lives until Forget,
+        // because the old meshes are drawn until the planet has its new ones.
+        sealed class Moving { public string shader; public Material mat; }
+        static readonly Dictionary<string, Moving> moving = new Dictionary<string, Moving>();
 
         /// <summary>A shader of ours by its ShaderDef, or null on RimWorld 1.6.</summary>
         public static Shader Ours(string name)
@@ -46,32 +49,35 @@ namespace RimMandrake.Biomes
             return VersionControl.CurrentMajor > 1 || VersionControl.CurrentMinor >= 7 ? ShaderDatabase.LoadShader("World/" + name) : null;
         }
 
-        static Material Mat(ref Material m, string shader, int queue)
+        static Material Mat(string shader, int queue, string part, params string[][] fields)
         {
-            if (m != null) return m;
             Shader sh = Ours(shader);
             if (sh == null) return null;
-            m = new Material(sh) { renderQueue = queue };
-            return m;
+            RM_WorldLookTable.Look look = RM_WorldLooks.Chosen();
+            string key = shader + "/" + (look?.key ?? RM_WorldLooks.Today);
+            if (!moving.TryGetValue(key, out Moving m)) moving[key] = m = new Moving { shader = shader, mat = new Material(sh) };
+            m.mat.renderQueue = queue;
+            if (look != null) foreach (string[] f in fields) m.mat.SetVector(f[0], RM_WorldLooks.V(look[part].Colour(f[1]), look[part].Num(f[2])));
+            return m.mat;
         }
+
+        public static Material lookSea;                       // the sea of the chosen look (RM_WorldLooks): its surf moves where the sea boils
+
+        public static bool Boils(BiomeDef b) => b != null && Array.IndexOf(boilBiomes.Replace(" ", "").Split(','), b.defName) >= 0;
 
         /// <summary>Once per drawn frame of the planet, before its layers are drawn.</summary>
         static void DrawPrefix()
         {
-            if (boil == null && steam == null && milk == null && glass == null) return;
             float now = clockHold >= 0f ? clockHold : (Time.realtimeSinceStartup * clockSpeed) % ClockTurn;
-            SetClock(boil, now, 1f);
-            SetClock(steam, now, RM_BiomesSettings.worldScaldSteam);
-            SetClock(milk, now, RM_BiomesSettings.worldGreyMilkStrength);
-            SetClock(glass, now, 1f);
+            if (lookSea != null) lookSea.SetFloat(ClockId, now);
+            foreach (Moving m in moving.Values)
+            {
+                float strength = m.shader == Steam ? RM_BiomesSettings.worldScaldSteam : m.shader == Milk ? RM_BiomesSettings.worldGreyMilkStrength : 1f;
+                m.mat.SetFloat(ClockId, now);
+                m.mat.color = new Color(1f, 1f, 1f, strength);
+            }
         }
-
-        static void SetClock(Material m, float now, float strength)
-        {
-            if (m == null) return;
-            m.SetFloat(ClockId, now);
-            m.color = new Color(1f, 1f, 1f, strength);
-        }
+        const string Boil = "RM_WorldScaldBoil", Steam = "RM_WorldScaldSteam", Milk = "RM_WorldGreyMilk", Glass = "RM_WorldTwilightPanes";
 
         public static void Patch(Harmony h)
         {
@@ -82,20 +88,22 @@ namespace RimMandrake.Biomes
         /// <summary>Forget the materials, so that a changed tunable takes effect (RM_WorldLook.Set).</summary>
         public static void Forget()
         {
-            foreach (Material m in new[] { boil, steam, milk, glass }) if (m != null) UnityEngine.Object.Destroy(m);
-            boil = steam = milk = glass = null;
+            foreach (Moving m in moving.Values) if (m.mat != null) UnityEngine.Object.Destroy(m.mat);
+            moving.Clear();
         }
 
         public static string BuildScald(PlanetLayer pl, List<LayerSubMesh> mine)
         {
-            Material water = Mat(ref boil, "RM_WorldScaldBoil", waterQueue), air = Mat(ref steam, "RM_WorldScaldSteam", steamQueue);
-            if (air != null) air.renderQueue = RM_WorldLooks.Chosen() != null ? RM_WorldLooks.steamQueue : steamQueue;    // over the ground of a chosen look
+            Material water = Mat(Boil, waterQueue, "boil", new[] { "_Trough", "trough", "coastCover" }, new[] { "_Water", "water", "cover" },
+                new[] { "_Swell", "swell", "cover" }, new[] { "_Foam", "foam", "foamStrength" });
+            Material air = Mat(Steam, RM_WorldLooks.Chosen() != null ? RM_WorldLooks.steamQueue : steamQueue, "boil",    // over the ground of a chosen look
+                new[] { "_Lit", "steam", "steamStrength" }, new[] { "_Shade", "steamShade", "steamAtCoast" });
             return water == null || air == null ? "boil: needs RimWorld 1.7" : "boil: " + Build(pl, mine, boilBiomes, water, air);
         }
 
         public static string BuildGrey(PlanetLayer pl, List<LayerSubMesh> mine)
         {
-            Material water = Mat(ref milk, "RM_WorldGreyMilk", waterQueue);
+            Material water = Mat(Milk, waterQueue, null);
             if (water == null) return "milk: needs RimWorld 1.7";
             foreach (string bed in new[] { "SaltMounds", "SaltCrystals" })      // the crust on the bed of the sea
             {
@@ -108,7 +116,7 @@ namespace RimMandrake.Biomes
 
         public static string BuildTwilight(PlanetLayer pl, List<LayerSubMesh> mine)
         {
-            Material water = Mat(ref glass, "RM_WorldTwilightPanes", waterQueue);
+            Material water = Mat(Glass, waterQueue, null);
             if (water == null) return "glass: needs RimWorld 1.7";
             water.SetVector("_Panes", Four(panes));
             water.SetVector("_Glass", Four(paneLight));

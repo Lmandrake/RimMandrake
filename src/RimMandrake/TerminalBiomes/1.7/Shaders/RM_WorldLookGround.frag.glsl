@@ -26,7 +26,7 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
     vec4 _Slope;    // @default = vec4(0.95, 0.0, 1.0, 0.45)        shade on woods; bare rock in woods on hills, on mountains; pale crests
     vec4 _RockEdge; // @default = vec4(1.6, 2.2, 0.0, 0.0)          the slope decides where rock colours meet; crisp
     vec4 _Foot;     // @default = vec4(0.0, 0.0, 0.0, 0.42)         shade at the foot of high ground; w = strength
-    vec4 _FootAt;   // @default = vec4(0.11, 5.0, 0.0, 0.0)         how far it falls, in tiles; how soft (mip level); fine detail drawn stronger
+    vec4 _FootAt;   // @default = vec4(0.11, 5.0, 0.0, 1.0)         how far it falls, in tiles; how soft (mip level); fine detail drawn stronger; from far away the ranges are drawn so many times larger
     vec4 _Dust;     // @default = vec4(0.87, 0.62, 0.39, 0.0)       w = strength
     vec4 _Beach;    // @default = vec4(0.77, 0.71, 0.56, 0.5)       w = strength
     vec4 _Coast;    // @default = vec4(0.24, 0.075, 0.16, 0.0)      land begins at this share; how ragged; width of the beach
@@ -79,6 +79,13 @@ vec4 pictureAt(sampler2D t, float tiles)
         c.rgb *= clamp(1.0 + uMaterial._FootAt.z * (lookLum(c.rgb) / max(lookLum(far), 0.02) - 1.0), 0.4, 1.8);
     }
     return c;
+}
+
+vec4 farther(sampler2D t, float tiles, float away)
+{
+    if (away <= 0.0) return pictureAt(t, tiles);
+    vec4 far = pictureAt(t, tiles * uMaterial._FootAt.w);
+    return away >= 1.0 ? far : mix(pictureAt(t, tiles), far, away);
 }
 
 // The height of a range a little way toward the sun, out of focus: what stands there throws its shade here.
@@ -177,15 +184,16 @@ void main()
 
     float woods = dot(q, vec3(uMaterial._Kind0.y, uMaterial._Kind1.y, uMaterial._Kind2.y));
     vec2 shift = vec2(-uMaterial._FootAt.x, 0.0);
+    float away = uMaterial._FootAt.w > 1.0 ? smoothstep(0.018, 0.032, px) : 0.0;              // from far away the strokes of a pen are lost: larger ranges keep them
     if (vHigh.x > 0.02)
-        range(img, pictureAt(_Hills, uMaterial._Tile.y), vHigh.x, heightAt(_Hills, uMaterial._Tile.y, shift, uMaterial._FootAt.y), uMaterial._HillsMean.rgb,
+        range(img, farther(_Hills, uMaterial._Tile.y, away), vHigh.x, heightAt(_Hills, uMaterial._Tile.y, shift, uMaterial._FootAt.y), uMaterial._HillsMean.rgb,
               uMaterial._Slope.y, q, woods, uMaterial._HillTone0.rgb, uMaterial._HillTone1.rgb, uMaterial._HillTone2.rgb);
     if (vHigh.y > 0.02)
-        range(img, pictureAt(_Mountains, uMaterial._Tile.z), vHigh.y, heightAt(_Mountains, uMaterial._Tile.z, shift, uMaterial._FootAt.y), uMaterial._MountainsMean.rgb,
+        range(img, farther(_Mountains, uMaterial._Tile.z, away), vHigh.y, heightAt(_Mountains, uMaterial._Tile.z, shift, uMaterial._FootAt.y), uMaterial._MountainsMean.rgb,
               uMaterial._Slope.z, q, woods, uMaterial._MountainTone0.rgb, uMaterial._MountainTone1.rgb, uMaterial._MountainTone2.rgb);
 
     if (vShare.w > 0.0)
-        img = mix(img, uMaterial._Beach.rgb, uMaterial._Beach.w * (1.0 - smoothstep(0.0, uMaterial._Coast.z, land - shore)));
+        img = mix(img, uMaterial._Beach.rgb, uMaterial._Beach.w * (1.0 - smoothstep(0.0, max(uMaterial._Coast.z, wide * 2.2), land - shore)));
 
     img = lookGrade(img, uMaterial._Grade, uMaterial._Cast.rgb, uMaterial._Dark);
     if (uMaterial._Dust.w > 0.0)                                                            // haze lies in the light, over all, and thickest over the shade

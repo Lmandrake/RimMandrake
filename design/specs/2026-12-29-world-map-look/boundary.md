@@ -19,6 +19,11 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - The planet is covered by 72 flat charts that melt into each other. On each chart the sun stands on the side from which the pictures of
   the ranges are lit.
 - The layers of the game for hills, roads, rivers and mapped landmarks still build. Their meshes are not drawn while a look is chosen.
+- Roads and rivers have a least width in pixels, so they stay readable, and thin, when the whole globe is seen.
+- The boiling Scald (`design/specs/2026-12-29-world-sea-looks/boundary.md`) lies over the sea of a look in the look's own colours (`<boil>`).
+- The names of lands and seas take the ink of the look (`<names>`): dark on the paper and on the pale Scald, the game's own white elsewhere.
+- Where the sea boils, the surf at its coast moves with it (the clock of `RM_WorldSeaLooks`). In Explorer's chart the sea has ink lines that follow the
+  coast, and far away the ranges are drawn larger, so that the strokes of the pen stay strokes.
 - `Textures/World/Looks` of the repo ships as `WorldLooks/<Look>/` of the mod, outside `Textures/`: the game takes in each file of a
   `Textures/` folder at start. `landform_sheets.json` ships as `WorldLooks/landforms.xml`.
 

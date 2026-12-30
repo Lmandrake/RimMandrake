@@ -103,6 +103,7 @@ namespace RimMandrake.Biomes
                 harmony.Patch(target, postfix: new HarmonyMethod(typeof(RM_WorldLook), nameof(RegeneratePostfix)));
                 RM_WorldSeaLooks.Patch(harmony);
                 RM_WorldLooks.Patch(harmony);
+                RM_WorldLookNames.Patch(harmony);
             }
             catch (Exception e)
             {

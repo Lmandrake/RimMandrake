@@ -47,6 +47,7 @@ namespace RimMandrake.Biomes
             public readonly Dictionary<string, float[]> water = new Dictionary<string, float[]>();
             public readonly Dictionary<string, Node> riverKind = new Dictionary<string, Node>(), roadKind = new Dictionary<string, Node>();
             public readonly Dictionary<string, float[]> riverOver = new Dictionary<string, float[]>();
+            public readonly Dictionary<string, Node> nameOver = new Dictionary<string, Node>();
             public Node this[string name] => part.TryGetValue(name, out Node n) ? n : new Node(key + "/" + name, null);
             public bool Has(string name) => part.ContainsKey(name);
         }
@@ -83,12 +84,13 @@ namespace RimMandrake.Biomes
                     if (n.Name == "biome") l.biome[def] = new Node(l.key + "/" + def, n);
                     else if (n.Name == "water") l.water[def] = new Node(l.key + "/" + def, n).Colour("colour");
                     else l.part[n.Name] = new Node(l.key + "/" + n.Name, n);
-                    if (n.Name != "rivers" && n.Name != "roads") continue;
+                    if (n.Name != "rivers" && n.Name != "roads" && n.Name != "names") continue;
                     foreach (XmlNode k in n.ChildNodes)
                     {
                         if (k.NodeType != XmlNodeType.Element) continue;
                         var kn = new Node(l.key + "/" + n.Name + "/" + k.Name, k);
-                        if (k.Name == "kind") (n.Name == "rivers" ? l.riverKind : l.roadKind)[kn.Text("def")] = kn;
+                        if (n.Name == "names") l.nameOver[kn.Text("biome")] = kn;
+                        else if (k.Name == "kind") (n.Name == "rivers" ? l.riverKind : l.roadKind)[kn.Text("def")] = kn;
                         else if (k.Name == "over") l.riverOver[kn.Text("biome")] = kn.Colour("colour");
                     }
                 }

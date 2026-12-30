@@ -19,7 +19,7 @@ PART = os.path.join(os.path.dirname(HERE), "TerminalBiomes")
 SHADERS = os.path.join(PART, "1.7", "Shaders")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 LOOKS, MOD, FACE = "RM_WorldSeaLooks.cs", "RM_BiomesMod.cs", "RM_WorldTerrainShader.cs"
-MOVING = ("RM_WorldScaldBoil", "RM_WorldScaldSteam", "RM_WorldGreyMilk", "RM_WorldTwilightPanes")
+MOVING = ("RM_WorldScaldBoil", "RM_WorldScaldSteam", "RM_WorldGreyMilk", "RM_WorldTwilightPanes", "RM_WorldLookSea")
 PICTURES = os.path.join(PART, "Textures", "World", "RM_SeaBeds")
 
 
@@ -29,7 +29,7 @@ def read(p):
 
 
 def load():
-    f = {n: read(os.path.join(SRC, n)) for n in (LOOKS, MOD, FACE, "RM_WorldLook.cs")}
+    f = {n: read(os.path.join(SRC, n)) for n in (LOOKS, MOD, FACE, "RM_WorldLook.cs", "RM_WorldLooks.cs")}
     f.update({n: read(os.path.join(SHADERS, n)) for n in os.listdir(SHADERS)})
     f["pictures"] = " ".join(sorted(in_git_or_disk(PICTURES)))
     f["defs"] = read(os.path.join(PART, "1.7", "Defs", "ShaderDefs", "RM_WorldSeas.xml"))
@@ -47,10 +47,10 @@ def programs(f):
     return {d.findtext("defName"): d.find("shaderProgram") for d in ET.fromstring(f["defs"].encode()).findall("ShaderDef")}
 
 
-def t_looks_ship_off(f):
+def t_shipped_switches(f):
     reset = f[MOD].split("public static void ResetWorldLook()")[1].split("}")[0]
     bad = []
-    for name, want in (("worldScaldBoils", "false"), ("worldGreyMilk", "false"), ("worldSeaFaces", "true"), ("worldTwilightGlass", "true")):
+    for name, want in (("worldScaldBoils", "true"), ("worldGreyMilk", "false"), ("worldSeaFaces", "true"), ("worldTwilightGlass", "true")):
         if "public static bool %s = %s;" % (name, want) not in f[MOD]:
             bad.append("%s does not ship %s" % (name, want))
         if "%s = %s;" % (name, want) not in reset:
@@ -90,8 +90,10 @@ def t_real_clock(f):
     bad = []
     if "Time.realtimeSinceStartup" not in f[LOOKS] or re.search(r"TicksGame|\bGameSeconds\b", f[LOOKS]):
         bad.append("the clock of the looks is not the real one: they would stand still while the game is paused")
-    if not re.search(r"\bm\.SetFloat\(\s*ClockId\s*,\s*now\s*\)\s*;", re.sub(r"//.*", "", f[LOOKS])):
-        bad.append("SetClock does not write the current time to the material")
+    if not re.search(r"\bm\.mat\.SetFloat\(\s*ClockId\s*,\s*now\s*\)\s*;", re.sub(r"//.*", "", f[LOOKS])):
+        bad.append("DrawPrefix does not write the current time to the material")
+    if "lookSea.SetFloat(ClockId, now);" not in f[LOOKS] or "RM_WorldSeaLooks.lookSea = m;" not in f["RM_WorldLooks.cs"]:
+        bad.append("the surf of a chosen look has no clock: it stands still beside the boiling water")
     if "nameof(WorldRenderer.DrawWorldLayers)" not in f[LOOKS] or "RM_WorldSeaLooks.Patch(" not in f["RM_WorldLook.cs"]:
         bad.append("nothing sets the clock in each drawn frame")
     return bad
@@ -192,13 +194,14 @@ def t_dll_built_from_source():
 
 
 MUTANTS = (  # (the check that must go red, file, old, new)
-    (t_looks_ship_off, MOD, "public static bool worldScaldBoils = false;", "public static bool worldScaldBoils = true;"),
-    (t_looks_ship_off, MOD, 'Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", false);', ""),
+    (t_shipped_switches, MOD, "public static bool worldScaldBoils = true;", "public static bool worldScaldBoils = false;"),
+    (t_shipped_switches, MOD, 'Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", false);', ""),
     (t_every_shader_is_there, "defs", "RM_WorldGreyMilk.frag.glsl", "RM_WorldGreyMilks.frag.glsl"),
     (t_every_shader_is_there, "RM_WorldScaldBoil.frag.glsl", '#include "RM_WorldSeaNoise.glsl"', '#include "RM_WorldNoise.glsl"'),
     (t_every_shader_is_there, LOOKS, '"RM_WorldScaldSteam"', '"RM_WorldScaldStem"'),
     (t_the_clock_reaches_the_shader, "RM_WorldScaldSteam.frag.glsl", "float _RMTime;", "float _RMSeconds;"),
-    (t_real_clock, LOOKS, "m.SetFloat(ClockId, now);", ""),
+    (t_real_clock, LOOKS, "m.mat.SetFloat(ClockId, now);", ""),
+    (t_real_clock, "RM_WorldLooks.cs", "RM_WorldSeaLooks.lookSea = m;", ""),
     (t_real_clock, LOOKS, "Time.realtimeSinceStartup", "Find.TickManager.TicksGame / 60f"),
     (t_switches_redraw, MOD, '+ "/" + RM_BiomesSettings.worldSeaFaces', ""),
     (t_switches_redraw, "RM_WorldLook.cs", "if (RM_BiomesSettings.worldGreyMilk) ", ""),
@@ -218,7 +221,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 
 def main():
     f = load()
-    checks = (t_looks_ship_off, t_every_shader_is_there, t_the_clock_reaches_the_shader, t_real_clock, t_switches_redraw,
+    checks = (t_shipped_switches, t_every_shader_is_there, t_the_clock_reaches_the_shader, t_real_clock, t_switches_redraw,
               t_sea_face_has_no_depth, t_noise_has_no_cuts, t_old_game_loads_nothing_of_this, t_descending_sea_ramps,
               t_the_bed_of_salt_has_its_pictures, t_panes_end_where_they_began)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]

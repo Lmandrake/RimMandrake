@@ -30,6 +30,10 @@ floating panes of stained glass that partially overlap."
   255 on average, and in the painted looks (From orbit is the one that ships) nothing was drawn.
 - Of the shaders for the world, only `Clouds` moves, and it is transparent on the selected planet layer.
 
+- The colours of the boiling water and its steam are fields of the shaders. Today's look uses their defaults; a painted look brings its own in
+  `<boil>` of `looks.xml`, with how much of the sea under it the water covers in the middle and at the coast, where the shoreline of the look
+  shows through.
+
 ## What it costs (measured 2026-12-29, ArchSmall, RTX 5080, window 2494x1658, both looks on against today's look)
 
 - Building the meshes, once at each redraw of the planet: boil 7 ms (312 tiles and 79 shore tiles), milk 8 ms (472 tiles). The swirls
@@ -40,7 +44,7 @@ floating panes of stained glass that partially overlap."
 
 ## ACCEPTS
 
-- Mod Settings of Baroque Biomes: `worldScaldBoils` (off), `worldScaldSteam` (0 to 1), `worldGreyMilk` (off),
+- Mod Settings of Baroque Biomes: `worldScaldBoils` (on), `worldScaldSteam` (0 to 1), `worldGreyMilk` (off),
   `worldGreyMilkStrength` (0.2 to 1), `worldSeaFaces` (on).
 - `RM_WorldSeaLooks.Switch(look, value)` by the bridge (`jawa/static_call`): `boil`, `milk`, `glass` or `faces` with `true` or `false`, and
   `clock` with a second to hold for a picture, or `-1`. The four switches are saved in Mod Settings, the clock is not.
@@ -55,7 +59,8 @@ floating panes of stained glass that partially overlap."
 
 ## PROMISES
 
-- **looks-ship-off.** The boil and the milk are off by default and after a reset; the glass and the sea faces are on.
+- **shipped-switches.** By default and after a reset the Scald boils (the user, 2026-12-30: "I love the New look with roiling bubbles."), the
+  milk of the Grey Sea is off, and the glass and the sea faces are on.
 - **every-shader-is-there.** Each `ShaderDef` names files that exist, each file it includes exists, and each shader that the C# asks
   for by name has its `ShaderDef`.
 - **the-clock-reaches-the-shader.** The uniform that the C# sets is declared by each of the moving shaders.

@@ -29,7 +29,7 @@ PART = os.path.join(RM, "TerminalBiomes", "1.7")
 PICS = os.path.join(HERE, "Textures", "World", "Looks")
 SHEETS = os.path.join(ROOT, "design", "specs", "2026-12-29-world-map-look", "landform_sheets.json")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
-LOOKS, TABLE, PATHS, MOD, LOOK = "RM_WorldLooks.cs", "RM_WorldLookTable.cs", "RM_WorldLookPaths.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs"
+LOOKS, TABLE, PATHS, MOD, LOOK, SEAS, NAMES = "RM_WorldLooks.cs", "RM_WorldLookTable.cs", "RM_WorldLookPaths.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldSeaLooks.cs", "RM_WorldLookNames.cs"
 
 
 def read(p):
@@ -38,7 +38,7 @@ def read(p):
 
 
 def load():
-    f = {n: read(os.path.join(SRC, n)) for n in (LOOKS, TABLE, PATHS, MOD, LOOK)}
+    f = {n: read(os.path.join(SRC, n)) for n in (LOOKS, TABLE, PATHS, MOD, LOOK, SEAS, NAMES)}
     f.update({os.path.basename(p): read(p) for p in glob.glob(os.path.join(PART, "Shaders", "RM_World*.glsl"))})
     f["defs"] = read(os.path.join(PART, "Defs", "ShaderDefs", "RM_WorldLooks.xml"))
     f["looks"] = read(os.path.join(HERE, "WorldLooks", "looks.xml"))
@@ -81,7 +81,7 @@ def t_one_choice_of_five(f):
 
 def t_a_look_is_data(f):
     keys = [k.get("key") for k in looks(f)]
-    bad = ["%s names the look %s in its code" % (n, k) for n in (LOOKS, TABLE, PATHS, LOOK, MOD) for k in keys
+    bad = ["%s names the look %s in its code" % (n, k) for n in (LOOKS, TABLE, PATHS, LOOK, MOD, SEAS, NAMES) for k in keys
            if '"%s"' % k in re.sub(r"DefaultMapLook = [^;]*;", "", bare(f[n]))]
     default = re.search(r'const string DefaultMapLook = (?:RM_WorldLooks\.(Today)|"(\w+)");', f[MOD])
     if not default or not (default.group(1) or default.group(2) in keys):
@@ -104,6 +104,10 @@ def needs(f):
                         out.setdefault(("roads", key), n)
             for p, key in re.findall(r'look\["(\w+)"\]\.(?:Num|Colour)\("(\w+)"\)', body):
                 out.setdefault((p, key), n)
+    for body in re.split(r"\bMat\(", bare(f[SEAS]))[1:]:                    # new[] { "_Field", "colour", "number" } of <boil>
+        part = re.search(r',\s*"(boil)"', body)
+        for colour, number in re.findall(r'new\[\] \{ "_\w+", "(\w+)", "(\w+)" \}', body) if part else ():
+            out[(part.group(1), colour)] = out[(part.group(1), number)] = SEAS
     for h in "2345":
         out[("hills", "h" + h)] = out[("mountains", "h" + h)] = LOOKS
     return out
@@ -131,12 +135,16 @@ def t_every_number_is_there(f):
                 for over in node.findall("over"):
                     if over.get("colour") is None:
                         bad.append("%s: <%s><over biome=%r> has no colour" % (look.get("key"), part, over.get("biome")))
+        names = look.find("names")
+        for ink in [] if names is None else [names] * (names.get("colour") is not None) + names.findall("over"):
+            if ink.get("colour") is None or ink.get("strength") is None:
+                bad.append("%s: the ink of a name (%s) has no colour or no strength" % (look.get("key"), ink.get("biome", "all")))
         for water in look.findall("water"):
             if water.get("colour") is None:
                 bad.append("%s: <water def=%r> has no colour" % (look.get("key"), water.get("def")))
         for e in look.iter():
             for k, v in e.attrib.items():
-                if k in ("colour", "tint", "rock", "bank", "near", "deep", "surf", "beach", "lines", "glint") and not (e.tag == "landforms" and k == "tint") and not re.fullmatch(r"\d{1,3}(,\d{1,3}){2}", v):
+                if k in ("colour", "tint", "rock", "bank", "near", "deep", "surf", "beach", "lines", "glint", "trough", "swell", "foam", "steam", "steamShade") and not (e.tag == "sea" and k == "swell") and not (e.tag == "landforms" and k == "tint") and not re.fullmatch(r"\d{1,3}(,\d{1,3}){2}", v):
                     bad.append("%s: <%s %s=%r> is no colour" % (look.get("key"), e.tag, k, v))
     return bad
 
@@ -164,6 +172,8 @@ def t_every_shader_gets_its_numbers(f):
         body = cs.split('NewMaterial("%s"' % name)[-1].split("NewMaterial(")[0]
         for x in fields:
             stem = x.rstrip("012")
+            if x == "_RMTime" and "RM_WorldSeaLooks.lookSea = m;" in body:      # the clock of the seas: selftest_world_sea_looks.py, t_real_clock
+                continue
             if x == "_Color" or x == "_MainTex" and '"_MainTex"' in body:
                 continue
             if not re.search(r'Set(?:Vector|Texture|Float)\("(?:%s"|%s" \+ i)' % (x, stem), body) and not (x in ("_Grade", "_Cast", "_Dark") and "Grade(m, " in body):
@@ -211,15 +221,13 @@ def t_every_ground_has_a_colour(f):
     known = {k.get("def") for look in looks(f) for k in look.findall("biome")}
     bad = [] if len(ours & known) >= 20 else ["only %d of our biomes are found: this check has gone blind" % len(ours & known)]
     bad += ["the looks name %s, and no mod of ours has this biome" % b for b in sorted(known - ours)]
-    have_pics = ground_pictures()
-    rows = [{b.get("def"): b for b in look.findall("biome")} for look in looks(f)]
-    for look, row in zip(looks(f), rows):
-        for b in sorted(ours):
-            have = (look.get("key"), b) in have_pics
-            if b not in row and not have:
+    for look in looks(f):
+        row = {b.get("def"): b for b in look.findall("biome")}
+        for b in sorted(ours):              # with a picture too: a look whose picture is lost is drawn in this colour
+            if b not in row:
                 bad.append("%s says nothing of %s" % (look.get("key"), b))
-            elif not have and row[b].get("colour") is None:
-                bad.append("%s: %s has no picture and no colour" % (look.get("key"), b))
+            elif row[b].get("colour") is None:
+                bad.append("%s: %s has no colour" % (look.get("key"), b))
     return bad
 
 
@@ -442,7 +450,7 @@ def t_dll_built_from_source():
             return ["the committed DLL is not the one its .srchash stamped"]
     have = {os.path.basename(r[1]): r[0] for r in rows if r[0] != "#"}
     bad = []
-    for n in (LOOKS, TABLE, PATHS, MOD, LOOK):
+    for n in (LOOKS, TABLE, PATHS, MOD, LOOK, SEAS, NAMES):
         with open(os.path.join(SRC, n), "rb") as fh:
             if have.get(n) != hashlib.sha256(fh.read()).hexdigest():
                 bad.append("the DLL was not built from this %s: run winbuild.py" % n)
@@ -457,6 +465,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_a_look_is_data, LOOKS, 'if (!look.Has("paper"))', 'if (look.key != "Chart")'),
     (t_every_number_is_there, "looks", ' crisp="', ' crips="'),
     (t_every_number_is_there, "looks", "<foot ", "<feet "),
+    (t_every_number_is_there, "looks", re.compile(r'(<over biome="RM_TheScald" colour="[^"]*") strength="[^"]*"'), r"\1"),
+    (t_every_number_is_there, "looks", ' steamAtCoast="', ' steamCoast="'),
     (t_every_number_is_there, "looks", ' h3="', ' h9="'),
     (t_every_number_is_there, "looks", re.compile(r'<kind def="Creek" width="[^"]*"/>'), '<kind def="Creek"/>'),
     (t_every_number_is_there, "looks", re.compile(r'<water def="RM_TheScald" colour="[^"]*"/>'), '<water def="RM_TheScald"/>'),

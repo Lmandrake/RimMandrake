@@ -84,7 +84,7 @@ namespace RimMandrake.Biomes
 
         // THE SCALD BOILS, THE GREY SEA IS MILK (RM_WorldSeaLooks.cs, his words of 2026-12-29). Each off until he has seen it.
         // The strengths need no redraw. Looks only. Applies at once. RimWorld 1.7 only.
-        public static bool worldScaldBoils = false;
+        public static bool worldScaldBoils = true;
         public static float worldScaldSteam = 1f;
         public static bool worldGreyMilk = false;
         public static float worldGreyMilkStrength = 1f;
@@ -134,7 +134,7 @@ namespace RimMandrake.Biomes
             worldBiomeSwirls = true;
             worldChillUnlit = true;
             worldTwilightGlass = true;
-            worldScaldBoils = false;
+            worldScaldBoils = true;
             worldScaldSteam = 1f;
             worldGreyMilk = false;
             worldGreyMilkStrength = 1f;
@@ -179,7 +179,7 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref worldBiomeSwirls, "worldBiomeSwirls", true);
             Scribe_Values.Look(ref worldChillUnlit, "worldChillUnlit", true);
             Scribe_Values.Look(ref worldTwilightGlass, "worldTwilightGlass", true);
-            Scribe_Values.Look(ref worldScaldBoils, "worldScaldBoils", false);
+            Scribe_Values.Look(ref worldScaldBoils, "worldScaldBoils", true);
             Scribe_Values.Look(ref worldScaldSteam, "worldScaldSteam", 1f);
             Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", false);
             Scribe_Values.Look(ref worldGreyMilkStrength, "worldGreyMilkStrength", 1f);
@@ -442,7 +442,7 @@ namespace RimMandrake.Biomes
                 list.CheckboxLabeled("Planet: the Scald boils [now]", ref RM_BiomesSettings.worldScaldBoils,
                     "On the world map, the Scald boils: water wells up, bubbles swell and burst, foam gathers, and white steam drifts "
                     + "over the sea and its shore. Calm at the margin, wild over the deep. It moves while the game is paused "
-                    + "too.\n\nLooks only. Default: off. Takes effect at once (the planet redraws). Needs RimWorld 1.7.");
+                    + "too.\n\nLooks only. Default: on. Takes effect at once (the planet redraws). Needs RimWorld 1.7.");
                 if (RM_BiomesSettings.worldScaldBoils)
                     RM_BiomesSettings.worldScaldSteam = list.SliderLabeled("    Steam over the Scald: "
                         + RM_BiomesSettings.worldScaldSteam.ToStringPercent() + " (default 100%)", RM_BiomesSettings.worldScaldSteam, 0f, 1f, 0.5f,

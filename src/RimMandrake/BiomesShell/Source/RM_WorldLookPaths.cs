@@ -61,6 +61,7 @@ namespace RimMandrake.Biomes
             float[] plain = node.Colour("colour");
             int seed = river ? 1 : 11;
             var pts = new List<Vector3>();
+            var turn = new Vector3[2];               // the way the curve runs at its first and at its last point
             foreach (KeyValuePair<int, List<Link>> kv in all)
             {
                 int t = kv.Key;
@@ -72,19 +73,19 @@ namespace RimMandrake.Biomes
                 if (ls.Count == 1)
                 {
                     Vector3 m = side(ls[0]);
-                    Curve(pts, m, (m + c) * 0.5f, c, HalfSteps);
-                    Strip(g, bank, body, pts, bend, seed, reach, ls[0].wide, ls[0].wide, Mix(colour(t, ls[0]), colour(ls[0].to, ls[0])), colour(t, ls[0]), colour(t, ls[0]), true, river, g.sea[t]);
+                    Curve(pts, turn, m, (m + c) * 0.5f, c, HalfSteps);
+                    Strip(g, bank, body, pts, turn, bend, seed, reach, ls[0].wide, ls[0].wide, Mix(colour(t, ls[0]), colour(ls[0].to, ls[0])), colour(t, ls[0]), colour(t, ls[0]), true, river, g.sea[t]);
                     continue;
                 }
                 Vector3 a = side(ls[0]), b = side(ls[1]);
-                Curve(pts, a, c, b, Steps);
+                Curve(pts, turn, a, c, b, Steps);
                 Vector3 joint = (a + 2f * c + b) * 0.25f;
-                Strip(g, bank, body, pts, bend, seed, reach, ls[0].wide, ls[1].wide, Mix(colour(t, ls[0]), colour(ls[0].to, ls[0])), colour(t, ls[0]), Mix(colour(t, ls[1]), colour(ls[1].to, ls[1])), false, river, g.sea[t]);
+                Strip(g, bank, body, pts, turn, bend, seed, reach, ls[0].wide, ls[1].wide, Mix(colour(t, ls[0]), colour(ls[0].to, ls[0])), colour(t, ls[0]), Mix(colour(t, ls[1]), colour(ls[1].to, ls[1])), false, river, g.sea[t]);
                 for (int i = 2; i < ls.Count; i++)
                 {
                     Vector3 m = side(ls[i]);
-                    Curve(pts, m, (m + c) * 0.5f, joint, HalfSteps);
-                    Strip(g, bank, body, pts, bend, seed, reach, ls[i].wide, ls[i].wide, Mix(colour(t, ls[i]), colour(ls[i].to, ls[i])), colour(t, ls[i]), colour(t, ls[0]), false, river, g.sea[t]);
+                    Curve(pts, turn, m, (m + c) * 0.5f, joint, HalfSteps);
+                    Strip(g, bank, body, pts, turn, bend, seed, reach, ls[i].wide, ls[i].wide, Mix(colour(t, ls[i]), colour(ls[i].to, ls[i])), colour(t, ls[i]), colour(t, ls[0]), false, river, g.sea[t]);
                 }
             }
             bank.Close();
@@ -94,7 +95,7 @@ namespace RimMandrake.Biomes
         static Material PathMaterial(RM_WorldLooks.Globe g, RM_WorldLookTable.Node n, bool bank, int queue)
         {
             Material m = RM_WorldLooks.NewMaterial("RM_WorldLookPath", queue);
-            m.SetVector("_Tile", new Vector4(g.tile * g.radius, bank ? 1f : 0f, 0f, 0f));
+            m.SetVector("_Tile", new Vector4(g.tile * g.radius, bank ? 1f : 0f, n.Num("least"), n.Num("faint")));
             m.SetVector("_Bank", RM_WorldLooks.V(n.Colour("bank"), n.Num("bankStrength")));
             m.SetVector("_Body", new Vector4(n.Num("strength"), n.Num("wander"), n.Num("vary"), n.Num("middle")));
             m.SetVector("_Wear", new Vector4(n.Num("worn", 0f), n.Num("soft"), n.Num("bankWidth"), 0f));
@@ -104,8 +105,9 @@ namespace RimMandrake.Biomes
 
         static float[] Mix(float[] a, float[] b) => new[] { (a[0] + b[0]) * 0.5f, (a[1] + b[1]) * 0.5f, (a[2] + b[2]) * 0.5f };
 
-        static void Curve(List<Vector3> pts, Vector3 a, Vector3 b, Vector3 c, int steps)
+        static void Curve(List<Vector3> pts, Vector3[] turn, Vector3 a, Vector3 b, Vector3 c, int steps)
         {
+            turn[0] = b - a; turn[1] = c - b;
             pts.Clear();
             for (int i = 0; i < steps; i++)
             {
@@ -124,7 +126,7 @@ namespace RimMandrake.Biomes
             return p + (away * x + across * y) * (bend * g.tile);
         }
 
-        static void Strip(RM_WorldLooks.Globe g, RM_WorldLooks.Sheet bank, RM_WorldLooks.Sheet body, List<Vector3> pts, float bend, int seed, float reach, float w0, float w1,
+        static void Strip(RM_WorldLooks.Globe g, RM_WorldLooks.Sheet bank, RM_WorldLooks.Sheet body, List<Vector3> pts, Vector3[] turn, float bend, int seed, float reach, float w0, float w1,
                           float[] c0, float[] cm, float[] c1, bool end, bool river, bool sea)
         {
             if (bank.Full) { bank.Close(); body.Close(); }
@@ -139,8 +141,11 @@ namespace RimMandrake.Biomes
                 float[] a = s < 0.5f ? c0 : cm, b = s < 0.5f ? cm : c1;
                 float k = s < 0.5f ? s * 2f : s * 2f - 1f;
                 Color32 col = new Color(Mathf.Lerp(a[0], b[0], k), Mathf.Lerp(a[1], b[1], k), Mathf.Lerp(a[2], b[2], k), 1f);
-                Vector3 along = p[Mathf.Min(n - 1, i + 1)] - p[Mathf.Max(0, i - 1)], up = p[i].normalized, side = Vector3.Cross(up, along).normalized;
-                float outTo = half * 1.5f + reach + 0.03f;
+                // At an end the way comes from the link, not from the last step: two tiles then cut their strips along one line, and no
+                // wedge of ground shows where they meet.
+                Vector3 step = i == 0 ? turn[0] * 0.02f : turn[1] * 0.02f;
+                Vector3 along = i > 0 && i < n - 1 ? p[i + 1] - p[i - 1] : Moved(g, pts[i] + step, bend, seed) - Moved(g, pts[i] - step, bend, seed), up = p[i].normalized, side = Vector3.Cross(up, along).normalized;
+                float outTo = half * 1.5f + reach + 0.10f;
                 for (int k2 = -1; k2 <= 1; k2 += 2)
                 {
                     Vector3 v = (p[i] + side * (outTo * k2 * g.tile)) * (g.radius + lift);

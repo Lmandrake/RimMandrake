@@ -49,6 +49,7 @@
     <Compile Include="RM_WorldLookTable.cs" />
     <Compile Include="RM_WorldLooks.cs" />
     <Compile Include="RM_WorldLookPaths.cs" />
+    <Compile Include="RM_WorldLookNames.cs" />
     <Compile Include="RM_WorldPaths.cs" />
     <Compile Include="RM_WorldPathsDrawn.cs" />
     <Compile Include="RM_RiverGraph.cs" />

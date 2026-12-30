@@ -17,12 +17,14 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
     vec4 _Color;      // @color @default = vec4(1.0, 1.0, 1.0, 1.0)
+    vec4 _Lit;        // @default = vec4(0.935, 0.925, 0.895, 1.0)     w = strength
+    vec4 _Shade;      // @default = vec4(0.555, 0.610, 0.620, 0.55)    w = share of the steam that stays at the coast
     float _RMTime;    // @default = 0.0
 } uMaterial;
 
 // The breath of the Scald: white steam that rises in banks, drifts and tears. Here vColor.a already falls to 0 one tile inland.
-const vec3 Lit   = vec3(0.935, 0.925, 0.895);
-const vec3 Shade = vec3(0.555, 0.610, 0.620);
+#define Lit   uMaterial._Lit.rgb
+#define Shade uMaterial._Shade.rgb
 
 float bank(vec2 q, float t)
 {
@@ -40,6 +42,6 @@ void main()
     float toLight = bank(vUv + vec2(-0.28, 0.34), t);
     float lit = clamp(0.62 + (here - toLight) * 1.7, 0.0, 1.0);
     float high = smoothstep(0.05, 0.22, length(fwidth(vUv)));           // from high up the steam is what tells that the sea boils
-    float a = here * mix(0.50, 0.78, high) * mix(0.55, 1.0, smoothstep(0.0, 0.5, vColor.r));
+    float a = here * mix(0.50, 0.78, high) * mix(uMaterial._Shade.w, 1.0, smoothstep(0.0, 0.5, vColor.r)) * uMaterial._Lit.w;
     outColor = vec4(mix(Shade, Lit, lit) * uMaterial._Color.rgb * seaSunLight(normalize(vWorldPos), uFragment.SunDir.xyz), a * vColor.a * uMaterial._Color.a);
 }

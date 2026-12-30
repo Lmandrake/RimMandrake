@@ -125,6 +125,7 @@ namespace RimMandrake.Biomes
             foreach (Picture p in pictures.Values) if (p?.tex != null) UnityEngine.Object.Destroy(p.tex);
             pictures.Clear();
             picturesOf = null;
+            RM_WorldLookNames.Forget();
         }
 
         static Picture Must(string look, string name) => Get(look, name) ?? throw new FileNotFoundException("no picture " + look + "/" + name + ".dds in " + Folder);
@@ -421,11 +422,11 @@ namespace RimMandrake.Biomes
             string sea = BuildSea(g, look, charts, tris, mine);
             string forms = BuildForms(g, look, grounds, mine);
             string paths = RM_WorldLookPaths.Build(g, mine);
-            string paper = BuildPaper(g, look, charts, tris, mine);
+            string paper = BuildPaper(g, look, charts, tris, mine), names = RM_WorldLookNames.Read(g);
             drawnSignature = Signature(layer.planetLayer);
             long bytes = 0; int count = 0;
             foreach (Picture p in pictures.Values) if (p != null) { bytes += p.bytes; count++; }
-            lastInfo = "look " + look.key + ": " + tris.Count + " triangles, " + sheets.Count + " sets of " + order.Count + " biomes, " + sea + ", " + forms + ", " + paths + paper
+            lastInfo = "look " + look.key + ": " + tris.Count + " triangles, " + sheets.Count + " sets of " + order.Count + " biomes, " + sea + ", " + forms + ", " + paths + paper + ", " + names
                        + "; " + count + " pictures of " + (bytes / 1048576f).ToString("0.0") + " MB, " + vertices + " vertices, " + mats.Count + " materials; redraw "
                        + sw.ElapsedMilliseconds + " ms, of it " + read + " ms before the meshes";
             return lastInfo;
@@ -491,7 +492,7 @@ namespace RimMandrake.Biomes
             m.SetVector("_Slope", new Vector4(r.Num("woodsShade"), hn.Num("bareInWoods"), mn.Num("bareInWoods"), r.Num("crest")));
             m.SetVector("_RockEdge", new Vector4(r.Num("rockBite"), r.Num("rockCrisp"), 0f, 0f));
             m.SetVector("_Foot", V(f.Colour("colour"), f.Num("strength")));
-            m.SetVector("_FootAt", new Vector4(f.Num("far"), f.Num("level"), e.Num("detail"), 0f));
+            m.SetVector("_FootAt", new Vector4(f.Num("far"), f.Num("level"), e.Num("detail"), e.Num("farScale", 1f)));
             m.SetVector("_Dust", V(d.Colour("colour"), d.Num("strength", 0f)));
             m.SetVector("_Beach", V(c.Colour("beach"), c.Num("strength")));
             m.SetVector("_Coast", new Vector4(c.Num("start"), c.Num("ragged"), c.Num("width"), 0f));
@@ -527,6 +528,8 @@ namespace RimMandrake.Biomes
             m.SetVector("_Shape", new Vector4(s.Num("linesPerTile", 7f), s.Num("swell"), s.Num("reach"), s.Num("waves", 0f)));
             m.SetVector("_Coast", new Vector4(c.Num("start"), c.Num("ragged"), c.Num("width"), 0f));
             Grade(m, look, s);
+
+            RM_WorldSeaLooks.lookSea = m;            // its surf moves where the sea boils
 
             // steps to the nearest land, then evened out twice so that no ring of hexes shows
             var far = new float[g.n];
@@ -564,13 +567,16 @@ namespace RimMandrake.Biomes
                 foreach (int b in g.near[i]) if (g.sea[b]) { sum += high[b]; k++; }
                 if (k > 0) { sum /= k; high[i] = new Vector4(0f, sum.y, sum.z, sum.w); }
             }
+            var boils = new float[g.n];
+            if (RM_BiomesSettings.worldScaldBoils) for (int i = 0; i < g.n; i++) if (g.sea[i] && RM_WorldSeaLooks.Boils(g.biome[i])) boils[i] = 1f;
+            for (int i = 0; i < g.n; i++) if (!g.sea[i]) foreach (int b in g.near[i]) if (g.sea[b] && boils[b] > 0f) boils[i] = 1f;
             var sh = new Sheet(m, mine);
             int n = 0;
             foreach (Triangle t in tris)
             {
                 if (!g.sea[t.a] && !g.sea[t.b] && !g.sea[t.c]) continue;
                 if (sh.Full) sh.Close();
-                Emit(sh, g, charts, t, i => g.sea[i] ? new Vector4(0f, 0f, 0f, 1f) : Vector4.zero, high, false);
+                Emit(sh, g, charts, t, i => new Vector4(boils[i], 0f, 0f, g.sea[i] ? 1f : 0f), high, false);
                 n++;
             }
             sh.Close();

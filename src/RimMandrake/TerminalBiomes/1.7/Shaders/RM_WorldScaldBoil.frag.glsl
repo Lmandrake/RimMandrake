@@ -17,15 +17,20 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
     vec4 _Color;      // @color @default = vec4(1.0, 1.0, 1.0, 1.0)
+    vec4 _Trough;     // @default = vec4(0.140, 0.300, 0.330, 0.42)    w = how much of the sea under it the look covers at the coast
+    vec4 _Water;      // @default = vec4(0.225, 0.435, 0.465, 0.94)    w = the same far out
+    vec4 _Swell;      // @default = vec4(0.345, 0.560, 0.572, 1.0)
+    vec4 _Foam;       // @default = vec4(0.690, 0.795, 0.780, 1.0)     w = strength of the foam
     float _RMTime;    // @default = 0.0
 } uMaterial;
 
 // The Scald: water that boils. Pale water wells up in cells and pushes foam to their edges; bubbles of three sizes swell, burst and
 // leave a ring. The margin simmers, the deep water boils without a pause (his words, 2026-09-25).
-const vec3 Trough = vec3(0.140, 0.300, 0.330);
-const vec3 Water  = vec3(0.225, 0.435, 0.465);
-const vec3 Swell  = vec3(0.345, 0.560, 0.572);
-const vec3 Foam   = vec3(0.690, 0.795, 0.780);
+// The defaults above are the colours of today's look; a painted look brings its own (<boil> in WorldLooks/looks.xml).
+#define Trough uMaterial._Trough.rgb
+#define Water  uMaterial._Water.rgb
+#define Swell  uMaterial._Swell.rgb
+#define Foam   uMaterial._Foam.rgb
 
 // x = shade of the dome (-1 dark side, 1 lit side), y = foam of the rim or of the burst ring, z = the dome covers this place
 vec3 bubbles(vec2 p, float t, float density)
@@ -118,9 +123,10 @@ void main()
     foam = max(foam, b1.y * 0.58);
     foam = max(foam, b2.y * 0.72 * s2);
     foam = max(foam, b3.y * 0.45 * s3 * smoothstep(0.45, 0.70, broad + 0.10 * deep));
+    foam *= uMaterial._Foam.w;
     c = mix(c, Foam, clamp(foam * rage, 0.0, 1.0));
 
-    float a = mix(0.42, 0.94, deep);
+    float a = mix(uMaterial._Trough.w, uMaterial._Water.w, deep);
     a = max(a, foam * rage);
     outColor = vec4(c * uMaterial._Color.rgb * seaSunLight(normalize(vWorldPos), uFragment.SunDir.xyz), a * vColor.a * uMaterial._Color.a);
 }

@@ -18,7 +18,7 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
     vec4 _Color;    // @color @default = vec4(1.0, 1.0, 1.0, 1.0)
-    vec4 _Tile;     // @default = vec4(2.62, 0.0, 0.0, 0.0)       width of a tile; 1 = this mesh is the bank, 0 = the path itself
+    vec4 _Tile;     // @default = vec4(2.62, 0.0, 0.75, 0.45)     width of a tile; 1 = this mesh is the bank, 0 = the path itself; least half width in pixels; how much a path fades that is thinner
     vec4 _Bank;     // @default = vec4(0.5, 0.5, 0.35, 0.55)      w = strength
     vec4 _Body;     // @default = vec4(0.94, 0.14, 0.16, 0.22)    strength; edge that wanders; light and dark along the way; darker middle
     vec4 _Wear;     // @default = vec4(0.0, 0.006, 0.05, 0.0)     worn stretches; softness of the edge; width of the bank, both in tiles
@@ -32,8 +32,8 @@ void main()
     vec3 p = vWorldPos / uMaterial._Tile.x;
     float d = abs(vPlace.x), pix = max(fwidth(vPlace.x), 1e-5);
     float wide = vPlace.y * (1.0 + uMaterial._Body.y * (lookNoise(p * 3.3 + 5.0) + 0.7 * lookNoise(p * 9.0)));
-    float seen = max(wide, pix * 0.75);                                  // never thinner than a pixel and a half: thinner lines break up
-    float thin = mix(1.0, wide / seen, 0.45);
+    float seen = max(wide, pix * uMaterial._Tile.z);                      // never thinner than that: thinner lines break up
+    float thin = mix(1.0, wide / seen, uMaterial._Tile.w);
     vec3 c; float a;
     if (uMaterial._Tile.y > 0.5)
     {

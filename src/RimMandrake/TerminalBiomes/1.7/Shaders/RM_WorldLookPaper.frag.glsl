@@ -24,6 +24,8 @@ void main()
     vec3 w = pow(max(vec3(1.0 - vPlaceC.z - vPlaceC.w, vPlaceC.zw), 0.0), vec3(3.0));
     w /= w.x + w.y + w.z;
     vec3 c = w.x * texture(_MainTex, vPlaceAB.xy * k).rgb + w.y * texture(_MainTex, vPlaceAB.zw * k).rgb + w.z * texture(_MainTex, vPlaceC.xy * k).rgb;
+    vec3 stain = w.x * texture(_MainTex, vPlaceAB.xy * k * 0.17).rgb + w.y * texture(_MainTex, vPlaceAB.zw * k * 0.17).rgb + w.z * texture(_MainTex, vPlaceC.xy * k * 0.17).rgb;
+    c *= mix(vec3(1.0), min(stain / max(uMaterial._Paper.rgb, vec3(0.05)), vec3(1.15)), 0.9);               // the same paper far larger: its stains are seen from the globe
     c = mix(vec3(1.0), min(c / max(uMaterial._Paper.rgb, vec3(0.05)), vec3(1.0)), uMaterial._Color.a);
     outColor = vec4(c, 1.0);
 }
