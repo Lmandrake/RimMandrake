@@ -260,8 +260,13 @@ namespace RimMandrake.HugeThings.SelfTest
             var none = new List<int> { 0, 0 };
             Check(!RootRule.FootprintAsked(false, false, none), "a plant that asks for no ground is reported");
             Check(!RootRule.FootprintAsked(false, false, null), "a plant with no pictures and no trunk is reported");
+            Check(!RootRule.FootprintAsked(false, false, Array.Empty<int>()), "a plant with empty variants and no trunk is reported");
             Check(RootRule.FootprintAsked(true, false, none), "a solid trunk is not reported");
             Check(RootRule.FootprintAsked(false, true, none), "a kept trunk is not reported");
+            Check(RootRule.FootprintAsked(true, false, null), "a solid trunk with null variants is not reported");
+            Check(RootRule.FootprintAsked(false, true, null), "a kept trunk with null variants is not reported");
+            Check(RootRule.FootprintAsked(true, false, Array.Empty<int>()), "a solid trunk with empty variants is not reported");
+            Check(RootRule.FootprintAsked(false, true, Array.Empty<int>()), "a kept trunk with empty variants is not reported");
             Check(RootRule.FootprintAsked(false, false, new List<int> { 0, 3 }), "measured contact cells are not reported");
         }
 
