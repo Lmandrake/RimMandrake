@@ -216,7 +216,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_bed_of_salt_has_its_pictures, "RM_WorldGreyMilk.frag.glsl", "binding = 2) uniform sampler2D _SaltCrystals", "binding = 3) uniform sampler2D _SaltCrystals"),
     (t_the_bed_of_salt_has_its_pictures, LOOKS, '"SaltMounds", "SaltCrystals"', '"SaltMounds"'),
     (t_panes_end_where_they_began, "RM_WorldTwilightPanes.frag.glsl", "t * Turn * (3.0 + fs)", "t * 0.004 * (3.0 + fs)"),
-    (t_descending_sea_ramps, "RM_WorldTwilightPanes.frag.glsl", "smoothstep(-0.34, 0.30,", "smoothstep(-0.04, -0.30,"),
+    (t_descending_sea_ramps, "RM_WorldTwilightPanes.frag.glsl", "smoothstep(-0.20, 0.16,", "smoothstep(0.16, -0.20,"),
 )
 
 
