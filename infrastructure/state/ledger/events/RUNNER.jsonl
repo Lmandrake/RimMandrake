@@ -18676,3 +18676,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","result":"broken","detail":"Ops alarm MACHINE_LOAD: machine load over its line: Guardian 2.04 per CPU (load 36.8, 18 CPUs); averages 1 min 37.7, 5 min 37.8, 15 min 36.8: the 5 and 15 minut","ts":"2026-12-30T03:28:08Z","tsn":1798601288352946582}
 {"seat":"RUNNER","event":"raise","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","reason":"alarm: first in the BENCH queue","ts":"2026-12-30T03:28:24Z","tsn":1798601304340510008}
 {"seat":"RUNNER","event":"note","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","text":"ops_watch: cleared at 2026-12-30T04:10:08Z (disk.load_over_line now 0)","ts":"2026-12-30T04:10:35Z","tsn":1798603835799875252}
+{"seat":"RUNNER","event":"live","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-30T04:19:06Z","tsn":1798604346345723319}
