@@ -81,7 +81,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         public static void Run()
         {
-            int ends = 0, onFlange = 0, square = 0, offCentre = 0, offCentreOld = 0, onFlangeOld = 0;
+            int ends = 0, onFlange = 0, square = 0, offCentre = 0, onFlangeOld = 0;
             var msg = new List<string>();
             foreach (var size in new[] { (1, 1), (2, 2), (3, 1), (1, 2) })
                 for (int side = 0; side < 4; side++)
@@ -123,6 +123,42 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         /// <summary>How deep a pipe port's arm reaches in from its cell-edge midpoint, and how near a cord may come to it, cells.</summary>
         private const double ArmDepth = 0.3, ArmGap = 0.1;
 
+        private static bool Clip(V2 a, V2 b, V2 lower, V2 upper, out double enter, out double exit)
+        {
+            double start = 0, end = 1;
+            bool Axis(double origin, double delta, double min, double max)
+            {
+                if (delta == 0) return origin >= min && origin <= max;
+                double lo = (min - origin) / delta, hi = (max - origin) / delta;
+                start = Math.Max(start, Math.Min(lo, hi));
+                end = Math.Min(end, Math.Max(lo, hi));
+                return start <= end;
+            }
+            bool hit = Axis(a.X, b.X - a.X, lower.X, upper.X) && Axis(a.Z, b.Z - a.Z, lower.Z, upper.Z);
+            enter = start;
+            exit = end;
+            return hit;
+        }
+
+        private static double PointSegment(V2 p, V2 a, V2 b)
+        {
+            V2 delta = b - a;
+            double lengthSquared = delta.X * delta.X + delta.Z * delta.Z;
+            if (lengthSquared == 0) return V2.Dist(p, a);
+            V2 offset = p - a;
+            double t = Math.Clamp((offset.X * delta.X + offset.Z * delta.Z) / lengthSquared, 0, 1);
+            return V2.Dist(p, a + delta * t);
+        }
+
+        private static double SegmentArmGap(V2 a, V2 b, V2 port, V2 armEnd)
+        {
+            V2 lower = new V2(Math.Min(port.X, armEnd.X), Math.Min(port.Z, armEnd.Z));
+            V2 upper = new V2(Math.Max(port.X, armEnd.X), Math.Max(port.Z, armEnd.Z));
+            if (Clip(a, b, lower, upper, out _, out _)) return 0;
+            return Math.Min(Math.Min(PointSegment(a, port, armEnd), PointSegment(b, port, armEnd)),
+                            Math.Min(PointSegment(port, a, b), PointSegment(armEnd, a, b)));
+        }
+
         /// <summary>The least distance from the part of a cord INSIDE the footprint to a pipe arm (the ArmDepth cell in from each
         /// port midpoint), over every strand that ends inside m; the count of such strands; the worst strand's inside points.</summary>
         private static double ArmClearance(List<LaidPiece> ps, MachineInfo m, out int strands, out string worst)
@@ -138,14 +174,21 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 int i = q.Count - 1;
                 while (i > 0 && RectD(m, q[i]) <= 0) i--;
                 double mine = double.MaxValue;
-                for (int k = i + 1; k < q.Count; k++)
-                    foreach (V2 port in PortMidpoints(m))
+                var lower = new V2(m.X0, m.Z0);
+                var upper = new V2(m.X0 + m.W, m.Z0 + m.H);
+                var ports = PortMidpoints(m);
+                for (int k = 1; k < q.Count; k++)
+                {
+                    V2 start = q[k - 1], end = q[k], delta = end - start;
+                    if (!Clip(start, end, lower, upper, out double enter, out double exit)) continue;
+                    V2 a = start + delta * enter, b = start + delta * exit;
+                    foreach (V2 port in ports)
                     {
-                        V2 inward = port.X <= m.X0 + 1e-9 ? new V2(1, 0) : port.X >= m.X0 + m.W - 1e-9 ? new V2(-1, 0) : port.Z <= m.Z0 + 1e-9 ? new V2(0, 1) : new V2(0, -1);
-                        V2 d = q[k] - port;
-                        double t = Math.Max(0, Math.Min(ArmDepth, d.X * inward.X + d.Z * inward.Z));
-                        mine = Math.Min(mine, V2.Dist(q[k], port + inward * t));
+                        V2 inward = port.X == m.X0 ? new V2(1, 0) : port.X == m.X0 + m.W ? new V2(-1, 0) :
+                                    port.Z == m.Z0 ? new V2(0, 1) : new V2(0, -1);
+                        mine = Math.Min(mine, SegmentArmGap(a, b, port, port + inward * ArmDepth));
                     }
+                }
                 if (mine < best)
                 {
                     best = mine;
@@ -201,6 +244,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         private static void RunCorners()
         {
             const string Def = "Test_FourPortPump";
+            Check(SegmentArmGap(new V2(10.35, 10.05), new V2(10.65, 10.05), new V2(10.5, 10), new V2(10.5, 10.3)) < ArmGap,
+                "can fail: a cord segment crosses the south arm between two clear vertices");
             // live run 1 on Steve1, 2026-11-29: FlowWorks' pump is PassThroughOnly, so its cell read as open ground and the
             // conduit under it was drawn as a plain cord along the cell's centre line, through the west and east flanges, to a
             // junction under the pump. A cell under a corner-entry device is a Device block, walkable or not.

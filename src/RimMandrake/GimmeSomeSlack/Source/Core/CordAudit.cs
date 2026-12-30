@@ -42,11 +42,35 @@ namespace RimMandrake.GimmeSomeSlack.Core
                        Open(-1, 0) && fx <= WallMount.SideBevel + tol || Open(1, 0) && 1 - fx <= WallMount.SideBevel + tol ||
                        Math.Min(Math.Min(fx, 1 - fx), Math.Min(fz, 1 - fz)) <= CordBuilder.PastFaceDepth + tol;
             }
-            // (a cord under a tank, a statue or other cover runs on to the middle of its edge cell: CordBuilder.UnderCoverDepth)
-            bool In(V2 p) => OnFace(p) || w.BlockAt(p.Floor) == BlockKind.Cover || w.Machines.Any(m => p.X >= m.X0 && p.X < m.X0 + m.W && p.Z >= m.Z0 && p.Z < m.Z0 + m.H);
-            int a = 0, b = pts.Count - 1;
-            while (a < b && In(pts[a])) a++;
-            while (b > a && In(pts[b])) b--;
+            bool In(V2 p) => OnFace(p) || w.Machines.Any(m => p.X >= m.X0 && p.X < m.X0 + m.W && p.Z >= m.Z0 && p.Z < m.Z0 + m.H);
+            int TrimEnd(int tip, int other, int step)
+            {
+                bool Cover(int i) => w.BlockAt(pts[i].Floor) == BlockKind.Cover;
+                int next = tip;
+                while (next != other && Cover(next)) next += step;
+                if (next != tip)
+                {
+                    if (Cover(next)) return tip;
+                    V2 inside = pts[next - step], outside = pts[next];
+                    Cell cell = inside.Floor;
+                    // The last slab crossed on entry identifies the face, even for a diagonal approach.
+                    double tx = outside.X < cell.X ? (cell.X - outside.X) / (inside.X - outside.X) :
+                                outside.X >= cell.X + 1 ? (cell.X + 1 - outside.X) / (inside.X - outside.X) : -1;
+                    double tz = outside.Z < cell.Z ? (cell.Z - outside.Z) / (inside.Z - outside.Z) :
+                                outside.Z >= cell.Z + 1 ? (cell.Z + 1 - outside.Z) / (inside.Z - outside.Z) : -1;
+                    bool xFace = tx >= tz;
+                    double face = xFace ? (outside.X < cell.X ? cell.X : cell.X + 1) :
+                                          (outside.Z < cell.Z ? cell.Z : cell.Z + 1);
+                    for (int i = tip; i != next; i += step)
+                        if (Math.Abs((xFace ? pts[i].X : pts[i].Z) - face) > CordBuilder.UnderCoverDepth + 0.005)
+                            return tip;
+                    return next;
+                }
+                while (next != other && !Cover(next) && In(pts[next])) next += step;
+                return next;
+            }
+            int a = TrimEnd(0, pts.Count - 1, 1);
+            int b = TrimEnd(pts.Count - 1, a, -1);
             return pts.GetRange(a, b - a + 1);
         }
 

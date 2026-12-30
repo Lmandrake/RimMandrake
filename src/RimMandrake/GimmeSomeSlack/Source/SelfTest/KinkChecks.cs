@@ -11,7 +11,7 @@
 //                  (strips, boxes): the geometry sweep that ruled the fix (design/concepts/GimmeSomeSlack/version/evidence/kinks_20261122/).
 // Left out: aerial wires (their own sag), a dead end's limp curl (its own art), a pile so cramped no blend stays on its ground (forced).
 //
-// Red on the builder before the fix (--no-unkink: CordBuilder.UnkinkOff, the builder before CordShape.Unkink): station 3 has 3 visible kinks, there.
+// The original builder had three visible station-3 kinks. The can-fail plants a hook directly in laid geometry.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -200,7 +200,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Program.Check(r.Unforced == 0, "no kink: region round station 3: " + r.Unforced + " unforced kinks over " + worlds + " worlds");
         }
 
-        /// <summary>--kinks-plant: the builder before the fix (<see cref="CordBuilder.UnkinkOff"/>) must turn station 3 red, and a planted hook must read as a kink.</summary>
+        /// <summary>--kinks-plant: a planted open-floor hook must be counted as an unforced kink.</summary>
         internal static void Plant()
         {
             var hook = new List<V2>();
@@ -218,13 +218,13 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             List<double> nk = CordShapeAudit.Kinks(notch);
             Program.Check(nk.Count > 0 && nk.All(a => IsJog(notch, a)), "no kink plant: a 0.04 cell S-notch reads as a jog (" + nk.Count + " turns)");
             Program.Check(!IsJog(hook, hookApex), "no kink plant: a 135 degree hook is never a jog");
-            bool was = CordBuilder.UnkinkOff;
-            CordBuilder.UnkinkOff = true;
-            int st3 = 0;
-            try { Stations14(each: (name, t) => { if (name.StartsWith("station 3", StringComparison.Ordinal)) st3 = t.Unforced; }); }
-            finally { CordBuilder.UnkinkOff = was; }
-            Console.WriteLine("planted [the builder before CordShape.Unkink]: station 3 has " + st3 + " unforced kinks: " + (st3 > 0 ? "CAUGHT" : "NOT CAUGHT"));
-            Program.Check(st3 > 0, "no kink plant: the builder before the fix is caught at station 3");
+            // Disabling only Unkink no longer reproduces the old builder: subsequent passes can remove its hook.
+            var piece = new LaidPiece();
+            piece.Strands.Add(new CordStrand { Pts = hook.Select(p => p + new V2(3, 3)).ToList(), Lay = "planted" });
+            var tally = new Tally();
+            Count(new CordWorld(8, 8), new List<LaidPiece> { piece }, tally, "open-floor hook");
+            Console.WriteLine("planted open-floor hook: " + tally.Unforced + " unforced kinks");
+            Program.Check(tally.Unforced == 1, "no kink plant: the laid hook is refused as unforced");
         }
     }
 }

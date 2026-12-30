@@ -130,15 +130,52 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return bad;
         }
 
+        private static bool WallFaces(List<CordDecal> plates, Cell cell, Cell dir, bool through)
+        {
+            int entry = 0, exit = 0;
+            V2 into = new V2(dir.X, dir.Z);
+            foreach (CordDecal plate in plates)
+            {
+                V2 offset = plate.Pos - cell.Centre;
+                double along = offset.X * into.X + offset.Z * into.Z;
+                double across = offset.X * into.Z - offset.Z * into.X;
+                if (Math.Abs(across) >= 0.5) continue;
+                if (along < 0 && along >= -0.6) entry++;
+                if (along > 0 && along <= 0.6) exit++;
+            }
+            return plates.Count == (through ? 2 : 1) && entry == 1 && exit == (through ? 1 : 0);
+        }
+
+        private static void CoverTrim()
+        {
+            var w = new CordWorld(20, 20);
+            w.SetBlocked(new Cell(10, 15), BlockKind.Cover);
+            w.SetBlocked(new Cell(11, 15), BlockKind.Cover);
+            var pts = new List<V2> { new V2(9.5, 15.5), new V2(9.9, 15.5), new V2(10.5, 15.5) };
+            Check(CordAudit.TrimUnderArt(w, pts).Count == 2, "floor audit trims a half-cell tuck under cover");
+            pts.Add(new V2(11.5, 15.5));
+            foreach (bool reverse in new[] { false, true })
+            {
+                if (reverse) pts.Reverse();
+                List<V2> trimmed = CordAudit.TrimUnderArt(w, pts);
+                Check(trimmed.Skip(1).Take(trimmed.Count - 2).Any(p => !w.IsWalkable(p.Floor)),
+                    "floor audit exposes an end run that goes too deep into cover");
+            }
+        }
+
         public static void Run(bool oldRule = false)
         {
+            CoverTrim();
+            var entryPlate = new CordDecal(DecalKind.StubWall, new V2(15.05, 15.5), 0, 1);
+            Check(!WallFaces(new List<CordDecal> { entryPlate, entryPlate }, new Cell(15, 15), new Cell(1, 0), true),
+                "can fail: two entry plates leave the exit bare");
             foreach ((Def d, BlockKind want) in Defs)
             {
                 BlockKind? got = d.Kind(oldRule);
                 Check(got == want, $"real: {d.Name} reads {got}, want {want}");
             }
             BlockKind tank = Tank.Kind(oldRule).Value, wall = Wall.Kind(oldRule).Value;
-            int scenes = 0, red = 0, sampled = 0, plates = 0, plateWant = 0;
+            int scenes = 0, red = 0, sampled = 0, badWallFaces = 0, plates = 0, plateWant = 0;
             var msg = new List<string>();
             foreach (Cell d in Cell.Dirs4)
                 foreach (PileArt pile in new[] { PileArt.Junctions, PileArt.Strips })
@@ -167,12 +204,15 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                             foreach (bool through in new[] { true, false })
                             {
                                 sampled++;
-                                CordWorld v = Scene(d, through, false, wall, out _);
+                                CordWorld v = Scene(d, through, false, wall, out List<Cell> wallBody);
                                 plateWant += through ? 2 : 1;
-                                plates += Lay(v).SelectMany(p => p.Decals).Count(x => x.Kind == DecalKind.StubWall || x.Kind == DecalKind.WallOutlet);
+                                var fittings = Lay(v).SelectMany(p => p.Decals).Where(x => x.Kind == DecalKind.StubWall || x.Kind == DecalKind.WallOutlet).ToList();
+                                plates += fittings.Count;
+                                if (!WallFaces(fittings, wallBody[0], d, through)) badWallFaces++;
                             }
                         }
             Check(red == 0, $"under: {red}/{scenes} scenes show something at the building's edge: " + string.Join(" | ", msg));
+            Check(badWallFaces == 0, $"plate: {badWallFaces}/{sampled} real wall scenes have fittings on the wrong faces");
             Check(plates == plateWant, $"plate: a real wall wears {plates} plates and outlets over {sampled} scenes, want {plateWant}");
             Console.WriteLine($"  under-building{(oldRule ? " (old rule)" : "")}: {scenes} scenes, {red} with a fault; {plates}/{plateWant} wall plates kept on real walls");
         }

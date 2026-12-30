@@ -110,6 +110,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (args.Contains("--artfoot-only")) { ArtFootChecks.Run(); BatteryGaugeChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (art foot only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--wallfeed-only")) { WallFeedChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (wall feed only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--walkfaults-only")) { WalkFaultChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (walk faults only)"); return fails == 0 ? 0 : 1; }
+            if (args.Contains("--kinks-plant")) { KinkChecks.Plant(); return fails == 0 ? 0 : 1; }
             if (args.Contains("--kinks-only")) { KinkChecks.Run(6); KinkChecks.Plant(); Console.WriteLine($"{checks - fails}/{checks} checks passed (no kink only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--slack-ties-only")) { SlackTieChecks.Plant(); SlackTieChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (slack ties only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--unbend-ties-only")) { UnbendTieChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (unbend ties only)"); return fails == 0 ? 0 : 1; }

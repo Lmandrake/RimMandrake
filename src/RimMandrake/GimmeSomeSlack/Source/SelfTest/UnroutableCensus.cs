@@ -76,7 +76,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             bool water = c.Crossed.Any(q => w.BlockAt(q) == BlockKind.Water);
             bool solid = c.Crossed.Any(q => w.BlockAt(q) == BlockKind.Wall || w.BlockAt(q) == BlockKind.Rock);
             bool condInSolid = c.Crossed.Any(q => (w.BlockAt(q) == BlockKind.Wall || w.BlockAt(q) == BlockKind.Rock) && w.IsConduit(q));
-            bool building = c.Crossed.Any(q => w.BlockAt(q) == BlockKind.Device);
+            bool building = c.Crossed.Any(q => w.BlockAt(q) == BlockKind.Device || w.BlockAt(q) == BlockKind.Cover);
             if (solid && condInSolid) c.Class = "a";
             else if (water) c.Class = "b";
             else if (solid) c.Class = WallHasConduit(w, c.Crossed) ? "c-wall-conduit-elsewhere" : "c-wall";
@@ -196,6 +196,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 MachineInfo lamp = Dev(w, "lamp", 8, 4, MachineKind.Lamp); lamp.Hookups.Add(new Cell(6, 4));
                 L.Add(("8 hookup to the conduit cell under the wall", w, null));
             }
+            L.Add(("9 hookup through a row of tanks", CoverRoom(), "c-building"));
             return L;
         }
 

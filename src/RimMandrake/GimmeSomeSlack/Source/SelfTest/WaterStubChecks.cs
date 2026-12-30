@@ -49,13 +49,20 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         private static int WaterStubs(CordWorld w) => CordGraph.Reduce(w).Nodes.Values.Count(n => n.Type == NodeType.StubWater);
 
+        private static bool OppositeBanks(IEnumerable<(Cell Buried, V2 Into)> stubs) =>
+            stubs.ToHashSet().SetEquals(new[] { (new Cell(5, 3), new V2(1, 0)), (new Cell(6, 3), new V2(-1, 0)) });
+
         public static void Run()
         {
             int oldVanilla = WaterStubs(Canal(OldRule, false, true));
             Check(oldVanilla == 2, $"old rule, no swim (the 2026-10-16 PASS): {oldVanilla} water stubs, want 2");
             int oldSwim = WaterStubs(Canal(OldRule, true, true));
             Check(oldSwim == 0, $"can-fail: old rule with deep-water swim on reads the canal as ground ({oldSwim} water stubs, want 0)");
-            int newSwim = WaterStubs(Canal(NewRule, true, true));
+            var west = (new Cell(5, 3), new V2(1, 0));
+            Check(!OppositeBanks(new[] { west, west }), "can fail: two west-bank stubs leave the east bank bare");
+            var swimStubs = CordGraph.Reduce(Canal(NewRule, true, true)).Nodes.Values.Where(n => n.Type == NodeType.StubWater).ToList();
+            int newSwim = swimStubs.Count;
+            Check(OppositeBanks(swimStubs.Select(n => (n.Buried, n.Into))), "swimmable canal has a stub facing into the water at each bank");
             Check(newSwim == 2, $"swimmable deep water still buries the waterproof run ({newSwim} water stubs, want 2)");
             int newVanilla = WaterStubs(Canal(NewRule, false, true));
             Check(newVanilla == 2, $"no swim: unchanged, {newVanilla} water stubs, want 2");
