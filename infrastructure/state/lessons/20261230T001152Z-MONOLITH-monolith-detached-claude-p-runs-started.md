@@ -1,0 +1,3 @@
+On Monolith, detached claude -p runs started in tmux (not detached_helper.py, which needs systemd-run, absent on macOS) work well as fresh-session loops: loop.sh in /Users/mandrake/ClaudeWork/rimmandrake/balance-job/ restarts sessions until DONE or STOP, and stops itself after 3 sessions under 60 s. A main session may legitimately sit hours in one session while it waits on a helper with sleep 595 polls; that is not a hang: check the helper's own transcript (parent_tool_use_id rows in the session jsonl) for fresh tool calls before calling it stuck.
+item: NONE
+home: infrastructure/state/facts/tool_traps.md
