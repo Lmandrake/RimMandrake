@@ -63,6 +63,7 @@ def pictures():
     want = {f"{path}{'_' + body if body else ''}_{side}" for path, bodies in looks.items() for body, sides in bodies.items() for side in sides}
     hats = {"OnPaintedBodies/" + w for w in want if w.rsplit("_", 2)[-2:-1] not in ([b] for b in ("Male", "Female", "Thin", "Fat", "Hulk", "Child"))}
     want |= {"OnPaintedBodies/" + w for w in want if w.rsplit("_", 2)[-2:-1] in (["Female"], ["Thin"], ["Hulk"])}
+    hats |= {h.replace("OnPaintedBodies/", "OnHighBrows/") for h in hats}             # and for a head with broad cheeks, a third time (hats.py broad_set)
     placed = {h for h in hats if (root / (h + ".png")).exists()}; whole = {h.rsplit("_", 1)[0] for h in placed}
     want |= {h for h in hats if h.rsplit("_", 1)[0] in whole}                      # a hat that sits higher on a painted head: all its sides
     have = {str(f.relative_to(root))[:-4] for f in root.rglob("*.png")}

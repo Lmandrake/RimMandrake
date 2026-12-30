@@ -19,21 +19,27 @@ from fit import S, SLIM, VIEWS, remap
 from own_cuts import between, body_mask, frame
 
 SRC = Path(__file__).resolve().parents[3] / "RimStarWars"
+GAME = "RimMandrake/PaintedClothes"                                             # the mod with the clothes of the game
 ARM = "Armoury", "RM_PaintedClothes/" + SLIM + "/"
 CLOAKS = dict(JediRevan="starforge", Nihilus="nihilus", Revan="revan"); WINDOW = 60, 62, 392
 STRAPS = ("bandolier_double", "bandolier_traveler", "bandolier_chewbacca", "bandolier_knife")
 GAUNT = "RimMandrakeSW/SWX/Pawn/BodyType/Gaunt"
 
 
-def get(mod, path): return Image.open(SRC / mod / "Textures" / f"{path}.png").convert("RGBA").resize((S, S), Image.LANCZOS)
-def there(mod, path): return (SRC / mod / "Textures" / f"{path}.png").exists()
+def get(mod, path): return Image.open(folder(mod) / "Textures" / f"{path}.png").convert("RGBA").resize((S, S), Image.LANCZOS)
+def folder(mod): return SRC.parent / mod if "/" in mod else SRC / mod
+def there(mod, path): return (folder(mod) / "Textures" / f"{path}.png").exists()
 
 
 def hats():
     """Every open hat for each kind of head: up to its brow, and with its strap or chin bar only on the chin of a man."""
-    from hats import sets
+    from hats import OURS, broad_one, broad_set, sets
     for path, ims in sets(lambda p: get("Armoury", p)).items():
         for v, im in ims.items(): yield "Armoury", f"{path}_{v}", im
+    for name in ("RSW_SunCap", "RSW_PatternedHood"):
+        root = folder("Garments") / "Textures"
+        for path, im in broad_one(root / OURS, root, f"Things/Pawn/Humanlike/Apparel/{name}/{name}"): yield "Garments", OURS + path, im
+    for path, im in broad_set(SRC.parent / GAME / "Textures/RM_PaintedClothes"): yield GAME, f"RM_PaintedClothes/{path}", im
 
 
 def cloaks():
@@ -347,7 +353,7 @@ def main(out, *only):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art"))
     from artwrite import TextureWriter
     tw = TextureWriter(__file__); done = list(pictures(only))                    # all are made before the first is written: some are read again
-    for mod, path, im in done: b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), SRC / mod / "Textures" / f"{path}.png")
+    for mod, path, im in done: b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), folder(mod) / "Textures" / f"{path}.png")
     tw.report()
 
 

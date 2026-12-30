@@ -627,7 +627,10 @@ def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "Painted
         if o.stem.endswith("m") and im.mode == "RGB" and im.width > 256: im = im.resize((256, 256), Image.LANCZOS)
         if o.exists() and np.array_equal(np.asarray(Image.open(o)), np.asarray(im)): tw.put(o.read_bytes(), o); continue
         b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), o); new += 1
-    if take is None: tw.sync(dst)
+    if take is None:
+        from hats import broad_set                                # the hats once more for a head with broad cheeks, from what now lies in the mod
+        for path, im in list(broad_set(dst)): b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), dst / f"{path}.png"); n += 1
+        tw.sync(dst)
     else:
         looks = {(o.parent, o.name.split("_" + b + "_")[0]) for o in tw.written for b in FIVE if "_" + b + "_" in o.name}
         for folder, name in looks:

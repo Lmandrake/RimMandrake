@@ -40,6 +40,7 @@ CAPS = "Republic/officer/hat", "Sith/uniform/hat", "Sith/uniform/ensign/hat", "G
 # painted for the brow of a painted head, but too low for the highest brow
 OPEN = ("Helmets/MilitaryHelmet", "Helmets/TotJMilHelmet/MilitaryHelmet",
         "Helmets/RepPilotHelmet/MilitaryHelmet", "Jedi/cloak_1/hood", "Robes/jawa/hood", "Rebel/PaoHat/PaoHat", "Rebel/PaoHat/PaoHat_Goggles", "RebelEngineer/hat", "headwrap/openheadwrap")
+HOODS = "CharacterOutfits/Visas/hood",                                        # no lift: it lies over the eyes; only a broad head needs its own
 LOW = "Rebel/PaoHat/PaoHat",                                               # its brim lies over the brows of a painted man too
 FRONT = {"Headbands/bandana": (322, .25), "Helmets/MilitaryHelmet": (322, .62), "Helmets/TotJMilHelmet/MilitaryHelmet": (322, .62), "Helmets/RepPilotHelmet/MilitaryHelmet": (322, .55)}
 #   from the side the front end stood far out before the brow: what lies beyond the first number comes back to that part
@@ -158,6 +159,89 @@ def under_the_chin(ims):
         out[v] = im
     return out
 
+# ---- a head that is broad at the cheeks: the Gamorrean ------------------------------------------------------------------------------------------
+BROAD_HEAD = HERE.parents[2] / "RimStarWars/StarWarsRaces/Textures/RimMandrakeSW/Heads/Gamorrean"
+JAW = dict(south=336, north=347, east=336)                                   # a cheek piece that reaches the jaw at all ends here on such a head: only the chin stands below it
+
+
+@lru_cache(maxsize=None)
+def broad_head(v): return np.asarray(Image.open(BROAD_HEAD / f"Gamorrean_Head_{v}.png").convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128
+
+
+def sides(m, v):
+    """How far a mask reaches from the middle of the head, row by row, to each side (-1 where it has nothing there). From the side only the back of the head counts: its face looks out in front."""
+    mid = 256; out = [np.where(m[:, :mid].any(1), mid - np.argmax(m[:, :mid], 1), -1)]
+    if v != "east": out.append(np.where(m[:, mid:].any(1), S - np.argmax(m[:, mid:][:, ::-1], 1) - mid, -1))
+    return out
+
+
+def ends_at(on, v):
+    """The lowest row in which the hat lies at the edge of the head on both sides, or 0 when it hangs down on one side only."""
+    zone = [on[:, 90:196]] + ([on[:, 316:422]] if v != "east" else []); return min(int(np.flatnonzero(z.any(1))[-1]) if z.any() else 0 for z in zone)
+
+
+def leak(ims, head=broad_head):
+    """What of a head stands out beside or above a hat that reaches down over the cheeks: view -> points. A cap, a band and a mask end above the cheeks or have no back, and ears and cheeks beside them are right."""
+    out = {}
+    for v, im in ims.items():
+        on = np.asarray(im)[..., 3] > 100; low = ends_at(on, v); out[v] = 0
+        if low < 250: continue
+        h = head(v); row = np.arange(S); top = np.flatnonzero(on.any(1))[0]
+        for a, b in zip(sides(on, v), sides(h, v)): out[v] += int(np.where((row < low - 10) & (row >= top) & (b > 0), np.clip(b - np.maximum(a, 0) - 1, 0, None), 0).sum())
+        out[v] += int((h & (row < top)[:, None]).sum())
+        if v != "east" and 285 <= low < JAW[v] - 8: out[v] += int((h & (row > low)[:, None] & (np.abs(np.arange(S) - 256) > 70)).sum())          # the jaw bulges out under it
+    return out
+
+
+def on_broad(ims):
+    """The same helmet or hood for a head with broad cheeks: its cheek pieces and its neck guard reach down to the jaw, and each row is as wide as the head needs. -> None when nothing stands out."""
+    if not any(leak(ims).values()): return None
+    out = {}; y, x = grid(); row = np.arange(S, dtype=float)
+    for v, im in ims.items():
+        low = ends_at(np.asarray(im)[..., 3] > 100, v); out[v] = im
+        if low < 250: continue
+        if 285 <= low < JAW[v]: im = remap(im, np.interp(y, [0, 215, JAW[v], S - 1], [0, 215, low, S - 1 - JAW[v] + low]), x); low = JAW[v]
+        on = np.asarray(im)[..., 3] > 100; h = broad_head(v); top = np.flatnonzero(on.any(1))[0]; k = np.ones(S)
+        for a, b in zip(sides(on, v), sides(h, v)):
+            good = (row >= top + 6) & (row < low - 12) & (a > 0) & (b > 0); k = np.maximum(k, np.where(good, (b + 6) / np.maximum(a, 1), 1))
+        k[low - 12:] = np.maximum(k[low - 12:], k[low - 40:low - 12].max() if v != "north" else k[low - 13]); k = np.clip(k, 1, 1.45)
+        k = N.gaussian_filter1d(N.maximum_filter1d(k, 51), 17, mode="nearest"); most = int(np.argmax(k)); up = np.clip((row - top) / max(most - top, 1), 0, 1) ** .45; k = np.where(row < most, np.maximum(k, 1 + (k[most] - 1) * up), k)
+        part = 1 if v != "east" else np.clip((262 - x) / 60, 0, 1)                             # from the side the face opening stays where it is
+        out[v] = remap(im, y, np.clip(256 + (x - 256) / (1 + (k[:, None] - 1) * part), 0, S - 1))
+    return out
+
+
+ENOUGH = 100                                                                 # fewer points than this are the soft edge of a picture
+
+
+def for_broad(ims):
+    """The pictures of a shell or a hood for a broad head, or None: it fits as it is, or it is no shell (a mask, a band, a collar) and no width makes it one."""
+    if max(leak(ims).values()) < ENOUGH: return None
+    new = on_broad(ims); return new if max(leak(new).values()) < ENOUGH else None
+
+
+def broad_set(root):
+    """Every hat below `root` (the pictures of the mod Painted Clothes) that lets a broad head look out: its path and its pictures for such a head."""
+    root = Path(root)
+    for f in sorted(root.rglob("*_south.png")):
+        p = f.relative_to(root).as_posix()[:-len("_south.png")]
+        if p.startswith("On") or p.rsplit("_", 1)[-1] in ("Male", "Female", "Thin", "Fat", "Hulk", "Child") or any(w in p for w in ("Pack", "Artifact", "WeaponSpecial")): continue
+        yield from broad_one(root, root, p)
+
+
+def broad_one(ours, plain, p):
+    """One hat for a broad head, with its masks. ours: the folder RM_PaintedClothes with the sets; plain: the folder with the first pictures."""
+    at = ours / SLIM if (ours / SLIM / f"{p}_south.png").exists() else plain
+    ims = {v: Image.open(at / f"{p}_{v}.png").convert("RGBA").resize((S, S), Image.LANCZOS) for v in VIEWS if (at / f"{p}_{v}.png").exists()}; new = for_broad(ims) if len(ims) == 3 else None
+    for v, im in (new or {}).items():
+        yield f"{HIGH}{p}_{v}", im
+        if (at / f"{p}_{v}m.png").exists(): yield f"{HIGH}{p}_{v}m", like(ims, Image.open(at / f"{p}_{v}m.png"), v)
+
+
+def like(ims, m, v):
+    """The mask of what the dye takes, moved as its picture was moved."""
+    big = m.convert("RGB").resize((S, S), Image.LANCZOS); a = np.dstack([np.asarray(big), np.asarray(ims[v])[..., 3]]); return on_broad({**ims, v: Image.fromarray(a, "RGBA")})[v].convert("RGB").resize(m.size, Image.LANCZOS)
+
 
 def sets(get):
     """(picture path without its side) -> pictures, for every open hat. get(path, side): the picture in the mod."""
@@ -165,12 +249,13 @@ def sets(get):
     def fitted(path, ims, lifted=True):
         p = f"SWApparel/{path}"
         if lifted and (got := up_to(ims, fit.EYES, fit.BROWS, path)): out[OURS + SLIM + "/" + p] = got[0]
-        if got := up_to(ims, HIGH_EYES, HIGH_BROWS, path): out[OURS + HIGH + p] = broad(path, got[0])
+        got = up_to(ims, HIGH_EYES, HIGH_BROWS, path); high = broad(path, got[0]) if got else ims; fits = for_broad(high)
+        if got or fits: out[OURS + HIGH + p] = fits or high
     plain = shell(); out[f"SWApparel/{STRAP}"] = plain; fitted(STRAP, plain); out[f"{OURS}{CHINS}SWApparel/{STRAP}"] = strapped(plain, 0)
     high, up = up_to(plain, fit.EYES, fit.BROWS); out[f"{OURS}{CHINS}{SLIM}/SWApparel/{STRAP}"] = strapped(high, up)
     for path, (name, front, side) in BARS.items():
         jaw = open_jaw(name, front, side); out[f"SWApparel/{path}"] = jaw; fitted(path, jaw, False); out[f"{OURS}{CHINS}SWApparel/{path}"] = {v: source(name, v) for v in VIEWS}
-    for path in CAPS + OPEN:
+    for path in CAPS + OPEN + HOODS:
         ims = {v: get(f"SWApparel/{path}_{v}") for v in VIEWS}; ims["east"] = profile(path, ims["east"])
         if path == "RebelEngineer/hat": ims = under_the_chin(ims)
         fitted(path, ims, path in CAPS + LOW)

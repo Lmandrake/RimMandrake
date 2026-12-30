@@ -146,4 +146,46 @@ class Hats(unittest.TestCase):
         self.assertEqual(marked, MASKS)
 
 
+# worn at the face, the brow or the throat and open behind: the head beside them is right
+NO_SHELL = {"Sith/marauder/neck", "Headbands/bandana", "RSW_SealedMask", "RSW_TinkersLenses", "RSW_WeldingMask", "RSW_ManyEyes", "RSW_ScrapMask", "AirwireHeadset", "Blindfold", "ClothMask", "Dreadmask", "EltexSkullcap",
+            "GasMask", "SlaveCollar", "SliceCapA", "SpikedApex", "Spikemask", "TwistedMask", "Veil", "VisageMaskA", "VisageMaskB", "VisageMaskC"}
+
+
+def worn_by_a_broad_head():
+    """(name, pictures) of every hat that a Gamorrean may wear, as RM_Heads.cs picks them: ours, and the game's in the mod Painted Clothes."""
+    big = lambda f: Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS)
+    def pick(ours, plain, path):
+        at = next((d for d in (ours / "OnHighBrows", ours / "OnPaintedBodies", plain) if (d / f"{path}_south.png").exists()), None)
+        return at and {v: big(at / f"{path}_{v}.png") for v in VIEWS if (at / f"{path}_{v}.png").exists()}
+    for mod in (ARM, HERE.parent / "Garments"):
+        for f in sorted((mod / "Defs").rglob("*.xml")):
+            for d in ET.parse(f).getroot().iter("ThingDef"):
+                path = d.findtext("apparel/wornGraphicPath"); marks = " ".join(x.get("Class", "") for x in d.findall("modExtensions/li")); layers = {x.text for x in d.findall("apparel/layers/li")}
+                if path and not re.search("ClosedHelmet|OverTheMouth|MadeForTheRakatan", marks) and layers & {"Overhead", "EyeCover"} and (ims := pick(mod / "Textures/RM_PaintedClothes", mod / "Textures", path)): yield path, ims
+    game = SRC / "RimMandrake/PaintedClothes/Textures/RM_PaintedClothes"
+    for f in sorted((game / "Things").rglob("*_south.png")):
+        path = f.relative_to(game).as_posix()[:-len("_south.png")]
+        if not re.search("Pack|Artifact|WeaponSpecial|_(Male|Female|Thin|Fat|Hulk|Child)$", path): yield path, pick(game, game, path)
+
+
+class ABroadHead(unittest.TestCase):
+    """The owner, Dec 30 2026: "Gamorran head still leaks out from the red fleet helmet front view". His jaw is as wide as his ears, and a helmet for a man is narrower at the jaw."""
+
+    def test_no_shell_lets_the_head_look_out_beside_or_above_it(self):
+        seen, wrong = 0, {}
+        for path, ims in worn_by_a_broad_head():
+            if any(path.endswith(n) or n in path for n in NO_SHELL): continue
+            seen += 1; out = {v: n for v, n in hats.leak(ims).items() if n >= hats.ENOUGH}
+            if out: wrong[path] = out
+        self.assertGreater(seen, 50); self.assertEqual(wrong, {})
+
+    def test_the_measure_sees_the_old_helmet(self):
+        """The helmet of the owner's picture, before its new cut: hundreds of points of cheek, jaw and ear stood beside it."""
+        jaw = hats.open_jaw(*hats.BARS["Republic/trooper/Helmet"]); self.assertGreater(hats.leak(jaw)["south"], 400); self.assertGreater(hats.leak(jaw)["north"], 200)
+        self.assertLess(max(hats.leak(hats.on_broad(jaw)).values()), hats.ENOUGH)
+
+    def test_a_picture_for_a_broad_head_leaves_the_eyes_free(self):
+        for path in hats.BARS: on = hat("OnHighBrows/", path, "south"); self.assertEqual((on[212:235, 200:230] | on[212:235, 282:312]).sum() if "LightBattle" not in path else 0, 0, path)
+
+
 if __name__ == "__main__": unittest.main()
