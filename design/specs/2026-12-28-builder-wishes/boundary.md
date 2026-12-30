@@ -1,4 +1,4 @@
-# BOUNDARY: a builder's picture wish reaches the painters, and the picture comes back judged, Design Version 0.1.0
+# BOUNDARY: a builder's picture wish reaches the painters, and the picture comes back judged, Design Version 0.2.0
 
 Line: `RIMMANDRAKE_FEED_THE_IDLE_PAINTERS_FROM_THE_BUILDERS_ART`, written 2026-12-28. Before it, 37 HanSolo runs had written
 `outbox/art_wanted.md`, no program read one of them, and the painters had nothing to draw since midnight.
@@ -27,6 +27,12 @@ Code: `src/RimMandrake/Utils/artpipe/builder_wishes.py` (the lists, the drawing 
 - **a-fault-of-form-is-named.** `builder_wishes.py check FILE` gives each fault with its repair.
 - **a-change-keeps-the-picture-it-changes.** A wish with `change_of` is drawn from that picture, in its own shape, as
   large as its cells need.
+- **a-plant-is-drawn-and-judged-by-its-own-text.** A wish for a plant carries the plant's description from the def that its
+  texture path or its `def` field names, in the drawing order and in the judge's question. The text beats the words of the wish.
+- **a-text-that-was-made-to-fit-the-picture-is-not-the-plant.** When a text pass rewrote the description
+  (`outbox/text_pass.json`), the feeder takes the words from before the first rewrite.
+- **a-plant-that-nobody-can-look-up-is-named-not-drawn.** The repair is the `def` field; `"def": "none"` says that the plant
+  is new and has no text yet.
 
 A builders step that fails makes the tick SUBMIT_FAILED, never NOTHING_OWED (tested in `selftest_idle_fill.py`).
 
@@ -42,6 +48,13 @@ A builders step that fails makes the tick SUBMIT_FAILED, never NOTHING_OWED (tes
   few pixels. Such a drawing is scaled and moved to the old subject's box and judged; one of another shape is judged as drawn.
 - **a-run-gets-one-letter.** One page and one folder, with each file's size, facing and place.
 - **a-picture-is-delivered-once.** The page is written after the pictures, so a page means that all is there.
+
+## Why the plant's own text stands in the order
+
+The maulith is a curtain of leaves. Its first redraw order held only a flat placeholder disc and the words "match its anatomy,
+limb count", so the painter invented a beast. A text pass then changed the description to fit that picture, and a wish asked
+for a better lump. Each step was right about the step before it, and nobody read the plant's own text. `fill_queue.py` refuses
+a plant's order with no text for the same reason.
 
 ## LIMITS
 

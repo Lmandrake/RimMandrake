@@ -107,6 +107,51 @@ def t_an_empty_queue_takes_a_builders_wish():
           and job.get("canvas") == {"width": 256, "height": 256} and job.get("drawsize") == 2, str(job)[:400])
 
 
+MAULITH = {"id": "maulith_folds", "thing": "the maulith, a squat fleshy plant", "kind": "plant", "cells": 1.9,
+           "draw": "a squat, rounded mass of plant flesh with thick folded lobes", "put": "Textures/Things/Plant/Tst_Curtain/Tst_Curtain_a.png"}
+CURTAIN = "A crossbeam of stiff branches carrying a dense curtain of ribbon-leaves."
+
+
+def plant_mod(hs: Path, text: str) -> None:
+    """The run's own mod holds the plant that the wish's texture path belongs to."""
+    d = hs / "runs" / RUN / "mod" / "Tst" / "Defs"
+    d.mkdir(parents=True)
+    (d / "Plants.xml").write_text(
+        "<Defs><ThingDef><defName>Tst_Curtain</defName><description>%s</description><graphicData><texPath>Things/Plant/Tst_Curtain/"
+        "Tst_Curtain_a</texPath><graphicClass>Graphic_Single</graphicClass></graphicData><plant/></ThingDef></Defs>" % text)
+
+
+def t_a_plant_is_drawn_and_judged_by_its_own_text():
+    import builder_wishes as B
+    hs, st = queue([MAULITH])
+    plant_mod(hs, CURTAIN)
+    tick(st)
+    job = json.loads((st / "pending" / "wish_inhabited_maulith_folds.json").read_text()) if pending(st) else {}
+    check("the order holds the plant's text and calls it a plant", CURTAIN in job.get("prompt", "") and "The subject is a plant" in
+          job.get("prompt", ""), str(job)[:500])
+    asked = []
+    finish(st)
+    B.deliver(st, judge=lambda sheet, text: asked.append(text) or OK(sheet, text))
+    check("the judge reads the plant's text", asked and CURTAIN in asked[0], str(asked))
+
+
+def t_a_text_that_was_made_to_fit_the_picture_is_not_the_plant():
+    hs, st = queue([MAULITH])
+    plant_mod(hs, "A squat, rounded mass with thick folded lobes.")
+    (hs / "runs" / RUN / "outbox" / "text_pass.json").write_text(json.dumps({"changed": [
+        {"where": "Tst/Defs/Plants.xml Tst_Curtain.description", "was": CURTAIN, "now": "A squat, rounded mass."}]}))
+    tick(st)
+    job = json.loads((st / "pending" / "wish_inhabited_maulith_folds.json").read_text()) if pending(st) else {}
+    check("the order holds the words from before the rewrite", CURTAIN in job.get("prompt", ""), str(job)[:500])
+
+
+def t_a_plant_that_nobody_can_look_up_is_named_not_drawn():
+    _, st = queue([dict(MAULITH, put="a new plant"), TANK, dict(MAULITH, id="new_plant", put="a new plant", **{"def": "none"})])
+    r = tick(st)
+    check("the plant is named with its repair, the others are filed", pending(st) == ["wish_inhabited_new_plant",
+          "wish_inhabited_water_tank"] and any("maulith_folds" in b and "def" in b for b in r["builders"]["broken"]), f"{pending(st)} {r}")
+
+
 def t_a_wish_is_filed_once():
     _, st = queue([TANK])
     tick(st)
@@ -361,14 +406,7 @@ def main() -> int:
     global ROOM
     with tempfile.TemporaryDirectory() as ROOM:
         vanilla_human(Path(ROOM) / "vanilla")
-        for t in (t_an_empty_queue_takes_a_builders_wish, t_a_wish_is_filed_once, t_no_open_wish_says_so,
-                  t_a_list_without_its_json_is_named, t_the_feeders_own_lists_come_first, t_a_broken_list_stops_no_other,
-                  t_the_cap_counts_drawings, t_the_first_wish_of_each_run_goes_before_any_second,
-                  t_a_change_keeps_the_picture_it_changes, t_a_fault_of_form_is_named, t_a_letter_waits_for_the_last_drawing_of_the_run,
-                  t_a_letter_waits_for_an_unfiled_wish, t_a_letter_waits_when_filing_a_retry_fails,
-                  t_no_judge_is_no_verdict, t_a_changed_picture_that_drifted_is_put_back_in_its_place, t_a_run_gets_one_letter, t_a_picture_is_delivered_once,
-                  t_a_refused_drawing_is_asked_for_again_with_the_words_of_the_judge, t_after_the_last_round_the_letter_says_refused,
-                  t_a_drawing_that_failed_is_asked_for_again):
+        for t in [f for n, f in globals().copy().items() if n.startswith("t_")]:        # every one: a hand-kept list left three out
             print(t.__name__)
             t()
     print(f"\n{'FAILED ' + str(len(FAILS)) if FAILS else 'ALL PASS'}")

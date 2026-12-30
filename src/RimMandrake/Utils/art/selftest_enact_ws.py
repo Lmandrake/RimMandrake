@@ -276,6 +276,15 @@ def main():
               "4 'drop the art' / 'total regen' redraws carry NO reference")
         check(s["vb"] in ref("RM_Vel") and s["va"] not in ref("RM_Vel"), "4 'based on (b)' attaches column B")
         check(s["la"] in ref("RM_Lum"), "4 control: a plain redo still attaches the in-game picture")
+        # 4b the maulith: its in-game picture was a green placeholder disc, and the redraw "matched its anatomy" into a beast
+        from PIL import Image, ImageDraw
+        disc = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+        ImageDraw.Draw(disc).ellipse((50, 50, 205, 205), fill=(90, 110, 70, 255), outline=(20, 20, 20, 255), width=5)
+        disc.save(F["root"] / "disc.png")
+        redo = lambda sha: E.redo_ref_shas({"v": {}, "note": "regen", "srow": {"columns": {"A": {"single": sha}},  # noqa: E731
+                                                                              "labels": {"A": "IN GAME"}}})
+        check(redo(L.store_put_file(F["root"] / "disc.png")) == [], "4 a placeholder shape guides no redraw")
+        check(redo(s["la"]) == [s["la"]], "4 ...and a painted picture still does")
         # 3 note stays open
         D = json.loads(F["decisions"].read_text())["decisions"]
         check(D["RM_Kir"]["note"].startswith("Total regen") and D["RM_Lum"]["note"] == "",

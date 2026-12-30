@@ -125,7 +125,7 @@ class World:
     def _defs(self):
         if "defs" in self._c:
             return self._c["defs"]
-        D, fwd = {}, {}
+        D, fwd, bases = {}, {}, {}
         arrow = re.compile(r"\b([A-Za-z][A-Za-z0-9_]{2,})\s*(?:->|→)\s*((?:RSW_|RM_|RUT_|rut_)[A-Za-z0-9_]+)")
         for f in sorted(self.src.rglob("*.xml")):
             s = str(f)
@@ -138,10 +138,16 @@ class World:
             for d in root:
                 if not isinstance(d.tag, str) or d.tag not in ("ThingDef", "PawnKindDef"):
                     continue
+                own = {"plant": d.find("plant") is not None, "description": (d.findtext("description") or "").strip(),
+                       "parent": d.get("ParentName")}
+                if d.get("Name"):
+                    bases.setdefault(d.get("Name"), own)
                 dn = (d.findtext("defName") or "").strip()
                 if not dn:
                     continue
                 rec = D.setdefault(dn, {"types": [], "label": None, "race": None})
+                if d.tag == "ThingDef":
+                    rec.update({k: rec.get(k) or v for k, v in own.items()})
                 rec["types"].append(d.tag)
                 rec["label"] = rec["label"] or (d.findtext("label") or "").strip() or None
                 if d.tag == "PawnKindDef":
@@ -164,12 +170,24 @@ class World:
         back = defaultdict(dict)
         for orig, (ours, ev) in fwd.items():
             back[ours].setdefault(orig, ev)
+        for rec in D.values():
+            at, seen = rec.get("parent"), set()
+            while at in bases and at not in seen:       # what a def does not say, its parents say
+                seen.add(at)
+                rec["plant"] = rec["plant"] or bases[at]["plant"]
+                rec["description"] = rec["description"] or bases[at]["description"]
+                at = bases[at]["parent"]
         self._c["defs"] = (D, fwd, dict(back))
         return self._c["defs"]
 
     @property
     def defs(self) -> dict:
         return self._defs()[0]
+
+    def plant_text(self, name: str) -> str | None:
+        """The description of our plant NAME ("" when it has none); None when src/ holds no such plant."""
+        rec = self.defs.get(name) or {}
+        return rec.get("description") or "" if rec.get("plant") else None
 
     @property
     def slots(self) -> dict:

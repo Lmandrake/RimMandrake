@@ -11,6 +11,10 @@
   * NOT refuse as SHEET a shadowed stand-in (Textures/StandIn/<rel> whose twin Textures/<rel> holds our render):
     nothing draws it, and the sheet shows its bytes from the art store, so it retires like any orphan; a stand-in
     with no twin on a sheet is still SHEET;
+  * with --covers, retire ONLY a picture that covers a kept or a newer picture of the same path in another mod: the
+    two share a texPath, so a def always names both, and the game draws the one of the mod that loads last. A file
+    with no twin, a twin that is neither kept nor newer, a twin with the same bytes and a file that he kept itself
+    are all refused;
   * change nothing on a dry run.
 Runs entirely in a temp tree (ART_SRC_ROOT / ART_LEDGER_DIR / ARTSTORE)."""
 from __future__ import annotations
@@ -135,6 +139,46 @@ def main() -> int:
                        ("rand_a", "Graphic_Random folder"), ("dyn", "C# folder-prefix literal")):
             rc, out = run("--apply", str(files[k]))
             check(rc != 0 and files[k].is_file() and "READ" in out, f"refused, still named by a {why}")
+
+        # --covers: the old picture of a second mod that hides the picture he kept
+        def twin(name, base, cover):
+            rel = Path("Textures") / "Things" / "A" / f"{name}.png"
+            return w(mod / rel, base), w(tmp / "src" / "RimU" / "Patches" / rel, cover)
+
+        kept_base, old_cover = twin("named", png("kept"), png("old-cover"))
+        rc, out = run("--apply", str(old_cover))
+        check(rc != 0 and "READ" in out and old_cover.is_file(), "without --covers a covering twin is refused as READ")
+        rc, out = run("--covers", str(old_cover))
+        check(rc == 0 and "WOULD" in out and old_cover.is_file(), "--covers dry run reports WOULD and moves nothing")
+        rc, out = run("--covers", "--apply", str(old_cover))
+        check(rc == 0 and not old_cover.exists() and A.store_has(hashlib.sha256(png("old-cover")).hexdigest())
+              and kept_base.read_bytes() == png("kept"),
+              "--covers --apply: the covering picture goes to the store, the picture he kept stays")
+        _, lone = twin("lone", png("x"), png("y"))
+        (mod / "Textures" / "Things" / "A" / "lone.png").unlink()
+        unkept_base, over_unkept = twin("unkept", png("unkept-base"), png("y2"))
+        _, same = twin("same", png("kept"), png("kept"))
+        kept_cover = twin("keptcover", png("kept"), png("kept-cover"))[1]
+        w(tmp / "ledger" / "events" / "OWNER2.jsonl", json.dumps({**A.owner_keep_ruling(
+            hashlib.sha256(png("kept-cover")).hexdigest(), owner_said="keep this one"), "ts": "2026-10-26T00:00:00"}) + "\n")
+        def live(m, name, data, ts, prev=None):
+            return json.dumps({"type": "live", "id": f"{m}{name}{ts}", "mod": f"src/{m}", "rel": f"Things/A/{name}.png",
+                               "sha": hashlib.sha256(data).hexdigest(), "prev": prev, "reason": "artpipe-collect",
+                               "ts": ts}) + "\n"
+
+        newer_base, older_cover = twin("newer", png("newer-base"), png("older-cover"))
+        w(tmp / "ledger" / "events" / "LIVE.jsonl",
+          live("RimU/Patches", "newer", png("older-cover"), "2026-10-04T00:00:00-07:00")
+          + live("RimX/ModA", "newer", png("newer-base"), "2026-10-19T00:00:00-07:00")
+          + live("RimX/ModA", "unkept", png("unkept-base"), "2026-10-04T00:00:00-07:00")
+          + live("RimU/Patches", "unkept", png("y2"), "2026-10-19T00:00:00-07:00"))
+        rc, out = run("--covers", "--apply", str(older_cover))
+        check(rc == 0 and not older_cover.exists() and newer_base.is_file(),
+              "--covers --apply: a cover older than the base mod's picture goes, the newer picture stays")
+        for f, why in ((lone, "no twin in another mod"), (over_unkept, "a twin that is older and that he did not keep"),
+                       (same, "a twin with the same bytes"), (kept_cover, "a cover that he kept itself")):
+            rc, out = run("--covers", "--apply", str(f))
+            check(rc != 0 and f.is_file(), f"--covers refuses {why}")
 
         # A failed archive must leave the original and ledger intact.
         def events():

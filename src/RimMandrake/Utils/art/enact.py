@@ -2121,7 +2121,7 @@ def redo_ref_shas(q: dict, idx: L.Index | None = None) -> list[str]:
       * a catch: its settled creature (q["ref_shas"]);
       * "based on (b)": the column he named;
       * otherwise the row's in-game picture — never when his note rejects the art in front of him ("drop the art",
-        "remove the turtle art", "redo completely"), and never a picture he ✕'d, purged, rejected or retired (a
+        "remove the turtle art", "redo completely"), never a flat placeholder shape, and never a picture he ✕'d, purged, rejected or retired (a
         `retire` in ANY lane: the retired body is not the anatomy guide; enact_e8de0861_firewasp_v1).
     (bug 2026-10-10: Ambrosia/Loomu/Vizhik redraws carried the very art he dropped; Vellak's "(b)" carried nothing)"""
     idx = idx or L.cached_index()
@@ -2151,7 +2151,17 @@ def redo_ref_shas(q: dict, idx: L.Index | None = None) -> list[str]:
     s = first_by_facing(col, bad)
     # a plain redo keeps the picture he sent back as anatomy guidance (the redo verdict itself records it as rejected,
     # so a ledger-rejection filter would strip every reference); only his ✕, a purge or words in the note drop it
-    return [s] if s and L.store_has(s) and not idx.is_purged(s) else []
+    return [s] if s and L.store_has(s) and not idx.is_purged(s) and not is_stand_in(s) else []
+
+
+def is_stand_in(sha: str) -> bool:
+    """A flat placeholder shape: it shows nothing of the subject, so the redraw goes out as "draw it fresh from the note"
+    (the maulith was drawn as a beast from a green disc, enact_449ef76f_maulith_v1)."""
+    import placeholder_detect
+    try:
+        return placeholder_detect.is_placeholder(L.store_path(sha))
+    except Exception:  # noqa: BLE001 - a picture that Pillow cannot read: kept, as before
+        return False
 
 
 def next_version(base: str) -> int:
@@ -2187,7 +2197,7 @@ def job_rows(P: dict) -> list[dict]:
         src_ref = q.get("source") and refs
         guide = (f"the attached image is the settled {q['source']} this is drawn from — match its anatomy, markings and "
                  f"colours exactly" if src_ref else
-                 "the attached image is the picture he sent back, anatomy guidance only, not a sprite to copy"
+                 "the attached image is the picture he sent back, a guide only, not a sprite to copy"
                  if refs else "no reference is attached: draw it fresh from the note")
         if q.get("ask_id"):
             a = q["ask"]

@@ -238,6 +238,19 @@ def measure_in_game_size(target_def: str, originals=(), resolver=None) -> dict:
     return out
 
 
+def dumped_plant_text(target_def: str, originals=(), resolver=None) -> str | None:
+    """The description of a plant in the live def dump; "" for a plant without one; None: no plant, or no dump to ask."""
+    try:
+        r = resolver if resolver is not None else _size_resolver()
+        for n in [target_def, *originals]:
+            d = r._def(n, "ThingDef")
+            if d:
+                return str(d.get("description") or "").strip() if d.get("plant") else None
+    except Exception:  # noqa: BLE001 - no dump on this machine, sqlite locked: the source tree has already been asked
+        pass
+    return None
+
+
 def size_clause(job: dict) -> str:
     """The brief's scale sentence: what the engine draws this canvas onto, in cells, beside a human."""
     size = job.get("in_game_size") or {}

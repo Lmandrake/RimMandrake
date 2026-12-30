@@ -1236,6 +1236,66 @@ def test_fill_queue_derives_north_south_from_east_master():
             p.unlink(missing_ok=True)
 
 
+class _PlantWorld:
+    """A World that knows one plant, one beast and one plant with no text of its own (art/subject.World)."""
+    defs = {"RM_Curtain": {}, "RM_Beast": {}, "RM_Mute": {}}
+    tex_by_def = {}
+
+    def identify(self, name, originals=()):
+        return name, {o: "given" for o in originals or ()}
+
+    def plant_text(self, name):
+        return {"RM_Curtain": "A crossbeam of stiff branches carrying a curtain of ribbon-leaves.", "RM_Mute": ""}.get(name)
+
+
+def test_fill_queue_orders_a_plant_from_its_own_text():
+    """RIMMANDRAKE_REDRAW_THE_MAULITH_AS_A_PLANT_MEND_THE_REDRAW: enact_449ef76f_maulith_v1 carried a green placeholder disc, the
+    words "match its anatomy, proportions, limb count" and nothing of the plant's text, and came back as a beast with four legs."""
+    import subject
+    from PIL import Image, ImageDraw
+    base = {"rimflow_item_id": "SELFTEST_ARTPIPE", "prompt": "redraw it", "canvas_w": 256, "canvas_h": 256,
+            "biome_neutral": "true"}
+    nosize = type("NoSize", (), {"_def": lambda *a: None, "size": lambda *a: {"status": "unmeasured"}})()
+    creature_words = ("limb", "anatomy", "species", "creature", "animal")
+    real_resolve, subject.resolve_canon = subject.resolve_canon, lambda *a, **k: {"match": "none"}
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            painted, disc = Path(td) / "painted.png", Path(td) / "disc.png"
+            im = Image.effect_noise((256, 256), 90).convert("RGBA")
+            im.save(painted)
+            im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+            ImageDraw.Draw(im).ellipse((50, 50, 205, 205), fill=(90, 110, 70, 255), outline=(20, 20, 20, 255), width=5)
+            im.save(disc)
+
+            def one(**kw):
+                return fill_queue.row_to_jobs(dict(base, **kw), world=_PlantWorld(), size_resolver=nosize, dry_run=True)[0]
+            text = _PlantWorld().plant_text("RM_Curtain")
+            for name, kw in (("alone", {}), ("with a guide picture", {"canon_reference": [str(painted)]}),
+                             ("as an edit", {"reference": str(painted)}), ("derived", {"derive_from": "a_done_job"})):
+                j = one(id="p", target_def="RM_Curtain", **kw)
+                ok(f"a-plant-order-carries-the-plants-own-text ({name})", text in j["prompt"], j["prompt"])
+                ok(f"a-plant-order-speaks-of-no-body ({name})",
+                   not [w for w in creature_words if w in j["prompt"].lower()], j["prompt"])
+                ok(f"the-text-beats-the-picture ({name})", bool(kw) == ("the text is right" in j["prompt"]), j["prompt"])
+            j = one(id="p", target_def="RM_Curtain", **{"prompt": f"Draw it. {text}"})
+            ok("a-plant-order-carries-the-plants-own-text (an order that holds it already says it once)",
+               j["prompt"].count(text) == 1, j["prompt"])
+            try:
+                one(id="p", target_def="RM_Mute")
+                ok("a-plant-with-no-text-is-refused", False, "accepted")
+            except ValueError as exc:
+                ok("a-plant-with-no-text-is-refused", "REPAIR" in str(exc) and "description" in str(exc), str(exc))
+            j = one(id="b", target_def="RM_Beast", canon_reference=[str(painted)])
+            ok("STAYS GREEN: a beast's order still asks for its anatomy", j["prompt"].startswith(fill_queue.CANON_PROMPT_PREFIX),
+               j["prompt"])
+            for target in ("RM_Curtain", "RM_Beast"):
+                j = one(id="d", target_def=target, canon_reference=[str(disc)])
+                ok(f"a-placeholder-guides-no-drawing ({target})",
+                   not j.get("canon_reference") and "attached" not in j["prompt"].lower(), j)
+    finally:
+        subject.resolve_canon = real_resolve
+
+
 def test_fill_queue_binds_every_job_to_its_subject():
     """ART_SUBJECT_RESOLVER_1: a row with no target_def is refused; a bound row's jobs carry
     target_def + original names + texPath + install_to; canon_reference rides as guidance (never
@@ -4332,6 +4392,7 @@ def main() -> int:
         test_fill_queue_carries_owner_note_canon_na_and_warns_on_unknown,
         test_fill_queue_derives_north_south_from_east_master,
         test_fill_queue_binds_every_job_to_its_subject,
+        test_fill_queue_orders_a_plant_from_its_own_text,
         test_detector_meter_thresholds,
         test_meters_flow_end_to_end_through_codex_grumpiness,
         test_meter_after_never_reads_a_previous_jobs_rollout,

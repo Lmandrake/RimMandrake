@@ -21,10 +21,17 @@ event with sha None, so `art.py install <mod> <rel> <sha>` puts it back.
 
     python3 src/RimMandrake/Utils/art/retire_orphan_art.py --item <ITEM_ID> <Textures png path>...          # dry run
     python3 src/RimMandrake/Utils/art/retire_orphan_art.py --item <ITEM_ID> --apply <Textures png path>...  # retire
+
+--covers retires another kind of leftover: an old picture that hides the right one. When two mods hold the same path under
+Textures/, the game draws the picture of the mod that loads last, so an old picture in a patch mod hides the picture of
+the base mod. A def names both, so the orphan check can never clear it. With --covers a file is retired only when another
+mod under src/ holds a picture with other bytes at the same path that he kept or that the art ledger put in later, and
+the file itself is not kept. You name the file, so you decide that its mod is the one that loads last.
 """
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import re
 import sys
@@ -94,6 +101,23 @@ def shadowed_twin(path: Path) -> Path | None:
     return twin if twin.is_file() else None
 
 
+def covered_twins(src: Path, idx, mod: str, rel: str, sha: str) -> list[str]:
+    """The other mods under src/ whose picture at the same Textures/ path the file wrongly hides: it has other bytes,
+    and he kept it, or the art ledger put it in after the file."""
+    mine = idx.live.get((mod, rel), {}).get("ts")
+    out = []
+    for f in sorted(src.glob(f"*/*/Textures/{glob.escape(rel)}")):
+        twin_mod, _ = A.locate(f)
+        twin = A.sha256_file(f)
+        if twin_mod == mod or twin == sha:
+            continue
+        theirs = idx.live.get((twin_mod, rel), {})
+        newer = mine and theirs.get("sha") == twin and (A._when(theirs.get("ts")) or 0) > (A._when(mine) or 0)
+        if idx.protected(twin) or newer:
+            out.append(twin_mod)
+    return out
+
+
 def needles_for(rel: str) -> list[str]:
     stem = rel[:-4] if rel.lower().endswith(".png") else rel
     out = [FACING.sub("", stem)]
@@ -110,13 +134,15 @@ def main(argv: list[str]) -> int:
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--item", required=True, help="the rimflow item that found the orphans (goes in the reason)")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--covers", action="store_true", help="retire an old picture that hides a kept or newer "
+                    "picture of the same path in another mod (see above), not an orphan")
     a = ap.parse_args(argv)
     if not re.fullmatch(r"[A-Z0-9_]+", a.item):
         print("--item must be a rimflow id (A-Z, 0-9, _)")
         return 2
-    reason = "script:src/RimMandrake/Utils/art/retire_orphan_art.py orphan " + a.item
+    reason = "script:src/RimMandrake/Utils/art/retire_orphan_art.py %s %s" % ("covers" if a.covers else "orphan", a.item)
     src = A.src_root()
-    texts = corpus(src)
+    texts = [] if a.covers else corpus(src)
     on_sheet = sheet_shas()
     if not on_sheet:
         print("UNMEASURED  no sha read from any review-sheet snapshot under %s: cannot clear a picture" % sheets_dir())
@@ -133,18 +159,23 @@ def main(argv: list[str]) -> int:
             bad += 1
             print("REFUSED %s  %s" % (p, e))
             continue
-        hits = readers(src, needles_for(rel), texts, folder_of(rel))
+        sha = A.sha256_file(path)
+        idx = A.cached_index()
+        hits = [] if a.covers else readers(src, needles_for(rel), texts, folder_of(rel))
         if hits:
             bad += 1
             print("READ    %s  still named by %s" % (p, ", ".join(hits[:3])))
             continue
-        sha = A.sha256_file(path)
-        idx = A.cached_index()
+        twins = covered_twins(src, idx, mod, rel, sha) if a.covers else []
+        if a.covers and not twins:
+            bad += 1
+            print("NO TWIN %s  %s  no other mod holds a kept or a newer picture at this path" % (sha[:12], p))
+            continue
         if idx.protected(sha) and not A.held_elsewhere(idx, sha, (mod, rel)):
             bad += 1
             print("KEPT    %s  %s  owner-kept; retiring it needs his words or a Conductor instruction" % (sha[:12], p))
             continue
-        if sha in on_sheet and shadowed_twin(path) is None:
+        if sha in on_sheet and not twins and shadowed_twin(path) is None:
             bad += 1
             print("SHEET   %s  %s  shown on review sheet %s; it leaves by his ruling there (art.py enact)"
                   % (sha[:12], p, on_sheet[sha]))

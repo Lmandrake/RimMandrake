@@ -71,6 +71,9 @@ CSV columns (JSON: same keys; `facings` may be a JSON list there):
                        canon photo would always fail. The daemon attaches the
                        first image only when the job has no `reference` and no
                        `derive_from`; the job's prompt says how to use it.
+                       A flat placeholder shape is left out: it shows nothing.
+    plant_text         optional — the words of a plant whose def is not in src/ yet, or whose text there is older.
+                       Without it a plant's own description is read (see below).
     biome_register     optional — the subject's biome light/palette register
                        (from its biome sheet), prepended to style_notes.
                        A row with neither this nor `biome_neutral: true`
@@ -88,6 +91,9 @@ MASTER; its north/south jobs (if also requested) carry `derive_from:
 "<id>_east"` and get derivation language prepended to their own prompt,
 instead of being independent fresh prompts. A row that already names its
 own `reference` is never also given `derive_from` — see common.load_job.
+
+A PLANT (its def has <plant>, in src/ or in the def dump) is ordered from its own description: every job of the row carries
+the text, says that the text beats an attached picture, and asks for no anatomy. A plant with no description is refused.
 
 Refuses a duplicate job id — checked against pending/active/done/failed all
 at once, so an id already claimed, finished or failed is exactly as
@@ -131,7 +137,8 @@ KNOWN_ROW_FIELDS = frozenset(REQUIRED_ROW_FIELDS) | {
     "background", "biome_neutral", "biome_register", "canon", "canon_reference", "channel", "derive_from",
     "drawsize", "facings", "install_to", "no_subject", "oversize_reason", "priority", "reference",
     "style_notes", "target_def", "target_original", "target_texpath",
-    "owner_note", "canon_na", "canon_na_reason", "slot", "ask", "module", "plan", "flipbook_override"} | set(PROVENANCE_FIELDS)
+    "owner_note", "canon_na", "canon_na_reason", "slot", "ask", "module", "plan", "flipbook_override",
+    "plant_text"} | set(PROVENANCE_FIELDS)
 
 
 def _split_na(v):
@@ -186,6 +193,16 @@ CANON_PROMPT_PREFIX = (
     "background, lighting or camera framing. "
 )
 
+# RIMMANDRAKE_REDRAW_THE_MAULITH_AS_A_PLANT_MEND_THE_REDRAW: the wording above, a green placeholder disc and no word of the
+# plant's text drew the maulith as a beast with four legs (enact_449ef76f_maulith_v1). A plant's order opens with these.
+PLANT_GUIDE = ("The attached image is a guide to this plant, not a sprite to edit: draw a NEW game sprite in the house style "
+               "below, with its own framing. ")
+PLANT_DERIVE = ("Derive this picture from the attached accepted master render of the SAME plant: same palette, same edge "
+                "treatment, same painted style, same scale. ")
+PLANT_TEXT = 'The subject is a plant. Its own text in the game says what it is: "{text}" '
+PLANT_TEXT_WINS = ("Where the attached image shows something else than this text, the text is right and the image is wrong: "
+                   "draw what the text says, in the state that the order asks for. ")
+
 
 def _split_names(raw) -> list[str]:
     if raw is None:
@@ -233,7 +250,7 @@ def bind_subject(row: dict, no_subject: str | None = None, world=None) -> dict:
                              f"is a picture of (ART_SUBJECT_RESOLVER_1); give target_def, or no_subject "
                              f"/ --no-subject \"<why>\" for art that is no creature/plant/thing")
         out = {"no_subject": why}
-        imgs = _existing_canon(base_id, _split_names(row.get("canon_reference")))
+        imgs = _painted(base_id, _existing_canon(base_id, _split_names(row.get("canon_reference"))))
         return dict(out, canon_reference=imgs) if imgs else out
     originals = _split_names(row.get("target_original"))
     texpath = str(row.get("target_texpath") or "").strip() or None
@@ -261,7 +278,7 @@ def bind_subject(row: dict, no_subject: str | None = None, world=None) -> dict:
             canon_imgs = sorted(str(p) for p in d.iterdir() if p.suffix.lower() in
                                 (".png", ".jpg", ".jpeg", ".webp") and not p.name.startswith("donor_")) \
                 if d.is_dir() else []
-    resolved = _existing_canon(base_id, canon_imgs)
+    resolved = _painted(base_id, _existing_canon(base_id, canon_imgs))
     out = {"target_def": target, "target_original": originals}
     if texpath:
         out["target_texpath"] = texpath
@@ -270,6 +287,48 @@ def bind_subject(row: dict, no_subject: str | None = None, world=None) -> dict:
     if resolved:
         out["canon_reference"] = resolved
     return out
+
+
+def plant_text(target: str | None, originals=(), world=None, size_resolver=None) -> str | None:
+    """The description of the plant that TARGET is, or None when it is no plant. Our own source first; a plant of another
+    mod or of the game from the def dump. world=False looks at nothing (as bind_subject). A plant with no text is refused:
+    a painter that gets a name alone invents the plant."""
+    if not target or world is False:
+        return None
+    w = _world() if world is None else world
+    ask = getattr(w, "plant_text", None)
+    text = next((t for t in map(ask, [target, *originals]) if t is not None), None) if ask else None
+    if not text:
+        text = common.dumped_plant_text(target, originals, size_resolver) or text
+    if text == "":
+        raise ValueError(f"{target} is a plant with no description, so its order would carry a name and nothing to draw. "
+                         f"REPAIR: give its def a <description> that says what it looks like, then file the row again")
+    return text
+
+
+def plant_prompt(prompt: str, text: str, picture: str | None) -> str:
+    """PROMPT as an order for a plant. PICTURE: what is attached: 'guide', 'master' (derive_from), 'edit' (reference), None."""
+    said = " ".join(text.split())
+    head = {"guide": PLANT_GUIDE, "master": PLANT_DERIVE}.get(picture, "")
+    head += PLANT_TEXT.format(text=said) if said not in " ".join(prompt.split()) else "The subject is a plant. "
+    return head + (PLANT_TEXT_WINS if picture else "") + prompt
+
+
+def _painted(base_id: str, imgs: list[str]) -> list[str]:
+    """The guide pictures without the flat placeholder shapes: a disc says nothing of the subject, and a painter told to
+    match it invents one."""
+    import placeholder_detect  # noqa: E402 — Utils/art is on sys.path (artreg above)
+    kept = []
+    for p in imgs:
+        try:
+            why = placeholder_detect.placeholder_reason(p)
+        except Exception:  # noqa: BLE001 - not a picture that Pillow reads (webp plugin, a stub): the painter gets it as before
+            why = None
+        if why:
+            print(f"  ⚠️  {base_id}: guide picture left out, it is a {why}: {p}", file=sys.stderr)
+        else:
+            kept.append(p)
+    return kept
 
 
 class DuplicateJobId(ValueError):
@@ -490,6 +549,12 @@ def row_to_jobs(row: dict, default_channel: str = "codex",
             "no outlines" not in f"{prompt} {style}".lower():
         style = f"{style} {common.HOUSE_ART_REGISTER}".strip()
 
+    try:
+        plant = str(row.get("plant_text") or "").strip() or \
+            plant_text(binding.get("target_def"), binding.get("target_original") or (), world, size_resolver)
+    except ValueError as exc:
+        raise ValueError(f"row {base_id!r}: {exc}")
+
     jobs = []
     for facing in (facings or [None]):
         job_id = f"{base_id}_{facing}" if facing else base_id
@@ -531,6 +596,10 @@ def row_to_jobs(row: dict, default_channel: str = "codex",
             job["install_to"] = str(row["install_to"]).replace("{facing}", facing or "")
         if explicit_derive:
             job["derive_from"] = explicit_derive
+        if plant is not None:
+            job["prompt"] = plant_prompt(job["prompt"], plant, "master" if explicit_derive else "edit" if reference else
+                                         "guide" if job.get("canon_reference") else None)
+        elif explicit_derive:
             job["prompt"] = DERIVE_PROMPT_PREFIX + job["prompt"]
         elif master_facing_present and facing in _DERIVED_FACINGS:
             job["derive_from"] = master_job_id

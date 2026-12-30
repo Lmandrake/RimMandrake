@@ -23,7 +23,8 @@ ONE WISH
   facings    optional: some of south, east, north
   change_of  optional: a picture to change (path from the run folder, or a full path; {facing} allowed); `draw` then says only
              the change
-  def        optional: the defName (brings the canon pictures of a Star Wars creature)
+  def        optional: the defName (brings the canon pictures of a Star Wars creature). A plant is drawn from the description of its
+             def, so a plant's def must be found: here, or as a name or a texture path in `put`. "none": it has no def yet
   put        optional: where the file belongs in the mod; the letter repeats it
 """
 from __future__ import annotations
@@ -164,6 +165,59 @@ def lists() -> dict:
     return out
 
 
+# ------------------------------------------------------------------ the text of a plant
+def _worlds(run_dir: Path):
+    """The defs of the run's own mod, then those of this repository (art/subject.World), each read once."""
+    import subject
+    for root in (run_dir / "mod", None):
+        if root not in _WORLDS:
+            _WORLDS[root] = subject.World(src_root=root) if root is None or root.is_dir() else None
+        if _WORLDS[root]:
+            yield _WORLDS[root]
+
+
+_WORLDS: dict = {}
+
+
+def plant_def(run_dir: Path, w: dict) -> str | None:
+    """The defName of a wished plant: its `def`, a name in `put`, or the plant that draws the texture that `put` names."""
+    put = str(w.get("put") or "")
+    names = [w["def"]] if w.get("def") else re.findall(r"\b(?:RM|RSW|RUT)_\w+", put)
+    tex = re.sub(r"(_\w)?\.png$", "", put.split("Textures/", 1)[-1])
+    for world in _worlds(run_dir):
+        for n in names:
+            if world.plant_text(n) is not None:
+                return n
+        if "/" in tex and not w.get("def"):
+            for n, texs in world.tex_by_def.items():
+                if world.plant_text(n) is not None and any(re.sub(r"_\w$", "", t) == tex or t == tex.rsplit("/", 1)[0] for t in texs):
+                    return n
+    return None
+
+
+def plant_says(run_dir: Path, w: dict) -> str | None:
+    """What the def of a wished plant says it is; None: no plant, or no def with a text. The text pass (HanSolo) rewrites a
+    description to fit the picture in the game, so the words before its first rewrite are the plant: the maulith's text had
+    become the lump that a wrong picture showed, and the wish asked for the lump again."""
+    name = plant_def(run_dir, w) if w.get("kind") == "plant" else None
+    if not name:
+        return None
+    try:
+        told = json.loads((run_dir / "outbox" / "text_pass.json").read_text(encoding="utf-8")).get("changed") or []
+    except (OSError, ValueError, AttributeError):
+        told = []
+    first = [c.get("was") for c in told if str(c.get("where") or "").endswith(" %s.description" % name) and c.get("was")]
+    return first[0] if first else next(filter(None, (x.plant_text(name) for x in _worlds(run_dir))), None)
+
+
+def nameless(run_dir: Path, w: dict) -> list[str]:
+    """The fault of a plant that nobody can look up. Told by `check`, and by `feed` for a wish that is not drawn yet."""
+    if w.get("kind") != "plant" or w.get("def") == "none" or plant_says(run_dir, w):
+        return []
+    return ["%s wish %s: no plant with a description is found for it: give its defName in `def` (\"none\" when it has no def yet)" % (
+        run_dir.name, w["id"])]
+
+
 # ------------------------------------------------------------------ a wish as drawing jobs
 def base(run_dir: Path, w: dict, n: int = 1) -> str:
     mod = re.sub(r"[^a-z0-9]", "", run_dir.name.split("-")[0].lower())
@@ -183,7 +237,10 @@ def rows(run_dir: Path, w: dict, place: int, n: int = 1, said: str = "") -> list
     row = dict(id=base(run_dir, w, n), rimflow_item_id=ITEM, canvas_w=side, canvas_h=side // 2 if kind == "strip" else side,
                drawsize=cells, priority=min(40 + place, 90), biome_neutral=True,
                background="opaque" if kind == "ground" else "transparent")
-    row.update({"target_def": w["def"]} if w.get("def") else
+    text = plant_says(run_dir, w)
+    if text:
+        row["plant_text"] = text
+    row.update({"target_def": w["def"]} if w.get("def") and w["def"] != "none" else
                {"no_subject": "HanSolo wish of %s: %s" % (run_dir.name.split("-")[0], w["thing"])})
     draw = w["draw"].strip().rstrip(".") + "." + (" " + said.strip() if said else "")
     if not w.get("change_of"):
@@ -235,6 +292,9 @@ def feed(root: Path, cap: int, dry: bool) -> dict:
     """File open wishes, at most `cap` drawings: the first wish of every run, then the second of every run, and so on."""
     seen, ids = lists(), on_queue(root)
     todo = [(n, d, w) for d, n, w in seen["wishes"] if not last_round(d, w, ids)]
+    unnamed = {(d, w["id"]): nameless(d, w) for _, d, w in todo}
+    seen["broken"] += sum(unnamed.values(), [])
+    todo = [x for x in todo if not unnamed[x[1], x[2]["id"]]]
     todo.sort(key=lambda x: (x[0], x[1].name))
     new, count, taken = [], 0, set()
     for n, d, w in todo:
@@ -265,7 +325,7 @@ laid together. A picture marked BEFORE is the old one that was to be changed.
 It was asked for as: %s
 
 PASS it when a player would see the thing that was asked for and nothing looks broken. REDO it only for one of these:
-- it does not show what was asked, or a named part of it is missing;
+- it does not show what was asked, or a named part of it is missing (for a plant: what its own text says it looks like);
 - at 32 pixels a cell it is mud: no clear shape, or a body that sinks into the ground;
 - a backdrop, a drop shadow, a halo, scenery, letters, a character of a real script, or a part
   cut off by the picture's edge (a strip and a ground do meet the edge);
@@ -382,7 +442,7 @@ def sheet(root: Path, run_dir: Path, w: dict, pics: dict, out: Path) -> Path:
 
 
 def _judge(root: Path, run_dir: Path, w: dict, jobs: list[str], judge) -> dict:
-    names = w.get("facings") or [w["thing"]]
+    names, text = w.get("facings") or [w["thing"]], plant_says(run_dir, w)
     pics = {n: picture(root, j) for n, j in zip(names, jobs)}
     if w.get("kind") == "ground":
         pics = {n: make_ground_repeat(p) for n, p in pics.items()}
@@ -394,7 +454,8 @@ def _judge(root: Path, run_dir: Path, w: dict, jobs: list[str], judge) -> dict:
         pics = {n: p.with_name("placed.png") for n, p in pics.items()}
     with tempfile.TemporaryDirectory(prefix="wish_sheet_") as t:
         return judge(sheet(root, run_dir, w, pics, Path(t) / "sheet.png"),
-                     "%s. %s%s" % (w["thing"], "Only this was to change: " if w.get("change_of") else "", w["draw"]))
+                     "%s. %s%s%s" % (w["thing"], "Only this was to change: " if w.get("change_of") else "", w["draw"],
+                                     " The plant's own text in the game: \"%s\"" % text if text else ""))
 
 
 def _why_failed(root: Path, jobs: list[str]) -> str:
@@ -528,6 +589,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "check":
         good, bad = read(a.file.resolve())
+        bad += sum((nameless(a.file.resolve().parent.parent, w) for w in good), [])
         print("\n".join(bad + ["%d wish(es) can be drawn, %d fault(s)" % (len(good), len(bad))]))
         return 1 if bad else 0
     root = state_dir.require(state_dir.STATE_ROOT)
