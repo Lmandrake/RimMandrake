@@ -1,0 +1,1 @@
+A flat quad wider than about 5 world units laid on the painted globe sinks under the ground and shows it through as a grid of dots from orbit: draw it as a fine net bent to the sphere (RM_WorldLooks.cs SummitCells)

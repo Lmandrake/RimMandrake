@@ -1,0 +1,1 @@
+A Guardian game with an old UtinniPatches loses RUT_Jawa_WildsteamClan when a save loads, and jawa/world_objects_get then throws a null reference: deploy UtinniPatches to that game before a planet replay
