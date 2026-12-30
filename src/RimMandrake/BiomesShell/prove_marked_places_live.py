@@ -11,7 +11,7 @@
   show-all               the switch shows each place and loses no find.
 
 It loads a copy of our planet, puts the marks and the names of the plan (called_out_tiles.csv) on it in memory, and writes one new save (--as).
-It needs a game with pictures: before the flight, after the flight, the letter, and after the strip. About 5 minutes.
+The pictures need a game that draws: before the flight, after the flight, the letter, and after the strip. About 5 minutes.
     python3 src/RimMandrake/rimflow/game_lock.py run <game> --for "marked places proof (about 10 min)" -- \\
         python3 src/RimMandrake/BiomesShell/prove_marked_places_live.py --game <game> --save <name> --as <new name> --pictures <folder>
 Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no game, no save, a ship that cannot fly).
@@ -65,7 +65,7 @@ def main():
     a.add_argument("--game", required=True)
     a.add_argument("--save", required=True)
     a.add_argument("--as", dest="new", required=True, help="the name of the save that the proof writes")
-    a.add_argument("--pictures", required=True)
+    a.add_argument("--pictures", help="a folder for the five pictures; leave it out on a game that draws none")
     a = a.parse_args()
     if a.new == a.save:
         a.error("--as must not be the name of --save: the proof never writes over it")
@@ -74,15 +74,16 @@ def main():
     import prove_arrival_letter as Ship
     import worldgeom
     G.use_game(a.game)
-    rows, folder = [], os.path.abspath(a.pictures)
-    os.makedirs(os.path.join(folder, "dump"), exist_ok=True)
+    rows, folder = [], os.path.abspath(a.pictures) if a.pictures else None
+    if folder:
+        os.makedirs(os.path.join(folder, "dump"), exist_ok=True)
 
     def row(promise, said, ok):
         rows.append("PASS" if ok is True else "FAIL" if ok is False else "UNMEASURED")
         print("%-10s %-22s %s" % (rows[-1], promise, said), flush=True)
 
     try:
-        with G.Game(folder=os.path.join(folder, "dump")) as g:
+        with G.Game(folder=folder and os.path.join(folder, "dump")) as g:
             def ask(method, *args, type=PLACES):
                 more = {"args": "|".join(map(str, args))} if args else {}
                 return str(g.call("jawa/static_call", type=type, method=method, **more)["result"])
@@ -111,8 +112,14 @@ def main():
             def letters():
                 return [l for l in g.call("rimworld/list_letters")["letters"] if l["letterDef"] == "RM_FoundPlacesLetter"]
 
+            def picture(name):
+                if folder:
+                    g.picture(os.path.join(folder, name))
+
             def with_windows(name):
                 """A picture with the window or the pane that stands open: Game.picture closes them first."""
+                if not folder:
+                    return
                 time.sleep(1)   # wait-for: the window is drawn
                 shot = G.unix(g.call("jawa/take_screenshot", fileName="marked_places_%d" % int(time.time()))["filePath"])
                 end = time.time() + G.SHOT_S
@@ -163,7 +170,7 @@ def main():
                         t.mutators += [m for m in r["mutators"].split(";") if m not in t.mutators]
                         if t.landmark is None or r["landmark"]:
                             t.landmark = (r["landmark"] or OWN[r["idea"]], r["name"], False)
-                g.put(list(tiles.values()))
+                g.call("jawa/world_state_put", lines="\n".join(t.line() for t in tiles.values()))      # no file: a game may run on another machine
                 ask("Refresh")
                 return plan
 
@@ -237,7 +244,7 @@ def main():
                 goal = next(t for t in goals[:40] if raw("jawa/gravship_launch_check", targetTile=t).get("wouldLaunch"))
                 hit, close = way(goal)
                 g.look(home, 230, select=False)
-                g.picture(os.path.join(folder, "1_before_the_flight.png"))
+                picture("1_before_the_flight.png")
                 told = len(letters())
                 flew = raw("jawa/gravship_launch", targetTile=goal, dryRun=False, skipCutscene=True)
                 if not flew.get("launched"):
@@ -260,7 +267,7 @@ def main():
                 choices = [c["text"] for c in new[0]["choices"]] if new else []
                 row("flight-finds", "%d letter: %s; choices %s" % (len(new), new[0]["label"] if new else "", choices), len(new) == 1 and all(t in new[0]["text"] for t in titles) and len(choices) == len(hit) + 1)
                 g.look(home, 230, select=False)
-                g.picture(os.path.join(folder, "2_after_the_flight.png"))
+                picture("2_after_the_flight.png")
                 if new:
                     g.call("rimworld/open_letter", letterId=new[0]["id"])
                     with_windows("3_the_letter.png")
@@ -316,7 +323,7 @@ def main():
                 s, back = said(), places()
                 row("show-all", "unknown %s, spent %s" % (s["unknown"], s["spent"]), s["unknown"] == "0" and all(r[1] == "Spent" if keep[t][1] == "Spent" else r[1] == "Known" for t, r in back.items()))
                 g.look(home, 480, select=False)
-                g.picture(os.path.join(folder, "5_every_place_shown.png"))
+                picture("5_every_place_shown.png")
                 load(a.new)
                 row("show-all", "switched off again, the same places are unknown", places() == keep)
             finally:

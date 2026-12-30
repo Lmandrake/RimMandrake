@@ -17,6 +17,7 @@ import os
 import random
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
@@ -327,6 +328,20 @@ def t_counts_what_it_gives(f):
     return bad
 
 
+def signs_folder(where):
+    """The shipped signs; a slim clone keeps no picture on disk, so there they are read from the commit into `where`."""
+    if os.path.isdir(ART) and os.listdir(ART):
+        return ART
+    out = os.path.join(where, "RM_Marks")
+    os.makedirs(out)
+    git = lambda *a: subprocess.run(("git", "-C", REPO) + a, capture_output=True, check=True, timeout=120).stdout
+    rel = os.path.relpath(ART, REPO).replace(os.sep, "/")
+    for path in git("ls-tree", "--name-only", "HEAD", rel + "/").decode().split():
+        with open(os.path.join(out, os.path.basename(path)), "wb") as fh:
+            fh.write(git("show", "HEAD:" + path))
+    return out
+
+
 def t_signs_ship(f):
     try:
         have = set(os.listdir(f["art"]))
@@ -413,7 +428,7 @@ GAME_MUTANTS = (
 
 def main():
     f = {n: read(os.path.join(SRC, n)) for n in FILES}
-    f.update(defs=defs(), plan=read(PLAN), art=ART)
+    f.update(defs=defs(), plan=read(PLAN))
     try:
         dotnet = winbuild.dotnet_exe()
     except SystemExit as e:
@@ -422,6 +437,7 @@ def main():
     scratch = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "").strip() or rm_str("selftest_tmp")
     os.makedirs(scratch, exist_ok=True)
     where = tempfile.mkdtemp(prefix="markedplaces_", dir=scratch)
+    f["art"] = signs_folder(where)
     bad = []
     on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered)
     on_text = (t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship,
