@@ -841,7 +841,7 @@ def codex_line_floor(plan, now, left, reset):
     step this cannot judge here (`when`, entry-N), an hour with no line or with one at 0, a schedule that cannot be
     read, or a meter further under the line (spend the line did not hold)."""
     import account_plan as AP
-    if plan is None or any(s["use"] == "codex" and (s.get("when") or isinstance(s["leave"], str))
+    if plan is None or any(s["use"] == "codex" and (s.get("when") or AP.entry_points(s) is not None)
                            for s in plan["steps"]):
         return None
     def line(t):
