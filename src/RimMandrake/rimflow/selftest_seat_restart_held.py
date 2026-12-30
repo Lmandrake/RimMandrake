@@ -10,6 +10,8 @@ Every case runs on throwaway git repos and simulated windows in a temp dir; the 
   append mid-publish     a line appended between the publish and the re-check is published too: still granted
   non-ledger blocks      a publish that fails with a non-ledger dirty file -> refused, naming the file and the fix;
                          the hold reaches the Conductor log (fixture log); a non-ledger local commit is never pushed
+  the kill itself        the Dispatcher's executor re-checks the shard at the kill: a refused publish kills nothing,
+                         records the refusal, and its held alarm is written to the Conductor log by the same executor
   held past the bound    a handoff held past held_tell_s alarms once, with the fixed id, into the Conductor log
   clean                  granted, no commit, the publisher never runs
   stranded clone         shard lines origin already holds under another commit hash read as published
@@ -21,6 +23,8 @@ import subprocess
 import sys
 import shutil
 import tempfile
+import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -165,6 +169,69 @@ def test_non_ledger_dirt_blocking_publish_is_refused_and_logged():
     why = SR.publish_owed_shard("BENCH", clone2, publish=lambda: ran.append(1))
     check(bool(why) and "other.txt" in why and not ran,
           "a non-ledger commit not on origin refuses and is never pushed (%s)" % why)
+
+
+def test_the_kill_itself_rechecks_the_shard_and_logs_the_hold():
+    """Through D.execute, with recheck_at_kill, publish_owed_shard and publish_shard real; only the window is simulated."""
+    _, clone = fixture("executor")
+    shard = SR._shard_rel("FOUNDRY")
+    with open(os.path.join(clone, shard), "w") as f:
+        f.write('{"n": 0}\n')
+    git(clone, "add", "--", shard)
+    git(clone, "commit", "-q", "-m", "shard")
+    git(clone, "push", "-q", "origin", "HEAD:main")
+    with open(os.path.join(clone, shard), "a") as f:
+        f.write('{"n": 1}\n')
+    with open(os.path.join(clone, "other.txt"), "a") as f:
+        f.write("a stray uncommitted edit\n")
+    with open(os.path.join(clone, "publish"), "w") as f:      # the clone's own ./publish, refusing as publish.py does
+        f.write("#!/bin/sh\necho 'Blocking uncommitted paths: other.txt' >&2\nexit 1\n")
+    os.chmod(os.path.join(clone, "publish"), 0o755)
+    with open(os.path.join(clone, ".git", "info", "exclude"), "a") as f:
+        f.write("publish\n")
+
+    pid, grace = 99999999, SR.DEFAULTS["grace_s"]             # a pid no process has
+    base = time.time() - grace                                # the refusal is stamped with the real clock
+    log = os.path.join(TMP, "executor_conductor_log.md")
+    root = os.path.join(TMP, "executor", "root")
+    sch, st = B.sched(clone=clone), B.fresh()
+    sch = dict(sch, no_handoff={"conductor_log": log})
+    o = B.obs(sessions=[B.sess(pid=pid)], request=B.req(ts=base, pid=pid))
+    o["seat_restart"]["shard"] = lambda seat: SR.unpublished_shard(seat, clone)
+    B.run(sch, st, o, base + 1)
+    kills = [x for x in B.run(sch, st, o, base + grace + 5) if x["do"] == "restart_kill"]
+    check(len(kills) == 1, "unpublished shard lines alone do not stop the Dispatcher claiming the kill (%s)" % kills)
+    if not kills:
+        return
+
+    signalled = []
+    fx = {"seat_restart": {
+        "session_file": lambda p: {"pid": p, "sessionId": "sid-old", "name": "AGENT FOUNDRY", "status": "idle"},
+        "kill": lambda p, start=None: signalled.append(p) or "SIGTERM", "start": lambda p: 77,
+        "write_killed": lambda seat, rec: None, "final": lambda *a: [], "typed_at": lambda p: None,
+        "draft": lambda *a: {"box": "empty", "text": "", "typed_at": None},
+        "pictures": lambda *a: ([], None), "save_draft": lambda *a: None}}
+    quiet = {"last_kind": "assistant_end", "last_at": time.time() - 600, "last_user_at": 0, "ctx_tokens": 50_000}
+    # the window's other readings are clean, so the shard is the only thing that can hold this kill
+    with patch.object(SR, "transcript_for", lambda *a: None), patch.object(SR, "tx_summary", lambda p: quiet), \
+            patch.object(SR, "final_fence", lambda *a, **k: []), patch.object(SR, "helpers_of", lambda *a: []), \
+            patch.object(SR, "bridge_reading", lambda s_: {"state": "MEASURED", "holders": []}):
+        D.execute(kills, sch, st, root, True, base + grace + 6, fx=fx)
+    rs = st["seat_restart"]["FOUNDRY"]
+    why = (rs.get("shard_refused") or {}).get("why") or ""
+    check(not signalled and rs.get("state") == "pending",
+          "the executor kills nothing when the publish is refused (%s, state %s)" % (signalled, rs.get("state")))
+    check("other.txt" in why and "smallest fix" in why.lower(), "and records the refusal naming other.txt (%r)" % why)
+    check(kills[0].get("result") == "held at the kill: %s" % why,
+          "and the refusal is the one thing holding it (%r)" % str(kills[0].get("result"))[:200])
+
+    held = [x for x in B.run(sch, st, o, base + grace + 40)
+            if x.get("do") == "alarm" and x.get("kind") == "restart:FOUNDRY:held_first"]
+    check(len(held) == 1, "the next tick says the hold (%s)" % held)
+    D.execute(held, sch, st, root, True, base + grace + 40, fx=fx)
+    body = open(log).read() if os.path.exists(log) else ""
+    check("RAISE FIRST" in body and "other.txt" in body,
+          "the executor itself writes the hold into the Conductor log (%r)" % body[:200])
 
 
 def test_held_past_bound_alarms_once_with_fixed_id():
