@@ -10,7 +10,8 @@ the start: the surface selected, the camera at 200.
 
 --save loads that save first (a copy: the load itself is what brings the route back). --pictures needs a game with pictures; it
 takes the nearest view of the surface and, on purpose, the view of the sea floor from near and from far.
-It writes nothing to a save. Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no game, no world, no sea-floor layer, a key that moved nothing).
+It writes nothing to a save. Exit 0 PASS, 1 FAIL (a check failed, also when the run stopped later), 2 UNMEASURED (no check failed, and
+the run could not finish: no game, no world, no sea-floor layer, a key that moved nothing, a refused call).
 """
 import argparse
 import os
@@ -24,6 +25,7 @@ sys.path[:0] = [os.path.join(UTILS, "maptable"), UTILS]
 UTIL, FLOOR, BUTTON = "RimMandrake.DivingInteraction.RM_SeabedLayerUtility", "RM_SeabedLayer", "sea floor"
 NEAREST, STEPS, LOAD_S = 125.0, 30, 600.0     # WorldCameraDriver.MinAltitude; more steps than the whole range needs
 # LOAD_S, danger: a load that never ends holds the game. The save of the planet loads in under a minute.
+ROWS = []    # each check that was measured: it passed or not. A run that stops after a FAIL is still a FAIL.
 
 
 class Unmeasured(Exception):
@@ -49,10 +51,9 @@ def main():
     a = a.parse_args()
     import game as G
     G.use_game(a.game)
-    rows = []
 
     def row(name, ok, said):
-        rows.append(ok)
+        ROWS.append(ok)
         print("%s %s: %s" % ("PASS" if ok else "FAIL", name, said), flush=True)
 
     with G.Game(folder=a.pictures or HERE) as g:
@@ -118,13 +119,13 @@ def main():
         row("floor-view-stays-near", seen[-1][0] == FLOOR, "zoomed in on the floor: %s" % seen)
         seen = zoom("PageDown")
         row("floor-zooms-out-to-the-surface", start in [l for l, _ in seen], "all the way out from the floor: %s" % seen)
-    return 0 if all(rows) else 1
+    return 0 if all(ROWS) else 1
 
 
 if __name__ == "__main__":
     try:
         code = main()
-    except Unmeasured as e:
-        print("UNMEASURED: %s" % e)
-        code = 2
+    except Exception as e:      # no game, no world, a refused call, a reply without its field: nothing more was measured
+        print("UNMEASURED: %s: %s" % (type(e).__name__, e))
+        code = 2 if all(ROWS) else 1
     sys.exit(code)

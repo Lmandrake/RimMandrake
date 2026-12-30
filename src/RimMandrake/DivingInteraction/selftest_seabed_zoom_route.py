@@ -12,7 +12,8 @@ The engine below is a stub that keeps the ORDER of the game (Game.LoadGame, Scri
 WorldCameraDriver.WorldCameraDriverOnGUI of RimWorld 1.7, read in its source) and runs each postfix of the file on Game.FinalizeInit.
 
 Cases, by name:
-  old_save_zooms_in          a save with the route: zoom all the way in, the surface stays selected
+  old_save_zooms_in          a save with the route and both connections: the load adds no second one, and after a zoom all the
+                             way in the surface stays selected
   scenario_sets_the_route    a new game whose scenario links the surface to the floor with ZoomIn
   orbit_route_to_the_floor   the orbit layer zooms in to the floor: refused too, for every layer above
   save_without_the_layer     an older save with no floor layer: after the load the two layers are connected both ways
@@ -20,13 +21,20 @@ Cases, by name:
   standing_on_the_floor      STAYS GREEN: a player on the floor layer gets back to the surface by zooming out
   view_floor_on_purpose      STAYS GREEN: selecting the floor (its gizmo) shows it, and zooming in there stays there
 
+  live_*                     the exit code of northstar/prove_zoom_route_live.py on a stub game: 2 when nothing was measured, 1 when
+                             a row had already failed
+
 Exit 0 green, 1 a case failed or a planted fault stayed green, 2 could not look (no compiler).
 """
+import contextlib
+import io
 import os
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -35,6 +43,7 @@ import winbuild  # noqa: E402
 from rmpaths import rm_str  # noqa: E402
 
 SOURCE = "src/RimMandrake/DivingInteraction/Source/RM_SeabedLayer.cs"
+LIVE = "src/RimMandrake/DivingInteraction/northstar/prove_zoom_route_live.py"
 
 ENGINE = r"""
 using System;
@@ -187,7 +196,7 @@ class Program
         }
         string View(PlanetLayer want, string when) => PlanetLayer.Selected == want ? null : when + ", the view is on " + PlanetLayer.Selected.Def.defName + ", not on " + want.Def.defName;
 
-        Case("old_save_zooms_in", () => { NewWorld(true); Load(() => { VanillaRoutes(); surface.zoomInToLayer = floor; floor.zoomOutToLayer = surface; }); ZoomIn(3); return View(surface, "zoomed all the way in"); });
+        Case("old_save_zooms_in", () => { NewWorld(true); Load(() => { VanillaRoutes(); surface.zoomInToLayer = floor; floor.zoomOutToLayer = surface; surface.AddConnection(floor, 0f); floor.AddConnection(surface, 0f); }); ZoomIn(3); return View(surface, "zoomed all the way in"); });
         Case("scenario_sets_the_route", () => { NewWorld(true); NewGame(() => { VanillaRoutes(); surface.AddConnection(floor, 0f); surface.zoomInToLayer = floor; }); ZoomIn(3); return View(surface, "zoomed all the way in"); });
         Case("orbit_route_to_the_floor", () => { NewWorld(true); Load(() => { VanillaRoutes(); orbit.zoomInToLayer = floor; }); PlanetLayer.Selected = orbit; ZoomIn(3); return View(orbit, "zoomed in from orbit"); });
         Case("save_without_the_layer", () => { NewWorld(false); Load(VanillaRoutes); return floor == null ? "no floor layer" : !surface.HasConnectionFromTo(floor) || !floor.HasConnectionFromTo(surface) ? "the surface and the floor are not connected both ways" : floor.zoomOutToLayer != surface ? "no way back from the floor" : null; });
@@ -209,12 +218,65 @@ PLANTED = {   # name: (text in the shipped file, what replaces it, a case that m
     "only the surface is repaired": ("if (above.zoomInToLayer == layer)", "if (above == surface && above.zoomInToLayer == layer)", "orbit_route_to_the_floor"),
     "every way in is cleared": ("if (above.zoomInToLayer == layer)", "if (above.zoomInToLayer != null)", "other_route_is_kept"),
     "no way back": ("layer.zoomOutToLayer = surface;", "", "standing_on_the_floor"),
+    "linked while the save is still loading": ("if (Scribe.mode == LoadSaveMode.Inactive)", "", "old_save_zooms_in"),
     "no connection down": ("surface.AddConnection(layer, 0f);", "", "save_without_the_layer"),
 }
 
 
 class CouldNotLook(Exception):
     pass
+
+
+def live_exit(enter_says=None, replies=None):
+    """-> the exit code of the live script, run on a stub of the game module: it refuses to open, or answers each tool from replies."""
+    stub = types.ModuleType("game")
+    stub.GameSays = type("GameSays", (RuntimeError,), {})
+
+    class Game:
+        def __init__(self, folder=None):
+            pass
+
+        def __enter__(self):
+            if enter_says:
+                raise stub.GameSays(enter_says)
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def call(self, tool, **params):
+            if tool not in (replies or {}):
+                raise stub.GameSays("%s refused" % tool)
+            return replies[tool]
+
+    stub.Game, stub.use_game = Game, lambda name: None
+    saved = sys.argv, sys.path[:], sys.modules.get("game")
+    sys.argv, sys.modules["game"] = [LIVE, "--game", "stub"], stub
+    try:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            runpy.run_path(os.path.join(REPO, LIVE), run_name="__main__")
+    except SystemExit as e:
+        return e.code
+    except Exception:
+        return 1  # what python3 itself exits with on an exception nobody catches
+    finally:
+        sys.argv, sys.path[:] = saved[0], saved[1]
+        if saved[2] is None:
+            del sys.modules["game"]
+        else:
+            sys.modules["game"] = saved[2]
+    return 0
+
+
+# the floor's route still stands (a measured FAIL), and the run stops at the next call
+ROUTE_STANDS = {"jawa/world_layers": {"layers": [{"def": "RM_SeabedLayer"}]},
+                "jawa/seabed_layer_probe": {"zoomInDefName": "RM_SeabedLayer", "hasConnSurfaceToLayer": True, "hasConnLayerToSurface": True}}
+LIVE_CASES = {   # name: (the stub, the exit code the live script promises)
+    "live_no_game_is_unmeasured": ({"enter_says": "no game answers"}, 2),
+    "live_no_world_is_unmeasured": ({}, 2),
+    "live_reply_without_layers_is_unmeasured": ({"replies": {"jawa/world_layers": {}}}, 2),
+    "live_measured_fail_stays_fail": ({"replies": ROUTE_STANDS}, 1),
+}
 
 
 def play(source):
@@ -246,11 +308,18 @@ def main(argv):
         with open(os.path.join(REPO, SOURCE), encoding="utf-8-sig") as fh:
             source = fh.read()
     fails = []
+    if not rev:
+        for name, (stub, want) in LIVE_CASES.items():
+            got = live_exit(**stub)
+            print("ok   " + name if got == want else "FAIL %s: exit %s, not %d" % (name, got, want))
+            if got != want:
+                fails.append(name)
+    live_red = len(fails)
     for case, wrong in play(source).items():
         print(("FAIL " + wrong) if wrong else ("ok   " + case))
         if wrong:
             fails.append(case)
-    if not rev and not fails:
+    if not rev and len(fails) == live_red:
         for name, (old, new, case) in PLANTED.items():
             if source.count(old) != 1:
                 fails.append("planted fault '%s': its text stands %d times in the file" % (name, source.count(old)))
