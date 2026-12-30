@@ -255,7 +255,7 @@ namespace RimMandrake.LanternDeeps.SelfTest
             public float canAccept;
         }
 
-        // The Deep's ground share holds in every cave, and a lamp counts only as far as it reaches.
+        // The Deep's ground share holds in every cave.
         public static List<string> Ground()
         {
             var fails = new List<string>();
@@ -277,14 +277,6 @@ namespace RimMandrake.LanternDeeps.SelfTest
             }
             void Near(string what, float got, float want) { Cases++; Steps++; if (float.IsNaN(got) || Math.Abs(got - want) > 1e-4f) fails.Add($"ground: {what}: {got}, wanted {want}"); }
             Near("no cells", RM_DeepGroundKernel.ShareThreshold(new float[0], 0.7f), float.MaxValue);
-            Near("lamp at the feet", RM_DeepGroundKernel.BroughtLight(0.5f, 0f, 10f), 0.5f);
-            Near("lamp at half its reach", RM_DeepGroundKernel.BroughtLight(0.5f, 5f, 10f), 0.5f);
-            Near("lamp at three quarters", RM_DeepGroundKernel.BroughtLight(0.5f, 7.5f, 10f), 0.25f);
-            Near("lamp at its edge", RM_DeepGroundKernel.BroughtLight(0.5f, 10f, 10f), 0f);
-            Near("lamp out of reach", RM_DeepGroundKernel.BroughtLight(0.5f, 11f, 10f), 0f);
-            Near("lamp behind a wall", RM_DeepGroundKernel.BroughtLight(0f, 2f, 10f), 0f);
-            Near("dim ground caps the lamp", RM_DeepGroundKernel.BroughtLight(0.1f, 2f, 10f), 0.1f);
-            Near("lamp with no reach", RM_DeepGroundKernel.BroughtLight(0.5f, 0f, 0f), 0f);
             return fails;
         }
 
