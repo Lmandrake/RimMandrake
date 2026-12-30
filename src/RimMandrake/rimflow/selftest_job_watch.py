@@ -729,12 +729,14 @@ def t_a_run_still_starved_20_minutes_after_its_move_rings(self):
     self.queue_tick(NOW, w)
     self.ended("MOVED: Mod-1 is on archmagi now\n")
     moved_at = NOW + 300
-    self.queue_tick(moved_at, waiters=[w])
-    self.queue_tick(moved_at + 1199, waiters=[w])
+    still_waiting = dict(w, targets=[], why_not="no free game on the other machine")
+    self.queue_tick(moved_at, waiters=[still_waiting])
+    self.queue_tick(moved_at + 1199, waiters=[still_waiting])
     self.assertEqual(self.told, [])
     for i in range(3):
-        self.queue_tick(moved_at + 1200 + 300 * i, w)
-    self.assertEqual((len(self.told), len(self.moved)), (1, 1), "told once, and the run is not moved again")
+        self.queue_tick(moved_at + 1200 + 300 * i, waiters=[still_waiting])
+        self.assertEqual((len(self.told), len(self.moved)), (1, 1), "told once, and the run is not moved again")
+    self.assertEqual(rows(self), [("MOVED", "MOVED"), ("STILL STARVED", "TOLD")])
     for word in ("Mod-1", "ArchBig", "still waits"):
         self.assertIn(word, self.told[0])
     self.queue_tick(moved_at + 3000, waiter(since="2026-12-25T21:00:00Z"))
