@@ -157,9 +157,9 @@ def t_noise_has_no_cuts(f):
 
 def t_descending_sea_ramps(f):
     bad = []
-    for name in (MOVING[0], MOVING[2]):
+    for name in MOVING:
         shader = re.sub(r"//.*", "", f[name + ".frag.glsl"])
-        for lo, hi in re.findall(r"smoothstep\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,", shader):
+        for lo, hi in re.findall(r"smoothstep\(\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*,", shader):
             if float(lo) >= float(hi):
                 bad.append("%s has undefined smoothstep edges %s, %s" % (name, lo, hi))
     return bad
@@ -186,7 +186,7 @@ def t_dll_built_from_source():
             return ["the committed DLL is not the one its .srchash stamped"]
     have = {os.path.basename(r[1]): r[0] for r in rows if r[0] != "#"}
     bad = []
-    for n in (LOOKS, MOD, FACE, "RM_WorldLook.cs"):
+    for n in (LOOKS, MOD, FACE, "RM_WorldLook.cs", "RM_WorldLooks.cs"):
         with open(os.path.join(SRC, n), "rb") as fh:
             if have.get(n) != hashlib.sha256(fh.read()).hexdigest():
                 bad.append("the DLL was not built from this %s: run winbuild.py" % n)
@@ -216,6 +216,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_bed_of_salt_has_its_pictures, "RM_WorldGreyMilk.frag.glsl", "binding = 2) uniform sampler2D _SaltCrystals", "binding = 3) uniform sampler2D _SaltCrystals"),
     (t_the_bed_of_salt_has_its_pictures, LOOKS, '"SaltMounds", "SaltCrystals"', '"SaltMounds"'),
     (t_panes_end_where_they_began, "RM_WorldTwilightPanes.frag.glsl", "t * Turn * (3.0 + fs)", "t * 0.004 * (3.0 + fs)"),
+    (t_descending_sea_ramps, "RM_WorldTwilightPanes.frag.glsl", "smoothstep(-0.34, 0.30,", "smoothstep(-0.04, -0.30,"),
 )
 
 

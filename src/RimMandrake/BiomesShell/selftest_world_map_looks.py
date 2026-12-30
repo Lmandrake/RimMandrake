@@ -144,7 +144,7 @@ def t_every_number_is_there(f):
                 bad.append("%s: <water def=%r> has no colour" % (look.get("key"), water.get("def")))
         for e in look.iter():
             for k, v in e.attrib.items():
-                if k in ("colour", "tint", "rock", "bank", "near", "deep", "surf", "beach", "lines", "glint", "trough", "swell", "foam", "steam", "steamShade") and not (e.tag == "sea" and k == "swell") and not (e.tag == "landforms" and k == "tint") and not re.fullmatch(r"\d{1,3}(,\d{1,3}){2}", v):
+                if (k in ("colour", "tint", "rock", "bank", "near", "deep", "surf", "beach", "lines", "glint", "trough", "swell", "foam", "steam", "steamShade") or (e.tag == "boil" and k == "water")) and not (e.tag == "sea" and k == "swell") and not (e.tag == "landforms" and k == "tint") and not re.fullmatch(r"\d{1,3}(,\d{1,3}){2}", v):
                     bad.append("%s: <%s %s=%r> is no colour" % (look.get("key"), e.tag, k, v))
     return bad
 
@@ -467,6 +467,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_number_is_there, "looks", "<foot ", "<feet "),
     (t_every_number_is_there, "looks", re.compile(r'(<over biome="RM_TheScald" colour="[^"]*") strength="[^"]*"'), r"\1"),
     (t_every_number_is_there, "looks", ' steamAtCoast="', ' steamCoast="'),
+    (t_every_number_is_there, "looks", re.compile(r'(<boil\b[^>]*\bwater=")\d+,\d+,\d+"'), r'\g<1>92,162"'),
     (t_every_number_is_there, "looks", ' h3="', ' h9="'),
     (t_every_number_is_there, "looks", re.compile(r'<kind def="Creek" width="[^"]*"/>'), '<kind def="Creek"/>'),
     (t_every_number_is_there, "looks", re.compile(r'<water def="RM_TheScald" colour="[^"]*"/>'), '<water def="RM_TheScald"/>'),
