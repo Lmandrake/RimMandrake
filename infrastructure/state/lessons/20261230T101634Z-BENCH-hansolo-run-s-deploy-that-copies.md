@@ -1,0 +1,1 @@
+A HanSolo run's deploy that copies a mod of RimMandrake from the frozen tools snapshot (HANSOLO_RM_TOOLS) fails when the snapshot has no such mod: Contagion's fresh.sh stopped on a missing HugeThings About.xml (2026-12-30). Take main's copy through harness/huge_things.sh (origin/main).

@@ -1,0 +1,1 @@
+A live check that waits 3000 ticks for a danglemaw to hang can read a false 'never hangs': it walks at MoveSpeed 1.0, and in a 4-tree eyebark grove on NomadH1 (2026-12-30) it took up to 3500 ticks (8 of 8 hung within that; 2 of 2 'never' cases at 3000 were still walking). Wait at least 10000 ticks, or read pather.moving with jawa/read_paths before calling it stuck.
