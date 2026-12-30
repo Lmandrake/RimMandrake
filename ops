@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# The live Ops repo owns the command, its matching rules and all told state.
+exec "$HOME/dev/Ops/ops" "$@"
