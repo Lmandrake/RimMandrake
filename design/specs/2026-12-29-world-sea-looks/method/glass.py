@@ -6,9 +6,8 @@ Pictures to <scratch>/out at four heights, then two checks at three times of the
   cut      the shader looks for panes one place round. A search two places round must draw the same; a difference is a rim cut in a line.
   covered  the share of the sea that lies under glass.
 Exit 0, or 1 when a cut shows or glass covers less than 90 % of the sea."""
-import os, shutil, struct, sys
+import argparse, os, shutil, struct, sys
 import numpy as np
-W = os.environ["SEA_WORK"] + "/"
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4, "src/RimMandrake/TerminalBiomes/1.7/Shaders")
 NAME = "RM_WorldTwilightPanes.frag.glsl"
 WIDE = (("middle[25]", "middle[49]"), ("grown[25]", "grown[49]"), ("i + x + 5 * y", "i + x + 7 * y"), ("i < 25", "i < 49"),
@@ -17,7 +16,12 @@ WIDE = (("middle[25]", "middle[49]"), ("grown[25]", "grown[49]"), ("i + x + 5 * 
 
 
 def main():
-    a = [[float(x) for x in s.split(",")] for s in (sys.argv[1:] + ["7.2,0.05,0.12,1.8", "1.4,0.75,1.22"][len(sys.argv) - 1:])]
+    ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ask.add_argument("panes", nargs="?", default="7.2,0.05,0.12,1.8")
+    ask.add_argument("paneLight", nargs="?", default="1.4,0.75,1.22")
+    ask = ask.parse_args()
+    W = os.environ["SEA_WORK"] + "/"
+    a = [[float(x) for x in s.split(",")] for s in (ask.panes, ask.paneLight)]
     a = a[0] + (a[1] + [0.0])[:4]
     here = os.environ["SH"] = W + "shaders"
     shutil.rmtree(here, ignore_errors=True)

@@ -1,5 +1,9 @@
-# prev.py <sea> <view,..> <out> [t] [frag]   offline picture of a sea shader
-import sys,re,json,os,struct,math
+"""Offline picture of a sea shader, to <scratch>/out. Needs SEA_WORK=<scratch>, the folder that export.py filled."""
+import argparse,re,json,os,struct,math
+if __name__=='__main__':
+    ask=argparse.ArgumentParser(description=__doc__); ask.add_argument('sea',choices=['grey','twi']); ask.add_argument('views',help='close, closemid, near, mid, globe, comma separated')
+    ask.add_argument('out',help='the last part of the file name'); ask.add_argument('t',nargs='?',type=float,default=100.,help='the second of the clock'); ask.add_argument('frag',nargs='?',help='another shader file')
+    ask=ask.parse_args()
 os.environ.setdefault('GALLIUM_DRIVER','d3d12'); os.environ.setdefault('MESA_D3D12_DEFAULT_ADAPTER_NAME','NVIDIA')
 import moderngl,numpy as np
 from PIL import Image
@@ -46,6 +50,5 @@ def shots(sea,views,name,t=100.,frag=None,texs=(),extra=None):
         fbo.depth_mask=True; ctx.copy_framebuffer(out,fbo)
         Image.frombytes('RGB',(w,h),out.read(components=3)).transpose(Image.FLIP_TOP_BOTTOM).save(W+'out/%s_%s_%s.png'%(sea,v,name)); print(v,'%.2f ms'%(q.elapsed/1e6))
 if __name__=='__main__':
-    os.makedirs(W+'out',exist_ok=True); sea,views,name=sys.argv[1:4]
-    tx=[W+'SaltMounds.png',W+'SaltCrystals.png'] if sea=='grey' else []
-    shots(sea,views.split(','),name,float(sys.argv[4]) if len(sys.argv)>4 else 100.,sys.argv[5] if len(sys.argv)>5 else None,tx)
+    os.makedirs(W+'out',exist_ok=True)
+    shots(ask.sea,ask.views.split(','),ask.out,ask.t,ask.frag,[W+'SaltMounds.png',W+'SaltCrystals.png'] if ask.sea=='grey' else [])
