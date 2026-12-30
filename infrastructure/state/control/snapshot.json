@@ -1,6 +1,17 @@
 {
- "all_switches": [],
- "last_act_at": 1798601791.505166,
+ "all_switches": [
+  {
+   "act": "ct_001425",
+   "at_pacific": "2026-12-29 09:56:13 PM PST",
+   "date": "2026-12-30",
+   "layer": "control",
+   "said": "We need to shift more to Gemini and make sure we have enough Codex to survive until next tuesday including our art needs. We're really burning through it.",
+   "scope": "all",
+   "until": 1799199900.0,
+   "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
+  }
+ ],
+ "last_act_at": 1798610174.520541,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -28,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1424,
+ "rev": 1426,
  "schema": 1,
- "sent_at": 1798602309.035339,
- "sent_at_utc": "2026-12-30T03:45:09Z",
+ "sent_at": 1798610411.0760307,
+ "sent_at_utc": "2026-12-30T06:00:11Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -146,7 +157,7 @@
     "why": "You're using too much Lukas account from here, I see a dense stream heading to Lands - Light on the Ops interface. Only 3% left. Those builders should move to Steven account and use Codex/Gemini as much as possible as an orchestration agent."
    }
   ],
-  "account_plan.rev": 87,
+  "account_plan.rev": 88,
   "account_plan.steps": [
    {
     "ends": "2026-11-27T16:00:00-08:00",
@@ -264,6 +275,14 @@
     "name": "system",
     "use": "system",
     "why": "from switching_plan.json (standing)"
+   },
+   {
+    "ends_at_reset_of": "codex",
+    "from": "2026-12-29T21:56:14-08:00",
+    "leave": 42.0,
+    "name": "codex.T88",
+    "schedule": "Tue 22:00=42 hold; Tue 17:00=3 ramp",
+    "use": "codex"
    },
    {
     "ends": "2026-12-26T16:00:00-08:00",
@@ -999,6 +1018,17 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_001425",
+   "at_pacific": "2026-12-29 09:56:13 PM PST",
+   "date": "2026-12-30",
+   "extra": "{\"provider\": \"codex\", \"except_kind\": [\"art\"], \"temporary_stop\": {\"what\": \"new starts on all\", \"why\": \"Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art\", \"expected_end\": \"2027-01-05 17:45\", \"expected_end_at\": 1799199900.0, \"ages_out_at\": 1799199900.0, \"started_at\": 1798610173.9049435, \"stated_by\": \"user\", \"owner_words\": \"We need to shift more to Gemini and make sure we have enough Codex to survive until next tuesday including our art needs. We're really burning through it.\", \"targets\": [\"all\"], \"missing\": [\"what\"]}}",
+   "layer": "control",
+   "said": "We need to shift more to Gemini and make sure we have enough Codex to survive until next tuesday including our art needs. We're really burning through it.",
+   "scope": "all",
+   "until": 1799199900.0,
+   "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
+  },
   {
    "act": "ct_001172",
    "at_pacific": "2026-12-15 01:56:01 PM PST",
