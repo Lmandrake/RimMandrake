@@ -10,6 +10,7 @@ import contextlib
 import hashlib
 import importlib
 import io
+import math
 import os
 import re
 import subprocess
@@ -38,6 +39,7 @@ def load():
     f["rows"] = read(os.path.join(V17, "Defs", "WorldEffects", "RM_WorldEffects.xml"))
     f["pictures"] = subprocess.run(["git", "-C", os.path.dirname(V17), "ls-files", "Textures/World"], capture_output=True, text=True, check=True).stdout
     f["defs"] = read(os.path.join(V17, "Defs", "ShaderDefs", "RM_WorldFx.xml"))
+    f["bake_world_clouds.py"] = read(os.path.join(os.path.dirname(V17), "Tools", "bake_world_clouds.py"))
     return f
 
 
@@ -148,7 +150,7 @@ def t_marks_and_names_stay_on_top(f):
 
 def t_no_undefined_ramps(f):
     bad = []
-    for name in [n for n in f if n.startswith("RM_WorldFx")]:
+    for name in [n for n in f if n.startswith("RM_WorldFx") or n == "bake_world_clouds.py"]:
         for lo, hi in re.findall(r"smoothstep\(\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*,", re.sub(r"//.*", "", f[name])):
             if float(lo) >= float(hi):
                 bad.append("%s has undefined smoothstep edges %s, %s" % (name, lo, hi))
@@ -187,12 +189,65 @@ def t_one_sky(f):
 
 def t_the_rings_are_one_thing(f):
     """The disc of the C# is the disc of the shader, and the shadow has the switch of the rings."""
-    code, shared = f[CODE], f["RM_WorldFxRings.glsl"]
+    code, shared = f[CODE], re.sub(r"//.*", "", f["RM_WorldFxRings.glsl"])
+    rings = re.sub(r"//.*", "", f["RM_WorldFxRings.frag.glsl"])
     a = re.search(r"ringInner = ([0-9.]+)f, ringOuter = ([0-9.]+)f", code)
     b = re.search(r"RingInner = ([0-9.]+), RingOuter = ([0-9.]+);", shared)
     bad = [] if a and b and a.groups() == b.groups() else ["the C# and the shader draw rings of two sizes"]
+    if a:
+        r_in, r_out = float(a.group(1)), float(a.group(2))
+        inner_m = re.search(r"\binner\s*=\s*smoothstep\(\s*([0-9.]+)\s*,", shared)
+        outer_m = re.search(r"\bouter\s*=[^;]*1\.0\s*-\s*smoothstep\(\s*[0-9.]+\s*,\s*([0-9.]+)\s*,\s*r\)", shared)
+        if not inner_m or not outer_m:
+            bad.append("ringDust does not define explicit inner/outer smoothstep bounds")
+        else:
+            lo, hi = float(inner_m.group(1)), float(outer_m.group(1))
+            if not (r_in <= lo <= r_in + 0.05 and r_out - 0.05 <= hi <= r_out):
+                bad.append("ringDust bounds [%s, %s] do not fit the C# disc [%s, %s]" % (lo, hi, r_in, r_out))
+        hull_m = re.search(r"step\(\s*([0-9.]+)\s*,\s*r\)\s*\*\s*\(1\.0\s*-\s*step\(\s*([0-9.]+)\s*,\s*r\)\)", rings)
+        if not hull_m:
+            bad.append("RM_WorldFxRings.frag.glsl does not bound hulls to the ring disc")
+        else:
+            h_lo, h_hi = float(hull_m.group(1)), float(hull_m.group(2))
+            if not (r_in <= h_lo < h_hi <= r_out):
+                bad.append("ring hull bounds [%s, %s] lie outside the C# disc [%s, %s]" % (h_lo, h_hi, r_in, r_out))
     if [r.findtext("with") for r in rows(f) if r.findtext("defName") == "RM_FxRingShadow"] != ["RM_FxRings"] or "if (d.with != null) continue;" not in code:
         bad.append("the shadow of the rings has a switch of its own")
+    return bad
+
+
+def t_clouds_seam_free_grad(f):
+    """other.x must wrap 180 degrees from m.x's wind.y=+-pi cut regardless of vPlace.x (e.g. vPlace.x=-pi/2)."""
+    s = re.sub(r"//.*", "", f["RM_WorldFxClouds.frag.glsl"])
+    m = re.search(r"vec2\s+other\s*=\s*vec2\(\s*([^,]+)\s*,\s*m\.y\s*\)\s*;", s)
+    if not m:
+        return ["RM_WorldFxClouds.frag.glsl does not define other for seam-free textureGrad derivatives"]
+    expr = m.group(1).strip()
+    if expr != "fract(wind.y / 6.2832)":
+        return ["RM_WorldFxClouds.frag.glsl other.x (%s) can share the wind.y=+-pi seam when vPlace.x=-pi/2" % expr]
+    # Verify numerically that m.x and fract(wind.y / 6.2832) never jump together across wind.y=+-pi or wind.y=0.
+    eps = 1e-3
+    for vp in (-math.pi, -math.pi / 2.0, -0.5, 0.0, 0.5, math.pi / 2.0, math.pi):
+        for w0, w1 in ((math.pi - eps, -math.pi + eps), (-eps, eps)):
+            mx0, mx1 = (w0 - vp) / 6.2832 + 0.25, (w1 - vp) / 6.2832 + 0.25
+            ox0, ox1 = (w0 / 6.2832) % 1.0, (w1 / 6.2832) % 1.0
+            if min(abs(mx1 - mx0), abs(ox1 - ox0)) >= 0.01:
+                return ["cloud grad derivatives both jump at vPlace.x=%.4f across wind.y=(%.4f, %.4f)" % (vp, w0, w1)]
+    return []
+
+
+def t_rings_uniform_derivatives(f):
+    """dFdx/dFdy/fwidth in RM_WorldFxRings.frag.glsl must run before any branch, and inverse(jac) must guard singular matrices."""
+    body = re.sub(r"//.*", "", f["RM_WorldFxRings.frag.glsl"]).split("void main()")[1]
+    bad = []
+    if_pos = body.find("if (")
+    if if_pos >= 0:
+        after_branch = body[if_pos:]
+        for fn in ("dFdx(", "dFdy(", "fwidth("):
+            if fn in after_branch:
+                bad.append("RM_WorldFxRings.frag.glsl calls %s inside non-uniform control flow" % fn[:-1])
+    if "inverse(" in body and not re.search(r"abs\(\s*determinant\(\s*jac\s*\)\s*\)\s*>\s*[0-9.eE+-]+\s*\?\s*inverse\(\s*jac\s*\)", body):
+        bad.append("RM_WorldFxRings.frag.glsl calls inverse() without a determinant(jac) singularity guard")
     return bad
 
 
@@ -232,6 +287,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_marks_and_names_stay_on_top, "defs", "<depthWrite>false</depthWrite>", ""),
     (t_marks_and_names_stay_on_top, CODE, "renderQueue = def.queue", "renderQueue = 3560"),
     (t_no_undefined_ramps, "RM_WorldFxSand.frag.glsl", "smoothstep(0.35, 0.80, vPlace.z)", "smoothstep(0.80, 0.35, vPlace.z)"),
+    (t_no_undefined_ramps, "bake_world_clouds.py", "1. - smoothstep(.97, 1., uv.y)", "smoothstep(1., .97, uv.y)"),
     (t_night_only, "RM_WorldFxTowns.frag.glsl", "fxNight()", "1.0"),
     (t_no_window_over_water, "RM_WorldFxTowns.frag.glsl", "light * dark * land *", "light * dark *"),
     (t_no_window_over_water, CODE, "pl[i].WaterCovered ? 0f : 1f", "1f"),
@@ -241,7 +297,13 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_one_sky, "rows", "<clouds>true</clouds>", ""),
     (t_one_sky, "rows", "World/RM_Clouds/Clouds", "World/RM_Clouds/Cloud"),
     (t_the_rings_are_one_thing, CODE, "ringOuter = 2.36f", "ringOuter = 2.1f"),
+    (t_the_rings_are_one_thing, "RM_WorldFxRings.glsl", "smoothstep(2.20, 2.34, r)", "smoothstep(2.20, 2.60, r)"),
+    (t_the_rings_are_one_thing, "RM_WorldFxRings.glsl", "smoothstep(1.47, 1.52, r)", "smoothstep(1.20, 1.52, r)"),
+    (t_the_rings_are_one_thing, "RM_WorldFxRings.frag.glsl", "step(2.33, r)", "step(2.50, r)"),
     (t_the_rings_are_one_thing, "rows", "<with>RM_FxRings</with>", ""),
+    (t_clouds_seam_free_grad, "RM_WorldFxClouds.frag.glsl", "fract(wind.y / 6.2832)", "fract(m.x)"),
+    (t_rings_uniform_derivatives, "RM_WorldFxRings.frag.glsl", "inverse(jac)", "inverse(mat2(dFdx(p), dFdy(p)))"),
+    (t_rings_uniform_derivatives, "RM_WorldFxRings.frag.glsl", "abs(determinant(jac)) > 1e-12 ? inverse(jac) * dp : dp / max(pixel, 1e-6)", "inverse(jac) * dp"),
 )
 
 
@@ -346,7 +408,8 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_every_row_is_whole, t_ships_on_and_switches, t_the_clock_and_strength_reach_each_shader, t_marks_and_names_stay_on_top,
-              t_no_undefined_ramps, t_night_only, t_no_window_over_water, t_one_sky, t_the_rings_are_one_thing)
+              t_no_undefined_ramps, t_night_only, t_no_window_over_water, t_one_sky, t_the_rings_are_one_thing,
+              t_clouds_seam_free_grad, t_rings_uniform_derivatives)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_live_proof_exits_unmeasured", w) for w in t_live_proof_exits_unmeasured()])

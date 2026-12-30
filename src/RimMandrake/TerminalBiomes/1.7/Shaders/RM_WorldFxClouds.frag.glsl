@@ -41,7 +41,7 @@ void main()
     vec3 wind = fxWind();
     float arc = wind.x * 0.02576 * 57.29578;                                                              // degrees from the point under the sun
     vec2 m = vec2((wind.y - vPlace.x) / 6.2832 + 0.25, arc / 130.0);
-    vec2 other = vec2(fract(m.x), m.y);                                                                   // its step lies elsewhere than that of m
+    vec2 other = vec2(fract(wind.y / 6.2832), m.y);                                                       // its step lies elsewhere than that of m
     dx = dFdx(m); dy = dFdy(m);
     vec2 ox = dFdx(other), oy = dFdy(other);
     if (abs(ox.x) < abs(dx.x)) dx = ox;

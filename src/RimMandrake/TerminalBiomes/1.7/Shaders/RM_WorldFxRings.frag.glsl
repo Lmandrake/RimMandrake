@@ -9,6 +9,7 @@ void main()
 {
     float t = uMaterial._RMTime;
     vec2 p = vPlace.xy;
+    mat2 jac = mat2(dFdx(p), dFdy(p));
     float r = length(p), pixel = fxPixel(p), size = length(vWorldPos) / max(r, 1e-3);                      // size = radius of the planet
     vec3 at = vWorldPos / size, sun = -normalize(uFragment.SunDir.xyz + vec3(0.0, 0.0, 1e-9)), eye = fxCamera() / size, see = normalize(at - eye);
     float near = smoothstep(4.6, 8.6, length(eye));                                                       // camera from the middle of the planet, in radii
@@ -45,8 +46,9 @@ void main()
     {
         vec2 o = 0.25 + 0.5 * seaHash2(vec2(cell, row) + 29.0);
         vec2 d = vec2((place - cell - o.x) / 0.62, fract(r * rows) - o.y) / rows, out_ = p / r;           // radii from the hull: along the ring, outward
-        vec2 dots = inverse(mat2(dFdx(p), dFdy(p))) * (out_ * d.y + vec2(-out_.y, out_.x) * d.x);         // the same in pixels, so a hull is round from every side
-        float body = max(0.0022 * (0.5 + 2.5 * seaHash(vec2(cell, row) + 51.0)) / pixel, 0.80), far = length(dots) / body;
+        vec2 dp = out_ * d.y + vec2(-out_.y, out_.x) * d.x;
+        vec2 dots = abs(determinant(jac)) > 1e-12 ? inverse(jac) * dp : dp / max(pixel, 1e-6);            // the same in pixels, so a hull is round from every side
+        float body = max(0.0022 * (0.5 + 2.5 * seaHash(vec2(cell, row) + 51.0)) / max(pixel, 1e-6), 0.80), far = length(dots) / body;
         float clock = t / (3.5 + 9.0 * h) + h * 91.0, tumble = pow(0.5 + 0.5 * sin(clock * 6.2832), 14.0);
         float hull = exp(-far * far);
         light = (mix(vec3(1.0, 0.84, 0.62), vec3(0.86, 0.93, 1.0), step(0.10, h)) * (0.30 + 1.9 * tumble) * hull
