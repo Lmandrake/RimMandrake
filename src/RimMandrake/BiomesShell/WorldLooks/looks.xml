@@ -54,9 +54,9 @@
     <biome def="RM_Warscar" colour="112,108,106"/>
     <biome def="RM_TheForge" colour="84,70,66"/>
     <biome def="RM_TheSump" colour="74,71,62"/>
-    <biome def="RUT_Umbra" rock="150,160,172" rockMix="0.85" colour="62,69,82"/>
+    <biome def="RUT_Umbra" rock="84,88,112" rockMix="0.85" colour="62,69,82"/>
     <biome def="RM_Abyss" colour="38,40,52"/>
-    <biome def="RM_BlueDesert" rock="150,160,172" rockMix="0.85" colour="129,154,184"/>
+    <biome def="RM_BlueDesert" rock="84,130,190" rockMix="0.85" colour="129,154,184"/>
     <biome def="RM_SleepingIce" rock="150,160,172" rockMix="0.85" colour="182,187,193"/>
     <water def="RM_TheScald" colour="58,122,122"/>
     <water def="RM_TwilightSea" colour="18,34,66"/>
@@ -113,9 +113,9 @@
     <biome def="RM_Warscar" colour="112,108,106"/>
     <biome def="RM_TheForge" colour="84,70,66"/>
     <biome def="RM_TheSump" colour="74,71,62"/>
-    <biome def="RUT_Umbra" rock="112,120,150" rockMix="0.85" colour="62,69,82"/>
+    <biome def="RUT_Umbra" rock="66,68,98" rockMix="0.85" colour="62,69,82"/>
     <biome def="RM_Abyss" colour="38,40,52"/>
-    <biome def="RM_BlueDesert" rock="112,120,150" rockMix="0.85" colour="129,154,184"/>
+    <biome def="RM_BlueDesert" rock="70,110,178" rockMix="0.85" colour="129,154,184"/>
     <biome def="RM_SleepingIce" rock="112,120,150" rockMix="0.85" colour="182,187,193"/>
     <water def="RM_TheScald" colour="52,116,122"/>
     <water def="RM_TwilightSea" colour="16,26,62"/>
@@ -181,9 +181,9 @@
     <biome def="RM_Warscar" colour="146,138,132" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_TheForge" colour="124,92,84" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_TheSump" colour="112,108,88" rock="206,198,206" rockMix="0.55"/>
-    <biome def="RUT_Umbra" colour="96,104,124" rock="196,206,226" rockMix="0.85"/>
+    <biome def="RUT_Umbra" colour="96,104,124" rock="122,126,152" rockMix="0.85"/>
     <biome def="RM_Abyss" colour="58,60,82" rock="206,198,206" rockMix="0.55"/>
-    <biome def="RM_BlueDesert" colour="150,182,218" rock="196,206,226" rockMix="0.85"/>
+    <biome def="RM_BlueDesert" colour="150,182,218" rock="132,172,226" rockMix="0.85"/>
     <biome def="RM_SleepingIce" colour="214,222,232" rock="196,206,226" rockMix="0.85"/>
     <water def="RM_TheScald" colour="92,152,164"/>
     <water def="RM_TwilightSea" colour="34,52,92"/>
