@@ -491,7 +491,7 @@ namespace RimMandrake.Biomes
             m.SetVector("_Slope", new Vector4(r.Num("woodsShade"), hn.Num("bareInWoods"), mn.Num("bareInWoods"), r.Num("crest")));
             m.SetVector("_RockEdge", new Vector4(r.Num("rockBite"), r.Num("rockCrisp"), 0f, 0f));
             m.SetVector("_Foot", V(f.Colour("colour"), f.Num("strength")));
-            m.SetVector("_FootAt", new Vector4(f.Num("far"), f.Num("level"), 0f, 0f));
+            m.SetVector("_FootAt", new Vector4(f.Num("far"), f.Num("level"), e.Num("detail"), 0f));
             m.SetVector("_Dust", V(d.Colour("colour"), d.Num("strength", 0f)));
             m.SetVector("_Beach", V(c.Colour("beach"), c.Num("strength")));
             m.SetVector("_Coast", new Vector4(c.Num("start"), c.Num("ragged"), c.Num("width"), 0f));

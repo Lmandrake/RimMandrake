@@ -26,7 +26,7 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
     vec4 _Slope;    // @default = vec4(0.95, 0.0, 1.0, 0.45)        shade on woods; bare rock in woods on hills, on mountains; pale crests
     vec4 _RockEdge; // @default = vec4(1.6, 2.2, 0.0, 0.0)          the slope decides where rock colours meet; crisp
     vec4 _Foot;     // @default = vec4(0.0, 0.0, 0.0, 0.42)         shade at the foot of high ground; w = strength
-    vec4 _FootAt;   // @default = vec4(0.11, 5.0, 0.0, 0.0)         how far it falls, in tiles; how soft (mip level)
+    vec4 _FootAt;   // @default = vec4(0.11, 5.0, 0.0, 0.0)         how far it falls, in tiles; how soft (mip level); fine detail drawn stronger
     vec4 _Dust;     // @default = vec4(0.87, 0.62, 0.39, 0.0)       w = strength
     vec4 _Beach;    // @default = vec4(0.77, 0.71, 0.56, 0.5)       w = strength
     vec4 _Coast;    // @default = vec4(0.24, 0.075, 0.16, 0.0)      land begins at this share; how ragged; width of the beach
@@ -69,6 +69,15 @@ vec4 pictureAt(sampler2D t, float tiles)
     if (chart.x > 0.004) c += chart.x * textureGrad(t, vPlaceAB.xy * k, dxA * g, dyA * g);
     if (chart.y > 0.004) c += chart.y * textureGrad(t, vPlaceAB.zw * k, dxB * g, dyB * g);
     if (chart.z > 0.004) c += chart.z * textureGrad(t, vPlaceC.xy * k, dxC * g, dyC * g);
+    if (uMaterial._FootAt.z > 0.0)                                                           // against the same picture out of focus
+    {
+        float o = 6.0 * g;
+        vec3 far = vec3(0.0);
+        if (chart.x > 0.004) far += chart.x * textureGrad(t, vPlaceAB.xy * k, dxA * o, dyA * o).rgb;
+        if (chart.y > 0.004) far += chart.y * textureGrad(t, vPlaceAB.zw * k, dxB * o, dyB * o).rgb;
+        if (chart.z > 0.004) far += chart.z * textureGrad(t, vPlaceC.xy * k, dxC * o, dyC * o).rgb;
+        c.rgb *= clamp(1.0 + uMaterial._FootAt.z * (lookLum(c.rgb) / max(lookLum(far), 0.02) - 1.0), 0.4, 1.8);
+    }
     return c;
 }
 

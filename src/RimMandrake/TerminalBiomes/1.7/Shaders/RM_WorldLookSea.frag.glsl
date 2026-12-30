@@ -54,8 +54,9 @@ void main()
     vec2 q = onChart();
     if (uMaterial._Shape.w > 0.0)                                               // small broken crests, gone from far away
     {
-        float crest = seaNoise(vec2(q.x * 7.0 + lookNoise(p * 1.7) * 3.0, q.y * 3.2)) * 0.6 + seaNoise(vec2(q.x * 17.0, q.y * 8.0)) * 0.4;
-        water.rgb *= 1.0 + uMaterial._Shape.w * (smoothstep(0.42, 0.75, crest) - 0.25) * (0.5 + 0.5 * lookNoise(p * 0.8 + 21.0)) * (1.0 - smoothstep(0.03, 0.10, px));
+        vec2 w = vec2(q.x * 0.88 + q.y * 0.47, q.y * 0.88 - q.x * 0.47) + 0.10 * vec2(lookNoise(p * 1.3), lookNoise(p * 1.3 + 7.0));      // the wind comes from one side
+        float crest = seaNoise(vec2(w.x * 5.0, w.y * 21.0)) * 0.55 + seaNoise(vec2(w.x * 11.0 + 3.0, w.y * 43.0)) * 0.45;
+        water.rgb *= 1.0 + uMaterial._Shape.w * (smoothstep(0.30, 0.80, crest) - 0.45) * clamp(0.45 + 0.9 * lookNoise(p * 0.35 + 21.0) + 0.5 * lookNoise(p * 1.1 + 2.0), 0.08, 1.3) * (1.0 - smoothstep(0.03, 0.10, px));
     }
     if (uMaterial._Lines.w > 0.0)                                               // strokes run across the line to the sun and bend round the coast
     {
