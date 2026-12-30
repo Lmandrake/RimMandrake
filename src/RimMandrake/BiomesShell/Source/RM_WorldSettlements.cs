@@ -85,7 +85,7 @@ namespace RimMandrake.Biomes
         static System.WeakReference<WorldDrawLayer_Terrain> ground = new System.WeakReference<WorldDrawLayer_Terrain>(null);
         static bool ready, wasOn;                                      // shaders and the blank seal are there; what the icons of the game were last built for
         static bool tellGame;
-        static long drawnTowns;
+        static long drawnTowns, hiddenFor;                             // the settlements drawn; which of them the game's button hid
         static float tileWidth, radius;
         static Vector4 placedFor;                                      // the camera and the screen that the marks were placed for
         static Quaternion placedTurn;
@@ -402,6 +402,9 @@ namespace RimMandrake.Biomes
             Town under = Under(layer.planetLayer);
             float step = Time.unscaledDeltaTime;
             bool changed = false;
+            long hidden = 0;                                           // a press of the game's button that hides the icons moves nothing else
+            foreach (Town t in order) hidden = unchecked(hidden * 31 + (ExpandableWorldObjectsUtility.HiddenByRules(t.s) ? 2 : 1));
+            if (hidden != hiddenFor) { hiddenFor = hidden; changed = true; }
             if (under != null && under != holoOf) { holoOf = under; holoShow = forced >= 0 ? 1f : 0.3f; changed = true; nameOf = null; }
             float want = under != null ? 1f : 0f, was = holoShow;
             holoShow = Mathf.MoveTowards(holoShow, want, step / 0.13f);

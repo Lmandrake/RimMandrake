@@ -21,6 +21,7 @@ V17 = os.path.join(os.path.dirname(HERE), "TerminalBiomes", "1.7")
 PATCHES = os.path.join(ROOT, "src", "RimUtinni", "UtinniPatches")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 CODE, MOD, LOOK, FX = "RM_WorldSettlements.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldEffects.cs"
+GAME_FACTIONS = {"Empire", "OutlanderCivil", "Pirate", "TribeCivil"}      # the factions of the rows that the game ships, not this repository
 HOLO, SEAL, TOWN, GROUND = ("RM_WorldSettle%s.frag.glsl" % n for n in ("Holo", "Seal", "Town", "Ground"))
 
 
@@ -41,7 +42,14 @@ def load():
     f["defs"] = read(os.path.join(V17, "Defs", "ShaderDefs", "RM_WorldSettle.xml"))
     f["pictures"] = "\n".join(subprocess.run(["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", d], capture_output=True, text=True, check=True).stdout
                               for d in ("src/RimUtinni/UtinniPatches/Textures/World", "src/RimMandrake/TerminalBiomes/Textures/World"))
+    f["factions"] = "\n".join(sorted(GAME_FACTIONS | our_factions()))
     return f
+
+
+def our_factions():
+    """The FactionDefs that the repository's own Defs ship."""
+    files = subprocess.run(["git", "-C", ROOT, "grep", "-l", "--untracked", "<FactionDef", "--", "src/*.xml"], capture_output=True, text=True, check=True).stdout
+    return {d.findtext("defName") for p in files.splitlines() for d in ET.parse(os.path.join(ROOT, p)).getroot().findall("FactionDef") if d.findtext("defName")}
 
 
 def number(f, name):
@@ -174,8 +182,8 @@ def t_a_row_is_whole(f):
         if r.get("MayRequire") != "mandrake.rm.biomes":
             bad.append("%s is an error without Baroque Biomes" % name)
         for x in [li.text for li in r.findall("factions/li")] or [None]:
-            if not x or not re.fullmatch(r"\w+", x) or x in taken:
-                bad.append("%s names no faction, or one that another row has: %s" % (name, x))
+            if x not in f["factions"].split("\n") or x in taken:
+                bad.append("%s names no faction that exists, or one that another row has: %s" % (name, x))
             taken.add(x)
         for part in ("town", "ground", "lamps", "seal", "sign"):
             if "/Textures/%s.png\n" % r.findtext(part) not in f["pictures"] + "\n":
@@ -233,6 +241,14 @@ def t_ships_on_and_switches(f):
     return bad
 
 
+def t_the_hide_button_places_again(f):
+    """Place() reads the game's button that hides the icons; a press moves nothing else, so Draw() has to see it."""
+    draw = body(f, "static void Draw()")
+    seen = re.search(r"Follow\(layer\.planetLayer\);.*foreach \(Town (\w+) in order\) (\w+) = [^;]*ExpandableWorldObjectsUtility\.HiddenByRules\(\1\.s\)[^;]*;\s*"
+                     r"if \(\2 != (\w+)\) \{ \3 = \2; changed = true; \}.*if \(changed \|\| now != placedFor[^;]*\) Place\(", draw, re.S)
+    return [] if seen else ["a press of the button that hides the icons does not place the seals again"]
+
+
 def t_dll_built_from_source():
     rows_ = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
@@ -286,6 +302,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_own_is_marked, CODE, "if (a.own) b.seen += d * (2f * push);", "if (false) { }"),
     (t_a_row_is_whole, "rows", "<li>TribeCivil</li>", "<li>?</li>"),
     (t_a_row_is_whole, "rows", "<li>TribeCivil</li>", "<li>Empire</li>"),
+    (t_a_row_is_whole, "rows", "<li>TribeCivil</li>", "<li>TribeCivill</li>"),
+    (t_a_row_is_whole, "rows", "<li>RUT_Jawa_Junkers</li>", "<li>RUT_Jawa_Junker</li>"),
     (t_a_row_is_whole, "rows", "Seals/Hutts<", "Seals/Hutt<"),
     (t_a_row_is_whole, "rows", ' MayRequire="mandrake.rm.biomes"', ""),
     (t_a_row_is_whole, CODE, "World/RM_Settlements/Blank", "World/RM_Settlements/None"),
@@ -298,13 +316,16 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_ships_on_and_switches, MOD, 'Scribe_Values.Look(ref worldSettlements, "worldSettlements", true);', ""),
     (t_ships_on_and_switches, LOOK, "RM_WorldSettlements.Build(layer);", ""),
     (t_ships_on_and_switches, CODE, "if (On != wasOn || tellGame)", "if (tellGame)"),
+    (t_the_hide_button_places_again, CODE, "hiddenFor = hidden; changed = true;", "hiddenFor = hidden;"),
+    (t_the_hide_button_places_again, CODE, "ExpandableWorldObjectsUtility.HiddenByRules(t.s) ? 2 : 1", "1"),
 )
 
 
 def main():
     f = load()
     checks = (t_every_settlement_is_seen, t_seals_apart_and_inside, t_others_stay, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
-              t_a_row_is_whole, t_the_shaders_are_whole, t_over_and_under, t_ships_on_and_switches)
+              t_a_row_is_whole, t_the_shaders_are_whole, t_over_and_under, t_ships_on_and_switches,
+              t_the_hide_button_places_again)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:
