@@ -106,7 +106,7 @@ IDEAS = [
     dict(key="river", cls="PHYSICS", title="River, its start and its mouth", mutators=["River", "Headwater", "RiverDelta", "RiverConfluence"], landmarks=[],
          rule="river", gets="Running water on the map.", shows="the drawn river", why="The river links of the planet decide it; a mark on a tile with no link makes the map fail."),
     dict(key="sea_coast", cls="PHYSICS", title="Sea coast and its shape (bay, peninsula, island, broken coast)",
-         mutators=["RM_SeaCoast", "Bay", "Peninsula", "CoastalIsland", "Archipelago", "VEE_LoneIsland"],
+         mutators=["RM_SeaCoast", "Bay", "Peninsula", "RM_LoneIsland", "CoastalIsland", "Archipelago", "VEE_LoneIsland"],
          landmarks=["Bay", "CoastalIsland", "Archipelago"],
          rule="sea_coast", gets="A beach of the real sea on the real side, in the shape that the coast has on the globe.",
          shows="nothing; the painted coast is the picture", why="The shape of the coast is on the globe already. The game's own Bay, Peninsula and island workers look for the biome Ocean, which this planet does not have."),

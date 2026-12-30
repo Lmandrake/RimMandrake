@@ -127,8 +127,8 @@ namespace RimMandrake.SeaShores
                 list.CheckboxLabeled("Coast shapes face the modded sea", ref landformsFaceSeas,
                     "A bay, a peninsula, an island or a river delta beside a modded sea has its water on the side where the "
                   + "world map shows that sea, and the water is that sea's own. Valleys and other mountain shapes open "
-                  + "toward it too. Off: as the game does it alone - the water lies on one fixed side, whatever the world map "
-                  + "shows, and a river delta beside a modded sea gets no river and no shore.\n\nAffects map generation.");
+                  + "toward it too, and an old harbor lays its docks on that sea. Off: as the game does it alone - the water lies on one fixed side, whatever the world map "
+                  + "shows, a river delta beside a modded sea gets no river and no shore, and an old harbor beside brine gets no docks.\n\nAffects map generation.");
                 list.GapLine();
             }
 

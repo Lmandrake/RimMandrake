@@ -11,7 +11,7 @@
 Flora: wild cacti, red desert cacti, light-resistant mushrooms, overgrown and decimated plant life, no trees, poisonous flora, reduced soil fertility, marine sanctuaries and crashed mechanoid ship chunks.
 Weather and conditions: sandstorms, dust storms, a permanent rotten stench, more diseases and more infestations.
 Vents: toxic, rotstink and smoke geysers that vent gas on a cycle.
-Landforms (VEE_LANDFORMS_BUILD_CRATERS_AND_COMPANY, group L): craters, calderas, a volcano, rock ridges, jagged rocks, serpentine canyons, stone forests, cenotes, sinkholes, flesh pits, salt plains, dust bowls, sulfuric and contaminated lakes and rivers, dry and stagnant rivers, flood plains, deltas, pebble and quicksand dunes, red desert, deep snow, gravel beaches, a lone island and rising tides.
+Landforms (VEE_LANDFORMS_BUILD_CRATERS_AND_COMPANY, group L): craters, calderas, a volcano, rock ridges, jagged rocks, serpentine canyons, stone forests, cenotes, sinkholes, flesh pits, salt plains, dust bowls, sulfuric and contaminated lakes and rivers, dry and stagnant rivers, flood plains, deltas, pebble and quicksand dunes, red desert, deep snow, gravel beaches, a lone island and rising tides. A lone island has the sea on every side, room to land a large ship, and the other marked place of its tile (a harbor, a garrison, an oasis, a buried store) beside that room.
 
 These features are never placed on the world by this mod (no worldgen): they act only on tiles that already carry them.
 

@@ -89,8 +89,8 @@ So the coast angle had to answer for our seas before any coast shape is used. It
 | PHYSICS | a rule sets it from sun, height, water or a river; nobody places it | 27, of which the river confluence is on no tile today | 11,532 | 9 | 579 | by rule, no icon |
 | DROP | it leaves the planet | 17 | 1,140 | 3 | 31 | none |
 
-155 mutator kinds and 65 landmark kinds are on the planet; `table.csv` has one row for each, and five more rows for
-kinds that are not placed yet: four landmarks of ours and the river confluence.
+155 mutator kinds and 65 landmark kinds are on the planet; `table.csv` has one row for each, and six more rows for
+kinds that are not placed yet: four landmarks of ours, the river confluence and `RM_LoneIsland`.
 
 The first two classes are a ruling that already stands (Truestore, the world; his answer of 2026-08-31): the places that
 the world adds to a tile are of two kinds. A marker on the planet map shows the first kind, and the tile keeps what the
@@ -206,17 +206,20 @@ are in `D:\ClaudeWork\art\marks-and-landforms-2026-12-30\islands\`. The two "aft
 - The repaint applies `islands.csv` **after** its stage "lone tiles". That stage takes out patches of one tile, so it would take the islands
   out again.
 - They break no rule of `world/map_table/rules_2026-12-29.json` [measured].
-- Room for the ship [read in the 1.7 code, not run in a game]: the island is about 211 cells across on a map of 325, and
-  about 162 on a map of 250. The ship is 92 by 86. The oasis has a pool about 64 cells across in the middle, so Sweet in the
-  Middle is the tightest landing.
-
-Three things that the map code does not do yet [read in the 1.7 code, not run in a game]:
-
-- The game's coastal island, and our `RM_LoneIsland` that uses the same worker, also lay mainland along one side of the map. A
-  lone island needs a worker that lays water on every side.
-- The game's Harbor walks out until it meets water with the tag `Ocean`. The brine of the Grey Sea has no such tag, so a
-  harbor there finds no water. So the port of the eight stands in the Twilight Sea. Three of the six harbors of the 275
-  touch the Grey Sea and meet this fault: tiles 6634, 9959 and 21824.
+- The mutator of an island is our `RM_LoneIsland`, not the game's `CoastalIsland`: the game's worker also lays mainland along one side
+  of the map, and its island held no ship on any of ten test maps [measured].
+- **The map of an island** [measured on maps of 250 and 325, each of the eight rows, by `src/RimMandrake/SeaShores/prove_islands_and_harbors_live.py`]:
+  the sea's own water lies along all four edges. Ground of 98 by 98 cells is dry, firm and free of rock, wrecks, vents and
+  great trees; the ship is 92 by 86. The marked place stands beside that ground, on the side that the number of the tile picks:
+  the garrison and the fuel works on cleared ground, the harbor at the shore with its docks out to sea, the pool of the oasis on its own
+  ground. The vault hatch, the uplink and the ore lie anywhere on the island outside the ship's ground.
+- No land of an island touches the edge of the map, and the game seeks its start and its animals on such land only: 23 of 57 animals
+  stood in the deep sea [measured]. Now people who come without the ship start on the ship's ground, and animals stand on the land.
+  No new animal walks
+  in from the edge later, because no land joins it [read in the code].
+- An old harbor finds the brine of the Grey Sea: Sea Shores lends the sea's water the tag `Ocean` while the harbor is laid, and lets the
+  game look for the house on dry ground alone, because on 1 of 24 test maps, one with a wide bay, it found no place and built no harbor. The
+  harbors of tiles 6634, 9959 and 21824 were read with their biome, their hills and the side of their sea.
 - The game's Harbor landmark asks for a bay, so Midcrossing takes `RM_Landmark_IslandHarbor`. The uplink and the rich lode of an
   island take `RM_Landmark_Uplink` and `RM_Landmark_RichLode`.
 
@@ -234,7 +237,7 @@ mountains. A run is an unbroken row of neighbours going round the tile.
 | Sea coast (`RM_SeaCoast`) | water of the real sea along the side where the sea lies; a beach | the tile touches a sea tile | 374 | 374 | 577: every land tile that touches a sea |
 | Bay | the coast, and a round bite of water 0.6 of the map wide cut into the land from the coast side | the head of an inlet: sea on one or two sides, and one of those sea tiles has only one or two sea neighbours | 16 | 0 | 57 |
 | Peninsula | a round body of land in water, joined to the land by a neck on one side | sea on four or five sides in one run | 7 | 1 | 54 |
-| Coastal island, Lone island | an island in the middle, water all round | sea on every side | 128 | 0 | 1 |
+| Lone island (ours; the game's Coastal island also lays mainland on one side) | an island in the middle, water all round | sea on every side | 128 | 0 | 1 |
 | Archipelago | several small islands along a coast | sea on two separate sides: a neck of land between two waters | 35 | 2 | 15 |
 | Pool shore | (the sea coast, beside a small pool) | the water is a body of fewer than 10 tiles: the brine pools round the Grey Sea | none | none | 48 |
 | Atoll | a ring of land round a lagoon | DROP: the ship has no room to land | 5 | none | 0 |
@@ -370,7 +373,8 @@ each called-out mark gets one.
 5. **The signs, the finding and the spent form: DONE.** What the mod does, and when each kind is spent:
    `design/specs/2026-12-30-marked-places/boundary.md`. The stamp (item 3) puts a landmark on each mark that has a def for it, because the
    name stands on the landmark; a mark with no landmark shows the name of its kind.
-6. **The lone island's map**: water on every side, and a harbor that finds the brine of the Grey Sea.
+6. **The lone island's map: DONE.** Water on every side, room for the ship beside the marked place, and a harbor that finds the brine of
+   the Grey Sea: `src/RimMandrake/TileFeatures/Source/RM_LoneIsland.cs` and `RM_Patch_HarborFindsTheSea` in Sea Shores.
 7. **Two rich lodes on Stillsand.** A map made at the lode on tile 11556 had no ore rock at all, so the place gives nothing
    [one map, 2026-12-30]; the other kinds of ground gave 575 to 1,025 ore rocks. Either `build.py` keeps the lode off Stillsand, or
    Stillsand's generator lets the ore through. 2 of the 24 lodes stand there.

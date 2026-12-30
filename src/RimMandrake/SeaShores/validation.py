@@ -52,6 +52,14 @@ WHAT THIS MOD ACTUALLY IS AT RUNTIME, five separable pieces:
       delta's map got no shore and no river. The maps themselves are read by
       `prove_coast_shapes_live.py`, beside this file.
 
+  (6) The old harbor. A prefix and a finalizer on
+      `TileMutatorWorker_Harbor.GenerateCriticalStructures` lend the sea's
+      water the tag Ocean while the harbor is laid. Without it a harbor beside
+      brine found no water, threw and had no docks. The water also reads as
+      rock to the game's search for clear ground meanwhile, so the house gets
+      dry ground on a map of much water. Read by
+      `prove_islands_and_harbors_live.py`, with the lone islands of Tile Features.
+
 MOD SETTINGS -- suite.toggles below. The five fields are INSTANCE fields on
 `RM_SeaShoresSettings` (deliberately not `public static`, unlike Pits /
 Aftermath / RimProperty, whose static fields make `jawa/mod_settings_field`
@@ -178,6 +186,9 @@ WIRING = (  # (file, needle, why)
     ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.DeepOceanWaterTerrainAt))]", "a bay beside a sea of ours holds the vanilla ocean's deep water"),
     ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.ShallowOceanWaterTerrainAt))]", "a bay beside a sea of ours holds the vanilla ocean's shallow water"),
     ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.BeachTerrainAt))]", "a bay beside a sea of ours loses that sea's beach"),
+    ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(TileMutatorWorker_Harbor), nameof(TileMutatorWorker_Harbor.GenerateCriticalStructures))]", "an old harbor beside brine finds no water and has no docks"),
+    ("RM_SeaShoresHarmony.cs", "elevation[kv.Key] = kv.Value;", "the water stays rock after a harbor, and later steps lay hills in the sea"),
+    ("RM_SeaShoresHarmony.cs", "water.tags.Remove(OceanTag);", "the brine keeps the tag Ocean after a harbor, and pools inland read as ocean"),
     ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(WaterBody), nameof(WaterBody.SetFishTypes))]", "common/uncommon catches stay the land's"),
     ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(FishingUtility), nameof(FishingUtility.GetCatchesFor))]", "rare catches stay the land's"),
     ("RM_SeaShoresHarmony.cs", '"TryAddMutator"', "fresh worldgen lays vanilla coasts beside modded seas"),
@@ -339,5 +350,5 @@ def sea_shore_rules(t):
         if t._guard():
             t.upstream_reason = ("UNMEASURED: the sea's own fish on a real water body, and the shore terrain a freshly generated map beside a "
                                  "modded sea lays, need a map generated on such a tile, which this suite does not make: read them with "
-                                 "SeaShores/prove_coast_shapes_live.py (shores) and bridgetools/prove_fish_bestiary_live.py (catch)")
+                                 "SeaShores/prove_coast_shapes_live.py (shores), SeaShores/prove_islands_and_harbors_live.py (islands, harbors) and bridgetools/prove_fish_bestiary_live.py (catch)")
             t.upstream_failed = True

@@ -30,6 +30,78 @@ namespace RimMandrake.SeaShores
                 + grid.GetHeadingFromTo(t, n).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + ":" + grid[n].PrimaryBiome.defName));
         }
 
+        private static Map MapAt(int tile) => Find.Maps.FirstOrDefault(m => m.Tile.tileId == tile && m.Tile.Layer == Find.WorldGrid.Surface);
+
+        /// <summary>The cells of a tile's map where the game lets a gravship come down (its own test, Designator_MoveGravship.IsValidCell),
+        /// as "width,height|run,run,...": the lengths of the runs in reading order, row by row from the south, the first run refused.
+        /// For prove_islands_and_harbors_live.py.</summary>
+        public static string LandableCells(int tile)
+        {
+            Map map = MapAt(tile);
+            MethodInfo valid = AccessTools.Method(typeof(Designator_MoveGravship), "IsValidCell");
+            if (map == null || valid == null) return map == null ? "no map" : "no IsValidCell";
+            var runs = new List<int>();
+            bool now = false;
+            int run = 0;
+            var args = new object[] { null, map };
+            for (int z = 0; z < map.Size.z; z++)
+                for (int x = 0; x < map.Size.x; x++)
+                {
+                    args[0] = new IntVec3(x, 0, z);
+                    bool ok = ((AcceptanceReport)valid.Invoke(null, args)).Accepted;
+                    if (ok != now) { runs.Add(run); run = 0; now = ok; }
+                    run++;
+                }
+            runs.Add(run);
+            return map.Size.x + "," + map.Size.z + "|" + string.Join(",", runs);
+        }
+
+        /// <summary>Why the game lets no gravship down on the cells of a rect ("x,z,w,h") of a tile's map: "count reason (first cell)" per reason.</summary>
+        public static string WhyNoShip(int tile, string rect)
+        {
+            int[] r = rect.Split(',').Select(int.Parse).ToArray();
+            Map map = MapAt(tile);
+            MethodInfo valid = AccessTools.Method(typeof(Designator_MoveGravship), "IsValidCell");
+            if (map == null || valid == null) return map == null ? "no map" : "no IsValidCell";
+            return string.Join("; ", new CellRect(r[0], r[1], r[2], r[3]).Cells
+                .Select(c => new { c, a = (AcceptanceReport)valid.Invoke(null, new object[] { c, map }) }).Where(x => !x.a.Accepted)
+                .GroupBy(x => x.a.Reason).OrderByDescending(g => g.Count())
+                .Select(g => g.Count() + " " + g.Key + " " + g.First().c + " on " + g.First().c.GetTerrain(map).defName));
+        }
+
+        /// <summary>The things of the named defs (comma-separated) on a tile's map as "def:x,z,w,h;...", the occupied rect of each.
+        /// The word Rock stands for every natural rock and Ore for every natural rock that yields a resource and
+        /// Building for every building that is not natural.</summary>
+        public static string ThingsOn(int tile, string defNames)
+        {
+            Map map = MapAt(tile);
+            if (map == null) return "no map";
+            var want = new HashSet<string>(defNames.Split(','));
+            return string.Join(";", map.listerThings.AllThings.Where(t => want.Contains(t.def.defName)
+                    || (want.Contains("Rock") && t.def.building != null && t.def.building.isNaturalRock)
+                    || (want.Contains("Ore") && t.def.building != null && t.def.building.isResourceRock)
+                    || (want.Contains("Building") && t.def.IsBuildingArtificial))
+                .Select(t => { CellRect r = t.OccupiedRect(); return t.def.defName + ":" + r.minX + "," + r.minZ + "," + r.Width + "," + r.Height; }));
+        }
+
+        /// <summary>The animals on a tile's map as "all,stuck": stuck is an animal on a cell that nothing can walk on, such as deep water.</summary>
+        public static string AnimalsOn(int tile)
+        {
+            Map map = MapAt(tile);
+            if (map == null) return "no map";
+            List<Pawn> animals = map.mapPawns.AllPawnsSpawned.Where(p => p.IsAnimal).ToList();
+            return animals.Count + "," + animals.Count(p => !p.Position.Walkable(map));
+        }
+
+        /// <summary>The rooms of the ancient structures that were laid on a tile's map, as "x,z,w,h;...": the rect of each structure.</summary>
+        public static string StructuresOn(int tile)
+        {
+            Map map = MapAt(tile);
+            if (map == null) return "no map";
+            return string.Join(";", map.layoutStructureSketches.Select(s => s.structureLayout.container)
+                .Select(r => r.minX + "," + r.minZ + "," + r.Width + "," + r.Height));
+        }
+
         /// <summary>Sets the switch landformsFaceSeas for this session (nothing is written to the settings file) and reads it back.</summary>
         public static string SetLandformsFaceSeas(bool on)
         {

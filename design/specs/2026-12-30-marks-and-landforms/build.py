@@ -145,7 +145,7 @@ def relief_shape(w, t):
 
 
 RELIEF_DEF = {"cliffs": "Cliffs", "valley": "Valley", "hollow": "Hollow", "basin": "Basin", "plateau": "Plateau"}
-COAST_DEF = {"bay": "Bay", "peninsula": "Peninsula", "island": "CoastalIsland", "broken coast": "Archipelago"}
+COAST_DEF = {"bay": "Bay", "peninsula": "Peninsula", "island": "RM_LoneIsland", "broken coast": "Archipelago"}
 
 
 def river_mark(w, t):
@@ -414,7 +414,7 @@ def fits_today(w, kind, is_landmark, idea, shapes):
             return sum(1 for t in has if t in w.sea_nb and shapes["coast"].get(t) == "bay")
         return sum(1 for t in has if any(gate(w, t, **g) for g in gates))
     if rule == "sea_coast":
-        want = {"RM_SeaCoast": None, "Bay": "bay", "Peninsula": "peninsula", "CoastalIsland": "island", "VEE_LoneIsland": "island", "Archipelago": "broken coast"}[kind]
+        want = {"RM_SeaCoast": None, "Bay": "bay", "Peninsula": "peninsula", "RM_LoneIsland": "island", "CoastalIsland": "island", "VEE_LoneIsland": "island", "Archipelago": "broken coast"}[kind]
         return sum(1 for t in has if t in shapes["coast"] and (want is None or shapes["coast"][t] == want))
     if rule == "relief":
         if kind == "Mountain":
@@ -540,7 +540,7 @@ def main():
     with open(os.path.join(out_dir, "landform_tiles.csv"), "w", newline="", encoding="utf-8") as fh:
         wr = csv.writer(fh)
         wr.writerow(["tile", "biome", "rule", "shape", "marks_today"])
-        fam = set(COAST_DEF.values()) | set(RELIEF_DEF.values()) | {"RM_SeaCoast", "VEE_LoneIsland", "Mountain"} | set(P.RIVER_MARKS)
+        fam = set(COAST_DEF.values()) | set(RELIEF_DEF.values()) | {"RM_SeaCoast", "CoastalIsland", "VEE_LoneIsland", "Mountain"} | set(P.RIVER_MARKS)
         for name in ("coast", "relief", "river"):
             for t in sorted(shapes[name]):
                 wr.writerow([t, T[t].biome, name, shapes[name][t], ";".join(m for m in T[t].mutators if m in fam)])

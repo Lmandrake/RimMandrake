@@ -116,6 +116,73 @@ namespace RimMandrake.SeaShores
         }
     }
 
+    // The old harbor walks from its house towards the water until a cell has the terrain tag Ocean, and lays its dock from there over
+    // cells with that tag. The brine of the Grey Sea has no such tag, so the walk left the map, threw, and the harbor had no dock
+    // (read in a game 2026-12-30, prove_islands_and_harbors_live.py). While the harbor is laid, the water of the sea that the map
+    // lies beside carries the tag; afterwards it does not, because the same brine fills pools inland that are no ocean.
+    [HarmonyPatch(typeof(TileMutatorWorker_Harbor), nameof(TileMutatorWorker_Harbor.GenerateCriticalStructures))]
+    public static class RM_Patch_HarborFindsTheSea
+    {
+        private const string OceanTag = "Ocean";
+        private const float Rock = 1f; // over the height that the game calls clear ground
+
+        public class Lent
+        {
+            public List<TerrainDef> tagged = new List<TerrainDef>();
+            public Dictionary<IntVec3, float> heights = new Dictionary<IntVec3, float>();
+        }
+
+        public static void Prefix(Map map, out Lent __state)
+        {
+            __state = null;
+            BiomeDef sea = RM_SeaShoreUtility.LandformSeaOf(map);
+            if (sea == null)
+            {
+                return;
+            }
+            __state = new Lent();
+            foreach (TerrainDef water in new[] { RM_SeaShoreUtility.DeepTerrainOf(sea), RM_SeaShoreUtility.ShallowTerrainOf(sea) })
+            {
+                if (water == null || water.IsOcean)
+                {
+                    continue;
+                }
+                water.tags = water.tags ?? new List<string>();
+                water.tags.Add(OceanTag);
+                __state.tagged.Add(water);
+            }
+            // The game lays its largest clear rects over land and water alike and then drops each one with water in it, so on a map of
+            // much water it finds no ground and builds no harbor. With the water read as rock, only dry ground is clear.
+            MapGenFloatGrid elevation = MapGenerator.Elevation;
+            foreach (IntVec3 c in map.AllCells)
+            {
+                if (c.GetTerrain(map).IsWater)
+                {
+                    __state.heights[c] = elevation[c];
+                    elevation[c] = Rock;
+                }
+            }
+        }
+
+        // A finalizer runs after a throw too, so neither the tag nor the heights stay.
+        public static void Finalizer(Lent __state)
+        {
+            if (__state == null)
+            {
+                return;
+            }
+            foreach (TerrainDef water in __state.tagged)
+            {
+                water.tags.Remove(OceanTag);
+            }
+            MapGenFloatGrid elevation = MapGenerator.Elevation;
+            foreach (KeyValuePair<IntVec3, float> kv in __state.heights)
+            {
+                elevation[kv.Key] = kv.Value;
+            }
+        }
+    }
+
     // The same shapes take their water from these three helpers, which read the LAND biome and then the vanilla ocean. On a map
     // beside a sea of ours the ocean's water is that sea's own. RM_SeaCoast answers for itself and is not changed by this.
     [HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.DeepOceanWaterTerrainAt))]

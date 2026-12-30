@@ -14,6 +14,29 @@ namespace RimMandrake.TileFeatures
         public RM_Disc(int x, int z, int r) { this.x = x; this.z = z; this.r = r; }
     }
 
+    public struct RM_Box
+    {
+        public int x, z, w, h;
+        public RM_Box(int x, int z, int w, int h) { this.x = x; this.z = z; this.w = w; this.h = h; }
+        public int CenterX => x + w / 2;
+        public int CenterZ => z + h / 2;
+        public bool Contains(int px, int pz) => px >= x && pz >= z && px < x + w && pz < z + h;
+        /// <summary>Cells from P to the box: 0 inside.</summary>
+        public float Distance(float px, float pz)
+        {
+            float dx = Math.Max(0f, Math.Max(x - px, px - (x + w - 1))), dz = Math.Max(0f, Math.Max(z - pz, pz - (z + h - 1)));
+            return (float)Math.Sqrt(dx * dx + dz * dz);
+        }
+    }
+
+    /// <summary>What the land of a lone island holds: ground for the ship, and beside it ground for the marked place of the tile.
+    /// The anchor lies in the water beyond the marked place: a harbor looks for its house and its dock from there.</summary>
+    public struct RM_IslandPlan
+    {
+        public int sizeX, sizeZ, anchorX, anchorZ;
+        public RM_Box landing, place;
+    }
+
     public static class RM_LandformGeometry
     {
         public const float TwoPi = (float)(Math.PI * 2.0);
@@ -190,6 +213,80 @@ namespace RimMandrake.TileFeatures
             float reach = LoneMountainReach(baseR, amps);
             if (reach <= room || reach <= 0f) return baseR;
             return baseR * Math.Max(0, room) / reach;
+        }
+
+        // The lone island. Vanilla's coast shapes read one number per cell: deep water under 0.4, shallow water under 0.5, a beach
+        // under 0.6, land above. The value of an island is a ragged disc, raised to land wherever the plan needs land and then lowered
+        // to water along every edge of the map, so the noise moves the shore and never the two promises.
+        public const float IslandDeep = 0.4f, IslandShallow = 0.5f, IslandBeach = 0.6f;
+        public const int IslandShip = 98;         // the ship is 92 by 86 cells: 3 cells of room, whichever way it stands
+        public const int IslandEdge = 7;          // cells of deep water along each edge, whatever the noise
+        private const int IslandShoreRoom = 30;   // cells from the edge of the map to the planned land
+
+        /// <summary>The plan for a map; <paramref name="side"/> (any number) picks which side of the ship the marked place takes. The place
+        /// is as deep as a quarter of the map, 62 to 84 cells (an old garrison is 60), and gives way on a map with no room for it.</summary>
+        public static RM_IslandPlan PlanIsland(int sizeX, int sizeZ, int side)
+        {
+            side = ((side % 4) + 4) % 4;
+            bool alongX = side == 1 || side == 3, first = side >= 2;
+            int length = alongX ? sizeX : sizeZ, across = alongX ? sizeZ : sizeX;
+            int ship = Math.Max(1, Math.Min(IslandShip, Math.Min(length, across) - 2 * IslandShoreRoom));
+            int depth = Math.Max(1, Math.Min(Math.Max(62, Math.Min(84, length / 4)), length - 2 * IslandShoreRoom - ship));
+            // the land is not quite in the middle: the side of the marked place has the wider water, room for the docks of a harbor
+            int room = (length - ship - depth) / 2, shift = Math.Max(0, Math.Min(12, room - IslandShoreRoom - 1));
+            int start = room + (first ? shift : -shift), low = (across - ship) / 2;
+            int placeAt = first ? start : start + ship, landingAt = first ? start + depth : start;
+            int anchor = first ? 3 : length - 4;
+            RM_IslandPlan p = new RM_IslandPlan { sizeX = sizeX, sizeZ = sizeZ };
+            p.landing = alongX ? new RM_Box(landingAt, low, ship, ship) : new RM_Box(low, landingAt, ship, ship);
+            p.place = alongX ? new RM_Box(placeAt, low, depth, ship) : new RM_Box(low, placeAt, ship, depth);
+            p.anchorX = alongX ? anchor : across / 2;
+            p.anchorZ = alongX ? across / 2 : anchor;
+            return p;
+        }
+
+        /// <summary>The coast value of a cell. <paramref name="dist"/> is its distance from the middle of the map after the noise has moved it;
+        /// <paramref name="ragged"/>, 0 to 1, moves the planned shore and the edge water by a few cells.</summary>
+        public static float IslandValue(int x, int z, RM_IslandPlan plan, float dist, float ragged)
+        {
+            float w = Math.Max(0f, Math.Min(1f, ragged));
+            float size = Math.Min(plan.sizeX, plan.sizeZ), span = 0.65f * size;
+            float value = 0.5f + (0.4f * size - dist) / span;
+            float fromPlan = Math.Min(plan.landing.Distance(x, z), plan.place.Distance(x, z));
+            value = Math.Max(value, 0.61f + (2f + 6f * w - fromPlan) / 40f);
+            int edge = Math.Min(Math.Min(x, plan.sizeX - 1 - x), Math.Min(z, plan.sizeZ - 1 - z));
+            value = Math.Min(value, 0.39f + (edge - IslandEdge - 6f * w) / 60f);
+            return Math.Max(0f, Math.Min(1f, value));
+        }
+
+        /// <summary>The highest coast value before the marked place of an island with a harbor: the water comes to within 6 to 14 cells of the
+        /// place on a front of 60 cells, so the docks have the width of the sea before them.</summary>
+        public static float IslandHarborCap(int x, int z, RM_IslandPlan plan, float ragged)
+        {
+            RM_Box p = plan.place;
+            bool alongX = p.CenterZ == plan.landing.CenterZ;
+            float across = alongX ? Math.Abs(z - p.CenterZ) : Math.Abs(x - p.CenterX);
+            float beyond = alongX ? (p.x > plan.landing.x ? x - (p.x + p.w - 1) : p.x - x) : (p.z > plan.landing.z ? z - (p.z + p.h - 1) : p.z - z);
+            if (beyond <= 0f) return 1f;
+            float w = Math.Max(0f, Math.Min(1f, ragged));
+            return 0.6f - (beyond - 2f - 6f * w) / 40f + Math.Max(0f, across - 30f) / 30f;
+        }
+
+        /// <summary>The highest elevation that a cell of the island may have: bare ground on the ship's ground, and on the place's ground when
+        /// <paramref name="clearPlace"/>; the height of the hills comes back over 6 to 18 cells around them.</summary>
+        public static float IslandHeightCap(int x, int z, RM_IslandPlan plan, bool clearPlace, float ragged)
+        {
+            float d = plan.landing.Distance(x, z);
+            if (clearPlace) d = Math.Min(d, plan.place.Distance(x, z));
+            float w = Math.Max(0f, Math.Min(1f, ragged));
+            return 0.5f + Math.Max(0f, d - 12f * w) / 6f * 0.5f;
+        }
+
+        /// <summary>The highest value that the pool of an oasis may have on a cell: soil at most on the ship's ground (0.45 is rich soil, 0.57
+        /// water), and water from 3 cells off it.</summary>
+        public static float IslandPoolCap(int x, int z, RM_IslandPlan plan)
+        {
+            return 0.44f + 0.05f * plan.landing.Distance(x, z);
         }
 
         /// <summary>Tide height 0..1 over one period: 0 at low tide (tick 0), 1 at high tide (half a period).</summary>

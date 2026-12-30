@@ -113,6 +113,47 @@ def coast_shape_judge():
     check("shapes: a logged exception: FAIL", faults("RiverDelta", delta, errors=["Error in GenStep"]) != [])
 
 
+def island_judge():
+    """The judge of prove_islands_and_harbors_live.py on planted maps of 130 cells: mainland on one side, another sea's water, no room for the
+    ship, a place in the sea or not there, docks away from the water, a logged error."""
+    import prove_islands_and_harbors_live as I
+    n, deep, foreign = 130, "RM_WaterBrineDeep", "WaterOceanDeep"
+    isle = [(x, z) for x in range(14, 116) for z in range(14, 116)]
+    land = set(isle)
+    sea = [(x, z) for x in range(n) for z in range(n) if (x, z) not in land]
+
+    def faults(cells=None, kind=None, good=isle, things=None, structures=(), errors=(), shape="island", animals=(0, 0)):
+        return I.judge(dict(shape=shape, kind=kind), "RM_GreySea", cells or {deep: sea, "Soil": isle}, I.sums(I.grid(n, good)), things or {}, list(structures), list(errors), n, animals)[0]
+
+    def bad(text, got, word):
+        check("islands: %s: FAIL" % text, any(word in f for f in got), got)
+
+    check("islands: water all round and room for the ship: clean", faults() == [], faults())
+    for name, side in (("south", lambda x, z: z < 6), ("north", lambda x, z: z > n - 7), ("west", lambda x, z: x < 6), ("east", lambda x, z: x > n - 7)):
+        bad("mainland on the %s side" % name, faults({deep: [c for c in sea if not side(*c)], "Sand": [c for c in sea if side(*c)]}), "the %s side has" % name)
+    bad("one cell of land at the edge", faults({deep: [c for c in sea if c != (0, 60)], "Sand": [(0, 60)]}), "the west side has 1 cells")
+    bad("the vanilla ocean's water in the Grey Sea", faults({deep: sea[1:], foreign: sea[:1]}), "another sea")
+    bad("a wall through the ship's ground", faults(good=[c for c in isle if c[0] != 65]), "fit nowhere")
+    check("islands: the ship fits one way round only (92 by 98 with its room, not 98 by 92)", I.ship_spot(I.sums(I.grid(n, [(x, z) for x in range(92) for z in range(98)]))) == (3, 3, 86, 92))
+    check("islands: a hatch on land: clean", faults(kind="Old vault", things={"AncientHatch": [(20, 20, 3, 3)]}) == [])
+    bad("a hatch with one cell in the sea", faults(kind="Old vault", things={"AncientHatch": [(12, 20, 3, 3)]}), "in the sea")
+    bad("no hatch", faults(kind="Old vault"), "0 on the map")
+    bad("a garrison that leaves the map", faults(kind="Old garrison", structures=[(100, 100, 45, 45)]), "leaves the map")
+    bad("no pool", faults(kind="Oasis"), "the pool has 0 cells")
+    dock = [(x, z) for x in range(4, 16) for z in range(60, 63)]
+    wet = [c for c in sea if c not in set(dock)]
+    house = {"Building": [(20, 60, 1, 1)]}
+    check("harbors: docks in the sea and a house: clean", faults({deep: wet, "Bridge": dock}, "Old harbor", things=house, shape="harbor") == [])
+    bad("docks far inland", faults({deep: sea, "Bridge": [(x, 60) for x in range(40, 90)]}, "Old harbor", things=house, shape="harbor"), "0 dock cells")
+    bad("no house", faults({deep: wet, "Bridge": dock}, "Old harbor", shape="harbor"), "no house")
+    check("islands: animals on the land: clean", faults(animals=(9, 0)) == [])
+    bad("an animal in the deep water", faults(animals=(9, 1)), "1 of 9 animals")
+    bad("a logged exception", faults(errors=["Error in GenStep"]), "the game logged")
+    kinds = [r["kind"] for r in I.all_rows() if r["name"].startswith("island 1") or r["name"].startswith("island") and r["name"][7].isdigit()]
+    check("islands: the rows hold the eight islands of the plan, each on our own island", len(kinds) == 8 and set(kinds) == set(I.PLACES)
+          and all("RM_LoneIsland" in r["marks"] for r in I.all_rows() if r["shape"] == "island"), kinds)
+
+
 def main():
     srcs = V.load_sources()
     check("static_findings clean on the shipped source", V.static_findings(srcs) == [], V.static_findings(srcs))
@@ -167,6 +208,9 @@ def main():
     mutate("RM_SeaShoreUtility.cs", "!RM_SeaShoresSettings.Cur.landformsFaceSeas", "false", "shape water switch ignored", "[landformsFaceSeas]")
     mutate(H, "nameof(World.CoastAngleAt))]", "nameof(World.LakeDirectionAt))]", "angle hook retargeted", "[wiring]")
     mutate(H, "nameof(MapGenUtility.DeepOceanWaterTerrainAt))]", "nameof(MapGenUtility.DeepFreshWaterTerrainAt))]", "deep water hook retargeted", "[wiring]")
+    mutate(H, "nameof(TileMutatorWorker_Harbor.GenerateCriticalStructures))]", "nameof(TileMutatorWorker_Harbor.IsValidTile))]", "harbor hook retargeted", "[wiring]")
+    mutate(H, "elevation[kv.Key] = kv.Value;", "", "the water stays rock", "[wiring]")
+    mutate(H, "water.tags.Remove(OceanTag);", "", "the tag Ocean stays on the brine", "[wiring]")
     mutate(H, "nameof(World.CoastDirectionAt)", "nameof(World.CoastAngleAt)", "coast hook retargeted", "[wiring]")
     mutate(H, "ci.opcode = OpCodes.Ldarg_1;", "ci.opcode = OpCodes.Ldarg_0;", "transpiler cell push dropped", "[wiring]")
     mutate(H, "mutator = RM_SeaShoresDefOf.RM_SeaCoast;", "", "prefix no longer substitutes", "[wiring]")
@@ -177,6 +221,7 @@ def main():
     mutate("RM_SeaShores.csproj", 'Compile Include="RM_SeaShoresProof.cs"', 'Compile Include="X.cs"', "proof left out of csproj", "[wiring]")
 
     coast_shape_judge()
+    island_judge()
 
     if FAILS:
         print("\n%d SeaShores proof selftest(s) FAILED" % len(FAILS))

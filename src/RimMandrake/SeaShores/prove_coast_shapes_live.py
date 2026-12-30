@@ -165,8 +165,8 @@ class Live:
         return dict((r["tile"], [m["def"] for m in r.get("mutators") or []]) for r in rows)
 
 
-def pick_tile(live):
-    """A land tile with six land neighbours, no river, no world object: the one that the rows paint."""
+def pick_tile(live, skip=0):
+    """A land tile with six land neighbours, no river, no world object: the one that the rows paint. skip: pass over that many."""
     for start in range(20000, 60000, 1000):
         rows = live.must("jawa/world_tile_get", range="%d-%d" % (start, start + 60), limit=61)["tiles"]
         for r in rows:
@@ -180,6 +180,9 @@ def pick_tile(live):
                 continue
             if live.call("jawa/world_objects_get", tiles=str(r["tile"])).get("objects"):
                 continue
+            if skip:
+                skip -= 1
+                break
             return r, nb, ns
     proof_exit.could_not_look("no land tile with six land neighbours was found")
 

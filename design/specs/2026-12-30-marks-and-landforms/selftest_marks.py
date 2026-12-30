@@ -180,7 +180,7 @@ def a_name_goes_with_its_place():
 
 
 def an_island_of_the_file_keeps_its_mark():
-    isle = dict(tile="7", kind="Oasis", mutators="CoastalIsland;Oasis", landmark="Oasis", name="Isle")
+    isle = dict(tile="7", kind="Oasis", mutators="RM_LoneIsland;Oasis", landmark="Oasis", name="Isle")
     keep = B.ORDER
     B.ORDER = []
     try:

@@ -48,6 +48,7 @@
     <Compile Include="RM_TileFeaturePatches.cs" />
     <Compile Include="RM_LandformGeometry.cs" />
     <Compile Include="RM_LandformWorkers.cs" />
+    <Compile Include="RM_LoneIsland.cs" />
     <Compile Include="RM_GameCondition_TidalFlooding.cs" />
   </ItemGroup>
 

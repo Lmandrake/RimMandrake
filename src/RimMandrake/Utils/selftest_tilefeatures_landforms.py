@@ -53,7 +53,8 @@ VEE_CATEGORIES = {
     "Cenotes": [], "Sinkholes": [], "PebbleDunes": [], "QuicksandDunes": [], "DeepSnow": [], "FleshPits": [],
     "RedDesert": [],
 }
-VANILLA_WORKERS = {"TileMutatorWorker_Coast", "TileMutatorWorker_CoastalIsland", "TileMutatorWorker_LavaCrater",
+# not TileMutatorWorker_CoastalIsland: it lays mainland along one side (prove_islands_and_harbors_live.py)
+VANILLA_WORKERS = {"TileMutatorWorker_Coast", "TileMutatorWorker_LavaCrater",
                    "TileMutatorWorker_Patches", "TileMutatorWorker_River"}
 REUSED = {"QuicksandPits": ("RM_QuicksandPits", ENVHAZ)}
 # Geological Landforms shapes rebuilt as our own mutators (design/RimMandrake/geological_landforms_judgment_2026-11-02.md):
@@ -268,6 +269,9 @@ def main():
     def bad_worker(d):
         d[("TileMutatorDef", "RM_DryRiver")].find("workerClass").text = NS + "RM_TileMutatorWorker_Nope"
 
+    def mainland(d):
+        d[("TileMutatorDef", "RM_LoneIsland")].find("workerClass").text = "TileMutatorWorker_CoastalIsland"
+
     def bad_terrain(d):
         d[("TileMutatorDef", "RM_RedDesert")].find("modExtensions/li/swaps/li/to").text = "RM_NoSuchSand"
 
@@ -283,6 +287,7 @@ def main():
     planted("a typo'd extension field", typo_field)
     planted("an undeclared worker class", bad_worker)
     planted("an undefined terrain", bad_terrain)
+    planted("the lone island back on the game's island worker, which lays mainland", mainland)
     planted("a river port without its off-switch fallback", no_fallback)
     planted("an undefined preventGenSteps entry", bad_genstep)
     print("OK" if ok else "FAILED")

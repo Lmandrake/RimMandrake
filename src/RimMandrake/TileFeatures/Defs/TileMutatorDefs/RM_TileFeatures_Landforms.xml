@@ -307,15 +307,15 @@
 
   <TileMutatorDef>
     <defName>RM_LoneIsland</defName>
-    <label>detached coastal island</label>
-    <description>A large island separated from the shore.</description>
+    <label>lone island</label>
+    <description>Land with the sea on every side of it, and no other shore in sight.</description>
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
     <categories><li>Coast</li></categories>
     <priority>5</priority>
     <overrideCategories><li>Mountain</li></overrideCategories>
     <genOrder>100</genOrder>
     <preventsPondGeneration>true</preventsPondGeneration>
-    <workerClass>TileMutatorWorker_CoastalIsland</workerClass>
+    <workerClass>RimMandrake.TileFeatures.RM_TileMutatorWorker_LoneIsland</workerClass>
     <modExtensions><li Class="RimMandrake.TileFeatures.RM_LandformExtension"><offWorkerClass>TileMutatorWorker_Coast</offWorkerClass></li></modExtensions>
   </TileMutatorDef>
 
