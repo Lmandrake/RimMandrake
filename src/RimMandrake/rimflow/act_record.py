@@ -215,7 +215,9 @@ def check_conductor(text, log_text, names):
 
 
 def _strip_worse(key):
-    return re.sub(re.escape(WORSE_SEP) + r"[0-9]+$", "", str(key).strip().strip("`"))
+    """The key that both sides compare: with no `@worseN`, and with no `alarm:` prefix, which a run often drops because
+    its line already begins with `alarm:`."""
+    return re.sub(re.escape(WORSE_SEP) + r"[0-9]+$", "", str(key).strip().strip("`")).removeprefix("alarm:").strip()
 
 
 def check_alarms(text, keys):

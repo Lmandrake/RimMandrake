@@ -153,6 +153,9 @@ def t_a_planted_empty_or_contradictory_alarm_record_reads_fault():
     fixed = GOOD_A.replace("decided: FILED", "decided: FIXED").replace(
         "started: RIMMANDRAKE_RESTART_THE_STALLED_LANE", "started: 4f8cd56479")
     check(AR.check_alarms(fixed, KEYS) == [], "A3 FIXED with the fix sha reads OK")
+    bare = GOOD_A.replace("alarm: alarm:", "alarm: ")
+    check(bare != GOOD_A and AR.check_alarms(bare, KEYS) == [],
+          "A3b a key written without its `alarm:` prefix is the same alarm (%r)" % AR.check_alarms(bare, KEYS))
     # The record line of Operations run rm-role-operations-1797540953 (2026-12-17), word for word: a fix by a ledger
     # act (two hand acts folded) makes no commit, so it names the item the fold went on. It read FAULT before.
     fold = ("ACT RECORD\nalarm: OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA | read: digest.md, alarms.json, "
