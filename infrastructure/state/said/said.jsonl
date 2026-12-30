@@ -3043,3 +3043,4 @@
 {"at": "2026-12-30T08:36:29Z", "eid": "S20261230T083629Z-3220", "ev": "said", "host": "Archmagi", "key": "S20261230T083629Z-3220", "session": "84b5d9ec-3472-453a-92d6-03fc96c60c44", "source": "typed", "words": "I can't see those links from the terminal."}
 {"at": "2026-12-30T08:36:35Z", "by": "BENCH", "eid": "S20261230T083629Z-3220-a", "ev": "answered", "key": "S20261230T083629Z-3220", "why": ""}
 {"at": "2026-12-30T08:39:08Z", "eid": "S20261230T083908Z-add2", "ev": "said", "host": "Archmagi", "key": "S20261230T083908Z-add2", "session": "84b5d9ec-3472-453a-92d6-03fc96c60c44", "source": "typed", "words": "I love the New look with roiling bubbles."}
+{"at": "2026-12-30T08:39:21Z", "by": "BENCH", "eid": "S20261230T083908Z-add2-b-982c7b", "ev": "bind", "key": "S20261230T083908Z-add2", "to": ["item:RIMMANDRAKE_WORLD_MAP_LOOKS_DRAW_ALL_FOUR_LOOKS_IN_THE"]}
