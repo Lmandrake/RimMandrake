@@ -1,7 +1,8 @@
 # Boundary for the marked places of the world map: known, found and spent
 
 Code: `src/RimMandrake/BiomesShell/Source/RM_KnownPlacesKernel.cs` (the rules, with no game type), `RM_KnownPlaces.cs` (the one reader, the save, the
-finding, the letter), `RM_PlaceStock.cs` (what a place gives and what is left of it), `RM_PlaceSigns.cs` (the signs and the text of the tile), all in that folder.
+finding, the letter), `RM_PlaceStock.cs` (what a place gives and what is left of it), `RM_PlaceSigns.cs` (the signs and the text of the tile), all in that folder;
+`src/RimMandrake/BiomesShell/prove_marked_places_live.py` (the live proof).
 Data: `src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/` (14 of the 16 kinds, five landmark defs and one letter). The two sarlacc kinds stand with the beast, in
 `src/RimStarWars/SWBestiary/Defs/DonorPackPort/RSW_SarlaccMarks.xml`.
 Signs: `design/specs/2026-12-30-marked-places/signs.py` draws the ten pictures `World/RM_Marks/*.png` of Terminal Biomes.

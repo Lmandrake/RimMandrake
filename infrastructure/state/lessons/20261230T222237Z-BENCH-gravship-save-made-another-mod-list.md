@@ -1,0 +1,1 @@
+A gravship save made on another mod list can hold a ship that cannot launch (Gravship.CopyAreas throws a null reference) and broken pawns that make each tick slow: for a flight proof, load it for its planet only, start a colony on a fresh tile, and build the small ship of prove_arrival_letter.py.

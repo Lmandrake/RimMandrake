@@ -1,0 +1,1 @@
+A picture written straight into a Textures folder is refused at push with no art-ledger record: a drawing script installs through artledger.install_image(dest, img, reason='script:<path>') from its first run.
