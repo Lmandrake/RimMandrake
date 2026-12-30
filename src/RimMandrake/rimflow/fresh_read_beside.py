@@ -982,7 +982,11 @@ def verify_published_flags(root, landed, repaired, gaps, base=None):
                 row = json.loads(line)
                 flags[row["path"]] = row
     for path in gaps:
-        if flags.get(path, {}).get("event") == "flag":
+        # A gap condemns no file, so its flag is refused, unless the reader mended the gap in that very file (a test file with a hole):
+        # the flag then names the bytes it landed (the read of fbfb2b92773b, 2026-12-29).
+        flag = flags.get(path, {})
+        if flag.get("event") == "flag" and not (snapshot(root, landed + "^", path) != snapshot(root, landed, path)
+                                                and names_landed(root, landed, path, flag, base)):
             raise CouldNotLook("a test gap must stay unflagged: " + path)
     landed_fixes, unchanged = set(), []
     for path in repaired:

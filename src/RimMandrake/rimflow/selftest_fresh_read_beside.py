@@ -589,6 +589,18 @@ class ReaderTests(unittest.TestCase):
         with self.assertRaisesRegex(self.module.CouldNotLook, "must stay unflagged"):
             self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], ["code.py"])
 
+    def test_a_gap_mended_in_its_own_test_file_may_carry_its_flag(self):
+        # 2026-12-29, the read of fbfb2b92773b: the gap stood in a test file (HugeSpaceFuzz.cs), the reader mended that file, flagged it
+        # beside its other repairs and landed them; the whole read then ended COULD NOT LOOK.
+        flag = self.root / "infrastructure/state/code_review/flags/BENCH.jsonl"
+        flag.parent.mkdir(parents=True)
+        mended = "print('the case that was missing')"
+        (self.root / "code.py").write_text(mended)
+        flag.write_text(json.dumps({"path": "code.py", "event": "flag", "sha256": hashlib.sha256(mended.encode()).hexdigest()}) + "\n")
+        self.git("add", "code.py", str(flag.relative_to(self.root)))
+        self.git("commit", "-qm", "Mend the gap in the test file itself, with its flag")
+        self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], ["code.py"])
+
     def test_a_gap_repair_demonstrates_red_before_publishing(self):
         code, test = self.paths
         source = self.root / code
@@ -1769,6 +1781,7 @@ def main():
         ReaderTests("test_repair_coverage_skips_only_covered_paths"),
         ReaderTests("test_repair_receipt_must_match_its_decision"),
         ReaderTests("test_a_gap_keeps_its_file_unflagged"),
+        ReaderTests("test_a_gap_mended_in_its_own_test_file_may_carry_its_flag"),
         ReaderTests("test_a_gap_repair_demonstrates_red_before_publishing"),
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
         t_a_failed_codex_call_names_its_cause(),
