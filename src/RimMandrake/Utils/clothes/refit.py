@@ -114,7 +114,6 @@ def hung(im, b, v, faces=False):
     return edge(out)
 
 
-THROAT = 256                                                                 # below the jaw of every head, on the canvas of a body
 OVER = 12                                                                    # so far above the skin the cloth lies on a shoulder
 
 
@@ -130,17 +129,65 @@ def shoulder_line(b, v, faces=False):
 
 
 def on_shoulders(im, b, v, faces=False):
-    """The cloth stood up beside the head like two humps, highest on a stout man and a Gamorrean: it comes down on the shoulders. From the side its throat with the
-    clasp lay behind the face: it comes down below the jaw."""
+    """The cloth stood up beside the head like two humps, highest on a stout man and a Gamorrean: it comes down on the shoulders. From the side its neckline
+    goes in under the jaw and its front hangs before the belly."""
     on = np.asarray(im)[..., 3] > 128; Y, X = np.mgrid[0:S, 0:S].astype(float); rows = np.flatnonzero(on.any(1)); first, last = rows[0], rows[-1]; line = shoulder_line(b, v, faces); down = np.zeros(S)
     for sign in (-1, 1):                                                       # as much as the shoulder needs, and the flank below it goes the same way
         c = np.arange(256, S if sign > 0 else 0, sign); top = np.where(on[:, c].any(0), np.argmax(on[:, c], 0), S); flat = np.r_[True, np.diff(N.gaussian_filter1d(np.minimum(top, 999).astype(float), 3)) < 1.6]; end = int(np.argmin(flat)) or len(c)
         need = np.maximum.accumulate(np.clip(line[c] - top, 0, None)[:end]); down[c[:end]] = need; down[c[end:]] = need[-1]
     if v == "east":
-        front = int(np.flatnonzero(on[first:first + 120].any(0))[-1]) - 6; down = np.maximum(down, max(0, THROAT - int(np.argmax(on[:, front]))) * np.clip((np.arange(S) - 170) / 60, 0, 1))
+        jaw, back = under_the_jaw(b); end = np.flatnonzero(on.any(0))[-1] - 8; to = jaw - np.argmax(on, 0); to[end:] = to[end]
+        if not (faces and b == "Hulk"): t = np.clip((np.arange(S) - back) / 40, 0, 1); down = np.where(np.arange(S) < back, down, np.minimum(down, to) * (1 - t) + to * t)      # his neck is long and bare
     down = N.gaussian_filter1d(down, 9, mode="nearest"); t = np.clip((Y - first - 40) / (last - 20 - first - 40), 0, 1); t = t * t * (3 - 2 * t); y = np.arange(S, dtype=float); out = np.empty((S, S))
     for x in range(S): out[:, x] = np.interp(y, np.maximum.accumulate(y + down[x] * (1 - t[:, x])), y)
-    return edge(remap(im, out, X))
+    im = edge(remap(im, out, X)); return edge(before_the_belly(im, b, faces)) if v == "east" else im
+
+
+AHEAD = dict(Male=.04, Female=.10, Thin=.09, Fat=.09, Hulk=.10)              # from the side the head stands so many cells before the middle of the body (headOffset in the game)
+
+
+def under_the_jaw(b):
+    """From the side: for each column of a body the height where a neckline goes in under the jaw of every head, a man's and a Gamorrean's, so that the head lies over the cloth and no neck
+    and no shirt shows between them (the owner, Dec 30 2026, of the torn cloak on a Gamorrean: "should be lifted up to hide more of his chest and allow his head to be over the cloak")."""
+    line = np.full(S, 999.)
+    for f in (Path(__file__).parent / "people/man_bald_east.png", SRC / "StarWarsRaces/Textures/RimMandrakeSW/Heads/Gamorrean/Gamorrean_Head_east.png"):
+        on = np.asarray(Image.open(f).convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128; low = np.where(on.any(0), S - 1 - np.argmax(on[::-1], 0) - 123., 999.)
+        line = np.minimum(line, np.roll(low, round(AHEAD[b] / 1.5 * S)))
+    k = np.arange(S); jaw = np.flatnonzero(line < 900); chin = jaw[np.argmax(line[jaw])]; line[chin:] = line[chin] + .10 * (k[chin:] - chin)              # before the chin the cloth goes on nearly level
+    back = int(np.flatnonzero(line[:chin] < 900)[0]); line[:back] = line[back]; return N.gaussian_filter1d(line, 6, mode="nearest"), int(np.flatnonzero((line > line[chin] - 45) & (k >= back))[0])
+
+
+def before_the_belly(im, b, faces=False):
+    """From the side: the front of the cloth hangs before the chest and the belly and falls straight from where the belly stands out farthest."""
+    a = np.asarray(im)[..., 3] > 128; m = body_mask(b, "east", faces); Y, X = np.mgrid[0:S, 0:S].astype(float); rows = np.flatnonzero(a[:, 230:].any(1)); r0, r1 = rows[0], rows[-1]
+    last = lambda q: np.where(q.any(1), S - 1 - np.argmax(q[:, ::-1], 1), 0).astype(float); edge_, need = last(a), last(m) + 9; need[:r0 + 12] = 0; need = np.maximum.accumulate(need); short = N.gaussian_filter1d(edge_, 9, mode="nearest")
+    more = np.clip(need - short, 0, None); more[r1 - 40:] = more[r1 - 40]; more = N.gaussian_filter1d(N.maximum_filter1d(more, 15), 10, mode="nearest"); front = int(np.flatnonzero(a[r0:r0 + 90].any(0))[-1]); clasp = int(np.argmax(a[:, front - 10]))
+    t = np.clip((np.arange(S) - clasp - 14) / 40, 0, 1); more = (more * t * t * (3 - 2 * t))[:, None]; far = np.maximum(N.gaussian_filter1d(np.maximum(short, short[r1 - 40]), 9), 250)[:, None] - 30      # the last 30 points, with the clasp and the hem of the edge, keep their size
+    return remap(im, Y, np.where(X < 190, X, np.where(X < far + more, 190 + (X - 190) * (far - 190) / (far + more - 190), np.minimum(X - more, S - 1))))
+
+
+def closed_front(im, b, faces=False):
+    """From the side: the front edge of an open robe was notched and lay behind the belly. Its ragged strip is taken off, and the cloth goes on to a straight front before the belly."""
+    a = np.asarray(im)[..., 3] > 128; m = body_mask(b, "east", faces); Y, X = np.mgrid[0:S, 0:S].astype(float); rows = np.flatnonzero(a[:, 230:].any(1)); r0, r1 = rows[0], rows[-1]
+    last = lambda q: np.where(q.any(1), S - 1 - np.argmax(q[:, ::-1], 1), 0).astype(float); have = last(a); have[r1 - 8:] = have[r1 - 8]; need = last(m) + 9; need[:r0 + 30] = 0; to = np.maximum.accumulate(np.maximum(need, have)); to[:r0 + 30] = have[:r0 + 30]
+    to = N.gaussian_filter1d(to, 8, mode="nearest")[:, None]; inner = have.copy(); q = slice(r0 + 14, r1); inner[q] = N.gaussian_filter1d(N.minimum_filter1d(have[q], 91, mode="nearest"), 14, mode="nearest"); inner[r1:] = inner[r1 - 1]; inner = (inner - 14)[:, None]
+    first = N.gaussian_filter1d(np.argmax(a, 1).astype(float), 8)[:, None]; hold = first + .3 * (inner - first); t = np.clip((Y - r0 - 6) / 40, 0, 1); out = np.where(X < hold, X, np.where(X <= to, hold + (X - hold) * (inner - hold) / np.maximum(to - hold, 1), S - 1))
+    p = np.asarray(edge(remap(im, Y, X * (1 - t) + out * t))).copy(); on = N.binary_fill_holes(p[..., 3] > 128); d = N.distance_transform_edt(on); before = X > (hold + to) / 2; p[..., :3] = (p[..., :3] * np.where(before & (d < 6), .72 + .28 * np.clip(d / 6, 0, 1), 1)[..., None]).astype(np.uint8)
+    return Image.fromarray(p, "RGBA")
+
+
+def bare_front(cloth, b, faces=False):
+    """From the side: so many points of the trunk (512 x 512) stand out before the front edge of a cloth and are not behind the head."""
+    on = np.asarray(cloth)[..., 3] > 128; m = body_mask(b, "east", faces); rows = np.flatnonzero(on[:, 230:].any(1)); q = slice(rows[0] + 30, rows[-1] - 4); front = np.where(on.any(1), S - 1 - np.argmax(on[:, ::-1], 1), 0)[:, None]
+    return int((m & (np.arange(S)[None] > front) & (np.arange(S)[:, None] > under_the_jaw(b)[0] + 8))[q].sum())
+
+
+def eltex_robe():
+    """The long robe of the psychics lay open to the hip from the side, with a notched edge, though from the front it closes at the throat."""
+    for root, faces in (("RM_PaintedClothes/", False), ("RM_PaintedClothes/OnPaintedBodies/", True)):
+        for b in ("Male", "Female", "Thin", "Fat", "Hulk"):
+            path = f"{root}Things/Pawn/Humanlike/Apparel/EltexRobe/EltexRobe_{b}_east"; f = folder(GAME) / "Textures" / f"{path}.png"
+            if f.exists() and bare_front(im := get(GAME, path), b, faces) > 200: yield GAME, path, closed_front(im, b, faces)
 
 
 def lying(im):
@@ -329,7 +376,7 @@ def weapons():
         o = Image.new("RGBA", (S, S)); o.alpha_composite(new, ((b[0] + b[2] - new.width) // 2, max(0, (b[1] + b[3] - new.height) // 2))); yield "Armoury", path, o
 
 
-ALL = (hats, cloaks, straps, gaunt, under_chin, pack, ground, armholes, belly, snug, weapons)
+ALL = (hats, cloaks, eltex_robe, straps, gaunt, under_chin, pack, ground, armholes, belly, snug, weapons)
 
 
 def pictures(only=()):

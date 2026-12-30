@@ -73,12 +73,19 @@ class WornPictures(unittest.TestCase):
                     cloth, skin = np.asarray(refit.get("Armoury", p))[..., 3] > 128, refit.body_mask(b, "south", faces); wide = np.flatnonzero(skin.sum(0) > 0); near, far = 75, int((wide[-1] - wide[0]) / 2) - 25
                     for x in [256 + s * k for s in (-1, 1) for k in range(near, far)]: self.assertGreater(np.argmax(cloth[:, x]), np.argmax(skin[:, x]) - 45, f"{p} at {x}")
 
-    def test_a_cloak_closes_below_the_jaw_from_the_side(self):
-        """Its clasp lay behind the face, so its front edge ran up to the mouth like a board."""
+    def test_a_long_cloak_covers_the_chest_and_goes_in_under_the_jaw(self):
+        """The owner, Dec 30 2026, of the torn cloak on a Gamorrean: "should be lifted up to hide more of his chest and allow his head to be over the cloak".
+        From the side no trunk stands before the cloth, and at the back half of the jaw no gap is left between the head and the cloth."""
+        seen = 0
         for f in sorted(TEX.glob("**/Capes/*/apparel_*_east.png")):
             if f.parent.name not in refit.CLOAKS: continue
-            on = np.asarray(Image.open(f).convert("RGBA").resize((512, 512)))[..., 3] > 128; first = int(np.argmax(on.any(1))); front = int(np.flatnonzero(on[first:first + 120].any(0))[-1]) - 6
-            self.assertGreater(int(np.argmax(on[:, front])), 240, str(f.relative_to(TEX)))
+            faces, b = refit.ARM[1].strip("/") in str(f), f.stem.split("_")[1]; cloth = Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS); seen += 1
+            self.assertLess(refit.bare_front(cloth, b, faces), 400, f"{f}: chest or belly stands before it")
+            if faces and b == "Hulk": continue                                               # his neck is long and bare
+            jaw, back = refit.under_the_jaw(b); on = np.asarray(cloth)[..., 3] > 128; front = np.flatnonzero(on.any(0))[-1] - 12
+            for x in range(back + 40, min(front - 36, back + 100), 6): self.assertLess(np.argmax(on[:, x]), jaw[x] + 8, f"{f}: the neck shows under the jaw at {x}")
+            self.assertGreater(np.argmax(on[:, front]), jaw[front] - 40, f"{f}: the front edge runs up to the mouth like a board")
+        self.assertGreater(seen, 20); self.assertEqual([p for _, p, _ in refit.eltex_robe()], [])
 
     def test_no_repainted_weapon_and_no_gaunt_body_has_the_black_line(self):
         for f in [TEX / f"{w}.png" for w in refit.WEAPONS] + [RSW / "StarWarsRaces/Textures" / f"{refit.GAUNT}_{v}.png" for v in VIEWS]: self.assertGreater(rim(f), 25, f.name)
