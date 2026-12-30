@@ -23,7 +23,8 @@ def discs(p, out, size=1500, value=None):
     from PIL import Image, ImageDraw
     im = Image.new("RGB", (2 * size + 60, size + 40), "#ffffff")
     d = ImageDraw.Draw(im)
-    for t, s in p.tiles.items():
+    for t in sorted(p.tiles):
+        s = p.tiles[t]
         night = p.geom.vec[t][0] < 0
         pts = []
         for x, y, z in p.geom.corners(t):
@@ -45,7 +46,7 @@ def close(p, centre, degrees, out, size=1200, labels=(), value=None, ring=()):
     at = lambda v: (size / 2 - k * float(np.dot(v, e)), size / 2 - k * float(np.dot(v, u)))
     im = Image.new("RGB", (size, size), "#ffffff")
     d = ImageDraw.Draw(im)
-    seen = [t for t in p.tiles if float(np.dot(p.geom.vec[t], c)) > math.cos(math.radians(min(85.0, degrees * 1.5)))]
+    seen = [t for t in sorted(p.tiles) if float(np.dot(p.geom.vec[t], c)) > math.cos(math.radians(min(85.0, degrees * 1.5)))]
     r = k * 0.0125                                      # about half the width of a tile
     towns = {o["tile"] for o in p.places if o.get("isSettlement")}
     for t in seen:

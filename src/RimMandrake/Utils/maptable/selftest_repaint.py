@@ -32,12 +32,18 @@ def t_the_list_keeps_every_rule():
     """No tile breaks a rule after the list, and no ruling has a tile that it did not have before."""
     left = {k: v[:3] for k, v in W.broken(AFTER, RULES).items() if v}
     assert not left, "rules that the repaint still breaks: %s" % left
-    made, _ = Q.difference(Q.check(NOW), Q.check(AFTER))
-    made = [m for m in made if m[0] not in ("radiation-is-of-the-wastes",)]          # its text names the biome, so it reads as new on new ground
+    before, after = Q.check(NOW), Q.check(AFTER)
+    radiation = "radiation-is-of-the-wastes"
+    old, new = before.pop(radiation, []), after.pop(radiation, [])
+    made, _ = Q.difference(before, after)
     assert not made, "rulings that the repaint breaks: %s" % made[:3]
-    old = {t for t, _ in Q.check(NOW)["radiation-is-of-the-wastes"]}
-    new = {t for t, _ in Q.check(AFTER)["radiation-is-of-the-wastes"]}
-    assert len(new) <= len(old), "more radiation marks off the Wastes: %d, then %d" % (len(old), len(new))
+
+    # The absence of a mark anywhere in the Wastes is one planet-wide fault.
+    # The checker reports it on the lowest Wastes tile, which can move.
+    missing = "not one tile of the Wastes has the radiation mark"
+    assert not any(why == missing for _, why in new) or any(why == missing for _, why in old), "the Wastes lost their last radiation mark"
+    added = {t for t, why in new if why != missing} - {t for t, why in old if why != missing}
+    assert not added, "new radiation marks off the Wastes on tiles %s" % sorted(added)
 
 
 def t_a_tile_in_the_wrong_place_is_named():
@@ -145,6 +151,30 @@ def t_the_drawn_map_shows_what_changed():
             with open(os.path.join(d, name + ".png"), "rb") as fh:
                 shots.append(fh.read())
     assert shots[0] != shots[1] and shots[1] == shots[2], "the drawn map does not follow the planet"
+    check_draw_order()
+    check_draw_creates_its_output_folder()
+
+
+def check_draw_order():
+    import flatmap as F
+
+    reordered = NOW.with_tiles({})
+    reordered.tiles = dict(reversed(tuple(NOW.tiles.items())))
+    with tempfile.TemporaryDirectory() as d:
+        shots = []
+        for name, planet in (("original", NOW), ("reordered", reordered)):
+            path = os.path.join(d, name + ".png")
+            F.discs(planet, path, 200)
+            with open(path, "rb") as fh:
+                shots.append(fh.read())
+    assert shots[0] == shots[1], "tile order changes the drawn map"
+
+
+def check_draw_creates_its_output_folder():
+    with tempfile.TemporaryDirectory() as d:
+        folder = os.path.join(d, "pictures")
+        assert X.main(["draw", os.path.join(LISTS, "planet_dec29b"), LIST, folder]) == 0
+        assert set(os.listdir(folder)) == {"now.png", "after.png"}
 
 
 def main():

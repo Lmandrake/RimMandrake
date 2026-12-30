@@ -725,6 +725,7 @@ def main(argv=None):
     q = after(p, o.list)
     if o.act == "draw":
         import flatmap
+        os.makedirs(o.folder, exist_ok=True)
         for name, w in (("now", p), ("after", q)):
             flatmap.discs(w, os.path.join(o.folder, name + ".png"))
         return 0

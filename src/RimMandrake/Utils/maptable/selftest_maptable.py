@@ -154,6 +154,36 @@ PLANTS = {
     "no-geysers-at-the-terminator": lambda p: touched(p, near_arc(p, 88), mutators=["SteamGeysers_Increased"]),
     "no-dunes-at-the-start": lambda p: touched(p, p.near(Q.START_TILES[0])[0], mutators=["Dunes"]),
 }
+# A tile each planted fault must name, even if it also affects other tiles.
+FAULT_TILE = {
+    "scald-rivers-flow-out": SHORE,
+    "no-river-through-the-scald": WATER,
+    "boiling-river-leaves-by-a-low-gap": SHORE,
+    "no-river-climbs": way(SAND, 3)[1],
+    "no-river-past-74": near_arc(CLEAN, 78),
+    "river-has-a-direction": min(way(SAND, 3)[:2]),
+    "rivers-end-in-the-other-seas": SAND,
+    "links-have-two-ends": SAND,
+    "river-is-on-the-map-too": way(SAND, 3)[1],
+    "no-modern-road-in-the-cold": min((COLD, CLEAN.near(COLD)[0]), key=lambda t: (CLEAN.tiles[t].heat, t)),
+    "the-start-has-its-name": Q.START_TILES[0],
+    "sea-is-water-and-land-is-not": SAND,
+    "scald-stays-a-circle": SAND,
+    "no-tile-between-two-seas": near_arc(CLEAN, 70),
+    "no-wastes-in-the-dark": NIGHT_RAIN,
+    "radiation-is-of-the-wastes": SAND,
+    "greentide-is-by-a-river": SAND,
+    "no-rain-in-the-dark": NIGHT_RAIN,
+    "rain-has-an-excuse": SAND,
+    "heat-follows-the-sun": SAND,
+    "only-our-biomes": SAND,
+    "no-donor-landmark-or-mutator": SAND,
+    "settlement-can-live": CLEAN.places[0]["tile"],
+    "names-are-not-repeated": SAND,
+    "no-port-in-the-open-sea": near_arc(CLEAN, 70),
+    "no-geysers-at-the-terminator": near_arc(CLEAN, 88),
+    "no-dunes-at-the-start": CLEAN.near(Q.START_TILES[0])[0],
+}
 #        what looks like a fault and is not
 RIGHT = {
     "the Scald at -350 m": lambda p: p,
@@ -180,7 +210,7 @@ class Rulings(unittest.TestCase):
             with self.subTest(name):
                 got = Q.check(plant(CLEAN), [name])
                 self.assertIn(name, got)
-                self.assertGreaterEqual(got[name][0][0], 0, got)
+                self.assertIn(FAULT_TILE[name], [t for t, _ in got[name]], got)
 
     def test_night_rain_names_the_tile_that_got_rain(self):
         ruling = "no-rain-in-the-dark"
