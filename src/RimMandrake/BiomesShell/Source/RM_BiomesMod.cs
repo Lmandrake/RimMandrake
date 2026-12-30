@@ -86,7 +86,7 @@ namespace RimMandrake.Biomes
         // The strengths need no redraw. Looks only. Applies at once. RimWorld 1.7 only.
         public static bool worldScaldBoils = true;
         public static float worldScaldSteam = 1f;
-        public static bool worldGreyMilk = false;
+        public static bool worldGreyMilk = true;
         public static float worldGreyMilkStrength = 1f;
 
         // SEA FACES (RM_WorldTerrainShader): each sea shows the face he picked on 2026-10-24. RimWorld 1.7's own ocean shader mixes
@@ -136,7 +136,7 @@ namespace RimMandrake.Biomes
             worldTwilightGlass = true;
             worldScaldBoils = true;
             worldScaldSteam = 1f;
-            worldGreyMilk = false;
+            worldGreyMilk = true;
             worldGreyMilkStrength = 1f;
             worldSeaFaces = true;
             worldBiomeDecals = true;
@@ -181,7 +181,7 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref worldTwilightGlass, "worldTwilightGlass", true);
             Scribe_Values.Look(ref worldScaldBoils, "worldScaldBoils", true);
             Scribe_Values.Look(ref worldScaldSteam, "worldScaldSteam", 1f);
-            Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", false);
+            Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", true);
             Scribe_Values.Look(ref worldGreyMilkStrength, "worldGreyMilkStrength", 1f);
             Scribe_Values.Look(ref worldSeaFaces, "worldSeaFaces", true);
             Scribe_Values.Look(ref worldBiomeDecals, "worldBiomeDecals", true);
@@ -449,7 +449,7 @@ namespace RimMandrake.Biomes
                         "How thick the steam is. 0% leaves the boiling water bare. Takes effect at once.");
                 list.CheckboxLabeled("Planet: the Grey Sea is milky, over a bed of salt [now]", ref RM_BiomesSettings.worldGreyMilk,
                     "On the world map, the Grey Sea is pale with salt: white banks hang in the water. Where it clears, the bed "
-                    + "shows: one crust of salt crystals, pale at the cracked white shore and dark in the deep. It is nearly still.\n\nLooks only. Default: off. "
+                    + "shows: one crust of salt crystals, pale at the cracked white shore and dark in the deep. It is nearly still.\n\nLooks only. Default: on. "
                     + "Takes effect at once (the planet redraws). Needs RimWorld 1.7.");
                 if (RM_BiomesSettings.worldGreyMilk)
                     RM_BiomesSettings.worldGreyMilkStrength = list.SliderLabeled("    Milk in the Grey Sea: "

@@ -17,8 +17,8 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
     vec4 _Color;      // @color @default = vec4(1.0, 1.0, 1.0, 1.0)
-    vec4 _Panes;      // @default = vec4(6.0, 0.075, 0.80, 1.5)    width of a pane in tiles; half the width of its lead; share of places that hold a pane; width of one piece of glass, 0 = a pane is one sheet
-    vec4 _Glass;      // @default = vec4(2.0, 0.55, 1.0, 0.0)      how many sheets of panes float over each other; share of the panes that are lit; strength of the colours
+    vec4 _Panes;      // @default = vec4(7.5, 0.042, 0.62, 1.8)    width of a pane in tiles; half the width of its lead; share of places that hold a pane; width of one piece of glass, 0 = a pane is one sheet
+    vec4 _Glass;      // @default = vec4(3.0, 0.55, 0.95, 0.0)      how many sheets of panes float over each other; share of the panes that are lit; strength of the colours
     float _RMTime;    // @default = 0.0
 } uMaterial;
 
@@ -46,7 +46,7 @@ float inside(vec2 p, float size, vec2 h)
     float a = atan(p.y, p.x + 1e-5);
     float side = 6.2831853 / floor(5.0 + 2.99 * h.y);                       // five to seven long sides, bowed and drawn out of true: a cut sheet that grew
     float bow = mod(a + h.x * 17.0 + 0.22 * sin(2.0 * a + h.y * 31.0), side) - side * 0.5;
-    float r = 0.93 * mix(1.0, cos(side * 0.5) / cos(bow), 0.72) + 0.10 * sin(2.0 * a + h.x * 40.0) + 0.05 * sin(3.0 * a + h.y * 40.0) + 0.006 * sin(9.0 * a + h.y * 90.0);
+    float r = 0.89 * mix(1.0, cos(side * 0.5) / cos(bow), 0.30) + 0.15 * sin(2.0 * a + h.x * 40.0) + 0.105 * sin(3.0 * a + h.y * 40.0) + 0.006 * sin(9.0 * a + h.y * 90.0);
     return (size * r - length(p)) * 0.92;
 }
 
@@ -61,7 +61,7 @@ void main()
 
     vec3 light = vec3(0.0), halo = vec3(0.0);
     float cover = 0.0, dark = 0.0, shine = 0.0;
-    int sheets = int(uMaterial._Glass.x + 0.5);
+    int sheets = clamp(int(uMaterial._Glass.x + 0.5), 1, 4);               // a wrong number must never keep the graphics card busy
     for (int s = 0; s < sheets; s++)
     {
         float fs = float(s), an = 0.6 + fs * 1.9;
@@ -85,16 +85,17 @@ void main()
                 float d = inside(p, size, h);
 
                 // the pane shades what floats under it, a little to the lower right
-                float shade = smoothstep(-0.34, 0.30, inside(turn * (o + m * vec2(-0.26, 0.24)), size, h));
+                float shade = smoothstep(-0.34, 0.30, inside(turn * (o + m * vec2(-0.38, 0.35)), size, h));
                 light *= 1.0 - 0.45 * shade;
-                dark = max(dark, shade);
+                dark = max(dark, shade * 1.3);
 
-                float lit = k.y < uMaterial._Glass.y ? 0.85 + 0.35 * fract(k.y * 37.0) : 0.30 + 0.12 * fract(k.y * 37.0);
-                float hue = seaHash(id + fs * 57.0 + 311.0);
+                float lit = k.y < uMaterial._Glass.y ? 0.85 + 0.35 * fract(k.y * 37.0) : 0.40 + 0.14 * fract(k.y * 37.0);
+                float hue = seaHash(id + fs * 57.0 + 856.0);                      // mostly red, gold and blue; the colours between them come where panes lie over each other
+                hue = (hue < 0.28 ? 0.5 : hue < 0.36 ? 1.5 : hue < 0.58 ? 2.5 : hue < 0.66 ? 3.5 : hue < 0.80 ? 4.5 : 5.5) / 6.0;
                 if (k.y >= uMaterial._Glass.y && hue > 0.13 && hue < 0.50) hue = fract(hue + 0.5);       // a dark yellow pane would be a brown one
                 if (d < -0.02 - px)
                 {
-                    halo += glassColour(hue) * lit * 0.30 * exp(d * 1.9) * (0.55 + 0.9 * seaNoise(q * vec2(1.6, 5.0)));        // its light on the water round it
+                    halo += glassColour(hue) * lit * 0.17 * exp(d * 1.9) * (0.55 + 0.9 * seaNoise(q * vec2(1.6, 5.0)));        // its light on the water round it
                     continue;
                 }
 
@@ -128,7 +129,7 @@ void main()
                 float glow = lit * (0.72 + 0.42 * smoothstep(0.0, 0.40, edge)) * (0.84 + 0.32 * mix(streak, 0.5, smoothstep(0.03, 0.12, px)));
                 vec3 through = tint + 0.05;
                 vec3 alone = through * glow * 0.92 + tint * tint * glow * 0.30;
-                vec3 both = light * (tint * 0.92 + 0.14) * 2.0 + alone * 0.40;              // through both panes: the colours mix, darker and richer
+                vec3 both = light * (tint * 0.86 + 0.20) * 2.0 + alone * 0.42;              // through both panes: the colours mix, darker and richer
                 both = max(mix(vec3(dot(both, vec3(0.30, 0.59, 0.11))), both, 1.40), 0.0);
                 float body = smoothstep(-px, px, d);
                 light = mix(light, mix(alone, both, cover), body);
@@ -150,10 +151,10 @@ void main()
     light *= uMaterial._Glass.z; halo *= uMaterial._Glass.z;
     halo = halo / (1.0 + halo);
     light = 1.0 - exp(-light * 1.25);
-    float open_ = 1.0 - cover, dusk = (0.55 + 0.35 * dark) * open_;                                  // the plain sea between the panes is a little darker than its own face, and darker still in the shade of a pane
+    float open_ = 1.0 - cover, dusk = min(0.55 + 0.35 * dark, 0.95) * open_;                                  // the plain sea between the panes is a little darker than its own face, and darker still in the shade of a pane
     float glowing = open_ * clamp(max(halo.r, max(halo.g, halo.b)), 0.0, 0.6);
     float a = cover * 0.985 + (1.0 - (1.0 - dusk) * (1.0 - glowing)) * open_;
-    vec3 c = (light * cover * 0.985 + (Sea * (1.0 - 0.7 * dark) * dusk + halo * 0.9) * open_) / max(a, 1e-3);
+    vec3 c = (light * cover * 0.985 + (Sea * max(1.0 - 0.7 * dark, 0.1) * dusk + halo * 0.9) * open_) / max(a, 1e-3);
     // On the dark side of the globe the lit panes glow from below and shine a little more; the plain sea between them goes black.
     vec3 sun = seaSunLight(normalize(vWorldPos), uFragment.SunDir.xyz);
     float night = 1.0 - smoothstep(0.50, 0.98, sun.r);

@@ -44,11 +44,11 @@ floating panes of stained glass that partially overlap."
 
 ## ACCEPTS
 
-- Mod Settings of Baroque Biomes: `worldScaldBoils` (on), `worldScaldSteam` (0 to 1), `worldGreyMilk` (off),
+- Mod Settings of Baroque Biomes: `worldScaldBoils` (on), `worldScaldSteam` (0 to 1), `worldGreyMilk` (on),
   `worldGreyMilkStrength` (0.2 to 1), `worldSeaFaces` (on).
 - `RM_WorldSeaLooks.Switch(look, value)` by the bridge (`jawa/static_call`): `boil`, `milk`, `glass` or `faces` with `true` or `false`, and
   `clock` with a second to hold for a picture, or `-1`. The four switches are saved in Mod Settings, the clock is not.
-- `RM_WorldLook.Set("panes|7,0.055,0.95,1.55")` and `paneLight|2,0.6,1` by the bridge, for tuning; not saved.
+- `RM_WorldLook.Set("panes|7.5,0.042,0.62,1.8")` and `paneLight|3,0.55,0.95` by the bridge, for tuning; not saved.
 - `boilBiomes`, `milkBiomes` and `paneBiomes`: lists of BiomeDef names, comma separated, also through `RM_WorldLook.Set`.
 
 ## DOES NOT SURVIVE
@@ -60,7 +60,7 @@ floating panes of stained glass that partially overlap."
 ## PROMISES
 
 - **shipped-switches.** By default and after a reset the Scald boils (the user, 2026-12-30: "I love the New look with roiling bubbles."), the
-  milk of the Grey Sea is off, and the glass and the sea faces are on.
+  Grey Sea is milk over its bed of salt (on since 2026-12-30, when the bed passed its judge), and the glass and the sea faces are on.
 - **every-shader-is-there.** Each `ShaderDef` names files that exist, each file it includes exists, and each shader that the C# asks
   for by name has its `ShaderDef`.
 - **the-clock-reaches-the-shader.** The uniform that the C# sets is declared by each of the moving shaders.

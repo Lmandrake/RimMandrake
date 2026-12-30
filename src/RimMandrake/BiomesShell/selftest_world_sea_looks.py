@@ -50,7 +50,7 @@ def programs(f):
 def t_shipped_switches(f):
     reset = f[MOD].split("public static void ResetWorldLook()")[1].split("}")[0]
     bad = []
-    for name, want in (("worldScaldBoils", "true"), ("worldGreyMilk", "false"), ("worldSeaFaces", "true"), ("worldTwilightGlass", "true")):
+    for name, want in (("worldScaldBoils", "true"), ("worldGreyMilk", "true"), ("worldSeaFaces", "true"), ("worldTwilightGlass", "true")):
         if "public static bool %s = %s;" % (name, want) not in f[MOD]:
             bad.append("%s does not ship %s" % (name, want))
         if "%s = %s;" % (name, want) not in reset:
@@ -195,7 +195,7 @@ def t_dll_built_from_source():
 
 MUTANTS = (  # (the check that must go red, file, old, new)
     (t_shipped_switches, MOD, "public static bool worldScaldBoils = true;", "public static bool worldScaldBoils = false;"),
-    (t_shipped_switches, MOD, 'Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", false);', ""),
+    (t_shipped_switches, MOD, 'Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", true);', ""),
     (t_every_shader_is_there, "defs", "RM_WorldGreyMilk.frag.glsl", "RM_WorldGreyMilks.frag.glsl"),
     (t_every_shader_is_there, "RM_WorldScaldBoil.frag.glsl", '#include "RM_WorldSeaNoise.glsl"', '#include "RM_WorldNoise.glsl"'),
     (t_every_shader_is_there, LOOKS, '"RM_WorldScaldSteam"', '"RM_WorldScaldStem"'),
