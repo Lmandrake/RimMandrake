@@ -9,6 +9,7 @@ What it cannot see: whether the game compiles the GLSL, and how it looks. prove_
 import glob
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -90,7 +91,7 @@ def t_a_look_is_data(f):
 
 
 def needs(f):
-    """(part of a look, number or colour) that the C# reads with no value to fall back on."""
+    """(part of a look, number or colour) -> 'Num'|'Colour'|'Triple' that the C# reads with no value to fall back on."""
     out = {}
     for n in (LOOKS, PATHS):
         for body in re.split(r"\n        (?=(?:public |internal |private )?static )", bare(f[n])):
@@ -99,18 +100,33 @@ def needs(f):
                 part.update({"n": "rivers", "node": "rivers"})
             for v, kind, key in re.findall(r'\b(\w+)\.(Num|Colour|Triple)\("(\w+)"\)', body):
                 if v in part:
-                    out.setdefault((part[v], key), n)
+                    out.setdefault((part[v], key), kind)
                     if part[v] == "rivers":
-                        out.setdefault(("roads", key), n)
-            for p, key in re.findall(r'look\["(\w+)"\]\.(?:Num|Colour)\("(\w+)"\)', body):
-                out.setdefault((p, key), n)
+                        out.setdefault(("roads", key), kind)
+            for p, kind, key in re.findall(r'look\["(\w+)"\]\.(Num|Colour|Triple)\("(\w+)"\)', body):
+                out.setdefault((p, key), kind)
     for body in re.split(r"\bMat\(", bare(f[SEAS]))[1:]:                    # new[] { "_Field", "colour", "number" } of <boil>
         part = re.search(r',\s*"(boil)"', body)
         for colour, number in re.findall(r'new\[\] \{ "_\w+", "(\w+)", "(\w+)" \}', body) if part else ():
-            out[(part.group(1), colour)] = out[(part.group(1), number)] = SEAS
+            out[(part.group(1), colour)] = "Colour"
+            out[(part.group(1), number)] = "Num"
     for h in "2345":
-        out[("hills", "h" + h)] = out[("mountains", "h" + h)] = LOOKS
+        out[("hills", "h" + h)] = out[("mountains", "h" + h)] = "Num"
     return out
+
+
+def _is_num(v):
+    try:
+        return v is not None and math.isfinite(float(v))
+    except ValueError:
+        return False
+
+
+def _is_triple(v):
+    if v is None:
+        return False
+    parts = v.split(",")
+    return len(parts) == 3 and all(_is_num(x) for x in parts)
 
 
 def t_every_number_is_there(f):
@@ -118,7 +134,7 @@ def t_every_number_is_there(f):
     if len(want) < 45:
         return ["only %d numbers of the looks are found in the C#: this check has gone blind" % len(want)]
     for look in looks(f):
-        for part, key in sorted(want):
+        for (part, key), kind in sorted(want.items()):
             node = look.find(part)
             if node is None:
                 if part in ("paper", "dust"):
@@ -126,19 +142,24 @@ def t_every_number_is_there(f):
                 bad.append("%s has no <%s>" % (look.get("key"), part))
             elif node.get(key) is None and not (key in ("lines", "glint") and node.get(key + "Strength") is None):
                 bad.append("%s: <%s> has no %s" % (look.get("key"), part, key))
+            elif node.get(key) is not None:
+                if kind == "Num" and not _is_num(node.get(key)):
+                    bad.append("%s: <%s %s=%r> is no number" % (look.get("key"), part, key, node.get(key)))
+                elif kind == "Triple" and not _is_triple(node.get(key)):
+                    bad.append("%s: <%s %s=%r> is no triple" % (look.get("key"), part, key, node.get(key)))
         for part in ("rivers", "roads"):
             node = look.find(part)
             if node is not None:
                 for kind in node.findall("kind"):
-                    if kind.get("width") is None:
-                        bad.append("%s: <%s><kind def=%r> has no width" % (look.get("key"), part, kind.get("def")))
+                    if not _is_num(kind.get("width")):
+                        bad.append("%s: <%s><kind def=%r> has no valid width (%r)" % (look.get("key"), part, kind.get("def"), kind.get("width")))
                 for over in node.findall("over"):
                     if over.get("colour") is None:
                         bad.append("%s: <%s><over biome=%r> has no colour" % (look.get("key"), part, over.get("biome")))
         names = look.find("names")
         for ink in [] if names is None else [names] * (names.get("colour") is not None) + names.findall("over"):
-            if ink.get("colour") is None or ink.get("strength") is None:
-                bad.append("%s: the ink of a name (%s) has no colour or no strength" % (look.get("key"), ink.get("biome", "all")))
+            if ink.get("colour") is None or not _is_num(ink.get("strength")):
+                bad.append("%s: the ink of a name (%s) has no colour or no valid strength" % (look.get("key"), ink.get("biome", "all")))
         for water in look.findall("water"):
             if water.get("colour") is None:
                 bad.append("%s: <water def=%r> has no colour" % (look.get("key"), water.get("def")))
@@ -405,7 +426,7 @@ class P {
 """
 
 
-def run_pure(f, program, name):
+def run_pure(f, program, name, extra=None):
     """The real RM_WorldLookTable.cs with a small program about it -> what it prints, or None where no dotnet is."""
     from selftest_world_paths_drawn import _exec_scratch, _find_dotnet
     dotnet = _find_dotnet()
@@ -415,14 +436,85 @@ def run_pure(f, program, name):
     os.makedirs(base, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix=name, dir=base)
     try:
-        for n, text in ((TABLE, f[TABLE]), ("p.cs", program), ("p.csproj", '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
-                        '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')):
-            with open(os.path.join(tmp, n), "w") as fh:
+        items = [(TABLE, f[TABLE]), ("p.cs", program), ("p.csproj", '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+                 '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')] + list((extra or {}).items())
+        for n, text in items:
+            with open(os.path.join(tmp, n), "w", encoding="utf-8") as fh:
                 fh.write(text)
         r = subprocess.run([dotnet, "run", "--project", "p.csproj"], cwd=tmp, capture_output=True, text=True)
         return r.stdout.strip() if r.returncode == 0 else "failed: " + (r.stdout + r.stderr).strip()[:400]
     finally:
         shutil.rmtree(tmp, True)
+
+
+def t_table_reads_the_shipped_files(f):
+    """The real RM_WorldLookTable.Read parses the shipped looks.xml and landforms.xml and reads every needed Num/Colour/Triple."""
+    want = needs(f)
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            out = ship(f, tmp, ())
+        except (ValueError, biomes_compose.ComposeError) as e:
+            return [str(e)]
+        extra = {n: read(os.path.join(out, n)) for n in ("looks.xml", "landforms.xml")}
+    rows = ", ".join('("%s", "%s", "%s")' % (p, k, kind) for (p, k), kind in sorted(want.items()))
+    program = """using System; using System.Collections.Generic; using RimMandrake.Biomes;
+class P {
+    static void CheckColour(float[] c, string where) {
+        if (c == null || c.Length != 3) throw new Exception("missing colour at " + where);
+        for (int i = 0; i < 3; i++) if (float.IsNaN(c[i]) || c[i] < 0f || c[i] > 1f) throw new Exception("colour out of [0,1] at " + where + ": " + c[i]);
+    }
+    static void CheckNum(float v, string where) {
+        if (float.IsNaN(v) || float.IsInfinity(v)) throw new Exception("bad number at " + where);
+    }
+    static void Main() {
+        var t = RM_WorldLookTable.Read(".");
+        var needs = new (string part, string key, string kind)[] { NEEDS };
+        foreach (var l in t.looks) {
+            if (t.Find(l.key) != l) throw new Exception("Find failed for " + l.key);
+            foreach (var n in needs) {
+                if (!l.Has(n.part)) { if (n.part == "paper" || n.part == "dust") continue; throw new Exception(l.key + " missing " + n.part); }
+                var node = l[n.part];
+                if (n.kind == "Num") CheckNum(node.Num(n.key), l.key + "/" + n.part + "/" + n.key);
+                else if (n.kind == "Triple") {
+                    if (!node.Has(n.key)) throw new Exception(l.key + " missing triple " + n.part + "/" + n.key);
+                    float[] tr = node.Triple(n.key);
+                    for (int i = 0; i < 3; i++) CheckNum(tr[i], l.key + "/" + n.part + "/" + n.key);
+                } else {
+                    if ((n.key == "lines" || n.key == "glint") && !node.Has(n.key + "Strength")) continue;
+                    CheckColour(node.Colour(n.key), l.key + "/" + n.part + "/" + n.key);
+                }
+            }
+            if (l.riverKind.Count == 0 || l.roadKind.Count == 0) throw new Exception(l.key + " missing river/road kinds");
+            foreach (var kv in l.riverKind) { CheckNum(kv.Value.Num("width"), l.key + "/river/" + kv.Key); if (kv.Value.Has("colour")) CheckColour(kv.Value.Colour("colour"), l.key + "/river/" + kv.Key); }
+            foreach (var kv in l.roadKind) { CheckNum(kv.Value.Num("width"), l.key + "/road/" + kv.Key); if (kv.Value.Has("colour")) CheckColour(kv.Value.Colour("colour"), l.key + "/road/" + kv.Key); }
+            if (l.riverOver.Count == 0) throw new Exception(l.key + " missing riverOver");
+            foreach (var kv in l.riverOver) { if (string.IsNullOrEmpty(kv.Key)) throw new Exception(l.key + " empty riverOver key"); CheckColour(kv.Value, l.key + "/riverOver/" + kv.Key); }
+            if (l.nameOver.Count == 0) throw new Exception(l.key + " missing nameOver");
+            foreach (var kv in l.nameOver) { if (string.IsNullOrEmpty(kv.Key)) throw new Exception(l.key + " empty nameOver key"); CheckColour(kv.Value.Colour("colour"), l.key + "/nameOver/" + kv.Key); CheckNum(kv.Value.Num("strength"), l.key + "/nameOver/" + kv.Key); }
+            if (l.water.Count == 0) throw new Exception(l.key + " missing water");
+            foreach (var kv in l.water) { if (string.IsNullOrEmpty(kv.Key)) throw new Exception(l.key + " empty water key"); CheckColour(kv.Value, l.key + "/water/" + kv.Key); }
+            if (l.biome.Count < 20) throw new Exception(l.key + " too few biomes: " + l.biome.Count);
+            foreach (var kv in l.biome) CheckColour(kv.Value.Colour("colour"), l.key + "/biome/" + kv.Key);
+        }
+        int forms = 0, own = 0, coast = 0;
+        foreach (var kv in t.forms) foreach (var fm in kv.Value) { forms++; if (fm.ownColour) own++; if (fm.coast) coast++; }
+        Console.WriteLine($"{t.looks.Count} {t.grid} {forms} {own} {coast}");
+    }
+}
+""".replace("NEEDS", rows)
+    said = run_pure(f, program, "world_map_table_", extra=extra)
+    if said is None:
+        return []
+    try:
+        got = tuple(int(x) for x in said.split())
+    except ValueError:
+        return ["RM_WorldLookTable.Read: " + said]
+    d = json.loads(f["sheets"])
+    cells = [c for v in d["landmarks"].values() for c in v]
+    expect = (len(looks(f)), d["grid"], len(cells), sum(1 for c in cells if c["keeps_own_colour"]), sum(1 for c in cells if c["coast"]))
+    if got != expect:
+        return ["RM_WorldLookTable.Read gave (looks, grid, forms, own, coast)=%s, expected %s" % (got, expect)]
+    return []
 
 
 def t_pictures_stand_upright(f):
@@ -538,6 +630,12 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_number_is_there, "looks", re.compile(r'(<boil\b[^>]*\bwater=")\d+,\d+,\d+"'), r'\g<1>92,162"'),
     (t_every_number_is_there, "looks", ' h3="', ' h9="'),
     (t_every_number_is_there, "looks", re.compile(r'<kind def="Creek" width="[^"]*"/>'), '<kind def="Creek"/>'),
+    (t_every_number_is_there, "looks", 'bend="0.1"', 'bend="0.1f"'),
+    (t_every_number_is_there, "looks", 'width="0.055"', 'width="0.055f"'),
+    (t_every_number_is_there, "looks", 'cast="1.05,1,0.93"', 'cast="1.05,1"'),
+    (t_table_reads_the_shipped_files, TABLE, 'l.riverOver[kn.Text("biome")]', 'l.riverOver[kn.Text("def")]'),
+    (t_table_reads_the_shipped_files, TABLE, "Numbers(v, 255f)", "Numbers(v, 1f)"),
+    (t_table_reads_the_shipped_files, TABLE, 'n.Attributes["own"].Value == "true"', 'n.Attributes["own"].Value == "True"'),
     (t_every_number_is_there, "looks", re.compile(r'<water def="RM_TheScald" colour="[^"]*"/>'), '<water def="RM_TheScald"/>'),
     (t_every_number_is_there, "looks", re.compile(r'<over biome="RM_Miasma" colour="[^"]*"/>'), '<over biome="RM_Miasma"/>'),
     (t_every_shader_gets_its_numbers, LOOKS, 'm.SetVector("_FootAt"', 'm.SetVector("_FootOf"'),
@@ -564,7 +662,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 
 def main():
     f = load()
-    checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
+    checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_table_reads_the_shipped_files, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
               t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     said = t_pictures_can_be_read()
