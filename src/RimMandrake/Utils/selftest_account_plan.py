@@ -778,6 +778,8 @@ def t_a_failed_switch_off_an_account_above_its_line_stops_nothing():
     mk = {key: {"phase": "failed", "at": AP.iso(NOW - 300), "from": "steven", "to": "system", "under": True}}
     d = AP.decide(BASE, F("steven", rows, runs=RUN, markers=mk, burn_h=None))
     check(n + ": the switch is tried again, and the fleet is not stopped", d["do"] != "stop" and d.get("above_line"), d)
+    d = AP.decide(BASE, F("steven", rows, runs=[], markers=mk, burn_h=None))
+    check(n + ": with no live run the failed switch is asked again", d["do"] == "switch" and d.get("to") == "system", d)
     spent = {**rows, "system": R(1, 110), "steven": R(90, 100)}
     k2 = ACT.switch_key("system", "lukas", spent["lukas"])
     d = AP.decide(BASE, F("system", spent, runs=RUN, markers={k2: {"phase": "failed", "at": AP.iso(NOW - 300),
@@ -2662,6 +2664,12 @@ def t_codex_door_asks_the_plan():
         rc = CA.gate("a caller", "a rule that requires it", adv=a)
     check(n + ": the gate refuses (exit 4), required or not, and names the command that changes the line",
           rc == CA.EXIT_LINE == 4 and "./acct line codex" in err.getvalue(), err.getvalue())
+    err = io.StringIO()
+    with patch.dict(os.environ), contextlib.redirect_stderr(err):
+        os.environ.pop("RM_CODEX_REQUIRED", None)     # gate reads it: this caller must be one that nothing requires
+        rc = CA.gate("a caller", adv=a)
+    check(n + ": a caller that no rule requires is refused too (exit 4)",
+          rc == CA.EXIT_LINE and "./acct line codex" in err.getvalue(), (rc, err.getvalue()))
     check(n + ": the test's refusal is recorded in the test's folder, never in the live refusal log",
           TMP in CA.refusals_path().parents and CA.refusals_path().is_file(), CA.refusals_path())
     (TMP / "frame.json").write_text(json.dumps(F("lukas", FAR, codex=CX(20, 10))))
