@@ -2,11 +2,12 @@
 
 Code: `src/RimMandrake/rimflow/job_watch.py`.
 Tests: `src/RimMandrake/rimflow/selftest_job_watch.py`. Replay of the week: `src/RimMandrake/rimflow/acceptance/job_watch_replay.py`.
-Line: `RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE`. Version 1.2.0.
+Lines: `RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE`, `RIMMANDRAKE_JOB_WATCHER_MOVES_A_STARVED_RUN_BY_ITSELF`.
+Version 1.3.0.
 
 One small program, `rm-job-watch.timer` on Archmagi, every 5 minutes, no model call. It looks at Archmagi itself and runs its
-own `runs` verb on Guardian over ssh, so there is one switch, one record and one Conductor log. It repairs two things and
-tells the Conductor the rest.
+own `runs` verb on Guardian over ssh, so there is one switch, one record and one Conductor log. It repairs three things (a
+long sleep, a stopped drawing service, a starved run) and tells the Conductor the rest.
 
 Offline simulation: yes. Every rule is a function of records, so the replay runs the same functions over old transcripts
 and queue records. Only the end of a sleep and the start of a service need a live process; the tests use a real `sleep`.
@@ -34,7 +35,9 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 | ART QUEUE STOPPED | pictures wait and the drawing service has been off for 10 minutes | starts it, unless a switch or a hold covers it |
 | GUARDIAN DRAWS NOTHING | pictures wait and Guardian's drawing service `rm-art-away` has been off for 10 minutes; or it runs, and Archmagi has drawn 60 pictures alone | starts it; the second is told |
 | ACCOUNT | an account resets within the burn window and at least the burn floor of its week would end unused (`account_plan.numbers.burn_mode`) | tells once per reset |
-| FREE GAME | `shared_queue.look` names a run that starves while a game is free | tells once per wait |
+| STARVED RUN | `shared_queue.look` names a run that starves while a game on the other machine is free | moves it (`shared_queue.py move RUN --to GAME --apply`, in a unit of its own), and writes one quiet MOVED row |
+| MOVE FAILED | the unit of a move ended, and its output does not say MOVED | tells once, with the move's own cause; that wait is not tried again |
+| STILL STARVED | 20 minutes after a move, the run still waits the same wait | tells once; it is not moved again |
 | STEP NOT TAKEN | the next step of an active mod has been due for 30 minutes and did not start | tells once per step |
 | CLAIM SILENT | the claim on an active mod's step is 3 hours old and the shared HanSolo git records show no work for 3 hours | tells once per claim |
 | TORN RECORDS | a file that several programs append to holds a line that is no whole record: a write covered another one | tells once per new loss, with the count and the repair (`design/specs/2026-12-25-shared-append/boundary.md`) |
@@ -85,6 +88,17 @@ and queue records. Only the end of a sleep and the start of a service need a liv
   that writes the lost events again.
 - **each_case_is_told_once.** The record of cases is the memory: a case in it is never told again.
 - **a_blind_look_is_said.** A look that failed is written as COULD NOT LOOK in the reading; the other looks go on.
+- **a_starved_run_is_moved_once.** The move runs in a transient unit (`rm-job-watch-move-<run>-<time>`), started through
+  `control.launch_unit`, so the tick ends at once. It has no time limit (`shared_queue.py` asks for none; each of its own calls
+  has one), and `KillMode=process`, so a tmux server that `start_run.sh` starts outlives it. `moves.json` keeps one record for the
+  run until the wait that caused the move is over. Each move writes its output to `job_watch/moves/`.
+- **one_move_for_a_game_at_a_time.** While a move is under way, neither its run nor its game gets a second one.
+- **no_run_is_moved_onto_a_held_game.** Only `shared_queue.look` says which game is free: his OWNER hold, a `./pipe` stop, a kept
+  game, a waiter and a closed machine all take a game out, and its `move` asks again before it acts.
+- **a_failed_move_rings_with_its_cause.** A move that cannot start counts as failed. A move that was refused before any act,
+  for a wait that is over, is a quiet row.
+- **a_run_still_starved_20_minutes_after_its_move_rings.** The same wait is told by its `since`, which the kept place of a
+  moved run carries.
 - **monolith_is_never_reached.** No command of a tick names Monolith. Its claims are read from the git records on Archmagi only.
 - **the_switch_stops_every_act.** While the switch is off, a tick looks at nothing, ends nothing and tells nothing.
 - **hand_starts_are_recorded.** Each start by hand is one row, with whether the ledger held its ticket for 20 minutes or
@@ -92,11 +106,13 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 - **a_person_reads_the_record.** `cases.md` shows each case: time, run, kind, what was done, was it right.
 - **the_week_replays.** The three cases of 2026-12-25 are each named within 15 minutes of the time when they became waste.
 
-NEVER: stop, restart or move a run; start a job; touch a game; change an account line; lift a stop or a hold; write to the user.
+NEVER: stop or restart a run, or move one by any way but `shared_queue.py move` of a starved run; start a job; touch a game;
+change an account line; lift a stop or a hold; write to the user.
 
 ## LIMITS
 
-Each number ends no run. 10 minutes for a sleep is `long_wait.BLIND_SLEEP_S`. A sleep below it is never cut, so a run can
+Each number ends no run. 20 minutes after a move: a game is kept for the moved run, so it needs a few minutes to claim it.
+10 minutes for a sleep is `long_wait.BLIND_SLEEP_S`. A sleep below it is never cut, so a run can
 always wait in shorter steps. 
 3.5 game days: the danger is a run that holds a game and plays on for days that a projection gives; `long_wait.py` refuses it only at 10.
 The brief of a review orders two or three days ("longer is projected, never played"), and half a day stages them.

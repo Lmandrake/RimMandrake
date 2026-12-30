@@ -98,12 +98,31 @@ class Case(unittest.TestCase):
         return s, {"kind": "SLEEP", "began": now, "since": now, "cmd": cmd, "text": "x", "key": "k", "run": "Mod-1"}
 
     def fx(self, **k):
-        self.told, self.started = [], []
+        self.told, self.started, self.moved, self.live = [], [], [], set()
         base = {"off": lambda: None, "here": lambda now: [], "far": lambda now: [], "art": lambda: ART, "away": lambda: AWAY,
-                "accounts": lambda: {}, "queue": lambda: [],
+                "accounts": lambda: {}, "queue": lambda: {"starved": [], "waiters": []},
+                "move": self.move, "under_way": lambda unit: unit in self.live,
                 "steps": lambda now: [], "torn": lambda: [], "hands": lambda now: [], "tell": lambda text, now: self.told.append(text),
                 "start": lambda unit: self.started.append(unit)}
         return dict(base, **k)
+
+    def move(self, run, game, unit, log):
+        self.moved.append((run, game, unit, log))
+        self.live.add(unit)
+
+    def ended(self, text, i=-1):
+        """The unit of the i-th move ends, and its output holds `text`."""
+        _run, _game, unit, log = self.moved[i]
+        with open(log, "w") as fh:
+            fh.write(text)
+        self.live.discard(unit)
+
+    def queue_tick(self, now, *starved, waiters=None, **fx):
+        """A tick in which shared_queue's look names these runs as starved, and these (else the same) as waiters."""
+        view = {"starved": list(starved), "waiters": list(starved if waiters is None else waiters)}
+        if not hasattr(self, "acts"):           # one set of acts for the test: what was told and moved adds up
+            self.acts = self.fx(art=lambda: dict(ART, feeder="active"))
+        return W.tick(now, dict(self.acts, **dict({"queue": lambda: view}, **fx)), self.d)
 
     def case(self, act="TOLD", key="WAIT Mod-1"):
         return {"kind": "WAIT", "run": "Mod-1", "key": key, "text": "Mod-1 waits", "since": NOW, "act": act}
@@ -583,25 +602,188 @@ def t_quota_near_its_reset_is_named(self):
     self.assertIn(ran[0][1], re.findall(r"[\w-]+", verbs), "acct has the command that the watcher asks for")
 
 
-def t_a_free_game_is_named_once(self):
-    starved = [{"run": "Mod-1", "since": "2026-12-25T18:00:00Z", "waited_s": 900, "targets": [{"game": "Steve2"}]}]
-    old_sq = sys.modules.get("shared_queue")
-    self.addCleanup(lambda: sys.modules.__setitem__("shared_queue", old_sq) if old_sq is not None else sys.modules.pop("shared_queue", None))
-    sq = types.ModuleType("shared_queue")
-    sq.load_machines = lambda: [{"name": "archmagi"}, {"name": "stevedesktop"}]
-    sq.look = lambda ms: {"machines": {}, "starved": starved}
+def waiter(run="Mod-1", since="2026-12-25T18:00:00Z", games=("ArchBig",), **k):
+    """A row of shared_queue.look's waiters; as a starved one it also names the free games."""
+    return dict({"run": run, "since": since, "waited_s": 3600, "machine": "stevedesktop", "on": ["Steve1"],
+                 "targets": [{"game": g} for g in games]}, **k)
+
+
+def rows(self):
+    return [(c["kind"], c["act"]) for c in W.cases(self.d)]
+
+
+def t_a_starved_run_is_moved_once(self):
+    w = waiter()
+    for i in range(3):                  # the move is under way, and the look still names the run as it stood
+        self.queue_tick(NOW + 300 * i, w)
+    self.assertEqual([m[:2] for m in self.moved], [("Mod-1", "ArchBig")])
+    self.assertEqual((rows(self), self.told), ([], []), "a move under way is no case")
+    self.ended("PLAN: move Mod-1\nMOVED: Mod-1 is on archmagi now (snapshot x; note y)\n")
+    for i in range(3, 6):
+        self.queue_tick(NOW + 300 * i)
+    self.assertEqual((rows(self), self.told), ([("MOVED", "MOVED")], []), "one quiet line with what was moved")
+    text = W.cases(self.d)[0]["text"]
+    for word in ("Mod-1", "ArchBig", "60 min"):
+        self.assertIn(word, text)
+    self.queue_tick(NOW + 3000)
+    self.assertEqual(json.loads(read(self.d, "moves.json")), {}, "the run got its game: the record goes")
+    self.queue_tick(NOW + 9000, waiter(since="2026-12-25T20:00:00Z"))
+    self.assertEqual(len(self.moved), 2, "a later wait of the same run is a new one")
+
+
+def t_one_move_for_a_game_at_a_time(self):
+    a, b, c = waiter("Mod-1"), waiter("Mod-2", games=("ArchBig", "ArchSmall")), waiter("Mod-3")
+    self.queue_tick(NOW, a, b, c)
+    self.assertEqual([m[:2] for m in self.moved], [("Mod-1", "ArchBig"), ("Mod-2", "ArchSmall")])
+    self.assertEqual(len({m[2] for m in self.moved}), 2, "each move is a unit of its own")
+    self.queue_tick(NOW + 300, c)
+    self.assertEqual(len(self.moved), 2, "ArchBig is taken by a move that is under way")
+    self.ended("MOVED: Mod-1 is on archmagi now\n", 0)
+    self.queue_tick(NOW + 600, c)
+    self.assertEqual([m[:2] for m in self.moved][2:], [("Mod-3", "ArchBig")], "its game is offered again by the look")
+
+
+def real_queue(self, games, closed=None):
+    """real_fx's `queue` over the real shared_queue.look of ~/hansolo, with the two machines' answers given here: a run of
+    Guardian that waits on Steve1, and `games` {name: state} on Archmagi, as game_lock.query gives them."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("shared_queue", os.path.join(W.HANSOLO, "harness", "shared_queue.py"))
+    sq = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sq)
+    held = [{"name": "Steve1", "state": "HELD", "purpose": "SOLO: Other review - x",
+             "waiting": [{"purpose": "SOLO: Mod review - y", "since": "2026-12-25T18:00:00Z"}]}]
+    answers = {"archmagi": {"ok": True, "closed": closed, "runs": [],
+                            "games": [{"name": n, "state": s, "purpose": None} for n, s in games.items()]},
+               "stevedesktop": {"ok": True, "closed": None, "games": held, "runs": [
+                   {"run": "Mod-1", "label": "SOLO: Mod review", "host": "SteveDesktop", "state": "running", "done": False}]}}
+    sq.probe = lambda m, verb, args: answers[m["name"]]
+    sq.load_machines = lambda: [{"name": "archmagi", "hostname": "Archmagi", "root": "~/hansolo"},
+                                {"name": "stevedesktop", "hostname": "SteveDesktop", "root": "~/hansolo"}]
+    old = sys.modules.get("shared_queue")
+    self.addCleanup(lambda: sys.modules.__setitem__("shared_queue", old) if old is not None else sys.modules.pop("shared_queue", None))
     sys.modules["shared_queue"] = sq
-    queue_fn = W.real_fx(lambda a, *r, **k: subprocess.CompletedProcess(a, 0, "", ""), act=False)["queue"]
-    fx = self.fx(queue=queue_fn, art=lambda: dict(ART, feeder="active"))
+    return W.real_fx(lambda a, *r, **k: subprocess.CompletedProcess(a, 0, "", ""), act=False)["queue"]
+
+
+def t_no_run_is_moved_onto_a_held_game(self):
+    """His OWNER hold and his ./pipe stop both read HIS_HOLD; a machine that is closed offers nothing."""
+    for games, closed in (({"ArchBig": "HIS_HOLD", "ArchSmall": "HELD"}, None), ({"ArchBig": "UNKNOWN"}, None),
+                          ({"ArchBig": "FREE"}, "the machine is closed")):
+        self.queue_tick(NOW, queue=real_queue(self, games, closed))
+        self.assertEqual(self.moved, [], (games, closed))
+    self.queue_tick(NOW + 300, queue=real_queue(self, {"ArchBig": "HIS_HOLD", "ArchSmall": "FREE"}))
+    self.assertEqual([m[:2] for m in self.moved], [("Mod-1", "ArchSmall")])
+
+
+def t_a_failed_move_rings_with_its_cause(self):
+    w = waiter()
+    self.queue_tick(NOW, w)
+    self.ended("PLAN: move\nNOT MOVED: the start on archmagi failed: no loop is alive. The keep is dropped.\n"
+               "TOLD THE CONDUCTOR: x\n")
+    for i in range(1, 9):               # 40 minutes: the run waits on, on the same wait
+        self.queue_tick(NOW + 300 * i, w)
+    self.assertEqual((len(self.moved), len(self.told), rows(self)), (1, 1, [("MOVE FAILED", "TOLD")]),
+                     "one line, and no second try for the same wait")
+    for word in ("Mod-1", "ArchBig", "the start on archmagi failed", self.moved[0][3]):
+        self.assertIn(word, self.told[0])
+    self.queue_tick(NOW + 3000, waiter(since="2026-12-25T21:00:00Z"))
+    self.assertEqual(len(self.moved), 2)
+    self.ended("")
+    self.queue_tick(NOW + 3300)
+    self.assertIn("wrote nothing", self.told[-1], "a unit that ended with no word is a failed move")
+
+
+def t_a_move_that_cannot_start_rings(self):
+    def refused(*a):
+        raise OSError("systemd-run exit 1: no bus")
+    w = waiter()
     for i in range(3):
-        W.tick(NOW + 300 * i, fx, self.d)
-    self.assertEqual([c["kind"] for c in W.cases(self.d)], ["FREE GAME"])
+        self.queue_tick(NOW + 300 * i, w, move=refused)
     self.assertEqual(len(self.told), 1)
-    self.assertIn("Steve2", self.told[0])
-    self.assertIn("Mod-1", self.told[0])
-    starved[0] = dict(starved[0], since="2026-12-25T19:00:00Z")
-    W.tick(NOW + 900, fx, self.d)
-    self.assertEqual(len(self.told), 2)
+    self.assertIn("no bus", self.told[0])
+
+
+def t_a_line_of_a_failed_move_that_cannot_be_written_is_owed(self):
+    def bad(text, now):
+        raise OSError("full")
+    w = waiter()
+    self.queue_tick(NOW, w)
+    self.ended("NOT MOVED: x\n")
+    self.queue_tick(NOW + 300, w, tell=bad)
+    self.assertEqual(rows(self), [])
+    self.queue_tick(NOW + 600, w)
+    self.assertEqual(len(self.told), 1)
+
+
+def t_a_refusal_of_a_run_that_waits_no_more_wakes_nobody(self):
+    """Between the look and the move the run got its game: shared_queue refuses before it touches anything."""
+    self.queue_tick(NOW, waiter())
+    self.ended("REFUSED: Mod-1 is no HanSolo run waiting for a game now\n")
+    self.queue_tick(NOW + 300)
+    self.assertEqual((self.told, rows(self)), ([], [("MOVE NOT NEEDED", "REFUSED")]))
+    self.assertEqual(json.loads(read(self.d, "moves.json")), {})
+
+
+def t_a_run_still_starved_20_minutes_after_its_move_rings(self):
+    w = waiter()
+    self.queue_tick(NOW, w)
+    self.ended("MOVED: Mod-1 is on archmagi now\n")
+    moved_at = NOW + 300
+    self.queue_tick(moved_at, waiters=[w])
+    self.queue_tick(moved_at + 1199, waiters=[w])
+    self.assertEqual(self.told, [])
+    for i in range(3):
+        self.queue_tick(moved_at + 1200 + 300 * i, w)
+    self.assertEqual((len(self.told), len(self.moved)), (1, 1), "told once, and the run is not moved again")
+    for word in ("Mod-1", "ArchBig", "still waits"):
+        self.assertIn(word, self.told[0])
+    self.queue_tick(moved_at + 3000, waiter(since="2026-12-25T21:00:00Z"))
+    self.assertEqual(len(self.moved), 2)
+
+
+def t_a_moved_run_that_holds_a_game_wakes_nobody(self):
+    w = waiter()
+    self.queue_tick(NOW, w)
+    self.ended("MOVED: Mod-1 is on archmagi now\n")
+    self.queue_tick(NOW + 300)
+    self.queue_tick(NOW + 1500, waiters=[dict(w, why_not="it holds a game")])
+    self.assertEqual(self.told, [])
+
+
+def t_a_look_moves_nothing(self):
+    view = {"starved": [waiter()], "waiters": [waiter()]}
+    r = W.tick(NOW, self.fx(queue=lambda: view), self.d, dry=True)
+    self.assertEqual((self.moved, os.path.exists(os.path.join(self.d, "moves.json"))), ([], False))
+    self.assertEqual(r["would_move"], {"Mod-1": "ArchBig"})
+
+
+def t_the_move_is_a_unit_of_its_own(self):
+    """Through control's one launch door, with no time limit, and a tmux server that start_run.sh starts outlives it."""
+    import control as C
+    self.assertNotEqual(C.db_path(), C.DEFAULT_DB, "a test never writes the live store")
+    ran = []
+    fx = W.real_fx(lambda a, *r, **k: ran.append(a) or subprocess.CompletedProcess(a, 0, "", ""), act=True)
+    log = os.path.join(self.d, "m.log")
+    fx["move"]("Mod-1", "ArchBig", "rm-job-watch-move-Mod-1-1", log)
+    argv, = ran
+    self.assertEqual(argv[0], "systemd-run")
+    self.assertEqual(argv[argv.index("--unit") + 1], "rm-job-watch-move-Mod-1-1")
+    for prop in ("KillMode=process", "StandardOutput=append:" + log):
+        self.assertIn(prop, argv)
+    self.assertFalse([a for a in argv if a.startswith(("RuntimeMaxSec", "TimeoutStartSec"))], "shared_queue: no timeout in front")
+    payload = argv[argv.index("--") + 1:]
+    self.assertEqual(payload[1:], [os.path.join(W.HANSOLO, "harness", "shared_queue.py"), "move", "Mod-1", "--to", "ArchBig", "--apply"])
+    failing = W.real_fx(lambda a, *r, **k: subprocess.CompletedProcess(a, 1, "", "no bus"), act=True)
+    with self.assertRaisesRegex(OSError, "no bus"):
+        failing["move"]("Mod-1", "ArchBig", "rm-job-watch-move-Mod-1-2", log)
+
+
+def t_under_way_is_read_from_systemd(self):
+    for state, way in (("active", True), ("activating", True), ("deactivating", True), ("inactive", False), ("failed", False)):
+        fx = W.real_fx(lambda a, *r, **k: subprocess.CompletedProcess(a, 0, state + "\n", ""), act=False)
+        self.assertEqual(fx["under_way"]("u"), way, state)
+    blind = W.real_fx(lambda a, *r, **k: subprocess.CompletedProcess(a, 1, "", "no bus"), act=False)
+    self.assertRaises(OSError, blind["under_way"], "u")
 
 
 def t_a_step_or_claim_left_standing_is_named(self):
@@ -734,7 +916,7 @@ def t_monolith_is_never_reached(self):
 
     def fake_look(ms):
         seen_machines.extend(m["name"] for m in ms)
-        return {"machines": {}, "starved": []}
+        return {"machines": {}, "starved": [], "waiters": []}
     sq.look = fake_look
     sys.modules["shared_queue"] = sq
 
@@ -843,7 +1025,18 @@ def main():
               t_a_filled_queue_starts_the_clock_again,
               t_a_dead_art_daemon_starts_again,
               t_quota_near_its_reset_is_named,
-              t_a_free_game_is_named_once,
+              t_a_starved_run_is_moved_once,
+              t_one_move_for_a_game_at_a_time,
+              t_no_run_is_moved_onto_a_held_game,
+              t_a_failed_move_rings_with_its_cause,
+              t_a_move_that_cannot_start_rings,
+              t_a_line_of_a_failed_move_that_cannot_be_written_is_owed,
+              t_a_refusal_of_a_run_that_waits_no_more_wakes_nobody,
+              t_a_run_still_starved_20_minutes_after_its_move_rings,
+              t_a_moved_run_that_holds_a_game_wakes_nobody,
+              t_a_look_moves_nothing,
+              t_the_move_is_a_unit_of_its_own,
+              t_under_way_is_read_from_systemd,
               t_a_step_or_claim_left_standing_is_named,
               t_a_sign_of_work_is_a_commit_outside_the_inbox,
               t_each_case_is_told_once,

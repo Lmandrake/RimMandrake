@@ -102,7 +102,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "left_open_continue": "left_open_continue.py run unit (<run>-continue): a run that ended with work left",
     "result_form_repair": "result_form_repair.py run unit (<run>-form): a run whose RESULT was faulty in form, resumed once for the form",
     "probe": "selftest probes (rm-probe-*)",
-    "job_watch": "job_watch.py tick (rm-job-watch): ends a run's long sleep, starts a stopped art queue, tells the Conductor of other waste; launches nothing",
+    "job_watch": "job_watch.py tick (rm-job-watch): ends a run's long sleep, starts a stopped art queue, moves a starved HanSolo run to a free game (rm-job-watch-move-*), tells the Conductor of other waste",
     "follow_through": "follow_through.py tick (rm-follow-through): files and launches the week's fresh follow-through audit reader",
     "game_watch": "game_watch_tick.py tick (rm-game-watch): stops a local game whose broken episode is old enough; launches nothing",
     "idle_play": "idle_play/fill.py tick (rm-idle-play): long plays of the finished mods on idle headless games, zero tokens",

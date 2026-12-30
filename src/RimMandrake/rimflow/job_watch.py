@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""job_watch.py: sees waste after a job has started, repairs two simple cases, and wakes the Conductor for the rest.
+"""job_watch.py: sees waste after a job has started, repairs the simple cases, and wakes the Conductor for the rest.
 A long wait of a run that holds a game wakes the Conductor only when it plays more game days than a review needs or when it hangs; else it is a quiet row.
 
 Page: design/specs/2026-12-25-job-watcher/boundary.md. Tests: selftest_job_watch.py. No model call.
@@ -13,7 +13,9 @@ The user's cards of 2026-12-25: "Watcher first, then the router"; "Fix simple th
 
 OFF SWITCH: ./pipe off family:job_watch --why "..." --until "..."
 RECORD: D:\\ClaudeWork\\rimmandrake\\job_watch\\cases.md, for a person; cases.jsonl and hand_starts.jsonl are its rows.
-It never stops, restarts or moves a run, starts a job, touches a game, lifts a stop, or writes to the user. It never reaches
+A HanSolo run that starves while a game is free on the other machine is moved there by `shared_queue.py move`, in a unit of its
+own. Apart from that move it never stops, restarts or moves a run; it starts no job, touches no game, lifts no stop, and never
+writes to the user. It never reaches
 Monolith: security attacked that machine on 2026-12-25, and its claims are read from the git records on Archmagi only.
 """
 import argparse
@@ -65,6 +67,7 @@ TICK_S = 300             # danger: a command that its own limit ends before the 
 SCRATCH = re.compile(r"tmp[._]?\w{6,12}")      # mktemp's and tempfile's names: rb.sh makes one at each call, so a loop that hangs would look alive
 SHELL_AGE_S = 120        # danger: another command's sleep is ended; a call's shell starts seconds after the call
 SSH_S = 300              # danger: a hung ssh holds each later tick; longest measured look 1.3 s (2026-12-25)
+MOVE_CHECK_S = 1200      # danger: a moved run that still gets no game is named; a game is kept for it, so it needs a few minutes
 
 
 def pacific(t):
@@ -541,10 +544,78 @@ def account_cases(accounts, now):
     return out
 
 
-def queue_cases(starved, now):
-    return [{"kind": "FREE GAME", "run": w["run"], "key": "FREE GAME %s %s" % (w["run"], w["since"]), "since": now, "act": "TOLD",
-             "text": "%s has waited %d min for a game, and %s is free. Move it: python3 ~/hansolo/harness/shared_queue.py move %s"
-             % (w["run"], w["waited_s"] // 60, w["targets"][0]["game"], w["run"])} for w in starved]
+def move_said(log):
+    """-> the line of a move's output that says how it ended, else its last line; "" when it wrote nothing."""
+    try:
+        with open(log, encoding="utf-8", errors="replace") as fh:
+            lines = [ln.strip() for ln in fh if ln.strip()]
+    except FileNotFoundError:
+        return ""
+    ends = ("MOVED:", "NOT MOVED:", "REFUSED:", "UNKNOWN:")          # shared_queue.py's own words
+    return next((ln for ln in reversed(lines) if ln.startswith(ends)), lines[-1] if lines else "")
+
+
+def game_moves(view, now, root, fx, known, would=None):
+    """Start the move of each starved run into a free game, and judge the moves that were started before. -> the cases.
+    `view`: shared_queue.look's {starved, waiters}; it alone says which game is free (not his OWNER hold, not a ./pipe stop),
+    and its `move` asks again before it acts. `known`: the keys of the cases already in the record. `would`: a dict makes
+    this a look that starts and writes nothing; it takes {run: game}.
+    moves.json holds one record for a run, from the start of its move until the wait that caused it is over."""
+    path = os.path.join(root, "moves.json")
+    moves = read_json(path, {})
+    for m in moves.values():
+        if m["ended"] is None and not fx["under_way"](m["unit"]):
+            said = move_said(m["log"])
+            m.update(ended=now, said=said or "it wrote nothing")
+    waits = {w["run"]: w["since"] for w in view["waiters"] if w.get("run") and w.get("why_not") != "it holds a game"}
+    for run, m in list(moves.items()):
+        if m["ended"] is None or now - m["ended"] < MOVE_CHECK_S or waits.get(run) == m["since"]:
+            continue
+        said = "MOVED" if m["said"].startswith("MOVED:") else "MOVE FAILED"
+        if "%s %s %d" % (said, run, m["at"]) in known:      # a line that could not be written stays owed
+            del moves[run]
+    busy = {m["to"] for m in moves.values() if m["ended"] is None}
+    for w in view["starved"]:
+        game = next((t["game"] for t in w["targets"] if t["game"] not in busy), None)
+        if w["run"] in moves or not game:
+            continue
+        busy.add(game)
+        if would is not None:
+            would[w["run"]] = game
+            continue
+        unit = "rm-job-watch-move-%s-%d" % (w["run"], now)
+        m = moves[w["run"]] = {"to": game, "since": w["since"], "waited_min": w["waited_s"] // 60, "at": now, "unit": unit,
+                               "log": os.path.join(root, "moves", unit + ".log"), "ended": None}
+        os.makedirs(os.path.dirname(m["log"]), exist_ok=True)
+        write_json(path, moves)         # before the start: a tick that dies here never starts this move a second time
+        try:
+            fx["move"](w["run"], game, unit, m["log"])
+        except Exception as e:  # noqa: BLE001  a move that cannot start is a failed move, with its cause
+            m.update(ended=now, said="it did not start: %s: %s" % (type(e).__name__, e))
+    out = []
+    for run, m in list(moves.items()):
+        if m["ended"] is None:
+            continue
+        name = "%s %d" % (run, m["at"])
+        still = waits.get(run) == m["since"]        # the same wait: a moved run's kept place carries its `since`
+        case = {"run": run, "since": m["ended"], "act": "TOLD"}
+        if m["said"].startswith("MOVED:"):
+            out.append(dict(case, kind="MOVED", act="MOVED", key="MOVED " + name, text="%s had waited %d min for a game; "
+                            "the watcher moved it to %s" % (run, m["waited_min"], m["to"])))
+            if still and now - m["ended"] >= MOVE_CHECK_S:
+                out.append(dict(case, kind="STILL STARVED", key="STILL STARVED " + name, text="%s still waits for a game %d min "
+                                "after the watcher moved it to %s. Look: python3 ~/hansolo/harness/shared_queue.py look"
+                                % (run, (now - m["ended"]) // 60, m["to"])))
+        elif not still and m["said"].startswith("REFUSED:"):        # refused before any act, and the wait is over
+            out.append(dict(case, kind="MOVE NOT NEEDED", act="REFUSED", key="MOVE NOT NEEDED " + name, text="%s waits no more "
+                            "for the game it waited for, and its move to %s did nothing: %s" % (run, m["to"], m["said"])))
+            del moves[run]
+        else:
+            out.append(dict(case, kind="MOVE FAILED", key="MOVE FAILED " + name, text="the watcher's move of %s to %s failed: "
+                            "%s. It does not try this wait again. Its output: %s" % (run, m["to"], m["said"][:400], m["log"])))      # cut-ok: a display; the named file holds it whole
+    if would is None:
+        write_json(path, moves)
+    return out
 
 
 def step_cases(rows, sign, now):
@@ -654,7 +725,23 @@ def real_fx(runner=subprocess.run, act=True):
         bad = ["%s: %s" % (n, m.get("why")) for n, m in view["machines"].items() if m.get("blind")]
         if bad:
             raise OSError("; ".join(bad))
-        return view["starved"]
+        return view
+
+    def move(run, game, unit, log):
+        """One move in a unit of its own: it takes minutes, and shared_queue.py asks for no timeout in front of it."""
+        import control
+        argv = ["--user", "--quiet", "--collect",
+                "-p", "KillMode=process",       # start_run.sh may start the tmux server: it must outlive this unit
+                "-p", "UnsetEnvironment=GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL",     # the rm- units' commit author is not the moved run's
+                "--setenv", "PATH=%s:/usr/local/bin:/usr/bin:/bin" % os.path.expanduser("~/.local/bin"),
+                "-p", "StandardOutput=append:" + log, "-p", "StandardError=inherit",
+                "--", sys.executable, os.path.join(HANSOLO, "harness", "shared_queue.py"), "move", run, "--to", game, "--apply"]
+        r = control.launch_unit(argv, {"family": FAMILY, "unit": unit}, runner=runner, capture_output=True, text=True, timeout=SSH_S)
+        if r.returncode:
+            raise OSError("%s: %s" % (unit, (getattr(r, "why", None) or r.stderr or "exit %d" % r.returncode).strip()[-200:]))      # cut-ok: a reason; the cause ends it
+
+    def under_way(unit):
+        return state(unit) in ("active", "activating", "deactivating", "reloading")
 
     def steps(now):
         d = read_json(os.path.join(HANSOLO, "state", "next_step.json"), None)
@@ -681,7 +768,8 @@ def real_fx(runner=subprocess.run, act=True):
         import detached_helper as DH
         DH.conductor_line(text, now, head="NEEDS CONDUCTOR")      # the tag that run_end_wake.py wakes the window on
     return {"off": off, "here": lambda now: runs_here(now, act, runner), "far": far, "art": art, "away": away, "accounts": accounts, "queue": queue,
-            "steps": steps, "torn": lambda: [os.path.join(DATA, p) for p in SHARED], "hands": hands, "tell": tell, "start": start}
+            "steps": steps, "torn": lambda: [os.path.join(DATA, p) for p in SHARED], "hands": hands, "tell": tell, "start": start,
+            "move": move, "under_way": under_way}
 
 
 # ------------------------------------------------------------------------------------------------- the record and tick
@@ -718,7 +806,8 @@ def page(root):
     rows, hands = cases(root), read_rows(os.path.join(root, "hand_starts.jsonl"))
     yes = sum(h["router"] == "yes" for h in hands)
     ln = ["# Job watcher: its cases", "",
-          "%d cases. ENDED: the watcher ended a sleep. STARTED: it started a stopped service. TOLD: it told the Conductor. "
+          "%d cases. ENDED: the watcher ended a sleep. STARTED: it started a stopped service. MOVED: it moved a starved run. "
+          "REFUSED: a move did nothing, and the run waits no more. TOLD: it told the Conductor. "
           "NOTED: a wait that is right as it is, or that could not be measured; nobody was woken. "
           "\"Right?\" stays empty until somebody has judged the case." % len(rows), "",
           "| time (Pacific) | run or queue | kind | done | what | right? |", "|---|---|---|---|---|---|"]
@@ -743,6 +832,8 @@ def tick(now, fx, root=ROOT, dry=False):
             write_json(os.path.join(root, "ok.json"), {"at": now, "off": off})      # switched off by order is not broken
         return reading
     seen, found, blind = read_json(os.path.join(root, "seen.json"), {}), [], {}
+    book = os.path.join(root, "cases.jsonl")
+    known, would = {c["key"] for c in cases(root)}, {} if dry else None
 
     def look(name, fn):
         try:
@@ -761,10 +852,10 @@ def tick(now, fx, root=ROOT, dry=False):
     look("the art queue", lambda: art_cases(fx["art"](), seen, now))
     look("the drawing on Guardian", lambda: away_cases(fx["away"](), seen, now))
     look("the accounts", lambda: account_cases(fx["accounts"](), now))
-    look("the game queue", lambda: queue_cases(fx["queue"](), now))
+    look("the game queue", lambda: game_moves(fx["queue"](), now, root, fx, known, would))
     look("the next steps", lambda: fx["steps"](now))
     look("the shared records", lambda: torn_cases(fx["torn"](), seen, now))
-    known, new, book = {c["key"] for c in cases(root)}, [], os.path.join(root, "cases.jsonl")
+    new = []
     for c in found:
         if c["key"] in known or known.add(c["key"]):
             continue
@@ -788,7 +879,7 @@ def tick(now, fx, root=ROOT, dry=False):
     reading = {"at": now, "off": None, "blind": blind, "open": [c["key"] for c in found], "new": [c["key"] for c in new],
                "quiet": {c["run"]: c["note"] for c in found if c["act"] == "NOTED"}}      # wake_screen.py shows them
     if dry:
-        return dict(reading, text=[c["text"] for c in new])
+        return dict(reading, text=[c["text"] for c in new], would_move=would)
     try:
         for h in fx["hands"](now):
             if h["unit"] not in {r["unit"] for r in read_rows(os.path.join(root, "hand_starts.jsonl"))}:
