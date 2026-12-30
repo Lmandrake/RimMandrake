@@ -79,7 +79,8 @@ namespace RimMandrake.Biomes
         // 4. SEA GLASS (TWILIGHT_GLASS_WIRE_INTO_SWIRL_LAYER): the same layer over a sea. The owner, 2026-10-24: the Twilight
         //    Sea has "a stained glass window-like layer of life growing just below it's surface everywhere"; his pick is the
         //    round-3 "panes v3" texture (world_water_variants PANES3), one repeat = 40 tile widths (@40, centre to centre).
-        //    It sits over the face ripple at low alpha (the ripple shows through). Drawn while worldTwilightGlass.
+        //    It sits over the face ripple at low alpha (the ripple shows through). Drawn while worldTwilightGlass, on RimWorld 1.6
+        //    only: 1.7 draws floating panes (RM_WorldSeaLooks.BuildTwilight).
         public static string glassBiomes = "RM_TwilightSea=TwilightGlass@40";
         public static float swirlStrength = 1f;
         public static float swirlUvScale = 0.035f;  // texture repeats per world unit (radius 100 planet): ~25 units per repeat
@@ -179,7 +180,7 @@ namespace RimMandrake.Biomes
                     if (look == null && RM_BiomesSettings.worldSeaDepth) sb.Append(BuildSea(layer, mine));
                     if (look == null && RM_BiomesSettings.worldBorderBlend) sb.Append(" ").Append(BuildBlend(layer, mine));
                     if (look == null && RM_BiomesSettings.worldBiomeSwirls) sb.Append(" ").Append(BuildSwirls(layer, mine, swirlBiomes, false, "swirls"));
-                    if (look == null && RM_BiomesSettings.worldTwilightGlass) sb.Append(" ").Append(BuildSwirls(layer, mine, glassBiomes, true, "glass"));
+                    if (RM_BiomesSettings.worldTwilightGlass) sb.Append(" ").Append(RM_WorldLooks.CanDraw ? RM_WorldSeaLooks.BuildTwilight(layer.planetLayer, mine) : BuildSwirls(layer, mine, glassBiomes, true, "glass"));
                     if (RM_BiomesSettings.worldScaldBoils) sb.Append(" ").Append(RM_WorldSeaLooks.BuildScald(layer.planetLayer, mine));
                     if (RM_BiomesSettings.worldGreyMilk) sb.Append(" ").Append(RM_WorldSeaLooks.BuildGrey(layer.planetLayer, mine));
                     if (look == null && RM_BiomesSettings.worldBiomeDecals) sb.Append(" ").Append(RM_WorldDecals.Build(layer, mine));

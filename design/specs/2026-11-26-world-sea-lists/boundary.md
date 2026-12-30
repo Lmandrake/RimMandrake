@@ -32,7 +32,8 @@ round-3 sheet (`WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP`, 2026-10-25). This page 
   per repeat. The shipped swirl list keeps its two land entries on the global scale.
 - **glass-scale-per-biome.** An entry with `@<widths>` repeats once per that many tile widths. An entry without it, or a
   planet whose tile width cannot be read, takes the global swirl scale.
-- **glass-draws-on-water.** The glass list is drawn while `worldTwilightGlass` is on, with water biomes allowed. The swirl
+- **glass-draws-on-water.** The glass list and its texture are drawn on RimWorld 1.6 while `worldTwilightGlass` is on, with water
+  biomes allowed. RimWorld 1.7 draws floating panes instead (`design/specs/2026-12-29-world-sea-looks/boundary.md`). The swirl
   list is still drawn with water biomes excluded.
 - **toggles-scribed-and-drawn.** `worldChillUnlit` and `worldTwilightGlass` default to on, are scribed, are reset, are drawn
   as Mod Settings checkboxes, and are part of the key that redraws the planet when a setting changes.

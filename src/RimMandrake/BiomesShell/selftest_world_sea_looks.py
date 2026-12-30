@@ -9,6 +9,7 @@ What it cannot see: whether the game compiles the GLSL, and how it looks. prove_
 import hashlib
 import os
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -18,7 +19,8 @@ PART = os.path.join(os.path.dirname(HERE), "TerminalBiomes")
 SHADERS = os.path.join(PART, "1.7", "Shaders")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 LOOKS, MOD, FACE = "RM_WorldSeaLooks.cs", "RM_BiomesMod.cs", "RM_WorldTerrainShader.cs"
-MOVING = ("RM_WorldScaldBoil", "RM_WorldScaldSteam", "RM_WorldGreyMilk")
+MOVING = ("RM_WorldScaldBoil", "RM_WorldScaldSteam", "RM_WorldGreyMilk", "RM_WorldTwilightPanes")
+PICTURES = os.path.join(PART, "Textures", "World", "RM_SeaBeds")
 
 
 def read(p):
@@ -29,9 +31,16 @@ def read(p):
 def load():
     f = {n: read(os.path.join(SRC, n)) for n in (LOOKS, MOD, FACE, "RM_WorldLook.cs")}
     f.update({n: read(os.path.join(SHADERS, n)) for n in os.listdir(SHADERS)})
+    f["pictures"] = " ".join(sorted(in_git_or_disk(PICTURES)))
     f["defs"] = read(os.path.join(PART, "1.7", "Defs", "ShaderDefs", "RM_WorldSeas.xml"))
     f["folders"] = read(os.path.join(PART, "LoadFolders.xml"))
     return f
+
+
+def in_git_or_disk(folder):
+    """The files of a folder. A slim clone has no pictures on its disk, so the index of git is asked too."""
+    r = subprocess.run(["git", "-C", HERE, "ls-files", "--", folder], capture_output=True, text=True, timeout=60)   # hang guard: a local index read
+    return {os.path.basename(p) for p in r.stdout.split()} | set(os.listdir(folder) if os.path.isdir(folder) else ())
 
 
 def programs(f):
@@ -41,7 +50,7 @@ def programs(f):
 def t_looks_ship_off(f):
     reset = f[MOD].split("public static void ResetWorldLook()")[1].split("}")[0]
     bad = []
-    for name, want in (("worldScaldBoils", "false"), ("worldGreyMilk", "false"), ("worldSeaFaces", "true")):
+    for name, want in (("worldScaldBoils", "false"), ("worldGreyMilk", "false"), ("worldSeaFaces", "true"), ("worldTwilightGlass", "true")):
         if "public static bool %s = %s;" % (name, want) not in f[MOD]:
             bad.append("%s does not ship %s" % (name, want))
         if "%s = %s;" % (name, want) not in reset:
@@ -61,7 +70,7 @@ def t_every_shader_is_there(f):
             for inc in re.findall(r'#include "([^"]+)"', f.get(file, "")):
                 if inc not in f:
                     bad.append("%s includes %s, which is not there" % (file, inc))
-    asked = set(re.findall(r'"(RM_World(?:Sea|Scald|Grey)\w+)"', f[LOOKS] + f[FACE]))
+    asked = set(re.findall(r'"(RM_World(?:Sea|Scald|Grey|Twilight)\w+)"', f[LOOKS] + f[FACE]))
     for name in asked - set(defs):
         bad.append("the C# asks for %s, which has no ShaderDef" % name)
     for name in set(defs) - asked:
@@ -91,7 +100,7 @@ def t_real_clock(f):
 def t_switches_redraw(f):
     bad = []
     key = re.search(r"static string WorldLookKey\(\) =>(.*?);", f[MOD], re.S).group(1)
-    for name in ("worldScaldBoils", "worldGreyMilk", "worldSeaFaces"):
+    for name in ("worldScaldBoils", "worldGreyMilk", "worldSeaFaces", "worldTwilightGlass"):
         if not re.search(r"CheckboxLabeled\([^;]*?ref RM_BiomesSettings\.%s,"  % name, f[MOD]):
             bad.append("%s has no switch on the settings page" % name)
         if "RM_BiomesSettings." + name not in key:
@@ -99,6 +108,38 @@ def t_switches_redraw(f):
     for name, call in (("worldScaldBoils", "RM_WorldSeaLooks.BuildScald"), ("worldGreyMilk", "RM_WorldSeaLooks.BuildGrey")):
         if not re.search(r"if \(RM_BiomesSettings\.%s\) [^\n]*%s\(" % (name, re.escape(call)), f["RM_WorldLook.cs"]):
             bad.append("%s does not decide whether %s runs" % (name, call))
+    if not re.search(r"\n\s*if \(RM_BiomesSettings\.worldTwilightGlass\) [^\n]*RM_WorldLooks\.CanDraw \? RM_WorldSeaLooks\.BuildTwilight\(", f["RM_WorldLook.cs"]):
+        bad.append("the glass of the Twilight Sea is not drawn in every look of the world map")
+    return bad
+
+
+def t_the_bed_of_salt_has_its_pictures(f):
+    """A sampler with no picture is drawn white, and one that does not repeat is drawn as one stretched rim."""
+    shader, prog = re.sub(r"//.*", "", f["RM_WorldGreyMilk.frag.glsl"]), programs(f)["RM_WorldGreyMilk"]
+    bad, wraps = [], {li.findtext("key"): li.findtext("value") for li in prog.findall("textureWrapOverrides/li")}
+    if prog.findtext("useTexture") == "false":
+        bad.append("RM_WorldGreyMilk is told to use no picture")
+    for i, (sampler, picture) in enumerate((("_SaltMounds", "SaltMounds"), ("_SaltCrystals", "SaltCrystals")), 1):
+        if "layout(set = 2, binding = %d) uniform sampler2D %s;" % (i, sampler) not in shader:
+            bad.append("the shader does not declare %s at binding %d" % (sampler, i))
+        if wraps.get(sampler) != "Repeat":
+            bad.append("%s does not repeat" % sampler)
+        if picture + ".png" not in f["pictures"].split():
+            bad.append("the picture World/RM_SeaBeds/%s.png is not there" % picture)
+    if '{ "SaltMounds", "SaltCrystals" }' not in f[LOOKS] or not re.search(r'SetTexture\("_" \+ bed,', f[LOOKS]):
+        bad.append("the C# does not give the shader the two pictures of the bed")
+    return bad
+
+
+def t_panes_end_where_they_began(f):
+    """The clock starts again after 7200 s. A pane that does not turn a whole number of times until then jumps."""
+    s = re.sub(r"//.*", "", f["RM_WorldTwilightPanes.frag.glsl"])
+    bad = [] if "Turn = 6.2831853 / 7200.0" in s else ["the panes do not turn by the length of the clock"]
+    if "7200" not in f[LOOKS]:
+        bad.append("the clock of the C# does not start again at 7200 s")
+    uses = re.findall(r"\bt \* (\w+) \*\s*(\([^)]*\)|floor)", s)
+    if len(uses) < 5 or len(re.findall(r"\bt \*", s)) != len(uses) or any(u[0] != "Turn" for u in uses):
+        bad.append("a motion of the panes does not count in whole turns of the clock")
     return bad
 
 
@@ -165,13 +206,21 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_sea_face_has_no_depth, "defs", "<stencilRef>1</stencilRef>", ""),
     (t_noise_has_no_cuts, "RM_WorldSeaNoise.glsl", "uvec2 v = uvec2(ivec2(floor(p * 256.0 + 0.5)));", "vec3 p3 = fract(vec3(p.xyx) * 0.1031);"),
     (t_old_game_loads_nothing_of_this, "folders", "<li>1.7</li>", ""),
+    (t_every_shader_is_there, LOOKS, '"RM_WorldTwilightPanes"', '"RM_WorldTwilightGlas"'),
+    (t_switches_redraw, "RM_WorldLook.cs", "if (RM_BiomesSettings.worldTwilightGlass) ", "if (look == null && RM_BiomesSettings.worldTwilightGlass) "),
+    (t_the_bed_of_salt_has_its_pictures, "pictures", "SaltMounds.png", ""),
+    (t_the_bed_of_salt_has_its_pictures, "defs", "<key>_SaltCrystals</key>", "<key>_Salt</key>"),
+    (t_the_bed_of_salt_has_its_pictures, "RM_WorldGreyMilk.frag.glsl", "binding = 2) uniform sampler2D _SaltCrystals", "binding = 3) uniform sampler2D _SaltCrystals"),
+    (t_the_bed_of_salt_has_its_pictures, LOOKS, '"SaltMounds", "SaltCrystals"', '"SaltMounds"'),
+    (t_panes_end_where_they_began, "RM_WorldTwilightPanes.frag.glsl", "t * Turn * (3.0 + fs)", "t * 0.004 * (3.0 + fs)"),
 )
 
 
 def main():
     f = load()
     checks = (t_looks_ship_off, t_every_shader_is_there, t_the_clock_reaches_the_shader, t_real_clock, t_switches_redraw,
-              t_sea_face_has_no_depth, t_noise_has_no_cuts, t_old_game_loads_nothing_of_this, t_descending_sea_ramps)
+              t_sea_face_has_no_depth, t_noise_has_no_cuts, t_old_game_loads_nothing_of_this, t_descending_sea_ramps,
+              t_the_bed_of_salt_has_its_pictures, t_panes_end_where_they_began)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:

@@ -431,8 +431,9 @@ namespace RimMandrake.Biomes
                     + "get, so its black face reads darker than every other body of water and its islands have no ring.\n\n"
                     + "Looks only. Default: on. Takes effect at once (the planet redraws).");
                 list.CheckboxLabeled("Planet: Twilight Sea glass [now]", ref RM_BiomesSettings.worldTwilightGlass,
-                    "On the world map, the whole Twilight Sea carries soft panes of coloured light, the stained-glass layer of "
-                    + "life just under its surface. The water's ripple shows through it.\n\nLooks only. Default: on. Takes "
+                    "On the world map, huge panes of living stained glass float on the Twilight Sea. Some glow and some are "
+                    + "dark, and where two overlap their colours mix. They drift and turn, so slowly that it takes minutes to see. "
+                    + "(RimWorld 1.6: still patches of coloured light.)\n\nLooks only. Default: on. Takes "
                     + "effect at once (the planet redraws).");
                 list.CheckboxLabeled("Planet: each sea shows its own face [now]", ref RM_BiomesSettings.worldSeaFaces,
                     "On the world map, each of our four seas shows its own painted water: teal for the Scald, pale slate for the Grey "
@@ -446,9 +447,9 @@ namespace RimMandrake.Biomes
                     RM_BiomesSettings.worldScaldSteam = list.SliderLabeled("    Steam over the Scald: "
                         + RM_BiomesSettings.worldScaldSteam.ToStringPercent() + " (default 100%)", RM_BiomesSettings.worldScaldSteam, 0f, 1f, 0.5f,
                         "How thick the steam is. 0% leaves the boiling water bare. Takes effect at once.");
-                list.CheckboxLabeled("Planet: the Grey Sea is milky, with crystals [now]", ref RM_BiomesSettings.worldGreyMilk,
-                    "On the world map, the Grey Sea is pale with salt: white banks hang in the water, salt crystals show through where "
-                    + "it clears, and a cracked white crust lies along the shore. It is nearly still.\n\nLooks only. Default: off. "
+                list.CheckboxLabeled("Planet: the Grey Sea is milky, over a bed of salt [now]", ref RM_BiomesSettings.worldGreyMilk,
+                    "On the world map, the Grey Sea is pale with salt: white banks hang in the water. Where it clears, the bed "
+                    + "shows: one crust of salt crystals, pale at the cracked white shore and dark in the deep. It is nearly still.\n\nLooks only. Default: off. "
                     + "Takes effect at once (the planet redraws). Needs RimWorld 1.7.");
                 if (RM_BiomesSettings.worldGreyMilk)
                     RM_BiomesSettings.worldGreyMilkStrength = list.SliderLabeled("    Milk in the Grey Sea: "

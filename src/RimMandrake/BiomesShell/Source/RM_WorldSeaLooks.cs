@@ -8,12 +8,12 @@ using Verse;
 
 namespace RimMandrake.Biomes
 {
-    // The Scald boils and the Grey Sea is milk, on the globe (his words, 2026-12-29: "Research if there's a way to make the Scald look
+    // The Scald boils, the Grey Sea is milk over a bed of salt, and panes of stained glass float on the Twilight Sea, on the globe (his words, 2026-12-29: "Research if there's a way to make the Scald look
     // boiling on the worldmap", "make the Grey Sea look more milky pale and even have crystalization showing through the waters").
     // Page: design/specs/2026-12-29-world-sea-looks/boundary.md.
     //
     // RM_WorldLook appends these meshes to the surface terrain layer, as it does its films and swirls, so they are built again whenever
-    // the planet redraws and always follow the biome of each tile. The pictures are not textures: they are three GLSL shaders of ours
+    // the planet redraws and always follow the biome of each tile. The pictures are not textures: they are GLSL shaders of ours
     // (TerminalBiomes/1.7/Shaders), which RimWorld 1.7 compiles from a mod's Shaders folder. RimWorld 1.6 cannot, and draws neither look.
     //
     // The clock is the real one, not the game's: the game's stands still while it is paused, and the globe is mostly looked at paused.
@@ -22,6 +22,12 @@ namespace RimMandrake.Biomes
     {
         public static string boilBiomes = "RM_TheScald";      // comma separated
         public static string milkBiomes = "RM_GreySea";
+        public static string paneBiomes = "RM_TwilightSea";
+        // The panes of the Twilight Sea: width of a pane in tiles; half the width of its lead; share of places that hold a pane; width of one
+        // piece of glass in tiles (0 = a pane is one sheet). Then: sheets of panes that float over each other; share of the panes that are lit;
+        // strength of the colours.
+        public static string panes = "7,0.055,0.95,1.55";
+        public static string paneLight = "2,0.6,1";
         public static float reachTiles = 4f;                  // vColor.r reaches 1 at this distance from the coast
         public static float waterLift = 0.004f;               // over the sea films, which write depth at +0.003; under hills (+0.005)
         public static float steamLift = 0.0045f;
@@ -32,7 +38,7 @@ namespace RimMandrake.Biomes
         const float ClockTurn = 7200f;                        // the clock starts again after two hours: a large number would lose its fine steps
 
         static readonly int ClockId = Shader.PropertyToID("_RMTime");
-        static Material boil, steam, milk;
+        static Material boil, steam, milk, glass;
 
         /// <summary>A shader of ours by its ShaderDef, or null on RimWorld 1.6.</summary>
         public static Shader Ours(string name)
@@ -52,11 +58,12 @@ namespace RimMandrake.Biomes
         /// <summary>Once per drawn frame of the planet, before its layers are drawn.</summary>
         static void DrawPrefix()
         {
-            if (boil == null && steam == null && milk == null) return;
+            if (boil == null && steam == null && milk == null && glass == null) return;
             float now = clockHold >= 0f ? clockHold : (Time.realtimeSinceStartup * clockSpeed) % ClockTurn;
             SetClock(boil, now, 1f);
             SetClock(steam, now, RM_BiomesSettings.worldScaldSteam);
             SetClock(milk, now, RM_BiomesSettings.worldGreyMilkStrength);
+            SetClock(glass, now, 1f);
         }
 
         static void SetClock(Material m, float now, float strength)
@@ -75,8 +82,8 @@ namespace RimMandrake.Biomes
         /// <summary>Forget the materials, so that a changed tunable takes effect (RM_WorldLook.Set).</summary>
         public static void Forget()
         {
-            foreach (Material m in new[] { boil, steam, milk }) if (m != null) UnityEngine.Object.Destroy(m);
-            boil = steam = milk = null;
+            foreach (Material m in new[] { boil, steam, milk, glass }) if (m != null) UnityEngine.Object.Destroy(m);
+            boil = steam = milk = glass = null;
         }
 
         public static string BuildScald(PlanetLayer pl, List<LayerSubMesh> mine)
@@ -89,7 +96,31 @@ namespace RimMandrake.Biomes
         public static string BuildGrey(PlanetLayer pl, List<LayerSubMesh> mine)
         {
             Material water = Mat(ref milk, "RM_WorldGreyMilk", waterQueue);
-            return water == null ? "milk: needs RimWorld 1.7" : "milk: " + Build(pl, mine, milkBiomes, water, null);
+            if (water == null) return "milk: needs RimWorld 1.7";
+            foreach (string bed in new[] { "SaltMounds", "SaltCrystals" })      // the crust on the bed of the sea
+            {
+                Texture2D salt = ContentFinder<Texture2D>.Get("World/RM_SeaBeds/" + bed, false);
+                if (salt == null) return "milk: no picture World/RM_SeaBeds/" + bed;
+                water.SetTexture("_" + bed, salt);
+            }
+            return "milk: " + Build(pl, mine, milkBiomes, water, null);
+        }
+
+        public static string BuildTwilight(PlanetLayer pl, List<LayerSubMesh> mine)
+        {
+            Material water = Mat(ref glass, "RM_WorldTwilightPanes", waterQueue);
+            if (water == null) return "glass: needs RimWorld 1.7";
+            water.SetVector("_Panes", Four(panes));
+            water.SetVector("_Glass", Four(paneLight));
+            return "glass: " + Build(pl, mine, paneBiomes, water, null);
+        }
+
+        static Vector4 Four(string list)
+        {
+            string[] s = list.Split(',');
+            var v = Vector4.zero;
+            for (int i = 0; i < s.Length && i < 4; i++) v[i] = float.Parse(s[i], System.Globalization.CultureInfo.InvariantCulture);
+            return v;
         }
 
         static string Build(PlanetLayer pl, List<LayerSubMesh> mine, string biomes, Material water, Material air)
@@ -111,7 +142,7 @@ namespace RimMandrake.Biomes
             }
             if (tiles.Count == 0) return "0 tiles";
             RM_WorldLook.CoastField cf = RM_WorldLook.BuildCoastField(pl, wet, reachTiles);
-            // one flat frame for the whole sea, its second axis to the north: the crystals of the Grey Sea stand up on a map with north on top
+            // one flat frame for the whole sea, its second axis to the north: the pictures of the bed are lit from the north-west
             Vector3 up = mean.sqrMagnitude > 1e-6f ? mean.normalized : Vector3.up;
             Vector3 east = Vector3.Cross(Mathf.Abs(up.y) < 0.95f ? Vector3.up : Vector3.right, up).normalized;
             Vector3 north = Vector3.Cross(up, east).normalized;
@@ -220,7 +251,7 @@ namespace RimMandrake.Biomes
         }
 
         // ---------------------------------------------------------------- bridge helper (jawa/static_call)
-        /// <summary>"boil", "milk" or "faces", "true" or "false": the Mod Settings switch, and the planet redraws. "clock" with a second
+        /// <summary>"boil", "milk", "glass" or "faces", "true" or "false": the Mod Settings switch, and the planet redraws. "clock" with a second
         /// holds the clock there; with -1 it runs.</summary>
         public static string Switch(string look, string value)
         {
@@ -228,8 +259,9 @@ namespace RimMandrake.Biomes
             bool on = bool.Parse(value);
             if (look == "boil") RM_BiomesSettings.worldScaldBoils = on;
             else if (look == "milk") RM_BiomesSettings.worldGreyMilk = on;
+            else if (look == "glass") RM_BiomesSettings.worldTwilightGlass = on;
             else if (look == "faces") { RM_BiomesSettings.worldSeaFaces = on; RM_WorldTerrainShader.ApplySeaFaces(); }
-            else return "no look " + look + " (boil, milk, faces, clock)";
+            else return "no look " + look + " (boil, milk, glass, faces, clock)";
             RM_BiomesMod.Instance?.WriteSettings();
             return look + " " + (on ? "on" : "off") + "; the planet redraws";
         }

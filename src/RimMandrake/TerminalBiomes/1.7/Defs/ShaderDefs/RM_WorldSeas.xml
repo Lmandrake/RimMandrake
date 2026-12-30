@@ -50,6 +50,25 @@
     <defName>RM_WorldGreyMilk</defName>
     <shaderProgram>
       <fragmentShaderFileName>RM_WorldGreyMilk.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <textureWrapOverrides>
+        <li>
+          <key>_SaltMounds</key>
+          <value>Repeat</value>
+        </li>
+        <li>
+          <key>_SaltCrystals</key>
+          <value>Repeat</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldTwilightPanes</defName>
+    <shaderProgram>
+      <fragmentShaderFileName>RM_WorldTwilightPanes.frag.glsl</fragmentShaderFileName>
       <useTexture>false</useTexture>
       <transparent>true</transparent>
       <depthWrite>false</depthWrite>
