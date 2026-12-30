@@ -128,7 +128,7 @@ def run(f, dotnet, where):
 
 
 # ------------------------------------------------------------------------------------------ the promises, on what the kernel gave
-def even_line(o):
+def t_even_line(o):
     line = o["line"]
     if len(line) != o["rocks"] or len(set(line)) != len(line):
         return ["the line has %d places, %d different, and the def asks for %d" % (len(line), len(set(line)), o["rocks"])]
@@ -137,7 +137,7 @@ def even_line(o):
     return ["a gap of %.1f degrees; even is %.1f" % (g, even) for g in gaps if abs(g - even) >= WIDTH]
 
 
-def fixed_low_sun(o):
+def t_fixed_low_sun(o):
     bad = []
     if o["frame"] != [[0, 0, -1], [1, 0, 0], [0, 1, 0]]:      # PlanetLayer.LongLatOf: the game gives the tiles in this frame and the kernel makes the sun
         bad.append("the sun is put in a frame that is not the game's: %s" % o["frame"])
@@ -148,13 +148,13 @@ def fixed_low_sun(o):
     return bad
 
 
-def next_rock_in_reach(o):
+def t_next_rock_in_reach(o):
     line = o["line"]
     return ["%d to %d is %.2f tiles" % (a, b, angle(AT[a], AT[b]) / WIDTH) for a, b in zip(line, line[1:] + line[:1])
             if angle(AT[a], AT[b]) / WIDTH > REACH]
 
 
-def strays_out_of_line(o):
+def t_strays_out_of_line(o):
     s = o["strays"]
     bad = ["the def names %d strays and %d have a place" % (o["named"], len(set(s) - set(o["line"])))] if len(set(s) - set(o["line"])) != o["named"] else []
     bad += ["stray %d stands %.1f degrees off the ring" % (t, height(t)) for t in s if abs(height(t)) < STRAY_OFF]
@@ -163,7 +163,7 @@ def strays_out_of_line(o):
     return bad
 
 
-def fills_evenly(o):
+def t_line_fills_evenly(o):
     bad, line = [], o["line"]
     for order in o["fill"]:
         if sorted(order[:-1]) != sorted(line) or order[-1] != -1:
@@ -181,7 +181,7 @@ def fills_evenly(o):
     return bad
 
 
-KERNEL_CHECKS = (even_line, fixed_low_sun, next_rock_in_reach, strays_out_of_line, fills_evenly)
+KERNEL_CHECKS = (t_even_line, t_fixed_low_sun, t_next_rock_in_reach, t_strays_out_of_line, t_line_fills_evenly)
 
 
 # ------------------------------------------------------------------------------------------ the game side, as text
@@ -199,7 +199,7 @@ def body(text, head):
     return ""
 
 
-def new_rocks_join(f):
+def t_new_rocks_join_the_line(f):
     g, bad = f[GAME], []
     if not re.search(r'typeof\(WorldComponent_LocationGenerator\), "TryFindSiteTile"\),\s*prefix: new HarmonyMethod\(typeof\(RM_AsteroidLine\), nameof\(NewAsteroid\)\)', g):
         bad.append("the game's finder of a place is not asked first")
@@ -213,7 +213,7 @@ def new_rocks_join(f):
     return bad
 
 
-def quest_keeps_its_reach(f):
+def t_quest_keeps_its_reach(f):
     g, b = f[GAME], body(f[GAME], "static void QuestAsteroid(")
     bad = [] if "QuestNear = 1f, QuestFar = 3f" in g else ["the reach of a quest asteroid is not the game's 1 to 3"]
     if "d >= QuestNear && d <= QuestFar && ring.kernel.OnRing(i) && Free(layer, i)" not in b or "if (near.Count > 0) tile = " not in b:
@@ -221,7 +221,7 @@ def quest_keeps_its_reach(f):
     return bad
 
 
-def off_is_the_game(f):
+def t_off_is_the_game(f):
     g, m, bad = f[GAME], f[MOD], []
     if "return RM_BiomesSettings.asteroidLine && def != null && layer != null && layer.Def == def.layer && SunStandsStill ?" not in g:
         bad.append("the line does not ask the switch, the layer and the sun")
@@ -235,16 +235,16 @@ def off_is_the_game(f):
     return bad
 
 
-def no_weather_in_space(f):
+def t_no_weather_in_space(f):
     if "if (tile.LayerDef.isSpace) return -1f;" not in body(f["weather"], "public static float ArcFromSubstellar("):
         return ["the Weather Suite puts its storm of the terminator on an asteroid map"]
     return []
 
 
-GAME_CHECKS = (new_rocks_join, quest_keeps_its_reach, off_is_the_game, no_weather_in_space)
+GAME_CHECKS = (t_new_rocks_join_the_line, t_quest_keeps_its_reach, t_off_is_the_game, t_no_weather_in_space)
 
 
-def dll_built_from_source():
+def t_dll_built_from_source():
     rows = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
         if [r[2] for r in rows if r[:2] == ["#", "dll:"]] != [hashlib.sha256(fh.read()).hexdigest()]:
@@ -259,26 +259,26 @@ def dll_built_from_source():
 
 
 KERNEL_MUTANTS = (  # (the check that must go red, file, old, new)
-    (even_line, "def", "<rocks>40</rocks>", "<rocks>400</rocks>"),
-    (even_line, KERNEL, "2.0 * Math.PI * (k + first) / rocks", "1.8 * Math.PI * (k + first) / rocks"),
-    (fixed_low_sun, KERNEL, "|| (lit && !Lit(i))", ""),
-    (fixed_low_sun, KERNEL, "Math.Abs(SunHeight(tile)) <= tileWidth / 2.0", "SunHeight(tile) <= tileWidth / 2.0"),
-    (next_rock_in_reach, "def", "<rocks>40</rocks>", "<rocks>20</rocks>"),
-    (strays_out_of_line, "def", "<longitude>138</longitude>", "<longitude>95</longitude>"),
-    (fixed_low_sun, KERNEL, "-Math.Cos(la) * Math.Cos(lo)", "Math.Cos(la) * Math.Cos(lo)"),
-    (fills_evenly, KERNEL, "if (gap <= widest + 0.001) continue;", "if (best >= 0) continue;"),
-    (fills_evenly, KERNEL, "places[(k + first) % places.Count]", "places[k]"),
+    (t_even_line, "def", "<rocks>40</rocks>", "<rocks>400</rocks>"),
+    (t_even_line, KERNEL, "2.0 * Math.PI * (k + first) / rocks", "1.8 * Math.PI * (k + first) / rocks"),
+    (t_fixed_low_sun, KERNEL, "|| (lit && !Lit(i))", ""),
+    (t_fixed_low_sun, KERNEL, "Math.Abs(SunHeight(tile)) <= tileWidth / 2.0", "SunHeight(tile) <= tileWidth / 2.0"),
+    (t_next_rock_in_reach, "def", "<rocks>40</rocks>", "<rocks>20</rocks>"),
+    (t_strays_out_of_line, "def", "<longitude>138</longitude>", "<longitude>95</longitude>"),
+    (t_fixed_low_sun, KERNEL, "-Math.Cos(la) * Math.Cos(lo)", "Math.Cos(la) * Math.Cos(lo)"),
+    (t_line_fills_evenly, KERNEL, "if (gap <= widest + 0.001) continue;", "if (best >= 0) continue;"),
+    (t_line_fills_evenly, KERNEL, "places[(k + first) % places.Count]", "places[k]"),
 )
 GAME_MUTANTS = (
-    (new_rocks_join, GAME, "__result = place >= 0;", "__result = true;"),
-    (new_rocks_join, GAME, "!Find.WorldObjects.AnyWorldObjectAt(t)", "true"),
-    (quest_keeps_its_reach, GAME, "QuestFar = 3f", "QuestFar = 9f"),
-    (quest_keeps_its_reach, GAME, "if (near.Count > 0) tile = ", "tile = "),
-    (off_is_the_game, GAME, "return RM_BiomesSettings.asteroidLine && ", "return "),
-    (off_is_the_game, GAME, "&& SunStandsStill ?", "?"),
-    (off_is_the_game, GAME, "if (ring == null) return true;", ""),
-    (no_weather_in_space, "weather", "if (tile.LayerDef.isSpace) return -1f;", ""),
-    (off_is_the_game, MOD, "ref asteroidLine, \"asteroidLine\", true", "ref asteroidLine, \"asteroidLine\", false"),
+    (t_new_rocks_join_the_line, GAME, "__result = place >= 0;", "__result = true;"),
+    (t_new_rocks_join_the_line, GAME, "!Find.WorldObjects.AnyWorldObjectAt(t)", "true"),
+    (t_quest_keeps_its_reach, GAME, "QuestFar = 3f", "QuestFar = 9f"),
+    (t_quest_keeps_its_reach, GAME, "if (near.Count > 0) tile = ", "tile = "),
+    (t_off_is_the_game, GAME, "return RM_BiomesSettings.asteroidLine && ", "return "),
+    (t_off_is_the_game, GAME, "&& SunStandsStill ?", "?"),
+    (t_off_is_the_game, GAME, "if (ring == null) return true;", ""),
+    (t_no_weather_in_space, "weather", "if (tile.LayerDef.isSpace) return -1f;", ""),
+    (t_off_is_the_game, MOD, "ref asteroidLine, \"asteroidLine\", true", "ref asteroidLine, \"asteroidLine\", false"),
 )
 
 
@@ -299,7 +299,7 @@ def main():
         print("%d places, sun at %.2f to %.2f degrees; strays at %s" % (len(o["line"]), min(heights), max(heights), ", ".join("%.0f" % height(t) for t in o["strays"])))
         bad += [(c.__name__, w) for c in KERNEL_CHECKS for w in c(o)]
         bad += [(c.__name__, w) for c in GAME_CHECKS for w in c(f)]
-        bad += [("dll_built_from_source", w) for w in dll_built_from_source()]
+        bad += [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
         if not bad:
             for check, name, old, new in KERNEL_MUTANTS + GAME_MUTANTS:
                 if old not in f[name]:
