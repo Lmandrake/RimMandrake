@@ -102,6 +102,7 @@ def t_one_mountain_is_the_tallest():
     tall is named, and so is this one when it is made low again."""
     top, rule = AFTER.tiles[X.PEAK], [r for r in RULES if r["id"] == "one-mountain-is-the-tallest"]
     rest = max(s.elev for t, s in AFTER.tiles.items() if t != X.PEAK)
+    assert X.PEAK == 16640 and top.elev == 5000 and rest < 3000, "the river begins on tile %d at %d m, the next tile stands at %d m" % (X.PEAK, top.elev, rest)
     assert top.elev >= 1.9 * rest and top.hills == 4 and top.biome == W.CONTAGION, "the mountain is %d m, the next %d m, hills %d" % (top.elev, rest, top.hills)
     assert AFTER.downstream(X.PEAK) == ([], [X.WARTHORN]) and AFTER.downstream(X.WARTHORN)[1] == [8036], "the river does not run by Warthorn"
     assert AFTER.tiles[X.WARTHORN].biome == NOW.tiles[X.WARTHORN].biome == "RM_Greentide", "the jungle of Warthorn is gone"
@@ -148,6 +149,9 @@ def t_a_river_is_red_only_at_its_spring():
     heads = [t for t, s in AFTER.tiles.items() if s.rivers and not AFTER.downstream(t)[0] and s.biome != P.SCALD and t not in oozing]
     bad = [t for t in heads if not X.is_spring(AFTER, t)]
     assert heads and not bad, "rivers that begin on no mountain with rain: %s" % bad
+    # Said here again, not only by X.is_spring: the stages place the springs by it, so a wrong one would agree with itself.
+    off = [t for t in heads if AFTER.tiles[t].biome != W.CONTAGION or AFTER.tiles[t].hills < 4]
+    assert not off, "rivers that begin off the mountains of the Contagion: %s" % off
 
 
 def t_a_river_is_thin_at_its_spring_and_dies_in_a_pan():
@@ -167,13 +171,20 @@ def t_a_river_is_thin_at_its_spring_and_dies_in_a_pan():
 
 
 def t_water_runs_down():
-    """The stage mends a river that climbs, and moves the heat with the height; the list leaves no step that climbs."""
+    """The stage mends a river that climbs, and moves the heat with the height; the list leaves no step that climbs, and every stage
+    that moves a height moves the heat with it."""
     way = next(w for w in X.boiling(AFTER).values() if len(w) > 6)
     high = changed(AFTER, way[3], elev=AFTER.tiles[way[0]].elev + 900.0)
     assert X.uphill(high) > 0 and X.uphill(X.downhill(high)) == 0, "a river that climbs is not mended"
     s, m = high.tiles[way[3]], X.downhill(high).tiles[way[3]]
     assert abs((m.heat - s.heat) - (s.elev - m.elev) * 0.0055) < 0.11, "the heat did not follow the height: %s, %s" % (s.heat, m.heat)
     assert X.uphill(NOW) > 0 and X.uphill(AFTER) == 0, "steps that climb: %d, then %d" % (X.uphill(NOW), X.uphill(AFTER))
+    p = NOW
+    for what, _, q in X.make(NOW):
+        cold = [t for t, s in q.tiles.items() if s.elev != p.tiles[t].elev
+                and abs((s.heat - p.tiles[t].heat) - (max(0.0, p.tiles[t].elev) - max(0.0, s.elev)) * 0.0055) >= 0.11]
+        assert not cold, "the stage '%s' moves a height and not the heat on tiles %s" % (what, sorted(cold)[:6])
+        p = q
 
 
 def t_the_same_planet_gives_the_same_list():
