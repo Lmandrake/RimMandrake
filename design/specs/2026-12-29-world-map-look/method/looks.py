@@ -21,7 +21,21 @@ def crisp(d):
     d.update(land=LM3,ragged=.55,bite=.95,crisp=2.1,rockbite=1.6,rockcrisp=2.2,crest=.45,sharp=.35,landtint=.35)
     d['River'].update(wob=.14,var=.16,bankw=1.12,bankpx=8,bankblur=4)
     d['Road'].update(kindcol={'DirtRoad':(176,150,114),'DirtPath':(176,150,114),'StoneRoad':(206,192,168)},worn=.35,bankpx=5,bankw=1.1)
+# ---------- the finished looks: every biome its own texture, the landforms from the 4 x 4 sheets of forms.py
+ROCK={'RM_Contagion':.78,'RM_WeepingStones':.75,'RM_Wastes':.6,'RM_Abyss':.9,'RUT_Umbra':.9,'RM_SleepingIce':.8,'RM_BlueDesert':.85,'RM_TheForge':.85,'RM_TheSump':.85,'RM_Cauldron':.75,'RM_RustCathedral':.8,'RM_GelatinousSlime':.8,'RM_TheRot':.7,'RM_Warscar':.6,'RM_FloodedCanyon':.6,'RM_LongShade':.6}   # how far the rock of a range takes the colour of its ground; .35 for the others
+def full(k,d):
+    import glob,os
+    from forms import SHEETS,WHERE,WATER,LANDMARKS
+    L=lambda p:cv2.imread(p,cv2.IMREAD_UNCHANGED)     # bytes, not floats: 31 large files
+    S=list(SHEETS); code=lambda f:S.index(WHERE[f][0])*16+WHERE[f][1]; T={os.path.basename(p)[:-4]:(L(p),9.5) for p in glob.glob(f'ship/{k}/Ground/*.png')}
+    T['RM_Stillsand']=(T['RM_Stillsand'][0],10.5); T['Hills']=(L(f'ship/{k}/Hills.png'),12); T['Mountains']=(L(f'ship/{k}/Mountains.png'),14.5); T['Rockland']=T['RM_Rockland']
+    mean=lambda n:tuple(T[n][0].reshape(-1,3)[::97].mean(0)[::-1])
+    d.update(tex=T,sheets=[L(f'ship/{k}/Landforms/{s}.png') for s in S],grid=4,land={m:[code(f) for f in fs] for m,fs in LANDMARKS.items()},own={code(f) for f in WATER},pools={code(f) for f in WHERE if f.startswith('pool_')},
+        biomes={n:(n,None,0) for n in T if n[:3] in('RM_','RUT')},rock={n:(tuple(c*1.12+6 for c in mean(n)),v) for n,v in ROCK.items() if n in T},landsize=d['landsize']*1.22)
+    d['veg']=dict(d['veg'],RM_Cauldron=.7,RM_LeaningScrub=.3); return d
 def get(k):
+    if k=='Orbit': return full(k,get('sat'))
+    if k=='LowSun': return full(k,get('lowsun'))
     if k=='sat':
         d=base('sat'); crisp(d); d['River']['col'].update({'*':(38,72,88)}); d['rock']={'RM_Contagion':((112,56,52),.78),'RM_WeepingStones':((150,134,112),.75),'RM_Wastes':((158,146,128),.6)}; d['Road']['kindcol'].update(DirtRoad=(146,108,72),DirtPath=(146,108,72)); d['Road'].update(bank=(214,196,164),banka=.4); d['rockgain']={'*':1.0}; d.update(sat=.92,contrast=1.03,landblend=.35); return d
     if k=='relief':

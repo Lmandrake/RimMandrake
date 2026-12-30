@@ -6,11 +6,16 @@ strips for rivers and roads. The sea, the settlement marks and the panel are the
 import sys,pickle,numpy as np,cv2,os
 from collections import defaultdict
 from fit import W,V,proj,cam
+from views import VIEWS
 CAM=pickle.load(open('cam0.pkl','rb')); WD,HT=3032,1840; VSTEP=12
 SHOTF={'fever':'../shots/feverwood_clean2.png','red':'../shots/red_river_1.png'}
 WATER={'RM_TheScald','RM_TwilightSea','RM_GreySea','RM_TheChill'}
 SUN=np.array([1.,0,0])                       # lat 0 lon 0 in worldgeom's frame
 rng=np.random.default_rng(5)
+
+# views with no screenshot: a plain sea, no marks. They show the biomes that the two screenshots do not hold
+CAM.update({k:[la,lo,CAM['red'][2]*z,0,CAM['red'][4]] for k,(la,lo,z) in dict(VIEWS).items()})
+def screen(shot): return cv2.imread(SHOTF[shot]).astype(np.float32) if shot in SHOTF else np.full((HT,WD,3),(74,52,34),np.float32)
 
 # ---------- smooth 3-D noise as a function of the place on the planet (same value from every tile)
 class Noise:
@@ -37,7 +42,7 @@ def tex(path):
 def sample(t,u,v):
     """repeat-wrapped bilinear with a mip step picked from the scale"""
     h,w=t.shape[:2]; pad=np.pad(t,((0,1),(0,1),(0,0)),mode='wrap')
-    return cv2.remap(pad,((u%1)*w).astype(np.float32),((v%1)*h).astype(np.float32),cv2.INTER_LINEAR)
+    return cv2.remap(pad,((u%1)*w).astype(np.float32),((v%1)*h).astype(np.float32),cv2.INTER_LINEAR).astype(np.float32)
 
 def smooth(x,a,b): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 
@@ -190,7 +195,7 @@ def composite(shot,look,g=None):
         if cell is None or bi[l['tile']] in WATER: continue
         img=stamp(g,img,l['tile'],look['sheets'],cell,look,means.get(bi[l['tile']]))
     img=paths(g,img,'River',look) if False else img
-    shotim=cv2.imread(SHOTF[shot]).astype(np.float32)
+    shotim=screen(shot)
     ld=g['land'][...,None]; om=np.zeros((HT,WD),np.uint8)
     for a,b,d in W['River']+W['Road']:
         if (W['biome'][a] in WATER)!=(W['biome'][b] in WATER):
@@ -207,7 +212,7 @@ def composite(shot,look,g=None):
     sea=shotim
     img=img*look['gain']*ld+sea*(1-ld)
     if look.get('sharp'): img=img+(img-cv2.GaussianBlur(img,(0,0),1.6))*look['sharp']*ld
-    img=grade(img,look,ld); return marks(img,cv2.imread(SHOTF[shot]).astype(np.float32),shot,g),g
+    img=grade(img,look,ld); return (marks(img,screen(shot),shot,g) if shot in SHOTF else img),g
 
 def sun2d(g):
     c=cam(g['p'])[0]; a=proj(g['p'],np.stack([c,c+g['f1']*.01])); d=a[1]-a[0]; return d/np.linalg.norm(d)
@@ -217,9 +222,9 @@ def recolour(c,t,tint,mix):
     m=t[...,:3].reshape(-1,3).mean(0); r=np.array(tint[::-1],np.float32); y=c.mean(-1,keepdims=True)/m.mean()*m; q=.65*mix; c=c*(1-q)+y*q; return c*(1-mix+mix*r/m)      # a tint first takes most of the file's own hue away
 
 def stamp(g,img,t,sheets,cell,look,mean):
-    r=np.random.default_rng(t); i=cell[r.integers(len(cell))]; full=i; sheet=sheets[i//9]; i%=9; h=sheet.shape[0]//3; s=sheet[(i//3)*h:(i//3+1)*h,(i%3)*h:(i%3+1)*h].copy()
+    G=look.get('grid',3); r=np.random.default_rng(t); i=cell[r.integers(len(cell))]; sheet=sheets[i//G**2]; full=i if G==3 else 18 if i in look['pools'] else 0 if i in look['own'] else 17; i%=G*G; h=sheet.shape[0]//G; s=sheet[(i//G)*h:(i//G+1)*h,(i%G)*h:(i%G+1)*h].astype(np.float32)
     if r.random()<.5: s=s[:,::-1]
-    size=g['tpx']*look['landsize']*(r.uniform(.62,1.05) if full>=18 else r.uniform(.85,1.15)); ang=r.uniform(-35,35)+ (180 if i<3 or full>=18 or i in(4,5) and r.random()<.5 else 0)
+    size=g['tpx']*look['landsize']*(r.uniform(.62,1.05) if full>=18 else r.uniform(.85,1.15)); ang=r.uniform(-35,35)+ (180 if G==3 and (i<3 or full>=18 or i in(4,5) and r.random()<.5) else 0)
     c=g['q'][t]+r.uniform(-.1,.1,2)*g['tpx']; M=cv2.getRotationMatrix2D((h/2,h/2),ang,size/h); M[:,2]+=c-np.array([h/2,h/2])
     s=s.copy()
     if mean is not None and look['landtint'] and full<18: k=look['landtint']; mm=np.asarray(mean); s[...,:3]*=(1-k)+k*mm/mm.mean()*np.clip(mm.mean()/105,.6,1.25)

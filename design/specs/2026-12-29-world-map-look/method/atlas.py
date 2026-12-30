@@ -12,6 +12,9 @@ old('RM_Sheet', 'lake reed_ponds sinkhole_lakes canyon dry_river dry_lake cave_a
 old('RM_Sheet2', 'crescent_lake three_ponds ruins_a,ruins_b,garrison,complex gorge,chasm,serpentine,crevasse dry_river_forked,relict_delta dry_lake_salt,salt_plain valley,valley_b cave_x crater,meteor_crater')
 old('RM_Sheet3', 'pool_crooked pool_round pool_x pool_forked pool_ledge pool_chain pool_y pool_islands pool_hidden')
 OLD['cave_b'] = ('RM_Sheet2', 7); OLD['dust_bowl'] = ('RM_Sheet', 5)
+TONE = {'sulfur_lake': (.5, .9), 'dry_lake': (.9, .7), 'dry_lake_salt': (.9, .8), 'sinkhole_lakes': (.75, .75), 'toxic_lake': (.65, .95), 'salt_plain': (1, .85)}   # form -> share of its colour strength and of its cover that stays: forms that looked like stickers
+def tone(cell, f):
+    s, k = TONE.get(f, (1, 1)); c = cell.astype(np.float32); g = c[..., :3].mean(-1, keepdims=True); return np.dstack([g+(c[..., :3]-g)*s, c[..., 3]*k])
 def cells(a, n):
     h = a.shape[0] / n
     return [a[round(r*h):round((r+1)*h), round(c*h):round((c+1)*h)] for r in range(n) for c in range(n)]
@@ -37,6 +40,6 @@ for s, fs in SHEETS.items():
             if n not in src and os.path.exists(q): src[n] = cells(cv2.imread(q, -1), 3)
             if n in src: cell = src[n][k]; miss.append(f + '*')
         if cell is None: miss.append(f); continue
-        r, c = divmod(i, G); out[r*C:(r+1)*C, c*C:(c+1)*C] = put(cell); done += 1
+        r, c = divmod(i, G); out[r*C:(r+1)*C, c*C:(c+1)*C] = put(tone(cell, f)); done += 1
     cv2.imwrite(f'ship/{look}/Landforms/{s}.png', np.clip(bleed(out), 0, 255).astype(np.uint8)); print(look, s, 'old or borrowed (*) and missing:', ' '.join(miss) or 'none')
 print(look, 'cells filled', done, 'of', sum(map(len, SHEETS.values())))
