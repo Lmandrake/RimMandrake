@@ -3171,3 +3171,4 @@
 {"at": "2026-12-30T20:52:33Z", "by": "BENCH", "eid": "S20261230T205126Z-b544-a", "ev": "answered", "key": "S20261230T205126Z-b544", "why": ""}
 {"at": "2026-12-30T20:52:38Z", "by": "BENCH", "eid": "S20261230T205208Z-e74c-n", "ev": "noted", "key": "S20261230T205208Z-e74c", "why": "restart asked for with mode ready after this turn"}
 {"at": "2026-12-30T20:52:44Z", "by": "BENCH", "eid": "S20261230T205002Z-82c5-b-99dab6", "ev": "bind", "key": "S20261230T205002Z-82c5", "to": ["unit:rm-detached-bench-rimmandrake-ops-designs-of-a-richer-acco-1798663878"]}
+{"at": "2026-12-30T20:55:41Z", "by": "BENCH", "eid": "S20261230T185025Z-554a-b-5cecab", "ev": "bind", "key": "S20261230T185025Z-554a", "to": ["item:RIMMANDRAKE_A_GOODBYE_RESTART_IS_HELD_BY_HIS_OWN_TYPING"]}
