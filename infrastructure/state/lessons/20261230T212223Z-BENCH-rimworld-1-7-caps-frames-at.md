@@ -1,0 +1,1 @@
+RimWorld 1.7 caps frames at 60 even with targetFrameRate 1000: before you measure a frame time, call jawa/static_call Waylith.EngineWindow SetVSyncMode Off, then UnityEngine.Application set_targetFrameRate 1000.

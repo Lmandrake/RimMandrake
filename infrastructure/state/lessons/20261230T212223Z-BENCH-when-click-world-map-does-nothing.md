@@ -1,0 +1,1 @@
+When a click on the world map does nothing in a live game, read Player.log for a Root level exception in OnGUI: the colonist bar is drawn before the globe listens, so a broken pawn of an old save takes every click of the globe.
