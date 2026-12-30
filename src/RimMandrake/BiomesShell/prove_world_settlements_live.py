@@ -4,6 +4,7 @@
   every-settlement-is-drawn    the mod says that it draws, and counts as many settlements as the bridge does.
   the-game-finds-the-picture   for each settlement in view the game's own search under a mouse on our picture finds that settlement.
   seals-apart                  no two seals touch and none hangs over the rim.
+  signs-beside-the-seals       no sign of a marked place lies on a seal.
   switch-gives-the-icons-back  off: another picture; on again: the first picture, with the clock held.
   hide-button                  the game's own button that hides the settlements takes the seals away with the camera still, and brings them back.
   hover-names, click-selects   the real mouse on a seal and on a town: the hologram names it, and a click selects its tile. Only with --mouse.
@@ -121,6 +122,7 @@ def main():
                         print("picture", name, flush=True)
                     ours("hover")
                 if a.only in (None, "checks"):
+                    signs = [0, 0]
                     for tile, height in FIND:
                         look(tile, height)
                         lost, seen = [], 0
@@ -134,7 +136,9 @@ def main():
                                 lost.append(" / ".join(said))
                         row("the-game-finds-the-picture", "tile %d height %d: %d settlements, lost: %s" % (tile, height, seen, "; ".join(lost) or "none"), seen > 0 and not lost if seen else None)
                         crowd = ask(OURS, "Crowd")
-                        row("seals-apart", "tile %d height %d: %s" % (tile, height, crowd), " touch=0 over=0" in crowd)
+                        row("seals-apart", "tile %d height %d: %s" % (tile, height, crowd), " touch=0 over=0 " in crowd)
+                        signs = [a + int(b) for a, b in zip(signs, re.search(r"signs=(\d+) covered=(\d+)", crowd).groups())]
+                    row("signs-beside-the-seals", "%d signs of marked places in %d views, %d on a seal" % (signs[0], len(FIND), signs[1]), signs[1] == 0 if signs[0] else None)
                     look(11909, 620)
                     on = g.picture(os.path.join(out, "switch_on.png"))
                     ours("on", "false")

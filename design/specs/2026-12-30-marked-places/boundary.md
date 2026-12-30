@@ -97,7 +97,8 @@ themselves. Both are sliders.
 - **each-kind-has-a-rule.** Each of the 16 kinds has a family, a text, and either a count or the word never; each called-out tile of the plan has a kind.
 - **hidden-from-every-text.** Each method in the list of the swap really reads a hidden thing, or the log says so at start.
 - **all-shown.** The switch makes each place known and writes nothing to the save.
-- **signs-ship.** Ten pictures, five families, known and spent.
+- **signs-ship.** Ten pictures, five families, known and spent. A sign steps aside for the seal, town or hologram of a settlement
+  (`../2026-12-30-world-map-settlements/boundary.md`, promise signs-beside-the-seals).
 - **dll-built-from-source.**
 - Live: **unknown-tells-nothing**, **flight-finds**, **caravan-finds**, **stripped-is-spent**, **left-full-stays-known**, **survives-a-save**, **show-all**.
 

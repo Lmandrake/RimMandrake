@@ -440,7 +440,7 @@ namespace RimMandrake.Biomes
                    + " famous=" + k.Places.Count(p => p.famous) + " road=" + k.Places.Count(p => p.byRoad) + " roadByDay=" + k.Places.Count(p => p.byRoad && p.onDaySide)
                    + " found=" + k.found.Count + " untold=" + (k.fromWindows.Count + k.fromGround.Count) + " showAll=" + RM_BiomesSettings.placesShowAll
                    + " flight=" + RM_BiomesSettings.placesFlightReach + " stand=" + RM_BiomesSettings.placesStandReach + " aloft=" + Aloft()
-                   + " tileWidth=" + (Ground == null ? 0 : TileWidth(Ground)).ToString("0.0000") + " listMs=" + made.ToString("0.0") + " signs=" + RM_PlaceSigns.drawn + " | " + patched;
+                   + " tileWidth=" + (Ground == null ? 0 : TileWidth(Ground)).ToString("0.0000") + " listMs=" + made.ToString("0.0") + " signs=" + RM_PlaceSigns.Drawn.Count + " | " + patched;
         }
 
         /// <summary>One line for each place: tile, state, why, kinds, name.</summary>

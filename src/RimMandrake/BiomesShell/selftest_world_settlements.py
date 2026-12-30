@@ -20,7 +20,7 @@ SRC = os.path.join(HERE, "Source")
 V17 = os.path.join(os.path.dirname(HERE), "TerminalBiomes", "1.7")
 PATCHES = os.path.join(ROOT, "src", "RimUtinni", "UtinniPatches")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
-CODE, MOD, LOOK, FX = "RM_WorldSettlements.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldEffects.cs"
+CODE, MOD, LOOK, FX, SIGN = "RM_WorldSettlements.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldEffects.cs", "RM_PlaceSigns.cs"
 GAME_FACTIONS = {"Empire", "OutlanderCivil", "Pirate", "TribeCivil"}      # the factions of the rows that the game ships, not this repository
 HOLO, SEAL, TOWN, GROUND = ("RM_WorldSettle%s.frag.glsl" % n for n in ("Holo", "Seal", "Town", "Ground"))
 
@@ -35,7 +35,7 @@ def bare(s):
 
 
 def load():
-    f = {n: read(os.path.join(SRC, n)) for n in (CODE, MOD, LOOK, FX)}
+    f = {n: read(os.path.join(SRC, n)) for n in (CODE, MOD, LOOK, FX, SIGN)}
     shaders = os.path.join(V17, "Shaders")
     f.update({n: read(os.path.join(shaders, n)) for n in os.listdir(shaders)})
     f["rows"] = read(os.path.join(PATCHES, "Defs", "WorldMap", "RUT_SettlementLooks.xml"))
@@ -117,6 +117,22 @@ def t_others_stay(f):
         bad.append("BracketPrefix changes a thing that is not ours")
     if "|| !Ours(o) ||" not in body(f, "static bool Seen"):
         bad.append("Seen() moves a thing that is not ours")
+    return bad
+
+
+def t_signs_beside_the_seals(f):
+    aside, bad = body(f, "public static bool StepAside"), []
+    if not re.search(r"if \(!RM_WorldSettlements\.StepAside\(ref c, size / 2f\)\) continue;\s*var r = new Rect\(c\.x", bare(f[SIGN])):
+        bad.append("a sign of a marked place is drawn before it steps aside")
+    keep = re.search(r"Radius\(t\) \* \(t\.ring \? ([\d.]+)f : ([\d.]+)f\) : townPx \* ([\d.]+)f\) \+ r \* ([\d.]+)f", aside)
+    if not keep or float(keep[1]) < 1.17 or float(keep[2]) < 1 or float(keep[3]) < 0.4 or float(keep[4]) < 0.7 or not re.search(r"p \+= .*\* \(keep - l\);", aside):
+        bad.append("a sign stays on a seal or on a town")
+    if "if (!calm) continue;" not in aside or not aside.rstrip("} \n").endswith("return false;"):
+        bad.append("a sign with no room is drawn")
+    if "holoOf != null && InHologram(p, r)) return false;" not in aside:
+        bad.append("a sign lies over the hologram")
+    if "c = new Vector2((p.x + w) / scale, (h - p.y) / scale);" not in aside or "new Vector2(c.x * scale - w, h - c.y * scale)" not in aside:
+        bad.append("the place of a sign is turned into points of the screen in one way and back in another")
     return bad
 
 
@@ -280,6 +296,12 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_others_stay, CODE, "|| !Ours(o) ||", "||"),
     (t_others_stay, CODE, "if (Seen(o, out", "if (!Seen(o, out"),
     (t_others_stay, CODE, "!Drawing || !Seen(obj", "!Drawing || Seen(obj"),
+    (t_signs_beside_the_seals, SIGN, "if (!RM_WorldSettlements.StepAside(ref c, size / 2f)) continue;", ""),
+    (t_signs_beside_the_seals, CODE, "t.ring ? 1.25f : 1.03f", "t.ring ? 0.50f : 1.03f"),
+    (t_signs_beside_the_seals, CODE, "* (keep - l);", "* 0f;"),
+    (t_signs_beside_the_seals, CODE, "if (!calm) continue;", ""),
+    (t_signs_beside_the_seals, CODE, "holoOf != null && InHologram(p, r)", "false"),
+    (t_signs_beside_the_seals, CODE, "(h - p.y) / scale", "(h + p.y) / scale"),
     (t_lit_once, FX, "ours && RM_WorldSettlements.LitByUs(s)", "false"),
     (t_lit_once, FX, "&& ours == townsOurs", ""),
     (t_the_click_finds_the_picture, CODE, "t.spot.y - t.seen.y", "0f"),
@@ -323,7 +345,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 
 def main():
     f = load()
-    checks = (t_every_settlement_is_seen, t_seals_apart_and_inside, t_others_stay, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
+    checks = (t_every_settlement_is_seen, t_seals_apart_and_inside, t_others_stay, t_signs_beside_the_seals, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
               t_a_row_is_whole, t_the_shaders_are_whole, t_over_and_under, t_ships_on_and_switches,
               t_the_hide_button_places_again)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]

@@ -510,11 +510,49 @@ namespace RimMandrake.Biomes
         static bool UnderHologram(Town t)
         {
             if (holoOf == null || t == holoOf || t.own) return false;
-            Vector2 d = (t.seen - holoAt) / signPx;
+            return InHologram(t.seen, Radius(t));
+        }
+
+        // A round thing on the screen, of this radius, in the way of the sign, the name or the beam.
+        static bool InHologram(Vector2 at, float r)
+        {
+            Vector2 d = (at - holoAt) / signPx;
             d.y *= holoSide;
-            float r = Radius(t) / signPx;
+            r /= signPx;
             return (d - new Vector2(0f, SignUp)).magnitude < 0.55f + 0.8f * r || Mathf.Abs(d.x - nameShift) < holoHalf + 0.8f * r && Mathf.Abs(d.y - NameAt) < 0.36f + 0.9f * r
                 || Mathf.Abs(d.x) < 0.8f * r && d.y > 0f && d.y < SignUp;                                                   // the sign, the name, the beam
+        }
+
+        /// <summary>A sign of another kind on the globe (RM_PlaceSigns), which the interface draws over everything of ours: it goes to the edge of the seal or
+        /// town that it would cover. c = its middle and half = half its width, in points of the interface, y down. False: it has no room, or a hologram
+        /// stands there; then it is not drawn.</summary>
+        public static bool StepAside(ref Vector2 c, float half)
+        {
+            if (!Drawing || placedFor == Vector4.zero) return true;
+            float scale = Prefs.UIScale, w = Screen.width / 2f, h = Screen.height / 2f, r = half * scale;
+            var p = new Vector2(c.x * scale - w, h - c.y * scale);
+            if (holoOf != null && InHologram(p, r)) return false;
+            for (int round = 0; round < 5; round++)
+            {
+                bool calm = true;
+                foreach (Town t in order)
+                {
+                    if (t.near <= 0.3f) continue;
+                    bool seal = t.seal > 0.4f;
+                    if (!seal && (!t.built || townShare < 0.1f)) continue;                                     // nothing of it is seen here
+                    float keep = (seal ? Radius(t) * (t.ring ? 1.25f : 1.03f) : townPx * 0.45f) + r * 0.85f;
+                    Vector2 d = p - (seal ? t.seen : t.spot);
+                    if (d.x >= keep || d.x <= -keep || d.y >= keep || d.y <= -keep) continue;
+                    float l = d.magnitude;
+                    if (l >= keep - 0.5f) continue;
+                    p += (l > 0.01f ? d / l : new Vector2(0.71f, -0.71f)) * (keep - l);
+                    calm = false;
+                }
+                if (!calm) continue;
+                c = new Vector2((p.x + w) / scale, (h - p.y) / scale);
+                return true;
+            }
+            return false;
         }
 
         static float Smooth(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
@@ -646,7 +684,7 @@ namespace RimMandrake.Biomes
             return sb.ToString();
         }
 
-        /// <summary>For the live proof: how many pairs of seals touch, and how many hang over the rim of the planet, in the last placing.</summary>
+        /// <summary>For the live proof: how many pairs of seals touch, how many hang over the rim of the planet, and how many signs of marked places lie on a seal.</summary>
         public static string Crowd()
         {
             int touch = 0, over = 0;
@@ -658,7 +696,10 @@ namespace RimMandrake.Biomes
                 for (int j = 0; j < i; j++)
                     if (shown[j].near >= 0.99f && (shown[i].seen - shown[j].seen).magnitude < Radius(shown[i]) + Radius(shown[j]) - 1f) touch++;
             }
-            return "seals=" + shown.Count + " touch=" + touch + " over=" + over;
+            float scale = Prefs.UIScale;
+            int covered = RM_PlaceSigns.Drawn.Count(r => shown.Any(t => t.seal > 0.4f
+                && (new Vector2(r.center.x * scale - Screen.width / 2f, Screen.height / 2f - r.center.y * scale) - t.seen).magnitude < Radius(t)));
+            return "seals=" + shown.Count + " touch=" + touch + " over=" + over + " signs=" + RM_PlaceSigns.Drawn.Count + " covered=" + covered;
         }
     }
 }

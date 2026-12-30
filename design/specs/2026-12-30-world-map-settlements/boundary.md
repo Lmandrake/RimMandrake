@@ -57,6 +57,8 @@ sure the hologram text and symbol have some darkness behind them for contrast to
 - **dark-behind-the-hologram.** Soft dark lies under all of the sign (a cover of at least 0.30) and under all of the name (at least 0.20), and a darker edge lies close round the lines of the sign and round the letters. The wide dark stays under 0.55: a fresh judge called 0.60 and more soot on bright sand.
 - **own-is-marked.** The player's settlement carries the ring at every height, lies over the others and is never pushed aside.
 - **seals-apart-and-inside.** From the whole globe no two seals touch, and none hangs over the rim; the glow of a seal ends with the planet.
+- **signs-beside-the-seals.** A sign of a marked place (`../2026-12-30-marked-places/boundary.md`) goes to the edge of the seal or town that it would
+  cover. It is not drawn where a hologram stands, or where the seals leave no room: closer, it is there. The interface draws it, so it would lie over all of ours.
 - **others-stay.** Sites, caravans and settlements of other layers are not touched.
 - **a-row-is-whole.** Each row names a faction, a town, a ground, a seal, a lamp picture and a sign that exist.
 - **ships-on-and-switches.** On by default, saved, reset, applied at once.

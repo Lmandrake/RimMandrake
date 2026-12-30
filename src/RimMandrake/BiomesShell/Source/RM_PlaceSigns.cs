@@ -15,7 +15,7 @@ namespace RimMandrake.Biomes
     public static class RM_PlaceSigns
     {
         public const float SizeClose = 24f, SizeFar = 14f;       // on the screen, at the lowest and the highest camera
-        public static int drawn;
+        public static readonly List<Rect> Drawn = new List<Rect>();      // where the signs of the last frame stand
 
         static readonly Dictionary<string, Texture2D> known = new Dictionary<string, Texture2D>(), stripped = new Dictionary<string, Texture2D>();
         static RM_KnownPlaces.Place under;                       // the sign under the mouse in the last frame that was drawn
@@ -48,7 +48,7 @@ namespace RimMandrake.Biomes
         static void Draw()
         {
             if (Event.current.type != EventType.Repaint) return;
-            drawn = 0; under = null;
+            Drawn.Clear(); under = null;
             RM_KnownPlaces k = RM_KnownPlaces.Of;
             if (k == null || !RM_BiomesSettings.placesSigns || PlanetLayer.Selected != Find.WorldGrid.Surface) return;
             try
@@ -67,11 +67,12 @@ namespace RimMandrake.Biomes
                     if (WorldRendererUtility.HiddenBehindTerrainNow(at)) continue;
                     Vector2 c = GenWorldUI.WorldToUIPosition(at);
                     if (taken.Contains(p.tile.tileId)) c += new Vector2(16f, 16f);       // beside the mark of a settlement, a ship or a caravan
+                    if (!RM_WorldSettlements.StepAside(ref c, size / 2f)) continue;       // under the marks of settlements: it leaves them free
                     var r = new Rect(c.x - size / 2f, c.y - size / 2f, size, size);
                     if (r.xMax < 0f || r.yMax < 0f || r.x > UI.screenWidth || r.y > UI.screenHeight) continue;
                     bool over = free && r.Contains(mouse);
                     GUI.DrawTexture(over ? r.ExpandedBy(size * 0.15f) : r, (s == RM_PlaceState.Spent ? stripped : known)[p.kind.sign]);
-                    drawn++;
+                    Drawn.Add(r);
                     if (over) { under = p; underAt = Time.frameCount; }
                 }
                 if (under != null) TooltipHandler.TipRegion(new Rect(mouse.x - 2f, mouse.y - 2f, 4f, 4f), Words(k, under) + "\n\n" + under.kind.description);
