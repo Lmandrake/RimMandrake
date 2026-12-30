@@ -52,8 +52,9 @@ The design (how many, why, which stand out of place, what can move) is `design.m
 - **dll-built-from-source.** The committed DLL is built from these sources.
 - Live: **the-game-fills-the-line.** The game's own generator, called in a loaded world, puts each new asteroid on a place.
 - Live: **light-of-its-place.** On the map of an asteroid of the line the light of the sky is the same at four hours of the day, and it is the light of
-  a low sun, with no weather of the ground; over the day side it is full light, over the night side dark. A headless game cannot say the light of the sky (it reads 0
-  there, because an earlier map ends the update with an exception): the row says UNMEASURED, and a game with pictures measures it.
+  a low sun, with no weather of the ground; over the day side it is full light, over the night side dark. The game sets the sky of a map
+  only when the update of each earlier map ends well. In a save whose colony map is broken the sky reads 0 and the row says UNMEASURED: the saves that the Map
+  Table made before 2026-12-30 12:45 PST are broken so (`design/specs/2026-12-28-map-table/boundary.md`, the-copy-keeps-its-areas).
 - Live: **survives-a-save.** After a save and a load each asteroid stands where it stood.
 
 ## COST

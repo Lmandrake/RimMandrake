@@ -94,6 +94,15 @@ class Game(object):
                 r.get("details") or r.get("errors") or r.get("mismatches") or r.get("notFound") or "")[:900]))
         return r
 
+    def has_type(self, name):
+        """Whether the running game has a class of this name, as a savegame writes it (Area_Home, Vehicles.Area_Road)."""
+        def ask(n):
+            r = self.call("jawa/static_call", type="Verse.GenTypes", method="GetTypeInAnyAssembly", args=n + "|Verse")["result"]
+            return str(r).rsplit(".", 1)[-1] == n.rsplit(".", 1)[-1]
+        if not ask("Area_Home"):
+            raise GameSays("the game does not say which classes it has: it has no Area_Home")
+        return ask(name)
+
     def to_menu(self):
         """Leave the game that is loaded. On the small list the game's own
         way out of the world save throws (Game.Dispose, a null reference) and nothing is queued; the maps are then cleared first."""

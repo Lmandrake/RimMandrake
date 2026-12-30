@@ -35,9 +35,11 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edits as E                                                                                                  # noqa: E402
@@ -453,16 +455,32 @@ def sha(path):
     return h.hexdigest()
 
 
+def dead_areas(g, save):
+    """The kinds of area in the save that no mod of the running game has. One such area and the game throws away every
+    area of its map, never finishes that map, and a save made then keeps the loss (ASHKARR_RULES_1_2026-12-29)."""
+    with open(save, encoding="utf-8") as fh:
+        blocks = re.findall(r"<areaManager>.*?</areaManager>", fh.read(), re.S)
+    kinds = sorted({k for b in blocks for k in re.findall(r'<li Class="([^"]+)"', b)})
+    return [k for k in kinds if not g.has_type(k)]
+
+
 def load_copy(g, base, name):
-    """Copy the save `base` to the new save `name` and load the copy; the base is never written."""
+    """Copy the save `base` to the new save `name` and load the copy; the base is never written. An area of a mod that is
+    not in the running game is left out of the copy."""
     import game_paths
+    import save_class_census
     src, dst = (os.path.join(game_paths.SAVES, n + ".rws") for n in (base, name))
     if not os.path.exists(src):
         raise E.Refused("no save %s in %s" % (base, game_paths.SAVES))
     if os.path.exists(dst):
         raise E.Refused("a save named %s is there already and is never written over: take another name" % name)
     g.to_menu()
-    shutil.copyfile(src, dst)
+    dead = dead_areas(g, src)
+    if dead:
+        save_class_census.strip_fatal(Path(src), Path(dst), dead)
+        print("left out of the copy, because no mod of this game has them: the areas " + ", ".join(dead))
+    else:
+        shutil.copyfile(src, dst)
     g.call("rimworld/load_game_ready", saveName=name, ignoreModCompatibility=True)
     g.look(altitude=GLOBE)
     return src

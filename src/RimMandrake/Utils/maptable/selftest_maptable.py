@@ -710,6 +710,31 @@ class TheSave(unittest.TestCase):
             with open(copy, encoding="utf-8") as fh:
                 self.assertEqual(fh.read(), "a sitting")
 
+    def test_an_area_of_an_absent_mod_is_left_out_of_the_copy(self):
+        import game_paths
+        home, road = '<li Class="Area_Home"><ID>0</ID></li>', '<li Class="Vehicles.Area_Road"><ID>6</ID></li>'
+        whole = "<savegame><areaManager><areas>%s%s</areas></areaManager></savegame>" % (home, road)
+        for has, want in ((lambda n: n == "Area_Home", whole.replace(road, "")), (lambda n: True, whole)):
+            with tempfile.TemporaryDirectory() as d:
+                with open(os.path.join(d, "BASE.rws"), "w", encoding="utf-8") as fh:
+                    fh.write(whole)
+                g = FakeGame(CLEAN, d)
+                g.has_type, g.to_menu, g.call = has, (lambda: None), (lambda tool, **k: None)
+                with patch.object(game_paths, "SAVES", d):
+                    cli.load_copy(g, "BASE", "one")
+                for name, text in (("one", want), ("BASE", whole)):
+                    with open(os.path.join(d, name + ".rws"), encoding="utf-8") as fh:
+                        self.assertEqual(fh.read(), text)
+
+    def test_the_game_says_which_classes_it_has(self):
+        g = cli.G.Game.__new__(cli.G.Game)
+        has = {"Area_Home": "RimWorld.Area_Home", "Vehicles.Area_Road": "Vehicles.Area_Road"}
+        with patch.object(g, "call", side_effect=lambda tool, **k: {"result": has.get(k["args"].split("|")[0], "null")}, create=True):
+            self.assertEqual([g.has_type(n) for n in ("Area_Home", "Vehicles.Area_Road", "Dubs.Area_X")], [True, True, False])
+            has.clear()
+            with self.assertRaises(cli.G.GameSays):
+                g.has_type("Vehicles.Area_Road")
+
 
 # ---- the promises of design/specs/2026-12-28-map-table/boundary.md, each by its name ----------------------------------
 RAN = set()
@@ -762,6 +787,10 @@ def t_the_base_save_is_never_written():
     holds(TheSave, "test_a_copy_is_loaded_and_the_base_stays_as_it_was")
 
 
+def t_the_copy_keeps_its_areas():
+    holds(TheSave, "test_an_area_of_an_absent_mod_is_left_out_of_the_copy", "test_the_game_says_which_classes_it_has")
+
+
 def t_a_broken_ruling_is_named_with_its_tile():
     holds(Rulings, "test_each_planted_fault_turns_its_ruling_red", "test_clean_planet_breaks_nothing", "test_right_things_stay_green",
           "test_wastes_with_no_radiation_at_all_is_one_fault", "test_night_rain_names_the_tile_that_got_rain")
@@ -804,7 +833,7 @@ def main():
     for t in (t_an_edit_shows_at_once_and_keeps_his_words, t_undo_gives_the_first_planet_back, t_undo_never_eats_a_later_edit,
               t_one_word_does_a_stop_and_one_word_takes_it_back, t_the_list_gives_the_same_planet_again,
               t_a_sitting_goes_on_after_the_game_closed, t_other_ground_is_refused_whole, t_a_change_from_outside_is_named,
-              t_no_click_no_write, t_the_base_save_is_never_written, t_a_broken_ruling_is_named_with_its_tile,
+              t_no_click_no_write, t_the_base_save_is_never_written, t_the_copy_keeps_its_areas, t_a_broken_ruling_is_named_with_its_tile,
               t_a_ruling_without_a_planted_fault_is_refused, t_a_check_that_throws_is_not_a_pass, t_a_river_edit_leaves_a_river_that_flows,
               t_the_river_of_the_globe_is_on_the_map, t_the_heat_follows_the_height, t_each_stop_can_be_shown_and_done,
               t_the_tour_page_says_the_tour_of_today):
@@ -824,7 +853,7 @@ def main():
                 except AssertionError as e:
                     bad += 1
                     print("FAIL %s" % e)
-    print("%s: 18 promises and %d other tests" % ("%d FAILED" % bad if bad else "all passed", rest))
+    print("%s: 19 promises and %d other tests" % ("%d FAILED" % bad if bad else "all passed", rest))
     return 1 if bad else 0
 
 

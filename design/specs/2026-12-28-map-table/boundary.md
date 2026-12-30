@@ -31,6 +31,7 @@ The game side (reading and writing whole tiles) has its own page: `design/specs/
 - **a-change-from-outside-is-named.** When something else changed a tile, the next edit is refused and says so, and `adopt` puts the change on the list.
 - **no-click-no-write.** With no tile selected, an edit of `here` writes nothing, in the game or on the list.
 - **the-base-save-is-never-written.** `start` loads a copy, refuses a name that is taken, and leaves the bytes of the base save as they were.
+- **the-copy-keeps-its-areas.** An area of a mod that the running game does not have is left out of the copy, and the tool names it. With such an area in it, the game throws away every area of the map, the map never finishes its load, and each later save keeps the loss.
 - **a-broken-ruling-is-named-with-its-tile.** Each ruling is red on its planted fault with the tile named, and green on a planet that keeps the rulings.
 - **a-ruling-without-a-planted-fault-is-refused.** A new entry in `promises.py` with no planted fault turns the tests red.
 - **a-check-that-throws-is-not-a-pass.** A ruling whose check fails to run reads as a fault that says NOT READ.

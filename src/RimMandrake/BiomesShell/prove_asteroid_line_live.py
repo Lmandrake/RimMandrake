@@ -155,7 +155,7 @@ def main():
                 row("light-of-its-place", "line tile %d: the sun gives %.3f to %.3f over 24 hours and stands at %.1f degrees; weather of the ground: %s"
                     % (rock, day["glowMin"], day["glowMax"], height(rock), day["conditions"] or "none"),
                     day["lockedBy"] == "planet_mod" and day["glowMin"] == day["glowMax"] and 0.55 <= day["glowMin"] <= 0.75 and not day["conditions"])
-                # with an exception in the update of an earlier map the game never sets the sky of this one: it reads 0 (a headless game does this)
+                # with an exception in the update of an earlier map the game never sets the sky of this one: it reads 0 (a save with a broken colony map does this)
                 row("light-of-its-place", "line tile %d: the sky of the map at four hours is %s" % (rock, ["%.3f" % x for x in seen]),
                     None if max(seen) == 0 else max(abs(x - day["glowMin"]) for x in seen) < 0.01)
                 on = [t for t in new if t in old.places]
