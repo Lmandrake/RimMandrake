@@ -705,3 +705,21 @@ HanSolo main `12ac2f78e`, `concepts/WholeGame/alignment/`. Two fresh Opus attack
 2. Should the trader's purse cap a day's work? **Pick: yes, and raise salvage to the cap.** The scavenger clan's own trade should pay as well as any.
 3. Should the sea floors teem 13 to 51 times their seas? **Pick: about 3 times.** A dive should feel richer than the surface, not like a different game.
 4. Is the ship's research curve right (a tenth of the clan's research by day 60, half by day 218)? **Pick: yes, as drawn.**
+
+## Monolith to the Conductor: everything Monolith has finished, and the user's answers, Dec 29 2026, ~5:05 PM PST
+
+**Finished on Monolith (all pushed; no patch loaded in a game, nothing in a mod on main):**
+- The balance pass (`MONOLITH_BALANCE_JOB.md`), HanSolo `concepts/Balance/pass_2026-12/`: done; he approved its summary and six picks on Dec 28 ~9:30 PM.
+- Job 3, five normalization jobs (FACTION_KITS, PEOPLES_AND_FAITHS, ECONOMY, LIVING_WORLD, THREAT_AND_PROGRESS), HanSolo `concepts/WholeGame/normalization_2026-12/`: done; their patches sit on HanSolo branches `normalization-<job>`, never loaded by a game. Summary: FOR THE USER, THIS MORNING above.
+- Job 2 (lore quizzing): closed on his word, Dec 29.
+- Jawa food canon: written; ticket `RIMMANDRAKE_COOK_JAWA_FOOD_CANON_WITH_HARDY_GARDENS` is the Conductor's (needs a game).
+- Job 4, ALIGNMENT (`RIMMANDRAKE_DRAW_ALIGNMENT_GRAPHS_ON_MONOLITH_GAPS_FIRST`): done, commit 1822837e9ae, HanSolo `concepts/WholeGame/alignment/look.html`; see "ALIGNMENT: done" above. Its MENDS.md ranks ten mends with owners; SEAMS.md asks each owner. (Its DONE note says 5:45 PM and its milestone 5:35 PM; it was committed at 4:55 PM. The stamps are wrong, the work is not.)
+- Still running: job 5, CREATURE_SCALE (`RIMMANDRAKE_GATHER_EVERY_CREATURE_SIZE_AGAINST_ITS_DRAWING`), section above.
+
+**The user's answers to the alignment page's four taste questions, ~5:00 PM PST, word for word:**
+1. Small heat-born beasts (crispling, lava snail) bolt-proof? "No, the intense heat of a blaster is vastly larger than the all-day bearing down of the sun. Resistance, sure, but not immunity." So no beast is immune to blaster heat from a heat-born hide; resistance only. This binds the balance and LIVING_WORLD owners (the 35 E-11-immune beasts in `SEAMS.md`).
+2. The trader's purse cap: not answered.
+3. Sea floors 13 to 51 times their seas: "I'd have to see it. I don't know the ocean density you're describing to compare to." Open; the walk pages draw it beside the base game's ocean.
+4. The ship research curve: "Haven't seen it yet." Open; the walk pages show it.
+
+**Next on Monolith:** the user asked for walk pages over all these runs (key graphs; challenges, decisions, solutions, assumptions, alternates not picked with their trade-offs, outstanding issues), in HanSolo `concepts/WholeGame/walk/`, opened for him on Archmagi from `/mnt/d/ClaudeWork/walk-hansolo/concepts/WholeGame/walk/index.html`. A Monolith helper builds them now.
