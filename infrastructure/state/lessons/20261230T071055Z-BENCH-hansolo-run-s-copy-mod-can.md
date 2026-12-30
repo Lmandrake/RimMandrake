@@ -1,0 +1,1 @@
+A HanSolo run's copy of a mod can hold other plant art than src/ (Greentide, Dec 2026: 26 of 69 pictures differ): never copy main's measured *_HugeThings.xml into a run folder; measure the run's own art with measure_huge_plant_masks.py --folder <run>/mod/<Mod>.
