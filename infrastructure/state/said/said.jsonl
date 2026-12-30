@@ -3159,3 +3159,4 @@
 {"at": "2026-12-30T20:14:34Z", "by": "BENCH", "eid": "S20261230T201154Z-da7d-a", "ev": "answered", "key": "S20261230T201154Z-da7d", "why": ""}
 {"at": "2026-12-30T20:14:39Z", "by": "BENCH", "eid": "S20261230T201404Z-e6af-a", "ev": "answered", "key": "S20261230T201404Z-e6af", "why": ""}
 {"at": "2026-12-30T20:15:59Z", "eid": "S20261230T201559Z-d8d0", "ev": "said", "host": "Archmagi", "key": "S20261230T201559Z-d8d0", "session": "1f0f9dd1-d281-45cc-9524-7751322a2ddf", "source": "typed", "words": "I'm going AFK for awhile to give you time to work and settle."}
+{"at": "2026-12-30T20:16:14Z", "by": "BENCH", "eid": "S20261230T201559Z-d8d0-n", "ev": "noted", "key": "S20261230T201559Z-d8d0", "why": "He is away; the runs in flight go on, their ends wake this window"}
