@@ -86,6 +86,32 @@ def t_every_settlement_is_seen(f):
     return bad
 
 
+def t_seals_apart_and_inside(f):
+    s, bad = body(f, "static void Spread"), []
+    gap = re.search(r"Radius\(a\) \+ Radius\(b\) \+ \(a\.ring \|\| b\.ring \? ([\d.]+)f : ([\d.]+)f\) \* sealPx", s)
+    if not gap or float(gap[1]) < 0.45 or float(gap[2]) < 0.2:                 # the ring stands at 1.17 of the seal, its dark ends at 1.62
+        bad.append("two seals may touch")
+    if not re.search(r"float push = \(want - l\) / 2f;", s) or "b.seen += d * (2f * push);" not in s or "a.seen -= d * push; b.seen += d * push;" not in s:
+        bad.append("two seals that are too close are not pushed as far apart as they must stand")
+    room = re.search(r"disc - Radius\(t\) \* ([\d.]+)f\), l = t\.seen\.magnitude;\s*if \(l > room\) t\.seen \*= room / l;", s)
+    if not room or float(room[1]) < 1.0:
+        bad.append("a seal may hang over the rim")
+    if not re.search(r"on = 1\.0 - smoothstep\(vWind\.w - [\d.]+, vWind\.w \+ 0\.0\d, length\(q - vWind\.yz\)\);\s*light \+= on \*", bare(f[SEAL])):
+        bad.append("the glow of a seal goes on past the planet")
+    return bad
+
+
+def t_others_stay(f):
+    """Each patch of the game asks first whether the thing is ours; t_every_settlement_is_seen holds Ours() to the settlements of the ground."""
+    asked = (("SkipPostfix", "if (!__result && Ours(worldObject))"), ("IconSharePostfix", "__result != 0f && Ours(wo)"), ("IconRectPostfix", "if (Seen(o,"))
+    bad = ["%s changes a thing that is not ours" % m for m, words in asked if words not in body(f, "static void " + m)]
+    if not re.search(r"if \(![^)]*Drawing \|\| !Seen\(obj[^;]*return true;", body(f, "static bool BracketPrefix")):
+        bad.append("BracketPrefix changes a thing that is not ours")
+    if "|| !Ours(o) ||" not in body(f, "static bool Seen"):
+        bad.append("Seen() moves a thing that is not ours")
+    return bad
+
+
 def t_lit_once(f):
     s = bare(f[FX]).split("static void FollowTowns")[1]
     return [] if re.search(r"ours && RM_WorldSettlements\.LitByUs\(s\)\) continue;", s) and "ours == townsOurs" in s else ["a town of ours also stands in the lights of RM_FxTowns"]
@@ -227,6 +253,17 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_settlement_is_seen, CODE, "ready = false; tellGame = true;", "tellGame = true;"),
     (t_every_settlement_is_seen, CODE, "t.built ? sealShare : 1f;", "sealShare;"),
     (t_every_settlement_is_seen, CODE, ": f.def.FactionIcon }", ": null }"),
+    (t_seals_apart_and_inside, CODE, "0.56f : 0.34f", "0.10f : 0.34f"),
+    (t_seals_apart_and_inside, CODE, "0.56f : 0.34f", "0.56f : 0.00f"),
+    (t_seals_apart_and_inside, CODE, "a.seen -= d * push; b.seen += d * push;", "b.seen += d * push;"),
+    (t_seals_apart_and_inside, CODE, "if (l > room) t.seen *= room / l;", ""),
+    (t_seals_apart_and_inside, CODE, "disc - Radius(t) * 1.20f", "disc - Radius(t) * 0.50f"),
+    (t_seals_apart_and_inside, SEAL, "light += on * ", "light += "),
+    (t_others_stay, CODE, "!__result && Ours(worldObject)", "!__result"),
+    (t_others_stay, CODE, "__result != 0f && Ours(wo)", "__result != 0f"),
+    (t_others_stay, CODE, "|| !Ours(o) ||", "||"),
+    (t_others_stay, CODE, "if (Seen(o, out", "if (!Seen(o, out"),
+    (t_others_stay, CODE, "!Drawing || !Seen(obj", "!Drawing || Seen(obj"),
     (t_lit_once, FX, "ours && RM_WorldSettlements.LitByUs(s)", "false"),
     (t_lit_once, FX, "&& ours == townsOurs", ""),
     (t_the_click_finds_the_picture, CODE, "t.spot.y - t.seen.y", "0f"),
@@ -266,7 +303,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 
 def main():
     f = load()
-    checks = (t_every_settlement_is_seen, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
+    checks = (t_every_settlement_is_seen, t_seals_apart_and_inside, t_others_stay, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
               t_a_row_is_whole, t_the_shaders_are_whole, t_over_and_under, t_ships_on_and_switches)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
