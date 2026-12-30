@@ -159,10 +159,16 @@ def a_name_goes_with_its_place():
     mark = lambda t, kept="": ("great_cavern", t, ["Cavern"], "Cavern", kept)
     names = [row(0, "Stays"), row(4, "Moves"), row(2, "Of the Rot")]
     spares = [spare("Stays", "any"), spare("Any Land", "any"), spare("Of the Ice", B.I.ICE)]
-    got = dict(zip("0 near far ice".split(), B.name_marks(w, [mark(0), mark(near), mark(far, "Lion Cave"), mark(2)], names, spares)))
+    four = lambda today, by_hand=(): dict(zip("0 near far ice".split(), B.name_marks(w, [mark(0), mark(near), mark(far, today), mark(2)], names, spares, by_hand=by_hand)))
+    got = four("The Old Lion", by_hand={"The Old Lion"})
     chk(got["0"] == ("Stays", "written for this tile"), "a mark on its old tile keeps its name: %s" % (got["0"],))
-    chk(got["far"] == ("Lion Cave", "on the tile today"), "a tile that has a name keeps it: %s" % (got["far"],))
+    chk(got["far"] == ("The Old Lion", "on the tile today"), "a tile with a name that a person wrote keeps it: %s" % (got["far"],))
+    chk(four("Any Land")["far"] == ("Any Land", "on the tile today"), "a name of our own lists that an earlier stamp put on the tile stays there: %s" % (four("Any Land")["far"],))
+    rolled = four("Hardy Lion Tunnel")["far"]
+    chk(rolled[0] in ("Of the Rot", "Any Land"), "a name of the random name maker does not stay; the tile gets a name of our own lists: %s" % (rolled,))
     chk(got["near"] == ("Moves", "moved from tile 4"), "the name of a mark that left tile 4 goes to the nearest mark of its kind and biome: %s" % (got["near"],))
+    stamped = B.name_marks(w, [mark(0), mark(2, "Of the Rot")], names, spares)
+    chk(stamped[1] == ("Of the Ice", "spare"), "a name of the Rot that an earlier stamp put on a tile leaves when the tile turns to ice: %s" % (stamped[1],))
     chk(got["ice"] == ("Of the Ice", "spare"), "a name of the Rot does not stay on a tile that turned to ice; the spare of the ice does: %s" % (got["ice"],))
     two = B.name_marks(w, [mark(1), mark(3)], [row(4, "Moves")], [])
     chk(two[0 if near == 1 else 1][0] == "Moves" and ("", "") in two, "the nearer of two marks takes the one name, and the other gets none: %s" % two)
@@ -242,6 +248,13 @@ def name_faults(rows, taken=()):
     return out
 
 
+def random_names_on(w, rows):
+    """rows: [(kind, name)] -> the names that a landmark of the planet carries today and that no person wrote."""
+    by_hand = {n.casefold() for n in B.hand_written_landmark_names()}
+    rolled = {s.landmark[1].casefold() for s in w.T.values() if s.landmark and s.landmark[1]} - by_hand
+    return [name for _, name in rows if name.casefold() in rolled]
+
+
 def island_faults(w, r):
     t, out = int(r["tile"]), []
     if w.T[t].biome != {"Twilight Sea": B.P.TWILIGHT, "Grey Sea": B.P.GREY}[r["sea"]]:
@@ -265,6 +278,10 @@ def the_names_and_the_islands_of_the_plan_hold():
     rest = [(r["kind"], r["name"]) for r in spares + islands]
     faults = name_faults(marks + rest, towns)
     chk(len(called) == 275 and not faults, "each of the %d called-out marks has one name, and no name repeats among marks, spares, islands, towns and regions: %s" % (len(called), faults))
+    kept = [n for _, n in marks if n in B.hand_written_landmark_names()]
+    chk(not random_names_on(w, marks + rest) and len(kept) == 7, "no mark, spare or island holds a name of the random name maker, and the 7 dead sarlaccs that a person named keep their names: %s; %s" % (random_names_on(w, marks + rest), kept))
+    planted = random_names_on(w, [("Giant bones", "Delistia Oasis"), ("Dead sarlacc", "The Gaping Doom"), ("Oasis", "Eight Buckets")])
+    chk(planted == ["Delistia Oasis"], "a planted name of the random name maker is a fault, and two written names are none: %s" % planted)
     faults = name_faults([("Oasis", "Eight Buckets"), ("Ruins", "eight buckets"), ("Ruins", ""), ("Ruins", "Jawa Rest"), ("Ruins", "Shutter Town")])
     chk(len(faults) == 3, "a planted repeat, an empty name and a Star Wars name are three faults, and a plain name is none: %s" % faults)
     with open(os.path.join(HERE, "called_out_tiles.csv"), encoding="utf-8") as fh:

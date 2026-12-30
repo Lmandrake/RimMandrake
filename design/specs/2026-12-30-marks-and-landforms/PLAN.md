@@ -132,7 +132,7 @@ The test: would a Jawa clan move the ship for it? The clan lives on salvage, wat
 5. Within a kind, each next mark takes the candidate tile that is farthest from the marks of that kind already placed. This
    spreads a kind over all the ground that it may stand on.
 6. A tile that holds the thing today wins when it is at least 0.7 times as far as the farthest candidate. So 110 of the 275
-   marks stay on a tile that already holds the thing, and a tile that has a name keeps it.
+   marks stay on a tile that already holds the thing. The section on names says when such a tile keeps its name.
 7. Ties and the first tile go by a fixed scramble of the tile number. The same planet gives the same list.
 
 **Is a choice near on every leg?** [measured] After the plan, a land tile has a median of 6 called-out marks within 12
@@ -169,14 +169,14 @@ rule and the file. Enforcement of rules 3 and 4 in the game: none yet, no mod co
 His answer by card (2026-12-30, 11:45 AM PST): "All of them, from the start". Each of the 275 marks has its own name before
 the first landing.
 
-- A place that had a name on the planet of the walk keeps it: 92 names. The game's own maker made most of these. The other 183
-  are written by hand, as the people who lived, worked or were afraid there would say it.
-- The dead sarlacc on tile 15623 had only the label of its def, so it got a name. Where a sarlacc and giant bones share a tile,
-  the sarlacc keeps the name of the tile and the bones got their own.
+- A place keeps its name of today only when a person wrote it for that place: 7 names, all of dead sarlaccs, the Gaping Doom among
+  them. The other 268 are written by hand for the plan, as the people who lived, worked or were afraid there would say it.
+- No mark holds a name of the game's random name maker, which often names another thing: the giant bones on tile 25 were "Delistia
+  Oasis". The record of names that a person wrote is `world/ASHKARR_R3_landmark_renames_2026-11-03.json`.
 - No name repeats: not in the 275, the spares and the islands, and not a town or a region. No name holds a Star Wars word,
   because these files ship in the RimMandrake tier.
 - **A name goes with its place.** On a new planet `build.py` gives each mark the first of these: the name written for its tile,
-  kind and biome; the name that the tile has today; the nearest unused name of the same kind and biome; a spare for that
+  kind and biome; the name of today, if a person wrote it; the nearest unused name of the same kind and biome; a spare for that
   biome; a spare for any biome. When all are used up the build stops, and says which kinds and biomes need a new name.
 
 Enforced by: `build.py` (`name_marks`, `check_names`) and `selftest_marks.py`.

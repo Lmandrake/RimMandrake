@@ -30,6 +30,12 @@
    "changed": [
     "design/RimMandrake/biome_rulings.md"
    ]
+  },
+  {
+   "at": "2026-12-30T20:29:42Z",
+   "changed": [
+    "design/specs/2026-12-30-marks-and-landforms/PLAN.md"
+   ]
   }
  ],
  "statements": [
@@ -2159,17 +2165,18 @@
    }
   },
   {
-   "statement": "Every marked place of the world map has a name of its own, from the start: \"All of them, from the start\" (his card of 2026-12-30). The names sound as if given by the people who lived, worked or were afraid there. [PLAN:169-174]",
+   "statement": "Every marked place of the world map has a name of its own, from the start: \"All of them, from the start\" (his card of 2026-12-30). The names sound as if given by the people who lived, worked or were afraid there. DELEGATED: a place keeps the name that it has on the planet only when a person wrote that name for it, as with the Gaping Doom; a name of the game's random name maker never stays. [PLAN:169-175]",
    "sources": {
-    "PLAN:169-174": {
+    "PLAN:169-175": {
      "file": "design/specs/2026-12-30-marks-and-landforms/PLAN.md",
      "text": [
       "His answer by card (2026-12-30, 11:45 AM PST): \"All of them, from the start\". Each of the 275 marks has its own name before",
       "the first landing.",
       "",
-      "- A place that had a name on the planet of the walk keeps it: 92 names. The game's own maker made most of these. The other 183",
-      "  are written by hand, as the people who lived, worked or were afraid there would say it.",
-      "- The dead sarlacc on tile 15623 had only the label of its def, so it got a name. Where a sarlacc and giant bones share a tile,"
+      "- A place keeps its name of today only when a person wrote it for that place: 7 names, all of dead sarlaccs, the Gaping Doom among",
+      "  them. The other 268 are written by hand for the plan, as the people who lived, worked or were afraid there would say it.",
+      "- No mark holds a name of the game's random name maker, which often names another thing: the giant bones on tile 25 were \"Delistia",
+      "  Oasis\". The record of names that a person wrote is `world/ASHKARR_R3_landmark_renames_2026-11-03.json`."
      ]
     }
    }

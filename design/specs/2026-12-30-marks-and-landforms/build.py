@@ -4,7 +4,8 @@
                                                                  [--maps <folder>] [--island-maps <folder>]
 
 Reads:  planet_walk_2026-12-30/ (the dump of the loaded planet, taken at the walk) or the dump that --planet names, ideas.py,
-        names.csv, names_spare.csv, islands.csv (written by hand), the repo's planet reader.
+        names.csv, names_spare.csv, islands.csv (written by hand), world/ASHKARR_R3_landmark_renames_2026-11-03.json (the
+        landmark names that a person wrote), the repo's planet reader.
 Writes: table.csv, called_out_tiles.csv, landform_tiles.csv, counts.json (into this folder or the one that --out names), with
         --maps the drawn maps of the plan into <folder>, and with --island-maps the maps of the two salt seas with the islands.
 Changes no planet and no save. Every choice is a function of the tile number: the same input gives the same output.
@@ -35,6 +36,8 @@ MOUNTAIN, IMPASSABLE = 4, 5
 POOL = 10                   # a body of water of fewer tiles than this is a pool, not a sea
 # the kinds that every player knows from the start; every other kind is found (PLAN.md, "When a mark shows on the world map")
 FAMOUS = ("Launch site", "Sarlacc", "Dead sarlacc", "Giant bones", "Oasis")
+# the renames of 2026-11-03: the one record of the landmark names that a person wrote for their places
+HAND_WRITTEN = os.path.join(REPO, "world", "ASHKARR_R3_landmark_renames_2026-11-03.json")
 BREATH = {"AncientSmokeVent": "smoke", "RM_AncientFreezingVent": "freezing", "AncientHeatVent": "heat", "AncientToxVent": "toxic",
           "RM_AncientBloodRainVent": "red rain", "RM_AncientGrayPallVent": "grey pall"}     # a name of a vent is true to its breath
 
@@ -235,7 +238,7 @@ KEY = {TITLE[k]: k for k in list(CALLED) + [i["key"] for i in I.IDEAS if i["cls"
 
 
 def place_called(w, islands=()):
-    """[(rule key, tile, mutators, landmark def, kept name or '')] by the rules; the same every run.
+    """[(rule key, tile, mutators, landmark def, name of today or '')] by the rules; the same every run.
     An island of islands.csv that the planet holds (its tile is land) keeps the mark of the file, beside the counts of CALLED."""
     T = w.T
     placed = []                                            # tiles of all called-out marks so far
@@ -327,10 +330,17 @@ def read_rows(name):
         return list(csv.DictReader(fh))
 
 
-def name_marks(w, called, names, spares, islands=()):
+def hand_written_landmark_names():
+    """The names of landmarks on the planet that a person wrote for their places. The game's random name maker made the others."""
+    with open(HAND_WRITTEN, encoding="utf-8") as fh:
+        return {r["new"] for r in json.load(fh)["renames"]}
+
+
+def name_marks(w, called, names, spares, islands=(), by_hand=()):
     """[(name, where the name comes from)], one for each called-out mark, in the order of `called`. No name is given twice.
     1. the name written for this tile and kind, when the biome is still the one that it was written for;
-    2. the name that the tile carries on this planet (a place that has a name keeps it);
+    2. the name that the tile carries on this planet, when a person wrote it: it is in `by_hand`, or an earlier stamp put a name
+       of our own lists for this kind and biome there. A name of the game's random name maker never stays: it often names another thing than the mark;
     3. the names left over go with their place to its new tile: same kind, same biome, the nearest pair first;
     4. a spare name of the kind, for this biome or else for any; 5. '' when all are used up (check_names stops)."""
     out, used = [None] * len(called), set()
@@ -350,9 +360,11 @@ def name_marks(w, called, names, spares, islands=()):
             give(k, lone[t], "the island")
         elif r and r["biome"] == w.T[t].biome:
             give(k, r["name"], "written for this tile")
-    for k, (key, _, _, _, kept) in enumerate(called):
-        if kept.casefold() != TITLE[key].casefold():       # a landmark with no name of its own shows its kind
-            give(k, kept, "on the tile today")
+    by_hand = {n.casefold() for n in by_hand}
+    ours = {(r["name"].casefold(), r["kind"], r["biome"]) for r in list(names) + list(spares)}
+    for k, (_, t, _, _, today) in enumerate(called):
+        if today.casefold() in by_hand or any((today.casefold(), kinds[k], b) in ours for b in (w.T[t].biome, "any")):
+            give(k, today, "on the tile today")
     pairs = []
     for r in names:
         for k, (_, t, _, _, _) in enumerate(called):
@@ -476,7 +488,7 @@ def main():
         print("names.csv is not in %s: the marks get no name" % HERE)
         named = [("", "")] * len(called)
     else:
-        named = name_marks(w, called, names, read_rows("names_spare.csv") or [], islands)
+        named = name_marks(w, called, names, read_rows("names_spare.csv") or [], islands, hand_written_landmark_names())
         check_names(w, called, named)
     when = [shown(w, key, t) for key, t, _, _, _ in called]
     after_m, after_l = collections.Counter(), collections.Counter()
@@ -521,7 +533,7 @@ def main():
 
     with open(os.path.join(out_dir, "called_out_tiles.csv"), "w", newline="", encoding="utf-8") as fh:
         wr = csv.writer(fh)
-        wr.writerow(["idea", "tile", "biome", "hills", "arc_from_sun", "mutators", "landmark", "name_kept", "holds_it_today", "name", "name_from", "shown"])
+        wr.writerow(["idea", "tile", "biome", "hills", "arc_from_sun", "mutators", "landmark", "name_today", "holds_it_today", "name", "name_from", "shown"])
         for (key, t, muts, lmdef, name), (new, source), seen in zip(called, named, when):
             holds = all(m in T[t].mutators for m in muts if m != "Harbor")
             wr.writerow([TITLE[key], t, T[t].biome, P.HILLS[T[t].hills], "%.1f" % w.p.arc(t), ";".join(muts), lmdef or "", name, "yes" if holds else "no", new, source, seen])
