@@ -1355,6 +1355,17 @@
    }
   },
   {
+   "statement": "A water well stands only where the land shows a water table: near natural bodies of water, never in deserts. It gives a little, runs dry, and needs time to refill: \"So a small, steady lifeline it is. No huge aquifers waiting to be found.\" (2026-12-29) [SAID:2981]",
+   "sources": {
+    "SAID:2981": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T03:17:08Z\", \"eid\": \"S20261230T031708Z-df2e\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T031708Z-df2e\", \"session\": \"07c0c3fe-404a-4abb-ab7f-fde25dc3a190\", \"source\": \"typed\", \"words\": \"The well should occur only where there's reasonably any sign of a water table at all. So near natural bodies of water is a no brainer. But in deserts and such? No way. Look up some realistic locations of wells in real life and where they make sense, and I can imagine that they would produce briefly then stop and need time to refill. I remember in Wisconsin there was a farm with well water, and we could only shower once per hour because it needed time to refill. So a small, steady lifeline it is. No huge aquifers waiting to be found.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Freakish growth and thunderstorms sustain a standing burn across the Pyrelands savanna. Intense steam can drive brief violent rain, always accompanied by lightning. [HISWORDS:707] [WORLD:39-42]",
    "sources": {
     "HISWORDS:707": {

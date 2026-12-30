@@ -101,6 +101,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Two kinds of river leave the mountains round the Scald: "Two kinds." A red river forms "by the rain itself sliding down the outside of the mountains surrounding the Scald"; it begins on the Contagion in the high mountains, is stained red, and turns clear as it flows. A boiling river pours straight out of the Scald "through low gaps between the mountains", and it is never red: such rivers "stay clean by virtue of their temperature" (2026-12-29). [HISANSWER:14]
 - The flow of water round the planet closes high up: "the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator, closing the planetary flow cycle". The mountaintops in that stream lie under "semi-continual clouds" (2026-12-29). [HISANSWER:24]
 - Pollution on the map of the world lies "near Junker territories due to their hydrocarbon-based technology", and in a light amount on Wastes that are near a source, "but not natively"; "It may flow downriver from polluted areas as well" (2026-12-29). [HISANSWER:34]
+- A water well stands only where the land shows a water table: near natural bodies of water, never in deserts. It gives a little, runs dry, and needs time to refill: "So a small, steady lifeline it is. No huge aquifers waiting to be found." (2026-12-29) [SAID:2981]
 
 ## Fire
 
