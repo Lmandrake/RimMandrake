@@ -402,11 +402,27 @@ def t_a_drawing_that_failed_is_asked_for_again():
     check("the second round is filed", pending(st) == ["wish_inhabited_water_tank_r2"], f"{pending(st)} {r}")
 
 
+def none_left_out(tests) -> None:
+    left_out = sorted({n for n in globals() if n.startswith("t_")} - {t.__name__ for t in tests})
+    check("main() runs every test of this file", not left_out, str(left_out))
+
+
 def main() -> int:
     global ROOM
     with tempfile.TemporaryDirectory() as ROOM:
         vanilla_human(Path(ROOM) / "vanilla")
-        for t in [f for n, f in globals().copy().items() if n.startswith("t_")]:        # every one: a hand-kept list left three out
+        tests = (t_an_empty_queue_takes_a_builders_wish, t_a_plant_is_drawn_and_judged_by_its_own_text,
+                  t_a_text_that_was_made_to_fit_the_picture_is_not_the_plant, t_a_plant_that_nobody_can_look_up_is_named_not_drawn,
+                  t_a_wish_is_filed_once, t_no_open_wish_says_so,
+                  t_a_list_without_its_json_is_named, t_the_feeders_own_lists_come_first, t_a_broken_list_stops_no_other,
+                  t_the_cap_counts_drawings, t_the_first_wish_of_each_run_goes_before_any_second,
+                  t_a_change_keeps_the_picture_it_changes, t_a_fault_of_form_is_named, t_a_letter_waits_for_the_last_drawing_of_the_run,
+                  t_a_letter_waits_for_an_unfiled_wish, t_a_letter_waits_when_filing_a_retry_fails,
+                  t_no_judge_is_no_verdict, t_a_changed_picture_that_drifted_is_put_back_in_its_place, t_a_run_gets_one_letter, t_a_picture_is_delivered_once,
+                  t_a_refused_drawing_is_asked_for_again_with_the_words_of_the_judge, t_after_the_last_round_the_letter_says_refused,
+                  t_a_drawing_that_failed_is_asked_for_again)
+        none_left_out(tests)
+        for t in tests:
             print(t.__name__)
             t()
     print(f"\n{'FAILED ' + str(len(FAILS)) if FAILS else 'ALL PASS'}")
