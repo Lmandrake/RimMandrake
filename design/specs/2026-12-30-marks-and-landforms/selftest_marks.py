@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import build as B       # noqa: E402
+import maps             # noqa: E402
 import pages            # noqa: E402
 
 FAILS = []
@@ -197,6 +198,33 @@ def the_famous_and_the_roadside_show_from_the_start():
     chk(got == ["famous", "found", "road", "found"], "an oasis, ruins far from a road, ruins beside a road of the day side, ruins on a road of the dark side: %s" % got)
 
 
+def every_called_out_kind_has_its_colour_and_word_on_the_map():
+    """maps.draw() runs with the picture writing stubbed, once for each kind that build.py can place."""
+    seas = {1: B.P.TWILIGHT, 2: B.P.GREY, 3: "RM_TheScald"}
+    w = with_world([B.P.Tile(k, seas.get(k, B.I.W)) for k in range(40)])
+    hand = {i["key"] for i in B.I.IDEAS if i["cls"] == "CALLED OUT" and i["rule"] == "keep_today" and i["mutators"]}
+    kinds = set(B.CALLED) | hand | {B.KEY[r["kind"]] for r in B.read_rows("islands.csv")}
+    dots, legends, faults = [], {}, []
+    keep = maps.dots, maps.legend, maps.flatmap.discs, maps.flatmap.close, maps.flatmap.beside
+    maps.dots = lambda w, path, marks, radius: dots.extend(marks)
+    maps.legend = lambda path, title, items: legends.update({os.path.basename(path): items})
+    maps.flatmap.discs = maps.flatmap.close = maps.flatmap.beside = lambda *a, **k: None
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            for kind in sorted(kinds):
+                del dots[:]
+                try:
+                    maps.draw(w, {"coast": {}, "relief": {}}, [(kind, 0, [], None, "")], tmp)
+                except KeyError as e:
+                    faults.append("%s: no entry for %s" % (kind, e))
+                    continue
+                if len(dots) != 1 or dots[0][1] not in [c for c, _ in legends["marks_after.png"]]:
+                    faults.append("%s: its dot colour is not in the key" % kind)
+    finally:
+        maps.dots, maps.legend, maps.flatmap.discs, maps.flatmap.close, maps.flatmap.beside = keep
+    chk(len(kinds) > len(B.CALLED) and not faults, "maps.draw gives each of the %d placeable kinds a dot whose colour the key names: %s" % (len(kinds), faults))
+
+
 CANON = re.compile(r"sarlacc|\b(jawa|hutt|tusken|sith|jedi|krayt|bantha|wookiee|rakatan?|tatooine|dewback|droid|sandcrawler|twi'?lek|geonosian|stormtrooper)s?\b", re.I)
 
 
@@ -251,7 +279,7 @@ if __name__ == "__main__":
     for test in (the_quarry_goes_to_the_tile_that_holds_a_quarry, a_confluence_has_its_row,
                  how_often_counts_tiles_and_what_leaves_names_the_called_out_kinds, a_name_goes_with_its_place,
                  an_island_of_the_file_keeps_its_mark, the_famous_and_the_roadside_show_from_the_start,
-                 the_names_and_the_islands_of_the_plan_hold):
+                 the_names_and_the_islands_of_the_plan_hold, every_called_out_kind_has_its_colour_and_word_on_the_map):
         try:
             test()
         except Exception as e:                       # a crash is a failed test, and the others still run
