@@ -71,7 +71,7 @@ for n in names:
     a = cv2.imread(f'tex/{look}_{n}.png')[..., :3].astype(np.float32)
     if a.shape[:2] != (1254, 1254): a = cv2.resize(a, (1254, 1254), interpolation=cv2.INTER_AREA)
     a = flatten(a, .85)
-    o = dunes(a) if n == 'RM_Stillsand' else whole(a) if n in ('Hills', 'Mountains') and look in ('Relief', 'Chart') else quilt(a)
+    o = dunes(a) if n == 'RM_Stillsand' else whole(a) if n in ('Hills', 'Mountains') and look == 'Chart' else quilt(a)
     if (look, n) in WASH: o = np.stack([gf(o[..., i], WASH[look, n], mode='wrap') for i in range(3)], -1)*.75+o*.25     # single crowns become soft patches of paint
     sat, con = calm(look, n); y = o.mean(-1, keepdims=True); m = o.reshape(-1, 3).mean(0); o = y+(o-y)*sat; o = m+(o-m)*con if con != 1 else o
     want, k = colour(look, n)

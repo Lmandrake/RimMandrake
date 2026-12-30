@@ -11,14 +11,16 @@ The files stand under `src/RimMandrake/BiomesShell/Textures/World/Looks/<Look>/`
 | `Chart/Paper.dds` | The paper grain of the explorer's chart |
 
 - The composer ships these files to `WorldLooks/<Look>/` of the mod, outside `Textures/`, so that the game loads only the chosen look (`boundary.md`).
-- The size of one repeat, in tile widths, is in `method/looks.py` (`base` and `crisp`): ground 9.5 to 10.5, hills 12, mountains 14.5.
+- The size of one repeat, in tile widths, is in `src/RimMandrake/BiomesShell/WorldLooks/looks.xml`; `method/looks.py` holds the numbers of the offline pictures only.
+- A form fills 320 of the 512 px of its cell, centred.
+- The ranges of Low sun are those of the first trial: the live judge took them over two new versions. They are mirrored mosaics, so a pattern shows when many repeats are in view.
 - In `landform_sheets.json`, `keeps_own_colour` marks open water and lava: draw the form with no tint. `coast` marks a form whose bottom edge looks to the sea.
 - The layout of the sheets never changes, and no cell stands empty for long: a form that is not drawn yet borrows the nearest drawn form or is clear. `python3 method/atlas.py` prints which.
 
 ## Why DDS
 
 - The game loads a `.dds` file without decoding and without a second compression, and its size on disk is its size in video memory.
-- Ground is BC1 (2.8 MB each), ranges and sheets are BC3 (5.6 MB each). The game makes the same two formats from a PNG, so a PNG would look the same and be 3 times as large on disk.
+- Ground and paper are BC1 (2.8 MB each), ranges and sheets are BC3 (5.6 MB each). The game makes the same two formats from a PNG, so a PNG would look the same and be 3 times as large on disk.
 - The rows stand bottom-up in the file. The proof is `AnimalEar.dds` beside `AnimalEar.png` in Workshop mod 1677616980: the two match only when the DDS is turned upside down.
 - The game gives a DDS no anisotropic filter (`ModDdsLoader`), and gives a PNG level 2. For a globe seen at a flat angle, set `anisoLevel` on the texture in code.
 - A full look is 24 ground files, 2 ranges and 5 sheets: 106 MB on disk and in video memory. Only the chosen look is in video memory; the four looks together are about 425 MB on disk.
@@ -29,8 +31,8 @@ The files stand under `src/RimMandrake/BiomesShell/Textures/World/Looks/<Look>/`
 
 One look, from nothing, with `PYTHONPATH` on `method/` and the work folder as the current folder:
 
-1. `draw.py <Look> <name>` for each name: one drawing through the one Codex door. The texts are in `drawtexts.py`; the colour and the land of a biome come from its Truestore page.
-2. `finish_tex.py <Look>`: a drawing becomes a seamless master. The master is a quilt of 16 pieces, never mirrored: a mirrored mosaic shows diamonds from far away. The colours are in `looks_colour.py`.
+1. `draw.py <Look> <name>` for each name: one drawing through the one Codex door. The texts are in `drawtexts.py`; the colour and the land of a biome come from its Truestore page. A range of the other looks is painted over a range of Orbit: a new drawing shows its peaks in profile, and the game turns the picture, so the slopes read as fur.
+2. `finish_tex.py <Look>`: a drawing becomes a seamless master, and its mean colour moves to the colour of its biome (`rgb()` in `looks_colour.py`). A master is a quilt of 16 pieces, never mirrored: a mirrored mosaic shows diamonds from far away. Dunes and the ranges of the chart are one whole drawing, because pieces break long ridges.
 3. `atlas.py <old style> <Look>`: the five landform sheets.
 4. `tiled.py <Look> <out.jpg>`: each master 3 by 3. Look here for visible repeats.
 5. `many.sh <Look> <view>...`: composed views (`JOBS=2` at most: one view takes 2.75 GB of memory). Then `judge_look.sh`: a judge that made none of it compares them with the painting; its words go to `judge_<Look>.md`.
