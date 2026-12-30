@@ -17,6 +17,8 @@ Now detached_helper.finish asks `decide`:
     repair would add no fact, and the readers read the result as it stands.
   - an OK form, a form NOT READ (no template line at all, or the check broke) and a run that did not end by itself
     are not resumed.
+When that session began on another account than the live one, the step starts a fresh run whose brief holds the ended
+run's last message whole (fresh_brief; detached_helper.fresh_for_account decides).
 A run whose work a left-open continuation carries on is not resumed for its form: the continuation writes the RESULT
 again, and its own end is checked.
 
@@ -114,6 +116,17 @@ def brief(rec, plan):
     ]) + "\n"
 
 
+def fresh_brief(rec, plan, why):
+    """-> the prompt when the ended run's session may not be resumed (it began on another account): the same form-only
+    work, with the ended run's last message whole, the one source of its facts."""
+    said = DH.run_report(rec).strip()
+    return ("This is a FRESH session, not a resume: %s. The run that ended is `your run` below, and you have no memory of "
+            "its work. Take each fact from its last message, which follows the instructions whole. A fact that is not "
+            "there is written as the template says for a reading you could not take.\n\n" % why) + brief(rec, plan) + (
+        "\n---- the last message of %s, verbatim ----\n%s\n---- end of the last message ----\n" % (
+            rec.get("unit"), said or "(UNMEASURED: its result file holds no message)"))
+
+
 def step_argv(rec):
     """The step as its own unit (--no-block): finish runs inside the run's ExecStopPost, so the launch, which may wait
     for the clone's return, runs in the step unit and never inside finish (as left_open_continue.kick_argv)."""
@@ -196,7 +209,7 @@ def run(unit, now=None, launch_fn=None, projects=None, log_path=None, root=None)
             rec.get("seat"), rec["item"], brief(rec, p), rec.get("model"), rec.get("max_s") or "none",
             rec.get("budget_usd") or 0.0, now=now, env=env or None, extra=extra,
             skip_launch_checks="form repair of %s: the same work, whose launch checks already ran" % unit,
-            resume_session=sid, projects=projects)
+            resume_session=sid, projects=projects, fresh_brief=lambda why, clone: fresh_brief(rec, p, why))
     except Exception as e:  # noqa: BLE001
         code, out = 1, "%s: %s" % (type(e).__name__, e)
     m = re.match(r"DETACHED (\S+)", str(out or ""))
@@ -206,9 +219,11 @@ def run(unit, now=None, launch_fn=None, projects=None, log_path=None, root=None)
         p.pop("claim", None)
         rec["form_repair"] = p
         DH.write_record(rec, root)
-        miss = _say("%s on %s ended with its RESULT faulty in form (%s); its session %s resumed once as %s, for the "
-                    "form only. A second faulty form is logged and not resumed."
-                    % (unit, rec["item"], p.get("form"), sid, m.group(1)), now, log_path)
+        other = DH.started_fresh(out)
+        how = "a fresh run started once" if other else "its session %s resumed once" % sid
+        miss = _say("%s on %s ended with its RESULT faulty in form (%s); %s as %s, for the form only%s. A second faulty "
+                    "form is logged and not resumed." % (unit, rec["item"], p.get("form"), how, m.group(1),
+                                                         " (%s)" % other if other else ""), now, log_path)
         return {"act": "resumed", "new": m.group(1), "why": p.get("why", "") + miss}
     return _refused(unit, rec, p, " ".join(str(out).split()), now, log_path, root)
 

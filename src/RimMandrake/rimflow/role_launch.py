@@ -964,7 +964,7 @@ def session_part(rs, run, tok, res):
     claude result of a resumed session is the whole session so far (detached_helper.own_part, 26 of 26); a transcript
     measure and a spend_watchdog stop already count this launch only: the run keeps the session's total (the earlier
     total plus its own part), so a later resume of the same session is charged its own part only. None = UNMEASURED."""
-    if not run.get("resume_of") or tok is None:
+    if not run.get("resume_of") or run.get("resumed_fresh") or tok is None:    # a fresh start holds its own turns only
         return tok
     import detached_helper as DH
     had = [r.get("session_tokens") if finite(r.get("session_tokens")) else r.get("tokens")
@@ -2307,7 +2307,7 @@ def launch_role(role, a):
     if model != role["model"]:
         role = dict(role, model=model)
     if a.get("resume"):                       # account_death: the cut-off run's session, continued
-        role = dict(role, resume_session=a["resume"])
+        role = dict(role, resume_session=a["resume"], resume_of=a.get("resume_of"))
     if not a.get("run_now"):
         return role
     out = dict(role, enabled=True)
@@ -2672,6 +2672,37 @@ def prepare_clone(role, runner=subprocess.run, level=None):
     return {"refused": None, "lv": lv}
 
 
+def fresh_for_account(role, msg, root):
+    """A role run asked to resume a session: whose account is it? -> (role, msg, "") when the session began on the account
+    this run starts on. Else the run starts FRESH: (role without the session, the first run's task after a note, the line
+    that says so), or (None, None, why) when the first run's task cannot be read. Claude Code refuses to resume a session
+    of another account, and resume_due goes at once exactly when the account changed."""
+    import detached_helper as DH
+    import stop_resume as SR
+    utils = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils")
+    if utils not in sys.path:
+        sys.path.append(utils)
+    import account_route
+    sid = role["resume_session"]
+    transcript = DH.find_transcript(sid)
+    why, _account = account_route.resume_elsewhere(transcript)
+    if why is None:
+        return role, msg, ""
+    line, task = DH.FRESH_LINE % (sid, why), ""
+    try:
+        with open(prompt_path(run_paths(root, role["resume_of"])[0]), encoding="utf-8") as f:
+            task = f.read()
+    except (OSError, KeyError, TypeError):
+        task = (SR.opening(transcript)[2] if transcript else "") or ""
+    if not task.strip():
+        return None, None, "%s; NOT launched: the task text of run %s cannot be read" % (line, role.get("resume_of"))
+    msg = ("Your earlier run %s was cut off by the account. This is a FRESH session with no memory of it (%s). Its task "
+           "follows whole. First read `git status`, `git log --oneline -15` and the notes of the item: do not do again "
+           "what that run finished. Then do the rest of the task.\n\n---- the task ----\n%s" % (
+               role.get("resume_of"), why, task))
+    return dict(role, resume_session=None, pre_launch=None), msg, line
+
+
 def launch(role, unit, msg, root, claude, runner=subprocess.run, level=None):
     """-> (ok, out, run-record fields). Starts the transient unit and returns at once. ok False only when
     systemd-run itself said no; a raise (a timeout) leaves the caller's run record in place, since the unit may be up.
@@ -2691,6 +2722,11 @@ def launch(role, unit, msg, root, claude, runner=subprocess.run, level=None):
             agent_runner.quota_gate()
         except agent_runner.Refused as e:
             return False, str(e), {}
+    resumed_fresh = ""
+    if role.get("resume_session"):
+        role, msg, resumed_fresh = fresh_for_account(role, msg, root)
+        if role is None:
+            return False, resumed_fresh, {}
     session = role.get("resume_session") or str(uuid.uuid4())     # claude -p --resume keeps the session id
     # a real launch owns a TMPDIR (run_tmp.py; TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP); a test's fake runner makes no dir
     tmpdir = run_tmp.prepare(unit) if runner is subprocess.run else None
@@ -2709,7 +2745,10 @@ def launch(role, unit, msg, root, claude, runner=subprocess.run, level=None):
         "; its clone's stranded ledger commit(s) landed: %s" % ", ".join(lv.get("landed") or []) if lv["state"] == "landed"
         else "; its clone could not be checked for stranded commits (%s: %s), the unit's ./sync decides" % (
             lv["state"], lv.get("why")))
+    if resumed_fresh:
+        said += "; " + resumed_fresh
     return True, "unit %s started (scope %s)%s" % (unit, scope, said), {
+        **({"resumed_fresh": resumed_fresh} if resumed_fresh else {}),
         "out": out, "err": err, "scope": scope, "marker": unit,
         "runner": role.get("runner", "claude"),
         "model_id": (role.get("codex_model") or os.environ.get("CODEX_MODEL") or "config")

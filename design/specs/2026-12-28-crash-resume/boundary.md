@@ -35,7 +35,9 @@ Two parts serve each stop, an account stop too, with their tests in `src/RimMand
   its clone's transcript when the record holds none), its own clone with the unpublished work in it, its first model,
   budget cap, time limit, effort, mods and direct line. The account that was picked, and a one-time pass
   (`despite_off`, `despite_load`), are not carried. The old record gives the clone to the new run, whose return gives it
-  back to the pool. The note says that the machine crashed and states no spend.
+  back to the pool. The note says that the machine crashed and states no spend. When the live account is not the
+  session's, the run starts fresh in the same clone from its first brief and its progress record
+  (`design/specs/2026-12-20-per-process-accounts/boundary.md`, a-resume-on-another-account-starts-fresh).
 - **a-crashed-run-is-resumed-once-for-each-boot.** Later passes start nothing. When the next crash kills the resumed run,
   that run is resumed from its own record.
 - **a-run-whose-finish-never-ran-is-finished-as-killed-first.** A record still `launching` or `running` gets its finish

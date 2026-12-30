@@ -55,6 +55,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.append(os.path.join(os.path.dirname(HERE), "Utils"))       # account_route
+import detached_helper as DH  # noqa: E402
 import refusal_contract as RC  # noqa: E402
 import spend_watchdog  # noqa: E402  (the hard spend stop, from outside the agent; owner 2026-11-16)
 
@@ -394,6 +396,12 @@ def _call(argv, d, runner):
     return so, res, None
 
 
+def _other_account(session):
+    """-> why the re-ask may not resume the first answer's session (account_route.resume_elsewhere), or None."""
+    import account_route
+    return account_route.resume_elsewhere(DH.find_transcript(session))[0]
+
+
 def judge(c, d, runner=None):
     """One fresh Opus judge on one staged case, its refusal record checked as production checks it. -> (got, detail)."""
     import role_models as RM
@@ -427,9 +435,17 @@ def judge(c, d, runner=None):
     if redo or refs:
         errs = contract_errors(so, g)
         if errs and res.get("session_id"):   # the brief: a malformed record is re-asked once with its errors
-            argv = list(base) + ["--resume", res["session_id"]]
-            argv[2] = ("refusal_contract.py refused your record:\n%s\nAnswer again with the whole corrected file."
-                       % "\n".join("- " + e for e in errs[:40]))
+            again = ("refusal_contract.py refused your record:\n%s\nAnswer again with the whole corrected file."
+                     % "\n".join("- " + e for e in errs[:40]))
+            other = _other_account(res["session_id"])
+            if other:       # the plan switched the account between the two calls: the resume would die
+                detail["reask_fresh"] = DH.FRESH_LINE % (res["session_id"], other)
+                argv = list(base)
+                argv[2] = "%s\n\nThis is a FRESH session. An earlier answer to this same task was:\n%s\n\n%s" % (
+                    prompt(d, c["id"]), json.dumps(so, indent=1), again)
+            else:
+                argv = list(base) + ["--resume", res["session_id"]]
+                argv[2] = again
             so2, res2, err2 = _call(argv, d, runner)
             detail["cost_usd"].append(res2.get("total_cost_usd"))
             detail["weighted_tokens"].append(_tokens(res2, model))

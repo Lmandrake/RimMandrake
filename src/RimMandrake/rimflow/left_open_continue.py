@@ -51,7 +51,8 @@ the applicable limit, whatever the time since it ended; the prompt is then the h
 uses the control store's `context.checkpoint_resume_max_tokens` and waits for the new-run account gate. A larger (or unreadable)
 context starts FRESH when the run left a progress record (PROGRESS: or LEFT OPEN: notes on its item since its chain
 began): the brief is the header, that record and the previous brief, and the record names why (continue_fresh_why).
-With no progress record it resumes anyway, so nothing is lost (continue_resume_why). The Conductor's manual
+With no progress record it resumes anyway, so nothing is lost (continue_resume_why). A session that began on another
+account than the new run's is never resumed: the launch starts fresh (detached_helper.fresh_for_account). The Conductor's manual
 `detached_helper.py launch --resume` follows the same rule (conductor_resume). Boundary:
 design/specs/2026-11-21-live-sitting-context-burn/boundary.md (RIMMANDRAKE_STOP_RESUME_REWRITING_CONTEXT_A_MILLION_AT_ONCE).
 A blind role never resumes a judgement: a judge, reader, examiner, challenger or coverage
@@ -780,19 +781,53 @@ def conductor_resume(session, item, brief, projects=None, reader=None, env=None)
     resume, why = whole_or_fresh(DH.context_tokens(t), progress)
     if resume:
         return {"session": session, "brief": brief, "extra": {"continue_resume_why": why}, "line": ""}
-    orig = brief_of(mine[0])          # the session's first run holds the original brief; a resume's is its short prompt
-    rest = progress_block(progress)
-    if orig.strip():
-        rest += "\n---- the previous run's brief ----\n" + orig.rstrip() + "\n"
     new = {"item": item, "env": env}
+    text = _fresh_text(new, session, item, brief, why, brief_of(mine[0]), progress)
+    return {"session": None, "brief": text, "env": new["env"], "line": DH.FRESH_LINE % (session, why),
+            "extra": {"continue_how": "fresh", "continue_fresh_why": why, "resume_converted_from": session}}
+
+
+def _fresh_text(new, session, item, brief, why, orig, progress, unread=""):
+    """The brief of a fresh start in place of a resume: the brief given, what stands, the progress record and the
+    session's first brief. new: {"item", "env"}, whose env gets a fresh-start role (DH.mark_fresh)."""
+    rest = "\n---- the previous run's brief ----\n" + orig.rstrip() + "\n" if orig.strip() else ""
     role = DH.mark_fresh(new, brief + "\n\n" + rest, session)
+    if role:        # a judge or a reader starts with no history of the item (mark_fresh)
+        progress = []
+    rest = progress_block(progress) + rest
     packet_hint = "" if role else (" and the ITEM PACKET below (no packet, or a part left out: `python3 "
                                    "src/RimMandrake/rimflow/cli.py show %s`)" % item)
-    text = (brief.rstrip() + "\n\nThis is a FRESH session, not a resume of session %s (%s). Your clone stands on "
-            "origin/main. First read `git log --oneline -15`%s; do not redo work that is already published. Then carry on "
-            "from the progress record below.\n\n" % (session, why, packet_hint)) + rest
-    return {"session": None, "brief": text, "env": new["env"], "line": "FRESH instead of --resume %s: %s" % (session, why),
-            "extra": {"continue_how": "fresh", "continue_fresh_why": why, "resume_converted_from": session}}
+    return (brief.rstrip() + "\n\nThis is a FRESH session, not a resume of session %s (%s). Your clone stands on "
+            "origin/main, or holds the unpublished work of that session (read `git status`). First read `git log "
+            "--oneline -15`%s; do not redo work that is already published. Then carry on %s.\n\n" % (
+                session, why, packet_hint, "from the progress record below" if progress else
+                "with the work of the brief below; that session left no progress record that could be read" +
+                (" (%s)" % unread if unread else ""))) + rest
+
+
+def saved_progress(item, runs, clone):
+    """-> (the PROGRESS: and LEFT OPEN: notes that the chain of `runs` (oldest first) left on `item`, why unread or "").
+    clone: the new run's, on origin/main. The launcher's own clone can be older than the note (2026-12-29: a note
+    published 7 minutes before was missing from a brief)."""
+    if not runs:
+        return [], "no run record holds the session"
+    got = DH.read_item(clone, item)
+    if not isinstance(got, dict):
+        return [], "the notes of %s could not be read" % item
+    items = [item] + [x for x in (runs[0].get("continue_root_item"), runs[0].get("item")) if x and x != item]
+    return progress_record(got.get("notes"), items, chain_start(runs[0])), ""
+
+
+def fresh_text(session, item, brief, why, clone, env=None):
+    """The brief of a launch that was asked to resume `session` and may not (another account): the brief given, the
+    session's progress record, the brief its first run had."""
+    try:
+        runs, unread = DH.session_records(session), ""
+    except OSError as e:
+        runs, unread = [], "the run records are unreadable (%s)" % e
+    progress, unread2 = saved_progress(item, runs, clone)
+    return _fresh_text({"item": item, "env": env}, session, item, brief, why, brief_of(runs[0]) if runs else "",
+                       progress, unread or unread2)
 
 
 def record_says(rec, p):
@@ -1061,7 +1096,8 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
                              rec.get("max_s") or "none", rec.get("budget_usd") or 0.0, now=now,
                              env=env or None, clone=SR.given_clone(rec), extra=x,
                              skip_launch_checks=("continuation of %s: the same work, whose launch checks already ran"
-                                                 % unit) if p["target"] == rec.get("item") else None, **kw)
+                                                 % unit) if p["target"] == rec.get("item") else None,
+                             fresh_brief=lambda why, clone: written(False), **kw)
         except Exception as e:  # noqa: BLE001
             return 1, "%s: %s" % (type(e).__name__, e)
     code, out = go(sid, fresh_why)
@@ -1072,6 +1108,9 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
     rec.pop("continue_claim", None)
     if code and str(out).startswith("refused: " + DH.GATE):
         return wait_for_account(rec, now, out, root)
+    other = DH.started_fresh(out) if sid else None
+    if other:           # the launch found the session on another account and started fresh
+        sid, fresh_why = None, other
     m = re.match(r"DETACHED (\S+)", out or "")
     if code == 0 and m:
         rec.update(continued_by=m.group(1), continued_at=now)

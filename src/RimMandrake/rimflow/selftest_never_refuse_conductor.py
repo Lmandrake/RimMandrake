@@ -25,6 +25,7 @@ CLI = os.path.join(HERE, "cli.py")
 sys.path.insert(0, HERE)
 TMP = tempfile.mkdtemp(prefix="selftest-never-refuse-")
 os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "control.db")
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")     # never the live account route (account_route.route_file)
 os.environ["RM_CONTROL_MODS"] = "Graffiti"
 os.environ["RM_CONTROL_TICK_UNIT"] = ""
 os.environ["RM_CONTROL_CONCEPTS"] = os.path.join(TMP, "concepts")

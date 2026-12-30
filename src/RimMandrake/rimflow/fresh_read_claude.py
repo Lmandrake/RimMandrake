@@ -124,7 +124,9 @@ def repair_with_claude(root, store, records, hand=None, runner=subprocess.run):
     """Continue the sealed reader session with tools, in the caller's clone, which the reader publishes from. The sealed
     transcript is carried into the clone's session folder first (`claude --resume` finds a session by its working folder).
     The repair prompt, the stamp check and the flag checks are those of the other repairs (beside.repair_prompt,
-    beside.finish_repair); `claude -p --resume` keeps the session id, so the repair is the sealed session's."""
+    beside.finish_repair); `claude -p --resume` keeps the session id, so the repair is the sealed session's.
+    When the account of the sealed session cannot be told or cannot carry a process, the resume would die: a FRESH Claude
+    session repairs from the sealed findings in the prompt, and its own id is the stamp that the check asks for."""
     record, = records
     findings = beside.repair_findings(record)
     sha = record["commit"]
@@ -142,8 +144,19 @@ def repair_with_claude(root, store, records, hand=None, runner=subprocess.run):
     for var in MAKER_VARS:
         env.pop(var, None)
     import account_route            # Utils: a resume runs on the account the sealed session ran on
-    env = account_route.resume_env(env, transcript)
-    argv = [claude_exe(), "-p", "--resume", record["session"], "--model", launch_model(model),
+    session_args = ["--resume", record["session"]]
+    resumed = account_route.resume_env(env, transcript)
+    if resumed is None:
+        fresh = str(uuid.uuid4())
+        why = "the account of that session cannot be read, or cannot carry a run on this machine"
+        print("Claude repair: " + DH.FRESH_LINE % (record["session"], why), file=sys.stderr)
+        prompt += ("\nThis is a FRESH session, not a resume of the reader session %s (%s). You did not make the fix. "
+                   "The sealed findings above are the whole judgment: read the named files at %s before you repair.\n"
+                   % (record["session"], why, sha))
+        session_args, record = ["--session-id", fresh], dict(record, session=fresh)
+        resumed = dict(env, CLAUDE_SESSION_ID=fresh)
+    env = resumed
+    argv = [claude_exe(), "-p", *session_args, "--model", launch_model(model),
             "--dangerously-skip-permissions", "--output-format", "json", *title_args("Fresh read repair", findings),
             *effort_args(model)]
     result = run_claude(runner, argv, "Claude repair (claude)", cwd=str(root), env=env, input=prompt,

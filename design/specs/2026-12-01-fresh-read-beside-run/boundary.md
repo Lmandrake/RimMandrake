@@ -139,7 +139,9 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   (`detached_helper.carry_session`), resumes that session (`claude -p --resume`, which keeps the session id) with tools in
   the caller's clone, with the maker marker `CLAUDE_SESSION_ID` set to the reader's session so `./publish` stamps the
   repair as the reader's, and gives the answer to `finish_repair` like the other two. A session with no transcript here is
-  COULD NOT LOOK and the finding stays sealed.
+  COULD NOT LOOK and the finding stays sealed. The resume runs on the account of the sealed session. When that account
+  cannot be read or cannot carry a run, a FRESH Claude session repairs from the sealed findings in the prompt, and the
+  stamp that is checked is its own session id.
 - **a-sealed-record-names-the-provider-and-model-that-read.** The sealed decision carries `reader: {provider, model}`.
   A decision sealed by Gemini or Claude clears the debt as one sealed by Codex does; a record with no reader name is Codex's.
 - **the-repair-goes-back-to-the-reader-that-sealed.** The repair resumes the sealed session of the provider that read

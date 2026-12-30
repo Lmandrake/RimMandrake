@@ -22,9 +22,14 @@ a voided judge and the hard-stop recovery of runs that never wrote a result have
 
 ## Promises
 
-- **a-checkpoint-resumes-on-the-next-account.** A LEFT OPEN continuation waits during a drain. The existing wait
-  sweep releases it when the gate opens. The successor binds the new account and uses the original session ID
-  with a copied transcript if the measured context is below the current checkpoint line. A second step does not launch another successor.
+- **a-checkpoint-starts-fresh-on-the-next-account.** A LEFT OPEN continuation waits during a drain. The existing wait
+  sweep releases it when the gate opens. The successor binds the new account and starts fresh from the checkpoint and the
+  first brief, because Claude Code refuses to resume a session of another account
+  (`design/specs/2026-12-20-per-process-accounts/boundary.md`, a-resume-on-another-account-starts-fresh). A second step
+  does not launch another successor.
+- **a-checkpoint-resumes-on-its-own-account-after-the-wait.** When the gate opens on the account of the session, the
+  successor uses the original session ID with a copied transcript if the measured context is below the current checkpoint
+  line.
 - **an-unusable-checkpoint-starts-fresh.** A missing transcript or a context at the limit with progress starts
   a fresh session with the checkpoint.
 - **a-blind-checkpoint-starts-fresh.** The launch's fresh-role marker, role, stage or brief identifies blind work

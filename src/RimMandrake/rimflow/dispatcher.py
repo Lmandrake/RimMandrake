@@ -1500,18 +1500,29 @@ def recover(cfg, session_id, msg, runner=subprocess.run):
         model = stored["model"]
         effort_lvl = stored["effort"]
     eff = EF.level(model, lvl=effort_lvl, window=window)
+    template, line = list(cfg.get("recover_argv") or DEFAULT_RECOVER), ""
+    import account_route
+    import detached_helper as DH
+    why, _account = account_route.resume_elsewhere(DH.find_transcript(session_id))
+    if why and "--resume" in template:      # Claude Code refuses it: the window starts fresh from its seat's notes
+        line = DH.FRESH_LINE % (session_id, why) + "\n"
+        i = template.index("--resume")
+        del template[i:i + 2]
+        msg = ("%s\nThis is a FRESH session, not a resume (%s). Read the newest handoff of your seat in "
+               "infrastructure/state/handoffs/ first." % (
+                   msg.replace("found dead and resumed in the background", "found dead and started again"), why))
     argv = [a.format(claude=claude_exe(), clone=cfg["clone"], session_id=session_id, name=cfg.get("session_name") or "",
                      model=model, effort=eff, message=msg)
-            for a in (cfg.get("recover_argv") or DEFAULT_RECOVER)]
+            for a in template]
     env = claude_env(cfg["seat"])
     try:
         # budget: danger=a hung recovery command holds the Dispatcher's tick; never reached in the 14 days to 2026-11-24; no
         # budget: record of its run
         r = runner(argv, cwd=cfg["clone"], env=env, capture_output=True, text=True, timeout=120,
                    stdin=subprocess.DEVNULL)
-        return r.returncode == 0, ((r.stdout or "") + (r.stderr or "")).strip()
+        return r.returncode == 0, line + ((r.stdout or "") + (r.stderr or "")).strip()
     except Exception as e:  # noqa: BLE001
-        return False, "%s: %s" % (type(e).__name__, str(e))
+        return False, "%s%s: %s" % (line, type(e).__name__, str(e))
 
 
 def claude_env(seat):
@@ -2112,7 +2123,11 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                             a["released"] = True
                             ok, out = do_recover(cfg, a["session_id"], a["message"])
                             res = ("started: " if ok else "failed: ") + out
-                            st["seats"][a["seat"]].setdefault("recover", {"at": now})["out"] = out
+                            rv = st["seats"][a["seat"]].setdefault("recover", {"at": now})
+                            rv["out"] = out
+                            import detached_helper as DH
+                            if DH.started_fresh(out):       # a new session: any window of the seat proves the recover
+                                rv["session_id"] = None
                     elif a["do"] == "role_launch":
                         role = RL.launch_role(next(r for r in sch["roles"] if isinstance(r, dict) and r.get("name") == a["role"]), a)
                         # the off switch and PAUSE again, now: decide() read them before the ingest.lock wait

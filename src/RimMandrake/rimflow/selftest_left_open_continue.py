@@ -957,10 +957,21 @@ def switched_checkpoint(context, *, fresh_role=None):
     return child, launches[0] if launches else [], sid, checkpoint
 
 
-def t_a_checkpoint_resumes_on_the_next_account():
+def t_a_checkpoint_starts_fresh_on_the_next_account():
+    """2026-12-29: the plan moved new runs from lukas to steven, and Claude Code refused each resume of a lukas session."""
+    import account_route
+    why = "the session began on account old-account, this run is on new-account"
+    with patch.object(account_route, "resume_elsewhere", return_value=(why, "new-account")):
+        child, argv, sid, checkpoint = switched_checkpoint(300000)
+    brief = Path(child["brief_src"]).read_text(encoding="utf-8") if child else ""
+    check("a-checkpoint-starts-fresh-on-the-next-account", argv and "--resume" not in argv and checkpoint in brief
+          and "Read the assigned files." in brief and child.get("continue_fresh_why") == why, str(child)[:600])
+
+
+def t_a_checkpoint_resumes_on_its_own_account_after_the_wait():
     child, argv, sid, _ = switched_checkpoint(300000)
     copied = Path(DH.project_dir(child["clone"], PROJECTS), sid + ".jsonl") if child else None
-    check("a-checkpoint-resumes-on-the-next-account",
+    check("a-checkpoint-resumes-on-its-own-account-after-the-wait",
           child.get("resume_session") == sid and "--resume" in argv and argv[argv.index("--resume") + 1] == sid
           and copied.is_file() and DH.context_tokens(copied) == 300000, str(child.get("continue_fresh_why")))
 
@@ -1463,7 +1474,8 @@ def main():
               t_an_alarm_whose_log_write_failed_is_retried, t_the_alarm_honours_the_run_root,
               t_the_run_end_note_carries_no_spend_sentence, t_a_blind_role_never_resumes,
               t_a_builder_heading_about_blindness_keeps_its_checkpoint,
-              t_a_checkpoint_resumes_on_the_next_account, t_an_unusable_checkpoint_starts_fresh,
+              t_a_checkpoint_starts_fresh_on_the_next_account, t_a_checkpoint_resumes_on_its_own_account_after_the_wait,
+              t_an_unusable_checkpoint_starts_fresh,
               t_a_blind_checkpoint_starts_fresh, t_a_drain_at_launch_parks_the_checkpoint_again,
               t_a_run_stopped_at_an_easy_spot_with_a_left_open_note_is_continued,
               t_a_stop_that_ends_the_work_is_never_continued, t_a_stopped_run_waits_for_the_account_gate_as_a_new_run, t_a_stopped_run_waits_for_its_stop_switch_to_lift,

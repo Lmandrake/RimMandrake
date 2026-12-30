@@ -388,6 +388,38 @@ class ClaudeRepair(Fixture):
             self.assertNotIn(var, kw["env"], var)
         self.assertEqual(record["reader"]["provider"], "Claude")
 
+    def test_a_sealed_session_whose_account_cannot_carry_a_run_is_repaired_by_a_fresh_session(self):
+        import fresh_read_claude as C
+        self.seal({"code.py": {"decision": "TEST GAP", "case": "no check of the output", "repair": "add one"}})
+        seen = {}
+
+        def runner(argv, **kw):
+            seen["argv"], seen["kw"] = argv, kw
+            mine = argv[argv.index("--session-id") + 1] if "--session-id" in argv else self.SESSION
+            (self.root / "test_code.py").write_text("assert True\n")
+            self.git("add", "test_code.py")
+            self.git("commit", "-qm", "claude repair", "-m", "Made-in-session: " + mine)
+            landed = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", landed)
+            return subprocess.CompletedProcess(argv, 0, json.dumps(
+                {"type": "result", "is_error": False, "session_id": mine, "result": landed}), "")
+
+        said = io.StringIO()
+        with patch("detached_helper.carry_session", return_value="/t.jsonl"), \
+                patch("account_route.resume_env", return_value=None), contextlib.redirect_stderr(said):
+            B.read_fix(self.root, self.store, self.sha, self.paths,
+                       lambda _: self.fail("a sealed finding must not be read again"),
+                       repair=lambda recs: C.repair_with_claude(self.root, self.store, recs, runner=runner))
+        self.assertTrue(B.completed(self.store, self.sha, self.paths))
+        argv, kw = seen["argv"], seen["kw"]
+        self.assertNotIn("--resume", argv)
+        mine = argv[argv.index("--session-id") + 1]
+        self.assertNotEqual(mine, self.SESSION)
+        self.assertEqual(kw["env"]["CLAUDE_SESSION_ID"], mine, "./publish stamps the repair with the session that made it")
+        self.assertIn("This is a FRESH session", kw["input"])
+        self.assertIn("no check of the output", kw["input"])
+        self.assertIn("FRESH instead of --resume", said.getvalue())
+
     def test_a_sealed_session_with_no_transcript_here_leaves_the_finding_sealed(self):
         import fresh_read_claude as C
         record = self.seal({"code.py": {"decision": "TEST GAP", "case": "no check", "repair": "add one"}})
@@ -421,6 +453,7 @@ class ClaudeRepair(Fixture):
             return subprocess.CompletedProcess(argv, 0, reply, "")
 
         with patch("detached_helper.carry_session", return_value="/t.jsonl"), \
+                patch("account_route.resume_env", side_effect=lambda env, t: dict(env)), \
                 patch.object(B, "check_stops", side_effect=lambda f, hand=None: hands.append(hand) or None), \
                 patch.object(C, "run_claude", side_effect=lambda _r, argv, _who, **kw: runner(argv, **kw)):
             out = FR.repair_for(self.root, self.store, [record], hand="owner ordered")

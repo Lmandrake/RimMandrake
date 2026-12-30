@@ -171,7 +171,8 @@ launchers, and forked overlapping steps. No separate simulator is needed.
   `result_form_repair`, so `./pipe off family:result_form_repair --why "<reason>"` stops every repair). The step
   (`result_form_repair.py run`) serializes overlapping claims with a non-blocking `flock` on `<record_path>.form.lock`
   and `CLAIM_S`. The step resumes the run's own session once with the fault list, the REPAIR command and the rule
-  "form only", and a second step changes nothing. The resumed run (`form_repair_of` on its record) starts no
+  "form only", and a second step changes nothing. When the session began on another account than the new run's, the run starts fresh
+  with the ended run's last message whole in its brief. The resumed run (`form_repair_of` on its record) starts no
   continuation; when the resumed run's form is faulty again, one `FORM REPAIR` line on the Conductor's log says so and
   nothing is resumed. A form that is OK or NOT READ, or whose faults need no writer (`needs_the_writer`),
   resumes nothing. A failed, killed or spend-stopped run is not resumed, nor is a run that a left-open

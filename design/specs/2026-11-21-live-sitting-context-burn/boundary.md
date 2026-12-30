@@ -58,7 +58,8 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_contin
   session context at or over `RESUME_WHOLE_MAX_TOKENS` and a progress record on ITEM since that session's first run
   launches fresh: no `--resume`, the brief is the given brief, a fresh-session header, the progress record and the
   previous run's brief, and the output's first line says it went fresh and why. A small session, or one with no
-  progress record, resumes as before.
+  progress record, resumes as before. A session of another account always starts fresh
+  (`design/specs/2026-12-20-per-process-accounts/boundary.md`, a-resume-on-another-account-starts-fresh).
 - **the-briefs-require-a-progress-note.** The detached footer (`FOOTER`), the pilot's sitting brief and the builder
   role `src/RimMandrake/rimflow/roles/builder.md` (which `.claude/agents/rm-testpilot.md` points at) each tell the run to write a `PROGRESS:` note on its item after each experiment or
   step, with its theory, experiment, reading and next action.

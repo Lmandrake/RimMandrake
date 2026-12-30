@@ -8,7 +8,8 @@ folder is trusted on that account), `src/RimMandrake/Utils/account_actuator.py` 
 `src/RimMandrake/Utils/account_plan_machines.py` and `account_plan.push_machines` (another machine: its switch
 writes its route, its account reads as its route, its guard runs there).
 Line: `RIMMANDRAKE_PER_PROCESS_CLAUDE_ACCOUNTS_SWITCH_ACCOUNTS_PER`, written 2026-12-20.
-Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_route.py`.
+Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_route.py`, or in the test that the promise
+names.
 
 The user's words (2026-12-20 11:37 PM PST): "Use the accounts. Use mine first. Then Steven's thereafter. Do not lose
 work on existing Claude runs especially active solo runs. Be smart about this. You clearly have learned to launch
@@ -117,10 +118,30 @@ as before."
   `~/.claude/skills` leads to. 2026-12-23 on Archmagi [measured]: a vault in use kept its real folder, so each window
   routed there listed 50 skills of 74, and `question-card` answered "Unknown skill".
 - **a-resume-starts-on-its-sessions-account.** `resume_env()` puts a `claude -p --resume` on the account the session's
-  transcript names (the login with no `CLAUDE_CONFIG_DIR` and no reroute, else that account's vault), and leaves the
-  launch as it was when the account cannot be told or cannot carry a process. The Claude fresh reader's repair uses it.
+  transcript names (the login with no `CLAUDE_CONFIG_DIR` and no reroute, else that account's vault). It gives None when
+  the account cannot be told or cannot carry a process, and the caller starts fresh. The Claude fresh reader's repair
+  uses it.
   2026-12-23 on Archmagi [measured]: Claude Code 2.1.352 refused the repair of a read made on lukas once the route was
   steven ("This session was started with another account").
+- **a-resume-on-another-account-starts-fresh.** Before each other resume, `resume_elsewhere()` compares the account that
+  the session's transcript names with the account that the new run starts on. When they differ, the run starts FRESH
+  and its record or answer says `FRESH instead of --resume <session>: the session began on account X, this run is on Y`.
+  An account that cannot be read counts as another one. No program passes `--allow-account-switch`: no session's history
+  goes to another account on a program's own choice.
+  - A detached launch decides at one door, `detached_helper.fresh_for_account`, for each caller: the left-open
+    continuation, `stop_resume`, the result form repair and `launch --resume` (`--planned-resume` too). The fresh brief
+    holds the LEFT OPEN note, the progress record and the first brief. A form repair's holds the ended run's last
+    message whole. A blind role gets its assignment and no note.
+  - A resumed run is held to the account of the check (`RM_RUN_ACCOUNT`), so a switch in the seconds before the unit
+    starts does not part it from its session.
+  - A role run (`role_launch.fresh_for_account`) gets its first run's task. A dead seat window (`dispatcher.recover`)
+    starts with no session and reads its seat's newest handoff. The art judge's second ask
+    (`art_calibration._other_account`) carries the task and the first answer.
+  - A test world with no route of its own is not asked.
+  2026-12-29 on Archmagi [measured]: the plan moved new runs from lukas to steven at 3:33 PM PST, and
+  `rm-detached-bench-rimmandrake-snap-one-typical-picture-of-1798587478` died at once with no work done.
+  Test: `src/RimMandrake/rimflow/selftest_resume_other_account.py`, where each caller's command line meets Claude
+  Code's own rule.
 - **the-plan-switch-writes-the-route-not-use.** The actuator's switch writes the route and calls no
   `claude-account use` and no `fleet-stop` when the target vault is usable; the selftest goes red on the old
   machine-wide `use`.

@@ -2493,8 +2493,11 @@ def parse_max_s(v):
 
 
 def launch(seat, item, brief, model, max_s, budget, now=None, runner=subprocess.run, known=None, clone=None, sleep=time.sleep,
-           events_dir=None, skip_launch_checks=None, env=None, resume_session=None, projects=None, extra=None):
-    """-> (exit code, text). extra: fields the run's record carries from creation (`continue_on_cap`, a
+           events_dir=None, skip_launch_checks=None, env=None, resume_session=None, projects=None, extra=None,
+           fresh_brief=None):
+    """-> (exit code, text). A resume_session that began on another account than this run starts on is not resumed: the
+    run starts FRESH (fresh_for_account), its brief from fresh_brief(why, its clone), else left_open_continue.fresh_text.
+    extra: fields the run's record carries from creation (`continue_on_cap`, a
     continuation's chain: left_open_continue.py). Refuses an unknown item, one not filed on origin/main, a bad model or seat, an empty brief, and
     (a by-card brief missing its card's words is completed by card_repair, never refused)
     a clone another run still holds (after waiting for one that is being given back).
@@ -2507,7 +2510,7 @@ def launch(seat, item, brief, model, max_s, budget, now=None, runner=subprocess.
         env, kept = keep_chosen_game(env, item, keep_notes)
     try:
         code, text = _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir,
-                             skip_launch_checks, env, resume=(resume_session, projects), extra=extra)
+                             skip_launch_checks, env, resume=(resume_session, projects, fresh_brief), extra=extra)
     finally:
         if kept and code != 0:      # no run will take it: the game is free again at once
             kept["unkeep"]()
@@ -2528,7 +2531,7 @@ NOT_FILED = "refused: %s is not a ledger item; file it first (rimflow namecheck,
 
 
 def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir, skip_launch_checks,
-            env=None, resume=(None, None), extra=None):
+            env=None, resume=(None, None, None), extra=None):
     now = now or time.time()
     if seat not in SEATS:
         return 2, "refused: seat %r is not one of %s" % (seat, ", ".join(SEATS))
@@ -2543,6 +2546,7 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
         return 2, "refused: %s" % e
     if not (brief or "").strip():
         return 2, "refused: empty brief"
+    given = brief
     brief, carded = card_repair(item, brief, events_dir)     # a by-card brief carries the card's words: added, never refused
     max_s = parse_max_s(max_s)
     if max_s is not None and max_s < MIN_MAX_S:
@@ -2574,6 +2578,11 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
     held = hold_until_returned(dest, runner, sleep, now, kept_ok=bool(clone), notes=notes)
     if held:
         return 2, held
+    if resume[0]:
+        import left_open_continue as LOC
+        sid, projects, make = resume
+        make = make or (lambda why, clone: LOC.fresh_text(sid, item, given, why, clone, env=env))
+        resume = (sid, projects, lambda why, clone: card_repair(item, make(why, clone), events_dir)[0])
     with clone_lock(dest):
         code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks,
                                     env, resume=resume, extra=extra)
@@ -2641,8 +2650,8 @@ def clone_can_start(clone):
 
 
 def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks=None,
-                   env=None, resume=(None, None), extra=None):
-    resume_session, projects = resume
+                   env=None, resume=(None, None, None), extra=None):
+    resume_session, projects, fresh_brief = resume
     held = clone_holders(dest, runner, now, kept_ok=bool(clone))     # again, under the lock: no waiting now
     if held:
         return 2, "refused: clone %s was taken while this launch waited: %s" % (dest, " | ".join(h[2] for h in held))
@@ -2674,7 +2683,10 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
     env = run_account_env(env, alone)
     if why:
         return 2, "REFUSED: " + why
-    root = state_dir()
+    root, began, fresh_line = state_dir(), resume_session, ""
+    if resume_session:
+        resume_session, brief, env, extra, fresh_line = fresh_for_account(
+            resume_session, projects, brief, lambda why: fresh_brief(why, clone), env, extra, alone)
     rec = {"account": account, "attempt": env.get("RM_ATTEMPT_ID") or uuid.uuid4().hex,
            "seat": seat, "item": item, "clone": clone, "model": model, "max_s": max_s,
            "budget_usd": float(budget), "at": now, "state": root, "status": "launching", "clone_how": how,
@@ -2693,7 +2705,7 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
     if env:
         rec["env"] = dict(env)
         brief = agent_repair(rec, clone, brief)
-    mark_fresh(rec, brief, resume_session, root)
+    mark_fresh(rec, brief, began, root)     # began: a blind role is read from the session's runs, resumed or not
     if resume_session:
         moved = carry_session(resume_session, clone, projects)
         if not moved:
@@ -2807,10 +2819,38 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         return 0, ("DETACHED %s\n  item %s, model %s, bound %s, $%g\n  clone %s (%s)\n  record %s\n"
                    "  it ends with a note on %s and a line in the Conductor log; `detached_helper.py status` lists runs%s"
                    % (unit, item, model, ("%d s" % max_s) if max_s else "none", budget, clone, how, record_path(unit, root), item,
-                      "".join("\n  " + n for n in notes + (["launch checks skipped: " + skip_launch_checks]
+                      "".join("\n  " + n for n in ([fresh_line] if fresh_line else []) + notes + (["launch checks skipped: " + skip_launch_checks]
                                                            if skip_launch_checks else []))))
     except Exception as e:  # noqa: BLE001
         return raised_launch(rec, unit, root, runner, e)
+
+
+FRESH_LINE = "FRESH instead of --resume %s: %s"      # (the session, why): the one wording of the change, in every record
+_FRESH_RX = re.compile(r"FRESH instead of --resume \S+: ([^\n]+)")
+
+
+def started_fresh(text) -> str | None:
+    """-> why a launch that was asked to resume started fresh, read from the text it answered; None when it resumed."""
+    m = _FRESH_RX.search(str(text or ""))
+    return m.group(1).strip() if m else None
+
+
+def fresh_for_account(session, projects, brief, fresh_brief, env, extra, alone=None):
+    """The one decision of a detached launch that was asked to resume `session`: whose account is it?
+    -> (session or None, brief, env, extra, line). The session began on the account this run starts on: it is resumed,
+    and the run is held to that account (RUN_ACCOUNT), so a switch before the unit reads the route cannot part them.
+    It began on another account, or its account cannot be read: the run starts FRESH from fresh_brief(why), `line` and
+    the record's continue_fresh_why say so (Claude Code refuses the resume: "This session was started with another
+    account"; 2026-12-29, a run died at once with no work done). Page: design/specs/2026-12-20-per-process-accounts/
+    boundary.md, a-resume-on-another-account-starts-fresh."""
+    _account_plan()         # puts Utils on the path
+    import account_route as AR
+    why, account = AR.resume_elsewhere(find_transcript(session, projects), alone)
+    if why is None:
+        return session, brief, dict(env, **{AR.RUN_ACCOUNT: account}) if account else env, extra, ""
+    extra = {k: v for k, v in (extra or {}).items() if k != "continue_resume_why"}
+    extra.update(continue_how="fresh", continue_fresh_why=why, resume_converted_from=session)
+    return None, fresh_brief(why), env, extra, FRESH_LINE % (session, why)
 
 
 def game_kept_by_unit(rec, unit, gl=None):

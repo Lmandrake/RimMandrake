@@ -605,21 +605,39 @@ def session_account(transcript) -> str | None:
     return next((a for a in sorted(registry()) if uuid_of(vault(a) / ".claude.json") == said[-1]), None)
 
 
-def resume_env(env: dict, transcript) -> dict:
+def resume_env(env: dict, transcript) -> dict | None:
     """-> env for `claude -p --resume` of the session of <transcript>, on the account it ran on: Claude Code refuses a
-    resume on another account. Unchanged when that account cannot be told or cannot carry a process: the launch is then
-    the old one and Claude Code decides."""
+    resume on another account. None when that account cannot be told or cannot carry a process: the caller starts fresh."""
     env = dict(env)
     account = session_account(transcript)
-    if account is None:
-        return env
+    if account is None or not usable(account):
+        return None
     if account == login():
         env.pop("CLAUDE_CONFIG_DIR", None)
         env["RM_ACCOUNT_ROUTE"] = "off"             # claude_routed.sh: the login, not the route
-    elif vault_problem(account) is None:
+    else:
         share(account)
         env["CLAUDE_CONFIG_DIR"] = str(vault(account))
     return env
+
+
+def resume_elsewhere(transcript, run_account=None) -> tuple:
+    """-> (why, account): why a run that starts now may not `--resume` the session of <transcript>, or None when it may,
+    and the account the run starts on. Claude Code refuses to send a session's history to another account, and no program
+    here overrides that (never --allow-account-switch): the caller starts FRESH. An account that cannot be read, of the
+    session or of the run, counts as another one. run_account: as for pick(). A test world with no route of its own is
+    not asked: (None, None)."""
+    if route_file() is None or (os.environ.get("RM_UNDER_SELFTEST") and read_route() is None):
+        return None, None
+    began = session_account(transcript) if transcript else None
+    try:
+        here = pick(run_account)["account"]
+    except Exception as e:  # noqa: BLE001  could not look: another account, said
+        return "the session began on account %s, this run's account is UNMEASURED (%s: %s)" % (
+            began or "UNMEASURED", type(e).__name__, e), None
+    if began and began == here:
+        return None, here
+    return "the session began on account %s, this run is on %s" % (began or "UNMEASURED", here or "UNMEASURED"), here
 
 
 def overlay(status: dict) -> dict:

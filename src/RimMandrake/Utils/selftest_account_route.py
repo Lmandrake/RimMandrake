@@ -442,12 +442,10 @@ def t_a_resume_starts_on_its_sessions_account():
                        ("a transcript that names no account", said(extra=quoted)),
                        ("no transcript", AR.resume_env({"CLAUDE_CONFIG_DIR": "/elsewhere", "KEEP": "1"},
                                                        TMP / "none.jsonl"))):
-        check(n + ": %s leaves the launch as it was" % label,
-              got == {"CLAUDE_CONFIG_DIR": "/elsewhere", "KEEP": "1"}, got)
+        check(n + ": %s gives no environment: the caller starts fresh" % label, got is None, got)
     (ACC / "lukas" / ".credentials.json").write_text("{}")
     env = said(uid["lukas"])
-    check(n + ": a session account whose vault cannot carry a process leaves the launch as it was",
-          env.get("CLAUDE_CONFIG_DIR") == "/elsewhere", env)
+    check(n + ": a session account whose vault cannot carry a process gives none too", env is None, env)
 
 
 def fake_switcher(live):

@@ -667,6 +667,13 @@ def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
         rec.update(returned=now, handed_over=clone, return_steps=["the clone goes to the run that resumes this one"])
     DH.write_record(rec, root)
     brief = with_card_text(rec["item"], note(rec, x, now), repo)
+
+    def fresh(why, new_clone):     # the session began on another account than the live one: its brief and notes instead
+        import left_open_continue as LOC
+        progress, unread = ([], "") if LOC.blind_role(rec) else LOC.saved_progress(rec["item"], [rec], new_clone)
+        said = "The stopped session is not resumed (%s)." % why + (" Its progress record: %s." % unread if unread else "")
+        text = note(rec, dict(x, session=None, brief=LOC.brief_of(rec)), now)
+        return with_card_text(rec["item"], text + "\n" + said + "\n\n" + LOC.progress_block(progress), repo)
     max_s = rec.get("max_s") or "none"
     # the mods a hand launch recorded (detached_helper.hand_game_mods) go with it: control's one read (the one-mod rule,
     # holds, OFF switches) decides the relaunch as it decided the launch; the env carries RM_CONTROL_MOD and its work
@@ -679,7 +686,7 @@ def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
     try:
         code, text = launch_fn(rec.get("seat"), rec["item"], brief, rec.get("model"), max_s,
                                rec.get("budget_usd") or 0.0, now=now, env=env or None,
-                               resume_session=x.get("session"), projects=projects, clone=clone,
+                               resume_session=x.get("session"), projects=projects, clone=clone, fresh_brief=fresh,
                                skip_launch_checks="resume of %s after %s: the same run, whose launch checks already ran"
                                                   % (unit, "a crash" if crash else "a fleet stop"), **kw)
     except Exception as e:  # noqa: BLE001
@@ -689,6 +696,9 @@ def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
     m = re.match(r"DETACHED (\S+)", text or "")
     if code == 0 and m:
         new = m.group(1)
+        other = DH.started_fresh(text) if x.get("session") else None
+        if other:
+            x = dict(x, session=None, why="fresh from its saved brief: " + other)
         rec.update({"resumed_by": new, "resumed_at": now, "resume_how": "session" if x.get("session") else "brief"})
         DH.write_record(rec, root)
         nr = DH.read_record(new, root)
