@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798652453.872511,
+ "last_act_at": 1798656125.3296223,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1433,
+ "rev": 1434,
  "schema": 1,
- "sent_at": 1798653143.3301735,
- "sent_at_utc": "2026-12-30T17:52:23Z",
+ "sent_at": 1798656744.1179502,
+ "sent_at_utc": "2026-12-30T18:52:24Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1036,17 +1036,6 @@
    "scope": "all",
    "until": 1799199900.0,
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
-  },
-  {
-   "act": "ct_001431",
-   "at_pacific": "2026-12-30 09:35:17 AM PST",
-   "date": "2026-12-30",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:a\", \"why\": \"the user's walk\", \"expected_end\": \"2026-12-30 18:00\", \"expected_end_at\": 1798682400.0, \"ages_out_at\": 1798738517.7479346, \"started_at\": 1798652117.7479346, \"stated_by\": \"user\", \"owner_words\": \"I will be sitting at the keyboard in ten minutes. Let's get walks ready\", \"targets\": [\"game:a\"], \"missing\": [\"what\", \"ages_out\"]}}",
-   "layer": "control",
-   "said": "I will be sitting at the keyboard in ten minutes. Let's get walks ready",
-   "scope": "game:a",
-   "until": 1798738517.7479346,
-   "why": "the user's walk"
   },
   {
    "act": "ct_001433",
