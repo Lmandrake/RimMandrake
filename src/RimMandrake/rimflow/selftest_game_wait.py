@@ -36,9 +36,15 @@ def check(cond, msg, detail=""):
 
 STUB = os.path.join(TMP, "stub_ssh.py")
 with open(STUB, "w", encoding="utf-8") as _f:
-    _f.write("import json, os, subprocess, sys\n"
+    _f.write("import json, os, signal, subprocess, sys\n"
              "env = json.load(open(os.environ['RM_FAR_STUB_ENV']))\n"
-             "sys.exit(subprocess.run(['bash', '-c', sys.argv[-1]], env=env).returncode)\n")
+             "p = subprocess.run(['bash', '-c', sys.argv[-1]], env=env, stdout=subprocess.PIPE, text=True)\n"
+             "sys.stdout.write(p.stdout)\n"
+             "mark = os.environ.get('RM_FAR_STUB_STOP')\n"   # a test: stop the waiter once its far claim has landed
+             "if mark and 'game_lock.py claim ' in sys.argv[-1]:\n"
+             "    open(mark, 'w').write(p.stdout)\n"
+             "    os.kill(os.getppid(), signal.SIGTERM)\n"
+             "sys.exit(p.returncode)\n")
 FAR_CLONE = os.path.join(TMP, "far_clone")      # a clone of nothing but `src`: no testcentre_env.sh to repoint the far box
 os.makedirs(FAR_CLONE)
 os.symlink(os.path.dirname(os.path.dirname(HERE)), os.path.join(FAR_CLONE, "src"))
@@ -990,6 +996,22 @@ def t_a_stopped_wait_never_leaves_a_claim():
     check(r.returncode == 143 and "NOT YOURS" in last_line(r.stdout) and bx.lock(bx.b) is None,
           "a claim that lands as the wait is stopped is released, and the last line says NOT YOURS",
           (r.returncode, r.stdout, r.stderr, bx.lock(bx.b)))
+
+    near, far = world()
+    holders = [hold(near, "a"), hold(near, "b")]
+    h = sleeper()
+    mark = os.path.join(near.d, "far_claim.out")
+    r = as_job(near, "SOLO: One review", RM_FAR_STUB_STOP=mark).gl("wait", "--any", "--for", "x", "--poll", "0.3",
+                                                                   pid=h.pid, timeout=30)
+    landed = ""
+    if os.path.isfile(mark):
+        with open(mark, encoding="utf-8") as f:
+            landed = f.read()
+    check('"ok": true' in landed and r.returncode == 143 and "NOT YOURS" in last_line(r.stdout) and far.lock(far.a) is None,
+          "a far claim that lands as the wait is stopped is released too", (landed, r.returncode, r.stdout, r.stderr,
+                                                                             far.lock(far.a)))
+    for p in holders + [h]:
+        kill(p)
 
 
 def t_a_stopped_wait_with_no_reader_never_exits_0():
