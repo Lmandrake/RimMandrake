@@ -64,14 +64,14 @@
     <water def="RM_TheChill" colour="9,13,20"/>
   </look>
   <look key="LowSun" label="Low sun" blurb="The same ground in the last light: long shade, warm slopes and thin dust.">
-    <ground ragged="2.0" bite="0.6" crisp="2.1" patches="0.13" sharp="0.8" detail="0.3" tiles="9.5"/>
-    <relief heightShare="0.75" strength="0.97" start="0.3" full="1.0" woodsShade="1.0" crest="0.75" rockBite="1.6" rockCrisp="2.2" groundTone="0.35"/>
-    <hills tiles="24" h1="0.5" h2="0.75" h3="0.5" h4="0.5" h5="0.5" bareInWoods="0"/>
+    <ground ragged="2.0" bite="0.6" crisp="2.1" patches="0.34" sharp="0.8" detail="0.3" tiles="9.5"/>
+    <relief heightShare="0.75" strength="0.97" start="0.3" full="1.0" woodsShade="1.25" crest="0.75" rockBite="1.6" rockCrisp="2.2" groundTone="0.35"/>
+    <hills tiles="24" h1="0.6" h2="0.8" h3="0.5" h4="0.5" h5="0.5" bareInWoods="0"/>
     <mountains tiles="29" h2="0.6" h3="1" h4="1.1" h5="1.2" bareInWoods="1"/>
     <foot colour="18,20,48" strength="0.55" far="0.3" level="5"/>
-    <dust colour="236,184,136" strength="0.5" flat="1" small="0.9" high="0.5"/>
+    <dust colour="240,182,122" strength="0.62" flat="1" small="0.95" high="0.62"/>
     <coast start="0.29" ragged="0.7" width="0.07" beach="236,180,124" strength="0.45"/>
-    <grade saturation="1.04" contrast="1.12" lift="0.055" gain="1.0" cast="1.22,0.99,0.78" dark="0.68,0.8,1.85" depth="1.34"/>
+    <grade saturation="1.04" contrast="1.04" lift="0.065" gain="1.0" cast="1.22,0.99,0.78" dark="0.68,0.8,1.85" depth="1.34"/>
     <sea near="22,52,82" nearCover="0.82" deep="15,30,60" deepCover="0.94" surf="250,220,184" surfStrength="0.85" swell="0.2" reach="0.12" waves="0.25" glint="255,190,110" glintStrength="1.0" graded="0"/>
     <boil trough="40,96,108" coastCover="0.25" water="70,146,150" cover="0.9" swell="122,180,174" foam="232,232,214" foamStrength="1" steam="246,232,212" steamStrength="0.55" steamShade="130,136,150" steamAtCoast="0.2"/>
     <landforms size="0.72" strength="0.9" gain="0.85" tint="0.4" blend="0.3" cutFrom="150" cutTo="250"/>
@@ -94,10 +94,10 @@
     <names>
       <over biome="RM_TheScald" colour="16,34,56" strength="0.62"/>
     </names>
-    <biome def="RM_FeverWood" tiles="6.5" tint="84,82,28" mix="0.92" colour="60,68,36" woods="1"/>
-    <biome def="RM_Greentide" tiles="7" tint="76,96,34" mix="0.9" colour="68,86,46" woods="1"/>
-    <biome def="RM_Webwork" tiles="7" tint="56,84,58" mix="0.95" colour="54,76,72" woods="1" uses="RM_FeverWood"/>
-    <biome def="RM_Miasma" tiles="6.5" uses="RM_FeverWood" tint="72,80,34" mix="0.95" colour="98,84,44" woods="1"/>
+    <biome def="RM_FeverWood" tiles="11" tint="92,86,28" mix="0.92" colour="60,68,36" woods="1"/>
+    <biome def="RM_Greentide" tiles="11" tint="76,96,34" mix="0.9" colour="68,86,46" woods="1"/>
+    <biome def="RM_Webwork" tiles="11" tint="56,84,58" mix="0.95" colour="54,76,72" woods="1" uses="RM_FeverWood"/>
+    <biome def="RM_Miasma" tiles="11" uses="RM_FeverWood" tint="72,80,34" mix="0.95" colour="98,84,44" woods="1"/>
     <biome def="RM_Cauldron" tiles="6.5" colour="73,77,78" woods="1" uses="RM_FeverWood"/>
     <biome def="RM_LeaningScrub" colour="130,118,78" rock="128,122,82" rockMix="0.6" woods="0.45"/>
     <biome def="RM_Contagion" colour="146,70,58" tint="170,84,66" mix="0.8" rock="176,84,64" rockMix="0.9"/>
@@ -124,13 +124,13 @@
   </look>
   <look key="Relief" label="Painted relief" blurb="A painted landscape: soft washes of colour and clear, warm mountains.">
     <ground ragged="1.3" bite="0.6" crisp="1.3" patches="0.3" sharp="0.8" detail="0.15" tiles="12"/>
-    <relief heightShare="0.75" strength="0.9" start="0.02" full="0.6" woodsShade="0.35" crest="0.2" rockBite="0.8" rockCrisp="1.6" groundTone="0.12"/>
+    <relief heightShare="0.75" strength="0.9" start="0.02" full="0.6" woodsShade="0.35" crest="0.34" rockBite="0.8" rockCrisp="1.6" groundTone="0.12"/>
     <hills tiles="24" h1="0.1" h2="0.6" h3="1" h4="1" h5="1" bareInWoods="0"/>
     <mountains tiles="28" h2="0" h3="0.3" h4="1.05" h5="1.2" bareInWoods="1"/>
     <foot colour="38,40,70" strength="0.24" far="0.12" level="5"/>
     <dust colour="228,218,226" strength="0.2" flat="1" small="0.8" high="0.3"/>
     <coast start="0.29" ragged="0.7" width="0.06" beach="240,232,214" strength="0.4"/>
-    <grade saturation="0.98" contrast="0.76" lift="0.075" gain="0.95" cast="1.03,1,0.98" dark="0.9,0.99,1.18" depth="1.12"/>
+    <grade saturation="0.98" contrast="0.9" lift="0.075" gain="0.95" cast="1.03,1,0.98" dark="0.84,0.95,1.26" depth="1.12"/>
     <sea near="52,88,126" nearCover="0.95" deep="36,55,84" deepCover="0.95" surf="236,246,250" surfStrength="1" swell="0.14" reach="0.16" waves="0.1" graded="0"/>
     <boil trough="84,158,170" coastCover="0.25" water="116,190,194" cover="0.92" swell="164,216,212" foam="238,248,242" foamStrength="1" steam="246,244,238" steamStrength="0.8" steamShade="170,184,198" steamAtCoast="0.2"/>
     <landforms size="0.68" strength="0.88" gain="1" tint="0.4" blend="0.5" cutFrom="120" cutTo="245"/>
@@ -157,14 +157,18 @@
       <over biome="RUT_Umbra" colour="240,244,252" strength="0.75"/>
       <over biome="RM_Abyss" colour="240,244,252" strength="0.75"/>
       <over biome="RM_FeverWood" colour="240,244,252" strength="0.75"/>
+      <over biome="RM_Greentide" colour="240,244,252" strength="0.75"/>
+      <over biome="RM_Webwork" colour="240,244,252" strength="0.75"/>
+      <over biome="RM_Miasma" colour="240,244,252" strength="0.75"/>
+      <over biome="RM_Cauldron" colour="240,244,252" strength="0.75"/>
     </names>
     <biome def="RM_FeverWood" tint="62,64,16" mix="0.9" colour="92,92,46" rock="206,198,206" rockMix="0.55" woods="1"/>
-    <biome def="RM_Greentide" tint="92,138,32" mix="0.72" colour="110,146,70" rock="206,198,206" rockMix="0.55" woods="1"/>
+    <biome def="RM_Greentide" tint="84,124,36" mix="0.8" colour="110,146,70" rock="206,198,206" rockMix="0.55" woods="1"/>
     <biome def="RM_Webwork" tint="60,112,114" mix="0.95" colour="62,112,112" rock="206,198,206" rockMix="0.55" woods="1" uses="RM_FeverWood"/>
     <biome def="RM_Miasma" uses="RM_FeverWood" tint="112,124,56" mix="0.95" colour="142,138,82" rock="206,198,206" rockMix="0.55" woods="1"/>
     <biome def="RM_Cauldron" colour="92,108,104" rock="206,198,206" rockMix="0.55" woods="1" uses="RM_FeverWood"/>
     <biome def="RM_LeaningScrub" colour="182,188,136" rock="206,198,206" rockMix="0.55" woods="0.45"/>
-    <biome def="RM_Contagion" colour="188,88,88" rock="196,96,98" rockMix="0.85"/>
+    <biome def="RM_Contagion" colour="188,88,88" rock="206,104,104" rockMix="0.8"/>
     <biome def="RM_GelatinousSlime" colour="168,188,92" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_TheRot" colour="142,108,144" rock="206,198,206" rockMix="0.55"/>
     <biome def="RM_FloodedCanyon" rock="214,200,204" rockMix="0.95" colour="206,172,142" tint="216,192,176" mix="0.85"/>
@@ -188,12 +192,12 @@
   </look>
   <look key="Chart" label="Explorer's chart" blurb="Ink and wash on old paper, drawn by a hand with a pen.">
     <ground ragged="1.5" bite="0.8" crisp="1.8" patches="0.06" sharp="1.0" detail="0.5" tiles="9.5" farScale="2.3"/>
-    <relief heightShare="0.75" strength="0.97" start="0.06" full="0.55" woodsShade="0.4" crest="0.25" rockBite="1.6" rockCrisp="2.2" groundTone="0.6"/>
+    <relief heightShare="0.75" strength="0.97" start="0.06" full="0.55" woodsShade="0.4" crest="0.5" rockBite="1.6" rockCrisp="2.2" groundTone="0.6"/>
     <hills tiles="21" h1="0.3" h2="0.8" h3="1" h4="1" h5="1" bareInWoods="0"/>
     <mountains tiles="25" h2="0" h3="0.3" h4="1.05" h5="1.2" bareInWoods="1"/>
     <foot colour="70,48,30" strength="0.22" far="0.1" level="5"/>
     <coast start="0.29" ragged="0.7" width="0.05" beach="62,42,28" strength="0.75"/>
-    <grade saturation="0.84" contrast="1.24" lift="0" gain="0.97" cast="1.06,1,.87" dark="1.06,.97,.86" depth="1.2"/>
+    <grade saturation="0.84" contrast="1.13" lift="0" gain="0.97" cast="1.06,1,.87" dark="1.06,.97,.86" depth="1.2"/>
     <sea graded="0" near="128,140,138" nearCover="0.95" deep="92,106,114" deepCover="0.95" surf="214,196,156" surfStrength="0.5" swell="0.16" reach="0.35" lines="62,76,82" linesStrength="0.62" linesPerTile="13"/>
     <boil trough="104,144,136" coastCover="0.25" water="146,182,168" cover="0.7" swell="178,200,180" foam="228,220,188" foamStrength="1" steam="236,226,198" steamStrength="0.8" steamShade="176,166,140" steamAtCoast="0.2"/>
     <paper tiles="14" strength="1"/>
@@ -231,10 +235,10 @@
     <biome def="RM_Miasma" tint="122,110,60" mix="0.95" colour="142,130,76" woods="1" uses="RM_Greentide"/>
     <biome def="RM_Cauldron" colour="108,108,94" woods="1" uses="RM_FeverWood"/>
     <biome def="RM_LeaningScrub" colour="176,170,116" woods="0.45"/>
-    <biome def="RM_Contagion" colour="186,100,80" rock="178,90,72" rockMix="0.75"/>
+    <biome def="RM_Contagion" colour="184,92,74" rock="192,96,78" rockMix="0.75"/>
     <biome def="RM_GelatinousSlime" colour="168,170,90"/>
     <biome def="RM_TheRot" colour="144,112,124"/>
-    <biome def="RM_FloodedCanyon" tint="218,194,160" mix="0.75" rock="216,198,168" rockMix="0.85" colour="204,172,132"/>
+    <biome def="RM_FloodedCanyon" tint="210,180,140" mix="0.75" rock="214,190,154" rockMix="0.85" colour="204,172,132"/>
     <biome def="RM_WeepingStones" colour="190,186,160" rock="202,176,138" rockMix="0.8"/>
     <biome def="RM_Wastes" colour="196,186,164"/>
     <biome def="RM_Pyrelands" colour="204,150,86"/>

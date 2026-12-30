@@ -26,8 +26,17 @@ from prove_world_sea_looks_live import MOVED, STILL, RedrawUnmeasured, change  #
 
 LOOKS, WORLD = "RimMandrake.Biomes.RM_WorldLooks", "RimMandrake.Biomes.RM_WorldLook"
 VIEWS = {"fever": ((11922, 200), "RM_FeverWood"), "scald": ((4380, 200), "RM_TheScald"), "globe": ((4380, 480), None)}   # (tile, altitude), a biome that must be near
-BACK = 4.0        # today's look turns some landmark icons anew at each redraw: 1.5 of 255 measured at Fever Wood; a look changes 30 and more
+BACK = 4.0        # of the middle pixel, not of all: the Scald boils and its steam drifts between two pictures of one look (0.8 of 255 measured at its
+                  # coast, 0 elsewhere); another look moves the middle pixel by 6.7 and more, also on the globe with its black sky
 REDRAW_S = 60     # danger: a planet that never ends its redraw holds the command. A redraw takes under 3 s.
+
+
+def middle(one, other):
+    """How far the middle pixel of two pictures differs, of 255. What moves by itself, less than half of the picture, does not count."""
+    import numpy as np
+    from PIL import Image
+    a, b = (np.asarray(Image.open(p).convert("RGB").resize((800, 532)), float) for p in (one, other))
+    return float(np.median(np.abs(a - b).mean(2)))
 
 
 def main():
@@ -120,7 +129,7 @@ def main():
             row("at-once-and-back", "Today keeps no picture: %s" % info.split(" | ")[0], "loaded=none pictures=0" in info and "materials=0" in info)
             back = shots("Today_again")
             for v in back:
-                d = change(old[v], back[v], 0.5)
+                d = middle(old[v], back[v])
                 row("at-once-and-back", "Today, %s: the old picture is back (%.2f)" % (v, d), d < BACK)
         except (G.GameSays, RedrawUnmeasured) as error:
             rows.append("UNMEASURED")

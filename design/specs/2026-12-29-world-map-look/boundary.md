@@ -29,18 +29,21 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - `Textures/World/Looks` of the repo ships as `WorldLooks/<Look>/` of the mod, outside `Textures/`: the game takes in each file of a
   `Textures/` folder at start. `landform_sheets.json` ships as `WorldLooks/landforms.xml`.
 
-## What it costs (measured 2026-12-29, ArchSmall, RTX 5080, window 2494x1658, the save of our planet, 12 pictures in each look)
+## What it costs (measured 2026-12-30, ArchBig, RTX 5080, the save of our planet, all pictures, the Scald boiling)
 
 | look | pictures in video memory | video memory of the game | one redraw of the planet | GPU time of one frame: Fever Wood, Scald coast, whole globe |
 |---|---|---|---|---|
-| Today | 0 | 1087 MB | not taken | 0.56 to 0.60, 0.54 to 0.58, 0.58 ms |
-| From orbit | 50.7 MB | 1087 MB | 86 to 270 ms (the first one 439 ms) | 0.93 to 1.04, 0.90 to 1.00, 0.79 to 0.81 ms |
-| Low sun | 50.7 MB | 1151 MB | 78 to 270 ms | 1.09 to 1.16, 1.12 to 1.16, 0.93 to 1.01 ms |
+| Today | 0 | 1303 MB | not taken | 1.18, 1.81, 1.21 ms |
+| From orbit | 31 pictures, 101.3 MB | 1303 MB | 119 to 270 ms | 1.88, 2.48, 1.58 ms |
+| Low sun | 31 pictures, 101.3 MB | 1367 MB | 161 ms | 2.10, 2.54, 1.86 ms |
+| Painted relief | 31 pictures, 101.3 MB | 1367 MB | 164 ms | 1.96, 2.58, 1.71 ms |
+| Explorer's chart | 32 pictures, 104.0 MB | 1367 MB | 193 ms | 2.02, 2.60, 1.86 ms |
 
-- The game takes video memory in blocks of 64 MB and more, so the pictures of From orbit fitted in room that it had. After Today was chosen
-  again, the number was 1087 MB again.
-- A frame at 60 pictures a second has 16.7 ms. A look adds about half a millisecond.
-- A look with all its pictures (24 grounds, 2 ranges, 5 sheets) takes about 106 MB. Only the chosen look takes it.
+- A frame at 60 pictures a second has 16.7 ms. A look adds 0.4 to 0.9 ms to Today. The card ran at 1.1 to 2.7 GHz while these were taken
+  (it saves power when it has little to do), so the times are high; compare them with each other and not with another day.
+- With the card at full speed on ArchSmall, the day before: Today 0.54 to 0.63 ms, From orbit 1.07, 1.04, 0.92 ms.
+- The game takes video memory in blocks of 64 MB and more, so the pictures of From orbit fitted in room that it had.
+- Only the chosen look has its pictures in memory; the choice Today keeps none.
 
 ## ACCEPTS
 
