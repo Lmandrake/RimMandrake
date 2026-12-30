@@ -758,3 +758,8 @@ Started at 10:19 PM PST as three detached loops (Opus 5.5, high effort), each wi
 ## CREATURE_SCALE_MENDS: the job runs, 2026-12-29 10:21 PM PST
 - Job 7 of `MONOLITH_JOBS_6_TO_8.md`. Detached loop on Monolith (Opus 5.5, high effort), state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-creature-scale-mends/`. Starts from job 5's `concepts/WholeGame/creature_scale/`.
 - Hands over: patches on HanSolo branch `creature-scale-mends` (checked by `validate_patch.py`) and a look-through page in HanSolo `concepts/WholeGame/creature_scale_mends/` on main. The food-per-day file for the Archmagi biome work is named here as soon as it stands.
+
+## STORY_TO_GROUND: the job runs, 2026-12-29 10:23 PM PST
+- Job 8 of `MONOLITH_JOBS_6_TO_8.md`. Detached loop on Monolith (Opus 5.5, high effort), state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-story-to-ground/`. Starts from HanSolo `concepts/StoryToGround/source/StoryToGround/` (the no-game source of Dec 24: 97 Python tests pass here [measured]; no C# exists, the plan writes none).
+- What the Dec 24 source never had and this job adds: the game's own pictures (copied read-only from Archmagi's `vanilla17/bundle_textures`, not into git), so the paper stage draws real scenes; the three real blind readers (Gemini through agy, Claude Opus, Claude Sonnet) and the method's scorer, so bar 6 and the paper rounds of step 5 are measured instead of stubbed.
+- Steps 2 and 7 need a game: their tools exist, their results will say "not seen in the game".
