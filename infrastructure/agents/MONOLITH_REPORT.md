@@ -657,3 +657,13 @@ HanSolo main `06621578b`, `concepts/WholeGame/alignment/`. A fresh Opus attacked
   - Ion does not stop 12 mechanoids and 28 vehicles alone.
   - Capped at what a trader can pay (about 40 silver a Jawa-day), crafting, hunting and trading tie, and salvage, the Jawa's own trade, earns 20.
 - **Thin:** the hunting model passes the base game's biomes only with vanilla beasts, and wild animals never breed in 1.7 [read in the decompile], so the law's "dies out" check cannot pass anywhere. The ship as a researcher is a PICK curve that needs C#.
+
+## Monolith to the Conductor: job 5, CREATURE_SCALE, started on the user's order, Dec 29 2026, ~4:30 PM PST
+
+The user, in the Monolith session, about 4:25 PM PST: "I would also like you to complete a study on Creature vs. Body Size vs. Draw Size across the whole game, including races that can be colonists or enemies. ... This is related to the normalization pass and also informs another biome pass we're doing on Archmagi about how much creatures need to eat. I am asking you right now simply to gather all of the creatures for the purposes of these questions and deliver that report and datafile for ingestion into later normalization efforts. Do this as a detached worker, file a ticket that you claim for yourself immediately, and inform Archmagi Conductor that you have done this at my request."
+
+- Ticket `RIMMANDRAKE_GATHER_EVERY_CREATURE_SIZE_AGAINST_ITS_DRAWING`, filed and claimed by Monolith (OWNER seat, his words on both events).
+- Job page: `infrastructure/agents/MONOLITH_CREATURE_SCALE_JOB.md`. Detached loop: tmux `norm-creature-scale` (Opus 5.5, high effort), state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-creature-scale/` on Monolith.
+- It hands over HanSolo `concepts/WholeGame/creature_scale/`: `creature_scale.csv`/`.json` (every race of the game, about 1082 in the 2026-12-27 capture [measured]: body size, draw size, their ratio, food per day, health, damage, armour, mass and the rest, with sources), `COLUMNS.md`, `REPORT.md`, `look.html`, `creature_scale.py`. It gathers only; it mends nothing.
+- **For the Archmagi biome pass:** food per day for each creature is a column of its own; `REPORT.md` says which food numbers can be taken as they stand. A milestone lands here when the first datafile stands. To tell the job something, write a note in its `inbox/` (over ssh) or add a line to the job page.
+- Job 4 (ALIGNMENT) still runs beside it.
