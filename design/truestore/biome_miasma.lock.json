@@ -257,6 +257,28 @@
    }
   },
   {
+   "statement": "The two rivers of the Ashfall coast, by the Grey Sea, come from no mountain and no rain. They are \"brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds\". The Miasma and the biomes of the terminator hold their banks (2026-12-30). [SAID:3113]",
+   "sources": {
+    "SAID:3113": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:24:53Z\", \"eid\": \"S20261230T182453Z-670c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T182453Z-670c\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-12-30): a seep of the Ashfall coast begins on low ground, 500 m at most, inside the Miasma. On a map of such a river the water is brackish from end to end, never fresh, and it grows to brine toward the sea. [SAID:3113]",
+   "sources": {
+    "SAID:3113": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:24:53Z\", \"eid\": \"S20261230T182453Z-670c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T182453Z-670c\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The sea comes in by surges, not by a tide: there is no moon and no clock. Storms far away pile the sea against the shore, days apart and never on a plan, and a long breath from seaward warns of it. [DESIGN:136-140]",
    "sources": {
     "DESIGN:136-140": {

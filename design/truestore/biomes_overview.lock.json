@@ -516,6 +516,17 @@
    }
   },
   {
+   "statement": "DELEGATED (2026-12-30, for his words that near the terminator \"the sun isn't strong enough to power\" the high-energy jungles and forests): the Greentide, the Fever Wood and the Webwork stand on no ground more than 60 degrees from the point under the sun. The Contagion is not bound by this; heat and cloud bind it. [SAID:3113]",
+   "sources": {
+    "SAID:3113": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:24:53Z\", \"eid\": \"S20261230T182453Z-670c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T182453Z-670c\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:160-162]",
    "sources": {
     "RULINGS:160-162": {

@@ -22,6 +22,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design of 2026-11-18): the air carries the failed experiments of the mud, so people fall ill here more often than elsewhere. Time outdoors in the haze builds a mild illness that clears under a roof. [DESIGN:125-128]
 - PROPOSED (the design of 2026-11-18): a humming gold cloud of insects goes through the forest and is the green-gold breath of the place seen close up. No tree needs it. [DESIGN:192-194]
 - Nobody ever says whose plagues these are. [CHOICES:403]
+- The two rivers of the Ashfall coast, by the Grey Sea, come from no mountain and no rain. They are "brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds". The Miasma and the biomes of the terminator hold their banks (2026-12-30). [SAID:3113]
+- DELEGATED (2026-12-30): a seep of the Ashfall coast begins on low ground, 500 m at most, inside the Miasma. On a map of such a river the water is brackish from end to end, never fresh, and it grows to brine toward the sea. [SAID:3113]
 
 ## The surge
 
@@ -113,3 +115,4 @@ His line says "Rot is power", and the power from rotting food is off. The line s
 | FLORA | `old-designs:design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md` |
 | FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

@@ -118,7 +118,7 @@
    }
   },
   {
-   "statement": "Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). [HISWORDS:2411] [PHYSAUD:137-141]",
+   "statement": "Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). They are one tilted ring, and it has one cause: \"The result of something truly titanic exploding gathered into a tidy ring over thousands of years.\" (2026-12-30) [HISWORDS:2411] [PHYSAUD:137-141] [SAID:3104]",
    "sources": {
     "HISWORDS:2411": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -134,6 +134,12 @@
       "`deployed/config/Mod_3272330410_AtmosphereMod.TRUE-GLORIOUS-RING.xml` (md5 ac1e8fa4; ringMapPath",
       "`Ring/ring_debris`, ringFromTo 14e6–20e6) and the war-debris strip `deployed/atmosphere_ring/ring_debris.png`",
       "(md5 df22cd50), hand-copied into the WORKSHOP folder `…\\3272330410\\Textures\\Ring\\` (a Steam update"
+     ]
+    },
+    "SAID:3104": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:17:21Z\", \"eid\": \"S20261230T181721Z-ad0c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T181721Z-ad0c\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"1) ok, keep the tilted ring then. The result of something truly titanic exploding gathered into a tidy ring over thousands of years.\"}"
      ]
     }
    }
@@ -693,7 +699,7 @@
    }
   },
   {
-   "statement": "DELEGATED (the redraw of 2026-10-20, for his words \"I would also like to make the world's mountains make sense\"): each range has a cause. The Dew Horn is a set of broken spurs that the impact at the Scald threw outward, not a second ring. The crags of the night side are narrow wrinkle ridges, squeezed up as the cold crust shrank. Only the crest of the Cratercrown, the rim of the Scald, cannot be crossed; every range has foothills, and every river is born in high ground. [HISWORDS:2352] [MOUNTAINS:43-60] [MOUNTAINS:65-68]",
+   "statement": "DELEGATED (the redraw of 2026-10-20, for his words \"I would also like to make the world's mountains make sense\"): each range has a cause. The Dew Horn is a set of broken spurs that the impact at the Scald threw outward, not a second ring. The crags of the night side are narrow wrinkle ridges, squeezed up as the cold crust shrank. Only the crest of the Cratercrown, the rim of the Scald, cannot be crossed; every range has foothills, and every river is born in high ground, except the boiling rivers of the Scald and the two brackish seeps of the Ashfall coast (`biome_miasma.md`). [HISWORDS:2352] [MOUNTAINS:43-60] [MOUNTAINS:65-68] [SAID:3113]",
    "sources": {
     "HISWORDS:2352": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -731,6 +737,12 @@
       "  41 Mountainous+), so the streams fall *out of* the hills. No river tile's elevation changed, and",
       "  0 of the 1,309 river links changed downhill direction.",
       "- **Hills with a purpose (the 57% overlay).** Some SmallHills tiles have no relief of their own"
+     ]
+    },
+    "SAID:3113": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:24:53Z\", \"eid\": \"S20261230T182453Z-670c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T182453Z-670c\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.\"}"
      ]
     }
    }
@@ -1127,12 +1139,18 @@
    }
   },
   {
-   "statement": "The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]",
+   "statement": "The rivers wind and fan out into salty deltas, and jungle coats them where the sun is strong. Near the terminator there are none \"of the high-energy jungle and forest biomes\", because \"the sun isn't strong enough to power them\"; there the Miasma and the biomes of the terminator hold the rivers (2026-12-30). [ONEMAP:45] [SAID:3113]",
    "sources": {
     "ONEMAP:45": {
      "file": "old-designs:design/Jawa/worldbuilding/the_one_map.md",
      "text": [
       "> *\"Make the rivers wind and fan out into salty deltas. Coat the rivers in jungles."
+     ]
+    },
+    "SAID:3113": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:24:53Z\", \"eid\": \"S20261230T182453Z-670c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T182453Z-670c\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.\"}"
      ]
     }
    }
@@ -1361,6 +1379,17 @@
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2026-12-30T03:17:08Z\", \"eid\": \"S20261230T031708Z-df2e\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T031708Z-df2e\", \"session\": \"07c0c3fe-404a-4abb-ab7f-fde25dc3a190\", \"source\": \"typed\", \"words\": \"The well should occur only where there's reasonably any sign of a water table at all. So near natural bodies of water is a no brainer. But in deserts and such? No way. Look up some realistic locations of wells in real life and where they make sense, and I can imagine that they would produce briefly then stop and need time to refill. I remember in Wisconsin there was a farm with well water, and we could only shower once per hour because it needed time to refill. So a small, steady lifeline it is. No huge aquifers waiting to be found.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The night side of the painted planet, with its ice, its blue desert and its other lands in torn patches, is \"broken up sufficiently\" (2026-12-30). [SAID:3116]",
+   "sources": {
+    "SAID:3116": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:28:45Z\", \"eid\": \"S20261230T182845Z-065d\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T182845Z-065d\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"[it's incredibly annoying that when I'm zooming in to look at a settlement, I suddenly JUMP to the sea floor view. To get back out of it, I can't just click one zoom level back either... I have to zoom so far back the whole planet becomes small before the surface reappears. We should fix both of these issues.] Yes, broken up sufficiently, thanks. I did like the white snow dusting over the landscape before, it was just too thick and obscured the biome. Putting some back would be welcome.\"}"
      ]
     }
    }

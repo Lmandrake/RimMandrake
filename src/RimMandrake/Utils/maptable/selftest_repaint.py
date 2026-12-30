@@ -105,6 +105,9 @@ def t_one_mountain_is_the_tallest():
     assert top.elev >= 1.9 * rest and top.hills == 4 and top.biome == W.CONTAGION, "the mountain is %d m, the next %d m, hills %d" % (top.elev, rest, top.hills)
     assert AFTER.downstream(X.PEAK) == ([], [X.WARTHORN]) and AFTER.downstream(X.WARTHORN)[1] == [8036], "the river does not run by Warthorn"
     assert AFTER.tiles[X.WARTHORN].biome == NOW.tiles[X.WARTHORN].biome == "RM_Greentide", "the jungle of Warthorn is gone"
+    named = {t for t in AFTER.tiles if AFTER.region_name(t) == X.PEAK_NAME}
+    assert named == {X.PEAK} | set(AFTER.near(X.PEAK)) - {X.WARTHORN}, "the name of the mountain lies on %s" % sorted(named)
+    assert all(AFTER.region_name(t) for t in AFTER.tiles if NOW.region_name(t)), "a tile lost its region"
     assert W.broken(changed(AFTER, 7405, elev=4000.0), rule)[rule[0]["id"]] == [7405]
     assert W.broken(changed(AFTER, X.PEAK, elev=1038.0), rule)[rule[0]["id"]] == [X.PEAK]
     dry = [r for r in RULES if r["id"] == "contagion-only-in-the-wet-wind"]

@@ -30,7 +30,7 @@ Line: `RIMMANDRAKE_WRITE_THE_RULES_THAT_SAY_WHERE_EACH_BIOME_LIES`.
 - **a-tile-in-the-wrong-place-is-named.** A biome put where its rule forbids it is named by that rule, with the tile.
 - **no-high-jungle-under-a-low-sun.** No Greentide, Webwork or Fever Wood stands more than 60 degrees from the point under the sun. The Contagion is not under this rule.
 - **a-seep-begins-low-and-needs-no-rain.** The three rivers of the Grey Sea are brackish seeps of the old sea: they begin in the foothills at 500 m or lower and run through the Miasma. The Ore Moot and The Claim Jump keep their river.
-- **one-mountain-is-the-tallest.** The river of Warthorn begins on tile 16640, 5000 m high, red on its top, that a person can climb. No other tile stands at 3000 m or more.
+- **one-mountain-is-the-tallest.** The river of Warthorn begins on tile 16640, 5000 m high, red on its top, that a person can climb. No other tile stands at 3000 m or more. It and its five shoulders are the region Cloudthief on the globe; Warthorn keeps its own.
 - **the-rim-is-whole-but-for-the-gaps.** From the Scald to the land outside there is no way below the mountains, except along the four boiling rivers.
 - **a-river-is-red-only-at-its-spring.** A river that left the Contagion never enters it again. A boiling river never touches it. Every other river but a seep begins on a mountain of the Contagion, the river of Warthorn too.
 - **a-river-is-thin-at-its-spring-and-dies-in-a-pan.** A river from the rain is a creek at its spring. No river dies in one lone tile of salt.

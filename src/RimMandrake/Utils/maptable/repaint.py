@@ -52,6 +52,8 @@ DRY_PEAKS = ("Ashfall Range",)       # the wet wind never comes there: its red p
 SEEP_M, SEEP_SLACK = 500.0, 60.0     # a seep begins at most so high; a tile a little above that is lowered to it and keeps its river
 LOW_SUN = 60.0                       # degrees: past it the sun is too weak for the high jungle
 PEAK, PEAK_M, SHOULDER_M = 16640, 5000.0, 2300.0                   # the mountain over Warthorn, its top and its shoulders
+PEAK_NAME, PEAK_LABEL = "Cloudthief", 16616   # its name on the globe, and the tile at its foot where the name stands
+NEW_REGION = -7                      # stands in the list for the number that the game gives a region at the moment it is made (cli.py)
 PEAK_RIVER = (PEAK, WARTHORN)        # from there the river of Warthorn runs as it did
 
 # --- the night ---
@@ -220,8 +222,10 @@ def mountain(p):
         if t != WARTHORN:
             new[t] = raised(p.tiles[t], SHOULDER_M)
     for s in new.values():
-        s.hills = 4
+        s.hills, s.region = 4, NEW_REGION
     p = p.with_tiles(new)
+    p.regions[NEW_REGION] = {"uniqueID": NEW_REGION, "def": "Desert", "name": PEAK_NAME, "drawAngle": 0.0, "maxDrawSizeInTiles": 4.0, "center_tile": PEAK_LABEL,
+                             "drawCenter": dict(zip("xyz", (float(x) for x in p.geom.vec[PEAK_LABEL])))}
     return p.with_tiles(E.river_add(p, list(PEAK_RIVER), "Creek"))
 
 
@@ -754,19 +758,22 @@ def write(p, stages, path, head):
     rec.begin(**head)
     for what, words, q in stages:
         change = {t: (p.tiles[t], q.tiles[t]) for t in p.tiles if p.tiles[t] != q.tiles[t]}
+        named = [(None, q.regions[i]) for i in q.regions if i not in p.regions]
         if change:
-            rec.add("repaint: " + what, words, head["at"], change)
+            rec.add("repaint: " + what, words, head["at"], change, regions=named)
         p = q
     return rec
 
 
 def after(p, path):
     """The planet that a list gives, by the same way that a replay takes."""
-    tiles, _, _ = R.Record(path).fold()
+    tiles, _, regions = R.Record(path).fold()
     wrong = R.wrong_ground(p, tiles)
     if wrong:
         raise E.Refused("%d tiles are not as the list found them (first: %d)" % (len(wrong), wrong[0][0]))
-    return p.with_tiles({t: s for t, (_, s) in tiles.items()})
+    q = p.with_tiles({t: s for t, (_, s) in tiles.items()})
+    q.regions.update({row["uniqueID"]: row for _, row in regions})
+    return q
 
 
 def uphill(p):

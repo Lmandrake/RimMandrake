@@ -10,7 +10,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The name is true three ways: the world split by the lock, the world broken by the unfinished work of the Forsaken, and the people sundered by the war. [WORLD:12-13]
 - The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:151] [WORLD:132-133]
 - Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:174-175]
-- Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). [HISWORDS:2411] [PHYSAUD:137-141]
+- Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). They are one tilted ring, and it has one cause: "The result of something truly titanic exploding gathered into a tidy ring over thousands of years." (2026-12-30) [HISWORDS:2411] [PHYSAUD:137-141] [SAID:3104]
 
 ## Heat, cold and the sun
 
@@ -62,7 +62,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
 - It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]
 - The ring of mountains round the Scald is not natural in its cause: an asteroid that the makers threw made the basin and raised the ring, and the Forge was bored into it (2026-12-28). `deep_history.md` has the order of the ages. [HISWORDS:4470] [HISWORDS:4471]
-- DELEGATED (the redraw of 2026-10-20, for his words "I would also like to make the world's mountains make sense"): each range has a cause. The Dew Horn is a set of broken spurs that the impact at the Scald threw outward, not a second ring. The crags of the night side are narrow wrinkle ridges, squeezed up as the cold crust shrank. Only the crest of the Cratercrown, the rim of the Scald, cannot be crossed; every range has foothills, and every river is born in high ground. [HISWORDS:2352] [MOUNTAINS:43-60] [MOUNTAINS:65-68]
+- DELEGATED (the redraw of 2026-10-20, for his words "I would also like to make the world's mountains make sense"): each range has a cause. The Dew Horn is a set of broken spurs that the impact at the Scald threw outward, not a second ring. The crags of the night side are narrow wrinkle ridges, squeezed up as the cold crust shrank. Only the crest of the Cratercrown, the rim of the Scald, cannot be crossed; every range has foothills, and every river is born in high ground, except the boiling rivers of the Scald and the two brackish seeps of the Ashfall coast (`biome_miasma.md`). [HISWORDS:2352] [MOUNTAINS:43-60] [MOUNTAINS:65-68] [SAID:3113]
 - The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]
 - The three water seas are the Scald, the Twilight Sea and the Grey Sea. The Scald is freshwater, and the rivers flow out of it (2026-09-12); its water is boiling and nobody can drink it. The Twilight Sea and the Grey Sea are far saltier than any sea should be: they give food and mass, never drink. [HISWORDS:1113] [WORLD:30-32]
 - Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]
@@ -83,7 +83,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Sprinklers are plain heads on pipes. They need a pump, no wall lets their spray through, and they never spray brine. Acid or boiling water in them hurts whoever stands in the spray. (2026-10-16 and 2026-10-17) [HISWORDS:2134] [SPRINKLERS:190-196] [THIRSTCARDS:241-243]
 - Wood comes only from plants of the size of a tree; grass, small plants and fungi give none (2026-10-17). [HISWORDS:2191] [TREEBURST:74-96]
 - Water moves a great tree only a little along its long life. A tree that water drives to its death bursts into logs, seedlings and fruit; a tree that dies of plain age falls over dead (2026-10-17). [HISWORDS:2221] [TREEBURST:8-13]
-- The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]
+- The rivers wind and fan out into salty deltas, and jungle coats them where the sun is strong. Near the terminator there are none "of the high-energy jungle and forest biomes", because "the sun isn't strong enough to power them"; there the Miasma and the biomes of the terminator hold the rivers (2026-12-30). [ONEMAP:45] [SAID:3113]
 - The rivers of the Scald carry the terrestrial green, and the ground toward the meridian grows fungus and poison forest (2026-08-18). [HISWORDS:388]
 - No generator makes another planet: "I just want ONE planetary map that is as realistic as possible" (2026-08-18). [HISWORDS:386]
 - Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2924]
@@ -102,6 +102,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The flow of water round the planet closes high up: "the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator, closing the planetary flow cycle". The mountaintops in that stream lie under "semi-continual clouds" (2026-12-29). [HISANSWER:24]
 - Pollution on the map of the world lies "near Junker territories due to their hydrocarbon-based technology", and in a light amount on Wastes that are near a source, "but not natively"; "It may flow downriver from polluted areas as well" (2026-12-29). [HISANSWER:34]
 - A water well stands only where the land shows a water table: near natural bodies of water, never in deserts. It gives a little, runs dry, and needs time to refill: "So a small, steady lifeline it is. No huge aquifers waiting to be found." (2026-12-29) [SAID:2981]
+- The night side of the painted planet, with its ice, its blue desert and its other lands in torn patches, is "broken up sufficiently" (2026-12-30). [SAID:3116]
 
 ## Fire
 

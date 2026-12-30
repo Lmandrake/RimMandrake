@@ -351,7 +351,7 @@
    }
   },
   {
-   "statement": "The rivers that begin on the Contagion are fed by rain, are \"red-stained and turn clear as they flow\". The boiling rivers that leave the Scald itself are the other kind, and are never red (2026-12-29). PROPOSED: every other river of the day side rises in these peaks. [LORE:90-95] [HISANSWER:14]",
+   "statement": "The rivers that begin on the Contagion are fed by rain, are \"red-stained and turn clear as they flow\". The boiling rivers that leave the Scald itself are the other kind, and are never red (2026-12-29). PROPOSED: every other river of the day side rises in these peaks, except the two brackish seeps of the Ashfall coast (`biome_miasma.md`). [LORE:90-95] [HISANSWER:14] [SAID:3113]",
    "sources": {
     "LORE:90-95": {
      "file": "/home/mandrake/hansolo/concepts/Contagion/LORE.md",
@@ -368,6 +368,12 @@
      "file": "world/map_table/his_answers_2026-12-29.md",
      "text": [
       "Your answer: All rivers flowing out of that region either form by the rain itself sliding down the outside of the mountains surrounding the Scald [and there need to be LOTS of mountains around the scald, more than there are now, it's a crater after all] or through low gaps between the mountains where the boiling scald itself pours out directly. Two kinds. The ones that slide down from the Contagion biomes in the high mountains are red-stained and turn clear as they flow. The boiling Scald exits are never red, as they stay clean by virtue of their temperature [This is Truestore info, please record it there.] "
+     ]
+    },
+    "SAID:3113": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:24:53Z\", \"eid\": \"S20261230T182453Z-670c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T182453Z-670c\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.\"}"
      ]
     }
    }
@@ -612,12 +618,40 @@
    }
   },
   {
-   "statement": "Two things hold the red slime to its mountains. The clouds there are \"semi-continual\" and shield it \"from the intense UV that destroys them otherwise\". It also needs great heat \"for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature\" (2026-12-29). [HISANSWER:24]",
+   "statement": "Two things hold the red slime to its mountains. The clouds there are \"semi-continual\" and shield it \"from the intense UV that destroys them otherwise\". It also needs great heat \"for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature\" (2026-12-29). That half is measured from the shore of the Scald, along the wind, so the Dew Horn stays red (his card of 2026-12-30). [HISANSWER:24] [SAID:3109]",
    "sources": {
     "HISANSWER:24": {
      "file": "world/map_table/his_answers_2026-12-29.md",
      "text": [
       "Your answer: They can survive on any tall mountain that taps into the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator, closing the planetary flow cycle. On those mountaintops, there are semi-continual clouds that afford protection from the intense UV that destroys them otherwise. But they are also dependent on the high temperature for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature. "
+     ]
+    },
+    "SAID:3109": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:20:23Z\", \"eid\": \"S20261230T182023Z-10e7\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T182023Z-10e7\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"A\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The river of Warthorn begins on \"a tremendously tall mountain with contagion on top\", which explains the river (2026-12-30). It is the tallest mountain of the planet. [SAID:3118]",
+   "sources": {
+    "SAID:3118": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:34:51Z\", \"eid\": \"S20261230T183451Z-ee80\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T183451Z-ee80\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"Can we make its source a tremendously tall mountain with contagion on top to help explain it?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (2026-12-30; the user may change it): the tallest mountain is called Cloudthief. It is 5000 m high, about twice as high as any other peak, with dark shoulders at 2300 m, and people can climb it. It stands almost under the sun, where the ordinary peaks are dry: the ground wind blows toward that point, is heated there and rises, and only a top this high reaches the wet stream that the risen air feeds. [SAID:3118]",
+   "sources": {
+    "SAID:3118": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T18:34:51Z\", \"eid\": \"S20261230T183451Z-ee80\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T183451Z-ee80\", \"session\": \"e5b6c264-85d0-48b1-989c-b3ad6a8f8361\", \"source\": \"typed\", \"words\": \"Can we make its source a tremendously tall mountain with contagion on top to help explain it?\"}"
      ]
     }
    }
