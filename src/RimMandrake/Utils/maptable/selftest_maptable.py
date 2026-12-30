@@ -2,6 +2,8 @@
 """Selftest of the Map Table, offline: tile lines, tile words, each kind of edit, the list with undo and replay, and every
 ruling red on its planted fault and green on a clean planet. No game, no bridge.
 Run: python3 src/RimMandrake/Utils/maptable/selftest_maptable.py"""
+import contextlib
+import io
 import json
 import math
 import os
@@ -714,14 +716,16 @@ class TheSave(unittest.TestCase):
         import game_paths
         home, road = '<li Class="Area_Home"><ID>0</ID></li>', '<li Class="Vehicles.Area_Road"><ID>6</ID></li>'
         whole = "<savegame><areaManager><areas>%s%s</areas></areaManager></savegame>" % (home, road)
-        for has, want in ((lambda n: n == "Area_Home", whole.replace(road, "")), (lambda n: True, whole)):
+        for has, want, named in ((lambda n: n == "Area_Home", whole.replace(road, ""), True), (lambda n: True, whole, False)):
             with tempfile.TemporaryDirectory() as d:
                 with open(os.path.join(d, "BASE.rws"), "w", encoding="utf-8") as fh:
                     fh.write(whole)
                 g = FakeGame(CLEAN, d)
                 g.has_type, g.to_menu, g.call = has, (lambda: None), (lambda tool, **k: None)
-                with patch.object(game_paths, "SAVES", d):
+                out = io.StringIO()
+                with patch.object(game_paths, "SAVES", d), contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
                     cli.load_copy(g, "BASE", "one")
+                self.assertEqual("Vehicles.Area_Road" in out.getvalue(), named, out.getvalue())
                 for name, text in (("one", want), ("BASE", whole)):
                     with open(os.path.join(d, name + ".rws"), encoding="utf-8") as fh:
                         self.assertEqual(fh.read(), text)

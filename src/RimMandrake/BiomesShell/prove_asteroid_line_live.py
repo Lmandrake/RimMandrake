@@ -159,10 +159,10 @@ def main():
                 row("light-of-its-place", "line tile %d: the sky of the map at four hours is %s" % (rock, ["%.3f" % x for x in seen]),
                     None if max(seen) == 0 else max(abs(x - day["glowMin"]) for x in seen) < 0.01)
                 on = [t for t in new if t in old.places]
-                gaps = sorted(min(angle(AT[t], AT[u]) for u in on if u != t) for t in on)
+                gaps = sorted(min(angle(AT[t], AT[u]) for u in on if u != t) for t in on) if len(set(on)) > 1 else []
                 row("the-game-fills-the-line", "%d asteroids came, %d on places; the closest two stand %.0f degrees apart" % (len(new), len(on), gaps[0] if gaps else 0),
-                    len(new) == 20 == len(on) and len(set(now.tiles)) == len(now.tiles) and all(now.at[n] == t for n, t in old.at.items()))
-                row("the-game-fills-the-line", "text of the first: %s" % now.text[on[0]], all("line" in now.text[t] for t in on))
+                    len(new) == 20 == len(on) and len(set(now.tiles)) == len(now.tiles) and all(now.at.get(n) == t for n, t in old.at.items()))
+                row("the-game-fills-the-line", "text of the first: %s" % (now.text[on[0]] if on else "none"), bool(on) and all("line" in now.text[t] for t in on))
 
                 load(a.save)
                 for t in old.strays:

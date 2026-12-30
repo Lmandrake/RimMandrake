@@ -7,13 +7,17 @@ in the game side must each turn a check red, or the check is blind.
 
 Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no dotnet.exe on this machine).
 """
+import contextlib
 import hashlib
+import io
 import math
 import os
 import re
 import shutil
 import sys
 import tempfile
+import types
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -282,6 +286,82 @@ GAME_MUTANTS = (
 )
 
 
+def check_live_proof_handles_few_on_line():
+    """Regression check for prove_asteroid_line_live.py when 0 or 1 new asteroids land on the line, or an old one vanishes."""
+    sys.path.insert(0, HERE)
+    import prove_asteroid_line_live as live
+    head = "planet line=%s strays=40" % ",".join(str(i) for i in range(1, 21))
+    old_rows = ["100 | R0 | AsteroidBasic | rock"]
+    off_rows = old_rows + ["%d | N%d | AsteroidBasic | rock" % (200 + i, i) for i in range(20)]
+    cases = [
+        ("zero-on-line", off_rows),
+        ("one-on-line", old_rows + ["1 | N0 | AsteroidBasic | on the line"] + ["%d | N%d | AsteroidBasic | rock" % (200 + i, i) for i in range(1, 20)]),
+        ("duplicate-on-line", old_rows + ["1 | N0 | AsteroidBasic | on the line", "1 | N1 | AsteroidBasic | on the line"]),
+        ("old-missing", ["%d | N%d | AsteroidBasic | on the line" % (i + 1, i) for i in range(20)]),
+    ]
+    bad = []
+    for label, after_on in cases:
+        class FakeGame(object):
+            def __init__(self):
+                self.on, self.played, self.arranged, self.maps = True, False, False, set()
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                pass
+
+            def to_menu(self):
+                pass
+
+            def call(self, tool, **k):
+                if tool == "jawa/mod_settings_field":
+                    if k["action"] == "get":
+                        return {"value": True}
+                    self.on = k["value"] == "True"
+                    return {}
+                if tool == "rimworld/load_game":
+                    self.played = False
+                    return {}
+                if tool == "rimworld/get_game_info":
+                    return {"status": "game_loaded"}
+                if tool == "jawa/safe_advance":
+                    self.played = True
+                    return {}
+                if tool == "jawa/world_tile_map_generate":
+                    self.maps.add(k["tile"])
+                    return {"mapId": 1, "mapSize": {"x": 50, "z": 50}}
+                if tool == "jawa/fixed_sun":
+                    return {"maps": [{"tile": t, "mapBiome": "Orbit", "lockedBy": "planet_mod", "sunMoves": False,
+                                      "sunHeight": 0.0, "light": 0.6, "glowMin": 0.6, "glowMax": 0.6, "skyGlow": 0.6} for t in self.maps]}
+                if tool == "jawa/weather_get":
+                    return {"conditions": []}
+                if tool == "jawa/static_call":
+                    if k["method"] == "Arrange":
+                        self.arranged = True
+                        return {"result": "moved 0, added 0"}
+                    rows = (["%d | A%d | AsteroidBasic | on the line" % (t, t) for t in (1, 2, 3, 4)] if self.arranged
+                            else (after_on if self.on else off_rows) if self.played else old_rows)
+                    return {"result": "\n".join([head] + rows)}
+                return {}
+
+        fake_mod = types.SimpleNamespace(use_game=lambda name: None, Game=FakeGame, GameSays=type("GameSays", (Exception,), {}))
+        out = io.StringIO()
+        try:
+            with patch.dict(sys.modules, {"game": fake_mod}), patch.object(sys, "argv", ["prove_asteroid_line_live.py", "--game", "G", "--save", "S", "--as", "N"]), \
+                    patch.object(live.time, "sleep", lambda s: None), patch.object(live, "quest_rows", lambda g, G, row: None), contextlib.redirect_stdout(out):
+                rc = live.main()
+        except Exception as e:
+            bad.append("%s raised %s: %s" % (label, type(e).__name__, e))
+            continue
+        text = out.getvalue()
+        if rc != 1 or "RESULT: FAIL" not in text:
+            bad.append("%s returned %r (expected 1 / RESULT: FAIL)" % (label, rc))
+        if label == "zero-on-line" and "PASS       the-game-fills-the-line" in text:
+            bad.append("zero-on-line reported PASS on a the-game-fills-the-line row")
+    return bad
+
+
 def main():
     f = load()
     on_tiles = (t_even_line, t_fixed_low_sun, t_next_rock_in_reach, t_strays_out_of_line, t_line_fills_evenly)
@@ -302,6 +382,7 @@ def main():
         bad += [(c.__name__, w) for c in on_tiles for w in c(o)]
         bad += [(c.__name__, w) for c in on_text for w in c(f)]
         bad += [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+        bad += [("live_proof_few_on_line", w) for w in check_live_proof_handles_few_on_line()]
         if not bad:
             for check, name, old, new in KERNEL_MUTANTS + GAME_MUTANTS:
                 if old not in f[name]:
