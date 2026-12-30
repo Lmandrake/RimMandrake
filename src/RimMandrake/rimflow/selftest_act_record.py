@@ -71,6 +71,13 @@ def t_a_planted_empty_or_contradictory_scheduled_check_record_reads_fault():
     for what, (text, log) in plants.items():
         f = AR.check_conductor(text, log, [UNIT])
         check(bool(f), "C2 planted: %s reads FAULT (%r)" % (what, f[:2]))
+    # A quiet record claims no NEEDS CONDUCTOR line and no started id, so only the no-line-names-the-run check can fault it.
+    quiet = GOOD_C.replace("needs_conductor: 1", "needs_conductor: 0").replace(
+        "started: RIMMANDRAKE_FIX_THE_DIGEST_PAGE_WRITER", "started: NONE")
+    other = "2026-12-15T16:05:00Z \u2014 another writer only\n"
+    for what, log in (("an empty log since the launch", ""), ("a log with only another writer's line", other)):
+        f = AR.check_conductor(quiet, log, [UNIT])
+        check(bool(f), "C11 planted: a quiet record with %s reads FAULT (%r)" % (what, f))
     md = "**ACT RECORD**\n```\n- read: rulings READ; canon READ; items READ; digest READ; accounts READ\n- decided: " \
          "nothing new\n- started: NONE\n- needs_conductor: 0\n```\n"
     log0 = "2026-12-15 20:03 PST %s — SCHEDULED CHECK 20:00: nothing new\n" % UNIT
