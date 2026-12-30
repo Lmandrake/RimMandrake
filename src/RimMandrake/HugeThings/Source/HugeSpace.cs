@@ -131,13 +131,23 @@ namespace RimMandrake.HugeThings
         private float RankAt(ThingDef def, PlantRoomInfo i, IntVec3 c, bool sown)
             => HugeSpaceRule.Rank(Radius(i), sown || !Wild(def), Rand.ValueSeeded(Gen.HashCombineInt(map.uniqueID, map.cellIndices.CellToIndex(c))));
 
+        private RoomVerdict AskHuge(ThingDef def, PlantRoomInfo i, IntVec3 c, float minRank, out HugeRoom blocker)
+        {
+            if (!i.ext.keepTrunkClear || !i.ext.blockingSupported || i.ext.variants.Count == 0)
+                return index.AskHuge(c.x, c.z, Radius(i), i.side, LowMax(i), minRank, out blocker);
+
+            // The scaled trunk is inside the full-grown picture. This bound also covers cell jitter and rounding.
+            return index.AskHuge(c.x, c.z, Radius(i), i.side, LowMax(i), minRank, out blocker, 2f * i.side + 1f,
+                () => CompHugeFootprint.FullGrownGroundKeys(def, i.ext, c));
+        }
+
         /// <summary>While a map is being made: this wild giant would go again at once (MakeRoom), so it is not made. Making and removing them took
         /// three quarters of the plant step of a crowded map.</summary>
         public bool Loses(ThingDef def, IntVec3 c)
         {
             PlantRoomInfo i = Info(def);
             if (!Active || !drawing || index == null || !i.reserves || !Wild(def)) return false;
-            if (index.AskHuge(c.x, c.z, Radius(i), i.side, LowMax(i), RankAt(def, i, c, false), out _) == RoomVerdict.Free) return false;
+            if (AskHuge(def, i, c, RankAt(def, i, c, false), out _) == RoomVerdict.Free) return false;
             freed.Add(c);
             clearedGiants++;
             return true;
@@ -170,7 +180,7 @@ namespace RimMandrake.HugeThings
                 // while the game's plant step draws, only a plant that was put there on purpose is in the way: the kind is drawn as the biome's
                 // list weighs it, and MakeRoom then settles who stays. Refused here, the kinds would hand their share to the widest ones. Every
                 // other asker, a sower of ours on a new map too, gets the whole answer.
-                v = index.AskHuge(c.x, c.z, Radius(i), i.side, LowMax(i), drawing ? HugeSpaceRule.Placed : float.MinValue, out HugeRoom by);
+                v = AskHuge(def, i, c, drawing ? HugeSpaceRule.Placed : float.MinValue, out HugeRoom by);
                 if (by != null && giants.TryGetValue(by.Id, out CompHugeFootprint g)) blocker = g.Plant;
                 return v;
             }

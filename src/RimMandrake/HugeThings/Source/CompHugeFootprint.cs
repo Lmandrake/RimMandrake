@@ -25,8 +25,6 @@ namespace RimMandrake.HugeThings
     {
         // Plant.Print's random draws for this cell (see RM_HugeFootprintKernel's header). Replayed on each use: the variant
         // index depends on the CURRENT graphic's sub-graphic count.
-        private float jitterX, jitterZ;
-        private bool flip;
         private int variantIndex;
 
         private readonly SignatureCache<CellRect> selectCache = new SignatureCache<CellRect>();
@@ -41,22 +39,17 @@ namespace RimMandrake.HugeThings
 
         /// <summary>Replays Plant.Print's Rand sequence for this cell: jitter, flipUv, Graphic_Random index. The global Rand
         /// state is always restored, even if a graphic getter throws (GPT review #16).</summary>
-        private void Roll(Graphic g)
+        private static (Vector3 Jitter, bool Flip, int Variant) Roll(IntVec3 position, Graphic g)
         {
-            Plant p = Plant;
-            if (p == null || !p.Spawned) return;
             int n = g is Graphic_Random gr ? gr.SubGraphicsCount : 0;
             Rand.PushState();
             try
             {
-                Rand.Seed = p.Position.GetHashCode();
+                Rand.Seed = position.GetHashCode();
                 Vector3 j = Gen.RandomHorizontalVector(0.05f);
                 bool f = Rand.Bool;
                 int idx = n > 0 ? Rand.Range(0, n) : 0;
-                jitterX = j.x;
-                jitterZ = j.z;
-                flip = f;
-                variantIndex = idx;
+                return (j, f, idx);
             }
             finally
             {
@@ -66,7 +59,7 @@ namespace RimMandrake.HugeThings
 
         /// <summary>The measured variant of the picture actually drawn, or the union stand-in when the drawn texture was
         /// never measured (an immature or leafless graphic, an art override).</summary>
-        private HugePlantVariant DrawnVariant(Graphic g, RM_HugePlantExtension ext, out bool measured, out int maskId, FootprintWorkBudget budget = null)
+        private static HugePlantVariant DrawnVariant(Graphic g, int variantIndex, RM_HugePlantExtension ext, out bool measured, out int maskId, FootprintWorkBudget budget = null)
         {
             if (g is Graphic_Random gr && gr.SubGraphicsCount > 0) g = gr.SubGraphicAtIndex(variantIndex);
             string path = g?.path;
@@ -85,8 +78,9 @@ namespace RimMandrake.HugeThings
         {
             Plant p = Plant;
             RM_HugePlantExtension ext = Ext;
-            Roll(g);
-            HugePlantVariant v = DrawnVariant(g, ext, out bool measured, out int maskId, budget);
+            var (jitter, flip, variant) = Roll(p.Position, g);
+            variantIndex = variant;
+            HugePlantVariant v = DrawnVariant(g, variant, ext, out bool measured, out int maskId, budget);
             mask = ext.MaskFor(v, measured, budget);
             return new FootprintSignature
             {
@@ -95,8 +89,8 @@ namespace RimMandrake.HugeThings
                 MaskId = maskId,
                 DrawX = p.def.graphicData?.drawSize.x ?? 1f,
                 Visual = p.def.plant.visualSizeRange.LerpThroughRange(p.Growth),
-                JitterX = jitterX,
-                JitterZ = jitterZ,
+                JitterX = jitter.x,
+                JitterZ = jitter.z,
                 BlockScale = RM_HugeThingsSettings.plantTrunkScale,
                 Flip = flip,
                 Measured = measured,
@@ -131,11 +125,22 @@ namespace RimMandrake.HugeThings
             Plant p = Plant;
             RM_HugePlantExtension ext = Ext;
             if (p == null || !p.Spawned || ext == null || !ext.blockingSupported) return new List<long>();
-            FootprintSignature s = Signature(fullGrown ? p.def.graphicData.Graphic : p.Graphic, out HugeMask m);
-            if (fullGrown) s.Visual = p.def.plant.visualSizeRange.max;
+            if (fullGrown) return FullGrownGroundKeys(p.def, ext, p.Position);
+            FootprintSignature s = Signature(out HugeMask m);
             s.Blocking = true;
-            s.OldEnough = fullGrown || s.OldEnough;
             return DesiredKeys(s, m);
+        }
+
+        /// <summary>The full-grown trunk at a proposed root, using the same graphic and random draws as a spawned plant.</summary>
+        internal static List<long> FullGrownGroundKeys(ThingDef def, RM_HugePlantExtension ext, IntVec3 position)
+        {
+            Graphic g = def.graphicData.Graphic;
+            var (jitter, flip, variant) = Roll(position, g);
+            HugePlantVariant v = DrawnVariant(g, variant, ext, out bool measured, out _);
+            HugeMask mask = ext.MaskFor(v, measured);
+            HugeQuad quad = RM_HugeFootprintKernel.Quad(position.x, position.z, def.graphicData.drawSize.x,
+                def.plant.visualSizeRange.max, jitter.x, jitter.z);
+            return RM_HugeFootprintKernel.ContactCells(position.x, position.z, quad, RM_HugeThingsSettings.plantTrunkScale, flip, mask);
         }
 
         /// <summary>The cells this plant could EVER claim at full growth and the largest setting: the bounded placement-flag window

@@ -51,8 +51,8 @@ namespace RimMandrake.HugeThings
         /// less than 1.5 cells (grass, flowers, a small bush) and never a huge plant.</summary>
         public static float DefaultLowMax(float side) => Math.Min(LowCeiling, Math.Max(LowFloor, side * LowShare));
 
-        /// <summary>Above every wild rank.</summary>
-        public const float Placed = 1e9f;
+        /// <summary>Above every wild rank, including radius 600 (width 200, spacing 4, setting 1.5).</summary>
+        public const float Placed = 1e15f;
 
         /// <summary>How much a wide crown's draw counts for. Measured on fresh Greentide and Cauldron maps, 2026-12-29: at 2 the widest trees kept an
         /// eighth of their number and the narrow ones half; see the counts in the commit.</summary>
@@ -228,11 +228,12 @@ namespace RimMandrake.HugeThings
         /// <summary>May a huge plant with this radius, drawn side and own low-growth line stand here? minRank: only plants of this rank or more are in the way (a new map, where
         /// the higher rank takes the place); float.MinValue: every one is (a living map, where the first come stays). A plant rooted in the
         /// very cell is not in its own way.</summary>
-        public RoomVerdict AskHuge(int x, int z, float radius, float side, float lowMax, float minRank, out HugeRoom blocker)
+        public RoomVerdict AskHuge(int x, int z, float radius, float side, float lowMax, float minRank, out HugeRoom blocker,
+            float candidateTrunkReach = 0f, Func<List<long>> candidateTrunk = null)
         {
             blocker = null;
             if (rooms.Count == 0 || !In(x, z)) return RoomVerdict.Free;
-            float reach = Math.Max(radius + maxRadius, maxTrunk);
+            float reach = Math.Max(radius + maxRadius, Math.Max(maxTrunk, candidateTrunkReach));
             if (nearX != x || nearZ != z || reach > nearReach)
             {
                 near.Clear();
@@ -241,12 +242,21 @@ namespace RimMandrake.HugeThings
                 nearZ = z;
                 nearReach = reach;
             }
+            List<long> proposedKeys = null;
             for (int i = 0; i < near.Count; i++)
             {
                 HugeRoom r = near[i];
                 if (r.X == x && r.Z == z || r.Rank < minRank) continue;
                 if (HugeSpaceRule.Meet(x, z, radius, r.X, r.Z, r.Radius) && !HugeSpaceRule.LowTo(side, lowMax, r.Side, r.LowMax)) { blocker = r; return RoomVerdict.CrownsMeet; }
                 if (trunk[z * Width + x] > 0 && HugeSpaceRule.InTrunk(x, z, r)) { blocker = r; return RoomVerdict.Trunk; }
+                if (candidateTrunk == null) continue;
+                float dx = r.X - x, dz = r.Z - z;
+                if (dx * dx + dz * dz > candidateTrunkReach * candidateTrunkReach) continue;
+                if ((proposedKeys ?? (proposedKeys = candidateTrunk())).Contains(RM_HugeFootprintKernel.Key(r.X, r.Z)))
+                {
+                    blocker = r;
+                    return RoomVerdict.Trunk;
+                }
             }
             return RoomVerdict.Free;
         }

@@ -92,6 +92,14 @@ namespace RimMandrake.HugeThings.SelfTest
 
         private static string Sower(Random r)
         {
+            var seam = new HugeSpaceIndex(20, 20);
+            var established = new HugeRoom { Id = 1, X = 8, Z = 9, Radius = 0.5f, Side = 3f, LowMax = 1.5f };
+            seam.Add(established);
+            var candidate = new HugeRoom { Id = 2, X = 8, Z = 7, Radius = 0.5f, Side = 3f, LowMax = 1.5f,
+                                           Trunk = new List<long> { RM_HugeFootprintKernel.Key(8, 9) } };
+            if (seam.AskHuge(candidate.X, candidate.Z, candidate.Radius, candidate.Side, candidate.LowMax, float.MinValue, out HugeRoom by, HugeSpaceRule.TrunkReach(candidate), () => candidate.Trunk) != RoomVerdict.Trunk
+                || by != established) return "a candidate's trunk covers an established giant's root";
+
             int w = 50, h = 50;
             var index = new HugeSpaceIndex(w, h);
             var giants = new List<HugeRoom>();
@@ -135,6 +143,9 @@ namespace RimMandrake.HugeThings.SelfTest
             if (!HugeSpaceRule.Meet(0, 0, rad, 8, 0, rad)) return "two 9-cell crowns 8 cells apart must meet";
             if (HugeSpaceRule.DefaultLowMax(9f) != 2.25f || HugeSpaceRule.DefaultLowMax(3f) != 1.5f || HugeSpaceRule.DefaultLowMax(16f) != 2.9f) return "the low-growth line moved";
             if (HugeSpaceRule.DefaultLowMax(30f) >= HugeSpaceRule.HugeSide) return "a huge plant counts as low growth";
+            if (HugeSpaceRule.Rank(40f, false, 0.999f) >= HugeSpaceRule.Placed
+                || HugeSpaceRule.Rank(600f, false, 0.999f) >= HugeSpaceRule.Placed)
+                return "a wild giant crosses the placed cutoff";
             float a = (float)r.NextDouble() * 20f;
             if (HugeSpaceRule.Rank(1.5f, true, 0.001f) <= HugeSpaceRule.Rank(a, false, 0.999f)) return "a wild giant outranks a placed one";
             var bush = new HugeRoom { Id = 1, X = 0, Z = 0, Side = 5f, Radius = 0.6f, LowMax = 5f };
@@ -177,15 +188,17 @@ namespace RimMandrake.HugeThings.SelfTest
                 if (only != null && only != f) continue;
                 int n = f == "roomcost" ? 1 : Math.Max(1, (int)((f == "room" ? 300 : 100) * scale));
                 int bad = 0;
-                for (int seed = one ?? 1; seed <= (one ?? n); seed++)
+                int count = one.HasValue ? 1 : n;
+                for (int i = 0; i < count; i++)
                 {
+                    int seed = one ?? (i + 1);
                     Cases++;
                     var r = new Random(seed);
                     string why = f == "room" ? Room(r) : f == "sower" ? Sower(r) : f == "rule" ? Rule(r) : Cost(r);
                     if (why == null) continue;
                     if (bad++ < 3) Console.WriteLine("FAIL " + f + " seed " + seed + ": " + why);
                 }
-                Console.WriteLine((bad == 0 ? "PASS " : "FAIL ") + f + ": " + (one.HasValue ? 1 : n) + " cases, " + bad + " bad");
+                Console.WriteLine((bad == 0 ? "PASS " : "FAIL ") + f + ": " + count + " cases, " + bad + " bad");
                 ok &= bad == 0;
             }
             return ok;

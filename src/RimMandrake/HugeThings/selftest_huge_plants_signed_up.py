@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,10 +73,24 @@ def problems(plants, rows, room):
     return out
 
 
+def inline_extension_faults():
+    with tempfile.TemporaryDirectory() as folder:
+        defs = os.path.join(folder, "Defs")
+        os.mkdir(defs)
+        with open(os.path.join(defs, "Plant.xml"), "w", encoding="utf-8") as f:
+            f.write('<Defs><ThingDef><defName>InlineGiant</defName><plant><visualSizeRange>1~7</visualSizeRange></plant>'
+                    '<modExtensions><li Class="RimMandrake.HugeThings.RM_HugePlantExtension"><measuredSize>7</measuredSize>'
+                    '</li></modExtensions></ThingDef></Defs>')
+        folders = {"InlineMod": folder}
+        plants = {"InlineMod": tool.big_plants(folder, {"InlineMod": census.Mod(folder)}, include_inline=True)}
+        return problems(plants, signed(folders), {})
+
+
 def main():
-    folders = tool.mod_folders()
+    # The test-only mod supplies hand-written footprints for live probes.
+    folders = {mod: folder for mod, folder in tool.mod_folders().items() if mod != "HugeThingsTestRaces"}
     src = {m: census.Mod(d) for m, d in folders.items()}
-    plants = {m: tool.big_plants(d, src) for m, d in folders.items()}
+    plants = {m: tool.big_plants(d, src, include_inline=True) for m, d in folders.items()}
     rows, room = signed(folders), json.load(open(tool.ROOM_JSON, encoding="utf-8"))
     total = sum(map(len, plants.values()))
     checks = [("every plant of ours drawn 3+ cells wide is signed up", problems(plants, rows, room))]
@@ -95,6 +110,8 @@ def main():
     respaced = dict(room, Cauldron={"RM_GiantAgariTox": {"spacing": 0.123}})
     checks.append(("planted faults turn it red", red("left out", r=[x for x in rows if x not in agari]) + red("twice", r=rows + agari)
                    + red("resized", p=grown) + red("no longer wide", p=gone) + red("respaced", j=respaced)))
+
+    checks.append(("a valid inline extension counts", inline_extension_faults()))
 
     bad = 0
     for name, faults in checks:

@@ -21,6 +21,7 @@ import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
 
 # HUGETHINGS_TEST_HONESTY_1 (C3.9): every check here is a bare assert, which `python -O` strips; refuse rather than pass blind.
 if not __debug__:
@@ -295,8 +296,27 @@ def every_rot_giant_is_covered():
 
 @test
 def patch_is_what_the_tool_measures_from_the_current_art():
-    rc = tool.main(["--check"])
-    assert rc == 0, "RotGiants_HugeFootprint.xml is stale, or another mod's patch: rerun %s" % tool.TOOL_CMD
+    rc = tool.main(["--mod", "TheRot", "--check"])
+    assert rc == 0, "RotGiants_HugeFootprint.xml is stale: rerun %s --mod TheRot" % tool.TOOL_CMD
+
+
+@test
+def rot_freshness_is_independent_of_other_mods():
+    def check(args):
+        return 0 if "--check" in args and "--mod" in args and args[args.index("--mod") + 1] == "TheRot" else 1
+
+    with patch.object(tool, "main", side_effect=check):
+        patch_is_what_the_tool_measures_from_the_current_art()
+
+
+@test
+def rot_measurement_reads_child_element_sizes():
+    parent = ET.fromstring('<ThingDef Name="Small"><plant><visualSizeRange>0.5~1</visualSizeRange></plant></ThingDef>')
+    child = ET.fromstring('<ThingDef ParentName="Small"><defName>Wide</defName>'
+                          '<graphicData><drawSize><x>1</x><y>1</y></drawSize></graphicData>'
+                          '<plant><visualSizeRange><min>1</min><max>6</max></visualSizeRange></plant></ThingDef>')
+    resolved = tool.resolve("Wide", {"Wide": child}, {"Small": parent})
+    assert resolved["visual"] == (1, 6) and resolved["drawSizeX"] == 1, resolved
 
 
 @test
@@ -339,7 +359,7 @@ def csharp_still_matches_this_mirror():
                    "if (cx < px0 || cx > px1 || cz < pz0 || cz > pz1) continue;"):
         assert needle in src, "RM_HugeFootprintKernel.cs lost `%s` -- update the mirror" % needle
     comp = open(os.path.join(HERE, "Source", "CompHugeFootprint.cs"), encoding="utf-8").read()
-    for needle in ("Rand.Seed = p.Position.GetHashCode();", "Gen.RandomHorizontalVector(0.05f);", "bool f = Rand.Bool;",
+    for needle in ("Rand.Seed = position.GetHashCode();", "Gen.RandomHorizontalVector(0.05f);", "bool f = Rand.Bool;",
                    "Rand.Range(0, n)", "p.Growth >= ext.minGrowthToBlock", "LerpThroughRange(p.Growth)", "Rand.PopState();"):
         assert needle in comp, "CompHugeFootprint.cs lost `%s` (Plant.Print replay)" % needle
     ext = open(os.path.join(HERE, "Source", "Extensions.cs"), encoding="utf-8").read()

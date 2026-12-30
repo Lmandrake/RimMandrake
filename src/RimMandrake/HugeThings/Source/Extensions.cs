@@ -84,7 +84,7 @@ namespace RimMandrake.HugeThings
             int n = 0;
             foreach (HugePlantVariant v in variants)
             {
-                if (v == null || v.opaqueMin == Vector2.zero && v.opaqueMax == Vector2.one) continue;   // a variant with no measured picture
+                if (v == null) continue;
                 sum += v.opaqueMax.x - v.opaqueMin.x;
                 n++;
             }

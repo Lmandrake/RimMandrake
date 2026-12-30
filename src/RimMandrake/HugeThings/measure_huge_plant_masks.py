@@ -139,9 +139,11 @@ def load_defs():
 
 def _inherited(el, abstract, path):
     while el is not None:
-        v = el.findtext(path)
-        if v is not None and v.strip():
-            return v.strip()
+        field = el.find(path)
+        if field is not None:
+            value = " ".join(text.strip() for text in field.itertext() if text.strip())
+            if value:
+                return value
         el = abstract.get(el.get("ParentName"))
     return None
 
@@ -161,8 +163,8 @@ def resolve(defname, named, abstract):
     ds = _inherited(el, abstract, "graphicData/drawSize") or "(1,1)"
     vr = _patched(defname, "plant/visualSizeRange") or _inherited(el, abstract, "plant/visualSizeRange")
     mesh = _inherited(el, abstract, "plant/maxMeshCount") or "1"
-    dsx = float(ds.strip("()").split(",")[0])
-    vmin, vmax = (float(x) for x in vr.split("~"))
+    dsx = census.numbers(ds)[0]
+    vmin, vmax = census.numbers(vr)
     return {"def": defname, "texPath": tex, "graphicClass": cls, "drawSizeX": dsx, "visual": (vmin, vmax),
             "maxMeshCount": int(mesh), "label": _patched(defname, "label") or el.findtext("label")}
 
@@ -187,7 +189,7 @@ def mod_folders():
     return {m: d for m, (d, _w) in census.builds("/nonexistent").items()}
 
 
-def big_plants(folder, src=None):
+def big_plants(folder, src=None, *, include_inline=False):
     """The plants that this mod folder defines, drawn HUGE_MIN_WIDTH cells or wider, in resolve()'s form. A def that writes the extension
     itself keeps its own."""
     if os.path.basename(folder) == "TheRot" and os.path.abspath(folder) == ROT:
@@ -199,7 +201,7 @@ def big_plants(folder, src=None):
     for name, d in mod.things.items():
         if d.get("Abstract", "").lower() == "true" or not any(c.find("plant") is not None for c in census.chain(d, mods)):
             continue
-        if any(census.EXT in (li.get("Class") or "") for c in census.chain(d, mods) for li in c.findall("modExtensions/li")):
+        if not include_inline and any(census.EXT in (li.get("Class") or "") for c in census.chain(d, mods) for li in c.findall("modExtensions/li")):
             continue
         get = lambda f: patched.get((name, f)) or census.first(d, mods, f)
         size, vr = census.numbers(get("graphicData/drawSize")), census.numbers(get("plant/visualSizeRange")) or census.VANILLA_RANGE
