@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -110,23 +111,46 @@ namespace RimMandrake.DivingInteraction
     [HarmonyPatch(typeof(WildPlantSpawner), "EnoughLowerOrderPlantsNearby")]
     public static class Patch_SeabedPlantOrder
     {
-        public static void Postfix(IntVec3 c, ThingDef plantDef, Map ___map, ref bool __result)
+        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            if (__result || !RM_SeabedPlantRoom.IsSeaFloor(___map))
+            var roster = AccessTools.Field(typeof(BiomeDef), nameof(BiomeDef.wildPlants));
+            var map = AccessTools.Field(typeof(WildPlantSpawner), "map");
+            var filter = AccessTools.Method(typeof(Patch_SeabedPlantOrder), nameof(WithTerrainCompatiblePlants));
+            bool found = false;
+            foreach (CodeInstruction instruction in instructions)
             {
-                return;
-            }
-
-            TerrainDef terrain = c.GetTerrain(___map);
-            foreach (ThingDef other in ___map.Biome.AllWildPlants)
-            {
-                if (other.plant.wildOrder < plantDef.plant.wildOrder && RM_SeabedPlantRoom.CanStand(other, terrain))
+                if (!instruction.LoadsField(roster))
                 {
-                    return;
+                    yield return instruction;
+                    continue;
                 }
+
+                found = true;
+                // The biome is already on the stack. Pass the candidate cell and map to the filter.
+                instruction.opcode = OpCodes.Ldarg_1;
+                instruction.operand = null;
+                yield return instruction;
+                yield return new CodeInstruction(OpCodes.Ldarg_0);
+                yield return new CodeInstruction(OpCodes.Ldfld, map);
+                yield return new CodeInstruction(OpCodes.Call, filter);
             }
 
-            __result = true;
+            if (!found)
+            {
+                throw new System.InvalidOperationException("Wild plant order check no longer reads BiomeDef.wildPlants.");
+            }
+        }
+
+        private static List<BiomePlantRecord> WithTerrainCompatiblePlants(BiomeDef biome, IntVec3 cell, Map map)
+        {
+            List<BiomePlantRecord> roster = biome.wildPlants;
+            if (!RM_SeabedPlantRoom.IsSeaFloor(map))
+            {
+                return roster;
+            }
+
+            TerrainDef terrain = cell.GetTerrain(map);
+            return roster.FindAll(entry => RM_SeabedPlantRoom.CanStand(entry.plant, terrain));
         }
     }
 }

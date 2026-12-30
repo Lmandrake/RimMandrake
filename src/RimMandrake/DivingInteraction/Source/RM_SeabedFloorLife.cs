@@ -160,7 +160,7 @@ namespace RimMandrake.DivingInteraction
         // own, or a tile given its floor biome by hand. The map itself is at the floor biome's constant temperature, so the Chill
         // (-110) refused all of its plants under a warm tile (read in a game: tile range 16 to 32, 0 plants). The tile takes
         // the floor's temperature here, before Plants, and the yearly range that the tile keeps is read anew.
-        private static void SetTileTemperature(Map map)
+        internal static void SetTileTemperature(Map map)
         {
             float? constant = map?.Biome?.constantOutdoorTemperature;
             Tile tile = map?.TileInfo;
@@ -181,6 +181,10 @@ namespace RimMandrake.DivingInteraction
         public static void Postfix()
         {
             RM_SeabedFloorLife.ReassertAll();
+            foreach (Map map in Find.Maps)
+            {
+                GenStep_SeabedLifeReassert.SetTileTemperature(map);
+            }
         }
     }
 }

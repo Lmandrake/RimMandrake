@@ -607,7 +607,9 @@ def sea_floors_grow_their_plants(t):
     for sea in floors.SEAS:
         with t.component("plants_of_" + sea[3:], beyond_toggle=True):
             if _live(t):
-                row = floors.read_floor(Bridge, sea, 150, "land", floors.free_tile(Bridge), 0, 0)
+                # advance-for: on Grey, give wild plants the recorded 10,000 ticks to recolonise a cleared floor.
+                regrow = 10000 if sea == "RM_GreySea" else 0
+                row = floors.read_floor(Bridge, sea, 150, "land", floors.free_tile(Bridge), 0, regrow)
                 bad = floors.faults(row, min_kinds=3)
                 if bad:
                     raise ExpectationFailed("; ".join(bad))

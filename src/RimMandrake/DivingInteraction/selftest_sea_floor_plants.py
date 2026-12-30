@@ -30,6 +30,17 @@ def row(sea, listed, wanted, others=0, **more):
 
 
 def main():
+    class Bridge:
+        @staticmethod
+        def call(tool, params):
+            return ["bridge refused"]
+
+    try:
+        R.call(Bridge(), "jawa/list_things")
+    except R.CouldNotLook as exc:
+        check("non-object reply reports could not look", "bridge refused" in str(exc))
+    else:
+        check("non-object reply reports could not look", False)
     for sea, least in (("RM_TheScald", 8), ("RM_GreySea", 17), ("RM_TwilightSea", 8), ("RM_TheChill", 10)):
         n = len(R.roster(sea))
         check("%s has its list of plants" % sea, n >= least, "%d kinds" % n)
@@ -39,6 +50,8 @@ def main():
     check("Chill under a warm tile: none of the 225 wanted", len(f(row("RM_TheChill", [], 225))) == 2)
     check("Grey with the order of sowing unmended: 5027 of 13700", len(f(row("RM_GreySea", [300] * 16 + [227], 13700.5))) == 1)
     check("Grey after the mend", f(row("RM_GreySea", [627] * 16, 13700.5), 3) == [])
+    check("4,999 of 10,000 falls short", len(f(row("RM_GreySea", [4999], 10000))) == 1)
+    check("5,000 of 10,000 meets the minimum", f(row("RM_GreySea", [5000], 10000)) == [])
     check("too few kinds", len(f(row("RM_GreySea", [7000, 6000], 13700.5), 3)) == 1)
     gone = {"regrown": {"ticks": 10000, "plants": 7, "listed": {"RM_Masonmat": 0}}}
     check("nothing of the list came back", len(f(row("RM_GreySea", [627] * 16, 13700.5, **gone))) == 1)

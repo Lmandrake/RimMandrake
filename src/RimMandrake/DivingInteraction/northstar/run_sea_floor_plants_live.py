@@ -59,8 +59,10 @@ def connect():
 
 def call(rb, tool, **p):
     r = rb.call(tool, p)
-    if not isinstance(r, dict) or r.get("success") is False:
-        raise CouldNotLook("%s refused: %s" % (tool, str((r or {}).get("message"))[:400]))
+    if not isinstance(r, dict):
+        raise CouldNotLook("%s returned an unexpected reply: %.400r" % (tool, r))
+    if r.get("success") is False:
+        raise CouldNotLook("%s refused: %.400s" % (tool, r.get("message")))
     return r
 
 
