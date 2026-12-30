@@ -1,6 +1,6 @@
 {
   "test": "src/RimMandrake/Utils/maptable/selftest_repaint.py",
-  "seconds": 15,
+  "seconds": 25,
   "inputs": [
     "src/RimMandrake/Utils/maptable/edits.py",
     "src/RimMandrake/Utils/maptable/flatmap.py",

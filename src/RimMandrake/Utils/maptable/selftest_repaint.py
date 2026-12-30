@@ -100,14 +100,27 @@ def t_water_runs_down():
 
 
 def t_the_same_planet_gives_the_same_list():
-    """The first five stages, done again, are the first five edits of the list, tile for tile."""
+    """All the stages, done again from the dump in git, are the edits of the list, tile for tile."""
     rec, p = R.Record(LIST), NOW
-    for (what, stage, _), e in zip(X.STAGES[:5], rec.edits):
-        q = stage(p)
+    assert len(rec.edits) == len(X.STAGES), "the list has %d edits and there are %d stages" % (len(rec.edits), len(X.STAGES))
+    for (what, _, q), e in zip(X.make(NOW), rec.edits):
         want = {int(t): a for t, (_, a) in e["tiles"].items()}
         got = {t: s.line() for t, s in q.tiles.items() if s != p.tiles[t]}
         assert e["does"].endswith(what) and got == want, "the stage '%s' gives %d tiles and the list has %d" % (what, len(got), len(want))
         p = q
+
+
+def t_no_long_ruler_along_the_night():
+    """Along the edge of night the border of the Abyss toward the day does not follow one line of distance from the sun."""
+    def spread(p):
+        arcs = [p.arc(t) for t, s in p.tiles.items() if s.biome == X.ABYSS and p.arc(t) < 98
+                and any(p.arc(n) < p.arc(t) and p.tiles[n].biome != X.ABYSS and p.tiles[n].biome not in P.SEAS for n in p.near(t))]
+        most = max(sum(1 for a in arcs if x <= a < x + 1.0) for x in arcs)
+        return most / float(len(arcs))
+    ruler = NOW.with_tiles({t: changed(NOW, t, biome=X.ABYSS if 90 <= NOW.arc(t) < 98 else X.ROT).tiles[t]
+                            for t, s in NOW.tiles.items() if 80 < NOW.arc(t) < 98 and s.biome not in P.SEAS})
+    assert spread(ruler) > 0.6, "a border drawn with a ruler reads as natural: %.2f" % spread(ruler)
+    assert spread(AFTER) < 0.4, "the border of the Abyss keeps to one line: %.2f of it" % spread(AFTER)
 
 
 def t_his_own_places_stay():
@@ -138,14 +151,14 @@ def main():
     bad = 0
     for t in (t_the_list_keeps_every_rule, t_a_tile_in_the_wrong_place_is_named, t_the_rim_is_whole_but_for_the_gaps,
               t_a_river_is_red_only_at_its_spring, t_water_runs_down, t_the_same_planet_gives_the_same_list, t_his_own_places_stay,
-              t_the_drawn_map_shows_what_changed):
+              t_no_long_ruler_along_the_night, t_the_drawn_map_shows_what_changed):
         try:
             t()
             print("ok   %s" % t.__name__)
         except AssertionError as e:
             bad += 1
             print("FAIL %s: %s" % (t.__name__, e))
-    print("%s: 8 promises" % ("%d FAILED" % bad if bad else "all passed"))
+    print("%s: 9 promises" % ("%d FAILED" % bad if bad else "all passed"))
     return 1 if bad else 0
 
 

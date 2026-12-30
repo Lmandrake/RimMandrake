@@ -10,8 +10,22 @@
  "how_to_read": [
   "A rule is broken by a tile when `biome` is the biome of the tile (or `*`) and the Python expression `breaks_if` over `measures` is true.",
   "becomes.biome: the tile takes that biome. becomes.hills: only the hilliness changes. becomes.ask: no program changes such a tile; ask the user. becomes.stage: a stage of repaint.py paints that ground.",
-  "becomes.fill = neighbours: the tile takes the most frequent biome of its neighbours that no rule forbids on that tile. becomes.fill = jungle: the same, only from the jungle and swamp biomes. becomes.fill = desert: the same, only from the dry deserts.",
+  "becomes.fill = neighbours: the tile takes the most frequent biome of its neighbours that fill_from lists and no rule forbids on that tile. becomes.fill = jungle: the same, only from the jungle and swamp biomes. becomes.fill = desert: the same, only from the dry deserts.",
   "A step is a walk from a tile to a touching tile."
+ ],
+ "fill_from": [
+  "RM_Stillsand",
+  "RM_LongShade",
+  "RM_LeaningScrub",
+  "RM_FloodedCanyon",
+  "RM_Pyrelands",
+  "RM_Greentide",
+  "RM_Webwork",
+  "RM_Cauldron",
+  "RM_TheRot",
+  "RM_Abyss",
+  "RM_SleepingIce",
+  "RM_Wastes"
  ],
  "measures": {
   "biome": "the biome of the tile, as the steps before this one left it",

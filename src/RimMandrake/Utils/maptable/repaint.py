@@ -18,6 +18,8 @@ import os
 import random
 import sys
 
+import numpy as np
+
 import edits as E
 import planet as P
 import promises as Q
@@ -49,7 +51,11 @@ DUSK, DUSK_WANDER = 88.0, 3.8          # degrees: past it the dry lands of the d
 DARK_LINE, DARK_WANDER = 104.5, 5.4  # degrees: outside it the Abyss, inside it the ice
 RAGGED = 3.0                         # steps that the border of the Rot wanders into the ice and back
 TONGUE = 8.0                         # steps that a tongue of ice or blue desert reaches into the other
-SLIME_TILES, SUMP_TILES = 250, 150
+SLIME_TILES, SUMP_TILES, CAULDRON_TILES = 250, 150, 400
+BEND, BEND_SIZE = 4.2, 13.0          # degrees that a border of the dusk is pushed to the side, and the size of a bend
+DUSK_BELT = (72.0, 80.0, 104.0, 112.0)                            # the bends begin, are whole, are whole, and end here
+EDGE = (90.3, 2.2)                   # degrees: the Abyss begins at the first, and up to twice the second farther in
+SCRAP = 9                            # a scrap of so few tiles in the belt is no place either
 # --- pollution ---
 DOOM, DOOM_NAME = 1.0, "RUT_GapingDoom"
 JUNKERS = (0.35, 0.25, 0.15, 0.08)   # on a Junker town, and one, two and three steps from it
@@ -435,6 +441,14 @@ def patches_of(p, biome, total, each, free, cost, apart):
     return p.with_tiles(E.biome(p, sorted(new), biome))
 
 
+def cauldron(p):
+    """The bends took ground from the Cauldron: its patches grow again, with borders that wander."""
+    lived = {n for t in towns(p) for n in p.ring(t, 1)}
+    free = {t for t, s in p.tiles.items() if 78 <= p.arc(t) <= 96 and s.hills <= 3 and s.biome in (WASTES, ROT) + DRY and t not in lived and not s.rivers and not s.landmark}
+    n = noise("cauldron", 6)
+    return patches_of(p, "RM_Cauldron", CAULDRON_TILES, 38, free, lambda t: 1.3 + 1.1 * n(p.geom.vec[t]) + abs(p.arc(t) - 88) / 7, 25)
+
+
 def slime_and_sump(p):
     """More of the two rare ones: flat patches on the edge of night, never a band, and low black basins near it."""
     lived = {n for t in towns(p) for n in p.ring(t, 1)}
@@ -446,6 +460,40 @@ def slime_and_sump(p):
     return patches_of(p, SUMP, SUMP_TILES, 17, free(84, 106, 2), lambda t: 1.3 + 0.7 * n2(p.geom.vec[t]) + max(0.0, p.tiles[t].elev) / 250.0, 16)
 
 
+def bend(p):
+    """Along the edge of night no border runs like a ruler: each tile takes the ground that lies a little to its side, and the side turns
+    slowly from place to place. Towns, rivers, marked places and the seas stay; the Cauldron, which is narrow, gives away only its edge."""
+    move = [noise("bend %s" % x, BEND_SIZE) for x in "abc"]
+    home = towns(p)
+    lived = {n for t in home for n in p.ring(t, 1)}
+    soft = (WASTES, ABYSS, ICE, BLUE, ROT, SLIME, SUMP, "RM_Cauldron") + DRY
+    a, b, c, d = DUSK_BELT
+    ids, new, edge = sorted(p.tiles), {}, noise("edge of the Abyss", 7)
+    free = {t for t in ids if a < p.arc(t) < d and p.tiles[t].biome in soft and t not in lived | KEEP and not p.tiles[t].rivers and not p.tiles[t].landmark}
+    vec = np.array([p.geom.vec[t] for t in ids], dtype=float)
+    out = W.steps(p, [t for t in ids if p.tiles[t].biome != "RM_Cauldron"])
+    for t in sorted(free):
+        arc = p.arc(t)
+        whole = min(1.0, (arc - a) / (b - a), (d - arc) / (d - c))
+        v = np.array(p.geom.vec[t], dtype=float)
+        v = v + math.radians(BEND) * whole * 1.6 * np.array([m(p.geom.vec[t]) for m in move])
+        there = p.tiles[ids[int(np.argmax(vec @ (v / np.linalg.norm(v))))]].biome
+        if there == ABYSS and arc < EDGE[0] + EDGE[1] * (1 + edge(p.geom.vec[t])):
+            there = ROT
+        if there in soft and there != p.tiles[t].biome and out[t] <= 2 and not (there == WASTES and arc > 90):
+            new[t] = there
+    p = p.with_tiles(E.paint(p, new))
+    for _ in range(4):                                        # a thread or a spike of one tile takes the ground beside it
+        new = {}
+        for t in sorted(free | {n for n in lived if n not in home and n not in KEEP and a < p.arc(n) < d and p.tiles[n].biome in soft and not p.tiles[n].rivers}):
+            c = collections.Counter(p.tiles[n].biome for n in p.near(t))
+            b = min((b for b in c if b in soft and not (b == WASTES and p.arc(t) > 90)), key=lambda b: (-c[b], b), default=None)
+            if b and c[p.tiles[t].biome] <= 2 and c[b] >= 3:
+                new[t] = b
+        p = p.with_tiles(E.paint(p, new))
+    return p
+
+
 def web(p, first):
     """The Greentide stands at the water and the Webwork behind it: most jungle that does not touch a river is Webwork."""
     wet, mix = W.steps(p, [t for t, s in p.tiles.items() if s.rivers]), noise("webwork", 7)
@@ -454,15 +502,21 @@ def web(p, first):
 
 
 def specks(p, first):
-    """A patch of one to three tiles that the repaint left: it takes the ground round it. A patch from before stays."""
-    doc, lived = W.load(), towns(p)
+    """A patch of one to three tiles that the repaint left, or a scrap in the dusk: it takes the ground round it. A patch from before
+    stays, and so does the ground of a town, but not when it is one lone tile that was no lone tile before."""
+    doc, lived = W.load(), {n for t in towns(p) for n in p.ring(t, 1)}
     hard = [r for r in doc["rules"] if "hills" not in r["becomes"] and not r.get("last")]
-    size = W.patches(first)
-    old = {t for t in p.tiles if size[t][0] <= SPECK and first.tiles[t].biome == p.tiles[t].biome}
+    size, was = W.patches(first), first.tiles
+    may = set(doc["fill_from"] + [SLIME, SUMP]) - W.JUNGLE
+    old = {t for t in p.tiles if size[t][0] <= SPECK and was[t].biome == p.tiles[t].biome}
+    stay = old | KEEP | KILN
     for _ in range(4):
-        m = W.measures(p)
-        small = {t for t in p.tiles if m[t]["patch"] <= SPECK and p.tiles[t].biome in doc["fill_from"] + [SLIME, SUMP] and not p.tiles[t].rivers
-                 and p.tiles[t].biome not in W.JUNGLE and t not in old and t not in lived and t not in KEEP and t not in KILN and any(first.tiles[n].biome != p.tiles[n].biome for n in p.ring(t, 1))}
+        m, small = W.measures(p), set()
+        for t, s in p.tiles.items():
+            least = SCRAP if DUSK_BELT[0] < p.arc(t) < DUSK_BELT[3] else SPECK
+            if (s.biome in may and m[t]["patch"] <= least and not s.rivers and t not in stay and (t not in lived or m[t]["patch"] == 1)
+                    and any(was[n].biome != p.tiles[n].biome for n in p.ring(t, 1))):
+                small.add(t)
         q = fill(p, small, hard, doc["fill_from"], m)
         if all(q.tiles[t] == p.tiles[t] for t in small):
             break
@@ -592,8 +646,10 @@ HIS = {
     "dirt": "Some pollution near Junker territories due to their hydrocarbon-based technology. Some light amount in Wastes that are near either source, but not natively. It may flow downriver from polluted areas as well."}
 STAGES = (("the river tied in a star", star, ""), ("the rim of the crater", crater, HIS["rim"]), ("the Contagion", contagion, HIS["red"]),
           ("where the rivers begin", rivers, HIS["river"]), ("the dark side", night, HIS["night"]),
-          ("the ground by the rules, first pass", ground, HIS["flood"]), ("more Slime and Sump", slime_and_sump, HIS["rare"]),
-          ("the ground by the rules, second pass", ground, HIS["flood"]), ("the jungle behind the rivers", web, ""), ("lone tiles", specks, ""), ("water runs down", downhill, ""), ("rain", rain, ""),
+          ("the ground by the rules, first pass", ground, HIS["flood"]), ("no straight border along the edge of night", bend, HIS["night"]), ("the Cauldron grows again", cauldron, ""),
+          ("more Slime and Sump", slime_and_sump, HIS["rare"]),
+          ("the ground by the rules, second pass", ground, HIS["flood"]), ("the jungle behind the rivers", web, ""), ("lone tiles", specks, ""),
+          ("water runs down", downhill, ""), ("rain", rain, ""),
           ("pollution", pollution, HIS["dirt"]), ("marks that the new ground makes false", marks, ""))
 
 
