@@ -1,0 +1,18 @@
+{
+ "Greentide": {
+  "all": {
+   "why": "The owner, 2026-12-25: 'I absolutely love the sheer density of plants and absurdly densely packed resistane to moving through pristine jungle.' So this jungle keeps its own numbers: its trees grow into each other's crowns, bushes of up to 5 cells stand beneath them, and no trunk stops a pawn (its designer's choice).",
+   "spacing": 0.6,
+   "underCrownMaxSize": 5,
+   "solidTrunk": false
+  },
+  "upTo": {
+   "5": {
+    "why": "The understory: bushes and small trees whose leaves lie on the ground. They keep only their own cell and the four beside it from each other.",
+    "spacing": 0.3,
+    "underCrownMaxSize": 2.9,
+    "keepTrunkClear": false
+   }
+  }
+ }
+}

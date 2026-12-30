@@ -142,12 +142,11 @@
       <texPath>Things/Plant/RM_Vekkfan/RM_Vekkfan</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <colorTwo>(200,120,110)</colorTwo>
-      <drawSize>(1.8,1.8)</drawSize>
     </graphicData>
     <plant>
       <growDays>12</growDays>
       <maxMeshCount>1</maxMeshCount>
-      <visualSizeRange>1.4~2.0</visualSizeRange>
+      <visualSizeRange>2.52~3.6</visualSizeRange>
       <wildTerrainTags><li>RM_SeaFloorGround</li></wildTerrainTags>
       <wildClusterRadius>8</wildClusterRadius>
       <wildClusterWeight>0.7</wildClusterWeight>

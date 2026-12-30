@@ -1,7 +1,9 @@
 """measure_huge_plant_masks.py -- measure each huge plant's drawn picture and ground contact FROM ITS ART.
 
-    python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py                 # rewrite the Rot patch
-    python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py --check         # exit 1 if the patch is stale
+    python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py                 # rewrite every mod's patch
+    python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py --mod Greentide # one mod's
+    python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py --folder DIR    # a mod folder outside src/ (a builder run's copy)
+    python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py --check         # exit 1 if a patch is stale (needs the pictures)
     python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py --preview DIR   # also write overlay PNGs
     python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py --crowns        # rewrite tree_crowns_measured.json
     python3 src/RimMandrake/HugeThings/measure_huge_plant_masks.py --crowns --check [--preview DIR]
@@ -11,9 +13,14 @@ Owner decisions HUGE_THINGS_FOOTPRINT_1 (decision taken by question card 2026-10
   2. pawns are blocked wherever the art touches the ground (stem / roots / body base), never under an
      overhanging cap.
 
-So the per-species data is MEASURED here, never hand-tuned. A new giant is one run of this tool: every Rot
-plant drawn >= GIANT_MIN_WIDTH cells wide (the same rule selftest_hugethings_footprint.py sweeps) is
-measured and written into TheRot/Patches/RotGiants_HugeFootprint.xml.
+So the per-species data is MEASURED here, never hand-tuned. A new giant is one run of this tool: every plant of ours
+drawn >= HUGE_MIN_WIDTH cells wide is measured and written into its own mod's patch (patch_path). The owner, 2026-12-29:
+"yes we should go and sign up all the big plants everywhere". selftest_huge_plants_signed_up.py fails when one is left out.
+
+  * the trunk of a plant drawn SOLID_MIN_WIDTH cells or wider stops pawns, as the Rot's giants always did; a narrower
+    plant only keeps its room, and pawns walk past its stem as they walk past a tree of the game.
+  * how far a plant keeps from its neighbours is the designer's number, not a measurement: huge_plant_room.json beside
+    this tool holds it, by mod and by plant, and this tool writes it into the patch.
 
 THE DRAW TRANSFORM (decompiled 1.6, read via RimSage 2026-10-07; Source/FootprintMath.cs cites the same):
   Plant.Print, maxMeshCount == 1:
@@ -66,7 +73,10 @@ import sys
 import xml.etree.ElementTree as ET
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import large_plant_census as census  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RM = os.path.normpath(os.path.join(HERE, ".."))
@@ -75,7 +85,10 @@ PATCH = os.path.join(ROT, "Patches", "RotGiants_HugeFootprint.xml")
 SIZES_PATCH = os.path.join(ROT, "Patches", "RotSpecies_NamesAndSizes.xml")
 WORKSHOP = "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100"
 DONORS = [os.path.join(WORKSHOP, "1841354677")]          # Alpha Biomes: the AB_ giants' own defs
-GIANT_MIN_WIDTH = 6.0
+HUGE_MIN_WIDTH = 3.0   # HugeSpaceRule.HugeSide: a plant this wide reserves its room
+SOLID_MIN_WIDTH = 6.0  # a plant this wide stops pawns with its trunk
+ROOM_JSON = os.path.join(HERE, "huge_plant_room.json")
+ROOM_KEYS = ("spacing", "underCrownMaxSize", "crownWidth", "solidTrunk", "keepTrunkClear")
 
 ALPHA_CUTOFF = 0.5     # CutoutPlant discards below this; what is not drawn is not picture
 BASE_ROWS = 0.10       # share of the silhouette's height that defines its base
@@ -154,6 +167,84 @@ def resolve(defname, named, abstract):
             "maxMeshCount": int(mesh), "label": _patched(defname, "label") or el.findtext("label")}
 
 
+PATCHED_FIELDS = ("graphicData/texPath", "graphicData/graphicClass", "graphicData/drawSize", "plant/visualSizeRange", "plant/maxMeshCount")
+
+
+def patched_values(folder):
+    """{(defName, field): value} for the fields a patch of this mod replaces on its own plants."""
+    out = {}
+    for p in glob.glob(os.path.join(folder, "Patches", "**", "*.xml"), recursive=True):
+        for op in ET.parse(p).getroot().iter():
+            m = re.search(r'ThingDef\[defName\s*=\s*["\']([^"\']+)["\']\]/(%s)\s*$' % "|".join(PATCHED_FIELDS), op.findtext("xpath") or "")
+            v = op.findtext("value/" + m.group(2).split("/")[-1]) if m else None
+            if v:
+                out[(m.group(1), m.group(2))] = v.strip()
+    return out
+
+
+def mod_folders():
+    """{mod: folder} of every mod in src/."""
+    return {m: d for m, (d, _w) in census.builds("/nonexistent").items()}
+
+
+def big_plants(folder, src=None):
+    """The plants that this mod folder defines, drawn HUGE_MIN_WIDTH cells or wider, in resolve()'s form. A def that writes the extension
+    itself keeps its own."""
+    if os.path.basename(folder) == "TheRot" and os.path.abspath(folder) == ROT:
+        return [p for p in rot_plants() if p["drawSizeX"] * p["visual"][1] >= HUGE_MIN_WIDTH - 0.001]
+    src = src or {m: census.Mod(d) for m, d in mod_folders().items()}
+    mod = census.Mod(folder)
+    mods = [mod] + [m for n, m in src.items() if n != os.path.basename(folder)] + game_mods()
+    patched, out = patched_values(folder), []
+    for name, d in mod.things.items():
+        if d.get("Abstract", "").lower() == "true" or not any(c.find("plant") is not None for c in census.chain(d, mods)):
+            continue
+        if any(census.EXT in (li.get("Class") or "") for c in census.chain(d, mods) for li in c.findall("modExtensions/li")):
+            continue
+        get = lambda f: patched.get((name, f)) or census.first(d, mods, f)
+        size, vr = census.numbers(get("graphicData/drawSize")), census.numbers(get("plant/visualSizeRange")) or census.VANILLA_RANGE
+        dsx = size[0] if size else 1.0
+        if dsx * max(vr) < HUGE_MIN_WIDTH - 0.001:
+            continue
+        out.append({"def": name, "texPath": get("graphicData/texPath"), "graphicClass": get("graphicData/graphicClass") or "Graphic_Random",
+                    "drawSizeX": dsx, "visual": (min(vr), max(vr)), "maxMeshCount": int(get("plant/maxMeshCount") or 1),
+                    "label": get("label") or name})
+    return out
+
+
+_game = []
+
+
+def game_mods():
+    """The game's own defs (parents such as TreeBase)."""
+    if not _game:
+        if not os.path.isdir(census.DATA):
+            raise SystemExit("COULD NOT LOOK: no game Data at %s" % census.DATA)
+        _game.extend(census.Mod(d) for d in sorted(glob.glob(os.path.join(census.DATA, "*"))))
+    return _game
+
+
+def patch_path(mod, folder):
+    if mod == "TheRot":
+        return os.path.join(folder, "Patches", os.path.basename(PATCH))
+    return os.path.join(folder, "Patches", "%s_%s_HugeThings.xml" % ("RSW" if "RimStarWars" in folder else "RM", mod))
+
+
+def room_of(mod, defname, size, room=None):
+    """The designer's numbers for this plant: the mod's "all", then "upTo" (a width in cells: numbers for the plants at most that wide), then
+    the plant's own row; solidTrunk false for a narrow plant."""
+    room = json.load(open(ROOM_JSON, encoding="utf-8")) if room is None else room
+    rows = room.get(mod, {})
+    out = {} if size >= SOLID_MIN_WIDTH - 0.001 else {"solidTrunk": False}
+    narrow = [r for w, r in sorted(rows.get("upTo", {}).items(), key=lambda kv: -float(kv[0])) if size <= float(w) + 0.001]
+    for row in [rows.get("all", {})] + narrow + [rows.get(defname, {})]:
+        out.update({k: v for k, v in row.items() if k != "why"})
+    bad = set(out) - set(ROOM_KEYS)
+    if bad:
+        raise SystemExit("%s: %s has fields %r; the fields are %r" % (ROOM_JSON, defname, sorted(bad), ROOM_KEYS))
+    return out
+
+
 def rot_plants():
     """Every Rot plant: TheRot's own defs plus the donor defs NamesAndSizes resizes."""
     named, abstract = load_defs()
@@ -174,6 +265,9 @@ def rot_plants():
 
 
 # ---- textures -----------------------------------------------------------------------------------------------
+FIRST_ROOTS = []       # --folder: that mod copy's own pictures, before src/
+
+
 def texture_roots():
     roots = sorted(glob.glob(os.path.join(RM, "*", "Textures")))
     roots += sorted(glob.glob(os.path.join(RM, "..", "RimStarWars", "*", "Textures")))
@@ -185,7 +279,7 @@ def texture_roots():
 def variant_files(texPath, graphicClass):
     """[(variantName, file)] as Graphic_Collection.Init would load them. Refuses an ambiguous path."""
     hits = []
-    for r in texture_roots():
+    for r in FIRST_ROOTS + texture_roots():
         base = os.path.join(r, texPath)
         if graphicClass == "Graphic_Single":
             if os.path.isfile(base + ".png"):
@@ -201,9 +295,13 @@ def variant_files(texPath, graphicClass):
                 fs.append((stem, os.path.join(base, f)))
             if fs:
                 hits.append(fs)
+        if hits and r in FIRST_ROOTS:
+            break
+    if len(hits) > 1:              # our own copy of a donor's picture is the one drawn
+        hits = [h for h in hits if not any(h[0][1].startswith(d) for d in DONORS)] or hits
     if not hits:
         raise SystemExit("no texture for %s (%s) under %d roots" % (texPath, graphicClass, len(texture_roots())))
-    if len(hits) > 1:
+    if len({tuple(open(f, "rb").read() for _n, f in h) for h in hits}) > 1:
         raise SystemExit("ambiguous texture %s: %d roots carry it -- decide which loads last" % (texPath, len(hits)))
     return hits[0]
 
@@ -214,6 +312,16 @@ def alpha_of(path):
     if a.size != (WORK_PX, WORK_PX):
         a = a.resize((WORK_PX, WORK_PX), Image.BOX)    # PrintPlane stretches any aspect onto the square quad
     return np.asarray(a, dtype=np.float32) / 255.0     # [row from TOP, col]
+
+
+def _spread(a, k):
+    """True where any pixel of the k x k square round it is (Pillow's MaxFilter(k), edges repeated). Two running sums: a k of 100 pixels
+    (a plant 3 cells wide) costs what a k of 3 does; Pillow's own filter took minutes there."""
+    h = k // 2
+    for _axis in (0, 1):
+        c = np.cumsum(np.pad(a, ((h + 1, h), (0, 0)), mode="edge").astype(np.int32), axis=0)
+        a = ((c[k:] - c[:-k]) > 0).T
+    return a
 
 
 # ---- the measurement ----------------------------------------------------------------------------------------
@@ -241,9 +349,7 @@ def measure_variant(alpha, size):
     px_per_cell = n / size
     k = int(round(DILATE_CELLS * px_per_cell)) * 2 + 1
     if k >= 3:
-        img = Image.fromarray((band * 255).astype(np.uint8))
-        img = img.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
-        closed = (np.asarray(img) > 127) & (np.arange(n)[:, None] <= bot)   # never grow below the base
+        closed = ~_spread(~_spread(band, k), k) & (np.arange(n)[:, None] <= bot)   # never grow below the base
     else:
         closed = band
 
@@ -459,12 +565,18 @@ def _fmt(v):
     return ("%.4f" % v).rstrip("0").rstrip(".") if v % 1 else "%d" % v
 
 
-def render_patch(results):
+def _room_lines(room):
+    return ["          <%s>%s</%s>" % (k, str(room[k]).lower() if isinstance(room[k], bool) else _fmt(room[k]), k) for k in ROOM_KEYS if k in room]
+
+
+def render_patch(mod, results, room=None):
     L = ['<?xml version="1.0" encoding="utf-8"?>', "<Patch>",
          "  <!-- GENERATED by `%s`. Do not hand-edit; rerun it. -->" % TOOL_CMD,
          "  <!-- HUGE_THINGS_FOOTPRINT_1 (decision taken by question card 2026-10-07 20:05 PDT): the selection rect wraps",
-         "       the whole drawn picture; pawns are blocked only where the art touches the ground. Every Rot plant drawn",
-         "       %s+ cells wide is measured from its own art by the tool above (method in its docstring)." % _fmt(GIANT_MIN_WIDTH),
+         "       the whole drawn picture; pawns are blocked only where the art touches the ground, by a plant %s+ cells wide." % _fmt(SOLID_MIN_WIDTH),
+         "       Owner, 2026-12-29: a huge plant reserves its room; nothing grows in the trunk, only low growth under the crown,",
+         "       two huge plants stand a crown apart. Every plant of this mod drawn %s+ cells wide is measured from its own art" % _fmt(HUGE_MIN_WIDTH),
+         "       by the tool above. The spacing numbers are the designer's: huge_plant_room.json beside the tool.",
          "",
          "       measuredSize = drawSize.x * visualMax: the full-growth quad the cells were measured in. Per variant",
          "       (Graphic_Random sub-texture, matched by name at runtime): opaqueMin/opaqueMax = visible-pixel box in",
@@ -479,13 +591,14 @@ def render_patch(results):
         L.append("  <!-- %s, %s (%s wide): %s -->" % (plant["def"], plant["label"], _fmt(size),
                  ", ".join("%s %d contact cells" % (v["texture"], len(v["contact"])) for v in variants)))
         L += ['  <Operation Class="PatchOperationConditional">',
-              '    <xpath>/Defs/ThingDef[defName="%s"]</xpath>' % plant["def"],
+              '    <xpath>/Defs/ThingDef[defName="%s"][not(modExtensions/li[@Class="RimMandrake.HugeThings.RM_HugePlantExtension"])]</xpath>' % plant["def"],
               '    <match Class="PatchOperationAddModExtension">',
               '      <xpath>/Defs/ThingDef[defName="%s"]</xpath>' % plant["def"],
               "      <value>",
               '        <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">',
-              "          <measuredSize>%s</measuredSize>" % _fmt(size),
-              "          <variants>"]
+              "          <measuredSize>%s</measuredSize>" % _fmt(size)]
+        L += _room_lines(room_of(mod, plant["def"], size, room))
+        L.append("          <variants>")
         for v in variants:
             L += ["            <li>",
                   "              <texture>%s</texture>" % v["texture"],
@@ -541,41 +654,64 @@ def preview(results, outdir):
 
 
 def giants():
-    return [p for p in rot_plants() if p["drawSizeX"] * p["visual"][1] >= GIANT_MIN_WIDTH]
+    """The Rot's solid giants."""
+    return [p for p in rot_plants() if p["drawSizeX"] * p["visual"][1] >= SOLID_MIN_WIDTH]
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true", help="exit 1 if the patch differs from a fresh measurement")
+    ap.add_argument("--mod", action="append", help="only this mod of src/ (repeatable)")
+    ap.add_argument("--folder", help="a mod folder outside src/ (a builder run's copy); its patch is written into it")
+    ap.add_argument("--check", action="store_true", help="exit 1 if a patch differs from a fresh measurement")
     ap.add_argument("--preview", metavar="DIR", help="write overlay PNGs (red contact, cyan picture box, yellow root)")
     ap.add_argument("--crowns", action="store_true", help="measure the six day-side giants' crowns into %s" % os.path.basename(CROWNS_JSON))
     a = ap.parse_args(argv)
     if a.crowns:
         return main_crowns(a)
-    gs = giants()
-    probe = {"RM_AgariluxPrime", "RM_Nogtyl", "RM_DribblingCap"} - {p["def"] for p in gs}
-    if probe:
-        raise SystemExit("sanity probe: cannot see known giants %r among %d plants" % (sorted(probe), len(gs)))
-    results = []
-    for p in sorted(gs, key=lambda p: -p["drawSizeX"] * p["visual"][1]):
-        size, variants = measure(p)
-        results.append((p, size, variants))
-        print("%-26s %5s wide  %s" % (p["def"], _fmt(size),
-              "  ".join("%s:%d" % (v["texture"], len(v["contact"])) for v in variants)))
-    text = render_patch(results)
+    folders = mod_folders()
+    if a.folder:
+        f = os.path.abspath(a.folder)
+        FIRST_ROOTS.append(os.path.join(f, "Textures"))
+        todo = {os.path.basename(f): f}
+    else:
+        unknown = set(a.mod or []) - set(folders)
+        if unknown:
+            raise SystemExit("no mod %r in src/" % sorted(unknown))
+        todo = {m: d for m, d in folders.items() if not a.mod or m in a.mod}
+    src = {m: census.Mod(d) for m, d in folders.items()}
+    if not a.mod and not a.folder:
+        probe = {"RM_AgariluxPrime", "RM_Nogtyl", "RM_DribblingCap"} - {p["def"] for p in giants()}
+        if probe:
+            raise SystemExit("sanity probe: cannot see known giants %r" % sorted(probe))
+    everything, stale, total = [], 0, 0
+    for mod, folder in sorted(todo.items()):
+        results = []
+        for p in sorted(big_plants(folder, src), key=lambda p: (-p["drawSizeX"] * p["visual"][1], p["def"])):
+            size, variants = measure(p)
+            results.append((p, size, variants))
+            print("%-16s %-30s %5s wide  %s" % (mod, p["def"], _fmt(size),
+                  "  ".join("%s:%d" % (v["texture"], len(v["contact"])) for v in variants)))
+        path = patch_path(mod, folder)
+        if not results:
+            if os.path.exists(path):
+                raise SystemExit("%s signs up plants, and %s has none drawn %s cells wide: delete the patch" % (path, mod, _fmt(HUGE_MIN_WIDTH)))
+            continue
+        everything += results
+        total += len(results)
+        text = render_patch(mod, results)
+        if a.check:
+            if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
+                print("STALE: %s differs from a fresh measurement; rerun `%s --mod %s`" % (path, TOOL_CMD, mod))
+                stale += 1
+            continue
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        print("wrote %s (%d plants)" % (path, len(results)))
     if a.preview:
-        preview(results, a.preview)
-    if a.check:
-        cur = open(PATCH, encoding="utf-8").read()
-        if cur != text:
-            print("STALE: %s differs from a fresh measurement; rerun `%s`" % (PATCH, TOOL_CMD))
-            return 1
-        print("CURRENT: %s" % PATCH)
-        return 0
-    with open(PATCH, "w", encoding="utf-8") as fh:
-        fh.write(text)
-    print("wrote %s (%d giants)" % (PATCH, len(results)))
-    return 0
+        preview(everything, a.preview)
+    print("%d plants, %s" % (total, "%d patches stale" % stale if a.check else "written"))
+    return 1 if stale else 0
 
 
 def main_crowns(a):

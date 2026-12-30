@@ -18,7 +18,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-DATA = "/mnt/d/SteamLibrary/steamapps/common/RimWorld/Data"
+DATA = next((d for d in ("/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data", "/mnt/d/SteamLibrary/steamapps/common/RimWorld/Data")
+             if os.path.isdir(d)), "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data")
 VANILLA_RANGE = (0.9, 1.1)      # PlantProperties.visualSizeRange (1.6 and 1.7)
 EXT = "RM_HugePlantExtension"
 

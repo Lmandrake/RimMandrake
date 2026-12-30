@@ -32,7 +32,9 @@
     <Compile Include="..\Kernel\RM_WallsSlotsMemoKernel.cs" />
     <Compile Include="..\Kernel\RM_GiantPaneKernel.cs" />
     <Compile Include="..\Kernel\RM_LargePlantClickKernel.cs" />
+    <Compile Include="..\Kernel\RM_HugeSpaceKernel.cs" />
     <Compile Include="LargePlantClickFuzz.cs" />
+    <Compile Include="HugeSpaceFuzz.cs" />
     <Compile Include="HugeThingsFuzz.cs" />
     <Compile Include="HugeTitanFuzz.cs" />
     <Compile Include="TitanicFuzz.cs" />

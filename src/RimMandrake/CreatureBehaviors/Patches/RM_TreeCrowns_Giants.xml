@@ -24,15 +24,15 @@
       </value>
     </match>
   </Operation>
-  <!-- brommok timber: measured 0.6419 / 0.6391 -->
+  <!-- brommok timber: measured 0.2575 / 0.8587 -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="RM_Nogtyl"]</xpath>
     <match Class="PatchOperationAddModExtension">
       <xpath>Defs/ThingDef[defName="RM_Nogtyl"]</xpath>
       <value>
         <li Class="RimMandrake.CreatureBehaviors.RM_TreeCrownExtension">
-          <crownRadiusFactor>0.64</crownRadiusFactor>
-          <crownHeightFactor>0.64</crownHeightFactor>
+          <crownRadiusFactor>0.26</crownRadiusFactor>
+          <crownHeightFactor>0.86</crownHeightFactor>
         </li>
       </value>
     </match>

@@ -41,11 +41,10 @@ namespace RimMandrake.HugeThings
 
         /// <summary>Replays Plant.Print's Rand sequence for this cell: jitter, flipUv, Graphic_Random index. The global Rand
         /// state is always restored, even if a graphic getter throws (GPT review #16).</summary>
-        private void Roll()
+        private void Roll(Graphic g)
         {
             Plant p = Plant;
             if (p == null || !p.Spawned) return;
-            Graphic g = p.Graphic;
             int n = g is Graphic_Random gr ? gr.SubGraphicsCount : 0;
             Rand.PushState();
             try
@@ -67,9 +66,8 @@ namespace RimMandrake.HugeThings
 
         /// <summary>The measured variant of the picture actually drawn, or the union stand-in when the drawn texture was
         /// never measured (an immature or leafless graphic, an art override).</summary>
-        private HugePlantVariant DrawnVariant(RM_HugePlantExtension ext, out bool measured, out int maskId, FootprintWorkBudget budget = null)
+        private HugePlantVariant DrawnVariant(Graphic g, RM_HugePlantExtension ext, out bool measured, out int maskId, FootprintWorkBudget budget = null)
         {
-            Graphic g = Plant.Graphic;
             if (g is Graphic_Random gr && gr.SubGraphicsCount > 0) g = gr.SubGraphicAtIndex(variantIndex);
             string path = g?.path;
             string name = path == null ? null : path.Substring(path.LastIndexOf('/') + 1);
@@ -81,12 +79,14 @@ namespace RimMandrake.HugeThings
         }
 
         /// <summary>Everything the footprint and the selection rect depend on right now.</summary>
-        public FootprintSignature Signature(out HugeMask mask, FootprintWorkBudget budget = null)
+        public FootprintSignature Signature(out HugeMask mask, FootprintWorkBudget budget = null) => Signature(Plant.Graphic, out mask, budget);
+
+        private FootprintSignature Signature(Graphic g, out HugeMask mask, FootprintWorkBudget budget = null)
         {
             Plant p = Plant;
             RM_HugePlantExtension ext = Ext;
-            Roll();
-            HugePlantVariant v = DrawnVariant(ext, out bool measured, out int maskId, budget);
+            Roll(g);
+            HugePlantVariant v = DrawnVariant(g, ext, out bool measured, out int maskId, budget);
             mask = ext.MaskFor(v, measured, budget);
             return new FootprintSignature
             {
@@ -100,7 +100,7 @@ namespace RimMandrake.HugeThings
                 BlockScale = RM_HugeThingsSettings.plantTrunkScale,
                 Flip = flip,
                 Measured = measured,
-                Blocking = RM_HugeThingsSettings.PlantTrunkActive && ext.blockingSupported,
+                Blocking = RM_HugeThingsSettings.PlantTrunkActive && ext.blockingSupported && ext.solidTrunk,
                 Selecting = RM_HugeThingsSettings.PlantSelectionActive,
                 OldEnough = p.Growth >= ext.minGrowthToBlock,
             };
@@ -122,6 +122,20 @@ namespace RimMandrake.HugeThings
         {
             if (!s.Blocking || !s.OldEnough) return new List<long>();
             return RM_HugeFootprintKernel.ContactCells(s.RootX, s.RootZ, QuadOf(s), s.BlockScale, s.Flip, m, budget);
+        }
+
+        /// <summary>The cells its art touches the ground in, whether or not they block anybody: the trunk that MapComponent_HugeSpace keeps
+        /// free of other plants. fullGrown: the picture and the size of the grown plant, whatever it is now.</summary>
+        public List<long> GroundKeys(bool fullGrown)
+        {
+            Plant p = Plant;
+            RM_HugePlantExtension ext = Ext;
+            if (p == null || !p.Spawned || ext == null || !ext.blockingSupported) return new List<long>();
+            FootprintSignature s = Signature(fullGrown ? p.def.graphicData.Graphic : p.Graphic, out HugeMask m);
+            if (fullGrown) s.Visual = p.def.plant.visualSizeRange.max;
+            s.Blocking = true;
+            s.OldEnough = fullGrown || s.OldEnough;
+            return DesiredKeys(s, m);
         }
 
         /// <summary>The cells this plant could EVER claim at full growth and the largest setting: the bounded placement-flag window
@@ -201,12 +215,14 @@ namespace RimMandrake.HugeThings
             takenOnce = false;
             selectCache.Clear();
             parent.Map?.GetComponent<MapComponent_HugeFootprints>()?.Register(this);
+            MapComponent_HugeSpace.For(parent.Map)?.Register(this);
         }
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
         {
             base.PostDeSpawn(map, mode);
             map?.GetComponent<MapComponent_HugeFootprints>()?.Deregister(this);
+            MapComponent_HugeSpace.For(map)?.Deregister(this);
             selectCache.Clear();
         }
 
@@ -217,6 +233,7 @@ namespace RimMandrake.HugeThings
         {
             // Queue cheaply; signature/geometry work belongs to the shared budgeted map scheduler.
             parent.Map?.GetComponent<MapComponent_HugeFootprints>()?.MarkDirty(this);
+            MapComponent_HugeSpace.For(parent.Map)?.Shade(this);
         }
     }
 }

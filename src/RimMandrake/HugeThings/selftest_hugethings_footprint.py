@@ -37,7 +37,7 @@ PATCH = tool.PATCH
 EXPECTED = {
     "RM_AgariluxPrime": {"AgariluxPrime": 118},
     "RM_DribblingCap": {"DribblingCap_A": 14, "DribblingCap_b": 5, "DribblingCap_c": 12},   # b/c added to the pool by the owner, picks_plants_and_gaps 2026-10-19; 12 -> 9 wide 2026-11-03 (owner re-judge "9", ART_SIZES_AUDIT_AFTER_DONORS_LEAVE)
-    "RM_Nogtyl": {"Nogtyl_A": 17, "Nogtyl_B": 13, "Nogtyl_C": 10},
+    "RM_Nogtyl": {"Nogtyl_A": 17, "Nogtyl_B": 20, "Nogtyl_C": 27},   # B and C redrawn; the patch still held the old pictures until 2026-12-29
     "RM_Arpeau": {"Arpeau_A": 4, "Arpeau_B": 7, "Arpeau_C": 10, "Arpeau_p3b": 7},
     "RM_ArbuscularMycorrhiza": {"ArbuscularMycorrhiza_A": 16},
     "RM_GiantAgarilux": {"GiantAgarilux_A": 0, "GiantAgarilux_b": 0, "GiantAgarilux_c": 3},   # b/c added 2026-10-19 (same sheet); _c touches 3 cells, so it is no longer root-only
@@ -138,6 +138,8 @@ def patch_table():
     out = {}
     for op in ET.parse(PATCH).getroot():
         dn = re.search(r'defName="([^"]+)"', op.findtext("xpath")).group(1)
+        if dn not in giants():
+            continue             # a narrower plant (3 to 6 cells) keeps its room and stops nobody
         li = op.find("match/value/li")
         assert li.get("Class") == "RimMandrake.HugeThings.RM_HugePlantExtension", li.get("Class")
         assert li.get("MayRequire") == "mandrake.rm.hugethings", "extension li must be MayRequire-guarded"
@@ -294,7 +296,7 @@ def every_rot_giant_is_covered():
 @test
 def patch_is_what_the_tool_measures_from_the_current_art():
     rc = tool.main(["--check"])
-    assert rc == 0, "RotGiants_HugeFootprint.xml is stale: rerun %s" % tool.TOOL_CMD
+    assert rc == 0, "RotGiants_HugeFootprint.xml is stale, or another mod's patch: rerun %s" % tool.TOOL_CMD
 
 
 @test

@@ -262,5 +262,65 @@
   "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeTitanKernel.cs",
   "old": "public static bool WakeMayCrush(bool isGiantPlantOrTrunk) => !isGiantPlantOrTrunk;",
   "new": "public static bool WakeMayCrush(bool isGiantPlantOrTrunk) => true;"
+ },
+ {
+  "name": "room: crowns taken away stay on the ground of their neighbours",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "            for (int i = 0; i < others.Count; i++) StampCrown(others[i], x0, z0, x1, z1);\n",
+  "new": ""
+ },
+ {
+  "name": "room: a giant's trunk is not given back",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "trunk[z * Width + x]--;",
+  "new": "_ = trunk[z * Width + x];"
+ },
+ {
+  "name": "room: two crowns may overlap by half",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "return dx * dx + dz * dz < r * r - 0.0001f;",
+  "new": "return dx * dx + dz * dz < r * r * 0.25f;"
+ },
+ {
+  "name": "room: the kept neighbour list outlives a new giant",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "            maxTrunk = Math.Max(maxTrunk, HugeSpaceRule.TrunkReach(r));\n            nearX = int.MinValue;\n",
+  "new": "            maxTrunk = Math.Max(maxTrunk, HugeSpaceRule.TrunkReach(r));\n"
+ },
+ {
+  "name": "room: tall growth passes under a crown",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "side > low[i] ? RoomVerdict.UnderCrown",
+  "new": "side > low[i] + 100f ? RoomVerdict.UnderCrown"
+ },
+ {
+  "name": "room: the trunk holds nothing off",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "if (trunk[i] > 0) return RoomVerdict.Trunk;",
+  "new": "if (trunk[i] > 250) return RoomVerdict.Trunk;"
+ },
+ {
+  "name": "room: the wider crown does not take the place on a new map",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "|| r.Rank < minRank) continue;",
+  "new": ") continue;"
+ },
+ {
+  "name": "room: a wide neighbour is searched too near",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "float reach = Math.Max(radius + maxRadius, maxTrunk);",
+  "new": "float reach = radius;"
+ },
+ {
+  "name": "room: a jungle's bushes are driven from under its trees",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "=> sideA <= lowMaxB || sideB <= lowMaxA;",
+  "new": "=> false;"
+ },
+ {
+  "name": "room: a wide crown's draw counts no more than a narrow one's",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "+ (float)Math.Pow(radius + 1f, RankPower) / -(float)",
+  "new": "+ 1f / -(float)"
  }
 ]

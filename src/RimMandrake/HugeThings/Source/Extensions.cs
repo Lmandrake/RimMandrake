@@ -56,6 +56,41 @@ namespace RimMandrake.HugeThings
         /// <summary>Below this growth the plant blocks nothing (a young fungus is not yet a wall).</summary>
         public float minGrowthToBlock = 0.25f;
 
+        // ---- the room it reserves (HugeSpace.cs): nothing in the trunk, low growth only under the crown, giants a crown apart ----
+
+        /// <summary>How far this plant keeps from other huge plants, as a share of its crown: 1 = the crowns touch and no more, 0.5 = it grows
+        /// half into its neighbours (a close jungle), 1.5 = open ground between. The floor kept for low growth shrinks and widens with it.</summary>
+        public float spacing = 1f;
+
+        /// <summary>The largest drawn side, in cells, of a plant that may stand under this crown. 0 = a quarter of this plant's own drawn side,
+        /// from 1.5 to 2.9 cells. A line of 3 or more lets the smaller signed-up plants stand under this one.</summary>
+        public float underCrownMaxSize = 0f;
+
+        /// <summary>The crown's width in cells at full growth. 0 = measured: the drawn side x the visible width of its pictures.</summary>
+        public float crownWidth = 0f;
+
+        /// <summary>False = pawns walk through the trunk (a jungle with a plant on nearly every cell); the trunk's cells are still kept free of
+        /// other plants.</summary>
+        public bool solidTrunk = true;
+
+        /// <summary>False = only the plant's own cell is its trunk: a bush whose leaves lie on the ground has no trunk to keep clear.</summary>
+        public bool keepTrunkClear = true;
+
+        /// <summary>The crown's width in cells for a plant drawn `side` cells wide.</summary>
+        public float CrownWidth(float side)
+        {
+            if (crownWidth > 0f) return crownWidth;
+            float sum = 0f;
+            int n = 0;
+            foreach (HugePlantVariant v in variants)
+            {
+                if (v == null || v.opaqueMin == Vector2.zero && v.opaqueMax == Vector2.one) continue;   // a variant with no measured picture
+                sum += v.opaqueMax.x - v.opaqueMin.x;
+                n++;
+            }
+            return n == 0 ? side : side * sum / n;
+        }
+
         /// <summary>Set at startup by HugeThingsApi.ValidateRenderer: false = selection only, no ground footprint.</summary>
         [Unsaved] public bool blockingSupported = true;
 
@@ -108,6 +143,9 @@ namespace RimMandrake.HugeThings
             foreach (string e in base.ConfigErrors()) yield return e;
             if (variants.Count > 0 && !(measuredSize > 0f && measuredSize < 200f)) yield return "RM_HugePlantExtension measuredSize " + measuredSize + " is not in (0, 200)";
             if (!(minGrowthToBlock >= 0f && minGrowthToBlock <= 1f)) yield return "RM_HugePlantExtension minGrowthToBlock " + minGrowthToBlock + " is not in [0, 1]";
+            if (!(spacing > 0f && spacing <= 4f)) yield return "RM_HugePlantExtension spacing " + spacing + " is not in (0, 4]";
+            if (!(underCrownMaxSize >= 0f && underCrownMaxSize <= MaxDrawExtent)) yield return "RM_HugePlantExtension underCrownMaxSize " + underCrownMaxSize + " is not in [0, " + MaxDrawExtent + "]";
+            if (!(crownWidth >= 0f && crownWidth <= MaxDrawExtent)) yield return "RM_HugePlantExtension crownWidth " + crownWidth + " is not in [0, " + MaxDrawExtent + "]";
             HashSet<string> names = new HashSet<string>();
             for (int i = 0; i < variants.Count; i++)
             {

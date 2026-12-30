@@ -74,7 +74,7 @@ namespace RimMandrake.HugeThings
             // the footprint setting affects these plants after a restart.
             List<int> counts = new List<int>();
             foreach (HugePlantVariant v in ext.variants) counts.Add(v?.contact?.Count ?? 0);
-            if (RootRule.RootImpassable(RM_HugeThingsSettings.PlantTrunkActive, ext.blockingSupported, counts))
+            if (ext.solidTrunk && RootRule.RootImpassable(RM_HugeThingsSettings.PlantTrunkActive, ext.blockingSupported, counts))
             {
                 def.passability = Traversability.Impassable;
                 ext.rootImpassable = true;

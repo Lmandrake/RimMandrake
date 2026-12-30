@@ -40,6 +40,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:79]
 - A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:145]
 - Trees have four size tiers in cells: Small Tree 3–5, Big Tree 5–8, Giant Tree 8–12 and Titanic Tree 12–30 or more. A titanic tree is seen as a solid trunk; the view of the canopy is seen when the player zooms out. (His ruling of 2026-10-18.) [HISWORDS:2245]
+- A huge plant keeps its room: "Huge Things "reserves" the space around a plant to prevent a sea of massive things one square each nested together" (2026-12-29). Nothing grows in its trunk, only low growth stands under its crown, and two huge plants stand apart by the width of their crowns. Every plant of ours drawn 3 cells wide or wider is signed up for it. A biome may set its own distance: the jungle of the Greentide stays dense. [SAID:2905]
 
 ## The four poisoned places, and what divides them
 

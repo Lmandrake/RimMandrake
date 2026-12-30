@@ -16,7 +16,7 @@
     <AssemblyName>RM_HugeThings</AssemblyName>
     <RootNamespace>RimMandrake.HugeThings</RootNamespace>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -58,6 +58,8 @@
     <Compile Include="TrunkDoorValidationHooks.cs" />
     <Compile Include="HugePlantSelectionProbe.cs" />
     <Compile Include="MapComponent_HugeFootprints.cs" />
+    <Compile Include="Kernel\RM_HugeSpaceKernel.cs" />
+    <Compile Include="HugeSpace.cs" />
     <Compile Include="RM_HugeThingsSettings.cs" />
     <Compile Include="..\..\_Shared\DrawnExtent\DrawnExtentKernel.cs" Link="Shared\DrawnExtentKernel.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />

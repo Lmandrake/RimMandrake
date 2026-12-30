@@ -505,6 +505,17 @@
    }
   },
   {
+   "statement": "A huge plant keeps its room: \"Huge Things \"reserves\" the space around a plant to prevent a sea of massive things one square each nested together\" (2026-12-29). Nothing grows in its trunk, only low growth stands under its crown, and two huge plants stand apart by the width of their crowns. Every plant of ours drawn 3 cells wide or wider is signed up for it. A biome may set its own distance: the jungle of the Greentide stays dense. [SAID:2905]",
+   "sources": {
+    "SAID:2905": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T01:09:18Z\", \"eid\": \"S20261230T010918Z-45c4\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T010918Z-45c4\", \"session\": \"4022ab39-ffee-4f45-ba28-579b53a485aa\", \"source\": \"typed\", \"words\": \"That's very important to ensure that Huge Things \\\"reserves\\\" the space around a plant to prevent a sea of massive things one square each nested together. I agree with the trunk vs crown, and yes we should go and sign up all the big plants everywhere. Reset now.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:160-162]",
    "sources": {
     "RULINGS:160-162": {

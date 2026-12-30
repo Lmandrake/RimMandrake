@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/HugeThings/selftest_huge_plants_signed_up.py",
+  "seconds": 5,
+  "inputs": [
+    "src/Rim*/*/Defs/*.xml",
+    "src/Rim*/*/Patches/*.xml",
+    "src/RimMandrake/HugeThings/huge_plant_room.json",
+    "src/RimMandrake/HugeThings/measure_huge_plant_masks.py",
+    "src/RimMandrake/HugeThings/large_plant_census.py"
+  ],
+  "any_change": true,
+  "_why": "a plant of ours drawn 3 cells or wider that nobody signed up with Huge Things reserves no room: the sea of giants in one another that the user saw on 2026-12-29",
+  "whole_why": "a huge plant can be added in any mod's defs or resized by any mod's patch; one reading of all takes a few seconds"
+}

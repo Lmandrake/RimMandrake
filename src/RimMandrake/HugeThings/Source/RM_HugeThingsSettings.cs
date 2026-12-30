@@ -22,6 +22,9 @@ namespace RimMandrake.HugeThings
         public static float plantTrunkScale = 1f;
         public static bool plantTrunkDamageEnabled = true;
         public static bool plantItemPushEnabled = true;
+        // HUGE_THINGS_RESERVES_THE_SPACE (owner 2026-12-29): nothing in the trunk, low growth under the crown, giants a crown apart.
+        public static bool plantRoomEnabled = true;
+        public static float plantRoomScale = 1f;
 
         // --- Giant animals ------------------------------------------------------------------------------------------------------
         public static bool giantAnimalsEnabled = true;
@@ -84,6 +87,7 @@ namespace RimMandrake.HugeThings
         public static bool PlantSelectionActive => HugeGates.Plant(giantPlantsEnabled, plantSelectionEnabled);
         public static bool PlantTrunkDamageActive => HugeGates.Plant(giantPlantsEnabled, plantTrunkDamageEnabled);
         public static bool PlantItemPushActive => HugeGates.Plant(giantPlantsEnabled, plantItemPushEnabled);
+        public static bool PlantRoomActive => HugeGates.Plant(giantPlantsEnabled, plantRoomEnabled);
         public static bool PawnHitboxActive => HugeGates.Animal(giantAnimalsEnabled, pawnHitboxEnabled);
         public static bool LargePawnsFootprintActive => HugeGates.Animal(giantAnimalsEnabled, largePawnsFootprintEnabled);
         public static bool TierThresholdsCustomActive => HugeGates.Animal(giantAnimalsEnabled, tierThresholdsCustom);
@@ -112,6 +116,8 @@ namespace RimMandrake.HugeThings
             Scribe_Values.Look(ref plantTrunkScale, "plantTrunkScale", 1f);
             Scribe_Values.Look(ref plantTrunkDamageEnabled, "plantTrunkDamageEnabled", true);
             Scribe_Values.Look(ref plantItemPushEnabled, "plantItemPushEnabled", true);
+            Scribe_Values.Look(ref plantRoomEnabled, "plantRoomEnabled", true);
+            Scribe_Values.Look(ref plantRoomScale, "plantRoomScale", 1f);
             Scribe_Values.Look(ref giantAnimalsEnabled, "giantAnimalsEnabled", true);
             Scribe_Values.Look(ref pawnHitboxEnabled, "pawnHitboxEnabled", true);
             Scribe_Values.Look(ref pawnHitboxScale, "pawnHitboxScale", 1f);
@@ -169,6 +175,7 @@ namespace RimMandrake.HugeThings
         public static void Sanitize()
         {
             plantTrunkScale = RM_TitanicKernel.SaneSetting(plantTrunkScale, 0.5f, MaxTrunkScale, 1f);
+            plantRoomScale = RM_TitanicKernel.SaneSetting(plantRoomScale, 0.5f, 1.5f, 1f);
             pawnHitboxScale = RM_TitanicKernel.SaneSetting(pawnHitboxScale, 0.5f, MaxTrunkScale, 1f);
             tierT1MinBodySize = RM_TitanicKernel.SaneSetting(tierT1MinBodySize, 1f, 30f, 4f);
             tierT2MinBodySize = RM_TitanicKernel.SaneSetting(tierT2MinBodySize, 2f, 60f, 8f);
@@ -209,7 +216,7 @@ namespace RimMandrake.HugeThings
             searchQuery = list.TextEntryLabeled("RM_HugeThings_SearchSettings".Translate(), searchQuery ?? "");
 
             // HUGETHINGS_SETTINGS_HARDENING_1 (A2.7 / D1.5): every string is keyed in Languages/English/Keyed/RM_HugeThings.xml.
-            if (Group(list, "RM_HugeThings_GiantPlants".Translate(), RimMandrake.Shared.SettingScope.Now, new[] { "giantPlantsEnabled", "plantTrunkEnabled", "plantSelectionEnabled", "plantTrunkScale", "plantTrunkDamageEnabled", "plantItemPushEnabled" }))
+            if (Group(list, "RM_HugeThings_GiantPlants".Translate(), RimMandrake.Shared.SettingScope.Now, new[] { "giantPlantsEnabled", "plantTrunkEnabled", "plantSelectionEnabled", "plantTrunkScale", "plantTrunkDamageEnabled", "plantItemPushEnabled", "plantRoomEnabled", "plantRoomScale" }))
             {
                 list.CheckboxLabeled("RM_HugeThings_GiantPlantsEnabled".Translate(), ref giantPlantsEnabled, "RM_HugeThings_GiantPlantsEnabled_Desc".Translate());
                 if (giantPlantsEnabled)
@@ -221,6 +228,12 @@ namespace RimMandrake.HugeThings
                         plantTrunkScale = list.Slider(plantTrunkScale, 0.5f, MaxTrunkScale);
                         list.CheckboxLabeled("RM_HugeThings_PlantTrunkDamage".Translate(), ref plantTrunkDamageEnabled, "RM_HugeThings_PlantTrunkDamage_Desc".Translate());
                         list.CheckboxLabeled("RM_HugeThings_PlantItemPush".Translate(), ref plantItemPushEnabled, "RM_HugeThings_PlantItemPush_Desc".Translate());
+                    }
+                    list.CheckboxLabeled("RM_HugeThings_PlantRoom".Translate(), ref plantRoomEnabled, "RM_HugeThings_PlantRoom_Desc".Translate());
+                    if (plantRoomEnabled)
+                    {
+                        list.Label("RM_HugeThings_PlantRoomScale".Translate(plantRoomScale.ToString("0.00")));
+                        plantRoomScale = list.Slider(plantRoomScale, 0.5f, 1.5f);
                     }
                     list.CheckboxLabeled("RM_HugeThings_PlantSelection".Translate(), ref plantSelectionEnabled, "RM_HugeThings_PlantSelection_Desc".Translate());
                 }
@@ -481,6 +494,7 @@ namespace RimMandrake.HugeThings
             RM_HugeThingsSettings.Sanitize();
             base.WriteSettings();
             MapComponent_HugeFootprints.RefreshAllMaps();
+            MapComponent_HugeSpace.RebuildAllMaps();
         }
     }
 }
