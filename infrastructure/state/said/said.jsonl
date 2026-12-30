@@ -3060,3 +3060,4 @@
 {"at": "2026-12-30T09:25:13Z", "eid": "S20261230T092513Z-995b", "ev": "said", "host": "Archmagi", "key": "S20261230T092513Z-995b", "session": "84b5d9ec-3472-453a-92d6-03fc96c60c44", "source": "typed", "words": "Cards"}
 {"at": "2026-12-30T09:35:31Z", "by": "BENCH", "eid": "S20261230T092513Z-995b-a", "ev": "answered", "key": "S20261230T092513Z-995b", "why": ""}
 {"at": "2026-12-30T09:41:32Z", "eid": "S20261230T094132Z-0355", "ev": "said", "host": "Archmagi", "key": "S20261230T094132Z-0355", "session": "84b5d9ec-3472-453a-92d6-03fc96c60c44", "source": "typed", "words": "Nope. Load it in a game when it's ready. I'm happy! Does it already have all the new animations and glows?"}
+{"at": "2026-12-30T09:41:52Z", "by": "BENCH", "eid": "S20261230T094132Z-0355-b-98b8e7", "ev": "bind", "key": "S20261230T094132Z-0355", "to": ["item:RIMMANDRAKE_LOAD_THE_NEW_WORLD_MAP_FOR_HIM_TO_WALK"]}
