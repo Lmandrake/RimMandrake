@@ -150,7 +150,9 @@ class Build(unittest.TestCase):
     def test_even_loudness(self):
         lst, src = self.clip_list()
         self.assertEqual(0, trial.build(lst, self.tmp / "out", src, "", 1))
-        for f in sorted((self.tmp / "out" / "clips").glob("*.wav")):
+        files = sorted((self.tmp / "out" / "clips").glob("*.wav"))
+        self.assertEqual(8, len(files))
+        for f in files:
             level, peak = trial.loudness(f)
             self.assertLess(abs(level + 20), 0.5, f.name)
             self.assertLess(peak, -1)
@@ -201,6 +203,9 @@ class Build(unittest.TestCase):
         self.assertEqual(0, trial.build(lst, out, src, "sub/door.py", 0))
         key = json.loads((out / "key.json").read_text(encoding="utf-8"))
         self.assertEqual(str(door.resolve()), key["door"])
+        out_nodoor = self.tmp / "out_nodoor"
+        self.assertEqual(0, trial.build(lst, out_nodoor, src, "", 0))
+        self.assertEqual("", json.loads((out_nodoor / "key.json").read_text(encoding="utf-8"))["door"])
         elsewhere = self.tmp / "elsewhere"
         elsewhere.mkdir()
         os.chdir(elsewhere)
