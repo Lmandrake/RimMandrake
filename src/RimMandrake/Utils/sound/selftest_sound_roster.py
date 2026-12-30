@@ -414,7 +414,9 @@ def t_no_media_named():
         clip = fx.repo / f"src/RimTest/ModA/Sounds/SoundRoster/RT_Hand_Call/RT_Hand_Call_{fx.sha(fx.f2)[:8]}.wav"
         patch_bytes, clip_bytes = patch.read_bytes(), clip.read_bytes()
         cli("lock", "RT_Vanilla", fx.sha(fx.f2)[:8])
-        (fx.repo / "src/RimTest/ModA/Sounds/Hand/Many/m1.wav").unlink()   # tracked by git, gone from disk
+        m1 = "src/RimTest/ModA/Sounds/Hand/Many/m1.wav"
+        subprocess.run(["git", "-C", str(fx.repo), "update-index", "--skip-worktree", m1], check=True)
+        (fx.repo / m1).unlink()   # tracked by git, left off disk by sparse checkout
         rc, out = cli("publish", "--apply")
         assert rc == 1 and [x for x in out if x.startswith("NOMEDIA")] == [x for x in out if x.startswith(
             "NOMEDIA src/RimTest/ModA: 1 audio files")] and len([x for x in out if x.startswith("NOMEDIA")]) == 1, out
@@ -429,7 +431,8 @@ def t_left_out_media_is_published():
     try:
         basic(fx)
         assert cli("publish", "--apply")[0] == 0
-        clip = f"src/RimTest/ModB/Sounds/SoundRoster/RT_New/RT_New_{fx.sha(fx.f1)[:8]}.wav"
+        sid1 = fx.sha(fx.f1)
+        clip = f"src/RimTest/ModB/Sounds/SoundRoster/RT_New/RT_New_{sid1[:8]}.wav"
         git = ["git", "-C", str(fx.repo)]
         subprocess.run(git + ["add", "-A"], check=True)
         subprocess.run(git + ["update-index", "--skip-worktree", clip], check=True)   # what a slim clone does
@@ -440,6 +443,19 @@ def t_left_out_media_is_published():
         before = fx.tree()
         rc, out = cli("publish", "--apply")
         assert rc == 0 and fx.tree() == before and not any(x.startswith(("WROTE", "DELETED")) for x in out), out
+        # slim clone with no local store bytes for the locked clip: git's skip-worktree copy still counts as published
+        store1 = fx.tmp / "store" / sid1[:2] / f"{sid1}.wav"
+        store1.unlink()
+        rc, out = cli("check")
+        assert rc == 0 and out[-1].startswith("check: 0 fault(s)"), out
+        rc, out = cli("publish", "--apply")
+        assert rc == 0 and not any(x.startswith(("NOBYTES", "WROTE", "DELETED")) for x in out), out
+        shutil.copyfile(fx.f1, store1)
+        # a tracked clip missing from disk without --skip-worktree (normal full-clone deletion) is unpublished
+        subprocess.run(git + ["update-index", "--no-skip-worktree", clip], check=True)
+        rc, out = cli("check")
+        assert rc == 1 and f"UNPUBLISHED {clip}" in out, out
+        subprocess.run(git + ["update-index", "--skip-worktree", clip], check=True)
         # the clip is no longer wanted, but it is not on the disk: named, never passed over
         cli("lock", "RT_New", fx.sha(fx.f2)[:8])
         rc, out = cli("check")
@@ -447,7 +463,7 @@ def t_left_out_media_is_published():
         rc, out = cli("publish", "--apply")
         assert rc == 1 and any(x.startswith(f"NOT DELETED {clip}") for x in out) and f"DELETED {clip}" not in out, out
         # git keeps other bytes under the name of the locked sample
-        cli("lock", "RT_New", fx.sha(fx.f1)[:8])
+        cli("lock", "RT_New", sid1[:8])
         shutil.copyfile(fx.f2, fx.repo / clip)
         subprocess.run(git + ["update-index", "--no-skip-worktree", clip], check=True)
         subprocess.run(git + ["add", clip], check=True)
