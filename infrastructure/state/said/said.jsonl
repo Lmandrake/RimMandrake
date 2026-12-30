@@ -3107,3 +3107,4 @@
 {"at": "2026-12-30T18:17:52Z", "by": "BENCH", "eid": "S20261230T181325Z-5da3-a", "ev": "answered", "key": "S20261230T181325Z-5da3", "why": ""}
 {"at": "2026-12-30T18:18:29Z", "by": "BENCH", "eid": "S20261230T181721Z-ad0c-n", "ev": "noted", "key": "S20261230T181721Z-ad0c", "why": "ring kept tilted; origin written in the Truestore the_world"}
 {"at": "2026-12-30T18:20:23Z", "eid": "S20261230T182023Z-10e7", "ev": "said", "host": "Archmagi", "key": "S20261230T182023Z-10e7", "session": "e5b6c264-85d0-48b1-989c-b3ad6a8f8361", "source": "typed", "words": "A"}
+{"at": "2026-12-30T18:20:57Z", "by": "detached_helper launch --said", "eid": "S20261230T181006Z-7427-b-67e3c4", "ev": "bind", "key": "S20261230T181006Z-7427", "to": ["unit:rm-detached-bench-rimmandrake-marks-and-landforms-of-the-p-1798654822", "item:RIMMANDRAKE_MARKS_AND_LANDFORMS_OF_THE_PLANET_WHICH_FOLD_INTO"]}
