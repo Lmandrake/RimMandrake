@@ -74,12 +74,14 @@ def main():
         for name in ("new", "grown"):
             check(D + name + ".jsonl" in r["landable"], "%s is landable: %s" % (name, r))
         for name in ("cut", "torn", "passed"):
-            check(D + name + ".jsonl" in r["stale"], "%s is stale, never landable" % name)
+            path = D + name + ".jsonl"
+            check(path in r["stale"] and path not in r["landable"], "%s is stale, never landable" % name)
         res = seat_dirt.tidy(c, settle_min=0)
         show = lambda n: subprocess.run(["git", "-C", o, "show", "main:" + D + n + ".jsonl"], capture_output=True,  # noqa: E731
                                         text=True).stdout
         check(show("new") == HEAD and show("grown") == HEAD + E1 + E2, "the tidy lands both lists: %s" % res)
         check(show("passed") == HEAD + E1 + E2 and show("cut") == HEAD + E1, "the tidy loses no line of origin")
+        check(not git(o, "ls-tree", "main", "--", D + "torn.jsonl"), "the tidy keeps the torn list off origin")
     print("%d FAIL" % len(FAILS))
     return 1 if FAILS else 0
 
