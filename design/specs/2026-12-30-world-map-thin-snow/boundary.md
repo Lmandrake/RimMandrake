@@ -59,7 +59,7 @@ its own, because the user could not tell the Blue Desert from the Umbra.
 - **two-biomes-stay-apart-under-the-snow.** At 100 % no two land biomes that touch on cold ground fall under the floor of colour distance that they keep
   without snow. `under_snow()` of `world_look_colours.py` computes it at the temperature of their coldest borders. At 200 % some do: that is the
   choice of the player.
-- **the-live-proof-can-fail.** The judge of the live proof reports no snow, a thick cover, snow on the hot side, a strength that does nothing, and a picture that
-  does not come back.
+- **the-live-proof-can-fail.** The judge of the live proof reports no snow, a thick cover, snow on the hot side, a strength that does nothing, a picture that
+  does not come back, and a strength that draws the planet again.
 - Live: the first and the fourth promise are read in a game in each look: 100 % whitens 5 to 60 % of a cold view, 200 % more, the Fever Wood stays as
   it was at each strength, and 0 % brings the bare picture back.

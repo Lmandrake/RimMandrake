@@ -44,6 +44,12 @@ def whiter(bare, snowed):
     return float((b[cut] - a[cut] >= WHITER).mean())
 
 
+def redrew(before, after):
+    """Info() before a Snow() and Info() after its picture -> True when the planet was drawn again meanwhile, or still is. A redraw of 3 s or less is
+    over before the picture, so busy= does not show it: what Info() says after " | " is the record of the last drawing, with its own times."""
+    return not after.startswith("busy=False") or before.partition(" | ")[2] != after.partition(" | ")[2]
+
+
 def judge(cold_thin, cold_strong, hot_thin, hot_strong, back):
     """[(promise, what was read, passed)] of the shares of one look."""
     p, q = "the-snow-lies-on-cold-land-only", "at-once"
@@ -86,10 +92,15 @@ def main():
                 raise Unmeasured("the planet did not finish its redraw in %d s" % REDRAW_S)
 
             def shot(name, tile, high, strength):
+                before = ask(LOOKS, "Info")
                 ask(LOOKS, "Snow", str(strength))
                 g.look(tile, high, select=False)
                 time.sleep(1.5)   # wait-for: the camera stops
-                return g.picture(os.path.join(folder, name + ".png"))
+                taken = g.picture(os.path.join(folder, name + ".png"))
+                if redrew(before, ask(LOOKS, "Info")):
+                    rows.append("FAIL")
+                    print("%-5s %-32s %s: the planet was drawn again for the strength %s" % ("FAIL", "at-once", name, strength), flush=True)
+                return taken
 
             was = strong = effects = None
             try:
