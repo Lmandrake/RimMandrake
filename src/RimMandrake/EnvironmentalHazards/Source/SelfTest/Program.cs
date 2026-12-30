@@ -1,5 +1,5 @@
 // EnvironmentalHazards offline fuzz entry. Knobs (forwarded by selftest_envhazards_fuzz.py): --fuzz-scale F (multiplies
-// every case count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (axis|quant|pool|prim|cooler|held|filthrain|ventcol|rotsweep).
+// every case count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (axis|quant|pool|prim|cooler|held|filthrain|ventcol|rotsweep|seep).
 using System;
 
 namespace RimMandrake.EnvironmentalHazards.SelfTest
@@ -17,7 +17,7 @@ namespace RimMandrake.EnvironmentalHazards.SelfTest
             string only = null;
             i = Array.IndexOf(args, "--fuzz-only");
             if (i >= 0) only = args[i + 1];
-            string[] known = { "axis", "quant", "prim", "pool", "cooler", "held", "filthrain", "ventcol", "rotsweep" };
+            string[] known = { "axis", "quant", "prim", "pool", "cooler", "held", "filthrain", "ventcol", "rotsweep", "seep" };
             if (only != null && Array.IndexOf(known, only) < 0) { Console.WriteLine("FAIL unknown --fuzz-only family: " + only); return 1; }
             bool ok = AxisFuzz.Run(scale, one, only);
             ok &= PoolFuzz.Run(scale, one, only);
@@ -25,7 +25,8 @@ namespace RimMandrake.EnvironmentalHazards.SelfTest
             ok &= FilthRainFuzz.Run(scale, one, only);
             ok &= VentColumnChecks.Run(only);
             ok &= RotSweepChecks.Run(only);
-            if (AxisFuzz.Cases + PoolFuzz.Cases + CoolerFuzz.Cases + FilthRainFuzz.Cases + VentColumnChecks.Cases + RotSweepChecks.Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return 1; }
+            ok &= SeepRiverChecks.Run(only);
+            if (AxisFuzz.Cases + PoolFuzz.Cases + CoolerFuzz.Cases + FilthRainFuzz.Cases + VentColumnChecks.Cases + RotSweepChecks.Cases + SeepRiverChecks.Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return 1; }
             Console.WriteLine(ok ? "ENVHAZARDS FUZZ: PASS" : "ENVHAZARDS FUZZ: FAIL");
             return ok ? 0 : 1;
         }

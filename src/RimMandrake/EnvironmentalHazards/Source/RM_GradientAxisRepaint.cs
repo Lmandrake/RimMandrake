@@ -49,7 +49,7 @@ namespace RimMandrake.EnvironmentalHazards
     // rather than an extract-and-share refactor of that file).
     public static class RM_GradientAxisRepaint
     {
-        public static void RepaintCell(Map map, IntVec3 c, float salinity, RM_GradientAxisExtension ext)
+        public static void RepaintCell(Map map, IntVec3 c, float salinity, RM_GradientAxisExtension ext, float waterFloor)
         {
             if (ext == null)
             {
@@ -79,7 +79,7 @@ namespace RimMandrake.EnvironmentalHazards
             bool isLandRepaint = false;
             if (current.IsWater)
             {
-                RM_GradientAxisWaterBand band = PickWaterBand(ext, salinity);
+                RM_GradientAxisWaterBand band = PickWaterBand(ext, RM_AxisKernel.WaterSalinity(salinity, waterFloor));
                 if (band != null)
                 {
                     target = IsShallowWater(current) ? band.terrainShallow : band.terrainDeep;

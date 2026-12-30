@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace RimMandrake.EnvironmentalHazards
 {
@@ -17,6 +18,33 @@ namespace RimMandrake.EnvironmentalHazards
             if (value < 0f) return 0f;
             if (value > 1f) return 1f;
             return value;
+        }
+
+        // A river that oozes out of low ground (a seep) and does not come down from the mountains: every place where it begins, up the
+        // river from this tile, is land no higher than maxSource. upstream(tile) names the tiles whose water flows into it.
+        public static bool RiverIsSeep(int tile, Func<int, IEnumerable<int>> upstream, Func<int, bool> isSea, Func<int, float> height, float maxSource)
+        {
+            var seen = new HashSet<int> { tile };
+            var open = new Stack<int>();
+            open.Push(tile);
+            while (open.Count > 0)
+            {
+                int at = open.Pop();
+                bool begins = true;
+                foreach (int up in upstream(at))
+                {
+                    begins = false;
+                    if (seen.Add(up)) open.Push(up);
+                }
+                if (begins && (isSea(at) || height(at) > maxSource)) return false;
+            }
+            return true;
+        }
+
+        // The salinity that the WATER of a cell shows. The ground keeps the axis; a floor above it is the salt a seep brings along.
+        public static float WaterSalinity(float salinity, float waterFloor)
+        {
+            return salinity > waterFloor ? salinity : waterFloor;
         }
 
         // ShiftAxis: a shift is never shorter than one tick.

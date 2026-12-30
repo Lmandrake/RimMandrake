@@ -120,6 +120,9 @@
             <terrainDeep>RM_WaterBrineDeep</terrainDeep>
           </li>
         </waterBands>
+        <!-- The two rivers of the Ashfall coast are seeps of an ancient sea, brackish from their springs on
+             (Truestore page biome_miasma.md): their water is never drawn fresh. -->
+        <seepWaterMin>0.35</seepWaterMin>
         <landRepaintMinSalinity>0.85</landRepaintMinSalinity>
         <landRepaintSource>
           <li>Mud</li>

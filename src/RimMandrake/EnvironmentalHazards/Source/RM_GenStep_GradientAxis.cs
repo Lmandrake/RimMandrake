@@ -21,7 +21,7 @@ namespace RimMandrake.EnvironmentalHazards
     // confirmed real (RimWorld.Planet/World.cs:316), both return a Rot4
     // that already points FROM this tile TOWARD the adjacent sea/lake
     // tile — which is exactly the signal M1 needs (brine is toward the
-    // water; fresh is the opposite direction) for a biome that the sheet's
+    // water; fresh is the opposite direction; a river tile with no sea beside it takes the way its river runs) for a biome that the sheet's
     // own SS0 already measures as coastal (93 tiles strung along the Salt
     // Gate, 6 sea tiles, 32 river tiles). If neither resolves (defensive:
     // should not happen for this biome, but never crash map-gen over it) a
@@ -60,6 +60,8 @@ namespace RimMandrake.EnvironmentalHazards
             float noiseAmplitude = ext != null ? ext.noiseAmplitude : 0.12f;
             float noiseCellScale = ext != null ? ext.noiseCellScale : 0.045f;
 
+            float waterFloor = axis.WaterFloor(ext);
+
             foreach (IntVec3 c in map.AllCells)
             {
                 Vector2 rel = new Vector2(c.x, c.z) - origin;
@@ -80,11 +82,11 @@ namespace RimMandrake.EnvironmentalHazards
                     continue; // axis recorded; no band table to paint from
                 }
 
-                RepaintCell(map, c, t, ext);
+                RepaintCell(map, c, t, ext, waterFloor);
             }
         }
 
-        private static void RepaintCell(Map map, IntVec3 c, float t, RM_GradientAxisExtension ext)
+        private static void RepaintCell(Map map, IntVec3 c, float t, RM_GradientAxisExtension ext, float waterFloor)
         {
             TerrainDef current = map.terrainGrid.TerrainAt(c);
             if (current == null)
@@ -94,7 +96,7 @@ namespace RimMandrake.EnvironmentalHazards
 
             if (current.IsWater)
             {
-                RM_GradientAxisWaterBand band = PickWaterBand(ext, t);
+                RM_GradientAxisWaterBand band = PickWaterBand(ext, RM_AxisKernel.WaterSalinity(t, waterFloor));
                 if (band == null)
                 {
                     return;
@@ -153,6 +155,22 @@ namespace RimMandrake.EnvironmentalHazards
             return false;
         }
 
+        // A tile with a river and no sea beside it: the salt comes up the river, so the brine lies where the river runs to.
+        private static Rot4 DownRiver(PlanetTile tile)
+        {
+            if (tile.Valid && tile.Tile is SurfaceTile here && here.Rivers != null)
+            {
+                foreach (SurfaceTile.RiverLink link in here.Rivers)
+                {
+                    if (link.neighbor.Tile is SurfaceTile next && next.riverDist < here.riverDist)
+                    {
+                        return Find.WorldGrid.GetRotFromTo(tile, link.neighbor);
+                    }
+                }
+            }
+            return Rot4.Invalid;
+        }
+
         private static Vector2 BrineDirection(Map map)
         {
             PlanetTile tile = map.Tile;
@@ -164,9 +182,14 @@ namespace RimMandrake.EnvironmentalHazards
 
             if (!dir.IsValid)
             {
+                dir = DownRiver(tile);
+            }
+
+            if (!dir.IsValid)
+            {
                 Log.WarningOnce(
                     "[RM EnvironmentalHazards] RM_GenStep_GradientAxis: tile " + tile
-                    + " resolved neither a coast nor a lake direction — defaulting the brine axis to South. "
+                    + " has no coast, no lake and no river that runs on — defaulting the brine axis to South. "
                     + "Owed: verify this against the live authored Miasma tiles.",
                     tile.GetHashCode() ^ 0x6117A215);
                 dir = Rot4.South;

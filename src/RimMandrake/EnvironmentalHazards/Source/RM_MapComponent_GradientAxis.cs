@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -99,6 +100,34 @@ namespace RimMandrake.EnvironmentalHazards
             {
                 surgeApplied = new float[n];
             }
+        }
+
+        // The least salinity that the water of this map shows: ext.seepWaterMin where the river of its tile is a seep, else 0.
+        // Read from the planet once for each map and load; a river does not change while its map stands.
+        private float waterFloor = -1f;
+
+        public float WaterFloor(RM_GradientAxisExtension ext)
+        {
+            if (ext == null || ext.seepWaterMin <= 0f) return 0f;
+            if (waterFloor < 0f) waterFloor = OnSeep(ext.seepSourceMaxElevation) ? ext.seepWaterMin : 0f;
+            return waterFloor;
+        }
+
+        private bool OnSeep(float maxSource)
+        {
+            PlanetTile here = map.Tile;
+            if (!here.Valid || !(here.Tile is SurfaceTile own) || own.Rivers.NullOrEmpty()) return false;
+            PlanetLayer layer = here.Layer;
+            return RM_AxisKernel.RiverIsSeep(here.tileId,
+                t =>
+                {
+                    var up = new List<int>();
+                    if (layer[t] is SurfaceTile s && s.potentialRivers != null)
+                        foreach (SurfaceTile.RiverLink link in s.potentialRivers)
+                            if (layer[link.neighbor.tileId] is SurfaceTile n && n.riverDist > s.riverDist) up.Add(link.neighbor.tileId);
+                    return up;
+                },
+                t => layer[t].WaterCovered, t => layer[t].elevation, maxSource);
         }
 
         public float SalinityAt(IntVec3 c)
@@ -231,6 +260,7 @@ namespace RimMandrake.EnvironmentalHazards
 
             EnsureGrid();
             RM_GradientAxisExtension ext = map.Biome != null ? map.Biome.GetModExtension<RM_GradientAxisExtension>() : null;
+            float waterFloor = WaterFloor(ext);
 
             foreach (IntVec3 c in map.AllCells)
             {
@@ -250,7 +280,7 @@ namespace RimMandrake.EnvironmentalHazards
 
                 if (ext != null)
                 {
-                    RM_GradientAxisRepaint.RepaintCell(map, c, newSalinity, ext);
+                    RM_GradientAxisRepaint.RepaintCell(map, c, newSalinity, ext, waterFloor);
                 }
 
                 if (RM_AxisKernel.InFleckBand(newSalinity, SaltLineFleckBand) && Rand.Chance(SaltLineFleckChance))

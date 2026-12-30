@@ -66,6 +66,11 @@ namespace RimMandrake.EnvironmentalHazards
         public ThingDef landRepaintKillPlant;
         public ThingDef landRepaintDeadPlant;
 
+        // A river that is a seep of old, salt water (it begins on land no higher than seepSourceMaxElevation metres) shows at least this
+        // salinity along the whole map, also where the axis is fresh. The ground and its plants keep the axis. 0 (the default) turns it off.
+        public float seepWaterMin = 0f;
+        public float seepSourceMaxElevation = 600f;
+
         // Perlin-noise wander added to the signed-distance axis before
         // banding (spec M1: "a signed-distance gradient with noise so the
         // salt line is a wandering front, not a ruler"). Amplitude is the

@@ -32,6 +32,7 @@
     <Compile Include="RotSweepChecks.cs" />
     <Compile Include="FilthRainFuzz.cs" />
     <Compile Include="VentColumnChecks.cs" />
+    <Compile Include="SeepRiverChecks.cs" />
     <Compile Include="CoolerFuzz.cs" />
     <Compile Include="AxisFuzz.cs" />
     <Compile Include="PoolFuzz.cs" />
