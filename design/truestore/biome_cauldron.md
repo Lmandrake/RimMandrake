@@ -42,6 +42,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design): The sulphur-yellow tsevrix, roasted, is the only safe plant food, and selvix is the medicine herb of the place. Xithess crowns and sessarix resin make fuel, but slowly: this is not one of the rich sources of fuel. [DESIGN:133-136] [DESIGN:237-239]
 - PROPOSED (the design): Rhossak keep to the grove to which they are bound, and the galls that some of them carry can be eaten. [DESIGN:152-153]
 - PROPOSED (the design): Seven fast animals from outside live here, the ripper hound among them, and they are what chases a crew. [DESIGN:206-207]
+- The user found "WAY too many mushrooms" in the picture of 2026-12-29: the plants of the Cauldron must be of more different kinds. [HISNOTESO:15]
 
 ## What a crew takes away
 
@@ -88,3 +89,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CARDC | `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261224T055500Z_owner_card_answers.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
+| HISNOTESO | `world/map_table/his_notes_on_biome_pictures_2026-12-29.md` |

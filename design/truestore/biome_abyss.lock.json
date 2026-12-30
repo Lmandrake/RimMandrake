@@ -207,6 +207,17 @@
    }
   },
   {
+   "statement": "The ground is a near black, glossy, dark purple texture like sand, and the rock is a black obsidian that glints like glass (2026-12-29). [HISNOTESO:7]",
+   "sources": {
+    "HISNOTESO:7": {
+     "file": "world/map_table/his_notes_on_biome_pictures_2026-12-29.md",
+     "text": [
+      "The ground should be a near black glossy dark purple sand-like texture. And yes, it needs a lot of lichen-like ground cover growing in small patches and irregular shapes. I see a lot of options for plant eaters to eat, and I think you should make the little plants much less rare. The rock should also be a black obsidian that glints like glass."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The beasts of the Dark's own family are pitch black, with four glowing yellow eyes. Smooth, soft names belong to them alone: \"for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.\" [HISWORDS:177] [HISWORDS:178]",
    "sources": {
     "HISWORDS:177": {
@@ -442,6 +453,17 @@
       "4. Crags → **\"Yes, the Abyss\"** (card \"Is the Abyss the Crags you meant?\"): the Crags is `RM_Abyss`.",
       "",
       "## Built (2026-10-17)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Much ground cover like lichen grows in small patches of irregular shape, and the little plants are much less rare than in the picture of 2026-12-29; they feed the plant eaters. [HISNOTESO:7]",
+   "sources": {
+    "HISNOTESO:7": {
+     "file": "world/map_table/his_notes_on_biome_pictures_2026-12-29.md",
+     "text": [
+      "The ground should be a near black glossy dark purple sand-like texture. And yes, it needs a lot of lichen-like ground cover growing in small patches and irregular shapes. I see a lot of options for plant eaters to eat, and I think you should make the little plants much less rare. The rock should also be a black obsidian that glints like glass."
      ]
     }
    }

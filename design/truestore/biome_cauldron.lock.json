@@ -535,6 +535,17 @@
    }
   },
   {
+   "statement": "The user found \"WAY too many mushrooms\" in the picture of 2026-12-29: the plants of the Cauldron must be of more different kinds. [HISNOTESO:15]",
+   "sources": {
+    "HISNOTESO:15": {
+     "file": "world/map_table/his_notes_on_biome_pictures_2026-12-29.md",
+     "text": [
+      "WAY too many mushrooms, the diversity of plants needs to be increased"
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, metal from the trees, by the tree-load. [VISIT:23]",
    "sources": {
     "VISIT:23": {

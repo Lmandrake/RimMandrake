@@ -42,6 +42,7 @@
 {"id": "biome_cauldron:design-sulphur-yellow-tsevrix-roasted-only", "mark": "PROPOSED", "says": "PROPOSED (the design): The sulphur-yellow tsevrix, roasted, is the only safe plant food, and selvix is the medicine herb of the place. Xithess crowns and sessarix resin make fuel, but slowly: this is not one of the rich sources of fuel. [DESIGN:133-136] [DESIGN:237-239]", "about": ["sessarix", "xithess"], "date": "", "his": []}
 {"id": "biome_cauldron:design-rhossak-keep-grove-bound-galls", "mark": "PROPOSED", "says": "PROPOSED (the design): Rhossak keep to the grove to which they are bound, and the galls that some of them carry can be eaten. [DESIGN:152-153]", "about": ["the rhossak"], "date": "", "his": []}
 {"id": "biome_cauldron:design-seven-fast-animals-outside-live", "mark": "PROPOSED", "says": "PROPOSED (the design): Seven fast animals from outside live here, the ripper hound among them, and they are what chases a crew. [DESIGN:206-207]", "about": ["the ripper hound"], "date": "", "his": []}
+{"id": "biome_cauldron:user-found-way-too-mushrooms-picture", "mark": "RULED", "says": "The user found \"WAY too many mushrooms\" in the picture of 2026-12-29: the plants of the Cauldron must be of more different kinds. [HISNOTESO:15]", "about": ["the Cauldron"], "date": "2026-12-29", "his": []}
 {"line": ""}
 {"line": "## What a crew takes away"}
 {"line": ""}
@@ -88,3 +89,4 @@
 {"key": "CARDC", "file": "/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261224T055500Z_owner_card_answers.md"}
 {"key": "HISWORDS", "file": "design/truestore/his_words/words.jsonl"}
 {"key": "HISANSWER", "file": "world/map_table/his_answers_2026-12-29.md"}
+{"key": "HISNOTESO", "file": "world/map_table/his_notes_on_biome_pictures_2026-12-29.md"}

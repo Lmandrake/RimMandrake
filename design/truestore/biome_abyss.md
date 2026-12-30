@@ -20,6 +20,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - On the world map he sees the Abyss as "far darker still with eerie swirling within it" (his words of 2026-10-20). [HISWORDS:2406]
 - PROPOSED (the design of 2026-11-18): a country of obsidian-black stone, twisted into shapes that no wind carved, is drowned in a darkness that behaves like a substance: it fills the air, pools, parts without warning into pockets of impossibly clear air, and closes again. Light is eaten on its way. The hiding place must be poor, and it must not be permanent. [DESIGN:53-55] [DESIGN:74-75]
 - On the map of the world the Abyss lies near the terminator: "it must be near the terminator to draw from the falling matter in the storms there to form its darkness" (2026-12-29). [HISANSWER:118]
+- The ground is a near black, glossy, dark purple texture like sand, and the rock is a black obsidian that glints like glass (2026-12-29). [HISNOTESO:7]
 
 ## What lives here
 
@@ -36,6 +37,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - What gives light here is alive: the wickwood lamp tree, glowberries, glow globes and glowing grass. A lamp tree can be dug up and planted beside the ship. Etchcap, a slow black and violet fungus, grows only where the grain has eaten the rock. [DESIGN:144-145] [DESIGN:158-160] [DESIGN:181-182]
 - PROPOSED (the design): vines here turn slowly to the strongest light. [DESIGN:424]
 - A taozin grub is terracotta until it has been kept in brine for a long time, when it turns white; its brine gives both pleasure and resistance to a mental break. The adult is wild only, and guards the nest. [HISWORDS:2237] [TAOZINSPL:55-61]
+- Much ground cover like lichen grows in small patches of irregular shape, and the little plants are much less rare than in the picture of 2026-12-29; they feed the plant eaters. [HISNOTESO:7]
 
 ## How the Dark works
 
@@ -87,3 +89,4 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | CAST | `old-designs:design/Jawa/worldbuilding/biomes/abyss_cast_bible_2026-10-01.md` |
 | TAOZINSPL | `design/RimStarWars/taozin_split_proposal_2026-10-17.md` |
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
+| HISNOTESO | `world/map_table/his_notes_on_biome_pictures_2026-12-29.md` |

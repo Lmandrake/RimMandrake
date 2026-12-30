@@ -5,13 +5,13 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 ## The place
 
 - It is totally dark, except for an utterly beautiful and wildly active aurora, which never stops. The user named it the Auroral Umbra. [RULED:35]
-- The aurora must read as a real one: "Make it actually wavy auroral patterns like a real aurora please." What he saw in the game looked like shifting light under water (2026-12-24). [HISWORDS:3830]
+- The aurora must read as a real one: "Make it actually wavy auroral patterns like a real aurora please." What he saw in the game looked like shifting light under water (2026-12-24). [HISWORDS:4186]
 - It does not snow here. It rains propane, which is the same as chemfuel. [RULED:35]
 - The ground is black ice. The propane rain gathers on it in clear, still pools that burn at once when something hot reaches them. [UMBRA:45]
 - There is no rain of water, no fog and no snow. Now and then there is dry lightning, over ground that holds fuel. [UMBRA:117-125]
-- The Burners, the creatures of blue fire, are "yet more powerful here and almost required" (2026-09-06). [HISWORDS:674]
+- The Burners, the creatures of blue fire, are "yet more powerful here and almost required" (2026-09-06). [HISWORDS:859]
 - It lies at the point of the planet farthest from the sun. The field that the sun drapes round the planet collapses over that point, so the aurora here is the strongest and brightest on the planet, and radiation is curiously high. The aurora works on minds and on bodies, and it makes surges in electrical circuits. [SHEET:85-91]
-- It stands on the painted world map, and that map decides where it is (2026-10-28). [HISWORDS:2315]
+- It stands on the painted world map, and that map decides where it is (2026-10-28). [HISWORDS:2665]
 - The aurora's chemistry in this air makes the dark stuff that fills the Abyss: the Dark is ash of the aurora, blown toward the terminator. [SHEET:93-95]
 - In clear aurora, the common state, nothing blocks sight: the curtains and the stars give the light, and ranged fire works. The sky is the most beautiful on the planet. [SHEET:146-147]
 - Roads cross it. [SHEET:185]
@@ -20,10 +20,11 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 
 - Its life is the most alien on the planet outside the seas. It is built on hydrocarbons or on ammonia and it loves the cold; no creature here is an icy copy of an animal of the day side. [SHEET:122-123] [SHEET:167-168]
 - The Burner of this land is larger and paler than the krissek of the Blue Desert, and it is the end of the same line. It is alight whenever it moves, because nothing moves with ease here without burning, and it explodes when it is killed. [BURNER:100] [SHEET:125-128]
-- The plants are crystal, the crystal horn and the frost leaf; the poison shrub stands among them. None of the crystal is kyber. Plant growth here follows his newer night-side ruling: "Night side has totally different biochemistry, nothing grows fast there" (2026-12-01). [UMBRA:132-143] [SHEET:169-170] [HISWORDS:3082]
+- The crystal horn and the frost leaf are "leftover donor plants", and the user is not sure that the poison shrub belongs here; he said that the whole biome likely needs a design pass before it is built (2026-12-29). None of the crystal is kyber. Plant growth here follows his night-side ruling: "Night side has totally different biochemistry, nothing grows fast there" (2026-12-01). [HISNOTESO:19]
 - Nothing native lives through the crossing to the day side. [SHEET:162]
 - PROPOSED (the sheet): on the Ammonia Flats, a part of this land, ammonia is liquid, and there life is built on ammonia. [SHEET:78-81]
 - DELEGATED: a giant can live on this land. It would be slow and would burn as it walks, and a pool that it passes can catch fire. OPEN: which creature; none is made. [GIANT:79-100]
+- The user calls it "an entirely new alien ecosystem": what eats what, what the metabolism is and how much of the ground cover grows are ours to decide. It needs more plants, and all of them are "bizarre hydrocarbon-based life forms only" (2026-12-29). [HISNOTESO:19]
 
 ## What stands here
 
@@ -45,3 +46,4 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | SEATS | `src/RimMandrake/Utils/ashkarr_settle.py` |
 | CANON | `infrastructure/state/canon.yml` |
+| HISNOTESO | `world/map_table/his_notes_on_biome_pictures_2026-12-29.md` |
