@@ -1,0 +1,2283 @@
+tile,biome,rule,shape,marks_today
+36,RM_Wastes,coast,straight coast,RM_SeaCoast
+81,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+88,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+90,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+171,RM_Miasma,coast,straight coast,
+191,RUT_Umbra,coast,bay,RM_SeaCoast
+269,RM_LongShade,coast,straight coast,RM_SeaCoast
+357,RM_Cauldron,coast,straight coast,VEE_LoneIsland
+448,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+575,RUT_Umbra,coast,peninsula,Cliffs;RM_SeaCoast
+706,RM_TheRot,coast,straight coast,RM_SeaCoast
+707,RM_LongShade,coast,straight coast,RM_SeaCoast
+709,RM_FloodedCanyon,coast,straight coast,
+727,RM_SleepingIce,coast,straight coast,Archipelago
+749,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+758,RM_LeaningScrub,coast,straight coast,Archipelago
+760,RM_LongShade,coast,straight coast,
+777,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+780,RM_FloodedCanyon,coast,straight coast,Cliffs;RM_SeaCoast
+788,RM_TheRot,coast,straight coast,Peninsula
+923,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+924,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+1016,RM_Wastes,coast,straight coast,
+1046,RM_TheRot,coast,pool shore,
+1294,RM_LeaningScrub,coast,straight coast,CoastalIsland
+1295,RM_LeaningScrub,coast,straight coast,CoastalIsland
+1300,RM_LeaningScrub,coast,bay,
+1315,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+1317,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+1331,RM_SleepingIce,coast,bay,Mountain;RM_SeaCoast
+1341,RM_SleepingIce,coast,bay,Mountain;RM_SeaCoast
+1677,RM_Contagion,coast,straight coast,RM_SeaCoast
+1678,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+1705,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+1708,RM_TheRot,coast,straight coast,RM_SeaCoast
+1828,RM_Miasma,coast,straight coast,
+1860,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+1862,RM_Cauldron,coast,straight coast,VEE_LoneIsland
+1883,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+1884,RM_LeaningScrub,coast,broken coast,
+1890,RM_Cauldron,coast,straight coast,RM_SeaCoast
+1949,RUT_Umbra,coast,straight coast,RM_SeaCoast
+1950,RUT_Umbra,coast,straight coast,RM_SeaCoast
+2014,RM_Greentide,coast,straight coast,Mountain;RiverDelta;RM_SeaCoast
+2234,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+2236,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+2247,RM_TheRot,coast,pool shore,
+2248,RM_TheRot,coast,broken coast,RM_SeaCoast
+2250,RM_LeaningScrub,coast,peninsula,CoastalIsland
+2253,RUT_Umbra,coast,bay,Mountain;RM_SeaCoast
+2407,RM_Cauldron,coast,pool shore,Peninsula
+2422,RM_LeaningScrub,coast,broken coast,Archipelago
+2489,RM_TheRot,coast,bay,RM_SeaCoast
+2491,RM_TheRot,coast,bay,RM_SeaCoast
+2520,RM_Cauldron,coast,straight coast,CoastalIsland
+2606,RM_LeaningScrub,coast,peninsula,CoastalIsland
+2607,RM_LongShade,coast,straight coast,RM_SeaCoast
+2608,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+2609,RM_LeaningScrub,coast,peninsula,CoastalIsland
+2611,RM_TheRot,coast,straight coast,RM_SeaCoast
+2614,RM_SleepingIce,coast,pool shore,RM_SeaCoast
+2615,RM_SleepingIce,coast,pool shore,RM_SeaCoast
+2641,RM_LeaningScrub,coast,straight coast,
+2790,RUT_Umbra,coast,bay,RM_SeaCoast
+2791,RUT_Umbra,coast,straight coast,RM_SeaCoast
+2910,RM_LeaningScrub,coast,peninsula,
+2917,RM_FloodedCanyon,coast,straight coast,Mountain;RM_SeaCoast
+2919,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+2920,RM_WeepingStones,coast,bay,RM_SeaCoast
+2936,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+2937,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+2949,RM_LeaningScrub,coast,straight coast,Mountain;Peninsula
+2952,RM_SleepingIce,coast,bay,Cliffs;RM_SeaCoast
+3221,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+3222,RM_Greentide,coast,straight coast,Archipelago
+3224,RM_FloodedCanyon,coast,straight coast,Mountain;RM_SeaCoast
+3226,RM_Wastes,coast,straight coast,RM_SeaCoast
+3324,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+3325,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+3477,RM_TheSump,coast,bay,RM_SeaCoast
+3478,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+3479,RM_SleepingIce,coast,bay,
+3481,RM_TheSump,coast,straight coast,
+3493,RM_LeaningScrub,coast,straight coast,CoastalIsland
+3510,RM_Cauldron,coast,bay,
+3569,RUT_Umbra,coast,pool shore,RM_SeaCoast
+3571,RUT_Umbra,coast,peninsula,RM_SeaCoast
+3632,RM_Contagion,coast,broken coast,Cliffs;RM_SeaCoast
+3635,RM_Webwork,coast,straight coast,Mountain;Bay
+3653,RM_TheForge,coast,straight coast,Cliffs;RM_SeaCoast
+3655,RM_TheForge,coast,straight coast,Cliffs;Bay
+3869,RM_Wastes,coast,pool shore,RM_SeaCoast
+3870,RM_TheSump,coast,straight coast,RM_SeaCoast
+3871,RM_TheSump,coast,straight coast,RM_SeaCoast
+3873,RUT_Umbra,coast,peninsula,RM_SeaCoast
+3874,RUT_Umbra,coast,straight coast,RM_SeaCoast
+4022,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+4023,RM_LeaningScrub,coast,pool shore,RM_SeaCoast
+4024,RM_Cauldron,coast,straight coast,RM_SeaCoast
+4027,RM_Cauldron,coast,pool shore,RM_SeaCoast
+4035,RM_LongShade,coast,straight coast,Archipelago
+4038,RM_LongShade,coast,straight coast,RM_SeaCoast
+4042,RM_LeaningScrub,coast,broken coast,RM_SeaCoast
+4043,RM_LeaningScrub,coast,pool shore,RM_SeaCoast
+4044,RM_LeaningScrub,coast,bay,RM_SeaCoast
+4045,RM_SleepingIce,coast,bay,Archipelago
+4047,RM_LeaningScrub,coast,peninsula,Archipelago
+4400,RM_TheRot,coast,straight coast,RM_SeaCoast
+4406,RM_TheRot,coast,straight coast,RM_SeaCoast
+4410,RM_TheRot,coast,straight coast,RM_SeaCoast
+4559,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+4566,RM_Cauldron,coast,straight coast,
+4571,RM_Cauldron,coast,straight coast,
+4650,RUT_Umbra,coast,pool shore,RM_SeaCoast
+4720,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+4723,RM_Contagion,coast,bay,Cliffs;RM_SeaCoast
+4730,RM_Contagion,coast,straight coast,Cliffs;Bay
+4946,RM_TheRot,coast,pool shore,RM_SeaCoast
+4949,RM_TheRot,coast,straight coast,RM_SeaCoast
+4950,RM_TheRot,coast,broken coast,RM_SeaCoast
+4951,RM_TheRot,coast,broken coast,RM_SeaCoast
+5096,RM_Wastes,coast,straight coast,Archipelago
+5101,RM_Wastes,coast,peninsula,CoastalIsland
+5103,RM_TheRot,coast,straight coast,RM_SeaCoast
+5106,RM_Wastes,coast,straight coast,RM_SeaCoast
+5110,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+5112,RM_LeaningScrub,coast,peninsula,CoastalIsland
+5118,RM_LongShade,coast,peninsula,RM_SeaCoast
+5120,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+5121,RM_LeaningScrub,coast,peninsula,CoastalIsland
+5122,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+5123,RM_LeaningScrub,coast,straight coast,Archipelago
+5124,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+5126,RM_LeaningScrub,coast,peninsula,CoastalIsland
+5127,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+5128,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+5129,RM_LeaningScrub,coast,peninsula,Archipelago
+5130,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+5131,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+5151,RM_SleepingIce,coast,pool shore,RM_SeaCoast
+5300,RM_Wastes,coast,straight coast,Archipelago
+5302,RM_Cauldron,coast,straight coast,CoastalIsland
+5456,RM_Cauldron,coast,pool shore,RM_SeaCoast
+5461,RM_Cauldron,coast,pool shore,RM_SeaCoast
+5482,RM_LeaningScrub,coast,pool shore,RM_SeaCoast
+5484,RM_LeaningScrub,coast,pool shore,RM_SeaCoast
+5870,RUT_Umbra,coast,straight coast,RM_SeaCoast
+5873,RUT_Umbra,coast,island,RM_SeaCoast
+5875,RUT_Umbra,coast,straight coast,RM_SeaCoast
+5876,RUT_Umbra,coast,bay,RM_SeaCoast
+5879,RUT_Umbra,coast,straight coast,RM_SeaCoast
+6194,RUT_Umbra,coast,bay,RM_SeaCoast
+6195,RUT_Umbra,coast,straight coast,RM_SeaCoast
+6201,RUT_Umbra,coast,straight coast,RM_SeaCoast
+6454,RM_Contagion,coast,bay,Cliffs;RM_SeaCoast
+6455,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+6634,RM_LeaningScrub,coast,bay,RM_SeaCoast
+6636,RM_LeaningScrub,coast,straight coast,Archipelago
+6638,RM_Wastes,coast,straight coast,
+6645,RM_Miasma,coast,straight coast,CoastalIsland
+6654,RM_FloodedCanyon,coast,straight coast,Cliffs;RM_SeaCoast
+6658,RM_TheRot,coast,straight coast,Archipelago
+6660,RM_TheRot,coast,pool shore,RM_SeaCoast
+6661,RM_LongShade,coast,straight coast,Archipelago
+6662,RM_LongShade,coast,straight coast,RM_SeaCoast
+6664,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+6665,RM_LeaningScrub,coast,peninsula,CoastalIsland
+6666,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+6677,RM_Wastes,coast,straight coast,RM_SeaCoast
+6678,RM_LongShade,coast,straight coast,Archipelago
+6779,RM_SleepingIce,coast,straight coast,Archipelago
+6781,RM_SleepingIce,coast,straight coast,Archipelago
+6782,RM_SleepingIce,coast,straight coast,Archipelago
+6787,RM_SleepingIce,coast,straight coast,Archipelago
+6897,RM_SleepingIce,coast,straight coast,Archipelago
+6899,RM_SleepingIce,coast,straight coast,Mountain;RM_SeaCoast
+6902,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+6908,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+6909,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+6916,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+6919,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+6952,RM_FloodedCanyon,coast,straight coast,Mountain;CoastalIsland
+6971,RM_FloodedCanyon,coast,straight coast,Mountain;RM_SeaCoast
+6984,RM_LongShade,coast,straight coast,
+7044,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+7045,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+7065,RM_Webwork,coast,straight coast,Mountain;RM_SeaCoast
+7069,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+7100,RM_TheForge,coast,straight coast,Mountain;RM_SeaCoast
+7149,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+7156,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+7160,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+7179,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+7180,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+7221,RM_SleepingIce,coast,straight coast,CoastalIsland
+7226,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+7227,RM_SleepingIce,coast,straight coast,Mountain;RM_SeaCoast
+7238,RM_LeaningScrub,coast,straight coast,
+7239,RM_Cauldron,coast,straight coast,RM_SeaCoast
+7349,RM_TheRot,coast,bay,RM_SeaCoast
+7376,RM_Cauldron,coast,peninsula,CoastalIsland
+7380,RM_Wastes,coast,straight coast,CoastalIsland
+7401,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+7402,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+7403,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+7466,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+7467,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+7468,RM_TheRot,coast,straight coast,RM_SeaCoast
+7469,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+7474,RM_SleepingIce,coast,pool shore,Hollow;RM_SeaCoast
+7497,RM_Wastes,coast,straight coast,
+7500,RM_Wastes,coast,straight coast,CoastalIsland
+7770,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+7771,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+7772,RM_LeaningScrub,coast,straight coast,Mountain;Bay
+7773,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+7777,RM_LeaningScrub,coast,straight coast,Archipelago
+7778,RM_WeepingStones,coast,bay,Mountain;RM_SeaCoast
+7779,RM_WeepingStones,coast,straight coast,Mountain;RM_SeaCoast
+7790,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+7791,RM_Contagion,coast,straight coast,Cliffs;Bay
+7792,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+7809,RM_SleepingIce,coast,straight coast,Mountain;RM_SeaCoast
+7812,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+7820,RM_SleepingIce,coast,straight coast,
+7824,RM_SleepingIce,coast,straight coast,
+8081,RM_Greentide,coast,straight coast,RiverDelta;RM_SeaCoast
+8084,RM_Wastes,coast,straight coast,Mountain;Bay
+8181,RM_SleepingIce,coast,peninsula,Peninsula
+8184,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+8306,RM_Miasma,coast,straight coast,
+8310,RM_Miasma,coast,straight coast,
+8336,RM_TheSump,coast,bay,RM_SeaCoast
+8341,RM_TheSump,coast,straight coast,
+8362,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+8367,RM_Cauldron,coast,straight coast,CoastalIsland
+8368,RM_Cauldron,coast,straight coast,CoastalIsland
+8370,RM_Cauldron,coast,bay,
+8371,RM_Cauldron,coast,straight coast,
+8426,RUT_Umbra,coast,bay,RM_SeaCoast
+8428,RUT_Umbra,coast,pool shore,RM_SeaCoast
+8429,RUT_Umbra,coast,pool shore,RM_SeaCoast
+8431,RUT_Umbra,coast,bay,RM_SeaCoast
+8497,RM_Greentide,coast,peninsula,Cliffs;RM_SeaCoast
+8515,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+8714,RM_LeaningScrub,coast,straight coast,CoastalIsland
+8715,RM_LeaningScrub,coast,straight coast,CoastalIsland
+8716,RM_LeaningScrub,coast,straight coast,CoastalIsland
+8717,RM_LeaningScrub,coast,straight coast,CoastalIsland
+8718,RM_LeaningScrub,coast,straight coast,CoastalIsland
+8719,RM_LeaningScrub,coast,straight coast,CoastalIsland
+8730,RM_TheSump,coast,straight coast,RM_SeaCoast
+8732,RUT_Umbra,coast,bay,RM_SeaCoast
+8734,RUT_Umbra,coast,bay,RM_SeaCoast
+8735,RUT_Umbra,coast,peninsula,RM_SeaCoast
+8736,RUT_Umbra,coast,bay,RM_SeaCoast
+8737,RUT_Umbra,coast,bay,RM_SeaCoast
+8883,RM_Cauldron,coast,pool shore,CoastalIsland
+8884,RM_Cauldron,coast,straight coast,CoastalIsland
+8896,RM_LongShade,coast,straight coast,Archipelago
+8898,RM_LongShade,coast,straight coast,CoastalIsland
+8902,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+8903,RM_LeaningScrub,coast,broken coast,RM_SeaCoast
+8904,RM_LeaningScrub,coast,bay,Archipelago
+8907,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+8908,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+9227,RM_Contagion,coast,bay,Cliffs;RM_SeaCoast
+9228,RM_Contagion,coast,bay,Mountain;RM_SeaCoast
+9260,RM_TheRot,coast,straight coast,RM_SeaCoast
+9261,RM_TheRot,coast,straight coast,RM_SeaCoast
+9264,RM_TheRot,coast,straight coast,RM_SeaCoast
+9266,RM_TheRot,coast,straight coast,RM_SeaCoast
+9417,RM_LeaningScrub,coast,straight coast,
+9418,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9419,RM_LeaningScrub,coast,straight coast,CoastalIsland
+9425,RM_TheSump,coast,straight coast,
+9426,RM_Cauldron,coast,straight coast,RM_SeaCoast
+9428,RM_Wastes,coast,straight coast,CoastalIsland
+9429,RM_Wastes,coast,straight coast,CoastalIsland
+9446,RM_Cauldron,coast,straight coast,CoastalIsland
+9447,RM_Cauldron,coast,straight coast,CoastalIsland
+9448,RM_Wastes,coast,straight coast,CoastalIsland
+9449,RM_Wastes,coast,straight coast,CoastalIsland
+9450,RM_Wastes,coast,straight coast,CoastalIsland
+9451,RM_Wastes,coast,straight coast,CoastalIsland
+9806,RM_TheRot,coast,pool shore,CoastalIsland
+9810,RM_TheRot,coast,pool shore,RM_SeaCoast
+9811,RM_TheRot,coast,straight coast,RM_SeaCoast
+9959,RM_Wastes,coast,bay,RM_SeaCoast
+9960,RM_Wastes,coast,bay,RM_SeaCoast
+9961,RM_Wastes,coast,straight coast,RM_SeaCoast
+9963,RM_TheRot,coast,straight coast,
+9968,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+9969,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9970,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9971,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9972,RM_LeaningScrub,coast,straight coast,CoastalIsland
+9974,RM_LongShade,coast,peninsula,CoastalIsland
+9978,RM_LongShade,coast,peninsula,CoastalIsland
+9980,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9981,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9982,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9983,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9986,RM_LeaningScrub,coast,straight coast,
+9987,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9988,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9989,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9990,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+9991,RM_LeaningScrub,coast,straight coast,
+10160,RM_Cauldron,coast,straight coast,Bay
+10163,RM_Cauldron,coast,straight coast,
+10321,RM_Cauldron,coast,pool shore,RM_SeaCoast
+10342,RM_LeaningScrub,coast,pool shore,RM_SeaCoast
+10731,RUT_Umbra,coast,straight coast,RM_SeaCoast
+10735,RUT_Umbra,coast,straight coast,RM_SeaCoast
+10736,RUT_Umbra,coast,bay,RM_SeaCoast
+11060,RUT_Umbra,coast,peninsula,RM_SeaCoast
+11494,RM_LeaningScrub,coast,bay,
+11498,RM_Wastes,coast,straight coast,RM_SeaCoast
+11502,RM_Wastes,coast,straight coast,Archipelago
+11503,RM_Greentide,coast,straight coast,River;RM_SeaCoast
+11505,RM_Miasma,coast,peninsula,CoastalIsland
+11519,RM_TheRot,coast,straight coast,RM_SeaCoast
+11521,RM_LongShade,coast,straight coast,CoastalIsland
+11523,RM_LongShade,coast,straight coast,Archipelago
+11524,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+11525,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+11526,RM_LongShade,coast,straight coast,RM_SeaCoast
+11537,RM_FloodedCanyon,coast,straight coast,RM_SeaCoast
+11538,RM_FloodedCanyon,coast,straight coast,RM_SeaCoast
+11636,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+11637,RM_SleepingIce,coast,straight coast,Mountain;RM_SeaCoast
+11641,RM_SleepingIce,coast,straight coast,Archipelago
+11643,RM_SleepingIce,coast,straight coast,Mountain;RM_SeaCoast
+11647,RM_SleepingIce,coast,straight coast,Mountain;RM_SeaCoast
+11757,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+11768,RM_SleepingIce,coast,straight coast,
+11777,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+11779,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+11813,RM_FloodedCanyon,coast,bay,Valley;RM_SeaCoast
+11814,RM_Wastes,coast,bay,Mountain;RM_SeaCoast
+11828,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+11830,RM_LeaningScrub,coast,peninsula,
+11831,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+11842,RM_LongShade,coast,straight coast,
+11843,RM_LongShade,coast,broken coast,CoastalIsland
+11845,RM_LongShade,coast,straight coast,
+11925,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+11944,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+11947,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+11960,RM_TheForge,coast,straight coast,Mountain;RM_SeaCoast
+11964,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+12009,RM_TheRot,coast,straight coast,RM_SeaCoast
+12010,RM_TheRot,coast,straight coast,RM_SeaCoast
+12016,RM_SleepingIce,coast,peninsula,RM_SeaCoast
+12040,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+12082,RM_TheRot,coast,straight coast,RM_SeaCoast
+12084,RM_SleepingIce,coast,straight coast,Cliffs;RM_SeaCoast
+12087,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+12498,RM_TheRot,coast,straight coast,RM_SeaCoast
+12499,RM_TheRot,coast,straight coast,RM_SeaCoast
+12508,RM_TheRot,coast,straight coast,Peninsula
+12677,RM_Wastes,coast,straight coast,CoastalIsland
+12679,RM_Wastes,coast,straight coast,CoastalIsland
+12687,RM_Cauldron,coast,peninsula,CoastalIsland
+12819,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+12822,RM_Contagion,coast,straight coast,Cliffs;Bay
+12825,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+12828,RM_Stillsand,coast,straight coast,Cliffs;RM_SeaCoast
+13204,RM_TheRot,coast,straight coast,RM_SeaCoast
+13220,RM_TheRot,coast,straight coast,RM_SeaCoast
+13222,RM_TheRot,coast,straight coast,RM_SeaCoast
+13223,RM_TheRot,coast,straight coast,
+13249,RM_SleepingIce,coast,pool shore,RM_SeaCoast
+13252,RM_SleepingIce,coast,pool shore,RM_SeaCoast
+13253,RM_SleepingIce,coast,pool shore,RM_SeaCoast
+13254,RM_SleepingIce,coast,pool shore,RM_SeaCoast
+13255,RM_SleepingIce,coast,pool shore,RM_SeaCoast
+13376,RM_Wastes,coast,straight coast,
+13379,RM_Wastes,coast,straight coast,Bay
+13408,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+13409,RM_LeaningScrub,coast,straight coast,Bay
+13411,RM_LongShade,coast,straight coast,Bay
+13557,RM_TheRot,coast,pool shore,RM_SeaCoast
+13559,RM_Cauldron,coast,pool shore,RM_SeaCoast
+14295,RUT_Umbra,coast,bay,RM_SeaCoast
+14300,RUT_Umbra,coast,straight coast,RM_SeaCoast
+14303,RUT_Umbra,coast,straight coast,RM_SeaCoast
+14308,RUT_Umbra,coast,straight coast,RM_SeaCoast
+14309,RUT_Umbra,coast,straight coast,RM_SeaCoast
+14753,RM_Miasma,coast,peninsula,CoastalIsland
+14755,RM_Miasma,coast,straight coast,CoastalIsland
+14879,RM_SleepingIce,coast,straight coast,Mountain;RM_SeaCoast
+15006,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+15007,RM_SleepingIce,coast,straight coast,
+15008,RM_SleepingIce,coast,straight coast,Peninsula
+15009,RM_SleepingIce,coast,straight coast,Archipelago
+15010,RM_SleepingIce,coast,straight coast,Archipelago
+15045,RM_LeaningScrub,coast,peninsula,CoastalIsland
+15046,RM_LeaningScrub,coast,straight coast,CoastalIsland
+15047,RM_LeaningScrub,coast,straight coast,CoastalIsland
+15048,RM_LeaningScrub,coast,peninsula,CoastalIsland
+15051,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+15054,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+15064,RM_LeaningScrub,coast,straight coast,Mountain;Bay
+15065,RM_FloodedCanyon,coast,straight coast,Mountain;RM_SeaCoast
+15067,RM_LeaningScrub,coast,straight coast,CoastalIsland
+15076,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+15077,RM_LeaningScrub,coast,straight coast,Mountain;Bay
+15082,RM_LongShade,coast,straight coast,
+15085,RM_LeaningScrub,coast,bay,RM_SeaCoast
+15140,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+15141,RM_Contagion,coast,straight coast,RM_SeaCoast
+15142,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+15171,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+15173,RM_Greentide,coast,straight coast,RiverDelta;Bay
+15176,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+15184,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+15186,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+15207,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+15208,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+15264,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+15265,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+15267,RM_SleepingIce,coast,bay,Mountain;RM_SeaCoast
+15268,RM_SleepingIce,coast,straight coast,Mountain;RM_SeaCoast
+15278,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+15327,RM_SleepingIce,coast,bay,
+15328,RM_SleepingIce,coast,bay,Mountain;RM_SeaCoast
+15335,RM_SleepingIce,coast,peninsula,CoastalIsland
+15337,RM_SleepingIce,coast,straight coast,CoastalIsland
+15338,RM_LeaningScrub,coast,straight coast,
+15339,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+15343,RM_LeaningScrub,coast,peninsula,
+15347,RM_Abyss,coast,straight coast,
+16886,RM_LeaningScrub,coast,straight coast,
+16887,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+16888,RM_Greentide,coast,straight coast,CoastalIsland
+16894,RM_Miasma,coast,straight coast,CoastalIsland
+16895,RM_Miasma,coast,straight coast,CoastalIsland
+16898,RM_Greentide,coast,straight coast,River;RM_SeaCoast
+16902,RM_Greentide,coast,straight coast,Mountain;RiverDelta;RM_SeaCoast
+16908,RM_FloodedCanyon,coast,straight coast,Mountain;RM_SeaCoast
+16909,RM_FloodedCanyon,coast,straight coast,Archipelago
+16922,RM_Wastes,coast,straight coast,
+17033,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+17034,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+17206,RM_FloodedCanyon,coast,straight coast,Mountain;Bay
+17208,RM_LeaningScrub,coast,straight coast,VEE_LoneIsland
+17209,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+17210,RM_WeepingStones,coast,straight coast,Mountain;RM_SeaCoast
+17211,RM_LeaningScrub,coast,straight coast,Mountain;Bay
+17215,RM_FloodedCanyon,coast,straight coast,Archipelago
+17338,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+17339,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+17340,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+17343,RM_Greentide,coast,straight coast,Mountain;RM_SeaCoast
+17345,RM_Contagion,coast,bay,Mountain;RM_SeaCoast
+17349,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+17350,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+17357,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+17495,RM_TheRot,coast,straight coast,Peninsula
+17496,RM_TheRot,coast,straight coast,RM_SeaCoast
+17497,RM_TheRot,coast,straight coast,RM_SeaCoast
+17506,RM_SleepingIce,coast,straight coast,CoastalIsland
+17507,RM_SleepingIce,coast,peninsula,CoastalIsland
+17510,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+17512,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+17513,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+17531,RM_TheRot,coast,straight coast,
+17533,RM_TheRot,coast,straight coast,RM_SeaCoast
+17537,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+17538,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+18249,RM_Miasma,coast,straight coast,RM_SeaCoast
+18250,RM_LongShade,coast,straight coast,Archipelago
+18266,RM_Wastes,coast,straight coast,CoastalIsland
+18267,RM_Miasma,coast,straight coast,River;RM_SeaCoast
+18270,RM_Wastes,coast,bay,RM_SeaCoast
+18418,RM_LeaningScrub,coast,straight coast,CoastalIsland
+18419,RM_LeaningScrub,coast,straight coast,
+18420,RM_LeaningScrub,coast,straight coast,
+18428,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+18435,RM_TheSump,coast,bay,
+18441,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+18444,RM_LeaningScrub,coast,straight coast,Mountain;RM_SeaCoast
+18448,RM_TheSump,coast,straight coast,
+18449,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+18453,RM_Cauldron,coast,straight coast,
+18457,RM_Cauldron,coast,straight coast,
+18460,RM_Cauldron,coast,straight coast,
+18461,RM_Cauldron,coast,straight coast,
+18490,RM_Wastes,coast,straight coast,CoastalIsland
+18491,RM_Wastes,coast,straight coast,CoastalIsland
+18513,RM_LeaningScrub,coast,peninsula,CoastalIsland
+18519,RM_LeaningScrub,coast,peninsula,CoastalIsland
+18520,RM_LeaningScrub,coast,straight coast,CoastalIsland
+18534,RM_LongShade,coast,peninsula,CoastalIsland
+18561,RM_LeaningScrub,coast,peninsula,CoastalIsland
+18563,RM_LeaningScrub,coast,broken coast,
+18578,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+18579,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+18580,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+18581,RM_SleepingIce,coast,peninsula,RM_SeaCoast
+18583,RM_LeaningScrub,coast,peninsula,RM_SeaCoast
+18585,RM_LeaningScrub,coast,broken coast,RM_SeaCoast
+18586,RM_LeaningScrub,coast,broken coast,
+18596,RM_Cauldron,coast,straight coast,CoastalIsland
+18597,RM_Cauldron,coast,straight coast,CoastalIsland
+18602,RM_Cauldron,coast,straight coast,CoastalIsland
+18604,RM_Cauldron,coast,straight coast,CoastalIsland
+18614,RM_Cauldron,coast,straight coast,
+18616,RM_Cauldron,coast,straight coast,Archipelago
+18621,RM_Cauldron,coast,straight coast,CoastalIsland
+18623,RM_Cauldron,coast,straight coast,
+18962,RUT_Umbra,coast,pool shore,RM_SeaCoast
+18963,RUT_Umbra,coast,pool shore,RM_SeaCoast
+18969,RUT_Umbra,coast,pool shore,RM_SeaCoast
+18971,RUT_Umbra,coast,pool shore,RM_SeaCoast
+18972,RUT_Umbra,coast,pool shore,RM_SeaCoast
+18973,RUT_Umbra,coast,pool shore,RM_SeaCoast
+18974,RUT_Umbra,coast,straight coast,RM_SeaCoast
+18978,RUT_Umbra,coast,straight coast,RM_SeaCoast
+18981,RUT_Umbra,coast,straight coast,RM_SeaCoast
+18983,RUT_Umbra,coast,straight coast,RM_SeaCoast
+19356,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+19357,RM_Contagion,coast,straight coast,RM_SeaCoast
+19358,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+19360,RM_Contagion,coast,bay,Cliffs;RM_SeaCoast
+19362,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+19365,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+19368,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+19370,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+19371,RM_Greentide,coast,straight coast,Mountain;RiverDelta;RM_SeaCoast
+19404,RM_Greentide,coast,bay,Mountain;RiverDelta;RM_SeaCoast
+19467,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+19471,RM_Contagion,coast,straight coast,Mountain;RM_SeaCoast
+19472,RM_TheForge,coast,straight coast,Cliffs;RM_SeaCoast
+19474,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+19490,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+19491,RM_Contagion,coast,straight coast,Cliffs;RM_SeaCoast
+19494,RM_TheForge,coast,straight coast,Cliffs;RM_SeaCoast
+20685,RM_LeaningScrub,coast,bay,
+20688,RM_TheRot,coast,straight coast,RM_SeaCoast
+20698,RM_LeaningScrub,coast,bay,RM_SeaCoast
+20700,RM_LeaningScrub,coast,bay,
+20705,RM_Wastes,coast,straight coast,
+20706,RM_Wastes,coast,straight coast,RM_SeaCoast
+20746,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+20763,RM_TheRot,coast,pool shore,RM_SeaCoast
+20766,RM_TheRot,coast,pool shore,RM_SeaCoast
+20768,RM_TheRot,coast,pool shore,RM_SeaCoast
+20770,RM_TheRot,coast,pool shore,RM_SeaCoast
+20772,RM_TheRot,coast,broken coast,Archipelago
+20773,RM_TheRot,coast,pool shore,RM_SeaCoast
+20775,RM_Wastes,coast,straight coast,RM_SeaCoast
+20776,RM_Wastes,coast,pool shore,RM_SeaCoast
+20778,RM_LongShade,coast,straight coast,
+20780,RM_TheSump,coast,straight coast,RM_SeaCoast
+20781,RM_TheSump,coast,straight coast,RM_SeaCoast
+20799,RUT_Umbra,coast,bay,Mountain;RM_SeaCoast
+20802,RUT_Umbra,coast,bay,RM_SeaCoast
+20814,RUT_Umbra,coast,straight coast,Cliffs;RM_SeaCoast
+20816,RUT_Umbra,coast,straight coast,RM_SeaCoast
+20819,RUT_Umbra,coast,straight coast,RM_SeaCoast
+21698,RM_LeaningScrub,coast,straight coast,RM_SeaCoast
+21706,RM_Wastes,coast,straight coast,RM_SeaCoast
+21722,RM_LeaningScrub,coast,pool shore,RM_SeaCoast
+21724,RM_Cauldron,coast,pool shore,RM_SeaCoast
+21765,RM_LongShade,coast,bay,RM_SeaCoast
+21767,RM_Wastes,coast,bay,RM_SeaCoast
+21783,RM_LongShade,coast,straight coast,RM_SeaCoast
+21813,RM_LeaningScrub,coast,broken coast,RM_SeaCoast
+21814,RM_LeaningScrub,coast,broken coast,RM_SeaCoast
+21816,RM_LeaningScrub,coast,pool shore,RM_SeaCoast
+21824,RM_LeaningScrub,coast,bay,RM_SeaCoast
+21830,RM_SleepingIce,coast,straight coast,Archipelago
+21831,RM_SleepingIce,coast,straight coast,RM_SeaCoast
+21864,RM_SleepingIce,coast,peninsula,Archipelago
+3,RM_LeaningScrub,relief,basin,
+20,RM_Contagion,relief,mountain,Cliffs
+22,RM_SleepingIce,relief,mountain,
+53,RM_BlueDesert,relief,mountain,
+85,RM_Contagion,relief,mountain,Mountain
+88,RM_SleepingIce,relief,mountain,RM_SeaCoast
+112,RUT_Umbra,relief,valley,
+118,RUT_Umbra,relief,mountain,
+135,RM_Stillsand,relief,mountain,
+137,RM_SleepingIce,relief,mountain,
+141,RM_SleepingIce,relief,mountain,
+142,RM_WeepingStones,relief,cliffs,Mountain
+143,RM_Contagion,relief,mountain,Mountain
+151,RM_TheRot,relief,mountain,
+182,RM_SleepingIce,relief,mountain,Mountain
+190,RUT_Umbra,relief,valley,
+203,RM_Contagion,relief,cliffs,
+219,RM_TheRot,relief,valley,
+223,RM_TheRot,relief,hollow,
+234,RM_Stillsand,relief,mountain,
+259,RM_Contagion,relief,valley,Mountain;Headwater
+291,RM_Cauldron,relief,mountain,
+297,RM_BlueDesert,relief,mountain,
+299,RUT_Umbra,relief,valley,Mountain
+313,RM_FloodedCanyon,relief,cliffs,Cliffs
+324,RM_Contagion,relief,cliffs,Cliffs
+326,RM_Contagion,relief,mountain,
+343,RM_TheRot,relief,mountain,Valley
+351,RM_FloodedCanyon,relief,mountain,Mountain
+369,RUT_Umbra,relief,mountain,
+370,RUT_Umbra,relief,mountain,Mountain
+371,RUT_Umbra,relief,valley,
+373,RUT_Umbra,relief,mountain,
+385,RM_TheForge,relief,mountain,Mountain
+393,RM_SleepingIce,relief,valley,
+416,RM_Abyss,relief,mountain,Mountain
+427,RUT_Umbra,relief,valley,
+440,RM_Stillsand,relief,cliffs,Mountain
+499,RM_SleepingIce,relief,mountain,
+546,RM_TheRot,relief,mountain,Cliffs
+547,RM_Abyss,relief,mountain,Mountain
+575,RUT_Umbra,relief,mountain,Cliffs;RM_SeaCoast
+581,RM_BlueDesert,relief,mountain,Mountain
+614,RM_BlueDesert,relief,cliffs,
+616,RM_BlueDesert,relief,hollow,
+629,RUT_Umbra,relief,mountain,
+634,RM_Contagion,relief,mountain,Mountain
+635,RM_Contagion,relief,mountain,Cliffs
+671,RM_Contagion,relief,cliffs,
+717,RM_Stillsand,relief,mountain,Mountain
+753,RM_Contagion,relief,mountain,Mountain
+768,RM_FloodedCanyon,relief,mountain,Mountain
+769,RM_Contagion,relief,mountain,Mountain
+776,RM_Contagion,relief,mountain,
+777,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+780,RM_FloodedCanyon,relief,mountain,Cliffs;RM_SeaCoast
+781,RM_Contagion,relief,mountain,Cliffs
+809,RM_Abyss,relief,mountain,Cliffs
+828,RM_LeaningScrub,relief,mountain,
+830,RM_LeaningScrub,relief,mountain,
+831,RM_Cauldron,relief,mountain,
+838,RUT_Umbra,relief,mountain,
+840,RM_BlueDesert,relief,mountain,
+864,RM_Contagion,relief,mountain,
+920,RM_Contagion,relief,mountain,Mountain
+921,RM_TheForge,relief,hollow,
+923,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+924,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+925,RM_Contagion,relief,hollow,Mountain
+935,RM_SleepingIce,relief,hollow,
+1113,RUT_Umbra,relief,mountain,
+1114,RUT_Umbra,relief,mountain,
+1119,RM_BlueDesert,relief,mountain,
+1130,RUT_Umbra,relief,mountain,
+1132,RUT_Umbra,relief,mountain,
+1154,RUT_Umbra,relief,mountain,
+1156,RUT_Umbra,relief,cliffs,
+1169,RUT_Umbra,relief,mountain,
+1210,RM_Contagion,relief,mountain,
+1211,RM_Contagion,relief,mountain,
+1212,RM_Contagion,relief,cliffs,
+1258,RM_Stillsand,relief,cliffs,
+1259,RM_Stillsand,relief,mountain,Mountain
+1264,RM_SleepingIce,relief,mountain,
+1267,RM_SleepingIce,relief,mountain,
+1275,RM_Abyss,relief,mountain,Mountain
+1292,RM_Contagion,relief,mountain,
+1305,RM_Contagion,relief,mountain,Mountain
+1308,RM_Contagion,relief,mountain,Mountain
+1309,RM_Contagion,relief,mountain,Mountain
+1312,RM_Contagion,relief,mountain,Cliffs
+1314,RM_FeverWood,relief,mountain,
+1315,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+1317,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+1321,RM_Contagion,relief,mountain,Mountain
+1445,RM_LeaningScrub,relief,mountain,
+1455,RM_Abyss,relief,mountain,
+1467,RM_Cauldron,relief,mountain,
+1472,RUT_Umbra,relief,mountain,
+1490,RUT_Umbra,relief,mountain,
+1497,RUT_Umbra,relief,mountain,
+1511,RM_BlueDesert,relief,cliffs,
+1515,RUT_Umbra,relief,mountain,Mountain
+1530,RUT_Umbra,relief,mountain,
+1624,RM_SleepingIce,relief,mountain,
+1627,RM_SleepingIce,relief,mountain,Mountain
+1650,RM_SleepingIce,relief,cliffs,Mountain
+1657,RM_Contagion,relief,mountain,
+1659,RM_Contagion,relief,mountain,Cliffs
+1661,RM_FloodedCanyon,relief,mountain,
+1662,RM_Contagion,relief,mountain,Mountain
+1663,RM_Contagion,relief,mountain,
+1664,RM_Contagion,relief,mountain,Mountain
+1665,RM_Contagion,relief,cliffs,
+1666,RM_Contagion,relief,mountain,Mountain
+1668,RM_Contagion,relief,mountain,
+1669,RM_Contagion,relief,mountain,Mountain
+1671,RM_Contagion,relief,mountain,
+1677,RM_Contagion,relief,mountain,RM_SeaCoast
+1678,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+1705,RM_SleepingIce,relief,mountain,RM_SeaCoast
+1708,RM_TheRot,relief,mountain,RM_SeaCoast
+1713,RM_SleepingIce,relief,mountain,
+1743,RM_SleepingIce,relief,mountain,
+1747,RM_SleepingIce,relief,mountain,
+1766,RM_SleepingIce,relief,mountain,
+1768,RM_SleepingIce,relief,hollow,Mountain
+1776,RM_TheRot,relief,mountain,Valley
+1844,RM_Contagion,relief,mountain,Mountain
+1895,RM_SleepingIce,relief,mountain,Mountain
+1896,RM_SleepingIce,relief,mountain,
+1901,RM_SleepingIce,relief,mountain,
+1902,RM_SleepingIce,relief,mountain,
+1907,RM_BlueDesert,relief,cliffs,Cliffs
+1911,RM_BlueDesert,relief,mountain,
+1914,RM_BlueDesert,relief,mountain,
+1927,RUT_Umbra,relief,mountain,
+1929,RUT_Umbra,relief,mountain,
+1934,RUT_Umbra,relief,mountain,
+1939,RM_BlueDesert,relief,mountain,
+1940,RUT_Umbra,relief,mountain,
+1944,RUT_Umbra,relief,valley,
+1945,RUT_Umbra,relief,mountain,
+1949,RUT_Umbra,relief,mountain,RM_SeaCoast
+1990,RM_SleepingIce,relief,mountain,
+1998,RM_Abyss,relief,mountain,
+2001,RM_Contagion,relief,cliffs,Cliffs
+2021,RM_Contagion,relief,mountain,
+2032,RM_TheForge,relief,mountain,Valley
+2035,RM_TheForge,relief,mountain,Cliffs
+2084,RM_BlueDesert,relief,mountain,Mountain
+2117,RM_TheRot,relief,mountain,
+2138,RM_TheRot,relief,mountain,
+2141,RM_SleepingIce,relief,mountain,
+2216,RM_Abyss,relief,cliffs,Cliffs
+2241,RM_Abyss,relief,valley,Cliffs
+2243,RM_Abyss,relief,cliffs,Mountain
+2253,RUT_Umbra,relief,mountain,Mountain;RM_SeaCoast
+2260,RUT_Umbra,relief,mountain,
+2269,RUT_Umbra,relief,cliffs,Mountain
+2279,RUT_Umbra,relief,mountain,
+2281,RUT_Umbra,relief,cliffs,
+2282,RUT_Umbra,relief,cliffs,
+2283,RUT_Umbra,relief,cliffs,
+2338,RM_TheForge,relief,mountain,Mountain
+2340,RM_Contagion,relief,mountain,
+2349,RM_FloodedCanyon,relief,mountain,Mountain
+2356,RM_Contagion,relief,mountain,
+2357,RM_Contagion,relief,mountain,
+2390,RM_Stillsand,relief,mountain,
+2394,RM_Stillsand,relief,valley,Mountain
+2447,RM_LeaningScrub,relief,mountain,
+2448,RM_LeaningScrub,relief,mountain,Hollow
+2449,RM_LeaningScrub,relief,cliffs,
+2450,RM_LeaningScrub,relief,cliffs,
+2451,RM_LeaningScrub,relief,hollow,
+2458,RUT_Umbra,relief,mountain,
+2540,RM_TheForge,relief,mountain,
+2554,RM_SleepingIce,relief,mountain,
+2555,RM_SleepingIce,relief,mountain,
+2556,RM_SleepingIce,relief,mountain,
+2732,RUT_Umbra,relief,mountain,
+2733,RUT_Umbra,relief,mountain,
+2734,RUT_Umbra,relief,mountain,
+2742,RM_BlueDesert,relief,valley,
+2743,RM_BlueDesert,relief,mountain,
+2830,RM_Contagion,relief,cliffs,
+2831,RM_Contagion,relief,mountain,
+2884,RM_SleepingIce,relief,mountain,
+2917,RM_FloodedCanyon,relief,mountain,Mountain;RM_SeaCoast
+2928,RM_Contagion,relief,valley,Mountain;Headwater
+2929,RM_Contagion,relief,mountain,Mountain
+2932,RM_Contagion,relief,mountain,
+2933,RM_Contagion,relief,mountain,Mountain
+2935,RM_Contagion,relief,cliffs,
+2936,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+2937,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+2949,RM_LeaningScrub,relief,mountain,Mountain;Peninsula
+2953,RM_SleepingIce,relief,mountain,Mountain
+3065,RM_LeaningScrub,relief,mountain,
+3067,RM_LeaningScrub,relief,valley,Mountain
+3093,RUT_Umbra,relief,valley,
+3096,RUT_Umbra,relief,valley,
+3128,RM_BlueDesert,relief,basin,
+3129,RM_BlueDesert,relief,cliffs,
+3130,RM_BlueDesert,relief,mountain,
+3214,RM_Stillsand,relief,valley,Mountain
+3226,RM_Wastes,relief,mountain,RM_SeaCoast
+3233,RM_LeaningScrub,relief,mountain,
+3243,RM_SleepingIce,relief,cliffs,Mountain
+3244,RM_SleepingIce,relief,cliffs,Mountain
+3246,RM_SleepingIce,relief,mountain,
+3266,RM_SleepingIce,relief,mountain,
+3270,RM_SleepingIce,relief,mountain,
+3271,RM_SleepingIce,relief,mountain,Mountain
+3273,RM_Contagion,relief,mountain,Mountain
+3276,RM_WeepingStones,relief,cliffs,Mountain
+3277,RM_Contagion,relief,mountain,
+3279,RM_Contagion,relief,mountain,Mountain
+3281,RM_FloodedCanyon,relief,mountain,
+3282,RM_Contagion,relief,mountain,Mountain
+3283,RM_Contagion,relief,mountain,
+3287,RM_Contagion,relief,mountain,Mountain
+3288,RM_Contagion,relief,mountain,River
+3289,RM_Contagion,relief,cliffs,Mountain
+3324,RM_SleepingIce,relief,mountain,RM_SeaCoast
+3325,RM_SleepingIce,relief,mountain,RM_SeaCoast
+3328,RM_TheRot,relief,mountain,
+3329,RM_TheRot,relief,mountain,
+3332,RM_SleepingIce,relief,mountain,
+3333,RM_SleepingIce,relief,cliffs,Mountain
+3396,RM_TheRot,relief,mountain,
+3397,RM_TheRot,relief,valley,
+3400,RM_TheRot,relief,mountain,
+3513,RM_SleepingIce,relief,mountain,
+3514,RM_SleepingIce,relief,mountain,Mountain
+3515,RM_SleepingIce,relief,mountain,Mountain
+3516,RM_SleepingIce,relief,mountain,
+3520,RM_SleepingIce,relief,mountain,
+3521,RM_SleepingIce,relief,mountain,
+3534,RM_BlueDesert,relief,valley,
+3535,RM_BlueDesert,relief,valley,
+3547,RM_BlueDesert,relief,mountain,
+3554,RUT_Umbra,relief,mountain,
+3561,RUT_Umbra,relief,mountain,
+3563,RUT_Umbra,relief,mountain,
+3564,RUT_Umbra,relief,cliffs,
+3565,RUT_Umbra,relief,mountain,
+3571,RUT_Umbra,relief,mountain,RM_SeaCoast
+3632,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+3639,RM_Contagion,relief,valley,
+3641,RM_Contagion,relief,cliffs,Mountain
+3653,RM_TheForge,relief,mountain,Cliffs;RM_SeaCoast
+3655,RM_TheForge,relief,mountain,Cliffs;Bay
+3737,RM_TheRot,relief,mountain,
+3758,RM_TheRot,relief,mountain,
+3761,RM_TheRot,relief,mountain,
+3762,RM_TheRot,relief,mountain,Valley
+3826,RM_Stillsand,relief,mountain,Mountain
+3837,RM_Abyss,relief,valley,Cliffs
+3863,RM_Abyss,relief,mountain,
+3874,RUT_Umbra,relief,mountain,RM_SeaCoast
+3885,RUT_Umbra,relief,mountain,
+3899,RUT_Umbra,relief,mountain,
+3958,RM_Contagion,relief,cliffs,
+3959,RM_Contagion,relief,mountain,Mountain
+3976,RM_Contagion,relief,cliffs,Mountain
+3977,RM_Contagion,relief,mountain,Mountain
+3978,RM_Contagion,relief,cliffs,Mountain
+4010,RM_Stillsand,relief,mountain,Mountain
+4142,RM_LeaningScrub,relief,mountain,
+4160,RM_Cauldron,relief,valley,
+4162,RM_LeaningScrub,relief,valley,
+4166,RM_Cauldron,relief,mountain,Hollow
+4167,RM_Cauldron,relief,mountain,
+4168,RM_Cauldron,relief,mountain,
+4196,RUT_Umbra,relief,mountain,
+4198,RUT_Umbra,relief,mountain,
+4199,RUT_Umbra,relief,mountain,
+4200,RUT_Umbra,relief,valley,
+4202,RM_BlueDesert,relief,mountain,
+4203,RM_BlueDesert,relief,cliffs,
+4205,RM_BlueDesert,relief,valley,
+4206,RM_BlueDesert,relief,cliffs,
+4209,RUT_Umbra,relief,mountain,
+4211,RUT_Umbra,relief,cliffs,
+4212,RUT_Umbra,relief,cliffs,Mountain
+4213,RUT_Umbra,relief,mountain,Mountain
+4214,RUT_Umbra,relief,mountain,Mountain
+4215,RUT_Umbra,relief,valley,
+4216,RUT_Umbra,relief,mountain,Mountain
+4218,RUT_Umbra,relief,mountain,Cliffs
+4219,RUT_Umbra,relief,valley,
+4298,RM_LeaningScrub,relief,mountain,Cliffs
+4299,RM_FloodedCanyon,relief,mountain,Cliffs
+4303,RM_LeaningScrub,relief,mountain,
+4312,RM_FloodedCanyon,relief,mountain,Mountain
+4356,RM_Contagion,relief,mountain,Cliffs
+4360,RM_Contagion,relief,mountain,Mountain
+4361,RM_Contagion,relief,mountain,Mountain
+4362,RM_Contagion,relief,valley,
+4363,RM_Contagion,relief,mountain,
+4364,RM_Contagion,relief,mountain,
+4366,RM_Greentide,relief,valley,Valley;River
+4367,RM_Contagion,relief,mountain,Cliffs
+4369,RM_Contagion,relief,hollow,Mountain
+4380,RM_Contagion,relief,cliffs,
+4445,RM_SleepingIce,relief,mountain,
+4446,RM_SleepingIce,relief,mountain,
+4447,RM_SleepingIce,relief,mountain,
+4463,RM_SleepingIce,relief,mountain,
+4483,RM_TheRot,relief,mountain,
+4529,RM_FloodedCanyon,relief,mountain,
+4530,RM_FloodedCanyon,relief,mountain,
+4640,RUT_Umbra,relief,mountain,
+4643,RUT_Umbra,relief,mountain,
+4645,RUT_Umbra,relief,mountain,
+4646,RUT_Umbra,relief,valley,
+4649,RUT_Umbra,relief,mountain,
+4651,RUT_Umbra,relief,cliffs,
+4659,RUT_Umbra,relief,mountain,
+4663,RUT_Umbra,relief,valley,
+4700,RM_Contagion,relief,cliffs,
+4705,RM_Contagion,relief,mountain,
+4707,RM_Contagion,relief,cliffs,Mountain
+4711,RM_Contagion,relief,mountain,Mountain
+4718,RM_Contagion,relief,hollow,
+4720,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+4723,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+4730,RM_Contagion,relief,mountain,Cliffs;Bay
+4732,RM_Contagion,relief,mountain,Mountain
+4733,RM_Contagion,relief,cliffs,Mountain
+4735,RM_TheForge,relief,mountain,Mountain
+4779,RM_SleepingIce,relief,valley,
+4781,RM_BlueDesert,relief,mountain,Mountain
+4795,RM_SleepingIce,relief,valley,
+4917,RM_Abyss,relief,mountain,
+4920,RM_Abyss,relief,valley,Cliffs
+4921,RM_Abyss,relief,valley,Cliffs
+4962,RUT_Umbra,relief,valley,
+4963,RUT_Umbra,relief,mountain,
+4968,RUT_Umbra,relief,cliffs,
+4982,RUT_Umbra,relief,cliffs,
+4983,RUT_Umbra,relief,mountain,
+4984,RUT_Umbra,relief,mountain,
+4985,RUT_Umbra,relief,valley,
+5064,RM_Stillsand,relief,cliffs,
+5152,RM_SleepingIce,relief,mountain,
+5202,RM_TheRot,relief,mountain,
+5203,RM_TheRot,relief,mountain,
+5407,RM_TheRot,relief,mountain,
+5412,RM_TheRot,relief,mountain,
+5414,RM_SleepingIce,relief,mountain,Mountain
+5416,RM_SleepingIce,relief,mountain,
+5417,RM_BlueDesert,relief,mountain,
+5474,RM_SleepingIce,relief,mountain,
+5476,RM_SleepingIce,relief,mountain,
+5489,RM_SleepingIce,relief,mountain,
+5702,RM_Abyss,relief,valley,
+5705,RM_TheRot,relief,mountain,
+5746,RM_Wastes,relief,mountain,
+5855,RUT_Umbra,relief,mountain,
+5866,RUT_Umbra,relief,cliffs,
+5867,RUT_Umbra,relief,mountain,
+5871,RUT_Umbra,relief,mountain,
+5875,RUT_Umbra,relief,mountain,RM_SeaCoast
+5878,RUT_Umbra,relief,mountain,
+5886,RUT_Umbra,relief,mountain,
+5906,RM_BlueDesert,relief,mountain,
+5907,RM_BlueDesert,relief,cliffs,
+5910,RM_BlueDesert,relief,cliffs,
+5911,RM_BlueDesert,relief,mountain,
+5912,RM_BlueDesert,relief,mountain,
+5938,RM_TheRot,relief,mountain,
+5939,RM_TheRot,relief,mountain,
+5946,RM_TheRot,relief,mountain,
+5947,RM_TheRot,relief,mountain,
+5960,RUT_Umbra,relief,mountain,
+5965,RUT_Umbra,relief,mountain,
+5967,RUT_Umbra,relief,valley,
+5971,RUT_Umbra,relief,mountain,
+5972,RUT_Umbra,relief,mountain,
+5990,RUT_Umbra,relief,valley,
+5992,RUT_Umbra,relief,mountain,
+5994,RUT_Umbra,relief,valley,
+6004,RM_BlueDesert,relief,mountain,
+6018,RUT_Umbra,relief,mountain,
+6019,RUT_Umbra,relief,mountain,
+6078,RM_SleepingIce,relief,mountain,
+6088,RM_TheRot,relief,mountain,
+6089,RM_TheRot,relief,mountain,
+6090,RM_TheRot,relief,valley,
+6102,RM_BlueDesert,relief,mountain,
+6103,RM_BlueDesert,relief,mountain,
+6104,RUT_Umbra,relief,mountain,
+6106,RUT_Umbra,relief,mountain,
+6108,RUT_Umbra,relief,hollow,
+6109,RUT_Umbra,relief,mountain,
+6113,RUT_Umbra,relief,valley,Mountain
+6116,RM_BlueDesert,relief,cliffs,
+6117,RUT_Umbra,relief,cliffs,
+6118,RM_BlueDesert,relief,mountain,
+6119,RM_BlueDesert,relief,cliffs,
+6120,RUT_Umbra,relief,mountain,
+6121,RUT_Umbra,relief,cliffs,
+6122,RUT_Umbra,relief,mountain,
+6125,RUT_Umbra,relief,cliffs,
+6186,RUT_Umbra,relief,mountain,Mountain
+6189,RUT_Umbra,relief,mountain,
+6190,RUT_Umbra,relief,mountain,
+6191,RUT_Umbra,relief,mountain,
+6201,RUT_Umbra,relief,mountain,RM_SeaCoast
+6224,RM_Contagion,relief,cliffs,Mountain
+6225,RM_Contagion,relief,valley,River
+6226,RM_Contagion,relief,mountain,Mountain
+6227,RM_Contagion,relief,mountain,
+6229,RM_Contagion,relief,mountain,Cliffs
+6230,RM_Contagion,relief,mountain,Cliffs
+6231,RM_Contagion,relief,mountain,Cliffs
+6232,RM_TheForge,relief,mountain,Cliffs
+6233,RM_TheForge,relief,mountain,Cliffs
+6234,RM_Contagion,relief,mountain,
+6235,RM_Contagion,relief,mountain,Cliffs
+6367,RM_FloodedCanyon,relief,mountain,Mountain
+6446,RM_Contagion,relief,mountain,
+6448,RM_Contagion,relief,cliffs,
+6451,RM_Contagion,relief,cliffs,
+6453,RM_Contagion,relief,mountain,
+6454,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+6455,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+6456,RM_Contagion,relief,mountain,
+6457,RM_Contagion,relief,mountain,
+6458,RM_Contagion,relief,mountain,
+6607,RM_Stillsand,relief,cliffs,Mountain
+6696,RM_Stillsand,relief,mountain,Mountain
+6697,RM_Stillsand,relief,mountain,Mountain
+6723,RM_Stillsand,relief,cliffs,Mountain
+6726,RM_Stillsand,relief,cliffs,Mountain
+6728,RM_Stillsand,relief,cliffs,
+6736,RM_LongShade,relief,valley,
+6753,RM_SleepingIce,relief,cliffs,Mountain
+6769,RM_SleepingIce,relief,mountain,
+6776,RM_SleepingIce,relief,mountain,
+6777,RM_SleepingIce,relief,mountain,
+6784,RM_SleepingIce,relief,mountain,Mountain
+6835,RM_Abyss,relief,mountain,
+6854,RM_Abyss,relief,mountain,
+6907,RM_SleepingIce,relief,mountain,
+6932,RM_Contagion,relief,mountain,
+6937,RM_Contagion,relief,mountain,
+6938,RM_Contagion,relief,mountain,
+6940,RM_FloodedCanyon,relief,cliffs,Mountain
+6955,RM_FloodedCanyon,relief,cliffs,
+6977,RM_FloodedCanyon,relief,cliffs,Mountain
+7010,RM_Contagion,relief,mountain,Mountain
+7012,RM_Contagion,relief,mountain,Mountain
+7014,RM_Contagion,relief,mountain,Mountain
+7015,RM_Contagion,relief,mountain,Mountain
+7030,RM_Contagion,relief,mountain,Mountain
+7032,RM_Contagion,relief,mountain,
+7033,RM_FloodedCanyon,relief,mountain,Mountain
+7035,RM_Contagion,relief,mountain,
+7036,RM_Contagion,relief,mountain,Mountain
+7037,RM_Contagion,relief,mountain,Mountain
+7038,RM_Contagion,relief,mountain,Mountain
+7041,RM_Contagion,relief,cliffs,Mountain
+7043,RM_Contagion,relief,valley,Headwater
+7044,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+7045,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+7068,RM_Contagion,relief,cliffs,
+7069,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+7077,RM_Contagion,relief,mountain,Mountain
+7078,RM_Contagion,relief,mountain,Cliffs
+7079,RM_Contagion,relief,cliffs,Cliffs
+7081,RM_Contagion,relief,mountain,Mountain
+7086,RM_Contagion,relief,mountain,Cliffs
+7100,RM_TheForge,relief,mountain,Mountain;RM_SeaCoast
+7101,RM_Contagion,relief,mountain,Mountain
+7104,RM_TheForge,relief,hollow,Cliffs
+7105,RM_TheForge,relief,mountain,Mountain
+7106,RM_Contagion,relief,mountain,Mountain
+7107,RM_Contagion,relief,mountain,Mountain
+7108,RM_Contagion,relief,hollow,Mountain;Headwater
+7109,RM_Contagion,relief,cliffs,Mountain
+7110,RM_Contagion,relief,mountain,
+7156,RM_SleepingIce,relief,mountain,RM_SeaCoast
+7176,RM_SleepingIce,relief,mountain,Mountain
+7177,RM_SleepingIce,relief,cliffs,Mountain
+7269,RM_SleepingIce,relief,mountain,
+7272,RM_SleepingIce,relief,mountain,
+7273,RM_SleepingIce,relief,mountain,Cliffs
+7275,RM_TheRot,relief,mountain,Mountain
+7278,RM_Abyss,relief,mountain,
+7279,RM_Abyss,relief,cliffs,
+7282,RM_TheRot,relief,mountain,
+7283,RM_Abyss,relief,mountain,
+7284,RM_TheRot,relief,mountain,
+7307,RM_LeaningScrub,relief,mountain,
+7308,RM_LeaningScrub,relief,mountain,
+7309,RM_LeaningScrub,relief,hollow,
+7310,RM_LeaningScrub,relief,hollow,
+7311,RM_LeaningScrub,relief,mountain,Hollow
+7342,RM_Contagion,relief,mountain,
+7400,RM_TheForge,relief,mountain,
+7401,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+7402,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+7403,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+7404,RM_TheForge,relief,mountain,Mountain
+7405,RM_TheForge,relief,mountain,
+7414,RM_SleepingIce,relief,mountain,
+7415,RM_SleepingIce,relief,hollow,
+7416,RM_SleepingIce,relief,mountain,
+7592,RUT_Umbra,relief,mountain,
+7593,RUT_Umbra,relief,mountain,
+7600,RM_BlueDesert,relief,mountain,
+7602,RM_BlueDesert,relief,mountain,Cliffs
+7603,RM_BlueDesert,relief,mountain,
+7690,RM_Contagion,relief,cliffs,
+7691,RM_Contagion,relief,mountain,
+7790,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+7791,RM_Contagion,relief,mountain,Cliffs;Bay
+7792,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+7795,RM_Contagion,relief,cliffs,Cliffs
+7809,RM_SleepingIce,relief,mountain,Mountain;RM_SeaCoast
+7952,RUT_Umbra,relief,valley,
+7956,RUT_Umbra,relief,valley,
+7988,RM_BlueDesert,relief,mountain,
+7989,RM_BlueDesert,relief,cliffs,
+7990,RUT_Umbra,relief,mountain,
+8073,RM_Stillsand,relief,mountain,Mountain
+8082,RM_Greentide,relief,valley,River
+8102,RM_SleepingIce,relief,cliffs,Mountain
+8103,RM_SleepingIce,relief,mountain,
+8104,RM_SleepingIce,relief,cliffs,Mountain
+8105,RM_SleepingIce,relief,cliffs,
+8106,RM_SleepingIce,relief,cliffs,
+8107,RM_SleepingIce,relief,mountain,Mountain
+8126,RM_SleepingIce,relief,mountain,Mountain
+8127,RM_SleepingIce,relief,mountain,
+8130,RM_SleepingIce,relief,mountain,Mountain
+8131,RM_SleepingIce,relief,mountain,
+8132,RM_Contagion,relief,mountain,
+8133,RM_WeepingStones,relief,mountain,Mountain
+8135,RM_WeepingStones,relief,mountain,Mountain
+8136,RM_Contagion,relief,mountain,Mountain
+8137,RM_Contagion,relief,mountain,
+8139,RM_Contagion,relief,mountain,Mountain
+8140,RM_Contagion,relief,mountain,
+8141,RM_Contagion,relief,mountain,Mountain
+8142,RM_Contagion,relief,mountain,Mountain
+8143,RM_Contagion,relief,mountain,Mountain
+8147,RM_Contagion,relief,mountain,Valley
+8148,RM_Contagion,relief,mountain,Mountain
+8181,RM_SleepingIce,relief,mountain,Peninsula
+8184,RM_SleepingIce,relief,mountain,RM_SeaCoast
+8186,RM_TheRot,relief,mountain,
+8188,RM_TheRot,relief,mountain,Valley
+8189,RM_TheRot,relief,mountain,
+8190,RM_TheRot,relief,mountain,Mountain
+8191,RM_TheRot,relief,mountain,
+8192,RM_SleepingIce,relief,mountain,
+8193,RM_SleepingIce,relief,mountain,
+8253,RM_TheRot,relief,mountain,
+8373,RM_SleepingIce,relief,mountain,Mountain
+8374,RM_SleepingIce,relief,mountain,Cliffs
+8375,RM_SleepingIce,relief,mountain,Mountain
+8395,RM_BlueDesert,relief,valley,
+8421,RUT_Umbra,relief,valley,
+8424,RUT_Umbra,relief,valley,
+8429,RUT_Umbra,relief,mountain,RM_SeaCoast
+8498,RM_Contagion,relief,mountain,
+8499,RM_Contagion,relief,valley,
+8502,RM_Contagion,relief,valley,
+8503,RM_Contagion,relief,mountain,
+8515,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+8596,RM_TheRot,relief,mountain,Valley
+8597,RM_TheRot,relief,mountain,
+8599,RM_TheRot,relief,mountain,
+8618,RM_TheRot,relief,mountain,
+8619,RM_TheRot,relief,cliffs,
+8620,RM_TheRot,relief,mountain,
+8621,RM_TheRot,relief,mountain,
+8622,RM_TheRot,relief,mountain,
+8623,RM_TheRot,relief,mountain,
+8687,RM_Stillsand,relief,valley,
+8817,RM_Contagion,relief,mountain,
+8819,RM_Contagion,relief,cliffs,Mountain
+8836,RM_Contagion,relief,mountain,Cliffs
+8837,RM_Contagion,relief,mountain,Cliffs
+8838,RM_Contagion,relief,cliffs,Cliffs
+8875,RM_Stillsand,relief,mountain,Mountain
+9002,RM_LeaningScrub,relief,valley,Cliffs
+9003,RM_LeaningScrub,relief,valley,Mountain
+9007,RM_LeaningScrub,relief,mountain,
+9020,RM_Cauldron,relief,mountain,
+9023,RM_Cauldron,relief,mountain,Cliffs
+9026,RM_Cauldron,relief,cliffs,
+9027,RM_Cauldron,relief,mountain,
+9028,RM_Cauldron,relief,valley,
+9057,RUT_Umbra,relief,valley,
+9058,RUT_Umbra,relief,valley,
+9059,RUT_Umbra,relief,cliffs,
+9062,RM_BlueDesert,relief,mountain,
+9063,RM_BlueDesert,relief,cliffs,
+9064,RM_BlueDesert,relief,cliffs,
+9065,RM_BlueDesert,relief,mountain,
+9066,RM_BlueDesert,relief,cliffs,
+9067,RM_BlueDesert,relief,mountain,
+9071,RUT_Umbra,relief,cliffs,Mountain
+9072,RUT_Umbra,relief,cliffs,Mountain
+9073,RUT_Umbra,relief,cliffs,
+9074,RUT_Umbra,relief,valley,Mountain
+9077,RUT_Umbra,relief,cliffs,Mountain
+9078,RUT_Umbra,relief,mountain,Mountain
+9158,RM_FloodedCanyon,relief,mountain,Cliffs
+9159,RM_FloodedCanyon,relief,valley,Valley;Headwater
+9162,RM_FloodedCanyon,relief,cliffs,Mountain
+9163,RM_FloodedCanyon,relief,cliffs,Cliffs
+9172,RM_LongShade,relief,mountain,Mountain
+9173,RM_LongShade,relief,mountain,
+9174,RM_LongShade,relief,mountain,Mountain
+9218,RM_Contagion,relief,mountain,Mountain
+9220,RM_Contagion,relief,cliffs,Mountain
+9221,RM_Contagion,relief,mountain,Mountain
+9226,RM_Contagion,relief,cliffs,Mountain
+9227,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+9228,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+9229,RM_Contagion,relief,cliffs,Cliffs
+9237,RM_Contagion,relief,cliffs,
+9238,RM_Contagion,relief,mountain,
+9239,RM_Contagion,relief,mountain,
+9240,RM_Contagion,relief,mountain,Headwater
+9241,RM_Contagion,relief,valley,River
+9302,RM_SleepingIce,relief,mountain,
+9306,RM_SleepingIce,relief,mountain,
+9307,RM_SleepingIce,relief,mountain,
+9341,RM_TheRot,relief,mountain,
+9342,RM_TheRot,relief,mountain,
+9343,RM_TheRot,relief,mountain,
+9389,RM_FloodedCanyon,relief,cliffs,Mountain
+9390,RM_FloodedCanyon,relief,mountain,
+9500,RUT_Umbra,relief,mountain,Cliffs
+9504,RUT_Umbra,relief,cliffs,Mountain
+9505,RUT_Umbra,relief,mountain,Mountain
+9507,RUT_Umbra,relief,valley,
+9510,RUT_Umbra,relief,mountain,
+9511,RUT_Umbra,relief,cliffs,
+9522,RUT_Umbra,relief,valley,
+9565,RM_Contagion,relief,mountain,
+9578,RM_Contagion,relief,hollow,
+9579,RM_Contagion,relief,mountain,
+9582,RM_Contagion,relief,mountain,Mountain
+9590,RM_Contagion,relief,mountain,Valley
+9591,RM_TheForge,relief,mountain,Mountain
+9593,RM_Contagion,relief,mountain,
+9594,RM_TheForge,relief,mountain,Mountain
+9595,RM_TheForge,relief,mountain,Mountain
+9639,RM_SleepingIce,relief,valley,
+9640,RM_BlueDesert,relief,mountain,
+9641,RM_BlueDesert,relief,mountain,Mountain
+9781,RM_Abyss,relief,valley,Cliffs
+9827,RUT_Umbra,relief,mountain,
+9839,RUT_Umbra,relief,mountain,
+9842,RUT_Umbra,relief,cliffs,
+9843,RUT_Umbra,relief,valley,
+9847,RUT_Umbra,relief,valley,
+9920,RM_Stillsand,relief,valley,Mountain
+9923,RM_Stillsand,relief,cliffs,Mountain
+9924,RM_Stillsand,relief,cliffs,Mountain
+9925,RM_Stillsand,relief,mountain,Mountain
+10062,RM_TheRot,relief,mountain,
+10277,RM_SleepingIce,relief,mountain,
+10278,RM_BlueDesert,relief,mountain,
+10279,RM_BlueDesert,relief,mountain,
+10336,RM_SleepingIce,relief,mountain,
+10337,RM_SleepingIce,relief,mountain,
+10559,RM_Abyss,relief,mountain,Cliffs
+10562,RM_Abyss,relief,cliffs,Cliffs
+10563,RM_Abyss,relief,mountain,Cliffs
+10566,RM_TheRot,relief,mountain,Cliffs
+10713,RUT_Umbra,relief,mountain,
+10724,RUT_Umbra,relief,mountain,
+10727,RUT_Umbra,relief,mountain,
+10731,RUT_Umbra,relief,mountain,RM_SeaCoast
+10735,RUT_Umbra,relief,mountain,RM_SeaCoast
+10766,RM_BlueDesert,relief,mountain,
+10767,RM_BlueDesert,relief,mountain,
+10768,RM_BlueDesert,relief,mountain,
+10770,RM_BlueDesert,relief,mountain,Mountain
+10771,RM_BlueDesert,relief,mountain,
+10799,RM_TheRot,relief,mountain,Valley
+10807,RM_TheRot,relief,mountain,
+10825,RUT_Umbra,relief,mountain,
+10827,RUT_Umbra,relief,valley,
+10850,RUT_Umbra,relief,valley,
+10853,RUT_Umbra,relief,mountain,
+10879,RUT_Umbra,relief,mountain,
+10920,RM_TheRot,relief,mountain,Valley
+10945,RM_TheRot,relief,mountain,
+10950,RM_TheRot,relief,mountain,
+10965,RUT_Umbra,relief,mountain,
+10966,RUT_Umbra,relief,hollow,
+10967,RUT_Umbra,relief,mountain,
+10968,RM_BlueDesert,relief,mountain,
+10969,RM_BlueDesert,relief,mountain,
+10970,RUT_Umbra,relief,mountain,
+10976,RUT_Umbra,relief,mountain,
+10977,RM_BlueDesert,relief,mountain,
+10978,RM_BlueDesert,relief,mountain,
+10979,RM_BlueDesert,relief,mountain,
+10980,RUT_Umbra,relief,cliffs,
+10981,RM_BlueDesert,relief,mountain,
+10984,RUT_Umbra,relief,mountain,
+10985,RUT_Umbra,relief,mountain,Mountain
+11051,RUT_Umbra,relief,mountain,
+11052,RUT_Umbra,relief,valley,
+11053,RUT_Umbra,relief,mountain,
+11059,RUT_Umbra,relief,valley,
+11084,RM_Contagion,relief,mountain,Mountain
+11085,RM_Contagion,relief,cliffs,Mountain
+11086,RM_Contagion,relief,mountain,Cliffs
+11087,RM_Contagion,relief,mountain,Mountain
+11088,RM_Contagion,relief,mountain,Mountain;Headwater
+11089,RM_Contagion,relief,mountain,Cliffs;River
+11090,RM_TheForge,relief,mountain,Cliffs
+11091,RM_Contagion,relief,mountain,Cliffs
+11092,RM_TheForge,relief,mountain,Cliffs
+11093,RM_Contagion,relief,mountain,Cliffs
+11094,RM_Contagion,relief,mountain,
+11095,RM_Contagion,relief,cliffs,Cliffs
+11306,RM_Contagion,relief,mountain,
+11307,RM_Contagion,relief,mountain,
+11308,RM_Contagion,relief,cliffs,
+11309,RM_Contagion,relief,valley,
+11312,RM_Contagion,relief,mountain,Mountain
+11314,RM_Contagion,relief,mountain,
+11315,RM_Contagion,relief,mountain,Mountain
+11476,RM_Stillsand,relief,mountain,Mountain
+11556,RM_Stillsand,relief,mountain,Mountain
+11557,RM_Stillsand,relief,cliffs,Mountain
+11582,RM_Stillsand,relief,mountain,
+11583,RM_Stillsand,relief,cliffs,Mountain
+11586,RM_Stillsand,relief,mountain,Mountain
+11587,RM_Stillsand,relief,cliffs,Mountain
+11597,RM_LongShade,relief,valley,
+11598,RM_Stillsand,relief,mountain,
+11694,RM_Abyss,relief,mountain,
+11749,RUT_Umbra,relief,mountain,
+11762,RM_SleepingIce,relief,mountain,Mountain
+11763,RM_SleepingIce,relief,valley,Mountain
+11798,RM_Contagion,relief,mountain,Mountain
+11799,RM_Contagion,relief,mountain,
+11800,RM_FloodedCanyon,relief,cliffs,Mountain
+11838,RM_FloodedCanyon,relief,mountain,Mountain
+11871,RM_Contagion,relief,mountain,Mountain
+11872,RM_Contagion,relief,mountain,Mountain
+11875,RM_Contagion,relief,mountain,Mountain
+11890,RM_Contagion,relief,cliffs,Mountain
+11892,RM_FloodedCanyon,relief,mountain,Mountain
+11893,RM_FloodedCanyon,relief,cliffs,Mountain
+11895,RM_Contagion,relief,mountain,
+11896,RM_Contagion,relief,mountain,
+11897,RM_Contagion,relief,mountain,Mountain
+11898,RM_Contagion,relief,valley,Mountain
+11899,RM_Contagion,relief,cliffs,Mountain
+11901,RM_Contagion,relief,mountain,
+11904,RM_Contagion,relief,mountain,Mountain
+11925,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+11928,RM_Contagion,relief,cliffs,
+11936,RM_Contagion,relief,mountain,
+11937,RM_Contagion,relief,mountain,Cliffs
+11938,RM_Contagion,relief,mountain,Mountain
+11939,RM_Contagion,relief,mountain,Mountain
+11940,RM_Contagion,relief,cliffs,
+11941,RM_Contagion,relief,mountain,Mountain
+11944,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+11947,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+11960,RM_TheForge,relief,mountain,Mountain;RM_SeaCoast
+11961,RM_TheForge,relief,mountain,Mountain
+11964,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+11965,RM_TheForge,relief,mountain,Mountain
+11966,RM_Contagion,relief,cliffs,
+11967,RM_Contagion,relief,mountain,Cliffs
+11968,RM_Contagion,relief,mountain,Mountain
+11969,RM_Contagion,relief,hollow,Cliffs;River
+11970,RM_Contagion,relief,valley,River
+11971,RM_Contagion,relief,cliffs,
+12016,RM_SleepingIce,relief,mountain,RM_SeaCoast
+12033,RM_SleepingIce,relief,mountain,Mountain
+12036,RM_SleepingIce,relief,mountain,
+12037,RM_SleepingIce,relief,mountain,Mountain
+12067,RM_BlueDesert,relief,mountain,
+12082,RM_TheRot,relief,mountain,RM_SeaCoast
+12129,RM_SleepingIce,relief,mountain,
+12133,RM_SleepingIce,relief,mountain,
+12135,RM_TheRot,relief,mountain,
+12138,RM_Abyss,relief,mountain,Mountain
+12139,RM_Abyss,relief,mountain,Mountain
+12143,RM_TheRot,relief,mountain,
+12144,RM_TheRot,relief,valley,
+12145,RM_TheRot,relief,mountain,
+12242,RM_LeaningScrub,relief,mountain,
+12243,RM_LeaningScrub,relief,mountain,
+12245,RM_LeaningScrub,relief,mountain,
+12246,RM_LeaningScrub,relief,mountain,
+12248,RM_LeaningScrub,relief,mountain,
+12249,RM_LeaningScrub,relief,mountain,
+12250,RM_LeaningScrub,relief,hollow,Hollow
+12251,RM_LeaningScrub,relief,cliffs,
+12252,RM_LeaningScrub,relief,mountain,Hollow
+12254,RM_LeaningScrub,relief,mountain,
+12260,RM_LeaningScrub,relief,mountain,
+12261,RM_LeaningScrub,relief,mountain,
+12262,RM_LeaningScrub,relief,mountain,
+12263,RM_TheRot,relief,mountain,
+12264,RM_LeaningScrub,relief,mountain,
+12265,RM_LeaningScrub,relief,mountain,
+12267,RM_LeaningScrub,relief,mountain,
+12268,RM_LeaningScrub,relief,cliffs,
+12308,RUT_Umbra,relief,mountain,
+12309,RUT_Umbra,relief,mountain,
+12310,RUT_Umbra,relief,mountain,
+12313,RUT_Umbra,relief,valley,
+12316,RUT_Umbra,relief,valley,
+12322,RUT_Umbra,relief,mountain,
+12323,RM_BlueDesert,relief,mountain,
+12325,RM_BlueDesert,relief,mountain,
+12413,RM_FloodedCanyon,relief,cliffs,Cliffs
+12414,RM_LeaningScrub,relief,mountain,Mountain
+12415,RM_FloodedCanyon,relief,cliffs,Cliffs
+12460,RM_Contagion,relief,mountain,
+12461,RM_Contagion,relief,cliffs,
+12467,RM_Contagion,relief,mountain,
+12468,RM_Contagion,relief,cliffs,
+12735,RUT_Umbra,relief,mountain,
+12739,RUT_Umbra,relief,valley,
+12742,RUT_Umbra,relief,mountain,
+12743,RUT_Umbra,relief,mountain,
+12800,RM_Contagion,relief,mountain,Valley
+12801,RM_Contagion,relief,mountain,Mountain
+12802,RM_Contagion,relief,mountain,
+12803,RM_Contagion,relief,mountain,
+12804,RM_Contagion,relief,mountain,Mountain
+12805,RM_Contagion,relief,mountain,Mountain
+12806,RM_Contagion,relief,mountain,Mountain
+12807,RM_TheForge,relief,mountain,
+12808,RM_Contagion,relief,cliffs,Mountain
+12809,RM_Contagion,relief,mountain,Mountain
+12810,RM_TheForge,relief,mountain,
+12811,RM_TheForge,relief,mountain,
+12819,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+12822,RM_Contagion,relief,mountain,Cliffs;Bay
+12825,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+12828,RM_Stillsand,relief,mountain,Cliffs;RM_SeaCoast
+12829,RM_Contagion,relief,mountain,Cliffs
+12832,RM_Contagion,relief,mountain,Mountain
+12833,RM_Contagion,relief,cliffs,
+12835,RM_Contagion,relief,cliffs,Mountain
+12877,RM_SleepingIce,relief,mountain,Mountain
+12890,RM_SleepingIce,relief,mountain,
+12891,RM_SleepingIce,relief,basin,
+12892,RM_SleepingIce,relief,mountain,
+12893,RM_SleepingIce,relief,mountain,
+12894,RM_SleepingIce,relief,mountain,
+12895,RM_SleepingIce,relief,mountain,
+12897,RM_SleepingIce,relief,mountain,
+12903,RM_SleepingIce,relief,valley,
+12904,RM_SleepingIce,relief,mountain,
+13087,RUT_Umbra,relief,mountain,
+13169,RM_Stillsand,relief,mountain,Mountain
+13578,RM_SleepingIce,relief,mountain,Cliffs
+13798,RM_Abyss,relief,mountain,
+13799,RM_Abyss,relief,valley,Cliffs
+13959,RUT_Umbra,relief,cliffs,
+13963,RUT_Umbra,relief,mountain,
+13964,RUT_Umbra,relief,cliffs,
+13965,RUT_Umbra,relief,mountain,
+13968,RUT_Umbra,relief,cliffs,
+13969,RUT_Umbra,relief,mountain,
+13970,RUT_Umbra,relief,mountain,
+13972,RUT_Umbra,relief,mountain,
+13988,RM_BlueDesert,relief,mountain,
+13995,RM_BlueDesert,relief,mountain,
+13998,RM_BlueDesert,relief,mountain,
+13999,RM_BlueDesert,relief,mountain,
+14017,RM_BlueDesert,relief,mountain,
+14019,RM_BlueDesert,relief,mountain,
+14061,RUT_Umbra,relief,mountain,
+14062,RUT_Umbra,relief,mountain,
+14063,RUT_Umbra,relief,mountain,
+14073,RUT_Umbra,relief,mountain,
+14076,RUT_Umbra,relief,cliffs,
+14077,RUT_Umbra,relief,valley,
+14079,RUT_Umbra,relief,mountain,
+14093,RUT_Umbra,relief,mountain,
+14107,RM_BlueDesert,relief,mountain,
+14191,RM_TheRot,relief,mountain,
+14205,RUT_Umbra,relief,cliffs,Valley
+14206,RM_BlueDesert,relief,mountain,
+14207,RUT_Umbra,relief,mountain,
+14208,RUT_Umbra,relief,cliffs,
+14212,RUT_Umbra,relief,mountain,Mountain
+14213,RUT_Umbra,relief,valley,Mountain
+14215,RUT_Umbra,relief,valley,Mountain
+14216,RUT_Umbra,relief,mountain,Mountain
+14218,RUT_Umbra,relief,mountain,
+14219,RUT_Umbra,relief,cliffs,
+14220,RUT_Umbra,relief,mountain,
+14285,RUT_Umbra,relief,mountain,
+14287,RUT_Umbra,relief,mountain,
+14289,RUT_Umbra,relief,mountain,
+14290,RUT_Umbra,relief,mountain,
+14296,RUT_Umbra,relief,valley,
+14308,RUT_Umbra,relief,mountain,RM_SeaCoast
+14324,RM_Contagion,relief,mountain,
+14326,RM_Contagion,relief,cliffs,
+14327,RM_Contagion,relief,cliffs,Cliffs
+14328,RM_Contagion,relief,cliffs,Cliffs
+14541,RM_Contagion,relief,mountain,
+14545,RM_Contagion,relief,cliffs,
+14546,RM_Contagion,relief,cliffs,
+14547,RM_Contagion,relief,mountain,
+14548,RM_Contagion,relief,cliffs,
+14549,RM_Contagion,relief,mountain,
+14550,RM_Contagion,relief,mountain,
+14551,RM_Contagion,relief,mountain,
+14552,RM_Contagion,relief,mountain,
+14553,RM_Contagion,relief,cliffs,
+14554,RM_Contagion,relief,mountain,
+14555,RM_Contagion,relief,cliffs,
+14571,RM_RustCathedral,relief,plateau,
+14829,RM_Stillsand,relief,cliffs,
+14831,RM_Stillsand,relief,mountain,
+14832,RM_Stillsand,relief,cliffs,
+14833,RM_Stillsand,relief,cliffs,Mountain
+14836,RM_Stillsand,relief,cliffs,
+14837,RM_Stillsand,relief,mountain,
+14839,RM_Stillsand,relief,valley,
+14864,RM_SleepingIce,relief,mountain,
+14866,RM_SleepingIce,relief,mountain,
+14867,RM_SleepingIce,relief,mountain,
+14868,RM_SleepingIce,relief,mountain,
+14869,RM_SleepingIce,relief,mountain,
+14876,RM_SleepingIce,relief,mountain,
+14883,RM_SleepingIce,relief,mountain,
+14884,RM_SleepingIce,relief,mountain,
+14885,RM_SleepingIce,relief,cliffs,
+14887,RM_SleepingIce,relief,mountain,
+14931,RM_SleepingIce,relief,mountain,
+14932,RM_Abyss,relief,mountain,Mountain
+14933,RM_Abyss,relief,mountain,Mountain
+14934,RM_Abyss,relief,mountain,Mountain
+14935,RM_Abyss,relief,mountain,Mountain
+15032,RM_FloodedCanyon,relief,cliffs,Mountain
+15033,RM_FloodedCanyon,relief,hollow,Valley
+15034,RM_Contagion,relief,mountain,
+15035,RM_Contagion,relief,mountain,
+15036,RM_Contagion,relief,mountain,
+15037,RM_Contagion,relief,mountain,Mountain
+15051,RM_LeaningScrub,relief,mountain,Mountain;RM_SeaCoast
+15064,RM_LeaningScrub,relief,mountain,Mountain;Bay
+15111,RM_Contagion,relief,cliffs,Mountain
+15114,RM_Contagion,relief,mountain,Mountain
+15115,RM_Contagion,relief,cliffs,Mountain
+15128,RM_Contagion,relief,mountain,Cliffs
+15129,RM_Greentide,relief,cliffs,Cliffs
+15130,RM_Contagion,relief,valley,Mountain
+15132,RM_Contagion,relief,mountain,
+15133,RM_Contagion,relief,mountain,Cliffs
+15134,RM_Contagion,relief,mountain,Cliffs
+15135,RM_Contagion,relief,cliffs,Cliffs
+15136,RM_Contagion,relief,mountain,Mountain
+15138,RM_Contagion,relief,mountain,
+15139,RM_Contagion,relief,mountain,
+15140,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+15141,RM_Contagion,relief,mountain,RM_SeaCoast
+15142,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+15152,RM_Contagion,relief,mountain,
+15153,RM_Contagion,relief,cliffs,Mountain
+15155,RM_Contagion,relief,mountain,Mountain;Headwater
+15156,RM_Contagion,relief,mountain,
+15157,RM_Contagion,relief,valley,Cliffs;River
+15158,RM_Contagion,relief,valley,Cliffs;Headwater
+15160,RM_Contagion,relief,mountain,
+15166,RM_FeverWood,relief,mountain,Mountain
+15171,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+15172,RM_Contagion,relief,mountain,Mountain
+15176,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+15177,RM_Contagion,relief,mountain,Mountain
+15179,RM_Contagion,relief,mountain,Mountain
+15180,RM_Contagion,relief,mountain,Mountain
+15181,RM_Contagion,relief,hollow,Valley
+15184,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+15186,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+15206,RM_Contagion,relief,mountain,
+15207,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+15208,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+15209,RM_Contagion,relief,mountain,Mountain
+15279,RM_LeaningScrub,relief,mountain,Mountain
+15280,RM_SleepingIce,relief,valley,
+15281,RM_SleepingIce,relief,mountain,
+15933,RM_LeaningScrub,relief,valley,Mountain
+15935,RM_LeaningScrub,relief,valley,
+15963,RM_LeaningScrub,relief,mountain,Cliffs
+16013,RM_Cauldron,relief,mountain,
+16014,RM_Cauldron,relief,mountain,Cliffs
+16083,RM_Cauldron,relief,mountain,Hollow
+16085,RM_LeaningScrub,relief,mountain,
+16086,RM_Cauldron,relief,mountain,
+16087,RM_Cauldron,relief,cliffs,
+16116,RUT_Umbra,relief,valley,
+16119,RUT_Umbra,relief,mountain,
+16124,RUT_Umbra,relief,valley,
+16125,RUT_Umbra,relief,mountain,
+16127,RUT_Umbra,relief,mountain,
+16142,RUT_Umbra,relief,valley,
+16146,RUT_Umbra,relief,mountain,
+16210,RM_BlueDesert,relief,mountain,
+16246,RUT_Umbra,relief,mountain,
+16263,RUT_Umbra,relief,valley,
+16271,RUT_Umbra,relief,valley,
+16272,RUT_Umbra,relief,mountain,
+16295,RM_BlueDesert,relief,mountain,
+16327,RM_SleepingIce,relief,valley,
+16328,RM_BlueDesert,relief,mountain,
+16329,RM_BlueDesert,relief,mountain,
+16331,RM_BlueDesert,relief,cliffs,
+16333,RM_BlueDesert,relief,mountain,
+16336,RUT_Umbra,relief,mountain,
+16340,RM_BlueDesert,relief,mountain,
+16341,RM_BlueDesert,relief,mountain,
+16345,RM_BlueDesert,relief,mountain,
+16346,RM_BlueDesert,relief,cliffs,
+16347,RM_BlueDesert,relief,cliffs,
+16349,RM_BlueDesert,relief,mountain,
+16350,RUT_Umbra,relief,mountain,
+16351,RUT_Umbra,relief,mountain,
+16354,RUT_Umbra,relief,valley,Hollow
+16356,RUT_Umbra,relief,valley,
+16362,RUT_Umbra,relief,valley,Mountain
+16363,RUT_Umbra,relief,valley,Mountain
+16366,RUT_Umbra,relief,mountain,Mountain
+16367,RUT_Umbra,relief,cliffs,Mountain
+16373,RUT_Umbra,relief,cliffs,Mountain
+16374,RUT_Umbra,relief,mountain,Mountain
+16375,RUT_Umbra,relief,cliffs,Mountain
+16395,RUT_Umbra,relief,mountain,
+16438,RUT_Umbra,relief,valley,Mountain
+16439,RUT_Umbra,relief,valley,Mountain
+16445,RUT_Umbra,relief,mountain,
+16461,RUT_Umbra,relief,mountain,Mountain
+16462,RUT_Umbra,relief,mountain,
+16464,RUT_Umbra,relief,mountain,
+16465,RUT_Umbra,relief,cliffs,
+16466,RUT_Umbra,relief,mountain,Mountain
+16470,RUT_Umbra,relief,mountain,Mountain
+16640,RM_Webwork,relief,valley,Mountain
+16641,RM_Greentide,relief,valley,Mountain;River
+16646,RM_FloodedCanyon,relief,mountain,Mountain
+16850,RM_Stillsand,relief,valley,Cliffs
+16852,RM_Stillsand,relief,valley,Cliffs
+16853,RM_Stillsand,relief,mountain,Mountain
+16870,RM_FloodedCanyon,relief,cliffs,Cliffs
+16871,RM_FloodedCanyon,relief,valley,Cliffs;Headwater
+16872,RM_FloodedCanyon,relief,mountain,Mountain
+16898,RM_Greentide,relief,mountain,River;RM_SeaCoast
+16913,RM_LeaningScrub,relief,mountain,Mountain
+16937,RM_LeaningScrub,relief,mountain,
+16938,RM_Stillsand,relief,mountain,
+16939,RM_Stillsand,relief,valley,
+16952,RM_FloodedCanyon,relief,valley,Mountain
+16953,RM_LeaningScrub,relief,valley,Cliffs;Headwater
+16954,RM_FloodedCanyon,relief,mountain,Valley
+16958,RM_Stillsand,relief,mountain,
+16960,RM_LeaningScrub,relief,mountain,
+16972,RM_Stillsand,relief,mountain,
+16973,RM_Stillsand,relief,valley,
+16974,RM_Stillsand,relief,mountain,Mountain
+17006,RM_Stillsand,relief,mountain,
+17024,RM_SleepingIce,relief,cliffs,Mountain
+17025,RM_SleepingIce,relief,mountain,
+17026,RM_SleepingIce,relief,mountain,
+17027,RM_SleepingIce,relief,cliffs,Mountain
+17028,RM_SleepingIce,relief,cliffs,Mountain
+17029,RM_SleepingIce,relief,cliffs,Mountain
+17042,RM_SleepingIce,relief,cliffs,
+17043,RM_SleepingIce,relief,cliffs,Mountain
+17046,RM_SleepingIce,relief,mountain,
+17161,RM_SleepingIce,relief,mountain,
+17174,RM_SleepingIce,relief,mountain,
+17180,RM_SleepingIce,relief,mountain,
+17181,RM_SleepingIce,relief,mountain,
+17183,RM_SleepingIce,relief,cliffs,Mountain
+17185,RM_SleepingIce,relief,mountain,
+17209,RM_LeaningScrub,relief,mountain,Mountain;RM_SeaCoast
+17221,RM_FloodedCanyon,relief,mountain,Mountain
+17222,RM_Contagion,relief,mountain,
+17223,RM_Contagion,relief,mountain,
+17226,RM_Contagion,relief,mountain,
+17232,RM_Contagion,relief,mountain,Mountain
+17237,RM_Contagion,relief,valley,Mountain;Headwater
+17238,RM_Contagion,relief,valley,River
+17239,RM_Contagion,relief,valley,Cliffs
+17247,RM_FloodedCanyon,relief,mountain,
+17249,RM_LongShade,relief,mountain,
+17250,RM_LongShade,relief,mountain,
+17251,RM_FloodedCanyon,relief,mountain,
+17252,RM_FloodedCanyon,relief,mountain,Mountain
+17253,RM_Contagion,relief,mountain,Mountain
+17254,RM_Contagion,relief,cliffs,Mountain
+17255,RM_FloodedCanyon,relief,mountain,Mountain
+17256,RM_Contagion,relief,mountain,Mountain
+17257,RM_Contagion,relief,mountain,Mountain
+17258,RM_Contagion,relief,mountain,
+17259,RM_Contagion,relief,hollow,Valley
+17260,RM_Contagion,relief,mountain,
+17261,RM_Contagion,relief,mountain,Mountain
+17262,RM_Contagion,relief,mountain,
+17263,RM_Contagion,relief,mountain,Mountain
+17266,RM_Contagion,relief,mountain,Mountain
+17267,RM_Contagion,relief,mountain,Mountain
+17268,RM_Contagion,relief,mountain,Mountain
+17269,RM_Contagion,relief,mountain,Mountain
+17270,RM_Contagion,relief,mountain,
+17271,RM_Contagion,relief,mountain,
+17273,RM_Contagion,relief,valley,
+17274,RM_Contagion,relief,mountain,
+17275,RM_Contagion,relief,cliffs,
+17276,RM_Contagion,relief,mountain,Mountain
+17278,RM_Contagion,relief,mountain,Mountain
+17279,RM_Contagion,relief,mountain,Mountain
+17280,RM_Contagion,relief,cliffs,Mountain
+17287,RM_Contagion,relief,mountain,Mountain
+17288,RM_Contagion,relief,mountain,
+17289,RM_Contagion,relief,mountain,Mountain
+17291,RM_Contagion,relief,mountain,Mountain
+17293,RM_Contagion,relief,mountain,Valley;Headwater
+17294,RM_Contagion,relief,mountain,Mountain
+17295,RM_Contagion,relief,mountain,RiverIsland
+17296,RM_Contagion,relief,hollow,RiverIsland
+17297,RM_Contagion,relief,mountain,
+17308,RM_Contagion,relief,valley,River
+17309,RM_Contagion,relief,mountain,
+17310,RM_Webwork,relief,mountain,
+17322,RM_Contagion,relief,cliffs,
+17323,RM_FloodedCanyon,relief,cliffs,
+17327,RM_Contagion,relief,mountain,Mountain
+17333,RM_FloodedCanyon,relief,mountain,
+17338,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+17339,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+17340,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+17345,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+17346,RM_Contagion,relief,mountain,Hollow
+17347,RM_Contagion,relief,cliffs,
+17349,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+17350,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+17357,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+17510,RM_SleepingIce,relief,mountain,RM_SeaCoast
+17511,RM_SleepingIce,relief,mountain,
+17512,RM_SleepingIce,relief,mountain,RM_SeaCoast
+17513,RM_SleepingIce,relief,mountain,RM_SeaCoast
+17528,RM_TheRot,relief,mountain,
+17530,RM_TheRot,relief,mountain,
+17531,RM_TheRot,relief,mountain,
+17558,RM_SleepingIce,relief,mountain,
+17559,RM_SleepingIce,relief,mountain,Mountain
+17560,RM_SleepingIce,relief,mountain,
+17561,RM_SleepingIce,relief,cliffs,
+17563,RM_SleepingIce,relief,mountain,
+17739,RM_SleepingIce,relief,mountain,
+17743,RM_SleepingIce,relief,mountain,
+17747,RM_SleepingIce,relief,mountain,
+17748,RM_SleepingIce,relief,mountain,
+17751,RM_SleepingIce,relief,mountain,
+17763,RM_SleepingIce,relief,mountain,Cliffs
+17764,RM_SleepingIce,relief,mountain,
+17765,RM_SleepingIce,relief,cliffs,
+17766,RM_SleepingIce,relief,mountain,
+17767,RM_SleepingIce,relief,mountain,Mountain
+17878,RM_SleepingIce,relief,valley,
+17880,RM_SleepingIce,relief,mountain,
+17881,RM_SleepingIce,relief,mountain,
+17888,RM_SleepingIce,relief,mountain,
+17889,RM_SleepingIce,relief,mountain,
+17890,RM_TheRot,relief,cliffs,
+17891,RM_TheRot,relief,mountain,Mountain
+17892,RM_SleepingIce,relief,mountain,
+17893,RM_SleepingIce,relief,mountain,
+17910,RM_TheRot,relief,mountain,
+17923,RM_TheRot,relief,mountain,
+17931,RM_TheRot,relief,mountain,
+17936,RM_TheRot,relief,valley,
+17938,RM_TheRot,relief,mountain,
+17939,RM_TheRot,relief,mountain,
+17950,RM_TheRot,relief,mountain,Valley
+17955,RM_TheRot,relief,mountain,
+17962,RM_TheRot,relief,mountain,
+18344,RM_Contagion,relief,mountain,Mountain
+18345,RM_Contagion,relief,cliffs,
+18346,RM_FloodedCanyon,relief,mountain,Mountain
+18347,RM_FloodedCanyon,relief,mountain,Mountain
+18348,RM_FloodedCanyon,relief,cliffs,Mountain
+18349,RM_Contagion,relief,cliffs,Valley
+18362,RM_Contagion,relief,mountain,Mountain
+18367,RM_Contagion,relief,mountain,Mountain
+18399,RM_Contagion,relief,mountain,
+18403,RM_Contagion,relief,cliffs,
+18412,RM_Contagion,relief,mountain,
+18414,RM_Contagion,relief,mountain,
+18415,RM_Contagion,relief,mountain,
+18430,RM_SleepingIce,relief,mountain,Mountain
+18432,RM_SleepingIce,relief,cliffs,Mountain
+18443,RM_LeaningScrub,relief,mountain,Mountain
+18644,RM_SleepingIce,relief,mountain,
+18650,RM_TheRot,relief,mountain,
+18651,RM_SleepingIce,relief,mountain,Cliffs
+18655,RM_TheRot,relief,mountain,Mountain
+18656,RM_SleepingIce,relief,mountain,
+18657,RM_SleepingIce,relief,mountain,
+18658,RM_SleepingIce,relief,mountain,
+18660,RM_SleepingIce,relief,mountain,
+18661,RM_SleepingIce,relief,mountain,
+18684,RM_SleepingIce,relief,mountain,
+18685,RM_SleepingIce,relief,mountain,
+18686,RM_SleepingIce,relief,mountain,
+18687,RM_SleepingIce,relief,mountain,
+18691,RM_SleepingIce,relief,mountain,
+18692,RM_SleepingIce,relief,valley,
+18717,RM_BlueDesert,relief,mountain,
+18724,RM_BlueDesert,relief,cliffs,Mountain
+18725,RM_TheRot,relief,mountain,
+18726,RM_SleepingIce,relief,cliffs,
+18727,RM_SleepingIce,relief,mountain,
+18749,RM_BlueDesert,relief,mountain,
+18750,RM_BlueDesert,relief,mountain,
+18751,RM_BlueDesert,relief,cliffs,
+18765,RM_BlueDesert,relief,mountain,
+18766,RM_BlueDesert,relief,valley,
+18767,RM_BlueDesert,relief,cliffs,
+18768,RM_BlueDesert,relief,mountain,
+18769,RM_BlueDesert,relief,mountain,
+18770,RM_BlueDesert,relief,mountain,
+18772,RM_BlueDesert,relief,mountain,
+18773,RUT_Umbra,relief,mountain,Mountain
+18828,RUT_Umbra,relief,mountain,
+18829,RM_BlueDesert,relief,cliffs,
+18842,RUT_Umbra,relief,mountain,
+18843,RM_BlueDesert,relief,cliffs,
+18844,RUT_Umbra,relief,mountain,
+18845,RM_BlueDesert,relief,cliffs,
+18846,RUT_Umbra,relief,mountain,
+18847,RUT_Umbra,relief,mountain,
+18854,RUT_Umbra,relief,cliffs,
+18855,RUT_Umbra,relief,mountain,
+18856,RUT_Umbra,relief,mountain,
+18857,RUT_Umbra,relief,mountain,
+18858,RUT_Umbra,relief,mountain,
+18859,RUT_Umbra,relief,cliffs,
+18866,RUT_Umbra,relief,mountain,
+18871,RUT_Umbra,relief,mountain,
+18880,RUT_Umbra,relief,mountain,
+18886,RUT_Umbra,relief,mountain,
+18888,RUT_Umbra,relief,mountain,
+18889,RUT_Umbra,relief,valley,
+18902,RM_SleepingIce,relief,mountain,
+18908,RM_BlueDesert,relief,mountain,
+18915,RUT_Umbra,relief,mountain,
+18939,RUT_Umbra,relief,mountain,
+18947,RUT_Umbra,relief,valley,Cliffs
+18948,RUT_Umbra,relief,mountain,
+18949,RUT_Umbra,relief,valley,
+18950,RUT_Umbra,relief,cliffs,
+18951,RUT_Umbra,relief,mountain,
+18952,RUT_Umbra,relief,mountain,
+18956,RUT_Umbra,relief,mountain,
+18958,RUT_Umbra,relief,valley,
+18960,RUT_Umbra,relief,valley,
+18965,RUT_Umbra,relief,mountain,
+18966,RUT_Umbra,relief,cliffs,
+18967,RUT_Umbra,relief,mountain,
+18972,RUT_Umbra,relief,mountain,RM_SeaCoast
+18974,RUT_Umbra,relief,mountain,RM_SeaCoast
+18976,RUT_Umbra,relief,mountain,
+19033,RM_BlueDesert,relief,mountain,
+19044,RUT_Umbra,relief,mountain,
+19199,RM_WeepingStones,relief,mountain,
+19222,RM_SleepingIce,relief,mountain,Cliffs
+19223,RM_SleepingIce,relief,mountain,
+19224,RM_SleepingIce,relief,hollow,
+19225,RM_SleepingIce,relief,mountain,
+19235,RM_SleepingIce,relief,mountain,Cliffs
+19242,RM_Abyss,relief,mountain,
+19268,RM_Abyss,relief,mountain,
+19270,RM_TheRot,relief,mountain,Mountain
+19271,RM_Abyss,relief,mountain,
+19272,RM_Abyss,relief,mountain,Cliffs
+19273,RM_Abyss,relief,mountain,Mountain
+19282,RM_Contagion,relief,mountain,
+19284,RM_Contagion,relief,cliffs,Mountain
+19286,RM_Contagion,relief,mountain,Cliffs
+19288,RM_Contagion,relief,mountain,Cliffs
+19289,RM_Contagion,relief,mountain,Mountain
+19290,RM_Contagion,relief,cliffs,Mountain
+19298,RM_Contagion,relief,mountain,
+19302,RM_Stillsand,relief,mountain,
+19303,RM_Contagion,relief,mountain,
+19356,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+19357,RM_Contagion,relief,mountain,RM_SeaCoast
+19358,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+19360,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+19362,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+19365,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+19368,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+19370,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+19373,RM_Contagion,relief,mountain,
+19374,RM_Contagion,relief,cliffs,Mountain
+19375,RM_Contagion,relief,cliffs,Hollow
+19389,RM_Contagion,relief,mountain,
+19395,RM_Contagion,relief,mountain,
+19396,RM_Contagion,relief,mountain,
+19398,RM_Contagion,relief,cliffs,Mountain
+19399,RM_Contagion,relief,cliffs,Valley
+19402,RM_Contagion,relief,mountain,Mountain
+19403,RM_Contagion,relief,cliffs,Mountain
+19405,RM_Contagion,relief,cliffs,
+19406,RM_Contagion,relief,cliffs,
+19407,RM_Contagion,relief,mountain,
+19408,RM_Contagion,relief,mountain,
+19410,RM_Contagion,relief,mountain,
+19411,RM_Contagion,relief,cliffs,
+19467,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+19471,RM_Contagion,relief,mountain,Mountain;RM_SeaCoast
+19472,RM_TheForge,relief,mountain,Cliffs;RM_SeaCoast
+19473,RM_TheForge,relief,hollow,Mountain
+19474,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+19475,RM_TheForge,relief,mountain,Mountain
+19476,RM_TheForge,relief,mountain,Mountain
+19478,RM_TheForge,relief,mountain,Cliffs
+19479,RM_TheForge,relief,mountain,Mountain
+19480,RM_TheForge,relief,mountain,Mountain
+19482,RM_Contagion,relief,mountain,Cliffs
+19483,RM_TheForge,relief,mountain,Mountain
+19490,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+19491,RM_Contagion,relief,mountain,Cliffs;RM_SeaCoast
+19492,RM_TheForge,relief,mountain,Cliffs
+19493,RM_TheForge,relief,mountain,Cliffs
+19494,RM_TheForge,relief,mountain,Cliffs;RM_SeaCoast
+19495,RM_TheForge,relief,mountain,Cliffs
+19783,RM_BlueDesert,relief,mountain,Mountain
+19786,RM_BlueDesert,relief,mountain,Mountain
+19787,RM_BlueDesert,relief,cliffs,
+19788,RM_BlueDesert,relief,mountain,
+19865,RM_SleepingIce,relief,mountain,
+19982,RM_TheRot,relief,mountain,
+19983,RM_TheRot,relief,mountain,
+19985,RM_TheRot,relief,mountain,
+19986,RM_TheRot,relief,mountain,
+19987,RM_TheRot,relief,mountain,Valley
+20108,RM_TheRot,relief,cliffs,
+20112,RM_TheRot,relief,mountain,Valley
+20113,RM_TheRot,relief,mountain,
+20126,RM_TheRot,relief,mountain,
+20128,RM_TheRot,relief,mountain,
+20129,RM_SleepingIce,relief,mountain,
+20138,RM_TheRot,relief,mountain,
+20516,RM_Stillsand,relief,mountain,
+20520,RM_Stillsand,relief,mountain,
+20521,RM_Stillsand,relief,valley,Mountain
+20576,RM_Abyss,relief,mountain,
+20577,RM_Abyss,relief,mountain,Cliffs
+20578,RM_Abyss,relief,mountain,Cliffs
+20579,RM_Abyss,relief,cliffs,Mountain
+20583,RM_Abyss,relief,mountain,
+20594,RM_Abyss,relief,mountain,Mountain
+20721,RM_Abyss,relief,mountain,
+20723,RM_Abyss,relief,mountain,Cliffs
+20727,RM_Abyss,relief,valley,Cliffs
+20729,RM_Abyss,relief,valley,
+20740,RM_Abyss,relief,valley,Mountain
+20741,RM_Abyss,relief,mountain,Mountain
+20742,RM_Abyss,relief,mountain,Mountain
+20743,RM_Abyss,relief,mountain,Mountain
+20752,RM_Abyss,relief,mountain,Cliffs
+20797,RUT_Umbra,relief,mountain,
+20798,RUT_Umbra,relief,valley,Mountain
+20801,RUT_Umbra,relief,cliffs,
+20802,RUT_Umbra,relief,mountain,RM_SeaCoast
+20830,RUT_Umbra,relief,mountain,
+20831,RUT_Umbra,relief,valley,
+20843,RUT_Umbra,relief,valley,
+20844,RUT_Umbra,relief,mountain,
+20864,RUT_Umbra,relief,mountain,Mountain
+20865,RUT_Umbra,relief,valley,Mountain
+20881,RUT_Umbra,relief,mountain,
+20888,RUT_Umbra,relief,mountain,
+20893,RUT_Umbra,relief,mountain,
+20896,RUT_Umbra,relief,valley,Mountain
+20897,RUT_Umbra,relief,mountain,
+20898,RUT_Umbra,relief,mountain,
+20899,RUT_Umbra,relief,valley,
+20914,RUT_Umbra,relief,mountain,
+20918,RUT_Umbra,relief,mountain,
+20920,RUT_Umbra,relief,mountain,
+20938,RUT_Umbra,relief,mountain,
+20940,RUT_Umbra,relief,valley,
+20948,RUT_Umbra,relief,mountain,
+20949,RUT_Umbra,relief,mountain,
+20956,RUT_Umbra,relief,valley,
+20957,RUT_Umbra,relief,mountain,
+20958,RUT_Umbra,relief,valley,
+20962,RUT_Umbra,relief,mountain,
+20966,RUT_Umbra,relief,mountain,
+20967,RUT_Umbra,relief,mountain,
+20968,RUT_Umbra,relief,mountain,
+20971,RUT_Umbra,relief,mountain,
+20972,RUT_Umbra,relief,mountain,
+20973,RUT_Umbra,relief,mountain,
+20974,RUT_Umbra,relief,valley,
+20975,RUT_Umbra,relief,cliffs,
+20980,RUT_Umbra,relief,cliffs,
+20981,RUT_Umbra,relief,cliffs,
+20982,RUT_Umbra,relief,cliffs,
+20983,RUT_Umbra,relief,cliffs,
+21024,RM_TheRot,relief,mountain,
+21108,RM_TheRot,relief,mountain,
+21109,RM_TheRot,relief,mountain,
+21308,RM_Contagion,relief,mountain,Mountain
+21309,RM_Contagion,relief,mountain,Cliffs;Headwater
+21310,RM_TheForge,relief,mountain,Cliffs
+21311,RM_TheForge,relief,mountain,Cliffs
+21312,RM_TheForge,relief,mountain,Cliffs
+21313,RM_TheForge,relief,mountain,Cliffs
+21315,RM_Contagion,relief,mountain,Mountain
+21316,RM_Contagion,relief,valley,River
+21317,RM_Contagion,relief,cliffs,Cliffs
+21320,RM_Contagion,relief,mountain,
+21321,RM_Contagion,relief,cliffs,Cliffs
+21322,RM_Contagion,relief,mountain,Mountain
+21323,RM_Contagion,relief,mountain,Mountain
+21324,RM_Contagion,relief,mountain,
+21325,RM_Contagion,relief,cliffs,Mountain
+21326,RM_Contagion,relief,mountain,
+21377,RM_Contagion,relief,mountain,Mountain
+21378,RM_FloodedCanyon,relief,mountain,Mountain
+21416,RM_Contagion,relief,mountain,Valley
+21417,RM_Contagion,relief,mountain,
+21418,RM_Contagion,relief,cliffs,Mountain
+21419,RM_Contagion,relief,mountain,Mountain
+21420,RM_Contagion,relief,mountain,Mountain
+21421,RM_Contagion,relief,mountain,Mountain
+21422,RM_Contagion,relief,mountain,Mountain
+21423,RM_Contagion,relief,mountain,Mountain
+21424,RM_Contagion,relief,mountain,
+21425,RM_Contagion,relief,mountain,
+21430,RM_Contagion,relief,cliffs,Mountain
+21431,RM_Contagion,relief,mountain,Mountain
+21437,RM_Contagion,relief,mountain,Mountain
+21438,RM_Contagion,relief,cliffs,Mountain
+21439,RM_Contagion,relief,mountain,Cliffs
+21620,RM_Stillsand,relief,valley,
+21621,RM_Stillsand,relief,mountain,
+21623,RM_Stillsand,relief,mountain,Mountain
+21644,RM_Stillsand,relief,valley,Mountain
+21647,RM_Stillsand,relief,mountain,Mountain
+21648,RM_Stillsand,relief,cliffs,Cliffs
+21833,RM_SleepingIce,relief,mountain,
+21834,RM_SleepingIce,relief,mountain,
+126,RM_Greentide,river,River,River
+145,RM_Greentide,river,River,River
+256,RM_Greentide,river,River,River
+259,RM_Contagion,river,Headwater,Mountain;Headwater
+354,RM_Miasma,river,River,River
+675,RM_Warscar,river,River,River
+698,RM_Greentide,river,River,River
+863,RM_Greentide,river,River,River
+891,RM_Miasma,river,River,River
+1174,RM_Greentide,river,River,River
+1175,RM_Greentide,river,River,RiverIsland
+1214,RM_RustCathedral,river,River,River
+1313,RM_Greentide,river,River,River
+1534,RM_Greentide,river,River,River
+1674,RM_Greentide,river,River,River
+1850,RM_Miasma,river,River,River
+1853,RM_Greentide,river,River,River
+1854,RM_Miasma,river,River,River
+1855,RM_Greentide,river,River,River
+2014,RM_Greentide,river,River,Mountain;RiverDelta;RM_SeaCoast
+2015,RM_Greentide,river,River,Cliffs;River
+2019,RM_Greentide,river,River,River
+2020,RM_Greentide,river,River,River
+2339,RM_Greentide,river,River,River
+2341,RM_Greentide,river,RiverConfluence,Mountain;RiverIsland
+2483,RM_Greentide,river,River,River
+2484,RM_Greentide,river,River,River
+2793,RM_Greentide,river,River,RiverIsland
+2795,RM_Greentide,river,RiverConfluence,RiverIsland
+2796,RM_Greentide,river,River,River
+2839,RM_RustCathedral,river,River,River
+2926,RM_Greentide,river,River,River
+2928,RM_Contagion,river,Headwater,Mountain;Headwater
+2934,RM_Greentide,river,River,River
+3154,RM_Wastes,river,River,River
+3223,RM_Greentide,river,River,Mountain;River
+3288,RM_Contagion,river,River,River
+3290,RM_Greentide,river,River,River
+3294,RM_Greentide,river,River,River
+3451,RM_Miasma,river,River,River
+3466,RM_Greentide,river,River,River
+3473,RM_Miasma,river,River,VEE_ContaminatedRiver
+3640,RM_Greentide,river,River,River
+3957,RM_Greentide,river,River,River
+3960,RM_Greentide,river,River,RiverIsland
+4271,RM_Greentide,river,River,River
+4359,RM_Greentide,river,River,River
+4366,RM_Greentide,river,River,Valley;River
+4377,RM_Greentide,river,River,River
+4378,RM_Greentide,river,River,River
+4526,RM_Miasma,river,River,River
+4528,RM_Miasma,river,River,River
+4710,RM_Greentide,river,River,River
+6213,RM_Greentide,river,River,River
+6225,RM_Contagion,river,River,River
+6236,RM_Greentide,river,River,River
+6239,RM_Greentide,river,River,River
+6447,RM_Greentide,river,River,River
+6449,RM_Greentide,river,River,River
+6450,RM_Greentide,river,River,River
+6470,RM_Warscar,river,River,River
+6486,RM_Greentide,river,River,River
+6641,RM_Greentide,river,River,River
+7043,RM_Contagion,river,Headwater,Headwater
+7054,RM_Greentide,river,River,River
+7055,RM_Greentide,river,RiverConfluence,RiverIsland
+7056,RM_Greentide,river,River,River
+7057,RM_Greentide,river,River,River
+7108,RM_Contagion,river,Headwater,Mountain;Headwater
+7111,RM_Greentide,river,River,Mountain;RiverIsland
+7343,RM_Greentide,river,River,River
+7786,RM_Greentide,river,River,River
+8036,RM_Greentide,river,River,River
+8041,RM_Greentide,river,River,Cliffs;River
+8081,RM_Greentide,river,RiverDelta,RiverDelta;RM_SeaCoast
+8082,RM_Greentide,river,River,River
+8151,RM_Greentide,river,River,River
+8152,RM_Greentide,river,River,River
+8326,RM_Greentide,river,River,River
+8328,RM_Greentide,river,River,River
+8330,RM_Miasma,river,River,VEE_ContaminatedRiver
+8331,RM_Miasma,river,River,VEE_ContaminatedRiver
+8334,RM_Miasma,river,River,River
+8500,RM_Greentide,river,River,River
+8501,RM_Greentide,river,River,River
+8816,RM_Greentide,river,River,River
+8818,RM_Greentide,river,River,Mountain;RiverIsland
+8834,RM_Miasma,river,River,River
+9128,RM_Miasma,river,River,River
+9129,RM_Miasma,river,River,River
+9130,RM_Miasma,river,River,River
+9131,RM_Miasma,river,River,River
+9159,RM_FloodedCanyon,river,Headwater,Valley;Headwater
+9160,RM_Greentide,river,River,Mountain;River
+9224,RM_Greentide,river,River,River
+9225,RM_Greentide,river,River,River
+9240,RM_Contagion,river,Headwater,Headwater
+9241,RM_Contagion,river,River,River
+9404,RM_Miasma,river,River,VEE_ContaminatedRiver
+9405,RM_Miasma,river,RiverConfluence,RiverIsland
+9406,RM_Greentide,river,River,River
+9407,RM_Miasma,river,River,River
+11088,RM_Contagion,river,Headwater,Mountain;Headwater
+11089,RM_Contagion,river,River,Cliffs;River
+11096,RM_Greentide,river,River,River
+11310,RM_Greentide,river,River,River
+11311,RM_Greentide,river,River,River
+11330,RM_Warscar,river,River,River
+11334,RM_Greentide,river,River,River
+11342,RM_RustCathedral,river,River,River
+11343,RM_RustCathedral,river,River,River
+11347,RM_Greentide,river,River,River
+11469,RM_Greentide,river,River,Cliffs;River
+11470,RM_Greentide,river,River,River
+11503,RM_Greentide,river,RiverDelta,River;RM_SeaCoast
+11912,RM_Greentide,river,River,RiverIsland
+11913,RM_Greentide,river,River,River
+11915,RM_Greentide,river,River,River
+11924,RM_Greentide,river,River,River
+11926,RM_Greentide,river,River,River
+11927,RM_Greentide,river,River,River
+11969,RM_Contagion,river,River,Cliffs;River
+11970,RM_Contagion,river,River,River
+12366,RM_Miasma,river,River,River
+12455,RM_Greentide,river,River,Cliffs;River
+12456,RM_Greentide,river,River,River
+12458,RM_Greentide,river,River,River
+12459,RM_Greentide,river,River,River
+12462,RM_Greentide,river,River,River
+12463,RM_Greentide,river,River,River
+12464,RM_Greentide,river,River,River
+12465,RM_Greentide,river,River,River
+12469,RM_Greentide,river,RiverConfluence,RiverIsland
+12480,RM_Greentide,river,River,River
+12624,RM_Greentide,river,River,River
+12625,RM_Miasma,river,River,River
+12626,RM_Miasma,river,River,River
+12630,RM_Miasma,river,River,VEE_ContaminatedRiver
+14323,RM_Greentide,river,River,RiverIsland
+14325,RM_Greentide,river,River,RiverIsland
+14329,RM_Greentide,river,River,River
+14330,RM_Greentide,river,River,RiverIsland
+14331,RM_Greentide,river,River,River
+14333,RM_Greentide,river,RiverConfluence,RiverIsland
+14335,RM_Greentide,river,River,River
+14337,RM_Greentide,river,River,River
+14343,RM_Greentide,river,River,River
+14344,RM_Greentide,river,River,River
+14345,RM_Greentide,river,River,River
+14543,RM_Greentide,river,River,River
+14544,RM_Greentide,river,River,River
+14565,RM_RustCathedral,river,River,River
+14568,RM_RustCathedral,river,River,River
+14570,RM_RustCathedral,river,River,River
+14572,RM_RustCathedral,river,River,River
+14596,RM_RustCathedral,river,River,VEE_SulfuricRiver
+14597,RM_RustCathedral,river,River,VEE_SulfuricRiver
+15116,RM_Greentide,river,River,River
+15117,RM_Greentide,river,River,River
+15124,RM_Greentide,river,River,River
+15125,RM_Greentide,river,River,River
+15127,RM_Wastes,river,River,River
+15155,RM_Contagion,river,Headwater,Mountain;Headwater
+15157,RM_Contagion,river,River,Cliffs;River
+15158,RM_Contagion,river,Headwater,Cliffs;Headwater
+15159,RM_Greentide,river,River,River
+15161,RM_Greentide,river,River,RiverIsland
+15173,RM_Greentide,river,River,RiverDelta;Bay
+16486,RM_Greentide,river,River,River
+16489,RM_Greentide,river,River,River
+16490,RM_Greentide,river,River,RiverIsland
+16634,RM_Wastes,river,River,River
+16641,RM_Greentide,river,Headwater,Mountain;River
+16722,RM_Greentide,river,River,River
+16723,RM_Greentide,river,River,River
+16727,RM_Greentide,river,River,River
+16869,RM_Greentide,river,River,Cliffs;River
+16871,RM_FloodedCanyon,river,Headwater,Cliffs;Headwater
+16882,RM_Greentide,river,River,River
+16883,RM_Greentide,river,River,River
+16884,RM_Greentide,river,River,River
+16898,RM_Greentide,river,RiverDelta,River;RM_SeaCoast
+16901,RM_Greentide,river,River,Cliffs;River
+16902,RM_Greentide,river,River,Mountain;RiverDelta;RM_SeaCoast
+16903,RM_Greentide,river,River,Cliffs;River
+16953,RM_LeaningScrub,river,Headwater,Cliffs;Headwater
+16957,RM_Greentide,river,River,Mountain;River
+17237,RM_Contagion,river,Headwater,Mountain;Headwater
+17238,RM_Contagion,river,River,River
+17293,RM_Contagion,river,Headwater,Valley;Headwater
+17295,RM_Contagion,river,River,RiverIsland
+17296,RM_Contagion,river,River,RiverIsland
+17304,RM_Greentide,river,River,River
+17305,RM_Greentide,river,RiverConfluence,RiverIsland
+17306,RM_Greentide,river,River,River
+17308,RM_Contagion,river,River,River
+17324,RM_Greentide,river,River,River
+17328,RM_Greentide,river,RiverConfluence,RiverIsland
+17329,RM_Greentide,river,River,River
+17334,RM_Greentide,river,River,River
+18243,RM_Miasma,river,River,River
+18247,RM_Miasma,river,River,River
+18267,RM_Miasma,river,RiverDelta,River;RM_SeaCoast
+18360,RM_Greentide,river,River,River
+18368,RM_Miasma,river,RiverConfluence,RiverIsland
+18371,RM_Greentide,river,River,River
+18375,RM_Greentide,river,River,River
+18376,RM_Greentide,river,River,River
+18377,RM_Greentide,river,River,VEE_ContaminatedRiver
+18382,RM_Greentide,river,River,River
+18383,RM_Miasma,river,River,River
+18385,RM_Miasma,river,River,VEE_ContaminatedRiver
+18398,RM_Greentide,river,River,River
+18402,RM_Greentide,river,River,River
+18404,RM_Miasma,river,River,River
+18408,RM_Miasma,river,River,River
+18411,RM_Greentide,river,River,River
+18413,RM_Greentide,river,River,River
+19366,RM_Greentide,river,River,River
+19371,RM_Greentide,river,River,Mountain;RiverDelta;RM_SeaCoast
+19372,RM_Greentide,river,River,River
+19390,RM_Greentide,river,River,River
+19391,RM_Greentide,river,River,River
+19394,RM_Greentide,river,River,River
+19397,RM_Greentide,river,River,River
+19400,RM_Greentide,river,River,River
+19404,RM_Greentide,river,River,Mountain;RiverDelta;RM_SeaCoast
+21307,RM_Greentide,river,River,River
+21309,RM_Contagion,river,Headwater,Cliffs;Headwater
+21316,RM_Contagion,river,River,River
+21318,RM_Greentide,river,River,RiverIsland
+21327,RM_Greentide,river,River,River
+21330,RM_Greentide,river,River,River
+21331,RM_Greentide,river,River,Cliffs;River
+21406,RM_Greentide,river,River,River
+21408,RM_Greentide,river,River,Mountain;RiverIsland
+21434,RM_Greentide,river,River,Mountain;RiverIsland
+21435,RM_Greentide,river,River,Cliffs;River
