@@ -34,9 +34,9 @@
    }
   },
   {
-   "statement": "Digging in the quarry can release a dormant Horror on the surface map. This is the one surface case; elsewhere the Horrors belong in dungeons (his card of 2026-12-01). [HISWORDS:3088]",
+   "statement": "Digging in the quarry can release a dormant Horror on the surface map. This is the one surface case; elsewhere the Horrors belong in dungeons (his card of 2026-12-01). [HISWORDS:3441]",
    "sources": {
-    "HISWORDS:3088": {
+    "HISWORDS:3441": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01LrKWvjM2dtUpCxGBYQfFys#4\", \"at\": \"2026-12-01T18:55:19Z\", \"kind\": \"card\", \"words\": \"Yes, the quarry can (Recommended)\", \"subjects\": [\"biome_blue_desert\", \"creatures\"], \"about\": \"digging in the Blue Desert quarry can release a Horror\", \"question\": \"The Horrors again: you ruled that Horror content goes into dungeons (hives, dens, burrows) on the nightside. The Blue Desert design plans a quarry where digging can release a dormant, siege-hardened Horror onto an ordinary surface map. Can digging in the Blue Desert release a Horror on the surface?\", \"picked\": [[\"Yes, the quarry can (Recommended)\", \"Why: it gives the surface a clear, player-caused trigger ('delivered by thaw or by trigger') and leaves hives and dens to dungeons. Cost: widens your dungeon ruling by one surface case. Recommended: the Blue Desert brief you wrote later describes exactly this.\"]], \"options\": [[\"Yes, the quarry can (Recommended)\", \"Why: it gives the surface a clear, player-caused trigger ('delivered by thaw or by trigger') and leaves hives and dens to dungeons. Cost: widens your dungeon ruling by one surface case. Recommended: the Blue Desert brief you wrote later describes exactly this.\"], [\"Dungeons only\", \"Why: your explicit ruling; one home for dormant Horrors is simpler to build and test. Cost: the Blue Desert loses its planned quarry surprise; surface Horrors come only as raids.\"]]}"
@@ -69,9 +69,9 @@
    }
   },
   {
-   "statement": "The life here is strange life built on hydrocarbons, \"Totally alien life that uses hydrocarbon for blood\" (2026-09-10), and it needs many plant-like members (2026-09-29). [HISWORDS:777]",
+   "statement": "The life here is strange life built on hydrocarbons, \"Totally alien life that uses hydrocarbon for blood\" (2026-09-10), and it needs many plant-like members (2026-09-29). [HISWORDS:1018]",
    "sources": {
-    "HISWORDS:777": {
+    "HISWORDS:1018": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md:10.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"What kinds of small, innocuous little creatures might be swimming around in the propane lakes (and the big propane lake)? Totally alien life that uses hydrocarbon for blood. A stationary animal that stings/attacks at the bottom of the propane lake. Weird plant-like growths underwater. Keep going like this and make interesting things growing in the blue desert and propane lake biomes and propane lakebed. Do this in the background and commission them.\", \"subjects\": [\"biome_the_chill\", \"biome_blue_desert\", \"creatures\"], \"about\": \"alien life with hydrocarbon blood fills the propane lakes\"}"
@@ -80,9 +80,9 @@
    }
   },
   {
-   "statement": "A store of ice buys time to repair the powered cooling: few people go in and out meanwhile (2026-11-10). [HISWORDS:2477]",
+   "statement": "A store of ice buys time to repair the powered cooling: few people go in and out meanwhile (2026-11-10). [HISWORDS:2827]",
    "sources": {
-    "HISWORDS:2477": {
+    "HISWORDS:2827": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/BlueDesert/rewrite_choices.md:460.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Time to restore cooling: reduce traffic and repair powered cooling\", \"subjects\": [\"biome_blue_desert\"], \"about\": \"an ice reserve buys time to repair the cooling\", \"context\": \"It is his answer by card on what emergency ice buys in the Blue Desert.\"}"
@@ -91,7 +91,7 @@
    }
   },
   {
-   "statement": "The ship needs no rack for blue ice: the ice itself keeps the room cool until it gets dangerously warm, and even then it takes a huge amount of heat, and so a very long time, to melt. [WORDS:15] [HISWORDS:2511]",
+   "statement": "The ship needs no rack for blue ice: the ice itself keeps the room cool until it gets dangerously warm, and even then it takes a huge amount of heat, and so a very long time, to melt. [WORDS:15] [HISWORDS:2861]",
    "sources": {
     "WORDS:15": {
      "file": "/home/mandrake/hansolo/concepts/BlueDesert/WORDS.md",
@@ -99,7 +99,7 @@
       "- 2026-11-10, his answer on the rack (`design.md`): \"no rack needed\""
      ]
     },
-    "HISWORDS:2511": {
+    "HISWORDS:2861": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1794372742106744680:ownerSaid\", \"at\": \"2026-11-11T04:52:22Z\", \"kind\": \"ledger\", \"words\": \"I'm not sure cold-cutting matters here... it's just ice. It should be minable like an ordinary mineral. The mod may be making more to-do about making ice blocks than is warranted. But 1:3 otherwise. We likely need to revisit this biome and do a full redesign pass. 2: Ice itself should simply keep the room cool, no rack needed, until the ice gets dangerously warm. Even then, as it melts, it takes a huge amount of heat to turn ice into water, so it should take a very, very long time. 2:1 3:2\", \"subjects\": [\"biome_blue_desert\", \"trade_fuel_and_water\"], \"about\": \"ice is an ordinary mineral, cools a room, melts very slowly\", \"context\": \"Answers on the Blue Desert; the numbers picked: containment, time to restore cooling, and following the giant for exposed discoveries.\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
@@ -726,6 +726,17 @@
       "- **Collision:** `kethevar` — 0 substring, 0 near defNames, 0 near words at ≤ 2 edits.",
       "  **Clear.**",
       ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It needs \"a lot more weird alien life\", and all of it is built on hydrocarbons (2026-12-29). [HISNOTESO:11]",
+   "sources": {
+    "HISNOTESO:11": {
+     "file": "world/map_table/his_notes_on_biome_pictures_2026-12-29.md",
+     "text": [
+      "A lot more weird alien life on this one, hydrocarbon only."
      ]
     }
    }

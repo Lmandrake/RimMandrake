@@ -6,12 +6,12 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - The user's line for it: "An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or risk your own passion's heat turning everything into a bomb." [DESIGN:33-34]
 - To mine carefully is to prepare containment: separate the dangerous growth and secure the ways of escape before digging. [WORDS:10-11]
-- Digging in the quarry can release a dormant Horror on the surface map. This is the one surface case; elsewhere the Horrors belong in dungeons (his card of 2026-12-01). [HISWORDS:3088]
+- Digging in the quarry can release a dormant Horror on the surface map. This is the one surface case; elsewhere the Horrors belong in dungeons (his card of 2026-12-01). [HISWORDS:3441]
 - The ice is mined like an ordinary mineral, with no special way of cutting: "it's just ice". Loose blue ice stays cold for a very, very long time. [WORDS:12-14]
 - The drift here must go deep, and it has to be tested that it does (his words, no date). [HISWORDS:5]
-- The life here is strange life built on hydrocarbons, "Totally alien life that uses hydrocarbon for blood" (2026-09-10), and it needs many plant-like members (2026-09-29). [HISWORDS:777]
-- A store of ice buys time to repair the powered cooling: few people go in and out meanwhile (2026-11-10). [HISWORDS:2477]
-- The ship needs no rack for blue ice: the ice itself keeps the room cool until it gets dangerously warm, and even then it takes a huge amount of heat, and so a very long time, to melt. [WORDS:15] [HISWORDS:2511]
+- The life here is strange life built on hydrocarbons, "Totally alien life that uses hydrocarbon for blood" (2026-09-10), and it needs many plant-like members (2026-09-29). [HISWORDS:1018]
+- A store of ice buys time to repair the powered cooling: few people go in and out meanwhile (2026-11-10). [HISWORDS:2827]
+- The ship needs no rack for blue ice: the ice itself keeps the room cool until it gets dangerously warm, and even then it takes a huge amount of heat, and so a very long time, to melt. [WORDS:15] [HISWORDS:2861]
 - PROPOSED (the design of 2026-11-18): it is a plateau of the oldest ice on the planet, scoured bare by cold wind; its sand is grains of ice. It is clear, silent, beautiful and almost empty, until the ice gives something up: a meteorite, a hull, a body that fell from orbit, a cocoon that has waited since the war. [DESIGN:38-41]
 - PROPOSED (the design): nothing alive here runs on water. Its plants and animals are transparent stores of butane and pentane, each a charge of fuel that only the cold keeps quiet. It is very hard to set them burning, and when they go it is not a fire but an explosion that chains. The ground never explodes; the life on it does. The crew, warm and armed with ion weapons, is the heat. [DESIGN:43-47] [DESIGN:50-54] [DESIGN:59]
 - The dark hides the crew from orbit by one step, the same step that fog gives (his card of 2026-11-19: "Full dark is one step, like fog"). The clear sky and the ice fog give no second step. [DESIGN:69-72]
@@ -37,6 +37,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - PROPOSED (the design): the common plants are palefloss underfoot, the taller glassfern, the chimeglobe with the largest blast, and the virr, a reed that whistles. Milelace, the hazebell, which opens after the Haze, and longglass grow with them. [DESIGN:115-117] [CAST:232-278] [GARDEN:31-55]
 - PROPOSED (the design): the qeshra is a cushion of scarlet beads that draws the herds; the lisqueth is a violet rosette and the only plant that gives light; the vashpuk is an amber bladder of fuel that fills again after it is tapped; the oskelloth is a crust with a sheen of oil that grows only beside fallen things. [FLORA:37-56] [FLORA:99-154]
 - PROPOSED (the design): the kethevar is a golden coil that leaves char-lace when it burns, the one product of this place that is safe in the warm. [FLORA:77-98]
+- It needs "a lot more weird alien life", and all of it is built on hydrocarbons (2026-12-29). [HISNOTESO:11]
 
 ## What a crew takes away
 
@@ -82,3 +83,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | FLORA | `old-designs:design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md` |
 | CAST | `old-designs:design/Jawa/worldbuilding/biomes/bluedesert_bedazzle_cast_2026-09-28.md` |
 | GARDEN | `old-designs:design/Jawa/worldbuilding/biomes/bluedesert_carbon_garden_2026-09-30.md` |
+| HISNOTESO | `world/map_table/his_notes_on_biome_pictures_2026-12-29.md` |
