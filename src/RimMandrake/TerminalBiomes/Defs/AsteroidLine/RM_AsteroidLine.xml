@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The line of asteroids round the terminator. Page: design/specs/2026-12-30-asteroid-line/boundary.md; why these numbers: design.md beside it.
+     The code is RM_AsteroidLine.cs in Baroque Biomes. It works only where the sun of the planet stands still. -->
+<Defs>
+  <RimMandrake.Biomes.RM_AsteroidLineDef>
+    <defName>RM_AsteroidLine</defName>
+    <label>line of asteroids</label>
+    <layer>Orbit</layer>
+    <!-- 40 rocks: one each 9 degrees, 2 orbit tiles apart. A full transport pod flies 3, so the whole line can be flown rock by rock. -->
+    <rocks>40</rocks>
+    <!-- Where the first rock stands, in steps. With 0.25 the 40 rocks fit the tiles best: the gaps are 6.9 to 10.7 degrees, and no rock is more than 2.4
+         degrees off the terminator (measured on the 2,432 orbit tiles). -->
+    <first>0.25</first>
+    <strays>
+      <li><longitude>47</longitude><latitude>14</latitude></li>      <!-- on the way from the line down to the Rust Cathedral -->
+      <li><longitude>-58</longitude><latitude>-22</latitude></li>    <!-- on the way from the line down to the Forge -->
+      <li><longitude>138</longitude><latitude>24</latitude></li>     <!-- thrown out over the night side -->
+    </strays>
+    <inLine>It stands in the old line along the edge of day. One side is always lit, the other always dark.</inLine>
+    <outInSun>It has left the old line. The sun never sets on it.</outInSun>
+    <outInDark>It has left the old line. No sun ever reaches it.</outInDark>
+  </RimMandrake.Biomes.RM_AsteroidLineDef>
+</Defs>

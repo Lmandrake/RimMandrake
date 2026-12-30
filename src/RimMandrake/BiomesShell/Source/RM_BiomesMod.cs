@@ -129,6 +129,9 @@ namespace RimMandrake.Biomes
         public static float worldLandmarkOpacity = 0.55f;
         public static bool worldLandmarksFullClose = true;
 
+        // THE LINE OF ASTEROIDS (RM_AsteroidLine.cs, his words of 2026-12-30: "They should orbit around the terminator"). New asteroids only.
+        public static bool asteroidLine = true;
+
         /// <summary>The planet-look block back to its shipped values (the defaults in the field initialisers above).</summary>
         public static void ResetWorldLook()
         {
@@ -175,6 +178,7 @@ namespace RimMandrake.Biomes
             base.ExposeData();
             Scribe_Collections.Look(ref enabled, "enabled", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref ownedCaravanCarriers, "ownedCaravanCarriers", true);
+            Scribe_Values.Look(ref asteroidLine, "asteroidLine", true);
             Scribe_Values.Look(ref canopyEnabled, "canopyEnabled", true);
             Scribe_Values.Look(ref canopyThresholdPx, "canopyThresholdPx", CanopyMath.DefaultThresholdPx);
             Scribe_Values.Look(ref canopyFadePx, "canopyFadePx", CanopyMath.DefaultFadePx);
@@ -387,6 +391,17 @@ namespace RimMandrake.Biomes
                 list.GapLine();
             }
 
+            if (string.IsNullOrWhiteSpace(searchQuery)
+                || RimMandrake.Shared.SettingsKitCore.Matches("asteroids orbit line ring terminator space", searchQuery))
+            {
+                list.CheckboxLabeled("Asteroids stand in a line round the edge of day [new asteroids]", ref RM_BiomesSettings.asteroidLine,
+                    "On a planet whose sun stands still, asteroids stand evenly in one ring over the line between day and night, so each of them has one side "
+                    + "that is always lit and one that is always dark. A few have left the line. An asteroid of a quest joins the line when the line "
+                    + "passes near your colony, and otherwise stays near you.\n\nOff: the game scatters them, as it does without this mod.\n\n"
+                    + "Default: on. Asteroids that are already there stay where they are.");
+                RimMandrake.Shared.SettingsKitDrawer.ResetButton(list, () => RM_BiomesSettings.asteroidLine = true);
+                list.GapLine();
+            }
 
             if (string.IsNullOrWhiteSpace(searchQuery)
                 || RimMandrake.Shared.SettingsKitCore.Matches("canopy trees titanic trunk zoom forest crown", searchQuery))

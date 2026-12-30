@@ -112,6 +112,9 @@ namespace RimMandrake.StarWars.WeatherSuite
             // GameCondition_Flashstorm bypassing this def's own allowUnderground
             // gate, with no exception to catch.
             if (!tile.Valid) return -1f;
+            // No weather in space: the storm wall, the aurora and the horrors of the night are things of the ground.
+            // An asteroid map over the terminator had the permanent storm (measured 2026-12-30).
+            if (tile.LayerDef.isSpace) return -1f;
 
             Vector2 longLat = Find.WorldGrid.LongLatOf(tile);
             return RM_WeatherKernel.ArcDegrees(longLat.y, longLat.x, geo.substellarLat, geo.substellarLon);
