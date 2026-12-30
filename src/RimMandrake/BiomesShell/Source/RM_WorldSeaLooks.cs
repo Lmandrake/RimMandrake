@@ -37,6 +37,9 @@ namespace RimMandrake.Biomes
         public static float clockHold = -1f;                  // 0 or more: the clock stands at this second (for a picture)
         const float ClockTurn = 7200f;                        // the clock starts again after two hours: a large number would lose its fine steps
 
+        /// <summary>The clock of everything that moves on the globe, in seconds.</summary>
+        public static float Now => clockHold >= 0f ? clockHold : (Time.realtimeSinceStartup * clockSpeed) % ClockTurn;
+
         static readonly int ClockId = Shader.PropertyToID("_RMTime");
         // One material for each shader and each look of the world map: a painted look brings its own colours. A material lives until Forget,
         // because the old meshes are drawn until the planet has its new ones.
@@ -68,7 +71,7 @@ namespace RimMandrake.Biomes
         /// <summary>Once per drawn frame of the planet, before its layers are drawn.</summary>
         static void DrawPrefix()
         {
-            float now = clockHold >= 0f ? clockHold : (Time.realtimeSinceStartup * clockSpeed) % ClockTurn;
+            float now = Now;
             if (lookSea != null) lookSea.SetFloat(ClockId, now);
             foreach (Moving m in moving.Values)
             {

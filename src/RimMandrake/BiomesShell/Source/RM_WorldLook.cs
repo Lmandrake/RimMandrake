@@ -103,6 +103,7 @@ namespace RimMandrake.Biomes
                 harmony.Patch(target, postfix: new HarmonyMethod(typeof(RM_WorldLook), nameof(RegeneratePostfix)));
                 RM_WorldSeaLooks.Patch(harmony);
                 RM_WorldLooks.Patch(harmony);
+                RM_WorldEffects.Patch(harmony);
                 RM_WorldLookNames.Patch(harmony);
             }
             catch (Exception e)
@@ -163,6 +164,7 @@ namespace RimMandrake.Biomes
             bool floor = IsSeabedLayer(layer.planetLayer);
             if (!layer.planetLayer.IsRootSurface && !(floor && RM_BiomesSettings.worldSeabedShading)) yield break;
             List<LayerSubMesh> lastMine = new List<LayerSubMesh>();
+            if (!floor) RM_WorldEffects.Build(layer);
             RM_WorldLookTable.Look look = floor ? null : RM_WorldLooks.Chosen();
             if (!floor && look == null) RM_WorldLooks.Leave();       // today's look: the pictures of the look that was left are freed
             try

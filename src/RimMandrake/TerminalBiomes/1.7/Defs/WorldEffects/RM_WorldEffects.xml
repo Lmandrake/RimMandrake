@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The living effects of the world map: one row for each (design/specs/2026-12-30-world-map-effects/boundary.md).
+     Queues: over the ground of a look (3508), under its landforms (3512) and under roads (3540); only the lights of towns and the aurora
+     lie over roads, and marks (3550) and names (3610) lie over all of them.
+     BiomesShell/Source/RM_WorldEffects.cs builds and draws them; the settings page shows the rows in this order. -->
+<Defs>
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxLava</defName>
+    <label>lava of the Forge</label>
+    <description>On the world map, bright lava crawls through the cracks of the Forge's dark crust, dims and breaks open again, and now and then a burst of gas burns.</description>
+    <order>1</order>
+    <shape>Ground</shape>
+    <biomes><li>RM_TheForge</li></biomes>
+    <reach>3</reach>
+    <shader>RM_WorldFxLava</shader>
+    <queue>3510</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxAurora</defName>
+    <label>aurora over the Umbra</label>
+    <description>On the world map, curtains of green and violet light wander over the Auroral Umbra. The Chill holds them faintly upside down.</description>
+    <order>2</order>
+    <shape>Ground</shape>
+    <biomes><li>RUT_Umbra</li><li>RM_TheChill</li></biomes>
+    <mirrors><li>RM_TheChill</li></mirrors>
+    <reach>3</reach>
+    <shader>RM_WorldFxAurora</shader>
+    <queue>3545</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxGlow</defName>
+    <label>glowing life on the night side</label>
+    <description>On the world map, the moss of The Rot and the glowing plants of other dark biomes shine softly where the globe is dark.</description>
+    <order>3</order>
+    <shape>Ground</shape>
+    <biomes><li>RM_TheRot</li><li>RM_Abyss</li><li>RM_BlueDesert</li></biomes>
+    <tints>   <!-- kind 1 = soft light on the ground, 0 = single points -->
+      <li><biome>RM_TheRot</biome><colour>(120,215,200)</colour><kind>1</kind></li>
+      <li><biome>RM_Abyss</biome><colour>(242,221,90)</colour><kind>0</kind></li>
+      <li><biome>RM_BlueDesert</biome><colour>(210,80,170)</colour><kind>0</kind></li>
+    </tints>
+    <reach>1</reach>
+    <shader>RM_WorldFxGlow</shader>
+    <queue>3511</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxTowns</defName>
+    <label>lights of towns</label>
+    <description>On the world map, each settlement on the dark side shows small warm windows round its mark, tinted by its faction.</description>
+    <order>4</order>
+    <shape>Towns</shape>
+    <shader>RM_WorldFxTowns</shader>
+    <queue>3544</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxAsh</defName>
+    <label>ash of the aurora</label>
+    <description>On the world map, faint dark streams drift from the Auroral Umbra to the Abyss.</description>
+    <order>5</order>
+    <shape>Stream</shape>
+    <biomes><li>RUT_Umbra</li></biomes>
+    <goals><li>RM_Abyss</li></goals>
+    <longest>34</longest>
+    <shader>RM_WorldFxAsh</shader>
+    <queue>3536</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxFire</defName>
+    <label>the Pyrelands burn</label>
+    <description>On the world map, thin lines of fire crawl over the Pyrelands, trail smoke, and leave black ground that heals.</description>
+    <order>6</order>
+    <shape>Ground</shape>
+    <biomes><li>RM_Pyrelands</li></biomes>
+    <reach>2</reach>
+    <shader>RM_WorldFxFire</shader>
+    <queue>3511</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxStorm</defName>
+    <label>lightning over the Abyss</label>
+    <description>On the world map, a soft silent flash now and then lights the storm clouds over the Abyss at the edge of night.</description>
+    <order>7</order>
+    <shape>Ground</shape>
+    <biomes><li>RM_Abyss</li></biomes>
+    <reach>1</reach>
+    <shader>RM_WorldFxStorm</shader>
+    <queue>3538</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxSteam</defName>
+    <label>steam of the Scald</label>
+    <description>On the world map, a plume of steam drifts over the rim of the Scald on the wet wind that feeds the Contagion.</description>
+    <order>8</order>
+    <shape>Stream</shape>
+    <biomes><li>RM_TheScald</li></biomes>
+    <goals><li>RM_Contagion</li></goals>
+    <fromSun>true</fromSun>
+    <longest>16</longest>
+    <shader>RM_WorldFxSteam</shader>
+    <queue>3539</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxSand</defName>
+    <label>blowing sand</label>
+    <description>On the world map, long thin veils of sand blow over the sun desert, and the air wavers a little near the point under the sun.</description>
+    <order>9</order>
+    <shape>Ground</shape>
+    <biomes><li>RM_Stillsand</li></biomes>
+    <reach>1</reach>
+    <shader>RM_WorldFxSand</shader>
+    <queue>3537</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxGlint</defName>
+    <label>glints on the Rust Cathedral</label>
+    <description>On the world map, metal of the Rust Cathedral flashes as the globe turns.</description>
+    <order>10</order>
+    <shape>Ground</shape>
+    <biomes><li>RM_RustCathedral</li></biomes>
+    <reach>0</reach>
+    <shader>RM_WorldFxGlint</shader>
+    <queue>3511</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+</Defs>

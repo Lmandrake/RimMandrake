@@ -89,6 +89,11 @@ namespace RimMandrake.Biomes
         public static bool worldGreyMilk = true;
         public static float worldGreyMilkStrength = 1f;
 
+        // LIVING EFFECTS (RM_WorldEffects.cs, his words of 2026-12-30: "Try them all please."). A switch for each RM_WorldEffectDef by its
+        // defName (absent = the default of the def) and one strength for all. Looks only. At once, with no redraw. RimWorld 1.7 only.
+        public static Dictionary<string, bool> worldEffects = new Dictionary<string, bool>();
+        public static float worldEffectStrength = 1f;
+
         // SEA FACES (RM_WorldTerrainShader): each sea shows the face he picked on 2026-10-24. RimWorld 1.7's own ocean shader mixes
         // every sea of -320 m and deeper to one flat navy, and all four lie at -350 m. Looks only. Applies at once.
         public static bool worldSeaFaces = true;
@@ -138,6 +143,8 @@ namespace RimMandrake.Biomes
             worldScaldSteam = 1f;
             worldGreyMilk = true;
             worldGreyMilkStrength = 1f;
+            worldEffects.Clear();
+            worldEffectStrength = 1f;
             worldSeaFaces = true;
             worldBiomeDecals = true;
             worldSoftHills = true;
@@ -183,6 +190,9 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref worldScaldSteam, "worldScaldSteam", 1f);
             Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", true);
             Scribe_Values.Look(ref worldGreyMilkStrength, "worldGreyMilkStrength", 1f);
+            Scribe_Collections.Look(ref worldEffects, "worldEffects", LookMode.Value, LookMode.Value);
+            if (worldEffects == null) worldEffects = new Dictionary<string, bool>();
+            Scribe_Values.Look(ref worldEffectStrength, "worldEffectStrength", 1f);
             Scribe_Values.Look(ref worldSeaFaces, "worldSeaFaces", true);
             Scribe_Values.Look(ref worldBiomeDecals, "worldBiomeDecals", true);
             Scribe_Values.Look(ref worldSoftHills, "worldSoftHills", true);
@@ -409,7 +419,7 @@ namespace RimMandrake.Biomes
             }
 
             if (string.IsNullOrWhiteSpace(searchQuery)
-                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces", searchQuery))
+                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces living effects lava forge aurora umbra glow moss night lights towns windows ash fire pyrelands smoke lightning storm sand shimmer glint rust cathedral", searchQuery))
             {
                 WorldMapLookChoice(list);
                 list.CheckboxLabeled("Planet: soft borders between biomes [now]", ref RM_BiomesSettings.worldBorderBlend,
@@ -455,6 +465,7 @@ namespace RimMandrake.Biomes
                     RM_BiomesSettings.worldGreyMilkStrength = list.SliderLabeled("    Milk in the Grey Sea: "
                         + RM_BiomesSettings.worldGreyMilkStrength.ToStringPercent() + " (default 100%)", RM_BiomesSettings.worldGreyMilkStrength, 0.2f, 1f, 0.5f,
                         "How strongly the salt covers the plain water of the sea. Takes effect at once.");
+                RM_WorldEffects.SettingsRows(list);
                 list.CheckboxLabeled("Planet: biome decals [now]", ref RM_BiomesSettings.worldBiomeDecals,
                     "On the world map, flat land carries two or three small drawn marks per tile (dunes, shrubs, stones... "
                     + "taken from each biome's own look), so a region reads at a glance when you zoom in. They fade out as "

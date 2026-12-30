@@ -46,6 +46,7 @@
     <Compile Include="RM_WorldLook.cs" />
     <Compile Include="RM_WorldLookLists.cs" />
     <Compile Include="RM_WorldSeaLooks.cs" />
+    <Compile Include="RM_WorldEffects.cs" />
     <Compile Include="RM_WorldLookTable.cs" />
     <Compile Include="RM_WorldLooks.cs" />
     <Compile Include="RM_WorldLookPaths.cs" />

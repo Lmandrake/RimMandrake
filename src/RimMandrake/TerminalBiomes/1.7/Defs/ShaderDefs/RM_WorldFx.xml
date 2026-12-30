@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shaders of the living effects of the world map (design/specs/2026-12-30-world-map-effects/boundary.md). Each gives light that is
+     added and a cover that hides the ground, so its colour counts whole and the ground by what the cover leaves. -->
+<Defs>
+  <ShaderDef>
+    <defName>RM_WorldFxLava</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxLava.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxAurora</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxAurora.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxGlow</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxGlow.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxTowns</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxTowns.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxAsh</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxAsh.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxFire</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxFire.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxStorm</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxStorm.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxSteam</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxSteam.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxSand</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxSand.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxGlint</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxGlint.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>
