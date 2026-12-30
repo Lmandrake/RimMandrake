@@ -15,9 +15,11 @@ import sys
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(HERE, "Source")
 PART = os.path.join(os.path.dirname(HERE), "TerminalBiomes")
 SHADERS = os.path.join(PART, "1.7", "Shaders")
+METHOD = os.path.join(ROOT, "design", "specs", "2026-12-29-world-sea-looks", "method")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 LOOKS, MOD, FACE = "RM_WorldSeaLooks.cs", "RM_BiomesMod.cs", "RM_WorldTerrainShader.cs"
 MOVING = ("RM_WorldScaldBoil", "RM_WorldScaldSteam", "RM_WorldGreyMilk", "RM_WorldTwilightPanes", "RM_WorldLookSea")
@@ -35,6 +37,7 @@ def load():
     f["pictures"] = " ".join(sorted(in_git_or_disk(PICTURES)))
     f["defs"] = read(os.path.join(PART, "1.7", "Defs", "ShaderDefs", "RM_WorldSeas.xml"))
     f["folders"] = read(os.path.join(PART, "LoadFolders.xml"))
+    f["prev.py"] = read(os.path.join(METHOD, "prev.py"))
     return f
 
 
@@ -171,11 +174,38 @@ def t_the_panes_fill_the_sea(f):
     """The user, 2026-12-30: "there are huge stretches of ocean not filled". Every place holds a pane but the few light wells, and no pane
     ends far from its neighbour. The covered share itself is measured on a picture (the page, What it costs)."""
     s = glass(f)
+    looks = re.sub(r"//.*", "", f[LOOKS])
     wells = re.search(r'public static string panes = "[\d.]+,[\d.]+,([\d.]+),', f[LOOKS])
     grown = re.search(r"grown\[i\] = k\.x < uMaterial\._Panes\.z \? -9\.0 : k\.y < [\d.]+ \? mix\((-?[\d.]+), (-?[\d.]+),", s)
     bad = [] if wells and float(wells.group(1)) <= 0.2 else ["more than one place in five holds no pane"]
     if not grown or min(float(grown.group(1)), float(grown.group(2))) < -0.05:
         bad.append("the channel between two panes is wider than a tenth of a pane")
+    if 'SetVector("_Panes", Four(panes))' not in looks or 'SetVector("_Glass", Four(paneLight))' not in looks:
+        bad.append("BuildTwilight does not bind panes and paneLight to _Panes and _Glass")
+    return bad
+
+
+def t_twilight_sun_sheen_only_on_lit_side(f):
+    """Guard the Twilight Sea specular sun sheen on dot(up, -normalize(SunDir)) > 0 so night pixels get neither anti-solar NaN nor sun glare."""
+    s = glass(f)
+    m = re.search(r"if\s*\(\s*dot\(uFragment\.SunDir\.xyz,\s*uFragment\.SunDir\.xyz\)\s*>\s*1e-6\s*\)\s*\{(.*?)\n    \}", s, re.S)
+    if not m:
+        return ["RM_WorldTwilightPanes.frag.glsl has no SunDir sheen block"]
+    body = m.group(1)
+    bad = []
+    if "toSun = -normalize(uFragment.SunDir.xyz)" not in body or "dot(up, toSun)" not in body:
+        bad.append("RM_WorldTwilightPanes.frag.glsl does not check whether the sun is above the horizon before computing specular sheen")
+    if not re.search(r"if\s*\(\s*lit\s*>\s*0\.0\s*\)", body) or "* lit" not in body:
+        bad.append("RM_WorldTwilightPanes.frag.glsl does not gate and scale specular sheen by lit")
+    return bad
+
+
+def t_prev_twilight_uniforms(f):
+    """prev.py CLI for 'twi' must pack the full 16-float MaterialUniforms UBO (_Color, _Panes, _Glass, _RMTime) when extra is None."""
+    p = f["prev.py"]
+    bad = []
+    if "sea=='twi'" not in p or "struct.pack('16f'" not in p:
+        bad.append("prev.py does not pack the 16-float MaterialUniforms UBO for sea=='twi' when extra is None")
     return bad
 
 
@@ -254,7 +284,11 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_each_piece_has_its_own_colour, "RM_WorldTwilightPanes.frag.glsl", "at.x + 3 * at.y", "at.x + 1 * at.y"),
     (t_each_piece_has_its_own_colour, "RM_WorldTwilightPanes.frag.glsl", "pieceColour(ivec2(who)", "pieceColour(ivec2(id)"),
     (t_the_panes_fill_the_sea, LOOKS, 'panes = "7.2,0.05,0.12,1.8"', 'panes = "7.2,0.05,0.52,1.8"'),
+    (t_the_panes_fill_the_sea, LOOKS, 'water.SetVector("_Panes", Four(panes));', ""),
+    (t_the_panes_fill_the_sea, LOOKS, 'water.SetVector("_Panes", Four(panes));', 'water.SetVector("_Panes", Four(paneLight));'),
     (t_the_panes_fill_the_sea, "RM_WorldTwilightPanes.frag.glsl", "mix(-0.030, -0.016,", "mix(-0.300, -0.014,"),
+    (t_twilight_sun_sheen_only_on_lit_side, "RM_WorldTwilightPanes.frag.glsl", "if (lit > 0.0)", "if (true)"),
+    (t_prev_twilight_uniforms, "prev.py", "sea=='twi'", "False"),
 )
 
 
@@ -262,7 +296,8 @@ def main():
     f = load()
     checks = (t_shipped_switches, t_every_shader_is_there, t_the_clock_reaches_the_shader, t_real_clock, t_switches_redraw,
               t_sea_face_has_no_depth, t_noise_has_no_cuts, t_old_game_loads_nothing_of_this, t_descending_sea_ramps,
-              t_the_bed_of_salt_has_its_pictures, t_panes_end_where_they_began, t_each_piece_has_its_own_colour, t_the_panes_fill_the_sea)
+              t_the_bed_of_salt_has_its_pictures, t_panes_end_where_they_began, t_each_piece_has_its_own_colour, t_the_panes_fill_the_sea,
+              t_twilight_sun_sheen_only_on_lit_side, t_prev_twilight_uniforms)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:

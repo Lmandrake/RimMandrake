@@ -43,7 +43,7 @@ def shots(sea,views,name,t=100.,frag=None,texs=(),extra=None):
         alt,off=VIEW[v]; m=np.array(info[b]['mean']);a=np.cross([0,1,0],m);a/=np.linalg.norm(a);e=np.cross(m,a);m=m+a*off[0]+e*off[1];m/=np.linalg.norm(m); VP=look(m*alt,20 if alt>200 else 25)
         fbo.use();ctx.clear(0,0,0,1);ctx.enable(moderngl.DEPTH_TEST);ctx.disable(moderngl.BLEND); pb['VP'].write(VP.T.astype('f4').tobytes());base.render()
         ctx.enable(moderngl.BLEND);ctx.blend_func=moderngl.SRC_ALPHA,moderngl.ONE_MINUS_SRC_ALPHA;fbo.depth_mask=False
-        p['VP'].write(VP.T.astype('f4').tobytes()); u0=ctx.buffer(struct.pack('8f',1,1,1,1,t,0,0,0) if extra is None else struct.pack('4f',1,1,1,1)+extra(t));s=np.array(info[b]['mean']);s=s*1. if os.environ.get('NIGHT') else -s*.3-look.V[0,:3]*.95     # night, or the sun low in the east as the game has it
+        p['VP'].write(VP.T.astype('f4').tobytes()); u0=ctx.buffer(struct.pack('4f',1,1,1,1)+extra(t) if extra is not None else struct.pack('16f',1,1,1,1,7.2,0.05,0.12,1.8,1.4,0.75,1.22,0.,t,0,0,0) if sea=='twi' else struct.pack('8f',1,1,1,1,t,0,0,0));s=np.array(info[b]['mean']);s=s*1. if os.environ.get('NIGHT') else -s*.3-look.V[0,:3]*.95     # night, or the sun low in the east as the game has it
         u1=ctx.buffer(np.concatenate([s,[0],look.V.T.ravel(),VP.T.ravel()]).astype('f4').tobytes()); u0.bind_to_uniform_block(0);u1.bind_to_uniform_block(1)
         q=ctx.query(time=True)
         with q: va.render(); ctx.finish()

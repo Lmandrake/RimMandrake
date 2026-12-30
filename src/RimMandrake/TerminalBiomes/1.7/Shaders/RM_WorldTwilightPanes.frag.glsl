@@ -215,11 +215,16 @@ void main()
     // The sun on the surface: a broad soft sheen where the water throws it to the eye, broken up by the waves. It lies over the glass.
     if (dot(uFragment.SunDir.xyz, uFragment.SunDir.xyz) > 1e-6)
     {
-        vec3 up = normalize(vWorldPos), eye = -(uFragment.WorldToCamera[3].xyz * mat3(uFragment.WorldToCamera));
-        vec3 half_ = normalize(normalize(eye - vWorldPos) - normalize(uFragment.SunDir.xyz));
-        float lay = pow(max(dot(up, half_), 0.0), 7.0);
-        float rough_ = 0.55 * seaNoise(s * vec2(0.55, 1.7) + 12.0) + 0.45 * mix(0.5, seaNoise(s * vec2(1.6, 6.4) + 3.0), broad);
-        light += vec3(0.27, 0.31, 0.31) * lay * smoothstep(0.30, 0.85, rough_);
+        vec3 up = normalize(vWorldPos), toSun = -normalize(uFragment.SunDir.xyz);
+        float lit = smoothstep(0.0, 0.15, dot(up, toSun));
+        if (lit > 0.0)
+        {
+            vec3 eye = -(uFragment.WorldToCamera[3].xyz * mat3(uFragment.WorldToCamera));
+            vec3 half_ = normalize(normalize(eye - vWorldPos) + toSun);
+            float lay = pow(max(dot(up, half_), 0.0), 7.0);
+            float rough_ = 0.55 * seaNoise(s * vec2(0.55, 1.7) + 12.0) + 0.45 * mix(0.5, seaNoise(s * vec2(1.6, 6.4) + 3.0), broad);
+            light += vec3(0.27, 0.31, 0.31) * lay * lit * smoothstep(0.30, 0.85, rough_);
+        }
     }
 
     light *= uMaterial._Glass.z;
