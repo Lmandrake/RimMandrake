@@ -763,3 +763,9 @@ Started at 10:19 PM PST as three detached loops (Opus 5.5, high effort), each wi
 - Job 8 of `MONOLITH_JOBS_6_TO_8.md`. Detached loop on Monolith (Opus 5.5, high effort), state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-story-to-ground/`. Starts from HanSolo `concepts/StoryToGround/source/StoryToGround/` (the no-game source of Dec 24: 97 Python tests pass here [measured]; no C# exists, the plan writes none).
 - What the Dec 24 source never had and this job adds: the game's own pictures (copied read-only from Archmagi's `vanilla17/bundle_textures`, not into git), so the paper stage draws real scenes; the three real blind readers (Gemini through agy, Claude Opus, Claude Sonnet) and the method's scorer, so bar 6 and the paper rounds of step 5 are measured instead of stubbed.
 - Steps 2 and 7 need a game: their tools exist, their results will say "not seen in the game".
+
+## TRUTH_CHECK: started, Dec 29 2026, 10:25 PM PST
+- Job 6 runs on Monolith in its own loop (`/Users/mandrake/ClaudeWork/rimmandrake/norm-truth-check/`), one Opus 5.5 designer, Sonnet and Opus helpers that only read.
+- `WALKS_READY.md` exists nowhere [measured: not in RimMandrake, not in HanSolo main, `git ls-tree -r origin/main | grep -i walk`]. The order of the work is HanSolo `concepts/WholeGame/WALK_ORDER.md` (his order of Dec 26) crossed with the open `outbox/walk_request*.md` of each builder run (51 builder runs hold one [measured]).
+- Scope [measured]: 62 builder runs hold a `mod/` folder; 41 have Truestore pages by `truestore.py pages`; the other 21 (Work Animations, Graffiti, Ignition, Small Things, Heat Gear and others) are checked against `./lore` and `his_words/`.
+- Next: a program that checks every quoted line on both sides (`truth_check.py`), then the pages in walk order, worst faults sent to each builder's `inbox/`.
