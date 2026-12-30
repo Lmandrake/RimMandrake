@@ -2,7 +2,7 @@
 
 Code: `src/RimMandrake/Utils/account_plan.py` (the plan file, the decision, the forecast, Burn Mode, the measures, the
 gate, the notice of each machine, the commands, the timed pass), `src/RimMandrake/Utils/account_plan_machines.py` (the
-ssh transport to another machine), `acct` (the one-line door), `src/RimMandrake/Utils/account_plan.seed.json` (the
+ssh transport to another machine), `src/RimMandrake/Utils/account_limits.py` (`./acct limits`), `acct` (the one-line door), `src/RimMandrake/Utils/account_plan.seed.json` (the
 first plan: what `./acct init` writes, and the rules of a pass with no valid plan file and no history). The act of the
 pass is `src/RimMandrake/Utils/account_actuator.py` (pages: `design/specs/2026-11-20-account-drain/boundary.md` and
 `design/specs/2026-11-24-account-end/boundary.md`).
@@ -315,7 +315,7 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
 - **a_limit_that_cannot_be_read_is_said.** A store that cannot be read is named for each account that it speaks of, the exit is
   2, and none of these accounts reads `no limit`.
 - **readings_say_when_a_run_saves.** Each Claude line of `./acct readings` ends with `save at N%`: the warning percent of the
-  plan's floor, whatever leave line the account has. HanSolo (`harness/account_watch.py`) reads it and holds no percent of its own.
+  plan's floor, whatever leave line the account has, and always over the emergency percent. HanSolo (`harness/account_watch.py`) reads it and holds no percent of its own.
 
 ### Burn Mode and the measures
 

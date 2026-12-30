@@ -3234,6 +3234,10 @@ def t_readings_say_when_a_run_saves():
           "save at %s%%" % AP.g(E["warn_fast_pct"]) in ln["steven"] and "line 52%" in ln["steven"], ln["steven"])
     check(n + ": the live account by its burn", "save at %s%%" % AP.g(E["warn_pct"]) in ln["lukas"], ln["lukas"])
     check(n + ": a meter account has none", "save at" not in ln.get("codex", ""), ln.get("codex"))
+    acct("set", "numbers.account_end.emergency_pct=3", "--why", "a higher stop")
+    p = on_disk()
+    check(n + ": the save comes before the stop when the stop is raised", AP.save_line(p, {"rate": 0.001, "stale": False, "age_s": 0}) == E["warn_pct"] + 3 - p["numbers"]["floor_pct"]
+          and AP.save_line(p, {"rate": 0.001, "stale": False, "age_s": 0}) > 3, AP.save_line(p, {"rate": 0.001, "stale": False, "age_s": 0}))
 
 
 def t_ls_measures_count_the_reserve():

@@ -254,7 +254,8 @@ PLANTS = [
     ("limits_name_each_limit_in_force", L, 'if N["account_end"]["emergency_pct"] > N["floor_pct"]:', 'if False:'),
     ("a_limit_that_cannot_be_read_is_said", L, 'blind[a].append("the stops of the control store: %s: %s" % (type(e).__name__, e))', 'pass'),
     ("a_limit_that_cannot_be_read_is_said", L, 'return AP.COULD_NOT_LOOK if got["could_not_look"] else AP.OK', 'return AP.OK'),
-    ("readings_say_when_a_run_saves", P, 'return AE.warning_line(plan["numbers"]["floor_pct"], burn,', 'return AE.warning_line(plan["numbers"]["floor_pct"], None,'),
+    ("readings_say_when_a_run_saves", P, 'return AE.warning_line(N["floor_pct"], burn, {**E', 'return AE.warning_line(N["floor_pct"], None, {**E'),
+    ("readings_say_when_a_run_saves", P, 'up = max(0, E["emergency_pct"] - N["floor_pct"])', 'up = 0'),
 ]
 
 

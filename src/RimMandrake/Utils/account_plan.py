@@ -1326,8 +1326,12 @@ def order_now(plan, rules):
 
 def save_line(plan, burn=None):
     """The percent left at which a run on a Claude account is told to save, whatever leave line the account has: the warning
-    of the plan's floor (AE.warning_line; an unknown burn gives the safe, higher one)."""
-    return AE.warning_line(plan["numbers"]["floor_pct"], burn, plan["numbers"]["account_end"])
+    of the plan's floor (AE.warning_line; an unknown burn gives the safe, higher one). An emergency percent over the floor lifts
+    it by the same points: at 2% and 2% on 2026-12-30 every process was to stop at the percent at which its save began."""
+    N = plan["numbers"]
+    E = N["account_end"]
+    up = max(0, E["emergency_pct"] - N["floor_pct"])
+    return AE.warning_line(N["floor_pct"], burn, {**E, "emergency_pct": E["emergency_pct"] - up}) + up
 
 
 def entry_line(plan, rl):
