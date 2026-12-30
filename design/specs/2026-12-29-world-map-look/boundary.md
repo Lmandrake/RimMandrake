@@ -1,6 +1,6 @@
 # Boundary for the looks of the world map: today's look and four painted ones, one choice in Mod Settings
 
-Code: `src/RimMandrake/BiomesShell/Source/RM_WorldLooks.cs`, `RM_WorldLookTable.cs` and `RM_WorldLookPaths.cs` beside it,
+Code: `src/RimMandrake/BiomesShell/Source/RM_WorldLooks.cs`, `RM_WorldLookTable.cs`, `RM_WorldLookPaths.cs` and `RM_WorldLookNames.cs` beside it,
 `src/RimMandrake/BiomesShell/WorldLooks/looks.xml`, `src/RimMandrake/TerminalBiomes/1.7/Shaders/RM_WorldLook*.glsl`,
 `src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldLooks.xml`, `ship_world_looks` in `src/RimMandrake/Utils/biomes_compose.py`.
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_world_map_looks.py`.
