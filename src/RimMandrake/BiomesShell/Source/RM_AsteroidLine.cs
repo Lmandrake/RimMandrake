@@ -151,12 +151,15 @@ namespace RimMandrake.Biomes
                 Vector3 found = layer.GetTileCenter(tile);
                 List<Vector3> homes = Find.Maps.Where(m => m.IsPlayerHome && m.Tile.Valid).Select(m => m.Tile.Layer.GetTileCenter(m.Tile)).ToList();
                 if (homes.Count == 0) return;
-                Vector3 from = homes.MinBy(h => Vector3.Angle(h, found));       // the game does not say which colony it took: it is the near one
+                float Far(Vector3 a, Vector3 b) => Vector3.Angle(a, b) * Mathf.Deg2Rad * layer.Radius / layer.AverageTileSize;      // as FastTileFinder measures it
+                // the game does not say which colony it took, only that its tile is in reach of that one: the new tile is in reach of each that can be it
+                List<Vector3> from = homes.Where(h => Far(h, found) <= QuestFar).ToList();
+                if (from.Count == 0) return;
                 var near = new List<int>();
                 for (int i = 0; i < layer.TilesCount; i++)
                 {
-                    float d = Vector3.Angle(from, layer.GetTileCenter(i)) * Mathf.Deg2Rad * layer.Radius / layer.AverageTileSize;      // as FastTileFinder measures it
-                    if (d >= QuestNear && d <= QuestFar && ring.kernel.OnRing(i) && Free(layer, i)) near.Add(i);
+                    Vector3 at = layer.GetTileCenter(i);
+                    if (from.All(h => Far(h, at) >= QuestNear && Far(h, at) <= QuestFar) && ring.kernel.OnRing(i) && Free(layer, i)) near.Add(i);
                 }
                 if (near.Count > 0) tile = layer.PlanetTileForID(near.RandomElement());
             }

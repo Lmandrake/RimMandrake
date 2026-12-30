@@ -20,7 +20,8 @@ The design (how many, why, which stand out of place, what can move) is `design.m
 - The game adds asteroids by `WorldComponent_LocationGenerator`. A prefix of its `TryFindSiteTile` answers with a free place of ours. With no free
   place it answers "none", and the game adds none.
 - A quest that sends the player to an asteroid takes a tile 1 to 3 orbit tiles from the colony (`QuestNode_Root_Asteroid`). A postfix moves the find onto the
-  ring (each tile that the terminator crosses or touches) when the ring has a free tile inside the same 3 tiles, and otherwise leaves it.
+  ring (each tile that the terminator crosses or touches) when the ring has a free tile inside the same 3 tiles, and otherwise leaves it. The game does not say
+  which colony it took, so the new tile is 1 to 3 orbit tiles from each colony that is within 3 of the game's find.
 - `RM_AsteroidLine.Arrange` puts the asteroids of a loaded world in order and fills the empty places. It is an act of the bridge for the
   hand-made save, never of play.
 

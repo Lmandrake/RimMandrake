@@ -213,8 +213,11 @@ def t_new_rocks_join_the_line(f):
 def t_quest_keeps_its_reach(f):
     g, b = f[GAME], body(f[GAME], "static void QuestAsteroid(")
     bad = [] if "QuestNear = 1f, QuestFar = 3f" in g else ["the reach of a quest asteroid is not the game's 1 to 3"]
-    if "d >= QuestNear && d <= QuestFar && ring.kernel.OnRing(i) && Free(layer, i)" not in b or "if (near.Count > 0) tile = " not in b:
+    if "from.All(h => Far(h, at) >= QuestNear && Far(h, at) <= QuestFar) && ring.kernel.OnRing(i) && Free(layer, i)" not in b or "if (near.Count > 0) tile = " not in b:
         bad.append("a quest asteroid moves without a free ring tile in reach")
+    # the game does not say which colony it searched from: each colony in reach of its tile can be that one
+    if "homes.Where(h => Far(h, found) <= QuestFar).ToList()" not in b or "if (from.Count == 0) return;" not in b:
+        bad.append("with two colonies a quest asteroid can move out of reach of the one that the game searched from")
     return bad
 
 
@@ -227,7 +230,7 @@ def t_off_is_the_game(f):
     for head in ("static void QuestAsteroid(", "static void InspectText("):
         if "if (ring == null) return;" not in body(g, head):
             bad.append("switched off, %s still acts" % head)
-    if not re.search(r"asteroidLine = true", m) or not re.search(r"Scribe_Values\.Look\(ref asteroidLine, \"asteroidLine\", true\)", m) or "ref RM_BiomesSettings.asteroidLine" not in m:
+    if not re.search(r"static bool asteroidLine = true;", m) or not re.search(r"Scribe_Values\.Look\(ref asteroidLine, \"asteroidLine\", true\)", m) or "ref RM_BiomesSettings.asteroidLine" not in m:
         bad.append("the switch is not on by default, saved and drawn")
     return bad
 
@@ -268,11 +271,14 @@ GAME_MUTANTS = (
     (t_new_rocks_join_the_line, GAME, "!Find.WorldObjects.AnyWorldObjectAt(t)", "true"),
     (t_quest_keeps_its_reach, GAME, "QuestFar = 3f", "QuestFar = 9f"),
     (t_quest_keeps_its_reach, GAME, "if (near.Count > 0) tile = ", "tile = "),
+    (t_quest_keeps_its_reach, GAME, "homes.Where(h => Far(h, found) <= QuestFar).ToList()", "new List<Vector3> { homes.MinBy(h => Far(h, found)) }"),
+    (t_quest_keeps_its_reach, GAME, "if (from.Count == 0) return;", ""),
     (t_off_is_the_game, GAME, "return RM_BiomesSettings.asteroidLine && ", "return "),
     (t_off_is_the_game, GAME, "&& SunStandsStill ?", "?"),
     (t_off_is_the_game, GAME, "if (ring == null) return true;", ""),
     (t_no_weather_in_space, "weather", "if (tile.LayerDef.isSpace) return -1f;", ""),
     (t_off_is_the_game, MOD, "ref asteroidLine, \"asteroidLine\", true", "ref asteroidLine, \"asteroidLine\", false"),
+    (t_off_is_the_game, MOD, "static bool asteroidLine = true;", "static bool asteroidLine = false;"),
 )
 
 
