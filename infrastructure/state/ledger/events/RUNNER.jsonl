@@ -18692,3 +18692,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-30T10:07:56Z","tsn":1798625276467776034}
 {"seat":"RUNNER","event":"live","id":"OPS_STEVE_RUNNER_SYNC_RESTORE_AAED","result":"broken","detail":"Ops alarm STEVE_RUNNER_SYNC: /home/mandrake/rm/dispatch (rc 1): REFUSED: dirty file(s) that really overlap upstream's change: infrastructure/sound/samples.jsonl","ts":"2026-12-30T11:38:16Z","tsn":1798630696727143515}
 {"seat":"RUNNER","event":"raise","id":"OPS_STEVE_RUNNER_SYNC_RESTORE_AAED","reason":"alarm: first in the BENCH queue","ts":"2026-12-30T11:38:28Z","tsn":1798630708849812154}
+{"seat":"RUNNER","event":"note","id":"OPS_STEVE_RUNNER_SYNC_RESTORE_AAED","text":"ops_watch: cleared at 2026-12-30T12:11:01Z (steve.runner_sync_fail_min now 0.0)","ts":"2026-12-30T12:11:15Z","tsn":1798632675502831645}
