@@ -3,7 +3,7 @@
 
 RIMMANDRAKE_ALARM_SEAT_CLONE_DIRT_OLDER_THAN_AN_HOUR (2026-11-16): the seat clone /home/mandrake/rm/bench held 150
 dirty paths (92 conversation records, 14 items whose ledger `file` event was on origin but whose prose never landed,
-5 Designer edits, 15 queue views, ...) and nothing noticed. Four classes are always safe to land and are landed here:
+5 Designer edits, 15 queue views, ...) and nothing noticed. These classes are always safe to land and are landed here:
 
     conversations/*.md           written by ~/dev/Lodestar/bin/conversations.py, landed before only at a handoff
     infrastructure/state/items/<ID>.md, untracked, when origin's ledger has a `file` event for <ID> and origin has
@@ -12,6 +12,8 @@ dirty paths (92 conversation records, 14 items whose ledger `file` event was on 
                                  rimflow's card capture added), the item not terminal and origin's copy not newer
     src/RimMandrake/<Mod>/northstar/validation_*.json, untracked and not on origin: the record of a finished
                                  validation run in this clone (2026-12-15: two alarm runs moved or landed one by hand)
+    world/map_table/<name>.jsonl the list of a map table sitting, untracked or grown by whole lines: `maptable start`
+                                 writes it here and only `maptable land` commits it
     design/concepts/<Mod>/...    a concept folder whose stage.json names no open run and whose dirty files have not
                                  changed for CONCEPT_SETTLE_MIN: a finished Designer run whose harvest never landed
                                  its state (RIMMANDRAKE_LAND_DESIGNER_RUN_DONE_BUT_NEVER_HARVESTED: Cauldron's 12
@@ -67,6 +69,8 @@ CONCEPT_RE = re.compile(r"^design/concepts/([^/]+)/")
 LEDGER_SHARD_RE = re.compile(r"^infrastructure/state/ledger/events/[A-Za-z0-9_.-]+\.jsonl$")
 # a finished validation run's new record: validation scripts write to the northstar/ beside them, in whichever clone ran
 NORTHSTAR_RE = re.compile(r"^src/RimMandrake/[^/]+/northstar/validation_[A-Za-z0-9_.-]+\.json$")
+# a map table sitting's list (maptable/record.py): a head line, then one line per edit, only ever appended
+SITTING_LIST_RE = re.compile(r"^world/map_table/[A-Za-z0-9_.-]+\.jsonl$")
 CONCEPT_SETTLE_MIN = 30  # a concept folder lands only this long after its last change, and only with no run open
 
 
@@ -225,6 +229,22 @@ def item_appended(clone, st, path):
     return iid not in terminal_on_origin(clone, {iid}) and replaces_nothing_newer(clone, st, path)
 
 
+def sitting_list_grown(clone, st, path):
+    """True when path is a map table sitting's list that ends in a whole line, only gained lines over the clone's HEAD copy
+    (or has no HEAD copy), and landing it whole replaces nothing newer on origin. False for a deleted or unmerged one."""
+    if not SITTING_LIST_RE.match(path) or "D" in st or "U" in st:
+        return False
+    try:
+        with open(os.path.join(clone, path), "rb") as f:
+            mine = f.read()
+    except OSError:
+        return False
+    if not mine.endswith(b"\n"):
+        return False
+    r = subprocess.run(["git", "-C", clone, "cat-file", "blob", "HEAD:" + path], capture_output=True, timeout=60)
+    return (r.returncode != 0 or mine.startswith(r.stdout)) and replaces_nothing_newer(clone, st, path)
+
+
 def closed_copy(clone, path, ref="origin/main"):
     """For an items/<ID>.md path: "same" when origin holds items/closed/<ID>.md with these exact bytes, "differs" when it
     holds that file with other bytes, None when origin has no closed prose for the item. A closed item's prose never
@@ -290,6 +310,7 @@ def classify(clone, now=None, settle_min=SETTLE_MIN):
         # a deletion (staged or not) or an unmerged path is never a safe class
         safe = (ledger_tail(clone, st, p) is not None) or \
                item_appended(clone, st, p) or \
+               sitting_list_grown(clone, st, p) or \
                (p.startswith("conversations/") and p.endswith(".md") and "D" not in st and "U" not in st
                 and replaces_nothing_newer(clone, st, p)) or \
                (st == "??" and m and m.group(1) in filed and m.group(1) not in terminal and closed is None
@@ -402,7 +423,7 @@ def land_paths(clone, paths, land):
         return "nothing to land"
     where = "seat clone" if clone == SEAT_CLONE else "role clone " + os.path.basename(os.path.normpath(clone))
     msg = ("seat_dirt: land %d safe path(s) left in the %s (conversation records, appended ledger lines, filed item prose, "
-           "settled concept folders)\n\n"
+           "settled concept folders, map table lists)\n\n"
            "RIMMANDRAKE_ALARM_SEAT_CLONE_DIRT_OLDER_THAN_AN_HOUR (seat_dirt.py tidy)." % (len(paths), where))
     said_paths = []
     shards = [q for q in paths if LEDGER_SHARD_RE.match(q)]
