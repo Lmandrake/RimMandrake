@@ -133,7 +133,10 @@ def t_the_clock_and_strength_reach_each_shader(f):
 
 
 def t_marks_and_names_stay_on_top(f):
+    code = re.sub(r"//.*", "", f[CODE])
     bad = ["%s is drawn at %s, over the marks" % (r.findtext("defName"), r.findtext("queue")) for r in rows(f) if not 3500 < int(r.findtext("queue") or 0) < MARKS]
+    if not re.search(r"new Material\([^)]*\)\s*\{[^}]*\brenderQueue\s*=\s*def\.queue\b", code):
+        bad.append("RM_WorldEffects.cs does not set Material.renderQueue from def.queue")
     return bad + ["%s writes depth" % n for n, p in programs(f).items() if p.findtext("depthWrite") != "false"]
 
 
@@ -192,6 +195,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_clock_and_strength_reach_each_shader, "RM_WorldFxAsh.frag.glsl", "fxOut(", "outColor = vec4("),
     (t_marks_and_names_stay_on_top, "rows", "<queue>3545</queue>", "<queue>3551</queue>"),
     (t_marks_and_names_stay_on_top, "defs", "<depthWrite>false</depthWrite>", ""),
+    (t_marks_and_names_stay_on_top, CODE, "renderQueue = def.queue", "renderQueue = 3560"),
     (t_no_undefined_ramps, "RM_WorldFxSand.frag.glsl", "smoothstep(0.35, 0.80, vPlace.z)", "smoothstep(0.80, 0.35, vPlace.z)"),
     (t_night_only, "RM_WorldFxTowns.frag.glsl", "fxNight()", "1.0"),
     (t_no_window_over_water, "RM_WorldFxTowns.frag.glsl", "town *= land;", ""),
