@@ -135,6 +135,9 @@ def t_upkeep_starts_what_waits(d):
     check(U.queued_launches(1000.0, d, [], start) == (None, None) and not began, "an empty hand queue starts nothing")
     check(U.queued_launches(1000.0, d, ["e"], start)[0] == ["1 waiting; drain started"], "a waiting launch starts the drain")
     check(U.queued_launches(1060.0, d, ["e"], start) == (None, None), "no second drain within the interval")
+    again = []
+    U.queued_launches(1121.0, d, ["e"], lambda *a: again.append(a) or True)
+    check(len(again) == 1, "a launch that still waits after 2 minutes starts the drain again: %s" % again)
     U.finished_tickets(1000.0, d, start)
     check(U.finished_tickets(1000.0 + U.TICKETS_EVERY_S - 1, d, start) == (None, None), "no second ticket pass within the hour")
     check(U.finished_tickets(1000.0 + U.TICKETS_EVERY_S, d, start)[0] == ["pass still runs"], "a pass that still runs is said")

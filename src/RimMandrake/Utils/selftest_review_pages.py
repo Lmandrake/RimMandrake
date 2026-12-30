@@ -116,6 +116,18 @@ def t_pages_a_closed_line_needs_the_page_and_his_answer(d):
         k.go(T0 + 200)
         check((k.handles() == []) is closes, "a closed line with %s that names %s %s" % (
             list(extra)[0], page, "closes the page" if closes else "closes nothing"))
+    s = os.path.join(d, "asked")
+    os.makedirs(s)
+    k = Desk(s)
+    k.page("art\\a\\look.html")
+    k.window(1, "art\\a\\look.html")
+    k.go(T0)
+    with open(k.shard, "w") as f:
+        f.write(json.dumps({"event": "close", "ownerSaid": "I like it", "noCode": "page D:\\ClaudeWork\\art\\a\\look.html shown",
+                            "tsn": int((T0 + 50) * 1e9)}) + "\n")
+    k.told["also"]["need-2"] = {"at": T0 + 100, "open": {"page": "D:\\ClaudeWork\\art\\a\\look.html"}}
+    k.go(T0 + 200)
+    check(k.handles() == [1], "asked about after the closed line: it stays: %s" % k.out)
 
 
 def t_pages_doubt_keeps_it_open(d):
@@ -123,6 +135,9 @@ def t_pages_doubt_keeps_it_open(d):
         "two tabs": dict(tabs=2), "a group of tabs": dict(groups=1), "the window in front": dict(front=True),
         "typed text": dict(texts=["my new words"]),
         "a short text that stands in the page as another word": dict(text="<title>Look</title><p>yes</p><textarea></textarea>", texts=["yes"]),
+        "a typed word that is only the value of a choice": dict(
+            text='<title>Look</title><input type="radio" value="yes"><select><option value="yes">y</option></select><textarea></textarea>',
+            texts=["yes"]),
         "a file that says nothing of what was typed": dict(text="<title>Look</title><div contenteditable></div>"),
         "a page that asks before it closes": dict(text="<title>Look</title><script>onbeforeunload = () => 'Stay?'</script>"),
         "text fields that could not be read": dict(text="<title>Look</title><textarea></textarea>", url=None, texts=None),
@@ -141,6 +156,8 @@ def t_pages_doubt_keeps_it_open(d):
               "%s: no typed text is written" % label)
     for i, (label, kw, name) in enumerate((
             ("the text stands in the page itself", dict(text="<title>Look</title><textarea>A &amp; B</textarea>", texts=["A & B"]), None),
+            ("the text is a text field's own first text", dict(text='<title>Look</title><input type="text" value="A &amp; B">',
+                                                              texts=["A & B"]), None),
             ("the text stands in a .json file beside it", dict(texts=['I say "yes" to all']), "art\\a\\look.decisions.json"),
             ("no page to read, but no text field in its file and its own title", dict(url=None, texts=None), None))):
         s = os.path.join(d, "x%d" % i)
@@ -153,7 +170,8 @@ def t_pages_doubt_keeps_it_open(d):
 
 
 def t_pages_shown_again_or_changed_after_he_settled_stays(d):
-    for i, label in enumerate(("opened after", "shown again after", "changed after", "asked again after")):
+    for i, label in enumerate(("opened after", "shown again after", "changed after", "asked again after",
+                               "asked about by another item after")):
         s = os.path.join(d, str(i))
         os.makedirs(s)
         k = settled(s)
@@ -165,6 +183,8 @@ def t_pages_shown_again_or_changed_after_he_settled_stays(d):
             k.page("art\\a\\look.html", at=T0 + 150)
         if i == 3:
             k.told["also"]["need-1"]["at"] = T0 + 150
+        if i == 4:
+            k.told["also"]["need-2"] = {"at": T0 + 150, "open": {"page": "D:\\ClaudeWork\\art\\a\\look.html"}}
         k.go(T0 + 200)
         k.go(T0 + 500)
         check(len(k.windows) == 1, "%s he settled it: it stays: %s" % (label, k.out))
@@ -178,6 +198,12 @@ def t_pages_shown_again_or_changed_after_he_settled_stays(d):
     k.ask_and_settle("need-1", "art/a/look.html", T0 + 5, T0 + 100)
     k.go(T0 + 200)
     check(k.handles() == [], "opened by open_front.py and settled between two passes: it closes: %s" % k.out)
+    s = os.path.join(d, "older")
+    os.makedirs(s)
+    k = settled(s)
+    k.told["also"]["need-0"] = {"at": T0 - 60, "open": {"page": "D:\\ClaudeWork\\art\\a\\look.html"}}
+    k.go(T0 + 200)
+    check(k.handles() == [], "an older item that still names the page does not hold it open: %s" % k.out)
 
 
 def t_pages_the_older_of_two_copies_closes(d):

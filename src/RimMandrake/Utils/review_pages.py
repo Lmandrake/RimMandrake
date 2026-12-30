@@ -205,6 +205,8 @@ FIELD = re.compile(r"<input|<textarea|<select|['\"`](?:input|textarea|select)['\
 LEAVE = re.compile(r"beforeunload|<script[^>]*\ssrc\s*=", re.I)
 EDITABLE = re.compile(r"contenteditable|designMode", re.I)
 TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
+INPUT = re.compile(r"""<input\b(?:[^>"']|"[^"]*"|'[^']*')*>""", re.I)
+CHOICE = re.compile(r"""\stype\s*=\s*["']?(?:radio|checkbox|button|submit|reset|hidden|image)\b""", re.I)
 
 
 def text_doubt(w, path):
@@ -226,6 +228,8 @@ def text_doubt(w, path):
         return None
     if not w["texts"]:
         return None
+    # Only a text field shows its own first text: the value= of a radio button or an option says nothing of what was typed.
+    fields = " ".join(x for x in INPUT.findall(page) if not CHOICE.search(x))
     beside = ""
     for p in glob.glob(os.path.join(glob.escape(os.path.dirname(wsl(path))), "*.json")):
         try:
@@ -235,8 +239,8 @@ def text_doubt(w, path):
     for t in w["texts"]:
         # The page's own first text of a field, or the whole text as one string of a saved file. A short text ("yes") can
         # stand in a file as the answer to another question, so it proves nothing.
-        own = any(form % x in page for x in (t, html.escape(t), html.escape(t, quote=False))
-                  for form in ('value="%s"', "value='%s'", ">%s</textarea>"))
+        own = any('value="%s"' % x in fields or "value='%s'" % x in fields or ">%s</textarea>" % x in page
+                  for x in (t, html.escape(t), html.escape(t, quote=False)))
         if not own and not (len(t) >= SURE_CHARS and any(json.dumps(t, ensure_ascii=a) in beside for a in (True, False))):
             return "it holds typed text that is not saved in its folder"
     return None
@@ -257,6 +261,17 @@ def ops_settled(text):
         if not page or item.get("at", 0) > d.get("revision", 0):
             continue
         out[key(page)] = max(d["at"], out.get(key(page), 0))
+    return out
+
+
+def ops_asked(text):
+    """Ops' told state -> {page key: the newest question about it that is not done}. A settling from before it is void."""
+    told, out = json.loads(text), {}
+    for i, item in (told.get("also") or {}).items():
+        page, asked = (item.get("open") or {}).get("page"), item.get("at", 0)
+        done = (told.get("done") or {}).get(i)
+        if page and (done is None or asked > done.get("revision", 0)):
+            out[key(page)] = max(asked, out.get(key(page), 0))
     return out
 
 
@@ -298,7 +313,7 @@ def names_page(said, k):
     return re.search(re.escape(k) + r"(?![\w.-]*\w)", said) is not None
 
 
-def decide(windows, known, ops, closed_lines, mtime, doubt=text_doubt):
+def decide(windows, known, ops, closed_lines, mtime, doubt=text_doubt, asked=None):
     """-> [{h, path, act: close|keep, why}] for the windows that show a page under D:\\ClaudeWork, front to back.
     known(w, address) -> since when that window is known to show that address; mtime(path) -> its file's last change, or None."""
     rows, copies = [], {}
@@ -331,6 +346,8 @@ def decide(windows, known, ops, closed_lines, mtime, doubt=text_doubt):
             changed = mtime(row["path"])
             if row["known"] > at:
                 row["why"] = "it was opened after he settled it"
+            elif (asked or {}).get(k, 0) > at:
+                row["why"] = "it was asked about again after he settled it"
             elif changed is not None and changed > at:
                 row["why"] = "its file changed after he settled it"
             else:
@@ -423,11 +440,11 @@ def look(now, d=None, run=None, inform=INFORM, shards=None):
         return at if at and (k in before or at >= last_at) else seen[k]
     pages = [w for w in windows if (page_of(w)[0] or "").lower().startswith(ROOT_WIN.lower())]
     since = min([known(w, page_of(w)[1]) for w in pages], default=now)
-    ops = ops_settled(_read(inform)) if os.path.exists(inform) else {}
+    told = _read(inform) if os.path.exists(inform) else "{}"
     if shards is None:
         shards = glob.glob(os.path.join(REPO, "infrastructure/state/ledger/events/*.jsonl"))
     lines = ledger_settled(shards, since) if pages else []
-    return decide(windows, known, ops, lines, _mtime), seen
+    return decide(windows, known, ops_settled(told), lines, _mtime, asked=ops_asked(told)), seen
 
 
 def close(row, run=None):

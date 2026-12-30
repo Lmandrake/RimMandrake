@@ -284,6 +284,14 @@ def t_open_front_shows_an_open_page_in_its_own_window():
         rc, line = O.open_planned(p, run=run)
         check(rc == 0 and "ReloadButton" not in O.script_of(run.calls[-1]) and "open already" in line,
               name + " (a page that did not change since is not loaded again)", (rc, line))
+        picture = os.path.join(d, "picture.png")        # the page's file stays as it was: only a file beside it is new
+        open(picture, "w").close()
+        os.utime(picture, (4e9, 4e9))
+        run = Seq(windows(), again)
+        rc, line = O.open_planned(p, run=run)
+        check(rc == 0 and "ReloadButton" in O.script_of(run.calls[-1]) and "loaded again" in line,
+              name + " (a new file in the page's folder loads it again)", (rc, line))
+        os.remove(picture)
         os.utime(page, (4e9, 4e9))
         run = Seq(windows(texts=["his words"]), dict(again, reloaded=False))
         rc, line = O.open_planned(p, run=run)

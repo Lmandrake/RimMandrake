@@ -49,6 +49,8 @@ def t_host_memory_a_short_dip_says_nothing(d):
     check(told == [], "a dip of under 5 minutes gives no line: %s" % told)
     _, told = passes(d, [5.0, None, None, None, 5.0], start=5000.0)
     check(told == [], "minutes that were not read are not counted as short: %s" % told)
+    _, told = passes(d, [5.0, None, 5.0], step=150, start=20000.0)
+    check(told == [], "one missed pass breaks the count too: %s" % told)
 
 
 def t_host_memory_a_missing_reading_is_unmeasured(d):

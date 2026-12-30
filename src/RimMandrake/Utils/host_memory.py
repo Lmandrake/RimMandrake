@@ -135,6 +135,8 @@ def watch(now, d=None, read=free_now, ask=holders, tell=None):
     last = st.get("at")
     if why:                     # the record keeps the age of the last good reading, which rm-deadman reads too
         said = "UNMEASURED: %s" % why
+        if st.pop("low_since", None):   # minutes that were not read break the count of a shortage
+            upkeep._write(p, st)
         return [said], said if last is None or now - last >= SILENT_S else None
     new = {"at": now, "free_gb": round(free, 1), "line_gb": LINE_GB, "told": st.get("told"), "holders": st.get("holders")}
     out = None
