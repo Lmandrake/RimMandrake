@@ -173,25 +173,28 @@ def t_clean_union_file_takes_upstreams_mode():
 
 def t_unlanded_append_under_a_mode_change_is_kept():
     ours=b'a\nc\nunlanded\n'
-    for staged in (False,True):
-        with mode_fixture(b'a\nb\nc\n') as (root,head,target):
-            write(root,SHARD,ours)
-            if staged:git(root,'add','--',SHARD)
+    for target_bytes in (b'a\nb\nc\n',b'a\nc\n'):                    # bytes and mode; the mode alone
+        for staged in (False,True):
+            with mode_fixture(target_bytes) as (root,head,target):
+                write(root,SHARD,ours)
+                if staged:git(root,'add','--',SHARD)
+                index=git(root,'ls-files','--stage','-z')
+                rc,out=sync(root)
+                assert rc==1 and 'REFUSED' in out and SHARD in out,out
+                assert text(root,'rev-parse','HEAD')==head and git(root,'ls-files','--stage','-z')==index
+                assert (root/SHARD).read_bytes()==ours and (root/SHARD).stat().st_mode&0o100
+        with mode_fixture(target_bytes) as (root,head,target):       # the append lands after the last look for dirt
             index=git(root,'ls-files','--stage','-z')
-            rc,out=sync(root)
-            assert rc==1 and 'REFUSED' in out and SHARD in out,out
+            real=S._run_lock_retry
+            def late(g,*args,**kw):
+                if args[:1]==('reset',):write(root,SHARD,ours)
+                return real(g,*args,**kw)
+            with patch.object(S,'_run_lock_retry',late):
+                try:S.reset_merging(S.Git(str(root)),head,target)
+                except S.Refused:pass
+                else:raise AssertionError('the move replaced a file that had just gained an append')
             assert text(root,'rev-parse','HEAD')==head and git(root,'ls-files','--stage','-z')==index
             assert (root/SHARD).read_bytes()==ours and (root/SHARD).stat().st_mode&0o100
-    with mode_fixture(b'a\nb\nc\n') as (root,head,target):           # the append lands after the last look for dirt
-        real=S._run_lock_retry
-        def late(g,*args,**kw):
-            if args[:1]==('reset',):write(root,SHARD,ours)
-            return real(g,*args,**kw)
-        with patch.object(S,'_run_lock_retry',late):
-            try:S.reset_merging(S.Git(str(root)),head,target)
-            except S.Refused:pass
-            else:raise AssertionError('the move replaced a file that had just gained an append')
-        assert text(root,'rev-parse','HEAD')==head and (root/SHARD).read_bytes()==ours
 
 
 def main():
@@ -200,7 +203,7 @@ def main():
                t_clean_union_file_takes_upstreams_mode,t_unlanded_append_under_a_mode_change_is_kept):
         try:fn();print('PASS '+fn.__name__)
         except Exception as ex:failures.append(fn.__name__);print('FAIL '+fn.__name__+': '+repr(ex))
-    print('sparse sync worst=%d lost/refused cases; limit=0; cases=17; seconds=%.2f'%(len(failures),time.monotonic()-started))
+    print('sparse sync worst=%d lost/refused cases; limit=0; cases=20; seconds=%.2f'%(len(failures),time.monotonic()-started))
     return bool(failures)
 
 if __name__=='__main__':raise SystemExit(main())
