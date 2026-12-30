@@ -610,11 +610,12 @@ namespace RimMandrake.Biomes
 
         // ---------------------------------------------------------------- bridge helpers (jawa/static_call)
         /// <summary>"on" with "true" or "false": the switch in Mod Settings. "hover" with the tile of a settlement: the hologram stands there, or "" for
-        /// the mouse again. "where" with a tile: where it is seen. "find" with a tile: what the game finds there. Not saved until the settings are written.</summary>
+        /// the mouse again. "where" with a tile: where it is seen. "find" with a tile: what the game finds there. "bases": the button that hides settlements. Not saved until the settings are written.</summary>
         public static string Switch(string what, string value)
         {
             if (what == "on") RM_BiomesSettings.worldSettlements = bool.Parse(value);
             else if (what == "hover") { forced = value.NullOrEmpty() ? -1 : int.Parse(value, CultureInfo.InvariantCulture); return "hover " + forced; }
+            else if (what == "bases") { bool was = Find.PlaySettings.showBasesExpandingIcons; Find.PlaySettings.showBasesExpandingIcons = bool.Parse(value); return was ? "true" : "false"; }   // the button of the game
             else if (what == "where")
             {
                 int tile = int.Parse(value, CultureInfo.InvariantCulture);

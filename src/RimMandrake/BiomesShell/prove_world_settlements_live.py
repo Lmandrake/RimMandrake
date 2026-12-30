@@ -5,6 +5,7 @@
   the-game-finds-the-picture   for each settlement in view the game's own search under a mouse on our picture finds that settlement.
   seals-apart                  no two seals touch and none hangs over the rim.
   switch-gives-the-icons-back  off: another picture; on again: the first picture, with the clock held.
+  hide-button                  the game's own button that hides the settlements takes the seals away with the camera still, and brings them back.
   hover-names, click-selects   the real mouse on a seal and on a town: the hologram names it, and a click selects its tile. Only with --mouse.
   cost                         time of a frame with the whole planet in view, on and off in turn, and what our drawing takes on the processor.
 
@@ -147,6 +148,19 @@ def main():
                     again = g.picture(os.path.join(out, "switch_on_again.png"))
                     row("switch-gives-the-icons-back", "off changes the picture by %.2f, on again by %.2f" % (change(on, off, 0.6), change(on, again, 0.6)),
                         change(on, off, 0.6) > 0.5 and change(on, again, 0.6) <= STILL)
+
+                    def seals():
+                        time.sleep(1)   # wait-for: a frame places the seals
+                        return int(re.search(r"seals shown=(\d+)", ask(OURS, "Info"))[1])
+                    before, was = seals(), ours("bases", "false")
+                    try:
+                        hidden = seals()
+                        g.picture(os.path.join(out, "hide_button.png"))
+                        ours("bases", "true")
+                        back = seals()
+                    finally:
+                        ours("bases", was)
+                    row("hide-button", "seals shown: %d, hidden %d, back %d" % (before, hidden, back), hidden < before == back if was == "true" else None)
                 if a.mouse and a.only in (None, "checks") or a.only == "mouse":
                     pid = subprocess.run([sys.executable, os.path.join(UTILS, "game_instance.py"), "pid", a.game], capture_output=True, text=True).stdout.strip()
                     for name, tile, height in (("Hollow Hive", 11909, 620), ("The Claim Jump", 16899, 128), ("Colony", 17011, 260)):
