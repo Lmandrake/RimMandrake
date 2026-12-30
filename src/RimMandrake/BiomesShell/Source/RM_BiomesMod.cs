@@ -89,6 +89,11 @@ namespace RimMandrake.Biomes
         public static bool worldGreyMilk = true;
         public static float worldGreyMilkStrength = 1f;
 
+        // THIN SNOW on the cold land of a chosen look (RM_WorldLooks.cs, his words of 2026-12-30: "I did like the white snow dusting over the
+        // landscape before, it was just too thick and obscured the biome. Putting some back would be welcome."). 0 = none, 1 = thin, 2 = the
+        // most. At once, with no redraw. RimWorld 1.7 only.
+        public static float worldThinSnow = 1f;
+
         // LIVING EFFECTS (RM_WorldEffects.cs, his words of 2026-12-30: "Try them all please."). A switch for each RM_WorldEffectDef by its
         // defName (absent = the default of the def) and one strength for all. Looks only. At once, with no redraw. RimWorld 1.7 only.
         public static Dictionary<string, bool> worldEffects = new Dictionary<string, bool>();
@@ -146,6 +151,7 @@ namespace RimMandrake.Biomes
             worldScaldSteam = 1f;
             worldGreyMilk = true;
             worldGreyMilkStrength = 1f;
+            RM_WorldLooks.Snow("1");
             worldEffects.Clear();
             worldEffectStrength = 1f;
             worldSeaFaces = true;
@@ -194,6 +200,7 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref worldScaldSteam, "worldScaldSteam", 1f);
             Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", true);
             Scribe_Values.Look(ref worldGreyMilkStrength, "worldGreyMilkStrength", 1f);
+            Scribe_Values.Look(ref worldThinSnow, "worldThinSnow", 1f);
             Scribe_Collections.Look(ref worldEffects, "worldEffects", LookMode.Value, LookMode.Value);
             if (worldEffects == null) worldEffects = new Dictionary<string, bool>();
             Scribe_Values.Look(ref worldEffectStrength, "worldEffectStrength", 1f);
@@ -363,6 +370,15 @@ namespace RimMandrake.Biomes
             else if (RM_BiomesSettings.worldMapLook != RM_WorldLooks.Today)
                 list.Label("This look draws its own borders, high ground, seas, rivers, roads and landmarks. Of the switches below only those for the boiling "
                            + "Scald, the milk of the Grey Sea and the sea floor still show.");
+            if (RM_WorldLooks.Chosen() != null)
+            {
+                float snow = list.SliderLabeled("Thin snow on the dark side: " + (RM_BiomesSettings.worldThinSnow <= 0f ? "none" : RM_BiomesSettings.worldThinSnow.ToStringPercent())
+                    + " (default 100%)", RM_BiomesSettings.worldThinSnow, 0f, 2f, 0.5f,
+                    "Dry snow blown over the cold land beyond the edge of night: behind the ridges, on the heights and in the hollows, more where it is "
+                    + "colder. At 100% each biome stays easy to tell from the next; at 200% it hides much of the land. 0% is none.\n\nLooks only. Takes effect at once.");
+                snow = Mathf.Round(snow * 20f) / 20f;
+                if (snow != RM_BiomesSettings.worldThinSnow) RM_WorldLooks.Snow(snow.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }
             if (RM_BiomesSettings.worldMapLook != was) WriteSettings();
             list.Gap(6f);
         }
@@ -434,7 +450,7 @@ namespace RimMandrake.Biomes
             }
 
             if (string.IsNullOrWhiteSpace(searchQuery)
-                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces living effects lava forge aurora umbra glow moss night lights towns windows ash fire pyrelands smoke lightning storm sand shimmer glint rust cathedral", searchQuery))
+                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces living effects lava forge aurora umbra glow moss night lights towns windows ash fire pyrelands smoke lightning storm sand shimmer glint rust cathedral snow frost ice cold dust", searchQuery))
             {
                 WorldMapLookChoice(list);
                 list.CheckboxLabeled("Planet: soft borders between biomes [now]", ref RM_BiomesSettings.worldBorderBlend,

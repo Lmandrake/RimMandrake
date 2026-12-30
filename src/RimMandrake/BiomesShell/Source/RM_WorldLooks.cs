@@ -43,7 +43,7 @@ namespace RimMandrake.Biomes
 
         static RM_WorldLookTable table;
         static string failed;                        // the look that could not be drawn: the planet keeps the look of today
-        static readonly List<Material> mats = new List<Material>();
+        static readonly List<Material> mats = new List<Material>(), snowed = new List<Material>();   // snowed: those that draw the thin snow
         static long drawnSignature;
         public static string lastInfo = "never built";
 
@@ -121,7 +121,7 @@ namespace RimMandrake.Biomes
         public static void Leave()
         {
             foreach (Material m in mats) if (m != null) UnityEngine.Object.Destroy(m);
-            mats.Clear();
+            mats.Clear(); snowed.Clear();
             foreach (Picture p in pictures.Values) if (p?.tex != null) UnityEngine.Object.Destroy(p.tex);
             pictures.Clear();
             picturesOf = null;
@@ -149,6 +149,20 @@ namespace RimMandrake.Biomes
             m.SetVector("_Grade", plain ? new Vector4(1f, 1f, 0f, 1f) : new Vector4(g.Num("saturation"), g.Num("contrast"), g.Num("lift"), g.Num("gain")));
             m.SetVector("_Cast", plain ? Vector4.one : V(g.Triple("cast"), 1f));
             m.SetVector("_Dark", plain ? Vector4.one : V(g.Triple("dark"), g.Num("depth")));
+        }
+
+        /// <summary>The strength of the thin snow from Mod Settings, 0 to 2, at once and with no redraw.</summary>
+        public static string Snow(string strength)
+        {
+            RM_BiomesSettings.worldThinSnow = Mathf.Clamp(float.Parse(strength, System.Globalization.CultureInfo.InvariantCulture), 0f, 2f);
+            foreach (Material m in snowed)
+            {
+                if (m == null) continue;
+                Vector4 v = m.GetVector("_Snow");
+                v.w = RM_BiomesSettings.worldThinSnow;
+                m.SetVector("_Snow", v);
+            }
+            return "thin snow " + RM_BiomesSettings.worldThinSnow.ToString(System.Globalization.CultureInfo.InvariantCulture) + " on " + snowed.Count + " materials";
         }
 
         // ---------------------------------------------------------------- the planet, read once for one drawing
@@ -376,7 +390,7 @@ namespace RimMandrake.Biomes
             var sw = System.Diagnostics.Stopwatch.StartNew();
             if (picturesOf != look.key) { Leave(); picturesOf = look.key; }
             foreach (Material m in mats) if (m != null) UnityEngine.Object.Destroy(m);
-            mats.Clear();
+            mats.Clear(); snowed.Clear();
             vertices = 0;
             Picture hills = Must(look.key, "Hills"), mountains = Must(look.key, "Mountains");
             Must(look.key, "Ground/RM_Rockland");
@@ -391,7 +405,8 @@ namespace RimMandrake.Biomes
             var order = grounds.Keys.OrderBy(b => b.defName, StringComparer.Ordinal).ToList();
             var slot = new Dictionary<BiomeDef, int>();
             for (int i = 0; i < order.Count; i++) slot[order[i]] = i;
-            RM_WorldLookTable.Node hn = look["hills"], mn = look["mountains"], dn = look["dust"];
+            RM_WorldLookTable.Node hn = look["hills"], mn = look["mountains"], dn = look["dust"], wn = look["snow"];
+            float snowFrom = wn.Num("from"), snowFull = wn.Num("full");
             var hillShare = new float[6]; var mountainShare = new float[6]; var dustShare = new float[6];
             for (int h = 1; h <= 5; h++)
             {
@@ -404,7 +419,8 @@ namespace RimMandrake.Biomes
             var sheets = new Dictionary<long, Sheet>();
             var sets = new Dictionary<long, int[]>();
             Vector4[] high = new Vector4[g.n];
-            for (int i = 0; i < g.n; i++) high[i] = new Vector4(hillShare[g.high[i]], mountainShare[g.high[i]], dustShare[g.high[i]], 0f);
+            for (int i = 0; i < g.n; i++) high[i] = new Vector4(hillShare[g.high[i]], mountainShare[g.high[i]], dustShare[g.high[i]],
+                g.sea[i] ? 0f : RM_ThinSnow.Cold(g.layer[i].temperature, snowFrom, snowFull));
             foreach (Triangle t in tris)
             {
                 int[] set = SetOf(g, slot, t);
@@ -487,7 +503,7 @@ namespace RimMandrake.Biomes
         static Material GroundMaterial(Globe g, RM_WorldLookTable.Look look, int[] set, List<BiomeDef> order, Dictionary<BiomeDef, Ground> grounds, Picture hills, Picture mountains)
         {
             Material m = NewMaterial("RM_WorldLookGround", groundQueue);
-            RM_WorldLookTable.Node e = look["ground"], r = look["relief"], hn = look["hills"], mn = look["mountains"], f = look["foot"], d = look["dust"], c = look["coast"];
+            RM_WorldLookTable.Node e = look["ground"], r = look["relief"], hn = look["hills"], mn = look["mountains"], f = look["foot"], d = look["dust"], c = look["coast"], w = look["snow"];
             m.SetVector("_Tile", new Vector4(g.tile * g.radius, hn.Num("tiles"), mn.Num("tiles"), e.Num("sharp")));
             m.SetVector("_Edge", new Vector4(e.Num("ragged"), e.Num("bite"), e.Num("crisp"), e.Num("patches")));
             m.SetVector("_Relief", new Vector4(r.Num("heightShare"), r.Num("strength"), r.Num("start"), r.Num("full")));
@@ -497,10 +513,12 @@ namespace RimMandrake.Biomes
             m.SetVector("_FootAt", new Vector4(f.Num("far"), f.Num("level"), e.Num("detail"), e.Num("farScale", 1f)));
             m.SetVector("_Dust", V(d.Colour("colour"), d.Num("strength", 0f)));
             m.SetVector("_Beach", V(c.Colour("beach"), c.Num("strength")));
-            m.SetVector("_Coast", new Vector4(c.Num("start"), c.Num("ragged"), c.Num("width"), 0f));
+            m.SetVector("_Coast", new Vector4(c.Num("start"), c.Num("ragged"), c.Num("width"), w.Num("flat")));
+            m.SetVector("_Snow", V(w.Colour("colour"), RM_BiomesSettings.worldThinSnow));
+            snowed.Add(m);
             Grade(m, look);
-            m.SetVector("_HillsMean", V(hills.stats.mean, 1f));
-            m.SetVector("_MountainsMean", V(mountains.stats.mean, 1f));
+            m.SetVector("_HillsMean", V(hills.stats.mean, w.Num("cover")));
+            m.SetVector("_MountainsMean", V(mountains.stats.mean, w.Num("bare")));
             m.SetTexture("_Hills", hills.tex);
             m.SetTexture("_Mountains", mountains.tex);
             for (int i = 0; i < 3; i++)
@@ -755,7 +773,8 @@ namespace RimMandrake.Biomes
             var sb = new StringBuilder("busy=" + busy + " chosen=" + RM_BiomesSettings.worldMapLook + " drawn=" + (Chosen()?.key ?? Today) + " loaded=" + (picturesOf ?? "none"));
             long bytes = 0; int n = 0;
             foreach (KeyValuePair<string, Picture> kv in pictures) if (kv.Value != null) { n++; bytes += kv.Value.bytes; }
-            return sb.Append(" pictures=").Append(n).Append(" bytes=").Append(bytes).Append(" materials=").Append(mats.Count).Append(" | ").Append(lastInfo).ToString();
+            return sb.Append(" pictures=").Append(n).Append(" bytes=").Append(bytes).Append(" materials=").Append(mats.Count).Append(" snow=")
+                .Append(RM_BiomesSettings.worldThinSnow.ToString(System.Globalization.CultureInfo.InvariantCulture)).Append(" | ").Append(lastInfo).ToString();
         }
     }
 }

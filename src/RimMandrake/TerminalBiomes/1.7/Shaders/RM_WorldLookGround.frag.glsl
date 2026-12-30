@@ -29,12 +29,12 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
     vec4 _FootAt;   // @default = vec4(0.11, 5.0, 0.0, 1.0)         how far it falls, in tiles; how soft (mip level); fine detail drawn stronger; from far away the ranges are drawn so many times larger
     vec4 _Dust;     // @default = vec4(0.87, 0.62, 0.39, 0.0)       w = strength
     vec4 _Beach;    // @default = vec4(0.77, 0.71, 0.56, 0.5)       w = strength
-    vec4 _Coast;    // @default = vec4(0.24, 0.075, 0.16, 0.0)      land begins at this share; how ragged; width of the beach
+    vec4 _Coast;    // @default = vec4(0.24, 0.075, 0.16, 0.0)      land begins at this share; how ragged; width of the beach; w = how much snow lies on flat ground
     vec4 _Grade;    // @default = vec4(1.0, 1.0, 0.0, 1.0)
     vec4 _Cast;     // @default = vec4(1.0, 1.0, 1.0, 1.0)
     vec4 _Dark;     // @default = vec4(1.0, 1.0, 1.0, 1.0)
-    vec4 _HillsMean;     // @default = vec4(0.5, 0.5, 0.5, 1.0)
-    vec4 _MountainsMean; // @default = vec4(0.5, 0.5, 0.5, 1.0)
+    vec4 _HillsMean;     // @default = vec4(0.5, 0.5, 0.5, 0.88)    w = how white the snow is where it lies best
+    vec4 _MountainsMean; // @default = vec4(0.5, 0.5, 0.5, 0.46)    w = how much land the snow leaves bare
     vec4 _Mean0;    // @default = vec4(0.5, 0.5, 0.5, 0.1)          mean colour of the ground picture; w = how far its light varies
     vec4 _Mean1;    // @default = vec4(0.5, 0.5, 0.5, 0.1)
     vec4 _Mean2;    // @default = vec4(0.5, 0.5, 0.5, 0.1)
@@ -50,6 +50,7 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
     vec4 _Kind0;    // @default = vec4(9.5, 0.0, 0.0, 0.0)          tiles in one repeat; share of woods; a number of its own for the borders; from orbit: how much of the drawing fades (streets on a grid read as cloth)
     vec4 _Kind1;    // @default = vec4(9.5, 0.0, 0.0, 0.0)
     vec4 _Kind2;    // @default = vec4(9.5, 0.0, 0.0, 0.0)
+    vec4 _Snow;     // @default = vec4(0.88, 0.92, 0.96, 0.0)       the thin dust of snow on cold land; w = how much (0 = none, 1 = thin). No room for a 33rd: the game draws a material of over 32 numbers pink
 } uMaterial;
 
 layout(set = 2, binding = 1) uniform sampler2D _Ground0;
@@ -101,13 +102,34 @@ vec4 farther(sampler2D t, float tiles, float away)
     return away >= 1.0 ? far : mix(pictureAt(t, tiles), far, away);
 }
 
+float heightPart(sampler2D t, float tiles, vec2 shift, vec2 move, float level)
+{
+    float k = 1.0 / tiles;
+    return chart.x * textureLod(t, (vPlaceAB.xy + shift) * k + move, level).a + chart.y * textureLod(t, (vPlaceAB.zw + shift) * k + move, level).a
+         + chart.z * textureLod(t, (vPlaceC.xy + shift) * k + move, level).a;
+}
+
 // The height of a range a little way toward the light (the left of the screen), out of focus: what stands there throws its shade here.
 float heightAt(sampler2D t, float tiles, vec2 shift, float level)
 {
-    float k = 1.0 / tiles;
-    vec2 move = orbit < 0.5 ? vec2(0.0) : toB < 0.5 ? moveA : moveB;
-    return chart.x * textureLod(t, (vPlaceAB.xy + shift) * k + move, level).a + chart.y * textureLod(t, (vPlaceAB.zw + shift) * k + move, level).a
-         + chart.z * textureLod(t, (vPlaceC.xy + shift) * k + move, level).a;
+    return heightPart(t, tiles, shift, orbit < 0.5 ? vec2(0.0) : toB < 0.5 ? moveA : moveB, level);
+}
+
+// The height that pictureAt shows a little way off, sharp: the same parts of the picture in the same shares, or a step stands where they change.
+float heightBeside(sampler2D t, float tiles, vec2 shift, float px)
+{
+    float level = max(0.5, log2(px * 2048.0 / tiles));
+    if (orbit <= 0.0) return heightPart(t, tiles, shift, vec2(0.0), level);
+    float h = toB <= 0.0 ? heightPart(t, tiles, shift, moveA, level) : toB >= 1.0 ? heightPart(t, tiles, shift, moveB, level)
+            : mix(heightPart(t, tiles, shift, moveA, level), heightPart(t, tiles, shift, moveB, level), toB);
+    return orbit >= 1.0 ? h : mix(heightPart(t, tiles, shift, vec2(0.0), level), h, orbit);
+}
+
+float upwindOf(sampler2D t, float tiles, float away, vec2 shift, float px)
+{
+    if (away <= 0.0) return heightBeside(t, tiles, shift, px);
+    float far = heightBeside(t, tiles * uMaterial._FootAt.w, shift, px);
+    return away >= 1.0 ? far : mix(heightBeside(t, tiles, shift, px), far, away);
 }
 
 vec3 groundColour(sampler2D t, vec4 kind, vec4 mean, vec4 tint, out float light)
@@ -126,9 +148,23 @@ float borderNoise(vec3 p, float seed)
     return lookNoise(p * 0.625 + o) + 0.55 * lookNoise(p * 1.61 + o.yzx) + 0.30 * lookNoise(p * 4.3 + o.zxy);
 }
 
+const vec3 UNDER_SUN = vec3(0.0, 0.0, -1.0);                                                 // RM_WorldPeaks.SubstellarDir: the wind of the night blows to it along the ground
+float frost;                                                                                 // 0 = no snow here ... 1 = the coldest land
+vec2 upwind;                                                                                 // a little way against the wind, the same on every chart
+float drift = 0.0, slab = 0.0, lit = 1.0;                                                    // how well snow lies on the high ground here; how much of the ground that is; the light on it
+
 float relief(float amount, float height)
 {
     return smoothstep(uMaterial._Relief.z, uMaterial._Relief.w, amount * (1.0 + uMaterial._Relief.x * (height - 0.5) * 2.0)) * uMaterial._Relief.y;
+}
+
+// Dry snow is blown off the slopes that face the wind. It stays behind each ridge, on the heights and in the hollows. before = the height a little way upwind.
+void drifts(vec4 pic, float amount, float before)
+{
+    float al = smoothstep(0.15, 0.75, relief(amount, pic.a)), rise = pic.a - before;
+    float here = 1.05 * smoothstep(0.0, 0.22, -rise) + 0.50 * smoothstep(0.55, 0.95, pic.a) + 0.30 * (1.0 - smoothstep(0.08, 0.32, pic.a)) - 0.55 * smoothstep(0.0, 0.18, rise);
+    drift = mix(drift, clamp(here, 0.0, 1.0), al);
+    slab = mix(slab, 1.0, al);
 }
 
 void range(inout vec3 img, vec4 pic, float amount, float below, vec3 mean, float bare, vec3 q, float woods, vec3 t0, vec3 t1, vec3 t2)
@@ -146,6 +182,21 @@ void range(inout vec3 img, vec4 pic, float amount, float below, vec3 mean, float
     tone = mix(tone, vec3(lookLum(tone) * 1.15), uMaterial._Slope.w * smoothstep(1.05, 1.7, sh));
     img = mix(img, uMaterial._Foot.rgb, shade);
     img = mix(img, pic.rgb * tone, al);
+    lit = mix(lit, sh, al);
+}
+
+// The share of the ground that the snow hides. ground = the light of the flat ground: its cracks hold the snow.
+float dusting(vec3 p, float px, float ground)
+{
+    vec3 w = p + 0.7 * vec3(lookNoise(p * 0.7 + 5.0), lookNoise(p * 0.7 + 15.0), lookNoise(p * 0.7 + 25.0));                      // no straight side of the noise is left
+    float patches = 0.5 + 0.5 * (0.60 * lookNoise(w * 0.31 + 71.0) + 0.45 * lookNoise(w * 0.83 + 83.0) + 0.25 * lookNoise(w * 2.1 + 97.0));
+    float where = smoothstep(uMaterial._MountainsMean.w - 0.3, uMaterial._MountainsMean.w + 0.3, patches + 0.45 * (sqrt(frost) - 1.0) + 0.16 * (uMaterial._Snow.w - 1.0));
+    float fine = lookNoise(w * 5.3 + 13.0) + 0.6 * lookNoise(w * 12.7 + 29.0) * (1.0 - smoothstep(0.02, 0.06, px));
+    float plain = uMaterial._Coast.w * clamp(0.5 + 0.45 * fine - 0.35 * ground, 0.0, 1.0);
+    float much = min(mix(plain, 0.7 * drift, slab) * where * uMaterial._HillsMean.w * uMaterial._Snow.w, 0.92);
+    vec3 along = vec3(p.xy, 0.2 * p.z) / max(length(p.xy) / length(p), 0.35) + 0.12 * (w - p);                             // long streaks to UNDER_SUN, as the wind blows
+    float grain = 2.6 * slab * (lit - 1.0) + (0.9 * lookNoise(along * 13.0 + 37.0) + 0.8 * lookNoise(along * 37.0 + 43.0)) * (1.0 - smoothstep(0.008, 0.035, px));
+    return clamp(much + 2.8 * much * (1.0 - much) * grain, 0.0, 0.92) * smoothstep(0.0, 0.12, frost);                       // it thins out along the drawn ridges and in streaks, never as a blot
 }
 
 // Thin haze in long torn banks.
@@ -207,13 +258,30 @@ void main()
 
     float woods = dot(q, vec3(uMaterial._Kind0.y, uMaterial._Kind1.y, uMaterial._Kind2.y));
     vec2 shift = vec2(-uMaterial._FootAt.x, 0.0);
+    frost = uMaterial._Snow.w > 0.0 ? vHigh.w : 0.0;
+    if (frost > 0.0)
+    {
+        vec3 n = normalize(vWorldPos), wind = UNDER_SUN - n * dot(n, UNDER_SUN), east = cross(n, vec3(0.0, 1.0, 0.0));
+        east /= max(length(east), 1e-3);
+        upwind = -max(0.07, 1.6 * px) * vec2(dot(wind, east), -dot(wind, cross(east, n))) / max(length(wind), 0.05);          // v runs south
+    }
     float away = uMaterial._FootAt.w > 1.0 ? smoothstep(0.018, 0.032, px) : 0.0;              // from far away the strokes of a pen are lost: larger ranges keep them
     if (vHigh.x > 0.02)
-        range(img, farther(_Hills, uMaterial._Tile.y, away), vHigh.x, heightAt(_Hills, uMaterial._Tile.y, shift, uMaterial._FootAt.y), uMaterial._HillsMean.rgb,
-              uMaterial._Slope.y, q, woods, uMaterial._HillTone0.rgb, uMaterial._HillTone1.rgb, uMaterial._HillTone2.rgb);
+    {
+        vec4 pic = farther(_Hills, uMaterial._Tile.y, away);
+        float below = heightAt(_Hills, uMaterial._Tile.y, shift, uMaterial._FootAt.y);
+        range(img, pic, vHigh.x, below, uMaterial._HillsMean.rgb, uMaterial._Slope.y, q, woods, uMaterial._HillTone0.rgb, uMaterial._HillTone1.rgb, uMaterial._HillTone2.rgb);
+        if (frost > 0.0) drifts(pic, vHigh.x, upwindOf(_Hills, uMaterial._Tile.y, away, upwind, px));
+    }
     if (vHigh.y > 0.02)
-        range(img, farther(_Mountains, uMaterial._Tile.z, away), vHigh.y, heightAt(_Mountains, uMaterial._Tile.z, shift, uMaterial._FootAt.y), uMaterial._MountainsMean.rgb,
-              uMaterial._Slope.z, q, woods, uMaterial._MountainTone0.rgb, uMaterial._MountainTone1.rgb, uMaterial._MountainTone2.rgb);
+    {
+        vec4 pic = farther(_Mountains, uMaterial._Tile.z, away);
+        float below = heightAt(_Mountains, uMaterial._Tile.z, shift, uMaterial._FootAt.y);
+        range(img, pic, vHigh.y, below, uMaterial._MountainsMean.rgb, uMaterial._Slope.z, q, woods, uMaterial._MountainTone0.rgb, uMaterial._MountainTone1.rgb, uMaterial._MountainTone2.rgb);
+        if (frost > 0.0) drifts(pic, vHigh.y, upwindOf(_Mountains, uMaterial._Tile.z, away, upwind, px));
+    }
+    if (frost > 0.0)
+        img = mix(img, uMaterial._Snow.rgb * clamp(0.35 + 0.65 * lit, 0.35, 1.15), dusting(p, px, dot(light, s)));
 
     if (vShare.w > 0.0)
         img = mix(img, uMaterial._Beach.rgb, uMaterial._Beach.w * (1.0 - smoothstep(0.0, max(uMaterial._Coast.z, wide * 2.2), land - shore)));

@@ -129,12 +129,52 @@ def graded(look, c, woods):
     return np.clip(np.where(l > k, c * (k + (0.92 - k) * (1 - np.exp((k - l) / (0.92 - k)))) / np.maximum(l, 1e-6), c), 0, 1)
 
 
-def shown(look, def_name, high):
-    """The mean Lab colour of land of one biome where the whole land is this high (1 flat, 2 small hills, 3 large hills, 4 mountains, 5 impassable)."""
+@functools.lru_cache(maxsize=None)
+def patches():
+    """24 values that stand for all of the noise that lays the snow in patches (dusting() of the shader): three smooth noises of -1 to 1, read at 4,000
+    places of one seed."""
+    r = np.random.default_rng(1)
+
+    def smooth():
+        f = r.random((4000, 3))
+        f = f * f * (3 - 2 * f)
+        v = r.random((4000, 2, 2, 2)) * 2 - 1
+        for k in range(2, -1, -1):
+            at = f[:, k].reshape((-1,) + (1,) * k)
+            v = v[..., 0] * (1 - at) + v[..., 1] * at
+        return v
+    return np.quantile(0.5 + 0.5 * (0.60 * smooth() + 0.45 * smooth() + 0.25 * smooth()), (np.arange(24) + 0.5) / 24)
+
+
+def frost_of(look, heat):
+    """RM_ThinSnow.Cold: 0 where the mean temperature is too warm for snow, 1 on the coldest land."""
+    n = look.find("snow")
+    x = min(1, max(0, (num(n, "from") - heat) / (num(n, "from") - num(n, "full"))))
+    return x * x * (3 - 2 * x)
+
+
+def dusting(look, ranges, lit, frost, strength):
+    """drifts() and dusting() of the shader: the mean share of the ground that the snow hides. ranges = [(how much of a range lies there, its heights)],
+    lit = the light on the land. The streaks of the wind are left out: they take away as much as they give."""
+    n = look.find("snow")
+    cover, bare, flat = (num(n, x) for x in ("cover", "bare", "flat"))
+    drift = slab = np.zeros((SMALL, SMALL, 1))
+    for al, high in ranges:
+        al, rise = step(0.15, 0.75, al), high - np.roll(high, 1, 1)
+        here = 1.05 * step(0, 0.22, -rise) + 0.50 * step(0.55, 0.95, high) + 0.30 * (1 - step(0.08, 0.32, high)) - 0.55 * step(0, 0.18, rise)
+        drift, slab = drift + (np.clip(here, 0, 1) - drift) * al, slab + (1 - slab) * al
+    where = step(bare - 0.3, bare + 0.3, patches() + 0.45 * (np.sqrt(frost) - 1) + 0.16 * (strength - 1))
+    much = np.minimum((flat * 0.5 * (1 - slab) + 0.7 * drift * slab) * where * cover * strength, 0.92)
+    return np.clip(much + 2.8 * much * (1 - much) * 2.6 * slab * (lit - 1), 0, 0.92).mean(-1, keepdims=True) * step(0, 0.12, frost)
+
+
+def shown(look, def_name, high, frost=0.0, strength=0.0):
+    """The mean Lab colour of land of one biome where the whole land is this high (1 flat, 2 small hills, 3 large hills, 4 mountains, 5 impassable),
+    under the thin snow of this frost (frost_of) and this strength of Mod Settings."""
     key, r, node = look.get("key"), look.find("relief"), look.find("biome[@def='%s']" % def_name)
     seen, rock, mix = ground(look, def_name)
     woods = num(node, "woods", 0)
-    img = np.broadcast_to(seen, (SMALL, SMALL, 3))
+    img, ranges, lit = np.broadcast_to(seen, (SMALL, SMALL, 3)), [], 1.0
     for part, name, turn in (("hills", "Hills", 0), ("mountains", "Mountains", SMALL // 3)):
         n = look.find(part)
         amount = num(n, "h%d" % high, 0 if high == 1 else None)
@@ -144,12 +184,16 @@ def shown(look, def_name, high):
         mean = pic[..., :3].mean((0, 1))
         pic = np.roll(pic, turn, 1)                                                   # the two ranges do not lie on each other in the game
         al = step(num(r, "start"), num(r, "full"), amount * (1 + num(r, "heightShare") * (pic[..., 3:] - 0.5) * 2)) * num(r, "strength")
+        ranges.append((al, pic[..., 3:]))
         sh, bare = np.clip(light(pic[..., :3]) / max(mean.mean(), 0.01), 0.25, 1.9), step(0.40, 0.72, amount)
         img = img * (1 + (sh - 1) * al * max(woods, 1 - bare) * num(r, "woodsShade"))
         al = al * bare * (1 - woods * (1 - num(n, "bareInWoods") * step(0.75, 1.15, amount * (0.35 + pic[..., 3:]))))
         tone = 1 - mix + mix * rock / np.maximum(0.02, mean)
         crest = num(r, "crest") * step(1.05, 1.7, sh)
         img = img + (pic[..., :3] * (tone * (1 - crest) + tone.mean() * 1.15 * crest) - img) * al
+        lit = lit + (sh - lit) * al
+    if frost > 0 and strength > 0:
+        img = img + (three(look.find("snow").get("colour"), 255) * np.clip(0.35 + 0.65 * lit, 0.35, 1.15) - img) * dusting(look, ranges, lit, frost, strength)
     img, haze = graded(look, img, woods), look.find("dust")
     if haze is not None:
         much = num(haze, "strength") * num(haze, "flat" if high == 1 else "small" if high == 2 else "high") * 0.5 * (1 - 0.8 * woods)     # the banks cover about half
@@ -164,14 +208,18 @@ def kind_of(one, two):
 
 
 def touching(planet, seas):
-    """{"A B": {"flat": n, "small hills": n, ...}}: the borders between tiles of two land biomes, by the higher of the two tiles."""
-    out = {}
+    """{"A B": {"flat": n, "small hills": n, ..., "heat": {"flat": C, ...}}}: the borders between tiles of two land biomes, by the higher of the two
+    tiles, and the mean temperature that nine in ten of them do not fall under: the ground where the thin snow lies thickest."""
+    out, cold = {}, {}
     for t, one in planet.tiles.items():
         for n in planet.near(t):
             two = planet.tiles[n]
             if n > t and one.biome != two.biome and one.biome not in seas and two.biome not in seas:
                 row = out.setdefault(" ".join(sorted((one.biome, two.biome))), dict.fromkeys(KINDS, 0))
                 row[kind_of(one, two)] += 1
+                cold.setdefault(id(row), {}).setdefault(kind_of(one, two), []).append((one.heat + two.heat) / 2)
+    for row in out.values():
+        row["heat"] = {k: round(float(np.percentile(cold[id(row)][k], 10)), 1) for k in KINDS if row[k]}
     return out
 
 
@@ -197,6 +245,21 @@ def floor(look, one, two, kind, lighter):
 def alike(table, touch):
     """The readings under their floor."""
     return [r for r in readings(table, touch) if not r[5] >= r[6]]
+
+
+def under_snow(table, touch):
+    """[(look, one biome, the other, kind of ground, [(distance, floor) at no, thin and the most snow])] of each border that is cold enough for snow."""
+    def read(look, a, b, kind, frost, strength):
+        one, two = (shown(look, x, KINDS[kind], frost, strength) for x in (a, b))
+        return apart(one, two), floor(look, a, b, kind, max(one[0], two[0]))
+    out = []
+    for look in table.findall("look"):
+        for pair, row in touch.items():
+            for kind, heat in row.get("heat", {}).items():
+                frost, (a, b) = frost_of(look, heat), pair.split()
+                if frost > 0:
+                    out.append((look.get("key"), a, b, kind, [read(look, a, b, kind, frost, s) for s in (0, 1, 2)]))
+    return out
 
 
 def main():

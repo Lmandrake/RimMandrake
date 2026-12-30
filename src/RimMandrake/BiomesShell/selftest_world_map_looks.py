@@ -197,6 +197,9 @@ def t_every_shader_gets_its_numbers(f):
         fields = re.findall(r"\b(?:vec4|float)\s+(_\w+);", block.group(1) if block else "") + re.findall(r"uniform sampler2D (_\w+);", text)
         if not fields:
             bad.append("%s has no fields: this check has gone blind" % name)
+        size = 16 * len(re.findall(r"\bvec4\s+_\w+;", block.group(1) if block else ""))
+        if size > 512:       # Waylith.Rendering.MaterialLayout.MaxUniformBytes: over it the game draws the material pink, with one error in the log
+            bad.append("%s holds %d bytes of numbers, and a material of the game holds 512" % (name, size))
         body = cs.split('NewMaterial("%s"' % name)[-1].split("NewMaterial(")[0]
         for x in fields:
             stem = x.rstrip("012")
@@ -286,7 +289,7 @@ def t_the_colours_follow_the_game(f):
             (LOOKS, 'hillShare[h] = h < 2 ? hn.Num("h1", 0f) : hn.Num("h" + h);'),
             (LOOKS, 'mountainShare[h] = h < 2 ? 0f : mn.Num("h" + h);'),
             (LOOKS, 'dustShare[h] = dn.Num(h < 2 ? "flat" : h == 2 ? "small" : "high", 0f);'),
-            (LOOKS, "new Vector4(hillShare[g.high[i]], mountainShare[g.high[i]], dustShare[g.high[i]], 0f);"),
+            (LOOKS, "new Vector4(hillShare[g.high[i]], mountainShare[g.high[i]], dustShare[g.high[i]],"),
             (LOOKS, 'm.SetVector("_Relief", new Vector4(r.Num("heightShare"), r.Num("strength"), r.Num("start"), r.Num("full")));'),
             (LOOKS, 'm.SetVector("_Slope", new Vector4(r.Num("woodsShade"), hn.Num("bareInWoods"), mn.Num("bareInWoods"), r.Num("crest")));'),
             (LOOKS, 'm.SetVector("_Dust", V(d.Colour("colour"), d.Num("strength", 0f)));'),
@@ -714,6 +717,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_shader_gets_its_numbers, LOOKS, 'm.SetTexture("_Ground" + i, b.tex);', ""),
     (t_every_shader_gets_its_numbers, PATHS, 'm.SetVector("_Wear"', 'm.SetVector("_Worn"'),
     (t_every_shader_gets_its_numbers, "defs", "RM_WorldLookSea.frag.glsl", "RM_WorldLookSeas.frag.glsl"),
+    (t_every_shader_gets_its_numbers, "RM_WorldLookGround.frag.glsl", "    vec4 _Snow;", "    vec4 _Color;\n    vec4 _Snow;"),
     (t_every_ground_has_a_colour, "looks", '<biome def="RM_TheForge"', '<biome def="RM_TheForges"'),
     (t_every_ground_has_a_colour, "looks", re.compile(r' *<biome def="RM_TheForge"[^/]*/>\n'), ""),
     (t_every_ground_has_a_colour, "looks", re.compile(r'<biome def="RM_TheForge" colour="[^"]*"'), '<biome def="RM_TheForge"'),
@@ -808,10 +812,10 @@ def t_live_proof_exits_unmeasured():
         pass
 
     class FakeTile:
-        __slots__ = ("biome", "hills")
+        __slots__ = ("biome", "hills", "heat")
 
         def __init__(self, biome):
-            self.biome, self.hills = biome, 1
+            self.biome, self.hills, self.heat = biome, 1, 20.0
 
         def line(self):
             return self.biome

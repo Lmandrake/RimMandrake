@@ -21,6 +21,7 @@ decide now? They're absolutely breathtaking and I would love to see you try."
   the screen, whose camera keeps north up. So a forest or a range stands upright and is lit from the left of the screen everywhere, also
   where the sun of the planet stands on the other side. Near the poles north turns quickly: from about latitude 65 a picture may lean by up to 20 degrees at
   the middle of the view, and more at its edge. A landform leans by 6 degrees at most; a form of the coast turns its foot to the sea.
+- Thin snow lies on the cold land of the night side, in the white of each look (`<snow>`): `design/specs/2026-12-30-world-map-thin-snow/boundary.md`.
 - The layers of the game for hills, roads, rivers and mapped landmarks still build. Their meshes are not drawn while a look is chosen.
 - The rock of hills and mountains is one picture for all biomes, so there only its colour says which biome it is. Each biome has its own `rock` in
   each look: the colour of its land, as stone. The user, 2026-12-30, on the border of the Blue Desert and the Auroral Umbra: "I wouldn't be able to

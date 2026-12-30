@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The looks of the world map: each look is one block of numbers here, one folder of pictures, and no code of its own.
      Page: design/specs/2026-12-29-world-map-look/boundary.md. Reader: BiomesShell/Source/RM_WorldLookTable.cs.
-     Colours are red,green,blue from 0 to 255. ground orbitCalm, orbitPatches: from orbit, the share of the drawing of flat ground that fades, and how much its light and dark patches grow. biome orbitCalm: from orbit, the share of the drawing of its own picture that fades. names: the ink of the names of lands and seas; with no colour the names stay the game's. Every length is in tile widths (centre to centre). h2..h5 = share of the range picture on
+     Colours are red,green,blue from 0 to 255. ground orbitCalm, orbitPatches: from orbit, the share of the drawing of flat ground that fades, and how much its light and dark patches grow. biome orbitCalm: from orbit, the share of the drawing of its own picture that fades. names: the ink of the names of lands and seas; with no colour the names stay the game's. snow: the thin snow on cold land: cover = how white it is where it lies best, bare = how much land it leaves bare, flat = how much lies on flat ground; from, full = the mean temperature of a tile (C) where it begins and where it is whole. Every length is in tile widths (centre to centre). h2..h5 = share of the range picture on
      small hills, large hills, mountains, impassable ground. biome: "colour" is the colour the RM_Rockland ground (or the ground of the
      biome in "uses") takes while the biome has no picture of its own; "tint" and "mix" recolour its own picture. -->
 <worldLooks>
@@ -11,6 +11,7 @@
     <hills tiles="19" h1="0.34" h2="0.85" h3="1" h4="1" h5="1" bareInWoods="0"/>
     <mountains tiles="22" h2="0" h3="0.25" h4="1" h5="1.15" bareInWoods="1"/>
     <foot colour="0,0,0" strength="0.42" far="0.11" level="4.5"/>
+    <snow colour="250,252,255" cover="0.88" bare="0.46" flat="0.35" from="-4" full="-45"/>
     <coast start="0.29" ragged="0.7" width="0.12" beach="206,192,156" strength="0.6"/>
     <grade saturation="0.94" contrast="1.05" lift="0" gain="1" cast="1.05,1,0.93" dark="1,1,1" depth="1"/>
     <sea near="42,96,106" nearCover="0.95" deep="20,42,58" deepCover="0.93" surf="226,236,226" surfStrength="1" swell="0.18" reach="0.14" waves="0.36"/>
@@ -70,6 +71,7 @@
     <mountains tiles="29" h2="0.6" h3="1" h4="1.1" h5="1.2" bareInWoods="1"/>
     <foot colour="18,20,48" strength="0.55" far="0.3" level="5"/>
     <dust colour="240,182,122" strength="0.62" flat="1" small="0.95" high="0.62"/>
+    <snow colour="214,224,255" cover="0.66" bare="0.46" flat="0.35" from="-4" full="-45"/>
     <coast start="0.29" ragged="0.7" width="0.07" beach="236,180,124" strength="0.45"/>
     <grade saturation="1.04" contrast="1.04" lift="0.065" gain="1.0" cast="1.22,0.99,0.78" dark="0.68,0.8,1.85" depth="1.34"/>
     <sea near="22,52,82" nearCover="0.82" deep="15,30,60" deepCover="0.94" surf="250,220,184" surfStrength="0.85" swell="0.2" reach="0.12" waves="0.25" glint="255,190,110" glintStrength="1.0" graded="0"/>
@@ -129,6 +131,7 @@
     <mountains tiles="28" h2="0" h3="0.3" h4="1.05" h5="1.2" bareInWoods="1"/>
     <foot colour="38,40,70" strength="0.24" far="0.12" level="5"/>
     <dust colour="228,218,226" strength="0.2" flat="1" small="0.8" high="0.3"/>
+    <snow colour="250,252,255" cover="0.88" bare="0.46" flat="0.35" from="-4" full="-45"/>
     <coast start="0.29" ragged="0.7" width="0.06" beach="240,232,214" strength="0.4"/>
     <grade saturation="0.98" contrast="0.9" lift="0.075" gain="0.95" cast="1.03,1,0.98" dark="0.84,0.95,1.26" depth="1.12"/>
     <sea near="52,88,126" nearCover="0.95" deep="36,55,84" deepCover="0.95" surf="236,246,250" surfStrength="1" swell="0.14" reach="0.16" waves="0.1" graded="0"/>
@@ -196,6 +199,7 @@
     <hills tiles="21" h1="0.3" h2="0.8" h3="1" h4="1" h5="1" bareInWoods="0"/>
     <mountains tiles="25" h2="0" h3="0.3" h4="1.05" h5="1.2" bareInWoods="1"/>
     <foot colour="70,48,30" strength="0.22" far="0.1" level="5"/>
+    <snow colour="255,252,242" cover="0.88" bare="0.46" flat="0.35" from="-4" full="-45"/>
     <coast start="0.29" ragged="0.7" width="0.05" beach="62,42,28" strength="0.75"/>
     <grade saturation="0.84" contrast="1.13" lift="0" gain="0.97" cast="1.06,1,.87" dark="1.06,.97,.86" depth="1.2"/>
     <sea graded="0" near="128,140,138" nearCover="0.95" deep="92,106,114" deepCover="0.95" surf="214,196,156" surfStrength="0.5" swell="0.16" reach="0.35" lines="62,76,82" linesStrength="0.62" linesPerTile="13"/>

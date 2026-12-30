@@ -218,6 +218,17 @@ namespace RimMandrake.Biomes
         }
     }
 
+    /// <summary>The thin snow on the cold land of the planet. PURE.</summary>
+    public static class RM_ThinSnow
+    {
+        /// <summary>0 where the mean temperature of a tile is at `from` or warmer, 1 where it is at `full` or colder, with a soft rise between them.</summary>
+        public static float Cold(float mean, float from, float full)
+        {
+            float x = Math.Max(0f, Math.Min(1f, (from - mean) / Math.Max(0.1f, from - full)));
+            return x * x * (3f - 2f * x);
+        }
+    }
+
     /// <summary>Smooth noise of a place, the same on every machine: the bends of rivers and roads. PURE.</summary>
     public static class RM_PlaceNoise
     {

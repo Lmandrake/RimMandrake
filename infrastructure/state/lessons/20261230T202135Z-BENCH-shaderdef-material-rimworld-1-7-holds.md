@@ -1,0 +1,3 @@
+A ShaderDef material of RimWorld 1.7 holds at most 512 bytes of numbers (32 vec4 in MaterialUniforms, Waylith.Rendering.MaterialLayout.MaxUniformBytes) and 16 textures. One vec4 more compiles in OpenGL and builds, but in the game every such material is drawn pink, and Player.log says only 'ERROR [Vulkan] uniformSize'. Count the vec4 before you add one, and put a number in a free fourth place (.w) of another. t_every_shader_gets_its_numbers of selftest_world_map_looks.py counts them for the world looks.
+item: RIMMANDRAKE_WORLD_MAP_A_THIN_DUSTING_OF_SNOW_COMES_BACK
+home: skills/rimworld-modding/references/project-engine-facts.md
