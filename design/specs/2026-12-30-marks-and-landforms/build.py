@@ -9,6 +9,7 @@ Writes: table.csv, called_out_tiles.csv, landform_tiles.csv, counts.json (into t
         --maps the drawn maps of the plan into <folder>, and with --island-maps the maps of the two salt seas with the islands.
 Changes no planet and no save. Every choice is a function of the tile number: the same input gives the same output.
 """
+import argparse
 import collections
 import csv
 import json
@@ -419,14 +420,20 @@ def fits_today(w, kind, is_landmark, idea, shapes):
     return 0
 
 
-def option(name, default=None):
-    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+def options():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--planet", metavar="FOLDER", default=os.path.join(HERE, "planet_walk_2026-12-30"), help="the planet dump to read")
+    ap.add_argument("--out", metavar="FOLDER", default=HERE, help="where the tables go")
+    ap.add_argument("--maps", metavar="FOLDER", help="draw the maps of the plan into it")
+    ap.add_argument("--island-maps", metavar="FOLDER", help="draw the two seas before and after the islands into it")
+    return ap.parse_args()
 
 
 def main():
-    out_dir = option("--out", HERE)
+    opt = options()
+    out_dir = opt.out
     os.makedirs(out_dir, exist_ok=True)
-    w = World(option("--planet", os.path.join(HERE, "planet_walk_2026-12-30")))
+    w = World(opt.planet)
     T = w.T
     mu = collections.Counter(m for t in T.values() for m in t.mutators)
     lm = collections.Counter(t.landmark[0] for t in T.values() if t.landmark)
@@ -578,12 +585,12 @@ def main():
         json.dump(counts, fh, indent=1, sort_keys=True)
     print(json.dumps({k: v for k, v in counts.items() if k != "per_biome"}, indent=1))
 
-    if "--maps" in sys.argv:
+    if opt.maps:
         import maps
-        maps.draw(w, shapes, called, option("--maps"))
-    if "--island-maps" in sys.argv:
+        maps.draw(w, shapes, called, opt.maps)
+    if opt.island_maps:
         import maps
-        maps.draw_islands(w, shapes, islands, option("--island-maps"))
+        maps.draw_islands(w, shapes, islands, opt.island_maps)
 
 
 if __name__ == "__main__":
