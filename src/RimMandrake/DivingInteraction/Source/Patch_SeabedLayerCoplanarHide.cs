@@ -34,8 +34,8 @@ namespace RimMandrake.DivingInteraction
         public static bool HiddenByCoplanarSelection(WorldDrawLayer layer)
         {
             PlanetLayer mine = layer.planetLayer, selected = PlanetLayer.Selected;
-            if (mine == null || selected == null || mine == selected) return false;
-            bool twinSelected = SameSphere(mine, selected);
+            if (mine == null || mine == selected) return false;
+            bool twinSelected = selected != null && SameSphere(mine, selected);
             bool surface = mine.IsRootSurface || Find.WorldGrid?.Surface == null || !SameSphere(mine, Find.WorldGrid.Surface);   // no surface on its sphere: nothing to stand down for
             return RM_SharedSphereKernel.StandsDown(false, twinSelected, surface);
         }
