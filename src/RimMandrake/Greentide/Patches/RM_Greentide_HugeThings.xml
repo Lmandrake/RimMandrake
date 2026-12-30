@@ -25,7 +25,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>16</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -81,7 +81,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>11.5</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -128,7 +128,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>11</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -183,7 +183,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>10.5</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -236,7 +236,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>10</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -285,7 +285,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>7.5</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -321,7 +321,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>7.5</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -369,7 +369,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>7.5</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -425,7 +425,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>7.5</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -477,7 +477,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>7</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
@@ -522,7 +522,7 @@
       <value>
         <li Class="RimMandrake.HugeThings.RM_HugePlantExtension" MayRequire="mandrake.rm.hugethings">
           <measuredSize>7</measuredSize>
-          <spacing>0.6</spacing>
+          <spacing>0.45</spacing>
           <underCrownMaxSize>5</underCrownMaxSize>
           <solidTrunk>false</solidTrunk>
           <variants>
