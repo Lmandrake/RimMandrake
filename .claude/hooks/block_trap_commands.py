@@ -29,7 +29,8 @@ Refuses (exit 2, reason on stderr):
   store-grep      a recursive search of a whole transcript store (~/.claude, ~/.claude/projects, ~/.codex*[/sessions])
                   or of the whole home by a search that runs many threads: `grep` typed as the command word (the Claude
                   shell's ugrep, 14 threads), `ugrep`, `rg`. On 2026-12-27 two of them (one 19 minutes) held 26 threads
-                  in disk wait on stevedesktop: load 45 of 18 CPUs, CPU pressure 1%, disk pressure 93%.
+                  in disk wait on stevedesktop: load 45 of 18 CPUs, CPU pressure 1%, disk pressure 93%. On 2026-12-29 two
+                  `rg --files` (one over the whole home, 150 s) stood with load 50 there; a list of files counts as a search.
   history-search  `git log -S` / `-G` (or `git grep` over `git rev-list`) in this repo or HanSolo over a folder, a design page
                   or the whole tree. On 2026-12-28 a run read the text of every past version so for 40 minutes to learn who
                   detonated a place, and found nothing: the answer stood on a page under another name. `./lore` finds by
@@ -340,7 +341,7 @@ def store_grep(command, remote=False):
         if ONE_THREAD.search(" ".join(args)):
             continue
         plain = [a for a in args if not a.startswith("-")]
-        if not {"-e", "-f", "--regexp", "--file"} & set(args):
+        if not {"-e", "-f", "--files", "--regexp", "--file"} & set(args):
             plain = plain[1:]                                   # the first plain word is the pattern
         if any(STORE.fullmatch(a) for a in plain):
             return True

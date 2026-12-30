@@ -76,6 +76,8 @@ RED = [
     ("store-grep", "n=$(grep -Rc pat \"$HOME/.codex/sessions\" | wc -l)"),
     ("store-grep", "grep -r pat ~"),
     ("store-grep", "timeout 60 rg -l pat ~/.codex_art2_w1/sessions"),
+    ("store-grep", "rg --files ~ 2>/dev/null"),
+    ("store-grep", "ssh stevedesktop-wsl 'rg --files -g AGENTS.md /home/mandrake'"),
     ("store-grep", "ssh u@host 'cd /x; rg pat ~/.claude/projects/'"),
 ]
 GREEN = [
