@@ -53,6 +53,7 @@ RAGGED = 3.0                         # steps that the border of the Rot wanders 
 TONGUE = 8.0                         # steps that a tongue of ice or blue desert reaches into the other
 SLIME_TILES, SUMP_TILES, CAULDRON_TILES = 250, 150, 400
 BEND, BEND_SIZE = 4.2, 13.0          # degrees that a border of the dusk is pushed to the side, and the size of a bend
+SMALL_BEND, SMALL_BEND_SIZE = 2.6, 5.0                            # the same for the small bends on the big ones
 DUSK_BELT = (72.0, 80.0, 104.0, 112.0)                            # the bends begin, are whole, are whole, and end here
 EDGE = (90.3, 2.2)                   # degrees: the Abyss begins at the first, and up to twice the second farther in
 SCRAP = 9                            # a scrap of so few tiles in the belt is no place either
@@ -463,7 +464,7 @@ def slime_and_sump(p):
 def bend(p):
     """Along the edge of night no border runs like a ruler: each tile takes the ground that lies a little to its side, and the side turns
     slowly from place to place. Towns, rivers, marked places and the seas stay; the Cauldron, which is narrow, gives away only its edge."""
-    move = [noise("bend %s" % x, BEND_SIZE) for x in "abc"]
+    move = [(noise("bend %s" % x, BEND_SIZE), noise("small bend %s" % x, SMALL_BEND_SIZE)) for x in "abc"]
     home = towns(p)
     lived = {n for t in home for n in p.ring(t, 1)}
     soft = (WASTES, ABYSS, ICE, BLUE, ROT, SLIME, SUMP, "RM_Cauldron") + DRY
@@ -476,7 +477,7 @@ def bend(p):
         arc = p.arc(t)
         whole = min(1.0, (arc - a) / (b - a), (d - arc) / (d - c))
         v = np.array(p.geom.vec[t], dtype=float)
-        v = v + math.radians(BEND) * whole * 1.6 * np.array([m(p.geom.vec[t]) for m in move])
+        v = v + 1.6 * whole * np.array([math.radians(BEND) * big(p.geom.vec[t]) + math.radians(SMALL_BEND) * small(p.geom.vec[t]) for big, small in move])
         there = p.tiles[ids[int(np.argmax(vec @ (v / np.linalg.norm(v))))]].biome
         if there == ABYSS and arc < EDGE[0] + EDGE[1] * (1 + edge(p.geom.vec[t])):
             there = ROT
@@ -517,7 +518,7 @@ def specks(p, first):
             if (s.biome in may and m[t]["patch"] <= least and not s.rivers and t not in stay and (t not in lived or m[t]["patch"] == 1)
                     and any(was[n].biome != p.tiles[n].biome for n in p.ring(t, 1))):
                 small.add(t)
-        q = fill(p, small, hard, doc["fill_from"], m)
+        q = fill(p, small, hard, doc["fill_from"] + [SLIME, SUMP], m)
         if all(q.tiles[t] == p.tiles[t] for t in small):
             break
         p = q
