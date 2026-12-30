@@ -1,0 +1,11 @@
+You did not make these pictures. They show two views (A = the forest view, B = the coast view) of the world map of a science-fiction desert-world video game.
+Pictures 1 and 2 = views A and B as the game draws them TODAY. The owner says of them: "they look a bit cartoonish right now" and wants MUCH better.
+Pictures 3 and 4 = a new SATELLITE look, composed offline from texture files as the game would draw them (3 = view A, 4 = view B).
+Pictures 5 and 6 = a new LOW SUN look, composed offline in the same way (5 = view A, 6 = view B). Thin dirt roads are thin and pale on purpose.
+These four are proofs that the look is possible in the game with textures on a globe of tiles; they are not finished art. Settlement marks with black outlines, the white map names, the dark panel and the whole sea are the game's own and the same as today on purpose: do not judge them. Hills in the west of view B are true in the map data (today the game hides them under the lake icons), so do not count them as a fault.
+For EACH of the two pairs answer:
+1. LESS CARTOONISH THAN TODAY? YES or NO, and the main reason in one sentence.
+2. MAP KEPT? Do rivers, roads, coast and regions stand where they stand today? Name each clear loss.
+3. FAULTS a careful owner would see at once, with the place in the picture, and for each: SERIOUS or SMALL.
+4. PASS or FAIL as a proof to show the owner beside a painting of the same direction. FAIL only if the owner would think worse of the direction because of it.
+Judge hard. Do not be polite.

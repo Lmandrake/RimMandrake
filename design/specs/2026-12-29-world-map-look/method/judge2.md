@@ -1,0 +1,54 @@
+### Pair 1: SATELLITE ([03_real_sat_fever.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/03_real_sat_fever.jpg) & [04_real_sat_red.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/04_real_sat_red.jpg))
+Compared against today: [01_today_fever.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/01_today_fever.jpg) & [02_today_red.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/02_today_red.jpg).
+
+1. **LESS CARTOONISH THAN TODAY?**
+   **YES.** It replaces flat hex-washed color zones, paper-craft mountain cones, thick black-outlined ribbon roads, and jagged rivers with crisp aerial rock relief, dense forest canopy, and organic river/road paths that genuinely read like satellite imagery.
+
+2. **MAP KEPT?**
+   Overall coastline, every river/tributary course, every road route, and the broad biome regions stand in the right places, with these clear losses:
+   - **Lakes and ponds are gone:** Nearly all blue ponds along the western/southern edges of Fever Wood in View A and the ~25–30 blue lakes across the western plains and northern woods of View B disappear completely or turn into unrecognizable grey/olive smudges (not counting the newly exposed hills in west View B).
+   - **Two top-left coastal islands lost (View A):** The two pale hexagonal coastal tiles in the top-left bay of [01_today_fever.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/01_today_fever.jpg) (one SW of the red skull icon, one at the far-left edge) are erased.
+   - **Ruins swallowed by terrain:** The two geometric ancient-ruin complexes inside Fever Wood (View A, center below "ver" and SE below "od") are reduced to barely visible olive smudges, and the ruin structure on the red east-coast headland of View B (east of the upper green leaf) is nearly lost.
+   - **Dirt roads visually lost in places:** The routes exist, but the thin brown tracks nearly disappear against matching tan terrain—especially the NE branch going from the top-left cyan bird junction to the top edge in View B, the SW branch near the bottom info panel in View B, and the western desert loop around the purple dome in View A.
+   - **Special red landmarks lost their shapes:** The glowing red V-chasms (View A bottom-center; View B top-right) and the red spiral crater (View B center-right, at the end of the river) dissolve into messy red smears.
+
+3. **FAULTS**
+   - **SERIOUS — Spray-painted red biomes on snow-white mountains (View B east coast: large headland east of upper green leaf, coastal bird headland, Cratercrown, and bottom-left above the panel; View A bottom-center):** Saturated brick-red color cuts abruptly across stark chalk-white/grey mountain ridges like airbrushed paint, and the white coastal peaks read like snow-covered Alps despite the 98°F desert-world climate. The red chasm landmarks (View A bottom-center, View B top-right) look like crude bright-red worm lines sitting on translucent red stains.
+   - **SERIOUS — Missing lakes plus distracting black holes and polka-dot stamps (both views):** Cave/chasm features render as stark pitch-black circular holes punched into rock and canopy (View A: NE grey slab, eastern forest, SE near cyan bird, south-center mountain; View B: north-center forest near upper green leaf, bottom-left above "w"). Hot-spring/geyser clusters render as bizarre, artificial rings of 6–7 dark teal-black polka dots (View A: bottom-center between rivers; View B: top-center near river fork, top-right hills, and just south of the coastal cyan bird).
+   - **SERIOUS — Violent scale clash and pasted-together biome seams (View A NE corner and south-center; View B center-west):** In View A's NE corner, colossal Sahara-sized dune waves (each ridge dwarfing nearby rivers and tree crowns) smash abruptly into a stark, cool-white rocky slab that looks like plaster or limestone; in View A south-center (above the red smear), an isolated white alpine ridge sits pasted over green forest with soft feathered edges; in View B center-west, an unnatural, sharp-edged mustard-yellow stripe snakes vertically down the forest border.
+   - **SERIOUS — Washed-out, chalky daylight flatness and low dirt-road legibility (View A west half; View B west and central ridges):** Bleached beige-grey mountains lack warmth and desert atmosphere, and thin tan dirt roads vanish into matching tan mountains (View A west; View B top-left and bottom-left), hurting map readability.
+   - **SMALL — Muddy smeared diagonal band through Fever Wood (View A, top-center to green leaf icon):** The wide olive-brown river/valley reads like a flat, blurry brown smudge dragged across crisp trees, and the abrupt brown patch on the main left river (just south of "F") looks like a texture glitch.
+   - **SMALL — Awkward flat canyon squiggles & subtle canopy seams (View A west slopes above purple dome and south/SE Fever Wood; View B west):** Tiny dark S-shaped fissure stamps sit flat on realistic 3D rock slopes, and Fever Wood shifts abruptly from olive-green to blue-teal canopy along its southern edge.
+
+4. **PASS or FAIL?**
+   **PASS.** Despite real, glaring unfinished-asset bugs (missing lakes, polka-dot/black-hole stamps, harsh red/white/yellow biome seams, faint dirt roads), [03_real_sat_fever.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/03_real_sat_fever.jpg) and [04_real_sat_red.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/04_real_sat_red.jpg) clearly prove the tile globe can deliver crisp, readable, photographic satellite terrain—an owner would want those specific seams and icons fixed, not reject the Satellite direction.
+
+---
+
+### Pair 2: LOW SUN ([05_real_lowsun_fever.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/05_real_lowsun_fever.jpg) & [06_real_lowsun_red.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/06_real_lowsun_red.jpg))
+Compared against today: [01_today_fever.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/01_today_fever.jpg) & [02_today_red.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/02_today_red.jpg).
+
+1. **LESS CARTOONISH THAN TODAY?**
+   **YES.** The sculpted, raking-light terrain relief, forested canopy, and natural rivers/roads completely eliminate the flat board-game icons and thick black-outlined cartoon ribbons of today's map.
+
+2. **MAP KEPT?**
+   Same underlying map fidelity as Satellite—coast, river courses, road routes, and broad regions stay in place—with every clear loss from Satellite **plus** worse visibility losses from crushed shadows:
+   - **Lakes and ponds are gone** across both View A (around Fever Wood) and View B (the ~25–30 western lakes and northern ponds), with View B's western lake sites turning into dark, mold-like blotches rather than water.
+   - **Two top-left coastal islands lost** in View A's top-left bay.
+   - **Ruins completely obliterated:** Both ancient building complexes inside Fever Wood (View A) are swallowed entirely by near-black forest shadow; the east-coast headland ruin in View B is barely a muddy brown mark.
+   - **Dirt roads and dark-blue rivers lose legibility:** The top-left NE dirt branch in View B is nearly invisible, the bottom-left SW dirt branch near the info panel practically vanishes into black ridge shadows, and dark-blue rivers in southern View A and central View B lose contrast against ink-black canopy shadows.
+   - **Red landmarks degraded** into crude red smears with a thin red squiggle (View A bottom-center; View B top-right and center-right).
+
+3. **FAULTS**
+   - **SERIOUS — Crushed near-black forest shadows destroying readability (View A lower half and southern/SE Fever Wood; View B center forest, bottom-left river corridor, and top-right hills):** Heavy low-sun contrast turns large stretches of forest into murky, ink-black sludge speckled with harsh bright-green dots, burying ruins, hiding the green settlement icon in View A, and swallowing dark-blue rivers and dirt roads.
+   - **SERIOUS — Blurry, waxy, clay-like mountains in View B (center-east ridges directly below upper green leaf, around middle coastal road loop, and south-center mountain in View A):** Unlike the sharp rocky crags in the Satellite pair, the pale grey-beige mountain ridges under low-sun shading lose crisp rock detail and read like soft, smeared, out-of-focus plasticine or melted wax.
+   - **SERIOUS — Broken lighting/color coherence across biomes (View A NE corner; View B middle-left and east coast):**
+     - In View A NE, hyper-lit golden sunset dunes (glaringly out of scale) slam directly into a dead, cold, unlit lavender-grey rocky slab, looking like two different worlds glued together.
+     - In View B middle-left (just above the "w" of "ew Horn"), a glaring, blurry translucent orange smudge floats awkwardly over cold grey hills like a broken texture overlay.
+     - Along View B's east coast (large headland, coastal bird, Cratercrown), low-sun saturation turns the abrupt red terrain seam into lurid, oversaturated blood-orange/rust paint poured over blurry grey clay peaks.
+   - **SERIOUS — Dark green-black "mold/mildew" blotches across View B's western hills (View B left third, from top-left down to "ew"):** Subtle terrain/lake hollows darken under the heavy contrast into ugly dark greenish-black spots and speckles peppering the pale grey hills.
+   - **SERIOUS — Shared asset/biome faults (both views):** All missing lakes, stark pitch-black circular cave holes (View A NE slab and eastern woods; View B north-center woods and bottom-left above "w"), unnatural dark polka-dot clusters (View A bottom-center; View B top-center, top-right, and below coastal bird), vertical mustard-yellow stripe in View B center-west, and fake red worm-line smears at the red chasms.
+   - **SMALL — Muddy smeared diagonal ribbon & flat canyon squiggles (View A center-north to green leaf and western desert slopes; View B west):** Same blurry brown diagonal band across Fever Wood, abrupt brown patch on View A's left river, and flat S-shaped canyon stamps sitting on shadowed slopes.
+
+4. **PASS or FAIL?**
+   **FAIL.** While the warm golden western mountains of [05_real_lowsun_fever.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/05_real_lowsun_fever.jpg) show why the direction sounds exciting, the pair as a whole—especially [06_real_lowsun_red.jpg](file:///home/mandrake/.seat-tmp/BENCH/rm-picture-judge-972qw0iv/06_real_lowsun_red.jpg)—would make a careful owner actively **think worse of the Low Sun direction**: the worst failures (crushed ink-black forests ruining readability, waxy blurry mountains, lurid red cliffs, cold unlit slabs colliding with orange smears, and moldy-looking western hills) look like consequences of pushing raking low-sun lighting onto a multi-biome tile map, not harmless unfinished-art rough edges.

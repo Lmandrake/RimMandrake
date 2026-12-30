@@ -1,0 +1,732 @@
+{
+ "_doc": "The landform sheets of every look: Textures/World/Looks/<Look>/Landforms/<sheet>. One layout for all looks. grid = cells on a side; cell counts from 0, left to right, then top to bottom, as the picture is seen. Written by method/forms.py; do not edit by hand.",
+ "grid": 4,
+ "cell_px": 512,
+ "sheets": [
+  "RM_Landforms_A",
+  "RM_Landforms_B",
+  "RM_Landforms_C",
+  "RM_Landforms_D",
+  "RM_Landforms_E"
+ ],
+ "landmarks": {
+  "Cavern": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 6,
+    "form": "cave_a",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 7,
+    "form": "cave_b",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "Valley": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 2,
+    "form": "valley",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 15,
+    "form": "valley_b",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 12,
+    "form": "canyon",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_Cenotes": [
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 2,
+    "form": "sinkhole_lakes",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 4,
+    "form": "three_ponds",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 9,
+    "form": "pool_chain",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "Oasis": [
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 5,
+    "form": "pool_crooked",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 6,
+    "form": "pool_round",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 7,
+    "form": "pool_forked",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 8,
+    "form": "pool_ledge",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 9,
+    "form": "pool_chain",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 10,
+    "form": "pool_islands",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 11,
+    "form": "pool_hidden",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "Cliffs": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 10,
+    "form": "cliffs_a",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 11,
+    "form": "cliffs_b",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "Ruins": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 8,
+    "form": "ruins_a",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 9,
+    "form": "ruins_b",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "DryLake": [
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 15,
+    "form": "dry_lake",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 0,
+    "form": "dry_lake_salt",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_DryRiver": [
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 13,
+    "form": "dry_river",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 14,
+    "form": "dry_river_forked",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_JaggedRocks": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 12,
+    "form": "jagged_a",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 13,
+    "form": "jagged_b",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "Chasm": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 14,
+    "form": "chasm",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 1,
+    "form": "gorge",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "TerraformingScar": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 5,
+    "form": "pit_scar",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RUT_ComplexStructures": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 0,
+    "form": "complex",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AncientGarrison": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 1,
+    "form": "garrison",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "Dunes": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 2,
+    "form": "dunes",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AncientHeatVent": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 3,
+    "form": "heat_vent",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_GravelBeach": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 4,
+    "form": "gravel_beach",
+    "keeps_own_colour": false,
+    "coast": true
+   }
+  ],
+  "VEE_SerpentineCanyons": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 5,
+    "form": "serpentine",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_MeteorCrater": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 6,
+    "form": "meteor_crater",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 4,
+    "form": "crater",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "CoastalIsland": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 7,
+    "form": "islet",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "VEE_SaltPlains": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 8,
+    "form": "salt_plain",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AncientWarehouse": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 9,
+    "form": "warehouse",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_PebbleDunes": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 10,
+    "form": "pebble_dunes",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_DustBowl": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 11,
+    "form": "dust_bowl",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_StagnantRivulet": [
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 1,
+    "form": "reed_ponds",
+    "keeps_own_colour": true,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_A",
+    "cell": 9,
+    "form": "pool_chain",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "Archipelago": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 12,
+    "form": "archipelago",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "Crevasse": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 13,
+    "form": "crevasse",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AncientChemfuelRefinery": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 14,
+    "form": "refinery",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_QuicksandDunes": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 15,
+    "form": "quicksand",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "Bay": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 0,
+    "form": "bay",
+    "keeps_own_colour": true,
+    "coast": true
+   }
+  ],
+  "Hollow": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 3,
+    "form": "hollow",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "ToxicLake": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 1,
+    "form": "toxic_lake",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "VEE_RockRidge": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 2,
+    "form": "rock_ridge",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "Harbor": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 3,
+    "form": "harbor",
+    "keeps_own_colour": true,
+    "coast": true
+   }
+  ],
+  "IceDunes": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 4,
+    "form": "ice_dunes",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_SulfuricLake": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 5,
+    "form": "sulfur_lake",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "AbandonedColonyTribal": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 6,
+    "form": "tribal_huts",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "FrozenRuins": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 7,
+    "form": "frozen_ruins",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_FleshPits": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 8,
+    "form": "flesh_pits",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RSW_Sarlacc": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 9,
+    "form": "sarlacc",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RM_TarLakes": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 10,
+    "form": "tar_lakes",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "RSW_DeadSarlacc": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 11,
+    "form": "dead_sarlacc",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AncientQuarry": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 12,
+    "form": "quarry",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_AlluvialFan": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 13,
+    "form": "alluvial_fan",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_CactusFields": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 14,
+    "form": "cactus_fields",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_QuicksandPits": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 15,
+    "form": "quicksand",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RM_QuicksandPits": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 15,
+    "form": "quicksand",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_StoneForest": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 15,
+    "form": "stone_forest",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AncientInfestedSettlement": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 0,
+    "form": "infested_settlement",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RM_MagmaticQuagmire": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 1,
+    "form": "magma_quagmire",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "VEE_RelictDelta": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 2,
+    "form": "relict_delta",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "AncientLaunchSite": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 3,
+    "form": "launch_site",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AncientSmokeVent": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 4,
+    "form": "smoke_vent",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AncientToxVent": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 5,
+    "form": "tox_vent",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "HotSprings": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 6,
+    "form": "hot_springs",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "Plateau": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 7,
+    "form": "plateau",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_ContaminatedReservoir": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 8,
+    "form": "contaminated_reservoir",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "VEE_RedDesert": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 9,
+    "form": "red_desert",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "AbandonedColonyOutlander": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 10,
+    "form": "abandoned_colony",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "Basin": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 11,
+    "form": "basin",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "LavaCrater": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 12,
+    "form": "lava_crater",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "LavaLake": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 13,
+    "form": "lava_lake",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "RUT_GapingDoom": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 14,
+    "form": "gaping_doom",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "VEE_CraterLake": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 15,
+    "form": "crater_lake",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "VEE_ResurgentCaldera": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 12,
+    "form": "lava_crater",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ],
+  "VEE_ToxicCrater": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 1,
+    "form": "toxic_lake",
+    "keeps_own_colour": true,
+    "coast": false
+   }
+  ]
+ }
+}

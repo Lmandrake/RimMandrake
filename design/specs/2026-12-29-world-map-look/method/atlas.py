@@ -1,0 +1,42 @@
+"""atlas.py <style> <Look>: lays the drawn landforms on the five final sheets -> $WLOOK/ship/<Look>/Landforms/*.png.
+Sources, first match wins: tex/<Look>_Land_<sheet letter>.png (4 x 4 as drawn), then the older 3 x 3 sheets of the first trial."""
+import sys, os, cv2, numpy as np
+from forms import SHEETS
+from cutout import alpha_of
+st, look = sys.argv[1:3]; G, C = 4, 512
+OLD = {}   # form -> (3 x 3 sheet, cell); a form not drawn yet borrows its nearest neighbour
+def old(n, names):
+    for i, f in enumerate(names.split()):
+        for g in f.split(','): OLD[g] = (n, i)
+old('RM_Sheet', 'lake reed_ponds sinkhole_lakes canyon dry_river dry_lake cave_a,cave_b pit_scar,quarry hollow,basin')
+old('RM_Sheet2', 'crescent_lake three_ponds ruins_a,ruins_b,garrison,complex gorge,chasm,serpentine,crevasse dry_river_forked,relict_delta dry_lake_salt,salt_plain valley,valley_b cave_x crater,meteor_crater')
+old('RM_Sheet3', 'pool_crooked pool_round pool_x pool_forked pool_ledge pool_chain pool_y pool_islands pool_hidden')
+OLD['cave_b'] = ('RM_Sheet2', 7); OLD['dust_bowl'] = ('RM_Sheet', 5)
+def cells(a, n):
+    h = a.shape[0] / n
+    return [a[round(r*h):round((r+1)*h), round(c*h):round((c+1)*h)] for r in range(n) for c in range(n)]
+def put(cell):   # centre the form in a 512 px cell, at its drawn size, with a clear rim so that no neighbour bleeds in at a distance
+    al = cell[..., 3]; ys, xs = np.where(al > 40); out = np.zeros((C, C, 4), np.float32)
+    if len(ys) < 50: return out
+    c = cell[ys.min():ys.max()+1, xs.min():xs.max()+1].astype(np.float32); m = max(c.shape[:2]); lim = C - 72
+    if m > lim: p = c.copy(); p[..., :3] *= p[..., 3:]/255; p = cv2.resize(p, None, fx=lim/m, fy=lim/m, interpolation=cv2.INTER_AREA); p[..., :3] /= np.maximum(p[..., 3:]/255, 1e-3); c = np.clip(p, 0, 255)
+    y, x = (C-c.shape[0])//2, (C-c.shape[1])//2; out[y:y+c.shape[0], x:x+c.shape[1]] = c; return out
+def bleed(o):    # colour under clear pixels comes from the form, so that small mips show no dark rim
+    f = (o[..., 3] > 30).astype(np.float32)[..., None]; rgb = o[..., :3]*f; acc = rgb.copy(); w = f.copy()
+    for s in (3, 9, 27, 81):
+        n = cv2.GaussianBlur(rgb, (0, 0), s); d = cv2.GaussianBlur(f, (0, 0), s).reshape(f.shape); k = w < .02; acc = np.where(k & (d > 1e-3), n/np.maximum(d, 1e-3), acc); w = np.where(k & (d > 1e-3), 1, w)
+    return np.dstack([acc, o[..., 3]])
+os.makedirs(f'ship/{look}/Landforms', exist_ok=True); src = {}; done = 0
+for s, fs in SHEETS.items():
+    p = f'tex/{look}_Land_{s[-1]}.png'; new = cells(alpha_of(p), 4) if os.path.exists(p) else None; out = np.zeros((G*C, G*C, 4), np.float32); miss = []
+    for i, f in enumerate(fs):
+        cell = None
+        if new is not None and (new[i][..., 3] > 128).mean() > .01: cell = new[i]
+        elif f in OLD:
+            n, k = OLD[f]; q = f'ship/{st}/{n}.png'
+            if n not in src and os.path.exists(q): src[n] = cells(cv2.imread(q, -1), 3)
+            if n in src: cell = src[n][k]; miss.append(f + '*')
+        if cell is None: miss.append(f); continue
+        r, c = divmod(i, G); out[r*C:(r+1)*C, c*C:(c+1)*C] = put(cell); done += 1
+    cv2.imwrite(f'ship/{look}/Landforms/{s}.png', np.clip(bleed(out), 0, 255).astype(np.uint8)); print(look, s, 'old or borrowed (*) and missing:', ' '.join(miss) or 'none')
+print(look, 'cells filled', done, 'of', sum(map(len, SHEETS.values())))
