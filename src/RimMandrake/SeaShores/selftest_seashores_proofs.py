@@ -146,6 +146,13 @@ def island_judge():
     check("harbors: docks in the sea and a house: clean", faults({deep: wet, "Bridge": dock}, "Old harbor", things=house, shape="harbor") == [])
     bad("docks far inland", faults({deep: sea, "Bridge": [(x, 60) for x in range(40, 90)]}, "Old harbor", things=house, shape="harbor"), "0 dock cells")
     bad("no house", faults({deep: wet, "Bridge": dock}, "Old harbor", shape="harbor"), "no house")
+    far = {"Building": [(100, 100, 1, 1)]}
+    bad("a dock that joins no house", faults({deep: wet, "Bridge": dock}, "Old harbor", things=far, shape="harbor"), "no house is joined")
+    path = [(x, 61) for x in range(16, 100)] + [(99, z) for z in range(62, 100)]
+    check("harbors: a house at the end of a long dirt path from the dock: clean", faults({deep: wet, "Bridge": dock, "PackedDirt": path}, "Old harbor", things=far, shape="harbor") == [])
+    bad("a dirt path with a gap", faults({deep: wet, "Bridge": dock, "PackedDirt": [c for c in path if not 30 <= c[0] < 90]}, "Old harbor", things=far, shape="harbor"), "no house is joined")
+    bad("a hatch that every place of the ship covers", faults(kind="Old vault", things={"AncientHatch": [(60, 60, 3, 3)]}), "over the marked place")
+    bad("a dock across the ship's ground", faults({deep: sea, "Bridge": [(x, 60) for x in range(4, 70)], "Soil": isle}, "Old harbor", things={"Building": [(70, 60, 1, 1)]}), "over the marked place")
     check("islands: animals on the land: clean", faults(animals=(9, 0)) == [])
     bad("an animal in the deep water", faults(animals=(9, 1)), "1 of 9 animals")
     bad("a logged exception", faults(errors=["Error in GenStep"]), "the game logged")

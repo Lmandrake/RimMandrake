@@ -23,10 +23,23 @@ def parse_without_toxic_gas_comp(source, *args, **kwargs):
     return tree
 
 
-def without_class(root):
-    """The defNames that stand on BuildingNaturalBase itself and name no thingClass."""
-    return [t.findtext("defName") for t in root.iter("ThingDef")
-            if t.get("ParentName") == "BuildingNaturalBase" and t.get("Abstract", "").lower() != "true" and t.find("thingClass") is None]
+def without_class(*roots):
+    """The defNames that stand on BuildingNaturalBase, directly or through parents of these roots, and name no thingClass."""
+    things = [t for root in roots for t in root.iter("ThingDef")]
+    named = {t.get("Name"): t for t in things if t.get("Name")}
+    out = []
+    for thing in things:
+        if thing.get("Abstract", "").lower() == "true":
+            continue
+        t, seen = thing, set()
+        while t is not None and t.find("thingClass") is None:
+            parent = t.get("ParentName")
+            if parent == "BuildingNaturalBase":
+                out.append(thing.findtext("defName"))
+                break
+            t = None if parent in seen else named.get(parent)      # a ring of parents ends the walk
+            seen.add(parent)
+    return out
 
 
 def check_classes():
@@ -34,17 +47,18 @@ def check_classes():
                             "<ThingDef ParentName='BuildingNaturalBase'><defName>Good</defName><thingClass>Building</thingClass></ThingDef></Defs>")
     if without_class(planted) != ["Bad"]:
         raise SystemExit("FAIL: a planted def with no thingClass was not found")
-    read, bad = 0, []
-    for path in sorted(SRC.glob("*/*/**/Defs/**/*.xml")):
-        text = path.read_text(encoding="utf-8-sig")
-        if "BuildingNaturalBase" in text:
-            read += 1
-            bad += ["%s (%s)" % (dn, path.relative_to(SRC)) for dn in without_class(ET.fromstring(text.encode("utf-8")))]
-    if VENT_DEFS not in list(SRC.glob("*/*/**/Defs/**/*.xml")) or not read:
+    deep = ET.fromstring("<Defs><ThingDef Name='Base' ParentName='BuildingNaturalBase' Abstract='True'/>"
+                         "<ThingDef ParentName='Base'><defName>Grandchild</defName></ThingDef></Defs>")
+    if without_class(deep) != ["Grandchild"]:
+        raise SystemExit("FAIL: a planted def two steps under BuildingNaturalBase with no thingClass was not found")
+    paths = sorted(SRC.glob("*/*/**/Defs/**/*.xml"))
+    if VENT_DEFS not in paths:
         raise SystemExit("FAIL: the vents file was not read")
+    # every file: a child may stand in a file that never says BuildingNaturalBase
+    bad = without_class(*[ET.fromstring(path.read_text(encoding="utf-8-sig").encode("utf-8")) for path in paths])
     if bad:
         raise SystemExit("FAIL: no thingClass, so no game can start with the mod: %s" % ", ".join(bad))
-    print("PASS: each natural building of %d files names its thingClass" % read)
+    print("PASS: each natural building of %d def files names its thingClass" % len(paths))
 
 
 def main():

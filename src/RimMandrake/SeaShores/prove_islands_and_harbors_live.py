@@ -24,7 +24,8 @@ THE ROWS
 
 AN ISLAND PASSES when the outer EDGE cells of the map are the sea's own water on all four sides, no cell holds another sea's water,
 the game would let the ship come down on a dry rect of 92 by 86 cells (or 86 by 92) with ROOM free cells round it, and the marked place
-stands with no cell in the sea and outside of that rect. A HARBOR PASSES when its docks lie on the sea's own water and join its houses.
+stands with no cell in the sea and outside of that rect and its free cells. A HARBOR PASSES when its docks lie on the sea's own water and
+join its houses.
 """
 import argparse
 import collections
@@ -46,6 +47,7 @@ SHIP = (92, 86)          # cells; design/truestore/the_ship.md
 ROOM = 3                 # free cells on each side of the ship (the game clears 2 round a landing ship)
 EDGE = 6                 # the outer ring of the map that is water on every side
 MIN_DOCK = 9             # cells of dock at the water: one step of a dock, three by three. How long it grows is the game's own draw: 11 to 325 cells read
+OUTPOST = 16             # cells; TileMutatorWorker_Harbor builds its houses in a square of this side and lays the dock's ground up to it
 NO_HARBOR = "Failed to find location for harbor"
 GAME_FINDS_NO_PLACE = ("good central spot", NO_HARBOR)     # errors of map generation that name no step
 FRESH = ("WaterDeep", "WaterShallow")
@@ -82,8 +84,9 @@ def count(s, x, z, w, h):
     return s[z1][x1] - s[z0][x1] - s[z1][x0] + s[z0][x0] if x1 > x0 and z1 > z0 else 0
 
 
-def ship_spot(ok, room=ROOM, ship=SHIP):
-    """The rect (x, z, w, h) nearest to the middle where the ship and its room lie on good cells, or None. ok: sums() of the good cells."""
+def ship_spot(ok, room=ROOM, ship=SHIP, avoid=()):
+    """The rect (x, z, w, h) nearest to the middle where the ship and its room lie on good cells and on none of the rects of avoid, or None.
+    ok: sums() of the good cells."""
     n, best = len(ok) - 1, None
     for w, h in (ship, ship[::-1]):
         W, H = w + 2 * room, h + 2 * room
@@ -91,7 +94,7 @@ def ship_spot(ok, room=ROOM, ship=SHIP):
             for x in range(n - W + 1):
                 if count(ok, x, z, W, H) == W * H:
                     d = (2 * x + W - n) ** 2 + (2 * z + H - n) ** 2
-                    if best is None or d < best[0]:
+                    if (best is None or d < best[0]) and not any(rects_overlap((x, z, W, H), r) for r in avoid):
                         best = (d, (x + room, z + room, w, h))
     return best and best[1]
 
@@ -109,9 +112,9 @@ def near_miss(ok, room=ROOM, ship=SHIP):
     return best[1]
 
 
-def widest_room(ok):
+def widest_room(ok, avoid=()):
     lo = -1
-    while lo < 40 and ship_spot(ok, lo + 1):
+    while lo < 40 and ship_spot(ok, lo + 1, avoid=avoid):
         lo += 1
     return lo
 
@@ -132,15 +135,37 @@ def rects_overlap(a, b):
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
 
 
-def judge_dock(dock, sea, houses):
-    """dock, sea: lists of cells; houses: rects. -> (faults, line)."""
-    faults, docks, s = [], set(dock), set(sea)
-    wet = sum(1 for x, z in docks if any((x + i, z + j) in s for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2)))
+def at_sea(dock, sea):
+    """The dock cells within 2 cells of the sea's water."""
+    s = set(sea)
+    return [(x, z) for x, z in set(dock) if any((x + i, z + j) in s for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2))]
+
+
+def joined_houses(dock, sea, paved, houses):
+    """The house rects within OUTPOST cells of the ground that runs unbroken from the dock at the sea: its planks and the packed dirt."""
+    reached = set(at_sea(dock, sea))
+    left, todo = (set(dock) | set(paved)) - reached, list(reached)
+    while todo:
+        x, z = todo.pop()
+        for c in [(x + i, z + j) for i in (-1, 0, 1) for j in (-1, 0, 1)]:
+            if c in left:
+                left.remove(c)
+                reached.add(c)
+                todo.append(c)
+    return [h for h in houses if any(h[0] - OUTPOST <= x < h[0] + h[2] + OUTPOST and h[1] - OUTPOST <= z < h[1] + h[3] + OUTPOST for x, z in reached)]
+
+
+def judge_dock(dock, sea, houses, paved=()):
+    """dock, sea, paved (packed dirt): lists of cells; houses: rects. -> (faults, line)."""
+    faults, docks = [], set(dock)
+    wet = len(at_sea(dock, sea))
     line = "dock %d cells, %d at the sea, houses %d" % (len(docks), wet, len(houses))
     if wet < MIN_DOCK:
         faults.append("only %d dock cells stand at the sea's water" % wet)
     if not houses:
         faults.append("the harbor has no house")
+    elif wet and not joined_houses(dock, sea, paved, houses):
+        faults.append("no house is joined to the dock")
     return faults, line
 
 
@@ -156,14 +181,21 @@ def judge(row, sea, cells, landable, things, structures, errors, size, animals=(
     dock = cells.get("Bridge", [])
     sea_grid = grid(size, own + dock)
     kind = row["kind"]
-    spot = None
     if row["shape"] == "island":
         faults += edge_faults(sea_grid, size, ground=dict((c, t) for t, cs in cells.items() for c in cs))
-        spot = ship_spot(landable)
-        room = widest_room(landable) if spot else -1
+        place = []          # the rects of the marked place: the ship comes down beside them
+        what = PLACES[kind][0] if kind else None
+        if what == "dock":
+            paved = cells.get("PackedDirt", [])
+            place = [(x, z, 1, 1) for x, z in dock] + joined_houses(dock, own, paved, things.get("Building", []))
+        elif what and what != "pool" and what != "Ore":      # water and ore rock are no ground for a ship by themselves
+            place = structures if what == "structure" else things.get(what, [])
+        spot = ship_spot(landable, avoid=place)
         line.append("land %d" % (size * size - len(own)))
         if spot:
-            line.append("the ship fits at %s with %d free cells round it" % (spot, room))
+            line.append("the ship fits at %s with %d free cells round it" % (spot, widest_room(landable, place)))
+        elif place and ship_spot(landable):
+            faults.append("the ship and %d free cells round it fit only over the marked place" % ROOM)
         else:
             faults.append("the ship and %d free cells round it fit nowhere" % ROOM)
         line.append("animals %d" % animals[0])
@@ -173,7 +205,7 @@ def judge(row, sea, cells, landable, things, structures, errors, size, animals=(
         what, least = PLACES[kind]
         wet = sums(grid(size, own))
         if what == "dock":
-            f, text = judge_dock(dock, own, things.get("Building", []))
+            f, text = judge_dock(dock, own, things.get("Building", []), cells.get("PackedDirt", []))
             faults += f
             line.append(text)
             rects = []
