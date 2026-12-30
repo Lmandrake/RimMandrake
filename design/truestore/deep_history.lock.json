@@ -50,6 +50,12 @@
    "changed": [
     "design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md"
    ]
+  },
+  {
+   "at": "2026-12-30T22:32:51Z",
+   "changed": [
+    "design/RimStarWars/canon_references/rakata/technology/README.md"
+   ]
   }
  ],
  "statements": [
@@ -244,13 +250,13 @@
       "- `ship_slab_hull_lit_band.png`: stepped slabs with large angular signs cut into their tops.",
       "- `ruin_in_snow_bronze_slabs_cyan_light.png`: chamfered bronze blocks, stepped edges, a tapering floor of strips, ribbed drums held in square frames, a tall slit of cyan light in a six-sided block, one small yellow light.",
       "- `rakata_face_front.png`: the high ridged head, eyes on side stalks, a high collar with angular bronze trim.",
-      "- So the one round thing is a sphere or drum, held inside straight slabs."
+      "- `../owner_warlord_in_the_hall_game_render.png` (sent by the user Dec 30 2026, with no words; looks like a Star Wars game render, title not confirmed): the inside of a hall. Thick round pillars of stacked copper drums, each ringed with a band of carved square glyphs; tall dark glass between them; short rows of teal lights in the beams; stone guards with the sword held point down."
      ]
     }
    }
   },
   {
-   "statement": "Some Rakata have hair: long black strands that grow from behind the crown and fall down the back, with the front of the cone bare; most have none. The user's five pictures of their hair, headgear and dress (Dec 30 2026) are in `design/RimStarWars/canon_references/rakata/`, listed under Candidate images of its description.md. [SAID:3234]",
+   "statement": "Some Rakata have hair: long black strands that grow from behind the crown and fall down the back, with the front of the cone bare; most have none. The user's pictures of their hair, headgear, dress and battle plate (Dec 30 2026) are in `design/RimStarWars/canon_references/rakata/`, listed under Candidate images of its description.md. [SAID:3234]",
    "sources": {
     "SAID:3234": {
      "file": "infrastructure/state/said/said.jsonl",

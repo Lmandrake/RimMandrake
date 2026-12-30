@@ -18,6 +18,7 @@ The user gave these five pictures on 2026-12-25, 10:04 AM PST, with these words:
 - `ship_slab_hull_lit_band.png`: stepped slabs with large angular signs cut into their tops.
 - `ruin_in_snow_bronze_slabs_cyan_light.png`: chamfered bronze blocks, stepped edges, a tapering floor of strips, ribbed drums held in square frames, a tall slit of cyan light in a six-sided block, one small yellow light.
 - `rakata_face_front.png`: the high ridged head, eyes on side stalks, a high collar with angular bronze trim.
+- `../owner_warlord_in_the_hall_game_render.png` (sent by the user Dec 30 2026, with no words; looks like a Star Wars game render, title not confirmed): the inside of a hall. Thick round pillars of stacked copper drums, each ringed with a band of carved square glyphs; tall dark glass between them; short rows of teal lights in the beams; stone guards with the sword held point down.
 - So the one round thing is a sphere or drum, held inside straight slabs.
 
 ## The devices themselves
