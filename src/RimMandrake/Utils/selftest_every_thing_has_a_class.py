@@ -45,7 +45,7 @@ def main():
     if saw != ["none", "alone", "vent"]:
         print("FAIL: of the planted things the check saw %s" % saw)
         return 1
-    names = subprocess.run(["git", "grep", "-l", "<ThingDef", "--", "src/*/Defs/*.xml"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")[:-1]
+    names = subprocess.run(["git", "grep", "-l", "--untracked", "<ThingDef", "--", "src/*/Defs/*.xml"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")[:-1]
     if len(names) < 100:
         print("FAIL: only %d files with a ThingDef were found" % len(names))
         return 1

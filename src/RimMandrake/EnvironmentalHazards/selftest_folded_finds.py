@@ -116,6 +116,58 @@ def missing_marks(table_rows, listed):
     return [k for k in want + [PORTS[k] for k in want if k in PORTS] if k not in listed]
 
 
+def proof_rows(kinds, mute=False, trespass=False, forget=False):
+    """The rows that the live proof (prove_folded_finds_live.maps) fails in a pretend game, with no bridge. `kinds`: {mutator:
+    (silent, besideAMark)}, the finds of each tile; a marked tile takes only the besideAMark ones. The three switches plant a fault in
+    the game: the landing says nothing, a marked tile takes every find, a load forgets the record."""
+    sys.path.insert(0, HERE)
+    import prove_folded_finds_live as prove
+
+    class Game(prove.Live):
+        def __init__(self):
+            self.failed, self.marked, self.record, self.on = [], set(), {}, True
+
+        def row(self, name, fault, reading=""):
+            if fault:
+                self.failed.append("%s: %s" % (name, fault))
+
+        def rolled(self, t):
+            return [m for m, (_silent, beside) in kinds.items() if beside or trespass or t not in self.marked]
+
+        def proof(self, method, args):
+            if method == "TilesThatGet":
+                return "11,12,13,14,15"
+            if method == "SetFolded":
+                self.on = args == "True"
+            if method == "Tile":
+                t, roll = int(args), self.rolled(int(args))
+                return "biome=B;marked=%s;now=%s;roll=%s;silent=%s;beside=%s;record=%s" % (
+                    t in self.marked, ",".join((["Oasis"] if t in self.marked else []) + self.record.get(t, [])), ",".join(roll),
+                    ",".join(m for m in roll if kinds[m][0]), ",".join(m for m in roll if kinds[m][1]), ",".join(self.record.get(t, [])) or "-")
+            if method == "Landing":
+                return "title|text" if not mute and any(not kinds[m][0] for m in self.record.get(int(args), [])) else "-"
+            return "True"
+
+        def make(self, t):
+            self.record[t] = self.rolled(t) if self.on else []
+            self.ground = self.buildings = ""
+            return ("find" if self.record[t] else "plain", "roof"), []
+
+        def drop(self, t):
+            pass
+
+        def must(self, tool, **p):
+            if tool in ("jawa/world_mutators_set", "jawa/world_landmarks_set"):
+                self.marked.add(int(p["tiles"]))
+            if tool == "rimworld/load_game_ready" and forget:
+                self.record = {}
+            return {}
+
+    game = Game()
+    prove.maps(game, "B", list(kinds), 99)
+    return game.failed
+
+
 def main():
     source = open(os.path.join(HERE, "Source", "RM_FoldedFindsExtension.cs"), encoding="utf-8").read()
     red = []
@@ -124,6 +176,12 @@ def main():
         print("%s %s%s" % ("ok  " if not bad else "RED ", name, "" if not bad else ": %s" % bad))
         if bad:
             red.append(name)
+
+    for what, kinds in (("a silent find", {"Quiet": (True, False)}), ("a find that stands beside a mark", {"Herd": (False, True)}),
+                        ("a tile with two finds", {"Pond": (False, False), "Herd": (False, False)})):
+        check("the live proof passes a game with %s" % what, proof_rows(kinds))
+    for what, fault in (("a landing that says nothing", "mute"), ("a find on a marked tile", "trespass"), ("a record lost at the load", "forget")):
+        check("the live proof sees %s" % what, not proof_rows({"Pond": (False, False)}, **{fault: True}) and "not seen")
 
     marks = ET.parse(os.path.join(HERE, "Defs", "Misc", "RM_CalledOutMarks.xml")).getroot()
     rows = list(csv.DictReader(open(os.path.join(PLAN, "table.csv"), encoding="utf-8")))

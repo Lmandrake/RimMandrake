@@ -139,6 +139,7 @@ namespace RimMandrake.EnvironmentalHazards.SelfTest
             noOre.notWith.Add("RichOre");
             Check(Roll(1, 1, new List<RM_FoldFeature> { F("RichOre") }, false, noOre).Count == 0, "notWith is not read against the tile");
             Check(Roll(1, 1, null, false, Find("rich", 1f, F("RichOre")), noOre).Count == 1, "notWith is not read against another folded find");
+            Check(Show(Roll(1, 1, null, false, noOre, Find("rich", 1f, F("RichOre")))) == "noOre=NoOre-", "a later find was laid beside one whose notWith names it");
 
             // a called-out mark: no find, unless the find may stand beside a mark; then the clashes still hold and nothing is replaced
             RM_FoldFind besides = Find("beside", 1f, F("Herd", "AnimalLife"));
@@ -146,6 +147,18 @@ namespace RimMandrake.EnvironmentalHazards.SelfTest
             besides.besideAMark = true;
             Check(Roll(1, 1, null, true, besides).Count == 1, "a marked tile refused a find that says besideAMark");
             Check(Roll(1, 1, new List<RM_FoldFeature> { F("Few", "AnimalLife") }, true, besides).Count == 0, "besideAMark overrode a clash");
+
+            // the live census: a marked tile is a tile that a besideAMark find can take, and only another find is wrong there
+            RM_FoldFind near = Find("near", 1f, F("Herd"));
+            near.besideAMark = true;
+            RM_FoldFind far = Find("far", 1f, F("Pond"));
+            var census = new RM_FoldCensus();
+            List<RM_FoldPick> onMark = Roll(1, 1, null, true, near, far);
+            census.Add(true, onMark, new[] { "near", "far" }, n => onMark.Any(p => p.find.name == n));
+            Check(census.Able("near") == 1 && census.Able("far") == 0, "the census: a marked tile can take " + census.Able("near") + " near and " + census.Able("far") + " far");
+            Check(census.onMarked == 0, "the census counts a besideAMark find on a marked tile as wrong");
+            census.Add(true, Roll(1, 2, null, false, far), new[] { "near", "far" }, n => false);
+            Check(census.onMarked == 1 && census.marked == 2 && census.land == 2, "the census does not count another find on a marked tile");
 
             // a plain shape gives way only to a find that names it
             RM_FoldFeature river = F("River", "River");

@@ -44,6 +44,41 @@ namespace RimMandrake.EnvironmentalHazards
         public List<string> replaced = new List<string>();
     }
 
+    /// <summary>The counts of the live census of a world (RM_FoldedFindsProof.Census), one tile at a time.</summary>
+    public class RM_FoldCensus
+    {
+        public int land;
+        public int marked;
+        /// <summary>The finds on a marked tile that do not say besideAMark: none, or the mark's rule is broken.</summary>
+        public int onMarked;
+        private readonly Dictionary<string, int> able = new Dictionary<string, int>();
+
+        /// <summary>The tiles that can take the find.</summary>
+        public int Able(string find)
+        {
+            able.TryGetValue(find, out int n);
+            return n;
+        }
+
+        /// <summary>One land tile: its roll, and for each find of the biome whether the tile gets it with its chance at 1.</summary>
+        public void Add(bool onMark, List<RM_FoldPick> picks, IEnumerable<string> finds, Func<string, bool> canTake)
+        {
+            land++;
+            if (onMark)
+            {
+                marked++;
+                onMarked += picks.FindAll(p => !p.find.besideAMark).Count;
+            }
+            foreach (string find in finds)
+            {
+                if (canTake(find))
+                {
+                    able[find] = Able(find) + 1;
+                }
+            }
+        }
+    }
+
     public static class RM_FoldRollKernel
     {
         /// <summary>The finds of one map, in the order of the biome's list. A find is rolled when one of its kinds may stand on this tile, so its
@@ -62,7 +97,7 @@ namespace RimMandrake.EnvironmentalHazards
                 double total = 0;
                 foreach (RM_FoldKind kind in find.kinds)
                 {
-                    if (kind.groundOk && kind.weight > 0f && Fits(find, kind, standing, own, marked, out List<string> replaced))
+                    if (kind.groundOk && kind.weight > 0f && Fits(find, kind, picks, standing, own, marked, out List<string> replaced))
                     {
                         able.Add(new RM_FoldPick { find = find, kind = kind, replaced = replaced });
                         total += kind.weight;
@@ -90,9 +125,14 @@ namespace RimMandrake.EnvironmentalHazards
             return picks;
         }
 
-        private static bool Fits(RM_FoldFind find, RM_FoldKind kind, List<RM_FoldFeature> standing, List<RM_FoldFeature> own, bool marked, out List<string> replaced)
+        private static bool Fits(RM_FoldFind find, RM_FoldKind kind, List<RM_FoldPick> earlier, List<RM_FoldFeature> standing, List<RM_FoldFeature> own,
+            bool marked, out List<string> replaced)
         {
             replaced = new List<string>();
+            if (earlier.Exists(p => p.find.notWith.Contains(kind.feature.name)))   // notWith holds both ways, whichever find the list names first
+            {
+                return false;
+            }
             foreach (RM_FoldFeature f in standing)
             {
                 if (find.notWith.Contains(f.name) || f.name == kind.feature.name)

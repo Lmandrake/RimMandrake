@@ -20,13 +20,12 @@ namespace RimMandrake.EnvironmentalHazards
             {
                 return "refused: no biome " + biomeDefName + " with folded finds";
             }
-            int land = 0, marked = 0, onMarked = 0, digest = 17;
-            var able = ext.finds.ToDictionary(f => f.name, f => 0);
+            int digest = 17;
+            var census = new RM_FoldCensus();
             var got = ext.finds.ToDictionary(f => f.name, f => new Dictionary<string, int>());
             RM_GameComponent_FoldedFinds kept = Current.Game.GetComponent<RM_GameComponent_FoldedFinds>();
             foreach (Tile tile in Find.WorldGrid.Surface.Tiles.Where(t => !t.WaterCovered))
             {
-                land++;
                 PlanetTile at = tile.tile;
                 List<TileMutatorDef> own = RM_FoldedFinds.OwnMutators(tile, kept.RecordOf(at));
                 List<RM_FoldPick> picks = RM_FoldedFinds.Roll(at, tile, biome, own);
@@ -36,42 +35,41 @@ namespace RimMandrake.EnvironmentalHazards
                     got[p.find.name][p.kind.feature.name] = n + 1;
                     digest = Gen.HashCombineInt(digest, Gen.HashCombineInt(at.tileId, GenText.StableStringHash(p.kind.feature.name)));
                 }
-                if (RM_FoldedFinds.IsMarked(tile, own))
+                census.Add(RM_FoldedFinds.IsMarked(tile, own), picks, ext.finds.Select(f => f.name), name =>
                 {
-                    marked++;
-                    onMarked += picks.Count;
-                    continue;
-                }
-                foreach (RM_FoldedFind f in ext.finds)
-                {
+                    RM_FoldedFind f = ext.finds.Find(x => x.name == name);
                     float chance = f.chance;
                     f.chance = 1f;
                     try
                     {
-                        able[f.name] += RM_FoldedFinds.Roll(at, tile, biome, own).Any(p => p.find.name == f.name) ? 1 : 0;
+                        return RM_FoldedFinds.Roll(at, tile, biome, own).Any(p => p.find.name == name);
                     }
                     finally
                     {
                         f.chance = chance;
                     }
-                }
+                });
             }
-            return "land=" + land + ";marked=" + marked + ";on_marked=" + onMarked + ";digest=" + digest + "|"
+            return "land=" + census.land + ";marked=" + census.marked + ";on_marked=" + census.onMarked + ";digest=" + digest + "|"
                 + string.Join("|", ext.finds.Select(f => f.name + ";" + f.chance.ToString("R", System.Globalization.CultureInfo.InvariantCulture)
-                    + ";" + able[f.name] + ";" + string.Join(",", got[f.name].Select(k => k.Key + ":" + k.Value))));
+                    + ";" + census.Able(f.name) + ";" + string.Join(",", got[f.name].Select(k => k.Key + ":" + k.Value))));
         }
 
-        /// <summary>One surface tile: its biome, whether it is marked, the mutators it holds now, the mutators its roll gives, and the record of
-        /// its last map ("-" for none).</summary>
+        /// <summary>One surface tile: its biome, whether it is marked, the mutators it holds now, the mutators its roll gives, those of them
+        /// whose find is silent and those whose find says besideAMark, and the record of its last map ("-" for none).</summary>
         public static string Tile(int tileId)
         {
             var at = new PlanetTile(tileId, Find.WorldGrid.Surface);
             Tile tile = at.Tile;
             RM_FoldRecord r = Current.Game.GetComponent<RM_GameComponent_FoldedFinds>().RecordOf(at);
             List<TileMutatorDef> own = RM_FoldedFinds.OwnMutators(tile, r);
+            List<RM_FoldPick> picks = RM_FoldedFinds.Roll(at, tile, tile.PrimaryBiome, own);
+            RM_FoldedFindsExtension ext = tile.PrimaryBiome.GetModExtension<RM_FoldedFindsExtension>();   // null: there are no picks
             return "biome=" + tile.PrimaryBiome.defName + ";marked=" + RM_FoldedFinds.IsMarked(tile, own)
                 + ";now=" + string.Join(",", tile.Mutators.Select(m => m.defName))
-                + ";roll=" + string.Join(",", RM_FoldedFinds.Roll(at, tile, tile.PrimaryBiome, own).Select(p => p.kind.feature.name))
+                + ";roll=" + string.Join(",", picks.Select(p => p.kind.feature.name))
+                + ";silent=" + string.Join(",", picks.Where(p => ext.finds.Find(f => f.name == p.find.name).silent).Select(p => p.kind.feature.name))
+                + ";beside=" + string.Join(",", picks.Where(p => p.find.besideAMark).Select(p => p.kind.feature.name))
                 + ";record=" + (r == null ? "-" : string.Join(",", r.folded));
         }
 

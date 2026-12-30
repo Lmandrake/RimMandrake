@@ -9,12 +9,12 @@
 The game must be a throwaway test game: the script starts a fresh one, paints 3,000 land tiles without a river as the biome and writes one save, "fold_proof".
 
 Rows. (1) Every land tile of the world is rolled as if it were the biome: each find comes on its stated share of the tiles that can
-take it, each kind by its weight, none on a tile with a called-out mark; a second roll gives the same digest. (2) For each kind, one
-tile that gets it: before the map the tile holds only its own mutators; the map holds the find and the landing has its text; the map
+take it, each kind by its weight, none but a find that says besideAMark on a tile with a called-out mark; a second roll gives the same digest. (2) For each kind, one
+tile that gets it: before the map the tile holds only its own mutators; the map holds the find and the landing has its text (none for a silent find); the map
 removed and made again has the same terrain and roof in every cell; with the switch off the tile is plain and its ground is another
 one, unless the mutator only sets numbers (more animals). Rock ores, ruins and bones are counted and not compared: some come out
 another way at each making, on tiles with no find as often as on tiles with one (the control row prints it). (3) A tile that would get a
-find, with a mark, once a mutator (Oasis) and once a landmark: the mark stays and no find comes. (4) After a save and a load the tile
+find, with a mark, once a mutator (Oasis) and once a landmark: the mark stays and no find comes but one that says besideAMark. (4) After a save and a load the tile
 still knows its find and gives the same map.
 """
 import argparse
@@ -91,7 +91,7 @@ class Live:
 
     def tile(self, t):
         d = dict(p.split("=", 1) for p in self.proof("Tile", str(t)).split(";"))
-        return dict((k, [x for x in v.split(",") if x] if k in ("now", "roll", "record") else v) for k, v in d.items())
+        return dict((k, [x for x in v.split(",") if x] if k in ("now", "roll", "silent", "beside", "record") else v) for k, v in d.items())
 
     def log(self):
         """What the game has logged so far of an exception or of this rule: {text: how often}. drain_log empties nothing."""
@@ -127,7 +127,7 @@ def shares(live, biome):
         got = sum(kinds.values())
         live.row("share of '%s'" % name, judge_share(chance, able, got),
                  "stated %.3f, read %.4f (%d of %d tiles) %s" % (chance, got / max(able, 1), got, able, kinds))
-    live.row("tiles with a called-out mark", "%d finds on them" % head["on_marked"] if head["on_marked"] else
+    live.row("tiles with a called-out mark", "%d finds on them that do not say besideAMark" % head["on_marked"] if head["on_marked"] else
              "no marked tile in this world" if not head["marked"] else None, "%d of %d land tiles" % (head["marked"], head["land"]))
     live.row("a second roll of the whole world", None if live.proof("Census", biome) == first else "another answer", "digest %d" % head["digest"])
     return sorted(k for _c, _a, kinds in finds.values() for k in kinds)
@@ -178,7 +178,7 @@ def one_kind(live, kind, t):
     first, errors = live.make(t)
     there, letter = live.tile(t), live.proof("Landing", str(t))
     live.row("%s, the map" % kind, "tile holds %s" % there["now"] if kind not in there["now"] else errors[0] if errors else
-             "the landing says nothing" if letter == "-" else None, "the tile holds %s; landing: %s" % (", ".join(there["now"]), letter))
+             "the landing says nothing" if letter == "-" and set(before["roll"]) - set(before["silent"]) else None, "the tile holds %s; landing: %s" % (", ".join(there["now"]), letter))
     live.drop(t)
     reading = "map %s: %s" % (";".join(first), live.ground[:300])
     fault, now = same(live, t, first)
@@ -199,19 +199,22 @@ def one_kind(live, kind, t):
 
 
 def maps(live, biome, kinds, limit):
-    done = {}
+    done, used = {}, set()   # a tile keeps its finds after its map, so each map of a kind and each mark row takes a tile of its own
     for kind in kinds:
         tiles = [int(x) for x in live.proof("TilesThatGet", "%s,%s" % (biome, kind)).split(",") if x]
-        if not tiles:
-            print("     %s: no painted tile gets it, so it got no map" % kind)
+        free = [t for t in tiles if t not in used]
+        if not free:
+            print("     %s: no painted tile without a map gets it, so it got no map" % kind)
         elif len(done) < limit:
-            done[kind] = (tiles, one_kind(live, kind, tiles[0]))
+            used.add(free[0])
+            done[kind] = (tiles, free[0], one_kind(live, kind, free[0]))
     if not done:
         proof_exit.could_not_look("no painted tile gets a find")
-    kind, (tiles, folded) = max(done.items(), key=lambda kv: len(kv[1][0]))
-    if len(tiles) < 3:
-        proof_exit.could_not_look("only %d painted tiles get %s; the mark rows need three" % (len(tiles), kind))
-    for t, what in ((tiles[1], "the mutator Oasis"), (tiles[2], "the landmark Oasis")):
+    kind, (tiles, visited, folded) = max(done.items(), key=lambda kv: len(kv[1][0]))
+    free = [t for t in tiles if t not in used]
+    if len(free) < 2:
+        proof_exit.could_not_look("only %d painted tiles without a map get %s; the mark rows need two" % (len(free), kind))
+    for t, what in ((free[0], "the mutator Oasis"), (free[1], "the landmark Oasis")):
         if "landmark" in what:
             live.must("jawa/world_landmarks_set", action="add", **{"def": "Oasis"}, tiles=str(t), forced=True, checkValid=False)
         else:
@@ -219,15 +222,18 @@ def maps(live, biome, kinds, limit):
         held = live.tile(t)
         live.make(t)
         now = live.tile(t)
-        live.row("%s on tile %d, which would get %s" % (what, t, kind), None if now["now"] == held["now"] and "Oasis" in now["now"] and now["record"] == ["-"]
-                 else "before %s, on the map %s" % (held["now"], now["now"]), "the tile holds %s" % now["now"])
+        beside = held["beside"]   # of the marked tile's roll, all that it may take
+        good = ("Oasis" in now["now"] and not set(held["roll"]) - set(beside) and sorted(now["now"]) == sorted(held["now"] + beside)
+                and sorted(now["record"]) == sorted(beside or ["-"]))
+        live.row("%s on tile %d, which would get %s" % (what, t, kind), None if good
+                 else "before %s, on the map %s, beside a mark %s" % (held["now"], now["now"], beside), "the tile holds %s" % now["now"])
         live.drop(t)
 
-    t = tiles[0]
+    t = visited
     live.must("rimworld/save_game", saveName=SAVE)
     live.must("rimworld/load_game_ready", saveName=SAVE, timeoutMs=280000)
     after = live.tile(t)
-    live.row("after a save and a load, tile %d" % t, same(live, t, folded)[0] if after["record"] == [kind] else "the record is %s" % after["record"],
+    live.row("after a save and a load, tile %d" % t, same(live, t, folded)[0] if kind in after["record"] else "the record is %s" % after["record"],
              "map %s" % ";".join(folded))
 
 
