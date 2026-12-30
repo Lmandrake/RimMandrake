@@ -52,7 +52,7 @@ GAMES_CALL_S = 60
 
 LAUNCHES_EVERY_S = 2 * 60   # a queued launch waits at most this long after room comes; one try costs about 5 s of processor
 TICKETS_EVERY_S = 60 * 60   # one pass costs up to 1 min of processor; nothing waits on a closed ticket within the hour
-PAGES_EVERY_S = 5 * 60      # a settled page is gone within about 7 min; one pass is 2 s of PowerShell
+PAGES_EVERY_S = 4 * 60      # with a pass of upkeep each 136 s (median) that is about each 5 min; one is 2 s of PowerShell
 # budget: danger=a hung drain or check keeps its unit name, and no later one starts; evidence=longest 895.7 s (the list tick
 # budget: that did both, 14 days to 2026-11-24)
 UNIT_MAX_S = 10800

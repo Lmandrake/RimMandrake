@@ -77,7 +77,7 @@ def t_upkeep_a_refused_fetch_with_a_recent_ref_is_unmeasured(d):
 def t_upkeep_starts_the_pages_pass_apart(d):
     ran = []
     start = lambda *a: ran.append(a) or True        # noqa: E731
-    got = [U.review_pages(t, d, start)[0] for t in (1000.0, 1299.0, 1301.0)]
+    got = [U.review_pages(t, d, start)[0] for t in (1000.0, 1136.0, 1272.0)]
     check(got == [["pass started"], None, ["pass started"]] and len(ran) == 2, "the pages pass starts each 5 minutes: %s" % got)
     check(os.path.isfile(os.path.join(HERE, ran[0][1])) and ran[0][2:] == ("run", "--apply"), "it is review_pages.py: %s" % (ran[0],))
 

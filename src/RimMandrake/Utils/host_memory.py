@@ -42,6 +42,9 @@ GB = 1 << 30
 LINE_GB = 6.0
 LOW_FOR_S = 300
 CLEAR_GB = 8.0
+# Two passes further apart than this leave minutes unread. Of 1499 gaps between passes to 2026-12-30 the median was 136 s and
+# the 99th of 100 was 340 s: a slow pass of a busy machine must not end the count, or a shortage under load is never told.
+GAP_S = 400
 STALE_S = 180           # Augur takes the reading about each 55 s; older than this it says nothing about now
 SILENT_S = 3600         # a reading that is missing for so long is a fault of the reader, said as one
 TOP = 5
@@ -144,7 +147,7 @@ def watch(now, d=None, read=free_now, ask=holders, tell=None):
         new["told"] = None
     if free < LINE_GB:
         # a gap in the readings breaks the count: what was not read is not known to have been short
-        new["low_since"] = st["low_since"] if st.get("low_since") and now - last <= LOW_FOR_S else now
+        new["low_since"] = st["low_since"] if st.get("low_since") and now - last <= GAP_S else now
         if now - new["low_since"] >= LOW_FOR_S and not new["told"]:
             try:
                 new["holders"] = holders_text(ask(), _cache())
