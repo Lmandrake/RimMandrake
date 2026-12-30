@@ -1,0 +1,1 @@
+A picture that the game turns (a world map range whose lit side is turned to the sun point) must be drawn from straight above: an image model asked for mountains shows peaks in profile, and upside down their slopes read as fur. Paint a new style over an existing plan-view relief (codex_image.py edit) instead of asking for a new drawing.

@@ -1,5 +1,7 @@
 # Four directions for the look of the world map: what each one needs
 
+**State on Dec 30 2026:** all four looks are drawn whole and are on main; `TEXTURES.md` says what each file is, `boundary.md` how the game draws them. The text below is the study from before that work, and its counts of what is made are history.
+
 Made on Dec 29 2026 for the user's words: "I think we can do MUCH better for graphics for these worldmap biomes btw... they look a bit cartoonish right now". There are two views, both screenshots of the user's screen: the Fever Wood view (`feverwood_clean2.png`) and the coast view with New Horn, Cratercrown and the Scald (`red_river_1.png`). The pictures are on `look.html` in the picture folder. No mod file was changed. No game was claimed. Nothing here was seen in the running game.
 
 The page with the pictures, the new textures and the scripts are in `D:\ClaudeWork\art\world-map-look-2026-12-29` on Archmagi. The nightly job deletes that folder after 30 days without use, unless a `KEEP` file stands in it. When the user picks a direction, commit its textures and its scripts first.

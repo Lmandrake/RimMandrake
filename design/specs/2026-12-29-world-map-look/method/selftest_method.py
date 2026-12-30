@@ -139,6 +139,12 @@ def t_check_wrong_size():
         if r_ok.returncode != 0 or "<-- WRONG" in r_ok.stdout:
             bad.append("TestB should exit 0 without WRONG, got rc=%d out=%r err=%r" % (
                 r_ok.returncode, r_ok.stdout, r_ok.stderr))
+        r_none = subprocess.run(
+            [sys.executable, os.path.join(method_dir, "check.py"), "TestB", "TestNone"],
+            cwd=tmp, env=env, capture_output=True, text=True, timeout=60,
+        )
+        if r_none.returncode != 2 or "UNMEASURED" not in r_none.stdout:
+            bad.append("a look with no DDS file must exit 2 and say UNMEASURED, got rc=%d out=%r" % (r_none.returncode, r_none.stdout))
         return bad
 
 

@@ -1,0 +1,1 @@
+RimWorld reads a .dds bottom-up: write it with texconv -vflip -dx9 -m 0 (BC1 without alpha, BC3 with alpha); it then loads without a decode and its size on disk is its size in video memory. A clone with a sparse checkout needs git add --sparse for new files, and the next pull hides them again: a checker that globs them then measures nothing.

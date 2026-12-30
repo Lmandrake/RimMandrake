@@ -1,0 +1,1 @@
+To make a drawing seamless, quilt it (large unmirrored patches, least-error cuts that run from end to end, rows closed to rings before they are joined). A mirrored mosaic shows diamonds from far away; joining patches one by one leaves straight cuts at patch rims.
