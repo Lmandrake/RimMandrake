@@ -1,8 +1,6 @@
 {
- "cands": [
-  "0f532d8c080303c2344a9b7568c247c44524b303d2275501c5416c823ea33910"
- ],
- "desc": "[B4 Miasma] Does not fit: the clip was made as the call of an animal, and the ollamane is a tree.",
+ "cands": [],
+ "desc": "[B4 Miasma] Needs no sound (checked 2026-12-30): the ollamane is a tree, no def or code plays a sound for it and no design asks for one. Its one clip, an animal's call, is detached.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Ollamane_Call",

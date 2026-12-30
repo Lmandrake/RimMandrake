@@ -1,8 +1,6 @@
 {
- "cands": [
-  "dbcdb5a736f2b38943abb5fde2953458353c902bb47b7b228debe4873bb6a93e"
- ],
- "desc": "[B4 Grey Sea] Does not fit: the clip was made as the bellow of a sea beast, and the grusk is a shell fixed to a pillar.",
+ "cands": [],
+ "desc": "[B4 Grey Sea] Needs no sound (checked 2026-12-30): the grusk is a shell cemented to a pillar, its def plays no call and no design asks for one. Its one clip, a sea beast's bellow, is detached.",
  "family": "misc",
  "home": "roster",
  "id": "RM_Grusk_Call",

@@ -132,6 +132,10 @@ publish prints `SKIP` for them (SongDefs are not written in 0.1.0).
   written; publish names it `CLASH <id> <file>` and exits 1. The other needs are still written.
 - **no-bytes-named.** A locked sample whose bytes are in neither the store nor the mod's published file is named
   `NOBYTES <id> <sample>`; that need's files are left as they are and publish exits 1.
+- **left-out-media-is-published.** A file of the three owned folders that git keeps and a sparse checkout leaves off the
+  disk (a slim clone) counts as there: `check`, `show` and `publish` compare a locked clip with git's own copy of it.
+  A file there that the plan does not name cannot be deleted from such a clone: `publish` names it `NOT DELETED`, exits
+  1, and says how to bring the media.
 - **no-media-named.** In a clone that holds no media (git tracks audio of the mod that is not on disk), the mod is named
   once, `NOMEDIA <mod>`, its `hand` needs' files are left as they are, and publish exits 1; publish never reads a
   missing clip as a vanilla clip.

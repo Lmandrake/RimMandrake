@@ -208,7 +208,7 @@ class Roster:
         self.samples_path = self.db / "samples.jsonl"
         self.needs, self.samples = {}, {}
         self._dirty, self._removed, self._samples_dirty = set(), set(), False
-        self._hand_index, self._hand_plays, self._nomedia = None, {}, {}
+        self._hand_index, self._hand_plays, self._nomedia, self._skipped = None, {}, {}, {}
         self.load()
 
     # ---- the record -------------------------------------------------------------------------------------------
@@ -482,6 +482,29 @@ class Roster:
                                      and f"/Sounds/{GEN}/" not in f and not (self.repo / f).exists())
         return self._nomedia[mod]
 
+    def left_out(self, mod: str) -> dict:
+        """rel -> git blob id of each file that publish owns in the mod, that git keeps and a sparse checkout leaves
+        off the disk (a slim clone). Such a file is published, though it is not here."""
+        if mod not in self._skipped:
+            dirs = [f"{mod}/{sub}" for sub in (f"Sounds/{GEN}", f"Defs/SoundDefs/{GEN}", f"Patches/{GEN}")]
+            p = subprocess.run(["git", "-C", str(self.repo), "ls-files", "-t", "-s", "-z", "--", *dirs],
+                               capture_output=True, text=True, timeout=600)   # a hung git (index lock), as above
+            out = {}
+            for entry in filter(None, p.stdout.split("\0")):
+                meta, path = entry.split("\t", 1)
+                tag, _mode, blob, _stage = meta.split()
+                if tag == "S":
+                    out[path[len(mod) + 1:]] = blob
+            self._skipped[mod] = out
+        return {r: b for r, b in self._skipped[mod].items() if not (self.repo / mod / r).exists()}
+
+    def left_out_is(self, sid: str, blob: str) -> bool:
+        """True when the left-out file holds the sample. With no bytes here to compare, its name says so."""
+        if not self.has_bytes(sid):
+            return True
+        data = self.store_path(sid).read_bytes()
+        return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() == blob
+
     def hand_plays(self, mod: str) -> dict:
         """defName -> (sorted sample ids the hand-written def plays, layer count), for one mod."""
         if mod not in self._hand_plays:
@@ -584,7 +607,7 @@ class Roster:
                         continue
                     doc = (f"Patches/{GEN}/{n['id']}.xml", self.patch_doc(n))
                 files = {self.clip_rel(n, s): s for s in n["lock"] if not is_vanilla(s)}
-                miss = [s for rel, s in files.items() if not self.has_bytes(s)
+                miss = [s for rel, s in files.items() if not self.has_bytes(s) and rel not in self.left_out(mod)
                         and not ((self.repo / mod / rel).exists() and sha_file(self.repo / mod / rel) == s)]
                 if miss:
                     lines.append(f"NOBYTES {n['id']} {' '.join(short(s) for s in miss)}")
@@ -601,7 +624,9 @@ class Roster:
         out = [f"Defs/SoundDefs/{GEN}/{n['id']}.xml", f"Patches/{GEN}/{n['id']}.xml"]
         d = m / "Sounds" / GEN / n["id"]
         out += [str(p.relative_to(m)).replace(os.sep, "/") for p in d.glob("*")] if d.is_dir() else []
-        return [p for p in out if (m / p).exists()]
+        gone = self.left_out(mod)
+        out = [p for p in out if (m / p).exists() or p in gone]
+        return out + [p for p in sorted(gone) if p.startswith(f"Sounds/{GEN}/{n['id']}/")]
 
     def have(self, mod) -> dict:
         """Every path publish owns that exists in the mod now."""
@@ -617,10 +642,14 @@ class Roster:
         """-> (writes [(mod, rel, sha|text)], deletes [(mod, rel)]), compared case-folded (Windows)."""
         writes, deletes = [], []
         for mod, files in sorted(want.items()):
-            have = self.have(mod)
+            have, gone = self.have(mod), self.left_out(mod)
             fold = {k.lower(): k for k in have}
             for rel, v in sorted(files.items()):
                 if v is None:
+                    continue
+                if rel in gone and v in self.samples:
+                    if not self.left_out_is(v, gone[rel]):
+                        writes.append((mod, rel, v))
                     continue
                 cur = fold.get(rel.lower())
                 if cur is None or cur != rel:
@@ -631,7 +660,7 @@ class Roster:
                 elif have[cur].read_text(encoding="utf-8") != v:
                     writes.append((mod, rel, v))
             wanted = {k.lower(): k for k in files}
-            deletes += [(mod, k) for k in sorted(have) if wanted.get(k.lower()) != k]
+            deletes += [(mod, k) for k in sorted({*have, *gone}) if wanted.get(k.lower()) != k]
         return writes, deletes
 
     def publish(self, apply=False):
@@ -640,6 +669,12 @@ class Roster:
         writes, deletes = self.diff(want)
         for mod, rel, v in writes:
             lines.append(f"{'WROTE' if apply else 'WOULD WRITE'} {mod}/{rel}")
+        stuck = [(mod, rel) for mod, rel in deletes if rel in self.left_out(mod)]
+        deletes = [d for d in deletes if d not in stuck]
+        for mod, rel in stuck:
+            rc = 1
+            lines.append(f"NOT DELETED {mod}/{rel} (git keeps it and this slim clone leaves it off the disk: run "
+                         f"python3 src/RimMandrake/Utils/scratch_clone.py shape . --media {mod}, then publish again)")
         for mod, rel in deletes:
             lines.append(f"{'DELETED' if apply else 'WOULD DELETE'} {mod}/{rel}")
         if apply:
@@ -683,7 +718,9 @@ class Roster:
             return False
         files = {self.clip_rel(n, s): s for s in n["lock"] if not is_vanilla(s)}
         have = {p for p in self.owned_paths(n["mod"], n) if p.startswith("Sounds/")}
-        return set(files) == have and all(sha_file(m / r) == s for r, s in files.items())
+        gone = self.left_out(n["mod"])
+        return set(files) == have and all(self.left_out_is(s, gone[r]) if r in gone else sha_file(m / r) == s
+                                          for r, s in files.items())
 
     def status(self, n) -> str:
         if not n["cands"]:

@@ -424,6 +424,41 @@ def t_no_media_named():
         fx.done()
 
 
+def t_left_out_media_is_published():
+    fx = Fx()
+    try:
+        basic(fx)
+        assert cli("publish", "--apply")[0] == 0
+        clip = f"src/RimTest/ModB/Sounds/SoundRoster/RT_New/RT_New_{fx.sha(fx.f1)[:8]}.wav"
+        git = ["git", "-C", str(fx.repo)]
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["update-index", "--skip-worktree", clip], check=True)   # what a slim clone does
+        (fx.repo / clip).unlink()
+        rc, out = cli("check")
+        assert rc == 0 and out[-1].startswith("check: 0 fault(s)"), out
+        assert cli("show", "RT_New")[1][0].startswith("LOCKED"), cli("show", "RT_New")[1]
+        before = fx.tree()
+        rc, out = cli("publish", "--apply")
+        assert rc == 0 and fx.tree() == before and not any(x.startswith(("WROTE", "DELETED")) for x in out), out
+        # the clip is no longer wanted, but it is not on the disk: named, never passed over
+        cli("lock", "RT_New", fx.sha(fx.f2)[:8])
+        rc, out = cli("check")
+        assert rc == 1 and f"STRAY {clip}" in out, out
+        rc, out = cli("publish", "--apply")
+        assert rc == 1 and any(x.startswith(f"NOT DELETED {clip}") for x in out) and f"DELETED {clip}" not in out, out
+        # git keeps other bytes under the name of the locked sample
+        cli("lock", "RT_New", fx.sha(fx.f1)[:8])
+        shutil.copyfile(fx.f2, fx.repo / clip)
+        subprocess.run(git + ["update-index", "--no-skip-worktree", clip], check=True)
+        subprocess.run(git + ["add", clip], check=True)
+        subprocess.run(git + ["update-index", "--skip-worktree", clip], check=True)
+        (fx.repo / clip).unlink()
+        rc, out = cli("check")
+        assert rc == 1 and f"UNPUBLISHED {clip}" in out, out
+    finally:
+        fx.done()
+
+
 def t_check_finds_faults():
     fx = Fx()
     try:
@@ -876,7 +911,7 @@ def main():
              t_lock_records_authority, t_rm_keeps_sample, t_mv_keeps_history, t_case_clash_refused,
              t_status_derived, t_terse_output, t_publish_writes_the_lock, t_publish_patches_hand,
              t_publish_deletes_unowned, t_publish_dry_run_writes_nothing, t_publish_refuses_clash,
-             t_no_bytes_named, t_no_media_named, t_check_finds_faults, t_union_duplicate_folds,
+             t_no_bytes_named, t_no_media_named, t_left_out_media_is_published, t_check_finds_faults, t_union_duplicate_folds,
              t_scan_defs_imports, t_page_plays_from_a_file, t_page_is_servable, t_page_looks_before_he_does,
              t_listen_copy_decodes_adpcm, t_page_says_what_plays_it,
              t_page_plays_vanilla_from_the_game, t_enact_applies_picks]
