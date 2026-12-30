@@ -34,7 +34,10 @@ vec3 lookGrade(vec3 c, vec4 grade, vec3 toned, vec4 dark)
     float g = lookLum(c);
     c = max((g + (c - g) * grade.x - 0.5) * grade.y + 0.5, 0.0) * grade.w;
     c = c * pow(max(lookLum(c), 0.004), dark.w - 1.0) + grade.z;
-    return clamp(c * mix(dark.rgb, toned, smoothstep(0.06, 0.42, lookLum(c))), 0.0, 1.0);
+    c *= mix(dark.rgb, toned, smoothstep(0.08, 0.52, lookLum(c)));
+    float l = lookLum(c), k = 0.58;                                       // the lit slopes keep their drawing: light above k bends toward 0.92 and never bleaches
+    if (l > k) c *= (k + (0.92 - k) * (1.0 - exp((k - l) / (0.92 - k)))) / l;
+    return clamp(c, 0.0, 1.0);
 }
 
 // The coast lies where the share of land passes this number. It wanders between the centre of a sea tile and the edge of a land tile's

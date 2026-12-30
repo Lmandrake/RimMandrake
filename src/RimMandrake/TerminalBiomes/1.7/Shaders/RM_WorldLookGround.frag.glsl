@@ -195,8 +195,9 @@ void main()
     if (vShare.w > 0.0)
         img = mix(img, uMaterial._Beach.rgb, uMaterial._Beach.w * (1.0 - smoothstep(0.0, max(uMaterial._Coast.z, wide * 2.2), land - shore)));
 
-    img = lookGrade(img, uMaterial._Grade, uMaterial._Cast.rgb, uMaterial._Dark);
+    vec4 dark = vec4(mix(uMaterial._Dark.rgb, vec3(1.0), 0.65 * woods), uMaterial._Dark.w);   // the shade of a wood stays green, the shade of rock takes the sky
+    img = lookGrade(img, uMaterial._Grade, uMaterial._Cast.rgb, dark);
     if (uMaterial._Dust.w > 0.0)                                                            // haze lies in the light, over all, and thickest over the shade
-        img = mix(img, uMaterial._Dust.rgb, uMaterial._Dust.w * vHigh.z * mist(p) * (1.0 - 0.55 * woods));
+        img = mix(img, uMaterial._Dust.rgb, uMaterial._Dust.w * vHigh.z * mist(p) * (1.0 - 0.8 * woods));
     outColor = vec4(img * uMaterial._Color.rgb * seaSunLight(normalize(vWorldPos), uFragment.SunDir.xyz), (vShare.w > 0.0 ? cover : 1.0) * uMaterial._Color.a);
 }
