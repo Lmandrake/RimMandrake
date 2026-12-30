@@ -70,6 +70,9 @@ def t_no_high_jungle_under_a_low_sun():
     rule = r[0]["id"]
     low = [t for t, s in AFTER.tiles.items() if AFTER.arc(t) > X.LOW_SUN and s.biome not in P.SEAS]
     assert W.broken(NOW, r)[rule] == [] and W.broken(AFTER, r)[rule] == []
+    # The page's 60 degrees, not X.LOW_SUN: the constant and the rule can drift together.
+    high = [t for t, s in AFTER.tiles.items() if AFTER.arc(t) > 60 and s.biome in ("RM_Greentide", "RM_Webwork", "RM_FeverWood")]
+    assert not high, "high jungle more than 60 degrees from the point under the sun on tiles %s" % sorted(high)[:6]
     for biome in ("RM_Greentide", "RM_Webwork", "RM_FeverWood"):
         assert W.broken(changed(AFTER, low[0], biome=biome), r)[rule] == [low[0]], "a planted %s is not named" % biome
     assert any(AFTER.tiles[t].biome == W.CONTAGION for t in low), "the Dew Horn is no longer red"
@@ -87,7 +90,7 @@ def t_a_seep_begins_low_and_needs_no_rain():
     for r in seeps:
         head = max(r, key=lambda t: AFTER.tiles[t].dist)
         s = AFTER.tiles[head]
-        assert s.elev <= X.SEEP_M and s.hills < 4 and "Headwater" in s.mutators, "the seep of tile %d: %s" % (head, s.line())
+        assert s.elev <= 500 and s.hills < 4 and "Headwater" in s.mutators, "the seep of tile %d: %s" % (head, s.line())
         assert all(AFTER.tiles[t].biome == "RM_Miasma" for t in r), "a seep that leaves the Miasma: %s" % sorted(r)
         up = next(n for n in AFTER.near(head) if AFTER.tiles[n].elev > X.SEEP_M and not AFTER.tiles[n].rivers and AFTER.tiles[n].biome not in P.SEAS)
         led = AFTER.with_tiles(X.E.river_add(AFTER, [up, head], "Creek"))
@@ -106,8 +109,9 @@ def t_one_mountain_is_the_tallest():
     assert top.elev >= 1.9 * rest and top.hills == 4 and top.biome == W.CONTAGION, "the mountain is %d m, the next %d m, hills %d" % (top.elev, rest, top.hills)
     assert AFTER.downstream(X.PEAK) == ([], [X.WARTHORN]) and AFTER.downstream(X.WARTHORN)[1] == [8036], "the river does not run by Warthorn"
     assert AFTER.tiles[X.WARTHORN].biome == NOW.tiles[X.WARTHORN].biome == "RM_Greentide", "the jungle of Warthorn is gone"
-    named = {t for t in AFTER.tiles if AFTER.region_name(t) == X.PEAK_NAME}
+    named = {t for t in AFTER.tiles if AFTER.region_name(t) == "Cloudthief"}
     assert named == {X.PEAK} | set(AFTER.near(X.PEAK)) - {X.WARTHORN}, "the name of the mountain lies on %s" % sorted(named)
+    assert AFTER.region_name(X.WARTHORN) == NOW.region_name(X.WARTHORN), "Warthorn is now of the region %s" % AFTER.region_name(X.WARTHORN)
     assert all(AFTER.region_name(t) for t in AFTER.tiles if NOW.region_name(t)), "a tile lost its region"
     assert W.broken(changed(AFTER, 7405, elev=4000.0), rule)[rule[0]["id"]] == [7405]
     assert W.broken(changed(AFTER, X.PEAK, elev=1038.0), rule)[rule[0]["id"]] == [X.PEAK]
