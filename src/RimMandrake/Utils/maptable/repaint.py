@@ -9,6 +9,7 @@ A dump folder is what `maptable check` leaves (states.txt, places.json, regions.
 planet; the stages run in the order of STAGES, and each becomes one edit of the list. The same dump gives the same list.
 The numbers in capitals are the choices of the agent inside the user's words; the words stand in the rules file.
 """
+import argparse
 import collections
 import datetime
 import heapq
@@ -649,20 +650,26 @@ def report(p, q):
     return lines, b, y
 
 
-def main(argv):
-    if len(argv) < 3 or argv[0] not in ("make", "check", "draw"):
-        print(__doc__)
-        return 2
-    p, path = P.read_dump(argv[1]), argv[2]
-    if argv[0] == "make":
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("act", choices=("make", "check", "draw"))
+    a.add_argument("dump", help="the dump folder of the planet that the list starts from")
+    a.add_argument("list", help="the list of edits (make writes it)")
+    a.add_argument("folder", nargs="?", help="draw: where the pictures go")
+    o = a.parse_args(argv)
+    if o.act == "draw" and not o.folder:
+        a.error("draw needs the folder for the pictures")
+    p = P.read_dump(o.dump)
+    if o.act == "make":
         before = R.Record(os.path.join(W.REPO, "world", "map_table", "dec29b.jsonl"))
-        write(p, make(p, print), path, dict(sitting="rules_repaint_1", base=before.head["base"], base_sha256=before.head["base_sha256"], after="dec29b",
-                                            tiles=len(p.tiles), at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
-    q = after(p, path)
-    if argv[0] == "draw":
+        write(p, make(p, print), o.list, dict(sitting="rules_repaint_1", base=before.head["base"], base_sha256=before.head["base_sha256"],
+                                              after="dec29b", tiles=len(p.tiles),
+                                              at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
+    q = after(p, o.list)
+    if o.act == "draw":
         import flatmap
         for name, w in (("now", p), ("after", q)):
-            flatmap.discs(w, os.path.join(argv[3], name + ".png"))
+            flatmap.discs(w, os.path.join(o.folder, name + ".png"))
         return 0
     lines, rules, _ = report(p, q)
     print("\n".join(lines))
@@ -670,4 +677,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())
