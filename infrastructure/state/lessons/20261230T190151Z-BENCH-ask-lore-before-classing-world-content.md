@@ -1,0 +1,3 @@
+A design run that sorts world content (vents, geysers, plants, the dead) asks ./lore for each family before it writes a class or a choice for the user. On 2026-12-30 the marks-and-landforms plan put deadlife geysers to the user as an open choice and placed heat vents on the Sleeping Ice; the Truestore already held his card of 2026-10-22 (Drop them), the rule that an ancient vent stands only at an ancient ruin, and one row per biome for steam. Three ./lore questions found all of it in a minute; the cost of not asking was a rebuild after the user's page was written.
+item: RIMMANDRAKE_MARKS_AND_LANDFORMS_OF_THE_PLANET_WHICH_FOLD_INTO
+home: NONE

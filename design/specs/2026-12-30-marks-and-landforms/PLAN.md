@@ -75,7 +75,7 @@ follows").
 |---|---|---|---|---|---|---|
 | FOLD | the biome's own generator makes it on some maps; the world map says nothing before | 86 | 12,528 | 36 | 1,174 | none on the world map |
 | CALLED OUT | it stays on the world map, because a player would move the ship for it | 26 | 2,401 | 21 | 1,141 | 275 marks on 272 tiles |
-| PHYSICS | a rule sets it from sun, height, water or a river; nobody places it | 27 | 11,532 | 9 | 579 | by rule, no icon |
+| PHYSICS | a rule sets it from sun, height, water or a river; nobody places it | 27, of which the river confluence is on no tile today | 11,532 | 9 | 579 | by rule, no icon |
 | DROP | it leaves the planet | 17 | 1,140 | 3 | 31 | none |
 
 155 mutator kinds and 65 landmark kinds are on the planet; `table.csv` has one row for each, and five more rows for

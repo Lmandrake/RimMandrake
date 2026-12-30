@@ -1,0 +1,3 @@
+A RimWorld landmark is never read by the map generator: Tile.Landmark is used by the start-site page, the world draw layers, FastTileFinder and two quest nodes only. A map comes from the tile's mutators. LandmarkDef.mutatorChances are applied only when a world is generated, so a landmark that a program stamps on a tile promises a place that the map does not hold unless the program adds the mutators too (measured on Ash'karr, 2026-12-30: 465 of 582 Cavern landmarks and 286 of 351 Valley landmarks had no such mutator). A stamping program adds every required mutator with the landmark, and a check keeps it so.
+item: RIMMANDRAKE_MARKS_AND_LANDFORMS_OF_THE_PLANET_WHICH_FOLD_INTO
+home: skills/rimworld-modding/references/project-engine-facts.md
