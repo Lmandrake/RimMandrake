@@ -723,3 +723,8 @@ HanSolo main `12ac2f78e`, `concepts/WholeGame/alignment/`. Two fresh Opus attack
 4. The ship research curve: "Haven't seen it yet." Open; the walk pages show it.
 
 **Next on Monolith:** the user asked for walk pages over all these runs (key graphs; challenges, decisions, solutions, assumptions, alternates not picked with their trade-offs, outstanding issues), in HanSolo `concepts/WholeGame/walk/`, opened for him on Archmagi from `/mnt/d/ClaudeWork/walk-hansolo/concepts/WholeGame/walk/index.html`. A Monolith helper builds them now.
+
+## CREATURE_SCALE: the rules of size gathered, 2026-12-29 5:17 PM PST
+- Pushed to HanSolo `concepts/WholeGame/creature_scale/` (44cba8b71): where RimWorld 1.7 uses body size, health scale and hunger rate (decompile lines), how Big and Small 1.7 and HAR 1.7 change size and drawing (decompiled), and how much of its canvas each of 1063 creature textures fills (3139 of 3177 facings measured, 37 not found).
+- Found [measured]: the game draws an animal at its pawn kind's `drawSize` alone; body size does not touch the sprite. Hunger rate does not follow body size in the base game (only the size of the food bar does). Melee damage does not follow body size in the base game, but Big and Small scales it for sized humanlikes.
+- Next: `creature_scale.py`, the datafile (one row per creature and life stage), `COLUMNS.md`, `REPORT.md`, `look.html`.
