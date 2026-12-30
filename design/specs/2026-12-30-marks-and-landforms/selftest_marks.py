@@ -285,7 +285,7 @@ def the_names_and_the_islands_of_the_plan_hold():
     faults = name_faults([("Oasis", "Eight Buckets"), ("Ruins", "eight buckets"), ("Ruins", ""), ("Ruins", "Jawa Rest"), ("Ruins", "Shutter Town")])
     chk(len(faults) == 3, "a planted repeat, an empty name and a Star Wars name are three faults, and a plain name is none: %s" % faults)
     with open(os.path.join(HERE, "called_out_tiles.csv"), encoding="utf-8") as fh:
-        chk([r["name"] for r in csv.DictReader(fh)] == [n for _, n in marks], "called_out_tiles.csv carries the names that build.py gives")
+        chk([(int(r["tile"]), r["name"]) for r in csv.DictReader(fh)] == [(c[1], n) for c, (_, n) in zip(called, marks)], "called_out_tiles.csv carries the tile and the name that build.py gives each mark")
     faults = [f for r in islands for f in island_faults(w, r)]
     chk(6 <= len(islands) <= 10 and not faults, "each of the %d island tiles is sea today with sea on every side, 4 steps or more from a coast: %s" % (len(islands), faults))
     shore = next(t for t in w.p.near(w.coastal[0]) if t in w.sea)
