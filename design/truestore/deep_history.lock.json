@@ -1005,6 +1005,17 @@
    }
   },
   {
+   "statement": "The forcesaber, the Rakatan blade of dark energy that came before the lightsaber, is exceptionally rare. It is one of the reasons why the makers, the original Rakata warriors woken in the War Lab, are so terrifying: \"Theirs should be fully functional.\" (2026-12-30) [SAID:3248]",
+   "sources": {
+    "SAID:3248": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T22:36:10Z\", \"eid\": \"S20261230T223610Z-3841\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T223610Z-3841\", \"session\": \"2b4a0709-358e-4829-b53c-bc8ce68dc0b0\", \"source\": \"typed\", \"words\": \"It should be exceptionally rare but be one of the reasons why the War Lab's woken original Rakata warriors are so terrifying. Theirs should be fully functional.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:2009-2015] [CANON:2023-2029]",
    "sources": {
     "CANON:2009-2015": {

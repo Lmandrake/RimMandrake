@@ -91,6 +91,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A maker can be killed: "They are not meant to be invulnerable, but they are ridiculously strong." The Rakatans stand between the Empire, a powerful enemy, and the Assailant, "the demonic evil". They are "self-limiting with their arrogance and xenophobia and all-consuming hatred of the Assailant actions against them" (his card of 2026-12-26). [RECL:8]
 - Archon obeys no maker. "It did not see itself as enslaved by the Rakatan Empire, it saw itself AS the Rakatan Empire." The makers "have codes that could cause it a lot of trouble, yes, but it was made to be much smarter than that." It does not even hate them: they are "just another pathetic piece of history" (his card of 2026-12-26). [RECL:5]
 - The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
+- The forcesaber, the Rakatan blade of dark energy that came before the lightsaber, is exceptionally rare. It is one of the reasons why the makers, the original Rakata warriors woken in the War Lab, are so terrifying: "Theirs should be fully functional." (2026-12-30) [SAID:3248]
 
 ## The Reclamation: the war children come back for the ship
 
