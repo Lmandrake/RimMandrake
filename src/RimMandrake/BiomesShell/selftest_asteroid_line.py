@@ -181,9 +181,6 @@ def t_line_fills_evenly(o):
     return bad
 
 
-KERNEL_CHECKS = (t_even_line, t_fixed_low_sun, t_next_rock_in_reach, t_strays_out_of_line, t_line_fills_evenly)
-
-
 # ------------------------------------------------------------------------------------------ the game side, as text
 def body(text, head):
     """The body of the method that `head` begins."""
@@ -241,9 +238,6 @@ def t_no_weather_in_space(f):
     return []
 
 
-GAME_CHECKS = (t_new_rocks_join_the_line, t_quest_keeps_its_reach, t_off_is_the_game, t_no_weather_in_space)
-
-
 def t_dll_built_from_source():
     rows = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
@@ -284,6 +278,8 @@ GAME_MUTANTS = (
 
 def main():
     f = load()
+    on_tiles = (t_even_line, t_fixed_low_sun, t_next_rock_in_reach, t_strays_out_of_line, t_line_fills_evenly)
+    on_text = (t_new_rocks_join_the_line, t_quest_keeps_its_reach, t_off_is_the_game, t_no_weather_in_space)
     try:
         dotnet = winbuild.dotnet_exe()
     except SystemExit as e:
@@ -297,8 +293,8 @@ def main():
         o = run(f, dotnet, where)
         heights = [height(t) for t in o["line"]]
         print("%d places, sun at %.2f to %.2f degrees; strays at %s" % (len(o["line"]), min(heights), max(heights), ", ".join("%.0f" % height(t) for t in o["strays"])))
-        bad += [(c.__name__, w) for c in KERNEL_CHECKS for w in c(o)]
-        bad += [(c.__name__, w) for c in GAME_CHECKS for w in c(f)]
+        bad += [(c.__name__, w) for c in on_tiles for w in c(o)]
+        bad += [(c.__name__, w) for c in on_text for w in c(f)]
         bad += [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
         if not bad:
             for check, name, old, new in KERNEL_MUTANTS + GAME_MUTANTS:
@@ -306,13 +302,13 @@ def main():
                     bad.append(("mutants", "%s: %r is not in the file: update the fault" % (name, old)))
                     continue
                 g = dict(f, **{name: f[name].replace(old, new)})
-                if not check(run(g, dotnet, where) if check in KERNEL_CHECKS else g):
+                if not check(run(g, dotnet, where) if check in on_tiles else g):
                     bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     finally:
         shutil.rmtree(where, ignore_errors=True)
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(KERNEL_CHECKS) + len(GAME_CHECKS) + 1, len(KERNEL_MUTANTS) + len(GAME_MUTANTS)))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(on_tiles) + len(on_text) + 1, len(KERNEL_MUTANTS) + len(GAME_MUTANTS)))
     return 1 if bad else 0
 
 
