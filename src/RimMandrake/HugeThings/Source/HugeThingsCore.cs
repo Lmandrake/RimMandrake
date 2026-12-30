@@ -62,9 +62,13 @@ namespace RimMandrake.HugeThings
             else if (ext.variants.Count > 0 && ext.measuredSize > 0f
                      && System.Math.Abs(ext.measuredSize - def.plant.visualSizeRange.max * (def.graphicData?.drawSize.x ?? 1f)) > 0.01f)
                 why = "measuredSize " + ext.measuredSize + " != drawSize.x * visualMax (resized since measuring: rerun the tool)";
+            bool unmeasurable = why != null;           // the picture itself cannot be measured: a plant of this kind, not bad data
             if (why == null) why = Extensions_DataProblem(def, ext);   // A3.12: data the planner must never see
             ext.blockingSupported = why == null;
-            if (why != null)
+            List<int> counts = new List<int>();
+            foreach (HugePlantVariant v in ext.variants) counts.Add(v?.contact?.Count ?? 0);
+            // a plant that asks for no ground (RM_Drellim draws itself and no trunk of it is held) loses nothing: no error
+            if (why != null && !(unmeasurable && !RootRule.FootprintAsked(ext.solidTrunk, ext.keepTrunkClear, counts)))
                 Log.Error("[RimMandrake.HugeThings] " + def.defName + ": " + why + " -- it gets selection only, no ground footprint.");
             // Owner ruling 2026-10-07 21:08: art that touches the ground only in its own cell makes that cell solid. Verified
             // 1.6: PathGrid blocks a cell for ANY thing whose def is Impassable (not only edifices); cutting and harvesting use
@@ -72,8 +76,6 @@ namespace RimMandrake.HugeThings
             // impassable 1x1 target from an adjacent open cell (TouchPathEndModeUtility.AddAllowedAdjacentRegions); a plant
             // never wipes anything on spawn (GenSpawn.SpawningWipes returns false for a Plant). Read at startup, so toggling
             // the footprint setting affects these plants after a restart.
-            List<int> counts = new List<int>();
-            foreach (HugePlantVariant v in ext.variants) counts.Add(v?.contact?.Count ?? 0);
             if (ext.solidTrunk && RootRule.RootImpassable(RM_HugeThingsSettings.PlantTrunkActive, ext.blockingSupported, counts))
             {
                 def.passability = Traversability.Impassable;

@@ -235,6 +235,7 @@ namespace RimMandrake.HugeThings.SelfTest
         internal static string CaseBoundary(int seed)
         {
             ExactBoundaryFixtures();
+            FootprintAskedFixtures();
             Plant p = MakePlant(seed, false);
             var r = new Random(seed ^ 0xb0b);
             // side = drawX * visual; aim the quad's top edge (qz + side) at a half-integer
@@ -250,6 +251,18 @@ namespace RimMandrake.HugeThings.SelfTest
                 sb.Add(got.Count.ToString());
             }
             return string.Join(",", sb);
+        }
+
+        /// <summary>A plant that asks for no ground (no solid trunk, no kept trunk, no contact cell) loses nothing when its picture
+        /// cannot be measured, so the game must not report it as an error (RM_Drellim of the Greentide, 2026-12-30).</summary>
+        internal static void FootprintAskedFixtures()
+        {
+            var none = new List<int> { 0, 0 };
+            Check(!RootRule.FootprintAsked(false, false, none), "a plant that asks for no ground is reported");
+            Check(!RootRule.FootprintAsked(false, false, null), "a plant with no pictures and no trunk is reported");
+            Check(RootRule.FootprintAsked(true, false, none), "a solid trunk is not reported");
+            Check(RootRule.FootprintAsked(false, true, none), "a kept trunk is not reported");
+            Check(RootRule.FootprintAsked(false, false, new List<int> { 0, 3 }), "measured contact cells are not reported");
         }
 
         /// <summary>HUGETHINGS_TEST_HONESTY_1 (C2.6): the random nudges sit inside the oracle's ambiguity band, so they never test the

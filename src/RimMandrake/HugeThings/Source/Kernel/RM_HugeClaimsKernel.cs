@@ -334,6 +334,16 @@ namespace RimMandrake.HugeThings
 
     public static class RootRule
     {
+        /// <summary>Does the plant's extension ask for any ground at all: a solid trunk, a trunk kept clear, or a measured contact cell?
+        /// When it asks for none, a picture that cannot be measured costs nothing.</summary>
+        public static bool FootprintAsked(bool solidTrunk, bool keepTrunkClear, IList<int> contactCountsPerVariant)
+        {
+            if (solidTrunk || keepTrunkClear) return true;
+            if (contactCountsPerVariant != null)
+                for (int i = 0; i < contactCountsPerVariant.Count; i++) if (contactCountsPerVariant[i] > 0) return true;
+            return false;
+        }
+
         /// <summary>Owner ruling 2026-10-07 21:08: a huge plant whose every measured picture touches the ground only in its
         /// own cell makes that cell impassable (the plant itself), so it is still solid somewhere. Generic, never per species.
         /// </summary>
