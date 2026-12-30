@@ -18672,3 +18672,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","text":"ops_watch: cleared at 2026-12-30T02:52:33Z (disk.seat_dirt now 0)","ts":"2026-12-30T02:52:54Z","tsn":1798599174650176121}
 {"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-30T03:04:02Z","tsn":1798599842575727702}
 {"seat":"RUNNER","event":"note","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","text":"ops_watch: cleared at 2026-12-30T03:16:57Z (disk.load_over_line now 0)","ts":"2026-12-30T03:17:16Z","tsn":1798600636227485407}
+{"seat":"RUNNER","event":"live","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-30T03:19:03Z","tsn":1798600743227195139}
