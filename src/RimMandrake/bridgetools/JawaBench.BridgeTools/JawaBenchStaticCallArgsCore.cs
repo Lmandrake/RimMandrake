@@ -104,6 +104,18 @@ namespace JawaBench.BridgeTools
 
         static void NoopBody() { }
 
+        /// <summary>jawa/comp_read: the readable non-indexer instance property of this name, or null.</summary>
+        public static PropertyInfo FindProperty(Type type, string name)
+        {
+            // one declared level at a time, most derived first: type.GetProperty misses a base class's private property and
+            // throws AmbiguousMatchException on a 'new' redeclaration with another type
+            const BindingFlags F = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+            for (Type t = type; t != null; t = t.BaseType)
+                foreach (PropertyInfo pi in t.GetProperties(F))
+                    if (pi.Name == name && pi.CanRead && pi.GetIndexParameters().Length == 0) return pi;
+            return null;
+        }
+
         /// <summary>jawa/comp_set: write one scalar instance field (private and inherited ones too) and read it back.
         /// Returns null when written, else the refusal; a refusal writes nothing.</summary>
         public static string SetField(object target, string member, string text, out object before, out object after)

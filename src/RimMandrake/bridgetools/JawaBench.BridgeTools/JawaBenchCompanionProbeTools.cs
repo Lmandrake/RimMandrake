@@ -122,11 +122,11 @@ namespace JawaBench.BridgeTools
                         if (name.Length == 0) continue;
                         FieldInfo fi = null;
                         for (Type tt = ct; tt != null && fi == null; tt = tt.BaseType) fi = tt.GetField(name, F | BindingFlags.DeclaredOnly);
-                        PropertyInfo pi = fi == null ? ct.GetProperty(name, F) : null;
                         try
                         {
+                            PropertyInfo pi = fi == null ? JawaBenchStaticCallArgsCore.FindProperty(ct, name) : null;
                             if (fi != null) values[name] = ProbeRenderOwner(fi.GetValue(c));
-                            else if (pi != null && pi.GetIndexParameters().Length == 0 && pi.CanRead) values[name] = ProbeRenderOwner(pi.GetValue(c));
+                            else if (pi != null) values[name] = ProbeRenderOwner(pi.GetValue(c));
                             else missing.Add(name);
                         }
                         catch (Exception e) { values[name] = "ERR " + (e.InnerException ?? e).GetType().Name + ": " + (e.InnerException ?? e).Message; }

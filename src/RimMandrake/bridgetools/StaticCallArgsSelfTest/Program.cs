@@ -10,6 +10,23 @@ namespace JawaBench.BridgeTools
 {
     internal enum Probe { Alpha, Beta }
 
+    [Flags]
+    internal enum ProbeFlags { A = 1, B = 2 }
+
+    // jawa/comp_read reads a property of a comp, private and inherited ones too
+    internal class PropBase
+    {
+        private int Secret { get { return 7; } }
+        public object Props { get { return "base"; } }
+        public int Peek() { return Secret; }
+    }
+    internal class PropTarget : PropBase
+    {
+        public new string Props { get { return "derived"; } }
+        public int this[int i] { get { return i; } }
+        public int Sink { set { } }
+    }
+
     // jawa/comp_set writes one scalar field of a live comp (RIMMANDRAKE_DECIDE_SLACK_WALK_BAR_CODE_PLAYS_NO_WEEK)
     internal class Base0 { private int hidden = 3; public int Hidden() { return hidden; } }
     internal class Target : Base0
@@ -49,6 +66,17 @@ namespace JawaBench.BridgeTools
         {
             try { object got = C.Coerce(pt, a); U(name, false, "accepted as " + got); }
             catch (Exception) { U(name, true); }
+        }
+
+        static void Property(string name, string member, object want)
+        {
+            try
+            {
+                var pi = C.FindProperty(typeof(PropTarget), member);
+                object got = pi?.GetValue(new PropTarget());
+                U(name, object.Equals(got, want), "got=" + (got ?? "null"));
+            }
+            catch (Exception e) { U(name, false, e.GetType().Name + ": " + e.Message); }
         }
 
         static void ThingArgs()
@@ -139,6 +167,18 @@ namespace JawaBench.BridgeTools
             Is("enum.by_number", typeof(Probe), "0", Probe.Alpha);
             Throws("enum.unknown_name_refused", typeof(Probe), "Gamma");
             Throws("enum.undefined_number_refused", typeof(Probe), "9");
+
+            // a [Flags] enum takes any combination of its declared bits, and no other bit
+            Is("flags.by_names", typeof(ProbeFlags), "A, B", ProbeFlags.A | ProbeFlags.B);
+            Is("flags.by_number", typeof(ProbeFlags), "3", ProbeFlags.A | ProbeFlags.B);
+            Throws("flags.undeclared_bit_refused", typeof(ProbeFlags), "8");
+
+            // ---------------- FindProperty (jawa/comp_read)
+            Property("prop.private_of_base", "Secret", 7);
+            Property("prop.new_hides_base", "Props", "derived");
+            Property("prop.indexer_not_read", "Item", null);
+            Property("prop.write_only_not_read", "Sink", null);
+            Property("prop.missing", "nope", null);
 
             // ---------------- not ours: the game-typed cases stay in the tool
             U("handles.not_object", !C.Handles(typeof(object)));
