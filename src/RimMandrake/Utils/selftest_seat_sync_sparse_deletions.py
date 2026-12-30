@@ -1,5 +1,7 @@
-"""Real temporary Git repos reproduce staged deletion loss during unrelated clone moves."""
+"""Real temporary Git repos: staged deletions, and merge=union files whose mode upstream changed, across clone moves."""
+import contextlib
 from contextlib import contextmanager
+import io
 import os
 from pathlib import Path
 import subprocess
@@ -136,12 +138,69 @@ def t_included_cached_delete_and_refused_move_keep_index_intent():
         assert git(root,'diff','--cached','--binary')==before
 
 
+SHARD='sound/samples.jsonl'
+
+
+@contextmanager
+def mode_fixture(target_bytes):
+    """A seat at a 100755 merge=union file; origin/main holds `target_bytes` there at 100644."""
+    with tempfile.TemporaryDirectory(prefix='sync-union-mode-') as tmp:
+        root=Path(tmp);git(root,'init','-q','-b','main');git(root,'config','user.name','sync mode test');git(root,'config','user.email','sync@example.invalid');git(root,'config','core.hooksPath','/dev/null');git(root,'config','core.fileMode','true')
+        write(root,'.gitattributes',b'*.jsonl merge=union\n');write(root,SHARD,b'a\nc\n');(root/SHARD).chmod(0o755)
+        git(root,'add','--all');git(root,'commit','-qm','seed');head=text(root,'rev-parse','HEAD')
+        write(root,SHARD,target_bytes);(root/SHARD).chmod(0o644)
+        git(root,'commit','-qam','rewrite and mode');target=text(root,'rev-parse','HEAD')
+        git(root,'update-ref','refs/remotes/origin/main',target);git(root,'reset','-q','--keep',head)
+        assert text(root,'ls-tree',head,'--',SHARD).startswith('100755') and text(root,'ls-tree',target,'--',SHARD).startswith('100644')
+        assert (root/SHARD).stat().st_mode&0o100,'fixture: the seat file is not executable'
+        yield root,head,target
+
+
+def sync(root):
+    out=io.StringIO()
+    with contextlib.redirect_stdout(out):rc=S.main(['--repo',str(root),'--no-fetch'])
+    return rc,out.getvalue()
+
+
+def t_clean_union_file_takes_upstreams_mode():
+    for target_bytes in (b'a\nb\nc\n',b'a\nc\n'):                # bytes and mode; the mode alone
+        with mode_fixture(target_bytes) as (root,head,target):
+            rc,out=sync(root)
+            assert rc==0 and text(root,'rev-parse','HEAD')==target,out
+            assert (root/SHARD).read_bytes()==target_bytes and not (root/SHARD).stat().st_mode&0o111
+            assert git(root,'status','--porcelain')==b'',git(root,'status','--porcelain')
+
+
+def t_unlanded_append_under_a_mode_change_is_kept():
+    ours=b'a\nc\nunlanded\n'
+    for staged in (False,True):
+        with mode_fixture(b'a\nb\nc\n') as (root,head,target):
+            write(root,SHARD,ours)
+            if staged:git(root,'add','--',SHARD)
+            index=git(root,'ls-files','--stage','-z')
+            rc,out=sync(root)
+            assert rc==1 and 'REFUSED' in out and SHARD in out,out
+            assert text(root,'rev-parse','HEAD')==head and git(root,'ls-files','--stage','-z')==index
+            assert (root/SHARD).read_bytes()==ours and (root/SHARD).stat().st_mode&0o100
+    with mode_fixture(b'a\nb\nc\n') as (root,head,target):           # the append lands after the last look for dirt
+        real=S._run_lock_retry
+        def late(g,*args,**kw):
+            if args[:1]==('reset',):write(root,SHARD,ours)
+            return real(g,*args,**kw)
+        with patch.object(S,'_run_lock_retry',late):
+            try:S.reset_merging(S.Git(str(root)),head,target)
+            except S.Refused:pass
+            else:raise AssertionError('the move replaced a file that had just gained an append')
+        assert text(root,'rev-parse','HEAD')==head and (root/SHARD).read_bytes()==ours
+
+
 def main():
     failures=[];started=time.monotonic()
-    for fn in (t_sparse_deletion_survives_reset_keep,t_sparse_deletion_survives_merge_and_protection,t_sparse_deletion_survives_publish_move,t_changed_deleted_path_refuses,t_concurrent_staged_binary_is_never_overwritten,t_included_cached_delete_and_refused_move_keep_index_intent):
+    for fn in (t_sparse_deletion_survives_reset_keep,t_sparse_deletion_survives_merge_and_protection,t_sparse_deletion_survives_publish_move,t_changed_deleted_path_refuses,t_concurrent_staged_binary_is_never_overwritten,t_included_cached_delete_and_refused_move_keep_index_intent,
+               t_clean_union_file_takes_upstreams_mode,t_unlanded_append_under_a_mode_change_is_kept):
         try:fn();print('PASS '+fn.__name__)
         except Exception as ex:failures.append(fn.__name__);print('FAIL '+fn.__name__+': '+repr(ex))
-    print('sparse sync worst=%d lost/refused cases; limit=0; cases=12; seconds=%.2f'%(len(failures),time.monotonic()-started))
+    print('sparse sync worst=%d lost/refused cases; limit=0; cases=17; seconds=%.2f'%(len(failures),time.monotonic()-started))
     return bool(failures)
 
 if __name__=='__main__':raise SystemExit(main())

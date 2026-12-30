@@ -1,4 +1,4 @@
-# Clone movement preserves unrelated staged deletions
+# Clone movement preserves unrelated staged deletions and unlanded appends
 
 Code: `src/RimMandrake/Utils/seat_sync.py`, `src/RimMandrake/Utils/selftest_seat_sync_sparse_deletions.py`.
 Tests: `src/RimMandrake/Utils/selftest_seat_sync_sparse_deletions.py`.
@@ -30,6 +30,12 @@ No production branch, remote, game or publication is changed.
 - **included_cached_delete_and_refused_move_keep_index_intent**: An included
   cached-only deletion retains its working file and staged intent. A refused
   move preserves HEAD, the original deletion patch and peer bytes.
+- **clean_union_file_takes_upstreams_mode**: A clean `merge=union` file whose mode
+  upstream changed, with or without its bytes, moves by the plain reset: the branch
+  reaches the target, the file holds upstream's bytes and mode, and the tree is clean.
+- **unlanded_append_under_a_mode_change_is_kept**: The same file with an append that is
+  not landed (unstaged, staged, or written after the last look for dirt) refuses the
+  move. HEAD, the index entry, the appended line and the mode stay as they were.
 
 The range covers nine binary deletions, literal bracket/space/tab/newline path
 names, included and excluded paths, normal/sparse indexes, native reset_keep,

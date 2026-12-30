@@ -260,6 +260,8 @@ class Roster:
                            for k in sorted(self.samples))
             tmp = self.samples_path.with_suffix(".tmp")
             tmp.write_text(text, encoding="utf-8")
+            if self.samples_path.exists():
+                shutil.copymode(self.samples_path, tmp)   # git tracks the mode: a flip is a change to every clone
             os.replace(tmp, self.samples_path)
         self._dirty, self._removed, self._samples_dirty = set(), set(), False
 

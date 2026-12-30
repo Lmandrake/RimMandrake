@@ -531,6 +531,21 @@ def t_union_duplicate_folds():
         fx.done()
 
 
+def t_samples_rewrite_keeps_its_mode():
+    fx = Fx()
+    try:
+        basic(fx)
+        sp = fx.db / "samples.jsonl"
+        for mode in (0o755, 0o644):
+            sp.chmod(mode)
+            before = sp.read_bytes()
+            f = mkwav(fx.files / f"mode{mode}.wav", 100 + mode)
+            assert cli("add", "RT_New", f, "--origin", "owned")[0] == 0
+            assert sp.read_bytes() != before and sp.stat().st_mode & 0o777 == mode, oct(sp.stat().st_mode)
+    finally:
+        fx.done()
+
+
 def t_scan_defs_imports():
     fx = Fx()
     try:
@@ -928,6 +943,7 @@ def main():
              t_status_derived, t_terse_output, t_publish_writes_the_lock, t_publish_patches_hand,
              t_publish_deletes_unowned, t_publish_dry_run_writes_nothing, t_publish_refuses_clash,
              t_no_bytes_named, t_no_media_named, t_left_out_media_is_published, t_check_finds_faults, t_union_duplicate_folds,
+             t_samples_rewrite_keeps_its_mode,
              t_scan_defs_imports, t_page_plays_from_a_file, t_page_is_servable, t_page_looks_before_he_does,
              t_listen_copy_decodes_adpcm, t_page_says_what_plays_it,
              t_page_plays_vanilla_from_the_game, t_enact_applies_picks]

@@ -144,6 +144,7 @@ publish prints `SKIP` for them (SongDefs are not written in 0.1.0).
   (`UNPUBLISHED`, `STRAY`); samples with no bytes in this store are counted, not listed. Exit 0 when it names nothing.
 - **union-duplicate-folds.** A sample id on two lines of `samples.jsonl` (a union merge) reads as one record, and the
   next write keeps one line.
+- **samples-rewrite-keeps-its-mode.** A write of `samples.jsonl` keeps the file mode that the file had.
 - **scan-defs-imports.** `scan-defs DIR` reads every SoundDef under `DIR/Defs`, resolves each clip to a file under
   `DIR/Sounds` (case ignored, in the path and in the grain class; a folder grain gives every file under it) or else to `vanilla:`, and makes or updates the
   need: the clips become candidates. For a `hand` need of that mod with no lock, the lock becomes the clips the def

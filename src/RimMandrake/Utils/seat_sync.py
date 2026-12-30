@@ -847,8 +847,8 @@ def _blob(g: Git, sha: str) -> bytes:
 
 def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[dict], list[str]]:
     """(items the move must carry itself, the paths that cannot be carried). Reads only; changes nothing. Items are
-    every dirty path the move would rewrite, plus every shard it would rewrite, because a clean shard can gain an
-    append at any moment and must keep its inode."""
+    every dirty path the move would rewrite, plus every shard it would rewrite (its mode unchanged), because a clean
+    shard can gain an append at any moment and must keep its inode."""
     changing = set(g.changes(head, target)) - set(keep)
     if not changing:
         return [], []
@@ -875,7 +875,7 @@ def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[
     for p in paths:
         here, there = a.get(p), b.get(p)
         entry = idx[p].split() if p in idx else None
-        if (entry and entry[2] != "0") or (p not in dirty and (not here or not there)):
+        if (entry and entry[2] != "0") or (p not in dirty and (not here or not there or here[0] != there[0])):
             continue
         staged = entry[1] if entry else None
         if staged not in (hashes.get(p), here and here[1], there and there[1]):
@@ -894,8 +894,9 @@ def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[
         if p in idx and idx[p].split()[2] != "0":
             stuck.append(p)                             # unmerged: the index holds stages no single entry can restore
             continue
-        if p not in dirty and (not here or not there):
-            continue                                    # a clean shard added or deleted upstream: plain reset is right
+        if p not in dirty and (not here or not there or here[0] != there[0]):
+            continue                                    # a clean shard added, deleted or given another mode upstream:
+            #                                             plain reset is right, and git refuses if an append lands first
         if staged not in (wt_sha, here and here[1], there and there[1]) and p in union and staged is not None:
             ours = _read_shard(g, p)
         if staged not in (wt_sha, here and here[1], there and there[1]) and not (
