@@ -746,6 +746,23 @@
    }
   },
   {
+   "statement": "A crawl space never wears on a Jawa, however often he uses it. A duct carries air and temperature between places and is an emergency escape, not a regular way: crawled \"many, many times a day\" it wears on him. The small doors of both come in four kinds, Open, Flap, Hatch and Armored, each in the four looks Scrapper, Industrial, Modern and Futuristic, and are drawn in the perspective of the base game's own doors, only smaller. (2026-12-29) [SAID:2886] [SAID:2884]",
+   "sources": {
+    "SAID:2886": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T00:33:18Z\", \"eid\": \"S20261230T003318Z-99d0\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T003318Z-99d0\", \"session\": \"4022ab39-ffee-4f45-ba28-579b53a485aa\", \"source\": \"typed\", \"words\": \"Ducts should be used to allow air and temperature to flow between places and as emergency escape, not something for a Jawa to crawl through as a regular access. It will wear on them if it is done many, many times a day. Crawlspaces of course produce no wear on a Jawa at all. Door graphics should follow Rimworld standard practices, just smaller, in terms of perspective. Sheet answers complete.\"}"
+     ]
+    },
+    "SAID:2884": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T00:31:11Z\", \"eid\": \"S20261230T003111Z-0f47\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T003111Z-0f47\", \"session\": \"4022ab39-ffee-4f45-ba28-579b53a485aa\", \"source\": \"typed\", \"words\": \"I am going to answer the small things question here instead: I have err'ed. The doors should follow the same four looks we do everywhere, like Gimme Some Slack. But there should be different kinds of doors, like the bridges in flow works. The kinds of doors should be simply Open, Flap, Hatch, or Armored. For scrapper, these should look like a rough opening, a hanging bunch of junk and beads on strings, a patchwork door of wood and hide, and a welded patchwork of various colors of metal. For industrial, it should be a sharp dull metal opening, hanging plastic flaps like for a freezer, a paintable simple industrial door, or a bolted reinforced metal doorway. For modern, it should be a clean simple cut in the wall with a little trim, a hanging double curtain, a house door, or a bank vault-like doorway. For futuristic, it should be a smooth metal-framed opening, a polished glass beaded curtain, a glass door, or a thick reinforced metal doorframe.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Any Jawa can father on any other, and the one who conceives lays the egg. The young grow fast and age fast, and learn by following working adults. [CLAN:10-15]",
    "sources": {
     "CLAN:10-15": {
