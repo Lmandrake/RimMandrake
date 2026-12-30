@@ -40,71 +40,84 @@ def main():
     rows, out = [], os.path.abspath(a.pictures)
     os.makedirs(os.path.join(out, "dump"), exist_ok=True)
 
-    with G.Game(folder=os.path.join(out, "dump")) as g:
-        def ask(type, method, *args):
-            more = {"args": "|".join(args)} if args else {}
-            return str(g.call("jawa/static_call", type=type, method=method, **more)["result"])
+    try:
+        with G.Game(folder=os.path.join(out, "dump")) as g:
+            def ask(type, method, *args):
+                more = {"args": "|".join(args)} if args else {}
+                return str(g.call("jawa/static_call", type=type, method=method, **more)["result"])
 
-        def row(promise, said, ok):
-            rows.append("PASS" if ok is True else "FAIL" if ok is False else "UNMEASURED")
-            print("%-10s %-20s %s" % (rows[-1], promise, said), flush=True)
+            def row(promise, said, ok):
+                rows.append("PASS" if ok is True else "FAIL" if ok is False else "UNMEASURED")
+                print("%-10s %-20s %s" % (rows[-1], promise, said), flush=True)
 
-        def shot(name, only, clock):
-            ask(FX, "Switch", "only", only)
-            ask(SEA, "Switch", "clock", str(clock))
-            return g.picture(os.path.join(out, name + ".png"))
+            def shot(name, only, clock):
+                ask(FX, "Switch", "only", only)
+                ask(SEA, "Switch", "clock", str(clock))
+                return g.picture(os.path.join(out, name + ".png"))
 
-        n = g.call("jawa/world_info_get")["tilesCount"]
-        V = np.asarray(worldgeom.Geometry(n).vec, float)
-        tiles = g.tiles(range(n))
-        try:
-            g.call("jawa/world_selection", select=-1)
-        except G.GameSays:
-            pass
-        try:
-            print(ask(FX, "Info"), flush=True)
-            for fx, (biome, altitude, t0, t1) in VIEWS.items():
-                mine = [i for i, t in tiles.items() if t.biome == biome]
-                if not mine:
-                    row("moves-while-paused", "%s: no tile of %s on this planet" % (fx, biome), None)
-                    continue
-                mean = V[mine].sum(0)
-                g.look(mine[int(np.argmax(V[mine] @ (mean / np.linalg.norm(mean))))], altitude, select=False)
-                time.sleep(1.5)   # wait-for: the camera stops
-                bare, one = shot(fx + "_off", "none", t0), shot(fx + "_a", fx, t0)
-                same, two = shot(fx + "_a_again", fx, t0), shot(fx + "_b", fx, t1)
-                seen, still, moved = change(bare, one, 0.5), change(one, same, 0.5), change(one, two, 0.5)
-                row("moves-while-paused", "%s: drawn %.2f, held clock %.2f, %d s later %.2f" % (fx, seen, still, t1 - t0, moved),
-                    seen >= LOW and moved >= LOW and still <= STILL)
-                row("switch-acts-at-once", "%s: off again %.2f" % (fx, change(bare, shot(fx + "_off_again", "none", t0), 0.5)),
-                    change(bare, os.path.join(out, fx + "_off_again.png"), 0.5) <= STILL)
-
-            forge = V[[i for i, t in tiles.items() if t.biome == "RM_TheForge"]].sum(0)
-            land = next(int(i) for i in np.argsort(-(V @ (forge / np.linalg.norm(forge)))) if tiles[int(i)].biome != "RM_TheForge"
-                        and all(tiles[int(k)].biome != "RM_TheForge" for k in np.argsort(-(V @ V[int(i)]))[:80])
-                        and tiles[int(i)].elev > 0 and tiles[int(i)].hills == 1 and not tiles[int(i)].rivers and not tiles[int(i)].roads
-                        and not tiles[int(i)].mutators and not tiles[int(i)].landmark)
-            g.look(land, 127, select=False)
-            time.sleep(1.5)   # wait-for: the camera stops
-            before, old, new = shot("tile_before", "RM_FxLava", 30), g.tiles([land])[land].line(), g.tiles([land])[land]
-            new.biome = "RM_TheForge"
             try:
-                g.put([new])
-                surface_info(g, lambda: ask(WORLD, "Info"), tile_edit=True)
-                lava = change(shot("tile_no_lava", "none", 30), shot("tile_lava", "RM_FxLava", 30))
-                row("follows-the-tile", "tile %d becomes the Forge: lava changes it by %.2f" % (land, lava), lava >= 1.0)
+                n = g.call("jawa/world_info_get")["tilesCount"]
+                V = np.asarray(worldgeom.Geometry(n).vec, float)
+                tiles = g.tiles(range(n))
+                try:
+                    g.call("jawa/world_selection", select=-1)
+                except G.GameSays:
+                    pass
+                print(ask(FX, "Info"), flush=True)
+                for fx, (biome, altitude, t0, t1) in VIEWS.items():
+                    mine = [i for i, t in tiles.items() if t.biome == biome]
+                    if not mine:
+                        row("moves-while-paused", "%s: no tile of %s on this planet" % (fx, biome), None)
+                        continue
+                    mean = V[mine].sum(0)
+                    g.look(mine[int(np.argmax(V[mine] @ (mean / np.linalg.norm(mean))))], altitude, select=False)
+                    time.sleep(1.5)   # wait-for: the camera stops
+                    bare, one = shot(fx + "_off", "none", t0), shot(fx + "_a", fx, t0)
+                    same, two = shot(fx + "_a_again", fx, t0), shot(fx + "_b", fx, t1)
+                    seen, still, moved = change(bare, one, 0.5), change(one, same, 0.5), change(one, two, 0.5)
+                    row("moves-while-paused", "%s: drawn %.2f, held clock %.2f, %d s later %.2f" % (fx, seen, still, t1 - t0, moved),
+                        seen >= LOW and moved >= LOW and still <= STILL)
+                    row("switch-acts-at-once", "%s: off again %.2f" % (fx, change(bare, shot(fx + "_off_again", "none", t0), 0.5)),
+                        change(bare, os.path.join(out, fx + "_off_again.png"), 0.5) <= STILL)
+
+                forge_tiles = [i for i, t in tiles.items() if t.biome == "RM_TheForge"]
+                if not forge_tiles:
+                    row("follows-the-tile", "no tile of RM_TheForge on this planet", None)
+                else:
+                    forge = V[forge_tiles].sum(0)
+                    norm = np.linalg.norm(forge)
+                    axis = forge / norm if norm > 0 else V[forge_tiles[0]]
+                    land = next((int(i) for i in np.argsort(-(V @ axis)) if tiles[int(i)].biome != "RM_TheForge"
+                                 and all(tiles[int(k)].biome != "RM_TheForge" for k in np.argsort(-(V @ V[int(i)]))[:80])
+                                 and tiles[int(i)].elev > 0 and tiles[int(i)].hills == 1 and not tiles[int(i)].rivers and not tiles[int(i)].roads
+                                 and not tiles[int(i)].mutators and not tiles[int(i)].landmark), None)
+                    if land is None:
+                        row("follows-the-tile", "no bare flat land tile away from RM_TheForge on this planet", None)
+                    else:
+                        g.look(land, 127, select=False)
+                        time.sleep(1.5)   # wait-for: the camera stops
+                        before, old, new = shot("tile_before", "RM_FxLava", 30), g.tiles([land])[land].line(), g.tiles([land])[land]
+                        new.biome = "RM_TheForge"
+                        try:
+                            g.put([new])
+                            surface_info(g, lambda: ask(WORLD, "Info"), tile_edit=True)
+                            lava = change(shot("tile_no_lava", "none", 30), shot("tile_lava", "RM_FxLava", 30))
+                            row("follows-the-tile", "tile %d becomes the Forge: lava changes it by %.2f" % (land, lava), lava >= 1.0)
+                        finally:
+                            g.put([type(new).parse(old)])
+                            surface_info(g, lambda: ask(WORLD, "Info"), tile_edit=True)
+                        back = change(before, shot("tile_back", "RM_FxLava", 30))
+                        row("follows-the-tile", "put back: tile as before %s, picture %.2f" % (g.tiles([land])[land].line() == old, back),
+                            g.tiles([land])[land].line() == old and back <= STILL)
             finally:
-                g.put([type(new).parse(old)])
-                surface_info(g, lambda: ask(WORLD, "Info"), tile_edit=True)
-            back = change(before, shot("tile_back", "RM_FxLava", 30))
-            row("follows-the-tile", "put back: tile as before %s, picture %.2f" % (g.tiles([land])[land].line() == old, back),
-                g.tiles([land])[land].line() == old and back <= STILL)
-        except (G.GameSays, RedrawUnmeasured) as error:
-            rows.append("UNMEASURED")
-            print("UNMEASURED: %s" % error)
-        finally:
-            ask(FX, "Switch", "only", "")
-            ask(SEA, "Switch", "clock", "-1")
+                for call in ((FX, "Switch", "only", ""), (SEA, "Switch", "clock", "-1")):
+                    try:
+                        ask(*call)
+                    except G.GameSays:
+                        pass
+    except (G.GameSays, RedrawUnmeasured) as error:
+        rows.append("UNMEASURED")
+        print("UNMEASURED: %s" % error)
 
     got = "FAIL" if "FAIL" in rows else "UNMEASURED" if "UNMEASURED" in rows or not rows else "PASS"
     print("RESULT: %s (%d readings)" % (got, len(rows)))

@@ -6,10 +6,15 @@ What it cannot see: whether the game compiles the GLSL, and how it looks. prove_
 
     python3 src/RimMandrake/BiomesShell/selftest_world_effects.py
 """
+import contextlib
 import hashlib
+import importlib
+import io
 import os
 import re
 import sys
+import tempfile
+import types
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -81,12 +86,15 @@ def t_ships_on_and_switches(f):
     bad = ["%s does not ship on" % r.findtext("defName") for r in rows(f) if r.findtext("onByDefault") == "false"]
     if "public bool onByDefault = true;" not in code:
         bad.append("a row is not on by default")
-    if "RM_WorldEffects.SettingsRows(list);" not in f[MOD] or not re.search(r"foreach \(RM_WorldEffectDef d in all\)[^}]*CheckboxLabeled\(", code):
-        bad.append("the settings page does not draw a switch for each row")
+    if "RM_WorldEffects.SettingsRows(list);" not in f[MOD] or not re.search(
+            r"foreach \(RM_WorldEffectDef d in all\)[^}]*CheckboxLabeled\([^}]*RM_BiomesSettings\.worldEffects\[d\.defName\]\s*=\s*on;", code):
+        bad.append("the settings page does not draw and save a switch for each row")
     if 'Scribe_Collections.Look(ref worldEffects, "worldEffects"' not in f[MOD] or 'Scribe_Values.Look(ref worldEffectStrength, "worldEffectStrength", 1f);' not in f[MOD]:
         bad.append("the switches or the strength are not saved")
     if "worldEffects.Clear();" not in reset or "worldEffectStrength = 1f;" not in reset:
         bad.append("a reset does not put the effects back")
+    if not re.search(r"bool On\(RM_WorldEffectDef d\)\s*=>\s*RM_BiomesSettings\.worldEffects\.TryGetValue\(d\.defName,\s*out bool on\)\s*\?\s*on\s*:\s*d\.onByDefault;", code):
+        bad.append("On() does not read the per-effect switch")
     if not re.search(r"if \(only != null \? e\.Key\.defName != only : !On\(e\.Key\)\) continue;", code):
         bad.append("the switch does not decide what is drawn")
     if "RM_WorldEffects.Build(layer);" not in f[LOOK] or "RM_WorldEffects.Patch(harmony);" not in f[LOOK]:
@@ -96,8 +104,20 @@ def t_ships_on_and_switches(f):
 
 def t_the_clock_and_strength_reach_each_shader(f):
     shared, code = f["RM_WorldFx.glsl"], re.sub(r"//.*", "", f[CODE])
-    bad = ["RM_WorldFx.glsl does not declare %s" % u for u in ("float _RMTime;", "float _Strength;") if u not in shared]
-    if "uMaterial._Strength" not in shared.split("void fxOut(")[1].split("}")[0]:
+    clock = re.search(r'ClockId\s*=\s*Shader\.PropertyToID\("(\w+)"\)', code)
+    strength = re.search(r'StrengthId\s*=\s*Shader\.PropertyToID\("(\w+)"\)', code)
+    clock_name = clock.group(1) if clock else None
+    strength_name = strength.group(1) if strength else None
+    bad = []
+    if not clock_name:
+        bad.append("RM_WorldEffects.cs does not resolve ClockId from a shader uniform")
+    elif "float %s;" % clock_name not in shared:
+        bad.append("RM_WorldFx.glsl does not declare float %s;" % clock_name)
+    if not strength_name:
+        bad.append("RM_WorldEffects.cs does not resolve StrengthId from a shader uniform")
+    elif "float %s;" % strength_name not in shared:
+        bad.append("RM_WorldFx.glsl does not declare float %s;" % strength_name)
+    if not strength_name or ("uMaterial.%s" % strength_name) not in shared.split("void fxOut(")[1].split("}")[0]:
         bad.append("fxOut does not hold the strength")
     if "SetFloat(ClockId, now)" not in code or "RM_WorldSeaLooks.Now" not in code or "Time.realtimeSinceStartup" not in f[SEA].split("float Now =>")[1].split(";")[0]:
         bad.append("the effects do not run on the real clock: they would stand still while the game is paused")
@@ -105,7 +125,7 @@ def t_the_clock_and_strength_reach_each_shader(f):
         bad.append("the strength of the row and of all do not reach the shader")
     for name, s in shaders(f).items():
         body = s.split("void main()")[1]
-        if name != "RM_FxGlint" and "uMaterial._RMTime" not in body:      # the glints move with the globe, not with the clock
+        if name != "RM_FxGlint" and (not clock_name or ("uMaterial.%s" % clock_name) not in body):      # the glints move with the globe, not with the clock
             bad.append("%s does not read the clock" % name)
         if "fxOut(" not in body or re.search(r"outColor = (?!vec4\(0\.0\))", body):
             bad.append("%s does not give out its light through fxOut" % name)
@@ -154,8 +174,12 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_ships_on_and_switches, MOD, "worldEffects.Clear();", ""),
     (t_ships_on_and_switches, MOD, "RM_WorldEffects.SettingsRows(list);", ""),
     (t_ships_on_and_switches, CODE, ": !On(e.Key)) continue;", ": false) continue;"),
+    (t_ships_on_and_switches, CODE, "RM_BiomesSettings.worldEffects.TryGetValue(d.defName, out bool on) ? on : d.onByDefault", "d.onByDefault"),
+    (t_ships_on_and_switches, CODE, "if (on != was) RM_BiomesSettings.worldEffects[d.defName] = on;", ""),
     (t_ships_on_and_switches, LOOK, "RM_WorldEffects.Build(layer);", ""),
     (t_the_clock_and_strength_reach_each_shader, CODE, "e.Key.strength * RM_BiomesSettings.worldEffectStrength", "1f"),
+    (t_the_clock_and_strength_reach_each_shader, CODE, 'Shader.PropertyToID("_RMTime")', 'Shader.PropertyToID("_RMSeconds")'),
+    (t_the_clock_and_strength_reach_each_shader, CODE, 'Shader.PropertyToID("_Strength")', 'Shader.PropertyToID("_FxStrength")'),
     (t_the_clock_and_strength_reach_each_shader, SEA, "Time.realtimeSinceStartup", "Find.TickManager.TicksGame / 60f"),
     (t_the_clock_and_strength_reach_each_shader, "RM_WorldFxFire.frag.glsl", "uMaterial._RMTime", "1.0"),
     (t_the_clock_and_strength_reach_each_shader, "RM_WorldFxAsh.frag.glsl", "fxOut(", "outColor = vec4("),
@@ -166,11 +190,111 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 )
 
 
+def t_live_proof_exits_unmeasured():
+    """prove_world_effects_live.py must exit 2 (UNMEASURED), never crash, when no game/world/Forge/bare tile exists."""
+    import numpy as np
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    mod = importlib.import_module("prove_world_effects_live")
+
+    class FakeGameSays(RuntimeError):
+        pass
+
+    class FakeTile:
+        def __init__(self, biome, elev=100, hills=1):
+            self.biome, self.elev, self.hills = biome, elev, hills
+            self.rivers = self.roads = self.mutators = self.landmark = None
+
+    def run_case(name, enter_err=None, info_err=None, static_err=None, tile_specs=()):
+        class FakeGame:
+            def __init__(self, folder=None):
+                pass
+
+            def __enter__(self):
+                if enter_err:
+                    raise FakeGameSays(enter_err)
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def call(self, tool, **params):
+                if tool == "jawa/world_info_get":
+                    if info_err:
+                        raise FakeGameSays(info_err)
+                    return {"tilesCount": len(tile_specs)}
+                if tool == "jawa/static_call":
+                    if static_err:
+                        raise FakeGameSays(static_err)
+                    return {"result": "ok"}
+                return {}
+
+            def tiles(self, ids):
+                return {i: FakeTile(*tile_specs[i]) for i in ids}
+
+            def look(self, *a, **kw):
+                pass
+
+            def picture(self, path):
+                return path
+
+        fake_game = types.ModuleType("game")
+        fake_game.GameSays = FakeGameSays
+        fake_game.Game = FakeGame
+        fake_game.use_game = lambda _name: None
+
+        fake_geom = types.ModuleType("worldgeom")
+        vecs = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [-1.0, 0.0, 0.0]]
+        fake_geom.Geometry = lambda n: types.SimpleNamespace(vec=vecs[:n])
+
+        def fake_change(a, b, _part=0.5):
+            sa, sb = os.path.basename(a), os.path.basename(b)
+            if ("_off" in sa) == ("_off" in sb) and ("_b" in sa) == ("_b" in sb):
+                return 0.0
+            return 5.0
+
+        saved_modules = {k: sys.modules.get(k) for k in ("game", "worldgeom")}
+        saved_argv, saved_sleep, saved_change = sys.argv, mod.time.sleep, mod.change
+        try:
+            sys.modules["game"] = fake_game
+            sys.modules["worldgeom"] = fake_geom
+            mod.time.sleep = lambda _s: None
+            mod.change = fake_change
+            with tempfile.TemporaryDirectory() as tmp:
+                sys.argv = ["prove_world_effects_live.py", "--game", "fake", "--pictures", tmp]
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf), np.errstate(divide="raise", invalid="raise"):
+                    rc = mod.main()
+            if rc != 2:
+                return "%s returned %r instead of 2 (UNMEASURED)" % (name, rc)
+            return None
+        except BaseException as e:
+            return "%s crashed with %s: %s" % (name, type(e).__name__, e)
+        finally:
+            sys.argv, mod.time.sleep, mod.change = saved_argv, saved_sleep, saved_change
+            for k, v in saved_modules.items():
+                if v is None:
+                    sys.modules.pop(k, None)
+                else:
+                    sys.modules[k] = v
+
+    cases = (
+        run_case("no-game", enter_err="no game answers"),
+        run_case("no-world", info_err="no world loaded", static_err="no world loaded"),
+        run_case("mid-run-disconnect", static_err="bridge closed", tile_specs=(("Ocean", -100, 1), ("TemperateForest", 100, 1))),
+        run_case("no-forge-biome", tile_specs=(("Ocean", -100, 1), ("TemperateForest", 100, 1), ("BorealForest", 100, 1))),
+        run_case("no-bare-land-tile", tile_specs=(("RM_TheForge", 100, 1), ("Ocean", -100, 1), ("TemperateForest", 100, 3))),
+    )
+    return [err for err in cases if err]
+
+
 def main():
     f = load()
     checks = (t_every_row_is_whole, t_ships_on_and_switches, t_the_clock_and_strength_reach_each_shader, t_marks_and_names_stay_on_top,
               t_no_undefined_ramps, t_night_only)
-    bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+    bad = ([(c.__name__, w) for c in checks for w in c(f)]
+           + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+           + [("t_live_proof_exits_unmeasured", w) for w in t_live_proof_exits_unmeasured()])
     if not bad:
         for check, name, old, new in MUTANTS:
             if old not in f[name]:
@@ -179,7 +303,7 @@ def main():
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 1, len(MUTANTS)))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 2, len(MUTANTS)))
     return 1 if bad else 0
 
 
