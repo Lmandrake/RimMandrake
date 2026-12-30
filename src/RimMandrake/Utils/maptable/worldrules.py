@@ -62,6 +62,17 @@ def wind(p):
     return out
 
 
+def seeps(p):
+    """The brackish rivers that ooze from the foothills back to the shrinking Grey Sea: [the land tiles of each]. Every river that ends
+    in the Grey Sea is one, and none comes out of the Scald."""
+    out = []
+    for r in p.rivers():
+        sea = {p.tiles[t].biome for t in r} & P.SEAS
+        if P.GREY in sea and P.SCALD not in sea:
+            out.append({t for t in r if p.tiles[t].biome not in P.SEAS})
+    return out
+
+
 def rain_mountains(p):
     return [t for t, s in p.tiles.items() if s.hills >= 4 and s.rain > 0 and s.biome not in P.SEAS and p.arc(t) < 90]
 
@@ -105,18 +116,19 @@ def measures(p):
     of = collections.defaultdict(list)
     for t, s in p.tiles.items():
         of[s.biome].append(t)
+    oozing = set().union(*seeps(p))
     d = {"scald": steps(p, of[P.SCALD]), "sea": steps(p, of[P.TWILIGHT] + of[P.GREY]),
          "river": steps(p, [t for t, s in p.tiles.items() if s.rivers]), "jungle": steps(p, [t for b in JUNGLE for t in of[b]]),
          "cathedral": steps(p, of["RM_RustCathedral"]),
          "palace": steps(p, [o["tile"] for o in p.places if "Palace" in (o.get("name") or "")]),
-         "wind": wind(p), "flood": floods(p)}
+         "wind": wind(p), "flood": floods(p), "seep": steps(p, sorted(oozing))}
     towns, size = {o["tile"] for o in p.places if o.get("isSettlement")}, patches(p)
     out = {}
     for t, s in p.tiles.items():
         m = {k: v.get(t, FAR) for k, v in d.items()}
         m.update(tile=t, biome=s.biome, hills=s.hills, elev=s.elev, heat=s.heat, rain=s.rain, pollution=s.pollution, region=p.region_name(t),
                  sun=p.arc(t), town=t in towns, patch=size[t][0], patch_rim=size[t][1], patch_green=size[t][2],
-                 river_end=len(s.rivers) == 1 and not p.downstream(t)[1])
+                 river_end=len(s.rivers) == 1 and not p.downstream(t)[1], seep_head=t in oozing and not p.downstream(t)[0])
         out[t] = m
     return out
 

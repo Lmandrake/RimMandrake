@@ -1,6 +1,6 @@
 {
  "what": "The rules that say where each biome, river and pollution lies on the planet. The programs are in src/RimMandrake/Utils/maptable/: worldrules.py measures a planet and names the tiles that break a rule; repaint.py makes the list of edits that `./maptable replay` runs. The picks inside his words (widths, heights, shares) are the constants of repaint.py.",
- "state": "ANSWERED: the user read the page on 2026-12-29 and answered each question; his answers stand in world/map_table/his_answers_2026-12-29.md. The repaint by these rules is the list world/map_table/rules_repaint_1.jsonl.",
+ "state": "ANSWERED: the user read the page on 2026-12-29 and answered each question; his answers stand in world/map_table/his_answers_2026-12-29.md. On 2026-12-30 he walked the repainted planet in the game and answered four more (the rules with the date 2026-12-30). The repaint by these rules is the list world/map_table/rules_repaint_2.jsonl.",
  "date": "2026-12-29",
  "planet": {
   "source": "dump of the planet after the seventeen edits of the sitting of 2026-12-29 (world/map_table/dec29b.jsonl)",
@@ -46,7 +46,10 @@
   "palace": "steps to the nearest palace of a Hutt",
   "wind": "share of the way that the high wind from the Scald has gone: 0 on the shore of the Scald, 1 at the edge of night; 999 where that wind does not blow",
   "flood": "steps downhill from the nearest mountain that gets rain, at most 9; 999 where no flood comes",
-  "town": "True where a town stands"
+  "town": "True where a town stands",
+  "seep": "steps to the nearest land tile of a seep: a brackish river that oozes from the foothills and ends in the Grey Sea; it needs no rain",
+  "seep_head": "True where a seep begins",
+  "tile": "the number of the tile"
  },
  "rules": [
   {
@@ -108,6 +111,12 @@
      "date": "2026-12-29",
      "words": "tall is 450 m or more; half of the way is measured from the shore of the Scald along the wind",
      "where": "this file"
+    },
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "A",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182023Z-10e7; asked where the half of the way to the night is measured, A: from the shore of the Scald, along the wind, so the Dew Horn stays red"
     }
    ],
    "row": "RM_Contagion"
@@ -115,12 +124,12 @@
   {
    "id": "contagion-only-in-the-wet-wind",
    "biome": "RM_Contagion",
-   "breaks_if": "scald > 7 and wind > 0.5",
+   "breaks_if": "scald > 7 and wind > 0.5 and elev < 4500",
    "becomes": {
     "fill": "neighbours"
    },
    "lies": "",
-   "never": "",
+   "never": "Where the wet wind of the Scald does not blow, but for the one summit at the hot point.",
    "sources": [
     {
      "kind": "he said it",
@@ -133,10 +142,70 @@
      "date": "2026-12-29",
      "words": "they are also dependent on the high temperature for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature.",
      "where": "world/map_table/his_answers_2026-12-29.md:24"
+    },
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "A",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182023Z-10e7; asked where the half of the way to the night is measured, A: from the shore of the Scald, along the wind, so the Dew Horn stays red"
+    },
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "Can we make its source a tremendously tall mountain with contagion on top to help explain it?",
+     "where": "infrastructure/state/said/said.jsonl S20261230T183451Z-ee80"
     }
    ],
    "row": "RM_Contagion",
-   "note": "The Ashfall Range stands on the other side of the planet from the Scald: the wind of the Scald never comes there. Its peaks take rain from the damp that the ground wind lifts from the Grey Sea, so its rivers are clear from the start (our proposal)."
+   "note": "The Ashfall Range stands on the other side of the planet from the Scald: the wind of the Scald never comes there. Its peaks take rain from the damp that the ground wind lifts from the Grey Sea, so its rivers are clear from the start (our proposal). A summit of 4500 m or more is the one exception: see one-summit-drinks-at-the-hot-point."
+  },
+  {
+   "id": "one-summit-drinks-at-the-hot-point",
+   "biome": "*",
+   "breaks_if": "elev >= 4500 and hills >= 4 and scald > 7 and biome != 'RM_Contagion'",
+   "becomes": {
+    "biome": "RM_Contagion"
+   },
+   "lies": "On the one summit of the land under the sun that is high enough to drink from the hot, wet air that rises there: the mountain over Warthorn.",
+   "never": "",
+   "sources": [
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "Can we make its source a tremendously tall mountain with contagion on top to help explain it?",
+     "where": "infrastructure/state/said/said.jsonl S20261230T183451Z-ee80"
+    },
+    {
+     "kind": "our proposal",
+     "date": "2026-12-30",
+     "words": "the reason: the ground wind carries warm, wet air of the Scald to the hot point, where it rises; only a summit of 4500 m or more reaches it",
+     "where": "this file"
+    }
+   ]
+  },
+  {
+   "id": "one-mountain-is-the-tallest",
+   "biome": "*",
+   "breaks_if": "(tile == 16640) != (elev >= 3000)",
+   "becomes": {
+    "stage": "the mountain over Warthorn"
+   },
+   "lies": "",
+   "never": "",
+   "sources": [
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "Can we make its source a tremendously tall mountain with contagion on top to help explain it?",
+     "where": "infrastructure/state/said/said.jsonl S20261230T183451Z-ee80"
+    },
+    {
+     "kind": "our proposal",
+     "date": "2026-12-30",
+     "words": "no other tile stands at 3000 m or more; the next tallest is 2556 m",
+     "where": "this file"
+    }
+   ]
   },
   {
    "id": "contagion-only-on-mountains",
@@ -263,6 +332,126 @@
      "date": "2026-12-29",
      "words": "I have a feeling those oases were there to represent open pools in the jungle. Sad to lose that, but I guess we can revisit such things later.",
      "where": "the Conductor's message of 5:44 PM PST"
+    }
+   ]
+  },
+  {
+   "id": "no-high-jungle-under-a-low-sun",
+   "biome": "*",
+   "breaks_if": "sun > 60 and biome in ('RM_Greentide','RM_FeverWood','RM_Webwork')",
+   "becomes": {
+    "fill": "neighbours"
+   },
+   "lies": "The Greentide, the Webwork and the Fever Wood stand only where the sun gives at least half of its full light: at most 60 degrees from the point under the sun.",
+   "never": "Nearer to the edge of night.",
+   "sources": [
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182453Z-670c"
+    },
+    {
+     "kind": "our proposal",
+     "date": "2026-12-30",
+     "words": "the line at 60 degrees, where a flat ground gets half the light of the hot point. The Contagion is not under this rule: his answer A on the wind keeps the Dew Horn red",
+     "where": "this file"
+    }
+   ]
+  },
+  {
+   "id": "seep-begins-low",
+   "biome": "*",
+   "breaks_if": "seep_head and (elev > 500 or hills >= 4)",
+   "becomes": {
+    "stage": "where the rivers begin"
+   },
+   "lies": "",
+   "never": "",
+   "sources": [
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182453Z-670c"
+    },
+    {
+     "kind": "our proposal",
+     "date": "2026-12-30",
+     "words": "the foothills end at 500 m",
+     "where": "this file"
+    }
+   ]
+  },
+  {
+   "id": "seep-runs-through-miasma",
+   "biome": "*",
+   "breaks_if": "seep == 0 and elev <= 560 and biome != 'RM_Miasma'",
+   "becomes": {
+    "biome": "RM_Miasma"
+   },
+   "lies": "The low ground of a seep of the old sea.",
+   "never": "",
+   "sources": [
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182453Z-670c"
+    },
+    {
+     "kind": "our proposal",
+     "date": "2026-12-30",
+     "words": "the line at 560 m, as he saw it in the game on 2026-12-30",
+     "where": "this file"
+    }
+   ]
+  },
+  {
+   "id": "seep-mouth-is-miasma",
+   "biome": "*",
+   "breaks_if": "seep <= 1 and sea <= 2 and elev <= 560 and not town and biome in ('RM_LeaningScrub','RM_LongShade','RM_Stillsand','RM_Greentide','RM_Webwork','RM_Pyrelands')",
+   "becomes": {
+    "biome": "RM_Miasma"
+   },
+   "lies": "The low ground on both sides of a seep, at most two steps from the Grey Sea.",
+   "never": "",
+   "sources": [
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182453Z-670c"
+    },
+    {
+     "kind": "our proposal",
+     "date": "2026-12-30",
+     "words": "two steps",
+     "where": "this file"
+    }
+   ]
+  },
+  {
+   "id": "seep-bank-is-scrub",
+   "biome": "RM_Miasma",
+   "breaks_if": "seep <= 1 and elev > 560",
+   "becomes": {
+    "biome": "RM_LeaningScrub"
+   },
+   "lies": "",
+   "never": "",
+   "sources": [
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182453Z-670c"
+    },
+    {
+     "kind": "our proposal",
+     "date": "2026-12-30",
+     "words": "the high banks are the dry scrub of the low sun",
+     "where": "this file"
     }
    ]
   },
@@ -779,7 +968,7 @@
   {
    "id": "river-is-coated-in-jungle",
    "biome": "*",
-   "breaks_if": "river == 0 and (hills < 4 or rain == 0) and not river_end and biome not in ('RM_Greentide','RM_Webwork','RM_FeverWood','RM_Miasma','RM_Contagion','RM_TheForge','RM_RustCathedral','RM_Warscar','RM_TheScald','RM_TwilightSea','RM_GreySea')",
+   "breaks_if": "sun <= 60 and river == 0 and (hills < 4 or rain == 0) and not river_end and biome not in ('RM_Greentide','RM_Webwork','RM_FeverWood','RM_Miasma','RM_Contagion','RM_TheForge','RM_RustCathedral','RM_Warscar','RM_TheScald','RM_TwilightSea','RM_GreySea')",
    "becomes": {
     "biome": "RM_Greentide"
    },
@@ -791,10 +980,16 @@
      "date": "2026-08-18",
      "words": "Coat the rivers in jungles.",
      "where": "design/truestore/his_words/words.jsonl (2026-08-18)"
+    },
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182453Z-670c"
     }
    ],
    "row": "rivers",
-   "note": "A mountain with rain is where a river begins, and it keeps its own ground."
+   "note": "A mountain with rain is where a river begins, and it keeps its own ground. Past 60 degrees from the point under the sun no jungle coats a river: no-high-jungle-under-a-low-sun."
   },
   {
    "id": "river-dies-in-salt",
@@ -824,7 +1019,7 @@
   {
    "id": "no-foreign-patch-in-the-jungle",
    "biome": "*",
-   "breaks_if": "river <= 3 and patch <= 12 and patch_green >= 2 and patch_green * 2 > patch_rim and palace > 2 and biome in ('RM_WeepingStones','RM_LeaningScrub','RM_Stillsand','RM_LongShade','RM_FloodedCanyon','RM_Pyrelands','RM_Cauldron')",
+   "breaks_if": "sun <= 60 and river <= 3 and patch <= 12 and patch_green >= 2 and patch_green * 2 > patch_rim and palace > 2 and biome in ('RM_WeepingStones','RM_LeaningScrub','RM_Stillsand','RM_LongShade','RM_FloodedCanyon','RM_Pyrelands','RM_Cauldron')",
    "becomes": {
     "fill": "jungle"
    },
@@ -842,6 +1037,12 @@
      "date": "2026-12-29",
      "words": "the size of a patch: at most twelve tiles, with more than half of its rim green",
      "where": "this page"
+    },
+    {
+     "kind": "he said it",
+     "date": "2026-12-30",
+     "words": "These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.",
+     "where": "infrastructure/state/said/said.jsonl S20261230T182453Z-670c"
     }
    ],
    "row": "patches",
@@ -852,10 +1053,7 @@
   "rules": [
    {
     "id": "rain-river-begins-high",
-    "test": "a river that does not leave the Scald begins on a mountain (hills 4 or 5) that gets rain; below the wind of the Scald that mountain is Contagion, and the river begins on its outer side",
-    "but": [
-     "the river of Warthorn, which comes out of the cave lakes of that town: the user asked to see Warthorn before he judges it"
-    ],
+    "test": "a river that does not leave the Scald and is no seep begins on a mountain (hills 4) that gets rain, and that mountain is Contagion; the river begins on its outer side",
     "sources": [
      {
       "kind": "he said it",
@@ -874,6 +1072,30 @@
       "date": "2026-10-24",
       "words": "Contagion-stained mountains (the only place we use Contagion) is particularly important, and to draw those as wet/water generators (about the only places that are, so important!)",
       "where": "design/truestore/his_words/words.jsonl (2026-10-24)"
+     },
+     {
+      "kind": "he said it",
+      "date": "2026-12-30",
+      "words": "Can we make its source a tremendously tall mountain with contagion on top to help explain it?",
+      "where": "infrastructure/state/said/said.jsonl S20261230T183451Z-ee80"
+     }
+    ]
+   },
+   {
+    "id": "the-river-of-warthorn-begins-on-the-tallest-mountain",
+    "test": "it begins on tile 16640, 5000 m, with the Contagion on its top, and runs 16640, 16641 (Warthorn), 8036; a person can climb the mountain (hills 4, never impassable)",
+    "sources": [
+     {
+      "kind": "he said it",
+      "date": "2026-12-30",
+      "words": "Can we make its source a tremendously tall mountain with contagion on top to help explain it?",
+      "where": "infrastructure/state/said/said.jsonl S20261230T183451Z-ee80"
+     },
+     {
+      "kind": "our proposal",
+      "date": "2026-12-30",
+      "words": "the height, the shoulders at about 2300 m, and the reason in one-summit-drinks-at-the-hot-point",
+      "where": "this file"
      }
     ]
    },
@@ -891,7 +1113,7 @@
    },
    {
     "id": "river-colour",
-    "test": "a rain river: red on the Contagion mountain; bluish and clear from the first tile below it; then thick green; dead at its end. A river that leaves the Scald is never red. The list of the repaint holds no colour: the biome of the tile tells which part is red.",
+    "test": "a rain river: red on the Contagion mountain; bluish and clear from the first tile below it; then thick green; dead at its end. A river that leaves the Scald is never red. A seep is brackish, olive brown, and never red or clear. The list of the repaint holds no colour: the biome of the tile tells which part is red.",
     "sources": [
      {
       "kind": "he said it",
@@ -908,13 +1130,19 @@
     ]
    },
    {
-    "id": "grey-sea-rivers-begin-on-the-ashfall-range",
-    "test": "the three rivers of the Grey Sea begin on rainy peaks of the Ashfall Range, and are clear from the start",
+    "id": "grey-sea-rivers-are-seeps-of-the-old-sea",
+    "test": "the three rivers of the Grey Sea (two in the north of the Ashfall coast, one in the south) are brackish: old water that oozes out of the ground back to the shrinking sea. Each begins in the foothills at 500 m or lower, on no mountain, needs no rain, and runs through Miasma",
     "sources": [
      {
+      "kind": "he said it",
+      "date": "2026-12-30",
+      "words": "These rivers were meant to be brackish already, the seeping remnants of ancient waters oozing out of the ground back into the sea as it declines/receeds. There should NOT be any of the high-energy jungle and forest biomes this close to the terminator, the sun isn't strong enough to power them. Need to use Miasma and the terminator biomes to colonize these two unusual rivers.",
+      "where": "infrastructure/state/said/said.jsonl S20261230T182453Z-670c"
+     },
+     {
       "kind": "our proposal",
-      "date": "2026-12-29",
-      "words": "the wind of the Scald never comes to the Ashfall Range, so no Contagion stands there; the ground wind lifts the damp of the Grey Sea, and those peaks catch it",
+      "date": "2026-12-30",
+      "words": "they begin at 500 m or lower; the Ore Moot and The Claim Jump keep their river",
       "where": "this file"
      }
     ]

@@ -15,7 +15,7 @@ import repaint as X                                                             
 import worldrules as W                                                                                             # noqa: E402
 
 LISTS = os.path.join(W.REPO, "world", "map_table")
-LIST = os.path.join(LISTS, "rules_repaint_1.jsonl")
+LIST = os.path.join(LISTS, "rules_repaint_2.jsonl")
 NOW = P.read_dump(os.path.join(LISTS, "planet_dec29b"))
 AFTER = X.after(NOW, LIST)
 RULES = W.load()["rules"]
@@ -51,13 +51,64 @@ def t_a_tile_in_the_wrong_place_is_named():
     dark = next(t for t in AFTER.tiles if AFTER.arc(t) > 120 and AFTER.tiles[t].biome == X.ICE)
     dusk = next(t for t in AFTER.tiles if 100 < AFTER.arc(t) < 104 and AFTER.tiles[t].biome == X.ABYSS)
     flat = next(t for t in AFTER.tiles if AFTER.tiles[t].biome == "RM_Stillsand" and AFTER.tiles[t].hills == 1 and AFTER.arc(t) < 40)
+    seep = next(t for r in W.seeps(AFTER) for t in sorted(r) if AFTER.downstream(t)[0] and AFTER.tiles[t].elev <= 560)
     lee = next(t for t in AFTER.tiles if AFTER.region_name(t) == "Ashfall Range" and AFTER.tiles[t].hills == 4)
     for rule, t, biome in (("contagion-only-on-mountains", flat, W.CONTAGION), ("contagion-only-in-the-wet-wind", lee, W.CONTAGION),
                            ("abyss-near-the-terminator", dark, X.ABYSS), ("cauldron-near-the-edge-of-night", dusk, "RM_Cauldron"),
-                           ("no-wastes-in-the-dark", dark, X.WASTES), ("cracked-lands-can-flood", flat, X.CANYON)):
+                           ("no-wastes-in-the-dark", dark, X.WASTES), ("cracked-lands-can-flood", flat, X.CANYON),
+                           ("seep-runs-through-miasma", seep, "RM_LeaningScrub"), ("seep-mouth-is-miasma", 3222, "RM_LeaningScrub"),
+                           ("one-summit-drinks-at-the-hot-point", X.PEAK, "RM_Webwork")):
         r = [r for r in RULES if r["id"] == rule]
         assert t in W.broken(changed(AFTER, t, biome=biome), r)[rule], "%s does not name tile %d as %s" % (rule, t, biome)
         assert t not in W.broken(AFTER, r)[rule], "%s names tile %d on the good planet" % (rule, t)
+
+
+def t_no_high_jungle_under_a_low_sun():
+    """Past 60 degrees from the point under the sun stands no Greentide, Webwork or Fever Wood, and each one planted there is named. The
+    Contagion there is no fault."""
+    r = [r for r in RULES if r["id"] == "no-high-jungle-under-a-low-sun"]
+    rule = r[0]["id"]
+    low = [t for t, s in AFTER.tiles.items() if AFTER.arc(t) > X.LOW_SUN and s.biome not in P.SEAS]
+    assert W.broken(NOW, r)[rule] == [] and W.broken(AFTER, r)[rule] == []
+    for biome in ("RM_Greentide", "RM_Webwork", "RM_FeverWood"):
+        assert W.broken(changed(AFTER, low[0], biome=biome), r)[rule] == [low[0]], "a planted %s is not named" % biome
+    assert any(AFTER.tiles[t].biome == W.CONTAGION for t in low), "the Dew Horn is no longer red"
+    river = [t for t in low if AFTER.tiles[t].rivers and AFTER.tiles[t].hills < 4]
+    coat = [r for r in RULES if r["id"] == "river-is-coated-in-jungle"]
+    assert river and not W.broken(AFTER, coat)[coat[0]["id"]], "a rule asks for jungle at a river under the low sun"
+
+
+def t_a_seep_begins_low_and_needs_no_rain():
+    """The three rivers of the Grey Sea begin in the foothills at 500 m or lower and run through the Miasma to the sea; one that is led
+    back up to its old peak is named. The Ore Moot and The Claim Jump keep their river."""
+    rule = [r for r in RULES if r["id"] == "seep-begins-low"]
+    seeps = W.seeps(AFTER)
+    assert len(seeps) == 3, "rivers of the Grey Sea: %d" % len(seeps)
+    for r in seeps:
+        head = max(r, key=lambda t: AFTER.tiles[t].dist)
+        s = AFTER.tiles[head]
+        assert s.elev <= X.SEEP_M and s.hills < 4 and "Headwater" in s.mutators, "the seep of tile %d: %s" % (head, s.line())
+        assert all(AFTER.tiles[t].biome == "RM_Miasma" for t in r), "a seep that leaves the Miasma: %s" % sorted(r)
+        up = next(n for n in AFTER.near(head) if AFTER.tiles[n].elev > X.SEEP_M and not AFTER.tiles[n].rivers and AFTER.tiles[n].biome not in P.SEAS)
+        led = AFTER.with_tiles(X.E.river_add(AFTER, [up, head], "Creek"))
+        assert W.broken(led, rule)["seep-begins-low"] == [up], "a seep from %d m is not named" % AFTER.tiles[up].elev
+    for name in ("The Ore Moot", "The Claim Jump"):
+        t = next(t for t, o in X.towns(AFTER).items() if o["name"] == name)
+        assert AFTER.tiles[t].rivers, "%s has lost its river" % name
+
+
+def t_one_mountain_is_the_tallest():
+    """The river of Warthorn begins on a mountain twice as tall as any other, red on its top, that a person can climb; another mountain as
+    tall is named, and so is this one when it is made low again."""
+    top, rule = AFTER.tiles[X.PEAK], [r for r in RULES if r["id"] == "one-mountain-is-the-tallest"]
+    rest = max(s.elev for t, s in AFTER.tiles.items() if t != X.PEAK)
+    assert top.elev >= 1.9 * rest and top.hills == 4 and top.biome == W.CONTAGION, "the mountain is %d m, the next %d m, hills %d" % (top.elev, rest, top.hills)
+    assert AFTER.downstream(X.PEAK) == ([], [X.WARTHORN]) and AFTER.downstream(X.WARTHORN)[1] == [8036], "the river does not run by Warthorn"
+    assert AFTER.tiles[X.WARTHORN].biome == NOW.tiles[X.WARTHORN].biome == "RM_Greentide", "the jungle of Warthorn is gone"
+    assert W.broken(changed(AFTER, 7405, elev=4000.0), rule)[rule[0]["id"]] == [7405]
+    assert W.broken(changed(AFTER, X.PEAK, elev=1038.0), rule)[rule[0]["id"]] == [X.PEAK]
+    dry = [r for r in RULES if r["id"] == "contagion-only-in-the-wet-wind"]
+    assert W.broken(changed(AFTER, X.PEAK, elev=2500.0), dry)[dry[0]["id"]] == [X.PEAK], "a lower mountain there may be red too"
 
 
 def t_the_rim_is_whole_but_for_the_gaps():
@@ -90,7 +141,8 @@ def t_a_river_is_red_only_at_its_spring():
         if any(n in clear for n in up) or s.biome != W.CONTAGION:
             assert s.biome != W.CONTAGION, "the river is red again on tile %d" % t
             clear.add(t)
-    heads = [t for t, s in AFTER.tiles.items() if s.rivers and not AFTER.downstream(t)[0] and s.biome != P.SCALD and t not in X.KEEP]
+    oozing = set().union(*W.seeps(AFTER))
+    heads = [t for t, s in AFTER.tiles.items() if s.rivers and not AFTER.downstream(t)[0] and s.biome != P.SCALD and t not in oozing]
     bad = [t for t in heads if not X.is_spring(AFTER, t)]
     assert heads and not bad, "rivers that begin on no mountain with rain: %s" % bad
 
@@ -196,7 +248,8 @@ def check_draw_creates_its_output_folder():
 
 
 def main():
-    tests = (t_the_list_keeps_every_rule, t_a_tile_in_the_wrong_place_is_named, t_the_rim_is_whole_but_for_the_gaps,
+    tests = (t_the_list_keeps_every_rule, t_a_tile_in_the_wrong_place_is_named, t_no_high_jungle_under_a_low_sun,
+             t_a_seep_begins_low_and_needs_no_rain, t_one_mountain_is_the_tallest, t_the_rim_is_whole_but_for_the_gaps,
              t_a_river_is_red_only_at_its_spring, t_a_river_is_thin_at_its_spring_and_dies_in_a_pan, t_water_runs_down,
              t_the_same_planet_gives_the_same_list, t_his_own_places_stay, t_no_long_ruler_along_the_night, t_the_drawn_map_shows_what_changed)
     bad = 0

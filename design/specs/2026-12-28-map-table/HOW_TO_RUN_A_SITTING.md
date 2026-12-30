@@ -63,7 +63,7 @@ The game's copy is not the finished planet: 33 mods are not the shipping list. T
 (`BIOME_PAINT_ONCE_AT_THE_END_1`), on a fresh copy: `./maptable start <new name>`, then
 `./maptable replay world/map_table/<sitting>.jsonl --save-as <save name>`. A replay refuses whole when a tile is not as the list found it.
 
-The lists run in this order: `dec29b.jsonl`, then `rules_repaint_1.jsonl` (the repaint by the user's rules). After an edit on the ground of the
+The lists run in this order: `dec29b.jsonl`, then `rules_repaint_2.jsonl` (the repaint by the user's rules). After an edit on the ground of the
 second list, make the second list again from a new dump: `repaint_boundary.md` beside this page has the command.
 
 ## When something goes wrong

@@ -48,7 +48,11 @@ REACH = 15                           # steps that a tile looks for ground to tak
 KEEP = frozenset((WARTHORN, 3638, 6645))       # Warthorn in its jungle, the oasis of Gorga's palace, Bitterleaf on its island
 KILN = frozenset((650, 6323, 11181, 11182, 11183))               # the crater of the Kiln: Wastes, as he ruled
 FEVER = "Fever Wood"
-OTHER_SPRINGS = ("Ashfall Range",)   # the rain mountains that feed the rivers of the Grey Sea: clear, never red
+DRY_PEAKS = ("Ashfall Range",)       # the wet wind never comes there: its red peaks become Cracked Lands, which keep their rain and flood
+SEEP_M, SEEP_SLACK = 500.0, 60.0     # a seep begins at most so high; a tile a little above that is lowered to it and keeps its river
+LOW_SUN = 60.0                       # degrees: past it the sun is too weak for the high jungle
+PEAK, PEAK_M, SHOULDER_M = 16640, 5000.0, 2300.0                   # the mountain over Warthorn, its top and its shoulders
+PEAK_RIVER = (PEAK, WARTHORN)        # from there the river of Warthorn runs as it did
 
 # --- the night ---
 DUSK, DUSK_WANDER = 88.0, 3.8          # degrees: past it the dry lands of the day end
@@ -199,13 +203,41 @@ def contagion(p):
     p = p.with_tiles(new)
     alone = [t for t in new if sum(p.tiles[n].hills >= 4 for n in p.near(t)) < 2]
     p = p.with_tiles({t: lowered(p.tiles[t], back=m[t]["biome"]) for t in alone})
-    lost = [t for t in p.tiles if W.breaks(rules["contagion-only-in-the-wet-wind"], m[t]) and p.region_name(t) in OTHER_SPRINGS]
-    return p.with_tiles(E.biome(p, lost, CANYON))           # these keep their rain, so they flood and feed the rivers of the Grey Sea
+    lost = [t for t in p.tiles if W.breaks(rules["contagion-only-in-the-wet-wind"], m[t]) and p.region_name(t) in DRY_PEAKS]
+    return p.with_tiles(E.biome(p, lost, CANYON))           # these keep their rain, so they flood
 
 
 def is_spring(p, t):
     s = p.tiles[t]
-    return s.hills == 4 and (s.biome == W.CONTAGION or (p.region_name(t) in OTHER_SPRINGS and s.rain > 0))
+    return s.hills == 4 and s.biome == W.CONTAGION
+
+
+def mountain(p):
+    """The river of Warthorn begins on one tremendously tall mountain with the Contagion on its top, which a person can climb."""
+    new = {PEAK: raised(p.tiles[PEAK], PEAK_M)}
+    new[PEAK].biome = W.CONTAGION
+    for t in p.near(PEAK):
+        if t != WARTHORN:
+            new[t] = raised(p.tiles[t], SHOULDER_M)
+    for s in new.values():
+        s.hills = 4
+    p = p.with_tiles(new)
+    return p.with_tiles(E.river_add(p, list(PEAK_RIVER), "Creek"))
+
+
+def seeps_begin_low(p):
+    """The rivers of the Grey Sea are old water that oozes out of the foothills: what lies higher than that is no river."""
+    for r in W.seeps(p):
+        while True:
+            head = max(r, key=lambda t: p.tiles[t].dist)
+            if p.tiles[head].hills < 4 and p.tiles[head].elev <= SEEP_M + SEEP_SLACK:
+                break
+            p = cut_down(p, head)
+            r.discard(head)
+        s = raised(p.tiles[head], min(SEEP_M, p.tiles[head].elev))
+        s.mutators = ["Headwater" if m == "RiverDelta" else m for m in s.mutators]             # a spring is no delta
+        p = p.with_tiles({head: s})
+    return p
 
 
 def up_to_a_spring(p, head, far, reach=4):
@@ -239,9 +271,10 @@ def rivers(p):
     fifth = [t for t, s in p.tiles.items() if s.biome == P.SCALD and s.rivers and p.tiles[list(s.rivers)[0]].hills > 2]
     for t in fifth:                                           # it climbed over the wall: from now on it begins on the outer slope
         p = cut_down(p, t)
-    far = shore_distance(p)
+    p = seeps_begin_low(p)
+    far, oozing = shore_distance(p), set().union(*W.seeps(p))
     for _ in range(400):
-        heads = [t for t, s in sorted(p.tiles.items()) if len(s.rivers) == 1 and not p.downstream(t)[0] and s.biome != P.SCALD and t not in KEEP]
+        heads = [t for t, s in sorted(p.tiles.items()) if len(s.rivers) == 1 and not p.downstream(t)[0] and s.biome != P.SCALD and t not in oozing]
         done = True
         for h in heads:
             if is_spring(p, h) and far.get(h, 99) > CREST:
@@ -292,7 +325,7 @@ def red_only_at_the_top(p):
         elif any(n in clear or p.tiles[n].biome == P.SCALD for n in up):
             clear.add(t)
             new[t] = s.copy()
-            new[t].hills, new[t].biome = 3, "RM_Greentide"
+            new[t].hills, new[t].biome = 3, "RM_Greentide" if p.arc(t) <= LOW_SUN else "RM_LeaningScrub"
     return p.with_tiles(new)
 
 
@@ -687,10 +720,12 @@ HIS = {
     "red": "They can survive on any tall mountain that taps into the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator",
     "river": "All rivers flowing out of that region either form by the rain itself sliding down the outside of the mountains surrounding the Scald or through low gaps between the mountains where the boiling scald itself pours out directly.",
     "flood": "Cracked Lands really should have active flooding, though some more than others. As you say, otherwise they become the desert again.",
+    "peak": "Can we make its source a tremendously tall mountain with contagion on top to help explain it?",
     "night": "it must be near the terminator to draw from the falling matter in the storms there to form its darkness",
     "rare": "let's bring its numbers significantly up",
     "dirt": "Some pollution near Junker territories due to their hydrocarbon-based technology. Some light amount in Wastes that are near either source, but not natively. It may flow downriver from polluted areas as well."}
 STAGES = (("the river tied in a star", star, ""), ("the rim of the crater", crater, HIS["rim"]), ("the Contagion", contagion, HIS["red"]),
+          ("the mountain over Warthorn", mountain, HIS["peak"]),
           ("where the rivers begin", rivers, HIS["river"]), ("the dark side", night, HIS["night"]),
           ("the ground by the rules, first pass", ground, HIS["flood"]), ("the Cauldron grows again", cauldron, ""), ("no straight border along the edge of night", bend, HIS["night"]),
           ("more Slime and Sump", slime_and_sump, HIS["rare"]),
@@ -765,7 +800,7 @@ def main(argv=None):
     p = P.read_dump(o.dump)
     if o.act == "make":
         before = R.Record(os.path.join(W.REPO, "world", "map_table", "dec29b.jsonl"))
-        write(p, make(p, print), o.list, dict(sitting="rules_repaint_1", base=before.head["base"], base_sha256=before.head["base_sha256"],
+        write(p, make(p, print), o.list, dict(sitting=os.path.splitext(os.path.basename(o.list))[0], base=before.head["base"], base_sha256=before.head["base_sha256"],
                                               after="dec29b", tiles=len(p.tiles),
                                               at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
     q = after(p, o.list)
