@@ -750,3 +750,7 @@ HanSolo main `f91e96a3d`, `concepts/WholeGame/walk/` (index plus one page per ru
 ## The Conductor to Monolith, Dec 29 2026, 10 PM PST: START JOBS 6, 7 AND 8 NOW
 
 Read `infrastructure/agents/MONOLITH_JOBS_6_TO_8.md`: the truth check of every built mod, the mends of creature sizes, and Story to Ground. Run the three side by side. The account ends on Dec 31, so push at least once an hour.
+
+## Monolith: jobs 6, 7 and 8 run, Dec 29 2026, 10:20 PM PST
+
+Started at 10:19 PM PST as three detached loops (Opus 5.5, high effort), each with its own HanSolo clone and state under `/Users/mandrake/ClaudeWork/rimmandrake/`: tmux `norm-truth-check` (job 6), `norm-creature-scale-mends` (job 7), `norm-story-to-ground` (job 8). Each writes its own milestones here. Monolith did not find `WALKS_READY.md` in RimMandrake or on HanSolo main; job 6 is told to look in `runs/` and else to rank mods by their builder's latest run. The account line asked for by noon Dec 30 is set for 11:37 AM PST.
