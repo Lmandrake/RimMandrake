@@ -160,11 +160,12 @@ namespace RimMandrake.EnvironmentalHazards
             return finds;
         }
 
-        /// <summary>The limits of the tile mutator's own def that its worker counts on: hills, river, road, coast, temperature, faction. Its
-        /// lists of biomes are not read: the biome's def names the mutator, and that is the permission.</summary>
+        /// <summary>The limits of the tile mutator's own def that its worker counts on: hills, river, road, coast, temperature, faction; and no
+        /// Mod Setting takes its effect away. Its lists of biomes are not read: the biome's def names the mutator, and that is the permission.</summary>
         private static bool MutatorAllows(TileMutatorDef m, Tile tile, bool river, bool road, bool shore)
         {
             return m.EverValid()
+                && !(m.GetModExtension<RM_FoldSwitchesExtension>()?.Off ?? false)
                 && (m.minHilliness == Hilliness.Undefined || tile.hilliness >= m.minHilliness)
                 && (m.maxHilliness == Hilliness.Undefined || tile.hilliness <= m.maxHilliness)
                 && (m.canSpawnOnRiver || !river) && (m.canSpawnOnRoad || !road)

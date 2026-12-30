@@ -21,6 +21,9 @@
       <li>AncientVent</li>
     </categories>
     <chanceOnNonLandmarkTile>0.01</chanceOnNonLandmarkTile>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension"><settings><li>RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings.worldMutatorStructuresEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef ParentName="RM_PortedAncientVentMutatorBase">
@@ -76,6 +79,9 @@
       <li>RM_AmbientRadiation</li>
     </additionalGameConditions>
     <chanceOnNonLandmarkTile>0.025</chanceOnNonLandmarkTile>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension"><settings><li>RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings.ambientRadiationMutationsEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <!-- ===== swarm-hive nests (AB_BumbledroneNests): the donor placed 3~4 AB_BumbledroneHive (Alpha Animals
@@ -123,6 +129,7 @@
     </biomeWhitelist>
     <chanceOnNonLandmarkTile>0.1</chanceOnNonLandmarkTile>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension"><settings><li>RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings.worldMutatorAnimalsEnabled</li></settings></li>
       <li Class="RimMandrake.EnvironmentalHazards.RM_TileMutatorPortExtension">
         <pawnKind>Locust</pawnKind>
         <pawnCountRange>6~10</pawnCountRange>

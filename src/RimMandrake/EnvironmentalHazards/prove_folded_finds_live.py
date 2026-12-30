@@ -5,6 +5,9 @@
     python3 src/RimMandrake/EnvironmentalHazards/prove_folded_finds_live.py --biome RM_Stillsand    exit 0 PASS, 1 FAIL, 2 UNMEASURED
         --flight       only this: two real gravship landings on tiles with a find, and the letter that tells of it
         --maps 4       how many kinds get real maps (default: every kind that some painted tile gets)
+        --off RimMandrake.TileFeatures.RM_TileFeaturesSettings.landformsEnabled --then RimMandrake.TileFeatures.RM_TileFeatureApplier.Apply
+                       only this: with that Mod Setting off (then the mod's own method that applies its settings), the landing tells of no
+                       find that is not on the map; with --flight, two real landings on tiles that lose a find by it
 
 The game must be a throwaway test game: the script starts a fresh one, paints 3,000 land tiles without a river as the biome and writes one save, "fold_proof".
 
@@ -18,6 +21,7 @@ find, with a mark, once a mutator (Oasis) and once a landmark: the mark stays an
 still knows its find and gives the same map.
 """
 import argparse
+import contextlib
 import json
 import math
 import os
@@ -237,26 +241,99 @@ def maps(live, biome, kinds, limit):
              "map %s" % ";".join(folded))
 
 
-def flight(live, biome):
+@contextlib.contextmanager
+def turned_off(live, setting, then):
+    """The Mod Setting off (a number: 0) and applied by the mod's own method, and put back at the end -> the field's name."""
+    cls, field = setting.rsplit(".", 1)
+
+    def put(value):
+        live.must("jawa/mod_settings_field", typeName=cls, action="set", field=field, value=value)
+        if then:
+            live.must("jawa/static_call", type=then.rsplit(".", 1)[0], method=then.rsplit(".", 1)[1], args="")
+
+    was = str(live.must("jawa/mod_settings_field", typeName=cls, action="get", field=field)["value"])
+    try:
+        put("false" if was.lower() in ("true", "false") else "0")
+        yield field
+    finally:
+        put(was.lower())
+
+
+def switched_off(live, kinds, setting, then):
+    """With one Mod Setting off, each find that the landing tells of is on the map. A find that lays ground when all is on, and leaves the
+    ground of a plain tile now, is told and not there."""
+    tiles, used = [], set()
+    for kind in kinds:
+        free = [int(x) for x in live.proof("TilesThatGet", "%s,%s" % (live.biome, kind)).split(",") if x and int(x) not in used][:2]
+        used.update(free)
+        tiles += [(kind, t, live.tile(t)["roll"]) for t in free]
+    lays = {k for k in kinds if live.proof("LaysGround", k) == "True"}
+    plain = {}
+    live.proof("SetFolded", "False")
+    try:
+        for _kind, t, _roll in tiles:
+            plain[t], _errors = live.make(t)
+            live.drop(t)
+    finally:
+        live.proof("SetFolded", "True")
+
+    changed = 0
+    with turned_off(live, setting, then) as field:
+        for kind, t, roll in tiles:
+            first, errors = live.make(t)
+            now, letter = live.tile(t), live.proof("Landing", str(t))
+            live.drop(t)
+            here = [k for k in now["record"] if k != "-"]
+            changed += here != roll
+            missing = [k for k in here if k in lays and k not in now["silent"] and first == plain[t]]
+            live.row("%s off, tile %d, which gets %s with it on" % (field, t, ", ".join(roll)), errors[0] if errors else
+                     "the landing tells of %s, and the ground is that of a plain tile" % ", ".join(missing) if missing else
+                     "the landing says nothing of %s" % ", ".join(here) if letter == "-" and set(here) - set(now["silent"]) else None,
+                     "the tile holds %s; landing: %s" % (", ".join(now["now"]) or "nothing", letter))
+    live.row("%s on again" % field, next(("tile %d gets %s, and it got %s" % (t, live.tile(t)["roll"], roll) for _k, t, roll in tiles
+                                           if live.tile(t)["roll"] != roll), None), "%d tiles, each with its first finds" % len(tiles))
+    if not live.bad and not changed:
+        proof_exit.could_not_look("%s takes away no find of this biome, so nothing was tested" % setting)
+
+
+def flight(live, biome, setting=None, then=None):
     """Two real gravship landings (the harness of prove_arrival_letter.py) on near tiles that get a find: the first tells of it in the
-    biome's own letter, when the biome has one, and the second in a letter of its own."""
+    biome's own letter, when the biome has one, and the second in a letter of its own. With a setting: each on a tile that loses a find
+    when the setting is off, and flown with it off; the letters name what is on the tile and not the lost find."""
     import prove_arrival_letter as ship
     ship.fresh_quicktest(live.call)
     ship.build_ship(live.call)
     for nth in ("first", "second"):
         ship.ready_to_fly(live.call)
-        t = next((int(x) for x in live.proof("NearWithAFind", biome).split(",") if x
-                  and live.call("jawa/gravship_launch_check", targetTile=int(x)).get("wouldLaunch")), None)
-        ship.need(t is not None, "a tile in reach of the ship that gets a find")
-        live.must("jawa/world_tile_set", tiles=str(t), biome=biome)
-        live.call("jawa/world_commit")
-        want = live.tile(t)["roll"]
-        got = ship.fly(live.call, t)
-        ship.need(got["landed"], "landed on tile %s (%s)" % (t, got["why"]))
-        says, letters = live.proof("Landing", str(t)), live.proof("LettersThatTell", str(t))
-        newest = letters.split(": ", 1)[1].split("|")[-1]
-        live.row("the %s landing in the biome, on tile %d, which gets %s" % (nth, t, want), "no word of it" if says == "-" or not newest else
-                 "not in a letter of its own" if nth == "second" and not newest.startswith("Found here") else None, "letter '%s'; %s" % (newest, says))
+        t, want, lost = None, [], []
+        for x in [int(x) for x in live.proof("NearWithAFind", biome).split(",") if x]:
+            if not live.call("jawa/gravship_launch_check", targetTile=x).get("wouldLaunch"):
+                continue
+            was = live.must("jawa/world_tile_get", tiles=str(x))["tiles"][0]["biome"]
+            live.must("jawa/world_tile_set", tiles=str(x), biome=biome)
+            live.call("jawa/world_commit")
+            want = live.tile(x)["roll"]
+            if setting:
+                with turned_off(live, setting, then):
+                    now = live.tile(x)["roll"]
+                lost, want = [k for k in want if k not in now], now
+            if lost or not setting:
+                t = x
+                break
+            live.must("jawa/world_tile_set", tiles=str(x), biome=was)
+        ship.need(t is not None, "a tile in reach of the ship that %s" % ("loses a find" if setting else "gets a find"))
+        with turned_off(live, setting, then) if setting else contextlib.nullcontext():
+            got = ship.fly(live.call, t)
+            ship.need(got["landed"], "landed on tile %s (%s)" % (t, got["why"]))
+            there, says, letters = live.tile(t), live.proof("Landing", str(t)), live.proof("LettersThatTell", str(t))
+        newest = letters.split(": ", 1)[1].split("|")[-1] if says != "-" else ""
+        told = bool(set(there["record"]) - {"-"} - set(there["silent"]))
+        live.row("the %s landing in the biome, on tile %d, which gets %s%s" % (nth, t, want, " and with the setting on %s" % lost if lost else ""),
+                 "the tile holds %s" % there["now"] if set(there["record"]) - {"-"} != set(want) else
+                 "the landing tells of something" if not told and says != "-" else
+                 "no word of it" if told and (says == "-" or not newest) else
+                 "not in a letter of its own" if told and nth == "second" and not newest.startswith("Found here") else None,
+                 "letter '%s'; %s" % (newest, says))
 
 
 def main():
@@ -264,13 +341,16 @@ def main():
     ap.add_argument("--biome", required=True)
     ap.add_argument("--maps", type=int, default=99)
     ap.add_argument("--flight", action="store_true")
+    ap.add_argument("--off", metavar="CLASS.FIELD")
+    ap.add_argument("--then", metavar="CLASS.METHOD")
     a = ap.parse_args()
     live = Live()
+    live.biome = a.biome
     started = time.time()
     if a.flight:
         import prove_arrival_letter as ship
         try:
-            flight(live, a.biome)
+            flight(live, a.biome, a.off, a.then)
         except ship.Unmeasured as e:
             proof_exit.could_not_look("the ship did not fly: %s" % e)
     else:
@@ -278,10 +358,14 @@ def main():
             live.call("rimworld/go_to_main_menu")
             time.sleep(5)   # wait-for: the main menu; the tool answers before the game has left its map
         live.must("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="playable", pauseIfNeeded=True)
-        kinds = shares(live, a.biome)
+        kinds = (sorted(k for _c, _a, kinds in parse_census(live.proof("Census", a.biome))[1].values() for k in kinds) if a.off
+                 else shares(live, a.biome))
         print("     %d land tiles painted as %s" % (paint(live, a.biome), a.biome), flush=True)
-        control(live, a.biome)
-        maps(live, a.biome, kinds, a.maps)
+        if a.off:
+            switched_off(live, kinds, a.off, a.then)
+        else:
+            control(live, a.biome)
+            maps(live, a.biome, kinds, a.maps)
     print("%s: %d row(s) failed, %d s" % ("FAIL" if live.bad else "PASS", live.bad, time.time() - started))
     return 1 if live.bad else 0
 

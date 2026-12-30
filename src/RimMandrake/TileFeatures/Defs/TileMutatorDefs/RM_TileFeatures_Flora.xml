@@ -18,6 +18,7 @@
     <pollutionRange>0~0.25</pollutionRange>
     <workerClass>VEF.Maps.TileMutatorWorker_PlantsWithCommonality</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <plantDefsWithCommonality>
           <li>
@@ -38,6 +39,7 @@
     <pollutionRange>0~0.25</pollutionRange>
     <workerClass>VEF.Maps.TileMutatorWorker_PlantsWithCommonality</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <plantDefsWithCommonality>
           <li>
@@ -58,6 +60,7 @@
     <pollutionRange>0~0.25</pollutionRange>
     <workerClass>VEF.Maps.TileMutatorWorker_PlantsWithCommonality</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <plantDefsWithCommonality>
           <li>
@@ -78,6 +81,7 @@
     <pollutionRange>0~0.25</pollutionRange>
     <workerClass>VEF.Maps.TileMutatorWorker_PlantsWithCommonality</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <plantDefsWithCommonality>
           <li>
@@ -100,6 +104,7 @@
     </plantKinds>
     <workerClass>VEF.Maps.TileMutatorWorker_PlantsWithCommonality</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <plantDefsWithCommonality>
           <li>
@@ -122,6 +127,7 @@
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
     <workerClass>VEF.Maps.TileMutatorWorker_PlantsWithCommonality</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <plantDefsWithCommonality>
           <li>
@@ -152,6 +158,9 @@
     <plantDensityFactor>4</plantDensityFactor>
     <plantDensityRange>0.0001~1</plantDensityRange>
     <pollutionRange>0~0.01</pollutionRange>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -164,6 +173,9 @@
     </categories>
     <plantDensityFactor>0.15</plantDensityFactor>
     <plantDensityRange>0.3~4</plantDensityRange>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -181,6 +193,9 @@
       <li>VEE_AuburnTree_BirchesAndNoTrees</li>
     </categories>
     <workerClass>RimMandrake.TileFeatures.RM_TileMutatorWorker_NoTrees</workerClass>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -188,6 +203,9 @@
     <label>poisonous flora</label>
     <description>Harvesting any flora in this area will cause toxic buildup. Crops planted by colonists won't be affected.</description>
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.poisonSeverityPerHarvest</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -199,6 +217,9 @@
       <li>VEE_Fertility</li>
     </categories>
     <workerClass>RimMandrake.TileFeatures.RM_TileMutatorWorker_ReducedFertility</workerClass>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -213,6 +234,9 @@
     <coastSidesRange>1~5</coastSidesRange>
     <animalDensityRange>0.3~7</animalDensityRange>
     <pollutionRange>0~0.25</pollutionRange>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -223,6 +247,9 @@
     <extraGenSteps>
       <li>RM_MechanoidShipChunks</li>
     </extraGenSteps>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.floraEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
 </Defs>

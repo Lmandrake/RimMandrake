@@ -44,6 +44,9 @@
     <biomeWhitelist>
       <li>RM_TheRot</li>
     </biomeWhitelist>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension"><settings><li>RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings.moldyEnvironmentMoodEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <!-- AB_EdibleAirborneMicrofungi: a flag; RM_MycoticCollector below may only be built where it is. -->

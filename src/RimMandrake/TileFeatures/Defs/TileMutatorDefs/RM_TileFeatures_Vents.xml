@@ -16,6 +16,7 @@
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
     <workerClass>VEF.Maps.TileMutatorWorker_GenericPrefabSpawner</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.ventsEnabled</li><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.ventCountScale</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <prefabsToSpawn>
           <li>RM_ToxicVent_Prefab</li>
@@ -33,6 +34,7 @@
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
     <workerClass>VEF.Maps.TileMutatorWorker_GenericPrefabSpawner</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.ventsEnabled</li><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.ventCountScale</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <prefabsToSpawn>
           <li>RM_RotstinkVent_Prefab</li>
@@ -50,6 +52,7 @@
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
     <workerClass>VEF.Maps.TileMutatorWorker_GenericPrefabSpawner</workerClass>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.ventsEnabled</li><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.ventCountScale</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <prefabsToSpawn>
           <li>RM_SmokeVent_Prefab</li>

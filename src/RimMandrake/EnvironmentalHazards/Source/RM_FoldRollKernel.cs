@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace RimMandrake.EnvironmentalHazards
 {
@@ -170,6 +171,14 @@ namespace RimMandrake.EnvironmentalHazards
                 }
             }
             return false;
+        }
+
+        /// <summary>Whether this value of a Mod Setting takes a mutator's effect away: a switch that is off, or a number at `nothing` (0 when
+        /// that is null).</summary>
+        public static bool TakesAway(object value, string nothing)
+        {
+            return value is bool on ? !on : Convert.ToDouble(value, CultureInfo.InvariantCulture)
+                == (nothing == null ? 0 : double.Parse(nothing, CultureInfo.InvariantCulture));
         }
 
         /// <summary>The features that the tile had before its last folding: the kept list when the tile still is as that folding left it, and

@@ -74,6 +74,7 @@ OWN_FEATURES = {"RM_LoneMountain"}
 OWN_ART = {"RM_Plant_" + c + "Cactus": "Graphic_Random" for c in ("Barrel", "Beavertail", "Hedgehog", "OrganPipe", "Cholla", "Hoodia")}
 OWN_ART.update({v: "Graphic_Single" for v in ("RM_ToxicVent", "RM_RotstinkVent", "RM_SmokeVent")})
 NS = "RimMandrake.TileFeatures."
+FOLD_SWITCHES = "RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension"
 GAS = {"ToxGas", "RotStink", "BlindSmoke"}
 # Category strings are shared with VEE on purpose (they keep features of one kind from stacking on a tile); they name no def.
 CATEGORY_PARENTS = {"categories", "overrideCategories"}
@@ -197,6 +198,13 @@ def static_checks():
             sorted(features - set(grouped)), sorted(set(grouped) - features)))
     if len(grouped) != len(set(grouped)):
         bad.append("a feature is in two applier groups")
+    # each feature names, for the hidden finds of the biomes, the switch of its group (the letter of a landing must not tell of it then)
+    for group, switch in re.findall(r"ApplyGroup\((\w+), RM_TileFeaturesSettings\.(\w+)", app):
+        names = re.findall(r'"(RM_\w+)"', re.search(r"string\[\] %s\s*=\s*\{(.*?)\};" % group, app, re.S).group(1))
+        for n in names:
+            said = [x.text for x in muts[n].findall("modExtensions/li[@Class='%s']/settings/li" % FOLD_SWITCHES)] if n in muts else []
+            if NS + "RM_TileFeaturesSettings." + switch not in said:
+                bad.append("%s: its def does not name %s in RM_FoldSwitchesExtension" % (n, switch))
     # vents: rare ticker, a vanilla grid gas, a prefab that places them
     for (tag, dn), e in defs.items():
         if tag != "ThingDef":

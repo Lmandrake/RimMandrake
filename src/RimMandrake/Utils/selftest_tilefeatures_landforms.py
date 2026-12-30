@@ -56,6 +56,8 @@ VEE_CATEGORIES = {
 # not TileMutatorWorker_CoastalIsland: it lays mainland along one side (prove_islands_and_harbors_live.py)
 VANILLA_WORKERS = {"TileMutatorWorker_Coast", "TileMutatorWorker_LavaCrater",
                    "TileMutatorWorker_Patches", "TileMutatorWorker_River"}
+# the hidden finds of the biomes: the Mod Settings that take a mutator away (checked by TileFeatures/validation.py)
+FOLD_SWITCHES = "RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension"
 REUSED = {"QuicksandPits": ("RM_QuicksandPits", ENVHAZ)}
 # Geological Landforms shapes rebuilt as our own mutators (design/RimMandrake/geological_landforms_judgment_2026-11-02.md):
 # under the same Landforms switch, not VEE ports, so not in the plan's L rows.
@@ -172,7 +174,7 @@ def check(rows, tf_defs, other_defs, classes, compiled, fields, applier, game_na
                         fails.append("%s: class %s not declared in TileFeatures Source" % (dn, cls))
                     elif classes[short] not in compiled:
                         fails.append("%s: class %s lives in %s, which the csproj does not compile" % (dn, cls, classes[short]))
-                elif cls not in VANILLA_WORKERS and not cls.startswith("VEF."):
+                elif cls not in VANILLA_WORKERS | {FOLD_SWITCHES} and not cls.startswith("VEF."):
                     fails.append("%s: class %s is neither ours nor a vanilla worker the plan names" % (dn, cls))
         for li in d.findall("modExtensions/li"):
             if li.get("Class") != NS + "RM_LandformExtension":
@@ -263,7 +265,7 @@ def main():
         ET.SubElement(d[("TileMutatorDef", "RM_SaltPlains")], "overrideLakeBeachTerrain").text = "VEE_Salt"
 
     def typo_field(d):
-        li = d[("TileMutatorDef", "RM_SaltPlains")].find("modExtensions/li")
+        li = d[("TileMutatorDef", "RM_SaltPlains")].find("modExtensions/li[@Class='%sRM_LandformExtension']" % NS)
         ET.SubElement(li, "lakeRadious").text = "0.5"
 
     def bad_worker(d):
@@ -276,7 +278,7 @@ def main():
         d[("TileMutatorDef", "RM_RedDesert")].find("modExtensions/li/swaps/li/to").text = "RM_NoSuchSand"
 
     def no_fallback(d):
-        li = d[("TileMutatorDef", "RM_FloodPlains")].find("modExtensions/li")
+        li = d[("TileMutatorDef", "RM_FloodPlains")].find("modExtensions/li[@Class='%sRM_LandformExtension']" % NS)
         li.remove(li.find("offWorkerClass"))
 
     def bad_genstep(d):

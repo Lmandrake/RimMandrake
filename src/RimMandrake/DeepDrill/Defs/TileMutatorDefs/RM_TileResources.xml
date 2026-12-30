@@ -17,6 +17,7 @@
     </categories>
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.DeepDrill.RM_DeepDrillSettings.deepOreFactorsEnabled</li><li>RimMandrake.DeepDrill.RM_DeepDrillSettings.richDeepOreFactor=1</li></settings></li>
       <li Class="RimMandrake.DeepDrill.RM_TileResourceExtension">
         <deepOre>Rich</deepOre>
       </li>
@@ -32,6 +33,7 @@
     </categories>
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.DeepDrill.RM_DeepDrillSettings.deepOreFactorsEnabled</li></settings></li>
       <li Class="RimMandrake.DeepDrill.RM_TileResourceExtension">
         <deepOre>Devoid</deepOre>
       </li>
@@ -47,6 +49,9 @@
       <li>VEE_Minerals</li>
     </categories>
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.DeepDrill.RM_DeepDrillSettings.mineralDevoidEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -56,6 +61,7 @@
     <workerClass>RimMandrake.DeepDrill.RM_TileMutatorWorker_ScatterMineable</workerClass>
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.DeepDrill.RM_DeepDrillSettings.spacerDepositsEnabled</li><li>RimMandrake.DeepDrill.RM_DeepDrillSettings.spacerDepositScale</li></settings></li>
       <li Class="RimMandrake.DeepDrill.RM_TileResourceExtension">
         <scatterMineable>RM_MineableComponentsSpacer</scatterMineable>
         <!-- PROVISIONAL: half of vanilla obsidian deposits' 0.1, since each lump is far richer. -->

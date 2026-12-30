@@ -4,7 +4,8 @@
     python3 src/RimMandrake/EnvironmentalHazards/selftest_folded_finds.py
 
 Harms guarded: a find with a wrong field or mutator name never comes and the game says it once in a log; a called-out mark that the
-engine does not know loses its promise under a find; the page HOW_TO_FOLD.md teaches a field that the code does not have. The roll
+engine does not know loses its promise under a find; the page HOW_TO_FOLD.md teaches a field that the code does not have; a Mod Setting
+takes away what a tile mutator makes and the landing still tells of it, because the def does not name the setting. The roll
 itself is tested in C# (Source/SelfTest/FoldRollChecks.cs, by Utils/selftest_envhazards_fuzz.py).
 """
 import csv
@@ -19,6 +20,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 PLAN = os.path.join(REPO, "design", "specs", "2026-12-30-marks-and-landforms")
 GAME = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data"
 EXT = "RimMandrake.EnvironmentalHazards.RM_FoldedFindsExtension"
+SWITCHES = "RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension"
 PORTS = {"VEE_DeepOreRich": "RM_DeepOreRich"}
 
 
@@ -30,9 +32,9 @@ def fields(source, cls):
     return dict((n, t) for t, n in re.findall(r"^        public ([\w<>]+) (\w+)\s*(?:=[^;]*)?;", m.group(2), re.M))
 
 
-def faults(ext, source, mutators, sure=()):
+def faults(ext, source, mutators, sure=(), declared=()):
     """What is wrong with one <li Class=...RM_FoldedFindsExtension>. `mutators`: {defName: packageId or None};
-    `sure`: the packageIds that are always loaded with the biome."""
+    `sure`: the packageIds that are always loaded with the biome; `declared`: the mutators of our mods that name their switches."""
     find_f, kind_f, ground_f = (fields(source, c) for c in ("RM_FoldedFind", "RM_FoldedKind", "RM_FoldGround"))
     near = fields(source, "RM_FoldNear")
     bad, names = [], set()
@@ -74,6 +76,8 @@ def faults(ext, source, mutators, sure=()):
                 bad.append("%s: no tile mutator %s" % (who, m))
             elif mutators[m] and mutators[m] not in sure and k.get("MayRequire") != mutators[m]:
                 bad.append("%s: %s belongs to %s; its line needs MayRequire" % (who, m, mutators[m]))
+            if mutators.get(m) and m not in declared:
+                bad.append("%s: the def of %s does not say which Mod Setting takes it away (RM_FoldSwitchesExtension; empty for none)" % (who, m))
         for m in [e.text for t in ("replaces", "notWith") for e in f.findall(t + "/li")]:
             if m not in mutators:
                 bad.append("%s: no tile mutator %s" % (who, m))
@@ -111,28 +115,64 @@ def all_mutators():
     return {d.findtext("defName"): pkg for p, pkg in files for d in ET.parse(p).getroot().iter("TileMutatorDef") if d.findtext("defName")}
 
 
+def our_settings():
+    """Every static field of a Mod Settings class of ours, as RM_FoldSwitchesExtension names it: 'Namespace.Class.field'."""
+    found = set()
+    for p in subprocess.run(["git", "grep", "-l", "--untracked", "-E", r"class \w+ *: *(Verse\.)?ModSettings", "--", "src/*.cs"], cwd=REPO,
+                            capture_output=True, text=True).stdout.split():
+        text = open(os.path.join(REPO, p), encoding="utf-8-sig").read()
+        space = re.search(r"^namespace ([\w.]+)", text, re.M)
+        for m in re.finditer(r"class (\w+) *: *(?:Verse\.)?ModSettings", text):
+            for line in re.findall(r"public static (?:bool|int|float) ([^;(]+);", text[m.end():]):
+                found |= {"%s.%s.%s" % (space.group(1), m.group(1), n) for n in re.findall(r"(\w+)\s*(?:=|,|$)", line)}
+    return found
+
+
+def all_switches(roots):
+    """{mutator: the settings that its def, or the def it inherits from, names}, for each def that names them."""
+    defs = [d for r in roots for d in r.iter("TileMutatorDef")]
+    parents = {d.get("Name"): d for d in defs if d.get("Name")}
+    out = {}
+    for d in defs:
+        line, e = [], d
+        while e is not None:
+            line.append(e)
+            e = parents.get(e.get("ParentName"))
+        said = [x for e in line for x in e.findall("modExtensions/li") if x.get("Class") == SWITCHES]
+        if said and d.findtext("defName"):
+            out[d.findtext("defName")] = [s.text for x in said for s in x.findall("settings/li")]
+    return out
+
+
+def unknown_settings(switches, known):
+    return sorted("%s: %s" % (m, s) for m, named in switches.items() for s in named if s.split("=")[0] not in known)
+
+
 def missing_marks(table_rows, listed):
     want = [r["kind"] for r in table_rows if r["class"] == "CALLED OUT" and r["type"] == "mutator"]
     return [k for k in want + [PORTS[k] for k in want if k in PORTS] if k not in listed]
 
 
-def proof_rows(kinds, mute=False, trespass=False, forget=False):
+def proof_rows(kinds, mute=False, trespass=False, forget=False, off=None):
     """The rows that the live proof (prove_folded_finds_live.maps) fails in a pretend game, with no bridge. `kinds`: {mutator:
     (silent, besideAMark)}, the finds of each tile; a marked tile takes only the besideAMark ones. The three switches plant a fault in
-    the game: the landing says nothing, a marked tile takes every find, a load forgets the record."""
+    the game: the landing says nothing, a marked tile takes every find, a load forgets the record. With `off`, the rows of --off: the
+    setting takes each find away, and the game is "true" (it is not rolled) or "false" (it is rolled, told, and lays nothing)."""
     sys.path.insert(0, HERE)
     import prove_folded_finds_live as prove
 
     class Game(prove.Live):
         def __init__(self):
-            self.failed, self.marked, self.record, self.on = [], set(), {}, True
+            self.failed, self.marked, self.record, self.on, self.setting = [], set(), {}, True, True
+            self.biome, self.bad = "B", 0
 
         def row(self, name, fault, reading=""):
             if fault:
                 self.failed.append("%s: %s" % (name, fault))
+                self.bad += 1
 
         def rolled(self, t):
-            return [m for m, (_silent, beside) in kinds.items() if beside or trespass or t not in self.marked]
+            return [] if off == "true" and not self.setting else [m for m, (_silent, beside) in kinds.items() if beside or trespass or t not in self.marked]
 
         def proof(self, method, args):
             if method == "TilesThatGet":
@@ -151,7 +191,7 @@ def proof_rows(kinds, mute=False, trespass=False, forget=False):
         def make(self, t):
             self.record[t] = self.rolled(t) if self.on else []
             self.ground = self.buildings = ""
-            return ("find" if self.record[t] else "plain", "roof"), []
+            return ("find" if self.record[t] and self.setting else "plain", "roof"), []
 
         def drop(self, t):
             pass
@@ -161,9 +201,14 @@ def proof_rows(kinds, mute=False, trespass=False, forget=False):
                 self.marked.add(int(p["tiles"]))
             if tool == "rimworld/load_game_ready" and forget:
                 self.record = {}
-            return {}
+            if tool == "jawa/mod_settings_field" and p["action"] == "set":
+                self.setting = p["value"] == "true"
+            return {"value": "True"}
 
     game = Game()
+    if off:
+        prove.switched_off(game, list(kinds), "Mod.Settings.landforms", None)
+        return game.failed + ([] if game.setting else ["the setting stays off"])
     prove.maps(game, "B", list(kinds), 99)
     return game.failed
 
@@ -183,6 +228,10 @@ def main():
     for what, fault in (("a landing that says nothing", "mute"), ("a find on a marked tile", "trespass"), ("a record lost at the load", "forget")):
         check("the live proof sees %s" % what, not proof_rows({"Pond": (False, False)}, **{fault: True}) and "not seen")
 
+    check("the live proof passes a game where a switched-off find is not rolled", proof_rows({"Pond": (False, False)}, off="true"))
+    lie = proof_rows({"Pond": (False, False)}, off="false")
+    check("the live proof sees a landing that tells of a switched-off find", not any("the landing tells of Pond" in f for f in lie) and lie or "")
+
     marks = ET.parse(os.path.join(HERE, "Defs", "Misc", "RM_CalledOutMarks.xml")).getroot()
     rows = list(csv.DictReader(open(os.path.join(PLAN, "table.csv"), encoding="utf-8")))
     listed = [e.text for e in marks.iter("li")]
@@ -193,10 +242,18 @@ def main():
     if mutators is None:
         print("UNMEASURED: the game's defs are not on this machine, so no mutator name was checked")
         return 2
+    switches = all_switches([ET.parse(p).getroot() for p in git_grep(SWITCHES)])
+    known_settings = our_settings()
+    check("each Mod Setting that a tile mutator names is in the code", unknown_settings(switches, known_settings))
+    check("a setting with a wrong name is seen", not unknown_settings({"M": ["RimMandrake.TileFeatures.RM_TileFeaturesSettings.landformEnabled"]},
+                                                                      known_settings) and "not seen")
+    heir = all_switches([ET.fromstring('<Defs><TileMutatorDef Name="B"><modExtensions><li Class="%s"><settings><li>x</li></settings></li>'
+                                       '</modExtensions></TileMutatorDef><TileMutatorDef ParentName="B"><defName>M</defName></TileMutatorDef></Defs>' % SWITCHES)])
+    check("a def says what the def that it inherits from says", heir != {"M": ["x"]} and heir)
     page = open(os.path.join(PLAN, "HOW_TO_FOLD.md"), encoding="utf-8").read()
     check("HOW_TO_FOLD.md has at most 40 lines", len(page.splitlines()) > 40 and len(page.splitlines()))
     example = re.search(r"```xml\n(.*?)```", page, re.S).group(1)
-    check("the example of HOW_TO_FOLD.md is a find that the engine reads", faults(ET.fromstring(example), source, mutators))
+    check("the example of HOW_TO_FOLD.md is a find that the engine reads", faults(ET.fromstring(example), source, mutators, (), switches))
     taught = set(re.findall(r"`(\w+)`", "\n".join(l for l in page.splitlines() if l.startswith("- `"))))
     known = set().union(*(fields(source, c) for c in ("RM_FoldedFind", "RM_FoldedKind", "RM_FoldGround", "RM_FoldNear")))
     check("each field that HOW_TO_FOLD.md names is in the code", sorted(w for w in taught if w not in known))
@@ -207,12 +264,13 @@ def main():
                      ("<chance>0.02", "<chance>1"), ("<li><mutator>T", '<li MayRequire="x"><mutator>T')):
         assert old in example, old
         check("a planted fault is seen: %s -> %s" % (old, new or "nothing"),
-              not faults(ET.fromstring(example.replace(old, new)), source, mutators) and "not seen")
+              not faults(ET.fromstring(example.replace(old, new)), source, mutators, (), switches) and "not seen")
+    check("a mutator of ours that names no switches is seen", not faults(ET.fromstring(example), source, mutators) and "not seen")
 
     homes = [(p, e) for p in git_grep(EXT) for e in ET.parse(p).getroot().iter("li") if e.get("Class") == EXT]
     check("at least one biome states finds", not homes and "none")
     for p, e in homes:
-        check(os.path.relpath(p, REPO), faults(e, source, mutators, sure_of(p)))
+        check(os.path.relpath(p, REPO), faults(e, source, mutators, sure_of(p), switches))
     print("RED: %d" % len(red) if red else "GREEN")
     return 1 if red else 0
 

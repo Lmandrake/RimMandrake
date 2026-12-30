@@ -1,10 +1,9 @@
 # How to fold finds into your biome
 
 Your page in `biomes/` lists what folds in and how often. State it in the `<modExtensions>` of your BiomeDef; write no code.
-The shared engine (`src/RimMandrake/EnvironmentalHazards`, `RM_FoldedFinds.cs`) rolls it when a map is made, from the world
-seed, the tile number and the find's name: the same tile always gives the same finds. The world map shows nothing before the
-landing; the letter at the landing tells of it. A worked example is `src/RimMandrake/Stillsand/Defs/BiomeDefs/RM_Stillsand_Biome.xml`.
-
+The shared engine (`src/RimMandrake/EnvironmentalHazards`, `RM_FoldedFinds.cs`) rolls it when a map is made: the same world and tile
+always give the same finds. The world map shows nothing before the landing; the letter at the landing tells of what is on the map.
+A worked example is `src/RimMandrake/Stillsand/Defs/BiomeDefs/RM_Stillsand_Biome.xml`.
 ```xml
 <li Class="RimMandrake.EnvironmentalHazards.RM_FoldedFindsExtension">
   <finds>
@@ -33,8 +32,9 @@ landing; the letter at the landing tells of it. A worked example is `src/RimMand
 - Two finds that share a category, or of which one removes a gen step of the other, never stand together; the first in your list
   wins. The tile's own mutators win over every find, except a shape that you name in `replaces`.
 - No mutator makes it, or its def takes away what your biome keeps (`Dunes` removes ruins): write a TileMutatorDef of your own.
-- A mutator of a mod that yours does not need: `MayRequire` on the kind. The other kinds then share its weight.
-- A gen step of your biome may clear what a find makes: the Stillsand removes every rock, so a ridge folds to nothing there and the
-  letter would lie. The live proof goes red for that ("the ground is the same with the find and without it"). Do not land without it.
+- A mutator of a mod that yours does not need: `MayRequire` on the kind. The other kinds share the weight of one that is absent or off.
+- A mutator of ours names in its own def, in an `RM_FoldSwitchesExtension`, the Mod Settings that take away what it makes (example:
+  `RM_SaltPlains`; empty for none). With one of them off it is not rolled. The selftest goes red for a def that lacks it.
+- A gen step of your biome may clear what a find makes (the Stillsand removes every rock). The live proof goes red for that.
 
-Check: `selftest_folded_finds.py` in `src/RimMandrake/EnvironmentalHazards`, then in a game `prove_folded_finds_live.py --biome <yours>`.
+Before you land, in the engine's folder: `selftest_folded_finds.py`; in a game `prove_folded_finds_live.py --biome <yours>`, also with `--off`.

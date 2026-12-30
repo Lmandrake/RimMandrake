@@ -23,6 +23,9 @@
       <li>Sandstorm</li>
     </weathersToAffect>
     <weatherFrequencyOffset>10</weatherFrequencyOffset>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.weatherEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -38,6 +41,9 @@
       <li>RM_DustStorm</li>
     </weathersToAffect>
     <weatherFrequencyOffset>10</weatherFrequencyOffset>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.weatherEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -48,6 +54,9 @@
     <additionalGameConditions>
       <li>RM_RottenStench</li>
     </additionalGameConditions>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.weatherEnabled</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <TileMutatorDef>
@@ -59,6 +68,7 @@
       <li>VEE_Diseases</li>
     </categories>
     <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.diseasesEnabled</li><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.diseaseMtbMultiplier=1</li></settings></li>
       <li Class="VEF.Maps.TileMutatorExtension">
         <diseaseMTBMultiplier>0.75</diseaseMTBMultiplier>
       </li>
@@ -70,6 +80,9 @@
     <label>increased infestations</label>
     <description>Insectoid infestations are more common in this region.</description>
     <chanceOnNonLandmarkTile>0</chanceOnNonLandmarkTile>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension" MayRequire="mandrake.rm.environmentalhazards"><settings><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.infestationsEnabled</li><li>RimMandrake.TileFeatures.RM_TileFeaturesSettings.infestationFactor=1</li></settings></li>
+    </modExtensions>
   </TileMutatorDef>
 
 </Defs>

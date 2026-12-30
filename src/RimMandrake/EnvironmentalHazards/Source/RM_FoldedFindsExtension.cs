@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -104,6 +106,38 @@ namespace RimMandrake.EnvironmentalHazards
         private static bool Near(RM_FoldNear want, bool there)
         {
             return want == RM_FoldNear.Any || there == (want == RM_FoldNear.Only);
+        }
+    }
+
+    /// <summary>On a tile mutator: the Mod Settings that take away what it makes. A find is not rolled as a mutator that is switched off, so the
+    /// landing tells of nothing that is not on the map. Each mutator of ours that a biome folds in carries this, empty when no setting takes it
+    /// away (selftest_folded_finds.py). The settings are the static fields of the mod that owns the mutator.</summary>
+    public class RM_FoldSwitchesExtension : DefModExtension
+    {
+        /// <summary>"Namespace.Class.field": a switch, or a number that does nothing at 0; "Namespace.Class.field=1": a number that does nothing
+        /// at 1.</summary>
+        public List<string> settings = new List<string>();
+
+        /// <summary>One of the settings takes the mutator's effect away now. A name that is not found takes nothing away: ConfigErrors says so.</summary>
+        public bool Off => settings.Any(s => FieldOf(s) is FieldInfo f && RM_FoldRollKernel.TakesAway(f.GetValue(null), s.Contains("=") ? s.Split('=')[1] : null));
+
+        private static FieldInfo FieldOf(string setting)
+        {
+            string path = setting.Split('=')[0];
+            int dot = path.LastIndexOf('.');
+            return dot < 0 ? null : GenTypes.GetTypeInAnyAssembly(path.Substring(0, dot))?.GetField(path.Substring(dot + 1), BindingFlags.Public | BindingFlags.Static);
+        }
+
+        public override IEnumerable<string> ConfigErrors()
+        {
+            foreach (string e in base.ConfigErrors())
+            {
+                yield return e;
+            }
+            foreach (string s in settings.Where(s => FieldOf(s) == null))
+            {
+                yield return "RM_FoldSwitchesExtension: no static setting " + s + "; a landing may tell of what is not on the map.";
+            }
         }
     }
 

@@ -1,7 +1,8 @@
 // Properties of ../RM_FoldRollKernel.cs, the hidden roll of the biome engine (plan: design/specs/2026-12-30-marks-and-landforms,
 // section FOLD). Family "fold". Each check states one promise: the same seed and tile give the same finds; the share of the tiles is
 // the stated one; one find's roll does not depend on the other finds; a tile's own features win; a marked tile takes only a find that
-// says it may stand beside a mark; a plain shape is replaced only when the find names it and no mark stands on the tile; a second
+// says it may stand beside a mark; a plain shape is replaced only when the find names it and no mark stands on the tile; a mutator
+// whose Mod Setting is off is no kind of a find; a second
 // visit starts from the tile as it was before the first.
 using System;
 using System.Collections.Generic;
@@ -173,6 +174,13 @@ namespace RimMandrake.EnvironmentalHazards.SelfTest
             Check(Roll(1, 1, new List<RM_FoldFeature> { F("River", "River", "", 7) }, false, flood).Count == 0, "a shape of higher priority gave way (the game logs an error there)");
             RM_FoldFeature[] twoOwn = { river, F("Delta", "River") };
             Check(Roll(1, 1, twoOwn.ToList(), false, flood).Count == 0, "one of two clashes is named and the find was still taken");
+
+            // a Mod Setting takes a mutator's effect away: a switch that is off, or a number at the value where it does nothing
+            Check(RM_FoldRollKernel.TakesAway(false, null) && !RM_FoldRollKernel.TakesAway(true, null), "a switch reads the wrong way");
+            Check(RM_FoldRollKernel.TakesAway(0, null) && RM_FoldRollKernel.TakesAway(0f, null) && !RM_FoldRollKernel.TakesAway(12, null)
+                && !RM_FoldRollKernel.TakesAway(0.05f, null), "a number of 0 is not off, or another number is");
+            Check(RM_FoldRollKernel.TakesAway(1f, "1") && !RM_FoldRollKernel.TakesAway(1.5f, "1") && !RM_FoldRollKernel.TakesAway(0f, "1"),
+                "a number with a named value reads another value as off");
 
             // the second visit: the tile as it was before the first
             var before = new List<string> { "River", "Caves" };
