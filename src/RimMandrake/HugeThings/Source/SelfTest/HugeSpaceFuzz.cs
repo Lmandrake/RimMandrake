@@ -146,6 +146,20 @@ namespace RimMandrake.HugeThings.SelfTest
             if (HugeSpaceRule.Rank(40f, false, 0.999f) >= HugeSpaceRule.Placed
                 || HugeSpaceRule.Rank(600f, false, 0.999f) >= HugeSpaceRule.Placed)
                 return "a wild giant crosses the placed cutoff";
+            // a trunk never reaches past its bound, at any size, setting, flip and jitter; and the bound is no wider than it must be
+            float side = 3f + (float)r.NextDouble() * 17f, scale = 0.5f + (float)r.NextDouble();
+            var mask = new HugeMask { MeasuredSize = side };
+            for (int i = r.Next(8); i >= 0; i--) mask.Contact.Add(RM_HugeFootprintKernel.Key(r.Next(-(int)(side / 2f), (int)(side / 2f) + 1), r.Next(0, 1 + (int)(side / 3f))));
+            float bound = HugeSpaceRule.TrunkBound(mask.Contact, side, side, scale), far = 0f;
+            for (int i = 0; i < 4; i++)
+            {
+                HugeQuad quad = RM_HugeFootprintKernel.Quad(40, 40, 1f, side, (float)r.NextDouble() * 0.1f - 0.05f, (float)r.NextDouble() * 0.1f - 0.05f);
+                var trunk = new HugeRoom { X = 40, Z = 40, Trunk = RM_HugeFootprintKernel.ContactCells(40, 40, quad, scale, i % 2 == 0, mask) };
+                far = Math.Max(far, HugeSpaceRule.TrunkReach(trunk));
+            }
+            if (far > bound) return "a trunk reaches " + far + " cells, past its bound " + bound;
+            if (far > 0f && bound > far + 1.5f * scale + 2.5f && mask.Contact.Count == 1) return "the bound " + bound + " is far past the trunk's reach " + far;
+            if (HugeSpaceRule.TrunkBound(new HashSet<long>(), side, side, scale) != 0f) return "a plant with no trunk cells has a trunk to look for";
             float a = (float)r.NextDouble() * 20f;
             if (HugeSpaceRule.Rank(1.5f, true, 0.001f) <= HugeSpaceRule.Rank(a, false, 0.999f)) return "a wild giant outranks a placed one";
             var bush = new HugeRoom { Id = 1, X = 0, Z = 0, Side = 5f, Radius = 0.6f, LowMax = 5f };

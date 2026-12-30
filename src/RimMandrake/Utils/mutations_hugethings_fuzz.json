@@ -308,7 +308,7 @@
  {
   "name": "room: a wide neighbour is searched too near",
   "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
-  "old": "float reach = Math.Max(radius + maxRadius, maxTrunk);",
+  "old": "float reach = Math.Max(radius + maxRadius, Math.Max(maxTrunk, candidateTrunkReach));",
   "new": "float reach = radius;"
  },
  {
@@ -322,5 +322,17 @@
   "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
   "old": "+ (float)Math.Pow(radius + 1f, RankPower) / -(float)",
   "new": "+ 1f / -(float)"
+ },
+ {
+  "name": "room: a new giant's trunk may cover a rival's root",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "if (candidateTrunk == null) continue;",
+  "new": "continue;"
+ },
+ {
+  "name": "room: a trunk is looked for too near",
+  "file": "src/RimMandrake/HugeThings/Source/Kernel/RM_HugeSpaceKernel.cs",
+  "old": "return (float)Math.Sqrt(far);",
+  "new": "return (float)Math.Sqrt(far) * 0.5f;"
  }
 ]

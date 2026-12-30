@@ -95,6 +95,21 @@ namespace RimMandrake.HugeThings
             return far;
         }
 
+        /// <summary>A trunk of these measured contact cells never reaches farther than this from its root, whichever way the picture is flipped and
+        /// jittered. AskHuge measures a trunk only when a rival's root is this near: with the whole picture's side as the bound, the plant step of
+        /// a new Greentide map took half as long again (2026-12-29).</summary>
+        public static float TrunkBound(ICollection<long> contact, float measuredSize, float side, float blockScale)
+        {
+            if (contact.Count == 0 || measuredSize <= 0f) return 0f;
+            float k = side * blockScale / measuredSize, far = 0f;
+            foreach (long c in contact)
+            {
+                float dx = (Math.Abs(RM_HugeFootprintKernel.KeyX(c)) + 0.5f) * k + 0.1f, dz = (Math.Abs(RM_HugeFootprintKernel.KeyZ(c)) + 1f) * k + 0.6f;
+                far = Math.Max(far, dx * dx + dz * dz);
+            }
+            return (float)Math.Sqrt(far);
+        }
+
         /// <summary>One of the two is low growth to the other, so it may stand under that crown (a jungle whose trees let bushes of 3 to 5 cells
         /// stand beneath them; with the default line no huge plant is ever low).</summary>
         public static bool LowTo(float sideA, float lowMaxA, float sideB, float lowMaxB) => sideA <= lowMaxB || sideB <= lowMaxA;

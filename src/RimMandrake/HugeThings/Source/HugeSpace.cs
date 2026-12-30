@@ -19,6 +19,17 @@ namespace RimMandrake.HugeThings
         public float crown;
 
         public RM_HugePlantExtension ext;
+
+        private float boundScale = -1f, bound;
+
+        /// <summary>How far its full-grown trunk can reach at this trunk setting; 0 = its trunk is its own cell.</summary>
+        public float TrunkBound(float blockScale)
+        {
+            if (boundScale == blockScale) return bound;
+            boundScale = blockScale;
+            return bound = !ext.keepTrunkClear || !ext.blockingSupported ? 0f
+                : HugeSpaceRule.TrunkBound(ext.Union.Mask(ext.measuredSize, wholeQuad: true).Contact, ext.measuredSize, side, blockScale);
+        }
     }
 
     /// <summary>
@@ -133,12 +144,9 @@ namespace RimMandrake.HugeThings
 
         private RoomVerdict AskHuge(ThingDef def, PlantRoomInfo i, IntVec3 c, float minRank, out HugeRoom blocker)
         {
-            if (!i.ext.keepTrunkClear || !i.ext.blockingSupported || i.ext.variants.Count == 0)
-                return index.AskHuge(c.x, c.z, Radius(i), i.side, LowMax(i), minRank, out blocker);
-
-            // The scaled trunk is inside the full-grown picture. This bound also covers cell jitter and rounding.
-            return index.AskHuge(c.x, c.z, Radius(i), i.side, LowMax(i), minRank, out blocker, 2f * i.side + 1f,
-                () => CompHugeFootprint.FullGrownGroundKeys(def, i.ext, c));
+            float far = i.TrunkBound(RM_HugeThingsSettings.plantTrunkScale);
+            if (far <= 0f) return index.AskHuge(c.x, c.z, Radius(i), i.side, LowMax(i), minRank, out blocker);
+            return index.AskHuge(c.x, c.z, Radius(i), i.side, LowMax(i), minRank, out blocker, far, () => CompHugeFootprint.FullGrownGroundKeys(def, i.ext, c));
         }
 
         /// <summary>While a map is being made: this wild giant would go again at once (MakeRoom), so it is not made. Making and removing them took
