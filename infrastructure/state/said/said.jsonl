@@ -3153,3 +3153,4 @@
 {"at": "2026-12-30T20:12:37Z", "by": "BENCH", "eid": "S20261230T200110Z-a66a-n", "ev": "noted", "key": "S20261230T200110Z-a66a", "why": "Answers delivered to the builder inboxes; the paused Spire picks stand on the direct line of for_you.md"}
 {"at": "2026-12-30T20:12:42Z", "by": "BENCH", "eid": "S20261230T200240Z-f94c-n", "ev": "noted", "key": "S20261230T200240Z-f94c", "why": "steven line at 1% until its reset (acct rev 90); four Fable nature passes on steven, six Guardian builders started, Ops reshuffled"}
 {"at": "2026-12-30T20:12:48Z", "by": "BENCH", "eid": "S20261230T200257Z-2228-a", "ev": "answered", "key": "S20261230T200257Z-2228", "why": ""}
+{"at": "2026-12-30T20:12:53Z", "by": "BENCH", "eid": "S20261230T200750Z-6300-n", "ev": "noted", "key": "S20261230T200750Z-6300", "why": "Order queued as a detached worker: retire stale limits on the accounts, and show each limit in force on Ops"}
