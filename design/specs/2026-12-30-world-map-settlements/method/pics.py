@@ -19,5 +19,6 @@ if __name__=='__main__':
     vs=[v for v in vs if os.path.exists(f'../live/{v}_clean.png')]
     for v in vs: jpg(f'../img/{v}_0.jpg',cv2.imread(f'../live/{v}_today.png'))
     with ProcessPoolExecutor(5) as ex:
-        for r in ex.map(one,[(v,n) for v in vs for n in ns]): print(*r,flush=True)
-        if all(os.path.exists(f'../live/{c[0]}_clean.png') for c in CROP.values()): list(ex.map(strip,([0] if 0 in ns else [])+ns)); strip(0)
+        for r in ex.map(one,[(v,n) for v in vs for n in ns if n]): print(*r,flush=True)
+        sn=[n for n in dict.fromkeys([0]+ns) if all(os.path.exists(f'../img/{c[0]}_{n}.jpg') for c in CROP.values())]
+        if sn: list(ex.map(strip,sn))

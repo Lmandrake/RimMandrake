@@ -148,7 +148,7 @@ def inside(places,shape,m,alt=620):
     for p in places:
         v=np.array(p[2])-c; l=np.hypot(*v); o.append((p[0],p[1],tuple(c+v*min(1,R/max(l,1))),p[3],p[4]))
     return o
-def spread(places,m):
+def spread(places,m,clamp=None):
     """two marks that would lie on each other step apart, as little as needed"""
     P=np.array([p[2] for p in places],float)
     for _ in range(60):
@@ -156,14 +156,20 @@ def spread(places,m):
             for j in range(i):
                 d=P[i]-P[j]; l=np.hypot(*d)+1e-6
                 if l<m: P[i]+=d/l*(m-l)/2; P[j]-=d/l*(m-l)/2
+        if clamp is not None:
+            c,R=clamp
+            for i in range(len(P)):
+                v=P[i]-c; l=np.hypot(*v)
+                if l>R: P[i]=c+v*(R/l)
     return [(p[0],p[1],tuple(q),p[3],p[4]) for p,q in zip(places,P)]
 def way(img,n,places,h,hover=None):
     """places: (people, name, (x,y), tile width in picture points, height of the sun over that place in degrees). h: close, mid, globe."""
     img=img.astype(np.float32).copy(); LAND[0]=img.copy()
     z=img.shape[0]/1658   # the marks keep their share of the screen
     if h=='globe':
-        places=inside(places,img.shape,40*z); yy,xx=np.mgrid[0:img.shape[0],0:img.shape[1]]; disc=np.hypot(xx-img.shape[1]/2,yy-img.shape[0]/2)<img.shape[0]/2/np.tan(np.radians(10))*np.tan(np.arcsin(100/620))
-        if n>3: places=spread(places,78*z)
+        R_disc=img.shape[0]/2/np.tan(np.radians(10))*np.tan(np.arcsin(100/620)); c_disc=np.array([img.shape[1],img.shape[0]],float)/2
+        places=inside(places,img.shape,40*z); yy,xx=np.mgrid[0:img.shape[0],0:img.shape[1]]; disc=np.hypot(xx-c_disc[0],yy-c_disc[1])<R_disc
+        if n>3: places=spread(places,78*z,(c_disc,R_disc-40*z))
     for k,name,xy,tw,sun in sorted(places,key=lambda p:p[2][1]):
         GAIN[0]=sun_gain(sun); nt=NIGHT[0]=night_of(sun)
         s=max({'close':.86,'mid':1.0,'globe':1.0}[h]*tw,{'close':200,'mid':96*z,'globe':72*z}[h]); m={'close':96,'mid':88,'globe':62}[h]*z
