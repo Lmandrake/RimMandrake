@@ -583,7 +583,8 @@ class ReaderTests(unittest.TestCase):
         self.git("add", "selftest_example.py")
         self.git("commit", "-qm", "Cover the gap")
         self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], ["code.py"])
-        (self.root / flag).write_text(json.dumps({"path": "code.py", "event": "flag"}) + "\n")
+        digest = hashlib.sha256((self.root / "code.py").read_bytes()).hexdigest()
+        (self.root / flag).write_text(json.dumps({"path": "code.py", "event": "flag", "sha256": digest}) + "\n")
         self.git("add", flag)
         self.git("commit", "-qm", "The gap must not be flagged")
         with self.assertRaisesRegex(self.module.CouldNotLook, "must stay unflagged"):
@@ -594,12 +595,21 @@ class ReaderTests(unittest.TestCase):
         # beside its other repairs and landed them; the whole read then ended COULD NOT LOOK.
         flag = self.root / "infrastructure/state/code_review/flags/BENCH.jsonl"
         flag.parent.mkdir(parents=True)
-        mended = "print('the case that was missing')"
-        (self.root / "code.py").write_text(mended)
-        flag.write_text(json.dumps({"path": "code.py", "event": "flag", "sha256": hashlib.sha256(mended.encode()).hexdigest()}) + "\n")
-        self.git("add", "code.py", str(flag.relative_to(self.root)))
-        self.git("commit", "-qm", "Mend the gap in the test file itself, with its flag")
-        self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], ["code.py"])
+        _, test = self.paths
+        mended = "assert open('code.py').read() == \"print('fixed')\"\n"
+        stale = hashlib.sha256((self.root / test).read_bytes()).hexdigest()
+        (self.root / test).write_text(mended)
+        landed_digest = hashlib.sha256(mended.encode()).hexdigest()
+        flag.write_text(json.dumps({"path": test, "event": "flag", "sha256": stale}) + "\n")
+        self.git("add", test, str(flag.relative_to(self.root)))
+        self.git("commit", "-qm", "Mend the gap with a flag of the old test")
+        with self.assertRaisesRegex(self.module.CouldNotLook, "must stay unflagged"):
+            self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], [test])
+
+        flag.write_text(json.dumps({"path": test, "event": "flag", "sha256": landed_digest}) + "\n")
+        self.git("add", str(flag.relative_to(self.root)))
+        self.git("commit", "--amend", "-qm", "Mend the gap with a flag of the landed test")
+        self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), [], [test])
 
     def test_a_gap_repair_demonstrates_red_before_publishing(self):
         code, test = self.paths
