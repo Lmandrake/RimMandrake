@@ -19,7 +19,7 @@ walk... is there any way to get back what I was typing? I had not yet hit enter.
 
 | caller | what holds it |
 |---|---|
-| `seat_restart.py`: the soft backstop, the quiet restart, the hard line, `ready` (his click, and the account plan's move of a seat), a goodbye, HANDOFF READY, a seat's own request | the hold in `_pending`, and the second read in `execute` |
+| `seat_restart.py`: the soft backstop, the quiet restart, the hard line, `ready` (his click, and the account plan's move of a seat), HANDOFF READY, a seat's own request (his goodbye is held by nothing here) | the hold in `_pending`, and the second read in `execute` |
 | `messenger.py`: the messenger's Stop hook past its context line | `stop_hook`, and the second read in `end_window` |
 | `account_actuator.py`: the hard stop of a spent account | `fleet-stop --keep <pid>`: that window stays open |
 | `account_actuator.py`: the machine-wide switch, `claude-account use` | `use_waits`: it does not run |
@@ -80,6 +80,9 @@ walk... is there any way to get back what I was typing? I had not yet hit enter.
   must leave open.
 - **a-test-never-writes-the-live-restart-state.** A test that writes the live folder of `seat_restart.py` is refused. On
   2026-12-29 a selftest's wake named itself the reader of the live Conductor's restart.
+
+- **his-goodbye-goes-at-once.** His own goodbye (ticket GOODBYE) waits for no draft, no key and no failed read. What the box
+  showed is saved first, when it can be read. His words, 2026-12-30: "NO. Make goodbye immediate when I type it. No waiting."
 
 ## HELD BY THE TESTS OF THE CALLERS
 

@@ -54,7 +54,7 @@ def window(ctx, draft, mode=None, request=None):
 GOODBYE = dict(req(NOW - 5), input_ts=NOW - 4000, tx_offset=0)
 PATHS = (("the soft backstop", dict(ctx=SOFT + 1)), ("the quiet restart", dict(ctx=QUIET + 1)),
          ("the hard line", dict(ctx=HARD + 1)), ("his ready", dict(ctx=5000, mode=RM.READY)),
-         ("a goodbye", dict(ctx=5000, request=GOODBYE)),
+         ("a request that is not his goodbye", dict(ctx=5000, request=GOODBYE)),
          ("a HANDOFF READY", dict(ctx=5000, request=dict(GOODBYE, handoff=True, ticket="HANDOFF"))))
 
 
@@ -89,6 +89,31 @@ def t_a_failed_read_holds():
     run(conductor(), st, o, NOW)
     a = run(conductor(), st, o, NOW + 60)
     check("restart_kill" not in dos(a), "a-failed-read-holds: a reader that raises holds, and the tick goes on (%s)" % dos(a))
+
+
+def t_his_goodbye_goes_whatever_stands_in_the_box():
+    bye = dict(GOODBYE, ticket="GOODBYE")
+    for label, d in (("unsent text", DRAFT), ("a failed read", UNREAD), ("a key at this moment", box(typed=NOW))):
+        a, rs = through(d, ctx=5000, request=bye)
+        check("restart_kill" in dos(a), "his-goodbye-goes-at-once: %s (%s; %s)" % (label, dos(a), rs.get("held_what")))
+        st, k = claimed_bye(bye)
+        killed, saves = [], []
+        said = SR.execute(k, conductor(), st, True, NOW + 61, kill_fx(d, killed, [], NOW + 70, save_draft=lambda *x: saves.append(x)))
+        check(killed == [4242], "his-goodbye-goes-at-once: %s, and keys until the signal (%s)" % (label, said))
+        check(len(saves) == 1, "his-goodbye-goes-at-once: %s: what the box showed is saved first" % label)
+
+    def broken(*_a):
+        raise ValueError("no screen")
+    st, k = claimed_bye(bye)
+    killed = []
+    said = SR.execute(k, conductor(), st, True, NOW + 61, dict(kill_fx(box(), killed, []), draft=broken))
+    check(killed == [4242], "his-goodbye-goes-at-once: a reader that raises (%s)" % said)
+
+
+def claimed_bye(bye):
+    st = fresh()
+    a = run(conductor(), st, window(5000, DRAFT, request=bye), NOW) + run(conductor(), st, window(5000, DRAFT, request=bye), NOW + 60)
+    return st, [x for x in a if x["do"] == "restart_kill"][0]
 
 
 def t_no_age_lets_an_unread_box_go():

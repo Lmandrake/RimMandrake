@@ -1994,6 +1994,14 @@ def _goodbye(cfg, rs):
     return cfg.get("kind") == "conductor" and rs.get("source") == "request"
 
 
+def his_goodbye(rs):
+    """His own goodbye goes at once, whatever stands in the input box or was typed a moment ago. The kill still saves what
+    the box shows, when it can. MEASURED 2026-12-30: his goodbye was held for 6 minutes by "he typed in the window 0 s
+    ago", and each word he typed to ask why held it again. His words: "NO. Make goodbye immediate when I type it. No
+    waiting." A handoff or a restart that a program asked for still waits for his draft."""
+    return rs.get("ticket") == "GOODBYE" and rs.get("source") == "request"
+
+
 def _waits_out_notice(rs):
     """A restart that a machine notice (a run's end, a Monitor event, Stop hook feedback) delays to the notice turn's
     end and never cancels: a drain, the hard line, the quiet line and the soft backstop. MEASURED 2026-12-20 18:39Z:
@@ -2425,7 +2433,7 @@ def _pending(seat, cfg, rs, st, obs, ro, cur, now, act):
         p = ro["pending"](seat, cur)
         if not goodbye:                  # a goodbye does not wait for this window's commands: they end with it
             holds += ["pending input or background work UNMEASURED"] if p is None else p
-    if not holds and callable(ro.get("draft")):      # it starts a PowerShell, so only once nothing else holds
+    if not holds and not his_goodbye(rs) and callable(ro.get("draft")):      # it starts a PowerShell, so only once nothing else holds
         try:
             why = draft_hold(seat, cfg, rs, ro["draft"](seat, cur), now)
         except Exception as e:  # noqa: BLE001 - a reader that broke could not look, and must not end the tick
@@ -2848,15 +2856,17 @@ def execute(a, sch, st, apply, now, fx=None):
         why = draft_hold(seat, cfg, rs, box, now, fx.get("root"))
     except Exception as e:  # noqa: BLE001 - could not look, never an empty box
         box, why = None, "could not look at the input box: %s: %s" % (type(e).__name__, e)
+        if his_goodbye(rs):
+            why = None
     saved = None
-    if not why:
+    if not why and box is not None:
         try:
             images, unseen = fx.get("pictures", SD.pictures)(a["pid"], sf.get("cwd") or "", a["session_id"],
                                                              rs.get("cancel_after"), box["text"])
             saved = fx.get("save_draft", SD.save)(fx.get("root") or doorbell.state_dir(), seat, a["session_id"], box,
                                                   images, "seat restart: %s" % rs.get("source"), unseen, now)
         except OSError as e:
-            why = "the draft in the input box could not be saved (%s)" % e if box["text"] else None
+            why = "the draft in the input box could not be saved (%s)" % e if box["text"] and not his_goodbye(rs) else None
     if why:
         rs.update(state="pending")
         rs.pop("claimed_at", None)
@@ -2876,7 +2886,7 @@ def execute(a, sch, st, apply, now, fx=None):
             late = ["the window's status is %s at the fence" % sf2.get("status")]
         elif sf2.get("sessionId") != sf.get("sessionId"):      # /clear or /resume under the same pid: not the one asked for
             late = ["the window now runs session %s at the fence" % sf2.get("sessionId")]
-    if not late and fx.get("typed_at", SD.typed_at)(a["pid"]) != box["typed_at"]:
+    if not late and not his_goodbye(rs) and fx.get("typed_at", SD.typed_at)(a["pid"]) != box["typed_at"]:
         late = ["he pressed a key after the input box was read"]
     if late:
         SD.drop(saved)
@@ -2905,6 +2915,8 @@ def read_draft(cfg, pid):
 
 def draft_hold(seat, cfg, rs, r, now, root=None):
     """-> why the window's input box holds this restart, or None (seat_draft.hold)."""
+    if his_goodbye(rs):
+        return None
     return SD.hold(r, now, sent_at=rs.get("cancel_after") or rs.get("ts"),
                    released_at=draft_released(seat, rs.get("session_id"), root),
                    typed_s=cfg["draft_typed_s"], max_s=cfg["draft_hold_max_s"])

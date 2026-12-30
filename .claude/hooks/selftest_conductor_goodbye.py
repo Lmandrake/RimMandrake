@@ -151,6 +151,26 @@ def test_end_to_end():
           "e2e: schedule unreadable -> close-out, NO restart, said loudly (%r)" % out[:160])
 
 
+def test_his_goodbye_asks_for_the_restart_by_program():
+    calls = []
+    on = _on(LIVE)
+    check(G.fire(on, 4242, spawn=lambda argv, **kw: calls.append((argv, kw))) and len(calls) == 1,
+          "a goodbye starts the request itself, once")
+    argv, kw = calls[0]
+    check(all(w in argv for w in ("request", "GOODBYE", "--fresh", "--now", "4242")),
+          "the request is a fresh GOODBYE of this window (%s)" % argv)
+    check(kw.get("start_new_session") is True, "the request outlives the window that it ends")
+    off = json.loads(json.dumps(on))
+    off["seat_restart"]["seats"]["BENCH"]["enabled"] = False
+    for sch, pid, why in ((off, 4242, "restart off"), ({}, 4242, "no schedule"), (on, None, "no window process")):
+        check(not G.fire(sch, pid, spawn=lambda *a, **k: calls.append(1)) and len(calls) == 1, "%s: nothing is started" % why)
+    os.environ["CONDUCTOR_GOODBYE_SESSION_NAME"] = "CONDUCTOR"
+    try:
+        check(G._window_pid() is None, "a test's window is never the live one")
+    finally:
+        del os.environ["CONDUCTOR_GOODBYE_SESSION_NAME"]
+
+
 def test_wired():
     with open(ROOT / ".claude/settings.json", encoding="utf-8") as f:
         s = json.load(f)

@@ -6,7 +6,8 @@ back (design/RimMandrake/conductor_briefing_2026-10-28.md B2/B3). When his WHOLE
 the light close-out into that window's context on that turn: each promised act left unfinished in the sitting as one
 direct line marked mine (`rimflow direct open mine`; a finished act needs none), his rulings onto the ledger, 3-5 lines to the Conductor log, then `seat_restart.py request --seat BENCH --fresh --now`, and the Dispatcher
 relaunches a fresh CONDUCTOR window at once, and no sent text can stop it (seat_restart.py, kind "conductor", goodbye_quiet_s);
-unsent text in the input box holds it (seat_draft.py).
+unsent text in the input box is saved and never holds his goodbye (seat_restart.his_goodbye, 2026-12-30).
+The hook asks for that restart itself (fire), so his goodbye waits for no turn; the steps above are the fallback.
 The kill is his accepted risk (owner 2026-10-29: "Leave the goodbye kill on. If I'm typing at the same time it's an
 acceptable risk."); the context backstop for this window is on with Foundry's limits (seat_restart.seats.BENCH._why_backstop).
 
@@ -27,11 +28,12 @@ turn. On an ordinary prompt, the last reply's uncovered promises are advisory on
 rimflow/promise_scan.py). The owner's principle of 2026-12-05 ("Known work is done directly") makes work finished in the
 same sitting need no item, so only the goodbye asks for a mark for unfinished work.
 Unreadable input must never block his message (exit 0 always).
-It only prints: the restart itself is requested by the window and acted on by the Dispatcher, which holds it while
-helpers are alive, he is typing, or the window is mid-reply.
+On his goodbye it starts the restart request (fire); the Dispatcher acts on it, and only a live helper, the bridge or PAUSE
+holds it.
 """
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -121,6 +123,46 @@ line that this window stays open and why."""
 
 NO_RESTART = """{reason}: NO restart. Write the 3-5 lines yourself: append them under a `## <UTC time> GOODBYE` \
 heading to {log}. This window stays open."""
+
+
+FIRED = """GOODBYE (conductor_goodbye.py): his message was a goodbye. This hook has already asked for the restart, by \
+program: this window ends within seconds, whatever you do. Reply to him in ONE line, exactly: "Fresh Conductor now; \
+nothing you send is lost." Run no command, start no work, end the turn. (The request's own output: {log})"""
+REQUEST_LOG = "/tmp/conductor_goodbye_request.log"
+REQUEST_DELAY_S = 2     # danger=the request binds to his last message, which Claude Code writes to the transcript only after this hook
+
+
+def restart_is_on(sch):
+    sr, c = (sch or {}).get("seat_restart") or {}, _bench_restart(sch)
+    return sr.get("enabled") is True and isinstance(c, dict) and c.get("enabled") is not False
+
+
+def fire(sch, pid, spawn=subprocess.Popen):
+    """Ask for the restart now, by program, so that his goodbye waits for no turn of the model. -> True when it started.
+    His words, 2026-12-30: "NO. Make goodbye immediate when I type it. No waiting." """
+    if not pid or not restart_is_on(sch):
+        return False
+    argv = [sys.executable, str(RIMFLOW / "seat_restart.py"), "request", "--seat", SEAT, "--ticket", "GOODBYE",
+            "--reason", "goodbye", "--fresh", "--now", "--pid", str(int(pid)),
+            "--note", "His goodbye, asked for by the hook. Open acts: the newest handoff and conductor_record.py list."]
+    try:
+        with open(REQUEST_LOG, "w") as out:
+            spawn(["bash", "-c", 'sleep %d; exec "$@"' % REQUEST_DELAY_S, "goodbye"] + argv, stdin=subprocess.DEVNULL,
+                  stdout=out, stderr=subprocess.STDOUT, start_new_session=True, cwd=str(ROOT))
+        return True
+    except OSError:
+        return False
+
+
+def _window_pid():
+    """The Claude process of this window, or None. A test names its window by an environment seam and never gets a pid."""
+    if any(k.startswith("CONDUCTOR_GOODBYE_") for k in os.environ):
+        return None
+    try:
+        import doorbell
+        return doorbell.claude_ancestor()
+    except Exception:  # noqa: BLE001 - the window asks for itself then (CLOSE_OUT)
+        return None
 
 
 def message(sch, ok_why="", promises=()):
@@ -329,6 +371,9 @@ def main():
             print("GOODBYE seen (conductor_goodbye.py) but this window's identity is UNMEASURED (its session file "
                   "cannot be read): do NOT close out or restart. Tell him in one line that this window could not "
                   "confirm it is the Conductor, so it stays open.")
+        return 0
+    if fire(sch, _window_pid()):
+        print(FIRED.format(log=REQUEST_LOG))
         return 0
     promises = untracked_lines(data.get("transcript_path"), owed_reading()[1], close_out=True)
     print(message(sch, ok_why=why, promises=promises))
