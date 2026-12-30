@@ -1023,7 +1023,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     full.Append(nn.Type).Append(nn.WallTerminal ? "W" : "").Append(nn.Gap ? "G" : "")
                         .Append(nn.Cls).Append(nn.Out.X).Append('/').Append(nn.Out.Z)
                         .Append(nn.Into.X.ToString("0.00", inv)).Append('/').Append(nn.Into.Z.ToString("0.00", inv))
-                        .Append(nn.Face.X.ToString("0.00", inv)).Append('/').Append(nn.Face.Z.ToString("0.00", inv)).Append(',');
+                        .Append(nn.Face.X.ToString("0.00", inv)).Append('/').Append(nn.Face.Z.ToString("0.00", inv))
+                        .Append(nn.Under > 0 ? "U" + nn.Under.ToString("0.0", inv) : "").Append(',');
                     if (nn.Type == NodeType.Junction)
                     {
                         // A distant supply edit can turn this strip without changing this edge's chain.
@@ -5022,8 +5023,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
 
         public const double PastFaceDepth = 0.03;
 
-        /// <summary>How far past the face a cord runs on under an impassable building that is no wall (BlockKind.Cover): to the middle of
-        /// its edge cell, so a tank or statue whose art stops short of its footprint's edge still hides the cord's end.</summary>
+        /// <summary>How far past the face a cord runs on under an impassable building that is no wall (BlockKind.Cover) where no conduit runs on
+        /// under it: to the middle of the edge cell. Over conduits it follows them (CordGraph.CoverDepth).</summary>
         public const double UnderCoverDepth = 0.5;
 
         /// <summary>The device stub's little box: drawn this far back from the face, at this scale; its arm reaches DeviceBoxArm from its middle
@@ -5063,7 +5064,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
         {
             if (P.Count < 2 || !(nd.Type == NodeType.StubWall || nd.Type == NodeType.StubRock || nd.Type == NodeType.StubCover) || nd.Into.Len < 0.5) return P;
             V2 tip = atStart ? P[0] : P[P.Count - 1];
-            V2 to = nd.Face + nd.Into * (nd.Type == NodeType.StubCover ? UnderCoverDepth : PastFaceDepth);
+            V2 to = nd.Face + nd.Into * (nd.Type == NodeType.StubCover ? nd.Under : PastFaceDepth);
             double along = (to.X - tip.X) * nd.Into.X + (to.Z - tip.Z) * nd.Into.Z;
             if (along <= 0.005) return P;
             var o = new List<V2>(P);

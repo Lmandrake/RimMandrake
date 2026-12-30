@@ -13,6 +13,7 @@ Python oracle (src/RimMandrake/Utils/mockups/messy_conduit/).
 """
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "Utils"))  # the shared helpers stay in src/RimMandrake/Utils
 import os
+import re
 import subprocess
 import sys
 
@@ -104,6 +105,13 @@ def probe_read_wiring(probe_text=None, comp_text=None):
 
 
 def main(argv):
+    # a flag no line below names was dropped and the whole suite ran in its place (2026-12-29)
+    with open(os.path.abspath(__file__), encoding="utf-8") as f:
+        known = set(re.findall(r'"(--[a-z0-9-]+)"', f.read()))
+    odd = [a for a in argv if a.startswith("--") and a not in known and not a.startswith("--fuzz")]
+    if odd:
+        print("unknown flag(s) %s; nothing ran. A new --x-only flag goes into the list of flags below." % " ".join(odd))
+        return 2
     if sliced_rebuild_callers():
         return 1
     if probe_read_wiring():

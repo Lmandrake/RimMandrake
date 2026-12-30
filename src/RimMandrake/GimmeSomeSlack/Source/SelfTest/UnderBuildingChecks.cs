@@ -5,6 +5,8 @@
 //   plate    a wall plate stands only on a real wall, and a rock hole only on rock
 //   under    a cord that runs under any other impassable building goes out of sight under its edge and comes out on the other side: no
 //            plate, no hole, no box, no loose or sparking end, the same when its run ENDS under the building
+//   whole    the cord follows its conduits all the way under the building, straight, round a turn and at a branch: no cut end shows where
+//            the building's art leaves its footprint bare
 //   real     "real wall" and "rock" are read from what the building is; walls and embrasures of other mods stay walls
 // Can fail: --under-building-old runs every scene with the rule as it was, and must go red.
 using System;
@@ -130,6 +132,46 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return bad;
         }
 
+        /// <summary>The conduit run under the building where no cord lies: a middle of a covered conduit cell, or of the step between two, that
+        /// is further than 0.08 from every strand. Its art may leave that part of its footprint bare, and a cut cord end shows there
+        /// (live, ArchSmall 2026-12-29: FlowWorks' tank is 2x2 and draws one cell high; the shot along its south row showed both ends).</summary>
+        private static List<string> Bare(CordWorld w, List<LaidPiece> ps, List<Cell> body)
+        {
+            var want = new List<V2>();
+            foreach (Cell c in body.Where(w.IsConduit))
+            {
+                want.Add(c.Centre);
+                foreach (Cell d in new[] { new Cell(1, 0), new Cell(0, 1) })
+                    if (body.Contains(Add(c, d)) && w.IsConduit(Add(c, d))) want.Add(c.Centre + new V2(d.X, d.Z) * 0.5);
+            }
+            var pts = ps.SelectMany(p => p.Strands).Where(s => s.Pts != null).SelectMany(s => s.Pts).ToList();
+            return want.Where(q => !pts.Any(p => V2.Dist(p, q) <= 0.08)).Select(q => $"no cord at {q} under it").ToList();
+        }
+
+        /// <summary>A 2x2 building with a run that turns under it (a branch too with <paramref name="tee"/>), a battery at one end and a lamp at each other.</summary>
+        private static CordWorld Bend(Cell d, bool tee, BlockKind kind, out List<Cell> body)
+        {
+            var w = new CordWorld(32, 32);
+            Cell c = new Cell(15, 15), s = new Cell(-d.Z, d.X), e = Add(c, d);
+            body = new List<Cell> { c, e, Add(c, s), Add(e, s) };
+            foreach (Cell b in body) w.SetBlocked(b, kind);
+            void Machine(string id, MachineKind k, Cell at, Cell hook)
+            {
+                w.SetBlocked(at, BlockKind.Device);
+                w.Machines.Add(new MachineInfo { Id = id, Kind = k, X0 = at.X, Z0 = at.Z, Hookups = new List<Cell> { hook } });
+            }
+            for (int k = -6; k <= 1; k++) w.SetConduit(Add(c, d, k));
+            for (int k = 1; k <= 6; k++) w.SetConduit(Add(e, s, k));
+            Machine("bat", MachineKind.Battery, Add(c, d, -7), Add(c, d, -6));
+            Machine("lamp", MachineKind.Consumer, Add(e, s, 7), Add(e, s, 6));
+            if (tee)
+            {
+                for (int k = 1; k <= 5; k++) w.SetConduit(Add(e, d, k));
+                Machine("lamp2", MachineKind.Consumer, Add(e, d, 6), Add(e, d, 5));
+            }
+            return w;
+        }
+
         private static bool WallFaces(List<CordDecal> plates, Cell cell, Cell dir, bool through)
         {
             int entry = 0, exit = 0;
@@ -186,7 +228,9 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                             void Read(string name, CordWorld w, List<Cell> body, int want)
                             {
                                 scenes++;
-                                List<string> f = Faults(w, Lay(w), body, want);
+                                List<LaidPiece> ps = Lay(w);
+                                List<string> f = Faults(w, ps, body, want);
+                                f.AddRange(Bare(w, ps, body));
                                 if (f.Count == 0) return;
                                 red++;
                                 if (msg.Count < 8) msg.Add($"{name} dir {d} {pile} live {live} seed {seed}: {string.Join("; ", f.Take(3))}");
@@ -197,6 +241,11 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                                 Read("through" + (along ? " lengthwise" : ""), t, body, 2);
                                 CordWorld e = Scene(d, false, along, tank, out body);
                                 Read("ends under" + (along ? " lengthwise" : ""), e, body, 1);
+                            }
+                            foreach (bool tee in new[] { false, true })
+                            {
+                                CordWorld b = Bend(d, tee, tank, out List<Cell> body);
+                                Read(tee ? "branches under" : "turns under", b, body, tee ? 3 : 2);
                             }
                             CordWorld h = Scene(d, false, false, tank, out List<Cell> hb, true);
                             Read("a machine fed from under it", h, hb, 2);

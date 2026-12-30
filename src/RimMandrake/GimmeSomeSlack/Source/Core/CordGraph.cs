@@ -61,6 +61,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// <summary>Stub: unit vector from the walk cell into the buried cell; Face = the cell face.</summary>
         internal V2 Into, Face;
         internal Cell Buried;
+        /// <summary>StubCover: how far past the face the cord runs on under the building (CordGraph.CoverDepth).</summary>
+        internal double Under;
         /// <summary>Stub whose buried run ENDS inside the wall/rock: a wall terminal (§8.7.2).</summary>
         public bool WallTerminal;
         /// <summary>Terminal: the open side, and whether it faces a real gap.</summary>
@@ -708,6 +710,20 @@ namespace RimMandrake.GimmeSomeSlack.Core
         }
 
         // ------------------------------------------------------------------ classification (§8.2.1)
+        /// <summary>How far past its face a cord that enters covered cell <paramref name="hid"/> along <paramref name="d"/> runs on: along the
+        /// conduits under the building, to the middle of the way where the run comes out on the far side (the cord from there meets it), else to
+        /// the middle of the last conduit cell (where a bend's or branch's other arm ends too). A building's art may leave part of its
+        /// footprint bare (FlowWorks' liquid tank is 2x2 and draws one cell high): a cord that stopped sooner showed its cut end there.</summary>
+        internal static double CoverDepth(CordWorld w, Cell hid, Cell d)
+        {
+            if (!w.IsConduit(hid)) return CordBuilder.UnderCoverDepth;
+            int n = 1;
+            Cell next = hid + d;
+            while (w.InBounds(next) && w.IsConduit(next) && w.IsBuried(next) && w.BuriedKind(next) == BlockKind.Cover) { n++; next += d; }
+            if (!w.InBounds(next) || !w.IsConduit(next)) return n - 0.5;
+            return w.IsBuried(next) ? n : n / 2.0;
+        }
+
         private CordNode Classify(VId v)
         {
             int d = Deg(v);
@@ -731,7 +747,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
                              k == BlockKind.Cover ? NodeType.StubCover :
                              NodeType.StubWall;
                 // a machine's own stub has no conduit in its walk cell: it stands for the buried cell, the one on the net
-                return new CordNode { Type = t, Pos = w.Centre + into * 0.44, Cell = Cells.Contains(w) ? w : hid, Into = into, Face = w.Centre + into * 0.5, Buried = hid };
+                return new CordNode { Type = t, Pos = w.Centre + into * 0.44, Cell = Cells.Contains(w) ? w : hid, Into = into, Face = w.Centre + into * 0.5, Buried = hid,
+                                      Under = t == NodeType.StubCover ? CoverDepth(World, hid, new Cell(hid.X - w.X, hid.Z - w.Z)) : 0 };
             }
             if (v.T == 't' || v.T == 'k')
             {

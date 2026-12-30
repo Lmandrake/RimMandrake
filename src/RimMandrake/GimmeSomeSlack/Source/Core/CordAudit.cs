@@ -61,8 +61,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     bool xFace = tx >= tz;
                     double face = xFace ? (outside.X < cell.X ? cell.X : cell.X + 1) :
                                           (outside.Z < cell.Z ? cell.Z : cell.Z + 1);
+                    double depth = CordGraph.CoverDepth(w, cell, xFace ? new Cell(outside.X < cell.X ? 1 : -1, 0) : new Cell(0, outside.Z < cell.Z ? 1 : -1));
                     for (int i = tip; i != next; i += step)
-                        if (Math.Abs((xFace ? pts[i].X : pts[i].Z) - face) > CordBuilder.UnderCoverDepth + 0.005)
+                        if (Math.Abs((xFace ? pts[i].X : pts[i].Z) - face) > depth + 0.005)
                             return tip;
                     return next;
                 }
