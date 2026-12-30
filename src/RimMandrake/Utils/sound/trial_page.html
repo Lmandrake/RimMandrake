@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Which sounds are bad?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#14171c;--card:#1f242c;--ink:#eef1f5;--dim:#a3adba;--go:#e8a33d;--bad:#e5533d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:22px/1.45 "Segoe UI",system-ui,sans-serif;
+ display:flex;flex-direction:column;align-items:center;padding:14vh 20px 28px}
+main{width:min(860px,100%)}
+[hidden]{display:none!important}
+h1{font-size:46px;line-height:1.15;margin:0 0 22px}
+p{margin:0 0 18px}
+.big{font-size:28px}
+.dim{color:var(--dim);font-size:19px}
+kbd{font:inherit;font-weight:600;background:#2d3541;border-radius:7px;padding:2px 12px}
+button{font:inherit;font-size:30px;font-weight:600;border:0;border-radius:14px;padding:16px 56px;margin:14px 0 30px;
+ background:var(--go);color:#14171c;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:focus-visible{outline:3px solid var(--ink)}
+#bar{height:8px;background:var(--card);border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--go)}
+#where{display:flex;justify-content:space-between;margin:10px 0 30px}
+#clip{background:var(--card);border:4px solid var(--card);border-radius:18px;padding:44px 34px 30px;text-align:center}
+#clip.bad{border-color:var(--bad)}
+#name{font-size:46px;font-weight:600;line-height:1.2}
+#line{font-size:25px;color:var(--dim);margin:14px 0 22px;min-height:2.9em}
+#mark{height:62px;font-size:28px;font-weight:600;line-height:62px;border-radius:12px}
+#clip.bad #mark{background:var(--bad);color:#fff}
+#said{min-height:32px;margin:24px 0 0;text-align:center}
+#keys{text-align:center;margin-top:34px}
+#paused{text-align:center;margin-top:20px}
+#trouble{color:#ffb3a7;text-align:center;margin-top:20px}
+#lines p{font-size:27px}#next{background:var(--card);border-radius:14px;padding:20px 24px;margin-top:28px}
+</style></head><body>
+<main id="start" hidden>
+<h1 id="ask">Which of these sounds are bad?</h1>
+<p class="big" id="what"></p>
+<p class="big">Press <kbd>Space</kbd> when a sound is bad: ugly, broken, or wrong for its name. When it is fine, do nothing.</p>
+<button id="go">Start</button>
+<p class="dim">Some of the clips are planted: we already know if they are good or bad. They check that this test works. The page does not tell you which.</p>
+<p class="dim"><kbd>Backspace</kbd> takes your last press back. <kbd>P</kbd> pauses. You can close the page and go on later.</p>
+</main>
+<main id="play" hidden>
+<div id="bar"><i></i></div>
+<div id="where" class="dim"><span id="count"></span><span id="left"></span></div>
+<div id="clip"><div id="name"></div><div id="line"></div><div id="mark"></div></div>
+<p id="said" class="dim" role="status"></p>
+<p id="keys" class="dim"><kbd>Space</kbd> this one is bad &nbsp;&nbsp; <kbd>Backspace</kbd> take the last press back &nbsp;&nbsp; <kbd>P</kbd> <span id="p">pause</span></p>
+<div id="paused" hidden><p id="why"></p><button id="on">Go on</button></div>
+</main>
+<main id="end" hidden><h1>Done. Thank you.</h1><div id="lines"></div><p id="next"></p><p class="dim">Your answers are saved. You can close this page.</p></main>
+<p id="trouble" role="alert" hidden></p>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let T, S, ctx, startAt = 0, endAt = 0, playing = null, paused = false, saving = false, storeKey;
+const bufs = {};
+
+function show(screen) { for (const id of ["start", "play", "end"]) $(id).hidden = id !== screen; }
+function trouble(text) { $("trouble").hidden = !text; $("trouble").textContent = text || ""; }
+
+// ---- the answers: in this browser at once, then on disk through the page's server
+function local() { try { return JSON.parse(localStorage.getItem(storeKey)); } catch (e) { return null; } }
+function changed() {
+  S.seq++;
+  try { localStorage.setItem(storeKey, JSON.stringify(S)); } catch (e) {}
+  save();
+}
+async function save() {
+  if (saving) return;
+  saving = true;
+  for (;;) {
+    const sent = JSON.stringify({trial: S.trial, seq: S.seq, pos: S.pos, marks: S.marks});
+    try {
+      const r = await fetch("/state", {method: "POST", headers: {"Content-Type": "application/json"}, body: sent});
+      if (r.status === 409) { location.reload(); return; }     // the trial went on in another window
+      if (!r.ok) throw new Error(r.status);
+      const back = await r.json();
+      trouble("");
+      if (JSON.parse(sent).seq === S.seq) { saving = false; if (back.result) finish(back.result); return; }
+    } catch (e) {
+      trouble("Your answers are safe in this browser. They are not on disk yet: the page tries again by itself.");
+      await new Promise(f => setTimeout(f, 2000));
+    }
+  }
+}
+
+// ---- the sounds
+async function load(i) {
+  if (i >= T.clips.length || bufs[i]) return;
+  bufs[i] = "coming";
+  try {
+    const r = await fetch("/clips/" + String(i).padStart(2, "0") + ".wav");
+    if (!r.ok) throw new Error(r.status);
+    bufs[i] = await ctx.decodeAudioData(await r.arrayBuffer());
+  } catch (e) { setTimeout(() => { delete bufs[i]; }, 1000); }
+}
+function begin() {      // put clip S.pos on the page and play it from its start
+  playing = null;
+  const c = T.clips[S.pos];
+  $("name").textContent = c.name;
+  $("line").textContent = c.line;
+  $("count").textContent = "Sound " + (S.pos + 1) + " of " + T.clips.length;
+  const min = Math.round(T.seconds * (1 - S.pos / T.clips.length) / 60);
+  $("left").textContent = min >= 2 ? "about " + min + " minutes left" : min === 1 ? "about 1 minute left" : "nearly done";
+  $("bar").firstElementChild.style.width = 100 * S.pos / T.clips.length + "%";
+  badge();
+  document.body.dataset.pos = S.pos;
+}
+function badge() {
+  const bad = S.marks.includes(S.pos);
+  $("clip").className = bad ? "bad" : "";
+  $("mark").textContent = bad ? "Marked bad" : "";
+}
+function tick() {
+  if (!ctx || $("play").hidden || paused) return;
+  for (let k = 0; k < 4; k++) load(S.pos + k);
+  if (!playing) {
+    const b = bufs[S.pos];
+    if (!b || b === "coming") return;
+    playing = ctx.createBufferSource();
+    playing.buffer = b;
+    playing.connect(ctx.destination);
+    startAt = ctx.currentTime + 0.05;
+    playing.start(startAt);
+    // the sound reaches the ear late by the output delay, so the second after its end is counted from there
+    endAt = startAt + b.duration + (ctx.outputLatency || 0) + T.gap;
+    return;
+  }
+  if (ctx.currentTime < endAt) return;
+  delete bufs[S.pos];
+  S.pos++;
+  if (S.pos < T.clips.length) begin(); else { playing = null; $("play").hidden = true; }
+  changed();
+}
+
+// ---- the keys
+function pause(on, why) {
+  if ($("play").hidden || on === paused) return;
+  paused = on;
+  if (on) ctx.suspend(); else ctx.resume();
+  $("paused").hidden = !on;
+  $("why").textContent = why || "Paused.";
+  $("p").textContent = on ? "go on" : "pause";
+  document.body.dataset.paused = on;
+}
+function say(text) {     // the answer to a key; it goes away, so that it does not seem to be about a later sound
+  $("said").textContent = text;
+  clearTimeout(say.timer);
+  say.timer = setTimeout(() => { $("said").textContent = ""; }, 3000);
+}
+addEventListener("keydown", e => {
+  if ($("play").hidden || e.ctrlKey || e.altKey || e.metaKey) return;
+  const name = () => "\u201c" + T.clips[S.marks[S.marks.length - 1]].name + "\u201d";
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (e.repeat || S.marks.includes(S.pos)) return;
+    S.marks.push(S.pos);
+    say("Heard. Marked bad: " + name());
+  } else if (e.code === "Backspace") {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (!S.marks.length) { say("There is no press to take back."); return; }
+    say("Taken back: " + name() + " is no longer marked.");
+    S.marks.pop();
+  } else if (e.code === "KeyP") {
+    if (!e.repeat) pause(!paused);
+    return;
+  } else return;
+  badge();
+  changed();
+});
+// a button that has the focus would take the space bar for itself
+addEventListener("keyup", e => { if (e.code === "Space" && !$("play").hidden) e.preventDefault(); });
+// without the focus the page hears no key, and every sound would count as fine
+addEventListener("blur", () => pause(true, "Paused, because you went to another window."));
+document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true, "Paused, because the page was hidden."); });
+
+function finish(result) {
+  $("lines").replaceChildren(...result.lines.map(t => { const p = document.createElement("p"); p.textContent = t; return p; }));
+  $("next").textContent = "What happens next: " + result.next;
+  show("end");
+}
+$("on").onclick = () => { $("on").blur(); pause(false); };
+$("go").onclick = () => {
+  $("go").blur();
+  ctx = new AudioContext();
+  show("play");
+  begin();
+  setInterval(tick, 30);
+};
+
+(async () => {
+  for (;;) {
+    try {
+      T = await (await fetch("/trial.json")).json();
+      S = await (await fetch("/state")).json();
+      break;
+    } catch (e) {
+      trouble(location.protocol === "file:" ? "Open this page with \u201cOpen the sound trial.cmd\u201d in the same folder."
+        : "The page cannot reach its sounds. It tries again by itself.");
+      await new Promise(f => setTimeout(f, 2000));
+    }
+  }
+  trouble("");
+  storeKey = "sound-trial-" + T.id;
+  const mine = local();
+  if (mine && mine.seq > S.seq) { S = mine; delete S.result; save(); }
+  if (S.pos >= T.clips.length) { if (S.result) finish(S.result); return; }
+  const n = T.clips.length - S.pos, min = Math.max(1, Math.round(T.seconds * n / T.clips.length / 60));
+  const time = min === 1 ? "one minute" : min + " minutes";
+  if (S.seq) {
+    $("ask").textContent = "Go on where you stopped";
+    $("go").textContent = "Go on";
+    $("what").textContent = n + " of the " + T.clips.length + " short sounds are left. They play by themselves, in about " + time + ".";
+  } else $("what").textContent = n + " short sounds from the game play by themselves, one after another. It takes about " + time + ".";
+  show("start");
+})();
+</script></body></html>

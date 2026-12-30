@@ -1,0 +1,523 @@
+{
+ "title": "Six-minute sound trial",
+ "drawn": "Python random.Random(20261230): shuffle of the 217 sorted need ids that have no lock, one candidate, and a family other than jawa and tusken; the first 60 that pass. Then 6 of the 13 refused droid families, one clip each; and 6 of 13 plain base game sounds.",
+ "left_out": {
+  "RM_Grusk_Call": "made as the bellow of a sea beast; the grusk is a shell fixed to a pillar",
+  "RM_Ollamane_Call": "made as the call of an animal; the ollamane is a tree",
+  "RUT_Vessel_LaunchHerald": "the file is clipped for 26.4 ms",
+  "RM_Cond_ForgePulse": "the file is clipped for 14.8 ms",
+  "RM_ExplosiveGrowth_TreeRupture": "the file is clipped for 1.5 ms"
+ },
+ "clipped_and_not_drawn": [
+  "RUT_Vessel_Dying",
+  "RUT_Vessel_BellOfThreat_Hard",
+  "RUT_Vessel_Summons"
+ ],
+ "seed": 20261230,
+ "clips": [
+  {
+   "kind": "trial",
+   "src": "FW_PumpStartStop",
+   "loop": false,
+   "name": "Water pump starts and stops",
+   "line": "You hear it when a pump is switched on or off."
+  },
+  {
+   "kind": "trial",
+   "src": "FW_Sprinkler",
+   "loop": true,
+   "name": "Sprinkler",
+   "line": "You hear it while a sprinkler waters the field."
+  },
+  {
+   "kind": "trial",
+   "src": "FW_WorksPressureFault",
+   "loop": false,
+   "name": "Pipe under too much pressure",
+   "line": "You hear it when a water pipe is about to give way."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Biome_FeverWood",
+   "loop": true,
+   "name": "Fever Wood",
+   "line": "The background sound of the Fever Wood forest."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Biome_GelatinousSlime",
+   "loop": true,
+   "name": "Slime land",
+   "line": "The background sound of the land of living slime."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Biome_LeaningScrub",
+   "loop": true,
+   "name": "Leaning Scrub",
+   "line": "The background sound of the windy scrubland, with its insects."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Biome_Stillsand",
+   "loop": true,
+   "name": "Stillsand",
+   "line": "The background sound of the great empty sand desert."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Chellow_Voice",
+   "loop": false,
+   "name": "Chellow calls",
+   "line": "The call of the chellow, a round bird of the Fever Wood."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Cond_DuneHaze",
+   "loop": true,
+   "name": "Dune haze",
+   "line": "You hear it while hot, dusty air hangs over the desert."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Slack_ShockFloorZap",
+   "loop": false,
+   "name": "Shock floor",
+   "line": "You hear it when somebody steps on an electric floor."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Cond_TidalFloodSurge",
+   "loop": true,
+   "name": "Flood water comes in",
+   "line": "You hear it while a flood runs over the map."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_DeepDrill_Run",
+   "loop": true,
+   "name": "Deep drill at work",
+   "line": "You hear it while a deep drill bores into rock."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_Vessel_Body_Bed",
+   "loop": true,
+   "name": "Hum of the old ship",
+   "line": "A low background sound in the ship, all the time."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_FireHawk_Death",
+   "loop": false,
+   "name": "Fire-hawk dies",
+   "line": "You hear it when a fire-hawk, a burning bird, is killed."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_FireHawk_Wounded",
+   "loop": false,
+   "name": "Fire-hawk hurt",
+   "line": "You hear it when a fire-hawk, a burning bird, is hit."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_FurnaceBeast_Call",
+   "loop": false,
+   "name": "Furnace-beast calls",
+   "line": "The call of the furnace-beast, a giant animal full of fire."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_FurnaceBeast_Death",
+   "loop": false,
+   "name": "Furnace-beast dies",
+   "line": "You hear it when a furnace-beast, a giant animal full of fire, dies."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_FurnaceBeast_Wounded",
+   "loop": false,
+   "name": "Furnace-beast hurt",
+   "line": "You hear it when a furnace-beast, a giant animal full of fire, is hit."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Graffiti_ScrubClean",
+   "loop": false,
+   "name": "Scrubbing a wall",
+   "line": "You hear it while somebody scrubs graffiti off a wall."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Krellik_Call",
+   "loop": false,
+   "name": "Krellik calls",
+   "line": "The call of the krellik, a crab in plates of frost."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Biome_Webwork",
+   "loop": true,
+   "name": "Webwork",
+   "line": "The background sound of the land of giant spider webs."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Pyrelands_BurnDistant",
+   "loop": true,
+   "name": "Wildfire far away",
+   "line": "You hear it while a grass fire burns in the distance."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_SandSwimmer_Colossal",
+   "loop": true,
+   "name": "Huge sand swimmer",
+   "line": "You hear it while a giant beast swims under the sand."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_StasisLocker_Open",
+   "loop": false,
+   "name": "Stasis locker opens",
+   "line": "You hear it when an old frozen locker is opened."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Droid_AlarmWarning",
+   "loop": false,
+   "name": "Droid raises the alarm",
+   "line": "You hear it when a droid sees danger."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Droid_HeavyTargetLock",
+   "loop": false,
+   "name": "Droideka takes aim",
+   "line": "You hear it when a battle droid locks on to a target."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Droid_PowerRunOut",
+   "loop": false,
+   "name": "Droid runs out of power",
+   "line": "You hear it when a droid's battery is empty and it falls still."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Droid_UI_FullCharge",
+   "loop": false,
+   "name": "Droid fully charged",
+   "line": "A short signal when a droid's battery is full."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Droid_Workshop_ChargerNimbus",
+   "loop": true,
+   "name": "Droid charger",
+   "line": "You hear it while a droid stands on its charger."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Droid_Workshop_RepairFine",
+   "loop": false,
+   "name": "Droid repair went well",
+   "line": "A short signal when a droid is repaired properly."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Droid_Workshop_RepairShoddy",
+   "loop": false,
+   "name": "Droid repair went badly",
+   "line": "A short signal when a droid is patched up poorly."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Machine_BactaTank",
+   "loop": true,
+   "name": "Bacta tank",
+   "line": "You hear it while somebody heals in a bacta tank."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Ship_TIEFighter_Flyby",
+   "loop": false,
+   "name": "TIE fighter flies past",
+   "line": "You hear it when a TIE fighter crosses the map."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Ship_YT1300_Engine",
+   "loop": true,
+   "name": "Freighter engine room",
+   "line": "You hear it near the running engines of an old freighter."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_ThermalDetonator",
+   "loop": false,
+   "name": "Thermal detonator",
+   "line": "You hear it when a thermal detonator arms and goes off."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Vehicle_Landspeeder_Idle",
+   "loop": true,
+   "name": "Landspeeder waits",
+   "line": "You hear it while a landspeeder hovers in place."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Vehicle_Landspeeder_Passby",
+   "loop": false,
+   "name": "Landspeeder drives past",
+   "line": "You hear it when a landspeeder crosses the map."
+  },
+  {
+   "kind": "trial",
+   "src": "RSW_Vibroblade_Slash",
+   "loop": false,
+   "name": "Vibroblade cuts",
+   "line": "You hear it when somebody swings a vibroblade."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_Announce_ShipStirs",
+   "loop": false,
+   "name": "The old ship starts to wake",
+   "line": "You hear it when the ancient ship begins to wake up."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_CargoHoist_Run",
+   "loop": true,
+   "name": "Cargo hoist at work",
+   "line": "You hear it while the cargo hoist lifts a load."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_FallWreckIncoming_Slag",
+   "loop": true,
+   "name": "Hot wreck",
+   "line": "You hear it near a wreck that has just crashed and is still melting."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_God_Mobunloo_Angered",
+   "loop": true,
+   "name": "Mob'Unloo is angry",
+   "line": "A low sound in the ship while the god of trade and debt is angry."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_God_Mobunloo_Neutral",
+   "loop": true,
+   "name": "Mob'Unloo is calm",
+   "line": "A low sound in the ship while the god of trade and debt is calm."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_God_Oomo_Neutral",
+   "loop": true,
+   "name": "Oomo is calm",
+   "line": "A low sound in the ship while the god of water and family is calm."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_God_Ozzik_Angered",
+   "loop": true,
+   "name": "Ozzik is angry",
+   "line": "A low sound in the ship while the god of pride is angry."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_God_Ozzik_Neutral",
+   "loop": true,
+   "name": "Ozzik is calm",
+   "line": "A low sound in the ship while the god of pride is calm."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_God_Rekko_Neutral",
+   "loop": true,
+   "name": "Rekko is calm",
+   "line": "A low sound in the ship while the god of salvage and repair is calm."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_God_Shkaar_Angered",
+   "loop": true,
+   "name": "Sh'kaar is angry",
+   "line": "A low sound in the ship while the god of the burning sun is angry."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_Gravship_Landing",
+   "loop": false,
+   "name": "Your ship lands",
+   "line": "You hear it when the ship comes down and touches the ground."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_IslandComputer_Instability",
+   "loop": false,
+   "name": "Old computer breaks down",
+   "line": "You hear it when an ancient computer begins to fail."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_IslandComputer_Throb",
+   "loop": true,
+   "name": "Old computer runs",
+   "line": "You hear it near an ancient computer that still works."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_KeelHoist_Lock",
+   "loop": false,
+   "name": "Keel hoist locks",
+   "line": "You hear it when the big hoist under the ship clamps shut."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_Salvage_PlasmaTorch",
+   "loop": true,
+   "name": "Cutting up a wreck",
+   "line": "You hear it while somebody cuts a hull with a plasma torch."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Cond_DarkAurora",
+   "loop": true,
+   "name": "Dark aurora",
+   "line": "The background sound while strange lights are in the night sky."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_Vessel_BellOfThreat_Soft",
+   "loop": false,
+   "name": "The ship's bell, soft warning",
+   "line": "You hear it when the ship senses a small danger."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_Vessel_Breath_Whisper2",
+   "loop": true,
+   "name": "The ship breathes",
+   "line": "A low background sound in the ship, like breath with whispers in it."
+  },
+  {
+   "kind": "trial",
+   "src": "RM_Biome_Greentide",
+   "loop": true,
+   "name": "Greentide",
+   "line": "The background sound of the green, humming groves."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_Work_DroidFabrication",
+   "loop": true,
+   "name": "Building a droid",
+   "line": "You hear it while somebody works at the droid bench."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_Work_SalvageSmithing",
+   "loop": true,
+   "name": "Working at the forge",
+   "line": "You hear it while somebody hammers scrap metal at the smithy."
+  },
+  {
+   "kind": "trial",
+   "src": "RUT_UI_TradeDealSealed",
+   "loop": false,
+   "name": "Trade done",
+   "line": "A short signal when you finish a trade."
+  },
+  {
+   "kind": "refused",
+   "src": "Primitive-G2-Junker/B_grumpy.ogg",
+   "loop": false,
+   "name": "Junk droid grumbles",
+   "line": "A rough old droid says something in a bad mood."
+  },
+  {
+   "kind": "refused",
+   "src": "KX-12/B_content.ogg",
+   "loop": false,
+   "name": "Probe droid is content",
+   "line": "A probe droid says something while all goes well."
+  },
+  {
+   "kind": "refused",
+   "src": "KM-1/A_content.ogg",
+   "loop": false,
+   "name": "Mining droid is content",
+   "line": "A mining droid says something while all goes well."
+  },
+  {
+   "kind": "refused",
+   "src": "GE3/A_grumpy.ogg",
+   "loop": false,
+   "name": "Protocol droid grumbles",
+   "line": "A protocol droid says something in a bad mood."
+  },
+  {
+   "kind": "refused",
+   "src": "Droideka/B_grumpy.ogg",
+   "loop": false,
+   "name": "Droideka grumbles",
+   "line": "A droideka says something in a bad mood."
+  },
+  {
+   "kind": "refused",
+   "src": "Tactical/B_content.ogg",
+   "loop": false,
+   "name": "Tactical droid is content",
+   "line": "A tactical droid says something while all goes well."
+  },
+  {
+   "kind": "base",
+   "src": "vanilla:clip:Pawn/Animal/Elephant/Call/Elephant_Call_1a",
+   "loop": false,
+   "name": "Elephant calls",
+   "line": "The call of an elephant on your map."
+  },
+  {
+   "kind": "base",
+   "src": "vanilla:clip:Interact/Work/Construct/Trees/Tree_Felled/Tree_Felled_1a",
+   "loop": false,
+   "name": "Tree falls",
+   "line": "You hear it when somebody has cut down a tree."
+  },
+  {
+   "kind": "base",
+   "src": "vanilla:clip:Misc/Steam_Geyser/SteamGeyser_Venting",
+   "loop": false,
+   "name": "Steam geyser",
+   "line": "You hear it when a geyser lets off steam."
+  },
+  {
+   "kind": "base",
+   "src": "vanilla:clip:Misc/Shuttle/Shuttle_Idle_Ambience_Loop_01a",
+   "loop": true,
+   "name": "Shuttle waits",
+   "line": "You hear it while a shuttle stands on the ground with its engines on."
+  },
+  {
+   "kind": "base",
+   "src": "vanilla:clip:Weapon/Artillery/Mortar_Fire/Mortar_Fire_1a",
+   "loop": false,
+   "name": "Mortar fires",
+   "line": "You hear it when somebody fires a mortar."
+  },
+  {
+   "kind": "base",
+   "src": "vanilla:clip:Explosion/GiantExplosion",
+   "loop": false,
+   "name": "Huge explosion",
+   "line": "You hear it when something very large blows up."
+  }
+ ]
+}
