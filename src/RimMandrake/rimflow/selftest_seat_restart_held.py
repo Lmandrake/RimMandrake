@@ -210,6 +210,22 @@ def test_stranded_clone_reads_published():
     check(bool(why) and "uncommitted" in why, "a line origin lacks still reads unpublished (%s)" % why)
 
 
+def test_refused_waits_while_the_window_repairs_it():
+    """Incident seats-20261230184624: the alarm fired 120 s into a repair that passed 9 s later."""
+    ro = {"refused": lambda seat: {"seat": "BENCH", "session_id": "sid-c", "why": "heading missing", "n": 1, "ts": T0}}
+
+    def fired(status, age):
+        acts = []
+        SR._refused_alarm("BENCH", {}, ro, {"sessionId": "sid-c", "status": status}, T0 + age,
+                          lambda **kw: acts.append(kw))
+        return [a for a in acts if a.get("kind") == "restart:BENCH:handoff_refused"]
+
+    check(not fired("busy", SR.REFUSED_ALARM_S + 10), "a window still working its turn is not alarmed yet")
+    check(len(fired("idle", SR.REFUSED_ALARM_S + 10)) == 1, "a window that ended its turn on a refusal is alarmed")
+    check(len(fired(None, SR.REFUSED_ALARM_S + 10)) == 1, "a status that cannot be read hides nothing")
+    check(len(fired("busy", SR.REFUSED_BUSY_ALARM_S + 1)) == 1, "a window busy past the bound is alarmed all the same")
+
+
 def test_refused_or_held_reaches_the_next_turn():
     SR._write_json(SR.refused_path("BENCH"), {"seat": "BENCH", "session_id": "sid-c", "why": "shard blocked by x.txt",
                                               "n": 4, "ts": T0})

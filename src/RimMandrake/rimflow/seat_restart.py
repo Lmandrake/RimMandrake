@@ -1175,6 +1175,10 @@ HANDOFF_TICKET = "HANDOFF"                     # .claude/hooks/handoff_restart.p
 CONTEXT_TICKET = "CONTEXT"
 LABEL_TICKETS = ("GOODBYE", HANDOFF_TICKET, CONTEXT_TICKET)
 REFUSED_ALARM_S = 120                          # a refused handoff the window did not put right is the Conductor's after this
+# A window still working its turn is still putting the refusal right: alarm then only past this. Danger: a window that
+# stays busy and never fixes its handoff goes unseen. Evidence: two repairs ran past REFUSED_ALARM_S, 130 s
+# (seats-20261230184624) and about 240 s (2026-12-15), and each alarmed seconds before the handoff passed.
+REFUSED_BUSY_ALARM_S = 900
 
 
 LAST_REPLY_HEADER = "Last reply from the old window"   # cmd_last_reply orders the copy under this line, in <<< >>>
@@ -2112,7 +2116,8 @@ def _refused_alarm(seat, st, ro, cur, now, act):
     if not ref or not cur or ref.get("session_id") != cur.get("sessionId") or ref.get("ts") is None:
         return
     seen = st.setdefault("handoff_refused", {})
-    if seen.get(seat) != ref["ts"] and now - ref["ts"] >= REFUSED_ALARM_S:
+    wait = REFUSED_BUSY_ALARM_S if cur.get("status") == "busy" else REFUSED_ALARM_S
+    if seen.get(seat) != ref["ts"] and now - ref["ts"] >= wait:
         seen[seat] = ref["ts"]
         act(do="alarm", kind="restart:%s:handoff_refused" % seat, seat=seat, note=True, conductor_log=True,
             raise_first="%s said HANDOFF READY and no restart followed." % seat,
