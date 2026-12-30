@@ -604,6 +604,17 @@
    }
   },
   {
+   "statement": "On the map of the world the Sump lies in low black basins near the edge of night, and there is to be clearly more of it: \"let's bring its numbers significantly up\" (2026-12-29). [HISANSWER:110]",
+   "sources": {
+    "HISANSWER:110": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "- **Sump**: low black basins near the edge of night. **Never:** anywhere else. **Wrong now:** none. (41 tiles.) *You, Sep 24.* [Again, this is an extreme minority biome, let's bring its numbers significantly up]"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Fuel cracked from tar, at the refinery that the crew finds, is a richer source of fuel. [RULES:140]",
    "sources": {
     "RULES:140": {

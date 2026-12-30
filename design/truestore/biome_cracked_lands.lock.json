@@ -201,6 +201,17 @@
    }
   },
   {
+   "statement": "\"Cracked Lands really should have active flooding, though some more than others.\" Ground that no flood reaches is not Cracked Lands: it \"become[s] the desert again\" (2026-12-29). [HISANSWER:43]",
+   "sources": {
+    "HISANSWER:43": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "Your answer: Cracked Lands really should have active flooding, though some more than others. As you say, otherwise they become the desert again."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The warning comes in a known order: the wind in the slots changes, the flats tick as the sleepers wake under the clay, the tarruq fall silent, and then the chimes ring, far, then nearer, then near. Then comes the roar. [DESIGN:147-149]",
    "sources": {
     "DESIGN:147-149": {

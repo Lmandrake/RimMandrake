@@ -5,23 +5,23 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "The kettle at the centre of the world: every river starts here, boiling. Life here is cooked and proud of it." [DESIGN:36-37]
-- The Scald is freshwater, and "the rivers flow OUT of the Scald" (2026-09-12). [HISWORDS:849]
+- The Scald is freshwater, and "the rivers flow OUT of the Scald" (2026-09-12). [HISWORDS:1113]
 - It is a place of roiling wonder: a thriving world inside the heat. The life that flourishes in its depths is the reason to go down, worth wonder and understanding beyond what can be taken. [DESIGN:39-40] [DESIGN:44-45]
 - Vents give warning. A prepared crew that has learned the cycle of the vents and the gathering of the sail creatures can finish a short job through the warning before it retreats. [DESIGN:46-47]
 - A well-equipped ship can stay for a useful working visit of several outings, and withdraws when cooling or supplies run short. It needs only ordinary heat, power and equipment. [DESIGN:48-50]
 - Steam has its clock of exposure, and the water itself is worse: hot water is not the same as hot air. [WORDS:41]
-- The harm comes from the heat of the water, not from the map: water that hot scalds in the same way on any map. The Scald is no exception; it is only the place where such water is common (2026-11-21). [HISWORDS:2825]
+- The harm comes from the heat of the water, not from the map: water that hot scalds in the same way on any map. The Scald is no exception; it is only the place where such water is common (2026-11-21). [HISWORDS:3176]
 - Its steam comes from volcanic heat under the sea: vents on the floor, and geysers along the beach. `geysers_and_vents.md` has the rule. [DESIGN:39-40] [DESIGN:111-112]
 - The steam over the beach is beautiful, interesting, and deadly without protective gear. [DESIGN:63-64]
-- The water shows its depth by its motion: "margin is calm, shallow has a bit of agitation, and deep has constant agitation" (2026-09-25). [HISWORDS:1201]
-- Only the surface map, the beach, has the steam lock and the weather of the Scald. The sea floor has neither (2026-10-23). [HISWORDS:2157]
+- The water shows its depth by its motion: "margin is calm, shallow has a bit of agitation, and deep has constant agitation" (2026-09-25). [HISWORDS:1478]
+- Only the surface map, the beach, has the steam lock and the weather of the Scald. The sea floor has neither (2026-10-23). [HISWORDS:2506]
 - The floor is dark; what is seen there is seen by light. [DESIGN:57-58]
-- A crashed ancient Rakatan vessel, crusted in minerals, may lie on a sea floor "with a few goodies still left". Dormant droids lie "just on the sea floor, NOT in the ship" (2026-09-25). [HISWORDS:1222]
-- The floor "should not be barren": many strange little underwater "plants" grow there, such as strings and filaments of bacteria, sponges and soft corals, "all with alien twists" (2026-09-26). Nothing in the Scald is cold. [HISWORDS:1253]
+- A crashed ancient Rakatan vessel, crusted in minerals, may lie on a sea floor "with a few goodies still left". Dormant droids lie "just on the sea floor, NOT in the ship" (2026-09-25). [HISWORDS:1499]
+- The floor "should not be barren": many strange little underwater "plants" grow there, such as strings and filaments of bacteria, sponges and soft corals, "all with alien twists" (2026-09-26). Nothing in the Scald is cold. [HISWORDS:1545]
 - Its creatures have his names: the bottom walkers are the Mighty Vu'uul, the glowing swirl is Ullium, the guardians are Askirath, and the scalding swarm is Feen. [WORDS:43]
-- The sandos belongs to the Twilight Sea, not to the Scald (2026-10-05). [HISWORDS:1526]
-- A walker comes up at the deep-water edge of the beach, stays for a while, and leaves unless somebody harasses it (2026-11-01). [HISWORDS:2330]
-- The creatures of the Scald are immune to its burning water (2026-09-25). [HISWORDS:1209]
+- The sandos belongs to the Twilight Sea, not to the Scald (2026-10-05). [HISWORDS:1836]
+- A walker comes up at the deep-water edge of the beach, stays for a while, and leaves unless somebody harasses it (2026-11-01). [HISWORDS:2680]
+- The creatures of the Scald are immune to its burning water (2026-09-25). [HISWORDS:1486]
 - The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathedral.md`. [DESIGN:312-313]
 
 - PROPOSED (the design of 2026-11-18): the floor is a pasture where the boil gentles to mere heat: mats coat it, walkers mow it, dung feeds it, silver things dart and sails ride, one economy wholly under water. The beach is the kettle's lid, cyan glow under white steam; every few days the steam lifts and the wrecks in the shallows show. [DESIGN:55-57] [DESIGN:61-63]
@@ -34,9 +34,11 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The mountains above it hold the Spire, and the needle can sometimes be seen from the water; see `the_story.md`. [DESIGN:316-318]
 - "The scald is a crater ocean": on the world map it is a circle, the mark of an impact, and it stays one. [ONEMAP:83-84]
 - It is a lake perched high in its crater, above the desert outside: "the lore is the perched ocean." The maps draw it below sea level only because the engine wants water there. [DEFINITION:246-251] [DEFINITION:257-261]
-- "The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began" (2026-12-28). [HISWORDS:4093]
-- The Forge stands on that ring of mountains. The strike "cracked the crust and raised the ring", and the makers bored their works "where the mantle was already near" (his card of 2026-12-28; the words are the card's). `biome_the_forge.md` has the place. [HISWORDS:4094]
-- OPEN: the exact number of rivers that leave the Scald. The card of 2026-12-01 offered five, but the quiz order of 2026-12-28 explicitly leaves the count waiting for him. The outflow itself is settled. [HISWORDS:3081] [OWNER:13501]
+- "The builders slammed an asteroid into this world long ago. That created the Scald basin and raised its mountains, as a precursor before their megaprojects began" (2026-12-28). [HISWORDS:4470]
+- The Forge stands on that ring of mountains. The strike "cracked the crust and raised the ring", and the makers bored their works "where the mantle was already near" (his card of 2026-12-28; the words are the card's). `biome_the_forge.md` has the place. [HISWORDS:4471]
+- OPEN: the exact number of rivers that leave the Scald. The card of 2026-12-01 offered five, but the quiz order of 2026-12-28 explicitly leaves the count waiting for him. The outflow itself is settled. [HISWORDS:3434] [OWNER:13501]
+- The Scald is a crater, so a real rim of mountains stands round it: "there need to be LOTS of mountains around the scald, more than there are now, it's a crater after all" (2026-12-29). [HISANSWER:14]
+- The boiling water of the Scald leaves only "through low gaps between the mountains", where it "pours out directly". These rivers are never red, "as they stay clean by virtue of their temperature" (2026-12-29). [HISANSWER:14]
 
 ## What lives here
 
@@ -78,7 +80,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - The Scald is the floor of a whole boiling ocean, and the crew is immersed in it: outside the ship or a sealed room, everything burns. On every sea floor the crew stands under a sea, in its liquid, never in open air. [TERMINALBIOMESANSWERS:4-5]
 - A sealed suit with a helmet gives air on the sea floors. Without one a person drowns in minutes. Peoples who breathe water need none. [TERMINALBIOMESANSWERS:6]
-- Against the heat of the Scald these protect: a boil-suit, which comes from industrial research, the advanced kinds of vacsuit, and the Royal Rind from the fruit of the great Bole (2026-09-25). [HISWORDS:1198]
+- Against the heat of the Scald these protect: a boil-suit, which comes from industrial research, the advanced kinds of vacsuit, and the Royal Rind from the fruit of the great Bole (2026-09-25). [HISWORDS:1475]
 - Pools of boiling water belong to the Scald's shore. Each of the four seas has a shore with rules of its own. [TERMINALBIOMESANSWERS:7-8]
 - On the shore the steam sets the clock and the pools are the prize (his card of 2026-12-23). [TERMINALBIOMESANSWERS:8]
 - PROPOSED (the design of the shores): about every fourth day the steam lifts for half a day to a day. Each boiling pool has a cool ring and is of one kind that can be told by eye: one cooks food, the ring of one eases sore and wounded bodies, one gives pigment, one hides a wreck. The water burns worse than the steam. [SHORES:13-21]
@@ -104,3 +106,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | STEAM | `old-designs:design/RimMandrake/scald_steam_and_hazards_spec.md` |
 | DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |
 | PIGMENT | `old-designs:design/RimMandrake/deepfire_luminous_pigment_spec.md` |
+| HISANSWER | `world/map_table/his_answers_2026-12-29.md` |

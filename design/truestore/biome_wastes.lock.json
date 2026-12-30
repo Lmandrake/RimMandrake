@@ -107,9 +107,9 @@
    }
   },
   {
-   "statement": "The map uses the features that the game already has (caves, junkyards, ruins, rich ground), turned up (2026-09-20). [HISWORDS:1073]",
+   "statement": "The map uses the features that the game already has (caves, junkyards, ruins, rich ground), turned up (2026-09-20). [HISWORDS:1342]",
    "sources": {
-    "HISWORDS:1073": {
+    "HISWORDS:1342": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:382.1\", \"at\": \"2026-09-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"use what already exists, turned up\", \"subjects\": [\"biome_wastes\", \"the_world\"], \"about\": \"the thin Wastes map uses existing terrain features, turned up\", \"context\": \"The option he chose for the thin map of the Wastes: caves, junkyards, ruins, rich ground.\"}"
@@ -118,9 +118,9 @@
    }
   },
   {
-   "statement": "Daily life here is the work of keeping one refuge that people can live in (his card of 2026-11-10). [HISWORDS:2491]",
+   "statement": "Daily life here is the work of keeping one refuge that people can live in (his card of 2026-11-10). [HISWORDS:2841]",
    "sources": {
-    "HISWORDS:2491": {
+    "HISWORDS:2841": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:232.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Keeping a habitable refuge leads...\", \"subjects\": [\"biome_wastes\"], \"about\": \"in the Wastes, keeping a habitable refuge leads daily life\"}"
@@ -140,9 +140,9 @@
    }
   },
   {
-   "statement": "The radmoss is a very realistic plant in vivid, odd, glowing colours (2026-10-16). [HISWORDS:1799]",
+   "statement": "The radmoss is a very realistic plant in vivid, odd, glowing colours (2026-10-16). [HISWORDS:2136]",
    "sources": {
-    "HISWORDS:1799": {
+    "HISWORDS:2136": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Wastes/WORDS:33.1\", \"at\": \"2026-10-16T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Make new ultra realistic version with vivid odd luminescent coloration.\", \"subjects\": [\"biome_wastes\", \"art_and_look\"], \"about\": \"very realistic, in vivid odd glowing colors\", \"context\": \"Said of the plant dosimeter lawn, which he renames radmoss in the same line.\"}"
@@ -151,9 +151,9 @@
    }
   },
   {
-   "statement": "The kroffa and the frethik are our own animals and not Star Wars ones: \"Never was.\" (2026-10-09) [HISWORDS:1590]",
+   "statement": "The kroffa and the frethik are our own animals and not Star Wars ones: \"Never was.\" (2026-10-09) [HISWORDS:1905]",
    "sources": {
-    "HISWORDS:1590": {
+    "HISWORDS:1905": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Wastes/WORDS:29.1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"RimMandrake tier, NOT Star Wars. Never was.\", \"subjects\": [\"biome_wastes\", \"creatures\"], \"about\": \"the kroffa was never a Star Wars creature\", \"context\": \"Said of the kroffa of the Wastes.\"}"
@@ -162,18 +162,12 @@
    }
   },
   {
-   "statement": "OPEN (no word of his settles it): whether the Wastes still use the pollution of the Biotech expansion as the machinery under their radiation, as he said on 2026-09-28 (\"radiation AND pollution\"), now that this pollution is the mark of the Warscar. The builders keep it as the machinery until he answers. [WORDS:8] [WASTESANSWERS:21]",
+   "statement": "The Wastes are not polluted of themselves. Only Wastes that lie near a source of pollution have \"some light amount\", \"but not natively\" (2026-12-29). Their own poison is radiation and heavy metals. [HISANSWER:34]",
    "sources": {
-    "WORDS:8": {
-     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+    "HISANSWER:34": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
      "text": [
-      "- 2026-09-28, on the poison (design): \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\""
-     ]
-    },
-    "WASTESANSWERS:21": {
-     "file": "/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md",
-     "text": [
-      "- May the game's pollution grid stay the machinery under the radiation? He said on Sept 28 2026 \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\"; on Dec 28 he gave \"classic \"Rimworld pollution mechanics.\"\" to the Warscar. Default until he says: yes, with other words, other colours and radiation burns on top."
+      "Your answer: Some pollution near Junker territories due to their hydrocarbon-based technology. Some light amount in Wastes that are near either source, but not natively. It may flow downriver from polluted areas as well."
      ]
     }
    }
@@ -197,9 +191,9 @@
    }
   },
   {
-   "statement": "The look of the land tells safer ground from worse, roughly but reliably, and a closer look refines the choice of route and time. It uses the landscape and the inspection tools that the game has, with no new screens (2026-11-10). [HISWORDS:2493]",
+   "statement": "The look of the land tells safer ground from worse, roughly but reliably, and a closer look refines the choice of route and time. It uses the landscape and the inspection tools that the game has, with no new screens (2026-11-10). [HISWORDS:2843]",
    "sources": {
-    "HISWORDS:2493": {
+    "HISWORDS:2843": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:384.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Uses landscape and existing inspection tools, not new UI; actual visual cues still need comparison scenes.\", \"subjects\": [\"biome_wastes\"], \"about\": \"Wastes danger is read from landscape and inspection, no new UI\", \"context\": \"How well dangerous ground in the Wastes can be judged.\"}"
@@ -208,9 +202,9 @@
    }
   },
   {
-   "statement": "Rain in the Wastes is rare, as in his newest words: \"through dust, rare rain\" (2026-12-28). No snow falls here. This replaces the older blanket \"No precipitation\" ruling. [HISWORDS:1836] [RULINGS:160]",
+   "statement": "Rain in the Wastes is rare, as in his newest words: \"through dust, rare rain\" (2026-12-28). No snow falls here. This replaces the older blanket \"No precipitation\" ruling. [HISWORDS:2175] [RULINGS:160]",
    "sources": {
-    "HISWORDS:1836": {
+    "HISWORDS:2175": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792208116047391807:ownerSaid\", \"at\": \"2026-10-17T03:35:16Z\", \"kind\": \"ledger\", \"words\": \"Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation\", \"subjects\": [\"weather_and_moving_sand\", \"biome_the_sump\", \"biome_wastes\"], \"about\": \"no snow or rain in Sump, Wasteland and Flooded Canyon\", \"ticket\": \"EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS\"}"
@@ -281,9 +275,9 @@
    }
   },
   {
-   "statement": "A warcasket can serve in place of a space suit and for going into the ocean, \"but very slow, bulky, prone to failure under compound threats\" (2026-09-28). [HISWORDS:1329]",
+   "statement": "A warcasket can serve in place of a space suit and for going into the ocean, \"but very slow, bulky, prone to failure under compound threats\" (2026-09-28). [HISWORDS:1626]",
    "sources": {
-    "HISWORDS:1329": {
+    "HISWORDS:1626": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:359.1\", \"at\": \"2026-09-28T20:00:00Z\", \"kind\": \"concept\", \"words\": \"an alternative to space suits and ocean access, but very slow, bulky, prone to failure under compound threats\", \"subjects\": [\"technology_and_arms\", \"biome_wastes\"], \"about\": \"warcaskets: alternative to space suits, but slow, bulky, prone to failure\", \"context\": \"The warcasket suit.\"}"
@@ -303,9 +297,9 @@
    }
   },
   {
-   "statement": "A throat cask is a heavy thing that is hauled, and it bursts if its carrier is hurt or if it burns (his answer of 2026-10-09). [HISWORDS:1599]",
+   "statement": "A throat cask is a heavy thing that is hauled, and it bursts if its carrier is hurt or if it burns (his answer of 2026-10-09). [HISWORDS:1914]",
    "sources": {
-    "HISWORDS:1599": {
+    "HISWORDS:1914": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/THROAT_CASK_ITEM_1.md:3.1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"(1) and constantly emitting terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.\", \"subjects\": [\"the_road_to_the_war_lab\", \"biome_the_chill\", \"the_ship\", \"biome_wastes\"], \"about\": \"The throat cask gives off terrible radiation and harms the ship\", \"context\": \"His answer by card on the throat cask as an item: he chose option 1, a heavy thing that is hauled and bursts if its carrier is hurt or it burns.\"}"
@@ -325,7 +319,7 @@
    }
   },
   {
-   "statement": "A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2492]",
+   "statement": "A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2842]",
    "sources": {
     "WORDS:34": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
@@ -333,7 +327,7 @@
       "- 2026-11-11 (card, same item as above), on the waste contract, he picked: \"The contract ends with its stated term\""
      ]
     },
-    "HISWORDS:2492": {
+    "HISWORDS:2842": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:383.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The contract ends with its stated term. Later mishandling still has physical pollution consequences, but continuing contractual liability ends at that term.\", \"subjects\": [\"biome_wastes\", \"trade_fuel_and_water\"], \"about\": \"a waste contract's liability ends at its stated term\"}"
@@ -393,6 +387,17 @@
       "**Seen from the ship, the Wastes is three stops with one name.** By ruling it is one biome that varies only by",
       "where the tile sits: the **warm basins** (blinding salt-white under a low sun), the **margin**, and the **dark",
       "scour** (cold, high, lit only by the stormwall's glow on one horizon). Which one the crew lands in decides what the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A river may end in the Wastes: \"wastes = salt, that is a valid ending\" (2026-12-29). [HISANSWER:134]",
+   "sources": {
+    "HISANSWER:134": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "- **Rivers, their end**: salt, a swamp or a sea. **Wrong now:** 3 ends. They become Wastes. *You, Oct 20 and Dec 1.* [wastes = salt, that is a valid ending]"
      ]
     }
    }

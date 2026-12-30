@@ -334,8 +334,14 @@
    }
   },
   {
-   "statement": "The red valleys lie on top of all the tall mountains all around the Scald, and on no ground that is not a mountain (his words of 2026-12-29). PROPOSED: they stand also on some tall mountains of the day side farther out. [SAID:2913]",
+   "statement": "The red valleys lie on top of all the tall mountains all around the Scald, and on no ground that is not a mountain. Farther out they live \"on any tall mountain that taps into the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator\" (his words of 2026-12-29). [HISANSWER:24] [SAID:2913]",
    "sources": {
+    "HISANSWER:24": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "Your answer: They can survive on any tall mountain that taps into the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator, closing the planetary flow cycle. On those mountaintops, there are semi-continual clouds that afford protection from the intense UV that destroys them otherwise. But they are also dependent on the high temperature for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature. "
+     ]
+    },
     "SAID:2913": {
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
@@ -345,7 +351,7 @@
    }
   },
   {
-   "statement": "PROPOSED: every river of the dayside rises in these peaks. [LORE:90-95]",
+   "statement": "The rivers that begin on the Contagion are fed by rain, are \"red-stained and turn clear as they flow\". The boiling rivers that leave the Scald itself are the other kind, and are never red (2026-12-29). PROPOSED: every other river of the day side rises in these peaks. [LORE:90-95] [HISANSWER:14]",
    "sources": {
     "LORE:90-95": {
      "file": "/home/mandrake/hansolo/concepts/Contagion/LORE.md",
@@ -356,6 +362,12 @@
       "and desert depend on rises in the Contagion's valleys** — and the dead organic matter it",
       "sheds fertilizes the green jungles below (owner's ruling). The spore blooms downwind are",
       "where the poison went instead."
+     ]
+    },
+    "HISANSWER:14": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "Your answer: All rivers flowing out of that region either form by the rain itself sliding down the outside of the mountains surrounding the Scald [and there need to be LOTS of mountains around the scald, more than there are now, it's a crater after all] or through low gaps between the mountains where the boiling scald itself pours out directly. Two kinds. The ones that slide down from the Contagion biomes in the high mountains are red-stained and turn clear as they flow. The boiling Scald exits are never red, as they stay clean by virtue of their temperature [This is Truestore info, please record it there.] "
      ]
     }
    }
@@ -595,6 +607,17 @@
       "| **The shelf** | one wall only; the other side is a cliff edge over cloud, and the red water goes over it in three places | has a clean, windy, lit edge and a dark, wet foot of the wall, and nothing between |",
       "| **The sinks** | the roof of old lava tubes has fallen in: five to eight round pits, some joined by a dark tube with a rock roof | finds the only dry dark on the mountain, and what dens in it |",
       "| **The head of the water** | a closed valley; the red comes out of the wall at one spring, and nothing stands above it | learns where the red comes from on this mountain, and walks downstream from strong to weak |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two things hold the red slime to its mountains. The clouds there are \"semi-continual\" and shield it \"from the intense UV that destroys them otherwise\". It also needs great heat \"for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature\" (2026-12-29). [HISANSWER:24]",
+   "sources": {
+    "HISANSWER:24": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "Your answer: They can survive on any tall mountain that taps into the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator, closing the planetary flow cycle. On those mountaintops, there are semi-continual clouds that afford protection from the intense UV that destroys them otherwise. But they are also dependent on the high temperature for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature. "
      ]
     }
    }

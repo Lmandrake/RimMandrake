@@ -30,8 +30,8 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A trip to a Bloody Mess that does not give the wanted part still brings other matched or sellable tissue, and the player knows the odds before the trip (2026-11-10). [HISWORDS:2858]
 - The shambles belong to the Rot, not here. [WORDS:25]
 - PROPOSED (the design of 2026-11-18): a red valley on a scalded mountain is roofed by a thunderstorm that never stops. Under the cloud everything is wet, warm and unfinished: trees half-way to something else, animals with one design done and two abandoned. When the cloud tears, the sun comes through like a sterilizing lamp and everything alive dives for cover. The lid hides the ship and the fog ruins everyone's aim; the price is paid in the crew's bodies. [DESIGN:44-48] [DESIGN:60-63]
-- The red valleys lie on top of all the tall mountains all around the Scald, and on no ground that is not a mountain (his words of 2026-12-29). PROPOSED: they stand also on some tall mountains of the day side farther out. [SAID:2913]
-- PROPOSED: every river of the dayside rises in these peaks. [LORE:90-95]
+- The red valleys lie on top of all the tall mountains all around the Scald, and on no ground that is not a mountain. Farther out they live "on any tall mountain that taps into the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator" (his words of 2026-12-29). [HISANSWER:24] [SAID:2913]
+- The rivers that begin on the Contagion are fed by rain, are "red-stained and turn clear as they flow". The boiling rivers that leave the Scald itself are the other kind, and are never red (2026-12-29). PROPOSED: every other river of the day side rises in these peaks. [LORE:90-95] [HISANSWER:14]
 - On the map of the world its peaks are drawn stained and wet, as makers of water; for now only in look: "they weep" (his words and card of 2026-10-24). [HISWORDS:2594] [HISWORDS:2609]
 - No water is free here: "No free water. Gotta distill it or bring it." (2026-12-25) [HISWORDS:4238]
 - PROPOSED (the design): there is no forage and no fish. [DESIGN:128-130]
@@ -46,6 +46,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - On about one map in three stands a pale tree on dry rock that the red has not reached. The dry, shaded strip under the sunward wall is a fair place to hide from the Burn (his yes of 2026-12-25). [HISWORDS:4236] [ECO:319-322]
 - The dry ground is dark, as on any volcanic mountain, and not beige sand (2026-12-25). [HISWORDS:4237]
 - PROPOSED: ten shapes of land in place of one: the long valley, the fork, the bowl, the stairs, the gorge, the drowned flat, the pillars, the shelf, the sinks and the head of the water. [VARIETY:38-49]
+- Two things hold the red slime to its mountains. The clouds there are "semi-continual" and shield it "from the intense UV that destroys them otherwise". It also needs great heat "for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature" (2026-12-29). [HISANSWER:24]
 
 ## What a crew takes away
 
@@ -124,3 +125,4 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | VARIETY | `/home/mandrake/hansolo/concepts/Contagion/VARIETY.md` |
 | PLANTGROWTH | `old-designs:design/Jawa/worldbuilding/explosive_plant_growth_design.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| HISANSWER | `world/map_table/his_answers_2026-12-29.md` |

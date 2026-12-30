@@ -46,6 +46,7 @@
 {"id": "biome_the_sump:design-fog-slows-search-orbit-step", "mark": "PROPOSED", "says": "PROPOSED (the design): fog slows the search from orbit by one step, and full dark by one more. A burning moat or a lit camp takes that cover away while it burns. [SDESIGN:595-598]", "about": [], "date": "", "his": []}
 {"id": "biome_the_sump:design-comes-wild-tar-belongs-nobody", "mark": "PROPOSED", "says": "PROPOSED (the design): what comes out of the wild tar belongs to nobody, so nobody can call it stolen. [SDESIGN:231-232]", "about": [], "date": "", "his": []}
 {"id": "biome_the_sump:sleeping-tar-beast-shows-only-bubbles", "mark": "RULED", "says": "A sleeping tar beast shows only bubbles as it breathes, with no dome, swell or body shape at the surface. [ANSWERS:16-21]", "about": ["the great tar beast"], "date": "", "his": []}
+{"id": "biome_the_sump:map-world-sump-lies-low-black", "mark": "RULED", "says": "On the map of the world the Sump lies in low black basins near the edge of night, and there is to be clearly more of it: \"let's bring its numbers significantly up\" (2026-12-29). [HISANSWER:110]", "about": ["the Sump"], "date": "2026-12-29", "his": []}
 {"line": ""}
 {"line": "## What a crew takes away"}
 {"line": ""}
@@ -93,3 +94,4 @@
 {"key": "SFAUNA", "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md"}
 {"key": "SFLORA", "file": "old-designs:design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md"}
 {"key": "ANSWERS", "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md"}
+{"key": "HISANSWER", "file": "world/map_table/his_answers_2026-12-29.md"}

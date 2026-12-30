@@ -40,9 +40,9 @@
    }
   },
   {
-   "statement": "Plants modelled on real meat-eating plants belong here too (his words, no date). [HISWORDS:123]",
+   "statement": "Plants modelled on real meat-eating plants belong here too (his words, no date). [HISWORDS:136]",
    "sources": {
-    "HISWORDS:123": {
+    "HISWORDS:136": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:309.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Especially add things inspired by real-world cannibal plants\", \"subjects\": [\"biome_miasma\"], \"about\": \"plants inspired by real meat-eating plants are added\", \"context\": \"He was speaking of the plants of the Miasma.\"}"
@@ -74,9 +74,9 @@
    }
   },
   {
-   "statement": "The giants do not remember that a crew hunted young in open water. The fear is something that the player learns, not a rule that the game enforces (2026-09-12). [HISWORDS:852]",
+   "statement": "The giants do not remember that a crew hunted young in open water. The fear is something that the player learns, not a rule that the game enforces (2026-09-12). [HISWORDS:1116]",
    "sources": {
-    "HISWORDS:852": {
+    "HISWORDS:1116": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:432.1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Open-water juvenile hunting is not remembered; the fear stays player-learned, not a mechanical fence.\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"hunting young in open water is not remembered\", \"context\": \"It is his card on what the giants of the Miasma remember.\"}"
@@ -85,9 +85,9 @@
    }
   },
   {
-   "statement": "The great mother and the young are not on every map, \"only sometimes\", and the young can be swept in without the mother (2026-11-10). [HISWORDS:2518]",
+   "statement": "The great mother and the young are not on every map, \"only sometimes\", and the young can be swept in without the mother (2026-11-10). [HISWORDS:2868]",
    "sources": {
-    "HISWORDS:2518": {
+    "HISWORDS:2868": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1794375405825046409:ownerSaid\", \"at\": \"2026-11-11T05:36:45Z\", \"kind\": \"ledger\", \"words\": \"1:3 And no every map should not have a great mother and babies everywhere, only sometimes. And babies can be swept in without the mother present as well. 2:3 and the colony doesn't HAVE to rescue them, this was supposed to just be an event, not the center of the whole biome. 3:3 and also be useful for Star Wars Cruisine for bizarre ingredients.\", \"subjects\": [\"biome_miasma\", \"creatures\", \"trade_fuel_and_water\"], \"about\": \"great mother and babies only sometimes; rescue is optional, strange ingredients\", \"context\": \"Answers on the Miasma; the numbers picked: competing opportunities lead, rescue as an event, and decay cells as extra power.\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\", \"replaced_by\": [{\"id\": \"toolu_01BsVi57JS3XXcBkVWxh7KG3#2\", \"part\": \"that decay cells give extra power; that the great mother and the young come only sometimes still holds\"}]}"
@@ -96,9 +96,9 @@
    }
   },
   {
-   "statement": "Several young strand, flounder and fall to predators. The crew can help only some of them, by carrying them back to the water as one carries a body, and those become very friendly (2026-12-22). [HISWORDS:3451]",
+   "statement": "Several young strand, flounder and fall to predators. The crew can help only some of them, by carrying them back to the water as one carries a body, and those become very friendly (2026-12-22). [HISWORDS:3807]",
    "sources": {
-    "HISWORDS:3451": {
+    "HISWORDS:3807": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01BHSEwi4aCqP7LbEjvsZWnw#4\", \"at\": \"2026-12-22T19:31:31Z\", \"kind\": \"card\", \"words\": \"That was a mistake. It can self-tame if not mistreated. There were to be several of these calves, floudering and prone to predation. The players could only help so many, and those became very friendly thereafter (by carrying them back to the water, carry like you carry a body).\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"several stranded reefback calves; carried to the water, they turn friendly\", \"question\": \"MIASMA, THE YOUNG REEFBACK. This is the calf of a giant sea beast that strands on the shore. You switched off young that tame themselves. A side effect: this calf cannot be tamed or sold at all now, only carried back to the sea for the reward. What should be possible with it?\", \"options\": [[\"Only carry it back (Recommended)\", \"Why: one clear, kind act with a reward. No work. Cost: the calf has no other use. Recommended because a full-grown one is far too big for a colony.\"], [\"Tame it the normal way\", \"Why: a rare prize for a skilled handler. Cost: it grows into a colossus, so its food and size must be worked out.\"], [\"Allow selling it\", \"Why: a tempting, cruel choice against the reward for returning it. Cost: a price and buyers are needed, and you switched off the baby buyers today.\"]]}"
@@ -338,9 +338,9 @@
    }
   },
   {
-   "statement": "Young that nobody harms often tame themselves. They love a person, but they can live only in water. [HISWORDS:121-122]",
+   "statement": "Young that nobody harms often tame themselves. They love a person, but they can live only in water. [HISWORDS:134-135]",
    "sources": {
-    "HISWORDS:121-122": {
+    "HISWORDS:134-135": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:281.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"frequently self-tame if there are no hostilities against them\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"the young often tame themselves when no one harms them\", \"context\": \"He was speaking of the young of the giant of the Miasma.\"}",
@@ -382,9 +382,9 @@
    }
   },
   {
-   "statement": "The great mother is a not-so-gentle giant who can be befriended when her young call out and are stuck. [HISWORDS:119]",
+   "statement": "The great mother is a not-so-gentle giant who can be befriended when her young call out and are stuck. [HISWORDS:132]",
    "sources": {
-    "HISWORDS:119": {
+    "HISWORDS:132": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:261.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"A not-so-gentle giant who can be befriended when its young call out for it and get stuck\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"a not-so-gentle giant is befriended through its stuck young\", \"context\": \"He was speaking of the giant of the Miasma.\"}"
@@ -457,9 +457,9 @@
    }
   },
   {
-   "statement": "Nobody raises a young into a leviathan: \"The game isn't that long to watch it grow.\" [HISWORDS:1136]",
+   "statement": "Nobody raises a young into a leviathan: \"The game isn't that long to watch it grow.\" [HISWORDS:1412]",
    "sources": {
-    "HISWORDS:1136": {
+    "HISWORDS:1412": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:442.2\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The game isn't that long to watch it grow.\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"the game is not long enough to watch a leviathan grow\", \"context\": \"He was refusing the idea to raise the young of the Miasma into a leviathan.\"}"
@@ -573,9 +573,9 @@
    }
   },
   {
-   "statement": "The braskeen floats and shuts on its prey. [HISWORDS:1792] [FLORA:185]",
+   "statement": "The braskeen floats and shuts on its prey. [HISWORDS:2129] [FLORA:185]",
    "sources": {
-    "HISWORDS:1792": {
+    "HISWORDS:2129": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792167856965096856:ownerSaid\", \"at\": \"2026-10-16T16:24:16Z\", \"kind\": \"ledger\", \"words\": \"Braskeen is awesome.\", \"subjects\": [\"biome_miasma\", \"art_and_look\"], \"about\": \"the braskeen is awesome\", \"ticket\": \"BRASKEEN_REDRAW_VARIATIONS_ON_E\"}"
@@ -604,9 +604,9 @@
    }
   },
   {
-   "statement": "The bozzuga is the giant frog that waits in ambush. It eats stranded young as readily as scuttlers. [HISWORDS:792] [DESIGN:147-152]",
+   "statement": "The bozzuga is the giant frog that waits in ambush. It eats stranded young as readily as scuttlers. [HISWORDS:1033] [DESIGN:147-152]",
    "sources": {
-    "HISWORDS:792": {
+    "HISWORDS:1033": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/MIASMA_AMBUSH_FROG_REMAKE_1.md:6.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"non-SW: keep the giant-ambush-frog body plan, new name + alienized art\", \"subjects\": [\"creatures\", \"biome_miasma\", \"art_and_look\"], \"about\": \"keep the giant ambush frog, with new name and alien art\", \"context\": \"The option he chose for the frog of the Miasma, which came from another mod.\"}"
@@ -666,9 +666,9 @@
    }
   },
   {
-   "statement": "The perfume oil of the place is an expensive oil that restores beauty. Artists use it as a glaze, and the vain use it as a balm. [HISWORDS:192]",
+   "statement": "The perfume oil of the place is an expensive oil that restores beauty. Artists use it as a glaze, and the vain use it as a balm. [HISWORDS:207]",
    "sources": {
-    "HISWORDS:192": {
+    "HISWORDS:207": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/MIASMA_ATTAR_STILL_1.md:6.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"an expensive oil that restores beauty… Artists use it as a glaze… the vain use it as a balm\", \"subjects\": [\"biome_miasma\", \"trade_fuel_and_water\"], \"about\": \"an expensive oil that restores beauty, a glaze and a balm\", \"context\": \"His pick for what the Miasma gives, in place of the medicine.\"}"
@@ -677,9 +677,9 @@
    }
   },
   {
-   "statement": "The silk moth is named Liliana. [HISWORDS:1564]",
+   "statement": "The silk moth is named Liliana. [HISWORDS:1878]",
    "sources": {
-    "HISWORDS:1564": {
+    "HISWORDS:1878": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md:122.1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"RimMandrake tier, not SW. … Rename it Liliana.\", \"subjects\": [\"creatures\", \"biome_miasma\"], \"about\": \"the silk moth is ours and is named Liliana\", \"context\": \"He was speaking of the wingless silk moth called aaroxis dendoria.\"}"
@@ -688,15 +688,15 @@
    }
   },
   {
-   "statement": "The Miasma has no rich natural fuel source. A crew can render biomass into fuel only by the same hideously slow route as most biomes, for emergencies; buying fuel is the intended reason to trade constantly (his fuel cards of 2026-11-18 and 2026-11-19). [HISWORDS:2756] [HISWORDS:2767]",
+   "statement": "The Miasma has no rich natural fuel source. A crew can render biomass into fuel only by the same hideously slow route as most biomes, for emergencies; buying fuel is the intended reason to trade constantly (his fuel cards of 2026-11-18 and 2026-11-19). [HISWORDS:3106] [HISWORDS:3118]",
    "sources": {
-    "HISWORDS:2756": {
+    "HISWORDS:3106": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01WvsQ9uYect4NZkqnuASgvp#3\", \"at\": \"2026-11-18T23:15:20Z\", \"kind\": \"card\", \"words\": \"Every biome has a fuel source, but for most its the hideously slow route of rendering biomass into chemfuel. Uselessly slow, only for emergencies. A few biomes have richer sources. You can also buy it (the intended motivation to have to trade constantly, very Jawa). (by the way you should always look for solutions that make you say Very Jawa). One or two are REPLETE with fuel (the frozen Chill beach for example)\", \"subjects\": [\"trade_fuel_and_water\", \"biomes_overview\", \"jawa_clan\", \"biome_the_chill\"], \"about\": \"every biome has fuel, mostly uselessly slow, so the clan must trade\", \"question\": \"Each pilot biome asked whether something local is ship fuel (FeverWood seep-oil, Greentide resin). Nothing builds this today. Is fuel something the crew gathers at biome stops?\"}"
      ]
     },
-    "HISWORDS:2767": {
+    "HISWORDS:3118": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01QjpgLSQMm1u2SHmPn4nvxM#3\", \"at\": \"2026-11-20T07:20:37Z\", \"kind\": \"card\", \"words\": \"Three or four strongest (Recommended)\", \"subjects\": [\"trade_fuel_and_water\", \"biome_abyss\", \"biome_fever_wood\", \"biome_the_sump\"], \"about\": \"only the Abyss, Fever Wood and Sump are richer fuel sources\", \"question\": \"Biome question 3 of 5. You ruled on 2026-11-18 that most biomes have only the 'hideously slow' fuel route (plants and carcasses, for emergencies), that 'A few biomes have richer sources', and that buying fuel is 'the intended motivation to have to trade constantly'. Nine of the 26 designs now claim a richer source: the Abyss, Blue Desert, Cauldron, Fever Wood, Greentide, Lantern Deeps, Sump, Wastes and Webwork. Two more name a candidate. Only one richer recipe is built: the Abyss's tholin. The Chill's frozen beach stays the one place full of fuel. How many richer fuel sources do you want?\", \"picked\": [[\"Three or four strongest (Recommended)\", \"Why: trade stays the main route. The pick is the Abyss (built), the Fever Wood (your fuel card named its seep-oil) and the Sump (your story card calls it the fuel route). Buys: fewer builds, and trade matters. Costs: six designs lose a draw and need another reason to visit. Recommended: 'a few' and 'buy it' are your words.\"]]}"
@@ -723,12 +723,18 @@
    }
   },
   {
-   "statement": "Bitterleaf is a Wildsteam settlement on an island of the Miasma in the Grey Sea, with no road to it. It is a kind of prison colony, where they try to reform violent offenders. [HISWORDS:1016]",
+   "statement": "Bitterleaf is a Wildsteam settlement on an island of the Miasma in the Grey Sea, with no road to it. It is a kind of prison colony, where they try to reform violent offenders. It \"is supposed to be an exception intentionally\": no rule of the map moves it (2026-12-29). [HISWORDS:1016] [HISANSWER:162]",
    "sources": {
     "HISWORDS:1016": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:561.1\", \"at\": \"2026-09-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Island exception, AND it's kind of a prison colony where they try to reform violent offenders\", \"subjects\": [\"factions\", \"biome_miasma\"], \"about\": \"the island seat is a prison colony for violent offenders\", \"context\": \"He was speaking of Bitterleaf, a settlement on a Miasma island in the Grey Sea with no land route.\"}"
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/the_rust_cathedral.md:262.w1\", \"at\": \"2026-09-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It has quite a lot of capacity if it had to, but it is a finite resource looking out over eternity. … The whole thing is in a kind of very slowed decline below subsistence and winding down. If the empire knew what it could really do. If researchers realized what it knows and the technology at its disposal it would surely be challenged, probed, and be forced to defend itself or self destruct. It is inevitably a losing battle. So it waits.\", \"subjects\": [\"biome_rust_cathedral\", \"factions\", \"the_story\"], \"about\": \"the Cathedral has power but slowly declines, so it waits\", \"context\": \"He was speaking of the Rust Cathedral.\"}"
+     ]
+    },
+    "HISANSWER:162": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "- **Two places keep their ground because you put them there:** Warthorn in its jungle, and Bitterleaf on its swamp island in the Grey Sea. [the latter is a prison colony and is supposed to be an exception intentionally]"
      ]
     }
    }
@@ -760,7 +766,7 @@
    }
   },
   {
-   "statement": "Off since 2026-12-22: special buyers who come for a baby; rage over the whole map when a mother dies; tame babies that work (a young one can still tame itself if nobody mistreats it); power from rotting food, and with it the marsh fungus for cooking; the five strange traits; the Recall rite. [OFF:23-24] [HISWORDS:3451]",
+   "statement": "Off since 2026-12-22: special buyers who come for a baby; rage over the whole map when a mother dies; tame babies that work (a young one can still tame itself if nobody mistreats it); power from rotting food, and with it the marsh fungus for cooking; the five strange traits; the Recall rite. [OFF:23-24] [HISWORDS:3807]",
    "sources": {
     "OFF:23-24": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -769,7 +775,7 @@
       "- **Falls with the decay cell:** marsh fungus for cooking. He left it unticked, but the card said that it needs the rot power."
      ]
     },
-    "HISWORDS:3451": {
+    "HISWORDS:3807": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01BHSEwi4aCqP7LbEjvsZWnw#4\", \"at\": \"2026-12-22T19:31:31Z\", \"kind\": \"card\", \"words\": \"That was a mistake. It can self-tame if not mistreated. There were to be several of these calves, floudering and prone to predation. The players could only help so many, and those became very friendly thereafter (by carrying them back to the water, carry like you carry a body).\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"several stranded reefback calves; carried to the water, they turn friendly\", \"question\": \"MIASMA, THE YOUNG REEFBACK. This is the calf of a giant sea beast that strands on the shore. You switched off young that tame themselves. A side effect: this calf cannot be tamed or sold at all now, only carried back to the sea for the reward. What should be possible with it?\", \"options\": [[\"Only carry it back (Recommended)\", \"Why: one clear, kind act with a reward. No work. Cost: the calf has no other use. Recommended because a full-grown one is far too big for a colony.\"], [\"Tame it the normal way\", \"Why: a rare prize for a skilled handler. Cost: it grows into a colossus, so its food and size must be worked out.\"], [\"Allow selling it\", \"Why: a tempting, cruel choice against the reward for returning it. Cost: a price and buyers are needed, and you switched off the baby buyers today.\"]]}"
@@ -790,9 +796,9 @@
    }
   },
   {
-   "statement": "The lockjaw is \"like a huge whale with alligator-like skin sitting and staring... then SNAP\" (his words, no date). [HISWORDS:190]",
+   "statement": "The lockjaw is \"like a huge whale with alligator-like skin sitting and staring... then SNAP\" (his words, no date). [HISWORDS:205]",
    "sources": {
-    "HISWORDS:190": {
+    "HISWORDS:205": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/LOCKJAW_ART_WIRE_IN_1.md:10.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Make it like a huge whale with alligator-like skin sitting and staring... then SNAP.\", \"subjects\": [\"creatures\", \"biome_miasma\", \"art_and_look\"], \"about\": \"a huge whale with alligator skin that stares, then snaps\", \"context\": \"He was speaking of the Lockjaw of the Miasma.\"}"
@@ -801,9 +807,9 @@
    }
   },
   {
-   "statement": "The decay drake is now the Fermatalis: it makes almost anything ferment and speeds the fermenting massively (2026-10-08). [HISWORDS:1557]",
+   "statement": "The decay drake is now the Fermatalis: it makes almost anything ferment and speeds the fermenting massively (2026-10-08). [HISWORDS:1871]",
    "sources": {
-    "HISWORDS:1557": {
+    "HISWORDS:1871": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Cuisine/WORDS:74.w1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Rename the Fermatalis. Keep the mechanic. Rewrite the description. A significant creature for Star Wars Cuisine: it induces fermentation of almost anything and massively accelerates it.\", \"subjects\": [\"creatures\", \"biome_miasma\", \"trade_fuel_and_water\"], \"about\": \"the decay drake becomes the Fermatalis, which speeds fermentation\", \"context\": \"He was speaking of the decay drake of the Miasma.\"}"
@@ -839,9 +845,9 @@
    }
   },
   {
-   "statement": "The salt line stays a source of water for the crew (his card of 2026-10-16). [HISWORDS:1843]",
+   "statement": "The salt line stays a source of water for the crew (his card of 2026-10-16). [HISWORDS:2182]",
    "sources": {
-    "HISWORDS:1843": {
+    "HISWORDS:2182": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792214120083301408:byCard\", \"at\": \"2026-10-17T05:15:20Z\", \"kind\": \"ledger\", \"words\": \"OQ-13 miasma salt-line → stays a water source, as today\", \"subjects\": [\"biome_miasma\"], \"about\": \"the salt line of the Miasma stays a water source\", \"ticket\": \"EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS\"}"
@@ -850,9 +856,9 @@
    }
   },
   {
-   "statement": "The rivers of the Miasma reach the Grey Sea (his card of 2026-12-01). [HISWORDS:3081]",
+   "statement": "The rivers of the Miasma reach the Grey Sea (his card of 2026-12-01). [HISWORDS:3434]",
    "sources": {
-    "HISWORDS:3081": {
+    "HISWORDS:3434": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#1\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Rivers may reach seas (Recommended)\", \"subjects\": [\"the_world\", \"biome_the_scald\", \"biome_miasma\", \"biome_grey_sea\"], \"about\": \"rivers may reach seas; five leave the Scald\", \"question\": \"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea.  Which is true of the world?\", \"picked\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"]], \"options\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"], [\"Every river dies in salt\", \"Why: the dying-river planet is the stronger, simpler image. Buys one hard law. Cost: reverses your later ruling; the Scald outflow, the sea table and the Miasma's rivers into the Grey Sea must all be rewritten.\"]]}"
@@ -861,9 +867,9 @@
    }
   },
   {
-   "statement": "Crops on bare ground in the brine die: \"Physics, not mercy\". Floors and bridges are the answer (2026-09-12). [HISWORDS:851]",
+   "statement": "Crops on bare ground in the brine die: \"Physics, not mercy\". Floors and bridges are the answer (2026-09-12). [HISWORDS:1115]",
    "sources": {
-    "HISWORDS:851": {
+    "HISWORDS:1115": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:396.1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Physics, not mercy — floors/bridges are the engineering answer\", \"subjects\": [\"biome_miasma\"], \"about\": \"unfloored crops in the brine die; floors and bridges are the answer\", \"context\": \"It is his card on crops in the tide band of the Miasma.\"}"

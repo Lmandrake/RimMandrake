@@ -1322,6 +1322,39 @@
    }
   },
   {
+   "statement": "Two kinds of river leave the mountains round the Scald: \"Two kinds.\" A red river forms \"by the rain itself sliding down the outside of the mountains surrounding the Scald\"; it begins on the Contagion in the high mountains, is stained red, and turns clear as it flows. A boiling river pours straight out of the Scald \"through low gaps between the mountains\", and it is never red: such rivers \"stay clean by virtue of their temperature\" (2026-12-29). [HISANSWER:14]",
+   "sources": {
+    "HISANSWER:14": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "Your answer: All rivers flowing out of that region either form by the rain itself sliding down the outside of the mountains surrounding the Scald [and there need to be LOTS of mountains around the scald, more than there are now, it's a crater after all] or through low gaps between the mountains where the boiling scald itself pours out directly. Two kinds. The ones that slide down from the Contagion biomes in the high mountains are red-stained and turn clear as they flow. The boiling Scald exits are never red, as they stay clean by virtue of their temperature [This is Truestore info, please record it there.] "
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The flow of water round the planet closes high up: \"the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator, closing the planetary flow cycle\". The mountaintops in that stream lie under \"semi-continual clouds\" (2026-12-29). [HISANSWER:24]",
+   "sources": {
+    "HISANSWER:24": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "Your answer: They can survive on any tall mountain that taps into the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator, closing the planetary flow cycle. On those mountaintops, there are semi-continual clouds that afford protection from the intense UV that destroys them otherwise. But they are also dependent on the high temperature for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature. "
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Pollution on the map of the world lies \"near Junker territories due to their hydrocarbon-based technology\", and in a light amount on Wastes that are near a source, \"but not natively\"; \"It may flow downriver from polluted areas as well\" (2026-12-29). [HISANSWER:34]",
+   "sources": {
+    "HISANSWER:34": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "Your answer: Some pollution near Junker territories due to their hydrocarbon-based technology. Some light amount in Wastes that are near either source, but not natively. It may flow downriver from polluted areas as well."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Freakish growth and thunderstorms sustain a standing burn across the Pyrelands savanna. Intense steam can drive brief violent rain, always accompanied by lightning. [HISWORDS:707] [WORLD:39-42]",
    "sources": {
     "HISWORDS:707": {

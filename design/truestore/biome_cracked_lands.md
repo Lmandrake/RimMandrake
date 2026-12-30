@@ -19,6 +19,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - No rain and no snow fall here. [WASTEWORDS:10]
 - The talus clasp grows explosively when water reaches it, which shortens mining. [OFF:37]
 - PROPOSED (the design of 2026-11-18): canyon country under the only mountains of the day side that get rain: mesas, hoodoos, slot canyons, pans of clay split into polygons. The water is the runoff of the Contagion, cleaned by the sun on the way down, and its crud is the Contagion's dead, which is why it fertilizes. It leaves the only real soil of the dry lands, in the shade. The animals are divided by when they are alive: the Sealed sleep under the clay through the dry years, the Spenders live a whole life in the weeks of flood, and the Patient wait in the line of shade. [DESIGN:41-50]
+- "Cracked Lands really should have active flooding, though some more than others." Ground that no flood reaches is not Cracked Lands: it "become[s] the desert again" (2026-12-29). [HISANSWER:43]
 
 ## The warning, the river and the refuge
 
@@ -91,3 +92,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDA | `/home/mandrake/hansolo/runs/CrackedLands-20261222T180354Z/inbox/20261223T224622Z_owner_card_monolith.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |
+| HISANSWER | `world/map_table/his_answers_2026-12-29.md` |

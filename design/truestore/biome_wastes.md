@@ -10,27 +10,28 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - **Where it does not lie:** the dark side. Its dark tiles are to become "cooler icier climes" at the last paint of the world, and no new ecosystem is made for them. The map of today still shows them. [RULINGS:161]
 - **Its great storm is the rad-storm:** a terrifying radioactive dust storm. In the ultra-dry wind, friction and natural radiation charge the dust, and it gives devastating lightning, "eerie blue-white, like Cherenkov radiation", which seems to "linger" too long, like an after-image that fades from your own eyes. Whoever does not get inside suffers radiation burns. The radioactive dust storm and the electric storm (the cinderwire) are this one storm. [RULINGS:162] [RULINGS:174]
 - The split of the four poisoned places is his ruling of 2026-12-28, whole in the source: the Wastes, the Warscar, the Rust Cathedral and the Cauldron never borrow the mark of another. The table of the four is in `biomes_overview.md`. [RULINGS:158-175]
-- The map uses the features that the game already has (caves, junkyards, ruins, rich ground), turned up (2026-09-20). [HISWORDS:1073]
-- Daily life here is the work of keeping one refuge that people can live in (his card of 2026-11-10). [HISWORDS:2491]
+- The map uses the features that the game already has (caves, junkyards, ruins, rich ground), turned up (2026-09-20). [HISWORDS:1342]
+- Daily life here is the work of keeping one refuge that people can live in (his card of 2026-11-10). [HISWORDS:2841]
 - Its life is ugly, warty life that was already tough enough to live on waste: creatures that ate the waste of other beings and survived extreme places. [WORDS:7]
-- The radmoss is a very realistic plant in vivid, odd, glowing colours (2026-10-16). [HISWORDS:1799]
-- The kroffa and the frethik are our own animals and not Star Wars ones: "Never was." (2026-10-09) [HISWORDS:1590]
-- OPEN (no word of his settles it): whether the Wastes still use the pollution of the Biotech expansion as the machinery under their radiation, as he said on 2026-09-28 ("radiation AND pollution"), now that this pollution is the mark of the Warscar. The builders keep it as the machinery until he answers. [WORDS:8] [WASTESANSWERS:21]
+- The radmoss is a very realistic plant in vivid, odd, glowing colours (2026-10-16). [HISWORDS:2136]
+- The kroffa and the frethik are our own animals and not Star Wars ones: "Never was." (2026-10-09) [HISWORDS:1905]
+- The Wastes are not polluted of themselves. Only Wastes that lie near a source of pollution have "some light amount", "but not natively" (2026-12-29). Their own poison is radiation and heavy metals. [HISANSWER:34]
 - DELEGATED (the reading of 2026-12-28; the user may change it): heavy-metal poisoning belongs here, by his answer that sent the question to his words on the Wastes. It is purged only by advanced medicine, never with time alone. [RULINGS:160] [CAULDRONWORDS:8-9]
-- The look of the land tells safer ground from worse, roughly but reliably, and a closer look refines the choice of route and time. It uses the landscape and the inspection tools that the game has, with no new screens (2026-11-10). [HISWORDS:2493]
-- Rain in the Wastes is rare, as in his newest words: "through dust, rare rain" (2026-12-28). No snow falls here. This replaces the older blanket "No precipitation" ruling. [HISWORDS:1836] [RULINGS:160]
+- The look of the land tells safer ground from worse, roughly but reliably, and a closer look refines the choice of route and time. It uses the landscape and the inspection tools that the game has, with no new screens (2026-11-10). [HISWORDS:2843]
+- Rain in the Wastes is rare, as in his newest words: "through dust, rare rain" (2026-12-28). No snow falls here. This replaces the older blanket "No precipitation" ruling. [HISWORDS:2175] [RULINGS:160]
 - The wind of the Wastes is the wind of the planet: it blows toward the point under the sun on average, with gusts, and storms that turn it for a time. `the_world.md`, "The wind", has the rule. [OWNER:13391]
 - The Middenshell is a colossus with a hardened shell of waste, scavenged debris and bezoars, twenty cells wide. [WORDS:9] [WORDS:27]
 - The gripper is a beast that steals: it is always carrying something. [WORDS:25]
 - A warcasket is a primitive tank round a person. Junker society makes two kinds of wearer: passive scavengers, sealed in against their will when they fall on hard times, usually for good; and elite hostiles, who are celebrated and a little mad. [WORDS:24] [WORDS:30]
-- A warcasket can serve in place of a space suit and for going into the ocean, "but very slow, bulky, prone to failure under compound threats" (2026-09-28). [HISWORDS:1329]
+- A warcasket can serve in place of a space suit and for going into the ocean, "but very slow, bulky, prone to failure under compound threats" (2026-09-28). [HISWORDS:1626]
 - A throat cask gives off terrible radiation without end. It is dangerous to be near even in a sealed chamber, and the ship malfunctions again and again while one is aboard. [WORDS:31]
-- A throat cask is a heavy thing that is hauled, and it bursts if its carrier is hurt or if it burns (his answer of 2026-10-09). [HISWORDS:1599]
+- A throat cask is a heavy thing that is hauled, and it bursts if its carrier is hurt or if it burns (his answer of 2026-10-09). [HISWORDS:1914]
 - The brine creature, the Isi Isi, is an alien thing: a strange rubbery disc with a few thin, disturbing limbs of unknown purpose and strange patterns on its skin. [WORDS:32]
-- A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2492]
+- A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2842]
 - A giant passes through, as one should in every biome: "It's Star Wars." [WORDS:12]
 - Anything can be buried wherever dust can enter. Stockpiles, floors and roofs alone do not save goods; closed rooms keep dust out, and open doors admit it. [ANSWERS:5-8]
 - PROPOSED (the design of 2026-11-18): basins where dying rivers dry to salt and brine; the land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]
+- A river may end in the Wastes: "wastes = salt, that is a valid ending" (2026-12-29). [HISANSWER:134]
 
 ## What lives here, and what the ground does
 
@@ -97,3 +98,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CHOICES | `old-designs:design/concepts/Wastes/rewrite_choices.md` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | ANSWERS | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |
+| HISANSWER | `world/map_table/his_answers_2026-12-29.md` |

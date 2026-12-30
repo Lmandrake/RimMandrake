@@ -7,16 +7,17 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - The user's line for it: "A frozen highway that nobody stays on. You cross it, dig into it, or go under it." [DESIGN:42]
 - A burst from under the ice never comes through a built floor or the hull of the ship. [WORDS:9-10]
 - The shivven seeks warmth. A source of heat that it cannot reach loses its pull, and it turns toward warmth that it can reach. [WORDS:11-12]
-- A person pulled under the ice is rescued in a small pocket map ("pocket map style"). To cross the leads is the normal way to use this place; to settle here is rare (his answers of 2026-11-10). [HISWORDS:2519]
+- A person pulled under the ice is rescued in a small pocket map ("pocket map style"). To cross the leads is the normal way to use this place; to settle here is rare (his answers of 2026-11-10). [HISWORDS:2869]
 - Only the hunters under the ice follow heat. Raiders and packs are not drawn by warmth. [OFF:56]
-- The hunters show themselves first as "little cracks along the ice", which he liked. They must be seen to come up and go down again, "so they don't 'appear' and 'disappear' quite so abruptly" (his words of 2026-12-24). [HISWORDS:3830]
+- The hunters show themselves first as "little cracks along the ice", which he liked. They must be seen to come up and go down again, "so they don't 'appear' and 'disappear' quite so abruptly" (his words of 2026-12-24). [HISWORDS:4186]
 - The ridge is only a landform. [WORDS:13]
-- The aurora must be "actually wavy auroral patterns like a real aurora"; what he saw looked like "shifting caustics" (his words of 2026-12-24). [HISWORDS:3830]
+- The aurora must be "actually wavy auroral patterns like a real aurora"; what he saw looked like "shifting caustics" (his words of 2026-12-24). [HISWORDS:4186]
 - The ice is dirty white, never blue: hard ground to every edge, with no plant, no water in any form, no wind and no weather at its heart. [DESIGN:380]
 - The surface stays nearly empty: no ordinary animal lives here, and the natives of the ice carry the place (his sitting of 2026-09-24). [ROSTER:72]
 - No walking giant lives or passes here. [CHOICES:299]
 - The full dark gives a ship one step of cover from orbit, and this place has no other cover (his card of 2026-11-19). [DESIGN:78-82]
 - PROPOSED (the design of 2026-11-18): ice as hard as quartzite lies on the highest ground of the night, white with everything that the sky ever dropped, under stars and aurora and with no wind. Nothing grows and there is no water in any form. Sensing here is by heat, and the crew is the loudest thing on the hemisphere: a camp that is insulated and runs cold draws nothing, and a warm one is a flare on a dark plain. Everything that ever landed here is still where it landed, and nothing rusts. [DESIGN:35-38] [DESIGN:46-47] [DESIGN:58-59]
+- On the map of the world the Sleeping Ice and the Blue Desert do not lie as closed rings round the Auroral Umbra: "No, break it up a bit" (2026-12-29). [HISANSWER:52]
 
 ## What a crew takes away
 
@@ -34,7 +35,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 
 - The shivven, the hunters under the ice, are blind and hairless and as big as a dog. They travel inside the ice, where only a moving seam and a low grumble show them. [DESIGN:137-140]
 - The first crack that they open is taught by a letter; each later one comes with no time and no direction. A crew that breaks a crack, or lays a floor over it, stops what would come out. [DESIGN:132-136]
-- DELEGATED (the Conductor's decision, from his question about a timer on the crack: "Otherwise how would anyone know?"): no crack tells the hour at which it opens. It shows in growing steps how near it is. [HISWORDS:3831] [WALK2:7-9]
+- DELEGATED (the Conductor's decision, from his question about a timer on the crack: "Otherwise how would anyone know?"): no crack tells the hour at which it opens. It shows in growing steps how near it is. [HISWORDS:4187] [WALK2:7-9]
 - The zhissa is a pale goat with six eyes that sees nothing and reads the world by heat, with a pale blue aura round it. It gives milk, and it shocks whoever handles it roughly. [DESIGN:123-125] [ROSTER:130]
 - The tellurox is a beast of burden that the crew can own, and the plates of its shell make the floor. [DESIGN:387] [OFF:57-58]
 - The tellurox is a livestock animal that the Helix faction changed, and its origin follows Helix. [TELL:18]
@@ -80,3 +81,4 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | TELL | `old-designs:design/Jawa/worldbuilding/review/abyss_fauna_sheet.decisions.json` |
 | WAVETWO | `old-designs:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md` |
 | RSWBIOMES | `src/RimStarWars/SWBestiary/Defs/BiomesTeamPort/ThingDefs_Races/RSW_BiomesTeamPort_Races.xml` |
+| HISANSWER | `world/map_table/his_answers_2026-12-29.md` |

@@ -22,9 +22,9 @@
    }
   },
   {
-   "statement": "It descends, mutated, from the Assailant: a bioweapon sent against the Rakata, which destroyed them and stopped the building of the great machine and its mind Archon, now the Rust Cathedral. It is no weapon of the Rakata, and no jars of the original are left here, \"or the world would be doomed right now\" (2026-12-26). [HISWORDS:3966]",
+   "statement": "It descends, mutated, from the Assailant: a bioweapon sent against the Rakata, which destroyed them and stopped the building of the great machine and its mind Archon, now the Rust Cathedral. It is no weapon of the Rakata, and no jars of the original are left here, \"or the world would be doomed right now\" (2026-12-26). [HISWORDS:4322]",
    "sources": {
-    "HISWORDS:3966": {
+    "HISWORDS:4322": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:AncientDangers/ANSWERS:17.0\", \"at\": \"2026-12-26T20:00:00Z\", \"kind\": \"concept\", \"words\": \"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.\", \"subjects\": [\"deep_history\", \"biome_gelatinous_slime\", \"biome_rust_cathedral\"], \"about\": \"the slime descends from the Assailant, a weapon against the Rakata\", \"context\": \"Typed on a card about the Sun Cage, a sealed place of light that was said to hold a jar of the first slime.\"}"
@@ -153,9 +153,9 @@
    }
   },
   {
-   "statement": "It grows as it eats (his words, no date). [HISWORDS:173]",
+   "statement": "It grows as it eats (his words, no date). [HISWORDS:188]",
    "sources": {
-    "HISWORDS:173": {
+    "HISWORDS:188": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/TITANOSLIME_SLIME_BIOME_1.md:157.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"a titanic green slime, in the slime biome, that swallows pawns whole and can grow as it eats\", \"subjects\": [\"biome_gelatinous_slime\", \"creatures\"], \"about\": \"a titanic green slime that swallows pawns whole and grows\"}"
@@ -239,9 +239,9 @@
    }
   },
   {
-   "statement": "Whoever drinks green slime takes the full exposure of being absorbed. People drink it only under the rules that hold for rotten food (2026-10-17). [HISWORDS:1869]",
+   "statement": "Whoever drinks green slime takes the full exposure of being absorbed. People drink it only under the rules that hold for rotten food (2026-10-17). [HISWORDS:2208]",
    "sources": {
-    "HISWORDS:1869": {
+    "HISWORDS:2208": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792257251116472141:ownerSaid\", \"at\": \"2026-10-17T17:14:11Z\", \"kind\": \"ledger\", \"words\": \"Much worse. Red is Contagion: full mutation exposure right away. Green is full exposure to the absorption rules from that biome. White infects you with the Rot spores. Yellow is just nausea and vomiting.\", \"subjects\": [\"trade_fuel_and_water\", \"biome_contagion\", \"biome_gelatinous_slime\", \"biome_the_rot\"], \"about\": \"drinking slime is much worse: each colour brings its own biome's harm\", \"context\": \"He was answering what drinking slime does to a person.\", \"ticket\": \"THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT\"}"
@@ -250,9 +250,9 @@
    }
   },
   {
-   "statement": "The slime of this biome is green. White slime is the Rot's and red is the Contagion's (2026-09-24). [HISWORDS:1167]",
+   "statement": "The slime of this biome is green. White slime is the Rot's and red is the Contagion's (2026-09-24). [HISWORDS:1443]",
    "sources": {
-    "HISWORDS:1167": {
+    "HISWORDS:1443": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/flowworks_liquid_matrix.md:102.1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The gelatinous slime mod should focus on green, the rot has white, and the contagion has red.\", \"subjects\": [\"biome_gelatinous_slime\", \"biome_the_rot\", \"biome_contagion\"], \"about\": \"slime colors: green Gelatinous Slime, white Rot, red Contagion\"}"
@@ -272,9 +272,9 @@
    }
   },
   {
-   "statement": "The people whom it coats fight and move badly at once, and allies near them are in the same danger (his card of 2026-11-10). [HISWORDS:2502]",
+   "statement": "The people whom it coats fight and move badly at once, and allies near them are in the same danger (his card of 2026-11-10). [HISWORDS:2852]",
    "sources": {
-    "HISWORDS:2502": {
+    "HISWORDS:2852": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01VHbtdD16oDa76WjnKtFEt6#3\", \"at\": \"2026-11-10T21:30:47Z\", \"kind\": \"card\", \"words\": \"Victims struggle now\", \"subjects\": [\"biome_gelatinous_slime\", \"technology_and_arms\"], \"about\": \"a thrown slime chunk makes its victims struggle at once\", \"question\": \"A harvested slime chunk can be thrown as a weapon that soon spoils. It bursts among armoured raiders and coats them in advanced slime; the ground stays slimy for a day, and their contamination stays on them after they leave it. What should change in the fight for this to feel like a terrible bioweapon?\", \"picked\": [[\"Victims struggle now\", \"Why: a weapon should change the fight at once. Buys: coated victims fight and move badly right away, and nearby allies are in the same danger. Costs: needs balancing so it's not just a win button. Recommended: it's the Designer's guess.\"]]}"
@@ -296,9 +296,9 @@
    }
   },
   {
-   "statement": "The one who returns knows life only up to the last touch, learns the truth, grieves for a lasting time and then moves on (his card of 2026-11-10). [HISWORDS:2501]",
+   "statement": "The one who returns knows life only up to the last touch, learns the truth, grieves for a lasting time and then moves on (his card of 2026-11-10). [HISWORDS:2851]",
    "sources": {
-    "HISWORDS:2501": {
+    "HISWORDS:2851": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01VHbtdD16oDa76WjnKtFEt6#2\", \"at\": \"2026-11-10T21:30:47Z\", \"kind\": \"card\", \"words\": \"Grief and moving on\", \"subjects\": [\"biome_gelatinous_slime\"], \"about\": \"a person grown back learns the truth, grieves and moves on\", \"question\": \"The slime can grow back a dead person as they were at their last touch of it. Someone last touched it while married; later they separated, their former partner remarried, and then they died. Grown back, they expect their marriage to continue. What should happen at their first meeting?\", \"picked\": [[\"Grief and moving on\", \"Why: the price is who you are. Buys: the returned person learns the truth and takes a lasting mood hit while adjusting. Costs: mostly sad; fewer story branches.\"]]}"
@@ -319,9 +319,9 @@
    }
   },
   {
-   "statement": "A new map starts with three to five beasts from neighbouring lands that are already turning to slime (2026-09-24). [HISWORDS:1183]",
+   "statement": "A new map starts with three to five beasts from neighbouring lands that are already turning to slime (2026-09-24). [HISWORDS:1459]",
    "sources": {
-    "HISWORDS:1183": {
+    "HISWORDS:1459": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/GELATINOUSSLIME_RM_MOD_BUILD_1.md:205.1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes, I think that's a good idea.\", \"subjects\": [\"biome_gelatinous_slime\", \"creatures\"], \"about\": \"Yes to visitors standing on a slime map from the start\", \"context\": \"His yes to an offer that a new map of the slime biome starts with three to five visiting beasts from neighbouring lands, already turning to slime.\"}"
@@ -498,6 +498,17 @@
    }
   },
   {
+   "statement": "On the map of the world the slime lies in flat patches on the edge of night and never as a band, and \"there needs to be more of this, it's extremely rare now but deserves to be a larger coverage\" (2026-12-29). [HISANSWER:108]",
+   "sources": {
+    "HISANSWER:108": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "- **Gelatinous Slime**: a few flat patches on the edge of night. **Never:** as a band. **Wrong now:** none. (96 tiles.) *Our proposal.* [there needs to be more of this, it's extremely rare now but deserves to be a larger coverage following your rule]"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Only here, and both by his word (\"Both. We can afford both.\"): raw slime, the planet's universal antitoxin, frozen and carried aboard; and the slime pit, which renders toxic and indigestible cargo into safe food. [VISIT:27] [WORDS:18]",
    "sources": {
     "VISIT:27": {
@@ -636,9 +647,9 @@
    }
   },
   {
-   "statement": "No donor animal is patched into the Gelatinous Slime: the biome remakes what it wants (2026-09-24). [HISWORDS:1174]",
+   "statement": "No donor animal is patched into the Gelatinous Slime: the biome remakes what it wants (2026-09-24). [HISWORDS:1450]",
    "sources": {
-    "HISWORDS:1174": {
+    "HISWORDS:1450": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/GelatinousSlime/rewrite_choices.md:380.1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"We absolutely don't want patched donor stuff in there, we would remake\", \"subjects\": [\"biome_gelatinous_slime\", \"art_and_look\"], \"about\": \"the slime biome has no patched donor things; we remake them\", \"context\": \"He was speaking of the Gelatinous Slime.\"}"
@@ -690,9 +701,9 @@
    }
   },
   {
-   "statement": "The gelatid herds melt together every night by the clock, and also whenever slime rain falls (his card of 2026-12-22). [HISWORDS:3479]",
+   "statement": "The gelatid herds melt together every night by the clock, and also whenever slime rain falls (his card of 2026-12-22). [HISWORDS:3835]",
    "sources": {
-    "HISWORDS:3479": {
+    "HISWORDS:3835": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01MFsuyEdZmkqpwob9KWuvYW#3\", \"at\": \"2026-12-23T02:36:03Z\", \"kind\": \"card\", \"words\": \"Both\", \"subjects\": [\"biome_gelatinous_slime\", \"creatures\"], \"about\": \"Slime: gelatid herds pool nightly by clock and in slime rain\", \"question\": \"GELATINOUS SLIME. Gelatid herds are meant to melt together at dusk and part by morning. The sun never moves there, so there is no dusk to see. What should make them pool?\", \"picked\": [[\"Both\", \"They pool nightly by the clock, and also whenever slime rain falls. Seen most often. Cost: the cause is harder for a player to work out.\"]], \"options\": [[\"The slime rain (Recommended)\", \"Herds melt together while slime rain falls and part as the ground dries. The player can see the cause. Cost: it follows the weather, so it is irregular, perhaps a few times a week (a guess).\"], [\"The clock\", \"As built: they pool from 21:00 to 5:00, while the crew sleeps. It happens every night. Cost: nothing on screen explains it, and the crew mostly sleeps through it.\"], [\"Both\", \"They pool nightly by the clock, and also whenever slime rain falls. Seen most often. Cost: the cause is harder for a player to work out.\"]]}"
@@ -714,9 +725,9 @@
    }
   },
   {
-   "statement": "Roads show here on the world map (his card of 2026-10-20). [HISWORDS:2040]",
+   "statement": "Roads show here on the world map (his card of 2026-10-20). [HISWORDS:2385]",
    "sources": {
-    "HISWORDS:2040": {
+    "HISWORDS:2385": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792544409019968917:byCard\", \"at\": \"2026-10-21T01:00:09Z\", \"kind\": \"ledger\", \"words\": \"Roads hidden on Umbra and Slime -> Allow roads on both\", \"subjects\": [\"the_world\", \"biome_auroral_umbra\", \"biome_gelatinous_slime\"], \"about\": \"roads show on the Umbra and on the Gelatinous Slime\", \"ticket\": \"UMBRA_SLIME_ROADS_VERIFY_FINALLY_DRAWN\"}"
@@ -738,9 +749,9 @@
    }
   },
   {
-   "statement": "Pink ground marks where the readerbloom grows and where the seeker comes to drink (his card of 2026-12-22). [HISWORDS:3489]",
+   "statement": "Pink ground marks where the readerbloom grows and where the seeker comes to drink (his card of 2026-12-22). [HISWORDS:3845]",
    "sources": {
-    "HISWORDS:3489": {
+    "HISWORDS:3845": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01NbPgFmiTF6zhF6oLc2pNMK#3\", \"at\": \"2026-12-23T03:02:08Z\", \"kind\": \"card\", \"words\": \"Marks where those two live (Recommended)\", \"subjects\": [\"biome_gelatinous_slime\", \"creatures\"], \"about\": \"Slime: pink ground marks where readerbloom and seeker live\", \"question\": \"The slime biome has green ground and amber crust. The builder added a third, rosy-pink ground so the plain does not read as a green swamp. Today it behaves exactly like the rich slime ground. Two living things could belong to it: the readerbloom (a plant) and the seeker (an animal that drinks). Should the pink ground mean something?\", \"picked\": [[\"Marks where those two live (Recommended)\", \"Why: a colour that tells the player something is worth more than decoration. The readerbloom would grow there and the seeker would come there to drink. Buys: a sign players can learn to read. Costs: some work on where both appear. Recommended because it adds meaning cheaply.\"]], \"options\": [[\"Marks where those two live (Recommended)\", \"Why: a colour that tells the player something is worth more than decoration. The readerbloom would grow there and the seeker would come there to drink. Buys: a sign players can learn to read. Costs: some work on where both appear. Recommended because it adds meaning cheaply.\"], [\"Just colour\", \"Why: the plain needed variety, and it has it. Buys: no more work. Costs: players may look for a meaning that is not there.\"], [\"Remove the pink\", \"Why: keep the biome to two simple grounds. Buys: a cleaner look and one less thing to explain. Costs: the plain goes back toward looking like a green swamp.\"]]}"
@@ -834,9 +845,9 @@
    }
   },
   {
-   "statement": "He approved the nine slime animals on 2026-12-22: \"approve nine slime animals\". [HISWORDS:3491]",
+   "statement": "He approved the nine slime animals on 2026-12-22: \"approve nine slime animals\". [HISWORDS:3847]",
    "sources": {
-    "HISWORDS:3491": {
+    "HISWORDS:3847": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261223T034537Z-f80a\", \"at\": \"2026-12-23T03:45:37Z\", \"kind\": \"typed\", \"words\": \"approve nine slime animals\", \"subjects\": [\"biome_gelatinous_slime\", \"creatures\", \"art_and_look\"], \"about\": \"the nine slime animals are approved\", \"context\": \"He was approving new pictures sent to him that evening.\"}"

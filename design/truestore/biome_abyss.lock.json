@@ -40,9 +40,9 @@
    }
   },
   {
-   "statement": "The Dark muffles sound here. This is on in the game, to be adjusted later (his card of 2026-10-31). [HISWORDS:2321]",
+   "statement": "The Dark muffles sound here. This is on in the game, to be adjusted later (his card of 2026-10-31). [HISWORDS:2671]",
    "sources": {
-    "HISWORDS:2321": {
+    "HISWORDS:2671": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1793468468383798501:byCard\", \"at\": \"2026-10-31T17:41:08Z\", \"kind\": \"ledger\", \"words\": \"Abyss sound → Ship on, adjust later\", \"subjects\": [\"biome_abyss\", \"sound\"], \"about\": \"The muffled sound of the Abyss is on, to be adjusted later\", \"ticket\": \"ABYSS_DARK_MUFFLE_ALL_SOUNDS_1\"}"
@@ -130,9 +130,9 @@
    }
   },
   {
-   "statement": "The taozin, \"a huge, deadly predator\" at least ten times as tall as a man, lives here. Its grub, as large as an arm, is a food, is found only in taozin nests, and can be found here as treasure. [HISWORDS:1899]",
+   "statement": "The taozin, \"a huge, deadly predator\" at least ten times as tall as a man, lives here. Its grub, as large as an arm, is a food, is found only in taozin nests, and can be found here as treasure. [HISWORDS:2238]",
    "sources": {
-    "HISWORDS:1899": {
+    "HISWORDS:2238": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimStarWars/taozin_split_proposal_2026-10-17.md:3.w1\", \"at\": \"2026-10-17T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This needs to be redone into two creatures. The first is a huge, deadly predator (see canon image of a very small man beside a worm at least ten times his height). This should be a major predator placed in the Crags Biome we have. The second creature is the Taozin Grub, a much smaller creature as large as an arm that is a major component of Star Wars Cuisine mod and can be found only in Taozin nests. See canon as to why they are sought after. They too should be findable as treasure in the Crags. Please make two such creatures now and regenerate their art accordingly, removing the existing art as unacceptable. Regenerate the Canon image requirements based on this input.\", \"subjects\": [\"creatures\", \"biome_abyss\", \"trade_fuel_and_water\", \"art_and_look\"], \"about\": \"the taozin becomes a huge predator and a small edible grub\", \"context\": \"He was speaking of the taozin.\"}"
@@ -141,9 +141,9 @@
    }
   },
   {
-   "statement": "Dragons are the risk of that wreck: \"get too greedy to steal from the crashed ship, and you wake an essentially unkillable thing\". They must not turn into fantasy dragons: \"They must remain starwars-esque beasts from an alien world\" (his words of 2026-10-01). [HISWORDS:1384]",
+   "statement": "Dragons are the risk of that wreck: \"get too greedy to steal from the crashed ship, and you wake an essentially unkillable thing\". They must not turn into fantasy dragons: \"They must remain starwars-esque beasts from an alien world\" (his words of 2026-10-01). [HISWORDS:1685]",
    "sources": {
-    "HISWORDS:1384": {
+    "HISWORDS:1685": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-10-01T15:18:35Z@142:ownerSaid\", \"at\": \"2026-10-01T15:18:35Z\", \"kind\": \"ledger\", \"words\": \"We must be careful with those dragons to make sure they don't turn into fantasy dragons. They must remain starwars-esque beasts from an alien world. We need to carefully tune and balance that risk down there: get too greedy to steal from the crashed ship, and you wake an essentially unkillable thing. It's ok to require load/save to learn the boundry, that's pretty normal in these games.\", \"subjects\": [\"biome_abyss\", \"creatures\"], \"about\": \"the dragons stay Star Wars beasts; greed wakes an unkillable thing\", \"context\": \"Said of the dragons at the bottom of Lightfall in the Abyss.\", \"ticket\": \"ABYSS_LIGHTFALL_BROOD_WRECK_1\"}"
@@ -165,9 +165,9 @@
    }
   },
   {
-   "statement": "On the world map he sees the Abyss as \"far darker still with eerie swirling within it\" (his words of 2026-10-20). [HISWORDS:2061]",
+   "statement": "On the world map he sees the Abyss as \"far darker still with eerie swirling within it\" (his words of 2026-10-20). [HISWORDS:2406]",
    "sources": {
-    "HISWORDS:2061": {
+    "HISWORDS:2406": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792559134552404364:ownerSaid\", \"at\": \"2026-10-21T05:05:34Z\", \"kind\": \"ledger\", \"words\": \"Abyss I had envisioned as far darker still with eerie swirling within it. The Rot should have a lot more texture and swirls of wild colors. Rust Cathedral is wrong: I really liked the harsh rusty machinery that was visible before.\", \"subjects\": [\"biome_abyss\", \"biome_the_rot\", \"biome_rust_cathedral\", \"the_world\"], \"about\": \"world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral\", \"context\": \"The ticket is about how these three biomes look on the world map.\", \"ticket\": \"WORLD_FACES_REDRAW_ABYSS_ROT_RUST\"}"
@@ -196,15 +196,26 @@
    }
   },
   {
-   "statement": "The beasts of the Dark's own family are pitch black, with four glowing yellow eyes. Smooth, soft names belong to them alone: \"for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.\" [HISWORDS:162] [HISWORDS:163]",
+   "statement": "On the map of the world the Abyss lies near the terminator: \"it must be near the terminator to draw from the falling matter in the storms there to form its darkness\" (2026-12-29). [HISANSWER:118]",
    "sources": {
-    "HISWORDS:162": {
+    "HISANSWER:118": {
+     "file": "world/map_table/his_answers_2026-12-29.md",
+     "text": [
+      "- **Abyss**: the dark crags past the edge of night. **Never:** in daylight. **Wrong now:** 6 tiles lie in daylight. It grows because it takes most of the dark Wastes. (1,135 tiles, then 2,259.) *You, Sep 1.* [it must be near the terminator to draw from the falling matter in the storms there to form its darkness]"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The beasts of the Dark's own family are pitch black, with four glowing yellow eyes. Smooth, soft names belong to them alone: \"for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.\" [HISWORDS:177] [HISWORDS:178]",
+   "sources": {
+    "HISWORDS:177": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:15.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Those new smooth names are for Abyss creatures of the black style with multiple eyes uniquely. The 'possibly of Sith origin' type.\", \"subjects\": [\"biome_abyss\", \"creatures\", \"voice_of_the_texts\"], \"about\": \"smooth names only for the black, many-eyed creatures of the Abyss\"}"
      ]
     },
-    "HISWORDS:163": {
+    "HISWORDS:178": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/ABYSS_SHEET_DONOR_PORT_1.md:69.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Make hide pitch black with four glowing yellow eyes\", \"subjects\": [\"creatures\", \"biome_abyss\", \"art_and_look\"], \"about\": \"Pitch black hide with four glowing yellow eyes\", \"context\": \"The dark vandal of the Abyss.\"}"
@@ -304,9 +315,9 @@
    }
   },
   {
-   "statement": "The durrgak is the junk sorter: it turns over stones and scrap and sets them in rings. A tame one tidies the crew's things. No unseen visitor stands behind it. [HISWORDS:3391] [DESIGN:478-479] [DESIGN:519-522]",
+   "statement": "The durrgak is the junk sorter: it turns over stones and scrap and sets them in rings. A tame one tidies the crew's things. No unseen visitor stands behind it. [HISWORDS:3747] [DESIGN:478-479] [DESIGN:519-522]",
    "sources": {
-    "HISWORDS:3391": {
+    "HISWORDS:3747": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01UW5T5bhp6n7b9UE5pNuqTk#1\", \"at\": \"2026-12-22T14:59:15Z\", \"kind\": \"card\", \"words\": \"The five darkness rites (Recommended), Stolen egg calls storms, There IS a junk sorter beast here already actually!\", \"subjects\": [\"biome_abyss\", \"nine_gods\", \"creatures\"], \"about\": \"Abyss: no darkness rites, no egg storms; the junk sorter beast exists\", \"question\": \"THE ABYSS (5 of 23): slip the ship into the dark and the Empire searches above you. The Dark, the hiding, the lamp-eating moths, the opening gills, the junk-sorting creature and the great chasm all stay.  Which strange specials should go OFF?\", \"picked\": [[\"The five darkness rites (Recommended)\", \"A vigil, a snuffing of lamps, a burial, a wedding and a blind offering. You marked them for later on Oct 23. Off: they leave this biome's list. Lost: a funny wedding in the pitch dark.\"]], \"options\": [[\"The five darkness rites (Recommended)\", \"A vigil, a snuffing of lamps, a burial, a wedding and a blind offering. You marked them for later on Oct 23. Off: they leave this biome's list. Lost: a funny wedding in the pitch dark.\"], [\"Raising the stolen giant's egg\", \"Steal an egg from the chasm, hatch it and bond the young summ, which hungers, kills and never stops growing. Off: the chasm is about the wreck only. Lost: the wildest pet in the game.\"], [\"Stolen egg calls storms\", \"Storms follow the ship until the egg goes back. Off: stealing has no long tail. Lost: the price of that theft. It has no use if the egg goes.\"], [\"The unseen visitors' signs\", \"Rumour sites, an empty clear pocket in the Dark, a dream after a long stay, and whispered tales. Off: the junk sorter stays the one mystery. Lost: a creature that nobody ever sees.\"]]}"
@@ -413,9 +424,9 @@
    }
   },
   {
-   "statement": "A taozin grub is terracotta until it has been kept in brine for a long time, when it turns white; its brine gives both pleasure and resistance to a mental break. The adult is wild only, and guards the nest. [HISWORDS:1898] [TAOZINSPL:55-61]",
+   "statement": "A taozin grub is terracotta until it has been kept in brine for a long time, when it turns white; its brine gives both pleasure and resistance to a mental break. The adult is wild only, and guards the nest. [HISWORDS:2237] [TAOZINSPL:55-61]",
    "sources": {
-    "HISWORDS:1898": {
+    "HISWORDS:2237": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimStarWars/canon_references/taozin_grub/description.md:61.1\", \"at\": \"2026-10-17T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I would suggest the grub to be terra cotta in coloration until it is soaked in the brine for a long period, whereupon it turns white\", \"subjects\": [\"creatures\", \"art_and_look\"], \"about\": \"the taozin grub is terra cotta and turns white in brine\", \"context\": \"He was speaking of the taozin grub.\"}"
@@ -461,9 +472,9 @@
    }
   },
   {
-   "statement": "In the Dark every shot goes wrong, for the crew and for the enemy: \"walking pace and short knives.\" [HISWORDS:98] [DESIGN:338-340]",
+   "statement": "In the Dark every shot goes wrong, for the crew and for the enemy: \"walking pace and short knives.\" [HISWORDS:105] [DESIGN:338-340]",
    "sources": {
-    "HISWORDS:98": {
+    "HISWORDS:105": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Abyss/design.md:339.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"walking pace and short knives.\", \"subjects\": [\"biome_abyss\", \"factions\"], \"about\": \"the pursuit in the Abyss drops to walking pace and short knives\", \"context\": \"The page gives it as his phrase on how the Empire hunts in the Abyss.\"}"
@@ -497,9 +508,9 @@
    }
   },
   {
-   "statement": "Etchfall: at times the Dark falls as a fine grain. It wears stone, steel and the ship's outside wherever no roof covers them, and never skin. The brown dust that it leaves is tholin, which is swept up and refined to fuel. A worn ship can always launch. [HISWORDS:2757] [DESIGN:178-180] [DESIGN:415]",
+   "statement": "Etchfall: at times the Dark falls as a fine grain. It wears stone, steel and the ship's outside wherever no roof covers them, and never skin. The brown dust that it leaves is tholin, which is swept up and refined to fuel. A worn ship can always launch. [HISWORDS:3107] [DESIGN:178-180] [DESIGN:415]",
    "sources": {
-    "HISWORDS:2757": {
+    "HISWORDS:3107": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01WvsQ9uYect4NZkqnuASgvp#4\", \"at\": \"2026-11-18T23:15:20Z\", \"kind\": \"card\", \"words\": \"Yes in 0.1.0. It's easy, and most of the biome already talk about this. Heat. Acid. Rough weather turbulence in the arpproach. Heat or cold. Different kinds of shields or armor. It's in there.\", \"subjects\": [\"the_ship\", \"biomes_overview\"], \"about\": \"biomes wear on the ship's hull already in 0.1.0\", \"question\": \"Each pilot biome also asked whether the place itself harms the landed ship's hull (FeverWood water, the Greentide hull rasp you did not choose on 2026-10-02, Abyss etchfall). Today only things that fall or explode can damage the ship. Should biomes wear on the hull?\"}"
@@ -755,9 +766,9 @@
    }
   },
   {
-   "statement": "The beast from the stolen egg imprints only when one of the great bones is aboard the ship. The beast is \"a bane and a boon\": very hungry, very aggressive, a killer of wildlife, \"deeply tough and powerful\", sensitive to UV light but able to see in darkness (his words of 2026-10-01). [HISWORDS:1385]",
+   "statement": "The beast from the stolen egg imprints only when one of the great bones is aboard the ship. The beast is \"a bane and a boon\": very hungry, very aggressive, a killer of wildlife, \"deeply tough and powerful\", sensitive to UV light but able to see in darkness (his words of 2026-10-01). [HISWORDS:1686]",
    "sources": {
-    "HISWORDS:1385": {
+    "HISWORDS:1686": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-10-01T15:25:52Z@144:ownerSaid\", \"at\": \"2026-10-01T15:25:52Z\", \"kind\": \"ledger\", \"words\": \"Perhaps you MUST have one of those great bones on your ship in order for the beast egg to bond with you? It will not imprint without it present. And the beast should be a bane and a boon. It should be very hungry and very aggressive, killing wildlife indescriminantly and semi-randomly. But it should also be deeply tough and powerful. UV sensitive but able to see in darkness.\", \"subjects\": [\"biome_abyss\", \"creatures\", \"the_ship\"], \"about\": \"a great bone on the ship lets the beast egg bond\", \"context\": \"Said of the dragons' brood at the bottom of Lightfall in the Abyss.\", \"ticket\": \"ABYSS_LIGHTFALL_BROOD_WRECK_1\"}"

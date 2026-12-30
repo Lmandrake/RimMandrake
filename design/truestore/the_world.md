@@ -98,6 +98,9 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A vessimer cutting learns the people who raise it; in the clan's home it stays shut for the clan and opens for strangers, including cloaked people. [PICKS:32-33]
 - The Empire and the Tusken grow no flowers, except for a forbidden seedling in a ration tin under an Imperial bunk. [PICKS:27-28]
 - The starbird creeper is a red wall flower with no rebel meaning and no associated Imperial visit or cutting-down event. [PICKS:29-30]
+- Two kinds of river leave the mountains round the Scald: "Two kinds." A red river forms "by the rain itself sliding down the outside of the mountains surrounding the Scald"; it begins on the Contagion in the high mountains, is stained red, and turns clear as it flows. A boiling river pours straight out of the Scald "through low gaps between the mountains", and it is never red: such rivers "stay clean by virtue of their temperature" (2026-12-29). [HISANSWER:14]
+- The flow of water round the planet closes high up: "the moisture stream that rises from the scald and blows out through the high altitude winds towards the terminator, closing the planetary flow cycle". The mountaintops in that stream lie under "semi-continual clouds" (2026-12-29). [HISANSWER:24]
+- Pollution on the map of the world lies "near Junker territories due to their hydrocarbon-based technology", and in a light amount on Wastes that are near a source, "but not natively"; "It may flow downriver from polluted areas as well" (2026-12-29). [HISANSWER:34]
 
 ## Fire
 
@@ -210,3 +213,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | BRIEF | `/home/mandrake/hansolo/concepts/MovingDunes/storm_map/BRIEF.md` |
 | ANSWERS | `/home/mandrake/hansolo/concepts/HeatGear/ANSWERS.md` |
 | ANSWERSA | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |
+| HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
