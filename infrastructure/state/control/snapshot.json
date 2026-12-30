@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798626257.8956146,
+ "last_act_at": 1798627506.8599699,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1428,
+ "rev": 1429,
  "schema": 1,
- "sent_at": 1798626767.9402208,
- "sent_at_utc": "2026-12-30T10:32:47Z",
+ "sent_at": 1798627667.9859328,
+ "sent_at_utc": "2026-12-30T10:47:47Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1036,17 +1036,6 @@
    "scope": "all",
    "until": 1799199900.0,
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
-  },
-  {
-   "act": "ct_001428",
-   "at_pacific": "2026-12-30 02:24:17 AM PST",
-   "date": "2026-12-30",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:b\", \"why\": \"the user looks at the new world map in it\", \"expected_end\": \"his look is over\", \"expected_end_at\": null, \"ages_out_at\": 1798669457.8956146, \"started_at\": 1798626257.8956146, \"stated_by\": \"user\", \"owner_words\": \"Load it in a game when it's ready.\", \"targets\": [\"game:b\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": "Load it in a game when it's ready.",
-   "scope": "game:b",
-   "until": 1798669457.8956146,
-   "why": "the user looks at the new world map in it"
   },
   {
    "act": "ct_001172",
