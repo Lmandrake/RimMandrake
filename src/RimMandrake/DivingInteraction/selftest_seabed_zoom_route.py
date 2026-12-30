@@ -33,6 +33,7 @@ import runpy
 import shutil
 import subprocess
 import sys
+import time
 import tempfile
 import types
 
@@ -227,7 +228,7 @@ class CouldNotLook(Exception):
     pass
 
 
-def live_exit(enter_says=None, replies=None):
+def live_exit(enter_says=None, replies=None, says=""):
     """-> the exit code of the live script, run on a stub of the game module: it refuses to open, or answers each tool from replies."""
     stub = types.ModuleType("game")
     stub.GameSays = type("GameSays", (RuntimeError,), {})
@@ -250,17 +251,19 @@ def live_exit(enter_says=None, replies=None):
             return replies[tool]
 
     stub.Game, stub.use_game = Game, lambda name: None
-    saved = sys.argv, sys.path[:], sys.modules.get("game")
+    saved = sys.argv, sys.path[:], sys.modules.get("game"), time.sleep
+    time.sleep = lambda s: None     # the script polls; the stub never changes
+    out = io.StringIO()
     sys.argv, sys.modules["game"] = [LIVE, "--game", "stub"], stub
     try:
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
             runpy.run_path(os.path.join(REPO, LIVE), run_name="__main__")
     except SystemExit as e:
-        return e.code
+        return e.code if says in out.getvalue() else "%s without '%s'" % (e.code, says)
     except Exception:
         return 1  # what python3 itself exits with on an exception nobody catches
     finally:
-        sys.argv, sys.path[:] = saved[0], saved[1]
+        sys.argv, sys.path[:], time.sleep = saved[0], saved[1], saved[3]
         if saved[2] is None:
             del sys.modules["game"]
         else:
@@ -271,10 +274,15 @@ def live_exit(enter_says=None, replies=None):
 # the floor's route still stands (a measured FAIL), and the run stops at the next call
 ROUTE_STANDS = {"jawa/world_layers": {"layers": [{"def": "RM_SeabedLayer"}]},
                 "jawa/seabed_layer_probe": {"zoomInDefName": "RM_SeabedLayer", "hasConnSurfaceToLayer": True, "hasConnLayerToSurface": True}}
+# the repair holds, and the planet is never built (a mod of the save is missing): its pictures would show stars
+NOT_DRAWN = {"jawa/world_layers": {"layers": [{"def": "RM_SeabedLayer"}]}, "jawa/world_view": {}, "jawa/world_selection": {"altitude": 125.0},
+             "jawa/seabed_layer_probe": {"zoomInDefName": None, "hasConnSurfaceToLayer": True, "hasConnLayerToSurface": True},
+             "jawa/static_call": {"result": "busy=True"}, "rimworld/press_key": {}}
 LIVE_CASES = {   # name: (the stub, the exit code the live script promises)
     "live_no_game_is_unmeasured": ({"enter_says": "no game answers"}, 2),
     "live_no_world_is_unmeasured": ({}, 2),
     "live_reply_without_layers_is_unmeasured": ({"replies": {"jawa/world_layers": {}}}, 2),
+    "live_planet_not_drawn_is_unmeasured": ({"replies": NOT_DRAWN, "says": "the planet is not drawn"}, 2),
     "live_measured_fail_stays_fail": ({"replies": ROUTE_STANDS}, 1),
 }
 

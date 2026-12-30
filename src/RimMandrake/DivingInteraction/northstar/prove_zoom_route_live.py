@@ -4,14 +4,14 @@
     python3 src/RimMandrake/rimflow/game_lock.py run <game> --for "zoom route" -- \\
         python3 src/RimMandrake/DivingInteraction/northstar/prove_zoom_route_live.py --game <game> [--save <name>] [--pictures <folder>]
 
-The zoom is the game's own: the key of MapZoom_In (PageUp) and MapZoom_Out (PageDown) goes through the root OnGUI pass
+The zoom is the game's own: the key of MapZoom_In (PageDown) and MapZoom_Out (PageUp) goes through the root OnGUI pass
 (rimworld/press_key), so WorldCameraDriver.WorldCameraDriverOnGUI decides, as it does for the mouse wheel. No field is set by hand but
 the start: the surface selected, the camera at 200.
 
 --save loads that save first (a copy: the load itself is what brings the route back). --pictures needs a game with pictures; it
 takes the nearest view of the surface and, on purpose, the view of the sea floor from near and from far.
 It writes nothing to a save. Exit 0 PASS, 1 FAIL (a check failed, also when the run stopped later), 2 UNMEASURED (no check failed, and
-the run could not finish: no game, no world, no sea-floor layer, a key that moved nothing, a refused call).
+the run could not finish: no game, no world, no sea-floor layer, a planet that is not drawn, a key that moved nothing, a refused call).
 """
 import argparse
 import os
@@ -23,6 +23,9 @@ UTILS = os.path.join(os.path.dirname(os.path.dirname(HERE)), "Utils")
 sys.path[:0] = [os.path.join(UTILS, "maptable"), UTILS]
 
 UTIL, FLOOR, BUTTON = "RimMandrake.DivingInteraction.RM_SeabedLayerUtility", "RM_SeabedLayer", "sea floor"
+LOOKS, DRAWN_S = "RimMandrake.Biomes.RM_WorldLooks", 60    # danger: a planet that is never built. It is built in 1 s (measured)
+HUD_S = 40    # danger: a button that never comes. The HUD is back in under 30 s after a picture (measured)
+IN, OUT = "PageDown", "PageUp"                # the default keys of MapZoom_In and MapZoom_Out
 NEAREST, STEPS, LOAD_S = 125.0, 30, 600.0     # WorldCameraDriver.MinAltitude; more steps than the whole range needs
 # LOAD_S, danger: a load that never ends holds the game. The save of the planet loads in under a minute.
 ROWS = []    # each check that was measured: it passed or not. A run that stops after a FAIL is still a FAIL.
@@ -34,12 +37,21 @@ class Unmeasured(Exception):
 
 def view_floor(g):
     """Click the button of the planet view that shows the sea floor."""
-    for t in g.call("rimworld/get_ui_layout").get("targets", []):
-        if BUTTON in str(t.get("label") or t.get("text") or "").lower():
-            g.call("rimworld/click_ui_target", targetId=t["targetId"])
-            time.sleep(1)  # wait-for: the click to pass through the next frame
-            return
-    raise Unmeasured("the planet view shows no button with '%s'" % BUTTON)
+    seen = "no window or button at all"
+    for _ in range(HUD_S):
+        try:
+            layout = g.call("rimworld/get_ui_layout")
+        except Exception as e:      # a picture hides the HUD for some seconds after it (JawaBenchHudLease.cs)
+            seen, layout = str(e), {}
+        buttons = [t for surface in layout.get("surfaces", []) for t in surface.get("elements", []) if t.get("actionable")]
+        for t in buttons:
+            if BUTTON in str(t.get("label")).lower():
+                g.call("rimworld/click_ui_target", targetId=t["targetId"])
+                time.sleep(1)  # wait-for: the click to pass through the next frame
+                return
+        seen = [t.get("label") for t in buttons if t.get("label")] or seen
+        time.sleep(1)  # wait-for: the HUD to come back (polled above)
+    raise Unmeasured("the planet view shows no button with '%s' in %d tries: %s" % (BUTTON, HUD_S, seen))
 
 
 def main():
@@ -102,10 +114,17 @@ def main():
             % (probe["hasConnSurfaceToLayer"], probe["hasConnLayerToSurface"]))
 
         g.call("jawa/world_view", show=True, centerTile=a.tile, altitude=200.0, northUp=True)
+        for _ in range(DRAWN_S):
+            looks = str(g.call("jawa/static_call", type=LOOKS, method="Info")["result"])
+            if "busy=False" in looks:
+                break
+            time.sleep(1)  # wait-for: the planet to be built (polled above)
+        else:   # seen 2026-12-30: with a mod of the save missing the planet is never built, the keys still work, and a picture shows stars
+            raise Unmeasured("the planet is not drawn after %d s: %s" % (DRAWN_S, looks))
         start = selected()
         if start == FLOOR:
             raise Unmeasured("the view starts on the sea floor")
-        seen = zoom("PageUp")
+        seen = zoom(IN)
         if seen[-1][1] > 190:
             raise Unmeasured("the zoom key moved nothing: %s" % seen)
         row("zoom-in-stays", all(l == start for l, _ in seen) and abs(seen[-1][1] - NEAREST) < 2, "all the way in: %s" % seen)
@@ -115,9 +134,16 @@ def main():
         view_floor(g)
         row("floor-can-be-viewed", selected() == FLOOR, "after its button the view is on %s" % selected())
         shot("floor_near")
-        seen = zoom("PageUp")
+        for _ in range(STEPS):      # by key: jawa/world_view would put the view back on the surface
+            if altitude() > 400:
+                break
+            g.call("rimworld/press_key", key=OUT)
+            time.sleep(0.5)  # wait-for: the camera to glide
+        row("floor-half-way-out-stays", selected() == FLOOR, "at height %d the view is on %s" % (altitude(), selected()))
+        shot("floor_far")
+        seen = zoom(IN)
         row("floor-view-stays-near", seen[-1][0] == FLOOR, "zoomed in on the floor: %s" % seen)
-        seen = zoom("PageDown")
+        seen = zoom(OUT)
         row("floor-zooms-out-to-the-surface", start in [l for l, _ in seen], "all the way out from the floor: %s" % seen)
     return 0 if all(ROWS) else 1
 
