@@ -1100,6 +1100,8 @@ _fr = OW.real_filer([{"name": "A", "title": "bad\x00", "aid": "x"}, {"name": "B"
 check("filer: an alarm the spawn cannot carry costs itself, the next still files",
       "ValueError" in str(_fr.get("A")) and _fr.get("B") is None and "B" in _fr, _fr)
 _cxm, _dirs = sys.modules.get("csuite_codex_limits"), OW.codex_dirs
+_cxplan = getattr(OW, "codex_plan", None)
+OW.codex_plan = lambda: None          # the raw reading first: no plan line bounds it
 _cxs = types.SimpleNamespace()
 sys.modules["csuite_codex_limits"] = _cxs
 _rs = OW.iso(NOW + 3 * 86400)
@@ -1163,6 +1165,39 @@ check("flat_rate: no reading before the window: span runs from the first reading
       OW.flat_rate([(NOW - 5 * 3600, 5.0), (NOW - 4 * 3600, 15.0)], NOW, 3, 6) == (2.0, NOW - 4 * 3600))
 check("codex: an unreadable newer record is not flatness",
       _cnew["m"] == "ESTIMATE" and _cnew["x"]["rate_from"] != "flat" and _cnew["x"]["rate_pct_h"] == 5.0, _cnew)
+# The plan's Codex line bounds the burn (2026-12-30: one meter point, 1.05 -> 0.51, under a line that keeps 3% to the reset)
+def _cxlined(line, *pts, reset=OW.iso(NOW + 6 * 86400), reset_day=(), **step):
+    """c_codex runway under a plan whose Codex step holds `line` all week (a schedule), or as `step` says."""
+    OW.codex_plan = lambda: {"accounts": {"codex": {"kind": "meter"}},
+                             "numbers": {"floor_pct": 1, "evening_share_pct": 0, "reset_day": {
+                                 "accounts": list(reset_day), "hours": 24, "line": {"claude": "floor", "meter": 0}}},
+                             "steps": [{"name": "codex.T1", "use": "codex", "leave": line,
+                                        "schedule": "mon 00:00=%s hold" % line, **step}]}
+    try:
+        return _cxrun(*pts, reset=reset)
+    finally:
+        OW.codex_plan = lambda: None
+_PTS = ((10, 73.0), (5, 74.0), (0.3, 75.0))
+_craw = _cxrun(*_PTS, reset=OW.iso(NOW + 6 * 86400))
+_cheld = _cxlined(3, *_PTS)
+check("codex line: without a plan this meter reads under 1", _craw["v"] < 1, _craw)
+check("codex line: a line that keeps 3% to the reset means it cannot run out (25 left, 22 to spend: 1.14)",
+      _cheld["v"] == 1.14 and _cheld["m"] == _craw["m"] and "line" in _cheld["why"], _cheld)
+check("codex line: the observed burn stays what it was (the forecasts read it)",
+      _cheld["x"]["rate_pct_h"] == _craw["x"]["rate_pct_h"] and _cheld["x"]["line_floor_pct"] == 3, _cheld)
+check("codex line: a meter one point under its line is still held by it", _cxlined(26, *_PTS)["v"] == 10.0)
+check("codex line: a meter well under its line was not held: the raw reading", _cxlined(30, *_PTS) == _craw)
+check("codex line: a line at 0 keeps nothing back: the raw reading", _cxlined(0, *_PTS) == _craw)
+check("codex line: a plain line that the reset day drops to 0 keeps nothing back",
+      _cxlined(3, *_PTS, reset_day=("codex",), schedule=None) == _craw)
+check("codex line: a step that ends before the reset bounds nothing after it",
+      _cxlined(3, *_PTS, ends=OW.iso(NOW + 86400)) == _craw)
+check("codex line: a step with a `when` is not judged here", _cxlined(3, *_PTS, when="hours_to_reset <= 9") == _craw)
+check("codex line: a schedule that cannot be read bounds nothing", _cxlined(3, *_PTS, schedule="nonsense") == _craw)
+_PTS_STALE = ((20, 73.0), (15, 74.0), (8, 75.0))
+check("codex line: an ESTIMATE meter is only a floor of the spend: the raw reading",
+      _cxlined(3, *_PTS_STALE) == _cxrun(*_PTS_STALE, reset=OW.iso(NOW + 6 * 86400)))
+OW.codex_plan = lambda: None
 # The server's own percent (account_resets polls it each 15 min): an idle Codex writes no rollout, yet it was read.
 # 2026-12-23: rollouts silent 7.8 h read ESTIMATE 84 while the server had said 85 for half an hour.
 _srv = TMP / "account_resets" / "series.jsonl"
@@ -1198,6 +1233,8 @@ check("codex: another limit's percent, a text percent and a row from tomorrow ar
 check("codex: no sessions folder on this machine, the server alone is a reading",
       _csn["codex.week_used_pct"]["v"] == 85.0 and _csn["codex.week_used_pct"]["m"] == "MEASURED", _csn)
 OW.codex_dirs = _dirs
+if _cxplan is not None:
+    OW.codex_plan = _cxplan
 if _cxm is not None:
     sys.modules["csuite_codex_limits"] = _cxm
 else:

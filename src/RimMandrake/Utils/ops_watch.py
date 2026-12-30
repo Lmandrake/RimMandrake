@@ -826,7 +826,64 @@ def codex_server_rows(now):
     return sorted(out)
 
 
+def codex_plan():
+    """The account plan in force, or None when it cannot be read: then no plan line bounds Codex's burn."""
+    try:
+        import account_plan as AP
+        return AP.plan_in_force()[0]
+    except Exception:  # noqa: BLE001  a plan that broke bounds nothing: the raw reading, which alarms early
+        return None
+
+
+def codex_line_floor(plan, now, left, reset):
+    """The lowest percent left that the plan's Codex line keeps from now to the reset, when that line is holding the
+    meter (at or above it, within METER_STEP). -> the percent, or None when the line bounds nothing: no plan, a Codex
+    step this cannot judge here (`when`, entry-N), an hour with no line or with one at 0, a schedule that cannot be
+    read, or a meter further under the line (spend the line did not hold)."""
+    import account_plan as AP
+    if plan is None or any(s["use"] == "codex" and (s.get("when") or isinstance(s["leave"], str))
+                           for s in plan["steps"]):
+        return None
+    def line(t):
+        r = AP.rule_of(plan, "codex", AP.Env(t, lambda a: left, lambda a: reset))
+        return None if r is None or str(r.get("note")).startswith("COULD NOT LOOK") else r["line"]
+    at_now = line(now)
+    if at_now is None or left < at_now - METER_STEP:
+        return None
+    lines = [at_now] + [line(t) for t in range(int(now) + 3600, int(reset), 3600)] + [line(reset - 60)]
+    if any(x is None or x <= 0 for x in lines):
+        return None
+    return min(lines)
+
+
+def codex_line_bound(out, now):
+    """codex.runway of `out`, with the burn still ahead capped by the plan's line: a line that keeps points to the
+    reset means Codex cannot run out, however the last few whole points fell (2026-12-30: one point, 1.05 -> 0.51 under
+    a ramp to 3%, a false RUNWAY_LOW). Only a MEASURED meter: an ESTIMATE is a floor of the spend. rate_pct_h stays
+    the observed burn, which the plan's forecasts read."""
+    used, hrs, pt = (out.get("codex." + k) or {} for k in ("week_used_pct", "hours_to_reset", "runway"))
+    rate, h = (pt.get("x") or {}).get("rate_pct_h"), hrs.get("v")
+    if used.get("m") != "MEASURED" or rate is None or not h or h <= 0:
+        return out
+    left = 100.0 - used["v"]
+    floor = codex_line_floor(codex_plan(), now, left, now + h * HOUR)
+    if floor is None:
+        return out
+    cap = max(0.0, left - floor) / h
+    if rate > cap:
+        pt["v"] = runway(left, cap, h)
+        pt["why"] = "the plan's Codex line keeps %g%% to the reset: it cannot run out (burn seen %.3g%%/h, at most " \
+                    "%.3g%%/h ahead)" % (floor, rate, cap)
+        pt["x"]["line_floor_pct"] = floor
+    return out
+
+
 def c_codex(now, rules, ctx):
+    return codex_line_bound(_c_codex_meter(now, rules), now)
+
+
+def _c_codex_meter(now, rules):
+    """Codex's weekly meter and the runway at the burn seen, before the plan's line."""
     cr = rules["codex"]
     aug = _c_codex_from_augur(now, cr)
     if aug is not None:
