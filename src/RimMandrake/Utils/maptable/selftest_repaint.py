@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Selftest of the repaint of the planet by the rules, offline: the list in git, held on the planet that it was made for, and the
+stages on planted faults. No game.
+Run: python3 src/RimMandrake/Utils/maptable/selftest_repaint.py"""
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import planet as P                                                                                                 # noqa: E402
+import promises as Q                                                                                               # noqa: E402
+import record as R                                                                                                 # noqa: E402
+import repaint as X                                                                                                # noqa: E402
+import worldrules as W                                                                                             # noqa: E402
+
+LISTS = os.path.join(W.REPO, "world", "map_table")
+LIST = os.path.join(LISTS, "rules_repaint_1.jsonl")
+NOW = P.read_dump(os.path.join(LISTS, "planet_dec29b"))
+AFTER = X.after(NOW, LIST)
+RULES = W.load()["rules"]
+
+
+def changed(p, t, **kw):
+    s = p.tiles[t].copy()
+    for k, v in kw.items():
+        setattr(s, k, v)
+    return p.with_tiles({t: s})
+
+
+def t_the_list_keeps_every_rule():
+    """No tile breaks a rule after the list, and no ruling has a tile that it did not have before."""
+    left = {k: v[:3] for k, v in W.broken(AFTER, RULES).items() if v}
+    assert not left, "rules that the repaint still breaks: %s" % left
+    made, _ = Q.difference(Q.check(NOW), Q.check(AFTER))
+    made = [m for m in made if m[0] not in ("radiation-is-of-the-wastes",)]          # its text names the biome, so it reads as new on new ground
+    assert not made, "rulings that the repaint breaks: %s" % made[:3]
+    old = {t for t, _ in Q.check(NOW)["radiation-is-of-the-wastes"]}
+    new = {t for t, _ in Q.check(AFTER)["radiation-is-of-the-wastes"]}
+    assert len(new) <= len(old), "more radiation marks off the Wastes: %d, then %d" % (len(old), len(new))
+
+
+def t_a_tile_in_the_wrong_place_is_named():
+    """Each planted fault is named by its rule, and the same tile is not named before."""
+    dark = next(t for t in AFTER.tiles if AFTER.arc(t) > 120 and AFTER.tiles[t].biome == X.ICE)
+    dusk = next(t for t in AFTER.tiles if 100 < AFTER.arc(t) < 104 and AFTER.tiles[t].biome == X.ABYSS)
+    flat = next(t for t in AFTER.tiles if AFTER.tiles[t].biome == "RM_Stillsand" and AFTER.tiles[t].hills == 1 and AFTER.arc(t) < 40)
+    lee = next(t for t in AFTER.tiles if AFTER.region_name(t) == "Ashfall Range" and AFTER.tiles[t].hills == 4)
+    for rule, t, biome in (("contagion-only-on-mountains", flat, W.CONTAGION), ("contagion-only-in-the-wet-wind", lee, W.CONTAGION),
+                           ("abyss-near-the-terminator", dark, X.ABYSS), ("cauldron-near-the-edge-of-night", dusk, "RM_Cauldron"),
+                           ("no-wastes-in-the-dark", dark, X.WASTES), ("cracked-lands-can-flood", flat, X.CANYON)):
+        r = [r for r in RULES if r["id"] == rule]
+        assert t in W.broken(changed(AFTER, t, biome=biome), r)[rule], "%s does not name tile %d as %s" % (rule, t, biome)
+        assert t not in W.broken(AFTER, r)[rule], "%s names tile %d on the good planet" % (rule, t)
+
+
+def t_the_rim_is_whole_but_for_the_gaps():
+    """Nobody walks from the Scald to the land outside over ground lower than a mountain, except along a boiling river."""
+    def ways_out(p, shut):
+        far = W.steps(p, [t for t, s in p.tiles.items() if s.biome == P.SCALD])
+        todo = [t for t in p.tiles if far[t] == 1 and p.tiles[t].hills < 4 and t not in shut]
+        seen = set(todo)
+        while todo:
+            t = todo.pop()
+            if far[t] >= W.NEAR_RING:
+                return t
+            for n in p.near(t):
+                if n not in seen and n not in shut and p.tiles[n].hills < 4 and p.tiles[n].biome != P.SCALD:
+                    seen.add(n)
+                    todo.append(n)
+        return None
+    gaps = {t for way in X.boiling(AFTER).values() for t in way}
+    assert len(X.boiling(AFTER)) == 4, "boiling rivers: %s" % sorted(X.boiling(AFTER))
+    assert ways_out(NOW, gaps) is not None, "the rim of today reads as whole, so this test cannot fail"
+    out = ways_out(AFTER, gaps)
+    assert out is None, "a way out of the crater reaches tile %s with no mountain in it" % out
+
+
+def t_a_river_is_red_only_at_its_spring():
+    """A river that has left the Contagion never enters it again, and a river out of the Scald never touches it."""
+    clear = set()
+    for t in sorted((t for t, s in AFTER.tiles.items() if s.rivers), key=lambda t: -AFTER.tiles[t].dist):
+        s, up = AFTER.tiles[t], AFTER.downstream(t)[0]
+        if any(n in clear for n in up) or s.biome != W.CONTAGION:
+            assert s.biome != W.CONTAGION, "the river is red again on tile %d" % t
+            clear.add(t)
+    heads = [t for t, s in AFTER.tiles.items() if s.rivers and not AFTER.downstream(t)[0] and s.biome != P.SCALD and t not in X.KEEP]
+    bad = [t for t in heads if not X.is_spring(AFTER, t)]
+    assert heads and not bad, "rivers that begin on no mountain with rain: %s" % bad
+
+
+def t_water_runs_down():
+    """The stage mends a river that climbs, and moves the heat with the height; the list leaves no step that climbs."""
+    way = next(w for w in X.boiling(AFTER).values() if len(w) > 6)
+    high = changed(AFTER, way[3], elev=AFTER.tiles[way[0]].elev + 900.0)
+    assert X.uphill(high) > 0 and X.uphill(X.downhill(high)) == 0, "a river that climbs is not mended"
+    s, m = high.tiles[way[3]], X.downhill(high).tiles[way[3]]
+    assert abs((m.heat - s.heat) - (s.elev - m.elev) * 0.0055) < 0.11, "the heat did not follow the height: %s, %s" % (s.heat, m.heat)
+    assert X.uphill(NOW) > 0 and X.uphill(AFTER) == 0, "steps that climb: %d, then %d" % (X.uphill(NOW), X.uphill(AFTER))
+
+
+def t_the_same_planet_gives_the_same_list():
+    """The first five stages, done again, are the first five edits of the list, tile for tile."""
+    rec, p = R.Record(LIST), NOW
+    for (what, stage, _), e in zip(X.STAGES[:5], rec.edits):
+        q = stage(p)
+        want = {int(t): a for t, (_, a) in e["tiles"].items()}
+        got = {t: s.line() for t, s in q.tiles.items() if s != p.tiles[t]}
+        assert e["does"].endswith(what) and got == want, "the stage '%s' gives %d tiles and the list has %d" % (what, len(got), len(want))
+        p = q
+
+
+def t_his_own_places_stay():
+    """The seas, the Umbra, the Forge, Warthorn, Bitterleaf, the oasis of Gorga and the crater of the Kiln keep their ground."""
+    for t, s in NOW.tiles.items():
+        if t in X.KEEP or t in X.KILN or s.biome in P.SEAS or s.biome in ("RUT_Umbra", W.FORGE):
+            assert AFTER.tiles[t].biome == s.biome, "tile %d was %s and is %s" % (t, s.biome, AFTER.tiles[t].biome)
+    towns = X.towns(NOW)
+    shut = [t for t in towns if AFTER.tiles[t].hills == 5]
+    assert towns and not shut, "towns on ground that nobody can enter: %s" % shut
+    cut = [t for t, s in AFTER.tiles.items() if s.roads and s.hills == 5]
+    assert not cut, "roads over ground that nobody can enter: %s" % cut
+
+
+def t_the_drawn_map_shows_what_changed():
+    """The drawn map of the planet after differs from the map of today, and the same planet gives the same picture."""
+    import flatmap as F
+    with tempfile.TemporaryDirectory() as d:
+        shots = []
+        for name, p in (("now", NOW), ("after", AFTER), ("again", AFTER)):
+            F.discs(p, os.path.join(d, name + ".png"), 200)
+            with open(os.path.join(d, name + ".png"), "rb") as fh:
+                shots.append(fh.read())
+    assert shots[0] != shots[1] and shots[1] == shots[2], "the drawn map does not follow the planet"
+
+
+def main():
+    bad = 0
+    for t in (t_the_list_keeps_every_rule, t_a_tile_in_the_wrong_place_is_named, t_the_rim_is_whole_but_for_the_gaps,
+              t_a_river_is_red_only_at_its_spring, t_water_runs_down, t_the_same_planet_gives_the_same_list, t_his_own_places_stay,
+              t_the_drawn_map_shows_what_changed):
+        try:
+            t()
+            print("ok   %s" % t.__name__)
+        except AssertionError as e:
+            bad += 1
+            print("FAIL %s: %s" % (t.__name__, e))
+    print("%s: 8 promises" % ("%d FAILED" % bad if bad else "all passed"))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

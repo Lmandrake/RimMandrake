@@ -1,0 +1,20 @@
+{
+  "test": "src/RimMandrake/Utils/maptable/selftest_repaint.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/Utils/maptable/edits.py",
+    "src/RimMandrake/Utils/maptable/flatmap.py",
+    "src/RimMandrake/Utils/maptable/planet.py",
+    "src/RimMandrake/Utils/maptable/promises.py",
+    "src/RimMandrake/Utils/maptable/record.py",
+    "src/RimMandrake/Utils/maptable/repaint.py",
+    "src/RimMandrake/Utils/maptable/selftest_repaint.py",
+    "src/RimMandrake/Utils/maptable/worldrules.py",
+    "world/map_table/planet_dec29b/dry.json",
+    "world/map_table/planet_dec29b/places.json",
+    "world/map_table/planet_dec29b/regions.json",
+    "world/map_table/planet_dec29b/states.txt.gz",
+    "world/map_table/rules_2026-12-29.json",
+    "world/map_table/rules_repaint_1.jsonl"
+  ]
+}

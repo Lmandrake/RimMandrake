@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-28-map-table/repaint_boundary.md",
+  "tests": "src/RimMandrake/Utils/maptable/selftest_repaint.py"
+}

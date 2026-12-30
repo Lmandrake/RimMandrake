@@ -436,43 +436,6 @@
    "altitude": 300
   },
   {
-   "id": "rivers-that-begin-in-the-water",
-   "title": "Seven streams of the Scald begin one tile out in the water",
-   "tile": 1310,
-   "wrong": "The rule says that a river of the Scald begins on the first land tile, and seven streams begin in the water tile beside it. Four of them join into one river to the Twilight Sea and three run into the Miasma. The globe looks right.",
-   "pick": "Leave all seven: the water visibly leaves the Scald. Say so, and the checker will stop naming them.",
-   "places": [
-    [
-     1310,
-     "a stream begins here"
-    ],
-    [
-     2931,
-     "a stream begins here"
-    ],
-    [
-     8493,
-     "a stream begins here"
-    ],
-    [
-     15175,
-     "a stream begins here"
-    ],
-    [
-     17342,
-     "a stream begins here"
-    ],
-    [
-     19361,
-     "a stream begins here"
-    ],
-    [
-     19369,
-     "a stream begins here"
-    ]
-   ]
-  },
-  {
    "id": "donor-marks",
    "title": "14,636 marks and landmarks still belong to a mod that goes away",
    "tile": 12936,

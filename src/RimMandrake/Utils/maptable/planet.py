@@ -4,6 +4,7 @@ A tile is one line of `jawa/world_state_get` (the format is in bridgetools/JawaB
 Nothing here talks to the game (game.py does) and nothing here decides what is right (promises.py does).
 """
 import csv
+import gzip
 import heapq
 import json
 import math
@@ -252,8 +253,9 @@ class Planet(object):
 
 
 def read_dump(folder):
-    """A planet from a dump folder of game.py (states.txt, places.json, regions.json)."""
-    with open(os.path.join(folder, "states.txt"), encoding="utf-8") as fh:
+    """A planet from a dump folder of game.py (states.txt, places.json, regions.json). A dump kept in git has states.txt.gz."""
+    path = os.path.join(folder, "states.txt")
+    with (open(path, encoding="utf-8") if os.path.exists(path) else gzip.open(path + ".gz", "rt", encoding="utf-8")) as fh:
         lines = fh.read().splitlines()
     rows = []
     for name in ("places.json", "regions.json"):

@@ -39,7 +39,7 @@ distance in degrees from the point under the sun; past 90 is the dark.
 After each edit, read what it prints. `THIS EDIT BREAKS A RULING` names the tile and the ruling: say it to the user in one
 sentence, and let the user choose. `NOT DONE` means that nothing was written, and says why.
 
-## The tour (23 stops, worst first: `TOUR.md` beside this page)
+## The tour (22 stops, worst first: `TOUR.md` beside this page)
 
 `./maptable tour` lists the stops and which are done. For each one: `./maptable go <stop>` moves the camera and prints what is
 wrong and the pick. Say both in your own words. On a yes: `./maptable take <stop> --said "<words>"`. On a no: go on, or type
@@ -62,6 +62,9 @@ the user's own edit. `./maptable go <stop> 2` shows the second place of a stop. 
 The game's copy is not the finished planet: 33 mods are not the shipping list. The list is applied at the final paint
 (`BIOME_PAINT_ONCE_AT_THE_END_1`), on a fresh copy: `./maptable start <new name>`, then
 `./maptable replay world/map_table/<sitting>.jsonl --save-as <save name>`. A replay refuses whole when a tile is not as the list found it.
+
+The lists run in this order: `dec29b.jsonl`, then `rules_repaint_1.jsonl` (the repaint by the user's rules). After an edit on the ground of the
+second list, make the second list again from a new dump: `repaint_boundary.md` beside this page has the command.
 
 ## When something goes wrong
 

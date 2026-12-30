@@ -59,11 +59,24 @@ def no_river_through_the_scald(p):
             yield t, "the river goes in and out of the Scald here (from %s)" % " and ".join(map(str, sorted(s.rivers)))
 
 
-@ruling("A river of the Scald begins on the first LAND tile beside the Scald, not in its water.", DEFINITION + " §4.2 (R37)")
-def scald_river_begins_on_land(p):
+@ruling("A boiling river pours straight out of the Scald through a low gap in the mountains: its first land tile is flat or hilly, "
+        "and no Contagion.", "his words of 2026-12-29 (world/map_table/his_answers_2026-12-29.md:14); " + DEFINITION + " §4.2 (R37)")
+def boiling_river_leaves_by_a_low_gap(p):
     for t, s in p.tiles.items():
         if s.biome == P.SCALD and len(s.rivers) == 1:
-            yield t, "the river begins in the water; its first land tile is %d" % list(s.rivers)[0]
+            n = list(s.rivers)[0]
+            if p.tiles[n].hills > 2 or p.tiles[n].biome == "RM_Contagion":
+                yield n, "the river of the Scald goes over %s of %s here" % (P.HILLS[p.tiles[n].hills], p.tiles[n].biome)
+
+
+@ruling("Water runs down: no step of a river climbs. The Scald is left out, for its height is what the game needs.",
+        "his words of 2026-12-29: sliding down the outside of the mountains (world/map_table/his_answers_2026-12-29.md:14)")
+def no_river_climbs(p):
+    for t, s in p.tiles.items():
+        if s.rivers and s.biome not in P.SEAS:
+            for n in p.downstream(t)[1]:
+                if p.tiles[n].elev > s.elev:
+                    yield t, "the water climbs from %d m to %d m on tile %d" % (s.elev, p.tiles[n].elev, n)
 
 
 @ruling("No river at the terminator: none past 74 degrees from the point under the sun.", DEFINITION + " §4.7; his words of 2026-08-22")

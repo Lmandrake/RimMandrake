@@ -1,4 +1,4 @@
-# The tour of the planet: 23 stops, worst first
+# The tour of the planet: 22 stops, worst first
 
 What to look at with the user, what is wrong there, and the pick to offer. Offer it; the user decides. The commands are on
 `HOW_TO_RUN_A_SITTING.md` beside this page. A picture before (and after, where a command does the pick) is in
@@ -142,28 +142,14 @@ This page is written by `./maptable tour --page` from `tour.json`: change that f
 - My pick: Break it: let the Abyss bite three tiles into the Cauldron and let the Cauldron keep the rest.
 - Do it: `./maptable take straight-seam-of-the-cauldron --said "<the user's words>"`; take it back: `./maptable undo straight-seam-of-the-cauldron`
 
-## 17. Seven streams of the Scald begin one tile out in the water
-
-- See it: `./maptable go rivers-that-begin-in-the-water` (tile 1310)
-- What is wrong: The rule says that a river of the Scald begins on the first land tile, and seven streams begin in the water tile beside it. Four of them join into one river to the Twilight Sea and three run into the Miasma. The globe looks right.
-- My pick: Leave all seven: the water visibly leaves the Scald. Say so, and the checker will stop naming them.
-- Do it: no command does the whole pick
-  - `./maptable go rivers-that-begin-in-the-water 1` (tile 1310): a stream begins here
-  - `./maptable go rivers-that-begin-in-the-water 2` (tile 2931): a stream begins here
-  - `./maptable go rivers-that-begin-in-the-water 3` (tile 8493): a stream begins here
-  - `./maptable go rivers-that-begin-in-the-water 4` (tile 15175): a stream begins here
-  - `./maptable go rivers-that-begin-in-the-water 5` (tile 17342): a stream begins here
-  - `./maptable go rivers-that-begin-in-the-water 6` (tile 19361): a stream begins here
-  - `./maptable go rivers-that-begin-in-the-water 7` (tile 19369): a stream begins here
-
-## 18. 14,636 marks and landmarks still belong to a mod that goes away
+## 17. 14,636 marks and landmarks still belong to a mod that goes away
 
 - See it: `./maptable go donor-marks` (tile 12936)
 - What is wrong: Half of the marks on the planet carry the names of Vanilla Landmarks Expanded; you ruled to port all of them to our own mod. One kind on 1,533 tiles prints nonsense, such as "devoid of middenshell carcass".
 - My pick: Nothing to look at. The port renames them in one stamp after this sitting (ticket VEE_WORLD_RENAME_ONE_STAMP_AT_END).
 - Do it: no command does the whole pick
 
-## 19. 96 settlements stand, and none was lost
+## 18. 96 settlements stand, and none was lost
 
 - See it: `./maptable go settlements-count` (tile 17011)
 - What is wrong: The count of 121 comes from a table of August; the planet of September 9 had 96, the start included, and today it has the same 96 with the same number for each people.
@@ -175,14 +161,14 @@ This page is written by `./maptable tour --page` from `tour.json`: change that f
   - `./maptable go settlements-count 4` (tile 19350): No Master
   - `./maptable go settlements-count 5` (tile 21037): Quiet Lab
 
-## 20. The roads are as you ruled them
+## 19. The roads are as you ruled them
 
 - See it: `./maptable go roads` (tile 938)
 - What is wrong: The living net is one piece of 1,124 tiles; the 46 loose pieces are the dead ancient highway, broken by age and mostly in the cold, as you ordered on September 7.
 - My pick: No change. Name a road here if one still looks wrong.
 - Do it: no command does the whole pick
 
-## 21. Many of the 3,008 landmark names sound like Earth
+## 20. Many of the 3,008 landmark names sound like Earth
 
 - See it: `./maptable go earth-names` (tile 6390)
 - What is wrong: The game made the names by itself, from Earth: Embaixada Town, Cheetah Caverns, Annabel's Caves, Embaixada Salt Flat. A click on a landmark shows its name.
@@ -193,14 +179,14 @@ This page is written by `./maptable tour --page` from `tour.json`: change that f
   - `./maptable go earth-names 3` (tile 15960): Embaixada Salt Flat
   - `./maptable go earth-names 4` (tile 132): Embaixada Exhaust Duct
 
-## 22. 27,833 marks lie on 14,474 tiles
+## 21. 27,833 marks lie on 14,474 tiles
 
 - See it: `./maptable go too-many-marks` (tile 9692)
 - What is wrong: Two of every three tiles have a mark. 8,262 of them give more or less solar power and follow the sun; the other 19,571 are of 153 kinds, and nobody has judged them by kind.
 - My pick: Take none off as a whole today. Where a tile that you click reads as noise, say so and that mark goes from every tile of its biome; the port to our own mod is the moment to drop whole kinds.
 - Do it: no command does the whole pick
 
-## 23. 3,008 landmarks: one tile in seven
+## 22. 3,008 landmarks: one tile in seven
 
 - See it: `./maptable go too-many-landmarks` (tile 15095)
 - What is wrong: Caverns (582), valleys (351), cenotes (339), oases (226), cliffs (159) and ruins (150) make up most of the icons, and a rare place does not stand out among them. The thickest place is here: 58 of these 61 tiles of the Weeping Stones have one.

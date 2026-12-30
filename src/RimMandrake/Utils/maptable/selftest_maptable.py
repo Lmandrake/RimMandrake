@@ -128,7 +128,8 @@ NIGHT_RAIN = near_arc(CLEAN, 95)
 PLANTS = {
     "scald-rivers-flow-out": lambda p: raw_river(p, AWAY, (0, 1, 2, 3)),
     "no-river-through-the-scald": lambda p: raw_river(p, [next(n for n in p.near(WATER) if n != SHORE and p.tiles[n].biome != P.SCALD), WATER, SHORE], (2, 1, 0)),
-    "scald-river-begins-on-land": lambda p: raw_river(p, [WATER, SHORE], (1, 0)),
+    "boiling-river-leaves-by-a-low-gap": lambda p: touched(raw_river(p, [WATER, SHORE], (1, 0)), SHORE, hills=4),
+    "no-river-climbs": lambda p: touched(raw_river(p, way(SAND, 3), (2, 1, 0)), way(SAND, 3)[2], elev=400.0),
     "no-river-past-74": lambda p: raw_river(p, way(near_arc(p, 78), 2), (1, 0)),
     "river-has-a-direction": lambda p: raw_river(p, way(SAND, 3), (1, 1, 0)),
     "rivers-end-in-the-other-seas": sea_and_river_out,
