@@ -208,6 +208,7 @@ PLANTS = [
     ("ls_an_unreadable_schedule_uses_its_highest_percent", P, '            elif writing:\n                try:\n                    pts = parse_schedule(',
      '            else:\n                try:\n                    pts = parse_schedule('),
     ("ls_a_schedule_is_set_in_one_line", P, '    s["leave"] = max(x["pct"] for x in pts)', '    s["leave"] = pts[-1]["pct"]'),
+    ("ls_a_schedule_is_set_in_one_line", P, '    elif k == "schedule":\n        put_schedule(p, s, v)\n', ''),
     ("ls_a_bad_schedule_is_refused_at_the_command", P, '        if i == 0 and how == "ramp":', '        if False:'),
     ("ls_a_bad_schedule_is_refused_at_the_command", P, '        if pct < floor:', '        if False:'),
     ("ls_a_bad_schedule_is_refused_at_the_command", P, '                if out:\n                    raise Refused("%s falls outside the week',

@@ -2956,6 +2956,23 @@ def t_ls_a_bad_schedule_is_refused_at_the_command():
               and why in out and "repair" in out and store_snap() == before and history.read_bytes() == history_before, out)
 
 
+def t_ls_a_schedule_is_the_same_write_by_step_set_and_set():
+    n = "ls_a_schedule_is_set_in_one_line"
+    f = F("lukas", FAR, codex=CX(60, (CR - NOW) / 3600))
+    history = TMP / "plan" / "history.jsonl"
+    for label, argv in (("step set", lambda text: ["step", "set", "codex", "schedule=" + text]),
+                        ("set", lambda text: ["set", "steps.codex.schedule=" + text])):
+        fresh(frame=f)
+        rc, out = acct(*argv(EX))
+        s = on_disk()["steps"][AP.find_step(on_disk(), "codex")]
+        check(n + ": `%s` keeps the text and writes leave = its highest percent" % label,
+              rc == 0 and s.get("schedule") == EX and s.get("leave") == 40, (rc, out, s))
+        before, history_before = store_snap(), history.read_bytes()
+        rc, out = acct(*argv("Sat 23:59=140"))
+        check(n + ": `%s` refuses a percent over 100, nothing written" % label, rc == AP.REFUSED and "0 to 100" in out
+              and store_snap() == before and history.read_bytes() == history_before, (rc, out))
+
+
 def t_ls_a_flat_line_clears_the_schedule():
     n = "ls_a_flat_line_clears_the_schedule"
     f = F("lukas", FAR, codex=CX(60, (CR - NOW) / 3600))
@@ -4194,6 +4211,7 @@ def main():
               t_ls_the_live_plan_replays_pass_for_pass, t_ls_hold_and_ramp_give_the_line_of_the_moment,
               t_ls_a_point_at_the_reset_is_its_end, t_ls_a_point_past_the_reset_is_dropped_and_said,
               t_ls_an_unreadable_schedule_uses_its_highest_percent, t_ls_a_schedule_is_set_in_one_line,
+              t_ls_a_schedule_is_the_same_write_by_step_set_and_set,
               t_ls_a_bad_schedule_is_refused_at_the_command, t_ls_a_flat_line_clears_the_schedule,
               t_ls_a_schedule_replaces_the_reset_day_rule, t_ls_every_reader_gets_the_line_from_one_function,
               t_ls_the_week_ahead_follows_the_schedule, t_ls_status_plan_forecast_show_the_schedule,

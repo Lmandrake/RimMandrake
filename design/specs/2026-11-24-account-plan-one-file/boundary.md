@@ -3,7 +3,7 @@
 Code: `src/RimMandrake/Utils/account_plan.py` (the plan file, the decision, the forecast, Burn Mode, the measures, the
 gate, the notice of each machine, the commands, the timed pass), `src/RimMandrake/Utils/account_plan_machines.py` (the
 ssh transport to another machine), `src/RimMandrake/Utils/account_limits.py` (`./acct limits`), `acct` (the one-line door), `src/RimMandrake/Utils/account_plan.seed.json` (the
-first plan: what `./acct init` writes, and the rules of a pass with no valid plan file and no history). The act of the
+first plan: what `./acct init` writes). The act of the
 pass is `src/RimMandrake/Utils/account_actuator.py` (pages: `design/specs/2026-11-20-account-drain/boundary.md` and
 `design/specs/2026-11-24-account-end/boundary.md`).
 Readers: `src/RimMandrake/rimflow/detached_helper.py` (`drain_refusal`, the launcher's gate),
@@ -348,9 +348,11 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   at the line, the live level read again each `poll_min`, and an account confirmed by a fresh reading beats a stop. An account left only because no step uses
   it now, above its line, waits for a fresh reading of the next account; the fleet is not stopped for that.
 - **the_pass_always_has_rules.** `./acct pass` is what the timer runs; this plan decides. With a plan file that is
-  missing or refused, the pass runs on the last revision that `history.jsonl` accepted; with no history, on the first
-  plan of `account_plan.seed.json`. Each such pass logs `do: fallback` with the cause: the fleet is never left with no
-  rules. There is no engine switch, and the key of the retired one (`driver`) is dropped at the next write.
+  refused, the pass runs on the last revision that `history.jsonl` accepted and logs `do: fallback` with the cause.
+  With a plan that is missing or unreadable, or refused with no accepted history, the pass runs on the machine-safety
+  brake floors in the code (`design/specs/2026-11-29-one-control-store/boundary.md`,
+  `account-plan-machine-safety-brake-floors`): no new run starts and no blind switch is made; it logs `safety_brake`.
+  The pass never takes a plan from `account_plan.seed.json`. There is no engine switch, and the key of the retired one (`driver`) is dropped at the next write.
 - **a_dry_pass_acts_on_nothing.** `tick --dry-run` calls no switcher verb but `status`, writes no notice, no marker,
   no Burn Mode and no published decision, and logs its pick.
 - **a_hold_makes_the_pass_passive.** While a hold stands (or a hand-made HOLD file), `tick` calls no switcher verb.
