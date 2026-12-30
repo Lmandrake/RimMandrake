@@ -1,0 +1,1 @@
+Before a question card, read ~/hansolo/concepts/*/ANSWERS.md and ./lore: the QUESTIONS list on Ops and the empty Answer lines of cards/question_cards_2026-12-25.md show cards that the user answered on Dec 27 to 29; five of the first six picked were already answered.
