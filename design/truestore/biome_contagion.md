@@ -30,7 +30,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A trip to a Bloody Mess that does not give the wanted part still brings other matched or sellable tissue, and the player knows the odds before the trip (2026-11-10). [HISWORDS:2858]
 - The shambles belong to the Rot, not here. [WORDS:25]
 - PROPOSED (the design of 2026-11-18): a red valley on a scalded mountain is roofed by a thunderstorm that never stops. Under the cloud everything is wet, warm and unfinished: trees half-way to something else, animals with one design done and two abandoned. When the cloud tears, the sun comes through like a sterilizing lamp and everything alive dives for cover. The lid hides the ship and the fog ruins everyone's aim; the price is paid in the crew's bodies. [DESIGN:44-48] [DESIGN:60-63]
-- PROPOSED (the design): red valleys lie only near the tops of the dayside mountains that catch the rain of the Scald's storms and are not green. They stand as separate peaks, never as a ring, and no green ground is taken for them. [DESIGN:33-35] [PLACE:12-15] [REWRITE:241] [REWRITE:458]
+- The red valleys lie on top of all the tall mountains all around the Scald, and on no ground that is not a mountain (his words of 2026-12-29). PROPOSED: they stand also on some tall mountains of the day side farther out. [SAID:2913]
 - PROPOSED: every river of the dayside rises in these peaks. [LORE:90-95]
 - On the map of the world its peaks are drawn stained and wet, as makers of water; for now only in look: "they weep" (his words and card of 2026-10-24). [HISWORDS:2594] [HISWORDS:2609]
 - No water is free here: "No free water. Gotta distill it or bring it." (2026-12-25) [HISWORDS:4238]
@@ -123,3 +123,4 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | ECO | `/home/mandrake/hansolo/concepts/Contagion/ECOSYSTEM_PASS.md` |
 | VARIETY | `/home/mandrake/hansolo/concepts/Contagion/VARIETY.md` |
 | PLANTGROWTH | `old-designs:design/Jawa/worldbuilding/explosive_plant_growth_design.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

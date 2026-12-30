@@ -1,0 +1,1 @@
+A planet import without a pollution column lets the planet maker sprinkle its own random pollution: the October 2026 remake lost the ruled pollution of the Rust Cathedral and the Warscar and left 1,199 polluted tiles in random patches, seas included. Every planet import carries pollution, or writes 0 to every tile first.

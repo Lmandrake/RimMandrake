@@ -334,35 +334,12 @@
    }
   },
   {
-   "statement": "PROPOSED (the design): red valleys lie only near the tops of the dayside mountains that catch the rain of the Scald's storms and are not green. They stand as separate peaks, never as a ring, and no green ground is taken for them. [DESIGN:33-35] [PLACE:12-15] [REWRITE:241] [REWRITE:458]",
+   "statement": "The red valleys lie on top of all the tall mountains all around the Scald, and on no ground that is not a mountain (his words of 2026-12-29). PROPOSED: they stand also on some tall mountains of the day side farther out. [SAID:2913]",
    "sources": {
-    "DESIGN:33-35": {
-     "file": "old-designs:design/concepts/Contagion/design.md",
+    "SAID:2913": {
+     "file": "infrastructure/state/said/said.jsonl",
      "text": [
-      "**What kind of place:** land. High valleys on dayside peaks under a permanent storm (checked against the sheet's own",
-      "header and §2: *\"Mid-dayside regime... × the altitude-rain anomaly\"*, median 32 °C, *\"zero standing water\"* as",
-      "tiles, red pools on the map). It is not a sea and the ship lands on it like any ground."
-     ]
-    },
-    "PLACE:12-15": {
-     "file": "old-designs:design/Jawa/worldbuilding/contagion_placement_candidates.md",
-     "text": [
-      "> put the Contagion everywhere it reasonably can go, as a world presence — every",
-      "> rain-receiving non-green high on the dayside — so long as there is an excuse it is",
-      "> sterilized before flowing down. A tall mountain stays its host biome ONLY if it gets no",
-      "> rain from the Scald's storms; a peak that rains and stayed clean would seem odd."
-     ]
-    },
-    "REWRITE:241": {
-     "file": "old-designs:design/concepts/Contagion/rewrite_choices.md",
-     "text": [
-      "| Measured tiles, the rain region, the candidate set, the placement ruling \"takes NO green squares\" | sheet §0, ban 1 | lost | World painting, done once at the end. | Keep on the paint list. |"
-     ]
-    },
-    "REWRITE:458": {
-     "file": "old-designs:design/concepts/Contagion/rewrite_choices.md",
-     "text": [
-      "| A point on the peaks, never a ring | sheet §2, items | lost | World painting. | |"
+      "{\"at\": \"2026-12-30T01:32:14Z\", \"eid\": \"S20261230T013214Z-b09f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T013214Z-b09f\", \"session\": \"e9f2be9a-bfaf-4484-a0ba-8557304f7ff7\", \"source\": \"typed\", \"words\": \"Yes, the fever wood should be only jungle and swamp type tiles. There is also a mystery oasis. Weeping stones don't make sense anywhere around here. I'm also seeing pollution everywhere around here that also doesn't make sense at all. This is a pretty messed up map. I'm feeling very daunted. Is this the right time to fix this map? This doesn't look like it's going to be quick at all. But is there a reason to wait? For example, we don't know if we need ANY of these mutators... many of them could just get baked into our biome generators. The contagion should be on top of all the tall mountains all around the Scald, yet I see it on nearly none and on some tiles that aren't mountains at all... ye gods, so many things to fix.\"}"
      ]
     }
    }
