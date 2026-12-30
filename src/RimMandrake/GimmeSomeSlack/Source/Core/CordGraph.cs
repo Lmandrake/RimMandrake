@@ -47,7 +47,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
     {
         Source, Battery, Consumer, Lamp, Transmitter, Junction, Terminal, Isolated,
         StubWall, StubRock, StubWater, StubDevice, StubHidden,
-        HiddenEnd, HiddenOffmap, HiddenJunction, Tangle
+        HiddenEnd, HiddenOffmap, HiddenJunction, Tangle,
+        /// <summary>A cord going in under an impassable building that is no wall, rock or machine (BlockKind.Cover): no fitting.</summary>
+        StubCover
     }
 
     public sealed class CordNode
@@ -76,7 +78,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
         public bool IsMachine => Type == NodeType.Source || Type == NodeType.Battery || Type == NodeType.Consumer ||
                                  Type == NodeType.Lamp || Type == NodeType.Transmitter;
         public bool IsStub => Type == NodeType.StubWall || Type == NodeType.StubRock || Type == NodeType.StubWater ||
-                              Type == NodeType.StubDevice || Type == NodeType.StubHidden;
+                              Type == NodeType.StubDevice || Type == NodeType.StubHidden || Type == NodeType.StubCover;
 
         /// <summary>Oracle-compatible type name (nodal.py's strings).</summary>
         public string OracleName
@@ -98,6 +100,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     case NodeType.StubWater: return "stub_water";
                     case NodeType.StubDevice: return "stub_device";
                     case NodeType.StubHidden: return "stub_hidden";
+                    case NodeType.StubCover: return "stub_cover";
                     case NodeType.HiddenEnd: return "hidden_end";
                     case NodeType.HiddenOffmap: return "hidden_offmap";
                     case NodeType.HiddenJunction: return "hidden_junction";
@@ -254,7 +257,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 {
                     if (!Cells.Contains(h)) continue;
                     any = true;
-                    // conduit run inside a wall or rock: the machine's cord comes out of the face nearest it, as any other stub
+                    // conduit run inside a wall or rock, or under a building: the machine's cord comes out of the face nearest it, as any other stub
                     // (a hidden-conduit hookup stays hidden: M3); with no open face left it stays in the wall too
                     if (BuriedCells.Contains(h) && FaceFor(m, h) is VId face)
                     {
@@ -333,7 +336,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
         private VId? FaceFor(MachineInfo m, Cell h)
         {
             BlockKind kh = World.BuriedKind(h);
-            if (kh != BlockKind.Wall && kh != BlockKind.Rock) return null;
+            if (kh != BlockKind.Wall && kh != BlockKind.Rock && kh != BlockKind.Cover) return null;
             // a wall-mounted device is measured from where it stands, not from its wall cell's centre (equally near both faces), so the
             // cord leaves the wall on the device's side
             V2 c = m.HasHome ? new V2(m.X0 + m.W / 2.0, m.Z0 + m.H / 2.0) : CordBuilder.ArtTarget(m);
@@ -343,7 +346,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
             foreach (Cell hid in new[] { h }.Concat(BuriedCells.Where(b => b != h && V2.Dist(b.Centre, h.Centre) < 3).OrderBy(b => b)))
             {
                 BlockKind k = World.BuriedKind(hid);
-                if (k != BlockKind.Wall && k != BlockKind.Rock) continue;
+                if (k != BlockKind.Wall && k != BlockKind.Rock && k != BlockKind.Cover) continue;
                 foreach (Cell dd in Cell.Dirs4)
                 {
                     Cell w = hid + dd;
@@ -725,6 +728,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 BlockKind k = World.BuriedKind(hid);
                 NodeType t = k == BlockKind.Rock ? NodeType.StubRock : k == BlockKind.Water ? NodeType.StubWater :
                              k == BlockKind.Device ? NodeType.StubDevice : k == BlockKind.Hidden ? NodeType.StubHidden :
+                             k == BlockKind.Cover ? NodeType.StubCover :
                              NodeType.StubWall;
                 // a machine's own stub has no conduit in its walk cell: it stands for the buried cell, the one on the net
                 return new CordNode { Type = t, Pos = w.Centre + into * 0.44, Cell = Cells.Contains(w) ? w : hid, Into = into, Face = w.Centre + into * 0.5, Buried = hid };

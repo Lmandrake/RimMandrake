@@ -3026,10 +3026,10 @@ namespace RimMandrake.GimmeSomeSlack.Core
 
         /// <summary>How far a diving cord runs on past the face into a wall, rock or building (hidden by it), cells. Water: 0,
         /// the cord meets the water's edge like a conduit stub into water.</summary>
-        internal static double DiveOverrun(BlockKind k) => k == BlockKind.Water ? 0 : PastFaceDepth;
+        internal static double DiveOverrun(BlockKind k) => k == BlockKind.Water ? 0 : k == BlockKind.Cover ? UnderCoverDepth : PastFaceDepth;
 
         /// <summary>The plate drawn where a cord dives into / comes out of a barrier: a wall plate on a wall, a hole in rock,
-        /// nothing for water or a building (the building's own art hides the cord; water has no plate art).</summary>
+        /// nothing for water or a building, powered (Device) or not (Cover): the building's own art hides the cord; water has no plate art.</summary>
         internal static DecalKind? DivePlate(BlockKind k) => k == BlockKind.Wall ? DecalKind.StubWall : k == BlockKind.Rock ? DecalKind.StubRock : (DecalKind?)null;
 
         /// <summary>Dive-through lay (owner 2026-10-06): the plan's surface sections are laid as separate strands, each ending
@@ -5022,6 +5022,10 @@ namespace RimMandrake.GimmeSomeSlack.Core
 
         public const double PastFaceDepth = 0.03;
 
+        /// <summary>How far past the face a cord runs on under an impassable building that is no wall (BlockKind.Cover): to the middle of
+        /// its edge cell, so a tank or statue whose art stops short of its footprint's edge still hides the cord's end.</summary>
+        public const double UnderCoverDepth = 0.5;
+
         /// <summary>The device stub's little box: drawn this far back from the face, at this scale; its arm reaches DeviceBoxArm from its middle
         /// (55.5 px of 128 at the box's scale, selftest_gss_junction_necks.py).</summary>
         public const double DeviceBoxBack = 0.2, DeviceBoxScale = 0.6, DeviceBoxArm = 55.5 / 128.0 * DeviceBoxScale;
@@ -5057,9 +5061,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
 
         private static List<V2> PastFace(List<V2> P, bool atStart, CordNode nd)
         {
-            if (P.Count < 2 || !(nd.Type == NodeType.StubWall || nd.Type == NodeType.StubRock) || nd.Into.Len < 0.5) return P;
+            if (P.Count < 2 || !(nd.Type == NodeType.StubWall || nd.Type == NodeType.StubRock || nd.Type == NodeType.StubCover) || nd.Into.Len < 0.5) return P;
             V2 tip = atStart ? P[0] : P[P.Count - 1];
-            V2 to = nd.Face + nd.Into * PastFaceDepth;
+            V2 to = nd.Face + nd.Into * (nd.Type == NodeType.StubCover ? UnderCoverDepth : PastFaceDepth);
             double along = (to.X - tip.X) * nd.Into.X + (to.Z - tip.Z) * nd.Into.Z;
             if (along <= 0.005) return P;
             var o = new List<V2>(P);
@@ -5514,7 +5518,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                         Cell hid = c + dd;
                         if (!w.InBounds(hid) || !w.IsConduit(hid) || !w.IsBuried(hid)) continue;
                         BlockKind k = w.BuriedKind(hid);
-                        if (k != BlockKind.Wall && k != BlockKind.Rock) continue;
+                        if (k != BlockKind.Wall && k != BlockKind.Rock && k != BlockKind.Cover) continue;
                         var into = new V2(dd.X, dd.Z);
                         double fsc = PileJunctionScale * PileScaleLo;
                         V2 at = c.Centre + into * (0.5 - FacingGap - StubArt.BoxArm * fsc);

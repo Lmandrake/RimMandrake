@@ -213,6 +213,16 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return w;
         }
 
+        /// <summary>Scene 2 of Constructed with tanks for the room's walls: the lamp's lead dives under a tank.</summary>
+        private static CordWorld CoverRoom()
+        {
+            CordWorld w = Room(16, 10, 6, 1, 13, 8, BlockKind.Cover);
+            Run(w, 1, 4, 4);
+            Dev(w, "gen", 0, 4, MachineKind.Source).Hookups.Add(new Cell(1, 4));
+            Dev(w, "lamp", 9, 4, MachineKind.Lamp).Hookups.Add(new Cell(4, 4));
+            return w;
+        }
+
         /// <summary>One scene laid with dive-through on: the pieces that dive, and every check a dived cord must pass.</summary>
         private static void DiveScene(string name, CordWorld w, BlockKind barrier, int minDives)
         {
@@ -245,7 +255,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     for (int k = 1; k < st.Pts.Count - 1; k++)
                     {
                         Cell q = st.Pts[k].Floor;
-                        if (!w.IsWalkable(q) && w.BlockAt(q) != BlockKind.Device && !InEnd(q) && !NearOpen(st.Pts[k])) { bad++; where = st.Pts[k] + " k" + k + "/" + st.Pts.Count + " dA" + st.DiveA + " dB" + st.DiveB + " fell" + st.FellBack; }
+                        if (!w.IsWalkable(q) && w.BlockAt(q) != BlockKind.Device && w.BlockAt(q) != BlockKind.Cover && !InEnd(q) && !NearOpen(st.Pts[k])) { bad++; where = st.Pts[k] + " k" + k + "/" + st.Pts.Count + " dA" + st.DiveA + " dB" + st.DiveB + " fell" + st.FellBack; }
                     }
                 Check(bad == 0, "dive " + name + ": " + bad + " drawn points inside a barrier " + where);
                 Check(p.Strands.Count(x => x.DiveB) == p.Strands.Count(x => x.DiveA) && p.Strands.Any(x => x.DiveB),
@@ -357,6 +367,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             DiveScene("c-wall two walls", cons[5].w, BlockKind.Wall, 2);
             DiveScene("c-wall battery link (B9)", cons[4].w, BlockKind.Wall, 1);
             DiveScene("c-building ring", cons[6].w, BlockKind.Device, 1);
+            DiveScene("c-tank row (no conduit under it)", CoverRoom(), BlockKind.Cover, 1);
             {
                 List<Case> cs = Scan("wce", WallConduitElsewhere(), Opt(false), c => true, out _);
                 Check(cs.Count > 0 && cs.All(c => c.Class == "c-wall-conduit-elsewhere"), "wall-conduit-elsewhere scene classifies as such: " + string.Join("+", cs.Select(c => c.Class)));

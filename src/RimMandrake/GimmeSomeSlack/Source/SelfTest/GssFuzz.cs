@@ -104,6 +104,10 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             public bool Protected(int x, int z) => Machines.Any(m => (x >= m.X && x < m.X + m.W && z >= m.Z && z < m.Z + m.H) || (m.Hook.X == x && m.Hook.Z == z));
             public bool InPlay(int x, int z) => x >= 0 && z >= 0 && x < Reserved && z < H;
 
+            /// <summary>Half of the walls stand as tanks (BlockKind.Cover), told by the cell in blocks of 3, with no draw of their own: the worlds
+            /// and the actions of a seed stay the ones they were.</summary>
+            private static BlockKind Kind(Cell c, BlockKind k) => k == BlockKind.Wall && ((c.X / 3 + c.Z / 3) & 1) == 1 ? BlockKind.Cover : k;
+
             public CordWorld ToWorld(bool reverseMachines = false)
             {
                 var w = new CordWorld(W, H);
@@ -113,7 +117,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                         var c = new Cell(x, z);
                         int i = Idx(x, z);
                         if (Cond[i]) w.SetConduit(c);
-                        if (Block[i] != 0) w.SetBlocked(c, (BlockKind)Block[i]);
+                        if (Block[i] != 0) w.SetBlocked(c, Kind(c, (BlockKind)Block[i]));
                         if (Door[i]) w.SetDoor(c);
                         if (Tree[i]) w.SetExtraCost(c, 1.5f);
                     }

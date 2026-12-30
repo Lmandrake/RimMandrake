@@ -42,7 +42,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
                        Open(-1, 0) && fx <= WallMount.SideBevel + tol || Open(1, 0) && 1 - fx <= WallMount.SideBevel + tol ||
                        Math.Min(Math.Min(fx, 1 - fx), Math.Min(fz, 1 - fz)) <= CordBuilder.PastFaceDepth + tol;
             }
-            bool In(V2 p) => OnFace(p) || w.Machines.Any(m => p.X >= m.X0 && p.X < m.X0 + m.W && p.Z >= m.Z0 && p.Z < m.Z0 + m.H);
+            // (a cord under a tank, a statue or other cover runs on to the middle of its edge cell: CordBuilder.UnderCoverDepth)
+            bool In(V2 p) => OnFace(p) || w.BlockAt(p.Floor) == BlockKind.Cover || w.Machines.Any(m => p.X >= m.X0 && p.X < m.X0 + m.W && p.Z >= m.Z0 && p.Z < m.Z0 + m.H);
             int a = 0, b = pts.Count - 1;
             while (a < b && In(pts[a])) a++;
             while (b > a && In(pts[b])) b--;

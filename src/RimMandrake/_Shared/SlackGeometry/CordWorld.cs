@@ -5,8 +5,10 @@ using System.Collections.Generic;
 // _Shared/SlackGeometry (hose port step 1): linked by GimmeSomeSlack AND FlowWorks; top-level types INTERNAL (see DrawOrder.cs).
 namespace RimMandrake.Shared.Slack
 {
-    /// <summary>What makes a conduit cell (or any cell) unwalkable; picks the stub look (design §8.7.3).</summary>
-    internal enum BlockKind : byte { None = 0, Wall = 1, Rock = 2, Water = 3, Device = 4, Hidden = 5 }
+    /// <summary>What makes a conduit cell (or any cell) unwalkable; picks the stub look (design §8.7.3).
+    /// Cover: an impassable building that is no wall, no rock and no powered machine (a tank, a statue, large furniture): a
+    /// cord runs in under its edge and out at the other side, with no fitting (GimmeSomeSlack, Core/SnapshotBlock.cs).</summary>
+    internal enum BlockKind : byte { None = 0, Wall = 1, Rock = 2, Water = 3, Device = 4, Hidden = 5, Cover = 6 }
 
     internal enum MachineKind { Source, Battery, Consumer, Lamp, Transmitter }
 

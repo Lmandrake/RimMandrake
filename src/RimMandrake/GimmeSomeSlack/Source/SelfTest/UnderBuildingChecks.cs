@@ -1,0 +1,180 @@
+// RIMMANDRAKE_GIMME_SOME_SLACK_DRAWS_A_WALL_PLATE_WHERE_A (the user, ArchBig, 2026-12-29: "What is that dark black thing coming out of a hole
+// in the center of this image at S10? I think it might be a gimme some slack cable and a wall plate?"). A power conduit ran under a
+// FlowWorks liquid tank (2x1, impassable, no power comp); the snapshot read every such building as a wall, so the cord wore a wall
+// plate on the open floor below the tank. The promises, each a check below:
+//   plate    a wall plate stands only on a real wall, and a rock hole only on rock
+//   under    a cord that runs under any other impassable building goes out of sight under its edge and comes out on the other side: no
+//            plate, no hole, no box, no loose or sparking end, the same when its run ENDS under the building
+//   real     "real wall" and "rock" are read from what the building is; walls and embrasures of other mods stay walls
+// Can fail: --under-building-old runs every scene with the rule as it was, and must go red.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimMandrake.GimmeSomeSlack.Core;
+using RimMandrake.Shared.Slack;
+
+namespace RimMandrake.GimmeSomeSlack.SelfTest
+{
+    internal static class UnderBuildingChecks
+    {
+        private static void Check(bool ok, string msg) => Program.Check(ok, "under-building: " + msg);
+
+        /// <summary>The facts of a building's def that the adapter reads (CordWorldAdapter.KindAt).</summary>
+        private struct Def
+        {
+            public string Name; public bool GameWall, Roof, Linked, RockLink, WallLink, Natural, Smoothed, Power; public float Fill;
+            public BlockKind? Kind(bool oldRule)
+            {
+                if (oldRule) return Natural ? BlockKind.Rock : Power ? BlockKind.Device : BlockKind.Wall;
+                return SnapshotBlock.Of(false, true, SnapshotBlock.RealRock(Natural, Roof, RockLink, WallLink, Smoothed), Power, false, false, false,
+                                        SnapshotBlock.RealWall(GameWall, Roof, Fill, Linked));
+            }
+        }
+
+        private static readonly Def Tank = new Def { Name = "RM_LiquidTank", Fill = 1f };
+        private static readonly Def Wall = new Def { Name = "Wall", GameWall = true, Roof = true, Fill = 1f, Linked = true, RockLink = true, WallLink = true };
+
+        /// <summary>Facts read from the def capture of the full mod list (605 impassable buildings, 2026-12-27).</summary>
+        private static readonly (Def d, BlockKind want)[] Defs =
+        {
+            (Tank, BlockKind.Cover), (Wall, BlockKind.Wall),
+            (new Def { Name = "GravshipHull", Roof = true, Fill = 1f, Linked = true, RockLink = true, WallLink = true }, BlockKind.Wall),
+            (new Def { Name = "RH_HESCO_Wall_Embrasure", Roof = true, Fill = 0.8f, Linked = true, RockLink = true, WallLink = true }, BlockKind.Wall),
+            (new Def { Name = "RH_Bunker_Wall_Embrasure", Roof = true, Fill = 0.85f, Linked = true, RockLink = true, WallLink = true }, BlockKind.Wall),
+            (new Def { Name = "RH_Blast_T_Wall (links with its own kind)", Roof = true, Fill = 1f, Linked = true }, BlockKind.Wall),
+            (new Def { Name = "MUS_SpaceBase_Module (the game calls it a wall)", GameWall = true, Roof = true, Fill = 1f }, BlockKind.Wall),
+            (new Def { Name = "SmoothedGranite", Roof = true, Fill = 1f, Linked = true, RockLink = true, Smoothed = true }, BlockKind.Wall),
+            (new Def { Name = "Granite", Natural = true, Roof = true, Fill = 1f, Linked = true, RockLink = true }, BlockKind.Rock),
+            (new Def { Name = "CollapsedRocks", Roof = true, Fill = 1f, RockLink = true }, BlockKind.Rock),
+            (new Def { Name = "RM_BrineDeposit_Tekk", Roof = true, Fill = 1f, Linked = true, RockLink = true }, BlockKind.Rock),
+            (new Def { Name = "guy762_PoweredWall_ImpBaseA", Roof = true, Fill = 1f, Linked = true, RockLink = true, WallLink = true, Power = true }, BlockKind.Device),
+            (new Def { Name = "GeothermalGenerator", Fill = 1f, Power = true }, BlockKind.Device),
+            (new Def { Name = "Vent", Fill = 1f }, BlockKind.Cover),
+            (new Def { Name = "AncientLargeContainer", Fill = 1f }, BlockKind.Cover),
+            (new Def { Name = "LargeThruster (holds a roof, links to nothing)", Roof = true, Fill = 1f }, BlockKind.Cover),
+            (new Def { Name = "PitGate", Roof = true, Fill = 0f }, BlockKind.Cover),
+            (new Def { Name = "RH2_ChainLink_Fence (links, holds no roof)", Fill = 0.2f, Linked = true }, BlockKind.Cover),
+        };
+
+        private static Cell Add(Cell a, Cell d, int k = 1) => new Cell(a.X + d.X * k, a.Z + d.Z * k);
+
+        /// <summary>A battery, a straight run along <paramref name="d"/> that meets a building at (15,15), and with
+        /// <paramref name="through"/> goes on under all of it and 4 cells beyond to a lamp; else it ends in the building's first cell.
+        /// <paramref name="along"/>: the 2x1 building's long side lies along the run (two cells under it), else across it.</summary>
+        private static CordWorld Scene(Cell d, bool through, bool along, BlockKind kind, out List<Cell> body, bool beside = false)
+        {
+            var w = new CordWorld(32, 32);
+            Cell c = new Cell(15, 15), side = new Cell(-d.Z, d.X);
+            body = new List<Cell> { c, along ? Add(c, d) : Add(c, side) };
+            foreach (Cell b in body) w.SetBlocked(b, kind);
+            for (int k = -6; k <= 0; k++) w.SetConduit(Add(c, d, k));
+            Cell bat = Add(c, d, -7);
+            w.SetBlocked(bat, BlockKind.Device);
+            w.Machines.Add(new MachineInfo { Id = "bat", Kind = MachineKind.Battery, X0 = bat.X, Z0 = bat.Z, Hookups = new List<Cell> { Add(c, d, -6) } });
+            if (through)
+            {
+                int deep = along ? 2 : 1;
+                for (int k = 1; k < deep + 4; k++) w.SetConduit(Add(c, d, k));
+                Cell lamp = Add(c, d, deep + 4);
+                w.SetBlocked(lamp, BlockKind.Device);
+                w.Machines.Add(new MachineInfo { Id = "lamp", Kind = MachineKind.Consumer, X0 = lamp.X, Z0 = lamp.Z, Hookups = new List<Cell> { Add(c, d, deep + 3) } });
+            }
+            if (beside)
+            {
+                // a heater two cells off the building's flank, hooked to the conduit UNDER it
+                Cell h = Add(c, new Cell(-side.X, -side.Z), 3);
+                w.SetBlocked(h, BlockKind.Device);
+                w.Machines.Add(new MachineInfo { Id = "heater", Kind = MachineKind.Consumer, X0 = h.X, Z0 = h.Z, Hookups = new List<Cell> { c } });
+            }
+            return w;
+        }
+
+        private static double Outside(List<Cell> body, V2 p) =>
+            body.Min(c => Math.Max(0, Math.Max(Math.Max(c.X - p.X, p.X - (c.X + 1)), Math.Max(c.Z - p.Z, p.Z - (c.Z + 1)))));
+
+        /// <summary>What is wrong at the building: a fitting or fray on it or beside it, a loose or sparking end there, and too few cords that go under it.</summary>
+        private static List<string> Faults(CordWorld w, List<LaidPiece> ps, List<Cell> body, int want)
+        {
+            var bad = new List<string>();
+            foreach (LaidPiece p in ps)
+            {
+                foreach (CordDecal x in p.Decals)
+                    if (Outside(body, x.Pos) < 0.6) bad.Add($"{x.Kind} at {x.Pos}");
+                foreach (CordEnd x in p.Ends)
+                    if (Outside(body, x.Tip) < 0.6) bad.Add($"a sparking or loose end at {x.Tip}");
+            }
+            var faces = new HashSet<string>();
+            foreach (CordStrand s in ps.SelectMany(p => p.Strands))
+                foreach (bool start in new[] { true, false })
+                {
+                    if (s.Pts == null || s.Pts.Count < 3) continue;
+                    var q = new List<V2>(s.Pts);
+                    if (start) q.Reverse();
+                    V2 tip = q[q.Count - 1];
+                    double o = Outside(body, tip);
+                    if (o > 0.6) continue;
+                    if (o > 0) { bad.Add($"a cord stops {o:0.00} short of the building at {tip}"); continue; }
+                    int i = q.Count - 1;
+                    while (i > 0 && Outside(body, q[i]) <= 0) i--;
+                    if (i == 0) continue;
+                    // the face line it crosses, how deep it goes and how square it goes in
+                    V2 last = q[i], run = tip - last;
+                    bool x = Math.Abs(run.X) > Math.Abs(run.Z);
+                    double deep = x ? Math.Abs(tip.X - Math.Round(last.X)) : Math.Abs(tip.Z - Math.Round(last.Z));
+                    double off = Math.Atan2(x ? Math.Abs(run.Z) : Math.Abs(run.X), x ? Math.Abs(run.X) : Math.Abs(run.Z)) * 180 / Math.PI;
+                    if (deep < 0.4) bad.Add($"a cord goes only {deep:0.00} under the edge at {tip}");
+                    if (off > 20) bad.Add($"a cord goes in {off:0} degrees off square at {last}");
+                    faces.Add(Math.Round(last.X) + "," + Math.Round(last.Z) + (x ? "x" : "z"));
+                }
+            if (faces.Count != want) bad.Add($"cords go under it at {faces.Count} faces, want {want}");
+            return bad;
+        }
+
+        public static void Run(bool oldRule = false)
+        {
+            foreach ((Def d, BlockKind want) in Defs)
+            {
+                BlockKind? got = d.Kind(oldRule);
+                Check(got == want, $"real: {d.Name} reads {got}, want {want}");
+            }
+            BlockKind tank = Tank.Kind(oldRule).Value, wall = Wall.Kind(oldRule).Value;
+            int scenes = 0, red = 0, sampled = 0, plates = 0, plateWant = 0;
+            var msg = new List<string>();
+            foreach (Cell d in Cell.Dirs4)
+                foreach (PileArt pile in new[] { PileArt.Junctions, PileArt.Strips })
+                    foreach (bool live in new[] { true, false })
+                        for (ulong seed = 1; seed <= 4; seed++)
+                        {
+                            List<LaidPiece> Lay(CordWorld w) => new CordBuilder().Build(w, new BuildOptions { Pile = pile, Seed = seed }, c => live);
+                            void Read(string name, CordWorld w, List<Cell> body, int want)
+                            {
+                                scenes++;
+                                List<string> f = Faults(w, Lay(w), body, want);
+                                if (f.Count == 0) return;
+                                red++;
+                                if (msg.Count < 8) msg.Add($"{name} dir {d} {pile} live {live} seed {seed}: {string.Join("; ", f.Take(3))}");
+                            }
+                            foreach (bool along in new[] { false, true })
+                            {
+                                CordWorld t = Scene(d, true, along, tank, out List<Cell> body);
+                                Read("through" + (along ? " lengthwise" : ""), t, body, 2);
+                                CordWorld e = Scene(d, false, along, tank, out body);
+                                Read("ends under" + (along ? " lengthwise" : ""), e, body, 1);
+                            }
+                            CordWorld h = Scene(d, false, false, tank, out List<Cell> hb, true);
+                            Read("a machine fed from under it", h, hb, 2);
+                            // the control: a real wall keeps its plate or outlet on both faces, and where a run ends in it
+                            foreach (bool through in new[] { true, false })
+                            {
+                                sampled++;
+                                CordWorld v = Scene(d, through, false, wall, out _);
+                                plateWant += through ? 2 : 1;
+                                plates += Lay(v).SelectMany(p => p.Decals).Count(x => x.Kind == DecalKind.StubWall || x.Kind == DecalKind.WallOutlet);
+                            }
+                        }
+            Check(red == 0, $"under: {red}/{scenes} scenes show something at the building's edge: " + string.Join(" | ", msg));
+            Check(plates == plateWant, $"plate: a real wall wears {plates} plates and outlets over {sampled} scenes, want {plateWant}");
+            Console.WriteLine($"  under-building{(oldRule ? " (old rule)" : "")}: {scenes} scenes, {red} with a fault; {plates}/{plateWant} wall plates kept on real walls");
+        }
+    }
+}

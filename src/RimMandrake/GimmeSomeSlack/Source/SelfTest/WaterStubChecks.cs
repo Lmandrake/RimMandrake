@@ -21,6 +21,10 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return water ? BlockKind.Water : BlockKind.Wall;
         }
 
+        /// <summary>The production rule on ground with no building: the last two facts are the building's.</summary>
+        private static BlockKind? NewRule(bool walkable, bool hasEdifice, bool rock, bool powered, bool water, bool impassable) =>
+            SnapshotBlock.Of(walkable, hasEdifice, rock, powered, water, impassable, false, false);
+
         private delegate BlockKind? Rule(bool walkable, bool hasEdifice, bool rock, bool powered, bool water, bool impassable);
 
         /// <summary>swim: FlowWorks deep swim on (deep water walkable on the path grid); deepDef: the water's def is Impassable.</summary>
@@ -51,17 +55,17 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(oldVanilla == 2, $"old rule, no swim (the 2026-10-16 PASS): {oldVanilla} water stubs, want 2");
             int oldSwim = WaterStubs(Canal(OldRule, true, true));
             Check(oldSwim == 0, $"can-fail: old rule with deep-water swim on reads the canal as ground ({oldSwim} water stubs, want 0)");
-            int newSwim = WaterStubs(Canal(SnapshotBlock.Of, true, true));
+            int newSwim = WaterStubs(Canal(NewRule, true, true));
             Check(newSwim == 2, $"swimmable deep water still buries the waterproof run ({newSwim} water stubs, want 2)");
-            int newVanilla = WaterStubs(Canal(SnapshotBlock.Of, false, true));
+            int newVanilla = WaterStubs(Canal(NewRule, false, true));
             Check(newVanilla == 2, $"no swim: unchanged, {newVanilla} water stubs, want 2");
-            int shallow = WaterStubs(Canal(SnapshotBlock.Of, false, false));
+            int shallow = WaterStubs(Canal(NewRule, false, false));
             Check(shallow == 0, $"walkable shallow water (def passable) stays ground: {shallow} water stubs, want 0");
 
-            Check(SnapshotBlock.Of(true, true, false, false, true, true) == null, "a walkable edifice on deep water keeps the old answer (ground)");
-            Check(SnapshotBlock.Of(false, true, true, false, true, true) == BlockKind.Rock, "rock edifice on water is Rock");
-            Check(SnapshotBlock.Of(false, false, false, false, false, true) == BlockKind.Wall, "impassable dry terrain is Wall");
-            Check(SnapshotBlock.Of(true, false, false, false, false, false) == null, "walkable dry ground is open");
+            Check(NewRule(true, true, false, false, true, true) == null, "a walkable edifice on deep water keeps the old answer (ground)");
+            Check(NewRule(false, true, true, false, true, true) == BlockKind.Rock, "rock edifice on water is Rock");
+            Check(NewRule(false, false, false, false, false, true) == BlockKind.Water, "impassable dry terrain with no building is met at its edge as water is (no wall plate on it)");
+            Check(NewRule(true, false, false, false, false, false) == null, "walkable dry ground is open");
         }
     }
 }

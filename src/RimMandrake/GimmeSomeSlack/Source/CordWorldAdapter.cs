@@ -68,13 +68,30 @@ namespace RimMandrake.GimmeSomeSlack
         /// <summary>A furniture cell's route cost (a tree's is 1.5): a cord goes round a bed by up to this many cells a cell rather than in under it.</summary>
         internal const float FurnitureCost = 3f;
 
+        /// <summary>What an unfogged cell is to the cord model: the one reading of a cell, for the whole-map scan (FullBase) and the
+        /// one-cell patch (PatchCell) alike. The rules are SnapshotBlock's; this only reads the game.</summary>
+        private static BlockKind? KindAt(Map map, int idx, Building ed)
+        {
+            bool walkable = map.pathing.Normal.pathGrid.WalkableFast(idx);
+            // GSS_WATER_STUB_FIX_PASSED_LAST_WEEK: deep water is Water even when a swim mod (FlowWorks R12) makes the path grid walkable
+            TerrainDef t = map.terrainGrid.TerrainAt(idx);
+            bool water = t != null && t.IsWater, impassable = t != null && t.passability == Traversability.Impassable;
+            if (ed == null) return SnapshotBlock.Of(walkable, false, false, false, water, impassable, false, false);
+            ThingDef d = ed.def;
+            GraphicData gd = d.graphicData;
+            LinkFlags links = gd != null ? gd.linkFlags : LinkFlags.None;
+            bool rock = d.building != null && SnapshotBlock.RealRock(d.building.isNaturalRock, d.holdsRoof, (links & LinkFlags.Rock) != 0, (links & LinkFlags.Wall) != 0, d.IsSmoothed);
+            return SnapshotBlock.Of(walkable, true, rock,
+                ed.TryGetComp<CompPower>() != null || ConduitVisuals.IsConduitRuin(d), water, impassable, CordEntry.AtCorners(d.defName),
+                SnapshotBlock.RealWall(d.building != null && d.building.isWall, d.holdsRoof, d.fillPercent, gd != null && gd.Linked));
+        }
+
         internal static CordWorld FullBase(Map map, CordWorld into)
         {
             int w = map.Size.x, h = map.Size.z;
             CordWorld world;
             if (into != null && into.Width == w && into.Height == h) { into.Reset(); world = into; }
             else world = new CordWorld(w, h);
-            PathGrid pg = map.pathing.Normal.pathGrid;
             CellIndices ci = map.cellIndices;
             FogGrid fog = map.fogGrid;
             for (int idx = 0; idx < w * h; idx++)
@@ -84,11 +101,7 @@ namespace RimMandrake.GimmeSomeSlack
                 if (fog.IsFogged(idx)) { world.SetBlocked(cell, BlockKind.Rock); continue; }
                 Building ed = map.edificeGrid[idx];
                 if (ed is Building_Door) world.SetDoor(cell);
-                // GSS_WATER_STUB_FIX_PASSED_LAST_WEEK: deep water is Water even when a swim mod (FlowWorks R12) makes the path grid walkable
-                TerrainDef t = map.terrainGrid.TerrainAt(idx);
-                BlockKind? k = SnapshotBlock.Of(pg.WalkableFast(idx), ed != null,
-                    ed?.def.building != null && ed.def.building.isNaturalRock, ed != null && (ed.TryGetComp<CompPower>() != null || ConduitVisuals.IsConduitRuin(ed.def)),
-                    t != null && t.IsWater, t != null && t.passability == Traversability.Impassable, ed != null && CordEntry.AtCorners(ed.def.defName));
+                BlockKind? k = KindAt(map, idx, ed);
                 if (k.HasValue) world.SetBlocked(cell, k.Value);
                 else if (Furniture(ed)) { world.SetFurniture(cell); world.SetExtraCost(cell, FurnitureCost); }
             }
@@ -112,10 +125,7 @@ namespace RimMandrake.GimmeSomeSlack
                 Building ed = map.edificeGrid[idx];
                 door = ed is Building_Door;
                 furn = Furniture(ed);
-                TerrainDef t = map.terrainGrid.TerrainAt(idx);
-                k = SnapshotBlock.Of(map.pathing.Normal.pathGrid.WalkableFast(idx), ed != null,
-                    ed?.def.building != null && ed.def.building.isNaturalRock, ed != null && (ed.TryGetComp<CompPower>() != null || ConduitVisuals.IsConduitRuin(ed.def)),
-                    t != null && t.IsWater, t != null && t.passability == Traversability.Impassable, ed != null && CordEntry.AtCorners(ed.def.defName));
+                k = KindAt(map, idx, ed);
             }
             bool tree = false, linear = false;
             List<Thing> things = map.thingGrid.ThingsListAtFast(idx);

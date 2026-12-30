@@ -69,6 +69,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (sd >= 0) return SceneDump.Run(args[sd + 1], args[sd + 2]);
             int slc = Array.IndexOf(args, "--slope-census");
             if (slc >= 0) return SceneDump.Census(args[slc + 1], slc + 2 < args.Length && int.TryParse(args[slc + 2], out int scn) ? scn : 120);
+            // UnderBuildingChecks.cs: --under-building-old runs its scenes by the rule before 2026-12-29, which must go red
+            if (args.Contains("--under-building-only") || args.Contains("--under-building-old")) { UnderBuildingChecks.Run(args.Contains("--under-building-old")); Console.WriteLine($"{checks - fails}/{checks} checks passed (under building only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--slideunder-only")) { CordSlideUnderChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (slideunder only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--shock-only")) { ShockRuleChecks.Run(); ShockSwitchChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (shock only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--live-sweep-only")) { LiveEndSweepChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (live end sweep only)"); return fails == 0 ? 0 : 1; }
@@ -244,6 +246,7 @@ TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIR
             CordEndKindChecks.Run(scenes); // RIMMANDRAKE_FIX_SLACK_CORD_ENDS_OWNER_CAUGHT_TWO (owner look 2026-11-16): CordEndKindChecks.cs
             JunctionStripChecks.Run();     // d_modern_junction_strip (owner 2026-11-05): JunctionStripChecks.cs
             WaterStubChecks.Run();         // GSS_WATER_STUB_FIX_PASSED_LAST_WEEK (bridge run 1 2026-10-23): WaterStubChecks.cs
+            UnderBuildingChecks.Run();     // RIMMANDRAKE_GIMME_SOME_SLACK_DRAWS_A_WALL_PLATE_WHERE_A (the user, 2026-12-29): UnderBuildingChecks.cs
             RebuildPerDigChecks.Run();     // GSS_SNAPSHOT_MEASURE_REBUILD_PER_DIG (live 2026-10-26): RebuildPerDigChecks.cs
             SliceGateChecks.Run();         // GSS_PLAN_FIX_SECOND_PER_FULL_BUILD + far-dig gate (live round 4): SliceGateChecks.cs
             RebuildTailChecks.Run();       // GSS_SLICE_FIX_LONE_REBUILD_HITS_140MS (live round 7): RebuildTailChecks.cs
