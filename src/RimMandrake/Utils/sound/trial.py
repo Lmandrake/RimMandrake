@@ -36,6 +36,9 @@ LEVEL = -20.0       # every clip's loudest 0.4 s, in LUFS. The sharpest clip pea
 PEAK_MAX = -1.0     # dBFS
 KINDS = ("trial", "refused", "base")
 UNIT = "rm-sound-trial-page"
+# budget: danger=a hung systemctl, ffmpeg or window opener holds the command or the message for good; longest=13 s
+# (open_front.py, whose own wait ends at 30 s). A plain number: the copy of this file in DEST has no time_budget.py
+CALL_S = 600
 
 
 # ---- the result (the table of the design page) ----------------------------------------------------------------
@@ -184,7 +187,7 @@ class Trial:
         words = "The user finished the six-minute sound trial. " + " ".join(r["lines"]) + " NEXT: " + r["next"] + \
                 f" Read {self.dir}/result.json"
         p = subprocess.run([sys.executable, self.key["door"], "say", words, "--who", "SOUND-TRIAL", "--no-ledger"],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, timeout=CALL_S)
         print(f"told the Conductor: exit {p.returncode} {(p.stdout + p.stderr).strip()[-300:]}", flush=True)
 
 
@@ -258,11 +261,11 @@ def open_page(folder, show=True):
     key = read_json(folder / "key.json")
     port = key["port"]
     if not answers_at(port, key["id"]):
-        subprocess.run(["systemctl", "--user", "stop", UNIT], capture_output=True)
+        subprocess.run(["systemctl", "--user", "stop", UNIT], capture_output=True, timeout=CALL_S)
         p = subprocess.run(["systemd-run", "--user", "--collect", "--unit", UNIT, "-p", "Restart=on-failure",
                             "-p", f"StandardOutput=append:{folder}/serve.log", "-p", f"StandardError=append:{folder}/serve.log",
                             "/usr/bin/python3", str(folder / "trial.py"), "serve", str(folder), "--port", str(port)],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, timeout=CALL_S)
         for _ in range(100):
             if p.returncode or answers_at(port, key["id"]):
                 break
@@ -273,13 +276,14 @@ def open_page(folder, show=True):
     print(f"served: http://localhost:{port}/")
     if not show:
         return 0
-    return subprocess.run([sys.executable, str(HERE.parent / "open_front.py"), f"http://localhost:{port}/"]).returncode
+    return subprocess.run([sys.executable, str(HERE.parent / "open_front.py"), f"http://localhost:{port}/"],
+                          timeout=CALL_S).returncode
 
 
 # ---- the build ------------------------------------------------------------------------------------------------
 
 def ffmpeg(*args):
-    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-nostats", *args], capture_output=True)
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-nostats", *args], capture_output=True, timeout=CALL_S)
     if p.returncode:
         raise RuntimeError(p.stderr.decode(errors="replace").strip()[-400:])
     return p

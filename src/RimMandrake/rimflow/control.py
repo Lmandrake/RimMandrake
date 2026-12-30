@@ -2597,6 +2597,7 @@ NOT_PIPELINE = {
     "Utils/timers_guard.py": "re-arms a paused timer (no model)",
     "Utils/clone_mem_probe.py": "a memory-probe scope (no model)",
     "Utils/design_triage.py": "the web server of one review page (no model)",
+    "Utils/sound/trial.py": "the web server of the sound trial's page (no model)",
     "Utils/door_cgroup.py": "a publish door check's transient cgroup scope (no model)",
     "Utils/nomad_game.py": "the keeper of one start of the test game on Nomad (no model)",
     "Utils/idle_play/fill.py": "a lane of long plays on one idle headless game (no model); its tick asks family idle_play itself",

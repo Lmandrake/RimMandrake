@@ -20,7 +20,7 @@ refused in September, and 6 come from the base game. The planted 12 show whether
 - **table-of-the-design.** The result follows the table of the design page: 2 or more missed refused clips, or 2 or more
   marked base game clips, give no reading; otherwise 9 or fewer marked is good, 10 to 17 is cards, 18 or more is wrong.
 - **range-is-exact.** The range of the true share is the 95% Clopper-Pearson range, as on the design page.
-- **page-never-learns-the-plants.** The server gives the page names, lines and sounds. It refuses `key.json` and
+- **page-never-learns-the-plants.** The server gives the page names, lines and sounds. The server refuses `key.json` and
   `result.json`, and it sends the result only after the last clip.
 - **press-counts-for-its-clip.** A press while a clip plays, or in the second after its end, marks that clip once. A held
   or repeated key adds nothing. The page names the clip that it marked.
@@ -36,8 +36,8 @@ refused in September, and 6 come from the base game. The planted 12 show whether
 - **broken-files-named.** `build` names each file that is silent, has a hole or is clipped, and exits 1.
 - **plants-stand-apart.** The first three clips are not planted, and no two planted clips follow each other.
 - **answers-are-not-overwritten.** `build` refuses a folder that holds answers.
-- **end-tells-the-conductor.** When the last clip is over, the server writes `result.json` and puts one line in the
-  Conductor's message inbox (`owner_door.py`), once, when the build named that program (`--door`).
+- **end-tells-the-conductor.** When the last clip is over, the server writes `result.json`. When the build named
+  the program `owner_door.py` (`--door`), the server also puts one line in the Conductor's message inbox, once.
 
 ## DOES NOT SURVIVE (not promised)
 
