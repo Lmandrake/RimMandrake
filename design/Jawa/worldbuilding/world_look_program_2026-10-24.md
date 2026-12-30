@@ -128,6 +128,10 @@ options below are pass 1 only. **This section is INCOMPLETE as a 3x2.**
 (a) reads the biggest and costs the most. (b) is the fastest test of "big". **Pick: prototype (b) offline, then
 decide** between (a) and (b) on renders.
 
+The game draws (b) today: `RM_WorldPeaks.cs` puts one stamp on each hilly tile. (a) was never built. Offline pictures
+of (a), and the four directions for a new look of the whole map, are in
+`design/specs/2026-12-29-world-map-look/NOTES.md`; the user has not picked a direction yet.
+
 **Decal LOD:**
 
 - (a) Material alpha set per frame from altitude.
