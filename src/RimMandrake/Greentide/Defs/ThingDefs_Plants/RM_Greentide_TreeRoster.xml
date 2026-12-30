@@ -109,7 +109,7 @@
   <ThingDef ParentName="TreeBase">
     <defName>RM_Mourvel</defName>
     <label>mourvel</label>
-    <description>The brief's "willow-like canopy" taken literally, and then further: a low wide dome whose entire outer surface is hanging cord-like leaf strands that reach the mud, so the tree is a room with walls. Bark violet-black, strands blue-green. Nothing is visible through it — the Greentide's one true concealment tree.</description>
+    <description>A low, wide dome of a tree whose leaves are long blue-green cords, hanging all the way down to the mud. Push through them and there is a room inside, with a violet-black trunk for a pillar and green walls on every side.</description>
     <graphicData>
       <texPath>Things/Plant/RM_Mourvel/RM_Mourvel_a</texPath>
       <graphicClass>Graphic_Random</graphicClass>
