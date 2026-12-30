@@ -132,20 +132,46 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return bad;
         }
 
-        /// <summary>The conduit run under the building where no cord lies: a middle of a covered conduit cell, or of the step between two, that
-        /// is further than 0.08 from every strand. Its art may leave that part of its footprint bare, and a cut cord end shows there
-        /// (live, ArchSmall 2026-12-29: FlowWorks' tank is 2x2 and draws one cell high; the shot along its south row showed both ends).</summary>
+        /// <summary>Covered conduit centres and steps need cord all the way across, even where the art leaves the footprint bare.</summary>
         private static List<string> Bare(CordWorld w, List<LaidPiece> ps, List<Cell> body)
         {
-            var want = new List<V2>();
+            var strands = ps.SelectMany(p => p.Strands).Where(s => s.Pts != null).Select(s => s.Pts).ToList();
+            var bad = new List<string>();
             foreach (Cell c in body.Where(w.IsConduit))
             {
-                want.Add(c.Centre);
+                if (!strands.Any(pts => pts.Any(p => V2.Dist(p, c.Centre) <= 0.08)))
+                    bad.Add($"no cord at {c.Centre} under it");
                 foreach (Cell d in new[] { new Cell(1, 0), new Cell(0, 1) })
-                    if (body.Contains(Add(c, d)) && w.IsConduit(Add(c, d))) want.Add(c.Centre + new V2(d.X, d.Z) * 0.5);
+                {
+                    Cell next = Add(c, d);
+                    if (body.Contains(next) && w.IsConduit(next) && !CoversStep(strands, c.Centre, d.X != 0))
+                        bad.Add($"a gap in the cord from {c.Centre} to {next.Centre} under it");
+                }
             }
-            var pts = ps.SelectMany(p => p.Strands).Where(s => s.Pts != null).SelectMany(s => s.Pts).ToList();
-            return want.Where(q => !pts.Any(p => V2.Dist(p, q) <= 0.08)).Select(q => $"no cord at {q} under it").ToList();
+            return bad;
+        }
+
+        private static bool CoversStep(List<List<V2>> strands, V2 centre, bool east)
+        {
+            // Project segments along the conduit. The two edge tucks can meet at the shared face.
+            var spans = new List<(double start, double end)>();
+            foreach (List<V2> pts in strands)
+                for (int i = 1; i < pts.Count; i++)
+                {
+                    V2 a = pts[i - 1] - centre, b = pts[i] - centre;
+                    if (Math.Abs(east ? a.Z : a.X) > 0.08 || Math.Abs(east ? b.Z : b.X) > 0.08) continue;
+                    double u = east ? a.X : a.Z, v = east ? b.X : b.Z;
+                    spans.Add((Math.Min(u, v), Math.Max(u, v)));
+                }
+            const double epsilon = 0.001;
+            double covered = 0;
+            foreach (var span in spans.OrderBy(s => s.start))
+            {
+                if (span.start > covered + epsilon) break;
+                covered = Math.Max(covered, span.end);
+                if (covered >= 1 - epsilon) return true;
+            }
+            return false;
         }
 
         /// <summary>A 2x2 building with a run that turns under it (a branch too with <paramref name="tee"/>), a battery at one end and a lamp at each other.</summary>
@@ -188,6 +214,28 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return plates.Count == (through ? 2 : 1) && entry == 1 && exit == (through ? 1 : 0);
         }
 
+        private static void BrokenCoverRun()
+        {
+            var w = new CordWorld(32, 32);
+            var body = new List<Cell> { new Cell(15, 15), new Cell(16, 15) };
+            foreach (Cell c in body)
+            {
+                w.SetBlocked(c, BlockKind.Cover);
+                w.SetConduit(c);
+            }
+            CordStrand Strand(params double[] xs) =>
+                new CordStrand { Pts = xs.Select(x => new V2(x, 15.5)).ToList() };
+            var piece = new LaidPiece();
+            piece.Strands.Add(Strand(14.3, 14.9, 15.5));
+            piece.Strands.Add(Strand(16.5, 17.1, 17.7));
+            piece.Strands.Add(Strand(15.95, 16.0));
+            var pieces = new List<LaidPiece> { piece };
+            Check(Faults(w, pieces, body, 2).Count == 0, "whole fixture keeps both edge tucks");
+            Check(Bare(w, pieces, body).Count > 0, "whole: can fail on a gap between covered cell centres");
+            piece.Strands[2] = Strand(15.5, 16.0, 16.5);
+            Check(Bare(w, pieces, body).Count == 0, "whole: a continuous covered step passes");
+        }
+
         private static void CoverTrim()
         {
             var w = new CordWorld(20, 20);
@@ -208,6 +256,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         public static void Run(bool oldRule = false)
         {
             CoverTrim();
+            BrokenCoverRun();
             var entryPlate = new CordDecal(DecalKind.StubWall, new V2(15.05, 15.5), 0, 1);
             Check(!WallFaces(new List<CordDecal> { entryPlate, entryPlate }, new Cell(15, 15), new Cell(1, 0), true),
                 "can fail: two entry plates leave the exit bare");

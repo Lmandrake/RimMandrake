@@ -103,11 +103,12 @@ def main(argv=None):
         r = B.call("jawa/build_batch", ops=V.ops(defname, cells), faction="player", wipeExisting=False, **kw)
         built[key] = {"survived": r.get("survived"), "failed": r.get("failed"), "error": r.get("error") or r.get("message")}
 
-    def settle():
+    def settle(*, rebuild):
         B.call("jawa/map_commit")
         B.ticks(2)
-        B.probe("rebuild")
-        B.ticks(2)
+        if rebuild:
+            B.probe("rebuild")
+            B.ticks(2)
         time.sleep(1.0)  # wait-for: the frames that redraw the map sections after the rebuild; the shots read them
 
     for n, s in S.items():
@@ -119,9 +120,10 @@ def main(argv=None):
             for d in sorted({d for d, _ in s["over"]}):
                 build(n + "." + d, d, [c for q, c in s["over"] if q == d], "Steel" if d == "Wall" else None)
     B.call("rimworld/jump_camera_to_cell", x=X + 12, z=Z + 7)
-    settle()
+    settle(rebuild=True)
     build("tank_end." + TANK, TANK, [S["tank_end"]["over"][0][1]])
-    settle()
+    # Keep the late placement on the incremental path so a missed update stays visible.
+    settle(rebuild=False)
     rc = B.probe("rect:%s,200000" % r4)
     if not rc.get("success") or not rc.get("nodes"):
         return finish("COULD NOT LOOK", "the rect census gave no nodes: %s" % str(rc)[:300], 3)
