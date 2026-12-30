@@ -339,7 +339,7 @@ namespace RimMandrake.Biomes
             {
                 bool ready = RM_WorldLooks.Ready(l.key);
                 GUI.color = ready ? Color.white : Color.gray;
-                if (list.RadioButton(l.label + ": " + l.blurb, was == l.key && ready, 0f,
+                if (list.RadioButton(l.label + ": " + l.blurb + (ready ? "" : RM_WorldLooks.CanDraw ? " (Not here yet: its pictures are not in this version.)" : " (Needs RimWorld 1.7.)"), was == l.key && ready, 0f,
                         ready ? "Looks only: tiles, borders, roads, rivers and landmarks stay as they are. The planet redraws at once."
                               : RM_WorldLooks.CanDraw ? "The pictures of this look are not in this version of the mod." : "Needs RimWorld 1.7.") && ready)
                     RM_BiomesSettings.worldMapLook = l.key;

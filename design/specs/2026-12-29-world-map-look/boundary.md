@@ -22,6 +22,19 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - `Textures/World/Looks` of the repo ships as `WorldLooks/<Look>/` of the mod, outside `Textures/`: the game takes in each file of a
   `Textures/` folder at start. `landform_sheets.json` ships as `WorldLooks/landforms.xml`.
 
+## What it costs (measured 2026-12-29, ArchSmall, RTX 5080, window 2494x1658, the save of our planet, 12 pictures in each look)
+
+| look | pictures in video memory | video memory of the game | one redraw of the planet | GPU time of one frame: Fever Wood, Scald coast, whole globe |
+|---|---|---|---|---|
+| Today | 0 | 1087 MB | not taken | 0.56 to 0.60, 0.54 to 0.58, 0.58 ms |
+| From orbit | 50.7 MB | 1087 MB | 86 to 270 ms (the first one 439 ms) | 0.93 to 1.04, 0.90 to 1.00, 0.79 to 0.81 ms |
+| Low sun | 50.7 MB | 1151 MB | 78 to 270 ms | 1.09 to 1.16, 1.12 to 1.16, 0.93 to 1.01 ms |
+
+- The game takes video memory in blocks of 64 MB and more, so the pictures of From orbit fitted in room that it had. After Today was chosen
+  again, the number was 1087 MB again.
+- A frame at 60 pictures a second has 16.7 ms. A look adds about half a millisecond.
+- A look with all its pictures (24 grounds, 2 ranges, 5 sheets) takes about 106 MB. Only the chosen look takes it.
+
 ## ACCEPTS
 
 - Mod Settings of Baroque Biomes, "World map look": `worldMapLook` = `Today` or the key of a look. It ships as `Orbit`: a judge that did not
