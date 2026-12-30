@@ -347,7 +347,9 @@ class Page(unittest.TestCase):
                          (lambda: pg.evaluate("dispatchEvent(new Event('blur'))"), lambda: pg.click("#on"))):
             stop()
             was = pg.evaluate("document.body.dataset.pos")
+            clock = pg.evaluate("ctx.currentTime")
             time.sleep(2.5)                 # longer than a clip and its second
+            self.assertLess(pg.evaluate("ctx.currentTime") - clock, 0.2)        # the sound itself stands still
             self.assertEqual(was, pg.evaluate("document.body.dataset.pos"))
             self.assertIn("Paused", pg.inner_text("#why"))
             pg.keyboard.press("Backspace")
@@ -389,8 +391,9 @@ class Page(unittest.TestCase):
         self.serve()
         pg = self.open()
         self.at(pg, 1)
-        t = trial.Trial(self.dir)
-        t.save({"trial": "T1", "seq": 99, "pos": 4, "marks": [0]})
+        urllib.request.urlopen(urllib.request.Request(      # another window saves through the same server
+            f"http://127.0.0.1:{self.srv.port}/state", headers={"Content-Type": "application/json"},
+            data=json.dumps({"trial": "T1", "seq": 99, "pos": 4, "marks": [0]}).encode())).close()
         pg.keyboard.press("Space")
         pg.wait_for_selector("#go:visible")
         self.assertEqual([0], self.disk()["marks"])
