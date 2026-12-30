@@ -467,16 +467,21 @@ def working_dead(t):
             r = t.bridge_call("jawa/get_defs", defs=d)
             if t._guard() and (not r or not r.get("success") or r.get("foundCount") != 1):
                 raise ExpectationFailed("def did not load: %s -> %r" % (d, r))
-    with t.component("well_provisioned_dead_placed", toggle="wellProvisionedDeadEnabled"):
-        r = t.bridge_call("jawa/static_call", type=WD, method="ProofPlace", args="current")
-        res = str((r or {}).get("result", ""))
-        if t._guard() and ("minds=0" in res or "corpses=0" in res or not res.startswith("sites=")):
-            raise ExpectationFailed("placement short: %r" % (r,))
-    with t.component("chassis_stand_near_shard_mind", toggle="workingDeadAnimateEnabled"):
-        r = t.bridge_call("jawa/static_call", type=WD, method="ProofAnimate", args="current")
-        res = str((r or {}).get("result", ""))
-        if t._guard() and (res.startswith("standing=0 facingLight=0") or not res.startswith("standing=")):
-            raise ExpectationFailed("no chassis stood up next to a Shard-mind: %r" % (r,))
+    if not _enter_deep(t):
+        return
+    try:
+        with t.component("well_provisioned_dead_placed", toggle="wellProvisionedDeadEnabled"):
+            r = t.bridge_call("jawa/static_call", type=WD, method="ProofPlace", args="current")
+            res = str((r or {}).get("result", ""))
+            if t._guard() and ("minds=0" in res or "corpses=0" in res or not res.startswith("sites=")):
+                raise ExpectationFailed("placement short: %r" % (r,))
+        with t.component("chassis_stand_near_shard_mind", toggle="workingDeadAnimateEnabled"):
+            r = t.bridge_call("jawa/static_call", type=WD, method="ProofAnimate", args="current")
+            res = str((r or {}).get("result", ""))
+            if t._guard() and (res.startswith("standing=0 facingLight=0") or not res.startswith("standing=")):
+                raise ExpectationFailed("no chassis stood up next to a Shard-mind: %r" % (r,))
+    finally:
+        _leave_deep(t)
     with t.component("working_dead_toggles_flip", beyond_toggle=True):
         for k in ("wellProvisionedDeadEnabled", "shardMindsEnabled", "workingDeadAnimateEnabled",
                   "shardMindDroidPullEnabled"):

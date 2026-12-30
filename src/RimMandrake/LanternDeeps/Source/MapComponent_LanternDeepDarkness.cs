@@ -1,8 +1,11 @@
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using Unity.Collections;
 using UnityEngine;
 using Verse;
+using Verse.Glow;
 
 namespace RimMandrake.LanternDeeps
 {
@@ -141,6 +144,10 @@ namespace RimMandrake.LanternDeeps
 			AccessTools.Field(typeof(GlowGrid), "litGlowers") != null
 				? AccessTools.FieldRefAccess<GlowGrid, HashSet<CompGlower>>("litGlowers") : null;
 
+		private static readonly FieldInfo Lights = AccessTools.Field(typeof(GlowGrid), "lights");
+		private static readonly FieldInfo GlowPool = AccessTools.Field(typeof(GlowGrid), "glowPool");
+		private static readonly FieldInfo GlowAreas = GlowPool == null ? null : AccessTools.Field(GlowPool.FieldType, "pool");
+
 		// Is this glowing thing the cave's own light? Its natives live in that light, so it draws nothing: rock, crystal,
 		// fungus, animals, the way out. The standing Lantern is safe only while its switch says so.
 		public static bool IsNativeLight(Thing t)
@@ -160,21 +167,40 @@ namespace RimMandrake.LanternDeeps
 		// cell's own glow says nothing about a lamp: ask the lights.
 		public float BroughtLightAt(IntVec3 cell)
 		{
-			float ground = map.glowGrid.GroundGlowAt(cell);
-			HashSet<CompGlower> lit = LitGlowers?.Invoke(map.glowGrid);
-			if (ground <= 0f || lit == null)
+			GlowGrid grid = map.glowGrid;
+			HashSet<CompGlower> lit = LitGlowers?.Invoke(grid);
+			if (lit == null || lit.Count == 0 || GlowAreas == null
+				|| !(Lights?.GetValue(grid) is NativeList<GlowLight> lights) || !lights.IsCreated
+				|| !(GlowAreas.GetValue(GlowPool.GetValue(grid)) is NativeList<LocalGlowArea> areas) || !areas.IsCreated)
 			{
 				return 0f;
 			}
 			float best = 0f;
-			foreach (CompGlower g in lit)
+			for (int i = 0; i < lights.Length; i++)
 			{
-				float dist = cell.DistanceTo(g.parent.Position);
-				if (dist > g.GlowRadius || IsNativeLight(g.parent))
+				GlowLight light = lights[i];
+				if (light.isTerrain || !light.AffectedRect.Contains(cell))
 				{
 					continue;
 				}
-				best = Mathf.Max(best, RM_DeepGroundKernel.BroughtLight(ground, dist, g.GlowRadius));
+				Color32 color = areas[light.localGlowPoolIndex].colors[light.WorldToLocalIndex(in cell)];
+				float glow = Mathf.Max(color.r, Mathf.Max(color.g, color.b)) / 255f * 3.6f;
+				if (glow <= best)
+				{
+					continue;
+				}
+				foreach (CompGlower glower in lit)
+				{
+					if (glower.parent.thingIDNumber == light.id && !IsNativeLight(glower.parent))
+					{
+						best = Mathf.Min(0.5f, glow);
+						if (best >= 0.5f)
+						{
+							return best;
+						}
+						break;
+					}
+				}
 			}
 			return best;
 		}
@@ -269,8 +295,10 @@ namespace RimMandrake.LanternDeeps
 			Thing torch = ThingMaker.MakeThing(ThingDefOf.TorchLamp);
 			torch.SetFaction(Faction.OfPlayer);
 			GenSpawn.Spawn(torch, best + IntVec3.North, map);
+			map.glowGrid.GlowGridUpdate_First();
 			float with = dark.BroughtLightAt(best);
 			torch.Destroy();
+			map.glowGrid.GlowGridUpdate_First();
 			float after = dark.BroughtLightAt(best);
 			return "open=" + open + " lit=" + lit + " glow=" + bestGlow.ToString("0.00") + " caveCounts=" + worstBrought.ToString("0.00")
 				+ " torchCounts=" + with.ToString("0.00") + " afterTorch=" + after.ToString("0.00");

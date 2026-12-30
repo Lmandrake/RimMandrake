@@ -374,6 +374,7 @@ namespace RimMandrake.LanternDeeps
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
+            this.FailOn(() => !LanternDeepsSettings.shardMindDroidPullEnabled);
             Toil listen = ToilMaker.MakeToil("ListenToShardMind");
             listen.initAction = () => pawn.pather.StopDead();
             listen.tickAction = () => pawn.rotationTracker.FaceTarget(job.targetA);

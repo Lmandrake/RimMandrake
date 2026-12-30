@@ -39,5 +39,7 @@ expect("a count of zero", TERRAIN, dict(THINGS, RM_Lanternstone_Small=0, KOTOR_S
 expect("pyrinth absent", TERRAIN, without("DV_MineablePyrinth"), ["no pyrinth"])
 expect("kyber's mod not loaded", TERRAIN, dict(without("Force_CrystalFormation_Medium", "KOTOR_StygiumCrystal"),
                                                _loaded=("DV_MineablePyrinth", "RUT_MindstoneVein")), [])
-print("\n".join("FAIL " + b for b in bad) or "lanterndeeps ground judge: OK (8 caves)")
+expect("mindstone absent with its mod loaded", TERRAIN,
+       dict(without("RUT_MindstoneVein"), _loaded=("RUT_MindstoneVein",)), ["no mindstone"])
+print("\n".join("FAIL " + b for b in bad) or "lanterndeeps ground judge: OK (9 caves)")
 sys.exit(1 if bad else 0)

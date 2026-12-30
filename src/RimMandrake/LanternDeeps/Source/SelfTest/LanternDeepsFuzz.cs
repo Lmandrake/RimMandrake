@@ -275,7 +275,7 @@ namespace RimMandrake.LanternDeeps.SelfTest
                 if (got < want || got > want + Math.Max(0, ties - 1)) fails.Add($"ground: case {i}: {got} of {n} cells for a share of {share}, wanted {want}");
                 if (!v.SequenceEqual(before)) fails.Add($"ground: case {i}: the caller's values were reordered");
             }
-            void Near(string what, float got, float want) { Cases++; Steps++; if (Math.Abs(got - want) > 1e-4f) fails.Add($"ground: {what}: {got}, wanted {want}"); }
+            void Near(string what, float got, float want) { Cases++; Steps++; if (float.IsNaN(got) || Math.Abs(got - want) > 1e-4f) fails.Add($"ground: {what}: {got}, wanted {want}"); }
             Near("no cells", RM_DeepGroundKernel.ShareThreshold(new float[0], 0.7f), float.MaxValue);
             Near("lamp at the feet", RM_DeepGroundKernel.BroughtLight(0.5f, 0f, 10f), 0.5f);
             Near("lamp at half its reach", RM_DeepGroundKernel.BroughtLight(0.5f, 5f, 10f), 0.5f);

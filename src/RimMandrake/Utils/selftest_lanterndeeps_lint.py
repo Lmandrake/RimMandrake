@@ -70,6 +70,11 @@ def foreign_root(name):
 
 
 # the XML-settable fields of the vanilla bases these mods derive from (from the decompiled 1.6 source); a base not listed is unverifiable
+SCATTERER_FIELDS = {"count", "countPer10kCellsRange", "nearPlayerStart", "nearMapCenter", "minSpacing", "spotMustBeStandable",
+                             "minDistToPlayerStart", "minDistToPlayerStartPct", "minEdgeDist", "minEdgeDistPct", "extraNoBuildEdgeDist",
+                             "validators", "fallbackValidators", "allowInWaterBiome", "allowFoggedPositions", "allowRoofed",
+                             "onlyOnStartingMap", "minPollution", "allowMechanoidDatacoreReadOrLost", "isJunk", "warnOnFail"}
+
 VANILLA = {
     "CompProperties": {"compClass"},
     "GenStep": set(),
@@ -77,10 +82,10 @@ VANILLA = {
     "ThinkNode_JobGiver": {"priority"},
     # GenStep_Scatterer's public fields + GenStep_ScatterGroup.groups (decomp rw16 Verse/GenStep_Scatterer.cs, GenStep_ScatterGroup.cs).
     # allowOnWater/clearSpaceSize/minSpacingIgnoreTerrain/neverOnDamagedTerrain/terrainValidator* are GenStep_ScatterThings', not these.
-    "GenStep_ScatterGroup": {"count", "countPer10kCellsRange", "nearPlayerStart", "nearMapCenter", "minSpacing", "spotMustBeStandable",
-                             "minDistToPlayerStart", "minDistToPlayerStartPct", "minEdgeDist", "minEdgeDistPct", "extraNoBuildEdgeDist",
-                             "validators", "fallbackValidators", "allowInWaterBiome", "allowFoggedPositions", "allowRoofed",
-                             "onlyOnStartingMap", "minPollution", "allowMechanoidDatacoreReadOrLost", "isJunk", "warnOnFail", "groups"},
+    "GenStep_ScatterGroup": SCATTERER_FIELDS | {"groups"},
+    "GenStep_ScatterLumpsMineable": SCATTERER_FIELDS | {
+        "forcedDefToScatter", "forcedLumpSize", "maxValue", "useNomadicMineables",
+    },
 }
 
 

@@ -234,6 +234,16 @@ def xpath_targets(xpath, gensteps):
 
 
 def apply_op(op, gensteps, report, where):
+    success = (op.findtext("success") or "").strip()
+    result = replay_op(op, gensteps, report, where)
+    if success == "Always":
+        return True
+    if success == "Never":
+        return False
+    return not result if success == "Invert" else result
+
+
+def replay_op(op, gensteps, report, where):
     cls = op.get("Class", "")
     if cls == "PatchOperationRemove":
         xp = op.findtext("xpath") or ""
@@ -243,10 +253,10 @@ def apply_op(op, gensteps, report, where):
         report.append({"file": where, "xpath": xp.strip(), "removed": len(hits)})
         return bool(hits)
     if cls == "PatchOperationSequence":
-        ok = True
         for li in op.findall("operations/li"):
-            ok = apply_op(li, gensteps, report, where) and ok
-        return ok
+            if not apply_op(li, gensteps, report, where):
+                return False
+        return True
     if cls == "PatchOperationConditional":
         xp = op.findtext("xpath") or ""
         branch = op.find("match") if xpath_targets(xp, gensteps) else op.find("nomatch")

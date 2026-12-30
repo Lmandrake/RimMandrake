@@ -344,7 +344,14 @@ def producers_zeroed(prod, patch_path=None):
     if len(left(r0)) < 6:
         bad.append("SANITY: unpatched fixture shows only %d producer(s), want 6" % len(left(r0)))
     r1 = LX.fromstring(xml)
+    lk = r1.find("ThingDef")
+    _, deep = prod["ores"].get("LKDurasteel_Ore", (0, 0))
+    if float(deep) > 0:
+        LX.SubElement(lk, "deepCommonality").text = str(deep)
     replay(r1, LX.parse(patch_path), {"LK Mineable Resources Outer Rim"})
+    deep_after = r1.xpath('//ThingDef[defName="LKDurasteel_Ore"]/deepCommonality/text()')
+    if any(float(value) > 0 for value in deep_after):
+        bad.append("LKDurasteel_Ore deepCommonality %r after patch" % deep_after)
     bad += left(r1)
     keep = r1.xpath('//GenStepDef[defName="Asteroid"]//MineableGold/text()') + r1.xpath('//GenStepDef[defName="PreciousLump"]//li/text()')
     if keep != ["33~42", "MineableGold", "LKBeskar_Ore"]:
@@ -1055,10 +1062,17 @@ def selftest():
     assert tex_ok("Things/Item/Resource/NoSuchTex_ZZ", set()) is None
     import tempfile
     prod = {"ores": {"LKDurasteel_Ore": (0.5, 0)}, "gen": {"LKDurasteel_Ore": ["PreciousLump"]}, "kotor_scatter": 0.15}
+    deep_producer = dict(prod, ores={"LKDurasteel_Ore": (0.5, 0.25)})
     with tempfile.NamedTemporaryFile("w", suffix=".xml", delete=False) as f:
         f.write("<Patch></Patch>")
     try:
         planted = producers_zeroed(prod, f.name)
+        assert "LKDurasteel_Ore deepCommonality ['0.25'] after patch" in producers_zeroed(deep_producer, f.name)
+        with open(f.name, "w", encoding="utf-8") as fh:
+            fh.write('<Patch><Operation Class="PatchOperationReplace">'
+                     '<xpath>/Defs/ThingDef[defName="LKDurasteel_Ore"]/deepCommonality</xpath>'
+                     '<value><deepCommonality>0</deepCommonality></value></Operation></Patch>')
+        assert not any("deepCommonality" in problem for problem in producers_zeroed(deep_producer, f.name))
     finally:
         os.unlink(f.name)
     assert len(planted) >= 6, planted          # an empty patch must leave every producer standing and be named
