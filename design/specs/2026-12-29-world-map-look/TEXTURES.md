@@ -27,4 +27,4 @@ The files stand under `src/RimMandrake/BiomesShell/Textures/World/Looks/<Look>/`
 
 `WLOOK` names the work folder with the drawings (`D:\ClaudeWork\art\world-map-look-2026-12-29\work` on Archmagi; a `KEEP` file stands beside it). `TEXCONV` names `texconv.exe` of Microsoft DirectXTex.
 `method/forms.py` holds the layout, `method/atlas.py` lays the sheets, `method/pack.py` writes the DDS files, `method/check.py` reads them back.
-`method/world.pkl` (the planet of the pictures) is not in the repository; `method/world.py` makes it from the save.
+`method/world.pkl` (the planet of the pictures) is not in the repository; `method/world.py` makes it from the save `dec29b.rws` in the Saves folder of RimWorld on Archmagi.

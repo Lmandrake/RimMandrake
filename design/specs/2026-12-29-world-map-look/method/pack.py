@@ -2,9 +2,8 @@
 Ground = BC1 (no alpha), ranges and landform sheets = BC3 (alpha), full mip chain, rows bottom-up as the game's DDS reader wants them.
 These are the two formats that the game itself makes from a PNG, so nothing is lost against a PNG, and the file loads without decoding.
 TEXCONV names Microsoft's texconv.exe (DirectXTex)."""
-import sys, os, subprocess, shutil, glob
+import sys, os, subprocess, shutil, glob, argparse
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..')); OUT = REPO+'/src/RimMandrake/BiomesShell/Textures/World/Looks/'
-TC = os.environ['TEXCONV']; W = os.environ['WLOOK']
 win = lambda p: subprocess.run(['wslpath', '-w', p], capture_output=True, text=True, check=True).stdout.strip()
 def run(files, fmt, dst):
     tmp = f'{W}/dds'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp); os.makedirs(dst, exist_ok=True)
@@ -12,7 +11,9 @@ def run(files, fmt, dst):
     if r.returncode: sys.exit(r.stdout+r.stderr)
     for f in files: b = os.path.basename(f)[:-4]+'.dds'; shutil.copyfile(f'{tmp}/{b}', f'{dst}/{b}')
 if __name__ == '__main__':
-    for look in sys.argv[1:]:
+    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('look', nargs='+', choices=('Orbit', 'LowSun', 'Relief', 'Chart')); looks = ap.parse_args().look
+    TC = os.environ['TEXCONV']; W = os.environ['WLOOK']
+    for look in looks:
         s = f'{W}/ship/{look}'; g = sorted(glob.glob(s+'/Ground/*.png')); r = [f'{s}/{n}.png' for n in ('Hills', 'Mountains', 'Paper') if os.path.exists(f'{s}/{n}.png')]; l = sorted(glob.glob(s+'/Landforms/*.png'))
         for files, fmt, d in ((g, 'BC1_UNORM', 'Ground'), (r, 'BC3_UNORM', ''), (l, 'BC3_UNORM', 'Landforms')):
             if files: run(files, fmt, OUT+look+'/'+d)

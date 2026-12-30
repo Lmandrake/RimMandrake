@@ -2,8 +2,9 @@
 import sys, os, json, re, pickle, struct
 REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../..'))
 sys.path.insert(0, REPO+'/src/RimMandrake/Utils')
-import worldmap as wm, worldgeom, glob
-SAVE=glob.glob('/mnt/c/Users/*/AppData/LocalLow/Ludeon*/RimWorld*/Saves/dec29b.rws')[0]
+import worldmap as wm, worldgeom
+from game_paths import LOCALLOW
+SAVE=str(LOCALLOW/'Saves'/'dec29b.rws')
 g=wm.WorldGrid(SAVE); o=wm.WorldObjects(SAVE); geo=worldgeom.Geometry(g.tiles)
 print(sorted(set(re.findall(r'<(tile\w+?)(?:Deflate)?>',g.text))))
 biome=[g.biome_by_hash.get(h,'?%d'%h) for h in g.arrays['tileBiome']]
