@@ -2,7 +2,8 @@
 
 Code: `src/RimMandrake/BiomesShell/Source/RM_WorldLooks.cs`, `RM_WorldLookTable.cs`, `RM_WorldLookPaths.cs` and `RM_WorldLookNames.cs` beside it,
 `src/RimMandrake/BiomesShell/WorldLooks/looks.xml`, `src/RimMandrake/TerminalBiomes/1.7/Shaders/RM_WorldLook*.glsl`,
-`src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldLooks.xml`, `ship_world_looks` in `src/RimMandrake/Utils/biomes_compose.py`.
+`src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldLooks.xml`, `ship_world_looks` in `src/RimMandrake/Utils/biomes_compose.py`,
+`src/RimMandrake/BiomesShell/prove_world_map_looks_live.py`.
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_world_map_looks.py`.
 Live proof and pictures: `python3 src/RimMandrake/BiomesShell/prove_world_map_looks_live.py` (it needs a game with pictures, held by the caller).
 The pictures and how they are made: `TEXTURES.md` in this folder. The first study: `NOTES.md`.
@@ -76,4 +77,5 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - **dll-built-from-source.** The committed DLL is built from these sources.
 - Live: **the-world-is-only-read.** Tiles, links and landmarks are the same after each look as before.
 - Live: **at-once-and-back.** Each look draws on the open globe without a restart, and the choice Today brings the old picture back with no
-  picture of a look left in memory.
+  picture of a look left in memory (the middle
+  pixel is as before: the Scald boils in Today too, so its water does not count).
