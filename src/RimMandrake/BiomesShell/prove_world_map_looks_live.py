@@ -53,89 +53,98 @@ def main():
     rows, folder = [], os.path.abspath(a.pictures)
     os.makedirs(folder, exist_ok=True)
 
-    with G.Game(folder=os.path.join(folder, "dump")) as g:
-        def ask(type, method, *args):
-            more = {"args": "|".join(args)} if args else {}
-            return str(g.call("jawa/static_call", type=type, method=method, **more)["result"])
+    try:
+        with G.Game(folder=os.path.join(folder, "dump")) as g:
+            def ask(type, method, *args):
+                more = {"args": "|".join(args)} if args else {}
+                return str(g.call("jawa/static_call", type=type, method=method, **more)["result"])
 
-        def row(promise, said, ok):
-            rows.append("PASS" if ok is True else "FAIL" if ok is False else "UNMEASURED")
-            print("%-10s %-24s %s" % (rows[-1], promise, said), flush=True)
+            def row(promise, said, ok):
+                rows.append("PASS" if ok is True else "FAIL" if ok is False else "UNMEASURED")
+                print("%-10s %-24s %s" % (rows[-1], promise, said), flush=True)
 
-        def drawn():
-            """The game redraws the dirty layers over some frames; a RegenerateNow in between breaks its own terrain layer."""
-            end = time.time() + REDRAW_S
-            while time.time() < end:
-                time.sleep(0.3)   # wait-for: the frames in which the game redraws its dirty layers
-                info = ask(LOOKS, "Info")
-                if info.startswith("busy=False"):
-                    return info
-            raise RedrawUnmeasured("the planet did not finish its redraw in %d s" % REDRAW_S)
+            def drawn():
+                """The game redraws the dirty layers over some frames; a RegenerateNow in between breaks its own terrain layer."""
+                end = time.time() + REDRAW_S
+                while time.time() < end:
+                    time.sleep(0.3)   # wait-for: the frames in which the game redraws its dirty layers
+                    info = ask(LOOKS, "Info")
+                    if info.startswith("busy=False"):
+                        return info
+                raise RedrawUnmeasured("the planet did not finish its redraw in %d s" % REDRAW_S)
 
-        def choose(look):
-            said = ask(LOOKS, "Choose", look)
-            if said.startswith("no look"):
-                raise RedrawUnmeasured(said)
-            return drawn()
+            def choose(look):
+                said = ask(LOOKS, "Choose", look)
+                if said.startswith("no look"):
+                    raise RedrawUnmeasured(said)
+                return drawn()
 
-        def shots(look):
-            out = {}
-            for v in a.views.split(","):
-                (tile, altitude), _ = VIEWS[v]
-                g.look(tile, altitude, select=False)
-                time.sleep(1.5)   # wait-for: the camera stops
-                out[v] = g.picture(os.path.join(folder, "%s_%s.png" % (look, v)))
-            return out
+            def shots(look):
+                out = {}
+                for v in a.views.split(","):
+                    (tile, altitude), _ = VIEWS[v]
+                    g.look(tile, altitude, select=False)
+                    time.sleep(1.5)   # wait-for: the camera stops
+                    out[v] = g.picture(os.path.join(folder, "%s_%s.png" % (look, v)))
+                return out
 
-        def world():
-            t = g.tiles(range(g.call("jawa/world_info_get")["tilesCount"]))
-            return hashlib.sha256("\n".join(t[i].line() for i in sorted(t)).encode()).hexdigest(), t
+            def world():
+                t = g.tiles(range(g.call("jawa/world_info_get")["tilesCount"]))
+                return hashlib.sha256("\n".join(t[i].line() for i in sorted(t)).encode()).hexdigest(), t
 
-        was = re.search(r"chosen=(\w+)", ask(LOOKS, "Info")).group(1)
-        if a.reread:
-            print(ask(LOOKS, "Reload", "true"))
-            ask("Waylith.Rendering.MeshBatchRenderer", "ReloadAllShaders")
-        try:
-            g.call("jawa/world_selection", select=-1)
-        except G.GameSays:
-            pass
-        g.look(VIEWS["scald"][0][0], 200, select=False)      # the planet is shown, or its layers never redraw
-        if a.stay:
-            for look in a.looks.split(","):
-                print(choose(look), flush=True)
-                shots(look)
-            return 0
-        before, tiles = world()
-        for v, ((tile, _), biome) in VIEWS.items():
-            if tile not in tiles or biome and not any(tiles[b].biome == biome for b in range(tile - 400, tile + 400) if b in tiles):
-                print("note: this planet has no %s near tile %d" % (biome, tile))
-        try:
-            print(choose("Today"), flush=True)
-            old = shots("Today")
-            for look in a.looks.split(","):
-                info = choose(look)
-                print(info, flush=True)
-                if "drawn=%s " % look not in info:
-                    row("at-once-and-back", "%s is not drawn" % look, False)
-                    continue
-                n = int(re.search(r"pictures=(\d+)", info).group(1))
-                row("at-once-and-back", "%s draws with %d pictures of its own, no restart" % (look, n), "loaded=%s " % look in info and n > 3)
-                new = shots(look)
-                for v in new:
-                    d = change(old[v], new[v], 0.5)
-                    row("at-once-and-back", "%s, %s: the picture changed by %.2f" % (look, v, d), True if d >= MOVED else False if d <= STILL else None)
-                row("the-world-is-only-read", "%s: tiles, links and landmarks as before" % look, world()[0] == before)
-            info = choose("Today")
-            row("at-once-and-back", "Today keeps no picture: %s" % info.split(" | ")[0], "loaded=none pictures=0" in info and "materials=0" in info)
-            back = shots("Today_again")
-            for v in back:
-                d = middle(old[v], back[v])
-                row("at-once-and-back", "Today, %s: the old picture is back (%.2f)" % (v, d), d < BACK)
-        except (G.GameSays, RedrawUnmeasured) as error:
-            rows.append("UNMEASURED")
-            print("UNMEASURED: %s" % error)
-        finally:
-            ask(LOOKS, "Choose", was)
+            was = None
+            try:
+                was = re.search(r"chosen=(\w+)", ask(LOOKS, "Info")).group(1)
+                if a.reread:
+                    print(ask(LOOKS, "Reload", "true"))
+                    ask("Waylith.Rendering.MeshBatchRenderer", "ReloadAllShaders")
+                try:
+                    g.call("jawa/world_selection", select=-1)
+                except G.GameSays:
+                    pass
+                g.look(VIEWS["scald"][0][0], 200, select=False)      # the planet is shown, or its layers never redraw
+                if a.stay:
+                    for look in a.looks.split(","):
+                        print(choose(look), flush=True)
+                        shots(look)
+                    return 0
+                before, tiles = world()
+                for v in a.views.split(","):
+                    (tile, _), biome = VIEWS[v]
+                    if tile not in tiles:
+                        raise RedrawUnmeasured("this planet has no tile %d for view %s" % (tile, v))
+                    if biome and not any(tiles[b].biome == biome for b in range(tile - 400, tile + 400) if b in tiles):
+                        raise RedrawUnmeasured("this planet has no %s near tile %d" % (biome, tile))
+                print(choose("Today"), flush=True)
+                old = shots("Today")
+                for look in a.looks.split(","):
+                    info = choose(look)
+                    print(info, flush=True)
+                    if "drawn=%s " % look not in info:
+                        row("at-once-and-back", "%s is not drawn" % look, False)
+                        continue
+                    n = int(re.search(r"pictures=(\d+)", info).group(1))
+                    row("at-once-and-back", "%s draws with %d pictures of its own, no restart" % (look, n), "loaded=%s " % look in info and n > 3)
+                    new = shots(look)
+                    for v in new:
+                        d = change(old[v], new[v], 0.5)
+                        row("at-once-and-back", "%s, %s: the picture changed by %.2f" % (look, v, d), True if d >= MOVED else False if d <= STILL else None)
+                    row("the-world-is-only-read", "%s: tiles, links and landmarks as before" % look, world()[0] == before)
+                info = choose("Today")
+                row("at-once-and-back", "Today keeps no picture: %s" % info.split(" | ")[0], "loaded=none pictures=0" in info and "materials=0" in info)
+                back = shots("Today_again")
+                for v in back:
+                    d = middle(old[v], back[v])
+                    row("at-once-and-back", "Today, %s: the old picture is back (%.2f)" % (v, d), d < BACK)
+            finally:
+                if not a.stay and was is not None:
+                    try:
+                        ask(LOOKS, "Choose", was)
+                    except (G.GameSays, OSError):
+                        pass
+    except (G.GameSays, RedrawUnmeasured, OSError) as error:
+        rows.append("UNMEASURED")
+        print("UNMEASURED: %s" % error)
 
     got = "FAIL" if "FAIL" in rows else "UNMEASURED" if "UNMEASURED" in rows or not rows else "PASS"
     print("RESULT: %s (%d readings)" % (got, len(rows)))

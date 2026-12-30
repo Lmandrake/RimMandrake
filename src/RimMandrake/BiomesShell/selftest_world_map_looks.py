@@ -6,8 +6,11 @@ What it cannot see: whether the game compiles the GLSL, and how it looks. prove_
 
     python3 src/RimMandrake/BiomesShell/selftest_world_map_looks.py
 """
+import contextlib
 import glob
 import hashlib
+import importlib
+import io
 import json
 import math
 import os
@@ -17,6 +20,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import types
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -660,11 +664,138 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 )
 
 
+def t_live_proof_exits_unmeasured():
+    """prove_world_map_looks_live.py exits 2 (UNMEASURED), never crashes or passes, on no game/world/places/disconnect."""
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    mod = importlib.import_module("prove_world_map_looks_live")
+
+    class FakeGameSays(RuntimeError):
+        pass
+
+    class FakeTile:
+        __slots__ = ("biome",)
+
+        def __init__(self, biome):
+            self.biome = biome
+
+        def line(self):
+            return self.biome
+
+    def run_case(name, *, enter_err=None, info_err=None, look_err=None, world_err=None,
+                 choose_err_on=None, restore_err=None, tile_count=12000, biomes=None,
+                 extra_args=(), expect_rc=2, expect_restore=None):
+        chosen = ["LowSun"]
+        choose_calls = []
+        biomes = biomes or {}
+        tile_cache = {i: FakeTile(biomes.get(i, "TemperateForest")) for i in range(tile_count)}
+
+        class FakeGame:
+            def __init__(self, folder=None):
+                pass
+
+            def __enter__(self):
+                if enter_err:
+                    raise FakeGameSays(enter_err)
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def call(self, tool, **params):
+                if tool == "jawa/world_info_get":
+                    if world_err:
+                        raise FakeGameSays(world_err)
+                    return {"tilesCount": tile_count}
+                if tool == "jawa/static_call":
+                    method = params.get("method")
+                    if method == "Info":
+                        if info_err:
+                            raise FakeGameSays(info_err)
+                        cur = chosen[0]
+                        if cur == "Today":
+                            return {"result": "busy=False chosen=Today drawn=Today loaded=none pictures=0 materials=0 | ok"}
+                        return {"result": "busy=False chosen=%s drawn=%s loaded=%s pictures=8 materials=4 | ok" % (cur, cur, cur)}
+                    if method == "Choose":
+                        target = params.get("args", "")
+                        choose_calls.append(target)
+                        if choose_err_on and target == choose_err_on:
+                            raise FakeGameSays("bridge closed on %s" % target)
+                        if restore_err and len(choose_calls) > 1 and target == "LowSun":
+                            raise FakeGameSays(restore_err)
+                        chosen[0] = target
+                        return {"result": "ok"}
+                    return {"result": "ok"}
+                return {}
+
+            def tiles(self, ids):
+                return {i: tile_cache[i] for i in ids}
+
+            def look(self, tile=None, altitude=None, select=True):
+                if look_err:
+                    raise FakeGameSays(look_err)
+                if tile is not None and tile not in tile_cache:
+                    raise FakeGameSays("tile %d out of range" % tile)
+
+            def picture(self, path):
+                return path
+
+        fake_game = types.ModuleType("game")
+        fake_game.GameSays = FakeGameSays
+        fake_game.Game = FakeGame
+        fake_game.use_game = lambda _name: None
+
+        saved_game = sys.modules.get("game")
+        saved_argv = sys.argv
+        saved_sleep, saved_change, saved_middle = mod.time.sleep, mod.change, mod.middle
+        try:
+            sys.modules["game"] = fake_game
+            mod.time.sleep = lambda _s: None
+            mod.change = lambda _a, _b, _p=0.5: 10.0
+            mod.middle = lambda _a, _b: 0.0
+            with tempfile.TemporaryDirectory() as tmp:
+                sys.argv = ["prove_world_map_looks_live.py", "--game", "fake", "--pictures", tmp, "--looks", "Orbit", *extra_args]
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = mod.main()
+            if rc != expect_rc:
+                return "%s returned %r instead of %r" % (name, rc, expect_rc)
+            if expect_restore is True and (not choose_calls or choose_calls[-1] != "LowSun"):
+                return "%s did not restore original look LowSun (calls=%r)" % (name, choose_calls)
+            if expect_restore is False and "LowSun" in choose_calls:
+                return "%s restored LowSun despite --stay (calls=%r)" % (name, choose_calls)
+            return None
+        except BaseException as e:
+            return "%s crashed with %s: %s" % (name, type(e).__name__, e)
+        finally:
+            sys.argv = saved_argv
+            mod.time.sleep, mod.change, mod.middle = saved_sleep, saved_change, saved_middle
+            if saved_game is None:
+                sys.modules.pop("game", None)
+            else:
+                sys.modules["game"] = saved_game
+
+    our_planet = {4380: "RM_TheScald", 11922: "RM_FeverWood"}
+    cases = (
+        run_case("no-game", enter_err="no game answers"),
+        run_case("no-world-look", look_err="no world loaded", restore_err="no world loaded"),
+        run_case("no-world-info", world_err="no world loaded", restore_err="no world loaded"),
+        run_case("small-planet", tile_count=10),
+        run_case("planet-without-places", tile_count=12000, biomes={}),
+        run_case("mid-run-disconnect", biomes=our_planet, choose_err_on="Orbit", restore_err="bridge closed"),
+        run_case("happy-path-restores-choice", biomes=our_planet, expect_rc=0, expect_restore=True),
+        run_case("stay-keeps-last-look", biomes=our_planet, extra_args=("--stay",), expect_rc=0, expect_restore=False),
+    )
+    return [err for err in cases if err]
+
+
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_table_reads_the_shipped_files, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
               t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
-    bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+    bad = ([(c.__name__, w) for c in checks for w in c(f)]
+           + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+           + [("t_live_proof_exits_unmeasured", w) for w in t_live_proof_exits_unmeasured()])
     said = t_pictures_can_be_read()
     bad += [("t_pictures_can_be_read", w) for w in said if not w.startswith("UNMEASURED")]
     for w in said:
@@ -679,7 +810,7 @@ def main():
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 2, len(MUTANTS)))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 3, len(MUTANTS)))
     return 1 if bad else 0
 
 
