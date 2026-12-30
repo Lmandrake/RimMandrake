@@ -18,6 +18,7 @@ The first line of each reply answers the user's message. If unsure, say what you
 
 Ask what the system needs now. An idle game, machine or account with work waiting is a fault. `./now` shows the state.
 
+Keep Ops, his touchscreen (repo `~/dev/Ops`), true: drop a thing the moment he settles it, unasked.
 Watch the Conductor log (`diagnosis.md`), read each launched run's end, peek at live runs, and keep your promises. Record a decision no ledger act holds:
 `conductor_record.py add --decision "..." --reason "..."`. When the user leaves, each unfinished
 promise is one line: `rimflow direct open "<act>"`.
