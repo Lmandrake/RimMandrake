@@ -255,6 +255,7 @@ PLANTS = [
     ("a_limit_that_cannot_be_read_is_said", L, 'blind[a].append("the stops of the control store: %s: %s" % (type(e).__name__, e))', 'pass'),
     ("a_limit_that_cannot_be_read_is_said", L, 'return AP.COULD_NOT_LOOK if got["could_not_look"] else AP.OK', 'return AP.OK'),
     ("readings_say_when_a_run_saves", P, 'return AE.warning_line(N["floor_pct"], burn, {**E', 'return AE.warning_line(N["floor_pct"], None, {**E'),
+    ("the_pass_reads_an_unknown_account_again", P, "    if again:\n        again()\n", ""),
     ("readings_say_when_a_run_saves", P, 'up = max(0, E["emergency_pct"] - N["floor_pct"])', 'up = 0'),
 ]
 

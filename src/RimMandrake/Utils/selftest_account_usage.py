@@ -54,6 +54,11 @@ check("parse: year rolls over at new year", au.parse_reset("resets Jan 2, 1am (U
 check("parse: a time-only reset is today or tomorrow",
       au.parse_reset("resets 3:30pm (America/Los_Angeles)", NOW) == "2026-10-26T15:30-07:00"
       and au.parse_reset("resets 12:15am (America/Los_Angeles)", 1793604600.0) == "2026-11-02T00:15-08:00")
+NY = au.epoch("2026-12-30T13:06:00-08:00")
+check("parse: a reset in the next year names the year (all accounts read 'reset unknown' from 2026-12-30 noon)",
+      [au.parse_reset("resets Jan 6, 2027, 12pm (America/Los_Angeles)", NY), au.parse_reset("resets Jan 6 2027, 12:30pm (America/Los_Angeles)", NY),
+       au.parse_reset("resets Jan 6, 8:20pm (America/Los_Angeles)", NY)]
+      == ["2027-01-06T12:00-08:00", "2027-01-06T12:30-08:00", "2027-01-06T20:20-08:00"])
 check("parse: no weekly line is no reading", au.parse_usage("Current session: 5% used\n", NOW) is None)
 unused = au.parse_usage(
     "Current session: 0% used\nCurrent week (all models): 93% used · resets Oct 28, 4pm (America/Los_Angeles)", NOW)
@@ -350,6 +355,42 @@ for k in range(4):
         unread.append((k, r["source"], r["why"]))
 check("expiry: polls every 15 min across a token expiry never leave the meter unread", unread == [], unread)
 SW.renew, SW.result = False, None
+
+# ---- an account with an unknown field is read again by itself, with no model call
+rearm()
+T5 = NOW + 9 * 86400
+for n in ("one", "three", "four"):
+    (acc / n / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": (T5 + 7200) * 1000}}))
+whole = au.parse_usage(TEXT.replace("Oct 28", "Nov 8"), T5)
+FIG.clear(); FIG.update(whole)
+au.poll(T5 - 500)
+calls.clear()
+check("unknown: with every field known nothing is read", au.poll_unknown(T5) == {} and calls == [], calls)
+FIG["week_resets_at"] = None
+au.poll(T5 - 400)
+calls.clear(); FIG.update(whole)
+before = {n: r["ts"] for n, r in au._own_latest()["accounts"].items()}
+rows = len((au.DATA_DIR / "series.jsonl").read_text().splitlines())
+three = json.loads((au.DATA_DIR / "latest.json").read_text())
+for n in ("one", "two", "four"):
+    three["accounts"][n]["week_resets_at"] = whole["week_resets_at"]
+(au.DATA_DIR / "latest.json").write_text(json.dumps(three))
+check("unknown: not again within the gap", au.poll_unknown(T5 - 400 + au.UNKNOWN_GAP_S - 5) == {} and calls == [], calls)
+got = au.poll_unknown(T5)
+now_ = au._own_latest()["accounts"]
+check("unknown: only that account is read, and its reset is known again",
+      list(got) == ["three"] and [c[2] for c in calls] == ["c@x.test"] and now_["three"]["week_resets_at"] == whole["week_resets_at"], (got, calls))
+check("unknown: the others keep their own reading, and the series gets one row",
+      all(now_[n]["ts"] == before[n] for n in ("one", "two", "four")) and len((au.DATA_DIR / "series.jsonl").read_text().splitlines()) == rows + 1)
+after = au.epoch(whole["week_resets_at"]) + 60       # every window has reset since the readings
+rearm(); calls.clear()
+for n in ("three", "four"):
+    (acc / n / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": (after - 5) * 1000}}))
+got = au.poll_unknown(after)
+check("unknown: a window that reset is read again at once, and a login that needs a refresh is not warmed (a model call)",
+      {"one", "two"} <= set(got) and SW.warmed == [] and got["four"]["source"] != "MEASURED", (got, SW.warmed))
+check("now: no session line in /usage is said in words, never '?'", "session not reported by /usage" in au._fmt(
+    au.derive_record(au.record("x", NOW, "MEASURED", "m", None, {"week_pct_used": 5.0}, au.iso(NOW)), NOW)))
 
 # ---- the real switcher still offers what the locked warm uses (loaded, never called)
 real = Path.home() / ".local" / "bin" / "claude-account"

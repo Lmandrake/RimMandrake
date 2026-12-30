@@ -3634,8 +3634,23 @@ def tick(dry=False, seams=None) -> int:
 
 
 def timer_pass(seams=None) -> int:
-    """What the timer runs (`./acct pass`): one pass of tick, repeating while an account ends."""
-    return tick(seams=seams)
+    """What the timer runs (`./acct pass`): one pass of tick, repeating while an account ends; then each account whose level
+    or reset is unknown is read again, with no model call (account_usage.poll_unknown; the user, 2026-12-30: "re-check that
+    account until it gets an answer")."""
+    again = (seams or {}).get("unknown_fn") or (None if seams else read_unknown_again)
+    rc = tick(seams=seams and {k: v for k, v in seams.items() if k != "unknown_fn"})
+    if again:
+        again()
+    return rc
+
+
+def read_unknown_again() -> None:
+    """Never raises: the pass has done its work, and the next one asks again."""
+    import account_actuator as ACT
+    # budget: danger=a hung read holds the pass, and with it every later pass; its reach is logged with its rc; no record of its run
+    rc, out = ACT.run([sys.executable, str(HERE / "account_usage.py"), "poll", "--unknown"], timeout=420)
+    if rc or "no account to read again" not in str(out):
+        ACT.log({"do": "unknown_read_again", "rc": rc, "out": out})
 
 
 def pass_now(seams) -> float:

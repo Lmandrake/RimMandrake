@@ -49,6 +49,7 @@ as LEFT in `model_weeks`, the status line prints each, and week_left_for(row, mo
 run of that model (the lower of all-models and the model's own; RIMMANDRAKE_READ_FABLE_WEEKLY_METER_USAGE_LINE_NEVER_SHOWED).
 
   account_usage.py poll                 read every account once, append the series (the timer runs this)
+  account_usage.py poll --unknown       read again only the accounts with an unknown level or reset (./acct pass runs this)
   account_usage.py now [--json]         the newest reading per account (no polling); text mode adds codex and jpl-genai lines (all as LEFT)
   its timer: src/RimMandrake/Utils/systemd/rm-account-usage.{service,timer} (ops_clocks.py install rm-account-usage --apply --enable)
 """
@@ -108,7 +109,7 @@ USAGE_ARGS = ["-p", "/usage", "--output-format", "json", "--no-session-persisten
 MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 LINE_RE = re.compile(r"^\s*Current (?:session|week \((?P<scope>[^)]+)\))\s*:\s*(?P<pct>\d+(?:\.\d+)?)%\s*used"
                      r"(?:\s*·\s*(?P<rest>.*))?$", re.M)
-RESET_RE = re.compile(r"resets\s+(?:(?P<mon>[A-Z][a-z]{2})\s+(?P<day>\d{1,2}),?\s+)?(?P<h>\d{1,2})(?::(?P<mi>\d{2}))?"
+RESET_RE = re.compile(r"resets\s+(?:(?P<mon>[A-Z][a-z]{2})\s+(?P<day>\d{1,2})(?:,?\s+(?P<yr>20\d{2}))?,?\s+)?(?P<h>\d{1,2})(?::(?P<mi>\d{2}))?"
                       r"\s*(?P<ap>am|pm)\s*(?:\((?P<tz>[^)]+)\))?", re.I)
 
 
@@ -125,8 +126,8 @@ def epoch(s) -> float | None:
 
 # ------------------------------------------------------------------ parsing /usage
 def parse_reset(rest: str, now: float) -> str | None:
-    """'resets Oct 28, 1pm (America/Los_Angeles)' -> ISO time. /usage omits the year (and the date when it is
-    today): take the candidate nearest after now-1 day, which a 5-hour or 7-day window always satisfies."""
+    """'resets Oct 28, 1pm (America/Los_Angeles)' -> ISO time. /usage names the year only when it is the next one
+    ('resets Jan 6, 2027, 12pm'), and omits it else (and the date when it is today): take the candidate nearest after now-1 day, which a 5-hour or 7-day window always satisfies."""
     m = RESET_RE.search(rest or "")
     if not m:
         return None
@@ -141,7 +142,7 @@ def parse_reset(rest: str, now: float) -> str | None:
         mon = MONTHS.get(m["mon"][:3].title())
         if not mon:
             return None
-        for y in (base.year - 1, base.year, base.year + 1):
+        for y in (int(m["yr"]),) if m["yr"] else (base.year - 1, base.year, base.year + 1):
             try:
                 cands.append(datetime(y, mon, int(m["day"]), h, int(m["mi"] or 0), tzinfo=tz))
             except ValueError:
@@ -577,18 +578,47 @@ def carry(name: str, prev: dict | None, now: float, why: str) -> dict:
     return record(name, now, "UNMEASURED", "no reading and none to carry", None, None, None, why)
 
 
-def poll(now: float | None = None) -> dict:
+UNKNOWN_GAP_S = 4 * 60     # danger: the usage service refuses a login that asks too often. The account plan's pass asks every 5 min
+
+
+def unknown_accounts(now: float) -> list[str]:
+    """The accounts of this machine's own readings with a level or a reset time that is unknown now (never read, not
+    reported, or its window has reset since) and that were not read within UNKNOWN_GAP_S."""
+    out = []
+    for name, r in ((_own_latest() or {}).get("accounts") or {}).items():
+        d = derive_record(r, now)
+        if ((d["week_pct_left"] is None or d["hours_to_week_reset"] is None
+             or any(w["pct_left"] is None for w in d["model_weeks"].values()))
+                and now - (epoch(r.get("ts")) or 0) >= UNKNOWN_GAP_S):
+            out.append(name)
+    return out
+
+
+def poll_unknown(now: float | None = None) -> dict:
+    """Read again, with no model call, only the accounts that unknown_accounts names. -> {account: record}; {}: none.
+    The user, 2026-12-30: an account that shows '?' "should in a non-token-using way re-check that account until it gets
+    an answer". The account plan's timed pass runs it (./acct pass)."""
+    now = now or time.time()
+    names = unknown_accounts(now)
+    return poll(now, only=names) if names else {}
+
+
+def poll(now: float | None = None, only=None) -> dict:
+    """Every account; `only`: these alone, and then no login is warmed (a warm is a short model call)."""
     now = now or time.time()
     reg = registry(strict=True)
     if not reg:  # read, and names no account: publishing {} would wipe every good reading (RIMMANDRAKE_GUARD_USAGE_POLL_WIPES_LATEST_ON_EMPTY_REGISTRY)
         raise RegistryEmpty(f"switcher registry {ACCOUNTS_DIR / 'accounts.tsv'} names no account")
     cfg, here = config(), machine_name()
     prev = (_own_latest() or {}).get("accounts") or {}
+    if only is not None:
+        only = {n for n in only if n in reg}
+    asked = lambda n: only is None or n in only  # noqa: E731
     got, why = {}, {n: [] for n in reg}
     by_email = {e: n for n, e in reg.items()}
     # 1. live here
     n = by_email.get(live_email() or "")
-    if n:
+    if n and asked(n):
         fig, w = probe_local(None, reg[n], now)
         if fig:
             got[n] = record(n, now, "MEASURED", "claude /usage, live login", here, fig, iso(now))
@@ -609,7 +639,7 @@ def poll(now: float | None = None) -> dict:
                     why[k].append("a remote did not answer its status")
             continue
         live_remote.add(rn)
-        if rn in reg and rn not in got:
+        if rn in reg and rn not in got and asked(rn):
             fig, w = probe_remote(target, reg[rn], now)
             if fig:
                 got[rn] = record(rn, now, "MEASURED", "claude /usage, live login", mach, fig, iso(now))
@@ -618,7 +648,7 @@ def poll(now: float | None = None) -> dict:
     # 3. dormant logins here, while their token needs no refresh (warmed by the switcher when it does)
     live_here = n
     for name in reg:
-        if name in got or name == live_here:
+        if name in got or name == live_here or not asked(name):
             continue
         if name in live_remote:  # live on a remote whose probe failed: its vault copy here is never run either
             why[name].append(f"no vault probe on {here}: live on a remote")
@@ -629,6 +659,9 @@ def poll(now: float | None = None) -> dict:
             continue
         not_due = False   # a warm just proved claude does not refresh this token now
         if exp < now + VAULT_MARGIN:
+            if only is not None:
+                why[name].append(f"vault token on {here} needs a refresh (not warmed by a read of unknown accounts)")
+                continue
             # remotes cannot be locked from here: a warm needs every remote to have answered and none to hold this
             # login live. Here, warm() re-reads the live login under the switcher's own lock.
             if not (remote_ok and name not in live_remote):
@@ -664,7 +697,7 @@ def poll(now: float | None = None) -> dict:
             why[name].append(f"vault on {here}: {w}")
     # 3b. RimPulse's endpoint reading, when fresh; 4/5. carry the newest measurement, or give up
     for name in reg:
-        if name in got:
+        if name in got or not asked(name):
             continue
         pr = pulse_reading(name)
         if pr and now - _basis_time(pr) <= PULSE_FRESH:
@@ -673,20 +706,24 @@ def poll(now: float | None = None) -> dict:
             continue
         basis = max((prev.get(name), pr), key=_basis_time)
         got[name] = carry(name, basis, now, "; ".join(why[name]))
-    write(got, now)
+    write(got, now, part=only is not None)
     return got
 
 
-def write(recs: dict, now: float) -> None:
+def write(recs: dict, now: float, part: bool = False) -> None:
+    """part: recs holds some accounts only; the others keep the record that stands in latest.json."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     shared_append.append(DATA_DIR / "series.jsonl", "".join(json.dumps(r, sort_keys=True) + "\n" for r in recs.values()))
     updated = iso(now)
     with (DATA_DIR / ".latest.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        latest = (_own_latest() or {}).get("updated")
+        own = _own_latest() or {}
+        latest = own.get("updated")
         latest_at = epoch(latest)
         if latest_at is not None and latest_at > epoch(updated):
             return
+        if part:
+            recs = {**(own.get("accounts") or {}), **recs}
         tmp = DATA_DIR / f"latest.json.{os.getpid()}.tmp"
         tmp.write_text(json.dumps({"schema": SCHEMA, "updated": updated, "accounts": recs}, indent=1, sort_keys=True))
         tmp.replace(DATA_DIR / "latest.json")
@@ -816,6 +853,8 @@ def week_left_for(d: dict, model=None) -> tuple[float | None, str, float | None]
 def _fmt(d: dict) -> str:
     def f(k):
         p, h = d.get(f"{k}_pct_left"), d.get(f"hours_to_{k}_reset")
+        if k == "session" and p is None and d["source"] == "MEASURED" and d.get("session_pct_used") is None:
+            return "not reported by /usage"
         return "?" if p is None else f"{p:g}% left" + ("" if h is None else f", resets in {h:.1f} h")
     def mw(scope, w):
         p, h = w.get("pct_left"), w.get("hours_to_reset")
@@ -921,19 +960,20 @@ def account_lines(now: float, st: dict, codex_reader=None, genai_reader=None) ->
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("poll")
+    p = sub.add_parser("poll")
+    p.add_argument("--unknown", action="store_true", help="only the accounts with an unknown field, and no model call")
     p = sub.add_parser("now")
     p.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "poll":
         try:
-            recs = poll()
+            recs = poll_unknown() if a.unknown else poll()
         except (RegistryUnreadable, RegistryEmpty) as e:
             # nothing published: latest.json keeps the last good snapshot, and stdout holds nothing that reads as one
             print(f"poll refused, nothing published: {e}", file=sys.stderr)
             return 3
-        print(" ".join(f"{n}={r['source']}" for n, r in recs.items()))
-        return 0 if recs else 1
+        print(" ".join(f"{n}={r['source']}" for n, r in recs.items()) or "no account to read again")
+        return 0 if recs or a.unknown else 1
     st = read_now()
     if a.json:
         print(json.dumps(st, indent=1, sort_keys=True))

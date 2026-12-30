@@ -308,6 +308,9 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   measured ends no step.
 - **the_pass_takes_ended_steps_out_of_the_plan.** A pass that is not a dry run writes the plan once without its ended steps, as
   one change of the history that `./acct undo` takes back; with nothing ended it writes nothing.
+- **the_pass_reads_an_unknown_account_again.** After its own work each timed pass runs `account_usage.py poll --unknown`: an
+  account whose level or reset time is unknown (not reported, or its window has reset since the reading) is read again, at least
+  4 minutes after its last reading and with no model call, until the answer comes. With nothing unknown nothing is read.
 - **limits_name_each_limit_in_force.** `./acct limits` (`account_limits.py`; `--json` for the Ops screen) names each limit on
   what we may spend of each account: what it is, who set it and when (from `history.jsonl`; an undo sets nothing), its end, and
   OLD when it has no end or is older than 7 days. It reads the leave lines, the emergency percent over the floor, the holds and

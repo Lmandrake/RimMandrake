@@ -1716,6 +1716,26 @@ def t_a_hold_makes_the_pass_passive():
         m.close()
 
 
+def t_the_pass_reads_an_unknown_account_again():
+    n = "the_pass_reads_an_unknown_account_again"
+    import account_actuator as ACT
+    fresh(plan(["lukas"]))
+    m, asked = fake("lukas", runs=[]), []
+    try:
+        seams = {"now": m.t, "meter_fn": lambda: {"lukas": R(60, 120)}, "poll_fn": lambda: None, "runs_fn": lambda: [],
+                 "burn_fn": lambda *a: {"rate": 0.05, "stale": False, "age_s": 0}, "orders": m, "passes": 1,
+                 "unknown_fn": lambda: asked.append(1)}
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = AP.timer_pass(seams=seams)
+        check(n + ": once a pass, after its own work", asked == [1] and rc == 0, (asked, rc))
+        ran = []
+        with patch.object(ACT, "run", lambda argv, **kw: ran.append(argv) or (1, "refused")), contextlib.redirect_stdout(io.StringIO()):
+            AP.read_unknown_again()
+        check(n + ": by the read that starts no model call; a failed read does not fail the pass", ran and ran[0][-2:] == ["poll", "--unknown"], ran)
+    finally:
+        m.close()
+
+
 def t_the_pass_always_has_rules():
     n = "the_pass_always_has_rules"
     rows = {"steven": R(90, 100), "system": R(80, 110), "lukas": R(40, 120)}
@@ -4148,7 +4168,7 @@ def main():
               t_measures_count_erased_points_and_switches,
               t_tick_drives_the_actuator, t_a_level_near_the_line_is_read_before_it_goes_old,
               t_a_soft_unread_level_is_polled_at_each_pass, t_the_account_burns_to_its_line, t_a_dry_pass_acts_on_nothing, t_a_hold_makes_the_pass_passive,
-              t_the_pass_always_has_rules, t_the_act_is_the_actuators,
+              t_the_pass_reads_an_unknown_account_again, t_the_pass_always_has_rules, t_the_act_is_the_actuators,
              
               t_census_lent_account_window_and_leave_line, t_census_fixed_priority_order, t_census_set_floor_and_leave_line,
               t_census_hold_with_why_and_end, t_census_one_week_allowance_ends_at_reset,
