@@ -23,6 +23,9 @@ Refuses (exit 2, reason on stderr):
                   drive, /mnt ones too. On 2026-12-23 five such searches ran 11 to 73 minutes on stevedesktop at load 44
                   to 90, and the account probe there starved. On 2026-12-24 `find / -maxdepth 9` sent over ssh and one
                   plain `find /` ran 113 minutes there with no reader left: the disk stall read 22% with them, 1% without.
+                  A start at `/mnt`, a whole drive (`/mnt/d`) or a glob over the drives (`/mnt/*/`) is the same walk, and
+                  only -maxdepth 3 or less bounds it: on 2026-12-29 `find /mnt/*/ -maxdepth 7` sent over ssh ran 52
+                  minutes there after its ssh was killed, and Guardian read over its load line.
   store-grep      a recursive search of a whole transcript store (~/.claude, ~/.claude/projects, ~/.codex*[/sessions])
                   or of the whole home by a search that runs many threads: `grep` typed as the command word (the Claude
                   shell's ugrep, 14 threads), `ugrep`, `rg`. On 2026-12-27 two of them (one 19 minutes) held 26 threads
@@ -61,7 +64,7 @@ ROUTE = {
     "pool-hand-clone": "clone into ~/rm/scratch/<seat>/<name> instead (a RimMandrake clone: python3 "
                        "src/RimMandrake/Utils/scratch_clone.py clone); only scratch_clone.py puts a clone in the pool",
     "find-disk-root": "name the folder the file can be in (find ~/rm /mnt/d/<folder> ...), or bound it: -xdev (stays "
-                      "off /mnt drives) or -maxdepth 3 or less",
+                      "off /mnt drives; not for a /mnt start) or -maxdepth 3 or less",
     "store-grep": "name one project or date folder under the store, or search with one thread: grep -J1 -r ... "
                   "(rg -j1 ...)",
     "history-search": "ask ./lore <question or name> (RimMandrake and HanSolo root): what is true now, his own words, other names, in "
@@ -82,6 +85,9 @@ ONE_THREAD = re.compile(r"(?:^| )(?:-[Jj] ?1|--(?:jobs|threads)[= ]1)(?: |$)")
 # program on disk runs, and GNU grep has one thread.
 SHELL_WORDS = {"if", "while", "until", "then", "do", "else", "elif", "!", "time", "{"}
 ROOT_DEPTH_MAX = 3      # /mnt/<drive>/<folder>: a list of the drives' top folders, never a walk of a drive
+# `/mnt`, a whole Windows drive (/mnt/d) or a glob over the drives (/mnt/*): the same walk without the `/`. -xdev does not
+# bound it: it stays on the drive that is walked.
+DRIVE_ROOT = re.compile(r"/+mnt(/+([a-z]|[^/]*[*?\[{][^/]*))?/*")
 NO_FULL_CHECKOUT = {"--sparse", "--no-checkout", "-n", "--bare", "--mirror"}
 
 
@@ -281,8 +287,8 @@ def ssh_commands(command):
     return out
 
 
-def _bounded(words):
-    if {"-xdev", "-mount"} & set(words):
+def _bounded(words, xdev_bounds=True):
+    if xdev_bounds and {"-xdev", "-mount"} & set(words):
         return True
     depth = words[words.index("-maxdepth") + 1:][:1] if "-maxdepth" in words else []
     return bool(depth) and depth[0].isdigit() and int(depth[0]) <= ROOT_DEPTH_MAX
@@ -307,6 +313,8 @@ def find_disk_root(command):
                 break
             starts.append(word)
         if any(s and not s.strip("/") for s in starts) and not _bounded(words):
+            return True
+        if any(DRIVE_ROOT.fullmatch(s) for s in starts) and not _bounded(words, xdev_bounds=False):
             return True
     return False
 
