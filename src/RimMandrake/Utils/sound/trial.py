@@ -418,6 +418,7 @@ def build(list_file, dest, refused_root, door, port):
     import tempfile
     d = json.loads(Path(list_file).read_text(encoding="utf-8"))
     dest = Path(dest).resolve()
+    door = str(Path(door).expanduser().resolve()) if door else ""
     if (dest / "answers.json").exists():
         raise SystemExit(f"{dest} holds answers of the user: build into another folder, or move answers.json away first")
     (dest / "clips").mkdir(parents=True, exist_ok=True)

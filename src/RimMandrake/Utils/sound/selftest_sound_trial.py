@@ -177,6 +177,38 @@ class Build(unittest.TestCase):
             planted = [KEY72[i]["kind"] != "trial" for i in order]
             self.assertFalse(any(planted[:3]) or any(a and b for a, b in zip(planted, planted[1:])))
 
+    def test_built_trial_json_hides_plants(self):
+        lst, src = self.clip_list(n=2)
+        out = self.tmp / "out"
+        self.assertEqual(0, trial.build(lst, out, src, "", 1))
+        raw = (out / "trial.json").read_text(encoding="utf-8")
+        self.assertNotIn("refused", raw)
+        self.assertNotIn("0.wav", raw)
+        doc = json.loads(raw)
+        self.assertEqual([{"name", "line"}] * 2, [set(c) for c in doc["clips"]])
+
+    def test_build_resolves_relative_door(self):
+        lst, src = self.clip_list(n=2)
+        sub = self.tmp / "sub"
+        sub.mkdir()
+        door = sub / "door.py"
+        door.write_text("import sys, pathlib\nwith open(pathlib.Path(__file__).with_name('told'), 'a') as f:\n"
+                        "    f.write(' '.join(sys.argv[1:]) + '\\n')\n")
+        out = self.tmp / "out"
+        old_cwd = os.getcwd()
+        self.addCleanup(os.chdir, old_cwd)
+        os.chdir(self.tmp)
+        self.assertEqual(0, trial.build(lst, out, src, "sub/door.py", 0))
+        key = json.loads((out / "key.json").read_text(encoding="utf-8"))
+        self.assertEqual(str(door.resolve()), key["door"])
+        elsewhere = self.tmp / "elsewhere"
+        elsewhere.mkdir()
+        os.chdir(elsewhere)
+        t = trial.Trial(out)
+        t.save({"trial": key["id"], "seq": 1, "pos": 2, "marks": [0]})
+        told = wait_for(lambda: (sub / "told").exists() and (sub / "told").read_text(), seconds=5)
+        self.assertTrue(told.startswith("say The user finished"))
+
 
 class Server(unittest.TestCase):
     def setUp(self):
@@ -379,7 +411,7 @@ def t_range_is_exact():
 
 
 def t_page_never_learns_the_plants():
-    run("Server.test_page_never_learns_the_plants")
+    run("Server.test_page_never_learns_the_plants", "Build.test_built_trial_json_hides_plants")
 
 
 def t_press_counts_for_its_clip():
@@ -423,7 +455,7 @@ def t_answers_are_not_overwritten():
 
 
 def t_end_tells_the_conductor():
-    run("Server.test_end_tells_the_conductor")
+    run("Server.test_end_tells_the_conductor", "Build.test_build_resolves_relative_door")
 
 
 def main():
