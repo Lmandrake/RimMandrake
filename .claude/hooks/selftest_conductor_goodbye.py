@@ -7,12 +7,15 @@ printed close-out carries the ledger, promise, log and restart steps; config off
 restart, said loudly; settings.json wires it. A mutation check proves the cases can tell a substring matcher apart.
 Nothing here restarts anything: the hook only prints.
 """
+import contextlib
+import io
 import json
 import tempfile
 import os
 import subprocess
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -159,6 +162,9 @@ def test_his_goodbye_asks_for_the_restart_by_program():
     argv, kw = calls[0]
     check(all(w in argv for w in ("request", "GOODBYE", "--fresh", "--now", "4242")),
           "the request is a fresh GOODBYE of this window (%s)" % argv)
+    check(any(os.path.basename(w) == "seat_restart.py" for w in argv)
+          and "--seat" in argv and argv[argv.index("--seat") + 1:argv.index("--seat") + 2] == ["BENCH"],
+          "the request targets seat_restart.py for --seat BENCH (%s)" % argv)
     check(kw.get("start_new_session") is True, "the request outlives the window that it ends")
     off = json.loads(json.dumps(on))
     off["seat_restart"]["seats"]["BENCH"]["enabled"] = False
@@ -169,6 +175,39 @@ def test_his_goodbye_asks_for_the_restart_by_program():
         check(G._window_pid() is None, "a test's window is never the live one")
     finally:
         del os.environ["CONDUCTOR_GOODBYE_SESSION_NAME"]
+
+    real_fire = G.fire
+    with tempfile.TemporaryDirectory() as td:
+        log_path = os.path.join(td, "request.log")
+
+        def run_main(prompt, seat="BENCH", sf={"name": "CONDUCTOR"}):
+            fired, out = [], io.StringIO()
+            env = {k: v for k, v in os.environ.items()
+                   if not k.startswith("CONDUCTOR_GOODBYE_") and k not in ("RIMFLOW_SEAT", "RM_ROLE_UNIT")}
+            env["AGENT_SEAT"] = seat
+            with patch.dict(os.environ, env, clear=True), \
+                    patch.object(sys, "stdin", io.StringIO(json.dumps({"prompt": prompt}))), \
+                    patch.object(G, "_load_schedule", return_value=on), \
+                    patch.object(G, "_session_file", return_value=sf), \
+                    patch.object(G, "_window_pid", return_value=4242), \
+                    patch.object(G, "REQUEST_LOG", log_path), \
+                    patch.object(G, "fire", side_effect=lambda s, p: real_fire(s, p, spawn=lambda a, **k: fired.append((a, k)))), \
+                    patch.object(G, "send_restart", return_value=None), \
+                    patch.object(G, "restart_notice", return_value=None), \
+                    patch.object(G, "owed_reading", return_value=("OWED 0", {})), \
+                    patch.object(G, "untracked_lines", return_value=[]), \
+                    contextlib.redirect_stdout(out):
+                rc = G.main()
+            return rc, out.getvalue(), fired
+
+        rc, out, fired = run_main("Good night!")
+        check(rc == 0 and len(fired) == 1 and "4242" in fired[0][0] and "already asked for the restart" in out,
+              "main() on a Conductor goodbye spawns the restart request once with pid 4242 (%d; %r)" % (len(fired), out[:120]))
+        for label, kw in (("non-goodbye message", {"prompt": "goodbye to the old pipe system"}),
+                          ("non-BENCH seat", {"prompt": "bye", "seat": "FOUNDRY"}),
+                          ("unreadable window", {"prompt": "goodbye", "sf": None})):
+            rc, _out, fired = run_main(**kw)
+            check(rc == 0 and fired == [], "main() on %s never fires a restart (%d)" % (label, len(fired)))
 
 
 def test_wired():
