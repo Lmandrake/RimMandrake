@@ -2982,3 +2982,4 @@
 {"at": "2026-12-30T03:17:16Z", "by": "BENCH", "eid": "S20261230T031439Z-ac3c-n", "ev": "noted", "key": "S20261230T031439Z-ac3c", "why": "a remark: he had not seen the S31 row; the grid and the row become one station (builder's inbox)"}
 {"at": "2026-12-30T03:18:16Z", "eid": "S20261230T031816Z-cfc2", "ev": "said", "host": "Archmagi", "key": "S20261230T031816Z-cfc2", "session": "07c0c3fe-404a-4abb-ab7f-fde25dc3a190", "source": "typed", "words": "Anything else I need to look at in Flowworks or are we done? If we're done, release the walk."}
 {"at": "2026-12-30T03:18:50Z", "by": "BENCH", "eid": "S20261230T031816Z-cfc2-a", "ev": "answered", "key": "S20261230T031816Z-cfc2", "why": ""}
+{"at": "2026-12-30T03:18:55Z", "by": "BENCH", "eid": "S20261230T031708Z-df2e-n", "ev": "noted", "key": "S20261230T031708Z-df2e", "why": "the well's design is in the FlowWorks builder's inbox (THE_WELL_is_decided) and as a fact in design/truestore/the_world.md"}
