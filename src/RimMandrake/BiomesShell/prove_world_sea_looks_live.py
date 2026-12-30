@@ -49,6 +49,22 @@ def verdict(value, want_moved):
     return "UNMEASURED"
 
 
+class RedrawUnmeasured(RuntimeError):
+    pass
+
+
+def surface_info(game, read_info, *, tile_edit=False):
+    """Regenerate terrain on the game thread before reading its build report."""
+    result = game.call("jawa/world_commit", lazy=False, clearCaches=tile_edit, recalcPaths=tile_edit)
+    if not any(step["step"] == "WorldDrawLayer_Terrain.RegenerateNow" and step["status"] == "ok"
+               for step in result.get("steps", ())):
+        raise RedrawUnmeasured("the bridge did not regenerate surface terrain")
+    report = read_info()
+    if report.startswith(("never built", "failed:")):
+        raise RedrawUnmeasured(report)
+    return report
+
+
 def selftest():
     import numpy as np
     flat = np.zeros((100, 160, 3), "uint8")
@@ -63,7 +79,18 @@ def selftest():
         bad.append("a change outside the middle counts")
     if verdict(0.5, True) != "UNMEASURED" or verdict(0.5, False) != "UNMEASURED":
         bad.append("a doubtful change gets a verdict")
-    print("RESULT: %s" % ("FAIL: " + "; ".join(bad) if bad else "PASS (the judge of two pictures, 4 cases)"))
+    class Game:
+        report = "boil: 0 tiles"
+
+        def call(self, name, **args):
+            assert name == "jawa/world_commit" and not args.get("lazy")
+            self.report = "boil: 312 tiles"
+            return {"steps": [{"step": "WorldDrawLayer_Terrain.RegenerateNow", "status": "ok"}]}
+
+    game = Game()
+    if surface_info(game, lambda: game.report) != "boil: 312 tiles":
+        bad.append("the proof accepts a stale report before terrain regeneration")
+    print("RESULT: %s" % ("FAIL: " + "; ".join(bad) if bad else "PASS (picture judge and redraw freshness, 5 cases)"))
     return 1 if bad else 0
 
 
@@ -91,18 +118,11 @@ def main():
             return str(g.call("jawa/static_call", type=type, method=method, **more)["result"])
 
         def info():
-            """What the last build of the planet says, once no redraw is owed."""
-            for _ in range(120):
-                time.sleep(0.5)   # wait-for: the planet layer is built over some frames; polled
-                s = ask(WORLD, "Info")
-                if not s.startswith("never built"):
-                    return s
-            raise G.GameSays("the planet was not built in 60 s")
+            return ask(WORLD, "Info")
 
         def switch(look, on):
             ask(LOOKS, "Switch", look, "true" if on else "false")
-            time.sleep(1.5)   # wait-for: the camera stops, or the planet begins its redraw
-            return info()
+            return surface_info(g, info)
 
         def shot(name):
             return g.picture(os.path.join(os.path.abspath(a.pictures), name + ".png"))
@@ -121,7 +141,8 @@ def main():
         geom = worldgeom.Geometry(n)
         V = np.asarray(geom.vec, float)
         tiles = g.tiles(range(n))
-        was = {k: ("%s=True" % k) in info() for k in SEA}
+        initial = info()
+        was = {k: ("%s=True" % k) in initial for k in SEA}
         try:
             g.call("jawa/world_selection", select=-1)
         except G.GameSays:
@@ -168,18 +189,15 @@ def main():
                 count = drawn(look, on)
                 try:
                     g.put([new])
-                    g.show_edit()
-                    time.sleep(1.5)   # wait-for: the camera stops, or the planet begins its redraw
-                    more = drawn(look, info())
+                    more = drawn(look, surface_info(g, info, tile_edit=True))
                     d = change(p, shot(look + "_tile_becomes_the_sea"))
                     row("follows-the-biome", look, "tile %d becomes %s: %d tiles drawn, before %d" % (land, biome, more, count),
                         "PASS" if more == count + 1 else "FAIL")
                     row("follows-the-biome", look, "and its picture changes: %.2f" % d, verdict(d, True))
                 finally:
                     g.put([type(new).parse(old)])
-                    g.show_edit()
-                time.sleep(1.5)   # wait-for: the camera stops, or the planet begins its redraw
-                back = drawn(look, info())
+                    restored = surface_info(g, info, tile_edit=True)
+                back = drawn(look, restored)
                 d = change(p, shot(look + "_tile_put_back"))
                 same = g.tiles([land])[land].line() == old
                 row("follows-the-biome", look, "put back: %d tiles drawn, tile as before: %s" % (back, same),
@@ -195,6 +213,9 @@ def main():
                 time.sleep(1.0)   # wait-for: the second that the promise names
                 d = change(p, shot(look + "_off_1"))
                 row("moves-while-paused", look, "a second apart, look off: %.2f" % d, verdict(d, False))
+        except (G.GameSays, RedrawUnmeasured) as error:
+            rows.append("UNMEASURED")
+            print("UNMEASURED: %s" % error)
         finally:
             ask(LOOKS, "Switch", "clock", "-1")
             for look, on in was.items():

@@ -98,7 +98,7 @@ void main()
 
     vec3 c = mix(Trough, Water, smoothstep(0.02, 0.38, edge));
     c = mix(c, Swell, well * 0.75);
-    c = mix(c, c * 0.82, smoothstep(0.62, 0.35, broad) * 0.6);
+    c = mix(c, c * 0.82, (1.0 - smoothstep(0.35, 0.62, broad)) * 0.6);
     float ragged = seaFbm(w * 3.4 + vec2(-t * 0.13, t * 0.11));
     float where = smoothstep(0.34, 0.66, seaNoise(q * 0.8 + vec2(t * 0.05, 11.0)) * 0.6 + broad * 0.5);   // no line runs all the way round
     float line = (1.0 - smoothstep(0.02, 0.10 + 0.34 * where, edge)) * smoothstep(0.40, 0.60, ragged + 0.12 * where);

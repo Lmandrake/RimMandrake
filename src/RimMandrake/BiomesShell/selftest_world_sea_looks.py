@@ -81,6 +81,8 @@ def t_real_clock(f):
     bad = []
     if "Time.realtimeSinceStartup" not in f[LOOKS] or re.search(r"TicksGame|\bGameSeconds\b", f[LOOKS]):
         bad.append("the clock of the looks is not the real one: they would stand still while the game is paused")
+    if not re.search(r"\bm\.SetFloat\(\s*ClockId\s*,\s*now\s*\)\s*;", re.sub(r"//.*", "", f[LOOKS])):
+        bad.append("SetClock does not write the current time to the material")
     if "nameof(WorldRenderer.DrawWorldLayers)" not in f[LOOKS] or "RM_WorldSeaLooks.Patch(" not in f["RM_WorldLook.cs"]:
         bad.append("nothing sets the clock in each drawn frame")
     return bad
@@ -107,6 +109,16 @@ def t_noise_has_no_cuts(f):
     if "return seaHash2(p).x;" not in s:
         bad.append("seaHash is not made from seaHash2")
     bad += ["%s has a hash of its own" % n for n in MOVING if re.search(r"fract\([^;]*\b(?:0\.1031|43758)", f[n + ".frag.glsl"])]
+    return bad
+
+
+def t_descending_sea_ramps(f):
+    bad = []
+    for name in (MOVING[0], MOVING[2]):
+        shader = re.sub(r"//.*", "", f[name + ".frag.glsl"])
+        for lo, hi in re.findall(r"smoothstep\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,", shader):
+            if float(lo) >= float(hi):
+                bad.append("%s has undefined smoothstep edges %s, %s" % (name, lo, hi))
     return bad
 
 
@@ -145,6 +157,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_shader_is_there, "RM_WorldScaldBoil.frag.glsl", '#include "RM_WorldSeaNoise.glsl"', '#include "RM_WorldNoise.glsl"'),
     (t_every_shader_is_there, LOOKS, '"RM_WorldScaldSteam"', '"RM_WorldScaldStem"'),
     (t_the_clock_reaches_the_shader, "RM_WorldScaldSteam.frag.glsl", "float _RMTime;", "float _RMSeconds;"),
+    (t_real_clock, LOOKS, "m.SetFloat(ClockId, now);", ""),
     (t_real_clock, LOOKS, "Time.realtimeSinceStartup", "Find.TickManager.TicksGame / 60f"),
     (t_switches_redraw, MOD, '+ "/" + RM_BiomesSettings.worldSeaFaces', ""),
     (t_switches_redraw, "RM_WorldLook.cs", "if (RM_BiomesSettings.worldGreyMilk) ", ""),
@@ -158,7 +171,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 def main():
     f = load()
     checks = (t_looks_ship_off, t_every_shader_is_there, t_the_clock_reaches_the_shader, t_real_clock, t_switches_redraw,
-              t_sea_face_has_no_depth, t_noise_has_no_cuts, t_old_game_loads_nothing_of_this)
+              t_sea_face_has_no_depth, t_noise_has_no_cuts, t_old_game_loads_nothing_of_this, t_descending_sea_ramps)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:

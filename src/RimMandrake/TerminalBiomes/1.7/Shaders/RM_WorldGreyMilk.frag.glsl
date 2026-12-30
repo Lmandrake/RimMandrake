@@ -90,7 +90,7 @@ void main()
     float streak = seaFbm(vec2(q.x * 0.55, q.y * 1.3) + bend * 5.0);
     vec3 c = mix(MilkDim, MilkLit, smoothstep(0.30, 0.68, milk * 0.72 + streak * 0.28));
 
-    float window = smoothstep(0.54, 0.30, milk + (streak - 0.5) * 0.25) * (1.0 - shore);        // where the milk thins
+    float window = (1.0 - smoothstep(0.30, 0.54, milk + (streak - 0.5) * 0.25)) * (1.0 - shore);        // where the milk thins
     c = mix(c, Clear, window * 0.70);
 
     // the crystals of the bed: large groups that read from far away, and small ones between them near the ground
