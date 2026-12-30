@@ -43,6 +43,10 @@ FAMOUS = {"launch_site", "sarlacc", "dead_sarlacc", "giant_bones", "oasis"}
 NEVER = {"oasis", "great_cavern", "dead_sarlacc", "old_vent"}
 FAMILY = {"sarlacc": "Maw", "dead_sarlacc": "Maw", "oasis": "Oasis", "old_vent": "Vent", "great_cavern": "Land", "rich_lode": "Land", "giant_bones": "Land"}
 KIND = "RimMandrake.Biomes.RM_MarkKindDef"
+# the page's table "When a place is spent": the way each gift of a kind is counted and the share that may be left; a kind that is never spent has none
+GIFTS = {"old_vault": [("Goods", 0.2), ("Things", 0.0)], "old_garrison": [("Goods", 0.2)], "fuel_works": [("Goods", 0.2)], "ruins": [("Goods", 0.2)],
+         "old_harbor": [("Junk", 0.25)], "junk_field": [("Junk", 0.25)], "launch_site": [("Things", 0.2)], "giant_bones": [("Things", 0.2)],
+         "rich_lode": [("Ore", 0.5)], "old_quarry": [("Ore", 0.5)], "uplink": [("Things", 0.0)], "sarlacc": [("Things", 0.0)]}
 
 HARNESS = r'''
 using System; using System.Collections.Generic; using System.IO; using System.Globalization; using System.Linq; using RimMandrake.Biomes;
@@ -199,6 +203,46 @@ def t_proof_sees_a_store_that_came_back(f):
     return bad + ["the proof sees a store on %r" % m for m in ("", "River") if proof.came_back(shows % m)]
 
 
+def t_proof_is_unmeasured_with_no_target(f):
+    import prove_marked_places_live as proof
+
+    class NoTarget(Exception):
+        pass
+    bad = []
+    for goals, takes in (([], ()), ([1, 2], ()), (list(range(50)), (45,))):
+        try:
+            proof.launch_goal(goals, lambda t: {"wouldLaunch": t in takes}, NoTarget)
+            bad.append("the proof takes a target from %d that the ship refuses" % len(goals))
+        except NoTarget:
+            pass
+        except StopIteration:
+            bad.append("with %d targets that the ship refuses, the proof dies with no result" % len(goals))
+    if proof.launch_goal([1, 2, 3], lambda t: {"wouldLaunch": t > 1}, NoTarget) != 2:
+        bad.append("the proof does not take the first target that the ship would launch to")
+    return bad
+
+
+def t_proof_sees_a_find_that_show_all_dropped(f):
+    import prove_marked_places_live as proof
+    bad = []
+    for drops in (True, False):
+        saves, game = {"new": {1: "Known", 2: "Unknown"}}, {}
+
+        def load(name, show_all=False):
+            game.clear()
+            game.update(saves[name])
+            if show_all and drops:
+                game[1] = "Unknown"      # a switch that loses a find from the loaded game
+
+        def call(tool, saveName):
+            saves[saveName] = dict(game)
+        keep = dict(saves["new"])
+        load("new", show_all=True)
+        if (proof.switched_off_again(call, load, lambda: dict(game), "new") == keep) == drops:
+            bad.append("the proof does not see a find that the switch lost" if drops else "the proof loses a find by itself")
+    return bad
+
+
 # ------------------------------------------------------------------------------------------ the defs against the plan
 def defs():
     """All XML of our mods that speaks of a mark: {path: text}."""
@@ -257,6 +301,9 @@ def t_each_kind_has_a_rule(f):
         for g in gifts:
             if g.findtext("way") not in ("Goods", "Things", "Junk", "Ore") or not 0 <= float(g.findtext("leftAtMost")) <= 0.5 or (g.findtext("way") == "Things") != bool(g.findall("things/li")):
                 bad.append("%s has a gift that cannot be counted" % n)
+        counted = sorted((g.findtext("way"), float(g.findtext("leftAtMost"))) for g in gifts)
+        if counted != GIFTS.get(idea, []):
+            bad.append("%s counts %s, the page's table says %s" % (n, counted, GIFTS.get(idea, [])))
     if len({k.findtext("order") for k in ks.values()}) != len(ks):
         bad.append("two kinds have one order: which sign a tile with both shows is chance")
     for r in plan_rows(f):
@@ -404,6 +451,7 @@ DEF_MUTANTS = (
     (K, "<sign>Vent</sign><order>35</order>", "<sign>Vent</sign><order>60</order>"),      # each vent of the plan stands in a ruin
     (K, "<mutators><li>AncientUplink</li></mutators>", ""),
     (K, "<leftAtMost>0.5</leftAtMost>", "<leftAtMost>1</leftAtMost>"),
+    (K, "<way>Goods</way><leftAtMost>0.2</leftAtMost>", "<way>Goods</way><leftAtMost>0.5</leftAtMost>"),      # the old vault
     (BEAST, "<sign>Maw</sign><order>11</order>", "<sign>Maw</sign><order>12</order>"),
     (VENTS, "RimMandrake.Biomes.RM_MarkedAs", "RimMandrake.Biomes.RM_MarkedOff"),
 )
@@ -441,7 +489,7 @@ def main():
     bad = []
     on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered)
     on_text = (t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship,
-               t_proof_sees_a_store_that_came_back)
+               t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped)
     try:
         o = run(f, dotnet, where)
         bad += [(c.__name__, w) for c in on_kernel for w in c(o)]

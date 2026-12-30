@@ -60,6 +60,21 @@ def came_back(shows):
     return sorted(set(",".join(really[2:]).split(",")) & {"AncientWarehouse", "Stockpile"})
 
 
+def launch_goal(goals, check, no_target):
+    """The first target that the ship would launch to; `no_target` is what the proof reads as UNMEASURED."""
+    goal = next((t for t in goals[:40] if check(t).get("wouldLaunch")), None)
+    if goal is None:
+        raise no_target("no target that the ship would launch to")
+    return goal
+
+
+def switched_off_again(call, load, places, name):
+    """Called in the game with every place shown: the places that are known after the switch is off again."""
+    call("rimworld/save_game", saveName=name)      # the proof's own save: a find that the switch lost is not in it
+    load(name)
+    return places()
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--game", required=True)
@@ -241,7 +256,7 @@ def main():
                     return {u for u in d if d[u] <= 5}, {u for u in d if 5 < d[u] <= 7}
                 goals = sorted((t for t in free if HOP[0] <= far(t, home) <= HOP[1] and all(abs(from_way(V[u], V[home], V[t]) / wide - 5) > 0.05 for u in unknown)),
                                key=lambda t: (len(way(t)[0]), len(way(t)[1])), reverse=True)
-                goal = next(t for t in goals[:40] if raw("jawa/gravship_launch_check", targetTile=t).get("wouldLaunch"))
+                goal = launch_goal(goals, lambda t: raw("jawa/gravship_launch_check", targetTile=t), G.GameSays)
                 hit, close = way(goal)
                 g.look(home, 230, select=False)
                 picture("1_before_the_flight.png")
@@ -324,8 +339,7 @@ def main():
                 row("show-all", "unknown %s, spent %s" % (s["unknown"], s["spent"]), s["unknown"] == "0" and all(r[1] == "Spent" if keep[t][1] == "Spent" else r[1] == "Known" for t, r in back.items()))
                 g.look(home, 480, select=False)
                 picture("5_every_place_shown.png")
-                load(a.new)
-                row("show-all", "switched off again, the same places are unknown", places() == keep)
+                row("show-all", "a save with every place shown, switched off again: the same places are unknown", switched_off_again(g.call, load, places, a.new) == keep)
             finally:
                 g.to_menu()
                 switch(**before)
