@@ -793,3 +793,16 @@ Started at 10:19 PM PST as three detached loops (Opus 5.5, high effort), each wi
 - **Checked offline** [measured]: `tools/check_patches.py` 8 checks PASS, 6 of 6 planted faults caught. `validate_patch.py` still running.
 - **Open, asked in SEAMS.md:** two body mends (the mycoid colossus to size 31 by his "15 wide", the taozin to 15.5) pass the old great-hide floor that turns the E-11; under `whole-game-integration`'s GreatHide.cs a bolt never meets that floor [read in code, not seen live].
 - Next: a fresh Opus attacks it now; then the look-through page and the repairs.
+
+## STORY_TO_GROUND: DONE, 2026-12-30 1:33 AM PST
+- Steps 1 to 7 of HanSolo `concepts/StoryToGround/BUILD_PLAN.md` built and run with the plain game's things, on paper; pushed to HanSolo main (last `baf7cb3a03`). The kit moved to HanSolo `harness/story/`, its page to `field_guide/story_to_ground.md`. 112 Python tests pass; no C# exists (the plan writes none). Two fresh Opus attacks; every finding repaired or answered in `harness/story/ATTACK.md`.
+- Step 6 delivered: two code orders (the berth's lamp that comes on when a ship lands; the stool that moves one square at the next visit) and two art orders (a crib that reads as a child's bed; a mooring clamp) to the Rust Cathedral run's `inbox/`, each with its measured rounds.
+- **Not seen in the game:** steps 2 and 7 (stage the ship by script, capture three zooms, read paper against game; the hold-out reader; his walk with his line first). Their tools exist and are tested.
+
+### FOR THE USER: STORY TO GROUND
+Open HanSolo `harness/story/README.md` (one page: what was measured, what it means, what the game still owes).
+Three findings most worth your look [measured, three blind readers: Gemini, Claude Opus, Claude Sonnet]:
+- **One reader is not a result.** The design pass's best paper ship ("5 of 6 beats") was one reader. Three readers read the same picture as loot: all three said "looters". Station 16's story did not pass on paper in five rounds; its crash, its child and its meal each passed in some rounds.
+- **The same picture, read twice, flips half the story.** Round 5 showed round 2's pictures byte for byte: 5 of 6 beats flipped between passed and not, 3 of 6 even with the scorer's own noise taken out. A paper round is a noisy instrument; a mend shows only when it holds across rounds.
+- **Strangers read a piece by its picture, not its name.** 1,071 vanilla buildings and items were named blind: the simple meal is "a framed box with a gold circle", the crib "a cabinet or a chair", the ancient bed "a stasis pod", the 1x2 table drawn white "a tall white bed". The palette now holds what strangers call each one; a builder can look a piece up before staging with it.
+Still not known: whether the paper reading predicts the game reading (step 2, the first risk); whether the hull reads as a ship in the game's light without custom art (your suspicion of Dec 24); three questions to you wait in HanSolo `harness/story/rounds/fallen_ship/left.json` (is the crash read "from the air" on a paper picture; does "the city side" stand on the Rust Cathedral in the game; is "somebody not one of them" a meaning a label may carry).
