@@ -250,6 +250,17 @@
    }
   },
   {
+   "statement": "Some Rakata have hair: long black strands that grow from behind the crown and fall down the back, with the front of the cone bare; most have none. The user's five pictures of their hair, headgear and dress (Dec 30 2026) are in `design/RimStarWars/canon_references/rakata/`, listed under Candidate images of its description.md. [SAID:3234]",
+   "sources": {
+    "SAID:3234": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T22:26:17Z\", \"eid\": \"S20261230T222617Z-d305\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T222617Z-d305\", \"session\": \"2b4a0709-358e-4829-b53c-bc8ce68dc0b0\", \"source\": \"typed\", \"words\": \"Apparently Rakata can also sometimes have hair? [Image #3]\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Three minds of the makers are left, and a text that names one says which: Archon, the war mind of the Spire, and \"another war mind in the War Lab of course... different yet again... let's not get confused on that\" (2026-12-28). \"The war mind\" or \"the military mind\" alone is not enough. [HISWORDS:4475] [SAID:1359]",
    "sources": {
     "HISWORDS:4475": {

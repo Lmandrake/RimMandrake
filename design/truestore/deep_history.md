@@ -18,6 +18,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The look of Rakatan technology, in his words: "They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic "ancient" technology appearance." The five pictures that he showed with these words are in `design/RimStarWars/canon_references/rakata/technology/`. [SAID:1828] [LOOK:3-5]
 - "The giant metal combat cockroaches are unlikely to have been used": a Rakatan machine of war is never an insect and never a body of soft round segments. [SAID:1828] [LOOK:9]
 - PROPOSED (the Conductor's reading of the five pictures; no words of his say it): a Rakatan ship is two or three long flat-sided slabs set round one sphere, with a lit band of windows round the sphere; a Rakatan building is chamfered bronze blocks with stepped edges, ribbed drums held in square frames, and a tall slit of cyan light in a six-sided block. The one round thing is a sphere or a drum, held inside straight slabs. [LOOK:17-21]
+- Some Rakata have hair: long black strands that grow from behind the crown and fall down the back, with the front of the cone bare; most have none. The user's five pictures of their hair, headgear and dress (Dec 30 2026) are in `design/RimStarWars/canon_references/rakata/`, listed under Candidate images of its description.md. [SAID:3234]
 
 ## The three minds of the makers
 

@@ -265,7 +265,7 @@ than the prose:
 - 🔑 **The cranium is a long smooth CONE that leans straight back in one line from
   the brow and is BLUNT at the top — no swoop, no hook, no point, no rounded
   dome.** The owner settled it on Dec 28 2026 with two pictures,
-  `owner_hair_jewel_neck_collar.png`, `owner_circlet_and_tall_collar.png`, `owner_cowl.png` (headgear and hair, Dec 30 2026), `owner_side_view_sculpt.png` and `owner_comic_from_behind.png` ("it should be
+  `owner_side_view_sculpt.png` and `owner_comic_from_behind.png` ("it should be
   sloped backwards, but why the weird swoop?"). A thick fold of flesh runs round
   the back of the skull at its foot. From the front and from behind it is the
   same cone, foreshortened. Do not redraw it as a fin that curves to an edge.
@@ -407,6 +407,12 @@ none known
 - https://bloggathehutt.wordpress.com/2020/07/06/species-of-the-week-rakata/ (fan blog)
 
 ## Candidate images
+- 🔑 **HEADGEAR, HAIR AND DRESS: the user's five pictures of Dec 30 2026.** He sent them for the Rakatan headgear of our mods. The source page of none of them is known. They are models for ideas; copy no part.
+  - `owner_lady_horned_helm_fan_art.jpg` — fan painting. A tall metal sheath over the whole cone with spikes at the top, a pointed brow guard, two long horns that sweep up inside the eyestalks; face and eyestalks free. Long dark gown with bronze edges, belt plate with a lit red sign. The model for our war helm.
+  - `owner_warrior_outfit_fan_art.png` — fan painting, signed. A cloth hood tight over the cone with face and eyestalks free, wide pleated gold collar, red tunic, long cape, bronze guards on forearms and legs, bare clawed feet, two hooked blades. The hood agrees with the crest-sheathing hoods of `wookieepedia_ancient_empire_art.jpg`.
+  - `owner_hair_jewel_neck_collar.png` — comic panel, title unknown. Long black strands from behind the crown, the front of the cone bare; a dark metal brow band with a large oval plate and a yellow jewel; a ringed metal neck collar. Agrees with the Legends infobox: hair "typically none or black".
+  - `owner_circlet_and_tall_collar.png` — small still of a video thumbnail. A jewelled brow band, dark hair or drape behind, bronze shoulder plates.
+  - `owner_cowl.png` — comic panel, title unknown. A dark cowl round the neck, the cone bare.
 - `wookieepedia_legends_infobox.jpg` — **stylised KOTOR game render, anatomy only** (kept because it is the only single full-body figure). File:Rakata_kotor.jpg, the Legends infobox: a full-body KOTOR game render at 448×720 on black. The only image that settles the whole body at once — backswept pointed cranial crest, lateral eyestalks, small downturned mouth, **digitigrade clawed legs**, three-digit clawed hands, lean long-limbed build, and the warrior kit (pale asymmetric shoulder-drape, segmented maroon chest harness, heavy boxy belt).
 - `wookieepedia_group_weapons.jpg` — **the best colour and class reference.** File:Rakata-TUR.jpg, a painted illustration from *The Unknown Regions* showing four Rakata together in a red rocky landscape. Independent of the game renders, and the one that agrees with the sourced **grey / grey-pink mottled** skin of the surviving dominant lineage. Shows armoured warrior, uniformed mid-caste, and two lightly-clad tribals with a hafted axe and a bulbous rifle side by side — the class split made visual.
 - `wookieepedia_ancient_empire_art.jpg` — **the highest-value image for anything other than the naked body.** File:Infinite_Empire_JMGD.jpg, 1412×820, from *The Journal of Master Gnost-Dural*: a dozen-plus Rakata in ceremonial dress inside a monumental hall at the Empire's height. The only reference showing **crest-sheathing hoods**, banded robes and **forearm vambraces** (the priest class's forearm control devices), and the only good look at Rakatan **architecture**. Also the clearest multi-figure confirmation of the digitigrade leg.
