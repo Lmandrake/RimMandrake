@@ -428,7 +428,7 @@ def verdict(p, rc, stdout, stderr=""):
             "; moved from %s to %s" % (_at(was), _at(rect)))
     if not rect or not work:
         return 3, "OPENED %s; COULD NOT LOOK: its window %r could not be measured, so whether it stands on a screen is "\
-            "not known%s" % (what, title, moved)
+            "not known%s%s" % (what, title, moved, d.get("move_error", ""))
     # A maximized window is on its screen by Windows' own fit, whatever its frame reads.
     if not d.get("zoomed") and not inside(rect, work):
         return 1, "OPENED %s; NOT WHOLLY ON THE SCREEN: window %r stands at %s, the work area is %s%s" % (
@@ -465,12 +465,22 @@ def open_planned(p, raise_=True, run=None, wait_s=WAIT_S):
     w, rect, work = (d or {}).get("window"), (d or {}).get("rect"), (d or {}).get("work")
     if not (raise_ and w and rect and work) or d.get("zoomed") or stands_well(rect, work):
         return verdict(p, r.returncode, r.stdout, r.stderr)
+    move_err = ""
     try:
-        after = answer_of(ps(move_script(int(w["h"]), home(work))).stdout) or {}
-    except (OSError, subprocess.SubprocessError):
+        r2 = ps(move_script(int(w["h"]), home(work)))
+    except (OSError, subprocess.SubprocessError) as e:
         after = {}
+        move_err = "; PowerShell did not run (%s: %s)" % (type(e).__name__, e)
+    else:
+        after = answer_of(r2.stdout)
+        if after is None:
+            after = {}
+            out2 = "\n".join(filter(None, ((r2.stdout or "").strip(), (r2.stderr or "").strip())))
+            move_err = "; no answer from PowerShell (exit %s): %s" % (r2.returncode, out2)
     # After a move only the new reading counts: with none, the window is not measured.
     d.update({"moved_from": rect, "rect": None, "work": None})
+    if move_err:
+        d["move_error"] = move_err
     d.update({k: after[k] for k in ("rect", "work", "zoomed", "fg", "front") if k in after})
     return verdict(p, r.returncode, json.dumps(d), r.stderr)
 

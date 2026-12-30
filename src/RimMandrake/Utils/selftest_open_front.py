@@ -41,6 +41,20 @@ class Fake:
         return subprocess.CompletedProcess(argv, self.rc, stdout=out, stderr=self.stderr)
 
 
+class Seq:
+    """A fake PowerShell with one answer for each call, in order."""
+    def __init__(self, *answers):
+        self.calls, self.answers = [], list(answers)
+
+    def __call__(self, argv, **kw):
+        self.calls.append(argv)
+        a = self.answers.pop(0)
+        if callable(a):
+            return a(argv, **kw)
+        return subprocess.CompletedProcess(argv, 0, stdout=a if isinstance(a, str) else json.dumps(a) + "\n",
+                                           stderr="")
+
+
 # A 3840 x 2160 screen with its taskbar, as measured on Archmagi, and a window that stands well on it.
 WORK = [0, 0, 3840, 2064]
 WELL = [1920, 0, 3840, 2064]
@@ -140,6 +154,7 @@ def t_open_front_four_answers():
 
 
 def t_open_front_keeps_unparsed_diagnostics():
+    # open-front-keeps-unparsed-diagnostics
     p = O.plan_win("typora", r"D:\x\a.md")
     stdout = "Loading the opener\nAdd-Type failed"
     stderr = "#< CLIXML\n" + "context " * 50 + "Compiler error"
@@ -149,6 +164,14 @@ def t_open_front_keeps_unparsed_diagnostics():
     rc, line = O.open_planned(p, run=Fake(answer("plain"), stderr="{a diagnostic, not an answer}\n"))
     check(rc == 0 and "IN FRONT" in line,
           "open-front-keeps-unparsed-diagnostics (an answer comes from stdout)", line)
+    rc, line = O.open_planned(p, run=Seq(answer(rect=BELOW), Fake(rc=7, raw=stdout, stderr=stderr)))
+    check(rc == 3 and "COULD NOT LOOK" in line and "IN FRONT" not in line and "a move was tried" in line
+          and "no answer from PowerShell (exit 7)" in line and stdout + "\n" + stderr in line,
+          "open-front-keeps-unparsed-diagnostics (after the move, both streams)", line)
+    rc, line = O.open_planned(p, run=Seq(answer(rect=BELOW),
+                                         Fake(answer(rect=WELL), stderr="{a diagnostic, not an answer}\n")))
+    check(rc == 0 and "IN FRONT" in line and "moved from" in line,
+          "open-front-keeps-unparsed-diagnostics (after the move, an answer comes from stdout)", line)
 
 
 def t_open_front_text_stays_data():
@@ -160,21 +183,24 @@ def t_open_front_text_stays_data():
         start = [ln for ln in sc.splitlines() if "Start-Process" in ln][0]
         check(("Start-Process -FilePath %s }" % q) in start and start.count("'") == 10 + 2 * name.count("'"),
               "open-front-text-stays-data (%r stays inside its PowerShell string)" % name, start)
+        pt = O.plan_win("typora", "D:\\x\\" + name)
+        sct = O.script(pt["file"], pt["args"], pt["hint"], pt["procs"])
+        q_args = "'" + pt["args"].replace("'", "''") + "'"
+        q_hint = "'" + pt["hint"].replace("'", "''") + "'"
+        start_t = [ln for ln in sct.splitlines() if "Start-Process" in ln][0]
+        snap_t = [ln for ln in sct.splitlines() if "[RmFront]::Snapshot(" in ln][0]
+        find_t = [ln for ln in sct.splitlines() if "[RmFront]::Find(" in ln][0]
+        check(("-ArgumentList %s }" % q_args) in start_t
+              and start_t.count("'") == 12 + 2 * pt["args"].count("'")
+              and ("[RmFront]::Snapshot(%s)" % q_hint) in snap_t
+              and snap_t.count("'") == 2 + 2 * pt["hint"].count("'")
+              and ("[RmFront]::Find($before, %s," % q_hint) in find_t
+              and find_t.count("'") == 4 + 2 * pt["hint"].count("'"),
+              "open-front-text-stays-data (%r stays inside -ArgumentList and hint PowerShell strings)" % name,
+              (start_t, snap_t, find_t))
     argv = O.ps_argv("x")
     check(argv[-2] == "-EncodedCommand" and O.script_of(argv) == "x",
           "open-front-text-stays-data (one -EncodedCommand: no shell parses a path)", argv[:4])
-
-
-class Seq:
-    """A fake PowerShell with one answer for each call, in order."""
-    def __init__(self, *answers):
-        self.calls, self.answers = [], list(answers)
-
-    def __call__(self, argv, **kw):
-        self.calls.append(argv)
-        a = self.answers.pop(0)
-        return subprocess.CompletedProcess(argv, 0, stdout=a if isinstance(a, str) else json.dumps(a) + "\n",
-                                           stderr="")
 
 
 def t_open_front_keeps_the_window_on_the_screen():
@@ -322,10 +348,17 @@ def t_every_opener_goes_through_open_front():
           and fp["procs"] == ["chrome"] and picked == ["front", "min"],
           "every-opener-goes-through-open-front (pages_open.py --show in front; the logon start stays minimised)",
           (fp, picked))
+    from unittest.mock import patch
+    urls = ["https://www.myrandus.com/monitors/solo.html", "file:///D:/c/CODEBASE_NOW.html"]
+    cmd = ["cmd.exe", "/c", "start", "", "chrome", "--new-window"] + urls
+    with patch.object(O, "open_planned", return_value=(0, "IN FRONT")) as planned:
+        rc_front = pages_open.launch_front(cmd)
+    check(rc_front == 0 and planned.call_count == 1 and planned.call_args.args == (pages_open.front_plan(urls),),
+          "every-opener-goes-through-open-front (pages_open.launch_front delegates to open_front.open_planned)",
+          (rc_front, planned.call_args))
     rq = open(os.path.join(HERE, "art", "review_queue.py"), encoding="utf-8").read()
     check("open_front" in rq and "Start-Process '{url}'" not in rq,
           "every-opener-goes-through-open-front (art/review_queue.py)")
-    from unittest.mock import patch
     sys.path.insert(0, os.path.join(HERE, "art"))
     try:
         import review_queue
