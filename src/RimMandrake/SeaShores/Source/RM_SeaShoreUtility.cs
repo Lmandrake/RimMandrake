@@ -142,6 +142,46 @@ namespace RimMandrake.SeaShores
             return RM_SeaKernel.PrimarySea(neighbourSeas, b => b.defName);
         }
 
+        // The sea that answers where the engine asks for the vanilla Ocean: the sea this tile faces, or null when the tile
+        // borders the real Ocean (then the engine's own answer stands), is a sea itself (its own biome names its water) or
+        // borders no sea of ours.
+        public static BiomeDef SeaInPlaceOfOcean(PlanetTile tile)
+        {
+            if (!tile.Valid || IsSea(tile.Tile?.PrimaryBiome) || RM_Patch_TryAddMutator.HasVanillaOceanNeighbour(tile, tile.Layer))
+            {
+                return null;
+            }
+            return PrimarySeaFor(tile);
+        }
+
+        private sealed class MapSea
+        {
+            public System.WeakReference map;
+            public BiomeDef sea;
+        }
+
+        private static volatile MapSea lastMapSea;
+
+        // SeaInPlaceOfOcean for a map, null with the switch off. The shapes ask once per cell, so the last map's answer is kept
+        // (one object, replaced whole: map generation runs on another thread than the frame). A shape asks for the coast angle before its
+        // cells, and that question drops the kept answer: a map made again on a repainted planet reads the planet again.
+        public static void ForgetLandformSea() => lastMapSea = null;
+
+        public static BiomeDef LandformSeaOf(Map map)
+        {
+            if (map == null || !RM_SeaShoresSettings.Cur.landformsFaceSeas)
+            {
+                return null;
+            }
+            MapSea last = lastMapSea;
+            if (last == null || !ReferenceEquals(last.map.Target, map))
+            {
+                last = new MapSea { map = new System.WeakReference(map), sea = SeaInPlaceOfOcean(map.Tile) };
+                lastMapSea = last;
+            }
+            return last.sea;
+        }
+
         // True when this tile has at least one sea neighbour whose extension
         // says it counts as coast. Cheaper and more precise than PrimarySeaFor
         // for the IsCoastal path, which must respect countsAsCoast per sea.

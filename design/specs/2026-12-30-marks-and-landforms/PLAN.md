@@ -56,18 +56,19 @@ planet and the lists follow.
    | Harbor | 11 | 0 |
    | Ice dunes | 10 | 0 |
 
-2. **The game's coast shapes look for a biome that this planet does not have.** Bay, Peninsula, Coastal island, Archipelago,
+2. **The game's coast shapes look for a biome that this planet does not have. Mended in Sea Shores on 2026-12-30** (see "Work that follows",
+   item 1); this is what a game showed without the mend. Bay, Peninsula, Coastal island, Archipelago,
    Atoll, Gravel beach and Rising waters all ask `World.CoastAngleAt(tile, Ocean)`. Ash'karr has no tile of the biome Ocean:
    its seas are our four sea biomes. The answer is empty, the worker takes the angle 0, and the water lies on one fixed side
    of the map whatever the real coast is, as the game's ocean water and not as the sea's own. Our own `RM_SeaCoast` asks for
-   the right sea and lays its water; the vanilla shapes do not. The user's doubt is right: no bay on the planet can be right
-   today. The same question steers Valley, Cliffs, Hollow, Chasm and Cavern toward the coast; with no answer they turn at
+   the right sea and lays its water; the vanilla shapes did not. The user's doubt was right: a bay beside any of the
+   four seas had its water at the same heading, 261 degrees, with the sea painted at 17, 197 or 108 degrees. The same question steers Valley, Cliffs, Hollow, Chasm and Cavern toward the coast; with no answer they turn at
    random, which harms nothing.
 3. **A river delta beside our seas fails.** `TileMutatorWorker_RiverDelta` takes the coast angle of Ocean, then of Lake, and
-   reads `.Value` with no test. With neither neighbour the river graph throws. 6 tiles carry `RiverDelta`.
+   reads `.Value` with no test. With neither neighbour the river graph threw, and the map got no river and no shore at all.
+   6 tiles carry `RiverDelta`. The same mend cures it.
 
-So one piece of code comes before any coast shape is used: the coast angle must answer for our seas (see "Work that
-follows").
+So the coast angle had to answer for our seas before any coast shape is used. It does now (see "Work that follows").
 
 ## The four classes
 
@@ -264,10 +265,10 @@ texture: his card of 2026-10-20 reads "Landmark icons cause the world-map speckl
 
 ## Work that follows (none of it is done here)
 
-1. **The coast angle answers for our seas.** One patch beside the existing `RM_Patch_CoastDirectionAt`
+1. **The coast angle answers for our seas: DONE.** `RM_Patch_CoastAngleAt` and the three water patches beside it
    (`src/RimMandrake/SeaShores/Source/RM_SeaShoresHarmony.cs`): when a tile has no Ocean neighbour and touches a sea of ours,
    `World.CoastAngleAt` answers the side of that sea, and the water laid is that sea's own. It mends bay, peninsula, island
-   and delta at once. Its test: a map of a bay tile has its water on the side where the globe has the sea.
+   and delta at once. Read in a game by `src/RimMandrake/SeaShores/prove_coast_shapes_live.py` (`--off` shows the game without the patch).
 2. **The hidden roll.** The shared biome engine gives a generator a way to roll a mutator when the map is made, from the tile
    number, so the world map shows nothing before the landing and the same tile gives the same map.
 3. **The stamp.** At the last paint, the Map Table applies `called_out_tiles.csv` and `landform_tiles.csv` of the painted
@@ -287,7 +288,7 @@ His words of the same message name two more things, and the brief of this run di
 
 ## What is not measured
 
-- No map was made in a game for this plan. The three code facts are read, not run.
+- No map was made in a game for the plan itself. Code facts 2 and 3 were read in a game on 2026-12-30; code fact 1 is read, not run.
 - The stills of the world map are of the days before; the judgment of the signs is from two stills.
 - `UndergroundCave` (40 tiles) is a Core def with no text; what it does on a surface tile is not known.
 - `AnimalHabitat` lies on 172 of the 472 tiles of the Grey Sea. Whether the Brine Elders (one on each Grey Sea tile, Truestore)

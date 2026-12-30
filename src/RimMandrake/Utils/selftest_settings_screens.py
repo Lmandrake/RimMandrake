@@ -648,6 +648,7 @@ MODS = {
     "SeaShores": ("RM_SeaShoresSettings.cs", "RM_SeaShores.csproj", {
         "Modded seas count as coastline": "Now",
         "Shores beside a modded sea (WORLDGEN-AFFECTING)": "NewMapsOnly",
+        "Bays, peninsulas, islands and deltas beside a modded sea": "NewMapsOnly",
         "Fishing": "Now",
         "Repair existing worlds": "NextGameStart",
     }, ()),

@@ -93,6 +93,58 @@ namespace RimMandrake.SeaShores
         }
     }
 
+    // The bay, the peninsula, the island and every other coast shape of the game ask CoastAngleAt for the biome Ocean alone, and
+    // read "no answer" as angle 0: beside a sea of ours their water lay on one fixed side of the map, wherever the globe had the
+    // sea. The river delta takes the missing answer as a number and throws, and its map got no shore and no river at all (read in
+    // a game 2026-12-30, prove_coast_shapes_live.py). The mountain shapes (valley, basin, plateau, chasm, cliffs) ask the same question and turn
+    // to the sea with this answer too.
+    [HarmonyPatch(typeof(World), nameof(World.CoastAngleAt))]
+    public static class RM_Patch_CoastAngleAt
+    {
+        public static void Postfix(World __instance, PlanetTile tile, BiomeDef waterBiome, ref float? __result)
+        {
+            if (__result.HasValue || waterBiome != BiomeDefOf.Ocean || !RM_SeaShoresSettings.Cur.landformsFaceSeas)
+            {
+                return;
+            }
+            RM_SeaShoreUtility.ForgetLandformSea();
+            BiomeDef sea = RM_SeaShoreUtility.SeaInPlaceOfOcean(tile);
+            if (sea != null)
+            {
+                __result = __instance.CoastAngleAt(tile, sea);
+            }
+        }
+    }
+
+    // The same shapes take their water from these three helpers, which read the LAND biome and then the vanilla ocean. On a map
+    // beside a sea of ours the ocean's water is that sea's own. RM_SeaCoast answers for itself and is not changed by this.
+    [HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.DeepOceanWaterTerrainAt))]
+    public static class RM_Patch_DeepOceanWater
+    {
+        public static void Postfix(Map map, ref TerrainDef __result)
+        {
+            __result = RM_SeaShoreUtility.DeepTerrainOf(RM_SeaShoreUtility.LandformSeaOf(map)) ?? __result;
+        }
+    }
+
+    [HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.ShallowOceanWaterTerrainAt))]
+    public static class RM_Patch_ShallowOceanWater
+    {
+        public static void Postfix(Map map, ref TerrainDef __result)
+        {
+            __result = RM_SeaShoreUtility.ShallowTerrainOf(RM_SeaShoreUtility.LandformSeaOf(map)) ?? __result;
+        }
+    }
+
+    [HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.BeachTerrainAt))]
+    public static class RM_Patch_BeachTerrain
+    {
+        public static void Postfix(Map map, ref TerrainDef __result)
+        {
+            __result = RM_SeaShoreUtility.ExtensionOf(RM_SeaShoreUtility.LandformSeaOf(map))?.beachTerrain ?? __result;
+        }
+    }
+
     // Worldgen asks for vanilla Coast the moment CoastDirectionAt is valid —
     // which, thanks to the postfix above, now includes tiles beside our seas.
     // Substitute our mutator there so the shore is laid with the sea's water.

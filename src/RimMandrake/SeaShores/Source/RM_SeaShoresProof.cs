@@ -18,10 +18,29 @@ namespace RimMandrake.SeaShores
     {
         private static string B(bool v) => v ? "True" : "False";
 
+        /// <summary>The neighbours of a surface tile as "tile:heading:biome;...", the heading in degrees (0 north, 90 east) from the
+        /// tile to the neighbour. For prove_coast_shapes_live.py: where the globe has the sea.</summary>
+        public static string Neighbours(int tile)
+        {
+            WorldGrid grid = Find.WorldGrid;
+            PlanetTile t = new PlanetTile(tile, grid.Surface);
+            var found = new List<PlanetTile>();
+            grid.GetTileNeighbors(t, found);
+            return string.Join(";", found.Select(n => n.tileId + ":"
+                + grid.GetHeadingFromTo(t, n).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + ":" + grid[n].PrimaryBiome.defName));
+        }
+
+        /// <summary>Sets the switch landformsFaceSeas for this session (nothing is written to the settings file) and reads it back.</summary>
+        public static string SetLandformsFaceSeas(bool on)
+        {
+            RM_SeaShoresSettings.Cur.landformsFaceSeas = on;
+            return B(RM_SeaShoresSettings.Cur.landformsFaceSeas);
+        }
+
         public static string ProofShore(string args)
         {
             RM_SeaShoresSettings cur = RM_SeaShoresSettings.Cur;
-            bool wasCoast = cur.seasCountAsCoast, wasGen = cur.generateSeaShores, wasCatch = cur.seaCatchTables, wasHeal = cur.healFrozenWorldOnLoad;
+            bool wasCoast = cur.seasCountAsCoast, wasGen = cur.generateSeaShores, wasCatch = cur.seaCatchTables, wasHeal = cur.healFrozenWorldOnLoad, wasShapes = cur.landformsFaceSeas;
             try
             {
                 string s = "seas=" + DefDatabase<BiomeDef>.AllDefsListForReading.Count(b => RM_SeaShoreUtility.IsSea(b))
@@ -81,7 +100,7 @@ namespace RimMandrake.SeaShores
                     else if (!seaTile.Valid && RM_SeaShoreUtility.HasCoastingSeaNeighbour(tile.tile)) seaTile = tile.tile;
                 }
                 s += " tiles_beside_sea=" + beside;
-                if (!seaTile.Valid) s += " coast_on=- coast_off=- sub_sea=- sub_other_mutator=- sub_vanilla=-";
+                if (!seaTile.Valid) s += " coast_on=- coast_off=- angle_on=- angle_off=- sub_sea=- sub_other_mutator=- sub_vanilla=-";
                 else
                 {
                     cur.seasCountAsCoast = true;
@@ -90,6 +109,14 @@ namespace RimMandrake.SeaShores
                     bool off = Find.World.CoastDirectionAt(seaTile).IsValid;
                     cur.seasCountAsCoast = wasCoast;
                     s += " coast_on=" + B(on) + " coast_off=" + B(off);
+                    // the coast angle that every bay, peninsula, island and delta asks for: the sea's own with the switch on, none with it off
+                    cur.landformsFaceSeas = true;
+                    float? shapeOn = Find.World.CoastAngleAt(seaTile, BiomeDefOf.Ocean);
+                    cur.landformsFaceSeas = false;
+                    float? shapeOff = Find.World.CoastAngleAt(seaTile, BiomeDefOf.Ocean);
+                    cur.landformsFaceSeas = wasShapes;
+                    float? seaAngle = Find.World.CoastAngleAt(seaTile, RM_SeaShoreUtility.PrimarySeaFor(seaTile));
+                    s += " angle_on=" + B(shapeOn.HasValue && shapeOn == seaAngle) + " angle_off=" + B(shapeOff.HasValue);
                     TileMutatorDef m = TileMutatorDefOf.Coast;
                     RM_Patch_TryAddMutator.Prefix(layer[seaTile], layer, ref m);
                     s += " sub_sea=" + B(m == RM_SeaShoresDefOf.RM_SeaCoast);
@@ -120,6 +147,7 @@ namespace RimMandrake.SeaShores
                 cur.generateSeaShores = wasGen;
                 cur.seaCatchTables = wasCatch;
                 cur.healFrozenWorldOnLoad = wasHeal;
+                cur.landformsFaceSeas = wasShapes;
             }
         }
     }

@@ -5,7 +5,7 @@ using Verse;
 
 namespace RimMandrake.SeaShores
 {
-    // MOD_OPTIONS_RETROFIT_1. Four switches, one per mechanic, defaults = shipped
+    // MOD_OPTIONS_RETROFIT_1. Five switches, one per mechanic, defaults = shipped
     // behaviour. Fields are INSTANCE fields reached through Cur, not public
     // statics: the bridge's rimworld/update_mod_settings reflects over instance
     // fields on the ModSettings object and refuses a static one outright
@@ -14,6 +14,7 @@ namespace RimMandrake.SeaShores
     {
         public bool seasCountAsCoast = true;
         public bool generateSeaShores = true;
+        public bool landformsFaceSeas = true;
         public bool seaCatchTables = true;
         public bool healFrozenWorldOnLoad = true;
 
@@ -30,6 +31,7 @@ namespace RimMandrake.SeaShores
             base.ExposeData();
             Scribe_Values.Look(ref seasCountAsCoast, "seasCountAsCoast", true);
             Scribe_Values.Look(ref generateSeaShores, "generateSeaShores", true);
+            Scribe_Values.Look(ref landformsFaceSeas, "landformsFaceSeas", true);
             Scribe_Values.Look(ref seaCatchTables, "seaCatchTables", true);
             Scribe_Values.Look(ref healFrozenWorldOnLoad, "healFrozenWorldOnLoad", true);
         }
@@ -100,7 +102,7 @@ namespace RimMandrake.SeaShores
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
 
             // Scopes audited per read site (2026-10-10): coast direction is a Harmony postfix answered on every query (now);
-            // shore generation is read by the sea-coast tile mutator while a map generates; the catch-table swap is read on each fishing
+            // shore generation and the coast shapes are read by the tile mutators while a map generates; the catch-table swap is read on each fishing
             // lookup; the heal runs once in the world component's FinalizeInit when a save loads.
             if (Group(list, "Modded seas count as coastline", RimMandrake.Shared.SettingScope.Now, new[] { "seasCountAsCoast" }))
             {
@@ -117,6 +119,16 @@ namespace RimMandrake.SeaShores
                     "Maps on those tiles get a real shore - the sea's own deep and shallow water, "
                   + "then the land's beach. Off: the tile may still read as coastal, but the map "
                   + "generates with no water at its edge.\n\nAffects world and map generation.");
+                list.GapLine();
+            }
+
+            if (Group(list, "Bays, peninsulas, islands and deltas beside a modded sea", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "landformsFaceSeas" }))
+            {
+                list.CheckboxLabeled("Coast shapes face the modded sea", ref landformsFaceSeas,
+                    "A bay, a peninsula, an island or a river delta beside a modded sea has its water on the side where the "
+                  + "world map shows that sea, and the water is that sea's own. Valleys and other mountain shapes open "
+                  + "toward it too. Off: as the game does it alone - the water lies on one fixed side, whatever the world map "
+                  + "shows, and a river delta beside a modded sea gets no river and no shore.\n\nAffects map generation.");
                 list.GapLine();
             }
 

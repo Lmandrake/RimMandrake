@@ -6,7 +6,7 @@ Grounded in this mod's actual Source, read whole before writing this file:
 `RM_SeaShoresHarmony.cs`, `RM_SeaShoresSettings.cs`, `RM_SeaShoresMod.cs` --
 never the About.xml blurb or SEA_FLOOR_AND_CATCH_PASS_1's aspirations for it.
 
-WHAT THIS MOD ACTUALLY IS AT RUNTIME, four separable pieces:
+WHAT THIS MOD ACTUALLY IS AT RUNTIME, five separable pieces:
 
   (1) IsCoastal. A Harmony postfix on `World.CoastDirectionAt` answers a
       direction for a land tile whose neighbour is a BiomeDef carrying
@@ -43,16 +43,25 @@ WHAT THIS MOD ACTUALLY IS AT RUNTIME, four separable pieces:
       `pawn.Map.Biome` loads that feed `fishTypes.rareCatchesSetMaker` to
       `RM_SeaShoreUtility.FishBiomeFor(map, cell)`.
 
-MOD SETTINGS -- suite.toggles below. The four fields are INSTANCE fields on
+  (5) The coast shapes. A postfix on `World.CoastAngleAt` answers the
+      angle of the sea that a tile faces when a shape (Bay, Peninsula,
+      CoastalIsland, RiverDelta ...) asks for the vanilla Ocean and the tile has
+      none, and postfixes on `MapGenUtility.DeepOceanWaterTerrainAt`,
+      `ShallowOceanWaterTerrainAt` and `BeachTerrainAt` lay that sea's own
+      water. Without it the water lay on one fixed side of the map and a
+      delta's map got no shore and no river. The maps themselves are read by
+      `prove_coast_shapes_live.py`, beside this file.
+
+MOD SETTINGS -- suite.toggles below. The five fields are INSTANCE fields on
 `RM_SeaShoresSettings` (deliberately not `public static`, unlike Pits /
 Aftermath / RimProperty, whose static fields make `jawa/mod_settings_field`
 refuse outright -- found live 2026-09-12 on the Pits pilot), so the bridge
 setter can reach them. They are nonetheless ALL beyond_toggle here, and the
 reasons are mechanical rather than an oversight:
 
-  * `seasCountAsCoast` and `generateSeaShores` are read during WORLD and MAP
-    generation. Flipping either mid-session changes nothing already
-    generated; proving either needs a fresh world or a fresh map on a tile
+  * `seasCountAsCoast`, `generateSeaShores` and `landformsFaceSeas` are read during WORLD and MAP
+    generation. Flipping any of them mid-session changes nothing already
+    generated; proving one needs a fresh world or a fresh map on a tile
     beside a sea, which is not a smoke-test-budget operation.
   * `healFrozenWorldOnLoad` is read once, in `WorldComponent.FinalizeInit`,
     i.e. strictly before any bridge call can be made against that world.
@@ -96,6 +105,7 @@ suite = Suite("SeaShores")
 suite.toggles = [
     "seasCountAsCoast",
     "generateSeaShores",
+    "landformsFaceSeas",
     "seaCatchTables",
     "healFrozenWorldOnLoad",
 ]
@@ -156,11 +166,18 @@ GATES = (   # (setting, file, class, member) -- the setting must be read inside 
     ("seasCountAsCoast", "RM_SeaShoresHarmony.cs", "RM_Patch_CoastDirectionAt", "Postfix"),
     ("seaCatchTables", "RM_SeaShoresHarmony.cs", "RM_Patch_SetFishTypes", "Postfix"),
     ("seaCatchTables", "RM_SeaShoreUtility.cs", "RM_SeaShoreUtility", "FishBiomeFor"),
+    ("landformsFaceSeas", "RM_SeaShoresHarmony.cs", "RM_Patch_CoastAngleAt", "Postfix"),
+    ("landformsFaceSeas", "RM_SeaShoreUtility.cs", "RM_SeaShoreUtility", "LandformSeaOf"),
     ("generateSeaShores", "RM_TileMutatorWorker_SeaCoast.cs", "RM_TileMutatorWorker_SeaCoast", "ShoreSuppressed"),
     ("healFrozenWorldOnLoad", "RM_WorldComponent_SeaShoreHealer.cs", "RM_WorldComponent_SeaShoreHealer", "FinalizeInit"),
 )
 WIRING = (  # (file, needle, why)
     ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(World), nameof(World.CoastDirectionAt))]", "seas stop counting as coast"),
+    ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(World), nameof(World.CoastAngleAt))]", "bays, peninsulas and deltas lay their water on a fixed side"),
+    ("RM_SeaShoresHarmony.cs", "waterBiome != BiomeDefOf.Ocean", "the angle patch would answer a question about a lake or another sea"),
+    ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.DeepOceanWaterTerrainAt))]", "a bay beside a sea of ours holds the vanilla ocean's deep water"),
+    ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.ShallowOceanWaterTerrainAt))]", "a bay beside a sea of ours holds the vanilla ocean's shallow water"),
+    ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(MapGenUtility), nameof(MapGenUtility.BeachTerrainAt))]", "a bay beside a sea of ours loses that sea's beach"),
     ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(WaterBody), nameof(WaterBody.SetFishTypes))]", "common/uncommon catches stay the land's"),
     ("RM_SeaShoresHarmony.cs", "[HarmonyPatch(typeof(FishingUtility), nameof(FishingUtility.GetCatchesFor))]", "rare catches stay the land's"),
     ("RM_SeaShoresHarmony.cs", '"TryAddMutator"', "fresh worldgen lays vanilla coasts beside modded seas"),
@@ -218,7 +235,7 @@ def static_findings(srcs):
         if b is None or "ShoreSuppressed" not in b:
             bad.append("[generateSeaShores] RM_TileMutatorWorker_SeaCoast.%s no longer consults ShoreSuppressed" % member)
     x = srcs.get("RM_SeaShoresSettings.cs", "")
-    for f in ("seasCountAsCoast", "generateSeaShores", "seaCatchTables", "healFrozenWorldOnLoad"):
+    for f in ("seasCountAsCoast", "generateSeaShores", "landformsFaceSeas", "seaCatchTables", "healFrozenWorldOnLoad"):
         if not re.search(r'Scribe_Values\.Look\(ref %s, "%s"' % (f, f), x):
             bad.append("[settings] %s is not Scribed" % f)
         if not re.search(r"ref %s," % f, x.split("DoWindowContents", 1)[-1]):
@@ -293,6 +310,13 @@ def sea_shore_rules(t):
                 _no_tile(t, kv, text)
             else:
                 _want(kv, text, {"coast_on": "True", "coast_off": "False"})
+    with t.component("landformsFaceSeas_answers_the_angle_of_the_sea_and_off_restores_vanilla", toggle="landformsFaceSeas"):
+        kv, text = _kv(t)
+        if kv:
+            if kv.get("angle_on", "-") == "-":
+                _no_tile(t, kv, text)
+            else:
+                _want(kv, text, {"angle_on": "True", "angle_off": "False"})
     with t.component("worldgen_prefix_swaps_coast_for_sea_coast_only_beside_a_sea", beyond_toggle=True):
         kv, text = _kv(t)
         if kv:
@@ -314,6 +338,6 @@ def sea_shore_rules(t):
     with t.component("sea_water_catch_and_fresh_shore_terrain_state_read", beyond_toggle=True):
         if t._guard():
             t.upstream_reason = ("UNMEASURED: the sea's own fish on a real water body, and the shore terrain a freshly generated map beside a "
-                                 "modded sea lays, need a map generated on such a tile (QUICKTEST_RIVER_WATER_MISSING_1 and a painted neighbour); "
-                                 "instrument missing: a [Tool] that generates a map on a given tile")
+                                 "modded sea lays, need a map generated on such a tile, which this suite does not make: read them with "
+                                 "SeaShores/prove_coast_shapes_live.py (shores) and bridgetools/prove_fish_bestiary_live.py (catch)")
             t.upstream_failed = True
