@@ -27,9 +27,9 @@
    }
   },
   {
-   "statement": "The rivers of the Miasma reach the Grey Sea (his card of 2026-12-01). [HISWORDS:3081]",
+   "statement": "The rivers of the Miasma reach the Grey Sea (his card of 2026-12-01). [HISWORDS:3434]",
    "sources": {
-    "HISWORDS:3081": {
+    "HISWORDS:3434": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#1\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Rivers may reach seas (Recommended)\", \"subjects\": [\"the_world\", \"biome_the_scald\", \"biome_miasma\", \"biome_grey_sea\"], \"about\": \"rivers may reach seas; five leave the Scald\", \"question\": \"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea.  Which is true of the world?\", \"picked\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"]], \"options\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"], [\"Every river dies in salt\", \"Why: the dying-river planet is the stronger, simpler image. Buys one hard law. Cost: reverses your later ruling; the Scald outflow, the sea table and the Miasma's rivers into the Grey Sea must all be rewritten.\"]]}"
@@ -38,9 +38,9 @@
    }
   },
   {
-   "statement": "In a sealed suit with its helmet a person breathes freely on the sea floor; without one a person drowns within minutes. A species that breathes water needs no suit (his card of 2026-12-23). [HISWORDS:3567]",
+   "statement": "In a sealed suit with its helmet a person breathes freely on the sea floor; without one a person drowns within minutes. A species that breathes water needs no suit (his card of 2026-12-23). [HISWORDS:3923]",
    "sources": {
-    "HISWORDS:3567": {
+    "HISWORDS:3923": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_0169WufieGyWtBTaxuraB2vr#1\", \"at\": \"2026-12-23T19:19:34Z\", \"kind\": \"card\", \"words\": \"A sealed suit gives air (Recommended)\", \"subjects\": [\"biomes_overview\", \"biome_the_scald\", \"biome_twilight_sea\", \"biome_grey_sea\"], \"about\": \"sea floors: a sealed suit gives air, without it you drown\", \"question\": \"SEA FLOORS (Scald, Twilight, Grey, Chill). You are right: the crew stands under a whole sea, and the pages had that wrong. The Scald's floor now burns everywhere outside the ship. The same mistake left out air: today nobody on any sea floor needs any.  How does the crew breathe outside the ship?\", \"picked\": [[\"A sealed suit gives air (Recommended)\", \"Why: one simple rule. In a sealed suit with helmet you breathe freely; without one you drown in minutes. Species that breathe water need none. Costs: the crew needs suits before the first dive. Recommended: it is true to the place, with no second gauge to watch.\"]], \"options\": [[\"A sealed suit gives air (Recommended)\", \"Why: one simple rule. In a sealed suit with helmet you breathe freely; without one you drown in minutes. Species that breathe water need none. Costs: the crew needs suits before the first dive. Recommended: it is true to the place, with no second gauge to watch.\"], [\"Air runs out\", \"Why: each trip out is a countdown. Tanks last some hours, and refill at the ship. Buys: real tension far from home. Costs: a second gauge beside heat, cold and salt, and more to build.\"], [\"Air bells from the ship\", \"Why: the ship pumps air into domes and hoses you extend. Buys: a base that creeps over the sea floor. Costs: the most to build, and you cannot wander.\"], [\"No need for air\", \"Why: heat, cold and salt are danger enough. Buys: nothing to build. Costs: people walk under an ocean and simply breathe, which looks like a mistake.\"]]}"
@@ -82,9 +82,9 @@
    }
   },
   {
-   "statement": "Small patches of brine lie round the sea, because it slowly dries away, \"like the Dead Sea\" (2026-08-22). [HISWORDS:395]",
+   "statement": "Small patches of brine lie round the sea, because it slowly dries away, \"like the Dead Sea\" (2026-08-22). [HISWORDS:434]",
    "sources": {
-    "HISWORDS:395": {
+    "HISWORDS:434": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:279.w1\", \"at\": \"2026-08-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I would like to shrink the meridian water bodies to around half their current size. Around the gray sea I would like there to be some small patchy bits of water dotted around as though low-lying regions were still flooded with brine while it slowly dessicates away, like the Dead Sea.\", \"subjects\": [\"biome_grey_sea\", \"biome_twilight_sea\", \"the_world\"], \"about\": \"halve the meridian seas; brine patches around the Grey Sea\"}"
@@ -315,6 +315,17 @@
       "  *\"ill-tempered\"* and answers a lamp or a wound, nothing else.",
       "- **No ancient machine wakes.** A draft of where mechanoids may appear denies the Grey outright: the statuary is",
       "  *\"meant to be seen, not to wake.\"* Kept."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the world map the bed of the Grey Sea is one unbroken crust of salt, seen where the milk above it is thin: \"something more like salt crystals forming a crust under there\" (2026-12-30). The milky swirls stay as they are; single crystals never stand in the water there. [SAID:3048]",
+   "sources": {
+    "SAID:3048": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T08:42:18Z\", \"eid\": \"S20261230T084218Z-bfc5\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T084218Z-bfc5\", \"session\": \"84b5d9ec-3472-453a-92d6-03fc96c60c44\", \"source\": \"typed\", \"words\": \"The Grey Sea is... ok. The milky swirls are fantastic. The crystals look like crystal icons just stuck in the water. [Image #1] I was hoping for something more like salt crystals forming a crust under there, but I understand if that's hard.\"}"
      ]
     }
    }
@@ -592,7 +603,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design): raw salt by the sack; wrecks mined out of crystal; a rare catch (a salt cameo, a ring in its jacket). There is life to catch here too: \"There should be fish\" (2026-09-26). [DESIGN:332] [DESIGN:336] [DESIGN:340-341] [HISWORDS:1241]",
+   "statement": "PROPOSED (the design): raw salt by the sack; wrecks mined out of crystal; a rare catch (a salt cameo, a ring in its jacket). There is life to catch here too: \"There should be fish\" (2026-09-26). [DESIGN:332] [DESIGN:336] [DESIGN:340-341] [HISWORDS:1533]",
    "sources": {
     "DESIGN:332": {
      "file": "old-designs:design/concepts/TerminalBiomes/GreySea_design.md",
@@ -613,7 +624,7 @@
       "- **Nothing alive.** The fessk is never tamed, and the Grey tames nothing."
      ]
     },
-    "HISWORDS:1241": {
+    "HISWORDS:1533": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:2026-09-26T17:20:50Z@80:ownerSaid\", \"at\": \"2026-09-26T17:20:50Z\", \"kind\": \"ledger\", \"words\": \"There should be fish\", \"subjects\": [\"biome_grey_sea\"], \"about\": \"there should be fish in the Grey Sea\", \"context\": \"The ticket is the floor of the Grey Sea.\", \"ticket\": \"GREYSEA_FLOOR_PASS_1\"}"
@@ -635,7 +646,7 @@
    }
   },
   {
-   "statement": "Stays, by his cards of 2026-12-22: plants that sting and brine crowns that close (the closing is a picture only, his card of 2026-10-18); the Brine Elder's treasures; the watcher that hides in place (an idea); the squirt of the pool sentinel. [OFF:97] [HISWORDS:1938]",
+   "statement": "Stays, by his cards of 2026-12-22: plants that sting and brine crowns that close (the closing is a picture only, his card of 2026-10-18); the Brine Elder's treasures; the watcher that hides in place (an idea); the squirt of the pool sentinel. [OFF:97] [HISWORDS:2283]",
    "sources": {
     "OFF:97": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
@@ -643,7 +654,7 @@
       "- **Stays, the Grey Sea, with no tick on the question:** plants that sting and brine crowns that close; the Brine Elder's treasures; the watcher that hides in place (an idea for the Watchers mod); the pool sentinel's squirt."
      ]
     },
-    "HISWORDS:1938": {
+    "HISWORDS:2283": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792369466608368498:byCard\", \"at\": \"2026-10-19T00:24:26Z\", \"kind\": \"ledger\", \"words\": \"brine crown retraction → picture only\", \"subjects\": [\"biome_grey_sea\"], \"about\": \"the brine crown's retraction is a picture only\", \"ticket\": \"GREYSEA_FLOOR_PASS_1\"}"
@@ -727,9 +738,9 @@
    }
   },
   {
-   "statement": "The Sallik does not live here (his card of 2026-10-12). [HISWORDS:1679]",
+   "statement": "The Sallik does not live here (his card of 2026-10-12). [HISWORDS:2003]",
    "sources": {
-    "HISWORDS:1679": {
+    "HISWORDS:2003": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791822905769063279:byCard\", \"at\": \"2026-10-12T16:35:05Z\", \"kind\": \"ledger\", \"words\": \"Five Grey Sea additions → All five stand; Sallik in the Grey Sea → Remove from the Grey Sea only\", \"subjects\": [\"biome_grey_sea\", \"creatures\"], \"about\": \"five additions to the Grey Sea stand, the Sallik leaves\", \"ticket\": \"GREYSEA_FLOOR_PASS_1\"}"
@@ -895,9 +906,9 @@
    }
   },
   {
-   "statement": "One treasure of an Elder is a \"beautifully useless artifact whose significance only becomes apparent much later\" (2026-09-26). [HISWORDS:1252]",
+   "statement": "One treasure of an Elder is a \"beautifully useless artifact whose significance only becomes apparent much later\" (2026-09-26). [HISWORDS:1544]",
    "sources": {
-    "HISWORDS:1252": {
+    "HISWORDS:1544": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md:621.w1\", \"at\": \"2026-09-26T20:00:00Z\", \"kind\": \"concept\", \"words\": \"beautifully useless artifact whose significance only becomes apparent much later\", \"subjects\": [\"biome_grey_sea\", \"the_story\"], \"about\": \"a beautifully useless artifact gains its meaning much later\", \"context\": \"He was speaking of one of the treasures of the Elder on the floor of the Grey Sea.\"}"
