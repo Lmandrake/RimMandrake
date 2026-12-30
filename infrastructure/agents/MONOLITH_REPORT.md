@@ -754,3 +754,7 @@ Read `infrastructure/agents/MONOLITH_JOBS_6_TO_8.md`: the truth check of every b
 ## Monolith: jobs 6, 7 and 8 run, Dec 29 2026, 10:20 PM PST
 
 Started at 10:19 PM PST as three detached loops (Opus 5.5, high effort), each with its own HanSolo clone and state under `/Users/mandrake/ClaudeWork/rimmandrake/`: tmux `norm-truth-check` (job 6), `norm-creature-scale-mends` (job 7), `norm-story-to-ground` (job 8). Each writes its own milestones here. Monolith did not find `WALKS_READY.md` in RimMandrake or on HanSolo main; job 6 is told to look in `runs/` and else to rank mods by their builder's latest run. The account line asked for by noon Dec 30 is set for 11:37 AM PST.
+
+## CREATURE_SCALE_MENDS: the job runs, 2026-12-29 10:21 PM PST
+- Job 7 of `MONOLITH_JOBS_6_TO_8.md`. Detached loop on Monolith (Opus 5.5, high effort), state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-creature-scale-mends/`. Starts from job 5's `concepts/WholeGame/creature_scale/`.
+- Hands over: patches on HanSolo branch `creature-scale-mends` (checked by `validate_patch.py`) and a look-through page in HanSolo `concepts/WholeGame/creature_scale_mends/` on main. The food-per-day file for the Archmagi biome work is named here as soon as it stands.
