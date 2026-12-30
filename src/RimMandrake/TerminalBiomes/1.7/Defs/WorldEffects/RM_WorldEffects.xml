@@ -49,7 +49,7 @@
   <RimMandrake.Biomes.RM_WorldEffectDef>
     <defName>RM_FxTowns</defName>
     <label>lights of towns</label>
-    <description>On the world map, each settlement on the dark side shows small warm windows round its mark, tinted by its faction.</description>
+    <description>On the world map, each settlement on the dark side shows a few small warm windows beneath and beside its mark.</description>
     <order>4</order>
     <shape>Towns</shape>
     <shader>RM_WorldFxTowns</shader>
@@ -61,6 +61,7 @@
     <label>ash of the aurora</label>
     <description>On the world map, faint dark streams drift from the Auroral Umbra to the Abyss.</description>
     <order>5</order>
+    <onByDefault>false</onByDefault>   <!-- the user, 2026-12-30: "The black streaks don't seem very intuitive." -->
     <shape>Stream</shape>
     <biomes><li>RUT_Umbra</li></biomes>
     <goals><li>RM_Abyss</li></goals>
@@ -122,7 +123,7 @@
   <RimMandrake.Biomes.RM_WorldEffectDef>
     <defName>RM_FxGlint</defName>
     <label>glints on the Rust Cathedral</label>
-    <description>On the world map, metal of the Rust Cathedral flashes as the globe turns.</description>
+    <description>On the world map, bare metal of the Rust Cathedral catches the sun: now here, now there, a spark swells and fades.</description>
     <order>10</order>
     <shape>Ground</shape>
     <biomes><li>RM_RustCathedral</li></biomes>

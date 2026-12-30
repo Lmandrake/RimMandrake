@@ -379,6 +379,16 @@ namespace RimMandrake.Biomes
             {
                 Vector3 up = pl.GetTileCenter(s.Tile).normalized;
                 Vector3 east = Vector3.Cross(Mathf.Abs(up.y) < 0.95f ? Vector3.up : Vector3.right, up).normalized, north = Vector3.Cross(up, east);
+                // the way to the land, where the houses stand; with no water near, beneath the mark
+                Vector3 dry = Vector3.zero;
+                bool coast = false;
+                foreach (int b in Near(s.Tile.tileId))
+                {
+                    bool wet = pl[b].WaterCovered;
+                    coast |= wet;
+                    if (!wet) dry += (pl.GetTileCenter(b).normalized - up).normalized;
+                }
+                Vector2 land = coast ? new Vector2(Vector3.Dot(dry, east), Vector3.Dot(dry, north)).normalized : Vector2.down;
                 // the tiles round the town, each with its land or water: no window is lit over water
                 var round = new List<int> { s.Tile.tileId };
                 var corner = new Dictionary<int, int> { { s.Tile.tileId, v.Count } };
@@ -392,7 +402,7 @@ namespace RimMandrake.Biomes
                     Vector3 way = (n - cos * up).normalized;
                     v.Add(p + n * lift);
                     place.Add(new Vector4(r * Vector3.Dot(way, east), r * Vector3.Dot(way, north), pl[i].WaterCovered ? 0f : 1f, s.Tile.tileId * 7919L % 9973 / 9973f));
-                    wind.Add(Vector4.zero);
+                    wind.Add(new Vector4(land.x, land.y, 0f, 0f));
                     c.Add(s.Faction.Color);
                     foreach (int a in Near(i))
                     {

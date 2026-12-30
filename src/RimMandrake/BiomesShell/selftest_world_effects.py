@@ -54,6 +54,9 @@ def shaders(f):
             for r in rows(f) if r.findtext("shader") in p}
 
 
+OFF = ("RM_FxAsh",)   # the user, 2026-12-30: "The black streaks don't seem very intuitive."; every other effect ships on
+
+
 def t_every_row_is_whole(f):
     bad, p, all_rows = [], programs(f), rows(f)
     for r in all_rows:
@@ -83,7 +86,7 @@ def t_every_row_is_whole(f):
 
 def t_ships_on_and_switches(f):
     code, reset = re.sub(r"//.*", "", f[CODE]), f[MOD].split("public static void ResetWorldLook()")[1].split("}")[0]
-    bad = ["%s does not ship on" % r.findtext("defName") for r in rows(f) if r.findtext("onByDefault") == "false"]
+    bad = ["%s does not ship as ruled" % r.findtext("defName") for r in rows(f) if (r.findtext("onByDefault") == "false") != (r.findtext("defName") in OFF)]
     if "public bool onByDefault = true;" not in code:
         bad.append("a row is not on by default")
     if "RM_WorldEffects.SettingsRows(list);" not in f[MOD] or not re.search(
@@ -125,7 +128,7 @@ def t_the_clock_and_strength_reach_each_shader(f):
         bad.append("the strength of the row and of all do not reach the shader")
     for name, s in shaders(f).items():
         body = s.split("void main()")[1]
-        if name != "RM_FxGlint" and (not clock_name or ("uMaterial.%s" % clock_name) not in body):      # the glints move with the globe, not with the clock
+        if (not clock_name or ("uMaterial.%s" % clock_name) not in body):
             bad.append("%s does not read the clock" % name)
         if "fxOut(" not in body or re.search(r"outColor = (?!vec4\(0\.0\))", body):
             bad.append("%s does not give out its light through fxOut" % name)
@@ -158,7 +161,7 @@ def t_no_window_over_water(f):
     """Each corner of the lights of a town says land or water, and the shader puts the windows out where it is water."""
     bad = [] if re.search(r"place\.Add\([^;]*pl\[i\]\.WaterCovered \? 0f : 1f", f[CODE].split("static void FollowTowns")[1]) else ["the corners of the lights do not say land or water"]
     s = f["RM_WorldFxTowns.frag.glsl"]
-    return bad if re.search(r"float land = smoothstep\([^;]*vPlace\.z\)", s) and "town *= land;" in s else bad + ["the lights of a town do not go out over water"]
+    return bad if re.search(r"float land = smoothstep\([^;]*vPlace\.z\)", s) and "light * dark * land *" in s else bad + ["the lights of a town do not go out over water"]
 
 
 def t_dll_built_from_source():
@@ -198,7 +201,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_marks_and_names_stay_on_top, CODE, "renderQueue = def.queue", "renderQueue = 3560"),
     (t_no_undefined_ramps, "RM_WorldFxSand.frag.glsl", "smoothstep(0.35, 0.80, vPlace.z)", "smoothstep(0.80, 0.35, vPlace.z)"),
     (t_night_only, "RM_WorldFxTowns.frag.glsl", "fxNight()", "1.0"),
-    (t_no_window_over_water, "RM_WorldFxTowns.frag.glsl", "town *= land;", ""),
+    (t_no_window_over_water, "RM_WorldFxTowns.frag.glsl", "light * dark * land *", "light * dark *"),
     (t_no_window_over_water, CODE, "pl[i].WaterCovered ? 0f : 1f", "1f"),
 )
 

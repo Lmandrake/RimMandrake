@@ -42,7 +42,8 @@ The user, 2026-12-30: "What other animated or illuminated effects can we create?
 
 - **every-row-is-whole.** Each row names a `ShaderDef` that exists, its files and their includes exist, and it has a label and one line of
   plain words. No two rows share a place in the order.
-- **ships-on-and-switches.** Each row has its own switch, drawn on the settings page from the rows; the switches and the strength are saved,
+- **ships-on-and-switches.** Each row ships on, but for the ash of the aurora (the user: "The black streaks don't seem very intuitive."). Each
+  row has its own switch, drawn on the settings page from the rows; the switches and the strength are saved,
   and a reset puts them back.
 - **the-clock-and-strength-reach-each-shader.** Each shader reads the clock, and its output goes through `fxOut`, which holds the strength.
 - **marks-and-names-stay-on-top.** No row is drawn at 3546 or later, and no shader writes depth.
