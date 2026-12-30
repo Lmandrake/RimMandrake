@@ -36,6 +36,17 @@ def full(k,d):
 def get(k):
     if k=='Orbit': return full(k,get('sat'))
     if k=='LowSun': return full(k,get('lowsun'))
+    if k in ('Relief','Chart'):     # the numbers of the live game (BiomesShell/WorldLooks/looks.xml), as far as this composer has them
+        d=full(k,get('sat')); T=d['tex']; r=k=='Relief'
+        for n,s in dict(Hills=12.5 if r else 12,Mountains=16 if r else 14.5).items(): T[n]=(T[n][0],s)
+        if r:
+            d.update(foot=.24,footcol=(38,40,70),macro=.07,sat=1.05,contrast=1.08,rockbite=.8,rockcrisp=1.6,beach=(236,226,204),beacha=.45)
+            d['River']['col']={'*':(62,122,170),'RM_Miasma':(124,112,58),'RM_Contagion':(178,46,48),'RM_Wastes':(104,140,150)}; d['Road'].update(bank=(112,72,50),banka=.8,kindcol={'DirtRoad':(236,190,140),'DirtPath':(236,190,140),'StoneRoad':(236,190,140)})
+            for n in d['biomes']: d['rock'].setdefault(n,((196,178,172),.6))
+        else:
+            d.update(foot=.22,footcol=(70,48,30),macro=.06,sat=.95,contrast=1.04,beach=(92,68,44),beacha=.35)
+            d['River']['col']={'*':(66,96,112),'RM_Miasma':(104,96,56),'RM_Contagion':(138,44,40),'RM_Wastes':(92,100,86)}; d['Road'].update(bank=(74,50,30),banka=.85,kindcol={'DirtRoad':(206,170,118),'DirtPath':(206,170,118),'StoneRoad':(206,170,118)})
+        return d
     if k=='sat':
         d=base('sat'); crisp(d); d['River']['col'].update({'*':(38,72,88)}); d['rock']={'RM_Contagion':((112,56,52),.78),'RM_WeepingStones':((150,134,112),.75),'RM_Wastes':((158,146,128),.6)}; d['Road']['kindcol'].update(DirtRoad=(146,108,72),DirtPath=(146,108,72)); d['Road'].update(bank=(214,196,164),banka=.4); d['rockgain']={'*':1.0}; d.update(sat=.92,contrast=1.03,landblend=.35); return d
     if k=='relief':

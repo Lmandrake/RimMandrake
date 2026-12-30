@@ -35,6 +35,7 @@ LAND = {
 }
 RANGE = {
  'Hills': "low, dry, eroded hills of pale neutral grey-tan rock (average colour about #96897a), rounded crests and small branching gullies covering the frame evenly, lit from the exact LEFT edge with soft moderate shadows on the right side of each hill.",
+ 'Ridges': "dry eroded hill country of pale neutral grey-tan rock (average colour about #96897a): long continuous branching ridgelines, each of them running across half of the frame or more, with many side spurs of very different lengths, wide dendritic dry valleys and flat valley floors between them; large and small forms mixed; lit from the exact LEFT edge, the left face of each ridge lit, the right face in moderate shadow.",
  'Mountains': "one continuous rugged high mountain massif of neutral grey-brown rock (average colour about #7d7468) covering the frame evenly from edge to edge: sharp branching ridgelines, steep ravines, scree, many summits of similar height, lit strongly from the exact LEFT edge so that the left faces are bright and the right faces lie in deep shadow.",
 }
 REPAINT = {   # the ranges of the other looks are painted over those of Orbit
@@ -74,7 +75,8 @@ FLAT = {   # the look of a landform sheet, shorter than that of a ground
  'Relief': "STYLE: hand-painted museum relief map in the manner of Heinrich Berann, gouache with crisp small brush detail, warm natural colour, strict vertical plan view, light from the exact LEFT with warm brown shadows.",
 }
 OVER = " CAMERA: a strict vertical plan view, the lens points straight down at the crowns, each tree is only a round crown seen from its top; the crowns are tiny, about one hundred crowns fit across the frame."
-SOFT = {   # the woods of the painted relief are washes of colour, as in its painting; single crowns read as wallpaper there
+SOFT = {
+ 'RM_FeverWood': "an ancient deep forest as soft cloudy washes of dark olive and brownish green, with clearly lighter patches of moss green and clearly darker patches of bottle green",   # the woods of the painted relief are washes of colour, as in its painting; single crowns read as wallpaper there
  'RM_Webwork': "dark woodland as soft cloudy washes of deep blue-green and teal, with a few faint broad patches of pale grey mist",
  'RM_Miasma': "a mangrove forest as soft cloudy washes of olive gold and mustard, with faint winding streaks of murky brown-green",
  'RM_Cauldron': "a charcoal forest as soft cloudy washes of slate teal and blue-black, with faint small stains of verdigris and dull rust",
@@ -91,6 +93,7 @@ def text(look, name):
     if name == 'Paper': return "A square 1:1 texture of blank warm old chart paper that fills the whole frame evenly: fine fibres, soft faint stains and foxing, uniform brightness from corner to corner. Average colour about #d9c7a0. A flat scan of plain empty paper."
     import re; from looks_colour import rgb     # here, not at the top: looks_colour reads LAND from this file
     if name == 'RM_WeepingStones' and look != 'Orbit': land_of = 'pale cream-grey bare rock pavement seen from straight above: flat slabs and low ledges split by a net of clean branching cracks, cool blue-grey shade inside the cracks, dark wet streaks, a few tiny clear pools with a thin green ring; no rock face is seen from its side'
+    elif (look, name) == ('Chart', 'RM_Miasma'): land_of = 'a mangrove forest seen from straight above (average colour about #000000): tiny round inked crowns in clumps, olive-gold and mustard wash, thin winding channels as single fine brown ink lines'
     else: land_of = LAND[name]
     if look == 'Relief' and name in SOFT:
         return BASE+"TERRAIN: "+SOFT[name]+' (average colour about #%02x%02x%02x); gentle uneven gouache clouds of many sizes, no single tree. ' % rgb(look, name)+STYLE[look].replace(', sharp modelled form', '')
