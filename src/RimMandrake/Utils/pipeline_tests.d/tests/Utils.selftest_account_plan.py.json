@@ -3,6 +3,7 @@
   "seconds": 20,
   "inputs": [
     "src/RimMandrake/Utils/account_plan*",
+    "src/RimMandrake/Utils/account_limits.py",
     "src/RimMandrake/Utils/account_actuator.py",
     "src/RimMandrake/Utils/account_end.py",
     "src/RimMandrake/Utils/codex_advice.py",

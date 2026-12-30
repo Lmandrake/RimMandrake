@@ -3066,28 +3066,131 @@ def t_ls_status_plan_forecast_show_the_schedule():
           and "codex line 25% -> 40%" in text and store_snap() == before, text)
 
 
-def t_plan_marks_a_step_ended_at_its_reset():
-    n = "plan_marks_a_step_ended_at_its_reset"
-    def with_t29(days_ago):
-        p = copy.deepcopy(BASE)
-        p["steps"].insert(0, {"name": "codex.T29", "use": "codex", "leave": 0, "from": AP.iso(NOW - days_ago * 86400),
-                              "ends_at_reset_of": "codex"})
-        return p
-    line = lambda text: next((x for x in text.splitlines() if "codex.T29" in x), "")
-    p = with_t29(6)
+def with_t29(days_ago):
+    """BASE with codex.T29, a line that began so many days ago and ends at the next reset of Codex."""
+    p = copy.deepcopy(BASE)
+    p["steps"].insert(0, {"name": "codex.T29", "use": "codex", "leave": 0, "from": AP.iso(NOW - days_ago * 86400),
+                          "ends_at_reset_of": "codex"})
+    return p
+
+
+def t_plan_lists_no_step_that_has_ended():
+    n = "plan_lists_no_step_that_has_ended"
+
+    def seen(p, f):
+        text = AP.plan_text(p, f)
+        return ("codex.T29" in text.split("HOLDS")[0].split("ENDED, not listed")[0],
+                any(x.startswith("ENDED, not listed") and "codex.T29" in x for x in text.splitlines()))
     # the reset reads 2 days ahead: the last one was 5 days ago, after the step's `from` (6 days ago) -> ended
-    got = line(AP.plan_text(p, F("lukas", FAR, codex=CX(60, 48))))
-    check(n + ": a step whose reset has passed reads (ENDED)", "ends at the reset of codex (ENDED)" in got, got)
-    # the step began 1 day ago: its reset is the one 2 days ahead
-    got = line(AP.plan_text(with_t29(1), F("lukas", FAR, codex=CX(60, 48))))
-    check(n + ": a step whose reset is still ahead has no mark", "ends at the reset of codex" in got
-          and "ENDED" not in got, got)
+    check(n + ": a step whose reset has passed is no step of the list, and is named as ended",
+          seen(with_t29(6), F("lukas", FAR, codex=CX(60, 48))) == (False, True))
+    check(n + ": a step whose reset is still ahead is listed", seen(with_t29(1), F("lukas", FAR, codex=CX(60, 48))) == (True, False))
     # The meter now reports the next weekly reset, so the reset that ended this step is exactly NOW.
-    got = line(AP.plan_text(with_t29(1), F("lukas", FAR, codex=CX(100, 168))))
-    check(n + ": a step at the instant of its reset reads (ENDED)", "ends at the reset of codex (ENDED)" in got, got)
-    got = line(AP.plan_text(p, F("lukas", FAR)))
-    check(n + ": a reset that is not measured gives no mark", "ends at the reset of codex" in got
-          and "ENDED" not in got, got)
+    check(n + ": a step at the instant of its reset has ended", seen(with_t29(1), F("lukas", FAR, codex=CX(100, 168))) == (False, True))
+    check(n + ": a reset that is not measured ends no step", seen(with_t29(6), F("lukas", FAR)) == (True, False))
+    p = copy.deepcopy(BASE)
+    p["steps"].insert(0, {"name": "x", "use": "lukas", "leave": 9, "ends": AP.iso(NOW - 60)})
+    text = AP.plan_text(p, F("lukas", FAR))
+    check(n + ": a step past its calendar end has ended", ": x" in text and "use lukas until 9%" not in text, text)
+
+
+def t_the_pass_takes_ended_steps_out_of_the_plan():
+    n = "the_pass_takes_ended_steps_out_of_the_plan"
+    p = with_t29(1)
+    p["steps"][:0] = [{"name": "old", "use": "lukas", "leave": 9, "ends": AP.iso(NOW - 60)},
+                      {"name": "live", "use": "lukas", "leave": 9, "ends": AP.iso(NOW + 9e5)},
+                      {"name": "later", "use": "lukas", "leave": 8, "from": AP.iso(NOW + 9e4), "ends": AP.iso(NOW + 9e5)}]
+    names = lambda: [s["name"] for s in on_disk()["steps"]]
+    fresh(p)
+    before = names()
+    m = fake("lukas", runs=[])
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            AP.tick(dry=True, seams={"now": NOW, "meter_fn": lambda: FAR, "poll_fn": lambda: None, "runs_fn": lambda: [],
+                                     "burn_fn": lambda *a: {"rate": 0.05, "stale": False, "age_s": 0}, "orders": m, "passes": 1})
+        check(n + ": a dry pass writes nothing", names() == before, names())
+        rev = on_disk()["rev"]
+        m.go(FAR)
+        check(n + ": only the ended step goes, whether or not another account's reset is measured",
+              names() == [x for x in before if x != "old"], names())
+        check(n + ": it is one change of the history, with its undo", on_disk()["rev"] == rev + 1
+              and "ended steps" in AP.history()[-1]["cmd"], AP.history()[-1].get("cmd"))
+        m.go(FAR)
+        check(n + ": a pass with nothing ended writes nothing", on_disk()["rev"] == rev + 1, on_disk()["rev"])
+        acct("undo")
+        check(n + ": the undo gives the step back", names() == before, names())
+    finally:
+        m.close()
+
+
+def t_limits_name_each_limit_in_force():
+    import account_limits as AL
+    n = "limits_name_each_limit_in_force"
+    fresh(plan(steven={"leave": 52, "when": None}, codex={"leave": 0}))
+    acct("line", "system", "30", "--until-reset", "--owner-said", "keep some")
+    acct("line", "lukas", "1", "--why", "the floor")
+    f = F("lukas", FAR, codex=CX(60, 48))
+    got = AL.gather(on_disk(), f, read_stops=lambda p, now: [])
+    one = lambda a: got["accounts"][a][0] if got["accounts"][a] else None
+    check(n + ": a line that keeps a share: what, his word, its end at the reset", one("system") and one("system")["what"] == "keep 30%"
+          and one("system")["who"] == "Lukas" and one("system")["ends"] is not None and not one("system")["old"], got)
+    check(n + ": a line with no end is OLD", one("steven") and one("steven")["ends"] is None and one("steven")["old"], got)
+    check(n + ": the floor of a Claude account and a meter's 0 are no limit", one("lukas") is None and one("codex") is None, got)
+    check(n + ": text: `no limit` for lukas", re.search(r"(?m)^lukas +no limit$", AL.text(got)), AL.text(got))
+    # an undo that brings an older line back does not change who set it, nor when
+    name = next(x["name"] for x in on_disk()["steps"] if x["use"] == "system")
+    acct("step", "set", name, "leave=40", "--why", "an agent")
+    check(n + ": the control: a change of the line sets it", AL.set_by(AP.history(), next(
+        x for x in on_disk()["steps"] if x["name"] == name))[0] == "agent")
+    acct("undo", "--why", "an agent took it back")
+    check(n + ": an undo sets nothing itself", AL.gather(on_disk(), f, read_stops=lambda p, now: [])["accounts"]["system"][0]["who"] == "Lukas")
+    old = [AL.limit("x", "Lukas", NOW - d * 86400, NOW + 86400, "", NOW)["old"] for d in (6, 8)]
+    check(n + ": a limit older than 7 days is OLD, whatever its end", old == [False, True], old)
+    acct("set", "numbers.account_end.emergency_pct=2", "--owner-said", "not lower than 2")
+    got = AL.gather(on_disk(), f, read_stops=lambda p, now: [])
+    check(n + ": a stop percent over the floor is a limit of each Claude account that it stops",
+          [x["what"] for x in got["accounts"]["lukas"]] == ["runs stop at 2%"]
+          and "runs stop at 2%" not in [x["what"] for x in got["accounts"]["steven"]], got)
+    # the window of a lent account is shut: closed, with the moment it opens
+    p = plan(steven={"leave": 52, "when": "hours_to_reset <= 62"})
+    got = AL.gather(p, F("lukas", FAR), hist=[], read_stops=lambda p, now: [])["accounts"]["steven"]
+    check(n + ": an account that no step uses now is closed until its step opens", got[0]["what"] == "closed to us now"
+          and got[0]["ends"] and 37 <= (got[0]["ends"] - NOW) / 3600 <= 39, got)
+    C = AP._rimflow_mods()[0]
+    db, until = str(TMP / "limits_control.db"), time.time() + 3600
+    C.init(db)
+    C.switch("all", True, "kept for art", until=until, p=db, extra={"provider": "codex", "except_kind": ["art"]})
+    with patch.dict(os.environ, {"RM_CONTROL_DB": db}):
+        rows = AL.stops(p, time.time())
+    check(n + ": a stop of one provider is read from the control store, for that provider's account only",
+          [(a, r["what"], r["who"], r["ends"]) for a, r in rows] == [(["codex"], "art only", "agent", until)], rows)
+
+
+def t_a_limit_that_cannot_be_read_is_said():
+    import account_limits as AL
+    n = "a_limit_that_cannot_be_read_is_said"
+    fresh()
+
+    def broken(p, now):
+        raise OSError("no store")
+    got = AL.gather(on_disk(), F("lukas", FAR), read_stops=broken)
+    check(n + ": each account says it, none reads `no limit`", all("no store" in got["could_not_look"][a][0] for a in got["accounts"])
+          and "no limit" not in AL.text(got), AL.text(got))
+    with patch.object(AL, "stops", broken), patch.object(AL.gather, "__defaults__", (None, broken)):
+        rc, text = acct("limits", "--json", frame=F("lukas", FAR))
+    check(n + ": the command ends with 2 and the program reads the cause", rc == 2 and json.loads(text)["could_not_look"], text)
+
+
+def t_readings_say_when_a_run_saves():
+    n = "readings_say_when_a_run_saves"
+    fresh(plan(steven={"leave": 52, "when": None}))
+    _rc, text = acct("readings", frame=F("lukas", FAR))
+    ln = {x.split()[0]: x for x in text.splitlines()[1:]}
+    E = BASE["numbers"]["account_end"]
+    check(n + ": an account whose burn is not known saves at the safe percent, whatever its leave line",
+          "save at %s%%" % AP.g(E["warn_fast_pct"]) in ln["steven"] and "line 52%" in ln["steven"], ln["steven"])
+    check(n + ": the live account by its burn", "save at %s%%" % AP.g(E["warn_pct"]) in ln["lukas"], ln["lukas"])
+    check(n + ": a meter account has none", "save at" not in ln.get("codex", ""), ln.get("codex"))
 
 
 def t_ls_measures_count_the_reserve():
@@ -4016,7 +4119,9 @@ def main():
               t_ls_a_schedule_replaces_the_reset_day_rule, t_ls_every_reader_gets_the_line_from_one_function,
               t_ls_the_week_ahead_follows_the_schedule, t_ls_status_plan_forecast_show_the_schedule,
               t_ls_measures_count_the_reserve, t_ls_a_reset_read_a_week_ahead_is_the_week_start,
-              t_plan_marks_a_step_ended_at_its_reset, t_a_cached_codex_reading_is_aged_when_read,
+              t_plan_lists_no_step_that_has_ended, t_the_pass_takes_ended_steps_out_of_the_plan,
+              t_limits_name_each_limit_in_force, t_a_limit_that_cannot_be_read_is_said, t_readings_say_when_a_run_saves,
+              t_a_cached_codex_reading_is_aged_when_read,
                  t_can_use_is_the_one_answer_for_a_new_run):
         try:
             t()

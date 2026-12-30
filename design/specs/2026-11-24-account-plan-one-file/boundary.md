@@ -301,11 +301,21 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   switch, and the hand commands. `./acct --help` shows each command an operator types, what the timed pass does by
   itself, and what to do when it looks wrong; it states no percent and no account name. The skill
   `skills/rimflow-operations` sends the operator to those two and holds no rule of its own.
-- **plan_marks_a_step_ended_at_its_reset.** `./acct plan` prints `(ENDED)` after "ends at the reset of <account>"
-  when that reset (the first reset of the account after the step's `from`, `Env.first_reset_after`) is at or before now,
-  as it does for a step with a calendar end. Case: the plan listed `codex.T29` ("use codex until 0% left") with no mark
-  after the reset that ended it, and Operations read it as in force in 8 alarm notes of 2026-12-11 to 2026-12-13
-  (`design/RimMandrake/codex_week_spent_2026-12-12.md` section 2). A reset that is not measured prints no mark.
+- **plan_lists_no_step_that_has_ended.** `./acct plan` lists no step whose life is over (its calendar end, or the first reset
+  of the account after the step's `from`, `Env.first_reset_after`, at or before now) and names those steps on one ENDED line.
+  Case: the plan listed `codex.T29` with no mark after the reset that ended it, and Operations read it as in force in 8 alarm
+  notes of 2026-12-11 to 2026-12-13 (`design/RimMandrake/codex_week_spent_2026-12-12.md` section 2). A reset that is not
+  measured ends no step.
+- **the_pass_takes_ended_steps_out_of_the_plan.** A pass that is not a dry run writes the plan once without its ended steps, as
+  one change of the history that `./acct undo` takes back; with nothing ended it writes nothing.
+- **limits_name_each_limit_in_force.** `./acct limits` (`account_limits.py`; `--json` for the Ops screen) names each limit on
+  what we may spend of each account: what it is, who set it and when (from `history.jsonl`; an undo sets nothing), its end, and
+  OLD when it has no end or is older than 7 days. It reads the leave lines, the emergency percent over the floor, the holds and
+  pins, and the `all` switches of the control store. An account with none reads `no limit`. It writes nothing.
+- **a_limit_that_cannot_be_read_is_said.** A store that cannot be read is named for each account that it speaks of, the exit is
+  2, and none of these accounts reads `no limit`.
+- **readings_say_when_a_run_saves.** Each Claude line of `./acct readings` ends with `save at N%`: the warning percent of the
+  plan's floor, whatever leave line the account has. HanSolo (`harness/account_watch.py`) reads it and holds no percent of its own.
 
 ### Burn Mode and the measures
 

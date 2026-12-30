@@ -8,7 +8,7 @@ The rule (owner, 2026-11-24): the live account STAYS live until its own step is 
 only which account is next. A switch that rescues allowance from a reset must be worth a switch, and it never stops a
 run and never refuses a start. Each decision says its reason in one line.
 
-    ./acct status | next | plan | readings | forecast | measures | burn-mode | can-use A
+    ./acct status | next | plan | limits | readings | forecast | measures | burn-mode | can-use A
     ./acct order A B C · line A N · step add|set|rm|move · switch A · pin · unpin · hold --for 2h · release
     ./acct set numbers.K=V · undo [REV] · whatif -- <a write> · init · tick [--dry-run] · pass
 
@@ -1219,6 +1219,15 @@ def step_alive(step, env) -> bool:
     return not step.get("when") or truth(parse(step["when"]), env, step["use"]) is True
 
 
+def step_over(step, env) -> bool:
+    """The life of a step has ended for good: its calendar end, or the first reset after its `from`, is at or before now. A
+    reset that is not measured ends nothing here (step_alive then gives no rule, and the step stays in the plan)."""
+    ends = [stamp(step.get("ends"))]
+    if step.get("ends_at_reset_of") and stamp(step.get("from")) is not None:
+        ends.append(env.first_reset_after(step["ends_at_reset_of"], stamp(step["from"])))
+    return any(e is not None and e <= env.now for e in ends)
+
+
 def rule_of(plan, a, env):
     """The first alive step that uses `a`, with its leave line in force (line_of_step): {step, line, warn, until,
     reset_day, note, schedule}; None. A line schedule or a temporary line with a calendar end gives the effective
@@ -1313,6 +1322,12 @@ def order_now(plan, rules):
         if plan["accounts"][a]["kind"] == "claude" and rules.get(a) and rules[a]["step"] == s["name"] and a not in out:
             out.append(a)
     return out
+
+
+def save_line(plan, burn=None):
+    """The percent left at which a run on a Claude account is told to save, whatever leave line the account has: the warning
+    of the plan's floor (AE.warning_line; an unknown burn gives the safe, higher one)."""
+    return AE.warning_line(plan["numbers"]["floor_pct"], burn, plan["numbers"]["account_end"])
 
 
 def entry_line(plan, rl):
@@ -2846,6 +2861,9 @@ def account_lines(plan, f) -> list:
             rl["step"], g(rl["line"]), " (reset day)" if rl["reset_day"] else " (line schedule%s)" % (
                 ": COULD NOT LOOK" if str(rl.get("note") or "").startswith("COULD NOT LOOK") else "")
             if "note" in rl else "", ", keep window %s" % rl["keep_window"] if rl.get("keep_window") else "")
+        if rl is not None and c["kind"] == "claude":
+            # read by HanSolo (harness/account_watch.py), which holds no percent of its own
+            rule += ", save at %s%%" % g(save_line(plan, f.get("burn_live") if a == f.get("live") else None))
         reset = "reset unknown" if r["reset"] is None else "resets %s (in %s h)" % (
             pacific(r["reset"]), g((r["reset"] - now) / 3600))
         age = "age unknown" if r["age_min"] is None else "%s min old" % g(r["age_min"])
@@ -3015,7 +3033,9 @@ def plan_text(plan, f=None) -> str:
     now = (f or {}).get("now") or time.time()
     out = ["PLAN rev %s (%s)" % (plan.get("rev"), store_label()), "STEPS, in order (the first live step of "
            "an account is its rule; the order says only which account is next):"]
-    for i, s in enumerate(plan["steps"], 1):
+    env = frame_env(f) if f and f.get("now") else Env(now, lambda a: None, lambda a: None)
+    over = [s["name"] for s in plan["steps"] if step_over(s, env)]
+    for i, s in enumerate((s for s in plan["steps"] if s["name"] not in over), 1):
         bits = ["use %s by its line schedule \"%s\" (highest %s%%)" % (s["use"], s["schedule"], g(s["leave"]))
                 if s.get("schedule") is not None else
                 "use %s until %s%% left" % (s["use"], s["leave"]) if is_num(s["leave"]) else
@@ -3029,16 +3049,14 @@ def plan_text(plan, f=None) -> str:
         if s.get("from"):
             bits.append("from " + pacific(stamp(s["from"])))
         if s.get("ends"):
-            bits.append("ends " + pacific(stamp(s["ends"])) + (" (ENDED)" if stamp(s["ends"]) <= now else ""))
+            bits.append("ends " + pacific(stamp(s["ends"])))
         if s.get("ends_at_reset_of"):
-            # the same end as step_alive: the first reset of the account after the step's `from`
-            rs = (frame_env(f).first_reset_after(s["ends_at_reset_of"], stamp(s["from"]))
-                  if f and f.get("now") and stamp(s.get("from")) is not None else None)
-            bits.append("ends at the reset of " + s["ends_at_reset_of"] + (" (ENDED)" if rs is not None and rs <= now
-                                                                           else ""))
+            bits.append("ends at the reset of " + s["ends_at_reset_of"])
         if s.get("keep_window"):
             bits.append("keep window " + s["keep_window"])
         out.append("  %d. %-28s %s" % (i, s["name"], "; ".join(bits)))
+    if over:
+        out.append("ENDED, not listed above (the next timed pass takes them out of the plan): " + ", ".join(over))
     for kind in ("holds", "pins", "requests"):
         live = active(plan[kind], now)
         out.append("%s: %s" % (kind.upper(), "none" if not live else "; ".join(
@@ -3605,6 +3623,9 @@ def tick(dry=False, seams=None) -> int:
         if not dry:
             publish_state(last["plan"], f, d)
             flush_ledger(last["plan"])
+            gone = drop_ended_steps(f)
+            if gone:
+                log({"do": "ended_steps", "steps": gone})
     return rc
 
 
@@ -3666,6 +3687,28 @@ def not_alive(old, new, f) -> str:
     return "; ".join(out)
 
 
+def drop_ended_steps(f) -> list:
+    """One write: each step whose life has ended leaves the plan. -> their names. The user, 2026-12-30: limits "tend to outlive
+    their usefulness and need retirement"; 18 ended steps stood among 29 that day. ./acct undo gives them back as any change,
+    and history.jsonl keeps each of them."""
+    env, gone = frame_env(f), []
+
+    def fn(p):
+        gone[:] = [s["name"] for s in p["steps"] if step_over(s, env)]
+        p["steps"] = [s for s in p["steps"] if s["name"] not in gone]
+        return p
+    plan, _why = load_plan()
+    if plan is None or not any(step_over(s, env) for s in plan["steps"]):
+        return []
+    try:
+        commit(fn, {"cmd": "./acct pass (ended steps leave the plan)", "why": "the life of these steps has ended"})
+    except (NoChange, Refused, OSError) as e:       # the plan stands as it is, the pass has done its work, the next one asks again
+        print("ended steps stay in the plan: %s: %s" % (type(e).__name__, e))
+        return []
+    print("ended steps left the plan: " + ", ".join(gone))
+    return gone
+
+
 def flush_ledger(plan) -> None:
     """Each owner-authority change that the ledger has not had goes there as one note. Never raises; a failure leaves
     the plan as it is and the note owed."""
@@ -3714,6 +3757,8 @@ LOOK
   ./acct forecast            the week ahead: each switch and reset, the points that a reset erases
   ./acct readings            each account: what is left, its reset in Pacific time, the age of the reading
   ./acct plan                the steps in order, the lines, the machines, the numbers
+  ./acct limits              each limit in force on each account: what it is, who set it and when, when it ends, and OLD
+                             when it needs a second look
   ./acct can-use [A]         may a new run start here now (A: may a job go to that account); exit 0 yes, 1 no, 2 could not look
   ./acct burn-mode           the state that the helper allocator and Codex's door read
   ./acct measures            past weeks: points erased at each reset, switches, runs live at each switch
@@ -3776,6 +3821,8 @@ def parser():
         p = sub.add_parser(name, parents=[who] if name == "init" else [])
         if name == "init":
             p.add_argument("--replace", action="store_true")
+    p = sub.add_parser("limits", help="each limit in force on each account: what, who set it, when it ends")
+    p.add_argument("--json", action="store_true")
     p = sub.add_parser("forecast")
     p.add_argument("--rate", type=float, default=None, help="points an hour (default: the last 24 h)")
     p = sub.add_parser("measures")
@@ -4007,6 +4054,9 @@ def run(argv) -> int:
     if a.cmd == "plan":
         print(plan_text(plan, f))
         return OK
+    if a.cmd == "limits":
+        import account_limits
+        return account_limits.main(plan, f, a.json)
     if a.cmd == "readings":
         print("ACCOUNTS (what is LEFT)\n" + "\n".join(account_lines(plan, f)))
         return OK

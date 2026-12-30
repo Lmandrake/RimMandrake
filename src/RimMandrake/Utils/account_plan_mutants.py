@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 import time_budget  # noqa: E402
 
 P = "Utils/account_plan.py"
+L = "Utils/account_limits.py"
 MARKER = ('        if not r["ok"]:\n            return False, False, "its level reads %s" % r["state"]',
           '        if any(m.get("from") == a and m.get("under") for m in markers.values()):\n'
           '            return False, False, "a marker says that it was left at its line"\n'
@@ -242,6 +243,18 @@ PLANTS = [
      '    out += [(k, getattr(a, attr)) for _flag, attr, k in STEP_FIELD_FLAGS if getattr(a, attr) is not None and a.act == "add"]'),
     ("a_write_that_changes_nothing_says_no_change", P, '            if not meta.get("create") and {**new, "rev": 0} == {**old, "rev": 0}:',
      '            if False:'),
+    ("plan_lists_no_step_that_has_ended", P, 'over = [s["name"] for s in plan["steps"] if step_over(s, env)]', 'over = []'),
+    ("plan_lists_no_step_that_has_ended", P, 'return any(e is not None and e <= env.now for e in ends)', 'return any(e is not None and e < env.now for e in ends)'),
+    ("the_pass_takes_ended_steps_out_of_the_plan", P, '            gone = drop_ended_steps(f)\n', '            gone = []\n'),
+    ("the_pass_takes_ended_steps_out_of_the_plan", P, 'p["steps"] = [s for s in p["steps"] if s["name"] not in gone]',
+     'p["steps"] = [s for s in p["steps"] if not s.get("ends")]'),
+    ("limits_name_each_limit_in_force", L, '"old": ends is None or (at is not None and now - at > OLD_DAYS * 86400)', '"old": ends is None'),
+    ("limits_name_each_limit_in_force", L, '        if h.get("undoes") or str(h.get("cmd", "")).startswith("restore"):\n            continue\n        if _def(', '        if _def('),
+    ("limits_name_each_limit_in_force", L, 'return PROVIDER_ACCOUNTS.get(str(provider).lower()) or', 'return'),
+    ("limits_name_each_limit_in_force", L, 'if N["account_end"]["emergency_pct"] > N["floor_pct"]:', 'if False:'),
+    ("a_limit_that_cannot_be_read_is_said", L, 'blind[a].append("the stops of the control store: %s: %s" % (type(e).__name__, e))', 'pass'),
+    ("a_limit_that_cannot_be_read_is_said", L, 'return AP.COULD_NOT_LOOK if got["could_not_look"] else AP.OK', 'return AP.OK'),
+    ("readings_say_when_a_run_saves", P, 'return AE.warning_line(plan["numbers"]["floor_pct"], burn,', 'return AE.warning_line(plan["numbers"]["floor_pct"], None,'),
 ]
 
 
