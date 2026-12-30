@@ -3057,3 +3057,4 @@
 {"at": "2026-12-30T09:19:17Z", "by": "detached_helper launch --said", "eid": "S20261230T091447Z-8bb4-b-08465d", "ev": "bind", "key": "S20261230T091447Z-8bb4", "to": ["unit:rm-detached-bench-rimmandrake-light-the-world-map-with-liv-1798622271", "item:RIMMANDRAKE_LIGHT_THE_WORLD_MAP_WITH_LIVING_EFFECTS"]}
 {"at": "2026-12-30T09:19:29Z", "by": "BENCH", "eid": "S20261230T091447Z-8bb4-b-d3fc98", "ev": "bind", "key": "S20261230T091447Z-8bb4", "to": ["item:RIMMANDRAKE_LIGHT_THE_WORLD_MAP_WITH_LIVING_EFFECTS"]}
 {"at": "2026-12-30T09:19:41Z", "by": "BENCH", "eid": "S20261230T091647Z-4914-b-8cb604", "ev": "bind", "key": "S20261230T091647Z-4914", "to": ["item:RIMMANDRAKE_LIGHT_THE_WORLD_MAP_WITH_LIVING_EFFECTS"]}
+{"at": "2026-12-30T09:25:13Z", "eid": "S20261230T092513Z-995b", "ev": "said", "host": "Archmagi", "key": "S20261230T092513Z-995b", "session": "84b5d9ec-3472-453a-92d6-03fc96c60c44", "source": "typed", "words": "Cards"}
