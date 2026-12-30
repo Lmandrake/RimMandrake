@@ -884,7 +884,7 @@ def _plan_dir(name, notice):
     return pd
 
 
-def switched_checkpoint(context, *, fresh_role=None):
+def switched_checkpoint(context, *, fresh_role=None, next_account="new-account", owner_uuid=None):
     """Exercise the continuation and launch doors. Only systemd and the host login are simulated."""
     import control as C
     import run_host
@@ -892,6 +892,10 @@ def switched_checkpoint(context, *, fresh_role=None):
     sid = "cccccccc-2222-3333-4444-%012d" % N[0]
     if context is not None:
         plant_session(sid, context)
+        if owner_uuid:
+            with open(DH.find_transcript(sid, PROJECTS), "a", encoding="utf-8") as transcript:
+                transcript.write(json.dumps({"type": "session-owner", "accountUuid": owner_uuid},
+                                            separators=(",", ":")) + "\n")
     env = {"RM_PICKED_ACCOUNT": "old-account", "RM_ATTEMPT_ID": "old-remote-attempt"}
     if fresh_role:
         env["RM_FRESH_ROLE"] = fresh_role
@@ -903,7 +907,7 @@ def switched_checkpoint(context, *, fresh_role=None):
     _planned(rec, {"state": "doing", "notes": [dict(note(checkpoint, now - 60), id=rec["item"])]}, now=now)
     drain = _plan_dir(rec["unit"] + "-drain", {"state": "soft", "drain": True,
                                              "account": "old-account", "at": DH.iso(now)})
-    switched = _plan_dir(rec["unit"] + "-switched", {"state": "none", "account": "new-account",
+    switched = _plan_dir(rec["unit"] + "-switched", {"state": "none", "account": next_account,
                                                     "at": DH.iso(now + 60)})
     clone = Path(TMP, "successors", rec["item"])
     bound = clone / "src/RimMandrake/Utils/claude_bounded.sh"
@@ -941,7 +945,7 @@ def switched_checkpoint(context, *, fresh_role=None):
         LOC.kick_waiting(now + 30, plan_dir=drain, gates=gates)
         check("the timed pass leaves a checkpoint parked during the drain", not admissions,
               str([spec["unit"] for _, spec in admissions]))
-        login = "new-account"
+        login = next_account
         LOC.kick_waiting(now + 60, plan_dir=switched, gates=gates)
         unit = rec["unit"] + "-continue"
         kicks = [spec["unit"] for _, spec in admissions if spec["family"] == "left_open_continue"]
@@ -969,10 +973,26 @@ def t_a_checkpoint_starts_fresh_on_the_next_account():
 
 
 def t_a_checkpoint_resumes_on_its_own_account_after_the_wait():
-    child, argv, sid, _ = switched_checkpoint(300000)
+    import account_route as AR
+
+    account = "old-account"
+    owner_uuid = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    with tempfile.TemporaryDirectory(dir=TMP) as t:
+        root = Path(t)
+        home = root / ".claude"
+        home.mkdir()
+        (home / ".credentials.json").write_text('{"claudeAiOauth":{"refreshToken":"fixture"}}')
+        (root / "accounts.tsv").write_text(f"{account} owner@example.test\n")
+        login = root / ".claude.json"
+        login.write_text(json.dumps({"oauthAccount": {"emailAddress": "owner@example.test", "accountUuid": owner_uuid}}))
+        with patch.dict(os.environ, RM_ACCOUNTS_DIR=t, RM_CLAUDE_HOME=str(home), RM_CLAUDE_JSON=str(login),
+                        RM_ACCOUNT_ROUTE_FILE=str(root / "route.json")):
+            AR.write_route(account, "selftest")
+            child, argv, sid, _ = switched_checkpoint(300000, next_account=account, owner_uuid=owner_uuid)
     copied = Path(DH.project_dir(child["clone"], PROJECTS), sid + ".jsonl") if child else None
     check("a-checkpoint-resumes-on-its-own-account-after-the-wait",
           child.get("resume_session") == sid and "--resume" in argv and argv[argv.index("--resume") + 1] == sid
+          and "RM_RUN_ACCOUNT=old-account" in argv
           and copied.is_file() and DH.context_tokens(copied) == 300000, str(child.get("continue_fresh_why")))
 
 

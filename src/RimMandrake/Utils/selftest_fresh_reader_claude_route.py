@@ -388,6 +388,43 @@ class ClaudeRepair(Fixture):
             self.assertNotIn(var, kw["env"], var)
         self.assertEqual(record["reader"]["provider"], "Claude")
 
+    def test_the_repair_resumes_on_the_sealed_account_when_the_active_login_differs(self):
+        import account_route as AR
+        import fresh_read_claude as C
+
+        record = self.seal({"code.py": {"decision": "TEST GAP", "case": "no check", "repair": "add one"}})
+        home = Path(self.temp.name, ".claude")
+        accounts = Path(self.temp.name, "accounts")
+        owner = accounts / "reader"
+        owner.mkdir(parents=True)
+        home.mkdir()
+        (accounts / "accounts.tsv").write_text("reader reader@example.test\nactive active@example.test\n")
+        owner_uuid = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+        login_json = home.parent / ".claude.json"
+        login_json.write_text(json.dumps({"oauthAccount": {"emailAddress": "active@example.test"}}))
+        (owner / ".claude.json").write_text(json.dumps({"oauthAccount": {
+            "emailAddress": "reader@example.test", "accountUuid": owner_uuid,
+        }}))
+        for config in (home, owner):
+            (config / ".credentials.json").write_text('{"claudeAiOauth":{"refreshToken":"fixture"}}')
+        transcript = Path(self.temp.name, self.SESSION + ".jsonl")
+        transcript.write_text(json.dumps({"type": "session-owner", "accountUuid": owner_uuid},
+                                         separators=(",", ":")) + "\n")
+        env = {"RM_ACCOUNTS_DIR": str(accounts), "RM_CLAUDE_HOME": str(home), "RM_CLAUDE_JSON": str(login_json),
+               "RM_ACCOUNT_ROUTE_FILE": str(home.parent / "route.json"), "CLAUDE_CONFIG_DIR": str(home)}
+
+        def runner(argv, **kw):
+            self.assertIn("--resume", argv)
+            self.assertEqual(argv[argv.index("--resume") + 1], self.SESSION)
+            self.assertEqual(kw["env"]["CLAUDE_CONFIG_DIR"], str(owner))
+            reply = json.dumps({"session_id": self.SESSION, "result": "WITHDRAWN code.py: already covered"})
+            return subprocess.CompletedProcess(argv, 0, reply, "")
+
+        with patch.dict(os.environ, env), patch("detached_helper.carry_session", return_value=transcript):
+            AR.write_route("active", "selftest")
+            self.assertEqual(AR.pick()["account"], "active")
+            self.assertIsInstance(C.repair_with_claude(self.root, self.store, [record], runner=runner), B.Withdrawn)
+
     def test_a_sealed_session_whose_account_cannot_carry_a_run_is_repaired_by_a_fresh_session(self):
         import fresh_read_claude as C
         self.seal({"code.py": {"decision": "TEST GAP", "case": "no check of the output", "repair": "add one"}})
