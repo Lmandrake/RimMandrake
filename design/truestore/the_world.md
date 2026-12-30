@@ -11,6 +11,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:151] [WORLD:132-133]
 - Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:174-175]
 - Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). They are one tilted ring, and it has one cause: "The result of something truly titanic exploding gathered into a tidy ring over thousands of years." (2026-12-30) [HISWORDS:2411] [PHYSAUD:137-141] [SAID:3104]
+- The asteroids in orbit were all brought here by art, and they "were being lined up for use". They stand in a line round the terminator, so that each has a fixed day side and a fixed night side, "just like the planet"; a few are out of that line (2026-12-30). [SAID:3101]
 
 ## Heat, cold and the sun
 
