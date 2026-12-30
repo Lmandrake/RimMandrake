@@ -161,7 +161,7 @@ def t_no_window_over_water(f):
     """Each corner of the lights of a town says land or water, and the shader puts the windows out where it is water."""
     bad = [] if re.search(r"place\.Add\([^;]*pl\[i\]\.WaterCovered \? 0f : 1f", f[CODE].split("static void FollowTowns")[1]) else ["the corners of the lights do not say land or water"]
     s = f["RM_WorldFxTowns.frag.glsl"]
-    return bad if re.search(r"float land = smoothstep\([^;]*vPlace\.z\)", s) and "light * dark * land *" in s else bad + ["the lights of a town do not go out over water"]
+    return bad if re.search(r"\bland = smoothstep\([^;]*vPlace\.z\)", s) and "light * dark * land *" in s else bad + ["the lights of a town do not go out over water"]
 
 
 def t_dll_built_from_source():
