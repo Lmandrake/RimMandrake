@@ -69,16 +69,32 @@ def number_set_by(hist, path):
     return None, None
 
 
+def added_by(hist, kind, key, entry):
+    """-> who added this hold or pin (`kind` of the plan, told apart by the `key` fields): the last change that put it
+    there. An undo or a restore brings it back and adds nothing itself. None: the history does not say."""
+    def has(p):
+        return any(all(x.get(k) == entry.get(k) for k in key) for x in (p or {}).get(kind) or [])
+    for h in reversed(hist):
+        if h.get("undoes") or str(h.get("cmd", "")).startswith("restore"):
+            continue
+        if has(h.get("after")) and not has(h.get("before")):
+            return "Lukas" if h.get("owner_said") or h.get("by_card") else "agent"
+    return None
+
+
 def limit(what, who, at, ends, source, now):
     return {"what": what, "who": who or "unknown", "set_at": at, "ends": ends, "source": source,
             "old": ends is None or (at is not None and now - at > OLD_DAYS * 86400)}
 
 
-def _changes(plan, a, env, now, stop):
-    """The first moment after now, before `stop`, when a step gives account a a line again; None."""
+def _changes(plan, a, env, now):
+    """The first moment after now when a step gives account a a line again, looked for to one week past its next reset (a
+    window may open only there); None. Past a reset, the next one is a week later."""
+    rs = env.first_reset_after(a, now)
+    stop = (now if rs is None else rs) + AP.WEEK
     t = now + AP.LOAN_SCAN_S
     while t < stop:
-        if AP.rule_of(plan, a, AP.Env(t, env.left, env.reset)) is not None:
+        if AP.rule_of(plan, a, AP.Env(t, env.left, lambda x, t=t: env.first_reset_after(x, t))) is not None:
             return t
         t += AP.LOAN_SCAN_S
     return None
@@ -92,7 +108,7 @@ def line_limit(plan, a, env, hist):
         steps = [s for s in plan["steps"] if s["use"] == a]
         if not steps:
             return None if kind == "meter" else limit("closed: no step of the plan uses it", None, None, None, "./acct plan", now)
-        opens = _changes(plan, a, env, now, env.reset(a) or now + AP.WEEK)
+        opens = _changes(plan, a, env, now)
         who, at = set_by(hist, steps[-1])
         return limit("closed to us now", who, at, opens, "./acct plan, step %s" % steps[-1]["name"], now)
     if rl["line"] <= (plan["numbers"]["floor_pct"] if kind == "claude" else 0):
@@ -160,9 +176,11 @@ def gather(plan, f, hist=None, read_stops=stops):
                                 "./acct plan, numbers.account_end.emergency_pct", now))
     for h in AP.active(plan["holds"], now):
         for a in AP.claude_accounts(plan):
-            out[a].append(limit("no switch by itself", None, AP.stamp(h.get("at")), AP.stamp(h["ends"]), "./acct plan, hold %s" % h["id"], now))
+            out[a].append(limit("no switch by itself", added_by(hist, "holds", ("id", "at"), h), AP.stamp(h.get("at")),
+                                AP.stamp(h["ends"]), "./acct plan, hold %s" % h["id"], now))
     for p in AP.active(plan["pins"], now):
-        out[p["account"]].append(limit("pinned: we stay on it", None, AP.stamp(p.get("at")), AP.stamp(p["ends"]), "./acct plan, pin", now))
+        out[p["account"]].append(limit("pinned: we stay on it", added_by(hist, "pins", ("account", "at"), p),
+                                       AP.stamp(p.get("at")), AP.stamp(p["ends"]), "./acct plan, pin", now))
     try:
         for accounts, got in read_stops(plan, now):
             for a in accounts:

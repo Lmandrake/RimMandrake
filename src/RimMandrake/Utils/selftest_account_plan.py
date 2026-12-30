@@ -3156,6 +3156,34 @@ def t_limits_name_each_limit_in_force():
     got = AL.gather(p, F("lukas", FAR), hist=[], read_stops=lambda p, now: [])["accounts"]["steven"]
     check(n + ": an account that no step uses now is closed until its step opens", got[0]["what"] == "closed to us now"
           and got[0]["ends"] and 37 <= (got[0]["ends"] - NOW) / 3600 <= 39, got)
+    # a window that only opens at the reset (68 h after it now, the next one 100 h ahead) ends there, not never
+    p2 = plan(steven={"leave": 52, "when": "hours_since_reset <= 24"})
+    got = AL.gather(p2, F("lukas", FAR), hist=[], read_stops=lambda p, now: [])["accounts"]["steven"]
+    check(n + ": a window that opens at the reset gives the reset as the end of the closed limit, not `no end; OLD`",
+          got[0]["what"] == "closed to us now" and got[0]["ends"] is not None and abs(got[0]["ends"] - NOW - 100 * 3600)
+          <= AP.LOAN_SCAN_S and not got[0]["old"], got)
+    # a hold and a pin: what, who set it (from the history; an undo sets nothing), when, and its end
+    fresh()
+    acct("hold", "--for", "2h", "--owner-said", "STOP KILLING THESE WINDOWS NOW")
+    acct("pin", "lukas", "--for", "3h", "--why", "an agent")
+
+    def held_pinned():
+        rows = AL.gather(on_disk(), f, read_stops=lambda p, now: [])["accounts"]["lukas"]
+        return {r["what"]: (r["who"], r["set_at"], r["ends"]) for r in rows}
+    got = held_pinned()
+    check(n + ": a hold says who set it, when, and its end", got.get("no switch by itself")
+          == ("Lukas", NOW, NOW + 2 * 3600), got)
+    check(n + ": a pin says who set it, when, and its end", got.get("pinned: we stay on it")
+          == ("agent", NOW, NOW + 3 * 3600), got)
+    acct("release", "--why", "an agent took it back")
+    acct("undo", "--why", "an agent put it back")
+    got = held_pinned()
+    check(n + ": a hold that an undo brought back is still his", got.get("no switch by itself", ("",))[0] == "Lukas", got)
+    acct("unpin", "--why", "an agent")
+    acct("pin", "lukas", "--for", "3h", "--owner-said", "stay")
+    got = held_pinned()
+    check(n + ": the pin that stands names its own writer, not an earlier pin's", got.get("pinned: we stay on it",
+          ("",))[0] == "Lukas", got)
     C = AP._rimflow_mods()[0]
     db, until = str(TMP / "limits_control.db"), time.time() + 3600
     C.init(db)
@@ -3179,6 +3207,21 @@ def t_a_limit_that_cannot_be_read_is_said():
     with patch.object(AL, "stops", broken), patch.object(AL.gather, "__defaults__", (None, broken)):
         rc, text = acct("limits", "--json", frame=F("lukas", FAR))
     check(n + ": the command ends with 2 and the program reads the cause", rc == 2 and json.loads(text)["could_not_look"], text)
+    # one account's leave line cannot be read; no stop percent over the floor, so only the line speaks of the account
+    p = on_disk()
+    p["numbers"]["account_end"]["emergency_pct"] = p["numbers"]["floor_pct"]
+    real = AL.line_limit
+
+    def bad_line(plan_, a, env, hist):
+        if a == "lukas":
+            raise ValueError("bad line")
+        return real(plan_, a, env, hist)
+    with patch.object(AL, "line_limit", bad_line):
+        got = AL.gather(p, F("lukas", FAR), read_stops=lambda p, now: [])
+    check(n + ": a leave line that cannot be read is said for its account, never `no limit`",
+          list(got["could_not_look"]) == ["lukas"] and "bad line" in got["could_not_look"]["lukas"][0]
+          and re.search(r"(?m)^lukas +COULD NOT LOOK", AL.text(got))
+          and not re.search(r"(?m)^lukas +no limit", AL.text(got)), AL.text(got))
 
 
 def t_readings_say_when_a_run_saves():
