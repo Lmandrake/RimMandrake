@@ -91,7 +91,7 @@ def t_a_failed_read_holds():
     check("restart_kill" not in dos(a), "a-failed-read-holds: a reader that raises holds, and the tick goes on (%s)" % dos(a))
 
 
-def t_his_goodbye_goes_whatever_stands_in_the_box():
+def t_his_goodbye_goes_at_once():
     bye = dict(GOODBYE, ticket="GOODBYE")
     for label, d in (("unsent text", DRAFT), ("a failed read", UNREAD), ("a key at this moment", box(typed=NOW))):
         a, rs = through(d, ctx=5000, request=bye)
@@ -384,7 +384,7 @@ def main():
                t_a_persons_word_lets_the_draft_go, t_the_box_is_what_stands_between_the_last_two_rules,
                t_a_reading_says_which_of_the_answers_it_gives, t_a_matching_window_without_controls_is_unread,
                t_a_stop_of_all_windows_keeps_the_one_with_a_draft, t_pictures_since_his_last_message,
-               t_a_test_never_writes_the_live_restart_state):
+               t_a_test_never_writes_the_live_restart_state, t_his_goodbye_goes_at_once):
         try:
             fn()
         except Exception as e:  # noqa: BLE001 - one broken case must not hide the others
