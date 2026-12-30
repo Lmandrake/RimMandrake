@@ -59,6 +59,11 @@ content def in any mod opts in through XML alone.
      (steam, volcanic) is air temperature, which no shade cools. Toggles: Creature
      Behaviors settings.
      SHADE_GEAR_FAMILY_1.
+  10. RM_FoldedFindsExtension / RM_FoldedFinds: the hidden finds of a biome. A BiomeDef states
+     which tile features its maps may hold beyond what the world map shows, how often and on
+     which ground; they are rolled when a map is made, from the world seed and the tile, and the
+     landing's letter tells of them. A tile with a called-out mark (RM_CalledOutMarksDef) keeps
+     off them. Toggle: "Hidden finds on new maps".
 
 Live proof is OWED: this mod has not yet been loaded in a running game.
 

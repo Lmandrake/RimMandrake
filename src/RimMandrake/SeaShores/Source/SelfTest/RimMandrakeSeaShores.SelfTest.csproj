@@ -35,6 +35,10 @@
     <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(HarmonyDll)' == ''">
+    <HarmonyDll>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HarmonyDll>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(RimWorldManaged)' == ''">
     <RimWorldManaged>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed</RimWorldManaged>
   </PropertyGroup>
@@ -48,6 +52,10 @@
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDll)</HintPath>
       <Private>true</Private>
     </Reference>
     <Reference Include="UnityEngine">
@@ -72,6 +80,11 @@
     <Compile Include="..\Kernel\RM_SeaKernel.cs" />
     <Compile Include="..\RM_SeaShoreExtension.cs" />
     <Compile Include="..\RM_SeaShoreUtility.cs" />
+    <!-- The next four and Harmony come along because RM_SeaShoreUtility.SeaInPlaceOfOcean asks a patch class for the Ocean's neighbours. -->
+    <Compile Include="..\RM_SeaShoresHarmony.cs" />
+    <Compile Include="..\RM_TileMutatorWorker_SeaCoast.cs" />
+    <Compile Include="..\RM_WorldComponent_SeaShoreHealer.cs" />
+    <Compile Include="..\..\..\_Shared\HarmonyResilience\PatchApplier.cs" />
     <Compile Include="..\RM_SeaShoresSettings.cs" />
     <Compile Include="..\RM_SeaShoresMod.cs" />
     <Compile Include="..\..\..\_Shared\SettingsKit\SettingsKitCore.cs" />

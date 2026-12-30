@@ -358,8 +358,11 @@ each called-out mark gets one.
    (`src/RimMandrake/SeaShores/Source/RM_SeaShoresHarmony.cs`): when a tile has no Ocean neighbour and touches a sea of ours,
    `World.CoastAngleAt` answers the side of that sea, and the water laid is that sea's own. It mends bay, peninsula, island
    and delta at once. Read in a game by `src/RimMandrake/SeaShores/prove_coast_shapes_live.py` (`--off` shows the game without the patch).
-2. **The hidden roll.** The shared biome engine gives a generator a way to roll a mutator when the map is made, from the tile
-   number, so the world map shows nothing before the landing and the same tile gives the same map.
+2. **The hidden roll: DONE.** `src/RimMandrake/EnvironmentalHazards/Source/RM_FoldedFinds.cs` rolls the finds that a biome's def states
+   when a map is made, from the world seed, the tile number and the find's name; the world map shows nothing before the landing and
+   the landing's letter tells of them. `HOW_TO_FOLD.md` in this folder tells a builder how to state them. The first biome is the
+   Stillsand (old water; more or less life). Its broken rock and caves cannot fold: its own generator clears every rock but the one
+   island. Read in a game by `src/RimMandrake/EnvironmentalHazards/prove_folded_finds_live.py`.
 3. **The stamp.** At the last paint, the Map Table applies `called_out_tiles.csv` and `landform_tiles.csv` of the painted
    planet as one edit list, with each mark's name, after it has applied `islands.csv`, and takes off every landmark and mutator that the plan does not place.
 4. **A check that stays.** A landmark stands only on a tile that holds every mutator that its def requires. The Map Table's

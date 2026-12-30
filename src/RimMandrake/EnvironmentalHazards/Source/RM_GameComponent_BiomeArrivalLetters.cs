@@ -52,19 +52,24 @@ namespace RimMandrake.EnvironmentalHazards
                 return;
             }
 
+            // The finds that the hidden roll folded into this map (RM_FoldedFinds.cs) are told at every landing: in the biome's own
+            // letter when that comes now, else in a letter of their own.
+            string findsTitle = null, findsText = null;
+            bool finds = Current.Game.GetComponent<RM_GameComponent_FoldedFinds>()?.TryTellLanding(map, out findsTitle, out findsText) ?? false;
+
             RM_BiomeArrivalLetterExtension ext = map.Biome.GetModExtension<RM_BiomeArrivalLetterExtension>();
-            if (ext == null || ext.letterLabel.NullOrEmpty() || ext.letterText.NullOrEmpty())
+            bool introduced = ext != null && !ext.letterLabel.NullOrEmpty() && !ext.letterText.NullOrEmpty() // most biomes carry no letter yet, and that is fine
+                && firedBiomeDefNames.Add(map.Biome.defName); // false: already introduced itself this save
+            if (introduced)
             {
-                return; // this biome carries no arrival letter -- most don't yet, and that is fine
+                Find.LetterStack.ReceiveLetter(ext.letterLabel, finds ? ext.letterText + "\n\n" + findsText : ext.letterText, LetterDefOf.NeutralEvent,
+                    new LookTargets(map.Parent));
             }
-
-            if (!firedBiomeDefNames.Add(map.Biome.defName))
+            else if (finds)
             {
-                return; // already introduced itself this save
+                Find.LetterStack.ReceiveLetter("RM_FoldedFindsLetterLabel".Translate(findsTitle), findsText, LetterDefOf.NeutralEvent,
+                    new LookTargets(map.Parent));
             }
-
-            Find.LetterStack.ReceiveLetter(ext.letterLabel, ext.letterText, LetterDefOf.NeutralEvent,
-                new LookTargets(map.Parent));
         }
     }
 }

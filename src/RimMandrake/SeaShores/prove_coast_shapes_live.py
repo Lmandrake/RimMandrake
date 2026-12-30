@@ -25,6 +25,7 @@ import math
 import os
 import re
 import sys
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "bridgetools"))
@@ -120,6 +121,12 @@ class Live:
             proof_exit.could_not_look("%s answered %s" % (tool, json.dumps(r)[:400]))
         return r
 
+    def exceptions(self):
+        """The exceptions of a tile mutator that the game has logged so far: {text: how often}. drain_log empties nothing, so a row takes
+        the difference; without it one exception made every later row fail."""
+        return Counter(dict((m["text"], m.get("repeats") or 1) for m in self.must("jawa/drain_log", limit=2000).get("messages") or []
+                            if "TileMutator" in (m.get("text") or "") and "xception" in m["text"]))
+
     def neighbours(self, tile):
         """[(tile, heading, biome)], from the game's own grid."""
         r = self.must("jawa/static_call", type=PROOF, method="Neighbours", args=str(tile))
@@ -191,13 +198,12 @@ def row(live, shape, sea, tile, near, far):
         got = live.mutators([tile])[tile]
         if sorted(got) != sorted(names):
             proof_exit.could_not_look("tile %d carries %s, not %s" % (tile, got, names))
-        live.call("jawa/drain_log", limit=1000)
+        before = live.exceptions()
         gen = live.must("jawa/world_tile_map_generate", tile=tile, suggestedMapParent="Settlement", sizeX=SIZE, sizeZ=SIZE)
         if gen.get("wasAlreadyGenerated"):
             proof_exit.could_not_look("tile %d already had a map" % tile)
         try:
-            msgs = live.must("jawa/drain_log", limit=1000).get("messages") or []
-            errors = [m.get("text", "") for m in msgs if "TileMutator" in m.get("text", "") and "xception" in m.get("text", "")]
+            errors = list(live.exceptions() - before)
             cells = live.census(gen["mapId"])
             if live.show:
                 print("     " + ", ".join("%s %d" % (t, len(c)) for t, c in sorted(cells.items(), key=lambda kv: -len(kv[1]))))

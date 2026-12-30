@@ -88,6 +88,10 @@ def offline():
             fails.append("judge passes F2 with %s=%s" % (k, v))
     if judge(dict(good, modErrors=["[RM EnvironmentalHazards] biome-arrival-letter: boom"]))[0]:
         fails.append("judge passes a run where the mod logged an exception")
+    rows = [{"label": LABEL, "arrivalTick": 9}, {"label": {"RawText": LABEL, "Length": 18}, "arrivalTick": 9}, {"label": "Raid", "arrivalTick": 9},
+            {"label": LABEL, "arrivalTick": 2}]
+    if letters_since(lambda _tool: {"letters": rows}, 5) != 2:
+        fails.append("a letter's label is not read in both of its forms, plain and tagged")
     for f in fails:
         print("FAIL " + f)
     print("RESULT %s" % ("PASS" if not fails else "FAIL"))
@@ -208,15 +212,17 @@ def ready_to_fly(call):
     call("jawa/map_commit", full=True)
     tank = thing_cells(call, "ChemfuelTank")
     need(bool(tank), "the tank is on this map")
-    call("rimworld/set_god_mode", enabled=True)
-    call("rimworld/click_cell", x=tank[0][0], z=tank[0][1])
-    filled = False
-    for g in call("rimworld/list_selected_gizmos").get("gizmos", []):
-        if is_fill_label(g.get("label")):
-            filled = bool(call("rimworld/execute_gizmo", gizmoId=g.get("gizmoId") or g.get("id")).get("success"))
-            break
-    call("rimworld/set_god_mode", enabled=False)
-    call("rimworld/clear_selection")
+    rows = call("jawa/list_things", defName="ChemfuelTank", limit=20).get("things") or []
+    filled = bool(rows) and bool(call("jawa/thing_refuel", thingId=str(rows[0]["id"]), amount=9999).get("hasFuel"))
+    if not filled:   # a tank of the gravship mod has no fuel comp of the game: its own dev button fills it, on a game with a window
+        call("rimworld/set_god_mode", enabled=True)
+        call("rimworld/click_cell", x=tank[0][0], z=tank[0][1])
+        for g in call("rimworld/list_selected_gizmos").get("gizmos", []):
+            if is_fill_label(g.get("label")):
+                filled = bool(call("rimworld/execute_gizmo", gizmoId=g.get("gizmoId") or g.get("id")).get("success"))
+                break
+        call("rimworld/set_god_mode", enabled=False)
+        call("rimworld/clear_selection")
     need(filled, "tank filled")
     for _ in range(40):
         st = call("jawa/gravship_status")
@@ -265,9 +271,15 @@ def pick_target(call, used):
     need(False, "a launchable neighbour tile that takes biome %s" % BIOME)
 
 
+def labelled(row):
+    """A letter's label as text: the bridge gives a tagged string as {RawText, Length, StrippedLength} on the game's 1.7."""
+    label = row.get("label")
+    return str(label.get("RawText")) if isinstance(label, dict) else str(label)
+
+
 def letters_since(call, tick):
     rows = call("jawa/letter_list").get("letters") or []
-    return sum(1 for r in rows if str(r.get("label")) == LABEL and (r.get("arrivalTick") or 0) >= tick)
+    return sum(1 for r in rows if labelled(r) == LABEL and (r.get("arrivalTick") or 0) >= tick)
 
 
 def wait_for_arrival(call, seconds=300):

@@ -19,6 +19,7 @@
     <defName>RUT_GasVent</defName>
     <label>propane vent</label>
     <description>A crack in the crust where raw propane seeps up from below, puffing gas into the air. It sometimes catches fire on its own — the puffs have been doing that for longer than anyone's been here to smell it. Left alone it will keep seeping forever; hook a pump to it and it has a lifespan, like anything worth taking.</description>
+    <thingClass>Building</thingClass>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.3</fillPercent>

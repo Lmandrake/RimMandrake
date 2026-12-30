@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The tile mutators that are called-out marks on the world map: the rows "CALLED OUT, mutator" of
+  design/specs/2026-12-30-marks-and-landforms/table.csv. A player flies to such a tile for what the mark promises, so a folded
+  find keeps off it (RM_FoldedFinds.cs). A tile with a landmark is always marked and needs no line here. The names are text: a
+  mark of a mod that is not loaded is no fault. RM_DeepOreRich is our port of VEE_DeepOreRich.
+  Enforced by: ../../selftest_folded_finds.py (every such row of the table stands here).
+-->
+<Defs>
+  <RimMandrake.EnvironmentalHazards.RM_CalledOutMarksDef>
+    <defName>RM_CalledOutMarks</defName>
+    <mutators>
+      <li>AncientWarehouse</li>
+      <li>Stockpile</li>
+      <li>AncientGarrison</li>
+      <li>AncientChemfuelRefinery</li>
+      <li>AncientLaunchSite</li>
+      <li>AncientQuarry</li>
+      <li>AncientUplink</li>
+      <li>AncientRuins</li>
+      <li>AncientRuins_Frozen</li>
+      <li>AbandonedColonyTribal</li>
+      <li>AbandonedColonyOutlander</li>
+      <li>AncientInfestedSettlement</li>
+      <li>Junkyard</li>
+      <li>Oasis</li>
+      <li>Cavern</li>
+      <li>MineralRich</li>
+      <li>VEE_DeepOreRich</li>
+      <li>RM_DeepOreRich</li>
+      <li>RSW_SarlaccLair</li>
+      <li>RSW_DeadSarlaccCave</li>
+      <li MayRequireAnyOf="mandrake.rm.stillsand,mandrake.rm.biomes">RM_GiantFossils</li>
+      <li>AncientSmokeVent</li>
+      <li>AncientToxVent</li>
+      <li>AncientHeatVent</li>
+      <li>RM_AncientFreezingVent</li>
+      <li>RM_AncientBloodRainVent</li>
+      <li>RM_AncientGrayPallVent</li>
+    </mutators>
+  </RimMandrake.EnvironmentalHazards.RM_CalledOutMarksDef>
+</Defs>

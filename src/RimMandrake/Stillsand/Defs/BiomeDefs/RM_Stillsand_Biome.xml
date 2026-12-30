@@ -270,6 +270,57 @@
         <letterLabel>The Stillsand</letterLabel>
         <letterText>The sun here never moves. Every shadow is the same length and points the same way, all day, for ever: a roof or a parasol shades, a rock, a skull or a wreck shades, and open sand does not. Open sand kills an ordinary person in about half a day; the cave is cool. The sand is not empty. Things travel under it and feel every footfall; what holds water is hunted, and what does not is ignored. Rock is safe to stand on.</letterText>
       </li>
+      <!-- What the generator folds into some maps; the world map says nothing of it (design/specs/2026-12-30-marks-and-landforms:
+           biomes/Stillsand.md gives the shares, HOW_TO_FOLD.md the way to write a find). The weights are the tiles of 2026-12-30.
+           Not here yet: the dunes and the ground with no ore of every map, and the food plants. Broken rock and caves cannot fold
+           here: RM_GenStep_PreciousCaveCarve clears every rock of the map and builds the one rock island (read in a game 2026-12-30:
+           a ridge, a twisted scar and a crater left no rock wall). -->
+      <li Class="RimMandrake.EnvironmentalHazards.RM_FoldedFindsExtension">
+        <finds>
+          <li>
+            <name>old water</name>
+            <chance>0.031</chance>
+            <kinds>
+              <li MayRequire="mandrake.rm.tilefeatures">
+                <mutator>RM_SaltPlains</mutator>
+                <weight>35</weight>
+                <landingText>A salt plain lies here: the floor of a sea that dried up. The crust is hard and white, and nothing grows in it.</landingText>
+              </li>
+              <li>
+                <mutator>DryLake</mutator>
+                <weight>24</weight>
+                <landingText>A lake stood here once. Its bed lies bare in the sand, cracked and dry.</landingText>
+              </li>
+              <li MayRequire="mandrake.rm.tilefeatures">
+                <mutator>RM_DustBowl</mutator>
+                <weight>9</weight>
+                <landingText>A wide bowl of soft sand lies here, where the wind has emptied an old lake bed. The soft sand slows every step.</landingText>
+              </li>
+            </kinds>
+          </li>
+          <li>
+            <name>fuller or emptier</name>
+            <chance>0.02</chance>
+            <kinds>
+              <li>
+                <mutator>AnimalLife_Decreased</mutator>
+                <weight>3</weight>
+                <landingText>Few tracks cross the sand here. This stretch holds fewer animals than most of the Stillsand.</landingText>
+              </li>
+              <li>
+                <mutator>PlantLife_Increased</mutator>
+                <weight>3</weight>
+                <landingText>More grows here than elsewhere on the Stillsand.</landingText>
+              </li>
+              <li>
+                <mutator>AnimalLife_Increased</mutator>
+                <weight>1</weight>
+                <landingText>Many tracks cross the sand here. This stretch holds more animals than most of the Stillsand.</landingText>
+              </li>
+            </kinds>
+          </li>
+        </finds>
+      </li>
     </modExtensions>
     <!-- SALVAGE_WRECKAGE_EVERYWHERE_1: the wreck field (Wreckage engine). -->
     <extraGenSteps>

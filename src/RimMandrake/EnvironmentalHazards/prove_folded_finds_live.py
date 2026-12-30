@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""prove_folded_finds_live.py -- do the folded finds of one biome come as its def says? Read in a game, with no picture.
+
+    eval "$(python3 src/RimMandrake/Utils/game_instance.py env <Game>)"                    the game that you hold (game_lock.py)
+    python3 src/RimMandrake/EnvironmentalHazards/prove_folded_finds_live.py --biome RM_Stillsand    exit 0 PASS, 1 FAIL, 2 UNMEASURED
+        --flight       only this: two real gravship landings on tiles with a find, and the letter that tells of it
+        --maps 4       how many kinds get real maps (default: every kind that some painted tile gets)
+
+The game must be a throwaway test game: the script starts a fresh one, paints 3,000 land tiles without a river as the biome and writes one save, "fold_proof".
+
+Rows. (1) Every land tile of the world is rolled as if it were the biome: each find comes on its stated share of the tiles that can
+take it, each kind by its weight, none on a tile with a called-out mark; a second roll gives the same digest. (2) For each kind, one
+tile that gets it: before the map the tile holds only its own mutators; the map holds the find and the landing has its text; the map
+removed and made again has the same terrain and roof in every cell; with the switch off the tile is plain and its ground is another
+one, unless the mutator only sets numbers (more animals). Rock ores, ruins and bones are counted and not compared: some come out
+another way at each making, on tiles with no find as often as on tiles with one (the control row prints it). (3) A tile that would get a
+find, with a mark, once a mutator (Oasis) and once a landmark: the mark stays and no find comes. (4) After a save and a load the tile
+still knows its find and gives the same map.
+"""
+import argparse
+import json
+import math
+import os
+import re
+import sys
+import time
+from collections import Counter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "bridgetools"))
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+sys.path.insert(0, HERE)
+import proof_exit  # noqa: E402
+
+PROOF = "RimMandrake.EnvironmentalHazards.RM_FoldedFindsProof"
+SAVE = "fold_proof"
+SIZE = 150
+PAINTED = 3000
+SIGMAS = 4.0      # a true share leaves this band once in about 16,000 readings
+
+
+def parse_census(text):
+    """'land=..;marked=..;on_marked=..;digest=..|find;chance;able;kind:n,kind:n|...' -> (head, {find: (chance, able, {kind: n})})."""
+    head, *rows = text.split("|")
+    finds = {}
+    for r in rows:
+        name, chance, able, kinds = r.split(";")
+        finds[name] = (float(chance), int(able), dict((k, int(n)) for k, n in (p.split(":") for p in kinds.split(",") if p)))
+    return dict((k, int(v)) for k, v in (p.split("=") for p in head.split(";"))), finds
+
+
+def judge_share(chance, able, got):
+    """None, or why `got` finds on `able` tiles is not the stated chance."""
+    if able * chance < 10:
+        return "only %d tiles can take it: too few to read a share of %s" % (able, chance)
+    band = SIGMAS * math.sqrt(able * chance * (1 - chance)) + 0.5
+    if abs(got - able * chance) > band:
+        return "%d of %d tiles, and %s of them would be %d (+-%d)" % (got, able, chance, able * chance, band)
+    return None
+
+
+class Live:
+    def __init__(self):
+        self.s = proof_exit.connect(timeout=900.0)
+        self.bad = 0
+
+    def call(self, tool, **p):
+        r = self.s.call(tool, p) or {}
+        if isinstance(r, dict) and r.get("content"):
+            try:
+                r = json.loads(r["content"][0]["text"])
+            except (ValueError, KeyError, IndexError):
+                pass
+        return r if isinstance(r, dict) else {"raw": r}
+
+    def must(self, tool, **p):
+        r = self.call(tool, **p)
+        if r.get("success") is not True:
+            proof_exit.could_not_look("%s answered %s" % (tool, json.dumps(r)[:400]))
+        return r
+
+    def proof(self, method, args):
+        r = str(self.must("jawa/static_call", type=PROOF, method=method, args=args).get("result"))
+        if r.startswith("refused"):
+            proof_exit.could_not_look("%s(%s): %s" % (method, args, r))
+        return r
+
+    def row(self, name, fault, reading=""):
+        print("%-4s %s: %s" % ("FAIL" if fault else "ok", name, " | ".join(x for x in (reading, fault or "") if x)), flush=True)
+        self.bad += bool(fault)
+
+    def tile(self, t):
+        d = dict(p.split("=", 1) for p in self.proof("Tile", str(t)).split(";"))
+        return dict((k, [x for x in v.split(",") if x] if k in ("now", "roll", "record") else v) for k, v in d.items())
+
+    def log(self):
+        """What the game has logged so far of an exception or of this rule: {text: how often}. drain_log empties nothing."""
+        return Counter(dict((m["text"], m.get("repeats") or 1) for m in self.must("jawa/drain_log", limit=2000).get("messages") or []
+                            if re.search(r"xception|folded-finds", m.get("text") or "")))
+
+    def make(self, t):
+        """Makes the map of the tile -> (one number over the terrain and one over the roof of every cell; what the game logged meanwhile).
+        self.buildings is the number over rock and buildings, and self.ground the counts of each."""
+        before = self.log()
+        g = self.must("jawa/world_tile_map_generate", tile=t, suggestedMapParent="Settlement", sizeX=SIZE, sizeZ=SIZE)
+        if g.get("wasAlreadyGenerated"):
+            proof_exit.could_not_look("tile %d already had a map" % t)
+        digest, self.ground = self.proof("Ground", str(t)).split("|", 1)
+        terrain, roof, self.buildings = digest.split(";")
+        return (terrain, roof), [m[:400] for m in self.log() - before]
+
+    def drop(self, t):
+        for o in self.call("jawa/world_objects_get", tiles=str(t)).get("objects", []):
+            if o.get("isSettlement"):
+                self.call("jawa/settlement_remove", mode="settlement", settlementId=o["id"], force=True)
+        ids = [str(o["id"]) for o in self.call("jawa/world_objects_get", tiles=str(t)).get("objects", [])]
+        if ids:
+            self.call("jawa/world_objects_remove", ids=",".join(ids))
+        if self.call("jawa/world_objects_get", tiles=str(t)).get("objects"):
+            proof_exit.could_not_look("the map of tile %d did not go away" % t)
+
+
+def shares(live, biome):
+    first = live.proof("Census", biome)
+    head, finds = parse_census(first)
+    for name, (chance, able, kinds) in finds.items():
+        got = sum(kinds.values())
+        live.row("share of '%s'" % name, judge_share(chance, able, got),
+                 "stated %.3f, read %.4f (%d of %d tiles) %s" % (chance, got / max(able, 1), got, able, kinds))
+    live.row("tiles with a called-out mark", "%d finds on them" % head["on_marked"] if head["on_marked"] else
+             "no marked tile in this world" if not head["marked"] else None, "%d of %d land tiles" % (head["marked"], head["land"]))
+    live.row("a second roll of the whole world", None if live.proof("Census", biome) == first else "another answer", "digest %d" % head["digest"])
+    return sorted(k for _c, _a, kinds in finds.values() for k in kinds)
+
+
+def paint(live, biome):
+    tiles, at = [], 2000
+    while len(tiles) < PAINTED and at < 60000:
+        for r in live.must("jawa/world_tile_get", range="%d-%d" % (at, at + 499), limit=500)["tiles"]:
+            if not r["waterCovered"] and not r["riverCount"] and r["hilliness"] != "Impassable":   # a river mark throws on a biome without rivers
+                tiles.append(r["tile"])
+        at += 500
+    for i in range(0, len(tiles), 500):
+        live.must("jawa/world_tile_set", tiles=",".join(map(str, tiles[i:i + 500])), biome=biome)
+    live.painted = tiles
+    return len(tiles)
+
+
+def same(live, t, want):
+    """Makes the map of the tile until its ground is `want`, at most twice -> None, or the other ground. Twice, because the floor of a ruin
+    may come out another way (read 2026-12-30: 1 of 48 tiles made three times); a find that is not fixed by the tile differs both times."""
+    for _ in range(2):
+        got, _errors = live.make(t)
+        now = live.tile(t)
+        live.drop(t)
+        if got == want:
+            return None, now
+    return "another map: %s, %s" % (";".join(got), now), now
+
+
+def control(live, biome):
+    """One tile with no find, made four times: what differs here is not the hidden roll's."""
+    t = next((t for t in live.painted if not live.tile(t)["roll"] and not live.call("jawa/world_objects_get", tiles=str(t)).get("objects")), None)
+    seen = []
+    for _ in range(4):
+        ground, _errors = live.make(t)
+        seen.append((ground, live.buildings))
+        live.drop(t)
+    live.row("control: tile %d has no find and is made four times" % t, None if len(set(g for g, _b in seen)) == 1 and not live.tile(t)["roll"]
+             else "the ground differs: %s" % seen, "one ground; %d different set(s) of rock and buildings" % len(set(b for _g, b in seen)))
+
+
+def one_kind(live, kind, t):
+    """-> the digest of the tile's map."""
+    before = live.tile(t)
+    live.row("%s, tile %d before the landing" % (kind, t), "the world map already shows it" if kind in before["now"] or before["record"] != ["-"] else None,
+             "the tile holds %s" % (", ".join(before["now"]) or "nothing"))
+    first, errors = live.make(t)
+    there, letter = live.tile(t), live.proof("Landing", str(t))
+    live.row("%s, the map" % kind, "tile holds %s" % there["now"] if kind not in there["now"] else errors[0] if errors else
+             "the landing says nothing" if letter == "-" else None, "the tile holds %s; landing: %s" % (", ".join(there["now"]), letter))
+    live.drop(t)
+    reading = "map %s: %s" % (";".join(first), live.ground[:300])
+    fault, now = same(live, t, first)
+    live.row("%s, the same tile again" % kind, fault or (None if now == there else "the tile holds %s" % now), reading)
+
+    live.proof("SetFolded", "False")
+    try:
+        plain, _ = live.make(t)
+        now = live.tile(t)
+        live.row("%s, the same tile with the switch off" % kind, "the tile holds %s" % now["now"] if now["now"] != before["now"] or now["record"] != ["-"] else
+                 "the ground is the same with the find and without it: something clears what the find makes" if plain == first and
+                 live.proof("LaysGround", kind) == "True" else None, "map %s: %s" % (";".join(plain), live.ground[:300]))
+        live.drop(t)
+    finally:
+        live.proof("SetFolded", "True")
+    live.row("%s, the switch on again" % kind, same(live, t, first)[0], "map %s" % ";".join(first))
+    return first
+
+
+def maps(live, biome, kinds, limit):
+    done = {}
+    for kind in kinds:
+        tiles = [int(x) for x in live.proof("TilesThatGet", "%s,%s" % (biome, kind)).split(",") if x]
+        if not tiles:
+            print("     %s: no painted tile gets it, so it got no map" % kind)
+        elif len(done) < limit:
+            done[kind] = (tiles, one_kind(live, kind, tiles[0]))
+    if not done:
+        proof_exit.could_not_look("no painted tile gets a find")
+    kind, (tiles, folded) = max(done.items(), key=lambda kv: len(kv[1][0]))
+    if len(tiles) < 3:
+        proof_exit.could_not_look("only %d painted tiles get %s; the mark rows need three" % (len(tiles), kind))
+    for t, what in ((tiles[1], "the mutator Oasis"), (tiles[2], "the landmark Oasis")):
+        if "landmark" in what:
+            live.must("jawa/world_landmarks_set", action="add", **{"def": "Oasis"}, tiles=str(t), forced=True, checkValid=False)
+        else:
+            live.must("jawa/world_mutators_set", action="add", mutators="Oasis", tiles=str(t))
+        held = live.tile(t)
+        live.make(t)
+        now = live.tile(t)
+        live.row("%s on tile %d, which would get %s" % (what, t, kind), None if now["now"] == held["now"] and "Oasis" in now["now"] and now["record"] == ["-"]
+                 else "before %s, on the map %s" % (held["now"], now["now"]), "the tile holds %s" % now["now"])
+        live.drop(t)
+
+    t = tiles[0]
+    live.must("rimworld/save_game", saveName=SAVE)
+    live.must("rimworld/load_game_ready", saveName=SAVE, timeoutMs=280000)
+    after = live.tile(t)
+    live.row("after a save and a load, tile %d" % t, same(live, t, folded)[0] if after["record"] == [kind] else "the record is %s" % after["record"],
+             "map %s" % ";".join(folded))
+
+
+def flight(live, biome):
+    """Two real gravship landings (the harness of prove_arrival_letter.py) on near tiles that get a find: the first tells of it in the
+    biome's own letter, when the biome has one, and the second in a letter of its own."""
+    import prove_arrival_letter as ship
+    ship.fresh_quicktest(live.call)
+    ship.build_ship(live.call)
+    for nth in ("first", "second"):
+        ship.ready_to_fly(live.call)
+        t = next((int(x) for x in live.proof("NearWithAFind", biome).split(",") if x
+                  and live.call("jawa/gravship_launch_check", targetTile=int(x)).get("wouldLaunch")), None)
+        ship.need(t is not None, "a tile in reach of the ship that gets a find")
+        live.must("jawa/world_tile_set", tiles=str(t), biome=biome)
+        live.call("jawa/world_commit")
+        want = live.tile(t)["roll"]
+        got = ship.fly(live.call, t)
+        ship.need(got["landed"], "landed on tile %s (%s)" % (t, got["why"]))
+        says, letters = live.proof("Landing", str(t)), live.proof("LettersThatTell", str(t))
+        newest = letters.split(": ", 1)[1].split("|")[-1]
+        live.row("the %s landing in the biome, on tile %d, which gets %s" % (nth, t, want), "no word of it" if says == "-" or not newest else
+                 "not in a letter of its own" if nth == "second" and not newest.startswith("Found here") else None, "letter '%s'; %s" % (newest, says))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--biome", required=True)
+    ap.add_argument("--maps", type=int, default=99)
+    ap.add_argument("--flight", action="store_true")
+    a = ap.parse_args()
+    live = Live()
+    started = time.time()
+    if a.flight:
+        import prove_arrival_letter as ship
+        try:
+            flight(live, a.biome)
+        except ship.Unmeasured as e:
+            proof_exit.could_not_look("the ship did not fly: %s" % e)
+    else:
+        if live.call("rimworld/get_ui_state").get("programState") == "Playing":
+            live.call("rimworld/go_to_main_menu")
+            time.sleep(5)
+        live.must("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="playable", pauseIfNeeded=True)
+        kinds = shares(live, a.biome)
+        print("     %d land tiles painted as %s" % (paint(live, a.biome), a.biome), flush=True)
+        control(live, a.biome)
+        maps(live, a.biome, kinds, a.maps)
+    print("%s: %d row(s) failed, %d s" % ("FAIL" if live.bad else "PASS", live.bad, time.time() - started))
+    return 1 if live.bad else 0
+
+
+if __name__ == "__main__":
+    proof_exit.run(main)

@@ -29,6 +29,8 @@
     <Compile Include="..\RM_FilthRainKernel.cs" />
     <Compile Include="..\RM_VaporColumnMath.cs" />
     <Compile Include="..\RM_RotSweepKernel.cs" />
+    <Compile Include="..\RM_FoldRollKernel.cs" />
+    <Compile Include="FoldRollChecks.cs" />
     <Compile Include="RotSweepChecks.cs" />
     <Compile Include="FilthRainFuzz.cs" />
     <Compile Include="VentColumnChecks.cs" />

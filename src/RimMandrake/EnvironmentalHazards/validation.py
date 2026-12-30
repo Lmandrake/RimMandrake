@@ -76,6 +76,8 @@ RULES = (
     # LAUNCH_HELD_COLONIST_WARNING_1 A2: the launch confirmation's held-colonist postfix armed on the load
     ("GravshipUtility", "PreLaunchConfirmation", "postfixes", "PreLaunchConfirmation_Postfix",
      "launchHeldColonistWarningEnabled"),
+    # the hidden roll: the finds of the biome's def are laid on the tile just before its map is made
+    ("MapGenerator", "GenerateMap", "prefixes", "GenerateMap_Prefix", "foldedFindsEnabled"),
 )
 
 

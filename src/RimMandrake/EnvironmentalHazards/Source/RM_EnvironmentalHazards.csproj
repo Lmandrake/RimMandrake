@@ -223,6 +223,11 @@
     <Compile Include="RM_HediffComp_LocatableCall.cs" />
     <Compile Include="RM_BiomeArrivalLetterExtension.cs" />
     <Compile Include="RM_GameComponent_BiomeArrivalLetters.cs" />
+    <Compile Include="RM_FoldRollKernel.cs" />
+    <Compile Include="RM_FoldedFindsExtension.cs" />
+    <Compile Include="RM_FoldedFinds.cs" />
+    <Compile Include="RM_GameComponent_FoldedFinds.cs" />
+    <Compile Include="RM_FoldedFindsProof.cs" />
     <Compile Include="RM_Patch_GravshipArrivalLetter.cs" />
     <Compile Include="RM_Patch_LaunchHeldColonistWarning.cs" />
     <Compile Include="RM_Patch_GrazingSuppressionHook.cs" />

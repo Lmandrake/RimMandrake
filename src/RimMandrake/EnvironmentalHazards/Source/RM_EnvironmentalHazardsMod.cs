@@ -432,6 +432,8 @@ namespace RimMandrake.EnvironmentalHazards
         public static bool tarBelchEnabled = true;
         public static float tarBelchRadius = 9f;
         public static bool biomeArrivalLettersEnabled = true;
+        // The hidden roll (RM_FoldedFinds.cs): a biome's folded finds on new maps. The landing's word of them goes with biomeArrivalLettersEnabled.
+        public static bool foldedFindsEnabled = true;
         public static bool sentinelGraveWardsEnabled = true;
         public static bool gradientSurgeEnabled = true;
         public static bool grazingSuppressionHookEnabled = true;
@@ -591,6 +593,7 @@ namespace RimMandrake.EnvironmentalHazards
             Scribe_Values.Look(ref tarBelchEnabled, "tarBelchEnabled", true);
             Scribe_Values.Look(ref tarBelchRadius, "tarBelchRadius", 9f);
             Scribe_Values.Look(ref biomeArrivalLettersEnabled, "biomeArrivalLettersEnabled", true);
+            Scribe_Values.Look(ref foldedFindsEnabled, "foldedFindsEnabled", true);
             Scribe_Values.Look(ref sentinelGraveWardsEnabled, "sentinelGraveWardsEnabled", true);
             Scribe_Values.Look(ref gradientSurgeEnabled, "gradientSurgeEnabled", true);
             Scribe_Values.Look(ref grazingSuppressionHookEnabled, "grazingSuppressionHookEnabled", true);
@@ -697,8 +700,12 @@ namespace RimMandrake.EnvironmentalHazards
                 waterAgitationDensity = list.Slider(waterAgitationDensity, 0f, 4f);
                 list.GapLine();
             }
-            if (Group(list, "Placed on new maps (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "wardenCrecheScattererEnabled", "bubbleSailorScattererEnabled", "livingBolesEnabled", "rootCausewaysEnabled", "mirrorPoolsEnabled", "groundRefusalEnabled", "sentinelGraveWardsEnabled" }))
+            if (Group(list, "Placed on new maps (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "foldedFindsEnabled", "wardenCrecheScattererEnabled", "bubbleSailorScattererEnabled", "livingBolesEnabled", "rootCausewaysEnabled", "mirrorPoolsEnabled", "groundRefusalEnabled", "sentinelGraveWardsEnabled" }))
             {
+                list.CheckboxLabeled("Hidden finds on new maps (WORLDGEN-AFFECTING)", ref foldedFindsEnabled,
+                    "Some maps of a biome hold more than the world map shows: caves, a dry lake, a ridge of broken rock. The landing tells of it. "
+                  + "The same tile of the same world always holds the same. Off: a new map holds only what the world map shows. "
+                  + "Maps already generated keep what they have.");
                 list.CheckboxLabeled("Warden/crèche placement (WORLDGEN-AFFECTING)", ref wardenCrecheScattererEnabled,
                     "A biome built to place guarded crèche sites stops placing new ones on any map generated "
                   + "while this is off. Maps already generated keep whatever they already have.");
@@ -959,7 +966,7 @@ namespace RimMandrake.EnvironmentalHazards
                   + "policy for hazard gear. The gear's actual protection is unaffected either way.");
                 list.CheckboxLabeled("Biome arrival letters", ref biomeArrivalLettersEnabled,
                     "The first gravship landing in a biome carrying a survival-reads letter stops "
-                  + "announcing it. A letter already delivered this save is never recalled, and nothing "
+                  + "announcing it, and no landing tells of a map's hidden finds. A letter already delivered this save is never recalled, and nothing "
                   + "is marked as seen while this is off, so turning it back on still introduces every "
                   + "biome not yet landed in.");
                 list.CheckboxLabeled("Grazing suppression hook", ref grazingSuppressionHookEnabled,
