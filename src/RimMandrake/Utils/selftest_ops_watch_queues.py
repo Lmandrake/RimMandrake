@@ -15,6 +15,7 @@ sys.path.insert(0, str(HERE))
 _TMP = Path(_tf.mkdtemp(prefix="selftest_ops_watch_queues_"))
 atexit.register(shutil.rmtree, _TMP, True)
 os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
+(_TMP / "ops").mkdir()
 (_TMP / "codex_home").mkdir(parents=True, exist_ok=True)
 (_TMP / "codex_home" / "auth.json").write_text('{"tokens": {"access_token": "x"}}', encoding="utf-8")
 (_TMP / "door_log").mkdir(parents=True, exist_ok=True)
@@ -94,6 +95,64 @@ check("queues: a switched-off queue (armed_file absent) reads 0 even when its di
       _qoff["queues.blind"]["v"] == 0 and _qoff["queues.q.stalled_min"]["v"] == 0.0
       and _qoff["queues.q.stalled_min"]["m"] == "MEASURED", _qoff)
 _qr["queues"][0].pop("armed_file")
+# a queue held on purpose by the account plan is no stall (incident queues-20261230230137: 16 codex pictures waited under
+# Codex's leave line, the daemon said so, and the alarm rang)
+_hd = _TMP / "held"
+for _x in ("pending", "active", "done"):
+    (_hd / _x).mkdir(parents=True)
+_hr = {"queues": [{"name": "h", "pending": str(_hd / "pending"), "active": str(_hd / "active"),
+                   "progress": [str(_hd / "done")], "hold": "codex_art"}]}
+for _x in ("active", "done"):
+    os.utime(_hd / _x, (_qn - 7200, _qn - 7200))
+
+
+def _hjob(name, channel):
+    f = _hd / "pending" / name
+    f.write_text(json.dumps({"channel": channel} if channel else {}))
+    os.utime(f, (_qn - 3600, _qn - 3600))
+    return f
+
+
+def _hs(why, now=_qn):
+    real = OW.QUEUE_HOLDS["codex_art"]
+    OW.QUEUE_HOLDS["codex_art"] = why if callable(why) else lambda: why
+    try:
+        return OW.c_queues(now, _hr, {})["queues.h.stalled_min"]
+    finally:
+        OW.QUEUE_HOLDS["codex_art"] = real
+
+
+def _hbroke():
+    raise RuntimeError("no plan")
+
+
+_hjob("a.json", "codex")
+_hjob("b.json", None)
+check("queues hold: with no hold the waiting pictures are a stall", 59 <= _hs("")["v"] <= 61, _hs(""))
+check("queues hold: a hold that cannot be read excuses nothing", 59 <= _hs(_hbroke)["v"] <= 61, _hs(_hbroke))
+_hv = _hs("codex at its line")
+check("queues hold: codex jobs under Codex's leave line are no stall, and the point says why",
+      _hv["v"] == 0.0 and _hv["m"] == "MEASURED" and "codex at its line" in json.dumps(_hv), _hv)
+check("queues hold: the held span is no stall when the hold ends", _hs("", _qn + 300)["v"] == 5.0, _hs("", _qn + 300))
+check("queues hold: a queue that stays still after its hold ended is a stall from then",
+      _hs("", _qn + 1800)["v"] == 30.0, _hs("", _qn + 1800))
+_hjob("g.json", "gemini")
+check("queues hold: a job that Codex does not draw is still a stall under the hold",
+      59 <= _hs("codex at its line")["v"] <= 61, _hs("codex at its line"))
+_shipped = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))["queues"]   # load_rules gives a test the fixture
+check("queues hold: the shipped artpipe entry names the hold",
+      [q.get("hold") for q in _shipped if q["name"] == "artpipe"] == ["codex_art"], _shipped)
+import codex_advice as _CA  # noqa: E402
+_ca_real = _CA.advice
+try:
+    for _st, _want in (("LINE", True), ("STOP", True), ("OK", False), ("UNMEASURED", False)):
+        _asked = {}
+        _CA.advice = lambda _st=_st, **k: (_asked.update(k), {"state": _st, "why": "the plan's line"})[1]
+        check("queues hold: the plan's answer %s %s" % (_st, "holds" if _want else "holds nothing"),
+              bool(OW.codex_art_hold()) is _want and _asked.get("kind") == "art" and _asked.get("door") == "image", _asked)
+finally:
+    _CA.advice = _ca_real
+
 _rl = OW.load_rules()
 check("queues: artpipe is wired with one fixed alarm id", any(t["key"] == "queues.artpipe.stalled_min" and t["alarm"]
       and t["name"] == "OPS_ARTPIPE_UNSTICK" for t in _rl["targets"]))

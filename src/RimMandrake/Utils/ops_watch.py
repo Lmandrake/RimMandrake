@@ -2953,6 +2953,31 @@ def _q_dirs(q, now, pcache, cpath):
 QUEUE_READERS = {"dirs": _q_dirs}
 
 
+def codex_art_hold():
+    """-> why no codex picture job may start now, or "": the daemon's own question (artpiped.LeaveLine), from the last
+    timed pass's meter reading. An answer that could not look holds nothing, as at the daemon."""
+    import codex_advice
+    a = codex_advice.advice(slow=False, kind="art", door="image")
+    return a["why"] if a["state"] in ("LINE", "STOP") else ""
+
+
+QUEUE_HOLDS = {"codex_art": codex_art_hold}
+
+
+def _not_codex(pend):
+    """Wait-start times of the pending jobs that a Codex hold does not cover (a job file names its channel; no channel
+    or an unreadable file is codex, as artpiped._channel_of reads it)."""
+    out = []
+    for p in Path(pend).glob("*.json"):
+        try:
+            ch = json.loads(p.read_text(encoding="utf-8")).get("channel") or "codex"
+            if ch != "codex":
+                out.append(p.stat().st_mtime)
+        except (OSError, ValueError, AttributeError):
+            continue
+    return out
+
+
 def c_queues(now, rules, ctx):
     """queues.<name>.stalled_min (QUEUE_ORPHAN_WEDGE_1): the class 'a claimed or leased job is orphaned and the queue
     sits calmly idle'. For each work queue in rules["queues"], its reader (QUEUE_READERS; `reader`, default "dirs")
@@ -2960,7 +2985,9 @@ def c_queues(now, rules, ctx):
     claim, finish, heartbeat or watcher tick). stalled_min = minutes since max(newest mark, oldest pending start); 0
     when nothing is pending. An active job counts as in flight only through its mtime, so an orphan nobody
     heartbeats stops counting after its lease. A queue paused on purpose (paused_file present) or not switched on
-    (armed_file absent) reads 0. A queue its reader cannot see reads UNMEASURED and counts in queues.blind, never 0.
+    (armed_file absent) reads 0. `hold` names a QUEUE_HOLDS question: while the account plan holds the queue's Codex jobs,
+    only its other jobs can stall, and the held span is no stall afterwards (queue_hold_seen.json keeps its last pass).
+    A queue its reader cannot see reads UNMEASURED and counts in queues.blind, never 0.
     A new claim/lease queue is wired by a rules entry (and, if its shape is new, one reader), never a new family."""
     out = {}
     qs = rules.get("queues")
@@ -2969,6 +2996,8 @@ def c_queues(now, rules, ctx):
     blind = []
     cpath = ops_dir() / "queue_progress_cache.json"
     pcache = _load_json_dict(cpath)
+    hpath = ops_dir() / "queue_hold_seen.json"
+    hseen = _load_json_dict(hpath)
     for q in qs:
         n = q.get("name", "?")
         k = "queues.%s." % n
@@ -2987,16 +3016,25 @@ def c_queues(now, rules, ctx):
             with contextlib.suppress(OSError):      # the end of a pause: the time before it was not a stall
                 if q.get("resumed_file"):
                     marks.append(Path(q["resumed_file"]).stat().st_mtime)
-            if off:
-                stalled = 0.0
-            elif not plist:
+            held = ""
+            if q.get("hold") and plist and not off:
+                with contextlib.suppress(Exception):     # a hold that cannot be read excuses nothing
+                    held = QUEUE_HOLDS[q["hold"]]()
+            waits = _not_codex(q["pending"]) if held else plist
+            if held:
+                hseen[n] = now
+                _save_json(hpath, hseen)
+            elif isinstance(hseen.get(n), (int, float)):
+                marks.append(hseen[n])
+            if off or not waits:
                 stalled = 0.0
             else:
-                ref = max(marks + [min(plist)])
+                ref = max(marks + [min(waits)])
                 stalled = max(0.0, (now - ref) / 60.0)
             out[k + "pending"] = M(len(plist), "jobs waiting")
             out[k + "active"] = M(len(alist), "files in active")
-            out[k + "stalled_min"] = M(round(stalled, 1), "min pending > 0 with no claim, finish or heartbeat")
+            out[k + "stalled_min"] = M(round(stalled, 1), "min pending > 0 with no claim, finish or heartbeat",
+                                       **({"held": held} if held else {}))
         except Exception as e:  # noqa: BLE001 - a reader that cannot see is blind, never a calm 0
             blind.append(n)
             out[k + "stalled_min"] = U("%s: %s" % (type(e).__name__, str(e)), "min")
