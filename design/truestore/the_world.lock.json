@@ -36,6 +36,12 @@
    "changed": [
     "design/specs/2026-12-30-marks-and-landforms/PLAN.md"
    ]
+  },
+  {
+   "at": "2026-12-30T21:51:45Z",
+   "changed": [
+    "design/specs/2026-12-30-marks-and-landforms/PLAN.md"
+   ]
   }
  ],
  "statements": [
@@ -2133,9 +2139,9 @@
    }
   },
   {
-   "statement": "The famous marked places show on the world map from the first day: launch sites, sarlaccs living and dead, giant bones and oases. So do the marked places along the roads of the day side, where the Jawa often wander. All others, such as vaults, garrisons and vents, are found when the ship flies over them or lands near them: \"You should be able to look out the windows\" (his card of 2026-12-30). [PLAN:151-160]",
+   "statement": "The famous marked places show on the world map from the first day: launch sites, sarlaccs living and dead, giant bones and oases. So do the marked places along the roads of the day side, where the Jawa often wander. All others, such as vaults, garrisons and vents, are found when the ship flies over them or lands near them: \"You should be able to look out the windows\" (his card of 2026-12-30). [PLAN:151-161]",
    "sources": {
-    "PLAN:151-160": {
+    "PLAN:151-161": {
      "file": "design/specs/2026-12-30-marks-and-landforms/PLAN.md",
      "text": [
       "His answer by card (2026-12-30, 11:45 AM PST): \"Famous ones shown, the rest found by flying over them or landing near them",
@@ -2147,15 +2153,16 @@
       "2. **On a road of the day side: shown from the start.** 34 marks more. Delegated reading of \"along roads\": a road crosses the",
       "   tile of the mark or a tile that touches it. Delegated reading of \"dayside\": the sun stands above the horizon there.",
       "3. **All others are found: 186 marks.** The crew finds a mark when the ship flies over it, and when the ship lands near it.",
-      "   Both ways count, because the crew looks out of the windows. How near is near is not set; the builder of the sign sets it."
+      "   Both ways count, because the crew looks out of the windows. Near is 5 tiles from the way of the ship and 3 tiles from where",
+      "   the ship or a caravan stands; both are sliders (the measured choice: `design/specs/2026-12-30-marked-places/boundary.md`)."
      ]
     }
    }
   },
   {
-   "statement": "When the clan has stripped a marked place, its sign stays on the world map, marked as spent. So the globe becomes the clan's own history, and it never sends the clan back by mistake (his card of 2026-12-30). [PLAN:161-162]",
+   "statement": "When the clan has stripped a marked place, its sign stays on the world map, marked as spent. So the globe becomes the clan's own history, and it never sends the clan back by mistake (his card of 2026-12-30). [PLAN:162-163]",
    "sources": {
-    "PLAN:161-162": {
+    "PLAN:162-163": {
      "file": "design/specs/2026-12-30-marks-and-landforms/PLAN.md",
      "text": [
       "4. **A stripped place keeps its sign, marked as spent.** The option that he picked says: \"Its sign stays, marked as spent\":",
@@ -2165,9 +2172,9 @@
    }
   },
   {
-   "statement": "Every marked place of the world map has a name of its own, from the start: \"All of them, from the start\" (his card of 2026-12-30). The names sound as if given by the people who lived, worked or were afraid there. DELEGATED: a place keeps the name that it has on the planet only when a person wrote that name for it, as with the Gaping Doom; a name of the game's random name maker never stays. [PLAN:169-175]",
+   "statement": "Every marked place of the world map has a name of its own, from the start: \"All of them, from the start\" (his card of 2026-12-30). The names sound as if given by the people who lived, worked or were afraid there. DELEGATED: a place keeps the name that it has on the planet only when a person wrote that name for it, as with the Gaping Doom; a name of the game's random name maker never stays. [PLAN:171-177]",
    "sources": {
-    "PLAN:169-175": {
+    "PLAN:171-177": {
      "file": "design/specs/2026-12-30-marks-and-landforms/PLAN.md",
      "text": [
       "His answer by card (2026-12-30, 11:45 AM PST): \"All of them, from the start\". Each of the 275 marks has its own name before",
@@ -2182,9 +2189,9 @@
    }
   },
   {
-   "statement": "The Twilight Sea and the Grey Sea hold a few lone islands, each with one marked place that is a reason to go there: \"A few, each with a reason to go\" (his card of 2026-12-30). DELEGATED: they are eight, and the plan of the marks names each one. [PLAN:186-197]",
+   "statement": "The Twilight Sea and the Grey Sea hold a few lone islands, each with one marked place that is a reason to go there: \"A few, each with a reason to go\" (his card of 2026-12-30). DELEGATED: they are eight, and the plan of the marks names each one. [PLAN:188-199]",
    "sources": {
-    "PLAN:186-197": {
+    "PLAN:188-199": {
      "file": "design/specs/2026-12-30-marks-and-landforms/PLAN.md",
      "text": [
       "His answer by card (2026-12-30, 11:45 AM PST): \"A few, each with a reason to go\": about 6 to 10, each holding one marked place.",
