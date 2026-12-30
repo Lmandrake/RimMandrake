@@ -2,7 +2,11 @@
 
 Design Version: this plan is a Convergent change of the world map of the version in build (it sorts and places what the
 planet already carries; it adds no kind of mark). Written 2026-12-30 on the direct line
-`RIMMANDRAKE_MARKS_AND_LANDFORMS_OF_THE_PLANET_WHICH_FOLD_INTO`. It is a proposal: no planet and no save was changed.
+`RIMMANDRAKE_MARKS_AND_LANDFORMS_OF_THE_PLANET_WHICH_FOLD_INTO`. No planet and no save was changed.
+
+**The user accepted the plan as written** (2026-12-30, 11:40 AM PST: "I accept your marks and landforms plan."): 16
+called-out kinds, 275 marks, all six kinds of old vent on the world map, five family signs, and no sign for a coast or
+mountain shape.
 
 The user gave the task at the world map walk of 2026-12-30 (his words: said.py event `S20261230T181006Z-7427`; the commit
 message of this plan carries them whole). He asked which marks are baked into the biome map generators, which stay as
@@ -134,7 +138,7 @@ stands only where an ancient ruin stands. So each of the 24 vent tiles gets the 
 cold country where that page allows a ruin's vent (the Rot, the Abyss, the Sump), not on the Sleeping Ice, the Blue Desert
 or the Umbra. With the 40 ruins, 64 tiles of the plan hold a ruin.
 
-**How many is a choice of taste.** The counts per kind are my picks. The look page puts the total to the user.
+**How many is a choice of taste.** The user accepted the counts per kind and the total of 275 with the plan.
 
 ## PHYSICS: what a rule sets
 
@@ -227,7 +231,8 @@ the Greentide, the Rot and the Contagion (`~/hansolo/concepts/<Greentide|TheRot|
 2026-12-25), and the four sea floors (`~/hansolo/concepts/NaturePass/SEAS_2026-12-29.md`, a repair, no pass). The other 19
 biomes have none yet; `~/hansolo/concepts/NaturePass/BIOMES.md` gives each its class and its place in the order.
 
-No page was put into a builder's inbox. The Conductor sends them after the user's answer.
+The pages went into the builders' inboxes on 2026-12-30, each with the biome's report where one exists. The Auroral Umbra
+has no builder run and no concept folder, so its page went to the inbox of the WholeGame run.
 
 ## DROP
 
@@ -251,7 +256,8 @@ icon at 60% size and 55% opacity; no kind on the planet is in that case today. C
 
 **Verdict.** The marks do not fight the painted globe. They are lost in it. That was right for 2,925 marks, which were
 texture: his card of 2026-10-20 reads "Landmark icons cause the world-map speckle → Fade and shrink icons". It is wrong for
-275 marks that a player must find. A clear sign goes against that card, so the look page puts it to him.
+275 marks that a player must find. A clear sign goes against that card; the user accepted the signs below with the plan, so
+each called-out mark gets one.
 
 **What is needed** (no art was made in this run):
 
