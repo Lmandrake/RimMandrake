@@ -28,6 +28,8 @@ RM = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(RM))
 sys.path.insert(0, os.path.join(RM, "Utils"))
 import biomes_compose  # noqa: E402
+sys.path.insert(0, HERE)
+import world_look_colours as colours  # noqa: E402
 
 SRC = os.path.join(HERE, "Source")
 PART = os.path.join(RM, "TerminalBiomes", "1.7")
@@ -48,6 +50,7 @@ def load():
     f["defs"] = read(os.path.join(PART, "Defs", "ShaderDefs", "RM_WorldLooks.xml"))
     f["looks"] = read(os.path.join(HERE, "WorldLooks", "looks.xml"))
     f["sheets"] = read(SHEETS)
+    f["touch"] = read(colours.TOUCH)
     f["manifest"] = read(os.path.join(RM, "Biomes.compose.json"))
     return f
 
@@ -253,6 +256,31 @@ def t_every_ground_has_a_colour(f):
                 bad.append("%s says nothing of %s" % (look.get("key"), b))
             elif row[b].get("colour") is None:
                 bad.append("%s: %s has no colour" % (look.get("key"), b))
+    return bad
+
+
+def t_two_biomes_that_touch_are_told_apart(f):
+    """Each two land biomes with a border on the painted planet differ in colour, in each look, on each kind of ground on which they meet."""
+    touch = json.loads(f["touch"])
+    bad = [] if len(touch) >= 60 else ["only %d pairs of biomes touch: this check has gone blind" % len(touch)]
+    return bad + ["%s: %s and %s look alike on %s (%.1f, at least %.1f is needed; %d borders)" % (look, a, b, "flat land" if kind == "flat" else kind, far, need, n)
+                  for look, a, b, kind, n, far, need in colours.alike(ET.fromstring(f["looks"].encode()), touch)]
+
+
+def t_the_colours_follow_the_game(f):
+    """world_look_colours.py computes what the C# and the shader draw. A change of these lines there must be made in it too."""
+    want = ((LOOKS, "o[i] = 1f - share + share * rock[i] / Mathf.Max(0.02f, range.stats.mean[i]);"),
+            (LOOKS, "t[i] = 1f - mix + mix * tint[i] / Mathf.Max(0.02f, m[i]);"),
+            (LOOKS, 'share = rock != null ? node.Num("rockMix", 0.7f) : look["relief"].Num("groundTone");'),
+            ("RM_WorldLookGround.frag.glsl", "float rock = smoothstep(0.40, 0.72, amount);"),
+            ("RM_WorldLookGround.frag.glsl", "al *= 1.0 - woods * (1.0 - bare * smoothstep(0.75, 1.15, amount * (0.35 + pic.a)));"),
+            ("RM_WorldLookGround.frag.glsl", "return smoothstep(uMaterial._Relief.z, uMaterial._Relief.w, amount * (1.0 + uMaterial._Relief.x * (height - 0.5) * 2.0)) * uMaterial._Relief.y;"),
+            ("RM_WorldLookGround.frag.glsl", "img = mix(img, pic.rgb * tone, al);"),
+            ("RM_WorldLookShared.glsl", "c *= mix(dark.rgb, toned, smoothstep(0.08, 0.52, lookLum(c)));"),
+            ("RM_WorldLookShared.glsl", "c = max((g + (c - g) * grade.x - 0.5) * grade.y + 0.5, 0.0) * grade.w;"))
+    bad = ["%s no longer holds %r: bring world_look_colours.py in step" % w for w in want if w[1] not in f[w[0]]]
+    known = ((50, 2.6772, -79.7751), (50, 0, -82.7485), 2.0425), ((50, 2.5, 0), (73, 25, -18), 27.1492), ((22.7233, 20.0904, -46.694), (23.0331, 14.973, -42.5619), 2.0373)
+    bad += ["the distance of %s and %s is %.4f, not %.4f" % (a, b, colours.apart(a, b), d) for a, b, d in known if abs(colours.apart(a, b) - d) > 1e-3]     # Sharma, Wu, Dalal 2005
     return bad
 
 
@@ -648,7 +676,9 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_shader_gets_its_numbers, "defs", "RM_WorldLookSea.frag.glsl", "RM_WorldLookSeas.frag.glsl"),
     (t_every_ground_has_a_colour, "looks", '<biome def="RM_TheForge"', '<biome def="RM_TheForges"'),
     (t_every_ground_has_a_colour, "looks", re.compile(r' *<biome def="RM_TheForge"[^/]*/>\n'), ""),
-    (t_every_ground_has_a_colour, "looks", re.compile(r'<biome def="RM_TheForge" colour="[^"]*"/>'), '<biome def="RM_TheForge"/>'),
+    (t_every_ground_has_a_colour, "looks", re.compile(r'<biome def="RM_TheForge" colour="[^"]*"'), '<biome def="RM_TheForge"'),
+    (t_the_colours_follow_the_game, LOOKS, "1f - share + share * rock[i]", "1f - share + 0.5f * share * rock[i]"),
+    (t_the_colours_follow_the_game, "RM_WorldLookGround.frag.glsl", "smoothstep(0.40, 0.72, amount)", "smoothstep(0.20, 0.72, amount)"),
     (t_only_the_chosen_look_is_loaded, LOOKS, "UnityEngine.Object.Destroy(p.tex)", "p.stats = null"),
     (t_only_the_chosen_look_is_loaded, LOOK, "if (!floor && look == null) RM_WorldLooks.Leave();", ""),
     (t_landforms_are_the_sheets, "sheets", '"cell": 3', '"cell": 16'),
@@ -662,6 +692,42 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_pictures_stand_upright, LOOKS, "e2 = -e2;", ""),
     (t_no_look_no_hole, LOOK, "RM_WorldLooks.Fail(e); yield break;", "yield break;"),
 )
+
+
+def same_rock(look, one, two):
+    """The planted fault: in this look the first biome takes the rock of the second."""
+    def plant(text):
+        head, tail = text.split('<look key="%s"' % look, 1)
+        row = lambda b: re.search(r'<biome def="%s"[^>]*/>' % b, tail).group(0)
+        rock = re.search(r' rock="[^"]*" rockMix="[^"]*"', row(two)).group(0)
+        return head + '<look key="%s"' % look + tail.replace(row(one), re.sub(r' rock="[^"]*" rockMix="[^"]*"', rock, row(one)), 1)
+    return plant
+
+
+APART = (  # (what is planted, the change of looks.xml, what the check must say)
+    ("the Blue Desert and the Umbra with one rock", same_rock("Orbit", "RM_BlueDesert", "RUT_Umbra"), ("Orbit: RM_BlueDesert and RUT_Umbra look alike on mountains", "on large hills")),
+    ("the same in the chart", same_rock("Chart", "RM_BlueDesert", "RUT_Umbra"), ("Chart: RM_BlueDesert and RUT_Umbra look alike on mountains",)),
+    ("the Long Shade in the rock of the Stillsand", same_rock("Relief", "RM_LongShade", "RM_Stillsand"), ("Relief: RM_LongShade and RM_Stillsand look alike on large hills",)),
+    ("the Umbra on the ground of the Blue Desert", lambda s: s.replace('<biome def="RUT_Umbra"', '<biome def="RUT_Umbra" tint="85,128,158" mix="1"', 1),
+     ("Orbit: RM_BlueDesert and RUT_Umbra look alike on flat land",)),
+    ("the Sump of 2026-12-30 beside the Abyss, two dark grounds 9.2 apart", lambda s: s.replace(' tint="158,126,84" mix="0.5"', "", 1),
+     ("Relief: RM_Abyss and RM_TheSump look alike on flat land",)),
+    ("the Rust Cathedral in the rock of the Contagion, which it does not touch", same_rock("Orbit", "RM_RustCathedral", "RM_Contagion"), ()),
+)
+
+
+def t_look_alikes_are_seen(f):
+    """Two biomes that touch and share a rock or a ground are reported by name; two that never touch may share one."""
+    bad = []
+    for what, plant, said in APART:
+        looks = plant(f["looks"])
+        if looks == f["looks"]:
+            bad.append("%s: the fault changes nothing, update it" % what)
+        got = t_two_biomes_that_touch_are_told_apart(dict(f, looks=looks))
+        bad += ["%s: nothing says %r" % (what, w) for w in said if not any(w in g for g in got)]
+        if not said and got:
+            bad.append("%s: reported (%s)" % (what, got[0]))
+    return bad
 
 
 def t_weave_is_seen():
@@ -700,17 +766,17 @@ def t_live_proof_exits_unmeasured():
         pass
 
     class FakeTile:
-        __slots__ = ("biome",)
+        __slots__ = ("biome", "hills")
 
         def __init__(self, biome):
-            self.biome = biome
+            self.biome, self.hills = biome, 1
 
         def line(self):
             return self.biome
 
     def run_case(name, *, enter_err=None, info_err=None, look_err=None, world_err=None,
                  choose_err_on=None, restore_err=None, tile_count=12000, biomes=None,
-                 extra_args=(), expect_rc=2, expect_restore=None):
+                 extra_args=(), expect_rc=2, expect_restore=None, near=lambda t: ()):
         chosen = ["LowSun"]
         choose_calls = []
         biomes = biomes or {}
@@ -773,8 +839,10 @@ def t_live_proof_exits_unmeasured():
 
         saved_game = sys.modules.get("game")
         saved_argv = sys.argv
-        saved_sleep, saved_change, saved_middle, saved_weave = mod.time.sleep, mod.change, mod.middle, mod.weave
+        saved_sleep, saved_change, saved_middle, saved_weave, saved_planet = mod.time.sleep, mod.change, mod.middle, mod.weave, mod.of_planet
         try:
+            if near is not None:                          # None: a planet of a size whose neighbours nobody exported
+                mod.of_planet = lambda tiles: (types.SimpleNamespace(tiles=tiles, near=near), ("RM_TheScald",))
             sys.modules["game"] = fake_game
             mod.time.sleep = lambda _s: None
             mod.change = lambda _a, _b, _p=0.5: 10.0
@@ -796,7 +864,7 @@ def t_live_proof_exits_unmeasured():
             return "%s crashed with %s: %s" % (name, type(e).__name__, e)
         finally:
             sys.argv = saved_argv
-            mod.time.sleep, mod.change, mod.middle, mod.weave = saved_sleep, saved_change, saved_middle, saved_weave
+            mod.time.sleep, mod.change, mod.middle, mod.weave, mod.of_planet = saved_sleep, saved_change, saved_middle, saved_weave, saved_planet
             if saved_game is None:
                 sys.modules.pop("game", None)
             else:
@@ -811,6 +879,9 @@ def t_live_proof_exits_unmeasured():
         run_case("planet-without-places", tile_count=12000, biomes={}),
         run_case("mid-run-disconnect", biomes=our_planet, choose_err_on="Orbit", restore_err="bridge closed"),
         run_case("happy-path-restores-choice", biomes=our_planet, expect_rc=0, expect_restore=True),
+        run_case("planet-of-an-unknown-size", biomes=our_planet, near=None, expect_restore=True),
+        run_case("a-pair-that-is-not-listed", biomes=our_planet, near=lambda t: (t - 1, t + 1) if t == 11922 else (11922,) if abs(t - 11922) == 1 else (), expect_rc=1),
+        run_case("pictures-of-a-border", biomes=our_planet, near=lambda t: (t + 1,), extra_args=("--borders", "17"), expect_rc=0, expect_restore=True),
         run_case("stay-keeps-last-look", biomes=our_planet, extra_args=("--stay",), expect_rc=0, expect_restore=False),
     )
     return [err for err in cases if err]
@@ -819,11 +890,16 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_table_reads_the_shipped_files, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
-              t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
+              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_weave_is_seen", w) for w in t_weave_is_seen()]
            + [("t_live_proof_exits_unmeasured", w) for w in t_live_proof_exits_unmeasured()])
+    if pictures():
+        said = t_two_biomes_that_touch_are_told_apart(f)
+        bad += [("t_two_biomes_that_touch_are_told_apart", w) for w in said] + ([("t_look_alikes_are_seen", w) for w in t_look_alikes_are_seen(f)] if not said else [])
+    else:
+        print("t_two_biomes_that_touch_are_told_apart: UNMEASURED: no picture on disk (a slim clone: scratch_clone.py shape . --media src/RimMandrake/BiomesShell)")
     said = t_pictures_can_be_read()
     bad += [("t_pictures_can_be_read", w) for w in said if not w.startswith("UNMEASURED")]
     for w in said:
@@ -838,7 +914,7 @@ def main():
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 4, len(MUTANTS)))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 6, len(MUTANTS) + len(APART)))
     return 1 if bad else 0
 
 

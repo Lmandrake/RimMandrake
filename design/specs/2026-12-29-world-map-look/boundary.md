@@ -3,7 +3,7 @@
 Code: `src/RimMandrake/BiomesShell/Source/RM_WorldLooks.cs`, `RM_WorldLookTable.cs`, `RM_WorldLookPaths.cs` and `RM_WorldLookNames.cs` beside it,
 `src/RimMandrake/BiomesShell/WorldLooks/looks.xml`, `src/RimMandrake/TerminalBiomes/1.7/Shaders/RM_WorldLook*.glsl`,
 `src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldLooks.xml`, `ship_world_looks` in `src/RimMandrake/Utils/biomes_compose.py`,
-`src/RimMandrake/BiomesShell/prove_world_map_looks_live.py`.
+`src/RimMandrake/BiomesShell/prove_world_map_looks_live.py`, `src/RimMandrake/BiomesShell/world_look_colours.py`.
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_world_map_looks.py`.
 Live proof and pictures: `python3 src/RimMandrake/BiomesShell/prove_world_map_looks_live.py` (it needs a game with pictures, held by the caller).
 The pictures and how they are made: `TEXTURES.md` in this folder. The first study: `NOTES.md`.
@@ -22,6 +22,11 @@ decide now? They're absolutely breathtaking and I would love to see you try."
   where the sun of the planet stands on the other side. Near the poles north turns quickly: from about latitude 65 a picture may lean by up to 20 degrees at
   the middle of the view, and more at its edge. A landform leans by 6 degrees at most; a form of the coast turns its foot to the sea.
 - The layers of the game for hills, roads, rivers and mapped landmarks still build. Their meshes are not drawn while a look is chosen.
+- The rock of hills and mountains is one picture for all biomes, so there only its colour says which biome it is. Each biome has its own `rock` in
+  each look: the colour of its land, as stone. The user, 2026-12-30, on the border of the Blue Desert and the Auroral Umbra: "I wouldn't be able to
+  tell a difference. [...] Probably don't want to surprise the player with the biome they're landing in."
+- `touching_biomes.json` in this folder lists the 98 pairs of land biomes that touch on the painted planet, with the borders of each on flat land, small
+  hills, large hills and mountains. After a repaint of the planet, write it again: `world_look_colours.py --touch <dump of the planet>`.
 - Roads and rivers have a least width in pixels, so they stay readable, and thin, when the whole globe is seen.
 - From orbit (from about 290 of camera distance on a screen 1840 pixels high, whole at 480) a picture of the ground is so small that a hundred repeats
   of it are in view. There each stretch of land takes another part of its picture, the drawing of flat ground fades by `orbitCalm`, its light and dark
@@ -76,6 +81,13 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - **every-number-is-there.** Each number that the C# needs of a look stands in each look.
 - **every-shader-gets-its-numbers.** Each ShaderDef names files that exist, and the C# sets each field and picture that a shader of the looks declares.
 - **every-ground-has-a-colour.** Each biome of ours has a row in each look, with a colour, so a biome without a picture is drawn in its own colour.
+- **two-biomes-that-touch-are-told-apart.** In each look, on each kind of ground on which two land biomes meet, the colours that they show lie at least
+  8.5 apart (CIEDE2000) where both wear the shared rock, and 5.5 on flat land and in woods, where each also has a drawing of its own.
+  `world_look_colours.py` computes the colour as the game does. The floors come from pictures of borders: the Blue Desert and the Umbra, which the
+  user could not tell apart, stood at 0.4 on mountains and 3.5 on hills; pairs at 7.9 and 8.1 on rock still ran together, and pairs from 8.6 up did not. Two dark
+  grounds (both under lightness 45, not woods) need 11, for the haze and the night take most of what is left: the Abyss and the Sump ran together in
+  the game at 7.5 and 9.2. The model leaves out coloured shadows, haze banks and the night, so look at a changed border in the game as well.
+- **the-colours-follow-the-game.** The lines of the C# and of the shaders that `world_look_colours.py` repeats stand there unchanged.
 - **only-the-chosen-look-is-loaded.** No picture of a look ships under `Textures/`. Leaving a look destroys its pictures and materials.
 - **landforms-are-the-sheets.** `landforms.xml` holds each cell of `landform_sheets.json`, and no cell outside a sheet.
 - **pictures-can-be-read.** Each picture that ships is DXT1 or DXT5 with its small copies, and the mean colour that the C# reads is the
@@ -87,6 +99,8 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - Live: **no-weave-from-orbit.** From orbit no ground repeats tile by tile like cloth. `weave()` of the live proof reads the median repeat of the
   picture at 0.6 to 1.9 tile widths, 0 to 1: with the old fault 0.39, 0.30, 0.42, 0.35 (From orbit, Low sun, Painted relief, chart: FAIL), after the
   repair 0.00, 0.08, 0.11, 0.16 (PASS at 0.22 and less). Offline, `selftest_divinginteraction_fuzz.py --fuzz-only sphere` holds the rule of the two layers.
+- Live: **the-list-of-pairs-is-this-planet.** Each two land biomes that touch on the loaded planet stand in `touching_biomes.json`, on each kind of
+  ground on which they meet. `--borders` of the live proof takes pictures of named borders; the eye decides, a distance is no proof.
 - Live: **the-world-is-only-read.** Tiles, links and landmarks are the same after each look as before.
 - Live: **at-once-and-back.** Each look draws on the open globe without a restart, and the choice Today brings the old picture back with no
   picture of a look left in memory (the middle
