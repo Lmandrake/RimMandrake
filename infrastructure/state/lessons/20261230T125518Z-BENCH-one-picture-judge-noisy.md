@@ -1,0 +1,2 @@
+One Gemini read of picture_judge.py is noisy: on 2026-12-30 two nearly equal picture sets of the Twilight Sea got YES YES YES NO and then NO NO NO NO. A single read near the line decides nothing. Ask the same question at least twice on the same pictures; act on a remark that two reads share, and keep the job's own question word for word beside any stricter one.
+home: skills/generating-rimworld-sprites
