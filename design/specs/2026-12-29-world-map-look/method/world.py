@@ -31,7 +31,7 @@ for l in open(REPO+'/world/map_table/dec29b.jsonl'):
     for t,(a,b) in (d.get('tiles') or {}).items() if isinstance(d.get('tiles'),dict) else []:
         t=int(t); p=b.split('|'); W['biome'][t]=p[1]; W['hil'][t]=int(p[3])
         for kind,fi in (('River',9),('Road',10)):
-            W[kind]=[x for x in W[kind] if t not in x[:2]]+[(t,int(q.split(':')[0]),q.split(':')[1]) for q in p[fi].split(';') if q]+[x for x in W[kind] if t in x[:2] and any(q.split(':')[0]==str(x[0]+x[1]-t) for q in p[fi].split(';') if q)]
+            W[kind]=[x for x in W[kind] if t not in x[:2]]+[(t,int(q.split(':')[0]),q.split(':')[1]) for q in p[fi].split(';') if q]
         if not p[12]: W['landmarks']=[x for x in W['landmarks'] if x['tile']!=t]
 for kind in('River','Road'): W[kind]=list({tuple(sorted(x[:2])):(min(x[:2]),max(x[:2]),x[2]) for x in W[kind]}.values()); print(kind,len(W[kind]))
 pickle.dump(W,open('world.pkl','wb'))

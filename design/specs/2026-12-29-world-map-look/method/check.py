@@ -13,9 +13,16 @@ def patch(a):  # spread of the brightness of 16 x 16 blocks, in levels: over abo
 bad = 0
 for look in sys.argv[1:]:
     for p in sorted(glob.glob(OUT+look+'/**/*.dds', recursive=True)):
-        rel = os.path.relpath(p, OUT+look)[:-4]; h = open(p, 'rb').read(128); hh, ww = struct.unpack('<II', h[12:20]); mips = struct.unpack('<I', h[28:32])[0]
-        a = np.asarray(Image.open(p).convert('RGBA'))[::-1]; m = np.asarray(Image.open(f'{W}/ship/{look}/{rel}.png').convert('RGBA')); w = (m[..., 3:].astype(np.float32)/255 if 'Landforms' in rel else 1.)
-        err = lambda x: 10*np.log10(255**2/np.mean(((x[..., :3].astype(np.float32)-m[..., :3])*w)**2)); q, f = err(a), err(a[::-1])
+        rel = os.path.relpath(p, OUT+look)[:-4]
+        with open(p, 'rb') as fh: h = fh.read(128)
+        hh, ww = struct.unpack('<II', h[12:20]); mips = struct.unpack('<I', h[28:32])[0]
+        if (ww, hh) != (2048, 2048):
+            bad = 1; print(f'{look:7}{rel:34}{ww}x{hh} mips {mips} <-- WRONG'); continue
+        a = np.asarray(Image.open(p).convert('RGBA'))[::-1]; m = np.asarray(Image.open(f'{W}/ship/{look}/{rel}.png').convert('RGBA'))
+        if a.shape != m.shape:
+            bad = 1; print(f'{look:7}{rel:34}{ww}x{hh} mips {mips} master {m.shape[1]}x{m.shape[0]} <-- WRONG'); continue
+        w = (m[..., 3:].astype(np.float32)/255 if 'Landforms' in rel else 1.)
+        err = lambda x: 10*np.log10(255**2/max(float(np.mean(((x[..., :3].astype(np.float32)-m[..., :3])*w)**2)), 1e-12)); q, f = err(a), err(a[::-1])
         s, c = (0, 0) if 'Landforms' in rel else (seam(a), patch(a)); r = (ww, hh, mips) != (2048, 2048, 12) or q < f or s > 1.6; bad |= r
         print(f'{look:7}{rel:34}{ww}x{hh} mips {mips} match {q:4.1f} dB seam {s:4.2f} patches {c:4.1f}', '<-- WRONG' if r else '')
 sys.exit(int(bad))
