@@ -1,0 +1,3 @@
+A look-ahead limiter that ends its smoothed envelope with max(smooth, instantaneous) is a hard clipper: every peak above the smooth curve is cut flat, and its own true-peak check still passes (GeminiAudio-20261219T021100Z/master_mix_bank.py, run 2-3 times over the same files; six roster clips). Do not reuse that script for new sound; make the gain from a minimum hold smoothed by a window no wider than the hold, and judge the output with Utils/sound/trial.py faults(), not with a peak reading. ./sound add does not look for clipping.
+item: RIMMANDRAKE_REPLACE_THE_SIX_CLIPPED_SOUND_FILES_THAT_WAIT_TO
+home: design/specs/2026-12-19-sound-roster/boundary.md
