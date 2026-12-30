@@ -52,9 +52,16 @@ by `open_front.py --no-raise` against `open_front.py` (section LIVE).
 - **open-front-picks-the-opener.** The opener of each kind of target is as ACCEPTS says. Chrome always opens a new
   window, never Edge. A bad web address, a missing path, or a folder for an opener other than Explorer is refused, and
   nothing starts.
-- **open-front-four-answers.** Exit 0 opened and in front; 1 opened and measured NOT IN FRONT; 2 COULD NOT OPEN (no
-  such path, no Windows path, the start failed); 3 COULD NOT LOOK (no window of it seen, or no answer from PowerShell).
-  The line names the case and the window.
+- **open-front-four-answers.** Exit 0 opened, wholly on a screen and in front; 1 opened and measured NOT IN FRONT or
+  NOT WHOLLY ON THE SCREEN; 2 COULD NOT OPEN (no such path, no Windows path, the start failed); 3 COULD NOT LOOK (no
+  window of it seen, the window not measured, or no answer from PowerShell). The line names the case and the window.
+- **open-front-keeps-the-window-on-the-screen.** The window and the work area of its screen are read in real pixels.
+  A window that is partly outside that work area, or under half of its height, is moved to the right half of the work
+  area (the whole work area when a half is narrower than 1280 pixels) and measured again; the line says from where to
+  where. IN FRONT is never said of a window that was not measured wholly inside the work area, except a maximized one.
+  `--no-raise` moves nothing.
+- **open-front-leaves-a-well-placed-window.** A window wholly inside the work area and at least half its height, and a
+  maximized window, is not moved or resized.
 - **open-front-keeps-unparsed-diagnostics.** When PowerShell exits without an answer on stdout, the verdict names
   its exit code and keeps the complete diagnostic text from stdout and stderr. Leading and trailing whitespace may
   be removed. An answer on stdout can be read when PowerShell also prints to stderr.

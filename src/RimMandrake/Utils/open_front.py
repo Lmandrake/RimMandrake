@@ -18,16 +18,23 @@ chrome.exe, show.sh), pages_open.py --show (Chrome), art/review_queue.py (a revi
      reuses its window); when none comes, a window already on screen with the hint (the same thing shown again);
   4. brings that window to the front: the plain call, then an Alt tap (which gives this process the right to set the
      foreground), then a thread attach - the same three steps that launch_behind.py measured;
-  5. reads the foreground again and prints one JSON line.
+  5. reads the foreground, the window's rectangle and the work area of its screen, in real pixels, and prints one
+     JSON line.
+A window that stands partly outside that work area, or covers less than half of its height, is then moved by a second
+PowerShell run: to the right half of the work area (the Conductor's terminal stands at the lower left), or the whole
+work area when a half is narrower than HALF_MIN_W. It is measured again. A window that stands well is not touched.
+(2026-12-30: Chrome put a page almost wholly below the screen and the answer still said IN FRONT.)
 
     open_front.py [--with default|chrome|typora|explorer] [--no-raise] TARGET...
         TARGET: a WSL path, a Windows path (D:\...), or a web address.
         default opener: .md -> Typora, .html/.htm/web address -> chrome.exe, a folder -> Explorer, another file -> its
         Windows default viewer. --with explorer on a file opens its folder with the file selected.
-        --no-raise: start it as a bare Start-Process does and only measure where its window lands (the cause).
+        --no-raise: start it as a bare Start-Process does and only measure where its window lands (the cause); it
+        moves nothing.
 
-Exit (the worst over the targets): 0 opened and in front; 1 opened, and measured NOT in front; 2 could not open (no
-such path, no Windows path, the start failed); 3 COULD NOT LOOK (no window of it seen, PowerShell gave no answer).
+Exit (the worst over the targets): 0 opened, wholly on a screen and in front; 1 opened, and measured NOT in front or
+NOT WHOLLY ON THE SCREEN; 2 could not open (no such path, no Windows path, the start failed); 3 COULD NOT LOOK (no
+window of it seen, the window could not be measured, PowerShell gave no answer).
 
 WAIT_S 30: danger, an opener that waits for ever for a window that never comes (a viewer that fails to start). The
 slowest start measured was a cold viewer of a few seconds; 30 s is past 10 x that. The poll ends at the window.
@@ -51,6 +58,9 @@ APPS = ("default", "chrome", "typora", "explorer")
 # The process that owns each opener's window. The default viewer is any process: its window is found by its title.
 PROCS = {"chrome": ["chrome"], "typora": ["Typora"], "explorer": ["explorer"], "default": []}
 IN_FRONT = ("already", "plain", "alt", "attach")
+# The least width, in real pixels, of a half of the work area that a page is put in; a narrower half reads badly, so the
+# window then takes the whole work area. Both screens of Archmagi (3840 and 2560 wide) take the half.
+HALF_MIN_W = 1280
 
 # C# 5: Windows PowerShell 5.1 compiles Add-Type with the old compiler (no interpolation, no => members).
 CS = r'''
@@ -79,6 +89,46 @@ public static class RmFront {
   [DllImport("user32.dll")] static extern bool AttachThreadInput(uint a, uint b, bool at);
   [DllImport("user32.dll")] static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
   [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int l, t, r, b; }
+  [StructLayout(LayoutKind.Sequential)] public struct MONITORINFO { public int cb; public RECT mon; public RECT work; public uint flags; }
+  [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
+  [DllImport("user32.dll")] static extern bool SetProcessDpiAwarenessContext(IntPtr c);
+  [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr h);
+  [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+  [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h, int a, out RECT v, int sz);
+  [DllImport("user32.dll")] static extern IntPtr MonitorFromWindow(IntPtr h, uint flags);
+  [DllImport("user32.dll")] static extern bool GetMonitorInfo(IntPtr m, ref MONITORINFO i);
+  [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
+
+  // Real pixels on every screen. SetProcessDPIAware alone reads a screen scaled unlike the first one in the first
+  // one's units (measured on Archmagi 2026-12-30), so the per-monitor call comes first.
+  public static void Aware() {
+    bool ok = false;
+    try { ok = SetProcessDpiAwarenessContext(new IntPtr(-4)); } catch { }
+    if (!ok) SetProcessDPIAware();
+  }
+  // What he sees of a window: GetWindowRect adds an unseen resize border of some pixels on three sides.
+  static bool Seen(IntPtr h, out RECT v) {
+    try { if (DwmGetWindowAttribute(h, 9, out v, 16) == 0 && v.r > v.l) return true; } catch { }
+    return GetWindowRect(h, out v);
+  }
+  static string Box(RECT r) { return "[" + r.l + "," + r.t + "," + r.r + "," + r.b + "]"; }
+  // The window's rectangle and the work area of its screen (the nearest one when it is off every screen).
+  public static string Place(IntPtr h) {
+    RECT v; MONITORINFO mi = new MONITORINFO(); mi.cb = Marshal.SizeOf(typeof(MONITORINFO));
+    if (h == IntPtr.Zero || !IsWindow(h) || !Seen(h, out v) || !GetMonitorInfo(MonitorFromWindow(h, 2), ref mi))
+      return ",\"rect\":null,\"work\":null,\"zoomed\":false";
+    return ",\"rect\":" + Box(v) + ",\"work\":" + Box(mi.work) + ",\"zoomed\":" + (IsZoomed(h) ? "true" : "false");
+  }
+  // Puts what he sees of h at l,t,r,b, without taking or changing the focus or the z-order.
+  public static void Move(IntPtr h, int l, int t, int r, int b) {
+    if (IsIconic(h) || IsZoomed(h)) { ShowWindow(h, 9); Thread.Sleep(300); }
+    RECT w, v;
+    if (!GetWindowRect(h, out w) || !Seen(h, out v)) return;
+    SetWindowPos(h, IntPtr.Zero, l - (v.l - w.l), t - (v.t - w.t),
+      (r - l) + (v.l - w.l) + (w.r - v.r), (b - t) + (v.t - w.t) + (w.b - v.b), 0x14);
+  }
 
   static string Title(IntPtr h) { StringBuilder s = new StringBuilder(512); GetWindowText(h, s, 512); return s.ToString(); }
   static uint Pid(IntPtr h) { uint p; GetWindowThreadProcessId(h, out p); return p; }
@@ -179,13 +229,28 @@ def _ps_str(s):
     return "'" + s.replace("'", "''") + "'"
 
 
+# The head of each PowerShell text: the class, then real pixels before any window is read.
+def _head():
+    return ["$ProgressPreference = 'SilentlyContinue'; $ErrorActionPreference = 'Stop'",
+            "Add-Type -TypeDefinition @'\n%s\n'@" % CS,
+            "[RmFront]::Aware()"]
+
+
+def move_script(h, to):
+    """-> the PowerShell text that moves window h to `to` (left, top, right, bottom) and measures it again."""
+    return "\n".join(_head() + [
+        "[RmFront]::Move([IntPtr]%d, %d, %d, %d, %d)" % ((h,) + tuple(to)),
+        "Start-Sleep -Milliseconds 500",
+        "$h = [IntPtr]%d" % h,
+        "'{\"moved\":true' + [RmFront]::Place($h) + [RmFront]::Measure($h) + '}'",
+    ])
+
+
 def script(file, args, hint, procs, raise_=True, wait_s=WAIT_S):
     """-> the PowerShell text of one opening. file: what Start-Process starts; args: its argument list (a string, or
     ''); hint: text in the window's title ('' for none); procs: process names that own its window ([] for any)."""
     start = "Start-Process -FilePath %s" % _ps_str(file) + (" -ArgumentList %s" % _ps_str(args) if args else "")
-    return "\n".join([
-        "$ProgressPreference = 'SilentlyContinue'; $ErrorActionPreference = 'Stop'",
-        "Add-Type -TypeDefinition @'\n%s\n'@" % CS,
+    return "\n".join(_head() + [
         "$before = [RmFront]::Snapshot(%s); $fg0 = [RmFront]::Fg()" % _ps_str(hint or ""),
         "try { %s } catch { '{\"started\":false,\"error\":\"' + ($_.Exception.Message -replace '[\"\\\\]', ' ') + '\"}'; exit 0 }"
         % start,
@@ -196,7 +261,8 @@ def script(file, args, hint, procs, raise_=True, wait_s=WAIT_S):
         % ("$true" if raise_ else "$false"),
         "Start-Sleep -Milliseconds 300",
         "'{\"started\":true,\"window\":' + [RmFront]::Win($h) + ',\"new\":' + $isNew.ToString().ToLower() + "
-        "',\"raise\":\"' + $how + '\",\"waited_ms\":' + $waited + ',\"fg_before\":' + $fg0 + [RmFront]::Measure($h) + '}'",
+        "',\"raise\":\"' + $how + '\",\"waited_ms\":' + $waited + ',\"fg_before\":' + $fg0 + [RmFront]::Measure($h) "
+        "+ [RmFront]::Place($h) + '}'",
     ])
 
 
@@ -268,7 +334,8 @@ def plan(target, app=None, run=subprocess.run, exists=os.path.exists, isdir=os.p
 FAKE_ENV = "OPEN_FRONT_FAKE"
 # What the recorder answers in a test: an opening that came to the front.
 FAKE_ANSWER = json.dumps({"started": True, "window": {"h": 1, "pid": 1, "name": "fake", "title": "fake"}, "new": True,
-                          "raise": "plain", "waited_ms": 0, "fg_before": None, "fg": {"h": 1, "title": "fake"}})
+                          "raise": "plain", "waited_ms": 0, "fg_before": None, "fg": {"h": 1, "title": "fake"},
+                          "rect": [960, 0, 1920, 1040], "work": [0, 0, 1920, 1040], "zoomed": False})
 
 
 def recorder(path):
@@ -305,16 +372,44 @@ def script_of(argv):
     return base64.b64decode(argv[argv.index("-EncodedCommand") + 1]).decode("utf-16-le")
 
 
+def answer_of(stdout):
+    """-> the JSON answer of a PowerShell run (the last line that starts with a brace), or None."""
+    line = next((ln for ln in reversed((stdout or "").splitlines()) if ln.strip().startswith("{")), "")
+    try:
+        d = json.loads(line)
+    except ValueError:
+        return None
+    return d if isinstance(d, dict) else None
+
+
+def inside(rect, work):
+    return rect[0] >= work[0] and rect[1] >= work[1] and rect[2] <= work[2] and rect[3] <= work[3]
+
+
+def stands_well(rect, work):
+    """Wholly inside the work area, and at least half of its height."""
+    return inside(rect, work) and 2 * (rect[3] - rect[1]) >= work[3] - work[1]
+
+
+def home(work):
+    """-> where a badly placed window goes: the right half of the work area, or all of it when a half is too narrow."""
+    left, top, right, bottom = work
+    half = (right - left) // 2
+    return [left + half if half >= HALF_MIN_W else left, top, right, bottom]
+
+
+def _at(rect):
+    return "%d,%d %dx%d" % (rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1])
+
+
 def verdict(p, rc, stdout, stderr=""):
     """-> (exit, line) from the PowerShell answer. Four answers: in front, not in front, could not open, could not
     look."""
     what = "%s in %s" % (p["shown"], "its default viewer" if p["app"] == "default" else p["app"])
     if rc is None:
         return 3, "COULD NOT LOOK: %s: PowerShell did not run (%s)" % (what, stdout)
-    line = next((ln for ln in reversed((stdout or "").splitlines()) if ln.strip().startswith("{")), "")
-    try:
-        d = json.loads(line)
-    except ValueError:
+    d = answer_of(stdout)
+    if d is None:
         output = "\n".join(filter(None, ((stdout or "").strip(), (stderr or "").strip())))
         return 3, "COULD NOT LOOK: %s: no answer from PowerShell (exit %s): %s" % (what, rc, output)
     if not d.get("started"):
@@ -325,13 +420,26 @@ def verdict(p, rc, stdout, stderr=""):
             what, d.get("waited_ms", 0) // 1000)
     title = w.get("title", "")
     front = d.get("front", fg.get("h") == w.get("h"))
+    rect, work, was = d.get("rect"), d.get("work"), d.get("moved_from")
+    moved = ""
+    if was:
+        moved = "; a move was tried from %s" % _at(was) if not rect else (
+            "; a move from %s did not take" % _at(was) if rect == was else
+            "; moved from %s to %s" % (_at(was), _at(rect)))
+    if not rect or not work:
+        return 3, "OPENED %s; COULD NOT LOOK: its window %r could not be measured, so whether it stands on a screen is "\
+            "not known%s" % (what, title, moved)
+    # A maximized window is on its screen by Windows' own fit, whatever its frame reads.
+    if not d.get("zoomed") and not inside(rect, work):
+        return 1, "OPENED %s; NOT WHOLLY ON THE SCREEN: window %r stands at %s, the work area is %s%s" % (
+            what, title, _at(rect), _at(work), moved)
     if how == "not raised":
         return (0 if front else 1), "OPENED %s; not raised (--no-raise): its window %r is %s; in front: %r" % (
             what, title, "IN FRONT" if front else "NOT IN FRONT", fg.get("title", ""))
     if front:
         route = how if how in IN_FRONT else "measured"
-        return 0, "OPENED %s; IN FRONT (%s, window %r)" % (what, route, title)
-    return 1, "OPENED %s; NOT IN FRONT: window %r; in front: %r" % (what, title, fg.get("title", ""))
+        return 0, "OPENED %s; IN FRONT (%s, window %r)%s" % (what, route, title, moved)
+    return 1, "OPENED %s; NOT IN FRONT: window %r; in front: %r%s" % (what, title, fg.get("title", ""), moved)
 
 
 def open_front(target, app=None, raise_=True, run=None, wait_s=WAIT_S):
@@ -345,13 +453,26 @@ def open_front(target, app=None, raise_=True, run=None, wait_s=WAIT_S):
 def open_planned(p, raise_=True, run=None, wait_s=WAIT_S):
     """Open a plan made by plan() or by hand ({"app", "file", "args", "hint", "procs", "shown"})."""
     runner = _runner(run)
-    argv = ps_argv(script(p["file"], p["args"], p["hint"], p["procs"], raise_, wait_s))
+
+    def ps(text):
+        return runner(ps_argv(text), capture_output=True, text=True, timeout=wait_s + 60,
+                      cwd="/mnt/c" if os.path.isdir("/mnt/c") else None)
     try:
-        r = runner(argv, capture_output=True, text=True, timeout=wait_s + 60, cwd="/mnt/c" if os.path.isdir("/mnt/c")
-                   else None)
+        r = ps(script(p["file"], p["args"], p["hint"], p["procs"], raise_, wait_s))
     except (OSError, subprocess.SubprocessError) as e:
         return verdict(p, None, "%s: %s" % (type(e).__name__, e))
-    return verdict(p, r.returncode, r.stdout, r.stderr)
+    d = answer_of(r.stdout)
+    w, rect, work = (d or {}).get("window"), (d or {}).get("rect"), (d or {}).get("work")
+    if not (raise_ and w and rect and work) or d.get("zoomed") or stands_well(rect, work):
+        return verdict(p, r.returncode, r.stdout, r.stderr)
+    try:
+        after = answer_of(ps(move_script(int(w["h"]), home(work))).stdout) or {}
+    except (OSError, subprocess.SubprocessError):
+        after = {}
+    # After a move only the new reading counts: with none, the window is not measured.
+    d.update({"moved_from": rect, "rect": None, "work": None})
+    d.update({k: after[k] for k in ("rect", "work", "zoomed", "fg", "front") if k in after})
+    return verdict(p, r.returncode, json.dumps(d), r.stderr)
 
 
 def main(argv=None):

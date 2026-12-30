@@ -41,13 +41,21 @@ class Fake:
         return subprocess.CompletedProcess(argv, self.rc, stdout=out, stderr=self.stderr)
 
 
-def answer(how="alt", window=True, started=True, fg_same=True):
+# A 3840 x 2160 screen with its taskbar, as measured on Archmagi, and a window that stands well on it.
+WORK = [0, 0, 3840, 2064]
+WELL = [1920, 0, 3840, 2064]
+# Where Chrome put the page of 2026-12-30: almost wholly below the bottom edge.
+BELOW = [1964, 2040, 3622, 3990]
+
+
+def answer(how="alt", window=True, started=True, fg_same=True, rect=WELL, work=WORK, zoomed=False):
     w = {"h": 7, "pid": 9, "name": "Photos", "title": "RM_Oddu.png"} if window else None
     if not started:
         return {"started": False, "error": "This command cannot be run because the file was not found"}
     return {"started": True, "window": w, "new": True, "raise": how, "waited_ms": 1200,
             "fg_before": {"h": 3, "title": "CONDUCTOR"},
-            "fg": (w if fg_same and w else {"h": 3, "title": "CONDUCTOR"})}
+            "fg": (w if fg_same and w else {"h": 3, "title": "CONDUCTOR"}),
+            "rect": rect if w else None, "work": work if w else None, "zoomed": zoomed}
 
 
 def t_open_front_raises_the_window():
@@ -155,6 +163,84 @@ def t_open_front_text_stays_data():
     argv = O.ps_argv("x")
     check(argv[-2] == "-EncodedCommand" and O.script_of(argv) == "x",
           "open-front-text-stays-data (one -EncodedCommand: no shell parses a path)", argv[:4])
+
+
+class Seq:
+    """A fake PowerShell with one answer for each call, in order."""
+    def __init__(self, *answers):
+        self.calls, self.answers = [], list(answers)
+
+    def __call__(self, argv, **kw):
+        self.calls.append(argv)
+        a = self.answers.pop(0)
+        return subprocess.CompletedProcess(argv, 0, stdout=a if isinstance(a, str) else json.dumps(a) + "\n",
+                                           stderr="")
+
+
+def t_open_front_keeps_the_window_on_the_screen():
+    # open-front-keeps-the-window-on-the-screen
+    name = "open-front-keeps-the-window-on-the-screen"
+    p = O.plan_win("chrome", r"D:\x\b.html")
+    sc = O.script(p["file"], p["args"], p["hint"], p["procs"])
+    i_aware, i_snap = sc.find("[RmFront]::Aware()"), sc.find("[RmFront]::Snapshot(")
+    check(-1 < i_aware < i_snap and "SetProcessDPIAware()" in O.CS and "[RmFront]::Place($h)" in sc,
+          name + " (real pixels are asked for before any window is read, and the window is measured)", (i_aware, i_snap))
+    run = Seq(answer(rect=BELOW), answer(rect=WELL))
+    rc, line = O.open_planned(p, run=run)
+    mv = O.script_of(run.calls[-1]) or ""
+    check(len(run.calls) == 2 and "[RmFront]::Move([IntPtr]7, 1920, 0, 3840, 2064)" in mv
+          and -1 < mv.find("[RmFront]::Aware()") < mv.find("[RmFront]::Move(") < mv.find("[RmFront]::Place("),
+          name + " (a window below the screen is moved to the right half and measured again)", mv[-500:])
+    check(rc == 0 and "IN FRONT" in line and "moved from 1964,2040 1658x1950 to 1920,0 1920x2064" in line,
+          name + " (the answer says what was moved)", (rc, line))
+    for label, rect, to in (
+            ("a part stands outside at the right", [3000, 100, 4400, 1900], "1920, 0, 3840, 2064"),
+            ("less than half of the work area's height", [100, 100, 1700, 1100], "1920, 0, 3840, 2064")):
+        run = Seq(answer(rect=rect), answer(rect=WELL))
+        O.open_planned(p, run=run)
+        check(len(run.calls) == 2 and to in (O.script_of(run.calls[-1]) or ""), name + " (%s: moved)" % label,
+              len(run.calls))
+    small = [0, 0, 1920, 1040]
+    run = Seq(answer(rect=[0, 900, 1200, 1900], work=small), answer(rect=small, work=small))
+    O.open_planned(p, run=run)
+    check("[RmFront]::Move([IntPtr]7, 0, 0, 1920, 1040)" in (O.script_of(run.calls[-1]) or ""),
+          name + " (a screen too narrow to halve: the whole work area)", run.calls[-1:])
+    second = [3840, 0, 6400, 1344]
+    run = Seq(answer(rect=[3900, 1300, 5000, 2300], work=second), answer(rect=[5120, 0, 6400, 1344], work=second))
+    O.open_planned(p, run=run)
+    check("[RmFront]::Move([IntPtr]7, 5120, 0, 6400, 1344)" in (O.script_of(run.calls[-1]) or ""),
+          name + " (the work area of the window's own screen)", run.calls[-1:])
+    run = Seq(answer(rect=BELOW), answer(rect=BELOW))
+    rc, line = O.open_planned(p, run=run)
+    check(rc == 1 and "NOT WHOLLY ON THE SCREEN" in line and "IN FRONT" not in line and len(run.calls) == 2,
+          name + " (a move that did not take is never IN FRONT)", (rc, line))
+    for label, bad in (("no rectangle", answer(rect=None)), ("no work area", answer(work=None))):
+        run = Seq(bad)
+        rc, line = O.open_planned(p, run=run)
+        check(rc == 3 and "COULD NOT LOOK" in line and "IN FRONT" not in line and len(run.calls) == 1,
+              name + " (%s: COULD NOT LOOK)" % label, (rc, line))
+    for label, second_answer in (("no answer", "#< CLIXML garbage"), ("the window is gone", answer(rect=None))):
+        rc, line = O.open_planned(p, run=Seq(answer(rect=BELOW), second_answer))
+        check(rc == 3 and "COULD NOT LOOK" in line and "IN FRONT" not in line and "a move was tried" in line,
+              name + " (after the move, %s: COULD NOT LOOK)" % label, (rc, line))
+    run = Seq(answer("not raised", rect=BELOW))
+    rc, line = O.open_planned(p, raise_=False, run=run)
+    check(rc == 1 and "NOT WHOLLY ON THE SCREEN" in line and len(run.calls) == 1,
+          name + " (--no-raise moves nothing and still never says IN FRONT)", (rc, line, len(run.calls)))
+
+
+def t_open_front_leaves_a_well_placed_window():
+    # open-front-leaves-a-well-placed-window
+    name = "open-front-leaves-a-well-placed-window"
+    p = O.plan_win("default", r"D:\x\a.png")
+    for label, kw in (("wholly inside, over half the height", {"rect": [100, 500, 1800, 2000]}),
+                      ("exactly the work area", {"rect": WORK}),
+                      ("exactly half the height", {"rect": [0, 0, 900, 1032]}),
+                      ("maximized", {"rect": [-11, -11, 3851, 2075], "zoomed": True})):
+        run = Seq(answer(**kw))
+        rc, line = O.open_planned(p, run=run)
+        check(rc == 0 and "IN FRONT" in line and "moved" not in line and len(run.calls) == 1,
+              name + " (%s: stays where he put it)" % label, (rc, line, len(run.calls)))
 
 
 def t_open_front_never_opens_under_test():
@@ -276,6 +362,7 @@ def t_every_opener_goes_through_open_front():
 def main():
     for t in (t_open_front_raises_the_window, t_open_front_picks_the_opener, t_open_front_four_answers,
               t_open_front_keeps_unparsed_diagnostics, t_open_front_text_stays_data,
+              t_open_front_keeps_the_window_on_the_screen, t_open_front_leaves_a_well_placed_window,
               t_open_front_never_opens_under_test, t_every_opener_goes_through_open_front):
         try:
             t()
