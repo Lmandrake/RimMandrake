@@ -1,0 +1,54 @@
+# Boundary for the looks of the world map: today's look and four painted ones, one choice in Mod Settings
+
+Code: `src/RimMandrake/BiomesShell/Source/RM_WorldLooks.cs`, `RM_WorldLookTable.cs` and `RM_WorldLookPaths.cs` beside it,
+`src/RimMandrake/BiomesShell/WorldLooks/looks.xml`, `src/RimMandrake/TerminalBiomes/1.7/Shaders/RM_WorldLook*.glsl`,
+`src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldLooks.xml`, `ship_world_looks` in `src/RimMandrake/Utils/biomes_compose.py`.
+Selftest: `python3 src/RimMandrake/BiomesShell/selftest_world_map_looks.py`.
+Live proof and pictures: `python3 src/RimMandrake/BiomesShell/prove_world_map_looks_live.py` (it needs a game with pictures, held by the caller).
+The pictures and how they are made: `TEXTURES.md` in this folder. The first study: `NOTES.md`.
+
+The user, 2026-12-29: "For the World Map textures, how difficult would it be to make these settings in the game rather than having to
+decide now? They're absolutely breathtaking and I would love to see you try."
+
+## How it works
+
+- RimWorld 1.7 compiles the GLSL files of a mod, so the looks need no asset bundle. RimWorld 1.6 cannot, and keeps today's look.
+- A look is a `<look>` block of `looks.xml` and a folder of pictures. The C# and the shaders are one for all looks.
+- The ground is one mesh of triangles between the centres of three tiles that touch. Each vertex carries the shares of the biomes, of
+  the sea and of the high ground. The shaders decide the border from these shares, a noise and the pictures, so no border follows a hex.
+- The planet is covered by 72 flat charts that melt into each other. On each chart the sun stands on the side from which the pictures of
+  the ranges are lit.
+- The layers of the game for hills, roads, rivers and mapped landmarks still build. Their meshes are not drawn while a look is chosen.
+- `Textures/World/Looks` of the repo ships as `WorldLooks/<Look>/` of the mod, outside `Textures/`: the game takes in each file of a
+  `Textures/` folder at start. `landform_sheets.json` ships as `WorldLooks/landforms.xml`.
+
+## ACCEPTS
+
+- Mod Settings of Baroque Biomes, "World map look": `worldMapLook` = `Today` or the key of a look. It ships as `Orbit`: a judge that did not
+  make its live pictures called them close to the painting.
+- `RM_WorldLooks.Choose(key)`, `Reload("true|false")` and `Info()` by the bridge (`jawa/static_call`).
+- A biome of another mod: it takes the ground of `RM_Rockland` in the mean colour of its own world picture.
+- A landmark of another mod: it keeps its own icon.
+
+## DOES NOT SURVIVE
+
+- RimWorld 1.6: the four looks are grey in Mod Settings.
+- A look with no `Hills`, `Mountains` or `Ground/RM_Rockland` picture cannot be drawn: today's look stays, with one error that names the file.
+
+## PROMISES
+
+- **one-choice-of-five.** The page offers today's look and each look of the table; the choice is saved, reset, part of the redraw key, and
+  applied when it is clicked. A look that this game or this build cannot draw is grey and cannot be chosen.
+- **a-look-is-data.** No key of a look stands in the C# except the shipped default.
+- **every-number-is-there.** Each number that the C# needs of a look stands in each look.
+- **every-shader-gets-its-numbers.** Each ShaderDef names files that exist, and the C# sets each field and picture that a shader of the looks declares.
+- **every-ground-has-a-colour.** Each biome of ours has a row in each look, with a colour, so a biome without a picture is drawn in its own colour.
+- **only-the-chosen-look-is-loaded.** No picture of a look ships under `Textures/`. Leaving a look destroys its pictures and materials.
+- **landforms-are-the-sheets.** `landforms.xml` holds each cell of `landform_sheets.json`, and no cell outside a sheet.
+- **pictures-can-be-read.** Each picture that ships is DXT1 or DXT5 with its small copies, and the mean colour that the C# reads is the
+  mean colour that another reader finds.
+- **no-look-no-hole.** A look that fails gives today's look back, and says which.
+- **dll-built-from-source.** The committed DLL is built from these sources.
+- Live: **the-world-is-only-read.** Tiles, links and landmarks are the same after each look as before.
+- Live: **at-once-and-back.** Each look draws on the open globe without a restart, and the choice Today brings the old picture back with no
+  picture of a look left in memory.

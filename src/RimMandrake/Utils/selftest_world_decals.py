@@ -167,7 +167,7 @@ def check_source(mod, look, dec, proj):
     if '<Compile Include="RM_WorldDecals.cs" />' not in proj:
         errs.append("csproj does not compile RM_WorldDecals.cs")
     wrap = look.split("static IEnumerable Wrap", 1)[-1].split("static List<LayerSubMesh> SubMeshes", 1)[0]
-    if not re.search(r"if \(RM_BiomesSettings\.worldBiomeDecals\)[^;]*RM_WorldDecals\.Build\(layer, mine\)", wrap):
+    if not re.search(r"if \(look == null && RM_BiomesSettings\.worldBiomeDecals\)[^;]*RM_WorldDecals\.Build\(layer, mine\)", wrap):
         errs.append("RM_WorldLook.Wrap does not build decals behind the setting")
     if not re.search(r'PropertyGetter\(typeof\(WorldDrawLayerBase\), "Alpha"\)', dec):
         errs.append("no fade patch on the WorldDrawLayerBase.Alpha getter")

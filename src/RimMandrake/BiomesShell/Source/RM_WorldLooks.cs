@@ -1,0 +1,753 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using HarmonyLib;
+using RimWorld;
+using RimWorld.IO;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace RimMandrake.Biomes
+{
+    // The chosen look of the world map: From orbit, Low sun, Painted relief, Explorer's chart. Page:
+    // design/specs/2026-12-29-world-map-look/boundary.md. "Today" is the look of RM_WorldLook, and then nothing here runs.
+    //
+    // One code for all looks. What differs is data: WorldLooks/looks.xml (numbers) and WorldLooks/<Look>/ (pictures). Both stand outside
+    // Textures/, because RimWorld takes in every file of Textures/ at start, for every look; here only the chosen look is ever loaded.
+    //
+    // The ground is one mesh. Its triangles join the centres of three tiles that touch, so no border can follow the edge of a hex. Each
+    // vertex carries the share of each biome, of the sea, of hills, of mountains, and its place on flat charts of the planet; the shaders
+    // (TerminalBiomes/1.7/Shaders/RM_WorldLook*.glsl) do the rest. On every chart the sun stands on the side of small u, because the
+    // pictures of the ranges are lit from their left edge. RM_WorldLook appends these meshes to the surface terrain layer.
+    //
+    // Looks only: tiles, links, landmarks and saved games are read and never written. RimWorld 1.6 cannot compile the shaders and keeps
+    // the look of today.
+    [StaticConstructorOnStartup]   // it holds Materials
+    public static class RM_WorldLooks
+    {
+        public const string Today = "Today";
+        public static float lift = 0.02f;            // a flat triangle between tile centres dips 0.012 under the sphere; this keeps it clear
+        public static float formLift = 0.03f;
+        public static int seaQueue = 3503;           // where the sea films of today draw; under the boil, the milk and the glass of the seas
+        public static int groundQueue = 3508;        // over the glass (3506), so that no sea look lies on the ragged coast
+        public static int steamQueue = 3509;         // the steam of the Scald drifts over the coast
+        public static int formQueue = 3512;
+        public static int paperQueue = 3546;         // over the roads, under the marks of settlements and the names
+        const int Charts = 72;
+        const int Room = 39000;                      // vertices in one mesh
+
+        static RM_WorldLookTable table;
+        static string failed;                        // the look that could not be drawn: the planet keeps the look of today
+        static readonly List<Material> mats = new List<Material>();
+        static long drawnSignature;
+        public static string lastInfo = "never built";
+
+        public static bool CanDraw => VersionControl.CurrentMajor > 1 || VersionControl.CurrentMinor >= 7;
+        /// <summary>A look whose pictures do not ship yet is shown grey in Mod Settings and cannot be chosen there.</summary>
+        public static bool Ready(string key) => CanDraw && Directory.Exists(Path.Combine(Folder, key));
+        public static string Folder => Path.Combine(RM_BiomesMod.Instance.Content.RootDir, "WorldLooks");
+
+        public static RM_WorldLookTable Table
+        {
+            get
+            {
+                if (table != null) return table;
+                try { table = RM_WorldLookTable.Read(Folder); }
+                catch (Exception e)
+                {
+                    table = new RM_WorldLookTable();
+                    Log.Error("[RimMandrake.Biomes] the looks of the world map cannot be read, the planet keeps today's look: " + e.Message);
+                }
+                return table;
+            }
+        }
+
+        /// <summary>The look to draw, or null for the look of today.</summary>
+        public static RM_WorldLookTable.Look Chosen()
+        {
+            string k = RM_BiomesSettings.worldMapLook;
+            if (k == Today || k == failed || !CanDraw) return null;
+            return Table.Find(k);
+        }
+
+        /// <summary>The look could not be drawn. Today's look comes back, once, with one message that names the cause.</summary>
+        public static void Fail(Exception e)
+        {
+            failed = RM_BiomesSettings.worldMapLook;
+            lastInfo = "failed: " + e;
+            Log.Error("[RimMandrake.Biomes] the world map look " + failed + " cannot be drawn, the planet keeps today's look: " + e);
+            Leave();
+            if (Current.ProgramState == ProgramState.Playing) Find.World?.renderer?.SetAllLayersDirty();
+        }
+
+        // ---------------------------------------------------------------- the pictures of the chosen look, and of no other
+        sealed class Picture
+        {
+            public Texture2D tex;
+            public RM_DdsStats.Result stats;
+            public long bytes;
+        }
+        static readonly Dictionary<string, Picture> pictures = new Dictionary<string, Picture>();
+        static string picturesOf;
+
+        static Picture Get(string look, string name, int grid = 1)
+        {
+            if (pictures.TryGetValue(name, out Picture p)) return p;
+            string path = Path.Combine(Path.Combine(Folder, look), name.Replace('/', Path.DirectorySeparatorChar) + ".dds");
+            if (File.Exists(path))
+            {
+                VirtualFile vf = AbstractFilesystem.GetDirectory(Path.GetDirectoryName(path)).GetFiles(Path.GetFileName(path), SearchOption.TopDirectoryOnly).FirstOrDefault();
+                Texture2D tex = vf == null ? null : ModContentLoader<Texture2D>.LoadItem(vf)?.contentItem;
+                if (tex != null && tex != BaseContent.BadTex)
+                {
+                    tex.name = "RM_WorldLook/" + look + "/" + name;
+                    tex.filterMode = FilterMode.Trilinear;
+                    tex.anisoLevel = 4;              // the globe is seen at a flat angle; a .dds gets no such filter from the game
+                    tex.wrapMode = grid > 1 ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+                    byte[] file = File.ReadAllBytes(path);
+                    p = new Picture { tex = tex, stats = RM_DdsStats.Read(file, grid), bytes = file.Length };
+                }
+            }
+            pictures[name] = p;                      // a missing picture is remembered too
+            return p;
+        }
+
+        /// <summary>Frees the pictures and the materials of the look that was drawn last.</summary>
+        public static void Leave()
+        {
+            foreach (Material m in mats) if (m != null) UnityEngine.Object.Destroy(m);
+            mats.Clear();
+            foreach (Picture p in pictures.Values) if (p?.tex != null) UnityEngine.Object.Destroy(p.tex);
+            pictures.Clear();
+            picturesOf = null;
+        }
+
+        static Picture Must(string look, string name) => Get(look, name) ?? throw new FileNotFoundException("no picture " + look + "/" + name + ".dds in " + Folder);
+
+        // ---------------------------------------------------------------- materials
+        public static Material NewMaterial(string shader, int queue)
+        {
+            Shader sh = RM_WorldSeaLooks.Ours(shader) ?? throw new InvalidOperationException("no shader " + shader);
+            var m = new Material(sh) { renderQueue = queue };
+            mats.Add(m);
+            return m;
+        }
+
+        public static Vector4 V(float[] c, float w) => c == null ? new Vector4(0f, 0f, 0f, w) : new Vector4(c[0], c[1], c[2], w);
+
+        /// <summary>The light of the look. part: a sea, rivers or roads with graded="0" stand in the table in the colours they are drawn in.</summary>
+        public static void Grade(Material m, RM_WorldLookTable.Look look, RM_WorldLookTable.Node part = null)
+        {
+            RM_WorldLookTable.Node g = look["grade"];
+            bool plain = part != null && part.Num("graded", 1f) == 0f;
+            m.SetVector("_Grade", plain ? new Vector4(1f, 1f, 0f, 1f) : new Vector4(g.Num("saturation"), g.Num("contrast"), g.Num("lift"), g.Num("gain")));
+            m.SetVector("_Cast", plain ? Vector4.one : V(g.Triple("cast"), 1f));
+            m.SetVector("_Dark", plain ? Vector4.one : V(g.Triple("dark"), g.Num("depth")));
+        }
+
+        // ---------------------------------------------------------------- the planet, read once for one drawing
+        public sealed class Globe
+        {
+            public PlanetLayer layer;
+            public RM_WorldLookTable.Look look;
+            public int n;
+            public float radius, tile;               // tile = width of a tile, centre to centre, on a planet of radius 1
+            public Vector3 sun;
+            public Vector3[] at;                     // centre of a tile, length 1
+            public int[][] near;
+            public BiomeDef[] biome;
+            public bool[] sea;
+            public int[] high;                       // Hilliness: 1 flat ... 5 impassable
+
+            /// <summary>The two directions on the ground at a place: away from the sun, and across.</summary>
+            public void Frame(Vector3 up, out Vector3 away, out Vector3 across)
+            {
+                away = Vector3.Dot(up, sun) * up - sun;
+                if (away.sqrMagnitude < 1e-5f) away = Vector3.Cross(up, Mathf.Abs(up.y) < 0.9f ? Vector3.up : Vector3.right);
+                away.Normalize();
+                across = Vector3.Cross(up, away);
+            }
+        }
+
+        static Globe ReadGlobe(PlanetLayer pl, RM_WorldLookTable.Look look)
+        {
+            var g = new Globe { layer = pl, look = look, n = pl.TilesCount, sun = RM_WorldPeaks.SubstellarDir().normalized };
+            g.at = new Vector3[g.n]; g.near = new int[g.n][]; g.biome = new BiomeDef[g.n]; g.sea = new bool[g.n]; g.high = new int[g.n];
+            var nbs = new List<PlanetTile>();
+            var corners = new List<Vector3>();
+            for (int i = 0; i < g.n; i++)
+            {
+                g.at[i] = pl.GetTileCenter(i).normalized;
+                pl.GetTileNeighbors(i, nbs);
+                var a = new int[nbs.Count];
+                for (int k = 0; k < a.Length; k++) a[k] = nbs[k].tileId;
+                g.near[i] = a;
+                Tile t = pl[i];
+                g.biome[i] = t.PrimaryBiome;
+                g.sea[i] = t.PrimaryBiome == null || t.PrimaryBiome.isWaterBiome;
+                g.high[i] = Mathf.Clamp((int)t.hilliness, 1, 5);
+            }
+            pl.GetTileVertices(0, corners);
+            g.radius = corners[0].magnitude;
+            double sum = 0; int links = 0;
+            for (int i = 0; i < g.n; i++) foreach (int b in g.near[i]) { sum += (g.at[i] - g.at[b]).magnitude; links++; }
+            g.tile = links > 0 ? (float)(sum / links) : 0.026f;
+            return g;
+        }
+
+        // ---------------------------------------------------------------- charts: flat pieces of the planet on which pictures lie
+        sealed class ChartSet
+        {
+            public readonly Vector3[] mid = new Vector3[Charts], away = new Vector3[Charts], across = new Vector3[Charts];
+            readonly Vector2[] move = new Vector2[Charts];
+            readonly float tile;
+            public readonly int[] of;                // the chart of a tile: the nearest one
+
+            public ChartSet(Globe g)
+            {
+                tile = g.tile;
+                for (int i = 0; i < Charts; i++)
+                {
+                    double t = i + 0.5, ph = Math.Acos(1 - 2 * t / Charts), th = Math.PI * (1 + Math.Sqrt(5)) * t;
+                    mid[i] = new Vector3((float)(Math.Cos(th) * Math.Sin(ph)), (float)Math.Cos(ph), (float)(Math.Sin(th) * Math.Sin(ph)));
+                    g.Frame(mid[i], out away[i], out across[i]);
+                    move[i] = new Vector2(i * 17.17f % 61f, i * 29.3f % 67f);      // two charts never show the same part of a picture side by side
+                }
+                of = new int[g.n];
+                for (int i = 0; i < g.n; i++)
+                {
+                    float best = -2f;
+                    for (int k = 0; k < Charts; k++) { float d = Vector3.Dot(g.at[i], mid[k]); if (d > best) { best = d; of[i] = k; } }
+                }
+            }
+
+            public Vector2 Place(Vector3 p, int chart) => new Vector2(Vector3.Dot(p, away[chart]) / tile + move[chart].x, Vector3.Dot(p, across[chart]) / tile + move[chart].y);
+        }
+
+        // ---------------------------------------------------------------- meshes with four channels of four numbers
+        public sealed class Sheet
+        {
+            readonly Material mat;
+            readonly List<LayerSubMesh> mine;
+            public readonly List<Vector3> v = new List<Vector3>();
+            public readonly List<Color32> c = new List<Color32>();
+            public readonly List<Vector4> a = new List<Vector4>(), b = new List<Vector4>(), s = new List<Vector4>(), h = new List<Vector4>();
+            public readonly List<int> t = new List<int>();
+            public Sheet(Material mat, List<LayerSubMesh> mine) { this.mat = mat; this.mine = mine; }
+            public bool Full => v.Count > Room;
+
+            public void Close()
+            {
+                if (t.Count == 0) return;
+                var mesh = new Mesh();
+                mesh.SetVertices(v);
+                if (c.Count > 0) mesh.SetColors(c);
+                mesh.SetUVs(0, a);
+                mesh.SetUVs(1, b);
+                if (s.Count > 0) mesh.SetUVs(2, s);
+                if (h.Count > 0) mesh.SetUVs(3, h);
+                mesh.SetTriangles(t, 0);
+                mesh.RecalculateBounds();
+                mine.Add(new LayerSubMesh(mesh, mat) { finalized = true });
+                vertices += v.Count;
+                v.Clear(); c.Clear(); a.Clear(); b.Clear(); s.Clear(); h.Clear(); t.Clear();
+            }
+        }
+        static long vertices;
+
+        // A corner of a ground triangle: a place, and its shares of the three tiles of the triangle.
+        struct Corner { public Vector3 p; public float s0, s1, s2; }
+
+        sealed class Triangle
+        {
+            public int a, b, c;
+            public Corner x, y, z;
+        }
+
+        // Three tiles that touch give one triangle between their centres. Where the planet ends (a world with less than full coverage)
+        // a tile has a side with no neighbour: the rest of its hex is filled from its own corners, so that no old ground shows.
+        static List<Triangle> Triangles(Globe g)
+        {
+            var o = new List<Triangle>(g.n * 2);
+            var cs = new List<Vector3>(); var cb = new List<Vector3>();
+            for (int a = 0; a < g.n; a++)
+            {
+                int[] na = g.near[a];
+                foreach (int b in na)
+                {
+                    if (b <= a) continue;
+                    foreach (int c in na)
+                        if (c > b && Array.IndexOf(g.near[b], c) >= 0)
+                            o.Add(new Triangle { a = a, b = b, c = c, x = new Corner { p = g.at[a], s0 = 1f }, y = new Corner { p = g.at[b], s1 = 1f }, z = new Corner { p = g.at[c], s2 = 1f } });
+                }
+                g.layer.GetTileVertices(a, cs);
+                if (na.Length >= cs.Count) continue;
+                var owner = new List<int>[cs.Count];
+                for (int j = 0; j < cs.Count; j++) owner[j] = new List<int>();
+                foreach (int b in na)
+                {
+                    g.layer.GetTileVertices(b, cb);
+                    for (int j = 0; j < cs.Count; j++) if (cb.Contains(cs[j])) owner[j].Add(b);
+                }
+                for (int j = 0; j < cs.Count; j++)
+                {
+                    int k = (j + 1) % cs.Count;
+                    Vector3 pj = cs[j].normalized, pk = cs[k].normalized;
+                    if (owner[j].Count == 1 && owner[j][0] > a)
+                        o.Add(new Triangle { a = a, b = owner[j][0], c = owner[j][0], x = new Corner { p = g.at[a], s0 = 1f }, y = new Corner { p = g.at[owner[j][0]], s1 = 1f }, z = new Corner { p = pj, s0 = 0.5f, s1 = 0.5f } });
+                    if (owner[j].Any(b => owner[k].Contains(b))) continue;
+                    int bj = owner[j].Count > 0 ? owner[j][0] : a, bk = owner[k].Count > 0 ? owner[k][0] : a;
+                    o.Add(new Triangle { a = a, b = bj, c = bk, x = new Corner { p = g.at[a], s0 = 1f }, y = new Corner { p = pj, s0 = 0.5f, s1 = 0.5f }, z = new Corner { p = pk, s0 = 0.5f, s2 = 0.5f } });
+                }
+            }
+            return o;
+        }
+
+        // ---------------------------------------------------------------- a biome in this look
+        public sealed class Ground
+        {
+            public Vector4 mean, tint, hillTone, mountainTone, kind;
+            public Color shown;                      // the mean colour of its ground as drawn
+            public Texture2D tex;
+        }
+
+        static Ground GroundOf(BiomeDef b, RM_WorldLookTable.Look look, Picture hills, Picture mountains)
+        {
+            look.biome.TryGetValue(b.defName, out RM_WorldLookTable.Node node);
+            node = node ?? new RM_WorldLookTable.Node(b.defName, null);
+            Picture p = Get(look.key, "Ground/" + b.defName);
+            float[] tint; float mix;
+            if (p != null) { tint = node.Colour("tint"); mix = node.Num("mix", 0.95f); }
+            else
+            {
+                if (node.Has("uses")) p = Get(look.key, "Ground/" + node.Text("uses"));
+                p = p ?? Must(look.key, "Ground/RM_Rockland");
+                tint = node.Colour("colour"); mix = 0.95f;
+                if (tint == null) tint = OwnColour(b);
+            }
+            float[] m = p.stats.mean, t = { 1f, 1f, 1f }, seen = new float[3];
+            if (tint != null) for (int i = 0; i < 3; i++) t[i] = 1f - mix + mix * tint[i] / Mathf.Max(0.02f, m[i]);
+            for (int i = 0; i < 3; i++) seen[i] = m[i] * t[i];
+            float[] rock = node.Colour("rock"); float share = rock != null ? node.Num("rockMix", 0.7f) : look["relief"].Num("groundTone");
+            rock = rock ?? seen;
+            return new Ground
+            {
+                tex = p.tex, mean = V(m, p.stats.spread), tint = V(t, tint != null ? 0.65f * mix : 0f), shown = new Color(seen[0], seen[1], seen[2]),
+                hillTone = V(Tone(rock, share, hills), 1f), mountainTone = V(Tone(rock, share, mountains), 1f),
+                kind = new Vector4(node.Num("tiles", look["ground"].Num("tiles")), node.Num("woods", 0f), RM_PlaceNoise.Seed(b.defName), 0f),
+            };
+        }
+
+        static float[] Tone(float[] rock, float share, Picture range)
+        {
+            var o = new float[3];
+            for (int i = 0; i < 3; i++) o[i] = 1f - share + share * rock[i] / Mathf.Max(0.02f, range.stats.mean[i]);
+            return o;
+        }
+
+        // A biome that the table does not know (a biome of another mod) takes the mean colour of its own world picture.
+        static float[] OwnColour(BiomeDef b)
+        {
+            try
+            {
+                if (b.DrawMaterial?.mainTexture is Texture2D t)
+                {
+                    Color32[] px = t.GetPixels32(Mathf.Max(0, t.mipmapCount - 4));
+                    float r = 0f, g = 0f, bl = 0f;
+                    foreach (Color32 c in px) { r += c.r; g += c.g; bl += c.b; }
+                    if (px.Length > 0) return new[] { r / px.Length / 255f, g / px.Length / 255f, bl / px.Length / 255f };
+                }
+            }
+            catch (Exception) { }                    // a picture that cannot be read back: the plain rock colour below
+            return new[] { 0.55f, 0.50f, 0.42f };
+        }
+
+        // ---------------------------------------------------------------- building
+        public static string Build(WorldDrawLayer_Terrain layer, List<LayerSubMesh> mine, RM_WorldLookTable.Look look)
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            if (picturesOf != look.key) { Leave(); picturesOf = look.key; }
+            foreach (Material m in mats) if (m != null) UnityEngine.Object.Destroy(m);
+            mats.Clear();
+            vertices = 0;
+            Picture hills = Must(look.key, "Hills"), mountains = Must(look.key, "Mountains");
+            Must(look.key, "Ground/RM_Rockland");
+            Globe g = ReadGlobe(layer.planetLayer, look);
+            var charts = new ChartSet(g);
+            List<Triangle> tris = Triangles(g);
+            var grounds = new Dictionary<BiomeDef, Ground>();
+            for (int i = 0; i < g.n; i++)
+                if (!g.sea[i] && !grounds.ContainsKey(g.biome[i])) grounds[g.biome[i]] = GroundOf(g.biome[i], look, hills, mountains);
+            long read = sw.ElapsedMilliseconds;
+
+            var order = grounds.Keys.OrderBy(b => b.defName, StringComparer.Ordinal).ToList();
+            var slot = new Dictionary<BiomeDef, int>();
+            for (int i = 0; i < order.Count; i++) slot[order[i]] = i;
+            RM_WorldLookTable.Node hn = look["hills"], mn = look["mountains"], dn = look["dust"];
+            var hillShare = new float[6]; var mountainShare = new float[6]; var dustShare = new float[6];
+            for (int h = 1; h <= 5; h++)
+            {
+                hillShare[h] = h < 2 ? hn.Num("h1", 0f) : hn.Num("h" + h);
+                mountainShare[h] = h < 2 ? 0f : mn.Num("h" + h);
+                dustShare[h] = dn.Num(h < 2 ? "flat" : h == 2 ? "small" : "high", 0f);
+            }
+
+            // the ground: one material for each set of biomes that meet in a triangle
+            var sheets = new Dictionary<long, Sheet>();
+            var sets = new Dictionary<long, int[]>();
+            Vector4[] high = new Vector4[g.n];
+            for (int i = 0; i < g.n; i++) high[i] = new Vector4(hillShare[g.high[i]], mountainShare[g.high[i]], dustShare[g.high[i]], 0f);
+            foreach (Triangle t in tris)
+            {
+                int[] set = SetOf(g, slot, t);
+                if (set.Length == 0) continue;
+                long key = 0;
+                foreach (int s in set) key = key * 1000 + s + 1;
+                if (!sheets.TryGetValue(key, out Sheet sh))
+                {
+                    sets[key] = set;
+                    sheets[key] = sh = new Sheet(GroundMaterial(g, look, set, order, grounds, hills, mountains), mine);
+                }
+                if (sh.Full) sh.Close();
+                Emit(sh, g, charts, t, i => ShareOf(g, slot, set, i), high, true);
+            }
+            foreach (Sheet sh in sheets.Values) sh.Close();
+
+            string sea = BuildSea(g, look, charts, tris, mine);
+            string forms = BuildForms(g, look, grounds, mine);
+            string paths = RM_WorldLookPaths.Build(g, mine);
+            string paper = BuildPaper(g, look, charts, tris, mine);
+            drawnSignature = Signature(layer.planetLayer);
+            long bytes = 0; int count = 0;
+            foreach (Picture p in pictures.Values) if (p != null) { bytes += p.bytes; count++; }
+            lastInfo = "look " + look.key + ": " + tris.Count + " triangles, " + sheets.Count + " sets of " + order.Count + " biomes, " + sea + ", " + forms + ", " + paths + paper
+                       + "; " + count + " pictures of " + (bytes / 1048576f).ToString("0.0") + " MB, " + vertices + " vertices, " + mats.Count + " materials; redraw "
+                       + sw.ElapsedMilliseconds + " ms, of it " + read + " ms before the meshes";
+            return lastInfo;
+        }
+
+        static int[] SetOf(Globe g, Dictionary<BiomeDef, int> slot, Triangle t)
+        {
+            int a = g.sea[t.a] ? -1 : slot[g.biome[t.a]], b = g.sea[t.b] ? -1 : slot[g.biome[t.b]], c = g.sea[t.c] ? -1 : slot[g.biome[t.c]];
+            var o = new List<int>(3);
+            if (a >= 0) o.Add(a);
+            if (b >= 0 && !o.Contains(b)) o.Add(b);
+            if (c >= 0 && !o.Contains(c)) o.Add(c);
+            o.Sort();
+            return o.ToArray();
+        }
+
+        static Vector4 ShareOf(Globe g, Dictionary<BiomeDef, int> slot, int[] set, int tile)
+        {
+            if (g.sea[tile]) return new Vector4(0f, 0f, 0f, 1f);
+            int k = Array.IndexOf(set, slot[g.biome[tile]]);
+            return new Vector4(k == 0 ? 1f : 0f, k == 1 ? 1f : 0f, k == 2 ? 1f : 0f, 0f);
+        }
+
+        // One triangle: the place on up to three charts, the share of each chart, the share of each biome, the high ground.
+        static void Emit(Sheet sh, Globe g, ChartSet charts, Triangle t, Func<int, Vector4> share, Vector4[] high, bool landOnly)
+        {
+            int ca = charts.of[t.a], cb = charts.of[t.b], cc = charts.of[t.c];
+            int bTo = cb == ca ? 0 : 1, cTo = cc == ca ? 0 : cc == cb ? bTo : 2;          // equal charts share one place in the list
+            Vector4 sa = share(t.a), sb = share(t.b), sc = share(t.c), ha = high[t.a], hb = high[t.b], hc = high[t.c];
+            if (landOnly && (g.sea[t.a] || g.sea[t.b] || g.sea[t.c]))                      // the relief runs up to the coast as the land has it
+            {
+                Vector4 sum = Vector4.zero; int k = 0;
+                if (!g.sea[t.a]) { sum += ha; k++; }
+                if (!g.sea[t.b]) { sum += hb; k++; }
+                if (!g.sea[t.c]) { sum += hc; k++; }
+                sum /= Mathf.Max(1, k);
+                if (g.sea[t.a]) ha = sum;
+                if (g.sea[t.b]) hb = sum;
+                if (g.sea[t.c]) hc = sum;
+            }
+            int at = sh.v.Count;
+            for (int i = 0; i < 3; i++)
+            {
+                Corner q = i == 0 ? t.x : i == 1 ? t.y : t.z;
+                Vector2 A = charts.Place(q.p, ca), B = charts.Place(q.p, cb), C = charts.Place(q.p, cc);
+                float w1 = (bTo == 1 ? q.s1 : 0f) + (cTo == 1 ? q.s2 : 0f), w2 = cTo == 2 ? q.s2 : 0f;
+                sh.v.Add(q.p * (g.radius + lift));
+                sh.a.Add(new Vector4(A.x, A.y, B.x, B.y));
+                sh.b.Add(new Vector4(C.x, C.y, w1, w2));
+                sh.s.Add(sa * q.s0 + sb * q.s1 + sc * q.s2);
+                sh.h.Add(ha * q.s0 + hb * q.s1 + hc * q.s2);
+                sh.t.Add(at + i);
+            }
+        }
+
+        static Material GroundMaterial(Globe g, RM_WorldLookTable.Look look, int[] set, List<BiomeDef> order, Dictionary<BiomeDef, Ground> grounds, Picture hills, Picture mountains)
+        {
+            Material m = NewMaterial("RM_WorldLookGround", groundQueue);
+            RM_WorldLookTable.Node e = look["ground"], r = look["relief"], hn = look["hills"], mn = look["mountains"], f = look["foot"], d = look["dust"], c = look["coast"];
+            m.SetVector("_Tile", new Vector4(g.tile * g.radius, hn.Num("tiles"), mn.Num("tiles"), e.Num("sharp")));
+            m.SetVector("_Edge", new Vector4(e.Num("ragged"), e.Num("bite"), e.Num("crisp"), e.Num("patches")));
+            m.SetVector("_Relief", new Vector4(r.Num("heightShare"), r.Num("strength"), r.Num("start"), r.Num("full")));
+            m.SetVector("_Slope", new Vector4(r.Num("woodsShade"), hn.Num("bareInWoods"), mn.Num("bareInWoods"), r.Num("crest")));
+            m.SetVector("_RockEdge", new Vector4(r.Num("rockBite"), r.Num("rockCrisp"), 0f, 0f));
+            m.SetVector("_Foot", V(f.Colour("colour"), f.Num("strength")));
+            m.SetVector("_FootAt", new Vector4(f.Num("far"), f.Num("level"), 0f, 0f));
+            m.SetVector("_Dust", V(d.Colour("colour"), d.Num("strength", 0f)));
+            m.SetVector("_Beach", V(c.Colour("beach"), c.Num("strength")));
+            m.SetVector("_Coast", new Vector4(c.Num("start"), c.Num("ragged"), c.Num("width"), 0f));
+            Grade(m, look);
+            m.SetVector("_HillsMean", V(hills.stats.mean, 1f));
+            m.SetVector("_MountainsMean", V(mountains.stats.mean, 1f));
+            m.SetTexture("_Hills", hills.tex);
+            m.SetTexture("_Mountains", mountains.tex);
+            for (int i = 0; i < 3; i++)
+            {
+                Ground b = grounds[order[set[i < set.Length ? i : 0]]];
+                m.SetTexture("_Ground" + i, b.tex);
+                m.SetVector("_Mean" + i, b.mean);
+                m.SetVector("_Tint" + i, b.tint);
+                m.SetVector("_HillTone" + i, b.hillTone);
+                m.SetVector("_MountainTone" + i, b.mountainTone);
+                m.SetVector("_Kind" + i, b.kind);
+            }
+            return m;
+        }
+
+        // ---------------------------------------------------------------- the sea
+        static string BuildSea(Globe g, RM_WorldLookTable.Look look, ChartSet charts, List<Triangle> tris, List<LayerSubMesh> mine)
+        {
+            RM_WorldLookTable.Node s = look["sea"], c = look["coast"];
+            Material m = NewMaterial("RM_WorldLookSea", seaQueue);
+            m.SetVector("_Tile", new Vector4(g.tile * g.radius, 0f, 0f, 0f));
+            m.SetVector("_Near", V(s.Colour("near"), s.Num("nearCover")));
+            m.SetVector("_Deep", V(s.Colour("deep"), s.Num("deepCover")));
+            m.SetVector("_Surf", V(s.Colour("surf"), s.Num("surfStrength")));
+            m.SetVector("_Lines", V(s.Colour("lines"), s.Num("linesStrength", 0f)));
+            m.SetVector("_Glint", V(s.Colour("glint"), s.Num("glintStrength", 0f)));
+            m.SetVector("_Shape", new Vector4(s.Num("linesPerTile", 7f), s.Num("swell"), s.Num("reach"), s.Num("waves", 0f)));
+            m.SetVector("_Coast", new Vector4(c.Num("start"), c.Num("ragged"), c.Num("width"), 0f));
+            Grade(m, look, s);
+
+            // steps to the nearest land, then evened out twice so that no ring of hexes shows
+            var far = new float[g.n];
+            var queue = new Queue<int>();
+            for (int i = 0; i < g.n; i++) { far[i] = g.sea[i] ? 99f : 0f; if (!g.sea[i]) queue.Enqueue(i); }
+            while (queue.Count > 0)
+            {
+                int i = queue.Dequeue();
+                if (far[i] >= 8f) continue;
+                foreach (int b in g.near[i]) if (far[b] > far[i] + 1f) { far[b] = far[i] + 1f; queue.Enqueue(b); }
+            }
+            for (int i = 0; i < g.n; i++) far[i] = Mathf.Min(far[i], 8f);
+            for (int pass = 0; pass < 2; pass++)
+            {
+                var next = new float[g.n];
+                for (int i = 0; i < g.n; i++)
+                {
+                    if (!g.sea[i]) continue;
+                    float sum = far[i] * 2f; foreach (int b in g.near[i]) sum += far[b];
+                    next[i] = sum / (g.near[i].Length + 2f);
+                }
+                far = next;
+            }
+            float[] deep = s.Colour("deep");
+            var high = new Vector4[g.n];
+            for (int i = 0; i < g.n; i++)
+            {
+                float[] w = g.sea[i] && g.biome[i] != null && look.water.TryGetValue(g.biome[i].defName, out float[] own) ? own : deep;
+                high[i] = new Vector4(Mathf.Clamp01(Mathf.Max(0f, far[i] - 0.5f) / 6f), w[0], w[1], w[2]);
+            }
+            for (int i = 0; i < g.n; i++)            // the land tiles at a coast carry the colour of the sea beside them
+            {
+                if (g.sea[i]) continue;
+                Vector4 sum = Vector4.zero; int k = 0;
+                foreach (int b in g.near[i]) if (g.sea[b]) { sum += high[b]; k++; }
+                if (k > 0) { sum /= k; high[i] = new Vector4(0f, sum.y, sum.z, sum.w); }
+            }
+            var sh = new Sheet(m, mine);
+            int n = 0;
+            foreach (Triangle t in tris)
+            {
+                if (!g.sea[t.a] && !g.sea[t.b] && !g.sea[t.c]) continue;
+                if (sh.Full) sh.Close();
+                Emit(sh, g, charts, t, i => g.sea[i] ? new Vector4(0f, 0f, 0f, 1f) : Vector4.zero, high, false);
+                n++;
+            }
+            sh.Close();
+            return n + " sea triangles";
+        }
+
+        static string BuildPaper(Globe g, RM_WorldLookTable.Look look, ChartSet charts, List<Triangle> tris, List<LayerSubMesh> mine)
+        {
+            if (!look.Has("paper")) return "";
+            Picture p = Get(look.key, "Paper");
+            if (p == null) return ", no paper picture";
+            Material m = NewMaterial("RM_WorldLookPaper", paperQueue);
+            m.SetTexture("_MainTex", p.tex);
+            m.SetVector("_Paper", V(p.stats.mean, look["paper"].Num("tiles")));
+            m.color = new Color(1f, 1f, 1f, look["paper"].Num("strength"));
+            var none = new Vector4[g.n];
+            var sh = new Sheet(m, mine);
+            foreach (Triangle t in tris)
+            {
+                if (sh.Full) sh.Close();
+                Emit(sh, g, charts, t, i => Vector4.zero, none, false);
+            }
+            sh.Close();
+            return ", paper";
+        }
+
+        // ---------------------------------------------------------------- landforms: one picture for one landmark
+        static string BuildForms(Globe g, RM_WorldLookTable.Look look, Dictionary<BiomeDef, Ground> grounds, List<LayerSubMesh> mine)
+        {
+            if (Find.World?.landmarks?.landmarks == null) return "no landmarks";
+            RM_WorldLookTable.Node f = look["landforms"];
+            float size = f.Num("size"), strength = f.Num("strength"), blend = f.Num("blend"), tint = f.Num("tint");
+            int grid = Table.grid, n = 0, without = 0;
+            var sheets = new Dictionary<string, Sheet>();
+            foreach (KeyValuePair<PlanetTile, Landmark> kv in Find.World.landmarks.landmarks)
+            {
+                if (kv.Key.Layer != g.layer || kv.Value?.def == null) continue;
+                int t = kv.Key.tileId;
+                if (!Table.forms.TryGetValue(kv.Value.def.defName, out List<RM_WorldLookTable.Form> list)) { without++; continue; }
+                RM_WorldLookTable.Form form = list[t % list.Count];
+                if (g.sea[t] && !form.coast) continue;           // an island or a dune field in open water has no ground to lie on
+                Picture p = Get(look.key, "Landforms/" + form.sheet, grid);
+                if (p == null) { without++; continue; }
+                if (!sheets.TryGetValue(form.sheet, out Sheet sh))
+                {
+                    Material m = NewMaterial("RM_WorldLookLandform", formQueue);
+                    m.SetTexture("_MainTex", p.tex);
+                    m.SetVector("_Cut", new Vector4(f.Num("cutFrom") / 255f, f.Num("cutTo") / 255f, f.Num("gain"), 0f));
+                    Grade(m, look);
+                    sheets[form.sheet] = sh = new Sheet(m, mine);
+                }
+                if (sh.Full) sh.Close();
+                Vector3 up = g.at[t], e1, e2;
+                g.Frame(up, out e1, out e2);
+                float turn = (RM_RiverGraph.LinkHash(t, 900001) - 0.5f) * 1.2f;
+                bool flip = RM_RiverGraph.LinkHash(t, 900002) < 0.5f;
+                float big = form.ownColour ? Mathf.Lerp(0.70f, 1.05f, RM_RiverGraph.LinkHash(t, 900003)) : Mathf.Lerp(0.85f, 1.15f, RM_RiverGraph.LinkHash(t, 900003));
+                Vector3 mid = up + (e1 * (RM_RiverGraph.LinkHash(t, 900004) - 0.5f) + e2 * (RM_RiverGraph.LinkHash(t, 900005) - 0.5f)) * (0.2f * g.tile);
+                Vector3 toSea = Vector3.zero;
+                if (form.coast) foreach (int b in g.near[t]) if (g.sea[b] != g.sea[t]) toSea += g.sea[t] ? g.at[t] - g.at[b] : g.at[b] - g.at[t];
+                if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea
+                {
+                    e2 = (toSea - Vector3.Dot(toSea, up) * up).normalized;
+                    Vector3 side = Vector3.Cross(e2, up);
+                    e1 = Vector3.Dot(side, e1) >= 0f ? side : -side;
+                    flip = false; mid = up; big = 1.15f;
+                }
+                else
+                {
+                    float cs = Mathf.Cos(turn), sn = Mathf.Sin(turn);
+                    Vector3 a1 = e1 * cs + e2 * sn;
+                    e2 = e2 * cs - e1 * sn; e1 = a1;
+                }
+                float half = g.tile * size * big * 0.5f, inset = 0.01f;
+                int cx = form.cell % grid, cy = form.cell / grid;
+                Color ground = !g.sea[t] ? grounds[g.biome[t]].shown : new Color(0.5f, 0.5f, 0.45f);
+                int at = sh.v.Count;
+                for (int k = 0; k < 4; k++)
+                {
+                    float sx = k == 0 || k == 3 ? -1f : 1f, sy = k < 2 ? -1f : 1f;
+                    float u = (sx + 1f) * 0.5f, v = (sy + 1f) * 0.5f;
+                    if (flip) v = 1f - v;
+                    sh.v.Add((mid + (e1 * sx + e2 * sy) * half) * (g.radius + formLift));
+                    sh.c.Add(ground);
+                    sh.a.Add(new Vector4((cx + Mathf.Lerp(inset, 1f - inset, u)) / grid, (cy + Mathf.Lerp(inset, 1f - inset, v)) / grid, p.stats.cellLight[form.cell], strength));
+                    sh.b.Add(new Vector4(form.ownColour ? 0f : blend, form.ownColour ? 0f : tint, 0f, 0f));
+                }
+                sh.t.Add(at); sh.t.Add(at + 1); sh.t.Add(at + 2); sh.t.Add(at); sh.t.Add(at + 2); sh.t.Add(at + 3);
+                n++;
+            }
+            foreach (Sheet sh in sheets.Values) sh.Close();
+            return n + " landforms" + (without > 0 ? " and " + without + " without a picture" : "");
+        }
+
+        /// <summary>True when the chosen look has its own picture for this landmark: the drawn icon of the game stands down.</summary>
+        static bool Draws(LandmarkDef d) => Table.forms.ContainsKey(d.defName);
+
+        // ---------------------------------------------------------------- the layers of the game that stand down
+        static readonly FieldInfo SubMeshesField = AccessTools.Field(typeof(WorldDrawLayerBase), "subMeshes");
+
+        public static void Patch(Harmony h)
+        {
+            foreach (Type t in new[] { typeof(WorldDrawLayer_Hills), typeof(WorldDrawLayer_Roads), typeof(WorldDrawLayer_Rivers), typeof(WorldDrawLayer_Landmarks) })
+                h.Patch(AccessTools.Method(t, "Regenerate"), postfix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(StandDownPostfix)) { priority = Priority.Last });
+        }
+
+        static void StandDownPostfix(ref IEnumerable __result, WorldDrawLayer __instance)
+        {
+            __result = StandDown(__result, __instance);
+        }
+
+        // The layer builds as always, so that every other mod finds what it expects; then its meshes are not drawn.
+        static IEnumerable StandDown(IEnumerable inner, WorldDrawLayer layer)
+        {
+            foreach (object o in inner) yield return o;
+            if (layer.planetLayer == null || !layer.planetLayer.IsRootSurface || Chosen() == null) yield break;
+            HashSet<Material> kept = null;
+            if (layer is WorldDrawLayer_Landmarks)
+            {
+                kept = new HashSet<Material>();
+                foreach (LandmarkDef d in DefDatabase<LandmarkDef>.AllDefsListForReading)
+                    if (d.drawType == LandmarkDef.LandmarkDrawType.Standard && !Draws(d)) kept.Add(d.Material);
+            }
+            foreach (LayerSubMesh sm in (List<LayerSubMesh>)SubMeshesField.GetValue(layer))
+                if (kept == null || !kept.Contains(sm.material)) sm.finalized = false;
+            // a road, a river or a landmark that came or went while the game runs: our own meshes are old
+            if (picturesOf != null && !(layer is WorldDrawLayer_Hills) && Signature(layer.planetLayer) != drawnSignature)
+                Find.World.renderer.SetDirty<WorldDrawLayer_Terrain>(layer.planetLayer);
+        }
+
+        /// <summary>One number for every road, river and landmark of the planet.</summary>
+        static long Signature(PlanetLayer pl)
+        {
+            long s = 17;
+            unchecked
+            {
+                for (int i = 0; i < pl.TilesCount; i++)
+                {
+                    if (!(pl[i] is SurfaceTile t)) continue;
+                    if (t.potentialRoads != null) foreach (SurfaceTile.RoadLink r in t.potentialRoads) s += (i * 31L + r.neighbor.tileId) * 2654435761L ^ (r.road?.shortHash ?? 0);
+                    if (t.potentialRivers != null) foreach (SurfaceTile.RiverLink r in t.potentialRivers) s += (i * 37L + r.neighbor.tileId) * 3266489917L ^ (r.river?.shortHash ?? 0);
+                }
+                if (Find.World?.landmarks?.landmarks != null)
+                    foreach (KeyValuePair<PlanetTile, Landmark> kv in Find.World.landmarks.landmarks)
+                        if (kv.Value?.def != null) s += (kv.Key.tileId + 1L) * 668265263L ^ kv.Value.def.shortHash;
+            }
+            return s;
+        }
+
+        // ---------------------------------------------------------------- bridge helpers (jawa/static_call)
+        /// <summary>The Mod Settings choice: "Today", "Orbit", "LowSun", "Relief" or "Chart". The planet redraws.</summary>
+        public static string Choose(string key)
+        {
+            if (key != Today && Table.Find(key) == null) return "no look " + key + " (Today, " + string.Join(", ", Table.looks.Select(l => l.key)) + ")";
+            RM_BiomesSettings.worldMapLook = key;
+            failed = null;
+            RM_BiomesMod.Instance?.WriteSettings();
+            return "look " + key + "; the planet redraws";
+        }
+
+        /// <summary>Reads looks.xml again, and the pictures too when asked ("true"); the planet redraws.</summary>
+        public static string Reload(string picturesToo)
+        {
+            table = null; failed = null;
+            if (bool.Parse(picturesToo)) Leave();
+            if (Current.ProgramState == ProgramState.Playing) Find.World?.renderer?.SetAllLayersDirty();
+            return Table.looks.Count + " looks read";
+        }
+
+        public static string Info()
+        {
+            bool busy = LongEventHandler.AnyEventNowOrWaiting || Current.ProgramState == ProgramState.Playing && Find.World?.renderer != null
+                        && Find.World.renderer.AllDrawLayers.Any(l => l.Dirty && l.Visible);
+            var sb = new StringBuilder("busy=" + busy + " chosen=" + RM_BiomesSettings.worldMapLook + " drawn=" + (Chosen()?.key ?? Today) + " loaded=" + (picturesOf ?? "none"));
+            long bytes = 0; int n = 0;
+            foreach (KeyValuePair<string, Picture> kv in pictures) if (kv.Value != null) { n++; bytes += kv.Value.bytes; }
+            return sb.Append(" pictures=").Append(n).Append(" bytes=").Append(bytes).Append(" materials=").Append(mats.Count).Append(" | ").Append(lastInfo).ToString();
+        }
+    }
+}

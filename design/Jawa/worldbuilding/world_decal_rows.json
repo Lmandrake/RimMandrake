@@ -555,9 +555,9 @@
  "RM_Pyrelands": {
   "face_key": "Pyrelands",
   "mod": "RimMandrake/Pyrelands",
-  "sheet": "design/Jawa/worldbuilding/biomes/the_pyrelands.md (line 200): Gold grass, black bands, and a horizon that is always smoking somewhere.'; :205 'Palette: grass-gold, ash-black in migrating bands, regrowth's shocking week-old green.'; :201-203 'the burn-line's orange wall",
+  "sheet": "design/truestore/biome_pyrelands.md (line 200): Gold grass, black bands, and a horizon that is always smoking somewhere.'; :205 'Palette: grass-gold, ash-black in migrating bands, regrowth's shocking week-old green.'; :201-203 'the burn-line's orange wall",
   "forms": [
-   "gold dry savanna grass to the horizon (design/Jawa/worldbuilding/biomes/the_pyrelands.md:43)",
+   "gold dry savanna grass to the horizon (design/truestore/biome_pyrelands.md:43)",
    "the standing burn: a migrating fire line with an orange wall trailing black land (the_pyrelands.md:43-46,201)",
    "ash: drifting, grey storms, banking into drifts, deep over everything (src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml description)",
    "black bands of burned ground greening again in days (the_pyrelands.md:45,205)",

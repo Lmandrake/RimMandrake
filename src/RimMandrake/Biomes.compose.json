@@ -24,7 +24,8 @@
   },
   "shell": {
     "source": "BiomesShell",
-    "assemblies": ["RimMandrake.Biomes.dll"]
+    "assemblies": ["RimMandrake.Biomes.dll"],
+    "world_looks": {"table": "WorldLooks/looks.xml", "pictures": "Textures/World/Looks", "landforms": "design/specs/2026-12-29-world-map-look/landform_sheets.json"}
   },
   "entries": [
     {"key": "CreatureBehaviors", "source": "CreatureBehaviors", "group": "engine", "wave": 2, "label": "Creature Behaviors", "blurb": "Shared creature-AI engine (hunting, lairs, swarms) that many biomes' fauna ride on."},

@@ -82,6 +82,7 @@ namespace RimMandrake.Biomes
         public static string BuildScald(PlanetLayer pl, List<LayerSubMesh> mine)
         {
             Material water = Mat(ref boil, "RM_WorldScaldBoil", waterQueue), air = Mat(ref steam, "RM_WorldScaldSteam", steamQueue);
+            if (air != null) air.renderQueue = RM_WorldLooks.Chosen() != null ? RM_WorldLooks.steamQueue : steamQueue;    // over the ground of a chosen look
             return water == null || air == null ? "boil: needs RimWorld 1.7" : "boil: " + Build(pl, mine, boilBiomes, water, air);
         }
 

@@ -24,6 +24,8 @@ layout(set = 2, binding = 1) uniform sampler2D _MainTex;
 
 layout(set = 2, binding = 2) uniform sampler2D _MacroTex; // global
 
+layout(set = 2, binding = 3) uniform sampler2D _MaskTex; // never read. RimWorld logs a red error for each sea tile whose landmark has a mask when it is not here
+
 const float BiomeTextureUVMultiplier = 40.0;
 const float MacroTextureUVMultiplier = 3.0;
 

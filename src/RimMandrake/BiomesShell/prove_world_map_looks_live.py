@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Live proof and pictures of the looks of the world map. Page: design/specs/2026-12-29-world-map-look/boundary.md.
+
+  at-once-and-back        each look draws on the open globe with no restart, loads its own pictures and no other, and the choice Today
+                          frees them all and brings the old picture back.
+  the-world-is-only-read  the tiles, links and landmarks are the same after each look as before.
+
+It takes the same three pictures in each look (Fever Wood, the coast of the Scald, the whole globe) and prints the time of one redraw
+and the memory of the pictures. It needs a game with pictures, with a save of our planet loaded; nothing is written to the save. The
+choice of the player comes back at the end. The caller holds the game:
+    python3 src/RimMandrake/rimflow/game_lock.py run <game> --for "world map looks" -- \\
+        python3 src/RimMandrake/BiomesShell/prove_world_map_looks_live.py --game <game> --pictures <folder> [--looks Orbit,LowSun]
+Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no game, no world, a planet without these places).
+"""
+import argparse
+import hashlib
+import os
+import re
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+sys.path[:0] = [os.path.join(UTILS, "maptable"), UTILS]
+from prove_world_sea_looks_live import MOVED, STILL, RedrawUnmeasured, change  # noqa: E402
+
+LOOKS, WORLD = "RimMandrake.Biomes.RM_WorldLooks", "RimMandrake.Biomes.RM_WorldLook"
+VIEWS = {"fever": ((11922, 200), "RM_FeverWood"), "scald": ((4380, 200), "RM_TheScald"), "globe": ((4380, 480), None)}   # (tile, altitude), a biome that must be near
+BACK = 4.0        # today's look turns some landmark icons anew at each redraw: 1.5 of 255 measured at Fever Wood; a look changes 30 and more
+REDRAW_S = 60     # danger: a planet that never ends its redraw holds the command. A redraw takes under 3 s.
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("--game", required=True)
+    a.add_argument("--pictures", required=True)
+    a.add_argument("--looks", default="Orbit,LowSun,Relief,Chart")
+    a.add_argument("--views", default="fever,scald,globe")
+    a.add_argument("--stay", action="store_true", help="only the pictures of the looks named, no proof; the last look stays chosen")
+    a.add_argument("--reread", action="store_true", help="first read looks.xml and the pictures again, and compile the shaders again")
+    a = a.parse_args()
+    import game as G
+    G.use_game(a.game)
+    rows, folder = [], os.path.abspath(a.pictures)
+    os.makedirs(folder, exist_ok=True)
+
+    with G.Game(folder=os.path.join(folder, "dump")) as g:
+        def ask(type, method, *args):
+            more = {"args": "|".join(args)} if args else {}
+            return str(g.call("jawa/static_call", type=type, method=method, **more)["result"])
+
+        def row(promise, said, ok):
+            rows.append("PASS" if ok is True else "FAIL" if ok is False else "UNMEASURED")
+            print("%-10s %-24s %s" % (rows[-1], promise, said), flush=True)
+
+        def drawn():
+            """The game redraws the dirty layers over some frames; a RegenerateNow in between breaks its own terrain layer."""
+            end = time.time() + REDRAW_S
+            while time.time() < end:
+                time.sleep(0.3)
+                info = ask(LOOKS, "Info")
+                if info.startswith("busy=False"):
+                    return info
+            raise RedrawUnmeasured("the planet did not finish its redraw in %d s" % REDRAW_S)
+
+        def choose(look):
+            said = ask(LOOKS, "Choose", look)
+            if said.startswith("no look"):
+                raise RedrawUnmeasured(said)
+            return drawn()
+
+        def shots(look):
+            out = {}
+            for v in a.views.split(","):
+                (tile, altitude), _ = VIEWS[v]
+                g.look(tile, altitude, select=False)
+                time.sleep(1.5)   # wait-for: the camera stops
+                out[v] = g.picture(os.path.join(folder, "%s_%s.png" % (look, v)))
+            return out
+
+        def world():
+            t = g.tiles(range(g.call("jawa/world_info_get")["tilesCount"]))
+            return hashlib.sha256("\n".join(t[i].line() for i in sorted(t)).encode()).hexdigest(), t
+
+        was = re.search(r"chosen=(\w+)", ask(LOOKS, "Info")).group(1)
+        if a.reread:
+            print(ask(LOOKS, "Reload", "true"))
+            ask("Waylith.Rendering.MeshBatchRenderer", "ReloadAllShaders")
+        try:
+            g.call("jawa/world_selection", select=-1)
+        except G.GameSays:
+            pass
+        g.look(VIEWS["scald"][0][0], 200, select=False)      # the planet is shown, or its layers never redraw
+        if a.stay:
+            for look in a.looks.split(","):
+                print(choose(look), flush=True)
+                shots(look)
+            return 0
+        before, tiles = world()
+        for v, ((tile, _), biome) in VIEWS.items():
+            if tile not in tiles or biome and not any(tiles[b].biome == biome for b in range(tile - 400, tile + 400) if b in tiles):
+                print("note: this planet has no %s near tile %d" % (biome, tile))
+        try:
+            print(choose("Today"), flush=True)
+            old = shots("Today")
+            for look in a.looks.split(","):
+                info = choose(look)
+                print(info, flush=True)
+                if "drawn=%s " % look not in info:
+                    row("at-once-and-back", "%s is not drawn" % look, False)
+                    continue
+                n = int(re.search(r"pictures=(\d+)", info).group(1))
+                row("at-once-and-back", "%s draws with %d pictures of its own, no restart" % (look, n), "loaded=%s " % look in info and n > 3)
+                new = shots(look)
+                for v in new:
+                    d = change(old[v], new[v], 0.5)
+                    row("at-once-and-back", "%s, %s: the picture changed by %.2f" % (look, v, d), True if d >= MOVED else False if d <= STILL else None)
+                row("the-world-is-only-read", "%s: tiles, links and landmarks as before" % look, world()[0] == before)
+            info = choose("Today")
+            row("at-once-and-back", "Today keeps no picture: %s" % info.split(" | ")[0], "loaded=none pictures=0" in info and "materials=0" in info)
+            back = shots("Today_again")
+            for v in back:
+                d = change(old[v], back[v], 0.5)
+                row("at-once-and-back", "Today, %s: the old picture is back (%.2f)" % (v, d), d < BACK)
+        except (G.GameSays, RedrawUnmeasured) as error:
+            rows.append("UNMEASURED")
+            print("UNMEASURED: %s" % error)
+        finally:
+            ask(LOOKS, "Choose", was)
+
+    got = "FAIL" if "FAIL" in rows else "UNMEASURED" if "UNMEASURED" in rows or not rows else "PASS"
+    print("RESULT: %s (%d readings)" % (got, len(rows)))
+    return {"PASS": 0, "FAIL": 1}.get(got, 2)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

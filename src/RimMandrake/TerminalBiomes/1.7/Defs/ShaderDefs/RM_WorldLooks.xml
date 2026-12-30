@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The chosen look of the world map (design/specs/2026-12-29-world-map-look/boundary.md). One set of shaders draws every look; the
+     numbers come from WorldLooks/looks.xml. BiomesShell/Source/RM_WorldLooks.cs and RM_WorldLookPaths.cs build the meshes. -->
+<Defs>
+  <ShaderDef>
+    <defName>RM_WorldLookGround</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldLookGround.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldLookGround.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <textureWrapOverrides>
+        <li>
+          <key>_Ground0</key>
+          <value>Repeat</value>
+        </li>
+        <li>
+          <key>_Ground1</key>
+          <value>Repeat</value>
+        </li>
+        <li>
+          <key>_Ground2</key>
+          <value>Repeat</value>
+        </li>
+        <li>
+          <key>_Hills</key>
+          <value>Repeat</value>
+        </li>
+        <li>
+          <key>_Mountains</key>
+          <value>Repeat</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldLookSea</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldLookGround.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldLookSea.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldLookLandform</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldLookOnGround.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldLookLandform.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <textureWrapOverrides>
+        <li>
+          <key>_MainTex</key>
+          <value>Clamp</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldLookPath</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldLookOnGround.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldLookPath.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldLookPaper</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldLookGround.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldLookPaper.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>MultiplyDestination</blendMode>
+      <textureWrapOverrides>
+        <li>
+          <key>_MainTex</key>
+          <value>Repeat</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

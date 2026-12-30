@@ -101,6 +101,7 @@ namespace RimMandrake.Biomes
                 var harmony = new Harmony("mandrake.rm.biomes.worldlook");
                 harmony.Patch(target, postfix: new HarmonyMethod(typeof(RM_WorldLook), nameof(RegeneratePostfix)));
                 RM_WorldSeaLooks.Patch(harmony);
+                RM_WorldLooks.Patch(harmony);
             }
             catch (Exception e)
             {
@@ -160,6 +161,8 @@ namespace RimMandrake.Biomes
             bool floor = IsSeabedLayer(layer.planetLayer);
             if (!layer.planetLayer.IsRootSurface && !(floor && RM_BiomesSettings.worldSeabedShading)) yield break;
             List<LayerSubMesh> lastMine = new List<LayerSubMesh>();
+            RM_WorldLookTable.Look look = floor ? null : RM_WorldLooks.Chosen();
+            if (!floor && look == null) RM_WorldLooks.Leave();       // today's look: the pictures of the look that was left are freed
             try
             {
                 var sb = new StringBuilder();
@@ -172,17 +175,19 @@ namespace RimMandrake.Biomes
                 }
                 else
                 {
-                    if (RM_BiomesSettings.worldSeaDepth) sb.Append(BuildSea(layer, mine));
-                    if (RM_BiomesSettings.worldBorderBlend) sb.Append(" ").Append(BuildBlend(layer, mine));
-                    if (RM_BiomesSettings.worldBiomeSwirls) sb.Append(" ").Append(BuildSwirls(layer, mine, swirlBiomes, false, "swirls"));
-                    if (RM_BiomesSettings.worldTwilightGlass) sb.Append(" ").Append(BuildSwirls(layer, mine, glassBiomes, true, "glass"));
+                    if (look != null) sb.Append(RM_WorldLooks.Build(layer, mine, look));       // instead of the films, the blend, the swirls and the marks
+                    if (look == null && RM_BiomesSettings.worldSeaDepth) sb.Append(BuildSea(layer, mine));
+                    if (look == null && RM_BiomesSettings.worldBorderBlend) sb.Append(" ").Append(BuildBlend(layer, mine));
+                    if (look == null && RM_BiomesSettings.worldBiomeSwirls) sb.Append(" ").Append(BuildSwirls(layer, mine, swirlBiomes, false, "swirls"));
+                    if (look == null && RM_BiomesSettings.worldTwilightGlass) sb.Append(" ").Append(BuildSwirls(layer, mine, glassBiomes, true, "glass"));
                     if (RM_BiomesSettings.worldScaldBoils) sb.Append(" ").Append(RM_WorldSeaLooks.BuildScald(layer.planetLayer, mine));
                     if (RM_BiomesSettings.worldGreyMilk) sb.Append(" ").Append(RM_WorldSeaLooks.BuildGrey(layer.planetLayer, mine));
-                    if (RM_BiomesSettings.worldBiomeDecals) sb.Append(" ").Append(RM_WorldDecals.Build(layer, mine));
+                    if (look == null && RM_BiomesSettings.worldBiomeDecals) sb.Append(" ").Append(RM_WorldDecals.Build(layer, mine));
                 }
                 var subs = SubMeshes(layer);
                 foreach (LayerSubMesh sm in mine)
                 {
+                    if (sm.finalized) { subs.Add(sm); continue; }             // a mesh of RM_WorldLooks comes ready
                     if (sm.verts.Count == 0) continue;
                     sm.FinalizeMesh(MeshParts.All);
                     subs.Add(sm);
@@ -195,6 +200,7 @@ namespace RimMandrake.Biomes
             catch (Exception e)
             {
                 foreach (LayerSubMesh sm in lastMine) { SubMeshes(layer).Remove(sm); if (sm.mesh != null) UnityEngine.Object.Destroy(sm.mesh); }
+                if (look != null) { RM_WorldLooks.Fail(e); yield break; }
                 if (floor) lastSeabedInfo = "failed: " + e;
                 else lastInfo = "failed: " + e;
                 Log.ErrorOnce("[RimMandrake.Biomes] world look failed, planet keeps vanilla borders: " + e, 0x52574c31);

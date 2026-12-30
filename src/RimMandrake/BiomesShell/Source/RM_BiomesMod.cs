@@ -56,6 +56,11 @@ namespace RimMandrake.Biomes
         public static float canopyThresholdPx = CanopyMath.DefaultThresholdPx;
         public static float canopyFadePx = CanopyMath.DefaultFadePx;
 
+        // THE LOOK OF THE WORLD MAP (RM_WorldLooks.cs; his words of 2026-12-29: "make these settings in the game rather than having to
+        // decide now"). "Today" or the key of a look in WorldLooks/looks.xml. The switches below draw today's look. Looks only. At once.
+        public const string DefaultMapLook = "Orbit";     // since a judge that did not make it called its live pictures close to the painting (2026-12-29)
+        public static string worldMapLook = DefaultMapLook;
+
         // WORLDMAP_BORDER_BLEND (2026-10-20): soft gradients between neighbouring land biomes on the planet, and seas that
         // deepen away from the coast (RM_WorldLook.cs). Looks only; the world is untouched. Applies at once.
         public static bool worldBorderBlend = true;
@@ -122,6 +127,7 @@ namespace RimMandrake.Biomes
         /// <summary>The planet-look block back to its shipped values (the defaults in the field initialisers above).</summary>
         public static void ResetWorldLook()
         {
+            worldMapLook = DefaultMapLook;
             worldBorderBlend = true;
             worldSeaDepth = true;
             worldSeabedShading = true;
@@ -165,6 +171,8 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref canopyEnabled, "canopyEnabled", true);
             Scribe_Values.Look(ref canopyThresholdPx, "canopyThresholdPx", CanopyMath.DefaultThresholdPx);
             Scribe_Values.Look(ref canopyFadePx, "canopyFadePx", CanopyMath.DefaultFadePx);
+            Scribe_Values.Look(ref worldMapLook, "worldMapLook", DefaultMapLook);
+            if (worldMapLook.NullOrEmpty()) worldMapLook = DefaultMapLook;
             Scribe_Values.Look(ref worldBorderBlend, "worldBorderBlend", true);
             Scribe_Values.Look(ref worldSeaDepth, "worldSeaDepth", true);
             Scribe_Values.Look(ref worldSeabedShading, "worldSeabedShading", true);
@@ -273,7 +281,7 @@ namespace RimMandrake.Biomes
         }
 
         string worldLookShown;
-        static string WorldLookKey() => RM_BiomesSettings.worldBorderBlend + "/" + RM_BiomesSettings.worldSeaDepth + "/"
+        static string WorldLookKey() => RM_BiomesSettings.worldMapLook + "/" + RM_BiomesSettings.worldBorderBlend + "/" + RM_BiomesSettings.worldSeaDepth + "/"
             + RM_BiomesSettings.worldSeabedShading + "/"
             + RM_BiomesSettings.worldBiomeSwirls + "/" + RM_BiomesSettings.worldBiomeDecals + "/"
             + RM_BiomesSettings.worldChillUnlit + "/" + RM_BiomesSettings.worldTwilightGlass + "/"
@@ -315,6 +323,34 @@ namespace RimMandrake.Biomes
                 foreach (var e in members) settings.enabled.Remove(e.key);   // absent key = on = the shipped default
             });
             return true;
+        }
+
+        // One choice of five. It applies when it is clicked, with the settings page still open over the globe.
+        void WorldMapLookChoice(Listing_Standard list)
+        {
+            Text.Font = GameFont.Medium;
+            list.Label("World map look [now]");
+            Text.Font = GameFont.Small;
+            string was = RM_BiomesSettings.worldMapLook;
+            if (list.RadioButton("Today's look: the drawn map, with soft borders, small marks and sun-lit peaks. The planet switches below belong to it.",
+                    was == RM_WorldLooks.Today || !RM_WorldLooks.CanDraw))
+                RM_BiomesSettings.worldMapLook = RM_WorldLooks.Today;
+            foreach (RM_WorldLookTable.Look l in RM_WorldLooks.Table.looks)
+            {
+                bool ready = RM_WorldLooks.Ready(l.key);
+                GUI.color = ready ? Color.white : Color.gray;
+                if (list.RadioButton(l.label + ": " + l.blurb, was == l.key && ready, 0f,
+                        ready ? "Looks only: tiles, borders, roads, rivers and landmarks stay as they are. The planet redraws at once."
+                              : RM_WorldLooks.CanDraw ? "The pictures of this look are not in this version of the mod." : "Needs RimWorld 1.7.") && ready)
+                    RM_BiomesSettings.worldMapLook = l.key;
+            }
+            GUI.color = Color.white;
+            if (!RM_WorldLooks.CanDraw) list.Label("The other looks need RimWorld 1.7.");
+            else if (RM_BiomesSettings.worldMapLook != RM_WorldLooks.Today)
+                list.Label("This look draws its own borders, high ground, seas, rivers, roads and landmarks. Of the switches below only those for the boiling "
+                           + "Scald, the milk of the Grey Sea and the sea floor still show.");
+            if (RM_BiomesSettings.worldMapLook != was) WriteSettings();
+            list.Gap(6f);
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
@@ -373,8 +409,9 @@ namespace RimMandrake.Biomes
             }
 
             if (string.IsNullOrWhiteSpace(searchQuery)
-                || RimMandrake.Shared.SettingsKitCore.Matches("world map planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces", searchQuery))
+                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces", searchQuery))
             {
+                WorldMapLookChoice(list);
                 list.CheckboxLabeled("Planet: soft borders between biomes [now]", ref RM_BiomesSettings.worldBorderBlend,
                     "On the world map, the edge between two land biomes fades over half a tile on each side instead of "
                     + "a hard hex line.\n\nLooks only. Default: on. Takes effect at once (the planet redraws).");

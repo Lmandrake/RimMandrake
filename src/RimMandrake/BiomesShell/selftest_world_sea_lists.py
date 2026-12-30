@@ -203,7 +203,7 @@ def t_glass_draws_on_water(look):
         bad.append("Wrap does not draw glassBiomes with water allowed")
     if not re.search(r'BuildSwirls\(layer, mine, swirlBiomes, false, "swirls"\)', look):
         bad.append("Wrap does not draw swirlBiomes with water excluded")
-    if not re.search(r"if \(RM_BiomesSettings\.worldTwilightGlass\) sb\.Append", look):
+    if not re.search(r"if \(look == null && RM_BiomesSettings\.worldTwilightGlass\) sb\.Append", look):
         bad.append("the glass layer is not gated on worldTwilightGlass")
     if "RM_WorldLookLists.UvScale(" not in look:
         bad.append("BuildSwirls does not take a per-entry scale (RM_WorldLookLists.UvScale)")

@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Offline check of the looks of the world map. Page: design/specs/2026-12-29-world-map-look/boundary.md (one function per promise).
+
+Every check runs on the files as they are and then on planted faults (MUTANTS); a fault that no check reports fails the run.
+What it cannot see: whether the game compiles the GLSL, and how it looks. prove_world_map_looks_live.py reads those in a game.
+
+    python3 src/RimMandrake/BiomesShell/selftest_world_map_looks.py
+"""
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RM = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(RM))
+sys.path.insert(0, os.path.join(RM, "Utils"))
+import biomes_compose  # noqa: E402
+
+SRC = os.path.join(HERE, "Source")
+PART = os.path.join(RM, "TerminalBiomes", "1.7")
+PICS = os.path.join(HERE, "Textures", "World", "Looks")
+SHEETS = os.path.join(ROOT, "design", "specs", "2026-12-29-world-map-look", "landform_sheets.json")
+DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
+LOOKS, TABLE, PATHS, MOD, LOOK = "RM_WorldLooks.cs", "RM_WorldLookTable.cs", "RM_WorldLookPaths.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs"
+
+
+def read(p):
+    with open(p, encoding="utf-8-sig") as fh:
+        return fh.read().replace("\r\n", "\n")
+
+
+def load():
+    f = {n: read(os.path.join(SRC, n)) for n in (LOOKS, TABLE, PATHS, MOD, LOOK)}
+    f.update({os.path.basename(p): read(p) for p in glob.glob(os.path.join(PART, "Shaders", "RM_World*.glsl"))})
+    f["defs"] = read(os.path.join(PART, "Defs", "ShaderDefs", "RM_WorldLooks.xml"))
+    f["looks"] = read(os.path.join(HERE, "WorldLooks", "looks.xml"))
+    f["sheets"] = read(SHEETS)
+    f["manifest"] = read(os.path.join(RM, "Biomes.compose.json"))
+    return f
+
+
+def bare(s):
+    return re.sub(r"//.*", "", s)
+
+
+def looks(f):
+    return ET.fromstring(f["looks"].encode()).findall("look")
+
+
+def t_one_choice_of_five(f):
+    bad, m = [], f[MOD]
+    if len(looks(f)) != 4 or len({k.get("key") for k in looks(f)}) != 4 or not all(k.get("label") and k.get("blurb") for k in looks(f)):
+        bad.append("the table does not hold four looks with a name and a line")
+    page = m.split("void WorldMapLookChoice(")[1].split("\n        }\n")[0] if "void WorldMapLookChoice(" in m else ""
+    for want, why in (("in RM_WorldLooks.Table.looks", "the page does not offer each look of the table"),
+                      ("RM_BiomesSettings.worldMapLook = RM_WorldLooks.Today", "the page does not offer today's look"),
+                      ("&& ready)\n                    RM_BiomesSettings.worldMapLook = l.key", "a look that cannot be drawn can be chosen"),
+                      ("if (RM_BiomesSettings.worldMapLook != was) WriteSettings();", "the choice is not applied when it is clicked")):
+        if want not in page:
+            bad.append(why)
+    if "WorldMapLookChoice(list);" not in m:
+        bad.append("the page does not show the choice")
+    if "worldMapLook = DefaultMapLook;" not in m.split("public static void ResetWorldLook()")[1].split("}")[0]:
+        bad.append("a reset does not put the look back")
+    if 'Scribe_Values.Look(ref worldMapLook, "worldMapLook", DefaultMapLook);' not in m:
+        bad.append("the choice is not saved")
+    if "RM_BiomesSettings.worldMapLook" not in re.search(r"static string WorldLookKey\(\) =>(.*?);", m, re.S).group(1):
+        bad.append("the planet does not redraw when the look changes")
+    if not re.search(r"bool Ready\(string key\) => CanDraw && Directory\.Exists", f[LOOKS]):
+        bad.append("a look without pictures is not grey")
+    return bad
+
+
+def t_a_look_is_data(f):
+    keys = [k.get("key") for k in looks(f)]
+    bad = ["%s names the look %s in its code" % (n, k) for n in (LOOKS, TABLE, PATHS, LOOK, MOD) for k in keys
+           if '"%s"' % k in re.sub(r"DefaultMapLook = [^;]*;", "", bare(f[n]))]
+    default = re.search(r'const string DefaultMapLook = (?:RM_WorldLooks\.(Today)|"(\w+)");', f[MOD])
+    if not default or not (default.group(1) or default.group(2) in keys):
+        bad.append("the shipped default is no look of the table")
+    return bad
+
+
+def needs(f):
+    """(part of a look, number or colour) that the C# reads with no value to fall back on."""
+    out = {}
+    for n in (LOOKS, PATHS):
+        for body in re.split(r"\n        (?=(?:public |internal |private )?static )", bare(f[n])):
+            part = {v: p for v, p in re.findall(r'(\w+) = (?:g\.)?look\["(\w+)"\]', body)}
+            if "RM_WorldLookTable.Node n, bool bank" in body or "RM_WorldLookTable.Node node, bool river" in body:
+                part.update({"n": "rivers", "node": "rivers"})
+            for v, kind, key in re.findall(r'\b(\w+)\.(Num|Colour|Triple)\("(\w+)"\)', body):
+                if v in part:
+                    out.setdefault((part[v], key), n)
+                    if part[v] == "rivers":
+                        out.setdefault(("roads", key), n)
+            for p, key in re.findall(r'look\["(\w+)"\]\.(?:Num|Colour)\("(\w+)"\)', body):
+                out.setdefault((p, key), n)
+    for h in "2345":
+        out[("hills", "h" + h)] = out[("mountains", "h" + h)] = LOOKS
+    return out
+
+
+def t_every_number_is_there(f):
+    bad, want = [], needs(f)
+    if len(want) < 45:
+        return ["only %d numbers of the looks are found in the C#: this check has gone blind" % len(want)]
+    for look in looks(f):
+        for part, key in sorted(want):
+            node = look.find(part)
+            if node is None:
+                if part in ("paper", "dust"):
+                    continue
+                bad.append("%s has no <%s>" % (look.get("key"), part))
+            elif node.get(key) is None and not (key in ("lines", "glint") and node.get(key + "Strength") is None):
+                bad.append("%s: <%s> has no %s" % (look.get("key"), part, key))
+        for e in look.iter():
+            for k, v in e.attrib.items():
+                if k in ("colour", "tint", "rock", "bank", "near", "deep", "surf", "beach", "lines", "glint") and not (e.tag == "landforms" and k == "tint") and not re.fullmatch(r"\d{1,3}(,\d{1,3}){2}", v):
+                    bad.append("%s: <%s %s=%r> is no colour" % (look.get("key"), e.tag, k, v))
+    return bad
+
+
+def t_every_shader_gets_its_numbers(f):
+    bad, cs = [], bare(f[LOOKS] + f[PATHS])
+    defs = {d.findtext("defName"): d.find("shaderProgram") for d in ET.fromstring(f["defs"].encode()).findall("ShaderDef")}
+    asked = set(re.findall(r'NewMaterial\("(\w+)"', cs))
+    if asked != set(defs):
+        bad.append("the C# asks for %s and the ShaderDefs are %s" % (sorted(asked), sorted(defs)))
+    for name, prog in defs.items():
+        for tag in ("vertexShaderFileName", "fragmentShaderFileName"):
+            file = prog.findtext(tag)
+            if file not in f:
+                bad.append("%s names %s, which is not in 1.7/Shaders" % (name, file))
+                continue
+            for inc in re.findall(r'#include "([^"]+)"', f[file]):
+                if inc.startswith("RM_") and inc not in f:
+                    bad.append("%s includes %s, which is not there" % (file, inc))
+        text = bare(f.get(prog.findtext("fragmentShaderFileName"), ""))
+        block = re.search(r"uniform MaterialUniforms\s*\{(.*?)\}", text, re.S)
+        fields = re.findall(r"\b(?:vec4|float)\s+(_\w+);", block.group(1) if block else "") + re.findall(r"uniform sampler2D (_\w+);", text)
+        if not fields:
+            bad.append("%s has no fields: this check has gone blind" % name)
+        body = cs.split('NewMaterial("%s"' % name)[-1].split("NewMaterial(")[0]
+        for x in fields:
+            stem = x.rstrip("012")
+            if x == "_Color" or x == "_MainTex" and '"_MainTex"' in body:
+                continue
+            if not re.search(r'Set(?:Vector|Texture|Float)\("(?:%s"|%s" \+ i)' % (x, stem), body) and not (x in ("_Grade", "_Cast", "_Dark") and "Grade(m, " in body):
+                bad.append("%s: the C# never sets %s" % (name, x))
+        for lo, hi in re.findall(r"smoothstep\(\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*,", text):
+            if float(lo) >= float(hi):
+                bad.append("%s has undefined smoothstep edges %s, %s" % (name, lo, hi))
+    return bad
+
+
+def t_every_ground_has_a_colour(f):
+    ours = set()
+    for p in glob.glob(os.path.join(RM, "..", "*", "*", "Defs", "**", "*.xml"), recursive=True):
+        s = read(p)
+        if "<BiomeDef" in s:
+            for d in ET.fromstring(s.encode()).findall("BiomeDef"):
+                if d.findtext("defName") and (d.findtext("isWaterBiome") or "").lower() != "true":
+                    ours.add(d.findtext("defName"))
+    known = {k.get("def") for look in looks(f) for k in look.findall("biome")}
+    bad = [] if len(ours & known) >= 20 else ["only %d of our biomes are found: this check has gone blind" % len(ours & known)]
+    bad += ["the looks name %s, and no mod of ours has this biome" % b for b in sorted(known - ours)]
+    rows = [{b.get("def"): b for b in look.findall("biome")} for look in looks(f)]
+    for look, row in zip(looks(f), rows):
+        for b in sorted(known):
+            have = os.path.isfile(os.path.join(PICS, look.get("key"), "Ground", b + ".dds"))
+            if b not in row and not have:
+                bad.append("%s says nothing of %s" % (look.get("key"), b))
+            elif not have and os.path.isdir(os.path.join(PICS, look.get("key"))) and row[b].get("colour") is None:
+                bad.append("%s: %s has no picture and no colour" % (look.get("key"), b))
+    return bad
+
+
+def t_only_the_chosen_look_is_loaded(f):
+    bad = []
+    cs = f[LOOKS]
+    leave = cs.split("public static void Leave()")[1].split("\n        }\n")[0]
+    for want in ("foreach (Material m in mats)", "UnityEngine.Object.Destroy(p.tex)", "pictures.Clear();"):
+        if want not in leave:
+            bad.append("Leave() keeps something: %s" % want)
+    if "if (picturesOf != look.key) { Leave(); picturesOf = look.key; }" not in cs:
+        bad.append("another look does not free the look before it")
+    if "if (!floor && look == null) RM_WorldLooks.Leave();" not in f[LOOK]:
+        bad.append("today's look does not free the look before it")
+    if "ContentFinder" in bare(cs) + bare(f[PATHS]):
+        bad.append("a look asks the game's own store of pictures, which holds every look")
+    return bad
+
+
+def ship(f, tmp, pictures):
+    """The composer run on this table, this manifest and a small tree of pictures."""
+    src = os.path.join(tmp, "src")
+    home = os.path.join(src, "RimMandrake", "BiomesShell")
+    shell = json.loads(f["manifest"])["shell"]
+    cfg = shell.get("world_looks")
+    if not cfg:
+        raise ValueError("the manifest ships no look")
+    for p, text in ((os.path.join(home, cfg["table"]), f["looks"]), (os.path.join(tmp, cfg["landforms"]), f["sheets"])):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    for p in pictures:
+        t = os.path.join(home, cfg["pictures"], p)
+        os.makedirs(os.path.dirname(t), exist_ok=True)
+        open(t, "w").close()
+    out = os.path.join(tmp, "out", "WorldLooks")
+    biomes_compose.ship_world_looks(src, shell, out)
+    return out
+
+
+def t_landforms_are_the_sheets(f):
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            out = ship(f, tmp, ("Orbit/Hills.dds", "Orbit/Ground/RM_Rockland.dds", "Orbit/Landforms/RM_Landforms_A.dds", "Orbit/a.md"))
+        except (ValueError, biomes_compose.ComposeError) as e:
+            return [str(e)]
+        have = sorted(os.path.relpath(os.path.join(d, n), out) for d, _, ns in os.walk(out) for n in ns)
+        if have != ["Orbit/Ground/RM_Rockland.dds", "Orbit/Hills.dds", "Orbit/Landforms/RM_Landforms_A.dds", "landforms.xml", "looks.xml"]:
+            return ["the mod ships %s" % have]
+        root = ET.parse(os.path.join(out, "landforms.xml")).getroot()
+    d = json.loads(f["sheets"])
+    want = sorted((k, c["sheet"], c["cell"], c["keeps_own_colour"], c["coast"]) for k, v in d["landmarks"].items() for c in v)
+    got = sorted((e.get("landmark"), e.get("sheet"), int(e.get("cell")), e.get("own") == "true", e.get("coast") == "true") for e in root.findall("form"))
+    bad = [] if want == got and want and int(root.get("grid")) == d["grid"] else ["landforms.xml is not landform_sheets.json"]
+    for look in os.listdir(PICS) if os.path.isdir(PICS) else ():
+        for s in {w[1] for w in want}:
+            if os.path.isdir(os.path.join(PICS, look, "Landforms")) and not os.path.isfile(os.path.join(PICS, look, "Landforms", s + ".dds")):
+                bad.append("%s has no sheet %s" % (look, s))
+    return bad
+
+
+def t_no_look_no_hole(f):
+    bad = []
+    fail = f[LOOKS].split("public static void Fail(Exception e)")[1].split("\n        }\n")[0]
+    if "failed = RM_BiomesSettings.worldMapLook;" not in fail or "SetAllLayersDirty()" not in fail:
+        bad.append("a look that fails does not bring today's look back")
+    if "k == failed" not in f[LOOKS] or "if (look != null) { RM_WorldLooks.Fail(e); yield break; }" not in f[LOOK]:
+        bad.append("a look that failed is tried again at each redraw")
+    if 'Must(look.key, "Ground/RM_Rockland")' not in f[LOOKS]:
+        bad.append("a ground with no picture has nothing to fall back on")
+    return bad
+
+
+def pictures():
+    return sorted(glob.glob(os.path.join(PICS, "**", "*.dds"), recursive=True))
+
+
+def t_pictures_can_be_read():
+    """The real C# (RM_WorldLookTable.cs alone, compiled) reads each picture; numpy and PIL read it too."""
+    files = pictures()
+    if not files:
+        return ["UNMEASURED: no picture on disk (a slim clone: scratch_clone.py shape . --media src/RimMandrake/BiomesShell)"]
+    bad = []
+    for p in files:
+        with open(p, "rb") as fh:
+            h = fh.read(128)
+        height, width = struct.unpack("<II", h[12:20])
+        mips = struct.unpack("<I", h[28:32])[0]
+        if h[84:88] not in (b"DXT1", b"DXT5") or 2 ** (mips - 1) < max(width, height) // 4:
+            bad.append("%s: kind %r, %d x %d, %d small copies" % (os.path.relpath(p, PICS), h[84:88], width, height, mips))
+    from selftest_world_paths_drawn import _exec_scratch, _find_dotnet
+    dotnet = _find_dotnet()
+    if dotnet is None:
+        return bad + ["UNMEASURED: no dotnet.exe"]
+    base = _exec_scratch()
+    os.makedirs(base, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="world_map_looks_", dir=base)
+    try:
+        shutil.copy2(os.path.join(SRC, TABLE), tmp)
+        some = [p for p in files if "Ground" in p][:3] + [p for p in files if "Landforms" in p][:1] + [p for p in files if "Mountains" in p][:1]
+        for i, p in enumerate(some):
+            shutil.copy2(p, os.path.join(tmp, "%d.dds" % i))
+        with open(os.path.join(tmp, "p.cs"), "w") as fh:
+            fh.write('using System; using System.IO; using RimMandrake.Biomes;\nclass P { static void Main() { for (int i = 0; File.Exists(i + ".dds"); i++) { '
+                     'var r = RM_DdsStats.Read(File.ReadAllBytes(i + ".dds"), 4); Console.WriteLine(FormattableString.Invariant('
+                     '$"{r.mean[0]} {r.mean[1]} {r.mean[2]} {r.spread} {r.cellLight[1]} {r.cellLight[4]}")); } } }')
+        with open(os.path.join(tmp, "p.csproj"), "w") as fh:
+            fh.write('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')
+        r = subprocess.run([dotnet, "run", "--project", "p.csproj"], cwd=tmp, capture_output=True, text=True)
+        if r.returncode:
+            return bad + ["the reader does not compile or run: " + (r.stdout + r.stderr)[-600:]]
+        rows = [[float(x) for x in l.split()] for l in r.stdout.splitlines() if l.strip()]
+    finally:
+        shutil.rmtree(tmp, True)
+    import numpy as np
+    from PIL import Image
+    if len(rows) != len(some):
+        return bad + ["the reader gave %d rows for %d pictures" % (len(rows), len(some))]
+    for p, row in zip(some, rows):
+        a = np.asarray(Image.open(p).convert("RGBA").transpose(Image.FLIP_TOP_BOTTOM), float) / 255
+        n, light = a.shape[0] // 4, a[..., :3].mean(2)
+        cell = [float((light * a[..., 3])[y * n:y * n + n, x * n:x * n + n].sum() / max(a[y * n:y * n + n, x * n:x * n + n, 3].sum(), 1e-9)) for y, x in ((0, 1), (1, 0))]
+        if "Mountains" in p or "Landforms" not in p:
+            if max(abs(row[i] - a[..., i].mean()) for i in range(3)) > 0.02:
+                bad.append("%s: the C# reads the mean %s, PIL %s" % (os.path.relpath(p, PICS), row[:3], a[..., :3].mean((0, 1))))
+        elif max(abs(row[4 + i] - cell[i]) for i in range(2)) > 0.04:
+            bad.append("%s: the C# reads the light of cells %s, PIL %s" % (os.path.relpath(p, PICS), row[4:], cell))
+    return bad
+
+
+def t_dll_built_from_source():
+    rows = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
+    with open(DLL, "rb") as fh:
+        if [r[2] for r in rows if r[:2] == ["#", "dll:"]] != [hashlib.sha256(fh.read()).hexdigest()]:
+            return ["the committed DLL is not the one its .srchash stamped"]
+    have = {os.path.basename(r[1]): r[0] for r in rows if r[0] != "#"}
+    bad = []
+    for n in (LOOKS, TABLE, PATHS, MOD, LOOK):
+        with open(os.path.join(SRC, n), "rb") as fh:
+            if have.get(n) != hashlib.sha256(fh.read()).hexdigest():
+                bad.append("the DLL was not built from this %s: run winbuild.py" % n)
+    return bad
+
+
+MUTANTS = (  # (the check that must go red, file, old, new)
+    (t_one_choice_of_five, MOD, 'Scribe_Values.Look(ref worldMapLook, "worldMapLook", DefaultMapLook);', ""),
+    (t_one_choice_of_five, MOD, 'WorldLookKey() => RM_BiomesSettings.worldMapLook + "/" + ', "WorldLookKey() => "),
+    (t_one_choice_of_five, MOD, "&& ready)\n", ")\n"),
+    (t_one_choice_of_five, "looks", '<look key="Chart"', '<look key="Relief"'),
+    (t_a_look_is_data, LOOKS, 'if (!look.Has("paper"))', 'if (look.key != "Chart")'),
+    (t_every_number_is_there, "looks", ' crisp="', ' crips="'),
+    (t_every_number_is_there, "looks", "<foot ", "<feet "),
+    (t_every_number_is_there, "looks", ' h3="', ' h9="'),
+    (t_every_shader_gets_its_numbers, LOOKS, 'm.SetVector("_FootAt"', 'm.SetVector("_FootOf"'),
+    (t_every_shader_gets_its_numbers, LOOKS, 'm.SetTexture("_Ground" + i, b.tex);', ""),
+    (t_every_shader_gets_its_numbers, PATHS, 'm.SetVector("_Wear"', 'm.SetVector("_Worn"'),
+    (t_every_shader_gets_its_numbers, "defs", "RM_WorldLookSea.frag.glsl", "RM_WorldLookSeas.frag.glsl"),
+    (t_every_ground_has_a_colour, "looks", '<biome def="RM_TheForge"', '<biome def="RM_TheForges"'),
+    (t_only_the_chosen_look_is_loaded, LOOKS, "UnityEngine.Object.Destroy(p.tex)", "p.stats = null"),
+    (t_only_the_chosen_look_is_loaded, LOOK, "if (!floor && look == null) RM_WorldLooks.Leave();", ""),
+    (t_landforms_are_the_sheets, "sheets", '"cell": 3', '"cell": 16'),
+    (t_landforms_are_the_sheets, "manifest", '"world_looks"', '"world_look"'),
+    (t_no_look_no_hole, LOOK, "RM_WorldLooks.Fail(e); yield break;", "yield break;"),
+)
+
+
+def main():
+    f = load()
+    checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
+              t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_no_look_no_hole)
+    bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+    said = t_pictures_can_be_read()
+    bad += [("t_pictures_can_be_read", w) for w in said if not w.startswith("UNMEASURED")]
+    for w in said:
+        if w.startswith("UNMEASURED"):
+            print("t_pictures_can_be_read: " + w)
+    if not bad:
+        for check, name, old, new in MUTANTS:
+            if old not in f[name]:
+                bad.append(("mutants", "%s: %r is not in the file: update the fault" % (name, old)))
+            elif not check(dict(f, **{name: f[name].replace(old, new)})):
+                bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
+    for n, w in bad:
+        print("FAIL %s: %s" % (n, w))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 2, len(MUTANTS)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

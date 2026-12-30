@@ -620,6 +620,50 @@ def joining(src_root, group):
     return m
 
 
+def ship_world_looks(src_root, shell, dest):
+    """The looks of the world map (design/specs/2026-12-29-world-map-look/boundary.md) -> number of files. The pictures leave
+    Textures/ on the way: the game takes in every file of a Textures/ folder at start, and only the chosen look may be loaded.
+    The landform sheets are named in one JSON file of the art; the mod reads the same facts as landforms.xml."""
+    cfg = shell["world_looks"]
+    home = os.path.join(src_root, TIER_DIR, shell["source"])
+    table, pics = os.path.join(home, cfg["table"]), os.path.join(home, cfg["pictures"])
+    sheets = os.path.join(os.path.dirname(os.path.abspath(src_root)), cfg["landforms"])
+    for p in (table, sheets):
+        if not os.path.isfile(p):
+            raise ComposeError("the looks of the world map: no file %s" % p)
+    os.makedirs(dest)
+    shutil.copy2(table, os.path.join(dest, "looks.xml"))
+    _write_xml(landforms_xml(sheets), os.path.join(dest, "landforms.xml"))
+    n = 2
+    want = {k.get("key") for k in ET.parse(table).getroot().findall("look")}
+    have = sorted(os.listdir(pics)) if os.path.isdir(pics) else []
+    for look in have:
+        if look not in want:
+            raise ComposeError("the looks of the world map: %s has pictures and no <look> in %s" % (look, cfg["table"]))
+        for dp, _, fn in os.walk(os.path.join(pics, look)):
+            for f in sorted(fn):
+                if not f.endswith(".dds"):
+                    continue
+                t = os.path.join(dest, look, os.path.relpath(os.path.join(dp, f), os.path.join(pics, look)))
+                os.makedirs(os.path.dirname(t), exist_ok=True)
+                shutil.copy2(os.path.join(dp, f), t)
+                n += 1
+    return n
+
+
+def landforms_xml(path):
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    root = ET.Element("landforms", {"grid": str(d["grid"])})
+    for name, cells in sorted(d["landmarks"].items()):
+        for c in cells:
+            if c["sheet"] not in d["sheets"] or not 0 <= c["cell"] < d["grid"] ** 2:
+                raise ComposeError("%s: %s has a cell that no sheet holds: %s" % (os.path.basename(path), name, c))
+            ET.SubElement(root, "form", {"landmark": name, "sheet": c["sheet"], "cell": str(c["cell"]),
+                                         "own": str(bool(c["keeps_own_colour"])).lower(), "coast": str(bool(c["coast"])).lower()})
+    return root
+
+
 def build(src_root, tree_fn, holds, log=print, group="biomes"):
     """Compose the big mod `group` into a fresh temp dir. Outside the biomes only the parts that have passed the
     owner's walk join; each other part is named with its reason.
@@ -743,6 +787,9 @@ def build(src_root, tree_fn, holds, log=print, group="biomes"):
                 shutil.copy2(p, os.path.join(out, "Assemblies", os.path.basename(p)))
             log("  compose  %-20s %-34s %4d file(s) -> Assemblies/"
                 % ("(settings shell)", shell["source"], len(shell_files)))
+            if shell.get("world_looks"):
+                n = ship_world_looks(src_root, shell, os.path.join(out, "WorldLooks"))
+                log("  compose  %-20s %-34s %4d file(s) -> WorldLooks/" % ("(world map looks)", shell["source"], n))
 
         names = {x["about"]["packageId"].lower(): x["about"]["name"] for x in joined_manifests(src_root)} if others else {}
         about_root, prov = union_about(abouts, retired, m, {p: (t, names[t]) for p, t in others.items()})
