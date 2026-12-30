@@ -125,7 +125,9 @@ def t_the_same_planet_gives_the_same_list():
     """All the stages, done again from the dump in git, are the edits of the list, tile for tile."""
     rec, p = R.Record(LIST), NOW
     assert len(rec.edits) == len(X.STAGES), "the list has %d edits and there are %d stages" % (len(rec.edits), len(X.STAGES))
-    for (what, _, q), e in zip(X.make(NOW), rec.edits):
+    stages = list(X.make(NOW))
+    assert len(stages) == len(rec.edits), "repaint ran %d stages but the list has %d edits" % (len(stages), len(rec.edits))
+    for (what, _, q), e in zip(stages, rec.edits):
         want = {int(t): a for t, (_, a) in e["tiles"].items()}
         got = {t: s.line() for t, s in q.tiles.items() if s != p.tiles[t]}
         assert e["does"].endswith(what) and got == want, "the stage '%s' gives %d tiles and the list has %d" % (what, len(got), len(want))
