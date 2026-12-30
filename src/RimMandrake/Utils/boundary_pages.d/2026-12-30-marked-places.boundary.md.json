@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-30-marked-places/boundary.md",
+  "tests": "src/RimMandrake/BiomesShell/selftest_marked_places.py"
+}

@@ -28,6 +28,7 @@
     <label>ancient freezing vent</label>
     <description>This area has a number of massive freezing vents. An ancient mechanism buried deep beneath the earth will occasionally vent large amounts of freezing cold air, lowering temperatures greatly.</description>
     <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequireAnyOf="mandrake.rm.terminalbiomes,mandrake.rm.biomes"><kind>RM_Mark_OldVent</kind></li>
       <li Class="RimMandrake.EnvironmentalHazards.RM_TileMutatorPortExtension">
         <ventDef>RM_AncientFreezingVent</ventDef>
       </li>
@@ -39,6 +40,7 @@
     <label>gray pall vent</label>
     <description>This area has a number of rusted, foreboding vents. An ancient mechanism buried deep beneath the earth will occasionally vent large amounts of sickly looking smoke that will plunge the area into a preternatural darkness.</description>
     <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequireAnyOf="mandrake.rm.terminalbiomes,mandrake.rm.biomes"><kind>RM_Mark_OldVent</kind></li>
       <li Class="RimMandrake.EnvironmentalHazards.RM_TileMutatorPortExtension">
         <ventDef>RM_AncientGrayPallVent</ventDef>
       </li>
@@ -50,6 +52,7 @@
     <label>blood rain vent</label>
     <description>This area has a number of gigantic corroded vents. An ancient mechanism buried deep beneath the earth will occasionally vent huge red clouds of a vaporized blood-like substance that will coalesce into a disgusting blood rain.</description>
     <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequireAnyOf="mandrake.rm.terminalbiomes,mandrake.rm.biomes"><kind>RM_Mark_OldVent</kind></li>
       <li Class="RimMandrake.EnvironmentalHazards.RM_TileMutatorPortExtension">
         <ventDef>RM_AncientBloodRainVent</ventDef>
       </li>

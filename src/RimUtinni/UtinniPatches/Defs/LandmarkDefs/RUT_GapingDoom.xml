@@ -37,6 +37,9 @@
     <mutatorChances>
       <RSW_DeadSarlaccCave MayRequire="mandrake.rsw.swbestiary" Required="True" />
     </mutatorChances>
+    <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequire="mandrake.rm.biomes"><kind MayRequire="mandrake.rsw.swbestiary">RSW_Mark_DeadSarlacc</kind></li>
+    </modExtensions>
   </LandmarkDef>
 
 </Defs>

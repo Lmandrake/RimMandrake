@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The kinds of marked place on the world map: which are famous, what each gives, and when it is stripped bare.
+     Page: design/specs/2026-12-30-marked-places/boundary.md. Code: RM_KnownPlaces.cs and RM_PlaceStock.cs in Baroque Biomes.
+     The names under mutators and landmarks are of the game and of Vanilla Expanded; a name that is not loaded is skipped. A landmark or a mutator of
+     another mod of ours says itself what it is, with the def extension RimMandrake.Biomes.RM_MarkedAs, and a mod can add a kind of its own.
+     order: of two kinds on one tile the lower one gives the sign. leftAtMost: the share that may be left in a place that counts as stripped. -->
+<Defs>
+
+  <!-- ===== old works to strip ===== -->
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_LaunchSite</defName>
+    <label>launch site</label>
+    <description>Old launch pads with pods that still fly.</description>
+    <sign>OldWorks</sign><order>10</order><famous>true</famous>
+    <mutators><li>AncientLaunchSite</li></mutators>
+    <landmarks><li>AncientLaunchSite</li></landmarks>
+    <gifts><li><way>Things</way><things><li>AncientTransportPod</li></things><leftAtMost>0.2</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_OldVault</defName>
+    <label>old vault</label>
+    <description>A sealed store of old goods. Its guns may still work.</description>
+    <sign>OldWorks</sign><order>30</order>
+    <mutators><li>AncientWarehouse</li><li>Stockpile</li></mutators>
+    <landmarks><li>AncientWarehouse</li></landmarks>
+    <gifts>
+      <li><way>Goods</way><leftAtMost>0.2</leftAtMost></li>
+      <li><way>Things</way><things><li>AncientHatch</li></things><leftAtMost>0</leftAtMost></li>
+    </gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_OldGarrison</defName>
+    <label>old garrison</label>
+    <description>An old fort with weapons and armor, working turrets, and whatever sleeps inside.</description>
+    <sign>OldWorks</sign><order>31</order>
+    <mutators><li>AncientGarrison</li></mutators>
+    <landmarks><li>AncientGarrison</li></landmarks>
+    <gifts><li><way>Goods</way><leftAtMost>0.2</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_FuelWorks</defName>
+    <label>fuel works</label>
+    <description>An old refinery with fuel in bulk, and its guards. Fuel burns.</description>
+    <sign>OldWorks</sign><order>32</order>
+    <mutators><li>AncientChemfuelRefinery</li></mutators>
+    <landmarks><li>AncientChemfuelRefinery</li></landmarks>
+    <gifts><li><way>Goods</way><leftAtMost>0.2</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_OldHarbor</defName>
+    <label>old harbor</label>
+    <description>A dead port with salvage and a sheltered beach.</description>
+    <sign>OldWorks</sign><order>33</order>
+    <mutators><li>Harbor</li></mutators>
+    <landmarks><li>Harbor</li><li>RM_Landmark_IslandHarbor</li></landmarks>
+    <gifts><li><way>Junk</way><leftAtMost>0.25</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <!-- the machines of a quarry cannot be taken apart: its gift is its ore -->
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_OldQuarry</defName>
+    <label>old quarry</label>
+    <description>A worked mountain with much ore, dead machines, a cave for cover, and old charges that still go off.</description>
+    <sign>OldWorks</sign><order>34</order>
+    <mutators><li>AncientQuarry</li></mutators>
+    <landmarks><li>AncientQuarry</li></landmarks>
+    <gifts><li><way>Ore</way><leftAtMost>0.5</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_Uplink</defName>
+    <label>uplink</label>
+    <description>An old mast that talks to orbit. Hacked, it shows a hidden place up there.</description>
+    <sign>OldWorks</sign><order>40</order>
+    <mutators><li>AncientUplink</li></mutators>
+    <landmarks><li>RM_Landmark_Uplink</li></landmarks>
+    <gifts><li><way>Things</way><things><li>AncientUplink</li></things><leftAtMost>0</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_JunkField</defName>
+    <label>junk field</label>
+    <description>A dumping ground far from any town, with much junk to strip.</description>
+    <sign>OldWorks</sign><order>41</order>
+    <mutators><li>Junkyard</li></mutators>
+    <landmarks><li>RM_Landmark_JunkField</li></landmarks>
+    <gifts><li><way>Junk</way><leftAtMost>0.25</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_Ruins</defName>
+    <label>ruins</label>
+    <description>A dead town with walls, small finds, and whatever moved in.</description>
+    <sign>OldWorks</sign><order>42</order>
+    <mutators><li>AncientRuins</li><li>AncientRuins_Frozen</li><li>AbandonedColonyTribal</li><li>AbandonedColonyOutlander</li><li>AncientInfestedSettlement</li></mutators>
+    <landmarks><li>Ruins</li><li>FrozenRuins</li><li>AbandonedColonyTribal</li><li>AbandonedColonyOutlander</li><li>AncientInfestedSettlement</li></landmarks>
+    <gifts><li><way>Goods</way><leftAtMost>0.2</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <!-- ===== the old vents: before the ruin that each of them stands in ===== -->
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_OldVent</defName>
+    <label>old vent</label>
+    <description>A ruin whose old machine still breathes, for days at a time.</description>
+    <sign>Vent</sign><order>35</order><saysWhich>true</saysWhich><neverSpent>true</neverSpent>
+    <mutators><li>AncientSmokeVent</li><li>AncientToxVent</li><li>AncientHeatVent</li></mutators>
+    <landmarks><li>AncientSmokeVent</li><li>AncientToxVent</li><li>AncientHeatVent</li></landmarks>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <!-- ===== water ===== -->
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_Oasis</defName>
+    <label>oasis</label>
+    <description>Water and green in dry land, food, shade, and animals that come to drink.</description>
+    <sign>Oasis</sign><order>20</order><famous>true</famous><neverSpent>true</neverSpent>
+    <mutators><li>Oasis</li></mutators>
+    <landmarks><li>Oasis</li></landmarks>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <!-- ===== land ===== -->
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_GiantBones</defName>
+    <label>giant bones</label>
+    <description>Skeletons of giant beasts, good for bone and good to steer by.</description>
+    <sign>Land</sign><order>15</order><famous>true</famous>
+    <mutators><li>RM_GiantFossils</li></mutators>
+    <landmarks><li>RM_Landmark_GiantBones</li></landmarks>
+    <gifts>
+      <li>
+        <way>Things</way>
+        <things><li>RM_OommokSkeleton</li><li>RM_MuurrokSkeleton</li><li>RM_GuzzkaSkeleton</li><li>RM_VozzikSkeleton</li><li>RM_GiantSkull</li></things>
+        <leftAtMost>0.2</leftAtMost>
+      </li>
+    </gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_GreatCavern</defName>
+    <label>great cavern</label>
+    <description>A mountain hollowed through: shade, cover from the sky, and what lives in the dark.</description>
+    <sign>Land</sign><order>50</order><neverSpent>true</neverSpent>
+    <mutators><li>Cavern</li></mutators>
+    <landmarks><li>Cavern</li></landmarks>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_RichLode</defName>
+    <label>rich lode</label>
+    <description>High ground with far more ore than usual.</description>
+    <sign>Land</sign><order>51</order>
+    <mutators><li>MineralRich</li><li>VEE_DeepOreRich</li></mutators>
+    <landmarks><li>RM_Landmark_RichLode</li></landmarks>
+    <gifts><li><way>Ore</way><leftAtMost>0.5</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <!-- ===== the letter and the words of the tile ===== -->
+  <LetterDef>
+    <defName>RM_FoundPlacesLetter</defName>
+    <color>(171, 190, 199)</color>
+    <flashInterval>240</flashInterval>
+    <letterClass>RimMandrake.Biomes.RM_FoundPlacesLetter</letterClass>
+    <pauseMode>Never</pauseMode>
+    <arriveSound>LetterArrive</arriveSound>
+  </LetterDef>
+
+  <RimMandrake.Biomes.RM_FoundPlacesDef>
+    <defName>RM_FoundPlaces</defName>
+    <label>found places</label>
+    <letter>RM_FoundPlacesLetter</letter>
+    <one>A place on the map</one>
+    <many>{0} places on the map</many>
+    <fromWindows>Faces were pressed to the windows of the ship. On the way the clan saw:</fromWindows>
+    <fromGround>From where the clan stands, it sees:</fromGround>
+    <jump>Show {0}</jump>
+    <stripped>The clan has stripped {0} bare and marks it as spent.</stripped>
+    <state>Marked place</state>
+    <stateSpent>The clan has stripped it bare</stateSpent>
+  </RimMandrake.Biomes.RM_FoundPlacesDef>
+
+  <!-- ===== four kinds that had no landmark, and a harbor with no bay (the game's own asks for one), so that each place can carry a name. No world generation places them (commonality 0). ===== -->
+  <LandmarkDef Name="RM_MarkLandmarkBase" Abstract="True" MayRequire="Ludeon.RimWorld.Odyssey">
+    <atlasSize>(2, 2)</atlasSize>
+    <commonality>0</commonality>
+    <category>structure</category>
+  </LandmarkDef>
+
+  <LandmarkDef ParentName="RM_MarkLandmarkBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RM_Landmark_Uplink</defName>
+    <label>uplink</label>
+    <description>An old mast that talks to orbit.</description>
+    <iconTexturePath>World/Landmarks/Ruins</iconTexturePath>
+    <mutatorChances><AncientUplink Required="True"/></mutatorChances>
+  </LandmarkDef>
+
+  <LandmarkDef ParentName="RM_MarkLandmarkBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RM_Landmark_JunkField</defName>
+    <label>junk field</label>
+    <description>A dumping ground far from any town.</description>
+    <iconTexturePath>World/Landmarks/AbandonedColony</iconTexturePath>
+    <mutatorChances><Junkyard Required="True"/></mutatorChances>
+  </LandmarkDef>
+
+  <LandmarkDef ParentName="RM_MarkLandmarkBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RM_Landmark_RichLode</defName>
+    <label>rich lode</label>
+    <description>High ground with far more ore than usual.</description>
+    <iconTexturePath>World/Landmarks/AncientQuarry</iconTexturePath>
+    <category>mountain</category>
+    <mutatorChances><MineralRich Required="True"/></mutatorChances>
+  </LandmarkDef>
+
+  <LandmarkDef ParentName="RM_MarkLandmarkBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RM_Landmark_IslandHarbor</defName>
+    <label>old harbor</label>
+    <description>A dead port on an island.</description>
+    <iconTexturePath>World/Landmarks/Harbor</iconTexturePath>
+    <mutatorChances><Harbor Required="True"/></mutatorChances>
+  </LandmarkDef>
+
+  <!-- the bones are a mutator of the Stillsand part of this mod -->
+  <LandmarkDef ParentName="RM_MarkLandmarkBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RM_Landmark_GiantBones</defName>
+    <label>giant bones</label>
+    <description>Skeletons of giant beasts.</description>
+    <iconTexturePath>World/Landmarks/Dunes</iconTexturePath>
+    <category>mountain</category>
+    <mutatorChances><RM_GiantFossils Required="True"/></mutatorChances>
+  </LandmarkDef>
+
+</Defs>

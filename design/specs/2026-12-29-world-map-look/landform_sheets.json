@@ -647,6 +647,58 @@
     "coast": false
    }
   ],
+  "RM_Landmark_Uplink": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 0,
+    "form": "complex",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RM_Landmark_JunkField": [
+   {
+    "sheet": "RM_Landforms_E",
+    "cell": 10,
+    "form": "abandoned_colony",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RM_Landmark_RichLode": [
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 12,
+    "form": "jagged_a",
+    "keeps_own_colour": false,
+    "coast": false
+   },
+   {
+    "sheet": "RM_Landforms_B",
+    "cell": 13,
+    "form": "jagged_b",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RM_Landmark_GiantBones": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 2,
+    "form": "dunes",
+    "keeps_own_colour": false,
+    "coast": false
+   }
+  ],
+  "RM_Landmark_IslandHarbor": [
+   {
+    "sheet": "RM_Landforms_D",
+    "cell": 3,
+    "form": "harbor",
+    "keeps_own_colour": true,
+    "coast": true
+   }
+  ],
   "VEE_RedDesert": [
    {
     "sheet": "RM_Landforms_E",

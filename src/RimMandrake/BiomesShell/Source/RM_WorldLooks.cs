@@ -639,7 +639,7 @@ namespace RimMandrake.Biomes
             float size = f.Num("size"), strength = f.Num("strength"), blend = f.Num("blend"), tint = f.Num("tint");
             int grid = Table.grid, n = 0, without = 0;
             var sheets = new Dictionary<string, Sheet>();
-            foreach (KeyValuePair<PlanetTile, Landmark> kv in Find.World.landmarks.landmarks)
+            foreach (KeyValuePair<PlanetTile, Landmark> kv in RM_KnownPlaces.ShownAll(Find.World.landmarks))
             {
                 if (kv.Key.Layer != g.layer || kv.Value?.def == null) continue;
                 int t = kv.Key.tileId;

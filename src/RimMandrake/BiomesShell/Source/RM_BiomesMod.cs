@@ -141,6 +141,14 @@ namespace RimMandrake.Biomes
         // THE LINE OF ASTEROIDS (RM_AsteroidLine.cs, his words of 2026-12-30: "They should orbit around the terminator"). New asteroids only.
         public static bool asteroidLine = true;
 
+        // MARKED PLACES (RM_KnownPlaces.cs, his card of 2026-12-30: "Famous ones shown, the rest found by flying over them or landing near them both").
+        // The distances are in tiles; why 5 and 3: design/specs/2026-12-30-marked-places/boundary.md. At once.
+        public const float DefaultFlightReach = 5f, DefaultStandReach = 3f;
+        public static bool placesShowAll = false;
+        public static bool placesSigns = true;
+        public static float placesFlightReach = DefaultFlightReach;
+        public static float placesStandReach = DefaultStandReach;
+
         /// <summary>The planet-look block back to its shipped values (the defaults in the field initialisers above).</summary>
         public static void ResetWorldLook()
         {
@@ -190,6 +198,10 @@ namespace RimMandrake.Biomes
             Scribe_Collections.Look(ref enabled, "enabled", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref ownedCaravanCarriers, "ownedCaravanCarriers", true);
             Scribe_Values.Look(ref asteroidLine, "asteroidLine", true);
+            Scribe_Values.Look(ref placesShowAll, "placesShowAll", false);
+            Scribe_Values.Look(ref placesSigns, "placesSigns", true);
+            Scribe_Values.Look(ref placesFlightReach, "placesFlightReach", DefaultFlightReach);
+            Scribe_Values.Look(ref placesStandReach, "placesStandReach", DefaultStandReach);
             Scribe_Values.Look(ref canopyEnabled, "canopyEnabled", true);
             Scribe_Values.Look(ref canopyThresholdPx, "canopyThresholdPx", CanopyMath.DefaultThresholdPx);
             Scribe_Values.Look(ref canopyFadePx, "canopyFadePx", CanopyMath.DefaultFadePx);
@@ -242,6 +254,7 @@ namespace RimMandrake.Biomes
             // (an all-on seed missed the redraw when a saved-off toggle was turned on).
             worldLookShown = WorldLookKey();
             peaksShown = RM_BiomesSettings.worldSunPeaks;
+            placesShown = RM_BiomesSettings.placesShowAll;
             canopyShown = RM_BiomesSettings.canopyEnabled;
             RM_BiomesSettings.Instance = settings;
             roster = ReadRoster(Path.Combine(content.RootDir, "Biomes.roster.xml"));
@@ -286,6 +299,11 @@ namespace RimMandrake.Biomes
                 canopyShown = RM_BiomesSettings.canopyEnabled;
                 RM_Canopy.Reprint();
             }
+            if (placesShown != RM_BiomesSettings.placesShowAll)
+            {
+                placesShown = RM_BiomesSettings.placesShowAll;
+                RM_KnownPlaces.Redraw();
+            }
             if (worldLookShown != WorldLookKey())
             {
                 worldLookShown = WorldLookKey();
@@ -313,7 +331,7 @@ namespace RimMandrake.Biomes
             + RM_BiomesSettings.worldBiomeSwirls + "/" + RM_BiomesSettings.worldBiomeDecals + "/"
             + RM_BiomesSettings.worldChillUnlit + "/" + RM_BiomesSettings.worldTwilightGlass + "/"
             + RM_BiomesSettings.worldScaldBoils + "/" + RM_BiomesSettings.worldGreyMilk + "/" + RM_BiomesSettings.worldSeaFaces;
-        bool peaksShown = true;
+        bool peaksShown = true, placesShown;
 
         // MOD_OPTIONS_RETROFIT_1: per-entry toggles live in the Scribed RM_BiomesSettings.enabled dictionary (absent key = on).
         // Scope AUDITED against the read site (2026-10-10): RM_BiomesGate.Apply writes BiomeDef.generatesNaturally, which only
@@ -422,6 +440,37 @@ namespace RimMandrake.Biomes
                     + "passes near your colony, and otherwise stays near you.\n\nOff: the game scatters them, as it does without this mod.\n\n"
                     + "Default: on. Asteroids that are already there stay where they are.");
                 RimMandrake.Shared.SettingsKitDrawer.ResetButton(list, () => RM_BiomesSettings.asteroidLine = true);
+                list.GapLine();
+            }
+
+            if (string.IsNullOrWhiteSpace(searchQuery)
+                || RimMandrake.Shared.SettingsKitCore.Matches("marked places world map signs landmarks vaults ruins oasis vents found known spent explore fly windows caravan", searchQuery))
+            {
+                Text.Font = GameFont.Medium;
+                list.Label("Marked places [now]");
+                Text.Font = GameFont.Small;
+                list.CheckboxLabeled("Show every place from the start", ref RM_BiomesSettings.placesShowAll,
+                    "Off: the clan knows the famous places and those along the roads of the day side. It finds the others when the ship flies past them or "
+                    + "when the ship or a caravan stands near them.\n\nOn: every place shows on the world map. What the clan has found itself stays saved, so you can "
+                    + "switch this off again.\n\nDefault: off. Takes effect at once.");
+                list.CheckboxLabeled("Signs on the world map", ref RM_BiomesSettings.placesSigns,
+                    "A small sign on each place that the clan knows, in one of five kinds: old works, water, land, a living or dead maw, and a vent. A place that the clan has "
+                    + "stripped keeps its sign in a faded form.\n\nOff: no signs. The painted ground and the text of the tile stay.\n\nDefault: on. Takes effect at once.");
+                RM_BiomesSettings.placesFlightReach = Mathf.Round(list.SliderLabeled("    Seen from the ship in flight: "
+                    + RM_BiomesSettings.placesFlightReach.ToString("0") + " tiles (default " + RM_BiomesSettings.DefaultFlightReach.ToString("0") + ")",
+                    RM_BiomesSettings.placesFlightReach, 0f, 15f, 0.5f,
+                    "How far to each side of its path the clan sees places from the windows. At 5 a flight of 20 tiles finds two or three new places."));
+                RM_BiomesSettings.placesStandReach = Mathf.Round(list.SliderLabeled("    Seen from the ground: "
+                    + RM_BiomesSettings.placesStandReach.ToString("0") + " tiles (default " + RM_BiomesSettings.DefaultStandReach.ToString("0") + ")",
+                    RM_BiomesSettings.placesStandReach, 0f, 10f, 0.5f,
+                    "How far from its tile a landed ship, a colony or a caravan finds places. 0: only the place that it stands on."));
+                RimMandrake.Shared.SettingsKitDrawer.ResetButton(list, () =>
+                {
+                    RM_BiomesSettings.placesShowAll = false;
+                    RM_BiomesSettings.placesSigns = true;
+                    RM_BiomesSettings.placesFlightReach = RM_BiomesSettings.DefaultFlightReach;
+                    RM_BiomesSettings.placesStandReach = RM_BiomesSettings.DefaultStandReach;
+                });
                 list.GapLine();
             }
 

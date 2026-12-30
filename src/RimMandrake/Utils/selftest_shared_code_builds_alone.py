@@ -119,7 +119,8 @@ def guard_faults(tree, owners, where):
         return {s for s in re.split(r"\s*,\s*", (raw or "").strip().lower()) if s}
 
     def walk(node, req_all, allowed):
-        cur_all = req_all | _ids(node.get("MayRequire"))
+        # An expansion of the game is always there (CLAUDE.md, Every DLC is assumed), so it narrows no guard.
+        cur_all = req_all | {i for i in _ids(node.get("MayRequire")) if not i.startswith("ludeon.rimworld")}
         raw_any = node.get("MayRequireAnyOf")
         if raw_any is None:
             cur_any = allowed
@@ -176,6 +177,7 @@ def main():
         '<costList><X_Def>5</X_Def></costList>'
         '<ThingDef ParentName="X_Def" />'
         '<li MayRequireAnyOf="m.one,%(c)s">X_Def</li>'
+        '<b MayRequire="Ludeon.RimWorld.Anomaly"><li MayRequireAnyOf="m.one,%(c)s">X_Def</li></b>'
         '<b MayRequireAnyOf="m.one,m.other,%(c)s"><li MayRequireAnyOf="m.one,%(c)s">X_Def</li></b>'
         '<costList><X_Def MayRequireAnyOf="m.one,%(c)s">5</X_Def></costList>'
         '<ThingDef ParentName="X_Def" MayRequireAnyOf="m.one,%(c)s" />'
@@ -184,7 +186,7 @@ def main():
         ("a stand-in in the stamp", shell_faults("ab12 ../../_Shared/" + STUB)),
         ("a backslash stand-in in the stamp", shell_faults("ab12 ..\\..\\_Shared\\" + STUB.replace("/", "\\"))),
         ("a renamed method", name_faults(soft, api.replace("void Suppress(", "void Hold("), settings)),
-        ("seven bad guards caught and four exact guards allowed", len(guard_faults(bad, {"X_Def": "m.one"}, "t")) == 7)] if not seen])
+        ("seven bad guards caught and five exact guards allowed", len(guard_faults(bad, {"X_Def": "m.one"}, "t")) == 7)] if not seen])
 
     check("the shipped growth engine reads the real shell", shell_faults(
         read(os.path.join(RM, "ExplosiveGrowth", "Assemblies", "RimMandrake.ExplosiveGrowth.dll.srchash"))))

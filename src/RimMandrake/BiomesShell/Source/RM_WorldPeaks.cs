@@ -131,7 +131,7 @@ namespace RimMandrake.Biomes
                         case Hilliness.Impassable: kind = 3; break;
                         default: continue;
                     }
-                    if (tile.Landmark != null) continue;
+                    if (RM_KnownPlaces.ShownLandmark(tile) != null) continue;
                     if (skipRoadsRivers && tile is SurfaceTile st && ((st.Roads != null && st.Roads.Count > 0) || (st.Rivers != null && st.Rivers.Count > 0)))
                     {
                         skippedPath++;

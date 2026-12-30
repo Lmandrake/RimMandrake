@@ -248,6 +248,9 @@
     <extraGenSteps>
       <li>RSW_GenStep_SarlaccPit</li>
     </extraGenSteps>
+    <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequire="mandrake.rm.biomes"><kind>RSW_Mark_Sarlacc</kind></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <!-- order=950 is load-bearing: RSW_GenStep_SarlaccRing (StructureInjectionsSW, order 960) anchors on the pit this lands. -->
@@ -329,6 +332,9 @@
       <Valley>0.01</Valley>
       <Cavern>0.01</Cavern>
     </comboLandmarkMutators>
+    <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequire="mandrake.rm.biomes"><kind>RSW_Mark_Sarlacc</kind></li>
+    </modExtensions>
   </LandmarkDef>
 
   <!-- ========================= dead sarlacc cave ========================= -->
@@ -447,6 +453,9 @@
     <extraGenSteps>
       <li>RSW_GenStep_DeadSarlaccPit</li>
     </extraGenSteps>
+    <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequire="mandrake.rm.biomes"><kind>RSW_Mark_DeadSarlacc</kind></li>
+    </modExtensions>
   </TileMutatorDef>
 
   <GenStepDef>
@@ -498,6 +507,9 @@
       <Valley>0.01</Valley>
       <Cavern>0.01</Cavern>
     </comboLandmarkMutators>
+    <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequire="mandrake.rm.biomes"><kind>RSW_Mark_DeadSarlacc</kind></li>
+    </modExtensions>
   </LandmarkDef>
 
   <!-- ========================= the spore both leave ========================= -->

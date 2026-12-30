@@ -80,6 +80,14 @@ namespace RimMandrake.Biomes
 
         public static bool SunStandsStill => fixedSun != null && sunPoint != null && (bool)fixedSun.GetValue(null);
 
+        /// <summary>Where the sun that stands still stands. Ask SunStandsStill first.</summary>
+        public static void SunPoint(out float latitude, out float longitude)
+        {
+            object[] point = { 0f, 0f, 0f, 0f };
+            sunPoint.Invoke(null, point);
+            latitude = (float)point[2]; longitude = (float)point[3];
+        }
+
         /// <summary>The ring of this layer, or null: the switch is off, the sun moves, or the layer is not that of the line.</summary>
         static Ring On(PlanetLayer layer)
         {
@@ -90,15 +98,14 @@ namespace RimMandrake.Biomes
         static Ring Make(PlanetLayer layer)
         {
             RM_AsteroidLineDef def = Def;
-            object[] point = { 0f, 0f, 0f, 0f };
-            sunPoint.Invoke(null, point);
+            SunPoint(out float latitude, out float longitude);
             var tiles = new double[layer.TilesCount][];
             for (int i = 0; i < tiles.Length; i++)
             {
                 Vector3 v = layer.GetTileCenter(i).normalized;
                 tiles[i] = new double[] { v.x, v.y, v.z };
             }
-            var ring = new Ring { kernel = new RM_AsteroidLineKernel(tiles, (float)point[2], (float)point[3]) };
+            var ring = new Ring { kernel = new RM_AsteroidLineKernel(tiles, latitude, longitude) };
             ring.line = ring.kernel.Line(def.rocks, def.first);
             var all = new List<int>(ring.line);
             foreach (RM_AsteroidLineDef.Stray s in def.strays) ring.kernel.Add(all, RM_AsteroidLineKernel.Direction(s.latitude, s.longitude), false);

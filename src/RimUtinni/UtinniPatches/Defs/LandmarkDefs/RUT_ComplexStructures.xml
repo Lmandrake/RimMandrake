@@ -61,6 +61,9 @@
     <mutatorChances>
       <RUT_LandmarkIconOnly>1</RUT_LandmarkIconOnly>
     </mutatorChances>
+    <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequire="mandrake.rm.biomes"><kind>RM_Mark_Ruins</kind></li>
+    </modExtensions>
   </LandmarkDef>
 
 </Defs>

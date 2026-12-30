@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sarlacc places on the world map of Baroque Biomes: famous, so the clan knows them on day one. The landmarks and the mutators in
+     RSW_DonorPack_Sarlacc.xml point here. Page: design/specs/2026-12-30-marked-places/boundary.md. -->
+<Defs>
+  <RimMandrake.Biomes.RM_MarkKindDef MayRequire="mandrake.rm.biomes">
+    <defName>RSW_Mark_Sarlacc</defName>
+    <label>sarlacc</label>
+    <description>A living sarlacc. It eats what comes near.</description>
+    <sign>Maw</sign><order>11</order><famous>true</famous>
+    <gifts>
+      <li><way>Things</way><things><li>RSW_SarlaccPit</li><li>RSW_SarlaccPitGreat</li><li>RSW_SarlaccPitColossal</li></things><leftAtMost>0</leftAtMost></li>
+    </gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <RimMandrake.Biomes.RM_MarkKindDef MayRequire="mandrake.rm.biomes">
+    <defName>RSW_Mark_DeadSarlacc</defName>
+    <label>dead sarlacc</label>
+    <description>The body of a sarlacc, now a cave of bone.</description>
+    <sign>Maw</sign><order>12</order><famous>true</famous><neverSpent>true</neverSpent>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+</Defs>

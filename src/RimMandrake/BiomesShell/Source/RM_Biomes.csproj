@@ -47,6 +47,10 @@
     <Compile Include="RM_WorldLookLists.cs" />
     <Compile Include="RM_WorldSeaLooks.cs" />
     <Compile Include="RM_WorldEffects.cs" />
+    <Compile Include="RM_KnownPlacesKernel.cs" />
+    <Compile Include="RM_KnownPlaces.cs" />
+    <Compile Include="RM_PlaceStock.cs" />
+    <Compile Include="RM_PlaceSigns.cs" />
     <Compile Include="RM_AsteroidLineKernel.cs" />
     <Compile Include="RM_AsteroidLine.cs" />
     <Compile Include="RM_WorldSettlements.cs" />

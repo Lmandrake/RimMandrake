@@ -84,6 +84,9 @@
       <AnimalLife_Decreased>0.2</AnimalLife_Decreased>
       <DryGround>0.1</DryGround>
     </mutatorChances>
+    <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequire="mandrake.rm.biomes"><kind>RM_Mark_GreatCavern</kind></li>
+    </modExtensions>
   </LandmarkDef>
 
 </Defs>

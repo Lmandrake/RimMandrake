@@ -27,6 +27,8 @@ LANDMARKS = {   # most frequent first; the numbers are the tiles of the user's p
  'VEE_AlluvialFan': 'alluvial_fan', 'VEE_CactusFields': 'cactus_fields', 'VEE_QuicksandPits': 'quicksand', 'RM_QuicksandPits': 'quicksand', 'VEE_StoneForest': 'stone_forest',
  'AncientInfestedSettlement': 'infested_settlement', 'RM_MagmaticQuagmire': 'magma_quagmire', 'VEE_RelictDelta': 'relict_delta', 'AncientLaunchSite': 'launch_site',
  'AncientSmokeVent': 'smoke_vent', 'AncientToxVent': 'tox_vent', 'HotSprings': 'hot_springs', 'Plateau': 'plateau', 'VEE_ContaminatedReservoir': 'contaminated_reservoir',
+ # five marked places that had no landmark (design/specs/2026-12-30-marked-places/boundary.md) borrow the nearest piece
+ 'RM_Landmark_Uplink': 'complex', 'RM_Landmark_JunkField': 'abandoned_colony', 'RM_Landmark_RichLode': 'jagged_a jagged_b', 'RM_Landmark_GiantBones': 'dunes', 'RM_Landmark_IslandHarbor': 'harbor',
  'VEE_RedDesert': 'red_desert', 'AbandonedColonyOutlander': 'abandoned_colony', 'Basin': 'basin', 'LavaCrater': 'lava_crater', 'LavaLake': 'lava_lake',
  'RUT_GapingDoom': 'gaping_doom', 'VEE_CraterLake': 'crater_lake', 'VEE_ResurgentCaldera': 'lava_crater', 'VEE_ToxicCrater': 'toxic_lake',
 }

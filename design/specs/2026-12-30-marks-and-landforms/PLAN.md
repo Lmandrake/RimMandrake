@@ -157,12 +157,14 @@ one; vaults, garrisons and vents appear as you fly near.
 2. **On a road of the day side: shown from the start.** 34 marks more. Delegated reading of "along roads": a road crosses the
    tile of the mark or a tile that touches it. Delegated reading of "dayside": the sun stands above the horizon there.
 3. **All others are found: 186 marks.** The crew finds a mark when the ship flies over it, and when the ship lands near it.
-   Both ways count, because the crew looks out of the windows. How near is near is not set; the builder of the sign sets it.
+   Both ways count, because the crew looks out of the windows. Near is 5 tiles from the way of the ship and 3 tiles from where
+   the ship or a caravan stands; both are sliders (the measured choice: `design/specs/2026-12-30-marked-places/boundary.md`).
 4. **A stripped place keeps its sign, marked as spent.** The option that he picked says: "Its sign stays, marked as spent":
    the globe becomes the clan's own history, and never sends you back by mistake. The name stays too.
 
 Enforced by: `build.py` (`shown`) writes the word for each mark in `called_out_tiles.csv`, and `selftest_marks.py` holds the
-rule and the file. Enforcement of rules 3 and 4 in the game: none yet, no mod code reads the column (work item 5).
+rule and the file. In the game the mod decides from the planet itself and reads no column: `RM_KnownPlaces.StateOf`, held by
+`src/RimMandrake/BiomesShell/selftest_marked_places.py`; `prove_marked_places_live.py` compares the two on the planet.
 
 ## Every place has a name, from the start
 
@@ -215,8 +217,8 @@ Three things that the map code does not do yet [read in the 1.7 code, not run in
 - The game's Harbor walks out until it meets water with the tag `Ocean`. The brine of the Grey Sea has no such tag, so a
   harbor there finds no water. So the port of the eight stands in the Twilight Sea. Three of the six harbors of the 275
   touch the Grey Sea and meet this fault: tiles 6634, 9959 and 21824.
-- The game's Harbor landmark asks for a bay, so Midcrossing has no landmark yet. The uplink and the rich lode have none on any
-  tile (work item 5).
+- The game's Harbor landmark asks for a bay, so Midcrossing takes `RM_Landmark_IslandHarbor`. The uplink and the rich lode of an
+  island take `RM_Landmark_Uplink` and `RM_Landmark_RichLode`.
 
 Enforced by: `selftest_marks.py` (sea today, sea on every side, four steps from a coast, one marked place, one name, one reason).
 
@@ -345,11 +347,12 @@ each called-out mark gets one.
 - Each called-out mark gets a small clear sign over it, of one of five families: old works to strip, oasis, land (cavern,
   ore, bones), sarlacc, old vent. The sign is smaller and quieter than a town's badge and has one flat colour for each
   family, so that 275 of them read as a second, thin layer and never as confetti.
-- Four kinds have no landmark and no picture yet: uplink, junk field, rich lode, giant bones.
+- Uplink, junk field, rich lode and giant bones had no landmark. Each has one now (`RM_Landmark_*` in
+  `src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/`), with a painted piece borrowed from a kind like it.
 - The vents share one sign; the tile's text says what the vent breathes.
 - The landforms and the physics get no sign.
 
-## Work that follows (none of it is done here)
+## Work that follows
 
 1. **The coast angle answers for our seas: DONE.** `RM_Patch_CoastAngleAt` and the three water patches beside it
    (`src/RimMandrake/SeaShores/Source/RM_SeaShoresHarmony.cs`): when a tile has no Ocean neighbour and touches a sea of ours,
@@ -361,10 +364,13 @@ each called-out mark gets one.
    planet as one edit list, with each mark's name, after it has applied `islands.csv`, and takes off every landmark and mutator that the plan does not place.
 4. **A check that stays.** A landmark stands only on a tile that holds every mutator that its def requires. The Map Table's
    promises (`src/RimMandrake/Utils/maptable/promises.py`) are the place for it.
-5. **The signs** of the five families, and landmark defs for the four kinds that have none and for a harbor on an island. The
-   sign obeys the column `shown`, appears when the ship flies over or lands near, and turns to its spent form when the place
-   is stripped.
+5. **The signs, the finding and the spent form: DONE.** What the mod does, and when each kind is spent:
+   `design/specs/2026-12-30-marked-places/boundary.md`. The stamp (item 3) puts a landmark on each mark that has a def for it, because the
+   name stands on the landmark; a mark with no landmark shows the name of its kind.
 6. **The lone island's map**: water on every side, and a harbor that finds the brine of the Grey Sea.
+7. **Two rich lodes on Stillsand.** A map made at the lode on tile 11556 had no ore rock at all, so the place gives nothing
+   [one map, 2026-12-30]; the other kinds of ground gave 575 to 1,025 ore rocks. Either `build.py` keeps the lode off Stillsand, or
+   Stillsand's generator lets the ore through. 2 of the 24 lodes stand there.
 
 ## What this plan does not cover
 
