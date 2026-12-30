@@ -3050,3 +3050,4 @@
 {"at": "2026-12-30T08:45:29Z", "by": "detached_helper launch --said", "eid": "S20261230T084218Z-bfc5-b-3eef49", "ev": "bind", "key": "S20261230T084218Z-bfc5", "to": ["unit:rm-detached-bench-rimmandrake-grow-a-salt-crust-under-the-1798620269", "item:RIMMANDRAKE_GROW_A_SALT_CRUST_UNDER_THE_GREY_SEA"]}
 {"at": "2026-12-30T08:45:29Z", "by": "detached_helper launch --said", "eid": "S20261230T084321Z-bb88-b-3eef49", "ev": "bind", "key": "S20261230T084321Z-bb88", "to": ["unit:rm-detached-bench-rimmandrake-grow-a-salt-crust-under-the-1798620269", "item:RIMMANDRAKE_GROW_A_SALT_CRUST_UNDER_THE_GREY_SEA"]}
 {"at": "2026-12-30T08:45:42Z", "by": "BENCH", "eid": "S20261230T084321Z-bb88-b-3c177c", "ev": "bind", "key": "S20261230T084321Z-bb88", "to": ["item:RIMMANDRAKE_GROW_A_SALT_CRUST_UNDER_THE_GREY_SEA"]}
+{"at": "2026-12-30T08:46:38Z", "by": "BENCH", "eid": "S20261230T083925Z-202f-a", "ev": "answered", "key": "S20261230T083925Z-202f", "why": ""}
