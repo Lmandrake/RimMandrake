@@ -139,9 +139,8 @@ check("queues hold: a queue that stays still after its hold ended is a stall fro
 _hjob("g.json", "gemini")
 check("queues hold: a job that Codex does not draw is still a stall under the hold",
       59 <= _hs("codex at its line")["v"] <= 61, _hs("codex at its line"))
-_shipped = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))["queues"]   # load_rules gives a test the fixture
-check("queues hold: the shipped artpipe entry names the hold",
-      [q.get("hold") for q in _shipped if q["name"] == "artpipe"] == ["codex_art"], _shipped)
+check("queues hold: the artpipe entry names the hold",
+      [q.get("hold") for q in OW.load_rules()["queues"] if q["name"] == "artpipe"] == ["codex_art"])
 import codex_advice as _CA  # noqa: E402
 _ca_real = _CA.advice
 try:

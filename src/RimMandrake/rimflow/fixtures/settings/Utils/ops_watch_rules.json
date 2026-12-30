@@ -8,7 +8,8 @@
    "progress": [
     "/mnt/d/ClaudeWork/rimmandrake/artpipe/done",
     "/mnt/d/ClaudeWork/rimmandrake/artpipe/failed"
-   ]
+   ],
+   "hold": "codex_art"
   }
  ],
  "series_days": 8,
