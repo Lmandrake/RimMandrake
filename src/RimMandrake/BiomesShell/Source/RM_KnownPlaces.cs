@@ -61,6 +61,7 @@ namespace RimMandrake.Biomes
             public List<RM_MarkKindDef> kinds;               // all kinds on the tile, its own first
             public double[] at;
             public bool famous, byRoad, onDaySide;           // what the rules say of it
+            public bool stripped;                            // the saved spent entry holds for what the tile holds now
             public string Name => Find.World.landmarks?[tile]?.name ?? kind.label;
         }
 
@@ -156,11 +157,15 @@ namespace RimMandrake.Biomes
             {
                 Tile t = pl[i];
                 PlanetTile tile = pl.PlanetTileForID(i);
-                List<RM_MarkKindDef> kinds = KindsOn(t, world.landmarks[tile]?.def);
+                LandmarkDef landmark = world.landmarks[tile]?.def;
+                List<RM_MarkKindDef> kinds = KindsOn(t, landmark);
+                bool stripped = false;
                 if (spent.TryGetValue(i, out string was))
                 {
-                    RM_MarkKindDef k = DefDatabase<RM_MarkKindDef>.GetNamedSilentFail(was);
-                    if (k != null) { kinds = kinds ?? new List<RM_MarkKindDef>(); kinds.Remove(k); kinds.Insert(0, k); }
+                    RM_MarkKindDef k = DefDatabase<RM_MarkKindDef>.GetNamedSilentFail(was), landmarkKind = null;
+                    if (landmark != null) KindOf.TryGetValue(landmark, out landmarkKind);
+                    stripped = k != null && RM_KnownPlacesKernel.SpentStays(k, landmarkKind, kinds, x => x.neverSpent);
+                    if (stripped) { kinds = kinds ?? new List<RM_MarkKindDef>(); kinds.Remove(k); kinds.Insert(0, k); }
                 }
                 if (kinds == null) continue;
                 bool road = HasRoad(t);
@@ -172,7 +177,7 @@ namespace RimMandrake.Biomes
                 double[] at = Direction(pl.GetTileCenter(i));
                 places[i] = new Place
                 {
-                    tile = tile, kinds = kinds, kind = kinds[0], at = at, famous = kinds.Any(k => k.famous), byRoad = road,
+                    tile = tile, kinds = kinds, kind = kinds[0], at = at, famous = kinds.Any(k => k.famous), byRoad = road, stripped = stripped,
                     onDaySide = RM_KnownPlacesKernel.RoadTells(true, at, sun)
                 };
             }
@@ -196,7 +201,7 @@ namespace RimMandrake.Biomes
         {
             int i = p.tile.tileId;
             return RM_KnownPlacesKernel.State(showAll, p.famous, p.byRoad && p.onDaySide,
-                found.TryGetValue(i, out string f) && f == p.kind.defName, spent.TryGetValue(i, out string s) && s == p.kind.defName);
+                found.TryGetValue(i, out string f) && f == p.kind.defName, p.stripped);
         }
 
         /// <summary>The marked place on a tile, or null.</summary>

@@ -55,6 +55,8 @@ static class P {
       if (c[0] == "path") Console.WriteLine(RM_KnownPlacesKernel.FromPath(V(c, 1), V(c, 4), V(c, 7)).ToString("R", CultureInfo.InvariantCulture));
       if (c[0] == "road") Console.WriteLine(RM_KnownPlacesKernel.RoadTells(c[1] == "1", V(c, 2), c.Length > 5 ? V(c, 5) : null));
       if (c[0] == "state") Console.WriteLine(RM_KnownPlacesKernel.State(c[1] == "1", c[2] == "1", c[3] == "1", c[4] == "1", c[5] == "1"));
+      if (c[0] == "stays") Console.WriteLine(RM_KnownPlacesKernel.SpentStays(c[1], c[2] == "-" ? null : c[2], c[3] == "-" ? null : c[3].Split(','), k => k.StartsWith("N")));
+      if (c[0] == "gives") Console.WriteLine(RM_KnownPlacesKernel.StillGives(c[1] == "1", c[2] == "1", c[3] == "1", c[4] == "1"));
       if (c[0] == "left") Console.WriteLine(RM_KnownPlacesKernel.Left(M(c[1]), M(c[2]), n => n == "Gold" ? 10.0 : 1.0).ToString("R", CultureInfo.InvariantCulture));
       if (c[0] == "strip") Console.WriteLine(RM_KnownPlacesKernel.Stripped(c[1] == "-" ? new List<double[]>() : c[1].Split(',').Select(x => x.Split(':').Select(D).ToArray()).ToList())?.ToString() ?? "None");
       if (c[0] == "spent") Console.WriteLine(RM_KnownPlacesKernel.Spent(c[1].Select(x => x == 'n' ? (bool?)null : x == 'y').ToList()));
@@ -123,10 +125,16 @@ def questions():
     q += ["strip " + s[0] for s in strips]
     spents = [("y", True), ("f", False), ("n", False), ("yn", True), ("yf", False), ("ny", False), ("yny", True), ("ynf", False)]
     q += ["spent " + s[0] for s in spents]
-    return q, paths, roads, states, lefts, strips, spents
+    # the kind of the saved entry, the kind of the landmark now, the kinds on the tile now (N...: never spent)
+    stays = [("J - -", True), ("J J -", True), ("J - Noasis", True), ("J J J,Noasis,Ncave", True), ("J Noasis Noasis", False), ("J Ruins -", False),
+             ("J - Ruins", False), ("J J J,Ruins", False)]
+    q += ["stays " + s[0] for s in stays]
+    gives = list(itertools.product((0, 1), repeat=4))       # a way down, somebody has gone in, it can be hacked, it is hacked
+    q += ["gives %d %d %d %d" % g for g in gives]
+    return q, paths, roads, states, lefts, strips, spents, stays, gives
 
 
-Q, PATHS, ROADS, STATES, LEFTS, STRIPS, SPENTS = questions()
+Q, PATHS, ROADS, STATES, LEFTS, STRIPS, SPENTS, STAYS, GIVES = questions()
 
 
 def run(f, dotnet, where):
@@ -140,7 +148,7 @@ def run(f, dotnet, where):
             raise RuntimeError("dotnet %s exited %d: %s" % (cmd[0][:5], r.returncode, (r.stdout + r.stderr)[-1500:]))
     rows = r.stdout.replace("\r", "").split()
     out, i = [], 0
-    for n in (len(PATHS), len(ROADS), len(STATES), len(LEFTS), len(STRIPS), len(SPENTS)):
+    for n in (len(PATHS), len(ROADS), len(STATES), len(LEFTS), len(STRIPS), len(SPENTS), len(STAYS), len(GIVES)):
         out.append(rows[i:i + n])
         i += n
     if i != len(rows):
@@ -166,6 +174,28 @@ def t_spent_by_its_gift(o):
     bad = ["left of %s: %s" % (l, s) for s, l in zip(o[3], LEFTS) if abs(float(s) - l[2]) > 1e-6]
     bad += ["stripped %s: %s" % (x, s) for s, x in zip(o[4], STRIPS) if s != str(x[1])]
     return bad + ["spent %s: %s" % (x, s) for s, x in zip(o[5], SPENTS) if s != str(x[1])]
+
+
+def t_spent_only_where_it_was_stripped(o):
+    return ["the spent entry of %s: %s" % (x, s) for s, x in zip(o[6], STAYS) if s != str(x[1])]
+
+
+def t_a_way_down_gives_until_entered(o):
+    bad = []
+    for s, (portal, entered, hackable, hacked) in zip(o[7], GIVES):
+        want = not entered if portal else not (hackable and hacked)
+        if s != str(bool(want)):
+            bad.append("still gives is %s for portal=%d entered=%d hackable=%d hacked=%d" % (s, portal, entered, hackable, hacked))
+    return bad
+
+
+# ------------------------------------------------------------------------------------------ the live proof's own judgement
+def t_proof_sees_a_store_that_came_back(f):
+    import prove_marked_places_live as proof
+    shows = "old vault | | pane | really AncientWarehouse %s | drawn=True"
+    bad = ["the proof does not see %s on a stripped tile" % m for m in ("AncientWarehouse", "River,AncientWarehouse", "River,Stockpile")
+           if not proof.came_back(shows % m)]
+    return bad + ["the proof sees a store on %r" % m for m in ("", "River") if proof.came_back(shows % m)]
 
 
 # ------------------------------------------------------------------------------------------ the defs against the plan
@@ -251,8 +281,8 @@ def t_one_reader(f):
         bad.append("a sign shows an unknown place")
     if "return s == RM_PlaceState.Unknown ? null : p;" not in f[SIGN]:
         bad.append("the text of the tile tells of an unknown place")
-    if "f == p.kind.defName" not in g or "s == p.kind.defName" not in g:
-        bad.append("a find survives a planet that is painted again")
+    if "f == p.kind.defName" not in g or "RM_KnownPlacesKernel.SpentStays(k, landmarkKind, kinds, x => x.neverSpent)" not in g:
+        bad.append("a find or a spent place survives a planet that is painted again")
     return bad
 
 
@@ -287,6 +317,13 @@ def t_counts_what_it_gives(f):
     bad = []
     if "t.def.graphicData.Linked" not in f[STOCK]:                      # 187 pieces of razor wire of the 677 wrecks of one junk field (2026-12-30)
         bad.append("walls, fences and wire count as wrecks")
+    for text, why in (("foreach (Thing inside in box.GetDirectlyHeldThings()) if (IsGoods(inside)) Add(inside, inside.stackCount);", "goods in crates do not count"),
+                      ("&& !t.def.IsDoor &&", "doors count as wrecks"),
+                      ("&& t.Faction == null &&", "what somebody owns counts as a wreck"),
+                      ("RM_KnownPlacesKernel.StillGives(portal != null, portal != null && (bool)beenEntered.GetValue(portal), hack != null, hack != null && hack.IsHacked)",
+                       "the count of a named thing does not ask the rule of a way down")):
+        if text not in f[STOCK]:
+            bad.append(why)
     return bad
 
 
@@ -340,6 +377,9 @@ KERNEL_MUTANTS = (  # (the check that must go red, old, new)
     (t_spent_by_its_gift, "if (g[0] <= 0.0) continue;", ""),
     (t_spent_by_its_gift, "|| kinds[0] == null", ""),
     (t_spent_by_its_gift, "if (k == false) return false", "if (k == true) return true"),
+    (t_spent_only_where_it_was_stripped, "if (landmarkKind != null && !landmarkKind.Equals(was)) return false;", ""),
+    (t_spent_only_where_it_was_stripped, "!k.Equals(was) && !neverSpent(k)", "false"),
+    (t_a_way_down_gives_until_entered, "portal ? !entered : !hackable || !hacked", "hackable ? !hacked : !portal || !entered"),
 )
 K = "src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/RM_MarkedPlaces.xml"
 BEAST = "src/RimStarWars/SWBestiary/Defs/DonorPackPort/RSW_SarlaccMarks.xml"
@@ -358,6 +398,11 @@ GAME_MUTANTS = (
     (t_one_reader, PEAKS, "RM_KnownPlaces.ShownLandmark(tile) != null", "tile.Landmark != null"),
     (t_one_reader, SIGN, "if (s == RM_PlaceState.Unknown) continue;", ""),
     (t_one_reader, GAME, "f == p.kind.defName", "true"),
+    (t_one_reader, GAME, "RM_KnownPlacesKernel.SpentStays(k, landmarkKind, kinds, x => x.neverSpent)", "true"),
+    (t_counts_what_it_gives, STOCK, "if (IsGoods(inside)) Add(inside, inside.stackCount);", ";"),
+    (t_counts_what_it_gives, STOCK, "&& !t.def.IsDoor ", ""),
+    (t_counts_what_it_gives, STOCK, "&& t.Faction == null ", ""),
+    (t_counts_what_it_gives, STOCK, "portal != null && (bool)beenEntered.GetValue(portal)", "false"),
     (t_hidden_from_every_text, GAME, "RimWorld.Dialog_WorldSearch:InitializeSearchSet", "RimWorld.Dialog_WorldSearch:Other"),
     (t_hidden_from_every_text, GAME, "if (swapped == 0) Log.Error(", "if (swapped < 0) Log.Error("),
     (t_all_shown, GAME, "StateOf(p, false) != RM_PlaceState.Unknown", "StateOf(p) != RM_PlaceState.Unknown"),
@@ -378,8 +423,9 @@ def main():
     os.makedirs(scratch, exist_ok=True)
     where = tempfile.mkdtemp(prefix="markedplaces_", dir=scratch)
     bad = []
-    on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift)
-    on_text = (t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship)
+    on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered)
+    on_text = (t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship,
+               t_proof_sees_a_store_that_came_back)
     try:
         o = run(f, dotnet, where)
         bad += [(c.__name__, w) for c in on_kernel for w in c(o)]

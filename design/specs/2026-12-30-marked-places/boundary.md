@@ -20,7 +20,8 @@ sign stays, marked as spent".
   anywhere, so a planet that is painted again has its own places. A landmark outranks a mutator, then `order` of the def decides which kind the sign shows.
 - **The state** of a place is unknown, known or spent, and `RM_KnownPlaces.StateOf` is the one place that says which. Three things make it known: a rule
   (famous, or a road on the day side), a find, or the switch in Mod Settings. The rules are asked each time and never saved. Only finds and spent places are
-  saved, each with its kind: a find on a tile that now holds another kind counts for nothing.
+  saved, each with its kind: a find on a tile that now holds another kind counts for nothing. A spent place holds only while the tile holds what a strip
+  leaves: a landmark of that kind or of none, and no other kind that can be spent.
 - **Unknown** means that the game's own map tells nothing: the methods that draw or write a landmark or a mutator for the player read a version without
   the hidden ones (`RM_KnownPlaces.Swap`). The tile keeps them, so the map that is made there is the same.
 - **The find in flight.** Each 15 ticks a flying ship finds each place within the flight distance of the arc from its start to where it is now. The sign
@@ -83,6 +84,7 @@ themselves. Both are sliders.
 - The filter for landmarks on the page that chooses the first landing tile: it can still jump to a hidden place.
 - A quest text of the game that names the landmark of its own site.
 - Another mod that draws landmarks or mutators of the planet by itself.
+- A planet painted again under an old save: a tile that now holds no marked thing still shows the spent sign that it had.
 
 ## PROMISES
 

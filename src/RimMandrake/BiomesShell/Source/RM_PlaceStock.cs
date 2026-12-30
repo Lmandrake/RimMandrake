@@ -89,8 +89,8 @@ namespace RimMandrake.Biomes
         static bool StillGives(Thing t)
         {
             CompHackable hack = t.TryGetComp<CompHackable>();
-            if (hack != null) return !hack.IsHacked;
-            return !(t is MapPortal) || !(bool)beenEntered.GetValue(t);
+            var portal = t as MapPortal;
+            return RM_KnownPlacesKernel.StillGives(portal != null, portal != null && (bool)beenEntered.GetValue(portal), hack != null, hack != null && hack.IsHacked);
         }
 
         // the wrecks of the game's own dumping grounds: no door, nothing that links to its neighbours (a wall, a fence, wire), and nothing that somebody owns

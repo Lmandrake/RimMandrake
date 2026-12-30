@@ -35,6 +35,20 @@ namespace RimMandrake.Biomes
         public static RM_PlaceState State(bool showAll, bool famous, bool roadTells, bool found, bool spent) =>
             spent ? RM_PlaceState.Spent : showAll || famous || roadTells || found ? RM_PlaceState.Known : RM_PlaceState.Unknown;
 
+        /// <summary>A saved spent entry holds while the tile holds what a strip leaves: a landmark of that kind or of none, and no other kind
+        /// that can be spent. So a planet that is painted again has its own places.</summary>
+        public static bool SpentStays<T>(T was, T landmarkKind, IEnumerable<T> onTile, Func<T, bool> neverSpent) where T : class
+        {
+            if (landmarkKind != null && !landmarkKind.Equals(was)) return false;
+            if (onTile != null)
+                foreach (T k in onTile)
+                    if (!k.Equals(was) && !neverSpent(k)) return false;
+            return true;
+        }
+
+        /// <summary>Is a thing of a named gift still there to take? A way down counts until somebody has gone in, hacked or not.</summary>
+        public static bool StillGives(bool portal, bool entered, bool hackable, bool hacked) => portal ? !entered : !hackable || !hacked;
+
         /// <summary>What is left of the first count. What came later does not count: of each thing at most the first number of it.</summary>
         public static double Left(IDictionary<string, int> first, IDictionary<string, int> now, Func<string, double> worth)
         {

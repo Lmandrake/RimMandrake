@@ -54,6 +54,12 @@ def from_way(p, a, b):
     return angle(p, q) if angle(a, q) + angle(q, b) <= angle(a, b) + 1e-6 else min(angle(p, a), angle(p, b))
 
 
+def came_back(shows):
+    """The giving mutators of a vault that the tile still has, from the answer of `Shows`: its field `really` is the landmark, then the mutators."""
+    really = shows.split(" | ")[-2].split()
+    return sorted(set(",".join(really[2:]).split(",")) & {"AncientWarehouse", "Stockpile"})
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--game", required=True)
@@ -293,7 +299,7 @@ def main():
                 state, shows = places()[bare], ask("Shows", bare)
                 row("stripped-is-spent", "%s: %s, then %s; then %s" % (state[4], full_stock.split(" | ")[1], stock.split(" | ")[1], state[1]),
                     full_stock.startswith("spent=False") and stock.startswith("spent=True") and state[1] == "Spent")
-                row("stripped-is-spent", shows, "stripped it bare" in shows.split(" | ")[2].split(" / ")[1] and plan[bare][0]["name"] in shows and "AncientWarehouse AncientWarehouse" not in shows and "drawn=True" in shows)
+                row("stripped-is-spent", shows, "stripped it bare" in shows.split(" | ")[2].split(" / ")[1] and plan[bare][0]["name"] in shows and not came_back(shows) and "drawn=True" in shows)
                 for o in g.places():        # the camp of the proof stands on the place; the game takes a camp away with its map
                     if o["layer"] == "Surface" and o["tile"] == bare:
                         g.call("jawa/world_objects_remove", ids=str(o["id"]))
