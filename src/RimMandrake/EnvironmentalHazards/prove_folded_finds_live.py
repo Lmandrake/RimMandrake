@@ -270,7 +270,7 @@ def main():
     else:
         if live.call("rimworld/get_ui_state").get("programState") == "Playing":
             live.call("rimworld/go_to_main_menu")
-            time.sleep(5)
+            time.sleep(5)   # wait-for: the main menu; the tool answers before the game has left its map
         live.must("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="playable", pauseIfNeeded=True)
         kinds = shares(live, a.biome)
         print("     %d land tiles painted as %s" % (paint(live, a.biome), a.biome), flush=True)

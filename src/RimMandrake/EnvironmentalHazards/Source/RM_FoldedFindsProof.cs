@@ -171,7 +171,7 @@ namespace RimMandrake.EnvironmentalHazards
         /// <summary>Sets the switch for this session (nothing is written to the settings file) and reads it back.</summary>
         public static string SetFolded(bool on)
         {
-            RM_EnvironmentalHazardsSettings.foldedFindsEnabled = on;
+            RM_EnvironmentalHazardsSettings.foldedFindsEnabled = on;   // restore-check: ok the live script puts it back on in its finally, and no file is written
             return RM_EnvironmentalHazardsSettings.foldedFindsEnabled.ToString();
         }
     }
