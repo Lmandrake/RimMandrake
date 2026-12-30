@@ -137,9 +137,13 @@ def t_a_plant_is_drawn_and_judged_by_its_own_text():
 
 def t_a_text_that_was_made_to_fit_the_picture_is_not_the_plant():
     hs, st = queue([MAULITH])
-    plant_mod(hs, "A squat, rounded mass with thick folded lobes.")
+    lump = "A squat, rounded mass with thick folded lobes."
+    mound = "A low mound with a smooth crown."
+    plant_mod(hs, mound)
+    where = "Tst/Defs/Plants.xml Tst_Curtain.description"
     (hs / "runs" / RUN / "outbox" / "text_pass.json").write_text(json.dumps({"changed": [
-        {"where": "Tst/Defs/Plants.xml Tst_Curtain.description", "was": CURTAIN, "now": "A squat, rounded mass."}]}))
+        {"where": where, "was": CURTAIN, "now": lump},
+        {"where": where, "was": lump, "now": mound}]}))
     tick(st)
     job = json.loads((st / "pending" / "wish_inhabited_maulith_folds.json").read_text()) if pending(st) else {}
     check("the order holds the words from before the rewrite", CURTAIN in job.get("prompt", ""), str(job)[:500])

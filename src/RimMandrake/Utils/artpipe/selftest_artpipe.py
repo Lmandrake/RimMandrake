@@ -35,6 +35,7 @@ import sys
 import tempfile
 import threading
 import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -659,7 +660,7 @@ def test_two_concurrent_daemons_claim_atomically():
         for i in range(n):
             jid = f"race{i}"
             make_job(q.pending, jid, q.reference, priority=i)
-            control[jid] = "ok"
+            control[jid] = {"behavior": "ok", "sleep_s": 0.1}
 
         control_path = q.root / "control.json"
         control_path.write_text(json.dumps(control))
@@ -667,6 +668,8 @@ def test_two_concurrent_daemons_claim_atomically():
         env["ARTPIPE_LEGIBILITY_THRESHOLDS"] = ""  # synthetic fixtures are not art
         env["ARTPIPE_MOCK_CONTROL"] = str(control_path)
 
+        timeline = q.root / "timeline.jsonl"
+        env["ARTPIPE_MOCK_TIMELINE"] = str(timeline)
         procs = [subprocess.Popen(q.daemon_args("--once", "--workers", "3"),
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    text=True, env=env)
@@ -692,6 +695,10 @@ def test_two_concurrent_daemons_claim_atomically():
         manifests = list(q.done.glob("*.manifest.json")) + list(q.failed.glob("*.manifest.json"))
         ok("atomicity: exactly one manifest per job, no duplicates",
            len(manifests) == n, f"{len(manifests)} manifests for {n} jobs")
+
+        timeline_lines = timeline.read_text().splitlines() if timeline.exists() else []
+        launches = Counter(json.loads(line)["job"] for line in timeline_lines)
+        ok("atomicity: each job launched exactly once", launches == Counter(control.keys()), str(launches))
 
         ok("atomicity: both daemons used the one sign-in folder", (q.codex_home / "sessions").is_dir())
 

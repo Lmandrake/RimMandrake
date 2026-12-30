@@ -80,8 +80,9 @@ def fixture(tmp: Path) -> S.World:
     (ap / "done" / "sharedtex_east.json").write_text(json.dumps(
         {"id": "sharedtex_east", "target_def": "RM_Fuzzrunner", "target_texpath": "Things/Plant/RM_Lashgrass"}))
     (ap / "done" / "origjob_east.json").write_text(json.dumps({"id": "origjob_east", "target_original": ["Wraid"]}))
-    (ap / "collected.jsonl").write_text(json.dumps(
-        {"job_id": "coll_east", "dest": "src/RimMandrake/X/Textures/Things/Plant/RM_Lashgrass_east.png"}) + "\n")
+    dest = "src/RimMandrake/X/Textures/Things/Plant/RM_Lashgrass_east.png"
+    (ap / "collected.jsonl").write_text("".join(
+        json.dumps({"job_id": jid, "dest": dest}) + "\n" for jid in ("coll_east", "sharedtex_east")))
     idx = L.Index(events=[{"type": "variant", "sha": "a" * 64, "res": "swanimals/Wraid/Wraid", "kind": "repo"},
                           {"type": "variant", "sha": "b" * 64, "res": "Things/Plant/RM_Lashgrass", "kind": "git"}])
     facts = tmp / "facts"

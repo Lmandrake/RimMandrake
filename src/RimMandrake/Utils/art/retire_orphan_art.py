@@ -104,7 +104,8 @@ def shadowed_twin(path: Path) -> Path | None:
 def covered_twins(src: Path, idx, mod: str, rel: str, sha: str) -> list[str]:
     """The other mods under src/ whose picture at the same Textures/ path the file wrongly hides: it has other bytes,
     and he kept it, or the art ledger put it in after the file."""
-    mine = idx.live.get((mod, rel), {}).get("ts")
+    cover = idx.live.get((mod, rel), {})
+    mine = cover.get("ts") if cover.get("sha") == sha else None
     out = []
     for f in sorted(src.glob(f"*/*/Textures/{glob.escape(rel)}")):
         twin_mod, _ = A.locate(f)

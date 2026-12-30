@@ -323,6 +323,10 @@ def main():
         R4 = E.enact(F["decisions"], apply=True, no_deploy=True, redo_jobs_out=JOBS)
         check(R4["installed"] == 0 and R4.get("retired") == 0 and R4.get("rebound") == 0 and R4.get("alts_added") == 0,
               "a second apply installs/rebinds/retires nothing")
+        caught = jobs_written(F).get("RM_HulCatch", [])
+        check(any(j["id"].startswith(f"{base}_v2") and any(s["ha"] in str(ref) for ref in j["canon_reference"])
+                  for j in caught),
+              "5 apply files the catch under a fresh id with the picked creature as reference")
         check(ET.fromstring(kinds.read_text()) is not None, "edited XML still parses")
         # 6 an OWNER: question recorded by --mark-done surfaces in CONFLICTS even when the row has art jobs
         doc = json.loads(F["decisions"].read_text())

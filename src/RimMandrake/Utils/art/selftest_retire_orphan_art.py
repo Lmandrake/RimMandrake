@@ -110,10 +110,18 @@ def main() -> int:
         check(rc != 0 and "SHEET" in out and files["onsheet"].is_file(),
               "--apply: a picture on a review-sheet snapshot is refused and stays in the mod")
 
+        def events():
+            return [json.loads(x) for f in sorted((tmp / "ledger" / "events").glob("*.jsonl"))
+                    for x in f.read_text().splitlines() if x]
+
         # dry run touches nothing
+        before = events()
+        dry_sha = A.sha256_file(files["dryrun"])
         rc, out = run(str(files["dryrun"]))
         check(rc == 0 and "WOULD" in out and files["dryrun"].is_file() and not (tmp / "retired").exists(),
               "dry run reports WOULD and moves nothing")
+        check(not A.store_has(dry_sha) and events() == before,
+              "dry run neither archives the picture nor appends a ledger event")
 
         # a shadowed stand-in on a sheet: nothing draws it and the store keeps the sheet's bytes, so it retires
         rc, out = run("--apply", str(files["shadowed"]))
@@ -180,10 +188,16 @@ def main() -> int:
             rc, out = run("--covers", "--apply", str(f))
             check(rc != 0 and f.is_file(), f"--covers refuses {why}")
 
+        # A manual replacement cannot inherit an older picture's ledger timestamp.
+        _, replaced = twin("manual", png("manual-base"), png("replacement"))
+        w(tmp / "ledger" / "events" / "MANUAL.jsonl",
+          live("RimU/Patches", "manual", png("original-cover"), "2026-10-04T00:00:00-07:00")
+          + live("RimX/ModA", "manual", png("manual-base"), "2026-10-19T00:00:00-07:00"))
+        rc, out = run("--covers", "--apply", str(replaced))
+        check(rc != 0 and "NO TWIN" in out and replaced.is_file(),
+              "--covers refuses a replacement whose bytes do not match the older ledger entry")
+
         # A failed archive must leave the original and ledger intact.
-        def events():
-            return [json.loads(x) for f in (tmp / "ledger" / "events").glob("*.jsonl")
-                    for x in f.read_text().splitlines() if x]
 
         before = events()
         archive_failure = files["archive_failure"]
