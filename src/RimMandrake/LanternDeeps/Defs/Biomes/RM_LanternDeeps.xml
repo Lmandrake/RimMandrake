@@ -16,10 +16,10 @@
   RM_LanternDeepGenerator's own isUnderground/forceCaves instead, which is what
   actually drives a pocket map.
 
-  Terrain: vanilla map-gen resolves the base floor through terrainsByFertility
-  and only through it (GenStep_Terrain); terrainPatchMakers then overlay the
-  lanternstone shelves, soil and shallow water. Same shape and same thresholds as
-  the donor, so map feel is unchanged.
+  Terrain: on a cave cell the game takes the floor from the rock (GenStep_Terrain
+  prefers rock there), so the lanternstone ground comes from GenStep_LanternstoneRock
+  and the lanternstone rows of terrainPatchMakers show only on the few cells that are
+  no cave cell. terrainsByFertility and the patch makers still give gravel and water.
 
   🔴 CORRECTED 2026-09-28 (THEY_MOD_REPLICATION_1 live-verify pass, unrelated
   item — fixed on sight per CLAUDE.md "correctness outranks seat ownership"):
@@ -195,9 +195,12 @@
       <li>Alpaca</li>
     </allowedPackAnimals>
 
-    <extraRockTypes>
+    <!-- The biome names its stones. The walls and floors take them from GenStep_LanternstoneRock (a pocket map never asks
+         this list for those); the loose chunks on the ground are drawn from here. -->
+    <forceRockTypes>
       <li>RM_LanternstoneWall</li>
-    </extraRockTypes>
+      <li>RM_Gloamstone</li>
+    </forceRockTypes>
 
     <pollutionWildAnimals/>
   </BiomeDef>

@@ -9,7 +9,8 @@
     1. the stygium crystal formation KOTOR_StygiumCrystal keeps its SecondaryMineableYield entries (yields 3/2/5/7 by weight)
        but each now yields RSW_Stygium;
     2. the formation is removed from every GenStepDef that places it EXCEPT the Lantern Deeps' RM_LanternstoneFormations
-       (rows added by RimUtinni's RUT_LanternstoneKotorCrystals.xml; excluded by defName so patch order does not matter);
+       (rows added by RimUtinni's RUT_LanternstoneKotorCrystals.xml; excluded by defName so patch order does not matter; the
+       Deeps' own stand, RUT_LanternDeepStygiumScatter, is a spawnAtCenter and no `things` row, so the removal passes it by);
     3. every consumer is pointed at RSW_Stygium: costList elements keep their counts (SetName), the lightsaber hilt part's
        requiredComponent and any list entry are replaced;
     4. the donor item def is removed. Old saves load it as RSW_Stygium through RM_DefAliasDef

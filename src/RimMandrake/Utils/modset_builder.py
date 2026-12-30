@@ -819,6 +819,16 @@ TIERS["biomes_sprint"] = {
     "dlc": True,
 }
 
+TIERS["lantern_deeps"] = {
+    "why": "The Lantern Deeps with every deposit its design names. biomes_sprint loads no Minerals, Pyrinth or Armoury, so a Deep "
+           "made on it can hold no pyrinth, no kyber and no stygium: read a deposit count of zero there as the list, not the cave.",
+    "want": list(TIERS["biomes_sprint"]["want"]) + ["mandrake.rm.minerals", "mandrake.rm.pyrinth", "mandrake.rsw.armoury",
+                                                     "void.charactereditor"],
+    "forbid": list(TIERS["biomes_sprint"]["forbid"]),
+    "forbid_substr": list(TIERS["biomes_sprint"]["forbid_substr"]),
+    "dlc": True,
+}
+
 TIERS["evening_20261113"] = {
     "why": "Evening showing 2026-11-13 (RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE): ratchet_pilot (Pyrelands + FlowWorks + "
            "Gimme Some Slack) plus Explosive Knockback and Kinetic Arms, so the liquid-look fixes, pit furniture, fire-hawk "

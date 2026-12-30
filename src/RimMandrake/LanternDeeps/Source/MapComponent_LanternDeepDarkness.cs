@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -22,7 +24,8 @@ namespace RimMandrake.LanternDeeps
 	// to CustomMapComponent). Only a map whose MapGeneratorDef lists this type
 	// in customMapComponents gets one; RM_LanternDeepGenerator.xml does.
 	//
-	// Mechanism: periodically samples ground glow at every colonist's position.
+	// Mechanism: periodically samples the light that was brought to every colonist's position.
+	// The cave's own light (lanternstone, fungus, its animals) never counts.
 	// Sustained bright light accumulates "exposure"; darkness lets it decay.
 	// Once exposure crosses a threshold, a predator already resident in
 	// RM_LanternDeeps (RM_BloodropMoth) is drawn toward the brightest
@@ -91,12 +94,7 @@ namespace RimMandrake.LanternDeeps
 			for (int i = 0; i < colonists.Count; i++)
 			{
 				Pawn pawn = colonists[i];
-				float glow = map.glowGrid.GroundGlowAt(pawn.Position);
-				// LANTERNDEEPS_LANTERN_LIGHT_BUILD_1: light that comes only from Lanterns is the one safe light.
-				if (glow > 0f && LanternDeepsSettings.safeLanternEnabled && LitOnlyByLanterns(pawn.Position))
-				{
-					glow = 0f;
-				}
+				float glow = BroughtLightAt(pawn.Position);
 				if (glow > brightest)
 				{
 					brightest = glow;
@@ -139,38 +137,46 @@ namespace RimMandrake.LanternDeeps
 			lastAmbushTick = Find.TickManager.TicksGame;
 		}
 
-		// True when at least one lit Lantern reaches the cell and no other lit glower does. A cell reached by
-		// both a Lantern and any other light counts its full glow (the other light draws the Deep).
-		// Terrain and sky glow are not examined: the Deep is roofed, and terrain glow is not a Thing.
-		private bool LitOnlyByLanterns(IntVec3 cell)
+		private static readonly AccessTools.FieldRef<GlowGrid, HashSet<CompGlower>> LitGlowers =
+			AccessTools.Field(typeof(GlowGrid), "litGlowers") != null
+				? AccessTools.FieldRefAccess<GlowGrid, HashSet<CompGlower>>("litGlowers") : null;
+
+		// Is this glowing thing the cave's own light? Its natives live in that light, so it draws nothing: rock, crystal,
+		// fungus, animals, the way out. The standing Lantern is safe only while its switch says so.
+		public static bool IsNativeLight(Thing t)
 		{
-			bool lantern = false;
-			foreach (Thing t in GenRadial.RadialDistinctThingsAround(cell, map, GlowGrid.MaxLightRadius, true))
+			if (t.def.defName == LanternDefName)
 			{
-				ThingWithComps twc = t as ThingWithComps;
-				if (twc == null)
-				{
-					continue;
-				}
-				CompGlower g = twc.GetComp<CompGlower>();
-				if (g == null || !g.Glows)
-				{
-					continue;
-				}
-				if (cell.DistanceTo(t.Position) > g.GlowRadius)
-				{
-					continue;
-				}
-				if (t.def.defName == LanternDefName)
-				{
-					lantern = true;
-				}
-				else
-				{
-					return false;
-				}
+				return LanternDeepsSettings.safeLanternEnabled;
 			}
-			return lantern;
+			if (t.def.defName.StartsWith("RM_Lanternstone"))
+			{
+				return true;	// a block of it glows the same in a stack as in the wall
+			}
+			return (t is Plant || t is Pawn || t is Building) && t.Faction != Faction.OfPlayer;
+		}
+
+		// The brightest light at a cell that somebody brought here, 0 to 0.5. The ground of a Deep shines by itself, so the
+		// cell's own glow says nothing about a lamp: ask the lights.
+		public float BroughtLightAt(IntVec3 cell)
+		{
+			float ground = map.glowGrid.GroundGlowAt(cell);
+			HashSet<CompGlower> lit = LitGlowers?.Invoke(map.glowGrid);
+			if (ground <= 0f || lit == null)
+			{
+				return 0f;
+			}
+			float best = 0f;
+			foreach (CompGlower g in lit)
+			{
+				float dist = cell.DistanceTo(g.parent.Position);
+				if (dist > g.GlowRadius || IsNativeLight(g.parent))
+				{
+					continue;
+				}
+				best = Mathf.Max(best, RM_DeepGroundKernel.BroughtLight(ground, dist, g.GlowRadius));
+			}
+			return best;
 		}
 
 		private const string LanternDefName = "RM_Lantern";
@@ -222,6 +228,52 @@ namespace RimMandrake.LanternDeeps
 					forced: true,
 					forceWake: true);
 			}
+		}
+	}
+
+	// jawa/static_call proof (validation.py, brought_light): at the cell that the cave itself lights best, the cave's light
+	// counts for nothing and a torch beside it counts in full. The torch is taken away again.
+	public static class RM_DeepDarknessProof
+	{
+		public static string ProofBroughtLight(string unused)
+		{
+			Map map = Find.CurrentMap;
+			MapComponent_LanternDeepDarkness dark = map?.GetComponent<MapComponent_LanternDeepDarkness>();
+			if (dark == null)
+			{
+				return "only on a Deep";
+			}
+			int open = 0, lit = 0;
+			float bestGlow = -1f, worstBrought = 0f;
+			IntVec3 best = IntVec3.Invalid;
+			foreach (IntVec3 c in map.AllCells)
+			{
+				if (!c.Standable(map))
+				{
+					continue;
+				}
+				open++;
+				float glow = map.glowGrid.GroundGlowAt(c);
+				lit += glow >= 0.3f ? 1 : 0;
+				worstBrought = Mathf.Max(worstBrought, dark.BroughtLightAt(c));
+				if (glow > bestGlow && (c + IntVec3.North).InBounds(map) && (c + IntVec3.North).Standable(map))
+				{
+					bestGlow = glow;
+					best = c;
+				}
+			}
+			if (!best.IsValid)
+			{
+				return "no open cell";
+			}
+			Thing torch = ThingMaker.MakeThing(ThingDefOf.TorchLamp);
+			torch.SetFaction(Faction.OfPlayer);
+			GenSpawn.Spawn(torch, best + IntVec3.North, map);
+			float with = dark.BroughtLightAt(best);
+			torch.Destroy();
+			float after = dark.BroughtLightAt(best);
+			return "open=" + open + " lit=" + lit + " glow=" + bestGlow.ToString("0.00") + " caveCounts=" + worstBrought.ToString("0.00")
+				+ " torchCounts=" + with.ToString("0.00") + " afterTorch=" + after.ToString("0.00");
 		}
 	}
 }

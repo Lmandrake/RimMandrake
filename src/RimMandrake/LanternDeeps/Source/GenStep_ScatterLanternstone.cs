@@ -66,11 +66,51 @@ namespace RimMandrake.LanternDeeps
 				baseCountPer10kCells.max * mult);
 
 			base.Generate(map, parms);
+			if (mult > 0f)
+			{
+				PlaceGreatCrystal(map);
+			}
 
 			// Leave the def's own numbers as we found them for anything that
 			// reads them later (the mod-settings screen shows the multiplier,
 			// not the scaled value).
 			countPer10kCellsRange = baseCountPer10kCells;
+		}
+
+		// One crystal the size of a building in each Deep. The groups in the XML list it, but the scatterer fills a
+		// cluster with small crystals before a 5x5 one fits, and a Deep never had one. It stands where a cell of clear
+		// ground goes all the way round it, so it never shuts a gallery; a cave with no such chamber goes without.
+		private static void PlaceGreatCrystal(Map map)
+		{
+			ThingDef great = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Lanternstone_Huge");
+			TerrainDef floor = DefDatabase<TerrainDef>.GetNamedSilentFail("RM_LanternstoneFloor");
+			if (great == null || floor == null)
+			{
+				return;
+			}
+			CellRect inside = CellRect.WholeMap(map).ContractedBy(great.size.x);
+			foreach (IntVec3 c in inside.Cells.InRandomOrder())
+			{
+				if (c.GetTerrain(map) != floor)
+				{
+					continue;
+				}
+				CellRect ring = GenAdj.OccupiedRect(c, Rot4.North, great.size).ExpandedBy(1);
+				bool clear = true;
+				foreach (IntVec3 x in ring)
+				{
+					if (!x.Standable(map) || x.GetEdifice(map) != null || x.GetTerrain(map).IsWater)
+					{
+						clear = false;
+						break;
+					}
+				}
+				if (clear)
+				{
+					GenSpawn.Spawn(great, c, map);
+					return;
+				}
+			}
 		}
 	}
 }

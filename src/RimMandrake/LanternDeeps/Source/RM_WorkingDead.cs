@@ -262,12 +262,13 @@ namespace RimMandrake.LanternDeeps
         {
             at = IntVec3.Invalid;
             float best = float.MaxValue;
+            MapComponent_LanternDeepDarkness lights = Map.GetComponent<MapComponent_LanternDeepDarkness>();
             foreach (Thing t in GenRadial.RadialDistinctThingsAround(Position, Map, ext.lightRadius, true))
             {
                 if (t.Faction != Faction.OfPlayer) continue;
                 if (t is Pawn p)
                 {
-                    if (!p.IsColonist || Map.glowGrid.GroundGlowAt(p.Position) < ext.colonistGlowAtLeast) continue;
+                    if (!p.IsColonist || (lights?.BroughtLightAt(p.Position) ?? Map.glowGrid.GroundGlowAt(p.Position)) < ext.colonistGlowAtLeast) continue;
                 }
                 else
                 {

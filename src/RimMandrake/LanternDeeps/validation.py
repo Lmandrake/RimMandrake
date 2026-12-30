@@ -30,8 +30,8 @@ needs no biome control at all. Same order in
 `darknessMechanicEnabled` has no such escape: `CheckAmbientLight` only ever
 runs inside an already-generated Lantern Deep pocket map, so that toggle
 gets a set+readback only. (The Deep-only chains below open a real Deep
-through RM_DeepHarness.EnterDeep -- DEEP_LAYER_BELT_HARNESS_1 -- but no chain
-yet proves the darkness draw itself.)
+through RM_DeepHarness.EnterDeep -- DEEP_LAYER_BELT_HARNESS_1. The chain
+`brought_light` proves which light counts; no chain yet proves the draw itself.)
 
 BIOME-GATE COVERAGE IS DYNAMIC, NOT ASSUMED: the walk doc's own `list: full`
 line says proving the POSITIVE scatter (walk step 6) needs a quicktest map
@@ -59,7 +59,7 @@ Still not proven / structurally offline-only:
   3. `darknessMechanicEnabled`/`darknessThresholdMultiplier` get set+readback
      only -- `CheckAmbientLight`'s actual light-draws-predator mechanism
      needs a predator drawn by light inside a Deep (walk step 9's own human
-     pass); the suite can open a Deep (_enter_deep) but has no chain for it.
+     pass); `brought_light` proves only which light is counted.
   4. `GenStep_ScatterMineshaftPortal`'s corpse+rubble dressing
      (`DressRuinedMineshaft`) is checked only for the mineshaft PORTAL
      itself scattering; the AncientSoldier corpse and Filth_RubbleRock
@@ -80,7 +80,7 @@ suite = Suite("LanternDeeps")
 suite.toggles = ["lanternDeepsEnabled",
                  "emergenceEnabled", "mineshaftEnabled", "darknessMechanicEnabled",
                  "emergenceChanceMultiplier", "mineshaftChanceMultiplier",
-                 "darknessThresholdMultiplier", "safeLanternEnabled"]
+                 "darknessThresholdMultiplier", "safeLanternEnabled", "lanternstoneFormationsEnabled"]
 
 SETTINGS_TYPE = "RimMandrake.LanternDeeps.LanternDeepsSettings"
 # FIX 2026-09-25 (TERMINALBIOMES_RM_MOD_BUILD_1): the SleepingIce/PropaneLake twins
@@ -563,6 +563,82 @@ def creep_cleavers(t):
             m = re.search(r"before=(\d+) after=(\d+)", res)
             if t._guard() and (not m or int(m.group(2)) <= int(m.group(1))):
                 raise ExpectationFailed("no shard walked away: %r" % res)
+    finally:
+        _leave_deep(t)
+
+
+def judge_deep_ground(terrain, things):
+    """Faults of one cave, from its terrain cell counts and its thing counts by def; [] = the cave is right. Pure, so the
+    offline selftest (Utils/selftest_lanterndeeps_ground.py) plants bad caves in it."""
+    bad = []
+    rough = {d: n for d, n in terrain.items() if d.endswith("_Rough") or d == "RM_LanternstoneFloor"}
+    own = {"RM_LanternstoneFloor", "RM_Gloamstone_Rough"}
+    share = rough.get("RM_LanternstoneFloor", 0) / float(sum(rough.values()) or 1)
+    if share < 0.5:
+        bad.append("lanternstone is %.0f%% of the stone ground, not its main part" % (100 * share))
+    strange = sorted(set(rough) - own) + sorted(d for d in things if d in STRANGE_STONES)
+    if strange:
+        bad.append("stone that is not the cave's own: %s" % ", ".join(strange))
+    if not any(d.startswith("RM_Lanternstone_") and n for d, n in things.items()):
+        bad.append("no standing lanternstone crystal")
+    for name, defs, donor in DEEP_DEPOSITS:
+        if donor in things.get("_loaded", (donor,)) and not any(things.get(d) for d in defs):
+            bad.append("no %s" % name)
+    return bad
+
+
+STRANGE_STONES = {p + s for p in ("", "Chunk") for s in ("Granite", "Marble", "Slate", "Sandstone", "Limestone")}
+# (deposit, its things, the def that shows its mod is loaded): every deposit the design names for the Deeps
+DEEP_DEPOSITS = [
+    ("pyrinth", ("DV_MineablePyrinth",), "DV_MineablePyrinth"),
+    ("kyber", ("Force_CrystalFormation_Small", "Force_CrystalFormation_Medium", "Force_CrystalFormation_Large"),
+     "Force_CrystalFormation_Small"),
+    ("stygium", ("KOTOR_StygiumCrystal",), "KOTOR_StygiumCrystal"),
+    ("mindstone", ("RUT_MindstoneVein",), "RUT_MindstoneVein"),
+]
+
+
+@suite.chain("deep_ground_and_deposits")
+def deep_ground_and_deposits(t):
+    """Three caves by the player's portal: lanternstone is the main ground, no stone of the surface stands there, and each
+    deposit whose mod is loaded is present."""
+    for i in range(3):
+        if not _enter_deep(t):
+            return
+        try:
+            with t.component("ground_and_deposits_%d" % (i + 1), toggle="lanternstoneFormationsEnabled"):
+                mi = t.bridge_call("jawa/map_info") or {}
+                rect = "0,0,%s,%s" % (mi.get("sizeX", 66), mi.get("sizeZ", 66))
+                terrain, things = {}, {}
+                for op in str((t.bridge_call("jawa/get_terrain_batch", rects=rect) or {}).get("ops", "")).split(";"):
+                    m = re.match(r"(\w+):\d+,\d+,(\d+),(\d+)$", op)
+                    if m:
+                        terrain[m.group(1)] = terrain.get(m.group(1), 0) + int(m.group(2)) * int(m.group(3))
+                for x in (t.bridge_call("jawa/export_things", rect=rect, limit=400000, includeItems=True) or {}).get("things") or []:
+                    things[x["def"]] = things.get(x["def"], 0) + 1
+                probe = [d[2] for d in DEEP_DEPOSITS]
+                got = t.bridge_call("jawa/get_defs", defs=";".join("ThingDef/" + d for d in probe)) or {}
+                things["_loaded"] = tuple(d["defName"] for d in got.get("defs") or [] if d.get("found"))
+                bad = judge_deep_ground(terrain, things)
+                if t._guard() and bad:
+                    raise ExpectationFailed("; ".join(bad))
+        finally:
+            _leave_deep(t)
+
+
+@suite.chain("brought_light")
+def brought_light(t):
+    """The cave shines by itself, and that light calls no hunter; a torch does."""
+    if not _enter_deep(t):
+        return
+    try:
+        with t.component("only_brought_light_counts", toggle="darknessMechanicEnabled"):
+            res = str((t.bridge_call("jawa/static_call", type="RimMandrake.LanternDeeps.RM_DeepDarknessProof",
+                                     method="ProofBroughtLight", args="go") or {}).get("result", ""))
+            v = dict(re.findall(r"(\w+)=([\d.]+)", res))
+            if t._guard() and not (float(v.get("glow", 0)) >= 0.3 and float(v.get("caveCounts", 1)) == 0
+                                   and float(v.get("torchCounts", 0)) >= 0.4 and float(v.get("afterTorch", 1)) == 0):
+                raise ExpectationFailed("the cave's own light or a torch is counted wrongly: %s" % res)
     finally:
         _leave_deep(t)
 

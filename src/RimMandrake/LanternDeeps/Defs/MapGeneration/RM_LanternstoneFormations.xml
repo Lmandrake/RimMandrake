@@ -3,11 +3,8 @@
   CAVERNS_PARITY_BUILD_1 — our own replacement for the borrowed
   BMT_CrystalsGenerator, which RM_LanternDeepGenerator.genSteps used to list.
 
-  order=320 is the donor's own number, kept deliberately: the Deeps-only pyrinth
-  (330) and kyber (335) scatters were both placed relative to it, and genStep
-  execution order is the global GenStepDef.order, never XML list position (see
-  RM_LanternDeepPyrinthScatter.xml's header for the full mechanism). Changing
-  320 here silently reorders those two.
+  order=320 is the donor's own number. GenStep execution order is the global
+  GenStepDef.order, never XML list position.
 
   The four groups, their weights, cluster radii and coverage are the donor's
   numbers unchanged, so a Deep's crystal field looks and paths the same.

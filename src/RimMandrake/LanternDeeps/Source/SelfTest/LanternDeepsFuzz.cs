@@ -255,6 +255,39 @@ namespace RimMandrake.LanternDeeps.SelfTest
             public float canAccept;
         }
 
+        // The Deep's ground share holds in every cave, and a lamp counts only as far as it reaches.
+        public static List<string> Ground()
+        {
+            var fails = new List<string>();
+            var rnd = new Random(190);
+            for (int i = 0; i < 400; i++)
+            {
+                Cases++; Steps++;
+                // a cave inside one lobe of the noise: all its values lie close together, anywhere in the range
+                int n = rnd.Next(1, 2500);
+                float mid = (float)(rnd.NextDouble() * 2 - 1), width = (float)Math.Pow(10, -3 * rnd.NextDouble());
+                var v = Enumerable.Range(0, n).Select(_ => mid + width * (float)rnd.NextDouble()).ToArray();
+                var before = (float[])v.Clone();
+                float share = i % 10 == 0 ? 0f : i % 10 == 1 ? 1f : (float)rnd.NextDouble();
+                float cut = RM_DeepGroundKernel.ShareThreshold(v, share);
+                int got = v.Count(x => x >= cut), want = (int)Math.Round(share * n);
+                int ties = v.Count(x => x == cut);
+                if (got < want || got > want + Math.Max(0, ties - 1)) fails.Add($"ground: case {i}: {got} of {n} cells for a share of {share}, wanted {want}");
+                if (!v.SequenceEqual(before)) fails.Add($"ground: case {i}: the caller's values were reordered");
+            }
+            void Near(string what, float got, float want) { Cases++; Steps++; if (Math.Abs(got - want) > 1e-4f) fails.Add($"ground: {what}: {got}, wanted {want}"); }
+            Near("no cells", RM_DeepGroundKernel.ShareThreshold(new float[0], 0.7f), float.MaxValue);
+            Near("lamp at the feet", RM_DeepGroundKernel.BroughtLight(0.5f, 0f, 10f), 0.5f);
+            Near("lamp at half its reach", RM_DeepGroundKernel.BroughtLight(0.5f, 5f, 10f), 0.5f);
+            Near("lamp at three quarters", RM_DeepGroundKernel.BroughtLight(0.5f, 7.5f, 10f), 0.25f);
+            Near("lamp at its edge", RM_DeepGroundKernel.BroughtLight(0.5f, 10f, 10f), 0f);
+            Near("lamp out of reach", RM_DeepGroundKernel.BroughtLight(0.5f, 11f, 10f), 0f);
+            Near("lamp behind a wall", RM_DeepGroundKernel.BroughtLight(0f, 2f, 10f), 0f);
+            Near("dim ground caps the lamp", RM_DeepGroundKernel.BroughtLight(0.1f, 2f, 10f), 0.1f);
+            Near("lamp with no reach", RM_DeepGroundKernel.BroughtLight(0.5f, 0f, 0f), 0f);
+            return fails;
+        }
+
         public static List<string> Units()
         {
             var fails = new List<string>();
@@ -326,6 +359,7 @@ namespace RimMandrake.LanternDeeps.SelfTest
             {
                 ("collapse", () => Collapse(N(6000), S(1))),
                 ("units", () => Units()),
+                ("ground", () => Ground()),
             };
             foreach (var f in fam)
             {

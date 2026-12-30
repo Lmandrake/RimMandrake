@@ -132,6 +132,7 @@ OUR_NONJUNK = {
     "RUT_FoundryFloor_TenderSpawn": "anchored pawn (Mech_Pikeman)",
     "RUT_FoundryTowerScatter": "structure entrance marker, not scatter junk",
     "RUT_LanternDeepKyberScatter": "kyber crystal formations (resource)",
+    "RUT_LanternDeepStygiumScatter": "stygium crystal formation (resource)",
     "RUT_LanternDeepMindstoneGallery": "mineable veins",
     "RUT_PhrikiteDesertLumps": "mineable lumps",
     "RUT_ZersiumForgeLumps": "mineable lumps",

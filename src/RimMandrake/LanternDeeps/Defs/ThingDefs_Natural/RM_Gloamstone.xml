@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gloamstone, the dark stone of the Deeps: it holds the part of the cave that lanternstone does not (GenStep_LanternstoneRock).
+     The map-maker names its stones (biome_rulings): never whatever the world tile above happens to carry. biomeSpecific keeps
+     it out of every other map's rock list. The rough floor's picture is set at startup (RM_DeepLook). -->
+<Defs>
+  <ThingDef ParentName="UglyRockBase" Name="RM_GloamstoneBase">
+    <defName>RM_Gloamstone</defName>
+    <label>gloamstone</label>
+    <description>Hard blue-black rock from deep underground. Seams of lanternstone run through it. It can be mined for stone chunks.</description>
+    <graphicData>
+      <color>(60,66,88)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>650</MaxHitPoints>
+    </statBases>
+    <building>
+      <mineableThing>RM_ChunkGloamstone</mineableThing>
+      <mineableDropChance>0.25</mineableDropChance>
+      <smoothedThing>RM_SmoothedGloamstone</smoothedThing>
+      <biomeSpecific>true</biomeSpecific>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_GloamstoneBase">
+    <defName>RM_SmoothedGloamstone</defName>
+    <label>smoothed gloamstone</label>
+    <description>A wall of natural gloamstone that has been rubbed smooth, with a dark shine. It is as strong as the rough rock and much better to look at. It can be painted.</description>
+    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/Linked/RockSmooth_Atlas</texPath>
+    </graphicData>
+    <statBases>
+      <Beauty>1</Beauty>
+      <MarketValue>7</MarketValue>
+    </statBases>
+    <building>
+      <isNaturalRock>false</isNaturalRock>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <smoothedThing></smoothedThing>
+      <paintable>true</paintable>
+    </building>
+    <saveCompressible>false</saveCompressible>
+    <repairEffect>Repair</repairEffect>
+  </ThingDef>
+
+  <ThingDef ParentName="ChunkRockBase">
+    <defName>RM_ChunkGloamstone</defName>
+    <description>A lump of blue-black gloamstone. A stonecutter can cut it into blocks.</description>
+    <label>gloamstone chunk</label>
+    <graphicData>
+      <texPath>RM_LanternDeeps/Things/Chunks/GloamstoneChunk</texPath>
+      <color>(235,238,250)</color>
+    </graphicData>
+    <statBases>
+      <Mass>22</Mass>
+    </statBases>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <butcherProducts>
+      <RM_BlocksGloamstone>20</RM_BlocksGloamstone>
+    </butcherProducts>
+  </ThingDef>
+
+  <ThingDef ParentName="StoneBlocksBase">
+    <defName>RM_BlocksGloamstone</defName>
+    <label>gloamstone blocks</label>
+    <description>Blocks of blue-black gloamstone, cut from chunks. What is built of them is strong and does not burn. They take longer to build with than steel, but much less time than ordinary stone.</description>
+    <graphicData>
+      <color>(60,66,88)</color>
+    </graphicData>
+    <statBases>
+      <Mass>1.2</Mass>
+    </statBases>
+    <stuffProps>
+      <color>(60,66,88)</color>
+      <soundImpactBullet>BulletImpact_Ground</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Stone</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Stone</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Stone</soundImpactMelee>
+      <stuffAdjective>gloamstone</stuffAdjective>
+      <statFactors>
+        <WorkToMake>1.2</WorkToMake>
+        <WorkToBuild>1.2</WorkToBuild>
+        <MaxHitPoints>1.6</MaxHitPoints>
+      </statFactors>
+      <canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
+    </stuffProps>
+  </ThingDef>
+</Defs>

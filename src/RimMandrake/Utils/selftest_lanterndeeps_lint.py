@@ -175,7 +175,9 @@ for f in cs_files:
         n_lit += 1
         lit = m.group(1)
         # a literal may also be a class name compared by GetType().Name, or the prefix of a computed key ("RM_OrunGhalTier" + tier)
-        if lit not in defnames and lit not in keys and lit not in classnames and not any(k.startswith(lit) for k in keys | defnames):
+        # the game generates <rock>_Rough, _RoughHewn and _Smooth terrains from every rock
+        base = re.sub(r"_(Rough|RoughHewn|Smooth)$", "", lit)
+        if base not in defnames and lit not in defnames and lit not in keys and lit not in classnames and not any(k.startswith(lit) for k in keys | defnames):
             fail("%s: string \"%s\" is neither a defName/tag under src/ nor a translation key" % (os.path.basename(f), lit))
     for m in re.finditer(r'"([A-Za-z0-9_.]+)"\.Translate\(', txt):
         n_tr += 1

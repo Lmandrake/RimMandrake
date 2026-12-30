@@ -17,7 +17,8 @@
      name (unchanged content otherwise).
 
      Stygium (decision taken by question card 2026-10-11, "Return it to the Lantern Deeps"): the
-     KOTOR_StygiumCrystal rows place the stygium formation here and nowhere else; the Armoury's
+     KOTOR_StygiumCrystal rows place the stygium formation in the Deeps and nowhere else (RUT_LanternDeepStygiumScatter,
+     beside the kyber scatter, gives each Deep one stand of its own); the Armoury's
      RSW_StygiumConvert.xml makes it yield RSW_Stygium and removes it from every other genstep.
      Weight 0.0833 in both groups = the large crystals beside it, below the medium 0.1: PROVISIONAL. -->
 <Patch>

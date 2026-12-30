@@ -55,6 +55,8 @@ namespace RimMandrake.LanternDeeps
         // fungal pasture, not its floor.
         public static bool lanternstoneFormationsEnabled = true;
         public static float lanternstoneDensityMultiplier = 1f;
+        // new Deeps: how much of the open ground is lanternstone; the rest is dark gloamstone
+        public static float lanternstoneGroundShare = 0.72f;
         public static bool deepFloraEnabled = true;
         // MINERAL_BIOME_LEAKS_1: on = a deep-scanner strike off the Deeps never returns lanternstone (steel instead).
         public static bool lanternstoneDeepGateEnabled = true;
@@ -195,6 +197,7 @@ namespace RimMandrake.LanternDeeps
             Scribe_Values.Look(ref safeLanternEnabled, "safeLanternEnabled", true);
             Scribe_Values.Look(ref lanternstoneFormationsEnabled, "lanternstoneFormationsEnabled", true);
             Scribe_Values.Look(ref lanternstoneDensityMultiplier, "lanternstoneDensityMultiplier", 1f);
+            Scribe_Values.Look(ref lanternstoneGroundShare, "lanternstoneGroundShare", 0.72f);
             Scribe_Values.Look(ref deepFloraEnabled, "deepFloraEnabled", true);
             Scribe_Values.Look(ref lanternstoneDeepGateEnabled, "lanternstoneDeepGateEnabled", true);
             Scribe_Values.Look(ref wellProvisionedDeadEnabled, "wellProvisionedDeadEnabled", true);
@@ -327,10 +330,13 @@ namespace RimMandrake.LanternDeeps
                 list.GapLine();
             }
 
-            if (Group(list, "Newly generated Deeps: crystal, dead and galuush", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "lanternstoneFormationsEnabled", "wellProvisionedDeadEnabled", "shardMindsEnabled", "galuushEnabled", "lanternstoneDensityMultiplier" }))
+            if (Group(list, "Newly generated Deeps: crystal, dead and galuush", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "lanternstoneFormationsEnabled", "wellProvisionedDeadEnabled", "shardMindsEnabled", "galuushEnabled", "lanternstoneDensityMultiplier", "lanternstoneGroundShare" }))
             {
+                list.Label("Lanternstone ground: " + lanternstoneGroundShare.ToStringPercent()
+                    + " of the cave (shipped default: 72%). The rest is dark gloamstone, where a lamp still matters.");
+                lanternstoneGroundShare = list.Slider(lanternstoneGroundShare, 0f, 1f);
                 list.CheckboxLabeled("Lanternstone formations grow in the Deeps", ref lanternstoneFormationsEnabled,
-                    "Off: a newly entered Deep has bare gravel and lanternstone shelves but no standing crystal "
+                    "Off: a newly entered Deep has its lanternstone ground but no standing crystal "
                   + "formations to mine, light the place, or go off when shot. The cavern is still complete and "
                   + "still has its lanternstone walls.");
                 if (lanternstoneFormationsEnabled)

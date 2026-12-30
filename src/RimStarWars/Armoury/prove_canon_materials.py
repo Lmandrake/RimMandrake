@@ -716,6 +716,7 @@ STYG_DONOR_FILES = {
     "Absorbed_KotorWeapons_GadgetApparel_KotORStealthBelts.xml": "costList 4 (renamed, count kept)",
     "Absorbed_Kotorweapons_TheForceLightsabers_HiltPartDefs_KotORPowerCrystals.xml": "hilt part requiredComponent (replaced)",
     "RUT_LanternDeepGateKotorStygium.xml": "prose only (comment)",
+    "RUT_LanternDeepKyberScatter.xml": "RUT_LanternDeepStygiumScatter: the Deeps' own stand, a spawnAtCenter (the removal takes //things rows only)",
 }
 TRADE_FIXTURE = ("<Defs>" + "".join(
     "<TraderKindDef><defName>%s</defName><orbital>true</orbital><stockGenerators><li Class=\"StockGenerator_SingleDef\"><thingDef>Silver</thingDef>"
@@ -733,6 +734,8 @@ STYG_FIXTURE = ("<Defs>"
     "<KOTOR_StygiumCrystal>0.15</KOTOR_StygiumCrystal></things></li></groups></genStep></GenStepDef>"
     "<GenStepDef><defName>RM_LanternstoneFormations</defName><genStep><groups><li><things><KOTOR_StygiumCrystal>0.0833</KOTOR_StygiumCrystal>"
     "</things></li></groups></genStep></GenStepDef>"
+    "<GenStepDef><defName>RUT_LanternDeepStygiumScatter</defName><genStep><groups><li><spawnAtCenter>KOTOR_StygiumCrystal</spawnAtCenter>"
+    "</li></groups></genStep></GenStepDef>"
     "<ThingDef><defName>guy762_stealthbelt</defName><costList><ComponentSpacer>2</ComponentSpacer><guy762_crystalitem_stygium>1</guy762_crystalitem_stygium></costList></ThingDef>"
     "<ThingDef><defName>guy762_stealthbelt_kotor</defName><costList><guy762_crystalitem_stygium>4</guy762_crystalitem_stygium></costList></ThingDef>"
     "<Lightsaber.HiltPartDef><defName>guy762_SWForceLightsabers_CrystalPart_stygium</defName><requiredComponent>guy762_crystalitem_stygium</requiredComponent></Lightsaber.HiltPartDef>"
@@ -847,6 +850,8 @@ def stygium_convert_check(patch_path=None, lantern=None, alias=None, extra_files
         bad.append("a genstep outside the Lantern Deeps still places the stygium formation")
     if not root.xpath('//GenStepDef[defName="RM_LanternstoneFormations"]//things/KOTOR_StygiumCrystal'):
         bad.append("the conversion removed the Lantern Deeps stygium rows")
+    if root.xpath('//GenStepDef[defName="RUT_LanternDeepStygiumScatter"]//spawnAtCenter/text()') != ["KOTOR_StygiumCrystal"]:
+        bad.append("the conversion removed the Lantern Deeps' own stygium stand")
     if root.xpath('//GenStepDef//things/KOTOR_SmallCrystal_red/text()') != ["0.15"]:
         bad.append("the patch removed other crystal rows")
     if root.xpath('//ThingDef[defName="guy762_crystalitem_stygium"]'):

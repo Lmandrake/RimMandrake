@@ -92,6 +92,7 @@
       <xpath>Defs/MapGeneratorDef[defName="RM_LanternDeepGenerator"]/genSteps</xpath>
       <value>
         <li>RUT_LanternDeepKyberScatter</li>
+        <li>RUT_LanternDeepStygiumScatter</li>
       </value>
     </match>
   </Operation>

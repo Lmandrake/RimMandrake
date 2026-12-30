@@ -3,20 +3,20 @@
 What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 - The ship cannot fly to this biome: it is underground. [WORDS:8-9]
-- The caverns do not grow new between two visits: what the crew took or broke stays so (no date). [HISWORDS:112]
+- The caverns do not grow new between two visits: what the crew took or broke stays so (no date). [HISWORDS:120]
 - PROPOSED (the design): the ship lands in a cold night-side biome above, and the crew goes down from there through a mouth, on foot and on a cable. [DESIGN:14-19]
 
 ## The place
 
 - The user's line for it: "A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you realize they are both alive and intelligent." [DESIGN:43-44]
-- It shares no mushroom with the Rot. Its own is the twitching puffer (2026-09-18). [HISWORDS:1031]
-- Its living things lean to purple; the crystals stay blue (2026-09-18). [HISWORDS:1029]
-- Its living things are built on hydrocarbons, "utterly different than anything on the dayside" (2026-09-18). [HISWORDS:1037]
+- It shares no mushroom with the Rot. Its own is the twitching puffer (2026-09-18). [HISWORDS:1297]
+- Its living things lean to purple; the crystals stay blue (2026-09-18). [HISWORDS:1295]
+- Its living things are built on hydrocarbons, "utterly different than anything on the dayside" (2026-09-18). [HISWORDS:1303]
 - A crew brings light because it needs light, in such abundance beside the creatures of the place that its people are blazing beacons that beg to be troubled. [WORDS:14-15]
 - When the crew recognises the crystals as minds, the relationship changes; the more so as the crystals begin to defend themselves with the bodies of droids that they steer from afar. [WORDS:16-17]
-- The crystals are "not BIOLOGICAL, but they are sentient minerals" (2026-12-01). [HISWORDS:3096]
+- The crystals are "not BIOLOGICAL, but they are sentient minerals" (2026-12-01). [HISWORDS:3449]
 - A friendly suit shows that it is peaceful by a greeting, a harmless presence and curiosity. [WORDS:18-19]
-- The living mining suit has a skeleton inside and is moved by the crystals. It lives here, "to study and befriend"; it is not a miner (2026-10-01). [HISWORDS:1402]
+- The living mining suit has a skeleton inside and is moved by the crystals. It lives here, "to study and befriend"; it is not a miner (2026-10-01). [HISWORDS:1703]
 - The dead lie here from the rise and fall of empires: a Helix expedition may have explored it, the Empire knows of it and may have mined it, and a rare Junker expedition may even have survived. Today nobody mines here, except perhaps a very rare Junker with a death wish. [DESIGN:56-57] [DESIGN:59-62]
 - The Cathedral's mind keeps a factory of sentries here, in reserve. [HISTORY:200-201]
 - PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:38-41] [DESIGN:46] [DESIGN:52-53]
@@ -29,10 +29,11 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The friendly suit has a name, Orun-Ghal. A crew member studies it on visits, and on a later descent it comes over, stops, and gives a blue pulse of greeting. It knows the whole crew, not only the one who studied it. [DESIGN:171-178] [DESIGN:290-291]
 - Nobody trades here and nobody visits. Living droids avoid the Deeps at all costs. [DESIGN:252-255]
 - Lanternstone that is hit hard can burst a few seconds later and hurt everyone near it, and a great stand of it takes the whole place with it: a bad place for a fight. [FORMS:57] [FORMS:128]
+- BUILT (2026-12-29): the main ground of the Deeps is lanternstone, a black stone with veins of blue crystal that shine; about three cells in ten are gloamstone, a dark stone where a lamp still matters. No stone of the surface shows there. [GENSTEPLA:23]
 
 ## The living things
 
-- Twelve animals of the place were admitted, and every one is a hydrocarbon organism that survives the cold: sipper, drifter, candler, hush, knocker, tapper, pooler, blinker, galuush, chiller, slick and shoal (2026-10-01). The chiller was later taken out. [FAUNA:3-6] [HISWORDS:1408] [DESIGN:451-453]
+- Twelve animals of the place were admitted, and every one is a hydrocarbon organism that survives the cold: sipper, drifter, candler, hush, knocker, tapper, pooler, blinker, galuush, chiller, slick and shoal (2026-10-01). The chiller was later taken out. [FAUNA:3-6] [HISWORDS:1709] [DESIGN:451-453]
 - Hydrocarbon animals are not food (2026-10-01). [CHOICES:251]
 - The galuush is a balloon as wide as a room that hangs in the air and lights its whole chamber gold. There is one in a cave at most. Killed cold, with blades, it is the richest single harvest of the place; killed by a bullet or a flame, all its fuel goes off at once. [HYDROA:221] [DESIGN:179-183]
 - The drifter is a floating glass bladder of fuel that harms nobody. It bursts into flame if fire or a spark kills it, and it is safe to a blade. [HYDROA:21] [DESIGN:184-185]
@@ -43,13 +44,13 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The gembug looks like a chip of the crystal wall on legs, and its shell turns a blade better than any other in the caves. The soulchime is a slow grub in a brown shell whose cry inside the head drops everyone near it. The megapleura is a gentle, armoured crawler as big as a cow. [DRINKER:7] [DRINKER:414] [DRINKER:544]
 - Two living things are crystal itself. The Creep is a crust that grows towards whoever lies still, and the cleaver is a fast hunter made of blades. [CRYSTAL:14] [CRYSTAL:126]
 - The plants, most of them fungi and none in need of a sun, are the thrakk cap, the ossk bramble, the vellok reed, the twitching puffer, prenna lace, mycelium, the nurrik gill, the quorr fern, the zivvit taper, the kuvra spout and the brellik bulb. [CHOICES:252] [CHOICES:282]
-- OPEN: whether the built edible puffer tendrils are an approved exception to the hydrocarbon food ban. His latest general rule (2026-12-05) says "hydrocarbon-based life is inedible to us"; no puffer exception is stated there. The older design and current static XML description call the tendrils edible and twitching in the bowl for hours. This is a design/definition discrepancy, not permission to eat hydrocarbon life. [DESIGN:147-150] [HISWORDS:3144] [RMLANTERN:115-138]
+- OPEN: whether the built edible puffer tendrils are an approved exception to the hydrocarbon food ban. His latest general rule (2026-12-05) says "hydrocarbon-based life is inedible to us"; no puffer exception is stated there. The older design and current static XML description call the tendrils edible and twitching in the bowl for hours. This is a design/definition discrepancy, not permission to eat hydrocarbon life. [DESIGN:147-150] [HISWORDS:3498] [RMLANTERN:115-138]
 - Nothing in the Lantern Deeps gives wood: "stop giving wood" (his card of 2026-10-17). [DESIGN:147-150] [DESIGN:149-150]
 - Prenna lace is the one cloth of the Lantern Deeps. [DESIGN:147-150] [DESIGN:149]
 
 ## What a crew takes away
 
-- The treasure that only this place has is the living crystal itself, the body of the minds, so that the price and the guilt are one object. It needs a high price and a buyer; gold and jade stay ordinary ore (his card of 2026-12-23). DELEGATED: the gear of the dead, the best salvage on the planet. [VISIT:29] [HISWORDS:3668]
+- The treasure that only this place has is the living crystal itself, the body of the minds, so that the price and the guilt are one object. It needs a high price and a buyer; gold and jade stay ordinary ore (his card of 2026-12-23). DELEGATED: the gear of the dead, the best salvage on the planet. [VISIT:29] [HISWORDS:4024]
 - Kyber and pyrinth grow in the ground only in the Deeps (ruled 2026-09-10). Elsewhere crystals turn up only with traders or as loot, and they are dear: "very fun. It should be expensive indeed". [CRYSTALGATE:82-88]
 - PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:284-286] [DESIGN:290-291]
 - The candler's cold wax burns as chemfuel does. It keeps in the cold of the cave, and in a warm room it spoils within hours and catches fire. [HYDROA:124]
@@ -87,13 +88,13 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The Lantern Deeps lie on the night side: "INTENSELY cold, supremely absurdly cold, and not livable without advanced technology." [CARDA:2]
 - The air of the cave is -105 C, day and night, colder than the ice above it. A mouth opens only on land of -40 C or colder. [AIR:10] [AIRCODE:62-63]
 - Only a sealed vacsuit with its helmet holds that cold, over ordinary clothes for hours to a day. Wool fails in about six hours and power armour in about four, because the cold gets in at every seam that is not airtight. A heated, walled room makes a longer stay possible. [AIRCODE:62-63] [WALK:15] [SEAL:11-13]
-- A vacsuit worn over a full set of megasloth wool holds the cold for good. Whether that stays so is no question for him now: how long a suit protects is for the balancing later (2026-12-24). [HOLD:56-57] [HISWORDS:3835]
+- A vacsuit worn over a full set of megasloth wool holds the cold for good. Whether that stays so is no question for him now: how long a suit protects is for the balancing later (2026-12-24). [HOLD:56-57] [HISWORDS:4191]
 - A light that a person carries or wears calls the hunter, as a lamp set down does. A worn miner's lamp counts. A crew with no light at all is not hunted. [CARDB:3-4] [CARDC:3]
-- There is one exception. A mind may send a small glowing machine to walk beside one person who has fed the mind and stolen nothing. The hunter ignores its light, and it leaves at the first theft or lit lamp (his card of 2026-12-23). [HISWORDS:3669]
+- There is one exception. A mind may send a small glowing machine to walk beside one person who has fed the mind and stolen nothing. The hunter ignores its light, and it leaves at the first theft or lit lamp (his card of 2026-12-23). [HISWORDS:4025]
 - The bite of the drinker takes blood and leaves the victim weak. A friend with a light can drive the drinker off in time, and a victim who is tended lives. Alone, the victim dies. [CARDD:3] [CARDA:1-3]
 - Nothing organic rises here: "dead organic bodies don't rise (no zombies)". The figures that lie down and rise again are machinery: articulated space suits, old robot bodies, machines. [CARDE:2-3]
 - Only taking a stone wakes the lying figures again, not every blow of a pick. [CARDE:1]
-- Unsafe ground gives a warning before it falls: the caverns "grumble and moan", dust trails down and sand piles up (no date). [HISWORDS:111]
+- Unsafe ground gives a warning before it falls: the caverns "grumble and moan", dust trails down and sand piles up (no date). [HISWORDS:119]
 
 ## The mindstone legends (his sitting of 2026-09-11; found by the second comb of 2026-12-24)
 
@@ -133,3 +134,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | FORMS | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Defs/ThingDefs_Natural/RM_LanternstoneFormations.xml` |
 | CRYSTALGATE | `old-designs:design/Jawa/mods/crystal_mods_inventory.md` |
 | RMLANTERN | `src/RimMandrake/LanternDeeps/Defs/ThingDefs_Items/RM_LanternstoneItems.xml` |
+| GENSTEPLA | `src/RimMandrake/LanternDeeps/Source/GenStep_LanternstoneRock.cs` |
