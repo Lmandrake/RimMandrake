@@ -116,33 +116,33 @@
   </look>
   <look key="Relief" label="Painted relief" blurb="A painted landscape: soft washes of colour and clear, warm mountains.">
     <ground ragged="1.3" bite="0.6" crisp="1.3" patches="0.07" sharp="0.8" tiles="12"/>
-    <relief heightShare="0.75" strength="0.97" start="0.02" full="0.6" woodsShade="1.05" crest="0.2" rockBite="0.8" rockCrisp="1.4" groundTone="0.35"/>
+    <relief heightShare="0.75" strength="0.97" start="0.02" full="0.6" woodsShade="1.05" crest="0.2" rockBite="0.8" rockCrisp="1.6" groundTone="0.12"/>
     <hills tiles="12.5" h1="0.3" h2="0.7" h3="1" h4="1" h5="1" bareInWoods="0"/>
     <mountains tiles="16" h2="0" h3="0.3" h4="1.05" h5="1.2" bareInWoods="1"/>
     <foot colour="38,40,70" strength="0.24" far="0.12" level="5"/>
     <coast start="0.27" ragged="0.45" width="0.14" beach="236,226,204" strength="0.45"/>
-    <grade saturation="1.05" contrast="1.06" lift="0" gain="1" cast="1,1,1" dark="1,1,1" depth="1"/>
-    <sea near="84,142,176" nearCover="0.92" deep="36,70,112" deepCover="0.92" surf="214,236,240" surfStrength="0.7" swell="0.25" reach="0.4" waves="0.12"/>
+    <grade saturation="1.08" contrast="1.12" lift="0" gain="1.06" cast="1.05,1,0.94" dark="0.80,0.92,1.30" depth="1.6"/>
+    <sea near="52,88,126" nearCover="0.95" deep="36,55,84" deepCover="0.95" surf="206,226,236" surfStrength="0.7" swell="0.14" reach="0.16" waves="0.1" graded="0"/>
     <landforms size="0.68" strength="0.88" gain="1" tint="0.4" blend="0.5" cutFrom="120" cutTo="245"/>
-    <rivers bend="0.1" wander="0.14" vary="0.16" middle="0.22" strength="0.95" soft="0.008" bank="236,232,214" bankStrength="0.45" bankWidth="0.04" colour="54,110,160">
+    <rivers bend="0.1" wander="0.14" vary="0.16" middle="0.22" strength="0.95" soft="0.008" bank="38,58,60" bankStrength="0.4" bankWidth="0.03" graded="0" colour="62,122,170">
       <kind def="Creek" width="0.055"/>
       <kind def="River" width="0.1"/>
       <kind def="LargeRiver" width="0.16"/>
       <kind def="HugeRiver" width="0.25"/>
-      <over biome="RM_Miasma" colour="116,112,62"/>
-      <over biome="RM_Contagion" colour="158,38,44"/>
-      <over biome="RM_Wastes" colour="96,122,120"/>
+      <over biome="RM_Miasma" colour="124,112,58"/>
+      <over biome="RM_Contagion" colour="178,46,48"/>
+      <over biome="RM_Wastes" colour="104,140,150"/>
     </rivers>
-    <roads bend="0.045" wander="0.1" vary="0.05" middle="0" strength="0.92" soft="0.006" worn="0.1" bank="112,78,54" bankStrength="0.7" bankWidth="0.022" colour="214,176,128">
-      <kind def="DirtPath" width="0.0437"/>
-      <kind def="DirtRoad" width="0.0513"/>
-      <kind def="StoneRoad" width="0.0703"/>
-      <kind def="AncientAsphaltRoad" width="0.0712"/>
-      <kind def="AncientAsphaltHighway" width="0.0855"/>
+    <roads bend="0.045" wander="0.1" vary="0.05" middle="0" strength="0.92" soft="0.006" worn="0.08" bank="112,72,50" bankStrength="0.8" bankWidth="0.026" graded="0" colour="236,190,140">
+      <kind def="DirtPath" width="0.0529"/>
+      <kind def="DirtRoad" width="0.0621"/>
+      <kind def="StoneRoad" width="0.0851"/>
+      <kind def="AncientAsphaltRoad" width="0.0862"/>
+      <kind def="AncientAsphaltHighway" width="0.1035"/>
     </roads>
-    <biome def="RM_FeverWood" colour="92,92,46" woods="1"/>
-    <biome def="RM_Greentide" colour="110,146,70" woods="1"/>
-    <biome def="RM_Webwork" colour="84,124,116" woods="1" uses="RM_FeverWood"/>
+    <biome def="RM_FeverWood" tint="112,106,52" mix="0.9" colour="92,92,46" woods="1"/>
+    <biome def="RM_Greentide" tint="140,164,80" mix="0.85" colour="110,146,70" woods="1"/>
+    <biome def="RM_Webwork" colour="108,144,140" woods="1" uses="RM_FeverWood"/>
     <biome def="RM_Miasma" uses="RM_FeverWood" colour="142,138,82" woods="1"/>
     <biome def="RM_Cauldron" colour="92,108,104" woods="1" uses="RM_FeverWood"/>
     <biome def="RM_LeaningScrub" colour="182,188,136" woods="0.45"/>
@@ -163,8 +163,8 @@
     <biome def="RM_Abyss" colour="58,60,82"/>
     <biome def="RM_BlueDesert" colour="150,182,218"/>
     <biome def="RM_SleepingIce" colour="214,222,232"/>
-    <water def="RM_TheScald" colour="38,84,118"/>
-    <water def="RM_TwilightSea" colour="36,60,112"/>
+    <water def="RM_TheScald" colour="38,58,86"/>
+    <water def="RM_TwilightSea" colour="34,52,92"/>
     <water def="RM_GreySea" colour="112,136,154"/>
     <water def="RM_TheChill" colour="26,34,54"/>
   </look>
