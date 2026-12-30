@@ -23,6 +23,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
     ///    (FALLEN_WIRE_SHOCK_1, RM_FallenWireShock, behind the fallenWireShock / fallenWireIgnites settings)
     ///  * per-frame span drawing from cached meshes; CPU sway deforms only spans in view
     /// </summary>
+    [StaticConstructorOnStartup]
     public class RM_MapComponent_Aerial : MapComponent
     {
         private readonly HashSet<CompAerialAnchor> anchors = new HashSet<CompAerialAnchor>();
