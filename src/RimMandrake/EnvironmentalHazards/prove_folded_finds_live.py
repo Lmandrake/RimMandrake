@@ -247,6 +247,7 @@ def turned_off(live, setting, then):
     cls, field = setting.rsplit(".", 1)
 
     def put(value):
+        # restore-check: ok the finally below calls this with the value that was read before
         live.must("jawa/mod_settings_field", typeName=cls, action="set", field=field, value=value)
         if then:
             live.must("jawa/static_call", type=then.rsplit(".", 1)[0], method=then.rsplit(".", 1)[1], args="")
