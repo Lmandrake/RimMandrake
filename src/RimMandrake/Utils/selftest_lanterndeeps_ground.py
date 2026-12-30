@@ -2,6 +2,7 @@
 user would: plain rock for ground, a missing deposit, surface chunks. The bad cave is a measured one (2026-12-29)."""
 import importlib.util
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,5 +42,16 @@ expect("kyber's mod not loaded", TERRAIN, dict(without("Force_CrystalFormation_M
                                                _loaded=("DV_MineablePyrinth", "RUT_MindstoneVein")), [])
 expect("mindstone absent with its mod loaded", TERRAIN,
        dict(without("RUT_MindstoneVein"), _loaded=("RUT_MindstoneVein",)), ["no mindstone"])
-print("\n".join("FAIL " + b for b in bad) or "lanterndeeps ground judge: OK (9 caves)")
+
+# The game's corner filler paints a quarter of a wall cell with ONE pixel of its atlas. That is right for vanilla's flat grey
+# rock top. On a painted atlas it drew flat black, blue and grey squares over every thick lanternstone wall (seen 2026-12-29).
+WALLS = open(os.path.join(HERE, "..", "LanternDeeps", "Defs", "ThingDefs_Natural", "RM_LanternstoneWall.xml")).read()
+painted = [d for d in re.findall(r"<ThingDef\b.*?</ThingDef>", WALLS, re.S) if "lanternstone_wall_atlas</texPath>" in d]
+if len(painted) != 4:
+    bad.append("wanted the 4 lanternstone walls with a painted atlas, found %d" % len(painted))
+for d in painted:
+    if "<linkType>Basic</linkType>" not in d:
+        bad.append("%s: the corner filler covers its painted atlas with flat squares; its linkType must be Basic"
+                   % re.search(r"<defName>(.*?)</defName>", d).group(1))
+print("\n".join("FAIL " + b for b in bad) or "lanterndeeps ground judge: OK (9 caves, 4 walls)")
 sys.exit(1 if bad else 0)

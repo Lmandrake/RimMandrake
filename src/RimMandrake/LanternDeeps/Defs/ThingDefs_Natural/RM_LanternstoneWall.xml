@@ -16,6 +16,7 @@
     <graphicData>
       <texPath>RM_LanternDeeps/Things/Natural/Linked/lanternstone_wall_atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
     </graphicData>
     <statBases>
       <Beauty>1</Beauty>
@@ -54,6 +55,7 @@
     <graphicData>
       <texPath>RM_LanternDeeps/Things/Natural/Linked/smoothedlanternstone_wall_atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
     </graphicData>
     <statBases>
       <Beauty>2</Beauty>
@@ -86,6 +88,7 @@
     <graphicData>
       <texPath>RM_LanternDeeps/Things/Natural/Linked/lanternstone_wall_atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
     </graphicData>
     <uiIconPath>RM_LanternDeeps/Things/Natural/Linked/lanternstone_wall_icon</uiIconPath>
     <statBases>
@@ -122,6 +125,7 @@
     <graphicData>
       <texPath>RM_LanternDeeps/Things/Natural/Linked/smoothedlanternstone_wall_atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
     </graphicData>
     <statBases>
       <Beauty>2</Beauty>
