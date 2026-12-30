@@ -295,9 +295,11 @@ def next_refill(meter: dict, plan: dict, now: float) -> dict:
     return {}
 
 
-def meter_poll() -> None:
-    rc, out = run([sys.executable, str(HERE / "account_usage.py"), "poll"], timeout=420)
-    log({"do": "meter_poll", "rc": rc, "out": out})
+def meter_poll(unknown: bool = False) -> None:
+    """Read the accounts; unknown: only those with an unknown level or reset, and silent when there is none. Never raises."""
+    rc, out = run([sys.executable, str(HERE / "account_usage.py"), "poll"] + (["--unknown"] if unknown else []), timeout=420)
+    if not (unknown and rc == 0 and "no account to read again" in out):
+        log({"do": "meter_poll", "rc": rc, "out": out, **({"unknown": True} if unknown else {})})
 
 
 def notify_stop(state: dict) -> None:

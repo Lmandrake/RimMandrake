@@ -3645,12 +3645,8 @@ def timer_pass(seams=None) -> int:
 
 
 def read_unknown_again() -> None:
-    """Never raises: the pass has done its work, and the next one asks again."""
     import account_actuator as ACT
-    # budget: danger=a hung read holds the pass, and with it every later pass; its reach is logged with its rc; no record of its run
-    rc, out = ACT.run([sys.executable, str(HERE / "account_usage.py"), "poll", "--unknown"], timeout=420)
-    if rc or "no account to read again" not in str(out):
-        ACT.log({"do": "unknown_read_again", "rc": rc, "out": out})
+    ACT.meter_poll(unknown=True)
 
 
 def pass_now(seams) -> float:

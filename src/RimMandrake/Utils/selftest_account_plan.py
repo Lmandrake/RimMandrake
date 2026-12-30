@@ -1729,7 +1729,7 @@ def t_the_pass_reads_an_unknown_account_again():
             rc = AP.timer_pass(seams=seams)
         check(n + ": once a pass, after its own work", asked == [1] and rc == 0, (asked, rc))
         ran = []
-        with patch.object(ACT, "run", lambda argv, **kw: ran.append(argv) or (1, "refused")), contextlib.redirect_stdout(io.StringIO()):
+        with patch.object(ACT, "run", lambda argv, **kw: ran.append(argv) or (1, "refused")), patch.object(ACT, "log", lambda r: None), contextlib.redirect_stdout(io.StringIO()):
             AP.read_unknown_again()
         check(n + ": by the read that starts no model call; a failed read does not fail the pass", ran and ran[0][-2:] == ["poll", "--unknown"], ran)
     finally:
