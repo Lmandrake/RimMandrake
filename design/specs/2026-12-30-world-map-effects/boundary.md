@@ -64,6 +64,8 @@ bring back the rings. We had a mod that added beautiful rings."
 - **one-sky.** Our clouds and the clouds of the game are never drawn together, ours thin away when the camera comes down, and their picture is in
   the repository.
 - **the-rings-are-one-thing.** The disc of the C# has the size that the shader draws, and the shadow has the switch of the rings.
+- **clouds-seam-free-grad.** The cloud picture shows no stripe where its longitude closes: the two ways to measure its step never jump together.
+- **rings-uniform-derivatives.** The rings take every screen derivative before the first branch, and never invert a flat matrix edge-on.
 - **dll-built-from-source.** The committed DLL is built from these sources.
 - Live: **moves-while-paused.** Two clock times give two pictures; one held clock time gives one picture.
 - Live: **switch-acts-at-once.** With the switch off the picture is the picture without effects.
@@ -72,17 +74,25 @@ bring back the rings. We had a mod that added beautiful rings."
 
 ## COST
 
-GPU time, 2026-12-30, the real shaders and meshes in a bench outside the game (OpenGL, RTX 5080, 2494 x 1658, median of 40); not yet measured
-inside the game. The meshes are built in about 70 ms, once for each drawing of the planet, in the game.
+In the game (ArchBig, RTX 5080, 3032 x 1840, 2026-12-30): the share of the card that the game takes, with every effect off and on, two rounds
+of six seconds each, at 60 pictures a second. The card ran at a low clock, so at full clock the cost is lower.
 
-| view | all ten | dearest alone |
+| view | off | all on | the effects add |
+|---|---|---|---|
+| whole globe, distance 1100 | 4.6 to 5.1 % | 5.8 to 6.0 % | 0.2 ms |
+| whole globe, night side, distance 700 | 6.3 to 6.7 % | 8.9 to 9.0 % | 0.4 ms |
+| middle, distance 260 | 12.8 to 12.9 % | 14.2 to 14.8 % | 0.3 ms |
+
+Each one alone, in a bench outside the game (the real shaders and meshes, OpenGL, RTX 5080, 2494 x 1658, median of 40):
+
+| view | all together | dearest alone |
 |---|---|---|
-| whole globe, night side | 0.21 ms | aurora 0.13, ash 0.11, glow 0.10 |
-| whole globe, day side | 0.15 ms | sand 0.10 |
+| whole globe, day side, 1100 | 0.19 ms | clouds 0.12, sand 0.03, rings 0.02, shadow of the rings 0.01 |
+| whole globe, night side, 700 | 0.36 ms | clouds 0.22, glow 0.07, lightning 0.04, rings 0.04, aurora 0.04, shadow of the rings 0.02 |
 | middle: Umbra | 0.34 ms | aurora 0.34 |
 | middle: Abyss | 0.30 ms | lightning 0.34, glow 0.29 |
 | middle: Scald, Stillsand | 0.22, 0.27 ms | steam 0.24, sand 0.21, glints 0.17 |
 | closest: Umbra, Forge | 0.48, 0.45 ms | aurora 0.48; lava 0.45, steam 0.39 |
 
-The card draws them side by side, so all together cost less than their sum. The largest sum at one view is 0.86 ms, so the limit of 1 ms holds
-even without that. Fires and lights of towns stay under 0.04 ms.
+The clouds and the rings are not drawn in the middle and closest views. The limit is 1 ms for all together. The closest view was measured
+in the bench only. The meshes are built in about 95 ms, once for each drawing of the planet, in the game.
