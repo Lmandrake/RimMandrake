@@ -57,7 +57,7 @@ def main():
             """The game redraws the dirty layers over some frames; a RegenerateNow in between breaks its own terrain layer."""
             end = time.time() + REDRAW_S
             while time.time() < end:
-                time.sleep(0.3)
+                time.sleep(0.3)   # wait-for: the frames in which the game redraws its dirty layers
                 info = ask(LOOKS, "Info")
                 if info.startswith("busy=False"):
                     return info
