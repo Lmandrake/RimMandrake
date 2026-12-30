@@ -17,7 +17,7 @@ LAND = {
  'RM_Abyss': "a country of dark basalt lava rock with a cold violet cast (average colour about #2f2b38): crisp jagged ropes, folds and broken plates of solid stone, sharp hard edges with thin pale violet-grey rims, flat plains of matt black ash between the rock fields; hard bare stone everywhere, crisp and mineral.",
  'RM_SleepingIce': "an ancient high ice plateau of dirty white ice, hard as quartzite (average colour about #c3c1ba): grey-white and cream-grey sheets, bands and smudges of old dark dust and soot, small healed crevasses, dull matt surface, all in neutral warm greys.",
  'RM_BlueDesert': "a dry solid plateau of the oldest glacier ice (average colour about #4a86b0): broken angular plates of hard clear blue ice with bright white fracture lines, crevasse fields, rough pressure ridges, dry drifts of pale blue-white ice grains piled against the plates.",
- 'RM_TheRot': "a pale continent of giant fungus (average colour about #a99fae): crowded tiny round caps of bone white, cream and dusty lilac seen from above, grown in rings and rows, black compost soil between them, small round milky-white ponds, thin threads of soft teal glowing moss.",
+ 'RM_TheRot': "a pale continent of giant fungus (average colour about #a99fae): crowded tiny round caps of bone white, cream and dusty lilac seen from above, grown in rings and rows, black compost soil between them, thin threads of soft teal glowing moss; all caps small and of similar size, tone even and quiet.",
  'RM_Wastes': "dead basins where rivers dried to salt (average colour about #a5a08c): grey-white salt crust and pale grey-khaki cracked mud, ghost channels of vanished rivers, dull brine stains, and scattered small patches of vivid yellow-green and turquoise moss.",
  'RM_FloodedCanyon': "a rock plain cut by a dense maze of narrow branching slot canyons (average colour about #a5714c): terracotta and rust-orange flat benches with cracked edges, dark crooked slots between them, pale threads of dry streambed and small fans of grey gravel on the canyon floors.",
  'RM_LeaningScrub': "a wind-combed dry plain with patchy low silver-green scrub (average colour about #8b9177): drifts of silvery shrub cover that thicken and thin out, wide bare lanes of pale dust and gravel swept by the wind, shallow dry washes, a few darker ragged islands of thorn; natural irregular patches of many sizes.",
@@ -36,6 +36,14 @@ LAND = {
 RANGE = {
  'Hills': "low, dry, eroded hills of pale neutral grey-tan rock (average colour about #96897a), rounded crests and small branching gullies covering the frame evenly, lit from the exact LEFT edge with soft moderate shadows on the right side of each hill.",
  'Mountains': "one continuous rugged high mountain massif of neutral grey-brown rock (average colour about #7d7468) covering the frame evenly from edge to edge: sharp branching ridgelines, steep ravines, scree, many summits of similar height, lit strongly from the exact LEFT edge so that the left faces are bright and the right faces lie in deep shadow.",
+}
+REPAINT = {   # the ranges of the other looks are painted over those of Orbit
+ ('LowSun', 'Hills'): "calm dust-covered desert hills with broad smooth faces and fewer small gullies; warm peach-amber light on the left faces, soft violet-indigo shade on the right faces, even brightness from corner to corner.",
+ ('LowSun', 'Mountains'): "a desert massif with broad calm smooth faces and fewer small crinkles; peach and amber light on the left faces, long deep soft indigo shade on the right faces, pale dusty valley floors.",
+ ('Relief', 'Hills'): "bare dry hills in gouache: left faces cream to pale buff, right faces crisp slate-violet to warm brown shade, pale warm sand flats, crisp creases.",
+ ('Relief', 'Mountains'): "bare dry mountains in gouache: left faces warm cream, buff and pale ochre, right faces strong crisp slate-blue to brown-violet shade, razor-crisp ridgelines and creases painted stroke by stroke; hot dry stone in every part.",
+ ('Chart', 'Hills'): "hills in fine sepia pen: short thin hachures that run down the right-hand slopes, a thin pale brown wash in the shade, clean bare warm paper on the flats and on the lit left slopes; paper and sepia only.",
+ ('Chart', 'Mountains'): "mountains in fine sepia pen: dense thin hachures and a brown wash on the right-hand slopes, sparse strokes on the left-hand slopes, ridgelines left as clean bare warm paper; paper and sepia only.",
 }
 FORM = {
  'lake': 'a small irregular turquoise lake with a thin green bank', 'reed_ponds': 'two small linked ponds with green reeds', 'sinkhole_lakes': 'five sinkhole lakes of very different sizes and irregular outline, scattered loosely in pale rock', 'crescent_lake': 'a crescent-shaped blue-green lake',
@@ -66,11 +74,25 @@ FLAT = {   # the look of a landform sheet, shorter than that of a ground
  'Relief': "STYLE: hand-painted museum relief map in the manner of Heinrich Berann, gouache with crisp small brush detail, warm natural colour, strict vertical plan view, light from the exact LEFT with warm brown shadows.",
 }
 OVER = " CAMERA: a strict vertical plan view, the lens points straight down at the crowns, each tree is only a round crown seen from its top; the crowns are tiny, about one hundred crowns fit across the frame."
+SOFT = {   # the woods of the painted relief are washes of colour, as in its painting; single crowns read as wallpaper there
+ 'RM_Webwork': "dark woodland as soft cloudy washes of deep blue-green and teal, with a few faint broad patches of pale grey mist",
+ 'RM_Miasma': "a mangrove forest as soft cloudy washes of olive gold and mustard, with faint winding streaks of murky brown-green",
+ 'RM_Cauldron': "a charcoal forest as soft cloudy washes of slate teal and blue-black, with faint small stains of verdigris and dull rust",
+}
 def text(look, name):
     if name.startswith('Land_'):
         fs = SHEETS['RM_Landforms_'+name[5:6]]; rows = '. '.join(f"Row {r+1}: "+'; '.join(FORM[f] for f in fs[r*4:r*4+4]) for r in range(4))
         return ("A sheet of sixteen separate landforms in a strict grid of 4 columns and 4 rows, on a fully transparent background. Each landform is centred in its own cell and fills about two thirds of it, with empty transparent margins all round. Each is seen from straight above at orbital height, "
                 "and has an irregular natural outline whose edge thins out into scattered grains and transparency, so that it can be laid onto any ground. "+rows+". "+('All water is clear deep turquoise-green, natural, one even readable tone per pool, with a thin rim of pale wet sand and low dark green scrub; every pool has a different natural irregular outline. ' if name == 'Land_A' else '')+FLAT[look])
+    if name in RANGE and look != 'Orbit':
+        return ("Repaint this picture of a mountain relief, which is seen from straight above, in another style. Keep the camera, the layout, the scale and the place of every ridge, gully and valley exactly as in the picture; keep the light from the exact LEFT edge. Fill the whole frame edge to edge. "
+                "THE NEW LOOK: "+REPAINT[look, name]+" "+STYLE[look])
     if name in RANGE: return BASE+"TERRAIN: "+RANGE[name]+" "+STYLE[look]
     if name == 'Paper': return "A square 1:1 texture of blank warm old chart paper that fills the whole frame evenly: fine fibres, soft faint stains and foxing, uniform brightness from corner to corner. Average colour about #d9c7a0. A flat scan of plain empty paper."
-    return BASE+"TERRAIN: "+LAND[name]+" "+STYLE[look]+(OVER if name in ('RM_FeverWood', 'RM_Greentide', 'RM_Webwork', 'RM_Miasma', 'RM_Cauldron') else '')
+    import re; from looks_colour import rgb     # here, not at the top: looks_colour reads LAND from this file
+    if name == 'RM_WeepingStones' and look != 'Orbit': land_of = 'pale cream-grey bare rock pavement seen from straight above: flat slabs and low ledges split by a net of clean branching cracks, cool blue-grey shade inside the cracks, dark wet streaks, a few tiny clear pools with a thin green ring; no rock face is seen from its side'
+    else: land_of = LAND[name]
+    if look == 'Relief' and name in SOFT:
+        return BASE+"TERRAIN: "+SOFT[name]+' (average colour about #%02x%02x%02x); gentle uneven gouache clouds of many sizes, no single tree. ' % rgb(look, name)+STYLE[look].replace(', sharp modelled form', '')
+    land = re.sub(r'(average colour about )#\w{6}', lambda m: m[1]+'#%02x%02x%02x' % rgb(look, name), land_of)
+    return BASE+"TERRAIN: "+land+" "+STYLE[look]+(OVER if name in ('RM_FeverWood', 'RM_Greentide', 'RM_Webwork', 'RM_Miasma', 'RM_Cauldron') else '')

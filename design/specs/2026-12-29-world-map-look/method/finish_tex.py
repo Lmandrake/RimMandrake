@@ -33,13 +33,26 @@ def quilt(a, seed=3, step=512, ov=144):
             if M[-ov:, P//2].min() > 0: k[-ov:] *= path(e[-ov:][::-1].T).T[::-1]
             k = np.maximum(cv2.GaussianBlur(np.where(M > 0, k, 1), (0, 0), 1.6), 1-M)[..., None]; out[ix] = E*(1-k)+T*k; fill[ix] = 1
     return out
+def dunes(a, ov=200, far=110):
+    """long ridges from top to bottom: patches would break them. The whole drawing wraps left-right on one cut along the ridges, and is bent a little sideways so that each ridge at the bottom meets one at the top"""
+    W = a.shape[1]-ov; k = cv2.GaussianBlur(path(((a[:, W:]-a[:, :ov])**2).sum(-1)+1), (0, 0), 3)[..., None]; b = a[:, :W].copy(); b[:, :ov] = a[:, W:]*(1-k)+a[:, :ov]*k
+    H = a.shape[0]-ov; q = cv2.GaussianBlur(b, (0, 0), 4); t, u = q[:ov], q[H:]; D = np.arange(-far, far+1)
+    c = np.stack([((np.roll(t, -d, 1)-u)**2).sum(-1).mean(0) for d in D]); c = np.hstack([c, c, c]); g = c.copy(); back = np.zeros(c.shape, int)      # shift x column, smooth from column to column
+    for x in range(1, c.shape[1]):
+        o = np.stack([np.r_[g[1:, x-1], 1e18], g[:, x-1], np.r_[1e18, g[:-1, x-1]]]); o[[0, 2]] += c.mean()*.6; back[:, x] = o.argmin(0)-1; g[:, x] += o.min(0)
+    i = int(g[:, -1].argmin()); d = np.zeros(c.shape[1], np.float32)
+    for x in range(c.shape[1]-1, -1, -1): d[x] = D[i]; i = int(np.clip(i-back[i, x], 0, len(D)-1))
+    d = gf(d[W:2*W], 12, mode='wrap').astype(np.float32); yy, xx = np.mgrid[:H, :W].astype(np.float32); pad = far+40; w = np.hstack([b[:, -pad:], b, b[:, :pad]])
+    o = cv2.remap(w, xx+pad+d[None]*(1-yy/H), yy, cv2.INTER_CUBIC); r = np.linspace(0, 1, ov, dtype=np.float32)[:, None, None]; r = r*r*(3-2*r); o[:ov] = b[H:]*(1-r)+o[:ov]*r
+    o = np.pad(o, ((8, 8), (8, 8), (0, 0)), 'wrap'); f = S/H; m = cv2.warpAffine(o, np.float32([[S/W, 0, -8*S/W], [0, f, -8*f]]), (S, S), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    return m+.7*(m-np.stack([gf(m[..., i], 2.5, mode='wrap') for i in range(3)], -1))     # the picture grew by half: sharper by as much
 names = sys.argv[2:] or [f[len(look)+1:-4] for f in sorted(os.listdir('tex')) if f.startswith(look+'_') and '_Land_' not in f and f.endswith('.png')]
 for n in names:
     if n in KEEP.get(look, ()): continue
     a = cv2.imread(f'tex/{look}_{n}.png')[..., :3].astype(np.float32)
     if a.shape[:2] != (1254, 1254): a = cv2.resize(a, (1254, 1254), interpolation=cv2.INTER_AREA)
     a = flatten(a, .85)
-    o = quilt(a)
+    o = dunes(a) if n == 'RM_Stillsand' else quilt(a)
     sat, con = calm(look, n); y = o.mean(-1, keepdims=True); m = o.reshape(-1, 3).mean(0); o = y+(o-y)*sat; o = m+(o-m)*con if con != 1 else o
     want, k = colour(look, n)
     if want is not None:

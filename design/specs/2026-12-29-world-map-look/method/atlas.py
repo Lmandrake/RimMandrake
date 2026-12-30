@@ -18,11 +18,22 @@ def tone(cell, f):
 def cells(a, n):
     h = a.shape[0] / n
     return [a[round(r*h):round((r+1)*h), round(c*h):round((c+1)*h)] for r in range(n) for c in range(n)]
-def put(cell):   # centre the form in a 512 px cell, at its drawn size, with a clear rim so that no neighbour bleeds in at a distance
+def forms_of(a, n):   # each drawn form whole: its pieces go to the cell in which they lie, so a form over the line is not cut and no crumb of a neighbour comes along
+    h, w = a.shape[0]/n, a.shape[1]/n; k, lab, st, mid = cv2.connectedComponentsWithStats((a[..., 3] > 12).astype(np.uint8), connectivity=8); own = np.full(k, -1); out = []
+    for i in range(1, k):
+        if st[i, 2] < 1.45*w and st[i, 3] < 1.45*h: own[i] = int(mid[i][1]//h)*n+int(mid[i][0]//w)
+    m = own[lab]
+    for r in range(n):
+        for c in range(n):
+            y0, y1, x0, x1 = (max(0, round((r-.25)*h)), round((r+1.25)*h), max(0, round((c-.25)*w)), round((c+1.25)*w)); b = a[y0:y1, x0:x1].copy(); o = m[y0:y1, x0:x1]; g = np.zeros(o.shape, bool)
+            g[round(r*h)-y0:round((r+1)*h)-y0, round(c*w)-x0:round((c+1)*w)-x0] = True; b[~((o == r*n+c) | ((o == -1) & g)), 3] = 0; out.append(b)
+    return out
+FILL = 320   # px of 512: the longest side of a form; a drawing leaves wide and uneven margins
+def put(cell):   # centre the form in a 512 px cell, at one size for all, with a clear rim so that no neighbour bleeds in at a distance
     al = cell[..., 3]; ys, xs = np.where(al > 40); out = np.zeros((C, C, 4), np.float32)
     if len(ys) < 50: return out
-    c = cell[ys.min():ys.max()+1, xs.min():xs.max()+1].astype(np.float32); m = max(c.shape[:2]); lim = C - 72
-    if m > lim: p = c.copy(); p[..., :3] *= p[..., 3:]/255; p = cv2.resize(p, None, fx=lim/m, fy=lim/m, interpolation=cv2.INTER_AREA); p[..., :3] /= np.maximum(p[..., 3:]/255, 1e-3); c = np.clip(p, 0, 255)
+    c = cell[ys.min():ys.max()+1, xs.min():xs.max()+1].astype(np.float32); m = max(c.shape[:2]); lim = min(FILL, m*1.6)
+    if m: p = c.copy(); p[..., :3] *= p[..., 3:]/255; p = cv2.resize(p, None, fx=lim/m, fy=lim/m, interpolation=cv2.INTER_AREA if m > lim else cv2.INTER_CUBIC); p[..., :3] /= np.maximum(p[..., 3:]/255, 1e-3); c = np.clip(p, 0, 255)
     y, x = (C-c.shape[0])//2, (C-c.shape[1])//2; out[y:y+c.shape[0], x:x+c.shape[1]] = c; return out
 def bleed(o):    # colour under clear pixels comes from the form, so that small mips show no dark rim
     f = (o[..., 3] > 30).astype(np.float32)[..., None]; rgb = o[..., :3]*f; acc = rgb.copy(); w = f.copy()
@@ -31,7 +42,7 @@ def bleed(o):    # colour under clear pixels comes from the form, so that small 
     return np.dstack([acc, o[..., 3]])
 os.makedirs(f'ship/{look}/Landforms', exist_ok=True); src = {}; done = 0
 for s, fs in SHEETS.items():
-    p = f'tex/{look}_Land_{s[-1]}.png'; new = cells(alpha_of(p), 4) if os.path.exists(p) else None; out = np.zeros((G*C, G*C, 4), np.float32); miss = []
+    p = f'tex/{look}_Land_{s[-1]}.png'; new = forms_of(alpha_of(p), 4) if os.path.exists(p) else None; out = np.zeros((G*C, G*C, 4), np.float32); miss = []
     for i, f in enumerate(fs):
         cell = None
         if new is not None and (new[i][..., 3] > 128).mean() > .01: cell = new[i]
