@@ -349,7 +349,7 @@ namespace JawaBench.BridgeTools
             Description =
                 "Invoke a PUBLIC STATIC method by type FullName + method name, for pure helpers a mod " +
                 "script needs to exercise (e.g. RM_ZennaqLightning.Redirect). args = '|'-separated, " +
-                "coerced by the parameter type: int/long and every integer width, float/double/decimal, bool, string, an enum by name or number, IntVec3 as 'x,y,z' (or 'x,z'), " +
+                "coerced by the parameter type: int/long and every integer width, float/double/decimal, bool, string, an enum by name or number, IntVec3 as 'x,y,z' (or 'x,z'), Vector2 as 'x,y', " +
                 "Map as 'current' or a map index, a MapComponent subclass as 'current' or a map index (that map's component), ThingDef/any Def by defName, Thing/Pawn (or any Thing " +
                 "subclass) by exact ThingID ('Human123') or bare thingIDNumber, current map first then every " +
                 "map - refused with candidates when absent or not of the parameter's type; a void delegate (Action, " +
@@ -391,6 +391,11 @@ namespace JawaBench.BridgeTools
                         {
                             string[] z = a.Split(',');
                             vals[i] = z.Length == 2 ? new IntVec3(int.Parse(z[0]), 0, int.Parse(z[1])) : new IntVec3(int.Parse(z[0]), int.Parse(z[1]), int.Parse(z[2]));
+                        }
+                        else if (pt == typeof(UnityEngine.Vector2))
+                        {
+                            float[] f = JawaBenchStaticCallArgsCore.Floats(a, 2);
+                            vals[i] = new UnityEngine.Vector2(f[0], f[1]);
                         }
                         else if (pt == typeof(Map))
                         {

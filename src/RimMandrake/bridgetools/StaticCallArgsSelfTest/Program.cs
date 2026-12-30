@@ -72,6 +72,11 @@ namespace JawaBench.BridgeTools
         // reads that dialog without launching, so the callback must exist and must do nothing)
         static void Delegates()
         {
+            float[] v = C.Floats("514, 374.5", 2);
+            U("vector2.two_numbers", v.Length == 2 && v[0] == 514f && v[1] == 374.5f);
+            foreach (string bad in new[] { "514", "1,2,3", "", "a,b", "NaN,1" })
+                try { C.Floats(bad, 2); U("vector2.refuses '" + bad + "'", false, "accepted"); }
+                catch (Exception) { U("vector2.refuses '" + bad + "'", true); }
             U("delegate.action_is_void", C.IsVoidDelegate(typeof(Action)));
             U("delegate.action_of_int_is_void", C.IsVoidDelegate(typeof(Action<int>)));
             U("delegate.func_not_void", !C.IsVoidDelegate(typeof(Func<int>)));

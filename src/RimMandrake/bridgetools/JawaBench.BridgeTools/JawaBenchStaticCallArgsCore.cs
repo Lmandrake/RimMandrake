@@ -58,6 +58,22 @@ namespace JawaBench.BridgeTools
             throw new ArgumentException("not a scalar this core coerces: " + pt.Name);
         }
 
+        /// <summary>'x,y' -> exactly <paramref name="n"/> finite numbers, for a UnityEngine.Vector2 argument (the tool builds the
+        /// vector). A live test gives the game its mouse by InputSystem.QueueMouseMove(Vector2) and QueueMouseButton: a window
+        /// message does not do it, because the game parks its mouse at -1,-1 while the real pointer is elsewhere.</summary>
+        public static float[] Floats(string a, int n)
+        {
+            string[] parts = (a ?? "").Split(',');
+            if (parts.Length != n) throw new ArgumentException("needs " + n + " numbers with commas, not '" + a + "'");
+            var f = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                f[i] = float.Parse(parts[i], CultureInfo.InvariantCulture);
+                if (float.IsNaN(f[i]) || float.IsInfinity(f[i])) throw new ArgumentException("not a finite number: '" + parts[i] + "'");
+            }
+            return f;
+        }
+
         /// <summary>True when <paramref name="pt"/> is a delegate that returns nothing (Action, Action&lt;T&gt;, a
         /// void callback type). jawa/static_call takes one as 'noop'. Kept out of <see cref="Handles"/> so
         /// jawa/comp_set never writes a delegate field.</summary>
