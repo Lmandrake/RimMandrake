@@ -1,0 +1,2 @@
+A wait loop that reads the last line of a Claude Code background task's output file never ends: when the command finishes, Claude Code appends a blank line and '[exited with code N]', so 'until grep -q report <(tail -1 tasks/<id>.output)' never matches after the end. On 2026-12-30 the One Light run held ArchBig idle for 20 minutes this way. Wait for the task's own completion notice, or grep the whole file for '[exited with code'.
+home: /home/mandrake/hansolo/harness
