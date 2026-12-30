@@ -1,0 +1,1 @@
+RimWorld reads a mod's .dds with its top row at v=0, so a mesh whose v grows to the north draws the picture upside down and, seen from outside the globe, mirrored. A look made of labelled arrows, photographed in the game, shows it at once; an offline render with the same wrong assumption does not.
