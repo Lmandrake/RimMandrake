@@ -34,7 +34,7 @@ def codex_probe():
     """The cheapest call that makes Codex write a fresh rate-limit reading: the one-word gpt_consult the
     owner ran by hand on 2026-11-18 (it turned a 9.9 h stale ESTIMATE into MEASURED). Raises on any failure."""
     r = subprocess.run([sys.executable, str(Path(__file__).with_name("gpt_consult.py")),
-                        "Reply with the single word: ok"], capture_output=True, text=True,
+                        "Reply with the single word: ok", "--provider", "codex"], capture_output=True, text=True,
                        timeout=PROBE_TIMEOUT_S, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
         kind = ProbeAllowance if r.returncode == 21 else RuntimeError   # 21: gpt_consult.EXIT_ALLOWANCE

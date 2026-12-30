@@ -120,14 +120,14 @@ class RouteCases(Fixture):
         out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT})
         self.assertEqual(out, 0)
         self.assertEqual(ran, ["claude"], "the read must run on Claude, and only on Claude")
-        self.assertEqual(asked, ["codex", "gemini"], "the order of asking is Codex, Gemini, then Claude")
+        self.assertEqual(asked, ["gemini", "codex"], "the order of asking is Gemini, Codex, then Claude")
         self.assertTrue(B.completed(self.store, self.sha, self.paths), "a Claude result must close the fix")
         record, = self.sealed()
         self.assertEqual(record["reader"], {"provider": "Claude", "model": CLAUDE_MODEL})
         self.assertEqual(record["session"], "claude-reader-session")
 
-    def test_with_codex_open_claude_is_not_asked(self):
-        out, asked, ran = self.read()
+    def test_with_codex_open_and_gemini_closed_claude_is_not_asked(self):
+        out, asked, ran = self.read(closed={"gemini": GEMINI_SPENT})
         self.assertEqual((out, ran), (0, ["codex"]))
         self.assertNotIn("claude", ran, "Claude is asked only when Codex and Gemini cannot read")
 
@@ -186,10 +186,10 @@ class RouteCases(Fixture):
         fx2 = {"plan_answer": lambda account: (2, "COULD NOT LOOK: no plan file")}
         self.assertFalse(FR.route_fresh_read(self.root, self.sha, self.paths, provider="codex", router_fx=fx2)["bound"])
 
-    def test_the_order_is_codex_gemini_claude(self):
+    def test_the_order_is_gemini_codex_claude(self):
         fx = {"plan_answer": lambda account: (0, "OK")}
         got = [FR.route_fresh_read(self.root, self.sha, self.paths, provider=p, router_fx=fx) for p in FR.PROVIDERS]
-        self.assertEqual([r["provider"] for r in got], ["Codex", "Gemini", "Claude"])
+        self.assertEqual([r["provider"] for r in got], ["Gemini", "Codex", "Claude"])
         self.assertEqual(got[2]["model"], CLAUDE_MODEL)
         self.assertTrue(all(r["blind"] for r in got))
 

@@ -150,7 +150,7 @@ NO_READER = "none of the three readers could look -- "
 def no_reader(reasons):
     """The refusal that names every reader's cause."""
     return beside.CouldNotLook(NO_READER + "; ".join(reasons))
-PROVIDERS = beside.SEALED_PROVIDERS     # the order of asking: Codex first, as before; Gemini when Codex cannot read; Claude
+PROVIDERS = beside.SEALED_PROVIDERS     # the order of asking: Gemini first; Codex when Gemini cannot read; Claude
 #                                         when neither can (a read with no reader left is COULD NOT LOOK with three causes)
 
 
@@ -235,8 +235,8 @@ def repair_for(root, store, records, hand=None):
 def read_published(root, sha, paths, hand=None, router_fx=None):
     """Read the published bytes beside the caller. Both CLI spellings use this path. `hand`: the Conductor window's
     order WHY of a fix on a switched-off mod (check_stops; a launched run carries its order from its launch).
-    The reader is Codex, Gemini or Claude: Codex first; when its route is closed, or its call cannot look, the read goes to
-    Gemini at once, then to Claude, and when none can look the read is COULD NOT LOOK naming the three causes."""
+    The reader is Gemini, Codex or Claude: Gemini first; when its route is closed, or its call cannot look, the read goes to
+    Codex at once, then to Claude, and when none can look the read is COULD NOT LOOK naming the three causes."""
     root = Path(root)
     full = beside.published_sha(root, sha)
     store = beside.record_store()

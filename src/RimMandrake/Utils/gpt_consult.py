@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Ask GPT (codex exec) a question about some files, from any clone.
+"""Ask an outside model a question about some files, from any clone: Gemini first, GPT (codex exec) when Gemini cannot.
 
     python3 src/RimMandrake/Utils/gpt_consult.py "Review this plan for holes" -f design/x.md -f src/y.py
     python3 src/RimMandrake/Utils/gpt_consult.py --prompt-file ask.md -f a.py --out review.md
 
-This is a thin shim over Dispatch's GPT door (`~/dev/Dispatch/providers/chatgpt/bin/gpt_door.py`, loaded by
+Who answers (his order of Dec 29 2026: "We need to shift more to Gemini"): Gemini, through picture_judge.ask_gemini, when the
+account plan gives it room; Codex when Gemini has no room, fails or refuses. `--provider codex|gemini` (or
+$RM_CONSULT_PROVIDER) or a model's name fixes the provider, and the switches that only Codex has (--effort, --lockdown,
+--events, --codex-home) mean Codex. Test: selftest_consult_gemini_first.py.
+
+The Codex half is a thin shim over Dispatch's GPT door (`~/dev/Dispatch/providers/chatgpt/bin/gpt_door.py`, loaded by
 dispatch_door.py): the door finds Codex, uses the one sign-in folder, inlines nothing on its own, runs the call, keeps
 the outcomes apart, retries once on a rotated sign-in, and logs every consult. This file keeps RimMandrake's
 own rules: the Codex advice gate, receipts, rounds and the call log. Sign-in status and renewal:
@@ -18,7 +23,7 @@ Every call is metered in gpt_call_log (job, model, rc, real tokens, seconds, fil
 same name, record what it found with `gpt_consult_rounds.py yield`, and `gpt_consult_rounds.py report` prints cost and
 yield per round (GPT_CONSULT_MEASURE_COST_UNLOGGED).
 
-Every call first passes codex_advice.gate, which asks the account plan (`./acct can-use codex`): with Codex at or
+Every Codex call first passes codex_advice.gate, which asks the account plan (`./acct can-use codex`): with Codex at or
 under its leave line every call is refused with that line, exit 4, a call marked `--required` too; a plan or a meter
 that cannot be read says COULD NOT LOOK and the job is sent. The line and its reset-day rule are in the plan
 (`./acct plan`), not here. No Claude fallback (owner routing ruling 2026-10-28).
@@ -28,8 +33,8 @@ outcome intentionally different than no failure somehow... we must not suffer su
 the GPT door's (Dispatch providers/chatgpt/bin/gpt_door.py EXIT):
 
     0   an answer arrived and is non-empty
-    4   Codex is at or under its leave line in the account plan (./acct can-use codex), or a Temporary Stop holds it for
-        art (a question about a picture is not art: picture_judge.py asks Gemini, then Claude): no job was sent
+    4   Gemini gave no answer (its cause stands on stderr), and Codex is at or under its leave line in the account plan
+        (./acct can-use codex) or held for art (a question about a picture is not art): no Codex job was sent
     20  AUTH: no usable login (no CODEX_HOME, 401/invalid_grant)  -> the agent renews it: gpt_door.py renew
     21  ALLOWANCE: usage limit, 429, quota                                 -> wait for the reset
     22  TRANSPORT: the route is broken (no interpreter, bad flag, 400 model_not_found, container down)
@@ -126,6 +131,45 @@ def _receipt(job, model, answered, inlined, rc):
         print("[consult] WARN: no receipt written for %s: %s" % (job, e), file=sys.stderr)
 
 
+def ask_gemini(a, question):
+    """One consult by Gemini. -> (exit code, None), or (None, why Gemini gave no answer)."""
+    import picture_judge as PJ
+    room, line = PJ.gemini_room()
+    if room is False:
+        return None, line
+    inlined = []
+    prompt = build_prompt(question, a.file, inlined)
+    print("[consult] %d chars, %d file(s), %d image(s), Gemini, round %s" % (
+        len(prompt), len(a.file), len(a.image), a.round or "-"), file=sys.stderr)
+    try:
+        # Codex answers a consult in a read-only sandbox; agy has none, so the same bound is said
+        ans = PJ.ask_gemini(prompt + "\n\nYou may read any file that the question names. Write only in your working directory, "
+                            "which is deleted after your answer: all that counts stands in the answer.\n", a.image, name=a.round or "a question with its files", model=a.model, title="Outside opinion on files")
+    except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as e:
+        return None, "%s: %s" % (type(e).__name__, e)
+    if refusal_in(ans):
+        return None, "it refused: %s" % " ".join(ans.split())
+    job = "consult-gemini-%s-%d" % (time.strftime("%Y%m%d-%H%M%S"), os.getpid())
+    _receipt(job, ans.model, True, inlined, 0)
+    _log_call(job, ans.model, prompt, ans, 0, None, None, round_name=a.round, secs=ans.seconds, files=[p for p, _ in inlined])
+    if a.out:
+        write_out(a.out, ans)
+    print(ans)
+    print("[consult] answered by %s in %.0fs" % (ans.model, ans.seconds), file=sys.stderr)
+    verdict("ANSWERED", 0)
+    return 0, None
+
+
+def provider_of(a):
+    """-> gemini | codex | auto: what the call names, by its switch, its model or a switch that Codex alone has, before what
+    the caller's environment names."""
+    named = a.provider or (("gemini" if a.model.startswith("gemini-") else "codex") if a.model else None)
+    only_codex = a.effort or a.lockdown or a.events or a.codex_home or a.codex
+    if named == "gemini" and only_codex:
+        sys.exit("--effort, --lockdown, --events and --codex-home are Codex's: Gemini would ignore them")
+    return named or ("codex" if only_codex else os.environ.get("RM_CONSULT_PROVIDER") or "auto")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -138,8 +182,10 @@ def main(argv=None):
     ap.add_argument("--round", default=os.environ.get("RM_CONSULT_ROUND") or None,
                     help="review round this call belongs to (default $RM_CONSULT_ROUND); metered per round, see "
                          "gpt_consult_rounds.py")
-    ap.add_argument("-m", "--model", default=DEFAULT_CONSULT_MODEL)
-    ap.add_argument("--effort", default=DEFAULT_EFFORT, help="model_reasoning_effort (default %s)" % DEFAULT_EFFORT)
+    ap.add_argument("--provider", choices=("auto", "gemini", "codex"), 
+                    help="who answers (default $RM_CONSULT_PROVIDER, else auto: Gemini, then Codex when Gemini cannot)")
+    ap.add_argument("-m", "--model", help="a gemini- or gpt- model (default: the Gemini lane's; on Codex %s)" % DEFAULT_CONSULT_MODEL)
+    ap.add_argument("--effort", help="Codex: model_reasoning_effort (default %s)" % DEFAULT_EFFORT)
     ap.add_argument("--timeout", type=int, default=1500)
     ap.add_argument("--keep", action="store_true", help="keep the scratch job dir")
     ap.add_argument("--codex", help=argparse.SUPPRESS)      # retired: "win" is refused by name and logged by the door
@@ -158,15 +204,6 @@ def main(argv=None):
     side = door.resolve_side(a.codex or os.environ.get("RM_CODEX_SIDE") or None)
     if a.round is not None and not ROUND_RE.match(a.round):
         ap.error("--round %r: 1-80 chars of A-Z a-z 0-9 _ . : - (starting alphanumeric)" % a.round)
-    refused = codex_advice.gate("gpt_consult", a.required, kind=a.kind)
-    if refused:
-        verdict("LEAVE_LINE", refused)
-        return refused
-    home = None
-    if a.codex_home:
-        home = Path(a.codex_home).expanduser().resolve()
-        if not (home / "auth.json").is_file():
-            sys.exit("--codex-home %s has no auth.json (set it up first; gpt_consult never seeds a home)" % home)
     if a.prompt_file:
         question = Path(a.prompt_file).read_text(encoding="utf-8")
     elif a.question:
@@ -176,6 +213,25 @@ def main(argv=None):
     for img in a.image:
         if not Path(img).is_file():
             sys.exit("cannot read image %s" % img)
+    who = provider_of(a)
+    if who != "codex":
+        rc, why = ask_gemini(a, question)
+        if rc is not None:
+            return rc
+        print("[consult] Gemini gave no answer (%s)" % why, file=sys.stderr)
+        if who == "gemini":
+            verdict("NO_ANSWER_GEMINI", EXIT_UNCLASSIFIED)
+            return EXIT_UNCLASSIFIED
+    a.model, a.effort = a.model or DEFAULT_CONSULT_MODEL, a.effort or DEFAULT_EFFORT
+    refused = codex_advice.gate("gpt_consult", a.required, kind=a.kind)
+    if refused:
+        verdict("LEAVE_LINE", refused)
+        return refused
+    home = None
+    if a.codex_home:
+        home = Path(a.codex_home).expanduser().resolve()
+        if not (home / "auth.json").is_file():
+            sys.exit("--codex-home %s has no auth.json (set it up first; gpt_consult never seeds a home)" % home)
     inlined = []
     prompt = build_prompt(question, a.file, inlined)
     print("[consult] %d chars, %d file(s), %d image(s), model %s, round %s, side %s" % (

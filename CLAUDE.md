@@ -179,7 +179,7 @@ python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod <name>   dry run; --ap
                                                     --compose <group> joins the passed parts of one big mod
 python3 src/RimMandrake/Utils/winbuild.py <Mod|csproj>           C# build, staged on D:\ClaudeWork\rimmandrake\build
 ./mirror sync | status                              D:\…\RimMandrake as a writer-free origin/main export
-python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask GPT via the one Codex door (Dispatch); files inlined
+python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask an outside model: Gemini, then GPT via the one Codex door (Dispatch); files inlined
 python3 src/RimMandrake/Utils/picture_judge.py "q" -i <png>...  judge pictures: Gemini, then Claude; Codex only draws
 ./pipe show|why|log|off|on|stop|void|settings ...  the switches, holds and settings of every run, in one line (control.py; standing_rulings.md §One control store and pipe)
 ./sound help                                        the sound roster: every needed SoundDef, its candidate samples, the

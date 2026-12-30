@@ -63,6 +63,8 @@ import codex_advice as CA  # noqa: E402
 import account_plan as AP  # noqa: E402
 import gpt_consult as GC  # noqa: E402
 
+os.environ["RM_CONSULT_PROVIDER"] = "codex"       # this file tests the Codex half; selftest_consult_gemini_first.py the choice
+
 FAILS = []
 
 

@@ -684,7 +684,7 @@ def prepared_session(store, room, brief):
         return session
 
 
-SEALED_PROVIDERS = ("codex", "gemini", "claude")
+SEALED_PROVIDERS = ("gemini", "codex", "claude")       # the order of effort.STEP_ORDER
 
 
 def read_with_codex(store, packet, *, brief=BRIEF, name=None):

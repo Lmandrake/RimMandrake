@@ -30,6 +30,8 @@ os.environ.pop("RM_CODEX_REQUIRED", None)
 import account_plan as AP  # noqa: E402
 import codex_advice as CA  # noqa: E402
 import gpt_consult as GC  # noqa: E402
+
+os.environ["RM_CONSULT_PROVIDER"] = "codex"       # this file tests the Codex half; selftest_consult_gemini_first.py the choice
 import slot_allocator as SA  # noqa: E402
 
 FAILS = []

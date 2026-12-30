@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_consult_gemini_first.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/gpt_consult.py",
+    "src/RimMandrake/Utils/picture_judge.py",
+    "src/RimMandrake/Utils/agent_runner.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/rimflow/fresh_read_beside.py",
+    "src/RimMandrake/rimflow/fresh_reader.py"
+  ]
+}

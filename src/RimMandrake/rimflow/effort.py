@@ -164,9 +164,10 @@ RUNGS = {
         "gemini": {"family": "gemini-4-carbon", "start": "high", "top": "high", "model": None}},
     3: {"claude": {"family": "fable", "start": "high", "top": "high", "model": "claude-fable-5-2"}},
 }
-# The order in which the climb offers another provider on the same rung: the two meters that expire unused first, Claude
-# last (its account is the scarcest). Not a limit: every provider on the rung is offered before the next rung.
-STEP_ORDER = ("codex", "gemini", "claude")
+# The order in which work that no provider must do is offered: Gemini, whose week expires unused, then Codex, whose week art
+# needs, then Claude (its account is the scarcest). The climb, the sealed readers (fresh_read_beside.SEALED_PROVIDERS) and
+# the consults (Utils/gpt_consult.py) follow it. Not a limit: every provider on the rung is offered before the next rung.
+STEP_ORDER = ("gemini", "codex", "claude")
 # The Codex art model: known to the table (so a store row and a launch may name it) but on NO rung, so the climb never offers
 # it to a stuck non-art run. Danger guarded: GPT-6.3 Astra is reserved to art outside HanSolo (the owner, S20261221T071816Z-3ee5, 2026-12-20
 # 11:18 PM PST: "please utilize that model when calling Codex for art"); codex_art_model.py reads which model art uses from

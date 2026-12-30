@@ -111,10 +111,10 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 - **a-failed-codex-call-names-its-cause.** A Codex call that fails or returns no reader result reads COULD NOT
   LOOK with the error messages of its JSON events (a usage limit, a refusal) beside its stderr, never an empty cause.
 
-- **the-read-goes-to-the-other-reader-with-no-wait.** Codex is asked first. When its route is closed (spent,
-  an owner hold, a pipe stop) or its call cannot look (a usage limit, a refusal, no result), the read goes to Gemini at
-  once: no wait for the Codex reset. Gemini is asked only when Codex cannot read, and Claude only when Codex and Gemini both
-  cannot (the order of asking is `fresh_reader.PROVIDERS`: Codex, Gemini, Claude). When none of the three can look the read
+- **the-read-goes-to-the-other-reader-with-no-wait.** Gemini is asked first. When its route is closed (spent,
+  an owner hold, a pipe stop) or its call cannot look (a usage limit, a refusal, no result), the read goes to Codex at
+  once: no wait for a reset. Codex is asked only when Gemini cannot read, and Claude only when Codex and Gemini both
+  cannot (the order of asking is `fresh_reader.PROVIDERS`: Gemini, Codex, Claude, as in `effort.STEP_ORDER`: art needs the Codex week). When none of the three can look the read
   is COULD NOT LOOK and names the three causes (`none of the three readers could look -- Codex: <why>; Gemini: <why>;
   Claude: <why>`); nothing is sealed. A
   route of another provider than the one asked, or that names the maker's session, authorizes no read. Found 2026-12-09:
@@ -173,7 +173,7 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   <file> and N more` (`READ_TITLE`, `REPAIR_TITLE`, `job_title.titled`). The instructions after that line are
   unchanged. A prompt too long for one argument keeps the title on the short argument that names its file. The owner,
   2026-12-22: "What is the "Your judgment is sealed." job in Gemini?"
-- **every-sealed-caller-gets-the-gemini-route.** `fresh_read_beside.py` itself exposes the sealed providers (`SEALED_PROVIDERS = ("codex", "gemini", "claude")`) through `read_with_gemini`, `repair_with_gemini`, `read_with_claude`, `repair_with_claude`, `read_sealed` and `repair_sealed`, so every caller gets each provider for both the sealed read and the sealed repair. `tweak.py` keeps its own Claude reader (role `tweak-reader`) and sends only Codex and Gemini through `read_sealed`. `fresh_reader.py` routes both reads and repairs through `read_sealed` and `repair_sealed`; `tweak.py` routes both Codex and Gemini snapshot rereads through `read_sealed` and seals the provider on its receipt; `fast_add.py` accepts a Gemini-sealed read (PASS or repaired FIX) to clear the fresh-reader requirement. Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX (owner's widening order of 2026-12-09).
+- **every-sealed-caller-gets-the-gemini-route.** `fresh_read_beside.py` itself exposes the sealed providers (`SEALED_PROVIDERS = ("gemini", "codex", "claude")`) through `read_with_gemini`, `repair_with_gemini`, `read_with_claude`, `repair_with_claude`, `read_sealed` and `repair_sealed`, so every caller gets each provider for both the sealed read and the sealed repair. `tweak.py` keeps its own Claude reader (role `tweak-reader`) and sends only Codex and Gemini through `read_sealed`. `fresh_reader.py` routes both reads and repairs through `read_sealed` and `repair_sealed`; `tweak.py` routes both Codex and Gemini snapshot rereads through `read_sealed` and seals the provider on its receipt; `fast_add.py` accepts a Gemini-sealed read (PASS or repaired FIX) to clear the fresh-reader requirement. Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX (owner's widening order of 2026-12-09).
 
 ## LIFE CYCLES
 

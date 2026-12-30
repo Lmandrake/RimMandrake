@@ -110,6 +110,7 @@ class RouteCases(Fixture):
         out, asked, ran = self.read(closed={"codex": CODEX_SPENT})
         self.assertEqual(out, 0)
         self.assertEqual(ran, ["gemini"], "the read must run on Gemini, and only on Gemini")
+        self.assertNotIn("codex", asked, "Codex is asked only when Gemini cannot read")
         self.assertTrue(B.completed(self.store, self.sha, self.paths), "a Gemini result must close the fix")
         record, = self.sealed()
         self.assertEqual(record["reader"]["provider"], "Gemini")
@@ -122,7 +123,7 @@ class RouteCases(Fixture):
         out, asked, ran = self.read(closed={"gemini": GEMINI_SPENT})
         self.assertEqual(out, 0)
         self.assertEqual(ran, ["codex"])
-        self.assertNotIn("gemini", asked, "Gemini is asked only when Codex cannot read")
+        self.assertEqual(asked, ["gemini", "codex"], "Codex is asked only when Gemini cannot read")
         record, = self.sealed()
         self.assertEqual(record["reader"], {"provider": "Codex", "model": B.READER_MODEL})
 
@@ -139,12 +140,12 @@ class RouteCases(Fixture):
         self.assertFalse(B.completed(self.store, self.sha, self.paths))
 
     def test_a_reader_that_cannot_look_hands_the_read_to_the_other_provider_with_no_wait(self):
-        # the account plan had room on Codex, but the call itself said usage limit: the read goes to Gemini at once
-        out, asked, ran = self.read(reader_errors={"codex": "Codex reader exited 1: usage limit"})
+        # the account plan had room on Gemini, but the call itself said quota: the read goes to Codex at once
+        out, asked, ran = self.read(reader_errors={"gemini": "agy exited 1: quota"})
         self.assertEqual(out, 0)
-        self.assertEqual(ran, ["codex", "gemini"])
+        self.assertEqual(ran, ["gemini", "codex"])
         record, = self.sealed()
-        self.assertEqual(record["reader"]["provider"], "Gemini")
+        self.assertEqual(record["reader"]["provider"], "Codex")
 
     def test_both_readers_failing_after_open_routes_names_both_causes(self):
         out, asked, ran = self.read(reader_errors={"codex": "usage limit of Codex", "gemini": "agy signed out",
@@ -155,7 +156,7 @@ class RouteCases(Fixture):
         self.assertEqual(self.sealed(), [])
 
 
-    def test_the_route_is_codex_first_then_gemini(self):
+    def test_a_route_names_the_reader_that_was_asked_for(self):
         fx = {"skip_git_makers": True}
         first = FR.route_fresh_read(self.root, self.sha, self.paths, router_fx=fx)
         second = FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini", router_fx=fx)
@@ -799,7 +800,7 @@ class SealedCallers(Fixture):
     def test_fresh_read_beside_exposes_sealed_read_and_repair_for_codex_and_gemini(self):
         import fresh_read_gemini as G
 
-        self.assertEqual(B.SEALED_PROVIDERS, ("codex", "gemini", "claude"))
+        self.assertEqual(B.SEALED_PROVIDERS, ("gemini", "codex", "claude"))
         packet = {"requested": ["code.py"], "inputs": {"code.py": []}, "files": {"code.py": "print('fixed')\n"}}
 
         with patch.object(B, "read_with_codex", return_value=("cx-1", {"code.py": {"decision": "PASS"}})) as codex_r, \

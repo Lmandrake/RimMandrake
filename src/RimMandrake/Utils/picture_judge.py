@@ -137,8 +137,8 @@ def gemini_room(runner=subprocess.run):
         return said
 
 
-def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subprocess.run):
-    """One question to Gemini with the pictures in an empty room. -> Answer. Raises RuntimeError with the cause."""
+def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subprocess.run, title="Picture check, judging"):
+    """One question to Gemini with the pictures (none for a consult) in an empty room. -> Answer. Raises RuntimeError with the cause."""
     import fresh_read_gemini as FG
     import gemini_lane as GL
     import job_title as JT
@@ -149,8 +149,8 @@ def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subproce
     names = room_names(images)
     model = model or GL.DEFAULT_MODEL
     # the title names the pictures, never `name`: a caller's job name can say what a blind judge must not know
-    text = JT.titled(whole_prompt(prompt, names, schema), "Picture check, judging", JT.files_detail(names))
-    env = dict(judge_beside.clean_env(), AUGUR_JOB_NAME=JT.title("Picture judge", name))
+    text = JT.titled(whole_prompt(prompt, names, schema), title, JT.files_detail(names))
+    env = dict(judge_beside.clean_env(), AUGUR_JOB_NAME=JT.title("Picture judge" if images else title, name))
     spill = not prompt_fits(text)
     t0 = time.monotonic()
     exe = local_agy()
