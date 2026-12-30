@@ -2,7 +2,7 @@
 #include "RM_WorldFx.glsl"
 
 // The lights of a town on the dark side: small warm windows round the mark of the town, tinted by its faction. xy = place on the patch in
-// tile widths from the middle of the town, w = a number of the town. The mark and the name are drawn later, over the light.
+// tile widths from the middle of the town, z = 1 on land and 0 on water, w = a number of the town. The mark and the name are drawn later, over the light.
 // The mark of a town keeps its size on the screen, so from far off the lights reach wider over the land and still show round the mark.
 void main()
 {
@@ -12,7 +12,8 @@ void main()
     vec2 q = vPlace.xy / size;                                                                      // 1 = the last houses
     float seed = vPlace.w * 911.0;
     float town = 1.0 - smoothstep(0.50, 1.0, r + 0.60 * (seaNoise(q * 2.2 + seed) - 0.5));
-    town *= smoothstep(-0.55, 0.05, dot(q, vWind.xy) + 0.25 * (1.0 - vWind.w)) * vWind.w + 1.0 - vWind.w;            // no house stands in the sea
+    float land = smoothstep(0.50, 0.62, vPlace.z);                                                  // no house stands in the sea
+    town *= land;
     vec3 warm = mix(vec3(1.0, 0.58, 0.20), vTint.rgb * 1.3 + 0.12, 0.42);
     vec2 p = q * 9.0 + seed, i = floor(p), f = fract(p);
     vec3 sum = vec3(0.0);
@@ -30,6 +31,6 @@ void main()
             float flick = 0.92 + 0.08 * sin(t * (2.0 + 3.0 * h.x) + 60.0 * k);
             sum += mix(warm, vec3(1.0, 0.76, 0.44), 0.4 * h.y) * exp(-d * d / (wide * wide)) * lit * flick * (0.30 + 1.0 * h.x * h.x);
         }
-    vec3 light = sum * faint * town * 2.1 + warm * exp(-r * r * 3.0) * (1.0 - smoothstep(0.8, 1.02, r)) * 0.30;
+    vec3 light = sum * faint * town * 2.1 + warm * exp(-r * r * 3.0) * (1.0 - smoothstep(0.8, 1.02, r)) * mix(0.05, 0.30, land);
     fxOut(light * dark, vec3(0.0), 0.0);
 }

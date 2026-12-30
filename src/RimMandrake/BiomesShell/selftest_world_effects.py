@@ -151,6 +151,13 @@ def t_night_only(f):
     return ["%s shines by day" % n for n in ("RM_FxAurora", "RM_FxGlow", "RM_FxTowns") if "fxNight()" not in s.get(n, "")]
 
 
+def t_no_window_over_water(f):
+    """Each corner of the lights of a town says land or water, and the shader puts the windows out where it is water."""
+    bad = [] if re.search(r"place\.Add\([^;]*pl\[i\]\.WaterCovered \? 0f : 1f", f[CODE].split("static void FollowTowns")[1]) else ["the corners of the lights do not say land or water"]
+    s = f["RM_WorldFxTowns.frag.glsl"]
+    return bad if re.search(r"float land = smoothstep\([^;]*vPlace\.z\)", s) and "town *= land;" in s else bad + ["the lights of a town do not go out over water"]
+
+
 def t_dll_built_from_source():
     rows_ = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
@@ -187,6 +194,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_marks_and_names_stay_on_top, "defs", "<depthWrite>false</depthWrite>", ""),
     (t_no_undefined_ramps, "RM_WorldFxSand.frag.glsl", "smoothstep(0.35, 0.80, vPlace.z)", "smoothstep(0.80, 0.35, vPlace.z)"),
     (t_night_only, "RM_WorldFxTowns.frag.glsl", "fxNight()", "1.0"),
+    (t_no_window_over_water, "RM_WorldFxTowns.frag.glsl", "town *= land;", ""),
+    (t_no_window_over_water, CODE, "pl[i].WaterCovered ? 0f : 1f", "1f"),
 )
 
 
@@ -291,7 +300,7 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_every_row_is_whole, t_ships_on_and_switches, t_the_clock_and_strength_reach_each_shader, t_marks_and_names_stay_on_top,
-              t_no_undefined_ramps, t_night_only)
+              t_no_undefined_ramps, t_night_only, t_no_window_over_water)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_live_proof_exits_unmeasured", w) for w in t_live_proof_exits_unmeasured()])

@@ -28,7 +28,7 @@ vec3 hung(vec2 q, vec2 lean, float tall, float soft, float line, float h, float 
     ray = mix(ray, seaNoise(vec2(along * 5.2 + line * 7.0, t * 0.55)), 0.38 * fine);
     float broad = seaNoise(vec2(along * 0.13 + line * 9.0, t * 0.045 + line * 3.0));                 // a curtain is bright here and gone there
     float reach = mix(0.30, 1.05, ray * ray * 1.4);                                                  // some rays stand taller
-    float sheer = 0.16 / sqrt(fall * fall + 0.0075);                                             // where the sheet folds along the view its light piles up
+    float sheer = 0.16 / sqrt(fall * fall + 0.0110) * smoothstep(0.0, 0.13, fall);                                             // where the sheet folds along the view its light piles up
     float foot = smoothstep(0.0, (0.030 + px * 0.14) / max(abs(fall), 0.05) + soft, h);
     float up = exp(-h / reach * 2.3) * foot * (1.0 - smoothstep(0.75, 1.0, h));
     vec3 hue = mix(mix(Foot, Mid, smoothstep(0.05, 0.40, h)), Top, smoothstep(0.28, 0.80, h));
@@ -67,6 +67,6 @@ void main()
     if (vWind.w > 0.01)                                                                             // the lake holds the curtains upside down
         light += curtains(q + Lean * 1.2, -Lean, 3.4, 0.45, t, px) * vec3(0.55, 0.80, 0.95) * 0.55 * smoothstep(0.25, 0.7, vWind.w);
     float veil = seaRough(q * 0.10 + vec2(t * 0.012, 0.0));
-    light += vec3(0.010, 0.050, 0.038) * smoothstep(0.30, 0.75, veil);                              // the dim glow of the whole sky
-    fxOut(light * edge * dark * 1.2, vec3(0.0), 0.0);
+    light += vec3(0.010, 0.050, 0.038) * (0.45 + 0.35 * smoothstep(0.20, 0.85, veil));                              // the dim glow of the whole sky
+    fxOut(light * edge * dark * 1.15, vec3(0.0), 0.0);
 }

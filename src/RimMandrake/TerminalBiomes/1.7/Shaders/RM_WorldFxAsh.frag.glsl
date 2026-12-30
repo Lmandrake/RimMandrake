@@ -17,6 +17,6 @@ void main()
     float body = smoothstep(0.24, 0.62, broad) * (0.35 + 0.65 * smoothstep(0.35, 0.75, thread * 0.72 + hair * 0.28));
     float along = smoothstep(-7.0, 6.0, vPlace.w) * (0.75 + 0.25 * vWind.z);        // it gathers on its way
     along *= 1.0 - 0.55 * smoothstep(0.70, 1.0, vWind.z);
-    float a = body * along * smoothstep(0.05, 0.8, vPlace.z) * 0.95;
-    fxOut(vec3(0.0), vec3(0.010, 0.012, 0.020), a);
+    float a = body * along * smoothstep(0.05, 0.8, vPlace.z) * 0.82;
+    fxOut(vec3(0.0), vec3(0.030, 0.029, 0.040), a);
 }

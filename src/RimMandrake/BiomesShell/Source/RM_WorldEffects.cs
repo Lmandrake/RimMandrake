@@ -49,7 +49,7 @@ namespace RimMandrake.Biomes
     public static class RM_WorldEffects
     {
         public static float lift = 0.06f;                    // over landforms (0.03); a flat triangle between tile centres dips 0.012
-        public static float townTiles = 2.6f;                // half the side of the square of light round a town
+        public const int townRings = 3;                      // the lights of a town reach 2.5 tiles; three rings of tiles hold them
         public static string only;                           // a bridge session looks at this one effect (defName), whatever the switches say
 
         sealed class Drawn { public Material mat; public readonly List<Mesh> meshes = new List<Mesh>(); public int triangles; }
@@ -368,31 +368,38 @@ namespace RimMandrake.Biomes
             townsDrawn = now;
             Free(d);
             var v = new List<Vector3>(); var c = new List<Color>(); var place = new List<Vector4>(); var wind = new List<Vector4>(); var t = new List<int>();
+            var near = new Dictionary<int, int[]>();
+            int[] Near(int i)
+            {
+                if (near.TryGetValue(i, out int[] o)) return o;
+                pl.GetTileNeighbors(i, nbs);
+                return near[i] = nbs.Select(x => x.tileId).ToArray();
+            }
             foreach (Settlement s in towns)
             {
-                Vector3 mid = pl.GetTileCenter(s.Tile), up = mid.normalized;
+                Vector3 up = pl.GetTileCenter(s.Tile).normalized;
                 Vector3 east = Vector3.Cross(Mathf.Abs(up.y) < 0.95f ? Vector3.up : Vector3.right, up).normalized, north = Vector3.Cross(up, east);
-                float half = townTiles * tileWidth * mid.magnitude;
-                pl.GetTileNeighbors(s.Tile, nbs);
-                Vector3 dry = Vector3.zero;                  // the way to the land: no window is lit over water
-                float shore = 0f;
-                foreach (PlanetTile nb in nbs)
+                // the tiles round the town, each with its land or water: no window is lit over water
+                var round = new List<int> { s.Tile.tileId };
+                var corner = new Dictionary<int, int> { { s.Tile.tileId, v.Count } };
+                for (int ring = 0, from = 0; ring < townRings; ring++)
+                    for (int end = round.Count; from < end; from++)
+                        foreach (int b in Near(round[from])) if (!corner.ContainsKey(b)) { corner[b] = v.Count + round.Count; round.Add(b); }
+                foreach (int i in round)
                 {
-                    bool wet = pl[nb.tileId].WaterCovered;
-                    if (wet) shore = 1f;
-                    dry += (pl.GetTileCenter(nb) - mid).normalized * (wet ? -1f : 1f);
-                }
-                Vector2 land = new Vector2(Vector3.Dot(dry, east), Vector3.Dot(dry, north)).normalized;
-                int b = v.Count;
-                for (int k = 0; k < 4; k++)
-                {
-                    float x = k == 1 || k == 2 ? 1f : -1f, y = k > 1 ? 1f : -1f;
-                    v.Add(mid + up * lift + (east * x + north * y) * half);
-                    place.Add(new Vector4(x * townTiles, y * townTiles, 1f, s.Tile.tileId * 7919L % 9973 / 9973f));
-                    wind.Add(new Vector4(land.x, land.y, 0f, shore));
+                    Vector3 p = pl.GetTileCenter(i), n = p.normalized;
+                    float cos = Mathf.Clamp(Vector3.Dot(n, up), -1f, 1f), r = Mathf.Acos(cos) / tileWidth;
+                    Vector3 way = (n - cos * up).normalized;
+                    v.Add(p + n * lift);
+                    place.Add(new Vector4(r * Vector3.Dot(way, east), r * Vector3.Dot(way, north), pl[i].WaterCovered ? 0f : 1f, s.Tile.tileId * 7919L % 9973 / 9973f));
+                    wind.Add(Vector4.zero);
                     c.Add(s.Faction.Color);
+                    foreach (int a in Near(i))
+                    {
+                        if (a < i || !corner.ContainsKey(a)) continue;
+                        foreach (int b in Near(i)) if (b > a && corner.ContainsKey(b) && Array.IndexOf(Near(a), b) >= 0) { t.Add(corner[i]); t.Add(corner[a]); t.Add(corner[b]); }
+                    }
                 }
-                t.AddRange(new[] { b, b + 1, b + 2, b, b + 2, b + 3 });
             }
             Close(d, v, c, place, wind, t);
         }

@@ -12,7 +12,8 @@ The user, 2026-12-30: "What other animated or illuminated effects can we create?
 - An effect is one row of data (`RM_WorldEffectDef`: tiles, shader, strength, queue, switch, one line of plain words) and one fragment
   shader. The C# holds no code for a single effect.
 - Three shapes of row. `Ground` lies on the tiles of its biomes. `Stream` lies on each tile that the wind reaches from its source biome and
-  carries on to its goal biome. `Towns` puts one square of light at each settlement.
+  carries on to its goal biome. `Towns` lays light on the three rings of tiles round each settlement;
+  each corner says land or water.
 - `RM_WorldLook.Wrap` calls `RM_WorldEffects.Build` whenever the surface is drawn again, so the effects follow the biome of each tile, in
   every look of the world map. The settlements are compared once a second, and their mesh is built again only when one came, went or
   changed hands.
@@ -47,7 +48,25 @@ The user, 2026-12-30: "What other animated or illuminated effects can we create?
 - **marks-and-names-stay-on-top.** No row is drawn at 3546 or later, and no shader writes depth.
 - **no-undefined-ramps.** No `smoothstep` of an effect runs downward: OpenGL and Vulkan leave that undefined.
 - **night-only.** The aurora, the glowing life and the lights of towns multiply by `fxNight`.
+- **no-window-over-water.** The lights of a town go out where the tile is water.
 - **dll-built-from-source.** The committed DLL is built from these sources.
 - Live: **moves-while-paused.** Two clock times give two pictures; one held clock time gives one picture.
 - Live: **switch-acts-at-once.** With the switch off the picture is the picture without effects.
 - Live: **follows-the-tile.** A tile that becomes the Forge carries lava after the redraw; the tile is put back.
+
+## COST
+
+GPU time, 2026-12-30, the real shaders and meshes in a bench outside the game (OpenGL, RTX 5080, 2494 x 1658, median of 40); not yet measured
+inside the game. The meshes are built in about 70 ms, once for each drawing of the planet, in the game.
+
+| view | all ten | dearest alone |
+|---|---|---|
+| whole globe, night side | 0.21 ms | aurora 0.13, ash 0.11, glow 0.10 |
+| whole globe, day side | 0.15 ms | sand 0.10 |
+| middle: Umbra | 0.34 ms | aurora 0.34 |
+| middle: Abyss | 0.30 ms | lightning 0.34, glow 0.29 |
+| middle: Scald, Stillsand | 0.22, 0.27 ms | steam 0.24, sand 0.21, glints 0.17 |
+| closest: Umbra, Forge | 0.48, 0.45 ms | aurora 0.48; lava 0.45, steam 0.39 |
+
+The card draws them side by side, so all together cost less than their sum. The largest sum at one view is 0.86 ms, so the limit of 1 ms holds
+even without that. Fires and lights of towns stay under 0.04 ms.
