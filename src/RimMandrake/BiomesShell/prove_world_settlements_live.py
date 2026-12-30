@@ -99,7 +99,7 @@ def main():
             time.sleep(4)   # wait-for: the planet is drawn for the first time
             info, end = ask(OURS, "Info"), time.time() + 60
             while "towns=0 " in info and time.time() < end:   # a slow machine draws it later
-                time.sleep(1)
+                time.sleep(1)   # wait-for: the next frame that draws the planet
                 info = ask(OURS, "Info")
             print(info, flush=True)
             n = re.search(r"towns=(\d+)", info)
