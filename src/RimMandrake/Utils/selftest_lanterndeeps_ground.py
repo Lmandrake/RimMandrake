@@ -13,7 +13,7 @@ spec.loader.exec_module(V)
 
 ALL = tuple(d[2] for d in V.DEEP_DEPOSITS)
 TERRAIN = {"RM_LanternstoneFloor": 1374, "RM_Gloamstone_Rough": 557, "Gravel": 179, "WaterShallow": 22}
-THINGS = {"RM_LanternstoneWall": 1578, "RM_Lanternstone_Small": 23, "DV_MineablePyrinth": 3, "Force_CrystalFormation_Medium": 1,
+THINGS = {"RM_LanternstoneWall": 1578, "RM_Lanternstone_Small": 23, "DV_MineablePyrinth": 1, "Force_CrystalFormation_Medium": 1,
           "KOTOR_StygiumCrystal": 1, "RUT_MindstoneVein": 4, "RM_ChunkLanternstone": 7, "_loaded": ALL}
 OLD_TERRAIN = {"Granite_Rough": 2747, "Marble_Rough": 1298, "Gravel": 220, "Slate_Rough": 80, "WaterShallow": 11}
 
