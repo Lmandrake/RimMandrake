@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_review_pages.py",
+  "seconds": 5,
+  "inputs": [
+    "design/specs/2026-12-30-archmagi-upkeep/pages_boundary.md",
+    "src/RimMandrake/Utils/review_pages.py",
+    "src/RimMandrake/Utils/open_front.py",
+    "src/RimMandrake/rimflow/upkeep.py"
+  ],
+  "_why": "a settled page closes, and no page with his unsaved words ever does"
+}

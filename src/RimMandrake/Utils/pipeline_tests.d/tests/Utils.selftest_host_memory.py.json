@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_host_memory.py",
+  "seconds": 5,
+  "inputs": [
+    "design/specs/2026-12-30-archmagi-upkeep/memory_boundary.md",
+    "src/RimMandrake/Utils/host_memory.py",
+    "src/RimMandrake/Utils/open_front.py",
+    "src/RimMandrake/rimflow/upkeep.py"
+  ],
+  "_why": "the Conductor learns which program holds Archmagi's memory when it stays short"
+}

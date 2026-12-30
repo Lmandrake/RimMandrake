@@ -74,11 +74,19 @@ def t_upkeep_a_refused_fetch_with_a_recent_ref_is_unmeasured(d):
           "a failed fetch is unmeasured even with a recent cached ref: %s" % (got,))
 
 
+def t_upkeep_starts_the_pages_pass_apart(d):
+    ran = []
+    start = lambda *a: ran.append(a) or True        # noqa: E731
+    got = [U.review_pages(t, d, start)[0] for t in (1000.0, 1299.0, 1301.0)]
+    check(got == [["pass started"], None, ["pass started"]] and len(ran) == 2, "the pages pass starts each 5 minutes: %s" % got)
+    check(os.path.isfile(os.path.join(HERE, ran[0][1])) and ran[0][2:] == ("run", "--apply"), "it is review_pages.py: %s" % (ran[0],))
+
+
 def t_upkeep_does_the_live_acts(d):
     """The names that the metronome's phase must do; the two ticks they came from are retired."""
     names = [n for n, _ in U.live_acts("/x")]
     check(names == ["clone_sync", "temporary_stops_lifted", "pipe_offs_lifted", "guardian_games",
-                     "queued_launches", "finished_tickets"], "the live acts: %s" % names)
+                     "queued_launches", "finished_tickets", "host_memory", "review_pages"], "the live acts: %s" % names)
     here = os.path.join(HERE, "..", "Utils", "systemd")
     argv = json.load(open(os.path.join(here, "metronome_phases.json"), encoding="utf-8"))["phases"]["chores"]["argv"]
     check("src/RimMandrake/rimflow/upkeep.py" in argv and argv[-1] == "run", "the metronome's chores phase runs them: %s" % argv)
@@ -146,7 +154,7 @@ def t_upkeep_starts_what_waits(d):
 
 def main():
     for t in (t_upkeep_one_fault_never_costs_the_others, t_the_clone_clock_is_kept_between_passes, t_upkeep_a_blind_clone_is_unmeasured,
-              t_upkeep_a_refused_fetch_with_a_recent_ref_is_unmeasured, t_upkeep_does_the_live_acts,
+              t_upkeep_a_refused_fetch_with_a_recent_ref_is_unmeasured, t_upkeep_does_the_live_acts, t_upkeep_starts_the_pages_pass_apart,
               t_upkeep_stops_an_idle_or_swollen_game, t_upkeep_rejects_game_output_from_a_failed_call, t_a_held_timer_stays_off,
               t_upkeep_starts_what_waits):
         with tempfile.TemporaryDirectory(prefix="selftest_upkeep_") as d:

@@ -3,6 +3,7 @@
   "seconds": 5,
   "inputs": [
     "src/RimMandrake/Utils/open_front.py",
+    "src/RimMandrake/Utils/review_pages.py",
     "src/RimMandrake/Utils/show.sh",
     "src/RimMandrake/Utils/pages_open.py",
     "src/RimMandrake/Utils/art/review_queue.py",

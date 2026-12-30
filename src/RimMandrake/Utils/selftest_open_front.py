@@ -206,7 +206,7 @@ def t_open_front_text_stays_data():
 def t_open_front_keeps_the_window_on_the_screen():
     # open-front-keeps-the-window-on-the-screen
     name = "open-front-keeps-the-window-on-the-screen"
-    p = O.plan_win("chrome", r"D:\x\b.html")
+    p = dict(O.plan_win("chrome", r"D:\x\b.html"), page=None)       # no look for an open copy: its own test is below
     sc = O.script(p["file"], p["args"], p["hint"], p["procs"])
     i_aware, i_snap = sc.find("[RmFront]::Aware()"), sc.find("[RmFront]::Snapshot(")
     check(-1 < i_aware < i_snap and "SetProcessDPIAware()" in O.CS and "[RmFront]::Place($h)" in sc,
@@ -253,6 +253,61 @@ def t_open_front_keeps_the_window_on_the_screen():
     rc, line = O.open_planned(p, raise_=False, run=run)
     check(rc == 1 and "NOT WHOLLY ON THE SCREEN" in line and len(run.calls) == 1,
           name + " (--no-raise moves nothing and still never says IN FRONT)", (rc, line, len(run.calls)))
+
+
+def t_open_front_shows_an_open_page_in_its_own_window():
+    # open-front-shows-an-open-page-in-its-own-window
+    name = "open-front-shows-an-open-page-in-its-own-window"
+    import review_pages as R
+    d, up = tempfile.mkdtemp(prefix="open_front_page_"), tempfile.mkdtemp(prefix="open_front_up_")
+    page, other = os.path.join(d, "look.html"), os.path.join(d, "other.html")
+    for q in (page, other):
+        with open(q, "w") as f:
+            f.write("<title>A look</title><textarea></textarea>")
+    old_env = os.environ.get("RM_UPKEEP_DIR")
+    os.environ["RM_UPKEEP_DIR"] = up
+    old_wsl, R.wsl = R.wsl, lambda q: os.path.join(d, q.rsplit("\\", 1)[1])
+    try:
+        p = O.plan_win("chrome", r"D:\x\look.html")
+
+        def windows(url="file:///D:/x/look.html", texts=()):
+            w = {"h": 41, "title": "A look - Google Chrome", "front": False, "tabs": 1, "groups": 0,
+                 "address": url[8:], "url": url, "texts": list(texts)}
+            return "WIN %s\nEND\n" % json.dumps(w)
+        again = dict(answer(), reused=True, reloaded=True, window={"h": 41, "pid": 9, "name": "chrome", "title": "A look"}, front=True)
+        run = Seq(windows(), again)
+        rc, line = O.open_planned(p, run=run)
+        sc = O.script_of(run.calls[-1])
+        check(rc == 0 and len(run.calls) == 2 and "Start-Process" not in sc and "$h = [IntPtr]41" in sc and "Raise($h)" in sc
+              and "ReloadButton" in sc and "loaded again" in line, name + " (one window, raised and loaded again)", (rc, line))
+        run = Seq(windows(), dict(again, reloaded=False))
+        rc, line = O.open_planned(p, run=run)
+        check(rc == 0 and "ReloadButton" not in O.script_of(run.calls[-1]) and "open already" in line,
+              name + " (a page that did not change since is not loaded again)", (rc, line))
+        os.utime(page, (4e9, 4e9))
+        run = Seq(windows(texts=["his words"]), dict(again, reloaded=False))
+        rc, line = O.open_planned(p, run=run)
+        check("ReloadButton" not in O.script_of(run.calls[-1]) and "NOT loaded again" in line and "his words" not in line,
+              name + " (typed text is never lost by loading again, and the line says that the page is old)", (rc, line))
+        for label, first in (("the page is not open", windows("file:///D:/x/other.html")), ("the windows could not be read", "garbage"),
+                             ("the same page at another place", windows("file:///D:/x/look.html#part2"))):
+            run = Seq(first, answer())
+            rc, line = O.open_planned(p, run=run)
+            check(rc == 0 and len(run.calls) == 2 and "Start-Process" in O.script_of(run.calls[-1]) and "already" not in line,
+                  name + " (%s: a new window)" % label, (rc, line))
+        run = Seq(windows(), answer(rect=None), answer())
+        rc, line = O.open_planned(p, run=run)
+        check(rc == 0 and "Start-Process" in O.script_of(run.calls[-1]), name + " (the window went away: a new window)", (rc, line))
+        run = Seq(answer())
+        O.open_planned(p, raise_=False, run=run)
+        check(len(run.calls) == 1, name + " (--no-raise looks for no open copy)", len(run.calls))
+        check(R.shown()[(7, "d:\\x\\look.html")][0] > 0, name + " (each showing is on record for review_pages.py)", R.shown())
+    finally:
+        R.wsl = old_wsl
+        if old_env is None:
+            os.environ.pop("RM_UPKEEP_DIR", None)
+        else:
+            os.environ["RM_UPKEEP_DIR"] = old_env
 
 
 def t_open_front_leaves_a_well_placed_window():
@@ -395,7 +450,8 @@ def t_every_opener_goes_through_open_front():
 def main():
     for t in (t_open_front_raises_the_window, t_open_front_picks_the_opener, t_open_front_four_answers,
               t_open_front_keeps_unparsed_diagnostics, t_open_front_text_stays_data,
-              t_open_front_keeps_the_window_on_the_screen, t_open_front_leaves_a_well_placed_window,
+              t_open_front_keeps_the_window_on_the_screen,
+              t_open_front_shows_an_open_page_in_its_own_window, t_open_front_leaves_a_well_placed_window,
               t_open_front_never_opens_under_test, t_every_opener_goes_through_open_front):
         try:
             t()

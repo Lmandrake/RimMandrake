@@ -218,7 +218,7 @@ def t_messenger_open_shows_it():
               "messenger-open-shows-it (%s opens in Explorer, in front)" % os.path.basename(q), (rc, text, sc and sc[-400:]))
     # an .html file and a web address: chrome.exe by name, never Edge
     rc, text, calls = one(os.path.join(d, "view.html"))
-    sc = _ps_script(calls[0]) if len(calls) == 1 else None
+    sc = _ps_script(calls[1]) if len(calls) == 2 else None      # the first call looks for a window that shows it already
     check(rc == 0 and sc is not None and "chrome.exe" in sc and "msedge" not in sc.lower()
           and unc(os.path.join(d, "view.html")) in sc,
           "messenger-open-shows-it (an .html file opens in chrome.exe)", (rc, text, sc))

@@ -50,8 +50,12 @@ by `open_front.py --no-raise` against `open_front.py` (section LIVE).
   window, and brings it to the front: the plain call, then an Alt tap, then a thread attach. A minimised window is
   restored first. `--no-raise` starts and measures only. The answer reads the foreground after the raise.
 - **open-front-picks-the-opener.** The opener of each kind of target is as ACCEPTS says. Chrome always opens a new
-  window, never Edge. A bad web address, a missing path, or a folder for an opener other than Explorer is refused, and
+  window for a page that is not open yet, never Edge. A bad web address, a missing path, or a folder for an opener other than Explorer is refused, and
   nothing starts.
+- **open-front-shows-an-open-page-in-its-own-window.** A local page that a Chrome window shows already comes to the front in that
+  window; no second copy opens. The window loads the page again when a file in the page's folder changed since the window last loaded
+  it, unless typed text could be lost by it: then the line says that it was not loaded again. When the windows cannot be read, or
+  the window went away, a new window opens. Each showing is on record for `review_pages.py`.
 - **open-front-four-answers.** Exit 0 opened, wholly on a screen and in front; 1 opened and measured NOT IN FRONT or
   NOT WHOLLY ON THE SCREEN; 2 COULD NOT OPEN (no such path, no Windows path, the start failed); 3 COULD NOT LOOK (no
   window of it seen, the window not measured, or no answer from PowerShell). The line names the case and the window.

@@ -46,6 +46,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WAIT_S = 30
@@ -246,6 +247,24 @@ def move_script(h, to):
     ])
 
 
+def reuse_script(h, reload_):
+    """-> the PowerShell text that brings window h, which shows the page already, to the front; reload_: it presses the
+    window's own reload button first, so no key is typed. The answer has the form of script()'s."""
+    press = ("Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes; "
+             "$e = [System.Windows.Automation.AutomationElement]::FromHandle($h).FindFirst("
+             "[System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition("
+             "[System.Windows.Automation.AutomationElement]::ClassNameProperty, 'ReloadButton'))); "
+             "$e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); $did = 'true'")
+    return "\n".join(_head() + [
+        "$h = [IntPtr]%d; $fg0 = [RmFront]::Fg(); $did = 'false'" % h,
+        "try { %s } catch { }" % press if reload_ else "",
+        "$how = [RmFront]::Raise($h)",
+        "Start-Sleep -Milliseconds 300",
+        "'{\"started\":true,\"reused\":true,\"reloaded\":' + $did + ',\"window\":' + [RmFront]::Win($h) + ',\"new\":false,"
+        "\"raise\":\"' + $how + '\",\"waited_ms\":0,\"fg_before\":' + $fg0 + [RmFront]::Measure($h) + [RmFront]::Place($h) + '}'",
+    ])
+
+
 def script(file, args, hint, procs, raise_=True, wait_s=WAIT_S):
     """-> the PowerShell text of one opening. file: what Start-Process starts; args: its argument list (a string, or
     ''); hint: text in the window's title ('' for none); procs: process names that own its window ([] for any)."""
@@ -303,7 +322,7 @@ def plan_win(app, win, folder=False):
                 "procs": PROCS["explorer"], "shown": win}
     if app == "chrome":
         return {"app": app, "file": "chrome.exe", "args": '--new-window "%s"' % win, "hint": "",
-                "procs": PROCS["chrome"], "shown": win}
+                "procs": PROCS["chrome"], "shown": win, "page": None if URL.match(win) else win}
     if app == "typora":
         return {"app": app, "file": TYPORA, "args": '"%s"' % win, "hint": leaf, "procs": PROCS["typora"], "shown": win}
     return {"app": "default", "file": win, "args": "", "hint": leaf, "procs": [], "shown": win}
@@ -406,6 +425,8 @@ def verdict(p, rc, stdout, stderr=""):
     """-> (exit, line) from the PowerShell answer. Four answers: in front, not in front, could not open, could not
     look."""
     what = "%s in %s" % (p["shown"], "its default viewer" if p["app"] == "default" else p["app"])
+    if p.get("again"):
+        what += " (%s)" % p["again"]
     if rc is None:
         return 3, "COULD NOT LOOK: %s: PowerShell did not run (%s)" % (what, stdout)
     d = answer_of(stdout)
@@ -450,6 +471,34 @@ def open_front(target, app=None, raise_=True, run=None, wait_s=WAIT_S):
     return open_planned(p, raise_, run, wait_s)
 
 
+def _show_again(p, runner, ps):
+    """A page that stands open already comes to the front in its own window. -> the PowerShell run, or None: the page is not
+    open, or its window could not be read or was gone, and the caller opens a new one. The note goes to p["again"]."""
+    import review_pages
+    p.pop("again", None)
+    try:
+        found = review_pages.find_open(p["page"], runner)
+        if not found:
+            return None
+        w, reload_, note = found
+        r = ps(reuse_script(int(w["h"]), reload_))
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        return None
+    d = answer_of(r.stdout)
+    if not d or not d.get("rect"):
+        return None
+    p["again"] = note if not reload_ or d.get("reloaded") else "it was open already, and it could NOT be loaded again: press F5"
+    return r
+
+
+def _note_shown(d, page, at):
+    import review_pages
+    try:
+        review_pages.note_shown(d["window"]["h"], page, at, loaded=not d.get("reused") or d.get("reloaded"))
+    except OSError:
+        pass            # the page is shown; the next pass of review_pages.py sees the window for itself
+
+
 def open_planned(p, raise_=True, run=None, wait_s=WAIT_S):
     """Open a plan made by plan() or by hand ({"app", "file", "args", "hint", "procs", "shown"})."""
     runner = _runner(run)
@@ -457,11 +506,15 @@ def open_planned(p, raise_=True, run=None, wait_s=WAIT_S):
     def ps(text):
         return runner(ps_argv(text), capture_output=True, text=True, timeout=wait_s + 60,
                       cwd="/mnt/c" if os.path.isdir("/mnt/c") else None)
+    t0 = time.time()
+    r = _show_again(p, runner, ps) if raise_ and p.get("page") else None
     try:
-        r = ps(script(p["file"], p["args"], p["hint"], p["procs"], raise_, wait_s))
+        r = r or ps(script(p["file"], p["args"], p["hint"], p["procs"], raise_, wait_s))
     except (OSError, subprocess.SubprocessError) as e:
         return verdict(p, None, "%s: %s" % (type(e).__name__, e))
     d = answer_of(r.stdout)
+    if p.get("page") and (d or {}).get("window"):
+        _note_shown(d, p["page"], t0)
     w, rect, work = (d or {}).get("window"), (d or {}).get("rect"), (d or {}).get("work")
     if not (raise_ and w and rect and work) or d.get("zoomed") or stands_well(rect, work):
         return verdict(p, r.returncode, r.stdout, r.stderr)

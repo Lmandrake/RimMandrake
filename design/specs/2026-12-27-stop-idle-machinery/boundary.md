@@ -29,6 +29,8 @@ Code: `src/RimMandrake/rimflow/upkeep.py`, `src/RimMandrake/rimflow/clone_level.
 - **upkeep-starts-what-waits.** While the hand queue holds a launch, its drain starts at most each 2 minutes; a pass over the
   tickets starts each hour. Each runs in a unit of its own, so a long one never holds the beat. Danger: a launch that was
   refused for room never starts, and an alarm's ticket stays open after the alarm read clear.
+- **upkeep-starts-the-pages-pass-apart.** Each 5 minutes `review_pages.py` starts in a unit of its own, and each pass looks at
+  Archmagi's memory (`design/specs/2026-12-30-archmagi-upkeep/`).
 - **a-held-timer-stays-off.** A held timer is disabled, and the guard puts it off again whatever started it, until its
   condition ends. Then the guard starts it. Danger: on 2026-12-25 a reboot started four timers that a plain stop had held.
 

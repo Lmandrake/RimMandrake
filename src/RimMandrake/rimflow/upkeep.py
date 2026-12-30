@@ -19,6 +19,10 @@ The acts, each guarded by itself so that one fault never costs the others:
                     (hand_queue.py drain --apply): a launch that waited for room starts when a host has room
   finished tickets  each TICKETS_EVERY_S, ticket_close.py starts in a unit of its own: it closes a ticket whose outcome
                     check holds, or whose alarm read clear
+  Archmagi's memory  one Conductor log line when the free memory of Windows stays short, with the largest holders
+                    (../Utils/host_memory.py)
+  review pages      each PAGES_EVERY_S, review_pages.py starts in a unit of its own: it closes the pages that the user settled
+                    and the older window of a page that stands open twice
 The reading (<RM_DISPATCHER_STATE>/upkeep/reading.json; RM_UPKEEP_DIR overrides the folder) holds the clone's distance
 from origin/main, which ops_watch.py's alarm maturation.clone_behind_min reads.
 """
@@ -32,6 +36,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+sys.path.append(os.path.join(HERE, "..", "Utils"))  # appended: shadows nothing
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 GAMES_EVERY_S = 5 * 60      # the swollen session of 2026-12-14 grew about 0.4 GB a minute: 2 GB between two looks
 # budget: danger=idle games hold the memory that a run needs (his order of 2026-11-25); a shorter time makes the next run pay
@@ -47,6 +52,7 @@ GAMES_CALL_S = 60
 
 LAUNCHES_EVERY_S = 2 * 60   # a queued launch waits at most this long after room comes; one try costs about 5 s of processor
 TICKETS_EVERY_S = 60 * 60   # one pass costs up to 1 min of processor; nothing waits on a closed ticket within the hour
+PAGES_EVERY_S = 5 * 60      # a settled page is gone within about 7 min; one pass is 2 s of PowerShell
 # budget: danger=a hung drain or check keeps its unit name, and no later one starts; evidence=longest 895.7 s (the list tick
 # budget: that did both, 14 days to 2026-11-24)
 UNIT_MAX_S = 10800
@@ -156,6 +162,20 @@ def finished_tickets(now, d=None, start=start_unit):
     return ["pass %s" % ("started" if start("rm-ticket-close", "ticket_close.py", "run", "--apply") else "still runs")], None
 
 
+def host_memory(now, d=None):
+    """Archmagi's memory: one line on the Conductor log when it stays short. -> ([what it says], cause or None)."""
+    import host_memory as HM
+    return HM.watch(now, d)
+
+
+def review_pages(now, d=None, start=start_unit):
+    """Start one pass of review_pages.py each PAGES_EVERY_S. -> ([what], cause of the last pass's failure or None)."""
+    if not _due("review_pages", PAGES_EVERY_S, now, d):
+        return None, None
+    return ["pass %s" % ("started" if start("rm-review-pages", os.path.join("..", "Utils", "review_pages.py"), "run", "--apply")
+                         else "still runs")], None
+
+
 def live_acts(root):
     """-> [(name, call(now) -> (what it did or None, cause of a failure or None))], the real ones."""
     import clone_level as CL
@@ -175,7 +195,8 @@ def live_acts(root):
         return ["%s: %s; %s" % (r["scope"], r["reading"], r["undo"]) for r in rows or [] if r.get("lifted")], cause
     return [("clone_sync", sync), ("temporary_stops_lifted", stops), ("pipe_offs_lifted", offs),
             ("guardian_games", guardian_games),
-            ("queued_launches", queued_launches), ("finished_tickets", finished_tickets)]
+            ("queued_launches", queued_launches), ("finished_tickets", finished_tickets),
+            ("host_memory", host_memory), ("review_pages", review_pages)]
 
 
 def run(root, acts=None, clone=None, now=None, d=None):
@@ -216,7 +237,7 @@ def lines(rd):
     import clone_level as CL
     out = [CL.clone_line(rd.get("clone") or {}), "sync: %s" % rd.get("clone_sync")]
     for k in ("temporary_stops_lifted", "pipe_offs_lifted", "guardian_games", "queued_launches",
-              "finished_tickets"):
+              "finished_tickets", "host_memory", "review_pages"):
         if rd.get(k):
             out.append("%s: %s" % (k, "; ".join(str(x) for x in rd[k])))
     return out + ["FAULT %s: %s" % kv for kv in sorted((rd.get("faults") or {}).items())]

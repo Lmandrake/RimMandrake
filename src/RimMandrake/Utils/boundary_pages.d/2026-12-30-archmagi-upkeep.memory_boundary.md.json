@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-30-archmagi-upkeep/memory_boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_host_memory.py"
+}

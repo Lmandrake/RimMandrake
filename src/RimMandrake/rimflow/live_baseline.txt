@@ -9,6 +9,10 @@ unit=rm-metronome-sense.timer reading=/mnt/d/ClaudeWork/rimmandrake/ops_watch/st
 # The seat windows are alive (RIMMANDRAKE_ARCHMAGI_FLEET_WINDOWS_DIED_OVERNIGHT_AND): memwatch stamps fleet_windows.json each
 # minute while a --remote-control window runs or the account plan holds a stop; red = memwatch stopped OR every window is gone
 unit=rm-memwatch.timer reading=/home/mandrake/.local/state/rm-memwatch/fleet_windows.json max_age=30m host=archmagi
+# Archmagi's memory and his settled pages (design/specs/2026-12-30-archmagi-upkeep/*_boundary.md): two acts of upkeep.py; each
+# record is written only by a pass that could read
+unit=rm-metronome.timer reading=/mnt/d/ClaudeWork/rimmandrake/dispatcher/upkeep/host_memory.json max_age=2h host=archmagi
+unit=rm-metronome.timer reading=/mnt/d/ClaudeWork/rimmandrake/dispatcher/upkeep/review_pages/reading.json max_age=2h host=archmagi
 unit=rm-mirror.timer max_age=2h
 unit=rm-objstore.timer max_age=3h
 unit=rm-scratch-reap.timer reading=/home/mandrake/.local/state/rm-scratch-reap/last_run.json max_age=3h
