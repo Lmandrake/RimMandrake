@@ -40,8 +40,10 @@ def t_host_memory_names_the_holders_once(d):
     check(len(told) == 1 and got[2][0] is None and got[3][0], "one line, after 5 minutes under the line, for one shortage: %s" % told)
     check("4.5 GB free of 63" in told[0] and "WSL 27.0 GB (" in told[0] and "RimWorld 12.0 GB in 2 processes" in told[0],
           "it names the free memory and the holders with sizes: %s" % told[0])
-    _, told = passes(d, [9.0, 5.0, 5.0, 5.0, 5.0], start=9000.0)
+    _, told = passes(d, [9.0, 5.0, 5.0, 5.0, 5.0], start=2400.0)     # 140 s after the last pass: no gap, only the clear reading
     check(len(told) == 1, "a new shortage after a clear reading gives a new line: %s" % told)
+    _, told = passes(d, [5.0, None, 5.0, 5.0, 5.0, 5.0], start=3100.0)
+    check(told == [], "a missed reading gives no second line for the same shortage: %s" % told)
 
 
 def t_host_memory_a_short_dip_says_nothing(d):
@@ -58,6 +60,7 @@ def t_host_memory_a_short_dip_says_nothing(d):
 
 
 def t_host_memory_a_missing_reading_is_unmeasured(d):
+    check(H.SILENT_S == 3600, "a missing reading is a fault after one hour: %s s" % H.SILENT_S)
     got, told = passes(d, [9.0, None])
     check(got[1][0] == ["UNMEASURED: no file"] and got[1][1] is None and not told, "one missing reading is said, and is no fault: %s" % (got[1],))
     got, _ = passes(d, [None], start=1000.0 + H.SILENT_S + 1)
@@ -84,10 +87,15 @@ def t_host_memory_reads_windows_and_linux(d):
         check(False, "an empty list raises")
     except OSError as e:
         check("denied" in str(e), "an empty list is an error with its cause, never no holders: %s" % e)
+    try:
+        H.holders(lambda *a, **k: subprocess.CompletedProcess([], 0, stdout="", stderr=""))
+        check(False, "a list that is empty at exit 0 raises")
+    except OSError as e:
+        check("exit 0" in str(e), "a list that is empty at exit 0 is an error too: %s" % e)
     p = os.path.join(d, "meminfo")
     with open(p, "w") as f:
-        f.write("MemTotal: 100 kB\nBuffers: 1 kB\nCached: 20 kB\nShmem: 5 kB\nSReclaimable: 4 kB\n")
-    check(H.linux_cache(p) == 20 * 1024, "the disk cache of Linux leaves shared memory out: %s" % H.linux_cache(p))
+        f.write("MemTotal: 100 kB\nBuffers: 1 kB\nCached: 20 kB\nShmem: 7 kB\nSReclaimable: 4 kB\n")
+    check(H.linux_cache(p) == 18 * 1024, "the disk cache of Linux leaves shared memory out: %s" % H.linux_cache(p))
     p = os.path.join(d, "windows-host.json")
     for text in ("{", '{"cpu_pct": 1}'):
         with open(p, "w") as f:

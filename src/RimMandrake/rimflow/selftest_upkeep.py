@@ -92,6 +92,33 @@ def t_upkeep_does_the_live_acts(d):
     check("src/RimMandrake/rimflow/upkeep.py" in argv and argv[-1] == "run", "the metronome's chores phase runs them: %s" % argv)
 
 
+def t_upkeep_each_live_act_reaches_its_own_program(d):
+    import clone_level as CL
+    import pipe_off_end as POE
+    import temporary_stop as TS
+
+    reached = []
+
+    def stand_in(tag, answer):
+        return lambda *a, **k: reached.append(tag) or answer
+
+    targets = [("clone_sync", CL, "sync_clone", "level"), ("temporary_stops_lifted", TS, "safe_sweep", ([], None)),
+               ("pipe_offs_lifted", POE, "safe_sweep", ([], None))]
+    targets += [(n, U, n, (None, None)) for n in ("guardian_games", "queued_launches", "finished_tickets", "host_memory",
+                                                  "review_pages")]
+    patches = [patch.object(mod, fn, stand_in(name, answer)) for name, mod, fn, answer in targets]
+    for p in patches:
+        p.start()
+    try:
+        for name, call in U.live_acts("/x"):
+            del reached[:]
+            call(1000.0)
+            check(reached == [name], "the live act %s reaches its own program: %s" % (name, reached))
+    finally:
+        for p in reversed(patches):
+            p.stop()
+
+
 def t_upkeep_stops_an_idle_or_swollen_game(d):
     asked = []
 
@@ -107,6 +134,11 @@ def t_upkeep_stops_an_idle_or_swollen_game(d):
     rec = json.load(open(os.path.join(d, "guardian_games.json")))
     check("no route" in (got[1] or "") and "games" not in rec and "no route" in rec["error"],
           "a look that failed is a fault with its cause, never an empty list of games")
+    _, cause = U.guardian_games(1800.0, d, lambda cmd: (0, "a warning line"))
+    with open(os.path.join(d, "guardian_games.json"), encoding="utf-8") as f:
+        rec = json.load(f)
+    check("a warning line" in (cause or "") and rec.get("error") == cause and "games" not in rec,
+          "an answer with no game list is a fault, even at exit 0: %s" % rec)
 
 
 def t_upkeep_rejects_game_output_from_a_failed_call(d):
@@ -138,6 +170,7 @@ def t_upkeep_starts_what_waits(d):
     again = []
     U.queued_launches(1121.0, d, ["e"], lambda *a: again.append(a) or True)
     check(len(again) == 1, "a launch that still waits after 2 minutes starts the drain again: %s" % again)
+    check(U.TICKETS_EVERY_S == 3600, "a pass over the tickets starts each hour: %s s" % U.TICKETS_EVERY_S)
     U.finished_tickets(1000.0, d, start)
     check(U.finished_tickets(1000.0 + U.TICKETS_EVERY_S - 1, d, start) == (None, None), "no second ticket pass within the hour")
     check(U.finished_tickets(1000.0 + U.TICKETS_EVERY_S, d, start)[0] == ["pass still runs"], "a pass that still runs is said")
@@ -158,6 +191,7 @@ def t_upkeep_starts_what_waits(d):
 def main():
     for t in (t_upkeep_one_fault_never_costs_the_others, t_the_clone_clock_is_kept_between_passes, t_upkeep_a_blind_clone_is_unmeasured,
               t_upkeep_a_refused_fetch_with_a_recent_ref_is_unmeasured, t_upkeep_does_the_live_acts, t_upkeep_starts_the_pages_pass_apart,
+              t_upkeep_each_live_act_reaches_its_own_program,
               t_upkeep_stops_an_idle_or_swollen_game, t_upkeep_rejects_game_output_from_a_failed_call, t_a_held_timer_stays_off,
               t_upkeep_starts_what_waits):
         with tempfile.TemporaryDirectory(prefix="selftest_upkeep_") as d:
