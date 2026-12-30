@@ -18681,3 +18681,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue","ts":"2026-12-30T04:28:57Z","tsn":1798604937968714752}
 {"seat":"RUNNER","event":"live","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","result":"broken","detail":"Ops alarm MACHINE_LOAD: machine load over its line: Guardian 2.06 per CPU (load 37.16, 18 CPUs); averages 1 min 39.3, 5 min 39.5, 15 min 37.2: the 5 and 15 minu","ts":"2026-12-30T05:02:07Z","tsn":1798606927558977231}
 {"seat":"RUNNER","event":"raise","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","reason":"alarm: first in the BENCH queue","ts":"2026-12-30T05:02:17Z","tsn":1798606937574169038}
+{"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-30T05:03:34Z (timers.failed_units now 0)","ts":"2026-12-30T05:03:48Z","tsn":1798607028351183955}
