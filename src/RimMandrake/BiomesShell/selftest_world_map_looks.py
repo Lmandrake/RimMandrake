@@ -144,7 +144,7 @@ def t_every_number_is_there(f):
         for (part, key), kind in sorted(want.items()):
             node = look.find(part)
             if node is None:
-                if part in ("paper", "dust"):
+                if part in ("paper", "dust", "summit"):
                     continue
                 bad.append("%s has no <%s>" % (look.get("key"), part))
             elif node.get(key) is None and not (key in ("lines", "glint") and node.get(key + "Strength") is None):
@@ -212,6 +212,51 @@ def t_every_shader_gets_its_numbers(f):
         for lo, hi in re.findall(r"smoothstep\(\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*,", text):
             if float(lo) >= float(hi):
                 bad.append("%s has undefined smoothstep edges %s, %s" % (name, lo, hi))
+    return bad
+
+
+def tracked_pictures():
+    rel = os.path.relpath(PICS, ROOT).replace("\\", "/")
+    ls = subprocess.run(["git", "-C", ROOT, "ls-files", "--", rel], capture_output=True, text=True)
+    return {line.replace("\\", "/")[len(rel) + 1:] for line in ls.stdout.splitlines()} | {os.path.relpath(p, PICS).replace("\\", "/") for p in pictures()}
+
+
+def t_one_mountain_stands_over_all(f):
+    """The shipped look draws the tallest mountain: only it is as high as `from`, it is far larger than a landform, and it stays from orbit."""
+    bad, cs = [], bare(f[LOOKS])
+    default = re.search(r'const string DefaultMapLook = "(\w+)";', f[MOD])
+    look = [k for k in looks(f) if default and k.get("key") == default.group(1)]
+    s = look[0].find("summit") if look else None
+    if s is None:
+        return ["the shipped look has no <summit>"]
+    if not 2600 <= float(s.get("from")) <= 4900:         # world/map_table: the one mountain has 5000 m, the next highest ground 2556 m
+        bad.append("<summit from=%s> does not part the 5000 m mountain from the ranges" % s.get("from"))
+    if float(s.get("size")) < 4 * float(look[0].find("landforms").get("size")):
+        bad.append("the tallest mountain is not far larger than a landform")
+    if not (0 < float(s.get("atX")) < 1 and 0 < float(s.get("atY")) < 1):
+        bad.append("the tile of the mountain is not on its picture")
+    if look[0].get("key") + "/Summit.dds" not in tracked_pictures():
+        bad.append("the shipped look has no picture Summit.dds")
+    body = cs.split("static string BuildSummits(")[-1].split("\n        }\n")[0]
+    if "elevation >= from" not in body:
+        bad.append("the height of a tile does not decide which tile is the mountain")
+    if not re.search(r'SetVector\("_Cut", new Vector4\(0f, 1f, f\.Num\("gain"\), 0f\)\)', body):
+        bad.append("the mountain fades out from orbit, or its soft shadow is cut")
+    if "+ BuildSummits(g, look, mine)" not in cs:
+        bad.append("the mountain is not drawn")
+    q = {k: int(v) for k, v in re.findall(r"public static int (\w+Queue) = (\d+)", cs)}
+    roads = [int(x) for x in re.findall(r"roadQueue = (\d+)", bare(f[PATHS]))]
+    if not roads or not max(q.get("formQueue", 9999), roads[0] + 1) < q.get("summitQueue", 0) < q.get("paperQueue", 0):
+        bad.append("another picture of the ground, or a road, lies over the mountain")
+    if not (125 < float(s.get("growFrom", 0)) < 600 and 2 <= float(s.get("growMost", 0)) <= 5):
+        bad.append("from orbit the mountain is no visible point, or it covers the lands beside it")
+    # half the diagonal of a cell, squared, over twice the radius: how deep the middle of a flat cell sinks under a planet of radius 100
+    cells, lift = re.search(r"const int SummitCells = (\d+)", cs), re.search(r"summitLift = ([0-9.]+)f", cs)
+    cell = float(s.get("size")) * float(s.get("growMost", 0)) * 2.41 / int(cells.group(1)) if cells else 99.0
+    if not lift or cell * cell / 400 > float(lift.group(1)) / 3:
+        bad.append("from orbit the ground shows through the mountain: its cells are too wide")
+    if "nameof(SummitPrefix)" not in cs or "Mathf.Clamp((height - ground) / Mathf.Max(from - ground, 1f), 1f, most)" not in cs:
+        bad.append("the mountain does not grow with the distance of the camera")
     return bad
 
 
@@ -547,7 +592,7 @@ class P {
         foreach (var l in t.looks) {
             if (t.Find(l.key) != l) throw new Exception("Find failed for " + l.key);
             foreach (var n in needs) {
-                if (!l.Has(n.part)) { if (n.part == "paper" || n.part == "dust") continue; throw new Exception(l.key + " missing " + n.part); }
+                if (!l.Has(n.part)) { if (n.part == "paper" || n.part == "dust" || n.part == "summit") continue; throw new Exception(l.key + " missing " + n.part); }
                 var node = l[n.part];
                 if (n.kind == "Num") CheckNum(node.Num(n.key), l.key + "/" + n.part + "/" + n.key);
                 else if (n.kind == "Triple") {
@@ -729,6 +774,15 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_only_the_chosen_look_is_loaded, LOOK, "if (!floor && look == null) RM_WorldLooks.Leave();", ""),
     (t_landforms_are_the_sheets, "sheets", '"cell": 3', '"cell": 16'),
     (t_landforms_are_the_sheets, "manifest", '"world_looks"', '"world_look"'),
+    (t_one_mountain_stands_over_all, "looks", re.compile(r" *<summit [^/]*/>\n"), ""),
+    (t_one_mountain_stands_over_all, "looks", '<summit from="3000"', '<summit from="2300"'),
+    (t_one_mountain_stands_over_all, LOOKS, 'f.Num("gain"), 0f));       // w = 0', 'f.Num("gain"), g.tile * g.radius));       // w = 0'),
+    (t_one_mountain_stands_over_all, LOOKS, " + BuildSummits(g, look, mine);", ";"),
+    (t_one_mountain_stands_over_all, LOOKS, "summitQueue = 3543", "summitQueue = 3530"),
+    (t_one_mountain_stands_over_all, LOOKS, "SummitCells = 24", "SummitCells = 8"),
+    (t_one_mountain_stands_over_all, LOOKS, "prefix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(SummitPrefix))", "prefix: null"),
+    (t_one_mountain_stands_over_all, LOOKS, "1f, most);", "1f, 1f);"),
+    (t_one_mountain_stands_over_all, LOOKS, "g.layer[i].elevation >= from", "g.high[i] >= 4"),
     (t_coastal_landform_tangent_frame, LOOKS,
      "toSea -= Vector3.Dot(toSea, up) * up;\n                if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea\n                {\n                    e2 = toSea.normalized;",
      "if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea\n                {\n                    e2 = (toSea - Vector3.Dot(toSea, up) * up).normalized;"),
@@ -936,7 +990,7 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_table_reads_the_shipped_files, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
-              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
+              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_one_mountain_stands_over_all, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_weave_is_seen", w) for w in t_weave_is_seen()]

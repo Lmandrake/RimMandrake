@@ -28,6 +28,10 @@ decide now? They're absolutely breathtaking and I would love to see you try."
   tell a difference. [...] Probably don't want to surprise the player with the biome they're landing in."
 - `touching_biomes.json` in this folder lists the 98 pairs of land biomes that touch on the painted planet, with the borders of each on flat land, small
   hills, large hills and mountains. After a repaint of the planet, write it again: `world_look_colours.py --touch <dump of the planet>`.
+- The tallest mountain (`BuildSummits`, `<summit>`) is found by its height and not by a landmark: a landform is 0.78 tiles wide and fades out from orbit,
+  and this mountain must be a visible point on the whole globe. It lies over the rivers and the roads, so both go behind it. Above the
+  camera height `growFrom` it grows with the distance, to `growMost` times its size, as the marks of settlements keep their size on the screen. `atX`, `atY`
+  say where its tile stands on the picture. A look with no `<summit>` draws none.
 - Roads and rivers have a least width in pixels, so they stay readable, and thin, when the whole globe is seen.
 - From orbit (from about 290 of camera distance on a screen 1840 pixels high, whole at 480) a picture of the ground is so small that a hundred repeats
   of it are in view. There each stretch of land takes another part of its picture, the drawing of flat ground fades by `orbitCalm`, its light and dark
@@ -91,6 +95,9 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - **the-colours-follow-the-game.** The lines of the C# and of the shaders that `world_look_colours.py` repeats stand there unchanged.
 - **only-the-chosen-look-is-loaded.** No picture of a look ships under `Textures/`. Leaving a look destroys its pictures and materials.
 - **landforms-are-the-sheets.** `landforms.xml` holds each cell of `landform_sheets.json`, and no cell outside a sheet.
+- **one-mountain-stands-over-all.** The shipped look draws one great mountain (`Orbit/Summit.dds`) on each tile at least `<summit from>` metres high. The
+  numbers part the 5000 m mountain over Warthorn from every range. It is more than 4 times as wide as a landform and does not fade out from orbit;
+  there it grows with the distance of the camera, within a limit. No road and no river lies over it.
 - **pictures-can-be-read.** Each picture that ships is DXT1 or DXT5 with its small copies, and the mean colour that the C# reads is the
   mean colour that another reader finds.
 - **pictures-stand-upright.** Up to latitude 53 the up of each picture runs north on every chart, its left lies west, and its size stays

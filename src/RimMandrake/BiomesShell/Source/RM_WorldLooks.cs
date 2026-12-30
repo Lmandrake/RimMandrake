@@ -33,10 +33,12 @@ namespace RimMandrake.Biomes
         public const string Today = "Today";
         public static float lift = 0.02f;            // a flat triangle between tile centres dips 0.012 under the sphere; this keeps it clear
         public static float formLift = 0.03f;
+        public static float summitLift = 0.04f;
         public static int seaQueue = 3503;           // where the sea films of today draw; under the boil, the milk and the glass of the seas
         public static int groundQueue = 3508;        // over the glass (3506), so that no sea look lies on the ragged coast
         public static int steamQueue = 3509;         // the steam of the Scald drifts over the coast
         public static int formQueue = 3512;
+        public static int summitQueue = 3543;        // over the rivers (3520, 3521) and the roads (3540, 3541): both go behind the mountain
         public static int paperQueue = 3546;         // over the roads, under the marks of settlements and the names
         const int Charts = RM_NorthUp.Charts;
         const int Room = 39000;                      // vertices in one mesh
@@ -438,7 +440,7 @@ namespace RimMandrake.Biomes
             foreach (Sheet sh in sheets.Values) sh.Close();
 
             string sea = BuildSea(g, look, charts, tris, mine);
-            string forms = BuildForms(g, look, grounds, mine);
+            string forms = BuildForms(g, look, grounds, mine) + BuildSummits(g, look, mine);
             string paths = RM_WorldLookPaths.Build(g, mine);
             string paper = BuildPaper(g, look, charts, tris, mine), names = RM_WorldLookNames.Read(g);
             drawnSignature = Signature(layer.planetLayer);
@@ -691,6 +693,77 @@ namespace RimMandrake.Biomes
             return n + " landforms" + (without > 0 ? " and " + without + " without a picture" : "");
         }
 
+        // ---------------------------------------------------------------- the one tallest mountain
+        // A tile at least <summit from> metres high is no range among ranges: it carries one great mountain, with a shadow that shows its height.
+        // Unlike a landform it does not fade out from orbit. atX, atY: the place of the tile on the picture, from its left and its top edge.
+        // From the camera height growFrom upward it grows with the distance, to growMost times its size, so that it stays a point on the whole globe.
+        // It grows from its west foot, away from the mark of the town in its lee, and it bends with the planet.
+        const int SummitCells = 24;                  // a net, and a fine one: a wide flat cell sinks under the round ground, and at 8 cells the ground showed through it from orbit
+        static Mesh summitMesh;
+        static readonly List<Vector3> summitFeet = new List<Vector3>(), summitArms = new List<Vector3>(), summitCorners = new List<Vector3>();
+        static float summitGrown, summitGrowFrom, summitGrowMost, summitRadius;
+
+        /// <summary>How many times its own size the mountain is drawn. The height of the camera counts from the middle of the planet.</summary>
+        public static float SummitGrowth(float height, float ground, float from, float most) => Mathf.Clamp((height - ground) / Mathf.Max(from - ground, 1f), 1f, most);
+
+        static void SummitPrefix()
+        {
+            if (summitMesh == null || summitFeet.Count == 0) return;
+            float grown = SummitGrowth(Find.WorldCameraDriver.altitude, summitRadius, summitGrowFrom, summitGrowMost);
+            if (Mathf.Abs(grown - summitGrown) < 0.002f) return;
+            summitGrown = grown;
+            SummitPlaces(grown);
+            summitMesh.SetVertices(summitCorners);
+            summitMesh.RecalculateBounds();
+        }
+
+        static void SummitPlaces(float grown)
+        {
+            summitCorners.Clear();
+            for (int i = 0; i < summitFeet.Count; i++) summitCorners.Add((summitFeet[i] + summitArms[i] * grown).normalized * summitRadius);
+        }
+
+        static string BuildSummits(Globe g, RM_WorldLookTable.Look look, List<LayerSubMesh> mine)
+        {
+            summitMesh = null; summitFeet.Clear(); summitArms.Clear(); summitGrown = 1f;
+            if (!look.Has("summit")) return "";
+            RM_WorldLookTable.Node f = look["summit"];
+            float from = f.Num("from"), size = f.Num("size") * g.tile, strength = f.Num("strength"), atX = f.Num("atX"), atY = f.Num("atY");
+            var tops = new List<int>();
+            for (int i = 0; i < g.n; i++) if (!g.sea[i] && g.layer[i].elevation >= from) tops.Add(i);
+            if (tops.Count == 0) return ", no summit";
+            Picture p = Get(look.key, "Summit");
+            if (p == null) return ", " + tops.Count + " summits without a picture";
+            Material m = NewMaterial("RM_WorldLookLandform", summitQueue);
+            m.SetTexture("_MainTex", p.tex);
+            m.SetVector("_Cut", new Vector4(0f, 1f, f.Num("gain"), 0f));       // w = 0: seen from any height
+            Grade(m, look);
+            var sh = new Sheet(m, mine);
+            foreach (int t in tops)
+            {
+                g.Frame(g.at[t], out Vector3 east, out Vector3 north);
+                int at = summitFeet.Count;
+                for (int y = 0; y <= SummitCells; y++) for (int x = 0; x <= SummitCells; x++)
+                {
+                    float u = Mathf.Lerp(0.003f, 0.997f, x / (float)SummitCells), v = Mathf.Lerp(0.003f, 0.997f, y / (float)SummitCells);   // the top row of a picture stands at v = 0
+                    summitFeet.Add(g.at[t] - east * atX * size);
+                    summitArms.Add((east * u + north * (atY - v)) * size);
+                    sh.c.Add(Color.white);
+                    sh.a.Add(new Vector4(u, v, 0.5f, strength));
+                    sh.b.Add(Vector4.zero);          // it keeps its own colours
+                    if (x == SummitCells || y == SummitCells) continue;
+                    int c = at + y * (SummitCells + 1) + x, d = c + SummitCells + 1;
+                    sh.t.Add(c); sh.t.Add(c + 1); sh.t.Add(d + 1); sh.t.Add(c); sh.t.Add(d + 1); sh.t.Add(d);
+                }
+            }
+            summitRadius = g.radius + summitLift;
+            SummitPlaces(1f);
+            sh.v.AddRange(summitCorners);
+            sh.Close();
+            summitMesh = mine[mine.Count - 1].mesh; summitGrowFrom = f.Num("growFrom"); summitGrowMost = f.Num("growMost");
+            return ", " + tops.Count + (tops.Count == 1 ? " summit" : " summits");
+        }
+
         /// <summary>True when the chosen look has its own picture for this landmark: the drawn icon of the game stands down.</summary>
         static bool Draws(LandmarkDef d) => Table.forms.ContainsKey(d.defName);
 
@@ -701,6 +774,7 @@ namespace RimMandrake.Biomes
         {
             foreach (Type t in new[] { typeof(WorldDrawLayer_Hills), typeof(WorldDrawLayer_Roads), typeof(WorldDrawLayer_Rivers), typeof(WorldDrawLayer_Landmarks) })
                 h.Patch(AccessTools.Method(t, "Regenerate"), postfix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(StandDownPostfix)) { priority = Priority.Last });
+            h.Patch(AccessTools.Method(typeof(WorldRenderer), nameof(WorldRenderer.DrawWorldLayers)), prefix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(SummitPrefix)));
         }
 
         static void StandDownPostfix(ref IEnumerable __result, WorldDrawLayer __instance)

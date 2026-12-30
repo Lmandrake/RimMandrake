@@ -17,6 +17,7 @@
     <sea near="42,96,106" nearCover="0.95" deep="20,42,58" deepCover="0.93" surf="226,236,226" surfStrength="1" swell="0.18" reach="0.14" waves="0.36"/>
     <boil trough="62,128,130" coastCover="0.25" water="92,162,160" cover="0.92" swell="136,196,190" foam="226,240,232" foamStrength="1" steam="240,238,230" steamStrength="0.8" steamShade="150,165,166" steamAtCoast="0.2"/>
     <landforms size="0.78" strength="0.93" gain="0.9" tint="0.35" blend="0.35" cutFrom="70" cutTo="235"/>
+    <summit from="3000" size="4.4" atX="0.22" atY="0.38" strength="1" gain="1" growFrom="300" growMost="3.5"/>
     <rivers bend="0.1" wander="0.14" vary="0.16" middle="0.22" strength="0.94" soft="0.008" least="0.75" faint="0.45" bank="120,122,82" bankStrength="0.55" bankWidth="0.05" colour="50,86,102">
       <kind def="Creek" width="0.055"/>
       <kind def="River" width="0.1"/>

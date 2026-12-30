@@ -40,3 +40,12 @@ One look, from nothing, with `PYTHONPATH` on `method/` and the work folder as th
 
 `method/forms.py` holds the layout, `method/atlas.py` lays the sheets, `method/pack.py` writes the DDS files, `method/check.py` reads them back.
 `method/world.pkl` (the planet of the pictures) is not in the repository; `method/world.py` makes it from the save `dec29b.rws` in the Saves folder of RimWorld on Archmagi.
+
+## The tallest mountain (`Orbit/Summit.dds`, 2026-12-30)
+
+- One BC3 picture of 1024 pixels, 1.4 MB. `method/summit.py` holds the text of the drawing and all steps after it: the drawing (one, through the one
+  Codex door), the foot that thins out into the ground, the long shadow to the right, and the DDS.
+- It is seen from about 60 degrees down and not from straight above: three drawings were tried, and in the plan view the height did not show.
+- The foot ends in rock spurs on a round line, and the ground comes in between them. A foot that ended level read as pasted on (a judge that did not know
+  the picture, 2026-12-30).
+- The colours are its own: neither the ground nor its biome recolours it.
