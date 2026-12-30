@@ -53,8 +53,11 @@ def roster(sea):
 
 
 def connect():
-    from rimbridge_client import RimBridge, resolve_endpoint
-    return RimBridge(*resolve_endpoint())
+    from rimbridge_client import RimBridge, RimBridgeError, resolve_endpoint
+    try:
+        return RimBridge(*resolve_endpoint()).connect()
+    except RimBridgeError as e:
+        raise CouldNotLook(e) from e
 
 
 def call(rb, tool, **p):
