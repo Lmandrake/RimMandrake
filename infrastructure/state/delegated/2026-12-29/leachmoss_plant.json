@@ -1,0 +1,28 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "the plant's own text, the picture large, and the picture at game scale on its ground among its neighbours and beside a human",
+ "subject": "the leachmoss picture a redrawn as a mat of moss, where the old one showed a mossy leech",
+ "item": "RIMMANDRAKE_REDRAW_THE_MAULITH_AS_A_PLANT_MEND_THE_REDRAW",
+ "verdicts": [
+  {
+   "job": "leachmoss_plant_1229_a",
+   "row": "RM_Leachmoss",
+   "picture": "RM_Leachmoss_a",
+   "sha256": "861d9f848452141f5d31daa3bfc28e5de21d57f7c6f4592aa8651684bd1d4550",
+   "verdict": "PASS",
+   "seen": "Accurately depicts a shallow mat of dust-dulled velvety moss with a muted olive-green interior dying back to dry sandy-tan margins and tiny colonising satellite tufts. Nothing reads as an animal, face, or made object. Reads clearly at game scale on bare earth and forms a cohesive, organic mat that sits naturally beside the existing pale dusty-tan sibling with only small natural gaps. Clean edges with no backdrop, cast shadow, halo, black outline, or cut edge.",
+   "redo_brief": "",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "leachmoss_plant_1229_b",
+   "row": "RM_Leachmoss",
+   "picture": "RM_Leachmoss_a",
+   "sha256": "622b222ba30ef1d16fdf59e9611766b3b66d13823c8d4bc3aefe82ed66ee0d08",
+   "verdict": "REDO",
+   "seen": "Shows a low moss patch with dusty tan dried areas and branching creeping edges, with nothing reading as an animal, face, or made object, and no backdrop, cast shadow, halo, black outline, or cut edge. However, its silhouette is much too wide and vertically flattened (foreshortened from too low an angle), causing obvious horizontal stripes of bare dirt between rows when tiled as a mat at game scale so it does not coalesce or sit well beside the evenly filling sibling.",
+   "redo_brief": "Redraw from a higher top-down angle with a taller, fuller, more rounded mat footprint so neighbouring tiles merge vertically into a continuous mat without horizontal bare-dirt banding, and blend the contrast between the olive clumps and pale tan patches more gently.",
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

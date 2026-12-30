@@ -1,0 +1,18 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "the plant's own text, the picture large, and the picture at game scale on its ground among its neighbours and beside a human",
+ "subject": "the readerbloom redrawn as the disc of slime on a stalk that its text describes",
+ "item": "RIMMANDRAKE_REDRAW_THE_MAULITH_AS_A_PLANT_MEND_THE_REDRAW",
+ "verdicts": [
+  {
+   "job": "readerbloom_plant_1229_a",
+   "row": "RM_Plant_Readerbloom",
+   "picture": "RM_Readerbloom_a",
+   "sha256": "8a48436ef44de42798f345c69e9f62a2d5d4acc27c6a5ee7b156cbb406ff8432",
+   "verdict": "PASS",
+   "seen": "Accurately depicts a pale, translucent, glossy disc of slime with fine veins and an amber center held up on a soft curved stalk with a flared base. Nothing reads as an animal, face, or made object. Reads clearly at game scale against the dark green slime flats, scales well beside the human, and fits the painterly organic look of its slime-flat neighbours. Clean edges with no backdrop, cast shadow, halo, black outline, or cut edge.",
+   "redo_brief": "",
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+A picture in UtinniPatches (or another patch mod that loads later) at the same Textures path hides the newer picture of the base mod, and no check of the base mod sees it. Thirteen plants showed their old outlined pictures in the campaign this way. Look for the twin with retire_orphan_art.py --covers <file> before you say that an installed picture is what the game draws.

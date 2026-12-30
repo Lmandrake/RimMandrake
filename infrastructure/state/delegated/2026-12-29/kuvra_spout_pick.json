@@ -1,0 +1,18 @@
+{
+ "judge_model": "picture_judge.py (sweep of the wild plants)",
+ "brief": "the plant's own text and every picture the plant draws",
+ "subject": "the kuvra spout's picture a put back to the owner's own sheet pick",
+ "item": "RIMMANDRAKE_REDRAW_THE_MAULITH_AS_A_PLANT_MEND_THE_REDRAW",
+ "verdicts": [
+  {
+   "job": "",
+   "row": "RM_KuvraSpout",
+   "picture": "a",
+   "sha256": "30ea2119cdef2ba9e390575e56bd6d04ed5ee57bd1a7a4dca53aeca9e3d72509",
+   "verdict": "PASS",
+   "seen": "The owner's own pick of 2026-10-06 (ruling e9a4f15113fd75bc3492, 'add variants'): the violet crystal cone that stands on its point. The blanket accept of 2026-10-18 (ruling d1a452bef77046b70d78) had put a brown bell with its mouth down, picture a78960c4c638, over the pick. The pictures b, c and d are the variants of the pick and show the same violet cone.",
+   "redo_brief": "",
+   "judge": "the owner (sheet pick); the sweep judge gemini flagged the bell"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "the plant's own text, his pick B in words, and the picture at 64 pixels a cell among its Fever Wood neighbours on two grounds",
+ "subject": "the maulith redrawn as a plant",
+ "item": "RIMMANDRAKE_REDRAW_THE_MAULITH_AS_A_PLANT_MEND_THE_REDRAW",
+ "verdicts": [
+  {
+   "job": "maulith_plant_1229_a",
+   "row": "RM_Maulith",
+   "picture": "RM_Maulith_a",
+   "sha256": "e7261d12829635532535161e092cd875d1f2b34e16afd782aa0ab84b77233cc8",
+   "verdict": "PASS",
+   "seen": "Shows every part of the plant clearly: a distinct plus-shaped crossbeam of bare gnarled brown branches on top, carrying a dense continuous curtain of long flat undulating ribbon-leaves in olive green with natural silver backs that falls smoothly to a gently rounded ground-resting base like a room with walls. Nothing in it reads as an animal, face, person, made furniture, or woven cloth. At 64 pixels a cell it reads cleanly as a plant and as itself, standing off both the reddish bark and dark mud grounds well (the thin brown crossbeam is slightly subtle on bark but still legible from its silhouette tips and top cross). Its painterly, richly detailed rendering with no drawn black outline fits the neighbouring unlined jungle plants naturally. Clean alpha cutout with no backdrop, cast shadow, halo, black outline, or cut edge.",
+   "redo_brief": "",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "maulith_plant_1229_b",
+   "row": "RM_Maulith",
+   "picture": "RM_Maulith_a",
+   "sha256": "bc10f35f87303cd285ffe86a82d355b405e886755cfee30a5d984e5366a8bd50",
+   "verdict": "REDO",
+   "seen": "Misses key parts of the design: the rear branch of the plus is buried under a tall conical hump of foliage, the side arms curl upward like horns instead of forming a stiff crossbeam, the leaves are too short, crinkled, and densely shingled to read as long flat ribbon-leaves, and the bottom narrows to a floating V-point instead of a dense curtain falling flat to the ground (olive and silver-backed colors are present, though brighter/yellower and busier). Strongly risks pareidolia: the upturned horn-like tips, domed head-like crest, horizontal brow bar, downward loop/beak-like front branch, and V-pointed beard-like base read noticeably like a horned owl, shaggy creature head, or masked totem (and slightly like a hooded cloak), especially at 64px. At 64px it stands off both bark and mud grounds well due to high contrast, but reads as a grainy speckled bush or creature bust rather than a crossbeam privacy-screen plant. Painting is painterly and unlined like the neighbours, though slightly harsher/crunchier at game size. No backdrop, shadow, halo, black outline, or cut edge.",
+   "redo_brief": "Flatten the tall central top dome and straighten the upturned side tips into a true stiff plus-shaped bare wooden crossbeam seen from above; replace the short ruffled foliage with longer, flatter vertical ribbon-leaves; widen and flatten the pointed bottom into a continuous ground-resting curtain wall; and break the face-like front symmetry around the downward branch.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "maulith_plant_1229_c",
+   "row": "RM_Maulith",
+   "picture": "RM_Maulith_a",
+   "sha256": "665357ef64a74f8f7b456ccdbf81412b49be208ad8f765fa5f136fb26240bc3f",
+   "verdict": "REDO",
+   "seen": "Nails the long flat olive ribbon-leaves with silver backs and has the most legible bare brown crossbeam at 64px, but fails the plus-shaped frame and continuous curtain silhouette: the rear arm is reduced to a tiny stub while the front arm skews off-center, making the straight level crossbar read like a flat 2D curtain rod/T-bar rather than a top-down plus-shaped enclosure, and a deep dark vertical cleft splits the bottom center into two flaring halves. Because of the straight rod, the horizontal tucked fold just beneath it, and the center parting flaring at the bottom corners, it reads too much like parted cloth drapes/window curtains hung on a pole\u2014and the split lower halves also faintly evoke a pair of shaggy green trousers or legs. At 64px it stands off both bark and mud well, and its painterly, unlined brushwork matches the neighbours closely, but its boxy straight-topped, center-notched silhouette looks more like a hanging drape than a 3D enclosed plant. No backdrop, shadow, halo, black outline, or cut edge.",
+   "redo_brief": "Extend the rear branch and center the front branch so the bare wood forms a clear top-down plus-shaped frame rather than a horizontal rod; close the dark bottom-center split so the curtain forms one unbroken wall around the base; remove the straight valance-like horizontal fold under the crossbar; and soften the boxy flat-front edges into a 3D top-down volume.",
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}
