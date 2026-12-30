@@ -364,5 +364,92 @@ class Page(unittest.TestCase):
         self.assertEqual([0], self.disk()["marks"])
 
 
+def run(*names):
+    """Run the named cases; an AssertionError when one of them is not green."""
+    out = unittest.TextTestRunner(verbosity=0).run(unittest.defaultTestLoader.loadTestsFromNames(names, sys.modules[__name__]))
+    assert out.testsRun == len(names) and out.wasSuccessful(), f"red: {names}"
+
+
+def t_table_of_the_design():
+    run("Result.test_table_of_the_design")
+
+
+def t_range_is_exact():
+    run("Result.test_range_is_exact")
+
+
+def t_page_never_learns_the_plants():
+    run("Server.test_page_never_learns_the_plants")
+
+
+def t_press_counts_for_its_clip():
+    run("Page.test_press_counts_for_its_clip")
+
+
+def t_backspace_takes_back():
+    run("Page.test_backspace_takes_back")
+
+
+def t_pause_stops_the_time():
+    run("Page.test_pause_stops_the_time")
+
+
+def t_closed_page_loses_nothing():
+    run("Page.test_closed_page_loses_nothing")
+
+
+def t_older_answers_refused():
+    run("Server.test_older_answers_refused", "Page.test_older_window_reloads")
+
+
+def t_even_loudness():
+    run("Build.test_even_loudness")
+
+
+def t_five_seconds_at_most():
+    run("Build.test_five_seconds_at_most")
+
+
+def t_broken_files_named():
+    run("Build.test_broken_files_named", "Build.test_build_exits_1_on_a_broken_file")
+
+
+def t_plants_stand_apart():
+    run("Build.test_plants_stand_apart")
+
+
+def t_answers_are_not_overwritten():
+    run("Build.test_answers_are_not_overwritten")
+
+
+def t_end_tells_the_conductor():
+    run("Server.test_end_tells_the_conductor")
+
+
+def main():
+    red = 0
+    for t in (t_table_of_the_design,
+              t_range_is_exact,
+              t_page_never_learns_the_plants,
+              t_press_counts_for_its_clip,
+              t_backspace_takes_back,
+              t_pause_stops_the_time,
+              t_closed_page_loses_nothing,
+              t_older_answers_refused,
+              t_even_loudness,
+              t_five_seconds_at_most,
+              t_broken_files_named,
+              t_plants_stand_apart,
+              t_answers_are_not_overwritten,
+              t_end_tells_the_conductor):
+        try:
+            t()
+            print("ok   " + t.__name__)
+        except AssertionError as e:
+            red += 1
+            print(f"FAIL {t.__name__}: {e}")
+    return 1 if red else 0
+
+
 if __name__ == "__main__":
-    unittest.main(verbosity=1)
+    sys.exit(main())
