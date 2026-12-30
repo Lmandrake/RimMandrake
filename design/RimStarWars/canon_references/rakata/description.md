@@ -265,7 +265,7 @@ than the prose:
 - 🔑 **The cranium is a long smooth CONE that leans straight back in one line from
   the brow and is BLUNT at the top — no swoop, no hook, no point, no rounded
   dome.** The owner settled it on Dec 28 2026 with two pictures,
-  `owner_side_view_sculpt.png` and `owner_comic_from_behind.png` ("it should be
+  `owner_hair_jewel_neck_collar.png`, `owner_circlet_and_tall_collar.png`, `owner_cowl.png` (headgear and hair, Dec 30 2026), `owner_side_view_sculpt.png` and `owner_comic_from_behind.png` ("it should be
   sloped backwards, but why the weird swoop?"). A thick fold of flesh runs round
   the back of the skull at its foot. From the front and from behind it is the
   same cone, foreshortened. Do not redraw it as a fin that curves to an edge.
@@ -286,7 +286,7 @@ than the prose:
   "tridactyl limbs" distinction; feet likewise clawed.
 - **Lean, gracile and long-limbed with a narrow torso**, consistent across all
   five and with "uniformly lean."
-- **No hair on any individual, anywhere** — consistent with "typically none."
+- **No hair on any individual of these pictures** — but some Rakatan have it: see `owner_hair_jewel_neck_collar.png` (the user's picture, Dec 30 2026): long black strands from behind the crown, falling down the back, the front of the cone bare.
 
 **Colour genuinely disagrees between images, and the prose tells you which to
 trust.** `wookieepedia_legends_infobox.jpg` and `wookieepedia_temple_group.png`
@@ -360,7 +360,7 @@ the digitigrade legs, the tridactyl clawed hands, or the crest-sheathing hood.
 
 ## Must show
 *Rewritten 2026-10-09 to the canon_check leniency lesson (`Transient/canon_check_leniency_2026-10-09.md`): body plan, colour layout and a negative, each checkable on a 256px sprite. Grounded in the Legends text and the painted RPG illustrations the visual brief makes lead references, with the KOTOR renders for anatomy only (owner ruling 2026-10-08: "That's realistic, not these cartoon versions you keep using.").*
-- [ ] BODY PLAN: lean, gracile, long-limbed humanoid with a narrow torso, hairless; head topped by a long smooth cone that leans straight back in one line from the brow, blunt at the top, with a thick fold of flesh at the back of the skull — no swoop, no point, no rounded dome
+- [ ] BODY PLAN: lean, gracile, long-limbed humanoid with a narrow torso, hairless or with long dark strands only from behind the crown; head topped by a long smooth cone that leans straight back in one line from the brow, blunt at the top, with a thick fold of flesh at the back of the skull — no swoop, no point, no rounded dome
 - [ ] Eyes on short lateral stalks projecting horizontally out of each side of the head, forward-facing with a visible iris and eyelid, both visible in a front view outside the skull's width
 - [ ] A narrow vertical wedge face between the stalks, with a small, low, downturned mouth and small nostril slits — not a wide, thick-lipped mouth
 - [ ] Digitigrade legs — long shank, backward-angled hock, standing on clawed toes with the heel clear of the ground — not ordinary human plantigrade legs
