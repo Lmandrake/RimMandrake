@@ -3192,6 +3192,18 @@ def t_limits_name_each_limit_in_force():
         rows = AL.stops(p, time.time())
     check(n + ": a stop of one provider is read from the control store, for that provider's account only",
           [(a, r["what"], r["who"], r["ends"]) for a, r in rows] == [(["codex"], "art only", "agent", until)], rows)
+    C.switch("all", True, "kept for art", until=NOW + 3600, p=str(TMP / "control.db"), now=NOW,
+             extra={"provider": "codex", "except_kind": ["art"]})
+    try:
+        before, hist_before = store_snap(), (TMP / "plan" / "history.jsonl").read_bytes()
+        rc, out = acct("limits", frame=f)
+        check(n + ": ./acct limits prints text with control-store stops wired into gather, exits 0, and writes nothing",
+              rc == AP.OK and re.search(r"(?m)^codex +art only;", out)
+              and not re.search(r"(?m)^(lukas|system|steven) +art only", out)
+              and re.search(r"(?m)^lukas +pinned: we stay on it", out)
+              and store_snap() == before and (TMP / "plan" / "history.jsonl").read_bytes() == hist_before, (rc, out))
+    finally:
+        C.switch("all", False, "cleanup", p=str(TMP / "control.db"), now=NOW)
 
 
 def t_a_limit_that_cannot_be_read_is_said():
