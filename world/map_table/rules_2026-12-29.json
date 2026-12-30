@@ -2423,7 +2423,7 @@
    "name": "Rivers out of the Scald",
    "ask": "Do any rivers still run out of the Scald itself?",
    "why": "On September 12 you said “the rivers flow OUT of the Scald”. On December 29 you said that the red ones should come off the Contagion. Five rivers begin in the Scald now.",
-   "a": "Yes, five, and clear. They leave through low gaps in the ring of mountains. Every red river begins on a Contagion mountain.",
+   "a": "Yes, five, and clear. Four leave through low gaps in the ring of mountains. The fifth, near the Fever Wood, crosses a Contagion mountain. Every red river begins on a Contagion mountain.",
    "others": [
     "No. All five move up to the nearest Contagion mountain, and nothing flows out of the Scald."
    ]
@@ -2443,7 +2443,7 @@
    "id": "polluted-land",
    "name": "Polluted land",
    "ask": "Which land is polluted?",
-   "why": "Your words differ. The Rust Cathedral: “massive” in August, “much less toxic” on December 28. The Wastes: “radiation AND pollution” in September; on December 28 you gave them radiation and heavy metals, and gave the pollution to the Warscar.",
+   "why": "Your words differ. The Rust Cathedral: “massive” in the record of the August ruling (the word is the record's), “much less toxic” on December 28. The Wastes: “radiation AND pollution” in September; on December 28 you gave them radiation and heavy metals, and gave the pollution to the Warscar.",
    "a": "The Warscar heavily; the Rust Cathedral lightly, with a thin fading edge; and the Gaping Doom, where the waste is dumped. All else is clean.",
    "others": [
     "The same, and the Wastes too: 600 tiles more.",
@@ -2465,7 +2465,7 @@
    "name": "Rings on the dark side",
    "ask": "May the dark side keep its rings?",
    "why": "The Blue Desert and the Sleeping Ice lie almost as rings round the Auroral Umbra. You asked for no “bullseye world”, and later you said of the Umbra “look at the painted worldmap”.",
-   "a": "Yes. These three keep their shape. Only the dark Wastes round them change.",
+   "a": "Yes. The Umbra and the Blue Desert stay as they are. The Sleeping Ice takes 160 more tiles, nearly all from the dark Wastes.",
    "others": [
     "No. Tongues of ice and blue desert break into each other, about 500 tiles."
    ]
