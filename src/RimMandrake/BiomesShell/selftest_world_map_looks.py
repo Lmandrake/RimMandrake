@@ -52,6 +52,7 @@ def load():
     f["sheets"] = read(SHEETS)
     f["touch"] = read(colours.TOUCH)
     f["manifest"] = read(os.path.join(RM, "Biomes.compose.json"))
+    f["composer"] = read(biomes_compose.__file__)
     return f
 
 
@@ -385,11 +386,45 @@ def t_only_the_chosen_look_is_loaded(f):
         bad.append("today's look does not free the look before it")
     if "ContentFinder" in bare(cs) + bare(f[PATHS]):
         bad.append("a look asks the game's own store of pictures, which holds every look")
-    return bad
+    return bad + looks_under_textures(f)
 
 
-def ship(f, tmp, pictures):
-    """The composer run on this table, this manifest and a small tree of pictures."""
+def looks_under_textures(f):
+    """The composer's whole build, as the deploy runs it, on a small tree: no picture of a look lands in a Textures/ folder."""
+    composer = types.ModuleType("composer_under_check")
+    composer.__file__ = biomes_compose.__file__
+    exec(compile(f["composer"], composer.__file__, "exec"), composer.__dict__)
+    import deploy_custom_mods
+    m = json.loads(f["manifest"])
+    with tempfile.TemporaryDirectory() as tmp:
+        src, shell = small_tree(f, tmp, ("Orbit/Hills.dds",))
+        # one ordinary part, and the shell's own folder if the manifest joins it as a part too
+        parts = [{"key": "Plain", "source": "Plain", "wave": 0, "label": "Plain"}] + [e for e in m["entries"] if e["source"] == shell["source"]]
+        files = {os.path.join("RimMandrake", "Plain", "Textures", "Things", "ordinary.png"): "",
+                 composer.MANIFEST_REL: json.dumps(dict(m, entries=parts))}
+        files.update({os.path.join("RimMandrake", e["source"], "About", "About.xml"):
+                      "<ModMetaData><packageId>check.%s</packageId><name>%s</name></ModMetaData>" % (e["key"], e["key"]) for e in parts})
+        files.update({os.path.join("RimMandrake", shell["source"], "Assemblies", dll): "" for dll in shell["assemblies"]})
+        for rel, text in files.items():
+            os.makedirs(os.path.dirname(os.path.join(src, rel)), exist_ok=True)
+            with open(os.path.join(src, rel), "w", encoding="utf-8") as fh:
+                fh.write(text)
+        try:
+            out = composer.build(src, deploy_custom_mods.tree, [], log=lambda *_: None)[1]
+        except composer.ComposeError as e:
+            return ["the composer does not build the small tree: %s" % e]
+        try:
+            have = [os.path.relpath(os.path.join(d, n), out).replace(os.sep, "/") for d, _, ns in os.walk(out) for n in ns]
+        finally:
+            shutil.rmtree(os.path.dirname(out), True)
+    bad = []
+    if not any(p.endswith("Textures/Things/ordinary.png") for p in have) or "WorldLooks/Orbit/Hills.dds" not in have:
+        bad.append("the built mod lacks the ordinary texture or the picture of the look: this check has gone blind (%s)" % sorted(have))
+    return bad + ["a picture of a look ships under Textures/: %s" % p for p in sorted(have) if "/World/Looks/" in "/" + p.partition("Textures/")[2]]
+
+
+def small_tree(f, tmp, pictures):
+    """A src tree with this table, this manifest's shell and pictures of looks -> (the tree, the shell)."""
     src = os.path.join(tmp, "src")
     home = os.path.join(src, "RimMandrake", "BiomesShell")
     shell = json.loads(f["manifest"])["shell"]
@@ -404,6 +439,12 @@ def ship(f, tmp, pictures):
         t = os.path.join(home, cfg["pictures"], p)
         os.makedirs(os.path.dirname(t), exist_ok=True)
         open(t, "w").close()
+    return src, shell
+
+
+def ship(f, tmp, pictures):
+    """The composer's step for the looks, run on a small tree."""
+    src, shell = small_tree(f, tmp, pictures)
     out = os.path.join(tmp, "out", "WorldLooks")
     biomes_compose.ship_world_looks(src, shell, out)
     return out
@@ -772,6 +813,9 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_colours_follow_the_game, "RM_WorldLookGround.frag.glsl", "vHigh.z * mist(p)", "0.5 * vHigh.z * mist(p)"),
     (t_only_the_chosen_look_is_loaded, LOOKS, "UnityEngine.Object.Destroy(p.tex)", "p.stats = null"),
     (t_only_the_chosen_look_is_loaded, LOOK, "if (!floor && look == null) RM_WorldLooks.Leave();", ""),
+    (t_only_the_chosen_look_is_loaded, "composer", 'if shell.get("world_looks"):\n',
+     'shutil.copytree(os.path.join(src_root, TIER_DIR, shell["source"], "Textures"), os.path.join(out, "Textures"))\n            if shell.get("world_looks"):\n'),
+    (t_only_the_chosen_look_is_loaded, "manifest", '"entries": [', '"entries": [{"key": "Shell", "source": "BiomesShell", "wave": 0, "label": "Shell"},'),
     (t_landforms_are_the_sheets, "sheets", '"cell": 3', '"cell": 16'),
     (t_landforms_are_the_sheets, "manifest", '"world_looks"', '"world_look"'),
     (t_one_mountain_stands_over_all, "looks", re.compile(r" *<summit [^/]*/>\n"), ""),
