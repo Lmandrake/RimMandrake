@@ -1,0 +1,1 @@
+A GLSL hash made of fract() can give two answers for the same lattice point at two call sites (the compiler contracts them differently), and the noise is then cut in a straight line that never moves. It showed in the game and not in the offline preview. Hash with uvec2 whole-number arithmetic (TerminalBiomes/1.7/Shaders/RM_WorldSeaNoise.glsl).

@@ -77,6 +77,17 @@ namespace RimMandrake.Biomes
         // (RM_WorldLook.glassBiomes). Its own switch, apart from the land swirls. Looks only. Applies at once.
         public static bool worldTwilightGlass = true;
 
+        // THE SCALD BOILS, THE GREY SEA IS MILK (RM_WorldSeaLooks.cs, his words of 2026-12-29). Each off until he has seen it.
+        // The strengths need no redraw. Looks only. Applies at once. RimWorld 1.7 only.
+        public static bool worldScaldBoils = false;
+        public static float worldScaldSteam = 1f;
+        public static bool worldGreyMilk = false;
+        public static float worldGreyMilkStrength = 1f;
+
+        // SEA FACES (RM_WorldTerrainShader): each sea shows the face he picked on 2026-10-24. RimWorld 1.7's own ocean shader mixes
+        // every sea of -320 m and deeper to one flat navy, and all four lie at -350 m. Looks only. Applies at once.
+        public static bool worldSeaFaces = true;
+
         // BIOME DECALS (WORLD_DECALS_BUILD_ATLAS_PIPELINE_ONCE): 2-3 small glyphs per flat land tile from the biome's own atlas
         // (World/Decals/<defName>), fading out as the camera rises past mid zoom (RM_WorldDecals.cs). Looks only. Applies at once.
         public static bool worldBiomeDecals = true;
@@ -117,6 +128,11 @@ namespace RimMandrake.Biomes
             worldBiomeSwirls = true;
             worldChillUnlit = true;
             worldTwilightGlass = true;
+            worldScaldBoils = false;
+            worldScaldSteam = 1f;
+            worldGreyMilk = false;
+            worldGreyMilkStrength = 1f;
+            worldSeaFaces = true;
             worldBiomeDecals = true;
             worldSoftHills = true;
             worldSunPeaks = true;
@@ -155,6 +171,11 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref worldBiomeSwirls, "worldBiomeSwirls", true);
             Scribe_Values.Look(ref worldChillUnlit, "worldChillUnlit", true);
             Scribe_Values.Look(ref worldTwilightGlass, "worldTwilightGlass", true);
+            Scribe_Values.Look(ref worldScaldBoils, "worldScaldBoils", false);
+            Scribe_Values.Look(ref worldScaldSteam, "worldScaldSteam", 1f);
+            Scribe_Values.Look(ref worldGreyMilk, "worldGreyMilk", false);
+            Scribe_Values.Look(ref worldGreyMilkStrength, "worldGreyMilkStrength", 1f);
+            Scribe_Values.Look(ref worldSeaFaces, "worldSeaFaces", true);
             Scribe_Values.Look(ref worldBiomeDecals, "worldBiomeDecals", true);
             Scribe_Values.Look(ref worldSoftHills, "worldSoftHills", true);
             Scribe_Values.Look(ref worldSunPeaks, "worldSunPeaks", true);
@@ -233,6 +254,7 @@ namespace RimMandrake.Biomes
             if (worldLookShown != WorldLookKey())
             {
                 worldLookShown = WorldLookKey();
+                RM_WorldTerrainShader.ApplySeaFaces();
                 if (Current.ProgramState == ProgramState.Playing) Find.World?.renderer?.SetAllLayersDirty();
             }
             if (RM_WorldLook.hillsApplied != RM_BiomesSettings.worldSoftHills) RM_WorldLook.ApplyHills("settings changed");
@@ -254,7 +276,8 @@ namespace RimMandrake.Biomes
         static string WorldLookKey() => RM_BiomesSettings.worldBorderBlend + "/" + RM_BiomesSettings.worldSeaDepth + "/"
             + RM_BiomesSettings.worldSeabedShading + "/"
             + RM_BiomesSettings.worldBiomeSwirls + "/" + RM_BiomesSettings.worldBiomeDecals + "/"
-            + RM_BiomesSettings.worldChillUnlit + "/" + RM_BiomesSettings.worldTwilightGlass;
+            + RM_BiomesSettings.worldChillUnlit + "/" + RM_BiomesSettings.worldTwilightGlass + "/"
+            + RM_BiomesSettings.worldScaldBoils + "/" + RM_BiomesSettings.worldGreyMilk + "/" + RM_BiomesSettings.worldSeaFaces;
         bool peaksShown = true;
 
         // MOD_OPTIONS_RETROFIT_1: per-entry toggles live in the Scribed RM_BiomesSettings.enabled dictionary (absent key = on).
@@ -350,7 +373,7 @@ namespace RimMandrake.Biomes
             }
 
             if (string.IsNullOrWhiteSpace(searchQuery)
-                || RimMandrake.Shared.SettingsKitCore.Matches("world map planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass", searchQuery))
+                || RimMandrake.Shared.SettingsKitCore.Matches("world map planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces", searchQuery))
             {
                 list.CheckboxLabeled("Planet: soft borders between biomes [now]", ref RM_BiomesSettings.worldBorderBlend,
                     "On the world map, the edge between two land biomes fades over half a tile on each side instead of "
@@ -374,6 +397,26 @@ namespace RimMandrake.Biomes
                     "On the world map, the whole Twilight Sea carries soft panes of coloured light, the stained-glass layer of "
                     + "life just under its surface. The water's ripple shows through it.\n\nLooks only. Default: on. Takes "
                     + "effect at once (the planet redraws).");
+                list.CheckboxLabeled("Planet: each sea shows its own face [now]", ref RM_BiomesSettings.worldSeaFaces,
+                    "On the world map, each of our four seas shows its own painted water: teal for the Scald, pale slate for the Grey "
+                    + "Sea, rich blue for the Twilight Sea, near black for The Chill. Off: RimWorld 1.7's own depth colour, one flat "
+                    + "navy on all four.\n\nLooks only. Default: on. Takes effect at once (the planet redraws).");
+                list.CheckboxLabeled("Planet: the Scald boils [now]", ref RM_BiomesSettings.worldScaldBoils,
+                    "On the world map, the Scald boils: water wells up, bubbles swell and burst, foam gathers, and white steam drifts "
+                    + "over the sea and its shore. Calm at the margin, wild over the deep. It moves while the game is paused "
+                    + "too.\n\nLooks only. Default: off. Takes effect at once (the planet redraws). Needs RimWorld 1.7.");
+                if (RM_BiomesSettings.worldScaldBoils)
+                    RM_BiomesSettings.worldScaldSteam = list.SliderLabeled("    Steam over the Scald: "
+                        + RM_BiomesSettings.worldScaldSteam.ToStringPercent() + " (default 100%)", RM_BiomesSettings.worldScaldSteam, 0f, 1f, 0.5f,
+                        "How thick the steam is. 0% leaves the boiling water bare. Takes effect at once.");
+                list.CheckboxLabeled("Planet: the Grey Sea is milky, with crystals [now]", ref RM_BiomesSettings.worldGreyMilk,
+                    "On the world map, the Grey Sea is pale with salt: white banks hang in the water, salt crystals show through where "
+                    + "it clears, and a cracked white crust lies along the shore. It is nearly still.\n\nLooks only. Default: off. "
+                    + "Takes effect at once (the planet redraws). Needs RimWorld 1.7.");
+                if (RM_BiomesSettings.worldGreyMilk)
+                    RM_BiomesSettings.worldGreyMilkStrength = list.SliderLabeled("    Milk in the Grey Sea: "
+                        + RM_BiomesSettings.worldGreyMilkStrength.ToStringPercent() + " (default 100%)", RM_BiomesSettings.worldGreyMilkStrength, 0.2f, 1f, 0.5f,
+                        "How strongly the salt covers the plain water of the sea. Takes effect at once.");
                 list.CheckboxLabeled("Planet: biome decals [now]", ref RM_BiomesSettings.worldBiomeDecals,
                     "On the world map, flat land carries two or three small drawn marks per tile (dunes, shrubs, stones... "
                     + "taken from each biome's own look), so a region reads at a glance when you zoom in. They fade out as "

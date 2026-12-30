@@ -39,12 +39,13 @@ namespace RimMandrake.Biomes
                 // material. Vanilla gives WorldOcean to Ocean/Lake by def identity only, so every
                 // sea of ours drew as flat land: WorldTerrain, and the terrain layer clamps any
                 // non-ocean vertex below 0 m to 0 m, throwing the -350 m depth away. Seen in game
-                // as the grey Grey Sea. The vanilla WorldOcean shader ignores UV0/depth (measured live 2026-10-20), so shore/deep tinting comes from our two coloured overlay layers in RM_WorldLook.cs.
+                // as the grey Grey Sea. Shore and deep tinting come from our two coloured films in RM_WorldLook.cs.
                 if (b.isWaterBiome)
                 {
                     Material w = new Material(WorldMaterials.WorldOcean);
                     w.mainTexture = ContentFinder<Texture2D>.Get(b.texture);
                     cached.SetValue(b, w);
+                    Seas.Add(w);
                     water.Add(b.defName);
                     continue;
                 }
@@ -54,10 +55,27 @@ namespace RimMandrake.Biomes
                 cached.SetValue(b, m);
                 swapped.Add(b.defName);
             }
+            ApplySeaFaces();
             if (swapped.Count > 0)
                 Log.Message("[RimMandrake.Biomes] world terrain shader on " + swapped.Count + " no-road/no-river biomes: " + string.Join(", ", swapped));
             if (water.Count > 0)
                 Log.Message("[RimMandrake.Biomes] world ocean shader on " + water.Count + " water biomes: " + string.Join(", ", water));
+        }
+
+        // SEA FACES (2026-12-29). RimWorld 1.6's WorldOcean took no depth (measured live 2026-10-20). 1.7's does: it mixes the face with one
+        // navy by the depth of the tile, whole at -320 m, and every sea tile of ours lies at -350 m, so all four faces were gone.
+        // RM_WorldSeaFace is the same shader without the depth.
+        static readonly List<Material> Seas = new List<Material>();
+
+        public static void ApplySeaFaces()
+        {
+            Shader face = RM_BiomesSettings.worldSeaFaces ? RM_WorldSeaLooks.Ours("RM_WorldSeaFace") : null;
+            foreach (Material m in Seas)
+            {
+                int queue = m.renderQueue;
+                m.shader = face ?? ShaderDatabase.WorldOcean;
+                m.renderQueue = queue;                  // a new shader brings its own queue
+            }
         }
 
         static bool IsOurs(string n)

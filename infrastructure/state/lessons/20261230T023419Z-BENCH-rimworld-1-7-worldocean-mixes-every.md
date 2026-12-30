@@ -1,0 +1,1 @@
+RimWorld 1.7 WorldOcean mixes every sea's own texture into one flat navy by tile depth (full at -320 m; 1.6 ignored depth), so a sea biome's worldTexture is invisible at -350 m. A look approved on 1.6 must be looked at again on 1.7.

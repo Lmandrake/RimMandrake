@@ -24,7 +24,7 @@ namespace RimMandrake.Biomes
     //    the same seen from either side and the border becomes a gradient (the map's own terrain-edge fade, done the
     //    pollution layer's way: WorldDrawLayer_Pollution draws per-tile polygons with vertex alpha and uv = position*0.1).
     //    Water tiles take no part: coasts belong to the ocean shader.
-    // 2. SEA SHADING. Seas draw as one flat colour (the WorldOcean shader takes no depth; see BuildSea). Each water tile
+    // 2. SEA SHADING. Seas draw as one flat colour (see BuildSea). Each water tile
     //    gets a pale shore film fading out from the coast and a dark deep film fading in away from it, coloured by
     //    distance to the coast. Tile elevations are not touched; no texture carries depth.
     //
@@ -98,8 +98,9 @@ namespace RimMandrake.Biomes
             try
             {
                 MethodInfo target = AccessTools.Method(typeof(WorldDrawLayer_Terrain), "Regenerate");
-                new Harmony("mandrake.rm.biomes.worldlook").Patch(target,
-                    postfix: new HarmonyMethod(typeof(RM_WorldLook), nameof(RegeneratePostfix)));
+                var harmony = new Harmony("mandrake.rm.biomes.worldlook");
+                harmony.Patch(target, postfix: new HarmonyMethod(typeof(RM_WorldLook), nameof(RegeneratePostfix)));
+                RM_WorldSeaLooks.Patch(harmony);
             }
             catch (Exception e)
             {
@@ -175,6 +176,8 @@ namespace RimMandrake.Biomes
                     if (RM_BiomesSettings.worldBorderBlend) sb.Append(" ").Append(BuildBlend(layer, mine));
                     if (RM_BiomesSettings.worldBiomeSwirls) sb.Append(" ").Append(BuildSwirls(layer, mine, swirlBiomes, false, "swirls"));
                     if (RM_BiomesSettings.worldTwilightGlass) sb.Append(" ").Append(BuildSwirls(layer, mine, glassBiomes, true, "glass"));
+                    if (RM_BiomesSettings.worldScaldBoils) sb.Append(" ").Append(RM_WorldSeaLooks.BuildScald(layer.planetLayer, mine));
+                    if (RM_BiomesSettings.worldGreyMilk) sb.Append(" ").Append(RM_WorldSeaLooks.BuildGrey(layer.planetLayer, mine));
                     if (RM_BiomesSettings.worldBiomeDecals) sb.Append(" ").Append(RM_WorldDecals.Build(layer, mine));
                 }
                 var subs = SubMeshes(layer);
@@ -213,14 +216,14 @@ namespace RimMandrake.Biomes
         }
 
         // ---------------------------------------------------------------- sea shading
-        // MEASURED 2026-10-20: the WorldOcean shader ignores UV0 (Custom/WorldOcean has only _MainTex and _MacroTex; a sea
+        // MEASURED 2026-10-20 ON RIMWORLD 1.6 (1.7 reads UV0.y as depth: RM_WorldTerrainShader, sea faces): the WorldOcean shader ignores UV0 (Custom/WorldOcean has only _MainTex and _MacroTex; a sea
         // re-fed depths from 0 to -100000 m drew byte-identical pixels), so depth cannot be given to it. Instead each water
         // tile is drawn again twice on a lit transparent overlay over a white texture: a pale shore film whose alpha falls
         // off over seaShoreTiles from the coast, and a dark deep film whose alpha rises over seaDeepTiles.
         /// <summary>The water tiles of a layer (by isWater), the corners they share with dry tiles (the coast), one tile
         /// spacing measured from the water tiles themselves, and the distance of a point to the coast in tile spacings
         /// (capped at maxTiles). Null when the layer has no water tile. Shared by the sea films and the sea-floor view.</summary>
-        sealed class CoastField
+        public sealed class CoastField
         {
             public List<int> water;
             public HashSet<Vector3> coast;
@@ -228,7 +231,7 @@ namespace RimMandrake.Biomes
             public System.Func<Vector3, float> distTiles;
         }
 
-        static CoastField BuildCoastField(PlanetLayer pl, System.Func<int, bool> isWater, float maxTiles)
+        public static CoastField BuildCoastField(PlanetLayer pl, System.Func<int, bool> isWater, float maxTiles)
         {
             var verts = new List<Vector3>();
             var nbs = new List<PlanetTile>();
@@ -663,7 +666,7 @@ namespace RimMandrake.Biomes
                    + ", " + sw.ElapsedMilliseconds + " ms";
         }
 
-        static void Tri(LayerSubMesh sm, int a, int b, int c, Vector3 center, float windSign)
+        public static void Tri(LayerSubMesh sm, int a, int b, int c, Vector3 center, float windSign)
         {
             // order (c, b, a) like vanilla, then flip if the facing differs from vanilla's
             Vector3 pa = sm.verts[a], pb = sm.verts[b], pc = sm.verts[c];
@@ -691,7 +694,8 @@ namespace RimMandrake.Biomes
         // ---------------------------------------------------------------- bridge helpers (jawa/static_call)
         public static string Set(string key, string value)
         {
-            FieldInfo f = typeof(RM_WorldLook).GetField(key, BindingFlags.Static | BindingFlags.Public);
+            FieldInfo f = typeof(RM_WorldLook).GetField(key, BindingFlags.Static | BindingFlags.Public)
+                          ?? typeof(RM_WorldSeaLooks).GetField(key, BindingFlags.Static | BindingFlags.Public);
             if (f == null) return "no field " + key;
             object v = f.FieldType == typeof(float) ? (object)float.Parse(value, System.Globalization.CultureInfo.InvariantCulture)
                      : f.FieldType == typeof(int) ? int.Parse(value)
@@ -705,6 +709,7 @@ namespace RimMandrake.Biomes
             BlendMats.Clear();
             FlatMats.Clear();
             SwirlMats.Clear();
+            RM_WorldSeaLooks.Forget();
             // every built layer still draws with the destroyed Materials: redraw them all, the sea-floor layer included
             // (jawa/world_commit regenerates the surface layer only, so the floor would keep them until its next redraw)
             if (Current.ProgramState == ProgramState.Playing) Find.World?.renderer?.SetAllLayersDirty();
@@ -718,7 +723,9 @@ namespace RimMandrake.Biomes
                 if (f.Name != "lastInfo") sb.Append(" | ").Append(f.Name).Append('=').Append(f.GetValue(null));
             sb.Append(" | blend=").Append(RM_BiomesSettings.worldBorderBlend).Append(" seaDepth=").Append(RM_BiomesSettings.worldSeaDepth)
               .Append(" swirls=").Append(RM_BiomesSettings.worldBiomeSwirls).Append(" decals=").Append(RM_BiomesSettings.worldBiomeDecals)
-              .Append(" chillUnlit=").Append(RM_BiomesSettings.worldChillUnlit).Append(" glass=").Append(RM_BiomesSettings.worldTwilightGlass);
+              .Append(" chillUnlit=").Append(RM_BiomesSettings.worldChillUnlit).Append(" glass=").Append(RM_BiomesSettings.worldTwilightGlass)
+              .Append(" boil=").Append(RM_BiomesSettings.worldScaldBoils).Append(" milk=").Append(RM_BiomesSettings.worldGreyMilk)
+              .Append(" seaFaces=").Append(RM_BiomesSettings.worldSeaFaces);
             return sb.ToString();
         }
 
