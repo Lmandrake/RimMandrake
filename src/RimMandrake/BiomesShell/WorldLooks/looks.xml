@@ -60,15 +60,15 @@
     <water def="RM_TheChill" colour="9,13,20"/>
   </look>
   <look key="LowSun" label="Low sun" blurb="The same ground in the last light: long shade, warm slopes and thin dust.">
-    <ground ragged="2.0" bite="0.6" crisp="2.1" patches="0.13" sharp="0.8" detail="0.5" tiles="9.5"/>
+    <ground ragged="2.0" bite="0.6" crisp="2.1" patches="0.13" sharp="0.8" detail="0.3" tiles="9.5"/>
     <relief heightShare="0.75" strength="0.97" start="0.1" full="0.62" woodsShade="1.0" crest="0.45" rockBite="1.6" rockCrisp="2.2" groundTone="0.35"/>
-    <hills tiles="15" h1="0.36" h2="0.85" h3="0.7" h4="0.6" h5="0.5" bareInWoods="0"/>
-    <mountains tiles="19" h2="0.1" h3="0.75" h4="1.1" h5="1.2" bareInWoods="1"/>
+    <hills tiles="17" h1="0.36" h2="0.85" h3="0.7" h4="0.6" h5="0.5" bareInWoods="0"/>
+    <mountains tiles="22" h2="0.1" h3="0.75" h4="1.1" h5="1.2" bareInWoods="1"/>
     <foot colour="18,20,48" strength="0.55" far="0.3" level="5"/>
     <dust colour="224,158,100" strength="0.45" flat="1" small="0.75" high="0.3"/>
     <coast start="0.27" ragged="0.5" width="0.16" beach="236,180,120" strength="0.55"/>
-    <grade saturation="1.0" contrast="1.04" lift="0.03" gain="1.07" cast="1.18,0.98,0.80" dark="0.50,0.84,1.75" depth="1.42"/>
-    <sea near="36,82,104" nearCover="0.82" deep="15,30,60" deepCover="0.94" surf="236,196,150" surfStrength="0.42" swell="0.2" reach="0.12" waves="0.25" glint="255,190,110" glintStrength="1.0" graded="0"/>
+    <grade saturation="0.92" contrast="1.05" lift="0.03" gain="1.07" cast="1.14,0.98,0.85" dark="0.62,0.88,1.5" depth="1.42"/>
+    <sea near="22,52,82" nearCover="0.82" deep="15,30,60" deepCover="0.94" surf="236,196,150" surfStrength="0.42" swell="0.2" reach="0.12" waves="0.25" glint="255,190,110" glintStrength="1.0" graded="0"/>
     <landforms size="0.72" strength="0.9" gain="0.85" tint="0.4" blend="0.3" cutFrom="150" cutTo="250"/>
     <rivers bend="0.1" wander="0.14" vary="0.16" middle="0.22" strength="0.94" soft="0.008" bank="20,22,34" bankStrength="0.55" bankWidth="0.045" graded="0" colour="44,80,116">
       <kind def="Creek" width="0.055"/>
@@ -95,7 +95,7 @@
     <biome def="RM_Contagion" rock="158,70,54" rockMix="0.88"/>
     <biome def="RM_GelatinousSlime" colour="131,146,76"/>
     <biome def="RM_TheRot" colour="102,79,103"/>
-    <biome def="RM_FloodedCanyon" colour="158,122,100"/>
+    <biome def="RM_FloodedCanyon" tint="150,116,94" mix="0.85" rock="142,122,108" rockMix="0.85" colour="158,122,100"/>
     <biome def="RM_WeepingStones" colour="158,144,126" rock="146,126,104" rockMix="0.7"/>
     <biome def="RM_Wastes" colour="170,152,136" rock="156,138,118" rockMix="0.6"/>
     <biome def="RM_Pyrelands" colour="156,116,80"/>
