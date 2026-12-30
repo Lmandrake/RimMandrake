@@ -234,11 +234,12 @@ def waiting(lock_path):
 
 
 def ahead(lock_path, mine=None):
-    """-> the record of the first live ticket that stands before `mine` (every live ticket, when `mine` is None), or None."""
+    """-> the record of the first live ticket that stands before `mine` (every live ticket, when `mine` is None), or None.
+    A waiter that may not take this game now (`refused` on its ticket, `wait` keeps it true) stands before nobody."""
     for tid, rec in live_tickets(lock_path):
         if mine is not None and tid >= mine:
             return None
-        if tid != mine:
+        if tid != mine and not rec.get("refused"):
             return dict(rec, id=tid)
     return None
 
@@ -591,6 +592,13 @@ def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, despite=
                 return got
             if state["signal"]:
                 raise _Stopped()
+            for a in tried:     # an old companion never frees by itself: those behind may pass until its REPAIR
+                name = a.get("game")
+                mine = _read_ticket(os.path.join(queue_dir(paths[name]), tids[name] + ".json")) if name in tids else None
+                if mine:
+                    why = "OLD COMPANION" if a.get("code") == gl.EX_OLD else None
+                    if mine.get("refused") != why:
+                        enqueue(paths[name], tids[name], dict(recs[name], refused=why) if why else recs[name])
             code = refusal_code(tried)
             blind = bool(tried) and all(a.get("code") in (gl.EX_BLIND, gl.EX_OLD) for a in tried)
             blind_since = (blind_since or time.time()) if blind and all_local else None

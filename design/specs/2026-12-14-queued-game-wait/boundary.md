@@ -130,6 +130,10 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
 - **a-waiter-that-can-claim-nothing-gives-the-front-of-the-line-up.** Every wanted game read COULD NOT LOOK or OLD COMPANION
   for `BLIND_END_S` (60 s): it ends with the cause and keeps its place. (LanternDeeps and TheRot sat so at the front of a free
   game for 35 and 100 minutes on 2026-12-22.)
+- **a-waiter-that-may-not-take-a-free-game-lets-the-next-one-take-it.** While the companion of a game is old for a waiter, its ticket there
+  says `refused`, and it stands before nobody. It keeps its place, waits for its other games, and is first again once the companion is
+  repaired. (Steve1 stood free for 15 minutes on 2026-12-30 with six runs in line: the first wanted any game, its other games were
+  held, so it neither took Steve1 nor ended.)
 - **a-stopped-wait-never-leaves-a-claim.** A claim that lands as the stop comes is released.
 - **a-stopped-wait-with-no-reader-never-exits-0.**
 - **the-shared-wsl-relay-is-no-ones-process-tree.** WSL's relay, its session leader and the tmux server are ancestors of every

@@ -925,6 +925,57 @@ def t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up():
     kill(w3)
 
 
+def t_a_waiter_that_may_not_take_a_free_game_lets_the_next_one_take_it():
+    """Steve1, 2026-12-30: free from 10:30 to 10:45 PST with six runs in its queue. The first of them wanted any game; Steve1's
+    companion was old for it and its other games were held, so it neither took Steve1 nor ended, and nobody behind it could."""
+    bx, _far = world()
+    ha, hb = hold(bx, "a"), hold(bx, "b")
+    w1 = sleeper()
+    first = spawn(as_job(bx, "SOLO: One review", RM_COMPANION_DLL_B=os.path.join(bx.d, "missing.dll")), w1,
+                  "wait", "--any", "--machine", "archmagi", "--for", "any game", "--poll", "0.3")
+    until(lambda: tickets(bx.b))
+    until(lambda: select.select([first.stderr], [], [], 0)[0])
+    w2 = sleeper()
+    second = spawn(as_job(bx, "SOLO: Two review"), w2, "wait", "b", "--for", "behind", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    kill(hb)
+    rc, out, err = finish(second, 15)
+    check(rc == 0 and bx.lock(bx.b)["identity"]["pid"] == w2.pid,
+          "the run behind a waiter whose companion check refuses the free game takes it", (rc, out, err))
+    check(first.poll() is None and len(tickets(bx.b)) == 1, "the refused waiter waits on, with its place", (first.poll(), tickets(bx.b)))
+    kill(ha)
+    rc, out, err = finish(first, 15)
+    check(rc == 0 and "ArchBig" in out, "it takes another wanted game once that is free", (rc, out, err))
+    kill(w1)
+    kill(w2)
+    # STAYS GREEN: a waiter that may take the game keeps the front, and gets it back when its refusal ends
+    bx2, _far = world()
+    ha2, hb2 = hold(bx2, "a"), hold(bx2, "b")
+    w3, w4 = sleeper(), sleeper()
+    third = spawn(as_job(bx2, "SOLO: Three review"), w3, "wait", "--any", "--machine", "archmagi", "--for", "any game", "--poll", "0.3")
+    until(lambda: tickets(bx2.b))
+    until(lambda: select.select([third.stderr], [], [], 0)[0])
+    fourth = spawn(as_job(bx2, "SOLO: Four review"), w4, "wait", "b", "--for", "behind", "--poll", "0.3")
+    until(lambda: len(tickets(bx2.b)) == 2)
+    path = os.path.join(bx2.b + ".queue", tickets(bx2.b)[0])
+    with open(path, encoding="utf-8") as f:
+        rec = json.load(f)
+    with open(path + ".t", "w", encoding="utf-8") as f:
+        json.dump(dict(rec, refused="OLD COMPANION"), f)
+    os.replace(path + ".t", path)
+
+    def mark():
+        with open(path, encoding="utf-8") as f:
+            return json.load(f).get("refused")
+    until(lambda: mark() is None)
+    check(mark() is None, "a mark that no longer holds is taken off by its waiter", mark())
+    kill(hb2)
+    rc, out, err = finish(third, 15)
+    check(rc == 0 and bx2.lock(bx2.b)["identity"]["pid"] == w3.pid, "a waiter with no refusal is served first", (rc, out, err))
+    for x in (fourth, ha2, w3, w4):
+        kill(x)
+
+
 def t_a_stopped_wait_never_leaves_a_claim():
     """`timeout` reports 124 whatever its command says, so a claim that lands in the same moment as the stop would be a game
     held for a caller that was told it has none."""
@@ -1023,6 +1074,7 @@ def main():
         t_a_waiter_of_the_old_code_works_beside_the_new_code,
         t_a_job_that_gets_one_game_leaves_the_other_queue,
         t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up,
+        t_a_waiter_that_may_not_take_a_free_game_lets_the_next_one_take_it,
         t_a_stopped_wait_never_leaves_a_claim,
         t_a_stopped_wait_with_no_reader_never_exits_0,
         t_the_shared_wsl_relay_is_no_ones_process_tree,
