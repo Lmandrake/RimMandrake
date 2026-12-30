@@ -667,3 +667,41 @@ The user, in the Monolith session, about 4:25 PM PST: "I would also like you to 
 - It hands over HanSolo `concepts/WholeGame/creature_scale/`: `creature_scale.csv`/`.json` (every race of the game, about 1082 in the 2026-12-27 capture [measured]: body size, draw size, their ratio, food per day, health, damage, armour, mass and the rest, with sources), `COLUMNS.md`, `REPORT.md`, `look.html`, `creature_scale.py`. It gathers only; it mends nothing.
 - **For the Archmagi biome pass:** food per day for each creature is a column of its own; `REPORT.md` says which food numbers can be taken as they stand. A milestone lands here when the first datafile stands. To tell the job something, write a note in its `inbox/` (over ssh) or add a line to the job page.
 - Job 4 (ALIGNMENT) still runs beside it.
+
+## ALIGNMENT: done, 2026-12-29 5:35 PM PST
+
+HanSolo main `12ac2f78e`, `concepts/WholeGame/alignment/`. Two fresh Opus attacks are answered in `ATTACK.md`; two reader rounds are in `READERS.md`. No game loaded any patch, and nothing went into a mod on main.
+- **The instrument** [measured]. `python3 alignment.py build --capture <capture>` runs in 7.7 minutes, and a second build is the same byte for byte. `check` is green: it redraws both pages from the tables and holds every graph against its table. `check --selftest` plants 27 faults and sees 27, and the attackers' own 21 plants all go red. `diff` names each row that crossed its band, and why.
+- **The second attack's main repairs:**
+  - The stun bolt's knockout is now modelled: one hit downs any flesh for about 125 s, whatever its size [read in the decompile and the capture, not seen in a game].
+  - The sea floors hold 13 to 51 times the animals of their seas, from mod code the paper model does not model [measured].
+  - The skerrel was an outlier of the model, not of the game.
+- `MENDS.md` ranks the ten worst faults with their owners. One mend is ready as a diff: PEOPLES_AND_FAITHS drops the two operations that THREAT_AND_PROGRESS also writes.
+
+### FOR THE USER: THE ALIGNMENT PAGE
+
+**Open** HanSolo `concepts/WholeGame/alignment/look.html`. It holds the whole game at a glance (17 ratios on one log axis with bands), 15 canonical graphs, what is out of line (worst first), what is meant to be out, and the yardsticks. More graphs are in `more.html`. Every number is marked measured, simulated or guess.
+
+**The three things most out of line**
+1. **35 beasts become immune to the E-11 after the patches, 9 of them small** [simulated]. A crispling of size 0.4 falls to 3 bolts today and never after. The cause is the heat-born hide with the great-hide rule.
+2. **The trader's purse, not the work, decides what a Jawa-day earns** [simulated, guess]. Crafting, hunting and the water run all reach the cap of about 40 silver. Salvage, the clan's own trade, earns 20.
+3. **The land** [measured, 400 maps made by the game]. 7 biomes grow nothing their grazers eat. 2 landable biomes hold no animal on any of 10 maps, and 25 never show a giant. The sea floors teem.
+
+**Gaps closed:**
+- The fight simulator now models ion, EMP and stun on beasts, droids, mechanoids and vehicles, the stun knockout included.
+- The 92 of 103 is explained: chance for 10 cells (an exact simulator fails as often, p 0.80). The krayt slow-blast cell is not chance, and its cause is not found. The bar did not move.
+- All 859 beast classes are checked against their text; 161 differ.
+- `validate_patch.py` ran on all six branches: 0 errors on five, and 60 on the kits from an old capture. The branches overlap on 2 fields.
+- The real maps are in.
+
+**Gaps not closed:**
+- The hunting model passes the base game's biomes only with vanilla beasts. Wild animals never breed in 1.7, so the law's "dies out" check cannot pass.
+- The rancor's health, repeater stopping power, quality into hit points, armour wear and the rind coat are untouched: they need C# or the balance law.
+- The kits' 10 empty tiers and the Empire's Royalty guards are untouched.
+- The ship's research part needs C#.
+
+**Questions of taste, each with my pick**
+1. Should a small heat-born beast (crispling, lava snail) be bolt-proof? **Pick: no.** A rifle should hurt anything the size of a dog; keep bolt-proofing for great hides.
+2. Should the trader's purse cap a day's work? **Pick: yes, and raise salvage to the cap.** The scavenger clan's own trade should pay as well as any.
+3. Should the sea floors teem 13 to 51 times their seas? **Pick: about 3 times.** A dive should feel richer than the surface, not like a different game.
+4. Is the ship's research curve right (a tenth of the clan's research by day 60, half by day 218)? **Pick: yes, as drawn.**
