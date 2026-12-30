@@ -1,0 +1,2 @@
+deploy_custom_mods.py --mod FlowWorks to ArchBig overwrites the HanSolo builder's newer FlowWorks with older repo code while that build is unlanded: on 2026-12-29 the repo read modVersion 1.0.0 but lacked Defs/Still, Steam, WallCoat and more, and ArchBig held the builder's 0.5.3 (walk save WALK_FlowWorks_4signed_0.5.2 needs it); the version number does not show which is newer and the def guard reads clean. Before deploying FlowWorks, compare the installed modVersion and Defs folders with runs/FlowWorks-*/mod/FlowWorks in ~/hansolo.
+home: skills/rimworld-deploy
