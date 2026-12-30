@@ -87,11 +87,14 @@ def main():
                 while not loaded():
                     if time.time() > end:
                         raise G.GameSays("the save %s did not load in %d s" % (name, LOAD_S))
-                    time.sleep(2)
+                    time.sleep(2)   # wait-for: the save is loaded
                 time.sleep(5)   # wait-for: the mods finish the work they put off to the first frames
                 return info()
 
+            before = g.call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="asteroidLine")["value"]
+
             def switch(on):
+                # restore-check: ok the try below ends in switch(before) on every path
                 g.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="asteroidLine", value=str(on))
 
             def play(ticks):
@@ -184,7 +187,7 @@ def main():
                     sorted(back.rows) == sorted(full.rows))
             finally:
                 g.to_menu()
-                switch(True)
+                switch(before)
     except G.GameSays as e:
         row("the game", str(e), None)
     word = "FAIL" if "FAIL" in rows else "UNMEASURED" if "UNMEASURED" in rows else "PASS"
