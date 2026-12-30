@@ -4,6 +4,7 @@
   moves-while-paused   the clock held at two times gives two pictures; held at one time it gives one picture.
   switch-acts-at-once  with the effect off the picture is the picture without effects, and no redraw of the planet is asked for.
   follows-the-tile     one bare land tile becomes the Forge: lava is drawn there; the tile is put back and the old picture comes back.
+  far-away-only        the clouds and the rings move far away, and are gone when the camera stands over the ground.
 
 It needs a game with pictures and a disposable save with our planet. It writes one tile and puts it back; the switches of the player come
 back at the end. The caller holds the game:
@@ -25,6 +26,7 @@ FX, SEA, WORLD = "RimMandrake.Biomes.RM_WorldEffects", "RimMandrake.Biomes.RM_Wo
 VIEWS = {   # effect: a biome of which the middle tile is looked at, camera altitude, two clock times. Quiet effects change little: LOW.
     "RM_FxLava": ("RM_TheForge", 135, 30, 60), "RM_FxAurora": ("RUT_Umbra", 200, 30, 45), "RM_FxGlow": ("RM_TheRot", 150, 30, 60),
     "RM_FxFire": ("RM_Pyrelands", 150, 30, 110), "RM_FxStorm": ("RM_Abyss", 190, 30, 90), "RM_FxSand": ("RM_Stillsand", 150, 30, 50)}
+FAR = {"RM_FxClouds": ("-50,10,1000", 30, 75), "RM_FxRings": ("-20,16,1200", 30, 75)}      # effect: longitude, latitude and distance; two clock times
 LOW = 0.35       # mean change of a pixel in the middle half, 0 to 255
 
 
@@ -79,6 +81,22 @@ def main():
                         seen >= LOW and moved >= LOW and still <= STILL)
                     row("switch-acts-at-once", "%s: off again %.2f" % (fx, change(bare, shot(fx + "_off_again", "none", t0), 0.5)),
                         change(bare, os.path.join(out, fx + "_off_again.png"), 0.5) <= STILL)
+
+                for fx, (far, t0, t1) in FAR.items():
+                    if not any(t.biome == "RM_TheScald" for t in tiles.values()):
+                        row("far-away-only", "%s: no tile of RM_TheScald on this planet" % fx, None)
+                        continue
+                    ask(FX, "Switch", "look", far)
+                    time.sleep(3)   # wait-for: the camera stops and the clouds are there
+                    bare, one = shot(fx + "_off", "none", t0), shot(fx + "_a", fx, t0)
+                    seen, moved = change(bare, one, 0.9), change(one, shot(fx + "_b", fx, t1), 0.9)
+                    ask(FX, "Switch", "look", ",".join(far.split(",")[:2] + ["200"]))
+                    time.sleep(3)   # wait-for: the camera stops and the clouds are gone
+                    shot(fx + "_near_off", "none", t0)
+                    time.sleep(1)   # wait-for: the clouds of the game, which come back for "none", thin away over the ground
+                    near = change(shot(fx + "_near_off", "none", t0), shot(fx + "_near", fx, t0), 0.9)
+                    row("far-away-only", "%s: drawn far away %.2f, %d s later %.2f, near the ground %.2f" % (fx, seen, t1 - t0, moved, near),
+                        seen >= LOW and moved >= LOW / 2 and near <= STILL)
 
                 forge_tiles = [i for i, t in tiles.items() if t.biome == "RM_TheForge"]
                 if not forge_tiles:

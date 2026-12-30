@@ -69,7 +69,8 @@ float fxThreads(vec3 wind, float wide, float stretch, float run, float bend)
 {
     float want = log2(max(wind.z / wide, 4.0)), low = floor(want), mixed = smoothstep(0.25, 0.75, want - low);
     float s = (wind.x - run) / (wide * stretch), turn = wind.y / 6.2832 + 0.5 + bend / wind.z;
-    float a = fxBelt(vec2(s, turn * exp2(low)), exp2(low)), b = fxBelt(vec2(s + 31.7, turn * exp2(low + 1.0) + 5.0), exp2(low + 1.0));
+    vec2 own = vec2(31.7, 5.0);                                                   // each count has its own place, or the threads are cut where low steps
+    float a = fxBelt(vec2(s, turn * exp2(low)) + own * low, exp2(low)), b = fxBelt(vec2(s, turn * exp2(low + 1.0)) + own * (low + 1.0), exp2(low + 1.0));
     return mix(a, b, mixed);
 }
 

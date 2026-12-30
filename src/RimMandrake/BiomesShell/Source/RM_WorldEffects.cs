@@ -13,18 +13,21 @@ namespace RimMandrake.Biomes
     /// <summary>One living effect of the world map: the tiles it lies on, its shader, its strength and its switch.</summary>
     public class RM_WorldEffectDef : Def
     {
-        public enum Shape { Ground, Stream, Towns }
+        public enum Shape { Ground, Stream, Towns, Sky, Rings }
         public class Tint { public string biome; public Color colour = Color.white; public float kind; }
 
         public int order;
         public Shape shape;
-        public List<string> biomes = new List<string>();     // Ground: where it lies. Stream: where it rises.
+        public List<string> biomes = new List<string>();     // Ground: where it lies. Stream: where it rises. Sky and Rings: a planet with none of them has neither.
         public List<string> goals = new List<string>();      // Stream: where it ends
         public List<string> mirrors = new List<string>();    // Ground: tiles that hold the effect once more, upside down
         public List<Tint> tints = new List<Tint>();
         public bool fromSun;                                 // the wind: away from the point under the sun, or toward it
         public int reach;                                    // Ground: tiles past the border that the mesh covers
         public int longest;                                  // Stream: tiles from source to goal
+        public bool clouds;                                  // Sky: it stands for the game's own clouds, and shows and fades as they do
+        public string picture;                               // a texture, given to the shader as _Clouds
+        public RM_WorldEffectDef with;                       // it has no switch of its own: it is on when this one is
         public string shader;                                // a ShaderDef
         public int queue = 3516;
         public float strength = 1f;
@@ -35,6 +38,7 @@ namespace RimMandrake.Biomes
             foreach (string e in base.ConfigErrors()) yield return e;
             if (shader.NullOrEmpty()) yield return "no shader";
             if (shape != Shape.Towns && biomes.Count == 0) yield return "no biomes";
+            if (with?.with != null) yield return "it goes with an effect that has no switch";
             if (shape == Shape.Stream && (goals.Count == 0 || longest <= 0)) yield return "a stream needs goals and longest";
         }
     }
@@ -49,6 +53,9 @@ namespace RimMandrake.Biomes
     public static class RM_WorldEffects
     {
         public static float lift = 0.06f;                    // over landforms (0.03); a flat triangle between tile centres dips 0.012
+        public static float skyLift = 0.9f;                  // clouds, and the shadow of the rings
+        public const float ringInner = 1.46f, ringOuter = 2.36f;      // in radii of the planet; the same numbers as in RM_WorldFxRings.glsl. The orbit of stations lies at 1.3.
+        public static float ringTilt = 26f, ringTurn = 35f;  // the way that stands upright on the rings: degrees from north, toward a point this far beside the sun
         public const int townRings = 3;                      // the lights of a town reach 2.5 tiles; three rings of tiles hold them
         public static string only;                           // a bridge session looks at this one effect (defName), whatever the switches say
 
@@ -61,15 +68,33 @@ namespace RimMandrake.Biomes
         static long townsDrawn;
         static float townsNext;
         static string lastBuild = "never built";
+        static readonly AccessTools.FieldRef<WorldDrawLayer_Clouds, float> gameCloudShare = AccessTools.FieldRefAccess<WorldDrawLayer_Clouds, float>("opacity");
+        static float cloudShare = 1f, cloudSpeed;            // how much of our clouds shows now
 
         public static List<RM_WorldEffectDef> All => DefDatabase<RM_WorldEffectDef>.AllDefsListForReading.OrderBy(d => d.order).ToList();
 
-        public static bool On(RM_WorldEffectDef d) => RM_BiomesSettings.worldEffects.TryGetValue(d.defName, out bool on) ? on : d.onByDefault;
+        public static bool On(RM_WorldEffectDef d) => d.with != null ? On(d.with) : RM_BiomesSettings.worldEffects.TryGetValue(d.defName, out bool on) ? on : d.onByDefault;
 
         public static void Patch(Harmony h)
         {
             h.Patch(AccessTools.Method(typeof(WorldRenderer), nameof(WorldRenderer.DrawWorldLayers)),
                 postfix: new HarmonyMethod(typeof(RM_WorldEffects), nameof(DrawPostfix)));
+            h.Patch(AccessTools.Method(typeof(WorldDrawLayer_Clouds), nameof(WorldDrawLayer_Clouds.Render)),
+                prefix: new HarmonyMethod(typeof(RM_WorldEffects), nameof(CloudsPrefix)));
+        }
+
+        static bool Shown(RM_WorldEffectDef d) => RM_BiomesSettings.worldEffectStrength > 0f && (only != null ? d.defName == only || d.with?.defName == only : On(d));
+
+        // Our clouds stand for the game's own, so only one of the two is drawn.
+        static bool CloudsPrefix(WorldDrawLayer_Clouds __instance)
+        {
+            if (!ground.TryGetTarget(out WorldDrawLayer_Terrain layer) || layer.planetLayer != __instance.planetLayer) return true;
+            foreach (KeyValuePair<RM_WorldEffectDef, Drawn> e in drawn) if (e.Key.clouds && e.Value.meshes.Count > 0 && Shown(e.Key))
+                {
+                    gameCloudShare(__instance) = cloudShare;   // so they come back as thick as ours were, and do not flash over the ground
+                    return false;
+                }
+            return true;
         }
 
         // ---------------------------------------------------------------- each drawn frame of the planet
@@ -80,12 +105,17 @@ namespace RimMandrake.Biomes
             if (!Find.WorldGrid.PlanetLayers.Values.Contains(layer.planetLayer)) return;                     // the ground of a world that was left
             float now = RM_WorldSeaLooks.Now;
             Vector3 at = layer.Position;
+            // as WorldDrawLayer_Clouds does: they show from orbit and behind other views, and thin away when the camera comes down to the ground
+            bool down = PlanetLayer.Selected == layer.planetLayer && !WorldRendererUtility.WorldBackgroundNow;
+            cloudShare = Mathf.SmoothDamp(cloudShare, down ? 0f : 1f, ref cloudSpeed, 0.15f);
             foreach (KeyValuePair<RM_WorldEffectDef, Drawn> e in drawn)
             {
-                if (only != null ? e.Key.defName != only : !On(e.Key)) continue;
+                if (!Shown(e.Key)) continue;
+                float share = e.Key.clouds ? cloudShare : 1f;
+                if (share < 0.004f) continue;
                 if (e.Key.shape == RM_WorldEffectDef.Shape.Towns) FollowTowns(layer.planetLayer, e.Value);
                 e.Value.mat.SetFloat(ClockId, now);
-                e.Value.mat.SetFloat(StrengthId, e.Key.strength * RM_BiomesSettings.worldEffectStrength);
+                e.Value.mat.SetFloat(StrengthId, e.Key.strength * RM_BiomesSettings.worldEffectStrength * share);
                 foreach (Mesh m in e.Value.meshes) Graphics.DrawMesh(m, at, Quaternion.identity, e.Value.mat, WorldCameraManager.WorldLayer);
             }
         }
@@ -109,9 +139,17 @@ namespace RimMandrake.Biomes
                         if (sh == null) { sb.Append(def.defName + " has no shader; "); continue; }
                         drawn[def] = d = new Drawn { mat = new Material(sh) { renderQueue = def.queue, color = Color.white } };
                     }
+                    if (def.picture != null)
+                    {
+                        Texture2D tex = ContentFinder<Texture2D>.Get(def.picture, false);
+                        if (tex == null) { Free(d); sb.Append(def.defName + " has no picture " + def.picture + "; "); continue; }
+                        d.mat.SetTexture("_Clouds", tex);
+                    }
                     if (g == null) { g = new Tiles(layer.planetLayer); tileWidth = g.tile; }
                     if (def.shape == RM_WorldEffectDef.Shape.Towns) { townsDrawn = 0; townsNext = 0f; }       // the next frame draws them
                     else if (def.shape == RM_WorldEffectDef.Shape.Stream) Stream(g, def, d);
+                    else if (def.shape == RM_WorldEffectDef.Shape.Sky) Sky(g, def, d);
+                    else if (def.shape == RM_WorldEffectDef.Shape.Rings) Rings(g, def, d);
                     else Ground(g, def, d);
                     sb.Append(def.defName + " " + d.triangles + "; ");
                 }
@@ -335,6 +373,48 @@ namespace RimMandrake.Biomes
             }
         }
 
+        // A ball over the whole planet. Its shader works from the place on the planet; it learns the turn about the sun line where the biomes
+        // of the row lie (the Scald, where the clouds rise) and the way that stands upright on the rings.
+        static void Sky(Tiles g, RM_WorldEffectDef def, Drawn d)
+        {
+            bool[] here = g.In(def.biomes);
+            Vector3 mean = Vector3.zero, sun = RM_WorldPeaks.SubstellarDir().normalized, up = RingUp(sun);
+            for (int i = 0; i < g.n; i++) if (here[i]) mean += g.at[i];
+            if (!here.Contains(true)) return;
+            Vector3 e = Vector3.Cross(Mathf.Abs(sun.y) < 0.9f ? Vector3.up : Vector3.right, sun).normalized, o = Vector3.Cross(sun, e);      // as fxWind has them
+            float turn = Mathf.Atan2(Vector3.Dot(mean, o), Vector3.Dot(mean, e));
+            SphereGenerator.Generate(5, g.radius + skyLift, Vector3.forward, 180f, out List<Vector3> v, out List<int> t);
+            Close(d, v, v.Select(_ => Color.white).ToList(), v.Select(_ => new Vector4(turn, 0f, 1f, 0f)).ToList(), v.Select(_ => (Vector4)up).ToList(), t);
+        }
+
+        static Vector3 RingUp(Vector3 sun)
+        {
+            Vector3 toward = Vector3.ProjectOnPlane(sun, Vector3.up).normalized;
+            if (toward == Vector3.zero) toward = Vector3.back;
+            toward = Quaternion.AngleAxis(-ringTurn, Vector3.up) * toward;
+            return Vector3.up * Mathf.Cos(ringTilt * Mathf.Deg2Rad) + toward * Mathf.Sin(ringTilt * Mathf.Deg2Rad);
+        }
+
+        // One flat disc with a hole. Its shader reads the place on the disc in radii of the planet.
+        static void Rings(Tiles g, RM_WorldEffectDef def, Drawn d)
+        {
+            if (!g.In(def.biomes).Contains(true)) return;
+            const int parts = 192;
+            Vector3 up = RingUp(RM_WorldPeaks.SubstellarDir().normalized), e = Vector3.Cross(Vector3.right, up).normalized, o = Vector3.Cross(up, e);
+            var v = new List<Vector3>(); var place = new List<Vector4>(); var t = new List<int>();
+            for (int i = 0; i <= parts; i++)
+            {
+                float a = 2f * Mathf.PI * i / parts;
+                foreach (float r in new[] { ringInner, ringOuter / Mathf.Cos(Mathf.PI / parts) })             // the straight outer sides lie outside the round edge
+                {
+                    v.Add((e * Mathf.Cos(a) + o * Mathf.Sin(a)) * (r * g.radius));
+                    place.Add(new Vector4(r * Mathf.Cos(a), r * Mathf.Sin(a), 1f, 0f));
+                }
+                if (i < parts) t.AddRange(new[] { 2 * i, 2 * i + 1, 2 * i + 3, 2 * i, 2 * i + 3, 2 * i + 2 });
+            }
+            Close(d, v, v.Select(_ => Color.white).ToList(), place, v.Select(_ => (Vector4)up).ToList(), t);
+        }
+
         static void Close(Drawn d, List<Vector3> v, List<Color> c, List<Vector4> place, List<Vector4> wind, List<int> t)
         {
             if (t.Count == 0) return;
@@ -424,6 +504,7 @@ namespace RimMandrake.Biomes
                 "One strength for the effects below. 0% draws none of them. Takes effect at once.");
             foreach (RM_WorldEffectDef d in all)
             {
+                if (d.with != null) continue;
                 bool was = On(d), on = was;
                 list.CheckboxLabeled("    " + d.LabelCap + " [now]", ref on, d.description + "\n\nIt moves while the game is paused too. Looks only. Default: "
                     + (d.onByDefault ? "on" : "off") + ". Takes effect at once.");
@@ -433,11 +514,25 @@ namespace RimMandrake.Biomes
 
         // ---------------------------------------------------------------- bridge helpers (jawa/static_call)
         /// <summary>A defName with "true" or "false": the switch in Mod Settings. "strength" with a number: the master strength. "only" with
-        /// a defName: that effect alone is drawn, or "none", or "" for the switches again. Not saved until the settings are written.</summary>
+        /// a defName: that effect alone is drawn, or "none", or "" for the switches again. "look" with "longitude,latitude,distance": the camera
+        /// stands there, distance in units from the middle of the planet (the ground ends at 1100, the orbit begins at 425). Not saved until the settings are written.</summary>
         public static string Switch(string what, string value)
         {
             if (what == "only") only = value.NullOrEmpty() ? null : value;
             else if (what == "strength") RM_BiomesSettings.worldEffectStrength = float.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+            else if (what == "look")
+            {
+                float[] x = value.Split(',').Select(p => float.Parse(p, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                float lo = x[0] * Mathf.Deg2Rad, la = x[1] * Mathf.Deg2Rad;
+                PlanetLayer to = Find.WorldGrid.PlanetLayers.Values.FirstOrDefault(l => l.Def == PlanetLayerDefOf.Orbit);
+                bool orbit = to != null && x[2] >= 425f;
+                PlanetLayer.Selected = orbit ? to : Find.WorldGrid.Surface;
+                WorldCameraDriver cam = Find.WorldCameraDriver;
+                cam.JumpTo(new Vector3(Mathf.Cos(la) * Mathf.Sin(lo), Mathf.Sin(la), -Mathf.Cos(la) * Mathf.Cos(lo)));
+                cam.RotateSoNorthIsUp(false);
+                cam.altitude = orbit ? x[2] - to.ExtraCameraAltitude : x[2];
+                AccessTools.Field(typeof(WorldCameraDriver), "desiredAltitude").SetValue(cam, cam.altitude);
+            }
             else if (DefDatabase<RM_WorldEffectDef>.GetNamedSilentFail(what) == null) return "no such effect: " + what + ". " + Info();
             else RM_BiomesSettings.worldEffects[what] = bool.Parse(value);
             return Info();

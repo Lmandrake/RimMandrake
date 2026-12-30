@@ -12,6 +12,7 @@ import importlib
 import io
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import types
@@ -35,6 +36,7 @@ def load():
     shaders = os.path.join(V17, "Shaders")
     f.update({n: read(os.path.join(shaders, n)) for n in os.listdir(shaders)})
     f["rows"] = read(os.path.join(V17, "Defs", "WorldEffects", "RM_WorldEffects.xml"))
+    f["pictures"] = subprocess.run(["git", "-C", os.path.dirname(V17), "ls-files", "Textures/World"], capture_output=True, text=True, check=True).stdout
     f["defs"] = read(os.path.join(V17, "Defs", "ShaderDefs", "RM_WorldFx.xml"))
     return f
 
@@ -54,6 +56,7 @@ def shaders(f):
             for r in rows(f) if r.findtext("shader") in p}
 
 
+STILL = ("RM_FxRingShadow",)   # its bands are round, so a ring that turns throws a shadow that stands
 OFF = ("RM_FxAsh",)   # the user, 2026-12-30: "The black streaks don't seem very intuitive."; every other effect ships on
 
 
@@ -96,9 +99,9 @@ def t_ships_on_and_switches(f):
         bad.append("the switches or the strength are not saved")
     if "worldEffects.Clear();" not in reset or "worldEffectStrength = 1f;" not in reset:
         bad.append("a reset does not put the effects back")
-    if not re.search(r"bool On\(RM_WorldEffectDef d\)\s*=>\s*RM_BiomesSettings\.worldEffects\.TryGetValue\(d\.defName,\s*out bool on\)\s*\?\s*on\s*:\s*d\.onByDefault;", code):
+    if not re.search(r"bool On\(RM_WorldEffectDef d\)\s*=>\s*d\.with != null \? On\(d\.with\) : RM_BiomesSettings\.worldEffects\.TryGetValue\(d\.defName,\s*out bool on\)\s*\?\s*on\s*:\s*d\.onByDefault;", code):
         bad.append("On() does not read the per-effect switch")
-    if not re.search(r"if \(only != null \? e\.Key\.defName != only : !On\(e\.Key\)\) continue;", code):
+    if not re.search(r"static bool Shown\(RM_WorldEffectDef d\) => RM_BiomesSettings\.worldEffectStrength > 0f && \(only != null \?[^;]*: On\(d\)\);", code) or "if (!Shown(e.Key)) continue;" not in code.split("static void DrawPostfix()")[1]:
         bad.append("the switch does not decide what is drawn")
     if "RM_WorldEffects.Build(layer);" not in f[LOOK] or "RM_WorldEffects.Patch(harmony);" not in f[LOOK]:
         bad.append("the effects are not built with the surface, or never drawn")
@@ -124,11 +127,11 @@ def t_the_clock_and_strength_reach_each_shader(f):
         bad.append("fxOut does not hold the strength")
     if "SetFloat(ClockId, now)" not in code or "RM_WorldSeaLooks.Now" not in code or "Time.realtimeSinceStartup" not in f[SEA].split("float Now =>")[1].split(";")[0]:
         bad.append("the effects do not run on the real clock: they would stand still while the game is paused")
-    if not re.search(r"SetFloat\(StrengthId, e\.Key\.strength \* RM_BiomesSettings\.worldEffectStrength\)", code):
+    if not re.search(r"SetFloat\(StrengthId, e\.Key\.strength \* RM_BiomesSettings\.worldEffectStrength \* share\)", code):
         bad.append("the strength of the row and of all do not reach the shader")
     for name, s in shaders(f).items():
         body = s.split("void main()")[1]
-        if (not clock_name or ("uMaterial.%s" % clock_name) not in body):
+        if name not in STILL and (not clock_name or ("uMaterial.%s" % clock_name) not in body):
             bad.append("%s does not read the clock" % name)
         if "fxOut(" not in body or re.search(r"outColor = (?!vec4\(0\.0\))", body):
             bad.append("%s does not give out its light through fxOut" % name)
@@ -164,6 +167,35 @@ def t_no_window_over_water(f):
     return bad if re.search(r"\bland = smoothstep\([^;]*vPlace\.z\)", s) and "light * dark * land *" in s else bad + ["the lights of a town do not go out over water"]
 
 
+def t_one_sky(f):
+    """Our clouds and the game's are never drawn together, ours fade as the game's do, and their picture is there."""
+    code, bad = re.sub(r"//.*", "", f[CODE]), []
+    ours = [r for r in rows(f) if r.findtext("clouds") == "true"]
+    if len(ours) != 1 or ours[0].findtext("shape") != "Sky":
+        bad.append("not one row stands for the clouds of the game")
+    if not re.search(r"typeof\(WorldDrawLayer_Clouds\), nameof\(WorldDrawLayer_Clouds\.Render\)\),\s*prefix: new HarmonyMethod\(typeof\(RM_WorldEffects\), nameof\(CloudsPrefix\)\)", code):
+        bad.append("the clouds of the game are not held back")
+    if not re.search(r"if \(e\.Key\.clouds && e\.Value\.meshes\.Count > 0 && Shown\(e\.Key\)\)\s*\{\s*gameCloudShare\(__instance\) = cloudShare;\s*return false;", code):
+        bad.append("the clouds of the game are held back while ours are not drawn, or drawn over ours")
+    if "float share = e.Key.clouds ? cloudShare : 1f;" not in code or "worldEffectStrength * share)" not in code or "down ? 0f : 1f" not in code:
+        bad.append("our clouds do not thin away when the camera comes down")
+    for r in rows(f):
+        if r.findtext("picture") and not any("Textures/%s%s" % (r.findtext("picture"), x) in f["pictures"].split("\n") for x in (".jpg", ".png")):
+            bad.append("%s has no picture %s in the repository" % (r.findtext("defName"), r.findtext("picture")))
+    return bad
+
+
+def t_the_rings_are_one_thing(f):
+    """The disc of the C# is the disc of the shader, and the shadow has the switch of the rings."""
+    code, shared = f[CODE], f["RM_WorldFxRings.glsl"]
+    a = re.search(r"ringInner = ([0-9.]+)f, ringOuter = ([0-9.]+)f", code)
+    b = re.search(r"RingInner = ([0-9.]+), RingOuter = ([0-9.]+);", shared)
+    bad = [] if a and b and a.groups() == b.groups() else ["the C# and the shader draw rings of two sizes"]
+    if [r.findtext("with") for r in rows(f) if r.findtext("defName") == "RM_FxRingShadow"] != ["RM_FxRings"] or "if (d.with != null) continue;" not in code:
+        bad.append("the shadow of the rings has a switch of its own")
+    return bad
+
+
 def t_dll_built_from_source():
     rows_ = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
@@ -186,7 +218,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_ships_on_and_switches, "rows", "<order>4</order>", "<order>4</order><onByDefault>false</onByDefault>"),
     (t_ships_on_and_switches, MOD, "worldEffects.Clear();", ""),
     (t_ships_on_and_switches, MOD, "RM_WorldEffects.SettingsRows(list);", ""),
-    (t_ships_on_and_switches, CODE, ": !On(e.Key)) continue;", ": false) continue;"),
+    (t_ships_on_and_switches, CODE, "if (!Shown(e.Key)) continue;", ""),
     (t_ships_on_and_switches, CODE, "RM_BiomesSettings.worldEffects.TryGetValue(d.defName, out bool on) ? on : d.onByDefault", "d.onByDefault"),
     (t_ships_on_and_switches, CODE, "if (on != was) RM_BiomesSettings.worldEffects[d.defName] = on;", ""),
     (t_ships_on_and_switches, LOOK, "RM_WorldEffects.Build(layer);", ""),
@@ -196,13 +228,20 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_clock_and_strength_reach_each_shader, SEA, "Time.realtimeSinceStartup", "Find.TickManager.TicksGame / 60f"),
     (t_the_clock_and_strength_reach_each_shader, "RM_WorldFxFire.frag.glsl", "uMaterial._RMTime", "1.0"),
     (t_the_clock_and_strength_reach_each_shader, "RM_WorldFxAsh.frag.glsl", "fxOut(", "outColor = vec4("),
-    (t_marks_and_names_stay_on_top, "rows", "<queue>3545</queue>", "<queue>3551</queue>"),
+    (t_marks_and_names_stay_on_top, "rows", "<queue>3542</queue>", "<queue>3551</queue>"),
     (t_marks_and_names_stay_on_top, "defs", "<depthWrite>false</depthWrite>", ""),
     (t_marks_and_names_stay_on_top, CODE, "renderQueue = def.queue", "renderQueue = 3560"),
     (t_no_undefined_ramps, "RM_WorldFxSand.frag.glsl", "smoothstep(0.35, 0.80, vPlace.z)", "smoothstep(0.80, 0.35, vPlace.z)"),
     (t_night_only, "RM_WorldFxTowns.frag.glsl", "fxNight()", "1.0"),
     (t_no_window_over_water, "RM_WorldFxTowns.frag.glsl", "light * dark * land *", "light * dark *"),
     (t_no_window_over_water, CODE, "pl[i].WaterCovered ? 0f : 1f", "1f"),
+    (t_one_sky, CODE, "e.Key.clouds && e.Value.meshes.Count > 0 && Shown(e.Key)", "e.Key.clouds"),
+    (t_one_sky, CODE, "gameCloudShare(__instance) = cloudShare;", ""),
+    (t_one_sky, CODE, "e.Key.clouds ? cloudShare : 1f", "1f"),
+    (t_one_sky, "rows", "<clouds>true</clouds>", ""),
+    (t_one_sky, "rows", "World/RM_Clouds/Clouds", "World/RM_Clouds/Cloud"),
+    (t_the_rings_are_one_thing, CODE, "ringOuter = 2.36f", "ringOuter = 2.1f"),
+    (t_the_rings_are_one_thing, "rows", "<with>RM_FxRings</with>", ""),
 )
 
 
@@ -307,7 +346,7 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_every_row_is_whole, t_ships_on_and_switches, t_the_clock_and_strength_reach_each_shader, t_marks_and_names_stay_on_top,
-              t_no_undefined_ramps, t_night_only, t_no_window_over_water)
+              t_no_undefined_ramps, t_night_only, t_no_window_over_water, t_one_sky, t_the_rings_are_one_thing)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_live_proof_exits_unmeasured", w) for w in t_live_proof_exits_unmeasured()])

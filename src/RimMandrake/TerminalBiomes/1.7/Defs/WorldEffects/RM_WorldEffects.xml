@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The living effects of the world map: one row for each (design/specs/2026-12-30-world-map-effects/boundary.md).
-     Queues: over the ground of a look (3508), under its landforms (3512) and under roads (3540); only the lights of towns and the aurora
-     lie over roads, and marks (3550) and names (3610) lie over all of them.
+     Queues: over the ground of a look (3508), under its landforms (3512) and under roads (3540); the lights of towns,
+     the aurora, the clouds and the rings lie over roads, and marks (3550) and names (3610) lie over all of them.
      BiomesShell/Source/RM_WorldEffects.cs builds and draws them; the settings page shows the rows in this order. -->
 <Defs>
   <RimMandrake.Biomes.RM_WorldEffectDef>
@@ -26,7 +26,7 @@
     <mirrors><li>RM_TheChill</li></mirrors>
     <reach>3</reach>
     <shader>RM_WorldFxAurora</shader>
-    <queue>3545</queue>
+    <queue>3542</queue>
   </RimMandrake.Biomes.RM_WorldEffectDef>
 
   <RimMandrake.Biomes.RM_WorldEffectDef>
@@ -53,7 +53,7 @@
     <order>4</order>
     <shape>Towns</shape>
     <shader>RM_WorldFxTowns</shader>
-    <queue>3544</queue>
+    <queue>3541</queue>
   </RimMandrake.Biomes.RM_WorldEffectDef>
 
   <RimMandrake.Biomes.RM_WorldEffectDef>
@@ -130,5 +130,41 @@
     <reach>0</reach>
     <shader>RM_WorldFxGlint</shader>
     <queue>3511</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxClouds</defName>
+    <label>our own clouds</label>
+    <description>From far away, white streams rise off the Scald and fan out toward the edge of night, and the Stormwall stands there as a dark churning ring with lightning in it. The sun desert and the night are clear. Off: the clouds of the game.</description>
+    <order>11</order>
+    <shape>Sky</shape>
+    <biomes><li>RM_TheScald</li></biomes>
+    <clouds>true</clouds>
+    <picture>World/RM_Clouds/Clouds</picture>
+    <shader>RM_WorldFxClouds</shader>
+    <queue>3543</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxRings</defName>
+    <label>rings of war debris</label>
+    <description>From far away, rings of dust and wreck from an old war turn round the planet, with the shadow of the planet across them and their thin shadow on the ground. They fade when the camera comes near.</description>
+    <order>12</order>
+    <shape>Rings</shape>
+    <biomes><li>RM_TheScald</li></biomes>
+    <shader>RM_WorldFxRings</shader>
+    <queue>3545</queue>
+  </RimMandrake.Biomes.RM_WorldEffectDef>
+
+  <RimMandrake.Biomes.RM_WorldEffectDef>
+    <defName>RM_FxRingShadow</defName>
+    <label>shadow of the rings</label>
+    <description>The thin shadow that the rings throw on the day side.</description>
+    <order>13</order>
+    <shape>Sky</shape>
+    <biomes><li>RM_TheScald</li></biomes>
+    <with>RM_FxRings</with>
+    <shader>RM_WorldFxRingShadow</shader>
+    <queue>3544</queue>
   </RimMandrake.Biomes.RM_WorldEffectDef>
 </Defs>

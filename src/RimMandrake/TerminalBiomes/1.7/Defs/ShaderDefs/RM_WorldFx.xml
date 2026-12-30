@@ -151,4 +151,54 @@
       <depthWrite>false</depthWrite>
     </shaderProgram>
   </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxClouds</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxClouds.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+      <textureWrapOverrides>
+        <li>
+          <key>_Clouds</key>
+          <value>Repeat</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxRings</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxRings.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldFxRingShadow</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldFxRingShadow.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
 </Defs>
