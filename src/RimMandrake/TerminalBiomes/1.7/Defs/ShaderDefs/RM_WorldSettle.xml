@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shaders of the settlements of the world map (design/specs/2026-12-30-world-map-settlements/boundary.md). Each gives light that is
+     added and a cover that hides the ground. The marks stand in front of the planet and test no depth. -->
+<Defs>
+  <ShaderDef>
+    <defName>RM_WorldSettleGround</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldSettleGround.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldSettleTown</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldSettleTown.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldSettleSeal</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldSettleSeal.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldSettleHolo</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldSettleHolo.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

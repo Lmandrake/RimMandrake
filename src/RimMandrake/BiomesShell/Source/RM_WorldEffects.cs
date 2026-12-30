@@ -66,6 +66,7 @@ namespace RimMandrake.Biomes
         static System.WeakReference<WorldDrawLayer_Terrain> ground = new System.WeakReference<WorldDrawLayer_Terrain>(null);
         static float tileWidth;                              // on a planet of radius 1
         static long townsDrawn;
+        static bool townsOurs;                               // RM_WorldSettlements draws towns now, with their own windows
         static float townsNext;
         static string lastBuild = "never built";
         static readonly AccessTools.FieldRef<WorldDrawLayer_Clouds, float> gameCloudShare = AccessTools.FieldRefAccess<WorldDrawLayer_Clouds, float>("opacity");
@@ -84,6 +85,14 @@ namespace RimMandrake.Biomes
         }
 
         static bool Shown(RM_WorldEffectDef d) => RM_BiomesSettings.worldEffectStrength > 0f && (only != null ? d.defName == only || d.with?.defName == only : On(d));
+
+        /// <summary>The strength of the lights of towns: the windows of RM_WorldSettlements obey the same switch.</summary>
+        public static float TownLight()
+        {
+            float s = 0f;
+            foreach (KeyValuePair<RM_WorldEffectDef, Drawn> e in drawn) if (e.Key.shape == RM_WorldEffectDef.Shape.Towns && Shown(e.Key)) s = Mathf.Max(s, e.Key.strength * RM_BiomesSettings.worldEffectStrength);
+            return s;
+        }
 
         // Our clouds stand for the game's own, so only one of the two is drawn.
         static bool CloudsPrefix(WorldDrawLayer_Clouds __instance)
@@ -433,14 +442,16 @@ namespace RimMandrake.Biomes
         // ---------------------------------------------------------------- towns: they come, go and change hands while the planet stands
         static void FollowTowns(PlanetLayer pl, Drawn d)
         {
-            if (Time.realtimeSinceStartup < townsNext) return;
+            bool ours = RM_WorldSettlements.Drawing;
+            if (Time.realtimeSinceStartup < townsNext && ours == townsOurs) return;
+            townsOurs = ours;
             townsNext = Time.realtimeSinceStartup + 1f;
             var towns = new List<Settlement>();
             var nbs = new List<PlanetTile>();
             long now = 17;
             foreach (Settlement s in Find.WorldObjects.Settlements)
             {
-                if (s.Tile.Layer != pl || s.Faction == null) continue;
+                if (s.Tile.Layer != pl || s.Faction == null || ours && RM_WorldSettlements.LitByUs(s)) continue;     // no town is lit twice
                 towns.Add(s);
                 unchecked { now = (now * 31 + s.Tile.tileId) * 31 + s.Faction.Color.GetHashCode(); }
             }

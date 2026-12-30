@@ -104,6 +104,7 @@ namespace RimMandrake.Biomes
                 RM_WorldSeaLooks.Patch(harmony);
                 RM_WorldLooks.Patch(harmony);
                 RM_WorldEffects.Patch(harmony);
+                RM_WorldSettlements.Patch(harmony);
                 RM_WorldLookNames.Patch(harmony);
             }
             catch (Exception e)
@@ -199,7 +200,7 @@ namespace RimMandrake.Biomes
                 Ours.Remove(layer);
                 Ours.Add(layer, mine);
                 if (floor) lastSeabedInfo = sb.ToString().Trim();
-                else lastInfo = sb.ToString().Trim();
+                else { lastInfo = sb.ToString().Trim(); RM_WorldSettlements.Build(layer); }   // after the look: a town takes the colour of its land
             }
             catch (Exception e)
             {

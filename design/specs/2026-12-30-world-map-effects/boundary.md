@@ -15,7 +15,7 @@ bring back the rings. We had a mod that added beautiful rings."
 - An effect is one row of data (`RM_WorldEffectDef`: tiles, shader, strength, queue, switch, one line of plain words) and one fragment
   shader. The C# holds no code for a single effect.
 - Five shapes of row. `Ground` lies on the tiles of its biomes. `Stream` lies on each tile that the wind reaches from its source biome and
-  carries on to its goal biome. `Towns` lays light on the three rings of tiles round each settlement;
+  carries on to its goal biome. `Towns` lays light on the three rings of tiles round each settlement that has no town of its own on the map (`../2026-12-30-world-map-settlements/boundary.md`, promise lit-once);
   each corner says land or water. `Sky` is a ball over the whole planet. `Rings` is one flat disc with a hole. `Sky` and `Rings` need one
   tile of their biomes, so another planet has neither.
 - The clouds (`RM_FxClouds`) stand for the clouds of the game: a prefix of `WorldDrawLayer_Clouds.Render` draws those only when ours are not

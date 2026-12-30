@@ -49,7 +49,7 @@
   <RimMandrake.Biomes.RM_WorldEffectDef>
     <defName>RM_FxTowns</defName>
     <label>lights of towns</label>
-    <description>On the world map, each settlement on the dark side shows a few small warm windows beneath and beside its mark.</description>
+    <description>On the world map, each settlement on the dark side shows small warm windows: a settlement drawn as a town has its own, another has a few beneath and beside its mark.</description>
     <order>4</order>
     <shape>Towns</shape>
     <shader>RM_WorldFxTowns</shader>

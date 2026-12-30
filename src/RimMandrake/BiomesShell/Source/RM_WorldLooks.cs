@@ -46,6 +46,7 @@ namespace RimMandrake.Biomes
         static RM_WorldLookTable table;
         static string failed;                        // the look that could not be drawn: the planet keeps the look of today
         static readonly List<Material> mats = new List<Material>(), snowed = new List<Material>();   // snowed: those that draw the thin snow
+        static readonly Dictionary<BiomeDef, Color> shownColour = new Dictionary<BiomeDef, Color>();
         static long drawnSignature;
         public static string lastInfo = "never built";
 
@@ -402,6 +403,8 @@ namespace RimMandrake.Biomes
             var grounds = new Dictionary<BiomeDef, Ground>();
             for (int i = 0; i < g.n; i++)
                 if (!g.sea[i] && !grounds.ContainsKey(g.biome[i])) grounds[g.biome[i]] = GroundOf(g.biome[i], look, hills, mountains);
+            shownColour.Clear();
+            foreach (KeyValuePair<BiomeDef, Ground> kv in grounds) shownColour[kv.Key] = kv.Value.shown;
             long read = sw.ElapsedMilliseconds;
 
             var order = grounds.Keys.OrderBy(b => b.defName, StringComparer.Ordinal).ToList();
@@ -451,6 +454,9 @@ namespace RimMandrake.Biomes
                        + sw.ElapsedMilliseconds + " ms, of it " + read + " ms before the meshes";
             return lastInfo;
         }
+
+        /// <summary>The mean colour of the ground of a biome in the look that was drawn last, before its grade. White when no look is drawn.</summary>
+        public static Color Shown(BiomeDef b) => b != null && shownColour.TryGetValue(b, out Color c) ? c : Color.white;
 
         static int[] SetOf(Globe g, Dictionary<BiomeDef, int> slot, Triangle t)
         {

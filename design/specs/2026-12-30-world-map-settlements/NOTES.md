@@ -2,7 +2,7 @@
 
 Made on Dec 30 2026 for the user's words: "Please think through some ways to depict settlements that is less cartoonish but doesn't disappear into the detailed planetary surface."
 
-The page is `D:\ClaudeWork\art\world-map-settlements-2026-12-30\look.html` on Archmagi. The page is a mockup. No game code was written and no settlement in the game looks different. The user has not chosen a way yet.
+The page is `D:\ClaudeWork\art\world-map-settlements-2026-12-30\look.html` on Archmagi. The page is a mockup. The user chose way 6, the blend; `boundary.md` beside this page describes the one that is built, `src/RimMandrake/BiomesShell/Source/RM_WorldSettlements.cs`.
 
 The ground of every picture is a live picture of the game (look `Orbit`, save `ASHKARR_RULES_1_2026-12-29`) with all world objects removed from the loaded planet. Nothing was saved. The settlements are painted in at their true tiles.
 

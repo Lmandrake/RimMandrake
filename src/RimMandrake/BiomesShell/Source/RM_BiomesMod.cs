@@ -99,6 +99,10 @@ namespace RimMandrake.Biomes
         public static Dictionary<string, bool> worldEffects = new Dictionary<string, bool>();
         public static float worldEffectStrength = 1f;
 
+        // SETTLEMENTS (RM_WorldSettlements.cs, his words of 2026-12-30: "I completely accept your proposal for the "blended solution""): a town close
+        // by, a worn metal seal from afar, a hologram with sign and name under the mouse. Off: the icons of the game. Looks only. At once.
+        public static bool worldSettlements = true;
+
         // SEA FACES (RM_WorldTerrainShader): each sea shows the face he picked on 2026-10-24. RimWorld 1.7's own ocean shader mixes
         // every sea of -320 m and deeper to one flat navy, and all four lie at -350 m. Looks only. Applies at once.
         public static bool worldSeaFaces = true;
@@ -154,6 +158,7 @@ namespace RimMandrake.Biomes
             RM_WorldLooks.Snow("1");
             worldEffects.Clear();
             worldEffectStrength = 1f;
+            worldSettlements = true;
             worldSeaFaces = true;
             worldBiomeDecals = true;
             worldSoftHills = true;
@@ -204,6 +209,7 @@ namespace RimMandrake.Biomes
             Scribe_Collections.Look(ref worldEffects, "worldEffects", LookMode.Value, LookMode.Value);
             if (worldEffects == null) worldEffects = new Dictionary<string, bool>();
             Scribe_Values.Look(ref worldEffectStrength, "worldEffectStrength", 1f);
+            Scribe_Values.Look(ref worldSettlements, "worldSettlements", true);
             Scribe_Values.Look(ref worldSeaFaces, "worldSeaFaces", true);
             Scribe_Values.Look(ref worldBiomeDecals, "worldBiomeDecals", true);
             Scribe_Values.Look(ref worldSoftHills, "worldSoftHills", true);
@@ -450,7 +456,7 @@ namespace RimMandrake.Biomes
             }
 
             if (string.IsNullOrWhiteSpace(searchQuery)
-                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces living effects lava forge aurora umbra glow moss night lights towns windows ash fire pyrelands smoke lightning storm sand shimmer glint rust cathedral snow frost ice cold dust", searchQuery))
+                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces living effects lava forge aurora umbra glow moss night lights towns windows settlements seals icons hologram ash fire pyrelands smoke lightning storm sand shimmer glint rust cathedral snow frost ice cold dust", searchQuery))
             {
                 WorldMapLookChoice(list);
                 list.CheckboxLabeled("Planet: soft borders between biomes [now]", ref RM_BiomesSettings.worldBorderBlend,
@@ -496,6 +502,11 @@ namespace RimMandrake.Biomes
                     RM_BiomesSettings.worldGreyMilkStrength = list.SliderLabeled("    Milk in the Grey Sea: "
                         + RM_BiomesSettings.worldGreyMilkStrength.ToStringPercent() + " (default 100%)", RM_BiomesSettings.worldGreyMilkStrength, 0.2f, 1f, 0.5f,
                         "How strongly the salt covers the plain water of the sea. Takes effect at once.");
+                list.CheckboxLabeled("Planet: settlements as towns, seals and holograms [now]", ref RM_BiomesSettings.worldSettlements,
+                    "On the world map, a settlement is the town of its people when you are close, with lit windows in the dark and thin smoke. Farther out "
+                    + "a worn metal seal with the sign of its faction takes the place of the town. Under the mouse a hologram shows the sign and the name. Your own "
+                    + "settlement has a ring of green light.\n\nLooks only: you choose, visit and trade as before. Off: the icons of the game. Default: on. Takes "
+                    + "effect at once. Needs RimWorld 1.7.");
                 RM_WorldEffects.SettingsRows(list);
                 list.CheckboxLabeled("Planet: biome decals [now]", ref RM_BiomesSettings.worldBiomeDecals,
                     "On the world map, flat land carries two or three small drawn marks per tile (dunes, shrubs, stones... "

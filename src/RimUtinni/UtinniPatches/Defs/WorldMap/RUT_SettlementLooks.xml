@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the settlements of our factions look on the world map. Baroque Biomes draws them (mandrake.rm.biomes, RM_WorldSettlements.cs) and
+     owns the row; this mod owns the factions, so their rows and pictures are here. Page: design/specs/2026-12-30-world-map-settlements/boundary.md.
+     The pictures come from bake_settlement_art.py. A faction with no row gets a seal made from its own icon.
+     fromLand: how much of its colour the changed ground takes from the land. chimneys: place on the picture of the town, 0 to 1 from its upper left. -->
+<Defs>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Hutts</defName>
+    <label>Hutt palace</label>
+    <factions><li>RUT_Jawa_HuttCartel</li></factions>
+    <town>World/RUT_Settlements/Towns/Hutts</town>
+    <ground>World/RUT_Settlements/Ground/Hutts</ground>
+    <lamps>World/RUT_Settlements/Lamps/Hutts</lamps>
+    <seal>World/RUT_Settlements/Seals/Hutts</seal>
+    <sign>World/RUT_Settlements/Signs/Hutts</sign>
+    <groundLight>1.12</groundLight>
+    <windows>(255, 160, 80)</windows>
+    <hologram>(255, 215, 120)</hologram>
+    <smokeGrey>0.75</smokeGrey>
+    <chimneys><li>(0.82, 0.36)</li><li>(0.47, 0.19)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Junkers</defName>
+    <label>Junker camp</label>
+    <factions><li>RUT_Jawa_Junkers</li></factions>
+    <town>World/RUT_Settlements/Towns/Junkers</town>
+    <ground>World/RUT_Settlements/Ground/Junkers</ground>
+    <lamps>World/RUT_Settlements/Lamps/Junkers</lamps>
+    <seal>World/RUT_Settlements/Seals/Junkers</seal>
+    <sign>World/RUT_Settlements/Signs/Junkers</sign>
+    <townLight>1.34</townLight>
+    <groundLight>0.84</groundLight>
+    <fromLand>0.12</fromLand>
+    <windows>(255, 110, 40)</windows>
+    <hologram>(255, 150, 90)</hologram>
+    <firesByDay>0.3</firesByDay>
+    <smokeGrey>0.24</smokeGrey>
+    <chimneys><li>(0.76, 0.24)</li><li>(0.70, 0.21)</li><li>(0.62, 0.66)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Tusken</defName>
+    <label>Tusken camp</label>
+    <factions><li>TribeCivil</li></factions>
+    <town>World/RUT_Settlements/Towns/Tusken</town>
+    <ground>World/RUT_Settlements/Ground/Tusken</ground>
+    <lamps>World/RUT_Settlements/Lamps/Tusken</lamps>
+    <seal>World/RUT_Settlements/Seals/Tusken</seal>
+    <sign>World/RUT_Settlements/Signs/Tusken</sign>
+    <townLight>1.22</townLight>
+    <groundLight>0.8</groundLight>
+    <fromLand>0.72</fromLand>
+    <windows>(255, 130, 50)</windows>
+    <hologram>(255, 228, 175)</hologram>
+    <firesByDay>0.3</firesByDay>
+    <smokeGrey>0.59</smokeGrey>
+    <chimneys><li>(0.31, 0.42)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Moot</defName>
+    <label>Jawa trade moot</label>
+    <factions><li>RUT_Jawa_IndigenousTribes</li></factions>
+    <town>World/RUT_Settlements/Towns/Moot</town>
+    <ground>World/RUT_Settlements/Ground/Moot</ground>
+    <lamps>World/RUT_Settlements/Lamps/Moot</lamps>
+    <seal>World/RUT_Settlements/Seals/Moot</seal>
+    <sign>World/RUT_Settlements/Signs/Moot</sign>
+    <townLight>1.06</townLight>
+    <groundLight>1.25</groundLight>
+    <fromLand>0.12</fromLand>
+    <windows>(255, 180, 70)</windows>
+    <hologram>(255, 170, 70)</hologram>
+    <firesByDay>0.3</firesByDay>
+    <smokeGrey>0.67</smokeGrey>
+    <chimneys><li>(0.86, 0.44)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Empire</defName>
+    <label>Imperial garrison</label>
+    <factions><li>Empire</li></factions>
+    <town>World/RUT_Settlements/Towns/Empire</town>
+    <ground>World/RUT_Settlements/Ground/Empire</ground>
+    <lamps>World/RUT_Settlements/Lamps/Empire</lamps>
+    <seal>World/RUT_Settlements/Seals/Empire</seal>
+    <sign>World/RUT_Settlements/Signs/Empire</sign>
+    <groundSize>1.6</groundSize>
+    <groundLight>1.08</groundLight>
+    <fromLand>0.34</fromLand>
+    <windows>(225, 240, 255)</windows>
+    <hologram>(215, 235, 255)</hologram>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Hive</defName>
+    <label>Geonosian foundry hive</label>
+    <factions><li>RUT_Jawa_GeonosianFoundryHive</li></factions>
+    <town>World/RUT_Settlements/Towns/Hive</town>
+    <ground>World/RUT_Settlements/Ground/Hive</ground>
+    <lamps>World/RUT_Settlements/Lamps/Hive</lamps>
+    <seal>World/RUT_Settlements/Seals/Hive</seal>
+    <sign>World/RUT_Settlements/Signs/Hive</sign>
+    <townLight>1.08</townLight>
+    <groundLight>0.95</groundLight>
+    <fromLand>0.32</fromLand>
+    <windows>(255, 110, 40)</windows>
+    <hologram>(255, 140, 110)</hologram>
+    <firesByDay>0.3</firesByDay>
+    <smokeGrey>0.47</smokeGrey>
+    <chimneys><li>(0.77, 0.29)</li><li>(0.54, 0.19)</li><li>(0.83, 0.48)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Homestead</defName>
+    <label>moisture homestead</label>
+    <factions><li>OutlanderCivil</li></factions>
+    <town>World/RUT_Settlements/Towns/Homestead</town>
+    <ground>World/RUT_Settlements/Ground/Homestead</ground>
+    <lamps>World/RUT_Settlements/Lamps/Homestead</lamps>
+    <seal>World/RUT_Settlements/Seals/Homestead</seal>
+    <sign>World/RUT_Settlements/Signs/Homestead</sign>
+    <windows>(255, 190, 110)</windows>
+    <hologram>(170, 175, 255)</hologram>
+    <smokeGrey>0.84</smokeGrey>
+    <chimneys><li>(0.84, 0.27)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Blackstar</defName>
+    <label>Blackstar base</label>
+    <factions><li>Pirate</li></factions>
+    <town>World/RUT_Settlements/Towns/Blackstar</town>
+    <ground>World/RUT_Settlements/Ground/Blackstar</ground>
+    <lamps>World/RUT_Settlements/Lamps/Blackstar</lamps>
+    <seal>World/RUT_Settlements/Seals/Blackstar</seal>
+    <sign>World/RUT_Settlements/Signs/Blackstar</sign>
+    <windows>(255, 190, 120)</windows>
+    <hologram>(255, 90, 110)</hologram>
+    <smokeGrey>0.67</smokeGrey>
+    <chimneys><li>(0.80, 0.42)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Wildsteam</defName>
+    <label>Wildsteam village</label>
+    <factions><li>RUT_Jawa_WildsteamClan</li></factions>
+    <town>World/RUT_Settlements/Towns/Wildsteam</town>
+    <ground>World/RUT_Settlements/Ground/Wildsteam</ground>
+    <lamps>World/RUT_Settlements/Lamps/Wildsteam</lamps>
+    <seal>World/RUT_Settlements/Seals/Wildsteam</seal>
+    <sign>World/RUT_Settlements/Signs/Wildsteam</sign>
+    <windows>(250, 200, 70)</windows>
+    <hologram>(150, 255, 150)</hologram>
+    <smokeGrey>0.80</smokeGrey>
+    <chimneys><li>(0.84, 0.25)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Deepwater</defName>
+    <label>Deepwater town</label>
+    <factions><li>RUT_Jawa_DeepwaterCompact</li></factions>
+    <town>World/RUT_Settlements/Towns/Deepwater</town>
+    <ground>World/RUT_Settlements/Ground/Deepwater</ground>
+    <lamps>World/RUT_Settlements/Lamps/Deepwater</lamps>
+    <seal>World/RUT_Settlements/Seals/Deepwater</seal>
+    <sign>World/RUT_Settlements/Signs/Deepwater</sign>
+    <windows>(120, 210, 245)</windows>
+    <hologram>(110, 235, 245)</hologram>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_Helix</defName>
+    <label>Helix campus</label>
+    <factions><li>RUT_Jawa_AscendantHelix</li></factions>
+    <town>World/RUT_Settlements/Towns/Helix</town>
+    <ground>World/RUT_Settlements/Ground/Helix</ground>
+    <lamps>World/RUT_Settlements/Lamps/Helix</lamps>
+    <seal>World/RUT_Settlements/Seals/Helix</seal>
+    <sign>World/RUT_Settlements/Signs/Helix</sign>
+    <windows>(230, 245, 255)</windows>
+    <hologram>(215, 185, 255)</hologram>
+    <smokeGrey>0.78</smokeGrey>
+    <chimneys><li>(0.60, 0.20)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+
+  <RimMandrake.Biomes.RM_SettlementLookDef MayRequire="mandrake.rm.biomes">
+    <defName>RUT_Settlement_FreeDroids</defName>
+    <label>free droid enclave</label>
+    <factions><li>RUT_Jawa_FreeDroidEnclaves</li></factions>
+    <town>World/RUT_Settlements/Towns/FreeDroids</town>
+    <ground>World/RUT_Settlements/Ground/FreeDroids</ground>
+    <lamps>World/RUT_Settlements/Lamps/FreeDroids</lamps>
+    <seal>World/RUT_Settlements/Seals/FreeDroids</seal>
+    <sign>World/RUT_Settlements/Signs/FreeDroids</sign>
+    <windows>(140, 235, 190)</windows>
+    <hologram>(140, 205, 255)</hologram>
+    <smokeGrey>0.43</smokeGrey>
+    <chimneys><li>(0.88, 0.30)</li></chimneys>
+  </RimMandrake.Biomes.RM_SettlementLookDef>
+</Defs>
