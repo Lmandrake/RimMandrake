@@ -44,12 +44,18 @@
    }
   },
   {
-   "statement": "On the world map the lid shows as \"huge floating panes of stained glass that partially overlap\" (2026-12-30): organic panes, about half of them lit, with dark plain sea between them. The older size of 4 to 5 cells for a pane (2026-10-24) no longer holds. [SAID:3049]",
+   "statement": "On the world map the lid shows as \"huge floating panes of stained glass that partially overlap\" (2026-12-30), from coast to coast, just under the water: the water dulls the glass, dark channels between the panes are narrow, and each piece of glass has its own colour (\"Each panel was intended to be differently colored.\", 2026-12-30). The older plans of about half open sea and of 4 to 5 cells for a pane (2026-10-24) no longer hold. [SAID:3049] [SAID:3073]",
    "sources": {
     "SAID:3049": {
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2026-12-30T08:43:21Z\", \"eid\": \"S20261230T084321Z-bb88\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T084321Z-bb88\", \"session\": \"84b5d9ec-3472-453a-92d6-03fc96c60c44\", \"source\": \"typed\", \"words\": \"And I think we should re-investigate the Twilight Sea as well, which was supposed to have a surface a bit like huge floating panes of stained glass that partially overlap.\"}"
+     ]
+    },
+    "SAID:3073": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-30T10:37:12Z\", \"eid\": \"S20261230T103712Z-4155\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261230T103712Z-4155\", \"session\": \"84b5d9ec-3472-453a-92d6-03fc96c60c44\", \"source\": \"typed\", \"words\": \"The Twilight Sea needs some tuning. The material should be dulled by floating just under the water, not quite so cartoon-crisp, and there are huge stretches of ocean not filled. Each panel was intended to be differently colored.\"}"
      ]
     }
    }

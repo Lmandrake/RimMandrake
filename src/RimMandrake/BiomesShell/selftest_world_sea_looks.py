@@ -6,6 +6,7 @@ What it cannot see: whether the game compiles the GLSL, and how it looks. prove_
 
     python3 src/RimMandrake/BiomesShell/selftest_world_sea_looks.py
 """
+import colorsys
 import hashlib
 import os
 import re
@@ -145,6 +146,39 @@ def t_panes_end_where_they_began(f):
     return bad
 
 
+def glass(f):
+    return re.sub(r"//.*", "", f["RM_WorldTwilightPanes.frag.glsl"])
+
+
+def t_each_piece_has_its_own_colour(f):
+    """The user, 2026-12-30: "Each panel was intended to be differently colored." The eight pieces round a piece never get its colour."""
+    s = glass(f)
+    ring = [tuple(float(x) for x in m) for m in re.findall(r"vec3\(([\d.]+), ([\d.]+), ([\d.]+)\)", s.split("vec3[7](")[-1].split(");")[0])] if "vec3[7](" in s else []
+    if len(ring) != 7:
+        return ["the glass does not have seven colours"]
+    hues = sorted(colorsys.rgb_to_hsv(*c)[0] * 360 for c in ring)
+    bad = ["two colours of the glass lie %d degrees apart: neighbours would look alike" % (b - a)
+           for a, b in zip(hues, hues[1:] + [hues[0] + 360]) if b - a < 10]
+    m = re.search(r"\(at\.x \+ (\d+) \* at\.y \+ first\) % 7", s)
+    if not m or "pieceColour(ivec2(who)" not in s:
+        bad.append("a piece does not take its colour from its own place in the pane")
+    elif any((x + int(m.group(1)) * y) % 7 == 0 for x in (-1, 0, 1) for y in (-1, 0, 1) if (x, y) != (0, 0)):
+        bad.append("two neighbouring pieces get one colour")
+    return bad
+
+
+def t_the_panes_fill_the_sea(f):
+    """The user, 2026-12-30: "there are huge stretches of ocean not filled". Every place holds a pane but the few light wells, and no pane
+    ends far from its neighbour. The covered share itself is measured on a picture (the page, What it costs)."""
+    s = glass(f)
+    wells = re.search(r'public static string panes = "[\d.]+,[\d.]+,([\d.]+),', f[LOOKS])
+    grown = re.search(r"grown\[i\] = k\.x < uMaterial\._Panes\.z \? -9\.0 : k\.y < [\d.]+ \? mix\((-?[\d.]+), (-?[\d.]+),", s)
+    bad = [] if wells and float(wells.group(1)) <= 0.2 else ["more than one place in five holds no pane"]
+    if not grown or min(float(grown.group(1)), float(grown.group(2))) < -0.05:
+        bad.append("the channel between two panes is wider than a tenth of a pane")
+    return bad
+
+
 def t_noise_has_no_cuts(f):
     """Seen in the game on 2026-12-29: a hash of fractions gave two answers for one place, and the boil was cut in a straight line."""
     s = re.sub(r"//.*", "", f["RM_WorldSeaNoise.glsl"])
@@ -215,8 +249,12 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_bed_of_salt_has_its_pictures, "defs", "<key>_SaltCrystals</key>", "<key>_Salt</key>"),
     (t_the_bed_of_salt_has_its_pictures, "RM_WorldGreyMilk.frag.glsl", "binding = 2) uniform sampler2D _SaltCrystals", "binding = 3) uniform sampler2D _SaltCrystals"),
     (t_the_bed_of_salt_has_its_pictures, LOOKS, '"SaltMounds", "SaltCrystals"', '"SaltMounds"'),
-    (t_panes_end_where_they_began, "RM_WorldTwilightPanes.frag.glsl", "t * Turn * (3.0 + fs)", "t * 0.004 * (3.0 + fs)"),
-    (t_descending_sea_ramps, "RM_WorldTwilightPanes.frag.glsl", "smoothstep(-0.20, 0.16,", "smoothstep(0.16, -0.20,"),
+    (t_panes_end_where_they_began, "RM_WorldTwilightPanes.frag.glsl", "t * Turn * (611.0)", "t * 0.5 * (611.0)"),
+    (t_descending_sea_ramps, "RM_WorldTwilightPanes.frag.glsl", "smoothstep(-0.45, 0.25,", "smoothstep(0.25, -0.45,"),
+    (t_each_piece_has_its_own_colour, "RM_WorldTwilightPanes.frag.glsl", "at.x + 3 * at.y", "at.x + 1 * at.y"),
+    (t_each_piece_has_its_own_colour, "RM_WorldTwilightPanes.frag.glsl", "pieceColour(ivec2(who)", "pieceColour(ivec2(id)"),
+    (t_the_panes_fill_the_sea, LOOKS, 'panes = "7.2,0.05,0.12,1.8"', 'panes = "7.2,0.05,0.52,1.8"'),
+    (t_the_panes_fill_the_sea, "RM_WorldTwilightPanes.frag.glsl", "mix(-0.030, -0.016,", "mix(-0.300, -0.014,"),
 )
 
 
@@ -224,7 +262,7 @@ def main():
     f = load()
     checks = (t_shipped_switches, t_every_shader_is_there, t_the_clock_reaches_the_shader, t_real_clock, t_switches_redraw,
               t_sea_face_has_no_depth, t_noise_has_no_cuts, t_old_game_loads_nothing_of_this, t_descending_sea_ramps,
-              t_the_bed_of_salt_has_its_pictures, t_panes_end_where_they_began)
+              t_the_bed_of_salt_has_its_pictures, t_panes_end_where_they_began, t_each_piece_has_its_own_colour, t_the_panes_fill_the_sea)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:

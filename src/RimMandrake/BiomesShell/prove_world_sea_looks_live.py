@@ -25,7 +25,7 @@ UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 sys.path[:0] = [os.path.join(UTILS, "maptable"), UTILS]
 
 LOOKS, WORLD = "RimMandrake.Biomes.RM_WorldSeaLooks", "RimMandrake.Biomes.RM_WorldLook"
-SEA = {"boil": ("RM_TheScald", 260), "milk": ("RM_GreySea", 330)}   # biome, camera altitude
+SEA = {"boil": ("RM_TheScald", 260), "milk": ("RM_GreySea", 330), "glass": ("RM_TwilightSea", 330)}   # biome, camera altitude
 MOVED, STILL = 1.0, 0.15    # mean change of a pixel, 0 to 255. Between the two the answer is UNMEASURED.
 FRAME = 0.10                # part of the picture around its middle that is compared: only sea lies there, no name and no place
 
@@ -163,7 +163,7 @@ def main():
                 p = shot(look + "_runs_0")
                 time.sleep(1.0)   # wait-for: the second that the promise names
                 d = change(p, shot(look + "_runs_1"))
-                if look == "boil":
+                if look != "milk":      # the glass lies still, and the waves over it bend its light
                     row("moves-while-paused", look, "a second apart, paused, on: %.2f" % d, verdict(d, True))
                 ask(LOOKS, "Switch", "clock", "100")
                 p = shot(look + "_held_0")

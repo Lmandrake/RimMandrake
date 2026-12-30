@@ -8,7 +8,7 @@ using Verse;
 
 namespace RimMandrake.Biomes
 {
-    // The Scald boils, the Grey Sea is milk over a bed of salt, and panes of stained glass float on the Twilight Sea, on the globe (his words, 2026-12-29: "Research if there's a way to make the Scald look
+    // The Scald boils, the Grey Sea is milk over a bed of salt, and panes of stained glass float under the water of the Twilight Sea, on the globe (his words, 2026-12-29: "Research if there's a way to make the Scald look
     // boiling on the worldmap", "make the Grey Sea look more milky pale and even have crystalization showing through the waters").
     // Page: design/specs/2026-12-29-world-sea-looks/boundary.md.
     //
@@ -23,11 +23,11 @@ namespace RimMandrake.Biomes
         public static string boilBiomes = "RM_TheScald";      // comma separated
         public static string milkBiomes = "RM_GreySea";
         public static string paneBiomes = "RM_TwilightSea";
-        // The panes of the Twilight Sea: width of a pane in tiles; half the width of its lead; share of places that hold a pane; width of one
-        // piece of glass in tiles (0 = a pane is one sheet). Then: sheets of panes that float over each other; share of the panes that are lit;
-        // strength of the colours.
-        public static string panes = "7.5,0.042,0.52,1.8";
-        public static string paneLight = "3,0.55,1";
+        // The panes of the Twilight Sea: from the middle of one pane to the next, in tiles; half the width of a lead; share of places that hold a
+        // light well and no pane; width of one piece of glass in tiles. Then: how deep the glass lies under the water; how much of the sea it
+        // hides; strength of the colours.
+        public static string panes = "7.2,0.05,0.12,1.8";
+        public static string paneLight = "1.4,0.75,1.22";
         public static float reachTiles = 4f;                  // vColor.r reaches 1 at this distance from the coast
         public static float waterLift = 0.004f;               // over the sea films, which write depth at +0.003; under hills (+0.005)
         public static float steamLift = 0.0045f;
