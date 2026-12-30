@@ -1,5 +1,6 @@
 using System;
 using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -19,9 +20,7 @@ namespace RimMandrake.DivingInteraction
     // and geology shaping is Phase 5, taken with the world remake. Seams for those are marked
     // "PHASE n SEAM" below.
     //
-    // This file adds no Harmony patch and takes no Harmony reference: the one private field it
-    // needs is read with plain reflection (see SubdivisionsOf), keeping this mod's documented
-    // "no Harmony" property intact.
+    // One Harmony patch, at the end of this file: the links to the surface are made after a load.
 
     [DefOf]
     public static class RM_SeabedDefOf
@@ -101,6 +100,22 @@ namespace RimMandrake.DivingInteraction
         {
             base.FinalizeInit(fromLoad);
             RM_SeabedLayerUtility.EnsureLayer(generate: true);
+        }
+    }
+
+    /// <summary>
+    /// The links between the surface and the floor, after every load and at every new game.
+    /// The WorldComponent above runs too early on a load: Game.LoadGame calls World.FinalizeInit while
+    /// Scribe is in LoadingVars, and only then reads the layer references of the save (zoomInToLayer,
+    /// connections) and of the scenario. Game.FinalizeInit comes after both, and nothing of the game
+    /// writes these references later. Test: selftest_seabed_zoom_route.py.
+    /// </summary>
+    [HarmonyPatch(typeof(Game), nameof(Game.FinalizeInit))]
+    public static class Patch_SeabedLinksAfterLoad
+    {
+        public static void Postfix()
+        {
+            RM_SeabedLayerUtility.LinkToSurface(Find.WorldGrid?.Surface, RM_SeabedLayerUtility.Layer);
         }
     }
 
@@ -189,40 +204,11 @@ namespace RimMandrake.DivingInteraction
                     "Refusing to register a layer whose tiles would point at the wrong places.");
             }
 
-            // World.FinalizeInit runs BEFORE Scribe resolves the saved connection dictionary.
-            // Inserting connections during LoadingVars collides with references still to come,
-            // so the work waits for PostLoadInit (loading) or runs straight away (fresh game).
-            if (Scribe.mode == LoadSaveMode.Inactive || Scribe.mode == LoadSaveMode.PostLoadInit)
+            // During a load the references of the save are still to come, and a connection made now collides
+            // with them: Patch_SeabedLinksAfterLoad makes the links then.
+            if (Scribe.mode == LoadSaveMode.Inactive)
             {
-                if (!surface.HasConnectionFromTo(layer))
-                {
-                    surface.AddConnection(layer, 0f);
-                }
-
-                if (!layer.HasConnectionFromTo(surface))
-                {
-                    layer.AddConnection(surface, 0f);
-                }
-
-                // SEABED_LAYER_DIAGNOSE_STEALS_THE_ZOOM (2026-11-04): the surface must NOT zoom
-                // in to the floor. WorldCameraDriver.HandleZoom (vanilla 1.6) selects
-                // PlanetLayer.Selected.zoomInToLayer the moment altitude drops below MinAltitude,
-                // and only returns via zoomOutToLayer above 1100 (the clamp maximum) — so a
-                // surface->floor zoom route dropped the owner onto the grey/tan floor on an
-                // ordinary zoom-in and kept him there until the farthest zoom-out. The floor is
-                // ship-only; it is VIEWED only through its gizmo. Saves written before this fix
-                // carry the route (PlanetLayer scribes it), so it is cleared here, not just
-                // no longer set. A route to any other layer is left alone.
-                if (surface.zoomInToLayer == layer)
-                {
-                    surface.zoomInToLayer = null;
-                }
-
-                // Floor -> surface on zoom-out is kept: it is the way back from viewing the floor.
-                if (layer.zoomOutToLayer == null)
-                {
-                    layer.zoomOutToLayer = surface;
-                }
+                LinkToSurface(surface, layer);
             }
 
             // An existing save has no seabed tiles and no seabed world gen step in its history,
@@ -249,6 +235,60 @@ namespace RimMandrake.DivingInteraction
             }
 
             return layer;
+        }
+
+        /// <summary>
+        /// Connects the two layers both ways, takes away every zoom route INTO the floor, and gives the floor its way
+        /// back. Idempotent.
+        ///
+        /// The view must not fall to the floor on a zoom: WorldCameraDriver selects Selected.zoomInToLayer the moment
+        /// the altitude passes MinAltitude, and returns by zoomOutToLayer only above 1100, the farthest view. So one
+        /// step too many of the wheel swapped the planet for an empty floor. The floor is reached by ship and viewed
+        /// by its gizmo. A save written before 2026-11-04 holds the route, and a scenario can set it. A route to any
+        /// other layer is left alone.
+        /// </summary>
+        public static void LinkToSurface(SurfaceLayer surface, PlanetLayer layer)
+        {
+            if (surface == null || layer == null)
+            {
+                return;
+            }
+
+            foreach (PlanetLayer above in Find.WorldGrid.PlanetLayers.Values)
+            {
+                if (above.zoomInToLayer == layer)
+                {
+                    above.zoomInToLayer = null;
+                }
+            }
+
+            // Zooming out from the floor is the way back to the surface.
+            if (layer.zoomOutToLayer == null)
+            {
+                layer.zoomOutToLayer = surface;
+            }
+
+            // Not a twin: EnsureLayer has refused this layer, so no ship may cross to it.
+            if (layer.TilesCount != surface.TilesCount)
+            {
+                return;
+            }
+
+            if (!surface.HasConnectionFromTo(layer))
+            {
+                surface.AddConnection(layer, 0f);
+            }
+
+            if (!layer.HasConnectionFromTo(surface))
+            {
+                layer.AddConnection(surface, 0f);
+            }
+        }
+
+        /// <summary>The layer that the player looks at, for a live test (jawa/static_call): the bridge has no reading of it.</summary>
+        public static string ViewedLayer()
+        {
+            return PlanetLayer.Selected?.Def?.defName ?? "none";
         }
 
         /// <summary>

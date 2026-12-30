@@ -445,10 +445,12 @@ def seabed_zoom_route(t):
     with t.component("surface_never_zooms_in_to_floor", beyond_toggle=True):
         src = open(os.path.join(here, "Source", "RM_SeabedLayer.cs"), encoding="utf-8").read()
         code = "\n".join(l for l in src.splitlines() if not l.strip().startswith("//"))
-        if re.search(r"surface\.zoomInToLayer\s*=\s*layer\b", code):
-            raise ExpectationFailed("RM_SeabedLayer.cs sets surface.zoomInToLayer to the floor layer again")
-        if not re.search(r"surface\.zoomInToLayer\s*==\s*layer", code):
-            raise ExpectationFailed("RM_SeabedLayer.cs no longer clears a saved surface->floor zoom route")
+        if re.search(r"\.zoomInToLayer\s*=\s*layer\b", code):
+            raise ExpectationFailed("RM_SeabedLayer.cs sets a zoom route into the floor layer again")
+        # Game.FinalizeInit, not World.FinalizeInit: on a load the game reads the saved route after the latter (2026-12-30).
+        # The behaviour itself, with planted faults: selftest_seabed_zoom_route.py.
+        if not re.search(r"\.zoomInToLayer\s*==\s*layer", code) or "[HarmonyPatch(typeof(Game), nameof(Game.FinalizeInit))]" not in code:
+            raise ExpectationFailed("RM_SeabedLayer.cs no longer clears a saved zoom route into the floor after the load")
         if _live(t):
             r = t.bridge_call("jawa/seabed_layer_probe") or {}
             if r.get("found") and r.get("zoomInDefName") == "RM_SeabedLayer":
