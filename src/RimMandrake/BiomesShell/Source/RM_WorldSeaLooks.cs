@@ -26,8 +26,8 @@ namespace RimMandrake.Biomes
         // The panes of the Twilight Sea: width of a pane in tiles; half the width of its lead; share of places that hold a pane; width of one
         // piece of glass in tiles (0 = a pane is one sheet). Then: sheets of panes that float over each other; share of the panes that are lit;
         // strength of the colours.
-        public static string panes = "7.5,0.042,0.62,1.8";
-        public static string paneLight = "3,0.55,0.95";
+        public static string panes = "7.5,0.042,0.52,1.8";
+        public static string paneLight = "3,0.55,1";
         public static float reachTiles = 4f;                  // vColor.r reaches 1 at this distance from the coast
         public static float waterLift = 0.004f;               // over the sea films, which write depth at +0.003; under hills (+0.005)
         public static float steamLift = 0.0045f;

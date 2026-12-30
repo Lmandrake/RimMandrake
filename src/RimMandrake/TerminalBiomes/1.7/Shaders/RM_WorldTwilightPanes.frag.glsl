@@ -17,8 +17,8 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
     vec4 _Color;      // @color @default = vec4(1.0, 1.0, 1.0, 1.0)
-    vec4 _Panes;      // @default = vec4(7.5, 0.042, 0.62, 1.8)    width of a pane in tiles; half the width of its lead; share of places that hold a pane; width of one piece of glass, 0 = a pane is one sheet
-    vec4 _Glass;      // @default = vec4(3.0, 0.55, 0.95, 0.0)      how many sheets of panes float over each other; share of the panes that are lit; strength of the colours
+    vec4 _Panes;      // @default = vec4(7.5, 0.042, 0.52, 1.8)    width of a pane in tiles; half the width of its lead; share of places that hold a pane; width of one piece of glass, 0 = a pane is one sheet
+    vec4 _Glass;      // @default = vec4(3.0, 0.55, 1.0, 0.0)      how many sheets of panes float over each other; share of the panes that are lit; strength of the colours
     float _RMTime;    // @default = 0.0
 } uMaterial;
 
@@ -60,7 +60,7 @@ void main()
     float line = max(lead, px * 0.6);
 
     vec3 light = vec3(0.0), halo = vec3(0.0);
-    float cover = 0.0, dark = 0.0, shine = 0.0;
+    float cover = 0.0, dark = 0.0, shine = 0.0, ink = 0.0;
     int sheets = clamp(int(uMaterial._Glass.x + 0.5), 1, 4);               // a wrong number must never keep the graphics card busy
     for (int s = 0; s < sheets; s++)
     {
@@ -85,9 +85,9 @@ void main()
                 float d = inside(p, size, h);
 
                 // the pane shades what floats under it, a little to the lower right
-                float shade = smoothstep(-0.34, 0.30, inside(turn * (o + m * vec2(-0.38, 0.35)), size, h));
-                light *= 1.0 - 0.45 * shade;
-                dark = max(dark, shade * 1.3);
+                float shade = smoothstep(-0.20, 0.16, inside(turn * (o + m * vec2(-0.38, 0.35)), size, h));
+                light *= 1.0 - 0.50 * shade;
+                dark = max(dark, shade);
 
                 float lit = k.y < uMaterial._Glass.y ? 0.85 + 0.35 * fract(k.y * 37.0) : 0.40 + 0.14 * fract(k.y * 37.0);
                 float hue = seaHash(id + fs * 57.0 + 856.0);                      // mostly red, gold and blue; the colours between them come where panes lie over each other
@@ -95,7 +95,7 @@ void main()
                 if (k.y >= uMaterial._Glass.y && hue > 0.13 && hue < 0.50) hue = fract(hue + 0.5);       // a dark yellow pane would be a brown one
                 if (d < -0.02 - px)
                 {
-                    halo += glassColour(hue) * lit * 0.17 * exp(d * 1.9) * (0.55 + 0.9 * seaNoise(q * vec2(1.6, 5.0)));        // its light on the water round it
+                    halo += glassColour(hue) * lit * (0.15 * exp(d * 1.9) + 0.22 * shade) * (0.45 + 1.1 * seaNoise(q * vec2(1.6, 5.0) + 0.5 * seaNoise(q * 3.0)));     // its colour falls on the water round it and in its shade
                     continue;
                 }
 
@@ -129,7 +129,7 @@ void main()
                 float glow = lit * (0.72 + 0.42 * smoothstep(0.0, 0.40, edge)) * (0.84 + 0.32 * mix(streak, 0.5, smoothstep(0.03, 0.12, px)));
                 vec3 through = tint + 0.05;
                 vec3 alone = through * glow * 0.92 + tint * tint * glow * 0.30;
-                vec3 both = light * (tint * 0.86 + 0.20) * 2.0 + alone * 0.42;              // through both panes: the colours mix, darker and richer
+                vec3 both = light * (tint * 0.86 + 0.20) * 2.15 + alone * 0.42;              // through both panes: the colours mix, darker and richer
                 both = max(mix(vec3(dot(both, vec3(0.30, 0.59, 0.11))), both, 1.40), 0.0);
                 float body = smoothstep(-px, px, d);
                 light = mix(light, mix(alone, both, cover), body);
@@ -144,10 +144,11 @@ void main()
                 float bevel = smoothstep(line * 1.7, line * 2.1, d) * (1.0 - smoothstep(line * 2.5, line * 4.0, d)) * lean * thin;
                 float gleam = smoothstep(0.80, 1.0, sin(dot(o, m * vec2(0.62, -0.78)) * 5.4 / wide + h.x * 6.28)) * body;
                 light += (vec3(0.55, 0.62, 0.70) * bevel * 0.40 + vec3(0.30, 0.34, 0.40) * gleam * 0.30) * (0.35 + 0.65 * lit);
-                light = mix(light, vec3(0.012, 0.016, 0.026), metal * 0.95);
+                ink = max(ink * (1.0 - 0.62 * body), metal);                       // the lead of a pane below is only a soft line through the glass above it
                 cover = max(cover, rim * thin);
             }
     }
+    light = mix(light, vec3(0.012, 0.016, 0.026), ink * 0.95);
     light *= uMaterial._Glass.z; halo *= uMaterial._Glass.z;
     halo = halo / (1.0 + halo);
     light = 1.0 - exp(-light * 1.25);
