@@ -448,6 +448,33 @@ def t_a_resume_starts_on_its_sessions_account():
     check(n + ": a session account whose vault cannot carry a process gives none too", env is None, env)
 
 
+def t_a_resume_on_another_account_starts_fresh():
+    """The one reading; each caller's own command line is run in rimflow/selftest_resume_other_account.py."""
+    world()
+    n = "a-resume-on-another-account-starts-fresh"
+    uid = {"lukas": "11111111-1111-1111-1111-111111111111", "system": "22222222-2222-2222-2222-222222222222"}
+    for path, a in ((ACC / "lukas" / ".claude.json", "lukas"), (HOME.parent / ".claude.json", "system")):
+        path.write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL[a], "accountUuid": uid[a]}}))
+    t = TMP / "owned.jsonl"
+
+    def owned(account):
+        t.write_text('{"type":"session-owner","accountUuid":"%s"}\n' % uid.get(account, account))
+        return t
+
+    check(n + ": a test world with no route is not asked", AR.resume_elsewhere(owned("lukas")) == (None, None))
+    AR.write_route("lukas", "test")
+    check(n + ": the session's own account resumes, and is named", AR.resume_elsewhere(owned("lukas")) == (None, "lukas"))
+    why, here = AR.resume_elsewhere(owned("system"))
+    check(n + ": another account is said with both names", here == "lukas"
+          and why == "the session began on account system, this run is on lukas", why)
+    check(n + ": the account of this run alone is the one compared", AR.resume_elsewhere(owned("system"), "system")
+          == (None, "system"))
+    for label, path in (("a session that names no known account", owned("33333333-3333-3333-3333-333333333333")),
+                        ("no transcript", None), ("a transcript that is gone", TMP / "gone.jsonl")):
+        why, _ = AR.resume_elsewhere(path)
+        check(n + ": %s counts as another account" % label, "began on account UNMEASURED" in str(why), why)
+
+
 def fake_switcher(live):
     calls = TMP / "calls.txt"
     calls.write_text("")
@@ -903,6 +930,7 @@ def main():
     t_a_vault_in_use_shares_sessions_and_transcripts()
     t_a_real_skills_folder_in_a_vault_becomes_the_link()
     t_a_resume_starts_on_its_sessions_account()
+    t_a_resume_on_another_account_starts_fresh()
     t_the_plan_switch_writes_the_route_not_use()
     t_the_old_switch_stays_the_fallback()
     t_a_route_switch_from_a_stopped_fleet_starts_it()
