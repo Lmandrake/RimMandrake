@@ -1,6 +1,6 @@
 # HanSolo operations (the Conductor's manual)
 
-Read at every wake. HanSolo builds the mods; the Maturation Pipeline is retired (`CLAUDE.md`). Add what a sitting
+Read at every wake. HanSolo builds the mods. Add what a sitting
 teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer here (limit: 5000 characters,
 `src/RimMandrake/rimflow/selftest_conductor_cards.py`).
 
@@ -16,8 +16,9 @@ teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer her
 - `harness/sync_runs.py` commits and pushes the run folders every 10 min on both machines. Never hand-copy files
   into a clone.
 - A run is `runs/<Topic>-<UTC stamp>/` (its files: `harness/RUN_FILES.md`). `CLAUDE.md` is its brief;
-  `HANSOLO_CLAUDE_CONFIG_DIR` in `run.env` sets its account.
-- Pages: `D:\ClaudeWork\hansolo\HANSOLO_NOW.md`, `WALKS_READY.md` (the owed walks, in order).
+  `HANSOLO_CLAUDE_CONFIG_DIR` in `run.env` sets its account. `harness/carry.py` gives a stopped run to Gemini now, or to
+  Claude after a reset (`RUN_FILES.md` §Gemini sessions).
+- Pages: `D:\ClaudeWork\hansolo\HANSOLO_NOW.md`, `WALKS_READY.md`.
 
 ## The cycle
 
@@ -48,7 +49,7 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 - Walk: run `walk.py status <run>`, then `walk.py begin <run> --words "..."`, then
   `walk.py end <run> --verdict "<exact words>" --missed "<what the review missed>"`.
 - A walk made on Guardian: `harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
-  game; for a manual restore, use `walk_port.py status` and `restore <game>`.
+  game; by hand: `walk_port.py status` and `restore <game>`.
 - Locks: `game_lock.py query all`.
 - Six lean guards (his card, 2026-12-21), `harness/lean.py --help`. A run's `outbox/PARKED.md` means: no more
   reviews, his walk next. Give his answer on a game-wide line by `lean.py word <concept> "<his words>" [--no]`.
@@ -69,8 +70,8 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 ## Learned
 
-- 2026-12-19: `walk.py begin` on a stopped game loads nothing later. Launch with `game_instance.py launch <Game> --wait
+- `walk.py begin` on a stopped game loads nothing later. Launch with `game_instance.py launch <Game> --wait
   --despite-hold ".." --front ".."`, then load the save by `walk.bridge(...)` (`rimworld/load_game_ready`).
 - Guardian's meters: `readings_from` in `~/.claude-accounts/account_usage.json`.
-- 2026-12-23: a run drives only its own machine's games. `harness/shared_queue.py look` reads both queues; `move
+- A run drives only its own machine's games. `harness/shared_queue.py look` reads both queues; `move
   <run> --to <Game> --apply` moves a starved run (README).
