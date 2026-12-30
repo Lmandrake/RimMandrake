@@ -6,8 +6,8 @@ layer generators, floor life and catch carryover, toggle gates, shipped defs, an
 """
 # DIVINGINTERACTION_COVERAGE_GAPS_1: the `toggle_gates` chain below asserts that each Mod Settings toggle in
 # TOGGLE_GATES gates its behaviour in source and flips live. UNCOVERED on purpose:
-# RM_SeaDiveHatch enter/descent (retired, SEA_DIVE_HATCH_RETIRE_1). UNMEASURED: live floor content and
-# floor animal count off the Grey: chain grey_floor_is_a_place generates a floor map directly (layer=, 2026-10-06).
+# RM_SeaDiveHatch enter/descent (retired, SEA_DIVE_HATCH_RETIRE_1). UNMEASURED: floor
+# animal count off the Grey: chain grey_floor_is_a_place generates a floor map directly (layer=, 2026-10-06).
 from modcheck import Suite, ExpectationFailed
 
 suite = Suite("DivingInteraction")
@@ -552,7 +552,7 @@ def grey_floor_is_a_place(t):
         t.screenshot()
 
     def census(defs, pawns=False):
-        r = t.bridge_call("jawa/list_things", defName=",".join(defs), includePawns=pawns, limit=2000) or {}
+        r = t.bridge_call("jawa/list_things", defName=",".join(defs), includePawns=pawns, limit=200000) or {}
         if r.get("success") is False or not r.get("scanned"):
             raise ExpectationFailed("census could not ask (scanned=%r): %r" % (r.get("scanned"), r.get("message")))
         got = {}
@@ -587,3 +587,30 @@ def grey_floor_is_a_place(t):
             r = t.bridge_call("jawa/set_current_map", mapId=0) or {}
             if r.get("success") is not True:
                 raise ExpectationFailed("could not return to map 0: %r" % r)
+
+
+@suite.chain("sea_floors_grow_their_plants")
+def sea_floors_grow_their_plants(t):
+    """A fresh map of each of the four sea floors holds the plants of its sea (northstar/run_sea_floor_plants_live.py)."""
+    import os
+    import sys
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "northstar")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import run_sea_floor_plants_live as floors
+
+    class Bridge:
+        @staticmethod
+        def call(tool, params):
+            return t.bridge_call(tool, **params)
+
+    for sea in floors.SEAS:
+        with t.component("plants_of_" + sea[3:], beyond_toggle=True):
+            if _live(t):
+                row = floors.read_floor(Bridge, sea, 150, "land", floors.free_tile(Bridge), 0, 0)
+                bad = floors.faults(row, min_kinds=3)
+                if bad:
+                    raise ExpectationFailed("; ".join(bad))
+    with t.component("home_again", beyond_toggle=True):
+        if _live(t):
+            floors.call(Bridge, "jawa/set_current_map", mapId=0)

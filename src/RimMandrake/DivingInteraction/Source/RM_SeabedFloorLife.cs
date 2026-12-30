@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace RimMandrake.DivingInteraction
@@ -151,6 +152,26 @@ namespace RimMandrake.DivingInteraction
         public override void Generate(Map map, GenStepParams parms)
         {
             RM_SeabedFloorLife.Reassert(map?.Biome);
+            SetTileTemperature(map);
+        }
+
+        // PlantUtility.CanEverPlantAt refuses a plant whose growing range lies outside the TILE's yearly range, and a floor tile
+        // can still carry the temperature of the surface above it: a save whose layer was mirrored before the floors had their
+        // own, or a tile given its floor biome by hand. The map itself is at the floor biome's constant temperature, so the Chill
+        // (-110) refused all of its plants under a warm tile (read in a game: tile range 16 to 32, 0 plants). The tile takes
+        // the floor's temperature here, before Plants, and the yearly range that the tile keeps is read anew.
+        private static void SetTileTemperature(Map map)
+        {
+            float? constant = map?.Biome?.constantOutdoorTemperature;
+            Tile tile = map?.TileInfo;
+            if (!constant.HasValue || tile == null || !RM_SeabedLayerUtility.IsSeabedTile(map.Tile))
+            {
+                return;
+            }
+
+            tile.temperature = constant.Value;
+            Traverse.Create(tile).Field("cachedMinTemp").SetValue(null);
+            Traverse.Create(tile).Field("cachedMaxTemp").SetValue(null);
         }
     }
 

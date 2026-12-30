@@ -40,7 +40,10 @@
      terrain, RM_SeaFloorGround, is fertility 0. WildPlantSpawner.
      CheckSpawnWildPlantAt bails on `fertilityGrid.FertilityAt(c) <= 0f`
      UNLESS the biome has at least one plant with this flag, and
-     GetDesiredPlantsCountAt then substitutes fertility 1 for such a cell.
+     GetDesiredPlantsCountAt then multiplies by 1 in place of the fertility.
+     THE FLAG IS NOT ENOUGH: the BASE of that number is the fertility too, 0
+     on this ground, so the engine still wants no plant here. RM_SeabedPlantRoom
+     (DivingInteraction) makes the base 1 where a plant of the sea can stand.
      PlantUtility.CanEverPlantAt skips its own fertilityMin check on the same
      flag. Remove it from all seven and the Grey floor has no flora, forever.
 

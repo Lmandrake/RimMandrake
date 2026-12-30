@@ -1,1 +1,3 @@
 Generating a sea floor map for a test or picture: first set the SURFACE world tile of the same id to the sea biome, then generate on RM_SeabedLayer. Without it the floor takes its identity from whatever biome is above (the Chill floor grew 164 plants with a wrong identity and 0 with the right one, 2026-12-29).
+
+Generating a sea floor map for a test or picture: after you paint the surface tile, call RM_SeabedLayerUtility.EnsureLayer(true) so that the floor tile takes the floor's temperature; a floor tile that keeps the land's temperature refused every plant of the Chill (tile range 16 to 32 against plants of -110). Ready-made: DivingInteraction/northstar/run_sea_floor_plants_live.py --path land. The mod now sets the tile's temperature itself before it sows.
