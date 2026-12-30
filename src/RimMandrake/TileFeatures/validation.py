@@ -75,6 +75,11 @@ OWN_ART = {"RM_Plant_" + c + "Cactus": "Graphic_Random" for c in ("Barrel", "Bea
 OWN_ART.update({v: "Graphic_Single" for v in ("RM_ToxicVent", "RM_RotstinkVent", "RM_SmokeVent")})
 NS = "RimMandrake.TileFeatures."
 FOLD_SWITCHES = "RimMandrake.EnvironmentalHazards.RM_FoldSwitchesExtension"
+# Feature -> the number that alone takes its effect away, as its def must name it beside the switch of its group: at 0, or at
+# the value after "=" (RM_FoldSwitchesExtension). Else a landing tells of a find that the slider has emptied.
+FOLD_NUMBERS = {"RM_IncreasedDiseases": "diseaseMtbMultiplier=1", "RM_IncreasedInfestations": "infestationFactor=1",
+                "RM_PoisonousFlora": "poisonSeverityPerHarvest", "RM_RisingWaters": "tideReach",
+                "RM_ToxicVents": "ventCountScale", "RM_RotstinkVents": "ventCountScale", "RM_SmokeVents": "ventCountScale"}
 GAS = {"ToxGas", "RotStink", "BlindSmoke"}
 # Category strings are shared with VEE on purpose (they keep features of one kind from stacking on a tile); they name no def.
 CATEGORY_PARENTS = {"categories", "overrideCategories"}
@@ -117,6 +122,20 @@ def art_findings(defs, tex_root):
                 out.append("%s: no PNG in this mod's Textures/%s/ (borrowed art, or the art is not installed)" % (dn, tex))
         elif not os.path.isfile(base + ".png"):
             out.append("%s: this mod ships no Textures/%s.png (borrowed art, or the art is not installed)" % (dn, tex))
+    return out
+
+
+def switch_findings(app, muts):
+    """One finding per setting that takes a feature's effect away and that the feature's def does not name: the switch of its
+    applier group, and its number in FOLD_NUMBERS."""
+    out = []
+    for group, switch in re.findall(r"ApplyGroup\((\w+), RM_TileFeaturesSettings\.(\w+)", app):
+        names = re.findall(r'"(RM_\w+)"', re.search(r"string\[\] %s\s*=\s*\{(.*?)\};" % group, app, re.S).group(1))
+        for n in names:
+            said = [x.text for x in muts[n].findall("modExtensions/li[@Class='%s']/settings/li" % FOLD_SWITCHES)] if n in muts else []
+            for setting in [switch] + ([FOLD_NUMBERS[n]] if n in FOLD_NUMBERS else []):
+                if NS + "RM_TileFeaturesSettings." + setting not in said:
+                    out.append("%s: its def does not name %s in RM_FoldSwitchesExtension" % (n, setting))
     return out
 
 
@@ -198,13 +217,19 @@ def static_checks():
             sorted(features - set(grouped)), sorted(set(grouped) - features)))
     if len(grouped) != len(set(grouped)):
         bad.append("a feature is in two applier groups")
-    # each feature names, for the hidden finds of the biomes, the switch of its group (the letter of a landing must not tell of it then)
-    for group, switch in re.findall(r"ApplyGroup\((\w+), RM_TileFeaturesSettings\.(\w+)", app):
-        names = re.findall(r'"(RM_\w+)"', re.search(r"string\[\] %s\s*=\s*\{(.*?)\};" % group, app, re.S).group(1))
-        for n in names:
-            said = [x.text for x in muts[n].findall("modExtensions/li[@Class='%s']/settings/li" % FOLD_SWITCHES)] if n in muts else []
-            if NS + "RM_TileFeaturesSettings." + switch not in said:
-                bad.append("%s: its def does not name %s in RM_FoldSwitchesExtension" % (n, switch))
+    # each feature names, for the hidden finds of the biomes, the settings that take it away (the letter of a landing must not
+    # tell of it then)
+    bad.extend(switch_findings(app, muts))
+    # planted negative: a def that loses its number beside the group switch must be seen
+    for n, number in sorted(FOLD_NUMBERS.items()):
+        if n not in muts:
+            continue
+        bare = ET.fromstring(ET.tostring(muts[n]))
+        for li in bare.findall("modExtensions/li[@Class='%s']/settings" % FOLD_SWITCHES):
+            for x in [x for x in li if x.text == NS + "RM_TileFeaturesSettings." + number]:
+                li.remove(x)
+        if len(switch_findings(app, dict(muts, **{n: bare}))) != len(switch_findings(app, muts)) + 1:
+            bad.append("sanity: the fold-switch check does not see %s without %s" % (n, number))
     # vents: rare ticker, a vanilla grid gas, a prefab that places them
     for (tag, dn), e in defs.items():
         if tag != "ThingDef":

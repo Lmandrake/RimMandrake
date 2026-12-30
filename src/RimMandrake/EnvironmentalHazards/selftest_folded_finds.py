@@ -230,7 +230,8 @@ def main():
 
     check("the live proof passes a game where a switched-off find is not rolled", proof_rows({"Pond": (False, False)}, off="true"))
     lie = proof_rows({"Pond": (False, False)}, off="false")
-    check("the live proof sees a landing that tells of a switched-off find", not any("the landing tells of Pond" in f for f in lie) and lie or "")
+    check("the live proof sees a landing that tells of a switched-off find",
+          "" if any("the landing tells of Pond" in f for f in lie) else "not seen: %s" % lie)
 
     marks = ET.parse(os.path.join(HERE, "Defs", "Misc", "RM_CalledOutMarks.xml")).getroot()
     rows = list(csv.DictReader(open(os.path.join(PLAN, "table.csv"), encoding="utf-8")))
@@ -249,7 +250,7 @@ def main():
                                                                       known_settings) and "not seen")
     heir = all_switches([ET.fromstring('<Defs><TileMutatorDef Name="B"><modExtensions><li Class="%s"><settings><li>x</li></settings></li>'
                                        '</modExtensions></TileMutatorDef><TileMutatorDef ParentName="B"><defName>M</defName></TileMutatorDef></Defs>' % SWITCHES)])
-    check("a def says what the def that it inherits from says", heir != {"M": ["x"]} and heir)
+    check("a def says what the def that it inherits from says", "" if heir == {"M": ["x"]} else "read %s" % heir)
     page = open(os.path.join(PLAN, "HOW_TO_FOLD.md"), encoding="utf-8").read()
     check("HOW_TO_FOLD.md has at most 40 lines", len(page.splitlines()) > 40 and len(page.splitlines()))
     example = re.search(r"```xml\n(.*?)```", page, re.S).group(1)
