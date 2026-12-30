@@ -1,0 +1,1 @@
+An error in the update of an earlier map stops the update of every later map in RimWorld, and skyManager.CurSkyGlow then reads 0 on the later maps. When a new map reads dark, look first for 'Root level exception in Update()' in Player.log (the colony map of ASHKARR_RULES_1_2026-12-29 had lost its areaManager).

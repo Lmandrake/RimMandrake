@@ -1,0 +1,1 @@
+RimWorld's own generator of asteroids (WorldComponent_LocationGenerator) adds a full batch of 20 each 90,000 ticks when fewer than 20 stand, and a quest puts one 1 to 3 orbit tiles from a colony. The tiles of the orbit layer with their latitude and longitude are in world/world_orbit_tiles_sub5.csv.

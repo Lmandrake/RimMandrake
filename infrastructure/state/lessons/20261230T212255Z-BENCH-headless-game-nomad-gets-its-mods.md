@@ -1,0 +1,1 @@
+A headless game on Nomad gets its mods and saves at the launch only. A save written into the instance's Saves folder after the launch 'does not exist' for the game: stage it before game_instance.py launch.

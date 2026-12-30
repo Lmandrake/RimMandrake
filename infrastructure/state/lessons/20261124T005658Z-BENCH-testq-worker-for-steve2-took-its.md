@@ -1,1 +1,3 @@
 A testq worker for Steve2 took its Mods and companion folder from RM_STEAMAPPS (Steve1's install): every Steve2 job before 2026-11-23 16:50 attested Steve1's files. Fixed in worker.mods_dir (3bfaf78cd0). A 'FRESH' companion line names a path: read the path, and ask the running game (jawa/running_mods loadedOf=ours) what it loaded.
+
+The same trap in a hand-written script: a run that held Steve2 copied mods for 17 seconds into Steve1's Mods, which another run held, because it took RM_STEAMAPPS from the login shell (2026-12-30). Take /mnt/d/ClaudeWork/rimmandrake/instances/<letter>/game/Mods from the letter of the claimed game.
