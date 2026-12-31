@@ -12,8 +12,8 @@ FACES    every wall-face print site of Regenerate (a strand hanging over a face,
          printed walls over the pieces (the holes and outlets gone). The rule itself: the C# T_WALL_FACE_OVER_LIFTED_WALL_OFFLINE.
 CONTRACT the names WallFaceLift reads by reflection still exist in the South Draws Front mod with the types it binds (a rename there would turn the fix off
          in silence): SouthDrawsFrontSettings.southDrawsFront (public static bool), SouthDrawsFrontKernel.Orders(bool, int) -> bool,
-         .BuildingAltitude(int, int, int) -> float, .LayerTie (const float); and its print patch adds one lift to every quad and prints them flat
-         (`center.y += printingLift`, `topVerticesAltitudeBias = 0f`), the wall print the GSS rule assumes. Every new file is compiled by its project. The face-height C# suite also exercises
+         .BuildingAltitude(int, int, int) -> float, .LayerTie (const float); its print patch prints a building's quads flat
+         (`topVerticesAltitudeBias = 0f`), and a map layer that asked BuildingAltitude for its heights keeps them. Every new file is compiled by its project. The face-height C# suite also exercises
          the adapter with its fixture wall and the reflected setting on and off.
 
     python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cords_draw_on_one_seven.py [--root <a tree holding src/>]
@@ -105,8 +105,11 @@ def main(argv):
             fails.append("CONTRACT: the kernel lost %s" % sig.replace("\\", ""))
     patches = read(os.path.join(pat, "SouthDrawsFrontPatches.cs"))
     pp = body(patches, "public static void PrintPlanePrefix(") or ""
-    if "center.y += printingLift;" not in pp or "topVerticesAltitudeBias = 0f;" not in pp:
-        fails.append("CONTRACT: the print patch no longer adds one flat lift to a building's quads (the wall print the face rule assumes)")
+    if "topVerticesAltitudeBias = 0f;" not in pp:
+        fails.append("CONTRACT: the print patch no longer prints a building's quads flat (the wall print the face rule assumes)")
+    band = read(os.path.join(pat, "Band.cs"))
+    if "bool placed = K.Asked != askedBefore" not in band or "Asked++;" not in (body(kernel, "public static float BuildingAltitude(") or ""):
+        fails.append("CONTRACT: a map layer that asks BuildingAltitude for its own heights is no longer left as it is (the face pieces would be moved twice)")
     proj = read(os.path.join(gss, "RimMandrake_GimmeSomeSlack.csproj"))
     for f in ("Core\\UvRun.cs", "Core\\FaceAltitude.cs", "WallFaceLift.cs"):
         if '<Compile Include="%s" />' % f not in proj:

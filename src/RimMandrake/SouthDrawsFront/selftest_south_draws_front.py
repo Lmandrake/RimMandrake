@@ -1,31 +1,19 @@
 #!/usr/bin/env python3
-"""Offline proof of the south-draws-front math (RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES).
+"""Offline proof of South Draws Front: the numbers of the band, and that the mod's hooks are installed on what it says.
 
-Owner, 2026-10-16: "if you are more south, you go in front."  2026-11-08: "for ALL large pawns and objects in the game".
+Owner, 2026-12-31: "Can we simply set this to true for ALL objects in the game, that south means above always, forever?"
+(2026-10-16: "if you are more south, you go in front."  2026-11-08: "for ALL large pawns and objects in the game".)
 
 Constants are parsed from Source/SouthDrawsFrontKernel.cs, so this cannot drift from the C#.
-Larger y = nearer the camera = in front (pawn and plant materials are cutout, depth-written).
+Larger y = nearer the camera = in front.
 
-  PLANTS (moved from BiomesShell's selftest_plant_draw_order.py with the C#)
-  1. VANILLA reproduces the reported bug on measured Rot pairs (different layers, different sizes).
-  2. The FIX puts the plant of the more southern row in front at every overlapping pixel, for random pairs.
-  3. The band never reaches the next layer (Item).
-  The order inside one row, and that no two overlapping pictures lie so close that they show stripes, run as C#:
-  selftest_south_draws_front_scenarios.py.
-  PAWNS
-  5. VANILLA (Pawn_DrawTracker.cs:60, SeededYOffset by thing id) puts a northern Dalgo-sized pawn in front of a
-     southern one for some id pairs; the FIX puts the southern body in front for every z gap, and a mutant with the
-     sign flipped is caught.
-  6. Ground pawns stay under PawnUnused, flying ones under PawnState, render stack included.
-  BUILDINGS
-  7. A building's lift plus a vanilla +AltInc overlay stays under the next layer; southern rows lift higher.
-  WIRING
-  8. The patch reads the setting, routes SeededYOffset, and the setting defaults on in field, Scribe and UI.
-  9. Each hook of the large animals and of the plants over them is installed; no other mod still carries the rule.
-  FOG (a large plant beside unexplored rock, owner 2026-12-25)
-  10. The setting defaults on, the hooks are installed, and each shader stands in the 1.7 folder with the queue, blend and
-      depth that CrownsOverFog.cs counts on; the parts of a plant sway by the numbers of the game's plant shader.
-Lying, dead, the plant layers and the plants over animals run as C#: selftest_south_draws_front_scenarios.py.
+  VANILLA   the model shows the reported faults: the layer decides first, a random number between pawns.
+  THE BAND  its limits, the order of the places inside one row, each place with room for its columns, and a mutant that is caught.
+  WIRING    each hook is installed, reads the setting, and allocates nothing where it runs for every picture.
+  FOG       (a large plant beside unexplored rock, owner 2026-12-25) the setting, the hooks, and each shader in the 1.7 folder with
+            the queue, blend and depth that CrownsOverFog.cs counts on.
+Every kind of thing against every kind runs as C#: selftest_south_draws_front_scenarios.py. Other mods' tests read `constants`,
+`building_y` and `plant_band` here (Gimme Some Slack); selftest_gss_mast_behind_tall_south_picture.py holds them to the compiled kernel.
 """
 import random
 import re
@@ -37,12 +25,11 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "Source" / "SouthDrawsFrontKernel.cs"
 PATCHES = HERE / "Source" / "SouthDrawsFrontPatches.cs"
 PAWN = HERE / "Source" / "SouthDrawsFrontPawn.cs"
+BAND = HERE / "Source" / "Band.cs"
 MOD = HERE / "Source" / "SouthDrawsFrontMod.cs"
 LAYER = 0.36585367           # Altitudes.LayerSpacing (decompiled 1.6, Altitudes.cs:11)
-NODE = 0.0003658537          # PawnRenderUtility.AltitudeForLayer per layer (PawnRenderUtility.cs:334)
 DEPTH_STEP = 65 / 2 ** 24     # one step of the depth buffer (SouthDrawsFrontKernel.DepthStep)
 VANILLA_TILT = 0.1           # Plant.Print topVerticesAltitudeBias
-PAWN_LAYER = 23              # AltitudeLayer.Pawn
 
 # (layer index, mature visual size) from the 2026-10-04 def dump; drawSize.x is 1 for all of them.
 MEASURED = {
@@ -65,23 +52,47 @@ def check(name, cond, detail=""):
 
 def constants():
     text = SRC.read_text(encoding="utf-8")
-    out = {}
-    for name in ("PlantMinLayer", "CommonLayer", "BuildingMinLayer", "PrintBand", "MaxCarriedOffset",
-                 "PawnFloor", "PawnBand", "PawnColumnShare", "AltInc", "LayerSpacing", "LayerTie"):
-        m = re.search(r"public const (?:int|float) " + name + r"\s*=\s*(-?[0-9.]+)f?;", text)
+    out = {"DepthStep": DEPTH_STEP}
+    for line in re.findall(r"^\s*public const (?:int|float) ([^;]+);", text, re.M):
+        for part in line.split(","):
+            m = re.fullmatch(r"\s*(\w+)\s*=\s*(.+?)\s*", part)
+            if not m:
+                sys.exit("FAIL: could not read %r in %s" % (part, SRC))
+            expr = re.sub(r"(?<=[0-9.])f\b", "", m.group(2))
+            if not re.fullmatch(r"[\w\s.+*/()-]+", expr):
+                sys.exit("FAIL: could not read %r in %s" % (part, SRC))
+            out[m.group(1)] = float(eval(expr, {"__builtins__": {}}, out))
+    for name in ("ThingAt", "ThingTo"):
+        m = re.search(r"float\[\] " + name + r" =\s*\{([^}]*)\}", text)
         if not m:
-            sys.exit(f"FAIL: constant {name} not found in {SRC}")
-        out[name] = float(m.group(1))
-    m = re.search(r"public const float MinGap = ([0-9.]+)f \* DepthStep;", text)
-    if not m:
-        sys.exit(f"FAIL: constant MinGap not found in {SRC}")
-    out["MinGap"] = float(m.group(1)) * DEPTH_STEP
+            sys.exit("FAIL: %s not found in %s" % (name, SRC))
+        out[name] = [out[x] if x in out else float(x.rstrip("f")) for x in re.split(r"[,\s]+", m.group(1).strip(" \n,")) if x]
+    need = {"BandBottom", "BandTop", "PlantsFrom", "PlantsTo", "LayerTie", "AltInc", "LayerSpacing", "MinGap", "CommonLayer", "BuildingMinLayer"}
+    if not need <= set(out) or len(out["ThingAt"]) != len(out["ThingTo"]):
+        sys.exit("FAIL: not found in %s: %s" % (SRC, need - set(out)))
     return out
 
 
-def southness(z, map_z):
-    t = min(1.0, max(0.0, (z + 1) / (map_z + 2)))
-    return 1 - t
+def row_step(map_z, c, over=False):
+    return ((c["OverTop"] - c["OverBottom"]) if over else (c["BandTop"] - c["BandBottom"])) / (map_z + 1)
+
+
+def row_base(foot, map_z, c):
+    return c["BandBottom"] + min(map_z, max(0, map_z - foot)) * row_step(map_z, c)
+
+
+def place(v, c):
+    """Where a building's picture at v layers lies in its row (SouthDrawsFrontKernel.Place, first column)."""
+    at, to = c["ThingAt"], c["ThingTo"]
+    i = 1
+    while i < len(at) - 1 and v >= at[i]:
+        i += 1
+    return to[i - 1] + (min(max(v, at[i - 1]), at[i]) - at[i - 1]) * (to[i] - to[i - 1]) / (at[i] - at[i - 1])
+
+
+def building_y(layer, foot, map_z, c):
+    """SouthDrawsFrontKernel.BuildingAltitude."""
+    return row_base(foot, map_z, c) + place(layer, c) * row_step(map_z, c)
 
 
 def y_at(z, foot, size, base_y, tilt):
@@ -104,34 +115,57 @@ def front(a, b, base_a, base_b, tilt_a, tilt_b):
 
 
 def plant_band(cell_z, c, map_z):
-    """(lowest, bound on the highest) altitude of the plants of one row: from a quarter tie over its Building things to under
-    the next row's (SouthDrawsFrontKernel.PlantAltitude; its slots run in C#)."""
-    on_top = c["CommonLayer"] * LAYER + c["PrintBand"] * southness(cell_z, map_z)
-    return on_top - 1.75 * c["LayerTie"], on_top + c["PrintBand"] / (map_z + 2) - 2 * c["LayerTie"] - c["MinGap"]
+    """(lowest, bound on the highest) altitude of the plants of one row (SouthDrawsFrontKernel.PlantAltitude; its slots run in C#)."""
+    y, step = row_base(cell_z, map_z, c), row_step(map_z, c)
+    return y + c["PlantsFrom"] * step, y + c["PlantsTo"] * step - c["MinGap"]
 
 
-def pawn_offset(z, map_z, flight, c, sign=1, col_frac=0.0):
-    return c["PawnFloor"] + c["PawnBand"] * (southness(z, map_z) if sign > 0 else 1 - southness(z, map_z)) \
-        + col_frac * c["PawnColumnShare"] * c["PrintBand"] / (map_z + 2) \
-        + c["PawnBand"] * min(1.0, max(0.0, flight))
+def places(c):
+    """The parts of one row from the bottom up: (name, from, to), each with the room of its columns."""
+    b = lambda v: place(v, c)
+    shift = 3 * c["ColumnShift"]
+    return [("doors", b(14), b(14.999)), ("buildings", b(15), b(15.999) + shift), ("buildings, BuildingBelowTop", b(16), b(16.999) + shift),
+            ("buildings, BuildingOnTop", b(17), b(17.999) + shift), ("plants", c["PlantsFrom"], c["PlantsTo"]),
+            ("items", c["ItemsFrom"], c["ItemsFrom"] + c["ItemSlots"] * c["ItemSlot"] + 0.0045),
+            ("who lies", c["LyingFrom"], c["LyingFrom"] + c["LyingColumns"] * c["PawnSlot"]),
+            ("who stands", c["StandingFrom"], c["StandingFrom"] + c["StandingColumns"] * c["PawnSlot"]),
+            ("fire", c["FireFrom"], c["FireTo"] + 3 * 0.0012)]
 
 
-def pawn_body_front(c, sign=1, trials=20000):
-    """Two pawns' body nodes (render layer 0): is the southern one in front across worst-case columns?"""
-    rng = random.Random(1108)
-    for _ in range(trials):
-        map_z = rng.choice([75, 200, 250, 325, 500])
-        zs = rng.uniform(0, map_z - 1)
-        zn = zs + rng.uniform(0.08, 4.0)
-        if pawn_offset(zs, map_z, 0, c, sign, col_frac=0.0) <= pawn_offset(zn, map_z, 0, c, sign, col_frac=1.0):
-            return False, (zs, zn, map_z)
-    return True, None
+def disorder(rows):
+    """The first place of a row that starts under the end of the one before it, or None."""
+    for a, b in zip(rows, rows[1:]):
+        if b[1] < a[2]:
+            return "%s (to %.4f) reach into %s (from %.4f)" % (a[0], a[2], b[0], b[1])
+    return None if 0 <= rows[0][1] and rows[-1][2] < 1 else "the row is left"
+
+
+def method(source, name):
+    """The text of the C# method of this name, by its braces."""
+    m = re.search(r"\b(?:void|bool|float) %s\(" % name, source)
+    if not m:
+        return ""
+    at = source.index("{", m.end())
+    depth = 0
+    for i in range(at, len(source)):
+        depth += {"{": 1, "}": -1}.get(source[i], 0)
+        if depth == 0:
+            return source[at:i + 1]
+    return ""
+
+
+def hooked(patches, target, hook):
+    """Does one harmony.Patch statement name both?"""
+    name = "nameof(%s)" % hook
+    if target.startswith("LastDrawMesh"):
+        target = "harmony.Patch(last,"
+    return any(target in x and (name in x or "nameof(%s)" % hook.split(".")[-1] in x) for x in patches.split(";"))
 
 
 def main():
     c = constants()
 
-    # 1-4 plants
+    # vanilla's faults
     south, north = (10.0, MEASURED["RM_WitchesOyster"][1]), (12.0, MEASURED["RM_GiantAgarilux"][1])
     check("plants: vanilla model reproduces the layer bug", front(south, north, 11 * LAYER, 17 * LAYER, VANILLA_TILT, VANILLA_TILT) == "b")
     south, north = (10.0, MEASURED["RM_DribblingCap"][1]), (14.0, MEASURED["RM_AgelessCap"][1])
@@ -153,76 +187,61 @@ def main():
             lost = (fa, sa, fb, sb, map_z, r)
             break
     check(f"plants: the southern row wins on {checked} overlapping random pairs", lost is None and checked >= 5000, lost)
-    top = c["CommonLayer"] * LAYER + c["PrintBand"] + c["MaxCarriedOffset"]
-    check("plants: band top stays under the Item layer", top < (c["CommonLayer"] + 1) * LAYER, top)
-    check("plants: PlantMinLayer <= CommonLayer", c["PlantMinLayer"] <= c["CommonLayer"])
-
-    # 5 pawns: vanilla seeded order is a coin flip; the fix is south-first; a flipped mutant is caught
-    north_wins = 0
+    # the band
+    check("kernel: AltInc and LayerSpacing match the decompile", abs(c["AltInc"] - 0.03658537) < 1e-7 and abs(c["LayerSpacing"] - LAYER) < 1e-7)
+    check("band: over the ground's shadows (Shadows + 0.0457), its top 0.30 over BuildingOnTop",
+          c["BandBottom"] > 13 * LAYER + 0.0457 and abs(c["BandTop"] - 17 * LAYER - 0.30) < 1e-6, (c["BandBottom"], c["BandTop"]))
+    check("band: the second one lies over the first and other mods' dark, under who flies; who flies is under PawnState + a layer",
+          c["BandTop"] < c["OverBottom"] < c["OverTop"] < 23 * LAYER + c["FlightFloor"] and 23 * LAYER + c["FlightFloor"] + 2 * c["FlightBand"] < 26 * LAYER)
+    rows = places(c)
+    check("row: doors, buildings, plants, items, who lies, who stands, fire, none into the next", disorder(rows) is None, disorder(rows))
+    mutant = list(rows)
+    mutant[4], mutant[5] = mutant[5], mutant[4]
+    check("row: a mutant with items under plants is caught", disorder(mutant) is not None)
+    check("row: the heights of a building's parts always rise", all(a < b for k in ("ThingAt", "ThingTo") for a, b in zip(c[k], c[k][1:])))
+    for map_z in (200, 250, 325):
+        gap = row_step(map_z, c) * min(b[1] - a[2] for a, b in zip(rows, rows[1:]))
+        check("row, map %d: two columns of pawns lie more than MinGap apart" % map_z,
+              row_step(map_z, c) * (c["PawnSlot"] - 0.076) > c["MinGap"] and gap >= 0, row_step(map_z, c) * (c["PawnSlot"] - 0.076) / DEPTH_STEP)
     rng = random.Random(60)
-    for _ in range(1000):
-        seed_s, seed_n = rng.uniform(-c["AltInc"], c["AltInc"]), rng.uniform(-c["AltInc"], c["AltInc"])
-        if seed_n > seed_s:
-            north_wins += 1
+    north_wins = sum(rng.uniform(-1, 1) > rng.uniform(-1, 1) for _ in range(1000))
     check(f"pawns: vanilla SeededYOffset puts the northern pawn in front in {north_wins}/1000 id pairs", 300 < north_wins < 700)
-    ok, bad = pawn_body_front(c)
-    check("pawns: the southern body is in front for every gap 0.08..4 cells on maps 75..500 across worst-case columns", ok, bad)
-    ok_mut, _ = pawn_body_front(c, sign=-1, trials=200)
-    check("pawns: a mutant with the sign flipped is caught", not ok_mut)
-    # What the render stack leaves: a northern node on render layer L pokes over a southern body closer than this.
-    step250 = c["PawnBand"] / 252
-    check("pawns: on a 250 map an animal overlay (layer 10) is ordered beyond %.1f cells, a human head (layer 50) "
-          "beyond %.1f (measured limit, reported)" % (10 * NODE / step250, 50 * NODE / step250), True)
 
-    # 6 pawn bounds
-    stack_top = 100 * NODE
-    max_col = c["PawnColumnShare"] * c["PrintBand"] / (25 + 2)
-    ground_top = c["PawnFloor"] + c["PawnBand"] + max_col + stack_top
-    check("pawns: ground top %.3f stays under PawnUnused (+%.3f)" % (ground_top, LAYER), ground_top < LAYER)
-    fly_top = c["PawnFloor"] + 2 * c["PawnBand"] + max_col + c["AltInc"] + stack_top
-    check("pawns: flying top %.3f stays under PawnState (+%.3f)" % (fly_top, 2 * LAYER), fly_top < 2 * LAYER)
-    low = c["PawnFloor"] - 10 * NODE
-    check("pawns: lowest %.4f is no lower than vanilla's lowest" % low, low >= -c["AltInc"] - 10 * NODE - 1e-9)
-    check("pawns: kernel AltInc and LayerSpacing match the decompile",
-          abs(c["AltInc"] - 0.03658537) < 1e-7 and abs(c["LayerSpacing"] - LAYER) < 1e-7)
-
-    # 7 buildings
-    btop = c["PrintBand"] + c["AltInc"]
-    check("buildings: lift + a vanilla AltInc overlay (%.3f) stays under the next layer" % btop, btop < LAYER)
-    check("buildings: a southern row lifts higher", c["PrintBand"] * southness(10, 250) > c["PrintBand"] * southness(11, 250))
-    check("buildings: Building..BuildingOnTop", c["BuildingMinLayer"] == 15 and c["CommonLayer"] == 17)
-
-    # 8 wiring
-    patches, pawn, mod = PATCHES.read_text(encoding="utf-8"), PAWN.read_text(encoding="utf-8"), MOD.read_text(encoding="utf-8")
+    # wiring
+    patches, pawn, mod, band = (p.read_text(encoding="utf-8") for p in (PATCHES, PAWN, MOD, BAND))
     check("wiring: DrawPos transpiler routes SeededYOffset to OrderedYOffset",
           "nameof(Pawn_DrawTracker.SeededYOffset)" in patches and "nameof(SouthDrawsFrontPawn.OrderedYOffset)" in patches)
-    check("wiring: the pawn hook falls back to vanilla when off", "!SouthDrawsFrontSettings.southDrawsFront" in pawn
+    check("wiring: the pawn hook falls back to vanilla when off", "SouthDrawsFrontSettings.southDrawsFront ? pawn?.Map : null" in pawn
           and "return tracker.SeededYOffset" in pawn)
-    check("wiring: the printer hook reads the setting", "SouthDrawsFrontSettings.southDrawsFront" in patches)
     check("wiring: setting defaults on (field, Scribe, UI label)",
           "public static bool southDrawsFront = true;" in mod and 'Scribe_Values.Look(ref southDrawsFront, "southDrawsFront", true);' in mod
           and '"Southern things draw in front"' in mod and "SouthDrawsFrontPatches.Reprint()" in mod)
-    check("wiring: no allocation or LINQ in the per-frame pawn hook", "new " not in pawn.split("OrderedYOffset", 1)[1]
-          and "System.Linq" not in pawn)
+    bodies = {name: method(band, name) for name in ("ThingDrawPrefix", "DrawMeshPrefix", "LayerFinalizePrefix")}
+    check("wiring: every hook on a picture reads the setting", all("SouthDrawsFrontSettings.southDrawsFront" in b for b in bodies.values())
+          and "SouthDrawsFrontSettings.southDrawsFront" in method(patches, "TakePrintFromPrefix"))
+    hot = [pawn.split("OrderedYOffset", 1)[1]] + [method(band, n) for n in ("ThingDrawPrefix", "ThingDrawFinalizer", "DrawMeshPrefix", "DrawMeshQueuePrefix", "Height", "Loose")]
+    check("wiring: no allocation or LINQ in what runs for every picture", not any(re.search(r"\bnew (?!IntVec3\b)", h) for h in hot) and "System.Linq" not in band + pawn)
+    for target, hook in (("LastDrawMesh(out bool queue)", "Band.DrawMeshQueuePrefix"), ("LastDrawMesh(out bool queue)", "Band.DrawMeshPrefix"),
+                         ("nameof(Thing.DynamicDrawPhase)", "Band.ThingDrawPrefix"), ("nameof(Thing.DynamicDrawPhase)", "Band.ThingDrawFinalizer"),
+                         ('typeof(SectionLayer_ThingsGeneral), "TakePrintFrom"', "SouthDrawsFrontPatches.TakePrintFromPostfix"),
+                         ("nameof(MapDrawLayer.GetSubMesh)", "Band.GetSubMeshPostfix"), ("nameof(LayerSubMesh.FinalizeMesh)", "Band.LayerFinalizePrefix"),
+                         ("nameof(MapDrawer.DrawMapMesh)", "Band.MapMeshPrefix"), ("nameof(PawnRenderTree.ParallelPreDraw)", "PawnPictures.ParallelPreDrawPostfix")):
+        check("wiring: %s is hooked by %s" % (target, hook), hooked(patches, target, hook))
+    check("wiring: what a thing prints is moved when its Print is done", "Band.PrintDone()" in method(patches, "TakePrintFromPostfix"))
 
-    # 9 the hooks for large animals and the plants in front of them
-    for target, hook in (('typeof(PawnRenderer), "GetBodyPos"', "LargeAnimals.GetBodyPosPostfix"),
-                         ("nameof(Corpse.DynamicDrawPhaseAt)", "LargeAnimals.CorpseDrawPrefix"),
-                         ("nameof(PawnRenderTree.ParallelPreDraw)", "LargeAnimals.ParallelPreDrawPostfix"),
-                         ("nameof(SectionLayer_Things.Regenerate)", "SouthernPlantsOverAnimals.RegeneratePrefix"),
+    # the copies over a pawn under another mod's dark
+    for target, hook in (("nameof(SectionLayer_Things.Regenerate)", "SouthernPlantsOverAnimals.RegeneratePrefix"),
                          ("nameof(Pawn.DynamicDrawPhaseAt)", "SouthernPlantsOverAnimals.PawnDrawPostfix"),
                          ("nameof(DynamicDrawManager.DrawDynamicThings)", "SouthernPlantsOverAnimals.Flush")):
-        at = patches.find(target)
-        check("wiring: %s is hooked by %s" % (target, hook), at >= 0 and "nameof(%s)" % hook in patches[at:at + 260])
+        check("wiring: %s is hooked by %s" % (target, hook), hooked(patches, target, hook))
     check("wiring: the printer records every large plant quad", "SouthernPlantsOverAnimals.Record(" in patches)
-    # 10 the fog
+    # the fog
     check("fog: setting defaults on (field, Scribe, UI)", "public static bool crownsOverFog = true;" in mod
           and 'Scribe_Values.Look(ref crownsOverFog, "crownsOverFog", true);' in mod and "crownsOverFog != fogBefore" in mod)
     for target, hook in (("nameof(SectionLayer_FogOfWar.Regenerate)", "CrownsOverFog.FogPostfix"),
                          ("nameof(SectionLayer_LightingOverlay.Regenerate)", "CrownsOverFog.LightPostfix"),
                          ("nameof(MapDrawer.Dispose)", "CrownsOverFog.MapDrawerDisposePostfix")):
-        at = patches.find(target)
-        check("wiring: %s is hooked by %s" % (target, hook), at >= 0 and "nameof(%s)" % hook in patches[at:at + 260])
+        check("wiring: %s is hooked by %s" % (target, hook), hooked(patches, target, hook))
     check("wiring: the fog mask is drawn each frame", "nameof(CrownsOverFog.DrawPostfix)" in patches)
     defs = {d.findtext("defName"): d.find("shaderProgram") for d in ET.parse(HERE / "1.7/Defs/ShaderDefs/RM_PlantOverFog.xml").getroot()}
     asked = set(re.findall(r'PlantParts\.Ours\("(\w+)"\)', "".join(p.read_text(encoding="utf-8") for p in (HERE / "Source").glob("*.cs"))))

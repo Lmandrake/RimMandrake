@@ -8,16 +8,15 @@ using Verse;
 
 namespace RimMandrake.SouthDrawsFront
 {
-    // A large animal behind a large plant (owner, 2026-12-22: "all plants and animals ... south draws before north for overlap
-    // purposes"). Pawns sit on a layer above every printed plant, so an animal north of a tree was drawn over the tree.
-    // Lifting the trees over the pawns would hide people and cover the buildings south of a tree. So the tree stays where it is,
-    // and the part of it that lies inside the animal's picture is drawn once more, just above that one animal:
-    //   * Record keeps every large plant quad the map mesh prints, per map section, and drops it when that section is printed
-    //     again, so the copies are always the quads on screen;
-    //   * PawnDrawPostfix, after a large animal is drawn, copies the parts of the southern plants inside its picture, each a
-    //     level above the plants that it covers there (Covering), in the order the map mesh gives them;
+    // What stands south of a pawn, drawn once more over it, where the pawn cannot lie in the one band: under another mod's picture
+    // (OverPlaces.cs) the pawn is lifted over that picture, and so over every plant and building too. There the part of each
+    // southern thing that lies inside the pawn's picture is drawn again just above that one pawn:
+    //   * Record keeps every large plant quad the map mesh prints, per map section (CrownsOverFog.cs reads them too), and on a map
+    //     with such places every printed picture that stands in the band; a section that is printed again drops its own;
+    //   * PawnDrawPostfix, after such a pawn is drawn, copies the parts of the southern pictures inside its own, each a level above
+    //     the ones that it covers there (Covering), in the order the map mesh gives them;
     //   * Flush sends one mesh per material when the map's moving things are done.
-    // Everything here runs on the main thread (MapDrawer's regeneration, DrawPhase.Draw).
+    // Everything here runs on the main thread (MapDrawer's regeneration, DrawPhase.Draw). Other mods know this class by its name.
     [StaticConstructorOnStartup]
     public static class SouthernPlantsOverAnimals
     {
@@ -46,6 +45,7 @@ namespace RimMandrake.SouthDrawsFront
             public Vector2 uvBL, uvTL, uvTR, uvBR;
             public Color32 cBL, cTL, cTR, cBR;
             public float payload;             // the plant's sway phase
+            public float turn;                // degrees clockwise about its middle: a chunk lies at any angle. The sides are of the quad before the turn
             public Thing plant;
         }
 
@@ -84,6 +84,7 @@ namespace RimMandrake.SouthDrawsFront
 
         private static readonly List<Covered> coveredAnimals = new List<Covered>();
         private static readonly List<Box> parts = new List<Box>(), partsNext = new List<Box>();
+        private const float HeadLift = 0.34f;     // cells: a person's head and hair lie on their body's picture, moved so far north (BodyTypeDef.headOffset)
         private const float SameRow = 0.1f;       // cells between two animals of one row
         private const float CutMargin = 0.0002f;  // cells
         private static readonly List<Cover> covers = new List<Cover>();
@@ -98,7 +99,8 @@ namespace RimMandrake.SouthDrawsFront
 
         private class MapQuads
         {
-            public SectionQuads[] sections;
+            public SectionQuads[] sections;   // plants larger than one cell
+            public SectionQuads[] others;     // every other printed thing of the band, on a map with OverPlaces
             public int across;
         }
 
@@ -130,6 +132,7 @@ namespace RimMandrake.SouthDrawsFront
             {
                 m = new MapQuads { across = (map.Size.x + Section.Size - 1) / Section.Size };
                 m.sections = new SectionQuads[m.across * ((map.Size.z + Section.Size - 1) / Section.Size)];
+                m.others = new SectionQuads[m.sections.Length];
                 byMap.Add(map, m);
             }
             return m;
@@ -139,7 +142,9 @@ namespace RimMandrake.SouthDrawsFront
         {
             if (!(__instance is SectionLayer_ThingsGeneral) || ___section?.map == null || !byMap.TryGetValue(___section.map, out MapQuads m))
                 return;
-            SectionQuads s = m.sections[___section.botLeft.z / Section.Size * m.across + ___section.botLeft.x / Section.Size];
+            int index = ___section.botLeft.z / Section.Size * m.across + ___section.botLeft.x / Section.Size;
+            m.others[index]?.quads.Clear();
+            SectionQuads s = m.sections[index];
             if (s == null)
                 return;
             s.quads.Clear();
@@ -153,9 +158,10 @@ namespace RimMandrake.SouthDrawsFront
             return sections != null;
         }
 
-        /// <summary>From the print hook: one quad of a plant that is larger than one cell, as it goes into the map mesh.</summary>
+        /// <summary>From the print hook: one quad of a plant that is larger than one cell, as it goes into the map mesh; or
+        /// (standsAt: its foot's row) of any other thing.</summary>
         public static void Record(Thing plant, Vector3 center, Vector2 size, Material mat, bool flipUv, Vector2[] uvs, Color32[] colors,
-            float payload, bool overlay, float tilt = 0f)
+            float payload, bool overlay, float tilt = 0f, float? standsAt = null, float turn = 0f)
         {
             Map map = plant.Map;
             if (map == null || mat == null)
@@ -163,11 +169,12 @@ namespace RimMandrake.SouthDrawsFront
             MapQuads m = For(map);
             IntVec3 pos = plant.Position;
             int index = pos.z / Section.Size * m.across + pos.x / Section.Size;
-            SectionQuads s = m.sections[index] ?? (m.sections[index] = new SectionQuads());
+            SectionQuads[] kept = standsAt == null ? m.sections : m.others;
+            SectionQuads s = kept[index] ?? (kept[index] = new SectionQuads());
             var q = new Quad
             {
                 x0 = center.x - 0.5f * size.x, x1 = center.x + 0.5f * size.x, z0 = center.z - 0.5f * size.y, z1 = center.z + 0.5f * size.y,
-                plantZ = pos.z + 0.5f, printedY = center.y, tilt = tilt, overlay = overlay, mat = mat, payload = payload, plant = plant,
+                plantZ = (standsAt ?? pos.z) + 0.5f, printedY = center.y, tilt = tilt, overlay = overlay, mat = mat, payload = payload, plant = plant, turn = turn,
                 cBL = White, cTL = White, cTR = White, cBR = White,
             };
             if (uvs != null)
@@ -183,40 +190,48 @@ namespace RimMandrake.SouthDrawsFront
             {
                 q.cBL = colors[0]; q.cTL = colors[1]; q.cTR = colors[2]; q.cBR = colors[3];
             }
+            Box at = Around(q);
             if (s.quads.Count == 0)
             {
-                s.x0 = q.x0; s.x1 = q.x1; s.z0 = q.z0; s.z1 = q.z1; s.southmost = q.plantZ;
+                s.x0 = at.x0; s.x1 = at.x1; s.z0 = at.z0; s.z1 = at.z1; s.southmost = q.plantZ;
             }
             else
             {
-                s.x0 = Mathf.Min(s.x0, q.x0); s.x1 = Mathf.Max(s.x1, q.x1);
-                s.z0 = Mathf.Min(s.z0, q.z0); s.z1 = Mathf.Max(s.z1, q.z1);
+                s.x0 = Mathf.Min(s.x0, at.x0); s.x1 = Mathf.Max(s.x1, at.x1);
+                s.z0 = Mathf.Min(s.z0, at.z0); s.z1 = Mathf.Max(s.z1, at.z1);
                 s.southmost = Mathf.Min(s.southmost, q.plantZ);
             }
             s.quads.Add(q);
         }
 
-        /// <summary>Where a large animal is drawn, by what depth it is ordered, and the altitude of the lowest animal of its row; false when no plant may cover it (small, a
-        /// person, flying, hidden, not on a map).</summary>
-        private static bool Stands(Pawn pawn, out Map map, out Vector3 body, out float standZ, out float rowY, out float half)
+        /// <summary>Where a pawn in the second band is drawn, where it stands (a cell's centre, z) and the height of its row; false for
+        /// every other pawn. Greentide patches this method by its name and by the names map, body and half: it says false where a great
+        /// root or its wood is painted over the southern plants. No pawn: is this cell free of such a picture?</summary>
+        private static bool Stands(Pawn pawn, Map at, IntVec3 cell, out Map map, out Vector3 body, out float standZ, out float rowY, out float half)
         {
-            map = null; body = default; standZ = rowY = half = 0f;
-            float cells = LargeAnimals.Cells(pawn);
-            if (cells <= SouthDrawsFrontKernel.LargeSize)
+            map = at; body = new Vector3(cell.x + 0.5f, 0f, cell.z + 0.5f); standZ = rowY = 0f; half = 0.5f;
+            if (pawn == null)
+                return true;
+            map = null; body = default; half = 0f;
+            Thing seen = pawn.Spawned ? (Thing)pawn : pawn.Corpse;
+            if (seen == null || !seen.Spawned || pawn.IsHiddenFromPlayer() || !Band.RowOf(seen, seen.Map, out Band.Row row) || !row.over)
                 return false;
-            Corpse corpse = pawn.Spawned ? null : pawn.Corpse;
-            if (!pawn.Spawned && (corpse == null || !corpse.Spawned))
-                return false;
-            if ((pawn.flight != null && pawn.flight.Flying) || pawn.IsHiddenFromPlayer())
-                return false;
-            map = pawn.Spawned ? pawn.Map : corpse.Map;
+            map = seen.Map;
             body = pawn.Drawer.renderer.SilhouettePos;   // the body position RenderPawnAt just drew at
-            standZ = pawn.Spawned ? pawn.Drawer.tweener.TweenedPos.z : corpse.DrawPos.z;
-            rowY = body.y - SouthDrawsFrontKernel.PawnColumn(pawn.Spawned ? pawn.Drawer.tweener.TweenedPos.x : corpse.DrawPos.x, map.Size.z);
+            standZ = row.foot + 0.5f;
+            rowY = row.baseY;
             // Lying, the picture turns by any angle: the circle around it.
-            half = 0.5f * cells * (pawn.Spawned && pawn.GetPosture() == PawnPosture.Standing ? 1f : 1.4143f);
-            return true;
+            half = 0.5f * PawnPictures.Cells(pawn);
+            if (!pawn.Spawned || pawn.GetPosture() != PawnPosture.Standing)
+                half = 1.4143f * half + (pawn.RaceProps.Humanlike ? HeadLift : 0f);
+            return half > 0f;
         }
+
+        /// <summary>For an item: does the mod that patches Stands say that its picture lies on this cell?</summary>
+        internal static bool Painted(Map map, IntVec3 at) => !Stands(null, map, at, out _, out _, out _, out _, out _);
+
+        /// <summary>For the live probe: a pawn on such a picture gets no copies, for the picture hides the southern things.</summary>
+        internal static bool OnPicture(Pawn pawn) => !Stands(pawn, null, default, out _, out _, out _, out _, out _);
 
         public static void PawnDrawPostfix(Pawn __instance, DrawPhase phase)
         {
@@ -238,8 +253,14 @@ namespace RimMandrake.SouthDrawsFront
                     // Each block is cut a hair wider than the one under it, so rounding shows no line of the plant behind there.
                     float wider = c.block * CutMargin, reach = Exact(c.q.mat) ? CrownsOverFogKernel.SwayAmp : 0f;
                     var shown = new Box { x0 = part.x0 - wider, x1 = part.x1 + wider, z0 = part.z0 - wider, z1 = part.z1 + wider };
-                    if (c.block < 0 || c.x0 >= part.x1 || c.x1 <= part.x0 || c.z0 >= part.z1 || c.z1 <= part.z0
-                        || !SouthDrawsFrontKernel.Crop(c.q.x0, c.q.x1, shown.x0 - reach, shown.x1 + reach, out float u0, out float u1)
+                    if (c.block < 0 || c.x0 >= part.x1 || c.x1 <= part.x0 || c.z0 >= part.z1 || c.z1 <= part.z0)
+                        continue;
+                    if (c.q.turn != 0f)
+                    {
+                        EmitTurned(c.q, map, c.y, c.y + veilLift, shown);
+                        continue;
+                    }
+                    if (!SouthDrawsFrontKernel.Crop(c.q.x0, c.q.x1, shown.x0 - reach, shown.x1 + reach, out float u0, out float u1)
                         || !SouthDrawsFrontKernel.Crop(c.q.z0, c.q.z1, shown.z0 - reach, shown.z1 + reach, out float v0, out float v1))
                         continue;
                     // A veiled copy stands still where the veil cannot sway with it: a copy blown a hair aside showed a bright line.
@@ -278,12 +299,14 @@ namespace RimMandrake.SouthDrawsFront
             covers.Clear();
             veilLift = 0f;
             here = default;
-            if (!Stands(pawn, out map, out Vector3 body, out float standZ, out float rowY, out float half) || !byMap.TryGetValue(map, out MapQuads m))
+            if (!Stands(pawn, null, default, out map, out Vector3 body, out float standZ, out float rowY, out float half) || !byMap.TryGetValue(map, out MapQuads m))
                 return false;
-            float x0 = body.x - half, x1 = body.x + half, z0 = body.z - half, z1 = body.z + half;
+            float x0 = body.x - half, x1 = body.x + half, z0 = body.z - half;
+            float z1 = body.z + half + (pawn.RaceProps.Humanlike ? HeadLift : 0f);   // lying it is in half already; a hair more costs nothing
             bool snow = false;
-            foreach (SectionQuads s in m.sections)
+            for (int n = 0; n < m.sections.Length * 2; n++)
             {
+                SectionQuads s = n < m.sections.Length ? m.sections[n] : m.others[n - m.sections.Length];
                 if (s == null || s.quads.Count == 0 || s.x0 >= x1 || s.x1 <= x0 || s.z0 >= z1 || s.z1 <= z0
                     || !SouthDrawsFrontKernel.PlantCovers(s.southmost, standZ))
                     continue;
@@ -291,14 +314,16 @@ namespace RimMandrake.SouthDrawsFront
                 for (int i = 0; i < quads.Count; i++)
                 {
                     Quad q = quads[i];
-                    if (!SouthDrawsFrontKernel.PlantCovers(q.plantZ, standZ)
-                        || q.x0 >= x1 || q.x1 <= x0 || q.z0 >= z1 || q.z1 <= z0)
+                    if (!SouthDrawsFrontKernel.PlantCovers(q.plantZ, standZ))
+                        continue;
+                    Box at = Around(q);
+                    if (at.x0 >= x1 || at.x1 <= x0 || at.z0 >= z1 || at.z1 <= z0)
                         continue;
                     snow |= q.overlay;
                     covers.Add(new Cover
                     {
                         q = q,
-                        x0 = Mathf.Max(q.x0, x0), x1 = Mathf.Min(q.x1, x1), z0 = Mathf.Max(q.z0, z0), z1 = Mathf.Min(q.z1, z1),
+                        x0 = Mathf.Max(at.x0, x0), x1 = Mathf.Min(at.x1, x1), z0 = Mathf.Max(at.z0, z0), z1 = Mathf.Min(at.z1, z1),
                     });
                 }
             }
@@ -377,7 +402,9 @@ namespace RimMandrake.SouthDrawsFront
             int n = b.verts.Count;
             // Without this mod's shader a corner on a cut edge stands still. The wind moves the top of a plant further than its foot, so where a swaying leaf was
             // cut above a trunk behind it, a line of the trunk showed under the leaf (Steve4, 2026-12-25).
-            bool west = still || u0 > 0f, east = still || u1 < 1f, south = v0 > 0f, north = v1 < 1f;
+            // Only a plant moves: in every other picture the alpha is how solid it is.
+            bool sways = PlantParts.Sways(q.mat), west = sways && (still || u0 > 0f), east = sways && (still || u1 < 1f);
+            bool south = sways && v0 > 0f, north = sways && v1 < 1f;
             Corner(b, q, u0, v0, y, west || south);
             Corner(b, q, u0, v1, y, west || north);
             Corner(b, q, u1, v1, y, east || north);
@@ -386,13 +413,100 @@ namespace RimMandrake.SouthDrawsFront
             b.tris.Add(n); b.tris.Add(n + 2); b.tris.Add(n + 3);
         }
 
+        /// <summary>The box round a quad, turned or not.</summary>
+        internal static Box Around(in Quad q)
+        {
+            if (q.turn == 0f)
+                return new Box { x0 = q.x0, x1 = q.x1, z0 = q.z0, z1 = q.z1 };
+            float cos = Mathf.Abs(Mathf.Cos(q.turn * Mathf.Deg2Rad)), sin = Mathf.Abs(Mathf.Sin(q.turn * Mathf.Deg2Rad));
+            float w = 0.5f * (q.x1 - q.x0), h = 0.5f * (q.z1 - q.z0), x = 0.5f * (q.x0 + q.x1), z = 0.5f * (q.z0 + q.z1);
+            float halfX = w * cos + h * sin, halfZ = w * sin + h * cos;
+            return new Box { x0 = x - halfX, x1 = x + halfX, z0 = z - halfZ, z1 = z + halfZ };
+        }
+
+        // A chunk: its turned picture cut to the box, and the other mod's veil over it. It never sways.
+        private static void EmitTurned(in Quad q, Map map, float y, float veilY, in Box shown)
+        {
+            if (!batches.TryGetValue(q.mat, out Batch b))
+                batches[q.mat] = b = new Batch();
+            Turned(q, shown);
+            Fan(b, q, y, null, default);
+            if (VeilAt == null)
+                return;
+            Box at = Around(q);
+            SouthDrawsFrontKernel.VeilCuts(Mathf.Max(at.x0, shown.x0), Mathf.Min(at.x1, shown.x1), cutsX);
+            SouthDrawsFrontKernel.VeilCuts(Mathf.Max(at.z0, shown.z0), Mathf.Min(at.z1, shown.z1), cutsZ);
+            for (int j = 0; j + 1 < cutsZ.Count; j++)
+                for (int i = 0; i + 1 < cutsX.Count; i++)
+                {
+                    veilX0 = cutsX[i]; veilX1 = cutsX[i + 1]; veilZ0 = cutsZ[j]; veilZ1 = cutsZ[j + 1];
+                    veilSW = VeilAt(map, veilX0, veilZ0); veilSE = VeilAt(map, veilX1, veilZ0);
+                    veilNW = VeilAt(map, veilX0, veilZ1); veilNE = VeilAt(map, veilX1, veilZ1);
+                    if ((veilSW.a | veilSE.a | veilNW.a | veilNE.a) <= 1)
+                        continue;
+                    Material mat = VeilMat(q, out Rect uv);
+                    if (mat == null)
+                        return;
+                    if (!batches.TryGetValue(mat, out Batch v))
+                        batches[mat] = v = new Batch();
+                    Turned(q, new Box { x0 = veilX0, x1 = veilX1, z0 = veilZ0, z1 = veilZ1 });
+                    Fan(v, q, veilY, VeilOfPoly, uv);
+                }
+        }
+
+        // Into poly: the turned quad, clockwise from above, inside the box.
+        private static void Turned(in Quad q, in Box box)
+        {
+            float cos = Mathf.Cos(q.turn * Mathf.Deg2Rad), sin = Mathf.Sin(q.turn * Mathf.Deg2Rad);
+            float x = 0.5f * (q.x0 + q.x1), z = 0.5f * (q.z0 + q.z1), w = q.x1 - x, h = q.z1 - z;
+            poly.Clear();
+            for (int i = 0; i < 4; i++)
+            {
+                float dx = i < 2 ? -w : w, dz = i == 0 || i == 3 ? -h : h;
+                poly.Add(new CrownsOverFogKernel.Pt(x + dx * cos + dz * sin, z - dx * sin + dz * cos));   // Vector3.RotatedBy
+            }
+            CrownsOverFogKernel.Clip(poly, 1f, 0f, -box.x0, polyHalf);
+            CrownsOverFogKernel.Clip(polyHalf, -1f, 0f, box.x1, poly);
+            CrownsOverFogKernel.Clip(poly, 0f, 1f, -box.z0, polyHalf);
+            CrownsOverFogKernel.Clip(polyHalf, 0f, -1f, box.z1, poly);
+        }
+
+        // poly as triangles; with a light: in its colour, uvPart as the whole texture (the outline of a veil).
+        private static void Fan(Batch b, in Quad q, float y, PlantParts.Light light, Rect uvPart)
+        {
+            float cos = Mathf.Cos(q.turn * Mathf.Deg2Rad), sin = Mathf.Sin(q.turn * Mathf.Deg2Rad);
+            float x = 0.5f * (q.x0 + q.x1), z = 0.5f * (q.z0 + q.z1);
+            int n = b.verts.Count;
+            foreach (CrownsOverFogKernel.Pt p in poly)
+            {
+                float dx = p.x - x, dz = p.z - z;
+                float u = 0.5f + (dx * cos - dz * sin) / (q.x1 - q.x0), v = 0.5f + (dx * sin + dz * cos) / (q.z1 - q.z0);
+                Vector2 at = UvAt(q, u, v);
+                Color32 c = Color32.LerpUnclamped(Color32.LerpUnclamped(q.cBL, q.cBR, u), Color32.LerpUnclamped(q.cTL, q.cTR, u), v);
+                if (light != null)
+                {
+                    at = new Vector2((at.x - uvPart.x) / uvPart.width, (at.y - uvPart.y) / uvPart.height);
+                    light(p.x, p.z, out _, out Color veil);
+                    c = veil;
+                }
+                b.verts.Add(new Vector3(p.x, y, p.z));
+                b.uvs.Add(new Vector3(at.x, at.y, light == null ? q.payload : 0f));
+                b.colors.Add(c);
+            }
+            for (int i = 1; i + 1 < poly.Count; i++)
+            {
+                b.tris.Add(n);
+                b.tris.Add(n + i);
+                b.tris.Add(n + i + 1);
+            }
+        }
+
         // The other mod's veil over one copied part, in the plant's outline, cut at cell borders and centres so the veil shades as it
         // does on the map mesh.
         // True when a veil lies there.
         private static bool EmitVeil(in Quad q, Map map, float u0, float u1, float v0, float v1, float y, in Box shown)
         {
-            Texture tex = q.mat.mainTexture;
-            if (tex == null)
+            if (q.mat.mainTexture == null)
                 return false;
             float w = q.x1 - q.x0, h = q.z1 - q.z0;
             SouthDrawsFrontKernel.VeilCuts(q.x0 + w * u0, q.x0 + w * u1, cutsX);
@@ -408,23 +522,8 @@ namespace RimMandrake.SouthDrawsFront
                 }
             if (!any || q.overlay)   // the plant's own veil lies over its snow too
                 return any;
-            // After every plant copy: in one queue Unity orders whole meshes by their middles, and a veil drawn before its copy is
-            // lost (bright squares that came and went, Steve4 2026-12-23). The copies write depth, so no veil reaches a plant in front.
-            Rect uv = Rect.MinMaxRect(Mathf.Min(q.uvBL.x, q.uvTR.x), Mathf.Min(q.uvBL.y, q.uvTR.y), Mathf.Max(q.uvBL.x, q.uvTR.x), Mathf.Max(q.uvBL.y, q.uvTR.y));
+            Material mat = VeilMat(q, out Rect uv);
             bool exact = Exact(q.mat);
-            if (!veilMats.TryGetValue((tex, uv), out Material mat))
-            {
-                veilMats[(tex, uv)] = mat = new Material(exact ? copyVeilShader : ShaderDatabase.Transparent)
-                {
-                    name = "SouthernPlantsOverAnimals veil", mainTexture = Outline(tex, uv), color = Color.white,
-                    renderQueue = Mathf.Max(VeilQueue, q.mat.renderQueue + 1),
-                };
-                if (exact)
-                {
-                    mat.SetFloat(ShaderPropertyIDs.SwayHead, q.mat.GetFloat(ShaderPropertyIDs.SwayHead));   // till the wind's next tick
-                    WindManager.Notify_PlantMaterialCreated(mat);
-                }
-            }
             if (exact)
             {
                 PlantParts parts = PartsFor(mat);
@@ -460,6 +559,33 @@ namespace RimMandrake.SouthDrawsFront
                     b.tris.Add(k); b.tris.Add(k + across + 1); b.tris.Add(k + 1);
                 }
             return true;
+        }
+
+        /// <summary>The material of the veil over this quad's picture, in its outline; null when it has no texture.</summary>
+        private static Material VeilMat(in Quad q, out Rect uv)
+        {
+            // After every plant copy: in one queue Unity orders whole meshes by their middles, and a veil drawn before its copy is
+            // lost (bright squares that came and went, Steve4 2026-12-23). The copies write depth, so no veil reaches a plant in front.
+            uv = default;
+            Texture tex = q.mat.mainTexture;
+            if (tex == null)
+                return null;
+            uv = Rect.MinMaxRect(Mathf.Min(q.uvBL.x, q.uvTR.x), Mathf.Min(q.uvBL.y, q.uvTR.y), Mathf.Max(q.uvBL.x, q.uvTR.x), Mathf.Max(q.uvBL.y, q.uvTR.y));
+            if (!veilMats.TryGetValue((tex, uv), out Material mat))
+            {
+                bool exact = Exact(q.mat);
+                veilMats[(tex, uv)] = mat = new Material(exact ? copyVeilShader : ShaderDatabase.Transparent)
+                {
+                    name = "SouthernPlantsOverAnimals veil", mainTexture = Outline(tex, uv), color = Color.white,
+                    renderQueue = Mathf.Max(VeilQueue, q.mat.renderQueue + 1),
+                };
+                if (exact)
+                {
+                    mat.SetFloat(ShaderPropertyIDs.SwayHead, q.mat.GetFloat(ShaderPropertyIDs.SwayHead));   // till the wind's next tick
+                    WindManager.Notify_PlantMaterialCreated(mat);
+                }
+            }
+            return mat;
         }
 
         private static float veilX0, veilX1, veilZ0, veilZ1;       // the piece of the veil being cut, and the veil at its corners
@@ -525,6 +651,7 @@ namespace RimMandrake.SouthDrawsFront
             }
             else
                 flushIndex++;
+            Band.asIs = true;
             foreach (KeyValuePair<Material, Batch> kv in batches)
             {
                 Batch b = kv.Value;
@@ -554,60 +681,55 @@ namespace RimMandrake.SouthDrawsFront
                 b.verts.Clear(); b.uvs.Clear(); b.colors.Clear(); b.tris.Clear();
                 b.parts?.Clear();
             }
+            Band.asIs = false;
         }
 
-        /// <summary>For the live probe: the altitude the plant's largest quad printed at, or null when none is on record.</summary>
-        internal static float? PrintedAltitude(Thing plant, out float x0, out float x1, out float z0, out float z1)
+        /// <summary>For the live probe: does one of the kept quads of this thing meet the box? (All its pictures together span more than
+        /// each of them.) True when none is kept.</summary>
+        internal static bool Meets(Thing south, in Box box)
         {
-            x0 = x1 = z0 = z1 = 0f;
-            float? y = null;
-            foreach (Quad q in QuadsOf(plant))
-                if (!q.overlay && (y == null || q.x1 - q.x0 > x1 - x0))
+            bool kept = false;
+            if (byMap.TryGetValue(south.Map, out MapQuads m))
+                for (int n = 0; n < m.sections.Length * 2; n++)
                 {
-                    x0 = q.x0; x1 = q.x1; z0 = q.z0; z1 = q.z1;
-                    y = q.printedY;
-                }
-            return y;
-        }
-
-        /// <summary>For the live probe: the altitude this plant draws at where it meets this animal (its copy over the animal
-        /// when it stands south of it, else its printed quad), and the animal's own. False when their pictures do not meet.</summary>
-        internal static bool Meets(Thing plant, Pawn animal, out float plantY, out float animalY, out float animalZ)
-        {
-            plantY = animalY = animalZ = 0f;
-            if (!Stands(animal, out Map map, out Vector3 body, out animalZ, out _, out float half) || map != plant.Map)
-                return false;
-            animalY = body.y;
-            bool met = false;
-            foreach (Quad q in QuadsOf(plant))
-            {
-                if (q.overlay || SouthDrawsFrontKernel.PlantCovers(q.plantZ, animalZ)
-                    || !SouthDrawsFrontKernel.Crop(q.x0, q.x1, body.x - half, body.x + half, out _, out _)
-                    || !SouthDrawsFrontKernel.Crop(q.z0, q.z1, body.z - half, body.z + half, out _, out _))
-                    continue;
-                plantY = met ? Mathf.Min(plantY, q.printedY) : q.printedY;
-                met = true;
-            }
-            if (Covering(animal, out _, out _, out _))
-                foreach (Cover c in covers)
-                    if (c.q.plant == plant && !c.q.overlay && c.block >= 0)
+                    SectionQuads s = n < m.sections.Length ? m.sections[n] : m.others[n - m.sections.Length];
+                    if (s == null || s.quads.Count == 0 || s.x0 >= box.x1 || s.x1 <= box.x0 || s.z0 >= box.z1 || s.z1 <= box.z0)
+                        continue;
+                    foreach (Quad q in s.quads)
                     {
-                        plantY = met ? Mathf.Min(plantY, c.y) : c.y;
-                        met = true;
+                        if (q.plant != south)
+                            continue;
+                        kept = true;
+                        Box at = Around(q);
+                        if (at.x0 < box.x1 && at.x1 > box.x0 && at.z0 < box.z1 && at.z1 > box.z0)
+                            return true;
                     }
-            return met;
+                }
+            return !kept;
         }
 
-        private static IEnumerable<Quad> QuadsOf(Thing plant)
+        /// <summary>For the live probe: how many copies lie over this pawn, in how many levels, and how many found no level.</summary>
+        internal static string CopiesTold(Pawn pawn)
         {
-            if (plant?.Map == null || !byMap.TryGetValue(plant.Map, out MapQuads m))
-                yield break;
-            SectionQuads s = m.sections[plant.Position.z / Section.Size * m.across + plant.Position.x / Section.Size];
-            if (s == null)
-                yield break;
-            foreach (Quad q in s.quads)
-                if (q.plant == plant)
-                    yield return q;
+            if (!Covering(pawn, out _, out _, out _))
+                return "no copies";
+            int most = 0, left = 0;
+            foreach (Cover c in covers)
+            {
+                most = Mathf.Max(most, c.block + 1);
+                left += c.block < 0 ? 1 : 0;
+            }
+            return covers.Count + " copies " + most + " levels " + left + " left out";
+        }
+
+        /// <summary>For the live probe: is this southern thing drawn again over this pawn? False too when there is none to draw.</summary>
+        internal static bool CopiedOver(Thing south, Pawn pawn)
+        {
+            if (Covering(pawn, out _, out _, out _))
+                foreach (Cover c in covers)
+                    if (c.q.plant == south && c.block >= 0)
+                        return true;
+            return false;
         }
     }
 }

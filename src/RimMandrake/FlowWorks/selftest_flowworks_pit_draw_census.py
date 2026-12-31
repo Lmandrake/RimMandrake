@@ -41,7 +41,7 @@ REPO = os.path.normpath(os.path.join(SRC, "..", ".."))
 # Treat qualified DrawMesh calls as candidates regardless of the receiver name.
 DRAW = re.compile(r"Graphics\.DrawMesh|DrawMeshNow|\.\s*DrawMesh\s*\(|DrawMeshNowOrLater|"
                   r"override void (DrawAt|PostDraw|DynamicDrawPhaseAt|DrawWorker)\(")
-SKIP = ("/SelfTest/", "/obj/", "/bridgetools/", "/Tools/")
+SKIP = ("/SelfTest/", "/Scenario/", "/obj/", "/bridgetools/", "/Tools/")
 
 GATE = "ROUTED realtime gate: drawn inside its thing's DynamicDrawPhase (hidden under an opaque liquid; its Graphic draws " \
        "cut and faded; its own direct Graphics.DrawMesh is NOT faded in a clear liquid)"
@@ -102,10 +102,16 @@ SITES["Ignition/Source/Game/FireKindDraw.cs"] = (
     "ROUTED realtime gate: its flames stand in for Graphic_Flicker.DrawWorker inside the thing's DynamicDrawPhase (hidden under "
     "an opaque liquid; under the line the flame is out, FlowWorks' flame prefix running first; its own Graphics.DrawMesh is NOT "
     "faded in a clear liquid)")
-# not filed, not worth the touch: needs a large plant in a flooded pit with a large animal just north of it
+# not filed, not worth the touch: needs a tall picture in a flooded pit under another mod's dark, with a pawn just north of it
 SITES["SouthDrawsFront/Source/SouthernPlantsOverAnimals.cs"] = (
-    "LISTED gap: copies of a large plant's printed quads drawn over a large animal north of it; a plant standing under a pit's "
-    "liquid may have that copy drawn uncut over the animal")
+    "LISTED gap: under another mod's dark, copies of the printed pictures south of a pawn are drawn over that pawn; a thing standing "
+    "under a pit's liquid may have that copy drawn uncut over the pawn")
+for f in ("Band.cs", "SouthDrawsFrontPatches.cs"):
+    SITES["SouthDrawsFront/Source/" + f] = (
+        "LISTED: draws no picture. It changes the height at which every standing thing's picture is drawn (Graphics.DrawMesh, Print), "
+        "after the realtime gate and the print cut decided whether and how much of it is drawn")
+for f in ("Asteroids", "Belt", "Effects", "Names", "Settlements"):
+    SITES["BiomesShell/Source/RM_World%s.cs" % f] = "LISTED: the planet's view (WorldCameraManager.WorldLayer); no pit is there"
 
 SITES["CreatureBehaviors/Source/RM_Floating.cs"] = (
     "ROUTED realtime gate: a floating creature's ground shadow, drawn inside its pawn's or corpse's DynamicDrawPhase (hidden with "

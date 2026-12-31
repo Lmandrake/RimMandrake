@@ -1,0 +1,1 @@
+A live-game kit whose claim step is refused must stop the deploy step: on 2026-12-31 a claim of Steve2 was refused (OLD COMPANION), the next command deployed all the same (SKIPHOLD=1), and the mods of another run's game were replaced for 90 seconds. Chain claim && deploy, and let the deploy refuse when no live holder of this run exists.

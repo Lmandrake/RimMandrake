@@ -151,8 +151,10 @@ namespace RimMandrake.SouthDrawsFront
 
         private static void Draw(Layer l)
         {
+            Band.asIs = true;
             for (int i = 0; i < l.drawn.Count; i++)
                 Graphics.DrawMesh(l.drawn[i].Value, Matrix4x4.identity, l.drawn[i].Key, 0);
+            Band.asIs = false;
         }
 
         // The light overlay's colour is the sky's and moves with the hour.

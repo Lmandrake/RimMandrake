@@ -998,7 +998,9 @@ READ_ONLY_STATIC_CALLS = frozenset((
     ("RimMandrake.Biomes.RM_WorldDecals", "Probe"),               # ContentFinder lookup, no cache, no build
     ("RimMandrake.Biomes.RM_BiomesSettings", "Enabled"),          # a dictionary TryGetValue
     ("RimMandrake.Patches.MetalNonFlammable", "Probe"),           # Flammability.Worker.GetValueAbstract of Wall x some stuffs
-    ("RimMandrake.SouthDrawsFront.SouthDrawsFrontPatches", "Probe"),      # reads spawned pawns' DrawPos (the tween drawing runs each frame)
+    ("RimMandrake.SouthDrawsFront.SouthDrawsFrontPatches", "ProbeStart"),   # notes heights as things are drawn; prints the map mesh again
+    ("RimMandrake.SouthDrawsFront.SouthDrawsFrontPatches", "Probe"),        # compares what was noted; changes nothing in the colony
+    ("RimMandrake.SouthDrawsFront.SouthDrawsFrontPatches", "ProbeCost"),    # draws the map 80 times with a stopwatch; sets nothing for good
     ("RimMandrake.Pyrelands.PyrelandsMechanicsGate", "get_ShellPresent"),   # a null test on a cached delegate
     ("RimMandrake.Pyrelands.PyrelandsMechanicsGate", "get_ShellOn"),        # the delegate above, i.e. Enabled
     ("RimMandrake.Pyrelands.PyrelandsMechanicsGate", "get_On"),             # pure RM_FireEcoKernel.MechanicsOn

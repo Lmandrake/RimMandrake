@@ -4,32 +4,31 @@ a building whose picture reaches north into a mast just north of it draws in fro
 
 Reads the SHIPPED decision, not a copy: SouthDrawsFront/Source/SouthDrawsFrontKernel.cs is compiled alone into
 SouthDrawsFront/Scenario/SouthDrawsFrontKernelProbe (plain net8.0, winbuild.stage_build) and asked, for every case, the altitude a
-thing prints and draws at (BuildingAltitude, PlantAltitude, BuildingLift, Orders). Each mast's layer comes from
+thing prints and draws at (BuildingAltitude, PlantAltitude, Place, Orders). Each mast's layer comes from
 Defs/Aerial/RM_AerialAnchors.xml through selftest_gss_pole_south_draws_front.mast_defs (inheritance resolved). The wiring checks
-read SouthDrawsFrontPatches.cs: the print path and the real-time path both take their number from the kernel. Larger y is in front.
+read SouthDrawsFrontPatches.cs and Band.cs: the print path and the real-time path both take their number from the kernel. Larger y is in front.
 
 The range of situations (what the game can vary for this bar):
   the mast        RM_AerialMast, RM_AerialLampMast (their def's altitudeLayer); any row of the map, edges included
   the neighbour   a non-plant thing on Building (15), BuildingBelowTop (16) or BuildingOnTop (17), whose footprint's south row is
                   any row south of the mast (the bar) or north of it (the mirror). Its picture's size and drawOffset, its
                   footprint's width and depth, dx and its drawer type do not enter the altitude: the print path and the real-time
-                  path give one altitude per thing from (layer, footprint minZ, map depth) alone (SouthDrawsFrontPatches.cs). So
+                  path give one altitude per thing from (layer, footprint minZ, map depth) alone (Band.cs). So
                   every picture that reaches the mast, inside its footprint or north past it, is one of these cases
   plants          the other users of the rule (BiomesShell RM_Canopy's trees, every vanilla plant) against those buildings, a row or
                   more apart: the lowest and the highest slot a plant of that row can have
-  the column      side by side in one row, two buildings of one layer keep apart by their column (BuildingColumn): every pair is
+  the column      side by side in one row, two buildings of one layer keep apart by their column (ColumnShift): every pair is
                   read with the southern thing at its lowest column and the northern one at its highest
   the map         depth 25, 50, 75, 100, 150, 200, 225 .. 400 by 25, 500, 750, 1000 (pocket and quest maps up to modded giants)
   seeds, time     nothing: the kernel has no random or clock input, and a map-mesh print is rebuilt only when a cell changes
 Regimes read: BAR (neighbour south of a mast), MIRROR (mast south of a neighbour), ALL_PAIRS (any two ordered non-plant things on
 different rows), ROW_ORDER (same row: vanilla's layer order is kept), PLANTS (either way, a row or more apart), BAND (every ordered
-altitude plus an overlay's AltInc stays under the Item layer, over the layer below the common one plus its band), LIFT (each
-thing's one lift is its altitude less its vanilla altitude; Orders covers exactly 11..17 for plants and 15..17 for the rest),
+altitude lies over the ground's Shadows layer and at most 0.30 over BuildingOnTop), ORDERS (exactly 11..17 for plants and 15..17 for
+the rest),
 MODEL (the pole test's Python copy of the rule equals the compiled kernel), WIRING (the patch calls the kernel).
 Left out, with the reason: two things on the same row against a plant (neither is south: the tie inside a row is the layer
-order); the mast head overlay over a plant over 4 cells tall (polish.md, region (b)); pawns (the Pawn layer, two layers above,
-draws over every printed thing: SouthDrawsFront NOT covered); a part a building draws at an explicit altitude such as
-def.altitudeLayer.AltitudeFor() (5 sites in vanilla 1.6, e.g. CompBandNode): it does not follow its body's lift.
+order); the mast head overlay over a plant over 4 cells tall (polish.md, region (b)); pawns, and the parts that a building draws at an
+explicit altitude: they have the row of their thing too, read by SouthDrawsFront's own scenario test.
 
     python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_mast_behind_tall_south_picture.py
 Exit 0 PASS, 1 FAIL. Each check prints its worst value, its limit and its case count.
@@ -43,13 +42,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MPDIR = os.path.join(HERE, "..", "SouthDrawsFront")
 PROBE = os.path.join(MPDIR, "Scenario", "SouthDrawsFrontKernelProbe")
 PATCHES = os.path.join(MPDIR, "Source", "SouthDrawsFrontPatches.cs")
+BAND = os.path.join(MPDIR, "Source", "Band.cs")
 POLE = os.path.join(HERE, "selftest_gss_pole_south_draws_front.py")
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 import winbuild  # noqa: E402
 
 MAPS = (25, 50, 75, 100, 150) + tuple(range(200, 401, 25)) + (500, 750, 1000)
 ORDERED = (15, 16, 17)                 # Building, BuildingBelowTop, BuildingOnTop (AltitudeLayer indices)
-ITEM = 18                              # AltitudeLayer.Item, the next layer anything prints on above BuildingOnTop
 MODEL_LIMIT = 2e-6                     # 4 float32 ulps at y ~ 6.6 (ulp 4.8e-7): the compiled kernel is float32, the copy float64
 
 
@@ -111,7 +110,7 @@ def main():
     q = []
     for mz in MAPS:
         for z in range(mz):
-            q += ["B %d %d %d" % (l, z, mz) for l in ORDERED] + ["L %d %d %d" % (l, z, mz) for l in ORDERED]
+            q += ["B %d %d %d" % (l, z, mz) for l in ORDERED]
             q += ["P %d %d" % (z, mz), "H %d %d" % (z, mz)]
         q += ["C %d %d %d" % (l, x, mz) for l in ORDERED for x in range(8)]
     q += ["O %d %d" % (p, l) for p in (0, 1) for l in range(0, 40)] + ["A %d" % l for l in range(0, 40)]
@@ -123,7 +122,7 @@ def main():
 
     bar, mirror, allp, roword = Check("BAR", "> 0"), Check("MIRROR", "> 0"), Check("ALL_PAIRS", "> 0"), Check("ROW_ORDER", "> 0")
     plants, band_top, band_low = Check("PLANTS", "> 0"), Check("BAND_TOP", "> 0"), Check("BAND_LOW", "> 0")
-    lift, orders, model = Check("LIFT", "<= 1e-6 off"), Check("ORDERS", "= vanilla range"), Check("MODEL", "<= %g off" % MODEL_LIMIT)
+    orders, model = Check("ORDERS", "= vanilla range"), Check("MODEL", "<= %g off" % MODEL_LIMIT)
     for mz in MAPS:
         yb = {l: [float(ans["B %d %d %d" % (l, z, mz)]) for z in range(mz)] for l in ORDERED}
         col = {l: [float(ans["C %d %d %d" % (l, x, mz)]) for x in range(8)] for l in ORDERED}
@@ -160,13 +159,10 @@ def main():
                 d = low[hi][z] - high[lo][z]
                 roword.read(d, d > 0, "map%d z%d L%d over L%d" % (mz, z, hi, lo))
             for l in ORDERED:
-                d = A[ITEM] - (high[l][z] + c["AltInc"])
+                d = A[int(c["CommonLayer"])] + c["PrintBand"] + 1e-6 - high[l][z]
                 band_top.read(d, d > 0, "map%d z%d L%d" % (mz, z, l))
-                d = yb[l][z] - (A[c["CommonLayer"] - 1] + c["PrintBand"] + c["AltInc"])
+                d = low[l][z] - A[13]
                 band_low.read(d, d > 0, "map%d z%d L%d" % (mz, z, l))
-                lf = float(ans["L %d %d %d" % (l, z, mz)])
-                d = abs(lf - (yb[l][z] - A[l]))
-                lift.read(-d, d <= 1e-6, "map%d z%d L%d lift %.6f" % (mz, z, l, lf))
                 d = abs(pole.printed_y(m, c, "building", l, z, mz) - yb[l][z])
                 model.read(-d, d <= MODEL_LIMIT, "building map%d z%d L%d" % (mz, z, l))
             p_low, p_high = float(ans["P %d %d" % (z, mz)]), float(ans["H %d %d" % (z, mz)])
@@ -187,24 +183,16 @@ def main():
             orders.read(0.0 if got == want else -1.0, got == want, "plant=%d layer %d -> %s" % (p, l, got))
 
     src = open(PATCHES, encoding="utf-8").read()
+    band = open(BAND, encoding="utf-8").read()
     wiring = [
-        ("print path decides with the kernel", "SouthDrawsFrontKernel.Orders(plant, layer)" in src),
-        ("the lift is the kernel's BuildingLift and BuildingColumn", re.search(r"CellRect foot = t\.OccupiedRect\(\);\s+return SouthDrawsFrontKernel\.BuildingLift"
-         r"\(layer, foot\.minZ, mapSizeZ\) \+ SouthDrawsFrontKernel\.BuildingColumn\(layer, foot\.minX, mapSizeZ\);", src) is not None),
-        ("the print path takes that lift", "printingLift = Lift(t, layer, map.Size.z);" in src),
-        ("a building quad gets that one lift", "center.y += printingLift;" in src),
+        ("a building's row is that of its footprint's south edge", "r.foot = BuildingFoot(t, map);" in band and "return Flat(b.def, r) ? r.maxZ : r.minZ;" in band),
+        ("a height in the row is the kernel's", "K.Place(r.owner, y + r.shift, r.x, r.depth, r.over, out float place, out slope)" in band and "to = r.baseY + r.step * place;" in band),
+        ("the print path takes that height", "Height(printRow, was = v.y, out to, out _);" in band and "Band.PrintDone();" in src),
         ("a plant quad prints at the kernel's PlantAltitude", "SouthDrawsFrontKernel.PlantAltitude(printingLayer, t.def.plant.maxMeshCount, cell.x, cell.z," in src),
-        ("the real-time path takes the same lift", "drawingLift = Lift(__instance, layer, map.Size.z);" in src),
-        ("Thing.DynamicDrawPhase and Thing.DrawPos are patched", "nameof(Thing.DynamicDrawPhase)" in src and "nameof(Thing.DrawPos)" in src),
-        ("DrawPos carries the lift only for the thing being drawn", "__instance == drawingThing && drawingHere" in src and "__result.y += drawingLift;" in src),
-        ("no own-layer lift left in the patch", "PrintOffset(" not in src),
-        # the one vanilla building part drawn at an explicit def.altitudeLayer.AltitudeFor() (decompiled 1.6,
-        # CompBandNode.cs:176, the band node's tuning bar at Building + AltInc, under its lifted body on every row)
-        ("the band node's tuning bar follows its body's lift",
-         "typeof(CompBandNode), nameof(CompBandNode.PostDraw)" in src and "nameof(PartAltitudeTranspiler)" in src
-         and "return drawingHere ? y + drawingLift : y;" in src),
+        ("the real-time path takes the same height", "if (!Height(row, y, out float to, out float slope))" in band and "matrix.m13 = to" in band),
+        ("Thing.DynamicDrawPhase and the last DrawMesh are patched", "nameof(Thing.DynamicDrawPhase)" in src and "LastDrawMesh(out bool queue)" in src),
     ]
-    checks = (bar, mirror, allp, roword, plants, band_top, band_low, lift, orders, model)
+    checks = (bar, mirror, allp, roword, plants, band_top, band_low, orders, model)
     print("mast behind tall south picture: masts %s; maps %s..%s (%d depths); compiled kernel answered %d queries"
           % (", ".join("%s L%d" % kv for kv in sorted(mast_layers.items())), MAPS[0], MAPS[-1], len(MAPS), len(q)))
     for ch in checks:

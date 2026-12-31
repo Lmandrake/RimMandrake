@@ -112,6 +112,12 @@ namespace RimMandrake.SouthDrawsFront
             return s != null && (s == ShaderDatabase.CutoutPlant || s == ShaderDatabase.TransparentPlant);
         }
 
+        /// <summary>A picture that the shader draws see-through: it leaves no depth, so nothing can be hidden behind it.</summary>
+        public static bool IsSeeThrough(Material m)
+        {
+            return m?.shader == null || m.shader == ShaderDatabase.Transparent || m.shader == ShaderDatabase.TransparentPlant;
+        }
+
         /// <summary>A shader of this mod by its ShaderDef, or null: RimWorld 1.6 has no shader of a mod without an asset bundle.</summary>
         public static Shader Ours(string name)
         {
