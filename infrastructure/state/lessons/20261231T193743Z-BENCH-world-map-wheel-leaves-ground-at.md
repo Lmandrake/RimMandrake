@@ -1,0 +1,3 @@
+RimWorld 1.7 world map: the mouse wheel leaves the ground layer (Surface) for Orbit at camera height 1100, but the game alone comes back only at about 425, and no settlement of the ground is drawn in Orbit. So anything drawn only over the ground vanishes on the way out and stays away on the way in: tie each mark of the world map to the height alone (RM_WorldZoom.Ground, RM_WorldZoom.Orbit). The camera has a field of view of 20 degrees; the whole globe fits the screen from height 576. The Orbit layer counts its height 300 lower than the camera truly stands: to compare a picture of the ground with one of the orbit, add 300 to the orbit's number.
+item: NONE
+home: skills/rimworld-modding/references/project-engine-facts.md
