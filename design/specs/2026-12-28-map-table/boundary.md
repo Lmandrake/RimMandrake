@@ -1,8 +1,9 @@
 # BOUNDARY: the Map Table, live edits of the planet with the user looking, Design Version 0.1.0
 
 Code: `src/RimMandrake/Utils/maptable/cli.py`, `src/RimMandrake/Utils/maptable/edits.py`, `src/RimMandrake/Utils/maptable/game.py`, `src/RimMandrake/Utils/maptable/planet.py`, `src/RimMandrake/Utils/maptable/promises.py`, `src/RimMandrake/Utils/maptable/pump.py`, `src/RimMandrake/Utils/maptable/record.py`,
-`src/RimMandrake/Utils/maptable/needs.py` (what the ground of a mark must be; its table is `mark_needs.csv` beside it), `src/RimMandrake/Utils/maptable/carry.py` (the planet of the small list into a copy of the full save).
-Tests: `src/RimMandrake/Utils/maptable/selftest_maptable.py`, `src/RimMandrake/Utils/maptable/selftest_needs.py`, `src/RimMandrake/Utils/maptable/selftest_carry.py`. Launcher: `./maptable`. The one page to work from is
+`src/RimMandrake/Utils/maptable/needs.py` (what the ground of a mark must be; its table is `mark_needs.csv` beside it), `src/RimMandrake/Utils/maptable/carry.py` (the planet of the small list into a copy of the full save),
+`src/RimMandrake/Utils/maptable/offline.py` (a list of edits into a copy of a save, with no game).
+Tests: `src/RimMandrake/Utils/maptable/selftest_maptable.py`, `src/RimMandrake/Utils/maptable/selftest_needs.py`, `src/RimMandrake/Utils/maptable/selftest_carry.py`, `src/RimMandrake/Utils/maptable/selftest_offline.py`. Launcher: `./maptable`. The one page to work from is
 `HOW_TO_RUN_A_SITTING.md`; the tour is `tour.json`, and `TOUR.md` is that file to read.
 Order: the user's words S20261228T215723Z-2137 (`rimflow said list`). Line: `RIMMANDRAKE_FINALIZE_THE_ASH_KARR_WORLDMAP_WITH_HIM_MAP_TABLE`.
 The game side (reading and writing whole tiles) has its own page: `design/specs/2026-12-28-world-tile-state/boundary.md`.
@@ -43,6 +44,7 @@ The game side (reading and writing whole tiles) has its own page: `design/specs/
 - **the-tour-page-says-the-tour-of-today.** `TOUR.md` is what `tour --page` writes from `tour.json`.
 - **every-mark-is-true-of-its-tile** (`selftest_needs.py`). Each landmark and each mutator stands on ground that has what it needs: the biome, the heat, the hills, the water beside it, and for a landmark its own mutator. `mark_needs.csv` has one row for each kind; a kind with no row is a fault. The mend takes a false mark away, and a shore or a mountain gets the shape that its neighbours make.
 - **the-planet-is-carried-and-all-else-stays** (`selftest_carry.py`). `carry.py` takes the tiles, the landmarks, the regions and the names of the settlements from the save of the small list, and the asteroids when that save holds more of them than the full one, and leaves every other byte of the full save. No asteroid goes on the place of another thing in orbit: an old one stays where it was, a new one is left out, and the program says how many. It writes a new file only, and refuses a save of another form.
+- **a-list-is-written-without-a-game-or-refused** (`selftest_offline.py`). `offline.py` writes the marks, links, landmarks and regions of the tiles that a list names, and leaves every other tile and byte of the save. It refuses a save that is not as the list found it, an edit of any other field, a change of a landmark that is there, a settlement, and the name of a region. It reads the new save back before it writes the file. Danger: a save that is wrong in one tile and looks right.
 
 ## LIMITS
 

@@ -78,6 +78,10 @@ A save made here lacks the people, the faiths and the goods of every mod that is
 3. Prove it: `./maptable start <a new name> --from <the new save>` and the same with the old save, each in a game that has just started. The planet reads as the
    list says, and the new save's log has no error that the old one's lacks. Then `canon.yml` may name the new save.
 
+With no game free, a list that changes only marks, links, landmarks and the region of a tile can be written by program:
+`python3 src/RimMandrake/Utils/maptable/offline.py <save.rws> world/map_table/<sitting>.jsonl <a new name.rws>`. Load the new save in a game before anybody relies on it.
+`world/map_table/kiln.jsonl` (the crater of the Kiln) was the first; it stands on `ASHKARR_NAMES_SMALL_2026-12-31`.
+
 ## When something goes wrong
 
 - **The game closed or froze.** Start it again (step 3 of the opening), then `./maptable resume <sitting>`: fresh copy, whole list, go on.

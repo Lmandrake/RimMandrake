@@ -74,15 +74,15 @@
    }
   },
   {
-   "statement": "The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:362] [CANON:373-386]",
+   "statement": "The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:365] [CANON:376-389]",
    "sources": {
-    "CANON:362": {
+    "CANON:365": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "  total: 96"
      ]
     },
-    "CANON:373-386": {
+    "CANON:376-389": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "  by_faction:",
@@ -1263,6 +1263,17 @@
      "file": "old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md",
      "text": [
       "8. **The arena is offstage for now** (pit prices, letters), and visitable later as its own build."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crater of the Kiln stands on five tiles of the Wastes south of Hushwood (650, 6323, 11181, 11182, 11183), and its landmark on the middle one is called Kilnscar. An old river dwindles to a creek and dies at its rim, and a broken highway from Stillwater Farm ends there. [KILN:2]",
+   "sources": {
+    "KILN:2": {
+     "file": "world/map_table/kiln.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T21:23:56Z\", \"does\": \"mutator add 650,6323,11181,11182,11183 RUT_Kiln\", \"n\": 1, \"places\": [], \"regions\": [], \"said\": \"We used to have this place on the map... a river or road dwindled down to where a crater now rested, and there was a tale that a radioactive bomb had gone off destroying an old settlement there. I don't see it on the map anymore. I think it was around the Hushwoods, maybe some of that Wastes near there.\", \"tiles\": {\"11181\": [\"11181|RM_Wastes|1|1|48.700012|0|0.47058824|0|0|||VEE_MoreSolarPower;VEE_SaltPlains;RM_AmbientRadiation||121\", \"11181|RM_Wastes|1|1|48.700012|0|0.47058824|0|0|||VEE_MoreSolarPower;VEE_SaltPlains;RM_AmbientRadiation;RUT_Kiln||121\"], \"11182\": [\"11182|RM_Wastes|79|2|48.200012|0|0.4509804|0|0|||VEE_MoreSolarPower;VEE_SaltPlains||116\", \"11182|RM_Wastes|79|2|48.200012|0|0.4509804|0|0|||VEE_MoreSolarPower;VEE_SaltPlains;RUT_Kiln||116\"], \"11183\": [\"11183|RM_Wastes|1|1|49|0|0.4509804|0|0|||VEE_ToxicCrater;VEE_MoreSolarPower;VEE_SaltPlains||116\", \"11183|RM_Wastes|1|1|49|0|0.4509804|0|0|||VEE_ToxicCrater;VEE_MoreSolarPower;VEE_SaltPlains;RUT_Kiln||116\"], \"6323\": [\"6323|RM_Wastes|1|3|49.5|0|0.4509804|0|0|||VEE_MoreSolarPower||119\", \"6323|RM_Wastes|1|3|49.5|0|0.4509804|0|0|||VEE_MoreSolarPower;RUT_Kiln||119\"], \"650\": [\"650|RM_Wastes|1|1|48.299988|0|0.4509804|0|0|||VEE_MoreSolarPower;VEE_SaltPlains||121\", \"650|RM_Wastes|1|1|48.299988|0|0.4509804|0|0|||VEE_MoreSolarPower;VEE_SaltPlains;RUT_Kiln||121\"]}}"
      ]
     }
    }

@@ -5,7 +5,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 ## All of them
 
 - There are thirteen factions. Twelve hold settlements; the thirteenth, the Forgotten Arsenal, is hidden and holds none. The Unbound Hive was cut as a faction, and its insects remain in the world. [FACTIONS:3-7]
-- The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:362] [CANON:373-386]
+- The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:365] [CANON:376-389]
 - On a world with one face always to the sun, every religion is a position on the light. [FACTIONS:12-13]
 - How each people celebrates, guards, shares or shuts away its water defines its settlements more than anything else. Drinking water that nobody defends is very rare in the wild. [FWORDS:50-52]
 - All 95 settlements get their own people's style of house, with three home plans for each people. The towns that were designed by hand stay as they are. (his card of 2026-12-24) [HISWORDS:4145]
@@ -69,6 +69,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Below a slave pit lies an oubliette, "a special map feature you can't go into and don't want to". The slaves in it cannot get out. The ship's winch can lift them, but only after the clan has attacked the place and taken it. (2026-10-01) [HISWORDS:1707] [HOIST:51-52]
 - The Hutts run a lottery at such places, the chance chute: a stake of goods, slaves or beasts goes down the shaft, and hours later a crate of things of about the same value comes up. The house always takes a cut. (His cards of 2026-10-01.) [HOIST:209-220] [HOIST:252]
 - The arena is not a place to visit for now; letters and the prices at the pit speak of it. (Card of 2026-10-01.) [HOIST:178-179] [HOIST:255]
+- The crater of the Kiln stands on five tiles of the Wastes south of Hushwood (650, 6323, 11181, 11182, 11183), and its landmark on the middle one is called Kilnscar. An old river dwindles to a creek and dies at its rim, and a broken highway from Stillwater Farm ends there. [KILN:2]
 
 ## The Homestead Defense League
 
@@ -287,3 +288,4 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | FREEZE | `old-designs:design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | STRUCT | `old-designs:design/Jawa/bridge/STRUCTURE_TEMPLATE_ENGINE_SPEC.md` |
 | HOIST | `old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` |
+| KILN | `world/map_table/kiln.jsonl` |
