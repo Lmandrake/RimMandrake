@@ -124,6 +124,8 @@ def main():
     for name, case, want in cases:
         got = proof.verdict(case, kept, also)
         row("the live verdict on %s is %s" % (name, want), got[0] == want, got)
+    got = proof.verdict({"after": dict(clean, RustedThing=1)}, kept, list(also) + ["RustedThing"])
+    row("the live verdict on one alsoLitter object without Ancient is FAIL", got[0] == "FAIL", got)
 
     print("RESULT: %s" % ("RED, %d rows" % len(FAILS) if FAILS else "GREEN"))
     return 1 if FAILS else 0
