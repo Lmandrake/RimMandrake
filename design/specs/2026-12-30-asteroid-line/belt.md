@@ -94,8 +94,10 @@ The graphics card alone, in the bench outside the game (the real shaders and mes
 
 With every other effect of the planet (`design/specs/2026-12-30-world-map-effects/boundary.md`: 0.19 to 0.48 ms) that stays under the limit of 1 ms, also at 200%.
 On the processor: 0.02 ms for a frame in the game. The meshes are built in 41 to 150 ms, once, and again when the slider moves.
-The time of a whole frame in the game is UNMEASURED: the machine carried other games, one same frame took from 4 to 23 ms, and the difference with the belt went from
--1.4 to +0.3 ms. Not measured: a 4K window, a weak graphics card, and the new order of the rocks when the camera goes round.
+The time of a whole frame in the game, Steve3, window 3032x1840, build 8109ef57c6ed, 2026-12-31: the whole globe from the sun side 4.21 ms without the belt, 5.41 ms
+with it (+1.20 ms, and single turns differ by 0.09 ms), so **over the limit of 1 ms** at that size; from the edge 3.91 ms and 4.68 ms (+0.77 ms). Close by: UNMEASURED, one same
+frame took up to 10 ms more. The window has 2.7 times the pixels of the bench above. The map still draws about 185 frames in a second there. The slider of the belt
+lowers the cost. Not measured: a 4K window, a weak graphics card, and the new order of the rocks when the camera goes round.
 
 ## NOT SEEN IN THE GAME
 
