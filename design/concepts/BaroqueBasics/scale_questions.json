@@ -1,0 +1,1884 @@
+{
+ "asked": "2026-12-31",
+ "line": "RIMMANDRAKE_THE_PAGE_THAT_SHOWS_HIM_THE_SCALE_OF_THE",
+ "counted": "2026-12-31 10:51 PST",
+ "answers": "answers.jsonl in the folder of the page; a key that is absent or empty is not answered, and a pick below is never his answer",
+ "keys": {
+  "done_<id>": "an example of the plain repaint: right | not",
+  "note_done_<id>": "his note on it",
+  "look_<look>_<thing>": "an early example of a look: right | not",
+  "note_look_<look>_<thing>": "his note on it",
+  "fam_<family id>": "the looks of a family: 4 | 2 | 1",
+  "t_<thing id>": "one thing alone, over its family: 4 | 2 | 1",
+  "note_found": "a group that should get the looks after all",
+  "facset_<people id>": "furniture of its own, a key of levels: 0 | 1 | 2 | 5",
+  "fac_<people id>_<piece id>": "one piece alone, over the level: own | no",
+  "facrest_<people id>": "the look of the rest of its furniture",
+  "act_<acting family id>": "necessary | nice | none",
+  "q_<ruling id>": "the number of the option, a colon, and its words",
+  "missing": "his last note",
+  "finished": "yes"
+ },
+ "families": [
+  {
+   "id": "furniture_beds_seats_tables",
+   "name": "Furniture: beds, seats, tables",
+   "my_pick": 4,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "animalbed",
+     "label": "animal bed",
+     "pictures": 1
+    },
+    {
+     "id": "animalsleepingbox",
+     "label": "animal sleeping box",
+     "pictures": 1
+    },
+    {
+     "id": "armchair",
+     "label": "armchair",
+     "pictures": 3
+    },
+    {
+     "id": "babydecoration",
+     "label": "baby decoration",
+     "pictures": 5
+    },
+    {
+     "id": "bed",
+     "label": "bed",
+     "pictures": 3
+    },
+    {
+     "id": "bedroll",
+     "label": "bedroll",
+     "pictures": 3
+    },
+    {
+     "id": "bedrolldouble",
+     "label": "double bedroll",
+     "pictures": 3
+    },
+    {
+     "id": "blackboard",
+     "label": "blackboard",
+     "pictures": 3
+    },
+    {
+     "id": "couch",
+     "label": "couch",
+     "pictures": 3
+    },
+    {
+     "id": "crib",
+     "label": "crib",
+     "pictures": 3
+    },
+    {
+     "id": "diningchair",
+     "label": "dining chair",
+     "pictures": 3
+    },
+    {
+     "id": "doublebed",
+     "label": "double bed",
+     "pictures": 3
+    },
+    {
+     "id": "dresser",
+     "label": "dresser",
+     "pictures": 3
+    },
+    {
+     "id": "endtable",
+     "label": "end table",
+     "pictures": 3
+    },
+    {
+     "id": "hospitalbed",
+     "label": "hospital bed",
+     "pictures": 3
+    },
+    {
+     "id": "plantpot",
+     "label": "plant pot",
+     "pictures": 1
+    },
+    {
+     "id": "schooldesk",
+     "label": "school desk",
+     "pictures": 4
+    },
+    {
+     "id": "stool",
+     "label": "stool",
+     "pictures": 2
+    },
+    {
+     "id": "table1x2c",
+     "label": "table (1x2)",
+     "pictures": 2
+    },
+    {
+     "id": "table2x2c",
+     "label": "table (2x2)",
+     "pictures": 1
+    },
+    {
+     "id": "table2x4c",
+     "label": "table (2x4)",
+     "pictures": 2
+    },
+    {
+     "id": "table3x3c",
+     "label": "table (3x3)",
+     "pictures": 1
+    },
+    {
+     "id": "toybox",
+     "label": "toy box",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "storage_shelves_bookcases_stands_cabinets",
+   "name": "Storage: shelves, bookcases, stands, cabinets",
+   "my_pick": 4,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "bookcase",
+     "label": "bookcase",
+     "pictures": 3
+    },
+    {
+     "id": "bookcasesmall",
+     "label": "small bookcase",
+     "pictures": 3
+    },
+    {
+     "id": "building_kidoutfitstand",
+     "label": "kid outfit stand",
+     "pictures": 3
+    },
+    {
+     "id": "building_outfitstand",
+     "label": "outfit stand",
+     "pictures": 3
+    },
+    {
+     "id": "eggbox",
+     "label": "egg box",
+     "pictures": 1
+    },
+    {
+     "id": "hopper",
+     "label": "hopper",
+     "pictures": 3
+    },
+    {
+     "id": "shelf",
+     "label": "shelf",
+     "pictures": 3
+    },
+    {
+     "id": "shelfsmall",
+     "label": "small shelf",
+     "pictures": 3
+    },
+    {
+     "id": "toolcabinet",
+     "label": "tool cabinet",
+     "pictures": 2
+    }
+   ]
+  },
+  {
+   "id": "doors",
+   "name": "Doors",
+   "my_pick": 4,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "autodoor",
+     "label": "Autodoor",
+     "pictures": 1
+    },
+    {
+     "id": "door",
+     "label": "Door",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "lights_that_burn_power",
+   "name": "Lights that burn power",
+   "my_pick": 4,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "floodlight",
+     "label": "flood light",
+     "pictures": 1
+    },
+    {
+     "id": "sunlamp",
+     "label": "sun lamp",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "benches",
+   "name": "Benches",
+   "my_pick": 4,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "biofuelrefinery",
+     "label": "biofuel refinery",
+     "pictures": 3
+    },
+    {
+     "id": "brewery",
+     "label": "brewery",
+     "pictures": 3
+    },
+    {
+     "id": "deepdrill",
+     "label": "deep drill",
+     "pictures": 1
+    },
+    {
+     "id": "druglab",
+     "label": "drug lab",
+     "pictures": 3
+    },
+    {
+     "id": "electriccrematorium",
+     "label": "electric crematorium",
+     "pictures": 3
+    },
+    {
+     "id": "electricsmelter",
+     "label": "electric smelter",
+     "pictures": 3
+    },
+    {
+     "id": "electricsmithy",
+     "label": "electric smithy",
+     "pictures": 3
+    },
+    {
+     "id": "electricstove",
+     "label": "electric stove",
+     "pictures": 3
+    },
+    {
+     "id": "electrictailoringbench",
+     "label": "electric tailor bench",
+     "pictures": 3
+    },
+    {
+     "id": "fabricationbench",
+     "label": "fabrication bench",
+     "pictures": 3
+    },
+    {
+     "id": "fermentingbarrel",
+     "label": "fermenting barrel",
+     "pictures": 2
+    },
+    {
+     "id": "handtailoringbench",
+     "label": "hand tailor bench",
+     "pictures": 3
+    },
+    {
+     "id": "hitechresearchbench",
+     "label": "hi-tech research bench",
+     "pictures": 3
+    },
+    {
+     "id": "hydroponicsbasin",
+     "label": "hydroponics basin",
+     "pictures": 2
+    },
+    {
+     "id": "multianalyzer",
+     "label": "multi-analyzer",
+     "pictures": 1
+    },
+    {
+     "id": "nutrientpastedispenser",
+     "label": "nutrient paste dispenser",
+     "pictures": 3
+    },
+    {
+     "id": "simpleresearchbench",
+     "label": "simple research bench",
+     "pictures": 3
+    },
+    {
+     "id": "tablebutcher",
+     "label": "butcher table",
+     "pictures": 3
+    },
+    {
+     "id": "tablemachining",
+     "label": "machining table",
+     "pictures": 3
+    },
+    {
+     "id": "tablesculpting",
+     "label": "art bench",
+     "pictures": 3
+    },
+    {
+     "id": "tablestonecutter",
+     "label": "stonecutter's table",
+     "pictures": 3
+    }
+   ]
+  },
+  {
+   "id": "benches_that_burn_fuel",
+   "name": "Benches that burn fuel",
+   "my_pick": 2,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "fueledsmithy",
+     "label": "fueled smithy",
+     "pictures": 3
+    },
+    {
+     "id": "fueledstove",
+     "label": "fueled stove",
+     "pictures": 3
+    }
+   ]
+  },
+  {
+   "id": "power_makers",
+   "name": "Power makers",
+   "my_pick": 4,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "chemfuelpoweredgenerator",
+     "label": "chemfuel powered generator",
+     "pictures": 1
+    },
+    {
+     "id": "geothermalgenerator",
+     "label": "geothermal generator",
+     "pictures": 1
+    },
+    {
+     "id": "solargenerator",
+     "label": "solar generator",
+     "pictures": 1
+    },
+    {
+     "id": "watermillgenerator",
+     "label": "watermill generator",
+     "pictures": 3
+    },
+    {
+     "id": "windturbine",
+     "label": "wind turbine",
+     "pictures": 3
+    },
+    {
+     "id": "woodfiredgenerator",
+     "label": "wood-fired generator",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "heat_and_cold",
+   "name": "Heat and cold",
+   "my_pick": 4,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "cooler",
+     "label": "cooler",
+     "pictures": 3
+    },
+    {
+     "id": "heater",
+     "label": "heater",
+     "pictures": 1
+    },
+    {
+     "id": "vent",
+     "label": "vent",
+     "pictures": 2
+    }
+   ]
+  },
+  {
+   "id": "heat_and_cold_with_no_power",
+   "name": "Heat and cold with no power",
+   "my_pick": 2,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "passivecooler",
+     "label": "passive cooler",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "screens_consoles_and_scanners",
+   "name": "Screens, consoles and scanners",
+   "my_pick": 4,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "commsconsole",
+     "label": "comms console",
+     "pictures": 3
+    },
+    {
+     "id": "firefoampopper",
+     "label": "firefoam popper",
+     "pictures": 1
+    },
+    {
+     "id": "flatscreentelevision",
+     "label": "flatscreen television",
+     "pictures": 3
+    },
+    {
+     "id": "groundpenetratingscanner",
+     "label": "ground-penetrating scanner",
+     "pictures": 1
+    },
+    {
+     "id": "longrangemineralscanner",
+     "label": "long-range mineral scanner",
+     "pictures": 3
+    },
+    {
+     "id": "megascreentelevision",
+     "label": "megascreen television",
+     "pictures": 3
+    },
+    {
+     "id": "moisturepump",
+     "label": "moisture pump",
+     "pictures": 1
+    },
+    {
+     "id": "orbitaltradebeacon",
+     "label": "orbital trade beacon",
+     "pictures": 1
+    },
+    {
+     "id": "tubetelevision",
+     "label": "tube television",
+     "pictures": 3
+    },
+    {
+     "id": "vitalsmonitor",
+     "label": "vitals monitor",
+     "pictures": 3
+    }
+   ]
+  },
+  {
+   "id": "game_tables",
+   "name": "Game tables",
+   "my_pick": 4,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "billiardstable",
+     "label": "billiards table",
+     "pictures": 2
+    },
+    {
+     "id": "chesstable",
+     "label": "chess table",
+     "pictures": 1
+    },
+    {
+     "id": "pokertable",
+     "label": "poker table",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "turrets",
+   "name": "Turrets",
+   "my_pick": 1,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "turret_autocannon",
+     "label": "autocannon turret",
+     "pictures": 1
+    },
+    {
+     "id": "turret_miniturret",
+     "label": "mini-turret",
+     "pictures": 1
+    },
+    {
+     "id": "turret_mortar",
+     "label": "mortar",
+     "pictures": 1
+    },
+    {
+     "id": "guntop_0",
+     "label": "gun top 1 of 6",
+     "pictures": 1
+    },
+    {
+     "id": "guntop_1",
+     "label": "gun top 2 of 6",
+     "pictures": 1
+    },
+    {
+     "id": "guntop_2",
+     "label": "gun top 3 of 6",
+     "pictures": 1
+    },
+    {
+     "id": "guntop_3",
+     "label": "gun top 4 of 6",
+     "pictures": 1
+    },
+    {
+     "id": "guntop_4",
+     "label": "gun top 5 of 6",
+     "pictures": 1
+    },
+    {
+     "id": "guntop_5",
+     "label": "gun top 6 of 6",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "machines_of_the_expansions",
+   "name": "Machines of the expansions",
+   "my_pick": 4,
+   "bench_or_machine": true,
+   "things": [
+    {
+     "id": "atmosphericheater",
+     "label": "atmospheric heater",
+     "pictures": 2
+    },
+    {
+     "id": "bioferritegenerator",
+     "label": "bioferrite generator",
+     "pictures": 4
+    },
+    {
+     "id": "bioferriteshaper",
+     "label": "bioferrite shaper",
+     "pictures": 4
+    },
+    {
+     "id": "electroharvester",
+     "label": "electroharvester",
+     "pictures": 4
+    },
+    {
+     "id": "gravcorepowercell",
+     "label": "gravcore power cell",
+     "pictures": 1
+    },
+    {
+     "id": "largemechgestator",
+     "label": "large mech gestator",
+     "pictures": 3
+    },
+    {
+     "id": "mechgestator",
+     "label": "mech gestator",
+     "pictures": 3
+    },
+    {
+     "id": "serumcentrifuge",
+     "label": "serum lab",
+     "pictures": 3
+    },
+    {
+     "id": "subcoreencoder",
+     "label": "subcore encoder",
+     "pictures": 3
+    },
+    {
+     "id": "toxifiergenerator",
+     "label": "toxifier generator",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "rest_furniture",
+   "name": "Torches, braziers, thrones, royal and slab beds, drape, column",
+   "my_pick": 1,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "royalbed",
+     "label": "royal bed",
+     "pictures": 3
+    },
+    {
+     "id": "torchlamp",
+     "label": "torch lamp",
+     "pictures": 1
+    },
+    {
+     "id": "torchwalllamp",
+     "label": "wall torch lamp",
+     "pictures": 3
+    },
+    {
+     "id": "column",
+     "label": "column",
+     "pictures": 1
+    },
+    {
+     "id": "drape",
+     "label": "drape",
+     "pictures": 2
+    },
+    {
+     "id": "brazier",
+     "label": "brazier",
+     "pictures": 1
+    },
+    {
+     "id": "darklightbrazier",
+     "label": "darklight brazier",
+     "pictures": 1
+    },
+    {
+     "id": "throne",
+     "label": "meditation throne",
+     "pictures": 3
+    },
+    {
+     "id": "grandthrone",
+     "label": "grand meditation throne",
+     "pictures": 3
+    },
+    {
+     "id": "darktorch",
+     "label": "darktorch",
+     "pictures": 1
+    },
+    {
+     "id": "darktorchfungus",
+     "label": "fungus darktorch",
+     "pictures": 1
+    },
+    {
+     "id": "plantpot_bonsai",
+     "label": "bonsai pot",
+     "pictures": 1
+    },
+    {
+     "id": "slabbed",
+     "label": "slab bed",
+     "pictures": 3
+    },
+    {
+     "id": "slabdoublebed",
+     "label": "slab double bed",
+     "pictures": 3
+    }
+   ]
+  },
+  {
+   "id": "rest_climate",
+   "name": "Campfire",
+   "my_pick": 1,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "campfire",
+     "label": "campfire",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "rest_defence",
+   "name": "Traps",
+   "my_pick": 1,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "trapspike",
+     "label": "spike trap",
+     "pictures": 1
+    },
+    {
+     "id": "trapied_highexplosive",
+     "label": "IED trap",
+     "pictures": 1
+    },
+    {
+     "id": "trapied_incendiary",
+     "label": "IED incendiary trap",
+     "pictures": 1
+    },
+    {
+     "id": "trapied_emp",
+     "label": "IED EMP trap",
+     "pictures": 1
+    },
+    {
+     "id": "trapied_smoke",
+     "label": "IED smoke trap",
+     "pictures": 1
+    },
+    {
+     "id": "trapied_firefoam",
+     "label": "IED firefoam trap",
+     "pictures": 1
+    },
+    {
+     "id": "trapied_antigrainwarhead",
+     "label": "IED antigrain warhead trap",
+     "pictures": 1
+    },
+    {
+     "id": "trapied_toxgas",
+     "label": "IED tox trap",
+     "pictures": 1
+    },
+    {
+     "id": "trapied_deadlife",
+     "label": "IED deadlife trap",
+     "pictures": 1
+    },
+    {
+     "id": "hunterdronetrap",
+     "label": "hunter trap",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "rest_joy",
+   "name": "Horseshoes, hoopstone, game of Ur",
+   "my_pick": 1,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "horseshoespin",
+     "label": "horseshoes pin",
+     "pictures": 1
+    },
+    {
+     "id": "hoopstonering",
+     "label": "hoopstone ring",
+     "pictures": 1
+    },
+    {
+     "id": "gameofurboard",
+     "label": "Game-of-Ur board",
+     "pictures": 4
+    }
+   ]
+  },
+  {
+   "id": "rest_misc",
+   "name": "Graves, caskets, pods, beacons, shrines",
+   "my_pick": 1,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "podlauncher",
+     "label": "pod launcher",
+     "pictures": 4
+    },
+    {
+     "id": "transportpod",
+     "label": "transport pod",
+     "pictures": 1
+    },
+    {
+     "id": "grave",
+     "label": "grave",
+     "pictures": 3
+    },
+    {
+     "id": "sarcophagus",
+     "label": "sarcophagus",
+     "pictures": 2
+    },
+    {
+     "id": "cryptosleepcasket",
+     "label": "cryptosleep casket",
+     "pictures": 3
+    },
+    {
+     "id": "stelelarge",
+     "label": "large stele",
+     "pictures": 6
+    },
+    {
+     "id": "stelegrand",
+     "label": "grand stele",
+     "pictures": 1
+    },
+    {
+     "id": "penmarker",
+     "label": "pen marker",
+     "pictures": 1
+    },
+    {
+     "id": "shiplandingbeacon",
+     "label": "ship landing beacon",
+     "pictures": 1
+    },
+    {
+     "id": "natureshrine_small",
+     "label": "small nature shrine",
+     "pictures": 2
+    },
+    {
+     "id": "natureshrine_large",
+     "label": "large nature shrine",
+     "pictures": 2
+    }
+   ]
+  },
+  {
+   "id": "rest_faith",
+   "name": "Altars and all ritual things",
+   "my_pick": 1,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "altar_small",
+     "label": "small altar",
+     "pictures": 2
+    },
+    {
+     "id": "altar_medium",
+     "label": "medium altar",
+     "pictures": 2
+    },
+    {
+     "id": "altar_large",
+     "label": "large altar",
+     "pictures": 2
+    },
+    {
+     "id": "altar_grand",
+     "label": "grand altar",
+     "pictures": 1
+    },
+    {
+     "id": "ideogram",
+     "label": "ideogram",
+     "pictures": 1
+    },
+    {
+     "id": "sleepaccelerator",
+     "label": "sleep accelerator",
+     "pictures": 3
+    },
+    {
+     "id": "biosculpterpod",
+     "label": "biosculpter pod",
+     "pictures": 3
+    },
+    {
+     "id": "neuralsupercharger",
+     "label": "neural supercharger",
+     "pictures": 3
+    },
+    {
+     "id": "cannibalplatter",
+     "label": "cannibal platter",
+     "pictures": 2
+    },
+    {
+     "id": "effigy",
+     "label": "effigy",
+     "pictures": 1
+    },
+    {
+     "id": "sacrificialflag",
+     "label": "sacrificial flag",
+     "pictures": 1
+    },
+    {
+     "id": "pyre",
+     "label": "pyre",
+     "pictures": 1
+    },
+    {
+     "id": "burnbong",
+     "label": "burnbong",
+     "pictures": 1
+    },
+    {
+     "id": "incenseshrine",
+     "label": "incense shrine",
+     "pictures": 1
+    },
+    {
+     "id": "lectern",
+     "label": "lectern",
+     "pictures": 3
+    },
+    {
+     "id": "reliquary",
+     "label": "reliquary",
+     "pictures": 3
+    },
+    {
+     "id": "stylingstation",
+     "label": "styling station",
+     "pictures": 3
+    },
+    {
+     "id": "gibbetcage",
+     "label": "gibbet cage",
+     "pictures": 1
+    },
+    {
+     "id": "lightball",
+     "label": "lightball",
+     "pictures": 1
+    },
+    {
+     "id": "loudspeaker",
+     "label": "loudspeaker",
+     "pictures": 3
+    },
+    {
+     "id": "drum",
+     "label": "drum",
+     "pictures": 1
+    },
+    {
+     "id": "pew",
+     "label": "pew",
+     "pictures": 3
+    },
+    {
+     "id": "kneelsheet",
+     "label": "kneel sheet",
+     "pictures": 3
+    },
+    {
+     "id": "kneelpillow",
+     "label": "kneel pillow",
+     "pictures": 3
+    },
+    {
+     "id": "skullspike",
+     "label": "skullspike",
+     "pictures": 1
+    },
+    {
+     "id": "autobong",
+     "label": "autobong",
+     "pictures": 1
+    },
+    {
+     "id": "morbidslab_medium",
+     "label": "morbid slab (medium)",
+     "pictures": 3
+    },
+    {
+     "id": "morbidslab_broad",
+     "label": "morbid slab (broad)",
+     "pictures": 2
+    },
+    {
+     "id": "totemicslab_medium",
+     "label": "totemic slab (medium)",
+     "pictures": 2
+    },
+    {
+     "id": "totemicslab_broad",
+     "label": "totemic slab (broad)",
+     "pictures": 2
+    },
+    {
+     "id": "spikecorefloorstar_medium",
+     "label": "spikecore floor-star (medium)",
+     "pictures": 3
+    },
+    {
+     "id": "spikecorefloorstar_broad",
+     "label": "spikecore floor-star (broad)",
+     "pictures": 3
+    },
+    {
+     "id": "rusticrug_medium",
+     "label": "rustic rug (medium)",
+     "pictures": 3
+    },
+    {
+     "id": "rusticrug_broad",
+     "label": "rustic rug (broad)",
+     "pictures": 3
+    },
+    {
+     "id": "animalistslab_medium",
+     "label": "animalist slab (medium)",
+     "pictures": 3
+    },
+    {
+     "id": "animalistslab_broad",
+     "label": "animalist slab (broad)",
+     "pictures": 3
+    }
+   ]
+  },
+  {
+   "id": "rest_dlcmach",
+   "name": "Gene, mech, deathrest and Anomaly machines that are not plugged in",
+   "my_pick": 1,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "deathrestcasket",
+     "label": "deathrest casket",
+     "pictures": 3
+    },
+    {
+     "id": "hemopump",
+     "label": "hemopump",
+     "pictures": 2
+    },
+    {
+     "id": "hemogenamplifier",
+     "label": "hemogen amplifier",
+     "pictures": 4
+    },
+    {
+     "id": "glucosoidpump",
+     "label": "glucosoid pump",
+     "pictures": 2
+    },
+    {
+     "id": "psychofluidpump",
+     "label": "psychofluid pump",
+     "pictures": 2
+    },
+    {
+     "id": "deathrestaccelerator",
+     "label": "deathrest accelerator",
+     "pictures": 3
+    },
+    {
+     "id": "bandnode",
+     "label": "band node",
+     "pictures": 1
+    },
+    {
+     "id": "geneassembler",
+     "label": "gene assembler",
+     "pictures": 3
+    },
+    {
+     "id": "genebank",
+     "label": "gene bank",
+     "pictures": 3
+    },
+    {
+     "id": "geneextractor",
+     "label": "gene extractor",
+     "pictures": 4
+    },
+    {
+     "id": "growthvat",
+     "label": "growth vat",
+     "pictures": 2
+    },
+    {
+     "id": "burnoutmechlinkbooster",
+     "label": "mechband antenna",
+     "pictures": 4
+    },
+    {
+     "id": "mechbanddish",
+     "label": "mechband dish",
+     "pictures": 3
+    },
+    {
+     "id": "pollutionpump",
+     "label": "pollution pump",
+     "pictures": 1
+    },
+    {
+     "id": "wastepackatomizer",
+     "label": "wastepack atomizer",
+     "pictures": 3
+    },
+    {
+     "id": "geneprocessor",
+     "label": "gene processor",
+     "pictures": 1
+    },
+    {
+     "id": "mechbooster",
+     "label": "mech booster",
+     "pictures": 1
+    },
+    {
+     "id": "subcoresoftscanner",
+     "label": "subcore softscanner",
+     "pictures": 3
+    },
+    {
+     "id": "subcoreripscanner",
+     "label": "subcore ripscanner",
+     "pictures": 3
+    },
+    {
+     "id": "basicrecharger",
+     "label": "mech recharger",
+     "pictures": 3
+    },
+    {
+     "id": "standardrecharger",
+     "label": "large mech recharger",
+     "pictures": 3
+    },
+    {
+     "id": "holdingplatform",
+     "label": "holding platform",
+     "pictures": 1
+    },
+    {
+     "id": "electricinhibitor",
+     "label": "electric inhibitor",
+     "pictures": 4
+    },
+    {
+     "id": "shardinhibitor",
+     "label": "shard inhibitor",
+     "pictures": 1
+    },
+    {
+     "id": "proximitydetector",
+     "label": "proximity detector",
+     "pictures": 1
+    },
+    {
+     "id": "frenzyinducer",
+     "label": "frenzy inducer",
+     "pictures": 1
+    },
+    {
+     "id": "sleepsuppressor",
+     "label": "sleep suppressor",
+     "pictures": 4
+    },
+    {
+     "id": "bioferriteharvester",
+     "label": "bioferrite harvester",
+     "pictures": 3
+    },
+    {
+     "id": "shardbeacon",
+     "label": "shard beacon",
+     "pictures": 1
+    }
+   ]
+  },
+  {
+   "id": "rest_ship",
+   "name": "Ship and gravship parts",
+   "my_pick": 1,
+   "bench_or_machine": false,
+   "things": [
+    {
+     "id": "ship_beam",
+     "label": "ship structural beam",
+     "pictures": 2
+    },
+    {
+     "id": "ship_computercore",
+     "label": "ship computer core",
+     "pictures": 1
+    },
+    {
+     "id": "ship_reactor",
+     "label": "ship reactor",
+     "pictures": 2
+    },
+    {
+     "id": "ship_engine",
+     "label": "ship engine",
+     "pictures": 3
+    },
+    {
+     "id": "ship_sensorcluster",
+     "label": "sensor cluster",
+     "pictures": 1
+    },
+    {
+     "id": "gravfieldextender",
+     "label": "grav field extender",
+     "pictures": 1
+    },
+    {
+     "id": "pilotconsole",
+     "label": "pilot console",
+     "pictures": 3
+    },
+    {
+     "id": "chemfueltank",
+     "label": "small chemfuel tank",
+     "pictures": 3
+    },
+    {
+     "id": "largechemfueltank",
+     "label": "large chemfuel tank",
+     "pictures": 3
+    },
+    {
+     "id": "smallthruster",
+     "label": "small thruster",
+     "pictures": 3
+    },
+    {
+     "id": "largethruster",
+     "label": "large thruster",
+     "pictures": 3
+    },
+    {
+     "id": "signaljammer",
+     "label": "signal jammer",
+     "pictures": 3
+    },
+    {
+     "id": "gravanchor",
+     "label": "grav anchor",
+     "pictures": 1
+    },
+    {
+     "id": "passengershuttle",
+     "label": "passenger shuttle",
+     "pictures": 3
+    },
+    {
+     "id": "orbitalscanner",
+     "label": "orbital scanner",
+     "pictures": 3
+    },
+    {
+     "id": "oxygenpump",
+     "label": "oxygen pump",
+     "pictures": 3
+    },
+    {
+     "id": "vacbarrier",
+     "label": "vac barrier",
+     "pictures": 1
+    }
+   ]
+  }
+ ],
+ "pieces": [
+  {
+   "id": "bed",
+   "name": "A bed"
+  },
+  {
+   "id": "seat",
+   "name": "A seat"
+  },
+  {
+   "id": "table",
+   "name": "A table"
+  },
+  {
+   "id": "light",
+   "name": "A light"
+  },
+  {
+   "id": "show",
+   "name": "One showpiece"
+  }
+ ],
+ "levels": {
+  "0": [],
+  "1": [
+   "show"
+  ],
+  "2": [
+   "bed",
+   "show"
+  ],
+  "5": [
+   "bed",
+   "seat",
+   "table",
+   "light",
+   "show"
+  ]
+ },
+ "peoples": [
+  {
+   "id": "empire",
+   "name": "Galactic Empire",
+   "builds": "identical grey plate boxes on a grid",
+   "my_pick_level": 2,
+   "my_pick_rest": "Futuristic"
+  },
+  {
+   "id": "hutts",
+   "name": "Hutt Cartel",
+   "builds": "round, very thick walls; gold and red",
+   "my_pick_level": 5,
+   "my_pick_rest": "Industrial"
+  },
+  {
+   "id": "homestead",
+   "name": "Homestead Defense League",
+   "builds": "mud domes, white lime: the moisture farmers",
+   "my_pick_level": 0,
+   "my_pick_rest": "Plain repaint"
+  },
+  {
+   "id": "tribes",
+   "name": "Deep Desert Tribes",
+   "builds": "cloth and hide tents; they abhor offworld machines",
+   "my_pick_level": 5,
+   "my_pick_rest": "Plain repaint"
+  },
+  {
+   "id": "droids",
+   "name": "Free Droid Enclaves",
+   "builds": "bare metal fins, no doors",
+   "my_pick_level": 2,
+   "my_pick_rest": "Futuristic"
+  },
+  {
+   "id": "wildsteam",
+   "name": "Wildsteam Clan",
+   "builds": "living root and living wood",
+   "my_pick_level": 5,
+   "my_pick_rest": "Plain repaint"
+  },
+  {
+   "id": "deepwater",
+   "name": "Deepwater Compact",
+   "builds": "pearl-like spiral shells",
+   "my_pick_level": 5,
+   "my_pick_rest": "Industrial"
+  },
+  {
+   "id": "hive",
+   "name": "Geonosian Foundry Hive",
+   "builds": "chewed red-brown rock, round cells",
+   "my_pick_level": 5,
+   "my_pick_rest": "Industrial"
+  },
+  {
+   "id": "helix",
+   "name": "Ascendant Helix",
+   "builds": "seamless white nested squares, glass",
+   "my_pick_level": 5,
+   "my_pick_rest": "Futuristic"
+  },
+  {
+   "id": "blackstar",
+   "name": "Blackstar Company",
+   "builds": "dark blue plate, one door per cell",
+   "my_pick_level": 2,
+   "my_pick_rest": "Modern"
+  },
+  {
+   "id": "moot",
+   "name": "Jawa Trade Moot",
+   "builds": "riveted rust plate, low roofs, lamps",
+   "my_pick_level": 1,
+   "my_pick_rest": "Scrapper"
+  },
+  {
+   "id": "junkers",
+   "name": "The Junkers",
+   "builds": "they live in wrecks: ship ribs, torn plate",
+   "my_pick_level": 1,
+   "my_pick_rest": "Scrapper"
+  },
+  {
+   "id": "arsenal",
+   "name": "Forgotten Arsenal",
+   "builds": "hidden machines; no rooms, no furniture",
+   "my_pick_level": 0,
+   "my_pick_rest": "Plain repaint"
+  }
+ ],
+ "acting": [
+  {
+   "id": "makers",
+   "name": "Generators and the battery",
+   "my_pick": "necessary",
+   "add": "The bar becomes a gauge in the look, on the battery, the solar panel and the wind turbine. A fuel gauge on the wood and chemfuel generators. Smoke from the wood-fired generator while it burns.",
+   "built": "The battery gauge in all four looks (Gimme Some Slack). The sight glass on our liquid tanks (FlowWorks).",
+   "pictures_estimate": 48,
+   "things": [
+    "Battery",
+    "BioferriteGenerator",
+    "ChemfuelPoweredGenerator",
+    "Electroharvester",
+    "GeothermalGenerator",
+    "GravcorePowerCell",
+    "Ship_Reactor",
+    "SolarGenerator",
+    "ToxifierGenerator",
+    "WatermillGenerator",
+    "WindTurbine",
+    "WoodFiredGenerator"
+   ]
+  },
+  {
+   "id": "powerbench",
+   "name": "Benches that run on power",
+   "my_pick": "necessary",
+   "add": "A lamp and a glow that are lit only while the bench has power, and a forge mouth that glows only while someone works. The early examples above paint a lamp into the picture; a painted lamp lies when the power is out.",
+   "built": "Nothing for benches. The lamp on our power switch works this way (Gimme Some Slack).",
+   "pictures_estimate": 144,
+   "things": [
+    "BioferriteShaper",
+    "BiofuelRefinery",
+    "ElectricCrematorium",
+    "ElectricSmelter",
+    "ElectricSmithy",
+    "ElectricStove",
+    "ElectricTailoringBench",
+    "FabricationBench",
+    "HiTechResearchBench",
+    "SerumCentrifuge",
+    "SubcoreEncoder",
+    "TableMachining"
+   ]
+  },
+  {
+   "id": "turrets",
+   "name": "Turrets",
+   "my_pick": "none",
+   "add": "Nothing now. A gun top in each look waits with the looks of the turrets (section 4, and ruling 4 of section 7). A gauge for the barrel that wears out could come later.",
+   "built": "Turning tops of our own on the capstan turret (The Sump) and the broken ancient turrets (Scarlands). The code for tops by look is designed (Machine Looks), not built.",
+   "pictures_estimate": 0,
+   "things": [
+    "Turret_Autocannon",
+    "Turret_FoamTurret",
+    "Turret_MiniTurret",
+    "Turret_Mortar",
+    "Turret_RocketswarmLauncher",
+    "Turret_Sniper"
+   ]
+  },
+  {
+   "id": "jobs",
+   "name": "Vats, pods and machines with a job inside",
+   "my_pick": "necessary",
+   "add": "The five that draw a flat bar today (fermenting barrel, two mech gestators, two rechargers) get a gauge in the look. A lamp on the 28 others that is lit while the job runs could come later; it is not counted.",
+   "built": "Fluid at the true level in the bacta tank and the kolto tank (Bacta, Armoury).",
+   "pictures_estimate": 20,
+   "things": [
+    "AncientCryptosleepCasket",
+    "BasicRecharger",
+    "BioferriteHarvester",
+    "BiosculpterPod",
+    "CryptosleepCasket",
+    "DeathrestAccelerator",
+    "DeathrestCasket",
+    "DeepDrill",
+    "EggBox",
+    "FermentingBarrel",
+    "GeneAssembler",
+    "GeneExtractor",
+    "GlucosoidPump",
+    "GroundPenetratingScanner",
+    "GrowthVat",
+    "HemogenAmplifier",
+    "Hemopump",
+    "HoldingPlatform",
+    "HoldingSpot",
+    "HydroponicsBasin",
+    "LargeMechGestator",
+    "LongRangeMineralScanner",
+    "MechGestator",
+    "MoisturePump",
+    "NeuralSupercharger",
+    "NutrientPasteDispenser",
+    "OrbitalScanner",
+    "PsychofluidPump",
+    "Reliquary",
+    "StandardRecharger",
+    "SubcoreRipscanner",
+    "SubcoreSoftscanner",
+    "WastepackAtomizer"
+   ]
+  },
+  {
+   "id": "lights",
+   "name": "Electric lights",
+   "my_pick": "nice",
+   "add": "The lamp head is bright when it has power and dark when it has none.",
+   "built": "The lamp on the power switch: green, red, dark (Gimme Some Slack).",
+   "pictures_estimate": 28,
+   "things": [
+    "Autobong",
+    "FloodLight",
+    "LightBall",
+    "Loudspeaker",
+    "StandingLamp",
+    "SunLamp",
+    "WallLamp"
+   ]
+  },
+  {
+   "id": "climate",
+   "name": "Heaters, coolers and vents",
+   "my_pick": "nice",
+   "add": "The heater's coil glows only while it heats. The cooler's fan turns only while it runs. The vent shows open or closed.",
+   "built": "The dry-air blower uses the game's own code (Greentide).",
+   "pictures_estimate": 20,
+   "things": [
+    "AtmosphericHeater",
+    "Cooler",
+    "Heater",
+    "PassiveCooler",
+    "Vent"
+   ]
+  },
+  {
+   "id": "fire",
+   "name": "Fire and fuel: campfire, torches, braziers, fuelled stove and smithy",
+   "my_pick": "nice",
+   "add": "A fuel level that a player can read: the woodpile shrinks. Smoke indoors that needs a way out.",
+   "built": "Animated flames that burn only while lit (Flame Statues).",
+   "pictures_estimate": 28,
+   "things": [
+    "Brazier",
+    "Burnbong",
+    "Campfire",
+    "DarklightBrazier",
+    "Darktorch",
+    "DarktorchFungus",
+    "Effigy",
+    "FueledSmithy",
+    "FueledStove",
+    "PodLauncher",
+    "Pyre",
+    "SacrificialFlag",
+    "TorchLamp",
+    "TorchWallLamp"
+   ]
+  },
+  {
+   "id": "plugged",
+   "name": "Screens, consoles, scanners and other plugged-in machines",
+   "my_pick": "nice",
+   "add": "A screen that glows only while it is on (televisions, comms console, vitals monitor). A dish that turns on the scanners.",
+   "built": "Nothing.",
+   "pictures_estimate": 38,
+   "things": [
+    "BandNode",
+    "CommsConsole",
+    "ElectricInhibitor",
+    "FlatscreenTelevision",
+    "FrenzyInducer",
+    "GeneBank",
+    "GeneProcessor",
+    "MechBooster",
+    "MultiAnalyzer",
+    "OrbitalTradeBeacon",
+    "OxygenPump",
+    "PollutionPump",
+    "ProximityDetector",
+    "ShipLandingBeacon",
+    "SleepAccelerator",
+    "SleepSuppressor",
+    "TubeTelevision",
+    "VacBarrier",
+    "VitalsMonitor"
+   ]
+  },
+  {
+   "id": "pods",
+   "name": "Pods, shuttles, ship and gravship parts",
+   "my_pick": "none",
+   "add": "A fuel gauge on the chemfuel tanks and the pod launcher. Ships are the subject of Shipworks; decide it there.",
+   "built": "Nothing.",
+   "pictures_estimate": 0,
+   "things": [
+    "ChemfuelTank",
+    "GravFieldExtender",
+    "LargeChemfuelTank",
+    "LargeThruster",
+    "PassengerShuttle",
+    "PilotConsole",
+    "Ship_Beam",
+    "Ship_ComputerCore",
+    "Ship_CryptosleepCasket",
+    "Ship_Engine",
+    "Ship_SensorCluster",
+    "SignalJammer",
+    "SmallThruster",
+    "TransportPod"
+   ]
+  },
+  {
+   "id": "doors",
+   "name": "Doors",
+   "my_pick": "none",
+   "add": "Nothing. The game slides them open.",
+   "built": "Our sluice doors lift by how far they are open (FlowWorks).",
+   "pictures_estimate": 0,
+   "things": [
+    "AncientBlastDoor",
+    "AnimalFlap",
+    "Autodoor",
+    "Door",
+    "FenceGate",
+    "GrayDoor",
+    "OrnateDoor",
+    "SecurityDoor"
+   ]
+  },
+  {
+   "id": "storage",
+   "name": "Storage that fills: shelves, bookcases, outfit stands",
+   "my_pick": "none",
+   "add": "Nothing. The game lays the stored things on the shelf, and a grave has its full picture.",
+   "built": "The hose reel shows a full or an empty drum (FlowWorks).",
+   "pictures_estimate": 0,
+   "things": [
+    "Bookcase",
+    "BookcaseSmall",
+    "Building_KidOutfitStand",
+    "Building_OutfitStand",
+    "GibbetCage",
+    "Grave",
+    "Hopper",
+    "Sarcophagus",
+    "Shelf",
+    "ShelfSmall"
+   ]
+  },
+  {
+   "id": "handbench",
+   "name": "Hand benches",
+   "my_pick": "none",
+   "add": "Nothing. The worker is the sign.",
+   "built": "Nothing.",
+   "pictures_estimate": 0,
+   "things": [
+    "Brewery",
+    "ButcherSpot",
+    "CraftingSpot",
+    "DrugLab",
+    "HandTailoringBench",
+    "SimpleResearchBench",
+    "TableButcher",
+    "TableSculpting",
+    "TableStonecutter"
+   ]
+  },
+  {
+   "id": "traps",
+   "name": "Traps",
+   "my_pick": "none",
+   "add": "Nothing. A trap is hidden.",
+   "built": "Nothing.",
+   "pictures_estimate": 0,
+   "things": [
+    "HunterDroneTrap",
+    "TrapIED_AntigrainWarhead",
+    "TrapIED_Deadlife",
+    "TrapIED_EMP",
+    "TrapIED_Firefoam",
+    "TrapIED_HighExplosive",
+    "TrapIED_Incendiary",
+    "TrapIED_Smoke",
+    "TrapIED_ToxGas",
+    "TrapSpike"
+   ]
+  },
+  {
+   "id": "found",
+   "name": "Found things that act: ancient machines, mech and ship parts, crates",
+   "my_pick": "none",
+   "add": "Nothing new. Their second pictures (an opened crate, a dead reactor) are part of the plain repaint.",
+   "built": "Broken turrets that follow a walker (Scarlands).",
+   "pictures_estimate": 0,
+   "things": [
+    "ActivatorCountdown",
+    "ActivatorProximity",
+    "AncientBox_ComponentIndustrial",
+    "AncientBox_ComponentSpacer",
+    "AncientBox_SteelSlag",
+    "AncientChemfuelCanister",
+    "AncientCommsConsole",
+    "AncientEmergencyLight_Blue",
+    "AncientEmergencyLight_Green",
+    "AncientEmergencyLight_Red",
+    "AncientEnemyTerminal",
+    "AncientExostriderRemains",
+    "AncientGravEngine",
+    "AncientHatch",
+    "AncientHermeticCrate",
+    "AncientLamp",
+    "AncientMechGestatorTank",
+    "AncientPallet_SteelSlag",
+    "AncientSafe",
+    "AncientSealedContainer",
+    "AncientSealedContainer_GravshipUpgrade",
+    "AncientSealedCrate",
+    "AncientSealedCrate_Gravlite",
+    "AncientSealedCrate_Shells",
+    "AncientSecurityCrate",
+    "AncientSecurityTerminal",
+    "AncientSmokeVent",
+    "AncientTerminal",
+    "AncientTerminal_Worshipful",
+    "AncientToxVent",
+    "AncientTransportPod",
+    "AncientUplink",
+    "ArchonexusCore",
+    "CaveExit",
+    "CerebrexCore",
+    "EggSac",
+    "Fleshbulb",
+    "FuelOptimizer",
+    "GeothermalVent",
+    "Gloomlight",
+    "GlowPod",
+    "GrandArchotechStructure",
+    "GravEngine",
+    "GravshipShieldGenerator",
+    "GrayBox",
+    "Harp",
+    "Harpsichord",
+    "InfiniteChemreactor",
+    "MajorArchotechStructureStudiable",
+    "MalfunctioningTransportPod",
+    "MechCapsule",
+    "MechPylon",
+    "MechanoidDropPod",
+    "MegascreenTelevision",
+    "Noctolith",
+    "Pallet_Medicine",
+    "Pallet_SurvivalMeals",
+    "Piano",
+    "PilotSubpersonaCore",
+    "PitGateExit",
+    "PsychicDroner",
+    "PsychicEmanator",
+    "PsychicSuppressor",
+    "SanguphageMeetingTorch",
+    "SealedCrate",
+    "Shuttle",
+    "ShuttleCrashed_Exitable",
+    "ShuttleCrashed_Exitable_Mechanitor",
+    "SmokeSpewer",
+    "SurveyScanner",
+    "ToxicSpewer",
+    "Turret_AncientArmoredTurret",
+    "Turret_AutoChargeBlaster",
+    "Turret_AutoInferno",
+    "Turret_AutoMiniTurret",
+    "Turret_AutoMortar",
+    "Turret_TacticalTurret",
+    "UnstablePowerCell",
+    "VanometricPowerCell",
+    "VoidMonolith",
+    "VoidNode",
+    "VoidStructure"
+   ]
+  }
+ ],
+ "rulings": [
+  {
+   "id": "industrial",
+   "question": "For benches and machines: is the plain repaint already the Industrial look?",
+   "options": [
+    "Yes: for benches and machines the plain repaint is the Industrial look",
+    "No: draw Industrial benches and machines apart from the plain repaint"
+   ],
+   "my_pick": 1
+  },
+  {
+   "id": "order",
+   "question": "In what order do we work?",
+   "options": [
+    "Finish the plain repaint, then Scrapper for the whole base, then Industrial, Modern, Futuristic",
+    "Finish the plain repaint, then one room in all four looks, then the next room",
+    "Stop the plain repaint where it stands and go to the looks"
+   ],
+   "my_pick": 1
+  },
+  {
+   "id": "ideo",
+   "question": "May an ideoligion take one of the four looks as its style?",
+   "options": [
+    "Yes",
+    "No: the looks are the player's choice alone"
+   ],
+   "my_pick": 1
+  },
+  {
+   "id": "machinelooks",
+   "question": "Does the planned mod Machine Looks become the machine part of Baroque Basics?",
+   "options": [
+    "Yes, and its hold ends",
+    "Yes, but it stays on hold",
+    "No, it stays a mod of its own"
+   ],
+   "my_pick": 1
+  },
+  {
+   "id": "refused",
+   "question": "The image service refused to draw 82 things: 64 weapons, 7 traps, the 3 turret bases and 8 others.",
+   "options": [
+    "Leave the game's own picture on them",
+    "Have another painter (Gemini) paint them",
+    "Hide them from the game where we can"
+   ],
+   "my_pick": 1
+  },
+  {
+   "id": "wiring",
+   "question": "The Industrial battery, lamps and switch that are in the game today do not match the sandstone workbench you love.",
+   "options": [
+    "Draw them again in sandstone and patina",
+    "Keep them as they are"
+   ],
+   "my_pick": 1
+  }
+ ],
+ "estimates": {
+  "drawings_for_one_thing_in_one_look": 2.0,
+  "rounds_of_the_plain_repaint": 1.14,
+  "pictures_on_one_drawing": 4.18,
+  "drawings_for_one_point_of_the_codex_week": 62.8,
+  "pictures_of_one_piece_of_a_people": 3,
+  "note": "the first is a guess from 12 samples (18 drawings, 2 passed); the next three are measured on the plain repaint of Dec 30"
+ }
+}
