@@ -366,6 +366,86 @@ def t_the_signs_of_a_live_command_are_read(self):
     self.assertFalse(f["output"], "the log of one held game could not be read, so silence proves nothing")
     self.assertTrue(W.facts(dict(s, games=["j"]), counts=count, log_of=lambda letter: log)["output"])
     self.assertFalse(W.facts(dict(s, games=["j"], roots={1 << 30}), counts=count, log_of=lambda letter: log)["output"], "no shell of the run was found")
+    above = W.table()                   # the run was started by another shell, whose command waits for a lock
+    above[root.pid] = (1 << 30,) + above[root.pid][1:]
+    above[1 << 30] = (0, 9999, "bash /x/shell-snapshots/outer.sh; grep %s wait.log" % "CLAIMED")
+    with unittest.mock.patch.object(W, "table", lambda: above):
+        self.assertIn(os.path.join(self.d, "child.log"), W.facts(dict(s, games=["j"]), counts=count, log_of=lambda letter: log)["files"],
+                      "a shell above the run's process is not its command")
+
+
+def looks_at(self, script, n=4, gap=1.5):
+    """`script` under a real shell of a run that holds a game, seen by the real reader at `n` looks, `gap` seconds apart,
+    with a hang after `gap` seconds: the case of the last look."""
+    root = self.stage(script)
+    log = os.path.join(self.d, "Player.log")
+    with open(log, "w") as fh:
+        fh.write("x")
+    LW.said = {"seconds": 3000, "on": "x", "lock": False, "tag": "t_s001"}
+    s = dict(self.run_of([(time.time() - 3000, None, script, 9000)]), roots={root.pid}, games=["j"])
+    mem = {}
+    with unittest.mock.patch.object(W, "HANG_S", gap):
+        for i in range(n):
+            time.sleep(gap if i else 0)
+            t = time.time()
+            seen = W.follow(s, t, mem, lambda s: W.facts(s, counts=self.d, log_of=lambda g: log, calls=self.d))
+        c, = W.wait_cases(s, t, {}, seen)
+    return c
+
+
+def t_a_silent_worker_that_writes_files_is_no_hang(self):
+    """2026-12-31 11:52 AM PST: a deploy copied some 30 files a second, its output in a file that it wrote at its end, and was
+    told as a hang. The files here are under mktemp names, which the reader of files passes over, so only the work speaks."""
+    worker = ("import tempfile, os\nwhile True:\n    fd, p = tempfile.mkstemp(dir=%r)\n"
+              "    os.write(fd, b'x' * 2000000); os.close(fd); os.remove(p)\n" % self.d)
+    with open(os.path.join(self.d, "copy.py"), "w") as fh:
+        fh.write(worker)
+    c = looks_at(self, "python3 %s/copy.py" % self.d)
+    self.assertEqual((c["kind"], c["act"]), ("WAIT", "NOTED"), c["text"])
+
+
+def t_a_silent_poller_that_does_nothing_is_a_hang(self):
+    c = looks_at(self, "touch %s/q; until grep -q DONE %s/q; do sleep 0.2; done" % (self.d, self.d))
+    self.assertEqual((c["kind"], c["act"]), ("WAIT HANGS", "TOLD"), c["text"])
+
+
+def t_a_poller_with_a_costly_check_is_a_hang(self):
+    """Each check takes much processor time, in a new process each time: measured 2026-12-31, a loop of `./game` took more of
+    the processor than a deploy did."""
+    c = looks_at(self, "until python3 -c 'import sys; sys.exit(sum(range(3000000)) > 0)'; do sleep 0.1; done")
+    self.assertEqual((c["kind"], c["act"]), ("WAIT HANGS", "TOLD"), c["text"])
+
+
+def t_only_a_process_that_stood_at_the_last_look_shows_work(self):
+    """The floor, and the processes that count, on readings of the reader's shape: {process: seconds of processor time}."""
+    LW.said = {"seconds": 3000, "on": "x", "lock": False, "tag": "t_s001"}
+    s = self.run_of([(NOW - 3000, None, "python3 long.py", 9000)])
+
+    def after(*readings):
+        """The case at the last of the looks, one each 5 minutes; no file and no log changes."""
+        mem = {}
+        for i, work in enumerate(readings):
+            t = NOW - 300 * (len(readings) - 1 - i)
+            f = {"tally": {}, "files": {"log": [1, NOW - 3000]}, "output": True, "work": work, "unread": None if work else "no /proc here"}
+            seen = W.follow(s, t, mem, lambda s: f)
+        c, = W.wait_cases(s, NOW, {}, seen)
+        return c
+    floor = W.WORK_CORE * 300
+    idle = [{"9:1": 5.0}] * 5
+    self.assertEqual(after(*idle)["kind"], "WAIT HANGS")
+    self.assertEqual(after(*idle[:4], {"9:1": 5.0 + floor * 1.1})["kind"], "WAIT", "it worked between the last two looks")
+    self.assertEqual(after(*idle[:4], {"9:1": 5.0 + floor * 0.9})["kind"], "WAIT HANGS", "below the floor: a loop's own turns")
+    self.assertEqual(after(*idle[:4], {"9:1": 5.0, "10:2": 200.0})["kind"], "WAIT HANGS", "a new process is compared with nothing")
+    self.assertEqual(after(*idle[:4], {"9:2": 200.0})["kind"], "WAIT HANGS", "the same number, another process")
+    self.assertEqual(after({"9:1": 5.0})["kind"], "WAIT", "one reading compares with nothing: the silence is counted from it")
+    c = after(*idle[:4], None)
+    self.assertEqual((c["kind"], c["act"]), ("WAIT", "NOTED"), "could not read is not no work")
+    self.assertIn("processor time of its command could not be read (no /proc here)", c["text"])
+
+    real = W.cpu_of
+    self.assertIsNone(real(2 ** 31 - 2), "a process that ended")
+    with unittest.mock.patch("builtins.open", side_effect=PermissionError("denied")):
+        self.assertRaises(OSError, real, os.getpid())
 
 
 def t_a_long_sleep_ends_and_the_run_lives(self):
@@ -1070,6 +1150,10 @@ def main():
               t_only_the_days_of_this_command_count,
               t_a_quiet_wait_wakes_nobody,
               t_the_signs_of_a_live_command_are_read,
+              t_a_silent_worker_that_writes_files_is_no_hang,
+              t_a_silent_poller_that_does_nothing_is_a_hang,
+              t_a_poller_with_a_costly_check_is_a_hang,
+              t_only_a_process_that_stood_at_the_last_look_shows_work,
               t_a_long_sleep_ends_and_the_run_lives,
               t_each_long_sleep_of_one_command_ends,
               t_an_unsure_sleep_is_never_ended,
