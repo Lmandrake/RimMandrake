@@ -382,9 +382,10 @@ def t_the_signs_of_a_live_command_are_read(self):
     self.assertIn("denied", f["unread"])
 
 
-def looks_at(self, script, n=4, gap=1.5):
+def looks_at(self, script, n=3, gap=0.5):
     """`script` under a real shell of a run that holds a game, seen by the real reader at `n` looks, `gap` seconds apart,
-    with a hang after `gap` seconds: the case of the last look."""
+    with a hang after `gap` seconds: the case of the last look. The floor is raised: over half a second the true floor is
+    under one clock tick, where over the 300 s of the timer it is 300 ticks."""
     root = self.stage(script)
     log = os.path.join(self.d, "Player.log")
     with open(log, "w") as fh:
@@ -392,7 +393,7 @@ def looks_at(self, script, n=4, gap=1.5):
     LW.said = {"seconds": 3000, "on": "x", "lock": False, "tag": "t_s001"}
     s = dict(self.run_of([(time.time() - 3000, None, script, 9000)]), roots={root.pid}, games=["j"])
     mem = {}
-    with unittest.mock.patch.object(W, "HANG_S", gap):
+    with unittest.mock.patch.object(W, "HANG_S", gap), unittest.mock.patch.object(W, "WORK_CORE", 0.1):
         for i in range(n):
             time.sleep(gap if i else 0)
             t = time.time()
