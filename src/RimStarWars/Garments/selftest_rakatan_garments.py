@@ -8,6 +8,8 @@
   5. Every tag that a kind asks for is on a garment, and every kind that is patched asks for a body garment.
   6. Every class of ours that these defs and the genes name is in the DLL that ships (a source file that the project file does not list builds into nothing).
   7. The hairstyles are theirs alone: the gene that allows them stands in their xenotype, and the "no hair" gene does not.
+  8. The Rakata can wear them: the head gene that the code asks for is a gene of their xenotype, and their genes force the thin body and no other.
+  9. The hair switch says that it acts on new hair only, not on what is on the map now.
 """
 import re
 import sys
@@ -71,4 +73,14 @@ check("every kind gets a garment for the body", len(asked) == 7 and all("Body" i
 xeno = next(d for d in ET.parse(RACES / "Defs/XenotypeDefs/RimMandrakeXenotypes.xml").getroot() if d.findtext("defName") == "RSW_RimMandrakeRakata"); genes = [li.text for li in xeno.findall("genes/li")]
 gene = next(d for f in (RACES / "Defs/GeneDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == "RSW_RakatanHair"); tag = gene.findtext("modExtensions/li/styleTag")
 check("the hairstyles are theirs", len(hairs) == 3 and "RSW_RakatanHair" in genes and "Hair_BaldOnly" not in genes and {li.text for li in gene.findall("hairTagFilter/tags/li")} == {"Bald", tag} and all([li.text for li in h.findall("styleTags/li")] == [tag] for h in hairs.values()))
+defined = {d.findtext("defName"): d for f in (RACES / "Defs/GeneDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.tag == "GeneDef"}
+head = re.search(r'class MadeForTheRakatan\b.*?const string Head = "(\w+)"', (HERE / "Source/RSW_Garments.cs").read_text(), re.S).group(1)
+check("the head that the code asks for is a gene of the Rakata", head in defined and head in genes, head)
+body = {f"Body_{b}": b for b in ("Thin", "Fat", "Hulk", "Standard")} | {n: d.findtext("bodyType") for n, d in defined.items() if d.findtext("bodyType")}       # the first four are the game's
+forced = {body[g] for g in genes if g in body}
+check("their genes force the thin body", forced == {"Thin"}, forced)
+
+settings = (RACES / "Source/RSW_StarWarsRacesMod.cs").read_text()
+scopes = {n: scope for scope, names in re.findall(r'Group\(list, "[^"]*", RimMandrake\.Shared\.SettingScope\.(\w+),\s*new\[\] \{([^}]*)\}', settings) for n in re.findall(r'"(\w+)"', names)}
+check("the hair switch is not shown as acting on the map", scopes.get("rakataHair") == "NextPulse" and scopes.get("faceTattoosOnAliens") == "Now", scopes)
 print("%d fault(s)" % len(fails)); sys.exit(1 if fails else 0)

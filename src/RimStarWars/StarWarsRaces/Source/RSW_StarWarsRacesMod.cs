@@ -65,11 +65,16 @@ namespace RimMandrake.StarWars.Races
                 list.GapLine();
             }
 
-            if (Group(list, "Looks", RimMandrake.Shared.SettingScope.Now, new[] { "faceTattoosOnAliens", "rakataHair" }))
+            if (Group(list, "Looks", RimMandrake.Shared.SettingScope.Now, new[] { "faceTattoosOnAliens" }))
             {
                 list.CheckboxLabeled("Face tattoos on alien heads", ref faceTattoosOnAliens,
                     "Shipped default: OFF. The game's face tattoos are drawn for a human face and lie across the snout, eyes or "
                   + "mask of an alien one, so they are not shown on it. The pawn keeps its tattoo. On: they are drawn.");
+                list.GapLine();
+            }
+
+            if (Group(list, "New people", RimMandrake.Shared.SettingScope.NextPulse, new[] { "rakataHair" }))
+            {
                 list.CheckboxLabeled("Some Rakata have hair", ref rakataHair,
                     "Shipped default: ON. About one Rakata in three has hair, long and black, that grows from behind the crown. Off: every new "
                   + "Rakata is bald. Nobody who is already here loses or grows hair.");
