@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798738491.0522475,
+ "last_act_at": 1798739081.9647126,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -47,10 +47,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1465,
+ "rev": 1466,
  "schema": 1,
- "sent_at": 1798738599.8695734,
- "sent_at_utc": "2026-12-31T17:36:39Z",
+ "sent_at": 1798739459.372014,
+ "sent_at_utc": "2026-12-31T17:50:59Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -876,6 +876,17 @@
    "scope": "all",
    "until": 1799199900.0,
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
+  },
+  {
+   "act": "ct_001466",
+   "at_pacific": "2026-12-31 09:44:41 AM PST",
+   "date": "2026-12-31",
+   "extra": "{\"standing\": {\"rule\": \"until the user has talked about art styles and ruled on them: no drawing that repaints the base game's art goes to Codex\"}}",
+   "layer": "control",
+   "said": "Please make sure we're not burning up CODEX again this time on the vanilla regeneration without talking about art styles and things first, ok?",
+   "scope": "art:vanilla",
+   "until": null,
+   "why": "a night of the vanilla repaint spent 21 points of a Codex week before the user had talked about art styles"
   },
   {
    "act": "ct_001172",
