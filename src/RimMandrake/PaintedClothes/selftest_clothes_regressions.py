@@ -166,6 +166,7 @@ namespace Verse
     public static class Log { public static void Warning(string message) => throw new Exception(message); }
     public static class FixtureExtensions
     {
+        public static bool NullOrEmpty(this string text) => string.IsNullOrEmpty(text);
         public static string Translate(this string text, object arg) => text;
         public static float GetStatOffsetFromList(this object offsets, object stat) => 0f;
     }
@@ -173,11 +174,12 @@ namespace Verse
 
 namespace RimWorld
 {
-    public class Apparel : Thing { }
+    public class Apparel : Thing { public string WornGraphicPath => def.apparel.wornGraphicPath ?? def.apparel.wornGraphicPaths[0]; }
     public class ApparelProperties
     {
         public object LastLayer;
         public string wornGraphicPath;
+        public List<string> wornGraphicPaths;
         public List<object> bodyPartGroups = new();
         public bool PawnCanWear(Pawn pawn, bool _) => true;
     }
@@ -195,13 +197,13 @@ namespace RimMandrake.PaintedClothes
 {
     public class ClosedHelmet : DefModExtension { }
     public static class PaintedPeople { public static bool Head(Pawn p) => false; }
-    public static class PaintedClothesSettings { public static bool painted = true, hatsMustFit = true; }
+    public static class PaintedClothesSettings { public static bool painted = true, hatsMustFit = true, closedHelmets = true; }
     public static class Wardrobe
     {
         public enum Painter { Unknown, Us, ItsMod }
         public const string HarmonyId = "fixture", LogTag = "[hat fixture]", Ours = "RM_PaintedClothes/";
         public static Painter PaintedBy(string path) => path == "painted" ? Painter.ItsMod : Painter.Unknown;
-        public static bool Drawn(string path) => false;
+        public static bool Drawn(string path) => path == Ours + "OnSnouts/shell" || path == Ours + "OnHighBrows/shell";
     }
 }
 
@@ -239,11 +241,14 @@ static class Test
         {
             modExtensions = new List<DefModExtension>
             {
-                new HeadShape { up = .2f, madeForIt = new List<ThingDef> { fittedHat } }
+                new HeadShape { up = .2f, highBrows = true, madeForIt = new List<ThingDef> { fittedHat } }
             }
         };
         DefDatabase<ThingDef>.AllDefsListForReading.Add(fittedHat);
         DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(head);
+        var several = new ThingDef { apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPaths = new List<string> { "painted", "painted" } } };
+        var helmet = new ThingDef { apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "shell" } };
+        DefDatabase<ThingDef>.AllDefsListForReading.AddRange(new[] { several, helmet });
         Heads.Install();
         var pawn = new Pawn();
         var draw = new PawnDrawParms(pawn, Rot4.South);
@@ -260,9 +265,57 @@ static class Test
             throw new Exception("Painted Clothes lifted a hat made for this head");
         if (RM_Faces.RM_HatSubWorker.RunFit(draw) || RM_Faces.RM_HatSubWorker.Calls != 1)
             throw new Exception("Faces ran its hat worker on a hat made for this head");
+
+        // A garment with several pictures of its own (the slice cap) was taken for one that nobody painted, and hovered.
+        pawn.apparel.WornApparel[0] = new Apparel { def = several };
+        if (Heads.HatUp(draw) != 0f) throw new Exception("Painted Clothes lifted a painted hat with several pictures");
+
+        // A snout stands out of a closed helmet of the game: such a head gets the picture with glass and is not drawn; every other head keeps its own.
+        var shell = new Apparel { def = helmet };
+        if (Heads.Picture(pawn, "shell") != "RM_PaintedClothes/OnHighBrows/shell" || Heads.ShutsInSnout(pawn, shell)) throw new Exception("a head without a snout got the picture for a snout");
+        ((HeadShape)head.modExtensions[0]).noMasks = true;
+        if (Heads.Picture(pawn, "shell") != "RM_PaintedClothes/OnSnouts/shell" || !Heads.ShutsInSnout(pawn, shell)) throw new Exception("a snout stands out of the helmet");
+        if (Heads.ShutsInSnout(pawn, new Apparel { def = hat })) throw new Exception("an open hat hides the head");
+        PaintedClothesSettings.closedHelmets = false;
+        if (Heads.ShutsInSnout(pawn, shell) || Heads.Picture(pawn, "shell") != "RM_PaintedClothes/OnHighBrows/shell") throw new Exception("the setting is off");
     }
 }
 """, "RM_Heads.cs", "RM_HeadRules.cs")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_hair_under_a_hat_is_drawn_as_the_hair_of_the_game(self):
+        """The first film showed every head of hair white: the node named no colour, and the game then draws white."""
+        node = (Path(__file__).parent / "Source/RM_HairUnderHat.cs").read_text()
+        for word in ("colorType = PawnRenderNodeProperties.AttachmentColorType.Hair", "baseLayer = 62f", "HairUnderHatWorker : PawnRenderNodeWorker_FlipWhenCrawling"):
+            self.assertIn(word, node)
+
+    def test_a_hat_that_presses_the_hair_in_one_view_only(self):
+        """The slice cap covers the crown from the front and not from behind; the view without a picture showed another side, and the back of the head was bald."""
+        run = run_csharp("""
+using System;
+using RimMandrake.PaintedClothes;
+
+static class Test
+{
+    static Picture Block(int x0, int y0, int x1, int y1)
+    {
+        var p = new Picture(512, 512, new byte[512 * 512 * 4]);
+        for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) for (int c = 0; c < 4; c++) p.Rgba[(y * 512 + x) * 4 + c] = 255;
+        return p;
+    }
+    static void Main()
+    {
+        Picture hair = Block(120, 110, 392, 420), cap = Block(150, 130, 362, 230), band = Block(150, 215, 362, 230);
+        HairPress.Hat[] On(Picture p) => new[] { new HairPress.Hat(p) };
+        Picture[] all = { hair, hair, hair };
+        Picture[] made = HairPress.Views(all, new[] { On(cap), On(cap), On(band) }, false);
+        if (made[0] == null || made[0] == hair || made[1] == hair) throw new Exception("the cap presses nothing");
+        if (made[2] != hair) throw new Exception("no whole hair behind");
+        if (HairPress.Views(all, new[] { On(band), On(band), On(band) }, false) != null) throw new Exception("a band presses hair");
+        if (HairPress.Views(new[] { hair, null, hair }, new[] { On(cap), On(cap), On(cap) }, false)[1] != null) throw new Exception("a view without hair");
+    }
+}
+""", "RM_HairPress.cs", "RM_Unline.cs")
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_between_uses_the_painted_source_body(self):

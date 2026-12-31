@@ -11,6 +11,7 @@ So one hat has up to six pictures, and RM_Wardrobe.cs picks by the marks of the 
     RM_PaintedClothes/OnPaintedBodies/<path>        the same, up at the brow of a painted head
     RM_PaintedClothes/OnHighBrows/<path>            the same, up at the highest brow
     RM_PaintedClothes/OnManChins/[OnPaintedBodies/]<path>   with its strap under the chin, or with its chin bar
+    RM_PaintedClothes/OnSnouts/<path>               a closed helmet of the game with dark glass in its opening: a snout stood out of it, so that head is not drawn
 The paintings as they came from the painter are in hats_src/."""
 import sys
 from functools import lru_cache
@@ -26,7 +27,7 @@ import fit
 from fit import S, SLIM, VIEWS, remap, right
 
 HERE = Path(__file__).resolve().parent
-OURS, CHINS, HIGH = "RM_PaintedClothes/", "OnManChins/", "OnHighBrows/"
+OURS, CHINS, HIGH, SNOUTS = "RM_PaintedClothes/", "OnManChins/", "OnHighBrows/", "OnSnouts/"
 HIGH_EYES, HIGH_BROWS = 226, 206
 Z = 4
 STRAP = "Helmets/CombatHelmet"
@@ -236,6 +237,54 @@ def broad_one(ours, plain, p):
     for v, im in (new or {}).items():
         yield f"{HIGH}{p}_{v}", im
         if (at / f"{p}_{v}m.png").exists(): yield f"{HIGH}{p}_{v}m", like(ims, Image.open(at / f"{p}_{v}m.png"), v)
+
+
+A, ST = "Things/Pawn/Humanlike/Apparel/", "Things/Pawn/Humanlike/ApparelStyles/"
+# The game's helmets that shut in every other head: their picture for a snout, with dark glass in the opening. The number: from the side the opening has no front
+# edge, so the glass goes over it, between these rows.
+GLASS = {A + "PowerArmorHelmet/PowerArmorHelmet": None, A + "PrestigeMarineHelmet/PrestigeMarineHelmet": (215, 335), A + "VacsuitHelmet/VacsuitHelmet": (180, 345),
+         A + "CataphractArmorHelmet/CataphractHelmet": None, A + "PrestigeCataphractHelmet/PrestigeCataphractHelmet": None,
+         **{f"{ST}Helmet{k}/Helmet{k}": None for k in ("CataphractAnimalist", "CataphractMorbid", "CataphractTotemic", "MarineAnimalist", "MarineMorbid", "MarineTotemic")}}
+
+
+def glazed(im, v, rows=None):
+    """A helmet with dark glass in its opening, and which points are glass."""
+    a = np.asarray(im).astype(float).copy(); on = a[..., 3] > 128; y, x = np.mgrid[0:S, 0:S]
+    if v == "north": return im, np.zeros((S, S), bool)
+    whole = N.binary_fill_holes(on)
+    if rows and v == "east":
+        part = on & (y >= rows[0]) & (y <= rows[1]) & (x > 256); whole |= hull(part) & (x > 256)
+        front = N.binary_opening(whole & ~on, iterations=2); rs = np.flatnonzero(front.any(1))
+        for r in rs:                                                            # it bulges a little
+            e = S - 1 - np.argmax(front[r, ::-1]); whole[r, e:e + 1 + int(9 * np.sin(np.pi * (r - rs[0] + 1) / (len(rs) + 1)))] = True
+        whole = N.binary_opening(whole, iterations=3) | on
+    elif rows: whole = N.binary_fill_holes(N.binary_erosion(N.binary_dilation(on, iterations=24), iterations=24, border_value=1) | on) & ((y > 200) & (y < 366) | on)
+    new = whole & ~on; new = N.binary_opening(new, iterations=2) | new & N.binary_fill_holes(on)
+    if not new.any(): return im, new
+    rim = N.distance_transform_edt(new); t = np.clip((y - 180) / 160, 0, 1); tone = 62 - 26 * t
+    ys, xs = np.nonzero(new); w = max(np.ptp(xs), 1); u = (x - xs.min()) / w + .35 * (y - ys.min()) / max(np.ptp(ys), 1)      # a soft slanting light on the upper part
+    tone = tone + 34 * np.exp(-((u - .42) / .11) ** 2) * np.clip(1 - 1.4 * t, 0, 1); tone = tone * (.55 + .45 * np.clip(rim / 7, 0, 1))
+    glass = np.dstack([tone * .86, tone * .97, tone * 1.12, np.full((S, S), 255.)]); under = N.binary_dilation(new, iterations=3) & ~new
+    k = N.gaussian_filter(new.astype(float), .8); out = np.zeros_like(a); al = a[..., 3:] / 255
+    base = np.where((new | under)[..., None], glass, 0); base[..., 3] = 255 * np.where(new, 1, np.where(under & (a[..., 3] > 0), 1, k))
+    out[..., :3] = a[..., :3] * al + base[..., :3] * (1 - al); out[..., 3] = np.maximum(a[..., 3], base[..., 3])
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA"), new
+
+
+def hull(m):
+    from scipy.spatial import ConvexHull
+    p = np.argwhere(m)[:, ::-1]; im = Image.new("1", (S, S)); ImageDraw.Draw(im).polygon([tuple(map(int, p[i])) for i in ConvexHull(p).vertices], fill=1); return np.asarray(im)
+
+
+def snout_set(root):
+    """Every helmet of GLASS below `root` (the pictures of the mod Painted Clothes) for a head with a snout, which is not drawn under it."""
+    root = Path(root)
+    for p, rows in GLASS.items():
+        at = root / HIGH if (root / HIGH / f"{p}_south.png").exists() else root
+        for v in VIEWS:
+            im, new = glazed(Image.open(at / f"{p}_{v}.png").convert("RGBA").resize((S, S), Image.LANCZOS), v, rows); yield f"{SNOUTS}{p}_{v}", im
+            if (at / f"{p}_{v}m.png").exists():                                # the dye does not take the glass
+                m = Image.open(at / f"{p}_{v}m.png").convert("RGB"); a = np.asarray(m).copy(); a[np.asarray(Image.fromarray(new).resize(m.size, Image.NEAREST))] = 0; yield f"{SNOUTS}{p}_{v}m", Image.fromarray(a)
 
 
 def like(ims, m, v):

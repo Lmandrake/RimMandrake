@@ -16,7 +16,7 @@ namespace RimMandrake.PaintedClothes
     //   * The painted woman and the painted thin person of the mod Faces are far slimmer than the game's under a head of the same size, and in clothes
     //     they looked like a post. Their body is drawn wider, and with it all that hangs on it: clothes, belts, packs, wounds.
     //   * A head type whose head is too great for a lean body asks for the same with HeadShape.bodyFront and bodySide.
-    //   * Under a ClosedHelmet the head and the parts that genes put on it are left out.
+    //   * Under a ClosedHelmet, and with a snout under a helmet that has a picture for snouts, the head and the parts that genes put on it are left out.
     // The drawing asks from worker threads: only plain values are read here.
     public static class Figure
     {
@@ -99,10 +99,10 @@ namespace RimMandrake.PaintedClothes
 
         public static bool HeadShutIn(PawnDrawParms parms)
         {
-            if (!PaintedClothesSettings.closedHelmets || closed.Count == 0) return false;
+            if (!PaintedClothesSettings.closedHelmets) return false;
             List<Apparel> worn = parms.pawn?.apparel?.WornApparel;
             if (worn == null) return false;
-            for (int i = 0; i < worn.Count; i++) if (closed.Contains(worn[i].def)) return PawnRenderNodeWorker_Apparel_Head.HeadgearVisible(parms);
+            for (int i = 0; i < worn.Count; i++) if (closed.Contains(worn[i].def) || Heads.ShutsInSnout(parms.pawn, worn[i])) return PawnRenderNodeWorker_Apparel_Head.HeadgearVisible(parms);
             return false;
         }
     }

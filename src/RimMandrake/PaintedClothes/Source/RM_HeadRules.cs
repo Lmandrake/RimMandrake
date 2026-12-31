@@ -5,7 +5,7 @@ namespace RimMandrake.PaintedClothes
     // The rules of RM_Heads.cs in plain values, without the game, so that a test can run them (selftest_clothes_regressions.py).
     public static class HeadRules
     {
-        public const string Chins = "OnManChins/", Low = "OnPaintedBodies/", High = "OnHighBrows/";
+        public const string Chins = "OnManChins/", Low = "OnPaintedBodies/", High = "OnHighBrows/", Snouts = "OnSnouts/";
         public static readonly string[] AllSets = { Chins + High, Chins + Low, Chins, High, Low };
 
         // marked: what the head says of itself; null when it says nothing. The heads of the painted men and women come from the mod Faces, not from the game.

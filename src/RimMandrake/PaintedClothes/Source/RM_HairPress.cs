@@ -31,6 +31,17 @@ namespace RimMandrake.PaintedClothes
         // One hat as it lies on the head: its size beside the canvas of the head and how far it is moved up, in points of the canvas.
         public struct Hat { public Picture Image; public float Scale, Up; public Hat(Picture image, float scale = 1f, float up = 0f) { Image = image; Scale = scale; Up = up; } }
 
+        // All three views. null: the hats press the hair in no view. Where they press it in one view only (a small cap stands before the crown but not behind it), the
+        // other views get the whole hair: the game shows another side for a missing one, and the back of the head was bald.
+        public static Picture[] Views(Picture[] hair, Hat[][] hats, bool closed, float wide = 1f, float high = 1f)
+        {
+            var made = new Picture[hair.Length]; bool any = false;
+            for (int i = 0; i < hair.Length; i++) { if (hair[i] != null) made[i] = Run(hair[i], hats[i], i, closed, wide, high); any |= made[i] != null; }
+            if (!any) return null;
+            for (int i = 0; i < hair.Length; i++) made[i] ??= hair[i];
+            return made;
+        }
+
         // side: 0 front, 1 the right side (the face looks right), 2 behind. wide, high: the size of the picture of the hair beside the canvas of the head (a narrow head has narrow hair).
         public static Picture Run(Picture hair, Hat[] hats, int side, bool closed, float wide = 1f, float high = 1f)
         {

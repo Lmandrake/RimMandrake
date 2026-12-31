@@ -37,7 +37,7 @@ namespace RimMandrake.PaintedClothes
         private static readonly Dictionary<HeadTypeDef, HeadShape> shapes = new Dictionary<HeadTypeDef, HeadShape>();
         private static readonly HashSet<ThingDef> hats = new HashSet<ThingDef>(), closed = new HashSet<ThingDef>(), overFace = new HashSet<ThingDef>(), ours = new HashSet<ThingDef>(), gamesOwn = new HashSet<ThingDef>();
         private static readonly Dictionary<ApparelProperties, ThingDef> worn = new Dictionary<ApparelProperties, ThingDef>();
-        private static readonly ConcurrentDictionary<string, bool> there = new ConcurrentDictionary<string, bool>();
+        private static readonly ConcurrentDictionary<string, bool> there = new ConcurrentDictionary<string, bool>(), snouts = new ConcurrentDictionary<string, bool>();
 
         public static void Install()
         {
@@ -48,7 +48,7 @@ namespace RimMandrake.PaintedClothes
                 hats.Add(d); worn[d.apparel] = d;
                 if (d.HasModExtension<ClosedHelmet>()) closed.Add(d);
                 if (d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead) || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes)) overFace.Add(d);
-                switch (Wardrobe.PaintedBy(d.apparel.wornGraphicPath)) { case Wardrobe.Painter.Us: gamesOwn.Add(d); break; case Wardrobe.Painter.ItsMod: ours.Add(d); break; }
+                switch (Wardrobe.PaintedBy(d.apparel.wornGraphicPath ?? d.apparel.wornGraphicPaths?.FirstOrDefault())) { case Wardrobe.Painter.Us: gamesOwn.Add(d); break; case Wardrobe.Painter.ItsMod: ours.Add(d); break; }
             }
             var harmony = new Harmony(Wardrobe.HarmonyId + ".heads");
             harmony.CreateClassProcessor(typeof(HatFits)).Patch();
@@ -74,10 +74,17 @@ namespace RimMandrake.PaintedClothes
         public static string Picture(Pawn p, string path)
         {
             HeadShape shape = Shape(p);
+            if (ShutsInSnout(shape, path)) return Wardrobe.Ours + HeadRules.Snouts + path;
             foreach (string set in HeadRules.Sets(ManlikeChin(p, shape), shape?.highEyes == true || PaintedPeople.Head(p), shape?.highBrows == true))
                 if (Has(set, path)) return Wardrobe.Ours + set + path;
             return null;
         }
+
+        // A helmet of the game that shuts in every other head: a snout stood out of its opening. Such a head gets the picture with dark glass, and is not drawn under it.
+        private static bool ShutsInSnout(HeadShape shape, string path) => shape != null && shape.noMasks && PaintedClothesSettings.painted && PaintedClothesSettings.closedHelmets &&
+            !path.NullOrEmpty() && snouts.GetOrAdd(path, p => Wardrobe.Drawn(Wardrobe.Ours + HeadRules.Snouts + p));
+
+        public static bool ShutsInSnout(Pawn p, Apparel worn) => hats.Contains(worn.def) && ShutsInSnout(Shape(p), worn.WornGraphicPath);
 
         public static bool AnySet(string path) => HeadRules.AllSets.Any(set => Has(set, path));
 

@@ -33,13 +33,14 @@ def there(mod, path): return (folder(mod) / "Textures" / f"{path}.png").exists()
 
 def hats():
     """Every open hat for each kind of head: up to its brow, and with its strap or chin bar only on the chin of a man."""
-    from hats import OURS, broad_one, broad_set, sets
+    from hats import OURS, broad_one, broad_set, sets, snout_set
     for path, ims in sets(lambda p: get("Armoury", p)).items():
         for v, im in ims.items(): yield "Armoury", f"{path}_{v}", im
     for name in ("RSW_SunCap", "RSW_PatternedHood"):
         root = folder("Garments") / "Textures"
         for path, im in broad_one(root / OURS, root, f"Things/Pawn/Humanlike/Apparel/{name}/{name}"): yield "Garments", OURS + path, im
     for path, im in broad_set(SRC.parent / GAME / "Textures/RM_PaintedClothes"): yield GAME, f"RM_PaintedClothes/{path}", im
+    for path, im in snout_set(SRC.parent / GAME / "Textures/RM_PaintedClothes"): yield GAME, f"RM_PaintedClothes/{path}", im
 
 
 def cloaks():

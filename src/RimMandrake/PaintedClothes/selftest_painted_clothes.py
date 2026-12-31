@@ -66,6 +66,8 @@ def pictures():
     hats |= {h.replace("OnPaintedBodies/", "OnHighBrows/") for h in hats}             # and for a head with broad cheeks, a third time (hats.py broad_set)
     placed = {h for h in hats if (root / (h + ".png")).exists()}; whole = {h.rsplit("_", 1)[0] for h in placed}
     want |= {h for h in hats if h.rsplit("_", 1)[0] in whole}                      # a hat that sits higher on a painted head: all its sides
+    from hats import GLASS, SNOUTS                                                 # a closed helmet with glass in its opening, for a head with a snout
+    want |= {f"{SNOUTS}{p}_{side}" for p in GLASS for side in ("south", "east", "north")}
     have = {str(f.relative_to(root))[:-4] for f in root.rglob("*.png")}
     pics = {h for h in have if not h.endswith("m") or h in want}; masks = have - pics
     check("every worn look is painted (%d pictures, %d looks)" % (len(want), len(looks)), want <= pics, sorted(want - pics)[:8])

@@ -76,7 +76,7 @@ namespace RimMandrake.PaintedClothes
             foreach (Apparel a in pawn.apparel.WornApparel)
             {
                 if (!hides.Contains(a.def)) continue;
-                closed |= shuts.Contains(a.def);
+                closed |= shuts.Contains(a.def) || Heads.ShutsInSnout(pawn, a);
                 if (ApparelGraphicRecordGetter.TryGetGraphicApparel(a, pawn.story.bodyType, statue, out ApparelGraphicRecord rec) && rec.graphic is Graphic_Multi) on.Add(rec.graphic);
             }
             if (on.Count == 0) return null;                                                      // a hat that draws itself in another way
@@ -113,7 +113,7 @@ namespace RimMandrake.PaintedClothes
 
         private static void Work(Look look, Picture[] hair, HairPress.Hat[][] hats)
         {
-            try { look.Done = hair.Select((h, i) => h == null ? null : HairPress.Run(h, hats[i], i, look.Closed, look.Wide, look.High)).ToArray(); }
+            try { look.Done = HairPress.Views(hair, hats, look.Closed, look.Wide, look.High); }
             catch (Exception e) { look.Fault = e; }
         }
 
@@ -122,7 +122,7 @@ namespace RimMandrake.PaintedClothes
             look.Ready = true;
             if (look.Fault != null) Log.ErrorOnce(Wardrobe.LogTag + " the hair under a hat stays hidden, as the game does it (" + look.Key + "): " + look.Fault, look.Key.GetHashCode() ^ 0x4A1);
             else if (!looks.TryGetValue(look.Key, out Look now) || now != look) return;          // a setting changed meanwhile
-            else if (look.Done.All(p => p == null)) look.Whole = true;                           // a band or a coronet
+            else if (look.Done == null) look.Whole = true;                           // a band or a coronet
             else
             {
                 if (pictures.Count + 3 > Most) Forget(look);
@@ -159,7 +159,7 @@ namespace RimMandrake.PaintedClothes
         public override Graphic GraphicFor(Pawn pawn) => HairUnderHats.Pressed(pawn, base.GraphicFor(pawn));
     }
 
-    public class HairUnderHatWorker : PawnRenderNodeWorker
+    public class HairUnderHatWorker : PawnRenderNodeWorker_FlipWhenCrawling
     {
         public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms) => (parms.skipFlags & (ulong)RenderSkipFlagDefOf.Hair) != 0 && base.CanDrawNow(node, parms);
     }
@@ -169,7 +169,7 @@ namespace RimMandrake.PaintedClothes
         private static readonly PawnRenderNodeProperties props = new PawnRenderNodeProperties
         {
             debugLabel = "RM hair pressed under a hat", nodeClass = typeof(HairUnderHatNode), workerClass = typeof(HairUnderHatWorker), parentTagDef = PawnRenderNodeTagDefOf.Head,
-            rotDrawMode = RotDrawMode.Fresh | RotDrawMode.Rotting, baseLayer = 62f, useGraphic = true
+            colorType = PawnRenderNodeProperties.AttachmentColorType.Hair, rotDrawMode = RotDrawMode.Fresh | RotDrawMode.Rotting, baseLayer = 62f, useGraphic = true       // as the hair of the game
         };
         public override bool HumanlikeOnly => true;
         public override IEnumerable<(PawnRenderNode node, PawnRenderNode parent)> GetDynamicNodes(Pawn pawn, PawnRenderTree tree)
