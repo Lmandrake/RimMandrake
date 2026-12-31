@@ -222,3 +222,22 @@ Breadth pictures (variety only, never the model of the canon check):
 > "four_jawas_reference is THE canon reference to follow here, you may remove bloggathehutt here."
 
 Deleted `jawa/bloggathehutt_jawa_game_render.png` and its brief and candidate-image lines; Visual brief and Must show now follow `wookieepedia_four_jawas_reference.jpg` (brown robe, yellow eyes, leather gloves) with the other images as support; the NOT CANON blog text section is kept.
+
+## Jawa Animation: Must-Haves (settled with the user, Dec 31 2026, 11:32 AM PST)
+
+His words: "Stay steady, not a cartoon. And I want to drop the hood pointing up when happy or excited, that's too cartoony too, even though it's cute. The head nodding and moving shows who's talking. The heap while sleeping." The lines Glad and Sad are the Conductor's reading of these words.
+
+- Hood: always on, asleep and swimming too. No head, skin, nose, mouth or teeth ever shows. The cloth keeps its shape: its point never perks up and never flops to show a feeling.
+- Opening: flat, pure black. Never a face in shadow.
+- Eyes: two round gems, glowing yellow to orange, close together and high in the opening. No pupils, no lids, no blinking. The light is steady: no flicker with speech or mood.
+- Gaze: the gems never move by themselves. He looks by turning the whole hood.
+- Eye damage: a cracked, dim or missing light, true to his health.
+- Speech: no mouth. The head nods and moves with the syllables; that alone shows who is talking. The hands may move with it.
+- Hands: dark gloves, always busy.
+- Robe: rough brown cloth, frayed hem, wide sleeves. It reads short and wide, never like a small human.
+- Glad: quicker nods, and he leans toward the thing. No bouncing, no hood play.
+- Sad: the head hangs and the shoulders drop.
+- Afraid: he crouches, pulls the hood forward to a slot and hides his hands in the sleeves.
+- Angry: both fists shake above the hood.
+- Asleep: a heap of cloth; the hood falls over the opening and covers the lights.
+- Demeanor: quick, nosy, twitchy, seldom still, leaning toward what he wants. Real, never a cartoon.
