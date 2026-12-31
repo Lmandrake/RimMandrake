@@ -215,6 +215,47 @@ def t_no_verdict_is_no_pass():
     check("unjudged is counted, and the sheet is judged by the next call", (r["unjudged"], r["passed"]) == (1, 0) and V.judge(1, True, says(lambda *_: "PASS"))["passed"] == 1, str(r))
 
 
+def t_a_hold_stops_an_order_and_a_second_round():
+    import control
+    import vanilla_hold as H
+    set_up(family("lamp"), family("chest"))
+    waiting = lambda: sorted(p.stem for p in (ROOM / "queue/pending").glob("*.json"))
+    control.switch(H.SCOPE, True, "a test", extra={"standing": {"rule": "until the talk"}})
+    try:
+        V.order(0, [], 50)
+        said = ""
+    except SystemExit as e:
+        said = str(e)
+    check("the order is refused with the reason and the command that lifts it", "a test" in said and H.LIFT in said and not waiting() and not V.book()["sheets"], said)
+    control.switch(H.SCOPE, False, "a test")
+    V.order(0, [], 50)
+    painted()
+    control.switch(H.SCOPE, True, "a test", extra={"standing": {"rule": "until the talk"}})
+    no = says(lambda n, told: "REDO" if "chest" in told[int(n[1:]) - 1] else "PASS")
+    r = V.judge(1, True, no)
+    chest = next(t for k, t in V.book()["things"].items() if "chest" in k)
+    check("what is drawn is judged, the refused thing waits and keeps its verdict", (r["passed"], r["ordered_again"], waiting(), chest["verdict"], chest["rounds"]) == (1, 0, [], "REDO", 1) and "a test" in str(r.get("held")), "%s %s" % (r, chest))
+    control.switch(H.SCOPE, False, "a test")
+    r = V.judge(1, True, no)
+    check("after the lift the next call draws it again", (r["ordered_again"], len(waiting())) == (1, 1) and "held" not in r, str(r))
+
+
+def t_a_hold_stops_an_order_of_the_games_garments():
+    """Utils/clothes/orders.py, up to its first look at the game; nothing is filed."""
+    import subprocess
+    import control
+    import vanilla_hold as H
+    program = "import sys; sys.path.insert(0, %r); import orders; orders.garments = lambda: sys.exit('it went on'); orders.file(sys.argv[1:], 'v0', 50)" % str(HERE.parent / "clothes")
+    ask = lambda *slugs: subprocess.run([sys.executable, "-c", program, *slugs], capture_output=True, text=True, timeout=600).stderr
+    control.switch(H.SCOPE, True, "a test", extra={"standing": {"rule": "until the talk"}})
+    held = ask("cowboyhat", "marine@Fat")
+    import own_looks
+    own = ask(next(iter(own_looks.OWN)))
+    control.switch(H.SCOPE, False, "a test")
+    check("a garment of the game is refused, one of ours goes on", "NOT ORDERED" in held and H.LIFT in held and "it went on" in own, held[-300:] + own[-300:])
+    check("after the lift the game's garment goes on", "it went on" in ask("cowboyhat"))
+
+
 def t_what_is_kept_is_never_ordered():
     fams = set_up(family("ours", ours=True), family("gate", cls="Building_Door"), family("wall", link="Basic"), family("coat", apparel=True), family("muffalo", cat="Pawn"), family("stool"))
     check("only the stool is painted", [f["names"][0] for f in fams] == ["Stool"], str([f["names"] for f in fams]))
@@ -771,6 +812,8 @@ def main() -> int:
         t_rounds_end()
         t_a_no_of_the_image_service_stands()
         t_no_verdict_is_no_pass()
+        t_a_hold_stops_an_order_and_a_second_round()
+        t_a_hold_stops_an_order_of_the_games_garments()
         t_what_is_kept_is_never_ordered()
         t_a_part_filed_is_in_the_book()
         t_an_unknown_name_is_said()

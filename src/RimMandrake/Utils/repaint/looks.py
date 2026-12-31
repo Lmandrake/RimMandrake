@@ -251,6 +251,8 @@ def file_things(todo: list, b: dict, fams: dict, fixes: dict) -> int:
     from builder_wishes import file_rows
     if not todo:
         return 0
+    import vanilla_hold
+    vanilla_hold.refuse()
     (WORK / "guides").mkdir(parents=True, exist_ok=True)
     looks, rows, recs = page(), [], {}
     strips = {look: strip_pictures(look, fams, b) for look in {f["look"] for f in todo}}
@@ -464,6 +466,7 @@ def tell(text: str) -> None:
 
 
 def tick(judges: int = 4, asker=ask, teller=tell) -> dict:
+    import vanilla_hold
     from builder_wishes import rounds
     b, res = V.book(), dict(passed=0, refused=0, unjudged=0, waiting=0, ordered_again=0)
     if not b["things"]:
@@ -488,9 +491,13 @@ def tick(judges: int = 4, asker=ask, teller=tell) -> dict:
 
     def again(ids) -> int:
         ids = [i for i in ids if b["things"][i]["verdict"] == "REDO" and b["things"][i]["rounds"] < most]
+        held = vanilla_hold.why() if ids else None
+        if held:                    # they stay REDO in the book, so the first tick after the lift orders them
+            res["says"] = "%d thing(s) wait to be drawn again: %s" % (len(ids), held)
+            return 0
         return file_things([fams[i] for i in ids], b, fams, {i: b["things"][i]["fix"] for i in ids})
     res["ordered_again"] = again(b["things"])
-    if any(t["verdict"] is None for t in b["things"].values()) or len(b["things"]) < len(fams):
+    if "says" in res or any(t["verdict"] is None for t in b["things"].values()) or len(b["things"]) < len(fams):
         return res
     state = "%s" % sorted((i, t["sheet"], t["verdict"]) for i, t in b["things"].items())
     if (b.get("rooms") or {}).get("state") == state:
@@ -507,6 +514,8 @@ def tick(judges: int = 4, asker=ask, teller=tell) -> dict:
             b["things"][i].update(verdict="REDO", why="the judge of the four rooms: " + fix, fix=fix, judge=got["judge"])
     V.keep(b)
     n = again(named)
+    if "says" in res:
+        return res
     if n:
         return dict(res, ordered_again=res["ordered_again"] + n, says="the judge of the four rooms sent %d thing(s) back" % n)
     bad = ["%s %s (%s)" % (k, x, b["things"]["%s_%s" % (k.lower(), x.lower())]["why"][:160]) for k in LOOKS for x in not_passed(fams, b, k)]

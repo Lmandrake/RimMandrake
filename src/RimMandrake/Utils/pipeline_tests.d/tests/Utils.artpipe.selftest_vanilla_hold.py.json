@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/artpipe/selftest_vanilla_hold.py",
+  "seconds": 14,
+  "inputs": [
+    "design/specs/2026-12-31-vanilla-hold/boundary.md",
+    "src/RimMandrake/Utils/artpipe/artpiped.py",
+    "src/RimMandrake/Utils/artpipe/idle_fill.py",
+    "src/RimMandrake/Utils/artpipe/mock_codex_worker.py",
+    "src/RimMandrake/Utils/artpipe/selftest_artpipe.py",
+    "src/RimMandrake/Utils/art/donor_regen_jobs.py",
+    "src/RimMandrake/rimflow/control.py"
+  ]
+}

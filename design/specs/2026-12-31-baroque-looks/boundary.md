@@ -27,6 +27,8 @@ promise by name. No test asks a live model or draws. The step that starts by its
   again, whatever the judge said.
 - **rounds-end.** A thing is drawn as often as `testing.art_eval.regen_rounds_before_escalate` says. A sheet that the image service refused for its
   safety rules is never ordered again.
+- **a-hold-stops-an-order-and-a-second-round.** While `art:vanilla` is held (page `design/specs/2026-12-31-vanilla-hold/boundary.md`), an order ends
+  with the reason, and the tick judges but orders nothing and tells nobody that all is settled. The first tick after the lift orders what waits.
 - **no-verdict-is-no-pass.** A judge that gives no answer leaves the thing unjudged; the next tick asks again.
 - **the-rooms-come-by-themselves.** When no thing waits for a painter or a judge, the tick draws the sheet of the four rooms and has it judged. A thing
   that this judge refuses is drawn again while it has rounds left. Then one line in the Conductor's log names the sheet, the judge's words and each

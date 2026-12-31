@@ -139,6 +139,25 @@ check("queues hold: a queue that stays still after its hold ended is a stall fro
 _hjob("g.json", "gemini")
 check("queues hold: a job that Codex does not draw is still a stall under the hold",
       59 <= _hs("codex at its line")["v"] <= 61, _hs("codex at its line"))
+# art:vanilla (artpipe/vanilla_hold.py): a repaint that waits for the user's word is no stall, and hides none
+sys.path.append(str(HERE / "artpipe"))
+import vanilla_hold as _VH  # noqa: E402
+for _f in (_hd / "pending").iterdir():
+    _f.unlink()
+(_TMP / "ops" / "queue_hold_seen.json").unlink(missing_ok=True)
+_hjob("vrp_0001_bench.json", "codex")
+_vh_real, _VH.why = _VH.why, lambda: "held for the talk"
+_hv = _hs("")
+check("queues vanilla: a held repaint is no stall, and the point says why", _hv["v"] == 0.0 and _hv["m"] == "MEASURED" and "held for the talk" in json.dumps(_hv), _hv)
+_hjob("wish_lamp.json", "codex")
+check("queues vanilla: a picture of our own that waits beside it is still a stall", 59 <= _hs("")["v"] <= 61, _hs(""))
+(_hd / "pending" / "wish_lamp.json").unlink()
+_VH.why = lambda: None
+check("queues vanilla: the held span is no stall when the hold is lifted", _hs("", _qn + 300)["v"] == 5.0, _hs("", _qn + 300))
+_VH.why = _vh_real
+(_TMP / "ops" / "queue_hold_seen.json").unlink(missing_ok=True)
+(_hd / "pending" / "vrp_0001_bench.json").unlink()
+_hjob("g.json", "gemini"); _hjob("a.json", "codex")
 check("queues hold: the artpipe entry names the hold",
       [q.get("hold") for q in OW.load_rules()["queues"] if q["name"] == "artpipe"] == ["codex_art"])
 import codex_advice as _CA  # noqa: E402

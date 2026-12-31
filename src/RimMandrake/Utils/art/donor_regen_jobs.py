@@ -519,9 +519,10 @@ def BA_REG(biomes):
 
 # ──────────────────────────────────────────────────────────────── submit ──
 
-def in_flight() -> int:
-    return sum(1 for st in ("pending", "active") for f in (ART / st).iterdir()
-               if f.name.endswith(".json") and not f.name.endswith(".manifest.json"))
+def in_flight(art: Path | None = None) -> int:
+    sys.path.append(str(HERE.parent / "artpipe"))
+    import vanilla_hold
+    return vanilla_hold.in_flight(art or ART)
 
 
 def submit(jobs_ps, cap: int, dry: bool, journal=None, requeue_pool: bool = True):
@@ -656,8 +657,7 @@ def requeue(art: Path = None, cap: int = 40, batch: int = REQUEUE_BATCH, dry: bo
         print(f"backing off: {n429} 429 lines in the artpipe journal in the last {BACKOFF_MIN} min; filing nothing")
         return 0
     pool = rate_limited_failed(art)
-    inflight = sum(1 for st in ("pending", "active") for f in (art / st).iterdir()
-                   if f.name.endswith(".json") and not f.name.endswith(".manifest.json"))
+    inflight = in_flight(art)
     room = min(batch, cap - inflight)
     print(f"rate-limited failed pool {len(pool)}; in flight {inflight} / cap {cap}; this run up to {max(room, 0)}")
     if room <= 0 or not pool:

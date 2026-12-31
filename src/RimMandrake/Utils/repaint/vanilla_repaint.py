@@ -393,6 +393,8 @@ def words(sheet: list[tuple[dict, list[dict]]], fixes: dict) -> str:
 # ------------------------------------------------------------------ orders
 def file_sheets(sheets: list, b: dict, fixes: dict, priority: int) -> int:
     import state_dir
+    import vanilla_hold
+    vanilla_hold.refuse()
     from builder_wishes import file_rows
     (WORK / "guides").mkdir(parents=True, exist_ok=True)
     rows, taken = [], len(b["sheets"])
@@ -643,6 +645,7 @@ def refused_by_service(name: str, root: Path) -> bool:
 
 def judge(judges: int, again: bool, asker=ask) -> dict:
     import state_dir
+    import vanilla_hold
     from builder_wishes import rounds
     root, b, fams = state_dir.require(state_dir.STATE_ROOT), book(), {f["id"]: f for f in families()}
     (WORK / "boards").mkdir(parents=True, exist_ok=True)
@@ -701,7 +704,10 @@ def judge(judges: int, again: bool, asker=ask) -> dict:
             again_keys = {p["key"] for s, v in zip(r["sheets"], parts) if v["verdict"] == "REDO" for p in b["sheets"][s]["places"] if p["thing"] == t}
             redo.append(dict(fams[t], pics=[p for p in fams[t]["pics"] if p["key"] in again_keys]))
             fixes[t] = " ".join(p["fix"] for p in parts if p["verdict"] == "REDO")
-    if redo:
+    held = vanilla_hold.why() if redo else None
+    if held:                                     # they stay REDO in the book, so the first call after the lift orders them
+        res["held"] = "%d thing(s) wait to be drawn again: %s" % (len(redo), held)
+    elif redo:
         for f in redo:
             r = b["things"][f["id"]]             # the pictures that passed stay
             r["parts"] = {s: v for s, v in r["parts"].items() if v["verdict"] == "PASS"}
@@ -778,7 +784,8 @@ def main(argv=None) -> int:
         with alone():
             print(json.dumps(judge(a.judges, not a.no_reorder)), flush=True)
             left = sum(not r["judged"] for r in book()["sheets"].values())
-        if not a.until_done or not left:
+        import vanilla_hold
+        if not a.until_done or not left or vanilla_hold.why():      # while the hold stands the painter brings nothing more
             break
         time.sleep(30)
     if a.cmd == "look":

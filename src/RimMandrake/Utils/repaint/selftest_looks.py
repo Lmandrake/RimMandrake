@@ -286,6 +286,40 @@ def t_the_rooms_come_by_themselves():
           "%s %s" % (r, told[-1:]))
 
 
+def t_a_hold_stops_an_order_and_a_second_round():
+    import control
+    import vanilla_hold as H
+    set_up()
+    told = []
+    waiting = lambda: sorted(p.stem for p in (ROOM / "queue/pending").glob("*.json"))
+    hold = lambda on: control.switch(H.SCOPE, on, "a test", extra={"standing": {"rule": "until the talk"}} if on else None)
+    hold(True)
+    try:
+        L.order([])
+        said = ""
+    except SystemExit as e:
+        said = str(e)
+    check("the order is refused with the reason and the command that lifts it", "a test" in said and H.LIFT in said and not waiting() and not V.book()["sheets"], said)
+    hold(False)
+    L.order([])
+    paint()
+    hold(True)
+    r = L.tick(4, judge(lambda text: "REDO" if "Its look is called Modern" in text and "a chest of drawers" in text else "PASS"), told.append)
+    t = V.book()["things"]
+    bad = [i for i, x in t.items() if x["verdict"] == "REDO"]
+    check("what is drawn is judged, the refused thing waits, and nobody is told that all is settled", bad and r["passed"] == 48 - len(bad) and r["ordered_again"] == 0 and not waiting() and not told and "a test" in r.get("says", ""), "%s %s %s" % (bad, r, told))
+    hold(False)
+    r = L.tick(4, judge(), told.append)
+    check("after the lift the next tick draws it again", r["ordered_again"] == len(bad) == len(waiting()), str(r))
+    paint()
+    hold(True)
+    r = L.tick(4, judge(redo=[dict(look="Modern", thing="Shelf", fix="a thin shelf")]), told.append)
+    check("what the judge of the rooms refuses waits too", r["ordered_again"] == 0 and not waiting() and not told and "a test" in r.get("says", ""), "%s %s" % (r, told))
+    hold(False)
+    r = L.tick(4, judge(), told.append)
+    check("and is drawn after the lift", waiting() == ["bbl_modern_shelf_r2"], str(r))
+
+
 def main() -> int:
     import shutil
     try:
@@ -297,6 +331,7 @@ def main() -> int:
         t_rounds_end()
         t_no_verdict_is_no_pass()
         t_the_rooms_come_by_themselves()
+        t_a_hold_stops_an_order_and_a_second_round()
         import re
         text = Path(__file__).read_text()
         lost = [n for n in re.findall(r"^def (t_\w+)", text, re.M) if "        %s()\n" % n not in text]

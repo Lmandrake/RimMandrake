@@ -909,6 +909,26 @@ def t_the_real_readers_ask_the_switch(self):
         self.assertTrue(fx["away"]()["covered"], "a ./pipe stop of Guardian's drawing service")
 
 
+def t_a_held_repaint_waits_for_no_painter(self):
+    """`art` and `away` of real_fx: a picture that art:vanilla holds is not one that waits."""
+    sys.path.append(os.path.join(W.REPO, "src/RimMandrake/Utils/artpipe"))
+    import vanilla_hold
+    ctl = types.ModuleType("control")
+    ctl.blocked = lambda spec: None
+    for sub in ("pending", "active"):
+        os.makedirs(os.path.join(self.d, "artpipe", sub))
+    for name in ("artpipe/throughput.jsonl", "artpipe/pending/vrp_0001_bench.json", "artpipe/pending/wish_lamp.json"):
+        open(os.path.join(self.d, name), "w").close()
+
+    def runner(a, *r, **k):
+        return subprocess.CompletedProcess(a, 0, "inactive\n", "")
+    with unittest.mock.patch.dict(sys.modules, {"control": ctl}), unittest.mock.patch.object(W, "DATA", self.d):
+        away = W.real_fx(runner, act=False)["away"]
+        for why, n in ((None, 2), ("held", 1)):
+            with unittest.mock.patch.object(vanilla_hold, "why", lambda: why):
+                self.assertEqual(away()["pending"], n, "the hold says %s" % why)
+
+
 def t_monolith_is_never_reached(self):
     argv, seen_machines = [], []
     old_sq = sys.modules.get("shared_queue")
@@ -1051,6 +1071,7 @@ def main():
               t_a_dead_daemon_is_started_once,
               t_the_switch_stops_every_act,
               t_the_real_readers_ask_the_switch,
+              t_a_held_repaint_waits_for_no_painter,
               t_monolith_is_never_reached,
               t_a_person_reads_the_record,
               t_a_repeated_sleep_marks_the_end_wrong,

@@ -5,7 +5,8 @@ Code: `src/RimMandrake/Utils/artpipe/imagecall.py` (the call and the ready check
 `ops_watch.py` (`artpipe_signin_reading`, key `queues.artpipe.signins_bad`). Tests of the same names:
 `src/RimMandrake/Utils/artpipe/selftest_artpipe_signin.py`. The door itself, its sign-in renewal and its picture
 ownership: `~/dev/Dispatch/design/specs/2026-11-23-one-codex-door/boundary.md`. Several pictures from one request:
-`design/specs/2026-12-25-art-drawn-together/boundary.md`.
+`design/specs/2026-12-25-art-drawn-together/boundary.md`. The jobs that the daemon leaves in
+`pending/` while `art:vanilla` is held: `design/specs/2026-12-31-vanilla-hold/boundary.md`.
 
 The split: the queue, the prompt, the gates, the meter reading, the retries and the registry stay in the daemon. Finding
 Codex, the sign-in, the image slots, the picture's ownership and the failure causes are the door's. The daemon names no

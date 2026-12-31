@@ -2980,6 +2980,21 @@ def codex_art_hold(q, now):
 QUEUE_HOLDS = {"codex_art": codex_art_hold}
 
 
+def vanilla_held(pend):
+    """-> (the wait-start times of the pending jobs that may be drawn, why the others may not or ""): a picture that repaints the base game's
+    art waits for the user's word while art:vanilla is held (artpipe/vanilla_hold.py)."""
+    if str(HERE / "artpipe") not in sys.path:
+        sys.path.append(str(HERE / "artpipe"))
+    import vanilla_hold
+    jobs = list(Path(pend).glob("*.json"))
+    free = vanilla_hold.drawable(jobs)
+    out = []
+    for p in free:
+        with contextlib.suppress(FileNotFoundError):
+            out.append(p.stat().st_mtime)
+    return out, (vanilla_hold.why() or "") if len(free) < len(jobs) else ""
+
+
 def _not_codex(pend):
     """Wait-start times of the pending jobs that a Codex hold does not cover (a job file names its channel; no channel
     or an unreadable file is codex, as artpiped._channel_of reads it)."""
@@ -3003,6 +3018,7 @@ def c_queues(now, rules, ctx):
     heartbeats stops counting after its lease. A queue paused on purpose (paused_file present) or not switched on
     (armed_file absent) reads 0. `hold` names a QUEUE_HOLDS question: while the plan or the daemon's meter gate holds its Codex jobs,
     only its other jobs can stall, and the held span is no stall afterwards (queue_hold_seen.json keeps its last pass).
+    A picture that art:vanilla holds is no stall either (vanilla_held).
     A queue its reader cannot see reads UNMEASURED and counts in queues.blind, never 0.
     A new claim/lease queue is wired by a rules entry (and, if its shape is new, one reader), never a new family."""
     out = {}
@@ -3036,8 +3052,16 @@ def c_queues(now, rules, ctx):
             if q.get("hold") and plist and not off:
                 with contextlib.suppress(Exception):     # a hold that cannot be read excuses nothing
                     held = QUEUE_HOLDS[q["hold"]](q, now)
-            waits = _not_codex(q["pending"]) if held else plist
+            waits, kept, kn = plist, "", n + " vanilla"
+            if q.get("hold") == "codex_art" and plist and not off:
+                waits, kept = vanilla_held(q["pending"])
+            if kept:
+                hseen[kn] = now
+                _save_json(hpath, hseen)
+            elif isinstance(hseen.get(kn), (int, float)):
+                marks.append(hseen[kn])
             if held:
+                waits = _not_codex(q["pending"])
                 hseen[n] = now
                 _save_json(hpath, hseen)
             elif isinstance(hseen.get(n), (int, float)):
@@ -3050,7 +3074,7 @@ def c_queues(now, rules, ctx):
             out[k + "pending"] = M(len(plist), "jobs waiting")
             out[k + "active"] = M(len(alist), "files in active")
             out[k + "stalled_min"] = M(round(stalled, 1), "min pending > 0 with no claim, finish or heartbeat",
-                                       **({"held": held} if held else {}))
+                                       **({"held": held or kept} if held or kept else {}))
         except Exception as e:  # noqa: BLE001 - a reader that cannot see is blind, never a calm 0
             blind.append(n)
             out[k + "stalled_min"] = U("%s: %s" % (type(e).__name__, str(e)), "min")

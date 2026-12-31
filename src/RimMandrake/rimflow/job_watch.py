@@ -687,7 +687,10 @@ def real_fx(runner=subprocess.run, act=True):
         return r.stdout.strip()
 
     def count(d):
-        return sum(n.endswith(".json") for n in os.listdir(os.path.join(DATA, "artpipe", d)))
+        sys.path.append(os.path.join(REPO, "src/RimMandrake/Utils/artpipe"))
+        import vanilla_hold         # a repaint that art:vanilla holds waits for no painter
+        from pathlib import Path
+        return len(vanilla_hold.drawable(p for p in Path(DATA, "artpipe", d).iterdir() if p.name.endswith(".json")))
 
     def guardian(cmd):
         import run_host

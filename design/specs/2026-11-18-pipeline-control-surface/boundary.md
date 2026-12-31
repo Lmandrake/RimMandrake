@@ -24,7 +24,7 @@ long criteria in the fulltext store with bounded previews on the ledger (`selfte
 - **a-launch-names-its-mods.** A launch is checked against the mods its spec names and no others. A hand-launched
   detached helper names none unless it passes `--env RM_CONTROL_MOD=<Mod>`: 98 of 98 detached runs in the store
   named none [measured 2026-11-19], 6 of them on FeverWood design tickets while he held FeverWood.
-- **scope-names.** `all`, a mod in the pipeline, `stage:S`, `item:ID`, `family:F`, `role:R`. A wrong name is refused
+- **scope-names.** `all`, a mod in the pipeline, `stage:S`, `item:ID`, `family:F`, `role:R`, `art:A` (a kind of drawing). A wrong name is refused
   with the nearest names. `pipe queue` and `pipe grant` take a mod and refuse any other scope (slice review 4, 20).
   `pipe off` and `pipe on` also take a mod not yet in the pipeline whose shipping folder exists
   (`src/RimMandrake|RimStarWars|RimUtinni/<Mod>/About/About.xml`), so an admitted mod is switched off before it is

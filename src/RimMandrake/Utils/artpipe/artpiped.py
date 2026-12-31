@@ -93,6 +93,7 @@ import imagecall  # noqa: E402 — the one Codex door: the picture call and the 
 import awaydraw  # noqa: E402 — the same call, made on a second machine (--away)
 import art_finish  # noqa: E402 — a program makes the job's picture from the render
 import drawtogether  # noqa: E402 — several pictures from one request
+import vanilla_hold  # noqa: E402 — the hold on every drawing that repaints the base game's art
 
 # Month-long measured median for a cold `generate` (design addendum §A) —
 # the baseline row 4's wall-clock guard compares against. `edit` (a
@@ -1148,6 +1149,14 @@ def _log_held(job_id: str, master: str, done_dir: Path, failed_dir: Path,
     print(f"artpiped: HELD derived job {job_id}: {why}", file=sys.stderr, flush=True)
 
 
+def _log_vanilla_held(n: int) -> None:
+    now = time.monotonic()
+    if now - _HELD_LOGGED.get(vanilla_hold.SCOPE, -1e9) >= _HELD_LOG_INTERVAL_S:
+        _HELD_LOGGED[vanilla_hold.SCOPE] = now
+        print(f"artpiped: HELD {n} job(s) that repaint the base game's art: {vanilla_hold.why()}; to lift it: {vanilla_hold.LIFT}",
+              file=sys.stderr, flush=True)
+
+
 HOUSEKEEPING_INTERVAL_S = float(os.environ.get("ARTPIPE_HOUSEKEEPING_S", "30"))  # heartbeat + reclaim tick
 LEASE_S = 10 * HOUSEKEEPING_INTERVAL_S   # an active/ job whose heartbeat is older than this has no live owner
 PREFLIGHT_RECHECK_S = float(os.environ.get("ARTPIPE_PREFLIGHT_RECHECK_S", "300"))  # a disabled codex channel re-preflights this often
@@ -1190,11 +1199,16 @@ def claim_next(pending_dir: Path, active_dir: Path, channel_blocked=None,
     until its master job has a verdict (`_derive_master_resolved`). Any one
     of the three left None (the default) disables this check entirely, so
     every existing caller that never heard of `derive_from` is unaffected.
+
+    A job that repaints the base game's art stays in pending/ while `art:vanilla` is held (vanilla_hold.py).
     """
     try:
-        candidates = (readings or QueueReadings()).order(pending_dir.glob("*.json"))
+        waiting = (readings or QueueReadings()).order(pending_dir.glob("*.json"))
     except OSError:
         return None
+    candidates = vanilla_hold.drawable(waiting)
+    if len(candidates) < len(waiting):
+        _log_vanilla_held(len(waiting) - len(candidates))
     derive_check = done_dir is not None and failed_dir is not None and artsrc_dir is not None
     for src in candidates:
         if channel_blocked is not None and channel_blocked(_channel_of(src)):
@@ -1255,7 +1269,7 @@ def _any_claimable(pending_dir: Path, channel_blocked) -> bool:
     whether the (single) Detector was blocked, so a healthy gemini channel
     could never end the loop on its own."""
     try:
-        for p in pending_dir.glob("*.json"):
+        for p in vanilla_hold.drawable(pending_dir.glob("*.json")):
             if not channel_blocked(_channel_of(p)):
                 return True
     except OSError:
@@ -3142,7 +3156,11 @@ def run_dry_run(args: argparse.Namespace) -> int:
         print("artpiped: --dry-run, nothing pending")
         return 0
 
+    free = vanilla_hold.drawable(candidates)
     for p in candidates:
+        if p not in free:
+            print(f"would HOLD {p.name}: it repaints the base game's art ({vanilla_hold.why()})")
+            continue
         try:
             job = common.load_job(p)
         except common.JobError as exc:
@@ -3156,7 +3174,7 @@ def run_dry_run(args: argparse.Namespace) -> int:
         if args.verbose:
             print(f"    prompt: {build_job_prompt(job)}")
 
-    print(f"\nartpiped: --dry-run, {len(candidates)} job(s) would be claimed — "
+    print(f"\nartpiped: --dry-run, {len(free)} job(s) would be claimed — "
           f"pending/ left untouched, no worker spawned")
     return 0
 

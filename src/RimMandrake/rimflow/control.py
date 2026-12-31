@@ -20,7 +20,7 @@ publish, a clone or git: an act binds the moment its transaction commits, becaus
 moment of launch (admit) and again when the unit itself starts (its ExecCondition, the `condition` verb).
 
   switches      one row per (scope, layer). scope: all | mod:<M> | item:<ID> | family:<F> | role:<R> |
-                game:<G> (one game: an in-game run's spec names its game).
+                game:<G> (one game: an in-game run's spec names its game) | art:<A> (a kind of drawing: ARTS).
                 layer: control (`pipe off`, `pipe stop`) or owner (his hold, imported
                 from mod_owner_hold.json with his words). Any live row on one of a run's scopes refuses it. `pipe on`
                 lifts the control row only: his owner row stays (`mod_owner_hold.py lift` lifts it, with his words or as the
@@ -45,7 +45,7 @@ skips the unit, `pipe show` prints `CONTROL UNREADABLE: <cause>` (never "nothing
 fix. `pipe init` is the only thing that creates the production store. `pipe stop <unit> --kill` still kills by
 unit name when the store cannot be read (emergency stopping never waits on it).
 
-  pipe on|off <all|Mod|item|family:F|role:R|game:G> --why ... [--owner-said ...]
+  pipe on|off <all|Mod|item|family:F|role:R|game:G|art:A> --why ... [--owner-said ...]
                          game:ArchBig holds one game (any game name, any case; game:a still works): no run starts
                          on it; in-game runs go to the other game
   pipe stop <scope|unit> --write-now|--at-easy-spot|--kill --why ... [--deadline 5m]
@@ -108,6 +108,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "idle_play": "idle_play/fill.py tick (rm-idle-play): long plays of the finished mods on idle headless games, zero tokens",
     "chronicle_scan": "chronicle/tools/full_scan.py run (rm-chronicle-scan): the chronicle's full scan, Gemini and GPT readers",
 }
+ARTS = ("vanilla",)                 # art:vanilla: every drawing that repaints the base game's own art (Utils/artpipe/vanilla_hold.py)
 STOP_MODES = ("write_now", "at_easy_spot", "kill")
 # what a writing stop leaves behind: "continue" (the default) carries the run on in a fresh run once the cause of the
 # stop is gone (its scope switch lifted, the account gate open to a new run: left_open_continue); "end" ends the work
@@ -466,8 +467,12 @@ def scope_of(t, strict=True, unseeded=False):
             return "game:" + game_names.letter(name)
         except game_names.GameNameError as e:
             raise Refused(str(e))
+    if kind == "art":
+        if name not in ARTS:
+            raise Refused("no kind of drawing %r; kinds: %s" % (name, ", ".join(ARTS)))
+        return "art:" + name
     if kind not in (None, "mod"):
-        raise Refused("no scope kind %r (all, mod:, item:, family:, role:, game:, unit:)" % kind)
+        raise Refused("no scope kind %r (all, mod:, item:, family:, role:, game:, unit:, art:)" % kind)
     m = key(name)
     if strict:
         mods = known_mods()
@@ -498,6 +503,8 @@ def run_scopes(spec):
             out.append("game:" + game_names.letter(spec["game"]))
         except game_names.GameNameError:
             out.append("game:" + str(spec["game"]).strip().lower())     # unknown: its own scope, never another game's
+    if spec.get("art"):
+        out.append("art:" + spec["art"])
     return out
 
 
@@ -2860,7 +2867,7 @@ def why(target, p=None, now=None):
     now = time.time() if now is None else now
     sc = scope_of(target, strict=False)
     kind, _, name = sc.partition(":")
-    spec = dict({"family": "detached"}, **({kind: name} if kind in ("mod", "item", "role", "game") else {}))
+    spec = dict({"family": "detached"}, **({kind: name} if kind in ("mod", "item", "role", "game", "art") else {}))
     off = blocked(spec, p, now)
     try:
         gh = game_holds(p, now)

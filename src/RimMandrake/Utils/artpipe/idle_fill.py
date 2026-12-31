@@ -11,7 +11,7 @@ seats cannot.
     python3 src/RimMandrake/Utils/artpipe/idle_fill.py status
 
 One tick:
-  1. depth = job files in pending/ + active/ (manifests excluded). An absent state dir is an error, never "empty".
+  1. depth = job files in pending/ + active/ (manifests, and the repaints that art:vanilla holds, excluded). An absent state dir is an error, never "empty".
      depth >= --low-water -> BUSY, nothing else happens.
   2. the owed list = the newest <state>/_idle_fill/<stamp>/jobs.json. None, or older than --max-age-h -> rebuild it:
      biome_census.py -> texture_regen_audit.py -> donor_regen_jobs.py build (~11 min, reads the game folder; only
@@ -49,6 +49,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import state_dir  # noqa: E402
+import vanilla_hold  # noqa: E402
 
 REPO = state_dir.REPO_ROOT
 ART_TOOLS = REPO / "src/RimMandrake/Utils/art"
@@ -62,8 +63,7 @@ FILED_RE = re.compile(r"^(\d+) job\(s\) filed\b", re.M)
 def depth(root: Path, sleep=time.sleep) -> int:
     for wait in (*ENOMEM_WAIT_S, None):
         try:
-            return sum(1 for st in ("pending", "active") for f in (root / st).iterdir()
-                       if f.name.endswith(".json") and not f.name.endswith(".manifest.json"))
+            return vanilla_hold.in_flight(root)
         except OSError as e:
             if e.errno != errno.ENOMEM or wait is None:
                 raise

@@ -138,6 +138,10 @@ def garments():
 
 
 def file(slugs, ver, priority):
+    if any(k.partition("@")[0] not in OWN for k in slugs):      # a garment of the game: its repaint waits while art:vanilla is held
+        sys.path.append(str(HERE.parent / "artpipe"))
+        import vanilla_hold
+        vanilla_hold.refuse()
     g, rows, todo = garments(), [], []
     (WORK / "guides").mkdir(parents=True, exist_ok=True)
     for key in slugs:

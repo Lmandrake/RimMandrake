@@ -5,6 +5,8 @@
     "design/specs/2026-12-30-vanilla-repaint/boundary.md",
     "src/RimMandrake/Repaint/Source/HeldPictures.cs",
     "src/RimMandrake/Repaint/repaint_live.py",
+    "src/RimMandrake/Utils/artpipe/vanilla_hold.py",
+    "src/RimMandrake/Utils/clothes/orders.py",
     "src/RimMandrake/Utils/repaint/selftest_held_pictures/HeldPictures.SelfTest.csproj",
     "src/RimMandrake/Utils/repaint/selftest_held_pictures/Program.cs",
     "src/RimMandrake/Utils/repaint/selftest_held_pictures/Stubs.cs"

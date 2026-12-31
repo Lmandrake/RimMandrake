@@ -32,6 +32,10 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
   again, in these words or others.
 - **no-verdict-is-no-pass.** A judge that fails or leaves out a thing gives no verdict; the next call asks again.
 - **what-is-kept-is-never-ordered.** A path that a mod of ours ships, doors, walls and all that joins, clothes and living beasts are left out.
+- **a-hold-stops-an-order-and-a-second-round.** While `art:vanilla` is held (`design/specs/2026-12-31-vanilla-hold/boundary.md`), an order ends with the
+  reason and the command that lifts it, and files nothing. `judge` still judges what is drawn; a refused thing stays REDO in the book, and the first
+  call after the lift orders it.
+- **a-hold-stops-an-order-of-the-games-garments.** `Utils/clothes/orders.py` refuses the garments of the game in the same way. Garments of our own go on.
 - **an-unknown-name-is-said.** An order for a name that is not in the list stops with that name.
 
 - **the-mod-leaves-out-what-may-not-ship.** What the judge of the contact sheet dropped, a picture of another mod (droids and people of films and games
