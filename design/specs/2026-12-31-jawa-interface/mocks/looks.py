@@ -391,7 +391,10 @@ def render(look, screen):
 
 
 if __name__ == '__main__':
-    args = sys.argv[1:]
+    import argparse
+    ap = argparse.ArgumentParser(description="Draw the mock screens of the three interface looks (HTML and CSS, then a headless browser picture).")
+    ap.add_argument("names", nargs="*", help="looks (%s) and screens (%s) to draw; none means all" % (" ".join(NAME), " ".join(SCREENS)))
+    args = ap.parse_args().names
     looks = [a for a in args if a in NAME] or list(NAME)
     screens = [a for a in args if a in SCREENS] or list(SCREENS)
     os.makedirs(OUT, exist_ok=True)

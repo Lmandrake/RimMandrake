@@ -180,7 +180,11 @@ def css(mod_dir=HERE):
 
 
 def main(argv):
-    cmd = argv[1] if len(argv) > 1 else "check"
+    import argparse
+    ap = argparse.ArgumentParser(description="The one home of the interface skin: check it, write the RimThemes copies, or print it as CSS.")
+    ap.add_argument("cmd", nargs="?", default="check", choices=("check", "sync", "css"),
+                    help="check (default): faults, exit 1 when there is one; sync: write the RimThemes meta.xml colours; css: print CSS variables")
+    cmd = ap.parse_args(argv[1:]).cmd
     try:
         if cmd == "check":
             bad = check()
@@ -197,7 +201,6 @@ def main(argv):
     except SkinError as e:
         print("FAULT  %s" % e)
         return 1
-    print(__doc__)
     return 2
 
 
