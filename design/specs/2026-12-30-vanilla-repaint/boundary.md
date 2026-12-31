@@ -54,6 +54,8 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
   any letters. The build writes each picture with the letters of the def (hair `FancyBun`; the game's own file is `Fancybun`).
 - **a-stored-picture-fits-the-game.** 128 pixels a cell, 256 to 1024, each edge a power of two (a sign: 128); a mask has the size of its picture; a
   clear point beside the edge has the colour of the edge, so that no dark rim shows; no file is over 50 MB.
+- **a-glow-keeps-its-place.** The shader `CutoutComplexBlend` (the three obelisks of Anomaly) lays its red on by the clearness of the mask, so the game's own mask
+  goes in with its clear parts. A solid mask makes the whole obelisk red. Every other mask is solid: its shader reads the colours only.
 - **a-picture-that-looks-the-same-is-not-written-again.** A build leaves the picture that stands in the mod when nobody can tell the new one from it, so
   that a new way to pack does not rewrite 3,000 files (200 MB) in every clone.
 - **a-picture-counts-once.** The game reads a folder of pictures from each mod and from its own data and keeps both pictures of one name. One Harmony

@@ -342,6 +342,16 @@ def put_in(mod: Path, made: dict[Path, Path]) -> dict:
     return dict(done)
 
 
+def their_mask(p: dict) -> str:
+    return p["mask"]
+
+
+def mask_from(f: dict, p: dict, have: dict[str, Path]) -> tuple[str, bool]:
+    """The mask of this picture, and whether it is solid. The shader CutoutComplexBlend lays the red of the obelisks on by the CLEARNESS of the mask: a solid mask makes the
+    whole obelisk red, so the game's own mask goes in with its clear parts. Every other shader reads the colours of the mask only."""
+    return (their_mask(p), False) if f["shader"] == "CutoutComplexBlend" else (str(have[rel_of(p["mask"]).lower()]), True)
+
+
 def build(mod: Path = MOD, out: Path = OUT) -> dict:
     from PIL import Image
     import vanilla_repaint as V
@@ -383,7 +393,8 @@ def build(mod: Path = MOD, out: Path = OUT) -> dict:
                 jobs[other] = (ALL_RED, other, size, False, True, None, 1, None, None, None)
             if p["mask"]:          # the game takes a mask only at the size of its picture
                 m = rel_of(p["mask"])
-                jobs[str(folder / m)] = (str(have[m.lower()]), str(folder / m), size, False, True, None, 1, None, None, None)
+                from_, solid = mask_from(f, p, have)
+                jobs[str(folder / m)] = (from_, str(folder / m), size, False, solid, None, 1, None, None, None)
     want = asked_by_the_game()
     if not want:
         raise SystemExit("no def of the game could be read, so the letters of the paths cannot be checked")

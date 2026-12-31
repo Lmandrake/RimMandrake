@@ -327,6 +327,27 @@ def t_a_stored_picture_fits_the_game():
     check("a half-clear area beside a solid body keeps its own colour and clearness", abs(pane - (150, 200, 255, 80)).max() <= 6, "%s %s" % (a[128, 75], a[128, 128]))
 
 
+def t_a_glow_keeps_its_place():
+    import numpy as np
+    import repaint_mod as M
+    theirs, solid, dst = ROOM / "obelisk_m.png", ROOM / "passed_m.png", ROOM / "stored_m.png"
+    im = Image.new("RGBA", (128, 128), (255, 255, 255, 0))
+    ImageDraw.Draw(im).rectangle((40, 40, 79, 79), fill=(255, 255, 255, 255))      # a glowing vein; round it the thing keeps its own colour
+    im.save(theirs)
+    im.convert("RGB").save(solid)
+    pic, have = dict(mask="/x/ludeon.rimworld.core/textures/Things/A/Obelisk_m.png", file=""), {"things/a/obelisk_m.png": solid}
+    was, M.their_mask = M.their_mask, lambda p: str(theirs)
+    try:
+        for shader, name, want in (("CutoutComplexBlend", "the glow of the game stands where the game has it, and the rest is clear", [255, 0]),
+                                   ("CutoutComplex", "a mask of another shader is solid", [255, 255])):
+            src, mask = M.mask_from(dict(shader=shader), pic, have)
+            M.store(src, str(dst), (256, 256), False, mask)
+            a = np.asarray(Image.open(dst).convert("RGBA"))[..., 3]
+            check(name, [int(a[120, 120]), int(a[20, 20])] == want, str([int(a[120, 120]), int(a[20, 20])]))
+    finally:
+        M.their_mask = was
+
+
 def t_a_painting_out_of_its_place_is_put_right():
     import numpy as np
     import repaint_mod as M
@@ -733,6 +754,7 @@ def main() -> int:
         t_a_creature_goes_in_when_every_look_of_it_is_painted()
         t_a_picture_has_the_spelling_that_the_game_asks_for()
         t_a_stored_picture_fits_the_game()
+        t_a_glow_keeps_its_place()
         t_a_painting_out_of_its_place_is_put_right()
         t_the_black_line_of_the_game_goes_with_its_picture()
         t_a_picture_that_looks_the_same_is_not_written_again()
