@@ -29,6 +29,11 @@ class Stopped(CouldNotLook):
     2026-12-15). An unreadable control store stays a plain CouldNotLook and is retried."""
 
 
+class NotLanded(CouldNotLook):
+    """The fix is not on origin/main: no wait lands it, so a caller that retries a CouldNotLook does not retry this one
+    (the read of fe2e1c13f46, on a branch that waits for the owner's pass, looped 55 minutes on 2026-12-31)."""
+
+
 class UnstampedRepair(CouldNotLook):
     """The repair the reader named is published with no Made-in-session trailer at all: a commit made by hand before
     ./publish lands as it was, unstamped, so no try can prove it is the reader's. A caller that retries a CouldNotLook
@@ -276,7 +281,13 @@ def published_sha(root, sha):
     if not SHA.fullmatch(sha or ""):
         raise CouldNotLook("give the published fix sha")
     sha = git(root, "rev-parse", sha + "^{commit}")
-    git(root, "merge-base", "--is-ancestor", sha, "origin/main")
+    asked = subprocess.run(["git", "merge-base", "--is-ancestor", sha, "origin/main"], cwd=root, capture_output=True,
+                           text=True, timeout=time_budget.CALL_S)
+    if asked.returncode == 1:       # git's answer "no"; any other code is git that could not answer
+        raise NotLanded("%s is not on origin/main as this clone last fetched it: a fresh read reads landed bytes only; "
+                        "land the fix (or run git fetch origin main), then read it" % sha[:11])
+    if asked.returncode:
+        raise CouldNotLook(asked.stderr.strip() or "git merge-base exited %d" % asked.returncode)
     return sha
 
 
