@@ -158,6 +158,11 @@ def show_faults(title, rows):
 
 
 # ---- doing one edit --------------------------------------------------------------------------------------------------
+VERBS = {"river": ("add", "remove", "remove-all", "mend", "turn"), "road": ("add", "remove"), "mutator": ("add", "remove"),
+         "landmark": ("set", "remove", "name"), "place": ("add", "remove", "move", "name", "faction"),
+         "region": ("name", "join", "new", "label", "size")}                 # the actions of each kind of edit that has them
+
+
 def plan(g, p, words, here):
     """The words of an edit to (tiles {id: Tile after}, places [(before, after)], regions [(before, after)]). For the two kinds
     that roll the game's dice the game does the edit here and the states after are read back."""
@@ -180,6 +185,8 @@ def plan(g, p, words, here):
         return getattr(E, kind)(p, sel(a[0]), v), [], []
     need(2, "%s <verb> <tiles> ..." % kind)
     verb, where, rest = a[0], a[1], a[2:]
+    if kind in VERBS and verb not in VERBS[kind]:
+        raise E.Refused("no edit is called '%s %s': %s takes %s" % (kind, verb, kind, ", ".join(VERBS[kind])))
     if kind == "river":
         if verb == "add":
             return E.river_add(p, sel(where), full_name(rest[0], E.RIVERS) if rest else "Creek"), [], []
@@ -275,9 +282,7 @@ def region_change(p, verb, where, rest, sel):
         return {}, [], [(old, dict(old, name=val))]
     if verb == "size":
         return {}, [], [(old, dict(old, maxDrawSizeInTiles=float(val)))]
-    if verb == "label":
-        return {}, [], [(old, dict(old, center_tile=sel(val)[0]))]
-    raise E.Refused("region takes name, join, new, label or size")
+    return {}, [], [(old, dict(old, center_tile=sel(val)[0]))]                # label
 
 
 NEW_REGION = -7            # stands in a plan for the id that the game gives a region at the moment it is made
