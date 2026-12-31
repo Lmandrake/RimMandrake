@@ -51,11 +51,11 @@ def signs(got):
 def t_a_machine_says_each_refusal_of_its_gates():
     got = here()
     check("a machine that refuses nothing has no limit", got == {"limits": [], "could_not_look": []}, got)
-    for name, kw, want in (("the load line", dict(reading=FULL), "FULL"), ("a closed machine", dict(closed="Guardian is closed"), "CLOSED"),
-                           ("a work switch", dict(switch="pipeline improvements only"), "PIPELINE ONLY"),
-                           ("a drain of its account", dict(gate=(AP.NO, "NO: draining", "decider")), "NO NEW RUNS")):
+    for name, kw, want, words in (("the load line", dict(reading=FULL), "FULL", "40.0"), ("a closed machine", dict(closed="Guardian is closed"), "CLOSED", "Guardian is closed"),
+                                  ("a work switch", dict(switch="pipeline improvements only"), "PIPELINE ONLY", "pipeline improvements only"),
+                                  ("a drain of its account", dict(gate=(AP.NO, "NO: draining", "decider")), "NO NEW RUNS", "draining")):
         got = here(**kw)
-        check("%s refuses: the sign is %s and it says why" % (name, want), signs(got) == [want] and got["limits"][0]["what"] and not got["could_not_look"], got)
+        check("%s refuses: the sign is %s and it says why" % (name, want), signs(got) == [want] and words in got["limits"][0]["what"] and not got["could_not_look"], got)
     got = here(reading=FULL, closed="x", switch="y", gate=(AP.NO, "NO: z", "decider"))
     check("each refusal has its own limit", signs(got) == ["FULL", "CLOSED", "PIPELINE ONLY", "NO NEW RUNS"], got)
 
@@ -77,8 +77,11 @@ def t_a_gate_that_cannot_look_is_said_and_never_no_limit():
 def t_another_machine_answers_for_itself():
     answer = lambda out, rc=0, err="": lambda *a, **k: types.SimpleNamespace(stdout=out, stderr=err, returncode=rc)
     row = M.row("x", "FULL", "s")
-    got = M.ask_machine("g", run=answer(json.dumps({"limits": [row], "could_not_look": []}), 0))
+    asked, good = [], answer(json.dumps({"limits": [row], "could_not_look": []}), 0)
+    got = M.ask_machine("g", run=lambda cmd, **k: asked.append(cmd) or good())
     check("another machine's own answer is taken whole", got == {"limits": [row], "could_not_look": []}, got)
+    check("the other machine is asked over ssh by its alias, and runs this program itself",
+          len(asked) == 1 and asked[0][0] == "ssh" and asked[0][-2] == "g" and asked[0][-1].endswith("/machine_limits.py --json"), asked)
     for name, run in (("no answer", answer("", 255, "no route to host")), ("a cut answer", answer('{"limits": [')), ("a hang", lambda *a, **k: (_ for _ in ()).throw(
             subprocess.TimeoutExpired("ssh", 60))), ("another shape", answer('{"limits": 3}'))):
         got = M.ask_machine("g", run=run)
@@ -110,10 +113,12 @@ def t_nomad_says_the_idle_fillers_last_answer():
 
 def t_each_hold_but_all_is_listed():
     sw = lambda scope, layer="control", **x: dict(scope=scope, layer=layer, why="w " + scope, said=x.pop("said", None), until=x.pop("until", None), act="ct_1", extra=json.dumps(x))
-    with patch.object(C, "switches", lambda now=None: [sw("all", provider="codex"), sw("mod:ColdStorage", "owner", said="hold it"), sw("family:idle_play", until=5.0)]):
+    with patch.object(C, "switches", lambda now=None: [sw("all", provider="codex"), sw("mod:ColdStorage", "owner", said="hold it"), sw("family:idle_play", until=5.0),
+                                                      sw("item:RIMMANDRAKE_A_B_C"), sw("role:builder"), sw("game:a")]):
         got = M.holds(1)
     check("each hold but `all`, with who and its end", [(r["scope"], r["who"], r["ends"], r["what"]) for r in got["rows"]] == [
-        ("mod:ColdStorage", "Lukas", None, "hold it"), ("family:idle_play", "agent", 5.0, "w family:idle_play")] and got["could_not_look"] is None, got)
+        ("mod:ColdStorage", "Lukas", None, "hold it"), ("family:idle_play", "agent", 5.0, "w family:idle_play")] + [
+        (x, "agent", None, "w " + x) for x in ("item:RIMMANDRAKE_A_B_C", "role:builder", "game:a")] and got["could_not_look"] is None, got)
     with patch.object(C, "switches", broken):
         got = M.holds(1)
     check("a store that cannot be read is said", got["could_not_look"] and not got["rows"], got)
