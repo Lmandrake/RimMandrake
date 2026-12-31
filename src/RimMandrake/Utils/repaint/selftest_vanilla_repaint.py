@@ -604,9 +604,33 @@ def t_each_age_of_a_pawn_has_its_own_look():
 def main() -> int:
     import shutil
     try:
-        for name, test in list(globals().items()):         # every test of this file, in its order: a list by hand once left a new test out
-            if name.startswith("t_"):
-                test()
+        t_a_family_never_splits()
+        t_small_signs_come_twelve_to_a_sheet()
+        t_a_painting_comes_back_in_its_own_place()
+        t_a_missing_painting_is_none()
+        t_the_mask_covers_the_old_line()
+        t_only_the_refused_thing_is_drawn_again()
+        t_rounds_end()
+        t_a_no_of_the_image_service_stands()
+        t_no_verdict_is_no_pass()
+        t_what_is_kept_is_never_ordered()
+        t_an_unknown_name_is_said()
+        t_the_mod_leaves_out_what_may_not_ship()
+        t_a_creature_goes_in_when_every_look_of_it_is_painted()
+        t_a_stored_picture_fits_the_game()
+        t_a_painting_out_of_its_place_is_put_right()
+        t_the_black_line_of_the_game_goes_with_its_picture()
+        t_a_picture_that_looks_the_same_is_not_written_again()
+        t_a_material_keeps_its_colour()
+        t_an_expansion_that_is_absent_costs_nothing()
+        t_a_picture_counts_once()
+        t_an_old_export_proves_nothing()
+        t_no_board_holds_two_things_in_one_place()
+        t_the_review_save_stands_at_noon()
+        t_both_looks_have_one_ground_and_one_light()
+        t_each_age_of_a_pawn_has_its_own_look()
+        forgotten = sorted(n for n in globals() if n.startswith("t_") and n not in main.__code__.co_names)
+        check("main() runs every test of this file", not forgotten, ", ".join(forgotten))
     finally:
         shutil.rmtree(ROOM, ignore_errors=True)
     print("%d check(s) failed" % len(FAILS) if FAILS else "all green")
