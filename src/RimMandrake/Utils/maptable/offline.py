@@ -9,6 +9,7 @@ Before it writes, each tile that it changes must be in the save as the list foun
 says. Neither the save that it reads nor a save that is there already is written.
 The form of the arrays: RimWorld.SurfaceLayer (TilesToRawData, SerializeRoads, SerializeRivers, SerializeMutators).
 """
+import argparse
 import base64
 import html
 import os
@@ -173,7 +174,12 @@ def known_names(tiles):
 
 
 def main(argv=None):
-    save, lst, new = argv or sys.argv[1:]
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("save", help="the save to copy; it is only read")
+    ap.add_argument("list", help="the list of edits of a sitting (world/map_table/*.jsonl)")
+    ap.add_argument("new", help="the new save; one that is there already is refused")
+    a = ap.parse_args(argv)
+    save, lst, new = a.save, a.list, a.new
     import worldgeom
     before, after = of_list(lst)
     with open(save, encoding="utf-8", newline="") as fh:
