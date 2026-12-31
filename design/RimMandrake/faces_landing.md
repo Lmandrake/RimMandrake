@@ -76,6 +76,7 @@ a load for two, and nothing else is missing. The two mods can land in any order.
 ## Not proved
 
 - **No picture was looked at for this merge.** The headless game draws nothing. The walk is the look.
+- **No fresh reader has read the changed code yet.** The reader reads landed commits only; the call stands in the landing commands.
 - **`./publish` with this many pictures.** The landing below was rehearsed up to the publish, not through it.
 - **Mod Settings, saving and loading** were not tried on the merged set. The runs tried them on their own sets.
 - **Droidworks 0.2.0 beside these mods.** It does not exist yet. Main's Droidworks was in the load.
@@ -152,11 +153,19 @@ python3 src/RimMandrake/Utils/selftest_lint_jawarules_defs.py; python3 src/RimMa
 python3 src/RimMandrake/Utils/big_mods.py check
 ./publish -m "Living Faces, Star Wars Races and Jawa Rules land: he passed the walk" -m "<his words, whole>" \
   src/RimMandrake/Faces src/RimStarWars/StarWarsRaces src/RimStarWars/JawaRules src/big_mods.json \
-  src/RimMandrake/Utils infrastructure/state/art/events/HANSOLO.jsonl infrastructure/state/lessons design/RimMandrake/faces_landing.md
+  src/RimMandrake/Utils src/RimMandrake/rimflow infrastructure/state/art/events/HANSOLO.jsonl infrastructure/state/lessons design/RimMandrake/faces_landing.md
 git merge-base --is-ancestor <the sha that it prints> origin/main && echo LANDED
 ```
 
 The push of the pictures took two minutes. `./publish` runs on when its terminal closes; the same command again finds it.
+
+Then the one fresh read of the code that was changed for this merge. It could not run before: the reader reads landed commits only. Give the
+call a limit of an hour.
+
+```
+python3 src/RimMandrake/rimflow/fresh_reader.py read --wait --fix <the landed sha> $(printf 'src/RimMandrake/%s ' Utils/art/{artledger,land_run_art,retire_orphan_art,selftest_land_run_art,selftest_retire_orphan_art}.py \
+  Utils/clothes/{hats,hair_under_hats}.py Utils/{gen_races_mod,lint_jawarules_defs,mutate_jawarules_fuzz}.py Faces/selftest_faces_logic.py rimflow/{fresh_reader,fresh_read_beside,selftest_fresh_reader}.py)
+```
 
 Then deploy each of the three to the game he plays: `python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod Faces` (plan), then with
 `--apply`; the same for `StarWarsRaces` and `JawaRules`. The first copy of Faces to a game took over half an hour (measured on NomadH6).
