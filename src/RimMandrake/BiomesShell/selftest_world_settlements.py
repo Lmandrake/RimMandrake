@@ -152,7 +152,11 @@ def t_the_click_finds_the_picture(f):
 def t_town_or_seal(f):
     n = [number(f, k) for k in ("townFrom", "townGone", "sealFrom", "sealWhole")]
     out = [a for a in range(125, 1101) if not 0.85 <= 1 - smooth(n[0], n[1], a) + smooth(n[2], n[3], a) <= 1.45]
-    return ["town and seal together are not about one at the heights %d to %d" % (out[0], out[-1])] if out else []
+    bad = ["town and seal together are not about one at the heights %d to %d" % (out[0], out[-1])] if out else []
+    both = [a for a in range(125, 1101) if smooth(n[0], n[1], a) < 1 and smooth(n[2], n[3], a) > 0]
+    if both and both[-1] - both[0] > 0.15 * both[0]:      # "a tenth of the height"
+        bad.append("town and seal are both seen over a wide band, the heights %d to %d" % (both[0], both[-1]))
+    return bad
 
 
 def t_dark_behind_the_hologram(f):
@@ -308,6 +312,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_click_finds_the_picture, CODE, "if (Seen(o, out Vector2 moved, out float size))", "Vector2 moved = default; float size = 1f;"),
     (t_town_or_seal, CODE, "townGone = 200f", "townGone = 250f"),
     (t_town_or_seal, CODE, "sealFrom = 176f, sealWhole = 194f", "sealFrom = 196f, sealWhole = 230f"),
+    (t_town_or_seal, CODE, "townFrom = 180f, townGone = 200f;          // the town fades between these\n        public static float sealFrom = 176f, sealWhole = 194f;",
+     "townFrom = 150f, townGone = 300f;          // the town fades between these\n        public static float sealFrom = 150f, sealWhole = 300f;"),   # the sum is 1 everywhere, the band is wide
     (t_dark_behind_the_hologram, HOLO, "Back = 0.38", "Back = 0.20"),
     (t_dark_behind_the_hologram, HOLO, "Back = 0.38", "Back = 0.70"),
     (t_dark_behind_the_hologram, HOLO, "(0.66 * 0.66)", "(0.45 * 0.45)"),
