@@ -14,6 +14,9 @@ namespace RimMandrake.Wreckage
     {
         public List<RM_WreckFieldEntry> wrecks = new List<RM_WreckFieldEntry>();
 
+        // The list names wrecks of other parts, and none of them may be loaded.
+        public bool mayBeEmpty;
+
         public IEnumerable<ThingDef> WreckDefs => wrecks.Where(w => w.thing != null && w.weight > 0f).Select(w => w.thing);
 
         public bool AnyWreck => wrecks.Any(w => w.thing != null && w.weight > 0f);
@@ -31,7 +34,7 @@ namespace RimMandrake.Wreckage
             {
                 yield return e;
             }
-            if (!AnyWreck)
+            if (!AnyWreck && !mayBeEmpty)
             {
                 yield return "no resolvable wreck with weight > 0";
             }

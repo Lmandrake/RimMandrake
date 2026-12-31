@@ -2,8 +2,7 @@
 """junk_placed_census.py - every object that a map placer of the campaign mod list can lay, who lays it, whose def it is and
 whether its picture is ours.                            (RIMMANDRAKE_REPLACE_ALL_EARTH_JUNK_WITH_STAR_WARS_WRECKS)
 
-junk_spawn_census.py answers a narrower question (which junk do the vanilla surface scatter steps lay after our cut);
-this one reads EVERY placer: gen steps, prefabs, layout rooms and layouts (ancient complexes, dungeon rooms, orbital
+It reads EVERY placer: gen steps, prefabs, layout rooms and layouts (ancient complexes, dungeon rooms, orbital
 sites), room parts, tile mutators, roads, site parts, KCSG structure templates, gravship layouts, our own rimplace
 templates, and the C# of the base game and of each mod.
 

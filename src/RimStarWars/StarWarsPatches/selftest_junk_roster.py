@@ -1,45 +1,41 @@
 """selftest_junk_roster.py -- FASCINATING_WORLD_JUNK_1: the junk roster is data, and the game is made to obey it. L0.
 
 Checks, offline, against the base game's own def files (all five DLC):
-  * design/Jawa/worldbuilding/junk/junk_roster.json is well formed: every kept or cut def exists in the base game or
-    our src/ defs, no def sits in two kinds, no def is both kept and cut, every kind says was / yields / risks;
-  * Patches/AncientJunk_RosterCut.xml is exactly what gen_junk_roster_cut.py makes from the roster, inside the
-    junkRosterCut Mod Settings gate, and that setting exists in the C# switch and the settings class (default on);
-  * every cut xpath matches at least one node in the GenStep it names (a patch that matches nothing logs nothing),
-    and no scatter group is left empty after the cut;
-  * no player-facing label of a KEPT def says car / truck / tank / jeep / APC (reskin patch labels for the reskinned
-    defs, the base game's labels for the rest), and no reskin description does either;
-  * junk_spawn_census.py with the reskin and cut patches applied: every def the scatter and the Zeddo's Yard
-    template can place is in a kept kind, none is on the cut list;
-  * every junk def a live map showed (junk_live_seen.json, prove_junk_roster_live.py readings) is kept or cut;
-  * the wide census (junk_placed_census.json, every placer of the campaign list): each placed object whose picture is not
-    ours and that the player does not build has one decision in the roster; each RESKIN has a picture of ours in its
-    folder and is in the generated patch; no RESKIN or CUT is an object that the player builds; no CUT is still laid;
-  * the Fall Line: FallLineArrivals ships noOldJunk = true, sets RUT_FallLine's junkDensityFactor from it, and its
-    DLL matches its .srchash; StarWarsPatches' DLL matches its .srchash.
-Sanity probes prove the instruments can see: a planted unknown def must be refused, a planted car label caught, a
-cut xpath with a typo must match nothing, and the census must see AncientTank before the patches.
+  * design/Jawa/worldbuilding/junk/junk_roster.json is well formed: every kept def exists in the base game or our src/
+    defs, no def sits in two kinds, every kind says was / yields / risks;
+  * no row of it names an object that the Wreckage part takes off every new map (Wreckage/ancient_litter.py): a reskin
+    of a thing that no map shows is dead weight. The pieces of the dead exostrider are the exception, since a switch
+    brings them back;
+  * the generated patches are exactly what gen_junk_roster.py makes from the roster, inside the junkReskin gate;
+  * no player-facing label of a kept def, and no text of ours, says car / truck / tank / jeep / APC;
+  * the wide census (junk_placed_census.json, every placer of the campaign list): each placed object that can still
+    stand on a map, whose picture is not ours and that the player does not build, has one decision in the roster; each
+    RESKIN has a picture of ours in its folder; no RESKIN or CUT is an object that the player builds; no CUT is still laid;
+  * every junk piece of the Zeddo's Yard template is in a kind ruled for the yard;
+  * the Fall Line: FallLineArrivals ships noOldJunk = true, sets RUT_FallLine's junkDensityFactor from it, prevents every
+    old-junk step of the base game's surface maps, and its DLL matches its .srchash; so does StarWarsPatches' DLL.
+Sanity probes prove the instruments can see: a planted unknown def, a planted car label and a planted row for a swept
+object must each be refused.
 """
 import copy
 import hashlib
-import importlib.util
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
+import gen_junk_roster as gen
 import junk_placed_census
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ROSTER = os.path.join(REPO, "design", "Jawa", "worldbuilding", "junk", "junk_roster.json")
-CUT = os.path.join(HERE, "Patches", "AncientJunk_RosterCut.xml")
-RESKIN = os.path.join(HERE, "Patches", "AncientJunk_StarWarsReskin.xml")
-CENSUS = os.path.join(HERE, "junk_spawn_census.py")
+YARD = os.path.join(REPO, "src", "RimUtinni", "StructureInjectionsRUT", "Templates", "zeddos_yard.txt")
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Wreckage"))
+import ancient_litter  # noqa: E402
 SW_SRC = os.path.join(HERE, "Source", "StarWarsPatches")
 SW_DLL = os.path.join(HERE, "Assemblies", "RimMandrakeStarWarsPatches.dll")
 FL = os.path.join(REPO, "src", "RimUtinni", "FallLineArrivals")
@@ -128,61 +124,14 @@ def validate_roster(r, known):
             seen[d] = k["id"]
             if d not in known:
                 errs.append("kept def %s exists nowhere" % d)
-    for c in r.get("cut", []):
-        if c["def"] in seen:
-            errs.append("%s is both kept (%s) and cut" % (c["def"], seen[c["def"]]))
-        if c["def"] not in known:
-            errs.append("cut def %s exists nowhere" % c["def"])
-        if not c.get("why") or not c.get("from"):
-            errs.append("cut %s lacks why/from" % c["def"])
     return errs
 
 
-def remove_from_step(step, path):
-    """Apply one cut xpath shape to a GenStepDef element copy. Returns the number of nodes removed."""
-    groups = step.find("genStep/groups")
-    if groups is None:
-        return 0
-    m = re.fullmatch(r"groups/li/things/(\w+)", path)
-    if m:
-        n = 0
-        for li in groups.findall("li"):
-            th = li.find("things")
-            if th is None:
-                continue
-            for c in th.findall(m.group(1)):
-                th.remove(c)
-                n += 1
-        return n
-    if path == "groups/li[not(things/*)]":
-        n = 0
-        for li in groups.findall("li"):
-            th = li.find("things")
-            if th is None or len(th) == 0:
-                groups.remove(li)
-                n += 1
-        return n
-    m = re.fullmatch(r"groups/(\w+)", path)
-    if m:
-        n = 0
-        for c in groups.findall(m.group(1)):
-            groups.remove(c)
-            n += 1
-        return n
-    raise ValueError("unknown xpath shape " + path)
-
-
-def cut_ops(patch_root):
-    """(step, path, conditional) for every op in the cut patch."""
-    out = []
-    for li in patch_root.iter("li"):
-        cls = li.get("Class")
-        if cls not in ("PatchOperationRemove", "PatchOperationConditional"):
-            continue
-        xp = li.findtext("xpath") or ""
-        m = re.fullmatch(r'/Defs/GenStepDef\[defName="(\w+)"\]/genStep/(.+)', xp)
-        out.append((m.group(1) if m else None, m.group(2) if m else xp, cls == "PatchOperationConditional"))
-    return out
+def dead_rows(r, litter):
+    """The rows for an object that no new map shows."""
+    rows = [("text", d) for d in r.get("text", {})] + [("reskins", d) for d in r.get("reskins", {})]
+    rows += [("kinds", d) for k in r.get("kinds", []) for d in k["defs"]] + [("decisions", d) for g in r.get("decisions", []) for d in g["defs"]]
+    return ["%s: %s" % x for x in rows if x[1] in litter]
 
 
 def label_of(reskin_root, things, d):
@@ -208,8 +157,8 @@ def srchash_stale(dll, src):
     return stale
 
 
-def decision_errors(census, roster, have):
-    """The placed objects that the roster fails: undecided, decided twice, a player's own building, or a reskin with no art."""
+def decision_errors(census, roster, have, litter=()):
+    """The placed objects that can still stand on a map and that the roster fails: undecided, decided twice, a player's own building, or a reskin with no art."""
     errs, done = [], {}
     for g in roster.get("decisions", []):
         if g["do"] not in ("KEEP", "RESKIN", "REPLACE", "CUT") or not g.get("why"):
@@ -225,7 +174,7 @@ def decision_errors(census, roster, have):
         if x["player_builds"]:
             if done.get(d) in ("RESKIN", "CUT", "REPLACE"):
                 errs.append("%s: the player builds it, so it is never changed" % d)
-        elif not x["ours"] and d not in done:
+        elif not x["ours"] and d not in done and d not in litter:
             errs.append("%s (%s, %s): placed on our maps, no decision" % (d, x["label"], x["mod"]))
     for d, do in done.items():
         if (do == "RESKIN") != (d in skins):
@@ -265,67 +214,22 @@ def main():
     roster = json.load(open(ROSTER, encoding="utf-8"))
 
     errs = validate_roster(roster, known)
-    check("roster well formed (%d kinds, %d kept defs, %d cut defs, %d cut prefabs)" % (
-        len(roster["kinds"]), sum(len(k["defs"]) for k in roster["kinds"]), len(roster["cut"]),
-        len(roster.get("cut_prefabs", []))), not errs, errs)
+    check("roster well formed (%d kinds, %d kept defs)" % (
+        len(roster["kinds"]), sum(len(k["defs"]) for k in roster["kinds"])), not errs, errs)
     bad = copy.deepcopy(roster)
     bad["kinds"][0]["defs"].append("AncientHoverTruckThatIsNotReal")
     check("probe: a planted unknown def is refused", bool(validate_roster(bad, known)))
 
-    # the patch is the roster's
-    spec = importlib.util.spec_from_file_location("gen", os.path.join(HERE, "gen_junk_roster_cut.py"))
-    gen = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(gen)
-    comment_probe = {"cut": [{"def": "AncientCart", "from": ["AncientJunkClusters"],
-                              "why": "Earth salvage -- no Star Wars counterpart"}]}
-    try:
-        ET.fromstring(gen.build(comment_probe))
-    except ET.ParseError as exc:
-        check("probe: a double hyphen in a cut reason leaves valid XML", False, exc)
-    else:
-        check("probe: a double hyphen in a cut reason leaves valid XML", True)
-    check("AncientJunk_RosterCut.xml == gen_junk_roster_cut.py output",
-          open(CUT, encoding="utf-8").read() == gen.build(roster))
-    proot = ET.parse(CUT).getroot()
-    top = list(proot)
-    check("one Operation, the junkRosterCut setting gate",
-          len(top) == 1 and top[0].get("Class") == gen.GATE and top[0].findtext("setting") == "junkRosterCut")
-    sw = open(os.path.join(SW_SRC, "RSW_PatchOperationStarWarsPatchesSetting.cs")).read()
-    st = open(os.path.join(SW_SRC, "RSW_StarWarsPatchesSettings.cs")).read()
-    check("junkRosterCut is in the C# switch and the settings (default true)",
-          'case "junkRosterCut":' in sw and "DefaultJunkRosterCut = true" in st
-          and 'Scribe_Values.Look(ref junkRosterCut, "junkRosterCut"' in st)
-
-    # every cut op hits; no group empties
-    patched = {n: copy.deepcopy(e) for n, e in steps.items()}
-    misses = []
-    for step, path, cond in cut_ops(proot):
-        if step not in patched:
-            misses.append("no GenStep %s" % step)
-            continue
-        n = remove_from_step(patched[step], path)
-        if n == 0 and not cond:
-            misses.append("%s %s matches nothing" % (step, path))
-    check("every cut xpath matches in its GenStep", not misses, misses)
-    probe = copy.deepcopy(steps["AncientJunkClusters"])
-    check("probe: a typo'd cut matches nothing", remove_from_step(probe, "groups/li/things/AncientShopingCart") == 0)
-    # emptied groups are measured BEFORE the sweep (the sweep would hide them); the roster rules none should empty
-    precut = {n: copy.deepcopy(e) for n, e in steps.items()}
-    for step, path, cond in cut_ops(proot):
-        if step in precut and not cond:
-            remove_from_step(precut[step], path)
-    empties = [n for n, e in precut.items() for li in e.findall("genStep/groups/li")
-               if li.find("things") is not None and len(li.find("things")) == 0]
-    check("no scatter group is emptied by the cut (measured before the sweep)", not empties, empties)
-    still = []
-    for c in roster["cut"]:
-        for step in c["from"]:
-            if patched[step].find("genStep/groups/li/things/" + c["def"]) is not None:
-                still.append((step, c["def"]))
-    check("no cut def left in its GenStep after the patch", not still, still)
+    rule = ancient_litter.rule()
+    litter = set(ancient_litter.litter(root, rule)) - set(rule["relicThings"])
+    dead = dead_rows(roster, litter)
+    check("no row for one of the %d objects that no new map shows" % len(litter), len(litter) > 100 and not dead, dead)
+    bad = copy.deepcopy(roster)
+    bad["reskins"]["AncientPodCar"] = {"art": "RSW_Junk/AncientPodCar", "draw": [3, 2]}
+    check("probe: a reskin row for a swept object is refused", dead_rows(bad, litter) == ["reskins: AncientPodCar"])
 
     # labels: no earth vehicle nouns on any kept def
-    rroot = ET.parse(RESKIN).getroot()
+    rroot = ET.parse(gen.OUT_RESKIN).getroot()
     loud = []
     for k in roster["kinds"]:
         for d in k["defs"]:
@@ -343,7 +247,7 @@ def main():
     text = roster.get("text", {})
     exempt = {e["def"]: e["why"] for e in roster.get("text_exempt", [])}
     tpath = os.path.join(HERE, "Patches", "AncientJunk_RosterText.xml")
-    check("AncientJunk_RosterText.xml == gen_junk_roster_cut.py output",
+    check("AncientJunk_RosterText.xml == gen_junk_roster.py output",
           os.path.isfile(tpath) and open(tpath, encoding="utf-8").read() == gen.build_text(roster))
     troot = ET.parse(tpath).getroot() if os.path.isfile(tpath) else None
     check("the text patch sits in the junkReskin gate",
@@ -362,77 +266,41 @@ def main():
     check("re-text labels are distinct", len(labels) == len(set(labels)),
           sorted({l for l in labels if labels.count(l) > 1}))
 
-    # live: every junk def a real map showed (prove_junk_roster_live.py A1 readings) is kept or cut. The static census
-    # cannot follow C# layouts (AncientHermeticCrate) and missed Biotech's Base_Player step (the exostrider remains):
-    # live 2026-11-26, J20261126T203158Z-7dacbd, five such defs stood in no kind.
-    seen_path = os.path.join(os.path.dirname(ROSTER), "junk_live_seen.json")
-    seen = sorted({d for r in json.load(open(seen_path, encoding="utf-8"))["readings"] for d in r["defs"]}) \
-        if os.path.isfile(seen_path) else []
-    ruled = {d for k in roster["kinds"] for d in k["defs"]} | {c["def"] for c in roster["cut"]}
-    unruled = [d for d in seen if d not in ruled]
-    check("every junk def a live map showed (%d) is in a kept kind or cut" % len(seen), seen and not unruled, unruled)
-
-    # census: what the scatter and the yard can place, against the roster
-    if os.path.isfile(CENSUS):
-        env = dict(os.environ, RIMWORLD_DATA=root)
-        base = subprocess.run([sys.executable, CENSUS, "--json"], capture_output=True, text=True, env=env,
-                              timeout=300)
-        try:
-            unpatched = json.loads(base.stdout)
-        except ValueError:
-            unpatched = {}
-        check("probe: the census sees AncientTank before any patch", "AncientTank" in unpatched.get("all", []),
-              base.stderr[-400:])
-        res = subprocess.run([sys.executable, CENSUS, "--apply-patch", CUT,
-                              "--roster", ROSTER], capture_output=True, text=True, env=env, timeout=300)
-        tail = "\n".join(res.stdout.splitlines()[-12:])
-        print(tail)
-        check("census with the patches: every spawnable def is kept, none cut (exit 0)", res.returncode == 0, tail)
-        # per region: the yard template's defs sit in kinds ruled for the yard; vanilla scatter defs in kinds ruled for
-        # the scatter; and the Fall Line prevents every vanilla source the census knows
-        kinds_of = {}
-        for k in roster["kinds"]:
-            for d in k["defs"]:
-                kinds_of[d] = k
-        yard = unpatched.get("ours:zeddos_yard", [])
-        wrong = [d for d in yard if "zeddos_yard" not in kinds_of.get(d, {}).get("regions", [])]
-        check("every Zeddo's Yard template def (%d) is in a kind ruled for zeddos_yard" % len(yard), yard and not wrong, wrong)
-        vsrc = sorted(k.split(":", 1)[1] for k in unpatched if k.startswith("vanilla:"))
-        prevent = ET.parse(os.path.join(FL, "Defs", "GenStepDefs", "RUT_FallLine_NoOldJunk.xml")).getroot()
-        listed = sorted(li.text for li in prevent.iter("li"))
-        check("RUT_FallLine_NoOldJunk prevents every vanilla junk source the census reads (%d)" % len(vsrc),
-              vsrc and set(vsrc) <= set(listed), sorted(set(vsrc) - set(listed)))
-        # independent of the census's own list: every step the base game's surface map generators run whose name or class
-        # says junk, ruins, debris, remains, shrines or ancient things
-        derived = set()
-        for dp, _, fs in os.walk(root):
-            for f in fs:
-                if not (f.endswith(".xml") and "MapGeneration" in dp):
+    yard = {ln.split("\t")[1] for ln in open(YARD, encoding="utf-8") if ln.startswith("THING\t")}
+    ruled = {d for k in roster["kinds"] if "zeddos_yard" in k["regions"] for d in k["defs"]}
+    check("every piece of the Zeddo's Yard template (%d kinds) is in a kind ruled for zeddos_yard" % len(yard),
+          len(yard) > 6 and yard <= ruled, sorted(yard - ruled))
+    prevent = ET.parse(os.path.join(FL, "Defs", "GenStepDefs", "RUT_FallLine_NoOldJunk.xml")).getroot()
+    listed = sorted(li.text for li in prevent.iter("li"))
+    # every step the base game's surface map generators run whose name or class
+    # says junk, ruins, debris, remains, shrines or ancient things
+    derived = set()
+    for dp, _, fs in os.walk(root):
+        for f in fs:
+            if not (f.endswith(".xml") and "MapGeneration" in dp):
+                continue
+            try:
+                r2 = ET.parse(os.path.join(dp, f)).getroot()
+            except ET.ParseError:
+                continue
+            for mg in r2.iter("MapGeneratorDef"):
+                if (mg.findtext("defName") or mg.get("Name")) not in ("MapCommonBase", "Base_Player"):
                     continue
-                try:
-                    r2 = ET.parse(os.path.join(dp, f)).getroot()
-                except ET.ParseError:
-                    continue
-                for mg in r2.iter("MapGeneratorDef"):
-                    if (mg.findtext("defName") or mg.get("Name")) not in ("MapCommonBase", "Base_Player"):
-                        continue
-                    for li in mg.findall("genSteps/li"):
-                        st = steps.get(li.text)
-                        cls = st.find("genStep").get("Class", "") if st is not None and st.find("genStep") is not None else ""
-                        if re.search(r"Ancient|Junk|Ruin|Debris|Remains|Shrine", (li.text or "") + " " + cls):
-                            derived.add(li.text)
-        check("the base game's own surface map generators' old-junk steps (%d, derived from MapCommonBase + Base_Player) "
-              "are all prevented" % len(derived), len(derived) >= 10 and derived <= set(listed), sorted(derived - set(listed)))
-        unknown = [n for n in listed if n not in steps]
-        check("every prevented step exists in the base game", not unknown, unknown)
-    else:
-        check("junk_spawn_census.py exists", False, CENSUS)
+                for li in mg.findall("genSteps/li"):
+                    st = steps.get(li.text)
+                    cls = st.find("genStep").get("Class", "") if st is not None and st.find("genStep") is not None else ""
+                    if re.search(r"Ancient|Junk|Ruin|Debris|Remains|Shrine", (li.text or "") + " " + cls):
+                        derived.add(li.text)
+    check("the base game's own surface map generators' old-junk steps (%d, derived from MapCommonBase + Base_Player) "
+          "are all prevented" % len(derived), len(derived) >= 10 and derived <= set(listed), sorted(derived - set(listed)))
+    unknown = [n for n in listed if n not in steps]
+    check("every prevented step exists in the base game", not unknown, unknown)
 
     # every placer of the campaign list, not only the scatter
     probe_same_package_dll()
     placed = json.load(open(os.path.join(os.path.dirname(ROSTER), "junk_placed_census.json"), encoding="utf-8"))
     have = gen.pictures()
-    errs = decision_errors(placed, roster, have)
+    errs = decision_errors(placed, roster, have, litter)
     check("every placed junk object (%d placed) has a decision, and every RESKIN its picture" % len(placed["objects"]),
           len(placed["objects"]) > 500 and not errs, "%d: %s" % (len(errs), errs[:12]))
     cut_probe = copy.deepcopy(placed)
@@ -441,13 +309,13 @@ def main():
     cut_probe["objects"][cut_def] = dict(label="painted floor", mod="probe.mod", ours=False,
                                           player_builds=False, placers=[cut_placer])
     check("probe: a campaign prefab still laying a CUT def is caught",
-          any(cut_def in e and cut_placer in e for e in decision_errors(cut_probe, roster, have)))
+          any(cut_def in e and cut_placer in e for e in decision_errors(cut_probe, roster, have, litter)))
     probe = copy.deepcopy(placed)
     probe["objects"]["AncientParkingMeter"] = dict(probe["objects"]["AncientATM"], label="ancient parking meter", ours=False)
-    check("probe: a new placed object with no decision is caught", len(decision_errors(probe, roster, have)) == len(errs) + 1)
+    check("probe: a new placed object with no decision is caught", len(decision_errors(probe, roster, have, litter)) == len(errs) + 1)
     check("probe: a RESKIN whose folder is empty is caught",
-          any("no picture" in e for e in decision_errors(placed, roster, {})))
-    check("AncientJunk_RosterReskin.xml == gen_junk_roster_cut.py output (art that landed since needs one run of it)",
+          any("no picture" in e for e in decision_errors(placed, roster, {}, litter)))
+    check("AncientJunk_RosterReskin.xml == gen_junk_roster.py output (art that landed since needs one run of it)",
           os.path.isfile(gen.OUT_RESKIN) and open(gen.OUT_RESKIN, encoding="utf-8").read() == gen.build_reskin(roster, have))
     sroot = ET.parse(gen.OUT_RESKIN).getroot()
     check("the roster reskin sits in the junkReskin gate", len(sroot) == 1 and sroot[0].findtext("setting") == "junkReskin")

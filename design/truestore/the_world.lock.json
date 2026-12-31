@@ -1858,6 +1858,17 @@
    }
   },
   {
+   "statement": "The Earth-like litter of the base game (ancient pipelines, trucks, fences, crates) stands on no new map of ours, and only our own salvage objects do: \"We really must turn off all these ancient pipelines and other ridiculous objects from vanilla game and add only our own salvage objects.\" (2026-12-31) What stays of the old things is what a ruin, a site or a quest needs: its walls and doors, its crates, its terminals and hatches, its sleepers, its live dangers. [SAID:3495]",
+   "sources": {
+    "SAID:3495": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T17:05:00Z\", \"eid\": \"S20261231T170500Z-9f40\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T170500Z-9f40\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"Some walk feedback while I'm here, both on the biome and the watchers. [Image #1] All the shadows are extremely skinny. I like the long shadow of course, but the skinnyness is odd. [Image #2] The shadows overlap oddly as well. (walking) [Image #3] Some objects that should cast shadows do not. [Image #4] We really must turn off all these ancient pipelines and other ridiculous objects from vanilla game and add only our own salvage objects. [Image #5] The Deep Sand has these odd circles around it and other imagery. I'm not sure what you were going for, but I suspect you MUST have the Moving Dunes mod installed for this biome to make sense, and then we should talk more about how deep sand works and is drawn. This biome DESPERATELY needs the ecosystem agent to help distribute its plants meaningfully. (walking...)\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The opening map is the Hutt scrap yard where the ship lies. From there the player flies to a place that the player chooses, as far as the first flight reaches (`the_game.md`). [OWNER:13244] [OWNER:13246]",
    "sources": {
     "OWNER:13244": {

@@ -1,0 +1,10 @@
+{
+  "test": "src/RimStarWars/StarWarsPatches/selftest_junk_roster.py",
+  "seconds": 20,
+  "inputs": [
+    "design/Jawa/worldbuilding/junk/junk_roster.json",
+    "src/RimMandrake/Wreckage/Defs/RM_AncientLitterDefs/RM_AncientLitter.xml"
+  ],
+  "any_change": true,
+  "_why": "a reskin row for a swept object is dead"
+}

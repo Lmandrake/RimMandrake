@@ -450,7 +450,7 @@ THING	PowerConduit	22	12	0	-
 THING	MUS_SpaceBase_Window	21	15	0	BlocksSandstone
 THING	VHGE_GasWallLamp	16	12	2	-
 THING	VHGE_GasWallLamp	18	16	0	-
-THING	AncientCrate	17	14	0	-
+THING	ShelfSmall	17	14	0	WoodLog
 THING	Filth_MachineBits	18	12	0	-
 THING	Filth_MachineBits	16	15	0	-
 THING	Filth_MachineBits	19	13	0	-

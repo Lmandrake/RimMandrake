@@ -1,5 +1,5 @@
 // Wreckage offline fuzz entry. Knobs: --fuzz-scale F (multiplies every case count, 0 skips), --fuzz-seed N (replay one seed of every
-// family), --fuzz-only NAME (tier|loot|fields|place).
+// family), --fuzz-only NAME (tier|loot|fields|place|sweep).
 using System;
 
 namespace RimMandrake.Wreckage.SelfTest

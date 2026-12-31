@@ -5,13 +5,13 @@
      Mapping, per-row notes and what could not be reproduced: design/RimMandrake/retired_mutators_port_2026-10-19.md.
      Classes named RimMandrake.EnvironmentalHazards.* live in EnvironmentalHazards/Source/RM_WorldMutatorPorts.cs.
      The Ash'karr RUT_ biomes these tiles sit on are added to the whitelists from the Utinni layer
-     (UtinniPatches/Patches/RUT_RetiredMutatorPorts_Biomes.xml). PLACEHOLDER ART: any graphic here is vanilla. -->
+     (UtinniPatches/Patches/RUT_RetiredMutatorPorts_Biomes.xml). -->
 <Defs>
 
   <!-- AB_DerelictClusters: 4~6 derelict mechanoid clusters 30 cells apart, "from which some materials could be
        scavenged" (donor: VEF KCSG spawner + six AB_MechCluster layouts of AB_Mech_Ruined* buildings, donor art).
-       Ours: vanilla GenStep_ScatterGroup, each cluster a vanilla ancient war-machine wreck ringed by mechanoid slag
-       chunks (smelt for steel). Not reproduced: the donor's deconstruct-for-plasteel/components ruined buildings
+       Ours: vanilla GenStep_ScatterGroup, each cluster a wreck of our own (the slagged chassis, the stripped frame and
+       the stripped hull of the Warscar) ringed by mechanoid slag chunks (smelt for steel). Not reproduced: the donor's deconstruct-for-plasteel/components ruined buildings
        (donor art; see the mapping doc). -->
   <GenStepDef>
     <defName>RM_GenStep_DerelictClusters</defName>
@@ -23,7 +23,7 @@
       <warnOnFail>false</warnOnFail>
       <groups>
         <li>
-          <spawnAtCenter>AncientWarwalkerTorso</spawnAtCenter>
+          <spawnAtCenter>RM_WarscarWreckHull</spawnAtCenter>
           <things>
             <ChunkMechanoidSlag>1</ChunkMechanoidSlag>
           </things>
@@ -31,7 +31,7 @@
           <clusterRectRadius>4~6</clusterRectRadius>
         </li>
         <li>
-          <spawnAtCenter>AncientWarspiderRemains</spawnAtCenter>
+          <spawnAtCenter>RM_WarscarWreckFrame</spawnAtCenter>
           <things>
             <ChunkMechanoidSlag>1</ChunkMechanoidSlag>
           </things>
@@ -39,7 +39,7 @@
           <clusterRectRadius>4~6</clusterRectRadius>
         </li>
         <li>
-          <spawnAtCenter>AncientMiniWarwalkerRemains</spawnAtCenter>
+          <spawnAtCenter>RM_KneelingChassis_Slagged</spawnAtCenter>
           <things>
             <ChunkMechanoidSlag>1</ChunkMechanoidSlag>
           </things>

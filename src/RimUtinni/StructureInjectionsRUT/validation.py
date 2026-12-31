@@ -38,7 +38,7 @@ before anything else runs.
 
 WHY MOST GENSTEPS BELOW ARE PROVEN BY A SCOPED THING-COUNT DELTA, NOT A
 DEFNAME PRESENCE CHECK: the homestead/moisture family templates share
-heavily overlapping vocabularies -- `AncientBarrel`/`Grave`/`EndTable`/
+heavily overlapping vocabularies -- `FermentingBarrel`/`Grave`/`EndTable`/
 `Battery`/`ElectricStove`/`KotOR_MoistureVaporator_big`/`KOTOR_GonkBuilding`
 each appear in THREE OR MORE of the 17 templates (confirmed by grep, not
 assumed), and `GenStep_RimplacePlan.ApplyPlan`'s own CLEAR phase only
@@ -170,7 +170,7 @@ def oasis_shrine_flagship_replay(t):
 @suite.chain("homestead_abode_flagship_replay")
 def homestead_abode_flagship_replay(t):
     """Runs SECOND (module docstring): `homestead_abode.txt`'s own defNames
-    (AncientCrate/Bedroll/Campfire/DiningChair/Door) do not overlap with
+    (ShelfSmall/Bedroll/Campfire/DiningChair/Door) do not overlap with
     OasisShrine's, so the whole-map presence check from walk step 8 is
     still false-positive-proof at this point in the chain order."""
     _ensure_engine_enabled(t)
@@ -180,7 +180,7 @@ def homestead_abode_flagship_replay(t):
             raise ExpectationFailed(
                 "jawa/run_genstep(RUT_GenStep_HomesteadAbode) failed: %r" % r)
 
-        for defName in ("AncientCrate", "Bedroll", "Campfire", "DiningChair", "Door"):
+        for defName in ("ShelfSmall", "Bedroll", "Campfire", "DiningChair", "Door"):
             found = t.bridge_call("jawa/list_things", defName=defName)
             if not ((found or {}).get("things") or []):
                 raise ExpectationFailed(

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  RIMMANDRAKE_TURN_OFF_THE_BASE_GAME_S_ANCIENT_OBJECTS_ON. What of the base game's "ancient" things may still stand on a new map.
+
+  The rule (Source/RM_AncientLitter.cs): a building of the game or its expansions with "Ancient" in its defName is taken off every new map,
+  unless a row under `kept` names it and says why. So the list below is the whole list of what stays, and an object that a game update
+  adds is off until somebody writes a row for it. The names are text: a name of an expansion that is not loaded is no fault.
+
+  skipSteps     gen steps that lay nothing but such scenery. They do not run, so their oil and rubble do not come either.
+  dangerSteps   the sealed "ancient danger" of an ordinary map. A switch of its own.
+  wallSteps     the broken house walls of an ordinary map: stone and wood, no Earth object. They stand unless the player turns them off, since
+                the lands of ours ask for ruins (the Pyrelands scorches them, wrecked machines lie in their rooms).
+  relicSteps    the dead exostrider of a first map. Its transponder starts the mechanitor's quest; off unless the player asks for it.
+  alsoLitter    scenery of the same kind whose name does not say Ancient. None is known.
+  salvagePlaces a mark on the world map that promises old things to strip, and the wreck field of ours that lays them.
+
+  Enforced by: ../../selftest_ancient_litter.py (every Ancient building of the game is judged, every step named here exists) and
+  ../../prove_no_ancient_litter_live.py (new maps in a game show nothing but the kept rows).
+-->
+<Defs>
+
+  <RimMandrake.Wreckage.RM_AncientLitterDef>
+    <defName>RM_AncientLitter</defName>
+    <label>old scenery of the game</label>
+    <skipSteps>
+      <li>ScatterRoadDebris</li>
+      <li>ScatterCaveDebris</li>
+      <li>MechanoidRemains</li>
+      <li>AncientUtilityBuilding</li>
+      <li>AncientTurret</li>
+      <li>AncientMechs</li>
+      <li>AncientLandingPad</li>
+      <li>AncientFences</li>
+      <li>AncientPipelineSection</li>
+      <li>AncientJunkClusters</li>
+      <li>AncientPollutionJunk</li>
+      <li>ScarlandsJunkClusters</li>
+      <li>ScarlandsJunkPrefabs</li>
+      <li>AncientExcavator</li>
+      <li>AncientDrillPlatform</li>
+      <li>AncientDrillPlatform_Asteroid</li>
+    </skipSteps>
+    <dangerSteps>
+      <li>ScatterShrines</li>
+    </dangerSteps>
+    <wallSteps>
+      <li>ScatterRuinsSimple</li>
+    </wallSteps>
+    <relicSteps>
+      <li>AncientExostriderRemains</li>
+    </relicSteps>
+    <relicThings>
+      <li>AncientExostriderRemains</li>
+      <li>AncientExostriderHead</li>
+      <li>AncientExostriderLeg</li>
+      <li>AncientExostriderCannon</li>
+    </relicThings>
+    <salvagePlaces>
+      <li><mutator>Junkyard</mutator><step>RM_WreckField_JunkField</step></li>
+      <li><mutator>AncientQuarry</mutator><step>RM_WreckField_OldQuarry</step></li>
+    </salvagePlaces>
+    <kept>
+      <!-- The body and the doors of a ruin -->
+      <li><thing>AncientFortifiedWall</thing><why>The body and the doors of a ruin: without them the ruin falls in</why></li>
+      <li><thing>OrbitalAncientFortifiedWall</thing><why>The body and the doors of a ruin: without them the ruin falls in</why></li>
+      <li><thing>AncientBlastDoor</thing><why>The body and the doors of a ruin: without them the ruin falls in</why></li>
+      <!-- Its light shows a closed room, an old platform or an alarm -->
+      <li><thing>AncientEmergencyLight_Blue</thing><why>Its light shows a closed room, an old platform or an alarm</why></li>
+      <li><thing>AncientEmergencyLight_Green</thing><why>Its light shows a closed room, an old platform or an alarm</why></li>
+      <li><thing>AncientEmergencyLight_Red</thing><why>Its light shows a closed room, an old platform or an alarm</why></li>
+      <!-- It holds loot, and a site or a quest counts on the loot -->
+      <li><thing>AncientHermeticCrate</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientSecurityCrate</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientBox_ComponentIndustrial</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientBox_ComponentSpacer</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientBox_SteelSlag</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientPallet_SteelSlag</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientChemfuelCanister</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientSafe</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientSealedContainer</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientSealedContainer_GravshipUpgrade</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientSealedCrate</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientSealedCrate_Gravlite</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <li><thing>AncientSealedCrate_Shells</thing><why>It holds loot, and a site or a quest counts on the loot</why></li>
+      <!-- A crew hacks it -->
+      <li><thing>AncientCommsConsole</thing><why>A crew hacks it: it opens doors, starts a quest or ends one</why></li>
+      <li><thing>AncientEnemyTerminal</thing><why>A crew hacks it: it opens doors, starts a quest or ends one</why></li>
+      <li><thing>AncientTerminal</thing><why>A crew hacks it: it opens doors, starts a quest or ends one</why></li>
+      <li><thing>AncientTerminal_Worshipful</thing><why>A crew hacks it: it opens doors, starts a quest or ends one</why></li>
+      <li><thing>AncientSecurityTerminal</thing><why>A crew hacks it: it opens doors, starts a quest or ends one</why></li>
+      <li><thing>AncientUplink</thing><why>A crew hacks it: it opens doors, starts a quest or ends one</why></li>
+      <!-- A site stands for it -->
+      <li><thing>AncientGravEngine</thing><why>A site stands for it: the entrance, the engine or the machine that the quest is about</why></li>
+      <li><thing>AncientGravReactor</thing><why>A site stands for it: the entrance, the engine or the machine that the quest is about</why></li>
+      <li><thing>AncientTerraformer</thing><why>A site stands for it: the entrance, the engine or the machine that the quest is about</why></li>
+      <li><thing>AncientHatch</thing><why>A site stands for it: the entrance, the engine or the machine that the quest is about</why></li>
+      <li><thing>AncientHatchExit</thing><why>A site stands for it: the entrance, the engine or the machine that the quest is about</why></li>
+      <!-- The launch site and the asteroids promise pods that still fly -->
+      <li><thing>AncientTransportPod</thing><why>The launch site and the asteroids promise pods that still fly</why></li>
+      <!-- Sleepers lie in it -->
+      <li><thing>AncientCryptosleepCasket</thing><why>Sleepers lie in it: the ruins and the sites wake them, and the crashed Jawa hulk of the campaign holds one</why></li>
+      <li><thing>AncientCryptosleepPod</thing><why>Sleepers lie in it: the ruins and the sites wake them, and the crashed Jawa hulk of the campaign holds one</why></li>
+      <!-- A live danger that the place is known for -->
+      <li><thing>AncientFuelNode</thing><why>A live danger that the place is known for: it burns, blows up, shoots or hatches</why></li>
+      <li><thing>AncientMiningCharge</thing><why>A live danger that the place is known for: it burns, blows up, shoots or hatches</why></li>
+      <li><thing>AncientExplosivesCrate</thing><why>A live danger that the place is known for: it burns, blows up, shoots or hatches</why></li>
+      <li><thing>Turret_AncientArmoredTurret</thing><why>A live danger that the place is known for: it burns, blows up, shoots or hatches</why></li>
+      <li><thing>AncientMechGestatorTank</thing><why>A live danger that the place is known for: it burns, blows up, shoots or hatches</why></li>
+      <!-- The mark on the world map promises this machine, and it still breathes -->
+      <li><thing>AncientHeatVent</thing><why>The mark on the world map promises this machine, and it still breathes</why></li>
+      <li><thing>AncientSmokeVent</thing><why>The mark on the world map promises this machine, and it still breathes</why></li>
+      <li><thing>AncientToxVent</thing><why>The mark on the world map promises this machine, and it still breathes</why></li>
+      <!-- The Warscar's dead guns -->
+      <li><thing>AncientAutocannonTurret</thing><why>The Warscar's dead guns: they still turn after whoever walks past (Scarlands/Patches/Patches_BrokenTurretAim.xml)</why></li>
+      <li><thing>AncientUraniumSlugTurret</thing><why>The Warscar's dead guns: they still turn after whoever walks past (Scarlands/Patches/Patches_BrokenTurretAim.xml)</why></li>
+    </kept>
+  </RimMandrake.Wreckage.RM_AncientLitterDef>
+
+</Defs>

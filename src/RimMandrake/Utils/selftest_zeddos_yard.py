@@ -10,15 +10,15 @@ Bars (each prints PASS/FAIL; exit 1 on any FAIL):
      occupied cells and NO terrain cell fall inside it (the landing clearing)
   B4 both skylines: >= 60 ship-wreck buildings of >= 6 kinds (ruined ships) and >= 400
      AncientMegastructure terrain cells plus wall stubs (old megastructures)
-  B5 every THING is a non-abstract ThingDef and every TERRAIN a TerrainDef of the base game or a DLC (the
-     game's own Data/*/Defs XML, parsed; sanity probe: Steel and AncientMegastructure must be found, else UNMEASURED=FAIL)
+  B5 every THING is a non-abstract ThingDef of the base game, a DLC or this repo, and every TERRAIN a TerrainDef of
+     the base game or a DLC (XML, parsed; sanity probe: Steel and AncientMegastructure must be found, else UNMEASURED=FAIL)
   B6 the defs: RUT_GenStep_ZeddosYard runs this plan at order < 600 (before ReserveGravshipArea), and
      TileMutatorDef RUT_ZeddosYard carries it
   B7 canon.yml pins it: planet.start_tile == 17007 (read by a YAML loader that REFUSES a duplicate key;
      plain safe_load keeps the last silently) and planet.start_tile_mutator == RUT_ZeddosYard, whose start_tile_mutator_src names the final-paint list
      (BIOME_PAINT_ONCE_AT_THE_END_1). canon.yml is the committed record the paint list defers to; the item
      prose under infrastructure/state/items/ is not in a clean export, so it is cross-checked only where present
-  B8 planted defects are caught: a thing in the clearing and a 95x90 clearing fail B3; a non-DLC def and a ThingDef used as
+  B8 planted defects are caught: a thing in the clearing and a 95x90 clearing fail B3; a def that exists nowhere and a ThingDef used as
      terrain fail B5; a duplicate canon key fails B7's loader
   B9 the live tier can run clause A1: infrastructure/state/live_proofs/PLAYER_START_SITE_1.txt holds exactly one
      `live-proof A1:` line, it runs zeddos_yard_live_proof.py (which exists) with argument A1, the .criteria file
@@ -108,6 +108,26 @@ def clearing_violations(p):
 
 
 _DLC_DEFS = None
+_OUR_THINGS = None
+
+
+def our_thingdefs():
+    """-> set of the non-abstract ThingDef names in this repo's mods (Defs and the defs a patch adds)."""
+    global _OUR_THINGS
+    if _OUR_THINGS is None:
+        _OUR_THINGS = set()
+        for tier in ("RimMandrake", "RimStarWars", "RimUtinni"):
+            for f in Path(REPO, "src", tier).glob("*/[DP]*/**/*.xml"):
+                if f.relative_to(Path(REPO, "src", tier)).parts[1] not in ("Defs", "Patches"):
+                    continue
+                try:
+                    root = ET.parse(f).getroot()
+                except (ET.ParseError, OSError):
+                    continue
+                for el in root.iter("ThingDef"):
+                    if str(el.get("Abstract", "")).lower() != "true" and el.findtext("defName"):
+                        _OUR_THINGS.add(el.findtext("defName").strip())
+    return _OUR_THINGS
 
 
 def dlc_defnames():
@@ -143,7 +163,7 @@ def missing_defs(p):
     names = dlc_defnames()
     if names is None or "Steel" not in names["ThingDef"] or "AncientMegastructure" not in names["TerrainDef"]:
         return None
-    miss = ["THING " + d for d in {t[0] for t in p["things"]} if d not in names["ThingDef"]]
+    miss = ["THING " + d for d in {t[0] for t in p["things"]} - names["ThingDef"] - our_thingdefs()]
     miss += ["TERRAIN " + d for d in {t[2] for t in p["terrain"]} if d not in names["TerrainDef"]]
     return sorted(miss)
 
@@ -247,10 +267,10 @@ def main():
     has_game_data = os.path.isdir(GAME_DATA)
     if has_game_data:
         miss = missing_defs(p)
-        bar("B5 defs are base game / DLC", miss == [],
+        bar("B5 defs are base game / DLC / ours", miss == [],
             "UNMEASURED (game Data unreadable)" if miss is None else "missing=%s" % miss)
     else:
-        print("UNMEASURED, not a pass or a fail — B5 defs are base game / DLC (game Data dir absent: %s)" % GAME_DATA)
+        print("UNMEASURED, not a pass or a fail — B5 defs are base game / DLC / ours (game Data dir absent: %s)" % GAME_DATA)
 
     root = ET.parse(DEFS).getroot()
     gs = [g for g in root.findall("GenStepDef") if g.findtext("defName") == "RUT_GenStep_ZeddosYard"]
@@ -289,11 +309,11 @@ def main():
     finally:
         os.unlink(tf_path)
     if has_game_data:
-        planted2 = dict(p, things=p["things"] + [("RSW_WreckedSkiff", 3, 3, 0)])
+        planted2 = dict(p, things=p["things"] + [("RSW_NoSuchWreck", 3, 3, 0)])
         miss8 = missing_defs(planted2)
         planted3 = dict(p, terrain=p["terrain"] + [(3, 3, "Steel")])        # a ThingDef named as terrain
         miss8b = missing_defs(planted3)
-        bar("B8 planted defects caught", bool(bad8) and short_rect is None and miss8 is not None and "THING RSW_WreckedSkiff" in miss8
+        bar("B8 planted defects caught", bool(bad8) and short_rect is None and miss8 is not None and "THING RSW_NoSuchWreck" in miss8
             and miss8b is not None and "TERRAIN Steel" in miss8b and dup_err is not None,
             "clearing=%s short95x90=%s defs=%s terrain-type=%s dup-key=%r" % (bad8[:1], short_rect, miss8, miss8b, dup_err))
     else:

@@ -600,7 +600,7 @@ THING	Stool	10	9	0	Steel
 THING	Table1x2c	7	13	0	Steel
 THING	DiningChair	7	15	2	Steel
 THING	DiningChair	8	13	3	Steel
-THING	AncientBarrel	8	9	0	-
+THING	FermentingBarrel	8	9	0	-
 THING	OuterRim_StorageCrate	8	16	0	-
 THING	OuterRim_StorageCrate	15	13	0	-
 THING	OuterRim_StorageCrate	8	10	0	-

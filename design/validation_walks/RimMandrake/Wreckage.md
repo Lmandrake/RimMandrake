@@ -25,6 +25,8 @@ status-hint: SLICES 1-3 (loot; family parents + the Cooked weathering, Scald rep
 - On a fresh Scald map every wreck sits on RUT_ScaldShallow cells                                → mapgen.scald_field_on_shallows_only (UNMEASURED: needs a fresh Scald map)
 - wreckFields off, or disabledFields "Scald", or the Scald biome switch off → a new Scald map has no wrecks → mapgen.wreck_fields_off_new_map_empty (UNMEASURED)
 - wreckDensity 0 → zero wrecks; 2 → more (ratio)                                                 → mapgen.density_scales_count (UNMEASURED)
+- noAncientLitter on → a new map of every biome, mark, site, quest and orbit shows no "ancient" building of the game but the `kept` rows of RM_AncientLitter.xml; off → they come back → live: src/RimMandrake/Wreckage/prove_no_ancient_litter_live.py (`--off` shows it red); offline: selftest_ancient_litter.py
+- noAncientDangers off → the sealed ancient danger comes back; mechanitorRelic on → the dead exostrider comes back on a first map; noWallScraps on → no ruin of ScatterRuinsSimple → live: the same proof reads the first two switches; the last two are UNCOVERED
 - No load error names this mod                                                                 → load.no_errors_naming_this_mod
 
 ## anti-guessing notes

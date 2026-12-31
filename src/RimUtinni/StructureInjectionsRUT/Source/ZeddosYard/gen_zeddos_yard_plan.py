@@ -14,15 +14,15 @@ mountain of the galaxy's discards out here"):
     a further LANE-cell empty band surrounds it. This GenStep runs at order 400, before Odyssey's
     GenStep_ReserveGravshipArea (600), so the landing picker's overlap-cost minimisation sees the
     yard and picks the empty middle instead of landing in the junk.
-  * RUINED SHIPS, the real skyline: piles of hauled hull junk (vanilla/DLC wreck buildings + steel
+  * RUINED SHIPS, the real skyline: piles of hauled hull junk (our own wrecks, ship chunks and steel
     slag) in a ring band around the clearing, broken by four cardinal haul lanes to the map edge.
-    Hutt cranes stand in two of the piles: it is a yard, worked, not a crash site.
   * OLD MEGASTRUCTURES, the injected skyline: two broken arcs of AncientMegastructure ground with
     fortified-wall stubs, older than the yard, which is piled against them.
 
-Only base-game and DLC defs (every DLC is assumed - owner 2026-09-19): GenStep_RimplacePlan logs an
-error for a ThingDef that does not load, and a RUT mod must not depend on an RSW or RM content mod
-for its scenery. Deterministic: one seeded Random, so the plan is a pure function of this file.
+The junk is OURS: the base game's "ancient" cars, engines and containers stand on no map of ours
+(src/RimMandrake/Wreckage/Defs/RM_AncientLitterDefs/), and the sweep of the Wreckage part would take them
+off this one. The wrecks come from Baroque Biomes and the Star Wars building plans, which the campaign
+always loads. Deterministic: one seeded Random, so the plan is a pure function of this file.
 """
 import math
 import os
@@ -41,26 +41,27 @@ LANE = 3                        # empty band around the clearing
 HAUL_LANE = 8                   # width of the four cardinal lanes through the junk ring
 EDGE = 2                        # nothing within this many cells of the footprint edge
 
-# defName -> (size x, size z). Sizes read off the 2026-11-02 def dump (packageId ludeon.*).
-SHIP_PALETTE = [  # (defName, weight)
-    ("ShipChunk", 3), ("ShipChunk_Mech", 2), ("AncientDropshipEngine", 2), ("AncientJetEngine", 2),
-    ("AncientLargeRustedEngineBlock", 2), ("AncientRustedEngineBlock", 3), ("AncientPodCar", 2),
-    ("AncientOpenContainer", 1), ("AncientMediumContainer", 1), ("AncientSmallContainer", 2),
+# (defName, weight). A wreck of ours can be cut up, so the bulk is the two poorest kinds (15 steel at 0.35
+# and 0.2 of the yield, no component) and every richer kind is CAPPED: the crawl's yard is picked over
+# ("too dead to be worth cutting up"). A pick over its cap falls through to the next draw.
+SHIP_PALETTE = [
+    ("RM_WarscarWreckFrame", 6), ("RM_ContagionWreckFragment", 6), ("RM_WreckedCart", 2),
+    ("RM_WarscarWreckHull", 2), ("RSW_CrawlerTreadWreck", 1), ("RSW_WreckedSkiff", 1),
+    ("RM_LongShadeWreckSpeeder", 1), ("RM_WindVaporatorWreck", 1), ("ShipChunk", 2), ("ShipChunk_Mech", 1),
 ]
-# Deconstructible salvage is CAPPED: a vanilla ShipChunk costs 11 components + 40 steel and deconstructs
-# for a share of that, so an uncapped yard hands the player hundreds of components on day one. The
-# crawl's yard is picked over ("too dead to be worth cutting up"); its bulk is non-deconstructible
-# ancient wreckage. Beyond the cap a pick falls through to the next palette draw.
-CAPS = {"ShipChunk": 14, "ShipChunk_Mech": 8, "AncientPallet_SteelSlag": 6}
+CAPS = {"ShipChunk": 14, "ShipChunk_Mech": 8, "AncientPallet_SteelSlag": 6, "RM_WreckedCart": 14,
+        "RM_WarscarWreckHull": 14, "RSW_CrawlerTreadWreck": 10, "RSW_WreckedSkiff": 6,
+        "RM_LongShadeWreckSpeeder": 6, "RM_WindVaporatorWreck": 6}
+PICKS = (6, 9)                  # draws per pile: a heap of 3 to 6 pieces stands, with room to walk round it
+# defName -> (size x, size z). Ours turn no way (rotatable false), so they always stand at rot 0.
 SIZES = {
-    "ShipChunk": (2, 2), "ShipChunk_Mech": (2, 2), "AncientDropshipEngine": (3, 2), "AncientJetEngine": (3, 2),
-    "AncientLargeRustedEngineBlock": (2, 1), "AncientRustedEngineBlock": (1, 1), "AncientPodCar": (3, 2),
-    "AncientOpenContainer": (4, 2), "AncientMediumContainer": (2, 4), "AncientSmallContainer": (2, 2),
-    "AncientRustedDropship": (6, 5), "AncientCraneBase": (5, 5), "AncientCraneColumn": (2, 2),
-    "AncientCraneArm": (2, 1), "AncientPallet_SteelSlag": (2, 2), "AncientFortifiedWall": (1, 1),
+    "ShipChunk": (2, 2), "ShipChunk_Mech": (2, 2), "RM_WarscarWreckFrame": (2, 2), "RM_WarscarWreckHull": (2, 2),
+    "RM_ContagionWreckFragment": (2, 2), "RM_WreckedCart": (2, 2), "RM_LongShadeWreckSpeeder": (2, 2),
+    "RSW_CrawlerTreadWreck": (4, 2), "RSW_WreckedSkiff": (4, 2), "RM_WindVaporatorWreck": (1, 1),
+    "AncientPallet_SteelSlag": (2, 2), "AncientFortifiedWall": (1, 1),
     "ChunkSlagSteel": (1, 1), "Steel": (1, 1),
 }
-SHIP_DEFS = {d for d, _ in SHIP_PALETTE} | {"AncientRustedDropship"}
+SHIP_DEFS = {d for d, _ in SHIP_PALETTE}
 MEGA_TERRAIN = "AncientMegastructure"
 MEGA_WALL = "AncientFortifiedWall"
 ITEM_DEFS = {"ChunkSlagSteel"}
@@ -178,21 +179,9 @@ def layout():
         return False
 
     for i, (px, pz) in enumerate(piles):
-        if i in (6, 26):                                   # two worked piles carry a Hutt crane
-            for _ in range(12):
-                bx, bz = px + rnd.randint(-4, 4), pz + rnd.randint(-4, 4)
-                if fits(occupied("AncientCraneBase", bx, bz) + occupied("AncientCraneColumn", bx + 4, bz)
-                        + occupied("AncientCraneArm", bx + 4, bz + 2)):
-                    place("AncientCraneBase", bx, bz)
-                    place("AncientCraneColumn", bx + 4, bz)
-                    place("AncientCraneArm", bx + 4, bz + 2)
-                    break
-        if i % 4 == 2:                                     # the big hulls: one pile in four
-            place_near("AncientRustedDropship", px, pz, 4, rnd.choice((0, 2)))
-        for _ in range(rnd.randint(14, 22)):
+        for _ in range(rnd.randint(*PICKS)):
             d = rnd.choices(defs, weights)[0]
-            rot = rnd.choice((0, 1, 2, 3)) if SIZES[d][0] == SIZES[d][1] else rnd.choice((0, 2))
-            place_near(d, px, pz, 6, rot, tries=4)
+            place_near(d, px, pz, 6, tries=4)
         if i % 4 == 1:
             place_near("AncientPallet_SteelSlag", px, pz, 5)
         for _ in range(rnd.randint(3, 6)):                 # slag spilled round the pile

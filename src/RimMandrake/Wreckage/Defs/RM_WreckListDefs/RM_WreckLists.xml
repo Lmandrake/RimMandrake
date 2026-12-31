@@ -25,4 +25,21 @@
     </wrecks>
   </RimMandrake.Wreckage.RM_WreckListDef>
 
+  <!-- What lies about in a land that has no wreck field of its own, where a mark or a site wants something to strip
+       (Source/RM_AncientLitter.cs). Only wrecks whose words fit any dry land; each belongs to the part that made it. -->
+  <RimMandrake.Wreckage.RM_WreckListDef>
+    <defName>RM_WreckList_AnyLand</defName>
+    <label>wrecks of any land</label>
+    <description>Broken machines that fit any country: nobody remembers who left them.</description>
+    <mayBeEmpty>true</mayBeEmpty>
+    <wrecks>
+      <RM_ContagionWreckFragment MayRequireAnyOf="mandrake.rm.contagion,mandrake.rm.biomes">3</RM_ContagionWreckFragment>
+      <RM_WindVaporatorWreck MayRequireAnyOf="mandrake.rm.leaningscrub,mandrake.rm.biomes">2</RM_WindVaporatorWreck>
+      <RM_LongShadeWreckSpeeder MayRequireAnyOf="mandrake.rm.longshade,mandrake.rm.biomes">2</RM_LongShadeWreckSpeeder>
+      <RM_WreckedCart MayRequireAnyOf="mandrake.rm.longshade,mandrake.rm.biomes">1</RM_WreckedCart>
+      <RSW_WreckedSkiff MayRequire="mandrake.rsw.injections">2</RSW_WreckedSkiff>
+      <RSW_CrawlerTreadWreck MayRequire="mandrake.rsw.injections">1</RSW_CrawlerTreadWreck>
+    </wrecks>
+  </RimMandrake.Wreckage.RM_WreckListDef>
+
 </Defs>

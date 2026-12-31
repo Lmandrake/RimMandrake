@@ -342,7 +342,7 @@ THING	OuterRim_StorageCrate	3	11	2	-
 THING	OuterRim_StorageCrate	13	11	2	-
 THING	OuterRim_StorageCrate	8	11	2	-
 THING	OuterRim_StorageCrate	6	11	2	-
-THING	AncientBarrel	16	11	0	-
+THING	FermentingBarrel	16	11	0	-
 THING	ChunkSlagSteel	7	7	0	-
 THING	ChunkSlagSteel	11	11	0	-
 THING	ChunkSlagSteel	4	7	0	-

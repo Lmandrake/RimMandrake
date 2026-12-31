@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Wreckage/selftest_ancient_litter.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/Wreckage/Defs/RM_AncientLitterDefs/RM_AncientLitter.xml",
+    "src/*/*/Templates/*.txt",
+    "src/*/*/Defs/MapGeneration/*.xml",
+    "src/*/*/Defs/PrefabDefs/*.xml"
+  ],
+  "any_change": true,
+  "_why": "a template or a gen step that lays the base game's ancient scenery comes out empty on the map, since the sweep takes it",
+  "whole_why": "it reads every template and every map-making def of our mods for one of 129 names, so any of them can break it"
+}

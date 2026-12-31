@@ -189,7 +189,7 @@ TERRAIN	30	15	Concrete
 TERRAIN	31	0	PackedDirt
 TERRAIN	31	1	Gravel
 TERRAIN	31	2	Gravel
-THING	AncientRustedTruck	2	1	1	-
+THING	RSW_WreckedSkiff	2	0	0	-
 THING	QE_Sign	7	0	0	WoodLog
 THING	FT_Trench	13	0	1	-
 THING	FT_Trench	14	1	1	-
@@ -253,7 +253,7 @@ THING	Bedroll	28	14	0	WoodLog
 THING	RH2_ClassicFootlocker	29	13	0	-
 THING	Stool	30	14	0	WoodLog
 THING	DizzyCandle	30	15	0	-
-THING	AncientCrate	28	12	0	-
+THING	ShelfSmall	28	12	0	WoodLog
 THING	Filth_MoldyUniform	29	11	0	-
 THING	WallLamp	27	12	3	-
 THING	TorchLamp	27	13	0	-

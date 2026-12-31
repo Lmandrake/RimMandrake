@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The steps that Source/RM_AncientLitter.cs adds to the step list of every new map. No map generator and no biome names them.
+    RM_AncientSweep       just before the fog (1500): after ruins, prefabs, roads and plants.
+    RM_AncientSweep_Last  after the steps that sites and tile mutators run at 1600 to 2000.
+    RM_WreckField_*       our own wrecks for a mark on the world map, before the plants, on a tile that carries the mark.
+  Counts for a map of 250: a junk field 25 to 37 wrecks in clusters (class High, the class of a sea floor that nobody strips), an old quarry
+  2 to 5 (class Low). Mod Settings' wreck density scales them, and each has its own switch in the list of wreck fields.
+-->
+<Defs>
+
+  <GenStepDef>
+    <defName>RM_AncientSweep</defName>
+    <order>1490</order>
+    <genStep Class="RimMandrake.Wreckage.RM_GenStep_AncientSweep" />
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>RM_AncientSweep_Last</defName>
+    <order>2100</order>
+    <genStep Class="RimMandrake.Wreckage.RM_GenStep_AncientSweep" />
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>RM_WreckField_JunkField</defName>
+    <order>961</order>
+    <genStep Class="RimMandrake.Wreckage.RM_GenStep_PlaceSalvage">
+      <settingsKey>JunkField</settingsKey>
+      <densityClass>RM_WreckDensity_High</densityClass>
+      <clusterChance>0.6</clusterChance>
+      <clusterSizeRange>2~4</clusterSizeRange>
+      <allowInWaterBiome>false</allowInWaterBiome>
+      <allowRoofed>false</allowRoofed>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>RM_WreckField_OldQuarry</defName>
+    <order>1660</order>
+    <genStep Class="RimMandrake.Wreckage.RM_GenStep_PlaceSalvage">
+      <settingsKey>OldQuarry</settingsKey>
+      <densityClass>RM_WreckDensity_Low</densityClass>
+      <allowInWaterBiome>false</allowInWaterBiome>
+      <allowRoofed>false</allowRoofed>
+    </genStep>
+  </GenStepDef>
+
+</Defs>

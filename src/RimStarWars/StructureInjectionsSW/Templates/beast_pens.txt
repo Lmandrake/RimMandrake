@@ -210,7 +210,7 @@ THING	Bedroll	4	6	0	WoodLog
 THING	ElectricStove	4	3	0	-
 THING	Table1x2c	5	6	0	WoodLog
 THING	DiningChair	5	5	0	WoodLog
-THING	AncientCrate	1	7	0	-
+THING	ShelfSmall	1	7	0	WoodLog
 THING	ShelfSmall	3	7	2	WoodLog
 THING	WallLamp	1	5	3	-
 THING	AnimalFlap	6	3	1	WoodLog

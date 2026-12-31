@@ -36,21 +36,17 @@
     ScarlandsJunkPrefabs) + Filth_BlastMark read the scorched-and-spent
     story without inventing anything.
 
-  - RUT_SprungOpenedContainer: two AncientBarrel (RimSage-confirmed: zero
-    comps, isInert=true, its OWN description already reads "broken...
-    the only thing it contains now is a smear of dried sludge") standing in
-    for "opened caskets." 🔴 DELIBERATE SUBSTITUTION, not a guess: the real
-    AncientCryptosleepCasket ThingDef (RimSage-confirmed) carries
-    CompProperties_Explosive — a LIVE interactive threat if a colonist
-    opens it, which the spec's own §6 ban explicitly forbids for this
-    mechanic ("no live threats inside"). AncientBarrel is the closest
-    already-shipped, already-inert "opened ancient container" vocabulary
-    that does NOT violate that ban. Filth_ScatteredDocuments dressing
-    (already a real vanilla filth def) reads as "picked clean," matching
-    ban 4's "stripped surfaces, sealed prizes elsewhere."
+  - RUT_SprungOpenedContainer: two ChunkSlagSteel standing in for "opened
+    caskets". 🔴 DELIBERATE SUBSTITUTION: the real AncientCryptosleepCasket
+    carries CompProperties_Explosive, a LIVE interactive threat if a
+    colonist opens it, which the spec's own §6 ban forbids for this
+    mechanic ("no live threats inside"), and the base game's ancient barrel
+    stands on no map of ours (Wreckage, RM_AncientLitter.xml).
+    Filth_ScatteredDocuments reads as "picked clean", matching ban 4's
+    "stripped surfaces, sealed prizes elsewhere."
 
   No MayRequire: every def named above (AncientFortifiedWall, ChunkSlagSteel,
-  AncientBarrel, the three Filth_* defs) is vanilla/Odyssey, already
+  the three Filth_* defs) is vanilla/Odyssey, already
   MayRequire-gated once at the BiomeDef level (the deleted Scarlands twin's def's own
   MayRequire="Ludeon.RimWorld.Odyssey").
 -->
@@ -104,12 +100,12 @@
     <defName>RUT_SprungOpenedContainer</defName>
     <size>(2,1)</size>
     <things>
-      <AncientBarrel>
+      <ChunkSlagSteel>
         <position>(0,0,0)</position>
-      </AncientBarrel>
-      <AncientBarrel>
+      </ChunkSlagSteel>
+      <ChunkSlagSteel>
         <position>(1,0,0)</position>
-      </AncientBarrel>
+      </ChunkSlagSteel>
       <Filth_ScatteredDocuments>
         <positions>
           <li>(0,0,0)</li>

@@ -54,6 +54,8 @@ Absorbed RimUtinni: Vault Dungeons (mandrake.rut.injections).</description>
     <li>mandrake.rm.rustcathedral</li>
     <li>mandrake.rm.biomes</li>
     <li>mandrake.rm.flowworks</li>
+      <!-- Templates/zeddos_yard.txt is built of the wrecks of Baroque Biomes and of these plans. -->
+    <li>mandrake.rsw.injections</li>
     <li>mandrake.rsw.coldstorage</li>
       <!-- The War Lab's Forsaken lord and his casket (Defs/WarLab). Soft: without it the cell stays empty. -->
     <li>mandrake.rsw.starwarsraces</li>

@@ -147,11 +147,7 @@ namespace RimMandrake.Utinni.UtinniPatches
 	public class SymbolResolver_Interior_AncientTemple_AmbientDoctrine : SymbolResolver_Interior_AncientTemple
 	{
 		// The ANCIENT-ALLOW/RARE ∩ AMBIENT-DENY rows of the ratified table.
-		// Every defName here is already carried by a shipped sibling patch that
-		// was validated against the live def dump — the four RARE rows by
-		// Patches/AncientDangerGenSteps_AmbientDoctrine.xml and all eight by
-		// Patches/BiomeCast_Ashkarr.xml (BiomeGRimond via the former) — so none
-		// of them is typed from memory here.
+		// All of them are carried by Patches/BiomeCast_Ashkarr.xml, so none of them is typed from memory here.
 		private static readonly HashSet<string> AmbientDenyShrineBiomes = new HashSet<string>
 		{
 			"RM_TheSump",

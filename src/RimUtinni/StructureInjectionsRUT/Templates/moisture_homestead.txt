@@ -93,8 +93,8 @@ THING	Bed	8	3	0	WoodLog
 THING	EndTable	5	4	0	WoodLog
 THING	VFEPD_WoodenChest	7	4	0	-
 THING	ShelfSmall	11	4	0	WoodLog
-THING	AncientCrate	12	4	0	-
-THING	AncientBarrel	11	6	0	-
+THING	ShelfSmall	12	4	0	WoodLog
+THING	FermentingBarrel	11	6	0	-
 THING	SolarGenerator	3	11	0	-
 THING	PowerConduit	7	11	0	-
 THING	Battery	8	11	0	-

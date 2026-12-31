@@ -1,0 +1,1 @@
+A NomadH game drops off the bridge after about 12 to 25 generated maps (low disk on Nomad): a long map census calls the proof once per case and starts the game again when it is down, or every later case reads UNMEASURED

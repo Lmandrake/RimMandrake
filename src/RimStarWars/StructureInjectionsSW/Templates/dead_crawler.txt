@@ -246,7 +246,7 @@ THING	Wall	24	8	0	Steel
 THING	AncientBlastDoor	16	4	0	WoodLog
 THING	Ship_CryptosleepCasket	17	6	0	-
 THING	PowerConduit	17	1	0	-
-THING	AncientLamp	23	1	0	-
+THING	TorchLamp	23	1	0	-
 THING	ChunkSlagSteel	18	2	0	-
 THING	Filth_RubbleBuilding	21	4	0	-
 THING	Filth_RubbleBuilding	18	6	0	-

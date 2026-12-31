@@ -4,8 +4,7 @@
   The free RM_GelatinousSlime keeps vanilla Rain/FoggyRain for generated planets; only this campaign
   patch strips them. RM_Weather_SlimeRain stays. Every op is a Conditional on its target existing
   (no nomatch), because MayRequire on an <Operation> is inert in 1.6 and a bare Remove on a missing
-  node logs an error. The donor AB_GelatinousSuperorganism shrine op in AncientDangerGenSteps_AmbientDoctrine.xml
-  stays until the donor retires.
+  node logs an error.
 -->
 <Patch>
 

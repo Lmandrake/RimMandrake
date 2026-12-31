@@ -23,7 +23,8 @@ from modcheck import Suite, ExpectationFailed
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCALD = os.path.join(HERE, "..", "TerminalBiomes", "Defs", "ThingDefs_Buildings", "RM_ScaldWrecks.xml")
 suite = Suite("Wreckage")
-suite.toggles = ["salvageLoot", "lootGenerosity", "skillScalesRare", "wreckFields", "wreckDensity", "disabledFields", "wreckFalls", "wreckHazards"]
+suite.toggles = ["salvageLoot", "lootGenerosity", "skillScalesRare", "wreckFields", "wreckDensity", "disabledFields", "wreckFalls", "wreckHazards", "noAncientLitter",
+                 "noAncientDangers", "noWallScraps", "mechanitorRelic"]
 
 TIERS = ("Scrap", "Hull", "Tank", "Carapace", "Sealed")
 RARE_TIERS = ("Hull", "Tank", "Carapace", "Sealed")

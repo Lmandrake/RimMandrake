@@ -5,6 +5,8 @@
 //   fields  the disabled-field list: set/get round trips with sloppy whitespace and neighbouring keys, FieldActive truth table
 //   place   the field placement loop against random placement oracles: never more than the target, stops after three missed anchors, always
 //           reaches the target when everything fits, clusters never overshoot
+//   sweep   which building of the game counts as old scenery (a kept row, another author's or our own def never does), and how many wrecks
+//           stand in for the swept ones: none for a handful, never more than one for eight at density 1, never more than the cap
 // A failing case prints `family seed N: message`; --fuzz-seed N replays it. PROVISIONAL: tier ladder, skill factor 0.25..2, rare 0.05.
 using System;
 using System.Collections.Generic;
@@ -206,6 +208,33 @@ namespace RimMandrake.Wreckage.SelfTest
             return fails;
         }
 
+        private static List<string> Sweep(int cases, int seed0)
+        {
+            var fails = new List<string>();
+            for (int c = 0; c < cases; c++)
+            {
+                int seed = seed0 + c; var r = new Random(seed); Cases++; Steps++;
+                try
+                {
+                    string[] names = { "AncientPipelineSection", "OrbitalAncientFortifiedWall", "Turret_AncientArmoredTurret", "Wall", "RustedThing", "ancientlower", "", null };
+                    string n = names[r.Next(names.Length)]; bool building = r.Next(4) > 0, official = r.Next(4) > 0;
+                    var kept = new HashSet<string>(names.Where(x => x != null && r.Next(3) == 0)); var also = new HashSet<string>(names.Where(x => x != null && r.Next(4) == 0));
+                    bool got = RM_WreckageKernel.IsAncientLitter(n, building, official, kept, also);
+                    bool want = !string.IsNullOrEmpty(n) && building && official && !kept.Contains(n) && (n.Contains("Ancient") || also.Contains(n));
+                    Check(got == want, $"IsAncientLitter({n}, building {building}, official {official}, kept {kept.Contains(n ?? "")}, also {also.Contains(n ?? "")}) = {got}");
+                    int swept = r.Next(0, 1200); float density = F(r, 0f, 3f);
+                    int w = RM_WreckageKernel.WrecksForSwept(swept, density), at1 = RM_WreckageKernel.WrecksForSwept(swept, 1f);
+                    Check(w >= 0 && w <= RM_WreckageKernel.MostForSwept, $"{w} wrecks for {swept} swept");
+                    Check(at1 <= swept / 8f + 0.51f, $"{at1} wrecks for {swept} swept is more than one for eight");
+                    if (swept < 8) Check(w == 0, "a handful of swept things earned a wreck");
+                    Check(RM_WreckageKernel.WrecksForSwept(swept, 0f) == 0, "density 0 laid a wreck");
+                    Check(RM_WreckageKernel.WrecksForSwept(swept + 1, density) >= w, "more swept, fewer wrecks");
+                }
+                catch (Exception e) { fails.Add($"sweep seed {seed}: {e.Message}"); }
+            }
+            return fails;
+        }
+
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -218,6 +247,7 @@ namespace RimMandrake.Wreckage.SelfTest
                 ("loot", () => Loot(N(2500), S(1))),
                 ("fields", () => Fields(N(2500), S(1))),
                 ("place", () => Place(N(6000), S(1))),
+                ("sweep", () => Sweep(N(4000), S(1))),
             };
             foreach (var f in fam)
             {

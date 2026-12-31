@@ -78,9 +78,9 @@ THING	DiningChair	4	3	1	WoodLog
 THING	HorseshoesPin	7	3	0	WoodLog
 THING	ShelfSmall	2	3	0	WoodLog
 THING	Stool	5	5	0	WoodLog
-THING	AncientCrate	2	4	0	-
-THING	AncientCrate	1	4	0	-
-THING	AncientCrate	5	4	0	-
+THING	ShelfSmall	2	4	0	WoodLog
+THING	ShelfSmall	1	4	0	WoodLog
+THING	ShelfSmall	5	4	0	WoodLog
 THING	Filth_Dirt	3	2	0	-
 THING	Filth_Dirt	3	3	0	-
 THING	TorchWallLamp	6	6	0	-
