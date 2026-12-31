@@ -243,7 +243,7 @@ namespace RimMandrake.Wreckage.SelfTest
             return fails;
         }
 
-        private static List<string> Shade(int cases, int seed0)
+        private static List<string> Shade(int cases, int seed0, Action<int, float[]> built = null)
         {
             var fails = new List<string>();
             const int n = 64, pad = 10, side = n + 2 * pad;
@@ -254,13 +254,15 @@ namespace RimMandrake.Wreckage.SelfTest
                 {
                     // the worst shape for an edge: solid boxes, some of them against the picture's own sides
                     var shape = new float[n * n];
-                    int boxes = c == 0 ? 1 : r.Next(0, 6), wide = 0;
+                    bool full = seed == 1;       // by seed, so that --fuzz-seed rebuilds the same shape
+                    int boxes = full ? 1 : r.Next(0, 6), wide = 0;
                     for (int b = 0; b < boxes; b++)
                     {
-                        int x0 = c == 0 ? 0 : r.Next(0, n), x1 = c == 0 ? n : r.Next(x0, n + 1), y0 = c == 0 ? 0 : r.Next(0, n), y1 = c == 0 ? n : r.Next(y0, n + 1);
+                        int x0 = full ? 0 : r.Next(0, n), x1 = full ? n : r.Next(x0, n + 1), y0 = full ? 0 : r.Next(0, n), y1 = full ? n : r.Next(y0, n + 1);
                         for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) shape[y * n + x] = 1f;
                         if (x1 - x0 >= 24 && y1 - y0 >= 24) { wide = ((y0 + y1) / 2 + pad) * side + (x0 + x1) / 2 + pad; }
                     }
+                    built?.Invoke(seed, shape);
                     byte[] d = RM_WreckageKernel.ContactShade(shape, n, pad, 2.9f, 0.6f);
                     Check(d.Length == side * side, "the square is not n + 2 x pad a side");
                     int most = 0;
@@ -281,6 +283,25 @@ namespace RimMandrake.Wreckage.SelfTest
             return fails;
         }
 
+        // --fuzz-seed must rebuild the failing case: the shape a seed has in a run of many is the shape it has alone.
+        private static List<string> ShadeReplay()
+        {
+            var fails = new List<string>();
+            long cases = Cases, steps = Steps;      // not fuzz cases of their own
+            var batch = new Dictionary<int, float[]>();
+            Shade(8, 1, (seed, shape) => batch[seed] = shape);
+            int replayed = 0;
+            foreach (var kv in batch)
+                Shade(1, kv.Key, (seed, shape) =>
+                {
+                    replayed++;
+                    if (!shape.SequenceEqual(kv.Value)) fails.Add($"shade seed {seed}: replayed alone it builds another shape than in the run that named it");
+                });
+            if (batch.Count != 8 || replayed != 8) fails.Add($"shade replay check saw {batch.Count} shapes and {replayed} replays, not 8 of each");
+            Cases = cases; Steps = steps;
+            return fails;
+        }
+
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -294,7 +315,7 @@ namespace RimMandrake.Wreckage.SelfTest
                 ("fields", () => Fields(N(2500), S(1))),
                 ("place", () => Place(N(6000), S(1))),
                 ("sweep", () => Sweep(N(4000), S(1))),
-                ("shade", () => Shade(N(300), S(1))),
+                ("shade", () => Shade(N(300), S(1)).Concat(ShadeReplay()).ToList()),
             };
             foreach (var f in fam)
             {
