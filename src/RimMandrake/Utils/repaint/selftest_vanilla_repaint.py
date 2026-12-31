@@ -347,8 +347,8 @@ def t_a_material_keeps_its_colour():
     check("a picture that is a black line alone gives no colour", M.own_colour(str(ROOM / "line.png"), None) is None if Image.new("RGBA", (64, 64), (0, 0, 0, 255)).save(ROOM / "line.png") is None else False)
     fam = lambda path, **m: family(path, ("",), **m)
     says_ = [M.takes_colour(fam("bed", stuff=True)), M.takes_colour(fam("cloth", colours=[[91, 75, 65]])), M.takes_colour({**fam("x"), "path": "things/building/misc/ideogram/iconmorbid/iconmorbida"}),
-             M.takes_colour(fam("oven")), M.takes_colour({**fam("x"), "path": "things/item/fish/flounder"})]
-    check("what takes a colour is known: a material, a colour of the def, an ideogram; an oven keeps the painter's colour; a fish of COLOUR takes the game's", says_ == [True, True, True, False, True], str(says_))
+             M.takes_colour(fam("oven")), M.takes_colour({**fam("x"), "path": "things/item/fish/flounder"}), M.takes_colour(fam("lancer", cat="Machine"))]
+    check("what takes a colour is known: a material, a colour of the def, an ideogram; an oven keeps the painter's colour; a fish of COLOUR and a mechanoid take the game's", says_ == [True, True, True, False, True, True], str(says_))
 
 
 def built_mod_check():

@@ -44,7 +44,7 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
 - **a-material-keeps-its-colour.** The game multiplies many pictures with a colour: a material, hair, a faction, an ideology. A painting that is darker
   or browner than the game's picture then makes marble look like steel. The build bends the painting, where the tint falls, until its mean colour is
   that of the game's picture times `NEAR`; the grain stays. A thing that has no tint but is known by its colour (a fish, plasteel, medicine) is
-  named in `COLOUR` and gets the same. A thing with a colour of its own is not touched.
+  named in `COLOUR` and gets the same; so does each mechanoid, because a new one is white and an old one, the enemy's, green. A thing with a colour of its own is not touched.
 - **the-black-line-of-the-game-goes-with-its-picture.** The game draws a black silhouette under some things (void metal, a flesh base) as their outline,
   from a picture of its own with the ending `_Outline`. For each painted thing the mod puts a clear picture in its place.
 - **an-expansion-that-is-absent-costs-nothing.** The pictures of an expansion stand in a folder that the game opens only with that expansion.

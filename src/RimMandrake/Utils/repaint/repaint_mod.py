@@ -149,9 +149,10 @@ def size_for(cells: tuple[float, float], sign: bool, old: tuple[int, int], new: 
 
 def takes_colour(f: dict) -> bool:
     """Whether this family must come out in the colour of the game's own picture: the game multiplies the picture with a colour (a material, a hair colour, a faction), so
-    a dark or brown painting gives a wrong material; or COLOUR names it."""
+    a dark or brown painting gives a wrong material; or COLOUR names it; or it is a mechanoid: the new ones are white and the old ones, the enemy's, green, and the painter made
+    both brown."""
     import vanilla_repaint as V
-    return bool(V.tint(f)) or bool(TINTED_BY_GAME.search(f["path"])) or f["path"] in COLOUR
+    return bool(V.tint(f)) or bool(TINTED_BY_GAME.search(f["path"])) or f["path"] in COLOUR or f["cat"] == "Machine"
 
 
 def material(a, where):
