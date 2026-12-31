@@ -9,6 +9,7 @@ surface layer), the landmarks, the names of the regions, and the names of the se
 tile by itself. Neither save that it reads is written, and a new save that is there already is refused.
 The proof of the new save is a load of it and a read of the whole planet (HOW_TO_RUN_A_SITTING.md, "The save of the campaign").
 """
+import argparse
 import os
 import re
 import sys
@@ -76,10 +77,13 @@ def carry(full, small):
     return "".join(out) + full[end:]
 
 
-def main(argv):
-    if len(argv) != 3:
-        raise SystemExit(__doc__)
-    full, small, new = argv
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("full", help="the save of the campaign; it is only read")
+    ap.add_argument("small", help="the save that the Map Table wrote on the small list; it is only read")
+    ap.add_argument("new", help="the new save; one that is there already is refused")
+    a = ap.parse_args(argv)
+    full, small, new = a.full, a.small, a.new
     texts = []
     for p in (full, small):
         with open(p, encoding="utf-8", newline="") as fh:
@@ -93,4 +97,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())

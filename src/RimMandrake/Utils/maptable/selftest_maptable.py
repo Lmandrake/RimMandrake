@@ -832,6 +832,22 @@ def t_the_tour_page_says_the_tour_of_today():
     holds(Tour, "test_the_page_says_the_tour_of_today")
 
 
+def passes(module):
+    """A promise whose tests stand in a file of their own: that file's main() has to pass."""
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
+        failed = __import__(module).main()
+    assert not failed, "; ".join(l for l in said.getvalue().splitlines() if l.startswith("FAIL"))
+
+
+def t_every_mark_is_true_of_its_tile():
+    passes("selftest_needs")
+
+
+def t_the_planet_is_carried_and_all_else_stays():
+    passes("selftest_carry")
+
+
 def main():
     bad = 0
     for t in (t_an_edit_shows_at_once_and_keeps_his_words, t_undo_gives_the_first_planet_back, t_undo_never_eats_a_later_edit,
@@ -840,7 +856,7 @@ def main():
               t_no_click_no_write, t_the_base_save_is_never_written, t_the_copy_keeps_its_areas, t_a_broken_ruling_is_named_with_its_tile,
               t_a_ruling_without_a_planted_fault_is_refused, t_a_check_that_throws_is_not_a_pass, t_a_river_edit_leaves_a_river_that_flows,
               t_the_river_of_the_globe_is_on_the_map, t_the_heat_follows_the_height, t_each_stop_can_be_shown_and_done,
-              t_the_tour_page_says_the_tour_of_today):
+              t_the_tour_page_says_the_tour_of_today, t_every_mark_is_true_of_its_tile, t_the_planet_is_carried_and_all_else_stays):
         try:
             t()
             print("ok   %s" % t.__name__)
@@ -857,7 +873,7 @@ def main():
                 except AssertionError as e:
                     bad += 1
                     print("FAIL %s" % e)
-    print("%s: 19 promises and %d other tests" % ("%d FAILED" % bad if bad else "all passed", rest))
+    print("%s: 21 promises and %d other tests" % ("%d FAILED" % bad if bad else "all passed", rest))
     return 1 if bad else 0
 
 
