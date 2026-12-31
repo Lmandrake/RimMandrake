@@ -149,7 +149,7 @@ Breadth pictures (variety only, never the model of the canon check):
 - `breadth/wookieepedia_father_old_and_fat.webp` — drawing, *Labor Pains* (Legends); The only old Rodian picture found, 290 by 320 pixels: sagging jowls, bristles at the jaw, long ragged spines, heavy hooded lids; 290x320; file `FatRodian.jpg` — https://static.wikia.nocookie.net/starwars/images/9/9c/FatRodian.jpg/revision/latest?cb=20090326044921
 
 ## ruling
-(empty — owner has not reviewed this race yet)
+The user reviewed this people on 2026-12-31. His rulings stand in the two sections below, and above every picture that shows lids (Wald, Gork, Zotti) or coloured eyes. The eye is a plain glossy sphere with one fixed highlight: no pupil, no iris, no glance, no lid, no brow that cuts the sphere.
 
 ## The user's rulings of Dec 31 2026 (they stand above canon pictures that differ)
 
