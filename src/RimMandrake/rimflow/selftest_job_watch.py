@@ -450,6 +450,9 @@ def t_only_a_process_that_stood_at_the_last_look_shows_work(self):
     self.assertEqual(after(*idle[:4], {"9:1": 5.0, "10:2": 200.0})["kind"], "WAIT HANGS", "a new process is compared with nothing")
     self.assertEqual(after(*idle[:4], {"9:2": 200.0})["kind"], "WAIT HANGS", "the same number, another process")
     self.assertEqual(after({"9:1": 5.0})["kind"], "WAIT", "one reading compares with nothing: the silence is counted from it")
+    self.assertEqual(after(*idle[:2])["kind"], "WAIT", "5 min after the first reading is still under the hang line")
+    self.assertEqual(after(*idle[:3])["kind"], "WAIT", "10 min after the first reading is still under the hang line")
+    self.assertEqual(after(*idle[:4])["kind"], "WAIT HANGS", "15 min after the first reading crosses the hang line")
 
 
 def t_unread_processor_time_is_not_no_work(self):
@@ -647,13 +650,14 @@ def t_a_dead_away_service_starts_again(self):
     ran = []
     W.real_fx(lambda a, *r, **k: ran.append(a) or subprocess.CompletedProcess(a, 0, "", ""))["start"](W.AWAY)
     self.assertEqual((ran[0][0], "systemctl --user start rm-art-away.service" in ran[0][-1]), ("ssh", True), "it starts on Guardian")
-    seen = {"art guardian": NOW - 600}
+    seen = {"art guardian": NOW - 600, "art stopped": NOW - 600}
     W.write_json(os.path.join(self.d, "seen.json"), seen)
 
     def blind():
         raise OSError("Guardian did not answer")
     r = W.tick(NOW, self.fx(away=blind, art=lambda: dict(ART, pending=5, daemon="failed")), self.d)
     self.assertEqual(list(r["blind"]), ["the drawing on Guardian"], "the daemon on Archmagi is still looked at")
+    self.assertEqual(self.started, ["rm-artpiped.service"], "a blind Guardian never hides Archmagi's dead daemon")
 
 
 OLD_ROW = b'{"key": "OLD", "kind": "WAIT", "run": "r", "act": "TOLD", "text": "t", "at": 1798000000}'
