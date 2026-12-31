@@ -195,6 +195,8 @@ def t_a_wait_on_a_held_game_is_named_once(self):
     a, = W.wait_cases(self.run_of(sits), NOW, {})
     b, = W.wait_cases(self.run_of(sits), NOW + 3600, {})
     self.assertEqual((a["kind"], a["key"]), ("WAIT", b["key"]))
+    later, = W.wait_cases(self.run_of([(NOW - 900, NOW - 700, "ls")] + sits), NOW, {})
+    self.assertEqual(later["key"], a["key"], "a later long command of the same session adds no second row")
     self.assertEqual(self.kinds(sits, holds=False), [])
     self.assertEqual(self.kinds([]), [], "its turn has ended and its script works on: the session waits for nothing")
     self.assertEqual(self.kinds([(NOW - 599, None, "until x")]), [])
@@ -410,6 +412,15 @@ def t_an_unsure_sleep_is_never_ended(self):
     c["began"] -= 4000                       # the call is an hour older than this shell: another call's sleep
     self.assertIsNone(W.end_sleep(s, c, time.time()))
     self.assertIsNone(root.poll())
+
+
+def t_a_sleep_of_another_call_is_never_ended(self):
+    """The shell is far younger than the call, and the call's sleep is not over: the matching sleep is another call's."""
+    root = self.stage("sleep 7350; echo x")
+    s, c = self.sleep_case(root, "sleep 7350; echo x")
+    got = W.end_sleep(s, dict(c, began=c["began"] - 4000), time.time())
+    self.assertEqual(got and got["act"], "TOLD")
+    self.assertIsNone(root.poll(), "the sleep goes on")
 
 
 def t_an_empty_art_queue_names_its_stopped_feeder(self):
@@ -1062,6 +1073,7 @@ def main():
               t_a_long_sleep_ends_and_the_run_lives,
               t_each_long_sleep_of_one_command_ends,
               t_an_unsure_sleep_is_never_ended,
+              t_a_sleep_of_another_call_is_never_ended,
               t_an_empty_art_queue_names_its_stopped_feeder,
               t_a_lost_record_is_named,
               t_a_filled_queue_starts_the_clock_again,
