@@ -345,9 +345,17 @@ def text(got):
     return "\n".join(out)
 
 
+# budget: danger=a hung gate holds the check, which then says nothing; longest=0.46s (ten asks, four of them read Codex's meter,
+# budget: 2026-12-30); evidence=a cut ask is a gate that gave no answer, and the check names it
+DOOR_S = 60
+
+
 def door(a, kind):
     """The gate as a launcher asks it: `./acct can-use <a> --kind <kind>`, in a process of its own. -> (exit, its words)."""
-    r = subprocess.run([sys.executable, str(HERE / "account_plan.py"), "can-use", a, "--kind", kind], capture_output=True, text=True)
+    try:
+        r = subprocess.run([sys.executable, str(HERE / "account_plan.py"), "can-use", a, "--kind", kind], capture_output=True, text=True, timeout=DOOR_S)
+    except subprocess.TimeoutExpired:
+        return 124, "no answer in %d s" % DOOR_S
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
@@ -366,7 +374,7 @@ def unshown(got, plan, ask=door):
             if rc == AP.NO and not any(k in r.get("refuses", ()) and r.get("sign") for r in rows):
                 out.append("%s, %s work: the gate says \"%s\" and no limit shows it" % (a, k, said))
             elif rc not in (AP.OK, AP.NO, AP.COULD_NOT_LOOK):
-                out.append("%s, %s work: the gate gave no answer (exit %d: %s)" % (a, k, rc, said[-200:]))
+                out.append("%s, %s work: the gate gave no answer (exit %d: %s)" % (a, k, rc, " ".join(said.split())))
     return out
 
 

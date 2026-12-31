@@ -16,6 +16,7 @@ The holds are the live switches of the control store on anything but `all` (thos
 every(plan, now) -> {"machines": {name: {"limits": [limit], "could_not_look": [cause]}}, "holds": {"rows": [limit], "could_not_look": why or None}}
 A limit has the fields of account_limits.limit. Exit 0; 2 when a gate here could not look.
 """
+import argparse
 import json
 import os
 import subprocess
@@ -91,8 +92,8 @@ def ask_machine(alias, run=subprocess.run):
         got = json.loads(p.stdout)
         return {"limits": list(got["limits"]), "could_not_look": list(got["could_not_look"])}
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e:
-        said = " ".join(p.stderr.split())[-200:] if "p" in locals() else ""
-        return {"limits": [], "could_not_look": ["it did not answer (%s: %s)%s" % (type(e).__name__, " ".join(str(e).split())[:200], " " + said if said else "")]}
+        said = " ".join(p.stderr.split()) if "p" in locals() else ""
+        return {"limits": [], "could_not_look": ["it did not answer (%s: %s)%s" % (type(e).__name__, " ".join(str(e).split()), " " + said if said else "")]}
 
 
 def filler(now, ok=None):
@@ -144,8 +145,11 @@ def every(plan, now=None, ask=ask_machine):
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="what this machine refuses to start now")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
     got = here()
-    if "--json" in sys.argv[1:]:
+    if a.json:
         print(json.dumps(got))
     else:
         for r in got["limits"]:
