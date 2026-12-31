@@ -265,7 +265,7 @@ def collar_tip():
         for b in ("Male", "Female", "Thin", "Fat", "Hulk"):
             path = f"{root}Things/Pawn/Humanlike/Apparel/ShirtButton/ShirtButton_{b}_east"
             if not there(GAME, path): continue
-            a = np.asarray(get(GAME, path)).copy(); beyond = tip(a[..., 3] > 60)
+            a = np.asarray(get(GAME, path)).copy(); beyond = tip(a[..., 3] > 60) & ~N.binary_dilation(body_mask(b, "east", "OnPainted" in root), iterations=5)
             if beyond.sum() < 20: continue                                          # done before
             a[beyond] = 0; yield GAME, path, Image.fromarray(a, "RGBA")
 
