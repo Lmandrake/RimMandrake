@@ -98,7 +98,8 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   helpers and Windows user environment have no `RM_DATA_ROOT`: there every python.exe live check died `RmDataRootUnset`
   on a free Steve1 (measured 2026-11-28). When no root resolves, CMD runs as before.
 - **his-hold-refuses-with-exit-3.** `pipe off game:<g>`, his OWNER lock (live, or with its process gone, which a query
-  cannot measure) each make `query` or `claim` exit 3 by name.
+  cannot measure) each make `query` or `claim` exit 3 by name. A free game that a walk of the user stands on makes `query`
+  exit 3 too (the walk keep: `design/specs/2026-12-14-game-kept-for-its-run/boundary.md`).
   `claim` or `run --despite-hold WHY` with a nonempty reason passes the pipe hold, reports the hold and the reason on stderr,
   and leaves the switch set. A successful claim still records the driver for `query` to name. Another live driver's
   lock, his OWNER lock, and an unreadable control store still refuse the claim or run. `claim` or `run --with-owner WORDS`

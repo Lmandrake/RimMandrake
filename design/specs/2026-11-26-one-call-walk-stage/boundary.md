@@ -145,6 +145,10 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   `pipe off` switch set, and releases the driver lock when done. Without `--despite-hold` or with a blank reason it
   still refuses (exit 75, naming `--despite-hold` when none was passed); another live driver's lock, his OWNER driver
   lock and an unreadable control store still refuse even with `--despite-hold`.
+- **a-staged-walk-leaves-the-game-held.** Before `walk_stage.py` prints READY and its lock frees, it holds the game for the
+  user (`pipe off game:<name>`) when no hold stands, so no queued run takes the game that the staged walk stands on; a
+  hold that stands is left as it is, `accept` leaves none, and a game that cannot be held or read is NOT READY. Why: the
+  Jawa walk on ArchSmall was lost to a queued run between two holds (2026-12-31 3:20 PM PST).
 - **a-rebuild-child-shares-the-bridge-lineage.** `bridge_phase` exports `RM_BRIDGE_LINEAGE`
   (`bridge_concurrency_guard.export_lineage`) before connecting RimBridge, so a rebuild script spawned by `_rebuild`
   shares the parent's lineage and `bridge_concurrency_guard.refuse_if_foreign_activity` (called by

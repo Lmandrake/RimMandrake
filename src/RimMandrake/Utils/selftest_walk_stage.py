@@ -131,6 +131,7 @@ def t_a_rebuild_runs_on_the_named_game():
             patch.object(W, "userdata", return_value=directory),
             patch.object(W, "_win", side_effect=str),
             patch.object(W, "guard_off", return_value="offline guard"),
+            patch.object(W, "hold_for_walk", return_value="offline hold"),
             patch.object(W.Run, "phase", return_value={"ok": True, "save": "WALK_REBUILT"}) as phase,
         ):
             why = "the user's walk"
@@ -791,6 +792,45 @@ def t_a_stale_test_now_is_named():
 def t_the_ready_line_counts_the_labels():
     part = W.labels_part(9, ["note: x"], "TEST NOW is stale: M changed in abc1234")
     check("the_ready_line_counts_the_labels", "labels 9 placed" in part and "abc1234" in part, part)
+
+
+def t_a_staged_walk_leaves_the_game_held():
+    # The Jawa walk, 2026-12-31 3:20 PM PST: the staged game was free for a moment and a queued run took it. At READY the
+    # lock frees, so the hold must stand before that; an acceptance leaves none; a hold of the user's is left as it is.
+    import control
+    with tempfile.TemporaryDirectory(prefix="st_walk_stage_stands_") as d:
+        db = os.path.join(d, "control.db")
+        cfg = os.path.join(d, "fixture.json")
+        with open(cfg, "w", encoding="utf-8") as f:
+            json.dump({"save": "WALK", "stations": [{"name": "a", "rect": [1, 1, 1, 1]}]}, f)
+        env = {"RM_HOST": "archmagi", W.AIMED_ENV: "a", W.HELD_ENV: "1", "RM_CONTROL_DB": db, "RM_UNDER_SELFTEST": "1",
+               "RIMFLOW_LEDGER": os.path.join(d, "events.jsonl"),
+               W.LIST_ENV: json.dumps({"want": LIST, "spec": {"tier": "t"}, "rows": []})}
+        at_guard = []
+
+        def stage(extra=None):
+            at_guard.clear()
+            with (patch.dict(os.environ, dict(env, **(extra or {}))), patch.object(W.Run, "deploy"),
+                  patch.object(W.Run, "game_up"), patch.object(W.Run, "stage", return_value={"ok": True, "save": "WALK"}),
+                  patch.object(W, "guard_off", side_effect=lambda g: at_guard.append(control.game_held(g)) or "guard"),
+                  patch.object(control, "_guard_pause", return_value=""), patch.object(W, "_win", side_effect=str),
+                  contextlib.redirect_stdout(io.StringIO()) as out):
+                rc = W.main(["M", "--game", "ArchBig", "--config", cfg, "--out", os.path.join(d, "out")])
+            return rc, out.getvalue()
+
+        control.init(db)
+        rc, text = stage({getattr(W, "ACCEPT_ENV", "RM_WALK_STAGE_ACCEPT"): "1"})
+        check("an_acceptance_leaves_no_hold", rc == W.EX_OK and control.game_held("a", p=db) is None, text)
+        rc, text = stage()
+        check("a_staged_walk_leaves_the_game_held",
+              rc == W.EX_OK and at_guard and "walk of M" in str(at_guard[0]) and control.game_held("a", p=db), text)
+        control.switch("game:a", False, "over", p=db)
+        control.switch("game:a", True, "the user's own words", p=db)
+        rc, text = stage()
+        check("a_standing_hold_is_left_as_it_is",
+              rc == W.EX_OK and "the user's own words" in control.game_held("a", p=db), text)
+        rc, text = stage({"RM_CONTROL_DB": d})
+        check("a_game_that_cannot_be_held_is_not_ready", rc == W.EX_BLIND and "NOT READY" in text and "hold" in text, text)
 
 
 def t_despite_hold_stages_under_a_pipe_hold():
@@ -1791,7 +1831,7 @@ def main():
               t_a_label_size_is_tiny_small_or_medium,
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
-              t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
+              t_a_staged_walk_leaves_the_game_held, t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
               t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded,
               t_captures_hide_labels_and_restore_them, t_a_load_exception_stops_before_captures, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp,
               t_a_rebuild_child_shares_the_bridge_lineage,

@@ -23,6 +23,10 @@ an old-style release frees it.
                          A wait that ends with no game says NOT YOURS last and keeps its place for the same job's next wait
     game_lock.py release ArchBig|ArchSmall [--force WHY]      release what this process tree holds
     game_lock.py run     ArchBig|ArchSmall --for "<what>" [--seat S] [--despite-hold WHY] -- CMD [ARGS...]  hold for CMD's life
+    game_lock.py keep    <Game> --walk --attempt <walk id> --for "<what>"   a walk of the user stands on it (or is staged there): no run
+                         takes it, held or not, until `--unkeep` with the same id or 12 h
+    game_lock.py run     <Game> --seat OWNER --hand-over ... -- CMD   his walk takes over the hold of the caller (its set-up) in one
+                         write, with no moment in which the game is free (page 2026-12-14-game-kept-for-its-run)
     game_lock.py mine    ArchBig|ArchSmall              0 this process drives it, 1 it does not, 2 could not look
     game_lock.py more-time <Game> --min <N> --why "<what is left>"   the holder of a hold past the time of its --for words
                          ("about 50 min") states a new one (page design/specs/2026-12-23-hold-past-its-time/boundary.md)
@@ -358,6 +362,10 @@ def query(g, pipe=True, path=None, fresh=True):
         if kept.get("attempt"):
             r["kept_for_run"] = kept.get("unit") or kept["attempt"]
             r["kept_mine"] = kept["attempt"] == driver_lock.my_attempt()
+            if kept.get("walk"):            # a game that his walk stands on is not free, although nobody drives it
+                r["his_walk"] = kept["attempt"]
+                if r["state"] == "FREE" and not r["kept_mine"]:
+                    r.update(state="HIS_HOLD", code=EX_HIS)
     if hold:
         r["pipe_hold"] = hold
         if r["code"] in (EX_FREE, EX_HELD):
@@ -418,6 +426,8 @@ def line(r):
         out = "%s: COULD NOT LOOK: %s" % (n, r.get("cause"))
     elif st == "HIS_HOLD":
         parts = []
+        if r.get("his_walk") and not r.get("owner_hold"):
+            parts.append(driver_lock._walk_words(r["kept_for"]))
         if r.get("owner_hold"):
             parts.append("his OWNER hold, %s; %s" % (who, r.get("note")))
         elif r.get("seat"):
@@ -433,7 +443,10 @@ def line(r):
         out = "%s: FREE%s" % (n, " (%s)" % r["note"] if r.get("note") else "")
     if r.get("link"):
         out += "; " + r["link"]
-    if r.get("kept_for", {}).get("attempt"):
+    if r.get("his_walk"):
+        out += "" if st == "HIS_HOLD" and not r.get("owner_hold") else "; kept for %s until %s" % (
+            driver_lock._keep_who(r["kept_for"]), time.strftime("%H:%M %Z", time.localtime(r["kept_for"]["until"])))
+    elif r.get("kept_for", {}).get("attempt"):
         out += "; kept for %s (%s) until %s: a launch chose it for that run" % (
             driver_lock._keep_who(r["kept_for"]), r["kept_for"].get("purpose") or "-",
             time.strftime("%H:%M %Z", time.localtime(r["kept_for"]["until"])))
@@ -505,13 +518,15 @@ def _admission(g, purpose, seat, despite, with_owner):
 
 
 def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=None, with_owner=None,
-          for_mod=None, ticket=None, companion=False, despite_companion=None):
+          for_mod=None, ticket=None, companion=False, despite_companion=None, hand_over=False):
     """Take game g for `identity` (default: this process tree's owner, the window or run; driver_lock.owner_pid).
     -> {ok, code, line, ...}. His rules are read, not re-invented: `pipe off game:<g>`, his OWNER hold (measured by
     host_guard's owner gate, owner_interaction). A flyer's flight is claimed like any other work (owner ruling 2026-12-19).
     with_owner: his words that he is present (a scene's `--with-owner`). His own sitting passes the pipe hold that
-    guards his look; the words go on the lock's purpose. His
-    OWNER lock, another live driver and an unreadable store still refuse.
+    guards his look, and the keep of a launch or a deploy; the words go on the lock's purpose. His
+    OWNER lock, his walk that stands on the game, another live driver and an unreadable store still refuse.
+    hand_over: a hold of this process tree passes to `identity` in one write (driver_lock.hand_over), so no waiter finds the
+    game free between his walk's set-up and his walk. With no hold of the caller's it is a claim like any other.
     for_mod: the mod this take is for (else the run's RM_CONTROL_MOD): a game that a deploy kept for another mod's visit
     is refused (driver_lock.reserve), as a held one is.
     ticket: the id of this caller's own place in the game's wait queue (game_wait); a fresh take is refused while a live
@@ -542,6 +557,11 @@ def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=N
     # a far caller (game_wait.far_claims, far_verb) names itself: its process is in no tree of this machine
     named = bool(cur) and identity is not None and driver_lock.same_process(identity, cur.get("identity"))
     if cur and (inherited or named or in_my_tree(cur.get("identity"), cur)) and driver_lock._alive(cur)[0]:
+        if hand_over and identity is not None and not named:
+            r = driver_lock.hand_over(path, cur["identity"], seat, purpose, identity)
+            return _res(r["ok"], EX_FREE if r["ok"] else EX_BLIND, g, "HANDED OVER by %s (%s) to %s, gen %s, for: %s" % (
+                cur.get("seat"), cur.get("purpose"), seat, r["generation"], purpose) if r["ok"] else
+                "NOT HANDED OVER: %s; nothing changed" % r["why"], generation=r.get("generation"))
         if identity is None or driver_lock.same_process(identity, cur.get("identity")):
             driver_lock.heartbeat(path, cur["identity"])
         return _res(True, EX_FREE, g, "already held by this process tree (%s pid %s, gen %s)" % (
@@ -575,7 +595,7 @@ def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=N
                         "all`)" % why)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     r = _host_guard().acquire(seat, purpose, force=force, identity=identity or driver_lock.my_identity(), path=path,
-                              for_mod=for_mod)
+                              for_mod=for_mod, his_words=bool(with_owner))
     if r.get("ok"):
         return _res(True, EX_FREE, g, "CLAIMED by %s, gen %s, for: %s%s" % (
             seat, r.get("generation"), purpose, " (broke a dead or forced holder)" if r.get("broke") else ""),
@@ -596,10 +616,10 @@ def reserve(g, mod, purpose, unit=None, path=None):
     return driver_lock.reserve(path, mod, purpose, unit=unit)
 
 
-def keep(g, attempt, purpose, mod=None, unit=None, keeper=None, path=None):
+def keep(g, attempt, purpose, mod=None, unit=None, keeper=None, path=None, walk=False):
     """Keep game g for launch `attempt` until its run takes it (driver_lock.keep_for_run): what every launch that chose a
     game writes before its run exists. -> {ok, code, line}; never raises (a keep that cannot be written is said; the
-    launch goes on as before)."""
+    launch goes on as before). walk: `attempt` is a walk of the user, and the keep is driver_lock.keep_for_walk's."""
     try:
         g = check_game(g)
         path = path or lock_path(g)
@@ -608,13 +628,18 @@ def keep(g, attempt, purpose, mod=None, unit=None, keeper=None, path=None):
     if not path:
         return _res(False, EX_BLIND, g, "NOT KEPT: no lock path on this machine")
     try:
-        ok, rec = driver_lock.keep_for_run(path, attempt, purpose, mod=mod, unit=unit, keeper=keeper)
+        if walk:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            ok, rec = driver_lock.keep_for_walk(path, attempt, purpose)
+        else:
+            ok, rec = driver_lock.keep_for_run(path, attempt, purpose, mod=mod, unit=unit, keeper=keeper)
     except OSError as e:
         return _res(False, EX_BLIND, g, "NOT KEPT: %s" % e)
     if not ok:
         return _res(False, EX_HELD, g, "NOT KEPT: %s" % rec)
-    return _res(True, EX_FREE, g, "KEPT for %s until %s" % (
-        driver_lock._keep_who(rec), time.strftime("%H:%M %Z", time.localtime(rec["until"]))), kept=rec)
+    return _res(True, EX_FREE, g, "KEPT for %s until %s%s" % (
+        driver_lock._keep_who(rec), time.strftime("%H:%M %Z", time.localtime(rec["until"])),
+        "; the keep for %s gave way" % rec["gave_way"] if rec.get("gave_way") else ""), kept=rec)
 
 
 def unkeep(g, attempt, path=None):
@@ -727,18 +752,20 @@ def give_back(g, mod=None, why=None, path=None):
                     "the game until the judge decides; nothing changed" % (
                         look.get("mod"), look.get("scene"), time.strftime("%H:%M %Z", time.localtime(look.get("at")))))
     kept = driver_lock.reservation(path)
-    other = kept if kept and not kept["expired"] and kept.get("mod") != mod else None
+    other = kept if kept and not kept["expired"] and (kept.get("walk") or kept.get("mod") != mod) else None
     rec = None if other else driver_lock.reserve(path, mod, "give-back: %s" % (why or "-"),
                                                  unit=os.environ.get("RM_ROLE_UNIT"))
+    if rec and rec.get("walk"):         # his walk was staged there since the look above
+        other, rec = rec, None
     r = release(g, path=path)
     if not r["ok"]:
         if rec:
             driver_lock.unreserve(path, mod)
         return _res(False, r["code"], g, "NOT GIVEN BACK: %s" % r["line"].split(": ", 1)[-1])
     if other:
-        return _res(True, EX_FREE, g, "GIVEN BACK: released; it stays kept for %s's visit until %s (a deploy kept it), "
+        return _res(True, EX_FREE, g, "GIVEN BACK: released; it stays kept for %s until %s, "
                     "so take another free game for the rerun" % (
-                        other["mod"], time.strftime("%H:%M %Z", time.localtime(other["until"]))))
+                        driver_lock._keep_who(other), time.strftime("%H:%M %Z", time.localtime(other["until"]))))
     return _res(True, EX_FREE, g, "GIVEN BACK: released and kept for %s until %s; take it again with `%s`" % (
         mod, time.strftime("%H:%M %Z", time.localtime(rec["until"])), TAKE_BACK % (name, mod)))
 
@@ -848,10 +875,11 @@ def _data_root(env):
 
 
 def run(g, purpose, cmd, seat=None, force=None, with_owner=None, despite=None, companion=False,
-        despite_companion=None):
+        despite_companion=None, hand_over=False):
     """Hold game g for CMD's life: the holder is THIS process, so the lock frees when CMD ends however it ends (exit,
     crash, SIGTERM or SIGINT forwarded and then released; SIGKILL of this process: its process is gone, so the game
-    reads FREE at once). Children inherit the take (RM_HOST_GUARD_GEN). -> CMD's exit code, or a refusal's."""
+    reads FREE at once). Children inherit the take (RM_HOST_GUARD_GEN). -> CMD's exit code, or a refusal's.
+    hand_over: this process takes the caller's hold over (claim); when CMD ends, a hold that was handed on is left alone."""
     g = check_game(g)
     me = _host_guard().self_identity()
     path = lock_path(g)
@@ -876,14 +904,14 @@ def run(g, purpose, cmd, seat=None, force=None, with_owner=None, despite=None, c
     try:
         inherited = None
         inherited_game = os.environ.get(GAME_ENV, "").strip().lower()
-        if path and os.environ.get(GEN_ENV) and inherited_game == g:
+        if path and os.environ.get(GEN_ENV) and inherited_game == g and not hand_over:
             cur, _p = driver_lock._read(path)
             if (cur and cur.get("seat") != "OWNER" and str(cur.get("generation")) == os.environ[GEN_ENV]
                     and driver_lock._alive(cur)[0]):
                 inherited = cur.get("generation")
         if inherited is None:
             r = claim(g, purpose, seat=seat, force=force, identity=me, despite=despite, with_owner=with_owner,
-                      companion=companion, despite_companion=despite_companion)
+                      companion=companion, despite_companion=despite_companion, hand_over=hand_over)
             if not r["ok"]:
                 sys.stderr.write(r["line"] + "\n")
                 return r["code"]
@@ -948,7 +976,11 @@ def run(g, purpose, cmd, seat=None, force=None, with_owner=None, despite=None, c
         return rc if rc >= 0 else 128 - rc
     finally:
         try:
-            if release_ours and path:
+            now = driver_lock._read(path)[0] if release_ours and path else None
+            if now and not driver_lock.same_process(now.get("identity"), me):
+                sys.stderr.write("%s: this hold was handed on: %s has the game, for: %s\n" % (
+                    game_names.show(g), now.get("seat"), now.get("purpose")))
+            elif release_ours and path:
                 far = _far_stop(g)
                 driver_lock.release(path, seat or default_seat(), me)
                 if far:
@@ -1147,6 +1179,8 @@ def main(argv=None):
     kp.add_argument("--attempt", required=True, help="the launch attempt (the run's RM_ATTEMPT_ID)")
     kp.add_argument("--for", dest="purpose", required=True)
     kp.add_argument("--mod", default=None)
+    kp.add_argument("--walk", action="store_true", help="the attempt is a walk of the user: the keep stands over every run's, "
+                    "refuses every run while the walk stands there, and lasts 12 h")
     kp.add_argument("--unkeep", action="store_true", help="drop that attempt's keep (its launch failed)")
     kp.add_argument("--json", action="store_true")
     for name in ("claim", "release", "run", "wait"):
@@ -1168,6 +1202,9 @@ def main(argv=None):
             s.add_argument("--poll", type=float, default=_wait().POLL_S, help="seconds between looks at this machine's games")
             s.add_argument("--far-poll", dest="far_poll", type=float, default=_wait().FAR_POLL_S,
                            help="seconds between looks at the other machine's games (one ssh)")
+        if name == "run":
+            s.add_argument("--hand-over", dest="hand_over", action="store_true", help="with --seat OWNER: his walk takes over the "
+                           "hold of the caller's own process tree in one write")
         if name != "release":
             s.add_argument("--for", dest="purpose", required=True)
             s.add_argument("--with-owner", dest="with_owner", metavar="WORDS", default=None,
@@ -1235,7 +1272,7 @@ def main(argv=None):
             gone = unkeep(a.game, a.attempt)
             r = _res(True, EX_FREE, check_game(a.game), "UNKEPT" if gone else "no keep of that attempt")
         else:
-            r = keep(a.game, a.attempt, a.purpose, mod=a.mod)
+            r = keep(a.game, a.attempt, a.purpose, mod=a.mod, walk=a.walk)
         _emit(r, a.json)
         return r["code"]
     if a.cmd in ("give-back", "take-back"):
@@ -1244,8 +1281,10 @@ def main(argv=None):
         return r["code"]
     if not cmd:
         ap.error("run needs a command after --")
+    if a.hand_over and (a.seat or "").upper() != "OWNER":
+        ap.error("--hand-over gives a set-up's hold to a walk of the user: it needs --seat OWNER")
     return run(a.game, a.purpose, cmd, seat=a.seat, force=a.force, with_owner=a.with_owner, despite=a.despite,
-               companion=True, despite_companion=a.despite_companion)
+               companion=True, despite_companion=a.despite_companion, hand_over=a.hand_over)
 
 
 if __name__ == "__main__":

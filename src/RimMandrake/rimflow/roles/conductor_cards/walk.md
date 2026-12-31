@@ -7,7 +7,7 @@ Rules: `CLAUDE.md` §Mod development runs on small lists and §There are several
 - Read the item's successors and the user's later notes. When one replaces the look, build it first. Never show an
   old build.
 - Hold the game with the walk save: `./pipe off game:ArchBig --why "the user's walk"` (or `game:ArchSmall`). The hold
-  outlasts your bridge hold; other runs take the free game.
+  outlasts your bridge hold; other runs take the free game. `walk_stage.py` writes this hold at READY when none stands.
 - A held game has no background launch guard; it returns at `./pipe on game:<name>` or OWNER hold release.
 - A held game is heard once its window is in front, its music never; it is silent again at the same release and at every start.
   Read it with `python3 src/RimMandrake/Utils/launch_behind.py sound <game>`. Enforced by: `launch_behind.py`, `selftest_launch_behind.py`.

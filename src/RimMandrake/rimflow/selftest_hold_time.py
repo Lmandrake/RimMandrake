@@ -117,7 +117,7 @@ def t_a_hold_that_named_no_time_says_so():
     pid = held("bars 1 to 13", 300)
     out = gl("query", "Steve3", pid=someone())[1]
     check("no time named" in out and "left" not in out and "over" not in out, "query says no time named", out)
-    check("OVER" not in gl("query", "Steve3", pid=pid)[2], "and its holder is told nothing")
+    check("YOUR HOLD IS" not in gl("query", "Steve3", pid=pid)[2], "and its holder is told nothing")
 
 
 def t_the_holder_is_told_at_its_next_use_of_the_lock_and_of_the_bridge():
@@ -129,12 +129,12 @@ def t_the_holder_is_told_at_its_next_use_of_the_lock_and_of_the_bridge():
         check(all(w in err for w in want), "%s tells the holder" % " ".join(verb[:2]), err)
     err = client(pid)
     check(all(w in err for w in want), "the bridge client tells the holder", err)
-    check("OVER" not in client(pid), "its next call within 10 minutes does not repeat it")
+    check("YOUR HOLD IS" not in client(pid), "its next call within 10 minutes does not repeat it")
     os.utime(LOCK + ".told", (time.time() - 700,) * 2)
-    check("OVER" in client(pid), "a call after 10 minutes says it again")
+    check("YOUR HOLD IS" in client(pid), "a call after 10 minutes says it again")
     os.remove(LOCK + ".told")
     other = someone()
-    check("OVER" not in gl("query", "Steve3", pid=other)[2] + client(other), "another run is not told that the hold is its own")
+    check("YOUR HOLD IS" not in gl("query", "Steve3", pid=other)[2] + client(other), "another run is not told that the hold is its own")
     check(len(os.listdir(LOCK + ".queue")) == 1, "the waiter keeps its place through all of it", os.listdir(LOCK + ".queue"))
     p.terminate()
     p.wait()

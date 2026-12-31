@@ -41,6 +41,8 @@ The steps, each timed and printed as one `step` line:
   capture   one picture per station of walk_stage.json, into the capture folder. The quiet reading of every map
             (site_watch.py, the config's `declared` list) is taken with them: a hostile, a lord, a fire or a downed
             colonist that nobody declared is NOT READY.
+  hold      `pipe off game:<name>` when no hold stands yet, written while this process still holds the lock: no queued run
+            takes the game that the staged walk stands on. `./pipe on game:<name>` ends it after the walk.
   exception the first exception of the session (jawa/first_exception, armed before the load of the kept save; a rebuild
             re-arms it at its own load step) and of Player.log after a
             launch. One exception is not READY.
@@ -1110,6 +1112,7 @@ def _a_log():
 
 AIMED_ENV = "RM_WALK_STAGE_AIMED"
 LIST_ENV = "RM_WALK_STAGE_LIST"
+ACCEPT_ENV = "RM_WALK_STAGE_ACCEPT"     # an acceptance stages for a program, not for the user: no hold is left behind
 
 
 def stage_main(a):
@@ -1180,6 +1183,8 @@ def stage_main(a):
         R.deploy()
         R.game_up()
         r = R.stage(cfg)
+        if os.environ.get(ACCEPT_ENV) != "1":
+            R.row("hold", hold_for_walk(letter, a.mod))
         guard = guard_off(letter)
     except Stop as e:
         fe = (getattr(R, "phase_result", None) or {}).get("first_exception")
@@ -1199,6 +1204,28 @@ def stage_main(a):
         a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk),
         labels_part(r.get("labels") or 0, R.notes, R.stale), total, guard), flush=True)
     return EX_OK
+
+
+def hold_for_walk(letter, mod):
+    """The staged walk stands when this process ends, so the game is held for the user (`pipe off game:<name>`) before the
+    game's lock frees: with no hold, the next queued run took the game and its mods replaced the walk (the Jawa walk on
+    ArchSmall, 2026-12-31 3:20 PM PST). A hold that stands already (walk.md asks for it before the staging) is left as it
+    is. -> the words of the step line; Stop when the game cannot be read or held."""
+    import control
+    import game_names
+    try:
+        held = control.game_held(letter)
+        if held is None:
+            p = subprocess.run([os.path.join(REPO, "pipe"), "off", "game:" + game_names.show(letter), "--why",
+                                "the user's walk of %s stands there, staged by walk_stage.py" % mod, "--until", "the walk ends"],
+                               cwd=REPO, capture_output=True, text=True, timeout=STEP_S)
+            if p.returncode != 0 or control.game_held(letter) is None:
+                raise Stop("hold", "the staged game is not held for the user (exit %d): %s" % (
+                    p.returncode, _one_line(p.stderr or p.stdout)))
+            return "held for the user's walk: no queued run takes it before `./pipe on game:%s`" % game_names.show(letter)
+    except (control.Unreadable, OSError, subprocess.SubprocessError) as e:
+        raise Stop("hold", "could not hold the staged game for the user: %s" % _one_line(e), EX_BLIND)
+    return "already held: %s" % _one_line(held)
 
 
 def guard_off(letter, pause=None):
@@ -1625,6 +1652,7 @@ def accept_main(a):
     """The item's acceptance on a free game: a planted missing mod is refused by name; the real run is READY; then a
     fresh bridge read shows the save loaded, paused and 0 hostiles; a capture file per station; no model process."""
     import tempfile
+    os.environ[ACCEPT_ENV] = "1"
     rec = {"mod": a.mod, "game": a.game, "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
     import small_list as SL
     spec = SL.load_spec(REPO, a.mod)

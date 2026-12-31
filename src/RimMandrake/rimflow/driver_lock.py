@@ -588,13 +588,70 @@ def reservation(path, now=None):
 def reserve(path, mod, purpose, unit=None, ttl=None, now=None, attempt=None, keeper=None):
     """Keep the game of lock `path` for `mod`'s visit until `ttl` (RESERVE_S) from now. Written by a deploy while it still
     holds the lock, so the game is never free and unreserved between the deploy and its visit. attempt: a run keep
-    (keep_for_run), for that one launch attempt only. -> the record."""
+    (keep_for_run), for that one launch attempt only. -> the record; a standing walk keep of another (keep_for_walk) is
+    never written over: then that record comes back."""
     at = now if now is not None else time.time()
     body = {"mod": mod, "purpose": purpose, "unit": unit, "at": at, "until": at + (ttl if ttl is not None else RESERVE_S)}
     if attempt:
         body.update(attempt=attempt, keeper=keeper)
-    _replace(_reserved_path(path), body)
+    with _keep_fence(path):
+        his = _walk_keep(path, now)
+        if his and his["attempt"] != attempt:
+            return his
+        _replace(_reserved_path(path), body)
     return body
+
+
+@contextlib.contextmanager
+def _keep_fence(path):
+    """The lock's fence round one read-check-write of the reservation: a run's keep read the record before his walk's keep was
+    written, and wrote over it after. A busy fence is an OSError, which every writer of a keep already says."""
+    try:
+        with _fence(path):
+            yield
+    except FenceBusy as e:
+        raise OSError(str(e))
+
+
+# --- his walk's keep: a walk of the user stands on this game ----------------------------------------------------------
+# Danger guarded: 2026-12-31 3:20 PM PST the Jawa walk stood ready on ArchSmall. The keep that its set-up asked for was
+# refused, because a launch had kept the game for another run; the set-up released its hold, and in the 2 s before the
+# walk's claim that run took the game and put its own mods on it. His walk's keep stands over every other keep, is
+# written over by none, and only his OWNER take, the walk's own take (RM_ATTEMPT_ID) or a --force take passes it. It
+# stands while the walk does, held or not: a walk whose holder was killed still refuses every run.
+# budget: danger=a walk that nobody ended keeps a game from every run for good; ends no work, frees a game. Evidence: the
+# budget: walk's own holder ends at 12 h (HanSolo walk.py HOLD_MAX_S)
+WALK_KEEP_S = 12 * 3600
+
+
+def _walk_keep(path, now=None):
+    """-> the standing walk keep of lock `path`, or None. One file read, no process looked at: it is asked inside the fence."""
+    rec = reservation(path, now=now)
+    return rec if rec and rec.get("walk") and rec.get("attempt") and not rec["expired"] else None
+
+
+def keep_for_walk(path, walk, purpose, ttl=None, now=None):
+    """Keep the game of lock `path` for the user's walk `walk` (an id that its own takes carry as RM_ATTEMPT_ID). A run's or a
+    deploy's keep gives way; another walk's never does. -> (True, record; `gave_way`: the keep that it replaced, in words) or
+    (False, why)."""
+    if not walk:
+        return False, "no walk named to keep it for"
+    at = now if now is not None else time.time()
+    body = {"mod": None, "purpose": purpose, "unit": None, "at": at, "until": at + (ttl if ttl is not None else WALK_KEEP_S),
+            "attempt": walk, "keeper": None, "walk": True}
+    with _keep_fence(path):
+        cur = reservation(path, now=now)
+        cur = None if not cur or cur["expired"] or cur.get("attempt") == walk else cur
+        if cur and cur.get("walk"):
+            return False, _walk_words(cur)
+        _replace(_reserved_path(path), body)
+    return True, dict(body, gave_way=_keep_who(cur) if cur else None)
+
+
+def _walk_words(rec):
+    return ("a walk of the user stands on it (%s, %s) until %s: no run takes it before that walk ends (HanSolo's walk.py end); "
+            "take another free game. A walk that is over and was never ended: `game_lock.py keep <Game> --attempt %s --for over "
+            "--unkeep`" % (rec["attempt"], rec.get("purpose") or "-", _hhmm(rec["until"]), rec["attempt"]))
 
 
 # --- the run keep: the game a launch chose is kept for the run it starts, until that run takes it -----------------------
@@ -660,15 +717,20 @@ def keep_for_run(path, attempt, purpose, mod=None, unit=None, keeper=None, ttl=N
         other = run_keep(path, now=now) if cur.get("attempt") else (None if cur.get("mod") == mod else cur)
         if other:
             return False, "already kept for %s until %s" % (_keep_who(other), _hhmm(other["until"]))
+    if cur and cur.get("walk") and cur.get("attempt") == attempt and not cur["expired"]:
+        return True, cur        # a walk's keep is not made into a run's by a run that carries the walk's id
     if cur and cur.get("attempt") == attempt:
         unit = unit or cur.get("unit")
         keeper = keeper if keeper is not None else cur.get("keeper")
         now = now if now is not None else time.time()
         ttl = ttl if ttl is not None else max(0, cur["until"] - now)
-    return True, reserve(path, mod, purpose, unit=unit, ttl=ttl, now=now, attempt=attempt, keeper=keeper)
+    rec = reserve(path, mod, purpose, unit=unit, ttl=ttl, now=now, attempt=attempt, keeper=keeper)
+    return (True, rec) if rec.get("attempt") == attempt else (False, _walk_words(rec))
 
 
 def _keep_who(rec):
+    if rec.get("walk"):
+        return "the user's walk %s" % rec.get("attempt")
     return "run %s" % (rec.get("unit") or "attempt %s" % rec.get("attempt")) if rec.get("attempt") else \
         "%s's visit" % rec.get("mod")
 
@@ -680,16 +742,19 @@ def _hhmm(t):
 def unreserve(path, mod=None, attempt=None):
     """Drop the reservation (only `mod`'s when given; only that run's keep when `attempt` is given). A run keep is
     dropped by its own attempt only, never by a mod. -> True when one was removed."""
-    rec = reservation(path)
-    if attempt and rec and rec.get("attempt") != attempt:
-        return False
-    if not attempt and rec and rec.get("attempt"):
-        return False
-    if mod and rec and rec["mod"] != mod:
+    if not os.path.exists(_reserved_path(path)):
         return False
     try:
-        os.remove(_reserved_path(path))
-        return True
+        with _keep_fence(path):         # never the keep that another writer put there after this look
+            rec = reservation(path)
+            if attempt and rec and rec.get("attempt") != attempt:
+                return False
+            if not attempt and rec and rec.get("attempt"):
+                return False
+            if mod and rec and rec["mod"] != mod:
+                return False
+            os.remove(_reserved_path(path))
+            return True
     except OSError:
         return False
 
@@ -737,19 +802,24 @@ def look_reading(path):
     return rec if alive else None
 
 
-def reserved_against(path, mod, seat, attempt=None):
+def reserved_against(path, mod, seat, attempt=None, his_words=False):
     """-> why a take by a run of `mod` is refused, or None. A run keep (keep_for_run) refuses every take but its own
     attempt's; a mod keep refuses only a run of another mod, while it stands: the user's OWNER take, a run with no mod (a
-    hand or Conductor take) and a --force take pass, as does every `pipe off` (read before this, game_lock.pipe_hold)."""
+    hand or Conductor take) and a --force take pass, as does every `pipe off` (read before this, game_lock.pipe_hold).
+    his_words: the take of a sitting with him present (`--with-owner`): it passes every keep but his walk's."""
     if seat == "OWNER":
         return None
     kept = run_keep(path)
     if kept:
         if attempt and attempt == kept["attempt"]:
             return None
+        if kept.get("walk"):
+            return _walk_words(kept)
+        if his_words:
+            return None
         return ("the game is kept for %s (%s) until %s: a launch chose it for that run, which has not taken it yet; "
                 "take another free game" % (_keep_who(kept), kept.get("purpose") or "-", _hhmm(kept["until"])))
-    if not mod:
+    if not mod or his_words:
         return None
     rec = reservation(path)
     if rec and rec.get("attempt"):
@@ -760,28 +830,39 @@ def reserved_against(path, mod, seat, attempt=None):
         rec["mod"], time.strftime("%H:%M %Z", time.localtime(rec["until"])), rec.get("purpose") or "-", mod)
 
 
-def acquire(path, seat, purpose, identity, force=None, spare_owner=False, owner_heartbeat=None, for_mod=None):
+def acquire(path, seat, purpose, identity, force=None, spare_owner=False, owner_heartbeat=None, for_mod=None, his_words=False):
     """-> {ok, generation, why, broke, holder, reserved}. force: a reason string to break a live or unreadable lock.
-    for_mod: the mod this take is for, else the run's RM_CONTROL_MOD: a game a deploy kept for another mod is refused."""
+    for_mod: the mod this take is for, else the run's RM_CONTROL_MOD: a game a deploy kept for another mod is refused.
+    his_words: see reserved_against."""
     mod = for_mod or os.environ.get("RM_CONTROL_MOD") or None
     attempt = my_attempt()
-    if not force:
-        why = reserved_against(path, mod, seat, attempt)
-        if why:
-            return {"ok": False, "why": why, "reserved": True}
-    res = _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_heartbeat)
-    if res.get("ok") and attempt:
-        unreserve(path, attempt=attempt)    # the run it was kept for has taken it
+
+    def kept():
+        return None if force else reserved_against(path, mod, seat, attempt, his_words)
+    res = _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_heartbeat, kept)
+    if res.get("ok") and attempt and not _walk_keep(path):
+        unreserve(path, attempt=attempt)    # the run it was kept for has taken it (his walk's keep stands until the walk ends)
     if res.get("ok") and mod:
         unreserve(path, mod)        # the mod it was kept for has taken it
     return res
 
 
-def _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_heartbeat):
+def _keep_id(path):
+    """-> what the reservation file holds now, without the clock: the same value means the same keep."""
+    rec = reservation(path)
+    return rec and {k: v for k, v in rec.items() if k != "expired"}
+
+
+def _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_heartbeat, kept=lambda: None):
     # Liveness is judged OUTSIDE the fence (a Windows probe may take 30 s; a fence that old reads as a crashed
-    # holder's), then the fenced pass acts only on the very lock that was judged, and judges again if it moved.
+    # holder's), then the fenced pass acts only on the very lock that was judged, and judges again if it moved. The keep is
+    # judged the same way (kept(): why this take is refused, or None): a keep written after the judgment refuses the take.
     for _ in range(20):
         pre, _p = _read(path)
+        why = None if pre is not None and same_process(pre["identity"], identity) else kept()     # its holder has it already
+        keep = _keep_id(path)
+        if why:
+            return {"ok": False, "why": why, "reserved": True}
         verdict = _alive(pre) if pre is not None else None
 
         def judge(cur, pre=pre, verdict=verdict):
@@ -790,6 +871,8 @@ def _acquire_fenced(path, seat, purpose, identity, force, spare_owner, owner_hea
             return verdict
         try:
             with _fence(path):
+                if _keep_id(path) != keep:
+                    raise _Moved()
                 res = _acquire(path, seat, purpose, identity, force, spare_owner, owner_heartbeat, judge)
             if res.get("ok") and seat == "OWNER":
                 gline = _owner_acquired(path)
@@ -874,6 +957,34 @@ def _acquire(path, seat, purpose, identity, force, spare_owner, owner_heartbeat,
         _history(path, "take", body, broke=bool(broke) or None, took_from=(body.get("took_from") or {}).get("seat"))
         return {"ok": True, "generation": body["generation"], "broke": broke, "why": "taken"}
     return {"ok": False, "why": "driver lock contended: gave up after 20 attempts"}
+
+
+def hand_over(path, holder, seat, purpose, identity):
+    """The hold of lock `path` passes from `holder` (the identity on the lock) to `identity` in one write: the lock file is
+    replaced and never absent, so a taker that polls finds a live holder at every look. The old holder's later release and
+    heartbeat find another holder and do nothing. -> {ok, generation, why}. The caller has checked that the hold is its own."""
+    try:
+        with _fence(path):
+            cur, problem = _read(path)
+            if problem or not cur or not same_process(cur["identity"], holder):
+                return {"ok": False, "why": "the hold to hand over is gone (%s)" % (
+                    problem or (cur and "held by %s, %s" % (cur.get("seat"), _who(cur["identity"]))) or "the game is free")}
+            body = {"seat": seat, "purpose": purpose, "identity": identity, "acquired": _now(), "heartbeat": _now(),
+                    "generation": _last_gen(path, cur) + 1, "clone": TAKER_CLONE,
+                    "handed_from": {"seat": cur.get("seat"), "identity": cur["identity"], "generation": cur.get("generation")}}
+            _replace(path, body)
+            try:
+                with open(_gen_path(path), "w") as fh:
+                    fh.write(str(body["generation"]))
+            except OSError:
+                pass
+            _history(path, "release", cur, held_s=_held_s(cur), asked_min=asked_min(cur), handed_to=seat)
+            _history(path, "take", body, handed_from=cur.get("seat"))
+    except FenceBusy as e:
+        return {"ok": False, "why": "driver lock contended: %s" % e}
+    if seat == "OWNER":
+        _owner_acquired(path)
+    return {"ok": True, "generation": body["generation"], "why": "handed over by %s" % cur.get("seat")}
 
 
 def refusal(path, identity):

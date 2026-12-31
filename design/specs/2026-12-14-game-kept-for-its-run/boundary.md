@@ -10,10 +10,15 @@ made its clone in 42 s. Steve2's hold history (`DRIVER_LOCK.json.holds.jsonl`) s
 the run ended with no check run. The deploy's keep (`driver_lock.reserve`, a mod keep) passes a take that names no mod,
 and nothing at all was kept between a launch's choice and its run's take.
 
-Code: `src/RimMandrake/rimflow/driver_lock.py` (`keep_for_run`, `run_keep`, `run_keep_dead`, `my_attempt`,
+What happened to a walk: at 3:20 PM PST 2026-12-31 the Jawa walk stood ready on ArchSmall. The set-up released its hold,
+and the walk's own take came after it. A launch had kept ArchSmall for its run, so that run took the game within 2 s, put
+its own mods on it, and the user lost the staged walk. A walk of the user now has a keep of its own kind, and a hold
+passes on in one write.
+
+Code: `src/RimMandrake/rimflow/driver_lock.py` (`keep_for_walk`, `hand_over`, `_keep_fence`, `keep_for_run`, `run_keep`, `run_keep_dead`, `my_attempt`,
 `unreserve`, and the run-keep part of `reservation`, `reserve`, `reserved_against`, `acquire` and `refusal`),
-`src/RimMandrake/rimflow/game_lock.py` (`keep`, `unkeep`, the verb `keep`, and the run-keep part of `query` and
-`line`), `src/RimMandrake/rimflow/detached_helper.py` (`keep_chosen_game`, `game_kept_by_unit`, and their calls in
+`src/RimMandrake/rimflow/game_lock.py` (`keep`, `unkeep`, the verb `keep`, the keep part of `query` and
+`line`, and `hand_over` in `claim` and `run`), `src/RimMandrake/rimflow/host_guard.py` (`his_words` in `acquire`), `src/RimMandrake/rimflow/detached_helper.py` (`keep_chosen_game`, `game_kept_by_unit`, and their calls in
 `launch` and `_launch_locked`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`keep_game`, `unkeep_game`,
 `real_launcher`, `keep_chosen_game`, their calls in `execute` and `walk_look_unit`, and the run-keep line of
 `game_reservations`), `src/RimMandrake/rimflow/maturation.py` (the run-keep reading in `bridge_idle` and
@@ -37,6 +42,15 @@ temporary file stands in for; no game, bridge or unit is needed to decide it.
 - The takers: every take goes through `driver_lock.acquire` (`rimflow bridge take`, `game_lock.py claim` and `run`,
   the walk look's `walk_stage.py`, the testq worker's `host_guard.held`), and the read-only gate `driver_lock.refusal`
   agrees with it.
+
+## The walk keep and the hand-over
+
+- A walk keep is a run keep with `walk: true`. Its attempt is the walk's id (HanSolo: `his-walk-<run folder>`). It names
+  no unit and no launcher, so no death of a process ends it: `keep <Game> --attempt <id> --for <words> --unkeep` ends it, or
+  `WALK_KEEP_S`. The record has the shape of a run keep, so an older copy of `game_lock.py` (a frozen snapshot) refuses too.
+- The writers: HanSolo's walk tools, through `game_lock.py keep <Game> --attempt <id> --walk --for <words>`.
+- A hand-over is `game_lock.py run <Game> --seat OWNER --hand-over ... -- CMD`, called inside the set-up's own hold: the
+  lock record changes from the set-up to the walk in one write under the fence.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -83,7 +97,26 @@ temporary file stands in for; no game, bridge or unit is needed to decide it.
   AM PST, 13 s after a continuation's launch began and 5 s before its keep), passes the attempt to those steps, and
   drops the keep when the launch is refused.
 
+- **a-walk-of-the-user-refuses-every-run.** With a walk keep standing, a take by a run, a claim with the user's words
+  (`--with-owner`), and a launch's or a deploy's new keep are refused with the walk named; `query` reads the free game as
+  held for the user (exit 3). His OWNER take, a `--force` take and a take that carries the walk's id pass, and leave the
+  keep standing. The walk keep
+  takes the place of a launch's keep, never of another walk's.
+- **his-words-pass-a-launchs-keep.** A claim with the user's words passes a launch's or a deploy's keep, as his OWNER
+  take does.
+- **a-keep-written-while-a-take-is-judged-refuses-it.** A take judges the keep again inside the fence: a keep written
+  after the first look refuses it.
+- **a-staged-walk-is-handed-over-with-no-gap.** A waiter that polls while the set-up's hold passes to the walk's gets
+  nothing: each read of the lock names the set-up or the walk, the generation grows by one, and the end of the set-up's
+  own process leaves the walk's hold standing.
+- **a-hand-over-takes-only-the-callers-own-hold.** `--hand-over` replaces a hold of the caller's own process tree only;
+  another live driver still refuses it, and on a free game it is an ordinary take.
+
 ## LIMITS
+
+- `WALK_KEEP_S` 12 h (`driver_lock.py`): the longest a walk keep stands. Danger: a walk that nobody ended keeps its game
+  from every run for good. Evidence: the holder of a HanSolo walk ends itself at 12 h (`walk.py`
+  `HOLD_MAX_S`), and `walk.py end` drops the keep at once. It ends no work.
 
 - `RESERVE_S` 1800 s (`driver_lock.py`): the longest a run keep stands. Danger: a run that never takes its game keeps
   it from every other run. Evidence: the constant's own lines (tick gaps up to 1,245 s), and this page's incident: the

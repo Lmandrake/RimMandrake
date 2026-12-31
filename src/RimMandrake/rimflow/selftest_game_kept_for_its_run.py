@@ -19,7 +19,10 @@ The cases (every lock is a temporary file; no live game is touched):
   - the launchers: detached_helper.keep_chosen_game sets the attempt the unit carries and keeps the game; the Dispatch
     step's keep_chosen_game keeps before filing and its in-game launch carries RM_ATTEMPT_ID, dropping the keep when
     the launch fails.
-Planted fault: PLANT=no_keep (reserved_against ignores run keeps) turns the incident case red.
+  - his walk (RIMMANDRAKE_HAND_A_STAGED_WALK_OVER_WITH_NO_GAP; 2026-12-31 3:20 PM PST, ArchSmall): a set-up's hold passes to the
+    walk in one write while a waiter polls; the walk's keep stands over a run's, with and without a live holder.
+Planted faults: PLANT=no_keep (reserved_against ignores run keeps) turns the incident case red; PLANT=gap (the hand-over frees
+the game and takes it again, as the walk tools did) turns the hand-over case red.
 """
 import json
 import os
@@ -276,6 +279,222 @@ def t_every_reading_agrees_with_the_take():
     check("the run it is kept for reads it TAKEABLE", q2.get("kept_mine"), q2)
 
 
+WALK = "his-walk-JawaPeopleWalk6"
+
+
+def t_a_walk_of_the_user_refuses_every_run():
+    """2026-12-31: `game_lock.py keep` for the walk answered NOT KEPT: already kept for run attempt SQ-44d2d749a59a."""
+    path = fresh_lock()
+    DL.keep_for_run(path, "SQ-1", "SOLO: Kept review", keeper=ident())
+    ok, rec = DL.keep_for_walk(path, WALK, "the Jawa walk")
+    check("his walk's keep stands over a launch's keep, and names what gave way", ok and "SQ-1" in str(rec.get("gave_way")), rec)
+    check("it stands for as long as a walk's holder may (12 h), not a launch's half hour", rec["until"] - time.time() > 11 * 3600, rec)
+    with Env(RM_ATTEMPT_ID="SQ-1", RM_CONTROL_MOD=None):
+        r = DL.acquire(path, "HANSOLO", "Kept 0.0.15", other_taker())
+    check("the run that the game was kept for before is refused, and told of the walk and of the way out", not r["ok"]
+          and "a walk of the user stands on it" in r["why"] and "--unkeep" in r["why"], r)
+    with Env(RM_ATTEMPT_ID=None, RM_CONTROL_MOD=None):
+        r = DL.acquire(path, "BENCH", "another sitting", other_taker(), his_words=True)
+        check("a take with his words for another sitting is refused too", not r["ok"], r)
+        ok, why = DL.keep_for_run(path, "SQ-2", "a later launch", keeper=ident())
+        check("no later launch writes over it", not ok and "the user's walk" in why, why)
+        DL.reserve(path, "ModA", "a deploy")
+        check("no deploy writes over it", DL.reservation(path).get("attempt") == WALK, DL.reservation(path))
+        ok, why = DL.keep_for_walk(path, "his-walk-Other", "a second walk")
+        check("a second walk does not write over the first", not ok and WALK in why, why)
+        r = DL.acquire(path, "OWNER", "owner walk", ident())
+        check("the walk's own hold (OWNER) passes", r["ok"], r)
+        DL.release(path, "OWNER", ident())
+        with Env(RM_ATTEMPT_ID=WALK):
+            r = DL.acquire(path, "HANSOLO", "the walk's signs", other_taker())
+        check("a take that carries the walk's id passes, and the walk still stands after it", r["ok"]
+              and (DL.reservation(path) or {}).get("attempt") == WALK, (r, DL.reservation(path)))
+        DL.release(path, "HANSOLO", other_taker())
+        r = DL.acquire(path, "BENCH", "a queued run", other_taker())
+        check("with the walk's holder gone the walk still stands: a queued run is refused", not r["ok"], r)
+        check("the walk's end drops it", DL.unreserve(path, attempt=WALK))
+        r = DL.acquire(path, "BENCH", "a queued run", other_taker())
+        check("after the walk's end a run takes the game", r["ok"], r)
+        ok, _rec = DL.keep_for_walk(path, WALK, "the Jawa walk")
+        check("a run that holds the game keeps its hold while a walk waits for it",
+              DL.acquire(path, "BENCH", "the same run", other_taker())["ok"])
+    path = fresh_lock()
+    DL.keep_for_walk(path, WALK, "a walk that nobody ended", now=time.time() - DL.WALK_KEEP_S - 5)
+    with Env(RM_ATTEMPT_ID=None, RM_CONTROL_MOD=None):
+        r = DL.acquire(path, "BENCH", "a run", other_taker())
+    check("a walk that nobody ended frees the game at its bound", r["ok"], r)
+
+
+def t_his_words_pass_a_launchs_keep():
+    """2026-12-31 3:09 PM PST: a claim with his words was refused, because a launch had kept the free game for a queued run."""
+    import game_lock as GL
+    path = fresh_lock()
+    DL.keep_for_run(path, "SQ-1", "SOLO: Kept review", keeper=ident())
+    with Env(RM_ATTEMPT_ID=None, RM_CONTROL_MOD=None, RIMFLOW_LEDGER=path + ".ledger", RM_CONTROL_DB=path + ".nodb"):
+        r = GL.claim("b", "a queued run", seat="HANSOLO", path=path, identity=other_taker())
+        check("a claim without his words is refused the kept game", not r["ok"] and r["code"] == 75, r)
+        r = GL.claim("b", "the walk's set-up", seat="HANSOLO", path=path, identity=other_taker(), with_owner="I'd like to review")
+        check("a claim with his words takes it", r["ok"], r)
+
+
+def t_a_keep_written_while_a_take_is_judged_refuses_it():
+    """The reservation was read before the fence and never again: a waiter that had read "no keep" took the game after the
+    keep was written and the hold released."""
+    path = fresh_lock()
+    real = DL._fence
+
+    def late(p):
+        DL._fence = real
+        write = getattr(DL, "keep_for_walk", None) or (lambda p_, w, why: DL.keep_for_run(p_, w, why))
+        write(path, WALK, "the Jawa walk")
+        return real(p)
+    DL._fence = late
+    try:
+        with Env(RM_ATTEMPT_ID=None, RM_CONTROL_MOD=None):
+            r = DL.acquire(path, "BENCH", "a queued run", other_taker())
+    finally:
+        DL._fence = real
+    check("a keep written after the taker read none still refuses the taker", not r["ok"] and r.get("reserved"), r)
+
+
+def t_a_staged_walk_is_handed_over_with_no_gap():
+    """The set-up of 2026-12-31 replayed through the commands: the set-up holds the game, a launch's keep for another run stands,
+    a run waits in the queue, and the walk takes the hold over from inside the set-up."""
+    import subprocess
+    d = os.path.dirname(fresh_lock())
+    lock = os.path.join(d, "inst", "b", "DRIVER_LOCK.json")
+    os.makedirs(os.path.dirname(lock))
+    gl = [sys.executable, os.path.join(HERE, "game_lock.py")]
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("RM_", "RIMFLOW_")) or k == "RM_DATA_ROOT"}
+    env.update(RM_INSTANCES_ROOT=os.path.join(d, "inst"), RIMFLOW_LEDGER=os.path.join(d, "l"), RM_CONTROL_DB=os.path.join(d, "control.db"),
+               RIMFLOW_OWNER_ACT_STAMP=os.path.join(d, "stamp.json"), RIMFLOW_PROBE="no-reading",
+               RM_HOST="archmagi", PLANT=os.environ.get("PLANT", ""), PYTHONDONTWRITEBYTECODE="1")
+    os.makedirs(os.path.join(d, "site"))       # an OWNER take of game b must not pause a launch guard of the real ArchSmall
+    with open(os.path.join(d, "site", "sitecustomize.py"), "w") as f:
+        f.write("import sys, types\nm = types.ModuleType('launch_behind')\nm.pause = m.resume = lambda g: {'line': 'stub'}\n"
+                "m.silence_unheld = lambda g: None\nsys.modules['launch_behind'] = m\n"
+                "import os\nif os.environ.get('PLANT') == 'gap':\n"
+                "    sys.path.insert(0, %r)\n    import driver_lock as D, time\n"
+                "    def gap(path, holder, seat, purpose, identity):\n"
+                "        D.unreserve(path, attempt=%r)\n        D.release(path, 'x', holder)\n        time.sleep(0.5)\n"
+                "        return D.acquire(path, seat, purpose, identity)\n    D.hand_over = gap\n" % (HERE, WALK))
+    env["PYTHONPATH"] = os.path.join(d, "site")
+    import control
+    control.init(env["RM_CONTROL_DB"])
+    old = ["--despite-old-companion", "selftest"]
+    waiter = None
+    seen, looks, said = [], 0, os.path.join(d, "waiter.txt")
+    inside = os.path.join(d, "inside.py")
+    with open(inside, "w") as f:        # what walk.py begin does inside the set-up's hold
+        f.write("""import json, subprocess, sys, time
+gl, lock, walk = %r, %r, %r
+print(subprocess.run(gl + ["keep", "ArchSmall", "--attempt", walk, "--walk", "--for", "the Jawa walk"], capture_output=True, text=True))
+time.sleep(1)
+p = subprocess.Popen(gl + ["run", "ArchSmall", "--seat", "OWNER", "--hand-over", "--for", "owner walk", "--with-owner", "his words",
+                           "--despite-old-companion", "selftest", "--", "sleep", "300"], start_new_session=True,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+for _ in range(300):
+    try:
+        if json.load(open(lock))["seat"] == "OWNER":
+            break
+    except (OSError, ValueError):
+        pass
+    time.sleep(0.05)
+print("holder", p.pid)
+""" % (gl, lock, WALK))
+    holder = None
+    try:
+        # the set-up takes the game, then a launch keeps it for another run and that run waits
+        setup = subprocess.Popen(gl + ["run", "ArchSmall", "--seat", "HANSOLO", "--for", "walk port"] + old
+                                 + ["--", sys.executable, "-c", "import subprocess, sys; sys.stdin.readline(); "
+                                    "sys.exit(subprocess.call([sys.executable, sys.argv[1]]))", inside],
+                                 env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        t0 = time.time()
+        while not os.path.exists(lock) and time.time() - t0 < 30:
+            time.sleep(0.05)
+        DL.keep_for_run(lock, "SQ-1", "SOLO: Kept review", keeper=ident())
+        with open(said, "w") as f:
+            waiter = subprocess.Popen(gl + ["wait", "ArchSmall", "--for", "Kept review", "--poll", "0.02"] + old, stdout=f,
+                                      stderr=subprocess.STDOUT, env=dict(env, RM_ATTEMPT_ID="SQ-1", RM_GAME_JOB="Kept"))
+        while not os.path.isdir(lock + ".queue") and time.time() - t0 < 60:
+            time.sleep(0.05)
+        setup.stdin.write("go\n")
+        setup.stdin.flush()
+        while setup.poll() is None and time.time() - t0 < 120:      # every look at the lock during the hand-over
+            cur, problem = DL._read(lock)
+            now, looks = problem or (cur or {}).get("seat") or "FREE", looks + 1
+            if seen[-1:] != [now]:
+                seen.append(now)
+        out = setup.stdout.read()
+        holder = int(out.split("holder ")[1].split()[0]) if "holder " in out else None
+        time.sleep(1)
+        cur = DL._read(lock)[0] or {}
+        check("the walk holds the game after its set-up ended", cur.get("seat") == "OWNER" and cur.get("purpose", "").startswith("owner walk"),
+              (cur, out))
+        check("at every look the set-up or the walk held the game: never free, never the waiter's", seen == ["HANSOLO", "OWNER"],
+              (seen, looks))
+        check("a waiter that polls during the hand-over gets nothing", waiter.poll() is None, open(said).read()[-600:])
+        r = subprocess.run(gl + ["query", "ArchSmall"], env=env, capture_output=True, text=True)
+        check("the query reads his hold", r.returncode == 3, r.stdout)
+        if holder and DL._proc_start(holder):
+            os.killpg(holder, 9)        # the walk's holder is killed, and its lock is taken away: the walk stands still
+            holder = None
+        time.sleep(0.3)
+        DL.release(lock, "OWNER", cur.get("identity") or {}, force="selftest")
+        time.sleep(1)
+        check("with the walk's holder killed the waiter still gets nothing", waiter.poll() is None, open(said).read()[-600:])
+        r = subprocess.run(gl + ["query", "ArchSmall"], env=env, capture_output=True, text=True)
+        check("the game does not read FREE while his walk stands on it", r.returncode == 3 and "a walk of the user stands on it" in r.stdout,
+              r.stdout + r.stderr)
+        r = subprocess.run(gl + ["query", "ArchSmall"], env=dict(env, RM_ATTEMPT_ID=WALK), capture_output=True, text=True)
+        check("the walk itself reads the game free for it", r.returncode == 0, r.stdout + r.stderr)
+        r = subprocess.run(gl + ["keep", "ArchSmall", "--attempt", WALK, "--for", "over", "--unkeep"], env=env, capture_output=True, text=True)
+        check("the walk's end drops its keep", "UNKEPT" in r.stdout, r.stdout + r.stderr)
+        try:
+            waiter.wait(timeout=60)
+        except subprocess.TimeoutExpired:
+            pass
+        check("after the walk's end the waiter gets the game", waiter.poll() == 0, open(said).read()[-600:])
+    finally:
+        for p in (waiter, locals().get("setup")):
+            if p and p.poll() is None:
+                p.kill()
+                p.wait()
+        if holder and DL._proc_start(holder):
+            os.killpg(holder, 9)
+
+
+def t_a_hand_over_takes_only_the_callers_own_hold():
+    import game_lock as GL
+    path = fresh_lock()
+    mine = dict(other_taker())
+    with Env(RM_ATTEMPT_ID=None, RM_CONTROL_MOD=None, RIMFLOW_LEDGER=path + ".ledger", RM_CONTROL_DB=path + ".nodb",
+             RM_DRIVER_PID=None, RM_HOST_GUARD_GEN=None):
+        import subprocess
+        stranger = subprocess.Popen(["sleep", "60"])
+        try:
+            theirs = dict(DL._fence_identity(), pid=stranger.pid, start=DL._proc_start(stranger.pid))
+            DL.acquire(path, "BENCH", "another job", theirs)
+            r = GL.claim("b", "owner walk", seat="OWNER", path=path, identity=ident(), with_owner="his words", hand_over=True)
+            check("a live hold of another job is never handed over", not r["ok"] and DL._read(path)[0]["purpose"] == "another job", r)
+            DL.release(path, "BENCH", theirs)
+        finally:
+            stranger.kill()
+            stranger.wait()
+        r = GL.claim("b", "owner walk", seat="OWNER", path=path, identity=ident(), with_owner="his words", hand_over=True)
+        check("with no hold to hand over the walk claims the free game", r["ok"] and DL._read(path)[0]["seat"] == "OWNER", r)
+        DL.release(path, "OWNER", ident())
+        DL.acquire(path, "HANSOLO", "set-up", mine)
+        gen = DL._read(path)[0]["generation"]
+        r = GL.claim("b", "owner walk", seat="OWNER", path=path, identity=ident(), with_owner="his words", hand_over=True)
+        cur = DL._read(path)[0]
+        check("the caller's hold passes, under a new generation", r["ok"] and cur["generation"] == gen + 1
+              and cur["identity"]["pid"] == os.getpid(), (r, cur))
+        r = DL.release(path, "HANSOLO", mine)
+        check("the set-up's own release at its end frees nothing", not r["ok"] and DL._read(path)[0]["seat"] == "OWNER", r)
+        check("the set-up's heartbeat touches nothing", DL.heartbeat(path, mine) is False)
+
+
 def main():
     import shutil
     if os.environ.get("PLANT") == "no_keep":
@@ -283,7 +502,9 @@ def main():
     try:
         for t in (t_a_kept_game_refuses_every_taker_but_its_run, t_his_owner_take_and_a_forced_take_pass, t_the_keep_ends_with_its_run_or_its_bound, t_a_keep_never_overwrites_another, t_the_run_waits_for_its_kept_game, t_each_launch_that_names_a_game_keeps_it,
                  t_the_keep_comes_first_of_the_launch,
-                 t_every_reading_agrees_with_the_take):
+                 t_every_reading_agrees_with_the_take, t_a_walk_of_the_user_refuses_every_run,
+                 t_his_words_pass_a_launchs_keep, t_a_keep_written_while_a_take_is_judged_refuses_it,
+                 t_a_staged_walk_is_handed_over_with_no_gap, t_a_hand_over_takes_only_the_callers_own_hold):
             try:
                 t()
             except Exception as e:  # noqa: BLE001

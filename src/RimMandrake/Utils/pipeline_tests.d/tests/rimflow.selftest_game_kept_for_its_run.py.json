@@ -4,6 +4,7 @@
   "inputs": [
     "src/RimMandrake/rimflow/driver_lock.py",
     "src/RimMandrake/rimflow/game_lock.py",
+    "src/RimMandrake/rimflow/host_guard.py",
     "src/RimMandrake/rimflow/detached_helper.py",
     "src/RimMandrake/rimflow/cli.py",
     "src/RimMandrake/rimflow/selftest_game_kept_for_its_run.py"
