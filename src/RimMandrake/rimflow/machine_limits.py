@@ -7,14 +7,14 @@ Page: design/specs/2026-12-30-machine-limits/boundary.md. It decides nothing. Ea
   load     machine_line.hand_hold       a hand launch, HanSolo's queue and Guardian's idle filler wait at the load line     FULL
   closed   machine_closed.launch_refusal  no launch at all                                                                  CLOSED
   switch   host_work_switch.switched    Claude work is pipeline improvements only                                           PIPELINE ONLY
-  account  account_plan.launch_gate     no new run: its account drains or is stopped, or its notice is too old              NO NEW RUNS
+  account  account_plan.launch_gate     no new run: its account drains or is stopped, or its notice is too old              NO NEW WORK
 Nomad starts no runs of ours, only the idle filler's games; its line is the filler's own (idle_play/fill.py `room`, its load over 5
-minutes and its free disk), and the answer is the filler's last one, which its tick keeps.   NO IDLE PLAY, or 1 IDLE LANE ONLY
+minutes and its free disk), and the answer is the filler's last one, which its tick keeps.   NO IDLE PLAY, or ONE IDLE PLAY
 A gate that could not look is named under `could_not_look`; a machine that does not answer has no other word.
 The holds are the live switches of the control store on anything but `all` (those limit the accounts: Utils/account_limits.py).
 
 every(plan, now) -> {"machines": {name: {"limits": [limit], "could_not_look": [cause]}}, "holds": {"rows": [limit], "could_not_look": why or None}}
-A limit has the fields of account_limits.limit. Exit 0; 2 when a gate here could not look.
+A limit has the fields of account_limits.limit; the words of its sign are in Utils/sign_words.py. Exit 0; 2 when a gate here could not look.
 """
 import argparse
 import json
@@ -28,6 +28,7 @@ for _p in (HERE, os.path.join(os.path.dirname(HERE), "Utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import game_names as GN  # noqa: E402
+import sign_words as W  # noqa: E402
 
 REMOTE = "python3 ~/rm/dispatch/src/RimMandrake/rimflow/machine_limits.py --json"      # each machine's deploy clone, level with main
 # budget: danger=an ssh that hangs holds the reading of every limit, and the Ops screen with it; longest=5.2s (ten asks of Guardian, the
@@ -58,28 +59,28 @@ def here():
         r = ML.read_local()
         held, note = ML.hand_hold(r, host=GN.machine())
         if held:
-            rows.append(row("the load is at or over its line: %s" % ML.over_line(r)[1], "FULL", "machine_line.hand_hold"))
+            rows.append(row("the load is at or over its line: %s" % ML.over_line(r)[1], W.FULL, "machine_line.hand_hold"))
         elif note:
             blind.append(note)
 
     def closed():
         said = MC.launch_refusal()
         if said:
-            (blind.append(said) if "COULD NOT LOOK" in said else rows.append(row(said, "CLOSED", "machine_closed.py")))
+            (blind.append(said) if "COULD NOT LOOK" in said else rows.append(row(said, W.CLOSED, "machine_closed.py")))
 
     def switch():
         said = HWS.switched(GN.machine())
         if said:
-            (blind.append(said) if said.startswith(HWS.UNREADABLE) else rows.append(row(said, "PIPELINE ONLY", "host_work_switch.py")))
+            (blind.append(said) if said.startswith(HWS.UNREADABLE) else rows.append(row(said, W.PIPELINE_ONLY, "host_work_switch.py")))
 
     def account():
         rc, said, role = AP.launch_gate()
         if rc == AP.NO:
-            rows.append(row("%s: %s" % (NO_RUNS, said[4:]), "NO NEW RUNS", "the launch gate, ./acct can-use"))
+            rows.append(row("%s: %s" % (NO_RUNS, said[4:]), W.NO_NEW_WORK, "the launch gate, ./acct can-use"))
         elif rc == AP.COULD_NOT_LOOK:       # a following machine then starts nothing (detached_helper.drain_refusal)
             blind.append(said)
             if role == "follower":
-                rows.append(row("%s: %s" % (NO_RUNS, said), "NO NEW RUNS", "the launch gate, ./acct can-use"))
+                rows.append(row("%s: %s" % (NO_RUNS, said), W.NO_NEW_WORK, "the launch gate, ./acct can-use"))
     for name, fn in (("the load line", load), ("the closed-machine hold", closed), ("the work switch", switch), ("the account's gate", account)):
         ask(name, fn)
     return {"limits": rows, "could_not_look": blind}
@@ -112,7 +113,7 @@ def filler(now, ok=None):
             return {"limits": [], "could_not_look": []}
         if said.startswith("COULD NOT LOOK"):
             return {"limits": [], "could_not_look": [said]}
-        return {"limits": [row("no further idle play: %s" % said, "1 IDLE LANE ONLY" if ok.get("nomad_lanes") else "NO IDLE PLAY",
+        return {"limits": [row("no further idle play: %s" % said, W.ONE_IDLE_PLAY if ok.get("nomad_lanes") else W.NO_IDLE_PLAY,
                                "idle_play/fill.py, its tick", at=at)], "could_not_look": []}
     except Exception as e:  # noqa: BLE001
         return {"limits": [], "could_not_look": ["the idle filler's answer: %s: %s" % (type(e).__name__, e)]}

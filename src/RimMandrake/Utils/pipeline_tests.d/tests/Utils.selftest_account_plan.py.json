@@ -13,6 +13,7 @@
     "src/RimMandrake/rimflow/detached_helper.py",
     "src/RimMandrake/rimflow/account_pick.py",
     "acct",
-    "design/specs/2026-11-24-account-plan-one-file/boundary.md"
+    "design/specs/2026-11-24-account-plan-one-file/boundary.md",
+    "src/RimMandrake/Utils/sign_words.py"
   ]
 }

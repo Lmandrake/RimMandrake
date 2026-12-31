@@ -269,7 +269,7 @@ PLANTS = [
     # the fault of 2026-12-30: the gate refused what the screen did not say
     ("limits_show_each_refusal_of_the_gate", L, '        refused = [k for k in every if AP.can_use(plan, f, a, kind=k)[0] == AP.NO]', '        refused = []'),
     ("limits_show_each_refusal_of_the_gate", L, '            out[a] += refused_unnamed(plan, f, a, out[a], live)', '            pass'),
-    ("limits_show_each_refusal_of_the_gate", L, '        return word\n    return ("NO', '        return None\n    return ("NO'),
+    ("limits_show_each_refusal_of_the_gate", L, '        return word\n    return W.none_of', '        return None\n    return W.none_of'),
     ("limits_show_each_refusal_of_the_gate", L, 'if rc == AP.NO and not any(k in r.get("refuses", ()) and r.get("sign") for r in rows):', 'if False:'),
     ("limits_say_where_each_account_is_live", L, 'ok = AP.fresh_record(n, f["now"]) and n.get("account")', 'ok = n and n.get("account")'),
     ("limits_say_where_each_account_is_live", L, '"notice": x["notice"]} if "notice" in x else f, a)', '"notice": None} if "notice" in x else f, a)'),

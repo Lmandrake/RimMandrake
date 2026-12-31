@@ -5,6 +5,8 @@ no load, no store, no ssh.
 
     python3 src/RimMandrake/rimflow/selftest_machine_limits.py
 """
+import ast
+import itertools
 import json
 import os
 import subprocess
@@ -21,6 +23,7 @@ import host_work_switch as HWS  # noqa: E402
 import machine_closed as MC  # noqa: E402
 import machine_limits as M  # noqa: E402
 import machine_line as ML  # noqa: E402
+import sign_words as W  # noqa: E402
 
 FAILS = []
 CALM, FULL = {"load1": 1.0, "load5": 1.0, "load15": 1.0, "cores": 10}, {"load1": 40.0, "load5": 40.0, "load15": 40.0, "cores": 10}
@@ -53,11 +56,11 @@ def t_a_machine_says_each_refusal_of_its_gates():
     check("a machine that refuses nothing has no limit", got == {"limits": [], "could_not_look": []}, got)
     for name, kw, want, words in (("the load line", dict(reading=FULL), "FULL", "40.0"), ("a closed machine", dict(closed="Guardian is closed"), "CLOSED", "Guardian is closed"),
                                   ("a work switch", dict(switch="pipeline improvements only"), "PIPELINE ONLY", "pipeline improvements only"),
-                                  ("a drain of its account", dict(gate=(AP.NO, "NO: draining", "decider")), "NO NEW RUNS", "draining")):
+                                  ("a drain of its account", dict(gate=(AP.NO, "NO: draining", "decider")), "NO NEW WORK", "draining")):
         got = here(**kw)
         check("%s refuses: the sign is %s and it says why" % (name, want), signs(got) == [want] and words in got["limits"][0]["what"] and not got["could_not_look"], got)
     got = here(reading=FULL, closed="x", switch="y", gate=(AP.NO, "NO: z", "decider"))
-    check("each refusal has its own limit", signs(got) == ["FULL", "CLOSED", "PIPELINE ONLY", "NO NEW RUNS"], got)
+    check("each refusal has its own limit", signs(got) == ["FULL", "CLOSED", "PIPELINE ONLY", "NO NEW WORK"], got)
 
 
 def t_a_gate_that_cannot_look_is_said_and_never_no_limit():
@@ -66,7 +69,7 @@ def t_a_gate_that_cannot_look_is_said_and_never_no_limit():
     got = here(closed=MC._unreadable_text("planted"), switch=HWS.UNREADABLE + " (planted)")
     check("a hold and a switch that cannot be read are said", not got["limits"] and len(got["could_not_look"]) == 2, got)
     got = here(gate=(AP.COULD_NOT_LOOK, "COULD NOT LOOK: an old notice", "follower"))
-    check("a following machine with an old notice starts nothing, and says that it could not look", signs(got) == ["NO NEW RUNS"] and got["could_not_look"], got)
+    check("a following machine with an old notice starts nothing, and says that it could not look", signs(got) == ["NO NEW WORK"] and got["could_not_look"], got)
     got = here(gate=(AP.COULD_NOT_LOOK, "COULD NOT LOOK: planted", "decider"))
     check("the deciding machine with no account reading is could not look only", not got["limits"] and got["could_not_look"], got)
     with patch.object(ML, "hand_hold", broken):
@@ -94,7 +97,7 @@ def t_nomad_says_the_idle_fillers_last_answer():
     got = M.filler(1100, dict(ok, nomad="Nomad's 5-minute load is 22.7, the line is under 10"))
     check("Nomad over the filler's line: no idle play, in the filler's words", signs(got) == ["NO IDLE PLAY"] and "22.7" in got["limits"][0]["what"], got)
     got = M.filler(1100, dict(ok, nomad="he uses Nomad now, and one lane plays there", nomad_lanes=1))
-    check("one lane plays and no further one may: the sign says one", signs(got) == ["1 IDLE LANE ONLY"], got)
+    check("one lane plays and no further one may: the sign says one", signs(got) == ["ONE IDLE PLAY"], got)
     for name, now, rec in (("an old tick", 1000 + 3601, ok), ("no tick", 1100, {}), ("a tick of older code that says nothing of Nomad", 1100, {"at": 1000.0}), ("a tick that could not look", 1100, dict(ok, nomad="COULD NOT LOOK at Nomad: ssh"))):
         got = M.filler(now, rec)
         check("Nomad, %s: could not look" % name, not got["limits"] and got["could_not_look"], got)
@@ -138,9 +141,54 @@ def t_every_machine_of_the_plan_is_asked():
     check("this machine keeps its own reading and is not asked over ssh", got.get("Guardian") == mine and asked == ["alias"], (got, asked))
 
 
+def sign_texts(code):
+    """-> the fixed texts that `code` puts on a sign: in a `sign=` argument and in the second argument of row() and of sign_of(), each text and each
+    name W.X, but nothing that is handed on to another call there."""
+    out = []
+
+    def texts(x):
+        if isinstance(x, ast.Constant) and isinstance(x.value, str):
+            out.append(x.value)
+        elif isinstance(x, ast.Attribute) and getattr(x.value, "id", "") == "W":
+            out.append(getattr(W, x.attr))
+        elif not isinstance(x, (ast.Call, ast.Compare)):
+            for y in ast.iter_child_nodes(x):
+                texts(y)
+    for n in ast.walk(ast.parse(code)):
+        if isinstance(n, ast.Call):
+            named = getattr(n.func, "id", getattr(n.func, "attr", ""))
+            for part in [k.value for k in n.keywords if k.arg == "sign"] + (n.args[1:2] if named in ("row", "sign_of") else []):
+                texts(part)
+    return out
+
+
+def t_a_sign_is_whole_plain_words():
+    for bad in ("RES FOR AUDIO", "PAUSED AT RES", "NO AUTO SWITCH", "1 IDLE LANE ONLY", "NO NEW RUNS", "PINNED", "AT ITS LINE", "AUD ONLY", "ART/AUDIO ONLY",
+                "NO NEW WORK NOW", "ONLY AUDIO...", "", None):
+        check("refused on a sign: %r" % (bad,), bool(W.fault(bad)), W.fault(bad))
+    for good in ("AUDIO ONLY", "ART ONLY", "NO DESIGN", "ART + AUDIO ONLY", "5-HOUR LIMIT", "NO IDLE PLAY", "FABLE USED UP", "USED UP"):
+        check("a whole plain sign stands: %s" % good, W.fault(good) is None, W.fault(good))
+    import account_limits as AL
+    kinds = list(AP.job_kinds())
+    check("each kind of work has its plain word", set(W.KINDS) == set(kinds), (W.KINDS, kinds))
+    some = [list(s) for n in range(1, len(kinds) + 1) for s in itertools.combinations(kinds, n)]
+    made = {AL.sign_of(s, W.STOPPED) for s in some} | {W.only(s) for s in some} | {W.only(["singing"]), W.none_of(["singing"])} | {
+        W.model_used_up(m) for m in ("Fable", "Opus", "Sonnet only")}
+    check("each set of kinds of work gives a sign of whole plain words", not [W.fault(s) for s in made if W.fault(s)], [W.fault(s) for s in made])
+    check("one kind left, one kind refused, all refused", [AL.sign_of([k for k in kinds if k != "audio"], "x"), AL.sign_of(["other"], "x"), AL.sign_of(kinds, W.STOPPED)] == [
+        "AUDIO ONLY", "NO GENERAL WORK", "STOPPED"])
+    for f in (M.__file__, AL.__file__):
+        with open(f, encoding="utf-8") as h:
+            got = sign_texts(h.read())
+        check("each sign that %s can give is whole plain words" % os.path.basename(f), len(got) >= 6 and not [s for s in got if W.fault(s)], [W.fault(s) for s in got])
+    check("the look through the code finds a sign of the old form", [bool(W.fault(s)) for s in sign_texts('limit("x", sign="RES FOR %s" % k); row(a, "FULL", s)')] == [True, False])
+    check("./acct limits --check names a sign of the old form", any("RES FOR AUDIO" in x for x in AL.unshown({"kinds": [], "live": {AP.GN.show_machine(AP.GN.machine()): {}},
+          "accounts": {"agy": [{"sign": "RES FOR AUDIO"}]}}, {"accounts": {"agy": {"kind": "meter"}}}, ask=None)))
+
+
 def main():
     for t in (t_a_machine_says_each_refusal_of_its_gates, t_a_gate_that_cannot_look_is_said_and_never_no_limit, t_another_machine_answers_for_itself,
-              t_nomad_says_the_idle_fillers_last_answer, t_each_hold_but_all_is_listed, t_every_machine_of_the_plan_is_asked):
+              t_nomad_says_the_idle_fillers_last_answer, t_each_hold_but_all_is_listed, t_every_machine_of_the_plan_is_asked, t_a_sign_is_whole_plain_words):
         t()
     print("\nselftest_machine_limits: %d FAIL" % len(FAILS))
     return 1 if FAILS else 0

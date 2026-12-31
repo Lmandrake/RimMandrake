@@ -3274,18 +3274,18 @@ def t_limits_show_each_refusal_of_the_gate():
     low, week = CX(20, 48), {"leave": 25}
     cases = {       # name: (plan, frame, provider stop's kinds let through or None, {account: signs})
         "nothing refuses": (plan(), F("lukas", FAR, codex=CX(60, 48)), None, {}),
-        "a meter at its line": (plan(codex=week), F("lukas", FAR, codex=low), None, {"codex": ["PAUSED AT RES"]}),
+        "a meter at its line": (plan(codex=week), F("lukas", FAR, codex=low), None, {"codex": ["NO NEW WORK"]}),
         "a meter at its line, its share kept for sound": (plan(codex=dict(week, reserve_for="audio")), F("lukas", FAR, codex=low), None, {"codex": ["AUDIO ONLY"]}),
-        "the same over the line": (plan(codex=dict(week, reserve_for="audio")), F("lukas", FAR, codex=CX(60, 48)), None, {"codex": ["RES FOR AUDIO"]}),
+        "the same over the line": (plan(codex=dict(week, reserve_for="audio")), F("lukas", FAR, codex=CX(60, 48)), None, {"codex": ["AUDIO ONLY"]}),
         "a stop for some kinds": (plan(codex=week), F("lukas", FAR, codex=CX(60, 48)), ["art"], {"codex": ["ART ONLY"]}),
-        "a stop and the line": (plan(codex=week), F("lukas", FAR, codex=low), ["art"], {"codex": ["PAUSED AT RES", "ART ONLY"]}),
+        "a stop and the line": (plan(codex=week), F("lukas", FAR, codex=low), ["art"], {"codex": ["NO NEW WORK", "ART ONLY"]}),
         "a stop for most kinds": (plan(codex=week), F("lukas", FAR, codex=CX(60, 48)), ["art", "audio", "pipeline", "other"], {"codex": ["NO DESIGN"]}),
         "a stop for every kind": (plan(codex=week), F("lukas", FAR, codex=CX(60, 48)), [], {"codex": ["STOPPED"]}),
         "a meter that is empty": (plan(codex={"leave": 0}), F("lukas", FAR, codex=CX(0, 48)), None, {"codex": ["USED UP"]}),
-        "a Claude account at its line": (plan(lukas={"leave": 20}), F("lukas", FAR), None, {"lukas": ["PAUSED AT RES"]}),
+        "a Claude account at its line": (plan(lukas={"leave": 20}), F("lukas", FAR), None, {"lukas": ["NO NEW WORK"]}),
         "a Claude account under the floor": (plan(), F("lukas", {**FAR, "lukas": R(1, 120)}), None, {"lukas": ["USED UP"]}),
-        "a drain": (plan(), F("lukas", FAR, notice=NT("soft", drain=True)), None, {"lukas": ["NO NEW RUNS"]}),
-        "a fleet stop": (plan(), F("lukas", FAR, notice=NT("stop")), None, {"lukas": ["NO NEW RUNS"]}),
+        "a drain": (plan(), F("lukas", FAR, notice=NT("soft", drain=True)), None, {"lukas": ["NO NEW WORK"]}),
+        "a fleet stop": (plan(), F("lukas", FAR, notice=NT("stop")), None, {"lukas": ["NO NEW WORK"]}),
         "the 5-hour window": (plan(), F("lukas", {**FAR, "lukas": dict(R(18, 120), session_pct_left=0, session_resets_at=AP.iso(NOW + 3600))}),
                               None, {"lukas": ["5-HOUR LIMIT"]}),
         "an account that no step uses now": (plan(codex={"when": "hours_to_reset <= 2"}), F("lukas", FAR, codex=CX(60, 48)), None, {"codex": ["CLOSED"]}),
@@ -3344,7 +3344,7 @@ def t_limits_say_where_each_account_is_live():
                                                                       read_stops=lambda p, now: [], notice_of=lambda m: None)["live"]
     check(n + ": a machine whose account cannot be read says why", "account" not in got[here] and got[here]["why"], got)
     got = at(NT("soft", drain=True, account="system"))["accounts"]["system"]
-    check(n + ": a drain on another machine shows on its account", any(r.get("sign") == "NO NEW RUNS" for r in got), got)
+    check(n + ": a drain on another machine shows on its account", any(r.get("sign") == "NO NEW WORK" for r in got), got)
 
 
 def t_limits_name_each_limit_in_force():
@@ -3426,7 +3426,7 @@ def t_limits_name_each_limit_in_force():
         check(n + ": ./acct limits prints text with control-store stops wired into gather, exits 0, and writes nothing",
               rc == AP.OK and re.search(r"(?m)^codex +\[ART ONLY\] art only;", out)
               and not re.search(r"(?m)^(lukas|system|steven) .*art only", out)
-              and re.search(r"(?m)^lukas +\[PINNED\] pinned: we stay on it", out)
+              and re.search(r"(?m)^lukas +\[KEPT IN USE\] pinned: we stay on it", out)
               and store_snap() == before and (TMP / "plan" / "history.jsonl").read_bytes() == hist_before, (rc, out))
     finally:
         C.switch("all", False, "cleanup", p=str(TMP / "control.db"), now=NOW)

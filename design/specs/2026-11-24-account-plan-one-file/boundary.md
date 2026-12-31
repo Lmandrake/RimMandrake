@@ -317,7 +317,7 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   pins, and the `all` switches of the control store. A Claude account whose runs stop at the emergency percent, or at the floor
   where that is higher, says so. An account with none reads `no limit`. It writes nothing.
 - **limits_show_each_refusal_of_the_gate.** For each kind of work (`control.JOB_KINDS`) that the gate refuses on an account now
-  (`meter_answer`, `can_use`), a limit names that kind (`refuses`) and has the words of a sign (`sign`: ART ONLY, PAUSED AT RES).
+  (`meter_answer`, `can_use`), a limit names that kind (`refuses`) and has the words of a sign (`sign`: ART ONLY, NO NEW WORK).
   A refusal that no known limit explains is a limit with the gate's own words, so a rule of a new kind shows by itself.
   `./acct limits --check` asks the real gate for each kind on the live accounts and exits 1 with each refusal that is not shown.
   Case: on 2026-12-30 Gemini's audio reserve stood in a step's `why`; the gate did not read it, and the screen drew no sign.

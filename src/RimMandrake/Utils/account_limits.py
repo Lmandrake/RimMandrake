@@ -10,9 +10,9 @@ The user, 2026-12-30: "They are vital when they're needed, but they tend to outl
 So each limit says what it is, who set it, when, and when it ends, and OLD when it stands longer than OLD_DAYS or has no end.
 
 A limit that refuses work now names the kinds that it refuses (`refuses`, of control.JOB_KINDS) and the short words of its sign
-(`sign`: ART ONLY, PAUSED AT RES), and both come from the gate's own answer (account_plan.meter_answer, can_use), asked for each
-kind. A refusal that none of the limits here explains is a limit of its own with the gate's words (refused_unnamed), so a new kind
-of rule shows by itself. A leave line whose step keeps its share for some kinds of work (`reserve_for`) carries them as `for`.
+(`sign`: ART ONLY, NO NEW WORK; the words are in sign_words.py), and both come from the gate's own answer (account_plan.meter_answer,
+can_use), asked for each kind. A refusal that none of the limits here explains is a limit of its own with the gate's words
+(refused_unnamed), so a new kind of rule shows by itself. A leave line whose step keeps its share for some kinds of work (`reserve_for`) carries them as `for`.
 `live`: which account each machine starts new runs on. `machines` and `holds`: rimflow/machine_limits.py.
 
 Sources, each read at the call: the account plan (its leave lines, holds and pins), history.jsonl beside it (who set a line, and
@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import account_plan as AP  # noqa: E402
+import sign_words as W  # noqa: E402
 
 OLD_DAYS = 7
 PROVIDER_ACCOUNTS = {"codex": ["codex"], "gemini": ["agy"], "agy": ["agy"]}      # any other name is a Claude one (accounts_of)
@@ -104,11 +105,11 @@ def limit(what, who, at, ends, source, now, kept_for=None, sign=None, refuses=()
 
 def sign_of(refused, word):
     """-> the words of a sign: `word` when every kind of work is refused, else the kinds that still go (ART ONLY), or the one kind
-    that does not (NO DESIGN) when most go."""
+    or two that do not (NO DESIGN) when most go."""
     left = [k for k in AP.job_kinds() if k not in refused]
     if not left:
         return word
-    return ("NO " + "/".join(refused) if len(refused) < len(left) else "/".join(left) + " only").upper()
+    return W.none_of(refused) if len(refused) < len(left) else W.only(left)
 
 
 def _changes(plan, a, env, now):
@@ -143,10 +144,10 @@ def line_limits(plan, a, f, env, hist):
     if rl is None:
         steps = [s for s in plan["steps"] if s["use"] == a]
         if not steps:
-            return [limit("closed: no step of the plan uses it", None, None, None, "./acct plan", now, sign="CLOSED", refuses=every)]
+            return [limit("closed: no step of the plan uses it", None, None, None, "./acct plan", now, sign=W.CLOSED, refuses=every)]
         opens = _changes(plan, a, env, now)
         who, at = set_by(hist, steps[-1])
-        return [limit("closed to us now", who, at, opens, "./acct plan, step %s" % steps[-1]["name"], now, sign="CLOSED", refuses=every)]
+        return [limit("closed to us now", who, at, opens, "./acct plan, step %s" % steps[-1]["name"], now, sign=W.CLOSED, refuses=every)]
     s = plan["steps"][AP.find_step(plan, rl["step"])]
     who, at = set_by(hist, s)
     source, kept, left = "./acct plan, step %s" % s["name"], rl.get("reserve_for"), env.left(a)
@@ -172,12 +173,12 @@ def line_limits(plan, a, f, env, hist):
             if low and low[0] < rl["line"]:
                 what += ", down to %s%% by %s" % (AP.g(low[0]), AP.datetime.fromtimestamp(low[1], AP.TZ).strftime("%a %-I %p"))
         out.append(limit(what, who, at, min(ends) if ends else None, source, now, kept,
-                         sign="RES FOR %s" % "/".join(kept).upper() if kept and not refused else None))
+                         sign=W.only(kept) if kept and not refused else None))
     if refused:
         out.append(limit("%s%% left, at or under its %s%% line: no new %s" % (
             AP.g(left), AP.g(rl["line"]), "run" if len(refused) == len(every) else "/".join(refused) + " work"),
             who, None, _reopens(plan, a, env, rl["line"], left), source, now, refuses=refused,
-            sign=sign_of(refused, "PAUSED AT RES" if rl["line"] > floor else "USED UP")))
+            sign=sign_of(refused, W.NO_NEW_WORK if rl["line"] > floor else W.USED_UP)))
     return out
 
 
@@ -201,7 +202,7 @@ def stops(plan, now):
         who = "Lukas" if r["layer"] == "owner" or C._said(r) or t.get("stated_by") == "user" else "agent"
         out.append((accounts_of(plan, ex.get("provider")), limit(
             "%s only" % "/".join(only) if only else "stopped", who, at, r["until"], "./pipe show, act %s" % r["act"], now,
-            sign=sign_of([k for k in AP.job_kinds() if k not in only], "STOPPED"), refuses=[k for k in AP.job_kinds() if k not in only])))
+            sign=sign_of([k for k in AP.job_kinds() if k not in only], W.STOPPED), refuses=[k for k in AP.job_kinds() if k not in only])))
     return out
 
 
@@ -251,7 +252,7 @@ def refused_unnamed(plan, f, a, rows, live):
         if new:
             text = " ".join(re.sub(r"^NO: ", "", text).split())
             out.append(limit("no new run%s: %s" % (" on " + where if where else "", text), None, None, None,
-                             "the launch gate, ./acct can-use %s" % a, f["now"], sign=sign_of(new, "NO NEW RUNS"), refuses=new))
+                             "the launch gate, ./acct can-use %s" % a, f["now"], sign=sign_of(new, W.NO_NEW_WORK), refuses=new))
             out[-1]["old"] = False      # what the gate says now ends when it says something else
     return out
 
@@ -261,11 +262,11 @@ def used_up(row, now):
     out, every = [], list(AP.job_kinds())
     reset = AP.closed_short_window(row, now)
     if reset is not None:
-        out.append(limit("its 5-hour window is used up", "Anthropic", None, reset, "the account's meter", now, sign="5-HOUR LIMIT", refuses=every))
+        out.append(limit("its 5-hour window is used up", "Anthropic", None, reset, "the account's meter", now, sign=W.FIVE_HOURS, refuses=every))
     for model, w in sorted(((row or {}).get("model_weeks") or {}).items()):
         left, ends = (w or {}).get("pct_left"), AP.stamp((w or {}).get("resets_at"))
         if AP.is_num(left) and left <= 0 and ends is not None and ends > now:
-            out.append(limit("its week of %s is used up" % model, "Anthropic", None, ends, "the account's meter", now, sign="NO %s" % model.upper()))
+            out.append(limit("its week of %s is used up" % model, "Anthropic", None, ends, "the account's meter", now, sign=W.model_used_up(model)))
     return out
 
 
@@ -294,10 +295,10 @@ def gather(plan, f, hist=None, read_stops=stops, notice_of=None):
     for h in AP.active(plan["holds"], now):
         for a in AP.claude_accounts(plan):
             out[a].append(limit("no switch by itself", added_by(hist, "holds", ("id", "at"), h), AP.stamp(h.get("at")),
-                                AP.stamp(h["ends"]), "./acct plan, hold %s" % h["id"], now, sign="NO AUTO SWITCH"))
+                                AP.stamp(h["ends"]), "./acct plan, hold %s" % h["id"], now, sign=W.NO_ACCOUNT_SWITCH))
     for p in AP.active(plan["pins"], now):
         out[p["account"]].append(limit("pinned: we stay on it", added_by(hist, "pins", ("account", "at"), p),
-                                       AP.stamp(p.get("at")), AP.stamp(p["ends"]), "./acct plan, pin", now, sign="PINNED"))
+                                       AP.stamp(p.get("at")), AP.stamp(p["ends"]), "./acct plan, pin", now, sign=W.KEPT_IN_USE))
     try:
         for accounts, got in read_stops(plan, now):
             for a in accounts:
@@ -360,9 +361,9 @@ def door(a, kind):
 
 
 def unshown(got, plan, ask=door):
-    """-> each refusal of the gate that the reading `got` does not show, in words: a kind of work on a meter account, or a Claude
-    account, where no limit names that kind. An account that no machine is on is shown as that by `live`."""
-    out = []
+    """-> each refusal of the gate that the reading `got` does not show, in words, and each sign that sign_words.fault refuses.
+    Not shown: a kind of work on a meter account, or a Claude account, where no limit names that kind. An account that no machine is on is shown as that by `live`."""
+    out = ["a sign on %s: %s" % (a, W.fault(r["sign"])) for a, rows in got["accounts"].items() for r in rows if r.get("sign") and W.fault(r["sign"])]
     on = {x.get("account") for x in got["live"].values()}
     here = got["live"][AP.GN.show_machine(AP.GN.machine())].get("account")
     for a, rows in got["accounts"].items():
