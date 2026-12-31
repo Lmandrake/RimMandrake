@@ -89,6 +89,7 @@ Measured on 2026-12-30 on the game Steve3 (window 1028x749, frame limit off, 44 
 - A rock deep in the shadow of the planet: no asteroid of the save of 2026-12-29 stands there. The nearest one is at the edge of the shadow and is still lit.
   The bench draws that shadow, and the selftest reads it.
 - The machines kind: no asteroid of that save has old machines. The bench draws it.
+- The last bake of the sheets (whole ship plates, loose stones that go on over the seam of the sheet): it landed after the live visit. The bench draws it.
 
 ## To draw them again
 

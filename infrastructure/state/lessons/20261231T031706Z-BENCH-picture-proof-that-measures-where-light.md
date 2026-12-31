@@ -1,0 +1,1 @@
+A picture proof that measures where the light lies on many objects must leave out each object with a neighbour inside the measured square: two of 13 asteroids read as lit from the wrong side only because a lit neighbour stood in the square (prove_world_asteroids_live.py); do not raise the tolerance to pass
