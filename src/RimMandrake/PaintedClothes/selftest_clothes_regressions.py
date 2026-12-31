@@ -95,6 +95,7 @@ static class Test
 
         //              plain    painted  under a collar  paintedTorso
         Is(HeadRules.Body("plain", "slim", "collared", true),  "collared", "a coat under a stiff collar");
+        Is(HeadRules.Body("plain", "slim", "collared", false), "collared", "an unpainted person under a stiff collar");
         Is(HeadRules.Body("plain", "slim", null,       true),  "slim",     "a painted man");
         Is(HeadRules.Body("plain", "slim", null,       false), "plain",    "another man");
         Is(HeadRules.Body("plain", null,   null,       true),  "plain",    "a painted man where nobody cut a garment for him");
@@ -1092,10 +1093,11 @@ static class Wardrobe
             string want = person ? "RM_PaintedClothes/OnPaintedBodies/robe" : "robe", got = Get(ShaderDatabase.Cutout, "robe", new Apparel { Wearer = new Pawn() }).graphic.path;
             if (got != want) throw new Exception("The robe on " + (person ? "a painted" : "another") + " person has the pictures " + got + ", not " + want);
         }
-        // A garment of the body with a cut for under a collar: that cut under a collar, else its own picture, also on a painted person for whom nobody cut it.
+        // A garment of the body with a cut for under a collar: that cut under a collar, else its own picture, on painted and unpainted people alike.
+        foreach (bool person in new[] { false, true })
         foreach (bool collar in new[] { false, true, false })
         {
-            PaintedPeople.painted = true; var worn = new Apparel { Wearer = new Pawn { collared = collar, story = new Story { bodyType = new BodyType { defName = "Thin" } } } };
+            PaintedPeople.painted = person; var worn = new Apparel { Wearer = new Pawn { collared = collar, story = new Story { bodyType = new BodyType { defName = "Thin" } } } };
             string want = collar ? "RM_PaintedClothes/UnderCollars/harness_Thin" : "harness_Thin", got = Get(ShaderDatabase.Cutout, "harness_Thin", worn).graphic.path;
             if (got != want) throw new Exception("The harness " + (collar ? "under a collar" : "alone") + " has the pictures " + got + ", not " + want);
         }

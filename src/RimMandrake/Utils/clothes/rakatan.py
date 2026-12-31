@@ -529,7 +529,7 @@ def under_collar(im, v):
     """The harness as it is worn under a tall collar or a cowl, in the measure of the game: its spikes stood out past the collar like two loose blades, and from behind its own stiff neck piece looked out
     of the cowl. The shoulders slope down to the cape, and the neck piece is gone from behind."""
     if v == "east": return im                                                     # there both lie under the collar
-    y, x = np.mgrid[0:H, 0:W].astype(float); half = np.interp(y[:, 0], (300, 306, 314, 326, 344, 372), (30, 52, 66, 78, 84, 88)); half[:300] = 0; half[373:] = W
+    y, x = np.mgrid[0:H, 0:W].astype(float); half = np.interp(y[:, 0], (300, 306, 314, 326, 344, 372), (30, 52, 66, 78, 84, 88)); half[:300] = -1; half[373:] = W
     if v == "south": half[:320] = np.maximum(half[:320], 62)                       # its open collar stands inside the other one
     inside = half[:, None] - np.abs(x - 256); p = pre(im); p *= np.clip(inside + .5, 0, 1)[..., None]; p[..., :3] *= np.where(y < 373, .62 + .38 * np.clip(inside / 9, 0, 1), 1)[..., None]; return unpre(p)
 

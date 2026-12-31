@@ -102,13 +102,14 @@ spare = min(min(half(worn, y)) - max(half(eyes, y)) for y in range(248, 297, 4))
 check("from behind the tall collar hides both eyes, the head turned a little", spare >= TURN, int(spare))
 
 art = HERE / "Textures"; cut = lambda n, v: next(f for f in (art / f"{sub}Things/Pawn/Humanlike/Apparel/{n}/{n}_Thin_{v}.png" for sub in ("RM_PaintedClothes/UnderCollars/", "")) if f.exists())
-seen = lambda f, v: np.asarray(rakatan.on_body(Image.open(f).convert("RGBA"), v))[..., 3] > 128; row = np.arange(rakatan.H)[:, None]; past = {}
+seen = lambda f, v, th=128: np.asarray(rakatan.on_body(Image.open(f).convert("RGBA"), v))[..., 3] > th; row = np.arange(rakatan.H)[:, None]; past = {}
 for c in sorted(coats):
     for n in sorted(neck):
         for v in ("south", "north"):                                                           # above the shoulders (row 296) nothing of a coat stands beside or above what is worn round the neck
-            out = int((seen(cut(c, v), v) & ~seen(art / f"Things/Pawn/Humanlike/Apparel/{n}/{n}_Thin_{v}.png", v) & ~rakatan.masks(v)["head"] & (row < 296)).sum())
+            out = int((seen(cut(c, v), v, 20) & ~seen(art / f"Things/Pawn/Humanlike/Apparel/{n}/{n}_Thin_{v}.png", v) & (~rakatan.masks(v)["head"] if v == "south" else True) & (row < 296)).sum())
             if out > 40: past[c, n, v] = out
 check("no spike and no neck piece of a coat stands out past the collar or the cowl", not past, past)
+check("under_collar removes the neck piece from behind, centerline included", not (np.asarray(rakatan.under_collar(Image.new("RGBA", (rakatan.W, rakatan.H), (200, 200, 200, 255)), "north"))[:300, :, 3] > 0).any())
 check("a cut for under a collar has all three sides", all(len(list(d.glob("*_Thin_*.png"))) == 3 for d in (art / "RM_PaintedClothes/UnderCollars/Things/Pawn/Humanlike/Apparel").glob("*")) and (art / "RM_PaintedClothes/UnderCollars").exists())
 
 tags = set().union(*(of(d, "tags") for d in defs.values())); asked = {}
