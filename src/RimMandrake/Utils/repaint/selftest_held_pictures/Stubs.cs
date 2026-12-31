@@ -8,6 +8,12 @@ namespace UnityEngine
     public class Texture { public string name; }
     public class Texture2D : Texture { }
     public class Shader { public static int PropertyToID(string name) => name.GetHashCode(); }
+    /// The pictures of the base game itself. Those of the expansions lie in the bundles of the mods (ContentFinder.theBundles).
+    public static class Resources
+    {
+        public static readonly Dictionary<string, Texture2D> pictures = new Dictionary<string, Texture2D>();
+        public static T Load<T>(string path) where T : class => pictures.TryGetValue(path, out Texture2D t) ? (T)(object)t : null;
+    }
     public class Material
     {
         public string name;
@@ -44,10 +50,11 @@ namespace Verse
     }
     public static class ContentFinder<T> where T : class
     {
-        public static readonly Dictionary<string, T> theGames = new Dictionary<string, T>(), theMods = new Dictionary<string, T>();
-        public static T TryFindAssetInModBundles(string path) => theGames.TryGetValue(path, out T t) ? t : null;
-        public static T Get(string path, bool reportFailure) => theMods.TryGetValue(path, out T t) ? t : TryFindAssetInModBundles(path);
+        public static readonly Dictionary<string, T> theBundles = new Dictionary<string, T>(), theMods = new Dictionary<string, T>();
+        public static T TryFindAssetInModBundles(string path) => theBundles.TryGetValue(path, out T t) ? t : null;
+        public static T Get(string path, bool reportFailure) => theMods.TryGetValue(path, out T t) ? t : Resources.Load<T>("Textures/" + path) ?? TryFindAssetInModBundles(path);
     }
+    public static class GenFilePaths { public static string ContentPath<T>() => "Textures/"; }
     public class ModAssemblyHandler { public List<Assembly> loadedAssemblies = new List<Assembly>(); }
     public class ModContentHolder<T> { public Dictionary<string, T> contentList = new Dictionary<string, T>(); }
     public class ModContentPack

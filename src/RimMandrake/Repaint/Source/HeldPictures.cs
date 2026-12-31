@@ -23,13 +23,14 @@ namespace RimMandrake.Repaint
             LongEventHandler.ExecuteWhenFinished(() => Renew(null));      // after the static constructors of every mod
         }
 
+        /// The base game's pictures lie in the resources of the program, those of the expansions in the bundles of their mods (ContentFinder.Get looks in this order).
         /// The picture that the game finds now where it found `held` before; null when `held` is no picture that this mod paints again.
         private static Texture2D Now(Texture held)
         {
             if (held == null || ours.Contains(held) || !pathsByName.TryGetValue(held.name, out List<string> paths))
                 return null;
             foreach (string path in paths)
-                if (ReferenceEquals(ContentFinder<Texture2D>.TryFindAssetInModBundles(path), held))
+                if (Resources.Load<Texture2D>(GenFilePaths.ContentPath<Texture2D>() + path) == held || ContentFinder<Texture2D>.TryFindAssetInModBundles(path) == held)
                 {
                     Texture2D now = ContentFinder<Texture2D>.Get(path, false);
                     return ReferenceEquals(now, held) ? null : now;
