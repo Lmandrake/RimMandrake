@@ -36,6 +36,10 @@ prints are named in brackets.
   or chasm terrain, no building on the cell or beside it, no item or plant on the cell, each stack within its stack
   limit. [one_stack_per_cell, no_stack_on_water, no_stack_in_or_beside_a_building, no_stack_on_a_plant,
   stacks_within_the_stack_limit, stacks_lie_near_the_crew]
+- **a-staged-row-stays-clear.** While there is room within 36 cells of the colonists' middle, each stack lies more than 4 cells
+  from every colonist, so that no crate or bottle covers people who stand there to be looked at. In a narrow place the stacks
+  lie on the nearest free cells. [no_stack_on_or_between_the_people_of_a_row, the_stacks_lie_beside_the_rows,
+  a_narrow_place_still_gets_its_food]
 - **opt-out-is-stated.** A scene or walk that tests hunger, thirst or scarcity says `off: <why>`
   (`needs["provision"]`, walk_stage.json `"provision"`, walk_plan.json `"provision"`); nothing is touched, the why is
   kept, the map still reads SHORT; an off with no reason is refused. [opt_out_reads_off_with_its_why,

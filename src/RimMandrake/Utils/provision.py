@@ -44,6 +44,7 @@ BOTTLES_PER_DAY = 5                       # thirst falls 0.8/day, up to 3x in he
 TOP_UP = ("Food", THIRST, "Rest", "Joy")  # the needs set full at the start; the others are the scene's own
 BLOCKING_TERRAIN = re.compile(r"(?i)water|marsh|lava|chasm|void")
 SEARCH = 12                               # cells from the colonists' middle searched for free cells
+APART = 4                                # a stack lies farther than this from every colonist while there is room: a staged row is there to look at
 PROVISIONED, SHORT, OFF, NO_COLONISTS, COULD_NOT_LOOK = "PROVISIONED", "SHORT", "OFF", "NO_COLONISTS", "COULD_NOT_LOOK"
 
 
@@ -154,6 +155,26 @@ def free_cells(call, at, radius=SEARCH):
     return sorted(free, key=lambda c: ((c[0] - at[0]) ** 2 + (c[1] - at[1]) ** 2, c))
 
 
+def places(call, pawns, stacks):
+    """-> the free cells near the pawns' middle, best first: those farther than APART from every pawn, nearest first, then the
+    rest. It looks wider, up to 3 x SEARCH, until `stacks` such cells are found. A wider look that cannot be read ends the
+    search with the cells of the last one."""
+    at, best = middle(pawns), []
+    for radius in (SEARCH, 2 * SEARCH, 3 * SEARCH):
+        try:
+            cells = free_cells(call, at, radius)
+        except Unread:
+            if not best:
+                raise
+            break
+        crowded = {(p["x"] + dx, p["z"] + dz) for p in pawns for dx in range(-APART, APART + 1) for dz in range(-APART, APART + 1)}
+        apart = [c for c in cells if c not in crowded]
+        best = apart + [c for c in cells if c in crowded]
+        if len(apart) >= stacks:
+            break
+    return best
+
+
 def plan(short, cells):
     """-> ([(def, x, z, count)], [def whose shortfall found no cell]): one stack per free cell, meals first."""
     ops, left, cells = [], [], list(cells)
@@ -208,7 +229,7 @@ def provide(call, days=DAYS, off=None):
                 if not isinstance(d, dict) or d.get("success") is False:
                     raise Unread("a colonist has %s but %s is not a loaded def: %s" % (THIRST, WATER, (d or {}).get("message")))
             pawns = colonists(call)
-            ops, left = plan(before["short"], free_cells(call, middle(pawns)))
+            ops, left = plan(before["short"], places(call, pawns, sum(-(-n // STACK.get(d, 1)) for d, n in before["short"].items())))
             if ops:
                 r = call("jawa/spawn_batch", ops=";".join("%s:%d,%d,%d" % op for op in ops), stuff=BOTTLE_STUFF)
                 if not isinstance(r, dict) or r.get("success") is False:

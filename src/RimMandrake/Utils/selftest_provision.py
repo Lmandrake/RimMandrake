@@ -156,6 +156,29 @@ def t_placed_where_a_pawn_can_take_it():
     check("stacks_lie_near_the_crew", near is not None and near <= 12, near)
 
 
+def t_a_staged_row_stays_clear():
+    """The Jawa walk of 2026-12-31 on ArchBig: four rows of Jawas to look at, and 112 crates and bottles lay on the third row
+    (the colonists' middle), under and between the Jawas that the user had to judge."""
+    g = Game()
+    g.size = 110
+    g.terrain = {(x, z): "Sand" for x in range(g.size) for z in range(g.size)}
+    g.things = []
+    need = dict(g.pawns[0]["needs"])
+    g.pawns = [{"id": "Row%d_%d" % (r, i), "x": 32 + 4 * i, "z": 40 + 7 * r, "needs": dict(need)} for r in range(4) for i in range(10)]
+    rep = P.provide(g.call)
+    cells = [(t["x"], t["z"]) for t in g.spawned()]
+    near = [c for c in cells if any(abs(c[0] - p["x"]) <= P.APART and abs(c[1] - p["z"]) <= P.APART for p in g.pawns)]
+    check("a_staged_row_is_provisioned", rep["state"] == P.PROVISIONED and len(cells) > 80, rep)
+    check("no_stack_on_or_between_the_people_of_a_row", not near, near[:8])
+    far = max(min(max(abs(c[0] - p["x"]), abs(c[1] - p["z"])) for p in g.pawns) for c in cells) if cells else None
+    check("the_stacks_lie_beside_the_rows", far is not None and far <= 24, far)
+    # a narrow place: no cell is far enough from the crew, so the food lies near them all the same
+    g = Game()
+    g.terrain = {(x, z): "Soil" for x in range(17, 25) for z in range(18, 24)}
+    rep = P.provide(g.call)
+    check("a_narrow_place_still_gets_its_food", rep["state"] == P.PROVISIONED, rep)
+
+
 def t_a_stuffed_thing_names_its_stuff():
     """The walk of 2026-12-28 on ArchBig logged 67 "MakeThing error" lines: a bottle spawned with no material."""
     check("the_water_bottle_reads_as_made_from_stuff", P.WATER in STUFFED and P.MEAL not in STUFFED, sorted(STUFFED)[:20])
@@ -387,7 +410,8 @@ def t_walk_stage_provisions_and_refuses_short():
 
 def main():
     for fn in (t_provisioned_by_default, t_idempotent, t_placed_where_a_pawn_can_take_it, t_opt_out_is_stated,
-               t_four_answers, t_no_thirst_no_water, t_scene_open_provisions, t_walk_stage_provisions_and_refuses_short, t_a_stuffed_thing_names_its_stuff):
+               t_four_answers, t_no_thirst_no_water, t_scene_open_provisions, t_walk_stage_provisions_and_refuses_short, t_a_stuffed_thing_names_its_stuff,
+               t_a_staged_row_stays_clear):
         fn()
     print("%d failed" % len(FAILS) if FAILS else "all passed")
     return 1 if FAILS else 0
