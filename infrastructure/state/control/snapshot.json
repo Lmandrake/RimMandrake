@@ -11,7 +11,7 @@
    "why": "art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan"
   }
  ],
- "last_act_at": 1798739839.6789541,
+ "last_act_at": 1798745976.5288389,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -47,10 +47,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1468,
+ "rev": 1470,
  "schema": 1,
- "sent_at": 1798740717.037995,
- "sent_at_utc": "2026-12-31T18:11:57Z",
+ "sent_at": 1798746553.0299385,
+ "sent_at_utc": "2026-12-31T19:49:13Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -163,9 +163,23 @@
     "now": true,
     "to": "steven",
     "why": "You're using too much Lukas account from here, I see a dense stream heading to Lands - Light on the Ops interface. Only 3% left. Those builders should move to Steven account and use Codex/Gemini as much as possible as an orchestration agent."
+   },
+   {
+    "at": "2026-12-31T11:39:17-08:00",
+    "ends": "2026-12-31T11:39:36-08:00",
+    "now": false,
+    "to": "lukas",
+    "why": "When safe it's time for new context plus account switch from Steve to others. Don't lose work."
+   },
+   {
+    "at": "2026-12-31T11:39:36-08:00",
+    "ends": "2026-12-31T12:39:36-08:00",
+    "now": true,
+    "to": "lukas",
+    "why": "When safe it's time for new context plus account switch from Steve to others. Don't lose work."
    }
   ],
-  "account_plan.rev": 106,
+  "account_plan.rev": 108,
   "account_plan.steps": [
    {
     "leave": 1,
