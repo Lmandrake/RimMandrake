@@ -43,7 +43,8 @@ Two ways were drawn on 2026-12-30 with the same sun from five directions.
 - The rock, its size (4.2 to 6.4 units; the planet has 100) and the way it lies come from the ID of the world object, so they are the same after each load.
 - All asteroids are one mesh and one draw, the far ones first. The shader works out the planet, its shadow and the rings for itself and tests no depth.
 - The game still owns each asteroid. Only its icon is left out while ours is drawn. The game is told how large the rock is on the screen, and so a click finds it.
-- When a layer other than the orbit is chosen, the game shows the asteroids at 30%; ours do the same and stay small, so that they do not hide the ground.
+- When a layer other than the orbit is chosen, the game shows the asteroids at 30%; ours do the same and stay small, and only
+  beside the globe: a faint rock over a sea looks like a stain or an island. One that is chosen, searched for or has an open map is seen there too.
   Between the camera heights 1000 and 1100 they grow to whole (`RM_WorldZoom.Orbit`): the wheel changes to the orbit at 1100.
 - The sheets are not under `Textures/`: the game would press them there, and a pressed height throws steps into the shadows.
 
@@ -74,9 +75,10 @@ Two ways were drawn on 2026-12-30 with the same sun from five directions.
 - **a-row-is-whole.** Each row has shapes that are on the sheet, no ore stands in two rows, and one row is for every other ore.
 - **drawn-in-its-place.** Over the rings and over the clouds of the game, which lie far under an asteroid.
 - **comes-with-the-height.** Strength and size of a rock are the same just below and just above the height where the wheel changes to the orbit.
+- **none-over-the-ground.** While a layer other than the orbit is chosen, no asteroid lies over the globe, unless it is chosen, searched for or has an open map.
 - **ships-on-and-switches.** On by default, saved, reset, applied at once.
 - **dll-built-from-source.** The committed DLL is built from these sources.
-- Live: **every-asteroid-is-a-rock**, **lit-side-to-the-sun** (measured on pictures of the game, on rocks with no neighbour in the measured square; at most one reading
+- Live: **every-asteroid-is-a-rock**, **lit-side-to-the-sun** (measured on pictures of the game, on rocks with no neighbour in the measured square; at most one rock
   in ten may lean the other way, and ten rocks are the least that decide), **the-game-finds-the-rock**, **click-selects**,
   **switch-gives-the-icons-back**, and the cost below.
 

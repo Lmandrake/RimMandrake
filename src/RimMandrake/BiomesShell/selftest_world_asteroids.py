@@ -174,6 +174,14 @@ def t_comes_with_the_height(f):
     return []
 
 
+def t_none_over_the_ground(f):
+    s = body(f, "static void Draw()")
+    if "if (halo.a <= 0f) show *= Mathf.Lerp(Mathf.InverseLerp(100f, 106f, Vector3.Cross((r.at - eye).normalized, eye).magnitude), 1f, near);" not in s \
+            or s.index("Color halo = Halo(") > s.index("if (halo.a <= 0f) show *="):
+        return ["from the ground a faint rock lies over the sea like a stain"]
+    return []
+
+
 def t_the_sheets_ship(f):
     """Not under Textures: the game would press them there, and a pressed height throws steps into the shadows."""
     said = subprocess.run(["git", "-C", HERE, "ls-files", "-co", "--exclude-standard", "--full-name", SHEETS], capture_output=True, text=True, check=True).stdout.split()
@@ -375,6 +383,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_drawn_in_its_place, FRAG, "        float lit = max(smoothstep(0.975, 1.035, off), step(0.0, day));", "        float a = length(at), lit = day < 0.0 ? 0.0 : 1.0;"),
     (t_drawn_in_its_place, FRAG, "(1.0 - smoothstep(1.25, 1.62, 1.0 + away))", "smoothstep(1.62, 1.25, 1.0 + away)"),
     (t_comes_with_the_height, CODE, "? 1f : orbital;", "? 1f : 0f;"),
+    (t_none_over_the_ground, CODE, "InverseLerp(100f, 106f,", "InverseLerp(0f, 1f,"),
+    (t_none_over_the_ground, CODE, "eye).magnitude), 1f, near)", "eye).magnitude), 1f, 1f)"),
     (t_the_sheets_ship, CODE, 'Sheet("Shape")', 'Sheet("Shapes")'),
     (t_the_sheets_ship, CODE, "linear: true", "linear: false"),
     (t_live_proof_restores_belt, LIVE, 'ask(BELT, "Switch", "on", "true")', ""),
@@ -384,7 +394,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 def main():
     f = load()
     checks = (t_the_game_keeps_its_own, t_ships_on_and_switches, t_the_line_stands_still, t_the_same_rock_after_a_load, t_one_set_of_numbers, t_a_row_is_whole,
-              t_drawn_in_its_place, t_comes_with_the_height, t_the_sheets_ship, t_live_proof_restores_belt)
+              t_drawn_in_its_place, t_comes_with_the_height, t_none_over_the_ground, t_the_sheets_ship, t_live_proof_restores_belt)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:

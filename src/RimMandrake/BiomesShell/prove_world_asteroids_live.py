@@ -147,10 +147,11 @@ def main():
                                 v = light_way(seen, at["x"], at["y"], at["half"], (at["sunx"], at["suny"]))
                                 if v is not None:
                                     got.append((round(v, 2), t, m))
-                        # one rock may be lopsided; light from a wrong side turns the most of them round
+                        # one ROCK may be lopsided, and it is so in each picture of it: rocks are counted, not readings. Light from a wrong side turns the most of them round
+                        rocks = {x[1] for x in got}
                         bad, mean = [x for x in got if x[0] <= 0], statistics.median(x[0] for x in got) if got else 0
-                        row("lit-side-to-the-sun", "%s: %d readings of %d rocks before the sky lean %.2f toward the sun, away from it: %s" % (view, len(got), len({x[1] for x in got}), mean, bad or "none"),
-                            mean > 0.12 and len(bad) <= len(got) // 10 if len({x[1] for x in got}) >= 10 else None)   # of fewer, one lopsided rock is more than one in ten
+                        row("lit-side-to-the-sun", "%s: %d readings of %d rocks before the sky lean %.2f toward the sun, away from it: %s" % (view, len(got), len(rocks), mean, bad or "none"),
+                            mean > 0.12 and len({x[1] for x in bad}) <= len(rocks) // 10 if len(rocks) >= 10 else None)   # of fewer, one lopsided rock is more than one in ten
                     ask(FX, "Switch", "only", "")
                     ask(BELT, "Switch", "on", "true")
                     for view in ("4_oblique", "5_close", "1_sun_side"):

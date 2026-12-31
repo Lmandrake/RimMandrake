@@ -265,11 +265,13 @@ namespace RimMandrake.Biomes
                 r.half = 0f;
                 float share = ExpandableWorldObjectsUtility.TransitionPct(r.o), near = r.o.Tile.Layer == PlanetLayer.Selected ? 1f : orbital;
                 float show = (share > 0f ? Mathf.Lerp(share, 1f, near) : 0f) * Mathf.InverseLerp(8f, 40f, r.depth);
+                Color halo = Halo(r.o, targeter, search);
+                // a faint rock over a sea looks like a stain or an island: from the ground it is seen beside the globe only, unless it is called for by its light
+                if (halo.a <= 0f) show *= Mathf.Lerp(Mathf.InverseLerp(100f, 106f, Vector3.Cross((r.at - eye).normalized, eye).magnitude), 1f, near);
                 if (show <= 0.003f) continue;                                                               // the camera stands under the orbit
                 float size = Mathf.Max(r.size, leastPixels * (r.size / sizeLarge + 0.25f) * Prefs.UIScale * r.depth / focal);   // far off, a small one is still the smaller
                 if (near < 1f) size = Mathf.Lerp(Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal), size, near);
                 r.half = size * focal / r.depth;
-                Color halo = Halo(r.o, targeter, search);
                 bool marked = halo.a <= 0f && RM_BiomesSettings.asteroidBelt;
                 if (marked) halo = Mark(r, Vector3.Dot((eye - r.at).normalized, sun));
                 Quaternion q = r.loose ? Quaternion.AngleAxis(clock / turnSeconds * 360f % 360f, r.axis) * r.turn : r.turn;
