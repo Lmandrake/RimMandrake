@@ -164,7 +164,8 @@ TILE = math.radians(1.4752)      # from one tile to the next
 GROUNDS = grounds()
 HEIGHTS = [125, 128, 150, 170, 171, 200, 230, 260, 300, 340, 420, 620, 900, 1100]
 SHOWS = [(0.5, 0.0, 0.2), (0.0, 0.0, 1.0), (0.16, 0.16, 1.0), (0.10, 0.16, 1.0), (0.19, 0.16, 1.0), (0.19, 0.16, 0.8), (0.50, 0.16, 0.45), (1e9, 0.16, 0.2), (0.4, 0.16, 0.0)]
-FADES = [(-1.0, 0.6, 0.0), (-1.0, 0.4, 0.0), (0.0, 0.6, 0.05), (0.0, 0.6, 9.0), (1.0, 0.4, 0.05), (1.0, 0.4, 9.0), (0.5, 0.6, 0.0)]      # (it was, it shows, seconds)
+FADES = [(-1.0, 0.6, 0.0), (-1.0, 0.4, 0.0), (0.0, 0.6, 0.05), (0.0, 0.6, 9.0), (1.0, 0.4, 0.05), (1.0, 0.4, 9.0), (0.5, 0.6, 0.0),
+         (0.0, 0.6, 0.1), (0.0, 0.6, 0.2), (1.0, 0.4, 0.2)]      # (it was, it shows, seconds); the last three: whole or gone in a fifth of a second
 WAYS = [(5.0, 0.0), (0.0, 0.1), (0.3, 0.1), (0.8, 0.1), (2.0, 0.1)]
 Q, PATHS, ROADS, STATES, LEFTS, STRIPS, SPENTS, STAYS, GIVES = questions()
 
@@ -261,7 +262,7 @@ def t_each_has_its_own_close_by(o):
 
 def t_whole_or_gone(o):
     """At rest a sign is whole or gone: what it shows on the way decides only which of the two, and time brings it there."""
-    want = ("1", "0", "between", "1", "between", "0", "0.5")      # a sign that was not looked at yet takes its end at once
+    want = ("1", "0", "between", "1", "between", "0", "0.5", "0.5", "1", "0")      # a sign that was not looked at yet takes its end at once
     return ["the sign %s is drawn at %s, not %s" % (s, x, w) for s, x, w in zip(FADES, o[12], want) if not (0.01 < float(x) < 0.99 if w == "between" else abs(float(x) - float(w)) <= 1e-6)]
 
 
@@ -337,6 +338,23 @@ def t_proof_sees_a_find_that_show_all_dropped(f):
         load("new", show_all=True)
         if (proof.switched_off_again(call, load, lambda: dict(game), "new") == keep) == drops:
             bad.append("the proof does not see a find that the switch lost" if drops else "the proof loses a find by itself")
+    return bad
+
+
+def t_proof_sees_a_sign_that_went(f):
+    import prove_place_signs_live as proof
+    at = lambda degrees: lambda t: math.cos(math.radians(degrees))
+    bad = []
+    if proof.went({1: 0, 2: 0}, {2: 0}, lambda t: True, at(0), 260) != [1] or proof.parts_hold([(260, 1)]):
+        bad.append("the proof passes a descent on which one sign went")
+    if not proof.parts_hold([]):
+        bad.append("the proof fails a descent on which no sign went")
+    if proof.went({1: 0}, {}, lambda t: True, at(70), 420) != [] or proof.went({1: 0}, {}, lambda t: True, at(60), 420) != [1]:
+        bad.append("the proof does not tell a sign that the rim thins out from one that went")
+    if proof.afar_ok(proof.WHOLE, {}, {1: 0}, [], 0, 0) or proof.afar_ok(proof.MIDDLE, {}, {1: 0}, [], 0, 0):
+        bad.append("the proof passes a picture from afar with no sign, where the slider at 0 shows some")
+    if not proof.afar_ok(proof.WHOLE, {1: 0}, {1: 0}, [], 0, 0) or not proof.afar_ok(proof.WHOLE, {}, {}, [], 0, 0):
+        bad.append("the proof fails a good picture from afar")
     return bad
 
 
@@ -534,6 +552,7 @@ def t_dll_built_from_source():
 KERNEL_MUTANTS = (
     (t_whole_or_gone, "double to = shows >= 0.5 ? 1.0 : 0.0;", "double to = shows;"),
     (t_whole_or_gone, "was < 0.0 ? to : ", ""),  # (the check that must go red, old, new)
+    (t_whole_or_gone, "FadeSeconds = 0.2", "FadeSeconds = 4.0"),
     (t_near_the_path, "Dot(Cross(n, a), place) > 0 && ", ""),
     (t_near_the_path, "return beside ?", "return true ?"),
     (t_near_the_path, "if (l < 1e-9) return ends;", "if (l < 1e-9) return 0;"),
@@ -615,7 +634,8 @@ def main():
     on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered,
                  t_few_from_afar, t_each_has_its_own_close_by, t_whole_or_gone)
     on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship, t_only_the_plan_stands,
-               t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped)
+               t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped,
+               t_proof_sees_a_sign_that_went)
     try:
         o = run(f, dotnet, where)
         bad += [(c.__name__, w) for c in on_kernel for w in c(o)]

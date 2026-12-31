@@ -4,7 +4,8 @@
   planet-of-the-plan   the marked places on the planet are those that the plan gives this planet: no other mark of a called-out kind stands there.
   few-from-afar        the signs in the window at three heights, by day and in the dark, all of them (the slider at 0) and as shipped; on the whole
                        globe the shipped signs of one family stand apart, and no sign lies on a seal.
-  parts-on-the-way     on the way down no sign goes: each sign that stands higher up stands lower down too, where it is still in the window.
+  parts-on-the-way     on the way down no sign goes: each sign that stands higher up stands lower down too, where it is still in the window and
+                       not at the rim of the planet.
   each-has-its-own     close by, each place that the clan knows has its sign, on or beside its tile, with its name.
   click-finds-it       the real mouse on a sign at each height: the tip names the place, and a click selects its tile. Only with --mouse.
 
@@ -34,6 +35,9 @@ VIEWS = {"globe_day": (11909, WHOLE), "globe_day_2": (17011, WHOLE), "globe_dark
 MOST = 40                  # signs on one picture of the whole globe; the seals on it are 46 at most
 EDGE = 30                  # pixels: a sign nearer to the edge of the window than this is not looked for
 FAR_GAP = 0.088            # of the height of the window: RM_KnownPlacesKernel.FarGap
+# The page's rim: ground seen from the side has room for fewer signs. On the heights of parts-on-the-way the kernel's facing / reach falls on the way
+# down only where the lower camera sees the ground at a facing under 0.17 (computed 2026-12-30), so only there may the rim take a sign.
+RIM = 0.2
 
 
 def read_view(text):
@@ -56,6 +60,25 @@ def too_near(signs, gap):
 def gone(high, low, inside):
     """The signs that stand at the higher camera and not at the lower one, of those whose place is `inside` the lower window."""
     return sorted(t for t in high if t not in low and inside(t))
+
+
+def at_rim(cos, height):
+    """Is the ground at this angle from under the camera seen from the side? The facing of RM_KnownPlacesKernel.Shows; the planet has the radius 100."""
+    return (height * cos - 100.0) / math.sqrt(height * height - 200.0 * height * cos + 10000.0) < RIM
+
+
+def went(high, low, inside, cos_of, height):
+    """The signs that went on the way down to the camera at `height`. cos_of: the cosine of the angle between a tile and the tile under the camera."""
+    return [t for t in gone(high, low, inside) if not at_rim(cos_of(t), height)]
+
+
+def parts_hold(lost):
+    return not lost
+
+
+def afar_ok(height, signs, every, near, covered, fading):
+    """One picture from afar. signs: as shipped; every: with the slider at 0."""
+    return bool(signs or not every) and covered == 0 and not fading and (height != WHOLE or not near and len(signs) <= MOST)
 
 
 def main():
@@ -133,7 +156,7 @@ def main():
                     crowd = ask(OURS, "Crowd")
                     covered = int(re.search(r"covered=(\d+)", crowd)[1])
                     near = too_near(signs, FAR_GAP * high * 0.55) if height == WHOLE else []      # a step aside takes some of the gap
-                    ok = covered == 0 and not said["fading"] and (height != WHOLE or not near and len(signs) <= MOST)
+                    ok = afar_ok(height, signs, every[2], near, covered, said["fading"])
                     row("few-from-afar", "%s, tile %d, height %d: %d signs with the slider at 0, %d as shipped (%s); %d of one family too near, %d on a seal, %d neither whole nor gone" % (
                         name, tile, height, len(every[2]), len(signs), " ".join("%s %d" % (f, sum(s[3] == f for s in signs.values())) for f in sorted({s[3] for s in signs.values()})),
                         len(near), covered, said["fading"]), ok)
@@ -149,10 +172,10 @@ def main():
                             full = view()[2]
                             ask(SIGNS, "Thin", 1)
                             inside = lambda t: t in full and EDGE < full[t][0] < wide - EDGE and EDGE < full[t][1] < high - EDGE
-                            lost += [(height, t) for t in gone(last, signs, inside)]
+                            lost += [(height, t) for t in went(last, signs, inside, lambda t: float(V[t] @ V[tile]), height)]
                         last = signs
                         counts.append(len(signs))
-                    row("parts-on-the-way", "over tile %d, from 900 down to %d: %s signs; %d went on the way %s" % (tile, CLOSE, " ".join(map(str, counts)), len(lost), lost[:4]), len(lost) <= 1)
+                    row("parts-on-the-way", "over tile %d, from 900 down to %d: %s signs; %d went on the way %s" % (tile, CLOSE, " ".join(map(str, counts)), len(lost), lost[:4]), parts_hold(lost))
 
                 none, noname, seen = [], [], 0
                 for t, r in known.items():
