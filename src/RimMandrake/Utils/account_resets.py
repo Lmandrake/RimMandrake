@@ -1034,8 +1034,8 @@ def page_resets_at(line, now):
     return None
 
 
-# "Fable reset", "Weekly reset", "2 Fable resets", "Fable reset x2": the heading of one card of the list
-CARD_RX = re.compile(r"(?:(?P<n>\d+)\s+)?(?P<name>[\w’' -]{0,40}?\bresets?)(?:\s*[x×(]\s*(?P<m>\d+)\)?)?$", re.I)
+# "Fable reset", "Weekly reset", "2 Fable resets", "Fable reset x2", "Fable reset · 2": the heading of one card of the list
+CARD_RX = re.compile(r"(?:(?P<n>\d+)\s+)?(?P<name>[\w’' -]{0,40}?\bresets?)(?:\s*[x×(·]\s*(?P<m>\d+)\)?)?$", re.I)
 
 
 def page_cards(part, now) -> list:
@@ -1051,7 +1051,7 @@ def page_cards(part, now) -> list:
             body = False
         elif out:
             body = True
-            if out[-1]["deadline"] is None and re.match(r"(?:expires?|use by)\b", x, re.I):
+            if out[-1]["deadline"] is None and re.match(r"(?:(?:all )?expires?|use by)\b", x, re.I):
                 out[-1]["deadline"] = next(iter(deadlines("reset " + x, now)), None)
     return out
 
@@ -1090,7 +1090,11 @@ def parse_page(which, text, now, rows) -> tuple:
         if any(re.match(r"no resets\b", x, re.I) for x in part):
             return fits[0], answer(ZERO, "", count=0, resets=[])
         return None, answer(FAILED, f"{fits[0]}'s page has a \"Limit resets\" part in a form not known: look at it")
-    return fits[0], answer(OK, "", count=sum(x["count"] for x in resets), resets=resets)
+    count = sum(x["count"] for x in resets)
+    said = next((int(m[1]) for m in (re.match(r"(\d+) available$", x) for x in part) if m), count)
+    if said != count:       # the page's own count: a card, or the number on one, was not understood
+        return None, answer(FAILED, f"{fits[0]}'s page says {said} available and its cards give {count}: look at it")
+    return fits[0], answer(OK, "", count=count, resets=resets)
 
 
 def page(which, src=None, now=None, opener=None, min_idle=0, tell=None):

@@ -634,6 +634,11 @@ def card(name="Fable reset", expires="Expires Mar 8, 2027, 11:59 PM PST"):
 
 
 PAGE = page_text(58, "Dec 23, 12:00 PM", *NONE)
+# The resets part of an account that holds two of one kind, word for word
+TWO_ON_ONE = ("[Text] 2 available", "[Group] Fable reset · 2", "[Text] Fable reset · 2", "[Button] Fable reset · 2",
+              "[Text] All expire Mar 8, 2027, 11:59 PM PST",
+              "[Text] Refills your Fable allowance and gives back what Fable used on your weekly limit. It doesn’t reset your whole week.",
+              "[Button] Reset for free Fable reset · 2", "[Text] There’s no Fable usage to reset right now.")
 MARCH = at(3, 8, 23, 59, 2027)
 ROWS = {"system": {"week_pct_used": 58.0, "week_resets_at": "2026-12-23T11:59-08:00"},
         "steven": {"week_pct_used": 63.0, "week_resets_at": "2026-12-23T14:00-08:00"},
@@ -709,6 +714,10 @@ def t_the_kind_the_count_and_the_deadline_of_each_reset_are_kept():
     assert twins["count"] == 2, twins
     odd = R.parse_page("claude", page_text(63, "Dec 23, 2:00 PM", *card("Mystery reset")), NOW, ROWS)[1]
     assert odd["resets"][0]["kind"] is None, odd
+    # Two resets on one card: the page of lukas, 2026-12-31 8:02 AM PST
+    acct, g = R.parse_page("claude", page_text(63, "Dec 23, 2:00 PM", *TWO_ON_ONE), NOW, ROWS)
+    assert (acct, g["answer"], g["count"]) == ("steven", R.OK, 2), g
+    assert g["resets"] == [{"kind": "fable", "count": 2, "deadline": MARCH}], g
     w = quiet_world()
     with Chrome({"Profile 3": STEVEN}) as c:
         assert R.page("claude", R.sources()[1], now=NOW + 60, opener=c)[0] == "steven"
@@ -724,6 +733,12 @@ def t_a_resets_part_in_a_form_not_known_is_not_none():
         acct, g = R.parse_page("claude", page_text(58, "Dec 23, 12:00 PM", *part), NOW, ROWS)
         assert acct is None and g["answer"] == R.FAILED, (part, g)
     assert R.parse_page("claude", PAGE.replace("[Text] Limit resets", "[Text] x"), NOW, ROWS)[1]["answer"] == R.FAILED
+    # The page counts its own resets ("N available"): cards that do not add up to it were not all understood
+    both = card() + card("Weekly reset", "Expires Jan 20, 11:59 PM PST")
+    for part in (("[Text] 1 available", *both), ("[Text] 3 available", *both), ("[Text] 2 available", *card())):
+        acct, g = R.parse_page("claude", page_text(63, "Dec 23, 2:00 PM", *part), NOW, ROWS)
+        assert acct is None and g["answer"] == R.FAILED and "steven" in g["why"], (part[0], g)
+    assert R.parse_page("claude", page_text(63, "Dec 23, 2:00 PM", "[Text] 2 available", *both), NOW, ROWS)[1]["count"] == 2
     # Cut after the first of two cards, before the end of the part: the second reset must not read as gone
     whole = page_text(63, "Dec 23, 2:00 PM", *card(), *card("Weekly reset", "Expires Jan 20, 11:59 PM PST"))
     cut = whole[:whole.index("[Group] Weekly reset")]

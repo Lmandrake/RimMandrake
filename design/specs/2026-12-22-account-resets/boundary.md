@@ -91,7 +91,9 @@ The timer reads each place once a day, at the first pass on which his keyboard h
 - **this-program-can-claim-nothing.** It types three keys, calls one Codex read method, and presses nothing on a page. The test
   holds the page reader to a list of Windows calls that only look, open and close, and plants ten ways to press.
 - **the-account-page-is-read-and-filed-under-its-account.** A page that fits no account, or two, is filed under none.
-- **the-kind-the-count-and-the-deadline-of-each-reset-are-kept.** Fable only, the whole week, 5-hour, or a kind not read.
+- **the-kind-the-count-and-the-deadline-of-each-reset-are-kept.** Fable only, the whole week, 5-hour, or a kind not read. One card can
+  hold two of its kind ("Fable reset · 2", "All expire"). Where the page says "N available" and the cards read add up to
+  another number, the part is in a form not known.
 - **a-resets-part-in-a-form-not-known-is-not-none.** Such a part reads `failed`, and so does a page that was cut short.
 - **only-a-chrome-profile-of-an-account-of-ours-is-opened.**
 - **the-page-command-reads-each-profile-from-the-command-line.**
