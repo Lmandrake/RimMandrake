@@ -248,6 +248,13 @@
     <Compile Include="RM_PerceivedBeautyExtension.cs" />
     <Compile Include="RM_PerceivedBeautyMath.cs" />
     <Compile Include="RM_PerceivedBeautyPatches.cs" />
+    <Compile Include="Sound\RM_BiomeSoundKernel.cs" />
+    <Compile Include="Sound\RM_BiomeSoundExtension.cs" />
+    <Compile Include="Sound\RM_VoiceExtension.cs" />
+    <Compile Include="Sound\RM_SoundFilterAcoustics.cs" />
+    <Compile Include="Sound\RM_BiomeSoundLog.cs" />
+    <Compile Include="Sound\RM_MapComponent_BiomeSound.cs" />
+    <Compile Include="Sound\RM_BiomeSoundPatches.cs" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(HarmonyDll)' == ''">
@@ -274,6 +281,11 @@
     <!-- SOLAR_HEAT_EXPOSURE_1: RM_Gizmo_SunLoad draws with Widgets.Label/Text.Anchor. -->
     <Reference Include="UnityEngine.IMGUIModule">
       <HintPath>$(RimWorldManaged)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Source/Sound: AudioSource, AudioClip and the filters of one voice. -->
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.AudioModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">

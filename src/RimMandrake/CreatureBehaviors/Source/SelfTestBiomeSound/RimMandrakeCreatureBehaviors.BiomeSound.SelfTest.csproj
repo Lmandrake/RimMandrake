@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Offline test of RM_BiomeSoundKernel.cs, the PRODUCTION file. It names no game type, so no stub and no game is needed.
+    Run: python3 src/RimMandrake/CreatureBehaviors/selftest_biome_sound.py
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RimMandrakeCreatureBehaviors.BiomeSound.SelfTest</AssemblyName>
+    <RootNamespace>RimMandrake.CreatureBehaviors.BiomeSoundSelfTest</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Sound\RM_BiomeSoundKernel.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

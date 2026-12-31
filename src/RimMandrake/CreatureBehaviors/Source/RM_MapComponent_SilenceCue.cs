@@ -60,6 +60,10 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				Restore();
 			}
+			else if (IsHushed)
+			{
+				EndAmbientSustainers();		// a return to this map starts the bed again (AmbientSoundManager), also in a hush
+			}
 			if (!reasons.ContainsKey(ReasonPredatorHunt))
 			{
 				ScanForTrigger();
@@ -163,7 +167,7 @@ namespace RimMandrake.CreatureBehaviors
 		private void EndAmbientSustainers()
 		{
 			List<SoundDef> ambient = map.Biome?.soundsAmbient;
-			if (ambient.NullOrEmpty())
+			if (ambient.NullOrEmpty() || Find.CurrentMap != map)
 			{
 				return;
 			}
@@ -171,7 +175,8 @@ namespace RimMandrake.CreatureBehaviors
 			for (int i = all.Count - 1; i >= 0; i--)
 			{
 				Sustainer s = all[i];
-				if (s.info.Maker.Map == map && ambient.Contains(s.def) && !s.Ended)
+				// the bed plays on the camera, so its maker has no map: it belongs to the map in view
+				if (s.info.IsOnCamera && ambient.Contains(s.def) && !s.Ended)
 				{
 					s.End();
 				}

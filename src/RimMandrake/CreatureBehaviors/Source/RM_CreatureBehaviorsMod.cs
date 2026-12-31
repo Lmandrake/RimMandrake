@@ -442,6 +442,11 @@ namespace RimMandrake.CreatureBehaviors
         public static bool heatSoundscapeEnabled = true;
         public static float heatSoundscapeVolume = 1f;
         public static bool creatureHeatSoundsEnabled = true;
+        // the sound of a biome (Source/Sound): the sources, each with its volume, and what the place does to them
+        public static bool biomeCreaturesEnabled = true, biomeWindEnabled = true, biomeLiquidsEnabled = true, stillAirEnabled = true;
+        public static float biomeCreaturesVolume = 1f, biomeWindVolume = 1f, biomeLiquidsVolume = 1f;
+        public static bool biomeAcousticsEnabled = true, biomeAcousticsAllSounds = true;
+        public static float biomeAcousticsStrength = 1f;
         public static bool pinnedSunEnabled = true;
         public static float pinnedSunSkyStrength = 1f;
         public static bool worldStarsPinned = true;
@@ -714,6 +719,16 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref heatSoundscapeEnabled, "heatSoundscapeEnabled", true);
             Scribe_Values.Look(ref heatSoundscapeVolume, "heatSoundscapeVolume", 1f);
             Scribe_Values.Look(ref creatureHeatSoundsEnabled, "creatureHeatSoundsEnabled", true);
+            Scribe_Values.Look(ref biomeCreaturesEnabled, "biomeCreaturesEnabled", true);
+            Scribe_Values.Look(ref biomeCreaturesVolume, "biomeCreaturesVolume", 1f);
+            Scribe_Values.Look(ref biomeWindEnabled, "biomeWindEnabled", true);
+            Scribe_Values.Look(ref biomeWindVolume, "biomeWindVolume", 1f);
+            Scribe_Values.Look(ref biomeLiquidsEnabled, "biomeLiquidsEnabled", true);
+            Scribe_Values.Look(ref biomeLiquidsVolume, "biomeLiquidsVolume", 1f);
+            Scribe_Values.Look(ref stillAirEnabled, "stillAirEnabled", true);
+            Scribe_Values.Look(ref biomeAcousticsEnabled, "biomeAcousticsEnabled", true);
+            Scribe_Values.Look(ref biomeAcousticsStrength, "biomeAcousticsStrength", 1f);
+            Scribe_Values.Look(ref biomeAcousticsAllSounds, "biomeAcousticsAllSounds", true);
             Scribe_Values.Look(ref pinnedSunEnabled, "pinnedSunEnabled", true);
             Scribe_Values.Look(ref pinnedSunSkyStrength, "pinnedSunSkyStrength", 1f);
             Scribe_Values.Look(ref worldStarsPinned, "worldStarsPinned", true);
@@ -1057,6 +1072,45 @@ namespace RimMandrake.CreatureBehaviors
                 list.CheckboxLabeled("Creatures with a home stay near it", ref homeTetherEnabled,
                     "On: a calm creature tethered to a home (a den, a grove tree) drifts back when it "
                   + "wanders too far. Off: it wanders the map like any wild animal.");
+                list.GapLine();
+            }
+            if (Group(list, "Sound of a biome", new[] { "biomeCreaturesEnabled", "biomeCreaturesVolume", "biomeWindEnabled", "biomeWindVolume", "biomeLiquidsEnabled", "biomeLiquidsVolume", "stillAirEnabled", "biomeAcousticsEnabled", "biomeAcousticsStrength", "biomeAcousticsAllSounds" }, new[] { "RM_VoiceExtension" }))
+            {
+                list.CheckboxLabeled("Creatures", ref biomeCreaturesEnabled,
+                    "On: in a biome with its own sound, each animal calls from where it stands, in its own hours, answers its own "
+                  + "kind and cries when it is hurt or flees. You hear the far ones too. Off: the base game's own calls, near the picture only.");
+                if (biomeCreaturesEnabled)
+                {
+                    list.Label("  Volume of the creatures: " + biomeCreaturesVolume.ToStringPercent());
+                    biomeCreaturesVolume = list.Slider(biomeCreaturesVolume, 0f, 2f);
+                }
+                list.CheckboxLabeled("Wind", ref biomeWindEnabled,
+                    "On: the biome has its own wind, as loud as the real wind of the map, and it sounds like what it meets near the "
+                  + "camera: trees, sand, bare rock, buildings. Off: the base game's wind.");
+                if (biomeWindEnabled)
+                {
+                    list.Label("  Volume of the wind: " + biomeWindVolume.ToStringPercent());
+                    biomeWindVolume = list.Slider(biomeWindVolume, 0f, 2f);
+                }
+                list.CheckboxLabeled("Liquids", ref biomeLiquidsEnabled,
+                    "On: water, tar and the other liquids of a biome are heard near the camera, each with its own voice. Off: they are silent.");
+                if (biomeLiquidsEnabled)
+                {
+                    list.Label("  Volume of the liquids: " + biomeLiquidsVolume.ToStringPercent());
+                    biomeLiquidsVolume = list.Slider(biomeLiquidsVolume, 0f, 2f);
+                }
+                list.CheckboxLabeled("Distance changes a sound", ref biomeAcousticsEnabled,
+                    "On: a sound from outside the picture is dull and rings on, in the way of the biome. Off: a far sound is only softer.");
+                if (biomeAcousticsEnabled)
+                {
+                    list.Label("  How much: " + biomeAcousticsStrength.ToStringPercent());
+                    biomeAcousticsStrength = list.Slider(biomeAcousticsStrength, 0f, 1.5f);
+                    list.CheckboxLabeled("  Also shots, blasts and machines", ref biomeAcousticsAllSounds,
+                        "On: every sound of the map goes through the same air as the calls. Off: only the biome's own sounds do.");
+                }
+                list.CheckboxLabeled("Still air", ref stillAirEnabled,
+                    "On: in a biome where no wind blows (the Fever Wood), the wind speed is 0: plants stand still and a wind turbine "
+                  + "makes nothing. Off: the wind of the base game blows there too.");
                 list.GapLine();
             }
             if (Group(list, "Adhesive slick", new[] { "adhesiveSlickEnabled", "adhesiveSlickSeverityMultiplier" }, new[] { "AdhesiveSlick" }))
