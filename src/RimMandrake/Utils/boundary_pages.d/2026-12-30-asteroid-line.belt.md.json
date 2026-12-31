@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-30-asteroid-line/belt.md",
+  "tests": "src/RimMandrake/BiomesShell/selftest_asteroid_belt.py"
+}
