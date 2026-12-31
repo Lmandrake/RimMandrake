@@ -145,7 +145,7 @@ class Index:
 
     def _put(self, path, size, mtime_ns, sha=None, parsed=None):
         path = os.path.abspath(path)
-        old = self.rows.get(path)
+        old = (self.dirty if self.full_read else self.rows).get(path)   # a full read inherits only what this run wrote
         if old is not None and old[0] == size and old[1] == mtime_ns:
             sha = sha if sha is not None else old[2]
             parsed = parsed if parsed is not None else old[3]

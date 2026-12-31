@@ -47,6 +47,8 @@ if "-xf" in sys.argv:
 else:
     with tarfile.open(fileobj=sys.stdout.buffer, mode="w|", format=tarfile.PAX_FORMAT) as tar:
         for name in sys.stdin.read().splitlines():
+            if fault == "omit" and name.endswith("9.png"):
+                continue
             try:
                 info, ns = tar.gettarinfo(os.path.join(folder, name), name), os.stat(os.path.join(folder, name)).st_mtime_ns
                 info.pax_headers = {"mtime": "%%d.%%09d" %% divmod(ns, 10 ** 9)}      # exact, as tar.exe writes it
@@ -234,6 +236,19 @@ def t_an_unknown_target_is_read_in_bulk():
     return True
 
 
+def t_a_file_the_bulk_read_did_not_bring_is_read_by_itself():
+    with Bench() as b:
+        b.copy()
+        omitted = [r for r in b.pics if r.endswith("9.png")]
+        p = os.path.join(b.dst, omitted[0])
+        write(p, read(p)[::-1])                                  # same size, other bytes
+        write(os.path.join(os.path.dirname(B.TAR), "fault"), "omit")
+        D.forget_all()
+        idx = DI.Index(disabled=True)
+        new, changed, gone, _ = D.compare(b.src, b.dst, index=idx)
+        return (new, changed, gone, idx.reads) == ([], [omitted[0]], [], len(omitted))
+
+
 def t_few_files_a_linux_folder_and_odd_names_go_one_by_one():
     real = B.windows_path
     many = ["Textures/p%03d.png" % i for i in range(100)]
@@ -271,6 +286,7 @@ def main():
         t_a_tar_that_cannot_start_leaves_the_files_to_the_single_copy,
         t_a_file_read_back_is_not_read_again,
         t_an_unknown_target_is_read_in_bulk,
+        t_a_file_the_bulk_read_did_not_bring_is_read_by_itself,
         t_few_files_a_linux_folder_and_odd_names_go_one_by_one,
         t_a_windows_time_is_read_exactly,
         t_the_listing_is_the_same_many_folders_at_a_time,

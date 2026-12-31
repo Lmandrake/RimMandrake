@@ -265,6 +265,29 @@ def t_the_index_holds_only_bytes_that_were_read():
         fx.close()
 
 
+def t_a_full_read_keeps_no_old_parse_beside_a_bulk_read():
+    """--full-read ignores every old entry: a bulk read's `learn` must not carry the old parse into the new row."""
+    fx = Fixture()
+    try:
+        path = os.path.join(fx.dst, "Defs/a.xml")
+        idx = fx.index()
+        idx.parsed_put(path, 10, fx.t0, ["old parse"])
+        idx.save()
+        full = fx.index(full_read=True)
+        full.learn(path, 10, fx.t0, "new sha")          # same size and time as the old entry
+        assert full.parsed_get(path, 10, fx.t0) is None, full.parsed_get(path, 10, fx.t0)
+        full.save()
+        saved = fx.index()
+        assert saved.parsed_get(path, 10, fx.t0) is None and saved.rows[path][2] == "new sha", saved.rows[path]
+        # what THIS run wrote stays together: the parse, then the bulk read of the same file
+        again = fx.index(full_read=True)
+        again.parsed_put(path, 10, fx.t0, ["this run"])
+        again.learn(path, 10, fx.t0, "new sha")
+        return again.parsed_get(path, 10, fx.t0) == ["this run"]
+    finally:
+        fx.close()
+
+
 def t_a_bad_index_never_fails_the_plan():
     fx = Fixture()
     try:
@@ -363,6 +386,7 @@ def main():
         t_a_full_read_rewrites_the_index,
         t_a_full_read_refreshes_unequal_size_and_game_only_files,
         t_the_index_holds_only_bytes_that_were_read,
+        t_a_full_read_keeps_no_old_parse_beside_a_bulk_read,
         t_a_bad_index_never_fails_the_plan,
         t_the_parse_is_kept_with_its_stat,
         t_a_folder_that_holds_no_defs_is_not_walked_for_another_mod,

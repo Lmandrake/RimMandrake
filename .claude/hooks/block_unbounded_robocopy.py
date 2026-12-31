@@ -24,7 +24,9 @@ R_MAX, W_MAX = 5, 30
 ROBO = re.compile(r"\brobocopy(?:\.exe)?\b", re.I)
 SHELLS = {"cmd", "cmd.exe", "powershell", "powershell.exe", "pwsh", "pwsh.exe"}
 PREFIX = {"sudo", "env", "nohup", "exec", "command", "nice", "stdbuf"}
+KEYWORDS = {"do", "then", "else", "elif", "if", "while", "until", "!", "{", "time"}   # a command follows each
 ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=\S*$")
+CONTINUED = re.compile(r"(?<!\\)((?:\\\\)*)\\\n")          # backslash-newline: one command on two lines
 SPLIT = re.compile(r"&&|[;&\n]|(?<![^\\]\\)\||\$\(|`")          # `\|` is the "or" of a grep pattern, not a pipe
 
 REASON = (
@@ -46,7 +48,7 @@ def _strip_prefix(words):
     deadline, i = False, 0
     while i < len(words):
         w = os.path.basename(words[i].strip("'\""))
-        if ASSIGN.match(words[i]) or w in PREFIX:
+        if ASSIGN.match(words[i]) or w in PREFIX or w in KEYWORDS:
             i += 1
         elif w == "timeout":
             i += 1
@@ -63,10 +65,10 @@ def _strip_prefix(words):
 def problems(command):
     """-> list of reasons, empty when every robocopy invocation is bounded (or there is none)."""
     out = []
-    for seg in SPLIT.split(command or ""):
+    for seg in SPLIT.split(CONTINUED.sub(r"\1 ", command or "")):
         if not ROBO.search(seg):
             continue
-        deadline, rest = _strip_prefix(_words(seg))
+        deadline, rest = _strip_prefix(_words(seg.lstrip("( \t")))    # `(` opens a subshell
         if not rest:
             continue
         head = os.path.basename(rest[0].strip("'\"").replace("\\", "/")).lower()
