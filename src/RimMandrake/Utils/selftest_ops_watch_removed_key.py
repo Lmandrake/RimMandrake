@@ -52,6 +52,14 @@ ok(STILL not in got, "2b: a removed key that is still written raises no flag", s
 ok(LIVE in got, "2b: a live key that reads UNMEASURED is still silent", sorted(got))
 for k in ("steve.fault_min", "steve.state", "production.G1"):
     ok(ow.removed_key(k), "2c: %s, a reading of the stopped steward, is removed" % k)
+# 2d: the lane's waste readings deferred to steve.jobs_24h, itself removed, so they read silent (incident ops_watch-20261231170012)
+QUIET = dict(ow.U("no attempt finished in the last 6 h"), judged_by="steve.jobs_24h")
+got = {f["key"] for f in ow.andon({"production.%s" % g: QUIET for g in ("G3", "G6", "G7")}, {},
+                                 {"production.%s" % g: NOW - 90 * HOUR for g in ("G3", "G6", "G7")}, R, NOW)}
+ok(not got, "2d: a waste reading of the stopped test lane raises no flag", sorted(got))
+for k in ["production.G%d" % n for n in range(2, 9)]:
+    ok(ow.removed_key(k), "2d: %s, read from the stopped test lane's records, is removed" % k)
+ok(not ow.removed_key("production.G9"), "2d: production.G9 (agent use of the bridge) is still read")
 ok(om.retired_key(GONE), "3: ops_memory.retired_key(%s) is True" % GONE)
 ok(not om.retired_key(SIB), "3: ops_memory.retired_key(%s) is False" % SIB)
 
