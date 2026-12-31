@@ -18740,3 +18740,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_PROMISE_BROKEN_REPAIR_DSBQ","reason":"alarm: first in the BENCH queue","ts":"2026-12-31T10:37:01Z","tsn":1798713421037591708}
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_UNITS_5B47353D","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-31T10:51:25Z","tsn":1798714285964055712}
 {"seat":"RUNNER","event":"live","id":"RIMMANDRAKE_UNSTICK_PULSE_DEPLOY_GIT_SIXTEEN_TIMEOUTS_A_DAY","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-31T10:51:40Z","tsn":1798714300289867536}
+{"seat":"RUNNER","event":"note","id":"OPS_PROMISE_BROKEN_REPAIR_DSBQ","text":"ops_watch: cleared at 2026-12-31T11:19:44Z (timers.promises_broken now 0)","ts":"2026-12-31T11:19:54Z","tsn":1798715994850099938}
