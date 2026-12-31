@@ -64,6 +64,11 @@ def outside(hair, hat, v):
     return n
 
 
+def covers_crown(hat, v):
+    """Whether the shell covers most of the crown of the head (so HairPress must press hair instead of returning None)."""
+    return (hat & HEAD[v])[:200].sum() > .5 * HEAD[v][:200].sum()
+
+
 class HairUnderHats(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -79,7 +84,10 @@ class HairUnderHats(unittest.TestCase):
     def test_nothing_stands_beside_or_above_a_shell(self):
         self.assertGreater(len(self.hats), 70); wrong = {}
         for (p, n, v), hair in self.made.items():
-            if hair is not None and (out := outside(hair, self.shell[p, v], v)) > 160: wrong[p.split("/")[-2] + "/" + p.split("/")[-1], n, v] = out
+            if hair is None:
+                if not covers_crown(self.shell[p, v], v): continue
+                hair = alpha(f"{self.hairs[n]}_{v}.png")
+            if (out := outside(hair, self.shell[p, v], v)) > 160: wrong[p.split("/")[-2] + "/" + p.split("/")[-1], n, v] = out
         self.assertEqual(wrong, {}, "\n".join(f"{k}: {n}" for k, n in wrong.items()))
 
     def test_the_measure_sees_hair_that_nobody_pressed(self):
@@ -88,7 +96,9 @@ class HairUnderHats(unittest.TestCase):
     def test_below_the_rim_it_hangs_close(self):
         """No farther from the middle than 112 of 256, the width of a shell; the cloud reached 160 and the long hair 146."""
         for (p, n, v), hair in self.made.items():
-            if hair is None: continue
+            if hair is None:
+                if not covers_crown(self.shell[p, v], v): continue
+                hair = alpha(f"{self.hairs[n]}_{v}.png")
             hang = hair & ~self.shell[p, v]; far = X[hang[300:].sum(0) > 6]; self.assertLess(far.max(initial=0), 113, (p, n, v))
 
     def test_long_hair_keeps_its_length_and_covers_the_skull_from_behind(self):

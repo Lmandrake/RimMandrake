@@ -773,7 +773,9 @@ static class Test
             for slug, look in LOOKS.items()
             if slug != "shirt_bare" and look["name"] in garments and not look.get("head")
         }
-        last = lambda m: 511 - np.argmax(m[::-1].any(1)); wrong, seen = [], 0
+        first = lambda m: int(np.argmax(m)) if m.any() else 512
+        last = lambda m: 511 - int(np.argmax(m[::-1].any(1))) if m.any() else -1
+        wrong, seen = [], 0
         for path, bodies in looks.items():
             look = by_path.get(path)
             if "Hulk" not in bodies or look is None: continue
@@ -784,19 +786,19 @@ static class Test
                 body, y0, h = frame("Hulk", facing, True, "skin")[:3]; rows = slice(int(y0 + .2 * h), int(y0 + .75 * h)); skin = body & ~hulk
                 if last(man) >= last(body_mask("Male", facing)) - 6 and last(hulk) < last(body) - 6: wrong.append((name, facing, "hem", int(last(body) - last(hulk))))
                 if look.get("hood") and facing == "south":                      # the slit for the eyes stays at the eyes
-                    slit = [np.asarray(Image.open(root / f).convert("RGB")).astype(float)[100:260, 250:262].mean((1, 2)) for f in (f"{path}_Male_south.png", f"OnPaintedBodies/{path}_Hulk_south.png")]; rows = [int(np.median(np.where(q < 130)[0])) for q in slit]
-                    if abs(rows[0] - rows[1]) > 4: wrong.append((name, facing, "slit", rows[1] - rows[0]))
-                edge = body.copy(); edge[:int(y0)] = False; low = lambda c: float(np.median([np.argmax(hulk[int(y0):, x]) + int(y0) - np.argmax(edge[:, x]) for x in range(c - 8, c + 9)]))
+                    slit = [np.asarray(Image.open(root / f).convert("RGB")).astype(float)[100:260, 250:262].mean((1, 2)) for f in (f"{path}_Male_south.png", f"OnPaintedBodies/{path}_Hulk_south.png")]; slit_rows = [int(np.median(np.where(q < 130)[0])) for q in slit]
+                    if abs(slit_rows[0] - slit_rows[1]) > 4: wrong.append((name, facing, "slit", slit_rows[1] - slit_rows[0]))
+                edge = body.copy(); edge[:int(y0)] = False; low = lambda c: float(np.median([first(hulk[int(y0):, x]) + int(y0) - np.argmax(edge[:, x]) for x in range(c - 8, c + 9)]))
                 if facing == "north" and (look.get("sleeves") or look.get("vest") or look.get("straps")) and low(254) > 10: wrong.append((name, facing, "nape", int(low(254))))
                 if facing == "east" and look.get("band") and low(262) > 12: wrong.append((name, facing, "band", int(low(262))))
                 if not (look.get("sleeves") or look.get("vest")): continue
-                front = np.array([np.argmax(hulk[y, ::-1]) - np.argmax(body[y, ::-1]) for y in range(rows.start, rows.stop)]); back = np.array([np.argmax(hulk[y]) - np.argmax(body[y]) for y in range(rows.start, rows.stop)])
+                front = np.array([first(hulk[y, ::-1]) - np.argmax(body[y, ::-1]) for y in range(rows.start, rows.stop)]); back = np.array([first(hulk[y]) - np.argmax(body[y]) for y in range(rows.start, rows.stop)])
                 for side, bare in (("right", front),) + ((("left", back),) if facing != "east" else ()):
                     if np.percentile(bare, 75) > 4: wrong.append((name, facing, side, int(np.percentile(bare, 75))))
             if look.get("straps"):
                 for facing in ("south", "north"):
                     body, y0 = frame("Hulk", facing, True, "skin")[:2]; body = body.copy(); body[:int(y0)] = False; hulk = np.asarray(Image.open(root / f"OnPaintedBodies/{path}_Hulk_{facing}.png").convert("RGBA"))[..., 3] > 128
-                    at = [x for d in range(48, 62, 2) for x in (254 - d, 254 + d)]; low = np.median([np.argmax(hulk[:, x]) - np.argmax(body[:, x]) for x in at])
+                    at = [x for d in range(48, 62, 2) for x in (254 - d, 254 + d)]; low = np.median([first(hulk[:, x]) - np.argmax(body[:, x]) for x in at])
                     if low > 12: wrong.append((name, facing, "strap", int(low)))
         self.assertGreater(seen, 30)
         self.assertEqual(wrong, [])
