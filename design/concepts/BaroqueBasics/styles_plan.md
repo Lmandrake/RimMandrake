@@ -19,6 +19,8 @@ the same in all four rooms. That difference is the work of this plan.
 
 "Ok, so I see what you did in the four art styles. I LOVE the sandstone/patina look of that workbench for industrial. The scrapper version should be nastier, the modern one should look like you can see it in a modern day factory, and the futuristic one should look sleek and cyberpunk. The furniture is SO much better than basegame, and it all feels like moisture farmers to me, to be honest. But each of these looks should have their own furniture too. The modern one should look like things you could find in a living room. Walls and floor are already player configurable so we don't need different art styles for that."
 
+What each look is, for the painter, thing by thing: `design/concepts/BaroqueBasics/looks.md`.
+
 | look | machines and benches | furniture |
 |---|---|---|
 | Industrial | the workbench of the repaint as it is: sandstone and patina | its own; not drawn yet |
@@ -133,6 +135,10 @@ is never half done.
 Inside one look, each room is judged as one sheet against the wiring pictures of that look before the next room
 starts. The other order (all four looks of the bedroom, then all four of the workshop) is question 2.
 
+Before step 2, one test room is drawn in all four looks: twelve things, 48 guide sheets, 128 pictures and 96 masks. The
+orders wait in the art queue for the refill of Codex (`src/RimMandrake/Utils/repaint/looks.py state`). When the pictures have
+their judge, a program makes the sheet of the four rooms for the user's look. What the user says of that sheet sets step 2.
+
 ## Improvements beside Shared Work Spots
 
 Our mod Shared Work Spots (`src/RimMandrake/SharedWorkSpots/`, two benches that share the cell where the worker
@@ -173,7 +179,8 @@ What our beds do:
 4. The pillow and the sheet take soot, and paint where the player asks for it.
 5. A test paints each bed in each look and reads that every part changes, and that nothing else does.
 
-Enforcement: none yet, the beds are not built; the test of point 5 comes with them.
+Enforced by: `src/RimMandrake/Utils/repaint/selftest_looks.py` for points 1, 2 and 5 on the pictures of the four looks (the mask is read from
+the painter's own marks). Enforcement: none yet for points 3 and 4, which are code of a mod that is not built.
 
 ## What this plan changes in older plans
 

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-31-baroque-looks/boundary.md",
+  "tests": "src/RimMandrake/Utils/repaint/selftest_looks.py"
+}

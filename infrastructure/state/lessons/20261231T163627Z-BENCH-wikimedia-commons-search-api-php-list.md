@@ -1,0 +1,1 @@
+Wikimedia Commons search (api.php list or generator=search) answers HTTP 200 with the header mediawiki-api-error: cirrussearch-too-busy-error and no pages when it is busy; read as an empty list, 'old lathe' had no picture on Commons. Look for the key 'error' in the JSON, wait 20 seconds and ask again; 429 comes when calls are closer than 5 seconds.

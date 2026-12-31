@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/repaint/selftest_looks.py",
+  "seconds": 27,
+  "inputs": [
+    "design/concepts/BaroqueBasics/looks.md",
+    "design/specs/2026-12-31-baroque-looks/boundary.md",
+    "src/RimMandrake/Utils/repaint/vanilla_repaint.py"
+  ]
+}

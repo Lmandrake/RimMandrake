@@ -5,6 +5,8 @@
 # ARTPIPE_REQUEUE_AUTOMATION_1); its failure never stops the feeder.
 # Then builder_wishes.py deliver judges the drawn wishes of the HanSolo builders and writes their letters
 # (design/specs/2026-12-28-builder-wishes/boundary.md); its failure never stops the feeder either.
+# Then looks.py tick judges the drawn furniture of the four looks of Baroque Basics and, when all is settled, makes the
+# sheet of the four rooms (design/specs/2026-12-31-baroque-looks/boundary.md); its failure never stops the feeder.
 # Install:  cp src/RimMandrake/Utils/systemd/rm-artpipe-idle-fill.{service,timer} ~/.config/systemd/user/
 #           systemctl --user daemon-reload && systemctl --user enable --now rm-artpipe-idle-fill.timer
 # Remove:   systemctl --user disable --now rm-artpipe-idle-fill.timer
@@ -21,6 +23,7 @@ Environment=RM_DATA_ROOT=/mnt/d/ClaudeWork/rimmandrake
 Environment=PYTHONUNBUFFERED=1
 ExecStartPre=-/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/requeue_flakes.py'
 ExecStartPre=-/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/builder_wishes.py deliver'
+ExecStartPre=-/bin/bash -lc 'exec ~/.venvs/rwgfx/bin/python3 src/RimMandrake/Utils/repaint/looks.py tick'
 ExecStart=/bin/bash -lc 'exec python3 src/RimMandrake/Utils/artpipe/idle_fill.py tick'
 Nice=10
 IOSchedulingClass=idle
