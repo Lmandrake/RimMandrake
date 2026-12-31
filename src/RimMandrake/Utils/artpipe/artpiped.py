@@ -978,7 +978,9 @@ class GeminiBudget:
 RATE_LIMIT_MARKERS = ("toomanyrequests", "rate limit exceeded",
                       "was rate limited", "request was rate limited",
                       # the image service's own words (2026-12-22)
-                      "429 too many requests", "rate_limit_exceeded", "rate limit reached for")
+                      "429 too many requests", "rate_limit_exceeded", "rate limit reached for",
+                      # the allowance ran out under a running job: it drew nothing, so it goes back to pending/
+                      "hit your usage limit", "usage_limit_reached")
 
 # The image service's safety system refused the picture. The refusal stands: no retry, no firmer prompt.
 SAFETY_REFUSAL_MARKER = "rejected by the safety system"

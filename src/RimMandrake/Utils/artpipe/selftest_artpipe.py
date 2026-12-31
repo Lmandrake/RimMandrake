@@ -1513,6 +1513,10 @@ def test_row6_timeout_language_never_reads_as_rate_limited():
                  "Both image generation attempts failed with HTTP 429 rate_limit_exceeded. No PNG was produced.",
                  "Rate limit reached for gpt-image-2-codex (for limit gpt-image) on tokens per min (TPM)"):
         ok(f"row6: the image service's 429 words match: {text[:40]}", artpiped._looks_rate_limited(text))
+    # the allowance's own words: unmatched, the job was filed in failed/ for good (22 jobs, 2026-09-18)
+    for text in ("ERROR: You've hit your usage limit. Visit the settings page or try again at 2:14 PM.",
+                 'error=image generation failed: Some("{\\"error\\": {\\"type\\": \\"usage_limit_reached\\"}}")'):
+        ok(f"row6: a spent allowance pauses, it fails no job: {text[:40]}", artpiped._looks_rate_limited(text))
 
 
 def test_a_safety_refusal_is_final():
