@@ -184,9 +184,9 @@ def t_an_old_banked_reset_that_is_still_open_is_announced_with_its_year():
     said = w.pass_(NOW + 900, dict(quiet, **{"claude-resets": rss(live)}))
     assert len(said) == 1 and "NEW Claude RESET ANNOUNCED: a BANKED reset" in said[0], said
     assert "Thu Feb 26 2026 7:59 PM PST" in said[0] and "Mon Mar 8 2027" in said[0], said
-    w2 = World()
-    w2.pass_(feeds=quiet)
     for body in ("One reset, usable until March 8, 2026 at 11:59 p.m. PT.", "One banked reset."):
+        w2 = World()
+        w2.pass_(feeds=quiet)
         over = cr("Banked reset", at(2, 26, 19, 59), body)
         assert w2.pass_(NOW + 900, dict(quiet, **{"claude-resets": rss(over)})) == [], w2.said
 
@@ -816,15 +816,15 @@ def t_a_page_is_read_once_a_day_and_only_while_the_keyboard_rests():
         day(at(12, 24, 4), c)
         assert len(c.opened) == 6, c.opened
 
-        def killed(*a, **k):
-            c.opened.append("killed")
+        def killed(which, src, min_idle=0):
+            c.opened.append(src["key"])
             raise KeyboardInterrupt
-        for _ in range(2):
+        for _ in range(3):
             try:
                 day(at(12, 25, 3), killed)
             except KeyboardInterrupt:
                 pass
-        assert c.opened[6:] == ["killed", "killed"] and len(R.load()["pages"]) == 2, "one window for each profile"
+        assert c.opened[6:] == ["Default", "Profile 3"] and len(R.load()["pages"]) == 2, "one window for each profile"
         # His Chrome is closed: nothing was opened, so it is no attempt
         c.pages = dict.fromkeys(("Default", "Profile 3"), "PAGE-ERROR his Chrome is not running, and this program does not start it")
         n = len(c.opened)
