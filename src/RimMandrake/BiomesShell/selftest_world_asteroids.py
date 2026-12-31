@@ -208,9 +208,33 @@ def drawn(python, fragment):
     return json.loads(r.stdout.strip().splitlines()[-1])
 
 
-def light(python, fragment):
-    v = drawn(python, fragment)
-    return ["%s (%s = %s)" % (wrong, n, v[n]) for n, holds, wrong in BARS if not holds(v[n])]
+def held(v, *names):
+    """What is wrong with these readings; v is None when nothing could be drawn, and main() says that by itself."""
+    return [] if v is None else ["%s (%s = %s)" % (wrong, n, v[n]) for n, holds, wrong in BARS if n in names and not holds(v[n])]
+
+
+def t_lit_side_to_the_sun(v):
+    return held(v, "lean_free", "lean_turned_camera", "lean_tiny")
+
+
+def t_dark_side_is_dark(v):
+    return held(v, "full", "dark", "specks_past_the_shadow_edge")
+
+
+def t_shadow_of_the_planet(v):
+    return held(v, "behind_the_planet", "found_in_shadow")
+
+
+def t_behind_the_planet_is_hidden(v):
+    return held(v, "seen_through_the_planet")
+
+
+def t_no_outline(v):
+    return held(v, "past_the_edge", "halo")
+
+
+def t_no_two_alike(v):
+    return held(v, "least_unlike")
 
 
 LIGHT_MUTANTS = (  # (reading that must go red, old, new)
@@ -268,21 +292,27 @@ def main():
             elif not check(dict(f, **{name: f[name].replace(old, new)})):
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     python = next((p for p in PYTHONS if os.path.exists(p) and subprocess.run([p, "-c", "import moderngl, numpy, PIL"], capture_output=True).returncode == 0), None)
+    of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_no_two_alike)
+    readings = None
     if not python or not os.path.exists(os.path.join(SHEETS, "Shape.png")):
-        print("UNMEASURED t_the_light: %s; every other check counts" % ("no Python with moderngl, numpy and Pillow" if not python else "this clone holds no picture sheets"))
+        print("UNMEASURED %s: %s; every other check counts" % (", ".join(c.__name__ for c in of_light),
+              "no Python with moderngl, numpy and Pillow" if not python else "this clone holds no picture sheets"))
         said = "the light not measured"
     else:
         said = "%d readings of the light, %d faults planted in it" % (len(BARS), len(LIGHT_MUTANTS))
-        now = light(python, f[FRAG])
-        bad += [("t_the_light", w) for w in now]
-        for name, old, new in () if now else LIGHT_MUTANTS:
-            if old not in f[FRAG]:
-                bad.append(("mutants", "%r is not in the shader: update the fault" % old))
-            elif not any("(%s = " % name in w for w in light(python, f[FRAG].replace(old, new))):
-                bad.append(("mutants", "the reading %s stays green with the fault %r" % (name, new)))
+        readings = drawn(python, f[FRAG])
+    wrong = [(c.__name__, w) for c in of_light for w in c(readings)]
+    bad += wrong
+    for name, old, new in LIGHT_MUTANTS if readings and not wrong else ():
+        if old not in f[FRAG]:
+            bad.append(("mutants", "%r is not in the shader: update the fault" % old))
+            continue
+        faulty = drawn(python, f[FRAG].replace(old, new))
+        if not any("(%s = " % name in w for c in of_light for w in c(faulty)):
+            bad.append(("mutants", "the reading %s stays green with the fault %r" % (name, new)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults; %s)" % ("FAIL" if bad else "PASS", len(checks) + 1, len(MUTANTS), said))
+    print("RESULT: %s (%d checks, %d planted faults; %s)" % ("FAIL" if bad else "PASS", len(checks) + 1 + (len(of_light) if readings else 0), len(MUTANTS), said))
     return 1 if bad else 0
 
 
