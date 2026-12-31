@@ -216,8 +216,9 @@ with tempfile.TemporaryDirectory() as d:
     # still (six passes, then a failed unit and a unit text never installed). The pull gets the unit's own limit.
     unit = Path(__file__).resolve().parents[1] / "systemd" / "rm-deploy-update.service"
     limit = int(next(ln for ln in unit.read_text().splitlines() if ln.startswith("TimeoutStartSec=")).split("=")[1])
+    budget = int(sys.argv[1]) if len(sys.argv) > 1 else pl.UPDATE_BUDGET_S   # an argument replays an old budget (guard)
     check("a pass may pull for most of the unit's start limit, and ends before it",
-          limit - 180 <= pl.UPDATE_BUDGET_S <= limit - 90, (pl.UPDATE_BUDGET_S, limit))
+          limit - 180 <= budget <= limit - 90, (budget, limit))
     (bindir / "git").write_text(f'#!/bin/sh\ncase " $* " in *" pull "*) echo nope >&2; exit 1;; esac\nexec {real_git} "$@"\n')
     (bindir / "git").chmod(0o755)
     os.environ["PATH"] = f"{bindir}:{path}"
