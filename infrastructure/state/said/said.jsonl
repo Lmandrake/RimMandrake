@@ -3459,3 +3459,4 @@
 {"at": "2026-12-31T15:57:14Z", "eid": "S20261231T155714Z-e020", "ev": "said", "host": "Archmagi", "key": "S20261231T155714Z-e020", "session": "d7bf38f5-2374-40c5-a92c-81cee42c0161", "source": "typed", "words": "Oh wow. There was a captcha blocking Lukas login. Yikes. Ok, I did it for you."}
 {"at": "2026-12-31T15:58:00Z", "by": "BENCH", "eid": "S20261231T155714Z-e020-a", "ev": "answered", "key": "S20261231T155714Z-e020", "why": ""}
 {"at": "2026-12-31T15:58:14Z", "eid": "S20261231T155814Z-5e58", "ev": "said", "host": "Archmagi", "key": "S20261231T155814Z-5e58", "session": "d7bf38f5-2374-40c5-a92c-81cee42c0161", "source": "typed", "words": "We will almost certainly need custom furniture for the various factions too, beyond the four art styles."}
+{"at": "2026-12-31T15:58:51Z", "by": "BENCH", "eid": "S20261231T155814Z-5e58-b-2ada77", "ev": "bind", "key": "S20261231T155814Z-5e58", "to": ["item:RIMMANDRAKE_FURNITURE_OF_THE_FACTIONS_BEYOND_THE_FOUR_LOOKS"]}
