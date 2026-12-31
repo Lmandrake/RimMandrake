@@ -38,6 +38,7 @@ namespace RimMandrake.SouthDrawsFront
         private class Printed
         {
             public Map map;
+            public Cells counted;         // where the cells below were counted: Reset throws that away
             public readonly List<int> cells = new List<int>();
             public bool underItems;
         }
@@ -75,7 +76,7 @@ namespace RimMandrake.SouthDrawsFront
         {
             if (!prints.TryGetValue(mesh, out Printed p) || p.cells.Count == 0)
                 return;
-            if (p.map != null && maps.TryGetValue(p.map, out Cells c))
+            if (p.map != null && maps.TryGetValue(p.map, out Cells c) && c == p.counted)
                 foreach (int i in p.cells)
                 {
                     c.pictures[i]--;
@@ -90,6 +91,7 @@ namespace RimMandrake.SouthDrawsFront
             First(c);
             Printed p = prints.GetOrCreateValue(mesh);
             p.map = map;
+            p.counted = c;
             if (p.cells.Count == 0)
                 p.underItems = y < K.LayerAltitude(K.ItemLayer);
             foreach (int i in Over(map, x0, x1, z0, z1))

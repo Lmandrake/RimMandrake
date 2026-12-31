@@ -25,6 +25,7 @@ namespace RimMandrake.SouthDrawsFront
             public float shift;         // from the thing's own layer to the one its kind has in the band
             public float baseY, step;   // the row
             public float foot;
+            public float floor;         // the lowest height of vanilla's that goes into the row: under it lies the ground
             public int x, depth;
             public bool over;           // in the second band (OverPlaces)
         }
@@ -184,6 +185,8 @@ namespace RimMandrake.SouthDrawsFront
             }
             r.step = K.RowStep(H, r.over);
             r.baseY = K.RowBase(r.foot, H, r.over);
+            // LowPlant to Shadows lie under the band: what stands there goes in with everything from its own layer up.
+            r.floor = layer >= K.PlantMinLayer ? Mathf.Min(K.BandBottom, K.LayerAltitude(layer)) : K.BandBottom;
             return true;
         }
 
@@ -194,10 +197,10 @@ namespace RimMandrake.SouthDrawsFront
             slope = 1f;
             if (r.plant)
             {
-                if (y < K.BandBottom || y >= K.LayerAltitude(K.BlueprintLayer))
+                if (y < r.floor || y >= K.LayerAltitude(K.BlueprintLayer))
                     return false;
                 slope = 0f;
-                to = r.baseY + r.step * (K.PlantsTo + 0.0007f * Mathf.Clamp01((y - K.BandBottom) / 4f));
+                to = r.baseY + r.step * (K.PlantsTo + 0.0007f * Mathf.Clamp01((y - r.floor) / 4f));
                 return true;
             }
             if (!K.Place(r.owner, y + r.shift, r.x, r.depth, r.over, out float place, out slope))
@@ -262,7 +265,7 @@ namespace RimMandrake.SouthDrawsFront
             // A mesh whose own points carry the height, drawn where it is.
             float inside = y < 1f && y > -1f && mesh != null ? mesh.bounds.center.y : 0f;
             y += matrix.m11 * inside;
-            if (y < K.BandBottom || y > K.LayerAltitude(K.BlueprintLayer))
+            if (y < (whose == Whose.InBand ? row.floor : K.BandBottom) || y > K.LayerAltitude(K.BlueprintLayer))
                 return;
             if (whose == Whose.Nobody)
             {
@@ -382,7 +385,15 @@ namespace RimMandrake.SouthDrawsFront
 
         public static void ThingsLayerFinalizer() => things = false;
 
-        public static void ClearSubMeshesPrefix() => askedBefore = K.Asked;
+        /// <summary>A map layer is made again. Its old pictures are forgotten here: a mesh that gets no points this time is never
+        /// finalized (MapDrawLayer.FinalizeMesh).</summary>
+        public static void ClearSubMeshesPrefix(MapDrawLayer __instance, MeshParts parts)
+        {
+            askedBefore = K.Asked;
+            if ((parts & MeshParts.Verts) != 0)
+                foreach (LayerSubMesh mesh in __instance.subMeshes)
+                    OverPlaces.Forget(mesh);
+        }
 
         /// <summary>A map layer that prints pictures of its own, at fixed heights: the ones at a building's height go to their row,
         /// and the ones between the band and the pawns are remembered (OverPlaces).</summary>

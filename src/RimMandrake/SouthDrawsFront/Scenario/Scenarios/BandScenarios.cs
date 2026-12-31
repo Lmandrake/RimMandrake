@@ -208,6 +208,7 @@ public static partial class Scenarios
         Check("the band leaves BuildingOnTop + 0.30 to the Item layer free for other mods", K.BandTop <= 17 * Layer + 0.3001f && K.BandBottom > 13 * Layer, K.BandTop.ToString());
 
         DrawnInRealTime(m, burrow, stem);
+        LowLayersInRealTime();
         OnePawnsPictures();
         MapLayers();
         TheProbe();
@@ -290,6 +291,24 @@ public static partial class Scenarios
         Band.LinePrefix(ref a, ref b);
         Band.LineFinalizer();
         Check("a line that marks a target keeps its height", a.y == 39 * Layer, "");
+    }
+
+    // LowPlant to Shadows lie under the band. What stands there and is drawn in real time goes through the hook on Graphics.DrawMesh.
+    static void LowLayersInRealTime()
+    {
+        var map = new Map(250);
+        Find.CurrentMap = map;
+        float wall = Y(Make<Building>("wall a row north", map, 40, 41, 15, ThingCategory.Building), 15 * Layer + 0.18f);
+        foreach (int layer in new[] { 11, 12, 13 })
+            foreach (Thing t in new Thing[] { Make<Building>("low building", map, 40, 40, layer, ThingCategory.Building),
+                Make<Plant>("low plant", map, 40, 40, layer, ThingCategory.Plant) })
+            {
+                float at = Draw(t, 40.5f, layer * Layer, 40.5f, 1f);
+                Check("the hook: a " + t.def.defName + " on layer " + layer + " drawn in real time lies in its row, in front of the wall a row north",
+                    at > wall && at < K.BandTop, at + " " + wall);
+                float shadow = layer * Layer - 0.02f;
+                Check("... and a picture under its own layer keeps its height", Draw(t, 40.5f, shadow, 40.5f, 1f) == shadow, "");
+            }
     }
 
     static void OnePawnsPictures()
@@ -375,23 +394,39 @@ public static partial class Scenarios
         }
         var other = new MapDrawLayer(map);
         LayerSubMesh Finish(LayerSubMesh q) { Band.GetSubMeshPostfix(other, q); Band.LayerFinalizePrefix(q, MeshParts.All); return q; }
-        Band.ClearSubMeshesPrefix();
+        Band.ClearSubMeshesPrefix(other, MeshParts.All);
         LayerSubMesh cap = Finish(Quad(20f, 20f, 1f, 17 * Layer + 0.2f, other));
         Check("another mod's map layer: a cap printed on a pump goes over the pump, in its row", cap.verts[0].y > Y(pump, 15 * Layer + 0.18f)
             && cap.verts[0].y < K.RowBase(19, 250), cap.verts[0].y.ToString());
         LayerSubMesh floor = Finish(Quad(20f, 20f, 1f, 4 * Layer, other));
         Check("... a picture on the floor stays there", floor.verts[0].y == 4 * Layer, "");
-        Band.ClearSubMeshesPrefix();
+        Band.ClearSubMeshesPrefix(other, MeshParts.All);
         float asked = K.BuildingAltitude(17, 20, 250) - 0.5f * K.LayerTie;   // as Gimme Some Slack does
         LayerSubMesh placed = Finish(Quad(20f, 20f, 1f, asked, other));
         Check("... a layer that asked BuildingAltitude has placed its pictures itself", placed.verts[0].y == asked, "");
-        Band.ClearSubMeshesPrefix();
+        Band.ClearSubMeshesPrefix(other, MeshParts.All);
         LayerSubMesh dark = Finish(Quad(30f, 30f, 4f, 17 * Layer + 0.34f, other));
         var under = Beast("under the leaves", map, 32.5f, 32.5f, 0f, 1.5f);
         Check("... a canopy between the band and the people stays, and who is under it is drawn over it", dark.verts[0].y == 17 * Layer + 0.34f && Y(under, 23 * Layer) > dark.verts[0].y, "");
+        Band.ClearSubMeshesPrefix(other, MeshParts.Colors);
+        Check("... a layer whose colours alone are made again keeps its places", Y(under, 23 * Layer) > dark.verts[0].y, "");
+        // Vanilla's MapDrawLayer.FinalizeMesh leaves out a mesh with no points: clearing is the last that is heard of it.
+        Band.ClearSubMeshesPrefix(other, MeshParts.All);
         dark.verts.Clear();
-        Finish(dark);
         Check("... until the layer is made again without it", Y(under, 23 * Layer) < K.BandTop, "");
+
+        // The other setting switches: every place is read again (Reset), and the same layers are made again.
+        var again = new Map(250);
+        var leaves = new MapDrawLayer(again);
+        LayerSubMesh a = Quad(30f, 30f, 4f, 17 * Layer + 0.34f, leaves), b = Quad(60f, 60f, 4f, 17 * Layer + 0.34f, leaves);
+        void Made(LayerSubMesh q) { Band.GetSubMeshPostfix(leaves, q); Band.LayerFinalizePrefix(q, MeshParts.All); }
+        Made(a); Made(b);
+        OverPlaces.Reset(again);
+        Made(a); Made(b);
+        var underA = Beast("under the first", again, 32.5f, 32.5f, 0f, 1.5f);
+        var underB = Beast("under the second", again, 62.5f, 62.5f, 0f, 1.5f);
+        Check("after every place is read again, who is under each of two pictures is still drawn over it",
+            Y(underA, 23 * Layer) > a.verts[0].y && Y(underB, 23 * Layer) > b.verts[0].y, Y(underA, 23 * Layer) + " " + Y(underB, 23 * Layer));
     }
 
     static void TheProbe()

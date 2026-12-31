@@ -26,7 +26,8 @@ Two regions the mast's own layer cannot reach are counted apart and are question
   HEAD_OVER_SOUTHERN_PICTURE  a plant or building south of a mast whose picture reaches the head overlay, which draws above pawns as
                         the wires do (no vanilla plant reaches it; our greatbole-class plants and pictures over 3 cells tall do)
 
-    python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_pole_south_draws_front.py [--mast-layer Building]   (planted: the old layer)
+    python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_pole_south_draws_front.py [--mast-layer Building]
+--mast-layer is the planted fault: the mast prints at that layer's own altitude, outside the rows, as before the rule. Exit 1.
 Exit 0 PASS, 1 FAIL.
 """
 import glob
@@ -162,7 +163,7 @@ def main(argv):
         for map_z in (75, 250, 400):
             for Z in (1, map_z // 2, map_z - 6):
                 X = 30
-                yb = printed("building", layer, Z, map_z)
+                yb = layer * L if planted else printed("building", layer, Z, map_z)   # planted: the mast is left out of the rows
                 x0, z0 = X + 0.5 - w / 2, Z + 0.5 + oz - h / 2
                 parts = [("body", (x0 + b[0], x0 + b[1], z0 + b[2], z0 + b[3]), yb) for b in bands] + [("head", (X + 0.5 - 1, X + 0.5 + 1, Z + 0.5 + t - 0.5, Z + 0.5 + t + 0.5), PAWN_STATE * L + 4 * c["AltInc"])
                                                 for t in tops]
