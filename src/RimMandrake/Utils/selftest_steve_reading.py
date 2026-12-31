@@ -72,6 +72,7 @@ class Fake(R.Env):
         return not self.fail if self.lan is None else self.lan
 
     def linux_pong(self):
+        self.calls.append("linux_pong")
         if self.pong is None:
             raise R.Unmeasured("no pong")
         return self.pong
@@ -559,19 +560,55 @@ def t_steve_silent_linux_rings_once():
 def t_steve_silent_line_tells_a_slow_path_from_a_dead_linux():
     """2026-12-30 19:38 to 19:50 PST the log called Guardian's Linux "dead or starved" while its timers ran and it took files over
     ssh: only the path was slow (a Tailscale relay, 10 MB in 94 s). A Linux that answers a Tailscale ping is not called dead."""
-    def line(pong):
+    def line(pong, lan=True):
         e = Fake()
         R.probe_steve(e)
-        e.fail, e.lan, e.pong = True, True, pong
+        e.fail, e.lan, e.pong = True, lan, pong
         for _ in range(2):
             e.clock += R.PROBE_EVERY
             R.probe_steve(e)
         assert len(e.told) == 1, e.told
-        return e.told[0]
-    slow = line("via DERP(lax) in 730ms")
+        return e.told[0], e
+    slow, e_slow = line("via DERP(lax) in 730ms")
     assert "via DERP(lax) in 730ms" in slow and "dead" not in slow and "Linux runs" in slow, slow
-    dead = line(None)
+    assert e_slow.calls.count("linux_pong") == 1, e_slow.calls
+    dead, e_dead = line(None)
     assert "dead or starved" in dead and "no pong" in dead, dead
+    assert e_dead.calls.count("linux_pong") == 1, e_dead.calls
+    down, e_down = line("via DERP(lax) in 730ms", lan=False)
+    assert "Windows does not answer" in down and "dead" not in down and "Linux runs" not in down, down
+    assert "linux_pong" not in e_down.calls, e_down.calls
+
+    class PingEnv(R.Env):
+        def __init__(self, reply):
+            self.reply, self.argvs = reply, []
+
+        def run(self, argv, timeout=20):
+            self.argvs.append(argv)
+            if isinstance(self.reply, Exception):
+                raise self.reply
+            return self.reply
+
+    for raw, want in (
+        ("pong from stevedesktop-wsl (100.64.0.2) via DERP(lax) in 730ms\n", "via DERP(lax) in 730ms"),
+        ("pong from stevedesktop-wsl (100.64.0.2) via 192.168.86.62:41641 in 2ms\n", "via 192.168.86.62:41641 in 2ms"),
+    ):
+        pe = PingEnv((0, raw))
+        assert pe.linux_pong() == want, (raw, pe.argvs)
+        assert len(pe.argvs) == 1, pe.argvs
+        argv = pe.argvs[0]
+        assert argv[:2] == ["tailscale", "ping"] and R.STEVE_SSH in argv, argv
+        assert any(argv[i:i + 2] in (["--c", "1"], ["-c", "1"]) for i in range(len(argv))) or "--c=1" in argv or "-c=1" in argv, argv
+
+    for bad_reply in ((0, "timed out waiting for pong\n"), (0, ""),
+                      (1, "pong from stevedesktop-wsl (100.64.0.2) via DERP(lax) in 730ms\n"),
+                      R.Unmeasured("tailscale ping timed out")):
+        pe = PingEnv(bad_reply)
+        try:
+            got = pe.linux_pong()
+            raise AssertionError("expected Unmeasured for %r, got %r" % (bad_reply, got))
+        except R.Unmeasured:
+            pass
 
 
 def main():
