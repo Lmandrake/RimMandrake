@@ -115,6 +115,23 @@ def other_looks(file: str) -> list[str]:
     return [str(q) for q in sorted(p.parent.glob(m[1] + "_[A-Z]" + m[2] + ".png")) if q != p]
 
 
+def asked(texts) -> dict[str, str]:
+    """{a path in lower case: the path with the letters of the game's own def}."""
+    return {m.lower(): m for t in texts for m in re.findall(r">\s*([\w ]+(?:/[\w ]+)+?)\s*</", t)}
+
+
+def asked_by_the_game() -> dict[str, str]:
+    sys.path.insert(0, str(HERE.parent))
+    import game_paths
+    return asked(p.read_text(encoding="utf-8", errors="replace") for p in sorted(Path(game_paths.game_data()).glob("*/Defs/**/*.xml")))
+
+
+def spelled(rel: str, want: dict[str, str]) -> str:
+    """`rel` with the letters that the game's def asks for. The game finds its own picture by any letters, but a mod's picture only by the exact ones."""
+    side = re.search(r"(_(?:north|east|south|west)m?)?\.png$", rel)[0]
+    return want.get(rel[:-len(side)].lower(), rel[:-len(side)]) + side
+
+
 def ours() -> set[str]:
     """The texture paths, without their ending, that our other mods ship."""
     got = subprocess.run(["git", "-C", str(ROOT), "ls-files", ":/src/*/Textures/*"], capture_output=True, text=True, check=True, timeout=600).stdout.splitlines()
@@ -367,6 +384,10 @@ def build(mod: Path = MOD, out: Path = OUT) -> dict:
             if p["mask"]:          # the game takes a mask only at the size of its picture
                 m = rel_of(p["mask"])
                 jobs[str(folder / m)] = (str(have[m.lower()]), str(folder / m), size, False, True, None, 1, None, None, None)
+    want = asked_by_the_game()
+    if not want:
+        raise SystemExit("no def of the game could be read, so the letters of the paths cannot be checked")
+    jobs = {(to := j[1][:at] + spelled(j[1][at:], want)): (j[0], to, *j[2:]) for j in jobs.values() for at in [j[1].index("/Textures/") + 10]}
     with tempfile.TemporaryDirectory(prefix="repaint-") as room, ProcessPoolExecutor() as pool:
         made = {j[1]: (j[0], str(Path(room) / Path(j[1]).relative_to(mod)), *j[2:]) for j in jobs.values()}
         total = sum(pool.map(store, *zip(*made.values()), chunksize=8))

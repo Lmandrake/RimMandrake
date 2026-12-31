@@ -293,6 +293,13 @@ def t_a_creature_goes_in_when_every_look_of_it_is_painted():
     check("it goes in by itself when the last look has passed", M.why_out(fam, both, set(), set()) is None, str(M.why_out(fam, both, set(), set())))
 
 
+def t_a_picture_has_the_spelling_that_the_game_asks_for():
+    import repaint_mod as M
+    asked = M.asked(["<HairDef><texPath>Things/Pawn/Hairs/FancyBun</texPath></HairDef><graphicData><texPath>Things/A/Stool</texPath></graphicData>"])
+    got = [M.spelled(r, asked) for r in ("Things/Pawn/Hairs/Fancybun_east.png", "Things/A/stool.png", "Things/A/Stool_north.png", "Things/A/Bench_east.png")]
+    check("a mod's picture is found by its exact letters, the game's own by any", got == ["Things/Pawn/Hairs/FancyBun_east.png", "Things/A/Stool.png", "Things/A/Stool_north.png", "Things/A/Bench_east.png"], str(got))
+
+
 def t_a_stored_picture_fits_the_game():
     import numpy as np
     import repaint_mod as M
@@ -724,6 +731,7 @@ def main() -> int:
         t_an_unknown_name_is_said()
         t_the_mod_leaves_out_what_may_not_ship()
         t_a_creature_goes_in_when_every_look_of_it_is_painted()
+        t_a_picture_has_the_spelling_that_the_game_asks_for()
         t_a_stored_picture_fits_the_game()
         t_a_painting_out_of_its_place_is_put_right()
         t_the_black_line_of_the_game_goes_with_its_picture()

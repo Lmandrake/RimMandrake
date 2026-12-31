@@ -50,6 +50,8 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
 - **the-black-line-of-the-game-goes-with-its-picture.** The game draws a black silhouette under some things (void metal, a flesh base) as their outline,
   from a picture of its own with the ending `_Outline`. For each painted thing the mod puts a clear picture in its place.
 - **an-expansion-that-is-absent-costs-nothing.** The pictures of an expansion stand in a folder that the game opens only with that expansion.
+- **a-picture-has-the-spelling-that-the-game-asks-for.** The game finds a mod's picture only by the exact letters of the path in its def, and its own picture by
+  any letters. The build writes each picture with the letters of the def (hair `FancyBun`; the game's own file is `Fancybun`).
 - **a-stored-picture-fits-the-game.** 128 pixels a cell, 256 to 1024, each edge a power of two (a sign: 128); a mask has the size of its picture; a
   clear point beside the edge has the colour of the edge, so that no dark rim shows; no file is over 50 MB.
 - **a-picture-that-looks-the-same-is-not-written-again.** A build leaves the picture that stands in the mod when nobody can tell the new one from it, so
