@@ -146,7 +146,7 @@ def main():
         lock.write_bytes(b"")
         raised = False
         try:
-            T.land("base", "src/T/M/Textures/new.png", False, None)
+            list(T.land("base", ["src/T/M/Textures/new.png"], False, None))
         except RuntimeError:
             raised = True
         finally:
@@ -155,6 +155,22 @@ def main():
         rc, out = run("--base", "base", "--apply", "src/T/M")
         stage_after_apply = git("ls-files", "--stage", "--", "src/T/M/Textures/new.png")
         check("--apply installs the edited new picture without staging its unstaged bytes", rc == 0 and "new.png  in" in out and (tex / "new.png").read_bytes() == b"new 2" and stage_after_apply == stage_before, (stage_before, stage_after_apply, out))
+
+        # Git is asked a fixed number of times, whatever the number of new pictures
+        def calls(n, tag):
+            for k in range(n):
+                (tex / ("%s%d.png" % (tag, k))).write_bytes(b"%s %d" % (tag.encode(), k))
+            git("add", "src")
+            before, real, seen = git("ls-files", "--stage", "--", "src"), T.git, []
+            T.git = lambda *a, **k: (seen.append(a[0]), real(*a, **k))[1]
+            try:
+                rc, out = run("--base", "base", "--apply", "src/T/M")
+            finally:
+                T.git = real
+            check("%d new pictures go in and the index stays as it was" % n, rc == 0 and out.count("  in\n") == n and git("ls-files", "--stage", "--", "src") == before, out)
+            return len(seen)
+        few, many = calls(2, "few"), calls(20, "many")
+        check("ten times the new pictures ask git no more often", few == many, (few, many))
 
         git("mv", "src/T/M/Textures/old.png", "src/T/M/Textures/moved.png")
         rc, out = run("--base", "base", "src/T/M")

@@ -188,6 +188,20 @@ def main() -> int:
             rc, out = run("--covers", "--apply", str(f))
             check(rc != 0 and f.is_file(), f"--covers refuses {why}")
 
+        # --copy-of: a second copy goes when the named mod holds the same bytes at the same path, and only then
+        base_of = "src/RimX/ModA"
+        rc, out = run("--copy-of", base_of, "--apply", str(over_unkept))
+        check(rc != 0 and "other bytes" in out and over_unkept.is_file(), "--copy-of refuses a picture with other bytes")
+        rc, out = run("--copy-of", base_of, "--apply", str(lone))
+        check(rc != 0 and "no picture" in out and lone.is_file(), "--copy-of refuses a picture that the named mod lacks")
+        rc, out = run("--copy-of", "src/RimU/Patches", "--apply", str(same))
+        check(rc != 0 and "itself" in out and same.is_file(), "--copy-of refuses the picture as its own copy")
+        rc, out = run("--copy-of", base_of, "--apply", str(same))
+        check(rc != 0 and same.is_file(), "--copy-of refuses a picture he kept while the ledger knows no other live slot of it")
+        base2, same2 = twin("same2", png("two of one"), png("two of one"))
+        rc, out = run("--copy-of", base_of, "--apply", str(same2))
+        check(rc == 0 and not same2.exists() and base2.is_file(), "--copy-of retires the second copy and leaves the first")
+
         # A manual replacement cannot inherit an older picture's ledger timestamp.
         _, replaced = twin("manual", png("manual-base"), png("replacement"))
         w(tmp / "ledger" / "events" / "MANUAL.jsonl",

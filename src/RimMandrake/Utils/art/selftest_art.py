@@ -215,6 +215,9 @@ def main():
     except L.Refused as e:
         check("placeholder" in str(e), "a geometric placeholder is refused even on the owner's words")
     check(L.placeholder_refusal("Things/Beast/Beast_southm.png", circ) == "", "a mask is never judged a placeholder")
+    check(L.placeholder_refusal("RM_Faces/Lamp/dark_on_south.png", circ) == "", "the round lens of a lamp is no placeholder")
+    check(L.placeholder_refusal("RM_Faces/People/WomanE/teeth_open_south.png", circ) == "", "the oval of the teeth is no placeholder")
+    check(bool(L.placeholder_refusal("RM_Faces/People/Lamp_south.png", circ)), "a flat disc anywhere else in Faces is a placeholder")
     snap2 = {"sheetId": "p", "rows": {"Beast": {"subject_key": "beast", "columns": {"A": {"south": scirc}, "B": {"south": sgreen}},
                                                 "labels": {"A": "IN GAME now", "B": "render"}}}}
     sp2 = tmp / "p.snapshot.json"

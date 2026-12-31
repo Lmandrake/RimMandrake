@@ -27,6 +27,10 @@ Textures/, the game draws the picture of the mod that loads last, so an old pict
 the base mod. A def names both, so the orphan check can never clear it. With --covers a file is retired only when another
 mod under src/ holds a picture with other bytes at the same path that he kept or that the art ledger put in later, and
 the file itself is not kept. You name the file, so you decide that its mod is the one that loads last.
+
+--copy-of <mod folder> retires a second copy: a file is retired only when that mod holds the same bytes at the same path under
+Textures/. The picture stays in the game, so a keep of his on it holds. You name the mod, so you decide that it is loaded
+wherever the path is drawn.
 """
 from __future__ import annotations
 
@@ -137,13 +141,19 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--covers", action="store_true", help="retire an old picture that hides a kept or newer "
                     "picture of the same path in another mod (see above), not an orphan")
+    ap.add_argument("--copy-of", metavar="MOD", help="retire a second copy of a picture that MOD (src/<tier>/<mod>) "
+                    "holds at the same path with the same bytes (see above)")
     a = ap.parse_args(argv)
+    if a.covers and a.copy_of:
+        print("--covers and --copy-of are two different questions: name one")
+        return 2
     if not re.fullmatch(r"[A-Z0-9_]+", a.item):
         print("--item must be a rimflow id (A-Z, 0-9, _)")
         return 2
-    reason = "script:src/RimMandrake/Utils/art/retire_orphan_art.py %s %s" % ("covers" if a.covers else "orphan", a.item)
+    reason = "script:src/RimMandrake/Utils/art/retire_orphan_art.py %s %s" % (
+        "covers" if a.covers else "copy" if a.copy_of else "orphan", a.item)
     src = A.src_root()
-    texts = [] if a.covers else corpus(src)
+    texts = [] if a.covers or a.copy_of else corpus(src)
     on_sheet = sheet_shas()
     if not on_sheet:
         print("UNMEASURED  no sha read from any review-sheet snapshot under %s: cannot clear a picture" % sheets_dir())
@@ -162,7 +172,14 @@ def main(argv: list[str]) -> int:
             continue
         sha = A.sha256_file(path)
         idx = A.cached_index()
-        hits = [] if a.covers else readers(src, needles_for(rel), texts, folder_of(rel))
+        if a.copy_of:
+            other = src.parent / a.copy_of / "Textures" / rel
+            if other.resolve() == path or not other.is_file() or A.sha256_file(other) != sha:
+                bad += 1
+                print("NO COPY %s  %s  %s" % (sha[:12], p, "is the picture itself" if other.resolve() == path else
+                                              "%s has %s at this path" % (a.copy_of, "other bytes" if other.is_file() else "no picture")))
+                continue
+        hits = [] if a.covers or a.copy_of else readers(src, needles_for(rel), texts, folder_of(rel))
         if hits:
             bad += 1
             print("READ    %s  still named by %s" % (p, ", ".join(hits[:3])))
@@ -172,11 +189,11 @@ def main(argv: list[str]) -> int:
             bad += 1
             print("NO TWIN %s  %s  no other mod holds a kept or a newer picture at this path" % (sha[:12], p))
             continue
-        if idx.protected(sha) and not A.held_elsewhere(idx, sha, (mod, rel)):
+        if idx.protected(sha) and not a.copy_of and not A.held_elsewhere(idx, sha, (mod, rel)):
             bad += 1
             print("KEPT    %s  %s  owner-kept; retiring it needs his words or a Conductor instruction" % (sha[:12], p))
             continue
-        if sha in on_sheet and not twins and shadowed_twin(path) is None:
+        if sha in on_sheet and not twins and not a.copy_of and shadowed_twin(path) is None:
             bad += 1
             print("SHEET   %s  %s  shown on review sheet %s; it leaves by his ruling there (art.py enact)"
                   % (sha[:12], p, on_sheet[sha]))

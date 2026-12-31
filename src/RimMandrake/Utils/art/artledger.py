@@ -1191,12 +1191,17 @@ PLACEHOLDER_RULE = ('owner, 2026-10-07 22:33 PDT: "make sure that at no time can
                     'remain a viable Variant or selection, ok?"')
 
 
+# Layers of a painted head (Living Faces), never seen alone: the round lens and glow of a lamp that is an eye, and the pale oval
+# of the teeth behind the lips. They are plain shapes because the thing is one, as a mask is flat because it is a mask.
+PLAIN_BY_DESIGN = re.compile(r"RM_Faces/(Lamp/|(.+/)?teeth_)")
+
+
 def placeholder_refusal(rel: str, data: bytes) -> str:
     """'' when `data` may be installed at `rel`; else why not. A geometric placeholder (placeholder_detect) is never
-    installed by ANY authorisation — not his keep, not his words, not a mechanical tag. Masks and UI chrome are
-    flat by design and are not judged."""
+    installed by ANY authorisation — not his keep, not his words, not a mechanical tag. Masks, UI chrome and
+    layers of a painted head (PLAIN_BY_DESIGN) are flat by design and are not judged."""
     r = rel.replace("\\", "/")
-    if r.startswith("UI/") or parse_texfile(r).get("mask"):
+    if r.startswith("UI/") or PLAIN_BY_DESIGN.match(r) or parse_texfile(r).get("mask"):
         return ""
     try:
         import placeholder_detect as PD

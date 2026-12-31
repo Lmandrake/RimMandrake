@@ -11,6 +11,7 @@ what would happen. A picture that the owner kept is refused by the ledger, and i
 refused, 2 could not look. The mod's walk is the judgement of these pictures; the tool judges none.
 """
 import argparse
+import contextlib
 import os
 import subprocess
 import sys
@@ -21,10 +22,11 @@ import artledger as L  # noqa: E402
 
 REASON = "script:src/RimMandrake/Utils/art/land_run_art.py"
 ROOT = Path(__file__).resolve().parents[4]
+CHUNK = 500      # pictures out of the git index at a time
 
 
-def git(*args):
-    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, timeout=300)
+def git(*args, input=None):
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, timeout=300, input=input)
     if r.returncode:
         raise RuntimeError("git %s: %s" % (" ".join(args[:3]), r.stderr.decode(errors="replace").strip()[:300]))
     return r.stdout
@@ -40,9 +42,31 @@ def changed(base, paths):
     return sorted({p for p in tracked + fresh if "/Textures/" in p and p.lower().endswith(".png")})
 
 
-def base_bytes(base, rel):
-    """The picture in base, or None when base has none there. A git failure raises: it is not "a new picture"."""
-    return git("show", "%s:%s" % (base, rel)) if git("ls-tree", base, "--", rel) else None
+def in_base(base, paths):
+    """The names that base holds under paths, read once. A git failure raises: it is not "no such picture"."""
+    return {p for p in git("ls-tree", "-r", "-z", "--name-only", base, "--", *paths).decode().split("\0") if p}
+
+
+def staged(paths):
+    """{picture: "mode blob"} of the git index under paths, read once."""
+    rows = (r.split("\t", 1) for r in git("ls-files", "--stage", "-z", "--", *paths).decode().split("\0") if r)
+    return {name: " ".join(info.split()[:2]) for info, name in rows}
+
+
+@contextlib.contextmanager
+def out_of_index(entries):
+    """New pictures that git knows already leave the index while they are installed: with no file on disk the ledger would read
+    such a picture as a slim clone's gap. Each one that is on disk at the end gets its entry back as it was."""
+    if not entries:
+        yield
+        return
+    git("update-index", "--force-remove", "-z", "--stdin", input="\0".join(entries).encode() + b"\0")
+    try:
+        yield
+    finally:
+        back = ["%s\t%s" % (e, rel) for rel, e in entries.items() if (ROOT / rel).exists()]
+        if back:
+            git("update-index", "-z", "--index-info", input="\0".join(back).encode() + b"\0")
 
 
 def put(dest, data):
@@ -54,20 +78,20 @@ def put(dest, data):
     os.replace(tmp, dest)
 
 
-def land(base, rel, apply, words):
-    dest, new, old = ROOT / rel, (ROOT / rel).read_bytes(), base_bytes(base, rel)
+def already_in(rel):
+    mod, r = L.locate(ROOT / rel)
+    live = L.cached_index().live.get((L.mod_key(mod), L.rel_key(r)), {})
+    return live.get("sha") == L.sha256_bytes((ROOT / rel).read_bytes())
+
+
+def land_one(rel, old, apply, words):
+    """Install one picture over `old`, the base's bytes (None: the base has none, and the index must not hold it now)."""
+    dest = ROOT / rel
+    new = dest.read_bytes()
     mod, r = L.locate(dest)
-    if L.cached_index().live.get((L.mod_key(mod), L.rel_key(r)), {}).get("sha") == L.sha256_bytes(new):
-        return "already in"
-    # a committed or staged new picture is known to git: with no file on disk the ledger would read it as a slim clone's gap
-    stage = git("ls-files", "--stage", "--", rel).decode().strip() if old is None else ""
     keep_new = True          # a plan, or a fault of the tool: the tree goes back to what it was
-    removed = False
     try:
         put(dest, old)
-        if stage:
-            git("rm", "-q", "--cached", "--", rel)
-            removed = True
         if words:
             sha = L.store_put_bytes(new) if apply else L.sha256_bytes(new)
             L.install(mod, r, sha, reason=REASON, replace_owner_said=words, dry_run=not apply, data=None if apply else new)
@@ -81,9 +105,22 @@ def land(base, rel, apply, words):
     finally:
         if keep_new:
             put(dest, new)
-        if removed and dest.exists():
-            mode, blob = stage.split()[:2]
-            git("update-index", "--add", "--cacheinfo", mode, blob, rel)
+
+
+def land(base, todo, apply, words):
+    """Yield (picture, what was said) for each. Git is read once for all and written twice a chunk, never per picture:
+    a run's mod can bring tens of thousands of pictures, and a git call reads the whole index each time."""
+    if not todo:
+        return
+    folders = sorted({rel.split("/Textures/")[0] for rel in todo})
+    held, index = in_base(base, folders), staged(folders)
+    for i in range(0, len(todo), CHUNK):
+        part = todo[i:i + CHUNK]
+        done = {rel for rel in part if already_in(rel)}
+        with out_of_index({rel: index[rel] for rel in part if rel not in done and rel not in held and rel in index}):
+            for rel in part:
+                yield rel, "already in" if rel in done else land_one(
+                    rel, git("show", "%s:%s" % (base, rel)) if rel in held else None, apply, words)
 
 
 def main(argv=None):
@@ -99,10 +136,9 @@ def main(argv=None):
         print("COULD NOT LOOK: %s" % e, file=sys.stderr)
         return 2
     bad = 0
-    for rel in todo:
-        said = land(a.base, rel, a.apply, a.replace_owner_said)
+    for rel, said in land(a.base, todo, a.apply, a.replace_owner_said):
         bad += said.startswith("REFUSED")
-        print("%s  %s" % (rel, said))
+        print("%s  %s" % (rel, said), flush=True)
     print("land_run_art: %d picture(s) differ from %s, %d refused%s" % (len(todo), a.base, bad, "" if a.apply else " (plan only: --apply writes)"))
     return 1 if bad else 0
 

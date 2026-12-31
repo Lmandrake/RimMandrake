@@ -1,0 +1,2 @@
+A headless game of Nomad (NomadH1 to NomadH6) sees only what lies in its own instance's game/Mods on Archmagi: a mod list that names Workshop mods loads without them until their folders are copied there by packageId. The start then copies the whole folder to Nomad: 58,992 files took 34 minutes. Copy only the hard dependencies of the list, and take them out again before the release.
+home: skills/rimbridge/SKILL.md

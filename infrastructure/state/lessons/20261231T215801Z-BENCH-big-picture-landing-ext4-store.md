@@ -1,0 +1,2 @@
+Taking a mod of tens of thousands of new pictures into the art ledger is bound by the store on the Windows drive (0.6 s a picture under load). Fill the store beside it with many threads (artledger.store_put_bytes in a pool: 38,772 pictures in 4 minutes), and run land_run_art.py with ARTSTORE set to an empty folder on ext4: 0.08 s a picture. Set RIMFLOW_SEAT=HANSOLO too: BENCH's art shard is at 52 MB, and GitHub refuses a file over 100 MB.
+home: src/RimMandrake/Utils/art/land_run_art.py
