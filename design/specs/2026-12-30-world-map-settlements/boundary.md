@@ -1,8 +1,8 @@
 # Boundary for the settlements of the world map and its zoom: a town close by, a worn metal seal farther out, small marks on the whole globe
 
-Code: `src/RimMandrake/BiomesShell/Source/RM_WorldSettlements.cs`, `src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldSettle.xml`,
+Code: `src/RimMandrake/BiomesShell/Source/RM_WorldSettlements.cs`, `src/RimMandrake/BiomesShell/Source/RM_WorldZoom.cs` (the wheel and the two layers),
+`src/RimMandrake/BiomesShell/Source/RM_WorldZoomKernel.cs` (the numbers of the zoom), `src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldSettle.xml`,
 `src/RimMandrake/TerminalBiomes/1.7/Shaders/RM_WorldSettle*`.
-The zoom: `src/RimMandrake/BiomesShell/Source/RM_WorldZoom.cs` (the wheel and the two layers), `src/RimMandrake/BiomesShell/Source/RM_WorldZoomKernel.cs` (its numbers).
 The peoples and their pictures: `src/RimUtinni/UtinniPatches/Defs/WorldMap/RUT_SettlementLooks.xml`,
 `src/RimUtinni/UtinniPatches/Textures/World/RUT_Settlements`, made by `src/RimUtinni/UtinniPatches/bake_settlement_art.py` from `assets/` beside this page.
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_world_settlements.py`.
@@ -23,7 +23,7 @@ this. Then they all vanish at once. Zooming in, you have to zoom in quite far be
 - Farther out the town shrinks and fades while a worn metal seal with the sign of the faction grows in its place. One passes into the other.
 - Farther still the seals shrink with the planet, and one seal stands for its neighbours of the same people. On the whole globe a few small seals
   are left, each on its true place. In the dark a glow in the colour of the windows stands behind the seal.
-- Farther than the whole globe they fade one after another, as points, and all are gone before the view changes to the orbit. The clouds gather after that, so nothing jumps.
+- Farther than the whole globe they go one after another, and all are gone before the view changes to the orbit. The clouds gather after that, so nothing jumps.
 - The way in shows the same things as the way out, at the same heights.
 - Under the mouse, at every height where settlements show: a hologram with the sign and the name, on a soft dark backing; each letter and each line of the sign has a dark edge of its own. It stands on the town, or on the seal while the seal is seen, or on the bare place of a settlement whose seal is left out; a seal behind the sign, the name or the beam leaves while it is there.
 - The player's own settlement, and one whose map is open, has a ring of green light. The player's own seal never fades, also in the view from orbit.
@@ -53,7 +53,7 @@ A height is the distance of the camera from the middle of the planet, whose radi
 | 176 to 200 | the town passes into the seal |
 | 180 to 800 | one seal stands for more and more neighbours of its people: `RM_WorldZoomKernel.Reach`, thinned by `RM_KnownPlacesKernel` as the signs of marked places are |
 | 380 and farther | a seal keeps its size on the planet; closer, its size on the screen |
-| 740 to 1000 | the seals go one after another, each in its own turn and over 100 of height: `RM_WorldZoomKernel.Leave` |
+| 760 to 985 | the seals go one after another, each at the height of its own turn: `RM_WorldZoomKernel.Stays` |
 | 820 to 1000 | the other marks of the ground fade to nothing: `RM_WorldZoom.Ground(height)`, for the names, the signs of marked places and all else that is drawn over the ground |
 | 1000 to 1100 | the clouds of the orbit gather: `RM_WorldZoom.Orbit(height)` |
 | 1100 | the wheel changes from the ground to the orbit on the way out, and from the orbit to the ground on the way in |
@@ -97,7 +97,8 @@ an object in orbit is chosen or a target is being picked, or when the player has
 - **seals-apart-and-inside.** Each seal stands on its true place and is never pushed. No two seals touch from the height 186 on, because those that would touch
   are left out. A seal goes before it hangs over the rim; the glow of a seal ends with the planet.
 - **seals-shrink-and-thin.** From the height 380 on a seal keeps its size on the planet. On the way out seals only go, none comes. At most 18 stand on
-  the whole globe. Between 740 and 1000 they fade one after another, never all at once, and none but the player's is left from there on.
+  the whole globe. Between 760 and 985 they go one after another, never all at once, and none but the player's is left from there on.
+  A seal is whole or gone, and takes a fifth of a second to come or go: one that rests half faded looks like a smudge on the land or a ghost on the rim.
 - **one-height-one-view.** What is drawn hangs on the height, the way that the camera looks and the chosen layer, never on the way there. Only a fade of a fifth of a second remembers.
 - **one-join.** The wheel changes the layer at one height, 1100, out and in. The camera does not jump there, and the picture does not change. What a button chose stays.
 - **signs-beside-the-seals.** A sign of a marked place (`../2026-12-30-marked-places/boundary.md`) goes to the edge of the seal or town that it would
@@ -130,7 +131,8 @@ A pair is the height before and after the step.
 | the last seal of another people goes | 933 to 994 | 916 to 990 |
 | the first one is back | 447 to 418 | 991 to 927 |
 
-With the join on, the pictures of the way out and of the way in at 160, 420, 600, 794, 860, 930, 1060 and 1200 differ by 0.00 of 255.
+With the join on, the pictures of the way out and of the way in at 160, 420, 600, 794, 860, 930, 1060 and 1200 differ by 0.00 of 255. At 1100 the ground and the orbit give the same picture (0.00):
+the clouds, the belt of asteroids and the asteroids have grown to whole by then (`../2026-12-30-asteroid-line/belt.md`, `look.md`).
 
 ## LIVE PROOF: WHAT A LATER RUN MUST KNOW
 

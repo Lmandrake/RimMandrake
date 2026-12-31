@@ -465,11 +465,11 @@ namespace RimMandrake.Biomes
             placedFor = now; placedTurn = cam.rotation; placedDown = down;
             height = Screen.height;
             focal = height / 2f / Mathf.Tan(Find.WorldCamera.fieldOfView * Mathf.Deg2Rad / 2f);
-            float far = from.magnitude, marks = down ? RM_WorldZoom.Ground(far) : 0f;
+            float far = from.magnitude;
             townShare = down ? 1f - Smooth(townFrom, townGone, far) : 0f;
             sealShare = Smooth(sealFrom, sealWhole, far);
             float full = Mathf.Max(sealSize * height, 30f * Prefs.UIScale) / 2f * (float)RM_WorldZoomKernel.Shrink(far);
-            sealPx = full * Mathf.Lerp(0.4f, 1f, marks);                                                      // a point at the last
+            sealPx = full;
             ownPx = Mathf.Max(full * 1.12f, ownLeast * Prefs.UIScale);
             tilePx = tileWidth * radius * focal / Mathf.Max(1f, far - radius);
             townPx = tilePx * 0.8f;
@@ -486,12 +486,14 @@ namespace RimMandrake.Biomes
                 if (t.depth <= 1f || Vector3.Dot(t.at, toward) <= rim) { t.faded = -1.0; continue; }                    // behind the planet
                 t.spot = new Vector2(Vector3.Dot(d, right), Vector3.Dot(d, up)) / t.depth * focal;
                 t.near = Smooth(0.2f, 1.2f, (disc - t.spot.magnitude) / Radius(t));                                  // at the rim it goes: each is wholly on the planet
-                double stands = t.ring ? 1.0 : marks <= 0f ? 0.0 : RM_KnownPlacesKernel.Shows(t.parts, reach, RM_WorldZoomKernel.Faces(Vector3.Dot(t.at, toward), far));
+                // a seal is whole or gone: one that stands wholly on the planet, whose turn to go has not come, and that no neighbour stands for
+                bool on = down && disc - t.spot.magnitude >= 1.05f * Radius(t) && RM_WorldZoomKernel.Stays(far, t.turn);
+                double stands = t.own ? 1.0 : !on ? 0.0 : t.ring ? 1.0 : RM_KnownPlacesKernel.Shows(t.parts, reach, RM_WorldZoomKernel.Faces(Vector3.Dot(t.at, toward), far));
                 t.faded = RM_KnownPlacesKernel.Fade(t.faded, stands, step);
                 fading |= t.faded > 0.0 && t.faded < 1.0;
                 float share = t.built ? sealShare : 1f;
                 if (ExpandableWorldObjectsUtility.HiddenByRules(t.s)) share = t.built ? 0f : 1f - sealShare;     // the button of the game that hides them: from afar
-                t.seal = share * t.near * (float)t.faded * (t.own ? 1f : down ? (float)RM_WorldZoomKernel.Leave(far, t.turn) : 0f);
+                t.seal = share * (t.own ? t.near : 1f) * (float)t.faded;
                 if (t.seal > 0.003f) shown.Add(t);
             }
             foreach (Town t in order) t.under = t.near > 0f && t.seal <= 0.4f && shown.Any(o => o.seal > 0.4f && (o.spot - t.spot).magnitude < Radius(o) + tilePx * 0.4f);

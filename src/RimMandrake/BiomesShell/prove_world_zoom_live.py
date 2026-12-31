@@ -9,7 +9,7 @@ The wheel is turned step by step through the game's own reading of it (RM_WorldZ
   own-is-marked            the seal of the player stands at every step, in both layers.
   seals-shrink-and-thin    on the whole globe few seals stand, never more on the way out; none but the player's from the height 1000 on.
   the-camera-glides        at the join the camera goes from where it was to where it is to be, with no jump.
-  the-join-shows-nothing   the picture just below the join and the one just above differ little.
+  the-join-shows-nothing   at the height of the join the ground and the orbit give the same picture.
   the-button-chooses       the view from orbit, chosen by its button from close by, stays while the wheel turns one step in, and the ground is back by its button.
 
 It needs a game with pictures and our planet loaded, a map open or not. It writes nothing to the planet. The caller holds the game:
@@ -33,7 +33,6 @@ ZOOM, OURS, SEA = ("RimMandrake.Biomes." + n for n in ("RM_WorldZoom", "RM_World
 HEIGHTS = (160, 420, 600, 794, 860, 930, 1060, 1200)      # 794 is the height of his picture; the join is at 1100
 LAYER_UP = {"Surface": 0, "Orbit": 300}                    # how much higher the camera of a layer stands than the game's own number says
 FEW = 18                                                   # seals on the whole globe
-LITTLE = 1.0                                               # mean change of a pixel, 0 to 255, that nobody sees between two pictures a hair apart
 ALL = 0.9                                                  # the part of the picture that is compared
 SETTLE_S = 20.0                                            # danger: a camera that never stops holds the proof. It stops in under 2 s.
 
@@ -191,14 +190,14 @@ def main():
                 row("the-camera-glides", " | ".join(said), not bad)
 
                 zoom("layer", "Surface")
-                exactly(1099.5)
+                exactly(1100)
                 time.sleep(2)   # wait-for: the clouds come to rest
                 below = g.picture(os.path.join(out, "join_ground.png"))
                 zoom("layer", "Orbit")
-                exactly(1100.5)
+                exactly(1100)
                 time.sleep(2)   # wait-for: the clouds come to rest
                 d = change(below, g.picture(os.path.join(out, "join_orbit.png")), ALL)
-                row("the-join-shows-nothing", "the pictures at 1099.5 (ground) and 1100.5 (orbit) differ by %.2f" % d, d <= LITTLE)
+                row("the-join-shows-nothing", "the ground and the orbit, both seen from 1100, differ by %.2f" % d, d <= STILL)
 
                 begin()
                 exactly(400)

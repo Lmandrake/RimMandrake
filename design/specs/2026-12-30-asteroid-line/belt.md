@@ -20,7 +20,7 @@ The user, 2026-12-31: "There need to be WAY more asteroids as well in their own 
   drifts by, and each has a thin light round it in the colour of its ore: hardly seen from the day side, plain from the night side, where every rock is dark. Under
   the mouse the light is white and strong. The rubble gets none, and no click finds it.
 - The broken rings of the war are another thing: they are wide, flat and tilted, and begin farther out. The belt is narrow and stands upright over the terminator.
-- While the ground is viewed the belt is faint, and it is gone when the camera is near the ground, so that it does not hide the towns at the edge of day.
+- While the ground is viewed the belt is faint until the last stretch before the view from orbit, and it is gone when the camera is near the ground, so that it does not hide the towns at the edge of day.
 
 ## More asteroids that one can fly to: no
 
@@ -62,7 +62,8 @@ wanted a belt, and a belt is scenery.
 - **ships-on-and-switches.** Both settings are shipped, saved, reset and drawn, and act at once.
 - **scenery-only.** No thing of the game, no save, no dice of the game. A fault switches off the belt alone.
 - **in-its-place.** Over the clouds of the game and the broken rings, under the asteroids.
-- **faint-over-the-ground.** At most half as strong from the ground, a third of that before the globe, nothing close by.
+- **faint-over-the-ground.** At most half as strong from the ground, a third of that before the globe, nothing close by. Between the camera heights 1000 and 1100
+  it grows to whole (`RM_WorldZoom.Orbit`), so it does not jump when the wheel changes to the orbit at 1100.
 - **drift-without-a-jump.** It turns about the line to the sun by whole turns of the clock.
 - **the-same-light-as-an-asteroid.** One rock drawn as a piece and as an asteroid gives the same picture.
 - **far-gravel-thins-out.** From afar gravel does not shine as large as a rock.

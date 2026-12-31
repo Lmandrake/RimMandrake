@@ -258,13 +258,16 @@ namespace RimMandrake.Biomes
             Vector3 sun = GenCelestial.CurSunPositionInWorldSpace().normalized;
             Dialog_WorldSearch search = Find.WindowStack.WindowOfType<Dialog_WorldSearch>();
             V.Clear(); C.Clear(); A.Clear(); B.Clear(); D.Clear(); E.Clear(); T.Clear();
+            // over the ground they are faint and small, as the game's icons are; they grow to whole just before the wheel changes to the orbit, so nothing jumps there
+            float orbital = RM_WorldZoom.Orbit(RM_WorldZoom.Height);
             foreach (Rock r in order)
             {
                 r.half = 0f;
-                float show = ExpandableWorldObjectsUtility.TransitionPct(r.o) * Mathf.InverseLerp(8f, 40f, r.depth);
+                float share = ExpandableWorldObjectsUtility.TransitionPct(r.o), near = r.o.Tile.Layer == PlanetLayer.Selected ? 1f : orbital;
+                float show = (share > 0f ? Mathf.Lerp(share, 1f, near) : 0f) * Mathf.InverseLerp(8f, 40f, r.depth);
                 if (show <= 0.003f) continue;                                                               // the camera stands under the orbit
                 float size = Mathf.Max(r.size, leastPixels * (r.size / sizeLarge + 0.25f) * Prefs.UIScale * r.depth / focal);   // far off, a small one is still the smaller
-                if (r.o.Tile.Layer != PlanetLayer.Selected) size = Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal);
+                if (near < 1f) size = Mathf.Lerp(Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal), size, near);
                 r.half = size * focal / r.depth;
                 Color halo = Halo(r.o, targeter, search);
                 if (halo.a <= 0f && RM_BiomesSettings.asteroidBelt) halo = Mark(r, Vector3.Dot((eye - r.at).normalized, sun));

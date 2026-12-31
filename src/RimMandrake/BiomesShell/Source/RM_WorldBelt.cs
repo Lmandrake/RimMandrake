@@ -81,11 +81,12 @@ namespace RimMandrake.Biomes
             PlanetLayer orbit = def == null ? null : Find.WorldGrid.FirstLayerOfDef(def.layer);
             if (orbit == null || !RM_AsteroidLine.SunStandsStill) { state = "no belt: " + (def == null ? "no numbers" : orbit == null ? "no orbit" : "the sun of this planet moves"); return; }
 
-            // from the ground the belt is only a faint band, and it is gone when the camera comes down to the land that lies under it
+            // from the ground the belt is only a faint band, and it is gone when the camera comes down to the land that lies under it; it grows to whole
+            // just before the wheel changes to the orbit, so nothing jumps there
             Vector3 eye = Find.WorldCamera.transform.position - orbit.Origin;
-            bool inOrbit = PlanetLayer.Selected == orbit;
-            share = Mathf.SmoothDamp(share, inOrbit ? 1f : groundFar * Mathf.InverseLerp(275f, 400f, eye.magnitude), ref shareSpeed, 0.15f);
-            globe = Mathf.SmoothDamp(globe, inOrbit ? 1f : groundGlobe, ref globeSpeed, 0.15f);
+            float orbital = PlanetLayer.Selected == orbit ? 1f : RM_WorldZoom.Orbit(RM_WorldZoom.Height);
+            share = Mathf.SmoothDamp(share, Mathf.Lerp(groundFar * Mathf.InverseLerp(275f, 400f, eye.magnitude), 1f, orbital), ref shareSpeed, 0.15f);
+            globe = Mathf.SmoothDamp(globe, Mathf.Lerp(groundGlobe, 1f, orbital), ref globeSpeed, 0.15f);
             if (share < 0.004f) return;
 
             if (builtDensity != RM_BiomesSettings.asteroidBeltDensity) Build(def.belt, RM_BiomesSettings.asteroidBeltDensity);

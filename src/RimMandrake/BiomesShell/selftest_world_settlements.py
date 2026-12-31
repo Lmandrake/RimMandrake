@@ -29,7 +29,7 @@ V17 = os.path.join(os.path.dirname(HERE), "TerminalBiomes", "1.7")
 PATCHES = os.path.join(ROOT, "src", "RimUtinni", "UtinniPatches")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 CODE, MOD, LOOK, FX, SIGN = "RM_WorldSettlements.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldEffects.cs", "RM_PlaceSigns.cs"
-LEAVES = "* (t.own ? 1f : down ? (float)RM_WorldZoomKernel.Leave(far, t.turn) : 0f);"
+LEAVES = "&& RM_WorldZoomKernel.Stays(far, t.turn);"
 ZOOM, KERNEL, PLACES = "RM_WorldZoom.cs", "RM_WorldZoomKernel.cs", "RM_KnownPlacesKernel.cs"
 SOURCES = (CODE, MOD, LOOK, FX, SIGN, ZOOM, KERNEL, PLACES)
 sys.path[:0] = [os.path.join(os.path.dirname(HERE), "Utils"), os.path.join(os.path.dirname(HERE), "Utils", "maptable")]
@@ -74,13 +74,14 @@ using System; using System.Collections.Generic; using System.IO; using System.Gl
 static class P {
   static double D(string s) => double.Parse(s, CultureInfo.InvariantCulture);
   static string S(double d) => d.ToString("R", CultureInfo.InvariantCulture);
+  static double G(double height, double turn) => RM_WorldZoomKernel.Stays(height, turn) ? 1.0 : 0.0;
   static void Main(string[] a) {
     var at = new List<double[]>(); var family = new List<string>(); var always = new List<double[]>(); double[] part = null;
     foreach (string line in File.ReadAllLines(a[0])) {
       string[] c = line.Split(' ');
       if (c[0] == "town") { at.Add(new[] { D(c[2]), D(c[3]), D(c[4]) }); family.Add(c[1]); }
       else if (c[0] == "always") always.Add(new[] { D(c[1]), D(c[2]), D(c[3]) });
-      else if (c[0] == "height") Console.WriteLine(string.Join(" ", new[] { RM_WorldZoomKernel.Ground(D(c[1])), RM_WorldZoomKernel.Orbit(D(c[1])), RM_WorldZoomKernel.Shrink(D(c[1])), RM_WorldZoomKernel.Reach(D(c[1])), RM_WorldZoomKernel.Leave(D(c[1]), 0), RM_WorldZoomKernel.Leave(D(c[1]), 0.5), RM_WorldZoomKernel.Leave(D(c[1]), 1) }.Select(S)));
+      else if (c[0] == "height") Console.WriteLine(string.Join(" ", new[] { RM_WorldZoomKernel.Ground(D(c[1])), RM_WorldZoomKernel.Orbit(D(c[1])), RM_WorldZoomKernel.Shrink(D(c[1])), RM_WorldZoomKernel.Reach(D(c[1])), G(D(c[1]), 0), G(D(c[1]), 0.5), G(D(c[1]), 1) }.Select(S)));
       else if (c[0] == "walk") {                        // the wheel step by step: from a height, then height:busy for each step
         double at_ = D(c[1]); bool held = false; var said = new List<string>();
         for (int i = 2; i < c.Length; i++) {
@@ -211,8 +212,8 @@ def k_seals_shrink_and_thin(k):
     if any(g[h] != 1 for h in HEIGHTS if h <= 819) or any(g[h] != 0 for h in HEIGHTS if h >= 1000) or not 1 > g[850] > g[900] > g[950] > 0:
         bad.append("the marks of the ground do not go by a gradual fade between 820 and 1000")
     a, b, c = k["first"], k["middle"], k["last"]
-    if any(x[h] != 1 for x in (a, b, c) for h in HEIGHTS if h <= 700) or any(x[h] != 0 for x in (a, b, c) for h in HEIGHTS if h >= 1000) or not (a[850] == 0 < b[850] < 1 == c[850] and b[950] == 0 < c[950] < 1):
-        bad.append("the seals do not go one after another between 740 and 1000")
+    if any(x[h] != 1 for x in (a, b, c) for h in HEIGHTS if h <= 700) or any(x[h] != 0 for x in (a, b, c) for h in HEIGHTS if h >= 1000) or not (a[794] == 0 and b[850] == 1 and b[900] == 0 and c[950] == 1):
+        bad.append("the seals do not go one after another between 760 and 985")
     return bad
 
 
@@ -294,7 +295,7 @@ def t_seals_apart_and_inside(f):
     if "Quad(from, right, up, t, t.spot, Shape(t)," not in place:
         bad.append("a seal is not drawn on its tile")
     rim = re.search(r"t\.near = Smooth\((-?[\d.]+)f, ([\d.]+)f, \(disc - t\.spot\.magnitude\) / Radius\(t\)\);", place)
-    if not rim or float(rim[1]) < 0 or float(rim[2]) < 1 or not re.search(r"t\.seal = share \* t\.near \*", place):
+    if not rim or float(rim[1]) < 0 or float(rim[2]) < 1 or "t.seal = share * (t.own ? t.near : 1f) *" not in place or "disc - t.spot.magnitude >= 1.05f * Radius(t)" not in place:
         bad.append("a seal may hang over the rim")
     if "RM_KnownPlacesKernel.Shows(t.parts, reach, RM_WorldZoomKernel.Faces(Vector3.Dot(t.at, toward), far))" not in place or "reach = RM_WorldZoomKernel.Reach(far)" not in place:
         bad.append("the seals do not thin out toward the rim, where they would crowd")
@@ -306,9 +307,9 @@ def t_seals_apart_and_inside(f):
 def t_seals_shrink_and_thin(f):
     """The kernel half is k_seals_shrink_and_thin."""
     place, part, bad = body(f, "static void Place("), body(f, "static void Part()"), []
-    if "* (float)RM_WorldZoomKernel.Shrink(far);" not in place or "sealPx = full * Mathf.Lerp(0.4f, 1f, marks);" not in place:
+    if "* (float)RM_WorldZoomKernel.Shrink(far);" not in place or "sealPx = full;" not in place:
         bad.append("the seals do not shrink with the planet")
-    if LEAVES not in place or "marks = down ? RM_WorldZoom.Ground(far) : 0f" not in place or "t.turn = t.s.Tile.tileId * 0.618" not in part:
+    if LEAVES not in place or "bool on = down &&" not in place or "stands = t.own ? 1.0 : !on ? 0.0 :" not in place or "t.turn = t.s.Tile.tileId * 0.618" not in part:
         bad.append("the seals do not fade before the view from orbit")
     if "t.s.Faction.GetUniqueLoadID()" not in part or "order.Where(t => !t.ring)" not in part or "order.Where(t => t.ring).Select(At)" not in part or "Part();" not in body(f, "static void Follow"):
         bad.append("a seal does not stand for its neighbours of the same people")
@@ -437,7 +438,7 @@ def t_own_is_marked(f):
     bad = [] if "own ? sealQueue + 1 : sealQueue" in people and "|| own) return p;" in people else ["the player's own is not over the others, or loses its seal to a town"]
     if "ring = own ||" not in body(f, "static void Follow") or "t.ring ? 1f : 0f" not in place or "vWind.x > 0.5" not in bare(f[SEAL]):
         bad.append("the player's own has no ring")
-    if "ownPx = Mathf.Max(full * 1.12f, ownLeast * Prefs.UIScale);" not in place or number(f, "ownLeast") < 10 or "stands = t.ring ? 1.0 :" not in place or LEAVES not in place:
+    if "ownPx = Mathf.Max(full * 1.12f, ownLeast * Prefs.UIScale);" not in place or number(f, "ownLeast") < 10 or "stands = t.own ? 1.0 :" not in place or "(t.own ? t.near : 1f)" not in place:
         bad.append("the player's own is lost from afar")
     if not re.search(r"public static bool Drawing => [^;]*\|\| PlanetLayer\.Selected\.Def\.isSpace &&[^;]*;", f[CODE]):
         bad.append("the player's own is not seen from orbit")
@@ -565,13 +566,14 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_seals_apart_and_inside, CODE, "RM_WorldZoomKernel.Faces(Vector3.Dot(t.at, toward), far)", "Vector3.Dot(t.at, -d.normalized)"),
     (t_seals_shrink_and_thin, CODE, "* (float)RM_WorldZoomKernel.Shrink(far);", ";"),
     (t_seals_shrink_and_thin, CODE, LEAVES, ";"),
+    (t_seals_apart_and_inside, CODE, "disc - t.spot.magnitude >= 1.05f * Radius(t)", "true"),
     (t_seals_shrink_and_thin, CODE, "t.turn = t.s.Tile.tileId * 0.6180339887498949 % 1.0;", ""),
-    (t_seals_shrink_and_thin, CODE, "marks = down ? RM_WorldZoom.Ground(far) : 0f", "marks = 1f"),
+    (t_seals_shrink_and_thin, CODE, "bool on = down && ", "bool on = "),
     (t_seals_shrink_and_thin, CODE, "t.s.Faction.GetUniqueLoadID()", "t.s.GetUniqueLoadID()"),
     (t_one_height_one_view, CODE, "RM_KnownPlacesKernel.Fade(t.faded, stands, step)", "stands"),
     (t_one_height_one_view, CODE, "bool changed = fading;", "bool changed = false;"),
     (t_one_height_one_view, CODE, "changed || down != placedDown || now", "changed || now"),
-    (t_one_height_one_view, CODE, "float far = from.magnitude, marks", "float far = Find.WorldCameraDriver.altitude, marks"),
+    (t_one_height_one_view, CODE, "float far = from.magnitude;", "float far = Find.WorldCameraDriver.altitude;"),
     (t_one_height_one_view, PLACES, "FadeSeconds = 0.2,", "FadeSeconds = 2.0,"),
     (t_one_join, ZOOM, "PlanetLayer.Selected = ground;", ""),
     (t_one_join, ZOOM, "if (!Prefs.ZoomSwitchWorldLayer || Current", "if (Current"),
@@ -619,7 +621,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_own_is_marked, CODE, "own ? sealQueue + 1 : sealQueue", "sealQueue"),
     (t_own_is_marked, CODE, "ring = own || s.HasMap", "ring = s.HasMap"),
     (t_own_is_marked, CODE, "Mathf.Max(full * 1.12f, ownLeast * Prefs.UIScale)", "full * 1.12f"),
-    (t_own_is_marked, CODE, "stands = t.ring ? 1.0 :", "stands ="),
+    (t_own_is_marked, CODE, "stands = t.own ? 1.0 :", "stands ="),
     (t_own_is_marked, CODE, "PlanetLayer.Selected.Def.isSpace &&", "false &&"),
     (t_a_row_is_whole, "rows", "<li>TribeCivil</li>", "<li>?</li>"),
     (t_a_row_is_whole, "rows", "<li>TribeCivil</li>", "<li>Empire</li>"),
@@ -649,7 +651,7 @@ KERNEL_MUTANTS = (  # (the check that must go red, file, old, new)
     (k_seals_shrink_and_thin, KERNEL, "Wide(height) / Wide(FullSize)", "1.0"),
     (k_seals_shrink_and_thin, KERNEL, "Widest = 0.7", "Widest = 0.35"),
     (k_seals_shrink_and_thin, KERNEL, "FadeFrom = 820.0", "FadeFrom = 999.0"),
-    (k_seals_shrink_and_thin, KERNEL, "LeaveFrom + turn * (FadeGone - LeaveOver - LeaveFrom)", "LeaveFrom"),
+    (k_seals_shrink_and_thin, KERNEL, "LeaveFrom + turn * (LeaveLast - LeaveFrom)", "LeaveFrom"),
     (k_seals_only_go, KERNEL, "Math.Min(height, ThinMost) / 100.0", "height / 100.0"),
     (k_one_join, KERNEL, "return !busy;", "return true;"),
     (k_one_join, KERNEL, "!(held || before >= Join)", "false"),

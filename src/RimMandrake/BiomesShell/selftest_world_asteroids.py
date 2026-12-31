@@ -164,6 +164,16 @@ def t_drawn_in_its_place(f):
     return bad
 
 
+def t_comes_with_the_height(f):
+    """The rocks grow to whole on the last stretch below the height where the orbit begins, as the clouds and the belt do."""
+    s = f[CODE]
+    if "float orbital = RM_WorldZoom.Orbit(RM_WorldZoom.Height);" not in s or "near = r.o.Tile.Layer == PlanetLayer.Selected ? 1f : orbital;" not in s \
+            or "if (near < 1f) size = Mathf.Lerp(Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal), size, near);" not in s \
+            or "Mathf.Lerp(share, 1f, near)" not in s:
+        return ["an asteroid jumps in size or strength when the wheel changes from the ground to the orbit"]
+    return []
+
+
 def t_the_sheets_ship(f):
     """Not under Textures: the game would press them there, and a pressed height throws steps into the shadows."""
     said = subprocess.run(["git", "-C", HERE, "ls-files", "-co", "--exclude-standard", "--full-name", SHEETS], capture_output=True, text=True, check=True).stdout.split()
@@ -354,6 +364,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_drawn_in_its_place, FRAG, "sampler2D _Ground;", "sampler2D _Floor;"),
     (t_drawn_in_its_place, FRAG, "        float lit = max(smoothstep(0.975, 1.035, off), step(0.0, day));", "        float a = length(at), lit = day < 0.0 ? 0.0 : 1.0;"),
     (t_drawn_in_its_place, FRAG, "(1.0 - smoothstep(1.25, 1.62, 1.0 + away))", "smoothstep(1.62, 1.25, 1.0 + away)"),
+    (t_comes_with_the_height, CODE, "? 1f : orbital;", "? 1f : 0f;"),
     (t_the_sheets_ship, CODE, 'Sheet("Shape")', 'Sheet("Shapes")'),
     (t_the_sheets_ship, CODE, "linear: true", "linear: false"),
     (t_live_proof_restores_belt, LIVE, 'ask(BELT, "Switch", "on", "true")', ""),
@@ -363,7 +374,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 def main():
     f = load()
     checks = (t_the_game_keeps_its_own, t_ships_on_and_switches, t_the_line_stands_still, t_the_same_rock_after_a_load, t_one_set_of_numbers, t_a_row_is_whole,
-              t_drawn_in_its_place, t_the_sheets_ship, t_live_proof_restores_belt)
+              t_drawn_in_its_place, t_comes_with_the_height, t_the_sheets_ship, t_live_proof_restores_belt)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:
