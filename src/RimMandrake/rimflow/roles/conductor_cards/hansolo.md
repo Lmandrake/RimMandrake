@@ -31,7 +31,9 @@ teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer her
    closes EVERY open finding before the next review. Enforced by: `~/hansolo/harness/fix_batch.py`.
 4. Walk: the user's verdict is the only check that counts.
 5. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
-6. Passed: land the build; write its walk in `src/big_mods.json` (`design/MOD_CONSOLIDATION_PLAN.md`).
+6. Passed: run `diff -rq <run>/mod/<Mod> <the mod in src>`; carry each picture and `texPath` that only `src` holds
+   into the run's copy, else the landing deletes it. Then land the build; write its walk in `src/big_mods.json`
+   (`design/MOD_CONSOLIDATION_PLAN.md`). Enforcement: none, a landing is a copy made by hand.
 
 ## What to watch at each wake
 
