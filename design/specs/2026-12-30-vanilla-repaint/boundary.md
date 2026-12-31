@@ -1,4 +1,4 @@
-# BOUNDARY: the base game's own pictures go out as guide sheets and come back painted, judged and in their own places, and ship as the mod Repaint, Design Version 0.2.0
+# BOUNDARY: the base game's own pictures go out as guide sheets and come back painted, judged and in their own places, and ship as the mod Repaint, Design Version 0.3.0
 
 Line: `RIMMANDRAKE_FILL_THE_CODEX_ART_QUEUE_BEFORE_ITS_REFILL`, written 2026-12-30. The user, that day: "We will absolutely be repainting all of
 vanilla for our total conversion".
@@ -39,7 +39,14 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
   names. Each one is listed with its reason in `infrastructure/state/evidence/2026-12-31-repaint-mod/left_out.txt`.
 - **a-painting-out-of-its-place-is-put-right.** What the look in the running game found out of place is corrected at the build, by name, in
   `repaint_mod.py`: `PUT_RIGHT` (the box of the painted part), `ALSO` (a south side that the running game has and the census of its pictures lacks)
-  and `TINTED` (a tint mask that the census lacks: the game drops its own mask when ours is a picture of another size).
+  and `TINTED` (a tint mask that the census lacks: the game drops its own mask when ours is a picture of another size) and `THICKER` (a line that
+  is thinner than a point of the screen in play: the string of a bow).
+- **a-material-keeps-its-colour.** The game multiplies many pictures with a colour: a material, hair, a faction, an ideology. A painting that is darker
+  or browner than the game's picture then makes marble look like steel. The build bends the painting, where the tint falls, until its mean colour is
+  that of the game's picture times `NEAR`; the grain stays. A thing that has no tint but is known by its colour (a fish, plasteel, medicine) is
+  named in `COLOUR` and gets the same. A thing with a colour of its own is not touched.
+- **the-black-line-of-the-game-goes-with-its-picture.** The game draws a black silhouette under some things (void metal, a flesh base) as their outline,
+  from a picture of its own with the ending `_Outline`. For each painted thing the mod puts a clear picture in its place.
 - **an-expansion-that-is-absent-costs-nothing.** The pictures of an expansion stand in a folder that the game opens only with that expansion.
 - **a-stored-picture-fits-the-game.** 128 pixels a cell, 256 to 1024, each edge a power of two (a sign: 128); a mask has the size of its picture; a
   clear point beside the edge has the colour of the edge, so that no dark rim shows; no file is over 50 MB.
@@ -51,8 +58,12 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
   an export that fails reads COULD NOT LOOK.
 - **no-board-holds-two-things-in-one-place.** `repaint_live.py stage` puts each repainted thing that can stand on a map on a labelled board of one new
   map, on cells of its own, and takes one picture of each board.
+- **both-looks-have-one-ground-and-one-light.** Before a board is built, all that no clearing takes away (steam geysers) is off the map and the clock
+  stands at the brightest hour. Run without the mod, the same command gives the twin of each board: only the pictures differ.
+- **each-age-of-a-pawn-has-its-own-look.** `repaint_live.py pawns` puts each repainted machine and entity on a board from three sides, as old as the look
+  that is wanted (a mechanoid of 100 years wears its worn look), and each repainted hair and beard on a person, from three sides, on sheets.
 - **the-review-save-stands-at-noon.** `repaint_live.py stage --save NAME` saves the map at its brightest hour, read from the game at 24 hours, with its name signs, and without the
-  things that act or change the sky (a hive, a pit, a machine that causes a game condition).
+  things that act, burn, end by themselves or change the sky (a hive, a pit, a burning power cell, a machine that causes a game condition).
 
 ## RETURNS
 

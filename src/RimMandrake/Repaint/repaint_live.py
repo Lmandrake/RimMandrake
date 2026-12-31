@@ -5,6 +5,7 @@
     repaint_live.py prove --game ArchSmall --out DIR              the picture that the game takes at our path, for the base game and each expansion
     repaint_live.py stage --game ArchSmall --out DIR [--save NAME] [--boards WORD]
                                                                   a new map with every board, its pictures, and the review save
+    repaint_live.py pawns --game ArchSmall --out DIR              a new map with every repainted machine, entity and hair on pawns, from three sides, and its pictures
 
 Needs the game up on the mod's small list and its bridge lock held by the caller (game_lock.py). The map is new and paused. With --save, things that
 would act when the game runs (a hive, a pit, a monolith) do not stand on the map; take their pictures without --save. Run with ~/.venvs/rwgfx/bin/python3.
@@ -35,7 +36,7 @@ SHAPE = {"wood": "WoodLog", "steel": "Steel", "marble": "BlocksMarble", "cloth":
 STUFFS = {"Woody": ["wood"], "Metallic": ["steel"], "Stony": ["marble"], "Fabric": ["cloth"], "Leathery": ["leather"]}
 RISKY = re.compile(r"Hive|AtmosphericHeater|PitGate|PitBurrow|CaveExit|PocketMapExit|LairEntrance|Monolith|MechCapsule|CryptosleepPod|Building_Trap|MechRelay|NoxiousHaze|Crater|Fleshmass|FleshSack|"
                    r"SunBlocker|Spewer|Emanator|Suppressor|Droner|SmokeSpewer|WeatherController|EMIDynamo|ClimateAdjuster|Defoliator|MechAssembler|MechDropBeacon|ActivatorCountdown|"
-                   r"ActivatorProximity|Toxifier|Harbinger|Unnatural|Obelisk|ElectricInferno|Grav(Engine|Core)|AncientHatch|VoidNode|Nociosphere|CommsConsoleAncient", re.I)
+                   r"ActivatorProximity|Toxifier|Harbinger|Unnatural|Obelisk|ElectricInferno|Grav(Engine|Core)|AncientHatch|VoidNode|Nociosphere|CommsConsoleAncient|BurningPowerCell|BroadshieldProjector", re.I)
 NOT_ALONE = re.compile(r"^(Fire|Blueprint|Frame|Mote|Skyfaller)|Bridge$|^PowerConduit$|_Broken_?$|Bullet_|Proj_", re.I)
 
 
@@ -69,7 +70,9 @@ def group_of(f: dict, d) -> str:
 ORDER = ["Furniture", "Production", "Power and temperature", "Defence, structure and other buildings", "Buildings of Biotech", "Buildings of Ideology", "Buildings of Anomaly",
          "Buildings of Odyssey", "Ruins and found things of Core", "Ruins and found things of Royalty", "Ruins and found things of Ideology", "Ruins and found things of Biotech",
          "Ruins and found things of Anomaly", "Ruins and found things of Odyssey", "Food and drugs", "Items", "Weapons", "Plants", "Dirt and traces on the ground",
-         "Floors and ground", "Styles of Ideology"]
+         "Floors and ground", "Styles of Ideology", "Mechanoids and drones", "Mechanoids, old and worn out", "Entities and insects"]
+SIDES = ((2, "south"), (1, "east"), (0, "north"))
+HAIR_COLOURS = ("0.55,0.35,0.20", "0.20,0.17,0.15", "0.85,0.70,0.45", "0.62,0.25,0.12", "0.75,0.75,0.72")
 
 
 def in_mod() -> set[str]:
@@ -128,6 +131,40 @@ def things() -> list[dict]:
                 row["copies"] = row["copies"] * min(3, len(f["pics"]))
         out.append(row)
     return out
+
+
+def age_of_look(path: str, looks: list[str], ages: list[float]) -> float:
+    """The age in years at which a pawn kind shows this look: the game gives each age of the race the look of the same number."""
+    n = [x.lower() for x in looks].index(path)
+    return ages[min(n, len(ages) - 1)] + (.5 if n + 1 >= len(ages) or ages[n + 1] - ages[n] > 1 else (ages[n + 1] - ages[n]) / 2)
+
+
+def pawns() -> tuple[list[dict], list[dict]]:
+    """One row for each repainted machine and entity (three pawns, one for each side), and one for each repainted hair and beard."""
+    import vanilla_repaint as V
+    import census
+    have, defs = in_mod(), {}
+    for _pack, d in census.load_defs({"ThingDef", "PawnKindDef", "HairDef", "BeardDef"}):
+        defs[d.tag, d.findtext("defName")] = d
+    rows, hairs = [], []
+    for f in V.read_census():
+        if f["cat"] not in ("Machine", "Entity", "Hair") or not f["pics"] or not all(p["key"].lower() in have for p in f["pics"]):
+            continue
+        name = f["names"][0]
+        if f["cat"] == "Hair":
+            kind = next((k for k in ("hair", "beard") if (k.title() + "Def", name) in defs), None)
+            if kind:
+                hairs.append(dict(name=name, kind=kind, label=defs[kind.title() + "Def", name].findtext("label") or name))
+            continue
+        kind = defs["PawnKindDef", name]
+        race = defs["ThingDef", kind.findtext("race")]
+        looks = texts(kind, "lifeStages/li/bodyGraphicData/texPath")
+        ages = [float(x.findtext("minAge") or 0) for x in race.findall("race/lifeStageAges/li")] or [0.0]
+        old = f["label"].endswith("old and worn out")
+        size = max(1, math.ceil(max(f["draw"])))
+        rows.append(dict(name=name, base=name, label=f["label"].split(",")[0], group="Entities and insects" if f["cat"] == "Entity" else "Mechanoids, old and worn out" if old else "Mechanoids and drones",
+                         age=age_of_look(f["path"], looks, ages), copies=[dict(w=size, h=size, rot=r) for r, _ in SIDES]))
+    return rows, sorted(hairs, key=lambda h: (h["kind"], h["label"]))
 
 
 def tall(line: list[dict]) -> int:
@@ -212,10 +249,9 @@ def middle_of_day(light: list[float]) -> int | None:
     return (h + n // 2) % 24
 
 
-def keep(g, name: str, say) -> None:
-    """The review save, at noon: a new game starts at dawn, and dawn light would colour every thing orange when he opens the save."""
-    g.call("jawa/kill_hostiles")
-    g.call("jawa/fixed_sun", action="mode", mode="planet")         # the light that he will see: the fixed light of the boards ends with this game
+def at_noon(g, say) -> None:
+    """The map in the light that the save has when he opens it: a new game starts at dawn, which colours every thing orange. With the mod and without it the light is the same."""
+    g.call("jawa/fixed_sun", action="mode", mode="planet")
     start, light = g.call("jawa/time_clock")["ticksGame"], []
     for hour in range(24):
         g.call("jawa/time_set_ticks", ticks=start + 2500 * hour, timeException=True)
@@ -223,17 +259,17 @@ def keep(g, name: str, say) -> None:
     noon = middle_of_day(light)
     say("light by the hour: %s; the brightest hour is %s" % (light, noon))
     g.call("jawa/time_set_ticks", ticks=start + 2500 * (noon or 0), timeException=True)
+
+
+def keep(g, name: str, say) -> None:
+    g.call("jawa/kill_hostiles")
     g.call("jawa/calm_profile", action="leave", driver="repaint_live")
     g.call("rimworld/pause_game", pause=True)
     say("save: %s" % brief(g.call("rimworld/save_game", saveName=name, _timeout=280)))
 
 
-def stage(g, bs: list[dict], out: Path, save: str | None) -> int:
-    said = []
-
-    def say(s):
-        said.append(s)
-        print(s, flush=True)
+def new_map(g, whole: str, say) -> bool:
+    """A new paused map, empty and in fixed light in the rect `whole`."""
     if g.call("jawa/map_info").get("success"):          # the new map starts from the main menu only
         g.call("rimworld/go_to_main_menu", _timeout=280)
         time.sleep(20)           # wait-for: the menu after the old map is gone
@@ -245,20 +281,35 @@ def stage(g, bs: list[dict], out: Path, save: str | None) -> int:
         time.sleep(5)            # wait-for: the next look at whether the new map is there
     else:
         say("UNMEASURED: no map: %s" % json.dumps(r)[:300])
-        return 2
+        return False
     g.call("rimworld/pause_game", pause=True)
     say("map: %s" % json.dumps(info)[:300])
     say("calm: %s" % json.dumps(g.call("jawa/calm_profile", action="arm", driver="repaint_live", minutes=120, spec='{"clear": true}'))[:200])
     g.call("jawa/kill_hostiles")
     g.call("jawa/first_exception", action="arm", label="repaint boards")
-    x1 = max(b["at"][0] for b in bs) + STEP[0]
-    z1 = max(b["at"][1] for b in bs) + STEP[1]
-    whole = "2,2,%d,%d" % (min(x1, 246), min(z1, 246))
     g.call("jawa/set_roof_batch", ops="None:" + whole, _timeout=280)
     g.call("jawa/clear_area", rect=whole, dryRun=False, _timeout=280)
+    say("steam geysers and other things that cannot be destroyed, taken off the map: %s" % g.call(
+        "jawa/static_call", type="JawaBench.BridgeTools.JawaBenchStageUndestroyables", method="DespawnUndestroyables", args="current").get("result"))
     g.call("jawa/set_terrain_batch", ops="Soil:" + whole, clearOverlays=True, _timeout=280)
     g.call("jawa/set_fog", action="unfogAll")
-    g.call("jawa/fixed_sun", action="mode", mode="all")
+    at_noon(g, say)
+    return True
+
+
+def whole_of(bs: list[dict]) -> str:
+    return "2,2,%d,%d" % (min(max(b["at"][0] for b in bs) + STEP[0], 246), min(max(b["at"][1] for b in bs) + STEP[1], 246))
+
+
+def stage(g, bs: list[dict], out: Path, save: str | None) -> int:
+    said = []
+
+    def say(s):
+        said.append(s)
+        print(s, flush=True)
+    whole = whole_of(bs)
+    if not new_map(g, whole, say):
+        return 2
     ground, under, walls, plants, builds, items, labels = [], [], [], [], defaultdict(list), defaultdict(list), []
     for b in bs:
         ox, oz = b["at"]
@@ -324,6 +375,86 @@ def stage(g, bs: list[dict], out: Path, save: str | None) -> int:
     if save:
         keep(g, save, say)
     (out / "stage_log.txt").write_text("\n".join(said) + "\n")
+    return 0
+
+
+HAIR_AT = (6, 200, 20, 4)           # the first pawn's cell x, z; how many stand in a line; the cells between two
+
+
+def stage_pawns(g, out: Path) -> int:
+    """The machines and entities on boards, each from three sides, and one sheet with every hair and beard on a person from three sides."""
+    from PIL import Image, ImageDraw, ImageFont
+    said = []
+
+    def say(s):
+        said.append(s)
+        print(s, flush=True)
+    rows, hairs = pawns()
+    bs = boards(rows)
+    x0, z0, line, gap = HAIR_AT
+    if max(b["at"][1] for b in bs) + STEP[1] > z0 - gap * (len(hairs) // line):
+        raise SystemExit("the boards and the people do not fit one map")
+    if not new_map(g, "2,2,246,246", say):
+        return 2
+    g.call("jawa/set_terrain_batch", ops="Concrete:2,2,246,246", clearOverlays=True, _timeout=280)
+    for b in bs:
+        ops = ["id=%d_%d|kind=pawn|x=%d|z=%d|def=%s|rot=%d|faction=player" % (n, c["rot"], b["at"][0] + c["x"] + c["w"] // 2, b["at"][1] + c["z"] + c["h"] // 2, r["name"], c["rot"])
+               for n, r in enumerate(b["rows"]) for c in r["copies"]]         # by number: one kind stands three times on a board, once for each of its ages
+        got = g.call("jawa/artboard_stage", phase="subjects", ops="\n".join(ops), killHostiles=False, _timeout=280).get("ops") or []
+        say("%s: %d of %d pawns stand; not: %s" % (b["title"], sum(bool(o.get("ok")) for o in got), len(ops), json.dumps([(o.get("id"), o.get("error")) for o in got if not o.get("ok")])[:600]))
+        for o in got:
+            if o.get("ok"):
+                r = g.call("jawa/set_pawn_age", pawn=o["thingId"], biologicalYears=b["rows"][int(o["id"].split("_")[0])]["age"], allowBackwards=True)
+                if not r.get("success"):
+                    say("age of %s: %s" % (o["id"], json.dumps(r)[:200]))
+        for turn, side in SIDES:             # a birthday turns a pawn about
+            who = ",".join(o["thingId"] for o in got if o.get("ok") and o["id"].endswith("_%d" % turn))
+            if who:
+                g.call("jawa/set_pawn_rotation", pawnId=who, dir=side)
+    pictures(g, bs, out, say)
+    ops = ["id=%s|kind=pawn|x=%d|z=%d|def=Colonist|rot=2|faction=player" % (h["name"], x0 + gap * (n % line), z0 - gap * (n // line)) for n, h in enumerate(hairs)]
+    got = {o["id"]: o for o in g.call("jawa/artboard_stage", phase="subjects", ops="\n".join(ops), killHostiles=False, _timeout=280).get("ops") or [] if o.get("ok")}
+    say("people: %d of %d stand" % (len(got), len(hairs)))
+    for n, h in enumerate(hairs):
+        if h["name"] not in got:
+            continue
+        who = got[h["name"]]["thingId"]
+        style = dict(hair=h["name"], beard="NoBeard") if h["kind"] == "hair" else dict(hair="Shaved", beard=h["name"])
+        for tool, a in (("jawa/pawn_gear", dict(pawn=who, action="clear", clearWhat="apparel")), ("jawa/pawn_gear", dict(pawn=who, action="wear", **{"def": "Apparel_BasicShirt"})),
+                        ("jawa/set_pawn_style", dict(pawnId=who, hairColor=HAIR_COLOURS[n % len(HAIR_COLOURS)], bodyType="Male", **style))):
+            r = g.call(tool, **a)
+            if not r.get("success"):
+                say("%s %s: %s" % (tool, h["name"], json.dumps(r)[:250]))
+    ppc, lines, shots = 80, (len(hairs) + line - 1) // line, {}
+    for _turn, side in SIDES:
+        g.call("jawa/set_pawn_rotation", pawnId=",".join(o["thingId"] for o in got.values()), dir=side)
+        raw = out / ("raw_hair_%s.png" % side)
+        for k in range(lines):
+            r = g.call("jawa/artboard_capture", x=x0 - 1, z=z0 - gap * k - 1, w=gap * line, h=3, ppc=ppc, frames=6, path=win(out) + "\\" + raw.name, _timeout=120)
+            if not raw.is_file():
+                say("NO PICTURE of the hair, line %d, %s: %s" % (k, side, json.dumps(r)[:300]))
+                continue
+            shots[k, side] = Image.open(raw).convert("RGB").copy()
+            raw.unlink()
+    font, big, cols, cw, ch = ImageFont.truetype("DejaVuSans.ttf", 13), ImageFont.truetype("DejaVuSans.ttf", 24), 7, 3 * 92 + 8, 156
+    per = cols * 7
+    for page in range((len(hairs) + per - 1) // per):
+        part = list(enumerate(hairs))[page * per:(page + 1) * per]
+        title = "Hair and beards on people %d of %d" % (page + 1, (len(hairs) + per - 1) // per)
+        im = Image.new("RGB", (cols * cw, 36 + ch * ((len(part) + cols - 1) // cols)), (24, 24, 24))
+        d = ImageDraw.Draw(im)
+        d.text((10, 3), title, fill="white", font=big)
+        for i, (n, h) in enumerate(part):
+            x, y = (i % cols) * cw, 36 + (i // cols) * ch
+            for j, (_turn, side) in enumerate(SIDES):
+                shot = shots.get((n // line, side))
+                if shot:
+                    mid = int((1.5 + gap * (n % line)) * ppc)
+                    im.paste(shot.crop((mid - 58, 44, mid + 58, 210)).resize((92, 132), Image.LANCZOS), (x + j * 92, y + 20))
+            d.text((x + 4, y + 2), h["label"] + (" (beard)" if h["kind"] == "beard" else ""), fill="white", font=font)
+        im.save(out / ("%02d_%s.png" % (len(bs) + page, re.sub(r"\W+", "_", title).lower())))
+    say("first exception: %s" % json.dumps(g.call("jawa/first_exception", action="read"))[:3000])
+    (out / "stage_log_pawns.txt").write_text("\n".join(said) + "\n")
     return 0
 
 
@@ -435,7 +566,7 @@ def pictures(g, bs: list[dict], out: Path, say) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("act", choices=("plan", "prove", "stage"))
+    ap.add_argument("act", choices=("plan", "prove", "stage", "pawns"))
     ap.add_argument("--game")
     ap.add_argument("--out")
     ap.add_argument("--save")
@@ -457,6 +588,8 @@ def main() -> int:
     g = Game(a.game)
     if a.act == "prove":
         return prove(g, out)
+    if a.act == "pawns":
+        return stage_pawns(g, out)
     bs = boards(things())
     if a.boards:
         bs = [b for b in bs if a.boards.lower() in b["title"].lower()]

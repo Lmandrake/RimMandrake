@@ -15,4 +15,3 @@ plant_brambles_leaflesssnowy | the brambles plant under a dusting of snow | read
 plant_brambles_polluted | the brambles plant sickened by pollution, dark, blotched and drooping | a cluster of mushrooms, not a brambles plant
 plant_treearchean_snowy | the tree archean plant under a dusting of snow | snow-covered flat rocks, not a tree
 item_book_schematic_schematic_open | a rolled technical drawing lying open while it is read | shows an open hardback book, not a rolled technical drawing
-building_power_watermillgenerator_watermillgeneratorblades | the paddle wheel blades of a water mill generator | two bare rails chopped off straight at the right edge with a single plank at the left, does not read as paddle wheel blades

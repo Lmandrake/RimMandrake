@@ -16,6 +16,7 @@ Page: design/specs/2026-12-30-vanilla-repaint/boundary.md. Needs scipy and image
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import math
 import re
@@ -35,6 +36,8 @@ PACKS = {"core": "", "royalty": "Royalty", "ideology": "Ideology", "biotech": "B
 DOORS = re.compile(r"(?<!open)door\w*(_|$)", re.I)      # the open lid of a casket is no door
 LEAVE_OUT = {                       # {the family's path in lower case: why}: a fault that was seen in the running game
     "things/building/vacbarrier/vacbarrier_barrier": "in the game the see-through energy field became a solid grey plate",
+    **{"things/filth/" + n: "a thin see-through stain became a solid thing that lies on the floor: " + how for n, how in (
+        ("grainy", "dirt read as a heap of gravel"), ("corpsebile", "bile read as a lump of sponge"), ("blastmark", "the scorch had a pale torn rim"), ("machinebits", "bits of metal read as brown stones"))},
 }
 PUT_RIGHT = {                       # {a picture's path in lower case: the box of its painted part, as parts of the canvas}: it stood out of its place in the running game
     **{"things/building/ancient/shop/smallshelf/smallshelf%s_east" % c: (0, 0, .617, 1) for c in "abc"},      # a stray line in the game's picture had misled the cut
@@ -48,7 +51,31 @@ ALSO = {                            # {a picture's path in lower case: [(the end
     **{"things/building/buildingstyles/%s/walltorch/walltorch%s_north" % (s, s): [("_south", (.391, 0, .609, .156), .45)] for s in ("spikecore", "totemic")},    # the end of the log above the wall
 }
 TINTED = {"things/building/childcare/blackboard/blackboard_north"}      # the running game has a tint mask for it that the census lacks; the game drops a mask of another size than the picture, so ours comes with it
+TINTED_BY_GAME = re.compile(r"ideogram/icon|uniqueweapons/|pawn/insect/(larva|locust)/")       # the game gives these a colour, and the census of the pictures does not say so
+COLOUR = {                          # {a family's path in lower case: why}: it keeps its own colour in the game, the painter lost it, and a player knows the thing by it
+    **{"things/item/fish/" + n: "the fish of one shape are told apart by their colour" for n in ("flounder", "tilapia", "tuna", "bluefish", "bass")},
+    "things/item/resource/medicine/medicineindustrial": "medicine is the blue box, herbal medicine the green one",
+    "things/item/resource/plasteel": "plasteel is the blue-green metal; it read as stone",
+    "things/item/resource/jade": "jade is green; it read as stone",
+    "things/item/resource/shell/shell_emp": "the shells are told apart by their colour; the EMP shell is the blue one",
+    "things/building/voidmetalmass/medium": "the same black metal as its large and small ones; it was brown",
+    "things/building/voidmetalmass/small": "the same black metal as its large and medium ones; it was brown",
+    "things/building/twistedarchotechsupport/twistedarchotechsupport_small": "the same dark metal as its large one; it was brown",
+    "things/building/cubesculptures/cubesculpture_scrap": "a cube of grey scrap; brown, it was the cube of dirt",
+    "things/building/graystatue": "the gray statue was the colour of bone",
+    "things/building/misc/loudspeaker/loudspeaker": "a black box became a white one",
+    "things/building/fleshmass/fleshbulb": "a bulb that gives light was dull",
+    "terrain/surfaces/substructure/substructure": "its frame is the game's own blue-grey; the plates were greenish",
+    "things/plant/tinctoria": "a green plant looked dried up",
+    "things/plant/cottonplant": "a green plant looked dried up",
+    "things/plant/psychoidplant": "a green plant looked dried up",
+}
+NEAR = .88                          # how bright a painting of a material becomes, as a part of the game's own brightness: the painter's shadows need some room
+THICKER = {                         # {a picture's path in lower case: (a box of the canvas, how far the painted part grows in it, as a part of the canvas)}: a line too thin to be seen in play
+    **{"things/item/equipment/weaponranged/uniqueweapons/greatbow/uniquegreatbow" + c: ((.33, .09, .43, .92), .014) for c in "abcde"},      # the string of the bow
+}
 ALL_RED = "a mask that is red at every point: the whole thing takes the colour of its material"
+ALL_CLEAR = "all clear"            # for the picture that the game draws under a thing as its black line (line_of)
 WRITER = "script:src/RimMandrake/Utils/repaint/repaint_mod.py"
 MOST_BYTES = 50_000_000             # GitHub refuses a large file; the rule of this repository
 sys.path.insert(0, str(HERE))
@@ -61,6 +88,18 @@ def rel_of(file: str) -> str:
 def pack_of(file: str) -> str | None:
     m = re.search(r"/ludeon\.rimworld\.(\w+)/", file)
     return m.group(1) if m else None
+
+
+@functools.lru_cache(None)
+def lines_in(folder: str) -> dict[str, str]:
+    return {p.stem[:-len("_Outline")].lower(): str(p) for p in Path(folder).rglob("*_Outline.png")}
+
+
+def line_of(file: str) -> str | None:
+    """The black silhouette that the game draws under this picture as its outline (void metal, a flesh base). It has the shape of the game's picture, not of the painting, and
+    the painted look has no line."""
+    p = Path(file)
+    return next((at[p.stem.lower()] for up_ in (p.parent, p.parent.parent) for at in [lines_in(str(up_))] if p.stem.lower() in at), None)
 
 
 def ours() -> set[str]:
@@ -108,6 +147,68 @@ def size_for(cells: tuple[float, float], sign: bool, old: tuple[int, int], new: 
     return (long_, short) if new[0] >= new[1] else (short, long_)
 
 
+def takes_colour(f: dict) -> bool:
+    """Whether this family must come out in the colour of the game's own picture: the game multiplies the picture with a colour (a material, a hair colour, a faction), so
+    a dark or brown painting gives a wrong material; or COLOUR names it."""
+    import vanilla_repaint as V
+    return bool(V.tint(f)) or bool(TINTED_BY_GAME.search(f["path"])) or f["path"] in COLOUR
+
+
+def material(a, where):
+    """How much of each point is the material: 1 or 0 by its clearness, and what the tint mask says (red the first colour, green the second)."""
+    import numpy as np
+    solid = (a[..., 3] > 200).astype(np.float32)
+    return solid if where is None else solid * np.asarray(where.convert("RGB")).astype(np.float32)[..., :2].max(-1) / 255
+
+
+def own_colour(file: str, mask: str | None) -> tuple[float, float, float] | None:
+    """The mean colour of the game's own picture where the material is, without its black line; None: too little of it to say."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(file).convert("RGBA")).astype(np.float32)
+    w = material(a, Image.open(mask).resize(a.shape[1::-1]) if mask else None) * (a[..., :3].max(-1) > 38)
+    return tuple(float(v) for v in (a[..., :3] * w[..., None]).sum((0, 1)) / w.sum()) if w.sum() > .01 * w.size else None
+
+
+def recolour(im, like: tuple[float, float, float], where=None):
+    """The painting with its material as bright and as plain as `like`. Each colour is bent (a power curve), so black stays black, white stays white and the grain stays."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(im.convert("RGBA")).astype(np.float32)
+    w = material(a, where)
+    if w.sum() < .001 * w.size:
+        return im
+    out = a.copy()
+    for c in range(3):
+        v, want = a[..., c].clip(1, 255) / 255, min(NEAR * like[c], 250) / 255
+        lo, hi = -2.5, 2.5                       # the power, as 2 ** x
+        for _ in range(14):
+            mid = (lo + hi) / 2
+            if float(((v ** 2 ** mid) * w).sum() / w.sum()) > want:
+                lo = mid
+            else:
+                hi = mid
+        out[..., c] = 255 * v ** 2 ** ((lo + hi) / 2)
+    keep = 1.0 if where is None else np.asarray(where.convert("RGB")).astype(np.float32)[..., :2].max(-1)[..., None] / 255       # the soft edge of the thing takes the colour too
+    a[..., :3] = a[..., :3] * (1 - keep) + out[..., :3] * keep
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
+
+
+def thicker(im, box: tuple[float, float, float, float], by: float):
+    """The painted part inside the box of the canvas grows by that part of the canvas, in the colour of its nearest point."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    a = np.asarray(im.convert("RGBA")).copy()
+    x0, y0, x1, y1 = (round(v * n) for v, n in zip(box, im.size * 2))
+    part = a[y0:y1, x0:x1]
+    far, (iy, ix) = ndimage.distance_transform_edt(part[..., 3] <= 110, return_indices=True)
+    grown = (far <= by * im.width) & (part[..., 3] <= 200)
+    part[grown] = part[iy, ix][grown]
+    part[grown, 3] = 255
+    return Image.fromarray(a, "RGBA")
+
+
 def few_colours(im):
     """The picture in 256 colours of its own: half the size on disk, 1 to 2 of 255 away from the full one, which is less than the game's own packing changes.
     The clear points near the edge keep their colours in 16 of the 256: the packing program alone would make each clear point black."""
@@ -137,12 +238,14 @@ def few_colours(im):
     return out
 
 
-def store(src: str, dst: str, size: tuple[int, int], solid: bool, mask: bool, box: tuple[float, float, float, float] | None = None, top: float = 1) -> int:
-    """`src` at the stored size into `dst`; with `box`, its painted part, or the `top` of it, is stretched to that box of the canvas."""
+def store(src: str, dst: str, size: tuple[int, int], solid: bool, mask: bool, box: tuple[float, float, float, float] | None = None, top: float = 1,
+          like: tuple[float, float, float] | None = None, where: str | None = None, thick: tuple | None = None) -> int:
+    """`src` at the stored size into `dst`; with `box`, its painted part, or the `top` of it, is stretched to that box of the canvas; with `like`, its material (where the
+    mask `where` says, or all of it) takes that mean colour; with `thick`, a line of it grows (THICKER)."""
     import numpy as np
     from PIL import Image
     from scipy import ndimage
-    im = Image.new("RGB", size, (255, 0, 0)) if src == ALL_RED else Image.open(src)
+    im = Image.new("RGB", size, (255, 0, 0)) if src == ALL_RED else Image.new("RGBA", size, (0, 0, 0, 0)) if src == ALL_CLEAR else Image.open(src)
     if box:
         im = im.convert("RGBA")
         x0, y0, x1, y1 = (round(v * n) for v, n in zip(box, im.size * 2))
@@ -150,6 +253,10 @@ def store(src: str, dst: str, size: tuple[int, int], solid: bool, mask: bool, bo
         part = im.crop((a, b, c, b + round((d - b) * top))).resize((x1 - x0, y1 - y0), Image.LANCZOS)
         im = Image.new("RGBA", im.size, (0, 0, 0, 0))
         im.paste(part, (x0, y0))
+    if thick:
+        im = thicker(im, *thick)
+    if like:
+        im = recolour(im, like, Image.open(where).convert("RGB").resize(im.size, Image.BILINEAR) if where else None)
     if mask or solid:
         im = im.convert("RGB").resize(size, Image.LANCZOS if not mask else Image.BOX if size[0] <= im.width else Image.BILINEAR)
     else:
@@ -199,22 +306,30 @@ def build(mod: Path = MOD, out: Path = OUT) -> dict:
         if why:
             left.append((f["path"], f["label"] or f["names"][0], len(got), why))
             continue
+        coloured = takes_colour(f)
         for p in f["pics"]:
             rel = rel_of(p["file"])
             src = have[rel.lower()]
+            masked = coloured and p["mask"] and f["path"] not in COLOUR
+            like = own_colour(p["file"], p["mask"] if masked else None) if coloured else None
+            where = str(have[rel_of(p["mask"]).lower()]) if masked else None
+            thick = THICKER.get(rel[:-4].lower())
             with Image.open(src) as a, Image.open(p["file"]) as b:
                 size = size_for(V.cells(p, f), f["cat"] == "Icon", b.size, a.size)
             folder = mod / PACKS[pack_of(p["file"])] / "Textures"
-            jobs[str(folder / rel)] = (str(src), str(folder / rel), size, f["cat"] == "ground", False, PUT_RIGHT.get(rel[:-4].lower()), 1)
+            jobs[str(folder / rel)] = (str(src), str(folder / rel), size, f["cat"] == "ground", False, PUT_RIGHT.get(rel[:-4].lower()), 1, like, where, thick)
+            line = line_of(p["file"])
+            if line:
+                jobs[str(folder / rel_of(line))] = (ALL_CLEAR, str(folder / rel_of(line)), (128, 128), False, False, None, 1, None, None, None)
             for end, box, top in ALSO.get(rel[:-4].lower(), ()):
                 other = str(folder / (re.sub(r"_(north|east|west)$", "", rel[:-4]) + end + ".png"))
-                jobs[other] = (str(src), other, size, False, False, box, top)
+                jobs[other] = (str(src), other, size, False, False, box, top, like, where, None)
             if rel[:-4].lower() in TINTED:
                 other = str(folder / (rel[:-4] + "m.png"))
-                jobs[other] = (ALL_RED, other, size, False, True, None, 1)
+                jobs[other] = (ALL_RED, other, size, False, True, None, 1, None, None, None)
             if p["mask"]:          # the game takes a mask only at the size of its picture
                 m = rel_of(p["mask"])
-                jobs[str(folder / m)] = (str(have[m.lower()]), str(folder / m), size, False, True, None, 1)
+                jobs[str(folder / m)] = (str(have[m.lower()]), str(folder / m), size, False, True, None, 1, None, None, None)
     with tempfile.TemporaryDirectory(prefix="repaint-") as room, ProcessPoolExecutor() as pool:
         made = {j[1]: (j[0], str(Path(room) / Path(j[1]).relative_to(mod)), *j[2:]) for j in jobs.values()}
         total = sum(pool.map(store, *zip(*made.values()), chunksize=8))

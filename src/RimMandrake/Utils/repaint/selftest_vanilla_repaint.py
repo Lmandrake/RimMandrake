@@ -275,13 +275,71 @@ def t_a_painting_out_of_its_place_is_put_right():
     M.store(str(src), str(dst), (256, 256), False, False, (.4, 0, .6, .25), .5)
     solid = np.asarray(Image.open(dst).convert("RGBA"))[..., 3] > 110
     check("the top half alone goes into a small box", solid[:64, 102:154].mean() > .95 and solid.sum() <= 66 * 54, str(solid.sum()))
+    im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rectangle((200, 40, 203, 470), fill=(120, 100, 80, 255))        # the string of a bow: 4 points wide, less than one on the screen
+    ImageDraw.Draw(im).rectangle((300, 40, 303, 470), fill=(90, 50, 30, 255))
+    im.save(src)
+    M.store(str(src), str(dst), (256, 256), False, False, thick=((.33, .09, .43, .92), .014))
+    solid = np.asarray(Image.open(dst).convert("RGBA"))[..., 3] > 110
+    check("the line that THICKER names is thick enough to be seen in play, and no other line grows", solid[128, 90:120].sum() >= 8 and solid[128, 140:].sum() <= 3, "%d %d" % (solid[128, 90:120].sum(), solid[128, 140:].sum()))
     M.store(M.ALL_RED, str(dst), (256, 256), False, True)
     check("a whole tint mask is red at every point", Image.open(dst).convert("RGB").getcolors() == [(256 * 256, (255, 0, 0))])
     there = {re.sub(r"^.*?/Textures/", "", str(p))[:-4].lower() for p in M.MOD.rglob("Textures/**/*.png")}
     if there:             # a slim clone holds no picture: then only the rule above is tested
-        named = {*M.PUT_RIGHT, *M.ALSO, *(re.sub(r"_north$", "", k) + end for k, v in M.ALSO.items() for end, _box, _top in v)}
+        named = {*M.PUT_RIGHT, *M.ALSO, *M.THICKER, *(re.sub(r"_north$", "", k) + end for k, v in M.ALSO.items() for end, _box, _top in v)}
         named |= M.TINTED | {k + "m" for k in M.TINTED}
-        check("each picture that PUT_RIGHT, TINTED or ALSO names is in the mod, and the south sides and the tint masks too", named <= there, str(named - there))
+        check("each picture that PUT_RIGHT, TINTED, THICKER or ALSO names is in the mod, and the south sides and the tint masks too", named <= there, str(named - there))
+        lost = {k for k in M.COLOUR if not any(t == k or t.startswith(k + "/") or t.startswith(k + "_") or t.startswith(k) for t in there)}
+        check("each thing that COLOUR names is in the mod, and nothing that LEAVE_OUT names", not lost and not [t for t in there for k in M.LEAVE_OUT if t == k or t.startswith(k + "/")], str(lost))
+
+
+def t_the_black_line_of_the_game_goes_with_its_picture():
+    import repaint_mod as M
+    game = ROOM / "ludeon.rimworld.anomaly/textures/Things/Building"
+    for n in ("Mass/Large/MassA.png", "Mass/Outline_Large/MassA_Outline.png", "Mass/Large/MassB.png"):
+        (game / n).parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (128, 128), (0, 0, 0, 255)).save(game / n)
+    got = [M.line_of(str(game / ("Mass/Large/Mass%s.png" % x))) for x in "AB"]
+    check("the picture that the game draws under a thing as its black line is found; a thing without one has none", got == [str(game / "Mass/Outline_Large/MassA_Outline.png"), None], str(got))
+    M.store(M.ALL_CLEAR, str(ROOM / "line_out.png"), (128, 128), False, False)
+    check("in its place stands a clear picture", Image.open(ROOM / "line_out.png").convert("RGBA").getchannel("A").getextrema() == (0, 0))
+    there = {re.sub(r"^.*?/Textures/", "", str(p))[:-4].lower() for p in M.MOD.rglob("Textures/**/*.png")}
+    if there:
+        lines = {k for k in there if k.endswith("_outline")}
+        check("each void metal mass of the mod has its clear line", len([k for k in lines if "voidmetalmass" in k]) == len([k for k in there if "voidmetalmass" in k and k not in lines]) > 0, str(sorted(lines)))
+
+
+def t_a_material_keeps_its_colour():
+    import numpy as np
+    import repaint_mod as M
+    rng = np.random.default_rng(3)
+    grain = rng.integers(-25, 25, (256, 256, 1))
+    ours = np.concatenate([np.clip(np.array([150, 120, 90]) + grain, 0, 255), np.full((256, 256, 1), 255)], -1).astype(np.uint8)       # dark, brown and with a grain
+    ours[:, :20, 3] = 0
+    game = np.full((64, 64, 4), 255, np.uint8)
+    game[..., :3], game[:4], game[-4:] = 210, (0, 0, 0, 255), (0, 0, 0, 255)                # pale and flat, with a black line that is no material
+    half = np.zeros((64, 64, 3), np.uint8)
+    half[:, 32:, 0] = 255                                                                   # the material is on the right half alone
+    src, dst, own, mask, big = (ROOM / n for n in ("tinted.png", "tinted_out.png", "own.png", "half.png", "half_big.png"))
+    Image.fromarray(ours).save(src), Image.fromarray(game).save(own), Image.fromarray(half).save(mask), Image.fromarray(half).resize((256, 256), Image.NEAREST).save(big)
+    like = M.own_colour(str(own), None)
+    check("the colour of the game's picture is read without its black line", like is not None and np.allclose(like, 210, atol=1), str(like))
+    M.store(str(src), str(dst), (256, 256), False, False, like=like)
+    a = np.asarray(Image.open(dst).convert("RGBA")).astype(float)
+    body = a[..., 3] > 250
+    got = a[body][:, :3].mean(0)
+    check("a brown and dark painting of a material becomes as pale and as plain as the game's", abs(got - 210 * M.NEAR).max() <= 6, str(got))
+    was = ours[..., :3][body].astype(float).mean(1)
+    check("the grain of the painting stays", np.corrcoef(was, a[body][:, :3].mean(1))[0, 1] > .9 and a[body][:, :3].mean(1).std() > .4 * was.std(), str(a[body][:, :3].mean(1).std()))
+    M.store(str(src), str(dst), (256, 256), False, False, like=M.own_colour(str(own), str(mask)), where=str(big))
+    a = np.asarray(Image.open(dst).convert("RGBA")).astype(float)
+    check("what the mask leaves out keeps the painter's colour", abs(a[20:-20, 40:110, :3].mean((0, 1)) - (150, 120, 90)).max() <= 6 and abs(a[20:-20, 150:, :3].mean((0, 1)) - 210 * M.NEAR).max() <= 8,
+          "%s %s" % (a[20:-20, 40:110, :3].mean((0, 1)), a[20:-20, 150:, :3].mean((0, 1))))
+    check("a picture that is a black line alone gives no colour", M.own_colour(str(ROOM / "line.png"), None) is None if Image.new("RGBA", (64, 64), (0, 0, 0, 255)).save(ROOM / "line.png") is None else False)
+    fam = lambda path, **m: family(path, ("",), **m)
+    says_ = [M.takes_colour(fam("bed", stuff=True)), M.takes_colour(fam("cloth", colours=[[91, 75, 65]])), M.takes_colour({**fam("x"), "path": "things/building/misc/ideogram/iconmorbid/iconmorbida"}),
+             M.takes_colour(fam("oven")), M.takes_colour({**fam("x"), "path": "things/item/fish/flounder"})]
+    check("what takes a colour is known: a material, a colour of the def, an ideogram; an oven keeps the painter's colour; a fish of COLOUR takes the game's", says_ == [True, True, True, False, True], str(says_))
 
 
 def t_an_expansion_that_is_absent_costs_nothing():
@@ -366,6 +424,56 @@ def t_the_review_save_stands_at_noon():
     check("noon is the middle of the bright hours, wherever the readings start; a day with no light has none", got == [12, 12, 22, None, 0], str(got))
 
 
+class Map:
+    """A running game that keeps what it was asked, in order."""
+
+    def __init__(self):
+        self.asked, self.ticks = [], 1000
+
+    def call(self, tool, **a):
+        self.asked.append((tool, a))
+        if tool == "jawa/time_set_ticks":
+            self.ticks = a["ticks"]
+        glow = 1.0 if ((self.ticks - 1000) // 2500) % 24 in (9, 10, 11) else .1
+        return {"success": True, "ticksGame": self.ticks, "maps": [{"glowNow": glow}], "result": "3",
+                "ops": [dict(ok=True, id=o.split("|")[0][3:], thingId="T" + o.split("|")[0][3:]) for o in a.get("ops", "").split("\n") if o.startswith("id=")]}
+
+
+def t_both_looks_have_one_ground_and_one_light():
+    sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
+    import repaint_live as R
+    was, R.time.sleep = R.time.sleep, lambda _s: None
+    g = Map()
+    try:
+        R.new_map(g, "2,2,99,99", lambda _s: None)
+    finally:
+        R.time.sleep = was
+    tools = [a.get("method") or t for t, a in g.asked]
+    check("a steam geyser, which no clearing takes away, is off the map before a board is built", "DespawnUndestroyables" in tools and tools.index("DespawnUndestroyables") > tools.index("jawa/clear_area"), str(tools))
+    check("the boards stand at noon before their pictures are taken", (g.ticks - 1000) // 2500 == 10, str(g.ticks))
+    risky = [n for n in ("Hive", "BroadshieldProjector", "BurningPowerCell") if not R.RISKY.search(n)]
+    check("what burns or ends by itself is not in the review save", not risky, str(risky))
+
+
+def t_each_age_of_a_pawn_has_its_own_look():
+    sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
+    import repaint_live as R
+    looks, ages = ["A/New", "A/Old"], [0.0, 100.0]
+    got = [R.age_of_look("a/new", looks, ages), R.age_of_look("a/old", looks, ages), R.age_of_look("a/young", ["A/Baby", "A/Young", "A/Big"], [0.0, .02, .05])]
+    check("a pawn is as old as the look that is wanted", got[0] < 100 <= got[1] and .02 <= got[2] < .05, str(got))
+    rows = [dict(name="Horror", label="horror", group="Entities and insects", age=y, copies=[dict(w=2, h=2, rot=r) for r, _ in R.SIDES]) for y in (.01, .03, .5)]
+    was = R.pawns, R.new_map, R.pictures
+    R.pawns, R.new_map, R.pictures = lambda: (rows, []), lambda *_: True, lambda *_: None
+    g, out = Map(), ROOM / "pawns"
+    out.mkdir()
+    try:
+        R.stage_pawns(g, out)
+    finally:
+        R.pawns, R.new_map, R.pictures = was
+    aged = sorted(a["biologicalYears"] for t, a in g.asked if t == "jawa/set_pawn_age")
+    check("one kind of pawn stands once for each of its ages", aged == [.01] * 3 + [.03] * 3 + [.5] * 3, str(aged))
+
+
 def main() -> int:
     import shutil
     try:
@@ -383,11 +491,15 @@ def main() -> int:
         t_the_mod_leaves_out_what_may_not_ship()
         t_a_stored_picture_fits_the_game()
         t_a_painting_out_of_its_place_is_put_right()
+        t_the_black_line_of_the_game_goes_with_its_picture()
+        t_a_material_keeps_its_colour()
         t_an_expansion_that_is_absent_costs_nothing()
         t_a_picture_counts_once()
         t_an_old_export_proves_nothing()
         t_no_board_holds_two_things_in_one_place()
         t_the_review_save_stands_at_noon()
+        t_both_looks_have_one_ground_and_one_light()
+        t_each_age_of_a_pawn_has_its_own_look()
     finally:
         shutil.rmtree(ROOM, ignore_errors=True)
     print("%d check(s) failed" % len(FAILS) if FAILS else "all green")
