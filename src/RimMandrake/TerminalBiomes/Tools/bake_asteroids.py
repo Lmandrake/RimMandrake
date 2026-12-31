@@ -86,6 +86,18 @@ def unit(v):
     return v / np.linalg.norm(v, axis=-1, keepdims=True)
 
 
+def _oct_blur(a, sigma):
+    """Gaussian blur over the octahedral square, wrapping across all four edges and corners."""
+    g = GUTTER * SUPER
+    core = a[g:a.shape[0] - g, g:a.shape[1] - g]
+    p = min(max(int(np.ceil(4 * sigma)), g), core.shape[0])
+    top = np.concatenate([core[-p:, -p:], core[p - 1::-1, ::-1], core[-p:, :p]], axis=1)
+    mid = np.concatenate([core[::-1, p - 1::-1], core, core[::-1, :-p - 1:-1]], axis=1)
+    bot = np.concatenate([core[:p, -p:], core[:-p - 1:-1, ::-1], core[:p, :p]], axis=1)
+    blurred = gaussian_filter(np.concatenate([top, mid, bot], axis=0), sigma, mode="nearest")
+    return blurred[p - g:p - g + a.shape[0], p - g:p - g + a.shape[1]]
+
+
 # what each rock is. lobes: (middle, half axes); cuts: how many flat breaks and how deep the nearest lies; craters: count, widest, how worn;
 # skin: which piece of drawn stone; rough: height of the broken stone; stones: loose stones on it; grooves: rows of long cracks; hull: plates and pipes of a
 # ship that stick out of the stone
@@ -176,23 +188,39 @@ def bake(k):
     # loose stones, half sunk
     ground0 = d * r[..., None]
     count = rock["stones"]; wide = .013 * (1 - rng.random(count) * .985) ** -.42
+    span, pad = (CELL - 2 * GUTTER) * SUPER, GUTTER * SUPER
     for i in range(count):
         w = min(wide[i], .085); m = unit(rng.normal(size=3)).astype(np.float32)
-        c = asteroid_uv(m[None])[0]
-        half = int((w * 1.0 + .012) * n * .62) + 3; cx, cy = [int((x * (CELL - 2 * GUTTER) + GUTTER) * SUPER) for x in c]
-        y0, y1, x0, x1 = max(cy - half, 0), min(cy + half, n), max(cx - half, 0), min(cx + half, n)
-        if y1 <= y0 or x1 <= x0: continue
-        dd = d[y0:y1, x0:x1]; here = ground0[min(max(cy, 0), n - 1), min(max(cx, 0), n - 1)]; off = (ground0[y0:y1, x0:x1] - here) / (w * np.linalg.norm(here))
-        ax = unit(np.cross(m, rng.normal(size=3))).astype(np.float32); stretch = 1 + .5 * rng.random()
+        u0, v0 = (float(x) for x in asteroid_uv(m[None])[0])
+        half = int((w * 1.0 + .012) * n * .62) + 3
+        cx0, cy0 = min(max(int(u0 * span + pad), 0), n - 1), min(max(int(v0 * span + pad), 0), n - 1)
+        boxes = []
+        for ui, vi in ((u0, v0), (-u0, 1 - v0), (2 - u0, 1 - v0), (1 - u0, -v0), (1 - u0, 2 - v0),
+                       (u0 - 1, v0 - 1), (u0 + 1, v0 + 1), (u0 - 1, v0 + 1), (u0 + 1, v0 - 1)):
+            cx, cy = int(ui * span + pad), int(vi * span + pad)
+            y0, y1, x0, x1 = max(cy - half, 0), min(cy + half, n), max(cx - half, 0), min(cx + half, n)
+            if y1 > y0 and x1 > x0:
+                boxes.append((y0, y1, x0, x1))
+        if not boxes: continue
+        ax = unit(np.cross(m, rng.normal(size=3))).astype(np.float32); stretch = 1 + .5 * rng.random(); tall = w * (.42 + .3 * rng.random()) * body[cy0, cx0]
+        here = ground0[cy0, cx0]; denom = w * np.linalg.norm(here)
+        if len(boxes) == 1:
+            y0, y1, x0, x1 = boxes[0]
+            sel = (slice(y0, y1), slice(x0, x1))
+        else:
+            sel = np.zeros((n, n), bool)
+            for y0, y1, x0, x1 in boxes:
+                sel[y0:y1, x0:x1] = True
+        dd = d[sel]; off = (ground0[sel] - here) / denom
         off = off + ax * ((off @ ax) * (stretch - 1))[..., None]
         x = np.linalg.norm(off, axis=-1) + .18 * noise(dd * (1.6 / w) + i); x = np.where((dd @ m) > .5, x, 9)
         top = np.clip(1 - x ** 3, 0, 1) ** .5
-        r[y0:y1, x0:x1] += w * (.42 + .3 * rng.random()) * top * body[min(max(cy, 0), n - 1), min(max(cx, 0), n - 1)]
-        dust[y0:y1, x0:x1] *= 1 - .85 * (top > 0)
+        r[sel] += tall * top
+        dust[sel] *= 1 - .85 * (top > 0)
     metal, seams = np.zeros_like(r), np.zeros_like(r)
     ground0 = d * r[..., None]
-    bed = gaussian_filter(r, 22 * SUPER, mode="nearest") if rock.get("hull") else r           # the wide shape of the stone, without its bumps
-    soft = gaussian_filter(r, 9 * SUPER, mode="nearest") if rock.get("hull") else r            # single stones and small rims do not break through a plate
+    bed = _oct_blur(r, 22 * SUPER) if rock.get("hull") else r                                 # the wide shape of the stone, without its bumps
+    soft = _oct_blur(r, 9 * SUPER) if rock.get("hull") else r                                 # single stones and small rims do not break through a plate
     for i in range(rock.get("hull", 0)):
         m = unit(np.array([[1, .3, .4], [-1, -.2, .5], [.2, 1, -.3], [-.3, -1, -.4], [.3, .2, -1], [-.2, .3, 1]][i % 6]) + .35 * rng.normal(size=3)).astype(np.float32)
         near_ = d @ m; at = np.unravel_index(near_.argmax(), near_.shape); here = ground0[at]

@@ -172,6 +172,64 @@ def t_the_sheets_ship(f):
     return bad
 
 
+SEAM_CHECK = r"""
+import json, os, sys
+import numpy as np
+from PIL import Image
+sys.path.insert(0, sys.argv[1])
+import bake_asteroids as ba
+
+def max_seam_diff(s, gr, cell, g):
+    # Compare inner gutter rings against their exact octahedral partners across all 4 edges and all 4 corners.
+    # m=1 skips the outermost 1-pixel frame where np.gradient is one-sided; m=2 skips the 2-pixel frame for the second facing(p) pass.
+    s, gr = s.astype(int), gr.astype(int)
+    def pairs(arr, m):
+        return np.concatenate([
+            np.abs(arr[g:cell - g, m:g] - arr[cell - g - 1:g - 1:-1, 2 * g - 1 - m:g - 1:-1]).ravel(),
+            np.abs(arr[g:cell - g, cell - g:cell - m] - arr[cell - g - 1:g - 1:-1, cell - g - 1:cell - 2 * g - 1 + m:-1]).ravel(),
+            np.abs(arr[m:g, g:cell - g] - arr[2 * g - 1 - m:g - 1:-1, cell - g - 1:g - 1:-1]).ravel(),
+            np.abs(arr[cell - g:cell - m, g:cell - g] - arr[cell - g - 1:cell - 2 * g - 1 + m:-1, cell - g - 1:g - 1:-1]).ravel(),
+            np.abs(arr[m:g, m:g] - arr[cell - 2 * g + m:cell - g, cell - 2 * g + m:cell - g]).ravel(),
+            np.abs(arr[m:g, cell - g:cell - m] - arr[cell - 2 * g + m:cell - g, g:2 * g - m]).ravel(),
+            np.abs(arr[cell - g:cell - m, m:g] - arr[g:2 * g - m, cell - 2 * g + m:cell - g]).ravel(),
+            np.abs(arr[cell - g:cell - m, cell - g:cell - m] - arr[g:2 * g - m, g:2 * g - m]).ravel(),
+        ]).max()
+    # Dust, ore, grain (sky is block-upsampled on a 2x2 grid); height; normals
+    return int(pairs(s[..., 3], 1)), int(pairs(s[..., :3], 2)), int(pairs(gr[..., 1:], 1))
+
+bad = []
+orig_cell, orig_gutter = ba.CELL, ba.GUTTER
+sheets = sys.argv[2]
+if os.path.exists(os.path.join(sheets, "Shape.png")):
+    sh = np.asarray(Image.open(os.path.join(sheets, "Shape.png")))
+    gr = np.asarray(Image.open(os.path.join(sheets, "Ground.png")))
+    for k in range(len(ba.ROCKS)):
+        y0, x0 = (k // ba.COLUMNS) * orig_cell, (k % ba.COLUMNS) * orig_cell
+        dh, dn, dg = max_seam_diff(sh[y0:y0 + orig_cell, x0:x0 + orig_cell], gr[y0:y0 + orig_cell, x0:x0 + orig_cell], orig_cell, orig_gutter)
+        if dh > 2 or dn > 4 or dg > 4:
+            bad.append("sheet rock %d (%s) breaks octahedral seam/gutter: dh=%d dn=%d dground=%d" % (k, ba.ROCKS[k]["name"], dh, dn, dg))
+
+ba.CELL, ba.GUTTER, ba.SUPER = 128, 4, 1
+for k in (4, 9):
+    sh, gr = ba.bake(k)
+    dh, dn, dg = max_seam_diff(sh, gr, ba.CELL, ba.GUTTER)
+    if dh > 2 or dn > 4 or dg > 4:
+        bad.append("bake(%d) (%s) breaks octahedral seam/gutter: dh=%d dn=%d dground=%d" % (k, ba.ROCKS[k]["name"], dh, dn, dg))
+
+print(json.dumps(bad))
+"""
+
+
+def t_octahedral_seams(python):
+    """Loose stones and hull blurs wrap across all octahedral edges, corners and gutters."""
+    if not python:
+        return []
+    r = subprocess.run([python, "-c", SEAM_CHECK, os.path.join(PART, "Tools"), SHEETS], capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        return ["seam check failed: " + (r.stderr or r.stdout).strip().splitlines()[-1]]
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
 def t_dll_built_from_source():
     rows = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
@@ -301,6 +359,11 @@ def main():
             elif not check(dict(f, **{name: f[name].replace(old, new)})):
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     python = next((p for p in PYTHONS if os.path.exists(p) and subprocess.run([p, "-c", "import moderngl, numpy, PIL"], capture_output=True).returncode == 0), None)
+    bake_python = next((p for p in PYTHONS if os.path.exists(p) and subprocess.run([p, "-c", "import numpy, scipy, PIL"], capture_output=True).returncode == 0), None)
+    if not bake_python:
+        print("UNMEASURED t_octahedral_seams: no Python with numpy, scipy and Pillow")
+    else:
+        bad += [("t_octahedral_seams", w) for w in t_octahedral_seams(bake_python)]
     of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_no_two_alike)
     readings = None
     if not python or not os.path.exists(os.path.join(SHEETS, "Shape.png")):
@@ -321,7 +384,7 @@ def main():
             bad.append(("mutants", "the reading %s stays green with the fault %r" % (name, new)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults; %s)" % ("FAIL" if bad else "PASS", len(checks) + 1 + (len(of_light) if readings else 0), len(MUTANTS), said))
+    print("RESULT: %s (%d checks, %d planted faults; %s)" % ("FAIL" if bad else "PASS", len(checks) + 1 + (1 if bake_python else 0) + (len(of_light) if readings else 0), len(MUTANTS), said))
     return 1 if bad else 0
 
 
