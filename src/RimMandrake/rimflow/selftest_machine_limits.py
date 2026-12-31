@@ -164,7 +164,7 @@ def sign_texts(code):
 
 def t_a_sign_is_whole_plain_words():
     for bad in ("RES FOR AUDIO", "PAUSED AT RES", "NO AUTO SWITCH", "1 IDLE LANE ONLY", "NO NEW RUNS", "PINNED", "AT ITS LINE", "AUD ONLY", "ART/AUDIO ONLY",
-                "NO NEW WORK NOW", "ONLY AUDIO...", "", None):
+                "NO NEW WORK NOW", "ONLY AUDIO...", "RES USED UP", "LINE USED UP", "PIN USED UP", "LANE USED UP", "AUD USED UP", "fable USED UP", "+", "+ +", "", None):
         check("refused on a sign: %r" % (bad,), bool(W.fault(bad)), W.fault(bad))
     for good in ("AUDIO ONLY", "ART ONLY", "NO DESIGN", "ART + AUDIO ONLY", "5-HOUR LIMIT", "NO IDLE PLAY", "FABLE USED UP", "USED UP"):
         check("a whole plain sign stands: %s" % good, W.fault(good) is None, W.fault(good))
@@ -173,7 +173,7 @@ def t_a_sign_is_whole_plain_words():
     check("each kind of work has its plain word", set(W.KINDS) == set(kinds), (W.KINDS, kinds))
     some = [list(s) for n in range(1, len(kinds) + 1) for s in itertools.combinations(kinds, n)]
     made = {AL.sign_of(s, W.STOPPED) for s in some} | {W.only(s) for s in some} | {W.only(["singing"]), W.none_of(["singing"])} | {
-        W.model_used_up(m) for m in ("Fable", "Opus", "Sonnet only")}
+        W.model_used_up(m) for m in ("Fable", "Opus", "Sonnet only", "")}
     check("each set of kinds of work gives a sign of whole plain words", not [W.fault(s) for s in made if W.fault(s)], [W.fault(s) for s in made])
     check("one kind left, one kind refused, all refused", [AL.sign_of([k for k in kinds if k != "audio"], "x"), AL.sign_of(["other"], "x"), AL.sign_of(kinds, W.STOPPED)] == [
         "AUDIO ONLY", "NO GENERAL WORK", "STOPPED"])
@@ -182,8 +182,16 @@ def t_a_sign_is_whole_plain_words():
             got = sign_texts(h.read())
         check("each sign that %s can give is whole plain words" % os.path.basename(f), len(got) >= 6 and not [s for s in got if W.fault(s)], [W.fault(s) for s in got])
     check("the look through the code finds a sign of the old form", [bool(W.fault(s)) for s in sign_texts('limit("x", sign="RES FOR %s" % k); row(a, "FULL", s)')] == [True, False])
-    check("./acct limits --check names a sign of the old form", any("RES FOR AUDIO" in x for x in AL.unshown({"kinds": [], "live": {AP.GN.show_machine(AP.GN.machine()): {}},
+    empty_got = {"kinds": [], "live": {AP.GN.show_machine(AP.GN.machine()): {}}, "accounts": {}, "could_not_look": {}}
+    bad_machines = {"machines": {"Nomad": {"limits": [{"sign": "1 IDLE LANE ONLY"}], "could_not_look": []}},
+                    "holds": {"rows": [], "could_not_look": None}}
+    check("./acct limits --check names a sign of the old form", any("RES FOR AUDIO" in x for x in AL.unshown({**empty_got,
           "accounts": {"agy": [{"sign": "RES FOR AUDIO"}]}}, {"accounts": {"agy": {"kind": "meter"}}}, ask=None)))
+    check("./acct limits --check names a machine sign of the old form", any("1 IDLE LANE ONLY" in x for x in AL.unshown(
+          {**empty_got, **bad_machines}, {"accounts": {}}, ask=None)))
+    with patch.object(AL, "gather", lambda p, f: dict(empty_got)), patch.object(M, "every", lambda p, now: bad_machines), patch("builtins.print"):
+        rc = AL.main({"accounts": {}}, {"now": 1}, check=True)
+    check("./acct limits --check loads machine signs before checking", rc == AP.NO, rc)
 
 
 def main():

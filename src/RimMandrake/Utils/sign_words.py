@@ -13,7 +13,7 @@ FULL, PIPELINE_ONLY, NO_IDLE_PLAY, ONE_IDLE_PLAY = "FULL", "PIPELINE ONLY", "NO 
 KINDS = {"art": "ART", "audio": "AUDIO", "design": "DESIGN", "pipeline": "PIPELINE", "other": "GENERAL WORK"}      # each of control.JOB_KINDS
 MOST = 3
 WORDS = frozenset("""CLOSED STOPPED USED UP NO NEW WORK 5-HOUR LIMIT ACCOUNT SWITCH KEPT IN USE FULL ONLY ONE IDLE PLAY
-ART AUDIO DESIGN PIPELINE GENERAL SOME""".split())
+ART AUDIO DESIGN PIPELINE GENERAL SOME FABLE OPUS SONNET HAIKU MODEL""".split())
 
 
 def _kinds(kinds):
@@ -43,10 +43,10 @@ def fault(sign):
     if not isinstance(sign, str) or not sign.strip():
         return "a sign has no words"
     words = [w for w in sign.split() if w != "+"]
+    if not words:
+        return "a sign has no words"
     if len(words) > MOST:
         return "%r has %d words; a sign has %d at most" % (sign, len(words), MOST)
-    if len(words) == 3 and words[1:] == USED_UP.split() and words[0].isalpha():
-        words = words[1:]       # the name of a model
     odd = [w for w in words if w not in WORDS]
     if odd:
         return "%r: %s is no whole plain word of WORDS (src/RimMandrake/Utils/sign_words.py): a cut word, an abbreviation or a word of the gate" % (

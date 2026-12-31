@@ -364,6 +364,8 @@ def unshown(got, plan, ask=door):
     """-> each refusal of the gate that the reading `got` does not show, in words, and each sign that sign_words.fault refuses.
     Not shown: a kind of work on a meter account, or a Claude account, where no limit names that kind. An account that no machine is on is shown as that by `live`."""
     out = ["a sign on %s: %s" % (a, W.fault(r["sign"])) for a, rows in got["accounts"].items() for r in rows if r.get("sign") and W.fault(r["sign"])]
+    out += ["a sign on %s: %s" % (m, W.fault(r["sign"])) for m, x in (got.get("machines") or {}).items()
+            for r in (x.get("limits") or ()) if r.get("sign") and W.fault(r["sign"])]
     on = {x.get("account") for x in got["live"].values()}
     here = got["live"][AP.GN.show_machine(AP.GN.machine())].get("account")
     for a, rows in got["accounts"].items():
@@ -381,13 +383,13 @@ def unshown(got, plan, ask=door):
 
 def main(plan, f, as_json=False, check=False):
     got = gather(plan, f)
+    import machine_limits
+    got.update(machine_limits.every(plan, f["now"]))
     if check:
         bad = unshown(got, plan)
         print("\n".join(bad) if bad else "each refusal of the gate now has its limit: %d accounts, kinds of work %s" % (
             len(got["accounts"]), ", ".join(got["kinds"])))
         return AP.NO if bad else AP.OK
-    import machine_limits
-    got.update(machine_limits.every(plan, f["now"]))
     print(json.dumps(got) if as_json else text(got))
     blind = got["could_not_look"] or got["holds"]["could_not_look"] or any(m["could_not_look"] for m in got["machines"].values())
     return AP.COULD_NOT_LOOK if blind else AP.OK
