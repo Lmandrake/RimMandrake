@@ -1,0 +1,309 @@
+{
+ "method": "Pictures are the texture files that the game draws for a thing, each direction counted, read from the repaint census of 2026-12-31 (vanilla_repaint/census.json, 2129 things of the base game and the five expansions). Masks are counted apart. New pictures = pictures of one look x looks. Six turret gun tops are counted by hand.",
+ "families": [
+  {
+   "family": "Furniture: beds, seats, tables",
+   "looks": 4,
+   "defs": [
+    "AnimalBed",
+    "AnimalSleepingBox",
+    "Armchair",
+    "BabyDecoration",
+    "Bed",
+    "Bedroll",
+    "BedrollDouble",
+    "Blackboard",
+    "Couch",
+    "Crib",
+    "DiningChair",
+    "DoubleBed",
+    "Dresser",
+    "EndTable",
+    "HospitalBed",
+    "PlantPot",
+    "SchoolDesk",
+    "Stool",
+    "Table1x2c",
+    "Table2x2c",
+    "Table2x4c",
+    "Table3x3c",
+    "ToyBox"
+   ],
+   "things": 23,
+   "pictures_of_one_look": 57,
+   "masks_of_one_look": 21,
+   "new_pictures": 228,
+   "new_masks": 84,
+   "repaint_passed": 53,
+   "repaint_total": 57
+  },
+  {
+   "family": "Storage: shelves, bookcases, stands, cabinets",
+   "looks": 4,
+   "defs": [
+    "Bookcase",
+    "BookcaseSmall",
+    "Building_KidOutfitStand",
+    "Building_OutfitStand",
+    "EggBox",
+    "Hopper",
+    "Shelf",
+    "ShelfSmall",
+    "ToolCabinet"
+   ],
+   "things": 9,
+   "pictures_of_one_look": 24,
+   "masks_of_one_look": 0,
+   "new_pictures": 96,
+   "new_masks": 0,
+   "repaint_passed": 24,
+   "repaint_total": 24
+  },
+  {
+   "family": "Doors",
+   "looks": 4,
+   "defs": [
+    "Autodoor",
+    "Door"
+   ],
+   "things": 2,
+   "pictures_of_one_look": 2,
+   "masks_of_one_look": 0,
+   "new_pictures": 8,
+   "new_masks": 0,
+   "repaint_passed": 0,
+   "repaint_total": 2
+  },
+  {
+   "family": "Lights that burn power",
+   "looks": 4,
+   "defs": [
+    "FloodLight",
+    "SunLamp"
+   ],
+   "things": 2,
+   "pictures_of_one_look": 2,
+   "masks_of_one_look": 0,
+   "new_pictures": 8,
+   "new_masks": 0,
+   "repaint_passed": 2,
+   "repaint_total": 2
+  },
+  {
+   "family": "Benches",
+   "looks": 4,
+   "defs": [
+    "BiofuelRefinery",
+    "Brewery",
+    "DeepDrill",
+    "DrugLab",
+    "ElectricCrematorium",
+    "ElectricSmelter",
+    "ElectricSmithy",
+    "ElectricStove",
+    "ElectricTailoringBench",
+    "FabricationBench",
+    "FermentingBarrel",
+    "HandTailoringBench",
+    "HiTechResearchBench",
+    "HydroponicsBasin",
+    "MultiAnalyzer",
+    "NutrientPasteDispenser",
+    "SimpleResearchBench",
+    "TableButcher",
+    "TableMachining",
+    "TableSculpting",
+    "TableStonecutter"
+   ],
+   "things": 21,
+   "pictures_of_one_look": 57,
+   "masks_of_one_look": 30,
+   "new_pictures": 228,
+   "new_masks": 120,
+   "repaint_passed": 54,
+   "repaint_total": 57
+  },
+  {
+   "family": "Benches that burn fuel",
+   "looks": 2,
+   "defs": [
+    "FueledSmithy",
+    "FueledStove"
+   ],
+   "things": 2,
+   "pictures_of_one_look": 6,
+   "masks_of_one_look": 3,
+   "new_pictures": 12,
+   "new_masks": 6,
+   "repaint_passed": 6,
+   "repaint_total": 6
+  },
+  {
+   "family": "Power makers",
+   "looks": 4,
+   "defs": [
+    "ChemfuelPoweredGenerator",
+    "GeothermalGenerator",
+    "SolarGenerator",
+    "WatermillGenerator",
+    "WindTurbine",
+    "WoodFiredGenerator"
+   ],
+   "things": 6,
+   "pictures_of_one_look": 10,
+   "masks_of_one_look": 0,
+   "new_pictures": 40,
+   "new_masks": 0,
+   "repaint_passed": 10,
+   "repaint_total": 10
+  },
+  {
+   "family": "Heat and cold",
+   "looks": 4,
+   "defs": [
+    "Cooler",
+    "Heater",
+    "Vent"
+   ],
+   "things": 3,
+   "pictures_of_one_look": 6,
+   "masks_of_one_look": 0,
+   "new_pictures": 24,
+   "new_masks": 0,
+   "repaint_passed": 4,
+   "repaint_total": 6
+  },
+  {
+   "family": "Heat and cold with no power",
+   "looks": 2,
+   "defs": [
+    "PassiveCooler"
+   ],
+   "things": 1,
+   "pictures_of_one_look": 1,
+   "masks_of_one_look": 0,
+   "new_pictures": 2,
+   "new_masks": 0,
+   "repaint_passed": 1,
+   "repaint_total": 1
+  },
+  {
+   "family": "Screens, consoles and scanners",
+   "looks": 4,
+   "defs": [
+    "CommsConsole",
+    "FirefoamPopper",
+    "FlatscreenTelevision",
+    "GroundPenetratingScanner",
+    "LongRangeMineralScanner",
+    "MegascreenTelevision",
+    "MoisturePump",
+    "OrbitalTradeBeacon",
+    "TubeTelevision",
+    "VitalsMonitor"
+   ],
+   "things": 10,
+   "pictures_of_one_look": 22,
+   "masks_of_one_look": 0,
+   "new_pictures": 88,
+   "new_masks": 0,
+   "repaint_passed": 22,
+   "repaint_total": 22
+  },
+  {
+   "family": "Game tables",
+   "looks": 4,
+   "defs": [
+    "BilliardsTable",
+    "ChessTable",
+    "PokerTable"
+   ],
+   "things": 3,
+   "pictures_of_one_look": 4,
+   "masks_of_one_look": 3,
+   "new_pictures": 16,
+   "new_masks": 12,
+   "repaint_passed": 4,
+   "repaint_total": 4
+  },
+  {
+   "family": "Turrets",
+   "looks": 4,
+   "defs": [
+    "Turret_Autocannon",
+    "Turret_MiniTurret",
+    "Turret_Mortar"
+   ],
+   "things": 3,
+   "pictures_of_one_look": 9,
+   "masks_of_one_look": 0,
+   "new_pictures": 36,
+   "new_masks": 0,
+   "repaint_passed": 0,
+   "repaint_total": 3
+  },
+  {
+   "family": "Machines of the expansions",
+   "looks": 4,
+   "defs": [
+    "AtmosphericHeater",
+    "BioferriteGenerator",
+    "BioferriteShaper",
+    "Electroharvester",
+    "GravcorePowerCell",
+    "LargeMechGestator",
+    "MechGestator",
+    "SerumCentrifuge",
+    "SubcoreEncoder",
+    "ToxifierGenerator"
+   ],
+   "things": 10,
+   "pictures_of_one_look": 28,
+   "masks_of_one_look": 0,
+   "new_pictures": 112,
+   "new_masks": 0,
+   "repaint_passed": 28,
+   "repaint_total": 28
+  }
+ ],
+ "total_new_pictures": 898,
+ "total_new_masks": 222,
+ "one_repaint": [
+  {
+   "group": "Items, food and resources",
+   "things": 363,
+   "pictures_with_masks": 907,
+   "passed": 383
+  },
+  {
+   "group": "All else (plants, filth, effects, signs, hair, machines that walk)",
+   "things": 1100,
+   "pictures_with_masks": 1672,
+   "passed": 1186
+  },
+  {
+   "group": "Ruins, ancient things and things nobody builds",
+   "things": 294,
+   "pictures_with_masks": 714,
+   "passed": 671
+  },
+  {
+   "group": "Buildable things that keep one picture",
+   "things": 154,
+   "pictures_with_masks": 337,
+   "passed": 242
+  },
+  {
+   "group": "Floors and ground",
+   "things": 47,
+   "pictures_with_masks": 47,
+   "passed": 45
+  },
+  {
+   "group": "Ideoligion style pictures",
+   "things": 76,
+   "pictures_with_masks": 134,
+   "passed": 127
+  }
+ ]
+}
