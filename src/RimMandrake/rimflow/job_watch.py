@@ -65,9 +65,10 @@ HANG_S = 900
 # that the processes of a command which stood at the last look used themselves since. Readings of 2026-12-31, Archmagi, 300 s apart:
 #   pollers: grep loop 0.0000 to 0.0004; a python that reads 2 MB each 5 s 0.0023; loops of ./game, game_lock.py, python.exe, ssh
 #   and tail 0.0004 at most; a real wait_lock.sh 0.0082 and 0.0111 (LOCK_WAIT, never read).
-#   workers that write to a 9p drive: a deploy 0.10 (48 s), a python that copies files 0.097, a real deploy test 0.088.
+#   workers that write files: a deploy to a 9p drive 0.10 (48 s), a python that copies files there 0.097, a real deploy test 0.088;
+#   the slowest, the copy of a launch of a game to Nomad, 0.028 (told as a hang at 12:41; the game's log began at 12:59).
 # Not their sum with the reaped children: a loop of ./game took 0.19 of a core so counted, more than a deploy.
-WORK_CORE = 0.02
+WORK_CORE = 0.01
 PLAY_DAYS = 3.5          # danger: a run plays on past what its test needs, and nobody sees it below long_wait.py's refusal at 10 days. The brief of a review orders 2 to 3 days; half a day stages them
 SPEED = 600              # game ticks a second; the fastest measured play is 520 (2026-12-27). A clock that runs faster was loaded; a slower load adds 3 days at most in one look
 TICK_S = 300             # danger: a command that its own limit ends before the next look is told; this is the timer's step
