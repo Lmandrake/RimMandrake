@@ -14,7 +14,7 @@ the user's look, which shows all of them.
   `renewed fields=124 materials=2 left=0`. Before the renewal the blades of the wind turbine, the urns and the sign "Cut plants" stayed the game's.
 - 182 things that draw a folder of pictures: 0 count a picture twice. The game finds each picture twice (`Beer=2/4`: 2 drawn, 4 found); the
   patch `OnePictureOnce` keeps one of each.
-- 43 boards with all things, 09:02 PST: 0 exceptions, 3 log errors, all from exits and gates that have no cave below them on a test map.
+- 43 boards with all things, 09:02 PST: 0 exceptions, 3 log errors; the first is an exit that has no cave below it on a test map, the other two were not read.
 - 135 machines, 45 entities and 111 people with painted looks, 07:35 PST: 0 exceptions.
 - The review save `BaroqueBasicsReview` was loaded at 08:05 PST and at 08:37 PST: 0 exceptions, 0 errors. The pictures in `review` were taken from the first of those loads.
 
@@ -41,7 +41,7 @@ memory would be 2,705 MB by calculation; that was not measured.
 
 | blades of the wind turbine and the watermill, urns, synthread, menu signs | the game held its own picture from before the mods | `HeldPictures` renews them |
 | hair `FancyBun` | the game's own hair showed: a mod's picture is found by exact letters only | written with the letters of the def |
-| chimera, gorehulk, sightstealer | one look ours, the other looks the game's | left out until each look is painted; ordered |
+| chimera, gorehulk, sightstealer | one look ours, the other looks the game's | left out until each look is painted |
 | void metal | the game's black line stood round our picture | the line goes with its picture |
 | the three obelisks | wholly red: the mask had lost its clear parts, and `CutoutComplexBlend` reads them | the game's own mask goes in |
 
@@ -51,7 +51,8 @@ things that take a material's colour: the blackboard's back has one).
 Two judges read each pair of boards (Gemini through `picture_judge.py`, then the eye of the builder of this page); the sheets of pawns, acting things and menus as well.
 22 things (60 pictures) that passed the drawing judge stay out of the mod: `left_out.txt`.
 
-Ordered, because the game's own look still stands beside painted parts: sheets `vrp_0829` to `vrp_0857` (outfit stands, flesh mats, brain of the cerebrex core, creature
+Orders written and held until the user has talked about art styles (`artpipe/_held_vanilla_until_styles_talk`), for parts where the game's own look still stands beside
+painted parts: sheets `vrp_0829` to `vrp_0857` (outfit stands, flesh mats, brain of the cerebrex core, creature
 looks, 66 menu signs, and the second states of painted things: closed sarcophagus, dead grav reactor and stabilizer, full gestator tank, cooling grav engine, ladder, ropes).
 
 ## Not seen
