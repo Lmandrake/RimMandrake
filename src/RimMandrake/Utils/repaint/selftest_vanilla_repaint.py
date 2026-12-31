@@ -14,7 +14,9 @@ import os
 import re
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 GFX = Path.home() / ".venvs/rwgfx/bin/python3"
@@ -214,8 +216,17 @@ def t_no_verdict_is_no_pass():
 
 
 def t_what_is_kept_is_never_ordered():
-    fams = set_up(family("ours", ours=True), family("gate", cls="Building_Door"), family("wall", link="Basic"), family("coat", apparel=True), family("stool"))
+    fams = set_up(family("ours", ours=True), family("gate", cls="Building_Door"), family("wall", link="Basic"), family("coat", apparel=True), family("muffalo", cat="Pawn"), family("stool"))
     check("only the stool is painted", [f["names"][0] for f in fams] == ["Stool"], str([f["names"] for f in fams]))
+
+    # a living beast has no ThingDef picture: it would come in by its PawnKindDef, at the census
+    def kind(name, path):
+        return ("Core", ET.fromstring("<PawnKindDef><defName>%s</defName><race>%s</race><lifeStages><li><bodyGraphicData><texPath>%s</texPath></bodyGraphicData></li></lifeStages></PawnKindDef>" % (name, name, path)))
+    kinds = {"Muffalo": "Things/Pawn/Animal/Muffalo/Muffalo", "Toughspike": "Things/Pawn/Fleshbeast/Toughspike/Toughspike"}     # the second is no beast and is painted
+    defs = [kind(n, p) for n, p in kinds.items()] + [("Core", ET.fromstring("<ThingDef><defName>%s</defName></ThingDef>" % n)) for n in kinds]
+    got: dict = {}
+    V.more(got, SimpleNamespace(load_defs=lambda _tags: defs), {p.lower() + "_south": "x.png" for p in kinds.values()}, set(), lambda e, t: (e.findtext(t) or "").strip())
+    check("the census takes no living beast", [f["names"][0] for f in got.values()] == ["Toughspike"], str(list(got)))
 
 
 def t_an_unknown_name_is_said():
@@ -337,6 +348,27 @@ def t_a_picture_that_looks_the_same_is_not_written_again():
     Image.new("RGBA", (128, 128)).save(b)
     check("the noise of the packing is no change; a spot, an edge that moved and another size are", [*got, M.looks_same(a, b), M.looks_same(ROOM / "none.png", b)] == [True, False, False, False, False], str(got))
 
+    # put_in() itself, on a mod with two pictures that stand; the art ledger is stood in for
+    mod = ROOM / "put"
+    made = {mod / "Textures/Things/Same.png": ROOM / "made_noise.png", mod / "Textures/Things/Spot.png": ROOM / "made_spot.png"}
+    Image.fromarray(noise).save(ROOM / "made_noise.png")
+    Image.fromarray(spot).save(ROOM / "made_spot.png")
+    for dst in made:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(base).save(dst)
+    stood = a.read_bytes()
+    ledger = SimpleNamespace(install_bytes=lambda dst, data, **_: {"status": "installed", "bytes": Path(dst).write_bytes(data)},
+                             retire=lambda p, **_: {"status": "retired", "gone": p.unlink()})
+    was = sys.modules.get("artledger")
+    sys.modules["artledger"] = ledger
+    try:
+        M.put_in(mod, made)
+    finally:
+        sys.modules.pop("artledger") if was is None else sys.modules.update(artledger=was)
+    same, changed = made
+    check("the build leaves the picture that stands when nobody can tell the new one from it", same.read_bytes() == stood)
+    check("the build writes a picture that looks different", changed.read_bytes() == made[changed].read_bytes())
+
 
 def t_a_material_keeps_its_colour():
     import numpy as np
@@ -372,7 +404,7 @@ def t_a_material_keeps_its_colour():
 
 
 def built_mod_check():
-    """build() itself, on one Core thing with a mask and one Biotech thing; the art ledger is stood in for."""
+    """build() itself, on one Core thing with a mask, one Biotech thing and one Anomaly thing with a black line; the art ledger is stood in for."""
     import repaint_mod as M
 
     def thing(pack, name, side, mask=False):
@@ -382,19 +414,24 @@ def built_mod_check():
         f["pics"] = [dict(key=rel.lower(), file=os.path.normpath(picture(path, (20, 30, 107, 99))),
                            mask=os.path.normpath(picture(path + "m", (20, 30, 107, 99), (255, 0, 0))) if mask else None)]
         return f
-    set_up(thing("core", "Stool", "south", mask=True), thing("biotech", "Crib", "north"))
-    for rel, size in (("Stool_south", 640), ("Stool_southm", 512), ("Crib_north", 640)):
-        p = V.WORK / "passed/Things/B" / (rel + ".png")
+    mass = family("c/mass", ("_south",))
+    of_game = "../ludeon.rimworld.anomaly/textures/Things/C/Mass/"
+    mass["pics"] = [dict(key="things/c/mass/large/massc", file=os.path.normpath(picture(of_game + "Large/MassC", (20, 30, 107, 99))), mask=None)]
+    picture(of_game + "Outline_Large/MassC_Outline", (20, 30, 107, 99), (0, 0, 0))
+    set_up(thing("core", "Stool", "south", mask=True), thing("biotech", "Crib", "north"), mass)
+    for rel, size in (("B/Stool_south", 640), ("B/Stool_southm", 512), ("B/Crib_north", 640), ("C/Mass/Large/MassC", 640)):
+        p = V.WORK / "passed/Things" / (rel + ".png")
         p.parent.mkdir(parents=True, exist_ok=True)
         im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         ImageDraw.Draw(im).rectangle((size // 4, size // 4, size * 3 // 4, size * 3 // 4), fill=(200, 150, 90, 255))
         im.save(p)
-    mod, got = ROOM / "built", {}
+    mod, got, seen = ROOM / "built", {}, {}
 
     def put_in(mod_, made):          # read while the made pictures still stand
         for dst, src in made.items():
             with Image.open(src) as im:
                 got[str(dst.relative_to(mod_))] = (im.size, im.convert("RGBA").getchannel("A").point(lambda v: 255 * (v > 110)).getbbox())
+                seen[str(dst.relative_to(mod_))] = im.convert("RGBA").getchannel("A").getextrema()
         return {}
     (ROOM / "none_dropped.txt").write_text("")
     was = M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO
@@ -406,7 +443,10 @@ def built_mod_check():
     finally:
         M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO = was
     check("the build puts a picture of the game into Textures and one of an expansion into that expansion's folder",
-          set(got) == {"Textures/Things/B/Stool_south.png", "Textures/Things/B/Stool_southm.png", "Biotech/Textures/Things/B/Crib_north.png", "Biotech/Textures/Things/B/Crib_south.png"}, str(sorted(got)))
+          set(got) == {"Textures/Things/B/Stool_south.png", "Textures/Things/B/Stool_southm.png", "Biotech/Textures/Things/B/Crib_north.png", "Biotech/Textures/Things/B/Crib_south.png",
+                       "Anomaly/Textures/Things/C/Mass/Large/MassC.png", "Anomaly/Textures/Things/C/Mass/Outline_Large/MassC_Outline.png"}, str(sorted(got)))
+    line = seen.get("Anomaly/Textures/Things/C/Mass/Outline_Large/MassC_Outline.png")
+    check("the build puts a clear picture in the place of the black line of the game", line == (0, 0), str(line))
     size, box = got.get("Textures/Things/B/Stool_south.png", ((0, 0), None))
     check("the built mask has the size of its picture", got.get("Textures/Things/B/Stool_southm.png", (None,))[0] == size, str(got))
     check("the build puts a picture that PUT_RIGHT names into its box", box is not None and box[0] == 0 and abs(box[2] - size[0] // 2) <= 1, "%s %s" % (size, box))
