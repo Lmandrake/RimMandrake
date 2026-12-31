@@ -49,7 +49,7 @@ What is true now, on 2026-12-29. One road, from the burned libraries to a ship t
 - The Testament: when the clan first talks a waking chamber of makers down, one of them stops at the edge of the map, sets down a fresh urn and leaves. It is the only urn written in the player's own time, and it tells what the war children think of the small scavengers who learned to read: gratitude without warmth. Not in the game yet. [DESIGN:11] [DESIGN:409-415]
 - BUILT: the five stages with their counts, the three kinds of piece, the reading station and the work of reading are in the mod. A piece takes about a day, half a day after LANGUAGE, and now and then one counts double. [RESEARCH:48-59] [RESEARCH:119-131] [JOB:56-60] [JOB:113-122]
 - BUILT: four of the stages open a rite, and CARTOGRAPHY opens the quests to the vaults. [RITES:51] [RITES:64] [RITES:77] [RITES:90] [THAW:41]
-- BUILT, and short of the design: no map, trader or quest puts a piece in the world (searched on 2026-12-26); each kind has one text for all its pieces; the pictures are stand-ins; a finished piece sends one plain letter, and no god reacts; the station may stand anywhere, on the ship or off it. [ITEMS:9-17] [JOB:124-130] [STATION:48]
+- BUILT, and short of the design: no map, trader or quest puts a piece in the world (searched on 2026-12-26); each kind has one text for all its pieces; the three pieces have their own pictures and the station still draws a stand-in (2026-12-31); a finished piece sends one plain letter, and no god reacts; the station may stand anywhere, on the ship or off it. [ITEMS:9]
 
 ## The ship's memory: what is whole and what is not
 

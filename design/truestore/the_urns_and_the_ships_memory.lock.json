@@ -12,6 +12,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md"
    ]
+  },
+  {
+   "at": "2026-12-31T09:10:09Z",
+   "changed": [
+    "src/RimUtinni/Antiquities/Defs/ThingDefs_Items/RUT_Antiquities_Items.xml"
+   ]
   }
  ],
  "statements": [
@@ -656,38 +662,12 @@
    }
   },
   {
-   "statement": "BUILT, and short of the design: no map, trader or quest puts a piece in the world (searched on 2026-12-26); each kind has one text for all its pieces; the pictures are stand-ins; a finished piece sends one plain letter, and no god reacts; the station may stand anywhere, on the ship or off it. [ITEMS:9-17] [JOB:124-130] [STATION:48]",
+   "statement": "BUILT, and short of the design: no map, trader or quest puts a piece in the world (searched on 2026-12-26); each kind has one text for all its pieces; the three pieces have their own pictures and the station still draws a stand-in (2026-12-31); a finished piece sends one plain letter, and no god reacts; the station may stand anywhere, on the ship or off it. [ITEMS:9]",
    "sources": {
-    "ITEMS:9-17": {
+    "ITEMS:9": {
      "file": "src/RimUtinni/Antiquities/Defs/ThingDefs_Items/RUT_Antiquities_Items.xml",
      "text": [
-      "  🖼 PLACEHOLDER ART: texPath reuses the vanilla AIPersonaCore texture",
-      "  (already a safe, non-magenta stand-in elsewhere in this repo — see",
-      "  src/RimUtinni/ShipMemory/Defs/ThingDefs_Items/RUT_ShipMemory.xml).",
-      "  The real art + animation is slice 8's Urn Reading Station work; these",
-      "  three items themselves were never scoped for bespoke art in slice 1.",
-      "",
-      "  📜 PLACEHOLDER TEXT: one flavor description per family, not per",
-      "  instance. The combinatorial narrative generator (four-axis grammar,",
-      "  design doc section 4.3) is slice 2 and is not built here — CompAntiquity"
-     ]
-    },
-    "JOB:124-130": {
-     "file": "src/RimUtinni/Antiquities/Source/JobDriver_ExamineAntiquity.cs",
-     "text": [
-      "            // Placeholder letter text -- the Narrator's actual intoned register",
-      "            // (design doc section 2.1) and the per-god integration reactions are",
-      "            // slice 9's job, not this one. This just proves the loop end to end.",
-      "            string label = \"RUT_Antiquity_LetterLabel\".Translate();",
-      "            string keyTextNote = keyText ? \" \" + \"RUT_Antiquity_KeyText\".Translate() : \"\";",
-      "            string text = \"RUT_Antiquity_LetterText\".Translate(pawn.LabelShort, Antiquity.LabelCap, stage.LabelCap) + keyTextNote;",
-      "            Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.PositiveEvent, Antiquity);"
-     ]
-    },
-    "STATION:48": {
-     "file": "src/RimUtinni/Antiquities/Defs/ThingDefs_Buildings/RUT_Antiquities_Buildings.xml",
-     "text": [
-      "    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>"
+      "  Art: each of the three items draws its own picture (Textures/Things/<defName>.png). The graphicData on the"
      ]
     }
    }
