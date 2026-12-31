@@ -5,7 +5,10 @@ design/specs/2026-12-31-clean-sound/boundary.md and the user's ear.
 Each test makes its own sounds with numpy (seeded) and drives the roster's CLI on a throwaway repo. No network, no game.
 Needs ffmpeg, as noise.py does.
 """
+import contextlib
+import io
 import sys
+import tempfile
 import wave
 from pathlib import Path
 
@@ -91,6 +94,30 @@ def t_noise_measure_tells_a_bed_from_a_voice(tmp=None):
             raise AssertionError("silence gave a measurement")
         except noise.NotRead:
             pass
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        bad = d / "bad.wav"
+        bad.write_bytes(b"not audio")
+        missing = d / "missing.wav"
+        voice_wav = wav(d / "voice.wav", cry(3))
+        bed_wav = wav(d / "bed.wav", rumble(5))
+        for p in (bad, missing):
+            try:
+                noise.measure(p)
+                raise AssertionError(f"unreadable file gave a measurement: {p}")
+            except noise.NotRead:
+                pass
+        for args, want_rc, want_text in (
+            ([str(bad)], 3, "NOT READ"),
+            ([str(missing)], 3, "NOT READ"),
+            ([str(voice_wav)], 0, " ok "),
+            ([str(bed_wav)], 1, " OVER "),
+            ([str(bed_wav), str(bad)], 3, "NOT READ"),
+        ):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = noise.main(args)
+            assert rc == want_rc and want_text in buf.getvalue(), (args, rc, buf.getvalue())
 
 
 def t_door_refuses_plain_noise():

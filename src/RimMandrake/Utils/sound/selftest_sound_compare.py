@@ -2,6 +2,8 @@
 """selftest_sound_compare.py: the comparing page and the score of a biome, one test per promise of
 design/specs/2026-12-31-biome-score/boundary.md.
 Each test works in a temp folder with sounds that it makes itself. No network; the unit test uses a stand-in systemctl."""
+import contextlib
+import io
 import json
 import subprocess
 import sys
@@ -26,11 +28,12 @@ def tone(seconds, hz):
     return 0.4 * np.sin(2 * np.pi * hz * np.arange(int(seconds * R)) / R)
 
 
-def make_page(tmp):
+def make_page(tmp, ids=("a",)):
     for name, hz in (("a_old.wav", 200), ("a_new.wav", 400)):
         score.write_wav(tmp / name, tone(0.3, hz))
-    spec = {"title": "T", "intro": "i", "rows": [{"id": "a", "name": "A", "says": "s", "old": {"file": "a_old.wav", "label": "old"},
-                                                  "new": {"file": "a_new.wav", "label": "new"}}]}
+    rows = [{"id": rid, "name": rid.upper(), "says": "s", "old": {"file": "a_old.wav", "label": "old"},
+             "new": {"file": "a_new.wav", "label": "new"}} for rid in ids]
+    spec = {"title": "T", "intro": "i", "rows": rows}
     (tmp / "spec.json").write_text(json.dumps(spec))
     assert compare_page.build(tmp / "spec.json", tmp / "page", port=0) == 0
     return tmp / "page"
@@ -67,7 +70,7 @@ class Served:
 
 def t_page_serves_and_saves_each_click():
     with tempfile.TemporaryDirectory() as t:
-        dest = make_page(Path(t))
+        dest = make_page(Path(t), ids=("a", "z"))
         s = Served(dest)        # the copy in the folder serves it, with no other file of the repo
         try:
             assert s.get("/")[0] == 200 and b"better" in s.get("/")[1]
@@ -89,6 +92,18 @@ def t_page_serves_and_saves_each_click():
             assert s.post({"id": "a", "answer": "worse"}, ctype="text/plain") == 400
             assert s.get("/answers.json")[0] == 404 and s.get("/compare_page.py")[0] == 404
             assert json.loads((dest / "answers.json").read_text())["a"]["answer"] == "better", "a refused post changed the answer"
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                assert compare_page.main(["answers", str(dest)]) == 0
+            out = buf.getvalue()
+            assert "a: better " in out and "| much" in out and "z: NOT ANSWERED" in out and "answers: 1 of 2" in out, out
+            # a row with only a note and no answer is not counted as answered
+            assert s.post({"id": "z", "answer": "", "note": "later"}) == 200
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                assert compare_page.main(["answers", str(dest)]) == 0
+            out = buf.getvalue()
+            assert "z: no answer " in out and "| later" in out and "answers: 1 of 2" in out, out
         finally:
             s.stop()
 
@@ -181,6 +196,22 @@ def t_score_finds_the_single_sounds():
             raise AssertionError("a missing file was read")
         except score.NotRead:
             pass
+        # a performance does not play the same cut twice in a row across shuffle-bag refills
+        times = [1.0 + i for i in range(16)]
+        freqs = np.fft.rfftfreq(int(0.4 * R), 1 / R)
+        for seed in (1, 2, 3):
+            sc = small_score(t)
+            sc["seconds"], sc["seed"], sc["hush"] = 18, seed, []
+            sc["parts"] = [{"name": "two", "role": "single", "source": "s", "cuts": [[2.0, 2.4], [5.0, 5.4]],
+                            "at": times, "clean": 0, "pan": 0, "speed": 1.0}]
+            out, _ = score.render(sc, t)
+            picked = []
+            for at in times:
+                seg = out[int(at * R):int(at * R) + int(0.4 * R), 0]
+                peak_hz = float(freqs[np.argmax(np.abs(np.fft.rfft(seg)))])
+                picked.append(0 if abs(peak_hz - 900) < abs(peak_hz - 1400) else 1)
+            assert len(set(picked)) == 2, (seed, picked)
+            assert all(a != b for a, b in zip(picked, picked[1:])), f"seed {seed}: same cut played twice in a row: {picked}"
 
 
 def t_clean_takes_the_background_out():

@@ -241,12 +241,15 @@ def render(score, sources_dir, parts_dir=None):
             while t < score["seconds"]:
                 times.append(t)
                 t += rng.uniform(*p["every"])
-        order = []
+        order, last = [], None
         for t in times:
             if not order:           # every cut once before any cut again, as the game avoids the sound it just played
                 order = list(range(len(cuts)))
                 rng.shuffle(order)
-            c = respeed(cuts[order.pop()], _pick(p.get("speed", 1.0), rng))
+                if len(order) > 1 and order[-1] == last:
+                    order[0], order[-1] = order[-1], order[0]
+            last = order.pop()
+            c = respeed(cuts[last], _pick(p.get("speed", 1.0), rng))
             _place(mix, c, t, _pick(p.get("gain_db", -10), rng), _pick(p.get("pan", [-0.7, 0.7]), rng))
             log.append((round(t, 2), p["name"]))
     env = np.ones(n)
