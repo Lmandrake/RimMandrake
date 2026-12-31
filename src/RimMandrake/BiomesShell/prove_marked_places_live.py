@@ -17,7 +17,6 @@ The pictures need a game that draws: before the flight, after the flight, the le
 Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no game, no save, a ship that cannot fly).
 """
 import argparse
-import csv
 import json
 import math
 import os
@@ -31,10 +30,7 @@ RM = os.path.dirname(HERE)
 UTILS = os.path.join(RM, "Utils")
 sys.path[:0] = [os.path.join(UTILS, "maptable"), UTILS, os.path.join(RM, "bridgetools"), os.path.join(RM, "EnvironmentalHazards"), HERE]
 
-PLAN = os.path.join(os.path.dirname(os.path.dirname(RM)), "design", "specs", "2026-12-30-marks-and-landforms")
 PLACES, STOCK, SETTINGS = ("RimMandrake.Biomes." + n for n in ("RM_KnownPlaces", "RM_PlaceStock", "RM_BiomesSettings"))
-OWN = {"Uplink": "RM_Landmark_Uplink", "Junk field": "RM_Landmark_JunkField", "Rich lode": "RM_Landmark_RichLode", "Giant bones": "RM_Landmark_GiantBones",
-       "Old harbor": "RM_Landmark_IslandHarbor"}       # where the plan names no landmark
 HOP = (6.0, 9.5)          # tiles: the small ship of the proof reaches 10
 LOAD_S = 600              # danger: a save that never loads holds the command. The longest measured load is 40 s.
 FLIGHT_STEPS = 400        # danger: a ship that never arrives holds the command. A hop of 10 tiles takes 29 steps of 30 ticks.
@@ -87,6 +83,7 @@ def main():
     import numpy as np
     import game as G
     import prove_arrival_letter as Ship
+    import stamp as stamping
     import worldgeom
     G.use_game(a.game)
     rows, folder = [], os.path.abspath(a.pictures) if a.pictures else None
@@ -170,21 +167,8 @@ def main():
 
             def stamp():
                 """The marks of the plan and no other, in memory: what the last paint of the planet will do."""
-                with open(os.path.join(PLAN, "table.csv"), encoding="utf-8") as fh:
-                    marks = {(r["type"], r["kind"]) for r in csv.DictReader(fh) if r["class"] == "CALLED OUT"}
-                plan = {}
-                with open(os.path.join(PLAN, "called_out_tiles.csv"), encoding="utf-8") as fh:
-                    for r in csv.DictReader(fh):
-                        plan.setdefault(int(r["tile"]), []).append(r)
-                tiles = g.tiles(sorted(set(places()) | set(plan)))
-                for i, t in tiles.items():
-                    t.mutators = [m for m in t.mutators if ("mutator", m) not in marks]
-                    if i in plan or t.landmark and ("landmark", t.landmark[0]) in marks:
-                        t.landmark = None
-                    for r in plan.get(i, []):
-                        t.mutators += [m for m in r["mutators"].split(";") if m not in t.mutators]
-                        if t.landmark is None or r["landmark"]:
-                            t.landmark = (r["landmark"] or OWN[r["idea"]], r["name"], False)
+                marks, plan = stamping.plan_of(stamping.PLAN)
+                tiles = stamping.stamp(g.tiles(sorted(set(places()) | set(plan))), marks, plan)
                 g.call("jawa/world_state_put", lines="\n".join(t.line() for t in tiles.values()))      # no file: a game may run on another machine
                 ask("Refresh")
                 return plan

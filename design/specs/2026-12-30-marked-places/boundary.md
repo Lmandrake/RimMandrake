@@ -7,7 +7,9 @@ Data: `src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/` (14 of the 16 kinds, f
 `src/RimStarWars/SWBestiary/Defs/DonorPackPort/RSW_SarlaccMarks.xml`.
 Signs: `design/specs/2026-12-30-marked-places/signs.py` draws the ten pictures `World/RM_Marks/*.png` of Terminal Biomes.
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_marked_places.py`.
-Live proof: `python3 src/RimMandrake/BiomesShell/prove_marked_places_live.py` (the caller holds a game with a picture).
+Live proofs (the caller holds a game with a picture): `python3 src/RimMandrake/BiomesShell/prove_marked_places_live.py` for the rules, the finds and the
+strip; `python3 src/RimMandrake/BiomesShell/prove_place_signs_live.py` for the signs from afar and close by.
+The marks on the planet: `src/RimMandrake/Utils/maptable/stamp.py` writes the plan's marks as a list of edits; `selftest_stamp.py` beside it holds the list.
 The plan of the kinds and of the 275 marks: `design/specs/2026-12-30-marks-and-landforms/PLAN.md`.
 
 The user by card, 2026-12-30: "Famous ones shown, the rest found by flying over them or landing near them both. You should be able to look out the
@@ -31,6 +33,32 @@ sign stays, marked as spent".
 - **Spent.** When a map is made at a marked place, the game counts what the place gives. When the map goes, it counts again. A place is spent when each of
   its kinds that can be spent is stripped. Then its giving mutators leave the tile, so that a second landing is not a full store again, and the
   sign, the name and the landmark stay.
+
+## The signs from afar
+
+The whole globe is a picture first. So the higher the camera, the farther apart the signs stand:
+
+- **One sign for its neighbours.** Signs of one family (and of one state, known or spent) that would stand nearer than the gap become one: one of them
+  stays, on its own tile, and the others wait. The gap is 0.088 of the height of the window on the whole globe, falls as the camera comes down, and is 0
+  from the height 170 down. There each known place has its own sign.
+- **Each sign has one height.** `RM_KnownPlacesKernel.Part` works out once, from the places alone, the gap at which each sign parts from the others: the sign
+  farthest from all that stand already comes next. So a lower camera only adds signs, and nothing jumps while the globe turns.
+- **Small signs give way.** A sign of another family stands at least 0.027 of the window away, and a settlement counts as a sign that is there already, so
+  a family shows from afar beside a town and not under its seal. A seal that is pushed over a sign from afar takes its place; close by the sign steps aside.
+- **The rim.** Ground that is seen from the side has room for fewer signs, so they thin out toward the rim of the planet.
+- **Under the mouse** a sign that stands for others says how many more lie near. A click selects the tile of the sign.
+- A sign is 24 points wide close by and 15 on the whole globe, in a window up to 768 high; it grows with a taller window, like the seals.
+- The slider "Fewer signs from afar" (`placesThin`, 1) multiplies the gap; at 0 each sign stands at every height.
+
+**What crowded the globe on 2026-12-30.** Two causes, measured on the planet of that day (`ASHKARR_RULES_2_2026-12-30`):
+
+| | tiles with a mark of the 16 kinds | known on day one |
+|---|---|---|
+| the planet as it was | 2,175 | 520, of them 242 famous (213 oases) and 278 by a road of the day side; 52 stand where the plan has a mark |
+| the plan on that planet | 272 | 86 |
+
+The mod shows what the planet carries, and no stamp had put the plan on the planet: the old marks of the world stood there. `stamp.py` takes them off and puts
+the plan's own. The second cause was the drawing: each known place had its sign at every height.
 
 ## The two distances
 
@@ -74,9 +102,11 @@ themselves. Both are sliders.
 
 ## ACCEPTS
 
-- Mod Settings of Baroque Biomes, section "Marked places": `placesShowAll` (off), `placesFlightReach` (5 tiles), `placesStandReach` (3 tiles), `placesSigns` (on).
+- Mod Settings of Baroque Biomes, section "Marked places": `placesShowAll` (off), `placesFlightReach` (5 tiles), `placesStandReach` (3 tiles), `placesSigns` (on),
+  `placesThin` (1).
 - `jawa/static_call` on `RimMandrake.Biomes.RM_KnownPlaces`: `Info`, `List` (each place: tile, state, reason, kind, name), `Shows`
   (what one tile tells the player), `Refresh` (after a direct write to the planet). On `RM_PlaceStock`: `Stock` (the count of the current map).
+  On `RM_PlaceSigns`: `View` (the signs of the last frame: tile, place on the screen, how many each stands for, family, title), `Thin` (the slider for this session).
 - A name: `Landmark.name` of the tile. Kinds that had no landmark have one now: `RM_Landmark_Uplink`, `RM_Landmark_JunkField`, `RM_Landmark_RichLode`,
   `RM_Landmark_GiantBones`, and `RM_Landmark_IslandHarbor` for a harbor with no bay. No world generation places them. A place with no landmark shows the name of its kind.
 
@@ -99,10 +129,17 @@ themselves. Both are sliders.
 - **all-shown.** The switch makes each place known and writes nothing to the save.
 - **signs-ship.** Ten pictures, five families, known and spent. A sign steps aside for the seal, town or hologram of a settlement
   (`../2026-12-30-world-map-settlements/boundary.md`, promise signs-beside-the-seals).
+- **few-from-afar.** At each gap no two signs of one family stand nearer than the gap, each sign that waits has one that stands for it within the gap (or a
+  settlement or a sign of another family in its place), and no sign that stands goes on the way down.
+- **each-has-its-own-close-by.** From the height 170 down each known place has its sign, its name and its click.
+- **signs-ask-the-rules.** The drawing asks the kernel; the slider multiplies the gap; a sign that cannot be seen takes no click.
+- **only-the-plan-stands** (`selftest_stamp.py`). After the stamp each mark of the 16 kinds is one that `build.py` placed on that planet, with its name; no
+  other field of a tile changes.
 - **dll-built-from-source.**
-- Live: **unknown-tells-nothing**, **flight-finds**, **caravan-finds**, **stripped-is-spent**, **left-full-stays-known**, **survives-a-save**, **show-all**.
+- Live: **unknown-tells-nothing**, **flight-finds**, **caravan-finds**, **stripped-is-spent**, **left-full-stays-known**, **survives-a-save**, **show-all**; **parts-on-the-way**, **click-finds-it**.
 
 ## COST
 
 The list of places is made once for each world and again when a landmark or a mutator changes: one pass over the tiles. A find costs one redraw of the
-planet at the end of the flight. The signs cost one picture for each known place on the near side of the globe.
+planet at the end of the flight. The signs cost one picture for each sign that stands. Which
+signs part at which gap is worked out again only when a place is found, stripped or painted, or a settlement comes or goes.

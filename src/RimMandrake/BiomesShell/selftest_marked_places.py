@@ -64,6 +64,11 @@ static class P {
       if (c[0] == "gives") Console.WriteLine(RM_KnownPlacesKernel.StillGives(c[1] == "1", c[2] == "1", c[3] == "1", c[4] == "1"));
       if (c[0] == "left") Console.WriteLine(RM_KnownPlacesKernel.Left(M(c[1]), M(c[2]), n => n == "Gold" ? 10.0 : 1.0).ToString("R", CultureInfo.InvariantCulture));
       if (c[0] == "strip") Console.WriteLine(RM_KnownPlacesKernel.Stripped(c[1] == "-" ? new List<double[]>() : c[1].Split(',').Select(x => x.Split(':').Select(D).ToArray()).ToList())?.ToString() ?? "None");
+      if (c[0] == "part") Console.WriteLine(string.Join(",", RM_KnownPlacesKernel.Part(c[1].Split('/').Select(x => V(x.Split(','), 0)).ToList(), c[2].Split(','),
+          c[3] == "-" ? new List<double[]>() : c[3].Split('/').Select(x => V(x.Split(','), 0)).ToList()).Select(x => x.ToString("R", CultureInfo.InvariantCulture))));
+      if (c[0] == "reach") Console.WriteLine(RM_KnownPlacesKernel.Reach(D(c[1]), 100.0, 0.17632698).ToString("R", CultureInfo.InvariantCulture));
+      if (c[0] == "shows") Console.WriteLine(RM_KnownPlacesKernel.Shows(D(c[1]), D(c[2]), D(c[3])).ToString("R", CultureInfo.InvariantCulture));
+      if (c[0] == "way") Console.WriteLine(RM_KnownPlacesKernel.GivesWay(D(c[1]), D(c[2])).ToString("R", CultureInfo.InvariantCulture));
       if (c[0] == "spent") Console.WriteLine(RM_KnownPlacesKernel.Spent(c[1].Select(x => x == 'n' ? (bool?)null : x == 'y').ToList()));
     }
   }
@@ -136,9 +141,29 @@ def questions():
     q += ["stays " + s[0] for s in stays]
     gives = list(itertools.product((0, 1), repeat=4))       # a way down, somebody has gone in, it can be hacked, it is hacked
     q += ["gives %d %d %d %d" % g for g in gives]
+    q += ["part %s %s %s" % ("/".join(",".join("%r" % x for x in v) for v in at), ",".join(fam), "/".join(",".join("%r" % x for x in v) for v in towns) or "-") for at, fam, towns in GROUNDS]
+    q += ["reach %r" % h for h in HEIGHTS] + ["shows %r %r %r" % s for s in SHOWS] + ["way %r %r" % w for w in WAYS]
     return q, paths, roads, states, lefts, strips, spents, stays, gives
 
 
+def grounds():
+    """Three planets of known places (direction, family) with settlements: a carpet of one family as the planet of 2026-12-30 carried it, places all over,
+    and one with no settlement."""
+    r = random.Random(7)
+    ball = lambda n: [unit(tuple(r.gauss(0, 1) for _ in range(3))) for _ in range(n)]
+    row = lambda v, east, up: unit((v[0], v[1] + east * TILE, v[2] + up * TILE))
+    carpet = [row((1.0, 0.0, 0.0), i, j) for i in range(10) for j in range(10)]
+    some = ball(120)
+    return [(carpet + ball(40), ["Oasis"] * 100 + [r.choice(("Land", "Maw", "Oasis")) for _ in range(40)], ball(30)),
+            (some, [r.choice(("Land", "Maw", "Oasis", "Vent", "OldWorks", "Land_Spent")) for _ in some], ball(96) + [some[5]]),
+            (ball(25), ["Land"] * 25, [])]
+
+
+TILE = math.radians(1.4752)      # from one tile to the next
+GROUNDS = grounds()
+HEIGHTS = [125, 128, 150, 170, 171, 200, 230, 260, 300, 340, 420, 620, 900, 1100]
+SHOWS = [(0.5, 0.0, 0.2), (0.0, 0.0, 1.0), (0.16, 0.16, 1.0), (0.10, 0.16, 1.0), (0.19, 0.16, 1.0), (0.19, 0.16, 0.8), (0.50, 0.16, 0.45), (1e9, 0.16, 0.2), (0.4, 0.16, 0.0)]
+WAYS = [(5.0, 0.0), (0.0, 0.1), (0.3, 0.1), (0.8, 0.1), (2.0, 0.1)]
 Q, PATHS, ROADS, STATES, LEFTS, STRIPS, SPENTS, STAYS, GIVES = questions()
 
 
@@ -153,7 +178,7 @@ def run(f, dotnet, where):
             raise RuntimeError("dotnet %s exited %d: %s" % (cmd[0][:5], r.returncode, (r.stdout + r.stderr)[-1500:]))
     rows = r.stdout.replace("\r", "").split()
     out, i = [], 0
-    for n in (len(PATHS), len(ROADS), len(STATES), len(LEFTS), len(STRIPS), len(SPENTS), len(STAYS), len(GIVES)):
+    for n in (len(PATHS), len(ROADS), len(STATES), len(LEFTS), len(STRIPS), len(SPENTS), len(STAYS), len(GIVES), len(GROUNDS), len(HEIGHTS), len(SHOWS), len(WAYS)):
         out.append(rows[i:i + n])
         i += n
     if i != len(rows):
@@ -191,6 +216,64 @@ def t_a_way_down_gives_until_entered(o):
         want = not entered if portal else not (hackable and hacked)
         if s != str(bool(want)):
             bad.append("still gives is %s for portal=%d entered=%d hackable=%d hacked=%d" % (s, portal, entered, hackable, hacked))
+    return bad
+
+
+def t_few_from_afar(o):
+    """The page's rule, measured on the answers: which signs stand at a reach, and how near they are. Not the arithmetic of the kernel."""
+    bad = []
+    for g, (text, (at, fam, towns)) in enumerate(zip(o[8], GROUNDS)):
+        part = [float(x) for x in text.split(",")]
+        last = None
+        for reach in (0.3, 0.16, 0.08, 0.04, 0.02, 0.005):
+            up = [i for i in range(len(at)) if part[i] >= reach]
+            if last is not None and not last <= set(up):
+                bad.append("planet %d: at the reach %.3f a sign goes that stood higher up" % (g, reach))
+            last = set(up)
+            for n, i in enumerate(up):
+                for j in up[:n]:
+                    if math.dist(at[i], at[j]) < reach / (1.0 if fam[i] == fam[j] else 3.3) - 1e-9:
+                        bad.append("planet %d: two signs stand %.3f apart at the reach %.3f" % (g, math.dist(at[i], at[j]), reach))
+                if any(math.dist(at[i], t) < reach / 2.7 - 1e-9 for t in towns):
+                    bad.append("planet %d: a sign stands at a settlement at the reach %.3f" % (g, reach))
+            for i in set(range(len(at))) - last:
+                if not any(math.dist(at[i], at[j]) < reach / (1.0 if fam[i] == fam[j] else 3.1) for j in up) and not any(math.dist(at[i], t) < reach / 2.5 for t in towns):
+                    bad.append("planet %d: at the reach %.3f a sign is left out with none that stands for it" % (g, reach))
+        carpet = sum(part[i] >= float(o[9][HEIGHTS.index(620)]) for i in range(100)) if g == 0 else 0
+        if carpet > 6:
+            bad.append("a carpet of 100 oases shows %d signs on the whole globe" % carpet)
+    return sorted(set(bad))[:8]
+
+
+def t_each_has_its_own_close_by(o):
+    reach = dict(zip(HEIGHTS, map(float, o[9])))
+    bad = ["at the height %d the reach is %s: a known place can be without its sign" % (h, reach[h]) for h in (125, 128, 150, 170) if reach[h] != 0.0]
+    bad += ["the reach falls from the height %d to %d: a sign would go on the way down" % (b, a) for a, b in zip(HEIGHTS, HEIGHTS[1:]) if reach[b] < reach[a]]
+    gap = reach[620] * 100 / (620 - 100) / (2 * 0.17632698)      # back to a share of the height of the screen
+    if not 0.07 < gap < 0.12:
+        bad.append("on the whole globe two signs of one family stand %.3f of the height of the screen apart" % gap)
+    want = (1, 1, 0, 0, 1, 0, 1, 1, 0)      # close by all; at its own reach not yet; seen from the side only when it stands farther apart; none at the rim
+    bad += ["the sign %s shows %s, not %d" % (s, x, w) for s, x, w in zip(SHOWS, o[10], want) if not abs(float(x) - w) <= 1e-6]
+    return bad + ["a sign pushed %s of its widths aside shows %s, not %d" % (s, x, w) for s, x, w in zip(WAYS, o[11], (1, 1, 1, 0, 0)) if not abs(float(x) - w) <= 1e-6]
+
+
+def t_signs_ask_the_rules(f):
+    s, bad = f[SIGN], []
+    for text, why in (("RM_BiomesSettings.placesThin * (float)RM_KnownPlacesKernel.Reach(height, pl.Radius,", "the reach does not follow the height of the camera and the slider"),
+                      ("RM_KnownPlacesKernel.Shows(parts[i], lastReach, Vector3.Dot(ground.normalized, (from - ground).normalized))", "a sign does not ask whether it stands here"),
+                      ("shows *= RM_KnownPlacesKernel.GivesWay((c - tile).magnitude / size, lastReach);", "a sign that a seal pushes far aside stays"),
+                      ("bool over = free && shows > 0.5 && r.Contains(mouse);", "a sign that cannot be seen takes the click"),
+                      ("if (now == partsFor) return;", "the parts are worked out in each frame"),
+                      ("unchecked { now = ((now * 31 + p.tile.tileId) * 31 + p.kind.order) * 31 + (int)s; }", "a place that is found or stripped does not change the signs"),
+                      ("finally { GUI.color = was; }", "the interface keeps the colour of a sign")):
+        if text not in s:
+            bad.append(why)
+    m = f[MOD]
+    if "public const float DefaultThin = 1f;" not in m or 'Scribe_Values.Look(ref placesThin, "placesThin", DefaultThin);' not in m or m.count("RM_BiomesSettings.placesThin = ") != 2:
+        bad.append("the slider of the signs is not saved, drawn and reset with one default")
+    words = "".join(f["defs"].values())
+    if "<oneMore>" not in words or "<more>This sign stands for {0} " not in words:
+        bad.append("the sign that stands for others does not say so")
     return bad
 
 
@@ -441,6 +524,16 @@ KERNEL_MUTANTS = (  # (the check that must go red, old, new)
     (t_spent_by_its_gift, "if (k == false) return false", "if (k == true) return true"),
     (t_spent_only_where_it_was_stripped, "if (landmarkKind != null && !landmarkKind.Equals(was)) return false;", ""),
     (t_spent_only_where_it_was_stripped, "!k.Equals(was) && !neverSpent(k)", "false"),
+    (t_few_from_afar, "near[i] > near[next]", "near[i] < near[next]"),
+    (t_few_from_afar, "family[i] == family[next] ? 1.0 : OtherFamily", "1.0"),
+    (t_few_from_afar, "OtherFamily = 3.2, Town = 2.6", "OtherFamily = 6.0, Town = 2.6"),
+    (t_few_from_afar, "Chord(at[i], t) * Town", "Chord(at[i], t) * 9.0"),
+    (t_few_from_afar, "part[next] = near[next];", "part[next] = 1.0;"),
+    (t_each_has_its_own_close_by, "CloseUp = 170.0", "CloseUp = 100.0"),
+    (t_each_has_its_own_close_by, "FarGap = 0.088", "FarGap = 0.03"),
+    (t_each_has_its_own_close_by, "reach <= 0.0 ? 1.0 : facing", "facing"),
+    (t_each_has_its_own_close_by, "part * facing / reach", "part / reach"),
+    (t_each_has_its_own_close_by, "reach <= 0.0 ? 1.0 : 1.0 - Smooth", "1.0 - Smooth"),
     (t_a_way_down_gives_until_entered, "portal ? !entered : !hackable || !hacked", "hackable ? !hacked : !portal || !entered"),
 )
 K = "src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/RM_MarkedPlaces.xml"
@@ -456,6 +549,10 @@ DEF_MUTANTS = (
     (VENTS, "RimMandrake.Biomes.RM_MarkedAs", "RimMandrake.Biomes.RM_MarkedOff"),
 )
 GAME_MUTANTS = (
+    (t_signs_ask_the_rules, SIGN, "RM_BiomesSettings.placesThin * ", ""),
+    (t_signs_ask_the_rules, SIGN, "shows > 0.5 && ", ""),
+    (t_signs_ask_the_rules, SIGN, "* 31 + (int)s; }", "; }"),
+    (t_signs_ask_the_rules, MOD, "DefaultThin = 1f", "DefaultThin = 0f"),
     (t_counts_what_it_gives, STOCK, "t.def.graphicData.Linked", "t.def.IsWall"),
     (t_one_reader, LOOKS, "RM_KnownPlaces.ShownAll(Find.World.landmarks)", "Find.World.landmarks.landmarks"),
     (t_one_reader, PEAKS, "RM_KnownPlaces.ShownLandmark(tile) != null", "tile.Landmark != null"),
@@ -487,8 +584,9 @@ def main():
     where = tempfile.mkdtemp(prefix="markedplaces_", dir=scratch)
     f["art"] = signs_folder(where)
     bad = []
-    on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered)
-    on_text = (t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship,
+    on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered,
+                 t_few_from_afar, t_each_has_its_own_close_by)
+    on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship,
                t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped)
     try:
         o = run(f, dotnet, where)

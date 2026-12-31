@@ -152,6 +152,8 @@ namespace RimMandrake.Biomes
         public static bool placesSigns = true;
         public static float placesFlightReach = DefaultFlightReach;
         public static float placesStandReach = DefaultStandReach;
+        public const float DefaultThin = 1f;                     // how much the signs thin out from afar; 0: each sign at every height
+        public static float placesThin = DefaultThin;
 
         /// <summary>The planet-look block back to its shipped values (the defaults in the field initialisers above).</summary>
         public static void ResetWorldLook()
@@ -207,6 +209,7 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref placesSigns, "placesSigns", true);
             Scribe_Values.Look(ref placesFlightReach, "placesFlightReach", DefaultFlightReach);
             Scribe_Values.Look(ref placesStandReach, "placesStandReach", DefaultStandReach);
+            Scribe_Values.Look(ref placesThin, "placesThin", DefaultThin);
             Scribe_Values.Look(ref canopyEnabled, "canopyEnabled", true);
             Scribe_Values.Look(ref canopyThresholdPx, "canopyThresholdPx", CanopyMath.DefaultThresholdPx);
             Scribe_Values.Look(ref canopyFadePx, "canopyFadePx", CanopyMath.DefaultFadePx);
@@ -462,6 +465,11 @@ namespace RimMandrake.Biomes
                 list.CheckboxLabeled("Signs on the world map", ref RM_BiomesSettings.placesSigns,
                     "A small sign on each place that the clan knows, in one of five kinds: old works, water, land, a living or dead maw, and a vent. A place that the clan has "
                     + "stripped keeps its sign in a faded form.\n\nOff: no signs. The painted ground and the text of the tile stay.\n\nDefault: on. Takes effect at once.");
+                RM_BiomesSettings.placesThin = Mathf.Round(list.SliderLabeled("    Fewer signs from afar: "
+                    + RM_BiomesSettings.placesThin.ToStringPercent() + " (default " + RM_BiomesSettings.DefaultThin.ToStringPercent() + ")",
+                    RM_BiomesSettings.placesThin, 0f, 2f, 0.5f,
+                    "From far above, one sign stands for its neighbours of the same kind and gives way to the seal of a town. As the camera comes down each sign parts from "
+                    + "the others, and close by every known place has its own.\n\n0%: every sign at every height.\n\nTakes effect at once.") * 20f) / 20f;
                 RM_BiomesSettings.placesFlightReach = Mathf.Round(list.SliderLabeled("    Seen from the ship in flight: "
                     + RM_BiomesSettings.placesFlightReach.ToString("0") + " tiles (default " + RM_BiomesSettings.DefaultFlightReach.ToString("0") + ")",
                     RM_BiomesSettings.placesFlightReach, 0f, 15f, 0.5f,
@@ -476,6 +484,7 @@ namespace RimMandrake.Biomes
                     RM_BiomesSettings.placesSigns = true;
                     RM_BiomesSettings.placesFlightReach = RM_BiomesSettings.DefaultFlightReach;
                     RM_BiomesSettings.placesStandReach = RM_BiomesSettings.DefaultStandReach;
+                    RM_BiomesSettings.placesThin = RM_BiomesSettings.DefaultThin;
                 });
                 list.GapLine();
             }

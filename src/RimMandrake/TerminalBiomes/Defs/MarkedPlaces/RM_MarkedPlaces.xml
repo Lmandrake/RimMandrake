@@ -179,6 +179,8 @@
     <stripped>The clan has stripped {0} bare and marks it as spent.</stripped>
     <state>Marked place</state>
     <stateSpent>The clan has stripped it bare</stateSpent>
+    <oneMore>This sign stands for one more place near it. Come closer to see both.</oneMore>
+    <more>This sign stands for {0} more places near it. Come closer to see each one.</more>
   </RimMandrake.Biomes.RM_FoundPlacesDef>
 
   <!-- ===== four kinds that had no landmark, and a harbor with no bay (the game's own asks for one), so that each place can carry a name. No world generation places them (commonality 0). ===== -->

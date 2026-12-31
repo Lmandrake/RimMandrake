@@ -366,7 +366,8 @@ each called-out mark gets one.
    the landing's letter tells of them. `HOW_TO_FOLD.md` in this folder tells a builder how to state them. The first biome is the
    Stillsand (old water; more or less life). Its broken rock and caves cannot fold: its own generator clears every rock but the one
    island. Read in a game by `src/RimMandrake/EnvironmentalHazards/prove_folded_finds_live.py`.
-3. **The stamp.** At the last paint, the Map Table applies `called_out_tiles.csv` and `landform_tiles.csv` of the painted
+3. **The stamp.** DONE for the called-out marks: `src/RimMandrake/Utils/maptable/stamp.py` runs `build.py` on the painted planet and writes the marks as a list
+   for `maptable replay`; the list for `ASHKARR_RULES_2_2026-12-30` is `world/map_table/marks_on_rules_2.jsonl`. The islands and the landforms wait for the last paint. At the last paint, the Map Table applies `called_out_tiles.csv` and `landform_tiles.csv` of the painted
    planet as one edit list, with each mark's name, after it has applied `islands.csv`, and takes off every landmark and mutator that the plan does not place.
 4. **A check that stays.** A landmark stands only on a tile that holds every mutator that its def requires. The Map Table's
    promises (`src/RimMandrake/Utils/maptable/promises.py`) are the place for it.

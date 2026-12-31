@@ -79,5 +79,56 @@ namespace RimMandrake.Biomes
             foreach (bool? k in kinds) if (k == false) return false;
             return true;
         }
+
+        // ---------------------------------------------------------------- the signs from afar
+        public const double CloseUp = 170.0, WholeGlobe = 340.0;      // heights of the camera; the planet has the radius 100 and the lowest camera is 125
+        public const double FarGap = 0.088;                           // of the height of the screen: how far two signs of one family stand apart on the whole globe
+        public const double OtherFamily = 3.2, Town = 2.6;            // a sign of another family, and a settlement, may stand so many times closer
+
+        static double Smooth(double x) { x = Math.Max(0.0, Math.Min(1.0, x)); return x * x * (3.0 - 2.0 * x); }
+
+        /// <summary>The gap between two signs of one family on the ground, as a chord on a planet of radius 1. 0 close by: there every sign stands.</summary>
+        public static double Reach(double height, double radius, double halfTan) =>
+            FarGap * Smooth((height - CloseUp) / (WholeGlobe - CloseUp)) * 2.0 * halfTan * (height - radius) / radius;
+
+        /// <summary>For each sign the reach at which it parts from its neighbours; it stands while the reach is smaller. The sign that is farthest from
+        /// all that stand already comes next, so that a lower camera only adds signs, and each sign that is left out has one that stands within the reach.
+        /// It hangs on the places alone, not on the view: nothing jumps while the globe turns. Of two that are as far the first of the list comes first.</summary>
+        public static double[] Part(IList<double[]> at, IList<string> family, IList<double[]> towns)
+        {
+            int n = at.Count;
+            var near = new double[n];
+            var part = new double[n];
+            var stands = new bool[n];
+            for (int i = 0; i < n; i++)
+            {
+                near[i] = double.PositiveInfinity;
+                foreach (double[] t in towns) near[i] = Math.Min(near[i], Chord(at[i], t) * Town);
+            }
+            for (int k = 0; k < n; k++)
+            {
+                int next = -1;
+                for (int i = 0; i < n; i++) if (!stands[i] && (next < 0 || near[i] > near[next])) next = i;
+                stands[next] = true;
+                part[next] = near[next];
+                for (int i = 0; i < n; i++)
+                    if (!stands[i]) near[i] = Math.Min(near[i], Chord(at[i], at[next]) * (family[i] == family[next] ? 1.0 : OtherFamily));
+            }
+            return part;
+        }
+
+        static double Chord(double[] a, double[] b)
+        {
+            double x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+            return Math.Sqrt(x * x + y * y + z * z);
+        }
+
+        /// <summary>How much of a sign shows, 0 to 1. facing: 1 where the ground looks at the camera, 0 at the rim, where the ground is seen from the side
+        /// and the signs would crowd.</summary>
+        public static double Shows(double part, double reach, double facing) =>
+            reach <= 0.0 ? 1.0 : facing <= 0.0 ? 0.0 : Smooth((part * facing / reach - 1.0) / 0.15);
+
+        /// <summary>What is left of a sign that a seal has pushed aside by so many of its own widths. Close by it only steps aside; from afar it gives way.</summary>
+        public static double GivesWay(double pushed, double reach) => reach <= 0.0 ? 1.0 : 1.0 - Smooth((pushed - 0.3) / 0.5);
     }
 }

@@ -92,10 +92,11 @@ namespace RimMandrake.Biomes
         public override void FinalizeInit(bool fromLoad) => PlanetChanged();
 
         public static void PlanetChanged() => changes++;
+        public static int Version => changes;
 
         static PlanetLayer Ground => Find.WorldGrid?.Surface;
 
-        static double[] Direction(Vector3 v)
+        public static double[] Direction(Vector3 v)
         {
             double l = Math.Sqrt((double)v.x * v.x + (double)v.y * v.y + (double)v.z * v.z);
             return new[] { v.x / l, v.y / l, v.z / l };
@@ -468,7 +469,7 @@ namespace RimMandrake.Biomes
     public class RM_FoundPlacesDef : Def
     {
         public LetterDef letter;
-        [MustTranslate] public string one, many, fromWindows, fromGround, stripped, state, stateSpent;
+        [MustTranslate] public string one, many, fromWindows, fromGround, stripped, state, stateSpent, oneMore, more;
         [MustTranslate] public string jump;
     }
 
