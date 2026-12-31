@@ -948,7 +948,8 @@ SIGN_IN = "https://claude.ai/login"
 CHROME_STATE = "/mnt/c/Users/*/AppData/Local/Google/Chrome/User Data/Local State"
 SIGNED_OUT = "that page is signed out of claude.ai"
 # An answer of the page reader that opened no window: no attempt was made, so the next pass asks again
-NOT_OPENED = ("PAGE-WAIT", "PAGE-ERROR no Chrome at its usual path", "PAGE-ERROR his Chrome is not running")
+NOT_OPENED = ("PAGE-WAIT", "PAGE-ERROR no Chrome at its usual path", "PAGE-ERROR his Chrome is not running",
+              "PAGE-ERROR the Chrome of this folder is still running")
 
 
 def own_folder(account):

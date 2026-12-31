@@ -4,6 +4,7 @@ Planted sources only: no network, no codex, no claude, no Chrome, no Conductor l
 import http.client
 import json
 import os
+import re
 import sys
 import tempfile
 import traceback
@@ -723,6 +724,11 @@ def t_a_resets_part_in_a_form_not_known_is_not_none():
         acct, g = R.parse_page("claude", page_text(58, "Dec 23, 12:00 PM", *part), NOW, ROWS)
         assert acct is None and g["answer"] == R.FAILED, (part, g)
     assert R.parse_page("claude", PAGE.replace("[Text] Limit resets", "[Text] x"), NOW, ROWS)[1]["answer"] == R.FAILED
+    # Cut after the first of two cards, before the end of the part: the second reset must not read as gone
+    whole = page_text(63, "Dec 23, 2:00 PM", *card(), *card("Weekly reset", "Expires Jan 20, 11:59 PM PST"))
+    cut = whole[:whole.index("[Group] Weekly reset")]
+    acct, g = R.parse_page("claude", cut, NOW, ROWS)
+    assert acct is None and g["answer"] == R.FAILED, (acct, g)
 
 
 def t_a_page_nobody_read_for_a_day_is_called_unread():
@@ -824,6 +830,20 @@ def t_a_folder_of_the_trackers_own_is_read_before_his_chrome():
         c.opened.clear()
         R.daily_pages(at(12, 24, 3), opener=c, tell=None)      # which profile shows whom is known now
         assert sorted(c.opened) == ["own lukas", "own steven", "own system"], c.opened
+    # A folder whose Chrome still runs (he signed in and left it open) takes a new window into that process, which the
+    # reader cannot find: it opens nothing there, the other places are read, and the next pass asks that folder again
+    ps = (Path(R.__file__).parent / "account_reset_page.ps1").read_text()
+    said = re.findall(r"'(PAGE-ERROR the Chrome of this folder is still running[^']*)'", ps)
+    assert len(said) == 1, "the reader has no guard for a folder whose Chrome still runs"
+    assert "Win32_Process" in ps and ps.index(said[0]) < ps.index("$mine = (Start-Process"), "the guard comes before the launch"
+    quiet_world()
+    for n in ROWS:
+        R.own_folder(n).mkdir(parents=True)
+        (R.own_folder(n) / "Local State").write_text("{}")
+    with Chrome({"own lukas": said[0], "own steven": STEVEN, "own system": PAGE}) as c:
+        for h in (0, 1):
+            R.daily_pages(NOW + h * 3600, opener=c, tell=None)
+        assert c.opened.count("own lukas") == 2 and c.opened.count("own system") == 1, c.opened
 
 
 def t_a_signed_out_page_is_asked_twice():

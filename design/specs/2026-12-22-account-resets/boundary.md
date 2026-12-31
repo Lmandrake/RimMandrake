@@ -36,7 +36,8 @@ way to press a thing. There are two kinds of place, and `sources()` lists them:
 
 - **A folder of the tracker's own**, `account_resets/chrome/<account>`. He signs in to claude.ai there once
   (`account_resets.py signin <account>` puts the window before him). Its window opens outside every screen. None is
-  signed in yet: a new folder has no Google session, so the sign-in asks for his Google account.
+  signed in yet: a new folder has no Google session, so the sign-in asks for his Google account. A folder whose Chrome
+  still runs is not opened; the next pass asks it again.
 - **A profile of his Chrome** whose Google address is an account of ours. Its window stands behind his windows. On
   2026-12-31 `Default` showed system and `Profile 3` showed steven. No profile shows lukas, and the program signs nobody out.
 

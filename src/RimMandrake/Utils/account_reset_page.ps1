@@ -42,6 +42,10 @@ $idle = [W]::IdleS()
 if ($idle -lt $MinIdle) { 'PAGE-WAIT the keyboard was used {0:N0} s ago' -f $idle; exit 4 }
 $prev = [W]::GetForegroundWindow(); $before = @(); $mine = 0
 if ($Dir) {
+  # A Chrome that already runs on this folder takes the new window into its own process, where $mine never finds it
+  $named = '--user-data-dir="?' + [regex]::Escape($Dir) + '(?=["\s]|$)'
+  if (@(Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -match $named }).Count) {
+    'PAGE-ERROR the Chrome of this folder is still running; close its window, or its icon by the clock'; exit 3 }
   # Outside every screen; the switches keep Chrome drawing a window that nobody can see
   $flags = @("--user-data-dir=`"$Dir`"") + $own + @('--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows',
     '--disable-renderer-backgrounding', '--force-renderer-accessibility', '--window-position=-20000,-20000', '--window-size=1300,1500', '--new-window', $Url)
