@@ -3439,3 +3439,4 @@
 {"at": "2026-12-31T15:39:39Z", "eid": "S20261231T153939Z-00e4", "ev": "said", "host": "Archmagi", "key": "S20261231T153939Z-00e4", "session": "d7bf38f5-2374-40c5-a92c-81cee42c0161", "source": "typed", "words": "The \"No Idle Play\" should be off to the right of the NOMAD Nacelle on Ops. \"RES FOR AUDIO\" should just be \"AUDIO ONLY\" Fix the form of these errors, not specific instances. Beneath the account reset date, it should then list how many days this is."}
 {"at": "2026-12-31T15:40:06Z", "by": "BENCH", "eid": "S20261231T153441Z-a626-a", "ev": "answered", "key": "S20261231T153441Z-a626", "why": ""}
 {"at": "2026-12-31T15:40:15Z", "by": "BENCH", "eid": "S20261231T153524Z-faf0-a", "ev": "answered", "key": "S20261231T153524Z-faf0", "why": ""}
+{"at": "2026-12-31T15:40:59Z", "by": "BENCH", "eid": "S20261231T153939Z-00e4-b-96d60c", "ev": "bind", "key": "S20261231T153939Z-00e4", "to": ["item:RIMMANDRAKE_OPS_MACHINE_SIGNS_STAND_RIGHT_OF_THE_ENGINE_PLAIN"]}
