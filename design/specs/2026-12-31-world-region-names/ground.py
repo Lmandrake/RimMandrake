@@ -65,7 +65,7 @@ def main(argv=None):
                         bow = L.Bow(*[tuple(p) for p in l["points"]])
                         height = max(190.0, min(700.0, 100.0 + 100.0 * (bow.length / 0.6) / (2.0 * math.tan(FOV_HALF))))
                         g.look(l["tile"], height, select=False)
-                        time.sleep(SETTLE_S)
+                        time.sleep(SETTLE_S)      # wait-for: the world camera to reach the asked place before the ground is read from the picture
                         shot = g.picture(os.path.join(where, "ground_%s.png" % l["name"].replace(" ", "_").replace("'", "")))
                         im = np.asarray(Image.open(shot).convert("RGB"), dtype=np.float32)
                         high, wide = im.shape[0], im.shape[1]

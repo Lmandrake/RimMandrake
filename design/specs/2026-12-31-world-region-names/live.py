@@ -14,6 +14,7 @@ The whole stamp of a save of the planet, with the game up on the mods of the pla
 
 Exit 0 done, 2 the game did not do it (the line says why).
 """
+import argparse
 import os
 import sys
 
@@ -23,10 +24,16 @@ sys.path[:0] = [os.path.join(UTILS, "maptable"), UTILS]
 
 
 def main(argv=None):
-    a = list(sys.argv[1:] if argv is None else argv)
-    if not ((len(a) == 5 and a[0] == "copy") or (len(a) == 3 and a[0] == "load")):
-        print(__doc__)
-        return 2
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("verb", choices=("copy", "load"))
+    ap.add_argument("game", help="the name of the game, as game_lock.py names it")
+    ap.add_argument("save", help="the save to copy or to load, without .rws")
+    ap.add_argument("new", nargs="?", help="copy: the name of the copy")
+    ap.add_argument("folder", nargs="?", help="copy: the folder that takes the dump")
+    o = ap.parse_args(argv)
+    if (o.verb == "copy") != (o.new is not None and o.folder is not None) or (o.verb == "load" and o.new is not None):
+        ap.error("copy takes <game> <save> <new name> <folder>; load takes <game> <save>")
+    a = [o.verb, o.game, o.save] + ([o.new, o.folder] if o.verb == "copy" else [])
     import cli                      # before use_game: that puts the folder of rimflow, which has a cli of its own, in front
     import edits as E
     import game as G

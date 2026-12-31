@@ -79,7 +79,7 @@ def main():
 
             def look(tile, height):
                 g.look(tile, height, select=False)
-                time.sleep(SETTLE_S)
+                time.sleep(SETTLE_S)      # wait-for: the world camera to reach the asked height and the names to be laid again before the picture is taken
 
             def report():
                 r = ask(OURS, "Report")
