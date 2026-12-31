@@ -621,8 +621,9 @@ def joining(src_root, group):
 
 
 def ship_world_looks(src_root, shell, dest):
-    """The looks of the world map (design/specs/2026-12-29-world-map-look/boundary.md) -> number of files. The pictures leave
-    Textures/ on the way: the game takes in every file of a Textures/ folder at start, and only the chosen look may be loaded.
+    """The looks of the world map (design/specs/2026-12-29-world-map-look/boundary.md) -> (number of files,
+    [(source path below its tier folder, path below dest)] of each file that is copied, so build() can carry a hold on it).
+    The pictures leave Textures/ on the way: the game takes in every file of a Textures/ folder at start, and only the chosen look may be loaded.
     The landform sheets are named in one JSON file of the art; the mod reads the same facts as landforms.xml."""
     cfg = shell["world_looks"]
     home = os.path.join(src_root, TIER_DIR, shell["source"])
@@ -632,9 +633,17 @@ def ship_world_looks(src_root, shell, dest):
         if not os.path.isfile(p):
             raise ComposeError("the looks of the world map: no file %s" % p)
     os.makedirs(dest)
-    shutil.copy2(table, os.path.join(dest, "looks.xml"))
+    tier = os.path.join(src_root, TIER_DIR)
+    copied = []
+
+    def copy(source, rel):
+        t = os.path.join(dest, rel)
+        os.makedirs(os.path.dirname(t), exist_ok=True)
+        shutil.copy2(source, t)
+        copied.append((os.path.relpath(source, tier).replace(os.sep, "/"), rel.replace(os.sep, "/")))
+
+    copy(table, "looks.xml")
     _write_xml(landforms_xml(sheets), os.path.join(dest, "landforms.xml"))
-    n = 2
     want = {k.get("key") for k in ET.parse(table).getroot().findall("look")}
     have = sorted(os.listdir(pics)) if os.path.isdir(pics) else []
     for look in have:
@@ -644,11 +653,8 @@ def ship_world_looks(src_root, shell, dest):
             for f in sorted(fn):
                 if not f.endswith(".dds"):
                     continue
-                t = os.path.join(dest, look, os.path.relpath(os.path.join(dp, f), os.path.join(pics, look)))
-                os.makedirs(os.path.dirname(t), exist_ok=True)
-                shutil.copy2(os.path.join(dp, f), t)
-                n += 1
-    return n
+                copy(os.path.join(dp, f), os.path.join(look, os.path.relpath(os.path.join(dp, f), os.path.join(pics, look))))
+    return len(copied) + 1, copied          # + 1: landforms.xml is written, not copied
 
 
 def landforms_xml(path):
@@ -734,6 +740,18 @@ def build(src_root, tree_fn, holds, log=print, group="biomes"):
         out = os.path.join(tmp, target)
         os.makedirs(out)
         extra_holds = []
+
+        def carry_hold(source, built):
+            """A hold on the source path `source` holds `built`, a path below the target folder."""
+            for h in holds:
+                if fnmatch.fnmatch(source, h["pattern"]):
+                    h["hits"] += 1
+                    extra_holds.append({
+                        "pattern": "%s/%s" % (target, built),
+                        "reason": "%s (hold DEPLOY_HOLD.txt:%d on %s)" % (h["reason"], h["lineno"], source),
+                        "lineno": h["lineno"], "hits": 0})
+                    break
+
         # a guard on a part of ANOTHER joined mod is the same ghost: it names that mod's id
         others = {p: t for p, t in folded_ids(src_root).items() if p not in own and t != tid}
         fmap = dict(others, **own)
@@ -770,16 +788,7 @@ def build(src_root, tree_fn, holds, log=print, group="biomes"):
                         nfix += nh
                         with open(t, "wb") as fh:
                             fh.write(new.encode("utf-8"))
-                key = "%s/%s" % (e["source"], r.replace(os.sep, "/"))
-                for h in holds:
-                    if fnmatch.fnmatch(key, h["pattern"]):
-                        h["hits"] += 1
-                        extra_holds.append({
-                            "pattern": "%s/%s/%s" % (target, d, r.replace(os.sep, "/")),
-                            "reason": "%s (hold DEPLOY_HOLD.txt:%d on %s)"
-                                      % (h["reason"], h["lineno"], key),
-                            "lineno": h["lineno"], "hits": 0})
-                        break
+                carry_hold("%s/%s" % (e["source"], r.replace(os.sep, "/")), "%s/%s" % (d, r.replace(os.sep, "/")))
             log("  compose  %-20s %-34s %4d file(s) -> %s" % (e["key"], pid, len(rels), d))
         if m.get("shell"):
             os.makedirs(os.path.join(out, "Assemblies"))
@@ -788,7 +797,9 @@ def build(src_root, tree_fn, holds, log=print, group="biomes"):
             log("  compose  %-20s %-34s %4d file(s) -> Assemblies/"
                 % ("(settings shell)", shell["source"], len(shell_files)))
             if shell.get("world_looks"):
-                n = ship_world_looks(src_root, shell, os.path.join(out, "WorldLooks"))
+                n, looks = ship_world_looks(src_root, shell, os.path.join(out, "WorldLooks"))
+                for source, shipped in looks:
+                    carry_hold(source, "WorldLooks/" + shipped)
                 log("  compose  %-20s %-34s %4d file(s) -> WorldLooks/" % ("(world map looks)", shell["source"], n))
 
         names = {x["about"]["packageId"].lower(): x["about"]["name"] for x in joined_manifests(src_root)} if others else {}

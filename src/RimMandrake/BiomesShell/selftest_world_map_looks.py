@@ -406,15 +406,16 @@ def t_only_the_chosen_look_is_loaded(f):
     return bad + looks_under_textures(f)
 
 
-def looks_under_textures(f):
-    """The composer's whole build, as the deploy runs it, on a small tree: no picture of a look lands in a Textures/ folder."""
+def small_build(f, pictures, holds):
+    """The composer's whole build, as the deploy runs it, on a small tree -> (target, the built files, the extra holds, None),
+    or (None, [], [], why it did not build)."""
     composer = types.ModuleType("composer_under_check")
     composer.__file__ = biomes_compose.__file__
     exec(compile(f["composer"], composer.__file__, "exec"), composer.__dict__)
     import deploy_custom_mods
     m = json.loads(f["manifest"])
     with tempfile.TemporaryDirectory() as tmp:
-        src, shell = small_tree(f, tmp, ("Orbit/Hills.dds",))
+        src, shell = small_tree(f, tmp, pictures)
         # one ordinary part, and the shell's own folder if the manifest joins it as a part too
         parts = [{"key": "Plain", "source": "Plain", "wave": 0, "label": "Plain"}] + [e for e in m["entries"] if e["source"] == shell["source"]]
         files = {os.path.join("RimMandrake", "Plain", "Textures", "Things", "ordinary.png"): "",
@@ -427,17 +428,40 @@ def looks_under_textures(f):
             with open(os.path.join(src, rel), "w", encoding="utf-8") as fh:
                 fh.write(text)
         try:
-            out = composer.build(src, deploy_custom_mods.tree, [], log=lambda *_: None)[1]
+            target, out, extra = composer.build(src, deploy_custom_mods.tree, holds, log=lambda *_: None)
         except composer.ComposeError as e:
-            return ["the composer does not build the small tree: %s" % e]
+            return None, [], [], "the composer does not build the small tree: %s" % e
         try:
             have = [os.path.relpath(os.path.join(d, n), out).replace(os.sep, "/") for d, _, ns in os.walk(out) for n in ns]
         finally:
             shutil.rmtree(os.path.dirname(out), True)
+    return target, have, extra, None
+
+
+def looks_under_textures(f):
+    """No picture of a look lands in a Textures/ folder of the built mod."""
+    _, have, _, why = small_build(f, ("Orbit/Hills.dds",), [])
+    if why:
+        return [why]
     bad = []
     if not any(p.endswith("Textures/Things/ordinary.png") for p in have) or "WorldLooks/Orbit/Hills.dds" not in have:
         bad.append("the built mod lacks the ordinary texture or the picture of the look: this check has gone blind (%s)" % sorted(have))
     return bad + ["a picture of a look ships under Textures/: %s" % p for p in sorted(have) if "/World/Looks/" in "/" + p.partition("Textures/")[2]]
+
+
+def t_a_held_look_stays_held(f):
+    """A hold of DEPLOY_HOLD.txt on a source file of the looks is a hold on the same file in the built mod."""
+    holds = [{"pattern": p, "reason": "check", "lineno": n, "hits": 0} for n, p in enumerate(
+        ("BiomesShell/Textures/World/Looks/Orbit/*", "BiomesShell/WorldLooks/looks.xml"), 1)]
+    target, have, extra, why = small_build(f, ("Orbit/Hills.dds", "Chart/Hills.dds"), holds)
+    if why:
+        return [why]
+    got = sorted(h["pattern"] for h in extra)
+    want = ["%s/WorldLooks/Orbit/Hills.dds" % target, "%s/WorldLooks/looks.xml" % target]
+    bad = [] if got == want else ["the holds of the built mod are %s, not %s: a held file of a look ships" % (got, want)]
+    if [h["hits"] for h in holds] != [1, 1]:
+        bad.append("a hold on a file of a look counts no hit: %s" % [h["hits"] for h in holds])
+    return bad
 
 
 def small_tree(f, tmp, pictures):
@@ -637,12 +661,21 @@ def landmark_defs():
     return out
 
 
+# The game's own landmarks that it draws as a flat icon (drawType Standard), read on Dec 31 2026 from
+# Data/Odyssey/Defs/TileMutators/Landmarks.xml of RimWorld 1.7. Peninsula, CoastalAtoll and Iceberg draw no icon.
+GAME_LANDMARKS = """AbandonedColonyOutlander AbandonedColonyTribal AncientChemfuelRefinery AncientGarrison AncientHeatVent
+AncientInfestedSettlement AncientLaunchSite AncientQuarry AncientSmokeVent AncientToxVent AncientWarehouse Basin Cavern Chasm
+Cliffs Crevasse DryLake Dunes FrozenRuins Hollow HotSprings IceDunes Lake LakeWithIsland LakeWithIslands LavaCrater LavaFlow
+LavaLake Oasis Plateau Pond Ruins TerraformingScar ToxicLake Valley Wetland""".split()
+
+
 def t_no_flat_icon_on_a_look(f):
-    """Each landmark of ours has a painted form, so no look but Today shows the flat icon of the game."""
+    """Each landmark of ours and of the game has a painted form, so no look but Today shows the flat icon of the game."""
     ours, forms = landmark_defs(), json.loads(f["sheets"])["landmarks"]
     if len(ours) < 20 or "RUT_Lightfall" not in ours:
         return ["only %d landmarks are found under src/: this check has gone blind" % len(ours)]
-    return ["%s has no form: the old icon %s shows on every look" % (k, icon) for k, (icon, how) in sorted(ours.items()) if how == "Standard" and k not in forms]
+    bad = ["%s has no form: the old icon %s shows on every look" % (k, icon) for k, (icon, how) in sorted(ours.items()) if how == "Standard" and k not in forms]
+    return bad + ["%s of the game has no form: its flat icon shows on every look" % k for k in GAME_LANDMARKS if k not in forms]
 
 
 OF_LANDMARKS = """using System; using System.Collections; using System.Collections.Generic; using RimMandrake.Biomes;
@@ -944,6 +977,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
      'shutil.copytree(os.path.join(src_root, TIER_DIR, shell["source"], "Textures"), os.path.join(out, "Textures"))\n            if shell.get("world_looks"):\n'),
     (t_only_the_chosen_look_is_loaded, "manifest", '"entries": [', '"entries": [{"key": "Shell", "source": "BiomesShell", "wave": 0, "label": "Shell"},'),
     (t_no_flat_icon_on_a_look, "sheets", '"RUT_Lightfall"', '"RUT_NotLightfall"'),
+    (t_no_flat_icon_on_a_look, "sheets", '"Pond"', '"NotPond"'),
+    (t_a_held_look_stays_held, "composer", "for source, shipped in looks:", "for source, shipped in ():"),
     (t_no_icon_under_a_form, LOOKS, "|| !Draws(landmark.def);", "|| true;"),
     (t_no_icon_under_a_form, LOOKS, "Chosen() == null || !Draws(landmark.def)", "!Draws(landmark.def)"),
     (t_no_icon_under_a_form, LOOKS, "if (!(layer is WorldDrawLayer_Landmarks))  ", "if (layer != null)  "),
@@ -1170,7 +1205,7 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_table_reads_the_shipped_files, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
-              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_no_flat_icon_on_a_look, t_no_icon_under_a_form, t_a_form_takes_the_colour_of_its_land, t_one_mountain_stands_over_all, t_the_mountain_keeps_its_size, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
+              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_a_held_look_stays_held, t_landforms_are_the_sheets, t_no_flat_icon_on_a_look, t_no_icon_under_a_form, t_a_form_takes_the_colour_of_its_land, t_one_mountain_stands_over_all, t_the_mountain_keeps_its_size, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_weave_is_seen", w) for w in t_weave_is_seen()]
