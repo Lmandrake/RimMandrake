@@ -480,7 +480,9 @@ def t_a_material_keeps_its_colour():
 
 
 def built_mod_check():
-    """build() itself, on one Core thing with a mask, one Biotech thing and one Anomaly thing with a black line; the art ledger is stood in for."""
+    """build() itself, on one Core thing with a mask, one Biotech thing, one Anomaly thing with a black line and two things of a material (one of them with a mask);
+    the art ledger is stood in for."""
+    import numpy as np
     import repaint_mod as M
 
     def thing(pack, name, side, mask=False):
@@ -494,33 +496,55 @@ def built_mod_check():
     of_game = "../ludeon.rimworld.anomaly/textures/Things/C/Mass/"
     mass["pics"] = [dict(key="things/c/mass/large/massc", file=os.path.normpath(picture(of_game + "Large/MassC", (20, 30, 107, 99))), mask=None)]
     picture(of_game + "Outline_Large/MassC_Outline", (20, 30, 107, 99), (0, 0, 0))
-    set_up(thing("core", "Stool", "south", mask=True), thing("biotech", "Crib", "north"), mass)
-    for rel, size in (("B/Stool_south", 640), ("B/Stool_southm", 512), ("B/Crib_north", 640), ("C/Mass/Large/MassC", 640)):
+    of_stuff = {**thing("core", "Bench", "south"), "stuff": True}
+    half_stuff = {**thing("core", "Bed", "south", mask=True), "stuff": True, "shader": "CutoutComplex"}
+    set_up(thing("core", "Stool", "south", mask=True), thing("biotech", "Crib", "north"), mass, of_stuff, half_stuff)
+    for rel, size in (("B/Stool_south", 640), ("B/Stool_southm", 512), ("B/Crib_north", 640), ("C/Mass/Large/MassC", 640), ("B/Bench_south", 640), ("B/Bed_south", 640)):
         p = V.WORK / "passed/Things" / (rel + ".png")
         p.parent.mkdir(parents=True, exist_ok=True)
         im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         ImageDraw.Draw(im).rectangle((size // 4, size // 4, size * 3 // 4, size * 3 // 4), fill=(200, 150, 90, 255))
         im.save(p)
-    mod, got, seen = ROOM / "built", {}, {}
+    half = Image.new("RGB", (640, 640), (0, 0, 0))
+    ImageDraw.Draw(half).rectangle((320, 0, 639, 639), fill=(255, 0, 0))          # the material of the bed is its right half alone
+    half.save(V.WORK / "passed/Things/B/Bed_southm.png")
+    mod, got, seen, points = ROOM / "built", {}, {}, {}
 
     def put_in(mod_, made):          # read while the made pictures still stand
         for dst, src in made.items():
             with Image.open(src) as im:
                 got[str(dst.relative_to(mod_))] = (im.size, im.convert("RGBA").getchannel("A").point(lambda v: 255 * (v > 110)).getbbox())
                 seen[str(dst.relative_to(mod_))] = im.convert("RGBA").getchannel("A").getextrema()
+                points[str(dst.relative_to(mod_))] = np.asarray(im.convert("RGBA")).astype(float)
         return {}
     (ROOM / "none_dropped.txt").write_text("")
-    was = M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO
+    was = M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO, M.TINTED
     M.ours, M.put_in, M.DROPPED = set, put_in, ROOM / "none_dropped.txt"
     M.PUT_RIGHT = {"things/b/stool_south": (0, 0, .5, 1)}
     M.ALSO = {"things/b/crib_north": [("_south", None, 1)]}
+    M.TINTED = {"things/b/crib_north"}
     try:
         M.build(mod, ROOM / "left_out.txt")
     finally:
-        M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO = was
+        M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO, M.TINTED = was
     check("the build puts a picture of the game into Textures and one of an expansion into that expansion's folder",
           set(got) == {"Textures/Things/B/Stool_south.png", "Textures/Things/B/Stool_southm.png", "Biotech/Textures/Things/B/Crib_north.png", "Biotech/Textures/Things/B/Crib_south.png",
-                       "Anomaly/Textures/Things/C/Mass/Large/MassC.png", "Anomaly/Textures/Things/C/Mass/Outline_Large/MassC_Outline.png"}, str(sorted(got)))
+                       "Anomaly/Textures/Things/C/Mass/Large/MassC.png", "Anomaly/Textures/Things/C/Mass/Outline_Large/MassC_Outline.png",
+                       "Biotech/Textures/Things/B/Crib_northm.png", "Textures/Things/B/Bench_south.png", "Textures/Things/B/Bed_south.png", "Textures/Things/B/Bed_southm.png"}, str(sorted(got)))
+    none = np.zeros((8, 8, 4))
+
+    def mean(rel, x0, x1):          # the mean colour of a band of the painted square, x0 to x1 as parts of the canvas
+        a = points.get("Textures/Things/B/" + rel, none)
+        h, w = a.shape[:2]
+        return a[int(h * .35):int(h * .65), int(w * x0):int(w * x1), :3].mean((0, 1))
+    pale, brown = 180 * M.NEAR, (200, 150, 90)          # 180: the grey of the game's picture
+    bench = mean("Bench_south.png", .3, .7)
+    check("the build gives a thing of a material the colour of the game's picture", abs(bench - pale).max() <= 6, str(bench))
+    left, right = mean("Bed_south.png", .3, .45), mean("Bed_south.png", .55, .7)
+    check("the build colours a masked material where its mask says and nowhere else", abs(left - brown).max() <= 6 and abs(right - pale).max() <= 6, "%s %s" % (left, right))
+    tint, its = points.get("Biotech/Textures/Things/B/Crib_northm.png", none), points.get("Biotech/Textures/Things/B/Crib_north.png")
+    check("the build writes the tint mask that TINTED names, red at every point and of the size of its picture",
+          its is not None and tint.shape == its.shape and bool((tint[..., :3] == (255, 0, 0)).all()), "%s %s" % (tint.shape, None if its is None else its.shape))
     line = seen.get("Anomaly/Textures/Things/C/Mass/Outline_Large/MassC_Outline.png")
     check("the build puts a clear picture in the place of the black line of the game", line == (0, 0), str(line))
     size, box = got.get("Textures/Things/B/Stool_south.png", ((0, 0), None))
