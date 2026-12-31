@@ -134,10 +134,47 @@ NOT_A_LAUNCH = {      # file -> (why, substrings of its lines that launch no mod
     "src/RimMandrake/rimflow/dispatcher.py": ("claude_exe(), the binary's place for its unit PATH and its probe",
                                               ("RM_DISPATCHER_CLAUDE",)),
     "src/RimMandrake/Utils/launch_permissions.py": ("the regex that finds launch sites", ("NAMES_PROGRAM",)),
+    "src/RimMandrake/Utils/account_usage.py": ("the binary's place for account probes (auth status, /usage), each on "
+                                               "the account being measured, never the route's", ("RM_CLAUDE_BIN",)),
 }
-NAMES_CLAUDE = re.compile(r"""which\(["']claude["']\)|\.local/bin/claude["')]|DH\.claude_bin\(\)""")
+NAMES_CLAUDE = re.compile(
+    r"""which\(["']claude["']\)|\.local/bin/claude["')]|DH\.claude_bin\(\)"""
+    r"""|["']\.local["']\s*[/,]\s*["']bin["']\s*[/,]\s*["']claude["']"""      # the path built from its parts
+    r"""|(?<![\w\])])\[\s*["']claude["']\s*[,\]]""")                              # an argv list; not x["claude"]
 # claude_bin() is the binary's place, not a launch, where a unit's PATH is built from its folder
 PATH_ONLY = ("unit_path(",)
+
+
+def unrouted_lines(p, lines):
+    """-> ["p:line"] for each line of `lines` (the file p) that runs claude without the route."""
+    bad, opens = [], ""
+    for i, ln in enumerate(lines, 1):
+        code = ln.split("#", 1)[0]
+        seen = opens + code.lstrip() if opens else code     # an argv list whose "[" ends the line above
+        if code.strip():
+            opens = "[" if code.rstrip().endswith("([") or code.rstrip().endswith("= [") else ""
+        if NAMES_CLAUDE.search(seen) and "claude_routed" not in code and not any(x in ln for x in PATH_ONLY):
+            if p in NOT_A_LAUNCH and any(x in ln for x in NOT_A_LAUNCH[p][1]):
+                continue
+            bad.append("%s:%d" % (p, i))
+    return bad
+
+
+def test_the_launcher_scan_sees_each_form():
+    planted = {
+        "argv-list-bare-name": ['subprocess.run(["claude", "-p", prompt])'],
+        "argv-list-on-the-next-line": ["subprocess.run([", '    "claude", "-p", prompt])'],
+        "split-path-parts": ['exe = Path.home() / ".local" / "bin" / "claude"'],
+        "joined-path-parts": ['exe = os.path.join(HOME, ".local", "bin", "claude")'],
+        "routed-name-only-in-a-comment": ['exe = shutil.which("claude")  # TODO: claude_routed'],
+    }
+    for form, lines in planted.items():
+        got = unrouted_lines("x.py", lines)
+        check("the-scan-flags-" + form, got == ["x.py:%d" % len(lines)], got)
+    clean = ['exe = DH.claude_routed()', 'subprocess.run([CLAUDE_ROUTED, "-p", prompt])', 'kind = plan["claude"]',
+             'n = RUNGS[1]["claude"]', 'PROVIDERS = ("claude", "codex")', '# subprocess.run(["claude", "-p"])']
+    got = unrouted_lines("x.py", clean)
+    check("the-scan-passes-lines-that-launch-nothing", not got, got)
 
 
 def test_every_direct_launcher_routes():
@@ -155,12 +192,7 @@ def test_every_direct_launcher_routes():
             lines = (REPO / p).read_text(errors="replace").splitlines()
         except OSError:
             continue
-        for i, ln in enumerate(lines, 1):
-            code = ln.split("#", 1)[0]
-            if NAMES_CLAUDE.search(code) and "claude_routed" not in ln and not any(x in ln for x in PATH_ONLY):
-                if p in NOT_A_LAUNCH and any(x in ln for x in NOT_A_LAUNCH[p][1]):
-                    continue
-                bad.append("%s:%d" % (p, i))
+        bad += unrouted_lines(p, lines)
     check("every-direct-launcher-routes", not bad,
           "%d launch line(s) run claude without the route (use claude_routed.sh): %s" % (len(bad), ", ".join(bad)))
 
