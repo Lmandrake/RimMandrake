@@ -44,13 +44,20 @@ has one sign and not five. `world/map_table/kiln.jsonl` puts it on the planet wi
 
 ## The signs from afar
 
-**A sign is a small painted thing that lies in the land.** Each of the 17 kinds has its own picture: a launch gantry, a sealed vault, a pool in a ring of green, a
-vent that smokes. It lies flat on the ground north up, under the marks of settlements, the marks of the game and the names. Its foot thins out into the land (an oasis runs out into damp ground and grass), the
+**A sign is a small painted thing that lies in the land.** Each of the 17 kinds has its own picture: a leaning launch tower with split tanks and halo rings, a sealed vault, a
+pool in a ring of strange growth, a vent that smokes. It lies flat on the ground north up, under the marks of settlements, the marks of the game and the names. Its foot thins out into the land (an oasis runs out into damp ground and grass), the
 dust on it has the colour of its biome, and its shadow falls to the right like that of the mountains. On the night side it is as dark as the land there, with a faint
 glow round it. What makes it easy to find is its shadow and, from afar, a little soft dark round it: no rim and no flat colour. The spent form is the same
 thing dead: grey, broken, filled with the dust of its land, with no light and no steam.
 
 The user, 2026-12-31, of the flat icons that stood here before: "They now seem quite discordant with the painterly beauty of everything else."
+
+**Nothing on a sign comes from Earth.** No plant, animal, vessel, building or machine that a person knows from Earth, and each made thing carries a part that is plainly not of
+our world. A large broken shape is good; a crane, a mast or a hull that a person can name is not. `method/prompts.py` puts these words (`STRANGE`) into each order for a
+sheet. Enforcement: none, a program cannot see what a picture shows; a judge is asked of each new sign "does anything here come from Earth?".
+
+The user, 2026-12-31: "Worldmap: Oh no, you made images of terrestrial boats in 'where the water was,' please don't use terrestrial plants, animals, or vessels in these images.
+Some kind of large wrecked shape is ok, but remove the recognizable crane and masts and add something sci-fi to all such shapes, not just this one."
 
 The five families (old works, water, land, maw, vent) still say which signs stand for each other from afar; they are not pictures.
 

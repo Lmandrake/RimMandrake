@@ -623,6 +623,8 @@ def cost_row_of(source, lay):
             return False
 
         def call(self, tool, **params):
+            if params.get("method") == "Clashes":
+                return {"result": "signs=1 seals=1 names=1 touch=0 | "}
             return {"result": "on=True names=53 letters=100 game=0 ms=0.010%s for=(620) | 53 names, 0 of them with no row" % (
                 "" if lay is None else " lay=%.3f" % lay)}
 

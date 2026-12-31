@@ -1,6 +1,6 @@
 # Boundary for the names of lands and seas on the world map: which names, and how they are lettered
 
-Design Version 0.2.0.
+Design Version 0.3.0.
 
 Code: `src/RimMandrake/BiomesShell/Source/RM_WorldNames.cs` (the drawing), `RM_WorldNamesKernel.cs` (its rules, no game in them),
 `RM_WorldLookNames.cs` (the ink that a look gives a name), `src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldNames.xml`,
@@ -37,7 +37,7 @@ Trembling, Darkreach, The Marches and Lampless. The Lantern Deeps is a biome und
 - The Fall Line is a belt of about 1,200 tiles over the middle of the day side, and its name shows from the whole globe. It is a rule of play
   too: each of its tiles carries the mark `RUT_FallLine`, which the mod Fall Line Arrivals reads to let wrecks fall there.
 - A land, a range, a wood, an ice field: spaced capitals and small capitals. A sea: italic. Dark ink with a soft light glow on bright ground,
-  pale ink with a soft dark glow on dark ground. The ground is measured: `ground.py` reads the painted globe beside the line of each name
+  pale ink with a soft dark glow on dark ground. The glow carries a name over ground of middle brightness, where neither ink is enough. The ground is measured: `ground.py` reads the painted globe beside the line of each name
   in a live game and writes its brightness (0 black, 1 white) into `ground.csv`; under 0.46 a name takes pale ink. A name with no reading
   takes its ink by rule: pale for a wood, a range, a summit and the dark side, and from 86 degrees from the point under the sun (water
   from 75). The typeface is EB Garamond (SIL Open Font License).
@@ -51,8 +51,9 @@ Trembling, Darkreach, The Marches and Lampless. The Lantern Deeps is a biome und
   ground. Close to the ground the great names and those of the middle leave, and the close name stays: a name of a whole sea is of no use
   to a person who looks at twenty tiles.
 - A name is read whole or not at all. It fades as one with its letter nearest to the edge of the globe, so no two letters of a name are left
-  at the edge. A name with a settlement or another mark of the map under a letter slides along its line to the nearest place that is clear;
-  with no clear place on its whole line it takes the place where it is hurt least and the whole name is as weak as its worst letter. A name under 7 points of
+  at the edge. A name with a settlement or another mark of the map under a letter slides along its line to the nearest place that is clear, or
+  steps to the line beside it;
+  with no clear place there it takes the place where it is hurt least and the whole name is as weak as its worst letter. A name under 7 points of
   the screen is not drawn, and it is whole from 10.
 - All names fade out between camera height 820 and 1000, with the seals of the settlements.
 
@@ -68,10 +69,15 @@ Trembling, Darkreach, The Marches and Lampless. The Lantern Deeps is a biome und
   and its ink. `letters.xml` gives the width and the cell of each letter. Only the alpha of `letters.dds` counts: up to one half it is the
   glow, from one half up it is the letter, so no colour rule of the game can bend it. The game puts the top row of a `.dds` at v = 1, so
   `RM_WorldNames.cs` turns each cell of `letters.xml` over as it reads it.
-- The marks that a name keeps clear of are the world objects of the game (settlements, sites, camps), read when they change. A name keeps
-  `Reach` away from each: six tenths of a letter height and the seal of a settlement (2% of the height of the screen).
+- The marks that a name keeps clear of are what is drawn in this frame: each sign of a marked place (`RM_PlaceSigns.Standing`), each seal
+  (`RM_WorldSettlements.Standing`), the other world objects of the game, and the letters of each greater name that is laid already. A mark that says its
+  own half width (the fourth number) keeps the name six tenths of a letter height and that half width away; one that does not say it counts as a
+  seal (2% of the height of the screen). The gap between two letters keeps clear too, for a small sign there reads as a letter.
+- When the line of a name has no clear place, the name takes the line beside it (`Bow.Beside`), a little lower or higher on the same land.
+  `names.xml` says how far there is land on each side (`room="down up"`, in tile widths; `build.py` measures it, and
+  `python3 build.py --rooms --mod` writes only that). The line with the clearest place wins (`ClearOnAny`).
 - `RM_WorldNames.cs` lays the letters of each name of the save on its line by the rules of the kernel and draws them as one mesh on the ground
-  (queue 3548: over the paper of a look, under the marks of the game at 3550 and the seals at 3611). The mesh is made again only when the
+  (queue 3548: over the paper of a look, under the marks of the game at 3550 and the seals at 3611; the signs lie at 3547 and are laid first, so that the names know where they stand). The mesh is made again only when the
   camera, the size, the look's ink, the names or the marks change. While it is on, the game's own names are put away.
 - A region with no row in `names.xml` (another planet, a name given by hand) gets a plain level line through its middle, in tier 2.
 - A look can give ink: `<names colour>` and `<over biome colour>` in `WorldLooks/looks.xml`, read by `RM_WorldLookNames.cs`. An `<over>` ink
@@ -81,7 +87,8 @@ Trembling, Darkreach, The Marches and Lampless. The Lantern Deeps is a biome und
 
 - Mod Settings of Baroque Biomes: `worldNames` (on by default; off gives the names of the game, at once) and `worldNamesSize` (60% to 160%, default 100%).
 - The game's own button that hides the names of regions hides these too.
-- `RM_WorldNames.Switch(what, value)` by the bridge: `on` with `true` or `false`, `size` with a number. `Report()` says how many names and
+- `RM_WorldNames.Switch(what, value)` by the bridge: `on` with `true` or `false`, `size` with a number, `clear` with `false` for a test that lays the names as if
+  no sign stood. `Clashes()` counts the names that touch a sign or a seal now. `Report()` says how many names and
   letters are drawn, how many names of the game show, the mean time of the drawing (`ms=`) and the time of the last frame that laid the
   letters again (`lay=`: the camera moved; the live cost row reads this one).
 - After a repaint of the planet, with a game on the small list of the Map Table (`modset_builder.py --tier worldmap`), a name follows its rule:
@@ -129,16 +136,18 @@ Trembling, Darkreach, The Marches and Lampless. The Lantern Deeps is a biome und
   middle leave between 7.5% and 9.5%; a close name stays. No capital passes a twentieth of the screen. Test: `t_small_names_wait`.
 - **fades-at-the-edge-and-on-marks.** A name has the strength of its letter nearest to the edge of the globe: none at 18% of the way from
   the edge to the middle of the disc (by the cosine), whole from 40%. A capital of 7 points or under is not drawn. A name with a mark
-  within its reach moves along its line to the nearest clear place and never off its line; with no clear place the whole name has the
+  within the reach of a letter or of a gap between two letters moves along its line to the nearest clear place and never off its line; with no clear place the whole name has the
   strength of its worst letter (none at seven tenths of the reach, whole at the reach); a name with no mark near it is not moved.
   Test: `t_fades_at_the_edge_and_on_marks`.
+- **steps-beside-a-sign.** A name whose line is full of signs stands whole on the line beside it, as far away as its land gives room and no farther; a mark
+  counts with its own width. Test: `t_steps_beside_a_sign`; live `keeps-clear-of-signs`.
 - **the-game-asks-the-rules.** `RM_WorldNames.cs` asks the kernel for each rule and holds no number of them. Test: `t_the_game_asks_the_rules`.
 - **switch-and-size-in-mod-settings.** The switch and the size are saved, go back on a reset, and default to what ships. Test: `t_switch_and_size_in_mod_settings`.
 - **wired-and-shipped.** The patch is registered, the files are compiled, the shader is declared, and the composed mod carries the four files of
   `WorldNames/`. Test: `t_wired_and_shipped`.
 - **dll-built-from-source.** The committed DLL is built from these sources. Test: `t_dll_built_from_source`.
 - Live: **the-planet-carries-the-names**, **names-are-drawn**, **game-names-put-away**, **switch-changes-the-picture**,
-  **size-changes-the-picture**, and the cost.
+  **size-changes-the-picture**, **keeps-clear-of-signs**, and the cost.
 
 Each check of the selftest is run against planted faults and must go red.
 
@@ -157,8 +166,9 @@ Enforcement of the live promises: none, a game with pictures is needed; `prove_w
   tiles. Build on a dump of the save that will be stamped (`live.py copy`), never on an older dump.
 - A software preview (`bench.py`, `mock.py`) cannot show how the game reads a texture or what a mark covers. Three faults were found only in
   the live game: the sheet read upside down, dark ink on the red ranges, and names cut by the seals of settlements.
-- Small signs that `RM_Marks` paints into the ground are not world objects: a name does not slide off them. `build.py` keeps the lines
-  off the marked tiles of the plan instead.
+- Three marks can cover a letter, and none of them is told to the names by the game: the signs of marked places (`RM_PlaceSigns.Standing`), the seals
+  that stand now (`RM_WorldSettlements.Standing`), and the letters of a greater name. A name that asks only the world objects of the game stands
+  under a sign: 15 names touched one in 14 views on 2026-12-31, and none after.
 - Read live on ArchBig, 2026-12-31 11:55 AM PST (`prove_world_names_live.py`, 7 of 7), on the save `ASHKARR_ALL_LOOK_SMALL_2026-12-31`: 52
   regions in the save and 52 names; 30 letters drawn with the whole globe in view; names of the game 23 with ours off and 0 with ours on;
   letters at camera heights 800, 910, 1000, 1090: 30, 30, 0, 0; a frame that lays the letters again takes 0.089 ms at most (the bar is 2.0).
@@ -167,11 +177,5 @@ Enforcement of the live promises: none, a game with pictures is needed; `prove_w
   colonists wash at a basin of Dubs Bad Hygiene; the job has no def there, and the bar of the colonists throws an error in each frame, until
   the log is full and shows nothing more. In the all-look save the two jobs are taken out of the file, and it loads without that error.
 - What the last fresh judge still refused, with the pictures of that round (each is a choice between two harms, so none was changed):
-  - A sign of a marked place can touch a letter (THE KILN from the whole globe, ASHFALL RANGE at middle height). A sign is larger on the
-    screen than its tile from far out. To avoid the signs in the game too would take more great names off the whole globe.
-  - From the whole globe a great name with no clear place between the seals is not drawn, so the north of the day side carried no name.
-    A name keeps clear of every settlement at the full size of a seal; `RM_WorldSettlements` draws fewer and smaller seals from far out
-    (`RM_WorldZoomKernel.Reach` and `Shrink`) and has no call that says which seal stands. With such a call, `Marks()` and
-    `RM_WorldNamesKernel.Reach` would keep clear only of what is drawn.
   - A close name that is just coming in is faint (THE FORGE at middle height): the band of `ComesAt` and `WholeAt`.
   - CLOUDTHIEF runs nearly upright: `build.py` lays the line of a summit along its few tiles, which run north to south.
