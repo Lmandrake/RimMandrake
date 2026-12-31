@@ -95,6 +95,9 @@ def t_a_family_never_splits():
     check("each family of up to six stands on one sheet", all(len(homes[n]) == 1 for n in "ABCD"), str(homes))
     check("no sheet holds more than six pictures", all(sum(len(p) for _, p in s) <= 6 for s in sheets))
     check("a family of eight comes on two sheets, whole", sorted(len(p) for s in sheets for f, p in s if f["names"][0] == "E") == [2, 6])
+    set_up(family("big", tuple("_" + c for c in "abcdefgh")), family("stool"))
+    filed = V.order(1, [], 50)
+    check("an order of one sheet files a family of eight whole, and no other family", filed == 2 and [len(v["sheets"]) for v in V.book()["things"].values()] == [2], "%d %s" % (filed, list(V.book()["things"])))
 
 
 def t_small_signs_come_twelve_to_a_sheet():
@@ -111,6 +114,18 @@ def t_a_painting_comes_back_in_its_own_place():
     k = im.width / 128
     check("same box as the game's picture, larger", k > 1 and all(abs(a / k - b) <= 1 for a, b in zip(V._box(im), (20, 30, 108, 100))), str((im.size, V._box(im))))
 
+    def soft(im):
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        out.paste((200, 200, 200, 128), (0, 0), im.getchannel("A").point(lambda v: 255 if v > 30 else 0))
+        return out
+    set_up(family("veil"))
+    V.order(0, [], 50)
+    n = painted(soft)[0]
+    im = V.cut(n, V.book()["sheets"][n], ROOM / "queue/_artsrc" / n / (n + ".png"))["things/veil_south"]
+    x0, y0, x1, y1 = V._box(im)
+    got = im.getpixel(((x0 + x1) // 2, (y0 + y1) // 2))
+    check("a half-clear part keeps its colour and its clearness", all(abs(a - b) <= 3 for a, b in zip(got, (200, 200, 200, 128))), str(got))
+
 
 def t_a_missing_painting_is_none():
     set_up(family("bench"))
@@ -122,6 +137,18 @@ def t_a_missing_painting_is_none():
     n = painted(wipe)[0]
     new = V.cut(n, V.book()["sheets"][n], ROOM / "queue/_artsrc" / n / (n + ".png"))
     check("the wiped first place gives None, the others a picture", [v is None for v in new.values()] == [True, False, False])
+    set_up(family("bench"), family("lamp"))
+    V.order(0, [], 50)
+    painted(wipe)
+    name = "a PASS of the judge does not pass a thing with a missing picture"
+    try:
+        r = V.judge(1, False, says(lambda *_: "PASS"))
+    except Exception as e:  # noqa: BLE001 - a round that stops is the failure this check names
+        check(name, False, "%s: %s" % (type(e).__name__, e))
+        return
+    verdicts = {k.split("_")[0]: t["verdict"] for k, t in V.book()["things"].items()}
+    check(name, verdicts == {"bench": "REDO", "lamp": "PASS"} and (r["passed"], r["refused"]) == (1, 1), "%s %s" % (verdicts, r))
+    check("nothing of the thing with a missing picture is kept as passed", not list((V.WORK / "passed").rglob("bench_*.png")) and len(list((V.WORK / "passed").rglob("lamp_*.png"))) == 3)
 
 
 def t_the_mask_covers_the_old_line():

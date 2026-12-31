@@ -428,7 +428,10 @@ def order(n: int, only: list[str], priority: int) -> int:
         if gone:
             raise SystemExit("not painted here (list says what is): %s" % ", ".join(sorted(gone)))
     fams = [f for f in fams if f["id"] not in b["things"]]
-    return file_sheets(pack(fams)[:n] if n else pack(fams), b, {}, priority)
+    sheets = pack(fams)
+    k = n or len(sheets)
+    took = {f["id"] for s in sheets[:k] for f, _ in s}      # a family on several sheets goes whole: once in the book it is never ordered again
+    return file_sheets(sheets[:k] + [s for s in sheets[k:] if s[0][0]["id"] in took], b, {}, priority)
 
 
 # ------------------------------------------------------------------ cut, fit, judge
@@ -474,7 +477,7 @@ def cut(name: str, rec: dict, art: Path) -> dict:
             w2, h2 = w, h
         canvas = Image.new("RGBA", (old.width * grow, old.height * grow), (0, 0, 0, 0))
         s = s.resize((max(1, w2), max(1, h2)), Image.LANCZOS)
-        canvas.paste(s, (ob[0] * grow + (w - w2) // 2, ob[3] * grow - h2), s)
+        canvas.paste(s, (ob[0] * grow + (w - w2) // 2, ob[3] * grow - h2))      # no mask: a mask would thin and darken each soft edge
         out[p["key"]] = canvas
     return out
 
@@ -644,7 +647,11 @@ def judge(judges: int, again: bool, asker=ask) -> dict:
         told = ["- %s = %s: %s%s" % (labels[t], fams[t]["label"] or fams[t]["names"][0], (fams[t]["desc"] if fams[t]["plant"] else fams[t]["desc"][:200]),
                                 {"all": " The game dyes all of it.", "mask": " The game dyes a part of it."}.get(tint(fams[t]), "")) for t in things]
         got = asker(sheet, [labels[t] for t in things], told)
-        return name, things, new, {t: got[labels[t]] for t in things}
+        said = {t: got[labels[t]] for t in things}
+        for t in {p["thing"] for p in rec["places"] if new[p["key"]] is None}:       # whatever the judge said: there is nothing to keep
+            if said[t]["verdict"] == "PASS":
+                said[t] = dict(verdict="REDO", why="a picture of it is missing on the sheet", fix="every picture of it is there, each whole in its own place.", judge="the cut")
+        return name, things, new, said
 
     todo = [n for n, r in b["sheets"].items() if not r["judged"]]
     with ThreadPoolExecutor(judges) as pool:
