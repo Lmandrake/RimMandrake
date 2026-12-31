@@ -41,10 +41,17 @@ padding:8px;border-radius:8px;border:1px solid #555;background:#1b1d23;color:inh
 <h1>{title}</h1><p>{intro}</p><div id="rows"></div><p class="dim">Each click is saved at once. You can close this page at any time.</p>
 <script>
 const $ = (t, p = {{}}, ...kids) => {{ const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; }};
-let P, A = {{}};
-async function save(id) {{
-  const r = await fetch("/answer", {{method: "POST", headers: {{"Content-Type": "application/json"}}, body: JSON.stringify({{id, ...A[id]}})}});
-  document.getElementById("s-" + id).textContent = r.ok ? "Saved." : "NOT SAVED: the server refused it (" + r.status + ").";
+let P, A = {{}}, Q = Promise.resolve();
+function save(id) {{
+  Q = Q.then(async () => {{
+    try {{
+      const r = await fetch("/answer", {{method: "POST", headers: {{"Content-Type": "application/json"}}, body: JSON.stringify({{id, ...A[id]}})}});
+      document.getElementById("s-" + id).textContent = r.ok ? "Saved." : "NOT SAVED: the server refused it (" + r.status + ").";
+    }} catch (e) {{
+      document.getElementById("s-" + id).textContent = "NOT SAVED: cannot reach the server.";
+    }}
+  }});
+  return Q;
 }}
 function draw() {{
   const box = document.getElementById("rows"); box.replaceChildren();
@@ -52,11 +59,17 @@ function draw() {{
     const a = A[row.id] = A[row.id] || {{answer: "", note: ""}};
     const side = s => $("div", {{}}, $("div", {{textContent: s.label}}), $("audio", {{controls: true, preload: "auto", src: s.file}}));
     const note = $("input", {{placeholder: "A note, if you want (it is saved when you leave the box)", value: a.note}});
+    note.oninput = () => {{ a.note = note.value; }};
     note.onchange = () => {{ a.note = note.value; save(row.id); }};
+    const btns = ["better", "same", "worse"].map(w => $("button", {{textContent: w, className: a.answer === w ? "on" : ""}}));
+    for (const b of btns) b.onclick = () => {{
+      a.answer = b.textContent; a.note = note.value;
+      for (const x of btns) x.className = x === b ? "on" : "";
+      save(row.id);
+    }};
     box.append($("div", {{className: "row"}}, $("h2", {{textContent: row.name}}), $("div", {{className: "pair"}}, side(row.old), side(row.new)),
       $("div", {{className: "says", textContent: "What the new one should tell you: " + row.says}}),
-      $("div", {{}}, "The new one is ", ...["better", "same", "worse"].map(w => {{ const b = $("button", {{textContent: w, className: a.answer === w ? "on" : ""}});
-        b.onclick = () => {{ a.answer = w; save(row.id); draw(); }}; return b; }})), note, $("div", {{className: "saved", id: "s-" + row.id}})));
+      $("div", {{}}, "The new one is ", ...btns), note, $("div", {{className: "saved", id: "s-" + row.id}})));
   }}
 }}
 (async () => {{ P = await (await fetch("/page.json")).json(); A = await (await fetch("/answers")).json(); draw(); }})();

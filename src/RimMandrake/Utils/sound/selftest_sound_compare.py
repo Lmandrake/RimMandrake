@@ -5,6 +5,8 @@ Each test works in a temp folder with sounds that it makes itself. No network; t
 import contextlib
 import io
 import json
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -104,8 +106,94 @@ def t_page_serves_and_saves_each_click():
                 assert compare_page.main(["answers", str(dest)]) == 0
             out = buf.getvalue()
             assert "z: no answer " in out and "| later" in out and "answers: 1 of 2" in out, out
+            check_page_script(s.get("/")[1].decode("utf-8"), s.get("/page.json")[1].decode("utf-8"))
         finally:
             s.stop()
+
+
+def check_page_script(html_text, page_json):
+    m = re.search(r"<script>(.*)</script>", html_text, re.S)
+    assert m, "no <script> in index.html"
+    node = shutil.which("node")
+    assert node, "node not found to run page script"
+    harness = """
+const PAGE = %s;
+function makeEl(tag) {
+  const el = {
+    tag, id: "", className: "", value: "", textContent: "", children: [],
+    append(...kids) { for (const k of kids) if (k && typeof k === "object") this.children.push(k); },
+    replaceChildren(...kids) { this.children = []; this.append(...kids); },
+  };
+  return el;
+}
+function walk(el, out = []) { out.push(el); for (const c of el.children) walk(c, out); return out; }
+const rowsBox = makeEl("div"); rowsBox.id = "rows";
+global.document = {
+  createElement: makeEl,
+  getElementById: id => walk(rowsBox).find(e => e.id === id) || null,
+};
+let inflight = 0, maxInflight = 0;
+const posts = [], pending = [];
+global.fetch = (url, opts) => {
+  if (url === "/page.json") return Promise.resolve({ok: true, status: 200, json: async () => PAGE});
+  if (url === "/answers") return Promise.resolve({ok: true, status: 200, json: async () => ({})});
+  if (url === "/answer") {
+    inflight++;
+    if (inflight > maxInflight) maxInflight = inflight;
+    const body = JSON.parse(opts.body);
+    posts.push(body);
+    return new Promise(resolve => pending.push(() => { inflight--; resolve({ok: true, status: 200}); }));
+  }
+  throw new Error("unexpected fetch: " + url);
+};
+%s
+(async () => {
+  const tick = () => new Promise(r => setImmediate(r));
+  await tick(); await tick();
+  const rowA = rowsBox.children[0];
+  const audiosBefore = walk(rowA).filter(e => e.tag === "audio");
+  const noteBefore = walk(rowA).find(e => e.tag === "input");
+  const btnsBefore = walk(rowA).filter(e => e.tag === "button");
+  const better = btnsBefore.find(b => b.textContent === "better");
+  const worse = btnsBefore.find(b => b.textContent === "worse");
+  if (audiosBefore.length !== 2 || !noteBefore || !better || !worse) throw new Error("missing row controls");
+
+  // 1. Typing a note and clicking a rating button without prior onchange preserves audio/input DOM and saves both
+  noteBefore.value = "loud wind";
+  better.onclick();
+  await tick();
+  const audiosAfter = walk(rowsBox.children[0]).filter(e => e.tag === "audio");
+  const noteAfter = walk(rowsBox.children[0]).find(e => e.tag === "input");
+  if (audiosAfter[0] !== audiosBefore[0] || audiosAfter[1] !== audiosBefore[1])
+    throw new Error("clicking a rating button recreated <audio> elements");
+  if (noteAfter !== noteBefore || noteAfter.value !== "loud wind")
+    throw new Error("clicking a rating button destroyed or cleared <input>");
+  if (better.className !== "on" || worse.className !== "")
+    throw new Error("button highlight did not update");
+  if (!posts.length || posts[0].answer !== "better" || posts[0].note !== "loud wind")
+    throw new Error("first click lost note or answer: " + JSON.stringify(posts));
+  while (pending.length) { pending.shift()(); await tick(); }
+  if (global.document.getElementById("s-a").textContent !== "Saved.")
+    throw new Error("status text not updated: " + global.document.getElementById("s-a").textContent);
+
+  // 2. Back-to-back onchange + onclick (blur then click) must serialize POSTs so an earlier POST cannot overtake a click
+  noteBefore.value = "crisp";
+  noteBefore.onchange();
+  await tick();
+  worse.onclick();
+  await tick();
+  if (maxInflight !== 1)
+    throw new Error("concurrent POST /answer requests overlapped: maxInflight=" + maxInflight);
+  while (pending.length) { pending.shift()(); await tick(); }
+  const last = posts[posts.length - 1];
+  if (last.answer !== "worse" || last.note !== "crisp")
+    throw new Error("final saved payload wrong: " + JSON.stringify(last));
+  if (worse.className !== "on" || better.className !== "")
+    throw new Error("second click button highlight wrong");
+})().catch(e => { console.error(e.stack || e); process.exit(1); });
+""" % (page_json, m.group(1))
+    r = subprocess.run([node, "-e", harness], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, f"page script failed:\n{r.stderr}{r.stdout}"
 
 
 def t_unit_starts_again_with_the_machine():
