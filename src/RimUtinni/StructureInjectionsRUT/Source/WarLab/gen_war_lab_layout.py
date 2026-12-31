@@ -137,6 +137,7 @@ def gen_symboldefs():
     for name, thing, note in THING_SYMBOLS:
         extra = "\n    <spawnPartOfFaction>false</spawnPartOfFaction>" if name in FACTIONLESS_THING_SYMBOLS else ""
         body.append(SYMBOLDEF_THING_TMPL.format(defName=name, thing=thing, extra=extra))
+    body.append(SYMBOLDEF_LORD)
     return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Defs>\n" + "".join(body) + "</Defs>\n"
 
 
@@ -213,6 +214,19 @@ CORE_HUG_TURRETS = ["Turret_MiniTurret", "Turret_MiniTurret"]
 CORE_STASIS = [("RUT_Symbol_RakataStasisCasket_Kludged", (MID - 4, MID - 6)),
                ("RUT_Symbol_RakataStasisCasket_Wrecked", (MID - 4, MID + 5))]
 PROVISIONS_SYM = "RUT_Symbol_StasisHeldProvisions"
+
+# One of the first Forsaken lies asleep north of the reactor core, in a casket that wakes him as an enemy. He, his kind and the casket are the mod StarWarsRaces'
+# (RSW_ForsakenLord, RSW_ForsakenSleeperCasket); without that mod KCSG finds no symbol and leaves the cell empty. A casket is 1x2, its second cell is r+1.
+LORD_SYM, LORD_SPOT = "RUT_Symbol_ForsakenLordCasket", (MID + 3, MID)
+SYMBOLDEF_LORD = """  <KCSG.SymbolDef MayRequire="mandrake.rsw.starwarsraces">
+    <defName>%s</defName>
+    <thing>RSW_ForsakenSleeperCasket</thing>
+    <containPawnKindAnyOf>
+      <li>RSW_ForsakenLord</li>
+    </containPawnKindAnyOf>
+    <chanceToContainPawn>1</chanceToContainPawn>
+  </KCSG.SymbolDef>
+""" % LORD_SYM
 
 
 def dist(r, c, n):
@@ -296,6 +310,11 @@ def build():
             assert layout[cr][cc] == "." and dist(cr, cc, n) >= CORE_START_D, \
                 "stasis casket %s at %s overlaps (%d,%d)=%s" % (sym, (r, c), cr, cc, layout[cr][cc])
         layout[r][c] = sym
+
+    r, c = LORD_SPOT
+    for cr in (r, r + 1):
+        assert layout[cr][c] == "." and dist(cr, c, n) >= CORE_START_D, "the lord's casket overlaps (%d,%d)=%s" % (cr, c, layout[cr][c])
+    layout[r][c] = LORD_SYM
 
     return layout, terrain
 

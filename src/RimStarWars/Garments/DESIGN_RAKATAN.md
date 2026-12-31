@@ -40,7 +40,7 @@ The war helm, the battle plate, the harness and the crown cannot be made: those 
 
 - The Rakatan of the mod StarWarsRaces: `Patches/RSW_ForsakenDress.xml`.
 - The Forsaken sleepers of the campaign, soldier, captain, special unit, sentinel and executioner: `src/RimUtinni/UtinniPatches/Patches/AncientsWearForsakenDress.xml`.
-- No kind of ours is a Rakatan ruler yet, so nobody comes in the gown and the crown.
+- The Forsaken lord, one of the first Rakatan (`StarWarsRaces`: `RSW_ForsakenLord`), comes in the gown and the crown. One lies asleep in the War Lab, north of the reactor core, in a casket that wakes him as an enemy. What a crew may do with one that wakes, beside fighting, is open (`design/truestore/deep_history.md`). The crown cannot be made.
 - The switch "Strangers arrive in these clothes" stops all of it.
 
 ## Hair

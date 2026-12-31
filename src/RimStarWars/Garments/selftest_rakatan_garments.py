@@ -106,6 +106,16 @@ for f in (HERE / "Patches/RSW_ForsakenDress.xml", SRC / "RimUtinni/UtinniPatches
 check("every tag that a kind asks for is on a garment", all(set(t) <= tags for t in asked.values()), {k: set(t) - tags for k, t in asked.items()})
 check("every kind gets a garment for the body", len(asked) == 7 and all("Body" in t[0] for t in asked.values()), asked)
 
+lords = {d.findtext("defName"): d for f in (RACES / "Defs/PawnKindDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == "RSW_ForsakenLord"}
+worn_by = lambda d: {li.text for li in d.findall("specificApparelRequirements/li/requiredTag")}
+ruler = {"RSW_Wear_ForsakenBodyRuler", "RSW_Wear_ForsakenHeadRuler"}
+check("a ruler kind asks for the gown and the crown", bool(lords) and worn_by(lords["RSW_ForsakenLord"]) == ruler and ruler <= tags and ruler <= {li.text for li in lords["RSW_ForsakenLord"].findall("apparelTags/li")})
+lab = SRC / "RimUtinni/StructureInjectionsRUT/Defs/WarLab"
+symbol = next((d for d in ET.parse(lab / "SymbolDefs_WarLab.xml").getroot() if "RSW_ForsakenLord" in [li.text for li in d.findall("containPawnKindAnyOf/li")]), None)
+cells = [c for row in ET.parse(lab / "StructureLayoutDefs_WarLab.xml").getroot().findall(".//layouts/li/li") for c in row.text.split(",")]
+casket = next((d for f in (RACES / "Defs").rglob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == (symbol.findtext("thing") if symbol is not None else "-")), None)
+check("one lies asleep in the War Lab, in a casket that wakes him as an enemy", symbol is not None and cells.count(symbol.findtext("defName")) == 1 and casket is not None and casket.findtext("thingClass").rsplit(".", 1)[1].encode() in built[RACES])
+
 xeno = next(d for d in ET.parse(RACES / "Defs/XenotypeDefs/RimMandrakeXenotypes.xml").getroot() if d.findtext("defName") == "RSW_RimMandrakeRakata"); genes = [li.text for li in xeno.findall("genes/li")]
 gene = next(d for f in (RACES / "Defs/GeneDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == "RSW_RakatanHair"); tag = gene.findtext("modExtensions/li/styleTag")
 check("the hairstyles are theirs", len(hairs) == 3 and "RSW_RakatanHair" in genes and "Hair_BaldOnly" not in genes and {li.text for li in gene.findall("hairTagFilter/tags/li")} == {"Bald", tag} and all([li.text for li in h.findall("styleTags/li")] == [tag] for h in hairs.values()))

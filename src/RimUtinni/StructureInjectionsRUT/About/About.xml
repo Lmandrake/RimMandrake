@@ -55,5 +55,7 @@ Absorbed RimUtinni: Vault Dungeons (mandrake.rut.injections).</description>
     <li>mandrake.rm.biomes</li>
     <li>mandrake.rm.flowworks</li>
     <li>mandrake.rsw.coldstorage</li>
+      <!-- The War Lab's Forsaken lord and his casket (Defs/WarLab). Soft: without it the cell stays empty. -->
+    <li>mandrake.rsw.starwarsraces</li>
   </loadAfter>
 </ModMetaData>

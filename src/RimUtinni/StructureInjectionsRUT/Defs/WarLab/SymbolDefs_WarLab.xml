@@ -16,4 +16,12 @@
     <thing>RUT_WarLabReactorCore</thing>
     <spawnPartOfFaction>false</spawnPartOfFaction>
   </KCSG.SymbolDef>
+  <KCSG.SymbolDef MayRequire="mandrake.rsw.starwarsraces">
+    <defName>RUT_Symbol_ForsakenLordCasket</defName>
+    <thing>RSW_ForsakenSleeperCasket</thing>
+    <containPawnKindAnyOf>
+      <li>RSW_ForsakenLord</li>
+    </containPawnKindAnyOf>
+    <chanceToContainPawn>1</chanceToContainPawn>
+  </KCSG.SymbolDef>
 </Defs>

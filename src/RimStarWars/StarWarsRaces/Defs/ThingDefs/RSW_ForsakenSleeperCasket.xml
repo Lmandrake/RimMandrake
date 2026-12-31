@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The casket of the game, for one of the first Forsaken. It looks the same from outside; who is in it wakes as an enemy (Source/RSW_ForsakenSleeper.cs). -->
+<Defs>
+
+  <ThingDef ParentName="AncientCryptosleepCasket">
+    <defName>RSW_ForsakenSleeperCasket</defName>
+    <thingClass>RimMandrake.StarWars.Races.Building_ForsakenSleeperCasket</thingClass>
+  </ThingDef>
+
+</Defs>

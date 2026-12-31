@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ruler of the first Rakatan, whom everyone alive calls the Forsaken. He lies in a sleeper casket in the War Lab (StructureInjectionsRUT, Defs/WarLab) and wakes as
+     an enemy. He alone comes in the gown and the crown of rank (RimStarWars: Garments, asked for by tag); without that mod he wears nothing of them. -->
+<Defs>
+
+  <PawnKindDef>
+    <defName>RSW_ForsakenLord</defName>
+    <label>Forsaken lord</label>
+    <race>Human</race>
+    <combatPower>220</combatPower>
+    <defaultFactionDef>AncientsHostile</defaultFactionDef>
+    <backstoryCryptosleepCommonality>1</backstoryCryptosleepCommonality>
+    <itemQuality>Excellent</itemQuality>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <apparelMoney>6000~8000</apparelMoney>
+    <apparelTags>
+      <li>RSW_Wear_ForsakenBodyRuler</li>
+      <li>RSW_Wear_ForsakenHeadRuler</li>
+    </apparelTags>
+    <specificApparelRequirements>
+      <li>
+        <requiredTag>RSW_Wear_ForsakenBodyRuler</requiredTag>
+      </li>
+      <li>
+        <requiredTag>RSW_Wear_ForsakenHeadRuler</requiredTag>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>4000~6000</weaponMoney>
+    <weaponTags>
+      <li>KotORMelee_rakatan</li>
+    </weaponTags>
+    <xenotypeSet>
+      <xenotypeChances>
+        <RSW_RimMandrakeRakata>1.0</RSW_RimMandrakeRakata>
+      </xenotypeChances>
+    </xenotypeSet>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>14~18</range>
+      </li>
+      <li>
+        <skill>Intellectual</skill>
+        <range>14~18</range>
+      </li>
+      <li>
+        <skill>Social</skill>
+        <range>10~14</range>
+      </li>
+    </skills>
+    <initialWillRange>8~10</initialWillRange>
+    <initialResistanceRange>60~80</initialResistanceRange>
+  </PawnKindDef>
+
+</Defs>
