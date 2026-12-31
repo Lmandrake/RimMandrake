@@ -166,6 +166,7 @@ namespace RimMandrake.Biomes
             var nbs = new List<PlanetTile>();
             var nbVerts = new List<List<Vector3>>();
             var shore = new HashSet<int>();       // the tiles round the sea: the steam drifts over them and is gone at their far side
+            var edge = new Dictionary<Vector3, float>();      // the corners of the sea and its share there
             LayerSubMesh sea = null, sky = null;
             float windSign = 0f;
             foreach (int i in tiles)
@@ -194,6 +195,7 @@ namespace RimMandrake.Biomes
                         if (here.Contains(nbs[k].tileId)) same++;
                     }
                     share[j] = (float)same / total;
+                    edge[verts[j]] = share[j];
                 }
                 Room(ref sea, water, mine);
                 Emit(sea, verts, center, dist, share, off(center), 1f, waterLift, uv, windSign, off);
@@ -201,6 +203,18 @@ namespace RimMandrake.Biomes
                 Room(ref sky, air, mine);
                 for (int j = 0; j < share.Length; j++) share[j] = 1f;
                 Emit(sky, verts, center, dist, share, off(center), 1f, steamLift, uv, windSign, off);
+            }
+            // The ground of a painted look has a ragged coast, which draws back from the corners of a land tile. The water runs on under the land there,
+            // or the bare sea of the look shows as a flat wedge. The ground lies over it (RM_WorldLooks.groundQueue). Today's look has no such coast.
+            if (RM_WorldLooks.Chosen() != null) foreach (int i in shore)
+            {
+                if (wet(i)) continue;
+                pl.GetTileVertices(i, verts);
+                if (verts.Count < 3) continue;
+                var share = new float[verts.Count];
+                for (int j = 0; j < verts.Count; j++) edge.TryGetValue(verts[j], out share[j]);
+                Room(ref sea, water, mine);
+                Emit(sea, verts, pl.GetTileCenter(i), new float[verts.Count], share, 0f, 1f, waterLift, uv, windSign, null);
             }
             if (air != null)
             {

@@ -137,6 +137,24 @@ def t_the_bed_of_salt_has_its_pictures(f):
     return bad
 
 
+def t_the_water_runs_under_a_ragged_coast(f):
+    """A painted look draws its coast inside the corners of a land tile. Water that ends at the hex leaves a bare wedge there."""
+    code, bad = re.sub(r"//.*", "", f[LOOKS]), []
+    m = re.search(r"if \(RM_WorldLooks\.Chosen\(\) != null\) foreach \(int i in shore\)\s*\{(.*?)\n            \}", code, re.S)
+    if not m:
+        return ["the water of a sea ends at the hexes of its tiles in a painted look"]
+    if "if (wet(i)) continue;" not in m.group(1):
+        bad.append("the water of one sea is laid over the tiles of another")
+    if "edge.TryGetValue(verts[j], out share[j])" not in m.group(1) or "edge[verts[j]] = share[j];" not in code:
+        bad.append("the water under the land does not go on from the share that the sea has at that corner")
+    if not re.search(r"Emit\(sea, verts, pl\.GetTileCenter\(i\), new float\[verts\.Count\], share, 0f, 1f, waterLift,", m.group(1)):
+        bad.append("no water is laid under the land tiles of the coast")
+    water, ground = (int(re.search(r"int %s = (\d+);" % n, f[x]).group(1)) for n, x in (("waterQueue", LOOKS), ("groundQueue", "RM_WorldLooks.cs")))
+    if ground <= water:
+        bad.append("the ground of a look does not lie over the water, so the water would cover the land")
+    return bad
+
+
 def t_panes_end_where_they_began(f):
     """The clock starts again after 7200 s. A pane that does not turn a whole number of times until then jumps."""
     s = re.sub(r"//.*", "", f["RM_WorldTwilightPanes.frag.glsl"])
@@ -288,6 +306,10 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_panes_fill_the_sea, LOOKS, 'water.SetVector("_Panes", Four(panes));', 'water.SetVector("_Panes", Four(paneLight));'),
     (t_the_panes_fill_the_sea, "RM_WorldTwilightPanes.frag.glsl", "mix(-0.030, -0.016,", "mix(-0.300, -0.014,"),
     (t_twilight_sun_sheen_only_on_lit_side, "RM_WorldTwilightPanes.frag.glsl", "if (lit > 0.0)", "if (true)"),
+    (t_the_water_runs_under_a_ragged_coast, LOOKS, "if (RM_WorldLooks.Chosen() != null) foreach (int i in shore)", "if (false) foreach (int i in shore)"),
+    (t_the_water_runs_under_a_ragged_coast, LOOKS, "if (wet(i)) continue;", ""),
+    (t_the_water_runs_under_a_ragged_coast, LOOKS, "edge[verts[j]] = share[j];", ""),
+    (t_the_water_runs_under_a_ragged_coast, "RM_WorldLooks.cs", "groundQueue = 3508;", "groundQueue = 3504;"),
     (t_prev_twilight_uniforms, "prev.py", "sea=='twi'", "False"),
 )
 
@@ -297,7 +319,7 @@ def main():
     checks = (t_shipped_switches, t_every_shader_is_there, t_the_clock_reaches_the_shader, t_real_clock, t_switches_redraw,
               t_sea_face_has_no_depth, t_noise_has_no_cuts, t_old_game_loads_nothing_of_this, t_descending_sea_ramps,
               t_the_bed_of_salt_has_its_pictures, t_panes_end_where_they_began, t_each_piece_has_its_own_colour, t_the_panes_fill_the_sea,
-              t_twilight_sun_sheen_only_on_lit_side, t_prev_twilight_uniforms)
+              t_twilight_sun_sheen_only_on_lit_side, t_prev_twilight_uniforms, t_the_water_runs_under_a_ragged_coast)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:

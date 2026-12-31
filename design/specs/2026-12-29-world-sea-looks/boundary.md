@@ -95,5 +95,7 @@ colored."
   compiler puts the call, and no straight cut stands in a sea.
 - **old-game-loads-nothing-of-this.** `TerminalBiomes/LoadFolders.xml` gives the `1.7` folder to 1.7 only.
 - **dll-built-from-source.** The committed DLL is built from these sources.
+- **the-water-runs-under-a-ragged-coast.** In a painted look the ground draws its coast inside the corners of a land tile. The milk and the boil run on under
+  the land tiles beside the sea, and the ground lies over them, so no flat wedge of bare sea stands at a corner of the coast. Today's look has no such coast and gets no such water.
 - Live: **follows-the-biome.** A tile that becomes the Scald boils after the redraw, and one that stops being the Scald does not.
 - Live: **moves-while-paused.** Two pictures a second apart of a paused game differ over the Scald, and do not when the look is off.
