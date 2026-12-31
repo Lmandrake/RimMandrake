@@ -152,6 +152,7 @@ def main():
                         row("lit-side-to-the-sun", "%s: %d readings of %d rocks before the sky lean %.2f toward the sun, away from it: %s" % (view, len(got), len({x[1] for x in got}), mean, bad or "none"),
                             mean > 0.12 and len(bad) <= len(got) // 10 if len({x[1] for x in got}) >= 4 else None)
                     ask(FX, "Switch", "only", "")
+                    ask(BELT, "Switch", "on", "true")
                     for view in ("4_oblique", "5_close", "1_sun_side"):
                         look(view)
                         seen = {t: at for t in tiles for at, hidden in (where(t),) if not hidden and at and 20 < at["x"] < wide - 20 and 20 < at["y"] < high - 20}

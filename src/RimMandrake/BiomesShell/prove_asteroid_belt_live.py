@@ -39,12 +39,18 @@ def card_share(seconds):
     exe = "/mnt/c/Windows/System32/nvidia-smi.exe"
     got, end = [], time.time() + seconds
     while time.time() < end:
-        r = subprocess.run([exe, "--query-gpu=utilization.gpu,clocks.gr", "--format=csv,noheader,nounits"], capture_output=True, text=True)
-        if r.returncode:
+        try:
+            r = subprocess.run([exe, "--query-gpu=utilization.gpu,clocks.gr", "--format=csv,noheader,nounits"], capture_output=True, text=True)
+        except OSError:
+            r = None
+        if r is None or r.returncode:
+            left = end - time.time()
+            if left > 0:
+                time.sleep(left)   # wait-for: finish the frame-count window even without nvidia-smi
             return None
         got.append(float(r.stdout.split(",")[0]))
         time.sleep(0.2)   # wait-for: the next sample of the card
-    return statistics.median(got)
+    return statistics.median(got) if got else None
 
 
 def main():

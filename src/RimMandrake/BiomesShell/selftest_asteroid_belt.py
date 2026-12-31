@@ -126,6 +126,9 @@ def t_ships_on_and_switches(f):
             bad.append("%s is not shipped, saved and reset as %s" % (name, value))
     if not re.search(r"CheckboxLabeled\([^;]*ref RM_BiomesSettings\.asteroidBelt,", m) or not re.search(r"RM_BiomesSettings\.asteroidBeltDensity = [^;]*list\.SliderLabeled\(", m):
         bad.append("the settings page has no switch or no slider")
+    look_search = re.search(r'SettingsKitCore\.Matches\("([^"]+)",\s*searchQuery\)\)\s*\{\s*WorldMapLookChoice\(list\);', m)
+    if not look_search or any(w not in look_search[1].split() for w in ("asteroids", "belt", "rubble", "gravel", "rocks")):
+        bad.append("searching Mod Settings for belt, rubble, gravel, asteroids or rocks hides the belt settings")
     if "RM_WorldBelt.Patch(harmony);" not in f[LOOK]:
         bad.append("it is never drawn")
     if "!RM_BiomesSettings.asteroidBelt ||" not in body(f, "static void DrawPostfix") or "builtDensity != RM_BiomesSettings.asteroidBeltDensity" not in body(f, "static void Draw()"):
@@ -273,6 +276,36 @@ def t_a_flyable_one_stands_out(f):
     return [] if ok else ["an asteroid that one can fly to is as dark as the rubble round it, or shines where there is none"]
 
 
+def t_live_proof_card_share():
+    """card_share(seconds) keeps the full frame-count window and returns None when nvidia-smi is missing or fails."""
+    import types
+    import prove_asteroid_belt_live as live_proof
+    bad = []
+    real_run, real_time, real_sleep = live_proof.subprocess.run, live_proof.time.time, live_proof.time.sleep
+    try:
+        for label, runner, want in (
+            ("missing", lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError("no nvidia-smi")), None),
+            ("nonzero", lambda *a, **k: types.SimpleNamespace(returncode=1, stdout=""), None),
+            ("ok", lambda *a, **k: types.SimpleNamespace(returncode=0, stdout="42, 2100\n"), 42.0),
+        ):
+            now, slept = [100.0], []
+            live_proof.subprocess.run = runner
+            live_proof.time.time = lambda: now[0]
+            live_proof.time.sleep = lambda s: (slept.append(s), now.__setitem__(0, now[0] + s))
+            try:
+                got = live_proof.card_share(5.0)
+            except Exception as e:
+                bad.append("card_share(%s) raised %s: %s" % (label, type(e).__name__, e))
+                continue
+            if got != want:
+                bad.append("card_share(%s) returned %r, want %r" % (label, got, want))
+            if sum(slept) < 4.9:
+                bad.append("card_share(%s) only waited %.2fs of a 5.0s frame-count window" % (label, sum(slept)))
+    finally:
+        live_proof.subprocess.run, live_proof.time.time, live_proof.time.sleep = real_run, real_time, real_sleep
+    return bad
+
+
 KERNEL_MUTANTS = (  # (the check that must go red, file, old, new)
     (t_thousands_of_all_sizes, "def", "<gravel>14000<", "<gravel>90<"),
     (t_thousands_of_all_sizes, KERNEL, "-1.0 / power)", "-0.01 / power)"),
@@ -295,6 +328,7 @@ TEXT_MUTANTS = (
     (t_ships_on_and_switches, MOD, "public static bool asteroidBelt = true;", "public static bool asteroidBelt;"),
     (t_ships_on_and_switches, MOD, 'Scribe_Values.Look(ref asteroidBeltDensity, "asteroidBeltDensity", 1f);', ""),
     (t_ships_on_and_switches, MOD, "            asteroidBeltDensity = 1f;\n", ""),
+    (t_ships_on_and_switches, MOD, "asteroids belt rubble gravel rocks", ""),
     (t_ships_on_and_switches, LOOK, "RM_WorldBelt.Patch(harmony);", ""),
     (t_ships_on_and_switches, GAME, "!RM_BiomesSettings.asteroidBelt ||", ""),
     (t_scenery_only, GAME, "failed = true;", ""),
@@ -327,7 +361,7 @@ def main():
     except SystemExit as e:
         print("RESULT: UNMEASURED, not a pass or a fail: no dotnet.exe here to run the kernel (%s)" % e)
         return 2
-    bad = [(c.__name__, w) for c in on_pieces for w in c(o)] + [(c.__name__, w) for c in on_text for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+    bad = [(c.__name__, w) for c in on_pieces for w in c(o)] + [(c.__name__, w) for c in on_text for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()] + [("t_live_proof_card_share", w) for w in t_live_proof_card_share()]
     python = next((p for p in rocks_test.PYTHONS if os.path.exists(p) and subprocess.run([p, "-c", "import moderngl, numpy, PIL"], capture_output=True).returncode == 0), None)
     if not python or not os.path.exists(os.path.join(rocks_test.SHEETS, "Shape.png")):
         print("UNMEASURED %s: no Python with moderngl, or no picture sheets in this clone; every other check counts" % ", ".join(c.__name__ for c in on_picture))
@@ -345,7 +379,7 @@ def main():
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(on_pieces) + len(on_text) + len(on_picture) + 1,
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(on_pieces) + len(on_text) + len(on_picture) + 2,
           len(KERNEL_MUTANTS) + len(TEXT_MUTANTS) + (len(DRAWN_MUTANTS) if on_picture else 0)))
     return 1 if bad else 0
 

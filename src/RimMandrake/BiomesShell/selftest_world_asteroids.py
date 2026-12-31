@@ -25,7 +25,7 @@ DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 BENCH = os.path.join(HERE, "bench_world_asteroids.py")
 PYTHONS = (sys.executable, os.path.expanduser("~/.cache/wlook-venv/bin/python"))
 CODE, MOD, LOOK, LINE, FX = "RM_WorldAsteroids.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_AsteroidLine.cs", "RM_WorldEffects.cs"
-FRAG, VERT, BAKE = "RM_WorldAsteroid.frag.glsl", "RM_WorldAsteroid.vert.glsl", "bake_asteroids.py"
+FRAG, VERT, BAKE, LIVE = "RM_WorldAsteroid.frag.glsl", "RM_WorldAsteroid.vert.glsl", "bake_asteroids.py", "prove_world_asteroids_live.py"
 
 
 def read(p):
@@ -43,6 +43,7 @@ def load():
     f[BAKE] = read(os.path.join(PART, "Tools", BAKE))
     f["rows"] = read(os.path.join(V17, "Defs", "WorldAsteroids", "RM_AsteroidLooks.xml"))
     f["def"] = read(os.path.join(V17, "Defs", "ShaderDefs", "RM_WorldAsteroid.xml"))
+    f[LIVE] = read(os.path.join(HERE, LIVE))
     return f
 
 
@@ -170,6 +171,17 @@ def t_the_sheets_ship(f):
     if '"WorldAsteroids"' not in f[CODE] or "linear: true" not in f[CODE]:
         bad.append("the sheets are read as a picture and not as numbers")
     return bad
+
+
+def t_live_proof_restores_belt(f):
+    """After turning BELT off for the SKY check, restore it before later checks and cost."""
+    s = f[LIVE]
+    off = s.find('ask(BELT, "Switch", "on", "false")')
+    after_sky = s.find('row("the-game-finds-the-rock"')
+    on = s.find('ask(BELT, "Switch", "on", "true")', off)
+    if off != -1 and not (off < on < after_sky):
+        return ["prove_world_asteroids_live.py turns BELT off for SKY and leaves it off for later checks and cost"]
+    return []
 
 
 SEAM_CHECK = r"""
@@ -344,13 +356,14 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_drawn_in_its_place, FRAG, "(1.0 - smoothstep(1.25, 1.62, 1.0 + away))", "smoothstep(1.62, 1.25, 1.0 + away)"),
     (t_the_sheets_ship, CODE, 'Sheet("Shape")', 'Sheet("Shapes")'),
     (t_the_sheets_ship, CODE, "linear: true", "linear: false"),
+    (t_live_proof_restores_belt, LIVE, 'ask(BELT, "Switch", "on", "true")', ""),
 )
 
 
 def main():
     f = load()
     checks = (t_the_game_keeps_its_own, t_ships_on_and_switches, t_the_line_stands_still, t_the_same_rock_after_a_load, t_one_set_of_numbers, t_a_row_is_whole,
-              t_drawn_in_its_place, t_the_sheets_ship)
+              t_drawn_in_its_place, t_the_sheets_ship, t_live_proof_restores_belt)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:
