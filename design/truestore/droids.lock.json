@@ -783,6 +783,17 @@
    }
   },
   {
+   "statement": "The droid hacking station of his words of 2026-12-31 is the build bench, a workbench where the clan cobbles a droid together from parts; it has nothing to do with breaking into a droid's mind: \"I meant hacking only in the sense of a workbench where you can 'hack' parts together.\" [SAID:3472]",
+   "sources": {
+    "SAID:3472": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T16:17:33Z\", \"eid\": \"S20261231T161733Z-c694\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T161733Z-c694\", \"session\": \"9ae6d441-edaf-491d-848d-4732d6969e0c\", \"source\": \"typed\", \"words\": \"I mis-spoke when I said droid hacking station. I meant hacking only in the sense of a workbench where you can 'hack' parts together.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Every part of a droid is drawn on its body: \"But it would be epic. Very Jawa.\" Odd parts and tools alone would be drawn only if a trial proved it infeasible (his card of 2026-12-27). [DROIDWORKSANSWERS:118-119]",
    "sources": {
     "DROIDWORKSANSWERS:118-119": {

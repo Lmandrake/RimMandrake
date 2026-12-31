@@ -74,6 +74,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - DELEGATED (2026-11-01): each thing that stands at a site is lifted whole, broken for scrap, or left. Colonists lift gear, traps, turrets and barricades, and only after the site is theirs; a Jawa may also disarm a trap and take it. A lifted turret comes away damaged. [LIFT:13] [LIFT:39-43]
 - DELEGATED (2026-11-01): only the hauler droid lifts heavy machines and wrecked machines, and only it lifts from a site that others still hold; those who see it know of the theft. Hulks and wrecks are broken for scrap and never lifted. [LIFT:37-38] [LIFT:47-48] [LIFT:73-74]
 - A protocol droid gives a real advantage in trade, and going without one is a risk. [DWORDS:29]
+- The droid hacking station of his words of 2026-12-31 is the build bench, a workbench where the clan cobbles a droid together from parts; it has nothing to do with breaking into a droid's mind: "I meant hacking only in the sense of a workbench where you can 'hack' parts together." [SAID:3472]
 
 ## Parts on the body, and dangerous work
 
