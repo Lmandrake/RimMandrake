@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  THE ONE HOME of the interface skin. Every colour and every texture of the interface is named here once.
+  A change here changes all: the game's own windows (the Menu Shell's reach sets the fields of <game> at start),
+  every window of ours that asks RimMandrake.Shared.SkinHome by name, and the RimThemes theme beside it
+  (skin_home.py writes its meta.xml colours from this file; selftest_menushell.py fails when they differ).
+  How it reaches everything: design/specs/2026-12-31-jawa-interface/one_skin.md.
+
+  The values are the helm look that ships today (the user, 2026-09-05: old and worn, not brown rusted).
+  The user picks the final look on the page of 2026-12-31; then the values and pictures change here only.
+  A colour is r,g,b or r,g,b,a, each 0 to 255.
+-->
+<Skin>
+  <name>Helm of the Utinni</name>
+
+  <colours>
+    <!-- grounds -->
+    <face>18,21,26,235</face>            <!-- the ground of a window -->
+    <plate>30,35,33,235</plate>          <!-- a sunk pane inside a window; an unchosen row -->
+    <plateChosen>64,71,68,235</plateChosen>  <!-- a chosen row -->
+    <line>150,160,175</line>             <!-- the thin line around a window and a pane -->
+    <!-- words -->
+    <ink>237,235,226</ink>               <!-- text -->
+    <quiet>170,176,179</quiet>           <!-- quiet facts: grey, never small -->
+    <!-- signals; each one also has a second sign (a word, a mark) where a window uses it -->
+    <accent>241,197,109</accent>         <!-- amber: waiting, chosen, new; the glow of a lamp -->
+    <bad>255,160,148</bad>
+    <good>191,227,176</good>
+    <hover>150,104,44</hover>            <!-- the tint under the mouse -->
+    <menuRow>24,28,32,215</menuRow>      <!-- a row of a right-click menu -->
+    <menuRowHover>92,82,52,225</menuRowHover>
+  </colours>
+
+  <textures>
+    <button>UI/RUT_Skin/Button</button>
+    <buttonOver>UI/RUT_Skin/ButtonOver</buttonOver>
+    <buttonClick>UI/RUT_Skin/ButtonClick</buttonClick>
+    <command>UI/RUT_Skin/Command</command>
+    <windowFrame>UI/RUT_Skin/WindowFrame</windowFrame>   <!-- a 9-slice atlas with a clear middle; a corner is a quarter of its width -->
+    <windowFace>UI/RUT_Skin/WindowFace</windowFace>     <!-- tiled under the frame -->
+  </textures>
+
+  <numbers>
+    <windowFaceInset>8</windowFaceInset>   <!-- the face starts this far inside the window's edge, under the frame's band -->
+    <windowFrameMinSide>96</windowFrameMinSide> <!-- a window with a shorter side keeps the plain ground and line -->
+  </numbers>
+
+  <!-- The game's own static fields. The reach sets each one at start and puts the game's own value back when the
+       skin is switched off. A field that a game update removed is skipped with one warning; the others are set. -->
+  <game>
+    <li><field>Verse.Widgets.WindowBGFillColor</field><colour>face</colour></li>
+    <li><field>Verse.Widgets.WindowBGBorderColor</field><colour>line</colour></li>
+    <li><field>Verse.Widgets.MenuSectionBGFillColor</field><colour>plate</colour></li>
+    <li><field>Verse.Widgets.MenuSectionBGBorderColor</field><colour>line</colour></li>
+    <li><field>Verse.Widgets.OptionUnselectedBGFillColor</field><colour>plate</colour></li>
+    <li><field>Verse.Widgets.OptionSelectedBGFillColor</field><colour>plateChosen</colour></li>
+    <li><field>Verse.GenUI.MouseoverColor</field><colour>hover</colour></li>
+    <li><field>Verse.FloatMenuOption.ColorBGActive</field><colour>menuRow</colour></li>
+    <li><field>Verse.FloatMenuOption.ColorBGActiveMouseover</field><colour>menuRowHover</colour></li>
+    <li><field>RimWorld.InspectPaneUtility.InspectTabButtonFillTex</field><solid>face</solid></li>
+    <li><field>Verse.Widgets.ButtonBGAtlas</field><texture>button</texture></li>
+    <li><field>Verse.Widgets.ButtonBGAtlasMouseover</field><texture>buttonOver</texture></li>
+    <li><field>Verse.Widgets.ButtonBGAtlasClick</field><texture>buttonClick</texture></li>
+    <li><field>Verse.Command.BGTex</field><texture>command</texture></li>
+    <li><field>Verse.Command.BGTexShrunk</field><texture>command</texture></li>
+  </game>
+</Skin>

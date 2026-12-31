@@ -637,9 +637,6 @@ MODS = {
         "Thrown weapons that come back": "Now",
         "Ion and stun damage": "Now",
     }, ()),
-    "RustChrome": ("RustChromeMod.cs", "RustChrome.csproj", {
-        "Rust & Chrome UI theme": "Now",
-    }, ()),
     "SacredGraffiti": ("RUT_SacredGraffitiMod.cs", "RimMandrake.Utinni.SacredGraffiti.csproj", {
         "Sacred marks from rituals": "Now",
     }, ()),

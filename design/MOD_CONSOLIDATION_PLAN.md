@@ -66,7 +66,7 @@ Each part keeps its folder, its tests, its own program file and its own settings
 | Inhabited | general | Inhabited, The Bazaar, Property, Aftermath, Raid Redesigner, Colony Visibility, Stranded, Traces, Structure Injections |
 | Shipworks | general | Gravship Landing, Acoustic Scanner, Keel Hoist, Mine Shaft, Deep Drill, Solar Mirrors, Atmospheric Base |
 | Salvage | general | Wrecked Machines, Assailant Salvage |
-| Graffiti and Looks | general | Graffiti, Luminous Pigment, Flame Statues, Rust Chrome, Painted Clothes |
+| Graffiti and Looks | general | Graffiti, Luminous Pigment, Flame Statues, Painted Clothes |
 | Baroque Basics | general | Repaint (the game's own pictures painted again), Machine Looks (several styles for one thing; on hold), Shared Work Spots |
 | Kinetic Arms | general | Kinetic Arms, Warcasket |
 | Core | general | Creature Behaviors, Oracle, Lore Stages, the draw-order rule, the general fixes |

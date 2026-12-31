@@ -1,0 +1,3 @@
+Before you choose a look or a design from old work, read the retired spec and his words FIRST (./old-designs show <page>, design/truestore/his_words/art_and_look.md). On 2026-12-31 the interface page was announced with the red crawler wall as the pick; his ruling of 2026-09-05 ("more like the ancient ship controls than the rusty scavenger look ... old and worn but not brown rusted") was found 20 minutes later in the retired ui_shell_spec.md, and the page, the Conductor log and another run's inbox had to be corrected. ./lore asked two ways had not found the ruling; the retired page did.
+item: RIMMANDRAKE_ONE_JAWA_AND_STAR_WARS_LOOK_FOR_THE_WHOLE
+home: NONE

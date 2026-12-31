@@ -1,10 +1,8 @@
 """validation.py -- modcheck suite for RimUtinni Menu Shell (mandrake.rut.menushell).
 
-Pure-XML/texture mod: confirmed by directory listing -- no `Source/`, no
-`Assemblies/`, no `.cs` or `.dll` anywhere under `src/RimUtinni/MenuShell/`
-(`find ... -iname "*.cs" -o -iname "*.dll"` and `-type d -iname "Assemblies"`
-both return nothing). Per the briefing's own rule for this shape:
-`suite.toggles = []`, every component is `beyond_toggle=True`.
+Since 2026-12-31 the mod has one assembly, the reach of the interface skin (`Source/SkinReach.cs`), with one
+Mod Setting, `skinEnabled`. The home of the skin is `Textures/Skin/skin.xml`; `skin_home.py check` is its offline check
+and the chain `skin_reach_live` its live proof (`SkinReach.Proof` through jawa/static_call).
 
 Read whole before writing this: `About/About.xml`, both `Defs/*.xml` files,
 `Defs/UtinniShell/VBE_Backgrounds_Utinni.xml`, `RimThemes/Utinni Shell/
@@ -27,7 +25,7 @@ unknown -- not attempted here rather than guessed at. This is the one
 `TipSetDef`, `RUT_TipSet_Jawa`, that is pure vanilla-compatible XML with no
 dependency at all, so it is the ONLY thing this suite proves live.
 
-A REAL, WALK-DOC-IS-STALE FINDING, same family as RustChrome's: the walk doc
+A REAL, WALK-DOC-IS-STALE FINDING: the walk doc
 (`design/validation_walks/RimUtinni/MenuShell.md`, step 2 and "must be
 true") says `RUT_TipSet_Jawa`'s `<tips>` list has **29** entries. Counted
 directly (`grep -c '<li>' Defs/TipSetDefs.xml`, 2026-09-17): it is **30**.
@@ -47,15 +45,11 @@ Still not proven / out of this validator's floor:
      no def, no debug action and no bridge tool that reads back an applied
      UI texture or Widgets colour -- genuinely untestable via the bridge,
      appearance-only, and squarely the walk doc's own `[S]` human-look step.
-  3. The "no C#/Assemblies" structural claim in About.xml's own description
-     is confirmed by directory listing (see above) at AUTHORING time, not
-     re-proven live by this suite on every run -- a future commit adding a
-     `Source/` folder would not be caught here.
 """
 from modcheck import Suite, ExpectationFailed
 
 suite = Suite("MenuShell")
-suite.toggles = []   # no Source/, no ModSettings -- every component beyond_toggle
+suite.toggles = ["skinEnabled"]
 
 EXPECTED_TIP_COUNT = 30   # grep -c '<li>' Defs/TipSetDefs.xml, 2026-09-17 --
                           # the walk doc's own "29" is stale, see docstring
@@ -172,7 +166,7 @@ def shell_orbit_static(t):
 @suite.chain("shell_theme_static")
 def shell_theme_static(t):
     """Offline, its own chain so a background failure cannot mask it: BGPlanet.png, RimThemes meta.xml
-    colours, and no Source/ or Assemblies/ (About.xml's XML/texture-only claim)."""
+    colours, and the one home of the skin (skin_home.check: whole, its pictures there, the RimThemes copies equal)."""
     import os as _o
     import xml.etree.ElementTree as _ET
     here = _o.path.dirname(_o.path.abspath(__file__))
@@ -202,8 +196,62 @@ def shell_theme_static(t):
                 bad.append("meta.xml %s=%s is not a 3/4-tuple in 0..%g" % (el.tag, v, top))
         if colours < 5:
             bad.append("meta.xml: blind parse, only %d colour keys" % colours)
-        for d in ("Source", "Assemblies"):
-            if _o.path.isdir(_o.path.join(here, d)):
-                bad.append("%s/ exists: About.xml's XML/texture-only claim is false" % d)
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("skin_home_%d" % id(here), _o.path.join(here, "skin_home.py"))
+        _sh = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_sh)
+        bad.extend("skin home: " + b for b in _sh.check(here))
         if bad:
             raise ExpectationFailed("; ".join(bad))
+
+
+SKIN_PROOF = "RimUtinni.MenuShell.SkinReach"
+
+
+def _skin_kv(t, args):
+    r = t.bridge_call("jawa/static_call", type=SKIN_PROOF, method="Proof", args=args)
+    if not t._guard():
+        return None, ""
+    text = (r or {}).get("result") if isinstance(r, dict) else None
+    if text in (None, ""):
+        t.upstream_reason = "UNMEASURED: SkinReach.Proof answered nothing (DLL not built or not deployed?): %s" % (
+            str((r or {}).get("message") or (r or {}).get("error"))[:120])
+        t.upstream_failed = True
+        return None, ""
+    text = str(text)
+    if text.startswith("ERROR"):
+        raise ExpectationFailed("SkinReach.Proof: %s" % text)
+    import re as _re
+    kv = dict(_re.findall(r"(\w+)=(\S+)", text))
+    if not kv:
+        raise ExpectationFailed("SkinReach.Proof answered with no key=value pairs: %s" % text[:200])
+    return kv, text
+
+
+@suite.chain("skin_reach_live")
+def skin_reach_live(t):
+    """The home is read, every <game> field holds the skin's value, the window prefix is patched and draws, and the
+    switch gives the game's own values back. Danger guarded: a game update renames a field or the window call, and
+    the mod loads clean while it paints nothing."""
+    with t.component("home_read_and_every_game_field_holds_the_skin", beyond_toggle=True):
+        kv, text = _skin_kv(t, "read")
+        if kv:
+            if kv.get("source") == "NONE" or kv.get("problem") != "none":
+                raise ExpectationFailed("the home was not read: %s" % text[:300])
+            if kv.get("skipped") != "0" or kv.get("fields") in (None, "0") or kv.get("now_skin") != kv.get("fields"):
+                raise ExpectationFailed("not every game field holds the skin's value: %s" % text[:400])
+            if kv.get("patched") != "1" or kv.get("patch_failures") != "0" or kv.get("frame") == "-":
+                raise ExpectationFailed("the window prefix is not in place or the frame is missing: %s" % text[:300])
+    with t.component("the_window_prefix_draws_a_window", beyond_toggle=True):
+        t.bridge_call("rimworld/open_window_by_type", windowType="RimWorld.Dialog_Options")
+        kv, text = _skin_kv(t, "read")
+        t.bridge_call("rimworld/close_window", windowType="RimWorld.Dialog_Options")
+        if kv and int(kv.get("windows_drawn", "0")) < 1:
+            raise ExpectationFailed("a window is open and the reach drew none: %s" % text[:300])
+    with t.component("skinEnabled_off_gives_the_games_own_values_back", toggle="skinEnabled"):
+        kv, text = _skin_kv(t, "toggle")
+        if kv:
+            if kv.get("off_own") != kv.get("fields") or kv.get("off_active") != "False":
+                raise ExpectationFailed("off did not give every field back: %s" % text[:400])
+            if kv.get("on_skin") != kv.get("fields") or kv.get("on_active") != "True":
+                raise ExpectationFailed("on did not set every field again: %s" % text[:400])

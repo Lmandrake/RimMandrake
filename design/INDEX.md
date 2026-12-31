@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **2609 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **2686 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -160,6 +160,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `Jev_Opportunities.md` | Jev opportunities — where a cheap typed-judgment model changes this project | — |
 | `agent_systems_assessment_2026-11-12.md` | Assessment of Relentless, Artisan and Whittle — 2026-11-12 | 📜 names a retired era |
 | `alpha_biomes_census_2026-11-01.md` | Alpha Biomes census: the rest of the names, decided (2026-11-01) | — |
+| `ancient_scenery_off_2026-12-31.md` | The base game's ancient scenery is off on every new map (2026-12-31) | — |
 | `architecture_switch_harness_2026-10-29.md` | Build them all and switch: a harness that answers architecture questions in days (2026-10-29) | 📜 names a retired era |
 | `arena_verdict_summary_2026-11-01.md` | The arena trial: what it showed and what it did not (1 November 2026) | 📜 names a retired era |
 | `art_judge_brief.md` | Art judge brief — the written constraints an art-judging agent applies | — |
@@ -401,7 +402,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `monitoring_concepts_2026-10-25.md` | RimMandrake monitoring concepts (2026-10-25) | 📜 names a retired era |
 | `natural_bodies_as_canals_gpt_review_2026-10-11.md` | — | — |
 | `next_bridge_runbook_2026-10-22.md` | Next bridge sitting: one runbook (written 2026-10-22, offline) | 📜 names a retired era |
-| `nine_voices_v1_lines.md` | The Nine Voices — v1 line corpus (BLESSED by the owner, 2026-09-11) | — |
+| `nine_voices_v1_lines.md` | The Nine Voices — v1 line corpus (written by agents; to be rewritten) | — |
 | `north_star_validation_spec.md` | North stars — binding a mod's intended EXPERIENCE to its validation run | — |
 | `northstar_coverage_audit_2026-10-03.md` | North-star coverage audit — 2026-10-03 (NORTHSTAR_COVERAGE_AUDIT_1) | 📜 names a retired era |
 | `northstar_densification_lessons.md` | Northstar densification — lessons from GimmeSomeSlack (2026-10-05) | — |
@@ -514,6 +515,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `texregen_unproven_adjudication.md` | Live art with no pipeline record, adjudicated (TEXREGEN_UNPROVEN_ASK_THE_SHEETS) | 📜 names a retired era |
 | `ticket_history_2026-12-28.md` | What the old tickets leave to the history of each mod | — |
 | `ticket_naming_2026-10-10.md` | Ticket naming: SUBJECT_INTENT_TWIST (2026-10-10) | — |
+| `ticket_questions_2026-12-28.md` | Questions for the user from the ticket sweep of December 28, 2026 | — |
 | `titan_passage_dark_side_calls_2026-11-05.md` | Titan passage on the dark side: can a giant live there? (calls, 2026-11-05) | — |
 | `tps_record.md` | The TPS record — TPS is measured all the time | — |
 | `troubleshooter_first_day_2026-12-11.md` | The Troubleshooter's first day: what worked, what was difficult, what changes | — |
@@ -3088,6 +3090,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `HISTORY.md` | Balance: what the old tickets leave to its history | — |
 
+### `design/concepts/BaroqueBasics/`
+
+| doc | title | status |
+|---|---|---|
+| `looks.md` | Baroque Basics: the four looks, for the painter | — |
+| `styles_plan.md` | Baroque Basics: which art carries the four styles | — |
+
 ### `design/concepts/BlueDesert/`
 
 | doc | title | status |
@@ -5293,7 +5302,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a game that we launch opens behind his windows and takes no focus, Design Version 0.1.1 | — |
+| `boundary.md` | BOUNDARY: a game that we launch opens behind his windows, takes no focus and is silent; a game shown to him is heard, Design Version 0.2.0 | — |
 | `polish.md` | Polish beside design/specs/2026-11-27-launch-behind/boundary.md | — |
 
 ### `design/specs/2026-11-27-list-drift-at-launch/`
@@ -5466,6 +5475,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | Hand launch load hold: a hand launch waits while its machine is at or over its load line, boundary page | — |
+| `polish.md` | Polish beside design/specs/2026-11-29-hand-launch-load-hold/boundary.md | — |
 
 ### `design/specs/2026-11-29-hard-restart-notice-defers/`
 
@@ -7136,7 +7146,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | Clone movement preserves unrelated staged deletions | — |
+| `boundary.md` | Clone movement preserves unrelated staged deletions and unlanded appends | — |
 
 ### `design/specs/2026-12-12-whole-component-read/`
 
@@ -7435,7 +7445,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: the account reset tracker, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: the account reset tracker, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-12-22-conductor-window-small/`
 
@@ -7509,7 +7519,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.1 | — |
+| `boundary.md` | BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.2 | — |
 
 ### `design/specs/2026-12-23-hold-past-its-time/`
 
@@ -7536,6 +7546,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `NOMAD_TRIAL.md` | Can Nomad run one headless RimWorld 1.7 test game in a container? | — |
 | `boundary.md` | BOUNDARY: the headless games, Design Version 0.1.0 | — |
 | `nomad_boundary.md` | BOUNDARY: NomadH1, NomadH2 and on, headless games whose processes run on the user's laptop, Design Version 0.2.0 | — |
+| `polish.md` | Polish for the headless test games (no ticket; fix when the file is next touched) | — |
 
 ### `design/specs/2026-12-23-truestore-in-use/`
 
@@ -7594,6 +7605,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: every selftest starts with a clean environment | — |
+| `polish.md` | Polish beside design/specs/2026-12-25-selftest-clean-env/boundary.md | — |
 
 ### `design/specs/2026-12-25-shared-append/`
 
@@ -7649,7 +7661,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `boundary.md` | BOUNDARY: a builder's picture wish reaches the painters, and the picture comes back judged, Design Version 0.1.0 | — |
+| `boundary.md` | BOUNDARY: a builder's picture wish reaches the painters, and the picture comes back judged, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-12-28-crash-resume/`
 
@@ -7674,8 +7686,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `HOW_TO_RUN_A_SITTING.md` | How to run a sitting at the Map Table | — |
-| `TOUR.md` | The tour of the planet: 23 stops, worst first | — |
+| `TOUR.md` | The tour of the planet: 22 stops, worst first | — |
 | `boundary.md` | BOUNDARY: the Map Table, live edits of the planet with the user looking, Design Version 0.1.0 | — |
+| `repaint_boundary.md` | BOUNDARY: the rules of the planet and the repaint that keeps them, Design Version 0.2.0 | — |
 
 ### `design/specs/2026-12-28-one-home-for-a-biome/`
 
@@ -7688,6 +7701,201 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: one planet tile as one line, read and written whole through the bridge, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-29-sound-without-review/`
+
+| doc | title | status |
+|---|---|---|
+| `ADVICE.md` | Good game sound without hearing every clip | — |
+| `WAY_FORWARD.md` | The way forward for sound, after the trial of December 31, 2026 | — |
+| `WHAT_WE_KNOW.md` | What We Know About Our Sound Work | — |
+| `noise_census_2026-12-31.md` | The clips that mods play and that break the clean-sound rule, 2026-12-31 | — |
+
+### `design/specs/2026-12-29-unsent-draft/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: no program ends a seat window that holds text he did not send, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-29-world-map-look/`
+
+| doc | title | status |
+|---|---|---|
+| `NOTES.md` | Four directions for the look of the world map: what each one needs | — |
+| `TEXTURES.md` | The textures of the four looks: what each file is | — |
+| `boundary.md` | Boundary for the looks of the world map: today's look and four painted ones, one choice in Mod Settings | — |
+
+### `design/specs/2026-12-29-world-map-look/method/`
+
+| doc | title | status |
+|---|---|---|
+| `judge1.md` | — | — |
+| `judge2.md` | — | — |
+| `judge3.md` | — | — |
+| `judge4.md` | — | — |
+| `judge5.md` | — | — |
+| `judge_Chart.md` | — | — |
+| `judge_LowSun.md` | — | — |
+| `judge_Orbit.md` | — | — |
+| `judge_Relief.md` | — | — |
+
+### `design/specs/2026-12-29-world-sea-looks/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary for the sea looks of the globe: the Scald boils, the Grey Sea is milk over a bed of salt, stained glass floats under the water of the Twilight Sea, each sea shows its own face | — |
+
+### `design/specs/2026-12-30-archmagi-upkeep/`
+
+| doc | title | status |
+|---|---|---|
+| `memory_boundary.md` | Boundary: which program holds the memory of Archmagi | — |
+| `pages_boundary.md` | Boundary: the pages that the user has settled close themselves | — |
+
+### `design/specs/2026-12-30-asteroid-line/`
+
+| doc | title | status |
+|---|---|---|
+| `belt.md` | Boundary for the belt of rubble round the terminator | — |
+| `boundary.md` | Boundary for the line of asteroids round the terminator | — |
+| `design.md` | The line of asteroids round the terminator: what it is and why these numbers | — |
+| `look.md` | Boundary for the look of the asteroids of the world map: solid rocks with a day side and a night side | — |
+
+### `design/specs/2026-12-30-machine-limits/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: what each machine refuses to start now, for `./acct limits` and the Ops screen, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-30-marked-places/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary for the marked places of the world map: known, found and spent | — |
+
+### `design/specs/2026-12-30-marks-and-landforms/`
+
+| doc | title | status |
+|---|---|---|
+| `HOW_TO_FOLD.md` | How to fold finds into your biome | — |
+| `PLAN.md` | One plan for every mark on the planet Ash'karr | — |
+
+### `design/specs/2026-12-30-marks-and-landforms/biomes/`
+
+| doc | title | status |
+|---|---|---|
+| `Abyss.md` | The Abyss (`RM_Abyss`): what folds into its map generator | — |
+| `BlueDesert.md` | The Blue Desert (`RM_BlueDesert`): what folds into its map generator | — |
+| `Cauldron.md` | The Cauldron (`RM_Cauldron`): what folds into its map generator | — |
+| `Contagion.md` | The Contagion (`RM_Contagion`): what folds into its map generator | — |
+| `FeverWood.md` | The Fever Wood (`RM_FeverWood`): what folds into its map generator | — |
+| `FloodedCanyon.md` | The Cracked Lands (`RM_FloodedCanyon`): what folds into its map generator | — |
+| `GelatinousSlime.md` | The Gelatinous Slime (`RM_GelatinousSlime`): what folds into its map generator | — |
+| `Greentide.md` | The Greentide (`RM_Greentide`): what folds into its map generator | — |
+| `GreySea.md` | The Grey Sea (`RM_GreySea`): what folds into its map generator | — |
+| `LeaningScrub.md` | The Leaning Scrub (`RM_LeaningScrub`): what folds into its map generator | — |
+| `LongShade.md` | The Long Shade (`RM_LongShade`): what folds into its map generator | — |
+| `Miasma.md` | The Miasma (`RM_Miasma`): what folds into its map generator | — |
+| `Pyrelands.md` | The Pyrelands (`RM_Pyrelands`): what folds into its map generator | — |
+| `RustCathedral.md` | The Rust Cathedral (`RM_RustCathedral`): what folds into its map generator | — |
+| `SleepingIce.md` | The Sleeping Ice (`RM_SleepingIce`): what folds into its map generator | — |
+| `Stillsand.md` | The Stillsand (`RM_Stillsand`): what folds into its map generator | — |
+| `TheChill.md` | The Chill (`RM_TheChill`): what folds into its map generator | — |
+| `TheForge.md` | The Forge (`RM_TheForge`): what folds into its map generator | — |
+| `TheRot.md` | The Rot (`RM_TheRot`): what folds into its map generator | — |
+| `TheScald.md` | The Scald (`RM_TheScald`): what folds into its map generator | — |
+| `TheSump.md` | The Sump (`RM_TheSump`): what folds into its map generator | — |
+| `TwilightSea.md` | The Twilight Sea (`RM_TwilightSea`): what folds into its map generator | — |
+| `Umbra.md` | The Auroral Umbra (`RUT_Umbra`): what folds into its map generator | — |
+| `Warscar.md` | The Warscar (`RM_Warscar`): what folds into its map generator | — |
+| `Wastes.md` | The Wastes (`RM_Wastes`): what folds into its map generator | — |
+| `Webwork.md` | The Webwork (`RM_Webwork`): what folds into its map generator | — |
+| `WeepingStones.md` | The Weeping Stones (`RM_WeepingStones`): what folds into its map generator | — |
+
+### `design/specs/2026-12-30-sound-trial/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the six-minute sound trial, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-30-vanilla-repaint/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the base game's own pictures go out as guide sheets and come back painted, judged and in their own places, and ship as the mod Repaint, Design Version 0.4.0 | — |
+
+### `design/specs/2026-12-30-world-map-effects/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary for the living effects of the world map: lava, aurora, lights, fire, steam, clouds, rings and more | — |
+
+### `design/specs/2026-12-30-world-map-settlements/`
+
+| doc | title | status |
+|---|---|---|
+| `NOTES.md` | Settlements on the painted world map: six ways, and what each one needs | — |
+| `boundary.md` | Boundary for the settlements of the world map and its zoom: a town close by, a worn metal seal farther out, small marks on the whole globe | — |
+
+### `design/specs/2026-12-30-world-map-thin-snow/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary for the thin snow on the cold land of the world map | — |
+
+### `design/specs/2026-12-31-baroque-looks/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: twelve things of a room are painted in each of the four looks of Baroque Basics, judged, and shown as four rooms, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-31-biome-score/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the score of a biome and the comparing page, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-31-clean-sound/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the clean-sound rule and the user's verdicts, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-31-deploy-bulk-copy/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Deploy bulk copy: boundary page | — |
+
+### `design/specs/2026-12-31-jawa-interface/`
+
+| doc | title | status |
+|---|---|---|
+| `one_skin.md` | One skin for the whole interface: how it reaches everything | — |
+
+### `design/specs/2026-12-31-reaper-asks-github/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the reaper asks a clone's own GitHub origin what is landed, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-31-repaint-scale/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: every thing of the base game's art is counted in groups that a player knows, with its state and the parts of it that act, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-31-vanilla-hold/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: one hold keeps every drawing that repaints the base game's own art from the painter, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-31-world-region-names/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | Boundary for the names of lands and seas on the world map: which names, and how they are lettered | — |
 
 ### `design/specs/annotated-facing-elevation/`
 
@@ -7904,7 +8112,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `ResearchKitEastFix.md` | ResearchKitEastFix — validation walk | — |
 | `RimDefDump.md` | RimDefDump — validation walk | — |
 | `RustCathedral.md` | RimMandrake: the Rust Cathedral — validation walk | — |
-| `RustChrome.md` | RustChrome — validation walk | — |
 | `SalvageClaim.md` | SalvageClaim — validation walk | — |
 | `SauridFrillFix.md` | SauridFrillFix — validation walk | — |
 | `Scarlands.md` | RimMandrake: Warscar (Scarlands) — validation walk | — |

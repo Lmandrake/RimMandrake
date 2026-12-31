@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RUT_MenuShell_SettingsName>Menu Shell: the Jawa interface</RUT_MenuShell_SettingsName>
+  <RUT_MenuShell_SkinSwitch>Jawa interface</RUT_MenuShell_SkinSwitch>
+  <RUT_MenuShell_SkinSwitchTip>On: every window, button and command square has the worn helm look of the Utinni. Off: the game's own look comes back at once. Nothing is written into your savegame.</RUT_MenuShell_SkinSwitchTip>
+  <RUT_MenuShell_SkinScope>{0} The change shows at once, in every open window.</RUT_MenuShell_SkinScope>
+  <RUT_MenuShell_NoHome>The file Textures/Skin/skin.xml is missing from this mod, so the game keeps its own look.</RUT_MenuShell_NoHome>
+  <RUT_MenuShell_BrokenHome>The file Textures/Skin/skin.xml cannot be read, so the game keeps its own look: {0}</RUT_MenuShell_BrokenHome>
+</LanguageData>

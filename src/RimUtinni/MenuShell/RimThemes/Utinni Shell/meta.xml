@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   RimUtinni Shell theme — consumed by RimThemes (aRandomKiwi.RimThemes).
-  Colours from design/Jawa/worldbuilding/ui_shell_spec.md §1, tuned to the refs.
+  The colours that the home also sets (../../Textures/Skin/skin.xml) are COPIES: change them there, then run
+  `python3 skin_home.py sync`; selftest_menushell.py fails when a copy differs.
   Key names + value formats mirror RimThemes' own shipped themes (Cyberpunk):
   Widgets.* / FloatMenuOption.* colours are 0-255 (optional 4th = alpha);
   textColorGray is a 0-1 float triple. No custom font in this slice (owner rule:
   Aurebesh is unreadable as UI). Vertical-slice key set only (spec §2).
 -->
 <RimThemes>
-  <description>Desert Star Wars shell for the Utinni campaign — oxidised rust plate, chalk graffiti outlines and a brass accent over an indigo-black ground.</description>
+  <description>The helm of the Utinni: worn grey-green ship metal, thin white lines and an amber glow over a dark ground. Old and worn, not rusted.</description>
   <category>future</category>
   <menuAlignment>right</menuAlignment>
   <windowsShadow>false</windowsShadow>
@@ -18,18 +19,18 @@
   <Widgets.WindowBGBorderColor>(150,160,175)</Widgets.WindowBGBorderColor>
 
   <!-- menu section panels -->
-  <Widgets.MenuSectionBGFillColor>(38,28,24,235)</Widgets.MenuSectionBGFillColor>
+  <Widgets.MenuSectionBGFillColor>(30,35,33,235)</Widgets.MenuSectionBGFillColor>
   <Widgets.MenuSectionBGBorderColor>(150,160,175)</Widgets.MenuSectionBGBorderColor>
 
   <!-- selectable options -->
-  <Widgets.OptionUnselectedBGFillColor>(38,28,24,235)</Widgets.OptionUnselectedBGFillColor>
-  <Widgets.OptionSelectedBGFillColor>(74,44,30,235)</Widgets.OptionSelectedBGFillColor>
+  <Widgets.OptionUnselectedBGFillColor>(30,35,33,235)</Widgets.OptionUnselectedBGFillColor>
+  <Widgets.OptionSelectedBGFillColor>(64,71,68,235)</Widgets.OptionSelectedBGFillColor>
   <Widgets.optionTextActiveColor>(222,214,200)</Widgets.optionTextActiveColor>
 
   <!-- mouseover / active accent (brass) -->
   <GenUI.MouseoverColor>(150,104,44)</GenUI.MouseoverColor>
-  <FloatMenuOption.ColorBGActive>(38,28,24,215)</FloatMenuOption.ColorBGActive>
-  <FloatMenuOption.ColorBGActiveMouseover>(120,78,40,225)</FloatMenuOption.ColorBGActiveMouseover>
+  <FloatMenuOption.ColorBGActive>(24,28,32,215)</FloatMenuOption.ColorBGActive>
+  <FloatMenuOption.ColorBGActiveMouseover>(92,82,52,225)</FloatMenuOption.ColorBGActiveMouseover>
 
   <!-- default text (bone) -->
   <textColorGray>(0.87,0.84,0.78)</textColorGray>

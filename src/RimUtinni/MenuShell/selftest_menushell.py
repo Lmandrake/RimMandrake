@@ -88,8 +88,18 @@ def main():
              ["PASS", "FAIL", "PASS"]),
             ("a colour out of range reddens the theme component",
              sub("RimThemes/Utinni Shell/meta.xml", "(18,21,26,235)", "(18,21,26,999)"), ["PASS", "PASS", "FAIL"]),
-            ("a Source/ folder reddens the theme component",
-             lambda d: os.makedirs(os.path.join(d, "Source")), ["PASS", "PASS", "FAIL"])):
+            ("a RimThemes colour that differs from the home reddens the theme component",
+             sub("RimThemes/Utinni Shell/meta.xml", "<Widgets.WindowBGBorderColor>(150,160,175)", "<Widgets.WindowBGBorderColor>(151,160,175)"),
+             ["PASS", "PASS", "FAIL"]),
+            ("a <game> line that asks for a colour the home does not name reddens it",
+             sub("Textures/Skin/skin.xml", "<colour>plateChosen</colour>", "<colour>plateGone</colour>"), ["PASS", "PASS", "FAIL"]),
+            ("a home picture that is missing reddens it",
+             lambda d: os.remove(os.path.join(d, "Textures", "UI", "RUT_Skin", "WindowFrame.png")), ["PASS", "PASS", "FAIL"]),
+            ("a face that does not reach under the frame's band reddens it",
+             sub("Textures/Skin/skin.xml", "<windowFaceInset>8</windowFaceInset>", "<windowFaceInset>12</windowFaceInset>"),
+             ["PASS", "PASS", "FAIL"]),
+            ("a home that is not XML reddens it",
+             sub("Textures/Skin/skin.xml", "</Skin>", "</Skinn>"), ["PASS", "PASS", "FAIL"])):
         got = planted(edit)
         check(name, got == want, got)
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "OK", len(FAILS)))
