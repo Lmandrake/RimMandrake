@@ -49,6 +49,7 @@ namespace RimMandrake.Biomes
         static readonly List<RM_KnownPlaces.Place> places = new List<RM_KnownPlaces.Place>();      // the known ones, and for each at the same index:
         static readonly List<string> families = new List<string>();                                // its picture,
         static double[] parts = new double[0];                                                     // and the reach at which it parts from its neighbours
+        static double[] faded = new double[0];                                                     // how strongly it was drawn last; below 0: not yet
         static long partsFor;
 
         static void Gather(RM_KnownPlaces k, PlanetLayer pl)
@@ -72,18 +73,19 @@ namespace RimMandrake.Biomes
             }
             parts = RM_KnownPlacesKernel.Part(places.Select(p => p.at).ToList(), families,
                 all.Where(o => o.Tile.Layer == pl).Select(o => RM_KnownPlaces.Direction(pl.GetTileCenter(o.Tile))).ToList());
+            faded = Enumerable.Repeat(-1.0, places.Count).ToArray();
             partsFor = now;
         }
 
         // ---------------------------------------------------------------- drawing
         static float size, lastReach;                            // of the last frame
         static readonly List<int> stand = new List<int>();       // the places whose signs stand in it, like Drawn
-        static int onScreen;                                     // the known places on the near side in the window
+        static int onScreen, fading;                             // the known places on the near side in the window, and the signs that are neither whole nor gone
 
         static void Draw()
         {
             if (Event.current.type != EventType.Repaint) return;
-            Drawn.Clear(); stand.Clear(); under = null; onScreen = 0;
+            Drawn.Clear(); stand.Clear(); under = null; onScreen = fading = 0;
             RM_KnownPlaces k = RM_KnownPlaces.Of;
             PlanetLayer pl = PlanetLayer.Selected;
             if (k == null || !RM_BiomesSettings.placesSigns || pl != Find.WorldGrid.Surface) return;
@@ -108,17 +110,19 @@ namespace RimMandrake.Biomes
                     if (c.x < 0f || c.y < 0f || c.x > UI.screenWidth || c.y > UI.screenHeight) continue;
                     onScreen++;
                     double shows = RM_KnownPlacesKernel.Shows(parts[i], lastReach, Vector3.Dot(ground.normalized, (from - ground).normalized));
-                    if (shows < 0.03) continue;
+                    if (shows < 0.5 && faded[i] <= 0.0) { faded[i] = 0.0; continue; }
                     if (taken.Contains(p.tile.tileId)) c += new Vector2(16f, 16f);       // beside the mark of a settlement, a ship or a caravan
                     Vector2 tile = c;
-                    if (!RM_WorldSettlements.StepAside(ref c, size / 2f)) continue;       // under the marks of settlements: it leaves them free
+                    if (!RM_WorldSettlements.StepAside(ref c, size / 2f)) { faded[i] = 0.0; continue; }       // under the marks of settlements: it leaves them free
                     shows *= RM_KnownPlacesKernel.GivesWay((c - tile).magnitude / size, lastReach);
-                    if (shows < 0.03) continue;
+                    faded[i] = RM_KnownPlacesKernel.Fade(faded[i], shows, Time.unscaledDeltaTime);
+                    if (faded[i] <= 0.0) continue;
+                    if (faded[i] < 1.0) fading++;
                     var r = new Rect(c.x - size / 2f, c.y - size / 2f, size, size);
-                    bool over = free && shows > 0.5 && r.Contains(mouse);
-                    GUI.color = new Color(1f, 1f, 1f, (float)shows);
+                    bool over = free && shows >= 0.5 && r.Contains(mouse);
+                    GUI.color = new Color(1f, 1f, 1f, (float)faded[i]);
                     GUI.DrawTexture(over ? r.ExpandedBy(size * 0.15f) : r, pictures[families[i]]);
-                    Drawn.Add(r); stand.Add(i);
+                    if (shows >= 0.5) { Drawn.Add(r); stand.Add(i); }
                     if (over) { under = p; underAt = Time.frameCount; }
                 }
                 GUI.color = was;
@@ -193,8 +197,8 @@ namespace RimMandrake.Biomes
         public static string View()
         {
             string by = string.Join(" ", stand.GroupBy(i => families[i]).OrderBy(g => g.Key).Select(g => g.Key + ":" + g.Count()));
-            return string.Format(CultureInfo.InvariantCulture, "reach={0:0.00} size={1:0.0} known={2} near={3} signs={4} under={5} | {6}", lastReach * Mathf.Rad2Deg, size, places.Count, onScreen, stand.Count,
-                    under == null ? "-" : under.tile.tileId + " " + Tip(RM_KnownPlaces.Of, under).Replace("\n", " / "), by)
+            return string.Format(CultureInfo.InvariantCulture, "reach={0:0.00} size={1:0.0} known={2} near={3} signs={4} fading={7} under={5} | {6}", lastReach * Mathf.Rad2Deg, size, places.Count, onScreen, stand.Count,
+                    under == null ? "-" : under.tile.tileId + " " + Tip(RM_KnownPlaces.Of, under).Replace("\n", " / "), by, fading)
                 + string.Concat(stand.Select((i, n) => string.Format(CultureInfo.InvariantCulture, "\n{0}\t{1:0.0}\t{2:0.0}\t{3}\t{4}\t{5}", places[i].tile.tileId, Drawn[n].center.x * Prefs.UIScale,
                     Drawn[n].center.y * Prefs.UIScale, StandsFor(i), families[i], RM_KnownPlaces.Title(places[i]))));
         }

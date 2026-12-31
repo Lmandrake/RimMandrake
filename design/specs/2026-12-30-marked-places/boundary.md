@@ -2,7 +2,8 @@
 
 Code: `src/RimMandrake/BiomesShell/Source/RM_KnownPlacesKernel.cs` (the rules, with no game type), `RM_KnownPlaces.cs` (the one reader, the save, the
 finding, the letter), `RM_PlaceStock.cs` (what a place gives and what is left of it), `RM_PlaceSigns.cs` (the signs and the text of the tile), all in that folder;
-`src/RimMandrake/BiomesShell/prove_marked_places_live.py` (the live proof).
+`src/RimMandrake/BiomesShell/prove_marked_places_live.py` (the live proof of the rules);
+`src/RimMandrake/BiomesShell/prove_place_signs_live.py` (the live proof of the signs from afar); `src/RimMandrake/Utils/maptable/stamp.py` (the plan's marks as a list of edits).
 Data: `src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/` (14 of the 16 kinds, five landmark defs and one letter). The two sarlacc kinds stand with the beast, in
 `src/RimStarWars/SWBestiary/Defs/DonorPackPort/RSW_SarlaccMarks.xml`.
 Signs: `design/specs/2026-12-30-marked-places/signs.py` draws the ten pictures `World/RM_Marks/*.png` of Terminal Biomes.
@@ -132,6 +133,7 @@ themselves. Both are sliders.
 - **few-from-afar.** At each gap no two signs of one family stand nearer than the gap, each sign that waits has one that stands for it within the gap (or a
   settlement or a sign of another family in its place), and no sign that stands goes on the way down.
 - **each-has-its-own-close-by.** From the height 170 down each known place has its sign, its name and its click.
+- **whole-or-gone** (also live, in few-from-afar). While the camera rests a sign is whole or it is not there; it fades in or out in a fifth of a second.
 - **signs-ask-the-rules.** The drawing asks the kernel; the slider multiplies the gap; a sign that cannot be seen takes no click.
 - **only-the-plan-stands** (`selftest_stamp.py`). After the stamp each mark of the 16 kinds is one that `build.py` placed on that planet, with its name; no
   other field of a tile changes.

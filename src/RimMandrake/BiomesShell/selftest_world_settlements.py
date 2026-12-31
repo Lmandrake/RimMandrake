@@ -122,7 +122,7 @@ def t_others_stay(f):
 
 def t_signs_beside_the_seals(f):
     aside, bad = body(f, "public static bool StepAside"), []
-    if not re.search(r"if \(!RM_WorldSettlements\.StepAside\(ref c, size / 2f\)\) continue;(?:(?!\bc [+]?= ).)*?var r = new Rect\(c\.x", bare(f[SIGN]), re.S):
+    if not re.search(r"if \(!RM_WorldSettlements\.StepAside\(ref c, size / 2f\)\) \{ faded\[i\] = 0\.0; continue; \}(?:(?!\bc [+]?= ).)*?var r = new Rect\(c\.x", bare(f[SIGN]), re.S):
         bad.append("a sign of a marked place is drawn before it steps aside")
     keep = re.search(r"Radius\(t\) \* \(t\.ring \? ([\d.]+)f : ([\d.]+)f\) : townPx \* ([\d.]+)f\) \+ r \* ([\d.]+)f", aside)
     if not keep or float(keep[1]) < 1.17 or float(keep[2]) < 1 or float(keep[3]) < 0.4 or float(keep[4]) < 0.7 or not re.search(r"p \+= .*\* \(keep - l\);", aside):
@@ -300,7 +300,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_others_stay, CODE, "|| !Ours(o) ||", "||"),
     (t_others_stay, CODE, "if (Seen(o, out", "if (!Seen(o, out"),
     (t_others_stay, CODE, "!Drawing || !Seen(obj", "!Drawing || Seen(obj"),
-    (t_signs_beside_the_seals, SIGN, "if (!RM_WorldSettlements.StepAside(ref c, size / 2f)) continue;", ""),
+    (t_signs_beside_the_seals, SIGN, "if (!RM_WorldSettlements.StepAside(ref c, size / 2f)) { faded[i] = 0.0; continue; }", ""),
     (t_signs_beside_the_seals, CODE, "t.ring ? 1.25f : 1.03f", "t.ring ? 0.50f : 1.03f"),
     (t_signs_beside_the_seals, CODE, "* (keep - l);", "* 0f;"),
     (t_signs_beside_the_seals, CODE, "if (!calm) continue;", ""),

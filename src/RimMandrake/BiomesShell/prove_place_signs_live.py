@@ -133,10 +133,10 @@ def main():
                     crowd = ask(OURS, "Crowd")
                     covered = int(re.search(r"covered=(\d+)", crowd)[1])
                     near = too_near(signs, FAR_GAP * high * 0.55) if height == WHOLE else []      # a step aside takes some of the gap
-                    ok = covered == 0 and (height != WHOLE or not near and len(signs) <= MOST)
-                    row("few-from-afar", "%s, tile %d, height %d: %d signs with the slider at 0, %d as shipped (%s); %d of one family too near, %d on a seal" % (
+                    ok = covered == 0 and not said["fading"] and (height != WHOLE or not near and len(signs) <= MOST)
+                    row("few-from-afar", "%s, tile %d, height %d: %d signs with the slider at 0, %d as shipped (%s); %d of one family too near, %d on a seal, %d neither whole nor gone" % (
                         name, tile, height, len(every[2]), len(signs), " ".join("%s %d" % (f, sum(s[3] == f for s in signs.values())) for f in sorted({s[3] for s in signs.values()})),
-                        len(near), covered), ok)
+                        len(near), covered, said["fading"]), ok)
 
                 for tile in (11909, 17011, by_light[0]):
                     last, lost, counts = None, [], []

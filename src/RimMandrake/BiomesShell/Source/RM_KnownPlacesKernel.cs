@@ -81,7 +81,7 @@ namespace RimMandrake.Biomes
         }
 
         // ---------------------------------------------------------------- the signs from afar
-        public const double CloseUp = 170.0, WholeGlobe = 340.0;      // heights of the camera; the planet has the radius 100 and the lowest camera is 125
+        public const double FadeSeconds = 0.2, CloseUp = 170.0, WholeGlobe = 340.0;      // heights of the camera; the planet has the radius 100 and the lowest camera is 125
         public const double FarGap = 0.088;                           // of the height of the screen: how far two signs of one family stand apart on the whole globe
         public const double OtherFamily = 3.2, Town = 2.6;            // a sign of another family, and a settlement, may stand so many times closer
 
@@ -130,5 +130,12 @@ namespace RimMandrake.Biomes
 
         /// <summary>What is left of a sign that a seal has pushed aside by so many of its own widths. Close by it only steps aside; from afar it gives way.</summary>
         public static double GivesWay(double pushed, double reach) => reach <= 0.0 ? 1.0 : 1.0 - Smooth((pushed - 0.3) / 0.5);
+
+        /// <summary>How strongly a sign is drawn after so many seconds more: it goes to whole or to gone, never to rest between. Less than 0: not drawn yet.</summary>
+        public static double Fade(double was, double shows, double seconds)
+        {
+            double to = shows >= 0.5 ? 1.0 : 0.0;
+            return was < 0.0 ? to : to > was ? Math.Min(to, was + seconds / FadeSeconds) : Math.Max(to, was - seconds / FadeSeconds);
+        }
     }
 }

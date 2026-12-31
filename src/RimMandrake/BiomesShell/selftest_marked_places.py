@@ -68,6 +68,7 @@ static class P {
           c[3] == "-" ? new List<double[]>() : c[3].Split('/').Select(x => V(x.Split(','), 0)).ToList()).Select(x => x.ToString("R", CultureInfo.InvariantCulture))));
       if (c[0] == "reach") Console.WriteLine(RM_KnownPlacesKernel.Reach(D(c[1]), 100.0, 0.17632698).ToString("R", CultureInfo.InvariantCulture));
       if (c[0] == "shows") Console.WriteLine(RM_KnownPlacesKernel.Shows(D(c[1]), D(c[2]), D(c[3])).ToString("R", CultureInfo.InvariantCulture));
+      if (c[0] == "fade") Console.WriteLine(RM_KnownPlacesKernel.Fade(D(c[1]), D(c[2]), D(c[3])).ToString("R", CultureInfo.InvariantCulture));
       if (c[0] == "way") Console.WriteLine(RM_KnownPlacesKernel.GivesWay(D(c[1]), D(c[2])).ToString("R", CultureInfo.InvariantCulture));
       if (c[0] == "spent") Console.WriteLine(RM_KnownPlacesKernel.Spent(c[1].Select(x => x == 'n' ? (bool?)null : x == 'y').ToList()));
     }
@@ -142,7 +143,7 @@ def questions():
     gives = list(itertools.product((0, 1), repeat=4))       # a way down, somebody has gone in, it can be hacked, it is hacked
     q += ["gives %d %d %d %d" % g for g in gives]
     q += ["part %s %s %s" % ("/".join(",".join("%r" % x for x in v) for v in at), ",".join(fam), "/".join(",".join("%r" % x for x in v) for v in towns) or "-") for at, fam, towns in GROUNDS]
-    q += ["reach %r" % h for h in HEIGHTS] + ["shows %r %r %r" % s for s in SHOWS] + ["way %r %r" % w for w in WAYS]
+    q += ["reach %r" % h for h in HEIGHTS] + ["shows %r %r %r" % s for s in SHOWS] + ["way %r %r" % w for w in WAYS] + ["fade %r %r %r" % s for s in FADES]
     return q, paths, roads, states, lefts, strips, spents, stays, gives
 
 
@@ -163,6 +164,7 @@ TILE = math.radians(1.4752)      # from one tile to the next
 GROUNDS = grounds()
 HEIGHTS = [125, 128, 150, 170, 171, 200, 230, 260, 300, 340, 420, 620, 900, 1100]
 SHOWS = [(0.5, 0.0, 0.2), (0.0, 0.0, 1.0), (0.16, 0.16, 1.0), (0.10, 0.16, 1.0), (0.19, 0.16, 1.0), (0.19, 0.16, 0.8), (0.50, 0.16, 0.45), (1e9, 0.16, 0.2), (0.4, 0.16, 0.0)]
+FADES = [(-1.0, 0.6, 0.0), (-1.0, 0.4, 0.0), (0.0, 0.6, 0.05), (0.0, 0.6, 9.0), (1.0, 0.4, 0.05), (1.0, 0.4, 9.0), (0.5, 0.6, 0.0)]      # (it was, it shows, seconds)
 WAYS = [(5.0, 0.0), (0.0, 0.1), (0.3, 0.1), (0.8, 0.1), (2.0, 0.1)]
 Q, PATHS, ROADS, STATES, LEFTS, STRIPS, SPENTS, STAYS, GIVES = questions()
 
@@ -178,7 +180,7 @@ def run(f, dotnet, where):
             raise RuntimeError("dotnet %s exited %d: %s" % (cmd[0][:5], r.returncode, (r.stdout + r.stderr)[-1500:]))
     rows = r.stdout.replace("\r", "").split()
     out, i = [], 0
-    for n in (len(PATHS), len(ROADS), len(STATES), len(LEFTS), len(STRIPS), len(SPENTS), len(STAYS), len(GIVES), len(GROUNDS), len(HEIGHTS), len(SHOWS), len(WAYS)):
+    for n in (len(PATHS), len(ROADS), len(STATES), len(LEFTS), len(STRIPS), len(SPENTS), len(STAYS), len(GIVES), len(GROUNDS), len(HEIGHTS), len(SHOWS), len(WAYS), len(FADES)):
         out.append(rows[i:i + n])
         i += n
     if i != len(rows):
@@ -257,12 +259,20 @@ def t_each_has_its_own_close_by(o):
     return bad + ["a sign pushed %s of its widths aside shows %s, not %d" % (s, x, w) for s, x, w in zip(WAYS, o[11], (1, 1, 1, 0, 0)) if not abs(float(x) - w) <= 1e-6]
 
 
+def t_whole_or_gone(o):
+    """At rest a sign is whole or gone: what it shows on the way decides only which of the two, and time brings it there."""
+    want = ("1", "0", "between", "1", "between", "0", "0.5")      # a sign that was not looked at yet takes its end at once
+    return ["the sign %s is drawn at %s, not %s" % (s, x, w) for s, x, w in zip(FADES, o[12], want) if not (0.01 < float(x) < 0.99 if w == "between" else abs(float(x) - float(w)) <= 1e-6)]
+
+
 def t_signs_ask_the_rules(f):
     s, bad = f[SIGN], []
     for text, why in (("RM_BiomesSettings.placesThin * (float)RM_KnownPlacesKernel.Reach(height, pl.Radius,", "the reach does not follow the height of the camera and the slider"),
                       ("RM_KnownPlacesKernel.Shows(parts[i], lastReach, Vector3.Dot(ground.normalized, (from - ground).normalized))", "a sign does not ask whether it stands here"),
                       ("shows *= RM_KnownPlacesKernel.GivesWay((c - tile).magnitude / size, lastReach);", "a sign that a seal pushes far aside stays"),
-                      ("bool over = free && shows > 0.5 && r.Contains(mouse);", "a sign that cannot be seen takes the click"),
+                      ("bool over = free && shows >= 0.5 && r.Contains(mouse);", "a sign that goes takes the click"),
+                      ("faded[i] = RM_KnownPlacesKernel.Fade(faded[i], shows, Time.unscaledDeltaTime);", "a sign stands half faded while the camera rests"),
+                      ("if (shows >= 0.5) { Drawn.Add(r); stand.Add(i); }", "a sign that goes counts as one that stands"),
                       ("if (now == partsFor) return;", "the parts are worked out in each frame"),
                       ("unchecked { now = ((now * 31 + p.tile.tileId) * 31 + p.kind.order) * 31 + (int)s; }", "a place that is found or stripped does not change the signs"),
                       ("finally { GUI.color = was; }", "the interface keeps the colour of a sign")):
@@ -521,7 +531,9 @@ def t_dll_built_from_source():
     return bad
 
 
-KERNEL_MUTANTS = (  # (the check that must go red, old, new)
+KERNEL_MUTANTS = (
+    (t_whole_or_gone, "double to = shows >= 0.5 ? 1.0 : 0.0;", "double to = shows;"),
+    (t_whole_or_gone, "was < 0.0 ? to : ", ""),  # (the check that must go red, old, new)
     (t_near_the_path, "Dot(Cross(n, a), place) > 0 && ", ""),
     (t_near_the_path, "return beside ?", "return true ?"),
     (t_near_the_path, "if (l < 1e-9) return ends;", "if (l < 1e-9) return 0;"),
@@ -563,7 +575,8 @@ DEF_MUTANTS = (
 )
 GAME_MUTANTS = (
     (t_signs_ask_the_rules, SIGN, "RM_BiomesSettings.placesThin * ", ""),
-    (t_signs_ask_the_rules, SIGN, "shows > 0.5 && ", ""),
+    (t_signs_ask_the_rules, SIGN, "shows >= 0.5 && ", ""),
+    (t_signs_ask_the_rules, SIGN, "faded[i] = RM_KnownPlacesKernel.Fade(faded[i], shows, Time.unscaledDeltaTime);", "faded[i] = shows;"),
     (t_signs_ask_the_rules, SIGN, "* 31 + (int)s; }", "; }"),
     (t_signs_ask_the_rules, SIGN, "Vector2 tile = c;", ""),
     (t_signs_ask_the_rules, SIGN, "double near = cap;", "double near = double.MaxValue;"),
@@ -600,7 +613,7 @@ def main():
     f["art"] = signs_folder(where)
     bad = []
     on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered,
-                 t_few_from_afar, t_each_has_its_own_close_by)
+                 t_few_from_afar, t_each_has_its_own_close_by, t_whole_or_gone)
     on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship, t_only_the_plan_stands,
                t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped)
     try:
