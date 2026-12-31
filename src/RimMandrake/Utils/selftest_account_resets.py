@@ -287,6 +287,10 @@ def t_a_blind_pass_writes_no_ok_reading():
     assert w.blind == ["no feed for Codex answered"] and not (R.DATA_DIR / "ok.json").exists(), w.blind
     w.pass_(NOW + 900)
     assert (R.DATA_DIR / "ok.json").exists()
+    # Codex still has codexresets; both feeds that name Claude are down
+    w2 = World()
+    w2.pass_(feeds={"whenaireset": urllib.error.URLError("x"), "claude-resets": urllib.error.URLError("x")})
+    assert w2.blind == ["no feed for Claude answered"] and not (R.DATA_DIR / "ok.json").exists(), w2.blind
 
 
 def t_codex_null_is_unknown_and_zero_is_zero():
@@ -525,7 +529,8 @@ def t_the_state_is_on_the_disk_before_it_takes_its_name():
     finally:
         os.fsync, os.replace = sync, replace
     named = [i for i, x in enumerate(seen) if x in ("latest.json", "ok.json")]
-    assert named and all(i and seen[i - 1] == "sync" for i in named), seen
+    assert {"latest.json", "ok.json"} <= set(seen), seen      # each takes its name by a rename, not written in place
+    assert all(i and seen[i - 1] == "sync" for i in named), seen
 
 
 class Fake:
@@ -638,6 +643,14 @@ def t_a_page_that_says_none_is_zero_until_a_newer_banked_reset():
                                 opener=lambda which, prof: PAGE.replace("No resets right now", "1 reset. Use by Dec 24"))
         assert (acct2, got2["answer"]) == ("system", R.OK), (acct2, got2)
         assert R.holding(R.load(), "system", NOW + 600)["state"] == "HELD"
+        # An account that showed no notice: the page's 0 is its use. A newer banked reset lifts the ZERO; the use stays
+        w4, bare = World(), lambda now: {"system": R.parse_usage_screen(BARE, now)}
+        w4.pass_(cl=bare)
+        R.page("claude", now=NOW + 300, opener=lambda which, prof: PAGE)
+        newer = {"claude-resets": rss(H_CR, cr("Banked reset", NOW + 400, "One reset, usable until January 20."))}
+        w4.pass_(NOW + 900, newer, cl=bare)
+        assert R.holding(w4.st, "system", NOW + 900)["state"] == "UNKNOWN"
+        assert w4.pass_(HOLIDAY - 3600, newer, cl=bare) == [], w4.said
     finally:
         R.AU.read_now = orig_read_now
 
