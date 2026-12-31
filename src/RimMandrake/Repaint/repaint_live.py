@@ -478,6 +478,16 @@ def count_faults(said: str, want: dict[str, int]) -> list[str]:
     return out
 
 
+def held_faults(said: str) -> list[str]:
+    """What is wrong in the answer of HeldPictures.Report: a button or a material that still holds the picture that the game took before the mods were loaded."""
+    m = re.match(r"renewed fields=(\d+) materials=(\d+) left=(\d+)(.*)", said)
+    if not m:
+        return ["no answer about the pictures that the game holds from its start: %r" % said[:200]]
+    if m[1] == m[2] == "0":
+        return ["nothing was renewed at the start; the game takes at least the button Draft before the mods are loaded"]
+    return ["still the game's own picture: " + x for x in m[4].split()]
+
+
 def prove(g, out: Path, each: int = 14) -> int:
     """For the base game and each expansion: the game writes out the picture it holds at our path; that picture must be ours and not its own."""
     import numpy as np
@@ -530,11 +540,14 @@ def prove(g, out: Path, each: int = 14) -> int:
         said += " " + str(r.get("result", "")).strip().strip('"')
     wrong = count_faults(said, want)
     rows += ["", "folders of pictures: %d things, %d wrong" % (len(want), len(wrong))] + wrong + ["def=drawn/found: " + said.strip()]
+    held = str(g.call("jawa/static_call", type="RimMandrake.Repaint.HeldPictures", method="Report", args="").get("result", "")).strip().strip('"')
+    old = held_faults(held)
+    rows += ["", "pictures that the game held before the mods were loaded: %s" % held[:200]] + old
     mem = g.call("jawa/texture_memory", packageIds="mandrake.rm.repaint", limit=3)
     rows += ["", "video memory: %s" % json.dumps({k: v for m in mem.get("mods", []) for k, v in m.items() if k != "top"}), "all textures: %s" % json.dumps(mem.get("totals"))]
     (out / "taken.txt").write_text("\n".join(rows) + "\n")
     print("\n".join(rows))
-    return 1 if bad or wrong else 0
+    return 1 if bad or wrong or old else 0
 
 
 def brief(r: dict) -> str:

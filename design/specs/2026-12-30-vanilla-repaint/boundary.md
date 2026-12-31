@@ -58,6 +58,11 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
   patch in the mod (`src/RimMandrake/Repaint/Source/OnePictureOnce.cs`) keeps one of each. Without it, a meal cannot be drawn at all and a stack
   shows a wrong size. `repaint_live.py prove` asks the running game for the count of each folder; the test plants a doubled folder in that answer.
   The live reading: `infrastructure/state/evidence/2026-12-31-repaint-mod/README.md`.
+- **what-the-game-held-before-the-mods-is-ours.** RimWorld 1.7 runs its static constructors once before any mod is loaded, so the buttons (Draft, Attack,
+  Cancel) and the blades of the wind turbine and the watermill keep the game's own picture. `HeldPictures.cs` asks for each of them again after the mods are
+  loaded; `repaint_live.py prove` names each one that still holds the game's own.
+- **a-part-filed-is-in-the-book.** When the art queue takes some sheets of an order and refuses others, the book keeps those that were taken, so their
+  paintings come home and nobody orders them twice; the refusal is said.
 - **an-old-export-proves-nothing.** `repaint_live.py prove` removes what an earlier run left at a picture's place before it asks the game for that picture, so
   an export that fails reads COULD NOT LOOK.
 - **no-board-holds-two-things-in-one-place.** `repaint_live.py stage` puts each repainted thing that can stand on a map on a labelled board of one new

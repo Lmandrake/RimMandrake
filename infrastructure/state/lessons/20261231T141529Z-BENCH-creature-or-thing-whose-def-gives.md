@@ -1,0 +1,1 @@
+A creature or thing whose def gives it several looks (alternateGraphics: Chimera_A to D) or limbs drawn from their own files must be painted whole: a census that reads only the def's texPath orders look A alone, and a pack stands half painted. Look for sibling files _B, _C and Attachments beside the picture.

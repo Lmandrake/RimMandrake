@@ -413,11 +413,25 @@ def file_sheets(sheets: list, b: dict, fixes: dict, priority: int) -> int:
     if not rows:
         return 0
     rc, n, said = file_rows(state_dir.require(state_dir.STATE_ROOT), rows, False)
-    if rc or n != len(rows):
-        raise RuntimeError("fill_queue.py rc=%d filed %d of %d: %s" % (rc, n, len(rows), said[-1500:]))
+    whole = not rc and n == len(rows)
+    went = {r["id"] for r in rows if whole or "/%s.json" % r["id"] in said}
+    for r, sheet in zip(rows, sheets):                  # what was filed is in the book even when a part was refused, else its paintings have no home
+        for i in {f["id"] for f, _ in sheet}:
+            t = b["things"][i]
+            if r["id"] in went:
+                t["filed"] = True
+            else:
+                t["sheets"].remove(r["id"])
+        if r["id"] not in went:
+            del b["sheets"][r["id"]]
     for i in {f["id"] for s in sheets for f, _ in s}:
-        b["things"][i]["rounds"] += 1
+        if b["things"][i].pop("filed", None):
+            b["things"][i]["rounds"] += 1
+        elif not b["things"][i]["sheets"]:
+            del b["things"][i]
     keep(b)
+    if not whole:
+        raise RuntimeError("fill_queue.py rc=%d filed %d of %d: %s" % (rc, n, len(rows), said[-1500:]))
     return n
 
 

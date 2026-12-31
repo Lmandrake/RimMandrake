@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Repaint: one patch, so that a folder of pictures that the mod paints again is not counted twice (OnePictureOnce.cs).
+    Repaint: a folder of pictures that the mod paints again is not counted twice (OnePictureOnce.cs), and what the game held before the mods
+    were loaded is asked for again (HeldPictures.cs).
     Build: python3 src/RimMandrake/Utils/winbuild.py Repaint. Output lands in ../Assemblies/. Every reference is
     Private=false: nothing but our own DLL may land next to the mod (Harmony must come from brrainz.harmony).
   -->

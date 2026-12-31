@@ -229,6 +229,26 @@ def t_what_is_kept_is_never_ordered():
     check("the census takes no living beast", [f["names"][0] for f in got.values()] == ["Toughspike"], str(list(got)))
 
 
+def t_a_part_filed_is_in_the_book():
+    import builder_wishes
+    was = V.lay, V.words, builder_wishes.file_rows, V.WORK
+    fam = lambda i: dict(id=i, names=[i], cat="Building", draw=[1, 1])
+    try:
+        V.WORK = ROOM / "part"
+        V.lay, V.words = (lambda sheet, guide: [1]), (lambda sheet, fixes: "x")
+        builder_wishes.file_rows = lambda root, rows, dry: (1, 1, "1 job(s) filed\n  /x/pending/%s.json\nERROR skipped row: row '%s' is not wanted" % (rows[0]["id"], rows[1]["id"]))
+        try:
+            V.file_sheets([[(fam("goes"), 0)], [(fam("stays"), 0)]], dict(sheets={}, things={}), {}, 5)
+            said = ""
+        except RuntimeError as e:
+            said = str(e)
+        b = V.book()
+    finally:
+        V.lay, V.words, builder_wishes.file_rows, V.WORK = was
+    check("the sheet that was filed is in the book, so its paintings come home and nobody orders it twice", list(b["things"]) == ["goes"] and b["things"]["goes"]["rounds"] == 1 and len(b["sheets"]) == 1, str(b))
+    check("the sheet that was refused is said", "is not wanted" in said, said)
+
+
 def t_an_unknown_name_is_said():
     set_up(family("stool"))
     try:
@@ -512,6 +532,15 @@ def t_a_picture_counts_once():
     check("a folder drawn twice and a thing with no count are faults", "MealSimple: the folder has 9 pictures, the game draws 18" in bad and "Urn" in bad and "Steel" not in bad, bad)
 
 
+def t_what_the_game_held_before_the_mods_is_ours():
+    sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
+    import repaint_live as R
+    check("all is renewed", R.held_faults("renewed fields=120 materials=2 left=0 ") == [])
+    bad = R.held_faults("renewed fields=119 materials=1 left=2 TexCommand.Draft Cutout_WindTurbineBlades")
+    check("who still holds the game's own picture is named", bad == ["still the game's own picture: TexCommand.Draft", "still the game's own picture: Cutout_WindTurbineBlades"], str(bad))
+    check("a start that renewed nothing, and no answer, are faults", len(R.held_faults("renewed fields=0 materials=0 left=0 ")) == 1 and len(R.held_faults("")) == 1)
+
+
 def t_an_old_export_proves_nothing():
     sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
     import repaint_live as R
@@ -631,6 +660,7 @@ def main() -> int:
         t_a_no_of_the_image_service_stands()
         t_no_verdict_is_no_pass()
         t_what_is_kept_is_never_ordered()
+        t_a_part_filed_is_in_the_book()
         t_an_unknown_name_is_said()
         t_the_mod_leaves_out_what_may_not_ship()
         t_a_creature_goes_in_when_every_look_of_it_is_painted()
@@ -641,6 +671,7 @@ def main() -> int:
         t_a_material_keeps_its_colour()
         t_an_expansion_that_is_absent_costs_nothing()
         t_a_picture_counts_once()
+        t_what_the_game_held_before_the_mods_is_ours()
         t_an_old_export_proves_nothing()
         t_no_board_holds_two_things_in_one_place()
         t_the_review_save_stands_at_noon()
