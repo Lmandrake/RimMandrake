@@ -47,3 +47,10 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 
 Tests: `selftest_painted_clothes.py` (the program), `selftest_clothes_regressions.py` (the rules of heads and hats among them), `../Utils/clothes/selftest_every_garment_picture.py` (no garment of any mod of ours lacks a picture), `selftest_painted_clothes.py --pictures` (every picture and mask), `../Utils/clothes/selftest_hair_under_hats.py` (big, long and short hair under every hat).
 `Source/RM_ClothesStage.cs` dresses people for a live test through the bridge.
+
+## Seen and not mended
+
+Judged on the film of Dec 31 2026; each needs the picture painted again, not a repair by program.
+
+- From the side the plain shirt on a fat man ends in front in a flat shelf with a square corner. Letting it fall bares his chest under the chin (it was tried); a head with a snout has the falling cut.
+- From the side a sliver of skin shows at the front of the neck of the plain shirt on a woman under an open helmet with a chin bar.
