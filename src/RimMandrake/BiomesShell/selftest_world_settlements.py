@@ -55,8 +55,9 @@ def load():
     f.update({n: read(os.path.join(shaders, n)) for n in os.listdir(shaders)})
     f["rows"] = read(os.path.join(PATCHES, "Defs", "WorldMap", "RUT_SettlementLooks.xml"))
     f["defs"] = read(os.path.join(V17, "Defs", "ShaderDefs", "RM_WorldSettle.xml"))
-    f["pictures"] = "\n".join(subprocess.run(["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", d], capture_output=True, text=True, check=True).stdout
-                              for d in ("src/RimUtinni/UtinniPatches/Textures/World", "src/RimMandrake/TerminalBiomes/Textures/World"))
+    listed = (p for d in ("src/RimUtinni/UtinniPatches/Textures/World", "src/RimMandrake/TerminalBiomes/Textures/World")
+              for p in subprocess.run(["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", d], capture_output=True, text=True, check=True).stdout.splitlines())
+    f["pictures"] = "\n".join(p for p in listed if os.path.isfile(os.path.join(ROOT, p)))      # git lists a deleted file until the deletion is staged
     f["factions"] = "\n".join(sorted(GAME_FACTIONS | our_factions()))
     f["prove_zoom"] = read(os.path.join(HERE, "prove_world_zoom_live.py"))
     f["bench"] = read(os.path.join(HERE, "bench_world_settlements.py"))
@@ -395,7 +396,8 @@ def t_signs_beside_the_seals(f):
 def t_lit_once(f):
     s = bare(f[FX]).split("static void FollowTowns")[1]
     return [] if re.search(r"ours && RM_WorldSettlements\.LitByUs\(s\)\) continue;", s) and "ours == townsOurs" in s and "bool ours = RM_WorldSettlements.LightsOurs;" in s \
-        and "public static bool LightsOurs => Drawing && PlanetLayer.Selected.IsRootSurface &&" in f[CODE] else ["a town of ours also stands in the lights of RM_FxTowns"]
+        and "public static bool LightsOurs => Drawing && PlanetLayer.Selected.IsRootSurface &&" in f[CODE] \
+        and "public static bool LitByUs(Settlement s) => On && s.Faction != null && !s.Faction.IsPlayer && LookOf(s.Faction)?.town != null;" in bare(f[CODE]) else ["a town of ours also stands in the lights of RM_FxTowns"]
 
 
 def t_the_click_finds_the_picture(f):
@@ -631,6 +633,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_signs_beside_the_seals, CODE, "(h - p.y) / scale", "(h + p.y) / scale"),
     (t_lit_once, FX, "ours && RM_WorldSettlements.LitByUs(s)", "false"),
     (t_lit_once, FX, "&& ours == townsOurs", ""),
+    (t_lit_once, CODE, "On && s.Faction != null && !s.Faction.IsPlayer && LookOf(s.Faction)?.town != null", "false"),
     (t_the_click_finds_the_picture, CODE, "t.under ? 0f : tilePx", "tilePx"),
     (t_the_click_finds_the_picture, CODE, "t.near > 0f && !t.under) return t;", "t.near > 0f) return t;"),
     (t_the_click_finds_the_picture, CODE, "if (Seen(o, out float size))", "float size = 1f;"),
