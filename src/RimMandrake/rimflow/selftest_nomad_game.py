@@ -114,12 +114,19 @@ a = a[2:]
 if a[0] == "ps": os.path.exists(CONT) and print("HAS nomadh" + (end_ or "1"))
 elif a[0] == "inspect":
     if not os.path.exists(CONT): sys.exit(1)
-    p = pid(); print("IS", "true" if p else "false", p, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    p = pid(); a[2] == "{{.State.Running}}" and (print("true" if p else "false"), sys.exit(0))
+    print("IS", "true" if p else "false", p, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 elif a[0] == "rm": end(); os.path.exists(CONT) and os.remove(CONT)
 elif a[0] == "stop":
     if pid(): os.kill(pid(), signal.SIGTERM); time.sleep(0.3)
     end()
-elif a[0] == "exec": os.execvp("sh", a[2:])
+elif a[0] == "exec":
+    if not pid(): sys.stderr.write("Error response from daemon: container is not running\n"); sys.exit(1)
+    p = subprocess.Popen(a[2:])
+    while p.poll() is None:
+        if not pid(): p.kill(); sys.exit(137)
+        time.sleep(0.02)
+    sys.exit(p.returncode)
 elif a[0] == "run" and os.path.exists(os.path.join(box, "full_disk")):     # no container can be made on a full disk
     sys.stderr.write("docker: Error response from daemon: failed to set up container networking: write "
                      "/var/lib/docker/containers/x/.tmp-resolv.conf.hash1: no space left on device\n"); sys.exit(125)
@@ -350,6 +357,67 @@ def t_a_held_game_says_that_nomad_went_away():
     check(until(lambda: "does not answer" not in GL.query("j")["line"]), "the connection comes back by itself", GL.query("j"))
 
 
+def t_a_game_that_its_run_restarts_is_never_called_away():
+    """NomadH3 and NomadH5, 2026-12-31 9:37 AM: each run had stopped its own game to start it with other mods. `query` said
+    "Nomad does not answer since 09:21", the time at which the connection of the start before had come UP, and a worker was
+    sent to repair three healthy games."""
+    fresh()
+    up()
+    said, going = [], []
+    real_stop, real_push = N.Far._finish_log, N.Far.push
+
+    def look(step, real):
+        def f(self, *a):
+            going.append(step)
+            said.append((step, GL.query("j")["line"], self.link_words()))
+            return real(self, *a)
+        return f
+    N.Far._finish_log, N.Far.push = look("stop", real_stop), look("start", real_push)
+    try:
+        GI.stop(name="j")
+        check("does not answer" not in GL.query("j")["line"] and H1.link_words() is None, "after the stop nothing is said of a connection",
+              GL.query("j")["line"])
+        GI.launch("NomadH1", wait=True, wait_s=30)
+    finally:
+        N.Far._finish_log, N.Far.push = real_stop, real_push
+    check(going == ["stop", "start"], "both were looked at while they ran", going)
+    for step, line, words in said:
+        check("HELD" in line and "does not answer" not in line and "stops or starts it now" in line and words in line,
+              "query during a %s says that the run does it" % step, line)
+    check(H1.link_words() is None and "stops or starts" not in GL.query("j")["line"], "a game that is up says nothing", GL.query("j")["line"])
+
+
+def t_a_held_game_that_ended_says_so():
+    fresh()
+    up()
+    os.killpg(int(read(os.path.join(BOX, "container"))), signal.SIGKILL)
+    check(until(lambda: "its game ended" in GL.query("j")["line"]), "query says that the game ended", GL.query("j")["line"])
+    q = GL.query("j")
+    check("does not answer" not in q["line"] and q["state"] == "HELD" and "game_instance.py launch NomadH1" in q["line"],
+          "Nomad is not blamed, the run keeps its game, and the repair stands there", q["line"])
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        N.main(["state", "NomadH1"])
+    check("its game ended" in out.getvalue(), "the state command says it too", out.getvalue())
+    rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+    check(rc == 0 and "bridge up" in text and mac() == (True, True) and until(lambda: H1.link_words() is None),
+          "the run's next launch brings it back", (rc, text, H1.link_words()))
+
+
+def t_a_log_reader_that_ended_alone_is_opened_again():
+    fresh()
+    up()
+    log = GI.log_path("j")
+    until(lambda: "line 5\n" in read(log))
+    pids = subprocess.run(["pgrep", "-f", "^tail -c .*%s" % os.path.join(BOX, "rw/save/Logs/Player.log")], capture_output=True, text=True).stdout.split()
+    check(len(pids) == 1, "one reader of the log runs", pids)
+    for p in pids:
+        os.kill(int(p), signal.SIGKILL)
+    n = read(log).count("\n")
+    check(until(lambda: read(log).count("\n") > n + 5), "the log grows again under the same start", read(log)[-200:])
+    check(until(lambda: H1.link_words() is None) and mac() == (True, True), "and the game was not touched", H1.link_words())
+
+
 def t_a_start_needs_the_callers_own_hold():
     fresh()
     rc, out = cli("game_instance", "launch", "NomadH1")
@@ -410,6 +478,27 @@ def t_a_start_copies_only_what_changed():
           "the log stays on Archmagi on the next start too", have)
     check(not os.path.exists(os.path.join(rw, "game/Mods/Mine/a.xml")) and read(os.path.join(rw, "game/Mods/Mine/b.xml")) == "two"
           and os.stat(os.path.join(rw, "game/RimWorld")).st_ino == keep, "the mod folder there is the one here")
+
+
+def t_a_trace_of_an_earlier_sitting_is_never_sent():
+    """2026-12-31: each start sent every old trace and log copy (2,035 MB for NomadH3), and the game on Nomad deleted them again."""
+    fresh()
+    claim()
+    write(os.path.join(J, "JawaBench/tps/logs/Player_1_old.log"), "an earlier sitting")
+    write(os.path.join(J, "JawaBench/tps/tps_1_old_1.jsonl"), "an earlier sitting")
+    there = os.path.join(BOX, "rw/save/JawaBench/tps")
+    write(os.path.join(there, "tps_1_there_1.jsonl"), "a sitting that was not brought back")
+    rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+    check(rc == 0 and read(os.path.join(BOX, "rw/save/JawaBench/companion_profile.json"))
+          == read(os.path.join(J, "JawaBench/companion_profile.json")) != "", "the rest of the folder is sent", text)
+    check(not os.path.exists(os.path.join(there, "logs/Player_1_old.log")) and not os.path.exists(os.path.join(there, "tps_1_old_1.jsonl")),
+          "no trace and no log copy is sent", os.listdir(there))
+    check(os.path.exists(os.path.join(there, "tps_1_there_1.jsonl")), "none is deleted there: the game has its own rule for them")
+    write(os.path.join(there, "logs/Player_2_new.log"), "this sitting")
+    GI.stop(name="j")
+    check(read(os.path.join(J, "JawaBench/tps/logs/Player_2_new.log")) == "this sitting"
+          and read(os.path.join(J, "JawaBench/tps/logs/Player_1_old.log")) == "an earlier sitting",
+          "a stop brings this sitting's back, and the old ones stay on Archmagi")
 
 
 def t_a_full_disk_ends_the_launch_wait_with_its_cause():
@@ -481,9 +570,9 @@ def t_the_log_is_a_file_on_archmagi():
     log = GI.log_path("j")
     check(until(lambda: "line 5\n" in read(log)), "the log grows on Archmagi", read(log))
     away(True)
-    until(H1.link_down)
+    until(H1.link_words)
     away(False)
-    until(lambda: not H1.link_down())
+    until(lambda: not H1.link_words())
     check("already running" in GI.launch("NomadH1")[1], "a second start under the same hold starts nothing")
     n = read(log).count("\n")
     check(until(lambda: read(log).count("\n") > n + 5), "it goes on after a lost connection", read(log)[-200:])
@@ -566,7 +655,8 @@ def t_the_guard_stops_the_game_when_archmagi_is_gone():
     ses = H1._load(N.SESSION)
     before = len(read(os.path.join(BOX, "calls.log")).splitlines())
     os.kill(H1._load(N.LINK)["keeper"]["pid"], signal.SIGKILL)
-    check(until(lambda: "does not answer" in GL.query("j")["line"], 3), "a dead keeper reads as no connection", GL.query("j")["line"])
+    check(until(lambda: "its keeper on Archmagi ended" in GL.query("j")["line"], 3) and "does not answer" not in GL.query("j")["line"],
+          "a dead keeper is named as the cause, and Nomad is not", GL.query("j")["line"])
     check(until(lambda: mac() == (False, False), 20), "no sign of life: the guard stops both", mac())
     check(until(lambda: ses["session"] in read(os.path.join(BOX, "home/nomadh1/guard.log"))), "it writes what it did")
     calls, bad = rimtest_calls()
@@ -810,9 +900,13 @@ def main():
               t_nomadh1_is_claimed_by_name_and_never_by_any,
               t_a_nomad_that_does_not_answer_reads_could_not_look,
               t_a_held_game_says_that_nomad_went_away,
+              t_a_game_that_its_run_restarts_is_never_called_away,
+              t_a_held_game_that_ended_says_so,
+              t_a_log_reader_that_ended_alone_is_opened_again,
               t_a_start_needs_the_callers_own_hold,
               t_a_start_of_another_rimworld_version_is_refused,
               t_a_start_copies_only_what_changed,
+              t_a_trace_of_an_earlier_sitting_is_never_sent,
               t_a_full_disk_ends_the_launch_wait_with_its_cause,
               t_a_start_with_little_room_deletes_the_texture_cache,
               t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on,

@@ -73,6 +73,9 @@ LINK_S = 60
 # What the game keeps for itself on Nomad, or what is Archmagi's alone: neither copied there nor back.
 SKIP_DIRS = {"game", "Logs", "BundleCache", "TextureCache", "ShaderCache", "DefDump", "Screenshots", "HardwareProfile"}
 SKIP_FILES = ("DRIVER_LOCK", "Player", "bridge_token", "nomad_")
+# The traces and log copies that the game writes: a stop brings them here and no start sends them. The game deletes old ones there by
+# its own rule, so each start sent all of them again: 2,035 MB for NomadH3 (2026-12-31).
+TRACES = "save/JawaBench/tps/"
 
 DOCKERFILE = """FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libicu76 libssl3t64 libstdc++6 libgcc-s1 libvulkan1 \\
@@ -103,9 +106,13 @@ while sleep "${RM_NOMAD_GUARD_S:-%(beat)d}"; do
   fi
 done
 """
-# The far half of the keeper's connection: the log to its output, the signs of life to the lease.
+# The far half of the keeper's connection: the log to its output, the signs of life to the lease. The reader of the log ends with
+# the game's container, or alone when docker drops it: the last word tells the two apart. The signs of life go on after the game
+# ended, because its run still holds it.
 CARRY_SH = """echo LINKED 1>&2
-d exec %s sh -c 'tail -c +'"$1"' -F "${RW:-/rw}/save/Logs/Player.log" 2>/dev/null' </dev/null & t=$!
+{ d exec %(container)s sh -c 'tail -c +'"$1"' -F "${RW:-/rw}/save/Logs/Player.log" 2>/dev/null'
+  if [ "$(d inspect -f '{{.State.Running}}' %(container)s 2>/dev/null)" = true ]; then echo LOG_DROPPED 1>&2; else echo GAME_ENDED 1>&2; fi
+} </dev/null & t=$!
 while read -r l; do echo "$l" > "$R/lease"; done
 kill $t 2>/dev/null
 """
@@ -224,7 +231,7 @@ class Far:
         self.r_sh = ("R=\"${RM_NOMAD_HOME:-$(python3 \"$HOME/dev/Lodestar/bin/lib/agent_storage.py\")/RimMandrake}/%s\"\n"
                      % self.container)
         self.guard_sh = self.prelude + self.r_sh + GUARD_SH % {"beat": BEAT_S, "beats": GUARD_BEATS, "container": self.container}
-        self.carry = self.r_sh + CARRY_SH % self.container
+        self.carry = self.r_sh + CARRY_SH % {"container": self.container}
 
     def far(self, script, *args, timeout=CALL_S, ok=(0,)):
         """Run `script` with sh on Nomad -> its output. Raises NoAnswer when ssh gets no answer, Fault for any other exit."""
@@ -289,13 +296,27 @@ class Far:
             os.replace("%s.%d.tmp" % (at, os.getpid()), at)
         return why is None, why
 
-    def link_down(self):
-        """-> since when (epoch) the keeper of the running start has no connection to Nomad, or None. A keeper that ended has
-        none: its last record says when it was up."""
-        s, k = self._load(SESSION), self._load(LINK)
-        if not s or not k or k.get("session") != s.get("session"):
+    def link_words(self):
+        """-> why the started game has no bridge now, in words for one line, or None. Danger: a run stops and starts its own game
+        for minutes at a time; its old keeper is ended then, and that read "Nomad does not answer" (2026-12-31)."""
+        k = None
+        while True:
+            seen, s, k = k, self._load(SESSION), self._load(LINK)
+            if self._changing():
+                return "its run stops or starts it now, so it has no bridge until that is done"
+            if not s or not k or k.get("session") != s.get("session"):
+                return None
+            at = time.strftime("%H:%M %Z", time.localtime(k["since"]))
+            again = "a launch by its run starts it again: python3 src/RimMandrake/Utils/game_instance.py launch %s --wait" % self.name
+            if not _keeper_lives(k):
+                if k != seen:               # a stop or a start that ended between the two looks wrote another record
+                    continue
+                return "its keeper on Archmagi ended, so it has no bridge and its log stands still; " + again
+            if k.get("link") == "ended":
+                return "its game ended at %s, and nobody stopped it; %s" % (at, again)
+            if k.get("link") == "down":
+                return "%s does not answer since %s: its bridge and its log stand still" % (MACHINE, at)
             return None
-        return k["since"] if k.get("link") == "down" or not _keeper_lives(k) else None
 
     def _state_text(self):
         return self.far("l=$(colima list --json) || exit 9\nprintf '%%s\\n' \"$l\"\n"
@@ -386,8 +407,9 @@ class Far:
         a file of another size or time, so the next push sends that file again."""
         here = self.local_files()
         there, _now = self.far_files()
-        send = sorted((k for k, v in here.items() if there.get(k) != v[:2]), key=lambda k: (k == "game/Version.txt", k))
-        gone = sorted(k for k in there if k not in here)
+        send = sorted((k for k, v in here.items() if there.get(k) != v[:2] and not k.startswith(TRACES)),
+                      key=lambda k: (k == "game/Version.txt", k))
+        gone = sorted(k for k in there if k not in here and not k.startswith(TRACES))
         script = INSIDE + shlex.quote("cd \"${RW:-/rw}\" && tar -xf - && chmod 600 token && xargs -r -0 rm -f < delete.lst "
                                    "&& rm -f delete.lst && mkdir -p game/Mods && find game/Mods -mindepth 1 -type d -empty -delete")
         cmd = "sh -c %s" % shlex.quote(self.prelude + script)
@@ -559,17 +581,36 @@ class Far:
                 "its virtual machine starts" % (self.name, MACHINE, numbers, self.name, self.name))
 
     # --- the start
-    @contextlib.contextmanager
-    def _one_at_a_time(self):
-        """One start or stop at a time on this machine (a WSL-side file: the instances folder is a Windows drive)."""
+    def _change_lock(self):
+        """-> the path of the lock that a start or a stop holds (a WSL-side file: the instances folder is a Windows drive)."""
         import hashlib
         d = "/run/user/%d" % os.getuid()    # by its path: a shell without XDG_RUNTIME_DIR must meet the same file
         d = d if os.path.isdir(d) else tempfile.gettempdir()
         key = hashlib.sha256(game_instance.data_dir(self.letter).encode()).hexdigest()[:12]
-        with open(os.path.join(d, "rm-%s-%s.lock" % (self.container, key)), "w") as f:
+        return os.path.join(d, "rm-%s-%s.lock" % (self.container, key))
+
+    @contextlib.contextmanager
+    def _one_at_a_time(self):
+        """One start or stop at a time on this machine."""
+        with open(self._change_lock(), "w") as f:
             import fcntl                    # Windows Python has none; it only reads this module
             fcntl.flock(f, fcntl.LOCK_EX)
             yield
+
+    def _changing(self):
+        """Does a start or a stop of this game run now? Older copies of this file hold the same lock. Windows Python cannot see
+        that lock and says no."""
+        if os.name == "nt":
+            return False
+        import fcntl
+        try:
+            with open(self._change_lock()) as f:
+                fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        except FileNotFoundError:           # no start or stop since this machine booted
+            pass
+        return False
 
     def holder(self):
         """-> (the lock's record while a live run or the owner holds the game, else None; what could not be read)."""
@@ -689,7 +730,7 @@ class Far:
         log, port = game_instance.log_path(self.letter), game_instance.port(self.letter)
         while True:
             k = self._load(LINK) or {}
-            if k.get("session") == ses["session"] and k.get("link") == "up":
+            if k.get("session") == ses["session"] and k.get("link") in ("up", "ended"):     # ended: the wait below says so
                 break
             if time.time() - ses["at"] > LINK_S:
                 raise NoAnswer("%s was started, and then %s did not answer: %s" % (self.name, MACHINE, k.get("why") or
@@ -813,7 +854,7 @@ class Far:
             else:
                 link.beat()
                 if link.up():
-                    tell("up")
+                    tell("ended" if link.game_ended() else "up")
             cur, problem = self.holder()
             free = 0 if problem or (cur and cur.get("generation") == ses.get("gen")) else free + 1
             if free >= 2:                   # two looks: a lock that is renewed is away from its place for a moment
@@ -857,10 +898,15 @@ class _Link:
 
     def ended(self):
         """-> why the connection is down, or None while it stands."""
-        if self.p is not None and self.p.poll() is None:
+        said = self._said()
+        if self.p is not None and self.p.poll() is None and "LOG_DROPPED" not in said:
             return None
-        said = [x for x in self._said() if x != "LINKED"]
+        said = [x for x in said if x != "LINKED"]
         return said[-1] if said else "the connection ended"
+
+    def game_ended(self):
+        """The container of the game does not run, while Nomad and this connection do."""
+        return "GAME_ENDED" in self._said()
 
     def up(self):
         """Nomad runs the far half of this connection: ssh has opened the port here before that."""
@@ -923,8 +969,9 @@ def main(argv=None):
             print("%s: COULD NOT LOOK: %s" % (g.name, e))
             rc = 2
             continue
-        link = "down" if g.link_down() else (g._load(LINK) or {}).get("link") or "none"
-        print("%s: profile %s %s, container %s, connection %s" % (g.name, g.profile, s["profile"], s["container"], link))
+        words, link = g.link_words(), (g._load(LINK) or {}).get("link") or "none"
+        print("%s: profile %s %s, container %s, connection %s" % (g.name, g.profile, s["profile"], s["container"],
+                                                                  "none: " + words if words else link))
     return rc
 
 

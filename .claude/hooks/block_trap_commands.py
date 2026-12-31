@@ -35,6 +35,9 @@ Refuses (exit 2, reason on stderr):
                   or the whole tree. On 2026-12-28 a run read the text of every past version so for 40 minutes to learn who
                   detonated a place, and found nothing: the answer stood on a page under another name. `./lore` finds by
                   other names and by meaning in a second. A search over named code (src/, a .py file) goes through: ./lore holds no code.
+  journal-glob    `journalctl -u '<name with *>'`. It reads every unit name in the whole journal: 236 s of processor time on
+                  Archmagi (2.9 GB of journal, 2026-12-31) against 0.05 s for a unit named whole. One such line stood in front
+                  of a call to Nomad, the wait read "a command to Nomad hung", and a worker was sent to repair healthy games.
 
 Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
 `# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
@@ -71,6 +74,8 @@ ROUTE = {
     "history-search": "ask ./lore <question or name> (RimMandrake and HanSolo root): what is true now, his own words, other names, in "
                       "a second; ./lore --old searches the deleted design pages. For the history of code, name the file: "
                       "git log -S<text> -- src/ (or the file)",
+    "journal-glob": "name the unit whole, or read a time span and filter it: journalctl --user --since <time> --no-pager | "
+                    "grep <words> (the units: systemctl --user list-units --all '<glob>')",
 }
 # `git clone` options whose value is the next word, so that value is never read as the repo to clone.
 CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth", "-o", "--origin", "-c", "--config",
@@ -379,6 +384,19 @@ def history_search(command, cwd=None):
     return False
 
 
+def journal_glob(command):
+    if any(journal_glob(remote) for remote in ssh_commands(command)):
+        return True
+    for seg in quoted_segments(command):
+        words = trap_lint.head_words(seg)
+        if words and os.path.basename(words[0]) == "journalctl":
+            for flag, value in zip(words[1:], words[2:] + [""]):
+                m = re.match(r"(?:--(?:user-)?unit(?:=|$)|-[a-z]*u)(.*)", flag)
+                if m and re.search(r"[*?\[]", m.group(1) or value):
+                    return True
+    return False
+
+
 def problems(command, cwd=None):
     if not command or OK_MARK in command:
         return []
@@ -398,6 +416,8 @@ def problems(command, cwd=None):
         out.append("store-grep")
     if history_search(command, cwd):
         out.append("history-search")
+    if journal_glob(command):
+        out.append("journal-glob")
     return [(r, ", ".join(miss) if r == "wslenv-missing" else "") for r in out]
 
 

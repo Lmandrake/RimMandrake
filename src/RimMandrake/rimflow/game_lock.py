@@ -286,7 +286,7 @@ def _local(ts):
 
 def _far_reading(g, r, fresh):
     """A game that runs on another machine (NomadH1): a free one that does not answer is UNKNOWN, never FREE; a held one
-    says since when its machine is away. Danger: a run waits on a laptop that is closed, or calls its test failed."""
+    says why it has no bridge now. Danger: a run waits on a laptop that is closed, or calls its test failed."""
     machine = game_names.runs_on(g)
     if not machine:
         return
@@ -297,8 +297,8 @@ def _far_reading(g, r, fresh):
         ok, why = far.answers(fresh=fresh)
         if not ok:
             r.update(state="UNKNOWN", code=EX_BLIND, cause=why, away=True)
-    elif far.link_down():
-        r["link_down"] = far.link_down()
+    else:
+        r["link"] = far.link_words()
 
 
 def query(g, pipe=True, path=None, fresh=True):
@@ -431,9 +431,8 @@ def line(r):
             out += "; pipe off game:%s: %s" % (n, r["pipe_hold"])
     else:
         out = "%s: FREE%s" % (n, " (%s)" % r["note"] if r.get("note") else "")
-    if r.get("link_down"):
-        out += "; %s does not answer since %s: its bridge and its log stand still" % (
-            r["runs_on"], time.strftime("%H:%M %Z", time.localtime(r["link_down"])))
+    if r.get("link"):
+        out += "; " + r["link"]
     if r.get("kept_for", {}).get("attempt"):
         out += "; kept for %s (%s) until %s: a launch chose it for that run" % (
             driver_lock._keep_who(r["kept_for"]), r["kept_for"].get("purpose") or "-",

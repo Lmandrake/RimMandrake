@@ -21,6 +21,7 @@ ROUTES = {
     "pool-hand-clone": "~/rm/scratch/",
     "store-grep": "-J1",
     "history-search": "./lore",
+    "journal-glob": "--since",
 }
 # The pool root under this machine's home, handed to the hook as RM_POOL_ROOT (scratch_clone.pool_root reads it): the
 # test's ~ and $HOME then name the pool on every machine, not only where the home is /home/mandrake.
@@ -79,8 +80,18 @@ RED = [
     ("store-grep", "rg --files ~ 2>/dev/null"),
     ("store-grep", "ssh stevedesktop-wsl 'rg --files -g AGENTS.md /home/mandrake'"),
     ("store-grep", "ssh u@host 'cd /x; rg pat ~/.claude/projects/'"),
+    ("journal-glob", "journalctl --user -u 'rm-nomadh*-keeper*' -u rm-idle-play-lane-nomadh3 --since 09:10 --no-pager -o cat | tail -30"),
+    ("journal-glob", "cd /x; timeout 60 journalctl --user --unit='rm-x*' -n 5"),
+    ("journal-glob", "journalctl --user-unit rm-nomadh3-keeper* -n 6 --no-pager 2>/dev/null | cut -c1-220"),
+    ("journal-glob", "journalctl -urm-x* -n 5"),
+    ("journal-glob", "ssh host 'date; journalctl --user -u \"rm-*\" -n 5'"),
 ]
 GREEN = [
+    "journalctl --user --since 09:15 --no-pager | grep -i 'nomad.*' | tail -10",
+    "journalctl --user -u rm-artpiped -n 5 --no-pager; ls *.log",
+    "systemctl --user list-units 'rm-nomad*'",
+    "journalctl --user -u rm-artpiped --grep 'fail.*'",
+    "echo \"journalctl -u 'rm-*'\"",
     "git log -S'def main' --oneline -- src/RimMandrake/Utils/publish.py",
     "git log -G timeout -- src/ skills/",
     "git log --oneline -5 -- design/",

@@ -62,6 +62,15 @@ The promises below say NomadH1 and hold for each of them.
   Danger: a run waits on, or reports a failed test from, a laptop that is closed.
 - **a-held-game-says-that-nomad-went-away.** While a run holds the game and the keeper has no connection, `query` still says
   HELD, and adds since when Nomad does not answer. `game_instance.py stop` and `pid` then say BLIND, never "not running".
+- **a-game-that-its-run-restarts-is-never-called-away.** A run stops and starts its own game for minutes at a time, to load other
+  mods. `query` and `nomad_game.py state` then say that its run stops or starts it now, never that Nomad does not answer.
+  Danger: on 2026-12-31 three healthy games read "Nomad does not answer since 09:21", the time at which the ended connection had
+  come up, and a worker was sent to repair them.
+- **a-held-game-that-ended-says-so.** When the container of a held game ends and nobody stopped it, `query` and `state` say within
+  one sign of life (30 s) that the game ended, and give the launch that starts it again. The hold stays the run's, and no program
+  starts the game for the run: the run must know that its map is gone. A keeper that died is named as the cause too.
+- **a-log-reader-that-ended-alone-is-opened-again.** When docker drops the reader of the log while the game runs, the keeper opens
+  a new connection, and the log goes on at the right byte.
 - **a-start-needs-the-callers-own-hold.** `game_instance.py launch NomadH1` is refused when no live run holds the game, or when
   another run holds it. Danger: nothing would stop a game that nobody holds.
 - **a-start-of-another-rimworld-version-is-refused.** `Version.txt` of NomadH1 must have the same first line as the install on
@@ -71,6 +80,9 @@ The promises below say NomadH1 and hold for each of them.
 - **a-scene-run-reads-its-trace-from-nomad.** `s.run` of the scene library gets the rows of its run from the container while the game
   plays, only what is new at each look, and into a temporary folder. A Nomad that does not answer is `COULD_NOT_LOOK`, never an
   empty trace. Danger: each recorded run on a Nomad game played its ticks and then faulted.
+- **a-trace-of-an-earlier-sitting-is-never-sent.** A stop brings back the traces and log copies (`JawaBench/tps`) of its sitting. A
+  start sends none and deletes none on Nomad, where the game deletes old ones by its own rule. Danger: each start sent all of
+  them again, 2,035 MB for NomadH3 (2026-12-31): minutes with no bridge, on a disk of 12 GB.
 - **a-full-disk-ends-the-launch-wait-with-its-cause.** While `launch --wait` waits, it reads the free room of the game's disk every 10 s
   and looks in the log for "No space left on device". A full disk ends the wait within a minute with exit 1, and the text gives the
   free room, the size of the texture cache and the repair. Danger: the log on a full disk cannot grow, so NomadH6 waited 14 minutes
