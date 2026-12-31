@@ -101,8 +101,12 @@ def t_the_line_stands_still(f):
 
 def t_the_same_rock_after_a_load(f):
     s = body(f, "static void Follow")
-    ok = re.search(r"Rand\.PushState\(Gen\.HashCombineInt\(o\.ID, 0x[0-9a-f]+\)\);.*finally \{ Rand\.PopState\(\); \}", s, re.S)
-    return [] if ok else ["a rock changes its shape from load to load, or the dice of the game move"]
+    bad = []
+    if not re.search(r"Rand\.PushState\(Gen\.HashCombineInt\(o\.ID, 0x[0-9a-f]+\)\);.*finally \{ Rand\.PopState\(\); \}", s, re.S):
+        bad.append("a rock changes its shape from load to load, or the dice of the game move")
+    if not re.search(r"if\s*\(\s*now\s*==\s*drawnRocks\s*&&\s*drawnWorld\s*==\s*Find\.WorldObjects\s*\)\s*return;", s) or "drawnWorld = Find.WorldObjects;" not in s:
+        bad.append("after reloading a save with the same asteroids, Follow() keeps stale WorldObject references from the unloaded world")
+    return bad
 
 
 def t_one_set_of_numbers(f):
@@ -150,6 +154,9 @@ def t_drawn_in_its_place(f):
             bad.append("the def does not name " + n)
     if re.search(r"^\s*(?:float|vec\d|int|bool) [^;(]*(?:\([^;]*\)[^;(]*)*, \w+ = \w+ < ", bare(f[FRAG]), re.M):
         bad.append("the compiler of the game reads `, a = b < c` as a template and refuses the shader")
+    for lo, hi in re.findall(r"smoothstep\(\s*(-?[0-9.]+)\s*,\s*(-?[0-9.]+)\s*,", bare(f[FRAG])):
+        if float(lo) >= float(hi):
+            bad.append("RM_WorldAsteroid.frag.glsl has undefined smoothstep edges %s, %s" % (lo, hi))
     for w in re.findall(r'(?:SetTexture|PropertyToID)\("(_\w+)"', f[CODE]):
         if not re.search(r"\b%s;" % w, f[FRAG]):
             bad.append("the C# sets %s, which the shader does not have" % w)
@@ -265,6 +272,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_line_stands_still, CODE, "Quaternion q = r.loose ? ", "Quaternion q = true ? "),
     (t_the_line_stands_still, CODE, "loose = !RM_AsteroidLine.InLine(o)", "loose = true"),
     (t_the_same_rock_after_a_load, CODE, "Gen.HashCombineInt(o.ID, ", "Gen.HashCombineInt(Time.frameCount, "),
+    (t_the_same_rock_after_a_load, CODE, "if (now == drawnRocks && drawnWorld == Find.WorldObjects) return;", "if (now == drawnRocks) return;"),
     (t_one_set_of_numbers, FRAG, "Low = 0.15", "Low = 0.20"),
     (t_one_set_of_numbers, FRAG, "Gutter = 8.0", "Gutter = 4.0"),
     (t_one_set_of_numbers, CODE, "const int Rocks = 10", "const int Rocks = 6"),
@@ -275,6 +283,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_drawn_in_its_place, "def", "<blendSrcFactor>One</blendSrcFactor>", "<blendSrcFactor>SrcAlpha</blendSrcFactor>"),
     (t_drawn_in_its_place, FRAG, "sampler2D _Ground;", "sampler2D _Floor;"),
     (t_drawn_in_its_place, FRAG, "        float lit = max(smoothstep(0.975, 1.035, off), step(0.0, day));", "        float a = length(at), lit = day < 0.0 ? 0.0 : 1.0;"),
+    (t_drawn_in_its_place, FRAG, "(1.0 - smoothstep(1.25, 1.62, 1.0 + away))", "smoothstep(1.62, 1.25, 1.0 + away)"),
     (t_the_sheets_ship, CODE, 'Sheet("Shape")', 'Sheet("Shapes")'),
     (t_the_sheets_ship, CODE, "linear: true", "linear: false"),
 )

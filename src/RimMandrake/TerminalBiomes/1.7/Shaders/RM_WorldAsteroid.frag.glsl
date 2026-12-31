@@ -180,7 +180,7 @@ void main()
     light *= whole;
     if (vHalo.a > 0.003)
     {
-        float glow = exp(-away / 0.085) * smoothstep(1.62, 1.25, 1.0 + away) * vHalo.a;
+        float glow = exp(-away / 0.085) * (1.0 - smoothstep(1.25, 1.62, 1.0 + away)) * vHalo.a;
         light += (1.0 - whole) * vHalo.rgb * glow * 0.95;
         alpha += (1.0 - whole) * glow * 0.45;
     }

@@ -65,6 +65,7 @@ namespace RimMandrake.Biomes
 
         static readonly Dictionary<WorldObject, Rock> rocks = new Dictionary<WorldObject, Rock>();
         static readonly List<Rock> order = new List<Rock>();
+        static WorldObjectsHolder drawnWorld;
         static long drawnRocks;
         static Material mat;
         static Mesh mesh;
@@ -188,8 +189,10 @@ namespace RimMandrake.Biomes
             List<WorldObject> all = Find.WorldObjects.AllWorldObjects;
             for (int i = 0; i < all.Count; i++)
                 if (IsRock(all[i])) unchecked { now = ((now * 31 + all[i].ID) * 31 + all[i].Tile.tileId) * 31 + (((SpaceMapParent)all[i]).preciousResource?.shortHash ?? 0); }
-            if (now == drawnRocks) return;
+            if (now == drawnRocks && drawnWorld == Find.WorldObjects) return;
+            drawnWorld = Find.WorldObjects;
             drawnRocks = now;
+            under = null;
             rocks.Clear(); order.Clear();
             foreach (WorldObject o in all)
             {
