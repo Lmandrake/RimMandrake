@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -259,6 +260,30 @@ def t_a_stored_picture_fits_the_game():
           "%s %s" % (a[clear][:, :3].min(0), a[body][:, :3].min(0)))
 
 
+def t_a_painting_out_of_its_place_is_put_right():
+    import numpy as np
+    import repaint_mod as M
+    src, dst = ROOM / "off.png", ROOM / "right.png"
+    im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rectangle((92, 0, 417, 511), fill=(200, 150, 90, 255))         # a shelf 0.18 of its canvas too far to the right
+    im.save(src)
+    M.store(str(src), str(dst), (256, 256), False, False, (0, 0, .617, 1))
+    solid = np.asarray(Image.open(dst).convert("RGBA"))[..., 3] > 110
+    xs, ys = np.where(solid.any(0))[0], np.where(solid.any(1))[0]
+    got = [round(float(v), 2) for v in (xs[0] / 256, (xs[-1] + 1) / 256, ys[0] / 256, (ys[-1] + 1) / 256)]
+    check("the painted part stands in the box that PUT_RIGHT names", got == [0, .62, 0, 1], str(got))
+    M.store(str(src), str(dst), (256, 256), False, False, (.4, 0, .6, .25), .5)
+    solid = np.asarray(Image.open(dst).convert("RGBA"))[..., 3] > 110
+    check("the top half alone goes into a small box", solid[:64, 102:154].mean() > .95 and solid.sum() <= 66 * 54, str(solid.sum()))
+    M.store(M.ALL_RED, str(dst), (256, 256), False, True)
+    check("a whole tint mask is red at every point", Image.open(dst).convert("RGB").getcolors() == [(256 * 256, (255, 0, 0))])
+    there = {re.sub(r"^.*?/Textures/", "", str(p))[:-4].lower() for p in M.MOD.rglob("Textures/**/*.png")}
+    if there:             # a slim clone holds no picture: then only the rule above is tested
+        named = {*M.PUT_RIGHT, *M.ALSO, *(re.sub(r"_north$", "", k) + end for k, v in M.ALSO.items() for end, _box, _top in v)}
+        named |= M.TINTED | {k + "m" for k in M.TINTED}
+        check("each picture that PUT_RIGHT, TINTED or ALSO names is in the mod, and the south sides and the tint masks too", named <= there, str(named - there))
+
+
 def t_an_expansion_that_is_absent_costs_nothing():
     import shutil
     import repaint_mod as M
@@ -281,6 +306,38 @@ def t_an_expansion_that_is_absent_costs_nothing():
     check("a mod with no picture is not clean", M.faults(ROOM / "none", set())[0].startswith("COULD NOT LOOK"))
 
 
+def t_a_picture_counts_once():
+    sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
+    import repaint_live as R
+    want = {"MealSimple": 9, "Steel": 3, "Urn": 2}
+    check("a folder of which each picture is drawn once has no fault", R.count_faults("MealSimple=9/18 Steel=3/6 Urn=2/4", want) == [])
+    bad = " | ".join(R.count_faults("MealSimple=18/18 Steel=3/6", want))
+    check("a folder drawn twice and a thing with no count are faults", "MealSimple: the folder has 9 pictures, the game draws 18" in bad and "Urn" in bad and "Steel" not in bad, bad)
+
+
+def t_no_board_holds_two_things_in_one_place():
+    sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
+    import repaint_live as R
+    rows = [dict(name="t%d" % i, label="thing %d" % i, group="Furniture" if i % 3 else "Items", copies=[dict(w=1 + i % 7, h=1 + i % 5)] * (1 + i % 4)) for i in range(150)]
+    bs = R.boards(rows)
+    over = 0
+    for b in bs:
+        cells = [(c["x"] + dx, c["z"] + dz) for r in b["rows"] for c in r["copies"] for dx in range(c["w"]) for dz in range(c["h"])]
+        over += len(cells) != len(set(cells)) or any(not (0 <= x < R.BOARD[0] and 0 <= z < R.BOARD[1]) for x, z in cells)
+    check("each thing stands on one board, inside it, on cells of its own", over == 0 and sum(len(b["rows"]) for b in bs) == 150, "%d boards with a clash" % over)
+    check("the cell to spawn at: a 2 x 1 bench at x 5 turned south stands on 5 and 6", (R.centre(5, 5, [2, 1], 2), R.centre(5, 5, [2, 1], 0), R.centre(5, 5, [3, 1], 1)) == ((6, 5), (5, 5), (5, 6)))
+
+
+def t_the_review_save_stands_at_noon():
+    sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
+    import repaint_live as R
+    day = [max(0, 1 - abs(h - 12) / 7) ** .3 for h in range(24)]
+    plateau = [1.0 if 8 <= h <= 16 else .2 for h in range(24)]
+    turned = plateau[14:] + plateau[:14]           # the readings start in the afternoon
+    got = [R.middle_of_day(v) for v in (day, plateau, turned, [0.0] * 24, [1.0] * 24)]
+    check("noon is the middle of the bright hours, wherever the readings start; a day with no light has none", got == [12, 12, 22, None, 0], str(got))
+
+
 def main() -> int:
     import shutil
     try:
@@ -297,7 +354,11 @@ def main() -> int:
         t_an_unknown_name_is_said()
         t_the_mod_leaves_out_what_may_not_ship()
         t_a_stored_picture_fits_the_game()
+        t_a_painting_out_of_its_place_is_put_right()
         t_an_expansion_that_is_absent_costs_nothing()
+        t_a_picture_counts_once()
+        t_no_board_holds_two_things_in_one_place()
+        t_the_review_save_stands_at_noon()
     finally:
         shutil.rmtree(ROOM, ignore_errors=True)
     print("%d check(s) failed" % len(FAILS) if FAILS else "all green")

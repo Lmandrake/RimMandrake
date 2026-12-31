@@ -4,6 +4,7 @@ the game's picture path | the thing | pictures | why
 things/building/ancient/blastdoor/ancientblastdoor_top | the top part of an ancient blast door | 2 | a door: his decision on doors is open
 things/building/ornatedoor/ornatedoor2x1_top | the top part of a wide ornate door | 2 | a door: his decision on doors is open
 things/building/securitydoor/securitydoor2x1_top | the top part of a wide heavy security door | 2 | a door: his decision on doors is open
+things/building/vacbarrier/vacbarrier_barrier | vac barrier | 1 | in the game the see-through energy field became a solid grey plate
 jds/things/b2_ha_super_battle_droid | heavy B2 super battle droid of Star Wars | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
 kotor/droid/hk/hk_head | head of an HK assassin droid of the Old Republic | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
 kotor/droid/r8009/r8009 | R8009 utility droid of the Old Republic | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)

@@ -1,0 +1,3 @@
+A review save made from a new debug game opens in orange dawn light, and a map that holds a condition machine (ancient terraformer, ancient grav reactor, toxic vent, atmospheric heater) opens in green or blue light: each picture then has the wrong colour. Read glowNow of jawa/fixed_sun (mode planet) at 24 hourly clock jumps (jawa/time_set_ticks) and stay on the middle of the bright hours (a sum from the longitude landed in the night on one map), leave out each thing whose def names conditionDef or conditionToCause, save, load the save again and look before you hand it over. repaint_live.py keep() does it.
+item: RIMMANDRAKE_BAROQUE_BASICS_MAKE_THE_BIG_MOD_MOVE_SHARED_WORK
+home: skills/rimbridge

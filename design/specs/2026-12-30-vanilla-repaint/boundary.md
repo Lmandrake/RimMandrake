@@ -3,9 +3,9 @@
 Line: `RIMMANDRAKE_FILL_THE_CODEX_ART_QUEUE_BEFORE_ITS_REFILL`, written 2026-12-30. The user, that day: "We will absolutely be repainting all of
 vanilla for our total conversion".
 
-Code: `src/RimMandrake/Utils/repaint/vanilla_repaint.py` (order, cut, judge) and `src/RimMandrake/Utils/repaint/repaint_mod.py` (the mod
-`src/RimMandrake/Repaint` from what passed). Tests: `src/RimMandrake/Utils/repaint/selftest_vanilla_repaint.py`, each `t_` function one promise by
-name, for both. No test asks a live model or draws.
+Code: `src/RimMandrake/Utils/repaint/vanilla_repaint.py` (order, cut, judge), `src/RimMandrake/Utils/repaint/repaint_mod.py` (the mod
+`src/RimMandrake/Repaint` from what passed) and `src/RimMandrake/Repaint/repaint_live.py` (the proof and the review map in a running game). Tests: `src/RimMandrake/Utils/repaint/selftest_vanilla_repaint.py`, each `t_` function one promise by
+name, for all three. No test asks a live model or draws.
 
 The mod: `src/RimMandrake/Repaint` (packageId `mandrake.rm.repaint`), the first part of the big mod Baroque Basics (`src/big_mods.json`). It replaces
 the game's pictures at the game's own paths. It is pictures only and has no switch between the old and the new look, so it has no settings screen.
@@ -37,12 +37,20 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
 - **the-mod-leaves-out-what-may-not-ship.** What the judge of the contact sheet dropped, a picture of another mod (droids and people of films and games
   among them), a door, a path that another mod of ours ships, a thing of which not every picture passed, and what `LEAVE_OUT` in `repaint_mod.py`
   names. Each one is listed with its reason in `infrastructure/state/evidence/2026-12-31-repaint-mod/left_out.txt`.
+- **a-painting-out-of-its-place-is-put-right.** What the look in the running game found out of place is corrected at the build, by name, in
+  `repaint_mod.py`: `PUT_RIGHT` (the box of the painted part), `ALSO` (a south side that the running game has and the census of its pictures lacks)
+  and `TINTED` (a tint mask that the census lacks: the game drops its own mask when ours is a picture of another size).
 - **an-expansion-that-is-absent-costs-nothing.** The pictures of an expansion stand in a folder that the game opens only with that expansion.
 - **a-stored-picture-fits-the-game.** 128 pixels a cell, 256 to 1024, each edge a power of two (a sign: 128); a mask has the size of its picture; a
   clear point beside the edge has the colour of the edge, so that no dark rim shows; no file is over 50 MB.
-- **a-picture-counts-once.** (PLANNED: RIMMANDRAKE_BAROQUE_BASICS_MAKE_THE_BIG_MOD_MOVE_SHARED_WORK) The game reads a folder of pictures from each mod and from its own data and keeps both pictures of one name. One Harmony
+- **a-picture-counts-once.** The game reads a folder of pictures from each mod and from its own data and keeps both pictures of one name. One Harmony
   patch in the mod (`src/RimMandrake/Repaint/Source/OnePictureOnce.cs`) keeps one of each. Without it, a meal cannot be drawn at all and a stack
-  shows a wrong size. Test: the live reading in `infrastructure/state/evidence/2026-12-31-repaint-mod/README.md`; no offline test can show it.
+  shows a wrong size. `repaint_live.py prove` asks the running game for the count of each folder; the test plants a doubled folder in that answer.
+  The live reading: `infrastructure/state/evidence/2026-12-31-repaint-mod/README.md`.
+- **no-board-holds-two-things-in-one-place.** `repaint_live.py stage` puts each repainted thing that can stand on a map on a labelled board of one new
+  map, on cells of its own, and takes one picture of each board.
+- **the-review-save-stands-at-noon.** `repaint_live.py stage --save NAME` saves the map at its brightest hour, read from the game at 24 hours, with its name signs, and without the
+  things that act or change the sky (a hive, a pit, a machine that causes a game condition).
 
 ## RETURNS
 

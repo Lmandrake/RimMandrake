@@ -33,7 +33,22 @@ DROPPED = ROOT / "infrastructure/state/evidence/2026-12-30-codex-art-night/dropp
 OUT = ROOT / "infrastructure/state/evidence/2026-12-31-repaint-mod/left_out.txt"
 PACKS = {"core": "", "royalty": "Royalty", "ideology": "Ideology", "biotech": "Biotech", "anomaly": "Anomaly", "odyssey": "Odyssey"}
 DOORS = re.compile(r"(?<!open)door\w*(_|$)", re.I)      # the open lid of a casket is no door
-LEAVE_OUT: dict[str, str] = {}      # {the family's path in lower case: why}: a fault that was seen in the running game
+LEAVE_OUT = {                       # {the family's path in lower case: why}: a fault that was seen in the running game
+    "things/building/vacbarrier/vacbarrier_barrier": "in the game the see-through energy field became a solid grey plate",
+}
+PUT_RIGHT = {                       # {a picture's path in lower case: the box of its painted part, as parts of the canvas}: it stood out of its place in the running game
+    **{"things/building/ancient/shop/smallshelf/smallshelf%s_east" % c: (0, 0, .617, 1) for c in "abc"},      # a stray line in the game's picture had misled the cut
+    **{"things/building/production/tablebutcher_" + d: (.071, .167, .929, .927) for d in ("north", "south")},
+}
+ALSO = {                            # {a picture's path in lower case: [(the end of a side that the game has too, the box or None, how much of the painted part from its top)]}
+    # The census of the game's pictures has no south side of these five; the running game has one, and would show it beside our other sides.
+    "things/building/misc/mechbanddish": [("_south", None, 1)],                                 # the game's own south side is this very picture
+    "things/building/misc/psychofluidpump/psychofluidpump_north": [("_south", None, 1)],        # the same shape from both sides
+    "things/pawn/humanlike/hairs/spikes_north": [("_south", None, 1)],                          # one spike, the same from both sides
+    **{"things/building/buildingstyles/%s/walltorch/walltorch%s_north" % (s, s): [("_south", (.391, 0, .609, .156), .45)] for s in ("spikecore", "totemic")},    # the end of the log above the wall
+}
+TINTED = {"things/building/childcare/blackboard/blackboard_north"}      # the running game has a tint mask for it that the census lacks; the game drops a mask of another size than the picture, so ours comes with it
+ALL_RED = "a mask that is red at every point: the whole thing takes the colour of its material"
 WRITER = "script:src/RimMandrake/Utils/repaint/repaint_mod.py"
 MOST_BYTES = 50_000_000             # GitHub refuses a large file; the rule of this repository
 sys.path.insert(0, str(HERE))
@@ -122,11 +137,19 @@ def few_colours(im):
     return out
 
 
-def store(src: str, dst: str, size: tuple[int, int], solid: bool, mask: bool) -> int:
+def store(src: str, dst: str, size: tuple[int, int], solid: bool, mask: bool, box: tuple[float, float, float, float] | None = None, top: float = 1) -> int:
+    """`src` at the stored size into `dst`; with `box`, its painted part, or the `top` of it, is stretched to that box of the canvas."""
     import numpy as np
     from PIL import Image
     from scipy import ndimage
-    im = Image.open(src)
+    im = Image.new("RGB", size, (255, 0, 0)) if src == ALL_RED else Image.open(src)
+    if box:
+        im = im.convert("RGBA")
+        x0, y0, x1, y1 = (round(v * n) for v, n in zip(box, im.size * 2))
+        a, b, c, d = im.getchannel("A").point(lambda v: 255 * (v > 110)).getbbox()
+        part = im.crop((a, b, c, b + round((d - b) * top))).resize((x1 - x0, y1 - y0), Image.LANCZOS)
+        im = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        im.paste(part, (x0, y0))
     if mask or solid:
         im = im.convert("RGB").resize(size, Image.LANCZOS if not mask else Image.BOX if size[0] <= im.width else Image.BILINEAR)
     else:
@@ -182,10 +205,16 @@ def build(mod: Path = MOD, out: Path = OUT) -> dict:
             with Image.open(src) as a, Image.open(p["file"]) as b:
                 size = size_for(V.cells(p, f), f["cat"] == "Icon", b.size, a.size)
             folder = mod / PACKS[pack_of(p["file"])] / "Textures"
-            jobs[str(folder / rel)] = (str(src), str(folder / rel), size, f["cat"] == "ground", False)
+            jobs[str(folder / rel)] = (str(src), str(folder / rel), size, f["cat"] == "ground", False, PUT_RIGHT.get(rel[:-4].lower()), 1)
+            for end, box, top in ALSO.get(rel[:-4].lower(), ()):
+                other = str(folder / (re.sub(r"_(north|east|west)$", "", rel[:-4]) + end + ".png"))
+                jobs[other] = (str(src), other, size, False, False, box, top)
+            if rel[:-4].lower() in TINTED:
+                other = str(folder / (rel[:-4] + "m.png"))
+                jobs[other] = (ALL_RED, other, size, False, True, None, 1)
             if p["mask"]:          # the game takes a mask only at the size of its picture
                 m = rel_of(p["mask"])
-                jobs[str(folder / m)] = (str(have[m.lower()]), str(folder / m), size, False, True)
+                jobs[str(folder / m)] = (str(have[m.lower()]), str(folder / m), size, False, True, None, 1)
     with tempfile.TemporaryDirectory(prefix="repaint-") as room, ProcessPoolExecutor() as pool:
         made = {j[1]: (j[0], str(Path(room) / Path(j[1]).relative_to(mod)), *j[2:]) for j in jobs.values()}
         total = sum(pool.map(store, *zip(*made.values()), chunksize=8))
@@ -193,7 +222,7 @@ def build(mod: Path = MOD, out: Path = OUT) -> dict:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("Passed paintings that are NOT in the mod Repaint, written by src/RimMandrake/Utils/repaint/repaint_mod.py build.\n"
                    "the game's picture path | the thing | pictures | why\n\n" + "".join("%s | %s | %d | %s\n" % x for x in sorted(left, key=lambda x: (x[3], x[0]))))
-    px = sum(w * h for _, _, (w, h), _, _ in jobs.values())
+    px = sum(w * h for _, _, (w, h), *_ in jobs.values())
     return dict(changed=changed, files=len(jobs), masks=sum(j[4] for j in jobs.values()), things=len(seen) - len(left), left_things=len(left), left_pictures=sum(x[2] for x in left),
                 MB_on_disk=round(total / 1e6, 1), MB_in_video_memory=round(px * 4 / 3 / 1e6), MB_in_video_memory_with_compression_off=round(px * 16 / 3 / 1e6))
 

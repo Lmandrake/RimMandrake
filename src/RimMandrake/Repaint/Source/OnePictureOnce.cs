@@ -31,5 +31,25 @@ namespace RimMandrake.Repaint
             if (once.Count < ___subGraphics.Length)
                 ___subGraphics = once.ToArray();
         }
+
+        /// For repaint_live.py: "def=drawn/found" of each named thing, where drawn is how many pictures its graphic holds and found is how many the game finds in the folder.
+        public static string Count(string defNames)
+        {
+            var said = new List<string>();
+            foreach (string name in defNames.Split(' '))
+            {
+                GraphicData data = DefDatabase<ThingDef>.GetNamedSilentFail(name)?.graphicData;
+                Graphic g = data?.Graphic;
+                while (g is Graphic_RandomRotated turned)
+                    g = AccessTools.Field(typeof(Graphic_RandomRotated), "subGraphic").GetValue(turned) as Graphic;
+                var held = g is Graphic_Collection ? AccessTools.Field(typeof(Graphic_Collection), "subGraphics").GetValue(g) as Graphic[] : null;
+                int found = 0;
+                if (held != null)
+                    foreach (UnityEngine.Texture2D _ in ContentFinder<UnityEngine.Texture2D>.GetAllInFolder(data.texPath))
+                        found++;
+                said.Add(name + "=" + (held == null ? "none" : held.Length + "/" + found));
+            }
+            return string.Join(" ", said);
+        }
     }
 }
