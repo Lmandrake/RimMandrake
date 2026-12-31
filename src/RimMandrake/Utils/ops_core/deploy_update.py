@@ -31,8 +31,11 @@ SPARSE_DIRS = ("src/RimMandrake/Utils/ops_core", "src/RimMandrake/rimflow", "src
                "src/RimMandrake/Utils/artpipe",     # art/enact.py's fill_queue
                "src/RimMandrake/Utils/systemd")     # the unit texts install_units writes (data, not imports)
 
-# The unit gives a pass TimeoutStartSec=120 s; this budget stays under it.
-UPDATE_BUDGET_S = 80
+# The unit gives a pass TimeoutStartSec=900 s; this budget stays under it. A killed fetch keeps nothing, so a commit
+# too big for the budget is downloaded again every pass and never lands (2026-12-31: 198 MB of art, 80 s budget).
+UPDATE_BUDGET_S = 780
+# An index.lock this old, held open by nobody, is abandoned: under the timer's 10-min period, so the next pass clears it.
+STALE_LOCK_S = 300
 # A skip is a success for systemd, so nothing else would notice a deploy that has stopped updating.
 UPDATE_SKIP_MAX_AGE_S = 3600
 UPDATE_STAMP = "pulse_update_last_good"
@@ -160,7 +163,7 @@ def update_code(root: Path = ROOT, timeout: float = UPDATE_BUDGET_S, max_skip_ag
         raise RuntimeError(f"{root} is a seat clone, not the deploy checkout; never pulled from here")
     stamp = root / ".git" / UPDATE_STAMP
     end = time.monotonic() + timeout
-    cleared = _clear_stale_index_lock(root / ".git" / "index.lock", timeout)
+    cleared = _clear_stale_index_lock(root / ".git" / "index.lock", min(timeout, STALE_LOCK_S))
     result = {"cleared_lock": cleared} if cleared is not None else {}
 
     def git(*a):

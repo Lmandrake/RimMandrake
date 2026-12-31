@@ -190,6 +190,18 @@ with tempfile.TemporaryDirectory() as d:
     _g(origin, "commit", "-qam", "two")
     moved = pl.update_code(deploy)
     check("the pass after a skip moves the checkout and restamps it", moved.get("changed") is True and stamp.exists(), moved)
+    # A killed pull can leave index.lock; the next timer pass, 10 min on, must clear it and not fail on it.
+    lock = deploy / ".git" / "index.lock"
+    lock.write_text(""); os.utime(lock, (time.time() - 500, time.time() - 500))
+    after = pl.update_code(deploy)
+    check("an abandoned index.lock from the pass before is cleared at the next pass",
+          "cleared_lock" in after and not lock.exists(), after)
+    # 2026-12-31: a 198 MB art commit never fitted an 80 s pull; each killed fetch kept nothing, so the deploy stood
+    # still (six passes, then a failed unit and a unit text never installed). The pull gets the unit's own limit.
+    unit = Path(__file__).resolve().parents[1] / "systemd" / "rm-deploy-update.service"
+    limit = int(next(ln for ln in unit.read_text().splitlines() if ln.startswith("TimeoutStartSec=")).split("=")[1])
+    check("a pass may pull for most of the unit's start limit, and ends before it",
+          limit - 180 <= pl.UPDATE_BUDGET_S <= limit - 90, (pl.UPDATE_BUDGET_S, limit))
     (bindir / "git").write_text(f'#!/bin/sh\ncase " $* " in *" pull "*) echo nope >&2; exit 1;; esac\nexec {real_git} "$@"\n')
     (bindir / "git").chmod(0o755)
     os.environ["PATH"] = f"{bindir}:{path}"
