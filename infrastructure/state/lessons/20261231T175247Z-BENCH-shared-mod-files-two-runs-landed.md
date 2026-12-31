@@ -1,0 +1,3 @@
+When two other runs land in the same shared source files of one mod (RM_BiomesMod.cs, RM_WorldLook.cs, RM_Biomes.csproj and the built DLL) within the hour, ./sync refuses on the overlap and ./publish refuses on the replay. The way through that cost least: save the own diff of those files (git diff -- <files> > patch), git checkout -- them and the DLL, ./sync, git apply the patch (a line added at the same spot as another run's line is put back by hand), rebuild, run the unit tests of every run that touched the files, and publish in the same minute. Run ./sync immediately before the publish, not at the start of the wrap-up.
+item: RIMMANDRAKE_WORLD_MAP_REGION_NAMES_BY_FABLE_NEW_NAMES_FROM
+home: skills/clone-landing-commits
