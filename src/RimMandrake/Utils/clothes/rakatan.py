@@ -506,6 +506,7 @@ def painted(piece, v):
 def fitted(piece, v, get):
     """The picture that the game loads, 512 x 512."""
     im = get(piece, v); k = ALL[piece]
+    if piece == "cowl" and v == "east": im = behind_the_head(im)
     if piece == "hair_mane" and v == "south":                                     # its painter left a gap at each eye stalk: what hangs behind the head shows there
         back = np.asarray(get(piece, "north").transpose(Image.FLIP_LEFT_RIGHT)).astype(float).copy(); back[..., :3] *= .72; back[grown(masks(v)["head"], -2)] = 0
         under = Image.fromarray(back.astype(np.uint8), "RGBA"); under.alpha_composite(im); im = under
@@ -522,16 +523,34 @@ def fitted(piece, v, get):
     out = unpre(off_body(pre(im), v)); return without_far_rim(out) if piece == "cowl" and v == "north" else out
 
 
-COLLARS, UNDER = ("tall_collar", "cowl"), ("harness",)      # what is worn round the neck, and which dress has a second cut for under it (Heads.CollarCut of the mod Painted Clothes)
+COLLARS, UNDER = ("tall_collar", "cowl"), ("harness", "field_leathers")      # what is worn round the neck, and which dress has a second cut for under it (Heads.CollarCut of the mod Painted Clothes)
 
 
-def under_collar(im, v):
-    """The harness as it is worn under a tall collar or a cowl, in the measure of the game: its spikes stood out past the collar like two loose blades, and from behind its own stiff neck piece looked out
-    of the cowl. The shoulders slope down to the cape, and the neck piece is gone from behind."""
-    if v == "east": return im                                                     # there both lie under the collar
-    y, x = np.mgrid[0:H, 0:W].astype(float); half = np.interp(y[:, 0], (300, 306, 314, 326, 344, 372), (30, 52, 66, 78, 84, 88)); half[:300] = -1; half[373:] = W
-    if v == "south": half[:320] = np.maximum(half[:320], 62)                       # its open collar stands inside the other one
-    inside = half[:, None] - np.abs(x - 256); p = pre(im); p *= np.clip(inside + .5, 0, 1)[..., None]; p[..., :3] *= np.where(y < 373, .62 + .38 * np.clip(inside / 9, 0, 1), 1)[..., None]; return unpre(p)
+def under_collar(im, v, piece="harness"):
+    """A coat as it is worn under a tall collar or a cowl, in the measure of the game: the spikes of the harness and the stiff shoulders of the leathers stood out past it like loose blades, from behind
+    the neck piece of each looked out of the cowl, and from the side the red light of the harness burned under the chin. The shoulders lie close, the neck piece is gone from behind, the light is out."""
+    y, x = np.mgrid[0:H, 0:W].astype(float); p = pre(im)
+    if piece == "harness" and v == "east":
+        lit = N.gaussian_filter(((y < 392) & (p[..., 0] > 70) & (p[..., 0] > 1.6 * p[..., 1])).astype(np.float32), 2.5); lit = np.clip(lit * 4, 0, 1)[..., None]
+        cloth = p[..., 1:2] * np.array([1., .97, .98]) * .8; p[..., :3] = p[..., :3] * (1 - lit) + np.clip(cloth, 0, 46) * lit; return unpre(p)
+    if piece == "harness":
+        half = np.interp(y[:, 0], (300, 306, 314, 326, 344, 372), (30, 52, 66, 78, 84, 88)); half[:300] = -1; half[373:] = W
+        if v == "south": half[:320] = np.maximum(half[:320], 62)                   # its open collar stands inside the other one
+        inside, low = half[:, None] - np.abs(x - 256), 373
+    else: t = masks(v)["trunk"]; inside, low = np.where(y < 412, 4 + np.where(t, N.distance_transform_edt(t), -N.distance_transform_edt(~t)), W), 412
+    if v == "north": inside = np.where(y < 330, -1, inside)
+    p *= np.clip(inside + .5, 0, 1)[..., None]; p[..., :3] *= np.where(y < low, .62 + .38 * np.clip(inside / 9, 0, 1), 1)[..., None]; return unpre(p)
+
+
+def behind_the_head(im):
+    """The cowl from the side: its hollow ended where the head began, and when the head turned a little the ground showed between them. It goes on under the head."""
+    a = np.asarray(im).copy(); on = a[..., 3] > 200; head = grown(masks("east")["head"], -3)
+    for y in range(262, 336):
+        k = np.flatnonzero(on[y])
+        if not len(k) or head[y, k].all(): continue
+        gap = np.flatnonzero(head[y] & ~on[y] & (np.arange(W) > k[0]) & (np.arange(W) < np.flatnonzero(head[y])[0] + 20))      # no farther: hair is tucked in at the edge of this cloth
+        if len(gap): a[y, gap] = (30, 27, 27, 255)
+    return Image.fromarray(a, "RGBA")
 
 
 def without_far_rim(im):
@@ -559,7 +578,7 @@ def fit(pieces, out, get):
     for s in pieces:
         for v in VIEWS: f = Path(out) / paths(s, v); f.parent.mkdir(parents=True, exist_ok=True); fitted(s, v, get).save(f, optimize=True)
         for v in VIEWS if s in UNDER else ():
-            f = Path(out) / paths(s, v, True); f.parent.mkdir(parents=True, exist_ok=True); fitted(s, v, lambda s, v: under_collar(get(s, v), v)).save(f, optimize=True)
+            f = Path(out) / paths(s, v, True); f.parent.mkdir(parents=True, exist_ok=True); fitted(s, v, lambda s, v: under_collar(get(s, v), v, s)).save(f, optimize=True)
         if not ALL[s].get("hair"): ground(s, get).save((Path(out) / paths(s, VIEWS[0])).parent / f"{ALL[s]['name']}.png", optimize=True)
 
 

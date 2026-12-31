@@ -38,7 +38,7 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
   takes all hair in: on a long neck, what came out below its hem looked like a fringe sewn to it. Headgear that leaves the crown bare (a band, a coronet, a mask) leaves the hair as it is. The mod Faces had a node of its own
   for this; it stays silent while the switch `Hair shows below a hat` is on. At most 600 pictures are kept in memory. To look at it without the game: `../Utils/clothes/hair_under_hats.py`.
 - Hair goes into a stiff collar or a cowl and does not come out below it (`HairPress.Tucked`): the garment says so with `<li Class="RimMandrake.PaintedClothes.TucksHair" MayRequire="mandrake.rm.paintedclothes" />`.
-  A garment under it takes its cut for that, where its mod has one in `Textures/RM_PaintedClothes/UnderCollars/<path>`: the Rakatan harness without its spikes, which stood out past the collar (`Heads.CollarCut`).
+  A garment under it takes its cut for that, where its mod has one in `Textures/RM_PaintedClothes/UnderCollars/<path>`: the Rakatan harness without its spikes and the leathers without their stiff shoulders, which stood out past the collar (`Heads.CollarCut`).
   The front view of the hair stays as it is. The program finds the edge of the cloth in its picture, by the head offset of the body and the width of the head type (`HeadShape`).
 - A robe that has the whole head in it (`FullHead`, the burka) must fit the head like a hat.
 - The width of the woman and of the thin person is a factor at the time of drawing (`Figure`: about a third), not a change of a picture; a garment cut for the game's own woman gets a part of it.

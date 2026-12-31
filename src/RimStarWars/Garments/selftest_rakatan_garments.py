@@ -11,7 +11,7 @@
   8. The Rakata can wear them: the head gene that the code asks for is a gene of their xenotype, and their genes force the thin body and no other.
   9. Nothing of another people goes over their coats; hair goes into a collar and a cowl; from behind the head comes up out of the cowl.
  10. The hair switch says that it acts on new hair only, not on what is on the map now.
- 11. Nothing of a coat stands out past a tall collar or a cowl above the shoulders.
+ 11. Nothing of a coat stands out past a tall collar or a cowl, and no light of it burns under the chin; the hollow of the cowl goes on behind the head.
  13. The ruler comes armed: every weapon that wears a tag he asks for is within the least money he has for it (else he wakes with empty hands).
 """
 import re
@@ -110,6 +110,18 @@ for c in sorted(coats):
             if out > 40: past[c, n, v] = out
 check("no spike and no neck piece of a coat stands out past the collar or the cowl", not past, past)
 check("under_collar removes the neck piece from behind, centerline included", not (np.asarray(rakatan.under_collar(Image.new("RGBA", (rakatan.W, rakatan.H), (200, 200, 200, 255)), "north"))[:300, :, 3] > 0).any())
+tips = {}
+for c in sorted(coats):                                                                        # the film of Dec 31 2026: the stiff shoulders of the leathers stood out past the cowl as loose tips, and the red light of the harness burned under the chin
+    if c in ("RSW_RakatanFieldLeathers", "RSW_RakatanWarlordHarness"):
+        for v in VIEWS:
+            coat = np.asarray(rakatan.on_body(Image.open(cut(c, v)).convert("RGBA"), v)).astype(int); cowled = seen(art / f"Things/Pawn/Humanlike/Apparel/RSW_RakatanCowl/RSW_RakatanCowl_Thin_{v}.png", v); trunk = rakatan.masks(v)["trunk"]
+            tip = (coat[..., 3] > 128) & ~cowled & ~rakatan.grown(trunk, 8) & (row < 400) if "Leathers" in c else np.zeros_like(cowled)
+            neck_piece = (coat[..., 3] > 128) & (row < 324) & (v == "north"); light = (coat[..., 3] > 128) & (coat[..., 0] > 150) & (coat[..., 0] > 2 * coat[..., 1]) & (row < 384) & (v == "east")
+            if (n := int((tip | neck_piece | light).sum())) > 20: tips[c, v] = n
+check("under a cowl no shoulder tip, no neck piece and no light of a coat shows", not tips, tips)
+hood = seen(art / "Things/Pawn/Humanlike/Apparel/RSW_RakatanCowl/RSW_RakatanCowl_Thin_east.png", "east"); face = rakatan.masks("east")["head"]; moved = np.zeros_like(face); moved[:-8, TURN:] = face[8:, :-TURN]
+gap = face & ~moved & ~hood & (row > np.flatnonzero(hood.any(1))[0]) & (row < 330) & (np.arange(rakatan.W) < 300)      # the skull, below the rim of the cowl; not the eye
+check("from the side the hollow of the cowl goes on behind the head: the head turned a little and the ground showed between them", gap.sum() < 40, int(gap.sum()))
 check("a cut for under a collar has all three sides", all(len(list(d.glob("*_Thin_*.png"))) == 3 for d in (art / "RM_PaintedClothes/UnderCollars/Things/Pawn/Humanlike/Apparel").glob("*")) and (art / "RM_PaintedClothes/UnderCollars").exists())
 
 tags = set().union(*(of(d, "tags") for d in defs.values())); asked = {}
