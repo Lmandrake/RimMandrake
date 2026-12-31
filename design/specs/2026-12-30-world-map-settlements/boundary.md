@@ -68,8 +68,9 @@ sure the hologram text and symbol have some darkness behind them for contrast to
 ## COST
 
 Measured on 2026-12-30 on Guardian (game Steve3, RimWorld 1.7, a window of 1028x749, frame limit off) by `prove_world_settlements_live.py --only cost`:
-the whole planet in view with 96 settlements, five pairs of 6 seconds, off and on in turn. Last build: 2.48 ms for a frame without, 2.39 ms with. Over
-eight visits the difference lay between -0.63 and +0.24 ms, on both sides of zero: no cost can be seen. Our own drawing takes 0.02 to 0.03 ms of the processor.
+the whole planet in view with 96 settlements, five pairs of 6 seconds, off and on in turn. Last build, beside the
+signs of marked places, on game Steve1 in a window of 1024x728: 3.76 ms for a frame without, 3.77 ms with. Over ten visits the difference lay between -0.63 and
++0.24 ms, on both sides of zero: no cost can be seen. Our own drawing takes 0.02 to 0.04 ms of the processor. What StepAside adds to the interface is not measured alone.
 Not measured: a window of 4K, and the graphics card alone.
 
 ## LIVE PROOF: WHAT A LATER RUN MUST KNOW
