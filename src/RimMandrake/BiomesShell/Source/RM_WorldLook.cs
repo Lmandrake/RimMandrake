@@ -109,6 +109,7 @@ namespace RimMandrake.Biomes
                 RM_WorldBelt.Patch(harmony);
                 RM_WorldLookNames.Patch(harmony);
                 RM_WorldZoom.Patch(harmony);
+                RM_WorldNames.Patch(harmony);
             }
             catch (Exception e)
             {

@@ -1847,6 +1847,17 @@
    }
   },
   {
+   "statement": "DELEGATED: Since 2026-12-31 the world map carries 53 names of lands and seas, each on the land or sea that it names on the planet of that day: 23 names that the lore fixed, 7 kept from the old map (Ashfall Range, The Glare, Dry Marches, Twilight Crags, Frostcaps, Sporefields, Mould Marches) and 23 new names in the Jawa voice (Redcap, Hushwood, Little Thunder, The Welcome, Stuck Coast, Borrowed Shade, The Dashes, Always Suppertime, Hoodsnatch, No Refills, Dry Thunder, Sourwater, Cold Shoulder, Tiptoe Blue, The Slow Dig, Cold Hands, The Good Dark, Lampless, Dark Tide, The Wrinkles, The Quick Road, Thin Places, Help Yourself). The list, with the rule and one line of why for each name, is `design/specs/2026-12-31-world-region-names/regions.csv`. Of the 72 names of the old map 21 stay as they were and 51 are gone from the planet, some of them only to take their article (Scald to The Scald). The new names are a choice of the run that built them, not his ruling. [REGIONS:1]",
+   "sources": {
+    "REGIONS:1": {
+     "file": "design/specs/2026-12-31-world-region-names/regions.csv",
+     "text": [
+      "name,kind,tier,rule,why,source"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The opening map is the Hutt scrap yard where the ship lies. From there the player flies to a place that the player chooses, as far as the first flight reaches (`the_game.md`). [OWNER:13244] [OWNER:13246]",
    "sources": {
     "OWNER:13244": {

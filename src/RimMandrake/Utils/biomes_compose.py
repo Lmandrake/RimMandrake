@@ -657,6 +657,23 @@ def ship_world_looks(src_root, shell, dest):
     return len(copied) + 1, copied          # + 1: landforms.xml is written, not copied
 
 
+WORLD_NAMES_FILES = ("names.xml", "letters.xml", "letters.dds", "LETTERS_LICENCE.txt")
+
+
+def ship_world_names(src_root, shell, dest):
+    """The names of lands and seas of the world map (design/specs/2026-12-31-world-region-names/boundary.md) -> number of files:
+    the names with their lines, the sheet of letters with its measures, and the licence of the typeface."""
+    home = os.path.join(src_root, TIER_DIR, shell["source"], shell["world_names"])
+    want = WORLD_NAMES_FILES
+    for f in want:
+        if not os.path.isfile(os.path.join(home, f)):
+            raise ComposeError("the names of the world map: no file %s" % os.path.join(home, f))
+    os.makedirs(dest)
+    for f in want:
+        shutil.copy2(os.path.join(home, f), os.path.join(dest, f))
+    return len(want)
+
+
 def landforms_xml(path):
     with open(path, encoding="utf-8") as fh:
         d = json.load(fh)
@@ -801,6 +818,9 @@ def build(src_root, tree_fn, holds, log=print, group="biomes"):
                 for source, shipped in looks:
                     carry_hold(source, "WorldLooks/" + shipped)
                 log("  compose  %-20s %-34s %4d file(s) -> WorldLooks/" % ("(world map looks)", shell["source"], n))
+            if shell.get("world_names"):
+                n = ship_world_names(src_root, shell, os.path.join(out, "WorldNames"))
+                log("  compose  %-20s %-34s %4d file(s) -> WorldNames/" % ("(world map names)", shell["source"], n))
 
         names = {x["about"]["packageId"].lower(): x["about"]["name"] for x in joined_manifests(src_root)} if others else {}
         about_root, prov = union_about(abouts, retired, m, {p: (t, names[t]) for p, t in others.items()})

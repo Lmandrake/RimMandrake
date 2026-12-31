@@ -69,6 +69,8 @@
     <Compile Include="RM_WorldLandmarks.cs" />
     <Compile Include="RM_WorldPeaks.cs" />
     <Compile Include="RM_WorldDecals.cs" />
+    <Compile Include="RM_WorldNamesKernel.cs" />
+    <Compile Include="RM_WorldNames.cs" />
   </ItemGroup>
 
   <ItemGroup>

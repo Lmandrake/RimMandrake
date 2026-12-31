@@ -480,6 +480,10 @@ def small_tree(f, tmp, pictures):
         t = os.path.join(home, cfg["pictures"], p)
         os.makedirs(os.path.dirname(t), exist_ok=True)
         open(t, "w").close()
+    for n in biomes_compose.WORLD_NAMES_FILES if shell.get("world_names") else ():      # the composer ships the names of the map beside the looks
+        t = os.path.join(home, shell["world_names"], n)
+        os.makedirs(os.path.dirname(t), exist_ok=True)
+        open(t, "w").close()
     return src, shell
 
 

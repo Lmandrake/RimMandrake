@@ -6,12 +6,24 @@ using UnityEngine;
 
 namespace RimMandrake.Biomes
 {
-    // The names of lands and seas over a chosen look. The game writes them in white at three tenths strength: on paper, and on the pale
-    // turquoise of the Scald, nobody can read that. A look says the ink of its names in <names>, and of the names over one biome in <over>.
-    // The names of today's look, and of a look with no <names>, stay the game's own. Looks only: no name, place or size changes.
+    // The ink of the names of lands and seas over a chosen look. A look says the ink of its names in <names>, and of the names over one
+    // biome in <over>. RM_WorldNames.cs draws the names and asks here for the ink of each. With that drawing switched off the game
+    // writes its own names (white, three tenths strong), and this gives them the ink of the look. The names of today's look, and of a
+    // look with no <names>, keep the ink of whoever draws them. Looks only: no name, place or size changes.
     public static class RM_WorldLookNames
     {
         static readonly Dictionary<WorldFeature, Color> ink = new Dictionary<WorldFeature, Color>();
+        static readonly HashSet<WorldFeature> overBiome = new HashSet<WorldFeature>();
+
+        /// <summary>Grows each time the inks are read again or dropped.</summary>
+        public static int Version { get; private set; }
+
+        /// <summary>The ink that the chosen look gives a name. over: the look says it for the biome under the name, not for all its names.</summary>
+        public static bool TryInk(WorldFeature f, out Color c, out bool over)
+        {
+            over = overBiome.Contains(f);
+            return ink.TryGetValue(f, out c);
+        }
         static Func<WorldFeatures, WorldFeature, bool> goodAltitude;
 
         public static void Patch(Harmony h)
@@ -20,12 +32,12 @@ namespace RimMandrake.Biomes
             h.Patch(AccessTools.Method(typeof(WorldFeatures), "UpdateAlpha"), prefix: new HarmonyMethod(typeof(RM_WorldLookNames), nameof(AlphaPrefix)));
         }
 
-        public static void Forget() => ink.Clear();
+        public static void Forget() { ink.Clear(); overBiome.Clear(); Version++; }
 
         /// <summary>Which name takes which ink: the biome under the middle of the name decides. Once at each redraw of the planet.</summary>
         public static string Read(RM_WorldLooks.Globe g)
         {
-            ink.Clear();
+            Forget();
             RM_WorldLookTable.Look look = g.look;
             RM_WorldLookTable.Node names = look["names"];
             foreach (WorldFeature f in RimWorldNames())
@@ -36,6 +48,7 @@ namespace RimMandrake.Biomes
                 for (int i = 0; i < g.n; i++) { float d = Vector3.Dot(g.at[i], mid); if (d > best) { best = d; at = i; } }
                 RM_WorldLookTable.Node n = null;
                 if (at >= 0 && g.biome[at] != null) look.nameOver.TryGetValue(g.biome[at].defName, out n);
+                if (n != null) overBiome.Add(f);
                 if (n == null && names.Has("colour")) n = names;
                 if (n != null) ink[f] = RM_WorldLooks.V(n.Colour("colour"), n.Num("strength"));
             }

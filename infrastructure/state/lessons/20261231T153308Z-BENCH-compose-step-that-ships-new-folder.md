@@ -1,0 +1,1 @@
+A compose step that ships a new folder of the Biomes shell makes selftest_world_map_looks.py red (its small_tree lacks the files) until small_tree writes the new files too: change small_tree in the same job as biomes_compose.py.

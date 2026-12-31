@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names of lands and seas on the world map (design/specs/2026-12-31-world-region-names/boundary.md). BiomesShell/Source/RM_WorldNames.cs
+     builds the letters from WorldNames/letters.dds; this shader draws a letter with a soft glow round it. -->
+<Defs>
+  <ShaderDef>
+    <defName>RM_WorldNames</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldLookOnGround.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldNames.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <textureWrapOverrides>
+        <li>
+          <key>_MainTex</key>
+          <value>Clamp</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

@@ -1,0 +1,2652 @@
+[
+ {
+  "name": "The Scald",
+  "kind": "sea",
+  "tier": 1,
+  "why": "Kept: his name for the boiling sea in the crater, the kettle that every river starts from.",
+  "source": "lore",
+  "tiles": 312,
+  "points": [
+   [
+    0.715946,
+    -0.023253,
+    -0.697768
+   ],
+   [
+    0.803079,
+    -0.023445,
+    -0.595411
+   ],
+   [
+    0.875699,
+    -0.023336,
+    -0.482293
+   ]
+  ],
+  "game": [
+   [
+    -0.697768,
+    -0.023253,
+    -0.715946
+   ],
+   [
+    -0.595411,
+    -0.023445,
+    -0.803079
+   ],
+   [
+    -0.482293,
+    -0.023336,
+    -0.875699
+   ]
+  ],
+  "ink": "dark",
+  "tile": 3646,
+  "height": 1.6,
+  "spread": 0.08,
+  "length": 10.45,
+  "room": 5,
+  "covered": 0,
+  "part": 312
+ },
+ {
+  "name": "Twilight Sea",
+  "kind": "sea",
+  "tier": 1,
+  "why": "Kept: the dark, rich sea on the evening edge of the day.",
+  "source": "lore",
+  "tiles": 647,
+  "points": [
+   [
+    0.027695,
+    0.382927,
+    -0.923363
+   ],
+   [
+    0.183686,
+    0.377175,
+    -0.907744
+   ],
+   [
+    0.335145,
+    0.363518,
+    -0.869214
+   ]
+  ],
+  "game": [
+   [
+    -0.923363,
+    0.382927,
+    -0.027695
+   ],
+   [
+    -0.907744,
+    0.377175,
+    -0.183686
+   ],
+   [
+    -0.869214,
+    0.363518,
+    -0.335145
+   ]
+  ],
+  "ink": "light",
+  "tile": 18496,
+  "height": 1.6,
+  "spread": 0.0,
+  "length": 12.22,
+  "room": 5,
+  "covered": 0,
+  "part": 647
+ },
+ {
+  "name": "Grey Sea",
+  "kind": "sea",
+  "tier": 1,
+  "why": "Kept: the salt sea with no way out, shrinking on the morning edge.",
+  "source": "lore",
+  "tiles": 509,
+  "points": [
+   [
+    0.171619,
+    0.101914,
+    0.979878
+   ],
+   [
+    0.0,
+    0.149012,
+    0.988835
+   ],
+   [
+    -0.171417,
+    0.19213,
+    0.966283
+   ]
+  ],
+  "game": [
+   [
+    0.979878,
+    0.101914,
+    -0.171619
+   ],
+   [
+    0.988835,
+    0.149012,
+    -0.0
+   ],
+   [
+    0.966283,
+    0.19213,
+    0.171417
+   ]
+  ],
+  "ink": "dark",
+  "tile": 8893,
+  "height": 2.0,
+  "spread": 0.24,
+  "length": 13.86,
+  "room": 4,
+  "covered": 0,
+  "part": 509
+ },
+ {
+  "name": "The Chill",
+  "kind": "sea",
+  "tier": 2,
+  "why": "Kept: the sea of fuel at the middle of the night, where nothing burns.",
+  "source": "lore",
+  "tiles": 63,
+  "points": [
+   [
+    -0.998605,
+    -5e-06,
+    0.052806
+   ],
+   [
+    -0.999907,
+    -0.0,
+    -0.013622
+   ],
+   [
+    -0.996796,
+    -1.6e-05,
+    -0.07999
+   ]
+  ],
+  "game": [
+   [
+    0.052806,
+    -5e-06,
+    0.998605
+   ],
+   [
+    -0.013622,
+    -0.0,
+    0.999907
+   ],
+   [
+    -0.07999,
+    -1.6e-05,
+    0.996796
+   ]
+  ],
+  "ink": "light",
+  "tile": 18991,
+  "height": 0.9,
+  "spread": 0.0,
+  "length": 5.16,
+  "room": 3,
+  "covered": 0,
+  "part": 63
+ },
+ {
+  "name": "Cloudthief",
+  "kind": "summit",
+  "tier": 3,
+  "why": "Kept: the one peak tall enough to take the wet out of the high wind; Warthorn drinks what it steals.",
+  "source": "lore",
+  "tiles": 19,
+  "points": [
+   [
+    0.943264,
+    -0.326196,
+    -0.062039
+   ],
+   [
+    0.931598,
+    -0.359806,
+    -0.051615
+   ],
+   [
+    0.918653,
+    -0.39292,
+    -0.041114
+   ]
+  ],
+  "game": [
+   [
+    -0.062039,
+    -0.326196,
+    -0.943264
+   ],
+   [
+    -0.051615,
+    -0.359806,
+    -0.931598
+   ],
+   [
+    -0.041114,
+    -0.39292,
+    -0.918653
+   ]
+  ],
+  "ink": "light",
+  "tile": 16621,
+  "height": 0.364,
+  "spread": 0.0,
+  "length": 2.88,
+  "room": 1,
+  "covered": 0,
+  "part": 19
+ },
+ {
+  "name": "Rust Cathedral",
+  "kind": "land",
+  "tier": 2,
+  "why": "Kept: the works of the old mind under the sun, still at war with itself.",
+  "source": "lore",
+  "tiles": 236,
+  "points": [
+   [
+    0.980453,
+    0.147283,
+    -0.130462
+   ],
+   [
+    0.988765,
+    0.14948,
+    -0.0
+   ],
+   [
+    0.98007,
+    0.149813,
+    0.130455
+   ]
+  ],
+  "game": [
+   [
+    -0.130462,
+    0.147283,
+    -0.980453
+   ],
+   [
+    -0.0,
+    0.14948,
+    -0.988765
+   ],
+   [
+    0.130455,
+    0.149813,
+    -0.98007
+   ]
+  ],
+  "ink": "light",
+  "tile": 2837,
+  "height": 0.9,
+  "spread": 0.0,
+  "length": 10.17,
+  "room": 3,
+  "covered": 0,
+  "part": 236
+ },
+ {
+  "name": "The Scorch",
+  "kind": "land",
+  "tier": 2,
+  "why": "Kept: the broken arcs round the Cathedral where an army died and poisoned the ground.",
+  "source": "lore",
+  "tiles": 92,
+  "points": [
+   [
+    0.925275,
+    0.345383,
+    0.156768
+   ],
+   [
+    0.925348,
+    0.30821,
+    0.220765
+   ],
+   [
+    0.920215,
+    0.269642,
+    0.283722
+   ]
+  ],
+  "game": [
+   [
+    0.156768,
+    0.345383,
+    -0.925275
+   ],
+   [
+    0.220765,
+    0.30821,
+    -0.925348
+   ],
+   [
+    0.283722,
+    0.269642,
+    -0.920215
+   ]
+  ],
+  "ink": "light",
+  "tile": 11398,
+  "height": 0.711,
+  "spread": 0.0,
+  "length": 5.76,
+  "room": 1,
+  "covered": 0,
+  "part": 60
+ },
+ {
+  "name": "The Forge",
+  "kind": "range",
+  "tier": 3,
+  "why": "Kept: the makers drilled the ring where the strike had cracked it, and their works stand there.",
+  "source": "lore",
+  "tiles": 49,
+  "points": [
+   [
+    0.788027,
+    -0.318546,
+    -0.526823
+   ],
+   [
+    0.841542,
+    -0.275253,
+    -0.464804
+   ],
+   [
+    0.887835,
+    -0.229647,
+    -0.398762
+   ]
+  ],
+  "game": [
+   [
+    -0.526823,
+    -0.318546,
+    -0.788027
+   ],
+   [
+    -0.464804,
+    -0.275253,
+    -0.841542
+   ],
+   [
+    -0.398762,
+    -0.229647,
+    -0.887835
+   ]
+  ],
+  "ink": "light",
+  "tile": 19492,
+  "height": 0.712,
+  "spread": 0.38,
+  "length": 7.2,
+  "room": 1,
+  "covered": 0,
+  "part": 41
+ },
+ {
+  "name": "Cratercrown",
+  "kind": "range",
+  "tier": 2,
+  "why": "Kept: the rim that the strike raised round the Scald, under its red lid; its crest cannot be crossed.",
+  "source": "lore",
+  "tiles": 390,
+  "points": [
+   [
+    0.595018,
+    -0.308798,
+    -0.742022
+   ],
+   [
+    0.676164,
+    -0.311985,
+    -0.667433
+   ],
+   [
+    0.748661,
+    -0.313091,
+    -0.584363
+   ]
+  ],
+  "game": [
+   [
+    -0.742022,
+    -0.308798,
+    -0.595018
+   ],
+   [
+    -0.667433,
+    -0.311985,
+    -0.676164
+   ],
+   [
+    -0.584363,
+    -0.313091,
+    -0.748661
+   ]
+  ],
+  "ink": "light",
+  "tile": 7106,
+  "height": 0.882,
+  "spread": 0.0,
+  "length": 8.64,
+  "room": 2,
+  "covered": 0,
+  "part": 309
+ },
+ {
+  "name": "Redcap",
+  "kind": "range",
+  "tier": 3,
+  "why": "A lone massif with the red cloud sitting on it like a cap; when the cap lifts, the carts turn round.",
+  "source": "new",
+  "tiles": 35,
+  "points": [
+   [
+    0.836027,
+    0.296567,
+    -0.461634
+   ],
+   [
+    0.840544,
+    0.318461,
+    -0.438255
+   ],
+   [
+    0.844179,
+    0.340025,
+    -0.41442
+   ]
+  ],
+  "game": [
+   [
+    -0.461634,
+    0.296567,
+    -0.836027
+   ],
+   [
+    -0.438255,
+    0.318461,
+    -0.840544
+   ],
+   [
+    -0.41442,
+    0.340025,
+    -0.844179
+   ]
+  ],
+  "ink": "light",
+  "tile": 11310,
+  "height": 0.5,
+  "spread": 0.0,
+  "length": 2.51,
+  "room": 1,
+  "covered": 0,
+  "part": 10
+ },
+ {
+  "name": "Fever Wood",
+  "kind": "wood",
+  "tier": 2,
+  "why": "Kept: the wood above the black water north of the Scald, where people live on the branches.",
+  "source": "lore",
+  "tiles": 222,
+  "points": [
+   [
+    0.587968,
+    0.251263,
+    -0.76887
+   ],
+   [
+    0.677254,
+    0.334114,
+    -0.65551
+   ],
+   [
+    0.748761,
+    0.406279,
+    -0.523731
+   ]
+  ],
+  "game": [
+   [
+    -0.76887,
+    0.251263,
+    -0.587968
+   ],
+   [
+    -0.65551,
+    0.334114,
+    -0.677254
+   ],
+   [
+    -0.523731,
+    0.406279,
+    -0.748761
+   ]
+  ],
+  "ink": "light",
+  "tile": 11921,
+  "height": 1.107,
+  "spread": 0.38,
+  "length": 12.96,
+  "room": 2,
+  "covered": 0,
+  "part": 222
+ },
+ {
+  "name": "Hushwood",
+  "kind": "wood",
+  "tier": 2,
+  "why": "The webs carry every sound to their makers, so the carters go through without a word.",
+  "source": "new",
+  "tiles": 99,
+  "points": [
+   [
+    0.694475,
+    -0.418872,
+    -0.585022
+   ],
+   [
+    0.781913,
+    -0.426796,
+    -0.454376
+   ],
+   [
+    0.849984,
+    -0.42413,
+    -0.312475
+   ]
+  ],
+  "game": [
+   [
+    -0.585022,
+    -0.418872,
+    -0.694475
+   ],
+   [
+    -0.454376,
+    -0.426796,
+    -0.781913
+   ],
+   [
+    -0.312475,
+    -0.42413,
+    -0.849984
+   ]
+  ],
+  "ink": "light",
+  "tile": 21319,
+  "height": 1.1,
+  "spread": 0.526,
+  "length": 12.24,
+  "room": 1,
+  "covered": 0,
+  "part": 99
+ },
+ {
+  "name": "Dew Horn",
+  "kind": "range",
+  "tier": 2,
+  "why": "Kept: the broken spurs that the strike threw outward, where fog catches and canyons flood.",
+  "source": "lore",
+  "tiles": 421,
+  "points": [
+   [
+    0.323267,
+    -0.082867,
+    -0.942672
+   ],
+   [
+    0.455147,
+    -0.238811,
+    -0.857794
+   ],
+   [
+    0.561324,
+    -0.386402,
+    -0.731853
+   ]
+  ],
+  "game": [
+   [
+    -0.942672,
+    -0.082867,
+    -0.323267
+   ],
+   [
+    -0.857794,
+    -0.238811,
+    -0.455147
+   ],
+   [
+    -0.731853,
+    -0.386402,
+    -0.561324
+   ]
+  ],
+  "ink": "light",
+  "tile": 11870,
+  "height": 1.4,
+  "spread": 0.733,
+  "length": 17.28,
+  "room": 3,
+  "covered": 0,
+  "part": 421
+ },
+ {
+  "name": "Dew Belt",
+  "kind": "land",
+  "tier": 2,
+  "why": "Kept: the long low land toward the Twilight Sea where cool air makes fog and the moisture farmers live.",
+  "source": "lore",
+  "tiles": 398,
+  "points": [
+   [
+    0.041755,
+    -0.264583,
+    -0.963459
+   ],
+   [
+    0.181796,
+    -0.302829,
+    -0.935545
+   ],
+   [
+    0.317345,
+    -0.336025,
+    -0.886781
+   ]
+  ],
+  "game": [
+   [
+    -0.963459,
+    -0.264583,
+    -0.041755
+   ],
+   [
+    -0.935545,
+    -0.302829,
+    -0.181796
+   ],
+   [
+    -0.886781,
+    -0.336025,
+    -0.317345
+   ]
+  ],
+  "ink": "light",
+  "tile": 19173,
+  "height": 1.278,
+  "spread": 0.38,
+  "length": 11.52,
+  "room": 3,
+  "covered": 0,
+  "part": 299
+ },
+ {
+  "name": "The Anvil",
+  "kind": "sand",
+  "tier": 2,
+  "why": "Kept: the flat-topped plateau straight under the sun.",
+  "source": "lore",
+  "tiles": 281,
+  "points": [
+   [
+    0.95017,
+    -0.20056,
+    -0.238648
+   ],
+   [
+    0.965359,
+    -0.238352,
+    -0.106164
+   ],
+   [
+    0.961616,
+    -0.272967,
+    0.027995
+   ]
+  ],
+  "game": [
+   [
+    -0.238648,
+    -0.20056,
+    -0.95017
+   ],
+   [
+    -0.106164,
+    -0.238352,
+    -0.965359
+   ],
+   [
+    0.027995,
+    -0.272967,
+    -0.961616
+   ]
+  ],
+  "ink": "dark",
+  "tile": 11228,
+  "height": 1.086,
+  "spread": 0.38,
+  "length": 10.8,
+  "room": 2,
+  "covered": 0,
+  "part": 258
+ },
+ {
+  "name": "Pyrelands",
+  "kind": "sand",
+  "tier": 2,
+  "why": "Kept: the grass that has burned since the makers planted it, and burns again every few days.",
+  "source": "lore",
+  "tiles": 119,
+  "points": [
+   [
+    0.637983,
+    -0.490786,
+    -0.593385
+   ],
+   [
+    0.729915,
+    -0.509507,
+    -0.455661
+   ],
+   [
+    0.801612,
+    -0.514015,
+    -0.305297
+   ]
+  ],
+  "game": [
+   [
+    -0.593385,
+    -0.490786,
+    -0.637983
+   ],
+   [
+    -0.455661,
+    -0.509507,
+    -0.729915
+   ],
+   [
+    -0.305297,
+    -0.514015,
+    -0.801612
+   ]
+  ],
+  "ink": "light",
+  "tile": 21348,
+  "height": 1.1,
+  "spread": 0.592,
+  "length": 12.96,
+  "room": 1,
+  "covered": 0,
+  "part": 105
+ },
+ {
+  "name": "Ashfall Range",
+  "kind": "range",
+  "tier": 2,
+  "why": "Kept: the high ground over the Ashfall coast, the tallest that no fire made.",
+  "source": "kept",
+  "tiles": 264,
+  "points": [
+   [
+    0.530961,
+    -0.18223,
+    0.82757
+   ],
+   [
+    0.428882,
+    -0.182563,
+    0.884721
+   ],
+   [
+    0.320799,
+    -0.182036,
+    0.92949
+   ]
+  ],
+  "game": [
+   [
+    0.82757,
+    -0.18223,
+    -0.530961
+   ],
+   [
+    0.884721,
+    -0.182563,
+    -0.428882
+   ],
+   [
+    0.92949,
+    -0.182036,
+    -0.320799
+   ]
+  ],
+  "ink": "dark",
+  "tile": 6611,
+  "height": 0.9,
+  "spread": 0.0,
+  "length": 9.14,
+  "room": 2,
+  "covered": 0,
+  "part": 258
+ },
+ {
+  "name": "Fall Line",
+  "kind": "sand",
+  "tier": 1,
+  "why": "Kept: the belt where wrecks still come down, the one harvest that sows itself.",
+  "source": "lore",
+  "tiles": 336,
+  "points": [
+   [
+    0.712979,
+    0.021109,
+    0.700868
+   ],
+   [
+    0.617047,
+    0.021195,
+    0.786641
+   ],
+   [
+    0.510896,
+    0.020994,
+    0.859386
+   ]
+  ],
+  "game": [
+   [
+    0.700868,
+    0.021109,
+    -0.712979
+   ],
+   [
+    0.786641,
+    0.021195,
+    -0.617047
+   ],
+   [
+    0.859386,
+    0.020994,
+    -0.510896
+   ]
+  ],
+  "ink": "dark",
+  "tile": 16836,
+  "height": 1.6,
+  "spread": 0.0,
+  "length": 10.0,
+  "room": 3,
+  "covered": 0,
+  "part": 336
+ },
+ {
+  "name": "Dune Sea",
+  "kind": "sand",
+  "tier": 1,
+  "why": "Kept: the ridged sand round the Anvil, the open middle of the day.",
+  "source": "lore",
+  "tiles": 1466,
+  "points": [
+   [
+    0.848961,
+    -0.525962,
+    -0.05127
+   ],
+   [
+    0.859341,
+    -0.470995,
+    0.199241
+   ],
+   [
+    0.801548,
+    -0.404609,
+    0.440242
+   ]
+  ],
+  "game": [
+   [
+    -0.05127,
+    -0.525962,
+    -0.848961
+   ],
+   [
+    0.199241,
+    -0.470995,
+    -0.859341
+   ],
+   [
+    0.440242,
+    -0.404609,
+    -0.801548
+   ]
+  ],
+  "ink": "dark",
+  "tile": 11154,
+  "height": 2.0,
+  "spread": 0.607,
+  "length": 20.88,
+  "room": 5,
+  "covered": 0,
+  "part": 1466
+ },
+ {
+  "name": "The Glare",
+  "kind": "sand",
+  "tier": 1,
+  "why": "Nine days by cart with no hill; the drivers wear two hoods and still see sand in their sleep.",
+  "source": "kept",
+  "tiles": 951,
+  "points": [
+   [
+    0.626698,
+    0.656383,
+    -0.420014
+   ],
+   [
+    0.63391,
+    0.770216,
+    -0.070183
+   ],
+   [
+    0.548031,
+    0.785583,
+    0.287265
+   ]
+  ],
+  "game": [
+   [
+    -0.420014,
+    0.656383,
+    -0.626698
+   ],
+   [
+    -0.070183,
+    0.770216,
+    -0.63391
+   ],
+   [
+    0.287265,
+    0.785583,
+    -0.548031
+   ]
+  ],
+  "ink": "dark",
+  "tile": 11262,
+  "height": 2.0,
+  "spread": 0.907,
+  "length": 28.8,
+  "room": 3,
+  "covered": 0,
+  "part": 905
+ },
+ {
+  "name": "The Kiln",
+  "kind": "sand",
+  "tier": 1,
+  "why": "Kept: a Hutt city stood here until one cargo went off; the sand is still baked.",
+  "source": "lore",
+  "tiles": 1002,
+  "points": [
+   [
+    0.516039,
+    -0.765328,
+    -0.384676
+   ],
+   [
+    0.63391,
+    -0.770216,
+    -0.070183
+   ],
+   [
+    0.679347,
+    -0.688987,
+    0.252557
+   ]
+  ],
+  "game": [
+   [
+    -0.384676,
+    -0.765328,
+    -0.516039
+   ],
+   [
+    -0.070183,
+    -0.770216,
+    -0.63391
+   ],
+   [
+    0.252557,
+    -0.688987,
+    -0.679347
+   ]
+  ],
+  "ink": "dark",
+  "tile": 11193,
+  "height": 2.0,
+  "spread": 1.0,
+  "length": 26.22,
+  "room": 4,
+  "covered": 0,
+  "part": 1002
+ },
+ {
+  "name": "The Salt",
+  "kind": "land",
+  "tier": 2,
+  "why": "Kept: the shore that the Grey Sea left behind, white flats and nobody's law.",
+  "source": "lore",
+  "tiles": 216,
+  "points": [
+   [
+    0.269869,
+    0.412094,
+    0.870258
+   ],
+   [
+    0.161683,
+    0.41428,
+    0.895673
+   ],
+   [
+    0.051482,
+    0.411559,
+    0.909928
+   ]
+  ],
+  "game": [
+   [
+    0.870258,
+    0.412094,
+    -0.269869
+   ],
+   [
+    0.895673,
+    0.41428,
+    -0.161683
+   ],
+   [
+    0.909928,
+    0.411559,
+    -0.051482
+   ]
+  ],
+  "ink": "dark",
+  "tile": 21657,
+  "height": 0.994,
+  "spread": 0.38,
+  "length": 8.64,
+  "room": 3,
+  "covered": 0,
+  "part": 216
+ },
+ {
+  "name": "Little Thunder",
+  "kind": "land",
+  "tier": 3,
+  "why": "The same angry sky as at the pole, a tenth the size and just as dry.",
+  "source": "new",
+  "tiles": 72,
+  "points": [
+   [
+    0.092523,
+    0.62092,
+    0.778394
+   ],
+   [
+    0.0,
+    0.625102,
+    0.780543
+   ],
+   [
+    -0.09252,
+    0.624042,
+    0.775894
+   ]
+  ],
+  "game": [
+   [
+    0.778394,
+    0.62092,
+    -0.092523
+   ],
+   [
+    0.780543,
+    0.625102,
+    -0.0
+   ],
+   [
+    0.775894,
+    0.624042,
+    0.09252
+   ]
+  ],
+  "ink": "light",
+  "tile": 2406,
+  "height": 0.5,
+  "spread": 0.274,
+  "length": 7.2,
+  "room": 1,
+  "covered": 0,
+  "part": 72
+ },
+ {
+  "name": "The Welcome",
+  "kind": "land",
+  "tier": 2,
+  "why": "It feeds a stranger for a week, and after that the stranger is part of it.",
+  "source": "new",
+  "tiles": 171,
+  "points": [
+   [
+    -0.093027,
+    0.995042,
+    -0.035182
+   ],
+   [
+    -0.02779,
+    0.997439,
+    0.065904
+   ],
+   [
+    0.037315,
+    0.985355,
+    0.16638
+   ]
+  ],
+  "game": [
+   [
+    -0.035182,
+    0.995042,
+    0.093027
+   ],
+   [
+    0.065904,
+    0.997439,
+    0.02779
+   ],
+   [
+    0.16638,
+    0.985355,
+    -0.037315
+   ]
+  ],
+  "ink": "light",
+  "tile": 10185,
+  "height": 0.9,
+  "spread": 0.112,
+  "length": 9.36,
+  "room": 2,
+  "covered": 0,
+  "part": 171
+ },
+ {
+  "name": "Stuck Coast",
+  "kind": "land",
+  "tier": 2,
+  "why": "Slime on one side and tar on the other; a cart that stops here stays.",
+  "source": "new",
+  "tiles": 279,
+  "points": [
+   [
+    -0.138548,
+    0.676483,
+    -0.723308
+   ],
+   [
+    0.0,
+    0.680822,
+    -0.732449
+   ],
+   [
+    0.138551,
+    0.672123,
+    -0.727361
+   ]
+  ],
+  "game": [
+   [
+    -0.723308,
+    0.676483,
+    0.138548
+   ],
+   [
+    -0.732449,
+    0.680822,
+    -0.0
+   ],
+   [
+    -0.727361,
+    0.672123,
+    -0.138551
+   ]
+  ],
+  "ink": "light",
+  "tile": 1355,
+  "height": 0.9,
+  "spread": 0.342,
+  "length": 10.8,
+  "room": 2,
+  "covered": 0,
+  "part": 279
+ },
+ {
+  "name": "Borrowed Shade",
+  "kind": "land",
+  "tier": 2,
+  "why": "Every shadow here has an owner, and the clan pays to sit in one.",
+  "source": "new",
+  "tiles": 608,
+  "points": [
+   [
+    0.084475,
+    0.912416,
+    -0.400451
+   ],
+   [
+    0.27379,
+    0.923462,
+    -0.268808
+   ],
+   [
+    0.446658,
+    0.886578,
+    -0.120319
+   ]
+  ],
+  "game": [
+   [
+    -0.400451,
+    0.912416,
+    -0.084475
+   ],
+   [
+    -0.268808,
+    0.923462,
+    -0.27379
+   ],
+   [
+    -0.120319,
+    0.886578,
+    -0.446658
+   ]
+  ],
+  "ink": "light",
+  "tile": 1788,
+  "height": 1.092,
+  "spread": 0.38,
+  "length": 18.0,
+  "room": 3,
+  "covered": 0,
+  "part": 581
+ },
+ {
+  "name": "Dry Marches",
+  "kind": "land",
+  "tier": 2,
+  "why": "A march is a day between wells, and here the count is long.",
+  "source": "kept",
+  "tiles": 639,
+  "points": [
+   [
+    0.43689,
+    0.895386,
+    0.086089
+   ],
+   [
+    0.289561,
+    0.935211,
+    0.2038
+   ],
+   [
+    0.128599,
+    0.942141,
+    0.309567
+   ]
+  ],
+  "game": [
+   [
+    0.086089,
+    0.895386,
+    -0.43689
+   ],
+   [
+    0.2038,
+    0.935211,
+    -0.289561
+   ],
+   [
+    0.309567,
+    0.942141,
+    -0.128599
+   ]
+  ],
+  "ink": "light",
+  "tile": 18099,
+  "height": 1.167,
+  "spread": 0.38,
+  "length": 15.12,
+  "room": 4,
+  "covered": 0,
+  "part": 639
+ },
+ {
+  "name": "The Dashes",
+  "kind": "land",
+  "tier": 2,
+  "why": "Shade to shade at a run; the stretches between are counted in breaths.",
+  "source": "new",
+  "tiles": 607,
+  "points": [
+   [
+    -0.009772,
+    -0.802448,
+    -0.596643
+   ],
+   [
+    0.115091,
+    -0.870308,
+    -0.478872
+   ],
+   [
+    0.233802,
+    -0.909716,
+    -0.343152
+   ]
+  ],
+  "game": [
+   [
+    -0.596643,
+    -0.802448,
+    0.009772
+   ],
+   [
+    -0.478872,
+    -0.870308,
+    -0.115091
+   ],
+   [
+    -0.343152,
+    -0.909716,
+    -0.233802
+   ]
+  ],
+  "ink": "light",
+  "tile": 8980,
+  "height": 1.293,
+  "spread": 0.38,
+  "length": 14.4,
+  "room": 2,
+  "covered": 0,
+  "part": 591
+ },
+ {
+  "name": "Always Suppertime",
+  "kind": "land",
+  "tier": 2,
+  "why": "It is the hour before dark here for ever, and the cooks never know when to start.",
+  "source": "new",
+  "tiles": 607,
+  "points": [
+   [
+    0.424003,
+    -0.903547,
+    0.061833
+   ],
+   [
+    0.381364,
+    -0.83232,
+    0.402249
+   ],
+   [
+    0.29236,
+    -0.65869,
+    0.693292
+   ]
+  ],
+  "game": [
+   [
+    0.061833,
+    -0.903547,
+    -0.424003
+   ],
+   [
+    0.402249,
+    -0.83232,
+    -0.381364
+   ],
+   [
+    0.693292,
+    -0.65869,
+    -0.29236
+   ]
+  ],
+  "ink": "light",
+  "tile": 13905,
+  "height": 1.4,
+  "spread": 0.423,
+  "length": 27.36,
+  "room": 4,
+  "covered": 0,
+  "part": 607
+ },
+ {
+  "name": "Hoodsnatch",
+  "kind": "land",
+  "tier": 2,
+  "why": "The wind takes a hood a day off every cart, and the grass points where it went.",
+  "source": "new",
+  "tiles": 282,
+  "points": [
+   [
+    0.210582,
+    -0.364144,
+    0.907223
+   ],
+   [
+    0.115225,
+    -0.367527,
+    0.922847
+   ],
+   [
+    0.01888,
+    -0.365342,
+    0.930682
+   ]
+  ],
+  "game": [
+   [
+    0.907223,
+    -0.364144,
+    -0.210582
+   ],
+   [
+    0.922847,
+    -0.367527,
+    -0.115225
+   ],
+   [
+    0.930682,
+    -0.365342,
+    -0.01888
+   ]
+  ],
+  "ink": "dark",
+  "tile": 9796,
+  "height": 0.866,
+  "spread": 0.0,
+  "length": 7.68,
+  "room": 2,
+  "covered": 0,
+  "part": 268
+ },
+ {
+  "name": "No Refills",
+  "kind": "land",
+  "tier": 3,
+  "why": "Water runs in and never out, and what is left nobody can drink.",
+  "source": "new",
+  "tiles": 66,
+  "points": [
+   [
+    0.334647,
+    -0.584916,
+    0.73884
+   ],
+   [
+    0.276302,
+    -0.550832,
+    0.787554
+   ],
+   [
+    0.215795,
+    -0.513198,
+    0.830698
+   ]
+  ],
+  "game": [
+   [
+    0.73884,
+    -0.584916,
+    -0.334647
+   ],
+   [
+    0.787554,
+    -0.550832,
+    -0.276302
+   ],
+   [
+    0.830698,
+    -0.513198,
+    -0.215795
+   ]
+  ],
+  "ink": "dark",
+  "tile": 571,
+  "height": 0.61,
+  "spread": 0.38,
+  "length": 6.48,
+  "room": 1,
+  "covered": 0,
+  "part": 66
+ },
+ {
+  "name": "Dry Thunder",
+  "kind": "land",
+  "tier": 2,
+  "why": "The sky shouts all day over the pole and never drops a cup of rain.",
+  "source": "new",
+  "tiles": 329,
+  "points": [
+   [
+    0.094531,
+    -0.969044,
+    -0.228075
+   ],
+   [
+    0.082245,
+    -0.994419,
+    0.066082
+   ],
+   [
+    0.062023,
+    -0.933023,
+    0.354431
+   ]
+  ],
+  "game": [
+   [
+    -0.228075,
+    -0.969044,
+    -0.094531
+   ],
+   [
+    0.066082,
+    -0.994419,
+    -0.082245
+   ],
+   [
+    0.354431,
+    -0.933023,
+    -0.062023
+   ]
+  ],
+  "ink": "light",
+  "tile": 2148,
+  "height": 1.4,
+  "spread": 0.716,
+  "length": 23.04,
+  "room": 2,
+  "covered": 0,
+  "part": 329
+ },
+ {
+  "name": "Sourwater",
+  "kind": "land",
+  "tier": 2,
+  "why": "The pools look clean and eat the bucket.",
+  "source": "new",
+  "tiles": 192,
+  "points": [
+   [
+    -0.222615,
+    -0.458164,
+    -0.86054
+   ],
+   [
+    -0.13685,
+    -0.304349,
+    -0.942679
+   ],
+   [
+    -0.045471,
+    -0.139284,
+    -0.989208
+   ]
+  ],
+  "game": [
+   [
+    -0.86054,
+    -0.458164,
+    0.222615
+   ],
+   [
+    -0.942679,
+    -0.304349,
+    0.13685
+   ],
+   [
+    -0.989208,
+    -0.139284,
+    0.045471
+   ]
+  ],
+  "ink": "light",
+  "tile": 19219,
+  "height": 1.4,
+  "spread": 0.392,
+  "length": 15.12,
+  "room": 2,
+  "covered": 0,
+  "part": 192
+ },
+ {
+  "name": "Cold Shoulder",
+  "kind": "range",
+  "tier": 2,
+  "why": "The crust shrank in the dark and pushed this up; nothing on it is glad of company.",
+  "source": "new",
+  "tiles": 166,
+  "points": [
+   [
+    -0.746641,
+    0.582289,
+    0.321662
+   ],
+   [
+    -0.787549,
+    0.586519,
+    0.189107
+   ],
+   [
+    -0.812737,
+    0.580237,
+    0.052769
+   ]
+  ],
+  "game": [
+   [
+    0.321662,
+    0.582289,
+    0.746641
+   ],
+   [
+    0.189107,
+    0.586519,
+    0.787549
+   ],
+   [
+    0.052769,
+    0.580237,
+    0.812737
+   ]
+  ],
+  "ink": "light",
+  "tile": 7988,
+  "height": 0.9,
+  "spread": 0.127,
+  "length": 10.8,
+  "room": 1,
+  "covered": 0,
+  "part": 143
+ },
+ {
+  "name": "Lantern Deeps",
+  "kind": "dark",
+  "tier": 3,
+  "why": "Kept: the ground over the lit caverns; the way down is a mouth and a cable.",
+  "source": "lore",
+  "tiles": 61,
+  "points": [
+   [
+    -0.878407,
+    -0.466721,
+    -0.102825
+   ],
+   [
+    -0.866047,
+    -0.467993,
+    -0.17591
+   ],
+   [
+    -0.848929,
+    -0.466692,
+    -0.248027
+   ]
+  ],
+  "game": [
+   [
+    -0.102825,
+    -0.466721,
+    0.878407
+   ],
+   [
+    -0.17591,
+    -0.467993,
+    0.866047
+   ],
+   [
+    -0.248027,
+    -0.466692,
+    0.848929
+   ]
+  ],
+  "ink": "light",
+  "tile": 6006,
+  "height": 0.5,
+  "spread": 0.126,
+  "length": 5.76,
+  "room": 2,
+  "covered": 0,
+  "part": 61
+ },
+ {
+  "name": "Ammonia Flats",
+  "kind": "dark",
+  "tier": 2,
+  "why": "Kept: the level floor of the Umbra where the ammonia lies in pools.",
+  "source": "lore",
+  "tiles": 727,
+  "points": [
+   [
+    -0.81326,
+    0.235845,
+    0.531964
+   ],
+   [
+    -0.933067,
+    0.246419,
+    0.262036
+   ],
+   [
+    -0.971284,
+    0.23592,
+    -0.030805
+   ]
+  ],
+  "game": [
+   [
+    0.531964,
+    0.235845,
+    0.81326
+   ],
+   [
+    0.262036,
+    0.246419,
+    0.933067
+   ],
+   [
+    -0.030805,
+    0.23592,
+    0.971284
+   ]
+  ],
+  "ink": "light",
+  "tile": 20918,
+  "height": 1.4,
+  "spread": 0.512,
+  "length": 23.04,
+  "room": 3,
+  "covered": 0,
+  "part": 727
+ },
+ {
+  "name": "Auroral Umbra",
+  "kind": "dark",
+  "tier": 1,
+  "why": "Kept: his name for the black ice under the light that never stops.",
+  "source": "lore",
+  "tiles": 1639,
+  "points": [
+   [
+    -0.789758,
+    -0.381782,
+    0.48013
+   ],
+   [
+    -0.932968,
+    -0.324504,
+    0.155784
+   ],
+   [
+    -0.953988,
+    -0.231558,
+    -0.190491
+   ]
+  ],
+  "game": [
+   [
+    0.48013,
+    -0.381782,
+    0.789758
+   ],
+   [
+    0.155784,
+    -0.324504,
+    0.932968
+   ],
+   [
+    -0.190491,
+    -0.231558,
+    0.953988
+   ]
+  ],
+  "ink": "light",
+  "tile": 1475,
+  "height": 1.802,
+  "spread": 0.38,
+  "length": 28.08,
+  "room": 6,
+  "covered": 0,
+  "part": 1639
+ },
+ {
+  "name": "Tiptoe Blue",
+  "kind": "ice",
+  "tier": 2,
+  "why": "Old machines sleep under the blue, and nobody here stamps his feet.",
+  "source": "new",
+  "tiles": 315,
+  "points": [
+   [
+    -0.654033,
+    0.348289,
+    0.671517
+   ],
+   [
+    -0.701528,
+    0.508809,
+    0.498972
+   ],
+   [
+    -0.708385,
+    0.640002,
+    0.297638
+   ]
+  ],
+  "game": [
+   [
+    0.671517,
+    0.348289,
+    0.654033
+   ],
+   [
+    0.498972,
+    0.508809,
+    0.701528
+   ],
+   [
+    0.297638,
+    0.640002,
+    0.708385
+   ]
+  ],
+  "ink": "light",
+  "tile": 9486,
+  "height": 1.1,
+  "spread": 0.904,
+  "length": 18.72,
+  "room": 1,
+  "covered": 0,
+  "part": 139
+ },
+ {
+  "name": "The Slow Dig",
+  "kind": "ice",
+  "tier": 2,
+  "why": "Blue ice pays well and goes off under a hot drill, so a week of work takes a season.",
+  "source": "new",
+  "tiles": 413,
+  "points": [
+   [
+    -0.476872,
+    -0.711779,
+    0.515717
+   ],
+   [
+    -0.57542,
+    -0.743593,
+    0.34053
+   ],
+   [
+    -0.650903,
+    -0.743882,
+    0.151543
+   ]
+  ],
+  "game": [
+   [
+    0.515717,
+    -0.711779,
+    0.476872
+   ],
+   [
+    0.34053,
+    -0.743593,
+    0.57542
+   ],
+   [
+    0.151543,
+    -0.743882,
+    0.650903
+   ]
+  ],
+  "ink": "light",
+  "tile": 2082,
+  "height": 1.186,
+  "spread": 0.38,
+  "length": 15.84,
+  "room": 3,
+  "covered": 0,
+  "part": 413
+ },
+ {
+  "name": "Cold Hands",
+  "kind": "ice",
+  "tier": 2,
+  "why": "The pickmen work without heaters here and count their fingers at night.",
+  "source": "new",
+  "tiles": 202,
+  "points": [
+   [
+    -0.767523,
+    -0.247337,
+    -0.591382
+   ],
+   [
+    -0.688287,
+    -0.247312,
+    -0.681981
+   ],
+   [
+    -0.598982,
+    -0.244222,
+    -0.762612
+   ]
+  ],
+  "game": [
+   [
+    -0.591382,
+    -0.247337,
+    0.767523
+   ],
+   [
+    -0.681981,
+    -0.247312,
+    0.688287
+   ],
+   [
+    -0.762612,
+    -0.244222,
+    0.598982
+   ]
+  ],
+  "ink": "light",
+  "tile": 15313,
+  "height": 0.9,
+  "spread": 0.227,
+  "length": 9.36,
+  "room": 2,
+  "covered": 0,
+  "part": 191
+ },
+ {
+  "name": "The Good Dark",
+  "kind": "dark",
+  "tier": 2,
+  "why": "A ship that sets down here is not found; the clans argue whether that is good.",
+  "source": "new",
+  "tiles": 188,
+  "points": [
+   [
+    -0.059338,
+    -0.350169,
+    0.934805
+   ],
+   [
+    -0.183122,
+    -0.352719,
+    0.917636
+   ],
+   [
+    -0.304047,
+    -0.349729,
+    0.88614
+   ]
+  ],
+  "game": [
+   [
+    0.934805,
+    -0.350169,
+    0.059338
+   ],
+   [
+    0.917636,
+    -0.352719,
+    0.183122
+   ],
+   [
+    0.88614,
+    -0.349729,
+    0.304047
+   ]
+  ],
+  "ink": "light",
+  "tile": 4919,
+  "height": 0.9,
+  "spread": 0.0,
+  "length": 9.72,
+  "room": 3,
+  "covered": 0,
+  "part": 176
+ },
+ {
+  "name": "Nightspill",
+  "kind": "ice",
+  "tier": 1,
+  "why": "Kept: the tongue of cold that reaches onto the day side beside the Twilight Sea.",
+  "source": "lore",
+  "tiles": 471,
+  "points": [
+   [
+    -0.533575,
+    -0.163454,
+    -0.829807
+   ],
+   [
+    -0.386315,
+    -0.163565,
+    -0.907748
+   ],
+   [
+    -0.228286,
+    -0.159731,
+    -0.960402
+   ]
+  ],
+  "game": [
+   [
+    -0.829807,
+    -0.163454,
+    0.533575
+   ],
+   [
+    -0.907748,
+    -0.163565,
+    0.386315
+   ],
+   [
+    -0.960402,
+    -0.159731,
+    0.228286
+   ]
+  ],
+  "ink": "light",
+  "tile": 17541,
+  "height": 1.6,
+  "spread": 0.091,
+  "length": 12.96,
+  "room": 4,
+  "covered": 0,
+  "part": 460
+ },
+ {
+  "name": "Sunreach",
+  "kind": "ice",
+  "tier": 1,
+  "why": "Kept: the gulf of warmth that reaches into the night on the Grey side.",
+  "source": "lore",
+  "tiles": 620,
+  "points": [
+   [
+    -0.308575,
+    -0.044241,
+    0.950171
+   ],
+   [
+    -0.470153,
+    -0.046083,
+    0.881381
+   ],
+   [
+    -0.617274,
+    -0.044579,
+    0.785484
+   ]
+  ],
+  "game": [
+   [
+    0.950171,
+    -0.044241,
+    0.308575
+   ],
+   [
+    0.881381,
+    -0.046083,
+    0.470153
+   ],
+   [
+    0.785484,
+    -0.044579,
+    0.617274
+   ]
+  ],
+  "ink": "light",
+  "tile": 12425,
+  "height": 1.6,
+  "spread": 0.263,
+  "length": 13.68,
+  "room": 4,
+  "covered": 0,
+  "part": 620
+ },
+ {
+  "name": "Lampless",
+  "kind": "dark",
+  "tier": 2,
+  "why": "Oil burns here and lights nothing past the hand that holds it.",
+  "source": "new",
+  "tiles": 223,
+  "points": [
+   [
+    -0.10902,
+    -0.944265,
+    0.31061
+   ],
+   [
+    -0.161194,
+    -0.97463,
+    0.155285
+   ],
+   [
+    -0.208822,
+    -0.977944,
+    -0.004373
+   ]
+  ],
+  "game": [
+   [
+    0.31061,
+    -0.944265,
+    0.10902
+   ],
+   [
+    0.155285,
+    -0.97463,
+    0.161194
+   ],
+   [
+    -0.004373,
+    -0.977944,
+    0.208822
+   ]
+  ],
+  "ink": "light",
+  "tile": 5765,
+  "height": 1.4,
+  "spread": 0.471,
+  "length": 12.96,
+  "room": 3,
+  "covered": 0,
+  "part": 186
+ },
+ {
+  "name": "Dark Tide",
+  "kind": "dark",
+  "tier": 2,
+  "why": "The dark comes in and goes out like water, and camps are pitched on its high ground.",
+  "source": "new",
+  "tiles": 224,
+  "points": [
+   [
+    -0.204966,
+    0.955393,
+    -0.212633
+   ],
+   [
+    -0.188139,
+    0.901814,
+    -0.389017
+   ],
+   [
+    -0.164728,
+    0.817365,
+    -0.552067
+   ]
+  ],
+  "game": [
+   [
+    -0.212633,
+    0.955393,
+    0.204966
+   ],
+   [
+    -0.389017,
+    0.901814,
+    0.188139
+   ],
+   [
+    -0.552067,
+    0.817365,
+    0.164728
+   ]
+  ],
+  "ink": "light",
+  "tile": 1367,
+  "height": 1.4,
+  "spread": 0.408,
+  "length": 14.4,
+  "room": 2,
+  "covered": 0,
+  "part": 201
+ },
+ {
+  "name": "The Wrinkles",
+  "kind": "ice",
+  "tier": 2,
+  "why": "The crust shrank in the cold and folded like an old tarp; each fold is a day to go round.",
+  "source": "new",
+  "tiles": 586,
+  "points": [
+   [
+    -0.241368,
+    0.49013,
+    0.837564
+   ],
+   [
+    -0.427195,
+    0.497745,
+    0.754821
+   ],
+   [
+    -0.595359,
+    0.484587,
+    0.640877
+   ]
+  ],
+  "game": [
+   [
+    0.837564,
+    0.49013,
+    0.241368
+   ],
+   [
+    0.754821,
+    0.497745,
+    0.427195
+   ],
+   [
+    0.640877,
+    0.484587,
+    0.595359
+   ]
+  ],
+  "ink": "light",
+  "tile": 3522,
+  "height": 1.165,
+  "spread": 0.38,
+  "length": 15.84,
+  "room": 2,
+  "covered": 0,
+  "part": 420
+ },
+ {
+  "name": "The Quick Road",
+  "kind": "ice",
+  "tier": 2,
+  "why": "Flat ice from the Sunreach to the south: two sleeps to cross, and nobody has ever built on it.",
+  "source": "new",
+  "tiles": 567,
+  "points": [
+   [
+    -0.308088,
+    -0.593177,
+    0.743789
+   ],
+   [
+    -0.460481,
+    -0.613474,
+    0.641566
+   ],
+   [
+    -0.59834,
+    -0.610601,
+    0.518802
+   ]
+  ],
+  "game": [
+   [
+    0.743789,
+    -0.593177,
+    0.308088
+   ],
+   [
+    0.641566,
+    -0.613474,
+    0.460481
+   ],
+   [
+    0.518802,
+    -0.610601,
+    0.59834
+   ]
+  ],
+  "ink": "light",
+  "tile": 397,
+  "height": 0.9,
+  "spread": 0.372,
+  "length": 14.4,
+  "room": 3,
+  "covered": 0,
+  "part": 548
+ },
+ {
+  "name": "Twilight Crags",
+  "kind": "ice",
+  "tier": 2,
+  "why": "Kept: the narrow ridges on the cold side of the Twilight Sea.",
+  "source": "kept",
+  "tiles": 296,
+  "points": [
+   [
+    -0.492862,
+    0.523456,
+    -0.69504
+   ],
+   [
+    -0.384609,
+    0.527074,
+    -0.757805
+   ],
+   [
+    -0.270368,
+    0.522298,
+    -0.808768
+   ]
+  ],
+  "game": [
+   [
+    -0.69504,
+    0.523456,
+    0.492862
+   ],
+   [
+    -0.757805,
+    0.527074,
+    0.384609
+   ],
+   [
+    -0.808768,
+    0.522298,
+    0.270368
+   ]
+  ],
+  "ink": "light",
+  "tile": 8226,
+  "height": 0.9,
+  "spread": 0.0,
+  "length": 9.73,
+  "room": 3,
+  "covered": 0,
+  "part": 296
+ },
+ {
+  "name": "Thin Places",
+  "kind": "ice",
+  "tier": 1,
+  "why": "The ice is a road until it opens; the drivers know the thin places by their colour, mostly.",
+  "source": "new",
+  "tiles": 751,
+  "points": [
+   [
+    -0.71136,
+    0.614454,
+    -0.341192
+   ],
+   [
+    -0.618452,
+    0.62278,
+    -0.479231
+   ],
+   [
+    -0.506943,
+    0.616117,
+    -0.602833
+   ]
+  ],
+  "game": [
+   [
+    -0.341192,
+    0.614454,
+    0.71136
+   ],
+   [
+    -0.479231,
+    0.62278,
+    0.618452
+   ],
+   [
+    -0.602833,
+    0.616117,
+    0.506943
+   ]
+  ],
+  "ink": "light",
+  "tile": 9283,
+  "height": 1.6,
+  "spread": 0.0,
+  "length": 13.01,
+  "room": 3,
+  "covered": 0,
+  "part": 515
+ },
+ {
+  "name": "Frostcaps",
+  "kind": "wood",
+  "tier": 2,
+  "why": "Kept: the mushroom caps of the far north wear frost and still grow.",
+  "source": "kept",
+  "tiles": 486,
+  "points": [
+   [
+    -0.549714,
+    0.833756,
+    0.051622
+   ],
+   [
+    -0.51844,
+    0.843588,
+    -0.139923
+   ],
+   [
+    -0.467893,
+    0.821366,
+    -0.326243
+   ]
+  ],
+  "game": [
+   [
+    0.051622,
+    0.833756,
+    0.549714
+   ],
+   [
+    -0.139923,
+    0.843588,
+    0.51844
+   ],
+   [
+    -0.326243,
+    0.821366,
+    0.467893
+   ]
+  ],
+  "ink": "light",
+  "tile": 17922,
+  "height": 1.4,
+  "spread": 0.495,
+  "length": 15.12,
+  "room": 4,
+  "covered": 0,
+  "part": 392
+ },
+ {
+  "name": "Sporefields",
+  "kind": "wood",
+  "tier": 1,
+  "why": "Kept: the air is thick enough with spores to taste, and the carters breathe through wet cloth.",
+  "source": "kept",
+  "tiles": 600,
+  "points": [
+   [
+    0.043969,
+    0.734975,
+    0.676667
+   ],
+   [
+    -0.128969,
+    0.845037,
+    0.518921
+   ],
+   [
+    -0.291397,
+    0.89964,
+    0.325169
+   ]
+  ],
+  "game": [
+   [
+    0.676667,
+    0.734975,
+    -0.043969
+   ],
+   [
+    0.518921,
+    0.845037,
+    0.128969
+   ],
+   [
+    0.325169,
+    0.89964,
+    0.291397
+   ]
+  ],
+  "ink": "light",
+  "tile": 4110,
+  "height": 1.754,
+  "spread": 0.38,
+  "length": 20.16,
+  "room": 4,
+  "covered": 0,
+  "part": 600
+ },
+ {
+  "name": "Help Yourself",
+  "kind": "wood",
+  "tier": 1,
+  "why": "The mushrooms feed anyone who asks. The Rot says the same of visitors.",
+  "source": "new",
+  "tiles": 922,
+  "points": [
+   [
+    -0.491711,
+    -0.678881,
+    -0.54529
+   ],
+   [
+    -0.289869,
+    -0.678767,
+    -0.674723
+   ],
+   [
+    -0.07317,
+    -0.636134,
+    -0.768101
+   ]
+  ],
+  "game": [
+   [
+    -0.54529,
+    -0.678881,
+    0.491711
+   ],
+   [
+    -0.674723,
+    -0.678767,
+    0.289869
+   ],
+   [
+    -0.768101,
+    -0.636134,
+    0.07317
+   ]
+  ],
+  "ink": "light",
+  "tile": 13619,
+  "height": 1.6,
+  "spread": 0.167,
+  "length": 18.72,
+  "room": 5,
+  "covered": 0,
+  "part": 869
+ },
+ {
+  "name": "Mould Marches",
+  "kind": "wood",
+  "tier": 2,
+  "why": "Kept: a day between camps here is counted by what has grown on the cart since morning.",
+  "source": "kept",
+  "tiles": 436,
+  "points": [
+   [
+    -0.040734,
+    -0.800798,
+    0.597547
+   ],
+   [
+    -0.166654,
+    -0.79542,
+    0.582696
+   ],
+   [
+    -0.289597,
+    -0.779428,
+    0.55554
+   ]
+  ],
+  "game": [
+   [
+    0.597547,
+    -0.800798,
+    0.040734
+   ],
+   [
+    0.582696,
+    -0.79542,
+    0.166654
+   ],
+   [
+    0.55554,
+    -0.779428,
+    0.289597
+   ]
+  ],
+  "ink": "light",
+  "tile": 7931,
+  "height": 0.9,
+  "spread": 0.0,
+  "length": 10.05,
+  "room": 2,
+  "covered": 0,
+  "part": 282
+ }
+]

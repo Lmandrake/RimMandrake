@@ -40,7 +40,8 @@ decide now? They're absolutely breathtaking and I would love to see you try."
   draws one of the two. Until 2026-12-30 it drew both while the ORBIT layer was viewed (the game changes to it at about 425): the floor printed one
   dark dot for each tile over the whole planet, in all looks, like woven cloth. The pictures of the looks were not the cause.
 - The boiling Scald (`design/specs/2026-12-29-world-sea-looks/boundary.md`) lies over the sea of a look in the look's own colours (`<boil>`).
-- The names of lands and seas take the ink of the look (`<names>`): dark on the paper and on the pale Scald, the game's own white elsewhere.
+- The names of lands and seas take the ink of the look (`<names>`): dark on the paper and on the pale Scald. Elsewhere they keep the ink of
+  whoever draws them: the mod's own lettering (`../2026-12-31-world-region-names/boundary.md`), or the game's white when that is switched off.
 - Where the sea boils, the surf at its coast moves with it (the clock of `RM_WorldSeaLooks`). In Explorer's chart the sea has ink lines that follow the
   coast, and far away the ranges are drawn larger, so that the strokes of the pen stay strokes.
 - `Textures/World/Looks` of the repo ships as `WorldLooks/<Look>/` of the mod, outside `Textures/`: the game takes in each file of a

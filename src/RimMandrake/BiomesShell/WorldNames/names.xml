@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names of lands and seas of the planet Ash'karr, written by design/specs/2026-12-31-world-region-names/build.py; do not edit by hand.
+     line: three places (x,y,z of the game, from the middle of the planet) that the letters run through, from the first letter to the last;
+     at its own height a name fills this line. height: a capital letter in tile widths. tier: 1 read from the whole globe, 2 from the
+     middle, 3 close. kind: sea is written in italic, all other kinds in capitals. ink: dark on ground in the light, light on ground in the dark. -->
+<names>
+  <name text="The Scald" kind="sea" tier="1" height="1.6" ink="dark" line="-0.697768,-0.023253,-0.715946 -0.595411,-0.023445,-0.803079 -0.482293,-0.023336,-0.875699"/>
+  <name text="Twilight Sea" kind="sea" tier="1" height="1.6" ink="light" line="-0.923363,0.382927,-0.027695 -0.907744,0.377175,-0.183686 -0.869214,0.363518,-0.335145"/>
+  <name text="Grey Sea" kind="sea" tier="1" height="2.0" ink="dark" line="0.979878,0.101914,-0.171619 0.988835,0.149012,-0.0 0.966283,0.19213,0.171417"/>
+  <name text="The Chill" kind="sea" tier="2" height="0.9" ink="light" line="0.052806,-5e-06,0.998605 -0.013622,-0.0,0.999907 -0.07999,-1.6e-05,0.996796"/>
+  <name text="Cloudthief" kind="summit" tier="3" height="0.364" ink="light" line="-0.062039,-0.326196,-0.943264 -0.051615,-0.359806,-0.931598 -0.041114,-0.39292,-0.918653"/>
+  <name text="Rust Cathedral" kind="land" tier="2" height="0.9" ink="light" line="-0.130462,0.147283,-0.980453 -0.0,0.14948,-0.988765 0.130455,0.149813,-0.98007"/>
+  <name text="The Scorch" kind="land" tier="2" height="0.711" ink="light" line="0.156768,0.345383,-0.925275 0.220765,0.30821,-0.925348 0.283722,0.269642,-0.920215"/>
+  <name text="The Forge" kind="range" tier="3" height="0.712" ink="light" line="-0.526823,-0.318546,-0.788027 -0.464804,-0.275253,-0.841542 -0.398762,-0.229647,-0.887835"/>
+  <name text="Cratercrown" kind="range" tier="2" height="0.882" ink="light" line="-0.742022,-0.308798,-0.595018 -0.667433,-0.311985,-0.676164 -0.584363,-0.313091,-0.748661"/>
+  <name text="Redcap" kind="range" tier="3" height="0.5" ink="light" line="-0.461634,0.296567,-0.836027 -0.438255,0.318461,-0.840544 -0.41442,0.340025,-0.844179"/>
+  <name text="Fever Wood" kind="wood" tier="2" height="1.107" ink="light" line="-0.76887,0.251263,-0.587968 -0.65551,0.334114,-0.677254 -0.523731,0.406279,-0.748761"/>
+  <name text="Hushwood" kind="wood" tier="2" height="1.1" ink="light" line="-0.585022,-0.418872,-0.694475 -0.454376,-0.426796,-0.781913 -0.312475,-0.42413,-0.849984"/>
+  <name text="Dew Horn" kind="range" tier="2" height="1.4" ink="light" line="-0.942672,-0.082867,-0.323267 -0.857794,-0.238811,-0.455147 -0.731853,-0.386402,-0.561324"/>
+  <name text="Dew Belt" kind="land" tier="2" height="1.278" ink="light" line="-0.963459,-0.264583,-0.041755 -0.935545,-0.302829,-0.181796 -0.886781,-0.336025,-0.317345"/>
+  <name text="The Anvil" kind="sand" tier="2" height="1.086" ink="dark" line="-0.238648,-0.20056,-0.95017 -0.106164,-0.238352,-0.965359 0.027995,-0.272967,-0.961616"/>
+  <name text="Pyrelands" kind="sand" tier="2" height="1.1" ink="light" line="-0.593385,-0.490786,-0.637983 -0.455661,-0.509507,-0.729915 -0.305297,-0.514015,-0.801612"/>
+  <name text="Ashfall Range" kind="range" tier="2" height="0.9" ink="dark" line="0.82757,-0.18223,-0.530961 0.884721,-0.182563,-0.428882 0.92949,-0.182036,-0.320799"/>
+  <name text="Fall Line" kind="sand" tier="1" height="1.6" ink="dark" line="0.700868,0.021109,-0.712979 0.786641,0.021195,-0.617047 0.859386,0.020994,-0.510896"/>
+  <name text="Dune Sea" kind="sand" tier="1" height="2.0" ink="dark" line="-0.05127,-0.525962,-0.848961 0.199241,-0.470995,-0.859341 0.440242,-0.404609,-0.801548"/>
+  <name text="The Glare" kind="sand" tier="1" height="2.0" ink="dark" line="-0.420014,0.656383,-0.626698 -0.070183,0.770216,-0.63391 0.287265,0.785583,-0.548031"/>
+  <name text="The Kiln" kind="sand" tier="1" height="2.0" ink="dark" line="-0.384676,-0.765328,-0.516039 -0.070183,-0.770216,-0.63391 0.252557,-0.688987,-0.679347"/>
+  <name text="The Salt" kind="land" tier="2" height="0.994" ink="dark" line="0.870258,0.412094,-0.269869 0.895673,0.41428,-0.161683 0.909928,0.411559,-0.051482"/>
+  <name text="Little Thunder" kind="land" tier="3" height="0.5" ink="light" line="0.778394,0.62092,-0.092523 0.780543,0.625102,-0.0 0.775894,0.624042,0.09252"/>
+  <name text="The Welcome" kind="land" tier="2" height="0.9" ink="light" line="-0.035182,0.995042,0.093027 0.065904,0.997439,0.02779 0.16638,0.985355,-0.037315"/>
+  <name text="Stuck Coast" kind="land" tier="2" height="0.9" ink="light" line="-0.723308,0.676483,0.138548 -0.732449,0.680822,-0.0 -0.727361,0.672123,-0.138551"/>
+  <name text="Borrowed Shade" kind="land" tier="2" height="1.092" ink="light" line="-0.400451,0.912416,-0.084475 -0.268808,0.923462,-0.27379 -0.120319,0.886578,-0.446658"/>
+  <name text="Dry Marches" kind="land" tier="2" height="1.167" ink="light" line="0.086089,0.895386,-0.43689 0.2038,0.935211,-0.289561 0.309567,0.942141,-0.128599"/>
+  <name text="The Dashes" kind="land" tier="2" height="1.293" ink="light" line="-0.596643,-0.802448,0.009772 -0.478872,-0.870308,-0.115091 -0.343152,-0.909716,-0.233802"/>
+  <name text="Always Suppertime" kind="land" tier="2" height="1.4" ink="light" line="0.061833,-0.903547,-0.424003 0.402249,-0.83232,-0.381364 0.693292,-0.65869,-0.29236"/>
+  <name text="Hoodsnatch" kind="land" tier="2" height="0.866" ink="dark" line="0.907223,-0.364144,-0.210582 0.922847,-0.367527,-0.115225 0.930682,-0.365342,-0.01888"/>
+  <name text="No Refills" kind="land" tier="3" height="0.61" ink="dark" line="0.73884,-0.584916,-0.334647 0.787554,-0.550832,-0.276302 0.830698,-0.513198,-0.215795"/>
+  <name text="Dry Thunder" kind="land" tier="2" height="1.4" ink="light" line="-0.228075,-0.969044,-0.094531 0.066082,-0.994419,-0.082245 0.354431,-0.933023,-0.062023"/>
+  <name text="Sourwater" kind="land" tier="2" height="1.4" ink="light" line="-0.86054,-0.458164,0.222615 -0.942679,-0.304349,0.13685 -0.989208,-0.139284,0.045471"/>
+  <name text="Cold Shoulder" kind="range" tier="2" height="0.9" ink="light" line="0.321662,0.582289,0.746641 0.189107,0.586519,0.787549 0.052769,0.580237,0.812737"/>
+  <name text="Lantern Deeps" kind="dark" tier="3" height="0.5" ink="light" line="-0.102825,-0.466721,0.878407 -0.17591,-0.467993,0.866047 -0.248027,-0.466692,0.848929"/>
+  <name text="Ammonia Flats" kind="dark" tier="2" height="1.4" ink="light" line="0.531964,0.235845,0.81326 0.262036,0.246419,0.933067 -0.030805,0.23592,0.971284"/>
+  <name text="Auroral Umbra" kind="dark" tier="1" height="1.802" ink="light" line="0.48013,-0.381782,0.789758 0.155784,-0.324504,0.932968 -0.190491,-0.231558,0.953988"/>
+  <name text="Tiptoe Blue" kind="ice" tier="2" height="1.1" ink="light" line="0.671517,0.348289,0.654033 0.498972,0.508809,0.701528 0.297638,0.640002,0.708385"/>
+  <name text="The Slow Dig" kind="ice" tier="2" height="1.186" ink="light" line="0.515717,-0.711779,0.476872 0.34053,-0.743593,0.57542 0.151543,-0.743882,0.650903"/>
+  <name text="Cold Hands" kind="ice" tier="2" height="0.9" ink="light" line="-0.591382,-0.247337,0.767523 -0.681981,-0.247312,0.688287 -0.762612,-0.244222,0.598982"/>
+  <name text="The Good Dark" kind="dark" tier="2" height="0.9" ink="light" line="0.934805,-0.350169,0.059338 0.917636,-0.352719,0.183122 0.88614,-0.349729,0.304047"/>
+  <name text="Nightspill" kind="ice" tier="1" height="1.6" ink="light" line="-0.829807,-0.163454,0.533575 -0.907748,-0.163565,0.386315 -0.960402,-0.159731,0.228286"/>
+  <name text="Sunreach" kind="ice" tier="1" height="1.6" ink="light" line="0.950171,-0.044241,0.308575 0.881381,-0.046083,0.470153 0.785484,-0.044579,0.617274"/>
+  <name text="Lampless" kind="dark" tier="2" height="1.4" ink="light" line="0.31061,-0.944265,0.10902 0.155285,-0.97463,0.161194 -0.004373,-0.977944,0.208822"/>
+  <name text="Dark Tide" kind="dark" tier="2" height="1.4" ink="light" line="-0.212633,0.955393,0.204966 -0.389017,0.901814,0.188139 -0.552067,0.817365,0.164728"/>
+  <name text="The Wrinkles" kind="ice" tier="2" height="1.165" ink="light" line="0.837564,0.49013,0.241368 0.754821,0.497745,0.427195 0.640877,0.484587,0.595359"/>
+  <name text="The Quick Road" kind="ice" tier="2" height="0.9" ink="light" line="0.743789,-0.593177,0.308088 0.641566,-0.613474,0.460481 0.518802,-0.610601,0.59834"/>
+  <name text="Twilight Crags" kind="ice" tier="2" height="0.9" ink="light" line="-0.69504,0.523456,0.492862 -0.757805,0.527074,0.384609 -0.808768,0.522298,0.270368"/>
+  <name text="Thin Places" kind="ice" tier="1" height="1.6" ink="light" line="-0.341192,0.614454,0.71136 -0.479231,0.62278,0.618452 -0.602833,0.616117,0.506943"/>
+  <name text="Frostcaps" kind="wood" tier="2" height="1.4" ink="light" line="0.051622,0.833756,0.549714 -0.139923,0.843588,0.51844 -0.326243,0.821366,0.467893"/>
+  <name text="Sporefields" kind="wood" tier="1" height="1.754" ink="light" line="0.676667,0.734975,-0.043969 0.518921,0.845037,0.128969 0.325169,0.89964,0.291397"/>
+  <name text="Help Yourself" kind="wood" tier="1" height="1.6" ink="light" line="-0.54529,-0.678881,0.491711 -0.674723,-0.678767,0.289869 -0.768101,-0.636134,0.07317"/>
+  <name text="Mould Marches" kind="wood" tier="2" height="0.9" ink="light" line="0.597547,-0.800798,0.040734 0.582696,-0.79542,0.166654 0.55554,-0.779428,0.289597"/>
+</names>

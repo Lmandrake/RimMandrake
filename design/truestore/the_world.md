@@ -133,6 +133,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Wrecks still fall on the Fall Line, so its salvage is the one wealth of the planet that renews itself. [FALL:96-98]
 - The creatures of the Fall Line are not animals of a biome. They arrive with wreckage and events: "there are simply events and subregions where you can meet them" (2026-09-20). [FALL:189-193]
 - Its ferals are "Droids and normally sentient races gone feral by hideous survival after crashing" (2026-09-05). They have no faction, are very wily, and flee rather than attack. A captured person becomes a slave whose mind stays damaged; a captured droid is restored by a memory wipe, which angers no neutral droid. [FALL:157-163]
+- DELEGATED: Since 2026-12-31 the world map carries 53 names of lands and seas, each on the land or sea that it names on the planet of that day: 23 names that the lore fixed, 7 kept from the old map (Ashfall Range, The Glare, Dry Marches, Twilight Crags, Frostcaps, Sporefields, Mould Marches) and 23 new names in the Jawa voice (Redcap, Hushwood, Little Thunder, The Welcome, Stuck Coast, Borrowed Shade, The Dashes, Always Suppertime, Hoodsnatch, No Refills, Dry Thunder, Sourwater, Cold Shoulder, Tiptoe Blue, The Slow Dig, Cold Hands, The Good Dark, Lampless, Dark Tide, The Wrinkles, The Quick Road, Thin Places, Help Yourself). The list, with the rule and one line of why for each name, is `design/specs/2026-12-31-world-region-names/regions.csv`. Of the 72 names of the old map 21 stay as they were and 51 are gone from the planet, some of them only to take their article (Scald to The Scald). The new names are a choice of the run that built them, not his ruling. [REGIONS:1]
 
 ## The start
 
@@ -222,3 +223,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | ANSWERSA | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
 | PLAN | `design/specs/2026-12-30-marks-and-landforms/PLAN.md` |
+| REGIONS | `design/specs/2026-12-31-world-region-names/regions.csv` |

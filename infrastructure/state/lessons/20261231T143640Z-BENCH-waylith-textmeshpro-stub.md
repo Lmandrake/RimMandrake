@@ -1,0 +1,3 @@
+RimWorld 1.7 on this machine is not Unity: it runs on the Waylith engine (.NET 10, Vulkan, ImGui) with UnityStubs.dll, and TMPro.TextMeshPro is a thin stub (one 48-px ImGui glyph atlas, engine shader WorldText, no characterSpacing, no font styles, no SDF). Before you plan on any Unity text or font feature, decompile UnityStubs.dll or RimWorld.dll with ilspycmd (in ~/.dotnet/tools; `ilspycmd -t <Type> <dll>`); the game DLLs lie directly in the RimWorld folder, there is no RimWorldWin64_Data/Managed. A plan built on the Unity TextMeshPro API costs a whole build round before the game shows that nothing changed.
+item: RIMMANDRAKE_WORLD_MAP_REGION_NAMES_BY_FABLE_NEW_NAMES_FROM
+home: skills/rimworld-modding/references/project-engine-facts.md

@@ -1,0 +1,1 @@
+Show a software preview of a picture change to picture_judge.py while a game is busy: a fresh judge found three faults of the world-map names (fragments of names at the edge of the globe, italic letters set far apart, dark ink on dark water) before any game ran, and each became a rule with a test.

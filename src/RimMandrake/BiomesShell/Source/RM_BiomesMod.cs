@@ -116,6 +116,11 @@ namespace RimMandrake.Biomes
         public static bool asteroidBelt = true;
         public static float asteroidBeltDensity = 1f;
 
+        // NAMES OF LANDS AND SEAS (RM_WorldNames.cs, his words of 2026-12-31: "They are faint white ghosts that seem far too large and rather in the
+        // way, while adding little."): our own map lettering, sized to each land. Off: the names of the game. Looks only. At once.
+        public static bool worldNames = true;
+        public static float worldNamesSize = 1f;
+
         // SEA FACES (RM_WorldTerrainShader): each sea shows the face he picked on 2026-10-24. RimWorld 1.7's own ocean shader mixes
         // every sea of -320 m and deeper to one flat navy, and all four lie at -350 m. Looks only. Applies at once.
         public static bool worldSeaFaces = true;
@@ -186,6 +191,8 @@ namespace RimMandrake.Biomes
             worldAsteroids = true;
             asteroidBelt = true;
             asteroidBeltDensity = 1f;
+            worldNames = true;
+            worldNamesSize = 1f;
             worldSeaFaces = true;
             worldBiomeDecals = true;
             worldSoftHills = true;
@@ -246,6 +253,8 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref worldAsteroids, "worldAsteroids", true);
             Scribe_Values.Look(ref asteroidBelt, "asteroidBelt", true);
             Scribe_Values.Look(ref asteroidBeltDensity, "asteroidBeltDensity", 1f);
+            Scribe_Values.Look(ref worldNames, "worldNames", true);
+            Scribe_Values.Look(ref worldNamesSize, "worldNamesSize", 1f);
             Scribe_Values.Look(ref worldSeaFaces, "worldSeaFaces", true);
             Scribe_Values.Look(ref worldBiomeDecals, "worldBiomeDecals", true);
             Scribe_Values.Look(ref worldSoftHills, "worldSoftHills", true);
@@ -605,6 +614,16 @@ namespace RimMandrake.Biomes
                     RM_BiomesSettings.asteroidBeltDensity = Mathf.Round(list.SliderLabeled("    Rubble in the belt: "
                         + RM_BiomesSettings.asteroidBeltDensity.ToStringPercent() + " (default 100%)", RM_BiomesSettings.asteroidBeltDensity, 0.2f, 2f, 0.5f,
                         "How many rocks, how much gravel and how much dust the belt has. 100% is about 8,000 rocks and 14,000 pieces of gravel. Takes effect at once.") * 10f) / 10f;
+                list.CheckboxLabeled("Planet: names of lands and seas in map lettering [now]", ref RM_BiomesSettings.worldNames,
+                    "On the world map, each land and sea carries its name the way an old map sets it: small spaced capitals along the land, italic "
+                    + "for a sea, dark ink on bright ground and pale ink on dark ground. A name is sized to its land and is never tall on the screen. "
+                    + "Only the great names show from far out; smaller ones come in as you go down. A name moves aside for a settlement, and all "
+                    + "names are gone from orbit. The button of the game that hides the names of regions hides these too.\n\nLooks only: the regions "
+                    + "and their names are the same. Off: the large pale names of the game. Default: on. Takes effect at once. Needs RimWorld 1.7.");
+                if (RM_BiomesSettings.worldNames)
+                    RM_BiomesSettings.worldNamesSize = list.SliderLabeled("    Size of the names: "
+                        + RM_BiomesSettings.worldNamesSize.ToStringPercent() + " (default 100%)", RM_BiomesSettings.worldNamesSize, 0.6f, 1.6f, 0.5f,
+                        "How tall the letters of the names are. 100% is the size that the map was drawn for. Takes effect at once.");
                 RM_WorldEffects.SettingsRows(list);
                 list.CheckboxLabeled("Planet: biome decals [now]", ref RM_BiomesSettings.worldBiomeDecals,
                     "On the world map, flat land carries two or three small drawn marks per tile (dunes, shrubs, stones... "
