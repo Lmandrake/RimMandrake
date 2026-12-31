@@ -1,0 +1,1 @@
+RM_GAME_INSTANCE takes the game's letter (a, b), never its shown name: with RM_GAME_INSTANCE=ArchBig, game_paths.py takes game a for a named instance, and game_lock.py wait ends 'ArchBig has no instance folder' after its whole time in the queue. For ArchBig leave the variable unset.
