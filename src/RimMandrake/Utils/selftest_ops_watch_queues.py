@@ -115,14 +115,14 @@ def _hjob(name, channel):
 
 def _hs(why, now=_qn):
     real = OW.QUEUE_HOLDS["codex_art"]
-    OW.QUEUE_HOLDS["codex_art"] = why if callable(why) else lambda: why
+    OW.QUEUE_HOLDS["codex_art"] = why if callable(why) else lambda q, now: why
     try:
         return OW.c_queues(now, _hr, {})["queues.h.stalled_min"]
     finally:
         OW.QUEUE_HOLDS["codex_art"] = real
 
 
-def _hbroke():
+def _hbroke(q, now):
     raise RuntimeError("no plan")
 
 
@@ -148,7 +148,33 @@ try:
         _asked = {}
         _CA.advice = lambda _st=_st, **k: (_asked.update(k), {"state": _st, "why": "the plan's line"})[1]
         check("queues hold: the plan's answer %s %s" % (_st, "holds" if _want else "holds nothing"),
-              bool(OW.codex_art_hold()) is _want and _asked.get("kind") == "art" and _asked.get("door") == "image", _asked)
+              bool(OW.codex_art_hold(_hr["queues"][0], _qn)) is _want and _asked.get("kind") == "art" and _asked.get("door") == "image", _asked)
+    # the daemon's own meter gate (incident queues-20261231080800: the plan let Codex run to 0% left, the daemon refuses
+    # new pictures from 99% used until the reset, 9 pictures waited, and the alarm rang)
+    _CA.advice = lambda **k: {"state": "OK", "why": ""}
+    (_hd / "pending" / "g.json").unlink()
+    (_hd / "status").mkdir()
+
+    def _beat(age=30, **codex):
+        (_hd / "status" / "heartbeat.json").write_text(json.dumps({"updated_at": _qn - age, "codex": dict(
+            {"admission_blocked": True, "refuse_new": False, "stop_all": False, "hard_stop": False, "sleep_until": None,
+             "reason": "weekly 99% refuse"}, **codex)}))
+        (_TMP / "ops" / "queue_hold_seen.json").unlink(missing_ok=True)
+        return OW.c_queues(_qn, _hr, {})["queues.h.stalled_min"]
+
+    _b = _beat(refuse_new=True)
+    check("queues hold: pictures the daemon refuses at its weekly meter gate are no stall, and the point says why",
+          _b["v"] == 0.0 and _b["m"] == "MEASURED" and "weekly 99% refuse" in json.dumps(_b), _b)
+    check("queues hold: the daemon's weekly stop holds too", _beat(stop_all=True)["v"] == 0.0)
+    check("queues hold: the five-hour sleep holds until its end", _beat(sleep_until=_qn + 600)["v"] == 0.0)
+    for _nm, _kw in (("a gate past its reset", {"refuse_new": True, "admission_blocked": False}),
+                     ("a throttle hard stop", {"refuse_new": True, "hard_stop": True}),
+                     ("a heartbeat that stopped", {"refuse_new": True, "age": 3600})):
+        _b = _beat(**_kw)
+        check("queues hold: %s excuses nothing" % _nm, 59 <= _b["v"] <= 61, _b)
+    (_hd / "status" / "heartbeat.json").unlink()
+    _b = OW.c_queues(_qn, _hr, {})["queues.h.stalled_min"]
+    check("queues hold: no heartbeat file excuses nothing", 59 <= _b["v"] <= 61, _b)
 finally:
     _CA.advice = _ca_real
 

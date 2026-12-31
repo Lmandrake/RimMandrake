@@ -2953,12 +2953,28 @@ def _q_dirs(q, now, pcache, cpath):
 QUEUE_READERS = {"dirs": _q_dirs}
 
 
-def codex_art_hold():
-    """-> why no codex picture job may start now, or "": the daemon's own question (artpiped.LeaveLine), from the last
-    timed pass's meter reading. An answer that could not look holds nothing, as at the daemon."""
+ART_BEAT_MAX_S = 600.0      # a heartbeat older than this is a daemon that stopped, and its last answer excuses nothing
+
+
+def codex_art_hold(q, now):
+    """-> why no codex picture job may start now, or "". The daemon's two questions, either one holds: the plan's line
+    (artpiped.LeaveLine), from the last timed pass's meter reading, and the daemon's own meter gate (artpiped.Detector:
+    weekly refuse or stop, five-hour sleep), as its heartbeat beside the queue says it. An answer that could not look
+    holds nothing, as at the daemon; a throttle (hard_stop) is a fault and holds nothing."""
     import codex_advice
     a = codex_advice.advice(slow=False, kind="art", door="image")
-    return a["why"] if a["state"] in ("LINE", "STOP") else ""
+    if a["state"] in ("LINE", "STOP"):
+        return a["why"]
+    try:
+        beat = json.loads((Path(q["pending"]).parent / "status" / "heartbeat.json").read_text(encoding="utf-8"))
+        c = beat["codex"]
+        fresh = now - float(beat["updated_at"]) <= ART_BEAT_MAX_S
+        gated = c.get("refuse_new") or c.get("stop_all") or (c.get("sleep_until") or 0) > now
+        if fresh and c.get("admission_blocked") and gated and not c.get("hard_stop"):
+            return "the art daemon's meter gate: %s" % (c.get("reason") or "five-hour window")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return ""
 
 
 QUEUE_HOLDS = {"codex_art": codex_art_hold}
@@ -2985,7 +3001,7 @@ def c_queues(now, rules, ctx):
     claim, finish, heartbeat or watcher tick). stalled_min = minutes since max(newest mark, oldest pending start); 0
     when nothing is pending. An active job counts as in flight only through its mtime, so an orphan nobody
     heartbeats stops counting after its lease. A queue paused on purpose (paused_file present) or not switched on
-    (armed_file absent) reads 0. `hold` names a QUEUE_HOLDS question: while the account plan holds the queue's Codex jobs,
+    (armed_file absent) reads 0. `hold` names a QUEUE_HOLDS question: while the plan or the daemon's meter gate holds its Codex jobs,
     only its other jobs can stall, and the held span is no stall afterwards (queue_hold_seen.json keeps its last pass).
     A queue its reader cannot see reads UNMEASURED and counts in queues.blind, never 0.
     A new claim/lease queue is wired by a rules entry (and, if its shape is new, one reader), never a new family."""
@@ -3019,7 +3035,7 @@ def c_queues(now, rules, ctx):
             held = ""
             if q.get("hold") and plist and not off:
                 with contextlib.suppress(Exception):     # a hold that cannot be read excuses nothing
-                    held = QUEUE_HOLDS[q["hold"]]()
+                    held = QUEUE_HOLDS[q["hold"]](q, now)
             waits = _not_codex(q["pending"]) if held else plist
             if held:
                 hseen[n] = now
