@@ -19,6 +19,9 @@ refused in September, and 6 come from the base game. The planted 12 show whether
 
 - **table-of-the-design.** The result follows the table of the design page: 2 or more missed refused clips, or 2 or more
   marked base game clips, give no reading; otherwise 9 or fewer marked is good, 10 to 17 is cards, 18 or more is wrong.
+- **failed-check-keeps-the-marks.** When the planted clips give no reading, the result says the one thing that the trial
+  cannot say: whether the sounds that the user did not mark are good. The result says that the marked sounds are not
+  used. A mark is the user's refusal of that clip, whatever the planted clips did (the user's marks of 2026-12-31).
 - **range-is-exact.** The range of the true share is the 95% Clopper-Pearson range, as on the design page.
 - **page-never-learns-the-plants.** The server gives the page names, lines and sounds. The server refuses `key.json` and
   `result.json`, and it sends the result only after the last clip.

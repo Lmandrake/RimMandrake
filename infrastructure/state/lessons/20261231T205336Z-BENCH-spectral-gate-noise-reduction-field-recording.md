@@ -1,0 +1,1 @@
+A spectral-gate noise reduction on a field recording is heard as a warble or a metallic ring at every strength (biome scores, 2026-12-31). Use a recording as recorded and pick a cleaner source instead.

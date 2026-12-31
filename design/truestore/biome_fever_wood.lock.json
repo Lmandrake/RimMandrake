@@ -15,9 +15,9 @@
    }
   },
   {
-   "statement": "The great trees can be destroyed but not felled: \"they are so interconnected above you that they can no longer fall. So you can just mine right through one.\" (2026-09-23) [HISWORDS:1145]",
+   "statement": "The great trees can be destroyed but not felled: \"they are so interconnected above you that they can no longer fall. So you can just mine right through one.\" (2026-09-23) [HISWORDS:1421]",
    "sources": {
-    "HISWORDS:1145": {
+    "HISWORDS:1421": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_FLORA_ROSTER_1.md:40.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"You can destroy them, but they are so interconnected above you that they can no longer fall. So you can just mine right through one.\", \"subjects\": [\"biome_fever_wood\"], \"about\": \"the trees hold each other up and cannot fall\", \"context\": \"He was speaking of the great trees of the Fever Wood.\"}"
@@ -26,9 +26,9 @@
    }
   },
   {
-   "statement": "A map has 3 to 6 small black pools, scattered with space between them, \"unpredictable and eerie, not a landmark\" (2026-09-18). [HISWORDS:1025]",
+   "statement": "A map has 3 to 6 small black pools, scattered with space between them, \"unpredictable and eerie, not a landmark\" (2026-09-18). [HISWORDS:1291]",
    "sources": {
-    "HISWORDS:1025": {
+    "HISWORDS:1291": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-18T22:00:43Z@9436:ownerSaid\", \"at\": \"2026-09-18T22:00:43Z\", \"kind\": \"ledger\", \"words\": \"For the mirror pools: 3-6 small pools per map, scattered, minimum spacing between them - unpredictable and eerie, not a landmark.\", \"subjects\": [\"biome_fever_wood\"], \"about\": \"mirror pools are few, small, scattered and eerie, not a landmark\", \"ticket\": \"FEVER_WOOD_MECHANICS_1\"}"
@@ -49,9 +49,9 @@
    }
   },
   {
-   "statement": "Every tentacle, of any size or kind, belongs to this one great being. It is our own horror, the sekkulaath; when Utinni is active it is the dianoga (2026-09-23). [HISWORDS:1149]",
+   "statement": "Every tentacle, of any size or kind, belongs to this one great being. It is our own horror, the sekkulaath; when Utinni is active it is the dianoga (2026-09-23). [HISWORDS:1425]",
    "sources": {
-    "HISWORDS:1149": {
+    "HISWORDS:1425": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:43.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"we should just make up our own tentacled eldritch horror down there and map it to the Dianoga when Utinni is active.\", \"subjects\": [\"biome_fever_wood\", \"creatures\", \"the_game\"], \"about\": \"our own eldritch tentacled horror, a Dianoga when Utinni is active\"}"
@@ -60,9 +60,9 @@
    }
   },
   {
-   "statement": "When the sekkulaath rises, the damage stays in its own region and is permanent; elsewhere only the threat grows (his card of 2026-10-12). [HISWORDS:1673]",
+   "statement": "When the sekkulaath rises, the damage stays in its own region and is permanent; elsewhere only the threat grows (his card of 2026-10-12). [HISWORDS:1997]",
    "sources": {
-    "HISWORDS:1673": {
+    "HISWORDS:1997": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791818811551483425:byCard\", \"at\": \"2026-10-12T15:26:51Z\", \"kind\": \"ledger\", \"words\": \"How far does the sekkulaath rising reach? → Its region only, permanently\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"the rising sekkulaath changes only its region, permanently\", \"ticket\": \"SEKKULAATH_RISING_DESIGN_CRATER_EVENT\"}"
@@ -71,9 +71,9 @@
    }
   },
   {
-   "statement": "The beast itself comes up only for the story: \"the emergence is plot-reserved, never ambient\" (2026-09-07). [HISWORDS:706]",
+   "statement": "The beast itself comes up only for the story: \"the emergence is plot-reserved, never ambient\" (2026-09-07). [HISWORDS:892]",
    "sources": {
-    "HISWORDS:706": {
+    "HISWORDS:892": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:27.2\", \"at\": \"2026-09-07T20:00:00Z\", \"kind\": \"concept\", \"words\": \"so that it can emerge at some point: the emergence is plot-reserved, never ambient.\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"the Fever Wood horror emerges only for the plot\", \"context\": \"He was speaking of the tentacled creature under the Fever Wood pools, which is built in full for this reason.\"}"
@@ -82,9 +82,9 @@
    }
   },
   {
-   "statement": "The beast as a whole can be driven off, never killed: \"you never can kill, but you can drive it off\" (2026-09-23). [HISWORDS:1124]",
+   "statement": "The beast as a whole can be driven off, never killed: \"you never can kill, but you can drive it off\" (2026-09-23). [HISWORDS:1400]",
    "sources": {
-    "HISWORDS:1124": {
+    "HISWORDS:1400": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md:32.2\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"so big it can't even enter the screen … reach up with tentacles to lash out, grab, pull under … you never can kill, but you can drive it off.\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"too big for the screen; it can be driven off, never killed\", \"context\": \"He was speaking of the creature under the Fever Wood pools.\"}"
@@ -116,9 +116,9 @@
    }
   },
   {
-   "statement": "Its tentacles act like different species: some search blind after noise, some drag, some lash far, one stands still and watches, one brings things. [HISWORDS:1148] [CHOICES:255-262]",
+   "statement": "Its tentacles act like different species: some search blind after noise, some drag, some lash far, one stands still and watches, one brings things. [HISWORDS:1424] [CHOICES:255-262]",
    "sources": {
-    "HISWORDS:1148": {
+    "HISWORDS:1424": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:38.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"different sizes and maybe types of tentacles (act like different species, but they are all connected to the same great elder being)\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"many kinds of tentacles, all of one great elder being\", \"context\": \"He was speaking of the horror under the Fever Wood.\"}"
@@ -140,15 +140,15 @@
    }
   },
   {
-   "statement": "The limb that lays things down is slender and more delicate than the others. To see it come up and place a new thing is a rare moment. Whoever hurts it ends the gifts of that pool for good, and that pool is angrier from then on; the next pool holds no grudge. [HISWORDS:183] [HISWORDS:160] [DESIGN:149-150]",
+   "statement": "The limb that lays things down is slender and more delicate than the others. To see it come up and place a new thing is a rare moment. Whoever hurts it ends the gifts of that pool for good, and that pool is angrier from then on; the next pool holds no grudge. [HISWORDS:198] [HISWORDS:175] [DESIGN:149-150]",
    "sources": {
-    "HISWORDS:183": {
+    "HISWORDS:198": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_TENTACLE_BESTIARY_1.md:62.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"more slender and delicate than the others\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"The porter tentacle is more slender and delicate than others\", \"context\": \"The porter, one of the kinds of tentacle in the Fever Wood.\"}"
      ]
     },
-    "HISWORDS:160": {
+    "HISWORDS:175": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:83.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"a rare moment of a tentacle coming up and placing a new item\", \"subjects\": [\"biome_fever_wood\"], \"about\": \"A rare tentacle comes up and places an item\", \"context\": \"The Fever Wood.\"}"
@@ -203,7 +203,7 @@
    }
   },
   {
-   "statement": "The water takes anyone who is not native, the Empire too. Natives are never seized, and they drink their own water. [DESIGN:274-275] [HISWORDS:2328]",
+   "statement": "The water takes anyone who is not native, the Empire too. Natives are never seized, and they drink their own water. [DESIGN:274-275] [HISWORDS:2678]",
    "sources": {
     "DESIGN:274-275": {
      "file": "old-designs:design/concepts/FeverWood/design.md",
@@ -212,7 +212,7 @@
       "  strike team dropped at the map edge has to cross ground the crew has already mapped pool by pool."
      ]
     },
-    "HISWORDS:2328": {
+    "HISWORDS:2678": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1793542983826647230:ownerSaid\", \"at\": \"2026-11-01T14:23:03Z\", \"kind\": \"ledger\", \"words\": \"Yes, natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period, including this one.\", \"subjects\": [\"creatures\", \"biomes_overview\", \"trade_fuel_and_water\"], \"about\": \"Natives of every Baroque Biome drink their own water\", \"ticket\": \"NATIVES_DRINK_OWN_WATER_AUDIT_EVERY_BIOME\"}"
@@ -221,9 +221,9 @@
    }
   },
   {
-   "statement": "The noise of the birds is there in place of the eerie silence, which is the mark of the Webwork. The crown goes silent only for the water. [HISWORDS:1138] [DESIGN:120-122]",
+   "statement": "The noise of the birds is there in place of the eerie silence, which is the mark of the Webwork. The crown goes silent only for the water. [HISWORDS:1414] [DESIGN:120-122]",
    "sources": {
-    "HISWORDS:1138": {
+    "HISWORDS:1414": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:8.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Perhaps dramatic beautiful birds that swoop, shrill, and warble to create the typical 'swamp cacaphony' that replaces the eerie silence the webwork squares already specialize in?\", \"subjects\": [\"biome_fever_wood\", \"creatures\", \"sound\"], \"about\": \"beautiful birds whose swamp noise replaces the eerie silence\", \"context\": \"He was speaking of the Fever Wood.\"}"
@@ -240,9 +240,9 @@
    }
   },
   {
-   "statement": "Some birds steal things, when the Property mod is loaded. [HISWORDS:182]",
+   "statement": "Some birds steal things, when the Property mod is loaded. [HISWORDS:197]",
    "sources": {
-    "HISWORDS:182": {
+    "HISWORDS:197": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:44.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Some birds here steal items if you have Property mod\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"Some birds of the Fever Wood steal items\", \"context\": \"The birds of the Fever Wood; the thieving needs the Property mod.\"}"
@@ -267,9 +267,9 @@
    }
   },
   {
-   "statement": "There is no rite here. (2026-10-02) [HISWORDS:1438]",
+   "statement": "There is no rite here. (2026-10-02) [HISWORDS:1739]",
    "sources": {
-    "HISWORDS:1438": {
+    "HISWORDS:1739": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1790968079652964812:ownerSaid\", \"at\": \"2026-10-02T19:07:59Z\", \"kind\": \"ledger\", \"words\": \"none, move on\", \"subjects\": [\"biome_fever_wood\"], \"about\": \"none of the ideas for the Fever Wood\", \"context\": \"Said in the round of ideas for the Fever Wood; the ideas are not recorded here.\", \"ticket\": \"FEVERWOOD_SCORING_SITTING_1\"}"
@@ -320,9 +320,9 @@
    }
   },
   {
-   "statement": "One rare pool, on about one map in ten, holds a caught person as bait and grabs the helper instead. Two roped figures on the shore give it away from afar, and the answer is to cut its limb from a distance (his card of 2026-12-23). [HISWORDS:3670]",
+   "statement": "One rare pool, on about one map in ten, holds a caught person as bait and grabs the helper instead. Two roped figures on the shore give it away from afar, and the answer is to cut its limb from a distance (his card of 2026-12-23). [HISWORDS:4026]",
    "sources": {
-    "HISWORDS:3670": {
+    "HISWORDS:4026": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01DjQeuYPQXoNjRDkUWaY2Ns#4\", \"at\": \"2026-12-24T05:42:02Z\", \"kind\": \"card\", \"words\": \"Yes, rare, with visible clues (Recommended)\", \"subjects\": [\"biome_fever_wood\"], \"about\": \"Fever Wood: a rare pool baits a rescuer, with visible clues\", \"question\": \"THE FEVER WOOD. The pools take people and pose their clothes on the shore. You ruled that a nearby companion gets a fair chance to rescue someone. The design adds one rare pool, on about one map in ten, that holds a caught person as bait and grabs the helper instead. The answer is to cut its limb from a distance. May this pool exist?\", \"picked\": [[\"Yes, rare, with visible clues (Recommended)\", \"Why: it turns what the crew has learnt against them, which fits your line about shocking even those who know them. Two roped figures on the shore give it away from afar. Cost: a player who misses the clue loses two people and may feel cheated. My pick because it can be read in advance.\"]], \"options\": [[\"Yes, rare, with visible clues (Recommended)\", \"Why: it turns what the crew has learnt against them, which fits your line about shocking even those who know them. Two roped figures on the shore give it away from afar. Cost: a player who misses the clue loses two people and may feel cheated. My pick because it can be read in advance.\"], [\"No, rescue is always fair\", \"Why: your rule holds at every pool with no exception, so players can trust it and always run to help. Cost: experienced players lose the wood's one late surprise. Seven other shore scenes remain.\"]]}"
@@ -343,9 +343,9 @@
    }
   },
   {
-   "statement": "A ripple on a pool is the live warning that it has heard something, and a paper of the crew marks which pools gave or took lately (his card of 2026-12-22). [HISWORDS:3484]",
+   "statement": "A ripple on a pool is the live warning that it has heard something, and a paper of the crew marks which pools gave or took lately (his card of 2026-12-22). [HISWORDS:3840]",
    "sources": {
-    "HISWORDS:3484": {
+    "HISWORDS:3840": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01L4pCSjt966PVSuFK7cdgjk#4\", \"at\": \"2026-12-23T02:39:37Z\", \"kind\": \"card\", \"words\": \"Yes, build both (Recommended)\", \"subjects\": [\"biome_fever_wood\"], \"about\": \"Fever Wood: a pool ripple warns, a paper keeps each pool's record\", \"question\": \"FEVER WOOD. The black pools hide a beast that hears noise. Two old ideas need your meaning: the 'mirror list' and the 'pool ripple'. The builder plans a paper that marks which pools gave or took lately, and a ripple on any pool that has heard something. Is that what you meant?\", \"picked\": [[\"Yes, build both (Recommended)\", \"The ripple is the live warning and the paper is the crew's memory of each pool. Cost: the paper is one more thing to manage.\"]], \"options\": [[\"Yes, build both (Recommended)\", \"The ripple is the live warning and the paper is the crew's memory of each pool. Cost: the paper is one more thing to manage.\"], [\"Only the ripple\", \"The pool itself tells you it heard. Nothing to read or craft. Cost: the player must remember which pools are bad.\"], [\"Pools stay silent\", \"The pools give no sign at all. The most frightening. Cost: a loss can feel unfair, because nothing warned the player.\"]]}"
@@ -365,9 +365,9 @@
    }
   },
   {
-   "statement": "Three kinds of animals sit in the trees and drink sugary sap, each with a different kind of defence when it is bothered (2026-09-23). [HISWORDS:1147]",
+   "statement": "Three kinds of animals sit in the trees and drink sugary sap, each with a different kind of defence when it is bothered (2026-09-23). [HISWORDS:1423]",
    "sources": {
-    "HISWORDS:1147": {
+    "HISWORDS:1423": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_SAP_SUCKER_GUILD_1.md:7.w2\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"There should be three kinds of these sap-suckers, each with a different kind of defense above\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"three kinds of sap-suckers, each with a different defense\", \"context\": \"He was speaking of the Fever Wood.\"}"
@@ -376,9 +376,9 @@
    }
   },
   {
-   "statement": "Its birds are beautiful, dramatic and alien, \"not just parrots\": membranous, hairy, or with weirdly shaped feathers (2026-09-23). [HISWORDS:1137]",
+   "statement": "Its birds are beautiful, dramatic and alien, \"not just parrots\": membranous, hairy, or with weirdly shaped feathers (2026-09-23). [HISWORDS:1413]",
    "sources": {
-    "HISWORDS:1137": {
+    "HISWORDS:1413": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_ALIEN_BIRD_CHORUS_1.md:53.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"And these should be alien birds, not just parrots. Very strange. Membranous, hairy, or weirdly shaped feathers.\", \"subjects\": [\"biome_fever_wood\", \"creatures\", \"art_and_look\"], \"about\": \"alien birds, not parrots: membranous, hairy or oddly feathered\", \"context\": \"He was speaking of the birds of the Fever Wood.\"}"
@@ -439,9 +439,24 @@
    }
   },
   {
-   "statement": "The small horrors that towns keep in prison tanks are the young of the one beast, the same species at another scale. [HISWORDS:1142] [TENANT:37]",
+   "statement": "PROPOSED (the first score of 2026-12-31, not yet heard by the user): the sound of the Fever Wood is a quiet wet floor of small toads, the crown as the sum of its birds, single calls of its animals over that, one alarm scream, then every living voice stops within a second and only something stirring in a black pool is heard (`design/specs/2026-12-29-sound-without-review/scores/FeverWood.score.json`). [FEVERWOOD:1-5]",
    "sources": {
-    "HISWORDS:1142": {
+    "FEVERWOOD:1-5": {
+     "file": "design/specs/2026-12-29-sound-without-review/scores/FeverWood.score.json",
+     "text": [
+      "{",
+      " \"biome\": \"FeverWood\",",
+      " \"seconds\": 40,",
+      " \"seed\": 11,",
+      " \"learn\": \"A high, crowded canopy of strange birds over still black water, where no wind blows, and something in the water that every animal fears.\","
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The small horrors that towns keep in prison tanks are the young of the one beast, the same species at another scale. [HISWORDS:1418] [TENANT:37]",
+   "sources": {
+    "HISWORDS:1418": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:62.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"we need more generic eldritch tentacled horror creatures put in the tank in the vanilla game, similarly related to the big version down in the ground. Let's call it a Sekkulaath.\", \"subjects\": [\"creatures\", \"biome_fever_wood\"], \"about\": \"a tentacled horror for the tank, called a Sekkulaath\"}"
@@ -456,15 +471,15 @@
    }
   },
   {
-   "statement": "In the campaign the dianoga replaces the sekkulaath; the two never stand side by side. It lives only in prison tanks and in the Fever Wood. [HISWORDS:1140] [HISWORDS:1139]",
+   "statement": "In the campaign the dianoga replaces the sekkulaath; the two never stand side by side. It lives only in prison tanks and in the Fever Wood. [HISWORDS:1416] [HISWORDS:1415]",
    "sources": {
-    "HISWORDS:1140": {
+    "HISWORDS:1416": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:127.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Swa[p]s the Dianoga in, replacing the Sekkulaath, when RimMandrake.StarWars is present.\", \"subjects\": [\"creatures\", \"the_game\"], \"about\": \"the Dianoga replaces the Sekkulaath when the Star Wars mod is present\"}"
      ]
     },
-    "HISWORDS:1139": {
+    "HISWORDS:1415": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:106.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It's a mistake to have dianoga in the GreenTime. It belongs only in tank prisons and the Fever Wood. Create something new and terrifying for the Green Tide.\", \"subjects\": [\"biome_greentide\", \"biome_fever_wood\", \"creatures\"], \"about\": \"no dianoga in the Greentide, create something new and terrifying\"}"
@@ -473,9 +488,9 @@
    }
   },
   {
-   "statement": "It is tough. That is why it is imprisoned and not farmed. [HISWORDS:1143]",
+   "statement": "It is tough. That is why it is imprisoned and not farmed. [HISWORDS:1419]",
    "sources": {
-    "HISWORDS:1143": {
+    "HISWORDS:1419": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:9.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"1+2+3 and it is TOUGH. That's why they're not farmed, they're imprisoned.\", \"subjects\": [\"creatures\", \"biome_fever_wood\", \"trade_fuel_and_water\"], \"about\": \"it is tough, so it is imprisoned and not farmed\", \"context\": \"He was speaking of the dianoga kept in a tank prison; 1+2+3 means all three uses offered to him.\"}"
@@ -484,9 +499,9 @@
    }
   },
   {
-   "statement": "It can be trained only after it is let out of its tank and has calmed down. Near pools it drops into the water, settles there as a new small horror, and can no longer be trained. On a map with no such pools it wanders wild. It is very hard to tame and often attacks when the attempt fails: \"It remembers the tank...\" [HISWORDS:1141]",
+   "statement": "It can be trained only after it is let out of its tank and has calmed down. Near pools it drops into the water, settles there as a new small horror, and can no longer be trained. On a map with no such pools it wanders wild. It is very hard to tame and often attacks when the attempt fails: \"It remembers the tank...\" [HISWORDS:1417]",
    "sources": {
-    "HISWORDS:1141": {
+    "HISWORDS:1417": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:143.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It should have advanced training, but you would have to train it by releasing it from the tanks, letting it calm down, and then trying to train it normally. If there are still pools, it plops down into them and installs itself as a new tentacled horror (small one), so it's no longer trainable. But if it gets out on a map without such pools, it will escape and simply wander wild. Advanced training is fine, but it should have large wildness, be very challenging to tame, and have a high chance of attacking if you fail. It remembers the tank...\", \"subjects\": [\"creatures\", \"biome_fever_wood\"], \"about\": \"train it outside the tank; it may flee, settle or attack\", \"context\": \"He was speaking of the young tentacled horror kept in a tank, the Sekkulaath or dianoga.\"}"
@@ -495,9 +510,9 @@
    }
   },
   {
-   "statement": "A young one that settles in a pool grows up over several days, and only the right poison in that pool stops it. [HISWORDS:2515]",
+   "statement": "A young one that settles in a pool grows up over several days, and only the right poison in that pool stops it. [HISWORDS:2865]",
    "sources": {
-    "HISWORDS:2515": {
+    "HISWORDS:2865": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1794374372850231423:ownerSaid\", \"at\": \"2026-11-11T05:19:32Z\", \"kind\": \"ledger\", \"words\": \"1:2 and a little 3 when tentacles emerge from the water 2:1 3:1 but the only thing you could do is poison the water of that pool if you have the right poison on hand\", \"subjects\": [\"biome_fever_wood\", \"creatures\"], \"about\": \"branch routes and tentacles shape life; only pool poison stops young\", \"context\": \"Answers on the Fever Wood: branch routes shape daily life, a companion nearby can rescue, and an escaped young beast matures in several days.\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
@@ -573,9 +588,9 @@
    }
   },
   {
-   "statement": "The place wears a landed hull (2026-11-18): the marsh sinks a resting ship a little each day, and a limb lashes a hull inside a pool's reach. Firm ground outside every reach is free of both. A worn ship can always launch. [HISWORDS:2757] [DESIGN:182-199]",
+   "statement": "The place wears a landed hull (2026-11-18): the marsh sinks a resting ship a little each day, and a limb lashes a hull inside a pool's reach. Firm ground outside every reach is free of both. A worn ship can always launch. [HISWORDS:3107] [DESIGN:182-199]",
    "sources": {
-    "HISWORDS:2757": {
+    "HISWORDS:3107": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01WvsQ9uYect4NZkqnuASgvp#4\", \"at\": \"2026-11-18T23:15:20Z\", \"kind\": \"card\", \"words\": \"Yes in 0.1.0. It's easy, and most of the biome already talk about this. Heat. Acid. Rough weather turbulence in the arpproach. Heat or cold. Different kinds of shields or armor. It's in there.\", \"subjects\": [\"the_ship\", \"biomes_overview\"], \"about\": \"biomes wear on the ship's hull already in 0.1.0\", \"question\": \"Each pilot biome also asked whether the place itself harms the landed ship's hull (FeverWood water, the Greentide hull rasp you did not choose on 2026-10-02, Abyss etchfall). Today only things that fall or explode can damage the ship. Should biomes wear on the hull?\"}"
@@ -626,9 +641,9 @@
    }
   },
   {
-   "statement": "A tentacle that holds a hull edge, a landing pad on a trunk top and a steel saddle between two trunks stay turned down (2026-11-19). [HISWORDS:2768] [DESIGN:477-479]",
+   "statement": "A tentacle that holds a hull edge, a landing pad on a trunk top and a steel saddle between two trunks stay turned down (2026-11-19). [HISWORDS:3119] [DESIGN:477-479]",
    "sources": {
-    "HISWORDS:2768": {
+    "HISWORDS:3119": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01QjpgLSQMm1u2SHmPn4nvxM#4\", \"at\": \"2026-11-20T07:20:37Z\", \"kind\": \"card\", \"words\": \"They stay turned down\", \"subjects\": [\"biomes_overview\", \"the_ship\"], \"about\": \"turned-down ideas of a biome acting on the landed ship stay down\", \"question\": \"Biome question 4 of 5. Before 2026-11-18, review cards offered about twenty ideas where a biome acts on the landed ship: roots that split a doorframe, a tentacle that holds a hull edge, a mould film that rides the hull to the next landing. You said no to about six in typed words, for example 'No, we dont need a downwind lee around the ship.' About fourteen were passed over with no words. Then you put hull wear into the first version and said to keep old version decisions 'a LITTLE open'. One precedent: you passed over the Greentide's hull rasp on 2026-10-02, then said yes to it by name on 2026-11-18. What should happen to the ship ideas you turned down before the ship lens?\", \"picked\": [[\"They stay turned down\", \"Why: a decision is a decision. Buys: no work now, and you can bring any one back by name. Costs: a good idea stays down unless you happen to remember it.\"]]}"

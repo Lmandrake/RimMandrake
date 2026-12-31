@@ -15,6 +15,7 @@
   "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_ScaldBreath.xml plays these"
  },
  "mod": "src/RimMandrake/TerminalBiomes",
+ "noise": "steam",
  "params": {},
  "ref": "",
  "schema": 1,

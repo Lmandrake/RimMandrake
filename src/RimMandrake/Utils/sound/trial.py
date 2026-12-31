@@ -80,11 +80,14 @@ def judge(key, marks):
             why.append(f"we hid {droids} droid sounds in it that you refused in September, and {missed} of them got past")
         if base >= 2:
             why.append(f"we hid {games} sounds of the base game in it, and {base} of them were marked as bad")
+        # A mark is his refusal of that clip, whatever the planted clips did. The planted clips test one thing only:
+        # whether a clip that he did NOT mark can be taken as good. When they fail, that is all the trial cannot say.
         return dict(out, verdict="no-reading", lines=[
-            "This test did not work.",
-            f"The reason: {', and '.join(why)}.",
-            f"So your {bad} marks on the {n} new sounds tell us nothing, good or bad."],
-            next="No new sound goes into the game because of this test. An agent looks for a better way to test. "
+            f"You marked {bad} of the {n} new sounds as bad. The {bad} sounds that you marked are not used.",
+            f"One check did not hold: {', and '.join(why)}.",
+            "So this test cannot say whether the sounds that you did not mark are good."],
+            next="The sounds that you marked are refused, with today's date. The sounds that you did not mark do not go "
+                 "into the game because of this test. An agent reads your marks by kind of sound. "
                  "You do not need to do anything.")
     low, high = share_range(bad, n)
     lines = [

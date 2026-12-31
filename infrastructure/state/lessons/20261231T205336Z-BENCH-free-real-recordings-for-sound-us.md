@@ -1,0 +1,1 @@
+Free real recordings for sound: the US National Park Service Yellowstone Sound Library is public domain (credit the National Park Service). The Wikimedia Commons API answers HTTP 429 to a batch of requests and most of its audio is CC BY-SA.

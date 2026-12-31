@@ -1,0 +1,331 @@
+{
+ "biome": "Stillsand",
+ "seconds": 40,
+ "seed": 5,
+ "learn": "An open, empty desert of wind and running sand with almost nothing alive in sight, and something very large moving under the sand.",
+ "truth": [
+  "design/truestore/biome_stillsand.md: the sound of the place is wind and sand, then ominous rumbling as things swim through the sand; the duumma ticks like an empty husk when a hunter is near; the drazzik drums from one still spot, two beats and a rest; the soorrak is a sail-winged giant that flies and nests high in the rock"
+ ],
+ "sources": {
+  "wind": {
+   "file": "yell-YELLCabinSoundsWind20160912T032.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCabinSoundsWind20160912T032.mp3",
+   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-soundscapes.htm",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
+   "credit": "National Park Service"
+  },
+  "vent": {
+   "file": "yell-NorrisBlackGrowler.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-NorrisBlackGrowler.mp3",
+   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-blackgrowler.htm",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
+   "credit": "National Park Service"
+  },
+  "elk": {
+   "file": "yell-ElkBugle2.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-ElkBugle2.mp3",
+   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-elk.htm",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
+   "credit": "National Park Service"
+  },
+  "kindling": {
+   "file": "yell-YELLChopKindling20160913T0011.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLChopKindling20160913T0011.mp3",
+   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-soundscapes.htm",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
+   "credit": "National Park Service"
+  },
+  "grouse": {
+   "file": "yell-RuffedGrouse.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-RuffedGrouse.mp3",
+   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-ruffedgrouse.htm",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
+   "credit": "National Park Service"
+  },
+  "thunder": {
+   "file": "yell-Thunderandbirds140704.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-Thunderandbirds140704.mp3",
+   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-thunder.htm",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
+   "credit": "National Park Service"
+  },
+  "elk1": {
+   "file": "yell-ElkBugle1.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-ElkBugle1.mp3",
+   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-elk.htm",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
+   "credit": "National Park Service"
+  }
+ },
+ "parts": [
+  {
+   "name": "ground: wind over open dunes",
+   "role": "ground",
+   "source": "wind",
+   "cuts": [
+    [
+     1,
+     13
+    ],
+    [
+     13,
+     25
+    ]
+   ],
+   "gain_db": -15,
+   "clean": 0,
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "highpass": 60
+  },
+  {
+   "name": "sand running off a dune crest",
+   "role": "single",
+   "source": "vent",
+   "cuts": [
+    [
+     4,
+     8
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     20,
+     24
+    ]
+   ],
+   "gain_db": [
+    -25,
+    -21
+   ],
+   "clean": 0,
+   "highpass": 3000,
+   "pan": [
+    -0.9,
+    0.9
+   ],
+   "every": [
+    5,
+    9
+   ],
+   "fade": 1.5
+  },
+  {
+   "name": "soorrak, one far cry from high rock",
+   "role": "single",
+   "source": "elk",
+   "cuts": [
+    [
+     1.9,
+     5.1
+    ]
+   ],
+   "speed": [
+    0.82,
+    0.88
+   ],
+   "gain_db": [
+    -19,
+    -16
+   ],
+   "far": 1.0,
+   "pan": [
+    0.5,
+    0.9
+   ],
+   "at": [
+    4.5
+   ],
+   "highpass": 300,
+   "clean": 0.3
+  },
+  {
+   "name": "soorrak, a second cry, farther",
+   "role": "single",
+   "source": "elk1",
+   "cuts": [
+    [
+     2.8,
+     5.8
+    ]
+   ],
+   "speed": [
+    0.82,
+    0.88
+   ],
+   "gain_db": [
+    -22,
+    -20
+   ],
+   "far": 1.0,
+   "pan": [
+    0.5,
+    0.9
+   ],
+   "at": [
+    34.0
+   ],
+   "highpass": 300,
+   "clean": 0.3
+  },
+  {
+   "name": "duumma, ticking like an empty husk",
+   "role": "single",
+   "source": "kindling",
+   "cuts": [
+    [
+     28.63,
+     28.79
+    ],
+    [
+     22.83,
+     22.99
+    ],
+    [
+     6.37,
+     6.53
+    ],
+    [
+     11.63,
+     11.79
+    ],
+    [
+     14.95,
+     15.11
+    ]
+   ],
+   "speed": [
+    1.5,
+    1.9
+   ],
+   "gain_db": [
+    -21,
+    -17
+   ],
+   "pan": [
+    -0.65,
+    -0.5
+   ],
+   "at": [
+    9.0,
+    9.33,
+    9.66,
+    10.0,
+    10.33,
+    10.66,
+    11.5,
+    11.83,
+    12.16
+   ],
+   "highpass": 900,
+   "clean": 0.5
+  },
+  {
+   "name": "drazzik, a drum under the sand: two beats and a rest",
+   "role": "single",
+   "source": "grouse",
+   "cuts": [
+    [
+     5.04,
+     5.26
+    ],
+    [
+     6.14,
+     6.38
+    ],
+    [
+     6.58,
+     6.8
+    ]
+   ],
+   "speed": [
+    0.68,
+    0.72
+   ],
+   "gain_db": [
+    -2,
+    0
+   ],
+   "pan": 0.6,
+   "at": [
+    14.5,
+    15.0,
+    16.7,
+    17.2,
+    18.9,
+    19.4,
+    21.1,
+    21.6
+   ],
+   "lowpass": 900,
+   "clean": 0.8
+  },
+  {
+   "name": "a swimmer comes under the sand",
+   "role": "single",
+   "source": "thunder",
+   "cuts": [
+    [
+     11.2,
+     27.4
+    ]
+   ],
+   "speed": 0.6,
+   "gain_db": -5,
+   "pan": -0.6,
+   "at": [
+    23.0
+   ],
+   "lowpass": 320,
+   "clean": 0,
+   "fade": 2.5
+  },
+  {
+   "name": "the swimmer passes, and is gone",
+   "role": "single",
+   "source": "thunder",
+   "cuts": [
+    [
+     153.3,
+     158.2
+    ],
+    [
+     160.5,
+     162.5
+    ]
+   ],
+   "speed": 0.5,
+   "gain_db": -2,
+   "pan": 0.5,
+   "at": [
+    26.5
+   ],
+   "lowpass": 320,
+   "clean": 0,
+   "fade": 2.0
+  },
+  {
+   "name": "sand falls back into the wake",
+   "role": "single",
+   "source": "vent",
+   "cuts": [
+    [
+     10,
+     16
+    ]
+   ],
+   "gain_db": -23,
+   "clean": 0,
+   "highpass": 2500,
+   "pan": 0.2,
+   "at": [
+    30.5
+   ],
+   "fade": 2.5
+  }
+ ]
+}
