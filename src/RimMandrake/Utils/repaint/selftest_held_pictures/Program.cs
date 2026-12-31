@@ -2,6 +2,7 @@
 using System;
 using System.Reflection;
 using RimMandrake.Repaint;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -55,6 +56,13 @@ public static class Program
         MaterialPool.All[new MaterialRequest { n = 1 }] = blades;
         GenTypes.types.AddRange(new[] { typeof(Held.Before), typeof(Held.Broken), new Unreadable(), typeof(Held.After), typeof(Held.Expansion) });
 
+        // The buttons of the build menus are made before the renewal, and each keeps its own copy of the picture (Designator_PlantsCut takes it from a static field).
+        var cut = new Designator { icon = Held.oldDraft };
+        var inside = new Designator { icon = Held.oldDraft };
+        var orders = new DesignationCategoryDef();
+        orders.AllResolvedDesignators.AddRange(new[] { cut, new Designator(), new Designator_Dropdown { Elements = { inside } } });
+        DefDatabase<DesignationCategoryDef>.AllDefsListForReading.Add(orders);
+
         try
         {
             System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(HeldPictures).TypeHandle);
@@ -63,13 +71,14 @@ public static class Program
         catch (Exception e) { Check("a class that cannot be read does not stop the renewal", false, e.GetType().Name + ": " + e.Message); }
         Check("the pictures of the classes before and after it are renewed", Held.Before.button == Held.newDraft && Held.After.button == Held.newDraft);
         Check("a picture of an expansion is renewed too", Held.Expansion.button == Held.newShuttle);
+        Check("a button that copied the picture before is renewed, also one inside a drop-down", cut.icon == Held.newDraft && inside.icon == Held.newDraft);
         Check("the materials are renewed after it", blades.GetTexture(Shader.PropertyToID("_MainTex")) == Held.newDraft);
         string warned = string.Join(" | ", Log.warnings);
         Check("each class that cannot be read is named in one warning", Log.warnings.Count == 2 && warned.Contains("Held+Broken") && warned.Contains("Unreadable"), warned);
         string said = "";
         try { said = HeldPictures.Report(); }
         catch (Exception e) { said = e.GetType().Name + ": " + e.Message; }
-        Check("the report still answers, and warns no second time", said.StartsWith("renewed fields=3 materials=1 left=0") && Log.warnings.Count == 2, said + " / " + Log.warnings.Count);
+        Check("the report still answers, and warns no second time", said.StartsWith("renewed fields=5 materials=1 left=0") && Log.warnings.Count == 2, said + " / " + Log.warnings.Count);
         Console.WriteLine(failed == 0 ? "all passed" : failed + " failed");
         return failed == 0 ? 0 : 1;
     }

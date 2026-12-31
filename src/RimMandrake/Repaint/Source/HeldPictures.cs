@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
 namespace RimMandrake.Repaint
 {
     /// RimWorld 1.7 runs its static constructors once before any mod is loaded (Root.CheckGlobalInit queues StaticConstructorOnStartupUtility.CallAll).
-    /// What they hold is then the game's own picture for good: the buttons Draft, Attack, Cancel, the blades of the wind turbine and the watermill. A picture that a
+    /// What they hold is then the game's own picture for good: the buttons Draft, Attack, Cancel, Cut plants, the blades of the wind turbine and the watermill. A picture that a
     /// mod ships at the same path is found by nobody who asked before. Once the mods are loaded, each held picture that this mod paints again is asked for again.
     [StaticConstructorOnStartup]
     public static class HeldPictures
@@ -68,6 +69,10 @@ namespace RimMandrake.Repaint
                 }
             }
 
+            foreach (DesignationCategoryDef category in DefDatabase<DesignationCategoryDef>.AllDefsListForReading)
+                foreach (Designator button in category.AllResolvedDesignators)
+                    Renew(button, left);
+
             var pool = AccessTools.Field(typeof(MaterialPool), "matDictionary").GetValue(null) as Dictionary<MaterialRequest, Material>;
             if (pool == null)
                 return;
@@ -84,6 +89,20 @@ namespace RimMandrake.Repaint
                     else left.Add(material.name);
                 }
             }
+        }
+
+        /// A button of the build menus is made before the renewal; Designator_PlantsCut then copies the old picture of its class.
+        private static void Renew(Designator button, List<string> left)
+        {
+            Texture2D now = Now(button.icon);
+            if (now != null)
+            {
+                if (left == null) { button.icon = now; fields++; }
+                else left.Add(button.GetType().Name + ".icon");
+            }
+            if (button is Designator_Dropdown many)
+                foreach (Designator inside in many.Elements)
+                    Renew(inside, left);
         }
 
         private static void Renew(Type type, List<string> left)

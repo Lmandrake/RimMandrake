@@ -69,6 +69,14 @@ namespace Verse
         public static List<Type> types = new List<Type>();
         public static List<Type> AllTypesWithAttribute<T>() where T : Attribute => types;
     }
+    public class Designator { public Texture icon; }
+    public class DesignationCategoryDef { public List<Designator> AllResolvedDesignators = new List<Designator>(); }
+    public static class DefDatabase<T> { public static List<T> AllDefsListForReading = new List<T>(); }
     public struct MaterialRequest { public int n; }
     public static class MaterialPool { private static readonly Dictionary<MaterialRequest, Material> matDictionary = new Dictionary<MaterialRequest, Material>(); public static Dictionary<MaterialRequest, Material> All => matDictionary; }
+}
+
+namespace RimWorld
+{
+    public class Designator_Dropdown : Verse.Designator { public List<Verse.Designator> Elements = new List<Verse.Designator>(); }
 }
