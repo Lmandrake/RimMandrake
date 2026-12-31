@@ -987,7 +987,7 @@
    }
   },
   {
-   "statement": "The clan never calls its trade in droids slavery: a wipe is \"washing\", and a droid is stock. Only free droids and farmers use the hard word (his card of 2026-12-27; `droids.md`). [HISWORDS:4432]",
+   "statement": "The clan never calls its trade in droids slavery: a droid is stock, and its memory is \"wiped\", never \"washed\" (his words of 2026-12-31: \"Drop washing, call it wiping everywhere\"). Only free droids and farmers use the hard word (his card of 2026-12-27; `droids.md`). [HISWORDS:4432]",
    "sources": {
     "HISWORDS:4432": {
      "file": "design/truestore/his_words/words.jsonl",
