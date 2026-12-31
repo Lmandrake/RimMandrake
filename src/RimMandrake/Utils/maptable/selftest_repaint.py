@@ -186,6 +186,11 @@ def t_water_runs_down():
     s, m = high.tiles[way[3]], X.downhill(high).tiles[way[3]]
     assert abs((m.heat - s.heat) - (s.elev - m.elev) * 0.0055) < 0.11, "the heat did not follow the height: %s, %s" % (s.heat, m.heat)
     assert X.uphill(NOW) > 0 and X.uphill(AFTER) == 0, "steps that climb: %d, then %d" % (X.uphill(NOW), X.uphill(AFTER))
+    # Read off the planet here, not by X.uphill: a repaint that cannot see a rise would agree with itself.
+    # The one step left out goes from the Scald to the land: a boiling river pours out there, and a sea tile's height is its floor.
+    climbs = [(t, n) for t, s in AFTER.tiles.items() if s.rivers and s.biome != P.SCALD
+              for n in AFTER.downstream(t)[1] if AFTER.tiles[n].elev > s.elev]
+    assert not climbs, "river steps that climb: %s" % climbs[:6]
     p = NOW
     for what, _, q in X.make(NOW):
         cold = [t for t, s in q.tiles.items() if s.elev != p.tiles[t].elev
