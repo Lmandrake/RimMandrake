@@ -276,7 +276,7 @@ def t_dll_built_from_source():
             return ["the committed DLL is not the one its .srchash stamped"]
     have = {os.path.basename(r[1]): r[0] for r in rows_ if r[0] != "#"}
     bad = []
-    for n in (CODE, MOD, LOOK, FX):
+    for n in (CODE, MOD, LOOK, FX, SIGN):
         with open(os.path.join(SRC, n), "rb") as fh:
             if have.get(n) != hashlib.sha256(fh.read()).hexdigest():
                 bad.append("the DLL was not built from this %s: run winbuild.py" % n)

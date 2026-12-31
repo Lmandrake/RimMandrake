@@ -104,12 +104,13 @@ namespace RimMandrake.Biomes
                     RM_KnownPlaces.Place p = places[i];
                     Vector3 ground = pl.GetTileCenter(p.tile), at = origin + ground;
                     if (WorldRendererUtility.HiddenBehindTerrainNow(at)) continue;
-                    Vector2 c = GenWorldUI.WorldToUIPosition(at), tile = c;
+                    Vector2 c = GenWorldUI.WorldToUIPosition(at);
                     if (c.x < 0f || c.y < 0f || c.x > UI.screenWidth || c.y > UI.screenHeight) continue;
                     onScreen++;
                     double shows = RM_KnownPlacesKernel.Shows(parts[i], lastReach, Vector3.Dot(ground.normalized, (from - ground).normalized));
                     if (shows < 0.03) continue;
                     if (taken.Contains(p.tile.tileId)) c += new Vector2(16f, 16f);       // beside the mark of a settlement, a ship or a caravan
+                    Vector2 tile = c;
                     if (!RM_WorldSettlements.StepAside(ref c, size / 2f)) continue;       // under the marks of settlements: it leaves them free
                     shows *= RM_KnownPlacesKernel.GivesWay((c - tile).magnitude / size, lastReach);
                     if (shows < 0.03) continue;
@@ -138,11 +139,12 @@ namespace RimMandrake.Biomes
         {
             if (sign < 0 || lastReach <= 0f) return 0;
             int n = 0;
+            double cap = 2.0 * Math.Asin(Math.Min(1.0, lastReach / 2.0)) * Mathf.Rad2Deg;
             for (int i = 0; i < places.Count; i++)
             {
                 if (families[i] != families[sign] || parts[i] >= lastReach) continue;
                 int best = -1;
-                double near = double.MaxValue;
+                double near = cap;
                 for (int j = 0; j < places.Count; j++)
                 {
                     if (families[j] != families[i] || parts[j] < lastReach) continue;

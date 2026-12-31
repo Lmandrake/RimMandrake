@@ -36,7 +36,7 @@ WORK_S = 1800      # danger: a build that hangs holds the command. It takes abou
 def plan_of(folder):
     """({(type, kind)} that the plan calls out, {tile: its rows of called_out_tiles.csv})."""
     with open(os.path.join(folder, "table.csv"), encoding="utf-8") as fh:
-        marks = {(r["type"], r["kind"]) for r in csv.DictReader(fh) if r["class"] == "CALLED OUT"}
+        marks = {(r["type"], r["kind"]) for r in csv.DictReader(fh) if r["class"] == "CALLED OUT"} | {("landmark", k) for k in OWN.values()}
     rows = collections.defaultdict(list)
     with open(os.path.join(folder, "called_out_tiles.csv"), encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
@@ -50,7 +50,7 @@ def stamp(tiles, marks, plan):
     for t, was in tiles.items():
         s = was.copy()
         s.mutators = [m for m in s.mutators if ("mutator", m) not in marks]
-        if t in plan or s.landmark and ("landmark", s.landmark[0]) in marks:
+        if t in plan or s.landmark and (("landmark", s.landmark[0]) in marks or s.landmark[0] in OWN.values()):
             s.landmark = None
         for r in plan.get(t, ()):
             s.mutators += [m for m in r["mutators"].split(";") if m and m not in s.mutators]

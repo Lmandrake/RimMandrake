@@ -268,6 +268,10 @@ def t_signs_ask_the_rules(f):
                       ("finally { GUI.color = was; }", "the interface keeps the colour of a sign")):
         if text not in s:
             bad.append(why)
+    if not re.search(r"taken\.Contains\(p\.tile\.tileId\).*?Vector2 tile = c;.*?StepAside\(ref c, size / 2f\)", s, re.S):
+        bad.append("a sign on an occupied tile gives way before a seal pushes it")
+    if not re.search(r"double cap = 2\.0 \* Math\.Asin\(Math\.Min\(1\.0, lastReach / 2\.0\)\) \* Mathf\.Rad2Deg;.*double near = cap;", s, re.S):
+        bad.append("a sign claims to stand for places across the globe")
     m = f[MOD]
     if "public const float DefaultThin = 1f;" not in m or 'Scribe_Values.Look(ref placesThin, "placesThin", DefaultThin);' not in m or m.count("RM_BiomesSettings.placesThin = ") != 2:
         bad.append("the slider of the signs is not saved, drawn and reset with one default")
@@ -561,6 +565,8 @@ GAME_MUTANTS = (
     (t_signs_ask_the_rules, SIGN, "RM_BiomesSettings.placesThin * ", ""),
     (t_signs_ask_the_rules, SIGN, "shows > 0.5 && ", ""),
     (t_signs_ask_the_rules, SIGN, "* 31 + (int)s; }", "; }"),
+    (t_signs_ask_the_rules, SIGN, "Vector2 tile = c;", ""),
+    (t_signs_ask_the_rules, SIGN, "double near = cap;", "double near = double.MaxValue;"),
     (t_signs_ask_the_rules, MOD, "DefaultThin = 1f", "DefaultThin = 0f"),
     (t_counts_what_it_gives, STOCK, "t.def.graphicData.Linked", "t.def.IsWall"),
     (t_one_reader, LOOKS, "RM_KnownPlaces.ShownAll(Find.World.landmarks)", "Find.World.landmarks.landmarks"),

@@ -30,13 +30,15 @@ def t_a_mark_that_the_plan_does_not_place_goes():
              3: P.Tile(3, "a", mutators=["River"], landmark=("Valley", "Old Valley", False)),                   # the plan puts a mark here
              4: P.Tile(4, "a", mutators=["River"], landmark=("Valley", "Old Valley", False)),                   # nothing to do
              5: P.Tile(5, "a", mutators=["Cavern"]),                                                            # a kind with no landmark of its own
-             6: P.Tile(6, "a", mutators=["Oasis"], landmark=("Oasis", "Sweet", False))}                         # as the plan wants it
+             6: P.Tile(6, "a", mutators=["Oasis"], landmark=("Oasis", "Sweet", False)),                         # as the plan wants it
+             7: P.Tile(7, "a", mutators=["River"], landmark=("RM_Landmark_Uplink", "Tall Ear", False))}         # our own landmark, no longer in the plan
     new = S.stamp(tiles, marks, {3: [row("Oasis", "Oasis", "Oasis", "Two Cups")], 5: [row("Uplink", "AncientUplink", "", "Tall Ear")], 6: [row("Oasis", "Oasis", "Oasis", "Sweet")]})
     want = {1: (["River"], None), 2: ([], ("Valley", "Old Valley", False)), 3: (["River", "Oasis"], ("Oasis", "Two Cups", False)),
-            5: (["AncientUplink"], ("RM_Landmark_Uplink", "Tall Ear", False))}
+            5: (["AncientUplink"], ("RM_Landmark_Uplink", "Tall Ear", False)), 7: (["River"], None)}
     got = {t: (s.mutators, s.landmark) for t, s in new.items()}
     assert got == want, got
     assert tiles[1].mutators == ["Oasis", "River"], "the stamp wrote on the planet that it was given"
+    assert all(("landmark", k) in MARKS for k in S.OWN.values()), "plan_of omits stamp.py's own landmarks"
 
 
 def t_the_list_in_git_leaves_only_the_plan():
