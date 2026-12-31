@@ -1,7 +1,7 @@
 # Baroque Basics: which art carries the four styles
 
 A proposal of 2026-12-31, written by a detached helper on the Conductor's order. Nothing here is ruled except the
-user's words below. Nothing is built, no picture is ordered and no mod is changed by this page.
+user's words below and the next section. Nothing is built, no picture is ordered and no mod is changed by this page.
 
 The user, 2026-12-31, 1:01 AM PST: "Sure two parts. We do want to carry the four styles through all the art where
 that makes sense. Name will be Baroque Basics and will likely include more than just graphics but some improvements
@@ -14,6 +14,20 @@ The picture sheet: `D:\ClaudeWork\art\baroque-basics-styles-2026-12-31\rooms_in_
 The sheet shows one room in each look, made only from art that exists. The battery, the lamps, the switch, the tank, the
 barrel, the bucket and the bottle differ in each room. The bed, the tables, the dresser, the chair and the bench are
 the same in all four rooms. That difference is the work of this plan.
+
+## What he ruled on the picture sheet, 2026-12-31, 7:56 AM PST
+
+"Ok, so I see what you did in the four art styles. I LOVE the sandstone/patina look of that workbench for industrial. The scrapper version should be nastier, the modern one should look like you can see it in a modern day factory, and the futuristic one should look sleek and cyberpunk. The furniture is SO much better than basegame, and it all feels like moisture farmers to me, to be honest. But each of these looks should have their own furniture too. The modern one should look like things you could find in a living room. Walls and floor are already player configurable so we don't need different art styles for that."
+
+| look | machines and benches | furniture |
+|---|---|---|
+| Industrial | the workbench of the repaint as it is: sandstone and patina | its own; not drawn yet |
+| Scrapper | nastier: rust, grease, bad welds, parts that do not match | its own, as nasty |
+| Modern | what stands in a factory of today | what stands in a living room of today |
+| Futuristic | sleek, cyberpunk | its own, sleek, cyberpunk |
+
+- Each look has furniture of its own. The furniture of the repaint reads as moisture farmers; it stays the picture of a thing with no look chosen (the Conductor's reading).
+- Walls and floors get no looks. Question 1 below is answered: no.
 
 ## The rule that sorts every thing
 
@@ -164,9 +178,7 @@ Enforcement: none yet, the beds are not built; the test of point 5 comes with th
 
 ## Questions that only the user can answer
 
-1. **Do walls and floors get the four looks?** Pick: no. Their look is their material, and "different stones build
-   differently" makes that richer. A wall in four looks is the largest single cost on the list (each look needs the
-   whole joined wall set for planks, bricks and smooth) and it would fight the material.
+1. **Do walls and floors get the four looks?** ANSWERED 2026-12-31: no.
 2. **One whole look first, or one room in all four looks first?** Pick: one whole look first, Scrapper. A whole
    Scrapper base stands after about a quarter of the pictures. Room-first shows all four looks sooner, but every base
    is mixed with the repaint until the end.
