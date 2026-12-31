@@ -15,7 +15,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - "the canyon walls are FULL of the dead": fossils (2026-09-28). [HISWORDS:1623]
 - The first flood is tied to what the player does, not to the calendar. [WORDS:15]
 - The plot makes sure that the player sees the flood at least once (2026-09-06). [HISWORDS:885]
-- No shield holds out water: slow, pressing things pass through every shield. [WORDS:17-19]
+- "Slow pressing things move through all shields", the crew too (2026-09-02). A modern Atmospheric Shield handles air, gas and vacuum, and lets water and Jawas through. Only the ancient, Rakatan one also holds back the sea, so a clan without it still needs a sealed hull on a sea floor (card of 2026-12-31). [WORDSA:7-11]
 - No rain and no snow fall here. [WASTEWORDS:10]
 - The talus clasp grows explosively when water reaches it, which shortens mining. [OFF:37]
 - PROPOSED (the design of 2026-11-18): canyon country under the only mountains of the day side that get rain: mesas, hoodoos, slot canyons, pans of clay split into polygons. The water is the runoff of the Contagion, cleaned by the sun on the way down, and its crud is the Contagion's dead, which is why it fertilizes. It leaves the only real soil of the dry lands, in the shade. The animals are divided by when they are alive: the Sealed sleep under the clay through the dry years, the Spenders live a whole life in the weeks of flood, and the Patient wait in the line of shade. [DESIGN:41-50]
@@ -93,3 +93,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
+| WORDSA | `/home/mandrake/hansolo/concepts/ShipShields/WORDS.md` |

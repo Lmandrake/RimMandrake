@@ -76,7 +76,7 @@
    }
   },
   {
-   "statement": "The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1988-1997]",
+   "statement": "The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1991-2000]",
    "sources": {
     "OWNER:13403": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -90,7 +90,7 @@
       "{\"at\": \"2026-12-24T00:36:23Z\", \"eid\": \"S20261224T003623Z-a1e4\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T003623Z-a1e4\", \"session\": \"878e7c19-73dd-438a-b088-f8c03b4f4749\", \"source\": \"typed\", \"words\": \"I had originally envisioned more buildings standing with open plazas between them, strange machine-oriented housing with ancient ruined machines within, etc. It's fascinating you made giant mazes. You're very literal. They can stay in the sense that any mystery is appropriate in this place. I was hoping the art would be MUCH more rusted and ancient, like millenia-old metal, rather than mostly pretty modern-looking. It should have a similar ancient corroded bronze nature as the Utinni ship itself (same culture / technology). (continuing walk)\"}"
      ]
     },
-    "CANON:1988-1997": {
+    "CANON:1991-2000": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-29, verbatim: \"The Rakata were the victims, absolutely...",
@@ -147,9 +147,9 @@
    }
   },
   {
-   "statement": "Its old masters called it the Cradle, \"Kolyska in their long dead tongue\". The Narrator knows that name. [CANON:1835-1844]",
+   "statement": "Its old masters called it the Cradle, \"Kolyska in their long dead tongue\". The Narrator knows that name. [CANON:1838-1847]",
    "sources": {
-    "CANON:1835-1844": {
+    "CANON:1838-1847": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    verbatim: \"There IS a hidden, non-egoic narrator present (the original",
@@ -272,7 +272,7 @@
    }
   },
   {
-   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:62-66] [CANON:107]",
+   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:62-66] [CANON:110]",
    "sources": {
     "RESTO:62-66": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
@@ -284,7 +284,7 @@
       "  (788 cells), south (787) and east (445). The largest clear square is 18 by 18, in the north bay."
      ]
     },
-    "CANON:107": {
+    "CANON:110": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    gravship \"The Utinni\" (v2 ring, 3,275 substructure cells, booms removed)"
@@ -360,9 +360,9 @@
    }
   },
   {
-   "statement": "\"There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity\". No self stands above the nine. [CANON:1957-1963]",
+   "statement": "\"There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity\". No self stands above the nine. [CANON:1960-1966]",
    "sources": {
-    "CANON:1957-1963": {
+    "CANON:1960-1966": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-29, verbatim: \"The ship is known to be an ancient vessel",
@@ -377,9 +377,9 @@
    }
   },
   {
-   "statement": "The Narrator is \"what is left of the original ship-mind\": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1835-1840]",
+   "statement": "The Narrator is \"what is left of the original ship-mind\": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1838-1843]",
    "sources": {
-    "CANON:1835-1840": {
+    "CANON:1838-1843": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    verbatim: \"There IS a hidden, non-egoic narrator present (the original",
@@ -420,9 +420,9 @@
    }
   },
   {
-   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2213-2218]",
+   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2216-2221]",
    "sources": {
-    "CANON:2213-2218": {
+    "CANON:2216-2221": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, addendum: the Cathedral tolerates the player Jawa",
@@ -619,9 +619,9 @@
    }
   },
   {
-   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2145-2147]",
+   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2148-2150]",
    "sources": {
-    "CANON:2145-2147": {
+    "CANON:2148-2150": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, verbatim: \"the tech learned from the ship only REPAIR",
@@ -728,9 +728,9 @@
    }
   },
   {
-   "statement": "The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" The great parts come in any order: \"Works in order, great parts free\". [CANON:2150-2152] [ANSWERS:11]",
+   "statement": "The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" The great parts come in any order: \"Works in order, great parts free\". [CANON:2153-2155] [ANSWERS:11]",
    "sources": {
-    "CANON:2150-2152": {
+    "CANON:2153-2155": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    ORDER RULED same day: FIXED and fully authored, no player choice -",
@@ -747,7 +747,7 @@
    }
   },
   {
-   "statement": "The list and its order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. An agent wrote it, and he said: \"This is suggested to be the order that the Urns reveal things to the ship, so that we can have a predictable playthrough to plan. Looks ok to me, TBD for playtesting later. We can add other machines too, and of course the players can find others in the ruins.\" (2026-12-29) [HISWORDS:4488] [CANON:2153-2154]",
+   "statement": "The list and its order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. An agent wrote it, and he said: \"This is suggested to be the order that the Urns reveal things to the ship, so that we can have a predictable playthrough to plan. Looks ok to me, TBD for playtesting later. We can add other machines too, and of course the players can find others in the ruins.\" (2026-12-29) [HISWORDS:4488] [CANON:2156-2157]",
    "sources": {
     "HISWORDS:4488": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -755,7 +755,7 @@
       "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:138\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"These are likely just the implemented machines in VFE factory. We can make whatever we wish. This is suggested to be the order that the Urns reveal things to the ship, so that we can have a predictable playthrough to plan. Looks ok to me, TBD for playtesting later. We can add other machines too, and of course the players can find others in the ruins.\", \"question\": \"Are these the right eight factory machines? The ship's factory machines wake one at a time, and each makes what the next one needs for its repair. An agent wrote this list, and no words of yours were found for it: mill, loom, kitchen, farm, press, metal workshop, medicine room, assembler.\", \"options\": [[\"Keep the eight, in this order\", \"you get a full list that can be built now; you pay with no surprise in it. (my pick: it feeds, clothes, arms and heals a clan, and can be built now)\"], [\"Same eight, another order\", \"you get to choose what a clan has first, for example medicine before cloth; you pay with the chain between them written again. (Write the order in My words.)\"], [\"Change the list\", \"you get machines that fit your picture of the ship; you pay with new art and new work. (Write what to change in My words.)\"]], \"subjects\": [\"the_ship\", \"the_urns_and_the_ships_memory\"], \"about\": \"the eight factory machines and their order look ok, to be judged in playtesting\"}"
      ]
     },
-    "CANON:2153-2154": {
+    "CANON:2156-2157": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
@@ -1276,9 +1276,9 @@
    }
   },
   {
-   "statement": "The ship is \"a temple remembering when it was whole\". The crew learn the ancient story from the ship as events unfold. [CANON:1957-1963]",
+   "statement": "The ship is \"a temple remembering when it was whole\". The crew learn the ancient story from the ship as events unfold. [CANON:1960-1966]",
    "sources": {
-    "CANON:1957-1963": {
+    "CANON:1960-1966": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-29, verbatim: \"The ship is known to be an ancient vessel",
@@ -1293,9 +1293,9 @@
    }
   },
   {
-   "statement": "The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it (\"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2123-2134]",
+   "statement": "The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it (\"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2126-2137]",
    "sources": {
-    "CANON:2123-2134": {
+    "CANON:2126-2137": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
@@ -2000,18 +2000,24 @@
    }
   },
   {
-   "statement": "The ship's light shield handles \"wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals\", and it protects the crew inside its bubble too. \"Slow pressing things move through all shields\", so no shield \"holds out water\". (2026-09-02; card of 2026-11-20) [HISWORDS:706]",
+   "statement": "The Atmospheric Shield is the old light shield, the particle shield (\"Particle isn't a great name: Particulate is better\") and the gas shield merged into one. It works \"Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out\", and it is for the places with \"poisonous gas issues, radiation, foul air\" and for vacuum (2026-12-31). Of the light shield he said on 2026-09-02 that it handles \"wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals\"; it protects the crew inside its bubble too (card of 2026-11-20). [HISWORDS:706] [WORDS:5]",
    "sources": {
     "HISWORDS:706": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Wastes/WORDS:22.0\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Light kinetic deflectors handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals.\", \"subjects\": [\"the_ship\", \"weather_and_moving_sand\", \"technology_and_arms\"], \"about\": \"what the light shield of the ship keeps out\"}"
      ]
+    },
+    "WORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
+     "text": [
+      "> Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards"
+     ]
     }
    }
   },
   {
-   "statement": "One shield does several works, by the modules in it. Tuned against heat it throws the heat from outside back with a mirror sheen, but keeps the inner heat in, so the ship slowly warms. Tuned against cold it glows red and orange and \"slowly decreases the temperature within the ship\". (2026-09-02) [HISWORDS:774] [HISWORDS:778] [SHIELDS:40-44]",
+   "statement": "The Thermal Shield is the shield against heat and the shield against cold merged into one: it \"restricts thermal flow in either direction\", and \"mirror shield remains the description\". It is \"a mirror-like shield good against fire, extremely hot environments like the Scald\" (2026-12-31). The mirror throws the heat from outside back but keeps the inner heat in, so the ship slowly warms (2026-09-02). The tuning against cold of 2026-09-02, which glowed red and orange, is no longer a shield of its own. [HISWORDS:774] [HISWORDS:778] [WORDS:5]",
    "sources": {
     "HISWORDS:774": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -2025,20 +2031,16 @@
       "{\"id\": \"doc:design/concepts/Webwork/design.md:116.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"would reflect all external heat outward with a mild mirror sheen to the shield, but also reflect all internal heat inward, so the temperature slowly climbs anyway.\", \"subjects\": [\"the_ship\", \"biome_webwork\", \"technology_and_arms\"], \"about\": \"a mirror shield reflects heat outward, but inner heat slowly climbs\", \"context\": \"He was speaking of the thermal veil, a shield of the ship.\"}"
      ]
     },
-    "SHIELDS:40-44": {
-     "file": "old-designs:design/Jawa/proposals/ship_shields_deep_design.md",
+    "WORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
      "text": [
-      "| thermal-veil | v1 | There are already shield mods for this we should leverage deeply. Find them and make them compatible with our mod stack. But thermal shields could be much cheaper than kinetic shields. Perhaps shields must be tuned as to what they can resist right now, and thermal shielding research allows you to tune to heat rejection. It would reflect all external heat outward with a mild mirror sheen to the shield, but also reflect all internal heat inward, so the temperature slowly climbs anyway... but not nearly as badly as it would in an active fire/volcano. Just use power for fuel, no need to invent a new fuel consumption here. Power does the trick. All shields are modulated plasma fields configured to interact with local matter in unique ways. |",
-      "| cryo-envelope | v2→**v1** | The opposite of the thermal rejection shield: thermal absorptivity. Pulls in heat in both directions and allows the shields to start glowing with red-orange black body radiation, holding severe cold at bay. But slowly decreases the temperature within the ship... still better than the extreme cold of the night-side atmosphere. |",
-      "| particulate-screen | v1 | Light kinetic deflectors handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals. |",
-      "| ~~spore-membrane~~ | ⛔ **CUT** (was dream) | spores aren't magical, just particulates. |",
-      "| loadout-tradeoff | v1 | I think they should be the same shields, you're just installing modules to increase their switching capacity/configuration. |"
+      "> Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards"
      ]
     }
    }
   },
   {
-   "statement": "The heavy shield looks solid. It \"Resists impactors, blaster fire, and large animal assault\", costs much power when it is struck, and can overheat or even explode when it is forced down. When any shield begins to fail, the ship foresees it and calls the crew back in time to leave. (2026-09-02) [SHIELDS:45-46]",
+   "statement": "Of the old heavy shield, whose works the Concussion Shield and the Energy Shield now share, he said on 2026-09-02: it looks solid, it \"Resists impactors, blaster fire, and large animal assault\", it costs much power when it is struck, and it can overheat or even explode when it is forced down. When any shield begins to fail, the ship foresees it and calls the crew back in time to leave (2026-09-02). [SHIELDS:45-46]",
    "sources": {
     "SHIELDS:45-46": {
      "file": "old-designs:design/Jawa/proposals/ship_shields_deep_design.md",
@@ -2050,12 +2052,12 @@
    }
   },
   {
-   "statement": "The ship is to have many kinds of shields: \"Particle shields. Gas shields. Radiation shields. Force shields (kinetic). Plasma shields. There were a bunch.\" \"Some can be reclaimed modern tech, some can be sophisticated ancient designs.\" He asked for a design pass from the old notes (`./old-designs show design/Jawa/proposals/ship_shields_deep_design.md`); it is not done yet (2026-12-29). [HISWORDS:4503]",
+   "statement": "The ship has four kinds of shield: the Atmospheric Shield, the Thermal Shield, the Concussion Shield and the Energy Shield (2026-12-31). This \"reduced set\" replaces his longer list of 2026-12-29 (particle, gas, radiation, force and plasma shields). [WORDS:5]",
    "sources": {
-    "HISWORDS:4503": {
-     "file": "design/truestore/his_words/words.jsonl",
+    "WORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
      "text": [
-      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:306\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Yes, when the ship is unready and crosses at a bad spot\\nThis is part of the \\\"many kinds of shields\\\" work for the ship that we should get back to. Particle shields. Gas shields. Radiation shields. Force shields (kinetic). Plasma shields. There were a bunch. Find the old notes on shields and let's to a design pass on this. Some can be reclaimed modern tech, some can be sophisticated ancient designs.\", \"question\": \"May the storm wall force your ship down? You said the wall damages the ship \\\"if not prepared\\\" when it tries to cross into the night.\", \"picked\": [[\"Yes, when the ship is unready and crosses at a bad spot\", \"you get a landing in a storm, damaged, on ground you did not choose; you pay with a harsh surprise for a careless player. (my pick: getting ready should matter)\"]], \"options\": [[\"Yes, when the ship is unready and crosses at a bad spot\", \"you get a landing in a storm, damaged, on ground you did not choose; you pay with a harsh surprise for a careless player. (my pick: getting ready should matter)\"], [\"No, damage only\", \"you get to the place you chose every time; you pay only in hull, goods and wounds.\"]], \"subjects\": [\"the_ship\", \"the_world\"], \"about\": \"the storm wall can force an unready ship down, and the many kinds of shields need a design pass\"}"
+      "> Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards"
      ]
     }
    }
@@ -2168,6 +2170,78 @@
      "file": "/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md",
      "text": [
       "His exact words: \"Fully submerged burning items should get extinguished with a big steamy hiss event, patterned off a short circuit but for fire. Really BIG hot items like boilers, smelters, forges, etc. should actually cause a steam explosion if a huge amount of water is suddenly dumped on them. So that's a new explosive effect to add where it belongs: a Steam explosion. Same thing if water pours abundantly on lava or extremely hot rock. Search for these high-temperature, high-heat-capacity items in the game so we can mark them for this effect. Ship thrusters (why you can't move ships swiftly through ocean, that matters for how we ascend/descend into the oceans, don't want a steam explosion in our tailpipe). OTher items like open flames don't explode, they just produce massive steam then die out.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Concussion Shield, named so \"to follow canon\", is the kinetic force shield: \"shots, bullets, stones, falling wreckage, beast attacks, concussive explosions\". It is \"the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense\" (2026-12-31). [WORDS:5]",
+   "sources": {
+    "WORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
+     "text": [
+      "> Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Energy Shield is what canon calls a ray shield: \"good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield\" (2026-12-31). [WORDS:5]",
+   "sources": {
+    "WORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
+     "text": [
+      "> Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Of how the shields are built he said on 2026-09-02 that they are the same shield, with modules installed for each work. On 2026-12-31 he asked, as a hypothesis and not as a ruling, whether the Rakatan device is unusual \"because it may be Tuned rather than simply built for a single function like modern shields\". [WORDS:5]",
+   "sources": {
+    "WORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
+     "text": [
+      "> Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "At first the ship has no shield: \"initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game\" (2026-12-31). So the order may vary. [WORDS:5]",
+   "sources": {
+    "WORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
+     "text": [
+      "> Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-12-31; nothing in it is ruled): what each of the four shields stops, what it costs and how it fails, how a modern shield and the ancient one differ, and what each biome and the storm wall ask of them. `/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md`; six questions wait for him in `QUESTIONS.md` beside it. [DESIGN:1-3]",
+   "sources": {
+    "DESIGN:1-3": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md",
+     "text": [
+      "# The four shields of the Utinni",
+      "",
+      "A design, Dec 31 2026. His words are whole in `WORDS.md`. **Lines in quotes are his. Everything else is my proposal, every number is a placeholder, and nothing here was played.** Beside it: `MODERN_AND_ANCIENT.md`, `BIOMES.md`, `QUESTIONS.md`, `look.html`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Slow pressing things move through all shields\", the crew too (2026-09-02). A modern Atmospheric Shield handles air, gas and vacuum, and lets water and Jawas through. Only the ancient, Rakatan one also holds back the sea, so a clan without it still needs a sealed hull on a sea floor (card of 2026-12-31). [WORDS:7-11]",
+   "sources": {
+    "WORDS:7-11": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
+     "text": [
+      "## Dec 31 2026, 2:56 PM PST, his answer on a card",
+      "",
+      "The card: which shields hold back the sea, since his rule of Sep 2 2026 says that slow pressing things, water and crew too, move through all shields. He picked **\"Only the ancient one (Recommended)\"**. The card said: \"it makes the first ancient shield a wonder. You get: your old rule stays true for every modern shield, and the sea floor becomes a prize. You pay: a clan without one still needs a sealed hull down there.\"",
+      "",
+      "So: a modern Atmospheric Shield handles air, gas and vacuum and lets water and Jawas through. The Rakatan one also holds back the sea."
      ]
     }
    }

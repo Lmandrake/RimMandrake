@@ -62,7 +62,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The people below are under a mountain: nobody can see, strike or bombard them. DELEGATED: the Empire does not come down the shaft. [DESIGN:95-97] [DESIGN:476-477]
 - People who are left below when the ship must fly are not lost. The ship can land there again for them. [DESIGN:242-244]
 - While the cable of the ship's keel hoist hangs down the shaft, the ship cannot launch. Without the hoist a crew carries everything out by hand. [DESIGN:111-116]
-- The cold of the ice above wears a ship that has no shield against it. The shield that holds the cold is the same generator as the heavy shield against fire, and it holds one of them at a time. [DESIGN:235-238] [DESIGN:309-318]
+- The cold of the ice above wears a ship that has no shield against it. The shield that holds the cold is the Thermal Shield, which "restricts thermal flow in either direction": one shield against heat and against cold (2026-12-31). [WORDSA:5]
 
 ## What he switched off, and what stays
 
@@ -136,3 +136,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | RMLANTERN | `src/RimMandrake/LanternDeeps/Defs/ThingDefs_Items/RM_LanternstoneItems.xml` |
 | GENSTEPLA | `src/RimMandrake/LanternDeeps/Source/GenStep_LanternstoneRock.cs` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| WORDSA | `/home/mandrake/hansolo/concepts/ShipShields/WORDS.md` |

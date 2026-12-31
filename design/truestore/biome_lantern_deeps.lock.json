@@ -820,30 +820,12 @@
    }
   },
   {
-   "statement": "The cold of the ice above wears a ship that has no shield against it. The shield that holds the cold is the same generator as the heavy shield against fire, and it holds one of them at a time. [DESIGN:235-238] [DESIGN:309-318]",
+   "statement": "The cold of the ice above wears a ship that has no shield against it. The shield that holds the cold is the Thermal Shield, which \"restricts thermal flow in either direction\": one shield against heat and against cold (2026-12-31). [WORDSA:5]",
    "sources": {
-    "DESIGN:235-238": {
-     "file": "old-designs:design/concepts/LanternDeeps/design.md",
+    "WORDSA:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
      "text": [
-      "  find. A crew working the shaft head under floodlights is not.",
-      "- **The ship is set against the cold, not against them.** One shield generator holds one field at a time (his",
-      "  rulings of 2026-09-02, built in `src/RimUtinni/ShipShields/`). A ship parked at forty below wants its cryo",
-      "  envelope up; the heavy field that stops blaster fire and impacts is the same generator. Changing over is the"
-     ]
-    },
-    "DESIGN:309-318": {
-     "file": "old-designs:design/concepts/LanternDeeps/design.md",
-     "text": [
-      "**What wears on the ship.** (Owner's ruling of 2026-11-18: in 0.1.0, from what the sources already say: *\"Heat or",
-      "cold. Different kinds of shields or armor. It's in there.\"*) The Deep itself never touches the hull: the review's",
-      "own scorecard reads *\"Gravship touch: MISS... a ship cannot go down; nothing down here reaches up to it.\"* This",
-      "design does not invent a reach. What wears on the waiting ship is the host's **cold**, and the frame for it is built:",
-      "`src/RimUtinni/ShipShields/`, from his shield rulings of 2026-09-02",
-      "(`design/Jawa/proposals/ship_shields_deep_design.md`; its hazard tests and header comments were read, and nothing",
-      "here says it has passed anything). A ship sitting unshielded on a map at forty below or colder takes steady wear on",
-      "its own structures, faster after some hours, with a letter on landing and never a refusal: *\"Its hull is thick and",
-      "can take a lot of damage in most situations, so no environment is immediately lethal.\"* Every Deep host is such a",
-      "map by the injection rule; the rule's forty below is the tracker's own cold line. The answer is his **cryo"
+      "> Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards"
      ]
     }
    }

@@ -6,11 +6,11 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 
 - The Utinni is a factory ship and a wreck. The clan restores it by "finding the wrecked machine factory pieces to restore the factory ship utinni". [OWNER:13403]
 - "the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones." (Card of 2026-12-25) [HISWORDS:4266]
-- The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1988-1997]
+- The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1991-2000]
 - Perhaps the clan also adds "some extra ancient guns and shields and other systems that may not have originally been there". [OWNER:13403]
 - The pieces are "Not held by random settlements. More like ancient ruins." [OWNER:13403]
 - The clan found it as "an ancient vessel rusting" in a Hutt scrap yard. They came to strip it: "No, the ship woke by itself". The Hutts call it stolen. (Card of 2026-12-26) [OWNER:13246] [HISWORDS:4397]
-- Its old masters called it the Cradle, "Kolyska in their long dead tongue". The Narrator knows that name. [CANON:1835-1844]
+- Its old masters called it the Cradle, "Kolyska in their long dead tongue". The Narrator knows that name. [CANON:1838-1847]
 - To the Rakatans it is one of their colonizer ships. A woken war child, once he can be spoken with, asks "why are you flying around one of our ancient colonizer ships?" The original makers would say: "Thieves who have stolen our vessel, surrender as slaves or be destroyed." [SAID:1636]
 - The woken war children come back at last to take the Utinni "as a vestige of their former power in this new world", with the Helix as temporary allies. It is a four-way conflict, and it comes after the Rust Cathedral has learned to talk through the Utinni. `deep_history.md`, "The Reclamation", has the whole. [SAID:1638] [SAID:1640] [SAID:1642]
 - In that battle "The ship & Archon are essentially "on the same side"". The two allies fall out over the truth that Archon tells, and that "saves the ship and gives it a chance to escape properly". (Card of 2026-12-26) [RECL:7]
@@ -18,7 +18,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - He also called it a "factory ship" and one of the "ancient colonizer ships" (2026-12-24). No words of his say that this ship made this world, so no page and no build says it. [OWNER:13403] [SAID:1636]
 - BUILT: in play the ship's name is The Utinni. The Narrator's lines still say Kolyska, and the clan's creed still says the Cradle. [SHIP:11-14]
 - PROPOSED: the Jawa name it The Utinni the moment they take it, the cry raised when salvage is found, and the Narrator is the one voice aboard that still says Kolyska. [SHIP:7-14]
-- BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:62-66] [CANON:107]
+- BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:62-66] [CANON:110]
 - PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:65-66]
 
 ## The mind
@@ -26,11 +26,11 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The founders imprinted a Jawa mind on "a truly ancient persona core" and installed it aboard. [SWORDS:48-52]
 - A persona core is not a mind. It is a house for minds, by the way the Rakata built. That is why one core can hold nine gods and a remnant. (Card of 2026-09-04) [REINT:646-653] [MINDS:87-92]
 - They brought it "To see what still works": "working parts sell for more than scrap. They plug in a cheap core to test the systems, and the whole ship answers." (Card of 2026-12-27; the words are the card's.) PROPOSED (an agent's guess): it was cheap to them because they did not know what they held. [HISWORDS:4424]
-- "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1957-1963]
-- The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1835-1840]
+- "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1960-1966]
+- The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1838-1843]
 - There are no ghosts aboard. A dead crew member stays gone. (His pick of a card option, 2026-12-26) [HISWORDS:4389]
 - The ship can "feel" (receive) the old Rakatan transponder, on frequencies no longer used. That is how the ship alone knows of the mind under the Rust Cathedral. [SHIP:56-61]
-- The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2213-2218]
+- The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2216-2221]
 - PROPOSED: the clan got the core in trade, the core is Rakatan, and the Jawa mind was put on it so that it would obey Jawa. [SHIP:18-22]
 - PROPOSED: a talk with the ship is a talk with whoever answered; ask twice and another god may answer. "The Cradle-Mind" is the crew's name for the thing in the walls. [SHIP:35-41]
 - PROPOSED: each god wants to grow into the ship as his own body: one hull, nine claimants. [SHIP:44-45]
@@ -52,7 +52,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 
 ## The factory, its pieces and their repair
 
-- The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2145-2147]
+- The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2148-2150]
 - To repair broken machinery "to its glory" is "MUCH easier than building from scratch, and about all the Jawa can do". [OWNER:10289]
 - A machine is found, brought to a safe place, studied, and then repaired in steps: wrecked, kludged, refurbished. Original is never reached again. [OWNER:10296]
 - Refurbishment needs Ancient Components, "a truly scarce and valuable resource", and the technology from the ship. By hand at first; later, through the emitters, the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283] [WARWORDS:86]
@@ -60,8 +60,8 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - Wrecked machine versions of ancient factories can be taken from the Rust Cathedral and put on the ship, as rare valuables, at the risk of angering the Hum. [SAID:1277]
 - The ship "only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair." The words of 2026-12-24 add systems that were perhaps not there at first. The ship mends those of the makers and leaves modern ones to the crew. Whether it wants them is open. [OWNER:140] [OWNER:13403] [ANSWERS:12-13]
 - The factory ship can perhaps forge some of the great metals itself. [OWNER:252]
-- The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." The great parts come in any order: "Works in order, great parts free". [CANON:2150-2152] [ANSWERS:11]
-- The list and its order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. An agent wrote it, and he said: "This is suggested to be the order that the Urns reveal things to the ship, so that we can have a predictable playthrough to plan. Looks ok to me, TBD for playtesting later. We can add other machines too, and of course the players can find others in the ruins." (2026-12-29) [HISWORDS:4488] [CANON:2153-2154]
+- The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." The great parts come in any order: "Works in order, great parts free". [CANON:2153-2155] [ANSWERS:11]
+- The list and its order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. An agent wrote it, and he said: "This is suggested to be the order that the Urns reveal things to the ship, so that we can have a predictable playthrough to plan. Looks ok to me, TBD for playtesting later. We can add other machines too, and of course the players can find others in the ruins." (2026-12-29) [HISWORDS:4488] [CANON:2156-2157]
 - There are two kinds of great part: "Big modern stuff taken from modern Star Wars races, and big ancient stuff earned and restored." The furnace and the hiding device that an agent proposed are out: "I cannot accept either of the two proposed". (Card of the evening of 2026-12-26) [ANSWERS:19]
 - Old hull is treasure: "finding ancient ruins allows disassembly and restoration into the Utinni's hull as a major treasure type in the game." Until then "the ship's repair can be crafted at first as a make-shift stop-gap". (The same evening) [ANSWERS:17]
 - Three modern great parts are kept: a tractor beam from a Star Destroyer, a planetary ion cannon and a carbon freezing chamber. The tractor beam works on the ground: "Ship targets anywhere else in the tile map and pulls a chunk of the surface to fly up into the air and be hurled off-map entirely." The ion cannon "causes the crash as indicated and immediately raises Imperial heat to max." Such a crash is the same kind of fall that starts the campaign quest The Claim (`the_story.md`, "Quests"). The chamber "was always intended to include in Cold Storage mod." A droid foundry "should not be included for the player." (Card of the evening of 2026-12-26) [ANSWERS:27] [HISWORDS:4442]
@@ -105,8 +105,8 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 
 ## What the ship remembers
 
-- The ship is "a temple remembering when it was whole". The crew learn the ancient story from the ship as events unfold. [CANON:1957-1963]
-- The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it ("much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2123-2134]
+- The ship is "a temple remembering when it was whole". The crew learn the ancient story from the ship as events unfold. [CANON:1960-1966]
+- The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it ("much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2126-2137]
 - The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]
 - When an old piece comes aboard, the Narrator gives "A feeling, a habit, the facts of what this is, and warnings of how it might go wrong." (Card of the evening of 2026-12-26) Nobody writes an event of the ship's past for it. [ANSWERS:21-22] [OWNER:13403]
 - PROPOSED (a written default that was not put to him): a memory, when it returns, is a page in a book with torn edges and no count, and no sealed part of the hull opens with it. [SWORDS:149-151]
@@ -162,10 +162,10 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The ship needs powerful coolers. Coolers are a common technology, found in many places and in the Jawa's own scrapper craft. [SAID:1087]
 - The starting ship carries one anticraft caster, disconnected: a bizarre weapon to show, and part of the first challenge. [OLDLEDGER:2885]
 - Laser weapons are the ship's own: "custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files." [LASERS:6-9]
-- The ship's light shield handles "wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals", and it protects the crew inside its bubble too. "Slow pressing things move through all shields", so no shield "holds out water". (2026-09-02; card of 2026-11-20) [HISWORDS:706]
-- One shield does several works, by the modules in it. Tuned against heat it throws the heat from outside back with a mirror sheen, but keeps the inner heat in, so the ship slowly warms. Tuned against cold it glows red and orange and "slowly decreases the temperature within the ship". (2026-09-02) [HISWORDS:774] [HISWORDS:778] [SHIELDS:40-44]
-- The heavy shield looks solid. It "Resists impactors, blaster fire, and large animal assault", costs much power when it is struck, and can overheat or even explode when it is forced down. When any shield begins to fail, the ship foresees it and calls the crew back in time to leave. (2026-09-02) [SHIELDS:45-46]
-- The ship is to have many kinds of shields: "Particle shields. Gas shields. Radiation shields. Force shields (kinetic). Plasma shields. There were a bunch." "Some can be reclaimed modern tech, some can be sophisticated ancient designs." He asked for a design pass from the old notes (`./old-designs show design/Jawa/proposals/ship_shields_deep_design.md`); it is not done yet (2026-12-29). [HISWORDS:4503]
+- The Atmospheric Shield is the old light shield, the particle shield ("Particle isn't a great name: Particulate is better") and the gas shield merged into one. It works "Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out", and it is for the places with "poisonous gas issues, radiation, foul air" and for vacuum (2026-12-31). Of the light shield he said on 2026-09-02 that it handles "wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals"; it protects the crew inside its bubble too (card of 2026-11-20). [HISWORDS:706] [WORDS:5]
+- The Thermal Shield is the shield against heat and the shield against cold merged into one: it "restricts thermal flow in either direction", and "mirror shield remains the description". It is "a mirror-like shield good against fire, extremely hot environments like the Scald" (2026-12-31). The mirror throws the heat from outside back but keeps the inner heat in, so the ship slowly warms (2026-09-02). The tuning against cold of 2026-09-02, which glowed red and orange, is no longer a shield of its own. [HISWORDS:774] [HISWORDS:778] [WORDS:5]
+- Of the old heavy shield, whose works the Concussion Shield and the Energy Shield now share, he said on 2026-09-02: it looks solid, it "Resists impactors, blaster fire, and large animal assault", it costs much power when it is struck, and it can overheat or even explode when it is forced down. When any shield begins to fail, the ship foresees it and calls the crew back in time to leave (2026-09-02). [SHIELDS:45-46]
+- The ship has four kinds of shield: the Atmospheric Shield, the Thermal Shield, the Concussion Shield and the Energy Shield (2026-12-31). This "reduced set" replaces his longer list of 2026-12-29 (particle, gas, radiation, force and plasma shields). [WORDS:5]
 - Holograms aboard the ship can deceive boarders: "I super like this when the Jawa turn their newfound technological prowess to their normal pursuits." (2026-09-02) [TRIAGE:28-39]
 - An ancient Rakatan hyperdrive "that will fit the Utinni" lies in the War Lab. [OWNER:410]
 - When the Narrator is heard aloud, his voice is "Dry, exact, and old". [SHIPSTORYANSWERS:13]
@@ -174,6 +174,12 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - PROPOSED: salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:53]
 - In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:136] [BIOMES:145] [HISWORDS:3116]
 - Hot ship thrusters meeting the ocean at speed risk a steam explosion. Sea ascent and descent are slow enough to account for that risk. [STEAM:3]
+- The Concussion Shield, named so "to follow canon", is the kinetic force shield: "shots, bullets, stones, falling wreckage, beast attacks, concussive explosions". It is "the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense" (2026-12-31). [WORDS:5]
+- The Energy Shield is what canon calls a ray shield: "good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield" (2026-12-31). [WORDS:5]
+- Of how the shields are built he said on 2026-09-02 that they are the same shield, with modules installed for each work. On 2026-12-31 he asked, as a hypothesis and not as a ruling, whether the Rakatan device is unusual "because it may be Tuned rather than simply built for a single function like modern shields". [WORDS:5]
+- At first the ship has no shield: "initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game" (2026-12-31). So the order may vary. [WORDS:5]
+- PROPOSED (the design of 2026-12-31; nothing in it is ruled): what each of the four shields stops, what it costs and how it fails, how a modern shield and the ancient one differ, and what each biome and the storm wall ask of them. `/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md`; six questions wait for him in `QUESTIONS.md` beside it. [DESIGN:1-3]
+- "Slow pressing things move through all shields", the crew too (2026-09-02). A modern Atmospheric Shield handles air, gas and vacuum, and lets water and Jawas through. Only the ancient, Rakatan one also holds back the sea, so a clan without it still needs a sealed hull on a sea floor (card of 2026-12-31). [WORDS:7-11]
 
 ## The sister ship
 
@@ -219,3 +225,5 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | SHIELDS | `old-designs:design/Jawa/proposals/ship_shields_deep_design.md` |
 | TRIAGE | `old-designs:design/Jawa/proposals/sw_mod_concepts_triage.md` |
 | STEAM | `/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/ShipShields/WORDS.md` |
+| DESIGN | `/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md` |

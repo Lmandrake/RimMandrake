@@ -146,14 +146,16 @@
    }
   },
   {
-   "statement": "No shield holds out water: slow, pressing things pass through every shield. [WORDS:17-19]",
+   "statement": "\"Slow pressing things move through all shields\", the crew too (2026-09-02). A modern Atmospheric Shield handles air, gas and vacuum, and lets water and Jawas through. Only the ancient, Rakatan one also holds back the sea, so a clan without it still needs a sealed hull on a sea floor (card of 2026-12-31). [WORDSA:7-11]",
    "sources": {
-    "WORDS:17-19": {
-     "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md",
+    "WORDSA:7-11": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/WORDS.md",
      "text": [
-      "- 2026-09-02, on shields and water (`design.md`): \"Slow pressing things move through all shields is",
-      "  long-standing canon, including the crew. This is why nothing 'holds out water,' it just doesn't work that",
-      "  way.\""
+      "## Dec 31 2026, 2:56 PM PST, his answer on a card",
+      "",
+      "The card: which shields hold back the sea, since his rule of Sep 2 2026 says that slow pressing things, water and crew too, move through all shields. He picked **\"Only the ancient one (Recommended)\"**. The card said: \"it makes the first ancient shield a wonder. You get: your old rule stays true for every modern shield, and the sea floor becomes a prize. You pay: a clan without one still needs a sealed hull down there.\"",
+      "",
+      "So: a modern Atmospheric Shield handles air, gas and vacuum and lets water and Jawas through. The Rakatan one also holds back the sea."
      ]
     }
    }
