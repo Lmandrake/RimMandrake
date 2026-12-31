@@ -182,5 +182,13 @@ class HairUnderHats(unittest.TestCase):
             xs = np.flatnonzero(on.any(0)); top = np.argmax(on, 0); self.assertLess(left[top[xs[0]] + 6:, :xs[0]].sum() + left[top[xs[-1]] + 6:, xs[-1] + 1:].sum(), 40, (c, n, v, "beside it"))
         self.assertGreater(before, 5000)
 
+    def test_no_skin_shows_between_the_hair_and_the_cowl_from_the_side(self):
+        """The film of Dec 30 2026: a thin wedge of skin showed between the mane and the cowl. The cowl lies under the head from the side, so the hair goes on down over the skull."""
+        import rakatan
+        cowl = H.SRC / "RimStarWars/Garments/Textures/Things/Pawn/Humanlike/Apparel/RSW_RakatanCowl/RSW_RakatanCowl_Thin_east.png"; head = rakatan.masks("east")["head"][:512]
+        hairs = rakatan_hair(); names = sorted(hairs)
+        for n, im in zip(names, H.pressed([(hairs[n], [cowl], "east", 4) for n in names])):
+            self.assertLess((alpha(f"{hairs[n]}_east.png") & ~(im[..., 3] > 128) & head).sum(), 40, n)
+
 
 if __name__ == "__main__": unittest.main()

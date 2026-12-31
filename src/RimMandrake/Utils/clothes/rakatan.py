@@ -516,6 +516,9 @@ def fitted(piece, v, get):
     if k.get("head") and not k.get("hair"):                                       # no thin line of skin at the edge of what lies close to the skull
         im = Image.fromarray(np.where(N.binary_fill_holes(np.asarray(im)[..., 3] > 200)[..., None] & (np.asarray(im)[..., 3:] > 200), np.asarray(im) | np.array([0, 0, 0, 255], np.uint8), np.asarray(im)), "RGBA")
     if k.get("head"): return im.crop((0, 0, 512, 512))
+    if piece == "tall_collar" and v == "north":                                  # from behind one eye on its stalk came out beside it when the head turned a little (the film of Dec 30 2026):
+        y, x = np.mgrid[0:H, 0:W].astype(float); wide = 1 + .25 * np.clip((400 - y) / 100, 0, 1); p = pre(im)      # up to the rows of the stalks it spreads a quarter wider
+        im = unpre(np.dstack([N.map_coordinates(p[..., i], (y, 256 + (x - 256) / wide), order=1, mode="constant") for i in range(4)]))
     out = unpre(off_body(pre(im), v)); return without_far_rim(out) if piece == "cowl" and v == "north" else out
 
 

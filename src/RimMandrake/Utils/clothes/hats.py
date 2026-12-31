@@ -217,12 +217,42 @@ def any_man(v):
 def over_the_ears(ims):
     """A helmet that shuts the head in, from the front and from behind as wide as their ears: beside the marine helmet a strip of ear and cheek stood out. -> the changed views."""
     if any_man("south") is None: return {}
-    two = {v: ims[v] for v in ("south", "north")}; new = on_broad(two, any_man, {}) or {}; return {v: im for v, im in new.items() if leak({v: two[v]}, any_man)[v] >= ENOUGH}
+    two = {v: ims[v] for v in ("south", "north")}; new = on_broad(two, any_man, {}) or {}; out = {v: im for v, im in new.items() if leak({v: two[v]}, any_man)[v] >= ENOUGH}
+    for v in two:                                                              # and over the ear that one of them still shows: a small swelling there alone
+        if (k := ear_swell(out.get(v, two[v]), v)) is not None: out[v] = swollen(out.get(v, two[v]), k)
+    return out
+
+
+EARS = 240, 330                                                                # the rows of the ears on a painted head
+SWELL = 10                                                                     # so far a helmet may swell over one ear; farther out it were a barrel
+
+
+@lru_cache(maxsize=None)
+def every_man(v):
+    """What any painted head of a man or a woman covers."""
+    return np.any([np.asarray(Image.open(f).convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128 for f in sorted(PEOPLE.glob(f"*/head_{v}.png")) if f.parent.name[:-1] in ("Man", "Woman")], 0)
+
+
+def ear_swell(im, v):
+    """-> for each row and side how much wider the helmet must be there to hide every ear, or None."""
+    on = np.asarray(im)[..., 3] > 128; row = np.arange(S); out = []
+    for a, b in zip(sides(on, v), sides(every_man(v), v)):
+        e = np.where((row >= EARS[0]) & (row <= EARS[1]) & (a > 0) & (b > 0), np.clip(b - a, 0, None), 0).astype(float); e = np.where(e > SWELL, 0, e)
+        grow = N.gaussian_filter1d(N.maximum_filter1d(e, 21), 6); out.append(np.where(a > 0, 1 + np.where(grow > .25, grow + 1, 0) / np.maximum(a, 1), 1.))
+    return out if max(k.max() for k in out) > 1.001 else None
+
+
+def swollen(im, k):
+    y, x = grid(); wide = np.where(x < 256, k[0][:, None], k[1][:, None])      # each side from the middle
+    return remap(im, y, np.clip(256 + (x - 256) / wide, 0, S - 1))
 
 
 def ears_like(ims, m, v):
     """The mask of what the dye takes, moved as over_the_ears moves its picture."""
-    big = m.convert("RGB").resize((S, S), Image.LANCZOS); a = np.dstack([np.asarray(big), np.asarray(ims[v])[..., 3]]); return on_broad({v: Image.fromarray(a, "RGBA")}, any_man, {})[v].convert("RGB").resize(m.size, Image.LANCZOS)
+    big = m.convert("RGB").resize((S, S), Image.LANCZOS); a = Image.fromarray(np.dstack([np.asarray(big), np.asarray(ims[v])[..., 3]]), "RGBA"); two = {v: ims[v]}
+    moved = (on_broad(two, any_man, {}) or two)[v] if leak(two, any_man)[v] >= ENOUGH else ims[v]; wide = (on_broad({v: a}, any_man, {}) or {v: a})[v] if moved is not ims[v] else a
+    if (k := ear_swell(moved, v)) is not None: wide = swollen(wide, k)
+    return wide.convert("RGB").resize(m.size, Image.LANCZOS)
 
 
 def on_broad(ims, broad_head=broad_head, JAW=JAW):

@@ -102,8 +102,10 @@ namespace RimMandrake.PaintedClothes
         public struct Cloth { public Picture Image; public float Wide, Ahead, Down; public bool Over; public Cloth(Picture image, float wide, float ahead, float down, bool over) { Image = image; Wide = wide; Ahead = ahead; Down = down; Over = over; } }
 
         private const int Behind = 44;
+        private const int Into = 30;                                 // a cloth under the head: its far rim is so far above the place where the head ends
 
-        // From the side and from behind: in each column the hair ends where the cloth begins; beside the cloth, where its nearest column begins.
+        // From the side and from behind: in each column the hair ends where the cloth begins; beside the cloth, where its nearest column begins. A cloth under the head (from the
+        // side, the cowl) has the skull over it below its upper edge: the hair goes on down over it, or a wedge of skin showed between hair and cloth.
         public static Picture Tucked(Picture hair, Cloth[] cloths, float wide = 1f, float high = 1f)
         {
             var top = new int[Canvas]; for (int x = 0; x < Canvas; x++) top[x] = Canvas;
@@ -124,6 +126,7 @@ namespace RimMandrake.PaintedClothes
                 }
                 if (first < 0) continue;
                 if (c.Over) for (int x = first; x <= last; x++) from[x] += Math.Max(0, Math.Min(Behind, Math.Min(until[Math.Max(first, x - 12)], until[Math.Min(last, x + 12)]) - from[x] - 12));
+                else for (int x = first; x <= last; x++) if (from[x] < Canvas) from[x] += Math.Max(0, Math.Min(Into, until[x] - from[x] - 12));
                 for (int x = 0; x < Canvas; x++) top[x] = Math.Min(top[x], from[Math.Max(first, Math.Min(last, x))]);
             }
             var made = new Picture(hair.W, hair.H, (byte[])hair.Rgba.Clone());

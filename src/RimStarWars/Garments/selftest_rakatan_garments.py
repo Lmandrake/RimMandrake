@@ -80,6 +80,14 @@ check("hair goes into the tall collar and the cowl", {n for n in defs if "TucksH
 cowl = np.asarray(Image.open(HERE / "Textures/Things/Pawn/Humanlike/Apparel/RSW_RakatanCowl/RSW_RakatanCowl_Thin_north.png").convert("RGBA").resize((512, 512)))[..., 3] > 128; edge = np.argmax(cowl, 0)
 check("from behind the head comes up out of the cowl: only the near rim, lower in the middle than at its sides", edge[256] > edge[212] + 6 and edge[256] > edge[300] + 6, (int(edge[212]), int(edge[256]), int(edge[300])))
 
+sys.path.insert(0, str(SRC / "RimMandrake/Utils/clothes")); import rakatan                  # its measure of where the game shows head and body
+eyes = rakatan.masks("north")["head"]
+worn = np.asarray(rakatan.on_body(Image.open(HERE / "Textures/Things/Pawn/Humanlike/Apparel/RSW_RakatanTallCollar/RSW_RakatanTallCollar_Thin_north.png").convert("RGBA"), "north"))[..., 3] > 128
+half = lambda q, y: (256 - np.flatnonzero(q[y])[0], np.flatnonzero(q[y])[-1] - 256)
+TURN = 14                                                                                      # columns: in the film of Dec 30 2026 the faces mod turned the head so that one eye came out
+spare = min(min(half(worn, y)) - max(half(eyes, y)) for y in range(248, 297, 4))              # the rows of the eye stalks
+check("from behind the tall collar hides both eyes, the head turned a little", spare >= TURN, int(spare))
+
 tags = set().union(*(of(d, "tags") for d in defs.values())); asked = {}
 for f in (HERE / "Patches/RSW_ForsakenDress.xml", SRC / "RimUtinni/UtinniPatches/Patches/AncientsWearForsakenDress.xml"):
     for op in ET.parse(f).getroot():

@@ -210,6 +210,23 @@ class ABroadHead(unittest.TestCase):
             if not refit.there(refit.GAME, f"RM_PaintedClothes/{refit.SLIM}/{p}_south"): continue
             ims = {v: refit.get(refit.GAME, f"RM_PaintedClothes/{refit.SLIM}/{p}_{v}") for v in ("south", "north")}; self.assertLess(max(hats.leak(ims, hats.any_man).values()), hats.ENOUGH, p)
 
+    def test_no_single_woman_or_man_shows_an_ear_beside_a_closed_helmet(self):
+        """Film of Dec 30 2026: the helmet covered what one in five painted heads cover, and one woman's ears still stood out beside it. UNMEASURED where the mod Faces has no copy."""
+        import numpy as np
+        heads = {(f.parent.name, v): np.asarray(Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128 for v in ("south", "north")
+                 for f in sorted(hats.PEOPLE.glob(f"*/head_{v}.png")) if f.parent.name[:-1] in ("Man", "Woman")}
+        if not heads: self.skipTest("UNMEASURED: no painted heads on this machine")
+        row = np.arange(512); wrong = {}
+        for p in hats.GLASS:
+            if not refit.there(refit.GAME, f"RM_PaintedClothes/{refit.SLIM}/{p}_south"): continue
+            for v in ("south", "north"):
+                on = np.asarray(refit.get(refit.GAME, f"RM_PaintedClothes/{refit.SLIM}/{p}_{v}"))[..., 3] > 128
+                for (who, view), head in heads.items():
+                    if view != v: continue
+                    out = sum(int(np.where((row >= 240) & (row <= 330) & (b > 0), np.clip(b - np.maximum(a, 0) - 1, 0, None), 0).sum()) for a, b in zip(hats.sides(on, v), hats.sides(head, v)))
+                    if out >= 5: wrong[p.split("/")[-1], v, who] = out
+        self.assertEqual(wrong, {})
+
     def test_a_picture_for_a_broad_head_leaves_the_eyes_free(self):
         for path in hats.BARS: on = hat("OnHighBrows/", path, "south"); self.assertEqual((on[212:235, 200:230] | on[212:235, 282:312]).sum() if "LightBattle" not in path else 0, 0, path)
 

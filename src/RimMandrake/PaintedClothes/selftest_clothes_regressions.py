@@ -803,6 +803,15 @@ static class Test
         self.assertGreater(seen, 30)
         self.assertEqual(wrong, [])
 
+    def test_the_front_of_the_plain_shirt_does_not_stand_off_a_thick_neck(self):
+        """Film of Dec 30 2026: from the side the plain shirt's neckline rose again before the throat of a Gamorrean, to a tip that stood off his neck."""
+        import numpy as np
+        for body in ("Fat", "Hulk"):
+            path = Path(__file__).parent / f"Textures/RM_PaintedClothes/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_{body}_east.png"
+            on = np.asarray(Image.open(path).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
+            front = int(np.flatnonzero(on.any(0))[-1]); top = np.argmax(on, 0)[front - 75:front - 3]
+            self.assertLessEqual(int((np.maximum.accumulate(top) - top).max()), 4, body)
+
     def test_the_neck_of_the_painted_hulk_stands_in_his_collars(self):
         """The far rim of a deep collar lies behind his neck, the near rim before it; a low neckline goes up to his neck from the side and nothing hangs over the edge that it had."""
         import numpy as np

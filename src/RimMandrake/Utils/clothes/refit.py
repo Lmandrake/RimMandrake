@@ -270,6 +270,21 @@ def collar_tip():
             a[beyond] = 0; yield GAME, path, Image.fromarray(a, "RGBA")
 
 
+def collar_front():
+    """From the side the neckline of the plain shirt rose again before a thick neck, to a tip that stood off the throat of a Gamorrean (the film of Dec 30 2026). Its front falls away from
+    the slit to the chest; the cloth below it is drawn down with it."""
+    for b in ("Fat", "Hulk"):
+        path = f"RM_PaintedClothes/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_{b}_east"
+        if not there(GAME, path): continue
+        im = get(GAME, path); on = np.asarray(im)[..., 3] > 128; front = int(np.flatnonzero(on.any(0))[-1]); x0 = front - 70; top = np.where(on.any(0), np.argmax(on, 0), S - 1).astype(float)
+        if (np.maximum.accumulate(top[x0 - 5:front - 3]) - top[x0 - 5:front - 3]).max() <= 4: continue                                              # done before
+        x = np.arange(S); first = top[x0:x0 + 12].max(); down = np.where(x > x0, np.clip(first + .5 * (x - x0) - top, 0, None), 0.); down = N.gaussian_filter1d(down, 3); down[front + 1:] = down[front]
+        y = np.arange(S, dtype=float); Y, X = np.mgrid[0:S, 0:S].astype(float); out = np.empty((S, S))
+        for c in range(S):                                                       # the cloth at the top edge goes down so far, and less the farther below it
+            t = np.clip((y - top[c]) / 80, 0, 1); out[:, c] = np.interp(y, np.maximum.accumulate(y + down[c] * (1 - t * t * (3 - 2 * t))), y)
+        yield GAME, path, edge(remap(im, out, X))
+
+
 def tip(on):
     """What stands out before the front line of a shirt, from the end of its neckline to its second button, narrower than 40 rows."""
     front = np.where(on.any(1), S - 1 - np.argmax(on[:, ::-1], 1), 0).astype(float); rows = np.flatnonzero(on.any(1)); neck = rows[0] + int(np.argmax(front[rows[0]:rows[0] + 90] > front[rows[0]:rows[0] + 90].max() - 24))
@@ -416,7 +431,7 @@ def weapons():
         o = Image.new("RGBA", (S, S)); o.alpha_composite(new, ((b[0] + b[2] - new.width) // 2, max(0, (b[1] + b[3] - new.height) // 2))); yield "Armoury", path, o
 
 
-ALL = (hats, cloaks, eltex_robe, straps, gaunt, collar_tip, under_chin, pack, ground, armholes, belly, snug, weapons)
+ALL = (hats, cloaks, eltex_robe, straps, gaunt, collar_tip, collar_front, under_chin, pack, ground, armholes, belly, snug, weapons)
 
 
 def pictures(only=()):
