@@ -107,6 +107,11 @@ namespace RimMandrake.Biomes
         // day and night side for sure."): solid rocks in the light of the sun. Off: the icons of the game. Looks only. At once.
         public static bool worldAsteroids = true;
 
+        // THE BELT (RM_WorldBelt.cs, the user, 2026-12-31: "There need to be WAY more asteroids as well in their own rough ring orbiting the terminator"): rubble
+        // round the asteroids that one can fly to. Scenery. Off: no rubble. Density: how much of it, 1 = as shipped. At once. RimWorld 1.7 only.
+        public static bool asteroidBelt = true;
+        public static float asteroidBeltDensity = 1f;
+
         // SEA FACES (RM_WorldTerrainShader): each sea shows the face he picked on 2026-10-24. RimWorld 1.7's own ocean shader mixes
         // every sea of -320 m and deeper to one flat navy, and all four lie at -350 m. Looks only. Applies at once.
         public static bool worldSeaFaces = true;
@@ -174,6 +179,8 @@ namespace RimMandrake.Biomes
             worldEffectStrength = 1f;
             worldSettlements = true;
             worldAsteroids = true;
+            asteroidBelt = true;
+            asteroidBeltDensity = 1f;
             worldSeaFaces = true;
             worldBiomeDecals = true;
             worldSoftHills = true;
@@ -231,6 +238,8 @@ namespace RimMandrake.Biomes
             Scribe_Values.Look(ref worldEffectStrength, "worldEffectStrength", 1f);
             Scribe_Values.Look(ref worldSettlements, "worldSettlements", true);
             Scribe_Values.Look(ref worldAsteroids, "worldAsteroids", true);
+            Scribe_Values.Look(ref asteroidBelt, "asteroidBelt", true);
+            Scribe_Values.Look(ref asteroidBeltDensity, "asteroidBeltDensity", 1f);
             Scribe_Values.Look(ref worldSeaFaces, "worldSeaFaces", true);
             Scribe_Values.Look(ref worldBiomeDecals, "worldBiomeDecals", true);
             Scribe_Values.Look(ref worldSoftHills, "worldSoftHills", true);
@@ -576,6 +585,14 @@ namespace RimMandrake.Biomes
                     + "wherever you look, and the shadow of the planet falls on those behind it. The stone and the ore in it show what can be mined there. One that "
                     + "belongs to a quest carries a small blinking lamp.\n\nLooks only: you choose and visit them as before. Off: the icons of the game. Default: on. "
                     + "Takes effect at once. Needs RimWorld 1.7.");
+                list.CheckboxLabeled("Planet: a belt of rubble round the edge of day [now]", ref RM_BiomesSettings.asteroidBelt,
+                    "On the world map, thousands of broken rocks, gravel and dust drift in a rough ring over the line between day and night, with knots and gaps. The "
+                    + "large rocks among them, which stand still, are the asteroids that you can choose and fly to.\n\nLooks only: the rubble cannot be chosen, mined or "
+                    + "struck. While you look at the ground it is faint. A planet whose sun moves has no belt. Default: on. Takes effect at once. Needs RimWorld 1.7.");
+                if (RM_BiomesSettings.asteroidBelt)
+                    RM_BiomesSettings.asteroidBeltDensity = Mathf.Round(list.SliderLabeled("    Rubble in the belt: "
+                        + RM_BiomesSettings.asteroidBeltDensity.ToStringPercent() + " (default 100%)", RM_BiomesSettings.asteroidBeltDensity, 0.2f, 2f, 0.5f,
+                        "How many rocks, how much gravel and how much dust the belt has. 100% is about 8,000 rocks and 14,000 pieces of gravel. Takes effect at once.") * 10f) / 10f;
                 RM_WorldEffects.SettingsRows(list);
                 list.CheckboxLabeled("Planet: biome decals [now]", ref RM_BiomesSettings.worldBiomeDecals,
                     "On the world map, flat land carries two or three small drawn marks per tile (dunes, shrubs, stones... "

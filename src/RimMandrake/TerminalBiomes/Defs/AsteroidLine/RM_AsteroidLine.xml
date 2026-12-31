@@ -16,6 +16,30 @@
       <li><longitude>-58</longitude><latitude>-22</latitude></li>    <!-- on the way from the line down to the Forge -->
       <li><longitude>138</longitude><latitude>24</latitude></li>     <!-- thrown out over the night side -->
     </strays>
+    <!-- The rubble round the 40: scenery, drawn by RM_WorldBelt.cs, laid out by RM_AsteroidBeltKernel.cs. Page: belt.md beside design.md. Lengths are in units of
+         the world: the planet has a radius of 100, the 40 stand at 130 and are 4.2 to 6.4 large, the broken rings begin at 146. -->
+    <belt>
+      <seed>2026</seed>
+      <middle>130.5</middle>
+      <wide>6</wide>                                  <!-- outward and inward, where the belt is widest -->
+      <high>8.5</high>                                    <!-- toward the sun and away from it -->
+      <clumps>14</clumps>
+      <gaps>7</gaps>
+      <rocks>8000</rocks>
+      <rockLeast>0.32</rockLeast>
+      <rockMost>2.9</rockMost>                          <!-- under the smallest asteroid that one can fly to -->
+      <rockPower>1.4</rockPower>
+      <gravel>14000</gravel>
+      <gravelLeast>0.09</gravelLeast>
+      <gravelMost>0.32</gravelMost>
+      <dust>620</dust>
+      <dustLeast>3.5</dustLeast>
+      <dustMost>10</dustMost>
+      <dustThick>0.24</dustThick>                       <!-- how much one cloud of dust covers -->
+      <stone>(0.44, 0.41, 0.38)</stone>
+      <turnsInTwoHours>1</turnsInTwoHours>              <!-- of the real clock: the rubble drifts along the ring. A whole number, or it jumps when the clock starts again -->
+      <shapes><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></shapes>
+    </belt>
     <inLine>It stands in the old line along the edge of day. One side is always lit, the other always dark.</inLine>
     <outInSun>It has left the old line. The sun never sets on it.</outInSun>
     <outInDark>It has left the old line. No sun ever reaches it.</outInDark>

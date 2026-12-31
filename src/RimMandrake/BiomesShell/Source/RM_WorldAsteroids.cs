@@ -44,6 +44,7 @@ namespace RimMandrake.Biomes
         public static float leastPixels = 11.5f;                       // it is never drawn smaller than this, half its width, in points of the interface
         public static float mostPixels = 20f;                         // from the ground, where an asteroid is only a faint mark: half its width
         public static float leastClick = 15f;                         // half the width of the place that the mouse finds: that of a small icon of the game
+        public static float markDay = 0.10f, markNight = 0.95f;       // among the rubble of the belt each has a thin light in the colour of its ore: seen from its day side, from its night side
         public static float turnSeconds = 420f;                       // one that has left the line turns once in this time
         public static int queue = 3705;                               // over the rings (3545) and the clouds of the game (3700): they lie far under an asteroid
 
@@ -75,6 +76,7 @@ namespace RimMandrake.Biomes
         static int underFrame = -1;
         static float frameMs;
         static string state = "never drawn", sheets = "";
+        static Texture2D shapeSheet, groundSheet;
 
         static readonly List<Vector3> V = new List<Vector3>();
         static readonly List<Color> C = new List<Color>();
@@ -162,14 +164,22 @@ namespace RimMandrake.Biomes
             return t;
         }
 
+        /// <summary>Gives a material of the rock shader the two sheets. The belt of RM_WorldBelt.cs wears the same ones.</summary>
+        internal static void Dress(Material m)
+        {
+            if (shapeSheet == null) shapeSheet = Sheet("Shape");
+            if (groundSheet == null) groundSheet = Sheet("Ground");
+            m.SetTexture("_Shape", shapeSheet);
+            m.SetTexture("_Ground", groundSheet);
+        }
+
         static void Ready()
         {
             if (mat != null) return;
             Shader sh = RM_WorldSeaLooks.Ours("RM_WorldAsteroid") ?? throw new InvalidOperationException("no shader RM_WorldAsteroid");
             var sw = System.Diagnostics.Stopwatch.StartNew();
             var m = new Material(sh) { renderQueue = queue, color = Color.white };
-            m.SetTexture("_Shape", Sheet("Shape"));
-            m.SetTexture("_Ground", Sheet("Ground"));
+            Dress(m);
             mesh = new Mesh();
             mesh.MarkDynamic();
             mat = m;
@@ -245,6 +255,7 @@ namespace RimMandrake.Biomes
             foreach (Rock r in order) r.depth = Vector3.Dot(r.at - eye, ahead);
             order.Sort((a, b) => b.depth.CompareTo(a.depth));                                               // the far ones first
             WorldTargeter targeter = Find.WorldTargeter;
+            Vector3 sun = GenCelestial.CurSunPositionInWorldSpace().normalized;
             Dialog_WorldSearch search = Find.WindowStack.WindowOfType<Dialog_WorldSearch>();
             V.Clear(); C.Clear(); A.Clear(); B.Clear(); D.Clear(); E.Clear(); T.Clear();
             foreach (Rock r in order)
@@ -256,6 +267,7 @@ namespace RimMandrake.Biomes
                 if (r.o.Tile.Layer != PlanetLayer.Selected) size = Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal);
                 r.half = size * focal / r.depth;
                 Color halo = Halo(r.o, targeter, search);
+                if (halo.a <= 0f && RM_BiomesSettings.asteroidBelt) halo = Mark(r, Vector3.Dot((eye - r.at).normalized, sun));
                 Quaternion q = r.loose ? Quaternion.AngleAxis(clock / turnSeconds * 360f % 360f, r.axis) * r.turn : r.turn;
                 if (q.w < 0f) q = new Quaternion(-q.x, -q.y, -q.z, -q.w);
                 float reach = size * (halo.a > 0f ? 1.76f : 1.10f);
@@ -287,7 +299,15 @@ namespace RimMandrake.Biomes
             if (Find.WorldSelector.IsSelected(o)) return new Color(0.80f, 0.90f, 1f, 0.85f);
             if (search != null && search.CommonSearchWidget.filter.Text.Length >= 1 && search.IsListed(o)) return new Color(1f, 0.85f, 0.15f, 1f);
             if (((MapParent)o).HasMap) return new Color(0.25f, 0.95f, 0.35f, 0.8f);
-            return o == under ? new Color(0.75f, 0.85f, 1f, 0.45f) : Color.clear;
+            return o == under ? new Color(0.80f, 0.90f, 1f, 1f) : Color.clear;
+        }
+
+        // Dark rubble lies round a dark rock: this light says which one can be flown to.
+        static Color Mark(Rock r, float day)
+        {
+            Color c = Color.Lerp(r.ore, Color.white, 0.35f);
+            c.a = Mathf.Lerp(markNight, markDay, 0.5f + 0.5f * day);
+            return c;
         }
 
         static void Mouse()

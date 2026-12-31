@@ -1,0 +1,1 @@
+RimWorld 1.7 draws only the first submesh of a mesh that a mod builds with SetTriangles(list, n): Graphics.DrawMesh with submesh 1 or higher drew nothing and logged nothing (8,000 rocks in the count, none in the picture). Put each draw in submesh 0 of a mesh of its own, or change the triangles of submesh 0, and prove it with a picture of that part alone.

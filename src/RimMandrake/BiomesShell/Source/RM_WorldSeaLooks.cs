@@ -35,7 +35,7 @@ namespace RimMandrake.Biomes
         public static int steamQueue = 3507;                  // over the border blend (3505), under hills (3510): the peaks stand out of the steam
         public static float clockSpeed = 1f;
         public static float clockHold = -1f;                  // 0 or more: the clock stands at this second (for a picture)
-        const float ClockTurn = 7200f;                        // the clock starts again after two hours: a large number would lose its fine steps
+        public const float ClockTurn = 7200f;                        // the clock starts again after two hours: a large number would lose its fine steps
 
         /// <summary>The clock of everything that moves on the globe, in seconds.</summary>
         public static float Now => clockHold >= 0f ? clockHold : (Time.realtimeSinceStartup * clockSpeed) % ClockTurn;

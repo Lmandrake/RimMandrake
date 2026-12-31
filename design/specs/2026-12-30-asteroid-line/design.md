@@ -27,6 +27,9 @@ The page of the code, its promises and its tests is `boundary.md` beside this pa
   26 degrees. The asteroids stand at 1.30 radii, inside the inner edge. The two cross in the picture and never in space: the line is upright and even, the debris is
   tilted and torn. One was made on purpose, the other is what a war left.
 
+- **The eye gets its thousands from the belt** (`belt.md`): rubble, gravel and dust round the 40, for the user's word of 2026-12-31 "There need to be WAY more asteroids".
+  It is scenery. More places that one can fly to would touch each other on the screen, so the line keeps 40.
+
 ## The asteroids out of line
 
 Three places stand outside the ring. The user asked for a few. Their places tell the story of the line. **PROPOSED, not yet ruled by the user:**

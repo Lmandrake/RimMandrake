@@ -25,6 +25,7 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
 {
     vec4 _Color;       // @color @default = vec4(1.0, 1.0, 1.0, 1.0)
     vec4 _Rings;       // @default = vec4(0.0, 1.0, 0.0, 0.0)       xyz = the way that stands upright on the rings, w = their strength, 0 when they are not drawn
+    vec4 _Veil;        // @default = vec4(1.0, 1.0, 0.0, 0.0)       x = how much of all is seen, y = how much of what stands before the globe
     float _RMTime;     // @default = 0.0                            seconds of the real clock
 } uMaterial;
 
@@ -77,7 +78,9 @@ void main()
 
     // the planet before it, with the soft edge of one pixel
     float toMid = -dot(eye, see), miss = length(eye + see * toMid), seen = vTurn.w;
+    seen *= uMaterial._Veil.x;
     if (along > toMid) seen *= smoothstep(Planet, Planet + max(px * size, 0.15), miss);
+    else seen *= mix(uMaterial._Veil.y, 1.0, smoothstep(Planet, Planet + max(px * size, 0.15), miss));
     if (seen < 0.003) { outColor = vec4(0.0); return; }
 
     // follow the ray to the ground

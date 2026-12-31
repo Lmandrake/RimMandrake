@@ -3,29 +3,30 @@
 
   <venv>/bin/python bench_world_asteroids.py --out DIR [view..] [--size 1028x749] [--ground PICTURE] [--sheets DIR] [--clock 40]
   <venv>/bin/python bench_world_asteroids.py --out DIR --lineup [--px 300]     each look by each of its shapes, half in the sun
+  <venv>/bin/python bench_world_asteroids.py --out DIR [view..] --belt 1.0      the same with the belt (belt.md) at this density
   <venv>/bin/python bench_world_asteroids.py --compile                          only compile the shader
   <venv>/bin/python bench_world_asteroids.py --check [--shader FILE]            the promises that a picture can break, one line of JSON (selftest_world_asteroids.py)
-  <venv>/bin/python bench_world_asteroids.py --time                             milliseconds of the graphics card for each view
+  <venv>/bin/python bench_world_asteroids.py --time [--belt 1.0]                milliseconds of the graphics card for each view: the asteroids, and the belt when it is there
 
 It needs moderngl, numpy and Pillow and any OpenGL 4.5. Use llvmpipe: with GALLIUM_DRIVER=d3d12 each picture was black on Archmagi (2026-12-30). The numbers of the placing
 come out of RM_WorldAsteroids.cs. The planet is a plain ball here. What the bench cannot show: clicks, the rings, the real ground, the frame of the game.
 """
-import argparse, json, math, os, re, sys, xml.etree.ElementTree as ET
+import argparse, itertools, json, math, os, re, sys, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); RM = os.path.dirname(HERE)
 SHADERS = os.path.join(RM, "TerminalBiomes/1.7/Shaders")
 SHEETS = os.path.join(RM, "TerminalBiomes/1.7/WorldAsteroids")
 LOOKS = os.path.join(RM, "TerminalBiomes/1.7/Defs/WorldAsteroids/RM_AsteroidLooks.xml")
 LINE = os.path.join(RM, "TerminalBiomes/Defs/AsteroidLine/RM_AsteroidLine.xml")
 TILES = os.path.join(os.path.dirname(os.path.dirname(RM)), "world/world_orbit_tiles_sub5.csv")
-CS = os.path.join(HERE, "Source/RM_WorldAsteroids.cs")
+CS = os.path.join(HERE, "Source/RM_WorldAsteroids.cs"); BELT = os.path.join(HERE, "Source/RM_WorldBelt.cs")
 ORBIT = 130.0
 # longitude, latitude, distance from the middle of the planet: the views of the pictures of the game
 VIEWS = {"1_sun_side": (0, 5, 1100), "2_edge_of_day": (80, 5, 900), "3_night_side": (180, 5, 1100), "4_oblique": (35, 28, 1100), "5_close": (88, 2, 430), "6_edge_near": (75, 0, 600)}
 
 
-def number(name):
-    m = re.search(r"\b%s = ([\d.]+)f" % name, open(CS, encoding="utf-8").read())
-    if not m: raise SystemExit("RM_WorldAsteroids.cs has no number " + name)
+def number(name, file=CS):
+    m = re.search(r"\b%s = ([\d.]+)f" % name, open(file, encoding="utf-8").read())
+    if not m: raise SystemExit("%s has no number %s" % (os.path.basename(file), name))
     return float(m[1])
 
 
@@ -46,8 +47,8 @@ def source(name, seen=None):
     return s.replace("layout(push_constant) uniform Push { mat4 modelMatrix; } push;", "const struct { mat4 modelMatrix; } push = { mat4(1.0) };")
 
 
-def program(ctx, fragment="RM_WorldAsteroid.frag.glsl"):
-    return ctx.program(vertex_shader=source("RM_WorldAsteroid.vert.glsl"), fragment_shader=source(fragment))   # os.path.join keeps a full path as it is
+def program(ctx, fragment="RM_WorldAsteroid.frag.glsl", vertex="RM_WorldAsteroid.vert.glsl"):
+    return ctx.program(vertex_shader=source(vertex), fragment_shader=source(fragment))   # os.path.join keeps a full path as it is
 
 
 def looks():
@@ -66,7 +67,7 @@ class Bench:
         import moderngl, numpy as np
         from PIL import Image
         self.gl, self.np = moderngl, np
-        self.ctx = moderngl.create_standalone_context(backend="egl", require=450)
+        self.ctx = moderngl.create_standalone_context(require=450, **({} if os.name == "nt" else {"backend": "egl"}))
         self.prog = program(self.ctx, fragment); self.looks = looks()
         for i, n in enumerate(("Shape", "Ground")):
             im = Image.open(os.path.join(sheets, n + ".png"))
@@ -87,6 +88,40 @@ class Bench:
                             size=number("sizeSmall") + (number("sizeLarge") - number("sizeSmall")) * rng.random(), halo=[0, 0, 0, 0], lamp=0))
         return out
 
+    def belt(self, density=1.0, kept=None):
+        """What RM_WorldBelt.cs makes of the pieces of RM_AsteroidBeltKernel.cs: for each kind the points of its squares, and for the rocks their orders."""
+        np = self.np
+        if kept and os.path.exists(kept): n, got = json.load(open(kept))
+        else:
+            import belt_pieces as bp
+            n = bp.numbers(); got = bp.run(bp.rows(n, density))
+            if kept: json.dump((n, got), open(kept, "w"))
+        stone = np.array(n["stone"]); self.kinds = {}; self.orders = {}
+        for kind in ("dust", "gravel", "rocks"):
+            p = np.array(got[kind]); c = np.zeros((len(p), 4, 23), "f4"); at = p[:, :3] * [1, 1, -1]                      # the sun stands at 0, 0, -1; x and y as they are
+            light, warm = p[:, 8:9], p[:, 9:10]
+            c[:, :, :3] = at[:, None]; c[:, :, 7:9] = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; c[:, :, 9] = p[:, 3:4]
+            c[:, :, 10] = float(n["dustThick"]) * light if kind == "dust" else 1
+            c[:, :, 11:14] = p[:, None, 4:7]; hue = stone if kind == "dust" else np.clip(stone * (1 + number("stoneLight", BELT) * light) * (1 + number("stoneWarm", BELT) * warm * [1, 0, -1.2]), 0, 1)
+            c[:, :, 15:18] = np.broadcast_to(hue, (len(p), 3))[:, None]; c[:, :, 18] = np.array(n["shapes"])[p[:, 7:8].astype(int)]
+            c[:, :, 19:22] = c[:, :, 15:18]; c[:, :, 22] = 0.2
+            self.kinds[kind] = (at, self.ctx.buffer(c.tobytes()))
+        self.belt_programs = {k: program(self.ctx, f, "RM_WorldAsteroidBelt.vert.glsl") for k, f in (("dust", "RM_WorldAsteroidDust.frag.glsl"), ("rocks", "RM_WorldAsteroid.frag.glsl"))}
+
+    def draw_belt(self, eye):
+        np = self.np; ways = np.array([w for w in itertools.product((-1, 0, 1), repeat=3) if any(w)], float); ways /= np.linalg.norm(ways, axis=1)[:, None]
+        which = int((ways @ eye).argmax()); way = ways[which] * number("orderFrom", BELT)
+        for kind, (at, vb) in self.kinds.items():
+            if (id(vb), which) not in self.orders:
+                order = np.argsort(-np.linalg.norm(at - way, axis=1)) if kind == "rocks" else np.arange(len(at))
+                self.orders[id(vb), which] = self.ctx.buffer((order[:, None] * 4 + [0, 1, 2, 0, 2, 3]).astype("i4").tobytes())
+            ib = self.orders[id(vb), which]
+            self.ctx.vertex_array(self.belt_programs["dust" if kind == "dust" else "rocks"], [(vb, "3f 4f 4f 4f 4f 4f", "inPosition", "inColor", "inUv0", "inUv1", "inUv2", "inUv3")], ib, skip_errors=True).render()
+
+    orders = {}
+    kinds = None                       # of the belt
+    veil = (1, 1)                      # _Veil: how much of all is seen, and of what stands before the globe
+
     def draw(self, rocks, eye, right, up, size, ground=None, clock=40.0, planet=True, focal=None, timed=False, sun=(0, 0, -1)):
         np = self.np; w, h = size; eye = np.array(eye, float); n = np.cross(up, right); n = n if n @ eye > 0 else -n
         focal = focal or h / 2 / math.tan(math.radians(10))
@@ -96,7 +131,7 @@ class Bench:
         vp = (pr @ view).astype("f4")
         self.ctx.buffer(vp.T.tobytes()).bind_to_uniform_block(0)
         self.ctx.buffer(np.concatenate([np.array([*(-np.array(sun)), 0], "f4"), view.T.astype("f4").ravel(), vp.T.ravel()]).tobytes()).bind_to_uniform_block(1)
-        self.ctx.buffer(np.array([1, 1, 1, 1, 0, 1, 0, 0, clock, 0, 0, 0], "f4").tobytes()).bind_to_uniform_block(2)
+        self.ctx.buffer(np.array([1, 1, 1, 1, 0, 1, 0, 0, *self.veil, 0, 0, clock, 0, 0, 0], "f4").tobytes()).bind_to_uniform_block(2)
         fb = self.ctx.simple_framebuffer((w, h), 4); fb.use(); fb.clear(.068, .092, .122, 1)
         quad = "#version 450\nout vec2 u;void main(){u=vec2(gl_VertexID%2,gl_VertexID/2);gl_Position=vec4(u*2-1,0,1);}"
         self.ctx.disable(self.gl.BLEND)
@@ -111,12 +146,14 @@ class Bench:
             for name, v in (("e", eye), ("r", right), ("p", up), ("f", -n)): p[name].value = tuple(float(x) for x in v)
             p["k"].value = (w / 2 / focal, h / 2 / focal); self.ctx.vertex_array(p, []).render(self.gl.TRIANGLE_STRIP, vertices=4)
         self.ctx.enable(self.gl.BLEND); self.ctx.blend_func = self.gl.ONE, self.gl.ONE_MINUS_SRC_ALPHA
+        if self.kinds and not timed: self.draw_belt(eye)
         verts, tris = [], []
         for k in sorted(rocks, key=lambda k: float((k["at"] - eye) @ n)):
             depth = -float((k["at"] - eye) @ n); R = max(k["size"], k.get("least", number("leastPixels") * (k["size"] / number("sizeLarge") + .25)) * depth / focal); g = 1.10 * R * (1.6 if k["halo"][3] else 1); l = k["look"]
             i = len(verts); tris += [i, i + 1, i + 2, i, i + 2, i + 3]
             for x, y in ((-g, -g), (g, -g), (g, g), (-g, g)):
                 verts.append([*(k["at"] + np.array(right) * x + np.array(up) * y), *k["halo"], *k["at"], R, *k["turn"], k.get("show", 1), *l["stone"], k["shape"] + l["shine"] * .8, *l["ore"], l["much"] * .98 + 2 * k["lamp"]])
+        if not verts: return np.frombuffer(fb.read(components=3), "u1").reshape(h, w, 3)[::-1].copy()
         vb, ib = self.ctx.buffer(np.array(verts, "f4").tobytes()), self.ctx.buffer(np.array(tris, "i4").tobytes())
         names = ["inPosition", "inColor", "inUv0", "inUv1", "inUv2", "inUv3"]
         va = self.ctx.vertex_array(self.prog, [(vb, "3f 4f 4f 4f 4f 4f", *names)], ib)
@@ -124,7 +161,9 @@ class Bench:
             best = []
             for _ in range(30):
                 q = self.ctx.query(time=True)
-                with q: va.render()
+                with q:
+                    if self.kinds: self.draw_belt(eye)
+                    va.render()
                 self.ctx.finish(); best.append(q.elapsed / 1e6)
             return sorted(best)[len(best) // 2]
         va.render()
@@ -182,10 +221,11 @@ class Bench:
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("views", nargs="*"); a.add_argument("--out", default=".")
-    a.add_argument("--sheets", default=SHEETS); a.add_argument("--size", default="1028x749"); a.add_argument("--ground"); a.add_argument("--clock", type=float, default=40)
+    a.add_argument("--sheets", default=SHEETS); a.add_argument("--size", default="1028x749"); a.add_argument("--ground"); a.add_argument("--clock", type=float, default=40); a.add_argument("--belt", type=float, default=0); a.add_argument("--at", action="append", default=[], help="NAME=longitude,latitude,distance: a view of your own"); a.add_argument("--veil", default="1,1")
+    a.add_argument("--pieces", help="where the pieces of the belt are kept: a Windows Python draws those that WSL wrote")
     for f in ("lineup", "compile", "time", "check"): a.add_argument("--" + f, action="store_true")
     a.add_argument("--px", type=int, default=260); a.add_argument("--shader", default="RM_WorldAsteroid.frag.glsl")
-    o = a.parse_args()
+    o = a.parse_args(); VIEWS.update({k: tuple(float(x) for x in v.split(",")) for k, v in (t.split("=") for t in o.at)}); o.views += [t.split("=")[0] for t in o.at]
     if o.compile:
         import moderngl
         program(moderngl.create_standalone_context(backend="egl", require=450), o.shader); print("the shader compiles"); return
@@ -193,6 +233,7 @@ def main():
     import numpy as np
     b = Bench(o.sheets, os.path.abspath(o.shader) if os.path.exists(o.shader) else o.shader)
     if o.check: print(json.dumps(b.check())); return
+    if o.belt: b.belt(o.belt, o.pieces); b.veil = tuple(float(x) for x in o.veil.split(","))
     size = tuple(int(x) for x in o.size.split("x")); os.makedirs(o.out, exist_ok=True)
     if o.time:
         print(b.ctx.info["GL_RENDERER"], size)

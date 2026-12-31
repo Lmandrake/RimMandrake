@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shaders of the belt of rubble round the terminator (design/specs/2026-12-30-asteroid-line/belt.md). The rocks have the light of RM_WorldAsteroid; only
+     their squares are turned to the camera by another vertex shader. They work out for themselves what lies before them, so they test no depth. -->
+<Defs>
+  <ShaderDef>
+    <defName>RM_WorldAsteroidBelt</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldAsteroidBelt.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldAsteroid.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <textureWrapOverrides>
+        <li>
+          <key>_Shape</key>
+          <value>Clamp</value>
+        </li>
+        <li>
+          <key>_Ground</key>
+          <value>Clamp</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_WorldAsteroidDust</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldAsteroidBelt.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldAsteroidDust.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

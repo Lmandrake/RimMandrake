@@ -21,7 +21,8 @@ The user, 2026-12-30: "Yes the asteroids should be made to look gorgeous and rea
   uranium, grey-green stone with jade, blue metal for plasteel, brown stone with the plates and pipes of a ship for the machines. Another ore: plain grey-brown stone.
 - The asteroids of the line do not turn, because the fiction says that one side of each always has the sun. One that has left the line turns once in 7 minutes.
 - An asteroid of a quest carries a small lamp that blinks.
-- The chosen one has the brackets of the game and a pale light round it. Yellow light: a search found it. Green light: its map is open.
+- While the belt of rubble is drawn (`belt.md`), each has a thin light in the colour of its ore, so that it is found among dark rubble (`markDay`, `markNight`).
+- The chosen one has the brackets of the game and a pale light round it, the one under the mouse a strong white light. Yellow light: a search found it. Green light: its map is open.
 
 ## The method, and the one that lost
 
@@ -61,7 +62,7 @@ Two ways were drawn on 2026-12-30 with the same sun from five directions.
 - **dark-side-is-dark.** The dark side is nearly black and not a hole. Ground that a ridge hides from the sun is dark.
 - **shadow-of-the-planet.** A rock deep behind the planet has less than half the light of one in the sun, the edge is soft, and the rock can still be found.
 - **behind-the-planet-is-hidden.** A rock behind the planet is not seen.
-- **no-outline.** Nothing is drawn past the edge of a rock that nobody chose. A chosen one has light there.
+- **no-outline.** The shader draws nothing past the edge of a rock that has no light of its own. A chosen one has light there, and among the rubble of the belt each has a thin one.
 - **no-two-alike.** No two of the ten shapes look alike.
 - **the-line-stands-still.** Only an asteroid that has left the line turns.
 - **the-same-rock-after-a-load.** Shape, size and lie come from the ID, and the dice of the game are not moved.

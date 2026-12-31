@@ -94,5 +94,8 @@ Each one alone, in a bench outside the game (the real shaders and meshes, OpenGL
 | middle: Scald, Stillsand | 0.22, 0.27 ms | steam 0.24, sand 0.21, glints 0.17 |
 | closest: Umbra, Forge | 0.48, 0.45 ms | aurora 0.48; lava 0.45, steam 0.39 |
 
+The belt of rubble round the terminator (`design/specs/2026-12-30-asteroid-line/belt.md`) adds 0.16 to 0.19 ms on the whole globe and about 0.1 ms close by, in the same
+bench at 1920x1080. With it the dearest view stands near 0.6 ms.
+
 The clouds and the rings are not drawn in the middle and closest views. The limit is 1 ms for all together. The closest view was measured
 in the bench only. The meshes are built in about 95 ms, once for each drawing of the planet, in the game.

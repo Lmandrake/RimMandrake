@@ -21,6 +21,7 @@ namespace RimMandrake.Biomes
         public int rocks;
         public float first;                                              // where the first rock stands, in steps of the line
         public List<Stray> strays = new List<Stray>();
+        public RM_AsteroidBelt belt;                                     // the rubble round them, which RM_WorldBelt.cs draws; none: no belt
         [MustTranslate] public string inLine, outInSun, outInDark;       // the line of text of an asteroid that is selected
 
         public override IEnumerable<string> ConfigErrors()
@@ -28,6 +29,7 @@ namespace RimMandrake.Biomes
             foreach (string e in base.ConfigErrors()) yield return e;
             if (layer == null) yield return "no layer";
             if (rocks < 1) yield return "no rocks";
+            if (belt != null) foreach (string e in belt.ConfigErrors()) yield return e;
         }
     }
 
