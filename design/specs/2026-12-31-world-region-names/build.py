@@ -430,7 +430,7 @@ def labels_of(land, rows, region, avoid=(), letters=None):
     by = collections.defaultdict(list)
     for t, n in region.items():
         by[n].append(t)
-    out, ground = [], read_ground()
+    out, ground, at = [], read_ground(), finder(land)
     seals = [{o["tile"] for o in land.p.places}]             # the tiles that a seal of the map covers: its own, and the rings round it from afar
     for _ in range(2):
         seals.append(seals[-1] | {n for t in seals[-1] for n in land.nb.get(t, ())})
@@ -448,8 +448,36 @@ def labels_of(land, rows, region, avoid=(), letters=None):
                     "game": [[round(c, 6) for c in game(v)] for v in line["points"]], "ink": ink_of(r["name"], r["kind"], arc, ground),
                     "tile": min(tiles, key=lambda t: -_dot(land.vec[t], mid)),
                     "height": line["height"], "spread": line["spread"], "length": line["length"], "room": line["room"],
-                    "covered": line["covered"], "part": line["part"]})
+                    "covered": line["covered"], "part": line["part"], "beside": room_of(region, at, line["points"], land.tile_arc)})
     return out
+
+
+def room_of(region, tile_at, points, tile_arc, most=6.0):
+    """How many tile widths the whole line of a name may move to the feet and to the tops of its letters while nine tenths of it stays on
+    its own land: [down, up], in halves. tile_at: the tile under a direction. Where a sign of a marked place stands on the line, the game takes one beside it."""
+    import letters as L
+    bow = L.Bow(*[_unit(p) for p in points])
+    own = region.get(tile_at(bow.at(bow.length / 2)[0]))
+    out = []
+    for side in (-1, 1):
+        far, w = 0.0, 0.5
+        while w <= most:
+            a, on = side * w * tile_arc, 0
+            for k in range(20):
+                q, _, up = bow.at(bow.length * (0.05 + 0.90 * k / 19.0))
+                on += region.get(tile_at(_unit(tuple(c * math.cos(a) + u * math.sin(a) for c, u in zip(q, up))))) == own
+            if on < 18:
+                break
+            far, w = w, w + 0.5
+        out.append(far)
+    return out
+
+
+def finder(land):
+    """A direction -> the tile under it."""
+    import numpy as np
+    ids, vec = land.ids, np.array([land.vec[t] for t in land.ids])
+    return lambda q: ids[int(np.argmax(vec @ np.array(q)))]
 
 
 def xml_of(labels):
@@ -458,11 +486,12 @@ def xml_of(labels):
            "<!-- The names of lands and seas of the planet Ash'karr, written by design/specs/2026-12-31-world-region-names/build.py; do not edit by hand.",
            "     line: three places (x,y,z of the game, from the middle of the planet) that the letters run through, from the first letter to the last;",
            "     at its own height a name fills this line. height: a capital letter in tile widths. tier: 1 read from the whole globe, 2 from the",
-           "     middle, 3 close. kind: sea is written in italic, all other kinds in capitals. ink: dark on ground in the light, light on ground in the dark. -->",
+           "     middle, 3 close. kind: sea is written in italic, all other kinds in capitals. ink: dark on ground in the light, light on ground in the dark.",
+           "     room: so many tile widths the line may move to the feet and to the tops of its letters and stay on its land. -->",
            "<names>"]
     for l in labels:
-        out.append('  <name text="%s" kind="%s" tier="%d" height="%s" ink="%s" line="%s"/>' % (
-            esc(l["name"]), l["kind"], l["tier"], l["height"], l["ink"], " ".join("%s,%s,%s" % tuple(q) for q in l["game"])))
+        out.append('  <name text="%s" kind="%s" tier="%d" height="%s" ink="%s" room="%s %s" line="%s"/>' % (
+            esc(l["name"]), l["kind"], l["tier"], l["height"], l["ink"], l["beside"][0], l["beside"][1], " ".join("%s,%s,%s" % tuple(q) for q in l["game"])))
     out.append("</names>")
     return "\n".join(out) + "\n"
 
@@ -498,13 +527,37 @@ def build(planet_folder, out, p=None):
     return land, rows, region, labels
 
 
+def rooms(planet_folder, out):
+    """The room of each name of labels.json, worked out again without the search for the lines (100 seconds)."""
+    import planet as P
+    land = Land(P.read_dump(planet_folder))
+    with open(os.path.join(out, "region_tiles.csv"), encoding="utf-8") as fh:
+        region = {int(r["tile"]): r["region"] for r in csv.DictReader(fh)}
+    with open(os.path.join(out, "labels.json"), encoding="utf-8") as fh:
+        labels = json.load(fh)
+    at = finder(land)
+    for l in labels:
+        l["beside"] = room_of(region, at, l["points"], land.tile_arc)
+    with open(os.path.join(out, "labels.json"), "w", encoding="utf-8") as fh:
+        json.dump(labels, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+    return labels
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--planet", default=PLANET)
     ap.add_argument("--out", default=HERE)
     ap.add_argument("--maps", help="a folder for pictures of the result")
     ap.add_argument("--mod", action="store_true", help="write names.xml into the mod too")
+    ap.add_argument("--rooms", action="store_true", help="the lines stay: work out only how far each may move to its sides")
     a = ap.parse_args(argv)
+    if a.rooms:
+        labels = rooms(a.planet, a.out)
+        with open(os.path.join(os.path.dirname(LETTERS) if a.mod else a.out, "names.xml"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(xml_of(labels))
+        print("%d names; no room beside their line: %s" % (len(labels), ", ".join(l["name"] for l in labels if l["beside"] == [0.0, 0.0]) or "none"))
+        return 0
     land, rows, region, labels = build(a.planet, a.out)
     named = collections.Counter(region.values())
     for r in rows:

@@ -41,11 +41,11 @@ namespace RimMandrake.Biomes
         static Color Rgb(int r, int g, int b) => new Color(r / 255f, g / 255f, b / 255f, 1f);
 
         sealed class Letter { public float w; public bool drawn; public Vector4 cell, uv; }
-        sealed class Row { public string kind; public int tier; public float height; public bool light; public double[][] line; }
+        sealed class Row { public string kind; public int tier; public float height; public bool light; public double[][] line; public float down, up; }
         sealed class Name
         {
-            public WorldFeature f; public Row row; public K.Bow bow; public Letter[] letters; public float[] sizes; public double[] widths;
-            public Vector3 mid; public float half; public readonly List<double[]> near = new List<double[]>(); public double[][] marks = new double[0][];
+            public WorldFeature f; public Row row; public K.Bow bow; public K.Bow[] lines; public Letter[] letters; public float[] sizes; public double[] widths;
+            public Vector3 mid; public float half;
         }
 
         static Dictionary<string, Dictionary<char, Letter>> faces;
@@ -55,6 +55,10 @@ namespace RimMandrake.Biomes
         static Mesh mesh;
         static WorldFeatures followedOf;
         static long followed = -1, marked = -1;
+        static readonly List<Vector4> standing = new List<Vector4>();                     // the marks of this frame, as RM_PlaceSigns.Standing gives them; w = 0: an icon of the game
+        static double[][] marks = new double[256][], near = new double[256][];             // those marks and the letters that lie already; and the ones near a name
+        static int marksUsed;
+        public static bool keepClear = true;          // for a test: false draws the names as if no sign stood
         static Vector4 drawnFor; static Vector3 drawnFrom; static int drawnLetters, drawnInk;
         static readonly List<Vector3> V = new List<Vector3>();
         static readonly List<Color> C = new List<Color>();
@@ -70,7 +74,8 @@ namespace RimMandrake.Biomes
         {
             textsField = AccessTools.Field(typeof(WorldFeatures), "texts");
             createdField = AccessTools.Field(typeof(WorldFeatures), "textsCreated");
-            h.Patch(AccessTools.Method(typeof(WorldRenderer), nameof(WorldRenderer.DrawWorldLayers)), postfix: new HarmonyMethod(typeof(RM_WorldNames), nameof(DrawPostfix)));
+            h.Patch(AccessTools.Method(typeof(WorldRenderer), nameof(WorldRenderer.DrawWorldLayers)), postfix: new HarmonyMethod(typeof(RM_WorldNames), nameof(DrawPostfix)) { priority = Priority.Last });      // after the seals and the signs of this frame
+
             h.Patch(AccessTools.Method(typeof(WorldFeatures), nameof(WorldFeatures.UpdateFeatures)), prefix: new HarmonyMethod(typeof(RM_WorldNames), nameof(GameNamesPrefix)));
         }
 
@@ -95,6 +100,7 @@ namespace RimMandrake.Biomes
         {
             if (what == "on") RM_BiomesSettings.worldNames = bool.Parse(value);
             else if (what == "size") RM_BiomesSettings.worldNamesSize = float.Parse(value, CultureInfo.InvariantCulture);
+            else if (what == "clear") { keepClear = bool.Parse(value); drawnFor = Vector4.zero; }      // for a test, never saved
             else return "no switch " + what;
             return Report();
         }
@@ -136,6 +142,8 @@ namespace RimMandrake.Biomes
         static float F(string s) => float.Parse(s, CultureInfo.InvariantCulture);
         static Vector4 Four(string s) { string[] c = s.Split(','); return new Vector4(F(c[0]), F(c[1]), F(c[2]), F(c[3])); }
 
+        static float Way(string room, int i) => room.NullOrEmpty() ? 0f : F(room.Split(' ')[i]);
+
         static void Ready()
         {
             if (mat != null) return;
@@ -165,7 +173,7 @@ namespace RimMandrake.Biomes
             foreach (XmlElement n in doc.DocumentElement.SelectNodes("name"))
                 rs[n.GetAttribute("text")] = new Row
                 {
-                    kind = n.GetAttribute("kind"), tier = int.Parse(n.GetAttribute("tier")), height = F(n.GetAttribute("height")), light = n.GetAttribute("ink") == "light",
+                    kind = n.GetAttribute("kind"), tier = int.Parse(n.GetAttribute("tier")), height = F(n.GetAttribute("height")), light = n.GetAttribute("ink") == "light", down = Way(n.GetAttribute("room"), 0), up = Way(n.GetAttribute("room"), 1),
                     line = n.GetAttribute("line").Split(' ').Select(p => p.Split(',').Select(c => double.Parse(c, CultureInfo.InvariantCulture)).ToArray()).ToArray()
                 };
             string path = Path.Combine(Folder, "letters.dds");
@@ -216,8 +224,18 @@ namespace RimMandrake.Biomes
                 n.bow.At(n.bow.Length / 2.0, place, along, up);
                 n.mid = new Vector3((float)place[0], (float)place[1], (float)place[2]);
                 n.half = (float)(n.bow.Length / 2.0);
+                // the lines beside its own, half a tile apart, as far as its letters stay on its land: the nearest first
+                float tile = pl.AverageTileSize / pl.Radius;
+                var lines = new List<K.Bow> { n.bow };
+                for (float w = 0.5f; w <= Mathf.Max(row.down, row.up); w += 0.5f)
+                {
+                    if (w <= row.up) lines.Add(n.bow.Beside(w * tile));
+                    if (w <= row.down) lines.Add(n.bow.Beside(-w * tile));
+                }
+                n.lines = lines.ToArray();
                 names.Add(n);
             }
+            names.SortBy(n => n.row.tier);             // the great names lie first, and the smaller ones keep clear of their letters
             state = names.Count + " names of the save, " + plain + " of them with no row in names.xml";
         }
 
@@ -235,25 +253,58 @@ namespace RimMandrake.Biomes
         }
         static double[] D(Vector3 v) => new double[] { v.x, v.y, v.z };
 
-        // The settlements and the other marks of the map near each name: a letter gives way to them.
+        // The marks that stand in this frame: the seals and the signs as they are drawn, and the icons of the game (camps, ships, caravans).
         static void Marks(PlanetLayer pl)
         {
+            standing.Clear();
+            bool seals = RM_WorldSettlements.Standing(standing);
+            if (keepClear) standing.AddRange(RM_PlaceSigns.Standing);
             List<WorldObject> all = Find.WorldObjects.AllWorldObjects;
-            long now = all.Count;
-            for (int i = 0; i < all.Count; i++) unchecked { now = now * 31 + all[i].ID * 7 + all[i].Tile.tileId; }
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (all[i].Tile.Layer != pl || (seals && all[i] is Settlement)) continue;
+                Vector3 at = (all[i].DrawPos - pl.Origin).normalized;
+                standing.Add(new Vector4(at.x, at.y, at.z, 0f));
+            }
+            long now = standing.Count;
+            for (int i = 0; i < standing.Count; i++) unchecked { now = now * 31 + standing[i].GetHashCode(); }
             if (now == marked) return;
             marked = now; drawnFor = Vector4.zero;
-            float tile = pl.AverageTileSize / pl.Radius;
-            foreach (Name n in names) n.near.Clear();
-            foreach (WorldObject o in all)
-            {
-                if (o.Tile.Layer != pl) continue;
-                Vector3 at = (o.DrawPos - pl.Origin).normalized;
-                foreach (Name n in names)
-                    if (Vector3.Dot(at, n.mid) > Mathf.Cos(Mathf.Min(3f, n.half + 4f * tile))) n.near.Add(D(at));
-            }
-            foreach (Name n in names) n.marks = n.near.ToArray();
         }
+
+        static void Mark(double x, double y, double z, double half)
+        {
+            if (marksUsed == marks.Length) { Array.Resize(ref marks, marksUsed * 2); Array.Resize(ref near, marksUsed * 2); }
+            double[] m = marks[marksUsed] ?? (marks[marksUsed] = new double[4]);
+            marksUsed++;
+            m[0] = x; m[1] = y; m[2] = z; m[3] = half;
+        }
+
+        // The marks that a name may touch, whichever of its lines it takes.
+        static int Near(Name n, double height, double tile)
+        {
+            double far = Math.Cos(Math.Min(3.0, n.half + (Math.Max(n.row.down, n.row.up) + 3.0) * tile + height));
+            int count = 0;
+            for (int i = 0; i < marksUsed; i++)
+                if (marks[i][0] * n.mid.x + marks[i][1] * n.mid.y + marks[i][2] * n.mid.z > far) near[count++] = marks[i];
+            return count;
+        }
+
+        /// <summary>For the live proof: each name with a letter that touches a seal or a sign of a marked place that is drawn now.</summary>
+        public static string Clashes()
+        {
+            var signs = new List<Vector4>();
+            RM_WorldSettlements.Standing(signs);
+            int seals = signs.Count;
+            signs.AddRange(RM_PlaceSigns.Standing);
+            var bad = new List<string>();
+            foreach (Vector4 l in lying)
+                for (int i = 0; i < signs.Count; i++)
+                    if (((Vector3)signs[i] - new Vector3(l.x, l.y, l.z)).magnitude < 0.8f * signs[i].w + 0.4f * lyingHeight[(int)l.w]) bad.Add(names[(int)l.w].f.name + (i < seals ? " on a seal" : " on a sign"));
+            return "signs=" + (signs.Count - seals) + " seals=" + seals + " names=" + lying.Select(l => l.w).Distinct().Count() + " touch=" + bad.Distinct().Count() + " | " + string.Join("; ", bad.Distinct());
+        }
+        static readonly List<Vector4> lying = new List<Vector4>();                        // the letters drawn: xyz on a planet of radius 1, w = the index of the name
+        static readonly Dictionary<int, float> lyingHeight = new Dictionary<int, float>();
 
         // ---------------------------------------------------------------- the letters of this frame
         static void Draw()
@@ -280,11 +331,14 @@ namespace RimMandrake.Biomes
 
         static void Letters(PlanetLayer pl, Vector3 origin, Vector3 toEye, float height, float radius, float span, float size, float byHeight)
         {
-            V.Clear(); C.Clear(); A.Clear(); B.Clear(); T.Clear();
+            V.Clear(); C.Clear(); A.Clear(); B.Clear(); T.Clear(); lying.Clear(); lyingHeight.Clear();
+            marksUsed = 0;
+            foreach (Vector4 m in standing) Mark(m.x, m.y, m.z, m.w > 0f ? m.w : K.Reach(0.0, span) / radius);
             float tile = pl.AverageTileSize, horizon = radius / height;
             eye[0] = toEye.x; eye[1] = toEye.y; eye[2] = toEye.z;
-            foreach (Name n in names)
+            for (int at0 = 0; at0 < names.Count; at0++)
             {
+                Name n = names[at0];
                 float a = strength * byHeight * (float)K.ByTier(n.row.tier, tile / span);
                 if (a < 0.004f || Vector3.Dot(n.mid, toEye) < Mathf.Cos(Mathf.Min(3.1f, Mathf.Acos(horizon) + n.half))) continue;      // not yet in, or behind the planet
                 double length = n.bow.Length * radius;
@@ -292,23 +346,26 @@ namespace RimMandrake.Biomes
                     n.row.kind == "sea" ? K.AimItalic : K.AimCapitals, out double h, out double gap, out double at);
                 a *= (float)K.BySmall(h / span * Screen.height);
                 if (a < 0.004f) continue;
-                a *= (float)K.Clear(n.bow, n.widths, h / radius, gap / radius, at / radius, n.bow.Length, n.marks, n.marks.Length, K.Reach(h, span) / radius, out double clear);      // off the seals, or gone whole
+                a *= (float)K.ClearOnAny(n.lines, n.widths, h / radius, gap / radius, at / radius, near, Near(n, h / radius, tile / radius), K.Reach(h, 0.0) / radius, out int line, out double clear);      // off the marks, or gone whole
                 if (a < 0.004f) continue;
                 at = clear * radius;
-                a *= (float)K.ByLimbOfName(n.bow, n.widths, h / radius, gap / radius, at / radius, eye, horizon);      // a name is read whole or not at all
+                K.Bow bow = n.lines[line];
+                a *= (float)K.ByLimbOfName(bow, n.widths, h / radius, gap / radius, at / radius, eye, horizon);      // a name is read whole or not at all
                 if (a < 0.004f) continue;
                 Color ink = n.row.light ? (n.row.kind == "sea" ? LightSea : LightInk) : (n.row.kind == "sea" ? DarkSea : DarkInk);
                 if (RM_WorldLookNames.TryInk(n.f, out Color ofLook, out bool overBiome) && (overBiome || !n.row.light)) ink = ofLook;      // the look knows its own lit ground
                 bool darkInk = ink.r * 0.299f + ink.g * 0.587f + ink.b * 0.114f < 0.45f;
                 Color glow = darkInk ? LightGlow : DarkGlow;
                 var more = new Vector4(glow.r, glow.g, glow.b, darkInk ? lightGlow : darkGlow);
+                lyingHeight[at0] = (float)h / radius;
                 for (int i = 0; i < n.letters.Length; i++)
                 {
                     double w = n.widths[i] * h;
                     Letter l = n.letters[i];
                     if (l.drawn)
                     {
-                        n.bow.At((at + w / 2.0) / radius, place, along, up);
+                        bow.At((at + w / 2.0) / radius, place, along, up);
+                        if (a > 0.1f) { lying.Add(new Vector4((float)place[0], (float)place[1], (float)place[2], at0)); Mark(place[0], place[1], place[2], 0.4 * h / radius); }
                         var p = new Vector3((float)place[0], (float)place[1], (float)place[2]);
                         float show = a;
                         if (show >= 0.004f)

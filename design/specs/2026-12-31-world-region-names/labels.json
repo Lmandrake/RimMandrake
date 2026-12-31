@@ -47,7 +47,11 @@
   "length": 10.45,
   "room": 5,
   "covered": 0,
-  "part": 312
+  "part": 312,
+  "beside": [
+   6.0,
+   6.0
+  ]
  },
  {
   "name": "Twilight Sea",
@@ -97,7 +101,11 @@
   "length": 12.22,
   "room": 5,
   "covered": 0,
-  "part": 647
+  "part": 647,
+  "beside": [
+   4.5,
+   5.0
+  ]
  },
  {
   "name": "Grey Sea",
@@ -147,7 +155,11 @@
   "length": 13.86,
   "room": 4,
   "covered": 0,
-  "part": 509
+  "part": 509,
+  "beside": [
+   3.0,
+   5.5
+  ]
  },
  {
   "name": "The Chill",
@@ -197,7 +209,11 @@
   "length": 5.16,
   "room": 3,
   "covered": 0,
-  "part": 63
+  "part": 63,
+  "beside": [
+   2.0,
+   2.5
+  ]
  },
  {
   "name": "Cloudthief",
@@ -247,7 +263,11 @@
   "length": 2.88,
   "room": 1,
   "covered": 0,
-  "part": 19
+  "part": 19,
+  "beside": [
+   1.0,
+   0.5
+  ]
  },
  {
   "name": "Rust Cathedral",
@@ -297,7 +317,11 @@
   "length": 10.17,
   "room": 3,
   "covered": 0,
-  "part": 236
+  "part": 236,
+  "beside": [
+   4.0,
+   2.0
+  ]
  },
  {
   "name": "The Scorch",
@@ -347,7 +371,11 @@
   "length": 5.76,
   "room": 1,
   "covered": 0,
-  "part": 60
+  "part": 60,
+  "beside": [
+   1.0,
+   0.0
+  ]
  },
  {
   "name": "The Forge",
@@ -397,7 +425,11 @@
   "length": 7.2,
   "room": 1,
   "covered": 0,
-  "part": 41
+  "part": 41,
+  "beside": [
+   0.5,
+   1.0
+  ]
  },
  {
   "name": "Cratercrown",
@@ -447,7 +479,11 @@
   "length": 8.64,
   "room": 2,
   "covered": 0,
-  "part": 309
+  "part": 309,
+  "beside": [
+   1.0,
+   2.5
+  ]
  },
  {
   "name": "Redcap",
@@ -497,7 +533,11 @@
   "length": 2.51,
   "room": 1,
   "covered": 0,
-  "part": 10
+  "part": 10,
+  "beside": [
+   0.0,
+   0.0
+  ]
  },
  {
   "name": "Fever Wood",
@@ -547,7 +587,11 @@
   "length": 12.96,
   "room": 2,
   "covered": 0,
-  "part": 223
+  "part": 223,
+  "beside": [
+   2.5,
+   2.0
+  ]
  },
  {
   "name": "Hushwood",
@@ -597,7 +641,11 @@
   "length": 12.24,
   "room": 1,
   "covered": 0,
-  "part": 99
+  "part": 99,
+  "beside": [
+   1.0,
+   0.0
+  ]
  },
  {
   "name": "Dew Horn",
@@ -647,7 +695,11 @@
   "length": 17.28,
   "room": 3,
   "covered": 0,
-  "part": 421
+  "part": 421,
+  "beside": [
+   2.5,
+   3.0
+  ]
  },
  {
   "name": "Dew Belt",
@@ -697,7 +749,11 @@
   "length": 11.52,
   "room": 3,
   "covered": 0,
-  "part": 299
+  "part": 299,
+  "beside": [
+   3.0,
+   5.5
+  ]
  },
  {
   "name": "The Anvil",
@@ -747,7 +803,11 @@
   "length": 10.8,
   "room": 2,
   "covered": 0,
-  "part": 258
+  "part": 258,
+  "beside": [
+   1.5,
+   1.5
+  ]
  },
  {
   "name": "Pyrelands",
@@ -797,7 +857,11 @@
   "length": 12.96,
   "room": 1,
   "covered": 0,
-  "part": 105
+  "part": 105,
+  "beside": [
+   0.0,
+   1.0
+  ]
  },
  {
   "name": "Ashfall Range",
@@ -847,7 +911,11 @@
   "length": 9.14,
   "room": 2,
   "covered": 0,
-  "part": 248
+  "part": 248,
+  "beside": [
+   2.5,
+   3.0
+  ]
  },
  {
   "name": "Fall Line",
@@ -897,7 +965,11 @@
   "length": 28.5,
   "room": 4,
   "covered": 0,
-  "part": 1159
+  "part": 1159,
+  "beside": [
+   6.0,
+   6.0
+  ]
  },
  {
   "name": "Dune Sea",
@@ -947,7 +1019,11 @@
   "length": 26.38,
   "room": 3,
   "covered": 0,
-  "part": 775
+  "part": 775,
+  "beside": [
+   4.5,
+   6.0
+  ]
  },
  {
   "name": "The Glare",
@@ -997,7 +1073,11 @@
   "length": 20.88,
   "room": 3,
   "covered": 0,
-  "part": 545
+  "part": 545,
+  "beside": [
+   3.0,
+   3.5
+  ]
  },
  {
   "name": "The Kiln",
@@ -1047,7 +1127,11 @@
   "length": 26.22,
   "room": 5,
   "covered": 0,
-  "part": 1067
+  "part": 1067,
+  "beside": [
+   4.5,
+   4.5
+  ]
  },
  {
   "name": "The Salt",
@@ -1097,7 +1181,11 @@
   "length": 8.64,
   "room": 3,
   "covered": 0,
-  "part": 216
+  "part": 216,
+  "beside": [
+   2.5,
+   6.0
+  ]
  },
  {
   "name": "Far Thunder",
@@ -1147,7 +1235,11 @@
   "length": 7.2,
   "room": 2,
   "covered": 0,
-  "part": 72
+  "part": 72,
+  "beside": [
+   2.5,
+   1.0
+  ]
  },
  {
   "name": "The Swallowing",
@@ -1197,7 +1289,11 @@
   "length": 10.16,
   "room": 2,
   "covered": 0,
-  "part": 171
+  "part": 171,
+  "beside": [
+   3.0,
+   2.0
+  ]
  },
  {
   "name": "Mire Coast",
@@ -1247,7 +1343,11 @@
   "length": 10.8,
   "room": 2,
   "covered": 0,
-  "part": 280
+  "part": 280,
+  "beside": [
+   6.0,
+   4.0
+  ]
  },
  {
   "name": "The Long Shadows",
@@ -1297,7 +1397,11 @@
   "length": 18.0,
   "room": 3,
   "covered": 0,
-  "part": 578
+  "part": 578,
+  "beside": [
+   4.5,
+   5.5
+  ]
  },
  {
   "name": "The Parch",
@@ -1347,7 +1451,11 @@
   "length": 15.12,
   "room": 4,
   "covered": 0,
-  "part": 639
+  "part": 639,
+  "beside": [
+   6.0,
+   4.5
+  ]
  },
  {
   "name": "Shadowrake",
@@ -1397,7 +1505,11 @@
   "length": 14.4,
   "room": 2,
   "covered": 0,
-  "part": 592
+  "part": 592,
+  "beside": [
+   1.5,
+   3.5
+  ]
  },
  {
   "name": "Lastlight",
@@ -1447,7 +1559,11 @@
   "length": 13.68,
   "room": 4,
   "covered": 0,
-  "part": 592
+  "part": 592,
+  "beside": [
+   4.5,
+   5.5
+  ]
  },
  {
   "name": "Windscour",
@@ -1497,7 +1613,11 @@
   "length": 7.2,
   "room": 2,
   "covered": 0,
-  "part": 266
+  "part": 266,
+  "beside": [
+   5.0,
+   3.0
+  ]
  },
  {
   "name": "The Dregs",
@@ -1547,7 +1667,11 @@
   "length": 6.48,
   "room": 1,
   "covered": 0,
-  "part": 51
+  "part": 51,
+  "beside": [
+   0.0,
+   1.0
+  ]
  },
  {
   "name": "Dry Thunder",
@@ -1597,7 +1721,11 @@
   "length": 23.04,
   "room": 2,
   "covered": 0,
-  "part": 329
+  "part": 329,
+  "beside": [
+   2.5,
+   4.0
+  ]
  },
  {
   "name": "Sourwater",
@@ -1647,7 +1775,11 @@
   "length": 15.12,
   "room": 2,
   "covered": 0,
-  "part": 192
+  "part": 192,
+  "beside": [
+   1.5,
+   2.0
+  ]
  },
  {
   "name": "Frostspine",
@@ -1697,7 +1829,11 @@
   "length": 10.8,
   "room": 1,
   "covered": 0,
-  "part": 143
+  "part": 143,
+  "beside": [
+   0.5,
+   0.5
+  ]
  },
  {
   "name": "Ammonia Flats",
@@ -1747,7 +1883,11 @@
   "length": 23.04,
   "room": 3,
   "covered": 0,
-  "part": 727
+  "part": 727,
+  "beside": [
+   3.5,
+   2.5
+  ]
  },
  {
   "name": "Auroral Umbra",
@@ -1797,7 +1937,11 @@
   "length": 31.68,
   "room": 7,
   "covered": 0,
-  "part": 1700
+  "part": 1700,
+  "beside": [
+   6.0,
+   6.0
+  ]
  },
  {
   "name": "The Blue Silence",
@@ -1847,7 +1991,11 @@
   "length": 10.27,
   "room": 1,
   "covered": 0,
-  "part": 139
+  "part": 139,
+  "beside": [
+   0.0,
+   0.0
+  ]
  },
  {
   "name": "Shatterfields",
@@ -1897,7 +2045,11 @@
   "length": 15.84,
   "room": 3,
   "covered": 0,
-  "part": 413
+  "part": 413,
+  "beside": [
+   4.5,
+   3.0
+  ]
  },
  {
   "name": "The Numb",
@@ -1947,7 +2099,11 @@
   "length": 9.36,
   "room": 2,
   "covered": 0,
-  "part": 191
+  "part": 191,
+  "beside": [
+   4.0,
+   4.5
+  ]
  },
  {
   "name": "The Veil",
@@ -1997,7 +2153,11 @@
   "length": 8.64,
   "room": 3,
   "covered": 0,
-  "part": 176
+  "part": 176,
+  "beside": [
+   6.0,
+   4.5
+  ]
  },
  {
   "name": "Nightspill",
@@ -2047,7 +2207,11 @@
   "length": 12.96,
   "room": 4,
   "covered": 0,
-  "part": 460
+  "part": 460,
+  "beside": [
+   6.0,
+   3.5
+  ]
  },
  {
   "name": "Darkreach",
@@ -2097,7 +2261,11 @@
   "length": 13.68,
   "room": 4,
   "covered": 0,
-  "part": 620
+  "part": 620,
+  "beside": [
+   6.0,
+   6.0
+  ]
  },
  {
   "name": "Lampless",
@@ -2147,7 +2315,11 @@
   "length": 12.96,
   "room": 3,
   "covered": 0,
-  "part": 186
+  "part": 186,
+  "beside": [
+   2.5,
+   2.0
+  ]
  },
  {
   "name": "Starless",
@@ -2197,7 +2369,11 @@
   "length": 12.24,
   "room": 3,
   "covered": 0,
-  "part": 199
+  "part": 199,
+  "beside": [
+   2.0,
+   2.5
+  ]
  },
  {
   "name": "The Furrows",
@@ -2247,7 +2423,11 @@
   "length": 15.84,
   "room": 2,
   "covered": 0,
-  "part": 420
+  "part": 420,
+  "beside": [
+   6.0,
+   2.0
+  ]
  },
  {
   "name": "The Glass Road",
@@ -2297,7 +2477,11 @@
   "length": 14.4,
   "room": 3,
   "covered": 0,
-  "part": 550
+  "part": 550,
+  "beside": [
+   2.5,
+   3.0
+  ]
  },
  {
   "name": "Twilight Crags",
@@ -2347,7 +2531,11 @@
   "length": 9.73,
   "room": 3,
   "covered": 0,
-  "part": 296
+  "part": 296,
+  "beside": [
+   6.0,
+   6.0
+  ]
  },
  {
   "name": "The Groaning Ice",
@@ -2397,7 +2585,11 @@
   "length": 14.4,
   "room": 3,
   "covered": 0,
-  "part": 515
+  "part": 515,
+  "beside": [
+   2.5,
+   4.0
+  ]
  },
  {
   "name": "Frostcaps",
@@ -2447,7 +2639,11 @@
   "length": 15.12,
   "room": 4,
   "covered": 0,
-  "part": 392
+  "part": 392,
+  "beside": [
+   4.0,
+   6.0
+  ]
  },
  {
   "name": "Sporefields",
@@ -2497,7 +2693,11 @@
   "length": 20.16,
   "room": 4,
   "covered": 0,
-  "part": 600
+  "part": 600,
+  "beside": [
+   5.0,
+   4.0
+  ]
  },
  {
   "name": "The Trembling",
@@ -2547,7 +2747,11 @@
   "length": 18.72,
   "room": 5,
   "covered": 0,
-  "part": 868
+  "part": 868,
+  "beside": [
+   6.0,
+   5.0
+  ]
  },
  {
   "name": "The Marches",
@@ -2597,6 +2801,10 @@
   "length": 8.18,
   "room": 2,
   "covered": 0,
-  "part": 282
+  "part": 282,
+  "beside": [
+   1.5,
+   2.5
+  ]
  }
 ]

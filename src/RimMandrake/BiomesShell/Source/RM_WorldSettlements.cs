@@ -690,6 +690,15 @@ namespace RimMandrake.Biomes
             + string.Concat(shown.Where(t => t.seal > 0.02f).OrderBy(t => t.s.Tile.tileId).Select(t => string.Format(CultureInfo.InvariantCulture, " {0}{1}:{2:0.00}:{3:0.0}",
                 t.s.Tile.tileId, t.own ? "own" : "", t.seal, 2f * Shape(t))));
 
+        /// <summary>The seals that stand now, on the planet: xyz from its middle (radius 1), w = half the width of the seal in that measure. False: the marks of
+        /// settlements are the icons of the game, and nobody here knows them.</summary>
+        public static bool Standing(List<Vector4> to)
+        {
+            if (!Drawing) return false;
+            foreach (Town t in shown) if (t.seal > 0.02f) to.Add(new Vector4(t.at.x, t.at.y, t.at.z, Shape(t) * t.depth / focal / radius));
+            return true;
+        }
+
         /// <summary>For the live proof: how many pairs of seals touch, how many hang over the rim of the planet, and how many signs of marked places lie on a seal.</summary>
         public static string Crowd()
         {

@@ -27,6 +27,9 @@ namespace RimMandrake.Biomes
         const int Queue = 3547;                                  // over the land, the roads, the mountain and the clouds; under the marks of the game (3550) and the names (3610)
         public static readonly List<Rect> Drawn = new List<Rect>();      // where the signs of the last frame stand
 
+        /// <summary>The same on the planet: xyz from its middle (radius 1), w = half the width of the sign in that measure. The names keep clear of them.</summary>
+        public static readonly List<Vector4> Standing = new List<Vector4>();
+
         static RM_KnownPlaces.Place under;                       // the sign under the mouse in the last frame that was drawn
         static int underAt = -1;
         static readonly HashSet<int> taken = new HashSet<int>();
@@ -53,7 +56,7 @@ namespace RimMandrake.Biomes
                 RM_PlaceStock.Patch(h);
                 h.Patch(AccessTools.Method(typeof(ExpandableWorldObjectsUtility), "ExpandableWorldObjectsOnGUI"), prefix: new HarmonyMethod(typeof(RM_PlaceSigns), nameof(OnGUI)));
                 if (RM_WorldLooks.CanDraw)               // after the settlements of this frame: a sign steps aside for them
-                    h.Patch(AccessTools.Method(typeof(WorldRenderer), nameof(WorldRenderer.DrawWorldLayers)), postfix: new HarmonyMethod(typeof(RM_PlaceSigns), nameof(DrawPostfix)) { priority = Priority.Last });
+                    h.Patch(AccessTools.Method(typeof(WorldRenderer), nameof(WorldRenderer.DrawWorldLayers)), postfix: new HarmonyMethod(typeof(RM_PlaceSigns), nameof(DrawPostfix)) { priority = Priority.Last + 1 });          // and before the names, which keep clear of the signs
                 h.Patch(AccessTools.Method(typeof(WorldDrawLayer_Landmarks), "DrawStandard"), prefix: new HarmonyMethod(typeof(RM_PlaceSigns), nameof(OwnLandform)));
                 h.Patch(AccessTools.Method(typeof(GenWorld), "MouseTile"), postfix: new HarmonyMethod(typeof(RM_PlaceSigns), nameof(TileOfSign)));
                 h.Patch(AccessTools.PropertyGetter(typeof(WorldInspectPane), "TileInspectString"), postfix: new HarmonyMethod(typeof(RM_PlaceSigns), nameof(Pane)));
@@ -149,7 +152,7 @@ namespace RimMandrake.Biomes
         static readonly List<int> stand = new List<int>();       // the places whose signs stand in it, like Drawn
         static int onScreen, fading;                             // the known places on the near side in the window, and the signs that are neither whole nor gone
 
-        static void Clear() { Drawn.Clear(); stand.Clear(); under = null; onScreen = fading = 0; }
+        static void Clear() { Drawn.Clear(); Standing.Clear(); stand.Clear(); under = null; onScreen = fading = 0; }
 
         static bool Here(out RM_KnownPlaces k, out PlanetLayer pl)
         {
@@ -255,6 +258,11 @@ namespace RimMandrake.Biomes
                 bool over = free && shows >= 0.5 && r.Contains(mouse);
                 if (over) { under = p; underAt = Time.frameCount; }
                 if (shows >= 0.5 && inside) { Drawn.Add(r); stand.Add(i); }
+                if (shows >= 0.5)
+                {
+                    Vector3 at = (ground + (right * (c.x - middle.x) - up * (c.y - middle.y)) * depth / focal).normalized;
+                    Standing.Add(new Vector4(at.x, at.y, at.z, size * depth / focal / 2f / pl.Radius));
+                }
                 float drawn = over ? size * 1.12f : size;
                 if (onGround)
                 {
