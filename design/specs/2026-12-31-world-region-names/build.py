@@ -14,6 +14,8 @@ A rule is terms joined by " & ". A row takes a tile that no earlier row took.
   biome:A|B      the biome (without RM_ or RUT_)        hills:>=4   elev:>=4000   arc:20..40 (degrees from the point under the sun)
   lat:-15..15    lon:-70..-50 (east is +, the sun point is 0)       near:<biome>:<n> (n tiles or fewer from a tile of that biome)
   ring:<tile>:<n> (the tile and n rings round it)
+  lane:36,0>0,56:11 (at most 11 degrees to each side of the great circle through latitude 36, longitude 0 and latitude 0, longitude 56:
+                     the ground under one orbit)
 """
 import argparse
 import collections
@@ -92,6 +94,11 @@ def _span(text):
     return float(lo), float(hi)
 
 
+def _place(lat, lon):
+    lat, lon = math.radians(lat), math.radians(lon)
+    return (math.cos(lat) * math.cos(lon), math.sin(lat), math.cos(lat) * math.sin(lon))
+
+
 def term(land, text):
     """One term of a rule -> a test of a tile."""
     key, _, val = text.strip().partition(":")
@@ -118,6 +125,12 @@ def term(land, text):
         tile, n = val.split(":")
         inside = land.rings(int(tile), int(n))
         return lambda t: t in inside
+    if key == "lane":
+        way, half = val.rsplit(":", 1)
+        a, b = (_place(*map(float, x.split(","))) for x in way.split(">"))
+        pole = _unit((a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]))
+        most = math.sin(math.radians(float(half)))
+        return lambda t: abs(_dot(land.vec[t], pole)) <= most
     raise ValueError("a rule has no term '%s'" % text)
 
 
@@ -455,12 +468,13 @@ def xml_of(labels):
 
 
 def marked_tiles(p, folder):
-    """The tiles that a name should leave free: towns, and the marked places of the plan."""
+    """The tiles that a name should leave free: towns, the marked places of the plan, and the lone islands."""
     out = {o["tile"] for o in p.places if o.get("isSettlement")}
-    path = os.path.join(folder, "called_out_tiles.csv")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as fh:
-            out |= {int(r["tile"]) for r in csv.DictReader(fh)}
+    for name in ("called_out_tiles.csv", "islands.csv"):          # a name in a sea keeps off the lone islands: each is a place to land
+        path = os.path.join(folder, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                out |= {int(r["tile"]) for r in csv.DictReader(fh)}
     return out
 
 

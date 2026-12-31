@@ -19,7 +19,7 @@ This page is written by `./maptable tour --page` from `tour.json`: change that f
 - My pick: Paint the whole plan: 931 tiles become the Abyss, 160 the Rot, 159 Sleeping Ice, and 15 take the biome round them. One word paints it and one word takes it back.
 - Do it: `./maptable take night-repaint --said "<the user's words>"`; take it back: `./maptable undo night-repaint`
   - `./maptable go night-repaint 1` (tile 19919): a small patch of Sleeping Ice with crags all round it, two steps from any older ice
-  - `./maptable go night-repaint 2` (tile 13562): the Rot in Sunreach, on the shore of the Grey Sea: its nearest older fungus land is small
+  - `./maptable go night-repaint 2` (tile 13562): the Rot in Darkreach, on the shore of the Grey Sea: its nearest older fungus land is small
   - `./maptable go night-repaint 3` (tile 12939): seven tiles of the Rot in The Verge, alone among crags
   - `./maptable go night-repaint 4` (tile 5742): the long tongue of Sleeping Ice in the Ashen Wastes: its inner border with the Abyss may look too smooth
   - `./maptable go night-repaint 5` (tile 5224): the Rot in the Knuckles and Glass Reach: a narrow straight strip along the edge of night, its border may look too smooth
@@ -37,7 +37,7 @@ This page is written by `./maptable tour --page` from `tour.json`: change that f
 - What is wrong: Nine lone tiles of desert shade lie past the edge of night, and the repaint closes round each one.
 - My pick: Paint them like the ground round them. Keep one only where you want an oasis of sand.
 - Do it: `./maptable take lone-shade-tiles --said "<the user's words>"`; take it back: `./maptable undo lone-shade-tiles`
-  - `./maptable go lone-shade-tiles 1` (tile 510): Sunreach, becomes TheRot
+  - `./maptable go lone-shade-tiles 1` (tile 510): Darkreach, becomes TheRot
   - `./maptable go lone-shade-tiles 2` (tile 1417): Sinkground, becomes Abyss
   - `./maptable go lone-shade-tiles 3` (tile 1752): Knuckles, becomes TheRot
   - `./maptable go lone-shade-tiles 4` (tile 2126): Sinkground, becomes Abyss

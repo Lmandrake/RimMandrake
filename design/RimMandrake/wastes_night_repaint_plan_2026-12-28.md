@@ -17,9 +17,9 @@ Measured in the save `world/ASHKARR_DEV_START_2026-10-21_REPAINT.rws` on Dec 28 
 
 | new biome | tiles | heat of the ground, middle | where |
 |---|---|---|---|
-| Abyss (`RM_Abyss`), cold crags | 931 | 0 °C | most of it: the Scour, Sinkground, Sunreach, Nightspill, Gray Crags, and the hills everywhere |
+| Abyss (`RM_Abyss`), cold crags | 931 | 0 °C | most of it: the Scour, Sinkground, Darkreach, Nightspill, Gray Crags, and the hills everywhere |
 | the Rot (`RM_TheRot`), fungus land | 160 | +5 °C | low, warmer ground that touches today's Rot: the Knuckles, the north end of the Gray Crags, a strip in Sinkground |
-| Sleeping Ice (`RM_SleepingIce`) | 159 | -13 °C | low, frozen ground: half of the Ashen Wastes, a third of Sunreach |
+| Sleeping Ice (`RM_SleepingIce`) | 159 | -13 °C | low, frozen ground: half of the Ashen Wastes, a third of Darkreach |
 | the land round it | 15 | +10 °C | specks of 1 to 4 tiles inside Cracked Lands (7), Leaning Scrub (3), the Long Shade (3) and the Cauldron (2) |
 
 588 Wastes tiles stay, all by day.

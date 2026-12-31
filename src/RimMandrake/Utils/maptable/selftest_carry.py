@@ -10,8 +10,8 @@ import carry as C      # noqa: E402
 
 
 def save(tile="AAA", mark="Old Valley", region="Pan", nxt=100, home="Colony", people="<li>Zo</li>", extra="", at="17011,0", line="\n",
-         toll="Zeddo's Toll", stock="<trader />", camp=""):
-    text = """<savegame><meta /><game><uniqueIDsManager><nextWorldFeatureID>%d</nextWorldFeatureID></uniqueIDsManager><world>
+         toll="Zeddo's Toll", stock="<trader />", camp="", orbit="", thing=160):
+    text = """<savegame><meta /><game><uniqueIDsManager><nextWorldFeatureID>%d</nextWorldFeatureID><nextWorldObjectID>%d</nextWorldObjectID></uniqueIDsManager><world>
 <grid><layers><values>
 <li Class="SurfaceLayer"><def>Surface</def><tileBiomeDeflate>
 %s
@@ -23,7 +23,7 @@ def save(tile="AAA", mark="Old Valley", region="Pan", nxt=100, home="Colony", pe
 <worldObjects>
 <li Class="Settlement"><def>Settlement</def><tile>5,0</tile><ID>3</ID>%s<nameInt>%s</nameInt></li>%s
 <li Class="Site"><def>Site</def><tile>6,0</tile><ID>4</ID></li>
-<li Class="Settlement"><def>Settlement</def><tile>%s</tile><ID>154</ID><nameInt>%s</nameInt></li>
+<li Class="Settlement"><def>Settlement</def><tile>%s</tile><ID>154</ID><nameInt>%s</nameInt></li>%s
 </worldObjects>
 </worldObjects>
 <features>
@@ -31,7 +31,7 @@ def save(tile="AAA", mark="Old Valley", region="Pan", nxt=100, home="Colony", pe
 </features>
 <landmarks>
 <landmarks><keys><li>1,0</li></keys><values><li><name>%s</name></li></values></landmarks>
-</landmarks></world></game></savegame>""" % (nxt, tile, tile, extra, people, stock, toll, camp, at, home, region, mark)
+</landmarks></world></game></savegame>""" % (nxt, thing, tile, tile, extra, people, stock, toll, camp, at, home, orbit, region, mark)
     return text.replace("\n", line)
 
 
@@ -61,6 +61,34 @@ def t_a_settlement_that_holds_trader_stock_gets_its_name():
 def t_a_settlement_after_one_with_no_name_gets_its_name():
     camp = '\n<li Class="Settlement"><def>Settlement</def><tile>7,0</tile><ID>9</ID></li>'
     assert C.carry(save(camp=camp), save(camp=camp, home="Deep Yard")) == save(camp=camp, home="Deep Yard")
+
+
+def rock(ident, tile, kind="AsteroidBasic"):
+    return '\n<li Class="SpaceMapParent"><def>%s</def><tile>%s,1</tile><ID>%d</ID></li>' % (kind, tile, ident)
+
+
+def t_the_line_of_asteroids_comes():
+    for line in ("\n", "\r\n"):
+        full = save(orbit=rock(26, 7) + rock(30, 99, "Wreck") + rock(33, 8), line=line)
+        small = save(tile="BBB", orbit=rock(26, 70) + rock(33, 8) + rock(160, 71) + rock(161, 72), thing=162)
+        want = save(tile="BBB", orbit=rock(26, 70) + rock(30, 99, "Wreck") + rock(33, 8) + rock(160, 71) + rock(161, 72), thing=162, line=line)
+        assert C.carry(full, small) == want
+
+
+def t_no_asteroid_goes_on_the_place_of_another_thing():
+    full = save(orbit=rock(26, 7) + rock(30, 70, "Wreck") + rock(33, 8) + rock(34, 71, "Wreck"))
+    small = save(orbit=rock(26, 70) + rock(33, 9) + rock(160, 71) + rock(161, 72) + rock(162, 7), thing=163)
+    want = save(orbit=rock(26, 7) + rock(30, 70, "Wreck") + rock(33, 9) + rock(161, 72) + rock(34, 71, "Wreck"), thing=163)
+    assert C.carry(full, small) == want
+    assert C.rocks_in_line(full, small, str)[1:] == (1, 3)
+
+
+def t_asteroids_of_another_game_are_refused():
+    full, more = save(orbit=rock(26, 7)), rock(160, 8) + rock(161, 9)
+    assert not refused(full, save(orbit=rock(26, 7) + more, thing=162))
+    assert refused(full, save(orbit=rock(27, 7) + more, thing=162)), "an asteroid of the full save that the small one lacks"
+    assert refused(full, save(orbit=rock(26, 7) + rock(150, 8), thing=162)), "a new asteroid with a number that the full save gave out"
+    assert refused(full, save(orbit=rock(26, 7) + more, thing=161)), "a new asteroid with a number that is not given out yet"
 
 
 def t_the_same_planet_changes_nothing():

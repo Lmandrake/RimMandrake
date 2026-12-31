@@ -59,7 +59,7 @@ ITEM = "DONOR_COATS_REDRAW_SIX_HUNDRED_TO_GO"
 SW_ITEM = "TEXREGEN_SWBESTIARY_DECIDE_NO_ROSTER_OWNS_IT"
 HOUSE = ("Painterly vanilla-RimWorld house style, matte, no outlines, never cute; one centred subject on a "
          "transparent background, no ground, no props, no baked shadow.")
-# The arid region the colony starts in (canonical start tile 17007 is RM_Stillsand, region The Breaks) and the
+# The arid region the colony starts in (canonical start tile 17007 is RM_Stillsand, on the Fall Line) and the
 # desert biomes of ours that share its register. A judgment for ORDERING only, never a tile count.
 START = ["RM_Stillsand", "RM_LeaningScrub", "RM_LongShade", "RM_Wastes", "RM_BlueDesert",
          "RM_FloodedCanyon", "RM_Pyrelands"]

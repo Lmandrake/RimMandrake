@@ -41,10 +41,13 @@ PROVE = os.path.join(HERE, "prove_world_names_live.py")
 KERNEL, GAME, MOD, LOOK, INK, PROJ = "RM_WorldNamesKernel.cs", "RM_WorldNames.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldLookNames.cs", "RM_Biomes.csproj"
 ZOOM = "RM_WorldZoomKernel.cs"      # the heights at which every mark of the ground leaves: the names ask it
 FILES = (KERNEL, GAME, MOD, LOOK, INK, PROJ, ZOOM)
-# The names that the lore fixed before this work (./lore, read 2026-12-31): each stays on the map under its own name.
+# The names that the lore or his own word of 2026-12-31 fixed (./lore): each stays on the map under its own name.
 LORE = ("The Scald", "Twilight Sea", "Grey Sea", "The Chill", "Cloudthief", "Rust Cathedral", "The Scorch", "The Forge", "Cratercrown", "Dew Horn",
-        "Dew Belt", "The Anvil", "Dune Sea", "The Kiln", "Fall Line", "Pyrelands", "Fever Wood", "The Salt", "Nightspill", "Sunreach", "Auroral Umbra",
-        "Ammonia Flats", "Lantern Deeps")
+        "Dew Belt", "The Anvil", "Dune Sea", "The Kiln", "Fall Line", "Pyrelands", "Fever Wood", "The Salt", "Nightspill", "Darkreach", "Auroral Umbra",
+        "Ammonia Flats", "The Trembling", "The Marches", "Lampless")
+# "There should be no Latnern Deeps area of the map" (his word, 2026-12-31): the Deeps are underground, and their openings are marks.
+NO_LAND = ("Lantern Deeps", "The Lantern Deeps")
+FALLS = ("Fall Line", "RUT_FallLine")       # the land where wrecks fall, and the mark that the mod Fall Line Arrivals reads
 PLANET = os.path.join(REPO, "world", "map_table", "planet_real_2026-12-31")
 LIST = os.path.join(REPO, "world", "map_table", "names_on_real_planet.jsonl")      # the stamp for that planet, as `maptable replay` runs it
 # A name at the start of its line, a mark under it, and the one clear place nine steps along the line (the last question of `clears`):
@@ -396,6 +399,7 @@ def t_the_names_are_the_plan(f):
             for n in plan if n in have and (have[n]["kind"], have[n]["tier"]) != (plan[n]["kind"], plan[n]["tier"])]
     bad += ["%s has no line of why" % r["name"] for r in rows if len(r["why"].strip()) < 12]
     bad += ["the lore fixed the name %s and the map does not carry it" % n for n in LORE if n not in have]
+    bad += ["%s is a land of the map: it lies underground and is no land of the surface" % n for n in NO_LAND if n in have]
     if len(have) != len(names_of(f["names"])):
         bad.append("a name stands twice")
     return bad[:6]
@@ -514,11 +518,12 @@ def t_every_letter_is_on_the_sheet(f):
 
 
 def t_stamp_gives_each_tile_its_name(f):
-    """The stamp takes every old name off the planet, gives each tile the name of region_tiles.csv, and changes nothing else of a tile."""
+    """The stamp takes every old name off the planet, gives each tile the name of region_tiles.csv, puts the mark of the Fall Line on its
+    tiles and on no other, and changes nothing else of a tile."""
     import stamp_names as S
     p, labels, region = f["dump"], f["labels"], f["region_names"]
     try:
-        tiles, pairs = S.edit_of(p, region, labels)
+        tiles, pairs = S.edit_of(p, region, labels, f.get("stamp_marks", S.MARK_OF))
     except ValueError as e:
         return ["the stamp refuses: %s" % e]
     new = {a["uniqueID"]: a["name"] for b, a in pairs if b is None}
@@ -534,11 +539,16 @@ def t_stamp_gives_each_tile_its_name(f):
     if wrong:
         bad.append("%d tiles get another name than region_tiles.csv gives (tile %d first)" % (len(wrong), wrong[0]))
     for t, (b, a) in tiles.items():
-        c = a.copy()
+        c, d = a.copy(), b.copy()
         c.region = b.region
-        if c != b or b != p.tiles[t]:
-            bad.append("the stamp changes more of tile %d than its name" % t)
+        for s in (c, d):
+            s.mutators = [m for m in s.mutators if m != FALLS[1]]
+        if c != d or b != p.tiles[t]:
+            bad.append("the stamp changes more of tile %d than its name and the mark of the Fall Line" % t)
             break
+    fall = {t for t, n in region.items() if n == FALLS[0]}
+    if {t for t, (b, a) in tiles.items() if FALLS[1] in a.mutators} != fall:
+        bad.append("the mark %s does not stand on the tiles of the %s and on no other" % (FALLS[1], FALLS[0]))
     for b, a in pairs:
         if b is None and region.get(a["center_tile"]) != a["name"]:
             bad.append("%s has its middle on a tile of %s" % (a["name"], region.get(a["center_tile"])))
@@ -547,6 +557,8 @@ def t_stamp_gives_each_tile_its_name(f):
     if sorted(kept.values()) != sorted(l["name"] for l in labels):
         bad.append("the list in the repo brings %d names, the plan has %d: stamp it again (stamp_names.py)" % (len(kept), len(labels)))
     stale = [int(t) for e in f["list"] for t, (b, a) in e["tiles"].items() if kept.get(int(a.rsplit("|", 1)[1] or 0)) != region.get(int(t))]
+    if {int(t) for e in f["list"] for t, (b, a) in e["tiles"].items() if FALLS[1] in a.split("|")[11].split(";")} != fall:
+        bad.append("the list in the repo puts %s on other tiles than those of the %s: stamp it again" % (FALLS[1], FALLS[0]))
     if stale or sum(len(e["tiles"]) for e in f["list"]) != len(p.tiles):
         bad.append("the list in the repo names %d tiles otherwise than region_tiles.csv (tile %s first): stamp it again" % (len(stale), stale[:1]))
     return bad[:5]
@@ -806,6 +818,8 @@ def file_mutants(f):
         (t_the_names_are_the_plan, "names", names.replace('text="Cloudthief"', 'text="Cloudgrabber"')),
         (t_the_names_are_the_plan, "names", names.replace('kind="sea" tier="1"', 'kind="sand" tier="1"', 1)),
         (t_the_names_are_the_plan, "regions", f["regions"].replace("Cratercrown,range,2", "Cratercrown,range,1")),
+        (t_the_names_are_the_plan, "names", names.replace('text="The Trembling"', 'text="Help Yourself"')),
+        (t_the_names_are_the_plan, "names", names.replace('text="Redcap"', 'text="Lantern Deeps"')),
         (t_each_name_lies_on_its_land, "names", swapped),
         (t_each_name_lies_on_its_land, "names", names.replace('text="The Chill" kind="sea" tier="2" height="%s" ink="light"' % chill["height"], 'text="The Chill" kind="sea" tier="2" height="%s" ink="dark"' % chill["height"])),
         (t_letters_fit_their_land, "names", names.replace('height="%s"' % a["height"], 'height="9.5"', 1)),
@@ -816,6 +830,9 @@ def file_mutants(f):
         (t_stamp_gives_each_tile_its_name, "labels", f["labels"][:-1]),
         (t_stamp_gives_each_tile_its_name, "list", [dict(e, tiles=dict(e["tiles"], **{str(one): [e["tiles"][str(one)][0], e["tiles"][str(one)][1].rsplit("|", 1)[0] + "|-1000"]})) for e in f["list"]]),
         (t_stamp_gives_each_tile_its_name, "list", [dict(e, regions=[r for r in e["regions"] if not (r[0] is None and r[1]["name"] == "The Kiln")]) for e in f["list"]]),
+        (t_stamp_gives_each_tile_its_name, "list", [dict(e, tiles={t: [b, x.replace("RUT_FallLine", "Caves")] for t, (b, x) in e["tiles"].items()}) for e in f["list"]]),
+        (t_stamp_gives_each_tile_its_name, "stamp_marks", {}),
+        (t_stamp_gives_each_tile_its_name, "stamp_marks", {"Dune Sea": "RUT_FallLine"}),
         (t_stamp_gives_each_tile_its_name, "labels", [dict(l, tile=one) if l["name"] == "The Kiln" else l for l in f["labels"]]),
         (t_the_game_asks_the_rules, GAME, f[GAME].replace("K.ByHeight(", "1f - Mathf.InverseLerp(800f, 1000f, ")),
         (t_the_game_asks_the_rules, GAME, f[GAME].replace("K.Clear(", "Whole(")),

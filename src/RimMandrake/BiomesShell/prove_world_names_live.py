@@ -35,7 +35,7 @@ NAMES = os.path.join(HERE, "WorldNames", "names.xml")
 VIEWS = {
     "whole_day": ("The Anvil", 620), "whole_dusk": ("Twilight Sea", 620), "whole_night": ("Auroral Umbra", 620), "whole_far_day": ("The Anvil", 860),
     "middle_day": ("Dune Sea", 330), "middle_scald": ("The Scald", 300), "middle_dusk": ("Fall Line", 330), "middle_night": ("Nightspill", 330),
-    "close_day": ("Cloudthief", 170), "close_scald": ("Cratercrown", 170), "close_dusk": ("Fever Wood", 170), "close_night": ("Lantern Deeps", 170),
+    "close_day": ("Cloudthief", 170), "close_scald": ("Cratercrown", 170), "close_dusk": ("Fever Wood", 170), "close_night": ("The Chill", 170),
 }
 SETTLE_S = 1.6           # wait-for: the camera stops after a look
 ASKED_PART, STILL_PART = 0.0004, 0.00002      # share of the points of a picture that change by more than 24 of 255: moved at the first, still at the second

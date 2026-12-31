@@ -846,7 +846,7 @@ def build():
                     np.nonzero((d_gray < 26) & (bear_off(18.0) < 36) & ~sea)[0]))
     regions.append(("Pyrelands", "waste",
                     np.nonzero([x == "ZBiome_Grasslands" for x in B])[0]))
-    regions.append(("Sunreach", "waste",
+    regions.append(("Darkreach", "waste",
                     np.nonzero((arc > 96) & (arc < 124) & (off_gray < 55) & ~sea)[0]))
     regions.append(("Nightspill", "waste",
                     np.nonzero((arc > 96) & (arc < 124) & (off_twi < 55) & ~sea)[0]))

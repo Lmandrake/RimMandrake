@@ -206,7 +206,7 @@ arithmetic target was **~8.6%** and the painted result is **8.14%**. The west
 Anvil (arc<20, flat-topped substellar plateau) · Dune Sea (20–40) ·
 **Rust Cathedral** (arc<12.5, bear within 118° of 40 — mechanoids, permanently at
 war) · **Scorch** (12.5–17, broken arcs) · Pyrelands · Nightspill ·
-Sunreach · The Ash Verge · The Long Dark · **Umbra** (>152) ·
+Darkreach · The Ash Verge · The Long Dark · **Umbra** (>152) ·
 Ammonia Flats · Salt Gate (the deltas).
 
 ## 3b. The ancient history under the map — TERRAMANUFACTURE, ruled
@@ -609,7 +609,7 @@ deliberate stretch of the biome, not an oversight.
   single block by a factor of fifteen**: 1,362 tiles planet-wide sit above 0.5, and the
   biggest connected one is **305 tiles centred on the Cathedral** — 236 the intrusion
   itself, the rest its halo spilling into the Anvil and Scorch. The next largest anywhere
-  is 21 tiles, in Sunreach.
+  is 21 tiles, in Darkreach.
 - 🤖 **Every Free Droid seat that ringed the intrusion is now INSIDE it.** *Cell Seven*,
   *No Master*, *Vent Forty*, *Vent Twelve*, *The Cracking Yard* and *No Owner* moved off
   the surrounding `ExtremeDesert` and jungle onto Cathedral ground, joining *Second
@@ -1395,7 +1395,7 @@ Five tiles render bright magenta. They are exactly the five sarlacc landmarks:
 
 | landmark | tiles | region |
 |---|---|---|
-| `sw_DeadSarlacc` | 1837, 15623, 20456, 15905 | Glare · Dry Marches · Kiln · Pale Flats |
+| `sw_DeadSarlacc` | 1837, 15623, 20456, 15905 | Glare · The Parch · Kiln · Pale Flats |
 | `sw_Sarlacc` | 2920 | Dew Belt |
 
 **Star Wars Animal Collection (Continued)** (`mlie.starwarsanimalcollection`, active)

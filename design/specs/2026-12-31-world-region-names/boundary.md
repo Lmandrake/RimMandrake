@@ -1,6 +1,6 @@
 # Boundary for the names of lands and seas on the world map: which names, and how they are lettered
 
-Design Version 0.1.0.
+Design Version 0.2.0.
 
 Code: `src/RimMandrake/BiomesShell/Source/RM_WorldNames.cs` (the drawing), `RM_WorldNamesKernel.cs` (its rules, no game in them),
 `RM_WorldLookNames.cs` (the ink that a look gives a name), `src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldNames.xml`,
@@ -10,7 +10,7 @@ The names and their rules: `regions.csv` beside this page. Tools beside this pag
 (the sheet of letters), `stamp_names.py` (the names onto a save), `live.py` (a copy of a save into a game, and its dump), `ground.py` (how
 bright the painted ground is under each name, into `ground.csv`), `letters.py`, `maps.py`, `mock.py`, `bench.py`, `look.py` (pictures for a
 person; `bench.py` is a preview that does not know the marks or the tiers of the game).
-The planet that the names are built on: `world/map_table/planet_real_2026-12-31/` (the dump of the save `ASHKARR_DEV_START_2026-12-31_MARKS`).
+The planet that the names are built on: `world/map_table/planet_real_2026-12-31/` (the dump of the save `ASHKARR_LOOK_MARKS_AND_ISLANDS_2026-12-31`).
 The stamp for that planet: `world/map_table/names_on_real_planet.jsonl`.
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_world_names.py`.
 Live proof: `python3 src/RimMandrake/BiomesShell/prove_world_names_live.py` (it needs a game with pictures, held by the caller).
@@ -18,6 +18,10 @@ Live proof: `python3 src/RimMandrake/BiomesShell/prove_world_names_live.py` (it 
 The user, 2026-12-31: "Can anything be done with the placenames on the worldmap? They are faint white ghosts that seem far too large and
 rather in the way, while adding little. It would be worth a pass to have Fable revisit them, regenerate them based on what's really there
 now, and display them better. Yes, I'm happy with the mark placement and repaint."
+
+The user, 2026-12-31, on the first names: "There should be no Latnern Deeps area of the map." "They should be evocative, not slapstick. They
+should be descriptive". "Fall Line was supposed to be a large area where things tend to fall from orbit onto the planet." His words fixed The
+Trembling, Darkreach, The Marches and Lampless. The Lantern Deeps is a biome under the ground, so no land carries its name.
 
 ## What was wrong
 
@@ -29,7 +33,9 @@ now, and display them better. Yes, I'm happy with the mark placement and repaint
 
 ## What a person sees
 
-- 53 names, each on the land or sea that it names today. `regions.csv` lists each with its kind, its tier, its rule and one line of why.
+- 52 names, each on the land or sea that it names today. `regions.csv` lists each with its kind, its tier, its rule and one line of why.
+- The Fall Line is a belt of about 1,200 tiles over the middle of the day side, and its name shows from the whole globe. It is a rule of play
+  too: each of its tiles carries the mark `RUT_FallLine`, which the mod Fall Line Arrivals reads to let wrecks fall there.
 - A land, a range, a wood, an ice field: spaced capitals and small capitals. A sea: italic. Dark ink with a soft light glow on bright ground,
   pale ink with a soft dark glow on dark ground. The ground is measured: `ground.py` reads the painted globe beside the line of each name
   in a live game and writes its brightness (0 black, 1 white) into `ground.csv`; under 0.46 a name takes pale ink. A name with no reading
@@ -53,9 +59,10 @@ now, and display them better. Yes, I'm happy with the mark placement and repaint
 ## How it works
 
 - **The names are the regions of the save** (`WorldFeatures`, each tile in one). `stamp_names.py` writes them onto a save as a list of edits
-  for `maptable replay`: every old region goes, and each tile gets the name that `regions.csv` gives it on that planet.
+  for `maptable replay`: every old region goes, and each tile gets the name that `regions.csv` gives it on that planet. The same list puts the mark `RUT_FallLine` on the tiles of
+  the Fall Line and takes it off every other tile.
 - `build.py` reads `regions.csv` and a dump of the planet. A row takes the tiles of its rule that no earlier row took (biome, hills, height,
-  degrees from the point under the sun, place); small loose parts and unnamed tiles join the name beside them. For each name it searches the
+  degrees from the point under the sun, place, a lane of a given width between two points); small loose parts and unnamed tiles join the name beside them. For each name it searches the
   largest connected part for the best line: long, far from the edge, level before tilted, straight before bent, off marked tiles.
 - `names.xml` gives each name three places of its line (in the frame of the game), the height of a capital in tile widths, its tier, its kind
   and its ink. `letters.xml` gives the width and the cell of each letter. Only the alpha of `letters.dds` counts: up to one half it is the
@@ -104,8 +111,8 @@ now, and display them better. Yes, I'm happy with the mark placement and repaint
   for its letters on its line. The gaps of a sea's name at its own height do not pass a quarter of a letter height, those of every other name one letter height. Test: `t_letters_fit_their_land`.
 - **every-letter-is-on-the-sheet.** Each letter of each name has a whole picture on the sheet in the face of its kind, and the sheet is a
   picture that the game reads. Test: `t_every_letter_is_on_the_sheet`.
-- **stamp-gives-each-tile-its-name.** The stamp takes every old name off, gives each tile the name of `region_tiles.csv`, and changes nothing
-  else of a tile. The list in the repo (`world/map_table/names_on_real_planet.jsonl`) brings the same names to the same tiles.
+- **stamp-gives-each-tile-its-name.** The stamp takes every old name off, gives each tile the name of `region_tiles.csv`, puts the mark
+  `RUT_FallLine` on each tile of the Fall Line and on no other, and changes nothing else of a tile. The list in the repo (`world/map_table/names_on_real_planet.jsonl`) brings the same names to the same tiles.
   Test: `t_stamp_gives_each_tile_its_name`.
 - **bow-runs-through-its-places.** A name starts on the first place of its line and ends on the third, each letter flat on the planet, and
   the kernel and `letters.py` set each letter on the same spot. Test: `t_bow_runs_through_its_places`.
@@ -143,6 +150,8 @@ Enforcement of the live promises: none, a game with pictures is needed; `prove_w
 - The frame of a planet dump (`worldgeom`) is not the frame of the game: game = (z, y, -x). Measured on the dump of 2026-12-30: with this
   turn the label of 71 of the 72 old regions falls on a tile of its own region; with each of four other turns, 10 or fewer.
 - The game loads a `.dds` as a colour picture (`ModDdsLoader`, `linear: false`), so the colour channels may be bent. The alpha is not.
+- The replay compares floats exactly, so a list for `maptable replay` is made from a dump of the very save that it is replayed on. A list
+  made from another dump of the same planet differs in the last digits of heat and pollution (675 tiles on 2026-12-31) and is refused.
 - `build.py` takes about 100 seconds: the search for the lines.
 - The planet moves under the names: on 2026-12-31 the planet of the campaign differed from the dump `world/map_table/planet_rules_2` in 676
   tiles. Build on a dump of the save that will be stamped (`live.py copy`), never on an older dump.

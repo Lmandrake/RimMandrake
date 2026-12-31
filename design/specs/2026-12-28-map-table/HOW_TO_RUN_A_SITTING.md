@@ -33,7 +33,7 @@ Run everything from your seat clone (`/home/mandrake/rm/bench`, level with origi
 | "no, back" | `./maptable undo` (the last one) · `undo 7` (that one) · `undo <stop>` (a whole stop) |
 
 Put `./maptable` before each. Add `--said "<the user's words, whole>"` to every edit. `<tiles>` can also be
-`region:Sunreach`, `biome:RM_Wastes&arc>90`, `mutator:X`, `all`; `./maptable --help` lists every form. `arc` is the
+`region:Darkreach`, `biome:RM_Wastes&arc>90`, `mutator:X`, `all`; `./maptable --help` lists every form. `arc` is the
 distance in degrees from the point under the sun; past 90 is the dark.
 
 After each edit, read what it prints. `THIS EDIT BREAKS A RULING` names the tile and the ruling: say it to the user in one
@@ -64,7 +64,8 @@ The game's copy is not the finished planet: the mods of the planet are not the s
 `./maptable replay world/map_table/<sitting>.jsonl --save-as <save name>`. A replay refuses whole when a tile is not as the list found it.
 
 The lists run in this order: `dec29b.jsonl`, `rules_repaint_2.jsonl` (the repaint by the user's rules), `start_name.jsonl`, then one of `marks_on_real_planet.jsonl`
-and `marks_with_islands.jsonl` (the marked places; the second one also makes the eight lone islands). After an edit on the ground of the
+and `marks_with_islands.jsonl` (the marked places; the second one also makes the eight lone islands), then `names_on_real_planet.jsonl` (the names of
+lands and seas and the mark of the Fall Line; it stands on the planet with the islands). After an edit on the ground of the
 second list, make the second list again from a new dump: `repaint_boundary.md` beside this page has the command.
 
 ## The save of the campaign
@@ -73,7 +74,7 @@ A save made here lacks the people, the faiths and the goods of every mod that is
 
 1. Save the finished planet here: `./maptable replay <the last list> --save-as <small>`.
 2. `python3 src/RimMandrake/Utils/maptable/carry.py <the full save.rws> <small.rws> <a new name.rws>`. It takes the tiles, the landmarks, the regions and the names
-   of the settlements, and leaves every other byte.
+   of the settlements, the asteroids when the small save holds more of them, and leaves every other byte.
 3. Prove it: `./maptable start <a new name> --from <the new save>` and the same with the old save, each in a game that has just started. The planet reads as the
    list says, and the new save's log has no error that the old one's lacks. Then `canon.yml` may name the new save.
 

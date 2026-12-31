@@ -42,7 +42,7 @@ The game side (reading and writing whole tiles) has its own page: `design/specs/
 - **each-stop-can-be-shown-and-done.** Every stop of the tour has a real tile, a sentence of what is wrong, a pick, and commands that exist.
 - **the-tour-page-says-the-tour-of-today.** `TOUR.md` is what `tour --page` writes from `tour.json`.
 - **every-mark-is-true-of-its-tile** (`selftest_needs.py`). Each landmark and each mutator stands on ground that has what it needs: the biome, the heat, the hills, the water beside it, and for a landmark its own mutator. `mark_needs.csv` has one row for each kind; a kind with no row is a fault. The mend takes a false mark away, and a shore or a mountain gets the shape that its neighbours make.
-- **the-planet-is-carried-and-all-else-stays** (`selftest_carry.py`). `carry.py` takes the tiles, the landmarks, the regions and the names of the settlements from the save of the small list, and leaves every other byte of the full save. It writes a new file only, and refuses a save of another form.
+- **the-planet-is-carried-and-all-else-stays** (`selftest_carry.py`). `carry.py` takes the tiles, the landmarks, the regions and the names of the settlements from the save of the small list, and the asteroids when that save holds more of them than the full one, and leaves every other byte of the full save. No asteroid goes on the place of another thing in orbit: an old one stays where it was, a new one is left out, and the program says how many. It writes a new file only, and refuses a save of another form.
 
 ## LIMITS
 
