@@ -202,6 +202,11 @@ def t_a_drawing_that_is_still_refused_stays_where_it_is():
         assert kept == {f: f.read_bytes() for f in (tmp / "failed").iterdir()} and not list((tmp / "done").iterdir())
 
 
+def none_left_out(tests) -> None:
+    left_out = {n for n in globals() if n.startswith("t_")} - {t.__name__ for t in tests}
+    assert not left_out, "main() runs every test of this file: %s" % left_out
+
+
 def main() -> int:
     tests = (t_a_sheet_of_parts_is_not_held_against_the_place_of_its_guide,
              t_a_drawing_that_stands_on_the_map_is_held_against_it,
@@ -213,8 +218,7 @@ def main() -> int:
              t_the_finish_leaves_the_parts_of_a_sheet_where_they_were_painted,
              t_a_drawing_that_was_refused_wrongly_comes_back_with_no_new_drawing,
              t_a_drawing_that_is_still_refused_stays_where_it_is)
-    left_out = {n for n in globals() if n.startswith("t_")} - {t.__name__ for t in tests}
-    assert not left_out, "main() runs every test of this file: %s" % left_out
+    none_left_out(tests)
     todo = [t for t in tests if not sys.argv[1:] or t.__name__ in sys.argv[1:]]
     bad = 0
     for t in todo:
