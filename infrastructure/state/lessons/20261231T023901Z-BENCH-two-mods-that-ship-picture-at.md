@@ -1,0 +1,1 @@
+Two mods that ship a picture at the same path under Textures: the later mod's picture shows for everybody, so a picture meant for one people (Faces' Jawa hood) changes that garment on all others. Give such a picture a path of its own.

@@ -1,0 +1,1 @@
+A picture put into a mod's Textures by hand (a stand-in too) breaks the art ledger's chain: ./publish then refuses the real picture. Put stand-ins into the game folder only, and every picture of the repo in through the art ledger's writer (artwrite.TextureWriter).
