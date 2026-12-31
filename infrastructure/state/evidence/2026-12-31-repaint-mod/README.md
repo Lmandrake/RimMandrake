@@ -10,7 +10,10 @@ boards without the mod; `ours`: the first look, before the corrections; `proof`:
   colours agree with the file in the mod, and are farther from the game's own picture).
 - 182 things that draw a folder of pictures: 0 count a picture twice. The game finds each picture twice (`Beer=2/4`: 2 drawn, 4 found); the
   patch `OnePictureOnce` keeps one of each.
-- 43 boards with about 800 things: 0 exceptions. The review save was closed and loaded again, with its 780 signs: 0 exceptions.
+- 43 boards with 799 things: 0 exceptions.
+- The review save `BaroqueBasicsReview` (ArchBig's Saves folder; 737 of the 799 things, 780 signs) was loaded in ArchSmall at 04:10 PST, put on its
+  brightest hour, saved and loaded again: 0 exceptions, 0 errors, clear weather, no game condition. The pictures in `review` were taken from that load.
+  Steam geysers of the map stand under a few boards.
 
 ## Cost
 
