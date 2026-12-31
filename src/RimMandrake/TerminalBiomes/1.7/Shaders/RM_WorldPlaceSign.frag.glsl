@@ -14,11 +14,12 @@ void main()
     vec4 land = settleLand();
     vec3 c = t.rgb;
     float own = max(lookLum(land.rgb), 0.02);
-    c = mix(c, lookLum(c) / own * land.rgb, max(mix(0.17, 0.44, spent), vWind.z) * land.w);     // dust of its land lies on it
-    c = mix(c, lookLum(c) * vec3(0.93, 0.98, 1.06), 0.30 * spent);                          // a dead one is cold and grey
+    c = mix(c, lookLum(c) / own * land.rgb, max(mix(0.17, 0.62, spent), vWind.z) * land.w);     // dust of its land lies on it
+    c = mix(c, land.rgb, 0.20 * spent * land.w);                                            // and a dead one is half filled with it
+    c = mix(c, lookLum(c) * vec3(0.93, 0.98, 1.06), 0.12 * spent);                          // a dead one is cold and grey
     c = mix(c, lookLum(c) * vec3(0.76, 0.96, 1.16), 0.42 * night);                          // no sun on it in the dark: the light of the sky
     c = max((c - 0.34) * (1.06 + 0.26 * afar) + 0.35, 0.0) * mix(1.05, 0.94, spent);
-    c *= settleSun() * uMaterial._Color.rgb * (1.0 + 0.22 * vPlace.w + night * mix(0.20, 0.40, spent));      // in the dark it keeps a little light of its own, or nobody finds it
+    c *= settleSun() * uMaterial._Color.rgb * (1.0 + 0.22 * vPlace.w + night * mix(0.20, 0.95, spent));      // in the dark it keeps a little light of its own, or nobody finds it
 
     // the air round it: from afar a breath of shade parts it from bright land, and in the dark a breath of light from dark land
     vec2 rim = smoothstep(vec2(0.0), vec2(0.10), uv) * smoothstep(vec2(0.0), vec2(0.10), 1.0 - uv);
