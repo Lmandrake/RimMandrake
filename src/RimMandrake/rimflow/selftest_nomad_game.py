@@ -369,7 +369,10 @@ def t_a_game_that_its_run_restarts_is_never_called_away():
     def look(step, real):
         def f(self, *a):
             going.append(step)
-            said.append((step, GL.query("j")["line"], self.link_words()))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                state_rc = N.main(["state", "NomadH1"])
+            said.append((step, GL.query("j")["line"], state_rc, out.getvalue(), self.link_words()))
             return real(self, *a)
         return f
     N.Far._finish_log, N.Far.push = look("stop", real_stop), look("start", real_push)
@@ -381,9 +384,11 @@ def t_a_game_that_its_run_restarts_is_never_called_away():
     finally:
         N.Far._finish_log, N.Far.push = real_stop, real_push
     check(going == ["stop", "start"], "both were looked at while they ran", going)
-    for step, line, words in said:
+    for step, line, state_rc, state_out, words in said:
         check("HELD" in line and "does not answer" not in line and "stops or starts it now" in line and words in line,
               "query during a %s says that the run does it" % step, line)
+        check(state_rc == 0 and "does not answer" not in state_out and "stops or starts it now" in state_out and words in state_out,
+              "state during a %s says that the run does it" % step, (state_rc, state_out))
     check(H1.link_words() is None and "stops or starts" not in GL.query("j")["line"], "a game that is up says nothing", GL.query("j")["line"])
 
 
@@ -416,6 +421,9 @@ def t_a_log_reader_that_ended_alone_is_opened_again():
     n = read(log).count("\n")
     check(until(lambda: read(log).count("\n") > n + 5), "the log grows again under the same start", read(log)[-200:])
     check(until(lambda: H1.link_words() is None) and mac() == (True, True), "and the game was not touched", H1.link_words())
+    GI.stop(name="j")
+    check(read(log) == read(os.path.join(BOX, "rw/save/Logs/Player.log")) and read(log).endswith("last words\n"),
+          "after the stop the reopened log is whole, each line once", read(log)[-200:])
 
 
 def t_a_start_needs_the_callers_own_hold():
@@ -528,16 +536,23 @@ def t_a_full_disk_ends_the_launch_wait_with_its_cause():
 
 def t_a_start_with_little_room_deletes_the_texture_cache():
     check(4_000_000 <= N.CACHE_ROOM_KB <= (4 << 20), "the texture-cache room threshold is 4 GB", N.CACHE_ROOM_KB)
-    cache, save = os.path.join(BOX, "rw/save/TextureCache/v47/a.zip"), os.path.join(BOX, "rw/save/Saves/kept.rws")
+    cache = os.path.join(BOX, "rw/save/TextureCache/v47/a.zip")
+    save, game = os.path.join(BOX, "rw/save/Saves/kept.rws"), os.path.join(BOX, "rw/game/RimWorld")
     for free, stays in ((N.CACHE_ROOM_KB, True), (N.CACHE_ROOM_KB - 1, False)):
         fresh()
         claim()
         write(cache, "made by an earlier load")
+        write(save, "one", OLD)
+        write(game, "exe", OLD)
         write(os.path.join(BOX, "free_kb"), str(free))
-        rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+        # keep both files open across launch so a deleted-and-recreated file cannot reuse the old inode
+        with open(save, "rb") as sf, open(game, "rb") as gf:
+            save_ino, game_ino = os.fstat(sf.fileno()).st_ino, os.fstat(gf.fileno()).st_ino
+            rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
         check(rc == 0 and os.path.exists(cache) == stays and ("texture cache was deleted" in text) != stays,
               "%d KB free: the cache %s" % (free, "stays" if stays else "goes, and the line says so"), text)
-        check(read(save) == "one" and os.path.exists(os.path.join(BOX, "rw/game/RimWorld")), "the saves and the game stay")
+        check(read(save) == "one" and os.stat(save).st_ino == save_ino and os.stat(game).st_ino == game_ino,
+              "the saves and the game stay untouched on Nomad", (os.stat(save).st_ino, save_ino, os.stat(game).st_ino, game_ino))
 
 
 def t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on():
@@ -882,9 +897,12 @@ def t_a_scene_run_reads_its_trace_from_nomad():
     chunks = [json.loads(line) for line in read(transfers).splitlines()]
     check(sorted(chunks) == sorted([row % (3, "tick"), row % (4, "close")]),
           "the next look transfers only the new trace bytes", chunks)
+    write(os.path.join(far, "tps_1_w1_1.jsonl"), row % (5, "start"))
+    got = take()
+    check(got == [4, 5], "a file that became shorter is read again from its start", got)
     write(os.path.join(far, "tps_1_w1_2.jsonl"), "")
     got = take()
-    check(got == [1, 2, 3], "a file that became shorter is read again from its start", got)
+    check(got == [5], "a file truncated to empty drops its old rows", got)
     check(not os.path.exists(os.path.join(J, "JawaBench/tps")), "the instance folder gets no copy before the stop")
     away(True)
     try:
