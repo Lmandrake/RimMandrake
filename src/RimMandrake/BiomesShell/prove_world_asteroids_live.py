@@ -29,7 +29,7 @@ from prove_world_sea_looks_live import STILL, change  # noqa: E402
 from prove_world_settlements_live import CLICK, MOUSE  # noqa: E402
 
 OURS, FX, SEA = ("RimMandrake.Biomes." + n for n in ("RM_WorldAsteroids", "RM_WorldEffects", "RM_WorldSeaLooks"))
-# picture: longitude, latitude, distance from the middle of the planet (the sun stands over 0, 0)
+# picture: longitude, latitude, distance from the middle of the planet (the sun stands over longitude 0, some degrees north or south with the season)
 VIEWS = {"1_sun_side": "0,5,1100", "2_edge_of_day": "80,5,900", "3_night_side": "180,5,1100", "4_oblique": "35,28,1100", "5_close": "88,2,430", "6_edge_near": "75,0,600",
          "7_close_oblique": "60,20,470", "8_ground_view": "88,2,400"}
 # several cameras for each way of the light, because from one only a few rocks stand free of their neighbours; the rings are off for these

@@ -81,7 +81,14 @@ Measured on 2026-12-30 on the game Steve3 (window 1028x749, frame limit off, 44 
 - the whole line in view: 2.07 ms for a frame without, 2.03 ms with. Close: 2.49 ms without, 2.48 ms with. The cost is below what this reading can show:
   single turns differ by up to 0.8 ms. Two earlier rounds the same day gave differences from -0.57 to +0.08 ms.
 - our drawing on the processor: 0.07 to 0.13 ms for a frame. The two sheets are read once, in 0.3 to 0.4 s.
+- The landed build in a window of 1900x1000: UNMEASURED. The machine carried other games and one same frame took from 3 to 27 ms.
 - Not measured: a 4K window, a weak graphics card, and the time of the graphics card alone.
+
+## NOT SEEN IN THE GAME
+
+- A rock deep in the shadow of the planet: no asteroid of the save of 2026-12-29 stands there. The nearest one is at the edge of the shadow and is still lit.
+  The bench draws that shadow, and the selftest reads it.
+- The machines kind: no asteroid of that save has old machines. The bench draws it.
 
 ## To draw them again
 

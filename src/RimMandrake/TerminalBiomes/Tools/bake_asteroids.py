@@ -14,7 +14,7 @@ import argparse
 import multiprocessing
 import os
 import numpy as np
-from scipy.ndimage import map_coordinates
+from scipy.ndimage import gaussian_filter, map_coordinates
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "1.7", "WorldAsteroids")
@@ -191,22 +191,26 @@ def bake(k):
         dust[y0:y1, x0:x1] *= 1 - .85 * (top > 0)
     metal, seams = np.zeros_like(r), np.zeros_like(r)
     ground0 = d * r[..., None]
+    bed = gaussian_filter(r, 22 * SUPER, mode="nearest") if rock.get("hull") else r           # the wide shape of the stone, without its bumps
     for i in range(rock.get("hull", 0)):
         m = unit(np.array([[1, .3, .4], [-1, -.2, .5], [.2, 1, -.3], [-.3, -1, -.4], [.3, .2, -1], [-.2, .3, 1]][i % 6]) + .35 * rng.normal(size=3)).astype(np.float32)
         near_ = d @ m; at = np.unravel_index(near_.argmax(), near_.shape); here = ground0[at]
-        up = unit(m + .30 * rng.normal(size=3)).astype(np.float32); a = unit(np.cross(up, rng.normal(size=3))).astype(np.float32); b = np.cross(up, a)
+        up = unit(m + .16 * rng.normal(size=3)).astype(np.float32); a = unit(np.cross(up, rng.normal(size=3))).astype(np.float32); b = np.cross(up, a)
         lift = float(here @ up); q = d * (lift / np.clip(d @ up, .3, None))[..., None] - here; u_, v_ = q @ a, q @ b; long, wide_ = .30 + .16 * rng.random(), .15 + .09 * rng.random()
         flat = (near_ > .45) & (d @ up > .55)
         if i % 3 == 2:                                                                      # a pipe that lies half sunk, with rings round it
             R_ = .060; ring = np.abs((u_ / .11) - np.round(u_ / .11)) < .13; e = R_ * np.where(ring, 1.16, 1.0)
-            top = np.sqrt(np.clip(e * e - v_ * v_, 0, None)) + lift + .004; on = flat & (np.abs(u_) < long * 1.25) & (np.abs(v_) < e * .97); line = ring
+            top = np.sqrt(np.clip(e * e - v_ * v_, 0, None)) + lift + .004; on = flat & (np.abs(u_) < long * 1.25) & (np.abs(v_) < e * .97); line = ring; edge = np.minimum(long * 1.25 - np.abs(u_), e - np.abs(v_))
         else:                                                                               # a plate with straight edges, a step in it and lines between its sheets
             step = np.where(v_ > wide_ * .30, .014, 0); top = lift + .012 + step
             line = (np.abs(u_ / .115 - np.round(u_ / .115)) < .045) | (np.abs(v_ - wide_ * .30) < .006)
             torn_ = long * (1 + .22 * np.sign(noise(np.stack([v_ * 6, v_ * 0 + i + .5, v_ * 0], -1))))   # its end is broken off in steps
-            on = flat & (u_ > -long) & (u_ < torn_) & (np.abs(v_) < wide_); top = top - .003 * line
+            on = flat & (u_ > -long) & (u_ < torn_) & (np.abs(v_) < wide_); top = top - .003 * line; edge = np.minimum(np.minimum(u_ + long, torn_ - u_), wide_ - np.abs(v_))
         reach = np.where(on, top / np.clip(d @ up, .3, None), 0)
-        on &= (reach > r - .012) & (reach < r * 1.09 + .02)                                                              # stone lies over the rest of it
+        reach = np.where(on, np.minimum(reach, bed * 1.045 + .012), 0)
+        on &= reach > r - .012                                                              # stone lies over the rest of it
+        # A high wall cannot stand on a sheet of heights: it frays into a comb. So a sheet that would stand free leans on the wide shape of the stone, and its edges slope.
+        slope = np.clip(edge / .022, 0, 1); reach = r + (reach - r) * slope * slope * (3 - 2 * slope)
         r = np.where(on, np.maximum(reach, r * (r > reach)), r); metal = np.where(on, 1.0, metal); seams = np.where(on, line, seams); dust = np.where(on, 0, dust)
     r = -smin(-r / r.max(), np.float32(-LOW - .05), .06)                                   # no place thinner than the sheet can hold
     assert r.min() > LOW + .01, "%s: the thinnest place is %.3f, under LOW" % (rock["name"], r.min())
