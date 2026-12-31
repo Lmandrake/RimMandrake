@@ -94,6 +94,11 @@ def t_a_sheet_is_refused_for_what_harms_a_sheet():
         refused_for(judged(tmp, paint(tmp / "rgb.png", HEADS, mode="RGB"), ref, **SHAPE), "no alpha channel")
         cut = paint(tmp / "cut.png", (*HEADS[:3], (320, 60, W, 110)))
         refused_for(judged(tmp, cut, ref, **SHAPE), "cut off", "right")
+        haze = paint(tmp / "haze.png", HEADS)
+        with Image.open(haze) as im:
+            ImageDraw.Draw(im).rectangle((20, 120, 69, 199), fill=(*HAND[:3], 20))          # too faint to be a part, far below them
+            im.save(haze)
+        refused_for(judged(tmp, haze, ref, **SHAPE), "faint pixels")
         r = judged(tmp, paint(tmp / "tall.png", HEADS, (W, 300)), ref, **SHAPE)
         assert (r["status"], r["worker_status"]) == ("failed", "size_mismatch"), r
 

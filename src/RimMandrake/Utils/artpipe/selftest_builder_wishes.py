@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -274,6 +275,11 @@ def t_a_fault_of_form_is_named():
                       ("no cells", {k: v for k, v in TANK.items() if k != "cells"})):
         check(f"one fault: {name}", len(B.faults(bad, Path("."))) == 1, str(B.faults(bad, Path("."))))
     check("a good wish has no fault", B.faults(TANK, Path(".")) == [], str(B.faults(TANK, Path("."))))
+    hs, _ = queue([dict(TANK, kind="poster")])
+    said = subprocess.run([sys.executable, str(HERE / "builder_wishes.py"), "check", str(hs / "runs" / RUN / "outbox" / "art_wanted.json")],
+                          capture_output=True, text=True)
+    check("`check FILE` names the wish, the field and its repair", said.returncode == 1
+          and f"{RUN} wish water_tank: kind 'poster': use one of thing, building" in said.stdout, f"{said.returncode} {said.stdout}{said.stderr}")
 
 
 def t_a_letter_waits_for_the_last_drawing_of_the_run():
