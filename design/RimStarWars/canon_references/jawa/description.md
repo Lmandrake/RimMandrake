@@ -231,6 +231,7 @@ His words: "Stay steady, not a cartoon. And I want to drop the hood pointing up 
 - Opening: flat, pure black. Never a face in shadow.
 - Eyes: two round gems, glowing yellow to orange, by default close together and high in the opening. No pupils, no lids, no blinking. The light is steady: no flicker with speech or mood.
 - Gem place: each Jawa has his own height of the two gems in the opening and his own spacing between them, for life. The player can set both in the editor. They give each a quiet character (low: sly or shy; high: alert; close: intense; wide: innocent); they never change with mood.
+- Gem looks: colour (yellow to orange to red-orange), size and brightness are each Jawa's own and the player's to set, and one gem may differ slightly from the other in height, size, tilt or brightness. Slight: he looks handmade, never broken. The natural brightness always stays clearly above the dim light of a hurt eye.
 - Gaze: the gems never move by themselves. He looks by turning the whole hood.
 - Eye damage: a cracked, dim or missing light, true to his health.
 - Speech: no mouth. The head nods and moves with the syllables; that alone shows who is talking. The hands may move with it.
