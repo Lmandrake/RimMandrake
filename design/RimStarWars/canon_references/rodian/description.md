@@ -150,3 +150,9 @@ Breadth pictures (variety only, never the model of the canon check):
 
 ## ruling
 (empty — owner has not reviewed this race yet)
+
+## The user's rulings of Dec 31 2026 (they stand above canon pictures that differ)
+
+- "THEY DO NOT HAVE PUPILS NOR EYES THAT MOVE. Just black spheres", and they have no lids. Some canon pictures show lids (Wald, Gork) or blue eyes; the eyes never move, never blink and never shut.
+- "The mouth of the Rhodian should duplicate the rubbery snout look, that's very important." His four pictures: `owner_snout_pink_blue_eyes.png`, `owner_snout_family_of_three_live.png`, `owner_snout_green_mask_front.png`, `owner_snout_pale_front.png`.
+- What the four pictures show: the face below the eyes narrows into one long, soft, rubbery snout; the mouth is a small puckered opening at its very tip, with thick soft lips that push forward; fine wrinkles run round the snout; no human lips, no teeth, no jaw line, no chin.
