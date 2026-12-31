@@ -227,6 +227,15 @@ def t_an_idle_hansolo_clone_expires():
           "an-idle-hansolo-clone-expires: no root holds the live pool clones or the HanSolo runs", roots)
 
 
+def t_the_old_seat_temp_is_swept():
+    text = (OC.UNIT_DIR / "stevedesktop/rm-scratch-reap.service.d/90-stevedesktop.conf").read_text()
+    env = dict(e.split("=", 1) for e in OC.effective(text)["Environment"])
+    roots = env["SCRATCH_REAP_ROOTS"].split(":")
+    check("%h/.seat-tmp" in roots and "%h/rmbig/seat-tmp" in roots,
+          "the-old-seat-temp-is-swept: both seat temp folders are roots (17,813 entries stayed in ~/.seat-tmp on the hard "
+          "disk and the borrower walk of each run read them, 2026-12-31)", roots)
+
+
 def _gb(v):
     return float(v[:-1]) if v.endswith("G") else None
 
@@ -438,6 +447,7 @@ def main():
     t_deadman_rechecks_units_every_pass()
     t_a_just_landed_unit_text_waits_one_deployer_cycle()
     t_an_idle_hansolo_clone_expires()
+    t_the_old_seat_temp_is_swept()
     t_a_persistent_interval_timer_arms_on_enable()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0

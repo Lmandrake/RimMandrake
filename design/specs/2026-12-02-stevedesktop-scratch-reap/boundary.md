@@ -13,6 +13,9 @@ pool floor also selects the reaper's largest-first order under pressure. On 2026
 - **stevedesktop-installs-the-shared-timer-and-its-own-service-settings.** `ops_clocks.py install rm-scratch-reap`
   on SteveDesktop adds the repository's host drop-in. Archmagi uses the base service as before. SteveDesktop's
   WSL bootstrap calls the installer once the runner checkout and user manager are available.
+- **the-old-seat-temp-is-swept.** `~/.seat-tmp` is a root beside `~/rmbig/seat-tmp`, so the seat TMPDIR backstop and the
+  fixture sweep age it as on Archmagi. Evidence: 17,813 entries stood there on 2026-12-31, the newest of `BENCH` from
+  12-23; the borrower walk took 57 minutes of one run, 84% to 96% of samples in that folder, and the runs ran back to back.
 - **an-idle-hansolo-clone-expires.** The roots hold `~/rmbig/runs/hansolo_idle_clones`, where a HanSolo clone that nobody works in is
   put, and `~/hansolo` is the last mirror, so a commit is proved pushed against HanSolo's own `main`. A commit on another branch only is
   bundled to `D:` first. Every check stays (24 hours, borrowers, live processes, mentions). `~/rmbig/runs` is no root: `runs/clones` is
