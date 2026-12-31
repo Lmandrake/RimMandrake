@@ -22,6 +22,7 @@ import sys
 import tempfile
 import types
 import xml.etree.ElementTree as ET
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RM = os.path.dirname(HERE)
@@ -478,6 +479,11 @@ def nearest(geom, v):
     return best
 
 
+# The limits of the page (boundary.md, letters-fit-their-land), written here and not read from build.py, the tool that writes names.xml.
+TALLEST = {1: 2.0, 2: 1.4, 3: 0.8}       # a capital of a tier, in tile widths
+WIDEST_GAP, WIDEST_SEA_GAP = 1.0, 0.25   # in letter heights, at a name's own height
+
+
 def t_letters_fit_their_land(f):
     """A capital is never taller than its tier allows, a name at its own height has room for all its letters on its line, and the
     line of a sea is no longer than its italic letters can fill without standing far apart."""
@@ -488,14 +494,14 @@ def t_letters_fit_their_land(f):
         tier, h = int(n["tier"]), float(n["height"])
         if h > 2.0 + 1e-9:
             bad.append("%s has capitals %.2f tiles tall: over two tiles a name is in the way (his words: far too large and rather in the way)" % (n["text"], h))
-        if h > B.TIER_HEIGHT[tier][1] + 1e-9:
-            bad.append("%s is %.2f tiles tall; tier %d allows %.2f" % (n["text"], h, tier, B.TIER_HEIGHT[tier][1]))
+        if h > TALLEST[tier] + 1e-9:
+            bad.append("%s is %.2f tiles tall; tier %d allows %.2f" % (n["text"], h, tier, TALLEST[tier]))
         own = sum(float(faces[face][c]["w"]) * size for face, c, size in B.marks_of(n["text"], n["kind"]))
         length = L.Bow(*n["line"]).length / arc
         if own * h > length * 1.06:                                  # the line is fitted on a flat picture of the land: a few hundredths differ
             bad.append("%s needs %.1f tiles for its letters and its line is %.1f" % (n["text"], own * h, length))
         gaps = max(1, len(n["text"]) - 1)
-        most = min(1.0, B.MOST_SPREAD_OF.get(n["kind"], B.MOST_SPREAD))        # capitals a letter height apart are the widest that reads as one word
+        most = WIDEST_SEA_GAP if n["kind"] == "sea" else WIDEST_GAP        # capitals a letter height apart are the widest that reads as one word
         if (length - own * h) / gaps / h > most + 0.08:              # the same few hundredths of the line, in the gaps
             bad.append("%s stands with gaps of %.2f letter heights at its own height; a name of its kind opens to %.2f at most: letters far apart are spelled out, not read" % (
                 n["text"], (length - own * h) / gaps / h, most))
@@ -822,7 +828,7 @@ def main():
                     bad.append(("mutants", "%r is not in the kernel: update the fault" % old))
                 elif not check(run(dict(f, **{KERNEL: f[KERNEL].replace(old, new, 1)}), dotnet, where)):
                     bad.append(("mutants", "%s stays green with a fault in the kernel (%r)" % (check.__name__, old)))
-            for check, key, change in file_mutants(f):
+            for check, key, change in file_mutants(f) + loose_tool_mutants(f):
                 planted += 1
                 if not check(dict(f, **{key: change})):
                     bad.append(("mutants", "%s stays green with a fault in %s" % (check.__name__, key)))
@@ -832,6 +838,36 @@ def main():
         print("FAIL %s: %s" % (n, w))
     print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(on_kernel) + len(on_files) + 1, planted))
     return 1 if bad else 0
+
+
+def loose_tool_mutants(f):
+    """[(the check that must go red, the key of f, its value with a fault)], each with build.py as loose as the fault: names that pass a
+    limit of the page together with the tool that wrote them must still go red."""
+    faces, _ = letters_of(f["letters"])
+    names = f["names"]
+    rows = names_of(names)
+
+    def changed(n, key, value):
+        row = next(l for l in names.splitlines() if 'text="%s"' % n["text"] in l)
+        return names.replace(row, row.replace('%s="%s"' % (key, n[key]), '%s="%s"' % (key, value)))
+
+    def spread_to(n, gap):                                          # the height at which the gaps of this name are `gap` letter heights
+        own = sum(float(faces[face][c]["w"]) * size for face, c, size in B.marks_of(n["text"], n["kind"]))
+        return changed(n, "height", "%.3f" % (L.Bow(*n["line"]).length / f["tile_arc"] / (own + gap * max(1, len(n["text"]) - 1))))
+
+    def loose(tool, value):
+        def check(g):
+            with mock.patch.object(B, tool, value):
+                return t_letters_fit_their_land(g)
+        check.__name__ = "t_letters_fit_their_land with a loose build.%s" % tool
+        return check
+
+    sea = next(n for n in rows if n["kind"] == "sea")
+    middle = next(n for n in rows if n["tier"] == "2" and 0.9 < float(n["height"]) <= 1.4)
+    return [
+        (loose("MOST_SPREAD_OF", {"sea": 1.0}), "names", spread_to(sea, 0.6)),
+        (loose("TIER_HEIGHT", {1: (1.6, 2.0), 2: (0.9, 1.4), 3: (0.5, 1.9)}), "names", changed(middle, "tier", "3")),
+    ]
 
 
 def file_mutants(f):

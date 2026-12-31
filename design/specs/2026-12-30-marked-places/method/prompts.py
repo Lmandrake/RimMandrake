@@ -53,7 +53,8 @@ AGAIN = ("Wide sheet with {twice} separate small pictures in an even grid of {n}
 "Each has one big bold shape and few parts, so that it is still known when the picture is shrunk to 30 pixels, and fills 80 percent of its cell.\n{strange}{cells}\n"
 "Bottom row: under each picture the same place at the same size and angle after it was stripped bare and left for a hundred years: still known as the same thing, but dead, broken, lower, half buried in grey dust, "
 "what glowed and what could be carried off is gone, cold ash grey and dark umber alone, no colour, no light.\n{style}")
-WHERE = ("first", "second", "third", "fourth")
+WHERE = ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",      # one for each kind: again() may name them all in one row
+         "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth")
 
 
 def sheet():

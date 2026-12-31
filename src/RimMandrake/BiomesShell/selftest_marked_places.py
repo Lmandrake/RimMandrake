@@ -692,6 +692,19 @@ def t_bench_offers_what_it_reads(f):
 STAMP_TEST = os.path.join(os.path.dirname(winbuild.__file__), "maptable", "selftest_stamp.py")
 
 
+def t_prompts_name_any_number_of_kinds(f):
+    """`again:<kinds>` paints any of the kinds again on one sheet, as few or as many as are named."""
+    words = {"__name__": "prompts_under_check"}
+    exec(compile(f["prompts"], "prompts.py", "exec"), words)
+    kinds = words["KINDS"]
+    try:
+        text = words["again"](list(kinds))
+    except IndexError:
+        return ["prompts.py again: gives no words when all %d kinds are named" % len(kinds)]
+    cells = re.findall(r"^Top row, (\w+) picture: ", text, re.M)
+    return [] if len(set(cells)) == len(kinds) and all(t in text for t in kinds.values()) else ["prompts.py again: does not give each of %d kinds its own place in the row" % len(kinds)]
+
+
 def t_only_the_plan_stands(_):
     """The stamp has its own test, with its planted cases, beside its code; this door runs it with the promise of the page."""
     r = subprocess.run([sys.executable, STAMP_TEST], capture_output=True, text=True, encoding="utf-8")
@@ -759,6 +772,7 @@ DEF_MUTANTS = (
     (K, "<order>5</order>", "<order>5</order><mutators><li>RUT_Kiln</li></mutators>"),      # five signs for one crater
 )
 GAME_MUTANTS = (
+    (t_prompts_name_any_number_of_kinds, "prompts", ', "fifth", "sixth"', ""),
     (t_signs_ask_the_rules, SIGN, "RM_BiomesSettings.placesThin * ", ""),
     (t_signs_ask_the_rules, SIGN, "over = free && shows >= 0.5 && ", "over = free && "),
     (t_signs_ask_the_rules, SIGN, "faded[i] = RM_KnownPlacesKernel.Fade(faded[i], shows, Time.unscaledDeltaTime);", "faded[i] = shows;"),
@@ -827,12 +841,12 @@ def main():
     scratch = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "").strip() or rm_str("selftest_tmp")
     os.makedirs(scratch, exist_ok=True)
     where = tempfile.mkdtemp(prefix="markedplaces_", dir=scratch)
-    f.update(art=signs_shipped(where), icons=icons_shipped(where), bake=read(BAKE), draw=read(os.path.join(METHOD, "draw.sh")), bench=read(BENCH))
+    f.update(art=signs_shipped(where), icons=icons_shipped(where), bake=read(BAKE), prompts=read(os.path.join(METHOD, "prompts.py")), draw=read(os.path.join(METHOD, "draw.sh")), bench=read(BENCH))
     bad = []
     on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered,
                  t_few_from_afar, t_each_has_its_own_close_by, t_whole_or_gone)
     on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship, t_painted_and_not_flat, t_a_living_sarlacc_is_not_a_dead_one,
-               t_lies_in_the_land, t_only_the_plan_stands, t_draw_asks_from_where_it_is_run, t_bench_offers_what_it_reads,
+               t_lies_in_the_land, t_only_the_plan_stands, t_prompts_name_any_number_of_kinds, t_draw_asks_from_where_it_is_run, t_bench_offers_what_it_reads,
                t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped,
                t_proof_sees_a_sign_that_went)
     try:

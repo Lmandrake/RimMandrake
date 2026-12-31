@@ -66,15 +66,20 @@ def t_smaller_than_an_asteroid(o):
 
 
 def t_round_the_terminator(o):
-    off = [abs(math.degrees(math.atan2(p[2], math.hypot(p[0], p[1])))) for p in pieces(o, "rocks", "gravel")]
-    off.sort()
-    bad = [] if off[len(off) // 2] < 3 and off[-1] < 14 else ["the rubble does not follow the terminator: half of it within %.1f degrees, all within %.1f" % (off[len(off) // 2], off[-1])]
-    turn = {int(math.degrees(math.atan2(p[1], p[0])) // 15) for p in o["rocks"]}
-    return bad if len(turn) == 24 else bad + ["the ring is not closed: %d of 24 parts hold rocks" % len(turn)]
+    bad = []
+    for who, kinds, ring in (("rubble", ("rocks", "gravel"), "rocks"), ("dust", ("dust",), "dust")):
+        off = sorted(abs(math.degrees(math.atan2(p[2], math.hypot(p[0], p[1])))) for p in pieces(o, *kinds))
+        if not (off[len(off) // 2] < 3 and off[-1] < 14):
+            bad.append("the %s does not follow the terminator: half of it within %.1f degrees, all within %.1f" % (who, off[len(off) // 2], off[-1]))
+        turn = {int(math.degrees(math.atan2(p[1], p[0])) // 15) for p in o[ring]}
+        if len(turn) != 24:
+            bad.append("the ring is not closed: %d of 24 parts hold %s" % (len(turn), ring))
+    return bad
 
 
 def t_clear_of_rings_and_planet(o):
     r = [(math.sqrt(p[0] ** 2 + p[1] ** 2 + p[2] ** 2), p[3]) for p in pieces(o, "rocks", "gravel")]
+    r += [(math.sqrt(p[0] ** 2 + p[1] ** 2 + p[2] ** 2), 0.0) for p in o["dust"]]      # dust by its middle: its square is soft and wide
     inner, ring = min(a - s for a, s in r), float(re.search(r"ringInner = ([\d.]+)f", read(os.path.join(SRC, "RM_WorldEffects.cs")))[1]) * 100
     outer = max(a + s for a, s in r)
     return ["the belt goes from %.1f to %.1f: the planet ends at 100 and the broken rings begin at %.0f" % (inner, outer, ring)] if inner < 110 or outer >= ring else []
@@ -318,7 +323,13 @@ def t_live_proof_card_share():
     return bad
 
 
+SKIP = "for (int skip = 0; skip < 3; skip++) dice.Bell();"      # in the kernel, where a piece that broke off no other has its place
+DUST_ALONE = "if (kind == Kind.Dust) { %s } " + SKIP
 KERNEL_MUTANTS = (  # (the check that must go red, file, old, new)
+    (t_round_the_terminator, KERNEL, SKIP, DUST_ALONE % "z += 60.0;"),
+    (t_round_the_terminator, KERNEL, SKIP, DUST_ALONE % "x = Math.Abs(x);"),
+    (t_clear_of_rings_and_planet, KERNEL, SKIP, DUST_ALONE % "x *= 0.7; y *= 0.7;"),
+    (t_clear_of_rings_and_planet, KERNEL, SKIP, DUST_ALONE % "x *= 1.3; y *= 1.3;"),
     (t_thousands_of_all_sizes, "def", "<gravel>14000<", "<gravel>90<"),
     (t_thousands_of_all_sizes, KERNEL, "-1.0 / power)", "-0.01 / power)"),
     (t_smaller_than_an_asteroid, "def", "<rockMost>2.9<", "<rockMost>5<"),
