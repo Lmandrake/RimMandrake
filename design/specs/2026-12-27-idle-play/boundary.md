@@ -61,6 +61,8 @@ run them on small repositories and records. A play itself needs a live headless 
   lane while the user is at the laptop. A lane that ends a play under one of these conditions stops.
 - **no-play-passes-ten-days.** One colony plays at most 9.75 days and its timing, by the user's rule against long waits.
 - **a-look-that-failed-says-so.** A laptop, a lock, a store or a machine that does not answer reads `COULD NOT LOOK`, the tick exits 1, and no lane starts.
+- **only-new-rows-come-over.** A tick brings over the rows of Guardian that are not here yet, compressed, so its time does not grow with the rows
+  already here. A file there that was begun anew comes whole, and a row whose line has not ended stays there.
 - **both-machines-play-different-cells.** Guardian gets named cells, and they stay out of Archmagi's lanes for three hours or until their rows come.
 
 ## DOES NOT SURVIVE (not promised)

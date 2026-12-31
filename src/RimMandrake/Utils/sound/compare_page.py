@@ -63,17 +63,7 @@ function draw() {{
 </script>
 """
 
-UNIT = """[Unit]
-Description=The sound comparing page of {dest}
-
-[Service]
-ExecStart=/usr/bin/python3 {dest}/compare_page.py serve {dest}
-Restart=always
-RestartSec=5
-
-[Install]
-WantedBy=default.target
-"""
+TEMPLATE = "rm-sound-compare@.service"      # its text lives in Utils/systemd, the one home of every unit
 
 
 def read_json(path, default=None):
@@ -206,23 +196,33 @@ def serve(dest, port=None):
 
 
 def unit_name(dest):
-    return "rm-sound-compare-" + re.sub(r"[^a-z0-9]+", "-", Path(dest).resolve().name.lower()).strip("-") + ".service"
+    """The instance of TEMPLATE for DEST: the folder in systemd's path escaping, which %f in the unit turns back."""
+    path = str(Path(dest).resolve()).strip("/").encode("utf-8")
+    safe = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:_."
+    inst = "".join("-" if c == 47 else chr(c) if c in safe and not (i == 0 and c == 46) else "\\x%02x" % c
+                   for i, c in enumerate(path))
+    return TEMPLATE.replace("@", "@" + inst)
 
 
 def install(dest, unit_dir=None, systemctl=("systemctl", "--user")):
-    """Write and enable a user unit that serves DEST: it starts now, after a crash, and when the machine starts."""
+    """Enable a user unit that serves DEST: it starts now, after a crash, and when the machine starts. Run it from the tree:
+    the unit's text is read from Utils/systemd, which the copy in DEST does not have."""
     dest = Path(dest).resolve()
     Store(dest)
+    home = Path(__file__).resolve().parents[1] / "systemd" / TEMPLATE
+    if not home.is_file():
+        print(f"no {home}: run install from the tree's compare_page.py, not from the copy in the page's folder")
+        return 1
     unit_dir = Path(unit_dir or Path.home() / ".config/systemd/user")
     unit_dir.mkdir(parents=True, exist_ok=True)
     name = unit_name(dest)
-    (unit_dir / name).write_text(UNIT.format(dest=dest), encoding="utf-8")
+    (unit_dir / TEMPLATE).write_text(home.read_text(encoding="utf-8"), encoding="utf-8")
     for args in (["daemon-reload"], ["enable", name], ["restart", name]):
         p = subprocess.run([*systemctl, *args], capture_output=True, text=True, timeout=CALL_S)
         if p.returncode:
             print(f"systemctl {' '.join(args)} failed: {(p.stdout + p.stderr).strip()[-300:]}")
             return 1
-    print(f"installed {name}: {unit_dir / name}")
+    print(f"installed {name}: {unit_dir / TEMPLATE}")
     return 0
 
 

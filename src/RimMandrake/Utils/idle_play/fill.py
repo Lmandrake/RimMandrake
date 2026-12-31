@@ -20,6 +20,7 @@ from collections import Counter
 import csv
 import fcntl
 import glob
+import hashlib
 import json
 import os
 import re
@@ -403,20 +404,32 @@ def nomad_part(cells, looked):
 
 def ssh(command, text=None, run=subprocess.run):
     env = " ".join("%s=%s" % kv for kv in GUARDIAN_ENV.items())
-    return run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", GUARDIAN_SSH, "%s %s" % (env, command)], input=text, capture_output=True, text=True, timeout=CALL_S)
+    return run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "Compression=yes", GUARDIAN_SSH, "%s %s" % (env, command)], input=text, capture_output=True, text=True, timeout=CALL_S)
 
 
 def fetch(run=subprocess.run):
-    """Guardian's rows come over whole -> None, or why they could not be read (the old copy stays)."""
-    p = ssh("bash -c 'f=$IDLE_PLAY_HOME/rows.jsonl; test ! -e $f || cat $f; echo END'", run=run)
-    if p.returncode or not p.stdout.endswith("END\n"):
-        return "COULD NOT LOOK at Guardian's rows: %s" % (p.stderr.strip()[-200:] or "the answer was cut short")
-    got = [x for x in p.stdout[:-4].splitlines() if x.strip()]
-    for x in got:
-        json.loads(x)
+    """Guardian's new rows come over -> None, or why they could not be read (the old copy stays). rows.jsonl only grows, at
+    hundreds of kB a row, so what the copy here holds does not cross again; a far file that does not start with the copy (voided
+    and begun anew) comes whole. The last row stays there until its line has ended."""
     path = os.path.join(home(), "rows.guardian.jsonl")
-    with open(path + ".new", "w", encoding="utf-8") as fh:
-        fh.write("".join(x + "\n" for x in got))
+    have = b""
+    if os.path.exists(path):
+        with open(path, "rb") as fh:
+            have = fh.read()
+    far = ('f=$IDLE_PLAY_HOME/rows.jsonl; if [ ! -e $f ]; then echo WHOLE; '
+           'elif [ "$(head -c %d $f | sha256sum | cut -c1-64)" = %s ]; then echo MORE; tail -c +%d $f || exit 1; '
+           'else echo WHOLE; cat $f || exit 1; fi; echo END' % (len(have), hashlib.sha256(have).hexdigest(), len(have) + 1))
+    p = ssh("bash -c '%s'" % far, run=run)
+    mode, _, rest = p.stdout.partition("\n")
+    if p.returncode or mode not in ("MORE", "WHOLE") or not rest.endswith("END\n"):
+        return "COULD NOT LOOK at Guardian's rows: %s" % (p.stderr.strip()[-200:] or "the answer was cut short")
+    new = rest[:-4]
+    new = new[:new.rfind("\n") + 1]
+    for x in new.splitlines():
+        if x.strip():
+            json.loads(x)
+    with open(path + ".new", "wb") as fh:
+        fh.write((have if mode == "MORE" else b"") + new.encode("utf-8"))
     os.replace(path + ".new", path)
     return None
 

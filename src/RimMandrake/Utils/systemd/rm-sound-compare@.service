@@ -1,0 +1,12 @@
+# One page on which the user hears an old sound beside a new one (sound/compare_page.py). The instance name is the page's
+# folder in systemd's path escaping (%f gives it back). compare_page.py install DEST writes this file and enables one instance.
+[Unit]
+Description=The sound comparing page of %f
+
+[Service]
+ExecStart=/usr/bin/python3 %f/compare_page.py serve %f
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

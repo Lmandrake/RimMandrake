@@ -184,6 +184,20 @@ def t_verdict_refused_never_locks():
         fx.done()
 
 
+def t_verdict_takes_the_conductors_route():
+    fx = Fx()
+    try:
+        a = wav(fx.files / "a.wav", cry(2))
+        assert cli("need", "add", "RT_Call", "--mod", "src/RimTest/ModB")[0] == 0
+        assert cli("add", "RT_Call", a, "--origin", "generated")[0] == 0
+        assert cli("verdict", "refused", fx.sha(a)[:8], "--at", "2026-12-31", "--per-ruling", "A_RULING", "--why", "he said so")[0] == 0
+        rec = [s for s in map(__import__("json").loads, (fx.db / "samples.jsonl").read_text().splitlines())
+               if s["id"] == fx.sha(a)][0]
+        assert rec["heard"] == {"verdict": "refused", "at": "2026-12-31", "per_ruling": "A_RULING", "why": "he said so"}, rec
+    finally:
+        fx.done()
+
+
 def t_verdict_passed_is_no_approval():
     fx = Fx()
     try:
@@ -226,7 +240,8 @@ def t_noise_census_lists_the_breakers():
 
 def main():
     tests = [t_noise_measure_tells_a_bed_from_a_voice, t_door_refuses_plain_noise, t_door_leaves_his_own_lock,
-             t_verdict_refused_never_locks, t_verdict_passed_is_no_approval, t_noise_census_lists_the_breakers]
+             t_verdict_refused_never_locks, t_verdict_takes_the_conductors_route,
+             t_verdict_passed_is_no_approval, t_noise_census_lists_the_breakers]
     fails = 0
     for t in tests:
         try:

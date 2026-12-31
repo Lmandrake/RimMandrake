@@ -15,7 +15,7 @@ Design and promises: design/specs/2026-12-19-sound-roster/boundary.md. Run it as
     ./sound unlock NEED
     ./sound publish [--apply] [--deploy]                    write every lock into the mods; dry run unless --apply
     ./sound check                                           faults of the record and of what the mods hold
-    ./sound verdict refused|passed-trial SAMPLE... [--at DATE] [--where ".."] [--owner-said ".."]   what the user's ear said
+    ./sound verdict refused|passed-trial SAMPLE... [--at DATE] [--where ".."] [--owner-said|--per-ruling|--why ".."]   what the user's ear said
     ./sound noise [TEXT] [--mod M]                          each clip that a mod plays and that breaks the clean-sound rule
     ./sound page [TEXT] [--family F] [--mod M] [--status S] [--name N] [--by seat:S|judge:M]   the listening sheet
     ./sound enact <store>/<name>.decisions.json [--publish] [--deploy]   lock the rows marked Lock on the sheet
@@ -481,7 +481,7 @@ class Roster:
                 lines.append(said + "; locked on the user's own word")
         return lines
 
-    def verdict(self, refs, verdict, at="", where="", owner_said=""):
+    def verdict(self, refs, verdict, at="", where="", owner_said="", per_ruling="", why=""):
         """Record what the user's ear said of each sample. `refused` takes the sample off every lock, so the mod plays
         what played before it (a hand-written def) or nothing; `passed-trial` records the fact and approves nothing.
         -> (sample ids, ids of the needs whose lock changed)"""
@@ -493,7 +493,7 @@ class Roster:
         changed = []
         for sid in sids:
             rec = {k: v for k, v in (("verdict", verdict), ("at", at or now_iso()), ("where", where),
-                                     ("owner_said", owner_said)) if v}
+                                     ("owner_said", owner_said), ("per_ruling", per_ruling), ("why", why)) if v}
             old = self.samples[sid].get("heard") or {}
             if old.get("verdict") == "refused" and verdict != "refused":
                 continue            # a refusal stands: a later trial that he let it pass in does not lift it
@@ -1555,6 +1555,7 @@ def main(argv=None) -> int:
     sp.add_parser("check")
     p = sp.add_parser("verdict"); p.add_argument("verdict"); p.add_argument("refs", nargs="+"); p.add_argument("--at", default="")
     p.add_argument("--where", default=""); p.add_argument("--owner-said", dest="owner_said", default="")
+    p.add_argument("--per-ruling", dest="per_ruling", default=""); p.add_argument("--why", default="")
     p = sp.add_parser("noise"); p.add_argument("text", nargs="?"); p.add_argument("--mod")
     p = sp.add_parser("scan-defs"); p.add_argument("dir"); p.add_argument("--origin", default="owned")
     p.add_argument("--rights"); p.add_argument("--home"); p.add_argument("--strip", default="")
@@ -1630,7 +1631,7 @@ def run(a) -> int:
               f"{nobytes} without bytes in {r.store}")
         return 1 if faults else 0
     elif a.cmd == "verdict":
-        sids, changed = r.verdict(a.refs, a.verdict, a.at, a.where, a.owner_said)
+        sids, changed = r.verdict(a.refs, a.verdict, a.at, a.where, a.owner_said, a.per_ruling, a.why)
         r.save()
         for nid in changed:
             print(f"OFF THE LOCK {need_line(r, r.needs[nid])}")

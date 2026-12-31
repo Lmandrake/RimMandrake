@@ -112,16 +112,26 @@ def t_unit_starts_again_with_the_machine():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         dest = make_page(t)
+        dest = dest.rename(t / "a page-2.x")      # a space, a hyphen and a dot, as a real folder may hold
         log = t / "calls.txt"
         fake = t / "systemctl"
         fake.write_text(f"#!/bin/sh\necho \"$@\" >> {log}\n")
         fake.chmod(0o755)
         assert compare_page.install(dest, unit_dir=t / "units", systemctl=(str(fake),)) == 0
-        unit = (t / "units" / compare_page.unit_name(dest)).read_text()
+        name = compare_page.unit_name(dest)
+        units = sorted(p.name for p in (t / "units").iterdir())
+        assert units == ["rm-sound-compare@.service"], "one unit text serves every page: %s" % units
+        unit = (t / "units" / units[0]).read_text()
+        home = Path(compare_page.__file__).resolve().parents[1] / "systemd" / units[0]
+        assert unit == home.read_text(), "the installed unit is the one in the units folder"
         assert "WantedBy=default.target" in unit and "Restart=always" in unit, unit
-        assert f"{dest}/compare_page.py serve {dest}" in unit, "the unit must run the copy in the folder, not a clone"
+        assert "%f/compare_page.py serve %f" in unit, "the unit must run the copy in the folder, not a clone"
+        assert name.startswith("rm-sound-compare@") and name.endswith(".service"), name
+        path = subprocess.run(["systemd-escape", "--unescape", "--path", name[len("rm-sound-compare@"):-len(".service")]],
+                              capture_output=True, text=True, check=True).stdout.strip()
+        assert path == str(dest.resolve()), "the unit's name does not give the folder back: %s" % path
         calls = log.read_text().splitlines()
-        assert calls[0] == "daemon-reload" and calls[1].startswith("enable ") and calls[2].startswith("restart "), calls
+        assert calls == ["daemon-reload", "enable " + name, "restart " + name], calls
         fake.write_text("#!/bin/sh\nexit 1\n")      # a systemctl that fails is said, never passed over
         assert compare_page.install(dest, unit_dir=t / "units", systemctl=(str(fake),)) == 1
 

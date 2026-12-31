@@ -398,6 +398,33 @@ def t_a_look_that_failed_says_so(self):
     self.assertIn("no lane starts", said.getvalue())
 
 
+def t_only_new_rows_come_over(self):
+    sent = []
+
+    def ran(argv, input=None, **_k):          # the far shell is this one: the command runs as Guardian would run it
+        p = subprocess.run(["sh", "-c", argv[-1]], capture_output=True, text=True)
+        sent.append((argv, p.stdout))
+        return p
+    with tempfile.TemporaryDirectory() as there, tempfile.TemporaryDirectory() as here, \
+            unittest.mock.patch.dict(os.environ, IDLE_PLAY_HOME=here), unittest.mock.patch.dict(F.GUARDIAN_ENV, IDLE_PLAY_HOME=there):
+        far, near = os.path.join(there, "rows.jsonl"), os.path.join(here, "rows.guardian.jsonl")
+
+        def read():
+            self.assertIsNone(F.fetch(run=ran))
+            with open(near) as fh:
+                return fh.read()
+        self.assertEqual(read(), "")                                                   # no far file yet
+        put(there, "rows.jsonl", '{"n": "FIRSTROW"}\n')
+        self.assertEqual(read(), '{"n": "FIRSTROW"}\n')
+        with open(far, "a") as fh:
+            fh.write('{"n": "SECONDROW"}\n{"n": "HALF')                                # a row that is still being written
+        self.assertEqual(read(), '{"n": "FIRSTROW"}\n{"n": "SECONDROW"}\n')
+        self.assertNotIn("FIRSTROW", sent[-1][1])                                      # a row that is here does not cross again
+        put(there, "rows.jsonl", '{"n": "OTHERFILE"}\n{"n": "AFTERVOID"}\n{"n": "AND ONE MORE ROW"}\n')     # voided and begun anew
+        self.assertEqual(read(), '{"n": "OTHERFILE"}\n{"n": "AFTERVOID"}\n{"n": "AND ONE MORE ROW"}\n')
+        self.assertIn("Compression=yes", sent[-1][0])
+
+
 def t_the_off_switch_stops_the_tick(self):
     class Unreadable(Exception):
         pass
@@ -567,6 +594,7 @@ def main():
               t_a_held_game_is_never_taken,
               t_his_laptop_comes_first,
               t_a_look_that_failed_says_so,
+              t_only_new_rows_come_over,
               t_the_off_switch_stops_the_tick,
               t_both_machines_play_different_cells,
               t_the_game_goes_back_as_it_was,
