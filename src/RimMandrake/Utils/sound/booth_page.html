@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The voice booth</title><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#171512;--side:#1e1b17;--card:#27231d;--line:#3a342b;--ink:#f4efe6;--dim:#b3a998;--go:#e8a33d;--rec:#e5432d;--ok:#8fc46a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font:18px/1.45 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:270px 1fr}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 14px}
+button:hover{border-color:var(--dim)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+kbd{font:inherit;font-size:14px;font-weight:600;background:#3a342b;border-radius:5px;padding:1px 8px;margin-left:6px;color:var(--dim)}
+.dim{color:var(--dim)}
+#side{background:var(--side);display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+#side header{padding:14px 14px 10px}#side h1{font-size:20px;margin:0 0 8px}
+#find{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+#total{font-size:15px;margin-top:8px}
+#list{overflow:auto;flex:1;padding:0 6px 10px}
+#list button{display:flex;justify-content:space-between;width:100%;border:0;background:none;border-radius:7px;padding:4px 10px;text-align:left;font-size:16px}
+#list button:hover{background:var(--card)}#list button.on{background:var(--go);color:#171512;font-weight:600}
+#list i{font-style:normal;font-size:14px;color:var(--ok)}#list .on i{color:#171512}
+main{overflow:auto;padding:22px 34px 40px}
+main>*{max-width:1080px;margin-left:auto;margin-right:auto}
+#who{display:grid;grid-template-columns:minmax(260px,430px) 1fr;gap:30px;align-items:center}
+#pic{width:100%;height:230px;object-fit:contain;object-position:center bottom}
+h2{font-size:36px;line-height:1.15;margin:0 0 4px}
+#about{margin:8px 0 0}#also{font-size:16px;margin:8px 0 0}
+#calls{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#calls button.on{border-color:var(--go);color:var(--go)}
+#calls b,#takes b{color:var(--ok);font-weight:600}
+#calls span{flex:1}
+#task{background:var(--card);border-radius:14px;padding:20px 26px 22px;margin-top:12px}
+#hint{font-size:25px;line-height:1.35;margin:0 0 4px}
+#act{display:flex;gap:20px;align-items:center;margin-top:18px}
+#rec{font-size:26px;font-weight:600;background:var(--rec);border:0;color:#fff;border-radius:14px;padding:16px 0;width:300px;flex:none}
+#rec kbd{background:#0003;color:#fff}
+#rec.live{background:var(--ink);color:var(--rec)}#rec.live kbd{color:var(--rec)}
+#gauge{flex:1}
+#bar{height:16px;border-radius:8px;background:var(--bg);overflow:hidden;position:relative}
+#bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ok)}#bar i.hot{background:var(--rec)}
+#loud{font-size:15px;margin-bottom:4px}
+#say{min-height:26px;margin-top:6px;font-size:16px}
+#say.bad,.warn{color:#ffb09f}
+#takes{display:flex;flex-wrap:wrap;gap:8px;margin:18px auto 8px;align-items:center}
+#takes button.on{border-color:var(--go);color:var(--go)}
+.row{display:grid;grid-template-columns:62px 400px 1fr 120px;gap:16px;align-items:center;padding:5px 10px;border-radius:10px;border:1px solid transparent}
+.row.now{background:var(--card)}.row.kept{border-color:var(--ok)}
+.row .play{padding:6px 0;font-weight:600}.row b{font-size:20px}
+.row canvas{width:100%;height:34px;display:block}
+.row:not(.now) .keep kbd{display:none}
+#example{font-size:15px;padding:2px 12px;margin-left:8px}
+.row small{display:block;color:var(--dim);font-size:15px;line-height:1.3}
+.row.kept .keep{background:var(--ok);color:#171512;font-weight:600;border-color:var(--ok)}
+#how{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:6px}#how button{padding:3px 12px}
+#more{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:16px;font-size:16px}
+#more select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;max-width:330px}
+#trouble{background:#5a2418;border-radius:10px;padding:10px 18px;margin-bottom:14px}
+#gate{position:fixed;inset:0;background:#171512fc;display:flex;align-items:center;justify-content:center;z-index:5}
+#gate div{width:min(680px,92vw)}#gate h2{font-size:44px;margin-bottom:14px}#gate p{font-size:21px;margin:0 0 16px}
+#open{font-size:26px;font-weight:600;background:var(--go);color:#171512;border:0;padding:14px 40px;border-radius:12px;margin-top:8px}
+</style></head><body>
+<div id="side"><header><h1>The voice booth</h1><input id="find" placeholder="Find an animal" aria-label="Find an animal"><div id="total" class="dim"></div></header><div id="list"></div></div>
+<main>
+ <div id="trouble" hidden></div>
+ <div id="who"><img id="pic" alt=""><div><h2 id="name"></h2><div id="size" class="dim"></div><p id="about"></p><p id="also" class="dim"></p></div></div>
+ <div id="calls"><span></span><button id="back">Back<kbd>B</kbd></button><button id="next">Next call<kbd>N</kbd></button></div>
+ <div id="task"><p id="hint"></p><div><span id="when" class="dim"></span> <button id="example">Hear somebody else try it<kbd>E</kbd></button></div>
+  <div id="act"><button id="rec"></button><div id="gauge"><div class="dim" id="loud">How loud you are</div><div id="bar"><i></i></div><div id="say"></div></div></div></div>
+ <div id="takes"></div>
+ <div id="how"><span id="keys" class="dim">The keys 0 to 4 play. K keeps the one that you heard last.</span><span id="size2">Throat: <button id="small">Smaller</button> <span id="throat"></span> <button id="big">Bigger</button></span></div>
+ <div id="rows"></div>
+ <div id="more">
+  <label>After a take, play <select id="after"><option value="all">my voice, then all changes</option><option value="changes">only the changes</option><option value="first">only the first change</option><option value="none">nothing</option></select></label>
+  <label>Microphone <select id="mic"></select></label>
+ </div>
+</main>
+<div id="gate"><div><h2>Lend them your voice</h2>
+ <p>You see an animal and one short hint. Press <kbd>Space</kbd>, make the sound, press <kbd>Space</kbd> again. You hear at once what your voice becomes.</p>
+ <p>Keep what you like with <kbd>K</kbd>. Do as many takes as you want. Each take is saved on this computer at once, and it goes nowhere else. You can close the page at any time.</p>
+ <p id="gatesay" class="warn" hidden></p><button id="open">Turn the microphone on</button></div></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), RATE=48000, LONGEST=120
+const S={animals:[],kinds:{},examples:[],takes:{},a:null,c:null,take:null,last:null,recording:false,playing:null,local:{},room:null}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("booth."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("booth."+k,JSON.stringify(v))}catch{}}}
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const key=k=>el("kbd","",k)
+const db=v=>20*Math.log10(Math.max(v,1e-7))
+
+// ---- the server. A take that the server has not confirmed stays in the browser and is sent again until it is there.
+async function call(url,opt){
+ const r=await fetch(url,opt); if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).error||("answer "+r.status));e.code=r.status;throw e}
+ return r}
+const post=(url,body)=>call(url,{method:"POST",headers:{"X-Voice-Booth":"1"},body:body instanceof Blob?body:JSON.stringify(body)}).then(r=>r.json())
+let dbp
+const idb=()=>dbp||=new Promise((ok,no)=>{const q=indexedDB.open("voice-booth",1);q.onupgradeneeded=()=>q.result.createObjectStore("takes",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})
+async function box(mode,work){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction("takes",mode),q=work(t.objectStore("takes"));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})}
+let sending=null
+const sendAll=()=>sending||=sendNow().finally(()=>sending=null)
+async function sendNow(){
+ let left=[],refused=0
+ try{
+  left=await box("readonly",s=>s.getAll())
+  while(left.length){
+   const t=left[0]
+   let row
+   try{row=await post("/take?"+new URLSearchParams({animal:t.animal,call:t.call,id:t.id,mic:t.mic}),t.wav)}
+   catch(e){if(!(e.code>=400&&e.code<500))throw e          // refused: it stays in the browser, and the next one goes
+    left.shift();refused++
+    trouble(`The program refused ${refused===1?"a take":refused+" takes"}: ${e.message}. ${refused===1?"It waits":"They wait"} in this browser.`);continue}
+   await box("readwrite",s=>s.delete(t.id)); left.shift(); delete S.local[t.id]
+   const list=takesOf(t.animal,t.call),i=list.findIndex(x=>x.id===t.id); i<0?list.push(row):list[i]=row
+   if(S.take===t.id&&!S.recording)show()
+   if(!refused)trouble("")
+  }
+ }catch(e){
+  if(left.length)trouble(e.code===500?`The disk of this computer refused the take (${e.message}). It waits in this browser.`:e.code?`The program refused a take: ${e.message}. It waits in this browser.`:
+   `The program behind this page does not answer. ${left.length===1?"One take waits":left.length+" takes wait"} safely in this browser and will be saved when it is back.`)
+ }}
+setInterval(sendAll,4000)
+function trouble(t){$("trouble").hidden=!t;$("trouble").textContent=t}
+
+// ---- sound
+let ctx,stream,node,seen=[],pre=[],chunks=null,recAt=0,quietSince=0,heardAt=0,startedAt=0
+const WORKLET=`registerProcessor("tap",class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;this.x=0;this.y=0;this.s=0;this.p=0}
+process(i){const c=i[0][0];if(!c)return true;for(let k=0;k<c.length;k++){const v=c[k];this.y=.9922*(this.y+v-this.x);this.x=v;this.s+=this.y*this.y;const a=Math.abs(v);if(a>this.p)this.p=a;this.b[this.n++]=v;
+if(this.n===2048){this.port.postMessage([this.b,Math.sqrt(this.s/2048),this.p],[this.b.buffer]);this.b=new Float32Array(2048);this.n=0;this.s=0;this.p=0}}return true}})`
+const loop=/what u hear|stereo mix|loopback|wave out|virtual cable/i
+async function openMic(id){
+ stream?.getTracks().forEach(t=>t.stop()); node?.disconnect()
+ const want={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}
+ if(!navigator.mediaDevices)throw new Error("insecure")
+ if(!ctx){ctx=new AudioContext({sampleRate:RATE,latencyHint:"interactive"});await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET],{type:"text/javascript"})))}
+ await ctx.resume()
+ stream=await navigator.mediaDevices.getUserMedia({audio:id?{...want,deviceId:{exact:id}}:want})
+ let all=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput"&&d.deviceId!=="communications")
+ const now=stream.getAudioTracks()[0]
+ if(!id&&loop.test(now.label)){                 // it records the loudspeakers, not him
+  const real=all.find(d=>!loop.test(d.label)&&d.deviceId!=="default"); if(real)return openMic(real.deviceId)}
+ const nowId=now.getSettings().deviceId
+ $("mic").replaceChildren(...all.map(d=>{const o=el("option","",d.label||"Microphone");o.value=d.deviceId;o.selected=d.deviceId===nowId;return o}))
+ now.onended=()=>say("The microphone went away. Plug it in again, or choose another one below.",1)
+ seen=[];pre=[];S.mic=now.label;startedAt=performance.now()
+ const src=ctx.createMediaStreamSource(stream); node=new AudioWorkletNode(ctx,"tap",{numberOfOutputs:0,channelCount:1,channelCountMode:"explicit"}); src.connect(node); node.src=src
+ node.port.onmessage=e=>heard(...e.data)}
+function heard(buf,rms,peak){
+ const now=performance.now()
+ if(chunks){chunks.push(buf);chunks.top=Math.max(chunks.top,peak)
+  const s=chunks.length*2048/RATE;$("rec").firstChild.textContent=`Stop  ${s.toFixed(1)} s`
+  if(s>=LONGEST)stop()}
+ else{pre.push(buf);if(pre.length>5)pre.shift()                        // 0.2 s from before the key, so that no start is cut off
+  if(!S.playing&&now>quietSince+900){seen.push([rms,peak]);if(seen.length>95)seen.shift()}}
+ const b=$("bar").firstChild,d=db(peak); b.style.width=Math.max(0,Math.min(100,(d+60)/60*100))+"%"; b.className=d>-1?"hot":""
+ if(now-heardAt>400){heardAt=now;room()}}
+function room(){
+ if(chunks)return say(chunks.top>.985?"Too loud: go back a little, or turn the microphone down.":"Listening.",chunks.top>.985)
+ if(seen.length<60)return S.said||say("")
+ const r=seen.map(x=>x[0]).sort((a,b)=>a-b),floor=db(r[Math.floor(r.length/5)]),top=Math.max(...seen.map(x=>x[1]))
+ S.room=floor
+ if(top<.0001)return say("This microphone gives no sound at all. Is it plugged in and switched on? You can choose another one below.",1)
+ if(loop.test(S.mic))return say("This input records the loudspeakers, not you. Choose another microphone below.",1)
+ if(floor>-50)return say("The room is loud now. A fan or a window? A quiet room gives a cleaner beast.",1)
+ say("The room is quiet. Go. Do not let the bar reach its end.")}
+function say(t,bad){$("say").textContent=t;$("say").className=bad?"bad":"dim"}
+
+function start(){
+ if(!node||S.recording||!$("gate").hidden)return
+ hush();S.recording=true;chunks=pre.slice();chunks.top=0;pre=[];recAt=performance.now()
+ $("rec").className="live";document.body.dataset.rec="1"}
+async function stop(){
+ if(!chunks||S.stopping)return
+ S.stopping=true;await new Promise(r=>setTimeout(r,120))
+ const got=chunks;chunks=null;S.recording=S.stopping=false;quietSince=performance.now();seen=[]
+ $("rec").className="";recLabel();document.body.dataset.rec=""
+ if(!got.length)return say("The microphone gave nothing, so there is no take. Is it plugged in? You can choose another one below.",1)
+ const x=new Float32Array(got.length*2048);got.forEach((b,i)=>x.set(b,i*2048))
+ const d=new Date(),p=(v,n=2)=>String(v).padStart(n,"0")
+ const id=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${p(d.getMilliseconds(),3)}`
+ const t={id,animal:S.a.id,call:S.c.key,mic:S.mic||"",wav:wav(x)}
+ S.local[id]=t.wav;takesOf(t.animal,t.call).push({id,animal:t.animal,call:t.call,look:{seconds:x.length/RATE,says:[]},kept:[],waiting:true});S.take=id;S.last=null
+ try{await box("readwrite",s=>s.put(t))}catch(e){trouble("This browser cannot keep a copy of the take: "+e)
+  try{await post("/take?"+new URLSearchParams({animal:t.animal,call:t.call,id,mic:t.mic}),t.wav);delete S.local[id]}catch(e2){trouble("The take is NOT saved: "+e2.message);return}}
+ show();document.body.dataset.takes=(+document.body.dataset.takes||0)+1
+ const how=$("after").value,sent=sendAll().then(()=>S.local[id]&&sendAll())      // a round that began before this take does not hold it
+ if(how==="all"&&!await play("0"))return
+ const mine=playToken;await sent
+ if(how==="none"||S.recording||mine!==playToken||S.take!==id||takeRow()?.waiting)return
+ if(how==="first")return play(changes()[0].key)
+ playAll()}
+function wav(x){                                                          // 24 bit: nothing of a soft breath is lost
+ const b=new DataView(new ArrayBuffer(44+x.length*3)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)))
+ w(0,"RIFF");b.setUint32(4,36+x.length*3,1);w(8,"WAVEfmt ");b.setUint32(16,16,1);b.setUint16(20,1,1);b.setUint16(22,1,1);b.setUint32(24,RATE,1);b.setUint32(28,RATE*3,1);b.setUint16(32,3,1);b.setUint16(34,24,1);w(36,"data");b.setUint32(40,x.length*3,1)
+ for(let i=0,o=44;i<x.length;i++,o+=3){const v=Math.max(-8388608,Math.min(8388607,Math.round(x[i]*8388607)));b.setUint8(o,v&255);b.setInt16(o+1,v>>8,1)}
+ return new Blob([b.buffer],{type:"audio/wav"})}
+
+// ---- playing. A new sound or a take ends the one that plays.
+let playToken=0,source=null
+const cache=new Map()
+function hush(){playToken++;try{source?.stop()}catch{}source=null;S.playing=null;quietSince=performance.now();marks()}
+function urlOf(k,example){
+ const base=example?`${S.a.id}/example/0`:`${S.a.id}/${S.c.key}/${S.take}`
+ return k==="0"?`/raw/${base}.wav`:`/changed/${base}/${k}.wav?throat=${throat()}`}
+function load(url){
+ if(!cache.has(url)){
+  const local=S.local[S.take],mine=url===urlOf("0")&&local
+  const p=(mine?local.arrayBuffer():call(url).then(r=>r.arrayBuffer())).then(b=>ctx.decodeAudioData(b))
+  p.catch(()=>cache.delete(url));cache.set(url,p);if(cache.size>40)cache.delete(cache.keys().next().value)}
+ return cache.get(url)}
+async function play(k,example){
+ hush();const mine=playToken
+ S.playing=k;if(!example)S.last=k;marks()
+ let buf;try{buf=await load(urlOf(k,example))}catch(e){if(mine===playToken){S.playing=null;marks();say(e.code?`This sound cannot be made: ${e.message}`:"The program behind this page does not answer.",1)}return false}
+ if(mine!==playToken)return false
+ source=ctx.createBufferSource();source.buffer=buf;source.connect(ctx.destination)
+ return new Promise(ok=>{source.onended=()=>{if(mine===playToken){S.playing=null;quietSince=performance.now();marks();document.body.dataset.played=(document.body.dataset.played||"")+k+" "}ok(mine===playToken)};source.start()})}
+async function playAll(){for(const c of changes()){if(!await play(c.key))return;await new Promise(r=>setTimeout(r,250))}}
+async function example(){if(!S.examples.includes(S.a.kind))return;if(await play("0",true))await play(changes()[0].key,true)}
+
+// ---- the page
+const takesOf=(a,c)=>((S.takes[a]||={})[c]||=[])
+const takeRow=()=>takesOf(S.a.id,S.c.key).find(t=>t.id===S.take)
+const changes=()=>S.kinds[S.a.kind]
+const throat=()=>store.get("throat."+S.a.id,1)
+const keptIn=(a,c)=>takesOf(a.id,c.key).filter(t=>!t.away).reduce((n,t)=>n+t.kept.length,0)
+const doneOf=a=>a.calls.filter(c=>keptIn(a,c)).length
+function sizeWords(s){
+ if(s>=1.5)return `Its body: about ${s<10?+s.toFixed(1):Math.round(s)} times a person.`
+ if(s>=.8)return "Its body: about as big as a person."
+ const n=Math.round(1/s);return n<2?"Its body: a little smaller than a person.":n===2?"Its body: about half of a person.":`Its body: about one part in ${n} of a person.`}
+function goTo(a,c,quiet){
+ if(S.recording)return
+ hush();S.a=a;S.c=c;const list=takesOf(a.id,c.key).filter(t=>!t.away);S.take=list.at(-1)?.id||null;S.last=null;show()
+ if(!quiet)post("/place",{animal:a.id,call:c.key}).catch(()=>{})
+ document.querySelector("#list .on")?.scrollIntoView({block:"nearest"})}
+function step(d){
+ const i=S.a.calls.indexOf(S.c)+d
+ if(S.a.calls[i])return goTo(S.a,S.a.calls[i])
+ const a=S.animals[S.animals.indexOf(S.a)+d];if(a)goTo(a,d>0?a.calls[0]:a.calls.at(-1))}
+function recLabel(){$("rec").replaceChildren(document.createTextNode(takesOf(S.a.id,S.c.key).length?"Record again":"Record"),key("Space"))}
+function show(){
+ const a=S.a,c=S.c
+ $("pic").src=`/pictures/${a.id}.png`;$("pic").alt=a.name+" beside a person";$("name").textContent=a.name;$("size").textContent=sizeWords(a.size);$("about").textContent=a.line
+ $("also").textContent=a.also.length?`The same voice serves: ${a.also.join(", ")}.`:"";$("also").hidden=!a.also.length
+ for(const b of $("calls").querySelectorAll(".call"))b.remove()
+ $("calls").prepend(...a.calls.map(k=>{const n=keptIn(a,k),b=el("button",k===c?"call on":"call",k.title);if(n)b.append(" ",el("b","",`✓${n>1?n:""}`));b.onclick=()=>goTo(a,k);return b}))
+ $("hint").textContent=c.hint;$("when").textContent=c.when;$("when").hidden=!c.when;recLabel()
+ $("throat").textContent={1:"as planned"}[throat()]||(throat()>1?`${Math.round(throat()*100-100)}% bigger`:`${Math.round(100-throat()*100)}% smaller`)
+ $("example").hidden=!S.examples.includes(a.kind)
+ const list=takesOf(a.id,c.key).filter(t=>!t.away)
+ $("takes").replaceChildren(...list.map((t,i)=>{const b=el("button",t.id===S.take?"on":"",`Take ${i+1}`);b.append(" ",el("span","dim",`${t.look.seconds.toFixed(1)} s`));if(t.kept.length)b.append(" ",el("b","","✓"));b.onclick=()=>{hush();S.take=t.id;S.last=null;show()};return b}))
+ const t=takeRow();
+ if(t){const x=el("button","dim","Hide this take");x.title="The file stays on the disk.";x.onclick=()=>away(t);if(!t.waiting)$("takes").append(x)
+  for(const s of t.look.says)$("takes").append(el("div","warn",s))
+  if(t.look.seconds>9.5)$("takes").append(el("div","dim","A changed sound ends after 9 seconds. The whole take is saved."))}
+ $("how").hidden=!t
+ $("rows").replaceChildren(...(t?[{key:"0",title:"Your voice",words:"As the microphone heard it."},...changes()]:[]).map((m,i)=>{
+  const kept=t.kept.find(k=>k.key===m.key),r=el("div","row"+(kept?" kept":""));r.dataset.key=m.key
+  const p=el("button","play","▶ "+i);p.title="Play";p.onclick=()=>play(m.key)
+  const w=el("div");w.append(el("b","",m.title),el("small","",m.words))
+  const cv=el("canvas");cv.width=600;cv.height=68;r.append(p,w,cv)
+  if(i&&!t.waiting){const k=el("button","keep",kept?"Kept":"Keep");if(!kept)k.append(key("K"));k.onclick=()=>keep(m.key);r.append(k);if(kept&&kept.throat!==throat())w.append(el("small","","Kept with another throat."))}
+  if(!t.waiting||!i)load(urlOf(m.key)).then(b=>draw(cv,b)).catch(()=>{});
+  return r}))
+ total();marks()}
+function total(){
+ let calls=0,done=0;for(const a of S.animals){calls+=a.calls.length;done+=doneOf(a)}
+ $("total").textContent=`${done} of ${calls} calls have a sound. ${S.animals.length} animals, the most heard first.`
+ for(const b of $("list").children){const a=b.animal,n=doneOf(a);b.className=a===S.a?"on":"";b.lastChild.textContent=n?`${n}/${a.calls.length}`:""}}
+function marks(){for(const r of $("rows").children)r.classList.toggle("now",S.playing===r.dataset.key||(!S.playing&&S.last===r.dataset.key));document.body.dataset.playing=S.playing||""}
+function draw(cv,buf){const g=cv.getContext("2d"),x=buf.getChannelData(0),n=cv.width/3,k=x.length/n;let top=.01;for(const v of x)top=Math.max(top,Math.abs(v))
+ g.clearRect(0,0,cv.width,cv.height);g.fillStyle="#b3a998";for(let i=0;i<n;i++){let m=0;for(let j=Math.floor(i*k);j<(i+1)*k;j++)m=Math.max(m,Math.abs(x[j]||0));const h=Math.max(1,m/top*64);g.fillRect(i*3,34-h/2,2,h)}}
+async function keep(k){
+ const t=takeRow();if(!t||t.waiting||!k||k==="0")return say("Play a change first, then keep it.")
+ const old=t.kept.find(x=>x.key===k),on=!(old&&old.throat===throat())
+ try{Object.assign(t,await post("/keep",{animal:t.animal,call:t.call,id:t.id,key:k,throat:throat(),on}));show()}catch(e){trouble("Not kept: "+e.message)}}
+async function away(t){
+ if(t.kept.length&&!confirm("You kept a sound of this take. Hide the take?"))return
+ try{Object.assign(t,await post("/away",{animal:t.animal,call:t.call,id:t.id}));goTo(S.a,S.c,true)}catch(e){trouble("Not hidden: "+e.message)}}
+function size(f){const v=Math.min(2,Math.max(.5,Math.round(throat()*f*100)/100));store.set("throat."+S.a.id,Math.abs(v-1)<.03?1:v);show();if(S.last&&S.last!=="0")play(S.last)}
+
+addEventListener("keydown",e=>{
+ if(e.target===$("find")){if(e.key==="Escape"||e.key==="Enter")$("find").blur();return}
+ if(!$("gate").hidden||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==="SELECT")return
+ const k=e.key.toLowerCase()
+ if(k===" "){e.preventDefault();if(!e.repeat)S.recording?stop():start();return}
+ if(e.repeat||S.recording)return
+ if(k==="n")step(1);else if(k==="b")step(-1);else if(k==="k")keep(S.last);else if(k==="e")example();else if(k==="escape")hush()
+ else if(k==="0"&&takeRow())play("0");else if(/^[1-9]$/.test(k)&&takeRow()&&!takeRow().waiting&&changes()[k-1])play(changes()[k-1].key)})
+addEventListener("keyup",e=>{if(e.key===" "&&e.target.tagName==="BUTTON"&&$("gate").hidden)e.preventDefault()})
+addEventListener("beforeunload",e=>{if(S.recording)e.preventDefault()})
+$("rec").onclick=()=>{S.recording?stop():start();$("rec").blur()}
+$("next").onclick=()=>step(1);$("back").onclick=()=>step(-1);$("example").onclick=()=>example()
+$("small").onclick=()=>size(1/1.15);$("big").onclick=()=>size(1.15)
+$("after").value=store.get("after","all");$("after").onchange=()=>{store.set("after",$("after").value);$("after").blur()}
+$("mic").onchange=()=>{store.set("mic",$("mic").value);$("mic").blur();openMic($("mic").value).catch(e=>say("This microphone does not open: "+e.message,1))}
+$("find").oninput=()=>{const q=$("find").value.toLowerCase();for(const b of $("list").children)b.hidden=!(b.animal.name+" "+b.animal.also.join(" ")).toLowerCase().includes(q)}
+$("open").onclick=async()=>{
+ $("gatesay").hidden=true
+ try{await openMic(store.get("mic",null)).catch(e=>{if(e.name!=="OverconstrainedError"&&e.name!=="NotFoundError")throw e;store.set("mic",null);return openMic(null)})
+  $("gate").hidden=true;$("open").blur();document.body.dataset.ready="1"
+ }catch(e){$("gatesay").hidden=false;$("gatesay").textContent=e.name==="NotAllowedError"?"Chrome does not let this page use the microphone. Click the small sign at the left of the address, allow the microphone, and try again.":
+  e.name==="NotFoundError"?"This computer has no microphone now. Plug one in and try again.":e.name==="NotReadableError"?"Another program holds the microphone. Close it and try again.":
+  e.message==="insecure"?"Open this page as http://localhost, or the browser gives no microphone.":"The microphone does not open: "+e.message}}
+async function begin(){
+ try{const [d,s]=await Promise.all([call("/animals.json").then(r=>r.json()),call("/state").then(r=>r.json())])
+  S.animals=d.animals;S.kinds=d.kinds;S.examples=d.examples;S.takes=s.takes
+  $("list").replaceChildren(...S.animals.map(a=>{const b=el("button","",a.name);b.append(el("i"));b.animal=a;b.onclick=()=>{goTo(a,a.calls.find(c=>!keptIn(a,c))||a.calls[0]);b.blur()};return b}))
+  const a=S.animals.find(x=>x.id===s.place.animal)||S.animals[0];goTo(a,a.calls.find(c=>c.key===s.place.call)||a.calls[0],true);sendAll();trouble("")
+ }catch(e){trouble("The program behind this page does not answer. This page tries again by itself.");setTimeout(begin,3000)}}
+begin()
+</script></body></html>

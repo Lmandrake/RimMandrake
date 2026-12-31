@@ -42,6 +42,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Trees have four size tiers in cells: Small Tree 3–5, Big Tree 5–8, Giant Tree 8–12 and Titanic Tree 12–30 or more. A titanic tree is seen as a solid trunk; the view of the canopy is seen when the player zooms out. (His ruling of 2026-10-18.) [HISWORDS:2245]
 - A huge plant keeps its room: "Huge Things "reserves" the space around a plant to prevent a sea of massive things one square each nested together" (2026-12-29). Nothing grows in its trunk, only low growth stands under its crown, and two huge plants stand apart by the width of their crowns. Every plant of ours drawn 3 cells wide or wider is signed up for it. A biome may set its own distance: the jungle of the Greentide stays dense. [SAID:2905]
 - DELEGATED (2026-12-30, for his words that near the terminator "the sun isn't strong enough to power" the high-energy jungles and forests): the Greentide, the Fever Wood and the Webwork stand on no ground more than 60 degrees from the point under the sun. The Contagion is not bound by this; heat and cloud bind it. [SAID:3113]
+- The sound of a biome is a score of many parts, never one loop: "a rich symphony of calls, wind, rattles, etc. unique to that place" that must "tell you a lot about a place". A biome is never "just a slightly windy sound" (2026-12-31). [SAID:3536]
 
 ## The four poisoned places, and what divides them
 

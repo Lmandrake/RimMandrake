@@ -42,6 +42,12 @@
    "changed": [
     "design/specs/2026-12-30-marks-and-landforms/PLAN.md"
    ]
+  },
+  {
+   "at": "2026-12-31T19:18:39Z",
+   "changed": [
+    "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md"
+   ]
   }
  ],
  "statements": [
@@ -1502,7 +1508,7 @@
    }
   },
   {
-   "statement": "Named lands beside the biomes (2026-08-16): the Nightspill, a tongue of cold that reaches onto the day side by the Twilight Sea; the Sunreach, a gulf of warmth that reaches into the night on the Grey side; the Dew Belt, a long, low, still very dry land from the terminator sunward, where cool air lets fog form far into the day side and moisture farmers live; and the Salt, the retreating shore of the Grey Sea with its salt flats, a lawless place. [WDEF:230-233] [WDEF:397-409] [DEFINITION:201-210]",
+   "statement": "Named lands beside the biomes (2026-08-16): the Nightspill, a tongue of cold that reaches onto the day side by the Twilight Sea; Darkreach (his name of 2026-12-31, for \"Sunreach on the night side?\"), the milder gulf of the night by the Grey Sea; the Dew Belt, a long, low, still very dry land from the terminator sunward, where cool air lets fog form far into the day side and moisture farmers live; and the Salt, the retreating shore of the Grey Sea with its salt flats, a lawless place. [WDEF:230-233] [WDEF:397-409] [DEFINITION:201-210] [SAID:3528]",
    "sources": {
     "WDEF:230-233": {
      "file": "old-designs:design/Jawa/worldbuilding/worldgen_interactive_def.md",
@@ -1542,8 +1548,14 @@
       "Anvil (arc<20, flat-topped substellar plateau) · Dune Sea (20–40) ·",
       "**Rust Cathedral** (arc<12.5, bear within 118° of 40 — mechanoids, permanently at",
       "war) · **Scorch** (12.5–17, broken arcs) · Pyrelands · Nightspill ·",
-      "Sunreach · The Ash Verge · The Long Dark · **Umbra** (>152) ·",
+      "Darkreach · The Ash Verge · The Long Dark · **Umbra** (>152) ·",
       "Ammonia Flats · Salt Gate (the deltas)."
+     ]
+    },
+    "SAID:3528": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T18:10:50Z\", \"eid\": \"S20261231T181050Z-6b41\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T181050Z-6b41\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"The Lantern Deeps is a biome for underground. It has many openings on the surface for players to descend into. It is NOT a surface biome! There should be no Latnern Deeps area of the map. \\\"Help Yourself\\\" -> The Trembling. Sunreach -> Darkreach. I'd like you to do another pass on these names. Some of them seem plain goofy. Help yourself? Sunreach on the night side? \\\"The Wrinkles?\\\" They should be evocative, not slapstick. They should be descriptive: \\\"The Welcome?\\\" Dark Tide: yet no tide. \\\"The Good Dark\\\" what's good about it? Lampless is good. Mould Marches -> The Marches. Fall Line was supposed to be a large area where things tend to fall from orbit onto the planet.\"}"
      ]
     }
    }
@@ -1780,7 +1792,7 @@
    }
   },
   {
-   "statement": "The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: \"I would prefer not to have yet another biome but just inject such things with inhabited as needed.\" He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]",
+   "statement": "The Fall Line is \"a large area where things tend to fall from orbit onto the planet\" (2026-12-31): a belt of wreckage over the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: \"I would prefer not to have yet another biome but just inject such things with inhabited as needed.\" He wants it as a major region with a beautiful, clear label on the world map. DELEGATED: it holds about 1,200 tiles, a lane that runs from the sand north of the Rust Cathedral to the Ashfall Range and takes in Zeddo's Salvage Yard; each of its tiles carries the mark RUT_FallLine, by which the wrecks fall. [FALL:12-16] [FALLLABEL:3-4] [REGIONS:22] [SAID:3528]",
    "sources": {
     "FALL:12-16": {
      "file": "old-designs:design/Jawa/worldbuilding/biomes/fall_line.md",
@@ -1797,6 +1809,18 @@
      "text": [
       "Owner directive, 2026-09-20, verbatim: *\"Definite put fall line as a major world",
       "region with beautiful clear label on worldmap.\"*"
+     ]
+    },
+    "REGIONS:22": {
+     "file": "design/specs/2026-12-31-world-region-names/regions.csv",
+     "text": [
+      "Fall Line,sand,1,\"lane:36,0>0,56:11 & arc:0..90 & lon:-40..72 & biome:Stillsand|LongShade|LeaningScrub|Wastes\",\"Kept: the broad lane over the middle of the day where wrecks come down from orbit, the one harvest that sows itself.\",lore"
+     ]
+    },
+    "SAID:3528": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T18:10:50Z\", \"eid\": \"S20261231T181050Z-6b41\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T181050Z-6b41\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"The Lantern Deeps is a biome for underground. It has many openings on the surface for players to descend into. It is NOT a surface biome! There should be no Latnern Deeps area of the map. \\\"Help Yourself\\\" -> The Trembling. Sunreach -> Darkreach. I'd like you to do another pass on these names. Some of them seem plain goofy. Help yourself? Sunreach on the night side? \\\"The Wrinkles?\\\" They should be evocative, not slapstick. They should be descriptive: \\\"The Welcome?\\\" Dark Tide: yet no tide. \\\"The Good Dark\\\" what's good about it? Lampless is good. Mould Marches -> The Marches. Fall Line was supposed to be a large area where things tend to fall from orbit onto the planet.\"}"
      ]
     }
    }
@@ -1847,12 +1871,29 @@
    }
   },
   {
-   "statement": "DELEGATED: Since 2026-12-31 the world map carries 53 names of lands and seas, each on the land or sea that it names on the planet of that day: 23 names that the lore fixed, 7 kept from the old map (Ashfall Range, The Glare, Dry Marches, Twilight Crags, Frostcaps, Sporefields, Mould Marches) and 23 new names in the Jawa voice (Redcap, Hushwood, Little Thunder, The Welcome, Stuck Coast, Borrowed Shade, The Dashes, Always Suppertime, Hoodsnatch, No Refills, Dry Thunder, Sourwater, Cold Shoulder, Tiptoe Blue, The Slow Dig, Cold Hands, The Good Dark, Lampless, Dark Tide, The Wrinkles, The Quick Road, Thin Places, Help Yourself). The list, with the rule and one line of why for each name, is `design/specs/2026-12-31-world-region-names/regions.csv`. Of the 72 names of the old map 21 stay as they were and 51 are gone from the planet, some of them only to take their article (Scald to The Scald). The new names are a choice of the run that built them, not his ruling. [REGIONS:1]",
+   "statement": "DELEGATED: Since 2026-12-31 the world map carries 52 names of lands and seas, each on the land or sea that it names on the planet of that day. His own words of that day fixed The Trembling, Darkreach, The Marches and Lampless, made the Fall Line a large land, and asked that the names be \"evocative, not slapstick\" and \"descriptive\". 21 more names stand in the lore (The Scald, Dune Sea and the like), 5 are kept from the old map (Ashfall Range, The Glare, Twilight Crags, Frostcaps, Sporefields), and the other 22 are the Conductor's choice, which he may change: The Furrows, The Swallowing, Starless, The Veil, Lastlight, Shadowrake, The Long Shadows, The Parch, Windscour, The Dregs, Far Thunder, Mire Coast, Frostspine, The Blue Silence, Shatterfields, The Numb, The Glass Road, The Groaning Ice, Redcap, Hushwood, Dry Thunder and Sourwater. The list, with the rule and one line of why for each name, is `design/specs/2026-12-31-world-region-names/regions.csv`. The Lantern Deeps are no land of the map: they are underground. [REGIONS:1] [SAID:3528]",
    "sources": {
     "REGIONS:1": {
      "file": "design/specs/2026-12-31-world-region-names/regions.csv",
      "text": [
       "name,kind,tier,rule,why,source"
+     ]
+    },
+    "SAID:3528": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T18:10:50Z\", \"eid\": \"S20261231T181050Z-6b41\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T181050Z-6b41\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"The Lantern Deeps is a biome for underground. It has many openings on the surface for players to descend into. It is NOT a surface biome! There should be no Latnern Deeps area of the map. \\\"Help Yourself\\\" -> The Trembling. Sunreach -> Darkreach. I'd like you to do another pass on these names. Some of them seem plain goofy. Help yourself? Sunreach on the night side? \\\"The Wrinkles?\\\" They should be evocative, not slapstick. They should be descriptive: \\\"The Welcome?\\\" Dark Tide: yet no tide. \\\"The Good Dark\\\" what's good about it? Lampless is good. Mould Marches -> The Marches. Fall Line was supposed to be a large area where things tend to fall from orbit onto the planet.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Earth-like litter of the base game (ancient pipelines, trucks, fences, crates) stands on no new map of ours, and only our own salvage objects do: \"We really must turn off all these ancient pipelines and other ridiculous objects from vanilla game and add only our own salvage objects.\" (2026-12-31) What stays of the old things is what a ruin, a site or a quest needs: its walls and doors, its crates, its terminals and hatches, its sleepers, its live dangers. [SAID:3495]",
+   "sources": {
+    "SAID:3495": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T17:05:00Z\", \"eid\": \"S20261231T170500Z-9f40\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T170500Z-9f40\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"Some walk feedback while I'm here, both on the biome and the watchers. [Image #1] All the shadows are extremely skinny. I like the long shadow of course, but the skinnyness is odd. [Image #2] The shadows overlap oddly as well. (walking) [Image #3] Some objects that should cast shadows do not. [Image #4] We really must turn off all these ancient pipelines and other ridiculous objects from vanilla game and add only our own salvage objects. [Image #5] The Deep Sand has these odd circles around it and other imagery. I'm not sure what you were going for, but I suspect you MUST have the Moving Dunes mod installed for this biome to make sense, and then we should talk more about how deep sand works and is drawn. This biome DESPERATELY needs the ecosystem agent to help distribute its plants meaningfully. (walking...)\"}"
      ]
     }
    }

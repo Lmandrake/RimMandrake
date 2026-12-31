@@ -94,6 +94,20 @@ class Result(unittest.TestCase):
             self.assertEqual(3, len(r["lines"]))
             self.assertTrue(r["next"])
 
+    def test_failed_check_keeps_the_marks(self):
+        """The user, 2026-12-31: his 30 marks were real refusals, and the result told him that they "tell us nothing"."""
+        for caught, base in [(1, 3), (4, 0), (6, 2)]:
+            r = trial.judge(KEY72, marks(30, caught, base))
+            said = " ".join(r["lines"] + [r["next"]])
+            self.assertEqual("no-reading", r["verdict"])
+            self.assertNotIn("nothing", said)
+            self.assertNotIn("did not work", said)
+            self.assertIn("cannot say whether the sounds that you did not mark are good", said)
+            self.assertIn("The 30 sounds that you marked are not used", said)
+        # must stay green: a trial whose planted clips came out right says nothing of a failed check
+        said = " ".join(trial.judge(KEY72, marks(5, 6, 0))["lines"])
+        self.assertNotIn("cannot say", said)
+
     def test_range_is_exact(self):
         self.assertEqual((7, 27), trial.share_range(9, 60))       # both figures stand on the design page
         self.assertEqual((19, 43), trial.share_range(18, 60))
@@ -157,6 +171,41 @@ class Build(unittest.TestCase):
             self.assertLess(abs(level + 20), 0.5, f.name)
             self.assertLess(peak, -1)
             self.assertLessEqual(len(trial.decode(f)), 5 * trial.RATE)
+
+    def test_peak_ceiling(self):
+        def burst(ms, bed):
+            x = tone(0.6, 300.0, bed)
+            n = int(ms / 1000 * trial.RATE)
+            a = int(0.1 * trial.RATE)
+            b = 0.5 * np.sin(np.pi * np.arange(n) / n) * np.sin(2 * np.pi * 1000.0 * np.arange(n) / trial.RATE)
+            x[a:a + n] += b[:, None]
+            return x
+
+        self.addCleanup(setattr, trial, "play_order", trial.play_order)
+        trial.play_order = lambda c, seed: list(range(len(c)))
+        d = self.tmp / "refused"
+        d.mkdir()
+        trial.write_wav(d / "under.wav", burst(10.0, 0.03))
+        trial.write_wav(d / "over.wav", burst(8.5, 0.015))
+        # must stay green: a sharp clip whose peak stays under -1 dBFS builds cleanly
+        p_ok = self.tmp / "ok.json"
+        p_ok.write_text(json.dumps({"seed": 1, "clips": [
+            {"kind": "refused", "src": "under.wav", "loop": False, "name": "U", "line": "L."}]}))
+        out_ok = self.tmp / "out_ok"
+        self.assertEqual(0, trial.build(p_ok, out_ok, d, "", 1))
+        level, peak = trial.loudness(out_ok / "clips" / "00.wav")
+        self.assertLess(abs(level + 20), 0.5)
+        self.assertGreater(peak, -3)
+        self.assertLess(peak, -1)
+        # over -1 dBFS after normalizing to -20 LUFS: build must refuse it and name the peak fault
+        p_bad = self.tmp / "bad.json"
+        p_bad.write_text(json.dumps({"seed": 1, "clips": [
+            {"kind": "refused", "src": "over.wav", "loop": False, "name": "O", "line": "L."}]}))
+        out_bad = self.tmp / "out_bad"
+        self.assertEqual(1, trial.build(p_bad, out_bad, d, "", 1))
+        rows = json.loads((out_bad / "measured.json").read_text(encoding="utf-8"))
+        self.assertEqual(["over.wav"], [r["src"] for r in rows if r["faults"]])
+        self.assertTrue(any("peaks at" in f for f in rows[0]["faults"]), rows[0]["faults"])
 
     def test_build_exits_1_on_a_broken_file(self):
         lst, src = self.clip_list(broken=True)
@@ -414,6 +463,10 @@ def t_table_of_the_design():
     run("Result.test_table_of_the_design")
 
 
+def t_failed_check_keeps_the_marks():
+    run("Result.test_failed_check_keeps_the_marks")
+
+
 def t_range_is_exact():
     run("Result.test_range_is_exact")
 
@@ -443,7 +496,7 @@ def t_older_answers_refused():
 
 
 def t_even_loudness():
-    run("Build.test_even_loudness")
+    run("Build.test_even_loudness", "Build.test_peak_ceiling")
 
 
 def t_five_seconds_at_most():
@@ -469,6 +522,7 @@ def t_end_tells_the_conductor():
 def main():
     red = 0
     for t in (t_table_of_the_design,
+              t_failed_check_keeps_the_marks,
               t_range_is_exact,
               t_page_never_learns_the_plants,
               t_press_counts_for_its_clip,

@@ -114,13 +114,15 @@ def by_mark(away, reach):
 
 
 def free(bow, widths, height, gap, start, marks, reach):
-    """The strength of a name that begins at `start`: that of its letter nearest to a mark. Lengths in radians, marks unit vectors."""
+    """The strength of a name that begins at `start`: that of its letter, or of its gap between two letters, nearest to a mark.
+    Lengths in radians, marks unit vectors."""
     least, at = 1.0, start
-    for w in widths:
-        p = bow.at(at + w * height / 2.0)[0]
+    steps = [x for w in widths for x in (w * height, gap)][:-1]
+    for w in steps:
+        p = bow.at(at + w / 2.0)[0]
         for m in marks:
             least = min(least, by_mark(math.sqrt(sum((p[k] - m[k]) ** 2 for k in range(3))), reach))
-        at += w * height + gap
+        at += w
     return least
 
 

@@ -186,6 +186,11 @@ def t_water_runs_down():
     s, m = high.tiles[way[3]], X.downhill(high).tiles[way[3]]
     assert abs((m.heat - s.heat) - (s.elev - m.elev) * 0.0055) < 0.11, "the heat did not follow the height: %s, %s" % (s.heat, m.heat)
     assert X.uphill(NOW) > 0 and X.uphill(AFTER) == 0, "steps that climb: %d, then %d" % (X.uphill(NOW), X.uphill(AFTER))
+    # Read off the planet here, not by X.uphill: a repaint that cannot see a rise would agree with itself.
+    # The one step left out goes from the Scald to the land: a boiling river pours out there, and a sea tile's height is its floor.
+    climbs = [(t, n) for t, s in AFTER.tiles.items() if s.rivers and s.biome != P.SCALD
+              for n in AFTER.downstream(t)[1] if AFTER.tiles[n].elev > s.elev]
+    assert not climbs, "river steps that climb: %s" % climbs[:6]
     p = NOW
     for what, _, q in X.make(NOW):
         cold = [t for t, s in q.tiles.items() if s.elev != p.tiles[t].elev
@@ -266,6 +271,17 @@ def check_draw_order():
     assert shots[0] == shots[1], "tile order changes the drawn map"
 
 
+def t_a_region_that_goes_is_gone():
+    """The stamp of the names takes each old region off the planet and brings its own."""
+    stamp = os.path.join(LISTS, "names_on_real_planet.jsonl")
+    before = P.read_dump(os.path.join(LISTS, "planet_real_2026-12-31"))
+    old = set(before.regions)
+    p = X.after(before, stamp)
+    want = {b["uniqueID"] for _, b in R.Record(stamp).fold()[2] if b}
+    assert old and set(p.regions) == want and not old & want, "%d regions stay that the list takes off" % len(set(p.regions) & old)
+    assert set(before.regions) == old, "the planet that was read is changed"
+
+
 def check_draw_creates_its_output_folder():
     with tempfile.TemporaryDirectory() as d:
         folder = os.path.join(d, "pictures")
@@ -277,7 +293,8 @@ def main():
     tests = (t_the_list_keeps_every_rule, t_a_tile_in_the_wrong_place_is_named, t_no_high_jungle_under_a_low_sun,
              t_a_seep_begins_low_and_needs_no_rain, t_one_mountain_is_the_tallest, t_the_rim_is_whole_but_for_the_gaps,
              t_a_river_is_red_only_at_its_spring, t_a_river_is_thin_at_its_spring_and_dies_in_a_pan, t_water_runs_down,
-             t_the_same_planet_gives_the_same_list, t_his_own_places_stay, t_no_long_ruler_along_the_night, t_the_drawn_map_shows_what_changed)
+             t_the_same_planet_gives_the_same_list, t_his_own_places_stay, t_no_long_ruler_along_the_night, t_the_drawn_map_shows_what_changed,
+             t_a_region_that_goes_is_gone)
     bad = 0
     for t in tests:
         try:

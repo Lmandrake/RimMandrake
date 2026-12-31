@@ -144,21 +144,21 @@ TEMPLATE_CHECKS = [
     ("RSW_GenStep_MoistureFarm", [("KotOR_MoistureVaporator_big", 6)]),
     # STILLSAND_SKELETONS_TRACKS_1 §6: the central skull became one real skeleton.
     ("RSW_GenStep_KraytGraveyard", [("RSW_KraytDragonSkull", 5), ("RSW_KraytSkeleton", 1)]),
-    ("RSW_GenStep_PodracerWreck", [("AncientPodCar", 1)]),
+    ("RSW_GenStep_PodracerWreck", [("RSW_FreshLandspeederWreck", 1)]),
     # The trophies (Large/MediumFossilTrophy) are KNOWN_UNRESOLVED; the lodge's own cooler and panel stand in.
     ("RSW_GenStep_HuntingLodge", [("Cooler", 1), ("SolarGenerator", 1)]),
     ("RSW_GenStep_BanthaGraveyard", []),  # horns and hides are KNOWN_UNRESOLVED
     ("RSW_GenStep_MynockRoost", [("Filth_AnimalFilth", 62)]),  # NOT ChunkSlagSteel -- see docstring
     ("RSW_GenStep_MiningSite", [("VFEPD_AncientEmptyMiningCar", 1)]),
     # NORTHSTAR_PARTIAL_GAPS_FILL_1: eleven templates the suite never replayed. Core/DLC markers only.
-    ("RSW_GenStep_BeastLair", [("AncientWoodenCrate", 1)]),
+    ("RSW_GenStep_BeastLair", [("Skull", 2)]),
     ("RSW_GenStep_BeastPens", [("ToolCabinet", 1)]),
     ("RSW_GenStep_CrashedShip", [("Ship_ComputerCore", 1)]),
-    ("RSW_GenStep_DeadCaravan", [("AncientIndustrialTruck", 1)]),
+    ("RSW_GenStep_DeadCaravan", [("SandbagRubble", 1)]),
     ("RSW_GenStep_DeadCrawler", []),
     ("RSW_GenStep_GarrisonTiny", [("Turret_MiniTurret", 1)]),
     ("RSW_GenStep_GasStation", [("AncientSecurityTerminal", 1)]),
-    ("RSW_GenStep_RoadWarehouse", [("AncientCratePallet", 1)]),
+    ("RSW_GenStep_RoadWarehouse", []),
     ("RSW_GenStep_SarlaccRing", []),
     ("RSW_GenStep_TarRefinery", [("ChemfuelTank", 1)]),
     ("RSW_GenStep_TradingPost", [("Dresser", 1)]),

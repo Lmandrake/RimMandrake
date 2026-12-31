@@ -26,9 +26,9 @@ ancients to look like rakata so we could just leverage this standard behavior."*
   `ANCIENT_WAR_LAB_1`).
 - The **guardians** are the vault's mechanoids (the Forgotten Sentinels' kin) or Assailant
   flesh creatures — vanilla ancient-shrine contents, reskinned.
-- So the ANCIENT-ALLOW rows below are **where the reskinned Rakatan sleepers + guardians
-  are permitted to generate** by default mapgen; ANCIENT-DENY rows suppress the genstep
-  (per the MECHANISM section). The Lantern Deeps' mechanoid production facility
+- So the ANCIENT-ALLOW rows below are **where our own places of sleepers + guardians may stand**. The
+  base game's gen step (`ScatterShrines`) runs in no land: Wreckage, setting `noAncientDangers`
+  (`src/RimMandrake/Wreckage/Defs/RM_AncientLitterDefs/RM_AncientLitter.xml`). The Lantern Deeps' mechanoid production facility
   (`MECHANOID_ORIGIN_CANON_1`) is the **night-side sentry factory** the Rust Cathedral
   would restart (`RUST_CATHEDRAL_SCALD_HISTORY_1`).
 
@@ -121,7 +121,8 @@ on/off and would need a Harmony patch on `CanFireNowSub` — or accept ALLOW/DEN
 **Axis 2 — ancient dangers at mapgen: XML.** `GenStep_ScatterShrines` is registered
 inline in `BasePlayerMapGenerator.xml` (fires on every player-home map; 75% skip on
 non-starting maps; `allowInWaterBiome=false` already excludes the two seas). The
-per-biome hook is `BiomeDef.preventGenSteps` / `BiomeDef.extraGenSteps` (verified
+step is off in every land (see above); the per-biome hook below is for a place of our own. That
+hook is `BiomeDef.preventGenSteps` / `BiomeDef.extraGenSteps` (verified
 fields; live vanilla usage in `Glowforest.xml`, `GlacialPlain.xml`). DENY = add the
 shrine/ruin GenStepDefs to that biome's `preventGenSteps`; RARE = prevent the stock
 genstep and add a cloned GenStepDef with a lower `countPer10kCellsRange` via

@@ -10,7 +10,7 @@ namespace RimMandrake.Biomes
     {
         public const double Join = 1100.0;                                 // where the game itself leaves the ground for the orbit; it came back only at 425
         public const double FadeFrom = 820.0, FadeGone = 1000.0;           // the marks of the ground go between these, well before the join
-        public const double LeaveFrom = 740.0, LeaveOver = 100.0;           // the first seal begins to go here; each takes so long
+        public const double LeaveFrom = 760.0, LeaveLast = 985.0;          // the first seal goes here, the last one there
         public const double FullSize = 380.0;                              // up to here a mark keeps its size on the screen, from here on its size on the planet
         public const double ThinFrom = 180.0, ThinMost = 800.0, Widest = 0.7;      // Widest: a chord on a planet of radius 1
 
@@ -22,12 +22,9 @@ namespace RimMandrake.Biomes
         /// <summary>How much of the marks of the ground shows: 1 up to FadeFrom, 0 from FadeGone on.</summary>
         public static double Ground(double height) => 1.0 - Smooth((height - FadeFrom) / (FadeGone - FadeFrom));
 
-        /// <summary>How much of one seal shows: they go one after another, each in its turn (0 the first, 1 the last), and the last is gone at FadeGone.</summary>
-        public static double Leave(double height, double turn)
-        {
-            double from = LeaveFrom + turn * (FadeGone - LeaveOver - LeaveFrom);
-            return 1.0 - Smooth((height - from) / LeaveOver);
-        }
+        /// <summary>Whether a seal still stands: they go one after another, each at the height of its turn (0 the first, 1 the last). It is whole or gone: one that
+        /// rests half faded looks like a smudge on the land.</summary>
+        public static bool Stays(double height, double turn) => height < LeaveFrom + turn * (LeaveLast - LeaveFrom);
 
         /// <summary>How much of what belongs to the orbit shows while the ground is still chosen: 0 up to FadeGone, 1 at the join, so the change of layer shows nothing new.</summary>
         public static double Orbit(double height) => Smooth((height - FadeGone) / (Join - FadeGone));

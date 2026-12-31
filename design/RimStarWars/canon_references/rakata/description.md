@@ -428,3 +428,19 @@ none known
 
 ## ruling
 (empty — owner has not reviewed this species yet)
+
+## Rakatan Animation: Must-Haves (the user sent this list, Dec 31 2026, 11:24 AM PST)
+
+It stands above canon and above older notes that differ.
+
+- Skull — Extremely tall, elongated, tapered, conical cranium with rounded apex.
+- Eyes — Widely separated on thick horizontal eyestalks, amber irises, dark pupils, heavy wrinkled eyelids.
+- Skin — Amphibian-like, mottled reddish-gray, ochre or bronze, with fine wrinkles and organic striations.
+- Nose — Flattened, paired vertical nostrils embedded directly into the face.
+- Mouth — Broad, horizontal, slightly downturned, dark leathery lips.
+- Teeth — Numerous closely spaced, sharp, pointed, ivory-colored carnivorous teeth lining both jaws. Visible during speech. No human incisors, oversized fangs or tusks.
+- Speech — Rhythmic vertical jaw articulation, lips retracting to expose teeth, subtle horizontal stretching and compression synchronized to syllables.
+- Mouth constraints — Minimal puckering, limited lip rounding, no exaggerated human smiles.
+- Eyestalks — Subtle independent movements, asymmetric blinking, deliberate gaze shifts.
+- Expression — Eyelid narrowing, slight head tilts, restrained lip curling and intermittent teeth exposure.
+- Demeanor — Ancient, imperious, calculating, predatory intelligence.

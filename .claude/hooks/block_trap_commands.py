@@ -31,6 +31,10 @@ Refuses (exit 2, reason on stderr):
                   shell's ugrep, 14 threads), `ugrep`, `rg`. On 2026-12-27 two of them (one 19 minutes) held 26 threads
                   in disk wait on stevedesktop: load 45 of 18 CPUs, CPU pressure 1%, disk pressure 93%. On 2026-12-29 two
                   `rg --files` (one over the whole home, 150 s) stood with load 50 there; a list of files counts as a search.
+  home-walk       `bfs`, or `find` typed as the command word (the Claude shell's `bfs`, one thread for each CPU), from a
+                  whole home with no -maxdepth of 3 or less and no -j1. On 2026-12-31 a run's `find /home/mandrake
+                  /home/mandrake/rmbig -maxdepth 6` held 8 threads in disk wait for more than 7 minutes on stevedesktop, which
+                  read over its load line that half hour. GNU find (`command find`, or over ssh) has one thread.
   history-search  `git log -S` / `-G` (or `git grep` over `git rev-list`) in this repo or HanSolo over a folder, a design page
                   or the whole tree. On 2026-12-28 a run read the text of every past version so for 40 minutes to learn who
                   detonated a place, and found nothing: the answer stood on a page under another name. `./lore` finds by
@@ -71,6 +75,8 @@ ROUTE = {
                       "off /mnt drives; not for a /mnt start) or -maxdepth 3 or less",
     "store-grep": "name one project or date folder under the store, or search with one thread: grep -J1 -r ... "
                   "(rg -j1 ...)",
+    "home-walk": "name the folders (find ~/rm ~/hansolo ...), or walk with one thread (command find ~ ..., or add -j1), "
+                 "or add -maxdepth 3 or less",
     "history-search": "ask ./lore <question or name> (RimMandrake and HanSolo root): what is true now, his own words, other names, in "
                       "a second; ./lore --old searches the deleted design pages. For the history of code, name the file: "
                       "git log -S<text> -- src/ (or the file)",
@@ -94,6 +100,8 @@ ROOT_DEPTH_MAX = 3      # /mnt/<drive>/<folder>: a list of the drives' top folde
 # `/mnt`, a whole Windows drive (/mnt/d) or a glob over the drives (/mnt/*): the same walk without the `/`. -xdev does not
 # bound it: it stays on the drive that is walked.
 DRIVE_ROOT = re.compile(r"/+mnt(/+([a-z]|[^/]*[*?\[{][^/]*))?/*")
+HOME = re.compile(r"/+home/*|(?:~|\$HOME|\$\{HOME\}|/+home/+[^/]+)/*")
+SUBSTITUTION = re.compile(r"\$\(([^()]*)\)|`([^`]*)`")
 NO_FULL_CHECKOUT = {"--sparse", "--no-checkout", "-n", "--bare", "--mirror"}
 
 
@@ -300,27 +308,67 @@ def _bounded(words, xdev_bounds=True):
     return bool(depth) and depth[0].isdigit() and int(depth[0]) <= ROOT_DEPTH_MAX
 
 
+def command_segments(command):
+    """The words of each command of a shell text, those of a `$( )` or backticks inside a quoted word too. A `|` or a `;`
+    inside a quoted word does not split. Text that does not parse as shell words is split at the plain separators."""
+    out = quoted_segments(command)
+    if not out:
+        for seg in trap_lint.SEG_SPLIT.split(command):
+            try:
+                out.append(shlex.split(seg, comments=True))
+            except ValueError:
+                pass
+        return out
+    for pair in SUBSTITUTION.findall(trap_lint.strip_heredocs(command)):
+        out += quoted_segments("".join(pair))
+    return out
+
+
+def walk_starts(words):
+    """The folders that a `find` or `bfs` starts at."""
+    starts = []
+    for word in words[1:]:
+        if word in ("-H", "-L", "-P") and not starts:
+            continue
+        if word.startswith(("-", "!")):
+            break
+        starts.append(word)
+    return starts
+
+
 def find_disk_root(command):
     if any(find_disk_root(remote) for remote in ssh_commands(command)):
         return True
-    command = trap_lint.strip_heredocs(command).replace("\\\n", " ").replace("\\(", " ").replace("\\)", " ")
-    for seg in trap_lint.SEG_SPLIT.split(command):
-        try:
-            words = trap_lint.head_words(shlex.split(seg, comments=True))
-        except ValueError:
-            continue
+    command = command.replace("\\\n", " ").replace("\\(", " ").replace("\\)", " ")
+    for seg in command_segments(command):
+        words = trap_lint.head_words(seg)
         if not words or os.path.basename(words[0]) not in ("find", "bfs"):
             continue
-        starts = []
-        for word in words[1:]:
-            if word in ("-H", "-L", "-P") and not starts:
-                continue
-            if word.startswith(("-", "!")):
-                break
-            starts.append(word)
+        starts = walk_starts(words)
         if any(s and not s.strip("/") for s in starts) and not _bounded(words):
             return True
         if any(DRIVE_ROOT.fullmatch(s) for s in starts) and not _bounded(words, xdev_bounds=False):
+            return True
+    return False
+
+
+def home_walk(command, remote=False):
+    """True for a many-threaded walk of a whole home: `bfs`, or `find` typed as the command word, which in the Claude shell
+    is `bfs`. `remote`: the text runs under `ssh`, whose shell has no `find` function."""
+    if any(home_walk(inner, True) for inner in ssh_commands(command)):
+        return True
+    command = command.replace("\\\n", " ").replace("\\(", " ").replace("\\)", " ")
+    for seg in command_segments(command):
+        i = 0
+        while i < len(seg) and (ASSIGN.match(seg[i]) or seg[i] in SHELL_WORDS):
+            i += 1
+        shell_find = not remote and seg[i:i + 1] == ["find"]
+        words = seg[i:] if shell_find else trap_lint.head_words(seg)
+        if not shell_find and (not words or os.path.basename(words[0]) != "bfs"):
+            continue
+        if ONE_THREAD.search(" ".join(words)) or _bounded(words, xdev_bounds=False):
+            continue
+        if any(HOME.fullmatch(s) for s in walk_starts(words)):
             return True
     return False
 
@@ -414,6 +462,8 @@ def problems(command, cwd=None):
         out.append("find-disk-root")
     if store_grep(command):
         out.append("store-grep")
+    if home_walk(command):
+        out.append("home-walk")
     if history_search(command, cwd):
         out.append("history-search")
     if journal_glob(command):

@@ -42,6 +42,11 @@ incident RM_WreckFall (RM_IncidentWorker_WreckFall + RM_WreckFallExtension: list
 skyfaller RM_WreckFallIncoming, optional mutator gate). baseChance 0: debug-fired only until a
 region ships its own fall. Mod Settings: fresh wreck falls on/off.
 
+Old Earth scenery off (RIMMANDRAKE_TURN_OFF_THE_BASE_GAME_S_ANCIENT_OBJECTS_ON): the "ancient" pipelines, trucks, fences
+and crates of the game and its expansions are taken off every new map (land, site, orbit, cave), and a few wrecks of the
+land's own list stand for them. RM_AncientLitterDef names what is kept, each row with its reason. Mod Settings, "Old Earth
+scenery of the game": scenery off, sealed ancient dangers off, broken house walls off, the dead exostrider back.
+
 Not yet built (design/RimMandrake/salvage_wreckage_everywhere_design_2026-10-02.md section 7): the
 biome lists beyond the Scald, the repairable few, the Cracked Lands recede and Miasma flotsam
 reading a wreck list, and the Fall Line's own falls moving onto this worker.</description>

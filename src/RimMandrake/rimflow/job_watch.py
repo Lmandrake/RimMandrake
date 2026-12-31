@@ -61,6 +61,14 @@ BLIND_S = 1800
 FILED_S = 1200           # danger: a ticket filed for a start by hand counts as one that a program could have started
 # budget: danger=a wait that is only slow wakes the Conductor; ends no work: a silent step of a live test took up to 18 min (2026-12-26), and its game's count moved
 HANG_S = 900
+# danger: a hung loop reads as work, and its game is held for nobody; or a worker reads as hung. The floor, in cores, of the processor time
+# that the processes of a command which stood at the last look used themselves since. Readings of 2026-12-31, Archmagi, 300 s apart:
+#   pollers: grep loop 0.0000 to 0.0004; a python that reads 2 MB each 5 s 0.0023; loops of ./game, game_lock.py, python.exe, ssh
+#   and tail 0.0004 at most; a real wait_lock.sh 0.0082 and 0.0111 (LOCK_WAIT, never read).
+#   workers that write files: a deploy to a 9p drive 0.10 (48 s), a python that copies files there 0.097, a real deploy test 0.088;
+#   the slowest, the copy of a launch of a game to Nomad, 0.028 (told as a hang at 12:41; the game's log began at 12:59).
+# Not their sum with the reaped children: a loop of ./game took 0.19 of a core so counted, more than a deploy.
+WORK_CORE = 0.01
 PLAY_DAYS = 3.5          # danger: a run plays on past what its test needs, and nobody sees it below long_wait.py's refusal at 10 days. The brief of a review orders 2 to 3 days; half a day stages them
 SPEED = 600              # game ticks a second; the fastest measured play is 520 (2026-12-27). A clock that runs faster was loaded; a slower load adds 3 days at most in one look
 TICK_S = 300             # danger: a command that its own limit ends before the next look is told; this is the timer's step
@@ -150,8 +158,9 @@ def clock_of(port, calls):
 
 
 def facts(s, counts=None, log_of=None, calls=None):
-    """What stands on disk of the wait of run `s`: {tally: {game: [from, to, ticks, time written] or None}, clock: {game: clock_of()}, files: {path: [size, time]},
-    output: were the command's output and each game's log found}. tally is long_wait.py's own count of the steps of a game."""
+    """What stands of the wait of run `s`: {tally: {game: [from, to, ticks, time written] or None}, clock: {game: clock_of()}, files: {path: [size, time]},
+    output: were the command's output and each game's log found, work: {process: seconds of processor time it used itself} of the command's
+    processes, or None with `unread` saying why it could not be read}. tally is long_wait.py's own count of the steps of a game."""
     import game_instance as GI
     import game_paths as GP
     import rmpaths
@@ -168,22 +177,43 @@ def facts(s, counts=None, log_of=None, calls=None):
         except (OSError, ValueError, KeyError, TypeError):        # no count, or one that is being written: this look has no reading
             tally[g] = None
         found = stat_of(log_of(g), files) and found
-    procs, seen = table(), False
+    procs, seen, work, unread = table(), False, {}, None
     for pid in procs:
         above, p = [], pid
         while p in procs and p not in above:
             above.append(p)
             p = procs[p][0]
-        shells = [p for p in above if "shell-snapshots" in procs[p][2]]
-        if not shells or not s["roots"] & set(above) or any(long_wait().LOCK_WAIT.search(procs[p][2]) for p in shells):
+        in_run = [i for i, x in enumerate(above) if x in s["roots"]]
+        shells = [p for p in above[:in_run[-1] + 1] if "shell-snapshots" in procs[p][2]] if in_run else []      # as in find_sleep
+        if not shells or any(long_wait().LOCK_WAIT.search(procs[p][2]) for p in shells):
             continue
+        try:
+            got = cpu_of(pid)
+            if got:
+                work[got[0]] = got[1]
+        except (OSError, ValueError, IndexError) as e:
+            unread = "/proc/%d/stat: %s" % (pid, e)
         for fd in glob.glob("/proc/%d/fd/*" % pid):
             with contextlib.suppress(OSError, AttributeError, ValueError):      # the process ended
                 with open(fd.replace("/fd/", "/fdinfo/")) as fh:
                     writes = int(re.search(r"flags:\s*(\d+)", fh.read()).group(1), 8) & (os.O_WRONLY | os.O_RDWR)
                 if writes and os.path.isfile(fd) and not SCRATCH.fullmatch(os.path.basename(os.readlink(fd))):
                     seen = stat_of(os.readlink(fd), files) or seen
-    return {"tally": tally, "clock": clock, "files": files, "output": found and seen}
+    if not (work or unread):
+        unread = "no process of the command was found"
+    return {"tally": tally, "clock": clock, "files": files, "output": found and seen, "work": None if unread else work, "unread": unread}
+
+
+def cpu_of(pid):
+    """-> ("pid:start", seconds of processor time that this process used itself, no child of it), or None when it has ended.
+    OSError: it could not be read, which is not "no work"."""
+    try:
+        with open("/proc/%d/stat" % pid) as fh:
+            stat = fh.read()
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+    f = stat[stat.rindex(")") + 2:].split()
+    return "%d:%s" % (pid, f[19]), (int(f[11]) + int(f[12])) / os.sysconf("SC_CLK_TCK")
 
 
 def stat_of(path, files):
@@ -223,6 +253,14 @@ def follow(s, now, mem, read=facts):
                 was.update(start=start, base=0)
             was.update(ticks=ticks, longest=max(was["longest"], ticks - was["base"]))
             moved.append(wrote)
+        work = f.get("work")                         # None: not read; a recorded reading of the replay holds none
+        if work:
+            was = m.get("work")
+            if not was:                              # one reading compares with nothing: the silence is counted from it
+                moved.append(now)
+            elif sum(t - was[1][p] for p, t in work.items() if p in was[1]) >= WORK_CORE * (now - was[0]) > 0:
+                moved.append(now)
+            m["work"] = [now, work]
         for g, (tick, at) in f.get("clock", {}).items():
             was = m.setdefault("clock", {}).get(g)
             if at < began:
@@ -233,8 +271,9 @@ def follow(s, now, mem, read=facts):
                 was = m["clock"][g] = {"start": tick, "longest": was["longest"] if was else 0}
             was.update(tick=tick, at=at, longest=max(was["longest"], tick - was["start"]))
         m["sign"], m["files"] = min(now, max([m["sign"]] + moved)), f["files"]
+        unread = f["unread"] if f["output"] and f.get("work", {}) is None else None      # the output or the log goes first: it says more
         out[cid] = {"ticks": max((g["longest"] for g in {**m.get("clock", {}), **m["games"]}.values()), default=None),      # a counted step goes before the clock
-                    "silent": now - m["sign"] if f["output"] else None, "why": None}
+                    "silent": now - m["sign"] if f["output"] and not unread else None, "unread": unread, "why": None}
     return out
 
 
@@ -278,10 +317,15 @@ def wait_case(s, now, w, did, cid, began, limit, where):
                     "stretch of one command, %s. A review plays two or three days; tell it to project the rest from what it has measured" % (s["run"], days, where))
     if silent is not None and silent >= HANG_S and not (limit and now < began + limit <= now + TICK_S):
         return dict(c, kind="WAIT HANGS", key="WAIT HANGS %s %s" % (s["run"], cid), text="%s holds a game, and its command shows no sign "
-                    "of work: its output, the game's log, the count of game steps and the game's clock have not changed for %d min, and the run has not "
-                    "acted, %s" % (s["run"], silent // 60, where))
+                    "of work: its output, the game's log, the count of game steps and the game's clock have not changed for %d min, no process of the "
+                    "command that lasts from one look to the next has worked, and the run has not acted, %s" % (s["run"], silent // 60, where))
     said = "its game time could not be read (no step was counted and no call read the clock since the command began)" if days is None else "%.1f game days in its longest stretch" % days
-    said += ", its output could not be read" if silent is None else ", last sign of work %d min ago" % (silent // 60)
+    if silent is not None:
+        said += ", last sign of work %d min ago" % (silent // 60)
+    elif did.get("unread"):
+        said += ", the processor time of its command could not be read (%s)" % did["unread"]
+    else:
+        said += ", its output could not be read"
     said += " (%s)" % did["why"] if did.get("why") else ""
     return dict(c, kind="WAIT", act="NOTED", key="WAIT " + session, note=said, text="%s holds a game and waited %d of its last 60 min on its own "
                 "work, %s: %s" % (s["run"], w["seconds"] // 60, where, said))

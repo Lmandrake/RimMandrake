@@ -1,0 +1,179 @@
+# The voice booth: which animal speaks how. Read by booth_animals.py; one fact a line; a name with no prefix is RM_<name>.
+#   kind <kind>: <animals>          the kind picks the hints and the four treatments
+#   also <animal>: <animals>        these speak with the voice of the first one (bigger, smaller, sick or young forms)
+#   mute: <animals>                 no voice is asked: sessile shells, plants, machines, and life with no throat to hear
+#   kindhint <kind>.<call>: <text>  what to do with mouth and breath, for every animal of the kind
+#   first: <animals>                they stand first on the page, in this order
+#   line <animal>: <text>           one line on what it is and how it lives (else: the start of its description in the game)
+#   hint <animal>.<call>: <text>    a hint for one call (else: the hint of the kind)
+#   extra <animal>.<key>: <title> | <hint>   a call beyond the four
+
+first: FurnaceBeast FireHawk Chellow Krellik Muurrok
+
+kind giant: FurnaceBeast Brullith Thunderstep Aveluthia Gennok Moravatha ScaldWalker Agaripod Chatrak MycoidColossus Aurrok Tirbak Chorn Thurrock Muttavaq Uttaqar Dhokkur Vexxiss Vhaulk Gloomcast Summ Gaanok Oommok Vaalok Totchak Segnosaurus Hesuun Mullgoth Titanoslime TarBeast RSW_Zakkro RUT_HorrorBroodLord RUT_HorrorBulwark RUT_HorrorHarvester Guzzka Galuush Soorrak
+kind swimmer: Muurrok Ruukka Siezer Lanternwhale Reefback GrippingTerror Starmaw RSW_SandoAquaMonster WardenMother AbyssalColo RSW_ColoClawFish Loohn JOE_Nautilant
+kind worm: Gulloth Hwelgrue Bileworm Meltgut Ulgga Vozzik Vurra RSW_PodWorm RSW_BunkerBug Zhaaz Ollathrix RUT_Vhessk Baseopsis
+kind grazer: Sulleth Gappo Dorrak Peeper Zisska Gulveth Ashwallow Boilhide Kroffa Ullai Slagmole Gristle Olumetha Radyak Excretor Vellak Sloghog Sootgrazer Gravelgut Durrok Oreclaw Duumma Pallbearer TelluroxRace Smolderback Scaldhide Ossumatha Ommok RSW_Bordok RSW_Jerba RSW_TeeMuss RSW_Onnik RSW_Kybuck UtilityDigger UtilityFeller VAEWaste_Megatardi Shivven Dhoggur Rakeshank Agaripawn Nuudal Julmox Rhossak Bokka
+kind nibbler: Tebbra Sippra Utikka Skennet Zhissa RSW_CaveLemming SikkaSikka Thunderbeast Tazzok RSW_Pufferpig RSW_Ollopom RSW_Squall RSW_Maguana RSW_CrestedDragon SWPotF_RaceDef_ysalamir Tarruq Thornhold Chikka
+kind rodent: Fuzzrunner Lirrith Sillik SumpMouse Thrummel TruffleMole Eskith Chittik Vennick RSW_Scavrat RSW_Stintaril RSW_Borcatu Rattagh Skivvik Gorrud RSW_Mynock Vrekka CanopySwinger Tikkit Vissler Huldu Shirrel Durrgak
+kind hunter: Vekka Krissek Sytheclaw Sesserith Ysvaltha Drokattak Burrak Shokka Cindermare Nevarithia Visceral Dakkra Harrok Vosska RSW_LothWolf RSW_Bursa RSW_Devourers RSW_Moornak RSW_SandStalker Doublemaw Chotrix RUT_BurnerAscendant Qorrax TunnelSnake Fessk DecayDrake Drazzik RSW_Lothcat Skarnix Surrik Skiralim
+kind stalker: Flamefang Fuzzviper Ssurr Silloch Skarrid Murrek Mirrak Bozzuga Vhakk Dhollock Vurrak Fubbum Ribbonwhip Scabspinner Bloodlurk Diplocaulus Platyhystrix RUT_HorrorProwler Zellik Gorekite Jossur RUT_EmperorVulture
+kind bird: FireHawk Chellow Yammeth Murrelith Skellick Grimewing Kirruk Vrisk Skellarn Pirrik RSW_BloodletterPetrel RSW_Screecher FleetFlier Sivvern Ossivel
+kind moth: Dustflutter Dustveil Krizzak Liliana BloodropMoth Skinflap FeverSwarm Mirrik RSW_AaroxisDendoria Illoth
+kind bug: Brathek Krannock Quarrok FireWasp Grellik Barbslinger Emberscythe Metallovore Thermadon JuggernautBeetle Korrum ElectricGryllotalpa Khorrak Gorrask Eyestinger Sharpshrimp Rimclaw Fethrik Holcorobeus Protosolpuga Termitotron RSW_Zhakka RSW_Sacapillar RSW_SandPillar BedBug Pooler Knocker
+kind tick: Krellik Karravel Karrolun Karrimeth Karrobel Vekkit Frethik Gripper Kasselith Thozzik Ondrukka Tetchik Crustweevil Gristleswarm Thornbug Karrash Tikkarr Rollbug ElectricTick Cravvet Dhuvvox Sloshbelly ScarRoach RustNipper RSW_TetnissCrab RSW_Rikknit RSW_MutagenicNorphea RSW_MegaphoridLarva RSW_TaozinGrub Zrrik GreatboleGrub Garsulix Saluksis Dovvik Dredgel Oovanam Muddal
+kind blob: Gelatid Wuum Oomb Dunejelly Slick Grolth Kethrel Candler Drommath Ollareth Scumslider Loomu Sipper Shoal Tapper
+kind floater: Gawpsack Bulloo OcularJelly Blisterfloat Dwommo Suush Drifter Noohm DancingSkresh Pallu Blinker Orruhmu Oobo
+kind eel: Illisk Niim Murrin Karrek Skarrin JOE_Landopus Kellu Liiru Iliss Murrol Vizhik Thuum Eesh Shulla Noolim Vaunoom Essarn Zhiil Sekkulaath_Juvenile SiltLamprey RSW_Faa RSW_Laa RSW_Mee RSW_OpeeSeaKiller ShaleGorger Ivvol
+kind frog: Colossia Irqit
+kind crystal: CrystalMit Ummisk Cleaver FacetMothLarvae Tarnn Heemin
+kind horror: Shambles TheUnfinished BloodyMess Fleshsop ContagionIkee Ogleknot Scorchpod Crispling Danglemaw Gnashling Sparkleech Mantrap RSW_Creature_Mantrap
+
+also Gappo: GappoLesser GappoGreater
+also Bulloo: ColossalAerofleet InfectedAerofleet
+also Thozzik: ThozzikColony ThozzikQueen ThozzikColonyQueen
+also Oomb: LesserOomb GreaterOomb
+also Thrummel: ThrummelWarden ThrummelBroodmother
+also Gristleswarm: SootGristleswarm
+also Rhossak: GalledRhossak
+also Gorrask: GorraskCondenser
+also Sparkleech: SparkleechGrub
+also Illoth: IllothLarvae
+also Dustveil: DustveilLarva
+also Drazzik: Nizzek
+also Smolderback: RUT_Radiothermal
+also Vaunoom: RUT_VWake
+also Murrin: Vhorrin
+also Kroffa: RSW_Maligoat
+also ContagionIkee: Ikee
+also AbyssalColo: ThornbackColo
+also RSW_SandoAquaMonster: RSW_ElderSando StormSando
+also RSW_OpeeSeaKiller: CrimsonOpee
+also FacetMothLarvae: MossBeetleLarvae
+
+mute: Doss Nissik Grusk Thollim Bladderboil Gharrek Fessu Oddu Aluun Hollu Weloon Ekkel Lunoowa Otheska Vaulm LikkaLikka Siidda Veessa ShadeMite Corrik Loomma Borehulk CathedralRoach CoolantEel Gallowroot Haarn Hessal Hoolen HullBolt LivingBolt Hush Immu Karrud Maalu Oomal Oorrik OrunGhal Piinnok Sallik Skerrel Vaulisk Watcher Zuurrik RSW_BrainWorm RUT_BrineBattery RUT_SealedSleeper Oovu Protovermes
+
+line FurnaceBeast: A giant with a banded stone hide that stores the heat of grass fires and glows between its plates. It walks into the flames on purpose, slowly, and eats what grows after them.
+line FireHawk: A lean bird of prey, grey as ash and orange as embers. It hunts along the front of a grass fire and carries burning twigs from one fire to the next.
+line Chellow: A squat round bird of the Fever Wood with a bare wrinkled head and no beak. Its mouth is a flap of loose skin, and it whistles by making the flap shake.
+line Krellik: A small crab in plates of clear frost. It walks on the floor of a black lake of liquid gas, in the cold and dark, and grows new plates each night.
+line Muurrok: The huge sand swimmer. It lives under the deep sand and shows only a crest like a mirror. It circles a party, picks one person, and comes up from below.
+line Baseopsis: A giant earwig with a terrifying pair of pincers. It is shy until something comes too close.
+line Diplocaulus: A flat water animal with a head like a boomerang. It lies in the mud and snaps at what swims past.
+line Holcorobeus: A rhinoceros beetle as big as a cow, purple and shining, with a horn that lifts other beetles off the ground.
+line Platyhystrix: A heavy, damp, slow animal with a tall sail along its back. It suns itself, then goes back to the water.
+line Protosolpuga: A sun spider as big as a man. It has no venom: it runs fast and has very strong jaws.
+line Segnosaurus: A tall plant eater in bright feathers, with claws as long as swords. It is peaceful until somebody frightens it.
+line Termitotron: A termite as big as a cow that eats every piece of wood it finds, walls too.
+line VAEWaste_Megatardi: A blind six-legged mountain of a grub, built like a barrel of soft armour. It eats almost nothing and does not hurry.
+
+# --- what to do with mouth and breath, by kind ---
+kindhint giant.call: A long groan from the bottom of your chest. Let the air run out by itself.
+kindhint giant.angry: The same groan, then open your throat and push it into a roar.
+kindhint giant.hurt: A short deep "HUUH", as if somebody pushed the air out of you.
+kindhint giant.death: A last groan that sinks lower and lower until only air is left.
+kindhint swimmer.call: Mouth shut. A very low hum that swells and sinks for a whole breath.
+kindhint swimmer.angry: The low hum, then open your mouth and let it grow, "mmmWHOOAR".
+kindhint swimmer.hurt: A deep grunt with your mouth shut, "HMMF".
+kindhint swimmer.death: A low moan that sinks for a whole breath.
+kindhint worm.call: A slow wet gurgle deep in your throat, like water in a drain, with voice in it.
+kindhint worm.angry: The gurgle, then a long low growl with your mouth wide open.
+kindhint worm.hurt: Swallow hard, then a short "GUH".
+kindhint worm.death: A gurgle that slows down until it stops.
+kindhint grazer.call: A lazy "mmmOOOh", like a cow that has all day.
+kindhint grazer.angry: Blow a hard "HRRMPH", then a rough "BRAAAH".
+kindhint grazer.hurt: A short surprised "MUH", a little high.
+kindhint grazer.death: A tired "ooooh" that falls and goes quiet.
+kindhint nibbler.call: A soft short bleat, "meh-eh-eh", with a small shake in it.
+kindhint nibbler.angry: Two or three quick grunts through a small mouth, "nuh-nuh-NEH".
+kindhint nibbler.hurt: One short high "EEH".
+kindhint nibbler.death: A thin bleat that shakes and fades.
+kindhint rodent.call: Little squeaks with tight lips, "ee, eek, ee-ee".
+kindhint rodent.angry: Fast chatter in a high voice, "chi-chi-chi-CHEE".
+kindhint rodent.hurt: One sharp squeak, as short as you can.
+kindhint rodent.death: A long squeak that slides down.
+kindhint hunter.call: A low growl with a closed mouth, "rrrrr". Slow, sure of itself.
+kindhint hunter.angry: The growl, then a snarl with your teeth showing, "RRRAAGH".
+kindhint hunter.hurt: A yelp that starts as a growl, "rrRAOW".
+kindhint hunter.death: A growl that loses its strength and turns into a sigh.
+kindhint stalker.call: A slow creak in your throat, like an old door. Hardly any air.
+kindhint stalker.angry: The creak, faster, then a hard "KHAAA" with your throat open.
+kindhint stalker.hurt: A choked "KAK".
+kindhint stalker.death: The creak that gets slower, tick by tick, until it stops.
+kindhint bird.call: A clear cry or a whistle, "keee-ow". Make it a small tune.
+kindhint bird.angry: Harsh and quick, "krak, krak, KRAAK".
+kindhint bird.hurt: One sharp "KYAK".
+kindhint bird.death: A cry that breaks in the middle and falls.
+kindhint moth.call: Roll an "r" with the tip of your tongue, very softly, on a high note, "rrrrr".
+kindhint moth.angry: The same rolled "r", louder, up and down.
+kindhint moth.hurt: A short rolled "rrIP".
+kindhint moth.death: The rolled "r" that flutters slower and slower.
+kindhint bug.call: Tongue clicks far back in your mouth, slow, with a low hum under them.
+kindhint bug.angry: Rattle: roll your "r" low in your throat, "krrrrrk", hard at the start.
+kindhint bug.hurt: One hard "KRRK".
+kindhint bug.death: The rattle that slows down to single clicks.
+kindhint tick.call: Quick small tongue clicks at the front of your mouth, uneven, as if you talk to yourself.
+kindhint tick.angry: Very fast clicks, "tk-tk-tk-tk-tk", with your mouth wide open.
+kindhint tick.hurt: One hard click and a small high "eek".
+kindhint tick.death: Clicks that get slower until one last click.
+kindhint blob.call: Play with your cheeks and a little water sound, "blub, gloop, oomb". Round and slow.
+kindhint blob.angry: A big wet "BLWOAAB", with your cheeks full of air.
+kindhint blob.hurt: A quick "GLUP", like a stone in a pond.
+kindhint blob.death: "Bloooob", lower and lower, then one small pop with your lips.
+kindhint floater.call: Hum with your mouth nearly closed and slide up and down, "ooOOoo", like a slow balloon.
+kindhint floater.angry: The hum, tight and high, with a fast shake in it.
+kindhint floater.hurt: A short "whoop" that jumps up.
+kindhint floater.death: Let the hum sink like a balloon that loses its air. Voice, no hiss.
+kindhint eel.call: Small round pops with your lips, "pop, bop-bop", with a little voice in them.
+kindhint eel.angry: Fast lip pops, then a low "brrrb".
+kindhint eel.hurt: One loud pop.
+kindhint eel.death: Three pops, each slower and lower than the last.
+kindhint frog.call: A croak from deep in your throat, "rrrRIBB". Twice.
+kindhint frog.angry: A long loud croak, "RRROOAAK".
+kindhint frog.hurt: A short "RAK".
+kindhint frog.death: A croak that falls apart into single creaks.
+kindhint crystal.call: Sing one pure high note, "iiii", very steady, and let it fade like a glass.
+kindhint crystal.angry: Two notes that do not fit together, one after the other, louder and louder.
+kindhint crystal.hurt: One short bright "TING", sung.
+kindhint crystal.death: A pure note that slides down slowly and stops.
+kindhint horror.call: Speak a word that is no word, in your throat, while you breathe in.
+kindhint horror.angry: A strangled "HRAAAGH", half scream and half growl.
+kindhint horror.hurt: A choked "GHUK", as if there is something in your throat.
+kindhint horror.death: A long rattle in your throat that ends in nothing.
+
+# --- the animals that he hears first: their own hints ---
+hint FurnaceBeast.call: A long, slow groan from the bottom of your chest. Mouth almost shut, then open it slowly, and let the air run out.
+hint FurnaceBeast.angry: Start with the same groan, then push it into a roar with your throat open wide. Take two breaths of time.
+hint FurnaceBeast.hurt: A short, deep "HUUH", as if somebody pushed the air out of you. Let the end sag down.
+hint FurnaceBeast.death: One last groan that falls lower and lower until only air is left. Do not hurry.
+extra FurnaceBeast.idle: Breath, when it stands still | Two slow breaths with a low hum in them. In, out, in, out.
+hint FireHawk.call: A thin falling cry, "KEEE-eer", high in your head. Like a hawk far away.
+hint FireHawk.angry: Three quick harsh cries, "kek-kek-KEEK", tight in the throat.
+hint FireHawk.hurt: One sharp "KYAK", cut off at once.
+hint FireHawk.death: A high cry that breaks in the middle and falls away.
+extra FireHawk.swoop: When it dives at its prey | One long rising "eeeeEEE", from quiet to loud, in one breath.
+hint Chellow.call: Loose lips. Hum a tune on one note and let your lips flap, "brrr-oo-WEEP". Playful.
+hint Chellow.angry: The same flapping lips, lower and faster, with short stops: "brap, brap, brrrap".
+hint Chellow.hurt: A surprised "OOP" that jumps up high.
+hint Chellow.death: A lip flutter that runs out of air, like a balloon at its end.
+hint Krellik.call: Tongue clicks at the front of the mouth, uneven, then a small soft "ooh" at the end.
+hint Krellik.angry: Fast clicks, "tk-tk-tk-tk", with your mouth wide open so they ring.
+hint Krellik.hurt: One hard click and a small high "eek".
+hint Krellik.death: Clicks that get slower and slower, and a low "oooo" that fades.
+hint Muurrok.call: Mouth shut. A very low hum, as low as you can go, that swells and sinks like a wave. Take a whole breath.
+hint Muurrok.angry: The same low hum, then open your mouth and let it grow into a huge slow "WHOOOAR".
+hint Muurrok.hurt: A deep grunt with your mouth shut, "HMMF", like a kick against a big door.
+hint Muurrok.death: A low moan that sinks for a whole breath, and one slow sigh.
+extra Muurrok.breach: When it bursts out of the sand | Start low with your mouth shut and rise fast: "mmmMMWAAAH", loud at the end.
+hint Tarruq.call: Long and low, "ooooOOOoh", as if you call down a deep well to a friend.
+hint Ossivel.call: Sing one long note, "aaah", steady and pure. Record it again on other notes: they sing together.
+hint Yammeth.call: Scream like a parrot that wants to be seen, "RRAAAK, rak, rak".
+hint Loomu.call: Sing strange notes with your mouth almost shut, sliding between them, "ooo-ee-ooo".
+hint Tirbak.call: Blow a low note like wind over a bottle, "hoooooo". Use your voice, not only air.
+hint Eskith.call: Drum with your tongue on the roof of your mouth, "tok tok, tok-tok-tok".
+hint Tikkit.call: Dry little clicks with the tip of your tongue, in a steady beat.
+hint Summ.call: Its voice is thunder. The lowest, longest "RRROOOOM" that you have, and let it roll on.
+hint Gaanok.call: One long quiet hollow note, "hoooo", with no feeling in it at all.
+hint WardenMother.call: A mother who calls her young across the water: long, warm, low, "mmmOOOoooh".
+hint Ollareth.call: One single note, "aaaa", a little too loud. When it is bothered, the whole forest answers.
+hint Thunderstep.call: A very deep, lazy "MOOOOH" with a rumble in it. It fears nothing.

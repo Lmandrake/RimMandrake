@@ -140,6 +140,15 @@ void main()
         float below = 0.5 + 0.5 * dot(n, down); below *= below;
         vec3 shine = (vec3(0.170, 0.118, 0.070) * phase * phase * 2.6 + vec3(0.006, 0.010, 0.014)) * below + vec3(0.0100, 0.0128, 0.0175);
 
+        // the night: a rock between the camera and the sun turns its dark face to us. A cold glow from the edge of the planet shows its form on one side, so that
+        // it is a solid stone and not a hole in the stars; the edge light below goes round that side alone, for a line all the way round looked like an empty ring
+        float against = smoothstep(0.45, 0.90, dot(see, sun));                              // nothing while a part of the lit side can be seen: there the sun alone shows the form
+        vec3 glowWay = turnBack(normalize(-up * 0.95 - see * 0.30), turn);
+        float side = smoothstep(-0.15, 0.95, dot(n, glowWay));
+        vec3 night = vec3(0.115, 0.140, 0.180) * against * (0.08 + 1.05 * side * side);
+        float mark = step(4.0, vOre.w) * vHalo.a;                                              // one that can be flown to, among the rubble of the belt: it takes more of it, in its colour
+        night += mix(vHalo.rgb * vHalo.rgb, vec3(0.5), 0.35) * mark * (0.012 + 0.15 * side * side);
+
         // the stone
         float metal = fract(vStone.w) * 1.25, much = min(fract(vOre.w * 0.5) * 2.0, 1.0);
         vec3 stone = vStone.rgb * vStone.rgb, oreHue = vOre.rgb * vOre.rgb;
@@ -157,11 +166,12 @@ void main()
         float hollow = mix(g.r, 1.0, 0.25);
         light = base * sunlight * dusty(max(nl, 0.0), nv) * 0.62 * mix(hollow, 1.0, 0.6);
         light += shiny * sunlight * min(glint(n, s, -d, rough), 6.0) * 0.55;
+        light += (base * 0.8 + 0.035) * night * hollow * 2.6;
         light += base * shine * hollow * 1.9 + shiny * shine * glint(n, down, -d, max(rough, 0.45)) * 0.6;
         float rim = pow(1.0 - nv, 3.0);
-        light += vec3(0.030, 0.040, 0.056) * rim * (0.35 + 0.9 * (1.0 - lit)) * (0.5 + base * 2.0);
+        light += vec3(0.030, 0.040, 0.056) * rim * mix(1.0, 0.15 + 0.85 * side, against) * (0.35 + 0.9 * (1.0 - lit)) * (0.5 + base * 2.0);
         float through = max(dot(see, sun), 0.0);                                              // against the sun the dust on the edge lights up
-        light += (0.10 + base) * vec3(0.62, 0.55, 0.46) * lit * through * through * 0.6 * pow(1.0 - nv, 4.0) * smoothstep(-0.45, 0.10, nl) * (1.0 - open);
+        light += (0.10 + base) * vec3(0.62, 0.55, 0.46) * lit * through * through * 0.6 * pow(1.0 - nv, 4.0) * smoothstep(-0.45, 0.10, nl) * (1.0 - open) * mix(1.0, 0.12 + 0.88 * side, against);
 
         light *= 0.80;                                                                         // the film curve: deep dark, soft white
         light = clamp(light * (2.51 * light + 0.03) / (light * (2.43 * light + 0.59) + 0.14), 0.0, 1.0);
@@ -169,7 +179,7 @@ void main()
     }
 
     // a lamp on the rock of a quest: a short warm blink that is seen from each side
-    float lamp = step(2.0, vOre.w);
+    float lamp = step(2.0, mod(vOre.w, 4.0));
     if (lamp > 0.5)
     {
         float beat = fract(uMaterial._RMTime / 2.6 + mid.x * 0.13), blink = smoothstep(0.0, 0.05, beat) * (1.0 - smoothstep(0.10, 0.42, beat));
@@ -181,7 +191,7 @@ void main()
 
     float alpha = whole;
     light *= whole;
-    if (vHalo.a > 0.003)
+    if (vHalo.a > 0.003 && vOre.w < 4.0)
     {
         float glow = exp(-away / 0.085) * (1.0 - smoothstep(1.25, 1.62, 1.0 + away)) * vHalo.a;
         light += (1.0 - whole) * vHalo.rgb * glow * 0.95;

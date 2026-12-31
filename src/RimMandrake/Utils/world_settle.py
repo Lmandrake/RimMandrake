@@ -46,14 +46,14 @@ MIN_SPACING = 4             # tiles between settlements
 
 # 🔑 SITING IS NOT PURE HABITABILITY. On the first run all 40 settlements landed on
 # the terminator ring, because that is where the water is - and the faction plan does
-# not ask for that. The Geonosians live at an ore seam, the Junkers in the Sunreach,
+# not ask for that. The Geonosians live at an ore seam, the Junkers in Darkreach,
 # the Free Droids on the volcanics. People live in hostile places FOR REASONS, and the
 # reasons were in populate_ashkarr.py's PLAN (deleted 2026-08-19; see git history).
 #
 # ⚠️ These counts mirror PLAN. If PLAN changes, change them: nothing enforces it.
 ZONE_DEMAND = [
     ("capital", 1), ("ore_seams", 1), ("plateau", 2), ("fall_line", 2),
-    ("imperial", 2), ("volcanic", 3), ("sunreach", 3), ("terminator", 3),
+    ("imperial", 2), ("volcanic", 3), ("darkreach", 3), ("terminator", 3),
     ("dew_belt", 5), ("twilight_shore", 9), ("ring", 9),
 ]
 
@@ -86,7 +86,7 @@ def zones(arc, bear, elev, slope, name, water, nb):
         "fall_line":      land & (arc > 24) & (arc < 64) & (angdiff(bear, 0.0) < 26),
         "imperial":       land & (arc > 52) & (arc < 88),
         "volcanic":       near_volcano,
-        "sunreach":       land & (arc > 96) & (arc < 124),
+        "darkreach":       land & (arc > 96) & (arc < 124),
         "terminator":     land & (arc > 84) & (arc < 106),
         "dew_belt":       land & (arc > 42) & (arc < 92) & (angdiff(bear, 178.0) < 24),
         "twilight_shore": coast & (arc > 70),

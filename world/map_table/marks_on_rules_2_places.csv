@@ -1,26 +1,26 @@
 idea,tile,biome,hills,arc_from_sun,mutators,landmark,name_today,holds_it_today,name,name_from,shown
-Launch site,4000,RM_Warscar,flat,16.7,AncientLaunchSite,AncientLaunchSite,Barga Launch Site,yes,Short Straw,written for this tile,famous
-Launch site,21547,RM_RustCathedral,flat,7.4,AncientLaunchSite,AncientLaunchSite,Raisa's Launch Pads,yes,Don't Lean on the Lever,written for this tile,famous
-Sarlacc,6,RM_Stillsand,flat,31.7,RSW_SarlaccLair,RSW_Sarlacc,Hintedyouuay Creature,yes,It Heard You,written for this tile,famous
-Sarlacc,7,RM_Stillsand,flat,31.7,RSW_SarlaccLair,RSW_Sarlacc,Galtra Sarlacci Burrow,yes,Three Carts Deep,written for this tile,famous
-Sarlacc,44,RM_LongShade,flat,70.3,RSW_SarlaccLair,RSW_Sarlacc,Pit of Tamara,yes,The Patient One,written for this tile,famous
-Sarlacc,64,RM_Stillsand,flat,31.4,RSW_SarlaccLair,RSW_Sarlacc,Pit of Ellis,yes,Uncle's Shortcut,written for this tile,famous
-Sarlacc,65,RM_Stillsand,flat,49.8,RSW_SarlaccLair,RSW_Sarlacc,Pit of Veronika,yes,Drinks Before We Do,written for this tile,famous
-Sarlacc,195,RM_LongShade,small hills,78.0,RSW_SarlaccLair,RSW_Sarlacc,Minouler Sarlacci Burrow,yes,Hold My Hand,written for this tile,famous
-Sarlacc,210,RM_Stillsand,small hills,54.0,RSW_SarlaccLair,RSW_Sarlacc,The Vile Sarlacc,yes,One From Each Caravan,written for this tile,famous
-Sarlacc,5368,RM_LongShade,small hills,63.1,RSW_SarlaccLair,RSW_Sarlacc,Inistia Creature,yes,Why the Road Bends,written for this tile,famous
+Launch site,4000,RM_Warscar,flat,16.7,AncientLaunchSite,AncientLaunchSite,Barga Launch Site,yes,Lastpad,written for this tile,famous
+Launch site,21547,RM_RustCathedral,flat,7.4,AncientLaunchSite,AncientLaunchSite,Raisa's Launch Pads,yes,Rustgantry,written for this tile,famous
+Sarlacc,6,RM_Stillsand,flat,31.7,RSW_SarlaccLair,RSW_Sarlacc,Hintedyouuay Creature,yes,The Listening Pit,written for this tile,famous
+Sarlacc,7,RM_Stillsand,flat,31.7,RSW_SarlaccLair,RSW_Sarlacc,Galtra Sarlacci Burrow,yes,Cartswallow,written for this tile,famous
+Sarlacc,44,RM_LongShade,flat,70.3,RSW_SarlaccLair,RSW_Sarlacc,Pit of Tamara,yes,Stillmaw,written for this tile,famous
+Sarlacc,64,RM_Stillsand,flat,31.4,RSW_SarlaccLair,RSW_Sarlacc,Pit of Ellis,yes,Wayfarer's End,written for this tile,famous
+Sarlacc,65,RM_Stillsand,flat,49.8,RSW_SarlaccLair,RSW_Sarlacc,Pit of Veronika,yes,Drymaw,written for this tile,famous
+Sarlacc,195,RM_LongShade,small hills,78.0,RSW_SarlaccLair,RSW_Sarlacc,Minouler Sarlacci Burrow,yes,Slidepit,written for this tile,famous
+Sarlacc,210,RM_Stillsand,small hills,54.0,RSW_SarlaccLair,RSW_Sarlacc,The Vile Sarlacc,yes,Caravan's Toll,written for this tile,famous
+Sarlacc,5368,RM_LongShade,small hills,63.1,RSW_SarlaccLair,RSW_Sarlacc,Inistia Creature,yes,Roadbend Maw,written for this tile,famous
 Dead sarlacc,1837,RM_Stillsand,small hills,54.9,RSW_DeadSarlaccCave,RSW_DeadSarlacc,Sunmouth,yes,Sunmouth,written for this tile,famous
-Dead sarlacc,2403,RM_LeaningScrub,flat,94.0,RSW_DeadSarlaccCave,RUT_GapingDoom,The Gaping Doom,yes,The Gaping Doom,written for this tile,famous
+Dead sarlacc,2403,RM_LeaningScrub,flat,94.0,RSW_DeadSarlaccCave,RUT_GapingDoom,Gapemaw,yes,Gapemaw,written for this tile,famous
 Dead sarlacc,2462,RM_Stillsand,flat,33.1,RSW_DeadSarlaccCave,RSW_DeadSarlacc,The Elder Mouth,yes,The Elder Mouth,written for this tile,famous
 Dead sarlacc,2463,RM_Stillsand,flat,30.0,RSW_DeadSarlaccCave,RSW_DeadSarlacc,The Choked Mouth,yes,The Choked Mouth,written for this tile,famous
 Dead sarlacc,2468,RM_Stillsand,flat,31.2,RSW_DeadSarlaccCave,RSW_DeadSarlacc,The Open Mouth,yes,The Open Mouth,written for this tile,famous
-Dead sarlacc,15623,RM_LongShade,flat,76.7,RSW_DeadSarlaccCave,RSW_DeadSarlacc,Dead sarlacc,yes,Done Eating,written for this tile,famous
+Dead sarlacc,15623,RM_LongShade,flat,76.7,RSW_DeadSarlaccCave,RSW_DeadSarlacc,Dead sarlacc,yes,Emptymaw,written for this tile,famous
 Dead sarlacc,15905,RM_LongShade,flat,88.8,RSW_DeadSarlaccCave,RSW_DeadSarlacc,Old Drywell,yes,Old Drywell,written for this tile,famous
-Dead sarlacc,20456,RM_Stillsand,small hills,58.7,RSW_DeadSarlaccCave,RSW_DeadSarlacc,The Bad Investment,yes,The Bad Investment,written for this tile,famous
+Dead sarlacc,20456,RM_Stillsand,small hills,58.7,RSW_DeadSarlaccCave,RSW_DeadSarlacc,Hutt's Folly,yes,Hutt's Folly,written for this tile,famous
 Giant bones,6,RM_Stillsand,flat,31.7,RM_GiantFossils,,Hintedyouuay Creature,yes,Nine Ribs,written for this tile,famous
-Giant bones,7,RM_Stillsand,flat,31.7,RM_GiantFossils,,Galtra Sarlacci Burrow,yes,Somebody's Grandmother,written for this tile,famous
-Giant bones,24,RM_LongShade,flat,69.1,RM_GiantFossils,,Eaus Impact Crater,yes,Dropped From Somewhere,written for this tile,famous
-Giant bones,25,RM_Stillsand,large hills,54.7,RM_GiantFossils,,Delistia Oasis,yes,Water in the Jaw,written for this tile,famous
+Giant bones,7,RM_Stillsand,flat,31.7,RM_GiantFossils,,Galtra Sarlacci Burrow,yes,The Matriarch,written for this tile,famous
+Giant bones,24,RM_LongShade,flat,69.1,RM_GiantFossils,,Eaus Impact Crater,yes,Skyfall Bones,written for this tile,famous
+Giant bones,25,RM_Stillsand,large hills,54.7,RM_GiantFossils,,Delistia Oasis,yes,Jawpool,written for this tile,famous
 Giant bones,29,RM_Stillsand,flat,54.7,RM_GiantFossils,,,yes,The Keel,written for this tile,famous
 Giant bones,44,RM_LongShade,flat,70.3,RM_GiantFossils,,Pit of Tamara,yes,Shoulderblade,written for this tile,famous
 Giant bones,63,RM_Stillsand,large hills,49.8,RM_GiantFossils,,,yes,Backbone Walk,written for this tile,famous
@@ -28,249 +28,249 @@ Old quarry,12414,RM_LeaningScrub,mountains,60.8,Cavern;MineralRich;AncientQuarry
 Old quarry,15279,RM_LeaningScrub,mountains,111.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,Lamp-Oil Diggings,written for this tile,found
 Old quarry,21316,RM_Contagion,mountains,38.2,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,Redwater Face,written for this tile,found
 Old quarry,5746,RM_Wastes,mountains,90.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,Bitter Bench,written for this tile,found
-Old quarry,9390,RM_FloodedCanyon,mountains,56.7,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,Above the Stain,written for this tile,road
+Old quarry,9390,RM_FloodedCanyon,mountains,56.7,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,Highstain Cut,written for this tile,road
 Old quarry,17249,RM_LongShade,mountains,72.3,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,Debtors' Hole,written for this tile,road
-Old quarry,8498,RM_Contagion,mountains,17.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,One Shift Only,written for this tile,road
-Old quarry,13169,RM_Stillsand,mountains,25.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,The Dazzle,written for this tile,found
-Great cavern,12145,RM_TheRot,mountains,109.9,Cavern,Cavern,Hardy Lion Tunnel,no,Warm as a Mouth,written for this tile,found
-Great cavern,18661,RM_SleepingIce,mountains,110.6,Cavern,Cavern,Tall Squid Cavern,yes,The Drover's Luck,written for this tile,found
-Great cavern,2450,RM_LeaningScrub,mountains,91.7,Cavern,Cavern,,yes,Out of the Wind,written for this tile,found
-Great cavern,18399,RM_Contagion,mountains,38.2,Cavern,Cavern,Comareiro Caverns,no,Dry at the Back,written for this tile,road
-Great cavern,5152,RM_SleepingIce,mountains,108.7,Cavern,Cavern,Blue Seahorse Cavern,yes,A Crack for the Smoke,written for this tile,found
-Great cavern,4303,RM_LeaningScrub,mountains,63.1,Cavern,Cavern,Trelama Rock Pits,yes,Somebody Dug Here First,written for this tile,found
-Great cavern,5886,RUT_Umbra,mountains,163.2,Cavern,Cavern,,no,Sleep Here,written for this tile,found
-Great cavern,3288,RM_Contagion,mountains,53.0,Cavern,Cavern,Chicken Karst Hollows,yes,Nobody Sits Down,written for this tile,road
-Great cavern,17962,RM_TheRot,mountains,121.4,Cavern,Cavern,Whitestone Tunnel,yes,Lights Underfoot,written for this tile,found
-Great cavern,8623,RM_TheRot,mountains,125.8,Cavern,Cavern,Ñogoban Cavern,yes,Something Snores,written for this tile,found
-Great cavern,17174,RM_SleepingIce,mountains,112.7,Cavern,Cavern,,no,Hobb's Long Wait,written for this tile,found
-Great cavern,1156,RUT_Umbra,mountains,145.2,Cavern,Cavern,Neinor Tunnel,yes,Coats Off,written for this tile,found
+Old quarry,8498,RM_Contagion,mountains,17.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,Fevercut,written for this tile,road
+Old quarry,13169,RM_Stillsand,mountains,25.0,Cavern;MineralRich;AncientQuarry,AncientQuarry,,no,Dazzlestone,written for this tile,found
+Great cavern,12145,RM_TheRot,mountains,109.9,Cavern,Cavern,Hardy Lion Tunnel,no,Warmthroat,written for this tile,found
+Great cavern,18661,RM_SleepingIce,mountains,110.6,Cavern,Cavern,Tall Squid Cavern,yes,Drover's Hollow,written for this tile,found
+Great cavern,2450,RM_LeaningScrub,mountains,91.7,Cavern,Cavern,,yes,Windlee,written for this tile,found
+Great cavern,18399,RM_Contagion,mountains,38.2,Cavern,Cavern,Comareiro Caverns,no,Dryback Cave,written for this tile,road
+Great cavern,5152,RM_SleepingIce,mountains,108.7,Cavern,Cavern,Blue Seahorse Cavern,yes,Smokecrack,written for this tile,found
+Great cavern,4303,RM_LeaningScrub,mountains,63.1,Cavern,Cavern,Trelama Rock Pits,yes,The Old Diggings,written for this tile,found
+Great cavern,5886,RUT_Umbra,mountains,163.2,Cavern,Cavern,,no,Resthollow,written for this tile,found
+Great cavern,3288,RM_Contagion,mountains,53.0,Cavern,Cavern,Chicken Karst Hollows,yes,Itching Hollow,written for this tile,road
+Great cavern,17962,RM_TheRot,mountains,121.4,Cavern,Cavern,Whitestone Tunnel,yes,Glowfloor,written for this tile,found
+Great cavern,8623,RM_TheRot,mountains,125.8,Cavern,Cavern,Ñogoban Cavern,yes,The Snoring Deep,written for this tile,found
+Great cavern,17174,RM_SleepingIce,mountains,112.7,Cavern,Cavern,,no,Hobb's Hollow,written for this tile,found
+Great cavern,1156,RUT_Umbra,mountains,145.2,Cavern,Cavern,Neinor Tunnel,yes,Warmrock,written for this tile,found
 Great cavern,6367,RM_FloodedCanyon,mountains,20.0,Cavern,Cavern,,no,Flood Loft,written for this tile,road
 Great cavern,4663,RUT_Umbra,mountains,149.6,Cavern,Cavern,,no,Hanging Breath,written for this tile,found
-Great cavern,17323,RM_FloodedCanyon,mountains,58.8,Cavern,Cavern,Haten Caverns,yes,The Dry Argument,written for this tile,road
+Great cavern,17323,RM_FloodedCanyon,mountains,58.8,Cavern,Cavern,Haten Caverns,yes,Highdry,written for this tile,road
 Great cavern,9923,RM_Stillsand,mountains,29.5,Cavern,Cavern,,no,The Cellar,written for this tile,found
-Great cavern,7416,RM_SleepingIce,mountains,123.9,Cavern,Cavern,,no,Old Air,written for this tile,found
-Great cavern,8189,RM_TheRot,mountains,112.3,Cavern,Cavern,Lucie's Caves,yes,"Third Fork, Not the Second",written for this tile,found
-Great cavern,17890,RM_TheRot,mountains,113.9,Cavern,Cavern,Hooke's Caves,yes,Where the Lamps Turned Back,written for this tile,found
-Great cavern,14107,RM_BlueDesert,mountains,146.7,Cavern,Cavern,,no,Thumbless,written for this tile,found
+Great cavern,7416,RM_SleepingIce,mountains,123.9,Cavern,Cavern,,no,Stale Hollow,written for this tile,found
+Great cavern,8189,RM_TheRot,mountains,112.3,Cavern,Cavern,Lucie's Caves,yes,Threefork,written for this tile,found
+Great cavern,17890,RM_TheRot,mountains,113.9,Cavern,Cavern,Hooke's Caves,yes,Lampturn,written for this tile,found
+Great cavern,14107,RM_BlueDesert,mountains,146.7,Cavern,Cavern,,no,Frostbite Cave,written for this tile,found
 Great cavern,16462,RUT_Umbra,mountains,162.1,Cavern,Cavern,,no,The Stinging House,written for this tile,found
-Great cavern,234,RM_Stillsand,mountains,54.0,Cavern,Cavern,,no,Everybody's Shade,written for this tile,found
-Great cavern,10559,RM_Abyss,mountains,98.0,Cavern,Cavern,,no,Count Your People,written for this tile,found
+Great cavern,234,RM_Stillsand,mountains,54.0,Cavern,Cavern,,no,Commonshade,written for this tile,found
+Great cavern,10559,RM_Abyss,mountains,98.0,Cavern,Cavern,,no,The Taking Dark,written for this tile,found
 Great cavern,14883,RM_SleepingIce,mountains,113.4,Cavern,Cavern,,no,Knocking Gallery,written for this tile,found
-Great cavern,12805,RM_Contagion,mountains,17.1,Cavern,Cavern,,no,Don't Touch the Walls,written for this tile,found
-Great cavern,21326,RM_Contagion,mountains,44.6,Cavern,Cavern,Sharp Magpie Cave Network,yes,Big Enough to Lose Marn,written for this tile,found
+Great cavern,12805,RM_Contagion,mountains,17.1,Cavern,Cavern,,no,Rashwall,written for this tile,found
+Great cavern,21326,RM_Contagion,mountains,44.6,Cavern,Cavern,Sharp Magpie Cave Network,yes,Marn's Loss,written for this tile,found
 Great cavern,10768,RM_BlueDesert,mountains,128.9,Cavern,Cavern,Quajados Tunnel,yes,The Glass Throat,written for this tile,found
 Great cavern,2283,RUT_Umbra,mountains,150.0,Cavern,Cavern,,no,Second Sky,written for this tile,found
 Great cavern,11598,RM_Stillsand,mountains,60.7,Cavern,Cavern,,no,The Larder,written for this tile,road
-Great cavern,4211,RUT_Umbra,mountains,149.9,Cavern,Cavern,Oldmule Cavern,yes,Twelve Blankets,written for this tile,found
+Great cavern,4211,RUT_Umbra,mountains,149.9,Cavern,Cavern,Oldmule Cavern,yes,Coldsleep,written for this tile,found
 Oasis,10451,RM_Stillsand,flat,63.6,Oasis,Oasis,Ambas Oasis,yes,The Small Cup,written for this tile,famous
-Oasis,2039,RM_Stillsand,flat,62.0,Oasis,Oasis,Hiscoan Oasis,yes,Water on Credit,written for this tile,famous
-Oasis,14716,RM_LongShade,small hills,61.0,Oasis,Oasis,Padoan Oasis,yes,The Beasts Found It,written for this tile,famous
+Oasis,2039,RM_Stillsand,flat,62.0,Oasis,Oasis,Hiscoan Oasis,yes,Debtwater,written for this tile,famous
+Oasis,14716,RM_LongShade,small hills,61.0,Oasis,Oasis,Padoan Oasis,yes,Beastwell,written for this tile,famous
 Oasis,6974,RM_LeaningScrub,small hills,73.8,Oasis,Oasis,,yes,Leaning Water,written for this tile,famous
-Oasis,13348,RM_LongShade,flat,70.1,Oasis,Oasis,Lenwaandlor Oasis,yes,Three Prices,written for this tile,famous
-Oasis,380,RM_Stillsand,large hills,14.5,Oasis,Oasis,,no,Halfway Drink,written for this tile,famous
+Oasis,13348,RM_LongShade,flat,70.1,Oasis,Oasis,Lenwaandlor Oasis,yes,Threewater,written for this tile,famous
+Oasis,380,RM_Stillsand,large hills,14.5,Oasis,Oasis,,no,Halfway Well,written for this tile,famous
 Oasis,16075,RM_LongShade,flat,80.2,Oasis,Oasis,,no,The Sweet Side,written for this tile,famous
-Oasis,17001,RM_Stillsand,flat,57.8,Oasis,Oasis,Blue Bear Refuge,yes,When the Guard Naps,written for this tile,famous
-Oasis,3160,RM_Stillsand,flat,38.8,Oasis,Oasis,,no,Tamsa Stayed,written for this tile,famous
-Oasis,21432,RM_FloodedCanyon,large hills,54.4,Oasis,Oasis,Kaarourberon Oasis,yes,Moss on Every Step,written for this tile,famous
-Oasis,1562,RM_Stillsand,flat,34.5,Oasis,Oasis,,no,Two Trees Left,written for this tile,famous
-Oasis,5084,RM_Stillsand,small hills,21.6,Oasis,Oasis,,no,Drink and Go,written for this tile,famous
-Oasis,18056,RM_LongShade,flat,79.8,Oasis,Oasis,,no,Loser's Pool,written for this tile,famous
-Oasis,20285,RM_LongShade,flat,60.9,Oasis,Oasis,Hithehium Oasis,yes,The Broken Meter,written for this tile,famous
+Oasis,17001,RM_Stillsand,flat,57.8,Oasis,Oasis,Blue Bear Refuge,yes,Watchman's Pool,written for this tile,famous
+Oasis,3160,RM_Stillsand,flat,38.8,Oasis,Oasis,,no,Tamsa's Rest,written for this tile,famous
+Oasis,21432,RM_FloodedCanyon,large hills,54.4,Oasis,Oasis,Kaarourberon Oasis,yes,Moss Stair,written for this tile,famous
+Oasis,1562,RM_Stillsand,flat,34.5,Oasis,Oasis,,no,Twotrees,written for this tile,famous
+Oasis,5084,RM_Stillsand,small hills,21.6,Oasis,Oasis,,no,Hastewater,written for this tile,famous
+Oasis,18056,RM_LongShade,flat,79.8,Oasis,Oasis,,no,Gambler's Pool,written for this tile,famous
+Oasis,20285,RM_LongShade,flat,60.9,Oasis,Oasis,Hithehium Oasis,yes,Freewater,written for this tile,famous
 Oasis,21361,RM_Pyrelands,flat,42.2,Oasis,Oasis,,yes,Unburnt,written for this tile,famous
-Oasis,10305,RM_LongShade,flat,80.6,Oasis,Oasis,,no,The Footbath,written for this tile,famous
-Oasis,13925,RM_LeaningScrub,large hills,83.4,Oasis,Oasis,,no,Where the Fog Sits,written for this tile,famous
+Oasis,10305,RM_LongShade,flat,80.6,Oasis,Oasis,,no,Stepwater,written for this tile,famous
+Oasis,13925,RM_LeaningScrub,large hills,83.4,Oasis,Oasis,,no,Fogwell,written for this tile,famous
 Oasis,1847,RM_FloodedCanyon,large hills,58.2,Oasis,Oasis,,no,Ledge Water,written for this tile,famous
-Oasis,5668,RM_LongShade,flat,76.6,Oasis,Oasis,,no,Put the Cups Back,written for this tile,famous
-Oasis,11408,RM_Stillsand,flat,36.7,Oasis,Oasis,,no,Sold Too Cheap,written for this tile,famous
-Oasis,412,RM_Stillsand,flat,59.8,Oasis,Oasis,,no,Not a Mirage,written for this tile,famous
+Oasis,5668,RM_LongShade,flat,76.6,Oasis,Oasis,,no,Cupstone,written for this tile,famous
+Oasis,11408,RM_Stillsand,flat,36.7,Oasis,Oasis,,no,Lostwell,written for this tile,famous
+Oasis,412,RM_Stillsand,flat,59.8,Oasis,Oasis,,no,Truewater,written for this tile,famous
 Oasis,11569,RM_Stillsand,flat,36.7,Oasis,Oasis,,no,Old Ama's Water,written for this tile,famous
-Oasis,8272,RM_LongShade,flat,62.1,Oasis,Oasis,Cobrincho Oasis,yes,One Jar Extra,written for this tile,famous
-Oasis,8633,RM_LongShade,flat,76.9,Oasis,Oasis,,no,Thorns and a Drink,written for this tile,famous
-Oasis,18310,RM_Stillsand,flat,48.9,Oasis,Oasis,,no,Eight Buckets,written for this tile,famous
+Oasis,8272,RM_LongShade,flat,62.1,Oasis,Oasis,Cobrincho Oasis,yes,Jarwell,written for this tile,famous
+Oasis,8633,RM_LongShade,flat,76.9,Oasis,Oasis,,no,Thornwater,written for this tile,famous
+Oasis,18310,RM_Stillsand,flat,48.9,Oasis,Oasis,,no,Eightwell,written for this tile,famous
 Oasis,929,RM_Stillsand,small hills,54.2,Oasis,Oasis,,no,Carters' Ring,written for this tile,famous
-Oasis,9235,RM_LongShade,small hills,61.4,Oasis,Oasis,,yes,Half-Price Water,written for this tile,famous
+Oasis,9235,RM_LongShade,small hills,61.4,Oasis,Oasis,,yes,Bitterwell,written for this tile,famous
 Oasis,6513,RM_Stillsand,flat,51.4,Oasis,Oasis,,no,Orrum,written for this tile,famous
-Oasis,11466,RM_Stillsand,large hills,40.2,Oasis,Oasis,,no,Behind the Rock,written for this tile,famous
+Oasis,11466,RM_Stillsand,large hills,40.2,Oasis,Oasis,,no,Hidewater,written for this tile,famous
 Oasis,4937,RM_LeaningScrub,flat,80.7,Oasis,Oasis,,no,The Whistling Reeds,written for this tile,famous
-Old harbor,9959,RM_Wastes,large hills,80.8,Bay;Harbor,Harbor,,no,Where the Water Was,written for this tile,road
-Old harbor,15328,RM_SleepingIce,large hills,102.5,Bay;Harbor,Harbor,,no,Still Tied Up,written for this tile,found
+Old harbor,9959,RM_Wastes,large hills,80.8,Bay;Harbor,Harbor,,no,Drydock,written for this tile,road
+Old harbor,15328,RM_SleepingIce,large hills,102.5,Bay;Harbor,Harbor,,no,Icebound Quay,written for this tile,found
 Old harbor,18270,RM_Wastes,small hills,62.0,Bay;Harbor,Harbor,,no,Saltbarrel Landing,written for this tile,road
 Old harbor,6634,RM_LeaningScrub,small hills,76.8,Bay;Harbor,Harbor,,no,Ferry Street,written for this tile,road
 Old harbor,18435,RM_TheSump,flat,102.0,Bay;Harbor,Harbor,,no,Blackrope,written for this tile,found
-Old harbor,21824,RM_LeaningScrub,small hills,104.7,Bay;Harbor,Harbor,,no,Last Boat Out,written for this tile,found
+Old harbor,21824,RM_LeaningScrub,small hills,104.7,Bay;Harbor,Harbor,,no,Lastquay,written for this tile,found
 Rich lode,11556,RM_Stillsand,mountains,52.0,MineralRich;VEE_DeepOreRich,,,yes,Copper Shoulder,written for this tile,found
-Rich lode,16436,RUT_Umbra,large hills,157.4,MineralRich;VEE_DeepOreRich,,,yes,The Fat Seam,written for this tile,found
-Rich lode,21418,RM_Contagion,mountains,56.7,MineralRich;VEE_DeepOreRich,,,yes,Worth the Rash,written for this tile,found
+Rich lode,16436,RUT_Umbra,large hills,157.4,MineralRich;VEE_DeepOreRich,,,yes,Fatseam,written for this tile,found
+Rich lode,21418,RM_Contagion,mountains,56.7,MineralRich;VEE_DeepOreRich,,,yes,Rashvein,written for this tile,found
 Rich lode,5259,RM_LongShade,large hills,67.5,MineralRich;VEE_DeepOreRich,,,no,Pickbreaker,written for this tile,found
-Rich lode,20074,RM_SleepingIce,large hills,114.6,MineralRich;VEE_DeepOreRich,,,no,Cold Money,written for this tile,found
-Rich lode,8377,RM_SleepingIce,large hills,114.0,MineralRich;VEE_DeepOreRich,,,yes,Iron Under White,written for this tile,found
+Rich lode,20074,RM_SleepingIce,large hills,114.6,MineralRich;VEE_DeepOreRich,,,no,Coldsilver,written for this tile,found
+Rich lode,8377,RM_SleepingIce,large hills,114.0,MineralRich;VEE_DeepOreRich,,,yes,Whiteiron,written for this tile,found
 Rich lode,18580,RM_LeaningScrub,large hills,105.5,MineralRich;VEE_DeepOreRich,,,no,The Glint,written for this tile,found
-Rich lode,6371,RM_FloodedCanyon,large hills,18.9,MineralRich;VEE_DeepOreRich,,,yes,What the Flood Showed Us,written for this tile,found
-Rich lode,14930,RM_SleepingIce,large hills,110.8,MineralRich;VEE_DeepOreRich,,,no,Eleven Tons,written for this tile,found
+Rich lode,6371,RM_FloodedCanyon,large hills,18.9,MineralRich;VEE_DeepOreRich,,,yes,Floodvein,written for this tile,found
+Rich lode,14930,RM_SleepingIce,large hills,110.8,MineralRich;VEE_DeepOreRich,,,no,Heavylode,written for this tile,found
 Rich lode,2932,RM_Contagion,mountains,44.5,MineralRich;VEE_DeepOreRich,,,no,Bleeding Seam,written for this tile,found
 Rich lode,12870,RM_Stillsand,large hills,60.2,MineralRich;VEE_DeepOreRich,,,no,The Paymaster,written for this tile,road
-Rich lode,8793,RM_SleepingIce,large hills,138.0,MineralRich;VEE_DeepOreRich,,,no,Too Far to Haul,written for this tile,found
+Rich lode,8793,RM_SleepingIce,large hills,138.0,MineralRich;VEE_DeepOreRich,,,no,Farlode,written for this tile,found
 Rich lode,20255,RM_LongShade,large hills,67.8,MineralRich;VEE_DeepOreRich,,,no,Shadow Shift,written for this tile,found
 Rich lode,14064,RUT_Umbra,large hills,153.3,MineralRich;VEE_DeepOreRich,,,no,Needle-Spin,written for this tile,found
 Rich lode,13299,RM_SleepingIce,large hills,112.4,MineralRich;VEE_DeepOreRich,,,no,Seven Veins,written for this tile,found
-Rich lode,15756,RM_TheRot,large hills,95.7,MineralRich;VEE_DeepOreRich,,,no,Under the Caps,written for this tile,found
-Rich lode,16728,RM_Webwork,large hills,21.1,MineralRich;VEE_DeepOreRich,,,no,Dig Quietly,written for this tile,road
+Rich lode,15756,RM_TheRot,large hills,95.7,MineralRich;VEE_DeepOreRich,,,no,Capvein,written for this tile,found
+Rich lode,16728,RM_Webwork,large hills,21.1,MineralRich;VEE_DeepOreRich,,,no,Hushvein,written for this tile,road
 Rich lode,9978,RM_LongShade,large hills,84.8,MineralRich;VEE_DeepOreRich,,,no,Salt and Silver,written for this tile,found
-Rich lode,3279,RM_Contagion,mountains,66.5,MineralRich;VEE_DeepOreRich,,,yes,Slag Boy's Find,written for this tile,found
+Rich lode,3279,RM_Contagion,mountains,66.5,MineralRich;VEE_DeepOreRich,,,yes,Slagfind,written for this tile,found
 Rich lode,7926,RM_LeaningScrub,large hills,88.7,MineralRich;VEE_DeepOreRich,,,no,Rattling Hill,written for this tile,found
-Rich lode,5332,RM_GelatinousSlime,large hills,94.7,MineralRich;VEE_DeepOreRich,,,no,The Hard Place,written for this tile,found
-Rich lode,6889,RUT_Umbra,large hills,144.6,MineralRich;VEE_DeepOreRich,,,no,Shines Back,written for this tile,found
-Rich lode,19243,RM_Abyss,large hills,101.8,MineralRich;VEE_DeepOreRich,,,no,By Feel,written for this tile,found
-Rich lode,15229,RM_SleepingIce,large hills,141.2,MineralRich;VEE_DeepOreRich,,,no,Jorl Was Right,written for this tile,found
-Fuel works,14742,RM_LeaningScrub,flat,68.1,AncientChemfuelRefinery,AncientChemfuelRefinery,Vasilisa's Delight,yes,Stand Upwind,written for this tile,road
-Fuel works,19141,RM_Cauldron,flat,88.7,AncientChemfuelRefinery,AncientChemfuelRefinery,Megascarab Plant,yes,All Patches,written for this tile,road
+Rich lode,5332,RM_GelatinousSlime,large hills,94.7,MineralRich;VEE_DeepOreRich,,,no,Hardstone,written for this tile,found
+Rich lode,6889,RUT_Umbra,large hills,144.6,MineralRich;VEE_DeepOreRich,,,no,Mirrorvein,written for this tile,found
+Rich lode,19243,RM_Abyss,large hills,101.8,MineralRich;VEE_DeepOreRich,,,no,Blindvein,written for this tile,found
+Rich lode,15229,RM_SleepingIce,large hills,141.2,MineralRich;VEE_DeepOreRich,,,no,Jorl's Strike,written for this tile,found
+Fuel works,14742,RM_LeaningScrub,flat,68.1,AncientChemfuelRefinery,AncientChemfuelRefinery,Vasilisa's Delight,yes,Stinkworks,written for this tile,road
+Fuel works,19141,RM_Cauldron,flat,88.7,AncientChemfuelRefinery,AncientChemfuelRefinery,Megascarab Plant,yes,Patchworks,written for this tile,road
 Fuel works,14172,RM_TheRot,small hills,127.0,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,The Souring House,written for this tile,found
-Fuel works,2835,RM_RustCathedral,flat,12.6,AncientChemfuelRefinery,AncientChemfuelRefinery,Traro Refinery,yes,"Cold Boilers, Warm Pipes",written for this tile,found
-Fuel works,20085,RM_SleepingIce,flat,113.5,AncientChemfuelRefinery,AncientChemfuelRefinery,Barga Refinery,yes,Burning Slush,written for this tile,found
-Fuel works,17106,RM_SleepingIce,flat,130.1,AncientChemfuelRefinery,AncientChemfuelRefinery,Icy Viper Plant,yes,"Crew of Six, Five Beds",written for this tile,found
-Fuel works,7306,RM_LongShade,small hills,90.5,AncientChemfuelRefinery,AncientChemfuelRefinery,Cago Refinery,yes,Fill Up and Don't Ask,written for this tile,found
+Fuel works,2835,RM_RustCathedral,flat,12.6,AncientChemfuelRefinery,AncientChemfuelRefinery,Traro Refinery,yes,Warmpipe,written for this tile,found
+Fuel works,20085,RM_SleepingIce,flat,113.5,AncientChemfuelRefinery,AncientChemfuelRefinery,Barga Refinery,yes,Slushfire,written for this tile,found
+Fuel works,17106,RM_SleepingIce,flat,130.1,AncientChemfuelRefinery,AncientChemfuelRefinery,Icy Viper Plant,yes,Sixcrew Station,written for this tile,found
+Fuel works,7306,RM_LongShade,small hills,90.5,AncientChemfuelRefinery,AncientChemfuelRefinery,Cago Refinery,yes,Smuggler's Tap,written for this tile,found
 Fuel works,9492,RUT_Umbra,small hills,156.2,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,Catchbasin Nine,written for this tile,found
-Fuel works,3001,RM_LongShade,flat,77.0,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,Slow Drip,written for this tile,found
-Fuel works,19556,RM_LongShade,small hills,70.1,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,Number Two Still,written for this tile,found
+Fuel works,3001,RM_LongShade,flat,77.0,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,Slowdrip,written for this tile,found
+Fuel works,19556,RM_LongShade,small hills,70.1,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,Second Still,written for this tile,found
 Fuel works,6253,RM_Stillsand,flat,45.0,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,The Flare Stack,written for this tile,found
 Fuel works,7170,RM_SleepingIce,flat,119.3,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,Thaw Station,written for this tile,found
-Old garrison,2560,RM_SleepingIce,small hills,108.6,AncientGarrison,AncientGarrison,Inunmindio Base,yes,Only One Window,written for this tile,found
-Old garrison,15684,RM_TheRot,small hills,85.0,AncientGarrison,AncientGarrison,Ithdo Station,yes,Helmets in Bloom,written for this tile,found
-Old garrison,7678,RM_Warscar,large hills,12.3,AncientGarrison,AncientGarrison,Harriet's Garrison,yes,Casings to the Knee,written for this tile,found
+Old garrison,2560,RM_SleepingIce,small hills,108.6,AncientGarrison,AncientGarrison,Inunmindio Base,yes,One-Window Fort,written for this tile,found
+Old garrison,15684,RM_TheRot,small hills,85.0,AncientGarrison,AncientGarrison,Ithdo Station,yes,Bloomhelm,written for this tile,found
+Old garrison,7678,RM_Warscar,large hills,12.3,AncientGarrison,AncientGarrison,Harriet's Garrison,yes,Shellfield,written for this tile,found
 Old garrison,3481,RM_TheSump,flat,100.6,AncientGarrison,AncientGarrison,,no,Fort Mire,written for this tile,found
 Old garrison,16880,RM_LeaningScrub,flat,65.9,AncientGarrison,AncientGarrison,,yes,Mine Guard Barracks,written for this tile,road
-Old garrison,10518,RM_TheRot,flat,83.3,AncientGarrison,AncientGarrison,Nedor Military Base,yes,Password Is Supper,written for this tile,found
+Old garrison,10518,RM_TheRot,flat,83.3,AncientGarrison,AncientGarrison,Nedor Military Base,yes,Sporewatch,written for this tile,found
 Old garrison,20935,RUT_Umbra,flat,166.7,AncientGarrison,AncientGarrison,,no,Post Forty,written for this tile,found
-Old garrison,14504,RM_Stillsand,flat,51.4,AncientGarrison,AncientGarrison,,no,Tin Hat,written for this tile,found
-Old garrison,6845,RM_SleepingIce,flat,120.6,AncientGarrison,AncientGarrison,,no,Nobody Relieved Them,written for this tile,found
+Old garrison,14504,RM_Stillsand,flat,51.4,AncientGarrison,AncientGarrison,,no,Tinhelm,written for this tile,found
+Old garrison,6845,RM_SleepingIce,flat,120.6,AncientGarrison,AncientGarrison,,no,The Forgotten Watch,written for this tile,found
 Old garrison,17914,RM_TheRot,small hills,114.6,AncientGarrison,AncientGarrison,,no,Softwall,written for this tile,found
-Old garrison,15299,RM_BlueDesert,flat,138.0,AncientGarrison,AncientGarrison,,no,No Flames Past Here,written for this tile,found
-Old garrison,10675,RM_LongShade,flat,62.6,AncientGarrison,AncientGarrison,,no,Show Your Hands,written for this tile,road
-Old garrison,17306,RM_Greentide,large hills,53.6,AncientGarrison,AncientGarrison,,no,Green Took It,written for this tile,road
-Old garrison,2056,RM_Stillsand,small hills,38.4,AncientGarrison,AncientGarrison,,no,The Wall at Nothing,written for this tile,found
+Old garrison,15299,RM_BlueDesert,flat,138.0,AncientGarrison,AncientGarrison,,no,Flameless Gate,written for this tile,found
+Old garrison,10675,RM_LongShade,flat,62.6,AncientGarrison,AncientGarrison,,no,Palmstone,written for this tile,road
+Old garrison,17306,RM_Greentide,large hills,53.6,AncientGarrison,AncientGarrison,,no,Vinefall,written for this tile,road
+Old garrison,2056,RM_Stillsand,small hills,38.4,AncientGarrison,AncientGarrison,,no,Nowhere Wall,written for this tile,found
 Old garrison,18796,RM_SleepingIce,large hills,123.1,AncientGarrison,AncientGarrison,,no,Cold Muster,written for this tile,found
 Old garrison,17673,RM_BlueDesert,small hills,140.4,AncientGarrison,AncientGarrison,,no,The Far Picket,written for this tile,found
-Uplink,21515,RM_RustCathedral,flat,12.5,AncientUplink,,Theberon City,yes,It Turns to Look,written for this tile,found
-Uplink,10929,RM_SleepingIce,large hills,132.2,AncientUplink,,Braña Gully,yes,Frozen Mid-Word,written for this tile,found
-Uplink,12134,RM_TheRot,large hills,107.1,AncientUplink,,Sharpclaw Caverns,yes,Grown Over and Listening,written for this tile,found
-Uplink,2709,RM_SleepingIce,flat,110.0,AncientUplink,,Oulor City,yes,Someone Answers,written for this tile,found
-Uplink,16930,RM_FloodedCanyon,large hills,67.0,AncientUplink,,Funkaislior Gully,yes,Too High to Drown,written for this tile,found
-Uplink,894,RM_Pyrelands,flat,50.5,AncientUplink,,Graytrout Ruins,yes,Burned and Blinking,written for this tile,found
-Uplink,15577,RM_TheRot,small hills,86.5,AncientUplink,,Tedmenium Cavern,yes,Ask It Nicely,written for this tile,found
-Uplink,5585,RM_Stillsand,flat,61.1,AncientUplink,,,no,Talking Pole,written for this tile,found
-Uplink,5184,RM_Abyss,small hills,107.0,AncientUplink,,Hifuneria Chasm,yes,Clicks in the Dark,written for this tile,found
-Uplink,5863,RUT_Umbra,small hills,165.6,AncientUplink,,,no,Hiss,written for this tile,found
-Uplink,4329,RM_SleepingIce,flat,126.8,AncientUplink,,,no,Still Calling,written for this tile,found
-Uplink,17225,RM_WeepingStones,large hills,66.6,AncientUplink,,Buffaloneck Oasis,yes,Wet Wires,written for this tile,found
-Old vault,7608,RM_BlueDesert,small hills,131.7,AncientWarehouse,AncientWarehouse,,yes,The Cold Drawer,written for this tile,found
-Old vault,11341,RM_RustCathedral,flat,5.0,AncientWarehouse,AncientWarehouse,Hilia Storehouse,yes,"Nine Locks, No Keyhole",written for this tile,found
-Old vault,81,RM_LeaningScrub,flat,101.0,AncientWarehouse,AncientWarehouse,Balla Relict Delta,yes,Silt to the Hinges,written for this tile,found
-Old vault,3390,RM_SleepingIce,small hills,119.6,AncientWarehouse,AncientWarehouse,Marie's Warehouse,yes,Soup for a Regiment,written for this tile,found
-Old vault,361,RM_Wastes,flat,86.1,AncientWarehouse,AncientWarehouse,,no,Seal Held,written for this tile,found
-Old vault,19021,RM_SleepingIce,small hills,144.6,AncientWarehouse,AncientWarehouse,Whitestork Warehouse,yes,The Unpaid Watchman,written for this tile,found
+Uplink,21515,RM_RustCathedral,flat,12.5,AncientUplink,,Theberon City,yes,The Turning Eye,written for this tile,found
+Uplink,10929,RM_SleepingIce,large hills,132.2,AncientUplink,,Braña Gully,yes,Frozenword,written for this tile,found
+Uplink,12134,RM_TheRot,large hills,107.1,AncientUplink,,Sharpclaw Caverns,yes,Mossear,written for this tile,found
+Uplink,2709,RM_SleepingIce,flat,110.0,AncientUplink,,Oulor City,yes,Echo Spire,written for this tile,found
+Uplink,16930,RM_FloodedCanyon,large hills,67.0,AncientUplink,,Funkaislior Gully,yes,Highwire,written for this tile,found
+Uplink,894,RM_Pyrelands,flat,50.5,AncientUplink,,Graytrout Ruins,yes,Emberlight,written for this tile,found
+Uplink,15577,RM_TheRot,small hills,86.5,AncientUplink,,Tedmenium Cavern,yes,The Oracle Post,written for this tile,found
+Uplink,5585,RM_Stillsand,flat,61.1,AncientUplink,,,no,The Talking Spire,written for this tile,found
+Uplink,5184,RM_Abyss,small hills,107.0,AncientUplink,,Hifuneria Chasm,yes,Clickdark,written for this tile,found
+Uplink,5863,RUT_Umbra,small hills,165.6,AncientUplink,,,no,Hisspire,written for this tile,found
+Uplink,4329,RM_SleepingIce,flat,126.8,AncientUplink,,,no,The Calling Spire,written for this tile,found
+Uplink,17225,RM_WeepingStones,large hills,66.6,AncientUplink,,Buffaloneck Oasis,yes,Wetwire,written for this tile,found
+Old vault,7608,RM_BlueDesert,small hills,131.7,AncientWarehouse,AncientWarehouse,,yes,Coldvault,written for this tile,found
+Old vault,11341,RM_RustCathedral,flat,5.0,AncientWarehouse,AncientWarehouse,Hilia Storehouse,yes,Ninelock,written for this tile,found
+Old vault,81,RM_LeaningScrub,flat,101.0,AncientWarehouse,AncientWarehouse,Balla Relict Delta,yes,Silthinge,written for this tile,found
+Old vault,3390,RM_SleepingIce,small hills,119.6,AncientWarehouse,AncientWarehouse,Marie's Warehouse,yes,Regiment Stores,written for this tile,found
+Old vault,361,RM_Wastes,flat,86.1,AncientWarehouse,AncientWarehouse,,no,Holdfast,written for this tile,found
+Old vault,19021,RM_SleepingIce,small hills,144.6,AncientWarehouse,AncientWarehouse,Whitestork Warehouse,yes,Watchman's Vault,written for this tile,found
 Old vault,13911,RM_LongShade,flat,68.6,AncientWarehouse,AncientWarehouse,,no,Bonded Store Six,written for this tile,found
-Old vault,10370,RM_TheRot,small hills,104.7,AncientWarehouse,AncientWarehouse,Whitehare Warehouse,yes,Marked Fragile,written for this tile,found
-Old vault,3664,RM_LongShade,small hills,64.8,AncientWarehouse,AncientWarehouse,,no,Arlo Kept Everything,written for this tile,found
-Old vault,2584,RUT_Umbra,small hills,156.8,AncientWarehouse,AncientWarehouse,,no,Locked From Inside,written for this tile,found
-Old vault,13361,RM_LongShade,flat,73.6,AncientWarehouse,AncientWarehouse,,no,Quartermaster's,written for this tile,found
-Old vault,13126,RM_Stillsand,flat,51.5,AncientWarehouse,AncientWarehouse,,no,Down to the Lintel,written for this tile,found
-Old vault,16944,RM_Stillsand,small hills,50.9,AncientWarehouse,AncientWarehouse,,no,Knock Twice,written for this tile,road
-Old vault,19712,RM_SleepingIce,flat,115.4,AncientWarehouse,AncientWarehouse,,no,Shelf Eighty,written for this tile,found
-Old vault,15310,RM_BlueDesert,small hills,133.8,AncientWarehouse,AncientWarehouse,Hatthinaia Storehouse,yes,Fruit in Jelly,written for this tile,found
+Old vault,10370,RM_TheRot,small hills,104.7,AncientWarehouse,AncientWarehouse,Whitehare Warehouse,yes,Glasscrate,written for this tile,found
+Old vault,3664,RM_LongShade,small hills,64.8,AncientWarehouse,AncientWarehouse,,no,Arlo's Hoard,written for this tile,found
+Old vault,2584,RUT_Umbra,small hills,156.8,AncientWarehouse,AncientWarehouse,,no,The Inside Lock,written for this tile,found
+Old vault,13361,RM_LongShade,flat,73.6,AncientWarehouse,AncientWarehouse,,no,Quartermaster's Vault,written for this tile,found
+Old vault,13126,RM_Stillsand,flat,51.5,AncientWarehouse,AncientWarehouse,,no,Sandlintel,written for this tile,found
+Old vault,16944,RM_Stillsand,small hills,50.9,AncientWarehouse,AncientWarehouse,,no,Knockstone,written for this tile,road
+Old vault,19712,RM_SleepingIce,flat,115.4,AncientWarehouse,AncientWarehouse,,no,Deepshelf,written for this tile,found
+Old vault,15310,RM_BlueDesert,small hills,133.8,AncientWarehouse,AncientWarehouse,Hatthinaia Storehouse,yes,Coldlarder,written for this tile,found
 Old vault,11919,RM_FeverWood,flat,44.6,AncientWarehouse,AncientWarehouse,,no,Rootlock,written for this tile,found
-Old vault,5122,RM_LeaningScrub,flat,91.3,AncientWarehouse,AncientWarehouse,Orangehornet Town,yes,Wind at the Keyhole,written for this tile,found
+Old vault,5122,RM_LeaningScrub,flat,91.3,AncientWarehouse,AncientWarehouse,Orangehornet Town,yes,Whistlelock,written for this tile,found
 Old vault,5529,RM_Cauldron,small hills,87.7,AncientWarehouse,AncientWarehouse,,no,Pitted Door,written for this tile,road
-Old vault,4992,RM_TheRot,large hills,123.3,Stockpile,AncientWarehouse,Freebear Karst Hollows,yes,Everything but Spoons,written for this tile,found
+Old vault,4992,RM_TheRot,large hills,123.3,Stockpile,AncientWarehouse,Freebear Karst Hollows,yes,The Picked Vault,written for this tile,found
 Old vault,8714,RM_LeaningScrub,large hills,79.7,Stockpile,AncientWarehouse,,yes,Smugglers' Share,written for this tile,found
-Old vault,15164,RM_Greentide,large hills,42.3,Stockpile,AncientWarehouse,Seahorse Finger Cenote Field,yes,"Cut In, Cut Out",written for this tile,found
-Old vault,14156,RM_TheRot,large hills,127.6,Stockpile,AncientWarehouse,Hius Cave Network,yes,The Unclaimed Dowry,written for this tile,found
-Old vault,8759,RUT_Umbra,large hills,151.2,Stockpile,AncientWarehouse,,no,Left for Later,written for this tile,found
-Old vault,8368,RM_Cauldron,large hills,90.0,Stockpile,AncientWarehouse,,yes,Waxed Shut,written for this tile,found
-Junk field,12632,RM_Pyrelands,flat,57.6,Junkyard,,Iroñomea Sand River,yes,Melted Together,written for this tile,found
-Junk field,13844,RM_TheRot,flat,88.5,Junkyard,,White Donkey City,yes,Supper in the Scrap,written for this tile,found
-Junk field,5110,RM_LeaningScrub,flat,92.6,Junkyard,,Areesler Ruins,yes,Tied Down Twice,written for this tile,found
-Junk field,9515,RUT_Umbra,small hills,159.1,Junkyard,,,no,Ice Took the Wheels,written for this tile,found
-Junk field,16496,RM_Stillsand,flat,40.3,Junkyard,,Roundarm City,yes,Boat With No River,written for this tile,found
+Old vault,15164,RM_Greentide,large hills,42.3,Stockpile,AncientWarehouse,Seahorse Finger Cenote Field,yes,Vinegate,written for this tile,found
+Old vault,14156,RM_TheRot,large hills,127.6,Stockpile,AncientWarehouse,Hius Cave Network,yes,Dowry Vault,written for this tile,found
+Old vault,8759,RUT_Umbra,large hills,151.2,Stockpile,AncientWarehouse,,no,Latercache,written for this tile,found
+Old vault,8368,RM_Cauldron,large hills,90.0,Stockpile,AncientWarehouse,,yes,Waxlock,written for this tile,found
+Junk field,12632,RM_Pyrelands,flat,57.6,Junkyard,,Iroñomea Sand River,yes,Meltheap,written for this tile,found
+Junk field,13844,RM_TheRot,flat,88.5,Junkyard,,White Donkey City,yes,Scraphearth,written for this tile,found
+Junk field,5110,RM_LeaningScrub,flat,92.6,Junkyard,,Areesler Ruins,yes,Lashdown,written for this tile,found
+Junk field,9515,RUT_Umbra,small hills,159.1,Junkyard,,,no,Icewheel,written for this tile,found
+Junk field,16496,RM_Stillsand,flat,40.3,Junkyard,,Roundarm City,yes,Dryhull,written for this tile,found
 Junk field,12778,RM_TheRot,flat,93.9,Junkyard,,,no,Furred Scrap,written for this tile,found
-Junk field,17846,RM_Abyss,small hills,105.4,Junkyard,,,no,Sorted by Something,written for this tile,found
+Junk field,17846,RM_Abyss,small hills,105.4,Junkyard,,,no,The Sorted Heap,written for this tile,found
 Junk field,11424,RM_Stillsand,flat,27.5,Junkyard,,,no,Polished Row,written for this tile,found
 Junk field,8572,RUT_Umbra,small hills,139.3,Junkyard,,,no,Dropped Cargo,written for this tile,found
-Junk field,3845,RM_TheRot,small hills,92.7,Junkyard,,Galsa Sand River,yes,The Clerk Gave Up,written for this tile,found
-Junk field,888,RM_LongShade,flat,66.8,Junkyard,,Blue Barren River,yes,My Cousin's Yard,written for this tile,road
+Junk field,3845,RM_TheRot,small hills,92.7,Junkyard,,Galsa Sand River,yes,Clerk's End,written for this tile,found
+Junk field,888,RM_LongShade,flat,66.8,Junkyard,,Blue Barren River,yes,Cousin's Yard,written for this tile,road
 Junk field,5951,RM_BlueDesert,small hills,127.1,Junkyard,,,no,Blue Dump,written for this tile,found
 Junk field,5149,RM_SleepingIce,small hills,108.5,Junkyard,,,no,Crate Town,written for this tile,found
-Junk field,3543,RM_BlueDesert,flat,135.2,Junkyard,,,no,Where Sledges Stop,written for this tile,found
-Junk field,2211,RM_Stillsand,small hills,46.3,Junkyard,,,no,Bolts by the Bucket,written for this tile,road
-Junk field,8981,RM_LongShade,flat,83.0,Junkyard,,,no,Dump the Load,written for this tile,found
-Junk field,11502,RM_Wastes,flat,72.0,Junkyard,,Dilapidated Rateye,yes,Ticks When You Dig,written for this tile,found
+Junk field,3543,RM_BlueDesert,flat,135.2,Junkyard,,,no,Sledge End,written for this tile,found
+Junk field,2211,RM_Stillsand,small hills,46.3,Junkyard,,,no,Boltbarrow,written for this tile,road
+Junk field,8981,RM_LongShade,flat,83.0,Junkyard,,,no,Loadfall,written for this tile,found
+Junk field,11502,RM_Wastes,flat,72.0,Junkyard,,Dilapidated Rateye,yes,Tickfield,written for this tile,found
 Junk field,5434,RM_Stillsand,flat,67.8,Junkyard,,,no,Axle Field,written for this tile,found
 Junk field,2019,RM_Greentide,flat,18.1,Junkyard,,,no,The Sinking Yard,written for this tile,road
 Junk field,12470,RM_LeaningScrub,small hills,60.0,Junkyard,,,no,Rattletrap,written for this tile,found
 Junk field,4388,RM_TheRot,flat,124.8,Junkyard,,,no,Soft Machines,written for this tile,found
-Junk field,2762,RM_SleepingIce,flat,132.4,Junkyard,,,no,Good as New,written for this tile,found
+Junk field,2762,RM_SleepingIce,flat,132.4,Junkyard,,,no,Frostkept Yard,written for this tile,found
 Junk field,1307,RM_Wastes,flat,70.3,Junkyard,,,yes,The Tipping Ground,written for this tile,road
-Junk field,1048,RM_SleepingIce,small hills,101.6,Junkyard,,,no,Half a Hauler,written for this tile,found
-Old vent,4683,RM_LongShade,flat,87.4,AncientRuins;AncientSmokeVent,AncientSmokeVent,,no,Grandfather's Pipe,written for this tile,road
+Junk field,1048,RM_SleepingIce,small hills,101.6,Junkyard,,,no,Haulerbreak,written for this tile,found
+Old vent,4683,RM_LongShade,flat,87.4,AncientRuins;AncientSmokeVent,AncientSmokeVent,,no,Pipesmoke,written for this tile,road
 Old vent,7466,RM_LeaningScrub,flat,90.0,AncientRuins;AncientSmokeVent,AncientSmokeVent,,no,Leaning Smoke,written for this tile,found
-Old vent,18082,RM_LongShade,flat,86.8,AncientRuins;AncientSmokeVent,AncientSmokeVent,,no,Something's Always Burning,written for this tile,found
-Old vent,14490,RM_Stillsand,flat,6.4,AncientRuins;AncientSmokeVent,AncientSmokeVent,Bluepool Infernal Vents,no,As If It Wasn't Hot Enough,written for this tile,found
-Old vent,3814,RM_Stillsand,flat,58.3,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Frost on the Sand,written for this tile,road
+Old vent,18082,RM_LongShade,flat,86.8,AncientRuins;AncientSmokeVent,AncientSmokeVent,,no,Everburn,written for this tile,found
+Old vent,14490,RM_Stillsand,flat,6.4,AncientRuins;AncientSmokeVent,AncientSmokeVent,Bluepool Infernal Vents,no,Sunstack,written for this tile,found
+Old vent,3814,RM_Stillsand,flat,58.3,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Sandfrost,written for this tile,road
 Old vent,5269,RM_LongShade,flat,64.4,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,The Cold Step,written for this tile,road
 Old vent,4762,RM_Stillsand,small hills,56.7,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Blanket Hill,written for this tile,road
-Old vent,21373,RM_Stillsand,small hills,62.1,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Ice Seller's Secret,written for this tile,road
-Old vent,610,RM_TheRot,small hills,123.4,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,Warm Floors,written for this tile,found
+Old vent,21373,RM_Stillsand,small hills,62.1,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Icemouth,written for this tile,road
+Old vent,610,RM_TheRot,small hills,123.4,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,Warmfloor,written for this tile,found
 Old vent,15776,RM_TheRot,flat,104.0,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,The Hot Grate,written for this tile,found
 Old vent,15217,RM_TheRot,flat,133.3,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,Sleepers' Stove,written for this tile,found
-Old vent,10774,RM_TheRot,small hills,123.5,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,Hearth Nobody Lit,written for this tile,found
-Old vent,19163,RM_Cauldron,small hills,93.7,AncientRuins;AncientToxVent,AncientToxVent,,no,Green Cough,written for this tile,found
-Old vent,20775,RM_Wastes,small hills,87.5,AncientRuins;AncientToxVent,AncientToxVent,,no,Not Even Flies,written for this tile,road
-Old vent,5562,RM_Cauldron,flat,80.9,AncientRuins;AncientToxVent,AncientToxVent,,no,Hold Your Breath,written for this tile,road
-Old vent,30,RM_Warscar,small hills,20.9,AncientRuins;AncientToxVent,AncientToxVent,Bigchinchilla Toxic Ducts,no,The Army's Last Breath,written for this tile,road
-Old vent,1890,RM_Cauldron,small hills,93.8,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no,Red Umbrella,written for this tile,found
+Old vent,10774,RM_TheRot,small hills,123.5,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,Wildhearth,written for this tile,found
+Old vent,19163,RM_Cauldron,small hills,93.7,AncientRuins;AncientToxVent,AncientToxVent,,no,Greencough,written for this tile,found
+Old vent,20775,RM_Wastes,small hills,87.5,AncientRuins;AncientToxVent,AncientToxVent,,no,Flyless,written for this tile,road
+Old vent,5562,RM_Cauldron,flat,80.9,AncientRuins;AncientToxVent,AncientToxVent,,no,Breathhold,written for this tile,road
+Old vent,30,RM_Warscar,small hills,20.9,AncientRuins;AncientToxVent,AncientToxVent,Bigchinchilla Toxic Ducts,no,Lastbreath,written for this tile,road
+Old vent,1890,RM_Cauldron,small hills,93.8,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no,Redrain,written for this tile,found
 Old vent,14959,RM_Abyss,small hills,108.5,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no,The Wet Dark,written for this tile,found
-Old vent,3374,RM_Abyss,flat,97.1,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no,The Nosebleed,written for this tile,found
+Old vent,3374,RM_Abyss,flat,97.1,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no,Bloodmist,written for this tile,found
 Old vent,20070,RM_Cauldron,small hills,91.7,AncientRuins;RM_AncientBloodRainVent,AncientToxVent,,no,Stained Roofs,written for this tile,found
 Old vent,12768,RM_LongShade,flat,84.7,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no,Dull Country,written for this tile,found
-Old vent,10553,RM_TheRot,flat,106.0,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no,Everyone Goes Quiet,written for this tile,found
-Old vent,10074,RM_LongShade,flat,82.4,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no,The Sulk,written for this tile,found
-Old vent,19702,RM_LongShade,small hills,66.1,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no,Lost Colour,written for this tile,found
+Old vent,10553,RM_TheRot,flat,106.0,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no,Quietfall,written for this tile,found
+Old vent,10074,RM_LongShade,flat,82.4,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no,Sulking Hill,written for this tile,found
+Old vent,19702,RM_LongShade,small hills,66.1,AncientRuins;RM_AncientGrayPallVent,AncientSmokeVent,,no,Palegrey,written for this tile,found
 Ruins,6244,RM_Pyrelands,flat,34.8,AncientRuins,Ruins,,yes,Charcoal Street,written for this tile,found
-Ruins,5128,RM_LeaningScrub,flat,96.6,AncientRuins,Ruins,Sharp Salmon Ruins,no,Nailed Shut From Both Sides,written for this tile,found
+Ruins,5128,RM_LeaningScrub,flat,96.6,AncientRuins,Ruins,Sharp Salmon Ruins,no,Nailgate,written for this tile,found
 Ruins,4571,RM_Cauldron,small hills,87.3,AncientRuins,Ruins,,yes,Eaten Walls,written for this tile,found
 Ruins,7579,RM_TheRot,flat,90.8,AncientRuins,Ruins,,yes,Soft Stairs,written for this tile,found
 Ruins,4270,RM_Miasma,small hills,24.7,AncientRuins,Ruins,,yes,Old Stilts,written for this tile,found
 Ruins,7723,RM_LongShade,small hills,65.2,AncientRuins,Ruins,,yes,Miners' Rows,written for this tile,road
-Ruins,38,RM_LongShade,flat,70.3,AncientRuins,Ruins,Dormea Barren Lake,yes,Fishing Poles on the Wall,written for this tile,found
-Ruins,514,RM_Abyss,flat,98.1,AncientRuins,Ruins,,no,No Windows Lit,written for this tile,found
-Ruins,11590,RM_Stillsand,large hills,59.9,AncientRuins,Ruins,Queño Village,no,Waited for Rain,written for this tile,found
-Ruins,1848,RM_FeverWood,flat,50.1,AncientRuins,Ruins,,yes,They Moved Upstairs,written for this tile,found
+Ruins,38,RM_LongShade,flat,70.3,AncientRuins,Ruins,Dormea Barren Lake,yes,Fisher's Row,written for this tile,found
+Ruins,514,RM_Abyss,flat,98.1,AncientRuins,Ruins,,no,Darkwindow,written for this tile,found
+Ruins,11590,RM_Stillsand,large hills,59.9,AncientRuins,Ruins,Queño Village,no,Rainwait,written for this tile,found
+Ruins,1848,RM_FeverWood,flat,50.1,AncientRuins,Ruins,,yes,Sunkstreet,written for this tile,found
 Ruins,35,RM_LongShade,flat,70.3,AncientRuins,Ruins,,yes,Shutter Town,written for this tile,found
-Ruins,21533,RM_RustCathedral,flat,7.4,AncientRuins,Ruins,Rarleen Ruins,yes,Somebody Else's Camp,written for this tile,found
-Ruins,103,RM_LongShade,flat,83.4,AncientRuins,Ruins,,yes,Everyone Left at Once,written for this tile,found
-Ruins,13789,RM_SleepingIce,flat,104.7,AncientRuins,Ruins,,no,Table Still Laid,written for this tile,found
-Ruins,20781,RM_TheSump,flat,92.5,AncientRuins,Ruins,Cóaa Ruins,no,Tar on the Doorknobs,written for this tile,found
+Ruins,21533,RM_RustCathedral,flat,7.4,AncientRuins,Ruins,Rarleen Ruins,yes,Strangers' Camp,written for this tile,found
+Ruins,103,RM_LongShade,flat,83.4,AncientRuins,Ruins,,yes,Emptytown,written for this tile,found
+Ruins,13789,RM_SleepingIce,flat,104.7,AncientRuins,Ruins,,no,Stillfeast,written for this tile,found
+Ruins,20781,RM_TheSump,flat,92.5,AncientRuins,Ruins,Cóaa Ruins,no,Tarhouses,written for this tile,found
 Ruins,17814,RM_SleepingIce,large hills,103.2,AncientRuins,Ruins,,no,Forty Doors,written for this tile,found
-Ruins,20467,RM_Stillsand,large hills,53.4,AncientRuins,Ruins,,no,Wind Moved In,written for this tile,found
-Ruins,15137,RM_FloodedCanyon,large hills,62.8,AncientRuins,Ruins,,no,The Highwater Houses,written for this tile,found
-Ruins,11830,RM_LeaningScrub,small hills,74.8,AncientRuins,Ruins,Alexei's Prize,yes,Two Brothers' Wall,written for this tile,found
+Ruins,20467,RM_Stillsand,large hills,53.4,AncientRuins,Ruins,,no,Windhouse,written for this tile,found
+Ruins,15137,RM_FloodedCanyon,large hills,62.8,AncientRuins,Ruins,,no,Highwater,written for this tile,found
+Ruins,11830,RM_LeaningScrub,small hills,74.8,AncientRuins,Ruins,Alexei's Prize,yes,Brothers' Wall,written for this tile,found
 Ruins,17507,RM_SleepingIce,large hills,108.7,AncientRuins,Ruins,,no,The Net Lofts,written for this tile,found
 Ruins,7891,RM_TheRot,flat,101.7,AncientRuins,Ruins,,no,Breathing Houses,written for this tile,found
-Ruins,1362,RM_Abyss,small hills,103.7,AncientRuins,Ruins,,no,Hearsay,written for this tile,found
-Ruins,2395,RM_Stillsand,small hills,36.8,AncientRuins,Ruins,,no,Dune Through the Kitchen,written for this tile,found
-Ruins,7705,RM_Stillsand,flat,51.2,AncientRuins,Ruins,Canbrei City,no,A Star Fell on Market Day,written for this tile,found
+Ruins,1362,RM_Abyss,small hills,103.7,AncientRuins,Ruins,,no,Murmur,written for this tile,found
+Ruins,2395,RM_Stillsand,small hills,36.8,AncientRuins,Ruins,,no,Dunehall,written for this tile,found
+Ruins,7705,RM_Stillsand,flat,51.2,AncientRuins,Ruins,Canbrei City,no,Starmarket,written for this tile,found
 Ruins,1470,RM_LongShade,flat,78.8,AncientRuins,Ruins,,no,Cobbler's End,written for this tile,found
-Ruins,2383,RM_Warscar,flat,22.5,AncientRuins,Ruins,Labar City,yes,Cheap Land,written for this tile,found
-Ruins,20326,RM_Stillsand,flat,59.4,AncientRuins,Ruins,,no,Pell and Daughters,written for this tile,found
-Ruins,21262,RM_LongShade,flat,61.8,AncientRuins,Ruins,,no,The Well Went First,written for this tile,road
-Ruins,9087,RUT_Umbra,small hills,150.1,AncientRuins_Frozen,FrozenRuins,Smallleg Ruins,no,Tea Froze in the Pot,written for this tile,found
-Ruins,4995,RM_TheRot,small hills,118.4,AncientRuins_Frozen,FrozenRuins,Crouca Ruins,no,Letters Under the Door,written for this tile,found
+Ruins,2383,RM_Warscar,flat,22.5,AncientRuins,Ruins,Labar City,yes,Poorland,written for this tile,found
+Ruins,20326,RM_Stillsand,flat,59.4,AncientRuins,Ruins,,no,Pell's Rest,written for this tile,found
+Ruins,21262,RM_LongShade,flat,61.8,AncientRuins,Ruins,,no,Drywell Town,written for this tile,road
+Ruins,9087,RUT_Umbra,small hills,150.1,AncientRuins_Frozen,FrozenRuins,Smallleg Ruins,no,Frostkettle,written for this tile,found
+Ruins,4995,RM_TheRot,small hills,118.4,AncientRuins_Frozen,FrozenRuins,Crouca Ruins,no,Lettergate,written for this tile,found
 Ruins,6859,RM_Abyss,small hills,104.4,AncientRuins_Frozen,FrozenRuins,,no,Black Frost,written for this tile,found
-Ruins,13513,RM_TheRot,small hills,113.3,AncientRuins_Frozen,FrozenRuins,Kobum Town,no,Good Neighbours Once,written for this tile,found
-Ruins,5968,RUT_Umbra,small hills,152.1,AncientRuins_Frozen,FrozenRuins,,no,The Colours Didn't Help,written for this tile,found
-Ruins,792,RM_SleepingIce,large hills,109.9,AncientRuins_Frozen,FrozenRuins,,no,Shovelled Once,written for this tile,found
-Ruins,8603,RM_SleepingIce,flat,103.0,AncientRuins_Frozen,FrozenRuins,,no,Ten Cold Stoves,written for this tile,found
-Ruins,3545,RUT_Umbra,large hills,139.0,AncientRuins_Frozen,FrozenRuins,Trosma Frozen Ruins,yes,The Last Warm Room,written for this tile,found
-Ruins,8438,RUT_Umbra,large hills,144.9,AncientRuins_Frozen,FrozenRuins,,no,Far Enough,written for this tile,found
-Ruins,13277,RM_Abyss,flat,107.2,AncientRuins_Frozen,FrozenRuins,,no,Mind the Step,written for this tile,found
-Ruins,19228,RM_SleepingIce,small hills,102.7,AncientRuins_Frozen,FrozenRuins,,no,Breath on the Glass,written for this tile,found
-Ruins,14879,RM_SleepingIce,small hills,108.2,AncientRuins_Frozen,FrozenRuins,,no,The Ice Came Up,written for this tile,found
+Ruins,13513,RM_TheRot,small hills,113.3,AncientRuins_Frozen,FrozenRuins,Kobum Town,no,Neighbour's End,written for this tile,found
+Ruins,5968,RUT_Umbra,small hills,152.1,AncientRuins_Frozen,FrozenRuins,,no,Fadewall,written for this tile,found
+Ruins,792,RM_SleepingIce,large hills,109.9,AncientRuins_Frozen,FrozenRuins,,no,Snowbury,written for this tile,found
+Ruins,8603,RM_SleepingIce,flat,103.0,AncientRuins_Frozen,FrozenRuins,,no,Coldstoves,written for this tile,found
+Ruins,3545,RUT_Umbra,large hills,139.0,AncientRuins_Frozen,FrozenRuins,Trosma Frozen Ruins,yes,Lastwarm,written for this tile,found
+Ruins,8438,RUT_Umbra,large hills,144.9,AncientRuins_Frozen,FrozenRuins,,no,Farhalt,written for this tile,found
+Ruins,13277,RM_Abyss,flat,107.2,AncientRuins_Frozen,FrozenRuins,,no,Longstep,written for this tile,found
+Ruins,19228,RM_SleepingIce,small hills,102.7,AncientRuins_Frozen,FrozenRuins,,no,Breathglass,written for this tile,found
+Ruins,14879,RM_SleepingIce,small hills,108.2,AncientRuins_Frozen,FrozenRuins,,no,Icerise,written for this tile,found

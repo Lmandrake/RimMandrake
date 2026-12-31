@@ -3,7 +3,7 @@
 Code: `src/RimMandrake/rimflow/job_watch.py`.
 Tests: `src/RimMandrake/rimflow/selftest_job_watch.py`. Replay of the week: `src/RimMandrake/rimflow/acceptance/job_watch_replay.py`.
 Lines: `RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE`, `RIMMANDRAKE_JOB_WATCHER_MOVES_A_STARVED_RUN_BY_ITSELF`.
-Version 1.3.0.
+Version 1.3.1.
 
 One small program, `rm-job-watch.timer` on Archmagi, every 5 minutes, no model call. It looks at Archmagi itself and runs its
 own `runs` verb on Guardian over ssh, so there is one switch, one record and one Conductor log. It repairs three things (a
@@ -30,7 +30,7 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 | SLEEP AGAIN | the run starts the same sleep again after the watcher ended it | leaves it, tells once |
 | WAIT | a run that holds a game has waited more than half of its last hour on its own work (`long_wait.py`'s line), and now sits in one command for 10 minutes or more | writes one quiet row per session (NOTED), with the game days and the last sign of work, and wakes nobody; the state screen (`wake_screen.py`) shows the running ones |
 | GAME DAYS | a WAIT, and one stretch of the game's clock in that command is longer than 3.5 game days | tells once per session of the run |
-| WAIT HANGS | a WAIT, and for 15 minutes the command's output, the game's log, the count of game steps and the game's clock, as the run's calls read it, have not changed | tells once per command, unless the command's own limit ends it before the next look |
+| WAIT HANGS | a WAIT, and for 15 minutes the command's output, the game's log, the count of game steps and the game's clock, as the run's calls read it, have not changed, and no process of the command that lasts from one look to the next has used 1% of a core | tells once per command, unless the command's own limit ends it before the next look |
 | ART QUEUE EMPTY | nothing waits or draws, and the feeder timer does not run, for 10 minutes | tells once per empty time |
 | ART QUEUE STOPPED | pictures wait and the drawing service has been off for 10 minutes | starts it, unless a switch or a hold covers it |
 | GUARDIAN DRAWS NOTHING | pictures wait and Guardian's drawing service `rm-art-away` has been off for 10 minutes; or it runs, and Archmagi has drawn 60 pictures alone | starts it; the second is told |
@@ -78,6 +78,15 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 - **a_quiet_wait_wakes_nobody.** A wait that was quiet first is still told when it turns into one of the two bad kinds.
 - **the_signs_of_a_live_command_are_read.** The output is each file that a command of the run holds open for writing, a script in the
   background included. A `mktemp` file is left out: `rb.sh` makes a new one at each call, so a loop of calls that hangs would look alive.
+  A command of the run is what runs below the run's own process: a shell above it is another's.
+- **a_silent_worker_is_alive.** A command whose processes work is no hang, though it prints nothing and no file that the look
+  catches has changed. The sign is the processor time that each process used itself (`/proc/<pid>/stat`, no reaped child),
+  over the processes that stood at both looks. The floor is `WORK_CORE`, with the readings beside it. Evidence: on
+  2026-12-31 a deploy that copied some 30 files a second to a 9p drive was told as a hang; `write_bytes` does not grow there.
+- **a_poller_that_does_nothing_is_still_told.** A loop's checks are new processes each time, so their processor time never
+  counts, however much a check costs. Written bytes and write calls are no sign: a loop that pipes `ps` writes more than a slow worker.
+- **unread_processor_time_is_not_no_work.** A process of the command that could not be read makes the quiet row say so, and
+  nothing is told as hung. The first reading of a command compares with nothing: its silence is counted from there.
 - **an_empty_art_queue_names_its_stopped_feeder.** The line says since when, and when the feeder comes back.
 - **a_dead_art_daemon_starts_again.** Never while `./pipe` or a recorded hold stops it.
 - **a_dead_away_service_starts_again.** On Guardian, over ssh, never under a `./pipe` stop. A Guardian that does not answer hides
@@ -142,6 +151,9 @@ for a hang: a shorter silence is a load or a build. 3 hours for a claim: a fix p
   `pause --why` keeps the reason as words for a person; no program can know from the words that the reason is over, so the
   art queue's line shows them. `hold --until` ends by itself.
 - A loop that waits on its run's own script is never ended, only told or noted.
+- A worker that is only a shell loop of short programs (a `cp` for each file) has no process that lasts: its work reads as a
+  loop's checks do, so its output or its files must speak. One long process that waits and also works above the floor in each
+  look (a server beside a dead script) hides the hang.
 - Whether a short measurement would give the result: no program can know it from the records. The GAME DAYS line asks it.
 - One long process that plays by the game's speed and prints nothing writes its record only at its end: until then it looks like a hang.
   HanSolo's `rb.sh` makes one process for each call, so its scripts are seen.

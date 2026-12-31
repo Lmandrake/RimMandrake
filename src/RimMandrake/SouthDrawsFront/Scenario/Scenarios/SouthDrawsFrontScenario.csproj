@@ -2,9 +2,9 @@
 
   <!--
     Scenario test of RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES at its caller (Pocock trial 1 policy,
-    design/RimMandrake/2026-11-07-pocock-design/04-trial1-callers.md): the REAL SouthDrawsFrontPawn.cs and LargeAnimals.cs (what
-    Pawn_DrawTracker.DrawPos calls in place of SeededYOffset) and the real kernel, compiled against a small fake
-    Verse (Stubs.cs) whose DrawPos is vanilla's line, and driven by literal scenarios (Scenarios.cs). Plain net8.0.
+    design/RimMandrake/2026-11-07-pocock-design/04-trial1-callers.md): every real source file of the mod but the
+    Harmony half, compiled against a small fake Verse (Stubs.cs) whose DrawPos is vanilla's line, and driven by literal scenarios
+    (BandScenarios.cs: every kind against every kind; Scenarios.cs: plants and copies; FogScenarios.cs). Plain net8.0.
     Run: python3 src/RimMandrake/SouthDrawsFront/selftest_south_draws_front_scenarios.py
   -->
 
@@ -23,7 +23,9 @@
   <ItemGroup>
     <Compile Include="..\..\Source\SouthDrawsFrontPawn.cs" />
     <Compile Include="..\..\Source\SouthDrawsFrontKernel.cs" />
-    <Compile Include="..\..\Source\LargeAnimals.cs" />
+    <Compile Include="..\..\Source\PawnPictures.cs" />
+    <Compile Include="..\..\Source\Band.cs" />
+    <Compile Include="..\..\Source\OverPlaces.cs" />
     <Compile Include="..\..\Source\SouthernPlantsOverAnimals.cs" />
     <Compile Include="..\..\Source\SouthDrawsFrontProbe.cs" />
     <Compile Include="..\..\Source\CrownsOverFogKernel.cs" />
@@ -32,6 +34,7 @@
     <Compile Include="FogScenarios.cs" />
     <Compile Include="Stubs.cs" />
     <Compile Include="Scenarios.cs" />
+    <Compile Include="BandScenarios.cs" />
   </ItemGroup>
 
 </Project>

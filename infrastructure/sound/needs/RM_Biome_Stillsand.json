@@ -10,6 +10,7 @@
  "lock": [],
  "lock_by": {},
  "mod": "src/RimMandrake/Stillsand",
+ "noise": "wind",
  "params": {
   "onCamera": "true",
   "pitchRange": "1.0~1.0",

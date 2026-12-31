@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/sound/selftest_voice_booth.py",
+  "seconds": 165,
+  "inputs": [
+    "src/RimMandrake/Utils/sound/booth*"
+  ],
+  "any_change": true,
+  "_why": "the promises of the voice booth; a change to it must not lose a take of the user's voice"
+}

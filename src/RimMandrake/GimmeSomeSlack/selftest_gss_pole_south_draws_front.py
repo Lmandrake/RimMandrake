@@ -4,9 +4,8 @@
 
 Reads the SHIPPED decision: each standing mast's altitudeLayer from Defs/Aerial/RM_AerialAnchors.xml (inheritance resolved), and the
 SouthDrawsFront rule's constants from SouthDrawsFront/Source/SouthDrawsFrontKernel.cs (through SouthDrawsFront's
-own selftest parser, so neither can drift). The printed y of each thing is the patch's (SouthDrawsFrontPatches.cs): a plant prints
-flat on the common layer in its cell's row, above that row's buildings; a building on Building..BuildingOnTop prints on the common layer too, lifted by its
-footprint's minZ, its own layer only breaking the tie inside one row (SouthDrawsFrontKernel.BuildingAltitude);
+own selftest parser, so neither can drift). The printed y of each thing is that mod's: every standing thing prints in the row of its
+foot (a plant's cell, a building's footprint minZ), the south row on top, its own layer only deciding inside one row;
 the mast head overlay draws real-time at TopAltitude (PawnState, RM_MapComponent_Aerial.cs:840). Larger y is in front.
 
 The range of situations (what the game varies for this bar):
@@ -18,8 +17,8 @@ The range of situations (what the game varies for this bar):
             buildings on the Building (15), 16 and BuildingOnTop (17) layers: 1x1 and 2x2 footprints, drawn to their footprint
             or reaching north (drawOffset z 0.3..1.1 as in vanilla's obelisks and condition causers, drawSize up to 1x3); another mast
   pairs     every pair of mast part (body, head) and neighbour picture whose rectangles overlap, with feet on different rows
-Left out, with the reason: two things on the same row, a plant's row being its cell's (neither is south); a pawn (vanilla draws pawns over
-every building and plant, SouthDrawsFront NOT covered); the mast's wires (they hang from the head).
+Left out, with the reason: two things on the same row, a plant's row being its cell's (neither is south); a pawn (it has its row like
+the rest: SouthDrawsFront's own scenario test); the mast's wires (they hang from the head).
 Two regions the mast's own layer cannot reach are counted apart and are questions to the Conductor (not passes, not fails here):
   BUILDING_LAYER_REACH  a picture on the Building (15) or 16 layer south of a mast that reaches north into it, drawn behind the mast:
                         0 since every building joined the common layer (RIMMANDRAKE_ORDER_SLACK_MAST_BEHIND_TALL_SOUTHERN_PICTURES;
@@ -27,7 +26,8 @@ Two regions the mast's own layer cannot reach are counted apart and are question
   HEAD_OVER_SOUTHERN_PICTURE  a plant or building south of a mast whose picture reaches the head overlay, which draws above pawns as
                         the wires do (no vanilla plant reaches it; our greatbole-class plants and pictures over 3 cells tall do)
 
-    python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_pole_south_draws_front.py [--mast-layer Building]   (planted: the old layer)
+    python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_pole_south_draws_front.py [--mast-layer Building]
+--mast-layer is the planted fault: the mast prints at that layer's own altitude, outside the rows, as before the rule. Exit 1.
 Exit 0 PASS, 1 FAIL.
 """
 import glob
@@ -137,7 +137,7 @@ def printed_y(m, c, kind, layer, foot, map_z):
     if kind == "plant":
         return m.plant_band(foot, c, map_z)
     if c["BuildingMinLayer"] <= layer <= c["CommonLayer"]:
-        return c["CommonLayer"] * L + c["PrintBand"] * m.southness(foot, map_z) - (c["CommonLayer"] - layer) * c["LayerTie"]
+        return m.building_y(layer, foot, map_z, c)
     return layer * L
 
 
@@ -163,7 +163,7 @@ def main(argv):
         for map_z in (75, 250, 400):
             for Z in (1, map_z // 2, map_z - 6):
                 X = 30
-                yb = printed("building", layer, Z, map_z)
+                yb = layer * L if planted else printed("building", layer, Z, map_z)   # planted: the mast is left out of the rows
                 x0, z0 = X + 0.5 - w / 2, Z + 0.5 + oz - h / 2
                 parts = [("body", (x0 + b[0], x0 + b[1], z0 + b[2], z0 + b[3]), yb) for b in bands] + [("head", (X + 0.5 - 1, X + 0.5 + 1, Z + 0.5 + t - 0.5, Z + 0.5 + t + 0.5), PAWN_STATE * L + 4 * c["AltInc"])
                                                 for t in tops]
@@ -219,8 +219,7 @@ def main(argv):
           "on the mast's row), %d by a picture reaching north past its footprint" % (beside, len(apart["BUILDING_LAYER_REACH"]) - beside))
     head_plants = sorted({float(n.split(" v")[1].split()[0]) for _, n in apart["HEAD_OVER_SOUTHERN_PICTURE"] if n.startswith("tree")})
     print("  HEAD_OVER_SOUTHERN_PICTURE: smallest plant reaching the head %s cells (vanilla's largest is 3.0)" % (head_plants[0] if head_plants else "none"))
-    print("note: the margin between two rows is PrintBand / (map depth + 2) per row (SouthDrawsFrontKernel."
-          "Southness), less the slots of one row, not a seed")
+    print("note: the margin between two rows is one row of the band (SouthDrawsFrontKernel.RowStep), less the places of one row, not a seed")
     if cases < 1000:
         print("FAIL could not look: only %d overlapping pairs" % cases)
         return 1

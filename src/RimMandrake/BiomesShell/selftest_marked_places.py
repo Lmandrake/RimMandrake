@@ -12,6 +12,7 @@ import glob
 import hashlib
 import io
 import itertools
+import json
 import math
 import os
 import random
@@ -32,16 +33,20 @@ from rmpaths import rm_str  # noqa: E402
 SRC = os.path.join(HERE, "Source")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 PLAN = os.path.join(REPO, "design", "specs", "2026-12-30-marks-and-landforms", "called_out_tiles.csv")
-SIGNS = os.path.join(REPO, "design", "specs", "2026-12-30-marked-places")
-ART = os.path.join(RM, "TerminalBiomes", "Textures", "World", "RM_Marks")
+BAKE = os.path.join(REPO, "design", "specs", "2026-12-30-marked-places", "method", "bake.py")
+METHOD = os.path.dirname(BAKE)
+BENCH = os.path.join(HERE, "bench_place_signs.py")
+ART = (os.path.join(RM, "TerminalBiomes", "Textures", "World", "RM_Marks"), os.path.join(os.path.dirname(RM), "RimStarWars", "SWBestiary", "Textures", "World", "RSW_Marks"))
+ICONS = ["src/%s/RSW_%s.png" % (m, n) for m in ("RimStarWars/SWBestiary/Textures/World/Landmarks", "RimUtinni/AshkarrLandmarkArt/Textures/World/Landmarks/Ashkarr") for n in ("Sarlacc", "DeadSarlacc")]
+ICONS.append("src/RimUtinni/AshkarrLandmarkArt/Textures/World/Landmarks/Ashkarr/RUT_Kiln.png")
 KERNEL, GAME, STOCK, SIGN, MOD = "RM_KnownPlacesKernel.cs", "RM_KnownPlaces.cs", "RM_PlaceStock.cs", "RM_PlaceSigns.cs", "RM_BiomesMod.cs"
 LOOKS, PEAKS = "RM_WorldLooks.cs", "RM_WorldPeaks.cs"
 FILES = (KERNEL, GAME, STOCK, SIGN, MOD, LOOKS, PEAKS)
-FAMILIES = {"OldWorks", "Oasis", "Land", "Maw", "Vent"}
 # the plan's kinds and the user's picked option: sarlaccs, giant bones, oases and launch sites show on day one
-FAMOUS = {"launch_site", "sarlacc", "dead_sarlacc", "giant_bones", "oasis"}
-NEVER = {"oasis", "great_cavern", "dead_sarlacc", "old_vent"}
-FAMILY = {"sarlacc": "Maw", "dead_sarlacc": "Maw", "oasis": "Oasis", "old_vent": "Vent", "great_cavern": "Land", "rich_lode": "Land", "giant_bones": "Land"}
+FAMOUS = {"launch_site", "sarlacc", "dead_sarlacc", "giant_bones", "oasis", "glassed_crater"}
+NEVER = {"oasis", "great_cavern", "dead_sarlacc", "old_vent", "glassed_crater"}
+AFTER_THE_PLAN = {"glassed_crater"}      # kinds that came after the plan: the crater of the Kiln
+FAMILY = {"sarlacc": "Maw", "dead_sarlacc": "Maw", "oasis": "Oasis", "old_vent": "Vent", "great_cavern": "Land", "rich_lode": "Land", "giant_bones": "Land", "glassed_crater": "Land"}
 KIND = "RimMandrake.Biomes.RM_MarkKindDef"
 # the page's table "When a place is spent": the way each gift of a kind is counted and the share that may be left; a kind that is never spent has none
 GIFTS = {"old_vault": [("Goods", 0.2), ("Things", 0.0)], "old_garrison": [("Goods", 0.2)], "fuel_works": [("Goods", 0.2)], "ruins": [("Goods", 0.2)],
@@ -270,16 +275,18 @@ def t_signs_ask_the_rules(f):
     s, bad = f[SIGN], []
     for text, why in (("RM_BiomesSettings.placesThin * (float)RM_KnownPlacesKernel.Reach(height, pl.Radius,", "the reach does not follow the height of the camera and the slider"),
                       ("RM_KnownPlacesKernel.Shows(parts[i], lastReach, Vector3.Dot(ground.normalized, (from - ground).normalized))", "a sign does not ask whether it stands here"),
-                      ("shows *= RM_KnownPlacesKernel.GivesWay((c - tile).magnitude / size, lastReach);", "a sign that a seal pushes far aside stays"),
+                      ("shows *= RM_KnownPlacesKernel.GivesWay((c - tileAt).magnitude / size, lastReach);", "a sign that a seal pushes far aside stays"),
                       ("bool over = free && shows >= 0.5 && r.Contains(mouse);", "a sign that goes takes the click"),
                       ("faded[i] = RM_KnownPlacesKernel.Fade(faded[i], shows, Time.unscaledDeltaTime);", "a sign stands half faded while the camera rests"),
-                      ("if (shows >= 0.5) { Drawn.Add(r); stand.Add(i); }", "a sign that goes counts as one that stands"),
+                      ("if (shows >= 0.5 && inside) { Drawn.Add(r); stand.Add(i); }", "a sign that goes counts as one that stands"),
                       ("if (now == partsFor) return;", "the parts are worked out in each frame"),
+                      ('families.Add(p.kind.sign + (s == RM_PlaceState.Spent ? "_Spent" : ""));', "a spent sign stands for a known one of its family, and hides it"),
+                      ("RM_KnownPlacesKernel.Part(places.Select(p => p.at).ToList(), families,", "the parts are not worked out by family and state"),
                       ("unchecked { now = ((now * 31 + p.tile.tileId) * 31 + p.kind.order) * 31 + (int)s; }", "a place that is found or stripped does not change the signs"),
                       ("finally { GUI.color = was; }", "the interface keeps the colour of a sign")):
         if text not in s:
             bad.append(why)
-    if not re.search(r"taken\.Contains\(p\.tile\.tileId\).*?Vector2 tile = c;.*?StepAside\(ref c, size / 2f\)", s, re.S):
+    if not re.search(r"taken\.Contains\(p\.tile\.tileId\).*?Vector2 tileAt = c;.*?StepAside\(ref c, size / 2f\)", s, re.S):
         bad.append("a sign on an occupied tile gives way before a seal pushes it")
     if not re.search(r"double cap = 2\.0 \* Math\.Asin\(Math\.Min\(1\.0, lastReach / 2\.0\)\) \* Mathf\.Rad2Deg;.*double near = cap;", s, re.S):
         bad.append("a sign claims to stand for places across the globe")
@@ -401,7 +408,7 @@ def t_each_kind_has_a_rule(f):
     bad = []
     plan = {r["idea"] for r in plan_rows(f)}
     have = {snake(n) for n in ks}
-    if have != plan or len(ks) != 16:
+    if have != plan | AFTER_THE_PLAN or len(ks) != 17:
         bad.append("the defs have the kinds %s, the plan %s" % (sorted(have - plan), sorted(plan - have)))
     for n, k in ks.items():
         idea, gifts = snake(n), k.findall("gifts/li")
@@ -421,6 +428,10 @@ def t_each_kind_has_a_rule(f):
             bad.append("%s counts %s, the page's table says %s" % (n, counted, GIFTS.get(idea, [])))
     if len({k.findtext("order") for k in ks.values()}) != len(ks):
         bad.append("two kinds have one order: which sign a tile with both shows is chance")
+    # the crater of the Kiln is no plan row: the page gives it one join, its landmark. Its five tiles of the mutator RUT_Kiln are not five places
+    joins = sorted(key for key, n in of.items() if snake(n) == "glassed_crater")
+    if joins != [("landmarks", "RUT_Landmark_Kiln")]:
+        bad.append("the glassed crater is joined by %s, not by its one landmark" % joins)
     for r in plan_rows(f):
         # by its landmark, and by its mutators alone: a tile without the landmark shows the same, and a mutator that no kind owns would show on an unknown tile
         own = [ks[of[("mutators", m)]] for m in re.split(r"[;, ]+", r["mutators"]) if ("mutators", m) in of]
@@ -490,40 +501,192 @@ def t_counts_what_it_gives(f):
     return bad
 
 
-def signs_folder(where):
-    """The shipped signs; a slim clone keeps no picture on disk, so there they are read from the commit into `where`."""
-    if os.path.isdir(ART) and os.listdir(ART):
-        return ART
-    out = os.path.join(where, "RM_Marks")
-    os.makedirs(out)
+def signs_shipped(where):
+    """{RM_Marks/Oasis: file} of the shipped signs; a slim clone keeps no picture on disk, so there they are read from the commit into `where`."""
     git = lambda *a: subprocess.run(("git", "-C", REPO) + a, capture_output=True, check=True, timeout=120).stdout
-    rel = os.path.relpath(ART, REPO).replace(os.sep, "/")
-    for path in git("ls-tree", "--name-only", "HEAD", rel + "/").decode().split():
-        with open(os.path.join(out, os.path.basename(path)), "wb") as fh:
-            fh.write(git("show", "HEAD:" + path))
+    out = {}
+    for folder in ART:
+        name, at = os.path.basename(folder), folder
+        if not (os.path.isdir(folder) and os.listdir(folder)):
+            at = os.path.join(where, name)
+            os.makedirs(at)
+            for path in git("ls-tree", "--name-only", "HEAD", os.path.relpath(folder, REPO).replace(os.sep, "/") + "/").decode().split():
+                with open(os.path.join(at, os.path.basename(path)), "wb") as fh:
+                    fh.write(git("show", "HEAD:" + path))
+        out.update(("World/%s/%s" % (name, n[:-4]), os.path.join(at, n)) for n in os.listdir(at) if n.endswith(".png"))
+    return out
+
+
+def icons_shipped(where):
+    """The landmark icons of the living and the dead sarlacc, in pairs; from the commit where the clone keeps no picture on disk."""
+    out = []
+    for i, rel in enumerate(ICONS):
+        p = os.path.join(REPO, rel)
+        if not os.path.isfile(p):
+            p = os.path.join(where, "icon%d.png" % i)
+            with open(p, "wb") as fh:
+                fh.write(subprocess.run(("git", "-C", REPO, "show", "HEAD:" + rel), capture_output=True, check=True, timeout=120).stdout)
+        out.append(p)
+    return list(zip(out[::2], out[1::2]))
+
+
+def wanted(f):
+    """The pictures that the kinds ask for."""
+    out = set()
+    for k in kinds(f)[0].values():
+        p = k.findtext("picture")
+        out |= {p} if k.findtext("neverSpent") == "true" else {p, "%s_Spent" % p}
     return out
 
 
 def t_signs_ship(f):
+    want, have = wanted(f), set(f["art"])
+    bad = ["no picture of %s" % ", ".join(sorted(map(str, want - have)))] if want - have else []
+    if have - want:
+        bad.append("pictures that no kind asks for: %s" % ", ".join(sorted(have - want)))
+    if len({k.findtext("picture") for k in kinds(f)[0].values()}) != 17:
+        bad.append("two kinds have one picture")
+    return bad
+
+
+def looks_painted(path):
+    """What a flat icon does not have: many colours, and a soft shadow that falls to the right, away from the light of the map."""
+    import numpy as np
+    from PIL import Image
+    with Image.open(path) as im:
+        a = np.asarray(im.convert("RGBA")).astype(float)
+    whole, soft = a[..., 3] > 240, (a[..., 3] > 25) & (a[..., 3] < 215) & (a[..., :3].max(-1) < 90)      # grass at the edge of an oasis is no shadow
+    tones = len({tuple(c) for c in (a[whole][:, :3] // 16).astype(int)})
+    x = np.arange(a.shape[1])[None, :].repeat(a.shape[0], 0)
+    bad = [] if tones >= 60 else ["it is flat: %d colours" % tones]
+    if soft.sum() < 0.1 * whole.sum() or x[soft].mean() <= x[whole].mean():
+        bad.append("no soft shadow falls to the right of it")
+    rgb = a[whole][:, :3]
+    return bad, a, (rgb.max(1) - rgb.min(1)).mean()
+
+
+def t_painted_and_not_flat(f):
     try:
-        have = set(os.listdir(f["art"]))
-    except FileNotFoundError:
-        return ["no folder of signs"]
-    want = {n + s + ".png" for n in FAMILIES for s in ("", "_Spent")}
-    if want - have:
-        return ["no picture of %s" % ", ".join(sorted(want - have))]
-    sys.path.insert(0, SIGNS)
-    try:
-        import signs
-        from PIL import Image, ImageChops
+        import numpy as np
+        from PIL import Image  # noqa: F401
     except ImportError as e:
         return ["UNMEASURED: %s" % e]
-    bad = []
-    for n, p in signs.pictures().items():
-        with Image.open(os.path.join(f["art"], n + ".png")) as shipped:
-            if shipped.size != p.size or max(hi for lo, hi in ImageChops.difference(shipped.convert("RGBA"), p).getextrema()) > 8:
-                bad.append("%s.png is not what signs.py draws" % n)
+    bad, seen, colour = [], {}, {}
+    for n in sorted(wanted(f) & set(f["art"])):
+        why, seen[n], colour[n] = looks_painted(f["art"][n])
+        bad += ["%s: %s" % (n, w) for w in why]
+    for n in seen:
+        if n.endswith("_Spent") and colour[n] > 0.6 * colour[n[:-6]]:
+            bad.append("%s is as bright in colour as the place that is not spent" % n)
+    for a, b in itertools.combinations(seen, 2):
+        if seen[a].shape != seen[b].shape or np.abs(seen[a] - seen[b]).mean() < 4:
+            bad.append("%s and %s cannot be told apart" % (a, b))
     return bad
+
+
+def outline(path, cell=None):
+    """(how much of its own box the thing fills, how red it is). A thing with long arms fills little of its box."""
+    import numpy as np
+    from PIL import Image
+    with Image.open(path) as im:
+        a = np.asarray((im.crop(cell) if cell else im).convert("RGBA")).astype(float)
+    thing = a[..., 3] > 235
+    ys, xs = np.where(thing)
+    rgb = a[thing][:, :3].mean(0)
+    return thing.sum() / ((ys.max() - ys.min() + 1) * (xs.max() - xs.min() + 1)), rgb[0] / max(rgb[1:].mean(), 1)
+
+
+def t_a_living_sarlacc_is_not_a_dead_one(f):
+    """The user, 2026-12-31: "Dead sarlaac's and live ones look the same on the map. That shouldn't be." The outline differs, not only the colour."""
+    try:
+        import numpy  # noqa: F401
+        import PIL  # noqa: F401
+    except ImportError as e:
+        return ["UNMEASURED: %s" % e]
+    signs = f["art"]
+    pairs = [("the sign", signs["World/RSW_Marks/Sarlacc"], signs["World/RSW_Marks/DeadSarlacc"], None), ("the spent sign", signs["World/RSW_Marks/Sarlacc"], signs["World/RSW_Marks/Sarlacc_Spent"], None)]
+    pairs += [("icon %d of pair %d" % (k + 1, i + 1), a, b, (512 * (k % 2), 512 * (k // 2), 512 * (k % 2) + 512, 512 * (k // 2) + 512)) for i, (a, b) in enumerate(f["icons"]) for k in range(4)]
+    bad = []
+    for n, living, dead, cell in pairs:
+        (full, red), (full_dead, red_dead) = outline(living, cell), outline(dead, cell)
+        if full > 0.75 * full_dead:
+            bad.append("%s: the outline of the living sarlacc has no arms (it fills %.2f of its box, the dead one %.2f)" % (n, full, full_dead))
+        if red < 1.4 * red_dead:
+            bad.append("%s: the dead sarlacc has as much blood as the living one" % n)
+    return bad
+
+
+def t_lies_in_the_land(f):
+    """On the ground, under the marks of the game and the names, once for each place, with the numbers of the program that cut the pictures."""
+    s, bad = f[SIGN], []
+    n = {k: float(v) for k, v in re.findall(r"\b(MidX|MidY|Box|Queue|SizeFar|OnGround) = ([\d.]+)f?\b", s)}
+    baked = re.search(r"^N, MIDX, MIDY, BOX = \d+, ([\d.]+), ([\d.]+), ([\d.]+)", f["bake"], re.M)
+    if not baked or [n.get("MidX"), n.get("MidY"), n.get("Box")] != [float(x) for x in baked.groups()]:
+        bad.append("the game puts the picture elsewhere than bake.py drew it")
+    if not 3546 < n.get("Queue", 0) < 3550:      # over the paper of the map, under the marks and names of the game
+        bad.append("a sign lies over the marks and the names, or under the land")
+    if "Graphics.DrawMesh(p.mesh, pl.Origin, Quaternion.identity, p.mat, WorldCameraManager.WorldLayer);" not in s or "if (!OnTheGround)\n                {\n                    Clear();" not in s:
+        bad.append("the interface draws a sign that lies on the ground")
+    if "Mathf.Max(far, tile * focal / depth)" not in s or not 0.3 <= n.get("OnGround", 0) <= 1.0:
+        bad.append("close by a sign is not as large as its land")
+    if "if (lastReach > 0f && (c - planet).magnitude + size * 0.6f > edge) shows = 0.0;" not in s or "edge = focal * pl.Radius / Mathf.Sqrt(" not in s:
+        bad.append("a sign hangs over the edge of the planet")
+    if "float air = RM_WorldZoom.Ground(height);" not in s or s.count("(float)faded[i] * air") != 2 or "* (float)RM_WorldZoomKernel.Shrink(height)" not in s:
+        bad.append("far out the signs do not shrink and fade with the planet: they go in one frame")
+    if "RM_KnownPlaces.Marks(" not in f[LOOKS] or "RM_PlaceSigns.Paints(" not in f[LOOKS]:
+        bad.append("the landform of the look stands under the sign: the place is there twice")
+    if '"DrawStandard"), prefix: new HarmonyMethod(typeof(RM_PlaceSigns), nameof(OwnLandform))' not in s or "!RM_KnownPlaces.Marks(landmark.def) || !Paints(tile);" not in s:
+        bad.append("with the look of the game itself its landform stands under the sign: the place is there twice")
+    if "return p != null && k.StateOf(p) != RM_PlaceState.Unknown;" not in s:
+        bad.append("the look leaves out a landform that no sign replaces")
+    if "placesShown = PlacesKey();" not in f[MOD] or "RM_BiomesSettings.placesSigns ? " not in f[MOD]:
+        bad.append("the landforms do not come back at once when the signs are switched off")
+    return bad
+
+
+def t_draw_asks_from_where_it_is_run(f):
+    """draw.sh with a stand-in for the Codex door: the caller's paths are the caller's, and with no words nothing is asked."""
+    bad = []
+    with tempfile.TemporaryDirectory() as d:
+        method, here, told = os.path.join(d, "method"), os.path.join(d, "here"), os.path.join(d, "told.json")
+        door = os.path.join(d, "home", "dev", "MandrakeWorkflows", "skills", "generating-images", "scripts")
+        for x in (method, here, door):
+            os.makedirs(x)
+        shutil.copy(os.path.join(METHOD, "prompts.py"), method)
+        with open(os.path.join(method, "draw.sh"), "w", newline="\n") as h:
+            h.write(f["draw"])
+        with open(os.path.join(door, "codex_image.py"), "w") as h:
+            h.write("import json, os, sys\na = sys.argv\nv = lambda k: a[a.index(k) + 1]\n"
+                    "json.dump([os.path.abspath(v('--image')), os.path.abspath(v('--out')), v('--prompt')], open(os.environ['TOLD'], 'w'))\n")
+        for mode in ("sheet", "spnt"):
+            if os.path.exists(told):
+                os.remove(told)
+            r = subprocess.run(["bash", "../method/draw.sh", mode, "map.png", "out.png"], cwd=here, env=dict(os.environ, HOME=os.path.join(d, "home"), TOLD=told),
+                               capture_output=True, text=True, timeout=120)
+            got = json.loads(read(told)) if os.path.exists(told) else None
+            if mode == "spnt":
+                if got or not r.returncode:
+                    bad.append("draw.sh asks for a picture when prompts.py has given no words")
+            elif r.returncode or not got or not got[2].strip():
+                bad.append("draw.sh does not ask for the sheet: %s" % r.stderr[-300:])
+            elif [os.path.realpath(x) for x in got[:2]] != [os.path.realpath(os.path.join(here, x)) for x in ("map.png", "out.png")]:
+                bad.append("draw.sh takes the caller's paths from another folder: %s" % got[:2])
+    return bad
+
+
+def t_bench_offers_what_it_reads(f):
+    """Each option of the usage text exists, and each option that exists is read."""
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "bench_place_signs.py")
+        with open(p, "w", encoding="utf-8") as h:
+            h.write(f["bench"])
+        r = subprocess.run([sys.executable, p, "--help"], env=dict(os.environ, PYTHONPATH=HERE, COLUMNS="200"), capture_output=True, text=True, encoding="utf-8", timeout=120)
+    if r.returncode:
+        return ["the bench gives no help: %s" % r.stderr[-300:]]
+    have = set(re.findall(r"^  (?:-h, )?--(\w+)", r.stdout, re.M)) - {"help"}
+    usage = "\n".join(l for l in f["bench"].split('"""')[1].splitlines() if "bench_place_signs.py" in l)
+    bad = ["the usage text offers --%s, which the bench does not take" % x for x in sorted(set(re.findall(r"--(\w+)", usage)) - have)]
+    return bad + ["the bench takes --%s and never reads it" % x for x in sorted(have) if not re.search(r"\bo\.%s\b" % x, f["bench"])]
 
 
 STAMP_TEST = os.path.join(os.path.dirname(winbuild.__file__), "maptable", "selftest_stamp.py")
@@ -582,28 +745,46 @@ KERNEL_MUTANTS = (
 )
 K = "src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/RM_MarkedPlaces.xml"
 BEAST = "src/RimStarWars/SWBestiary/Defs/DonorPackPort/RSW_SarlaccMarks.xml"
+KILN = "src/RimUtinni/UtinniPatches/Defs/LandmarkDefs/RUT_Kiln.xml"
 VENTS = "src/RimMandrake/EnvironmentalHazards/Defs/RetiredMutatorPorts/RM_RetiredMutatorPorts_Shared.xml"
 DEF_MUTANTS = (
-    (K, "<sign>OldWorks</sign><order>10</order><famous>true</famous>", "<sign>OldWorks</sign><order>10</order>"),
-    (K, "<sign>Vent</sign><order>35</order>", "<sign>Vent</sign><order>60</order>"),      # each vent of the plan stands in a ruin
+    (K, "<order>10</order><famous>true</famous>", "<order>10</order>"),
+    (K, "<order>35</order>", "<order>60</order>"),      # each vent of the plan stands in a ruin
     (K, "<mutators><li>AncientUplink</li></mutators>", ""),
     (K, "<leftAtMost>0.5</leftAtMost>", "<leftAtMost>1</leftAtMost>"),
     (K, "<way>Goods</way><leftAtMost>0.2</leftAtMost>", "<way>Goods</way><leftAtMost>0.5</leftAtMost>"),      # the old vault
-    (BEAST, "<sign>Maw</sign><order>11</order>", "<sign>Maw</sign><order>12</order>"),
+    (BEAST, "<order>11</order>", "<order>12</order>"),
     (VENTS, "RimMandrake.Biomes.RM_MarkedAs", "RimMandrake.Biomes.RM_MarkedOff"),
+    (KILN, "RimMandrake.Biomes.RM_MarkedAs", "RimMandrake.Biomes.RM_MarkedOff"),      # the crater has no sign
+    (K, "<order>5</order>", "<order>5</order><mutators><li>RUT_Kiln</li></mutators>"),      # five signs for one crater
 )
 GAME_MUTANTS = (
     (t_signs_ask_the_rules, SIGN, "RM_BiomesSettings.placesThin * ", ""),
-    (t_signs_ask_the_rules, SIGN, "shows >= 0.5 && ", ""),
+    (t_signs_ask_the_rules, SIGN, "over = free && shows >= 0.5 && ", "over = free && "),
     (t_signs_ask_the_rules, SIGN, "faded[i] = RM_KnownPlacesKernel.Fade(faded[i], shows, Time.unscaledDeltaTime);", "faded[i] = shows;"),
     (t_signs_ask_the_rules, SIGN, "* 31 + (int)s; }", "; }"),
-    (t_signs_ask_the_rules, SIGN, "Vector2 tile = c;", ""),
+    (t_signs_ask_the_rules, SIGN, 'p.kind.sign + (s == RM_PlaceState.Spent ? "_Spent" : "")', "p.kind.sign"),
+    (t_draw_asks_from_where_it_is_run, "draw", "#!/bin/bash\n", '#!/bin/bash\ncd "$(dirname "$0")"\n'),
+    (t_draw_asks_from_where_it_is_run, "draw", " || exit 1", ""),
+    (t_bench_offers_what_it_reads, "bench", "[--spent]", "[--spent] [--small PIXELS]"),
+    (t_bench_offers_what_it_reads, "bench", "o = a.parse_args()", 'a.add_argument("--tile", type=int); o = a.parse_args()'),
+    (t_signs_ask_the_rules, SIGN, "Vector2 tileAt = c;", ""),
     (t_signs_ask_the_rules, SIGN, "double near = cap;", "double near = double.MaxValue;"),
     (t_signs_ask_the_rules, MOD, "DefaultThin = 1f", "DefaultThin = 0f"),
     (t_counts_what_it_gives, STOCK, "t.def.graphicData.Linked", "t.def.IsWall"),
     (t_one_reader, LOOKS, "RM_KnownPlaces.ShownAll(Find.World.landmarks)", "Find.World.landmarks.landmarks"),
     (t_one_reader, PEAKS, "RM_KnownPlaces.ShownLandmark(tile) != null", "tile.Landmark != null"),
     (t_one_reader, SIGN, "if (s == RM_PlaceState.Unknown) continue;", ""),
+    (t_lies_in_the_land, SIGN, "MidX = 0.40f", "MidX = 0.50f"),
+    (t_lies_in_the_land, SIGN, "> edge) shows = 0.0;", "> edge) shows = 1.0;"),
+    (t_lies_in_the_land, SIGN, "(float)faded[i] * air, over,", "(float)faded[i], over,"),
+    (t_lies_in_the_land, SIGN, "Queue = 3547", "Queue = 3612"),
+    (t_lies_in_the_land, SIGN, "if (!OnTheGround)\n                {\n                    Clear();", "{\n                    Clear();"),
+    (t_lies_in_the_land, SIGN, "Mathf.Max(far, tile * focal / depth)", "far"),
+    (t_lies_in_the_land, SIGN, "return p != null && k.StateOf(p) != RM_PlaceState.Unknown;", "return p != null;"),
+    (t_lies_in_the_land, LOOKS, "RM_PlaceSigns.Paints(", "NoSign("),
+    (t_lies_in_the_land, SIGN, "|| !Paints(tile);", "|| true;"),
+    (t_lies_in_the_land, MOD, "RM_BiomesSettings.placesSigns ? ", "true ? "),
     (t_one_reader, GAME, "f == p.kind.defName", "true"),
     (t_one_reader, GAME, "RM_KnownPlacesKernel.SpentStays(k, landmarkKind, kinds, x => x.neverSpent)", "true"),
     (t_counts_what_it_gives, STOCK, "if (IsGoods(inside)) Add(inside, inside.stackCount);", ";"),
@@ -618,6 +799,23 @@ GAME_MUTANTS = (
 )
 
 
+def planted_pictures(art, where):
+    """The pictures with one fault each."""
+    from PIL import Image, ImageDraw, ImageOps
+    vault, spent = "World/RM_Marks/OldVault", "World/RM_Marks/OldVault_Spent"
+    flat = Image.new("RGBA", (384, 384))
+    ImageDraw.Draw(flat).ellipse((60, 60, 320, 320), fill=(232, 148, 66, 255), outline=(24, 20, 18, 255), width=20)
+    with Image.open(art[vault]) as im:
+        turned = ImageOps.mirror(im.convert("RGBA"))
+    files = {}
+    for n, im in (("flat", flat), ("turned", turned)):
+        files[n] = os.path.join(where, n + ".png")
+        im.save(files[n])
+    return (("a picture is gone", {n: p for n, p in art.items() if n != spent}), ("a flat sign of old is left", dict(art, **{"World/RM_Marks/OldWorks": files["flat"]})),
+            ("a flat icon", dict(art, **{vault: files["flat"]})), ("a shadow toward the light", dict(art, **{vault: files["turned"]})),
+            ("a spent place that looks alive", dict(art, **{spent: art[vault]})), ("two kinds with one picture", dict(art, **{vault: art["World/RM_Marks/Uplink"]})))
+
+
 def main():
     f = {n: read(os.path.join(SRC, n)) for n in FILES}
     f.update(defs=defs(), plan=read(PLAN))
@@ -629,11 +827,12 @@ def main():
     scratch = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "").strip() or rm_str("selftest_tmp")
     os.makedirs(scratch, exist_ok=True)
     where = tempfile.mkdtemp(prefix="markedplaces_", dir=scratch)
-    f["art"] = signs_folder(where)
+    f.update(art=signs_shipped(where), icons=icons_shipped(where), bake=read(BAKE), draw=read(os.path.join(METHOD, "draw.sh")), bench=read(BENCH))
     bad = []
     on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered,
                  t_few_from_afar, t_each_has_its_own_close_by, t_whole_or_gone)
-    on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship, t_only_the_plan_stands,
+    on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship, t_painted_and_not_flat, t_a_living_sarlacc_is_not_a_dead_one,
+               t_lies_in_the_land, t_only_the_plan_stands, t_draw_asks_from_where_it_is_run, t_bench_offers_what_it_reads,
                t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped,
                t_proof_sees_a_sign_that_went)
     try:
@@ -659,8 +858,15 @@ def main():
                 g = plant(check, f, name, old, new)
                 if g and not check(g):
                     bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
-            if not t_signs_ship(dict(f, art=where)):
-                bad.append(("mutants", "t_signs_ship stays green with no pictures"))
+            for name, art in planted_pictures(f["art"], where):
+                check = t_signs_ship if name in ("a picture is gone", "a flat sign of old is left") else t_painted_and_not_flat
+                if not check(dict(f, art=art)):
+                    bad.append(("mutants", "%s stays green: %s" % (check.__name__, name)))
+            for old, new in (("Sarlacc", "DeadSarlacc"), ("Sarlacc_Spent", "Sarlacc")):
+                if not t_a_living_sarlacc_is_not_a_dead_one(dict(f, art=dict(f["art"], **{"World/RSW_Marks/" + old: f["art"]["World/RSW_Marks/" + new]}))):
+                    bad.append(("mutants", "t_a_living_sarlacc_is_not_a_dead_one stays green with the %s in the place of the %s" % (new, old)))
+            if not t_a_living_sarlacc_is_not_a_dead_one(dict(f, icons=[(b, b) for _, b in f["icons"]])):
+                bad.append(("mutants", "t_a_living_sarlacc_is_not_a_dead_one stays green with one icon for both"))
     finally:
         shutil.rmtree(where, ignore_errors=True)
     for n, w in bad:
@@ -668,7 +874,7 @@ def main():
     if any("UNMEASURED" in w for _, w in bad) and all("UNMEASURED" in w for _, w in bad):
         print("RESULT: UNMEASURED")
         return 2
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(on_kernel) + len(on_text) + 1, len(KERNEL_MUTANTS) + len(DEF_MUTANTS) + len(GAME_MUTANTS) + 1))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(on_kernel) + len(on_text) + 1, len(KERNEL_MUTANTS) + len(DEF_MUTANTS) + len(GAME_MUTANTS) + 9))
     return 1 if bad else 0
 
 

@@ -93,6 +93,10 @@ def pid():
     except (OSError, ValueError): return 0
 def end():
     if pid(): os.killpg(pid(), signal.SIGKILL); time.sleep(0.05)
+def stopping(what):
+    lock = os.path.join(os.environ["RM_INSTANCES_ROOT"], "k" if end_ == "2" else "j", "DRIVER_LOCK.json")
+    with open(os.path.join(box, "stops.log"), "a") as f:
+        f.write(json.dumps([what, os.path.exists(lock)]) + "\n")
 if me == "colima":
     if a[0] == "list":
         print('{"name":"default","status":"Running"}')
@@ -105,7 +109,7 @@ if me == "colima":
         if os.path.exists(os.path.join(box, "stopped" + end_)) and os.path.exists(os.path.join(box, "dead_engine")):
             os.remove(os.path.join(box, "dead_engine"))
     elif a[0] == "stop":
-        end(); os.path.exists(UP) and os.remove(UP); open(os.path.join(box, "stopped" + end_), "w").close()
+        stopping("profile"); end(); os.path.exists(UP) and os.remove(UP); open(os.path.join(box, "stopped" + end_), "w").close()
     sys.exit(0)
 if not os.path.exists(UP): sys.stderr.write("no engine\n"); sys.exit(1)
 if os.path.exists(os.path.join(box, "dead_engine")):                        # the machine runs and its docker never started
@@ -114,10 +118,12 @@ a = a[2:]
 if a[0] == "ps": os.path.exists(CONT) and print("HAS nomadh" + (end_ or "1"))
 elif a[0] == "inspect":
     if not os.path.exists(CONT): sys.exit(1)
-    p = pid(); a[2] == "{{.State.Running}}" and (print("true" if p else "false"), sys.exit(0))
+    p = pid(); oom = os.path.exists(os.path.join(box, "oom")) and not p
+    a[2].startswith("{{.State.Running}}") and (print("true" if p else "false", "true" if oom else "false"), sys.exit(0))
     print("IS", "true" if p else "false", p, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 elif a[0] == "rm": end(); os.path.exists(CONT) and os.remove(CONT)
 elif a[0] == "stop":
+    stopping("container")
     if pid(): os.kill(pid(), signal.SIGTERM); time.sleep(0.3)
     end()
 elif a[0] == "exec":
@@ -253,7 +259,7 @@ def fresh():
             pass
     if os.path.exists(os.path.join(INST, "nomad_answer.json")):
         os.remove(os.path.join(INST, "nomad_answer.json"))
-    for f in ("free_kb", "cache_kb", "full_at_load", "full_disk", "dead_engine", "stopped", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
+    for f in ("free_kb", "cache_kb", "full_at_load", "full_disk", "dead_engine", "oom", "stopped", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -346,9 +352,16 @@ def t_a_held_game_says_that_nomad_went_away():
     fresh()
     up()
     check("does not answer" not in GL.query("j")["line"], "a held game with its connection says nothing of it")
+    check(until(lambda: (H1._load(N.LINK) or {}).get("link") == "up"), "its connection is up", H1._load(N.LINK))
+    k = H1._load(N.LINK)
+    H1._save(N.LINK, dict(k, since=k["since"] - 3 * 3600))    # it came up hours ago: that is not when Nomad went away
+    lost = time.time()
     away(True)
     check(until(lambda: "Nomad does not answer since" in GL.query("j")["line"]), "query adds since when", GL.query("j"))
     q = GL.query("j")
+    times = {time.strftime("%H:%M %Z", time.localtime(t)) for t in range(int(lost), int(time.time()) + 1)}
+    check(any("does not answer since %s:" % t in q["line"] for t in times),
+          "and the time is the one at which the connection was lost", (sorted(times), q["line"]))
     check(q["state"] == "HELD" and q["code"] == 75, "the game stays the run's", q)
     for verb in (("pid", "NomadH1"), ("stop", "--instance", "NomadH1")):
         rc, out = cli("game_instance", *verb)
@@ -404,9 +417,15 @@ def t_a_held_game_that_ended_says_so():
     with contextlib.redirect_stdout(out):
         N.main(["state", "NomadH1"])
     check("its game ended" in out.getvalue(), "the state command says it too", out.getvalue())
+    check("memory" not in q["line"], "a game that ended for another reason is not said to be out of memory", q["line"])
     rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
     check(rc == 0 and "bridge up" in text and mac() == (True, True) and until(lambda: H1.link_words() is None),
           "the run's next launch brings it back", (rc, text, H1.link_words()))
+    # NomadH1, 2026-12-31: Linux killed the game three times in 28 minutes, and only the kernel's log in the machine said why
+    write(os.path.join(BOX, "oom"), "")
+    os.killpg(int(read(os.path.join(BOX, "container"))), signal.SIGKILL)
+    check(until(lambda: "no memory left" in GL.query("j")["line"]) and "5 GB" in GL.query("j")["line"],
+          "a game that Linux killed for its memory says so, with the size of its machine", GL.query("j")["line"])
 
 
 def t_a_log_reader_that_ended_alone_is_opened_again():
@@ -418,8 +437,9 @@ def t_a_log_reader_that_ended_alone_is_opened_again():
     check(len(pids) == 1, "one reader of the log runs", pids)
     for p in pids:
         os.kill(int(p), signal.SIGKILL)
-    n = read(log).count("\n")
-    check(until(lambda: read(log).count("\n") > n + 5), "the log grows again under the same start", read(log)[-200:])
+    n, said = read(log).count("\n"), set()
+    check(until(lambda: said.add(H1.link_words()) or read(log).count("\n") > n + 5), "the log grows again under the same start", read(log)[-200:])
+    check(not [x for x in said if x and "does not answer" in x], "and Nomad was never said to be away", said)
     check(until(lambda: H1.link_words() is None) and mac() == (True, True), "and the game was not touched", H1.link_words())
     GI.stop(name="j")
     check(read(log) == read(os.path.join(BOX, "rw/save/Logs/Player.log")) and read(log).endswith("last words\n"),
@@ -616,8 +636,12 @@ def t_no_hold_no_game_on_the_mac():
     fresh()
     up()
     check(mac() == (True, True), "the profile and the game run while it is held", mac())
+    stops = os.path.join(BOX, "stops.log")
+    write(stops, "")
     rc, out = cli("game_lock", "release", "NomadH1")
     check(rc == 0 and "RELEASED" in out and mac() == (False, False), "a release stops both", (rc, out, mac()))
+    seen = [json.loads(x) for x in read(stops).splitlines()]
+    check(seen == [["container", True], ["profile", True]], "and both stop before the lock is free", seen)
     fresh()
     held = os.path.join(TMP, "held")
     p = subprocess.Popen([sys.executable, os.path.join(HERE, "game_lock.py"), "run", "NomadH1", "--for", "a run that dies",

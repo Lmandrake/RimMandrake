@@ -36,6 +36,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Do not design creatures and plants mainly as warnings: "Too much focus on constant advanced warning... Players arent that into it." (2026-09-29) [HISWORDS:1653]
 - Whatever spreads, grows or piles up is held back by things the player can fight, never by a hidden limit. A transplant that thrives is good play. [PRINCIPLES:44]
 - The start is hard and stays hard. [CAMPAIGN:76-77]
+- Every sound of the game is clean: no white noise, hiss, static, bit crushing or noisy filter, in a droid, an animal, a ship or a machine. "Sound files should be clean unless they actually DO represent wind or waves or something." "Very few technological environments just have ambient growling white noise." The door of the sound record measures each file and refuses a bed of plain noise for a need that names no real noise (`./sound`, `src/RimMandrake/Utils/sound/noise.py`) (2026-12-31). [SAID:3537]
 
 ## The three pressures that keep the clan moving
 
@@ -59,7 +60,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - "The Utinni scenario cannot be played without the full Star Wars layer." (2026-12-24) [HISWORDS:4083]
 - No beast of the base game lives in the Utinni scenario: "We should be cutting them. No vanilla beasts in Utinni scenario. We make our own." (2026-09-24) [HISWORDS:1465]
 - The many small mods combine into about sixteen big ones. Generic mods stay free of Star Wars names, and all biomes ship as one mod, Baroque Biomes. (2026-12-22; plan accepted 2026-12-23) [HISWORDS:3886]
-- There is no world generation in any version, and no setting that could roll another planet. [RULINGS:923-924]
+- There is no world generation in any version, and no setting that could roll another planet. [RULINGS:930-931]
 - The storyline content of Anomaly is at zero. Its creatures and abilities remain as material to reskin. [CAMPAIGN:3-4]
 - The game is open-ended until the clan takes one of the ways to win. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]
 - There are many ways to win and many ways off the planet. `ways_to_win.md` lists them all; the flight through the gate is one, and it ends the game with an ending screen. None of them is in the game now. [GANSWERS:5] [GANSWERS:9]

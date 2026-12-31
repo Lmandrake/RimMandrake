@@ -56,8 +56,8 @@ THING	Door	4	7	0	WoodLog
 THING	QE_Sign	4	8	0	WoodLog
 THING	PrimitiveWell	4	4	0	-
 THING	ShelfSmall	2	2	0	WoodLog
-THING	AncientCrate	6	2	0	-
-THING	AncientBarrel	2	6	0	-
+THING	ShelfSmall	6	2	0	WoodLog
+THING	FermentingBarrel	2	6	0	-
 THING	WallLamp	2	2	3	-
 THING	WallLamp	6	2	1	-
 THING	Stool	3	6	0	WoodLog

@@ -512,7 +512,7 @@ THING	Wall	6	13	0	WoodLog
 THING	Door	6	11	0	WoodLog
 THING	Bed	2	12	3	WoodLog
 THING	Bed	2	10	3	WoodLog
-THING	AncientCrate	1	11	0	-
+THING	ShelfSmall	1	11	0	WoodLog
 THING	WallLamp	1	12	3	-
 THING	FuelPowerplant	1	15	0	-
 THING	Battery	3	15	0	-
@@ -573,8 +573,8 @@ THING	OilPipeline	21	10	0	-
 THING	OilPipeline	22	10	0	-
 THING	OilPipeline	23	10	0	-
 THING	OilPipeline	24	10	0	-
-THING	AncientChemtruck	29	1	1	-
-THING	AncientChembarrelPallet	22	0	0	-
+THING	RSW_WreckedSkiff	29	0	0	-
+THING	FermentingBarrel	22	0	0	-
 RUN	25	17	S	OilPipeline	-
 ROOF	0	3	RoofConstructed
 ROOF	0	4	RoofConstructed

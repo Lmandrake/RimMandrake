@@ -64,5 +64,17 @@ namespace RimMandrake.DeepDrill
             if (mineableThingDefName != null && keep != null && keep.Contains(mineableThingDefName)) return false;
             return true;
         }
+
+        /// <summary>The ore rocks that a tile may name to the player ("rich in gold", "devoid of steel"): the ores of the game and no other
+        /// thing that can be mined.</summary>
+        private static readonly HashSet<string> OreRocks = new HashSet<string>
+        {
+            "MineableSteel", "MineablePlasteel", "MineableGold", "MineableSilver", "MineableUranium", "MineableJade", "MineableComponentsIndustrial", "MineableObsidian",
+        };
+
+        public static bool TileMayName(string mineableRockDefName)
+        {
+            return mineableRockDefName != null && OreRocks.Contains(mineableRockDefName);
+        }
     }
 }

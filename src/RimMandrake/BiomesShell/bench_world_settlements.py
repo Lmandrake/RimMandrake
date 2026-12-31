@@ -2,7 +2,7 @@
 """The settlements of the world map without a game: the real shaders and pictures of RM_WorldSettle*, drawn over a real picture of the map with no
 settlements on it. Page: design/specs/2026-12-30-world-map-settlements/boundary.md.
 
-  <venv>/bin/python bench_world_settlements.py --grounds DIR --world world.pkl --out DIR [view..] [--hover view:Name ..] [--crop N]
+  <venv>/bin/python bench_world_settlements.py --grounds DIR --world world.pkl --out DIR [view..] [--hover view:Name ..]
   <venv>/bin/python bench_world_settlements.py --compile          only compile the shaders (no picture is needed)
 
 It needs moderngl, numpy and Pillow, and any OpenGL 4.5 (llvmpipe does). DIR/<view>_clean.png are the grounds; the views (tile, height of the
@@ -142,8 +142,8 @@ class Bench:
 
         town, seal = 1 - smooth(number("townFrom"), number("townGone"), alt), smooth(number("sealFrom"), number("sealWhole"), alt)
         rim = R / alt; disc = focal * math.tan(math.asin(rim)); wide = lambda x: 1 / math.sqrt((x / R) ** 2 - 1)
-        ground_ = 1 - smooth(zoomed("FadeFrom"), zoomed("FadeGone"), alt); full = max(number("sealSize") * h, 30) / 2 * min(1, wide(alt) / wide(zoomed("FullSize")))
-        px, own_px = full * (.4 + .6 * ground_), max(full * 1.12, number("ownLeast"))
+        full = max(number("sealSize") * h, 30) / 2 * min(1, wide(alt) / wide(zoomed("FullSize")))
+        px, own_px = full, max(full * 1.12, number("ownLeast"))
         reach = zoomed("Widest") * min(1, max(0, (alt - zoomed("ThinFrom")) / (zoomed("ThinMost") - zoomed("ThinFrom"))))
         rest = [s for s in self.S if s["name"] not in own]
         part = {id(s): p for s, p in zip(rest, parts([V[s["tile"]] for s in rest], [s["faction"] for s in rest], [V[s["tile"]] for s in self.S if s["name"] in own]))}
@@ -155,9 +155,9 @@ class Bench:
             lit = .5 + .5 * at[0]; share = 1.0 if mine or bare else seal; size = own_px if mine else px
             along, high = float(at @ n), min(alt, zoomed("ThinMost")) / R; faces = (high * along - 1) / math.sqrt(high * high - 2 * high * along + 1)      # RM_WorldZoomKernel.Faces
             stands = mine or reach <= 0 or part[id(s)] * faces / reach >= 1.075
-            turn = s["tile"] * 0.6180339887498949 % 1.0; goes = zoomed("LeaveFrom") + turn * (zoomed("FadeGone") - zoomed("LeaveOver") - zoomed("LeaveFrom"))
+            turn = s["tile"] * 0.6180339887498949 % 1.0; goes = zoomed("LeaveFrom") + turn * (zoomed("LeaveLast") - zoomed("LeaveFrom"))
             m = smooth(.2, 1.2, (disc - float(np.linalg.norm(spot))) / size)
-            marks.append(dict(s=s, p=p, at=at, depth=depth, near=m, spot=spot, seen=spot, own=mine, bare=bare, seal=share * m * stands * (1 if mine else 1 - smooth(goes, goes + zoomed("LeaveOver"), alt)), dark=1 - smooth(.44, .54, lit), r=size))
+            marks.append(dict(s=s, p=p, at=at, depth=depth, near=m, spot=spot, seen=spot, own=mine, bare=bare, seal=share * stands * (m if mine else float(alt < goes and disc - float(np.linalg.norm(spot)) >= 1.05 * size)), dark=1 - smooth(.44, .54, lit), r=size))
         marks.sort(key=lambda k: not k["own"]); shown = [k for k in marks if k["seal"] > .003]
 
         def fields(p):

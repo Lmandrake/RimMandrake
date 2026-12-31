@@ -41,16 +41,26 @@ PROVE = os.path.join(HERE, "prove_world_names_live.py")
 KERNEL, GAME, MOD, LOOK, INK, PROJ = "RM_WorldNamesKernel.cs", "RM_WorldNames.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldLookNames.cs", "RM_Biomes.csproj"
 ZOOM = "RM_WorldZoomKernel.cs"      # the heights at which every mark of the ground leaves: the names ask it
 FILES = (KERNEL, GAME, MOD, LOOK, INK, PROJ, ZOOM)
-# The names that the lore fixed before this work (./lore, read 2026-12-31): each stays on the map under its own name.
+# The names that the lore or his own word of 2026-12-31 fixed (./lore): each stays on the map under its own name.
 LORE = ("The Scald", "Twilight Sea", "Grey Sea", "The Chill", "Cloudthief", "Rust Cathedral", "The Scorch", "The Forge", "Cratercrown", "Dew Horn",
-        "Dew Belt", "The Anvil", "Dune Sea", "The Kiln", "Fall Line", "Pyrelands", "Fever Wood", "The Salt", "Nightspill", "Sunreach", "Auroral Umbra",
-        "Ammonia Flats", "Lantern Deeps")
+        "Dew Belt", "The Anvil", "Dune Sea", "The Kiln", "Fall Line", "Pyrelands", "Fever Wood", "The Salt", "Nightspill", "Darkreach", "Auroral Umbra",
+        "Ammonia Flats", "The Trembling", "The Marches", "Lampless")
+# "There should be no Latnern Deeps area of the map" (his word, 2026-12-31): the Deeps are underground, and their openings are marks.
+NO_LAND = ("Lantern Deeps", "The Lantern Deeps")
+FALLS = ("Fall Line", "RUT_FallLine")       # the land where wrecks fall, and the mark that the mod Fall Line Arrivals reads
 PLANET = os.path.join(REPO, "world", "map_table", "planet_real_2026-12-31")
 LIST = os.path.join(REPO, "world", "map_table", "names_on_real_planet.jsonl")      # the stamp for that planet, as `maptable replay` runs it
 # A name at the start of its line, a mark under it, and the one clear place nine steps along the line (the last question of `clears`):
 # ten letters of width 1.0, height 0.01, gap 0, start 0, a line of 0.22 radians, one mark 0.07 along it, reach 0.02.
 FAR = ((1.0, 0.0, 0.0), (math.cos(0.11), 0.0, math.sin(0.11)), (math.cos(0.22), 0.0, math.sin(0.22)), [1.0] * 10, 0.01, 0.0, 0.0, 0.22,
        [(math.cos(0.07), 0.0, math.sin(0.07))], 0.02)
+
+# A line of a name with a sign of a marked place on every part of it, and the lines beside it: (marks, how far the lines beside lie, what must come out).
+LINE = ((1.0, 0.0, 0.0), (math.cos(0.05), 0.0, math.sin(0.05)), (math.cos(0.10), 0.0, math.sin(0.10)))
+ALL_ALONG = [(math.cos(0.01 * k), 0.0, math.sin(0.01 * k), 0.012) for k in range(11)]
+NORTH, SOUTH = ([(math.cos(0.01 * k) * math.cos(w), math.sin(w), math.sin(0.01 * k) * math.cos(w), 0.012) for k in range(11)] for w in (0.012, -0.030))
+# want: 0 = its own line, 1 = a line beside it, None = no clear line, and it stays on its own where it is hurt least
+BESIDES = [(ALL_ALONG[:1], 0.03, 0), (ALL_ALONG, 0.03, 1), (NORTH, 0.03, 1), ([m[:3] + (0.0,) for m in ALL_ALONG] + SOUTH + [(m[0], -m[1], m[2], m[3]) for m in SOUTH], 0.03, None)]
 
 HARNESS = r'''
 using System; using System.IO; using System.Globalization; using System.Linq; using RimMandrake.Biomes;
@@ -74,6 +84,8 @@ static class P {
       if (c[0] == "reach") Console.WriteLine(S(RM_WorldNamesKernel.Reach(D(c[1]), D(c[2]))));
       if (c[0] == "clear") { var b = new RM_WorldNamesKernel.Bow(V(c, 1), V(c, 4), V(c, 7)); double[][] m = c[15] == "-" ? new double[0][] : c[15].Split(';').Select(x => x.Split(',').Select(D).ToArray()).ToArray();
         double s = RM_WorldNamesKernel.Clear(b, c[10].Split(',').Select(D).ToArray(), D(c[11]), D(c[12]), D(c[13]), D(c[14]), m, m.Length, D(c[16]), out double best); Console.WriteLine(S(s, best)); }
+      if (c[0] == "beside") { var b = new RM_WorldNamesKernel.Bow(V(c, 1), V(c, 4), V(c, 7)); var m = c[10].Split(';').Select(x => x.Split(',').Select(D).ToArray()).ToArray();
+        double s = RM_WorldNamesKernel.ClearOnAny(new[] { b, b.Beside(D(c[11])), b.Beside(-D(c[11])) }, new double[] { 1, 1, 1, 1 }, 0.01, 0.0, 0.0, m, m.Length, 0.006, out int which, out double at); Console.WriteLine(S(s, which, at)); }
       if (c[0] == "most") Console.WriteLine(S(RM_WorldNamesKernel.MostTall[int.Parse(c[1])]));
     }
   }
@@ -166,11 +178,11 @@ def questions():
         clears.append((p0, p1, p2, w, h, 0.3 * h, start, bow.length, marks, h * r.uniform(0.5, 1.2)))
     clears.append(FAR)
     marks = [(a, 2.0) for a in (0.0, 1.3, 1.4, 1.7, 2.0, 2.1, 50.0)]
-    return dict(bows=bows, east=east, lays=lays, heights=heights, tiers=tiers, limbs=limbs, smalls=smalls, wholes=wholes, marks=marks, most=[1, 2, 3], aims=[0], clears=clears, reaches=[(1.0, 100.0), (0.0, 50.0), (3.0, 0.0)])
+    return dict(bows=bows, east=east, lays=lays, heights=heights, tiers=tiers, limbs=limbs, smalls=smalls, wholes=wholes, marks=marks, most=[1, 2, 3], aims=[0], clears=clears, reaches=[(1.0, 100.0), (0.0, 50.0), (3.0, 0.0)], besides=BESIDES)
 
 
 Q = questions()
-ORDER = ("bows", "east", "lays", "heights", "tiers", "limbs", "smalls", "marks", "most", "aims", "clears", "reaches", "wholes")
+ORDER = ("bows", "east", "lays", "heights", "tiers", "limbs", "smalls", "marks", "most", "aims", "clears", "reaches", "wholes", "besides")
 
 
 def lines():
@@ -191,6 +203,7 @@ def lines():
             for p0, p1, p2, w, h, g, s, ln, ms, rc in Q["clears"]]
     out += ["reach %s %s" % (n(h), n(s)) for h, s in Q["reaches"]]
     out += ["whole %s %s %s %s %s %s %s %s %s" % (v3(p0), v3(p1), v3(p2), ",".join(n(x) for x in w), n(h), n(g), n(s), v3(e), n(z)) for p0, p1, p2, w, h, g, s, e, z in Q["wholes"]]
+    out += ["beside %s %s %s %s %s" % (v3(LINE[0]), v3(LINE[1]), v3(LINE[2]), ";".join(",".join(n(x) for x in m) for m in ms), n(way)) for ms, way, _ in Q["besides"]]
     return out
 
 
@@ -375,6 +388,19 @@ def t_fades_at_the_edge_and_on_marks(o):
     return bad[:3]
 
 
+def t_steps_beside_a_sign(o):
+    """A name keeps its own line while that has a clear place; with a sign on every part of it, it takes a line beside it that is clear of the
+    whole width of the sign; with no clear line it is weak as a whole."""
+    bad = []
+    for (ms, way, want), (x, which, at) in zip(Q["besides"], o["besides"]):
+        if want is None:
+            if x >= 1.0 or which != 0:
+                bad.append("a name with a sign on all of its lines is drawn whole, or leaves the line where it is hurt least (strength %.3f, line %d)" % (x, which))
+        elif x != 1.0 or (which > 0) != (want > 0):
+            bad.append("%d signs on the line, the lines beside it %.3f off: strength %.3f on line %d" % (len(ms), way, x, which))
+    return bad
+
+
 # ------------------------------------------------------------------------------------------ the names and their lines
 def names_of(text):
     return [dict(n.attrib, line=[tuple(float(x) for x in p.split(",")) for p in n.get("line").split()]) for n in ET.fromstring(text).findall("name")]
@@ -396,6 +422,7 @@ def t_the_names_are_the_plan(f):
             for n in plan if n in have and (have[n]["kind"], have[n]["tier"]) != (plan[n]["kind"], plan[n]["tier"])]
     bad += ["%s has no line of why" % r["name"] for r in rows if len(r["why"].strip()) < 12]
     bad += ["the lore fixed the name %s and the map does not carry it" % n for n in LORE if n not in have]
+    bad += ["%s is a land of the map: it lies underground and is no land of the surface" % n for n in NO_LAND if n in have]
     if len(have) != len(names_of(f["names"])):
         bad.append("a name stands twice")
     return bad[:6]
@@ -514,11 +541,12 @@ def t_every_letter_is_on_the_sheet(f):
 
 
 def t_stamp_gives_each_tile_its_name(f):
-    """The stamp takes every old name off the planet, gives each tile the name of region_tiles.csv, and changes nothing else of a tile."""
+    """The stamp takes every old name off the planet, gives each tile the name of region_tiles.csv, puts the mark of the Fall Line on its
+    tiles and on no other, and changes nothing else of a tile."""
     import stamp_names as S
     p, labels, region = f["dump"], f["labels"], f["region_names"]
     try:
-        tiles, pairs = S.edit_of(p, region, labels)
+        tiles, pairs = S.edit_of(p, region, labels, f.get("stamp_marks", S.MARK_OF))
     except ValueError as e:
         return ["the stamp refuses: %s" % e]
     new = {a["uniqueID"]: a["name"] for b, a in pairs if b is None}
@@ -534,11 +562,16 @@ def t_stamp_gives_each_tile_its_name(f):
     if wrong:
         bad.append("%d tiles get another name than region_tiles.csv gives (tile %d first)" % (len(wrong), wrong[0]))
     for t, (b, a) in tiles.items():
-        c = a.copy()
+        c, d = a.copy(), b.copy()
         c.region = b.region
-        if c != b or b != p.tiles[t]:
-            bad.append("the stamp changes more of tile %d than its name" % t)
+        for s in (c, d):
+            s.mutators = [m for m in s.mutators if m != FALLS[1]]
+        if c != d or b != p.tiles[t]:
+            bad.append("the stamp changes more of tile %d than its name and the mark of the Fall Line" % t)
             break
+    fall = {t for t, n in region.items() if n == FALLS[0]}
+    if {t for t, (b, a) in tiles.items() if FALLS[1] in a.mutators} != fall:
+        bad.append("the mark %s does not stand on the tiles of the %s and on no other" % (FALLS[1], FALLS[0]))
     for b, a in pairs:
         if b is None and region.get(a["center_tile"]) != a["name"]:
             bad.append("%s has its middle on a tile of %s" % (a["name"], region.get(a["center_tile"])))
@@ -547,6 +580,8 @@ def t_stamp_gives_each_tile_its_name(f):
     if sorted(kept.values()) != sorted(l["name"] for l in labels):
         bad.append("the list in the repo brings %d names, the plan has %d: stamp it again (stamp_names.py)" % (len(kept), len(labels)))
     stale = [int(t) for e in f["list"] for t, (b, a) in e["tiles"].items() if kept.get(int(a.rsplit("|", 1)[1] or 0)) != region.get(int(t))]
+    if {int(t) for e in f["list"] for t, (b, a) in e["tiles"].items() if FALLS[1] in a.split("|")[11].split(";")} != fall:
+        bad.append("the list in the repo puts %s on other tiles than those of the %s: stamp it again" % (FALLS[1], FALLS[0]))
     if stale or sum(len(e["tiles"]) for e in f["list"]) != len(p.tiles):
         bad.append("the list in the repo names %d tiles otherwise than region_tiles.csv (tile %s first): stamp it again" % (len(stale), stale[:1]))
     return bad[:5]
@@ -558,7 +593,7 @@ def t_the_game_asks_the_rules(f):
     g = f[GAME]
     if "using K = RimMandrake.Biomes.RM_WorldNamesKernel;" not in g:
         return ["RM_WorldNames.cs does not name the kernel K"]
-    bad = ["RM_WorldNames.cs does not ask the kernel for %s" % w for w in ("ByHeight(", "ByTier(", "ByLimbOfName(", "BySmall(", "Clear(", "Reach(", "Lay(", "MostTall[", "SmallCapital", "Bow(")
+    bad = ["RM_WorldNames.cs does not ask the kernel for %s" % w for w in ("ByHeight(", "ByTier(", "ByLimbOfName(", "BySmall(", "ClearOnAny(", "Reach(", "Lay(", "MostTall[", "SmallCapital", "Bow(")
            if "K." + w not in g] + ([] if ".Nearest(" in g else ["RM_WorldNames.cs does not ask the bow where the eye is nearest"])
     code = "\n".join(l.split("//")[0] for l in g.splitlines())
     bad += ["RM_WorldNames.cs holds %s, a rule of its own: the kernel is the one place" % w for w in ("820", "InverseLerp(", "SmoothStep(", "0.026", "0.018", "0.014") if w in code]
@@ -588,6 +623,8 @@ def cost_row_of(source, lay):
             return False
 
         def call(self, tool, **params):
+            if params.get("method") == "Clashes":
+                return {"result": "signs=1 seals=1 names=1 touch=0 | "}
             return {"result": "on=True names=53 letters=100 game=0 ms=0.010%s for=(620) | 53 names, 0 of them with no row" % (
                 "" if lay is None else " lay=%.3f" % lay)}
 
@@ -715,7 +752,12 @@ KERNEL_MUTANTS = (
     (t_fades_at_the_edge_and_on_marks, "double at = start + ((k & 1) == 1 ? 1 : -1) * ((k + 1) / 2) * step;", "double at = start;"),
     (t_fades_at_the_edge_and_on_marks, "k <= 32", "k <= 16"),
     (t_fades_at_the_edge_and_on_marks, "if (s > most) { most = s; best = at; }", "if (s < most || most < 0.0) { most = s; best = at; }"),
-    (t_fades_at_the_edge_and_on_marks, "least = Math.Min(least, ByMark(Math.Sqrt(dx * dx + dy * dy + dz * dz), reach));", "least = Math.Max(0.0, ByMark(Math.Sqrt(dx * dx + dy * dy + dz * dz), reach));"),
+    (t_fades_at_the_edge_and_on_marks, "least = Math.Min(least, ByMark(Math.Sqrt(dx * dx + dy * dy + dz * dz), marks[m].Length > 3 ? reach + marks[m][3] : reach));", "least = Math.Max(0.0, ByMark(Math.Sqrt(dx * dx + dy * dy + dz * dz), marks[m].Length > 3 ? reach + marks[m][3] : reach));"),
+    (t_steps_beside_a_sign, "i < lines.Length && most < 1.0", "i < 1 && most < 1.0"),
+    (t_steps_beside_a_sign, "if (s > most) { most = s; which = i; best = at; }", "{ most = s; which = i; best = at; }"),
+    (t_steps_beside_a_sign, "marks[m].Length > 3 ? reach + marks[m][3] : reach", "reach"),
+    (t_fades_at_the_edge_and_on_marks, '                bow.At(at + w / 2.0, aPlace, aAlong, aUp);\n                for (int m = 0; m < count; m++)', '                bow.At(at + w / 2.0, aPlace, aAlong, aUp);\n                for (int m = 0; i % 2 == 0 && m < count; m++)'),
+    (t_steps_beside_a_sign, "place[i] * Math.Cos(way) + up[i] * Math.Sin(way)", "place[i]"),
     (t_fades_at_the_edge_and_on_marks, "SealShare = 0.020", "SealShare = 0.0"),
     (t_fades_at_the_edge_and_on_marks, "=> Smooth(TooSmall, Readable, points);", "=> 1.0;"),
     (t_fades_at_the_edge_and_on_marks, "=> Smooth(0.7 * reach, reach, away);", "=> 1.0;"),
@@ -763,7 +805,7 @@ def main():
     os.makedirs(scratch, exist_ok=True)
     where = tempfile.mkdtemp(prefix="worldnames_", dir=scratch)
     bad = []
-    on_kernel = (t_bow_runs_through_its_places, t_tops_to_the_north, t_laid_as_the_page_says, t_gone_from_orbit, t_small_names_wait, t_fades_at_the_edge_and_on_marks)
+    on_kernel = (t_bow_runs_through_its_places, t_tops_to_the_north, t_laid_as_the_page_says, t_gone_from_orbit, t_small_names_wait, t_fades_at_the_edge_and_on_marks, t_steps_beside_a_sign)
     on_files = (t_the_names_are_the_plan, t_each_name_lies_on_its_land, t_letters_fit_their_land, t_every_letter_is_on_the_sheet, t_stamp_gives_each_tile_its_name,
                 t_the_game_asks_the_rules, t_the_cost_is_that_of_a_laying_frame, t_switch_and_size_in_mod_settings, t_wired_and_shipped)
     planted = 0
@@ -806,6 +848,8 @@ def file_mutants(f):
         (t_the_names_are_the_plan, "names", names.replace('text="Cloudthief"', 'text="Cloudgrabber"')),
         (t_the_names_are_the_plan, "names", names.replace('kind="sea" tier="1"', 'kind="sand" tier="1"', 1)),
         (t_the_names_are_the_plan, "regions", f["regions"].replace("Cratercrown,range,2", "Cratercrown,range,1")),
+        (t_the_names_are_the_plan, "names", names.replace('text="The Trembling"', 'text="Help Yourself"')),
+        (t_the_names_are_the_plan, "names", names.replace('text="Redcap"', 'text="Lantern Deeps"')),
         (t_each_name_lies_on_its_land, "names", swapped),
         (t_each_name_lies_on_its_land, "names", names.replace('text="The Chill" kind="sea" tier="2" height="%s" ink="light"' % chill["height"], 'text="The Chill" kind="sea" tier="2" height="%s" ink="dark"' % chill["height"])),
         (t_letters_fit_their_land, "names", names.replace('height="%s"' % a["height"], 'height="9.5"', 1)),
@@ -816,9 +860,12 @@ def file_mutants(f):
         (t_stamp_gives_each_tile_its_name, "labels", f["labels"][:-1]),
         (t_stamp_gives_each_tile_its_name, "list", [dict(e, tiles=dict(e["tiles"], **{str(one): [e["tiles"][str(one)][0], e["tiles"][str(one)][1].rsplit("|", 1)[0] + "|-1000"]})) for e in f["list"]]),
         (t_stamp_gives_each_tile_its_name, "list", [dict(e, regions=[r for r in e["regions"] if not (r[0] is None and r[1]["name"] == "The Kiln")]) for e in f["list"]]),
+        (t_stamp_gives_each_tile_its_name, "list", [dict(e, tiles={t: [b, x.replace("RUT_FallLine", "Caves")] for t, (b, x) in e["tiles"].items()}) for e in f["list"]]),
+        (t_stamp_gives_each_tile_its_name, "stamp_marks", {}),
+        (t_stamp_gives_each_tile_its_name, "stamp_marks", {"Dune Sea": "RUT_FallLine"}),
         (t_stamp_gives_each_tile_its_name, "labels", [dict(l, tile=one) if l["name"] == "The Kiln" else l for l in f["labels"]]),
         (t_the_game_asks_the_rules, GAME, f[GAME].replace("K.ByHeight(", "1f - Mathf.InverseLerp(800f, 1000f, ")),
-        (t_the_game_asks_the_rules, GAME, f[GAME].replace("K.Clear(", "Whole(")),
+        (t_the_game_asks_the_rules, GAME, f[GAME].replace("K.ClearOnAny(", "Whole(")),
         (t_every_letter_is_on_the_sheet, GAME, f[GAME].replace("new Vector4(uv.x, 1f - uv.y, uv.z, 1f - uv.w)", "uv")),
         (t_the_cost_is_that_of_a_laying_frame, "prove", f["prove"].replace('get("lay"', 'get("ms"')),
         (t_the_cost_is_that_of_a_laying_frame, GAME, f[GAME].replace("if (laid) layMs = ms;", "layMs = ms;")),

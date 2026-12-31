@@ -73,6 +73,7 @@ import shutil
 import sys
 import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -171,6 +172,7 @@ if __name__ == "__main__" and _instance_arg(sys.argv[1:]):
         sys.exit("deploy_custom_mods.py: --instance: %s" % e)
 from game_paths import LOCAL_MODS, MODS_CONFIG            # noqa: E402
 import biomes_compose                                      # noqa: E402
+import deploy_bulk                                         # noqa: E402
 import deploy_index as DI                                  # noqa: E402
 from deploy_listing import ListingError, entry_stat, listed_folder  # noqa: E402
 
@@ -215,6 +217,7 @@ def shippable(rel):
 # sizes and times relative to the open folder. DirEntry.is_file() uses d_type for
 # regular files and follows links, so a dangling symlink is still dropped.
 _INV = {}
+INVENTORY_WORKERS = 24
 _MT = {}      # root -> {rel: mtime_ns}, from the same one stat as the size (the deploy index compares it)
 
 
@@ -223,10 +226,9 @@ def inventory(root, only=None):
     hit = _INV.get(root) if only is None else None
     if hit is not None:
         return hit
-    out, mts = {}, {}
-    stack = [""]
-    while stack:
-        rel_dir = stack.pop()
+    def visit(rel_dir):
+        """One folder -> (its subfolders, {rel: (size, mtime_ns)})."""
+        folders, files = [], {}
         folder = os.path.join(root, rel_dir) if rel_dir else root
         with listed_folder(folder, missing_ok=not rel_dir) as (fd, entries):
             for e in entries:
@@ -234,7 +236,7 @@ def inventory(root, only=None):
                 try:
                     if e.is_dir():           # follows links, as os.walk(followlinks=False)
                         if e.name not in EXCLUDE_DIRS and not e.is_symlink():
-                            stack.append(rel)
+                            folders.append(rel)
                         continue
                     # A dangling symlink is not a file: a staged (MayRequire-rewritten)
                     # copy is a symlink farm over src/, and a source file deleted after
@@ -243,11 +245,24 @@ def inventory(root, only=None):
                     # (DEPLOY_PLANNER_FIX_CRASH_ON_DELETED, SWBestiary Karrask.png).
                     if shippable(rel) and (only is None or only(rel)) and e.is_file():
                         st = entry_stat(e, fd)
-                        out[rel] = st.st_size
-                        mts[rel] = st.st_mtime_ns
+                        files[rel] = (st.st_size, st.st_mtime_ns)
                 except OSError as exc:
                     if exc.errno not in (errno.ENOENT, errno.ENOTDIR, errno.ELOOP):
                         raise
+        return folders, files
+
+    out, mts = {}, {}
+    # On a Windows drive each stat waits about 2.7 ms on the mount, so its folders are read many at a time (a mod of
+    # 38,790 files: 104 s one by one, measured 2026-12-31).
+    with ThreadPoolExecutor(INVENTORY_WORKERS if deploy_bulk.windows_path(root) else 1) as pool:
+        level = [""]
+        while level:
+            below = []
+            for folders, files in pool.map(visit, level):
+                below += folders
+                for rel, (size, mtime_ns) in files.items():
+                    out[rel], mts[rel] = size, mtime_ns
+            level = below
     if only is None:
         _INV[root] = out
         _MT[root] = mts
@@ -536,6 +551,16 @@ def same_indexed(src, dst, rel, size_s, size_d, index):
     return equal_size and theirs == DI.hash_plain(os.path.join(src, rel))
 
 
+def read_in_bulk(dst, rels, sizes, index):
+    """Give the index the files of dst that it does not know, in one bulk read (deploy_bulk.py). What the bulk read did
+    not bring back stays unknown, and same_indexed reads it by itself."""
+    mts = _MT.get(dst, {})
+    ask = deploy_bulk.fit(dst, [r for r in rels if not index.knows(os.path.join(dst, r), sizes[r], mts.get(r))])
+    if ask:
+        for r, (sha, size, mtime_ns) in deploy_bulk.read_back(dst, ask)[0].items():
+            index.learn(os.path.join(dst, r), size, mtime_ns, sha)
+
+
 def compare(src, dst, only=None, index=None):
     """-> (new, changed, gone, same) rels; `only` narrows both trees to the rels it accepts (--gate: the DLLs).
     `index` (a deploy_index.Index) answers for the DST side: the game copy. Without it every equal-size pair is read."""
@@ -546,6 +571,8 @@ def compare(src, dst, only=None, index=None):
     new = sorted(s - d)
     gone = sorted(d - s)                       # deployed but no longer in repo
     changed = []
+    if index is not None:
+        read_in_bulk(dst, sorted(d) if index.full_read else [r for r in s & d if si[r] == di[r]], di, index)
     if index is not None and index.full_read:
         # These files have no source to compare, but still belong in the refreshed index.
         for r in gone:
@@ -620,13 +647,19 @@ def wellformed(src, rels):
     return bad
 
 
-def copy(src, dst, rels):
+def one_by_one(rel):
+    """A DLL and its stamp never go in the bulk copy: the running game locks a DLL, and the stamp waits for its DLL."""
+    return rel.lower().endswith((".dll", ".dll.srchash"))
+
+
+def copy(src, dst, rels, index=None):
     """Returns (copied, refused, failed). `refused` is True when the mod's XML
     is malformed and NOTHING was copied; `failed` lists (rel, error) for files
     the OS would not write (a DLL locked by the running game, a permission
     error on the Program Files tree). One bad file must not abort the run —
     every later mod in the list still deploys and the summary still prints
-    (review 2026-09-06)."""
+    (review 2026-09-06). Many files for a Windows drive go in bulk (deploy_bulk.py); `index` learns what was read
+    back. A file that the bulk copy did not prove on the target is written here one by one, like any other."""
     bad = wellformed(src, rels)
     if bad:
         print("  ! REFUSING TO DEPLOY: malformed XML")
@@ -635,6 +668,23 @@ def copy(src, dst, rels):
         print("  ! fix the file, then re-run. Nothing was copied for this mod.")
         return 0, True, []
     copied, failed = 0, []
+    bulk = deploy_bulk.fit(dst, [r for r in rels if not one_by_one(r)])
+    if bulk:
+        t = time.monotonic()
+        try:
+            proven, faults = deploy_bulk.carry(src, dst, bulk)
+        except OSError as e:
+            proven, faults = {}, [str(e)]
+        copied = len(proven)
+        if index is not None:
+            for rel, (sha, size, mtime_ns) in proven.items():
+                index.learn(os.path.join(dst, rel), size, mtime_ns, sha)
+        print("    bulk copy: %d of %d file(s) written and read back equal in %.0f s"
+              % (len(proven), len(bulk), time.monotonic() - t))
+        if len(proven) < len(bulk):
+            print("  ! BULK COPY INCOMPLETE: %d file(s) are not proven on the target; writing them one by one. %s"
+                  % (len(bulk) - len(proven), "; ".join(faults[:3]) or "tar.exe named no fault"))
+        rels = [r for r in rels if r not in proven]
     # a stamp goes after its DLL, and only with it: a stamp beside a DLL that could not be written names a build that is
     # not there (RIMMANDRAKE_KEEP_STAMP_OFF_A_DLL_THE_DEPLOY_COULD_NOT_WRITE)
     for rel in sorted(rels, key=lambda r: r.endswith(".dll.srchash")):
@@ -1031,7 +1081,8 @@ def _run_with(args, targets, holds, mods_dir, active, idx):
                       "Nothing was copied for this mod.")
                 copied, refused, failed = 0, True, []
             else:
-                copied, refused, failed = copy(src, dst, new + changed)
+                idx.drop_under(dst, new + changed + gone)  # what a deploy writes or deletes is read again, then recorded
+                copied, refused, failed = copy(src, dst, new + changed, idx)
             wrote += copied
             if copied:
                 deployed.append((name, copied))
@@ -1075,7 +1126,6 @@ def _run_with(args, targets, holds, mods_dir, active, idx):
                         print("  ! FAILED to delete %s: %s" % (r, e))
                 wrote += pruned
             forget(dst)                # copy/prune wrote under it: re-inventory once
-            idx.drop_under(dst, new + changed + gone)      # what a deploy wrote or deleted is read again, then recorded
             n2, c2, g2, _ = compare(src, dst, index=idx)
             # Held files legitimately still differ after a deploy — that is the
             # whole point of holding them. Without this filter the verify step

@@ -15,6 +15,14 @@
   <RM_Wreckage_Setting_WreckFalls_Tip>Let wreckage fall from the sky as an event, landing salvageable wrecks on the map. Off: no wreck-fall event ever fires. Wrecks that already landed stay.</RM_Wreckage_Setting_WreckFalls_Tip>
   <RM_Wreckage_Setting_Hazards>Wreck hazards</RM_Wreckage_Setting_Hazards>
   <RM_Wreckage_Setting_Hazards_Tip>Some wrecks are dangerous to strip: a colonist who carefully deconstructs an irradiated wreck takes a dose of toxic buildup. Off: salvage never harms the salvager. The wrecks and their loot stay the same either way.</RM_Wreckage_Setting_Hazards_Tip>
+  <RM_Wreckage_Setting_NoAncientLitter>No old Earth scenery</RM_Wreckage_Setting_NoAncientLitter>
+  <RM_Wreckage_Setting_NoAncientLitter_Tip>New maps come without the game's "ancient" scenery: pipelines, cars, trucks, tanks, containers, kitchen machines and dead war machines. Ruins keep their walls, doors and locked crates, and whatever a quest needs. Junk fields, quarries and other old places get this mod's own wrecks instead. Off: the game lays its own scenery. Maps that you already have do not change.</RM_Wreckage_Setting_NoAncientLitter_Tip>
+  <RM_Wreckage_Setting_NoAncientDangers>No sealed ancient vaults</RM_Wreckage_Setting_NoAncientDangers>
+  <RM_Wreckage_Setting_NoAncientDangers_Tip>New maps come without the game's "ancient danger": the sealed room with sleepers, guards and loot. Sites and quests keep theirs. Off: the game places them on ordinary maps again.</RM_Wreckage_Setting_NoAncientDangers_Tip>
+  <RM_Wreckage_Setting_NoWallScraps>No broken house walls</RM_Wreckage_Setting_NoWallScraps>
+  <RM_Wreckage_Setting_NoWallScraps_Tip>New maps come without the game's small ruins: broken walls, doors, urns and columns of old houses. Off: they stand, as several lands expect them (the burnt ruins of the Pyrelands, for one).</RM_Wreckage_Setting_NoWallScraps_Tip>
+  <RM_Wreckage_Setting_MechanitorRelic>Leave the dead exostrider for a mechanitor</RM_Wreckage_Setting_MechanitorRelic>
+  <RM_Wreckage_Setting_MechanitorRelic_Tip>A new colony's first map gets the game's dead exostrider. The transponder inside it leads to a mechanitor's ship, and that is how a colony becomes able to command mechs. Turn it on if you want to play a mechanitor.</RM_Wreckage_Setting_MechanitorRelic_Tip>
   <RM_Wreckage_WreckFallMessage>Wreckage is falling from the sky. It will be salvageable once it lands.</RM_Wreckage_WreckFallMessage>
   <RM_Wreckage_InspectNothingInside>Everything worth carrying is gone.</RM_Wreckage_InspectNothingInside>
   <RM_Wreckage_Tier_Scrap>scrap</RM_Wreckage_Tier_Scrap>

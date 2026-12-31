@@ -199,7 +199,7 @@ THING	Door	107	106	0	WoodLog
 THING	Bedroll	101	101	0	WoodLog
 THING	Bedroll	103	101	0	WoodLog
 THING	Stool	105	102	0	WoodLog
-THING	AncientCrate	101	108	0	-
+THING	ShelfSmall	101	108	0	WoodLog
 THING	TorchLamp	106	110	0	-
 THING	Table1x2c	108	101	0	WoodLog
 THING	DiningChair	109	101	0	WoodLog

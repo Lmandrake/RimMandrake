@@ -6,6 +6,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Below.md"
    ]
+  },
+  {
+   "at": "2026-12-31T18:48:00Z",
+   "changed": [
+    "design/RimMandrake/standing_rulings.md"
+   ]
   }
  ],
  "statements": [
@@ -202,20 +208,20 @@
    }
   },
   {
-   "statement": "Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:123]",
+   "statement": "Where two things overlap on screen, the one farther south is drawn in front: every creature, plant, building and item, of every size. What flies or lies flat on the ground is out of this order. [RULINGS:123]",
    "sources": {
     "RULINGS:123": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
-      "- Where two large things overlap, draw the more southern one in front, game-wide. The rule is one small mod, South Draws Front (`src/RimMandrake/SouthDrawsFront/`, package `mandrake.rm.southdrawsfront`, setting \"Southern things draw in front\"). It changes the order of drawing and nothing else."
+      "- Where two things overlap, draw the more southern one in front, always, for ALL objects in the game: people, animals, corpses, plants, buildings, doors, items, chunks and fire, of every size, with every part that their comps draw. \"More southern\" is the south edge of the thing's cells. The rule is one small mod, South Draws Front (`src/RimMandrake/SouthDrawsFront/`, package `mandrake.rm.southdrawsfront`, setting \"Southern things draw in front\"). It changes the order of drawing and nothing else."
      ]
     }
    }
   },
   {
-   "statement": "A creature that flies in the fiction really flies in the game. [RULINGS:962]",
+   "statement": "A creature that flies in the fiction really flies in the game. [RULINGS:969]",
    "sources": {
-    "RULINGS:962": {
+    "RULINGS:969": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Whenever you touch the def of a creature that flies in the fiction, give it real flight (do not sweep untouched defs)."

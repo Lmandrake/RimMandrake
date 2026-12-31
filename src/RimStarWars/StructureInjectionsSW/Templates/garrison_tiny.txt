@@ -187,10 +187,10 @@ THING	Bedroll	6	7	0	WoodLog
 THING	Bedroll	5	7	0	WoodLog
 THING	Bedroll	3	7	0	WoodLog
 THING	DizzyCandle	4	6	0	-
-THING	AncientLockers	5	3	0	-
-THING	AncientLockers	4	5	0	-
+THING	ShelfSmall	5	3	0	Steel
+THING	ShelfSmall	4	5	0	Steel
 THING	Filth_MoldyUniform	4	5	0	-
-THING	AncientBarrel	3	3	0	-
+THING	FermentingBarrel	3	3	0	-
 THING	Wall	11	2	0	BlocksSandstone
 THING	Wall	12	2	0	BlocksSandstone
 THING	Wall	13	2	0	BlocksSandstone
@@ -228,14 +228,14 @@ THING	Table1x2c	16	5	1	WoodLog
 THING	DiningChair	15	6	1	WoodLog
 THING	Table1x2c	18	8	3	WoodLog
 THING	Stool	17	7	0	WoodLog
-THING	AncientLockers	18	7	0	-
-THING	AncientCrate	16	6	0	-
+THING	ShelfSmall	18	7	0	Steel
+THING	ShelfSmall	16	6	0	WoodLog
 THING	QE_Sign	13	3	0	WoodLog
-THING	AncientBarrel	17	6	0	-
+THING	FermentingBarrel	17	6	0	-
 THING	PlantPot	18	6	0	WoodLog
-THING	AncientBarrel	17	3	0	-
+THING	FermentingBarrel	17	3	0	-
 THING	PlantPot	14	4	0	WoodLog
-THING	AncientBarrel	16	8	0	-
+THING	FermentingBarrel	16	8	0	-
 THING	Wall	2	11	0	BlocksSandstone
 THING	Wall	3	11	0	BlocksSandstone
 THING	Wall	5	11	0	BlocksSandstone
@@ -248,7 +248,7 @@ THING	Wall	3	14	0	BlocksSandstone
 THING	Wall	4	14	0	BlocksSandstone
 THING	Wall	5	14	0	BlocksSandstone
 THING	Door	4	11	0	WoodLog
-THING	AncientLockers	4	13	0	-
+THING	ShelfSmall	4	13	0	Steel
 THING	ChemfuelPoweredGenerator	7	12	0	-
 THING	Battery	10	12	0	-
 THING	PowerConduit	9	12	0	-
@@ -274,9 +274,9 @@ THING	Sandbags	20	1	0	-
 THING	ElectricStove	10	14	0	-
 THING	DiningChair	10	16	2	WoodLog
 THING	DiningChair	9	15	1	WoodLog
-THING	AncientCrate	10	9	0	-
-THING	AncientCrate	10	8	0	-
-THING	AncientBarrel	8	8	0	-
+THING	ShelfSmall	10	9	0	WoodLog
+THING	ShelfSmall	10	8	0	WoodLog
+THING	FermentingBarrel	8	8	0	-
 THING	Grave	14	3	1	-
 THING	Grave	13	5	0	-
 ROOF	2	2	RoofConstructed

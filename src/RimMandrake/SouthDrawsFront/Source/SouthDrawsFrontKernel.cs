@@ -1,47 +1,56 @@
 namespace RimMandrake.SouthDrawsFront
 {
     // ════════════════════════════════════════════════════════════════════
-    // RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES — owner, 2026-10-16: "if you are more south, you go in front."
-    // Owner, 2026-11-08: "Can we somehow fix this once and for all, for ALL large pawns and objects in the game?"
+    // RIMMANDRAKE_SOUTH_DRAWS_IN_FRONT_OF_NORTH_FOR_EVERY_OBJECT — owner, 2026-12-31: "Can we simply set this to true for ALL
+    // objects in the game, that south means above always, forever?" (Before: 2026-10-16 "if you are more south, you go in front.";
+    // 2026-11-08 "once and for all, for ALL large pawns and objects in the game".)
     //
     // Pure math, no game types (the offline selftest parses these constants; the scenario test compiles this file).
     //
-    // MEASURED from decompiled 1.6 (decomp/rw16/all/Verse):
-    //   * Altitudes.cs:11,13      layers sit 0.36585367 apart; AltInc 0.03658537 is a tenth of a layer.
-    //   * Pawn_DrawTracker.cs:43  a pawn draws at def.Altitude (Pawn = 8.4146) + FlightYOffset + SeededYOffset, and
-    //     Pawn_DrawTracker.cs:60  SeededYOffset = Rand.RangeSeeded(-AltInc, +AltInc, thingIDNumber): which of two
-    //                             overlapping pawns is in front is a coin flip fixed by their thing ids. THAT is the
-    //                             Dalgo mare bug, and why "south in front" kept failing for big pawns.
-    //   * PawnRenderUtility.cs:334 a render node sits AltitudeForLayer(clamp(layer,-10,100)) = layer * 0.000366 above
-    //                             the pawn's y, so one pawn's stack spans -0.0037 .. +0.0366.
-    //   * Printer_Plane.cs:67     a printed quad's north edge is topVerticesAltitudeBias (default 0.01) nearer the
-    //                             camera: two buildings of different heights on one layer order by size, not by z.
+    // MEASURED from the decompiled game (1.6 and 1.7):
+    //   * Altitudes.cs          layers sit 0.36585367 apart; AltInc 0.03658537 is a tenth of a layer. A larger y is nearer the
+    //                           camera. The layer decides before anything else, so a pawn (layer 23) lay over every building
+    //                           (15..17), every item (18) and every plant (11..17), however far north the pawn stood.
+    //   * Pawn_DrawTracker.cs   a pawn also gets SeededYOffset, a random number of its thing id.
+    //   * PawnRenderUtility.cs  a render node sits layer * 0.000366 above the pawn, layers -10..100.
     //
-    // THE RULE: on every map, a pawn's y and a printed building's or plant's y rise with how far south it stands,
-    // inside a band that never reaches the next used layer. More south = nearer the camera = in front.
+    // THE RULE: every thing that stands on the ground draws inside ONE band of heights, from just over the ground's own pictures
+    // (shadows) to 0.30 over BuildingOnTop. The band is shared out to the map's rows, the south row on top. The row is that of the
+    // thing's foot, the south edge of its cells. Inside its row a thing keeps vanilla's order of layers, pressed together:
+    // doors, buildings, plants, items, who lies, who stands, fire. So layers decide only between two things of one row.
     // ════════════════════════════════════════════════════════════════════
     public static class SouthDrawsFrontKernel
     {
         public const float AltInc = 0.03658537f;
         public const float LayerSpacing = 0.36585367f;
 
-        // Pawns: offset from the Pawn layer (23). Vanilla's lowest seeded offset is the floor, so the northern edge of
-        // a map draws exactly as low as vanilla's lowest pawn. Ground top = Floor + PawnBand + stack 0.0366 = 0.30,
-        // under PawnUnused (24, +0.366, nothing in 1.6 prints there). A pawn in full flight adds another PawnBand on
-        // top of vanilla's flight lift: up to 0.64, under PawnState (25, +0.732).
-        public const float PawnFloor = -0.03658537f;
-        public const float PawnBand = 0.30f;
+        // AltitudeLayer numbers (the same in 1.6 and 1.7).
+        public const int PlantMinLayer = 11;     // LowPlant
+        public const int ShadowLayer = 13;       // Shadows: the ground's last picture
+        public const int DoorLayer = 14;         // DoorMoveable
+        public const int BuildingMinLayer = 15;  // Building
+        public const int CommonLayer = 17;       // BuildingOnTop
+        public const int ItemLayer = 18;         // Item
+        public const int CorpseLayer = 19;       // ItemImportant, a corpse's own layer
+        public const int LyingLayer = 20;        // LayingPawn
+        public const int PawnLayer = 23;         // Pawn
+        public const int FireLayer = 25;         // PawnState
+        public const int BlueprintLayer = 26;    // Blueprint: a plan, not an object
 
-        // Printed things (map mesh). Plants on LowPlant..BuildingOnTop print flat on BuildingOnTop, as the plant fix
-        // did in our biomes since 2026-10-16; so do all other things on Building..BuildingOnTop (BuildingAltitude).
-        public const int PlantMinLayer = 11;     // AltitudeLayer.LowPlant
-        public const int CommonLayer = 17;       // AltitudeLayer.BuildingOnTop
-        public const int BuildingMinLayer = 15;  // AltitudeLayer.Building
-        public const float PrintBand = 0.30f;    // of the 0.366 to the next layer; an overlay's +AltInc still fits
-        public const float MaxCarriedOffset = 0.01f;   // vanilla's snow-overlay lift (0.000366) rides along; more is foreign
-        // Inside one row, things on Building..BuildingOnTop keep vanilla's layer order: LayerTie per layer below the common one.
-        // Another mod reads this number and BuildingAltitude (Gimme Some Slack, WallFaceLift.cs): it prints half a tie under a
-        // row's BuildingOnTop thing.
+        // The band. Its top leaves 0.30 to 0.366 over BuildingOnTop free, for other mods' pictures over all buildings (README).
+        public const float PrintBand = 0.30f;
+        public const float BandBottom = ShadowLayer * LayerSpacing + 0.06f;
+        public const float BandTop = CommonLayer * LayerSpacing + PrintBand;
+        // Where another mod lays a picture between the band and the pawns (a forest's dark, the murk of the Abyss), a pawn that
+        // stands under it draws in a second band over that picture, so the player still sees it (OverPlaces.cs).
+        public const float OverBottom = 7.30f;
+        public const float OverTop = 8.72f;
+        // What a thing draws at the Pawn layer or higher lies over people because its author wants that (a bridge's cable, a door's
+        // lintel, a status mark): it keeps its height, over the band. Only pawns and fire have their place there in the band.
+        public const float OverheadLayer = 22.9f;
+
+        // Another mod reads this number and BuildingAltitude (Gimme Some Slack, WallFaceLift.cs): it prints half a tie under a row's
+        // BuildingOnTop things, over the row's walls.
         public const float LayerTie = 0.00004f;
 
         // Two flat pictures at one height show horizontal stripes where they overlap: the graphics card rounds each picture's
@@ -50,82 +59,33 @@ namespace RimMandrake.SouthDrawsFront
         // camera's own numbers, 24-bit and 32-bit depth, 1,500 pairs or more each: stripes at 0 to 2 steps, none from 2.05 up.
         public const float DepthStep = 65f / 16777216f;
         public const float MinGap = 2.25f * DepthStep;
-        // So every picture of a row has a slot of its own, given by its column alone: the same after a reload, after a section is
-        // printed again and across section borders (Plan, PlantAltitude). Columns repeat after this many cells at most, more than
-        // the half widths of our two widest plants together (20 cells each).
+        // A plant's columns repeat after this many cells at most, more than the half widths of our two widest plants together.
         public const int MostPlantColumns = 24;
 
-        // Rock and walls lay a dark patch on each inner corner of their picture, AltInc over it (Graphic_LinkedCornerFiller): 30 rows of
-        // this order, so the patches of a mountain's rim lay over the crown of every tree south of it, as a black band half a cell
-        // wide along unexplored rock (owner, 2026-12-25). A patch only has to lie over its own thing and the row north of it.
-        public const float FillerTie = LayerTie * 0.5f;
-        // The same where vanilla's order is kept: there a cell's picture is tilted by 0.01, 0.0059 of it at the upper patches.
+        // Rock and walls lay a dark patch on each inner corner of their picture, AltInc over it (Graphic_LinkedCornerFiller). With
+        // the order off, a cell's picture is tilted by 0.01, 0.0059 of it at the upper patches: the patch lies just over that.
         public const float VanillaFillerLift = 0.0075f;
 
-        /// <summary>What a corner patch keeps of the height it prints over its thing; any other height is kept whole.</summary>
-        public static float CornerPatchLift(float carried, bool ordered)
+        /// <summary>The order is off: what a corner patch keeps of the height it prints over its thing; any other height is kept
+        /// whole. (In the band the patch's height is pressed into its row with the rest of its thing.)</summary>
+        public static float CornerPatchLift(float carried)
         {
-            if (carried < AltInc - 0.0001f || carried > AltInc + 0.0001f) return carried;
-            return ordered ? FillerTie : VanillaFillerLift;
+            return carried < AltInc - 0.0001f || carried > AltInc + 0.0001f ? carried : VanillaFillerLift;
         }
 
-        // Large plants and animals (owner, 2026-12-22: "for all plants and animals in our entire game with size > 1 ...
-        // proper sorted order so south draws before north for overlap purposes"). A plant that grows larger than one cell joins
-        // the common layer from ANY layer in this range (ground mats of 1.1 cells sat on FloorEmplacement, a 20-cell
-        // mushroom on Skyfaller, potted flowers of 1.05 on Item). A plant of one cell or less keeps its layer.
+        // A plant that grows larger than one cell joins the band from ANY layer in this range (ground mats of 1.1 cells sat on
+        // FloorEmplacement, a 20-cell mushroom on Skyfaller). A plant of one cell or less on a layer under LowPlant is flat ground.
         public const float LargeSize = 1f;          // cells
-        public const int LargePlantMinLayer = 1;    // the layer above AltitudeLayer.TerrainEdges' floor
-        public const int LargePlantMaxLayer = 30;   // AltitudeLayer.Skyfaller
-        // An animal's own render nodes and the tilt of its meshes are squeezed to this part of one row, so its pack, its wounds
-        // or its back never draw over the animal in the next row south. The rest of the row holds the southern plants drawn over
-        // that animal.
-        public const float StackShare = 0.4f;
-        public const float PawnMeshLift = 0.0018292684f;   // MeshMakerPlanes.BackLiftAmount: a pawn mesh's north edge
-        // Pawns of one row, side by side, keep MinGap apart by their column, inside this part of a row.
-        public const float PawnColumnShare = 0.07f;
-        public const int MostPawnColumns = 8;
-        // An animal's mesh is laid flat, or two of different sizes in one row would cross: its own y is scaled by this.
+        public const int LargePlantMinLayer = 1;
+        public const int LargePlantMaxLayer = 30;   // Skyfaller
+
+        // Render nodes: a pawn's pictures are numbered from its body up, one node layer apart, and laid flat (PawnPictures.cs).
+        public const float NodeUnit = AltInc / 100f;
         public const float FlatMesh = 0.0001f;
-        public const float OverPlantFloor = 0.5f;   // of one row above the row's lowest animal, so over every animal of that row
-        public const float OverPlantBand = 0.495f;  // of that row: the levels of those copies, MinGap apart or more (OverPlantAltitude)
-        public const float OverPlantMinRows = 0.5f; // the plant's cell centre must lie at least this far south of the animal
 
-        /// <summary>0 at the map's north edge, 1 at its south edge.</summary>
-        public static float Southness(float z, int mapSizeZ)
-        {
-            float t = (z + 1f) / (mapSizeZ + 2f);
-            if (t < 0f) t = 0f;
-            else if (t > 1f) t = 1f;
-            return 1f - t;
-        }
-
-        /// <summary>How many neighbouring columns of one row hold pawns of different heights (3 on a map of 1000 rows).</summary>
-        public static int PawnColumns(int mapSizeZ)
-        {
-            int n = 1 + (int)(PawnColumnShare * RowStep(mapSizeZ) / MinGap);
-            return n > MostPawnColumns ? MostPawnColumns : n;
-        }
-
-        /// <summary>How much higher a pawn at x draws than the lowest one of its row.</summary>
-        public static float PawnColumn(float x, int mapSizeZ)
-        {
-            int columns = PawnColumns(mapSizeZ);
-            return x < 0f || columns < 2 ? 0f : (int)x % columns * (PawnColumnShare * RowStep(mapSizeZ) / (columns - 1));
-        }
-
-        /// <summary>Replaces vanilla's SeededYOffset: where the pawn stands, plus a lift while it flies.</summary>
-        public static float PawnYOffset(float x, float z, int mapSizeZ, float flightFactor)
-        {
-            if (flightFactor < 0f) flightFactor = 0f;
-            else if (flightFactor > 1f) flightFactor = 1f;
-            return PawnFloor + PawnBand * Southness(z, mapSizeZ) + PawnColumn(x, mapSizeZ) + PawnBand * flightFactor;
-        }
-
-        /// <summary>Lift above a printed thing's layer altitude.</summary>
-        public static float PrintOffset(float footZ, int mapSizeZ)
-        {
-            return PrintBand * Southness(footZ, mapSizeZ);
-        }
+        // A pawn in the air: over everything on the ground.
+        public const float FlightFloor = 0.31f;      // over the second band too
+        public const float FlightBand = 0.25f;
 
         /// <summary>Vanilla's Altitudes.AltitudeFor: layer i sits at i * LayerSpacing (Altitudes.cs:25).</summary>
         public static float LayerAltitude(int layer)
@@ -133,59 +93,198 @@ namespace RimMandrake.SouthDrawsFront
             return layer * LayerSpacing;
         }
 
-        /// <summary>Does the rule order this printed or drawn thing? Plants on LowPlant..BuildingOnTop, everything else
-        /// on Building..BuildingOnTop. (Pawns have their own path; layers outside these keep vanilla's altitude.)</summary>
+        /// <summary>0 at the map's north edge, 1 at its south edge.</summary>
+        public static float Southness(float z, int mapSizeZ)
+        {
+            float t = (z + 1f) / (mapSizeZ + 2f);
+            return 1f - (t < 0f ? 0f : t > 1f ? 1f : t);
+        }
+
+        /// <summary>A flying pawn's offset from the Pawn layer: southern ones in front, and higher the higher it flies.</summary>
+        public static float FlightOffset(float z, int mapSizeZ, float flightFactor)
+        {
+            float f = flightFactor < 0f ? 0f : flightFactor > 1f ? 1f : flightFactor;
+            return FlightFloor + FlightBand * (Southness(z, mapSizeZ) + f);
+        }
+
+        /// <summary>Does the rule order this building, and does another mod's picture on it move with it? (Gimme Some Slack asks
+        /// for the wall under a plug.) Every thing: OrdersThing.</summary>
         public static bool Orders(bool isPlant, int layer)
         {
             return layer >= (isPlant ? PlantMinLayer : BuildingMinLayer) && layer <= CommonLayer;
         }
 
-        /// <summary>Does the rule order this plant? Every plant on LowPlant..BuildingOnTop, and from any other layer the
-        /// ones that grow larger than one cell (max drawSize x the larger visualSizeRange).</summary>
+        /// <summary>Does a thing of this def layer stand in the band? (Not a plant; what flies, falls, floats in the air or is only
+        /// a mark is sorted out by its kind first, see Band.KindOf.)</summary>
+        public static bool OrdersThing(int layer)
+        {
+            return layer >= PlantMinLayer && layer <= FireLayer;
+        }
+
+        /// <summary>Does the rule order this plant? Every plant from LowPlant up, and from any layer the ones that grow larger than
+        /// one cell (max drawSize x the larger visualSizeRange).</summary>
         public static bool OrdersPlant(int layer, float matureCells)
         {
-            return Orders(true, layer)
-                || (matureCells > LargeSize && layer >= LargePlantMinLayer && layer <= LargePlantMaxLayer);
+            return layer <= LargePlantMaxLayer && (layer >= PlantMinLayer || matureCells > LargeSize && layer >= LargePlantMinLayer);
         }
 
-        /// <summary>How much higher one row further south prints: PrintBand spread over the map's rows.</summary>
-        public static float RowStep(int mapSizeZ)
+        // ---- rows ----
+
+        /// <summary>The height of one row.</summary>
+        public static float RowStep(int mapSizeZ, bool over = false)
         {
-            return PrintBand / (mapSizeZ + 2f);
+            return (over ? OverTop - OverBottom : BandTop - BandBottom) / (mapSizeZ + 1f);
         }
 
-        /// <summary>How one row's height is shared out. From the bottom: buildings on Building (one slot per column, down from
-        /// two ties under the row's BuildingOnTop slot), ground mats, BuildingBelowTop, BuildingOnTop (one slot per column, up),
-        /// tufts of grass, then the plants of one picture per cell, each with its snow. A deeper map has less height per row, so
-        /// it shares one height between a plant and its snow first (the same picture outline: no stripes), then takes fewer
-        /// columns.</summary>
+        /// <summary>Where the row of a foot starts. foot: the south edge of the thing's cells, z; a walking pawn's lies between two
+        /// rows. mapSizeZ itself is the row behind the north edge (a door in the northmost wall).</summary>
+        public static float RowBase(float foot, int mapSizeZ, bool over = false)
+        {
+            float row = mapSizeZ - foot;
+            if (row < 0f) row = 0f;
+            else if (row > mapSizeZ) row = mapSizeZ;
+            return (over ? OverBottom : BandBottom) + row * RowStep(mapSizeZ, over);
+        }
+
+        /// <summary>The foot of a pawn on its way between two rows. It goes behind the things of the southern row, or before them,
+        /// halfway (0.44 to 0.56 of the way, by kind), as the eye expects; between two pawns the order stays that of their feet.</summary>
+        public static float WalkingFoot(float foot)
+        {
+            float row = (float)System.Math.Floor(foot), way = foot - row;
+            return row + (way < 0.35f ? way * (0.1f / 0.35f) : way < 0.55f ? 0.1f + (way - 0.35f) * 4f : 0.9f + (way - 0.55f) * (0.1f / 0.45f));
+        }
+
+        // ---- places inside one row, as parts of it (0..1) ----
+
+        /// <summary>Whose picture it is: this decides how vanilla's heights are pressed into the row.</summary>
+        public enum Owner { Thing, Item, Pawn, Fire }
+
+        public const float PlantsFrom = 0.3605f, PlantsTo = 0.499f;
+        public const float ItemsFrom = 0.502f, ItemSlot = 0.0114f;       // 2 columns x 3 depths on one shelf or table
+        public const int ItemSlots = 6;
+        public const float ItemStack = 0.085f;                           // of a layer: 8 stacks on one cell, 0.01 each (ItemCenterAt)
+        public const float LyingFrom = 0.576f, StandingFrom = 0.737f, PawnSlot = 0.080f;
+        public const int LyingColumns = 2, StandingColumns = 3;
+        public const float FireFrom = 0.979f, FireTo = 0.993f;
+        public const float OverItemsFrom = 0f, OverLyingFrom = 0.070f, OverStandingFrom = 0.241f;
+        // The southern plants and buildings drawn once more over a pawn in the second band: over every pawn of its row.
+        public const float CopiesFrom = 0.500f, CopiesTo = 0.995f;
+        public const float ColumnShift = 0.0017f;                        // buildings of one row and layer: 4 columns
+
+        // Vanilla's height in layers -> place in the row, for the parts of a building, a door, an item's furniture. Each layer's own
+        // base has the most room: a turret's gun, a battery's bar and a lamp's lens lie 0.001 to 0.05 over their body.
+        private static readonly float[] ThingAt =
+        {
+            13.164f, 14f, 14.3f, 14.999f, 15f, 15.01f, 15.3f, 15.999f, 16f, 16.01f, 16.3f, 16.999f, 17f, 17.01f, 17.3f, 17.999f,
+            18f, 18.11f, 18.95f, 19f, 19.11f, 19.9f, 20f, 20.11f, OverheadLayer,
+        };
+        private static readonly float[] ThingTo =
+        {
+            0f, 0.004f, 0.028f, 0.032f, 0.036f, 0.060f, 0.122f, 0.130f, 0.136f, 0.154f, 0.190f, 0.196f, 0.206f, 0.230f, 0.345f, 0.355f,
+            0.500f, 0.545f, 0.548f, 0.550f, 0.600f, 0.605f, 0.610f, 0.660f, 0.735f,
+        };
+
+        private static float Along(float[] at, float[] to, float v, out float slope)
+        {
+            int i = 1;
+            while (i < at.Length - 1 && v >= at[i]) i++;
+            slope = (to[i] - to[i - 1]) / (at[i] - at[i - 1]);
+            float t = v < at[0] ? 0f : v > at[i] ? at[i] - at[i - 1] : v - at[i - 1];
+            return to[i - 1] + t * slope;
+        }
+
+        // One pawn's own pictures, from its base: u in node layers. Its numbered nodes lie at -6..34, a weapon at -10 or 90.
+        private static readonly float[] NodeAt = { -100f, -6f, 34f, 105f, 2700f };
+        private static readonly float[] NodeTo = { 0f, 0.003f, 0.067f, 0.076f, 0.0795f };
+
+        /// <summary>The order between columns that stand side by side in one row: neighbours never share a place.</summary>
+        public static int Column(int x, int columns)
+        {
+            int c = x % columns;
+            return c < 0 ? c + columns : c;
+        }
+
+        /// <summary>Where a picture at vanilla's height y lies inside its row, 0..1; false when it keeps its height (under the
+        /// band, or over people on purpose). slope: how much of a height difference is kept, as part of a row per cell of y.
+        /// x: the thing's column. depth: how many rows its cell lies north of its foot (an item on a deep table).</summary>
+        public static bool Place(Owner owner, float y, int x, int depth, bool over, out float place, out float slope)
+        {
+            float v = y / LayerSpacing;
+            place = slope = 0f;
+            if (y < BandBottom)
+                return false;
+            if (owner == Owner.Fire)
+            {
+                if (v >= BlueprintLayer + 1f) return false;
+                slope = (FireTo - FireFrom) / (4f * LayerSpacing);
+                float t = v < 23f ? 0f : v - 23f;
+                place = FireFrom + t * LayerSpacing * slope + Column(x, 4) * 0.0012f;
+                return true;
+            }
+            if (owner == Owner.Pawn && v >= 19.7f)
+            {
+                if (v >= PawnLayer + 1f) return false;
+                bool stands = v >= OverheadLayer;
+                float at = Along(NodeAt, NodeTo, (y - LayerAltitude(stands ? PawnLayer : LyingLayer)) / NodeUnit, out slope);
+                slope /= NodeUnit;
+                place = at + (stands
+                    ? (over ? OverStandingFrom : StandingFrom) + Column(x, StandingColumns) * PawnSlot
+                    : (over ? OverLyingFrom : LyingFrom) + Column(x, LyingColumns) * PawnSlot);
+                return true;
+            }
+            if (v >= OverheadLayer)
+                return false;
+            if (owner == Owner.Item && v >= 17.9f)
+            {
+                float t = v < ItemLayer ? 0f : v - ItemLayer;
+                int slot = (depth <= 0 ? 2 : depth == 1 ? 1 : 0) * 2 + Column(x, 2);
+                slope = t < ItemStack ? ItemSlot * 0.95f / ItemStack : 0.0045f / (5f - ItemStack);
+                place = (over ? OverItemsFrom : ItemsFrom)
+                    + (t < ItemStack ? slot * ItemSlot + t * slope : ItemSlots * ItemSlot + (t - ItemStack) * slope);
+                slope /= LayerSpacing;
+                return true;
+            }
+            place = Along(ThingAt, ThingTo, v, out slope);
+            slope /= LayerSpacing;
+            if (v >= BuildingMinLayer && v < ItemLayer)
+                place += Column(x, 4) * ColumnShift;
+            if (over)
+                place *= OverStandingFrom;   // (a thing's building parts under a pawn: none in the game)
+            return true;
+        }
+
+        // ---- plants ----
+
+        /// <summary>How one row's plants are shared out. From the bottom: ground mats (3 columns), tufts of grass, then the plants
+        /// of one picture per cell, each with its snow. A deeper map has less height per row, so it shares one height between a
+        /// plant and its snow first (the same picture outline, printed after it: no stripes), then takes fewer columns.</summary>
         public struct RowPlan
         {
             public float gap;               // between two neighbouring slots
-            public int buildingColumns;
             public bool fineTufts, snowSlot;
             public int plantColumns;
             public int Tufts => fineTufts ? 42 : 12;
         }
 
+        public const int MatSlots = 3;
+
         public static RowPlan Plan(int mapSizeZ)
         {
-            float room = RowStep(mapSizeZ) - 2f * LayerTie;
+            float room = (PlantsTo - PlantsFrom) * RowStep(mapSizeZ);
             int fits = (int)(room / MinGap);
-            var p = new RowPlan { buildingColumns = 4, fineTufts = true, snowSlot = true };
-            int left = fits - (2 * p.buildingColumns - 1) - p.Tufts;
-            if (left >= 32)                       // to about 379 rows
+            var p = new RowPlan { fineTufts = true, snowSlot = true };
+            int left = fits - MatSlots - p.Tufts;
+            if (left >= 2 * MostPlantColumns)   // to about 285 rows
                 left /= 2;
-            else if (left >= 16)                  // to about 461 rows
+            else if (left >= 16)               // to about 440 rows
                 p.snowSlot = false;
             else
             {
                 p.snowSlot = p.fineTufts = false;
-                p.buildingColumns = 1;
-                left = fits - 1 - p.Tufts;        // 12 columns on a map of 1000 rows
+                left = fits - MatSlots - p.Tufts;
             }
             p.plantColumns = left < 1 ? 1 : left > MostPlantColumns ? MostPlantColumns : left;
-            p.gap = room / (2 * p.buildingColumns - 1 + p.Tufts + p.plantColumns * (p.snowSlot ? 2 : 1));
+            p.gap = room / (MatSlots + p.Tufts + p.plantColumns * (p.snowSlot ? 2 : 1));
             return p;
         }
 
@@ -195,16 +294,15 @@ namespace RimMandrake.SouthDrawsFront
         /// pot.</summary>
         public static float PlantAltitude(int layer, int meshes, int cellX, int cellZ, float atX, float atZ, bool snow, int mapSizeZ)
         {
-            float onTop = LayerAltitude(CommonLayer) + PrintOffset(cellZ, mapSizeZ);
-            if (meshes <= 1 && layer < PlantMinLayer)
-                return onTop - 2f * LayerTie + (1 + cellX % 3) * 0.25f * LayerTie;
             RowPlan p = Plan(mapSizeZ);
             int slot;
-            if (meshes > 1)
-                slot = TuftSlot(p, meshes, cellX, atX, atZ);   // its snow shares its height
+            if (meshes <= 1 && layer < PlantMinLayer)
+                slot = Column(cellX, MatSlots);
+            else if (meshes > 1)
+                slot = MatSlots + TuftSlot(p, meshes, cellX, atX, atZ);   // its snow shares its height
             else
-                slot = p.Tufts + cellX % p.plantColumns * (p.snowSlot ? 2 : 1) + (snow && p.snowSlot ? 1 : 0);
-            return onTop + (p.buildingColumns + slot) * p.gap;
+                slot = MatSlots + p.Tufts + cellX % p.plantColumns * (p.snowSlot ? 2 : 1) + (snow && p.snowSlot ? 1 : 0);
+            return RowBase(cellZ, mapSizeZ) + PlantsFrom * RowStep(mapSizeZ) + slot * p.gap;
         }
 
         // The pictures of a tuft stand on a square grid of their cell. South rows of the grid are in front; along the row the slots
@@ -231,65 +329,48 @@ namespace RimMandrake.SouthDrawsFront
         public static float HighestPlant(int cellZ, int mapSizeZ)
         {
             RowPlan p = Plan(mapSizeZ);
-            return LayerAltitude(CommonLayer) + PrintOffset(cellZ, mapSizeZ)
-                + (p.buildingColumns + p.Tufts + p.plantColumns * (p.snowSlot ? 2 : 1) - 1) * p.gap;
+            return RowBase(cellZ, mapSizeZ) + PlantsFrom * RowStep(mapSizeZ)
+                + (MatSlots + p.Tufts + p.plantColumns * (p.snowSlot ? 2 : 1) - 1) * p.gap;
         }
 
-        /// <summary>The altitude a non-plant thing on Building..BuildingOnTop prints and draws at, from its donor
-        /// layer and its footprint's south row (OccupiedRect().minZ). Every such thing joins the common layer, as plants do,
-        /// so a building south of a mast, a tree or another building draws in front of it whatever its own layer and however
-        /// far north its picture reaches (RIMMANDRAKE_ORDER_SLACK_MAST_BEHIND_TALL_SOUTHERN_PICTURES); its donor layer only
-        /// breaks the tie inside one row.</summary>
+        // ---- for other mods and tests ----
+
+        /// <summary>The altitude the body of a thing of this layer draws at, by its foot (OccupiedRect().minZ): the first column's.
+        /// Gimme Some Slack prints half a tie under BuildingAltitude(BuildingOnTop, a wall's row, map depth).</summary>
         public static float BuildingAltitude(int layer, int footMinZ, int mapSizeZ)
         {
-            return LayerAltitude(CommonLayer) + PrintOffset(footMinZ, mapSizeZ) - (CommonLayer - layer) * LayerTie;
+            Asked++;
+            Place(Owner.Thing, LayerAltitude(layer), 0, 0, false, out float place, out _);
+            return RowBase(footMinZ, mapSizeZ) + place * RowStep(mapSizeZ);
         }
 
-        /// <summary>What every quad and every real-time part of such a thing gets added to its vanilla altitude: one
-        /// number per thing, so its own parts keep vanilla's order among themselves.</summary>
-        public static float BuildingLift(int layer, int footMinZ, int mapSizeZ)
-        {
-            return BuildingAltitude(layer, footMinZ, mapSizeZ) - LayerAltitude(layer);
-        }
+        /// <summary>How often BuildingAltitude was asked: a map layer that asked while it was made has placed its own pictures in the
+        /// band, and they are left as they are (Band.LayerFinalizePrefix).</summary>
+        public static int Asked;
 
-        /// <summary>Added to that lift: two buildings of one layer and one row, side by side with pictures wider than their
-        /// footprints, keep apart. Building goes down by its column and BuildingOnTop up, away from what another mod prints
-        /// between them; BuildingBelowTop has no room.</summary>
-        public static float BuildingColumn(int layer, int footMinX, int mapSizeZ)
-        {
-            RowPlan p = Plan(mapSizeZ);
-            float up = footMinX % p.buildingColumns * p.gap;
-            return layer == CommonLayer ? up : layer == BuildingMinLayer ? -up : 0f;
-        }
+        // ---- southern things drawn again over a pawn in the second band ----
 
-        /// <summary>The scale of an animal's own lifts (render nodes and mesh tilt) whose largest is highestNode: at most StackShare of a
-        /// row, never a stretch.</summary>
-        public static float StackScale(float highestNode, int mapSizeZ)
-        {
-            float room = StackShare * RowStep(mapSizeZ);
-            return highestNode <= room ? 1f : room / highestNode;
-        }
+        public const float OverPlantMinRows = 0.5f; // the thing's cell centre must lie at least this far south of the pawn's
 
-        /// <summary>Is a plant whose cell centre is at plantZ far enough south to stand in front of an animal at animalZ?</summary>
+        /// <summary>Is a thing whose cell centre is at plantZ far enough south to stand in front of a pawn at animalZ?</summary>
         public static bool PlantCovers(float plantZ, float animalZ)
         {
             return animalZ - plantZ >= OverPlantMinRows;
         }
 
-        /// <summary>How many copies of southern plants fit one over the other above one animal, MinGap apart.</summary>
+        /// <summary>How many copies fit one over the other above one pawn, MinGap apart.</summary>
         public static int OverPlantLevels(int mapSizeZ)
         {
-            int n = (int)(OverPlantBand * RowStep(mapSizeZ) / MinGap);
+            int n = (int)((CopiesTo - CopiesFrom) * RowStep(mapSizeZ, true) / MinGap);
             return n < 1 ? 1 : n;
         }
 
-        /// <summary>The altitude at which a southern plant is drawn again over an animal whose row's lowest animal draws at rowY
-        /// (its own altitude less PawnColumn): above every node of every animal of that row, under the next row's animals, level 0
-        /// the lowest of OverPlantLevels.</summary>
+        /// <summary>The altitude at which a southern thing is drawn again over a pawn whose row starts at rowY: above every picture
+        /// of every pawn of that row, under the next row's, level 0 the lowest of OverPlantLevels.</summary>
         public static float OverPlantAltitude(float rowY, int level, int mapSizeZ)
         {
-            float row = RowStep(mapSizeZ);
-            return rowY + row * OverPlantFloor + level * (row * OverPlantBand / OverPlantLevels(mapSizeZ));
+            float row = RowStep(mapSizeZ, true);
+            return rowY + row * CopiesFrom + level * (row * (CopiesTo - CopiesFrom) / OverPlantLevels(mapSizeZ));
         }
 
         /// <summary>Where the side [lo, hi] is cut so that a veil given per cell is drawn as smoothly as a map mesh draws it:

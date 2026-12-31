@@ -157,6 +157,23 @@ namespace RimMandrake.Wreckage
             return placed;
         }
 
+        /// <summary>Old scenery of the game: a building of the game or an expansion whose name says Ancient, or a row of alsoLitter, that no row keeps.</summary>
+        public static bool IsAncientLitter(string defName, bool building, bool official, ICollection<string> kept, ICollection<string> also)
+        {
+            if (!building || !official || string.IsNullOrEmpty(defName) || kept.Contains(defName)) return false;
+            return defName.IndexOf("Ancient", StringComparison.Ordinal) >= 0 || also.Contains(defName);
+        }
+
+        // One wreck of ours for eight old things swept from under the open sky, 10 at most; a handful of old things earns none.
+        public const int SweptPerWreck = 8, MostForSwept = 10;
+
+        public static int WrecksForSwept(int sweptOutdoors, float density)
+        {
+            if (sweptOutdoors < SweptPerWreck || density <= 0f) return 0;
+            int n = (int)Math.Round(sweptOutdoors / (float)SweptPerWreck * density);
+            return Math.Max(1, Math.Min(MostForSwept, n));
+        }
+
         /// <summary>A wreck fall may happen on a map that carries one of the required tile mutators (none required = any map).</summary>
         public static bool MapAllowed(bool hasMap, int requiredCount, bool anyRequiredPresent)
         {

@@ -65,6 +65,7 @@ class Index:
         self.full_read = bool(full_read)
         self.rows = {}              # path -> (size, mtime_ns, sha, parsed json text)
         self.dirty = {}             # path -> row, or None = delete
+        self.learned = set()        # paths whose bytes a bulk read of THIS run brought (a full read keeps those)
         self.ok = True              # False: the file could not be used; a run then reads everything
         self.reads = 0
         if disabled:                # a throwaway Mods folder (a selftest's): nothing is read from or written to the file
@@ -134,8 +135,9 @@ class Index:
         return self.scope is None or os.path.abspath(path).startswith(self.scope + os.sep)
 
     def entry(self, path):
-        """The row for path, or None. A full read has no entries."""
-        return None if self.full_read else self.rows.get(os.path.abspath(path))
+        """The row for path, or None. A full read has only the rows that this run itself read in bulk."""
+        path = os.path.abspath(path)
+        return None if self.full_read and path not in self.learned else self.rows.get(path)
 
     def valid(self, entry, size, mtime_ns):
         """An entry stands for a file only when its size AND its time (ns) equal the file's now."""
@@ -143,13 +145,23 @@ class Index:
 
     def _put(self, path, size, mtime_ns, sha=None, parsed=None):
         path = os.path.abspath(path)
-        old = self.rows.get(path)
+        old = (self.dirty if self.full_read else self.rows).get(path)   # a full read inherits only what this run wrote
         if old is not None and old[0] == size and old[1] == mtime_ns:
             sha = sha if sha is not None else old[2]
             parsed = parsed if parsed is not None else old[3]
         row = (size, mtime_ns, sha, parsed)
         self.rows[path] = row
         self.dirty[path] = row
+
+    def knows(self, path, size, mtime_ns):
+        """True when sha() would answer without a read of the file."""
+        e = self.entry(path)
+        return bool(self.valid(e, size, mtime_ns) and e[2])
+
+    def learn(self, path, size, mtime_ns, sha):
+        """Record bytes that a bulk read (deploy_bulk.py) brought from the game file, with the size and time it had."""
+        self._put(path, size, mtime_ns, sha=sha)
+        self.learned.add(os.path.abspath(path))
 
     def sha(self, path, size, mtime_ns):
         """sha256 of a game-side file: from the entry when size and time still match, else read the file
@@ -177,6 +189,7 @@ class Index:
     def drop(self, path):
         path = os.path.abspath(path)
         self.rows.pop(path, None)
+        self.learned.discard(path)
         self.dirty[path] = None
 
     def drop_under(self, root, rels):

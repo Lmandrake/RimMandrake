@@ -1,275 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   AncientJunk_RosterReskin.xml        RIMMANDRAKE_REPLACE_ALL_EARTH_JUNK_WITH_STAR_WARS_WRECKS        GENERATED, do not edit.
-  Source: the `reskins` rows of design/Jawa/worldbuilding/junk/junk_roster.json via gen_junk_roster_cut.py.
+  Source: the `reskins` rows of design/Jawa/worldbuilding/junk/junk_roster.json via gen_junk_roster.py.
 
   Every placed object that reads as twentieth- or twenty-first-century Earth gets a picture of ours, a label and a
   description, in place: its size in cells, its loot and its behaviour stay. Each graphicData is replaced whole
   (Inherit="False"), so the old picture's shadow box, wire joining and draw size go with it. Objects of other authors'
   mods sit in a Conditional, so a list without that mod loads clean.
-  Second part: the first reskin (AncientJunk_StarWarsReskin.xml) changed the pictures and kept the shadow boxes of the
-  cars and tanks, which drew a dark rectangle behind each wreck. They are removed here.
-  Inside the Mod Settings gate "Star Wars junk" (junkReskin, default on), the same switch as the first reskin.
+  Inside the Mod Settings gate "Star Wars junk" (junkReskin, default on).
 -->
 <Patch>
   <Operation Class="RimMandrake.StarWars.Patches.RSW_PatchOperationStarWarsPatchesSetting">
     <setting>junkReskin</setting>
     <match Class="PatchOperationSequence">
       <operations>
-        <!-- AncientATM: a bank machine -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientATM"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientATM"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientATM"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientATM"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientATM</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientATM"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientATM"]/label</xpath>
-            <value><label>dead credit terminal</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientATM"]</xpath>
-            <value><label>dead credit terminal</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientATM"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientATM"]/description</xpath>
-            <value><description>A credit exchange terminal from the days when somebody out here had credits. It was cracked open long ago and every chip is gone. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientATM"]</xpath>
-            <value><description>A credit exchange terminal from the days when somebody out here had credits. It was cracked open long ago and every chip is gone. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientAirConditioner: a window air conditioner -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientAirConditioner"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientAirConditioner</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]/label</xpath>
-            <value><label>broken climate unit</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]</xpath>
-            <value><label>broken climate unit</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]/description</xpath>
-            <value><description>A climate unit that kept some outpost's air fit to breathe. The coolant is gone and the coils were pulled. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientAirConditioner"]</xpath>
-            <value><description>A climate unit that kept some outpost's air fit to breathe. The coolant is gone and the coils were pulled. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientAmmoStack: a 1940s cartridge box with brass -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientAmmoStack"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientAmmoStack"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientAmmoStack"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientAmmoStack"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientAmmoStack</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientArmchair: a twentieth-century armchair -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientArmchair"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientArmchair"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientArmchair"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientArmchair"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientArmchair</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientArmchair"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientArmchair"]/label</xpath>
-            <value><label>wrecked lounge seat</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientArmchair"]</xpath>
-            <value><label>wrecked lounge seat</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientArmchair"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientArmchair"]/description</xpath>
-            <value><description>A moulded seat from a lounge or a ship's cabin. The padding is split and something has nested in it. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientArmchair"]</xpath>
-            <value><description>A moulded seat from a lounge or a ship's cabin. The padding is split and something has nested in it. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientBarrel: a 55-gallon oil drum -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientBarrel"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientBarrel"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientBarrel"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientBarrel"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientBarrel</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientBathtub: a bathtub -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientBathtub"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientBathtub"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientBathtub"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientBathtub"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientBathtub</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,2)</drawSize></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientBathtub"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientBathtub"]/label</xpath>
-            <value><label>cracked soak tub</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientBathtub"]</xpath>
-            <value><label>cracked soak tub</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientBathtub"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientBathtub"]/description</xpath>
-            <value><description>A soak tub from some spaceport inn, from a time when somebody had water to waste. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientBathtub"]</xpath>
-            <value><description>A soak tub from some spaceport inn, from a time when somebody had water to waste. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientCardboardBox: a cardboard box -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientCardboardBox"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientCardboardBox</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]/label</xpath>
-            <value><label>crushed ration case</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]</xpath>
-            <value><label>crushed ration case</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]/description</xpath>
-            <value><description>A thin plastoid case that once held somebody's rations. It is crushed, split and empty. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientCardboardBox"]</xpath>
-            <value><description>A thin plastoid case that once held somebody's rations. It is crushed, split and empty. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientChembarrel: a 55-gallon oil drum -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientChembarrel"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientChembarrel"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientChembarrel"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientChembarrel"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientChembarrel</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientChembarrelPallet: oil drums on a wooden pallet -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientChembarrelPallet"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientChembarrelPallet"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientChembarrelPallet"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientChembarrelPallet"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientChembarrelPallet</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,2)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
         <!-- AncientChemfuelCanister: a jerrycan -->
         <li Class="PatchOperationConditional">
           <xpath>/Defs/ThingDef[defName="AncientChemfuelCanister"]</xpath>
@@ -308,1010 +52,155 @@
             </operations>
           </match>
         </li>
-        <!-- AncientChemtruck: a road tanker -->
+        <!-- AncientExostriderCannon: a piece of the dead exostrider, drawn as a fallen Imperial AT-M6 (2026-12-09). It stands only when the player turns it on (Wreckage, mechanitorRelic) -->
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientChemtruck"]</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]</xpath>
           <match Class="PatchOperationSequence">
             <operations>
               <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientChemtruck"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientChemtruck"]/graphicData</xpath></match>
+                <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/graphicData</xpath>
+                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/graphicData</xpath></match>
               </li>
               <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientChemtruck"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientChemtruck</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,4)</drawSize></graphicData></value>
+                <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]</xpath>
+                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientExostriderCannon</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(3,2)</drawSize></graphicData></value>
               </li>
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientChemtruck"]/label</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/label</xpath>
           <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientChemtruck"]/label</xpath>
-            <value><label>fuel bowser hulk</label></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/label</xpath>
+            <value><label>fallen walker cannon</label></value>
           </match>
           <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientChemtruck"]</xpath>
-            <value><label>fuel bowser hulk</label></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]</xpath>
+            <value><label>fallen walker cannon</label></value>
           </nomatch>
         </li>
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientChemtruck"]/description</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/description</xpath>
           <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientChemtruck"]/description</xpath>
-            <value><description>A repulsor tanker that carried fuel out to ships and settlements. Its holds split long ago and everything in them soaked away; the smell never quite did. Smashing it leaves steel slag.</description></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/description</xpath>
+            <value><description>The back-mounted heavy cannon of a great assault walker, its barrel fused shut by the strike that felled it. Breaking it up yields steel slag.</description></value>
           </match>
           <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientChemtruck"]</xpath>
-            <value><description>A repulsor tanker that carried fuel out to ships and settlements. Its holds split long ago and everything in them soaked away; the smell never quite did. Smashing it leaves steel slag.</description></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]</xpath>
+            <value><description>The back-mounted heavy cannon of a great assault walker, its barrel fused shut by the strike that felled it. Breaking it up yields steel slag.</description></value>
           </nomatch>
         </li>
             </operations>
           </match>
         </li>
-        <!-- AncientCratePallet: plank crates on a wooden pallet -->
+        <!-- AncientExostriderHead: a piece of the dead exostrider, drawn as a fallen Imperial AT-M6 (2026-12-09). It stands only when the player turns it on (Wreckage, mechanitorRelic) -->
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientCratePallet"]</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]</xpath>
           <match Class="PatchOperationSequence">
             <operations>
               <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientCratePallet"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientCratePallet"]/graphicData</xpath></match>
+                <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/graphicData</xpath>
+                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/graphicData</xpath></match>
               </li>
               <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientCratePallet"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientCratePallet</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,2)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientFilingCabinet: an office filing cabinet -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientFilingCabinet</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
+                <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]</xpath>
+                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientExostriderHead</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,2)</drawSize><drawRotated>false</drawRotated></graphicData></value>
               </li>
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]/label</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/label</xpath>
           <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]/label</xpath>
-            <value><label>datacard cabinet</label></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/label</xpath>
+            <value><label>fallen walker head</label></value>
           </match>
           <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]</xpath>
-            <value><label>datacard cabinet</label></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]</xpath>
+            <value><label>fallen walker head</label></value>
           </nomatch>
         </li>
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]/description</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/description</xpath>
           <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]/description</xpath>
-            <value><description>A cabinet of datacard trays: shipping lists, debts, names. Most of the cards are gone and the rest are blank. Breaking it down yields nothing worth taking.</description></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/description</xpath>
+            <value><description>The blasted command head of a great assault walker, its viewports long dark. Breaking it up yields steel slag.</description></value>
           </match>
           <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientFilingCabinet"]</xpath>
-            <value><description>A cabinet of datacard trays: shipping lists, debts, names. Most of the cards are gone and the rest are blank. Breaking it down yields nothing worth taking.</description></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]</xpath>
+            <value><description>The blasted command head of a great assault walker, its viewports long dark. Breaking it up yields steel slag.</description></value>
           </nomatch>
         </li>
             </operations>
           </match>
         </li>
-        <!-- AncientForklift: a warehouse forklift -->
+        <!-- AncientExostriderLeg: a piece of the dead exostrider, drawn as a fallen Imperial AT-M6 (2026-12-09). It stands only when the player turns it on (Wreckage, mechanitorRelic) -->
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientForklift"]</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]</xpath>
           <match Class="PatchOperationSequence">
             <operations>
               <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientForklift"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientForklift"]/graphicData</xpath></match>
+                <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/graphicData</xpath>
+                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/graphicData</xpath></match>
               </li>
               <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientForklift"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientForklift</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,4)</drawSize></graphicData></value>
+                <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]</xpath>
+                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientExostriderLeg</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,1)</drawSize></graphicData></value>
               </li>
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientForklift"]/label</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/label</xpath>
           <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientForklift"]/label</xpath>
-            <value><label>wrecked cargo loader</label></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/label</xpath>
+            <value><label>fallen walker leg</label></value>
           </match>
           <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientForklift"]</xpath>
-            <value><label>wrecked cargo loader</label></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]</xpath>
+            <value><label>fallen walker leg</label></value>
           </nomatch>
         </li>
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientForklift"]/description</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/description</xpath>
           <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientForklift"]/description</xpath>
-            <value><description>A dock loader that spent its life stacking freight, tipped over and left where it broke down. Its power cell is long gone. Smashing it leaves steel slag.</description></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/description</xpath>
+            <value><description>One leg of a great assault walker, snapped where it fell. Breaking it up yields steel slag.</description></value>
           </match>
           <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientForklift"]</xpath>
-            <value><description>A dock loader that spent its life stacking freight, tipped over and left where it broke down. Its power cell is long gone. Smashing it leaves steel slag.</description></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]</xpath>
+            <value><description>One leg of a great assault walker, snapped where it fell. Breaking it up yields steel slag.</description></value>
           </nomatch>
         </li>
             </operations>
           </match>
         </li>
-        <!-- AncientHydrant: a red city fire hydrant -->
+        <!-- AncientExostriderRemains: a piece of the dead exostrider, drawn as a fallen Imperial AT-M6 (2026-12-09). It stands only when the player turns it on (Wreckage, mechanitorRelic) -->
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientHydrant"]</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]</xpath>
           <match Class="PatchOperationSequence">
             <operations>
               <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientHydrant"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientHydrant"]/graphicData</xpath></match>
+                <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/graphicData</xpath>
+                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/graphicData</xpath></match>
               </li>
               <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientHydrant"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientHydrant</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientIndustrialTruck: a lorry -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/CargoSpeederLong</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,4)</drawSize></graphicData></value>
+                <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]</xpath>
+                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientExostriderRemains</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(3,2)</drawSize></graphicData></value>
               </li>
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]/label</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/label</xpath>
           <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]/label</xpath>
-            <value><label>cargo speeder hulk</label></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/label</xpath>
+            <value><label>fallen walker midsection</label></value>
           </match>
           <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]</xpath>
-            <value><label>cargo speeder hulk</label></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]</xpath>
+            <value><label>fallen walker midsection</label></value>
           </nomatch>
         </li>
         <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]/description</xpath>
+          <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/description</xpath>
           <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]/description</xpath>
-            <value><description>A freight hauler that ran cargo between spaceports, dead on its repulsors for generations. The bed is empty, the coils were pulled, and the cab was stripped down to the frame. Smashing it leaves steel slag.</description></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/description</xpath>
+            <value><description>The fused midsection of a great assault walker, brought down long ago by a heavy turbolaser strike. Its armour has run together into one mass. Deep in its guts a transponder still answers; a mechanitor could pull it out. Breaking it up yields steel slag.</description></value>
           </match>
           <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientIndustrialTruck"]</xpath>
-            <value><description>A freight hauler that ran cargo between spaceports, dead on its repulsors for generations. The bed is empty, the coils were pulled, and the cab was stripped down to the frame. Smashing it leaves steel slag.</description></value>
+            <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]</xpath>
+            <value><description>The fused midsection of a great assault walker, brought down long ago by a heavy turbolaser strike. Its armour has run together into one mass. Deep in its guts a transponder still answers; a mechanitor could pull it out. Breaking it up yields steel slag.</description></value>
           </nomatch>
         </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientKitchenSink: a kitchen sink -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientKitchenSink"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientKitchenSink</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]/label</xpath>
-            <value><label>cracked wash basin</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]</xpath>
-            <value><label>cracked wash basin</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]/description</xpath>
-            <value><description>A galley wash basin with its water recycler torn out. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientKitchenSink"]</xpath>
-            <value><description>A galley wash basin with its water recycler torn out. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientLamp: a bare light bulb -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientLamp"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientLamp"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientLamp"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientLamp"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientLamp</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientLamppost: a street lamp -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientLamppost"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientLamppost"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientLamppost"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientLamppost"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientLamppost</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,2)</drawSize></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientLamppost"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientLamppost"]/label</xpath>
-            <value><label>broken light mast</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientLamppost"]</xpath>
-            <value><label>broken light mast</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientLamppost"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientLamppost"]/description</xpath>
-            <value><description>The stump of a light mast from some old landing field. The power line was pulled out for its metal long ago. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientLamppost"]</xpath>
-            <value><description>The stump of a light mast from some old landing field. The power line was pulled out for its metal long ago. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientLargeContainer: a steel sea container of Earth -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientLargeContainer"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientLargeContainer"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientLargeContainer"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientLargeContainer"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientLargeContainer</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(3,5)</drawSize></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientMediumContainer: a steel sea container of Earth -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMediumContainer"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientMediumContainer"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientMediumContainer"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientMediumContainer"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientMediumContainer</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,4)</drawSize></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientMicrowave: a microwave oven -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMicrowave"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientMicrowave"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientMicrowave"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientMicrowave"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientMicrowave</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMicrowave"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientMicrowave"]/label</xpath>
-            <value><label>dead nanowave stove</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientMicrowave"]</xpath>
-            <value><label>dead nanowave stove</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMicrowave"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientMicrowave"]/description</xpath>
-            <value><description>A small galley nanowave stove. The door hangs open and the emitter is gone. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientMicrowave"]</xpath>
-            <value><description>A small galley nanowave stove. The door hangs open and the emitter is gone. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientMilitaryCrate: an army crate with a white United States star -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMilitaryCrate"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientMilitaryCrate"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientMilitaryCrate"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientMilitaryCrate"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientMilitaryCrate</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientMilitaryGeneratorSmall: an army petrol generator with a white star -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMilitaryGeneratorSmall"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientMilitaryGeneratorSmall"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientMilitaryGeneratorSmall"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientMilitaryGeneratorSmall"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientMilitaryGeneratorSmall</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientOpenContainer: a steel sea container of Earth; 84 of them lie in the start yard -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientOpenContainer"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientOpenContainer"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientOpenContainer"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientOpenContainer"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientOpenContainer</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(4,2)</drawSize></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientOven: a kitchen oven -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientOven"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientOven"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientOven"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientOven"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientOven</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientOven"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientOven"]/label</xpath>
-            <value><label>dead thermal cooker</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientOven"]</xpath>
-            <value><label>dead thermal cooker</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientOven"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientOven"]/description</xpath>
-            <value><description>A galley cooker, scorched inside and cold for generations. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientOven"]</xpath>
-            <value><description>A galley cooker, scorched inside and cold for generations. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientPostbox: a red letter box -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientPostbox"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientPostbox"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientPostbox"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientPostbox"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientPostbox</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientPostbox"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientPostbox"]/label</xpath>
-            <value><label>dead comm pillar</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientPostbox"]</xpath>
-            <value><label>dead comm pillar</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientPostbox"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientPostbox"]/description</xpath>
-            <value><description>A public comm pillar, where travellers once left messages for each other. It answers nobody now. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientPostbox"]</xpath>
-            <value><description>A public comm pillar, where travellers once left messages for each other. It answers nobody now. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientRazorWire: concertina barbed wire; it was a linked picture, ours is a tangle that needs no joining -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRazorWire"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientRazorWire"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientRazorWire"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientRazorWire"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientRazorWire</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientRefrigerator: a kitchen refrigerator -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientRefrigerator"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientRefrigerator</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]/label</xpath>
-            <value><label>dead cold locker</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]</xpath>
-            <value><label>dead cold locker</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]/description</xpath>
-            <value><description>A cold locker that kept somebody's food and blue milk. The coolant leaked out long ago, and nobody should open the door. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientRefrigerator"]</xpath>
-            <value><description>A cold locker that kept somebody's food and blue milk. The coolant leaked out long ago, and nobody should open the door. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientShoppingCart: a supermarket trolley -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientShoppingCart"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientShoppingCart</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]/label</xpath>
-            <value><label>dead luggage sled</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]</xpath>
-            <value><label>dead luggage sled</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]/description</xpath>
-            <value><description>A porter's hand sled from some busy spaceport, its repulsors burnt out and its frame bent. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientShoppingCart"]</xpath>
-            <value><description>A porter's hand sled from some busy spaceport, its repulsors burnt out and its frame bent. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientShower: a bathroom shower -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientShower"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientShower"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientShower"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientShower"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientShower</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientShower"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientShower"]/label</xpath>
-            <value><label>cracked sonic shower</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientShower"]</xpath>
-            <value><label>cracked sonic shower</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientShower"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientShower"]/description</xpath>
-            <value><description>A sonic shower stall. The emitters are cracked and the grate is full of sand. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientShower"]</xpath>
-            <value><description>A sonic shower stall. The emitters are cracked and the grate is full of sand. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientSmallContainer: a steel sea container of Earth -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientSmallContainer"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientSmallContainer"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientSmallContainer"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientSmallContainer"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientSmallContainer</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(2,2)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientStove: a kitchen stove -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientStove"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientStove"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientStove"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientStove"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientStove</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientStove"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientStove"]/label</xpath>
-            <value><label>rusted heating coil</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientStove"]</xpath>
-            <value><label>rusted heating coil</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientStove"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientStove"]/description</xpath>
-            <value><description>A homestead cooktop with its heating coils rusted through. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientStove"]</xpath>
-            <value><description>A homestead cooktop with its heating coils rusted through. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientTV: a television set -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTV"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientTV"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientTV"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientTV"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientTV</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTV"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTV"]/label</xpath>
-            <value><label>smashed holoviewer</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTV"]</xpath>
-            <value><label>smashed holoviewer</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTV"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTV"]/description</xpath>
-            <value><description>A holonet viewer for the home. The lens is smashed and the power lead was cut off for its wire. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTV"]</xpath>
-            <value><description>A holonet viewer for the home. The lens is smashed and the power lead was cut off for its wire. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientTableStoveElectric: a domestic electric cooker -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientTableStoveElectric</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(3,1)</drawSize></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/label</xpath>
-            <value><label>wrecked galley counter</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]</xpath>
-            <value><label>wrecked galley counter</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/description</xpath>
-            <value><description>The galley counter of a ship or a cantina, stripped of every part that still worked. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]</xpath>
-            <value><description>The galley counter of a ship or a cantina, stripped of every part that still worked. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/castEdgeShadows</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]/castEdgeShadows</xpath>
-            <value><castEdgeShadows>false</castEdgeShadows></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableStoveElectric"]</xpath>
-            <value><castEdgeShadows>false</castEdgeShadows></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientTableTailorElectric: an electric sewing machine table -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientTableTailorElectric</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(3,1)</drawSize></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/label</xpath>
-            <value><label>dead garment fabricator</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]</xpath>
-            <value><label>dead garment fabricator</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/description</xpath>
-            <value><description>A garment fabricator with its needle arm seized over the last robe it never finished. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]</xpath>
-            <value><description>A garment fabricator with its needle arm seized over the last robe it never finished. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/castEdgeShadows</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]/castEdgeShadows</xpath>
-            <value><castEdgeShadows>false</castEdgeShadows></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorElectric"]</xpath>
-            <value><castEdgeShadows>false</castEdgeShadows></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientTableTailorHand: a sewing table -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientTableTailorHand</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(3,1)</drawSize></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/label</xpath>
-            <value><label>old robe-maker's bench</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]</xpath>
-            <value><label>old robe-maker's bench</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/description</xpath>
-            <value><description>A robe-maker's bench with a broken hand loom and a few rags of brown cloth. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]</xpath>
-            <value><description>A robe-maker's bench with a broken hand loom and a few rags of brown cloth. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/castEdgeShadows</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]/castEdgeShadows</xpath>
-            <value><castEdgeShadows>false</castEdgeShadows></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientTableTailorHand"]</xpath>
-            <value><castEdgeShadows>false</castEdgeShadows></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientToilet: a water closet -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientToilet"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientToilet"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientToilet"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientToilet"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientToilet</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientToilet"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientToilet"]/label</xpath>
-            <value><label>broken refresher seat</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientToilet"]</xpath>
-            <value><label>broken refresher seat</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientToilet"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientToilet"]/description</xpath>
-            <value><description>A refresher unit. The recycler was pulled out of it long ago, which was brave of somebody. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientToilet"]</xpath>
-            <value><description>A refresher unit. The recycler was pulled out of it long ago, which was brave of somebody. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientVendingMachine: a vending machine -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientVendingMachine"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientVendingMachine</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]/label</xpath>
-            <value><label>looted food dispenser</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]</xpath>
-            <value><label>looted food dispenser</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]/description</xpath>
-            <value><description>A food and drink dispenser. Every hatch has been forced and every ration is gone. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientVendingMachine"]</xpath>
-            <value><description>A food and drink dispenser. Every hatch has been forced and every ration is gone. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientWashingMachine: a washing machine -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWashingMachine"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientWashingMachine</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]/label</xpath>
-            <value><label>dead garment cleaner</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]</xpath>
-            <value><label>dead garment cleaner</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]/description</xpath>
-            <value><description>A garment cleaner with its drum seized. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientWashingMachine"]</xpath>
-            <value><description>A garment cleaner with its drum seized. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientWindTurbineBody: a wind turbine -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientWindTurbineBody</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(5,2)</drawSize></graphicData></value>
-              </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]/label</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]/label</xpath>
-            <value><label>fallen vaporator tower</label></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]</xpath>
-            <value><label>fallen vaporator tower</label></value>
-          </nomatch>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]/description</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]/description</xpath>
-            <value><description>A moisture vaporator tower, toppled off its footing. The condensers were stripped the day it fell. Breaking it down yields nothing worth taking.</description></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[defName="AncientWindTurbineBody"]</xpath>
-            <value><description>A moisture vaporator tower, toppled off its footing. The condensers were stripped the day it fell. Breaking it down yields nothing worth taking.</description></value>
-          </nomatch>
-        </li>
-            </operations>
-          </match>
-        </li>
-        <!-- AncientWoodenCrate: a nailed plank crate -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]</xpath>
-          <match Class="PatchOperationSequence">
-            <operations>
-              <li Class="PatchOperationConditional">
-                <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]/graphicData</xpath>
-                <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]/graphicData</xpath></match>
-              </li>
-              <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="AncientWoodenCrate"]</xpath>
-                <value><graphicData Inherit="False"><texPath>Things/Building/Ruins/RSW_Junk/AncientWoodenCrate</texPath><graphicClass>Graphic_Random</graphicClass><drawSize>(1,1)</drawSize><drawRotated>false</drawRotated></graphicData></value>
-              </li>
             </operations>
           </match>
         </li>
@@ -2510,119 +1399,6 @@
         </li>
             </operations>
           </match>
-        </li>
-        <!-- the shadow boxes of the pictures that the first reskin replaced -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientAPC"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientAPC"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientDropshipEngine"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientDropshipEngine"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientGiantWheel"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientGiantWheel"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientJetEngine"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientJetEngine"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientLargeRustedEngineBlock"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientLargeRustedEngineBlock"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMegaCannonBarrel"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientMegaCannonBarrel"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMegaCannonTripod"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientMegaCannonTripod"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientMiniWarwalkerRemains"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientMiniWarwalkerRemains"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientPodCar"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientPodCar"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRustedCar"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientRustedCar"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRustedCarFrame"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientRustedCarFrame"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRustedDropship"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientRustedDropship"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRustedEngineBlock"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientRustedEngineBlock"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRustedJeep"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientRustedJeep"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientRustedTruck"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientRustedTruck"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTank"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientTank"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientTankTrap"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientTankTrap"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWarspiderRemains"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWarspiderRemains"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWarwalkerClaw"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWarwalkerClaw"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWarwalkerFoot"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWarwalkerFoot"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWarwalkerLeg"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWarwalkerLeg"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWarwalkerShell"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWarwalkerShell"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWarwalkerTorso"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWarwalkerTorso"]/graphicData/shadowData</xpath></match>
-        </li>
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[defName="AncientWheel"]/graphicData/shadowData</xpath>
-          <match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[defName="AncientWheel"]/graphicData/shadowData</xpath></match>
         </li>
       </operations>
     </match>

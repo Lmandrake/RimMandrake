@@ -381,6 +381,18 @@ class JobError(ValueError):
     """A job file is malformed — never silently coerced, always refused."""
 
 
+def is_sheet(job: dict) -> bool:
+    """The drawing is a sheet of several pictures that a tool cuts apart; it never stands on the map as one picture. Its
+    filer says so in `no_subject`, which then begins with "a sheet of". `no_subject` alone does not say it: a builder's wish
+    for a thing that has no def yet carries it too, and that thing stands on the map."""
+    return bool(_re.match(r"\s*a sheet of\b", str(job.get("no_subject") or ""), _re.I))
+
+
+def new_outline(job: dict) -> bool:
+    """The order changes the reference into something of another outline: a heap of the one bottle, a slimmer tree."""
+    return job.get("outline") == "new" and bool(job.get("reference"))
+
+
 def load_job(path: Path) -> dict:
     """Load and validate a job file — VALUE shapes, not just key presence.
 
@@ -459,6 +471,8 @@ def load_job(path: Path) -> dict:
     # ART_SUBJECT_RESOLVER_1: binding fields are optional here (jobs filed before
     # 2026-10-04 carry none; fill_queue is where a missing target is refused),
     # but when present their SHAPE is checked like every other field.
+    if job.get("outline") not in (None, "new"):
+        raise JobError(f"{path}: 'outline' is \"new\" or absent, got {job['outline']!r}")
     for k in ("target_def", "target_texpath", "target_canon", "no_subject", "install_to"):
         v = job.get(k)
         if v is not None and (not isinstance(v, str) or not v.strip()):

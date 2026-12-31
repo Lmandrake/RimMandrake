@@ -36,7 +36,6 @@
   <ItemGroup>
     <Compile Include="RSW_StarWarsPatchesSettings.cs" />
     <Compile Include="RSW_PatchOperationStarWarsPatchesSetting.cs" />
-    <Compile Include="RSW_JunkReskinProof.cs" />
   </ItemGroup>
 
   <ItemGroup>

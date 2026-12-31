@@ -93,9 +93,10 @@ namespace RimMandrake.Biomes
             return RM_KnownPlacesKernel.StillGives(portal != null, portal != null && (bool)beenEntered.GetValue(portal), hack != null, hack != null && hack.IsHacked);
         }
 
-        // the wrecks of the game's own dumping grounds: no door, nothing that links to its neighbours (a wall, a fence, wire), and nothing that somebody owns
+        // the wrecks of a dumping ground, ours or the base game's (which our maps no longer show): no door, nothing that links to its neighbours (a wall, a fence, wire), and nothing that somebody owns
         static bool IsJunk(Thing t) => t.def.category == ThingCategory.Building && t.Faction == null && t.def.building != null && t.def.building.IsDeconstructible
-                                       && !t.def.building.isNaturalRock && !t.def.IsDoor && !(t.def.graphicData != null && t.def.graphicData.Linked) && t.def.defName.StartsWith("Ancient");
+                                       && !t.def.building.isNaturalRock && !t.def.IsDoor && !(t.def.graphicData != null && t.def.graphicData.Linked) 
+                                       && (t.def.defName.Contains("Wreck") || t.def.defName.StartsWith("Ancient"));
 
         static double Worth(RM_Way way, string name) => way == RM_Way.Goods ? DefDatabase<ThingDef>.GetNamedSilentFail(name)?.BaseMarketValue ?? 0.0 : 1.0;
 

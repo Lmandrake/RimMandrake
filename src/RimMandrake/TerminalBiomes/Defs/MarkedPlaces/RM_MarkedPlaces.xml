@@ -11,7 +11,7 @@
     <defName>RM_Mark_LaunchSite</defName>
     <label>launch site</label>
     <description>Old launch pads with pods that still fly.</description>
-    <sign>OldWorks</sign><order>10</order><famous>true</famous>
+    <sign>OldWorks</sign><picture>World/RM_Marks/LaunchSite</picture><order>10</order><famous>true</famous>
     <mutators><li>AncientLaunchSite</li></mutators>
     <landmarks><li>AncientLaunchSite</li></landmarks>
     <gifts><li><way>Things</way><things><li>AncientTransportPod</li></things><leftAtMost>0.2</leftAtMost></li></gifts>
@@ -21,7 +21,7 @@
     <defName>RM_Mark_OldVault</defName>
     <label>old vault</label>
     <description>A sealed store of old goods. Its guns may still work.</description>
-    <sign>OldWorks</sign><order>30</order>
+    <sign>OldWorks</sign><picture>World/RM_Marks/OldVault</picture><order>30</order>
     <mutators><li>AncientWarehouse</li><li>Stockpile</li></mutators>
     <landmarks><li>AncientWarehouse</li></landmarks>
     <gifts>
@@ -34,7 +34,7 @@
     <defName>RM_Mark_OldGarrison</defName>
     <label>old garrison</label>
     <description>An old fort with weapons and armor, working turrets, and whatever sleeps inside.</description>
-    <sign>OldWorks</sign><order>31</order>
+    <sign>OldWorks</sign><picture>World/RM_Marks/OldGarrison</picture><order>31</order>
     <mutators><li>AncientGarrison</li></mutators>
     <landmarks><li>AncientGarrison</li></landmarks>
     <gifts><li><way>Goods</way><leftAtMost>0.2</leftAtMost></li></gifts>
@@ -44,7 +44,7 @@
     <defName>RM_Mark_FuelWorks</defName>
     <label>fuel works</label>
     <description>An old refinery with fuel in bulk, and its guards. Fuel burns.</description>
-    <sign>OldWorks</sign><order>32</order>
+    <sign>OldWorks</sign><picture>World/RM_Marks/FuelWorks</picture><order>32</order>
     <mutators><li>AncientChemfuelRefinery</li></mutators>
     <landmarks><li>AncientChemfuelRefinery</li></landmarks>
     <gifts><li><way>Goods</way><leftAtMost>0.2</leftAtMost></li></gifts>
@@ -54,7 +54,7 @@
     <defName>RM_Mark_OldHarbor</defName>
     <label>old harbor</label>
     <description>A dead port with salvage and a sheltered beach.</description>
-    <sign>OldWorks</sign><order>33</order>
+    <sign>OldWorks</sign><picture>World/RM_Marks/OldHarbor</picture><order>33</order>
     <mutators><li>Harbor</li></mutators>
     <landmarks><li>Harbor</li><li>RM_Landmark_IslandHarbor</li></landmarks>
     <gifts><li><way>Junk</way><leftAtMost>0.25</leftAtMost></li></gifts>
@@ -65,7 +65,7 @@
     <defName>RM_Mark_OldQuarry</defName>
     <label>old quarry</label>
     <description>A worked mountain with much ore, dead machines, a cave for cover, and old charges that still go off.</description>
-    <sign>OldWorks</sign><order>34</order>
+    <sign>OldWorks</sign><picture>World/RM_Marks/OldQuarry</picture><order>34</order>
     <mutators><li>AncientQuarry</li></mutators>
     <landmarks><li>AncientQuarry</li></landmarks>
     <gifts><li><way>Ore</way><leftAtMost>0.5</leftAtMost></li></gifts>
@@ -75,7 +75,7 @@
     <defName>RM_Mark_Uplink</defName>
     <label>uplink</label>
     <description>An old mast that talks to orbit. Hacked, it shows a hidden place up there.</description>
-    <sign>OldWorks</sign><order>40</order>
+    <sign>OldWorks</sign><picture>World/RM_Marks/Uplink</picture><order>40</order>
     <mutators><li>AncientUplink</li></mutators>
     <landmarks><li>RM_Landmark_Uplink</li></landmarks>
     <gifts><li><way>Things</way><things><li>AncientUplink</li></things><leftAtMost>0</leftAtMost></li></gifts>
@@ -85,7 +85,7 @@
     <defName>RM_Mark_JunkField</defName>
     <label>junk field</label>
     <description>A dumping ground far from any town, with much junk to strip.</description>
-    <sign>OldWorks</sign><order>41</order>
+    <sign>OldWorks</sign><picture>World/RM_Marks/JunkField</picture><order>41</order>
     <mutators><li>Junkyard</li></mutators>
     <landmarks><li>RM_Landmark_JunkField</li></landmarks>
     <gifts><li><way>Junk</way><leftAtMost>0.25</leftAtMost></li></gifts>
@@ -95,10 +95,18 @@
     <defName>RM_Mark_Ruins</defName>
     <label>ruins</label>
     <description>A dead town with walls, small finds, and whatever moved in.</description>
-    <sign>OldWorks</sign><order>42</order>
+    <sign>OldWorks</sign><picture>World/RM_Marks/Ruins</picture><order>42</order>
     <mutators><li>AncientRuins</li><li>AncientRuins_Frozen</li><li>AbandonedColonyTribal</li><li>AbandonedColonyOutlander</li><li>AncientInfestedSettlement</li></mutators>
     <landmarks><li>Ruins</li><li>FrozenRuins</li><li>AbandonedColonyTribal</li><li>AbandonedColonyOutlander</li><li>AncientInfestedSettlement</li></landmarks>
     <gifts><li><way>Goods</way><leftAtMost>0.2</leftAtMost></li></gifts>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
+  <!-- a place that a great weapon destroyed. No def here is one: the mod that has such a place says so with RM_MarkedAs -->
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_GlassedCrater</defName>
+    <label>glassed crater</label>
+    <description>A town stood here until one great blast. Its ground is glass, and the stumps of its domes ring the rim.</description>
+    <sign>Land</sign><picture>World/RM_Marks/GlassedCrater</picture><order>5</order><famous>true</famous><neverSpent>true</neverSpent>
   </RimMandrake.Biomes.RM_MarkKindDef>
 
   <!-- ===== the old vents: before the ruin that each of them stands in ===== -->
@@ -106,7 +114,7 @@
     <defName>RM_Mark_OldVent</defName>
     <label>old vent</label>
     <description>A ruin whose old machine still breathes, for days at a time.</description>
-    <sign>Vent</sign><order>35</order><saysWhich>true</saysWhich><neverSpent>true</neverSpent>
+    <sign>Vent</sign><picture>World/RM_Marks/OldVent</picture><order>35</order><saysWhich>true</saysWhich><neverSpent>true</neverSpent>
     <mutators><li>AncientSmokeVent</li><li>AncientToxVent</li><li>AncientHeatVent</li></mutators>
     <landmarks><li>AncientSmokeVent</li><li>AncientToxVent</li><li>AncientHeatVent</li></landmarks>
   </RimMandrake.Biomes.RM_MarkKindDef>
@@ -116,7 +124,7 @@
     <defName>RM_Mark_Oasis</defName>
     <label>oasis</label>
     <description>Water and green in dry land, food, shade, and animals that come to drink.</description>
-    <sign>Oasis</sign><order>20</order><famous>true</famous><neverSpent>true</neverSpent>
+    <sign>Oasis</sign><picture>World/RM_Marks/Oasis</picture><order>20</order><famous>true</famous><neverSpent>true</neverSpent>
     <mutators><li>Oasis</li></mutators>
     <landmarks><li>Oasis</li></landmarks>
   </RimMandrake.Biomes.RM_MarkKindDef>
@@ -126,7 +134,7 @@
     <defName>RM_Mark_GiantBones</defName>
     <label>giant bones</label>
     <description>Skeletons of giant beasts, good for bone and good to steer by.</description>
-    <sign>Land</sign><order>15</order><famous>true</famous>
+    <sign>Land</sign><picture>World/RM_Marks/GiantBones</picture><order>15</order><famous>true</famous>
     <mutators><li>RM_GiantFossils</li></mutators>
     <landmarks><li>RM_Landmark_GiantBones</li></landmarks>
     <gifts>
@@ -142,7 +150,7 @@
     <defName>RM_Mark_GreatCavern</defName>
     <label>great cavern</label>
     <description>A mountain hollowed through: shade, cover from the sky, and what lives in the dark.</description>
-    <sign>Land</sign><order>50</order><neverSpent>true</neverSpent>
+    <sign>Land</sign><picture>World/RM_Marks/GreatCavern</picture><ofItsLand>0.55</ofItsLand><order>50</order><neverSpent>true</neverSpent>
     <mutators><li>Cavern</li></mutators>
     <landmarks><li>Cavern</li></landmarks>
   </RimMandrake.Biomes.RM_MarkKindDef>
@@ -151,7 +159,7 @@
     <defName>RM_Mark_RichLode</defName>
     <label>rich lode</label>
     <description>High ground with far more ore than usual.</description>
-    <sign>Land</sign><order>51</order>
+    <sign>Land</sign><picture>World/RM_Marks/RichLode</picture><order>51</order>
     <mutators><li>MineralRich</li><li>VEE_DeepOreRich</li></mutators>
     <landmarks><li>RM_Landmark_RichLode</li></landmarks>
     <gifts><li><way>Ore</way><leftAtMost>0.5</leftAtMost></li></gifts>

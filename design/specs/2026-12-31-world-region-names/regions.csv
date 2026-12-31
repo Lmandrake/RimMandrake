@@ -3,9 +3,9 @@ The Scald,sea,1,biome:TheScald,"Kept: his name for the boiling sea in the crater
 Twilight Sea,sea,1,biome:TwilightSea,"Kept: the dark, rich sea on the evening edge of the day.",lore
 Grey Sea,sea,1,biome:GreySea,"Kept: the salt sea with no way out, shrinking on the morning edge.",lore
 The Chill,sea,2,biome:TheChill,"Kept: the sea of fuel at the middle of the night, where nothing burns.",lore
-Cloudthief,summit,3,ring:16640:2,"Kept: the one peak tall enough to take the wet out of the high wind; Warthorn drinks what it steals.",lore
+Cloudthief,summit,3,ring:16640:2,Kept: the one peak tall enough to take the wet out of the high wind; Warthorn drinks what it steals.,lore
 Rust Cathedral,land,2,biome:RustCathedral,"Kept: the works of the old mind under the sun, still at war with itself.",lore
-The Scorch,land,2,biome:Warscar,"Kept: the broken arcs round the Cathedral where an army died and poisoned the ground.",lore
+The Scorch,land,2,biome:Warscar,Kept: the broken arcs round the Cathedral where an army died and poisoned the ground.,lore
 The Forge,range,3,biome:TheForge,"Kept: the makers drilled the ring where the strike had cracked it, and their works stand there.",lore
 Cratercrown,range,2,near:TheScald:7 & biome:Contagion,"Kept: the rim that the strike raised round the Scald, under its red lid; its crest cannot be crossed.",lore
 Cratercrown,,,near:TheScald:7 & hills:>=4,,
@@ -14,45 +14,44 @@ Fever Wood,wood,2,biome:FeverWood|Miasma|Greentide|Pyrelands & lat:12..42 & lon:
 Hushwood,wood,2,biome:Greentide|Webwork & lat:-40..-12 & lon:-45..-10,"The webs carry every sound to their makers, so the carters go through without a word.",new
 Dew Horn,range,2,biome:FloodedCanyon|Contagion|WeepingStones & lon:-74..-48 & lat:-35..32,"Kept: the broken spurs that the strike threw outward, where fog catches and canyons flood.",lore
 Dew Horn,,,hills:>=4 & lon:-74..-48 & lat:-35..32,,
-Dew Belt,land,2,lon:-90..-52 & lat:-24..24 & arc:48..92,"Kept: the long low land toward the Twilight Sea where cool air makes fog and the moisture farmers live.",lore
-The Anvil,sand,2,arc:0..20,"Kept: the flat-topped plateau straight under the sun.",lore
+Dew Belt,land,2,lon:-90..-52 & lat:-24..24 & arc:48..92,Kept: the long low land toward the Twilight Sea where cool air makes fog and the moisture farmers live.,lore
+The Anvil,sand,2,arc:0..20,Kept: the flat-topped plateau straight under the sun.,lore
 Pyrelands,sand,2,biome:Pyrelands,"Kept: the grass that has burned since the makers planted it, and burns again every few days.",lore
 Ashfall Range,range,2,biome:FloodedCanyon|LeaningScrub|Miasma & lon:54..74 & lat:-27..27,"Kept: the high ground over the Ashfall coast, the tallest that no fire made.",kept
 Ashfall Range,,,hills:>=3 & lon:54..72 & lat:-27..27 & arc:54..72,,
-Fall Line,sand,1,biome:Stillsand|LongShade & arc:42..66 & lat:-17..17 & lon:0..90,"Kept: the belt where wrecks still come down, the one harvest that sows itself.",lore
-Dune Sea,sand,1,biome:Stillsand & arc:20..42,"Kept: the ridged sand round the Anvil, the open middle of the day.",lore
+Fall Line,sand,1,"lane:36,0>0,56:11 & arc:0..90 & lon:-40..72 & biome:Stillsand|LongShade|LeaningScrub|Wastes","Kept: the broad lane over the middle of the day where wrecks come down from orbit, the one harvest that sows itself.",lore
+Dune Sea,sand,1,biome:Stillsand & arc:20..42,"Kept: the ridged sand between the Anvil and the Fall Line, the open middle of the day.",lore
 Dune Sea,,,arc:20..42 & lon:-10..90,,
-The Glare,sand,1,biome:Stillsand & lat:0..90,"Nine days by cart with no hill; the drivers wear two hoods and still see sand in their sleep.",kept
-The Kiln,sand,1,biome:Stillsand & lat:-90..0,"Kept: a Hutt city stood here until one cargo went off; the sand is still baked.",lore
+The Glare,sand,1,biome:Stillsand & lat:0..90,Nine days by cart with no hill; the drivers wear two hoods and still see sand in their sleep.,kept
+The Kiln,sand,1,biome:Stillsand & lat:-90..0,Kept: a Hutt city stood here until one cargo went off; the sand is still baked.,lore
 The Salt,land,2,lon:70..92 & lat:0..34 & arc:0..92,"Kept: the shore that the Grey Sea left behind, white flats and nobody's law.",lore
-Little Thunder,land,3,biome:Cauldron & lat:25..50 & lon:80..100,"The same angry sky as at the pole, a tenth the size and just as dry.",new
-The Welcome,land,2,biome:GelatinousSlime & lat:60..90,"It feeds a stranger for a week, and after that the stranger is part of it.",new
-Stuck Coast,land,2,biome:GelatinousSlime|Wastes|TheSump|Cauldron & lat:25..65 & lon:-105..-70,"Slime on one side and tar on the other; a cart that stops here stays.",new
-Borrowed Shade,land,2,biome:LongShade|LeaningScrub & lat:20..90 & lon:-110..0,"Every shadow here has an owner, and the clan pays to sit in one.",new
-Dry Marches,land,2,biome:LongShade|Cauldron & lat:20..90 & lon:0..110,"A march is a day between wells, and here the count is long.",kept
-The Dashes,land,2,biome:LongShade|LeaningScrub|Wastes & lat:-90..-20 & lon:-110..-10,"Shade to shade at a run; the stretches between are counted in breaths.",new
-Always Suppertime,land,2,biome:LongShade & lat:-90..-20 & lon:-10..110,"It is the hour before dark here for ever, and the cooks never know when to start.",new
-Hoodsnatch,land,2,biome:LeaningScrub|Cauldron & lat:-72..-15 & lon:60..110,"The wind takes a hood a day off every cart, and the grass points where it went.",new
-No Refills,land,3,biome:Wastes & lat:-40..-15 & lon:55..80,"Water runs in and never out, and what is left nobody can drink.",new
-Dry Thunder,land,2,biome:Wastes|Cauldron|GelatinousSlime & lat:-90..-60,"The sky shouts all day over the pole and never drops a cup of rain.",new
-Sourwater,land,2,biome:Cauldron|TheSump|Abyss & lat:-45..12 & lon:-112..-85,"The pools look clean and eat the bucket.",new
-Cold Shoulder,range,2,hills:>=4 & lat:10..55 & lon:145..-170,"The crust shrank in the dark and pushed this up; nothing on it is glad of company.",new
-Lantern Deeps,dark,3,ring:6006:4,"Kept: the ground over the lit caverns; the way down is a mouth and a cable.",lore
-Ammonia Flats,dark,2,biome:Umbra & lat:-6..34 & lon:140..-172 & hills:<=3,"Kept: the level floor of the Umbra where the ammonia lies in pools.",lore
-Auroral Umbra,dark,1,biome:Umbra,"Kept: his name for the black ice under the light that never stops.",lore
-Tiptoe Blue,ice,2,biome:BlueDesert & lat:10..70,"Old machines sleep under the blue, and nobody here stamps his feet.",new
-The Slow Dig,ice,2,biome:BlueDesert & lat:-90..-30,"Blue ice pays well and goes off under a hot drill, so a week of work takes a season.",new
-Cold Hands,ice,2,biome:BlueDesert,"The pickmen work without heaters here and count their fingers at night.",new
-The Good Dark,dark,2,biome:Abyss & lon:85..125 & lat:-45..5,"A ship that sets down here is not found; the clans argue whether that is good.",new
-Nightspill,ice,1,lon:-130..-98 & lat:-26..14 & arc:95..140,"Kept: the tongue of cold that reaches onto the day side beside the Twilight Sea.",lore
-Sunreach,ice,1,lon:95..132 & lat:-32..12,"Kept: the gulf of warmth that reaches into the night on the Grey side.",lore
-Lampless,dark,2,biome:Abyss & lat:-90..-55,"Oil burns here and lights nothing past the hand that holds it.",new
-Dark Tide,dark,2,biome:Abyss & lat:40..90,"The dark comes in and goes out like water, and camps are pitched on its high ground.",new
-The Wrinkles,ice,2,biome:SleepingIce & lon:90..180 & lat:12..90,"The crust shrank in the cold and folded like an old tarp; each fold is a day to go round.",new
-The Quick Road,ice,2,biome:SleepingIce & lon:90..180 & lat:-90..12,"Flat ice from the Sunreach to the south: two sleeps to cross, and nobody has ever built on it.",new
-Twilight Crags,ice,2,biome:SleepingIce|TheRot|Abyss & lon:-128..-100 & lat:14..50,"Kept: the narrow ridges on the cold side of the Twilight Sea.",kept
-Thin Places,ice,1,biome:SleepingIce & lon:-180..-90,"The ice is a road until it opens; the drivers know the thin places by their colour, mostly.",new
-Frostcaps,wood,2,biome:TheRot & lat:35..90 & lon:150..-90,"Kept: the mushroom caps of the far north wear frost and still grow.",kept
+Far Thunder,land,3,biome:Cauldron & lat:25..50 & lon:80..100,A patch of storm country far from the pole; its thunder is heard across the Salt long before the cloud is seen.,new
+The Swallowing,land,2,biome:GelatinousSlime & lat:60..90,Slime covers the ground from edge to edge and slowly takes in whatever stands still on it.,new
+Mire Coast,land,2,biome:GelatinousSlime|Wastes|TheSump|Cauldron & lat:25..65 & lon:-105..-70,"Slime, tar and salt mud along the north of the Twilight Sea, a shore that holds a wheel or a foot fast.",new
+The Long Shadows,land,2,biome:LongShade|LeaningScrub & lat:20..90 & lon:-110..0,"The sun is low here, and every rock throws a shadow many times its own height.",new
+The Parch,land,2,biome:LongShade|Cauldron & lat:20..90 & lon:0..110,"Hard cracked ground between the sand and the northern slime, where the wells stand a day apart and many are dry.",new
+Shadowrake,land,2,biome:LongShade|LeaningScrub|Wastes & lat:-90..-20 & lon:-110..-10,"Long shadows of rock lie across the ground like the teeth of a rake, with burning light between them.",new
+Lastlight,land,2,biome:LongShade & lat:-90..-20 & lon:-10..110,"The southern shade where the sun stands low for ever, the last warm light before the pole.",new
+Windscour,land,2,biome:LeaningScrub|Cauldron & lat:-72..-15 & lon:60..110,The wind out of the night never drops; it bends the scrub to the ground and strips the soil to stone.,new
+The Dregs,land,3,biome:Wastes & lat:-40..-15 & lon:55..80,"Salt flats at the bottom of the land, where the last water ran in and dried and left its poison behind.",new
+Dry Thunder,land,2,biome:Wastes|Cauldron|GelatinousSlime & lat:-90..-60,The sky shouts all day over the pole and never drops a cup of rain.,new
+Sourwater,land,2,biome:Cauldron|TheSump|Abyss & lat:-45..12 & lon:-112..-85,The pools look clean and eat the bucket.,new
+Frostspine,range,2,hills:>=4 & lat:10..55 & lon:145..-170,"The high mountains of the night, a bare spine of rock and frost that the shrinking crust pushed up.",new
+Ammonia Flats,dark,2,biome:Umbra & lat:-6..34 & lon:140..-172 & hills:<=3,Kept: the level floor of the Umbra where the ammonia lies in pools.,lore
+Auroral Umbra,dark,1,biome:Umbra,Kept: his name for the black ice under the light that never stops.,lore
+The Blue Silence,ice,2,biome:BlueDesert & lat:10..70,"Blue ice over buried machines, so still that one footstep carries for miles.",new
+Shatterfields,ice,2,biome:BlueDesert & lat:-90..-30,Blue ice that bursts under a hot drill; the fields lie broken into plates and splinters.,new
+The Numb,ice,2,biome:BlueDesert,"Blue ice deep in the night, so cold that feeling leaves the hands first and does not come back by itself.",new
+The Veil,dark,2,biome:Abyss & lon:85..125 & lat:-45..5,A strip of the Abyss between the last scrub of the day and the ice; whoever steps behind it is lost to sight.,new
+Nightspill,ice,1,lon:-130..-98 & lat:-26..14 & arc:95..140,Kept: the tongue of cold that reaches onto the day side beside the Twilight Sea.,lore
+Darkreach,ice,1,lon:95..132 & lat:-32..12,His name (2026-12-31) for the gulf on the Grey side where the ice reaches up to the edge of the day and the dark begins.,lore
+Lampless,dark,2,biome:Abyss & lat:-90..-55,Oil burns here and lights nothing past the hand that holds it.,new
+Starless,dark,2,biome:Abyss & lat:40..90,"The northern Abyss: a dark that lies thicker than night, with no star and no aurora over it.",new
+The Furrows,ice,2,biome:SleepingIce & lon:90..180 & lat:12..90,"The crust shrank as it froze and folded; long ridges of ice run side by side, and each has to be climbed or gone round.",new
+The Glass Road,ice,2,biome:SleepingIce & lon:90..180 & lat:-90..12,"Flat clear ice from Darkreach to the south, smooth enough to drive on and with nothing built on it.",new
+Twilight Crags,ice,2,biome:SleepingIce|TheRot|Abyss & lon:-128..-100 & lat:14..50,Kept: the narrow ridges on the cold side of the Twilight Sea.,kept
+The Groaning Ice,ice,1,biome:SleepingIce & lon:-180..-90,"The ice groans before it opens; travellers stop, listen, and turn aside.",new
+Frostcaps,wood,2,biome:TheRot & lat:35..90 & lon:150..-90,Kept: the mushroom caps of the far north wear frost and still grow.,kept
 Sporefields,wood,1,biome:TheRot & lat:35..90,"Kept: the air is thick enough with spores to taste, and the carters breathe through wet cloth.",kept
-Help Yourself,wood,1,biome:TheRot & lon:-180..-90,"The mushrooms feed anyone who asks. The Rot says the same of visitors.",new
-Mould Marches,wood,2,biome:TheRot,"Kept: a day between camps here is counted by what has grown on the cart since morning.",kept
+The Trembling,wood,1,biome:TheRot & lon:-180..-90,"His name (2026-12-31): a wide reach of the Rot, where the soft floor shivers under a step and goes on shivering.",lore
+The Marches,wood,2,biome:TheRot,"His name (2026-12-31): the border country of the Rot, wet ground and caps between the day and the ice.",lore

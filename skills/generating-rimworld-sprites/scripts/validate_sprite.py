@@ -15,6 +15,11 @@ suspicious and a human should look; `--strict` promotes warnings to rejections.
 `--upright-cylinder` adds the building-camera check for a vertical round thing (tank, silo, drum on end):
 the top rim's minor/major axis must sit in the measured RimWorld band (references/building_camera_perspective.md).
 
+Say what was ordered, or the picture is judged as one building sprite that takes the place of the reference:
+`--canvas WxH` the ordered canvas; `--opaque` an opaque picture was ordered; `--new-outline` the order asks for another
+outline; `--sheet` the picture is a sheet of parts that a tool cuts apart, so it never stands on the map as one picture.
+Page: design/specs/2026-12-31-check-of-a-drawing/boundary.md.
+
 Exit codes: 0 pass, 1 not shippable, 2 unusable input.
 """
 
@@ -95,6 +100,15 @@ COVERAGE_MAX_RATIO = 1.15
 # Subject aspect should survive any legitimate edit; a change here means the
 # art was squashed rather than redrawn.
 ASPECT_TOLERANCE = 0.06
+
+# An order for another outline (a heap of the one bottle, a slimmer tree) still fills its place: one of the two spans
+# reaches this share of the reference's. The three madruka trees of 2026-12-31 that were drawn far too small read 0.61
+# at most; the smallest of 353 other changed pictures read 0.76.
+NEW_OUTLINE_MIN_REACH = 0.70
+
+# A part of a sheet that meets a canvas edge is cut off there, unless the reference's own subject ends this near to
+# that edge (share of the canvas): two garment sheets whose guide ended a few pixels short were good.
+EDGE_NEAR = 0.01
 
 # Below this the image is genuinely empty - no subject at all, as in the
 # Cerean mane that ships with alpha max 0.
@@ -259,11 +273,13 @@ def rule_canvas_px(drawsize: float) -> int:
     return int(mod.canvas_for_cells(float(drawsize)))
 
 
-def rule_scale(ref: dict, cand: dict, rule_px: int | None) -> float | None:
+def rule_scale(ref: dict, cand: dict, rule_px: int | None, ordered: tuple[int, int] | None = None) -> float | None:
     """ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW: the factor by which a candidate's canvas legitimately differs from
-    the reference's — only when the candidate is square on the def's rule canvas AND an exact integer multiple (or
-    divisor) of the reference on BOTH axes by the same factor. None otherwise (the canvas check refuses as before)."""
-    if not rule_px or (cand["w"], cand["h"]) != (rule_px, rule_px):
+    the reference's — only when the candidate is on the ordered canvas, or square on the def's rule canvas, AND an exact
+    integer multiple (or divisor) of the reference on BOTH axes by the same factor. None otherwise (the canvas check
+    refuses as before)."""
+    size = (cand["w"], cand["h"])
+    if size != ordered and (not rule_px or size != (rule_px, rule_px)):
         return None
     for big, small in ((cand, ref), (ref, cand)):
         if big["w"] % small["w"] == 0 and big["h"] % small["h"] == 0:
@@ -284,7 +300,14 @@ def scaled_reference(ref: dict, f: float) -> dict:
     return r
 
 
-def check(ref: dict, cand: dict, rule_px: int | None = None) -> list[tuple[str, str]]:
+def edge_gap(s: dict, side: str) -> float:
+    """How far the subject of a picture ends from one edge, as a share of the canvas."""
+    x0, y0, x1, y1 = s["bbox"]
+    return {"left": x0 / s["w"], "top": y0 / s["h"], "right": (s["w"] - 1 - x1) / s["w"], "bottom": (s["h"] - 1 - y1) / s["h"]}[side]
+
+
+def check(ref: dict, cand: dict, rule_px: int | None = None, ordered: tuple[int, int] | None = None,
+          sheet: bool = False, new_outline: bool = False, opaque: bool = False) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
 
     def add(level, msg):
@@ -305,8 +328,8 @@ def check(ref: dict, cand: dict, rule_px: int | None = None) -> list[tuple[str, 
         return out
 
     # --- canvas -------------------------------------------------------------
-    if (cand["w"], cand["h"]) != (ref["w"], ref["h"]):
-        f = rule_scale(ref, cand, rule_px)
+    if (cand["w"], cand["h"]) != (ref["w"], ref["h"]) and not (sheet and (cand["w"], cand["h"]) == ordered):
+        f = rule_scale(ref, cand, rule_px, ordered)
         if f is None:
             add(REJECT, f"canvas is {cand['w']}x{cand['h']}, reference is "
                         f"{ref['w']}x{ref['h']}. RimWorld draws against the def's "
@@ -314,17 +337,19 @@ def check(ref: dict, cand: dict, rule_px: int | None = None) -> list[tuple[str, 
                         + (f" (the def's rule canvas is {rule_px}x{rule_px}; only an exact multiple of the "
                            f"reference ON that canvas is judged at scale)" if rule_px else ""))
         else:
-            add(INFO, f"canvas {cand['w']}x{cand['h']} is the def's rule canvas and exactly {f:g}x the "
+            add(INFO, f"canvas {cand['w']}x{cand['h']} is the ordered canvas or the def's rule canvas, and exactly {f:g}x the "
                       f"reference's {ref['w']}x{ref['h']} - geometry judged against the reference scaled "
                       f"to it (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW)")
             ref = scaled_reference(ref, f)
 
     # --- alpha health -------------------------------------------------------
-    if not cand["has_alpha"]:
+    if not cand["has_alpha"] and not opaque:
         add(REJECT, "no alpha channel - the background will render as an "
                     "opaque block.")
 
-    hot = [i for i, a in enumerate(cand["corners"]) if a > CORNER_MAX_ALPHA]
+    # The guide of a sheet can itself fill a corner (the eye strips of a face): the answer then fills it too.
+    hot = [i for i, a in enumerate(cand["corners"]) if a > CORNER_MAX_ALPHA and not opaque
+           and not (sheet and ref["corners"][i] > CORNER_MAX_ALPHA)]
     if hot:
         add(REJECT, f"{len(hot)} of 4 corners are opaque - the image was drawn "
                     f"with a background instead of a real alpha channel. Ask "
@@ -380,12 +405,23 @@ def check(ref: dict, cand: dict, rule_px: int | None = None) -> list[tuple[str, 
         add(REJECT, "byte-identical to the reference - nothing changed.")
 
     new_touches = cand["touches"] - ref["touches"]
-    if new_touches:
+    cut = sorted(t for t in new_touches if edge_gap(ref, t) > EDGE_NEAR) if sheet else []
+    if cut:
+        add(REJECT, f"a part of the sheet meets the canvas edge ({', '.join(cut)}) where the reference leaves room - "
+                    f"the part is cut off there, and no tool can bring the rest back.")
+    elif new_touches:
         add(WARN, f"subject touches the canvas edge ({', '.join(sorted(new_touches))}) "
                   f"where the reference does not - the art may be clipped.")
 
     # --- geometry against the reference -------------------------------------
-    if ref["bbox"] and cand["bbox"]:
+    # A sheet of parts never stands on the map, and an order for another outline is answered with one: there the
+    # reference shows the style and the likeness, so its place, spans and area say nothing about the picture.
+    if new_outline and not sheet and cand["bbox"]:
+        reach = max(cand["span_w"] / ref["span_w"], cand["span_h"] / ref["span_h"])
+        if reach < NEW_OUTLINE_MIN_REACH:
+            add(REJECT, f"the subject reaches {reach:.0%} of the reference's span on its better axis - drawn too small, "
+                        f"also for an order that asks for another outline.")
+    if ref["bbox"] and cand["bbox"] and not sheet and not new_outline:
         # Linear span. The check that catches undersizing, which area misses
         # because a wreck legitimately loses area but not reach.
         for label, c, r, canvas in (("width", cand["span_w"], ref["span_w"], ref["w"]),
@@ -506,7 +542,23 @@ def main() -> int:
     ap.add_argument("--drawsize", help="the def's drawSize (cells): a candidate on its rule canvas "
                                        "(artpipe canvas_for_cells) at an exact multiple of the reference is "
                                        "judged at scale instead of refused for canvas size")
+    ap.add_argument("--canvas", metavar="WxH", help="the canvas that was ordered: a candidate on it at an exact multiple of "
+                                                    "the reference is judged at scale")
+    ap.add_argument("--sheet", action="store_true", help="a sheet of parts that a tool cuts apart: its place, spans, aspect "
+                                                         "and area are not compared, and a part cut off by the edge is refused")
+    ap.add_argument("--new-outline", action="store_true", help="the order asks for another outline than the reference's: only a "
+                                                               "subject drawn far too small is refused")
+    ap.add_argument("--opaque", action="store_true", help="an opaque picture was ordered: it owes no transparency")
     args = ap.parse_args()
+
+    ordered = None
+    if args.canvas is not None:
+        try:
+            w, h = args.canvas.split("x")
+            ordered = int(w), int(h)
+        except ValueError:
+            print(f"ERROR --canvas {args.canvas!r}: write it as 672x498", file=sys.stderr)
+            return 2
 
     rule_px = None
     if args.drawsize is not None:
@@ -556,7 +608,7 @@ def main() -> int:
     describe(cand)
     print()
 
-    findings = check(ref, cand, rule_px)
+    findings = check(ref, cand, rule_px, ordered, args.sheet, args.new_outline, args.opaque)
     if args.upright_cylinder:
         findings.append(cylinder_finding(cand_path))
     rejects = [m for lvl, m in findings if lvl == REJECT]

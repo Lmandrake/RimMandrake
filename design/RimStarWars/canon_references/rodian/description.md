@@ -149,4 +149,22 @@ Breadth pictures (variety only, never the model of the canon check):
 - `breadth/wookieepedia_father_old_and_fat.webp` — drawing, *Labor Pains* (Legends); The only old Rodian picture found, 290 by 320 pixels: sagging jowls, bristles at the jaw, long ragged spines, heavy hooded lids; 290x320; file `FatRodian.jpg` — https://static.wikia.nocookie.net/starwars/images/9/9c/FatRodian.jpg/revision/latest?cb=20090326044921
 
 ## ruling
-(empty — owner has not reviewed this race yet)
+The user reviewed this people on 2026-12-31. His rulings stand in the two sections below, and above every picture that shows lids (Wald, Gork, Zotti) or coloured eyes. The eye is a plain glossy sphere with one fixed highlight: no pupil, no iris, no glance, no lid, no brow that cuts the sphere.
+
+## The user's rulings of Dec 31 2026 (they stand above canon pictures that differ)
+
+- "THEY DO NOT HAVE PUPILS NOR EYES THAT MOVE. Just black spheres", and they have no lids. Some canon pictures show lids (Wald, Gork) or blue eyes; the eyes never move, never blink and never shut.
+- "The mouth of the Rhodian should duplicate the rubbery snout look, that's very important." His four pictures: `owner_snout_pink_blue_eyes.png`, `owner_snout_family_of_three_live.png`, `owner_snout_green_mask_front.png`, `owner_snout_pale_front.png`.
+- What the four pictures show: the face below the eyes narrows into one long, soft, rubbery snout; the mouth is a small puckered opening at its very tip, with thick soft lips that push forward; fine wrinkles run round the snout; no human lips, no teeth, no jaw line, no chin.
+
+## Rodian Animation: Must-Haves (the user sent this list, Dec 31 2026, 11:22 AM PST)
+
+- Eyes: Huge, glossy, bulbous, black-purple, pupil-less, no visible whites.
+- Skin: Green-turquoise, leathery, densely pebbled reptilian scales.
+- Snout: Elongated, tapering, tapir-like, ending in small, thick, puckered lips.
+- Speech: Rhythmic fish-like puckering, opening and closing, subtle extension and retraction, elastic deformation synchronized to syllables.
+- Mouth constraints: Minimal jaw movement, no human smiles, lateral lip stretching or visible teeth.
+- Antennae: Two independently mobile stalks with flattened oval tips.
+- Ears: Large, pointed, outward-facing, subtly twitching.
+- Skull: Domed forehead, pronounced brow ridges, central crest of short spines, negligible chin.
+- Expression: Convey emotion through antennae, head tilts, snout movement and quick, birdlike gestures.

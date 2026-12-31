@@ -15,7 +15,7 @@ layout(location = 1) flat out vec4 vHalo;    // the light round one that is chos
 layout(location = 2) flat out vec4 vBall;    // its middle and its farthest point from there, in units of the planet
 layout(location = 3) flat out vec4 vTurn;    // xyz of the quaternion that turns the rock (w is not less than 0); w = how much of it shows
 layout(location = 4) flat out vec4 vStone;   // the colour of the stone; w = number of the rock on the sheet, and its shine in the fraction
-layout(location = 5) flat out vec4 vOre;     // the colour of the ore; w = how much of it shows, and 2 more when a lamp stands on it
+layout(location = 5) flat out vec4 vOre;     // the colour of the ore; w = how much of it shows, 2 more when a lamp stands on it, 4 more when the halo colour lies on the stone itself
 
 layout(set = 0, binding = 0) uniform VertexUniforms
 {

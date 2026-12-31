@@ -120,14 +120,14 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 ## Draw order
 
-- Where two large things overlap, draw the more southern one in front, game-wide. The rule is one small mod, South Draws Front (`src/RimMandrake/SouthDrawsFront/`, package `mandrake.rm.southdrawsfront`, setting "Southern things draw in front"). It changes the order of drawing and nothing else.
-- It orders pawns among pawns, buildings and plants among themselves, large animals that sleep or are dead, and a plant larger than one cell in front of a large animal that stands north of it. People and small animals stay in front of plants and buildings, as in vanilla, so that the player sees them.
+- Where two things overlap, draw the more southern one in front, always, for ALL objects in the game: people, animals, corpses, plants, buildings, doors, items, chunks and fire, of every size, with every part that their comps draw. "More southern" is the south edge of the thing's cells. The rule is one small mod, South Draws Front (`src/RimMandrake/SouthDrawsFront/`, package `mandrake.rm.southdrawsfront`, setting "Southern things draw in front"). It changes the order of drawing and nothing else.
+- Out of the order are only flat ground (floors, filth, conduits, small ground plants), what is in the air (motes, gas, projectiles, falling and flying things), signs for the player (blueprints, overlays, labels, lines), weather, light, roofs and fog, and the named exceptions. The mod's `README.md` §What is not in the order gives the reason for each.
 - Every game that we play or test loads it. `src/RimMandrake/Utils/every_list_mods.py` is the one list of such mods: the mod-list builder, `small_list.py check` and each game launch read it, so a new list needs no line of its own.
-- Give a large plant any altitude layer from TerrainEdges to Skyfaller, and leave a race on the Pawn layer. `python3 src/RimMandrake/SouthDrawsFront/draw_order_census.py` lists every plant and animal larger than one cell and names one that the sort does not reach.
+- Give a standing thing any altitude layer from LowPlant to PawnState, and draw its parts at vanilla's heights: the mod puts them in their row. Do not lift one thing over others with a high layer or an own height. `python3 src/RimMandrake/SouthDrawsFront/draw_order_census.py` lists every kind of ours, of any size, that the order does not reach; a kind that must stay out needs a line with its reason in that file.
 - Unexplored rock does not cut a large plant: a plant larger than one cell that stands on explored ground shows its whole picture over the fog, in the light it stands in, and a plant that stands in the fog shows nothing. The same mod does this (`CrownsOverFog.cs`, setting "Big plants stay whole beside unexplored rock", RimWorld 1.7).
-- Scope: large pawns, buildings, and plants game-wide.
+- Scope: every object, game-wide.
 
-Enforced by: `src/RimMandrake/SouthDrawsFront/selftest_south_draws_front.py` (the C#, at the publish door), `src/RimMandrake/SouthDrawsFront/selftest_draw_order_census.py` (our defs), `src/RimMandrake/Utils/selftest_every_list_mods.py` (the lists).
+Enforced by: `src/RimMandrake/SouthDrawsFront/selftest_south_draws_front.py` (the C#, at the publish door), `src/RimMandrake/SouthDrawsFront/selftest_south_draws_front_scenarios.py` (every kind against every kind, by hand), `src/RimMandrake/SouthDrawsFront/selftest_draw_order_census.py` (our defs, at the publish door), `src/RimMandrake/Utils/selftest_every_list_mods.py` (the lists).
 
 - Root line: `CLAUDE.md` §Draw order.
 
@@ -991,6 +991,14 @@ Enforcement: none, the flight warning guards a wrong claim (a smoothness verdict
 - Scope: all pipeline components, interfaces, role briefs, and launchers.
 - Enforcement: none, a review of each new component reads it.
 - Root line: `CLAUDE.md` §Any provider can do any pipeline job.
+
+## A sound is clean
+
+- Every sound of the project is clean: no white noise, hiss, static, bit crushing or noisy filter in a droid, an animal, a ship or a machine.
+- Noise stands only in the sound of a thing that truly is noise: wind, waves, rain, steam, sand, fire.
+- A technical place does not hum with noise by default. Give it the sounds of what works there.
+- Enforced by: `src/RimMandrake/Utils/sound/selftest_voice_booth.py` (`./publish`), for each change that the voice booth makes of a voice.
+- Enforcement: none for a sound from another source, because a program cannot yet tell the hiss of a filter from the steam that a sound shows.
 
 ## A record that a pipeline component writes stands alone
 

@@ -14,6 +14,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common  # noqa: E402
+
 DUST = 8            # alpha at or under this shows nowhere; one render in two is covered with it (measured 2026-12-25)
 SOLID = 24          # the subject's box is measured on alpha above this: a faint fringe must not shrink the subject
 FOG = 0.05          # share of the canvas edge under a faint grey fog; 193 good renders of 198 read 0.014 or less, 5 foggy ones 0.09 up
@@ -34,19 +37,22 @@ SNAP = 0.25         # a turned view this near to its master's height gets that h
 
 def same_view(job: dict) -> bool:
     """The job changes the picture that is attached to it, and does not turn it or only follow it."""
-    return bool(job.get("reference") or job.get("derive_from")) and bool(_SAME_VIEW.search(job["prompt"]))
+    return common.new_outline(job) or bool(job.get("reference") or job.get("derive_from")) and bool(_SAME_VIEW.search(job["prompt"]))
 
 
 def rule(job: dict) -> str:
     """How the subject is placed: a job says it itself in `finish`, else its own words decide.
 
-    frame   the whole render on the whole canvas: a ground texture, a picture that meets its edges, a change of a picture
+    frame   the whole render on the whole canvas: a ground texture, a picture that meets its edges, a change of a picture, a
+            sheet of parts (each part stays in its own place on the sheet: a tool cuts it out there)
     strip   the subject meets the left and the right edge, so that copies side by side join
     turned  another view of an attached picture: as tall as it stands there, and centred from side to side
     half    the subject's longer side is half the canvas: a head of the game's head layer
     fit     the subject is centred and fills the canvas up to the margin: every other object alone"""
     if job.get("finish"):
         return job["finish"]
+    if common.is_sheet(job):
+        return "frame"
     words = "%s %s" % (job["prompt"], job.get("style_notes") or "")
     if (job.get("background") or "transparent") != "transparent" or re.search(r"\bseamless\b", words, re.I):
         return "frame"
@@ -85,7 +91,7 @@ def finish(render: Path, job: dict, out: Path, master: Path | None = None) -> di
         s = min(tall * th / (box[3] - box[1]), FILL * tw / (box[2] - box[0]))
         pic = _put(im, box, tw, th, s)
     elif box is None or how in ("frame", "turned"):
-        pic = _frame(im, box, tw, th, margin=box is not None and _wants_margin(job))
+        pic = _frame(im, box, tw, th, margin=box is not None and _wants_margin(job) and not common.is_sheet(job))
     elif how == "strip":
         pic = im.resize((tw, th), Image.Resampling.LANCZOS, box=_strip_ends(im, box))
     else:

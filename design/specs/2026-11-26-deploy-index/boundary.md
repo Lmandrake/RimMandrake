@@ -21,6 +21,9 @@ every file and writes it again.
   index from the bytes read. It is the act for a person who doubts the index.
 - **a-corrupt-index.** A file that is not a valid database is replaced by a new one (derived state).
 - **a-test-index-path.** `RM_DEPLOY_INDEX` names another file (tests).
+- **a-bulk-read.** `learn` records a file that a bulk read of the same run brought from the game folder
+  (`design/specs/2026-12-31-deploy-bulk-copy/boundary.md`). A full read uses the entries that its own run learned, and no
+  other entry.
 
 ## DOES NOT SURVIVE (not handled)
 

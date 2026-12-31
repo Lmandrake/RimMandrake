@@ -280,7 +280,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### Draw order
 
-- More southern large pawns, buildings, and plants draw in front game-wide (`SouthDrawsFront`). Full text: `design/RimMandrake/standing_rulings.md` §Draw order.
+- Of any two objects in the game, of every kind and size, the more southern one draws in front (`SouthDrawsFront`). Full text: `design/RimMandrake/standing_rulings.md` §Draw order.
 
 ### Aim at a playable version, and build on what already exists
 

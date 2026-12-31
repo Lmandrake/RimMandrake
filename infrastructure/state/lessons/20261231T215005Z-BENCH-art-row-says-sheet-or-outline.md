@@ -1,0 +1,3 @@
+An artpipe drawing is judged as one building sprite in the place of its reference unless its row says otherwise. A sheet that a tool cuts apart needs `no_subject` that begins "a sheet of": without it the finish centres the whole sheet and the check refuses it for place and size (354 sheets of face parts from 2026-12-25 to 2026-12-31). A change that gives the thing another outline (a heap of one bottle) needs `outline: "new"`. A drawing refused by a check that was mended since comes back with `artpiped.py --recheck ID...`; ordering it again pays for a second picture.
+item: RIMMANDRAKE_ART_CHECK_A_SHEET_OF_FACE_PARTS_IS_NOT
+home: generating-rimworld-sprites

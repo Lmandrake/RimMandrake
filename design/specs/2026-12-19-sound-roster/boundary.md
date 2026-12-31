@@ -75,6 +75,9 @@ marks.
 `UNPUBLISHED` the mod does not yet hold what publish would write for the lock; `STANDIN` the lock is vanilla clips
 only; `LOCKED` the lock holds our own files.
 
+The verbs `verdict` and `noise`, the need field `noise=<kind>`, the sample field `heard` and the door that `add` and
+`lock` pass have their own page: `design/specs/2026-12-31-clean-sound/boundary.md`.
+
 ## What publish writes
 
 Publish always plans the whole roster (every mod that a need names or that holds roster output), so a need moved to

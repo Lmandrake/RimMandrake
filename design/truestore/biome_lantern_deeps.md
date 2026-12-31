@@ -68,7 +68,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - Off since 2026-12-22: the sipper that dims lamps; the shared wounds of the shoal (the Rot has them); the knocker that drums before a cave-in; blue stone that can be sown; the aurora night; crystals that bud new hunters; the Nine Faults ceremony; the cave-in as a weapon (natural cave-ins stay). The slick's burning slime trail moved to the Cauldron. [OFF:7-8]
 - Stays: the pooler that smothers fires; the tapper that drains batteries; the soulchime; the hunter poisoned by bad blood; the Creep over sleepers; droids that stop and listen; skill and lore for the study of the suit. [OFF:9]
-- Refused, and not to come back: the Lantern Deeps as a biome of the world map; animals studded with crystal ("I'd rather have crystals AS creatures"); dulcis of the Rot; a mouth on warmer land; a ship that goes underground. [DESIGN:449-450] [DESIGN:456-458]
+- Refused, and not to come back: the Lantern Deeps as a biome of the world map, or as a named land of it ("There should be no Latnern Deeps area of the map", 2026-12-31; many openings on the surface lead down, and each is a mark); animals studded with crystal ("I'd rather have crystals AS creatures"); dulcis of the Rot; a mouth on warmer land; a ship that goes underground. [DESIGN:449-450] [DESIGN:456-458] [SAID:3528]
 - Orun-Ghal does not mine for the crew. [DESIGN:454-455]
 
 ## Proposed: every light is on its way somewhere
@@ -135,3 +135,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | CRYSTALGATE | `old-designs:design/Jawa/mods/crystal_mods_inventory.md` |
 | RMLANTERN | `src/RimMandrake/LanternDeeps/Defs/ThingDefs_Items/RM_LanternstoneItems.xml` |
 | GENSTEPLA | `src/RimMandrake/LanternDeeps/Source/GenStep_LanternstoneRock.cs` |
+| SAID | `infrastructure/state/said/said.jsonl` |

@@ -15,6 +15,7 @@
   "why": "scan-defs: the hand-written def in Defs/Absorbed_KotorCore/SoundDefs/Absorbed_KotorCore_WeaponSounds_Missiles.xml plays these"
  },
  "mod": "src/RimStarWars/Armoury",
+ "noise": "engine-exhaust",
  "params": {},
  "ref": "",
  "schema": 1,

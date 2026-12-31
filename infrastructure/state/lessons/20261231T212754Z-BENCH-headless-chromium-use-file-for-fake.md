@@ -1,0 +1,1 @@
+Headless Chromium: --use-file-for-fake-audio-capture reads 16-bit WAV only; a 24-bit file gives silence with no error. A page with a strict Content-Security-Policy breaks playwright wait_for_function (eval): poll with evaluate.

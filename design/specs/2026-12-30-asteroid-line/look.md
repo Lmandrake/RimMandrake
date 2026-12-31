@@ -16,12 +16,14 @@ The user, 2026-12-30: "Yes the asteroids should be made to look gorgeous and rea
 - Each asteroid is a solid rock with craters, ridges, broken faces, loose stones and dust. No outline.
 - The sun lights one side. Ridges and crater rims throw real shadows. The other side is nearly black, with a faint light from the planet. The lit side stays
   toward the sun from wherever the camera looks.
+- From the night side of the planet each rock is a solid dark stone. A cold glow from the edge of the planet lights the side that is turned to the planet, and that side alone. While a part of the side in the sun can be seen, there is no such glow.
 - One that stands behind the planet lies in its shadow: dark, with a thin cold rim by which it is found. The edge of that shadow is soft.
 - The stone and what is in it tell what is mined there: rusted red stone with bare iron, pale cold stone with silver, tawny stone with gold, charcoal with yellow-green
   uranium, grey-green stone with jade, blue metal for plasteel, brown stone with the plates and pipes of a ship for the machines. Another ore: plain grey-brown stone.
 - The asteroids of the line do not turn, because the fiction says that one side of each always has the sun. One that has left the line turns once in 7 minutes.
 - An asteroid of a quest carries a small lamp that blinks.
-- While the belt of rubble is drawn (`belt.md`), each has a thin light in the colour of its ore, so that it is found among dark rubble (`markDay`, `markNight`).
+- While the belt of rubble is drawn (`belt.md`), the light of the night on its stone is stronger and has the colour of its ore, so that it is found among
+  dark rubble (`markDay`, `markNight`). There is no light round it: drawn there it looked like a thin empty ring from the globe.
 - The chosen one has the brackets of the game and a pale light round it, the one under the mouse a strong white light. Yellow light: a search found it. Green light: its map is open.
 
 ## The method, and the one that lost
@@ -42,6 +44,7 @@ Two ways were drawn on 2026-12-30 with the same sun from five directions.
 - All asteroids are one mesh and one draw, the far ones first. The shader works out the planet, its shadow and the rings for itself and tests no depth.
 - The game still owns each asteroid. Only its icon is left out while ours is drawn. The game is told how large the rock is on the screen, and so a click finds it.
 - When a layer other than the orbit is chosen, the game shows the asteroids at 30%; ours do the same and stay small, so that they do not hide the ground.
+  Between the camera heights 1000 and 1100 they grow to whole (`RM_WorldZoom.Orbit`): the wheel changes to the orbit at 1100.
 - The sheets are not under `Textures/`: the game would press them there, and a pressed height throws steps into the shadows.
 
 ## ACCEPTS
@@ -62,17 +65,19 @@ Two ways were drawn on 2026-12-30 with the same sun from five directions.
 - **dark-side-is-dark.** The dark side is nearly black and not a hole. Ground that a ridge hides from the sun is dark.
 - **shadow-of-the-planet.** A rock deep behind the planet has less than half the light of one in the sun, the edge is soft, and the rock can still be found.
 - **behind-the-planet-is-hidden.** A rock behind the planet is not seen.
-- **no-outline.** The shader draws nothing past the edge of a rock that has no light of its own. A chosen one has light there, and among the rubble of the belt each has a thin one.
+- **no-outline.** The shader draws nothing past the edge of a rock that has no light of its own. A chosen one has light there.
+- **solid-at-night.** From the night side a rock is lit on the side of the planet and dark on the other. One that can be flown to is lighter than the rubble and has no ring of light round it.
 - **no-two-alike.** No two of the ten shapes look alike.
 - **the-line-stands-still.** Only an asteroid that has left the line turns.
 - **the-same-rock-after-a-load.** Shape, size and lie come from the ID, and the dice of the game are not moved.
 - **one-set-of-numbers.** The bake, the shader and the C# read the sheet with the same numbers.
 - **a-row-is-whole.** Each row has shapes that are on the sheet, no ore stands in two rows, and one row is for every other ore.
 - **drawn-in-its-place.** Over the rings and over the clouds of the game, which lie far under an asteroid.
+- **comes-with-the-height.** Strength and size of a rock are the same just below and just above the height where the wheel changes to the orbit.
 - **ships-on-and-switches.** On by default, saved, reset, applied at once.
 - **dll-built-from-source.** The committed DLL is built from these sources.
 - Live: **every-asteroid-is-a-rock**, **lit-side-to-the-sun** (measured on pictures of the game, on rocks with no neighbour in the measured square; at most one reading
-  in ten may lean the other way, and four rocks are the least that decide), **the-game-finds-the-rock**, **click-selects**,
+  in ten may lean the other way, and ten rocks are the least that decide), **the-game-finds-the-rock**, **click-selects**,
   **switch-gives-the-icons-back**, and the cost below.
 
 ## COST

@@ -1,0 +1,2 @@
+A run that makes many new maps in one start of a NomadH game runs its 5 GB virtual machine out of memory, and Linux kills the game: NomadH1 died three times in 28 minutes on 2026-12-31 (10:29, 10:45, 10:57 AM PST, 4.6 GB in use) while a census made one map after another. Save each row as it is measured, start the game again every few maps, and read 'game_lock.py query NomadH1': it says when the game ended for its memory. The 5 GB guards the user's laptop; do not raise it for a census.
+home: skills/rimbridge/SKILL.md

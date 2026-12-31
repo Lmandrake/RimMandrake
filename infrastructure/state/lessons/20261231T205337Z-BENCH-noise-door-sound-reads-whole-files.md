@@ -1,0 +1,1 @@
+The noise door of ./sound reads whole files. A reading on the first 5 seconds of a clip (what a trial plays) differs: say which one a count comes from. The page WAY_FORWARD.md of 2026-12-31 first claimed 4 of 4 refused beds caught; the whole-file reading is 3 of 4.

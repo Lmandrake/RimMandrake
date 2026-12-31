@@ -164,6 +164,16 @@ def t_drawn_in_its_place(f):
     return bad
 
 
+def t_comes_with_the_height(f):
+    """The rocks grow to whole on the last stretch below the height where the orbit begins, as the clouds and the belt do."""
+    s = f[CODE]
+    if "float orbital = RM_WorldZoom.Orbit(RM_WorldZoom.Height);" not in s or "near = r.o.Tile.Layer == PlanetLayer.Selected ? 1f : orbital;" not in s \
+            or "if (near < 1f) size = Mathf.Lerp(Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal), size, near);" not in s \
+            or "Mathf.Lerp(share, 1f, near)" not in s:
+        return ["an asteroid jumps in size or strength when the wheel changes from the ground to the orbit"]
+    return []
+
+
 def t_the_sheets_ship(f):
     """Not under Textures: the game would press them there, and a pressed height throws steps into the shadows."""
     said = subprocess.run(["git", "-C", HERE, "ls-files", "-co", "--exclude-standard", "--full-name", SHEETS], capture_output=True, text=True, check=True).stdout.split()
@@ -268,6 +278,9 @@ BARS = (  # (reading, what must hold, what is wrong when it does not)
     ("seen_through_the_planet", lambda v: v < 0.005, "a rock is seen through the planet"),
     ("past_the_edge", lambda v: v < 0.01, "there is a line or a glow round a rock that nobody chose"),
     ("halo", lambda v: v > 0.015, "a chosen rock has no light round it"),
+    ("night_one_side", lambda v: v > 1.5, "from the night side a rock has no lit side: it looks like a hole, or like an empty ring"),
+    ("marked_lighter", lambda v: v > 1.12, "a rock that can be flown to is as dark as the rubble round it"),
+    ("marked_past_the_edge", lambda v: v < 0.01, "a rock that can be flown to has a ring of light round it: it looks like an empty ring"),
     ("least_unlike", lambda v: v > 0.04, "two of the shapes look alike"),
 )
 
@@ -310,6 +323,10 @@ def t_no_outline(v):
     return held(v, "past_the_edge", "halo")
 
 
+def t_solid_at_night(v):
+    return held(v, "night_one_side", "marked_lighter", "marked_past_the_edge")
+
+
 def t_no_two_alike(v):
     return held(v, "least_unlike")
 
@@ -318,13 +335,16 @@ LIGHT_MUTANTS = (  # (reading that must go red, old, new)
     ("lean_free", "sun = -normalize(", "sun = normalize("),
     ("lean_turned_camera", "s = turnBack(sun, turn);", "s = turnBack(vec3(0.0, 0.0, 1.0) * r, turn);"),
     ("dark", "* below + vec3(0.0100, 0.0128, 0.0175)", "* below + vec3(0.25)"),
-    ("dark", "* below + vec3(0.0100, 0.0128, 0.0175)", "* below * 0.0"),
+    ("dark", "light *= 0.80;", "light *= 0.02;"),
     ("full", "vec3(3.10, 2.92, 2.66)", "vec3(0.6)"),
     ("specks_past_the_shadow_edge", "if (open > 0.0)", "if (false)"),
     ("behind_the_planet", "max(smoothstep(0.975, 1.035, off), step(0.0, day))", "1.0"),
     ("seen_through_the_planet", "if (along > toMid)", "if (false)"),
     ("past_the_edge", "    light *= whole;", "    light *= whole; light += (1.0 - whole) * exp(-away / 0.1) * 0.2;"),
-    ("halo", "if (vHalo.a > 0.003)", "if (false)"),
+    ("halo", "vHalo.a > 0.003 &&", "false &&"),
+    ("night_one_side", "side = smoothstep(-0.15, 0.95, dot(n, glowWay));", "side = 0.7;"),
+    ("marked_lighter", "float mark = step(4.0, vOre.w) * vHalo.a;", "float mark = 0.0;"),
+    ("marked_past_the_edge", " && vOre.w < 4.0)", ")"),
     ("least_unlike", "which = floor(vStone.w)", "which = 0.0"),
 )
 
@@ -354,6 +374,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_drawn_in_its_place, FRAG, "sampler2D _Ground;", "sampler2D _Floor;"),
     (t_drawn_in_its_place, FRAG, "        float lit = max(smoothstep(0.975, 1.035, off), step(0.0, day));", "        float a = length(at), lit = day < 0.0 ? 0.0 : 1.0;"),
     (t_drawn_in_its_place, FRAG, "(1.0 - smoothstep(1.25, 1.62, 1.0 + away))", "smoothstep(1.62, 1.25, 1.0 + away)"),
+    (t_comes_with_the_height, CODE, "? 1f : orbital;", "? 1f : 0f;"),
     (t_the_sheets_ship, CODE, 'Sheet("Shape")', 'Sheet("Shapes")'),
     (t_the_sheets_ship, CODE, "linear: true", "linear: false"),
     (t_live_proof_restores_belt, LIVE, 'ask(BELT, "Switch", "on", "true")', ""),
@@ -363,7 +384,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 def main():
     f = load()
     checks = (t_the_game_keeps_its_own, t_ships_on_and_switches, t_the_line_stands_still, t_the_same_rock_after_a_load, t_one_set_of_numbers, t_a_row_is_whole,
-              t_drawn_in_its_place, t_the_sheets_ship, t_live_proof_restores_belt)
+              t_drawn_in_its_place, t_comes_with_the_height, t_the_sheets_ship, t_live_proof_restores_belt)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:
@@ -377,7 +398,7 @@ def main():
         print("UNMEASURED t_octahedral_seams: no Python with numpy, scipy and Pillow")
     else:
         bad += [("t_octahedral_seams", w) for w in t_octahedral_seams(bake_python)]
-    of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_no_two_alike)
+    of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_solid_at_night, t_no_two_alike)
     readings = None
     if not python or not os.path.exists(os.path.join(SHEETS, "Shape.png")):
         print("UNMEASURED %s: %s; every other check counts" % (", ".join(c.__name__ for c in of_light),

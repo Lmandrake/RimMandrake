@@ -150,7 +150,7 @@ def main():
                         # one rock may be lopsided; light from a wrong side turns the most of them round
                         bad, mean = [x for x in got if x[0] <= 0], statistics.median(x[0] for x in got) if got else 0
                         row("lit-side-to-the-sun", "%s: %d readings of %d rocks before the sky lean %.2f toward the sun, away from it: %s" % (view, len(got), len({x[1] for x in got}), mean, bad or "none"),
-                            mean > 0.12 and len(bad) <= len(got) // 10 if len({x[1] for x in got}) >= 4 else None)
+                            mean > 0.12 and len(bad) <= len(got) // 10 if len({x[1] for x in got}) >= 10 else None)   # of fewer, one lopsided rock is more than one in ten
                     ask(FX, "Switch", "only", "")
                     ask(BELT, "Switch", "on", "true")
                     for view in ("4_oblique", "5_close", "1_sun_side"):
@@ -173,8 +173,16 @@ def main():
                     ours("on", "true")
                     time.sleep(1.5)   # wait-for: ours are drawn again
                     again = picture("switch_on_again")
-                    row("switch-gives-the-icons-back", "off changes the picture by %.2f, on again by %.2f" % (change(on, off, 0.6), change(on, again, 0.6)),
-                        change(on, off, 0.6) > STILL and change(on, again, 0.6) <= STILL)
+                    from PIL import Image
+                    first, second = (Image.open(p).convert("RGB") for p in (on, off))
+                    turned = []                                # at each rock: a planet with few of them changes little as a whole
+                    for t in tiles:
+                        at, hidden = where(t)
+                        if at and not hidden and 20 < at["x"] < wide - 20 and 20 < at["y"] < high - 20:
+                            box = tuple(int(v) for v in (at["x"] - 15, at["y"] - 15, at["x"] + 15, at["y"] + 15))
+                            turned.append(change(first.crop(box), second.crop(box), 1.0))
+                    row("switch-gives-the-icons-back", "off changes the picture at the rocks by %s, on again the whole by %.2f" % (" ".join("%.1f" % v for v in turned), change(on, again, 0.6)),
+                        min(turned) > 1.0 and change(on, again, 0.6) <= STILL if turned else None)
                 if a.mouse and a.only is None or a.only == "mouse":
                     pid = subprocess.run([sys.executable, os.path.join(UTILS, "game_instance.py"), "pid", a.game], capture_output=True, text=True).stdout.strip()
                     for view in ("5_close", "4_oblique"):

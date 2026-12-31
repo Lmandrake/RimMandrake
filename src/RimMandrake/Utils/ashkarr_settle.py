@@ -138,7 +138,7 @@ HOMESTEAD_NAMES = [
 ]
 HUTT_NAMES = [
     "The Debt House", "Slug Hollow", "Tollwater", "The Levy", "Fatwell",
-    "The Reckoning", "Oilpalm", "Gorge Station", "The Skim", "Bloatwater",
+    "The Reckoning", "Oilthorn", "Gorge Station", "The Skim", "Bloatwater",
     "Cartel Ground", "The Vig",
 ]
 

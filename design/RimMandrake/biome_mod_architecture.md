@@ -175,7 +175,7 @@ it would, the line is a patch.
 | **Non-Star-Wars fauna** | the same blocks: 102 vanilla, 90 `AA_` (Alpha Animals, `MayRequire="sarg.alphaanimals"`), 6 `VFEI2_`, 8 `GR_`, etc. | **Stay in the RimMandrake def.** The ruling says *only* Star Wars creatures become patches. Donor retirement (`DONOR_DEFS_PORT_TO_OURS_1`) is a separate stream and is not sped up or slowed by this spec |
 | **Campaign labels and descriptions** | `Patches/BiomeNames_Ashkarr.xml`, `Patches/BiomeDescriptions_Ashkarr.xml` | Retarget xpaths at the `RM_` names. The RimMandrake def carries a generic label ("deep desert"); "the Dune Sea" is Tatooine and stays here |
 | **Campaign creature defs** (`RUT_FurnaceBeast`, `RUT_Emberscythe`, `RUT_FireHawk`, …) and their `wildAnimals` entries (3 `RUT_` entries measured) | `UtinniPatches/Defs/ThingDefs_Races` | Unchanged, patched in like Star Wars fauna. ⚠️ If one of these is not Star Wars and not campaign-specific it is really a RimMandrake creature misfiled — decide per creature at the move, never in bulk |
-| **Doctrine / ambient patches** keyed by biome (`AncientDangerGenSteps_AmbientDoctrine.xml`, `MechClusterBiomes_AmbientDoctrine.xml`, `AnimalTolerances_Ashkarr.xml`, `BiomeCastEvictions_WildBiomes.xml`, `AnimalBiomeDuplicates_*.xml`) | `UtinniPatches/Patches` | Retarget at `RM_` names. `gen_cast_patch.py`'s output regenerates against the new names |
+| **Doctrine / ambient patches** keyed by biome (`MechClusterBiomes_AmbientDoctrine.xml`, `AnimalTolerances_Ashkarr.xml`, `BiomeCastEvictions_WildBiomes.xml`, `AnimalBiomeDuplicates_*.xml`) | `UtinniPatches/Patches` | Retarget at `RM_` names. `gen_cast_patch.py`'s output regenerates against the new names |
 | **World-specific content**: landmarks (`IshkoDarkLandmarks`), settlements, factions, scenario, the Kotor stygium gate on the Deeps | their own `mandrake.rut.*` mods | Unchanged |
 | **Trade and economy hooks** (`mandrake.rut.fungalsoiltrade`, trader kinds) | own mods | Unchanged — traders are campaign wiring |
 
@@ -306,7 +306,7 @@ Whether their folders sit in the live Mods directory is UNMEASURED here.
 - **Deleted from Utinni** the moment the repaint lands: every op targeting
   `ZBiome_Grasslands` — none remain in `WildAnimals_Pyrelands.xml` (its three ops target `RM_Pyrelands` since `84d42c63b`); all of
   `AshStorms_Pyrelands.xml` (a cosmetic storm bolted onto a donor's intact weather table),
-  the `AncientDangerGenSteps_AmbientDoctrine.xml` and `AnimalBiomeDuplicates_*.xml` ops on
+  the `AnimalBiomeDuplicates_*.xml` ops on
   it. They were only ever compensating for the wrong def being on the tiles.
 - **Absorbed:** `mandrake.rut.pyrelandsmechanics` (31 files, "biome-aware of BOTH
   defNames") folds into the RimMandrake mod and keys on one name.

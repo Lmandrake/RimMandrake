@@ -2,6 +2,8 @@
 
 Research and advice, December 29–30, 2026. Gemini read our own sound work (191 files), then searched the web twice for each of five questions. Claude checked the sources and wrote this page.
 
+The trial of this page ran on December 31, 2026. What it showed, and the way forward from it: `WAY_FORWARD.md` beside this page.
+
 ## The answer in ten lines
 
 1. We found two makers who made 500 or more sounds with agents. Neither says that a person heard every clip first. A third, who makes a tool for this, tested AI judges and found that they pass bad sounds. [1] [2] [3]
@@ -92,7 +94,7 @@ We built a program, `droid_judge`, to tell good droid sounds from bad ones. The 
 - Tuning sound to please five such tools at once raised all five scores. People heard no improvement. [17]
 - We found no study that tested an AI judge on creature, robot or invented sounds.
 
-What programs can do for us: refuse hiss, clipping, silence and wrong length (ours already does), and catch a sound that is plainly the wrong thing. The tank game of [1] found that a program heard one of its dirt hits as a coin dropping. [18]
+What programs can do for us: refuse hiss, clipping, silence and wrong length (ours refuses plain hiss since 2026-12-31: `design/specs/2026-12-31-clean-sound/boundary.md`), and catch a sound that is plainly the wrong thing. The tank game of [1] found that a program heard one of its dirt hits as a coin dropping. [18]
 
 Free tools that run on our own machine did that kind of coarse check as well as a large paid model. [19] One warning: a common speech-to-text tool "heard" words in 44 of 100 clips that had no speech, so it cannot be trusted alone to find stray English in Jawa talk. [20]
 

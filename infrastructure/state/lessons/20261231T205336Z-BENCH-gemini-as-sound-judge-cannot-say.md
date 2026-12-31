@@ -1,0 +1,1 @@
+Gemini, as a sound judge, cannot say whether a sound is real or whether the user will accept it: on 2026-12-31 it said 'it fits' for 17 of the 30 trial clips that the user refused, called a collage of real recordings synthetic and called a synthesized bed a real field recording. Use Gemini to describe what is in a sound, never to pass a sound for the user.

@@ -189,7 +189,13 @@ namespace RimMandrake.Wreckage
 
         private bool TryPlace(ThingDef def, IntVec3 loc, Map map)
         {
-            if (!CanPlace(def, loc, map, out Rot4 rot))
+            return TerrainAllows(loc, map) && TryStand(def, loc, map);
+        }
+
+        /// <summary>Lays one wreck where it fits, with its jacket. False: it does not fit there.</summary>
+        public static bool TryStand(ThingDef def, IntVec3 loc, Map map)
+        {
+            if (!CanStand(def, loc, map, out Rot4 rot))
             {
                 return false;
             }
@@ -231,7 +237,14 @@ namespace RimMandrake.Wreckage
         private bool CanPlace(ThingDef def, IntVec3 loc, Map map, out Rot4 rot)
         {
             rot = Rot4.Invalid;
-            if (def == null || !loc.InBounds(map) || !TerrainAllows(loc, map))
+            return loc.InBounds(map) && TerrainAllows(loc, map) && CanStand(def, loc, map, out rot);
+        }
+
+        /// <summary>A wreck fits: on the map, on ground that carries it, and over nothing but plants and filth.</summary>
+        public static bool CanStand(ThingDef def, IntVec3 loc, Map map, out Rot4 rot)
+        {
+            rot = Rot4.Invalid;
+            if (def == null || !loc.InBounds(map))
             {
                 return false;
             }
@@ -318,7 +331,7 @@ namespace RimMandrake.Wreckage
                     Log.Error("[Wreckage] " + d.defName + ": RM_GenStep_WreckField with no settingsKey");
                     continue;
                 }
-                if (!f.wrecks.Any(w => w.thing != null && w.weight > 0f))
+                if (!(f is RM_GenStep_PlaceSalvage) && !f.wrecks.Any(w => w.thing != null && w.weight > 0f))
                 {
                     Log.Error("[Wreckage] " + d.defName + ": no resolvable wreck with weight > 0");
                 }

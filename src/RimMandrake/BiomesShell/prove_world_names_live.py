@@ -7,6 +7,7 @@
   gone-from-orbit               letters at camera height 800 and 910, none at 1000 and over.
   switch-changes-the-picture    off: another picture; on again: the first picture, with the clock of the seas held.
   size-changes-the-picture      the size at 160%: another picture; at 100% again: the first picture.
+  keeps-clear-of-signs          at five views no name touches a sign of a marked place or a seal; the views have signs, or it is UNMEASURED.
   cost                          what our drawing takes on the processor in a frame that lays the letters again (the camera moved), the
                                 whole planet in view.
 
@@ -35,8 +36,9 @@ NAMES = os.path.join(HERE, "WorldNames", "names.xml")
 VIEWS = {
     "whole_day": ("The Anvil", 620), "whole_dusk": ("Twilight Sea", 620), "whole_night": ("Auroral Umbra", 620), "whole_far_day": ("The Anvil", 860),
     "middle_day": ("Dune Sea", 330), "middle_scald": ("The Scald", 300), "middle_dusk": ("Fall Line", 330), "middle_night": ("Nightspill", 330),
-    "close_day": ("Cloudthief", 170), "close_scald": ("Cratercrown", 170), "close_dusk": ("Fever Wood", 170), "close_night": ("Lantern Deeps", 170),
+    "close_day": ("Cloudthief", 170), "close_scald": ("Cratercrown", 170), "close_dusk": ("Fever Wood", 170), "close_night": ("The Chill", 170),
 }
+SIGN_VIEWS = (("The Anvil", 620), ("Dune Sea", 620), ("Grey Sea", 450), ("Ashfall Range", 330), ("Dune Sea", 330))     # where names touched signs on 2026-12-31
 SETTLE_S = 1.6           # wait-for: the camera stops after a look
 ASKED_PART, STILL_PART = 0.0004, 0.00002      # share of the points of a picture that change by more than 24 of 255: moved at the first, still at the second
 COST_MS = 2.0            # danger guarded: a drawing that takes a visible part of a frame of 16 ms on the world map
@@ -142,6 +144,19 @@ def main():
                         look(tile_of["The Anvil"], height)
                         seen[height] = int(report()[1].get("letters", -1))
                     row("gone-from-orbit", "letters drawn at each camera height: %s" % seen, seen[800] > 0 and seen[910] > 0 and seen[1000] == 0 and seen[1090] == 0)
+                    touch = {"false": 0, "true": 0}
+                    worst = []
+                    for land, height in SIGN_VIEWS:
+                        look(tile_of[land], height)
+                        for keep in ("false", "true"):       # false: as if no sign stood. It shows that the reading can see a clash
+                            ask(OURS, "Switch", "clear", keep)
+                            time.sleep(0.3)      # wait-for: one drawn frame, in which the letters are laid again
+                            said = ask(OURS, "Clashes")
+                            touch[keep] += int(re.search(r"touch=(\d+)", said)[1])
+                            if keep == "true" and "touch=0" not in said:
+                                worst.append("%s at %d: %s" % (land, height, said))
+                    row("keeps-clear-of-signs", "names that touch a sign or a seal in %d views: %d with the rule off, %d with it on %s" % (
+                        len(SIGN_VIEWS), touch["false"], touch["true"], "; ".join(worst)), False if touch["true"] else True if touch["false"] else None)
                     look(tile_of["The Anvil"], 620)
                     ms = []
                     for i in range(8):                       # the camera turns a little each time, so the letters are laid again
@@ -152,7 +167,7 @@ def main():
                     else:
                         row("cost", "our drawing in a frame that lays the letters, eight readings: most %.3f ms (the bar is %.1f)" % (max(ms), COST_MS), max(ms) <= COST_MS)
             finally:
-                for call in ((OURS, "Switch", "on", "true"), (OURS, "Switch", "size", "1"), (SEA, "Switch", "clock", "-1")):
+                for call in ((OURS, "Switch", "on", "true"), (OURS, "Switch", "clear", "true"), (OURS, "Switch", "size", "1"), (SEA, "Switch", "clock", "-1")):
                     try:
                         ask(*call)
                     except G.GameSays:

@@ -872,7 +872,7 @@
    }
   },
   {
-   "statement": "Refused, and not to come back: the Lantern Deeps as a biome of the world map; animals studded with crystal (\"I'd rather have crystals AS creatures\"); dulcis of the Rot; a mouth on warmer land; a ship that goes underground. [DESIGN:449-450] [DESIGN:456-458]",
+   "statement": "Refused, and not to come back: the Lantern Deeps as a biome of the world map, or as a named land of it (\"There should be no Latnern Deeps area of the map\", 2026-12-31; many openings on the surface lead down, and each is a mark); animals studded with crystal (\"I'd rather have crystals AS creatures\"); dulcis of the Rot; a mouth on warmer land; a ship that goes underground. [DESIGN:449-450] [DESIGN:456-458] [SAID:3528]",
    "sources": {
     "DESIGN:449-450": {
      "file": "old-designs:design/concepts/LanternDeeps/design.md",
@@ -887,6 +887,12 @@
       "- Dulcis here (*\"It makes no sense that the rot has something growing in the lantern deeps as well\"*).",
       "- Any Force route through kyber or mindstone; any Deep under a host warmer than the rule; regenerating Deeps.",
       "- A ship that goes underground, or that flies to the Deeps (owner, 2026-12-22)."
+     ]
+    },
+    "SAID:3528": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T18:10:50Z\", \"eid\": \"S20261231T181050Z-6b41\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T181050Z-6b41\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"The Lantern Deeps is a biome for underground. It has many openings on the surface for players to descend into. It is NOT a surface biome! There should be no Latnern Deeps area of the map. \\\"Help Yourself\\\" -> The Trembling. Sunreach -> Darkreach. I'd like you to do another pass on these names. Some of them seem plain goofy. Help yourself? Sunreach on the night side? \\\"The Wrinkles?\\\" They should be evocative, not slapstick. They should be descriptive: \\\"The Welcome?\\\" Dark Tide: yet no tide. \\\"The Good Dark\\\" what's good about it? Lampless is good. Mould Marches -> The Marches. Fall Line was supposed to be a large area where things tend to fall from orbit onto the planet.\"}"
      ]
     }
    }

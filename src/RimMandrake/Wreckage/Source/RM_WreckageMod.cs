@@ -30,6 +30,15 @@ namespace RimMandrake.Wreckage
         // (RM_CompSalvageLoot.ApplyHazard). The wrecks and their loot remain.
         public static bool wreckHazards = true;
 
+        // On: no new map shows the game's old Earth scenery (RM_AncientLitter). Off: the game's own maps, as shipped.
+        public static bool noAncientLitter = true;
+        // On: no sealed box with sleepers and loot is buried on an ordinary map (user card, 2026-12-24: "Shut them off, make our own").
+        public static bool noAncientDangers = true;
+        // On: no broken walls of old houses on ordinary maps either. Off: several of our lands are described with their ruins.
+        public static bool noWallScraps = false;
+        // Off: a new colony gets no dead exostrider, whose transponder starts the mechanitor's quest.
+        public static bool mechanitorRelic = false;
+
         public static bool SalvageLootActive => salvageLoot;
 
         public static bool FieldDisabled(string key)
@@ -60,6 +69,10 @@ namespace RimMandrake.Wreckage
             Scribe_Values.Look(ref disabledFields, "disabledFields", "");
             Scribe_Values.Look(ref wreckFalls, "wreckFalls", true);
             Scribe_Values.Look(ref wreckHazards, "wreckHazards", true);
+            Scribe_Values.Look(ref noAncientLitter, "noAncientLitter", true);
+            Scribe_Values.Look(ref noAncientDangers, "noAncientDangers", true);
+            Scribe_Values.Look(ref noWallScraps, "noWallScraps", false);
+            Scribe_Values.Look(ref mechanitorRelic, "mechanitorRelic", false);
         }
 
         // MOD_OPTIONS_RETROFIT_1: shipped value of every public static bool/float/int setting, read from the field initialisers.
@@ -168,6 +181,19 @@ namespace RimMandrake.Wreckage
                 list.GapLine();
             }
 
+            if (Group(list, "Old Earth scenery of the game", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "noAncientLitter", "noAncientDangers", "noWallScraps", "mechanitorRelic" }))
+            {
+                list.CheckboxLabeled("RM_Wreckage_Setting_NoAncientLitter".Translate(), ref noAncientLitter,
+                    "RM_Wreckage_Setting_NoAncientLitter_Tip".Translate());
+                list.CheckboxLabeled("RM_Wreckage_Setting_NoAncientDangers".Translate(), ref noAncientDangers,
+                    "RM_Wreckage_Setting_NoAncientDangers_Tip".Translate());
+                list.CheckboxLabeled("RM_Wreckage_Setting_NoWallScraps".Translate(), ref noWallScraps,
+                    "RM_Wreckage_Setting_NoWallScraps_Tip".Translate());
+                list.CheckboxLabeled("RM_Wreckage_Setting_MechanitorRelic".Translate(), ref mechanitorRelic,
+                    "RM_Wreckage_Setting_MechanitorRelic_Tip".Translate());
+                list.GapLine();
+            }
+
             if (Group(list, "Fresh wreck falls", RimMandrake.Shared.SettingScope.NextPulse, new[] { "wreckFalls" }))
             {
                 list.CheckboxLabeled("RM_Wreckage_Setting_WreckFalls".Translate(), ref wreckFalls,
@@ -210,6 +236,8 @@ namespace RimMandrake.Wreckage
             RM_MechanicGates.Register("Wreckage.fields", () => RM_WreckageSettings.wreckFields);
             RM_MechanicGates.Register("Wreckage.falls", () => RM_WreckageSettings.wreckFalls);
             RM_MechanicGates.Register("Wreckage.hazards", () => RM_WreckageSettings.wreckHazards);
+            RM_MechanicGates.Register("Wreckage.noAncientLitter", () => RM_WreckageSettings.noAncientLitter);
+            RM_MechanicGates.Register("Wreckage.noAncientDangers", () => RM_WreckageSettings.noAncientDangers);
             // Per-field keys and their aliases (Scald.S6) need the GenStepDefs:
             // RM_WreckFieldStartup registers them after def load.
         }

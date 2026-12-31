@@ -314,7 +314,7 @@
       <color>(236,234,226)</color>
     </graphicData>
     <uiIconScale>0.5</uiIconScale>
-    <altitudeLayer>Floor</altitudeLayer>
+    <altitudeLayer>Building</altitudeLayer>
     <rotatable>false</rotatable>
     <destroyable>false</destroyable>
     <useHitPoints>false</useHitPoints>

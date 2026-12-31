@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Kiln: once the strongest Hutt settlement on the planet, destroyed by a great thermal detonator in a cargo (design/truestore/factions.md, The Hutt
+     Cartel). The mark is on five tiles of the Wastes, and the landmark of the same crater on the middle one (LandmarkDefs/RUT_Kiln.xml). The landmark alone gives the sign, so the
+     crater has one sign and not five. Both stand in this
+     mod because each mod list with the planet loads it. The map piece is Structure Injections' (GenStepDefs_Batch8.xml): without that mod the place keeps
+     its mark and its sign. -->
+<Defs>
+
+  <TileMutatorDef>
+    <defName>RUT_Kiln</defName>
+    <label>the Kiln</label>
+    <description>The strongest Hutt settlement on the planet stood here, until a great thermal detonator came in with the cargo. The ground is still glass, and nothing grows on it.</description>
+    <biomeWhitelist>
+      <li>RM_Wastes</li>
+    </biomeWhitelist>
+    <extraGenSteps>
+      <li MayRequire="mandrake.rut.injections">RUT_GenStep_Kiln</li>
+    </extraGenSteps>
+  </TileMutatorDef>
+
+</Defs>

@@ -661,11 +661,12 @@ namespace RimMandrake.Biomes
             if (Find.World?.landmarks?.landmarks == null) return "no landmarks";
             RM_WorldLookTable.Node f = look["landforms"];
             float size = f.Num("size"), strength = f.Num("strength"), blend = f.Num("blend"), land = f.Num("land"), tint = f.Num("tint");
-            int grid = Table.grid, n = 0, without = 0;
+            int grid = Table.grid, n = 0, without = 0, signs = 0;
             var sheets = new Dictionary<string, Sheet>();
             foreach (KeyValuePair<PlanetTile, Landmark> kv in RM_KnownPlaces.ShownAll(Find.World.landmarks))
             {
                 if (kv.Key.Layer != g.layer || kv.Value?.def == null) continue;
+                if (RM_KnownPlaces.Marks(kv.Value.def) && RM_PlaceSigns.Paints(kv.Key)) { signs++; continue; }      // its painted sign lies there
                 int t = kv.Key.tileId;
                 if (!Table.forms.TryGetValue(kv.Value.def.defName, out List<RM_WorldLookTable.Form> list)) { without++; continue; }
                 RM_WorldLookTable.Form form = list[t % list.Count];
@@ -720,7 +721,7 @@ namespace RimMandrake.Biomes
                 n++;
             }
             foreach (Sheet sh in sheets.Values) sh.Close();
-            return n + " landforms" + (without > 0 ? " and " + without + " without a picture" : "");
+            return n + " landforms and " + signs + " left to the signs of marked places" + (without > 0 ? " and " + without + " without a picture" : "");
         }
 
         // ---------------------------------------------------------------- the one tallest mountain
@@ -729,8 +730,19 @@ namespace RimMandrake.Biomes
         // It keeps its place and its size on the planet at every height of the camera. It bends with the planet.
         const int SummitCells = 8;                   // a net: one flat square would sink under the round ground
 
+        static readonly List<Vector4> summitAt = new List<Vector4>();          // the way to the middle of each great mountain, w = how far its slopes reach on a planet of radius 1
+        static readonly Color SummitRock = new Color(0.17f, 0.15f, 0.16f);     // its black slopes
+
+        /// <summary>The colour of the ground that is seen at a place: that of its biome, or the black slope of the great mountain that is painted over it.</summary>
+        public static Color Shown(BiomeDef b, Vector3 at)
+        {
+            foreach (Vector4 s in summitAt) if ((at.normalized - (Vector3)s).sqrMagnitude < s.w * s.w) return SummitRock;
+            return Shown(b);
+        }
+
         static string BuildSummits(Globe g, RM_WorldLookTable.Look look, List<LayerSubMesh> mine)
         {
+            summitAt.Clear();
             if (!look.Has("summit")) return "";
             RM_WorldLookTable.Node f = look["summit"];
             float from = f.Num("from"), size = f.Num("size") * g.tile, strength = f.Num("strength"), atX = f.Num("atX"), atY = f.Num("atY");
@@ -747,6 +759,8 @@ namespace RimMandrake.Biomes
             foreach (int t in tops)
             {
                 g.Frame(g.at[t], out Vector3 east, out Vector3 north);
+                Vector3 middle = (g.at[t] + (east * (0.5f - atX) + north * (atY - 0.5f)) * size).normalized;
+                summitAt.Add(new Vector4(middle.x, middle.y, middle.z, 0.36f * size));
                 int at = sh.v.Count;
                 for (int y = 0; y <= SummitCells; y++) for (int x = 0; x <= SummitCells; x++)
                 {

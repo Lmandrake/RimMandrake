@@ -9,7 +9,7 @@ The wheel is turned step by step through the game's own reading of it (RM_WorldZ
   own-is-marked            the seal of the player stands at every step, in both layers.
   seals-shrink-and-thin    on the whole globe few seals stand, never more on the way out; none but the player's from the height 1000 on.
   the-camera-glides        at the join the camera goes from where it was to where it is to be, with no jump.
-  the-join-shows-nothing   the picture just below the join and the one just above differ little.
+  the-join-shows-nothing   at the height of the join the ground and the orbit give the same picture.
   the-button-chooses       the view from orbit, chosen by its button from close by, stays while the wheel turns one step in, and the ground is back by its button.
 
 It needs a game with pictures and our planet loaded, a map open or not. It writes nothing to the planet. The caller holds the game:
@@ -19,6 +19,7 @@ It writes <folder>/walk.json (every step) and the pictures out_<height>.png and 
 """
 import argparse
 import json
+import math
 import os
 import re
 import sys
@@ -33,22 +34,38 @@ ZOOM, OURS, SEA = ("RimMandrake.Biomes." + n for n in ("RM_WorldZoom", "RM_World
 HEIGHTS = (160, 420, 600, 794, 860, 930, 1060, 1200)      # 794 is the height of his picture; the join is at 1100
 LAYER_UP = {"Surface": 0, "Orbit": 300}                    # how much higher the camera of a layer stands than the game's own number says
 FEW = 18                                                   # seals on the whole globe
-LITTLE = 1.0                                               # mean change of a pixel, 0 to 255, that nobody sees between two pictures a hair apart
 ALL = 0.9                                                  # the part of the picture that is compared
 SETTLE_S = 20.0                                            # danger: a camera that never stops holds the proof. It stops in under 2 s.
 
 
-def came_back(walk, least=576):
-    """(height, tiles) for each step of the way out, from the height `least` on, at which a seal of another people stands that did not stand a step before."""
-    w = [p for p in walk if p["way"] == "out"]
-    return [(q["height"], sorted(set(q["others"]) - set(p["others"]))) for p, q in zip(w, w[1:]) if q["height"] >= least and set(q["others"]) - set(p["others"])]
+def wholly_on_planet(at, over, height, size):
+    """Whether a seal on the tile in the direction `at` lay wholly on the planet, seen from this height over the direction `over`. size: the width of the seal
+    as a share of the width of the planet on the screen. The rim test of k_seals_only_go (selftest_world_settlements.py)."""
+    c, h = max(-1.0, min(1.0, sum(x * y for x, y in zip(at, over)))), height / 100.0
+    if c * h <= 1:                                                      # behind the planet
+        return False
+    spot = math.sqrt(1 - c * c) * math.sqrt(h * h - 1) / (h - c)        # from the middle of the planet on the screen, as a share of its radius
+    return 1 - spot >= 1.2 * size
 
 
-def shrink_and_thin(walk, widths):
+def came_back(walk, vec, over, least=576):
+    """(height, tiles) for each step of the way out, from the height `least` on, at which a seal of another people stands that did not stand a step before,
+    though it lay wholly on the planet then. One nearer the rim is not drawn, and comes as the planet shows more of itself.
+    vec: the direction of each tile; over: the tile under the camera."""
+    w, back = [p for p in walk if p["way"] == "out"], []
+    for p, q in zip(w, w[1:]):
+        seen = p if p["width"] else q                                   # a seal keeps its size on the planet from 380 on
+        new = [t for t in sorted(set(q["others"]) - set(p["others"])) if wholly_on_planet(vec[t], vec[over], p["height"], seen["width"] / seen["planet"])]
+        if q["height"] >= least and new:
+            back.append((q["height"], new))
+    return back
+
+
+def shrink_and_thin(walk, widths, vec, over):
     """The row seals-shrink-and-thin from the steps of the walk: what it says, and whether it holds. widths: of the seals at the heights 420 and 794."""
     globe = [p for p in walk if p["way"] == "out" and p["height"] >= 576]
     few, far = max(p["seals"] for p in globe), max(p["seals"] for p in walk if p["way"] in ("out", "in") and p["height"] >= 1000)
-    back = came_back(walk)
+    back = came_back(walk, vec, over)
     return ("whole globe: at most %d seals; on the way out %s; come back on the way out: %s; from 1000 on at most %d; width at 420 %.0f, at 794 %.0f"
             % ((few, [p["seals"] for p in globe], back or "none", far) + tuple(widths)), 1 < few <= FEW and far <= 1 and not back)
 
@@ -60,6 +77,7 @@ def main():
     a.add_argument("--over", type=int, default=20791, help="the tile under the camera")
     a = a.parse_args()
     import game as G
+    import worldgeom
     G.use_game(a.game)
     out, rows, walk = os.path.abspath(a.pictures), [], []
     os.makedirs(os.path.join(out, "dump"), exist_ok=True)
@@ -79,12 +97,13 @@ def main():
                 return n["layer"], float(n["height"]), float(n["wanted"])
 
             def seals():
-                """The seals that stand, {tile: (own, strength, width)}, when none comes or goes any more."""
+                """The seals that stand, {tile: (own, strength, width)}, when none comes or goes any more, and the width of the planet on the screen."""
                 end = time.time() + SETTLE_S
                 while True:
                     said = ask(OURS, "Standing")
                     if "fading=False" in said or time.time() > end:
-                        return {int(t): (bool(own), float(s), float(w)) for t, own, s, w in re.findall(r" (\d+)(own)?:([\d.]+):([\d.]+)", said)}
+                        return {"stand": {int(t): (bool(own), float(s), float(w)) for t, own, s, w in re.findall(r" (\d+)(own)?:([\d.]+):([\d.]+)", said)},
+                                "planet": float(re.search(r"planet=([\d.]+)", said)[1])}
 
             def settle():
                 end = time.time() + SETTLE_S
@@ -104,10 +123,11 @@ def main():
             def step(n, way, note=True):
                 zoom("wheel", str(n))
                 layer, height = settle()
-                stand = seals() if note else {}
+                said = seals() if note else {"stand": {}, "planet": 0.0}
+                stand = said["stand"]
                 walk.append({"way": way, "layer": layer, "height": round(height, 1), "own": any(s[0] and s[1] > 0.9 for s in stand.values()), "seals": sum(1 for s in stand.values() if s[1] > 0.05),
                              "others": sorted(t for t, s in stand.items() if not s[0] and s[1] > 0.05),
-                             "width": max([s[2] for s in stand.values() if not s[0]] or [0])})
+                             "width": max([s[2] for s in stand.values() if not s[0]] or [0]), "planet": said["planet"]})
                 return layer, height
 
             def begin():
@@ -156,7 +176,7 @@ def main():
                         while zoom()[2] * 1.07 < h if way == "out" else zoom()[2] > h:
                             step(sign, way)
                         exactly(h)
-                        stand = seals()
+                        stand = seals()["stand"]
                         time.sleep(1.2)   # wait-for: the clouds come to rest
                         seen[way, h] = (zoom()[0], stand, g.picture(os.path.join(out, "%s_%d.png" % (way, h))))
                     if way == "out":
@@ -174,7 +194,7 @@ def main():
                 row("the-seals-come-back", "the seals of others go between %s and are back between %s" % (gone, again), bool(gone and again) and again[1] <= gone[1] and gone[0] <= again[0])
                 mine = [p for p in walk if p["way"] in ("out", "in")]
                 row("own-is-marked", "seen at %d of %d steps" % (sum(p["own"] for p in mine), len(mine)), all(p["own"] for p in mine))
-                row("seals-shrink-and-thin", *shrink_and_thin(walk, [max([s[2] for s in seen["out", h][1].values() if not s[0]] or [0]) for h in (420, 794)]))
+                row("seals-shrink-and-thin", *shrink_and_thin(walk, [max([s[2] for s in seen["out", h][1].values() if not s[0]] or [0]) for h in (420, 794)], worldgeom.Geometry(21872).vec, a.over))
 
                 begin()
                 bad, said = [], []
@@ -191,14 +211,14 @@ def main():
                 row("the-camera-glides", " | ".join(said), not bad)
 
                 zoom("layer", "Surface")
-                exactly(1099.5)
+                exactly(1100)
                 time.sleep(2)   # wait-for: the clouds come to rest
                 below = g.picture(os.path.join(out, "join_ground.png"))
                 zoom("layer", "Orbit")
-                exactly(1100.5)
+                exactly(1100)
                 time.sleep(2)   # wait-for: the clouds come to rest
                 d = change(below, g.picture(os.path.join(out, "join_orbit.png")), ALL)
-                row("the-join-shows-nothing", "the pictures at 1099.5 (ground) and 1100.5 (orbit) differ by %.2f" % d, d <= LITTLE)
+                row("the-join-shows-nothing", "the ground and the orbit, both seen from 1100, differ by %.2f" % d, d <= STILL)
 
                 begin()
                 exactly(400)

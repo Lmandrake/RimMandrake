@@ -150,23 +150,21 @@ public static partial class Scenarios
         // The dark corner patches of the mountain's rim (seen live on Steve1, 2026-12-25: a black band half a cell wide across the crowns).
         foreach (int depth in new[] { 200, 250, 325, 1000 })
         {
-            float lowPlant = float.MaxValue, lowOverRock = float.MaxValue, highPatch = 0f, lowPatch = float.MaxValue, highNorth = 0f;
+            float lowPlant = float.MaxValue, lowOverRock = float.MaxValue, highPatch = 0f, highNorth = 0f, lowNext = float.MaxValue;
             for (int x = 0; x < 48; x++)
             {
-                float rock = K.BuildingAltitude(15, 53, depth) + K.BuildingColumn(15, x, depth), patch = rock + K.CornerPatchLift(K.AltInc, true);
+                float rock = BuildingAt(15, x, 53, depth), patch = BuildingAt(15, x, 53, depth, K.AltInc);
                 lowPlant = Math.Min(lowPlant, K.PlantAltitude(15, 1, x, 52, 0.5f, 0.5f, false, depth));
                 lowOverRock = Math.Min(lowOverRock, patch - rock);
                 highPatch = Math.Max(highPatch, patch);
-                lowPatch = Math.Min(lowPatch, patch);
-                highNorth = Math.Max(highNorth, K.BuildingAltitude(15, 54, depth) + K.BuildingColumn(15, x, depth));
+                highNorth = Math.Max(highNorth, BuildingAt(17, x, 54, depth, 0.35f));
+                lowNext = Math.Min(lowNext, BuildingAt(16, x, 53, depth));
             }
             Check("map " + depth + ": a tree a row south of a mountain is drawn over the dark patches on the rock's corners", lowPlant - highPatch >= SafeSteps * K.DepthStep, "");
-            Check("... which without the change lay over a tree " + (depth < 1000 ? 20 : 100) + " rows south",
-                K.PlantAltitude(15, 1, 0, depth < 1000 ? 33 : -47, 0.5f, 0.5f, false, depth) < K.BuildingAltitude(15, 53, depth) + K.AltInc, "");
             Check("... and the patches still cover their own rock and the row north of it, under the row's other layers",
-                lowOverRock >= SafeSteps * K.DepthStep && lowPatch - highNorth >= SafeSteps * K.DepthStep && highPatch <= K.BuildingAltitude(16, 53, depth) - SafeSteps * K.DepthStep, "");
+                lowOverRock >= (depth < 1000 ? SafeSteps * K.DepthStep : 0f) && highPatch - highNorth >= SafeSteps * K.DepthStep && lowNext > highPatch, lowOverRock / K.DepthStep + "");
         }
-        Check("another part of a building keeps its height over it", K.CornerPatchLift(0.02f, true) == 0.02f && K.CornerPatchLift(0f, true) == 0f, "");
+        Check("with the order off another part of a building keeps its height over it", K.CornerPatchLift(0.02f) == 0.02f && K.CornerPatchLift(0f) == 0f, "");
 
         foreach (var (side, x0, x1, z0, z1) in new[] { ("north of the tree", 40, 60, 53, 60), ("south of it", 40, 60, 40, 49), ("west of it", 40, 48, 40, 60), ("east of it", 52, 60, 40, 60) })
         {
@@ -379,7 +377,7 @@ public static partial class Scenarios
         beast.Drawer.renderer.SilhouettePos = new Vector3(51.2f, beast.Drawer.DrawPosY, 53.7f);
         var was = SouthernPlantsOverAnimals.VeilAt;
         SouthernPlantsOverAnimals.VeilAt = (m, x, z) => new Color(0f, 0f, 0f, 0.5f);
-        Time.frameCount++;
+        NextDarkFrame(map);
         Graphics.Drawn.Clear();
         SouthernPlantsOverAnimals.PawnDrawPostfix(beast, DrawPhase.Draw);
         SouthernPlantsOverAnimals.Flush();

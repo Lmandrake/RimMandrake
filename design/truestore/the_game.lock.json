@@ -412,6 +412,17 @@
    }
   },
   {
+   "statement": "Every sound of the game is clean: no white noise, hiss, static, bit crushing or noisy filter, in a droid, an animal, a ship or a machine. \"Sound files should be clean unless they actually DO represent wind or waves or something.\" \"Very few technological environments just have ambient growling white noise.\" The door of the sound record measures each file and refuses a bed of plain noise for a need that names no real noise (`./sound`, `src/RimMandrake/Utils/sound/noise.py`) (2026-12-31). [SAID:3537]",
+   "sources": {
+    "SAID:3537": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T18:31:11Z\", \"eid\": \"S20261231T183111Z-d3c2\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T183111Z-d3c2\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"For animals, I think I can do a lot of recording myself with my voice to get us partly there, and then we can distort the animals the rest of the way. The worst droid voices ALSO have white noise added to them or via distortion of some kind of filter. I'm never going to want that. Sound files should be clean unless they actually DO represent wind or waves or something. And the ship backgrounds and tech noises had that same defect. Very few technological environments just have ambient growling white noise.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Empire is the one military pursuer that escalates, and it searches from orbit. Its detection timer forces the ship off any open-sky tile in under one growing season. [CAMPAIGN:53-55]",
    "sources": {
     "CAMPAIGN:53-55": {
@@ -638,9 +649,9 @@
    }
   },
   {
-   "statement": "There is no world generation in any version, and no setting that could roll another planet. [RULINGS:923-924]",
+   "statement": "There is no world generation in any version, and no setting that could roll another planet. [RULINGS:930-931]",
    "sources": {
-    "RULINGS:923-924": {
+    "RULINGS:930-931": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Permanently ban automated or programmatic worldgen and any player-facing worldgen, seed sweep, variant generator, or setting that could roll an alternative planet. Close such requests as dropped, never deferred to v2.",

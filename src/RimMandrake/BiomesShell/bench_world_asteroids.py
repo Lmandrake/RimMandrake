@@ -149,10 +149,10 @@ class Bench:
         if self.kinds and not timed: self.draw_belt(eye)
         verts, tris = [], []
         for k in sorted(rocks, key=lambda k: float((k["at"] - eye) @ n)):
-            depth = -float((k["at"] - eye) @ n); R = max(k["size"], k.get("least", number("leastPixels") * (k["size"] / number("sizeLarge") + .25)) * depth / focal); g = 1.10 * R * (1.6 if k["halo"][3] else 1); l = k["look"]
+            depth = -float((k["at"] - eye) @ n); R = max(k["size"], k.get("least", number("leastPixels") * (k["size"] / number("sizeLarge") + .25)) * depth / focal); g = 1.10 * R * (1.6 if k["halo"][3] and not k.get("mark") else 1); l = k["look"]
             i = len(verts); tris += [i, i + 1, i + 2, i, i + 2, i + 3]
             for x, y in ((-g, -g), (g, -g), (g, g), (-g, g)):
-                verts.append([*(k["at"] + np.array(right) * x + np.array(up) * y), *k["halo"], *k["at"], R, *k["turn"], k.get("show", 1), *l["stone"], k["shape"] + l["shine"] * .8, *l["ore"], l["much"] * .98 + 2 * k["lamp"]])
+                verts.append([*(k["at"] + np.array(right) * x + np.array(up) * y), *k["halo"], *k["at"], R, *k["turn"], k.get("show", 1), *l["stone"], k["shape"] + l["shine"] * .8, *l["ore"], l["much"] * .98 + 2 * k["lamp"] + 4 * k.get("mark", 0)])
         if not verts: return np.frombuffer(fb.read(components=3), "u1").reshape(h, w, 3)[::-1].copy()
         vb, ib = self.ctx.buffer(np.array(verts, "f4").tobytes()), self.ctx.buffer(np.array(tris, "i4").tobytes())
         names = ["inPosition", "inColor", "inUv0", "inUv1", "inUv2", "inUv3"]
@@ -171,7 +171,12 @@ class Bench:
 
     def view(self, name, size, **k):
         np = self.np; lon, lat, far = VIEWS[name]; n = np.array(direction(lon, lat)); right = np.cross(n, [0, 1, 0]); right /= np.linalg.norm(right)
-        return self.draw(k.pop("rocks", None) or self.line(), n * far, right, np.cross(right, n), size, **k)
+        rocks = k.pop("rocks", None) or self.line()
+        if self.kinds:
+            for q in rocks:                                                                      # Mark() of RM_WorldAsteroids.cs
+                see = n * far - q["at"]; day = -float(see[2]) / np.linalg.norm(see); a = number("markDay") * (.5 + .5 * day) + number("markNight") * (.5 - .5 * day)
+                q.update(mark=1, halo=[*(np.array(q["look"]["ore"]) * .65 + .35), a])
+        return self.draw(rocks, n * far, right, np.cross(right, n), size, **k)
 
     def lineup(self, px, sun):
         """Rows = looks, columns = their shapes, as seen from straight before them."""
@@ -185,10 +190,10 @@ class Bench:
         return self.draw(rocks, eye, np.array([1., 0, 0]), np.array([0, 1., 0]), (cols * px, len(names) * px), planet=False, focal=focal, sun=sun)
 
 
-    def one(self, at, eye, sun=(0, 0, -1), size=5.0, halo=(0, 0, 0, 0), px=160, shape=3, look="Common"):
+    def one(self, at, eye, sun=(0, 0, -1), size=5.0, halo=(0, 0, 0, 0), px=160, shape=3, look="Common", mark=0):
         """One rock in the middle of the picture, seen from `eye`; as numbers from 0 to 1, with its half width in pixels = px * 0.4."""
         np = self.np; at, eye = np.array(at, float), np.array(eye, float); n = (eye - at) / np.linalg.norm(eye - at); right = np.cross([0, 1, 0], n); right /= np.linalg.norm(right)
-        rock = dict(at=at, turn=np.array([.3, .5, .1]), look=self.looks[look], shape=shape, size=size, halo=list(halo), lamp=0, least=0)
+        rock = dict(at=at, turn=np.array([.3, .5, .1]), look=self.looks[look], shape=shape, size=size, halo=list(halo), lamp=0, least=0, mark=mark)
         return self.draw([rock], eye, right, np.cross(n, right), (px, px), planet=False, focal=px * .4 / size * np.linalg.norm(eye - at), sun=sun).astype(float).mean(-1) / 255
 
     def check(self):
@@ -212,6 +217,12 @@ class Bench:
         out["seen_through_the_planet"] = float(np.ptp(self.one([0, 0, 130.], [0, 0, -700.])[d < .5]))
         out["past_the_edge"] = float(np.abs(full - sky)[d > 1.03].max())
         out["halo"] = float((self.one(far, [0, 0, 5600.], (0.1, 0.1, 1), halo=(.8, .9, 1, .85)) - sky)[(d > 1.0) & (d < 1.1)].mean())
+        # from the night side, a rock beside the planet (the planet is on the left): its form shows on that side alone, and one that can be flown to is lighter, with no ring round it
+        night = [[self.one([130., 0, 0], [130., 0, 700.], look=l, **k) for l in self.looks] for k in ({}, dict(halo=(.8, .8, .8, .95), mark=1))]
+        half = lambda i, s: float((i - sky)[(d > .5) & (d < .85) & (x * s > 0)].clip(0).mean())
+        out["night_one_side"] = min(half(i, -1) / max(half(i, 1), 1e-3) for i in night[1])
+        out["marked_lighter"] = min(bright(b) / bright(a) for a, b in zip(*night))
+        out["marked_past_the_edge"] = max(float(np.abs(i - sky)[d > 1.03].max()) for i in night[1])
         shapes = [self.one(far, [0, 0, 5600.], unit([.5, .5, .7]), shape=k) for k in range(10)]
         out["least_unlike"] = min(float(np.abs(a - b)[d < 1].mean()) for i, a in enumerate(shapes) for b in shapes[:i])
         tiny = self.one(far, [0, 0, 5600.], unit([1, 0, .4]), px=26)

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -237,6 +238,36 @@ def t_a_change_keeps_the_picture_it_changes():
     check("a ground is opaque and tiles", ground.get("background") == "opaque" and "seamless" in ground.get("prompt", ""), str(ground)[:300])
 
 
+def t_a_wish_for_a_new_outline_says_so_to_the_painter_and_to_the_check():
+    """The FlowWorks heaps of 2026-12-31: the order said "keep the silhouette" and "a crowd of about ten", and 78 were refused."""
+    import builder_wishes as B
+    from PIL import Image
+    hs, st = queue(None)
+    old = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    old.paste((90, 90, 90, 255), (70, 16, 186, 240))
+    (hs / "runs" / RUN / "mod").mkdir()
+    old.save(hs / "runs" / RUN / "mod" / "bottle.png")
+    heap = {"id": "heap", "thing": "bottles", "draw": "ten of exactly this bottle, heaped", "change_of": "mod/bottle.png", "outline": "new"}
+    world(hs.parent, [heap, dict(heap, id="red", draw="it is red", outline=None)])
+    B.feed(st, 9, False)
+    jobs = {n: json.loads((st / "pending" / f"wish_inhabited_{n}.json").read_text()) for n in ("heap", "red")}
+    check("the order of a heap does not ask for the old silhouette, and tells the check", jobs["heap"].get("outline") == "new"
+          and "silhouette" not in jobs["heap"]["prompt"], str(jobs["heap"])[:400])
+    check("the order of a plain change asks for it as before", "outline" not in jobs["red"] and "silhouette" in jobs["red"]["prompt"])
+    new = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    new.paste((90, 90, 90, 255), (60, 40, 170, 220))
+    for n in ("heap", "red"):
+        (st / "_artsrc" / f"wish_inhabited_{n}").mkdir()
+        new.save(st / "_artsrc" / f"wish_inhabited_{n}" / f"wish_inhabited_{n}.png")
+        (st / "pending" / f"wish_inhabited_{n}.json").rename(st / "done" / f"wish_inhabited_{n}.json")
+    B.deliver(st, OK)
+    got = {n: Image.open(next((hs / "runs" / RUN / "inbox").glob(f"*/{n}.png"))).getbbox() for n in ("heap", "red")}
+    check("the heap is delivered as drawn; the plain change lies where the old one lay",
+          got == {"heap": (60, 40, 170, 220), "red": (70, 16, 186, 240)}, str(got))
+    check("one fault: outline without change_of", len(B.faults(dict(TANK, outline="new"), Path("."))) == 1)
+    check("one fault: another word for outline", len(B.faults(dict(heap, outline="wider"), hs / "runs" / RUN)) == 1)
+
+
 def t_a_fault_of_form_is_named():
     import builder_wishes as B
     for name, bad in (("id", dict(TANK, id="Bad Id")), ("round in the id", dict(TANK, id="tank_r2")), ("facing", dict(TANK, facings=["up"])),
@@ -244,6 +275,11 @@ def t_a_fault_of_form_is_named():
                       ("no cells", {k: v for k, v in TANK.items() if k != "cells"})):
         check(f"one fault: {name}", len(B.faults(bad, Path("."))) == 1, str(B.faults(bad, Path("."))))
     check("a good wish has no fault", B.faults(TANK, Path(".")) == [], str(B.faults(TANK, Path("."))))
+    hs, _ = queue([dict(TANK, kind="poster")])
+    said = subprocess.run([sys.executable, str(HERE / "builder_wishes.py"), "check", str(hs / "runs" / RUN / "outbox" / "art_wanted.json")],
+                          capture_output=True, text=True)
+    check("`check FILE` names the wish, the field and its repair", said.returncode == 1
+          and f"{RUN} wish water_tank: kind 'poster': use one of thing, building" in said.stdout, f"{said.returncode} {said.stdout}{said.stderr}")
 
 
 def t_a_letter_waits_for_the_last_drawing_of_the_run():
@@ -420,7 +456,8 @@ def main() -> int:
                   t_a_wish_is_filed_once, t_no_open_wish_says_so,
                   t_a_list_without_its_json_is_named, t_the_feeders_own_lists_come_first, t_a_broken_list_stops_no_other,
                   t_the_cap_counts_drawings, t_the_first_wish_of_each_run_goes_before_any_second,
-                  t_a_change_keeps_the_picture_it_changes, t_a_fault_of_form_is_named, t_a_letter_waits_for_the_last_drawing_of_the_run,
+                  t_a_change_keeps_the_picture_it_changes, t_a_wish_for_a_new_outline_says_so_to_the_painter_and_to_the_check,
+                  t_a_fault_of_form_is_named, t_a_letter_waits_for_the_last_drawing_of_the_run,
                   t_a_letter_waits_for_an_unfiled_wish, t_a_letter_waits_when_filing_a_retry_fails,
                   t_no_judge_is_no_verdict, t_a_changed_picture_that_drifted_is_put_back_in_its_place, t_a_run_gets_one_letter, t_a_picture_is_delivered_once,
                   t_a_refused_drawing_is_asked_for_again_with_the_words_of_the_judge, t_after_the_last_round_the_letter_says_refused,

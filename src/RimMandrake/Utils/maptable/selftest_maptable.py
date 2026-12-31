@@ -278,6 +278,7 @@ class Edits(unittest.TestCase):
         self.assertEqual(new.elev, 1100)
         self.assertAlmostEqual(new.heat, CLEAN.tiles[SAND].heat - 5.5, places=5)
         self.assertEqual(E.height(CLEAN, [SAND], "300")[SAND].elev, 300)
+        self.assertAlmostEqual(E.height(CLEAN, [SAND], "300")[SAND].heat, CLEAN.tiles[SAND].heat - 1.1, places=5)
         self.assertEqual(E.height(CLEAN, [SAND], "-40")[SAND].elev, 60)
         with self.assertRaises(E.Refused):
             E.height(CLEAN, [SAND], "-200")
@@ -645,6 +646,18 @@ class Sitting(unittest.TestCase):
 
 
 class Tour(unittest.TestCase):
+    def check_command(self, words):
+        """A command of a stop is a kind of edit and, where the kind has actions, an action that cli.py accepts."""
+        self.assertTrue(all(isinstance(w, str) for w in words), words)
+        self.assertIn(words[0], cli.EDITS)
+        if words[0] in cli.VERBS:
+            self.assertIn(words[1], cli.VERBS[words[0]], words)
+
+    def test_a_misspelled_action_is_not_a_command(self):
+        for kind in ("river", "road", "mutator", "landmark", "place", "region"):
+            with self.assertRaises(AssertionError, msg=kind):
+                self.check_command([kind, "trun", "5"])
+
     def test_each_stop_can_be_shown_and_done(self):
         with open(cli.TOUR, encoding="utf-8") as fh:
             ss = json.load(fh)["stops"]
@@ -656,8 +669,7 @@ class Tour(unittest.TestCase):
             for tile, what in s.get("places", []):
                 self.assertTrue(tile in CLEAN.tiles and what, s["id"])
             for words in s.get("do", []):
-                self.assertTrue(all(isinstance(w, str) for w in words), words)
-                self.assertIn(words[0], cli.EDITS)
+                self.check_command(words)
                 if words[0] == "paint":
                     self.assertTrue(os.path.exists(os.path.join(cli.REPO, words[1])), words[1])
 
@@ -827,7 +839,7 @@ def t_the_heat_follows_the_height():
 
 
 def t_each_stop_can_be_shown_and_done():
-    holds(Tour, "test_each_stop_can_be_shown_and_done")
+    holds(Tour, "test_each_stop_can_be_shown_and_done", "test_a_misspelled_action_is_not_a_command")
 
 
 def t_the_tour_page_says_the_tour_of_today():
@@ -850,6 +862,10 @@ def t_the_planet_is_carried_and_all_else_stays():
     passes("selftest_carry")
 
 
+def t_a_list_is_written_without_a_game_or_refused():
+    passes("selftest_offline")
+
+
 def main():
     bad = 0
     for t in (t_an_edit_shows_at_once_and_keeps_his_words, t_undo_gives_the_first_planet_back, t_undo_never_eats_a_later_edit,
@@ -858,7 +874,8 @@ def main():
               t_no_click_no_write, t_the_base_save_is_never_written, t_the_copy_keeps_its_areas, t_a_broken_ruling_is_named_with_its_tile,
               t_a_ruling_without_a_planted_fault_is_refused, t_a_check_that_throws_is_not_a_pass, t_a_river_edit_leaves_a_river_that_flows,
               t_the_river_of_the_globe_is_on_the_map, t_the_heat_follows_the_height, t_each_stop_can_be_shown_and_done,
-              t_the_tour_page_says_the_tour_of_today, t_every_mark_is_true_of_its_tile, t_the_planet_is_carried_and_all_else_stays):
+              t_the_tour_page_says_the_tour_of_today, t_every_mark_is_true_of_its_tile, t_the_planet_is_carried_and_all_else_stays,
+              t_a_list_is_written_without_a_game_or_refused):
         try:
             t()
             print("ok   %s" % t.__name__)

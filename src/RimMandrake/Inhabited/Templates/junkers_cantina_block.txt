@@ -267,7 +267,7 @@ THING	Table1x2c	7	7	1	Steel
 THING	Stool	5	6	0	Steel
 THING	Stool	7	6	0	Steel
 THING	Stool	8	6	0	Steel
-THING	AncientBarrel	1	8	0	-
+THING	FermentingBarrel	1	8	0	-
 THING	Table1x2c	3	3	1	Steel
 THING	DiningChair	4	2	0	Steel
 THING	DiningChair	3	2	0	Steel
@@ -289,8 +289,8 @@ THING	OuterRim_StorageCrate	7	11	0	-
 THING	TorchLamp	7	14	0	-
 THING	TorchWallLamp	1	11	3	-
 THING	Shelf	14	11	3	Steel
-THING	AncientBarrel	9	14	0	-
-THING	AncientBarrel	14	14	0	-
+THING	FermentingBarrel	9	14	0	-
+THING	FermentingBarrel	14	14	0	-
 THING	OuterRim_StorageCrate	14	13	3	-
 THING	TorchLamp	9	11	0	-
 ROOF	0	0	RoofConstructed

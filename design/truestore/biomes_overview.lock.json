@@ -527,6 +527,17 @@
    }
   },
   {
+   "statement": "The sound of a biome is a score of many parts, never one loop: \"a rich symphony of calls, wind, rattles, etc. unique to that place\" that must \"tell you a lot about a place\". A biome is never \"just a slightly windy sound\" (2026-12-31). [SAID:3536]",
+   "sources": {
+    "SAID:3536": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T18:29:51Z\", \"eid\": \"S20261231T182951Z-9f93\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T182951Z-9f93\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"I can just tell you a bunch of feedback though. MANY of the biome sounds were just white noise like staticy wind with very slight variations. Biomes shouldn't just be a slightly windy sound and that's that. It should be a rich symphony of calls, wind, rattles, etc. unique to that place. It should tell you a lot about a place. The animal noises were clearly produced with a synthesizer and rather poorly. The furnace beast just sounded like yet more white noise. The firehawk was a badly synthesized cry mixed with white noise. And yes, I've been expanding what I consider acceptable for droids mostly out of necessaity. I have high hopes for the HanSolo sound Fable run that's going on right now for a \\\"grammar\\\" of droid speech will allow me to be picky again.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:160-162]",
    "sources": {
     "RULINGS:160-162": {

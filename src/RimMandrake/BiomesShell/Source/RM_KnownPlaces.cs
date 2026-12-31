@@ -25,7 +25,9 @@ namespace RimMandrake.Biomes
     {
         public static readonly string[] Signs = { "OldWorks", "Oasis", "Land", "Maw", "Vent" };
 
-        public string sign;                                  // the family: World/RM_Marks/<sign> and <sign>_Spent
+        public string sign;                                  // the family: from afar one sign stands for its neighbours of the same family
+        public string picture;                               // the painted sign of this kind; a kind that can be stripped has <picture>_Spent beside it
+        public float ofItsLand;                              // 0 to 1: how much of its colour it has from the land under it (a ruin that the land fills)
         public int order;                                    // of two kinds on one tile the lower one gives the sign
         public bool famous;                                  // known on day one
         public bool saysWhich;                               // the text names the mutator too ("ancient heat vent")
@@ -37,7 +39,8 @@ namespace RimMandrake.Biomes
         public override IEnumerable<string> ConfigErrors()
         {
             foreach (string e in base.ConfigErrors()) yield return e;
-            if (!Signs.Contains(sign)) yield return "no sign of the name " + sign;
+            if (!Signs.Contains(sign)) yield return "no family of the name " + sign;
+            if (picture.NullOrEmpty()) yield return "no picture for its sign";
             if (neverSpent == gifts.Count > 0) yield return "says neither or both of neverSpent and gifts";
         }
     }

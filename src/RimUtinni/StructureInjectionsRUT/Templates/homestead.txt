@@ -165,7 +165,7 @@ THING	HorseshoesPin	8	2	0	WoodLog
 THING	ShelfSmall	8	3	0	WoodLog
 THING	PlantPot	4	3	0	WoodLog
 THING	ShelfSmall	3	2	0	WoodLog
-THING	AncientCrate	3	3	0	-
+THING	ShelfSmall	3	3	0	WoodLog
 THING	Filth_Dirt	4	2	0	-
 THING	WallLamp	3	4	0	-
 THING	StandingLamp	1	4	0	-
@@ -180,7 +180,7 @@ THING	Wall	7	13	0	WoodLog
 THING	Wall	8	13	0	WoodLog
 THING	Door	8	12	0	WoodLog
 THING	Shelf	6	11	0	WoodLog
-THING	AncientCrate	5	11	0	-
+THING	ShelfSmall	5	11	0	WoodLog
 THING	StandingLamp	5	12	0	-
 THING	SolarGenerator	13	4	0	-
 THING	PowerConduit	11	2	0	-

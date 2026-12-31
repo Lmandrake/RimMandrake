@@ -4,7 +4,8 @@
     python3 stamp_names.py <dump folder> <list.jsonl> --base <save> [--first <list.jsonl>]... [--out <folder>]
 
 The stamp takes every old named region off the planet and gives each tile the name that regions.csv gives it on THIS planet
-(build.py works the rules out again on the dump). Nothing else of a tile changes. Then, with the game on a fresh copy of the save:
+(build.py works the rules out again on the dump). Each tile of the Fall Line gets the mark RUT_FallLine and no other tile keeps it: the mod
+Fall Line Arrivals lets wrecks fall where the mark stands. Nothing else of a tile changes. Then, with the game on a fresh copy of the save:
 
     python3 src/RimMandrake/Utils/maptable/cli.py replay <list.jsonl> --save-as <a new name>
 
@@ -25,14 +26,17 @@ import build as B        # noqa: E402
 
 FIRST_ID = -1000         # a new region stands in the list under -1000, -1001, ...: the game gives its own number at the replay
 RADIUS = 100.0           # the planet of the game
+MARK_OF = {"Fall Line": "RUT_FallLine"}      # a name that is a rule of play too: the mark that a map of its tiles is made and played by
 SAID = ("Can anything be done with the placenames on the worldmap? They are faint white ghosts that seem far too large and rather in the "
         "way, while adding little. It would be worth a pass to have Fable revisit them, regenerate them based on what's really there now, "
-        "and display them better. Yes, I'm happy with the mark placement and repaint.")
+        "and display them better. Yes, I'm happy with the mark placement and repaint. | There should be no Latnern Deeps area of the map. \"Help Yourself\" -> The Trembling. "
+        "Sunreach -> Darkreach. [...] They should be evocative, not slapstick. [...] Lampless is good. Mould Marches -> The Marches. Fall Line was supposed to be a "
+        "large area where things tend to fall from orbit onto the planet.")
 
 
-def edit_of(p, region, labels):
+def edit_of(p, region, labels, mark_of=MARK_OF):
     """(tiles {id: (before, after)}, regions [(before, after)]): every old region goes, each name of `labels` comes with its tiles.
-    region: {tile: name}. A tile with no name ends in no region."""
+    region: {tile: name}. A tile with no name ends in no region. mark_of: {name: the mark that its tiles carry and no other tile}."""
     import record as R
     ids, pairs = {}, []
     for k, l in enumerate(labels):
@@ -47,6 +51,10 @@ def edit_of(p, region, labels):
     for t, was in p.tiles.items():
         s = was.copy()
         s.region = ids[region[t]] if t in region else -1
+        mark = mark_of.get(region.get(t))
+        s.mutators = [m for m in s.mutators if m == mark or m not in mark_of.values()]
+        if mark and mark not in s.mutators:
+            s.mutators.append(mark)
         tiles[t] = (was, s)                           # each tile leaves its old region, so each is in the edit
     pairs += [(R.region_row(r), None) for _, r in sorted(p.regions.items())]
     return tiles, pairs
@@ -80,7 +88,7 @@ def main(argv=None):
     with open(save, "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
     rec.begin(sitting=os.path.splitext(os.path.basename(a.list))[0], base=a.base, base_sha256=sha, tiles=len(p.tiles), at=at)
-    rec.add("stamp: the names of lands and seas, and no other", SAID, at, tiles, regions=pairs)
+    rec.add("stamp: the names of lands and seas and no other, and the mark of the Fall Line on its tiles", SAID, at, tiles, regions=pairs)
     print("%d old names go, %d names come, on %d of %d tiles" % (len(p.regions), len(labels), len(region), len(p.tiles)))
     return 0
 

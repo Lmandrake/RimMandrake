@@ -104,11 +104,11 @@ THING	WallLamp	9	3	1	-
 THING	RUT_WindowAdobe	10	5	0	BlocksSandstone
 THING	RUT_WindowAdobe	2	2	0	BlocksSandstone
 THING	Filth_Dirt	7	2	0	-
-THING	AncientCrate	6	4	0	-
-THING	AncientCrate	5	3	0	-
-THING	AncientBarrel	8	4	0	-
+THING	ShelfSmall	6	4	0	WoodLog
+THING	ShelfSmall	5	3	0	WoodLog
+THING	FermentingBarrel	8	4	0	-
 THING	SculptureSmall	7	4	0	BlocksSandstone
-THING	AncientBarrel	4	3	0	-
+THING	FermentingBarrel	4	3	0	-
 THING	PlantPot	9	2	0	WoodLog
 THING	Table1x2c	3	8	1	WoodLog
 THING	Filth_ScatteredDocuments	3	8	0	-
@@ -120,9 +120,9 @@ THING	WallLamp	9	7	1	-
 THING	Fence	0	1	0	WoodLog
 THING	Fence	0	3	0	WoodLog
 THING	Hay	0	2	0	-
-THING	AncientCrate	12	3	0	-
-THING	AncientCrate	12	5	0	-
-THING	AncientCrate	13	7	0	-
+THING	ShelfSmall	12	3	0	WoodLog
+THING	ShelfSmall	12	5	0	WoodLog
+THING	ShelfSmall	13	7	0	WoodLog
 ROOF	2	1	RoofConstructed
 ROOF	2	2	RoofConstructed
 ROOF	2	3	RoofConstructed

@@ -6,7 +6,7 @@ Design and promises: design/specs/2026-12-19-sound-roster/boundary.md. Run it as
     ./sound ls [TEXT] [--family F] [--mod M] [--status S]   one line per need, then one count line
     ./sound show NEED                                       the need, then one line per candidate (* = locked)
     ./sound need add ID --family F [--kind oneshot|loop|song] [--mod M] [--home roster|hand] [--desc ..] [--ref ..]
-    ./sound need set ID key=value...                        family kind mod home desc ref param.<field> (empty drops)
+    ./sound need set ID key=value...                        family kind mod home desc ref noise param.<field> (empty drops)
     ./sound need mv OLD NEW                                 rename (the need file moves; `was` keeps OLD)
     ./sound need rm ID                                      the need goes; its samples stay
     ./sound add NEED FILE|SAMPLE... [--origin owned|remix|generated] [--from SAMPLE...] [--rights R] [--source ..]
@@ -15,12 +15,19 @@ Design and promises: design/specs/2026-12-19-sound-roster/boundary.md. Run it as
     ./sound unlock NEED
     ./sound publish [--apply] [--deploy]                    write every lock into the mods; dry run unless --apply
     ./sound check                                           faults of the record and of what the mods hold
+    ./sound verdict refused|passed-trial SAMPLE... [--at DATE] [--where ".."] [--owner-said|--per-ruling|--why ".."]   what the user's ear said
+    ./sound noise [TEXT] [--mod M]                          each clip that a mod plays and that breaks the clean-sound rule
     ./sound page [TEXT] [--family F] [--mod M] [--status S] [--name N] [--by seat:S|judge:M]   the listening sheet
     ./sound enact <store>/<name>.decisions.json [--publish] [--deploy]   lock the rows marked Lock on the sheet
     ./sound scan-defs DIR [--origin O] [--rights R] [--home H] [--strip PREFIX] [--family F] [--mod M] [--source-label L]
     ./sound samples [TEXT] [--origin O]                     one line per sample
     ./sound sync RSYNC_SOURCE                               copy missing store bytes, e.g. host:/path/soundstore
     ./sound log NEED | where | help
+
+The clean-sound rule (the user, 2026-12-31): a sound is clean; noise stands only in a sound of a thing that truly is
+noise. `add` and `lock` measure each file (noise.py) and refuse one that is a bed of plain noise, unless the need says
+which real noise it is: `./sound need set ID noise=wind` (wind waves rain steam sand fire thunder explosion water
+engine-exhaust). A sample that the user refused (`verdict refused`) is never locked again.
 
 A SAMPLE is a sha256 prefix (6+ hex), `vanilla:clip:<clipPath>` or `vanilla:folder:<clipFolderPath>`.
 Environment: SOUNDSTORE (byte store; default <rmpaths data root>/soundstore), SOUND_DB (record dir; default
@@ -44,6 +51,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.append(str(HERE))      # noise.py, for a caller that imports roster from another folder
 REPO_DEFAULT = HERE.parents[3]
 SCHEMA = 1
 AUDIO_EXTS = (".wav", ".ogg", ".mp3")
@@ -51,6 +60,7 @@ ORIGINS = ("owned", "remix", "generated", "vanilla")
 KINDS = ("oneshot", "loop", "song")
 HOMES = ("roster", "hand")
 AUTH = ("owner_said", "by_card", "per_ruling", "sheet", "why")
+VERDICTS = ("refused", "passed-trial")
 STATUSES = ("EMPTY", "OPEN", "STANDIN", "LOCKED", "UNPUBLISHED")
 ID_RX = re.compile(r"^[A-Za-z0-9_-]+$")   # defNames we ship hold `-` (Armoury)
 GEN = "SoundRoster"        # the folder name publish owns in Sounds/, Defs/SoundDefs/ and Patches/
@@ -209,6 +219,7 @@ class Roster:
         self.needs, self.samples = {}, {}
         self._dirty, self._removed, self._samples_dirty = set(), set(), False
         self._hand_index, self._hand_plays, self._nomedia, self._skipped = None, {}, {}, {}
+        self._noise, self.door_lines = None, []
         self.load()
 
     # ---- the record -------------------------------------------------------------------------------------------
@@ -389,8 +400,15 @@ class Roster:
                     n["params"][k[6:]] = v
             elif k in ("family", "kind", "mod", "home", "desc", "ref"):
                 n[k] = v
+            elif k == "noise":      # which real noise the sound is; kept only when set, so other need files do not change
+                import noise as NZ
+                if v and v not in NZ.REAL_NOISE:
+                    raise Refused(f"BAD NOISE {v} (the real noise that the sound is: {' '.join(NZ.REAL_NOISE)}; empty drops)")
+                n.pop("noise", None)
+                if v:
+                    n["noise"] = v
             else:
-                raise Refused(f"BAD KEY {k} (family kind mod home desc ref param.<field>)")
+                raise Refused(f"BAD KEY {k} (family kind mod home desc ref noise param.<field>)")
         self._check_fields(n)
         self.touch(n["id"])
         return n
@@ -411,10 +429,117 @@ class Roster:
         del self.needs[n["id"]]
         self._removed.add(n["id"])
 
+    # ---- the clean-sound rule and the user's ear -------------------------------------------------------------
+    def noise_of(self, sid: str):
+        """-> the measure of a file sample (noise.py), or None when there is no measurement (no bytes here, a file
+        that does not decode, a vanilla clip). Kept in <store>/noise.json by sample id and measure, so one file is
+        measured once."""
+        import noise as NZ
+        if is_vanilla(sid) or not self.has_bytes(sid):
+            return None
+        key = f"{NZ.LIMIT}/{NZ.MIN_S}/{NZ.NOISE_LIKE}/{NZ.STEADY_DB}"
+        if self._noise is None:
+            try:
+                self._noise = json.loads((self.store / "noise.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                self._noise = {}
+            if self._noise.get("measure") != key:
+                self._noise = {"measure": key, "of": {}}
+        if sid not in self._noise["of"]:
+            try:
+                self._noise["of"][sid] = NZ.measure(self.store_path(sid))
+            except NZ.NotRead:
+                return None         # not kept: the next call looks again
+            tmp = self.store / f"noise.json.{os.getpid()}.tmp"
+            tmp.write_text(json.dumps(self._noise, sort_keys=True), encoding="utf-8")
+            os.replace(tmp, self.store / "noise.json")
+        return self._noise["of"][sid]
+
+    def door(self, n, sids, own_act=False):
+        """The door of the sound record. Refused: a sample that the user refused; a file that is a bed of plain noise
+        for a need that names no real noise. own_act: the user's own lock (his words, his sheet) is never refused for
+        noise; the lines say what was measured. -> lines to print."""
+        import noise as NZ
+        lines = []
+        for sid in dict.fromkeys(sids):
+            heard = self.samples.get(sid, {}).get("heard") or {}
+            if heard.get("verdict") == "refused" and not own_act:
+                raise Refused(f"REFUSED BY THE USER {short(sid)} {self.samples[sid].get('name', '')} on "
+                              f"{heard.get('at', '?')} ({heard.get('where') or 'no place recorded'}): it is never locked "
+                              f"again. Make another sound for {n['id']}.")
+            if is_vanilla(sid):
+                continue
+            m = self.noise_of(sid)
+            if m is None:
+                lines.append(f"NOISE NOT READ {short(sid)}: no measurement (no bytes here, or the file does not decode)")
+            elif NZ.over(m) and not n.get("noise"):
+                said = (f"NOISE {short(sid)} {self.samples[sid].get('name', '')}: {m['plain']:.0%} of it is plain steady "
+                        f"noise, for {m['plain_s']:.1f} s (limit {NZ.LIMIT:.0%} for {NZ.MIN_S:.0f} s)")
+                if not own_act:
+                    raise Refused(said + f". A sound is clean. If {n['id']} is the sound of a thing that truly is noise, "
+                                  f"say which: ./sound need set {n['id']} noise=<{'|'.join(NZ.REAL_NOISE)}>")
+                lines.append(said + "; locked on the user's own word")
+        return lines
+
+    def verdict(self, refs, verdict, at="", where="", owner_said="", per_ruling="", why=""):
+        """Record what the user's ear said of each sample. `refused` takes the sample off every lock, so the mod plays
+        what played before it (a hand-written def) or nothing; `passed-trial` records the fact and approves nothing.
+        -> (sample ids, ids of the needs whose lock changed)"""
+        if verdict not in VERDICTS:
+            raise Refused(f"BAD VERDICT {verdict} ({' '.join(VERDICTS)})")
+        sids = [self.resolve(r) for r in refs]
+        if not sids:
+            raise Refused("VERDICT ON WHAT? name one or more samples")
+        changed = []
+        for sid in sids:
+            rec = {k: v for k, v in (("verdict", verdict), ("at", at or now_iso()), ("where", where),
+                                     ("owner_said", owner_said), ("per_ruling", per_ruling), ("why", why)) if v}
+            old = self.samples[sid].get("heard") or {}
+            if old.get("verdict") == "refused" and verdict != "refused":
+                continue            # a refusal stands: a later trial that he let it pass in does not lift it
+            self.samples[sid]["heard"] = rec
+            self._samples_dirty = True
+            if verdict == "refused":
+                for n in self.needs.values():
+                    if sid in n["lock"]:
+                        n["lock"] = [s for s in n["lock"] if s != sid]
+                        if not n["lock"]:
+                            n["lock_by"] = {}
+                        self.touch(n["id"])
+                        changed.append(n["id"])
+        return sids, sorted(set(changed))
+
+    def noise_census(self, needs):
+        """Each locked file sample of a need in a mod, measured. -> (lines of the breakers, counts)"""
+        import noise as NZ
+        lines, c = [], {"measured": 0, "over": 0, "declared": 0, "not_read": 0}
+        for n in needs:
+            if not n["mod"]:
+                continue
+            for sid in n["lock"]:
+                if is_vanilla(sid):
+                    continue
+                m = self.noise_of(sid)
+                if m is None:
+                    c["not_read"] += 1
+                    continue
+                c["measured"] += 1
+                if not NZ.over(m):
+                    continue
+                if n.get("noise"):
+                    c["declared"] += 1
+                    continue
+                c["over"] += 1
+                lines.append(f"NOISE {n['id']} {short(sid)} {m['plain']:.0%} for {m['plain_s']:.1f} s  "
+                             f"{self.samples[sid].get('origin', '?')}  {n['mod'].rsplit('/', 1)[-1]}  "
+                             f"{self.samples[sid].get('name', '')}")
+        return lines, c
+
     def add(self, nid, refs, **kw):
         n = self.need(nid)
         sids = [self.resolve(r, **kw) for r in refs]
         new = [s for s in dict.fromkeys(sids) if s not in n["cands"]]
+        self.door_lines = self.door(n, new)
         n["cands"] = sorted(set(n["cands"]) | set(sids))
         self.touch(n["id"])
         return new
@@ -435,6 +560,7 @@ class Roster:
         sids = [self.resolve(r, **kw) for r in refs]
         if not sids:
             raise Refused("LOCK WHAT? name one or more samples or files")
+        self.door_lines = self.door(n, sids, own_act=bool((auth or {}).get("owner_said") or (auth or {}).get("sheet")))
         n["cands"] = sorted(set(n["cands"]) | set(sids))
         n["lock"] = sorted(set(sids))
         n["lock_by"] = {k: v for k, v in (auth or {}).items() if v} or {"why": "none given"}
@@ -1427,6 +1553,10 @@ def main(argv=None) -> int:
             p.add_argument("--apply", action="store_true")
         p.add_argument("--deploy", action="store_true")
     sp.add_parser("check")
+    p = sp.add_parser("verdict"); p.add_argument("verdict"); p.add_argument("refs", nargs="+"); p.add_argument("--at", default="")
+    p.add_argument("--where", default=""); p.add_argument("--owner-said", dest="owner_said", default="")
+    p.add_argument("--per-ruling", dest="per_ruling", default=""); p.add_argument("--why", default="")
+    p = sp.add_parser("noise"); p.add_argument("text", nargs="?"); p.add_argument("--mod")
     p = sp.add_parser("scan-defs"); p.add_argument("dir"); p.add_argument("--origin", default="owned")
     p.add_argument("--rights"); p.add_argument("--home"); p.add_argument("--strip", default="")
     p.add_argument("--family"); p.add_argument("--source-label"); p.add_argument("--mod")
@@ -1464,7 +1594,8 @@ def run(a) -> int:
             s = r.samples.get(sid, {})
             dur = f"{s['dur']:.1f}s" if s.get("dur") else "?s"
             print(f"{'*' if sid in n['lock'] else ' '} {short(sid):<8} {s.get('origin', '?'):<9} {dur:>6} "
-                  f"{s.get('name', '')}{'' if r.has_bytes(sid) or is_vanilla(sid) else '  (no bytes here)'}")
+                  f"{s.get('name', '')}{'' if r.has_bytes(sid) or is_vanilla(sid) else '  (no bytes here)'}"
+                  + (f"  [{s['heard']['verdict']} {s['heard'].get('at', '')[:10]}]" if s.get("heard") else ""))
     elif a.cmd == "need":
         if a.op == "add":
             n = r.need_add(a.id, a.family, a.kind, a.mod, a.home, a.desc, a.ref); r.save(); print(f"ADDED {n['id']}")
@@ -1478,14 +1609,14 @@ def run(a) -> int:
             r.need_rm(a.id); r.save(); print(f"REMOVED {a.id}")
     elif a.cmd == "add":
         new = r.add(a.need, a.refs, **kw())
-        r.save(); print(f"ADDED {r.need(a.need)['id']} +{len(new)} " + " ".join(short(s) for s in new))
+        r.save(); print("\n".join(r.door_lines + [f"ADDED {r.need(a.need)['id']} +{len(new)} " + " ".join(short(s) for s in new)]))
     elif a.cmd == "rm":
         sids, unlocked = r.rm(a.need, a.refs)
         r.save(); print(f"REMOVED {r.need(a.need)['id']} " + " ".join(short(s) for s in sids) +
                         (" (lock changed)" if unlocked else ""))
     elif a.cmd == "lock":
         n = r.lock(a.need, a.refs, {k: getattr(a, k, None) for k in AUTH}, **kw())
-        r.save(); print(f"LOCKED {n['id']} " + " ".join(short(s) for s in n["lock"]))
+        r.save(); print("\n".join(r.door_lines + [f"LOCKED {n['id']} " + " ".join(short(s) for s in n["lock"])]))
         if a.publish or a.deploy:
             return do_publish(r, True, a.deploy)
     elif a.cmd == "unlock":
@@ -1499,6 +1630,21 @@ def run(a) -> int:
         print(f"check: {len(faults)} fault(s); {len(r.needs)} needs, {len(r.samples)} samples, "
               f"{nobytes} without bytes in {r.store}")
         return 1 if faults else 0
+    elif a.cmd == "verdict":
+        sids, changed = r.verdict(a.refs, a.verdict, a.at, a.where, a.owner_said, a.per_ruling, a.why)
+        r.save()
+        for nid in changed:
+            print(f"OFF THE LOCK {need_line(r, r.needs[nid])}")
+        print(f"verdict {a.verdict}: {len(sids)} sample(s), {len(changed)} lock(s) changed"
+              + ("; ./sound publish --apply takes the clips out of the mods" if changed else ""))
+    elif a.cmd == "noise":
+        lines, c = r.noise_census(filt(r, a.text, None, a.mod, None))
+        for ln in lines:
+            print(ln)
+        print(f"noise: {c['over']} clip(s) that a mod plays break the clean-sound rule; {c['measured']} measured, "
+              f"{c['declared']} over the limit in a need that names its real noise, {c['not_read']} NOT READ (no bytes "
+              f"here or no decode: no finding about them)")
+        return 1 if lines else 0
     elif a.cmd == "page":
         rows = filt(r, a.text, a.family, a.mod, a.status)
         _, _, lines, rc = write_page(r, rows, a.name or a.text or a.family or a.mod or a.status or "roster", a.by or "")

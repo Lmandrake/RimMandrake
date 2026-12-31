@@ -65,3 +65,6 @@ unit=rm-account-resets.timer reading=/mnt/d/ClaudeWork/rimmandrake/account_reset
 # The job watcher (RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE): the reading is written only by a tick that made
 # every look on both machines; stale means long waits and empty queues go unseen again
 unit=rm-job-watch.timer reading=/mnt/d/ClaudeWork/rimmandrake/job_watch/ok.json max_age=1h host=archmagi
+# The voice booth (the page on which the user records animal sounds): the server writes the reading only after its own page and
+# its list of animals came through its port; stale means that the user finds no page
+unit=rm-voice-booth.service reading=/mnt/d/ClaudeWork/rimmandrake/art/animal-voice-booth-2026-12-31/alive.json max_age=1h host=archmagi

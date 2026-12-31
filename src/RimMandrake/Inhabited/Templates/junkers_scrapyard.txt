@@ -952,7 +952,7 @@ THING	ShelfSmall	6	22	0	Steel
 THING	ChunkSlagSteel	5	26	0	-
 THING	ChunkSlagSteel	8	24	0	-
 THING	ChunkSlagSteel	10	27	0	-
-THING	AncientBarrel	10	22	0	-
+THING	FermentingBarrel	10	22	0	-
 THING	TorchLamp	2	22	0	-
 THING	TorchWallLamp	2	27	0	-
 THING	Wall	21	21	0	Steel
@@ -983,7 +983,7 @@ THING	Wall	28	27	0	Steel
 THING	Door	26	21	0	Steel
 THING	FueledSmithy	26	26	2	Steel
 THING	Shelf	22	26	1	Steel
-THING	AncientBarrel	22	22	0	-
+THING	FermentingBarrel	22	22	0	-
 THING	ChunkSlagSteel	26	25	0	-
 THING	ChunkSlagSteel	24	22	0	-
 THING	OuterRim_StorageCrate	23	26	2	-
@@ -1017,8 +1017,8 @@ THING	OuterRim_StorageCrate	3	6	0	-
 THING	Stool	5	3	0	Steel
 THING	TorchLamp	6	6	0	-
 THING	TorchWallLamp	4	6	0	-
-THING	AncientRustedCar	20	3	2	-
-THING	AncientPodCar	5	11	2	-
+THING	ShipChunk	19	2	0	-
+THING	ShipChunk	5	10	0	-
 THING	KOTOR_MineableJunk	11	17	0	-
 THING	KOTOR_MineableJunk	9	18	0	-
 THING	KOTOR_MineableJunk	14	12	0	-
@@ -1036,7 +1036,7 @@ THING	ChunkSlagSteel	20	17	0	-
 THING	ChunkSlagSteel	14	9	0	-
 THING	ChunkSlagSteel	18	1	0	-
 THING	OuterRim_StorageCrate	7	19	0	-
-THING	AncientBarrel	26	18	0	-
+THING	FermentingBarrel	26	18	0	-
 THING	Campfire	11	4	0	-
 THING	Stool	11	6	2	Steel
 THING	Stool	12	3	3	Steel

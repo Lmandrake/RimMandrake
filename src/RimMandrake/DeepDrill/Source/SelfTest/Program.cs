@@ -87,6 +87,10 @@ namespace RimMandrake.DeepDrill.SelfTest
             Check(!RM_TileResourceKernel.StripsToPlainRock(true, 1f, "ComponentIndustrial", keep), "devoid strips compacted machinery");
             Check(!RM_TileResourceKernel.StripsToPlainRock(true, 0f, "ComponentSpacer", keep), "devoid strips a scatter-only deposit");
             Check(!RM_TileResourceKernel.StripsToPlainRock(false, 0f, null, keep), "devoid strips plain rock");
+            foreach (string ore in new[] { "MineableSteel", "MineablePlasteel", "MineableGold", "MineableSilver", "MineableUranium", "MineableJade", "MineableComponentsIndustrial", "MineableObsidian" })
+                Check(RM_TileResourceKernel.TileMayName(ore), "a tile cannot name the ore " + ore);
+            foreach (string no in new[] { "RM_SpentElectrodeBed", "RM_FossilSeam", "RM_MineableComponentsSpacer", null })
+                Check(!RM_TileResourceKernel.TileMayName(no), "a tile names a rock that is no ore: " + no);
         }
 
         private static int Main(string[] args)
