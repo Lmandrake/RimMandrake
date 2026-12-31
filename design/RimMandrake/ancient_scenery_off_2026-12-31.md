@@ -54,7 +54,7 @@ No picture of ours exists for these yet, so they show the game's own.
 - A land with a wreck field of its own keeps it. A land without one gets no scatter: what falls where people travel is cleaned away
   (his card of 2026-10-03).
 - Where a place loses swept things under the open sky: 1 wreck of ours for 8, at most 10, none under 8.
-- A tile with the world map's junkyard mark (`Junkyard`): 25 to 37 wrecks on a map of 250, in clusters. A tile with the old quarry mark (`AncientQuarry`): 2 to 5, besides the share above.
+- A tile with the world map's junkyard mark (`Junkyard`): 37 to 62 wrecks on a map of 250, in clusters (58 counted on the last build). A tile with the old quarry mark (`AncientQuarry`): 2 to 5, besides the share above.
 - The start yard of Zeddo: 221 pieces and 45 fortified walls, from 531 vanilla things.
 - The density slider of the wreck fields scales the first two.
 
@@ -66,7 +66,7 @@ Measured 2026-12-31 in the headless game NomadH1 (`src/RimMandrake/rimflow/game_
 |---|---|---|---|
 | LongShade | 59 | 0 | none |
 | Wastes | 93 | 0 | WastesWreckHull 10, WastesWreckTank 3 |
-| mark Junkyard | 1098 | 0 | ContagionWreckFragment 12, LongShadeWreckSpeeder 8, WindVaporatorWreck 10, WreckedCart 9 |
+| mark Junkyard | 1157 | 0 | ContagionWreckFragment 22, LongShadeWreckSpeeder 10, WindVaporatorWreck 10, WreckedCart 2, CrawlerTreadWreck 4, WreckedSkiff 10 |
 | Stillsand | 0 | 0 | StillsandWreckHull 1, StillsandWreckTank 3 |
 | LeaningScrub | 89 | 0 | WindVaporatorWreck 3 |
 | Warscar | 314 | 0 | PumpingStation_Wrecked 1, WarscarWreckFrame 4, WarscarWreckHull 8 |
