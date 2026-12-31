@@ -863,9 +863,13 @@ assert sys.argv[1:3] == ["--json", "warm"], sys.argv
 open(%r, "a").write(a + "\\n")
 res = json.loads(%r)
 res = res.get(a, "renewed") if isinstance(res, dict) else res
+p = %r + "/" + a + "/.credentials.json"
+d = json.load(open(p))
 if res == "renewed":
-    p = %r + "/" + a + "/.credentials.json"
-    d = json.load(open(p)); d["claudeAiOauth"]["expiresAt"] = (time.time() + 28800) * 1000; json.dump(d, open(p, "w"))
+    d["claudeAiOauth"]["expiresAt"] = (time.time() + 28800) * 1000; json.dump(d, open(p, "w"))
+if res == "blanked":            # what Claude Code 2.1.352 and claude-account do with a refused refresh token
+    d["claudeAiOauth"].update(refreshToken="", expiresAt=0); json.dump(d, open(p, "w"))
+    res = "failed-model"
 print(json.dumps({"ok": not res.startswith("failed"), "results": {a: {"result": res}}}))
 sys.exit(0 if not res.startswith("failed") else 1)
 """ % (sys.executable, str(log), json.dumps(result), str(ACC)))
@@ -916,6 +920,27 @@ def t_a_route_never_stays_on_a_dead_login():
                   and calls() == ["lukas"] and route() == "lukas" and AR.dead_notes() == {}, (d, calls()))
 
         dead_world("failed-auth")
+        keep = {k: os.environ.pop(k, None) for k in ("RM_CLAUDE_ACCOUNT", "RM_UNDER_SELFTEST", "RM_DOOR_NO_LIVE_READS")}
+        try:
+            check(n + ": scratch vaults with no switcher of their own never reach the live switcher", AR._switcher() is None,
+                  AR._switcher())
+        finally:
+            os.environ.update({k: v for k, v in keep.items() if v is not None})
+
+        calls = dead_world("blanked")
+        d, why, _ = dir_cli()
+        note = AR.dead_notes().get("lukas") or {}
+        check(n + ": a refused refresh token, which leaves a blank login, is a dead login whatever the switcher calls it",
+              d == "" and route() == "system" and note.get("to") == "system" and calls() == ["lukas"], (d, why, note))
+        AR.write_route("lukas", "test", by="hand")
+        d, why, _ = dir_cli()
+        check(n + ": a route that names a blank login is moved with no test", d == "" and route() == "system"
+              and calls() == ["lukas"], (d, why, calls()))
+        (ACC / "lukas" / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {
+            "refreshToken": "new", "expiresAt": (time.time() + 28800) * 1000}}))
+        check(n + ": a new sign-in ends the note of a blank login", AR.dead_notes() == {}, AR.dead_notes())
+
+        dead_world("failed-auth")
         os.environ["RM_RUN_ACCOUNT"] = "lukas"
         AR.write_route("system", "test", by="plan")
         d, _, _ = dir_cli()
@@ -937,6 +962,12 @@ def t_a_route_never_stays_on_a_dead_login():
             check(n + ": when no account answers the route stays, and the note says that new runs fail",
                   route() == "lukas" and AR.dead_notes()["lukas"]["to"] is None
                   and "no account" in AR.dead_notes()["lukas"]["why_not"], AR.dead_notes())
+            dead_world({"lukas": "failed-auth"}, steven=True)
+            (HOME / ".credentials.json").write_text("{}")
+            (ACC / "lukas" / ".credentials.json").write_text("{}")
+            got = AR.start()
+            check(n + ": with no machine login a blank route never starts a process on the empty ~/.claude",
+                  got["account"] == "steven" and got["dir"] == str(ACC / "steven"), got)
             dead_world({"lukas": "failed-auth"}, steven=True)
             (HOME / ".credentials.json").write_text("{}")
             (TMP / "out" / "HOLD").write_text("his hold")

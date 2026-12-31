@@ -192,7 +192,8 @@ def _switcher() -> str | None:
     """claude-account; None in a test world that brings none, so no check ever refreshes a live login."""
     if os.environ.get("RM_CLAUDE_ACCOUNT"):
         return os.environ["RM_CLAUDE_ACCOUNT"]
-    if os.environ.get("RM_UNDER_SELFTEST") or os.environ.get("RM_DOOR_NO_LIVE_READS"):
+    if (os.environ.get("RM_UNDER_SELFTEST") or os.environ.get("RM_DOOR_NO_LIVE_READS")
+            or os.environ.get("RM_ACCOUNTS_DIR")):      # scratch vaults: the live switcher would test the live vault
         return None
     return shutil.which("claude-account") or str(Path.home() / ".local" / "bin" / "claude-account")
 
@@ -257,13 +258,16 @@ def login_answers(account: str) -> tuple:
         return None, "the login of %s could not be tested: %s" % (account, type(e).__name__)
     if not said.startswith("failed"):
         return True, said
-    if said != "failed-auth":
+    # Claude Code blanks a login whose refresh token the server refuses (2.1.352, measured 2026-12-31), and the switcher
+    # may name that failure by another word of the output ("failed-model"): the vault itself says it.
+    blank = vault_problem(account)
+    if said != "failed-auth" and not blank:
         return None, "the test of the login of %s ended %s: no reading" % (account, said)
-    if token_end(account) != end:       # another process renewed it during the test
+    if not blank and token_end(account) != end:       # another process renewed it during the test
         return True, "renewed by another process"
     why = "its access token ran out at %s and a refresh is refused (%s)" % (
         datetime.fromtimestamp(end).astimezone().strftime("%Y-%m-%d %H:%M %Z"), said)
-    _keep_note(account, tested=time.time(), token_end=end, why=why)
+    _keep_note(account, tested=time.time(), token_end=token_end(account), why=why)
     return False, why
 
 
@@ -307,14 +311,15 @@ def mend() -> dict:
     """Test the login that the route names and move the route off a dead one. Run by each start (start()) and by each pass
     of the account plan, on this machine and on each other one. -> dead_notes()."""
     r = read_route()
-    if r and r["account"] != login() and vault_problem(r["account"]) is None:
+    if r and r["account"] != login():
         dead = r["account"]
-        ok, why = login_answers(dead)
+        bad = vault_problem(dead)
+        ok, why = (False, bad) if bad else login_answers(dead)
         if ok is False:
             to, why_not = _carrier(dead)
             if to:
                 write_route(to, "the login of %s is dead: %s" % (dead, why), by="dead-login")
-            _keep_note(dead, to=to, why_not=why_not)
+            _keep_note(dead, tested=time.time(), token_end=token_end(dead), why=why, to=to, why_not=why_not)
     return dead_notes()
 
 
@@ -752,13 +757,18 @@ def start(run_account=None) -> dict:
     """pick() for a process that starts now, after a test of the login it would start on: never on one that is known dead
     while another account can carry it."""
     p = pick(run_account)
-    if not p["dir"] or login_answers(p["account"])[0] is not False:
+    r = read_route()
+    lost = bool(r) and not p["dir"] and p["account"] != r["account"] and not (      # pick() left a route it cannot use
+        run_account and p["account"] == run_account)
+    if not lost and (not p["dir"] or login_answers(p["account"])[0] is not False):
         return p
     if run_account and p["account"] == run_account:
         q = start()
         return {**q, "why": "the login of %s, which this run names, is dead; %s" % (run_account, q["why"])}
     mend()
     q = pick()
+    if lost:
+        return {**q, "why": "%s; now: %s" % (p["why"], q["why"])}
     return q if q["account"] != p["account"] else {**p, "why": p["why"] + "; ITS LOGIN IS DEAD and nothing takes over"}
 
 

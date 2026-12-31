@@ -40,7 +40,7 @@ def world(route):
     HOME.mkdir(parents=True, exist_ok=True)
     (ACC / "accounts.tsv").write_text("".join("%s %s\n" % kv for kv in EMAIL.items()))
     (HOME.parent / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL["system"]}}))
-    (HOME / ".credentials.json").write_text("{}")
+    (HOME / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"refreshToken": "login"}}))
     v = ACC / "lukas"
     v.mkdir(exist_ok=True)
     (v / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {

@@ -112,8 +112,9 @@ as before."
   system` read `failed-auth` with the link and `renewed` one second after the link was gone: no new sign-in was needed.
 - **a-route-never-stays-on-a-dead-login.** `login_answers(A)` says whether the login in A's vault still works. A valid
   access token is True with no test. When it has run out, the switcher's own `claude-account warm A` uses it once (one
-  short model call, which renews a good login); only `failed-auth` is dead, and a network or rate-limit fault is no
-  reading. Each start (`start()`, behind `account_route.py dir`) and each pass of the account plan (`mend()`) tests the
+  short model call, which renews a good login). Dead is `failed-auth`, or a vault that the test left blank: Claude Code
+  blanks a login whose refresh token the server refuses. A network or rate-limit fault or a Cloudflare page is no
+  reading. A route to a vault that is blank, expired or not enrolled is dead with no test. Each start (`start()`, behind `account_route.py dir`) and each pass of the account plan (`mend()`) tests the
   account of the route. A dead one loses the route (`by: dead-login`) to the machine login, or, with none, to the next
   account in the plan's order that has room and a login that works. Under the plan's HOLD, or when no account can take
   over, the route stays and the note says that new runs fail. `account_route.py set` and the plan's switch refuse a dead
