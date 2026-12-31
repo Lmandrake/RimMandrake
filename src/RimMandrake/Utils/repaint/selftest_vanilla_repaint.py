@@ -251,6 +251,10 @@ def t_the_mod_leaves_out_what_may_not_ship():
     check("a whole thing of the game goes in, the open lid of a casket too", out["a/stool"] is None and out["a/casketopendoor"] is None, str(out))
     for p, word in (("a/ornatedoor2x1_top", "door"), ("a/vent", "judge"), ("a/lamp", "another mod of ours"), ("a/bench", "bench_1"), ("a/droid", "another mod, not of the game")):
         check("%s stays out and the reason says why" % p, word in str(out[p]), str(out[p]))
+    left = next(iter(M.LEAVE_OUT))
+    left_fam = dict(path=left, pics=[dict(key="%s_%d" % (left, i), file="/x/ludeon.rimworld.core/textures/%s_%d.png" % (left, i), mask=None) for i in range(2)])
+    why_left = M.why_out(left_fam, have | {"%s_%d.png" % (left, i) for i in range(2)}, set(), set())
+    check("a thing that LEAVE_OUT names stays out with its reason", why_left == M.LEAVE_OUT[left], str(why_left))
 
 
 def t_a_creature_goes_in_when_every_look_of_it_is_painted():
@@ -308,9 +312,17 @@ def t_a_painting_out_of_its_place_is_put_right():
     xs, ys = np.where(solid.any(0))[0], np.where(solid.any(1))[0]
     got = [round(float(v), 2) for v in (xs[0] / 256, (xs[-1] + 1) / 256, ys[0] / 256, (ys[-1] + 1) / 256)]
     check("the painted part stands in the box that PUT_RIGHT names", got == [0, .62, 0, 1], str(got))
+    im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    draw.rectangle((92, 0, 417, 255), fill=(200, 60, 60, 255))
+    draw.rectangle((92, 256, 417, 511), fill=(60, 60, 200, 255))
+    im.save(src)
     M.store(str(src), str(dst), (256, 256), False, False, (.4, 0, .6, .25), .5)
-    solid = np.asarray(Image.open(dst).convert("RGBA"))[..., 3] > 110
-    check("the top half alone goes into a small box", solid[:64, 102:154].mean() > .95 and solid.sum() <= 66 * 54, str(solid.sum()))
+    rgba = np.asarray(Image.open(dst).convert("RGBA"))
+    solid = rgba[..., 3] > 110
+    check("the top half alone goes into a small box",
+          solid[:64, 102:154].mean() > .95 and solid.sum() <= 66 * 54 and (rgba[solid][:, 0] > 180).all() and (rgba[solid][:, 2] < 80).all(),
+          "%d %s" % (solid.sum(), (rgba[solid][:, 0].min(), rgba[solid][:, 2].max()) if solid.any() else None))
     im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     ImageDraw.Draw(im).rectangle((200, 40, 203, 470), fill=(120, 100, 80, 255))        # the string of a bow: 4 points wide, less than one on the screen
     ImageDraw.Draw(im).rectangle((300, 40, 303, 470), fill=(90, 50, 30, 255))
