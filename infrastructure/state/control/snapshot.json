@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798692125.4511206,
+ "last_act_at": 1798694699.988215,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1450,
+ "rev": 1451,
  "schema": 1,
- "sent_at": 1798692230.8051908,
- "sent_at_utc": "2026-12-31T04:43:50Z",
+ "sent_at": 1798694932.0368106,
+ "sent_at_utc": "2026-12-31T05:28:52Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -157,7 +157,7 @@
     "why": "You're using too much Lukas account from here, I see a dense stream heading to Lands - Light on the Ops interface. Only 3% left. Those builders should move to Steven account and use Codex/Gemini as much as possible as an orchestration agent."
    }
   ],
-  "account_plan.rev": 104,
+  "account_plan.rev": 105,
   "account_plan.steps": [
    {
     "leave": 1,
@@ -203,9 +203,9 @@
    {
     "leave": 90.0,
     "name": "agy",
+    "reserve_for": "audio",
     "schedule": "Sat 17:30=90 hold; Sat 17:00=0 ramp",
-    "use": "agy",
-    "why": "for audio: a part of Gemini is kept for audio work"
+    "use": "agy"
    }
   ],
   "art.pictures_per_request": 4,
