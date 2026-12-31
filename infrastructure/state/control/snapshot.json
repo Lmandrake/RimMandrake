@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798735116.6814706,
+ "last_act_at": 1798738491.0522475,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -47,10 +47,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1463,
+ "rev": 1465,
  "schema": 1,
- "sent_at": 1798735898.9994466,
- "sent_at_utc": "2026-12-31T16:51:38Z",
+ "sent_at": 1798738599.8695734,
+ "sent_at_utc": "2026-12-31T17:36:39Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -165,7 +165,7 @@
     "why": "You're using too much Lukas account from here, I see a dense stream heading to Lands - Light on the Ops interface. Only 3% left. Those builders should move to Steven account and use Codex/Gemini as much as possible as an orchestration agent."
    }
   ],
-  "account_plan.rev": 105,
+  "account_plan.rev": 106,
   "account_plan.steps": [
    {
     "leave": 1,
@@ -186,21 +186,6 @@
     "name": "system",
     "use": "system",
     "why": "from switching_plan.json (standing)"
-   },
-   {
-    "ends_at_reset_of": "codex",
-    "from": "2026-12-30T20:42:05-08:00",
-    "leave": 0,
-    "name": "codex.T104",
-    "use": "codex"
-   },
-   {
-    "ends_at_reset_of": "codex",
-    "from": "2026-12-29T22:06:24-08:00",
-    "leave": 28.0,
-    "name": "codex.T89",
-    "schedule": "Tue 22:00=28 hold; Tue 17:00=3 ramp",
-    "use": "codex"
    },
    {
     "leave": 20,
@@ -891,17 +876,6 @@
    "scope": "all",
    "until": 1799199900.0,
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
-  },
-  {
-   "act": "ct_001462",
-   "at_pacific": "2026-12-31 08:21:27 AM PST",
-   "date": "2026-12-31",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:b\", \"why\": \"the user's walk: Stone Below, asked 8:19 AM PST\", \"expected_end\": \"2026-12-31 12:00\", \"expected_end_at\": 1798747200.0, \"ages_out_at\": 1798747200.0, \"started_at\": 1798734087.9281876, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:b\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": null,
-   "scope": "game:b",
-   "until": 1798747200.0,
-   "why": "the user's walk: Stone Below, asked 8:19 AM PST"
   },
   {
    "act": "ct_001172",
