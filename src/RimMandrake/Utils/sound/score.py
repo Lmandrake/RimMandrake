@@ -17,8 +17,11 @@ A SCORE file: {"biome", "seconds", "seed", "learn" (one line: what a listener sh
 "cuts": [[start, end]...] (seconds in the source), "gain_db": n or [lo, hi], "pan": n or [lo, hi] (-1 left .. 1 right),
 "speed": n or [lo, hi] (1.0 = as recorded; 0.5 = an octave down and twice as long), "at": [seconds...] or "every": [lo, hi],
 "clean": 0..1 (how far the recording's own background is turned down; default 0.7, 0 = as recorded), "highpass"/"lowpass": Hz,
-"living": true (the part falls silent in a hush), "fade": seconds (how slowly a cut comes and goes), "far": 0..1 (distance: duller and with less attack)}.
-"hush": [[start, end]...] are the moments in which every living part stops at once.
+"living": true (the part falls silent in a hush), "space": 0..1 (how much of the part is heard from the place around it),
+"wide": true (the part keeps the two sides of a stereo recording; else it is one voice at one place), "fade": seconds (how slowly a cut comes and goes), "far": 0..1 (distance: duller and with less attack)}.
+"hush": [[start, end]...] are the moments in which every living part stops; "hush_slow": [seconds to fall silent, seconds to
+come back] (default [1, 5]). "space": seconds that the place rings after a sound; the parts with a `space` share this one place,
+so that recordings from many places sound as one.
 Exit 0 done; 1 a fault of the score; 2 a bad call; 3 a source could not be read.
 """
 import argparse
@@ -39,17 +42,18 @@ class NotRead(Exception):
     """A source could not be decoded. There is no sound to judge: never read this as silence."""
 
 
-def decode(path):
-    """-> mono float samples of a sound file at RATE."""
+def decode(path, sides=1):
+    """-> float samples of a sound file at RATE: one row of samples, or (samples, 2) when sides is 2."""
     import numpy as np
     try:
-        p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(path), "-ac", "1", "-ar", str(RATE), "-f",
+        p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(path), "-ac", str(sides), "-ar", str(RATE), "-f",
                             "f32le", "-"], capture_output=True, timeout=CALL_S)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise NotRead(f"ffmpeg did not run on {path}: {e}")
     if p.returncode or not p.stdout:
         raise NotRead(f"ffmpeg could not decode {path}: {p.stderr.decode(errors='replace').strip()[-200:]}")
-    return np.frombuffer(p.stdout, dtype="<f4").astype(np.float64)
+    x = np.frombuffer(p.stdout, dtype="<f4").astype(np.float64)
+    return x if sides == 1 else x.reshape(-1, sides)
 
 
 def write_wav(path, x):
@@ -118,6 +122,8 @@ def respeed(x, speed):
     import numpy as np
     if abs(speed - 1.0) < 1e-3:
         return x
+    if x.ndim == 2:
+        return np.stack([respeed(x[:, i], speed) for i in range(2)], axis=1)
     n = int(len(x) / speed)
     return np.interp(np.arange(n) * speed, np.arange(len(x)), x)
 
@@ -190,8 +196,32 @@ def _pick(v, rng):
     return rng.uniform(v[0], v[1]) if isinstance(v, list) else float(v)
 
 
+def _ring(x, seconds, seed):
+    """x (stereo) as the place around it sends it back: a dense, even tail that dies in `seconds`, its top first."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    n = int(seconds * RATE)
+    t = np.arange(n) / RATE
+    tail = np.zeros((n, 2))
+    for lo, hi, share in ((150, 900, 1.0), (900, 3000, 0.7), (3000, 7000, 0.4)):    # the high bands die sooner
+        spec = np.fft.rfft(rng.standard_normal((n, 2)), axis=0)
+        f = np.fft.rfftfreq(n, 1 / RATE)
+        spec *= (1 / np.sqrt(1 + (lo / np.maximum(f, 1)) ** 4) / np.sqrt(1 + (f / hi) ** 4))[:, None]
+        tail += np.fft.irfft(spec, n, axis=0) * (10 ** (-3 * t / (seconds * share)))[:, None]
+    k = int(0.02 * RATE)
+    tail[:k] *= np.linspace(0, 1, k)[:, None]           # the place answers after the sound, and softly
+    tail /= np.sqrt((tail ** 2).sum(0))
+    size = len(x) + n
+    wet = np.fft.irfft(np.fft.rfft(x, size, axis=0) * np.fft.rfft(tail, size, axis=0), size, axis=0)[:len(x)]
+    return 0.7 * wet + 0.3 * wet[:, ::-1]
+
+
 def _place(mix, x, at, gain_db, pan):
     import numpy as np
+    if x.ndim == 2:         # a wide sound keeps its own two sides, and `pan` does not move it
+        for side, where in ((0, -1), (1, 1)):
+            _place(mix, x[:, side], at, gain_db, where)
+        return
     a = int(at * RATE)
     if a >= len(mix) or not len(x):
         return
@@ -208,32 +238,40 @@ def render(score, sources_dir, parts_dir=None):
     n = int(score["seconds"] * RATE)
     whole = {}
     layers = {"living": np.zeros((n, 2)), "other": np.zeros((n, 2))}
+    sent = {k: np.zeros((n, 2)) for k in layers}        # what each layer sends into the shared place
     log = []
     for p in score["parts"]:
         src = score["sources"][p["source"]]
-        if p["source"] not in whole:
-            whole[p["source"]] = decode(Path(sources_dir) / src["file"])
-        full = whole[p["source"]]
+        key = (p["source"], 2 if p.get("wide") else 1)
+        if key not in whole:
+            whole[key] = decode(Path(sources_dir) / src["file"], key[1])
+        sides = whole[key].reshape(len(whole[key]), -1).T
         cuts = []
         for k, (a, b) in enumerate(p["cuts"]):
             ia, ib = int(a * RATE), int(b * RATE)
-            ctx = full[max(0, ia - 5 * RATE):ib + 5 * RATE]
-            c = clean(full[ia:ib], ctx, p.get("clean", 0.7), p.get("highpass", 0), p.get("lowpass", 0), p.get("far", 0.0))
-            c = fade(c, p.get("fade", 0.5 if p["role"] == "ground" else 0.08))
+            c = [fade(clean(full[ia:ib], full[max(0, ia - 5 * RATE):ib + 5 * RATE], p.get("clean", 0.7), p.get("highpass", 0),
+                            p.get("lowpass", 0), p.get("far", 0.0)), p.get("fade", 0.5 if p["role"] == "ground" else 0.08))
+                 for full in sides]
+            c = c[0] if len(c) == 1 else np.stack(c, axis=1)
             c = c / (np.abs(c).max() + 1e-9)
             cuts.append(c)
             if parts_dir:
                 Path(parts_dir).mkdir(parents=True, exist_ok=True)
                 write_wav(Path(parts_dir) / f"{p['name'].replace(' ', '_').replace(':', '')}_{k + 1}.wav", c * PEAK)
-        mix = layers["living" if p.get("living") else "other"]
+        kind = "living" if p.get("living") else "other"
+        share = p.get("space", 0) if score.get("space") else 0
+        # the part goes to its own track first; what it sends to the place leaves the dry sound weaker, as distance does
+        mix = np.zeros((n, 2))
         if p["role"] == "ground":
             t, k = 0.0, 0
             while t < score["seconds"]:            # the cuts follow each other, each fading into the next
                 c = respeed(cuts[k % len(cuts)], _pick(p.get("speed", 1.0), rng))
                 _place(mix, c, t, _pick(p.get("gain_db", -18), rng), _pick(p.get("pan", 0), rng))
-                t += len(c) / RATE - 0.5
+                t += len(c) / RATE - min(p.get("fade", 0.5), len(c) / RATE / 2)     # the fades lie over each other: no hole
                 k += 1
             log.append((0.0, p["name"]))
+            layers[kind] += mix * np.sqrt(1 - share)
+            sent[kind] += mix * np.sqrt(share)
             continue
         times = list(p.get("at") or [])
         if not times:
@@ -252,14 +290,19 @@ def render(score, sources_dir, parts_dir=None):
             c = respeed(cuts[last], _pick(p.get("speed", 1.0), rng))
             _place(mix, c, t, _pick(p.get("gain_db", -10), rng), _pick(p.get("pan", [-0.7, 0.7]), rng))
             log.append((round(t, 2), p["name"]))
+        layers[kind] += mix * np.sqrt(1 - share)
+        sent[kind] += mix * np.sqrt(share)
     env = np.ones(n)
-    for a, b in score.get("hush", []):          # every living thing stops within a second, and comes back slowly
+    for a, b in score.get("hush", []):          # every living thing falls silent, and comes back slowly
         ia, ib = int(a * RATE), int(b * RATE)
-        k, back = int(1.0 * RATE), int(5.0 * RATE)
+        k, back = (int(s * RATE) for s in score.get("hush_slow", (1.0, 5.0)))
         env[ia:ia + k] *= np.cos(np.linspace(0, np.pi / 2, k))[:len(env[ia:ia + k])] ** 2
         env[ia + k:ib] = 0
         env[ib:ib + back] *= np.linspace(0, 1, back)[:len(env[ib:ib + back])] ** 2
     out = layers["living"] * env[:, None] + layers["other"]
+    send = sent["living"] * env[:, None] + sent["other"]
+    if send.any():
+        out += _ring(send, score["space"], score["seed"])
     k = int(1.0 * RATE)
     out[:k] *= np.linspace(0, 1, k)[:, None]
     out[-k:] *= np.linspace(1, 0, k)[:, None]

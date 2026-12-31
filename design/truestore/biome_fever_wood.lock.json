@@ -1,6 +1,13 @@
 {
  "page": "biome_fever_wood.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-31T22:44:54Z",
+   "changed": [
+    "design/specs/2026-12-29-sound-without-review/scores/FeverWood.score.json"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"A world in the treetops above a black mirror nobody touches. You live on the branches, and the water remembers.\" [WORDS:6-7]",
@@ -439,14 +446,14 @@
    }
   },
   {
-   "statement": "PROPOSED (the first score of 2026-12-31, not yet heard by the user): the sound of the Fever Wood is a quiet wet floor of small toads, the crown as the sum of its birds, single calls of its animals over that, one alarm scream, then every living voice stops within a second and only something stirring in a black pool is heard (`design/specs/2026-12-29-sound-without-review/scores/FeverWood.score.json`). [FEVERWOOD:1-5]",
+   "statement": "PROPOSED (the score of 2026-12-31, not yet heard by the user): the sound of the Fever Wood is one crowded jungle crown as the sum of its birds and insects over a few far frogs, single fluting calls over that, one alarm scream, then every voice of the crown falls silent within about five seconds and, in the silence, a small sound and then something large going under in a black pool are heard; the crown comes back slowly (`design/specs/2026-12-29-sound-without-review/scores/FeverWood.score.json`). [FEVERWOOD:1-5]",
    "sources": {
     "FEVERWOOD:1-5": {
      "file": "design/specs/2026-12-29-sound-without-review/scores/FeverWood.score.json",
      "text": [
       "{",
       " \"biome\": \"FeverWood\",",
-      " \"seconds\": 40,",
+      " \"seconds\": 45,",
       " \"seed\": 11,",
       " \"learn\": \"A high, crowded canopy of strange birds over still black water, where no wind blows, and something in the water that every animal fears.\","
      ]

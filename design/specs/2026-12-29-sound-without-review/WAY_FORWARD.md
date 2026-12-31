@@ -1,7 +1,9 @@
 # The way forward for sound, after the trial of December 31, 2026
 
-Design Version 0.2.0 of "sound without review". Written on 2026-12-31 by the direct line
-`RIMMANDRAKE_BIOME_SOUND_AS_A_SCORE_AND_A_RULE_AND`. This page follows `ADVICE.md` and replaces its pick where the two differ.
+Design Version 0.3.0 of "sound without review". Written on 2026-12-31 by the direct line
+`RIMMANDRAKE_BIOME_SOUND_AS_A_SCORE_AND_A_RULE_AND`; on the same day a fresh judge
+(`RIMMANDRAKE_SOUND_PAGE_A_FRESH_JUDGE_HEARS_THE_TWO_BIOME`) made both scores again and wrote §The first proof, §What makes
+a collage and §What is weak. This page follows `ADVICE.md` and replaces its pick where the two differ.
 A figure marked **measured** was counted by a program on this day. A line marked **guess** was not.
 
 ## What the user did and said
@@ -123,8 +125,10 @@ fire.
 
 This is how film sound is made, and `ADVICE.md` [8] [9] [10] says the same of creature voices.
 
-1. **A real source with free rights.** For this proof: the Yellowstone Sound Library of the US National Park Service.
-   Its page says the files are "public domain. They may be downloaded and used without limitation". Tried and set aside
+1. **A source that he owns or that is free.** The user's own archive `D:\Luke\sounds` comes first: he said "draw from
+   freely" (2026-12-17). No licence of it was checked, so it is for private use, and git holds no sound of it, only the
+   path. Free: the Yellowstone Sound Library of the US National Park Service, whose page says the files are "public
+   domain. They may be downloaded and used without limitation". Tried and set aside
    (**measured**): Wikimedia Commons answered most searches with "too many requests", and most of its bird recordings are
    CC BY-SA, which would bind the mod to the same licence. Not tried: freesound (CC0 clips need an account key) and
    xeno-canto (mostly non-commercial licences).
@@ -132,12 +136,12 @@ This is how film sound is made, and `ADVICE.md` [8] [9] [10] says the same of cr
    stands over the background.
 3. **Shape little.** Speed (pitch and length together), a high or low cut, distance. Gemini heard the noise gate as
    "warble" and "metallic ringing" at every strength that was tried, and heard strong speed changes as "cartoonish". The
-   final scores use the recordings as recorded, with speed changes of at most 15% for animals.
+   final scores use the recordings as recorded, with speed changes of at most 14% for animal calls.
 4. **Layer in time and place.** A score, below.
 
 **Animals wait for his voice.** He will record animal voices himself, and another run builds the page on which he records.
-This job made no new animal voice. The animals inside the two scores are real birds, squirrels, an elk and a loon that
-stand in for the time being.
+This job made no new animal voice. The animals inside the two scores (birds, insects, frogs and an elk) stand in for the
+time being.
 
 ## A biome is a score
 
@@ -158,37 +162,51 @@ rests on (`truth`), and says in one line what a listener should learn of the pla
 
 ## The first proof: two biomes
 
-Files: `scores/FeverWood.score.json` and `scores/Stillsand.score.json` beside this page. Each performance is 40 seconds.
-`score.py render` makes the same performance again from the score file and the named recordings.
+Files: `scores/FeverWood.score.json` (45 seconds) and `scores/Stillsand.score.json` (42 seconds) beside this page.
+`score.py render` makes the same performance again from the score file and the named recordings, sample for sample.
 
 | | The Fever Wood (lush) | The Stillsand (bare) |
 |---|---|---|
 | A listener should learn | A high, crowded canopy of strange birds over still black water, where no wind blows, and something in the water that every animal fears. | An open, empty desert of wind and running sand with almost nothing alive in sight, and something very large moving under the sand. |
-| Parts | 3 grounds, 6 voices, 1 alarm, 1 stir of the pool; 27 sounds | 1 ground of real wind, 8 single parts; 28 sounds |
-| Recordings | 11, all public domain | 6, all public domain |
+| Parts | 2 grounds (one long jungle recording; a few far frogs), 3 fluting birds, 1 alarm, 2 sounds of the pool; 9 sounds | 2 grounds of wind, 2 gusts, falling grit, 1 far cry, ticks, a drum, a swimmer in 4 parts; 28 sounds |
+| Recordings | 7: 1 public domain, 6 from his archive | 8: 3 public domain, 5 from his archive |
 | Plain noise, old bed | 92% | 49% |
-| Plain noise, new score | 12% | 42% (real wind; the need says `noise=wind`) |
-| Gemini, blind: richness of the old bed (1 to 5) | 1: "a flat, shaped broadband noise bed" | 2: "completely lifeless" |
-| Gemini, blind: richness of the new score | 4 | 3 and 4 (two listenings) |
-| Gemini learned | many small animals, still air with no wind, a sudden silence after one scream, something large near | a dry, empty, windy waste, one large far animal that calls twice, small dry clicks, no water |
-| Gemini did not learn | treetops; the black water (it heard the pool's stir as "crunching footsteps") | that something moves under the sand (it heard the rumble as wind) |
+| Plain noise, new score | 2% | 45% (wind and a rumble; the need says `noise=wind`) |
+| Steady sound over 2 kHz (the hiss), old and new | -22 dB and -21 dB under the whole (now birds and insects) | -35 dB and -40 dB |
+| Samples at full scale | none | none (the first score had 7 clipped drum beats) |
+| Gemini, blind: richness of the old bed (1 to 5) | 1 | 2 |
+| Gemini, blind: richness of the new score | 3 in the last round, 4 beside the old bed | 4 in the last three rounds |
+| Gemini learned | still air, standing water, a crowd of animals, a sudden silence, then something large going into water | a dry desert, no water, one large far animal, "something colossal moving beneath the terrain", falling grit |
+| Gemini objected to | some warble in the crowd; the silence is abrupt; the splashes are "pasted on"; it hears barks like a monkey's | the drum sounds like a film's; the grit is too near |
 
-The judge did not know the biomes: it was told only "four places on an alien desert planet", and the file names were hidden.
+The judge did not know the biomes, and the file names were hidden.
 
-The page for the user's ear: `http://localhost:8866/` on Archmagi, served by the user unit
-`rm-sound-compare-page.service`, which starts again with the machine. Folder: `/mnt/d/ClaudeWork/art/sound-score-2026-12-31/page`.
+The page for the user's ear: `http://localhost:8866/` on Archmagi, served by an instance of the user unit
+`rm-sound-compare@.service`, which starts again with the machine. Folder: `/mnt/d/ClaudeWork/art/sound-score-2026-12-31/page`.
 `compare_page.py answers <folder>` prints his answers.
+
+## What makes a collage
+
+The first Fever Wood score was real recordings, and Gemini called it synthetic in every round. Each part was then played
+alone. The long grounds sounded real (8 to 10 of 10). The short calls did not: the lark 0, the snipe 1, the crane 2, the
+squirrel 4. Each of them brings the hiss of its own recording, which switches on with the call and off after it. Cures:
+
+- **One long recording of one real place is the ground**, with its own near and far in it. Three grounds from three
+  places, laid over each other, were tried and were worse (richness 2, "synthetic").
+- **Few single sounds, each from a quiet recording**, and never one whose background can be heard to come and go.
+- **One shared space** (`space`) for the single calls, so that they stand in the same place.
+- **A crowd does not stop within one second.** The crown falls silent over 4.5 seconds and comes back over 7 (`hush_slow`).
+- **A ground overlaps itself** where it repeats. The first performer left a hole there.
 
 ## What is weak
 
-- **Nobody with ears has heard the scores.** The maker cannot hear. Gemini heard them four times and its word is all there is.
-- **The two things that matter most did not come across.** Neither the black water nor the swimmer under the sand reached
-  the blind listener. A deep rumble may be silent on small speakers.
-- **The Fever Wood may sound like a collage.** Gemini said so in every round: too crowded, and the silence cuts in
-  abruptly. A quieter score with fewer voices was not tried.
-- **The animals are Earth animals.** Gemini named doves and crows in one round. They are stand-ins until his voice.
-- **Yellowstone is not a swamp and not a dune sea.** No recording of real sand was found with free rights: the sand is a
-  steam vent, cut high. The ticks are an axe on kindling. The drum is a grouse.
+- **Nobody with ears has heard the scores.** The maker and the judge measured them, and Gemini heard them. Gemini called an
+  old synthesized bed "real" (8 of 10), so its word is weak.
+- **The Fever Wood may sound like a jungle on Earth**, and the two splashes may sound laid on.
+- **The swimmer under the sand is a low rumble.** Its energy lies mostly under 600 Hz, so small speakers play little of it.
+- **The animals are Earth animals.** They are stand-ins until his voice.
+- **Not everything is what it seems.** The ticks are an axe on kindling, the drum is a far thud, the soorrak is an elk, and
+  the rumble and the splashes come from the sounds of a game in his archive. No licence of the archive was checked.
 - **The performance is not the game.** A program placed the sounds. No mod plays a score yet.
 - **The door misses a noisy cry**, as said above, and reads breath as noise in 17 real creature voices that mods play.
 

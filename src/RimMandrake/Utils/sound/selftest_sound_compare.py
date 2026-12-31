@@ -111,6 +111,69 @@ def t_page_serves_and_saves_each_click():
             s.stop()
 
 
+def browser(fn, dest):
+    """Run fn(page) on a served copy in headless Chromium, muted. A machine with no browser is an error, never a pass."""
+    import os
+    import roster
+    from playwright.sync_api import sync_playwright
+    env = dict(os.environ)
+    libs = roster.browser_libs()
+    if libs:
+        env["LD_LIBRARY_PATH"] = libs + (":" + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
+    s = Served(dest)
+    try:
+        with sync_playwright() as pw:
+            br = pw.chromium.launch(env=env, args=["--mute-audio", "--autoplay-policy=no-user-gesture-required"])
+            pg = br.new_page()
+            pg.goto(s.url)
+            pg.wait_for_selector(".row")
+            fn(pg)
+            br.close()
+    finally:
+        s.stop()
+
+
+def t_page_keeps_playing_while_he_answers():
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        for name in ("a_old.wav", "a_new.wav"):
+            score.write_wav(t / name, tone(8, 300))
+        (t / "spec.json").write_text(json.dumps({"title": "T", "intro": "i", "rows": [
+            {"id": "a", "name": "A", "says": "a secret meaning", "old": {"file": "a_old.wav"}, "new": {"file": "a_new.wav"}}]}))
+        assert compare_page.build(t / "spec.json", t / "page", port=0) == 0
+
+        def go(pg):
+            # nothing on the page says which sound is the new one or what to hear, until the row is answered
+            text = pg.inner_text("body").lower()
+            assert "old" not in text and "new" not in text and "secret meaning" not in text, text
+            pg.evaluate("document.querySelectorAll('audio')[0].play()")
+            pg.wait_for_timeout(700)
+            pg.get_by_role("button", name="better", exact=True).click()
+            pg.wait_for_timeout(300)
+            at, paused = pg.evaluate("[document.querySelectorAll('audio')[0].currentTime, document.querySelectorAll('audio')[0].paused]")
+            assert not paused and at > 0.5, f"the answer stopped the sound: {at} s, paused {paused}"
+            assert "secret meaning" in pg.inner_text("body"), "the answered row does not say what was meant"
+            pg.evaluate("document.querySelectorAll('audio')[1].play()")     # the second sound stops the first
+            pg.wait_for_timeout(500)
+            assert pg.evaluate("[...document.querySelectorAll('audio')].map(a => a.paused)") == [True, False]
+        browser(go, t / "page")
+
+
+def t_page_levels_each_pair():
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        quiet, loud = 0.05 * tone(4, 500), tone(4, 500)
+        loud[2 * R:2 * R + 50] = 1.0        # a spike at full scale: the pair may not be made so loud that it clips
+        score.write_wav(t / "a_old.wav", quiet)
+        score.write_wav(t / "a_new.wav", loud)
+        (t / "spec.json").write_text(json.dumps({"title": "T", "rows": [
+            {"id": "a", "name": "A", "says": "s", "old": {"file": "a_old.wav"}, "new": {"file": "a_new.wav"}}]}))
+        assert compare_page.build(t / "spec.json", t / "page", port=0) == 0
+        got = [compare_page.loudness(t / "page" / f"a.{side}.wav") for side in ("old", "new")]
+        assert abs(got[0][0] - got[1][0]) < 0.6, f"one sound of the pair is louder: {got}"
+        assert all(peak <= -0.9 for _, peak in got), f"a sound of the page comes too near full scale: {got}"
+
+
 def check_page_script(html_text, page_json):
     m = re.search(r"<script>(.*)</script>", html_text, re.S)
     assert m, "no <script> in index.html"
@@ -282,6 +345,60 @@ def t_score_performs_the_same_each_time():
         assert not np.array_equal(a, c) and [n for _, n in log2].count("call a") >= 4, log2
 
 
+def t_score_hushes_slowly_and_shares_one_space():
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        sc = small_score(t)
+        sc["parts"] = [{"name": "crown", "role": "ground", "source": "s", "cuts": [[1.9, 2.5]], "gain_db": -10, "clean": 0,
+                        "living": True, "fade": 0.05}] + sc["parts"][3:]
+        rms = lambda x, t0, t1: float(np.sqrt((x[int(t0 * R):int(t1 * R)] ** 2).mean()))  # noqa: E731
+        sharp, _ = score.render(sc, t)
+        sc["hush_slow"] = [3.0, 1.0]        # the hush of 4.0 to 7.0 s now falls over 3 s
+        slow, _ = score.render(sc, t)
+        assert rms(slow, 5.05, 5.4) > 3 * rms(sharp, 5.05, 5.4), "the hush still cuts in at once"
+        # one shared space: a call that stands in it rings on after its end, on both sides; a call with no share does not
+        sc = small_score(t)
+        sc["parts"][0]["gain_db"] = -60
+        sc["parts"][3].update(at=[5.5], pan=-1.0)
+        dry, _ = score.render(sc, t)
+        sc["space"] = 1.5
+        same, _ = score.render(sc, t)
+        assert np.array_equal(dry, same), "a space that no part stands in changed the sound"
+        sc["parts"][3]["space"] = 0.5
+        wet, _ = score.render(sc, t)
+        assert np.array_equal(wet, score.render(sc, t)[0]), "two performances in one space differ"
+        assert rms(wet[:, 1], 5.95, 6.3) > 3 * rms(dry[:, 1], 5.95, 6.3), "the call does not ring on in the space"
+        assert rms(wet, 7.5, 8.4) < 2 * rms(dry, 7.5, 8.4), "the space never falls silent"
+
+
+def t_score_ground_has_no_hole_at_a_join():
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        sc = small_score(t)
+        rng = np.random.default_rng(4)
+        score.write_wav(t / "src.wav", 0.1 * rng.standard_normal(12 * R))
+        for fade in (0.5, 1.5, 3.0):
+            sc["seconds"], sc["hush"] = 24, []
+            sc["parts"] = [{"name": "ground", "role": "ground", "source": "s", "cuts": [[1, 9]], "clean": 0, "fade": fade}]
+            out, _ = score.render(sc, t)
+            level = [float(np.sqrt((out[int(a * R):int((a + 0.25) * R)] ** 2).mean())) for a in np.arange(4, 20, 0.25)]
+            assert min(level) > 0.6 * max(level), f"the ground sinks where one cut follows another (fade {fade} s): {min(level) / max(level):.2f}"
+
+
+def t_score_keeps_the_two_sides_of_a_wide_part():
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        sc = small_score(t)
+        score.write_wav(t / "src.wav", np.stack([tone(12, 500), tone(12, 2000)], axis=1))
+        sc["hush"], sc["parts"] = [], [{"name": "ground", "role": "ground", "source": "s", "cuts": [[1, 11]], "clean": 0, "wide": True}]
+        out, _ = score.render(sc, t)
+        hz = lambda y: float(np.fft.rfftfreq(R, 1 / R)[np.argmax(np.abs(np.fft.rfft(y[3 * R:4 * R])))])  # noqa: E731
+        assert abs(hz(out[:, 0]) - 500) < 5 and abs(hz(out[:, 1]) - 2000) < 5, (hz(out[:, 0]), hz(out[:, 1]))
+        sc["parts"][0]["wide"] = False
+        out, _ = score.render(sc, t)
+        assert np.allclose(out[:, 0], out[:, 1]), "a part that is not wide is one voice at one place"
+
+
 def t_score_finds_the_single_sounds():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
@@ -328,8 +445,12 @@ def t_clean_takes_the_background_out():
 
 
 def main():
-    tests = [t_page_serves_and_saves_each_click, t_unit_starts_again_with_the_machine, t_score_names_its_faults,
-             t_score_performs_the_same_each_time, t_score_finds_the_single_sounds, t_clean_takes_the_background_out]
+    tests = [t_page_serves_and_saves_each_click, t_page_keeps_playing_while_he_answers, t_page_levels_each_pair,
+             t_unit_starts_again_with_the_machine, t_score_names_its_faults,
+             t_score_performs_the_same_each_time,
+             t_score_hushes_slowly_and_shares_one_space, t_score_keeps_the_two_sides_of_a_wide_part,
+             t_score_ground_has_no_hole_at_a_join,
+             t_score_finds_the_single_sounds, t_clean_takes_the_background_out]
     fails = 0
     for t in tests:
         try:

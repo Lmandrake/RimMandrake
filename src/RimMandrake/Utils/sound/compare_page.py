@@ -10,6 +10,9 @@ Promises: design/specs/2026-12-31-biome-score/boundary.md. Checks: selftest_soun
 
 SPEC: {"title", "intro", "port", "rows": [{"id", "name", "old": {"file", "label"}, "new": {"file", "label"}, "says":
 "<one line: what the new sound should tell the listener>"}]}. Files are paths beside SPEC or absolute paths.
+The page calls the old one "Sound 1" and the new one "Sound 2". The labels and `says` stand on the page only after the
+row is answered, so that no word tells the listener what to answer; keep them out of `title` and `intro`. `build` makes
+the two sounds of a pair equally loud.
 DEST/answers.json holds {row id: {"answer": "better"|"same"|"worse", "note", "at"}}; each click is written at once.
 Exit 0 done; 1 the page is not served or a file is missing; 2 a bad call.
 """
@@ -30,6 +33,8 @@ PORT = 8866
 ANSWERS = ("better", "same", "worse")
 # budget: danger=a hung systemctl holds the install for good; longest=2 s (2026-12-31)
 CALL_S = 600
+LOUD = -20.0        # LUFS: both sounds of a pair play at this loudness...
+TOP = -1.0          # dBTP: ...or lower, so that neither comes nearer to full scale than this
 
 PAGE = """<!doctype html><meta charset="utf-8"><title>{title}</title>
 <style>body{{font:18px/1.5 system-ui,sans-serif;background:#16181d;color:#e8e6e3;max-width:880px;margin:32px auto;padding:0 20px}}
@@ -54,23 +59,26 @@ function save(id) {{
   return Q;
 }}
 function draw() {{
-  const box = document.getElementById("rows"); box.replaceChildren();
+  const box = document.getElementById("rows"), all = []; box.replaceChildren();
   for (const row of P.rows) {{
     const a = A[row.id] = A[row.id] || {{answer: "", note: ""}};
-    const side = s => $("div", {{}}, $("div", {{textContent: s.label}}), $("audio", {{controls: true, preload: "auto", src: s.file}}));
+    const side = (s, n) => {{ const au = $("audio", {{controls: true, preload: "auto", src: s.file}}); all.push(au);
+      return $("div", {{}}, $("div", {{textContent: "Sound " + n}}), au); }};
     const note = $("input", {{placeholder: "A note, if you want (it is saved when you leave the box)", value: a.note}});
     note.oninput = () => {{ a.note = note.value; }};
     note.onchange = () => {{ a.note = note.value; save(row.id); }};
-    const btns = ["better", "same", "worse"].map(w => $("button", {{textContent: w, className: a.answer === w ? "on" : ""}}));
-    for (const b of btns) b.onclick = () => {{
-      a.answer = b.textContent; a.note = note.value;
-      for (const x of btns) x.className = x === b ? "on" : "";
-      save(row.id);
+    const says = $("div", {{className: "says"}});
+    const btns = ["better", "same", "worse"].map(w => $("button", {{textContent: w}}));
+    const mark = () => {{       // only the lit button and the line below change: a sound that plays goes on
+      for (const b of btns) b.className = b.textContent === a.answer ? "on" : "";
+      says.textContent = a.answer ? "Sound 1: " + (row.old.label || "the old one") + ". Sound 2: " + (row.new.label || "the new one") + ". It was meant to tell you: " + row.says : "";
     }};
-    box.append($("div", {{className: "row"}}, $("h2", {{textContent: row.name}}), $("div", {{className: "pair"}}, side(row.old), side(row.new)),
-      $("div", {{className: "says", textContent: "What the new one should tell you: " + row.says}}),
-      $("div", {{}}, "The new one is ", ...btns), note, $("div", {{className: "saved", id: "s-" + row.id}})));
+    for (const b of btns) b.onclick = () => {{ a.answer = b.textContent; a.note = note.value; save(row.id); mark(); }};
+    box.append($("div", {{className: "row"}}, $("h2", {{textContent: row.name}}), $("div", {{className: "pair"}}, side(row.old, 1), side(row.new, 2)),
+      $("div", {{}}, "Sound 2 is ", ...btns), note, $("div", {{className: "saved", id: "s-" + row.id}}), says));
+    mark();
   }}
+  all.forEach(x => x.onplay = () => all.forEach(y => y !== x && y.pause()));
 }}
 (async () => {{ P = await (await fetch("/page.json")).json(); A = await (await fetch("/answers")).json(); draw(); }})();
 </script>
@@ -95,6 +103,37 @@ def write_json(path, obj):
     os.replace(tmp, path)
 
 
+def loudness(path):
+    """-> (LUFS, dBTP) of a sound file, or None when it is too short or too quiet to have a loudness."""
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=CALL_S)
+    if p.returncode:
+        raise SystemExit(f"NOT READ: ffmpeg could not decode {path}: {p.stderr.strip()[-200:]}")
+    tail = p.stderr[p.stderr.rfind("Summary:"):]
+    lufs, peak = re.search(r"I:\s+(-?[\d.]+|-inf) LUFS", tail), re.search(r"Peak:\s+(-?[\d.]+|-inf) dBFS", tail)
+    if not lufs or not peak or float(lufs.group(1)) <= -69:
+        return None
+    return float(lufs.group(1)), float(peak.group(1))
+
+
+def level(pair):
+    """Make the sounds of a pair equally loud: at LOUD, or lower where a peak would pass TOP. A sound is only turned up
+    or down; nothing squeezes or cuts it. The files are written over."""
+    got = [loudness(p) for p in pair]
+    if None in got:
+        print(f"NOT LEVELLED (too short or too quiet to measure): {', '.join(p.name for p in pair)}")
+        return
+    want = min([LOUD] + [lufs + TOP - peak for lufs, peak in got])
+    for p, (lufs, _) in zip(pair, got):
+        tmp = p.with_name("tmp-" + p.name)
+        done = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", str(p), "-af", f"volume={want - lufs:.2f}dB:precision=double",
+                               *(["-c:a", "pcm_s16le"] if p.suffix == ".wav" else []), str(tmp)], capture_output=True, text=True, timeout=CALL_S)
+        if done.returncode:
+            raise SystemExit(f"ffmpeg could not level {p}: {done.stderr.strip()[-200:]}")
+        os.replace(tmp, p)
+    print(f"levelled to {want:.1f} LUFS: {', '.join(p.name for p in pair)}")
+
+
 def build(spec_file, dest, port=None):
     spec_file, dest = Path(spec_file).resolve(), Path(dest).resolve()
     spec = json.loads(spec_file.read_text(encoding="utf-8"))
@@ -113,7 +152,8 @@ def build(spec_file, dest, port=None):
             name = f"{row['id']}.{side}{src.suffix.lower()}"
             if src.resolve() != (dest / name).resolve():
                 shutil.copyfile(src, dest / name)
-            out[side] = {"file": name, "label": row[side]["label"]}
+            out[side] = {"file": name, "label": row[side].get("label", "")}
+        level([dest / out[side]["file"] for side in ("old", "new")])
         rows.append(out)
     write_json(dest / "page.json", {"title": spec["title"], "port": port or spec.get("port") or PORT, "rows": rows})
     (dest / "index.html").write_text(PAGE.format(title=html.escape(spec["title"]), intro=html.escape(spec.get("intro", ""))),
@@ -201,9 +241,16 @@ def handler(store):
     return H
 
 
+class Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        """A player drops the line when he jumps in a sound or leaves the page: no fault. Every other error is printed."""
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            super().handle_error(request, client_address)
+
+
 def serve(dest, port=None):
     store = Store(dest)
-    with ThreadingHTTPServer(("127.0.0.1", port if port is not None else store.page["port"]), handler(store)) as srv:
+    with Server(("127.0.0.1", port if port is not None else store.page["port"]), handler(store)) as srv:
         print(f"http://localhost:{srv.server_address[1]}/", flush=True)
         srv.serve_forever()
 

@@ -1,445 +1,233 @@
 {
  "biome": "FeverWood",
- "seconds": 40,
+ "seconds": 45,
  "seed": 11,
  "learn": "A high, crowded canopy of strange birds over still black water, where no wind blows, and something in the water that every animal fears.",
  "truth": [
   "design/truestore/biome_fever_wood.md: the noise of the crown is the sum of its animals; no rain falls and no wind blows; the crown goes silent only for the water; a ripple on a pool is the warning that it has heard something; the ollareth screams an alarm"
  ],
  "sources": {
-  "toads": {
-   "file": "yell-YELLSpadefootToads20150520T14ms.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLSpadefootToads20150520T14ms.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-spadefoottoad.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "dawn": {
-   "file": "yell-YELLDawnChorus.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLDawnChorus.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-dawnchorus.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "marsh": {
-   "file": "yell-YELLSORAVIRAWISN20150617T42.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLSORAVIRAWISN20150617T42.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-birdchorus.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "crane": {
-   "file": "yell-YELLFLBCSACR20075171.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLFLBCSACR20075171.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-sandhillcrane.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "loon": {
-   "file": "yell-YELLCOLO20160913T18ms.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCOLO20160913T18ms.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-commonloon.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "snipe": {
-   "file": "yell-Snipe.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-Snipe.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-wilsonssnip.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "lark": {
-   "file": "yell-YELLWEME20150425ms.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWEME20150425ms.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-westernmeadowlark.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "squirrel": {
-   "file": "yell-YELLSGYredsquirrel2004320.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLSGYredsquirrel2004320.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-redsquirrel.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "groundsquirrel": {
-   "file": "yell-YELLUintagroundsquirrel20160601T01.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLUintagroundsquirrel20160601T01.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-uintagroundsquirrel.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
-  },
-  "elk": {
-   "file": "yell-ElkBugle1.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-ElkBugle1.mp3",
+  "elk2": {
+   "file": "yell-ElkBugle2.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-ElkBugle2.mp3",
    "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-elk.htm",
    "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
    "credit": "National Park Service"
   },
-  "mud": {
-   "file": "yell-YELLArtistPaintPots141124.mp3",
-   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLArtistPaintPots141124.mp3",
-   "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-artistpaintpots.htm",
-   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")",
-   "credit": "National Park Service"
+  "jungle": {
+   "file": "/mnt/d/Luke/sounds/ambient/wild day, birds & insects, primordial.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\wild day, birds & insects, primordial.mp3",
+   "rights": "the user's own sound archive: he said \"draw from freely\" (2026-12-17); no licence was checked, private use",
+   "credit": "unknown"
+  },
+  "frogs": {
+   "file": "/mnt/d/Luke/sounds/ambient/wild night - swamp insects & pig frogs.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\wild night - swamp insects & pig frogs.mp3",
+   "rights": "the user's own sound archive: he said \"draw from freely\" (2026-12-17); no licence was checked, private use",
+   "credit": "unknown"
+  },
+  "flute1": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, bird, water.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, bird, water.wav",
+   "rights": "the user's own sound archive: he said \"draw from freely\" (2026-12-17); no licence was checked, private use",
+   "credit": "unknown"
+  },
+  "flute4": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, bird, water4.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, bird, water4.wav",
+   "rights": "the user's own sound archive: he said \"draw from freely\" (2026-12-17); no licence was checked, private use",
+   "credit": "unknown"
+  },
+  "flute5": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, bird, water5.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, bird, water5.wav",
+   "rights": "the user's own sound archive: he said \"draw from freely\" (2026-12-17); no licence was checked, private use",
+   "credit": "unknown"
+  },
+  "plop": {
+   "file": "/mnt/d/Luke/sounds/avp_rips/Events/waterplop1.WAV",
+   "url": "D:\\Luke\\sounds\\avp_rips\\Events\\waterplop1.WAV",
+   "rights": "the user's own sound archive: he said \"draw from freely\" (2026-12-17); no licence was checked, private use",
+   "credit": "unknown"
   }
  },
  "hush": [
   [
-   24.4,
-   30.5
+   23.2,
+   34.5
   ]
  ],
+ "hush_slow": [
+  4.5,
+  7.0
+ ],
+ "space": 2.2,
  "parts": [
   {
-   "name": "ground: the wet floor far below, small toads",
+   "name": "ground: the crown, the sum of its birds",
    "role": "ground",
-   "source": "toads",
+   "source": "jungle",
    "cuts": [
     [
-     5,
-     25
-    ],
-    [
-     30,
-     50
-    ]
-   ],
-   "gain_db": -16,
-   "clean": 0,
-   "far": 0.3,
-   "pan": [
-    -0.3,
-    0.3
-   ]
-  },
-  {
-   "name": "ground: the crown, the sum of its small birds",
-   "role": "ground",
-   "source": "dawn",
-   "cuts": [
-    [
-     1,
-     30
-    ],
-    [
-     30,
-     60
+     44,
+     99
     ]
    ],
    "gain_db": -12,
+   "pan": 0,
    "clean": 0,
-   "living": true,
-   "pan": [
-    -0.2,
-    0.2
-   ],
-   "highpass": 200
-  },
-  {
-   "name": "ground: marsh birds lower down",
-   "role": "ground",
-   "source": "marsh",
-   "cuts": [
-    [
-     2,
-     34
-    ]
-   ],
-   "gain_db": -17,
-   "clean": 0,
-   "living": true,
-   "pan": [
-    -0.5,
-    0.5
-   ],
-   "highpass": 200
-  },
-  {
-   "name": "great crown bird, a rattling bugle",
-   "role": "single",
-   "source": "crane",
-   "cuts": [
-    [
-     11.4,
-     12.8
-    ],
-    [
-     9.0,
-     11.2
-    ],
-    [
-     7.5,
-     8.7
-    ],
-    [
-     2.5,
-     4.2
-    ]
-   ],
-   "speed": [
-    0.9,
-    1.0
-   ],
-   "gain_db": [
-    -10,
-    -7
-   ],
-   "pan": [
-    -0.8,
-    0.8
-   ],
-   "at": [
-    2.0,
-    9.5,
-    16.5,
-    34.5
-   ],
-   "living": true,
-   "highpass": 200,
-   "clean": 0,
-   "fade": 0.15
-  },
-  {
-   "name": "far wailing bird",
-   "role": "single",
-   "source": "loon",
-   "cuts": [
-    [
-     63.0,
-     67.2
-    ],
-    [
-     110.6,
-     113.4
-    ],
-    [
-     50.6,
-     56.9
-    ]
-   ],
-   "gain_db": [
-    -15,
-    -12
-   ],
-   "far": 0.5,
-   "pan": [
-    -0.9,
-    0.9
-   ],
-   "at": [
-    5.5,
-    19.0,
-    36.8
-   ],
+   "wide": true,
    "living": true,
    "highpass": 250,
-   "clean": 0,
-   "fade": 0.15
+   "lowpass": 5200
   },
   {
-   "name": "swooping bird, a whirring dive",
-   "role": "single",
-   "source": "snipe",
+   "name": "ground: the wet floor far below, a few frogs",
+   "role": "ground",
+   "source": "frogs",
    "cuts": [
     [
-     249.0,
-     252.8
-    ],
-    [
-     166.0,
-     169.6
-    ],
-    [
-     10.4,
-     13.0
-    ],
-    [
-     111.0,
-     113.8
+     30,
+     88
     ]
    ],
-   "gain_db": [
-    -13,
-    -10
+   "gain_db": -24,
+   "pan": 0,
+   "clean": 0,
+   "wide": true,
+   "highpass": 180,
+   "lowpass": 4000
+  },
+  {
+   "name": "fluting bird, a falling double call",
+   "role": "single",
+   "source": "flute4",
+   "cuts": [
+    [
+     0,
+     2.9
+    ]
    ],
-   "pan": [
-    -0.9,
-    0.9
-   ],
+   "gain_db": -18,
+   "pan": -0.5,
+   "clean": 0,
    "at": [
-    7.5,
-    13.5,
-    21.0,
-    35.8
-   ],
-   "living": true,
-   "highpass": 300,
-   "clean": 0,
-   "fade": 0.15
-  },
-  {
-   "name": "fluting bird, a slow warble",
-   "role": "single",
-   "source": "lark",
-   "cuts": [
-    [
-     21.1,
-     22.6
-    ],
-    [
-     2.1,
-     3.5
-    ],
-    [
-     11.6,
-     13.1
-    ]
-   ],
-   "speed": [
-    0.86,
-    0.96
-   ],
-   "gain_db": [
-    -12,
-    -9
-   ],
-   "pan": [
-    -0.7,
-    0.7
-   ],
-   "at": [
-    3.8,
-    11.5,
-    18.0,
-    33.0,
-    38.5
-   ],
-   "living": true,
-   "highpass": 400,
-   "clean": 0,
-   "fade": 0.15
-  },
-  {
-   "name": "sap drinker, a dry scolding rattle",
-   "role": "single",
-   "source": "squirrel",
-   "cuts": [
-    [
-     2.1,
-     7.2
-    ],
-    [
-     7.9,
-     11.5
-    ]
+    9.2,
+    38.6
    ],
    "speed": [
     0.88,
-    0.94
-   ],
-   "gain_db": [
-    -16,
-    -13
-   ],
-   "pan": [
-    -0.6,
-    0.6
-   ],
-   "at": [
-    12.5,
-    36.0
-   ],
-   "living": true,
-   "highpass": 200,
-   "clean": 0,
-   "fade": 0.15
-  },
-  {
-   "name": "sap drinker, a chirping trill",
-   "role": "single",
-   "source": "groundsquirrel",
-   "cuts": [
-    [
-     13.0,
-     16.1
-    ],
-    [
-     3.0,
-     7.1
-    ]
-   ],
-   "gain_db": [
-    -16,
-    -13
-   ],
-   "pan": [
-    -0.8,
-    0.8
-   ],
-   "at": [
-    15.0,
-    20.2
+    1.06
    ],
    "living": true,
    "highpass": 300,
+   "space": 0.2
+  },
+  {
+   "name": "fluting bird, the answer",
+   "role": "single",
+   "source": "flute5",
+   "cuts": [
+    [
+     0,
+     2.7
+    ]
+   ],
+   "gain_db": -21,
+   "pan": 0.7,
    "clean": 0,
-   "fade": 0.15
+   "at": [
+    15.6
+   ],
+   "living": true,
+   "highpass": 300,
+   "space": 0.35
+  },
+  {
+   "name": "fluting bird, a short call far off",
+   "role": "single",
+   "source": "flute1",
+   "cuts": [
+    [
+     0,
+     1.95
+    ]
+   ],
+   "gain_db": -21,
+   "pan": -0.8,
+   "clean": 0,
+   "at": [
+    19.4
+   ],
+   "living": true,
+   "highpass": 300,
+   "space": 0.35
   },
   {
    "name": "the alarm: one scream from the crown",
    "role": "single",
-   "source": "elk",
+   "source": "elk2",
    "cuts": [
     [
-     2.8,
-     5.8
+     12.6,
+     17.2
     ]
    ],
-   "speed": 1.08,
-   "gain_db": -6,
+   "gain_db": -16,
    "pan": 0.3,
-   "at": [
-    22.4
-   ],
-   "highpass": 250,
    "clean": 0,
-   "fade": 0.15
+   "at": [
+    21.4
+   ],
+   "speed": 1.06,
+   "highpass": 300,
+   "lowpass": 6000,
+   "fade": 0.25,
+   "space": 0.35
   },
   {
-   "name": "the black pool: something stirs in the silence",
+   "name": "the black pool: a small sound in the silence",
    "role": "single",
-   "source": "mud",
+   "source": "plop",
    "cuts": [
     [
-     96.4,
-     99.4
-    ],
-    [
-     29.6,
-     30.6
-    ],
-    [
-     87.2,
-     89.8
+     0,
+     1.5
     ]
    ],
-   "speed": [
-    0.95,
-    1.0
-   ],
-   "gain_db": [
-    -6,
-    -4
-   ],
-   "pan": -0.2,
+   "gain_db": -33,
+   "pan": -0.4,
+   "clean": 0,
    "at": [
-    26.6,
-    28.6,
-    29.8
+    28.6
    ],
-   "clean": 0.3
+   "speed": 1.1,
+   "highpass": 80,
+   "far": 0.4,
+   "fade": 0.05,
+   "space": 0.08
+  },
+  {
+   "name": "the black pool: something large goes under",
+   "role": "single",
+   "source": "plop",
+   "cuts": [
+    [
+     0,
+     1.5
+    ]
+   ],
+   "gain_db": -22,
+   "pan": 0.0,
+   "clean": 0,
+   "at": [
+    31.6
+   ],
+   "speed": 0.86,
+   "highpass": 60,
+   "far": 0.4,
+   "fade": 0.05,
+   "space": 0.2
   }
  ]
 }
