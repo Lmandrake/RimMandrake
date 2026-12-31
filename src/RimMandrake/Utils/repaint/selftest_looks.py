@@ -167,11 +167,12 @@ def t_the_mask_follows_the_paint():
     edge = np.abs(np.argmax(k[60, :, 1] > 127) - 50)
     check("the mask ends at the painted edge", edge <= 2, str(edge))
     glow = bed((400, 400))
-    ImageDraw.Draw(glow).rectangle((100, 60, 300, 66), fill=(240, 190, 240, 255))      # magenta light on the edge of the pillow
+    ImageDraw.Draw(glow).rectangle((10, 195, 30, 201), fill=(240, 220, 240, 255))      # magenta spill on the strap beside the frame
     ImageDraw.Draw(glow).rectangle((10, 20, 60, 30), fill=(255, 205, 255, 255))        # the brightest place of the frame, nearly white
     im, m = L.unmark(glow)
     a, k = np.asarray(im).astype(int), np.asarray(m).astype(int)
     check("a nearly white light on the frame belongs to the frame", k[25, 35, 0] > 127 and a[25, 35, :3].min() > 200, str((k[25, 35], a[25, 35])))
+    check("magenta spill beside the frame stays out of the mask and loses its cast", not k[198, 20].any() and min(a[198, 20, 0], a[198, 20, 2]) - a[198, 20, 1] <= 2, str((k[198, 20], a[198, 20])))
     ImageDraw.Draw(glow).line((120, 80, 280, 80), fill=(255, 0, 255, 255))             # a thread of the mark on the pillow, too thin to be a part
     im, m = L.unmark(glow)
     x = np.asarray(im).astype(int)[80, 200]
@@ -182,6 +183,20 @@ def t_the_mask_follows_the_paint():
         d.rectangle((0, n * 40, 199, n * 40 + 39), fill=(*c, 255))
     im, m = L.unmark(rust)
     check("rust, verdigris, cyan, amber and blue are no marks and stay as they are", not np.asarray(m).any() and (np.asarray(im) == np.asarray(rust)).all())
+    set_up()
+    L.order(["modern", "diningchair"])
+
+    def green_chair(name, n, im):
+        c = Image.new("RGBA", im.size, (255, 0, 255, 255))
+        w, h = im.size
+        ImageDraw.Draw(c).rectangle((w // 4, h // 4, w * 3 // 4, h * 3 // 4), fill=(40, 180, 50, 255))
+        return c
+    paint(green_chair)
+    L.tick(1, judge(), lambda *_: None)
+    chair = L.WORK / "painted/Modern/DiningChair_south.png"
+    ca, cm = np.asarray(Image.open(chair).convert("RGBA")).astype(int), np.asarray(Image.open(L.mask_of(chair)).convert("RGB")).astype(int)
+    cy, cx = ca.shape[0] // 2, ca.shape[1] // 2
+    check("green paint on a non-bed is no mark and keeps its colour", cm[cy, cx, 1] == 0 and tuple(ca[cy, cx, :3]) == (40, 180, 50), str((cm[cy, cx], ca[cy, cx])))
 
 
 def t_a_dyed_bed_changes_in_its_parts_only():
@@ -259,6 +274,16 @@ def t_the_rooms_come_by_themselves():
     check("the rooms show the painted things", len(np.unique(np.asarray(Image.open(sheet[0]).convert("RGB")).reshape(-1, 3), axis=0)) > 20)
     L.tick(4, judge(), told.append)
     check("the line comes once", len(told) == 1)
+    from builder_wishes import rounds
+    b = V.book()
+    b["things"]["scrapper_plantpot"].update(verdict="REFUSED", why="safety refusal")
+    b["things"]["modern_dresser"]["rounds"] = rounds()
+    V.keep(b)
+    r = L.tick(4, judge(redo=[dict(look="Scrapper", thing="PlantPot", fix="a plain pot"), dict(look="Modern", thing="Dresser", fix="a neat dresser")]), told.append)
+    check("refused or max-round things named by the room judge are not drawn again and are named in the line",
+          r["ordered_again"] == 0 and not list((ROOM / "queue/pending").glob("*.json")) and len(told) == 2 and
+          "Scrapper PlantPot" in told[1] and "Modern Dresser" in told[1] and V.book()["things"]["scrapper_plantpot"]["verdict"] == "REFUSED",
+          "%s %s" % (r, told[-1:]))
 
 
 def main() -> int:

@@ -186,7 +186,7 @@ def words(f: dict, look: dict, fix: str = "") -> str:
 
 
 # ------------------------------------------------------------------ the marks become the mask
-def unmark(im):
+def unmark(im, blanket: bool = True):
     """-> (the picture with its marks as grey light and shade, the mask: red = takes the material, green = the blanket)."""
     import numpy as np
     from PIL import Image
@@ -195,7 +195,8 @@ def unmark(im):
     r, g, bl, al = (a[..., i] for i in range(4))
     top, solid = np.maximum(a[..., :3].max(-1), 1), al > 30
     out, mask, taken = a.copy(), np.zeros((*r.shape, 3), np.float32), np.zeros(r.shape, bool)
-    for at, more, even in ((0, np.minimum(r, bl) - g, np.abs(r - bl) < .38 * top), (1, g - np.maximum(r, bl), np.abs(r - bl) < .45 * top)):
+    channels = ((0, np.minimum(r, bl) - g, np.abs(r - bl) < .38 * top),) + (((1, g - np.maximum(r, bl), np.abs(r - bl) < .45 * top),) if blanket else ())
+    for at, more, even in channels:
         pure = more / top
         sure = (pure > .5) & even & solid & (top > 24)
         sure = ndimage.binary_opening(sure, iterations=1)                       # a stray point is no part
@@ -373,7 +374,7 @@ def judge_thing(name: str, rec: dict, f: dict, looks: dict, asker) -> dict | Non
             dict(verdict="REDO", why="the drawing failed", fix="", judge="the art queue")
     look = looks[f["look"]]
     what, dyed_part = look["things"][f["name"]]
-    new = {k: (unmark(im) if dyed_part else (im, None)) if im else None for k, im in V.cut(name, rec, pic).items()}
+    new = {k: (unmark(im, f["name"] in BEDS) if dyed_part else (im, None)) if im else None for k, im in V.cut(name, rec, pic).items()}
     for k, v in new.items():
         if v:
             to = painted(f, k)
