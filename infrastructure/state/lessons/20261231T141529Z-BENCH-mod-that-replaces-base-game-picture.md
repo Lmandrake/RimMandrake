@@ -1,1 +1,3 @@
 A mod that replaces a base-game picture at its own path does not reach the pictures the game holds from its start: RimWorld 1.7 runs StaticConstructorOnStartup once BEFORE any mod loads (Root.CheckGlobalInit), so buttons (TexCommand.Draft) and static materials (CompPowerPlantWind blades) stay vanilla. Renew static Texture2D fields and MaterialPool materials after load; see Repaint/Source/HeldPictures.cs.
+
+Also: a build-menu designator copies the picture into its own icon field, so renew DesignationCategoryDef.AllResolvedDesignators and Designator_Dropdown.Elements too. The held pictures of the base game are found with Resources.Load("Textures/"+path), those of the expansions with ContentFinder.TryFindAssetInModBundles; asking only the bundles renews 0.
