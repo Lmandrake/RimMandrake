@@ -58,7 +58,7 @@ CROPS = {"Plant_Rice", "Plant_Potato", "Plant_Corn", "Plant_Strawberry", "Plant_
 def read_game() -> list[dict]:
     import census
     idx, ours = census.picture_index(), {re.sub(r".*Textures/", "", p)[:-4].lower() for p in subprocess.run(
-        ["git", "-C", str(HERE), "ls-files", "--full-name", ":/src/*/Textures/*.png"], capture_output=True, text=True, check=True).stdout.splitlines()}
+        ["git", "-C", str(HERE), "ls-files", "--full-name", ":/src/*/Textures/*.png"], capture_output=True, text=True, check=True, timeout=600).stdout.splitlines()}
     if len(ours) < 1000:
         raise RuntimeError("git names only %d pictures of ours: that is not this repository" % len(ours))
     txt = lambda e, t: (e.findtext(t) or "").strip()
