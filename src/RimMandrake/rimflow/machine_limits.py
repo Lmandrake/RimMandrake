@@ -139,7 +139,8 @@ def every(plan, now=None, ask=ask_machine):
     now = time.time() if now is None else now
     out = {GN.show_machine(GN.machine()): here()}
     for m, c in (plan.get("machines") or {}).items():
-        out[GN.show_machine(m)] = ask(c.get("ssh") or m)
+        if GN.show_machine(m) not in out:       # the plan names this machine too: it is read here, never over ssh
+            out[GN.show_machine(m)] = ask(c.get("ssh") or m)
     out["Nomad"] = filler(now)
     return {"machines": out, "holds": holds(now)}
 

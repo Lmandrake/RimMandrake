@@ -154,7 +154,9 @@ def t_each_provider_reads_its_own_stop():
 def t_a_judging_title_is_no_drawing():
     row = {"extra": json.dumps({"provider": "codex", "except_kind": ["art"]})}
     for item, goes in (("RIMMANDRAKE_GRADE_THE_TANK_SPRITES", False), ("Judge the tank sprites", False),
-                       ("RIMMANDRAKE_REDRAW_THE_TANK_SPRITES", True), ("Judge and redraw the tank sprites", True)):
+                       ("RIMMANDRAKE_REDRAW_THE_TANK_SPRITES", True), ("Judge and redraw the tank sprites", True),
+                       ("RIMMANDRAKE_REGRADE_THE_TANK_SPRITES", False), ("Re-grade the tank sprites", False),
+                       ("Rescore the tank sprites", False), ("Regrade and redraw the tank sprites", True)):
         got = control.except_kind_passes(row, {"kind": "art", "item": item})
         check("a-judging-title-is-no-drawing: %s %s" % (item, "goes" if goes else "is refused"), got is goes, got)
 

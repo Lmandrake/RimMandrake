@@ -48,7 +48,7 @@ JUDGE_ROUTE = "python3 src/RimMandrake/Utils/picture_judge.py (Gemini, then Clau
 _JUDGE = r"(?:judge|grade|rank|rate|score|caption|describe|review|compare|audit|assess|evaluate|critique|classify|check)"
 _DRAW = (r"(?:draw|redraw|paint|repaint|render|rerender|generate|regenerate|create|produce|make|reskin|recolou?r|edit|"
          r"retouch|animate|fix|repair)")
-_JUDGING_RX = re.compile(r"^(?:(?:please|re|the|a|an)\s+)*%s\b" % _JUDGE, re.I)
+_JUDGING_RX = re.compile(r"^(?:(?:please|re|the|a|an)\s+)*(?:re-?)?%s\b" % _JUDGE, re.I)
 _THEN_DRAW_RX = re.compile(r"(?:\b(?:and|then|or)\b|[,;:])\s+(?:then\s+)?%s\b" % _DRAW, re.I)
 
 

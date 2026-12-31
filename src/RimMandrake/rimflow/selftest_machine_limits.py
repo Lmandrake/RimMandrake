@@ -120,9 +120,17 @@ def t_each_hold_but_all_is_listed():
 
 
 def t_every_machine_of_the_plan_is_asked():
-    with patch.object(M, "here", lambda: {"limits": [], "could_not_look": []}), patch.object(M, "holds", lambda now: {}), patch.object(M, "filler", lambda now: "F"):
-        got = M.every({"machines": {"stevedesktop": {"ssh": "alias"}}}, 1, ask=lambda alias: alias)["machines"]
-    check("each machine of the plan is asked by its own alias, and Nomad by the filler", got.get("Guardian") == "alias" and got.get("Nomad") == "F" and len(got) in (2, 3), got)
+    mine, asked = {"limits": [M.row("read here", "FULL", "s")], "could_not_look": []}, []
+
+    def ask(alias):
+        asked.append(alias)
+        return alias
+
+    with patch.object(M.GN, "machine", lambda *a: "stevedesktop"), patch.object(M, "here", lambda: mine), \
+            patch.object(M, "holds", lambda now: {}), patch.object(M, "filler", lambda now: "F"):
+        got = M.every({"machines": {"stevedesktop": {"ssh": "self"}, "archmagi": {"ssh": "alias"}}}, 1, ask=ask)["machines"]
+    check("each other machine of the plan is asked by its own alias, and Nomad by the filler", got.get("Archmagi") == "alias" and got.get("Nomad") == "F" and len(got) == 3, got)
+    check("this machine keeps its own reading and is not asked over ssh", got.get("Guardian") == mine and asked == ["alias"], (got, asked))
 
 
 def main():
