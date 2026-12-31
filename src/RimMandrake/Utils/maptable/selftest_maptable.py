@@ -850,6 +850,10 @@ def t_the_planet_is_carried_and_all_else_stays():
     passes("selftest_carry")
 
 
+def t_a_list_is_written_without_a_game_or_refused():
+    passes("selftest_offline")
+
+
 def main():
     bad = 0
     for t in (t_an_edit_shows_at_once_and_keeps_his_words, t_undo_gives_the_first_planet_back, t_undo_never_eats_a_later_edit,
@@ -858,7 +862,8 @@ def main():
               t_no_click_no_write, t_the_base_save_is_never_written, t_the_copy_keeps_its_areas, t_a_broken_ruling_is_named_with_its_tile,
               t_a_ruling_without_a_planted_fault_is_refused, t_a_check_that_throws_is_not_a_pass, t_a_river_edit_leaves_a_river_that_flows,
               t_the_river_of_the_globe_is_on_the_map, t_the_heat_follows_the_height, t_each_stop_can_be_shown_and_done,
-              t_the_tour_page_says_the_tour_of_today, t_every_mark_is_true_of_its_tile, t_the_planet_is_carried_and_all_else_stays):
+              t_the_tour_page_says_the_tour_of_today, t_every_mark_is_true_of_its_tile, t_the_planet_is_carried_and_all_else_stays,
+              t_a_list_is_written_without_a_game_or_refused):
         try:
             t()
             print("ok   %s" % t.__name__)
