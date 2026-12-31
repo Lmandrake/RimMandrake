@@ -1,0 +1,2 @@
+A limit that stands only in a free text (the why of an account plan step) is read by no gate, so a screen that parses the text shows a limit that nothing enforces, or misses one that is enforced. Put the limit in a field with its kinds, let the gate read the field, and make the screen's row from the gate's own refusal (account_limits.py gate_refusals, ./acct limits --check). Measured 2026-12-30: AUDIO on Gemini.
+item: RIMMANDRAKE_OPS_DIVERSE_FLOW_COLOURS_AND_SHOW_EVERY_LIMIT

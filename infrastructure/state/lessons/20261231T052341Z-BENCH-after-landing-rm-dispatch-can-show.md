@@ -1,0 +1,2 @@
+After a landing, ~/rm/dispatch can show HEAD at the new commit while git status lists the pipeline files of that commit as modified or deleted: seat_sync.py lays the bytes of the last-verified pointer (verified_pointer.py) over them until tip_check.py has passed the new tip (2026-12-30: 21:02 to about 21:18). Do not restore them by hand; read whether tip_check.py run is alive. A program that calls another machine's ~/rm/dispatch gets the new file only then.
+item: RIMMANDRAKE_OPS_DIVERSE_FLOW_COLOURS_AND_SHOW_EVERY_LIMIT
