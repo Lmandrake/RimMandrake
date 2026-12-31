@@ -40,11 +40,10 @@ Code: `src/RimMandrake/rimflow/run_host.py`
   path through the host's launcher and the run's fresh read: `t_a_launch_on_another_host_carries_the_order_of_its_caller`
   in `src/RimMandrake/rimflow/selftest_detached_helper.py`.
 - **remote-launch-runs-origin-main.** A remote launch runs the launcher of origin/main, or does not run: the remote
-  command is `cd ~/rm/bench && ./sync` and then the launcher (`in_bench`, the one text that `work_bundle.remote_argv`
-  also uses). A failed sync runs no launcher, prints `COULD NOT LAUNCH: the host's seat clone could not sync`, exits 75,
+  command is `cd ~/rm/bench && ./sync` and then the launcher (`in_bench`). A failed sync runs no launcher, prints
+  `COULD NOT LAUNCH: the host's seat clone could not sync`, exits 75,
   and `launch_on_host` reports it as could not launch (rc 5) and keeps no run record. The brief still reaches the host.
-  Test: `t_remote_launch_runs_origin_main`, `t_a_failed_sync_is_could_not_launch`,
-  `t_both_remote_launchers_share_the_sync`.
+  Test: `t_remote_launch_runs_origin_main`, `t_a_failed_sync_is_could_not_launch`.
 - **record-names-host-unit-item.** The record on this machine names host, unit and item.
 - **live-until-the-host-says-ended.** A remote unit holds its item while it is live or the host cannot be read. Status
   reports COULD NOT LOOK when it cannot read the unit. The host's end is copied into this machine's record (`host_end`).

@@ -68,8 +68,7 @@ def _ssh(target, cmd):
 
 def in_bench(cmd):
     """`cmd` run in the host's seat clone after `./sync` has made it level with origin/main; when the sync fails, `cmd`
-    does not run: the command prints SYNC_FAILED and exits SYNC_RC. The one text for every remote launch (a detached
-    run here, a lane bundle in work_bundle.remote_argv)."""
+    does not run: the command prints SYNC_FAILED and exits SYNC_RC. The text of every remote launch."""
     return "cd %s && { ./sync || { echo %s; exit %d; }; } && %s" % (BENCH, shlex.quote(SYNC_FAILED), SYNC_RC, cmd)
 
 
