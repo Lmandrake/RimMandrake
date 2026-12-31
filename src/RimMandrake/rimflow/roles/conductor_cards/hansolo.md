@@ -24,16 +24,16 @@ teaches to "Learned" below. Detail goes in the `~/hansolo` docs, its pointer her
 
 1. Concept: `concepts/<Mod>/`, made with the user; an Opus or Sonnet helper writes its one-page `GUIDE.md`
    (SETUP §2). Never tell a run to read a design whole.
-   Enforced by: `~/hansolo/harness/guide_page.py`.
+   Enforced by: `harness/guide_page.py`.
 2. Builder run: `harness/new_run.sh <Mod> <Game...>`, then `harness/start_run.sh runs/<run>` (on Archmagi, source
    `harness/archmagi_env.sh` first). The run writes `DONE` and `outbox/walk_request.md`.
 3. Review run, then fix pass: read `hansolo_steward.md` first. A fresh reviewer checks every bar live; one batch
    closes EVERY open finding before the next review. Enforced by: `~/hansolo/harness/fix_batch.py`.
 4. Walk: the user's verdict is the only check that counts.
 5. Close: write `RUN_RESULT.md` and restore the games (SETUP §5).
-6. Passed: run `diff -rq <run>/mod/<Mod> <the mod in src>`; carry each picture and `texPath` that only `src` holds
-   into the run's copy, else the landing deletes it. Then land the build; write its walk in `src/big_mods.json`
-   (`design/MOD_CONSOLIDATION_PLAN.md`). Enforcement: none, a landing is a copy made by hand.
+6. Passed: `diff -rq <run>/mod/<Mod> <src mod>`; carry art and `texPath` that only src holds into the run's copy,
+   else landing deletes it. Land; write its walk in `src/big_mods.json` (`design/MOD_CONSOLIDATION_PLAN.md`).
+   Enforcement: none, a hand copy.
 
 ## What to watch at each wake
 
@@ -46,8 +46,8 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 - All runs: `harness/fleet.py --text`. One run: `harness/now.py --text <run>`.
 - Start or stop: `fleet.py start|stop <machine> <run>`; here `harness/stop_run.sh runs/<run>` (after the session).
 - Tell a run something: write the user's exact words to `runs/<run>/inbox/<UTC stamp>_<name>.md`.
-  Write it on the run's own machine (`fleet.py --text`). For a DONE run, move `DONE` to `outbox/`
-  and start it. Enforcement: none, any hand can write an inbox.
+  Write it on the run's own machine. For a DONE run, move `DONE` to `outbox/`
+  and start it. Enforcement: none, a hand act.
 - Walk: run `walk.py status <run>`, then `walk.py begin <run> --words "..."`, then
   `walk.py end <run> --verdict "<exact words>" --missed "<what the review missed>"`.
 - A walk made on Guardian: `harness/walk_port.py walk ~/hansolo/runs/<run>`. `walk.py end` restores the
@@ -60,15 +60,15 @@ cause read; each `run.env` account fits `./acct plan`. WholeGame starts runs its
 
 - Every walk follows `~/hansolo/SOLOWALK.md`, fresh-read before he sees it: intent and bar-level capabilities, never
   fixes or tickets; a board, four map regions, numbered stations. Enforced by: `~/hansolo/harness/walk.py` (the plan's
-  form) and the walk's fresh reader (intent).
+  form) and its fresh reader (intent).
 - His walk message carries the output of `harness/walk.py brief <run>`, never a hand-written summary.
-  Enforcement: none, the message is the Conductor's own text.
+  Enforcement: none, it is free text.
 - Tools feed and water walk and test crews (`provision.py`); a hunger test opts out. Enforced by:
   `src/RimMandrake/Utils/selftest_provision.py`.
 - The user walks on ArchBig (C:) and ArchSmall (D:) only; walks come over from Steve1-4 by `walk_port.py`.
-- A review holds its game for hours. Free it by the run's inbox or `stop_run.sh`; never take a live lock.
-- Before he sits down: order walks for the fewest mod-list changes; the first is loaded and in front.
-- His feedback on a game goes to the builder's inbox, word for word, with his screenshot.
+- Free a review's game by the run's inbox or `stop_run.sh`; never take a live lock.
+- Before he sits down: fewest mod-list changes; the first walk is loaded, in front.
+- His feedback goes to the builder's inbox, word for word, with his screenshot.
 
 ## Learned
 
