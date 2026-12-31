@@ -100,13 +100,22 @@ def clash(kinds, keep=()):
     A kind of `keep` (the plan's own mark) wins from every other."""
     tab = table()
     row = lambda k: tab.get(("mutator", k)) or dict(group=(), over=(), not_with=(), rank=0)
-    out = {a: b for a in kinds if a not in keep for b in kinds if b in row(a)["not_with"]}
+    out = {}
+    for a in kinds:
+        for b in kinds:
+            if b in row(a)["not_with"]:
+                if a not in keep:
+                    out[a] = b
+                elif b not in keep:
+                    out[b] = a
     strong = sorted((k for k in kinds if k not in out), key=lambda k: (k not in keep, not row(k)["over"], -row(k)["rank"], kinds.index(k)))
     for i, a in enumerate(strong):
         if a in out:
             continue
         for b in strong[i + 1:]:
-            if b not in out and set(row(b)["group"]) & (set(row(a)["group"]) | set(row(a)["over"])):
+            under = set(row(b)["group"]) & (set(row(a)["group"]) | set(row(a)["over"]))
+            over_kept = a in keep and b not in keep and set(row(b)["over"]) & set(row(a)["group"])
+            if b not in out and (under or over_kept):
                 out[b] = a
     return out
 

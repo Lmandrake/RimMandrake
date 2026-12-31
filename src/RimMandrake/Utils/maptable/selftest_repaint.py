@@ -225,6 +225,11 @@ def t_his_own_places_stay():
     for t, s in NOW.tiles.items():
         if t in X.KEEP or t in X.KILN or s.biome in P.SEAS or s.biome in ("RUT_Umbra", W.FORGE):
             assert AFTER.tiles[t].biome == s.biome, "tile %d was %s and is %s" % (t, s.biome, AFTER.tiles[t].biome)
+    # Named here by tile, not by X.KEEP and X.KILN: a place dropped from those would be repainted and agree with itself.
+    his = {"Warthorn": 16641, "the oasis of Gorga": 3638, "Bitterleaf": 6645}
+    his.update(("the crater of the Kiln, tile %d" % t, t) for t in (650, 6323, 11181, 11182, 11183))
+    lost = {name: (NOW.tiles[t].biome, AFTER.tiles[t].biome) for name, t in his.items() if AFTER.tiles[t].biome != NOW.tiles[t].biome}
+    assert not lost, "his places were repainted: %s" % lost
     towns = X.towns(NOW)
     shut = [t for t in towns if AFTER.tiles[t].hills == 5]
     assert towns and not shut, "towns on ground that nobody can enter: %s" % shut

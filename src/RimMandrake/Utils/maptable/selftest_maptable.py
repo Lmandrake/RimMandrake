@@ -507,7 +507,7 @@ class Sitting(unittest.TestCase):
 
     def state(self):
         return {t: s.line() for t, s in self.g.p.tiles.items()}, [R.place_row(o) for o in self.g.p.places], {
-            i: (r["name"], r["maxDrawSizeInTiles"]) for i, r in self.g.p.regions.items()}
+            i: (r["name"], r["maxDrawSizeInTiles"], r["drawCenter"], r["drawAngle"]) for i, r in self.g.p.regions.items()}
 
     def edits(self):
         w = way(SAND, 4)
@@ -634,7 +634,9 @@ class Sitting(unittest.TestCase):
 
     def test_nothing_selected_writes_nothing(self):
         self.g.click = None
+        before = self.state()
         self.assertEqual(cli.main(["biome", "here", "Umbra"]), 2)
+        self.assertEqual(self.state(), before)
         self.assertEqual(R.Record(self.path).edits, [])
 
     def test_a_negative_number_is_a_value(self):

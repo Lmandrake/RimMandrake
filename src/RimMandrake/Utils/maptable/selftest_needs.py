@@ -94,6 +94,13 @@ def t_a_shore_keeps_its_sea_and_a_mountain_its_rock():
 def t_the_plans_own_mark_wins_and_a_false_one_stops_the_mend():
     p = M.touched(CLEAN, SAND, hills=1, mutators=["Dunes", "Junkyard"], landmark=("RM_Landmark_JunkField", "Heap", False))
     assert N.mend(N.Ground(p), {SAND: ["Junkyard"]})[SAND].mutators == ["Junkyard"]
+    # Dunes names Junkyard in not_with and not the reverse: kept, it still wins.
+    new = N.mend(N.Ground(p.with_tiles({SAND: M.touched(p, SAND, landmark=None).tiles[SAND]})), {SAND: ["Dunes"]})
+    assert SAND in new and new[SAND].mutators == ["Dunes"], "the kept Dunes and the Junkyard both stay"
+    assert not N.untrue(N.Ground(p.with_tiles(new)), SAND), N.untrue(N.Ground(p.with_tiles(new)), SAND)
+    # A mark that stands over the group of a kept one goes too.
+    got = N.clash(["VEE_GravelBeach", "Mountain"], keep=["Mountain"])
+    assert got == {"VEE_GravelBeach": "Mountain"}, "the kept Mountain under a gravel beach: %s" % got
     p = M.touched(CLEAN, SAND, hills=4, mutators=["Junkyard"], landmark=("RM_Landmark_JunkField", "Heap", False))
     try:
         N.mend(N.Ground(p), {SAND: ["Junkyard"]})

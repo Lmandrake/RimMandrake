@@ -45,13 +45,39 @@ def block(text, tag):
     return one(r"<%s>\s*<%s>.*?</%s>(?:(?!<%s>).)*?</%s>" % ((tag,) * 5), text, "<%s>" % tag)
 
 
+def entries(text):
+    """(start, the text) of each outermost <li> of `text`, the items inside it blanked out, so that no field of theirs reads as its own."""
+    depth, holes = 0, []
+    for m in re.finditer(r"<li(?:\s[^<>]*?)?(/?)>|</li>", text):
+        if m.group(0) == "</li>":
+            depth -= 1
+            if depth == 1:
+                holes.append((inner, m.end()))
+            elif depth == 0:
+                own, end = [], start
+                for x, y in holes:
+                    own += [text[end:x], " " * (y - x)]
+                    end = y
+                yield start, "".join(own) + text[end:m.end()]
+        elif not m.group(1):
+            if depth == 0:
+                start, holes = m.start(), []
+            elif depth == 1:
+                inner = m.start()
+            depth += 1
+
+
 def settlements(text):
     """{ID: (tile, the span of the name)} of each settlement that has a name."""
     a, b = block(text, "worldObjects")
     out = {}
-    for m in re.finditer(r'<li Class="[\w.]*Settlement">.*?<tile>(.*?)</tile>\s*<ID>(\d+)</ID>.*?<nameInt>(.*?)</nameInt>', text[a:b], re.S):
-        if m.group(0).count("<li Class=") == 1:
-            out[m.group(2)] = (m.group(1), (a + m.start(3), a + m.end(3)))
+    for at, own in entries(text[a:b]):
+        if not re.match(r'<li Class="[\w.]*Settlement">', own):
+            continue
+        ident = re.search(r"<tile>(.*?)</tile>\s*<ID>(\d+)</ID>", own, re.S)
+        name = re.search(r"<nameInt>(.*?)</nameInt>", own, re.S)
+        if ident and name:
+            out[ident.group(2)] = (ident.group(1), (a + at + name.start(1), a + at + name.end(1)))
     return out
 
 

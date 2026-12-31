@@ -30,6 +30,7 @@ namespace RimMandrake.Stillsand.SelfTest
             DepthAndChamber();
             ShadeMouthTenRocks();
             ShadeMouthFansOut();
+            ShortestShadeMouth();
             Weighted();
             OreLumps();
             Console.WriteLine(failures == 0
@@ -54,6 +55,7 @@ namespace RimMandrake.Stillsand.SelfTest
                 foreach (List<int> lump in lumps)
                 {
                     n += lump.Count;
+                    Check(lump.Count <= 30, "a lump is no bigger than the most a lump may be (" + lump.Count + ")");
                     if (lump.Count >= 12) big++;
                     var cells = new HashSet<int>(lump);
                     foreach (int c in lump)
@@ -225,6 +227,51 @@ namespace RimMandrake.Stillsand.SelfTest
             for (int i = 0; i < all.Length; i++) all[i] = true;
             double none = RM_PreciousCaveGeometry.ShadeMouth(all, w, h, 20, 20, 0, -1, tunnel, out int noExit);
             Check(double.IsNaN(none) && noExit == -1, "no way out means no mouth");
+        }
+
+        // The mouth that the carve step cuts: the shortest ray within 70 degrees of the shadow line.
+        private static void ShortestShadeMouth()
+        {
+            const int w = 120, h = 120;
+            Random rng = new Random(1953);
+            List<int> tunnel = new List<int>(), ray = new List<int>();
+            int shorter = 0;
+            for (int k = 0; k < 10; k++)
+            {
+                double br = (k * 36.0 + rng.NextDouble() * 20.0) * Math.PI / 180.0;
+                double sdx = -Math.Sin(br), sdz = -Math.Cos(br);
+                int area = 120 + rng.Next(500);
+                bool[] g = Rock(w, h, 60, 60, sdx, sdz, area, 2.9);
+                int[] d = RM_PreciousCaveGeometry.DepthMap(g, w, h);
+                int c = RM_PreciousCaveGeometry.DeepestCell(Cells(g), d, w);
+                double ang = RM_PreciousCaveGeometry.ShortestShadeMouth(g, w, h, c % w, c / w, sdx, sdz, 70, 10, tunnel, out int exit);
+                Check(!double.IsNaN(ang) && exit >= 0 && !g[exit], "shortest mouth " + k + " reaches open ground");
+                if (double.IsNaN(ang) || exit < 0) continue;
+                Check(Math.Abs(ang) <= 70, "shortest mouth " + k + " stays in the fan (" + ang + ")");
+                Check(tunnel.TrueForAll(i => g[i]), "shortest mouth " + k + " tunnels through rock only");
+                double mx = exit % w - c % w, mz = exit / w - c / w;
+                Check(mx * sdx + mz * sdz > 0, "shortest mouth " + k + " opens away from the sun");
+                int least = int.MaxValue;
+                for (int deg = -70; deg <= 70; deg += 10)
+                {
+                    double r = deg * Math.PI / 180.0;
+                    if (RM_PreciousCaveGeometry.RayToOpen(g, w, h, c % w, c / w, sdx * Math.Cos(r) - sdz * Math.Sin(r),
+                            sdx * Math.Sin(r) + sdz * Math.Cos(r), ray, out int _))
+                    {
+                        least = Math.Min(least, ray.Count);
+                    }
+                }
+                Check(tunnel.Count == least, "shortest mouth " + k + " has the shortest tunnel (" + tunnel.Count + " of " + least + ")");
+                RM_PreciousCaveGeometry.ShadeMouth(g, w, h, c % w, c / w, sdx, sdz, ray, out int _);
+                Check(tunnel.Count <= ray.Count, "shortest mouth " + k + " is no longer than the straight one");
+                if (tunnel.Count < ray.Count) shorter++;
+            }
+            Check(shorter > 0, "on a long yardang a flank tunnel beats the one down the tail");
+
+            bool[] all = new bool[40 * 40];
+            for (int i = 0; i < all.Length; i++) all[i] = true;
+            double none = RM_PreciousCaveGeometry.ShortestShadeMouth(all, 40, 40, 20, 20, 0, -1, 70, 10, tunnel, out int noExit);
+            Check(double.IsNaN(none) && noExit == -1 && tunnel.Count == 0, "no way out means no shortest mouth");
         }
 
         private static void Weighted()

@@ -9,7 +9,8 @@ sys.path.insert(0, HERE)
 import carry as C      # noqa: E402
 
 
-def save(tile="AAA", mark="Old Valley", region="Pan", nxt=100, home="Colony", people="<li>Zo</li>", extra="", at="17011,0", line="\n"):
+def save(tile="AAA", mark="Old Valley", region="Pan", nxt=100, home="Colony", people="<li>Zo</li>", extra="", at="17011,0", line="\n",
+         toll="Zeddo's Toll", stock="<trader />", camp=""):
     text = """<savegame><meta /><game><uniqueIDsManager><nextWorldFeatureID>%d</nextWorldFeatureID></uniqueIDsManager><world>
 <grid><layers><values>
 <li Class="SurfaceLayer"><def>Surface</def><tileBiomeDeflate>
@@ -20,7 +21,7 @@ def save(tile="AAA", mark="Old Valley", region="Pan", nxt=100, home="Colony", pe
 <worldPawns>%s</worldPawns>
 <worldObjects>
 <worldObjects>
-<li Class="Settlement"><def>Settlement</def><tile>5,0</tile><ID>3</ID><trader /><nameInt>Zeddo's Toll</nameInt></li>
+<li Class="Settlement"><def>Settlement</def><tile>5,0</tile><ID>3</ID>%s<nameInt>%s</nameInt></li>%s
 <li Class="Site"><def>Site</def><tile>6,0</tile><ID>4</ID></li>
 <li Class="Settlement"><def>Settlement</def><tile>%s</tile><ID>154</ID><nameInt>%s</nameInt></li>
 </worldObjects>
@@ -30,7 +31,7 @@ def save(tile="AAA", mark="Old Valley", region="Pan", nxt=100, home="Colony", pe
 </features>
 <landmarks>
 <landmarks><keys><li>1,0</li></keys><values><li><name>%s</name></li></values></landmarks>
-</landmarks></world></game></savegame>""" % (nxt, tile, tile, extra, people, at, home, region, mark)
+</landmarks></world></game></savegame>""" % (nxt, tile, tile, extra, people, stock, toll, camp, at, home, region, mark)
     return text.replace("\n", line)
 
 
@@ -47,6 +48,19 @@ def t_the_planet_comes_and_all_else_stays():
         full = save(line=line)
         small = save(tile="BBB", mark="Two Cups", region="Cloudthief", nxt=101, home="Zeddo's Salvage Yard", people="")
         assert C.carry(full, small) == save(tile="BBB", mark="Two Cups", region="Cloudthief", nxt=101, home="Zeddo's Salvage Yard", line=line)
+
+
+def t_a_settlement_that_holds_trader_stock_gets_its_name():
+    stock = '<trader><stock><innerList><li Class="ThingWithComps"><id>7</id></li><li /></innerList></stock></trader>'
+    want = save(toll="Toll Deep", stock=stock)
+    assert not refused(save(stock=stock), save(toll="Toll Deep")), "trader stock in the full save refuses the whole carry"
+    assert C.carry(save(stock=stock), save(toll="Toll Deep")) == want
+    assert C.carry(save(stock=stock), save(toll="Toll Deep", stock=stock)) == want, "stock in both saves loses the name"
+
+
+def t_a_settlement_after_one_with_no_name_gets_its_name():
+    camp = '\n<li Class="Settlement"><def>Settlement</def><tile>7,0</tile><ID>9</ID></li>'
+    assert C.carry(save(camp=camp), save(camp=camp, home="Deep Yard")) == save(camp=camp, home="Deep Yard")
 
 
 def t_the_same_planet_changes_nothing():
