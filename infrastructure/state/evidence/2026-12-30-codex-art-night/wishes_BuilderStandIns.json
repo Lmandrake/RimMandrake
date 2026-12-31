@@ -1,0 +1,1269 @@
+[
+ {
+  "id": "rm_hf_seat",
+  "thing": "seat of the builders (a building or fixture)",
+  "draw": "Seat of the builders. A low seat of bronze with three clamps round something that glows. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_Seat",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Seat.png",
+  "cells": 1.6
+ },
+ {
+  "id": "rm_hf_emptyseat",
+  "thing": "empty seat (a building or fixture)",
+  "draw": "Empty seat. A low seat of bronze. Its three clamps stand open round nothing. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_EmptySeat",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_EmptySeat.png",
+  "cells": 1.6
+ },
+ {
+  "id": "rm_hf_store",
+  "thing": "store of the builders (a building or fixture)",
+  "draw": "Store of the builders. A locker of the builders. On its lid is a carving of a hand at work. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_Store",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Store.png",
+  "cells": 1.4
+ },
+ {
+  "id": "rm_hf_mark",
+  "thing": "mark of the builders (a building or fixture)",
+  "draw": "Mark of the builders. A pillar with a slot. The sun puts a point of light on a dial at its foot. The dial has two notches. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_Mark",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Mark.png",
+  "cells": 1.7
+ },
+ {
+  "id": "rm_hf_shademast",
+  "thing": "the disc (a building or fixture)",
+  "draw": "The disc. A bronze disc on a tall mast. It throws a shadow that nothing natural casts. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_ShadeMast",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_ShadeMast.png",
+  "cells": 5.0
+ },
+ {
+  "id": "rm_hf_shadecrank",
+  "thing": "crank (a building or fixture)",
+  "draw": "Crank. A crank at the foot of the mast. Its wheel still turns. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_ShadeCrank",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_ShadeCrank.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_fallendisc",
+  "thing": "fallen disc (a building or fixture)",
+  "draw": "Fallen disc. A great disc of bronze on its face in the sand. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_FallenDisc",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_FallenDisc.png",
+  "cells": 4.0
+ },
+ {
+  "id": "rm_hf_cisternlid",
+  "thing": "ribbed lid (a building or fixture)",
+  "draw": "Ribbed lid. A round lid of ribbed bronze, wider than a hall. It is cold, and it sounds full. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CisternLid",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CisternLid.png",
+  "cells": 8
+ },
+ {
+  "id": "rm_hf_valvehouse",
+  "thing": "valve house (a building or fixture)",
+  "draw": "Valve house. A squat block of pipes and stone. It stands dry. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_ValveHouse",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_ValveHouse.png",
+  "cells": 1.8
+ },
+ {
+  "id": "rm_hf_spoutwheel",
+  "thing": "spout wheel (a building or fixture)",
+  "draw": "Spout wheel. A wheel over a spout. The metal is worn bright where hands go. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_SpoutWheel",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_SpoutWheel.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_wardpost",
+  "thing": "ward post (a building or fixture)",
+  "draw": "Ward post. A post of bronze and dark glass. It hums. Bones lie on the glass beside it. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_WardPost",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_WardPost.png",
+  "cells": 1.8
+ },
+ {
+  "id": "rm_hf_wardhouse",
+  "thing": "house of the line (a building or fixture)",
+  "draw": "House of the line. A house without a door on the side that faces you. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_WardHouse",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_WardHouse.png",
+  "cells": 3.4
+ },
+ {
+  "id": "rm_hf_bones",
+  "thing": "old bones (a building or fixture)",
+  "draw": "Old bones. Bones, dry and white, of more than one kind. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_Bones",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Bones.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_kilnhive",
+  "thing": "kiln (a building or fixture)",
+  "draw": "Kiln. A beehive of brick, taller than a crawler tread, and warm to the hand. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_KilnHive",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_KilnHive.png",
+  "cells": 6.0
+ },
+ {
+  "id": "rm_hf_kilncold",
+  "thing": "cold kiln (a building or fixture)",
+  "draw": "Cold kiln. A beehive of brick. The ash in it is older than the names of the hills. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_KilnCold",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_KilnCold.png",
+  "cells": 6.0
+ },
+ {
+  "id": "rm_hf_jaropen",
+  "thing": "open jar (a building or fixture)",
+  "draw": "Open jar. A tall jar with nothing in it. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_JarOpen",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_JarOpen.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_jarsealed",
+  "thing": "sealed jar (a building or fixture)",
+  "draw": "Sealed jar. A tall jar under an ochre seal. It stands on dry ground. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_JarSealed",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_JarSealed.png",
+  "cells": 1.2
+ },
+ {
+  "id": "rm_hf_jarblackseal",
+  "thing": "sealed jar (a building or fixture)",
+  "draw": "Sealed jar. A tall jar under a black seal. The ground round it is stained dark. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_JarBlackSeal",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_JarBlackSeal.png",
+  "cells": 1.2
+ },
+ {
+  "id": "rm_hf_painterbench",
+  "thing": "painter's bench (a building or fixture)",
+  "draw": "Painter's bench. A low bench. The brushes have dried hard. One blank urn stands waiting. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_PainterBench",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_PainterBench.png",
+  "cells": 1.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_dunemast",
+  "thing": "mast in the dune (a building or fixture)",
+  "draw": "Mast in the dune. The top of a mast stands out of a dune that is too round. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_DuneMast",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_DuneMast.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rm_hf_shaftstair",
+  "thing": "stair in the frost (a building or fixture)",
+  "draw": "Stair in the frost. A stair goes down into white air. Far down there is a cold glow. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_ShaftStair",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_ShaftStair.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rm_hf_shaftexit",
+  "thing": "stair up (a building or fixture)",
+  "draw": "Stair up. The stair back up to the light. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_ShaftExit",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_ShaftExit.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rm_hf_shapeinice",
+  "thing": "shape in the ice (a building or fixture)",
+  "draw": "Shape in the ice. Clear ice from floor to roof, and something in it that is not stone. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_ShapeInIce",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_ShapeInIce.png",
+  "cells": 2.4,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_callpillar",
+  "thing": "calling pillar (a building or fixture)",
+  "draw": "Calling pillar. A pillar that makes one low note, over and over, below hearing. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CallPillar",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CallPillar.png",
+  "cells": 2.4
+ },
+ {
+  "id": "rm_hf_herdpen",
+  "thing": "pen (a building or fixture)",
+  "draw": "Pen. A round pen of the builders' make, with a gate that a hand can shut. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_HerdPen",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_HerdPen.png",
+  "cells": 3.6
+ },
+ {
+  "id": "rm_hf_combblade",
+  "thing": "comb blade (a building or fixture)",
+  "draw": "Comb blade. A tall thin blade, taller than a house, edge to the wind. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CombBlade",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CombBlade.png",
+  "cells": 2.8,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_combshaft",
+  "thing": "turning shaft (a building or fixture)",
+  "draw": "Turning shaft. The end of a shaft that turns and turns. In its face is a socket for a cable. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CombShaft",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CombShaft.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_gustchimes",
+  "thing": "glass chimes (a building or fixture)",
+  "draw": "Glass chimes. Glass chimes on a post. They ring a little before the wind comes. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_GustChimes",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_GustChimes.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_windlace",
+  "thing": "wind lace (a building or fixture)",
+  "draw": "Wind lace. A growth as thin as blown glass. A breath would break it. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_WindLace",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_WindLace.png",
+  "cells": 1.5
+ },
+ {
+  "id": "rm_hf_lamppost",
+  "thing": "burning post (a building or fixture)",
+  "draw": "Burning post. A post with a flame that needs nothing. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_LampPost",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_LampPost.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_lamppostdead",
+  "thing": "dead post (a building or fixture)",
+  "draw": "Dead post. A post with its glass whole, and nothing in it. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_LampPostDead",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_LampPostDead.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_lamppostbroken",
+  "thing": "broken post (a building or fixture)",
+  "draw": "Broken post. A post without its glass. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_LampPostBroken",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_LampPostBroken.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_staplebar",
+  "thing": "bar over the crack (a building or fixture)",
+  "draw": "Bar over the crack. A bar of bronze as thick as a tree, across a crack in the ground. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_StapleBar",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_StapleBar.png",
+  "cells": 5.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_staplepad",
+  "thing": "stone pad (a building or fixture)",
+  "draw": "Stone pad. A pad of dressed stone. It is worn by standing. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_StaplePad",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_StaplePad.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_barfallen",
+  "thing": "fallen bar (a building or fixture)",
+  "draw": "Fallen bar. A bar of bronze, whole, on its side. A chain still runs from it. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_BarFallen",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_BarFallen.png",
+  "cells": 4.0
+ },
+ {
+  "id": "rm_hf_undermouth",
+  "thing": "way on under the land (a building or fixture)",
+  "draw": "Way on under the land. At the bottom of the hole a worked floor goes on into the dark. There is a light, far off. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_UnderMouth",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_UnderMouth.png",
+  "cells": 1.6
+ },
+ {
+  "id": "rm_hf_cagevessel",
+  "thing": "sealed vessel (a building or fixture)",
+  "draw": "Sealed vessel. A sealed vessel at the bottom of a pit of light. Where the bars of sun fall on it, it is pale. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CageVessel",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CageVessel.png",
+  "cells": 2.4
+ },
+ {
+  "id": "rm_hf_oldvessel",
+  "thing": "old vessel (a building or fixture)",
+  "draw": "Old vessel. White all over, split open, empty and clean inside. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_OldVessel",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_OldVessel.png",
+  "cells": 2.0
+ },
+ {
+  "id": "rm_hf_cagemirror",
+  "thing": "mirror (a building or fixture)",
+  "draw": "Mirror. A mirror as tall as three Jawas. It holds a bar of sun on the pit. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CageMirror",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CageMirror.png",
+  "cells": 2.4,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_cagemirrordusty",
+  "thing": "dusty mirror (a building or fixture)",
+  "draw": "Dusty mirror. A mirror gone blind with dust. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CageMirrorDusty",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CageMirrorDusty.png",
+  "cells": 2.4,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_cagemirrorsunk",
+  "thing": "sunk mirror (a building or fixture)",
+  "draw": "Sunk mirror. A mirror that has sunk on its footing and looks at nothing. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CageMirrorSunk",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CageMirrorSunk.png",
+  "cells": 2.4,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_cagemirrorburied",
+  "thing": "buried mirror (a building or fixture)",
+  "draw": "Buried mirror. The rim of a mirror in the sand. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_CageMirrorBuried",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CageMirrorBuried.png",
+  "cells": 2.4,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_cradle",
+  "thing": "cradle (a building or fixture)",
+  "draw": "Cradle. A cradle of the builders under a dark lid. A rifle is racked at its foot. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_Cradle",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Cradle.png",
+  "cells": 2.4,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_emptyslab",
+  "thing": "empty slab (a building or fixture)",
+  "draw": "Empty slab. A slab where nobody lies. The sun has marked it. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_EmptySlab",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_EmptySlab.png",
+  "cells": 1.5,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_nichestone",
+  "thing": "standing stone (a building or fixture)",
+  "draw": "Standing stone. A stone with a niche in it. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_NicheStone",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_NicheStone.png",
+  "cells": 1.8
+ },
+ {
+  "id": "rm_hf_quietstone",
+  "thing": "black stone (a building or fixture)",
+  "draw": "Black stone. A black stone. Your voice stops a hand from your mouth. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_QuietStone",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_QuietStone.png",
+  "cells": 4.0
+ },
+ {
+  "id": "rm_hf_silentrack",
+  "thing": "rack under a lean-to (a building or fixture)",
+  "draw": "Rack under a lean-to. The builders' own bows and blades, oiled and strung, under a roof of hide. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_SilentRack",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_SilentRack.png",
+  "cells": 2.2,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hf_nosedwreck",
+  "thing": "wreck (a building or fixture)",
+  "draw": "Wreck. It came down nose inward and stopped here. So did the others. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_NosedWreck",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_NosedWreck.png",
+  "cells": 5.0
+ },
+ {
+  "id": "rm_hf_deaddroid",
+  "thing": "standing droid (a building or fixture)",
+  "draw": "Standing droid. A droid, one step inside, standing. Its tracks lead in. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HF_DeadDroid",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_DeadDroid.png",
+  "cells": 1.4
+ },
+ {
+  "id": "rm_hf_heart_sunshade",
+  "thing": "heart of the shade (an item)",
+  "draw": "Heart of the shade. A disc no wider than two hands, and always cool on one side. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_Sunshade",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_Sunshade.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_cistern",
+  "thing": "heart of the water (an item)",
+  "draw": "Heart of the water. A round weight that is never dry. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_Cistern",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_Cistern.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_ward",
+  "thing": "heart of the line (an item)",
+  "draw": "Heart of the line. A short bronze rod. Hair stands up near it. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_Ward",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_Ward.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_kiln",
+  "thing": "heart of the fire (an item)",
+  "draw": "Heart of the fire. A clay heart, and warm. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_Kiln",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_Kiln.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_sandpin",
+  "thing": "heart of the dune (an item)",
+  "draw": "Heart of the dune. A pin as long as an arm. Sand lies flat round it. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_SandPin",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_SandPin.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_frostwell",
+  "thing": "heart of the cold (an item)",
+  "draw": "Heart of the cold. A white stone. Breath shows beside it. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_FrostWell",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_FrostWell.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_herdring",
+  "thing": "heart of the herd (an item)",
+  "draw": "Heart of the herd. A thing like a bell with no tongue. Beasts look at it. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_HerdRing",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_HerdRing.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_windcomb",
+  "thing": "heart of the wind (an item)",
+  "draw": "Heart of the wind. A comb of nine teeth, one for each finger and one over. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_WindComb",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_WindComb.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_seedround",
+  "thing": "heart of the garden (an item)",
+  "draw": "Heart of the garden. A brown case like a seed as big as a head. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_SeedRound",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_SeedRound.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_lamproad",
+  "thing": "heart of the light (an item)",
+  "draw": "Heart of the light. A flame in glass that needs nothing. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_LampRoad",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_LampRoad.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_staple",
+  "thing": "heart of the ground (an item)",
+  "draw": "Heart of the ground. A bar no longer than a hand, and two of the crew carry it. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_Staple",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_Staple.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_suncage",
+  "thing": "heart of the noon (an item)",
+  "draw": "Heart of the noon. A lens. It is bright in a dark room. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_SunCage",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_SunCage.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_cradlerow",
+  "thing": "heart of the sleep (an item)",
+  "draw": "Heart of the sleep. A blue cold thing that slows the hand that holds it. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_CradleRow",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_CradleRow.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_heart_quietstone",
+  "thing": "heart of the silence (an item)",
+  "draw": "Heart of the silence. A black pebble. Nobody has heard it fall. It is of the builders' own make. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Heart_QuietStone",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Heart_QuietStone.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_fitting",
+  "thing": "builders' fitting (an item)",
+  "draw": "Builders' fitting. A joint, a valve, a clasp: a small part of the builders' make, as good as the day it was laid by. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_Fitting",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_Fitting.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_oldseed",
+  "thing": "old seed (an item)",
+  "draw": "Old seed. Seed of a plant that grows nowhere now. It rattles. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_OldSeed",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_OldSeed.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_laceglass",
+  "thing": "cut wind lace (an item)",
+  "draw": "Cut wind lace. A growth like blown glass, cut whole. It will not bear a wind. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_LaceGlass",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_LaceGlass.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_fusedmass",
+  "thing": "clean fused mass (an item)",
+  "draw": "Clean fused mass. A lump, white all through. Whatever it was, it is nothing now. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_FusedMass",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_FusedMass.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_crewurn",
+  "thing": "fired urn (an item)",
+  "draw": "Fired urn. An urn from the builders' own kiln, painted by a hand of these days. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_CrewUrn",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_CrewUrn.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_paintedurn",
+  "thing": "painted urn (an item)",
+  "draw": "Painted urn. A glazed urn, dense with pattern. Somebody took a long time over it. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_HF_PaintedUrn",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_PaintedUrn.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_hf_buildercrop",
+  "thing": "round-crop (an item)",
+  "draw": "Round-crop. A low grey-green crop in rings that are too even. It grows nowhere else. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "none",
+  "put": "AncientDangers mod: Textures/Things/RM_HF_BuilderCrop.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_leadpiece",
+  "thing": "piece of a set (an item)",
+  "draw": "Piece of a set. One piece of a set. Alone it has little use. When all the pieces lie in one home, they are put together and the whole set is worth far more. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_LeadPiece",
+  "put": "Bazaar mod: Textures/Things/RM_LeadPiece.png",
+  "cells": 0.6
+ },
+ {
+  "id": "rm_findsecret",
+  "thing": "one for sale (an item)",
+  "draw": "One for sale. It stands beside the trader and waits. If you buy it, it comes with you. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_FindSecret",
+  "put": "Bazaar mod: Textures/Things/RM_FindSecret.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_findbox",
+  "thing": "opened crate (an item)",
+  "draw": "Opened crate. A trader's crate, open and empty. Your people can break it up for wood, or put something in it and close it again so that it looks as it did. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_FindBox",
+  "put": "Bazaar mod: Textures/Things/RM_FindBox.png",
+  "cells": 0.8
+ },
+ {
+  "id": "rsw_sarlaccwayup",
+  "thing": "the mouth, from below (a building or fixture)",
+  "draw": "The mouth, from below. A dry ledge under the mouth, with daylight coming down on it. Nothing that lives in the floor reaches this far, so there is time here to set down a load and breathe. The way up is only a climb. It comes out at the very lip, on the sand that listens, and while the sarlacc lives a heavy or hurried step up there can wake it. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RSW_SarlaccWayUp",
+  "put": "Bestiary mod: Textures/Things/RSW_SarlaccWayUp.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rsw_brainwormclutch",
+  "thing": "brain worm clutch (an item)",
+  "draw": "Brain worm clutch. A few small wet eggs stuck together, still warm from wherever they were carried. Something is moving inside them. Left alone they hatch within days. They burn, they break, and they die if they get cold. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RSW_BrainWormClutch",
+  "put": "Bestiary mod: Textures/Things/RSW_BrainWormClutch.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_straw",
+  "thing": "straw (an item)",
+  "draw": "Straw. What a still leaves of green plants: stalks and skins, dry as a bone. Animals will eat it when there is no hay. It burns at a spark. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_Straw",
+  "put": "Buried mod: Textures/Things/RM_Straw.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_dunes_dunegrass",
+  "thing": "dune grass (an item)",
+  "draw": "Dune grass. A tough, deep-rooted grass that grows in bare sand. Its roots bind the ground and its blades catch blowing sand, snow and ash, so a belt of it sown upwind slows a drift. It must be sown on cleared ground, and a drift deep enough still smothers it. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_Dunes_DuneGrass",
+  "put": "Buried mod: Textures/Things/RM_Dunes_DuneGrass.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_huttslavepit",
+  "thing": "Hutt slave pit (a sign)",
+  "draw": "Hutt slave pit. A Hutt Cartel pit-keeper's camp over an oubliette, with a fixed head-frame for lowering what they buy. A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_HuttSlavePit",
+  "put": "CampaignQuests mod: Textures/Things/RUT_HuttSlavePit.png"
+ },
+ {
+  "id": "rut_fessu",
+  "thing": "fessu (an item)",
+  "draw": "Fessu. A hand-wide, paper-thin fish-thing that is more crystal than flesh: a translucent lattice of frozen hydrocarbon grown around a thread of something alive, flat as a snowflake, drifting edge-on through the fuel where the snow falls thickest. It feeds by growing \u2014 each night's fall adds a rim to it, and an old fessu is a plate. Landed it steams in the cold, and it is so light it can be held up to the aurora and read through. Thrown on a fire it curls into a thin wafer that burns blue. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Fessu",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Fessu.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_oddu",
+  "thing": "oddu (an item)",
+  "draw": "Oddu. Kin to the rime nodule and the reason anyone fishes this shore: a fist-sized shell-thing that sits in the fuel and does what the nodule does on land \u2014 draws propane out of its surroundings into a sac of clear jelly. The shell is frost-white and closes when the aurora fades. Raised from the lake it is cold enough to burn. Nobody eats it: it lives on propane, and to a human body it is about as wholesome as a mouthful of the lake. The scrapers of the Flats pry it open for the jelly, which renders to fuel and burns slo Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Oddu",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Oddu.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_oovu",
+  "thing": "oovu (an item)",
+  "draw": "Oovu. A bell of frozen hydrocarbon jelly that rides high in the fuel column where the snow falls, catching it \u2014 a hanging cup with a crystal rim, tipping and righting, faintly green under the aurora because the aurora is the only light. It has no sting; it has almost nothing. Netted it is a bell of propane with a frost crust, and the shore-folk keep them for the lamp, not the pot: an oovu on a wire burns steadily for an hour. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Oovu",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Oovu.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_tarnn",
+  "thing": "tarnn (an item)",
+  "draw": "Tarnn. A colony, not a creature \u2014 or a creature that grew like a colony. A branching lattice of clear crystal the size of a bucket, half of it frozen hydrocarbon and half of it something alive threaded through the crystal, growing a hand's width every night from the fuel snow and fracturing back when the aurora is weak. It is the sea's version of the crystal flora on the shore, and nobody has decided which side of the line it stands on. A net brings up a piece of it. The piece keeps growing on the shore for a day, then st Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Tarnn",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Tarnn.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_tubbik",
+  "thing": "tubbik (an item)",
+  "draw": "Tubbik. A Spender. A pea-sized gas-bladder animal that exists for the flood-weeks and nothing else: the first rise lifts a billion of them out of the clay, they feed, they breed, they die, and the carpet of them on the falling water is what the fliers commute in for. Between floods the water holds only stragglers. Cooked in a mass it is a paste; the Farmers call it flood-bread and are not joking. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Tubbik",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Tubbik.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_zhurr",
+  "thing": "zhurr (an item)",
+  "draw": "Zhurr. A Sealed one. For the dry years it lies in a wax-lined cell under the cracked pan, banked to almost nothing \u2014 you have walked on thousands. Water wakes it; it rises through the softened clay into the canyon pools, feeds, breeds, and seals itself down again before the pan cracks. Its shed cell-lining is the crack-wax the Farmers trade. Landed, it is cool and dry and does not struggle, as if it has already decided to wait this out too. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Zhurr",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Zhurr.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_hurrok",
+  "thing": "hurrok (an item)",
+  "draw": "Hurrok. A Patient one. A ridged, rubbery, arm-long thing that wedges itself into the seep-cracks where the hidden water is and lies there, year-round, filtering. The shade-line's browsers step over it. It is armored where it faces the canyon and soft where it faces the rock, and it does not come out \u2014 you catch one by catching the crack it lives in. Chewy. The name is the sound it makes when pulled. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Hurrok",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Hurrok.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_vhessa",
+  "thing": "vhessa (an item)",
+  "draw": "Vhessa. A Patient one, and the reason the canyon water has no truce. A pale slot-canyon squid that hangs in the roofed water with its arms laid flat along the rock wall like roots, invisible, and takes what comes down to drink. It has no need to hurry. Landed, it is mostly arm, and the arms keep working for a while. The Farmers say you have not caught one \u2014 it has let go of the wall to see what you are. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Vhessa",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Vhessa.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_rc_keepersoftheplate",
+  "thing": "keepers of the plate (a sign)",
+  "draw": "Keepers of the plate. Nobody has ever seen the owners of the Rust Cathedral. They keep no town, send no traders, and leave their machines to tend what is still clean. Those keepers guard the dull gold floors and every glowing line, firing on trespassers without ever chasing a step past the edge. Rusted iron is free for t A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RM_RC_KeepersOfThePlate",
+  "put": "CampaignQuests mod: Textures/Things/RM_RC_KeepersOfThePlate.png"
+ },
+ {
+  "id": "rut_silicaxfoundryruin",
+  "thing": "silicax foundry ruin (a sign)",
+  "draw": "Silicax foundry ruin. The collapsed fabrication hall of the company's silicax foundry, the place the Hive and the Enclaves both fled. Droids left behind when the company walked away still wander it. A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_SilicaxFoundryRuin",
+  "put": "CampaignQuests mod: Textures/Things/RUT_SilicaxFoundryRuin.png"
+ },
+ {
+  "id": "rm_webowners",
+  "thing": "web owners (a sign)",
+  "draw": "Web owners. The great pale spiders that own the silk. They hunt by feel, together, and they do not bargain. A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RM_WebOwners",
+  "put": "CampaignQuests mod: Textures/Things/RM_WebOwners.png"
+ },
+ {
+  "id": "rut_reckoning_debtoroutpost",
+  "thing": "outpost (a sign)",
+  "draw": "Outpost. A small, guarded outpost. Its people are not at war with you. A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Reckoning_DebtorOutpost",
+  "put": "CampaignQuests mod: Textures/Things/RUT_Reckoning_DebtorOutpost.png"
+ },
+ {
+  "id": "rut_vaultsite_type1",
+  "thing": "Forsaken vault (held) (a sign)",
+  "draw": "Forsaken vault (held). Plasteel walls, one ring inside another, and not a breach in them. War machines stand on the bare concrete between the rings, with heavy guns set among them. The Forsaken built this vault to hold, and it did its job. The garrison inside is still switched on, and it takes every newcomer for the old e A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_VaultSite_Type1",
+  "put": "CampaignQuests mod: Textures/Things/RUT_VaultSite_Type1.png"
+ },
+ {
+  "id": "rut_vaultsite_type2",
+  "thing": "Forsaken vault (breached) (a sign)",
+  "draw": "Forsaken vault (breached). The floor is flesh, soft and wet from wall to wall, and the walls are hardened insect jelly. Torn pieces of ship lie half sunk in it. This was a Forsaken vault, and it was broken from the inside. The thing that killed its defenders is still here and still multiplying: heaps of wet bladders that cree A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_VaultSite_Type2",
+  "put": "CampaignQuests mod: Textures/Things/RUT_VaultSite_Type2.png"
+ },
+ {
+  "id": "rut_vaultsite_type2_sealed",
+  "thing": "Forsaken vault (breached, sealed) (a sign)",
+  "draw": "Forsaken vault (breached, sealed). The outer gate gapes, and the ground beyond it is wet and moving. Further in, the inner door is plugged with flesh, dark red and slick, grown tight to the frame on every side. Something broke out of this Forsaken vault from within, and then it closed the door again behind it. Its spawn still creep a A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_VaultSite_Type2_Sealed",
+  "put": "CampaignQuests mod: Textures/Things/RUT_VaultSite_Type2_Sealed.png"
+ },
+ {
+  "id": "rut_vaultsite_type3",
+  "thing": "Forsaken vault (frozen) (a sign)",
+  "draw": "Forsaken vault (frozen). Frost on every wall, thick enough to write in, and ice underfoot. No lamp, no hum. The guns along the inner wall are dark, for this Forsaken vault has had no power in an age. Beyond them stand the caskets, still shut, with soldiers asleep inside. Nothing here is switched on, and nothing here is dead A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_VaultSite_Type3",
+  "put": "CampaignQuests mod: Textures/Things/RUT_VaultSite_Type3.png"
+ },
+ {
+  "id": "rut_warlabsite",
+  "thing": "the ancient war lab (a sign)",
+  "draw": "The ancient war lab. A black lake of liquid fuel, and under it a sealed station with its shielding still whole. The Forsaken built it to study a weapon that was already loose in the world. Their war machines stand guard between the walls, at the posts they were given. In the innermost hall, living pieces of that weapon  A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_WarLabSite",
+  "put": "CampaignQuests mod: Textures/Things/RUT_WarLabSite.png"
+ },
+ {
+  "id": "rut_labstardrive",
+  "thing": "star drive (an item)",
+  "draw": "Star drive. A star drive of the Forsaken, pale blue and heavy, made for a ship like the Utinni. For an age its power kept the containment cells of the War Lab shut. Lifting it out of its socket cut that power, and one of the creatures held there got loose to hunt the crew. One pair of hands can carry the drive to the ship. Do not leave it in the lab, for a blast that takes the lab takes everything left inside. This is the engine that could one day lift the clan off this world. Nobody aboard can fit it yet. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_LabStarDrive",
+  "put": "CampaignQuests mod: Textures/Things/RUT_LabStarDrive.png",
+  "cells": 1.4
+ },
+ {
+  "id": "rut_spiresite",
+  "thing": "the Spire (a sign)",
+  "draw": "The spire. A black needle in the mountains. The only way in is the seal at its foot. Behind it five dark floors stand one above another, with old sentry guns on every one, and each floor needs its power back before the way up will open. The key to the War Lab was kept at the very top. Nothing inside has answer A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_SpireSite",
+  "put": "CampaignQuests mod: Textures/Things/RUT_SpireSite.png"
+ },
+ {
+  "id": "rut_spirepowerbar",
+  "thing": "junction bar (an item)",
+  "draw": "Junction bar. The missing contact from this floor\u2019s power junction. Select the junction to send a Jawa with the bar. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_SpirePowerBar",
+  "put": "CampaignQuests mod: Textures/Things/RUT_SpirePowerBar.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_magneticspire",
+  "thing": "magnetic mast (an item)",
+  "draw": "Magnetic mast. A mast of pale blue metal, free of its chain at last. It hung in the Spire for an age, and it is the mast that the ship lacks. There is only this one, so carry it off the disc before leaving the mountain. Nobody aboard can fit it to the ship yet, and no trader will buy it. Keep it safe in the hold. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_MagneticSpire",
+  "put": "CampaignQuests mod: Textures/Things/RUT_MagneticSpire.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_spirehoist",
+  "thing": "suspended magnetic mast (a building or fixture)",
+  "draw": "Suspended magnetic mast. A great mast of pale blue metal hangs on a chain over the flooded shaft in the middle of the tower. Each power junction that comes alive turns the winding drums, and the mast climbs higher. No tool cuts it down, for the clamps are locked from the Crown at the top. They let go only when the crew wins the War Lab key up there. Then the mast lies on the disc outside, ready to be carried away. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_SpireHoist",
+  "put": "CampaignQuests mod: Textures/Things/RUT_SpireHoist.png",
+  "cells": 3.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rsw_ancientstasislocker_wrecked",
+  "thing": "wrecked stasis locker (a building or fixture)",
+  "draw": "Wrecked stasis locker. A rusted cabinet, grey-brown and silent, with cracks running through every seal. Behind the door there is only dust, all that is left of the stores it was built to keep for ever. The field that guarded them went dark long ago and left its coils scorched black. Dead as it looks, the coils are not past saving. A restored locker could rise right here, over the wreck of the old one. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RSW_AncientStasisLocker_Wrecked",
+  "put": "Cuisine mod: Textures/Things/RSW_AncientStasisLocker_Wrecked.png",
+  "cells": 2.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "flf_huttcrate_provisions",
+  "thing": "Cartel provisions crate (a building or fixture)",
+  "draw": "Cartel provisions crate. Rations for the yard crew, bought by weight and issued by grudge. The seal is a Hutt's; the dust on it says that nobody has checked it lately. Order it opened. The seal takes one Jawa a full hour to pry loose; what lies under the lid can then be carried to the ship. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "FLF_HuttCrate_Provisions",
+  "put": "FirstLanding mod: Textures/Things/FLF_HuttCrate_Provisions.png",
+  "cells": 2.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "flf_huttcrate_parts",
+  "thing": "Cartel parts crate (a building or fixture)",
+  "draw": "Cartel parts crate. Pieces that somebody once meant to put back. They were sorted, crated, signed for and forgotten. Order it opened. The seal takes one Jawa a full hour to pry loose; what lies under the lid can then be carried to the ship. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "FLF_HuttCrate_Parts",
+  "put": "FirstLanding mod: Textures/Things/FLF_HuttCrate_Parts.png",
+  "cells": 2.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "flf_huttcrate_goods",
+  "thing": "Cartel strongbox crate (a building or fixture)",
+  "draw": "Cartel strongbox crate. What passengers and crews still had on them when their ships came to this yard. The Cartel calls it storage fees. Order it opened. The seal takes one Jawa a full hour to pry loose; what lies under the lid can then be carried to the ship. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "FLF_HuttCrate_Goods",
+  "put": "FirstLanding mod: Textures/Things/FLF_HuttCrate_Goods.png",
+  "cells": 2.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "flf_huttyard",
+  "thing": "Hutt scrap yard (a sign)",
+  "draw": "Hutt scrap yard. The scrap yard where the ship woke and flew off with the clan aboard. The Hutts still own it, everything the clan could not carry still lies in it, and they are watching the gate now. A caravan or the ship can go back. A small sign for a button of the game: one bold shape that shows this at once, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "FLF_HuttYard",
+  "put": "FirstLanding mod: Textures/Things/FLF_HuttYard.png"
+ },
+ {
+  "id": "rut_fv_hallwarmmouth",
+  "thing": "warm mouth (a building or fixture)",
+  "draw": "Warm mouth. Iron slats, low in the wall of the ring corridor. Warm air drifts out of them when the heart above is fed. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_FV_HallWarmMouth",
+  "put": "ForsakenVaults mod: Textures/Things/RUT_FV_HallWarmMouth.png",
+  "cells": 1.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rut_fv_coldplantvalve",
+  "thing": "cold plant valve (a building or fixture)",
+  "draw": "Cold plant valve. A great wheel on a pipe of the cold plant. Shut, it takes the warmth from a third of the ring. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_FV_ColdPlantValve",
+  "put": "ForsakenVaults mod: Textures/Things/RUT_FV_ColdPlantValve.png",
+  "cells": 1.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_slimemeal",
+  "thing": "rendered slime (an item)",
+  "draw": "Rendered slime. Raw slime boiled down until it stops moving. It keeps a crew alive and gives none of the film; nobody asks for seconds. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_SlimeMeal",
+  "put": "GelatinousSlime mod: Textures/Things/RM_SlimeMeal.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_graffiti_luminouspaint",
+  "thing": "luminous paint (an item)",
+  "draw": "Luminous paint. A jar of paint that holds light and gives it back in the dark. A trained hand can paint a wall mark with it that glows, shimmers and never weathers (the \"Paint luminous graffiti\" order). Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RM_Graffiti_LuminousPaint",
+  "put": "Graffiti mod: Textures/Things/RM_Graffiti_LuminousPaint.png",
+  "cells": 0.9
+ },
+ {
+  "id": "rut_docket_buba",
+  "thing": "docket (Buba Nokk) (an item)",
+  "draw": "Docket (buba nokk). A strip of counting-house paper: Nokk, four hundred, cards, and a mark like a thumb. While the counting house holds it, his name stands on the board. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Docket_Buba",
+  "put": "Inhabited mod: Textures/Things/RUT_Docket_Buba.png",
+  "cells": 0.6
+ },
+ {
+  "id": "rut_cratepost",
+  "thing": "rider's post (a building or fixture)",
+  "draw": "Rider's post. A post by the road with a strip of the steward's cloth tied round it. A crate set down beside it is collected by a rider. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_CratePost",
+  "put": "Inhabited mod: Textures/Things/RUT_CratePost.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_tollbook",
+  "thing": "toll book (an item)",
+  "draw": "Toll book. A book of the gate's takings, day by day. It is not the book that lies open in the counting house: the sums in this one are larger. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_TollBook",
+  "put": "Inhabited mod: Textures/Things/RUT_TollBook.png",
+  "cells": 0.8
+ },
+ {
+  "id": "rut_below_hatch",
+  "thing": "stair down (a building or fixture)",
+  "draw": "Stair down. Steps going down, worn in the middle. The air that comes up is warm and smells of animals. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_Below_Hatch",
+  "put": "Inhabited mod: Textures/Things/RUT_Below_Hatch.png",
+  "cells": 1.7
+ },
+ {
+  "id": "rut_below_beastdoor",
+  "thing": "beast door (a building or fixture)",
+  "draw": "Beast door. An iron leaf over a ramp, wide enough for what is led up through it. There are grooves in the stone where something did not want to come. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_Below_BeastDoor",
+  "put": "Inhabited mod: Textures/Things/RUT_Below_BeastDoor.png",
+  "cells": 2.6
+ },
+ {
+  "id": "rut_below_grate",
+  "thing": "drain grate (a building or fixture)",
+  "draw": "Drain grate. A grate over the drain, with its bolt on the inside. Sounds come up through it. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_Below_Grate",
+  "put": "Inhabited mod: Textures/Things/RUT_Below_Grate.png",
+  "cells": 1.4
+ },
+ {
+  "id": "rut_below_ladder",
+  "thing": "way up (a building or fixture)",
+  "draw": "Way up. The way back up into the town. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_Below_Ladder",
+  "put": "Inhabited mod: Textures/Things/RUT_Below_Ladder.png",
+  "cells": 2.0
+ },
+ {
+  "id": "rm_mineface",
+  "thing": "mine face (a building or fixture)",
+  "draw": "Mine face. A marked place at the bottom of a deep hole where miners cut ore out of the deposit beside them. It gives only what the ground there holds, and when that is gone the face is worked out. Sound the ground and bore it first: a face cut into plain rock gives nothing. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_MineFace",
+  "put": "Shipworks mod: Textures/Things/RM_MineFace.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_shipworks_testpitshaft",
+  "thing": "keepers' pit (a building or fixture)",
+  "draw": "Keepers' pit. A grated shaft sunk into the ground with captives kept at the bottom. Nobody climbs in, and no hoist lifts anyone out while the keepers still hold the camp. Lower prisoners, slaves or beasts down the cable and the keepers pay in silver; goods are left on the rim, and free colonists they will not take. Clear the keepers out, and a hoist can pull the people below back up. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_Shipworks_TestPitShaft",
+  "put": "Shipworks mod: Textures/Things/RM_Shipworks_TestPitShaft.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rut_openclamp",
+  "thing": "great clamp (a building or fixture)",
+  "draw": "Great clamp. A clamp of bright bronze as tall as a house door, standing open. There are eight, in a ring, and the ring is the size of a ship. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_OpenClamp",
+  "put": "StoneBelow mod: Textures/Things/RUT_OpenClamp.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rut_squaredpile",
+  "thing": "squared pile (a building or fixture)",
+  "draw": "Squared pile. A pile with straight sides. Everything in it fell from somewhere: plates, bones, a boot, glass, a bent spoon, cloth folded in four. The pieces lie by size, and the corners are square to the line in the floor. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_SquaredPile",
+  "put": "StoneBelow mod: Textures/Things/RUT_SquaredPile.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rut_stall",
+  "thing": "stall (a building or fixture)",
+  "draw": "Stall. A stall, and in it a bright machine with its limbs folded under. Six stand in this row along the north deck, every one occupied and still. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_Stall",
+  "put": "StoneBelow mod: Textures/Things/RUT_Stall.png",
+  "cells": 5.0,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rut_greatstation",
+  "thing": "station (a building or fixture)",
+  "draw": "Station. A frame as big as a cottage with nine arms folded over an empty bed. The bed is warm. The next is the same, and the next, as far as the light goes, on a curve so slight that it looks straight. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_GreatStation",
+  "put": "StoneBelow mod: Textures/Things/RUT_GreatStation.png",
+  "cells": 8,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rut_bronzerack",
+  "thing": "bronze rack (a building or fixture)",
+  "draw": "Bronze rack. A rack at the height of the hands, set with bright bolts. Each one is as long as a finger and still warm. They lift out easily, and behind each one is a bright mark where it goes back. Every bolt that comes off the rack draws the light around the crew in by a step. A bolt set back into any rack gives that step back. None of them leaves this place: whoever carries one up the stair sets it down at the foot. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_BronzeRack",
+  "put": "StoneBelow mod: Textures/Things/RUT_BronzeRack.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rut_eelring",
+  "thing": "ring in the bank (an item)",
+  "draw": "Ring in the bank. A ring cut through the edge of the bank, wide enough for an arm. Below it, in the cold, pale eels hang nose to the stream, and they have never been afraid of a hand. A hungry crew can reach in and come up with a handful. The eels are this place's own. Every catch costs the crew a step of their light, and there is no putting an eel back to win that step again. After a catch the ring stands empty for some hours. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_EelRing",
+  "put": "StoneBelow mod: Textures/Things/RUT_EelRing.png",
+  "cells": 1.1
+ },
+ {
+  "id": "rut_emptyring",
+  "thing": "empty ring (an item)",
+  "draw": "Empty ring. A bronze ring let into the deck, as wide as two feet set together. There is a row of them. Each has been swept, and nothing stands in any. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_EmptyRing",
+  "put": "StoneBelow mod: Textures/Things/RUT_EmptyRing.png",
+  "cells": 0.8
+ },
+ {
+  "id": "rut_descentstairhead",
+  "thing": "stair down (a building or fixture)",
+  "draw": "Stair down. Behind the dead mast a plate has slid aside, and there is a stair. The edges of the treads are bright. No light comes up it, and no smell of dust. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_DescentStairHead",
+  "put": "StoneBelow mod: Textures/Things/RUT_DescentStairHead.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rut_descentstair",
+  "thing": "stair down (a building or fixture)",
+  "draw": "Stair down. A wide stair of bright plate goes down to the next floor, into a dark as complete as the one above. At the head of the deepest stair, the one down to the last floor, the crew's droids stop and will not take another step. Only the living go down there. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_DescentStair",
+  "put": "StoneBelow mod: Textures/Things/RUT_DescentStair.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rut_descentstairup",
+  "thing": "stair up (a building or fixture)",
+  "draw": "Stair up. The stair that the crew came down by, and the way back up. Nothing of this place goes up it. A bright bolt in a pack or in the arms is found lying at the foot of the first stair, however it was carried. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_DescentStairUp",
+  "put": "StoneBelow mod: Textures/Things/RUT_DescentStairUp.png",
+  "cells": 3.0
+ },
+ {
+  "id": "rut_brightbolt",
+  "thing": "bright bolt (an item)",
+  "draw": "Bright bolt. A bolt of bright bronze as long as a finger, from one of the racks below, still warm. It will not leave this place. Whoever carries it up the stair sets it down at the foot first, and a bolt sent up any other way is lying back at the foot of the stair soon after. When it came off the rack, the light the crew walks in drew in by a step. Put back into any rack, it gives that step back. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_BrightBolt",
+  "put": "StoneBelow mod: Textures/Things/RUT_BrightBolt.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rut_paleeel",
+  "thing": "pale eel (an item)",
+  "draw": "Pale eel. An eel with no colour in it, as cold as the river it came out of. It can be eaten. It tastes of coins. It is made by a long-dead people of builders who worked in dull greened bronze, pale fused stone and dark glass, worn by sand and time. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_PaleEel",
+  "put": "StoneBelow mod: Textures/Things/RUT_PaleEel.png",
+  "cells": 1.0
+ },
+ {
+  "id": "rm_huskhatch",
+  "thing": "sealed hatch (a building or fixture)",
+  "draw": "Sealed hatch. A hatch in the floor of a burnt-out command post. It has been shut since the line fell, and whatever went down before it shut is still below. Someone who knows machines can talk the lock open. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "building",
+  "def": "RM_HuskHatch",
+  "put": "Warscar mod: Textures/Things/RM_HuskHatch.png",
+  "cells": 3.0
+ }
+]

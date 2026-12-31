@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""selftest_vanilla_repaint.py: a family of the game's pictures goes out on one guide sheet and comes back in the game's own places.
+
+Page: design/specs/2026-12-30-vanilla-repaint/boundary.md; each `t_` function is one promise by name. A temporary work folder and a temporary
+queue; the real fill_queue.py files into it; no model is asked, no game file is read and nothing is drawn. The picture tests need scipy, which
+only the graphics Python holds (~/.venvs/rwgfx), so the test starts itself again there; without it they say NOT RUN and the test fails.
+
+    python3 src/RimMandrake/Utils/repaint/selftest_vanilla_repaint.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+GFX = Path.home() / ".venvs/rwgfx/bin/python3"
+try:
+    import scipy  # noqa: F401
+except ImportError:
+    if GFX.is_file() and not os.environ.get("RM_REPAINT_SELFTEST_AGAIN"):
+        os.execve(str(GFX), [str(GFX), *sys.argv], {**os.environ, "RM_REPAINT_SELFTEST_AGAIN": "1"})
+    raise SystemExit("NOT RUN: no Python with scipy here (%s)" % GFX)
+
+ROOM = Path(tempfile.mkdtemp(prefix="vanilla_repaint_"))
+os.environ["RM_REPAINT_WORK"] = str(ROOM / "work")
+os.environ["ARTPIPE_STATE_DIR"] = str(ROOM / "queue")
+sys.path.insert(0, str(HERE))
+import vanilla_repaint as V  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
+
+FAILS: list[str] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    print(("PASS " if ok else "FAIL ") + name + ("  (%s)" % detail if detail and not ok else ""))
+    if not ok:
+        FAILS.append(name)
+
+
+def picture(name: str, box, colour=(180, 180, 180), size=128) -> str:
+    """A flat drawing with a thick black line, as the game has them."""
+    p = ROOM / "Textures" / (name + ".png")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rectangle(box, fill=(*colour, 255), outline=(0, 0, 0, 255), width=6)
+    im.save(p)
+    return str(p)
+
+
+def family(name: str, sides=("_south", "_east", "_north"), cat="Building", box=(20, 30, 107, 99), **more) -> dict:
+    f = dict(path="things/" + name, names=[name.title()], pack="Core", stuff=False, colours=[], ours=False, plant=False, apparel=False, link="", weapon=False, label=name, desc="A thing.",
+             cat=cat, cls="", gc="", shader="", draw=[1.0, 1.0], grown=None, desig="Furniture", tcat=[], pics=[dict(key="things/%s%s" % (name, s), file=picture(name + s, box), mask=None) for s in sides])
+    return {**f, **more}
+
+
+def set_up(*fams) -> list[dict]:
+    import shutil
+    for d in (V.WORK, ROOM / "queue"):
+        shutil.rmtree(d, ignore_errors=True)
+    V.WORK.mkdir(parents=True)
+    for s in ("pending", "active", "done", "failed", "cancelled", "_artsrc"):
+        (ROOM / "queue" / s).mkdir(parents=True)
+    (V.WORK / "census.json").write_text(json.dumps(list(fams)))
+    return V.families()
+
+
+def painted(change=lambda im: im) -> list[str]:
+    """The painter's part: every waiting sheet comes back as its own guide, changed by `change`."""
+    q, out = ROOM / "queue", []
+    for job in sorted((q / "pending").glob("*.json")):
+        n = job.stem
+        (q / "_artsrc" / n).mkdir(parents=True)
+        change(Image.open(V.WORK / "guides" / (n + ".png")).convert("RGBA")).save(q / "_artsrc" / n / (n + ".png"))
+        (q / "done" / (n + ".manifest.json")).write_text("{}")
+        job.unlink()
+        out.append(n)
+    return out
+
+
+def says(verdict, seen=None):
+    def asker(sheet, names, told):
+        if seen is not None:
+            seen.append((sheet, told))
+        return {n: dict(name=n, verdict=verdict(n, told), why="w", fix="the lid is whole", judge="a test") for n in names}
+    return asker
+
+
+def t_a_family_never_splits():
+    fams = [family("a"), family("b"), family("c", ("",)), family("d", ("_south", "_east")), family("e", tuple("_" + c for c in "abcdefgh"))]
+    sheets = V.pack(set_up(*fams))
+    homes = {n: [i for i, s in enumerate(sheets) for f, _ in s if f["names"][0] == n] for n in "ABCDE"}
+    check("each family of up to six stands on one sheet", all(len(homes[n]) == 1 for n in "ABCD"), str(homes))
+    check("no sheet holds more than six pictures", all(sum(len(p) for _, p in s) <= 6 for s in sheets))
+    check("a family of eight comes on two sheets, whole", sorted(len(p) for s in sheets for f, p in s if f["names"][0] == "E") == [2, 6])
+
+
+def t_small_signs_come_twelve_to_a_sheet():
+    sheets = V.pack(set_up(*[family("sign%d" % i, ("",), "Icon") for i in range(13)]))
+    check("thirteen signs make a sheet of twelve and a sheet of one", [sum(len(p) for _, p in s) for s in sheets] == [12, 1])
+
+
+def t_a_painting_comes_back_in_its_own_place():
+    set_up(family("bench"))
+    V.order(0, [], 50)
+    n = painted()[0]
+    new = V.cut(n, V.book()["sheets"][n], ROOM / "queue/_artsrc" / n / (n + ".png"))
+    im = new["things/bench_south"]
+    k = im.width / 128
+    check("same box as the game's picture, larger", k > 1 and all(abs(a / k - b) <= 1 for a, b in zip(V._box(im), (20, 30, 108, 100))), str((im.size, V._box(im))))
+
+
+def t_a_missing_painting_is_none():
+    set_up(family("bench"))
+    V.order(0, [], 50)
+
+    def wipe(im):
+        im.paste((0, 0, 0, 0), (0, 0, 512, 512))
+        return im
+    n = painted(wipe)[0]
+    new = V.cut(n, V.book()["sheets"][n], ROOM / "queue/_artsrc" / n / (n + ".png"))
+    check("the wiped first place gives None, the others a picture", [v is None for v in new.values()] == [True, False, False])
+
+
+def t_the_mask_covers_the_old_line():
+    f = family("bed", ("_south",), stuff=True, shader="CutoutComplex")
+    m = Image.new("RGB", (128, 128), (0, 0, 0))
+    ImageDraw.Draw(m).rectangle((23, 33, 104, 96), fill=(255, 0, 0))          # the mask of the game ends inside its line
+    m.save(ROOM / "Textures/bed_southm.png")
+    f["pics"][0]["mask"] = str(ROOM / "Textures/bed_southm.png")
+    out = V.mask_for(f["pics"][0], (512, 512))
+    check("the old line is dyed too", out.getpixel((21 * 4, 60 * 4))[0] > 200 and out.getpixel((60 * 4, 60 * 4))[0] > 200, str(out.getpixel((84, 240))))
+
+
+def t_only_the_refused_thing_is_drawn_again():
+    set_up(family("lamp"), family("chest"))
+    V.order(0, [], 50)
+    painted()
+    r = V.judge(1, True, says(lambda n, told: "REDO" if "chest" in told[int(n[1:]) - 1] else "PASS"))
+    b, jobs = V.book(), list((ROOM / "queue/pending").glob("*.json"))
+    check("one passed, one ordered again", (r["passed"], r["ordered_again"], len(jobs)) == (1, 1, 1), str(r))
+    order = json.loads(jobs[0].read_text())["prompt"] if jobs else ""
+    check("the new order names only the refused thing and carries the fix", "the lid is whole" in order and "lamp" not in order.split("Paint over")[-1], order[:200])
+    check("the passed pictures lie under the game's own path", len(list((V.WORK / "passed").rglob("lamp_*.png"))) == 3 and not list((V.WORK / "passed").rglob("chest_*.png")))
+    check("the lamp is done", [t["verdict"] for k, t in b["things"].items() if "lamp" in k] == ["PASS"])
+
+
+def t_rounds_end():
+    from builder_wishes import rounds
+    set_up(family("bad"))
+    V.order(0, [], 50)
+    n = 0
+    while painted():
+        V.judge(1, True, says(lambda *_: "REDO"))
+        n += 1
+        if n > rounds() + 2:
+            break
+    check("a thing is drawn as often as the setting says, then it stays REDO", n == rounds() and [t["verdict"] for t in V.book()["things"].values()] == ["REDO"], str(n))
+
+
+def t_a_no_of_the_image_service_stands():
+    set_up(family("mine"))
+    V.order(0, [], 50)
+    q = ROOM / "queue"
+    for job in (q / "pending").glob("*.json"):
+        (q / "failed" / (job.stem + ".manifest.json")).write_text(json.dumps({"note": "rejected by the safety system"}))
+        job.unlink()
+    asked = []
+    r = V.judge(1, True, says(lambda *_: "PASS", asked))
+    check("no judge is asked, nothing is ordered again", not asked and r["ordered_again"] == 0 and not list((q / "pending").glob("*.json")), str(r))
+    check("the book says REFUSED", [t["verdict"] for t in V.book()["things"].values()] == ["REFUSED"])
+    check("an order of everything leaves it out", V.order(0, [], 50) == 0)
+
+
+def t_no_verdict_is_no_pass():
+    set_up(family("a"))
+    V.order(0, [], 50)
+    painted()
+
+    def broken(*_):
+        raise RuntimeError("the judge left out T1")
+    r = V.judge(1, True, broken)
+    check("unjudged is counted, and the sheet is judged by the next call", (r["unjudged"], r["passed"]) == (1, 0) and V.judge(1, True, says(lambda *_: "PASS"))["passed"] == 1, str(r))
+
+
+def t_what_is_kept_is_never_ordered():
+    fams = set_up(family("ours", ours=True), family("gate", cls="Building_Door"), family("wall", link="Basic"), family("coat", apparel=True), family("stool"))
+    check("only the stool is painted", [f["names"][0] for f in fams] == ["Stool"], str([f["names"] for f in fams]))
+
+
+def t_an_unknown_name_is_said():
+    set_up(family("stool"))
+    try:
+        V.order(0, ["stol"], 50)
+        check("a name that is not in the list stops the order", False)
+    except SystemExit as e:
+        check("a name that is not in the list stops the order", "stol" in str(e))
+
+
+def main() -> int:
+    import shutil
+    try:
+        t_a_family_never_splits()
+        t_small_signs_come_twelve_to_a_sheet()
+        t_a_painting_comes_back_in_its_own_place()
+        t_a_missing_painting_is_none()
+        t_the_mask_covers_the_old_line()
+        t_only_the_refused_thing_is_drawn_again()
+        t_rounds_end()
+        t_a_no_of_the_image_service_stands()
+        t_no_verdict_is_no_pass()
+        t_what_is_kept_is_never_ordered()
+        t_an_unknown_name_is_said()
+    finally:
+        shutil.rmtree(ROOM, ignore_errors=True)
+    print("%d check(s) failed" % len(FAILS) if FAILS else "all green")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,570 @@
+[
+ {
+  "id": "ground_rm_hf_paving",
+  "thing": "builders' paving (a ground, laid as a repeating square)",
+  "draw": "Builders' paving. Stone laid so well that no grass has found a way in. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_Paving",
+  "put": "Textures/Terrain/RM_HF_Paving.png"
+ },
+ {
+  "id": "ground_rm_hf_roadpaving",
+  "thing": "road of the notch (a ground, laid as a repeating square)",
+  "draw": "Road of the notch. A strip a little darker than the land, bare and even. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_RoadPaving",
+  "put": "Textures/Terrain/RM_HF_RoadPaving.png"
+ },
+ {
+  "id": "ground_rm_hf_kerbpaving",
+  "thing": "kerb (a ground, laid as a repeating square)",
+  "draw": "Kerb. A kerb of bronze-green stone. It is part of a circle. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_KerbPaving",
+  "put": "Textures/Terrain/RM_HF_KerbPaving.png"
+ },
+ {
+  "id": "ground_rm_hf_cometground",
+  "thing": "blown ground (a ground, laid as a repeating square)",
+  "draw": "Blown ground. Ground that something went over, all one way. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_CometGround",
+  "put": "Textures/Terrain/RM_HF_CometGround.png"
+ },
+ {
+  "id": "ground_rm_hf_fusedglass",
+  "thing": "fused glass (a ground, laid as a repeating square)",
+  "draw": "Fused glass. The ground is glass here, black and warm. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_FusedGlass",
+  "put": "Textures/Terrain/RM_HF_FusedGlass.png"
+ },
+ {
+  "id": "ground_rm_hf_dullglass",
+  "thing": "dull glass (a ground, laid as a repeating square)",
+  "draw": "Dull glass. The ground is glass here, grey and cold. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_DullGlass",
+  "put": "Textures/Terrain/RM_HF_DullGlass.png"
+ },
+ {
+  "id": "ground_rm_hf_darkstain",
+  "thing": "dark stain (a ground, laid as a repeating square)",
+  "draw": "Dark stain. The ground is stained, and damp. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_DarkStain",
+  "put": "Textures/Terrain/RM_HF_DarkStain.png"
+ },
+ {
+  "id": "ground_rm_hf_frost",
+  "thing": "frost (a ground, laid as a repeating square)",
+  "draw": "Frost. Frost, on ground that should burn a foot. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_Frost",
+  "put": "Textures/Terrain/RM_HF_Frost.png"
+ },
+ {
+  "id": "ground_rm_hf_saltpan",
+  "thing": "salt (a ground, laid as a repeating square)",
+  "draw": "Salt. A crust of salt. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_SaltPan",
+  "put": "Textures/Terrain/RM_HF_SaltPan.png"
+ },
+ {
+  "id": "ground_rm_hf_bed",
+  "thing": "bed (a ground, laid as a repeating square)",
+  "draw": "Bed. Dark soil in a ring. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_Bed",
+  "put": "Textures/Terrain/RM_HF_Bed.png"
+ },
+ {
+  "id": "ground_rm_hf_drypit",
+  "thing": "empty tank (a ground, laid as a repeating square)",
+  "draw": "Empty tank. A deep dry floor with straight sides. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_DryPit",
+  "put": "Textures/Terrain/RM_HF_DryPit.png"
+ },
+ {
+  "id": "ground_rm_hf_crackshut",
+  "thing": "crack (a ground, laid as a repeating square)",
+  "draw": "Crack. A crack in the ground, too narrow for a body and too deep to see down. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_CrackShut",
+  "put": "Textures/Terrain/RM_HF_CrackShut.png"
+ },
+ {
+  "id": "ground_rsw_sarlaccfurrow",
+  "thing": "moving sand (a ground, laid as a repeating square)",
+  "draw": "Moving sand. A line of dark, damp sand, drawn across ground that was pale and dry before. It is the track of a sarlacc's tentacle, pushing along below with a dry scrape, out of sight and too deep for any blade. One end of the line leads back to the sarlacc. The other shows how far it has come, and a sleeper or one of the downed lying ahead of it is in danger. Water draws it, and so does flesh that lies still. Rock or a laid floor Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_SarlaccFurrow",
+  "put": "Textures/Terrain/RSW_SarlaccFurrow.png"
+ },
+ {
+  "id": "ground_rsw_bodyrib",
+  "thing": "rib (a ground, laid as a repeating square)",
+  "draw": "Rib. A hard ridge under the skin of the floor. It is dry, and it stays dry. Whoever rests here wakes here. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_BodyRib",
+  "put": "Textures/Terrain/RSW_BodyRib.png"
+ },
+ {
+  "id": "ground_rsw_bodysoft",
+  "thing": "soft floor (a ground, laid as a repeating square)",
+  "draw": "Soft floor. Dull red flesh, slack between the hard ribs, and it gives under every step. It is dry this hour. While the sarlacc lives, the wet wanders over this floor from hour to hour, and where it means to come next the flesh ripples first. Feet that keep moving can cross it even then. A sleeper, or someone too hurt to rise, is slowly taken into the wall. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_BodySoft",
+  "put": "Textures/Terrain/RSW_BodySoft.png"
+ },
+ {
+  "id": "ground_rsw_bodywet",
+  "thing": "the wet (a ground, laid as a repeating square)",
+  "draw": "The wet. Dark floor, shining like the inside of a mouth. It drags at the feet, and walking through it costs only time. Living flesh that stops here is another matter. The wet bubbles up round it, and in a quarter of an hour the wall has taken it in, still alive. A droid can lie here and be left alone. Each hour the shine creeps to other parts of the floor. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_BodyWet",
+  "put": "Textures/Terrain/RSW_BodyWet.png"
+ },
+ {
+  "id": "ground_rsw_bodydust",
+  "thing": "pressed dust (a ground, laid as a repeating square)",
+  "draw": "Pressed dust. Dry, pale dust, pressed into a floor deep inside the sarlacc. Its old dead lie dried on it, among the things they carried, and in the gallery the oldest and richest finds lie deepest. While the sarlacc is fed, the gallery walls leave sleepers alone. A day before its last meal runs out, the gallery floor turns dark and soft. That is the time to climb out or feed it again. Once it is hungry, the walls take anyone livin Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_BodyDust",
+  "put": "Textures/Terrain/RSW_BodyDust.png"
+ },
+ {
+  "id": "ground_rsw_bodyshore",
+  "thing": "lake shore (a ground, laid as a repeating square)",
+  "draw": "Lake shore. Pale, dry ground between the living wall and the lake. Under a young sarlacc it is a narrow strip, with the water close to the brim. Under an old one the lake has sunk far down, and the bare floor where it once stood lies open. This is where the wall lets go of the people it has held for days. They come down weak and alive, drink the lake, and wait for someone to lead them up. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_BodyShore",
+  "put": "Textures/Terrain/RSW_BodyShore.png"
+ },
+ {
+  "id": "ground_rsw_bodysalt",
+  "thing": "salt line (a ground, laid as a repeating square)",
+  "draw": "Salt line. A terrace of salt, white and level, running along the bare bed of the lake. The water has been here and has gone down. Below it lies the next white line, and the next, step under step to the edge of what is left. All the way up at the old brim is where the lake stood when this sarlacc was young. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_BodySalt",
+  "put": "Textures/Terrain/RSW_BodySalt.png"
+ },
+ {
+  "id": "ground_rsw_sarlaccslump",
+  "thing": "slumped sand (a ground, laid as a repeating square)",
+  "draw": "Slumped sand. Dry sand lying in low steps, each one a little lower than the last, all the way down toward the pit of a Devourer. The whole plain seems to be sliding into a drain. The ground has been sucked dry and nothing grows in it. While the pit is awake the sand does not rest: a dropped pack or a stray log creeps along it, a little at a time, toward the mouth. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_SarlaccSlump",
+  "put": "Textures/Terrain/RSW_SarlaccSlump.png"
+ },
+ {
+  "id": "ground_rsw_sarlaccgullyfill",
+  "thing": "filled gully (a ground, laid as a repeating square)",
+  "draw": "Filled gully. A stretch of gully filled in and packed down. No water passes it, and nothing under it feels a step. What made the gully digs it out again after about fifteen days; a paved floor or a wall holds for good. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_SarlaccGullyFill",
+  "put": "Textures/Terrain/RSW_SarlaccGullyFill.png"
+ },
+ {
+  "id": "ground_rm_silt",
+  "thing": "silt (a ground, laid as a repeating square)",
+  "draw": "Silt. Fine dark mud that settled out of fresh water and dried. Crops grow in it better than in rich soil. Digging takes it away. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_Silt",
+  "put": "Textures/Terrain/RM_Silt.png"
+ },
+ {
+  "id": "ground_rm_greentiderise",
+  "thing": "drained rise (a ground, laid as a repeating square)",
+  "draw": "Drained rise. A low swell in the silt, a hand or two above the land around it. The water runs off it, and small trees stand here in groves. It makes a good dry floor for a camp. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GreentideRise",
+  "put": "Textures/Terrain/RM_GreentideRise.png"
+ },
+ {
+  "id": "ground_rm_greentidesaltcrust",
+  "thing": "salt crust (a ground, laid as a repeating square)",
+  "draw": "Salt crust. Pale salt dried on the silt, where the sea comes up the river's mouth. It cracks under a boot. No plant of the jungle can bear it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GreentideSaltCrust",
+  "put": "Textures/Terrain/RM_GreentideSaltCrust.png"
+ },
+ {
+  "id": "ground_rm_greentideshingle",
+  "thing": "black shingle (a ground, laid as a repeating square)",
+  "draw": "Black shingle. Broken black stone at the foot of a rock face, with thin earth washed in between. Crops can be sown in it, but they do worse than in common soil. The slow, heavy brunnock stands here, with lime-green quathis and squat cundral round its foot. Look for the gorbeleth before walking in. It likes this ground too, and it spits at whoever comes within a few paces. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GreentideShingle",
+  "put": "Textures/Terrain/RM_GreentideShingle.png"
+ },
+ {
+  "id": "ground_rm_greentidetrail",
+  "thing": "beast trail (a ground, laid as a repeating square)",
+  "draw": "Beast trail. A path one animal wide, trodden hard between the bays of the jungle and the water. Nothing slows a walker on it, so it is the quick way through the growth for a person too. It has its dangers. Where a trail passes close to mud, maddricks often grow beside it, and a maddrick shuts on whoever steps into it. Where a trail comes down to the water, a vurrak may be lying flat on the bank. The old advice is to keep to the m Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GreentideTrail",
+  "put": "Textures/Terrain/RM_GreentideTrail.png"
+ },
+ {
+  "id": "ground_rm_greatroot",
+  "thing": "great root (a ground, laid as a repeating square)",
+  "draw": "Great root. The back of a single root of a greatbole, as broad as a cart track and older than any road. It runs above the mud and the water, and walking on it is easy. Nothing takes hold on it, no gristle comes up through it, and it is too round to build on: no wall, no floor, no bed will stand there. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GreatRoot",
+  "put": "Textures/Terrain/RM_GreatRoot.png"
+ },
+ {
+  "id": "ground_rm_webwork_drunkbed",
+  "thing": "drunk riverbed (a ground, laid as a repeating square)",
+  "draw": "Drunk riverbed. The bed of a river that is not here. It still winds between its banks, but the roots came down from both sides and drank it, every pool and every drop. What is left is pale silt and river stones, and the water stands along the banks, inside the trees. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_Webwork_DrunkBed",
+  "put": "Textures/Terrain/RM_Webwork_DrunkBed.png"
+ },
+ {
+  "id": "ground_rm_firmmud",
+  "thing": "firm mud (a ground, laid as a repeating square)",
+  "draw": "Firm mud. Wet earth that has settled hard enough to stand on. It takes light buildings and it can be dug. Very soft mud takes neither. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_FirmMud",
+  "put": "Textures/Terrain/RM_FirmMud.png"
+ },
+ {
+  "id": "ground_rut_fv_whitepaving",
+  "thing": "white paving (a ground, laid as a repeating square)",
+  "draw": "White paving. Paving of the Forsaken, white as the day it was laid. Nothing grows in its joints. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_FV_WhitePaving",
+  "put": "Textures/Terrain/RUT_FV_WhitePaving.png"
+ },
+ {
+  "id": "ground_rut_fv_fleshpaving",
+  "thing": "overgrown paving (a ground, laid as a repeating square)",
+  "draw": "Overgrown paving. A dark red skin has grown over the white paving. It gives a little underfoot. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_FV_FleshPaving",
+  "put": "Textures/Terrain/RUT_FV_FleshPaving.png"
+ },
+ {
+  "id": "ground_rut_livingfloor",
+  "thing": "living stone (a ground, laid as a repeating square)",
+  "draw": "Living stone. Blue stone, warm to look at and cold underfoot. A steady, faint glow holds inside it in the dark. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_LivingFloor",
+  "put": "Textures/Terrain/RUT_LivingFloor.png"
+ },
+ {
+  "id": "ground_rut_cleandeck",
+  "thing": "swept deck (a ground, laid as a repeating square)",
+  "draw": "Swept deck. Bronze plate, bright from edge to edge. Not a flake of rust, not a grain of sand. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_CleanDeck",
+  "put": "Textures/Terrain/RUT_CleanDeck.png"
+ },
+ {
+  "id": "ground_rut_cleandeckinlay",
+  "thing": "inlaid line (a ground, laid as a repeating square)",
+  "draw": "Inlaid line. A line let into the deck in a paler metal. It curves, very slightly, and runs on in both directions out of the light. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_CleanDeckInlay",
+  "put": "Textures/Terrain/RUT_CleanDeckInlay.png"
+ },
+ {
+  "id": "ground_rut_warmplate",
+  "thing": "warm plate (a ground, laid as a repeating square)",
+  "draw": "Warm plate. The bronze is a warmer, copper shade here, and the light pauses over it and sinks to a low glow for sleep. It looks as if it had lain in the sun, though the deck feels no warmer than the rest of the chill hall. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_WarmPlate",
+  "put": "Textures/Terrain/RUT_WarmPlate.png"
+ },
+ {
+  "id": "ground_rut_highbridge",
+  "thing": "high span (a ground, laid as a repeating square)",
+  "draw": "High span. A walkway of plate hangs high over the drop, with a lip as high as a knee along each side, and far below it runs the line or the river. It crosses dry. Over the cold river, a bronze door with no handle stands at each end of the span. While the crew still carries the light, the doors slide aside for them. When the light has gone, they stand shut against anyone who comes to them. They still give way to whoever is caugh Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_HighBridge",
+  "put": "Textures/Terrain/RUT_HighBridge.png"
+ },
+ {
+  "id": "ground_rut_greenspan",
+  "thing": "green bronze bridge (a ground, laid as a repeating square)",
+  "draw": "Green bronze bridge. An older bridge, gone green. It ends in the air. The cut is as clean as if it had been made yesterday. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_GreenSpan",
+  "put": "Textures/Terrain/RUT_GreenSpan.png"
+ },
+ {
+  "id": "ground_rut_colddeck",
+  "thing": "frosted deck (a ground, laid as a repeating square)",
+  "draw": "Frosted deck. The deck is white with frost. Breath falls here instead of rising. Flesh chills to hypothermia on these plates faster than ordinary cold gear can hold off. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_ColdDeck",
+  "put": "Textures/Terrain/RUT_ColdDeck.png"
+ },
+ {
+  "id": "ground_rut_slabbridge",
+  "thing": "slab (a ground, laid as a repeating square)",
+  "draw": "Slab. A slab that slid out a moment ago, a hand above the cold river. Further back the older slabs are already drawing into the dark, and the freezing air this close to the stream bites straight through warm suits and numbs living flesh. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_SlabBridge",
+  "put": "Textures/Terrain/RUT_SlabBridge.png"
+ },
+ {
+  "id": "ground_rut_coldriver",
+  "thing": "cold river (a ground, laid as a repeating square)",
+  "draw": "Cold river. A river with no sound to it, running dead straight through a channel cut across the deck. The frost stands up from its banks like grass. It runs like water, but no one can swim it or wade it. Pale eels hang far down in it, nose to the stream. The only ways over are the slabs at the crossing and the high span downstream. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_ColdRiver",
+  "put": "Textures/Terrain/RUT_ColdRiver.png"
+ },
+ {
+  "id": "ground_rut_crossingwater",
+  "thing": "cold river (a ground, laid as a repeating square)",
+  "draw": "Cold river. Cold, silent water runs between two sills cut face to face in the banks. In the near sill a slab lies flush with the wall, and more stand stacked behind it. At each step toward the far bank, slabs slide out to meet the feet, a few laid ahead and a few behind. Once they are passed they draw back into the dark, and never from under a foot that stands on one. They come only into the crew's light. A row of marks is cut i Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_CrossingWater",
+  "put": "Textures/Terrain/RUT_CrossingWater.png"
+ },
+ {
+  "id": "ground_rut_darkstone",
+  "thing": "dark stone (a ground, laid as a repeating square)",
+  "draw": "Dark stone. Dark stone behind the face of the wall, solid all the way through. It goes on past the edge of the light in every direction. No path crosses it, and no tool cuts into it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_DarkStone",
+  "put": "Textures/Terrain/RUT_DarkStone.png"
+ },
+ {
+  "id": "ground_rm_channelsink",
+  "thing": "river sink (a ground, laid as a repeating square)",
+  "draw": "River sink. A round black hole in the sea floor, and the river goes down into it. Everything that the current has taken ends here: crates, tools, people. None of it floats back up, but it is not gone. What has settled in the dark can still be hauled out. A person swept in here lives for a while yet, choking and battered, if friends come in time and carry them to a closed room. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_ChannelSink",
+  "put": "Textures/Terrain/RM_ChannelSink.png"
+ },
+ {
+  "id": "ground_rm_greysaltpan",
+  "thing": "salt pan (a ground, laid as a repeating square)",
+  "draw": "Salt pan. Salt has settled here for so long that it has set in a hard white sheet, crazed with fine cracks. It is dry-looking ground for the bottom of a sea, and firm enough to build on. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GreySaltPan",
+  "put": "Textures/Terrain/RM_GreySaltPan.png"
+ },
+ {
+  "id": "ground_rm_greyslatesilt",
+  "thing": "slate silt (a ground, laid as a repeating square)",
+  "draw": "Slate silt. Dark, close-grained silt round the rim of a salt pan, wet and heavy with brine. It is firm enough to walk and build on. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GreySlateSilt",
+  "put": "Textures/Terrain/RM_GreySlateSilt.png"
+ },
+ {
+  "id": "ground_rm_megafloor",
+  "thing": "megastructure floor (a ground, laid as a repeating square)",
+  "draw": "Megastructure floor. The floor of the old megastructure, showing through where the slag is thin. Poison sits in every seam of it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_MegaFloor",
+  "put": "Textures/Terrain/RM_MegaFloor.png"
+ },
+ {
+  "id": "ground_rm_slagscarp",
+  "thing": "slag scarp (a ground, laid as a repeating square)",
+  "draw": "Slag scarp. The steep dark face of a step of slag. Whoever held the top of it looked down on whoever came up it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_SlagScarp",
+  "put": "Textures/Terrain/RM_SlagScarp.png"
+ },
+ {
+  "id": "ground_rm_slagtalus",
+  "thing": "slag rubble (a ground, laid as a repeating square)",
+  "draw": "Slag rubble. Broken slag fallen from the face above it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_SlagTalus",
+  "put": "Textures/Terrain/RM_SlagTalus.png"
+ },
+ {
+  "id": "ground_rm_scorchedfloor",
+  "thing": "scorched megastructure (a ground, laid as a repeating square)",
+  "draw": "Scorched megastructure. The floor of the old megastructure, laid bare where a blast threw the slag off it and burnt dark. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_ScorchedFloor",
+  "put": "Textures/Terrain/RM_ScorchedFloor.png"
+ },
+ {
+  "id": "ground_rm_varnishcrust",
+  "thing": "black varnish (a ground, laid as a repeating square)",
+  "draw": "Black varnish. A black, glassy crust on the lip of a crater. It is warm to stand on, and the beetles in it tick. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_VarnishCrust",
+  "put": "Textures/Terrain/RM_VarnishCrust.png"
+ },
+ {
+  "id": "ground_rm_ash",
+  "thing": "ash (a ground, laid as a repeating square)",
+  "draw": "Ash. Pale ash, lying where the wind left it over the cinder. It is as old as the war. Nothing grows in it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_Ash",
+  "put": "Textures/Terrain/RM_Ash.png"
+ },
+ {
+  "id": "ground_rm_wallrubble",
+  "thing": "wall rubble (a ground, laid as a repeating square)",
+  "draw": "Wall rubble. Broken plate, slag and grit where a wall was breached. It lies as it fell. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_WallRubble",
+  "put": "Textures/Terrain/RM_WallRubble.png"
+ },
+ {
+  "id": "ground_rm_ditchfloor",
+  "thing": "ditch floor (a ground, laid as a repeating square)",
+  "draw": "Ditch floor. The bed of the ditch that was dug before the wall. It was a moat of poison once, and the bed is stained dark with it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_DitchFloor",
+  "put": "Textures/Terrain/RM_DitchFloor.png"
+ },
+ {
+  "id": "ground_rm_craterfloor",
+  "thing": "crater floor (a ground, laid as a repeating square)",
+  "draw": "Crater floor. The burned bed of a shell crater. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_CraterFloor",
+  "put": "Textures/Terrain/RM_CraterFloor.png"
+ },
+ {
+  "id": "ground_rm_craterlip",
+  "thing": "crater lip (a ground, laid as a repeating square)",
+  "draw": "Crater lip. The ring of pale ground that a shell threw up around its crater. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_CraterLip",
+  "put": "Textures/Terrain/RM_CraterLip.png"
+ },
+ {
+  "id": "ground_rm_cratersand",
+  "thing": "sand-filled crater (a ground, laid as a repeating square)",
+  "draw": "Sand-filled crater. A shell crater that the desert has filled with sand. The sand lies soft and deep in it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_CraterSand",
+  "put": "Textures/Terrain/RM_CraterSand.png"
+ },
+ {
+  "id": "ground_rm_dunesand",
+  "thing": "dune sand (a ground, laid as a repeating square)",
+  "draw": "Dune sand. Sand of the desert outside. It walks in over the first walls a little further every year. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_DuneSand",
+  "put": "Textures/Terrain/RM_DuneSand.png"
+ },
+ {
+  "id": "ground_rm_palestone",
+  "thing": "bleached stone (a ground, laid as a repeating square)",
+  "draw": "Bleached stone. Bare stone, scoured pale by sun and wind. Nothing grows on it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_PaleStone",
+  "put": "Textures/Terrain/RM_PaleStone.png"
+ },
+ {
+  "id": "ground_rm_palescree",
+  "thing": "pale scree (a ground, laid as a repeating square)",
+  "draw": "Pale scree. Loose pale stone and grit. It is almost too dry for plants, and only dewblade and a few tough trees take root in it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_PaleScree",
+  "put": "Textures/Terrain/RM_PaleScree.png"
+ },
+ {
+  "id": "ground_rm_weepstone",
+  "thing": "weeping stone (a ground, laid as a repeating square)",
+  "draw": "Weeping stone. Stone kept dark and wet by a seep on the shaded face above it. Moss, mat and fern crowd onto it. It is as fertile as ordinary soil, so a colony can plant a field on it, and fire goes out on the wet stone. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_WeepStone",
+  "put": "Textures/Terrain/RM_WeepStone.png"
+ },
+ {
+  "id": "ground_rm_dampstone",
+  "thing": "damp stone (a ground, laid as a repeating square)",
+  "draw": "Damp stone. Grey stone inside the reach of a water. Its fog lies here every night, further out on the side the wind blows to. The wider the grey, the more the water gives. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_DampStone",
+  "put": "Textures/Terrain/RM_DampStone.png"
+ },
+ {
+  "id": "ground_rm_gt_heartfloor",
+  "thing": "bare heartwood (a ground, laid as a repeating square)",
+  "draw": "Bare heartwood. Raw wood underfoot, laid bare where a great tree has been hollowed. It is firm enough to build on, and no crop will root in it. In a living trunk this is the bottom of an open wound, and the tree is already at work on it. New wood will fill the space, driving out anyone inside and breaking what was built there. Only a coat of toxin sealant holds it back. In a dead husk the same floor lies quiet, and the space stays o Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_HeartFloor",
+  "put": "Textures/Terrain/RM_GT_HeartFloor.png"
+ },
+ {
+  "id": "ground_rm_gt_scarground",
+  "thing": "lightning scar (a ground, laid as a repeating square)",
+  "draw": "Lightning scar. A strip of bark that the sky killed, long ago. The edges are black and smooth, and nothing grows over them. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_ScarGround",
+  "put": "Textures/Terrain/RM_GT_ScarGround.png"
+ },
+ {
+  "id": "ground_rm_gt_stumpface",
+  "thing": "sawn face (a ground, laid as a repeating square)",
+  "draw": "Sawn face. The flat top of a great tree that was sawn. Every year it lived is a ring, and there are thousands. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_StumpFace",
+  "put": "Textures/Terrain/RM_GT_StumpFace.png"
+ },
+ {
+  "id": "ground_rm_gt_rootroad",
+  "thing": "great root (a ground, laid as a repeating square)",
+  "draw": "Great root. The back of a root as broad as a road, worn smooth on top. It thins and forks as it leaves its tree. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_RootRoad",
+  "put": "Textures/Terrain/RM_GT_RootRoad.png"
+ },
+ {
+  "id": "ground_rm_gt_boughtop",
+  "thing": "great bough (a ground, laid as a repeating square)",
+  "draw": "Great bough. A limb wide enough to walk, with moss along the middle and bark at the sides. It carries walls and gear without giving way despite the drop beyond either edge, though no seed takes in its hard wood. Farther out, the timber divides into narrower spurs over the crowns below. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_BoughTop",
+  "put": "Textures/Terrain/RM_GT_BoughTop.png"
+ },
+ {
+  "id": "ground_rm_gt_ringplatform",
+  "thing": "deadfall platform (a ground, laid as a repeating square)",
+  "draw": "Deadfall platform. Split deadfall, laid in a level ring round a living trunk and pegged tight, with a matching walkway out from the stairhead. Those who live in the trees are said to fit these collars where the boughs meet the bark, making quick, sure footing all the way round. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_RingPlatform",
+  "put": "Textures/Terrain/RM_GT_RingPlatform.png"
+ },
+ {
+  "id": "ground_rm_gt_openair",
+  "thing": "open air (a ground, laid as a repeating square)",
+  "draw": "Open air. Leaves, then mist, and far below the floor of the forest. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_OpenAir",
+  "put": "Textures/Terrain/RM_GT_OpenAir.png"
+ },
+ {
+  "id": "ground_rm_channel_empty",
+  "thing": "pit (a ground, laid as a repeating square)",
+  "draw": "Pit. Ground dug half a metre below the surface. Climbing in or out takes a moment; walking along it is easy. Dig again to deepen it. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_Channel_Empty",
+  "put": "Textures/Terrain/RM_Channel_Empty.png"
+ },
+ {
+  "id": "ground_rm_channel_deep",
+  "thing": "pit (a ground, laid as a repeating square)",
+  "draw": "Pit. Ground dug a metre and a half below the surface. Climbing in or out costs dearly; walking along the bottom is easy. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_Channel_Deep",
+  "put": "Textures/Terrain/RM_Channel_Deep.png"
+ },
+ {
+  "id": "ground_rm_channel_superdeep",
+  "thing": "pit (a ground, laid as a repeating square)",
+  "draw": "Pit. Ground dug at least two metres below the surface (the cell readout gives the exact depth). Anything that walks into it falls in and is held there; without a ladder or a ramp standing in the hole, it is not climbing out. Seen straight down from above. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_Channel_Superdeep",
+  "put": "Textures/Terrain/RM_Channel_Superdeep.png"
+ }
+]

@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/repaint/selftest_vanilla_repaint.py",
+  "seconds": 13,
+  "inputs": [
+    "design/specs/2026-12-30-vanilla-repaint/boundary.md"
+  ]
+}

@@ -1,0 +1,246 @@
+[
+ {
+  "path": "jds/things/b2_ha_super_battle_droid",
+  "names": [
+   "JDS_Things_B2_HA_Super_Battle_Droid"
+  ],
+  "pack": "ours",
+  "stuff": false,
+  "colours": [],
+  "ours": false,
+  "plant": false,
+  "apparel": false,
+  "link": "",
+  "weapon": false,
+  "label": "heavy B2 super battle droid of Star Wars",
+  "desc": "A massive barrel-chested battle droid of dull gunmetal with a head sunk into its chest, thick arms and one small red light.",
+  "cat": "Donor",
+  "cls": "",
+  "gc": "Graphic_Multi",
+  "shader": "Cutout",
+  "draw": [
+   2,
+   2
+  ],
+  "grown": null,
+  "desig": "",
+  "tcat": [],
+  "pics": [
+   {
+    "key": "jds/things/b2_ha_super_battle_droid_south",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/JDS/Things/B2_HA_Super_Battle_Droid_south.png",
+    "mask": null
+   },
+   {
+    "key": "jds/things/b2_ha_super_battle_droid_east",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/JDS/Things/B2_HA_Super_Battle_Droid_east.png",
+    "mask": null
+   },
+   {
+    "key": "jds/things/b2_ha_super_battle_droid_north",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/JDS/Things/B2_HA_Super_Battle_Droid_north.png",
+    "mask": null
+   }
+  ]
+ },
+ {
+  "path": "kotor/droid/hk/hk_head",
+  "names": [
+   "KotOR_Droid_HK_HK_head"
+  ],
+  "pack": "ours",
+  "stuff": false,
+  "colours": [
+   [
+    170,
+    90,
+    50
+   ]
+  ],
+  "ours": false,
+  "plant": false,
+  "apparel": false,
+  "link": "",
+  "weapon": false,
+  "label": "head of an HK assassin droid of the Old Republic",
+  "desc": "A narrow armoured droid head with a long grooved mouth plate and slit eyes.",
+  "cat": "Donor",
+  "cls": "",
+  "gc": "Graphic_Multi",
+  "shader": "CutoutComplex",
+  "draw": [
+   1.5,
+   1.5
+  ],
+  "grown": null,
+  "desig": "",
+  "tcat": [],
+  "pics": [
+   {
+    "key": "kotor/droid/hk/hk_head_south",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/HK/HK_head_south.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/HK/HK_headmask_south.png"
+   },
+   {
+    "key": "kotor/droid/hk/hk_head_east",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/HK/HK_head_east.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/HK/HK_headmask_east.png"
+   },
+   {
+    "key": "kotor/droid/hk/hk_head_north",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/HK/HK_head_north.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/HK/HK_headmask_north.png"
+   }
+  ]
+ },
+ {
+  "path": "kotor/droid/r8009/r8009",
+  "names": [
+   "KotOR_Droid_R8009_R8009"
+  ],
+  "pack": "ours",
+  "stuff": false,
+  "colours": [
+   [
+    190,
+    165,
+    110
+   ]
+  ],
+  "ours": false,
+  "plant": false,
+  "apparel": false,
+  "link": "",
+  "weapon": false,
+  "label": "R8009 utility droid of the Old Republic",
+  "desc": "A tapering three-footed utility droid with a small round head, one eye and two tall antennas.",
+  "cat": "Donor",
+  "cls": "",
+  "gc": "Graphic_Multi",
+  "shader": "CutoutComplex",
+  "draw": [
+   1.5,
+   1.5
+  ],
+  "grown": null,
+  "desig": "",
+  "tcat": [],
+  "pics": [
+   {
+    "key": "kotor/droid/r8009/r8009_south",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/R8009/R8009_south.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/R8009/R8009_mask_south.png"
+   },
+   {
+    "key": "kotor/droid/r8009/r8009_east",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/R8009/R8009_east.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/R8009/R8009_mask_east.png"
+   },
+   {
+    "key": "kotor/droid/r8009/r8009_north",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/R8009/R8009_north.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/KotOR/Droid/R8009/R8009_mask_north.png"
+   }
+  ]
+ },
+ {
+  "path": "outerrim/droid/hk/body/naked_male",
+  "names": [
+   "OuterRim_Droid_HK_Body_Naked_Male"
+  ],
+  "pack": "ours",
+  "stuff": false,
+  "colours": [
+   [
+    170,
+    90,
+    50
+   ]
+  ],
+  "ours": false,
+  "plant": false,
+  "apparel": false,
+  "link": "",
+  "weapon": false,
+  "label": "body of an HK assassin droid",
+  "desc": "The armoured body of a man-sized droid, without its head.",
+  "cat": "Donor",
+  "cls": "",
+  "gc": "Graphic_Multi",
+  "shader": "CutoutComplex",
+  "draw": [
+   1.5,
+   1.5
+  ],
+  "grown": null,
+  "desig": "",
+  "tcat": [],
+  "pics": [
+   {
+    "key": "outerrim/droid/hk/body/naked_male_south",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Body/Naked_Male_south.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Body/Naked_Male_southm.png"
+   },
+   {
+    "key": "outerrim/droid/hk/body/naked_male_east",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Body/Naked_Male_east.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Body/Naked_Male_eastm.png"
+   },
+   {
+    "key": "outerrim/droid/hk/body/naked_male_north",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Body/Naked_Male_north.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Body/Naked_Male_northm.png"
+   }
+  ]
+ },
+ {
+  "path": "outerrim/droid/hk/head/head",
+  "names": [
+   "OuterRim_Droid_HK_Head_Head"
+  ],
+  "pack": "ours",
+  "stuff": false,
+  "colours": [
+   [
+    170,
+    90,
+    50
+   ]
+  ],
+  "ours": false,
+  "plant": false,
+  "apparel": false,
+  "link": "",
+  "weapon": false,
+  "label": "head of an HK assassin droid",
+  "desc": "A narrow armoured droid head.",
+  "cat": "Donor",
+  "cls": "",
+  "gc": "Graphic_Multi",
+  "shader": "CutoutComplex",
+  "draw": [
+   1.5,
+   1.5
+  ],
+  "grown": null,
+  "desig": "",
+  "tcat": [],
+  "pics": [
+   {
+    "key": "outerrim/droid/hk/head/head_south",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Head/Head_south.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Head/Head_southm.png"
+   },
+   {
+    "key": "outerrim/droid/hk/head/head_east",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Head/Head_east.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Head/Head_eastm.png"
+   },
+   {
+    "key": "outerrim/droid/hk/head/head_north",
+    "file": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Head/Head_north.png",
+    "mask": "/mnt/d/Luke/dev/RimMandrake/src/RimStarWars/Droidworks/Textures/OuterRim/Droid/HK/Head/Head_northm.png"
+   }
+  ]
+ }
+]

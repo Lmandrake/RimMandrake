@@ -1,0 +1,358 @@
+drawing   wish_builderstandins_rm_hf_seat seat of the builders (a building or fixture)
+drawing   wish_builderstandins_rm_hf_emptyseat empty seat (a building or fixture)
+drawing   wish_builderstandins_rm_hf_store store of the builders (a building or fixture)
+drawing   wish_builderstandins_rm_hf_mark mark of the builders (a building or fixture)
+drawing   wish_builderstandins_rm_hf_shademast the disc (a building or fixture)
+drawing   wish_builderstandins_rm_hf_shadecrank crank (a building or fixture)
+drawing   wish_builderstandins_rm_hf_fallendisc fallen disc (a building or fixture)
+drawing   wish_builderstandins_rm_hf_cisternlid ribbed lid (a building or fixture)
+drawing   wish_builderstandins_rm_hf_valvehouse valve house (a building or fixture)
+drawing   wish_builderstandins_rm_hf_spoutwheel spout wheel (a building or fixture)
+drawing   wish_builderstandins_rm_hf_wardpost ward post (a building or fixture)
+drawing   wish_builderstandins_rm_hf_wardhouse house of the line (a building or fixture)
+drawing   wish_builderstandins_rm_hf_bones old bones (a building or fixture)
+drawing   wish_builderstandins_rm_hf_kilnhive kiln (a building or fixture)
+drawing   wish_builderstandins_rm_hf_kilncold cold kiln (a building or fixture)
+drawing   wish_builderstandins_rm_hf_jaropen open jar (a building or fixture)
+drawing   wish_builderstandins_rm_hf_jarsealed sealed jar (a building or fixture)
+drawing   wish_builderstandins_rm_hf_jarblackseal sealed jar (a building or fixture)
+drawing   wish_builderstandins_rm_hf_painterbench painter's bench (a building or fixture)
+drawing   wish_builderstandins_rm_hf_dunemast mast in the dune (a building or fixture)
+drawing   wish_builderstandins_rm_hf_shaftstair stair in the frost (a building or fixture)
+drawing   wish_builderstandins_rm_hf_shaftexit stair up (a building or fixture)
+drawing   wish_builderstandins_rm_hf_shapeinice shape in the ice (a building or fixture)
+drawing   wish_builderstandins_rm_hf_callpillar calling pillar (a building or fixture)
+drawing   wish_builderstandins_rm_hf_herdpen pen (a building or fixture)
+drawing   wish_builderstandins_rm_hf_combblade comb blade (a building or fixture)
+drawing   wish_builderstandins_rm_hf_combshaft turning shaft (a building or fixture)
+drawing   wish_builderstandins_rm_hf_gustchimes glass chimes (a building or fixture)
+drawing   wish_builderstandins_rm_hf_windlace wind lace (a building or fixture)
+drawing   wish_builderstandins_rm_hf_lamppost burning post (a building or fixture)
+drawing   wish_builderstandins_rm_hf_lamppostdead dead post (a building or fixture)
+drawing   wish_builderstandins_rm_hf_lamppostbroken broken post (a building or fixture)
+drawing   wish_builderstandins_rm_hf_staplebar bar over the crack (a building or fixture)
+drawing   wish_builderstandins_rm_hf_staplepad stone pad (a building or fixture)
+drawing   wish_builderstandins_rm_hf_barfallen fallen bar (a building or fixture)
+drawing   wish_builderstandins_rm_hf_undermouth way on under the land (a building or fixture)
+drawing   wish_builderstandins_rm_hf_cagevessel sealed vessel (a building or fixture)
+drawing   wish_builderstandins_rm_hf_oldvessel old vessel (a building or fixture)
+drawing   wish_builderstandins_rm_hf_cagemirror mirror (a building or fixture)
+drawing   wish_builderstandins_rm_hf_cagemirrordusty dusty mirror (a building or fixture)
+drawing   wish_builderstandins_rm_hf_cagemirrorsunk sunk mirror (a building or fixture)
+drawing   wish_builderstandins_rm_hf_cagemirrorburied buried mirror (a building or fixture)
+drawing   wish_builderstandins_rm_hf_cradle cradle (a building or fixture)
+drawing   wish_builderstandins_rm_hf_emptyslab empty slab (a building or fixture)
+drawing   wish_builderstandins_rm_hf_nichestone standing stone (a building or fixture)
+drawing   wish_builderstandins_rm_hf_quietstone black stone (a building or fixture)
+drawing   wish_builderstandins_rm_hf_silentrack rack under a lean-to (a building or fixture)
+drawing   wish_builderstandins_rm_hf_nosedwreck wreck (a building or fixture)
+drawing   wish_builderstandins_rm_hf_deaddroid standing droid (a building or fixture)
+drawing   wish_builderstandins_rm_hf_heart_sunshade heart of the shade (an item)
+drawing   wish_builderstandins_rm_hf_heart_cistern heart of the water (an item)
+drawing   wish_builderstandins_rm_hf_heart_ward heart of the line (an item)
+drawing   wish_builderstandins_rm_hf_heart_kiln heart of the fire (an item)
+drawing   wish_builderstandins_rm_hf_heart_sandpin heart of the dune (an item)
+drawing   wish_builderstandins_rm_hf_heart_frostwell heart of the cold (an item)
+drawing   wish_builderstandins_rm_hf_heart_herdring heart of the herd (an item)
+drawing   wish_builderstandins_rm_hf_heart_windcomb heart of the wind (an item)
+drawing   wish_builderstandins_rm_hf_heart_seedround heart of the garden (an item)
+drawing   wish_builderstandins_rm_hf_heart_lamproad heart of the light (an item)
+drawing   wish_builderstandins_rm_hf_heart_staple heart of the ground (an item)
+drawing   wish_builderstandins_rm_hf_heart_suncage heart of the noon (an item)
+drawing   wish_builderstandins_rm_hf_heart_cradlerow heart of the sleep (an item)
+drawing   wish_builderstandins_rm_hf_heart_quietstone heart of the silence (an item)
+drawing   wish_builderstandins_rm_hf_fitting builders' fitting (an item)
+drawing   wish_builderstandins_rm_hf_oldseed old seed (an item)
+drawing   wish_builderstandins_rm_hf_laceglass cut wind lace (an item)
+drawing   wish_builderstandins_rm_hf_fusedmass clean fused mass (an item)
+drawing   wish_builderstandins_rm_hf_crewurn fired urn (an item)
+drawing   wish_builderstandins_rm_hf_paintedurn painted urn (an item)
+drawing   wish_builderstandins_rm_hf_buildercrop round-crop (an item)
+drawing   wish_builderstandins_rm_leadpiece piece of a set (an item)
+drawing   wish_builderstandins_rm_findsecret one for sale (an item)
+drawing   wish_builderstandins_rm_findbox opened crate (an item)
+drawing   wish_builderstandins_rsw_sarlaccwayup the mouth, from below (a building or fixture)
+drawing   wish_builderstandins_rsw_brainwormclutch brain worm clutch (an item)
+drawing   wish_builderstandins_rm_straw straw (an item)
+drawing   wish_builderstandins_rm_dunes_dunegrass dune grass (an item)
+drawing   wish_builderstandins_rut_huttslavepit Hutt slave pit (a sign)
+drawing   wish_builderstandins_rut_fessu fessu (an item)
+drawing   wish_builderstandins_rut_oddu oddu (an item)
+drawing   wish_builderstandins_rut_oovu oovu (an item)
+drawing   wish_builderstandins_rut_tarnn tarnn (an item)
+drawing   wish_builderstandins_rut_tubbik tubbik (an item)
+drawing   wish_builderstandins_rut_zhurr zhurr (an item)
+drawing   wish_builderstandins_rut_hurrok hurrok (an item)
+drawing   wish_builderstandins_rut_vhessa vhessa (an item)
+drawing   wish_builderstandins_rm_rc_keepersoftheplate keepers of the plate (a sign)
+drawing   wish_builderstandins_rut_silicaxfoundryruin silicax foundry ruin (a sign)
+drawing   wish_builderstandins_rm_webowners web owners (a sign)
+drawing   wish_builderstandins_rut_reckoning_debtoroutpost outpost (a sign)
+drawing   wish_builderstandins_rut_vaultsite_type1 Forsaken vault (held) (a sign)
+drawing   wish_builderstandins_rut_vaultsite_type2 Forsaken vault (breached) (a sign)
+drawing   wish_builderstandins_rut_vaultsite_type2_sealed Forsaken vault (breached, sealed) (a sign)
+drawing   wish_builderstandins_rut_vaultsite_type3 Forsaken vault (frozen) (a sign)
+drawing   wish_builderstandins_rut_warlabsite the ancient war lab (a sign)
+drawing   wish_builderstandins_rut_labstardrive star drive (an item)
+drawing   wish_builderstandins_rut_spiresite the Spire (a sign)
+drawing   wish_builderstandins_rut_spirepowerbar junction bar (an item)
+drawing   wish_builderstandins_rut_magneticspire magnetic mast (an item)
+drawing   wish_builderstandins_rut_spirehoist suspended magnetic mast (a building or fixture)
+drawing   wish_builderstandins_rsw_ancientstasislocker_wrecked wrecked stasis locker (a building or fixture)
+drawing   wish_builderstandins_flf_huttcrate_provisions Cartel provisions crate (a building or fixture)
+drawing   wish_builderstandins_flf_huttcrate_parts Cartel parts crate (a building or fixture)
+drawing   wish_builderstandins_flf_huttcrate_goods Cartel strongbox crate (a building or fixture)
+drawing   wish_builderstandins_flf_huttyard Hutt scrap yard (a sign)
+drawing   wish_builderstandins_rut_fv_hallwarmmouth warm mouth (a building or fixture)
+drawing   wish_builderstandins_rut_fv_coldplantvalve cold plant valve (a building or fixture)
+drawing   wish_builderstandins_rm_slimemeal rendered slime (an item)
+drawing   wish_builderstandins_rm_graffiti_luminouspaint luminous paint (an item)
+drawing   wish_builderstandins_rut_docket_buba docket (Buba Nokk) (an item)
+drawing   wish_builderstandins_rut_cratepost rider's post (a building or fixture)
+drawing   wish_builderstandins_rut_tollbook toll book (an item)
+drawing   wish_builderstandins_rut_below_hatch stair down (a building or fixture)
+drawing   wish_builderstandins_rut_below_beastdoor beast door (a building or fixture)
+drawing   wish_builderstandins_rut_below_grate drain grate (a building or fixture)
+drawing   wish_builderstandins_rut_below_ladder way up (a building or fixture)
+drawing   wish_builderstandins_rm_mineface mine face (a building or fixture)
+drawing   wish_builderstandins_rm_shipworks_testpitshaft keepers' pit (a building or fixture)
+drawing   wish_builderstandins_rut_openclamp great clamp (a building or fixture)
+drawing   wish_builderstandins_rut_squaredpile squared pile (a building or fixture)
+drawing   wish_builderstandins_rut_stall stall (a building or fixture)
+drawing   wish_builderstandins_rut_greatstation station (a building or fixture)
+drawing   wish_builderstandins_rut_bronzerack bronze rack (a building or fixture)
+drawing   wish_builderstandins_rut_eelring ring in the bank (an item)
+drawing   wish_builderstandins_rut_emptyring empty ring (an item)
+drawing   wish_builderstandins_rut_descentstairhead stair down (a building or fixture)
+drawing   wish_builderstandins_rut_descentstair stair down (a building or fixture)
+drawing   wish_builderstandins_rut_descentstairup stair up (a building or fixture)
+drawing   wish_builderstandins_rut_brightbolt bright bolt (an item)
+drawing   wish_builderstandins_rut_paleeel pale eel (an item)
+drawing   wish_builderstandins_rm_huskhatch sealed hatch (a building or fixture)
+drawing   wish_groundstandins_ground_rm_hf_paving builders' paving (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_roadpaving road of the notch (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_kerbpaving kerb (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_cometground blown ground (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_fusedglass fused glass (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_dullglass dull glass (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_darkstain dark stain (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_frost frost (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_saltpan salt (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_bed bed (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_drypit empty tank (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_hf_crackshut crack (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_sarlaccfurrow moving sand (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_bodyrib rib (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_bodysoft soft floor (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_bodywet the wet (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_bodydust pressed dust (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_bodyshore lake shore (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_bodysalt salt line (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_sarlaccslump slumped sand (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rsw_sarlaccgullyfill filled gully (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_silt silt (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_greentiderise drained rise (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_greentidesaltcrust salt crust (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_greentideshingle black shingle (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_greentidetrail beast trail (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_greatroot great root (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_webwork_drunkbed drunk riverbed (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_firmmud firm mud (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_fv_whitepaving white paving (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_fv_fleshpaving overgrown paving (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_livingfloor living stone (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_cleandeck swept deck (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_cleandeckinlay inlaid line (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_warmplate warm plate (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_highbridge high span (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_greenspan green bronze bridge (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_colddeck frosted deck (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_slabbridge slab (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_coldriver cold river (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_crossingwater cold river (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rut_darkstone dark stone (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_channelsink river sink (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_greysaltpan salt pan (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_greyslatesilt slate silt (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_megafloor megastructure floor (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_slagscarp slag scarp (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_slagtalus slag rubble (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_scorchedfloor scorched megastructure (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_varnishcrust black varnish (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_ash ash (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_wallrubble wall rubble (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_ditchfloor ditch floor (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_craterfloor crater floor (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_craterlip crater lip (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_cratersand sand-filled crater (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_dunesand dune sand (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_palestone bleached stone (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_palescree pale scree (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_weepstone weeping stone (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_dampstone damp stone (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_gt_heartfloor bare heartwood (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_gt_scarground lightning scar (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_gt_stumpface sawn face (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_gt_rootroad great root (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_gt_boughtop great bough (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_gt_ringplatform deadfall platform (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_gt_openair open air (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_channel_empty pit (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_channel_deep pit (a ground, laid as a repeating square)
+drawing   wish_groundstandins_ground_rm_channel_superdeep pit (a ground, laid as a repeating square)
+drawing   wish_standins_rut_jawa_messimmune_r2 the gene sign of Jawa MessImmune
+PASS      wish_standins_rut_gene_a1_amphibiouslungs the gene sign of Gene A1 AmphibiousLungs
+PASS      wish_standins_rut_gene_a2_koltoglands the gene sign of Gene A2 KoltoGlands
+PASS      wish_standins_rut_gene_a3_limbregrowth the gene sign of Gene A3 LimbRegrowth
+PASS      wish_standins_rut_gene_a4_greatframe the gene sign of Gene A4 GreatFrame
+PASS      wish_standins_rut_gene_a5_lowlighteyes the gene sign of Gene A5 LowLightEyes
+PASS      wish_standins_rut_gene_a6_heatpitsenses the gene sign of Gene A6 HeatPitSenses
+PASS      wish_standins_rut_gene_a7_toxinproofgut the gene sign of Gene A7 ToxinProofGut
+PASS      wish_standins_rut_gene_a8_leatherhide the gene sign of Gene A8 LeatherHide
+PASS      wish_standins_rut_gene_a9_ammonialungs the gene sign of Gene A9 AmmoniaLungs
+PASS      wish_standins_rut_gene_a10_thickblubber the gene sign of Gene A10 ThickBlubber
+PASS      wish_standins_rut_gene_a11_springlegs the gene sign of Gene A11 SpringLegs
+PASS      wish_standins_rut_gene_a12_naturalclaws the gene sign of Gene A12 NaturalClaws
+PASS      wish_standins_rut_gene_a13_mirrorreflexes the gene sign of Gene A13 MirrorReflexes
+PASS      wish_standins_rut_gene_a14_tunnelsense_r2 the gene sign of Gene A14 TunnelSense
+PASS      wish_standins_rut_gene_a15_forgehands the gene sign of Gene A15 ForgeHands
+PASS      wish_standins_rut_gene_a16_pheromonecharm the gene sign of Gene A16 PheromoneCharm
+PASS      wish_standins_rut_gene_a17_tradershead the gene sign of Gene A17 TradersHead
+drawing   wish_standins_rut_gene_a18_prehensiletail_r2 the gene sign of Gene A18 PrehensileTail
+PASS      wish_standins_rut_gene_a19_sonicbellow the gene sign of Gene A19 SonicBellow
+PASS      wish_standins_rut_gene_a20_acuteears the gene sign of Gene A20 AcuteEars
+PASS      wish_standins_rut_gene_a21_waterdiscipline the gene sign of Gene A21 WaterDiscipline
+PASS      wish_standins_rut_gene_a22_scavengernose the gene sign of Gene A22 ScavengerNose
+PASS      wish_standins_rut_gene_a24_sleepless the gene sign of Gene A24 Sleepless
+PASS      wish_standins_rut_gene_a25_clottingflesh the gene sign of Gene A25 ClottingFlesh
+drawing   wish_standins_rut_gene_a26_sandswimmer_r2 the gene sign of Gene A26 SandSwimmer
+PASS      wish_standins_rut_gene_a27_antifreezeblood the gene sign of Gene A27 AntifreezeBlood
+PASS      wish_standins_rut_gene_a28_thermogene the gene sign of Gene A28 Thermogene
+PASS      wish_standins_rut_gene_a29_sheenadaptedlungs the gene sign of Gene A29 SheenAdaptedLungs
+PASS      wish_standins_rut_gene_a30_ironstomach_r2 the gene sign of Gene A30 IronStomach
+PASS      wish_standins_rut_gene_a31_camelflesh the gene sign of Gene A31 CamelFlesh
+PASS      wish_standins_rut_gene_a32_radeater the gene sign of Gene A32 RadEater
+PASS      wish_standins_rut_gene_a33_buoyantstep_r2 the gene sign of Gene A33 BuoyantStep
+PASS      wish_standins_rut_gene_b1_vividskin the gene sign of Gene B1 VividSkin
+PASS      wish_standins_rut_gene_b2_vestigialheadtails the gene sign of Gene B2 VestigialHeadTails
+PASS      wish_standins_rut_gene_b3_nictitatingmembrane the gene sign of Gene B3 NictitatingMembrane
+PASS      wish_standins_rut_gene_b4_thundersnore the gene sign of Gene B4 ThunderSnore
+drawing   wish_standins_rut_gene_b5_glowfreckles_r2 the gene sign of Gene B5 GlowFreckles
+PASS      wish_standins_rut_gene_b6_petrichorgland the gene sign of Gene B6 PetrichorGland
+PASS      wish_standins_rut_gene_b7_photicsneeze the gene sign of Gene B7 PhoticSneeze
+PASS      wish_standins_rut_gene_b8_seasonalmolt the gene sign of Gene B8 SeasonalMolt
+PASS      wish_standins_rut_gene_b9_contentedpurr the gene sign of Gene B9 ContentedPurr
+PASS      wish_standins_rut_gene_b10_mismatchedeyes the gene sign of Gene B10 MismatchedEyes
+PASS      wish_standins_rut_gene_b11_slimecraving the gene sign of Gene B11 SlimeCraving
+drawing   wish_standins_rut_gene_b12_startleshout_r2 the gene sign of Gene B12 StartleShout
+PASS      wish_standins_rut_gene_b13_webbedtoes the gene sign of Gene B13 WebbedToes
+PASS      wish_standins_rut_gene_b14_greenblood the gene sign of Gene B14 GreenBlood
+PASS      wish_standins_rut_gene_b15_eartufts the gene sign of Gene B15 EarTufts
+PASS      wish_standins_rut_gene_b16_audibledigestion the gene sign of Gene B16 AudibleDigestion
+PASS      wish_standins_rut_gene_b17_coldnose the gene sign of Gene B17 ColdNose
+PASS      wish_standins_rut_gene_b18_dullmusk the gene sign of Gene B18 DullMusk
+drawing   wish_standins_rut_gene_b19_vestigialgills_r2 the gene sign of Gene B19 VestigialGills
+PASS      wish_standins_rut_gene_b20_sunshypigment the gene sign of Gene B20 SunShyPigment
+PASS      wish_standins_rut_gene_b21_pocketinstinct the gene sign of Gene B21 PocketInstinct
+PASS      wish_standins_rut_gene_b22_scentmemory the gene sign of Gene B22 ScentMemory
+PASS      wish_standins_rut_gene_b23_somnambulanthoming the gene sign of Gene B23 SomnambulantHoming
+PASS      wish_standins_rut_gene_b24_hiccupbubbles the gene sign of Gene B24 HiccupBubbles
+drawing   wish_standins_rut_gene_b25_thereek_r2 the gene sign of Gene B25 TheReek
+PASS      wish_standins_rsw_jawa_eyes_hugeorange the gene sign of Jawa Eyes HugeOrange
+drawing   wish_standins_rsw_jawa_eyes_hugeamber_r2 the gene sign of Jawa Eyes HugeAmber
+PASS      wish_standins_rsw_jawa_head_plain the gene sign of Jawa Head Plain
+PASS      wish_standins_rsw_jawa_miningdisabled the gene sign of Jawa MiningDisabled
+drawing   wish_standins_rsw_jawa_skittish_r2 the gene sign of Jawa Skittish
+PASS      wish_standins_rsw_waterbreathing the gene sign of WaterBreathing
+PASS      wish_standins_rsw_furownhead the gene sign of FurOwnHead
+PASS      wish_standins_rsw_scaleskinownhead the gene sign of ScaleSkinOwnHead
+PASS      wish_standins_rsw_hiveminded the gene sign of HiveMinded
+PASS      wish_standins_rsw_wrenduifur the gene sign of WrenduiFur
+PASS      wish_standins_rsw_tunnelborn the gene sign of TunnelBorn
+PASS      wish_standins_rsw_ultravioletvision the gene sign of UltravioletVision
+PASS      wish_standins_rsw_antioxrespiration the gene sign of AntioxRespiration
+drawing   wish_standins_rsw_lightabsorbingfur_r2 the gene sign of LightAbsorbingFur
+PASS      wish_standins_rsw_abilitygene_jumplegs the gene sign of AbilityGene JumpLegs
+drawing   wish_standins_rsw_facialridges_broad_r2 the gene sign of FacialRidges broad
+PASS      wish_standins_rsw_facialridges_bumpy the gene sign of FacialRidges bumpy
+PASS      wish_standins_rsw_furskin_shortfur the gene sign of Furskin shortfur
+PASS      wish_standins_rsw_rakatanhair_r2 the gene sign of RakatanHair
+PASS      wish_standins_rsw_statgene_compliant the gene sign of statgene compliant
+PASS      wish_standins_rsw_statgene_senses the gene sign of statgene senses
+PASS      wish_standins_rsw_head_devolvednomad_pot the gene sign of Head DevolvedNomad Pot
+PASS      wish_standins_rsw_head_devolvednomad_ridged the gene sign of Head DevolvedNomad Ridged
+PASS      wish_standins_rsw_anzatihemogenic the gene sign of AnzatiHemogenic
+PASS      wish_standins_rsw_anzatihemogendrain the gene sign of AnzatiHemogenDrain
+PASS      wish_standins_rsw_anzatibloodfeeder the gene sign of AnzatiBloodfeeder
+PASS      wish_standins_rsw_anzaticoagulate the gene sign of AnzatiCoagulate
+PASS      wish_standins_rsw_anzatideathrest the gene sign of AnzatiDeathrest
+PASS      wish_standins_rsw_rimmandrakeanzati_r2 the sign of the xenotype RimMandrakeAnzati
+PASS      wish_standins_rsw_rimmandrakeechani the sign of the xenotype RimMandrakeEchani
+PASS      wish_standins_rsw_rimmandrakenagai the sign of the xenotype RimMandrakeNagai
+PASS      wish_standins_rut_firecaller the sign of the xenotype FireCaller
+PASS      wish_standins_rm_thozziks the sign of the faction Thozziks
+PASS      wish_standins_rut_horrors the sign of the faction Horrors
+PASS      wish_standins_rut_tribestrucebound the sign of the faction TribesTruceBound
+drawing   wish_standins_rm_refurbishyard_r2 the sign of the world place RefurbishYard
+PASS      wish_standins_rut_armorercovert the sign of the world place ArmorerCovert
+PASS      wish_standins_rm_shippart_conduitloom a bundle of ship cable pulled out whole
+PASS      wish_standins_rm_shippart_thrusterliner_r2 a ceramic liner of a ship thruster
+PASS      wish_standins_rm_shippart_sealgaskets a crate of ship hull seals
+PASS      wish_standins_rm_shippart_bridgeconsole the bridge console of a rescue ship
+PASS      wish_standins_rm_shippart_fieldlattice a foreign gravity-field lattice
+PASS      wish_standins_rm_shippart_rescueberth a fold-out rescue bunk with life support
+PASS      wish_standins_rm_hagglermodule a trade module for a protocol droid
+PASS      wish_standins_rm_manifestdecoder a registry module for a protocol droid
+PASS      wish_standins_rm_transponderscanner a scanner module for a protocol droid
+PASS      wish_standins_rm_pricealmanac a market-record module for a protocol droid
+PASS      wish_standins_rm_acousticsounder a heavy sound transducer bolted through a ship hull, 3 by 3 cells
+drawing   wish_standins_rm_returncombbusbar_r2 a slab of black electrical conductor that runs through ice
+PASS      wish_standins_rm_returncombstud a test stud in a frozen junction
+PASS      wish_standins_rm_ancientfreezingvent a huge ancient duct in the ground, 7 by 7 cells
+PASS      wish_standins_rm_ancientgraypallvent a huge ancient duct in the ground, 7 by 7 cells
+PASS      wish_standins_rm_ancientbloodrainvent a huge ancient duct in the ground, 7 by 7 cells
+PASS      wish_standins_rm_smokegoggles close-fitting goggles against smoke
+PASS      wish_standins_rm_windsock a windsock on a pole
+PASS      wish_standins_rm_windvane a wind vane on a post
+PASS      wish_standins_rm_gasfan a powerful floor fan
+PASS      wish_standins_rm_chimney a flue for a room
+PASS      wish_standins_rm_chancechute a gambling house winch over a shaft, 2 by 2 cells
+PASS      wish_standins_rm_hoistframe a ruined hoist frame over a way down, 2 by 2 cells
+PASS      wish_standins_rm_keelhoist a ship winch with cable and cradle, 2 by 2 cells
+PASS      wish_standins_rm_sealedpit a prison shaft under a grate, 3 by 3 cells
+PASS      wish_standins_rm_mineshaft a timbered mine shaft with a hoist, 3 by 3 cells
+PASS      wish_standins_rsw_carbonitencreampie a cold cream pie with a hard grey top
+PASS      wish_standins_rsw_pickledmynock a jar of pickled mynock meat
+PASS      wish_standins_rsw_brinedcoodlerroe a jar of fish roe that rests in brine
+PASS      wish_standins_rsw_pickledcoodlerroe a jar of ripe pickled fish roe
+drawing   wish_standins_rsw_nerfjerky_r2 a bundle of dried meat strips
+PASS      wish_standins_rsw_taozinbrine a fine flask of rare brine
+PASS      wish_standins_rm_mealdeepfire a fine dish with a glowing pigment
+PASS      wish_standins_rut_antiquity_urn an ancient glazed urn dense with pattern
+REDO      wish_standins_rut_antiquity_stele an ancient carved boundary stone
+PASS      wish_standins_rut_antiquity_gravegood a small ancient thing buried with someone
+PASS      wish_standins_rut_rakatancommandcodes an alien military data core
+PASS      wish_standins_rut_stasisheldprovisions ancient alien ration packs
+PASS      wish_standins_rut_foundrypatterncore a sealed company data core
+REDO      wish_standins_rsw_dw_repairbench a workbench for the repair of droids, 3 by 2 cells
+PASS      wish_standins_rut_cathedraldescent_linehousing an armoured housing round an old machine line
+PASS      wish_standins_rut_cathedraldescent_linecarriage a stopped carriage of an old machine line
+PASS      wish_standins_rut_cathedraldescent_terminus a dead relay mast
+PASS      wish_standins_rm_radioactivebarrel a leaking barrel of nuclear waste
+PASS      wish_standins_rut_statuesmall a small votive stone
+PASS      wish_standins_rut_statue a person-sized statue of a hooded god
+PASS      wish_standins_rut_statuegrand a huge temple statue
+PASS      wish_standins_rut_statuegrand_shkaar a burning idol, 2 by 2 cells
+PASS      wish_standins_rsw_ancientstasislocker an ancient stasis locker brought back to life
+PASS      wish_standins_rsw_stasislocker_kludged an ancient stasis locker patched with wire
+REDO      wish_standins_rsw_rationsealer a machine that seals food into metal tins, 2 cells wide
+PASS      wish_standins_rsw_rationtin_meat sealed ration tins of meat
+PASS      wish_standins_rsw_rationtin_produce sealed ration tins of produce
+PASS      wish_standins_rsw_rationtin_fruit sealed ration tins of fruit
+PASS      wish_standins_rsw_rationtin_eggs sealed ration tins of eggs
+PASS      wish_standins_rsw_rationtin_fish sealed ration tins of fish
+REDO      wish_standins_rsw_stasisshimmer a soft shimmer of a stasis field
+PASS      wish_standins_rsw_frostup a puff of rising frost
+REDO      wish_standins_rsw_blixus_swimming the blixus, a half-shelled lagoon hunter of Star Wars, as it swims, 6 cells, all three views
+PASS      wish_standins_rsw_blixus_walking the blixus, a half-shelled lagoon hunter of Star Wars, on land, 6 cells, all three views
+

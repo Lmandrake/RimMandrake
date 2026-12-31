@@ -1,0 +1,1347 @@
+[
+ {
+  "id": "rut_jawa_messimmune",
+  "thing": "the gene sign of Jawa MessImmune",
+  "draw": "A hooded round Jawa face with two calm glowing amber eyes above a small heap of scrap and rags. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Jawa_MessImmune",
+  "put": "Textures/UI/Icons/Genes/RUT_Jawa_MessImmune.png"
+ },
+ {
+  "id": "rut_gene_a1_amphibiouslungs",
+  "thing": "the gene sign of Gene A1 AmphibiousLungs",
+  "draw": "A pair of lungs whose lower ends turn into curling blue-green water waves. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A1_AmphibiousLungs",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A1_AmphibiousLungs.png"
+ },
+ {
+  "id": "rut_gene_a2_koltoglands",
+  "thing": "the gene sign of Gene A2 KoltoGlands",
+  "draw": "One fat drop of clear blue healing fluid that hangs from a small round gland, a plain cross-shaped glint inside the drop. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A2_KoltoGlands",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A2_KoltoGlands.png"
+ },
+ {
+  "id": "rut_gene_a3_limbregrowth",
+  "thing": "the gene sign of Gene A3 LimbRegrowth",
+  "draw": "A scaled green forearm and hand of a lizard man that grows out of a pale stump, the new part a lighter green. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A3_LimbRegrowth",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A3_LimbRegrowth.png"
+ },
+ {
+  "id": "rut_gene_a4_greatframe",
+  "thing": "the gene sign of Gene A4 GreatFrame",
+  "draw": "A huge broad-shouldered torso from behind with thick arms, seen as one massive shape. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A4_GreatFrame",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A4_GreatFrame.png"
+ },
+ {
+  "id": "rut_gene_a5_lowlighteyes",
+  "thing": "the gene sign of Gene A5 LowLightEyes",
+  "draw": "One wide eye with a glowing red iris under a thin crescent moon. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A5_LowLightEyes",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A5_LowLightEyes.png"
+ },
+ {
+  "id": "rut_gene_a6_heatpitsenses",
+  "thing": "the gene sign of Gene A6 HeatPitSenses",
+  "draw": "A long green snout in side view with three round pits along its lip, each pit glowing orange. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A6_HeatPitSenses",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A6_HeatPitSenses.png"
+ },
+ {
+  "id": "rut_gene_a7_toxinproofgut",
+  "thing": "the gene sign of Gene A7 ToxinProofGut",
+  "draw": "A thick round stomach with a green bubbling poison drop inside it, whole and unharmed. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A7_ToxinProofGut",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A7_ToxinProofGut.png"
+ },
+ {
+  "id": "rut_gene_a8_leatherhide",
+  "thing": "the gene sign of Gene A8 LeatherHide",
+  "draw": "A folded piece of thick, deeply creased brown hide with a bent needle that has failed to go in. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A8_LeatherHide",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A8_LeatherHide.png"
+ },
+ {
+  "id": "rut_gene_a9_ammonialungs",
+  "thing": "the gene sign of Gene A9 AmmoniaLungs",
+  "draw": "A pair of lungs filled with swirling yellow-green gas. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A9_AmmoniaLungs",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A9_AmmoniaLungs.png"
+ },
+ {
+  "id": "rut_gene_a10_thickblubber",
+  "thing": "the gene sign of Gene A10 ThickBlubber",
+  "draw": "A cut slab of thick pale blubber under dark skin, in clear layers, with a small snow crystal that rests on the skin. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A10_ThickBlubber",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A10_ThickBlubber.png"
+ },
+ {
+  "id": "rut_gene_a11_springlegs",
+  "thing": "the gene sign of Gene A11 SpringLegs",
+  "draw": "One long bent digitigrade leg with strong tendons, crouched to spring from a broken stone. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A11_SpringLegs",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A11_SpringLegs.png"
+ },
+ {
+  "id": "rut_gene_a12_naturalclaws",
+  "thing": "the gene sign of Gene A12 NaturalClaws",
+  "draw": "A furred paw-like hand from the front with four long curved claws spread. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A12_NaturalClaws",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A12_NaturalClaws.png"
+ },
+ {
+  "id": "rut_gene_a13_mirrorreflexes",
+  "thing": "the gene sign of Gene A13 MirrorReflexes",
+  "draw": "Two identical open hands that meet palm to palm like a hand and its image in a mirror. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A13_MirrorReflexes",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A13_MirrorReflexes.png"
+ },
+ {
+  "id": "rut_gene_a14_tunnelsense",
+  "thing": "the gene sign of Gene A14 TunnelSense",
+  "draw": "A round dark tunnel mouth in stone with two small shining black eyes and a large round ear in it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A14_TunnelSense",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A14_TunnelSense.png"
+ },
+ {
+  "id": "rut_gene_a15_forgehands",
+  "thing": "the gene sign of Gene A15 ForgeHands",
+  "draw": "A thick calloused fist that grips a short smith hammer, the hammer head glowing orange at its face. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A15_ForgeHands",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A15_ForgeHands.png"
+ },
+ {
+  "id": "rut_gene_a16_pheromonecharm",
+  "thing": "the gene sign of Gene A16 PheromoneCharm",
+  "draw": "A small glass-like flower bud that breathes out one soft curling pink cloud. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A16_PheromoneCharm",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A16_PheromoneCharm.png"
+ },
+ {
+  "id": "rut_gene_a17_tradershead",
+  "thing": "the gene sign of Gene A17 TradersHead",
+  "draw": "A tall narrow long skull-shaped head in side view with three stacked coins inside its brow. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A17_TradersHead",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A17_TradersHead.png"
+ },
+ {
+  "id": "rut_gene_a18_prehensiletail",
+  "thing": "the gene sign of Gene A18 PrehensileTail",
+  "draw": "A long bare tail that curls round and holds a small metal cup. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A18_PrehensileTail",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A18_PrehensileTail.png"
+ },
+ {
+  "id": "rut_gene_a19_sonicbellow",
+  "thing": "the gene sign of Gene A19 SonicBellow",
+  "draw": "A curved hammer-shaped alien head in side view with three bold sound rings that leave its throat. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A19_SonicBellow",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A19_SonicBellow.png"
+ },
+ {
+  "id": "rut_gene_a20_acuteears",
+  "thing": "the gene sign of Gene A20 AcuteEars",
+  "draw": "One very large round thin ear, with three fine curved sound lines that run into it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A20_AcuteEars",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A20_AcuteEars.png"
+ },
+ {
+  "id": "rut_gene_a21_waterdiscipline",
+  "thing": "the gene sign of Gene A21 WaterDiscipline",
+  "draw": "One single water drop held in a cupped, cloth-wrapped hand. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A21_WaterDiscipline",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A21_WaterDiscipline.png"
+ },
+ {
+  "id": "rut_gene_a22_scavengernose",
+  "thing": "the gene sign of Gene A22 ScavengerNose",
+  "draw": "A hooded dark face with a snuffling nose lifted over a shining gear. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A22_ScavengerNose",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A22_ScavengerNose.png"
+ },
+ {
+  "id": "rut_gene_a24_sleepless",
+  "thing": "the gene sign of Gene A24 Sleepless",
+  "draw": "A wide open eye with a crossed-out crescent moon above it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A24_Sleepless",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A24_Sleepless.png"
+ },
+ {
+  "id": "rut_gene_a25_clottingflesh",
+  "thing": "the gene sign of Gene A25 ClottingFlesh",
+  "draw": "A closed cut in skin sealed with a thick green-tinted clot. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A25_ClottingFlesh",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A25_ClottingFlesh.png"
+ },
+ {
+  "id": "rut_gene_a26_sandswimmer",
+  "thing": "the gene sign of Gene A26 SandSwimmer",
+  "draw": "A flat broad webbed foot that glides through a curl of loose sand. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A26_SandSwimmer",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A26_SandSwimmer.png"
+ },
+ {
+  "id": "rut_gene_a27_antifreezeblood",
+  "thing": "the gene sign of Gene A27 AntifreezeBlood",
+  "draw": "A drop of dark blue blood with a small frost crystal inside it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A27_AntifreezeBlood",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A27_AntifreezeBlood.png"
+ },
+ {
+  "id": "rut_gene_a28_thermogene",
+  "thing": "the gene sign of Gene A28 Thermogene",
+  "draw": "A round living cell with a small steady flame as its core. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A28_Thermogene",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A28_Thermogene.png"
+ },
+ {
+  "id": "rut_gene_a29_sheenadaptedlungs",
+  "thing": "the gene sign of Gene A29 SheenAdaptedLungs",
+  "draw": "A pair of lungs with a thin silvery oily sheen and small pale mushrooms at their edge. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A29_SheenAdaptedLungs",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A29_SheenAdaptedLungs.png"
+ },
+ {
+  "id": "rut_gene_a30_ironstomach",
+  "thing": "the gene sign of Gene A30 IronStomach",
+  "draw": "A stomach made of riveted dark iron plates. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A30_IronStomach",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A30_IronStomach.png"
+ },
+ {
+  "id": "rut_gene_a31_camelflesh",
+  "thing": "the gene sign of Gene A31 CamelFlesh",
+  "draw": "A tall desert beast hump in side view, cut open to show pale stored fat. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A31_CamelFlesh",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A31_CamelFlesh.png"
+ },
+ {
+  "id": "rut_gene_a32_radeater",
+  "thing": "the gene sign of Gene A32 RadEater",
+  "draw": "An open mouth with blunt teeth that bites a small glowing yellow-green rock. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A32_RadEater",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A32_RadEater.png"
+ },
+ {
+  "id": "rut_gene_a33_buoyantstep",
+  "thing": "the gene sign of Gene A33 BuoyantStep",
+  "draw": "A light bare foot that stands on the skin of a round pool, one ring of ripples below it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_A33_BuoyantStep",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_A33_BuoyantStep.png"
+ },
+ {
+  "id": "rut_gene_b1_vividskin",
+  "thing": "the gene sign of Gene B1 VividSkin",
+  "draw": "A smooth cheek and jaw in three-quarter view in bright unbroken turquoise skin. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B1_VividSkin",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B1_VividSkin.png"
+ },
+ {
+  "id": "rut_gene_b2_vestigialheadtails",
+  "thing": "the gene sign of Gene B2 VestigialHeadTails",
+  "draw": "The back of a bald head with two short stubby head-tails. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B2_VestigialHeadTails",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B2_VestigialHeadTails.png"
+ },
+ {
+  "id": "rut_gene_b3_nictitatingmembrane",
+  "thing": "the gene sign of Gene B3 NictitatingMembrane",
+  "draw": "One yellow eye half covered from the side by a clear milky membrane. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B3_NictitatingMembrane",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B3_NictitatingMembrane.png"
+ },
+ {
+  "id": "rut_gene_b4_thundersnore",
+  "thing": "the gene sign of Gene B4 ThunderSnore",
+  "draw": "A sleeping bantha head with great curled horns, two bold sound rings that leave its nose. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B4_ThunderSnore",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B4_ThunderSnore.png"
+ },
+ {
+  "id": "rut_gene_b5_glowfreckles",
+  "thing": "the gene sign of Gene B5 GlowFreckles",
+  "draw": "A dark cheek with a scatter of small round glowing blue freckles. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B5_GlowFreckles",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B5_GlowFreckles.png"
+ },
+ {
+  "id": "rut_gene_b6_petrichorgland",
+  "thing": "the gene sign of Gene B6 PetrichorGland",
+  "draw": "A small round gland with one slime-green raindrop that falls on it and a dark wet patch of soil below. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B6_PetrichorGland",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B6_PetrichorGland.png"
+ },
+ {
+  "id": "rut_gene_b7_photicsneeze",
+  "thing": "the gene sign of Gene B7 PhoticSneeze",
+  "draw": "A face in side view that sneezes, below a hard bright sun disc. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B7_PhoticSneeze",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B7_PhoticSneeze.png"
+ },
+ {
+  "id": "rut_gene_b8_seasonalmolt",
+  "thing": "the gene sign of Gene B8 SeasonalMolt",
+  "draw": "An empty shed skin of a hand, thin and papery, that peels away from a fresh pink hand. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B8_SeasonalMolt",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B8_SeasonalMolt.png"
+ },
+ {
+  "id": "rut_gene_b9_contentedpurr",
+  "thing": "the gene sign of Gene B9 ContentedPurr",
+  "draw": "A closed contented eye and cheek of a furred face with one soft wavy sound line under the throat. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B9_ContentedPurr",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B9_ContentedPurr.png"
+ },
+ {
+  "id": "rut_gene_b10_mismatchedeyes",
+  "thing": "the gene sign of Gene B10 MismatchedEyes",
+  "draw": "Two eyes side by side, the left one amber, the right one bright blue. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B10_MismatchedEyes",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B10_MismatchedEyes.png"
+ },
+ {
+  "id": "rut_gene_b11_slimecraving",
+  "thing": "the gene sign of Gene B11 SlimeCraving",
+  "draw": "A small wooden bowl full of glossy green slime with a long tongue that dips into it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B11_SlimeCraving",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B11_SlimeCraving.png"
+ },
+ {
+  "id": "rut_gene_b12_startleshout",
+  "thing": "the gene sign of Gene B12 StartleShout",
+  "draw": "A hooded Jawa with both arms thrown up and round amber eyes wide open. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B12_StartleShout",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B12_StartleShout.png"
+ },
+ {
+  "id": "rut_gene_b13_webbedtoes",
+  "thing": "the gene sign of Gene B13 WebbedToes",
+  "draw": "A bare foot from above with thin skin webs between its spread toes. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B13_WebbedToes",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B13_WebbedToes.png"
+ },
+ {
+  "id": "rut_gene_b14_greenblood",
+  "thing": "the gene sign of Gene B14 GreenBlood",
+  "draw": "One heavy drop of bright green blood on the tip of a thin blade. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B14_GreenBlood",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B14_GreenBlood.png"
+ },
+ {
+  "id": "rut_gene_b15_eartufts",
+  "thing": "the gene sign of Gene B15 EarTufts",
+  "draw": "A pointed ear with a long soft pale tuft of down at its tip. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B15_EarTufts",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B15_EarTufts.png"
+ },
+ {
+  "id": "rut_gene_b16_audibledigestion",
+  "thing": "the gene sign of Gene B16 AudibleDigestion",
+  "draw": "A round belly in side view with two bold sound rings that leave it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B16_AudibleDigestion",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B16_AudibleDigestion.png"
+ },
+ {
+  "id": "rut_gene_b17_coldnose",
+  "thing": "the gene sign of Gene B17 ColdNose",
+  "draw": "A round blue-tinted nose with a small rim of frost. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B17_ColdNose",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B17_ColdNose.png"
+ },
+ {
+  "id": "rut_gene_b18_dullmusk",
+  "thing": "the gene sign of Gene B18 DullMusk",
+  "draw": "A small dull grey-brown cloud that drifts from a tuft of fur. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B18_DullMusk",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B18_DullMusk.png"
+ },
+ {
+  "id": "rut_gene_b19_vestigialgills",
+  "thing": "the gene sign of Gene B19 VestigialGills",
+  "draw": "The side of a neck with three narrow curved gill slits. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B19_VestigialGills",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B19_VestigialGills.png"
+ },
+ {
+  "id": "rut_gene_b20_sunshypigment",
+  "thing": "the gene sign of Gene B20 SunShyPigment",
+  "draw": "One face from the front, its left half dark brown under a small sun, its right half pale under a small moon. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B20_SunShyPigment",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B20_SunShyPigment.png"
+ },
+ {
+  "id": "rut_gene_b21_pocketinstinct",
+  "thing": "the gene sign of Gene B21 PocketInstinct",
+  "draw": "A bulging cloth pocket with a spoon, a bolt and a coin that stick out. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B21_PocketInstinct",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B21_PocketInstinct.png"
+ },
+ {
+  "id": "rut_gene_b22_scentmemory",
+  "thing": "the gene sign of Gene B22 ScentMemory",
+  "draw": "A nose in side view with a thin curling scent line that ends in the small shape of a loaded pack beast. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B22_ScentMemory",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B22_ScentMemory.png"
+ },
+ {
+  "id": "rut_gene_b23_somnambulanthoming",
+  "thing": "the gene sign of Gene B23 SomnambulantHoming",
+  "draw": "A barefoot sleeper in a long shirt with closed eyes and stretched arms that walks toward a green puddle. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B23_SomnambulantHoming",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B23_SomnambulantHoming.png"
+ },
+ {
+  "id": "rut_gene_b24_hiccupbubbles",
+  "thing": "the gene sign of Gene B24 HiccupBubbles",
+  "draw": "An open mouth from which three round green slime bubbles rise. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B24_HiccupBubbles",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B24_HiccupBubbles.png"
+ },
+ {
+  "id": "rut_gene_b25_thereek",
+  "thing": "the gene sign of Gene B25 TheReek",
+  "draw": "A hunched hooded Jawa under a thick green-brown cloud of stink. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Gene_B25_TheReek",
+  "put": "Textures/UI/Icons/Genes/RUT_Gene_B25_TheReek.png"
+ },
+ {
+  "id": "rsw_jawa_eyes_hugeorange",
+  "thing": "the gene sign of Jawa Eyes HugeOrange",
+  "draw": "Two huge round glowing orange eyes in the black shade of a brown hood. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_Jawa_Eyes_HugeOrange",
+  "put": "Textures/UI/Icons/Genes/RSW_Jawa_Eyes_HugeOrange.png"
+ },
+ {
+  "id": "rsw_jawa_eyes_hugeamber",
+  "thing": "the gene sign of Jawa Eyes HugeAmber",
+  "draw": "Two huge round glowing amber-yellow eyes in the black shade of a brown hood. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_Jawa_Eyes_HugeAmber",
+  "put": "Textures/UI/Icons/Genes/RSW_Jawa_Eyes_HugeAmber.png"
+ },
+ {
+  "id": "rsw_jawa_head_plain",
+  "thing": "the gene sign of Jawa Head Plain",
+  "draw": "An empty coarse brown hood from the front, its inside black. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_Jawa_Head_Plain",
+  "put": "Textures/UI/Icons/Genes/RSW_Jawa_Head_Plain.png"
+ },
+ {
+  "id": "rsw_jawa_miningdisabled",
+  "thing": "the gene sign of Jawa MiningDisabled",
+  "draw": "A pickaxe with a broken handle in front of an unbroken rock. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_Jawa_MiningDisabled",
+  "put": "Textures/UI/Icons/Genes/RSW_Jawa_MiningDisabled.png"
+ },
+ {
+  "id": "rsw_jawa_skittish",
+  "thing": "the gene sign of Jawa Skittish",
+  "draw": "A small hooded Jawa in mid flight, robe flying, seen from the side. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_Jawa_Skittish",
+  "put": "Textures/UI/Icons/Genes/RSW_Jawa_Skittish.png"
+ },
+ {
+  "id": "rsw_waterbreathing",
+  "thing": "the gene sign of WaterBreathing",
+  "draw": "A row of three bubbles that rise from two gill slits. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_WaterBreathing",
+  "put": "Textures/UI/Icons/Genes/RSW_WaterBreathing.png"
+ },
+ {
+  "id": "rsw_furownhead",
+  "thing": "the gene sign of FurOwnHead",
+  "draw": "A round patch of thick brown fur with one clear parting. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_FurOwnHead",
+  "put": "Textures/UI/Icons/Genes/RSW_FurOwnHead.png"
+ },
+ {
+  "id": "rsw_scaleskinownhead",
+  "thing": "the gene sign of ScaleSkinOwnHead",
+  "draw": "A round patch of large overlapping grey-green scales. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_ScaleSkinOwnHead",
+  "put": "Textures/UI/Icons/Genes/RSW_ScaleSkinOwnHead.png"
+ },
+ {
+  "id": "rsw_hiveminded",
+  "thing": "the gene sign of HiveMinded",
+  "draw": "Five small round insect-like heads joined by thin lines to one larger head in the middle. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_HiveMinded",
+  "put": "Textures/UI/Icons/Genes/RSW_HiveMinded.png"
+ },
+ {
+  "id": "rsw_wrenduifur",
+  "thing": "the gene sign of WrenduiFur",
+  "draw": "A round patch of soft fur whose colour flows from calm blue on the left to warm red on the right. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_WrenduiFur",
+  "put": "Textures/UI/Icons/Genes/RSW_WrenduiFur.png"
+ },
+ {
+  "id": "rsw_tunnelborn",
+  "thing": "the gene sign of TunnelBorn",
+  "draw": "A round cradle-like hollow in rock, a curled small figure asleep in it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_TunnelBorn",
+  "put": "Textures/UI/Icons/Genes/RSW_TunnelBorn.png"
+ },
+ {
+  "id": "rsw_ultravioletvision",
+  "thing": "the gene sign of UltravioletVision",
+  "draw": "One eye with a deep violet iris and a thin violet beam that enters it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_UltravioletVision",
+  "put": "Textures/UI/Icons/Genes/RSW_UltravioletVision.png"
+ },
+ {
+  "id": "rsw_antioxrespiration",
+  "thing": "the gene sign of AntioxRespiration",
+  "draw": "A heavy metal breath mask with two short round canisters, seen from the front. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_AntioxRespiration",
+  "put": "Textures/UI/Icons/Genes/RSW_AntioxRespiration.png"
+ },
+ {
+  "id": "rsw_lightabsorbingfur",
+  "thing": "the gene sign of LightAbsorbingFur",
+  "draw": "A round patch of fur so black that one light ray ends in it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_LightAbsorbingFur",
+  "put": "Textures/UI/Icons/Genes/RSW_LightAbsorbingFur.png"
+ },
+ {
+  "id": "rsw_abilitygene_jumplegs",
+  "thing": "the gene sign of AbilityGene JumpLegs",
+  "draw": "Two strong bent frog-like legs that push off the ground. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_AbilityGene_JumpLegs",
+  "put": "Textures/UI/Icons/Genes/RSW_AbilityGene_JumpLegs.png"
+ },
+ {
+  "id": "rsw_facialridges_broad",
+  "thing": "the gene sign of FacialRidges broad",
+  "draw": "A bald brow from the front with three broad smooth ridges. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_FacialRidges_broad",
+  "put": "Textures/UI/Icons/Genes/RSW_FacialRidges_broad.png"
+ },
+ {
+  "id": "rsw_facialridges_bumpy",
+  "thing": "the gene sign of FacialRidges bumpy",
+  "draw": "A bald brow from the front with two rows of small hard bumps. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_FacialRidges_bumpy",
+  "put": "Textures/UI/Icons/Genes/RSW_FacialRidges_bumpy.png"
+ },
+ {
+  "id": "rsw_furskin_shortfur",
+  "thing": "the gene sign of Furskin shortfur",
+  "draw": "A round patch of short dense sand-coloured fur. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_Furskin_shortfur",
+  "put": "Textures/UI/Icons/Genes/RSW_Furskin_shortfur.png"
+ },
+ {
+  "id": "rsw_rakatanhair",
+  "thing": "the gene sign of RakatanHair",
+  "draw": "The top of a tall domed grey-brown amphibian head with one long narrow crest of black hair. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_RakatanHair",
+  "put": "Textures/UI/Icons/Genes/RSW_RakatanHair.png"
+ },
+ {
+  "id": "rsw_statgene_compliant",
+  "thing": "the gene sign of statgene compliant",
+  "draw": "Two open empty hands held out low, palms up. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_statgene_compliant",
+  "put": "Textures/UI/Icons/Genes/RSW_statgene_compliant.png"
+ },
+ {
+  "id": "rsw_statgene_senses",
+  "thing": "the gene sign of statgene senses",
+  "draw": "An eye, an ear and a nose set close together as one shape. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_statgene_senses",
+  "put": "Textures/UI/Icons/Genes/RSW_statgene_senses.png"
+ },
+ {
+  "id": "rsw_head_devolvednomad_pot",
+  "thing": "the gene sign of Head DevolvedNomad Pot",
+  "draw": "A blunt, heavy-jawed bald head in side view, as round and plain as a clay pot. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_Head_DevolvedNomad_Pot",
+  "put": "Textures/UI/Icons/Genes/RSW_Head_DevolvedNomad_Pot.png"
+ },
+ {
+  "id": "rsw_head_devolvednomad_ridged",
+  "thing": "the gene sign of Head DevolvedNomad Ridged",
+  "draw": "A heavy-jawed bald head in side view with a hard ridge from brow to nape. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_Head_DevolvedNomad_Ridged",
+  "put": "Textures/UI/Icons/Genes/RSW_Head_DevolvedNomad_Ridged.png"
+ },
+ {
+  "id": "rsw_anzatihemogenic",
+  "thing": "the gene sign of AnzatiHemogenic",
+  "draw": "A dark red drop with a thin pale curl of living glow inside it. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_AnzatiHemogenic",
+  "put": "Textures/UI/Icons/Genes/RSW_AnzatiHemogenic.png"
+ },
+ {
+  "id": "rsw_anzatihemogendrain",
+  "thing": "the gene sign of AnzatiHemogenDrain",
+  "draw": "An hourglass whose sand is dark red and nearly gone. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_AnzatiHemogenDrain",
+  "put": "Textures/UI/Icons/Genes/RSW_AnzatiHemogenDrain.png"
+ },
+ {
+  "id": "rsw_anzatibloodfeeder",
+  "thing": "the gene sign of AnzatiBloodfeeder",
+  "draw": "Two thin curled flesh feelers that reach out of the cheeks beside a closed mouth. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_AnzatiBloodfeeder",
+  "put": "Textures/UI/Icons/Genes/RSW_AnzatiBloodfeeder.png"
+ },
+ {
+  "id": "rsw_anzaticoagulate",
+  "thing": "the gene sign of AnzatiCoagulate",
+  "draw": "A dark red drop closed by a small stitched seam. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_AnzatiCoagulate",
+  "put": "Textures/UI/Icons/Genes/RSW_AnzatiCoagulate.png"
+ },
+ {
+  "id": "rsw_anzatideathrest",
+  "thing": "the gene sign of AnzatiDeathrest",
+  "draw": "A pale long-haired figure that sleeps upright with crossed arms in a narrow dark stone niche. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_AnzatiDeathrest",
+  "put": "Textures/UI/Icons/Genes/RSW_AnzatiDeathrest.png"
+ },
+ {
+  "id": "rsw_rimmandrakeanzati",
+  "thing": "the sign of the xenotype RimMandrakeAnzati",
+  "draw": "A pale smooth narrow face from the front with long black hair and two small folds in the cheeks. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_RimMandrakeAnzati",
+  "put": "Textures/UI/RSW_RimMandrakeAnzati.png"
+ },
+ {
+  "id": "rsw_rimmandrakeechani",
+  "thing": "the sign of the xenotype RimMandrakeEchani",
+  "draw": "A calm pale face from the front with silver-white hair drawn back and silver eyes. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_RimMandrakeEchani",
+  "put": "Textures/UI/RSW_RimMandrakeEchani.png"
+ },
+ {
+  "id": "rsw_rimmandrakenagai",
+  "thing": "the sign of the xenotype RimMandrakeNagai",
+  "draw": "A very thin chalk-white face from the front with a wild mane of blue-black hair and dark eyes. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RSW_RimMandrakeNagai",
+  "put": "Textures/UI/RSW_RimMandrakeNagai.png"
+ },
+ {
+  "id": "rut_firecaller",
+  "thing": "the sign of the xenotype FireCaller",
+  "draw": "A red-skinned horned face from the front with a curl of flame that leaves its mouth, ash-grey stripes on its brow. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_FireCaller",
+  "put": "Textures/UI/RUT_FireCaller.png"
+ },
+ {
+  "id": "rm_thozziks",
+  "thing": "the sign of the faction Thozziks",
+  "draw": "A segmented armoured insect head from the front with two broad jaws, a pale mushroom cap on its brow. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RM_Thozziks",
+  "put": "Textures/UI/RM_Thozziks.png"
+ },
+ {
+  "id": "rut_horrors",
+  "thing": "the sign of the faction Horrors",
+  "draw": "A long eyeless head with a ring of thorn-like teeth that comes out of a split ice crystal. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_Horrors",
+  "put": "Textures/UI/RUT_Horrors.png"
+ },
+ {
+  "id": "rut_tribestrucebound",
+  "thing": "the sign of the faction TribesTruceBound",
+  "draw": "A tall staff with a cloth-wrapped horned skull and a small bunch of burnt grass, two open hands painted on the cloth. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_TribesTruceBound",
+  "put": "Textures/UI/RUT_TribesTruceBound.png"
+ },
+ {
+  "id": "rm_refurbishyard",
+  "thing": "the sign of the world place RefurbishYard",
+  "draw": "A crane hook over a heap of scrap with a white cloth tied to the hook. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RM_RefurbishYard",
+  "put": "Textures/UI/RM_RefurbishYard.png"
+ },
+ {
+  "id": "rut_armorercovert",
+  "thing": "the sign of the world place ArmorerCovert",
+  "draw": "A horned forge helmet in front of a broken ring-shaped space platform. A small sign for a button of the game: one bold shape, painted like a real thing in warm bone white, sand and one accent colour, light enough to stand out from a dark button, matte, worn, serious, never a cartoon.",
+  "kind": "icon",
+  "def": "RUT_ArmorerCovert",
+  "put": "Textures/UI/RUT_ArmorerCovert.png"
+ },
+ {
+  "id": "rm_shippart_conduitloom",
+  "thing": "a bundle of ship cable pulled out whole",
+  "draw": "A thick loom of many parallel power and data cables in dull red, black and grey, bound every hand-width with metal clamps, bent into one loose U, frayed plugs at both ends.",
+  "kind": "thing",
+  "cells": 1.3,
+  "def": "RM_ShipPart_ConduitLoom",
+  "put": "Textures/Things/RM_ShipPart_ConduitLoom.png"
+ },
+ {
+  "id": "rm_shippart_thrusterliner",
+  "thing": "a ceramic liner of a ship thruster",
+  "draw": "A large open cone of white-grey heat tiles in a steel ring, clean and unburnt inside, stood on its wide end.",
+  "kind": "thing",
+  "cells": 1.3,
+  "def": "RM_ShipPart_ThrusterLiner",
+  "put": "Textures/Things/RM_ShipPart_ThrusterLiner.png"
+ },
+ {
+  "id": "rm_shippart_sealgaskets",
+  "thing": "a crate of ship hull seals",
+  "draw": "A low open metal crate packed with thick black rubber rings of several sizes, one ring hangs over its edge.",
+  "kind": "thing",
+  "cells": 1.3,
+  "def": "RM_ShipPart_SealGaskets",
+  "put": "Textures/Things/RM_ShipPart_SealGaskets.png"
+ },
+ {
+  "id": "rm_shippart_bridgeconsole",
+  "thing": "the bridge console of a rescue ship",
+  "draw": "A whole curved command console torn from its floor: a broad sloped desk of pale grey metal with rows of keys, two dark screens, a torn cable tail behind it.",
+  "kind": "building",
+  "cells": 1.3,
+  "def": "RM_ShipPart_BridgeConsole",
+  "put": "Textures/Things/RM_ShipPart_BridgeConsole.png"
+ },
+ {
+  "id": "rm_shippart_fieldlattice",
+  "thing": "a foreign gravity-field lattice",
+  "draw": "An open cage of thin dark bars in a six-sided pattern round a dull violet crystal rod, cut mounting feet below.",
+  "kind": "thing",
+  "cells": 1.3,
+  "def": "RM_ShipPart_FieldLattice",
+  "put": "Textures/Things/RM_ShipPart_FieldLattice.png"
+ },
+ {
+  "id": "rm_shippart_rescueberth",
+  "thing": "a fold-out rescue bunk with life support",
+  "draw": "A narrow padded bunk in a white steel shell with a clear half lid, orange straps, a small tank and mask at its head end.",
+  "kind": "building",
+  "cells": 1.3,
+  "def": "RM_ShipPart_RescueBerth",
+  "put": "Textures/Things/RM_ShipPart_RescueBerth.png"
+ },
+ {
+  "id": "rm_hagglermodule",
+  "thing": "a trade module for a protocol droid",
+  "draw": "A palm-sized flat brass-gold module with a round speaker grille, a row of small gold contacts and an etched pair of scales.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RM_HagglerModule",
+  "put": "Textures/Things/RM_HagglerModule.png"
+ },
+ {
+  "id": "rm_manifestdecoder",
+  "thing": "a registry module for a protocol droid",
+  "draw": "A palm-sized flat steel module with a narrow slot, a spool of thin punched metal tape that sticks out, and gold contacts along one edge.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RM_ManifestDecoder",
+  "put": "Textures/Things/RM_ManifestDecoder.png"
+ },
+ {
+  "id": "rm_transponderscanner",
+  "thing": "a scanner module for a protocol droid",
+  "draw": "A palm-sized module with a small round dish antenna on top, a dull green lens beside it and gold contacts along one edge.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RM_TransponderScanner",
+  "put": "Textures/Things/RM_TransponderScanner.png"
+ },
+ {
+  "id": "rm_pricealmanac",
+  "thing": "a market-record module for a protocol droid",
+  "draw": "A palm-sized thick module like a small metal book, its layers of thin data plates showing at the open side, gold contacts at the spine.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RM_PriceAlmanac",
+  "put": "Textures/Things/RM_PriceAlmanac.png"
+ },
+ {
+  "id": "rm_acousticsounder",
+  "thing": "a heavy sound transducer bolted through a ship hull, 3 by 3 cells",
+  "draw": "A massive round drum of dark steel, seen from above at the game angle: a ribbed black cone membrane in a thick bolted ring, four heavy springs and thick cables around it, square base plate with worn yellow edges.",
+  "kind": "building",
+  "cells": 2.65,
+  "def": "RM_AcousticSounder",
+  "put": "Textures/Things/RM_AcousticSounder.png"
+ },
+ {
+  "id": "rm_returncombbusbar",
+  "thing": "a slab of black electrical conductor that runs through ice",
+  "draw": "One heavy square block of matte black conductor flush in broken blue-white ice, its top polished, a faint copper line along the middle, frost at its edge.",
+  "kind": "building",
+  "cells": 1,
+  "def": "RM_ReturnCombBusbar",
+  "put": "Textures/Things/RM_ReturnCombBusbar.png"
+ },
+ {
+  "id": "rm_returncombstud",
+  "thing": "a test stud in a frozen junction",
+  "draw": "A short thick black metal stud with a small cloudy glass cap in a brass ring, set in a square black plate with a frost rim.",
+  "kind": "building",
+  "cells": 1,
+  "def": "RM_ReturnCombStud",
+  "put": "Textures/Things/RM_ReturnCombStud.png"
+ },
+ {
+  "id": "rm_ancientfreezingvent",
+  "thing": "a huge ancient duct in the ground, 7 by 7 cells",
+  "draw": "A massive round duct mouth of ancient dark metal set in a broken concrete collar, seen from above at the game angle: a thick ribbed lip, heavy curved blades half open, a black depth in the middle, thick white frost and icicles on its lip and pale cold mist low inside it.",
+  "kind": "building",
+  "cells": 7,
+  "def": "RM_AncientFreezingVent",
+  "put": "Textures/Things/RM_AncientFreezingVent.png"
+ },
+ {
+  "id": "rm_ancientgraypallvent",
+  "thing": "a huge ancient duct in the ground, 7 by 7 cells",
+  "draw": "A massive round duct mouth of ancient dark metal set in a broken concrete collar, seen from above at the game angle: a thick ribbed lip, heavy curved blades half open, a black depth in the middle, grey soot thick on its lip and a flat pall of dark grey smoke low inside it.",
+  "kind": "building",
+  "cells": 7,
+  "def": "RM_AncientGrayPallVent",
+  "put": "Textures/Things/RM_AncientGrayPallVent.png"
+ },
+ {
+  "id": "rm_ancientbloodrainvent",
+  "thing": "a huge ancient duct in the ground, 7 by 7 cells",
+  "draw": "A massive round duct mouth of ancient dark metal set in a broken concrete collar, seen from above at the game angle: a thick ribbed lip, heavy curved blades half open, a black depth in the middle, dark red crusts and streaks on its lip and a dull red haze low inside it.",
+  "kind": "building",
+  "cells": 7,
+  "def": "RM_AncientBloodRainVent",
+  "put": "Textures/Things/RM_AncientBloodRainVent.png"
+ },
+ {
+  "id": "rm_smokegoggles",
+  "thing": "close-fitting goggles against smoke",
+  "draw": "A pair of close-fitting goggles that lies flat: two round dark glass lenses in thick rubber cups, brass rims, a worn leather strap.",
+  "kind": "thing",
+  "cells": 0.8,
+  "def": "RM_SmokeGoggles",
+  "put": "Textures/Things/RM_SmokeGoggles.png"
+ },
+ {
+  "id": "rm_windsock",
+  "thing": "a windsock on a pole",
+  "draw": "A thin tall wooden pole in a small stone foot with a long faded orange and sand striped cloth sleeve that hangs half full from an iron ring at its top.",
+  "kind": "building",
+  "cells": 1,
+  "def": "RM_Windsock",
+  "put": "Textures/Things/RM_Windsock.png"
+ },
+ {
+  "id": "rm_windvane",
+  "thing": "a wind vane on a post",
+  "draw": "A short iron post on a stone foot that bears a beaten metal arrow with a broad fin tail, made of scrap plate.",
+  "kind": "building",
+  "cells": 1,
+  "def": "RM_WindVane",
+  "put": "Textures/Things/RM_WindVane.png"
+ },
+ {
+  "id": "rm_gasfan",
+  "thing": "a powerful floor fan",
+  "draw": "A heavy square steel fan housing on two feet, a big round grille with four broad dark blades, a motor hump behind it, dust in the grille.",
+  "kind": "building",
+  "cells": 1,
+  "def": "RM_GasFan",
+  "put": "Textures/Things/RM_GasFan.png"
+ },
+ {
+  "id": "rm_chimney",
+  "thing": "a flue for a room",
+  "draw": "A square stubby chimney of rough stone and clay with a dark open top, black soot round its mouth.",
+  "kind": "building",
+  "cells": 1,
+  "def": "RM_Chimney",
+  "put": "Textures/Things/RM_Chimney.png"
+ },
+ {
+  "id": "rm_chancechute",
+  "thing": "a gambling house winch over a shaft, 2 by 2 cells",
+  "draw": "A wooden and steel winch frame over a square black shaft: a big cable drum, a basket on a hook, gaudy chipped red and gold paint, a small bell, coins nailed along its beam.",
+  "kind": "building",
+  "cells": 3,
+  "def": "RM_ChanceChute",
+  "put": "Textures/Things/RM_ChanceChute.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_hoistframe",
+  "thing": "a ruined hoist frame over a way down, 2 by 2 cells",
+  "draw": "A leaning old head-frame of rusted steel beams over a dark hole: a seized winch drum, a cable through a big wheel at the top, an empty cradle that hangs crooked.",
+  "kind": "building",
+  "cells": 3,
+  "def": "RM_HoistFrame",
+  "put": "Textures/Things/RM_HoistFrame.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_keelhoist",
+  "thing": "a ship winch with cable and cradle, 2 by 2 cells",
+  "draw": "A strong clean ship winch on a square steel frame: a thick cable drum, a short crane arm with a wheel, a flat cargo cradle that hangs on four chains, worn yellow warning edges.",
+  "kind": "building",
+  "cells": 3,
+  "def": "RM_KeelHoist",
+  "put": "Textures/Things/RM_KeelHoist.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rm_sealedpit",
+  "thing": "a prison shaft under a grate, 3 by 3 cells",
+  "draw": "A round stone-lined pit closed by a heavy rusted iron grate with a chained lock, deep black below the bars, worn boards and scratches round its edge.",
+  "kind": "building",
+  "cells": 3,
+  "def": "RM_SealedPit",
+  "put": "Textures/Things/RM_SealedPit.png"
+ },
+ {
+  "id": "rm_mineshaft",
+  "thing": "a timbered mine shaft with a hoist, 3 by 3 cells",
+  "draw": "A square shaft lined with thick old timbers, a wooden tripod with a rope wheel and an ore bucket over it, a ladder that goes down into the dark, broken rock heaped at two sides.",
+  "kind": "building",
+  "cells": 3,
+  "def": "RM_MineShaft",
+  "put": "Textures/Things/RM_MineShaft.png"
+ },
+ {
+  "id": "rsw_carbonitencreampie",
+  "thing": "a cold cream pie with a hard grey top",
+  "draw": "A round glossy pie on a small steel plate, one slice cut out: smooth hard slate-grey top like cast metal, white cream and dark red fruit inside, a light frost.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_CarboniteNCreamPie",
+  "put": "Textures/Things/RSW_CarboniteNCreamPie.png"
+ },
+ {
+  "id": "rsw_pickledmynock",
+  "thing": "a jar of pickled mynock meat",
+  "draw": "A squat clear jar with a clamp lid, full of dark grey-purple leathery strips in cloudy yellow brine.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_PickledMynock",
+  "put": "Textures/Things/RSW_PickledMynock.png"
+ },
+ {
+  "id": "rsw_brinedcoodlerroe",
+  "thing": "a jar of fish roe that rests in brine",
+  "draw": "A squat clear jar with a cloth lid, half full of large pale orange roe under clear brine, frost on its shoulder.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_BrinedCoodlerRoe",
+  "put": "Textures/Things/RSW_BrinedCoodlerRoe.png"
+ },
+ {
+  "id": "rsw_pickledcoodlerroe",
+  "thing": "a jar of ripe pickled fish roe",
+  "draw": "A squat clear jar with an open clamp lid, heaped full of large shining deep red-orange roe, a small wooden spoon in it.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_PickledCoodlerRoe",
+  "put": "Textures/Things/RSW_PickledCoodlerRoe.png"
+ },
+ {
+  "id": "rsw_nerfjerky",
+  "thing": "a bundle of dried meat strips",
+  "draw": "Six long dark red-brown strips of dried meat with sand-pale salt on them, tied in the middle with rough string.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_NerfJerky",
+  "put": "Textures/Things/RSW_NerfJerky.png"
+ },
+ {
+  "id": "rsw_taozinbrine",
+  "thing": "a fine flask of rare brine",
+  "draw": "A narrow stone-glass flask with a waxed stopper, filled with milky pale gold liquid with a soft pearly swirl, a small pale grub at its bottom.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_TaozinBrine",
+  "put": "Textures/Things/RSW_TaozinBrine.png"
+ },
+ {
+  "id": "rm_mealdeepfire",
+  "thing": "a fine dish with a glowing pigment",
+  "draw": "A shallow dark clay bowl of neat meat slices and roots with one thick spoonful of deep glowing blue-violet powder sauce over it.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RM_MealDeepfire",
+  "put": "Textures/Things/RM_MealDeepfire.png"
+ },
+ {
+  "id": "rut_antiquity_urn",
+  "thing": "an ancient glazed urn dense with pattern",
+  "draw": "A round-bellied tall urn with a narrow neck, deep blue-green glaze, every hand of it covered by fine bands of angular pattern in cream and rust, one chip at its lip.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RUT_Antiquity_Urn",
+  "put": "Textures/Things/RUT_Antiquity_Urn.png"
+ },
+ {
+  "id": "rut_antiquity_stele",
+  "thing": "an ancient carved boundary stone",
+  "draw": "A narrow four-sided standing stone as high as a man, broken at one corner, every face carved with rows of worn angular signs and one large ring at the top, dust in the cuts.",
+  "kind": "building",
+  "cells": 1.4,
+  "def": "RUT_Antiquity_Stele",
+  "put": "Textures/Things/RUT_Antiquity_Stele.png"
+ },
+ {
+  "id": "rut_antiquity_gravegood",
+  "thing": "a small ancient thing buried with someone",
+  "draw": "A small worn bronze comb and a clay bead string laid on a square of rotted cloth, a tiny carved face on the comb.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RUT_Antiquity_Gravegood",
+  "put": "Textures/Things/RUT_Antiquity_Gravegood.png"
+ },
+ {
+  "id": "rut_rakatancommandcodes",
+  "thing": "an alien military data core",
+  "draw": "A tall narrow five-sided data core of black metal and dull red crystal, rows of sharp angular Rakatan-like notches along its edges, one deep glowing red line down its middle.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RUT_RakatanCommandCodes",
+  "put": "Textures/Things/RUT_RakatanCommandCodes.png"
+ },
+ {
+  "id": "rut_stasisheldprovisions",
+  "thing": "ancient alien ration packs",
+  "draw": "Three flat bronze-coloured foil packs with a sharp angular embossed seal, stacked askew, one torn open to show a dark red pressed cake, perfectly fresh.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RUT_StasisHeldProvisions",
+  "put": "Textures/Things/RUT_StasisHeldProvisions.png"
+ },
+ {
+  "id": "rut_foundrypatterncore",
+  "thing": "a sealed company data core",
+  "draw": "A heavy brick of dark blue-grey metal with rounded edges, a carrying handle, a sealed round port with a dull blue glow and rows of fine cooling fins.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RUT_FoundryPatternCore",
+  "put": "Textures/Things/RUT_FoundryPatternCore.png"
+ },
+ {
+  "id": "rsw_dw_repairbench",
+  "thing": "a workbench for the repair of droids, 3 by 2 cells",
+  "draw": "A wide heavy steel workbench: a droid arm clamped in a vice, a hanging tool rail, a jointed work lamp that is dark, drawers full of parts, an oil-stained top with a round droid head on it.",
+  "kind": "building",
+  "cells": 5,
+  "def": "RSW_DW_RepairBench",
+  "put": "Textures/Things/RSW_DW_RepairBench.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rut_cathedraldescent_linehousing",
+  "thing": "an armoured housing round an old machine line",
+  "draw": "A square block of thick rust-brown plates, rivet on rivet, a round pipe that goes in at the left and out at the right.",
+  "kind": "building",
+  "cells": 1,
+  "def": "RUT_CathedralDescent_LineHousing",
+  "put": "Textures/Things/RUT_CathedralDescent_LineHousing.png"
+ },
+ {
+  "id": "rut_cathedraldescent_linecarriage",
+  "thing": "a stopped carriage of an old machine line",
+  "draw": "A small heavy rusted overhead carriage with four wheels that stands on a rail piece, two big empty hooks lowered in front.",
+  "kind": "building",
+  "cells": 2,
+  "def": "RUT_CathedralDescent_LineCarriage",
+  "put": "Textures/Things/RUT_CathedralDescent_LineCarriage.png"
+ },
+ {
+  "id": "rut_cathedraldescent_terminus",
+  "thing": "a dead relay mast",
+  "draw": "A short thick relay mast bolted to a round base: a bent dish at its top, a cold dark housing half way up, cut cables that lie at its foot.",
+  "kind": "building",
+  "cells": 2,
+  "def": "RUT_CathedralDescent_Terminus",
+  "put": "Textures/Things/RUT_CathedralDescent_Terminus.png"
+ },
+ {
+  "id": "rm_radioactivebarrel",
+  "thing": "a leaking barrel of nuclear waste",
+  "draw": "A dented rusted steel drum with faded yellow bands, its lid sprung, thick glowing yellow-green sludge that runs down one side.",
+  "kind": "building",
+  "cells": 1,
+  "def": "RM_RadioactiveBarrel",
+  "put": "Textures/Things/RM_RadioactiveBarrel.png"
+ },
+ {
+  "id": "rut_statuesmall",
+  "thing": "a small votive stone",
+  "draw": "A knee-high stone figure of a hooded robed Jawa with cupped hands and two round deep eye holes. Carved from one block of pale stone, painted in plain light neutral grey because the game dyes it, hooded and robed like a Jawa, chisel marks, worn edges. ",
+  "kind": "building",
+  "cells": 1,
+  "def": "RUT_StatueSmall",
+  "put": "Textures/Things/RUT_StatueSmall.png"
+ },
+ {
+  "id": "rut_statue",
+  "thing": "a person-sized statue of a hooded god",
+  "draw": "A hooded robed Jawa god that stands on a round base, one hand raised, the other holds a gear, two round deep eye holes. Carved from one block of pale stone, painted in plain light neutral grey because the game dyes it, hooded and robed like a Jawa, chisel marks, worn edges. ",
+  "kind": "building",
+  "cells": 3,
+  "def": "RUT_Statue",
+  "put": "Textures/Things/RUT_Statue.png"
+ },
+ {
+  "id": "rut_statuegrand",
+  "thing": "a huge temple statue",
+  "draw": "A huge seated hooded Jawa god on a square stepped base, a gear-shaped halo behind the hood, both hands on its knees, two round deep eye holes. Carved from one block of pale stone, painted in plain light neutral grey because the game dyes it, hooded and robed like a Jawa, chisel marks, worn edges. ",
+  "kind": "building",
+  "cells": 4,
+  "def": "RUT_StatueGrand",
+  "put": "Textures/Things/RUT_StatueGrand.png"
+ },
+ {
+  "id": "rut_statuegrand_shkaar",
+  "thing": "a burning idol, 2 by 2 cells",
+  "draw": "A huge hooded robed god with both palms cupped upward under a sun disc whose top is an open fire bowl, black soot on the rim, no flame. Carved from one block of pale stone, painted in plain light neutral grey because the game dyes it, hooded and robed like a Jawa, chisel marks, worn edges. ",
+  "kind": "building",
+  "cells": 4,
+  "def": "RUT_StatueGrand_Shkaar",
+  "put": "Textures/Things/RUT_StatueGrand_Shkaar.png"
+ },
+ {
+  "id": "rsw_ancientstasislocker",
+  "thing": "an ancient stasis locker brought back to life",
+  "draw": "A tall ancient locker of dark bronze-black metal with heavy rounded edges: a thick glass door with a still pale blue glow and faint floating packets behind it, ringed coils along both sides, whole and clean. One cell wide, taller than a man.",
+  "kind": "building",
+  "cells": 2,
+  "def": "RSW_AncientStasisLocker",
+  "put": "Textures/Things/RSW_AncientStasisLocker.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rsw_stasislocker_kludged",
+  "thing": "an ancient stasis locker patched with wire",
+  "draw": "A tall ancient locker of dark bronze-black metal with heavy rounded edges, dented: a cracked glass door with a weak uneven blue glow, ringed coils along both sides bound with bright copper wire and tape, a bolted scrap plate. One cell wide, taller than a man.",
+  "kind": "building",
+  "cells": 2,
+  "def": "RSW_StasisLocker_Kludged",
+  "put": "Textures/Things/RSW_StasisLocker_Kludged.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rsw_rationsealer",
+  "thing": "a machine that seals food into metal tins, 2 cells wide",
+  "draw": "A sturdy galley machine of worn cream and grey metal: a round press head over a turntable with open tins, a feed hopper on the left, a stack of sealed tins on the right.",
+  "kind": "building",
+  "cells": 2,
+  "def": "RSW_RationSealer",
+  "put": "Textures/Things/RSW_RationSealer.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
+ },
+ {
+  "id": "rsw_rationtin_meat",
+  "thing": "sealed ration tins of meat",
+  "draw": "Three low round grey metal ration tins, two side by side and one on top, each with a pressed ring lid and one plain dull red band round its side, one small dent.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_RationTin_Meat",
+  "put": "Textures/Things/RSW_RationTin_Meat.png"
+ },
+ {
+  "id": "rsw_rationtin_produce",
+  "thing": "sealed ration tins of produce",
+  "draw": "Three low round grey metal ration tins, two side by side and one on top, each with a pressed ring lid and one plain dull green band round its side, one small dent.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_RationTin_Produce",
+  "put": "Textures/Things/RSW_RationTin_Produce.png"
+ },
+ {
+  "id": "rsw_rationtin_fruit",
+  "thing": "sealed ration tins of fruit",
+  "draw": "Three low round grey metal ration tins, two side by side and one on top, each with a pressed ring lid and one plain dull violet band round its side, one small dent.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_RationTin_Fruit",
+  "put": "Textures/Things/RSW_RationTin_Fruit.png"
+ },
+ {
+  "id": "rsw_rationtin_eggs",
+  "thing": "sealed ration tins of eggs",
+  "draw": "Three low round grey metal ration tins, two side by side and one on top, each with a pressed ring lid and one plain pale yellow band round its side, one small dent.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_RationTin_Eggs",
+  "put": "Textures/Things/RSW_RationTin_Eggs.png"
+ },
+ {
+  "id": "rsw_rationtin_fish",
+  "thing": "sealed ration tins of fish",
+  "draw": "Three low round grey metal ration tins, two side by side and one on top, each with a pressed ring lid and one plain dull blue band round its side, one small dent.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_RationTin_Fish",
+  "put": "Textures/Things/RSW_RationTin_Fish.png"
+ },
+ {
+  "id": "rsw_stasisshimmer",
+  "thing": "a soft shimmer of a stasis field",
+  "draw": "A faint pale blue upright oval veil of still light with a few hanging motes, brighter at its rim, soft edges that fade out to nothing.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_StasisShimmer",
+  "put": "Textures/Things/RSW_StasisShimmer.png"
+ },
+ {
+  "id": "rsw_frostup",
+  "thing": "a puff of rising frost",
+  "draw": "A small soft white puff of cold frost mist with fine ice glitter, thicker below, edges that fade out to nothing.",
+  "kind": "thing",
+  "cells": 1,
+  "def": "RSW_FrostUp",
+  "put": "Textures/Things/RSW_FrostUp.png"
+ },
+ {
+  "id": "rsw_blixus_swimming",
+  "thing": "the blixus, a half-shelled lagoon hunter of Star Wars, as it swims, 6 cells, all three views",
+  "draw": "The blixus swims at the surface. Realistic animal, wet horseshoe-crab shell and ringed earthworm flesh: a low broad half shell of overlapping teal-blue plates with pale veins, two small amber eyes under the shell brim, exactly five long flesh-pink ringed tentacles that turn grey and thorny toward the tip and end in a flat pink sucker pad. Its six legs are folded away under the shell and out of sight. All five tentacles stream back past the shell in long loose separate waves. No water, no foam, no ripples in the picture.",
+  "kind": "animal",
+  "cells": 6,
+  "def": "RSW_Blixus_Swimming",
+  "put": "Textures/Things/RSW_Blixus_Swimming.png",
+  "facings": [
+   "east",
+   "south",
+   "north"
+  ]
+ },
+ {
+  "id": "rsw_blixus_walking",
+  "thing": "the blixus, a half-shelled lagoon hunter of Star Wars, on land, 6 cells, all three views",
+  "draw": "The blixus walks. Realistic animal, wet horseshoe-crab shell and ringed earthworm flesh: a low broad half shell of overlapping teal-blue plates with pale veins, soft pinkish-tan flesh below it with a wide slit mouth, two small amber eyes under the shell brim, six stiff blade-like blue-grey legs with rust-orange joints, exactly five long flesh-pink ringed tentacles that turn grey and thorny toward the tip and end in a flat pink sucker pad, raised in separate loops.",
+  "kind": "animal",
+  "cells": 6,
+  "def": "RSW_Blixus_Walking",
+  "put": "Textures/Things/RSW_Blixus_Walking.png",
+  "facings": [
+   "east",
+   "south",
+   "north"
+  ]
+ }
+]

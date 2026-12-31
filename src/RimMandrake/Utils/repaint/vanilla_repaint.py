@@ -11,10 +11,11 @@ The user, Dec 30 2026: "We will absolutely be repainting all of vanilla for our 
     vanilla_repaint.py look OUT.png [THING..]     passed things on one sheet, the game's picture beside ours, in the colour of a material
 
 A FAMILY is one picture path of the game with all its pictures: the sides of a bench, the three sizes of a stack. A guide SHEET holds one to six
-pictures of the game, each in its own place of a grid; the painter paints over them, so the outline, the size and the parts stay and the game's
-tint masks still fit. Three sides painted at once by one hand agree in colour and parts, and one drawing gives up to six pictures.
+pictures of the game (twelve small signs), each in its own place of a grid; the painter paints over them, so the outline, the size and the parts stay
+and the game's tint masks still fit. Three sides painted at once by one hand agree in colour and parts, and one drawing gives up to twelve pictures.
 `judge` cuts the sheet, lays each picture back on the place of the game's own, and has picture_judge.py (never the painter) compare them.
 Passed pictures lie in <work>/passed/<the game's texture path>.png with the game's mask beside them. NOTHING is installed: no mod reads that folder.
+Page: design/specs/2026-12-30-vanilla-repaint/boundary.md.
 
 Left out: doors (his decision of Dec 30 2026 is open), walls and all that joins (linked atlases), living beasts ("No vanilla beasts in Utinni
 scenario"), clothes (done: Utils/clothes), effects, marks on the floor, and each path that one of our mods already ships.
@@ -91,16 +92,21 @@ def read_game() -> list[dict]:
                      tcat=[x.text for x in d.findall("thingCategories/li")],
                      pics=[dict(key=k, file=idx[k], mask=idx[mask_of[k]] if k in mask_of else None) for k in pics if k not in mask_of.values()])
     more(fams, census, idx, ours, txt)
+    signs(fams, idx, ours)
     return list(fams.values())
 
 
+ICONS = {"GeneDef": ["iconPath"], "XenotypeDef": ["iconPath"], "AbilityDef": ["iconPath"], "WorldObjectDef": ["expandingIconTexture"], "FactionDef": ["factionIconPath"]}
+SIGNS = re.compile(r"ui/(commands|designators|icons/(rituals|workmode|animal|colonistbar|hostilityresponse|medical|thingcategories|trainables|learning|drugpolicy|animaltrainingicons|pregnancyapproaches)|"
+                   r"buttons/mainbuttons)/|world/worldobjects/")
+NO_SIGN = re.compile(r"_m$|carried(pawn|thing)$|selectshelf$|_bottom$|_top$|atlas|line|ring|path|/sky|orbit|debris|_mask", re.I)
 REAL_FAITHS = re.compile(r"Christian|Islamic|Buddhist|Hindu", re.I)
 NO_GROUND = re.compile(r"Ramp|/Marsh$|Lava|Flesh|GrayFloor|Underwall|MindbendCarpet", re.I)       # water and lava move by a shader of their own
 
 
 def more(fams: dict, census, idx: dict, ours: set, txt) -> None:
     """What is no ThingDef: the machines of the Forgotten Arsenal ("Mechanoids are absolutely ON"), the looks of furniture, the floors and grounds."""
-    defs = census.load_defs({"ThingDef", "ThingStyleDef", "StyleCategoryDef", "TerrainDef", "PawnKindDef"})
+    defs = census.load_defs({"ThingDef", "ThingStyleDef", "StyleCategoryDef", "TerrainDef", "PawnKindDef", "HairDef", "BeardDef", *ICONS})
     things = {txt(d, "defName"): d for _, d in defs if d.tag == "ThingDef"}
     style_of = {txt(li, "styleDef"): (txt(li, "thingDef"), txt(d, "label")) for _, d in defs if d.tag == "StyleCategoryDef" for li in d.findall("thingDefStyles/li")}
 
@@ -117,9 +123,19 @@ def more(fams: dict, census, idx: dict, ours: set, txt) -> None:
 
     for pack, d in defs:
         nums = lambda e, t: [float(v) for v in re.findall(r"[\d.]+", txt(e, t))]
-        if d.tag == "PawnKindDef":
+        if d.tag in ("HairDef", "BeardDef"):
+            if txt(d, "texPath"):
+                add(txt(d, "texPath"), txt(d, "defName"), "Hair", pack, "%s \"%s\"" % ("a hair style called" if d.tag == "HairDef" else "a beard called", txt(d, "label")), "", [1.5, 1.5], stuff=True, gc="Graphic_Multi")
+        elif d.tag in ICONS:
+            for t in ICONS[d.tag]:
+                if txt(d, t) and not REAL_FAITHS.search(txt(d, t)):
+                    add(txt(d, t), txt(d, "defName"), "Icon", pack, "the sign of %s" % (txt(d, "label") or txt(d, "defName")), txt(d, "description"), [1.0, 1.0], stuff=d.tag in ("WorldObjectDef", "FactionDef"))
+        elif d.tag == "PawnKindDef":
             for li in d.findall("lifeStages/li"):
                 p, race = txt(li, "bodyGraphicData/texPath"), things.get(txt(d, "race"))
+                if race is not None and "/Animal/" not in p and "/Humanlike/" not in p and not ("/Mechanoid/" in p or "/Drone/" in p) and p:
+                    ds = nums(li, "bodyGraphicData/drawSize") or [1.0]
+                    add(p, txt(d, "defName"), "Entity", pack, txt(d, "label") or txt(d, "defName"), txt(race, "description"), [ds[0], ds[-1]], gc="Graphic_Multi")
                 if "/Mechanoid/" in p or "/Drone/" in p:
                     ds = nums(li, "bodyGraphicData/drawSize") or [1.0]
                     old = p.endswith("Ancient") or (p + "Clean_south").lower() in idx
@@ -140,13 +156,25 @@ def more(fams: dict, census, idx: dict, ours: set, txt) -> None:
                 colours=[[round(v * 255) if max(c) <= 1 else round(v) for v in c]] if len(c) == 3 else [])
 
 
+KINDS = {"Machine": 1, "ground": 2, "Hair": 2, "Icon": 4, "Style": 5, "Entity": 5, "Donor": 1}
+
+
+def signs(fams: dict, idx: dict, ours: set) -> None:
+    """The pictures of the game's buttons and of its map of the planet: the code names them by their path, no def does."""
+    for k in sorted(idx):
+        if SIGNS.match(k) and k not in fams and not NO_SIGN.search(k):
+            from_, name = "the planet map" if k.startswith("world/") else "a button", re.sub(r"(?<=[a-z])(?=[A-Z])|_", " ", Path(idx[k]).stem)
+            fams[k] = dict(path=k, names=[Path(idx[k]).stem], pack="Core", stuff=False, colours=[], ours=k in ours, plant=False, apparel=False, link="", weapon=False, label='the sign of %s "%s"' % (from_, name),
+                           desc="", cat="Icon", cls="", gc="", shader="", draw=[1.0, 1.0], grown=None, desig="", tcat=[], pics=[dict(key=k, file=idx[k], mask=None)])
+
+
 def tier(f: dict) -> int | None:
     """0 = seen most. None: not painted here."""
     n = f["names"][0]
     if f["ours"] or f["apparel"] or not f["pics"] or f["link"] or "Door" in f["cls"] or any("Door" in x for x in f["names"]) or any(SKIP.search(x) for x in f["names"][:1]):
         return None
-    if f["cat"] in ("Machine", "Style", "ground"):
-        return {"Machine": 1, "ground": 2, "Style": 5}[f["cat"]]
+    if f["cat"] in KINDS:
+        return KINDS[f["cat"]]
     if f["cat"] not in ("Item", "Building", "Plant", "Filth") or f["path"].startswith(("things/mote", "things/special/fire", "ui/", "things/pawn")):
         return None
     if f["cat"] == "Filth":
@@ -167,12 +195,18 @@ def tier(f: dict) -> int | None:
     return 3 if core else 5
 
 
-def families() -> list[dict]:
+def read_census() -> list[dict]:
+    """The game's families, then those of extra.json: pictures of ours that still show a donor's drawing, in the same form (cat "Donor")."""
     p = WORK / "census.json"
     if not p.is_file():
         raise SystemExit("no census: run vanilla_repaint.py census")
+    extra = WORK / "extra.json"
+    return json.loads(p.read_text()) + (json.loads(extra.read_text()) if extra.is_file() else [])
+
+
+def families() -> list[dict]:
     out = []
-    for n, f in enumerate(json.loads(p.read_text())):
+    for n, f in enumerate(read_census()):
         t = tier(f)
         if t is not None:
             out.append(dict(f, tier=t, at=n, id=re.sub(r"[^a-z0-9]+", "_", f["path"].replace("things/", "", 1))))
@@ -218,7 +252,7 @@ def grid(n: int, big: bool) -> tuple[int, int]:
         return 1, 1
     if n == 2:
         return 2, 1
-    return (3, 1) if n == 3 and big else (3, 2)
+    return (3, 1) if n == 3 and big else (3, 2) if n <= 6 else (4, 3)
 
 
 def _box(im):
@@ -226,7 +260,7 @@ def _box(im):
 
 
 def pack(fams: list[dict]) -> list[list[tuple[dict, list[dict]]]]:
-    """Families onto sheets of at most six pictures. A family of more than six comes on several sheets, each alone."""
+    """Families onto sheets of at most six pictures, or twelve small signs. A family of more than six comes on several sheets, each alone."""
     out, open_ = [], {}
     for f in fams:
         big = f["cat"] == "ground" or max(f["draw"]) > 4 or f["plant"] and (f.get("grown") or 1) > 2.2
@@ -236,7 +270,7 @@ def pack(fams: list[dict]) -> list[list[tuple[dict, list[dict]]]]:
                 out.append([(f, part)])
                 continue
             k = (f["tier"], f["cat"], bool(f["plant"]))
-            if k in open_ and sum(len(p) for _, p in open_[k]) + len(part) <= 6:
+            if k in open_ and sum(len(p) for _, p in open_[k]) + len(part) <= (12 if f["cat"] == "Icon" else 6):
                 open_[k].append((f, part))
             else:
                 open_[k] = [(f, part)]
@@ -289,6 +323,10 @@ KEEP = ("Each painting keeps the outline, the size, the parts and the angle of v
 PLANT = ("The words in quotation marks say what a plant looks like; they count for more than the drawing. ")
 
 
+SIGN = ("They are small signs for the buttons of the game, shown as small as 24 pixels: each stays one simple bold shape with the same meaning, a thing made or seen in the real world, light "
+        "enough to stand out from a dark button. ")
+HAIR = ("They are heads of hair and beards alone, without the head that wears them: each side keeps the outline of its drawing to the point, so that it fits the face, and the hair falls in "
+        "broad clear locks with depth between them. ")
 DYED = ("It is painted in plain light neutral greys, almost white in the light, because the game dyes it later. ")
 GROUND = ("This is a square ground texture of a video game, seen straight down from above; one person would stand on a sixteenth of its width. It is a flat simple drawing. Paint over it, so that it "
           "becomes a true painting of the same ground by one fine painter: {name}{text}. ")
@@ -320,7 +358,7 @@ def words(sheet: list[tuple[dict, list[dict]]], fixes: dict) -> str:
         return GROUND.format(name=f["label"], text=" (%s)" % f["desc"][:300] if f["desc"] else "") + (DYED if tint(f) else "It keeps its own colours, a little more earthy and true. ") + (
             "This time: %s " % fixes[f["id"]].strip() if fixes.get(f["id"]) else "") + GROUND_KEEP
     n = sum(len(p) for _, p in sheet)
-    cols = 1 if n == 1 else 2 if n == 2 else 3
+    cols = 1 if n == 1 else 2 if n == 2 else 3 if n <= 6 else 4
     out, i = [], 0
     for f, part in sheet:
         at = "Picture %d" % (i + 1) if len(part) == 1 else "Pictures %d to %d" % (i + 1, i + len(part))
@@ -345,7 +383,8 @@ def words(sheet: list[tuple[dict, list[dict]]], fixes: dict) -> str:
         out.append(s)
         i += len(part)
     where = "" if n == 1 else ", in rows from left to right, %d in a row" % cols
-    return HEAD.format(grid=where) + "".join(out) + (PLANT if any(f["plant"] for f, _ in sheet) else "") + HAND + KEEP
+    kind = sheet[0][0]["cat"]
+    return HEAD.format(grid=where) + {"Icon": SIGN, "Hair": HAIR}.get(kind, "") + "".join(out) + (PLANT if any(f["plant"] for f, _ in sheet) else "") + HAND + KEEP
 
 
 # ------------------------------------------------------------------ orders
@@ -413,7 +452,7 @@ def cut(name: str, rec: dict, art: Path) -> dict:
             if cx <= x < cx + cw and cy <= y < cy + ch:
                 owner[i] = j + 1
     own, px, out = owner[lab], np.asarray(im), {}
-    files = {p["key"]: p["file"] for f in json.loads((WORK / "census.json").read_text()) for p in f["pics"]}
+    files = {p["key"]: p["file"] for f in read_census() for p in f["pics"]}
     for j, p in enumerate(rec["places"]):
         one = px.copy()
         one[own != j + 1] = 0
