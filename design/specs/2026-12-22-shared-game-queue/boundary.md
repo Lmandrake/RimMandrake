@@ -1,4 +1,4 @@
-# BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.1
+# BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.2
 
 Ordered by the owner, card 2026-12-22 8:38 PM PST: "Build a shared queue" ("Move the stuck runs, Build a shared queue, Move
 now, build after"). What he saw: about 15 Guardian runs queued for Guardian's 3 games while both Archmagi games sat FREE.
@@ -131,7 +131,19 @@ Without `--apply`, `move` and `tick` print the plan and write nothing.
 - **the-run-folder-arrives-whole-on-the-target.** Same files (rsync); GAMES.md names the target machine's games;
   tools/.game is the target game; settings name a snapshot that exists there; STOP removed; an inbox note says what
   moved and why.
-- **a-move-that-fails-before-the-copy-leaves-the-source-as-it-was.** Keep dropped, STOP removed, loop not touched.
+- **a-move-that-fails-before-the-copy-leaves-the-source-as-it-was.** Nothing kept, no STOP, loop not touched.
+- **the-run-works-on-while-its-folder-is-copied.** The whole folder goes over while the run waits for its game; the stopped run
+  waits only for the copy of what changed since.
+- **a-control-file-of-the-first-copy-never-reaches-the-target.** The first copy leaves STOP, DONE, `inbox/` and `loop.json` to the
+  last one.
+- **a-slow-copy-is-never-cut-by-the-clock.** No call that copies has a limit of time.
+- **a-copy-whose-link-went-silent-ends-and-the-run-works-on.** rsync ends itself after `SILENT_S` (300 s) in which nothing at all
+  came. Danger: a dead link holds a stopped run and a kept game for ever.
+- **the-copy-goes-through-the-fast-door-in-both-directions.** To and from Guardian through Guardian's Windows (`LAN`).
+- **a-fast-door-that-fails-leaves-the-slow-one.** The ssh from WSL to WSL carries the copy, and one line in the Conductor's log
+  says why; it calls no hand.
+- **a-run-that-got-its-game-during-the-copy-is-not-stopped.** A second look after the first copy, and a look at the locks just
+  before the stop.
 - **a-move-cut-from-outside-ends-with-the-run-on-the-target.** From the stop of the source on, TERM, INT, HUP or a closed
   output does not end the move. Without this, a move under `timeout 110` left Ignition stopped on both machines for an hour
   (2026-12-26, 7:25 PM PST). SIGKILL or a machine that goes down still cuts it: start the source again with `start_run.sh`.
@@ -150,6 +162,21 @@ The run was moved from Archmagi to Guardian and no session ran for 50 minutes. M
 Live reading (2026-12-26 10:03 PM PST, real ssh, throwaway roots and locks, `start_run.sh` itself with a stand-in claude):
 SqLiveA moved from Guardian to ArchSmall in 9 s, account lukas, `RUNS on archmagi`; SqLiveB, whose start on Archmagi was made to
 refuse, came back in 11 s, `RUNS on stevedesktop`, ArchBig FREE and kept for nobody.
+
+## The fault of 2026-12-31 (two moves cut after 540 s, repaired the same day)
+
+MovingDunes (9:08 AM PST) and Light (9:39 AM) each stood stopped while Guardian pulled the folder over
+ssh from WSL to WSL, and a fixed limit of 540 s cut the copy. Measured:
+- MovingDunes: 659 MB, 2,254 files; 365 MB of it arrived in 14 minutes (the cut rsync went on writing for 4 minutes). Light: 285 MB,
+  1,653 files; 48 MB in 11 minutes.
+- The way was the cause, not the size, the load, a lock or the sync (under 90 s). Tailscale finds no direct path between the two
+  WSLs (`tailscale ping`: `via DERP(lax)`, 76 to 567 ms), so the bytes went from one room to the next through Los Angeles: 20 MB took
+  121 s to Guardian and 140 s back. Guardian's Windows answers directly (2 ms): 200 MB in 6 s.
+- The same two folders whole through Guardian's Windows: Light 8.7 s, MovingDunes 19.3 s; back to Archmagi 46 s.
+
+Live reading (10:25 to 10:30 AM PST, real link, throwaway locks and roots, the bytes of the two real runs, a stand-in start): Light's
+first copy 14 s, then stopped, last copy 2 s; MovingDunes 43 s, then 3 s and alive on Guardian 6 s after the stop; each file the same on
+both sides but the retargeted ones. The spare way carried a 2 MB run in 6 s and 5 s.
 
 ## Status (2026-12-23 07:45Z): built
 

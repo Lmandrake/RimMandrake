@@ -1,3 +1,5 @@
 A bulk copy between Archmagi and Guardian over the ssh name stevedesktop-wsl goes through the Tailscale relay in Los Angeles at about 1 MB/s (12 MB in 12.0 s; 'tailscale ping stevedesktop-wsl' says 'direct connection not established', Dec 27 2026). The same machine's Windows ssh server under the name stevedesktop-lan sent 16.5 MB in 4.6 s. Before you copy more than about 50 MB, look for a copy that the receiving machine already holds, and move only the files that differ.
+
+Measured again 2026-12-31: 0.07 to 0.4 MB/s through the relay (20 MB in 121 s); two moves of a HanSolo run were cut by it. The fast way that lands in Guardian's WSL, 34 MB/s, run on Archmagi in either direction: rsync -a -e 'ssh -o BatchMode=yes' --rsync-path='wsl.exe -d Ubuntu -u mandrake --cd ~ -- rsync' <from>/ sjlewis@stevedesktop:<path from the WSL home>/ . Guardian cannot start it: Archmagi's Windows takes no key of Guardian's. HanSolo's shared_queue.py copies this way.
 item: RIMMANDRAKE_FETCH_ONLY_CHANGED_FILES_WHEN_A_WALK_MOVES_HERE
 home: infrastructure/stevedesktop/RUNBOOK.md
