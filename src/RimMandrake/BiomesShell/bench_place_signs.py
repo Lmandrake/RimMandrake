@@ -2,7 +2,7 @@
 """The painted signs of the marked places without a game: the real shader and pictures over a real clean picture of the map, then the settlements over them.
 Page: design/specs/2026-12-30-marked-places/boundary.md.
 
-  <venv>/bin/python bench_place_signs.py --grounds DIR --world world.pkl --pictures DIR --out DIR [view..] [--spent] [--small PIXELS]
+  <venv>/bin/python bench_place_signs.py --grounds DIR --world world.pkl --pictures DIR --out DIR [view..] [--spent]
   <venv>/bin/python bench_place_signs.py --compile          only compile the shader (no picture is needed)
 
 It needs what bench_world_settlements.py needs. --pictures is the folder that bake.py --out wrote. The places are those of the plan (called_out_tiles.csv),
@@ -77,7 +77,6 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("views", nargs="*"); [a.add_argument("--" + k) for k in ("grounds", "world", "pictures", "out")]
     a.add_argument("--spent", action="store_true"); a.add_argument("--every", action="store_true", help="the places that must be found too"); a.add_argument("--compile", action="store_true")
-    a.add_argument("--tile", type=int); a.add_argument("--altitude", type=float)
     o = a.parse_args()
     if o.compile:
         import moderngl

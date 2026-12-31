@@ -12,6 +12,7 @@ import glob
 import hashlib
 import io
 import itertools
+import json
 import math
 import os
 import random
@@ -33,6 +34,8 @@ SRC = os.path.join(HERE, "Source")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 PLAN = os.path.join(REPO, "design", "specs", "2026-12-30-marks-and-landforms", "called_out_tiles.csv")
 BAKE = os.path.join(REPO, "design", "specs", "2026-12-30-marked-places", "method", "bake.py")
+METHOD = os.path.dirname(BAKE)
+BENCH = os.path.join(HERE, "bench_place_signs.py")
 ART = (os.path.join(RM, "TerminalBiomes", "Textures", "World", "RM_Marks"), os.path.join(os.path.dirname(RM), "RimStarWars", "SWBestiary", "Textures", "World", "RSW_Marks"))
 ICONS = ["src/%s/RSW_%s.png" % (m, n) for m in ("RimStarWars/SWBestiary/Textures/World/Landmarks", "RimUtinni/AshkarrLandmarkArt/Textures/World/Landmarks/Ashkarr") for n in ("Sarlacc", "DeadSarlacc")]
 KERNEL, GAME, STOCK, SIGN, MOD = "RM_KnownPlacesKernel.cs", "RM_KnownPlaces.cs", "RM_PlaceStock.cs", "RM_PlaceSigns.cs", "RM_BiomesMod.cs"
@@ -275,6 +278,8 @@ def t_signs_ask_the_rules(f):
                       ("faded[i] = RM_KnownPlacesKernel.Fade(faded[i], shows, Time.unscaledDeltaTime);", "a sign stands half faded while the camera rests"),
                       ("if (shows >= 0.5 && inside) { Drawn.Add(r); stand.Add(i); }", "a sign that goes counts as one that stands"),
                       ("if (now == partsFor) return;", "the parts are worked out in each frame"),
+                      ('families.Add(p.kind.sign + (s == RM_PlaceState.Spent ? "_Spent" : ""));', "a spent sign stands for a known one of its family, and hides it"),
+                      ("RM_KnownPlacesKernel.Part(places.Select(p => p.at).ToList(), families,", "the parts are not worked out by family and state"),
                       ("unchecked { now = ((now * 31 + p.tile.tileId) * 31 + p.kind.order) * 31 + (int)s; }", "a place that is found or stripped does not change the signs"),
                       ("finally { GUI.color = was; }", "the interface keeps the colour of a sign")):
         if text not in s:
@@ -633,6 +638,51 @@ def t_lies_in_the_land(f):
     return bad
 
 
+def t_draw_asks_from_where_it_is_run(f):
+    """draw.sh with a stand-in for the Codex door: the caller's paths are the caller's, and with no words nothing is asked."""
+    bad = []
+    with tempfile.TemporaryDirectory() as d:
+        method, here, told = os.path.join(d, "method"), os.path.join(d, "here"), os.path.join(d, "told.json")
+        door = os.path.join(d, "home", "dev", "MandrakeWorkflows", "skills", "generating-images", "scripts")
+        for x in (method, here, door):
+            os.makedirs(x)
+        shutil.copy(os.path.join(METHOD, "prompts.py"), method)
+        with open(os.path.join(method, "draw.sh"), "w", newline="\n") as h:
+            h.write(f["draw"])
+        with open(os.path.join(door, "codex_image.py"), "w") as h:
+            h.write("import json, os, sys\na = sys.argv\nv = lambda k: a[a.index(k) + 1]\n"
+                    "json.dump([os.path.abspath(v('--image')), os.path.abspath(v('--out')), v('--prompt')], open(os.environ['TOLD'], 'w'))\n")
+        for mode in ("sheet", "spnt"):
+            if os.path.exists(told):
+                os.remove(told)
+            r = subprocess.run(["bash", "../method/draw.sh", mode, "map.png", "out.png"], cwd=here, env=dict(os.environ, HOME=os.path.join(d, "home"), TOLD=told),
+                               capture_output=True, text=True, timeout=120)
+            got = json.loads(read(told)) if os.path.exists(told) else None
+            if mode == "spnt":
+                if got or not r.returncode:
+                    bad.append("draw.sh asks for a picture when prompts.py has given no words")
+            elif r.returncode or not got or not got[2].strip():
+                bad.append("draw.sh does not ask for the sheet: %s" % r.stderr[-300:])
+            elif [os.path.realpath(x) for x in got[:2]] != [os.path.realpath(os.path.join(here, x)) for x in ("map.png", "out.png")]:
+                bad.append("draw.sh takes the caller's paths from another folder: %s" % got[:2])
+    return bad
+
+
+def t_bench_offers_what_it_reads(f):
+    """Each option of the usage text exists, and each option that exists is read."""
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "bench_place_signs.py")
+        with open(p, "w", encoding="utf-8") as h:
+            h.write(f["bench"])
+        r = subprocess.run([sys.executable, p, "--help"], env=dict(os.environ, PYTHONPATH=HERE, COLUMNS="200"), capture_output=True, text=True, encoding="utf-8", timeout=120)
+    if r.returncode:
+        return ["the bench gives no help: %s" % r.stderr[-300:]]
+    have = set(re.findall(r"^  (?:-h, )?--(\w+)", r.stdout, re.M)) - {"help"}
+    usage = "\n".join(l for l in f["bench"].split('"""')[1].splitlines() if "bench_place_signs.py" in l)
+    bad = ["the usage text offers --%s, which the bench does not take" % x for x in sorted(set(re.findall(r"--(\w+)", usage)) - have)]
+    return bad + ["the bench takes --%s and never reads it" % x for x in sorted(have) if not re.search(r"\bo\.%s\b" % x, f["bench"])]
+
+
 STAMP_TEST = os.path.join(os.path.dirname(winbuild.__file__), "maptable", "selftest_stamp.py")
 
 
@@ -704,6 +754,11 @@ GAME_MUTANTS = (
     (t_signs_ask_the_rules, SIGN, "over = free && shows >= 0.5 && ", "over = free && "),
     (t_signs_ask_the_rules, SIGN, "faded[i] = RM_KnownPlacesKernel.Fade(faded[i], shows, Time.unscaledDeltaTime);", "faded[i] = shows;"),
     (t_signs_ask_the_rules, SIGN, "* 31 + (int)s; }", "; }"),
+    (t_signs_ask_the_rules, SIGN, 'p.kind.sign + (s == RM_PlaceState.Spent ? "_Spent" : "")', "p.kind.sign"),
+    (t_draw_asks_from_where_it_is_run, "draw", "#!/bin/bash\n", '#!/bin/bash\ncd "$(dirname "$0")"\n'),
+    (t_draw_asks_from_where_it_is_run, "draw", " || exit 1", ""),
+    (t_bench_offers_what_it_reads, "bench", "[--spent]", "[--spent] [--small PIXELS]"),
+    (t_bench_offers_what_it_reads, "bench", "o = a.parse_args()", 'a.add_argument("--tile", type=int); o = a.parse_args()'),
     (t_signs_ask_the_rules, SIGN, "Vector2 tileAt = c;", ""),
     (t_signs_ask_the_rules, SIGN, "double near = cap;", "double near = double.MaxValue;"),
     (t_signs_ask_the_rules, MOD, "DefaultThin = 1f", "DefaultThin = 0f"),
@@ -763,12 +818,12 @@ def main():
     scratch = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "").strip() or rm_str("selftest_tmp")
     os.makedirs(scratch, exist_ok=True)
     where = tempfile.mkdtemp(prefix="markedplaces_", dir=scratch)
-    f.update(art=signs_shipped(where), icons=icons_shipped(where), bake=read(BAKE))
+    f.update(art=signs_shipped(where), icons=icons_shipped(where), bake=read(BAKE), draw=read(os.path.join(METHOD, "draw.sh")), bench=read(BENCH))
     bad = []
     on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered,
                  t_few_from_afar, t_each_has_its_own_close_by, t_whole_or_gone)
     on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship, t_painted_and_not_flat, t_a_living_sarlacc_is_not_a_dead_one,
-               t_lies_in_the_land, t_only_the_plan_stands,
+               t_lies_in_the_land, t_only_the_plan_stands, t_draw_asks_from_where_it_is_run, t_bench_offers_what_it_reads,
                t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped,
                t_proof_sees_a_sign_that_went)
     try:
