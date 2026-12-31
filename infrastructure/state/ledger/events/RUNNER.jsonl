@@ -18731,3 +18731,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_SEATS_READING_RESTORE_IMJA_SQKP","text":"ops_watch: cleared at 2026-12-31T07:04:14Z (seats.blind now 0)","ts":"2026-12-31T07:04:32Z","tsn":1798700672638593283}
 {"seat":"RUNNER","event":"live","id":"OPS_ARTPIPE_UNSTICK_RBLV_BINK","result":"broken","detail":"Ops alarm QUEUE_STALLED: queues.artpipe.stalled_min = 25.6 min pending > 0 with no claim, finish or heartbeat (MEASURED), line > 20","ts":"2026-12-31T08:11:16Z","tsn":1798704676694544516}
 {"seat":"RUNNER","event":"raise","id":"OPS_ARTPIPE_UNSTICK_RBLV_BINK","reason":"alarm: first in the BENCH queue","ts":"2026-12-31T08:11:28Z","tsn":1798704688258936523}
+{"seat":"RUNNER","event":"note","id":"OPS_ARTPIPE_UNSTICK_RBLV_BINK","text":"ops_watch: cleared at 2026-12-31T09:10:38Z (queues.artpipe.stalled_min now 0.0)","ts":"2026-12-31T09:10:57Z","tsn":1798708257206739448}
