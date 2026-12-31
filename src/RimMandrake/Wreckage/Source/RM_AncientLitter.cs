@@ -216,6 +216,8 @@ namespace RimMandrake.Wreckage
             PlanetLayer on = LayerOf(layer);
             if (part == null || on == null) return "ERR no site part " + sitePart + " or no layer " + layer;
             Faction who = Find.FactionManager.AllFactions.FirstOrDefault(f => f.def.defName == faction);
+            // a debug world without that faction: the camp of any other people is laid by the same steps
+            if (who == null && faction.Length > 0) who = Find.FactionManager.AllFactions.FirstOrDefault(f => !f.IsPlayer && !f.Hidden && f.def.humanlikeFaction);
             Site site = SiteMaker.MakeSite(part, new PlanetTile(tile, on), who, true, 400f, on.Def.isSpace ? DefDatabase<WorldObjectDef>.GetNamedSilentFail("SpaceSite") : null);
             Find.WorldObjects.Add(site);
             return "ok " + site.ID + " size " + site.PreferredMapSize.x;
@@ -229,6 +231,7 @@ namespace RimMandrake.Wreckage
             if (d == null || on == null) return "ERR no world object " + worldObject + " or no layer " + layer;
             WorldObject o = WorldObjectMaker.MakeWorldObject(d);
             o.Tile = new PlanetTile(tile, on);
+            if (o is ResourceAsteroidMapParent rock) rock.preciousResource = ThingDefOf.MineableSteel;     // the game names an ore before it lays one
             Find.WorldObjects.Add(o);
             return "ok " + o.ID;
         }

@@ -118,6 +118,8 @@ def main():
              ("a lost story object", {"after": {"Wall": 1}, "needs": "AncientHatch"}, "FAIL"),
              ("a quest that ends otherwise", {"after": clean, "after_quest": "EndedFailed"}, "FAIL"),
              ("a map that did not come", {"after": None}, "UNMEASURED"),
+             ("a site that came without one building", {"kind": "site", "after": {}}, "UNMEASURED"),
+             ("a bare natural land", {"kind": "land", "after": {}}, "PASS"),
              ("a story object that the game never laid", {"before": {"Wall": 1}, "after": {"Wall": 1}, "needs": "AncientHatch"}, "UNMEASURED")]
     for name, case, want in cases:
         got = proof.verdict(case, kept, also)

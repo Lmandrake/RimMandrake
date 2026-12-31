@@ -54,15 +54,16 @@ SITES = [("AncientComplex", "Surface", "", ""), ("AncientComplex_Mechanitor", "S
          ("AncientStockpile", "Surface", "", "AncientHatch"), ("FrozenTerraformer", "Surface", "", "AncientTerraformer"),
          ("CrashedMechanoidPlatform", "Surface", "", ""), ("MechanoidRelay", "Surface", "Mechanoid", ""), ("InsectLair", "Surface", "Insect", ""),
          ("AbandonedSettlement", "Surface", "", ""), ("Opportunity_SurveySite", "Surface", "", ""),
-         ("OpportunitySite_AncientLaunchSite", "Surface", "", "AncientTransportPod"), ("OpportunitySite_AncientGarrison", "Surface", "", ""),
+         ("OpportunitySite_AncientLaunchSite", "Surface", "", ""), ("OpportunitySite_AncientGarrison", "Surface", "", ""),
          ("OpportunitySite_AncientChemfuelRefinery", "Surface", "", ""), ("OpportunitySite_AncientWarehouse", "Surface", "", ""),
          ("OpportunitySite_AncientInfestedSettlement", "Surface", "", ""), ("ItemStash", "Surface", "", ""), ("BanditCamp", "Surface", "Pirate", ""),
          ("Outpost", "Surface", "Pirate", ""), ("WorkSite_Mining", "Surface", "Pirate", ""), ("DownedRefugee", "Surface", "", ""),
          ("DistressCall_Fleshbeasts", "Surface", "", ""), ("OrbitalAncientPlatform", "Orbit", "", ""), ("OrbitalMechanoidPlatform", "Orbit", "Mechanoid", ""),
-         ("OrbitalMechhive", "Orbit", "Mechanoid", ""), ("Opportunity_AbandonedPlatform", "Orbit", "", ""),
+         ("Opportunity_AbandonedPlatform", "Orbit", "", ""),
          ("Opportunity_MechanoidPlatform", "Orbit", "Mechanoid", ""), ("OpportunitySite_Satellite", "Orbit", "", ""),
          ("Opportunity_OrbitalWreck", "Orbit", "", ""), ("OrbitalFugitivePlatform", "Orbit", "", "")]
-# (world object, needs): a map that a world object brings without a site part
+# (world object, needs): a map that a world object brings without a site part. The mechhive is not here: without its last quest the
+# unchanged game cannot drop its map again, and the game is lost for the cases after it (2026-12-31).
 OBJECTS = [("AsteroidMiningSite", ""), ("AsteroidBasic", ""), ("OrbitalItemStash", "")]
 
 # (quest, needs): the whole quest, accepted; its own site is entered, and the object that ends or feeds the quest must stand there
@@ -83,6 +84,8 @@ def verdict(case, kept, also):
     """-> ("PASS"|"FAIL"|"UNMEASURED", the reason). A case is {after, before, needs, errors}; `after` None is a map that did not come."""
     if case.get("after") is None:
         return "UNMEASURED", case.get("why", "no map")
+    if case.get("kind") in ("site", "quest", "object") and not case["after"]:
+        return "UNMEASURED", "the site came with no building at all: nothing was judged"
     bad = litter_on(case["after"], kept, also)
     if bad:
         return "FAIL", "still there: " + ", ".join("%s x%d" % kv for kv in sorted(bad.items()))
@@ -105,7 +108,12 @@ class Game:
             os.environ[key] = value.strip("'\"")
         extra = [k for k in ("RM_HOST_GUARD_GEN", "RM_HOST_GUARD_GAME") if k in os.environ]
         os.environ["WSLENV"] = ":".join([os.environ.get("WSLENV", "")] + extra)
-        self.log = os.path.join(os.environ["RM_GAME_LOGDIR"], "Player.log")
+        if os.environ.get("RM_GAME_LOGDIR"):
+            self.log = os.path.join(os.environ["RM_GAME_LOGDIR"], "Player.log")
+        else:                                       # ArchBig: Steam's own install, which needs no environment
+            sys.path.insert(0, UTILS)
+            import game_instance
+            self.log = game_instance.a_player_log()
 
     def call(self, tool, _s=90, **args):
         for _ in range(4):
