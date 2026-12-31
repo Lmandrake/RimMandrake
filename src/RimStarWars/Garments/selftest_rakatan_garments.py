@@ -47,21 +47,27 @@ check("every picture is there", not missing, missing[:6])
 marks = {n: {e.get("Class").rsplit(".", 1)[1]: e for e in d.findall("modExtensions/li")} for n, d in defs.items()}
 check("each is cut for the Rakatan", all("MadeForTheRakatan" in m for m in marks.values()))
 onhead = {n for n, d in defs.items() if of(d, "layers") & {"Overhead", "EyeCover"}}
+defined = {d.findtext("defName"): d for f in (RACES / "Defs/GeneDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.tag == "GeneDef"}
+head = re.search(r'class MadeForTheRakatan\b.*?const string Head = "(\w+)"', (HERE / "Source/RSW_Garments.cs").read_text(), re.S).group(1)
 heads = {d.findtext("defName") for f in (RACES / "Defs/HeadTypeDefs").glob("*.xml") for d in ET.parse(f).getroot()}
-check("what lies on the head is made for a head of ours", all((n in onhead) == ("MadeForHeads" in marks[n]) for n in defs) and all(li.text in heads for n in onhead for li in marks[n]["MadeForHeads"].findall("heads/li")))
+rakatan_heads = ({li.text for li in defined[head].findall("forcedHeadTypes/li")} if head in defined else set()) & heads
+check("what lies on the head is made for a head of ours", bool(rakatan_heads) and all((n in onhead) == ("MadeForHeads" in marks[n]) for n in defs) and all((listed := [li.text for li in marks[n]["MadeForHeads"].findall("heads/li")]) and all(h in rakatan_heads for h in listed) for n in onhead))
 check("the war helm alone shuts the head in", {n for n in defs if "ClosedHelmet" in marks[n]} == {"RSW_RakatanWarHelm"} and {"Hair", "Beard", "Eyes"} <= of(defs["RSW_RakatanWarHelm"], "renderSkipFlags"))
 
 named = {(mod, c) for mod, f in [(HERE, HERE / "Defs/ThingDefs_Apparel/RSW_Garments_Rakatan.xml")] + [(RACES, f) for f in (RACES / "Defs/GeneDefs").glob("*.xml")] for c in re.findall(r'<li Class="(RimMandrake\.StarWars\.[\w.]+)"', f.read_text())}
 built = {mod: b"".join(p.read_bytes() for p in mod.glob("Assemblies/*.dll")) for mod in (HERE, RACES)}
 check("every class that the defs name is in the built mod", named and all(c.rsplit(".", 1)[1].encode() in built[mod] for mod, c in named), [c for mod, c in named if c.rsplit(".", 1)[1].encode() not in built[mod]])
 
-both = lambda a, b: not of(defs[a], "layers") & of(defs[b], "layers") or not of(defs[a], "bodyPartGroups") & of(defs[b], "bodyPartGroups")
+FULL_HEAD = {"FullHead", "UpperHead", "Eyes", "Mouth", "Teeth"}
+parts = lambda n: (p := of(defs[n], "bodyPartGroups")) | (FULL_HEAD if "FullHead" in p else set())
+both = lambda a, b: not of(defs[a], "layers") & of(defs[b], "layers") or not parts(a) & parts(b)
 neck, coats = {"RSW_RakatanTallCollar", "RSW_RakatanCowl"}, {n for n in defs if "Middle" in of(defs[n], "layers")}
 check("the neck pieces go with every coat and all headgear", all(both(a, b) for a in neck | {"RSW_RakatanThroatRings"} for b in coats | onhead) and all(both(a, "RSW_RakatanThroatRings") for a in neck))
-check("one collar, one coat, one headgear at a time", not both(*neck) and not any(both(a, b) for a in coats for b in coats if a != b) and not any(both(a, b) for a in onhead for b in onhead if a != b and "Overhead" in of(defs[a], "layers") & of(defs[b], "layers") and of(defs[a], "bodyPartGroups") == of(defs[b], "bodyPartGroups")))
+check("one collar, one coat, one headgear at a time", all(parts(n) for n in neck | coats | onhead) and not both(*neck) and not any(both(a, b) for a in coats for b in coats if a != b) and not any(both(a, b) for a in onhead for b in onhead if a != b))
 
 north = {n: int(d.findtext("apparel/drawData/dataNorth/layer") or 0) for n, d in defs.items()}
-check("from behind, coat, throat rings and hair stand at least four layers apart", all(50 < north[n] <= 54 for n in coats if north[n]) and north["RSW_RakatanThroatRings"] == 58, {n: north[n] for n in coats})
+caped = {n for n in coats if "Shell" in of(defs[n], "layers")}
+check("from behind, coat, throat rings and hair stand at least four layers apart", len(caped) >= 4 and all(50 < north[n] <= 54 for n in caped) and all(50 < north[n] <= 54 for n in coats if north[n]) and north["RSW_RakatanThroatRings"] == 58, {n: north[n] for n in coats})
 layer = lambda n, side: int(defs[n].findtext(f"apparel/drawData/{side}/layer") or 0)
 check("the hair falls over the circlet; the tall collar stands over the head from behind and from both sides", 50 < layer("RSW_RakatanCirclet", "defaultData") <= 58 and all(layer("RSW_RakatanTallCollar", s) > 75 for s in ("dataNorth", "dataEast", "dataWest")))
 
@@ -75,8 +81,6 @@ check("every kind gets a garment for the body", len(asked) == 7 and all("Body" i
 xeno = next(d for d in ET.parse(RACES / "Defs/XenotypeDefs/RimMandrakeXenotypes.xml").getroot() if d.findtext("defName") == "RSW_RimMandrakeRakata"); genes = [li.text for li in xeno.findall("genes/li")]
 gene = next(d for f in (RACES / "Defs/GeneDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == "RSW_RakatanHair"); tag = gene.findtext("modExtensions/li/styleTag")
 check("the hairstyles are theirs", len(hairs) == 3 and "RSW_RakatanHair" in genes and "Hair_BaldOnly" not in genes and {li.text for li in gene.findall("hairTagFilter/tags/li")} == {"Bald", tag} and all([li.text for li in h.findall("styleTags/li")] == [tag] for h in hairs.values()))
-defined = {d.findtext("defName"): d for f in (RACES / "Defs/GeneDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.tag == "GeneDef"}
-head = re.search(r'class MadeForTheRakatan\b.*?const string Head = "(\w+)"', (HERE / "Source/RSW_Garments.cs").read_text(), re.S).group(1)
 check("the head that the code asks for is a gene of the Rakata", head in defined and head in genes, head)
 body = {f"Body_{b}": b for b in ("Thin", "Fat", "Hulk", "Standard")} | {n: d.findtext("bodyType") for n, d in defined.items() if d.findtext("bodyType")}       # the first four are the game's
 forced = {body[g] for g in genes if g in body}

@@ -124,15 +124,15 @@ class HairUnderHats(unittest.TestCase):
     def test_a_head_of_another_shape_keeps_its_hair_at_the_edge_of_the_shell(self):
         """The Rakatan: a cone. With the measures of a round skull black hair stood beside their war helm, and under the breather it lay in the middle of the cheek."""
         gear = H.hats(own=True); hairs = {f.stem[:-6]: str(f)[:-10] for f in sorted((H.SRC / "RimStarWars/StarWarsRaces/Textures/RimMandrakeSW/Hair").glob("*_south.png"))}
-        if not gear: self.skipTest("no headgear is made for one head only")
         self.assertGreater(len(gear), 3); self.assertGreater(len(hairs), 2); jobs = [(p, n, v) for p in gear for n in hairs for v in VIEWS]
         made = dict(zip(jobs, H.pressed([(hairs[n], [gear[p][0][v]], v, 2 + gear[p][1]) for p, n, v in jobs]))); hung = 0
         for (p, n, v), im in made.items():
             self.assertIsNotNone(im, (p, n, v)); hair, hat = im[..., 3] > 128, alpha(gear[p][0][v]); low = np.maximum.accumulate(hat, 0)
             crown = np.flatnonzero(hat[:, 226:286].any(1))[0]; self.assertEqual(hair[:max(0, crown - 2)].sum(), 0, (p, n, v, "over the top"))
-            if gear[p][1]: self.assertLess((hair & ~low).sum(), 60, (p, n, v)); continue
             if v == "south": self.assertEqual(hair.sum(), 0, (p, n, "beside the chin two cut strips hung in the air")); continue
-            beside = hair & ~low; rows = np.flatnonzero(hat[:, :226].any(1) & hat[:, 286:].any(1)); self.assertLess(beside[crown:crown + 40].sum(), 60, (p, n, v, len(rows)))
+            if gear[p][1]: self.assertLess((hair & ~low).sum(), 60, (p, n, v)); continue
+            top = np.flatnonzero(hat[:, 226:286].sum(1) > 30)[0]
+            beside = hair & ~low; rows = np.flatnonzero(hat[:, :226].any(1) & hat[:, 286:].any(1)); self.assertLess(beside[top:top + 40].sum(), 60, (p, n, v, len(rows)))
             hung += (hair & ~hat).sum() > 3000
         self.assertGreater(hung, 8)
 
