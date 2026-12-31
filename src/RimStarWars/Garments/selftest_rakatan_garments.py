@@ -69,6 +69,17 @@ neck, coats = {"RSW_RakatanTallCollar", "RSW_RakatanCowl"}, {n for n in defs if 
 check("the neck pieces go with every coat and all headgear", all(both(a, b) for a in neck | {"RSW_RakatanThroatRings"} for b in coats | onhead) and all(both(a, "RSW_RakatanThroatRings") for a in neck))
 check("one collar, one coat, one headgear at a time", all(parts(n) for n in neck | coats | onhead) and not both(*neck) and not any(both(a, b) for a in coats for b in coats if a != b) and not any(both(a, b) for a in onhead for b in onhead if a != b))
 
+order = {d.findtext("defName"): int(d.findtext("drawOrder")) for d in ET.parse(HERE / "Defs/ApparelLayerDefs/RSW_ApparelLayers.xml").getroot()}
+def drawn(n, side, under):
+    """The layer at which the game draws a garment of the body: the number of that facing, else of defaultData, else 20 and one more for each garment worn under it."""
+    number = defs[n].findtext(f"apparel/drawData/{side}/layer") or defs[n].findtext("apparel/drawData/defaultData/layer")
+    return 20 + under if number is None else float(number)
+def rings_under(piece, side, coat):
+    ring, over = (max(order[l] for l in of(defs[n], "layers")) for n in ("RSW_RakatanThroatRings", piece))       # the game wears the lower drawOrder first
+    return drawn("RSW_RakatanThroatRings", side, coat + (ring >= over)) < drawn(piece, side, coat + (over > ring))
+covered = [(n, side, coat) for n in sorted(neck) for side in ("dataNorth", "dataEast", "dataSouth", "dataWest") for coat in (0, 1) if not rings_under(n, side, coat)]
+check("the throat rings are drawn under the collar and the cowl from every side", not covered, covered)
+
 north = {n: int(d.findtext("apparel/drawData/dataNorth/layer") or 0) for n, d in defs.items()}
 caped = {n for n in coats if "Shell" in of(defs[n], "layers")}
 check("from behind, coat, throat rings and hair stand at least four layers apart", len(caped) >= 4 and all(50 < north[n] <= 54 for n in caped) and all(50 < north[n] <= 54 for n in coats if north[n]) and north["RSW_RakatanThroatRings"] == 58, {n: north[n] for n in coats})
