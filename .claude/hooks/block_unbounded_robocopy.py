@@ -25,7 +25,7 @@ ROBO = re.compile(r"\brobocopy(?:\.exe)?\b", re.I)
 SHELLS = {"cmd", "cmd.exe", "powershell", "powershell.exe", "pwsh", "pwsh.exe"}
 PREFIX = {"sudo", "env", "nohup", "exec", "command", "nice", "stdbuf"}
 ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=\S*$")
-SPLIT = re.compile(r"\|\||&&|[;|&\n]|\$\(|`")
+SPLIT = re.compile(r"&&|[;&\n]|(?<![^\\]\\)\||\$\(|`")          # `\|` is the "or" of a grep pattern, not a pipe
 
 REASON = (
     "Blocked: this robocopy can hang for hours ({why}).\n\n"

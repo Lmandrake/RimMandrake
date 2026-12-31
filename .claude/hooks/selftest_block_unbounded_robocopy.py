@@ -26,6 +26,7 @@ REFUSE = [
     "timeout 60 robocopy a b /R:6 /W:5",                                        # one retry over the /R:5 cap
     "timeout 60 robocopy a b /R:2 /W:31",                                       # one second over the /W:30 cap
     "timeout 60 robocopy a b /R:50 /W:300",
+    r"ls E:\\|robocopy a b /E",                                                 # an escaped backslash, then a real pipe
 ]
 ALLOW = [
     "timeout 600 robocopy.exe a b /E /R:2 /W:5",
@@ -33,6 +34,7 @@ ALLOW = [
     "timeout 30m cmd.exe /c robocopy a b /R:3 /W:10",
     "timeout 60 robocopy a b /R:5 /W:30",                                       # exactly at both caps
     "grep -n robocopy infrastructure/state/lessons/*.md",
+    r'grep -rln "tar.exe\|robocopy" src --include=*.py',                        # \| is the "or" of a pattern, not a pipe
     "echo robocopy is dangerous",
     "git log --grep robocopy",
     "cat .claude/hooks/block_unbounded_robocopy.py",
