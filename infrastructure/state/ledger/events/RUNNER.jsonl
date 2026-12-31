@@ -18728,3 +18728,4 @@
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_OPS_WATCH_D7C37BF2","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-31T06:34:29Z","tsn":1798698869588392922}
 {"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-31T06:49:05Z (timers.failed_units now 0)","ts":"2026-12-31T06:49:32Z","tsn":1798699772038826705}
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-31T06:50:51Z","tsn":1798699851142560461}
+{"seat":"RUNNER","event":"note","id":"OPS_SEATS_READING_RESTORE_IMJA_SQKP","text":"ops_watch: cleared at 2026-12-31T07:04:14Z (seats.blind now 0)","ts":"2026-12-31T07:04:32Z","tsn":1798700672638593283}
